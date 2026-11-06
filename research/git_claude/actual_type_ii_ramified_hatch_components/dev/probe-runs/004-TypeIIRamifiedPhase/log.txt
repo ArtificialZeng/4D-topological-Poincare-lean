@@ -1,0 +1,80 @@
+TypeIIRamifiedPhase.lean:39:75: error: unsolved goals
+n : ℕ
+k ℓ : Fin n
+v : ℂ
+⊢ (7 / (32 * (↑↑k - ↑↑ℓ))).re * v.re - (7 / (32 * (↑↑k - ↑↑ℓ))).im * v.im = 7 / (32 * (↑↑k - ↑↑ℓ)) * v.re
+TypeIIRamifiedPhase.lean:43:71: error: unsolved goals
+n : ℕ
+k ℓ : Fin n
+v : ℂ
+⊢ (7 / (32 * (↑↑k - ↑↑ℓ))).re * v.im + (7 / (32 * (↑↑k - ↑↑ℓ))).im * v.re = 7 / (32 * (↑↑k - ↑↑ℓ)) * v.im
+TypeIIRamifiedPhase.lean:46:32: warning: Variable name `hℓ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hℓ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TypeIIRamifiedPhase.lean:71:4: error: linarith failed to find a contradiction
+case left
+n : ℕ
+k ℓ : Fin n
+hℓ : ℓ ≠ k
+v : ℂ
+hv : ‖v‖ ≤ 2
+h1 : 1 ≤ |↑↑k - ↑↑ℓ|
+hle : 4 * |↑↑k - ↑↑ℓ| ≤ ‖4 * (↑↑k - ↑↑ℓ) + 7 / 8 * v‖ + 7 / 8 * ‖v‖
+a✝ : ‖↑(4 * (↑↑k - ↑↑ℓ)) + (7 / 8) • v‖ < 9 / 4
+⊢ False
+failed
+TypeIIRamifiedPhase.lean:95:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+
+n : ℕ
+k ℓ : Fin n
+hℓ : ℓ ≠ k
+v : ℂ
+r : ℝ := 4 * (↑↑k - ↑↑ℓ)
+hr : r = 4 * (↑↑k - ↑↑ℓ)
+this✝ : 1 ≤ |↑↑k - ↑↑ℓ|
+h0 : 4 * (↑↑k - ↑↑ℓ) = 0
+this : 0 = 0
+⊢ False
+TypeIIRamifiedPhase.lean:112:4: error: No goals to be solved
+TypeIIRamifiedPhase.lean:133:49: error(lean.unknownIdentifier): Unknown constant `Circle.coe_prod`
+TypeIIRamifiedPhase.lean:125:110: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+v : ℂ
+hv : ‖v‖ ≤ 2
+hu : 4 • v ∈ closedBall 0 (FiniteKinkPorts.outerRadius 1)
+⊢ ↑(∏ c,
+        (if h : c = k then 1
+          else Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k c ⋯ ^ phaseExponent (sign c))
+          ⟨4 • v, hu⟩) =
+    ∏ ℓ, if ℓ = k then 1 else (‖dFac k ℓ v‖⁻¹ • dFac k ℓ v) ^ phaseExponent (sign ℓ)
+TypeIIRamifiedPhase.lean:183:9: warning: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_finset_̵s̵S̲um
+TypeIIRamifiedPhase.lean:185:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+TypeIIRamifiedPhase.lean:187:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TypeIIRamifiedPhase.lean:206:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TypeIIRamifiedPhase.lean:283:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+TypeIIRamifiedPhase.lean:292:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+
+exit=1 killed=None peak_rss_kb=3886384 secs=19 run=004-TypeIIRamifiedPhase

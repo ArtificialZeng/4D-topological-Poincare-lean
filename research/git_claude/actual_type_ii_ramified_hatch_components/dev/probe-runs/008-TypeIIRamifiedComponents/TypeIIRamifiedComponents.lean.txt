@@ -1,0 +1,268 @@
+import TypeIIRamifiedPhase
+import TypeIIHatchComponent
+
+/-!
+# CL-ACTUAL-TYPE-II-RAMIFIED-HATCH-COMPONENTS: the two complete source components of the SAME first piece
+
+`ramifiedComponent_holds : originalRamifiedHatchComponentTarget`.
+
+* **The guard.** By the SAME `successor_holds` / `guard_iff`, a hatch point `q_h z` lies in the piece iff
+  `y(z) = (α_h − φ_k (v), C_m v) ∈ tubeChart '' stageT`, with `v = c_n⁻¹ (U_h z − A_k)`. The first coordinate uses
+  the VARIABLE phase `angleH φ_k = childPhase`.
+* **The angle range.** A guard point has `‖v‖ ≤ 17/64` (`norm_tubeChart_le_seventeen_sixtyfourths`), so
+  `|φ_k (v)| ≤ Budget_k < 1`. The angle `α = α_h − φ_k (v)` then lies in `slice_generic`'s range and above the `WI`
+  threshold.
+* **Arcs I and III at `α`.** These are the straight pieces `(α, ±lq + wtr · frameMap … ζ)` (`tubeChart_arcI` /
+  `III`, `WI_of_ge`). Their union over `ζ ∈ B₂` is exactly the two disks `±lq + wtr B₂`.
+* **Solving.** Solving `z = U_h⁻¹ (A_k + c_n v)` gives the literal maps `G_b`. The converse reconstructs the guard by
+  `frameInv`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualTypeIIRamifiedHatch
+
+open Set Metric Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge (Parameters)
+open Poincare4D.ActualDepthDesign (stdPattern)
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+open Poincare4D.BingShrinking.Whitehead
+open Poincare4D.ActualDesignOpenCharts (angleH childPhase childA childC)
+open Poincare4D.ActualTypeIIFirstHeight (hatch)
+open Poincare4D.ActualTypeIIDescendantTrace (Desc descPiece)
+open Poincare4D.ActualTypeIIHatchMeridian (conjIf hatchMap parentSign diskU diskUinv hatchParam
+  conjIf_conjIf norm_conjIf conjIf_injective conjIf_smul diskUinv_diskU diskU_diskUinv norm_diskU norm_diskUinv
+  hatchMap_injective hatch_eq_image continuous_conjIf continuous_hatchMap continuous_diskUinv)
+
+theorem pi_gt_three'' : 3 < Real.pi := by
+  have h := Real.sin_lt (show 0 < Real.pi / 6 by positivity)
+  rw [Real.sin_pi_div_six] at h
+  linarith
+
+/-- The arc parameters of the angle `α`. -/
+def sigmaOf (b : Bool) (α : ℝ) : ℝ := if b then (9 * Real.pi - 3 / 4 - α) / 4 else (α + 3 * Real.pi - 3 / 4) / 4
+
+/-- The straight arcs I (`false`) and III (`true`) at an angle `α` in the safe range. -/
+theorem arc_at (b : Bool) {α : ℝ} (h1 : 3 / 8 + 1 / 128 ≤ α) (h2 : α < 2 * Real.pi) (ζ : ℂ) :
+    tubeChart (((sigmaOf b α : ℝ) : Real.Angle), ζ) =
+      ((α : Real.Angle), (if b then -lq else lq) +
+        (wtr : ℂ) * frameMap (if b then AIII α else AI α) b ζ) := by
+  have hπ := pi_gt_three''
+  have hW : WI α = lq := WI_of_ge h1
+  cases b
+  · have e : ΘI ((α + 3 * Real.pi - 3 / 4) / 4) = α := by unfold ΘI; ring
+    simp only [sigmaOf, Bool.false_eq_true, ↓reduceIte]
+    rw [tubeChart_arcI (by unfold sW4; linarith) (by unfold sW1; linarith), arcMap, e, hW]
+  · have e : ΘIII ((9 * Real.pi - 3 / 4 - α) / 4) = α := by unfold ΘIII; ring
+    simp only [sigmaOf, ↓reduceIte]
+    rw [tubeChart_arcIII (by unfold sW2; linarith) (by unfold sW3; linarith), arcMap, e]
+    show ((α : Real.Angle), WIII α + _) = _
+    rw [WIII, hW]
+
+theorem alpha_range (h : Bool) {φ : ℝ} (hφ : |φ| < 1) :
+    3 / 8 + 1 / 128 ≤ hatchAlpha h - φ ∧
+      15 / 128 + 33 / 4096 < hatchAlpha h - φ ∧ hatchAlpha h - φ < 2 * Real.pi - 15 / 128 - 33 / 4096 := by
+  have hπ := pi_gt_three''
+  have := abs_lt.1 hφ
+  cases h <;> simp only [hatchAlpha, Bool.false_eq_true, ↓reduceIte] <;> refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+theorem norm_W (b : Bool) {ξ : ℂ} (hξ : ‖ξ‖ ≤ 2) : ‖(if b then -lq else lq) + (wtr : ℂ) * ξ‖ ≤ 33 / 128 := by
+  have h1 : ‖(if b then -lq else lq)‖ = 1 / 4 := by cases b <;> simp [norm_lq]
+  have h2 : ‖(wtr : ℂ) * ξ‖ ≤ 1 / 128 := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg wtr_pos.le]
+    unfold wtr; nlinarith
+  calc _ ≤ ‖(if b then -lq else lq)‖ + ‖(wtr : ℂ) * ξ‖ := norm_add_le _ _
+    _ ≤ 33 / 128 := by rw [h1]; linarith
+
+theorem norm_source {n : ℕ} (k : Fin n) {v : ℂ} (hv : ‖v‖ ≤ 33 / 128) :
+    ‖childA k + childC (n := n) • v‖ ≤ 2 := by
+  have hk : (k.val : ℝ) + 1 ≤ n := by exact_mod_cast k.isLt
+  have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  rw [Poincare4D.ActualTypeIIHatchMeridian.childA_eq, Poincare4D.ActualTypeIIHatchMeridian.childC_eq]
+  calc _ ≤ ‖((2 * (k.val : ℝ) / ((n : ℝ) + 1) : ℝ) : ℂ)‖ + ‖(7 / (16 * ((n : ℝ) + 1)) : ℝ) • v‖ := norm_add_le _ _
+    _ = 2 * (k.val : ℝ) / ((n : ℝ) + 1) + 7 / (16 * ((n : ℝ) + 1)) * ‖v‖ := by
+        rw [Complex.norm_real, norm_smul, Real.norm_of_nonneg (by positivity),
+          Real.norm_of_nonneg (by positivity)]
+    _ ≤ 2 := by
+        have e : 2 * (k.val : ℝ) / ((n : ℝ) + 1) + 7 / (16 * ((n : ℝ) + 1)) * ‖v‖ =
+            (2 * (k.val : ℝ) + 7 / 16 * ‖v‖) / ((n : ℝ) + 1) := by field_simp; ring
+        rw [e, div_le_iff₀ hn]
+        nlinarith [norm_nonneg v]
+
+/-- The guard angle, with the full variable phase. -/
+theorem guard_angle (h : Bool) {n : ℕ} (sign : Fin n → Bool) (k : Fin n) {v : ℂ} (hv : ‖v‖ ≤ 2) :
+    angleH.symm ((childPhase sign k v)⁻¹ * angleH (-Poincare4D.ActualTypeIIHatchMeridian.hatchAngle h)) =
+      ((hatchAlpha h - phaseLift sign k v : ℝ) : Real.Angle) := by
+  rw [Poincare4D.ActualTypeIIHatchMeridian.angle_θ₀, ← angleH_phaseLift sign k hv]
+  apply angleH.injective
+  rw [Homeomorph.apply_symm_apply, Poincare4D.ActualDesignOpenCharts.angleH_apply,
+    Poincare4D.ActualDesignOpenCharts.angleH_apply, Poincare4D.ActualDesignOpenCharts.angleH_apply,
+    Real.Angle.coe_sub, sub_eq_neg_add, Real.Angle.toCircle_add, Real.Angle.toCircle_neg]
+  rfl
+
+theorem budget_lt_one {T : LevelTree} {D : ℕ} {w : Vertex T (D + 1)} (v₀ : Desc T D w 0)
+    (hB : phaseBudget (T.children (D + 1) v₀.val).2 < 1 ∨ T.kinkCount (D + 1) w ≤ 9) :
+    phaseBudget (T.children (D + 1) v₀.val).2 < 1 := by
+  rcases hB with hB | hB
+  · exact hB
+  · have ha : (T.children (D + 1) v₀.val).1 = w := v₀.property
+    have hn : T.kinkCount (D + 1) (T.children (D + 1) v₀.val).1 ≤ 9 := by rw [ha]; exact hB
+    exact (budget_small _ hn).2
+
+/-- **The SAME original first source piece is exactly two complete source components** (frozen
+`originalRamifiedHatchComponentTarget`). -/
+theorem ramifiedComponent_holds : originalRamifiedHatchComponentTarget := by
+  intro T D w L h v₀ a k m G K hB0
+  have : CompactSpace (closedBall (0 : ℂ) 2) := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 2)
+  have : Nonempty (closedBall (0 : ℂ) 2) := ⟨⟨0, mem_closedBall_self (by norm_num)⟩⟩
+  have : ConnectedSpace (closedBall (0 : ℂ) 2) :=
+    isConnected_iff_connectedSpace.mp ((convex_closedBall (0 : ℂ) 2).isConnected ⟨0, mem_closedBall_self (by norm_num)⟩)
+  have hB : phaseBudget k < 1 := budget_lt_one v₀ hB0
+  set s := parentSign T D w with hs
+  set u := Poincare4D.ActualTypeIIHatchMeridian.hatchAngle h with hu
+  set n := T.kinkCount (D + 1) a with hn
+  set sign := T.sign (D + 1) a with hsign
+  set A := childA k with hA
+  set c := childC (n := n) with hc
+  have hc0 : c ≠ 0 := Poincare4D.ActualDesignOpenCharts.childC_ne
+  -- the guard of a hatch point, with the variable phase
+  have hiff : ∀ z : closedBall (0 : ℂ) 2,
+      hatchMap h z ∈ K ↔
+        ((angleH.symm ((childPhase sign k (c⁻¹ • (diskU s u z - A)))⁻¹ * angleH (-u)),
+          conjIf m (c⁻¹ • (diskU s u z - A))) : Real.Angle × ℂ) ∈ tubeChart '' stageT := by
+    intro z
+    rw [(Poincare4D.ActualTypeIIHatchMeridian.successor_holds T D w L h v₀ z).2,
+      Poincare4D.ActualTypeIIHatchMeridian.guard_iff]
+  have hWinj : ∀ (b : Bool) (ξ ξ' : ℂ), (if b then -lq else lq) + (wtr : ℂ) * ξ =
+      (if b then -lq else lq) + (wtr : ℂ) * ξ' → ξ = ξ' := fun b ξ ξ' he =>
+    mul_left_cancel₀ (by exact_mod_cast wtr_pos.ne') (add_left_cancel he)
+  -- the source point of a component point
+  have hsolve : ∀ (z : closedBall (0 : ℂ) 2) (v : ℂ), c⁻¹ • (diskU s u z - A) = v →
+      (z : ℂ) = diskUinv s u (A + c • v) := by
+    intro z v he
+    rw [← he, smul_smul, mul_inv_cancel₀ hc0, one_smul, add_sub_cancel, diskUinv_diskU]
+  have hback : ∀ v : ℂ, c⁻¹ • (diskU s u (diskUinv s u (A + c • v)) - A) = v := by
+    intro v
+    rw [diskU_diskUinv, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hc0, one_smul]
+  have hKeq : K = range (G false) ∪ range (G true) := by
+    ext p
+    constructor
+    · intro hp
+      have hph : p ∈ hatch h := hp.1
+      rw [hatch_eq_image] at hph
+      obtain ⟨z₀, hz₀, rfl⟩ := hph
+      have hin := (hiff ⟨z₀, hz₀⟩).1 hp
+      set v := c⁻¹ • (diskU s u z₀ - A) with hv
+      -- the guard bounds `v`, hence the phase
+      obtain ⟨x, hx, hxy⟩ := hin
+      have hnorm : ‖v‖ ≤ 17 / 64 := by
+        have h2 := congrArg Prod.snd hxy
+        simp only at h2
+        rw [← norm_conjIf m, ← h2]
+        obtain ⟨x1, x2⟩ := x
+        exact norm_tubeChart_le_seventeen_sixtyfourths (mem_closedBall_zero_iff.1 hx.2)
+      have hφ : |phaseLift sign k v| < 1 := (phaseLift_le sign k hnorm).trans_lt hB
+      obtain ⟨hα1, hα2, hα3⟩ := alpha_range h hφ
+      set α := hatchAlpha h - phaseLift sign k v with hα
+      have hang : (tubeChart x).1 = (α : Real.Angle) := by
+        rw [hxy, guard_angle h sign k (by linarith)]
+      have hsl : tubeChart x ∈ tubeChart '' stageT ∩ {y | y.1 = (α : Real.Angle)} := ⟨⟨x, hx, rfl⟩, hang⟩
+      rw [slice_generic hα2 hα3] at hsl
+      have hπ := pi_gt_three''
+      have hα4 : α < 2 * Real.pi := by linarith
+      rcases hsl with ⟨⟨σ', ζ⟩, ⟨hσ', hζ⟩, he⟩ | ⟨⟨σ', ζ⟩, ⟨hσ', hζ⟩, he⟩
+      · have e : σ' = ((sigmaOf false α : ℝ) : Real.Angle) := hσ'
+        subst e
+        rw [arc_at false hα1 hα4, hxy] at he
+        have h2 := congrArg Prod.snd he
+        simp only [Bool.false_eq_true, ↓reduceIte] at h2
+        refine Or.inl ⟨⟨frameMap (AI α) false ζ, by
+          rw [mem_closedBall_zero_iff, norm_frameMap]; exact mem_closedBall_zero_iff.1 hζ⟩, ?_⟩
+        show hatchMap h (diskUinv s u (A + c • conjIf m (lq + (wtr : ℂ) * frameMap (AI α) false ζ))) = _
+        rw [h2, conjIf_conjIf, ← hsolve ⟨z₀, hz₀⟩ v hv.symm]
+      · have e : σ' = ((sigmaOf true α : ℝ) : Real.Angle) := hσ'
+        subst e
+        rw [arc_at true hα1 hα4, hxy] at he
+        have h2 := congrArg Prod.snd he
+        simp only [↓reduceIte] at h2
+        refine Or.inr ⟨⟨frameMap (AIII α) true ζ, by
+          rw [mem_closedBall_zero_iff, norm_frameMap]; exact mem_closedBall_zero_iff.1 hζ⟩, ?_⟩
+        show hatchMap h (diskUinv s u (A + c • conjIf m (-lq + (wtr : ℂ) * frameMap (AIII α) true ζ))) = _
+        rw [h2, conjIf_conjIf, ← hsolve ⟨z₀, hz₀⟩ v hv.symm]
+    · have hmem : ∀ (b : Bool) (ξ : closedBall (0 : ℂ) 2), G b ξ ∈ K := by
+        intro b ξ
+        set W := (if b then -lq else lq) + (wtr : ℂ) * ξ with hW
+        set v := conjIf m W with hv
+        have hvW : ‖v‖ ≤ 33 / 128 := by rw [hv, norm_conjIf]; exact norm_W b (mem_closedBall_zero_iff.1 ξ.2)
+        have hz2 : ‖diskUinv s u (A + c • v)‖ ≤ 2 := by rw [norm_diskUinv]; exact norm_source k hvW
+        have hk := (hiff ⟨_, mem_closedBall_zero_iff.2 hz2⟩).2
+        apply hk
+        simp only
+        rw [hback v]
+        have hφ : |phaseLift sign k v| < 1 := (phaseLift_le sign k (by linarith)).trans_lt hB
+        obtain ⟨hα1, hα2, hα3⟩ := alpha_range h hφ
+        have hπ := pi_gt_three''
+        rw [guard_angle h sign k (by linarith)]
+        set α := hatchAlpha h - phaseLift sign k v with hα
+        refine ⟨((sigmaOf b α : ℝ), if b then frameInv (AIII α) true ξ else frameInv (AI α) false ξ),
+          ⟨mem_univ _, ?_⟩, ?_⟩
+        · rw [mem_closedBall_zero_iff]
+          cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, norm_frameInv] <;>
+            exact mem_closedBall_zero_iff.1 ξ.2
+        · rw [arc_at b hα1 (by linarith), hv, conjIf_conjIf, hW]
+          cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, frameMap_frameInv]
+      rintro (⟨ξ, rfl⟩ | ⟨ξ, rfl⟩)
+      · exact hmem false ξ
+      · exact hmem true ξ
+  -- continuity, injectivity, embeddings
+  have hcont : ∀ b : Bool, Continuous (G b) := fun b =>
+    (continuous_hatchMap h).comp ((continuous_diskUinv s u).comp (continuous_const.add
+      (((continuous_conjIf m).comp (continuous_const.add (continuous_const.mul continuous_subtype_val))).const_smul c)))
+  have hcore : ∀ (b b' : Bool) (ξ ξ' : closedBall (0 : ℂ) 2), G b ξ = G b' ξ' →
+      (if b then -lq else lq) + (wtr : ℂ) * ξ = (if b' then -lq else lq) + (wtr : ℂ) * ξ' := by
+    intro b b' ξ ξ' he
+    have e1 := hatchMap_injective h he
+    have e2 := congrArg (diskU s u) e1
+    rw [diskU_diskUinv, diskU_diskUinv] at e2
+    have e3 := add_left_cancel e2
+    have e4 := congrArg (fun X : ℂ => c⁻¹ • X) e3
+    simp only [smul_smul, inv_mul_cancel₀ hc0, one_smul] at e4
+    exact conjIf_injective m e4
+  have hinj : ∀ b : Bool, Function.Injective (G b) := fun b ξ ξ' he =>
+    Subtype.ext (hWinj b ξ ξ' (hcore b b ξ ξ' he))
+  have hemb : ∀ b : Bool, IsClosedEmbedding (G b) := fun b => (hcont b).isClosedEmbedding (hinj b)
+  have hdisj : Disjoint (range (G false)) (range (G true)) := by
+    rw [Set.disjoint_left]
+    rintro _ ⟨ξ, rfl⟩ ⟨ξ', he⟩
+    have e := hcore true false ξ' ξ he
+    simp only [↓reduceIte, Bool.false_eq_true] at e
+    have h2 : (2 : ℂ) * lq = (wtr : ℂ) * ((ξ' : ℂ) - ξ) := by linear_combination -e
+    have hn2 := congrArg norm h2
+    rw [norm_mul, norm_mul, norm_lq, Complex.norm_real, Real.norm_of_nonneg wtr_pos.le] at hn2
+    have hb : ‖(ξ' : ℂ) - ξ‖ ≤ 4 := (norm_sub_le _ _).trans (by
+      linarith [mem_closedBall_zero_iff.1 ξ.2, mem_closedBall_zero_iff.1 ξ'.2])
+    norm_num at hn2
+    unfold wtr at hn2
+    nlinarith
+  have hclosed : ∀ b : Bool, IsClosed (range (G b)) := fun b => (isCompact_range (hcont b)).isClosed
+  have hcomp : ∀ b b' : Bool, Disjoint (range (G b)) (range (G b')) → K = range (G b) ∪ range (G b') →
+      ∀ p ∈ range (G b), connectedComponentIn K p = range (G b) := by
+    intro b b' hd hK p hp
+    have hpK : p ∈ K := hK ▸ Or.inl hp
+    apply Subset.antisymm
+    · have hpre := isPreconnected_connectedComponentIn (F := K) (x := p)
+      rcases isPreconnected_iff_subset_of_disjoint_closed.1 hpre (range (G b)) (range (G b')) (hclosed b)
+          (hclosed b') (hK ▸ connectedComponentIn_subset K p)
+          (by rw [Set.disjoint_iff_inter_eq_empty.1 hd, inter_empty]) with h1 | h1
+      · exact h1
+      · exact absurd (h1 (mem_connectedComponentIn hpK)) (Set.disjoint_left.1 hd hp)
+    · exact (isConnected_range (hcont b)).isPreconnected.subset_connectedComponentIn hp
+        (hK ▸ subset_union_left)
+  have hKeq' : K = range (G true) ∪ range (G false) := by rw [hKeq, union_comm]
+  exact ⟨hKeq, range_nonempty _, range_nonempty _, isCompact_range (hcont false), isCompact_range (hcont true),
+    isConnected_range (hcont false), isConnected_range (hcont true), hdisj, hemb false, hemb true,
+    hcomp false true hdisj hKeq, hcomp true false hdisj.symm hKeq'⟩
+
+end Poincare4D.ActualTypeIIRamifiedHatch

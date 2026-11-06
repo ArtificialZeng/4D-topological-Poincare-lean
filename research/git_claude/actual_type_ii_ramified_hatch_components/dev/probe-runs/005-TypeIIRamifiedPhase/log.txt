@@ -1,0 +1,45 @@
+TypeIIRamifiedPhase.lean:138:8: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TypeIIRamifiedPhase.lean:138:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+TypeIIRamifiedPhase.lean:140:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑ε * ‖dFac k ℓ v‖⁻¹ • dFac k ℓ v
+in the target expression
+  (↑ε * ↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k ℓ ⋯) ⟨4 • v, hu⟩)) ^
+      phaseExponent (sign ℓ) =
+    (‖dFac k ℓ v‖⁻¹ • dFac k ℓ v) ^ phaseExponent (sign ℓ)
+
+case neg
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+v : ℂ
+hv : ‖v‖ ≤ 2
+hu : 4 • v ∈ closedBall 0 (FiniteKinkPorts.outerRadius 1)
+hcoe : ∀ (f : Fin n → Circle), ↑(∏ i, f i) = ∏ i, ↑(f i)
+ℓ : Fin n
+x✝ : ℓ ∈ Finset.univ
+hℓ : ¬ℓ = k
+ε : ℝ
+hε : ε ^ 2 = 1
+heq : ‖↑(4 * (↑↑k - ↑↑ℓ)) + (7 / 8) • v‖⁻¹ • (↑(4 * (↑↑k - ↑↑ℓ)) + (7 / 8) • v) = ↑ε * ‖dFac k ℓ v‖⁻¹ • dFac k ℓ v
+⊢ (↑ε * ↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k ℓ ⋯) ⟨4 • v, hu⟩)) ^
+      phaseExponent (sign ℓ) =
+    (‖dFac k ℓ v‖⁻¹ • dFac k ℓ v) ^ phaseExponent (sign ℓ)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k ℓ ⋯) ⟨4 • v, hu⟩
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k ℓ ⋯) ⟨4 • v, hu⟩)
+
+exit=1 killed=None peak_rss_kb=3898608 secs=10 run=005-TypeIIRamifiedPhase

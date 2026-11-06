@@ -1,0 +1,228 @@
+TypeIIRamifiedComponents.lean:92:79: error: No goals to be solved
+TypeIIRamifiedComponents.lean:117:23: warning: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TypeIIRamifiedComponents.lean:157:98: error: unsolved goals
+case false
+h s m : Bool
+A : ℂ
+c : ℝ
+hc0 : c ≠ 0
+Φ : ℂ → Circle
+φ : ℂ → ℝ
+hsrc : ∀ (v : ℂ), ‖v‖ ≤ 33 / 128 → ‖A + c • v‖ ≤ 2
+hlift : ∀ (v : ℂ), ‖v‖ ≤ 2 → angleH ↑(φ v) = Φ v
+hbud : ∀ (v : ℂ), ‖v‖ ≤ 17 / 64 → |φ v| < 1
+ξ : ℂ
+hξ : ‖ξ‖ ≤ 2
+hπ : 3 < Real.pi
+v : ℂ := conjIf m ((if false = true then -lq else lq) + ↑wtr * ξ)
+z : ℂ := diskUinv s (hatchAngle h) (A + c • v)
+α : ℝ := hatchAlpha h - φ v
+ζ : ℂ := if false = true then frameInv (AIII α) true ξ else frameInv (AI α) false ξ
+hvW : ‖v‖ ≤ 33 / 128
+hz2 : ‖z‖ ≤ 2
+hζ : ‖ζ‖ ≤ 2
+hφ : |φ v| < 1
+hα1 : 3 / 8 + 1 / 128 ≤ hatchAlpha h - φ v
+hα2 : 15 / 128 + 33 / 4096 < hatchAlpha h - φ v
+hα3 : hatchAlpha h - φ v < 2 * Real.pi - 15 / 128 - 33 / 4096
+⊢ (↑(hatchAlpha h - φ v), lq + ↑wtr * frameMap (AI (hatchAlpha h - φ v)) false (frameInv (AI α) false ξ)) =
+    (↑α, lq + ↑wtr * ξ)
+
+case true
+h s m : Bool
+A : ℂ
+c : ℝ
+hc0 : c ≠ 0
+Φ : ℂ → Circle
+φ : ℂ → ℝ
+hsrc : ∀ (v : ℂ), ‖v‖ ≤ 33 / 128 → ‖A + c • v‖ ≤ 2
+hlift : ∀ (v : ℂ), ‖v‖ ≤ 2 → angleH ↑(φ v) = Φ v
+hbud : ∀ (v : ℂ), ‖v‖ ≤ 17 / 64 → |φ v| < 1
+ξ : ℂ
+hξ : ‖ξ‖ ≤ 2
+hπ : 3 < Real.pi
+v : ℂ := conjIf m ((if true = true then -lq else lq) + ↑wtr * ξ)
+z : ℂ := diskUinv s (hatchAngle h) (A + c • v)
+α : ℝ := hatchAlpha h - φ v
+ζ : ℂ := if true = true then frameInv (AIII α) true ξ else frameInv (AI α) false ξ
+hvW : ‖v‖ ≤ 33 / 128
+hz2 : ‖z‖ ≤ 2
+hζ : ‖ζ‖ ≤ 2
+hφ : |φ v| < 1
+hα1 : 3 / 8 + 1 / 128 ≤ hatchAlpha h - φ v
+hα2 : 15 / 128 + 33 / 4096 < hatchAlpha h - φ v
+hα3 : hatchAlpha h - φ v < 2 * Real.pi - 15 / 128 - 33 / 4096
+⊢ (↑(hatchAlpha h - φ v), -lq + ↑wtr * frameMap (AIII (hatchAlpha h - φ v)) true (frameInv (AIII α) true ξ)) =
+    (↑α, -lq + ↑wtr * ξ)
+TypeIIRamifiedComponents.lean:159:62: warning: This simp argument is unused:
+  frameMap_frameInv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ζ, Bool.false_eq_true, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TypeIIRamifiedComponents.lean:226:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  conjIf m (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+in the target expression
+  hatchMap h
+      (diskUinv s (hatchAngle h)
+        (A +
+          c •
+            conjIf m (lq + ↑wtr * frameMap (AI (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) false ζ))) =
+    hatchMap h z₀
+
+case mp.inl
+h s m : Bool
+A : ℂ
+c : ℝ
+hc0 : c ≠ 0
+Φ : ℂ → Circle
+φ : ℂ → ℝ
+hsrc : ∀ (v : ℂ), ‖v‖ ≤ 33 / 128 → ‖A + c • v‖ ≤ 2
+hlift : ∀ (v : ℂ), ‖v‖ ≤ 2 → angleH ↑(φ v) = Φ v
+hbud : ∀ (v : ℂ), ‖v‖ ≤ 17 / 64 → |φ v| < 1
+K : Set (ℝ × ℝ)
+hKsub : K ⊆ hatch h
+hK :
+  ∀ (z : ↑(closedBall 0 2)),
+    hatchMap h ↑z ∈ K ↔
+      (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑z - A)))⁻¹ * angleH (-hatchAngle h)),
+          conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑z - A))) ∈
+        ↑tubeChart '' stageT
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun b ξ => hatchMap h (diskUinv s (hatchAngle h) (A + c • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+hWinj :
+  ∀ (b : Bool) (ξ ξ' : ℂ),
+    (if b = true then -lq else lq) + ↑wtr * ξ = (if b = true then -lq else lq) + ↑wtr * ξ' → ξ = ξ'
+z₀ : ℂ
+hz₀ : z₀ ∈ closedBall 0 2
+hp : hatchMap h z₀ ∈ K
+x : Real.Angle × ℂ
+hx : x ∈ stageT
+hxy :
+  ↑tubeChart x =
+    (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))⁻¹ * angleH (-hatchAngle h)),
+      conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))
+hnorm : ‖c⁻¹ • (diskU s (hatchAngle h) z₀ - A)‖ ≤ 17 / 64
+hφ : |φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))| < 1
+hα1 : 3 / 8 + 1 / 128 ≤ hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+hα2 : 15 / 128 + 33 / 4096 < hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+hα3 : hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)) < 2 * Real.pi - 15 / 128 - 33 / 4096
+hang : (↑tubeChart x).1 = ↑(hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))
+hπ : 3 < Real.pi
+hα4 : hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)) < 2 * Real.pi
+hsrcpt : z₀ = diskUinv s (hatchAngle h) (A + c • c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+ζ : ℂ
+he :
+  (↑(hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))),
+      (if false = true then -lq else lq) +
+        ↑wtr *
+          frameMap
+            (if false = true then AIII (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))
+            else AI (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))))
+            false ζ) =
+    (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))⁻¹ * angleH (-hatchAngle h)),
+      conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))
+hσ' :
+  (↑(sigmaOf false (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))), ζ).1 ∈
+    {↑((hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)) + 3 * Real.pi - 3 / 4) / 4)}
+hζ : (↑(sigmaOf false (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))), ζ).2 ∈ closedBall 0 2
+h2 :
+  lq + ↑wtr * frameMap (AI (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) false ζ =
+    conjIf m (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+⊢ hatchMap h
+      (diskUinv s (hatchAngle h)
+        (A +
+          c •
+            conjIf m (lq + ↑wtr * frameMap (AI (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) false ζ))) =
+    hatchMap h z₀
+TypeIIRamifiedComponents.lean:237:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  conjIf m (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+in the target expression
+  hatchMap h
+      (diskUinv s (hatchAngle h)
+        (A +
+          c •
+            conjIf m
+              (-lq + ↑wtr * frameMap (AIII (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) true ζ))) =
+    hatchMap h z₀
+
+case mp.inr
+h s m : Bool
+A : ℂ
+c : ℝ
+hc0 : c ≠ 0
+Φ : ℂ → Circle
+φ : ℂ → ℝ
+hsrc : ∀ (v : ℂ), ‖v‖ ≤ 33 / 128 → ‖A + c • v‖ ≤ 2
+hlift : ∀ (v : ℂ), ‖v‖ ≤ 2 → angleH ↑(φ v) = Φ v
+hbud : ∀ (v : ℂ), ‖v‖ ≤ 17 / 64 → |φ v| < 1
+K : Set (ℝ × ℝ)
+hKsub : K ⊆ hatch h
+hK :
+  ∀ (z : ↑(closedBall 0 2)),
+    hatchMap h ↑z ∈ K ↔
+      (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑z - A)))⁻¹ * angleH (-hatchAngle h)),
+          conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑z - A))) ∈
+        ↑tubeChart '' stageT
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun b ξ => hatchMap h (diskUinv s (hatchAngle h) (A + c • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+hWinj :
+  ∀ (b : Bool) (ξ ξ' : ℂ),
+    (if b = true then -lq else lq) + ↑wtr * ξ = (if b = true then -lq else lq) + ↑wtr * ξ' → ξ = ξ'
+z₀ : ℂ
+hz₀ : z₀ ∈ closedBall 0 2
+hp : hatchMap h z₀ ∈ K
+x : Real.Angle × ℂ
+hx : x ∈ stageT
+hxy :
+  ↑tubeChart x =
+    (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))⁻¹ * angleH (-hatchAngle h)),
+      conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))
+hnorm : ‖c⁻¹ • (diskU s (hatchAngle h) z₀ - A)‖ ≤ 17 / 64
+hφ : |φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))| < 1
+hα1 : 3 / 8 + 1 / 128 ≤ hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+hα2 : 15 / 128 + 33 / 4096 < hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+hα3 : hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)) < 2 * Real.pi - 15 / 128 - 33 / 4096
+hang : (↑tubeChart x).1 = ↑(hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))
+hπ : 3 < Real.pi
+hα4 : hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)) < 2 * Real.pi
+hsrcpt : z₀ = diskUinv s (hatchAngle h) (A + c • c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+ζ : ℂ
+he :
+  (↑(hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))),
+      (if true = true then -lq else lq) +
+        ↑wtr *
+          frameMap
+            (if true = true then AIII (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))
+            else AI (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))))
+            true ζ) =
+    (angleH.symm ((Φ (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))⁻¹ * angleH (-hatchAngle h)),
+      conjIf m (c⁻¹ • (diskU s (hatchAngle h) ↑⟨z₀, hz₀⟩ - A)))
+hσ' :
+  (↑(sigmaOf true (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))), ζ).1 ∈
+    {↑((9 * Real.pi - 3 / 4 - (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) / 4)}
+hζ : (↑(sigmaOf true (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))), ζ).2 ∈ closedBall 0 2
+h2 :
+  -lq + ↑wtr * frameMap (AIII (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) true ζ =
+    conjIf m (c⁻¹ • (diskU s (hatchAngle h) z₀ - A))
+⊢ hatchMap h
+      (diskUinv s (hatchAngle h)
+        (A +
+          c •
+            conjIf m
+              (-lq + ↑wtr * frameMap (AIII (hatchAlpha h - φ (c⁻¹ • (diskU s (hatchAngle h) z₀ - A)))) true ζ))) =
+    hatchMap h z₀
+
+exit=1 killed=None peak_rss_kb=3889792 secs=9 run=009-TypeIIRamifiedComponents

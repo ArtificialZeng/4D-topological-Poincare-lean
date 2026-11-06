@@ -1,0 +1,170 @@
+TypeIIRamifiedComponents.lean:90:79: error: No goals to be solved
+TypeIIRamifiedComponents.lean:134:89: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k✝ : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k✝ ^^ true
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun b ξ =>
+    hatchMap h
+      (diskUinv (parentSign T D w) (ActualTypeIIHatchMeridian.hatchAngle h)
+        (childA k✝ + childC • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+hB0 : phaseBudget k✝ < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+hB : phaseBudget k✝ < 1
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : Real.Angle := ActualTypeIIHatchMeridian.hatchAngle h
+hu : u = ActualTypeIIHatchMeridian.hatchAngle h
+n : ℕ := T.kinkCount (D + 1) a
+k : Fin n
+hn : n = T.kinkCount (D + 1) a
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+hsign : sign = T.sign (D + 1) a
+A : ℂ := childA k
+hA : A = childA k
+c : ℝ := childC
+hc : c = childC
+hc0 : c ≠ 0
+z : ↑(closedBall 0 2)
+⊢ (angleH.symm
+          ((childPhase (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                (childC⁻¹ •
+                  (diskU (parentSign T D w) (ActualTypeIIHatchMeridian.hatchAngle h) ↑z -
+                    childA ((T.children (D + 1)) ↑v₀).snd)))⁻¹ *
+            angleH (-ActualTypeIIHatchMeridian.hatchAngle h)),
+        conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+          (childC⁻¹ •
+            (diskU (parentSign T D w) (ActualTypeIIHatchMeridian.hatchAngle h) ↑z -
+              childA ((T.children (D + 1)) ↑v₀).snd))) ∈
+      ↑tubeChart '' stageT ↔
+    (angleH.symm ((childPhase sign k (c⁻¹ • (diskU s u ↑z - A)))⁻¹ * angleH (-u)),
+        conjIf m (c⁻¹ • (diskU s u ↑z - A))) ∈
+      ↑tubeChart '' stageT
+TypeIIRamifiedComponents.lean:166:81: error: Application type mismatch: The argument
+  hB
+has type
+  phaseBudget k✝ < 1
+but is expected to have type
+  phaseBudget k < 1
+in the application
+  LE.le.trans_lt (phaseLift_le sign k hnorm) hB
+TypeIIRamifiedComponents.lean:183:8: error: 'show' tactic failed, pattern
+  hatchMap h (diskUinv s u (A + c • conjIf m (lq + ↑wtr * frameMap (AI α) false ζ))) = ?m.950
+is not definitionally equal to target
+  G false ⟨frameMap (AI α) false ζ, ⋯⟩ = hatchMap h z₀
+TypeIIRamifiedComponents.lean:192:8: error: 'show' tactic failed, pattern
+  hatchMap h (diskUinv s u (A + c • conjIf m (-lq + ↑wtr * frameMap (AIII α) true ζ))) = ?m.1034
+is not definitionally equal to target
+  G true ⟨frameMap (AIII α) true ζ, ⋯⟩ = hatchMap h z₀
+TypeIIRamifiedComponents.lean:201:8: error: Tactic `apply` failed: could not unify the conclusion of `hk`
+  hatchMap h ↑⟨diskUinv s u (A + c • v), ⋯⟩ ∈ K
+with the goal
+  G b ξ ∈ K
+
+Note: The full type of `hk` is
+  (angleH.symm ((childPhase sign k (c⁻¹ • (diskU s u ↑⟨diskUinv s u (A + c • v), ⋯⟩ - A)))⁻¹ * angleH (-u)),
+        conjIf m (c⁻¹ • (diskU s u ↑⟨diskUinv s u (A + c • v), ⋯⟩ - A))) ∈
+      ↑tubeChart '' stageT →
+    hatchMap h ↑⟨diskUinv s u (A + c • v), ⋯⟩ ∈ K
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k✝ : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k✝ ^^ true
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun b ξ =>
+    hatchMap h
+      (diskUinv (parentSign T D w) (ActualTypeIIHatchMeridian.hatchAngle h)
+        (childA k✝ + childC • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+hB0 : phaseBudget k✝ < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+hB : phaseBudget k✝ < 1
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : Real.Angle := ActualTypeIIHatchMeridian.hatchAngle h
+hu : u = ActualTypeIIHatchMeridian.hatchAngle h
+n : ℕ := T.kinkCount (D + 1) a
+k : Fin n
+hn : n = T.kinkCount (D + 1) a
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+hsign : sign = T.sign (D + 1) a
+A : ℂ := childA k
+hA : A = childA k
+c : ℝ := childC
+hc : c = childC
+hc0 : c ≠ 0
+hiff :
+  ∀ (z : ↑(closedBall 0 2)),
+    hatchMap h ↑z ∈ K ↔
+      (angleH.symm ((childPhase sign k (c⁻¹ • (diskU s u ↑z - A)))⁻¹ * angleH (-u)),
+          conjIf m (c⁻¹ • (diskU s u ↑z - A))) ∈
+        ↑tubeChart '' stageT
+hWinj :
+  ∀ (b : Bool) (ξ ξ' : ℂ),
+    (if b = true then -lq else lq) + ↑wtr * ξ = (if b = true then -lq else lq) + ↑wtr * ξ' → ξ = ξ'
+hsolve : ∀ (z : ↑(closedBall 0 2)) (v : ℂ), c⁻¹ • (diskU s u ↑z - A) = v → ↑z = diskUinv s u (A + c • v)
+hback : ∀ (v : ℂ), c⁻¹ • (diskU s u (diskUinv s u (A + c • v)) - A) = v
+p : ℝ × ℝ
+b : Bool
+ξ : ↑(closedBall 0 2)
+W : ℂ := (if b = true then -lq else lq) + ↑wtr * ↑ξ
+hW : W = (if b = true then -lq else lq) + ↑wtr * ↑ξ
+v : ℂ := conjIf m W
+hv : v = conjIf m W
+hvW : ‖v‖ ≤ 33 / 128
+hz2 : ‖diskUinv s u (A + c • v)‖ ≤ 2
+hk :
+  (angleH.symm ((childPhase sign k (c⁻¹ • (diskU s u ↑⟨diskUinv s u (A + c • v), ⋯⟩ - A)))⁻¹ * angleH (-u)),
+        conjIf m (c⁻¹ • (diskU s u ↑⟨diskUinv s u (A + c • v), ⋯⟩ - A))) ∈
+      ↑tubeChart '' stageT →
+    hatchMap h ↑⟨diskUinv s u (A + c • v), ⋯⟩ ∈ K
+⊢ G b ξ ∈ K
+TypeIIRamifiedComponents.lean:232:29: error: Application type mismatch: The argument
+  e4
+has type
+  (c⁻¹ * childC) • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ) =
+    (c⁻¹ * childC) • conjIf m ((if b' = true then -lq else lq) + ↑wtr * ↑ξ')
+but is expected to have type
+  conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ) = conjIf m ((if b' = true then -lq else lq) + ↑wtr * ↑ξ')
+in the application
+  conjIf_injective m e4
+TypeIIRamifiedComponents.lean:244:37: error: Ambiguous term
+  norm_sub_le
+Possible interpretations:
+  _root_.norm_sub_le ?m.1553 ?m.1554 : ‖?m.1553 - ?m.1554‖ ≤ ‖?m.1553‖ + ‖?m.1554‖
+  
+  BingShrinking.Whitehead.norm_sub_le ?m.1551
+    ?m.1554 : ∀ (p : Ambient), ‖p.1 - ?m.1551‖ ≤ ?m.1552 * boxNorm ?m.1551 ?m.1552 ?m.1553 p
+TypeIIRamifiedComponents.lean:231:26: warning: This simp argument is unused:
+  inv_mul_cancel₀ hc0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_smul, one_smul] at e4
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TypeIIRamifiedComponents.lean:231:47: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_smul, inv_mul_cancel₀ hc0] at e4
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3882512 secs=6 run=008-TypeIIRamifiedComponents

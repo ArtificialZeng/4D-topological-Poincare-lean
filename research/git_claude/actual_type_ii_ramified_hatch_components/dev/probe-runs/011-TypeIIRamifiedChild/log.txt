@@ -1,0 +1,681 @@
+TypeIIRamifiedChild.lean:59:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑tubeChart.symm (↑tubeChart (↑σ, ζ))
+in the target expression
+  ‖(↑tubeChart.symm
+          (↑tubeChart
+            (↑(sigmaOf b
+                  (hatchAlpha h -
+                    phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+              if b = true then
+                frameInv
+                  (AIII
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  true ↑ξ
+              else
+                frameInv
+                  (AI
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  false ↑ξ))).2‖ ≤
+    2
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+m : Bool := sign k ^^ true
+hB0 : phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+b : Bool
+ξ : ↑(closedBall 0 2)
+v : ℂ := conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)
+z : ℂ := diskUinv (parentSign T D w) (hatchAngle h) (childA k + childC • v)
+α : ℝ := hatchAlpha h - phaseLift sign k v
+σ : ℝ := if b = true then (9 * Real.pi - 3 / 4 - α) / 4 else (α + 3 * Real.pi - 3 / 4) / 4
+ζ : ℂ := if b = true then frameInv (AIII α) true ↑ξ else frameInv (AI α) false ↑ξ
+c : ℂ := conjIf (sign k) (↑(angleH ↑σ ^ 2)⁻¹ * ζ)
+hB : phaseBudget ((T.children (D + 1)) ↑v₀).snd < 1
+hz2 :
+  ‖diskUinv (parentSign T D w) (hatchAngle h)
+        (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))‖ ≤
+    2
+hζ :
+  ‖if b = true then
+        frameInv
+          (AIII
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+          true ↑ξ
+      else
+        frameInv
+          (AI (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+          false ↑ξ‖ ≤
+    2
+harc :
+  ↑tubeChart
+      (↑(sigmaOf b
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+        if b = true then
+          frameInv
+            (AIII
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            true ↑ξ
+        else
+          frameInv
+            (AI
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            false ↑ξ) =
+    (↑(hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))),
+      conjIf (sign k ^^ true) (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+hy :
+  (angleH.symm
+        ((childPhase sign k
+              (childC⁻¹ •
+                (diskU (parentSign T D w) (hatchAngle h)
+                    (diskUinv (parentSign T D w) (hatchAngle h)
+                      (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))) -
+                  childA k)))⁻¹ *
+          angleH (-hatchAngle h)),
+      conjIf (sign k ^^ true)
+        (childC⁻¹ •
+          (diskU (parentSign T D w) (hatchAngle h)
+              (diskUinv (parentSign T D w) (hatchAngle h)
+                (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))) -
+            childA k))) =
+    ↑tubeChart
+      (↑(sigmaOf b
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+        if b = true then
+          frameInv
+            (AIII
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            true ↑ξ
+        else
+          frameInv
+            (AI
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            false ↑ξ)
+hsrc : (↑σ, ζ) ∈ tubeChart.source
+hc : ‖c‖ ≤ 2
+zB : ↑(closedBall 0 2) := ⟨z, ⋯⟩
+hguard :
+  hatchMap h ↑zB ∈ descPiece T D w L 0 (h, v₀) ↔
+    (angleH.symm
+            ((childPhase (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                  (childC⁻¹ •
+                    (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))⁻¹ *
+              angleH (-hatchAngle h)),
+          conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+            (childC⁻¹ • (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd))) ∈
+        tubeChart.target ∧
+      ‖(↑tubeChart.symm
+              (angleH.symm
+                  ((childPhase (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                        (childC⁻¹ •
+                          (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))⁻¹ *
+                    angleH (-hatchAngle h)),
+                conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                  (childC⁻¹ •
+                    (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))).2‖ ≤
+        2
+hmem : hatchMap h z ∈ descPiece T D w L 0 (h, v₀)
+hinv :
+  ↑tubeChart
+        (↑(sigmaOf b
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+          if b = true then
+            frameInv
+              (AIII
+                (hatchAlpha h -
+                  phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+              true ↑ξ
+          else
+            frameInv
+              (AI
+                (hatchAlpha h -
+                  phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+              false ↑ξ) ∈
+      tubeChart.target →
+    ‖(↑tubeChart.symm
+              (↑tubeChart
+                (↑(sigmaOf b
+                      (hatchAlpha h -
+                        phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                  if b = true then
+                    frameInv
+                      (AIII
+                        (hatchAlpha h -
+                          phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                      true ↑ξ
+                  else
+                    frameInv
+                      (AI
+                        (hatchAlpha h -
+                          phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                      false ↑ξ))).2‖ ≤
+        2 →
+      ‖childC⁻¹ • (diskU (parentSign T D w) (hatchAngle h) z - childA k)‖ ≤ 2 ∧
+        ‖conjIf (sign k)
+                (↑(angleH
+                          (↑tubeChart.symm
+                              (↑tubeChart
+                                (↑(sigmaOf b
+                                      (hatchAlpha h -
+                                        phaseLift sign k
+                                          (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                                  if b = true then
+                                    frameInv
+                                      (AIII
+                                        (hatchAlpha h -
+                                          phaseLift sign k
+                                            (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                      true ↑ξ
+                                  else
+                                    frameInv
+                                      (AI
+                                        (hatchAlpha h -
+                                          phaseLift sign k
+                                            (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                      false ↑ξ))).1 ^
+                        2)⁻¹ *
+                  (↑tubeChart.symm
+                      (↑tubeChart
+                        (↑(sigmaOf b
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                          if b = true then
+                            frameInv
+                              (AIII
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              true ↑ξ
+                          else
+                            frameInv
+                              (AI
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              false ↑ξ))).2)‖ =
+            ‖(↑tubeChart.symm
+                  (↑tubeChart
+                    (↑(sigmaOf b
+                          (hatchAlpha h -
+                            phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                      if b = true then
+                        frameInv
+                          (AIII
+                            (hatchAlpha h -
+                              phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                          true ↑ξ
+                      else
+                        frameInv
+                          (AI
+                            (hatchAlpha h -
+                              phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                          false ↑ξ))).2‖ ∧
+          ∃ b_1,
+            b_1.1 =
+                -(↑tubeChart.symm
+                      (↑tubeChart
+                        (↑(sigmaOf b
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                          if b = true then
+                            frameInv
+                              (AIII
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              true ↑ξ
+                          else
+                            frameInv
+                              (AI
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              false ↑ξ))).1 ∧
+              ↑b_1.2 =
+                  conjIf (sign k)
+                    (↑(angleH
+                              (↑tubeChart.symm
+                                  (↑tubeChart
+                                    (↑(sigmaOf b
+                                          (hatchAlpha h -
+                                            phaseLift sign k
+                                              (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                                      if b = true then
+                                        frameInv
+                                          (AIII
+                                            (hatchAlpha h -
+                                              phaseLift sign k
+                                                (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                          true ↑ξ
+                                      else
+                                        frameInv
+                                          (AI
+                                            (hatchAlpha h -
+                                              phaseLift sign k
+                                                (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                          false ↑ξ))).1 ^
+                            2)⁻¹ *
+                      (↑tubeChart.symm
+                          (↑tubeChart
+                            (↑(sigmaOf b
+                                  (hatchAlpha h -
+                                    phaseLift sign k
+                                      (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                              if b = true then
+                                frameInv
+                                  (AIII
+                                    (hatchAlpha h -
+                                      phaseLift sign k
+                                        (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                  true ↑ξ
+                              else
+                                frameInv
+                                  (AI
+                                    (hatchAlpha h -
+                                      phaseLift sign k
+                                        (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                  false ↑ξ))).2) ∧
+                toPair (stdPattern sign k b_1) = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z) ∧
+                  ∀ (b' : Parameters),
+                    toPair (stdPattern sign k b') = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z) →
+                      b' = b_1
+hx : ↑tubeChart.symm (↑tubeChart (↑σ, ζ)) = (↑σ, ζ)
+hyT : ↑tubeChart (↑σ, ζ) ∈ tubeChart.target
+⊢ ‖(↑tubeChart.symm
+          (↑tubeChart
+            (↑(sigmaOf b
+                  (hatchAlpha h -
+                    phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+              if b = true then
+                frameInv
+                  (AIII
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  true ↑ξ
+              else
+                frameInv
+                  (AI
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  false ↑ξ))).2‖ ≤
+    2
+TypeIIRamifiedChild.lean:60:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑tubeChart.symm (↑tubeChart (↑σ, ζ))
+in the target expression
+  p.1 =
+    -(↑tubeChart.symm
+          (↑tubeChart
+            (↑(sigmaOf b
+                  (hatchAlpha h -
+                    phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+              if b = true then
+                frameInv
+                  (AIII
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  true ↑ξ
+              else
+                frameInv
+                  (AI
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  false ↑ξ))).1
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+m : Bool := sign k ^^ true
+hB0 : phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+b : Bool
+ξ : ↑(closedBall 0 2)
+v : ℂ := conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)
+z : ℂ := diskUinv (parentSign T D w) (hatchAngle h) (childA k + childC • v)
+α : ℝ := hatchAlpha h - phaseLift sign k v
+σ : ℝ := if b = true then (9 * Real.pi - 3 / 4 - α) / 4 else (α + 3 * Real.pi - 3 / 4) / 4
+ζ : ℂ := if b = true then frameInv (AIII α) true ↑ξ else frameInv (AI α) false ↑ξ
+c : ℂ := conjIf (sign k) (↑(angleH ↑σ ^ 2)⁻¹ * ζ)
+hB : phaseBudget ((T.children (D + 1)) ↑v₀).snd < 1
+hz2 :
+  ‖diskUinv (parentSign T D w) (hatchAngle h)
+        (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))‖ ≤
+    2
+hζ :
+  ‖if b = true then
+        frameInv
+          (AIII
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+          true ↑ξ
+      else
+        frameInv
+          (AI (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+          false ↑ξ‖ ≤
+    2
+harc :
+  ↑tubeChart
+      (↑(sigmaOf b
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+        if b = true then
+          frameInv
+            (AIII
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            true ↑ξ
+        else
+          frameInv
+            (AI
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            false ↑ξ) =
+    (↑(hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))),
+      conjIf (sign k ^^ true) (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+hy :
+  (angleH.symm
+        ((childPhase sign k
+              (childC⁻¹ •
+                (diskU (parentSign T D w) (hatchAngle h)
+                    (diskUinv (parentSign T D w) (hatchAngle h)
+                      (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))) -
+                  childA k)))⁻¹ *
+          angleH (-hatchAngle h)),
+      conjIf (sign k ^^ true)
+        (childC⁻¹ •
+          (diskU (parentSign T D w) (hatchAngle h)
+              (diskUinv (parentSign T D w) (hatchAngle h)
+                (childA k + childC • conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))) -
+            childA k))) =
+    ↑tubeChart
+      (↑(sigmaOf b
+            (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+        if b = true then
+          frameInv
+            (AIII
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            true ↑ξ
+        else
+          frameInv
+            (AI
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+            false ↑ξ)
+hsrc : (↑σ, ζ) ∈ tubeChart.source
+hc : ‖c‖ ≤ 2
+zB : ↑(closedBall 0 2) := ⟨z, ⋯⟩
+hguard :
+  hatchMap h ↑zB ∈ descPiece T D w L 0 (h, v₀) ↔
+    (angleH.symm
+            ((childPhase (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                  (childC⁻¹ •
+                    (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))⁻¹ *
+              angleH (-hatchAngle h)),
+          conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+            (childC⁻¹ • (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd))) ∈
+        tubeChart.target ∧
+      ‖(↑tubeChart.symm
+              (angleH.symm
+                  ((childPhase (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                        (childC⁻¹ •
+                          (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))⁻¹ *
+                    angleH (-hatchAngle h)),
+                conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                  (childC⁻¹ •
+                    (diskU (parentSign T D w) (hatchAngle h) ↑zB - childA ((T.children (D + 1)) ↑v₀).snd)))).2‖ ≤
+        2
+hmem : hatchMap h z ∈ descPiece T D w L 0 (h, v₀)
+hinv :
+  ↑tubeChart
+        (↑(sigmaOf b
+              (hatchAlpha h - phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+          if b = true then
+            frameInv
+              (AIII
+                (hatchAlpha h -
+                  phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+              true ↑ξ
+          else
+            frameInv
+              (AI
+                (hatchAlpha h -
+                  phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+              false ↑ξ) ∈
+      tubeChart.target →
+    ‖(↑tubeChart.symm
+              (↑tubeChart
+                (↑(sigmaOf b
+                      (hatchAlpha h -
+                        phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                  if b = true then
+                    frameInv
+                      (AIII
+                        (hatchAlpha h -
+                          phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                      true ↑ξ
+                  else
+                    frameInv
+                      (AI
+                        (hatchAlpha h -
+                          phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                      false ↑ξ))).2‖ ≤
+        2 →
+      ‖childC⁻¹ • (diskU (parentSign T D w) (hatchAngle h) z - childA k)‖ ≤ 2 ∧
+        ‖conjIf (sign k)
+                (↑(angleH
+                          (↑tubeChart.symm
+                              (↑tubeChart
+                                (↑(sigmaOf b
+                                      (hatchAlpha h -
+                                        phaseLift sign k
+                                          (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                                  if b = true then
+                                    frameInv
+                                      (AIII
+                                        (hatchAlpha h -
+                                          phaseLift sign k
+                                            (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                      true ↑ξ
+                                  else
+                                    frameInv
+                                      (AI
+                                        (hatchAlpha h -
+                                          phaseLift sign k
+                                            (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                      false ↑ξ))).1 ^
+                        2)⁻¹ *
+                  (↑tubeChart.symm
+                      (↑tubeChart
+                        (↑(sigmaOf b
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                          if b = true then
+                            frameInv
+                              (AIII
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              true ↑ξ
+                          else
+                            frameInv
+                              (AI
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              false ↑ξ))).2)‖ =
+            ‖(↑tubeChart.symm
+                  (↑tubeChart
+                    (↑(sigmaOf b
+                          (hatchAlpha h -
+                            phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                      if b = true then
+                        frameInv
+                          (AIII
+                            (hatchAlpha h -
+                              phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                          true ↑ξ
+                      else
+                        frameInv
+                          (AI
+                            (hatchAlpha h -
+                              phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                          false ↑ξ))).2‖ ∧
+          ∃ b_1,
+            b_1.1 =
+                -(↑tubeChart.symm
+                      (↑tubeChart
+                        (↑(sigmaOf b
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                          if b = true then
+                            frameInv
+                              (AIII
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              true ↑ξ
+                          else
+                            frameInv
+                              (AI
+                                (hatchAlpha h -
+                                  phaseLift sign k
+                                    (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                              false ↑ξ))).1 ∧
+              ↑b_1.2 =
+                  conjIf (sign k)
+                    (↑(angleH
+                              (↑tubeChart.symm
+                                  (↑tubeChart
+                                    (↑(sigmaOf b
+                                          (hatchAlpha h -
+                                            phaseLift sign k
+                                              (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                                      if b = true then
+                                        frameInv
+                                          (AIII
+                                            (hatchAlpha h -
+                                              phaseLift sign k
+                                                (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                          true ↑ξ
+                                      else
+                                        frameInv
+                                          (AI
+                                            (hatchAlpha h -
+                                              phaseLift sign k
+                                                (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                          false ↑ξ))).1 ^
+                            2)⁻¹ *
+                      (↑tubeChart.symm
+                          (↑tubeChart
+                            (↑(sigmaOf b
+                                  (hatchAlpha h -
+                                    phaseLift sign k
+                                      (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                              if b = true then
+                                frameInv
+                                  (AIII
+                                    (hatchAlpha h -
+                                      phaseLift sign k
+                                        (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                  true ↑ξ
+                              else
+                                frameInv
+                                  (AI
+                                    (hatchAlpha h -
+                                      phaseLift sign k
+                                        (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                                  false ↑ξ))).2) ∧
+                toPair (stdPattern sign k b_1) = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z) ∧
+                  ∀ (b' : Parameters),
+                    toPair (stdPattern sign k b') = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z) →
+                      b' = b_1
+hx : ↑tubeChart.symm (↑tubeChart (↑σ, ζ)) = (↑σ, ζ)
+hyT : ↑tubeChart (↑σ, ζ) ∈ tubeChart.target
+p : Parameters
+hp1 :
+  p.1 =
+    -(↑tubeChart.symm
+          (↑tubeChart
+            (↑(sigmaOf b
+                  (hatchAlpha h -
+                    phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+              if b = true then
+                frameInv
+                  (AIII
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  true ↑ξ
+              else
+                frameInv
+                  (AI
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                  false ↑ξ))).1
+hp2 :
+  ↑p.2 =
+    conjIf (sign k)
+      (↑(angleH
+                (↑tubeChart.symm
+                    (↑tubeChart
+                      (↑(sigmaOf b
+                            (hatchAlpha h -
+                              phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                        if b = true then
+                          frameInv
+                            (AIII
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                            true ↑ξ
+                        else
+                          frameInv
+                            (AI
+                              (hatchAlpha h -
+                                phaseLift sign k
+                                  (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                            false ↑ξ))).1 ^
+              2)⁻¹ *
+        (↑tubeChart.symm
+            (↑tubeChart
+              (↑(sigmaOf b
+                    (hatchAlpha h -
+                      phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))),
+                if b = true then
+                  frameInv
+                    (AIII
+                      (hatchAlpha h -
+                        phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                    true ↑ξ
+                else
+                  frameInv
+                    (AI
+                      (hatchAlpha h -
+                        phaseLift sign k (conjIf (sign k ^^ true) ((if b = true then -lq else lq) + ↑wtr * ↑ξ))))
+                    false ↑ξ))).2)
+hpe : toPair (stdPattern sign k p) = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z)
+huniq :
+  ∀ (b' : Parameters),
+    toPair (stdPattern sign k b') = (-hatchAngle h, diskU (parentSign T D w) (hatchAngle h) z) → b' = p
+⊢ ‖z‖ ≤ 2 ∧
+    ‖c‖ ≤ 2 ∧
+      hatchMap h z ∈ descPiece T D w L 0 (h, v₀) ∧
+        ↑tubeChart (↑σ, ζ) = (↑α, conjIf m v) ∧
+          ∃ zB p,
+            ↑zB = z ∧
+              p.1 = -↑σ ∧
+                ↑p.2 = c ∧
+                  hatchParam T D w h zB = stdPattern sign k p ∧
+                    ∀ (p' : Parameters), stdPattern sign k p' = hatchParam T D w h zB → p' = p
+
+exit=1 killed=None peak_rss_kb=3826288 secs=5 run=011-TypeIIRamifiedChild
