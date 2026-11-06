@@ -1,0 +1,186 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:26:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hSource] at hs
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:36:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds e.open_source hp
+has type `(𝓝 p).1 e.source` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:37:80: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+hS : ContMDiff SphereModel JFour ∞ S
+pole : CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+hSource : e.source = {pole}ᶜ
+hTarget : e.target = univ
+C : Set ℂ
+hC : IsCompact C
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Hplane : C(↑unitInterval × ℂ, X)
+hEndpoints : ∀ (z : ℂ), Hplane (0, z) = S (↑e.symm.toPartialEquiv z) ∧ Hplane (1, z) = β z
+hFixed : ∀ (t : ↑unitInterval), ∀ z ∉ C, Hplane (t, z) = S (↑e.symm.toPartialEquiv z)
+K : Set (CellBoundary 3) := ↑e.symm.toPartialEquiv '' C
+hTargetAll : ∀ (z : ℂ), z ∈ e.target
+hK : IsCompact K
+hKSource : K ⊆ e.source
+hPole : pole ∉ K
+hOpen : IsOpen Kᶜ
+S' : CellBoundary 3 → X := fun p => if p ∈ e.source then β (↑e.toPartialEquiv p) else S p
+Hfun : ↑unitInterval × CellBoundary 3 → X :=
+  fun q => if q.2 ∈ e.source then Hplane (q.1, ↑e.toPartialEquiv q.2) else S q.2
+hChart : ∀ p ∈ e.source, S' p = β (↑e.toPartialEquiv p)
+hChartGerm : ∀ p ∈ e.source, S' =ᶠ[𝓝 p] β ∘ ↑e.toPartialEquiv
+t : ↑unitInterval
+z : ℂ
+⊢ (if ↑e.symm.toPartialEquiv z ∈ e.source then Hplane (t, ↑e.toPartialEquiv (↑e.symm.toPartialEquiv z))
+    else S (↑e.symm.toPartialEquiv z)) =
+    Hplane (t, z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:42:4: error: unsolved goals
+case pos
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+hS : ContMDiff SphereModel JFour ∞ S
+pole : CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+hSource : e.source = {pole}ᶜ
+hTarget : e.target = univ
+C : Set ℂ
+hC : IsCompact C
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Hplane : C(↑unitInterval × ℂ, X)
+hEndpoints : ∀ (z : ℂ), Hplane (0, z) = S (↑e.symm.toPartialEquiv z) ∧ Hplane (1, z) = β z
+hFixed : ∀ (t : ↑unitInterval), ∀ z ∉ C, Hplane (t, z) = S (↑e.symm.toPartialEquiv z)
+K : Set (CellBoundary 3) := ↑e.symm.toPartialEquiv '' C
+hTargetAll : ∀ (z : ℂ), z ∈ e.target
+hK : IsCompact K
+hKSource : K ⊆ e.source
+hPole : pole ∉ K
+hOpen : IsOpen Kᶜ
+S' : CellBoundary 3 → X := fun p => if p ∈ e.source then β (↑e.toPartialEquiv p) else S p
+Hfun : ↑unitInterval × CellBoundary 3 → X :=
+  fun q => if q.2 ∈ e.source then Hplane (q.1, ↑e.toPartialEquiv q.2) else S q.2
+hChart : ∀ p ∈ e.source, S' p = β (↑e.toPartialEquiv p)
+hChartGerm : ∀ p ∈ e.source, S' =ᶠ[𝓝 p] β ∘ ↑e.toPartialEquiv
+hHChart : ∀ (t : ↑unitInterval) (z : ℂ), Hfun (t, ↑e.symm.toPartialEquiv z) = Hplane (t, z)
+t : ↑unitInterval
+p : CellBoundary 3
+hpK : p ∉ K
+hp : p ∈ e.source
+heC : ↑e.toPartialEquiv p ∉ C
+⊢ S (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)) = S p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:47:16: error: Type mismatch: After simplification, term
+  (hEndpoints (↑e.toPartialEquiv p)).left
+ has type
+  Hplane (0, ↑e.toPartialEquiv p) = S (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p))
+but is expected to have type
+  Hplane (0, ↑e.toPartialEquiv p) = S p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:52:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hOpen hpK
+has type `(𝓝 p).1 Kᶜ` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:66:9: error: Function expected at
+  PartialDiffeomorph.isLocalDiffeomorphAt SphereModel IPlane ∞ e hp
+but this term has type
+  IsLocalDiffeomorphAt SphereModel IPlane ∞ (↑e.toPartialEquiv) p
+
+Note: Expected a function because this term is being applied to the argument
+  .mfderivToContinuousLinearEquiv
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:86:4: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+hS : ContMDiff SphereModel JFour ∞ S
+pole : CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+hSource : e.source = {pole}ᶜ
+hTarget : e.target = univ
+C : Set ℂ
+hC : IsCompact C
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Hplane : C(↑unitInterval × ℂ, X)
+hEndpoints : ∀ (z : ℂ), Hplane (0, z) = S (↑e.symm.toPartialEquiv z) ∧ Hplane (1, z) = β z
+hFixed : ∀ (t : ↑unitInterval), ∀ z ∉ C, Hplane (t, z) = S (↑e.symm.toPartialEquiv z)
+K : Set (CellBoundary 3) := ↑e.symm.toPartialEquiv '' C
+hTargetAll : ∀ (z : ℂ), z ∈ e.target
+hK : IsCompact K
+hKSource : K ⊆ e.source
+hPole : pole ∉ K
+hOpen : IsOpen Kᶜ
+S' : CellBoundary 3 → X := fun p => if p ∈ e.source then β (↑e.toPartialEquiv p) else S p
+Hfun : ↑unitInterval × CellBoundary 3 → X :=
+  fun q => if q.2 ∈ e.source then Hplane (q.1, ↑e.toPartialEquiv q.2) else S q.2
+hChart : ∀ p ∈ e.source, S' p = β (↑e.toPartialEquiv p)
+hChartGerm : ∀ p ∈ e.source, S' =ᶠ[𝓝 p] β ∘ ↑e.toPartialEquiv
+hHChart : ∀ (t : ↑unitInterval) (z : ℂ), Hfun (t, ↑e.symm.toPartialEquiv z) = Hplane (t, z)
+hHFixed : ∀ (t : ↑unitInterval), ∀ p ∉ K, Hfun (t, p) = S p
+hEnd : ∀ (p : CellBoundary 3), Hfun (0, p) = S p ∧ Hfun (1, p) = S' p
+hSGerm : ∀ p ∉ K, S' =ᶠ[𝓝 p] S
+hESmooth : ∀ p ∈ e.source, ContMDiffAt SphereModel IPlane ∞ (↑e.toPartialEquiv) p
+hSSmooth : ContMDiff SphereModel JFour ∞ S'
+hSRank :
+  (∀ (p : CellBoundary 3), Injective ⇑(mfderiv% S p)) →
+    (∀ (z : ℂ), Injective ⇑(mfderiv% β z)) → ∀ (p : CellBoundary 3), Injective ⇑(mfderiv% S' p)
+hSInterior :
+  (∀ (p : CellBoundary 3), JFour.IsInteriorPoint (S p)) →
+    (∀ (z : ℂ), JFour.IsInteriorPoint (β z)) → ∀ (p : CellBoundary 3), JFour.IsInteriorPoint (S' p)
+q : ↑unitInterval × CellBoundary 3
+hq : q.2 ∈ e.source
+heAt : ContinuousAt (↑e.toPartialEquiv) q.2
+hCoordinates : ContinuousAt (fun r => (r.1, ↑e.toPartialEquiv r.2)) q
+r : ↑unitInterval × CellBoundary 3
+hr : r ∈ Prod.snd ⁻¹' e.source
+⊢ (if r.2 ∈ e.source then Hplane (r.1, ↑e.toPartialEquiv r.2) else S r.2) = Hplane (r.1, ↑e.toPartialEquiv r.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:105:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hOpen hp
+has type `(𝓝 p).1 Kᶜ` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:38:21: warning: This simp argument is unused:
+  ite_eq_left (e.toPartialEquiv.map_target (hTargetAll z))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Hfun, e.toPartialEquiv.right_inv (hTargetAll z)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:39:6: warning: This simp argument is unused:
+  e.toPartialEquiv.right_inv (hTargetAll z)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Hfun, ite_eq_left (e.toPartialEquiv.map_target (hTargetAll z))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:43:59: warning: This simp argument is unused:
+  e.toPartialEquiv.left_inv hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Hfun, ite_eq_left hp, hFixed t (e p) heC]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSupportedPasteCore.lean:92:35: warning: This simp argument is unused:
+  ite_eq_left hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Hfun, comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_supported_paste' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_supported_paste_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

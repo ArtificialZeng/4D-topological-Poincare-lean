@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSelfPairTransportCore.lean:35:4: error: Type mismatch: After simplification, term
+  hChain
+ has type
+  mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv p) =
+    mfderiv% S (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)) ∘SL mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)
+but is expected to have type
+  mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv p) =
+    mfderiv% S p ∘SL mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSelfPairTransportCore.lean:57:63: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+hS : ContMDiff SphereModel JFour ∞ S
+_pole : CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+_hSource : e.source = {_pole}ᶜ
+_hTarget : e.target = univ
+β : ℂ → X
+hRelation : S ∘ ↑e.symm.toPartialEquiv = β
+K : Set ℂ
+hTrans : ActualImmersionSelfPairs.NativeSelfTransverse β K
+hFinite : (selfPairs β K).Finite
+hLocal :
+  ∀ (p q : CellBoundary 3),
+    p ≠ q → S p = S q → p ∈ e.source ∧ q ∈ e.source ∧ ↑e.toPartialEquiv p ∈ K ∧ ↑e.toPartialEquiv q ∈ K
+hRound : ∀ {p : CellBoundary 3}, p ∈ e.source → ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p) = p
+hEval : ∀ {p : CellBoundary 3}, p ∈ e.source → β (↑e.toPartialEquiv p) = S p
+hPlanarPair :
+  ∀ {p q : CellBoundary 3},
+    p ∈ e.source →
+      q ∈ e.source →
+        ↑e.toPartialEquiv p ∈ K →
+          ↑e.toPartialEquiv q ∈ K → p ≠ q → S p = S q → (↑e.toPartialEquiv p, ↑e.toPartialEquiv q) ∈ selfPairs β K
+hDerivative :
+  ∀ {p : CellBoundary 3},
+    p ∈ e.source →
+      mfderiv% β (↑e.toPartialEquiv p) = mfderiv% S p ∘SL mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)
+p q : CellBoundary 3
+hne : p ≠ q
+heq : S p = S q
+hp : p ∈ e.source
+hq : q ∈ e.source
+hpK : ↑e.toPartialEquiv p ∈ K
+hqK : ↑e.toPartialEquiv q ∈ K
+left✝¹ : (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).1 ∈ K
+left✝ : (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).2 ∈ K
+hChartNe : (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).1 ≠ (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).2
+hChartEq : β (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).1 = β (↑e.toPartialEquiv p, ↑e.toPartialEquiv q).2
+A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% β (↑e.toPartialEquiv p)
+B : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% β (↑e.toPartialEquiv q)
+hSup : (↑A).range ⊔ (↑B).range = ⊤
+hTransport : ↑(tangentTransport ⋯) ∘SL B = B
+hFst : mfderiv% (S ∘ Prod.fst) (p, q) = mfderiv% S (p, q).1 ∘SL mfderiv% Prod.fst (p, q)
+hSnd : mfderiv% (S ∘ Prod.snd) (p, q) = mfderiv% S (p, q).2 ∘SL mfderiv% Prod.snd (p, q)
+w : EuclideanSpace ℝ (Fin 4)
+⊢ w ∈ (↑A).range ⊔ (↑B).range
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSelfPairTransportCore.lean:66:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour (S p)) (TangentSpace JFour (S q)) ?m.1480
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSelfPairTransportCore.lean:57:72: warning: This simp argument is unused:
+  hSup
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_self_pair_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_self_pair_transport_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

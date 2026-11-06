@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/source/SphereSelfPairTransportCore.lean:34:4: error: Type mismatch
+  mfderiv_comp_of_eq
+    (ContMDiffAt.mdifferentiableAt (hS p)
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+    hInv (hRound hp)
+has type
+  mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv p) =
+    mfderiv% S (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)) ∘SL mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)
+but is expected to have type
+  mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv p) =
+    mfderiv% S p ∘SL mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv p)
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_self_pair_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSelectedSphereRelativeSelfCleaning.actual_sphere_self_pair_transport_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
