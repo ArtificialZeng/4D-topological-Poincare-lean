@@ -1,0 +1,18 @@
+import NativeWhitneyGlobalIntegerTwistCore
+import NativeWhitneyLowerTwistFitCore
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualNativeWhitneyGlobalIntegerTwist
+
+theorem nativeWhitneyGlobalIntegerTwistTarget_holds : nativeWhitneyGlobalIntegerTwistTarget :=
+  nativeWhitneyGlobalIntegerTwistTarget_of_fit
+    ActualNativeWhitneyLowerTwistFit.nativeWhitneyLowerTwistFitTarget_holds
+
+/-- Consume the actual fitter in the original selected room, retaining its same radius. -/
+theorem nativeWhitneyGlobalIntegerTwistAtRoom :=
+  nativeWhitneyGlobalIntegerTwistAtRoom_of_fit
+    ActualNativeWhitneyLowerTwistFit.nativeWhitneyLowerTwistFitTarget_holds
+
+end Poincare4D.ActualNativeWhitneyGlobalIntegerTwist
+#print axioms Poincare4D.ActualNativeWhitneyGlobalIntegerTwist.nativeWhitneyGlobalIntegerTwistTarget_holds
