@@ -1,0 +1,342 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:66:4: error: Type mismatch
+  Continuous.comp_continuousOn (Homeomorph.continuous (tangentBundleModelSpaceHomeomorph TubeModel).symm) hPair
+has type
+  @ContinuousOn ℝ (TangentBundle TubeModel (ModelProd ℂ ℂ)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (@instTopologicalSpaceTangentBundle ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup
+      Prod.normedSpace (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) TubeModel (ModelProd ℂ ℂ)
+      (instTopologicalSpaceModelProd ℂ ℂ) (chartedSpaceSelf (ModelProd ℂ ℂ)) ⋯)
+    (⇑(tangentBundleModelSpaceHomeomorph TubeModel).symm ∘ fun k => (yAxis k, Complex.I * vAxis k, 0)) (Ioo a b)
+but is expected to have type
+  @ContinuousOn ℝ (TangentBundle TubeModel (ℂ × ℂ)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (@instTopologicalSpaceTangentBundle ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup
+      Prod.normedSpace (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) TubeModel (ℂ × ℂ) instTopologicalSpaceProd
+      (prodChartedSpace ℂ ℂ ℂ ℂ) ⋯)
+    inp (Ioo a b)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:98:6: error: unsolved goals
+case fst
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u : ℝ
+P : Plane → X
+ν : ℝ → ℂ
+s t a b r : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hSR : ∀ (z : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S z)
+heSource : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hUnit : Ioo l u ⊆ Ioo 0 1
+hr : 0 < r
+hOuter : Ioo a b ⊆ Ioo s t
+hMiddle : Ioo a b ⊆ Ioo l u
+d : ℂ → X := S ∘ ↑e.symm.toPartialEquiv
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+A : ℝ → X := S ∘ Γ
+hChart : ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (range S) ρ l u d γ A
+hP : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P A s t r
+hTarget : ∀ p ∈ edgeBand a b r, P p ∈ Φ.target
+hν : ∀ k ∈ Ioo a b, ν k ≠ 0
+hRead :
+  ∀ k ∈ Ioo a b,
+    ↑Φ.symm.toPartialEquiv (P (k, 0)) = (γ k, 0) ∧
+      ((fderiv ℝ (fun p => ↑Φ.symm.toPartialEquiv (P p)) (k, 0)) (0, 1)).2 = ν k
+w : (k : ℝ) → TangentSpace JFour (P (k, 0)) :=
+  fun k => (mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (Complex.I * (fderiv ℝ γ k) 1, 0)
+hρ : 0 < ρ
+left✝³ : IsOpen W
+hSource : Φ.source = W ×ˢ ball 0 ρ
+left✝² : Φ.target ⊆ U
+left✝¹ : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγSmooth : ContDiffOn ℝ ∞ γ (Ioo l u)
+left✝ : InjOn γ (Ioo l u)
+hγReg : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hData :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = A t ∧
+        ↑Φ.symm.toPartialEquiv (A t) = (γ t, 0) ∧
+          d (γ t) = A t ∧ ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) d W (γ t) Φ
+xAxis : ℝ → Plane := fun k => (k, 0)
+yAxis : ℝ → ℂ × ℂ := fun k => (γ k, 0)
+vAxis : ℝ → ℂ := fun k => (fderiv ℝ γ k) 1
+hSrc : ∀ k ∈ Ioo a b, yAxis k ∈ Φ.source
+hBase : ∀ k ∈ Ioo a b, P (xAxis k) = ↑Φ.toPartialEquiv (yAxis k)
+heΓ : ∀ k ∈ Ioo a b, Γ k ∈ e.source
+heTar : ∀ k ∈ Ioo a b, γ k ∈ e.target
+heIso : ∀ k ∈ Ioo a b, (mfderiv% ↑e.symm.toPartialEquiv (γ k)).IsInvertible
+hSheetDeriv : ∀ k ∈ Ioo a b, mfderiv% d (γ k) = mfderiv% S (Γ k) ∘SL mfderiv% ↑e.symm.toPartialEquiv (γ k)
+hSheetRank : ∀ k ∈ Ioo a b, Injective ⇑(mfderiv% d (γ k))
+hRange : ∀ k ∈ Ioo a b, (↑(mfderiv% d (γ k))).range = (↑(mfderiv% S (Γ k))).range
+hVelocity : ContinuousOn vAxis (Ioo a b)
+inp : ℝ → TangentBundle TubeModel (ℂ × ℂ) := fun k => ⟨yAxis k, (Complex.I * vAxis k, 0)⟩
+hInput : ContinuousOn inp (Ioo a b)
+hTangent : ContinuousOn (fun k => tangentMap TubeModel JFour (↑Φ.toPartialEquiv) (inp k)) (Ioo a b)
+k : ℝ
+hk : k ∈ Ioo a b
+D : TangentSpace planeModel (k, 0) →L[ℝ] TangentSpace JFour (P (k, 0)) := mfderiv% P (k, 0)
+L : Submodule ℝ (TangentSpace JFour (S (Γ k))) := (↑(mfderiv% S (Γ k))).range
+V : ℂ := (fderiv ℝ γ k) 1
+hp : (k, 0) ∈ edgeBand s t r
+hBand : IsOpen (edgeBand s t r)
+hPD : MDiffAt P (xAxis k)
+hΦD : MDiffAt ↑Φ.toPartialEquiv (yAxis k)
+hxD : HasDerivAt xAxis (1, 0) k
+hxM : MDiffAt xAxis k
+hxd : (mfderiv% xAxis k) 1 = (1, 0)
+hγD : MDiffAt γ k
+hcD : (MDiffAt fun x => 0) k
+hyM : MDiffAt yAxis k
+⊢ (↑(NormedSpace.fromTangentSpace (γ k)).symm ∘SL fderiv ℝ γ k ∘SL ↑(NormedSpace.fromTangentSpace k)) 1 = V
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:112:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% xAxis k) 1
+in the target expression
+  (mfderiv% P (xAxis k)) ((mfderiv% xAxis k) 1) = (mfderiv% ↑Φ.toPartialEquiv (yAxis k)) ((mfderiv% yAxis k) 1)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u : ℝ
+P : Plane → X
+ν : ℝ → ℂ
+s t a b r : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hSR : ∀ (z : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S z)
+heSource : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hUnit : Ioo l u ⊆ Ioo 0 1
+hr : 0 < r
+hOuter : Ioo a b ⊆ Ioo s t
+hMiddle : Ioo a b ⊆ Ioo l u
+d : ℂ → X := S ∘ ↑e.symm.toPartialEquiv
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+A : ℝ → X := S ∘ Γ
+hChart : ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (range S) ρ l u d γ A
+hP : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P A s t r
+hTarget : ∀ p ∈ edgeBand a b r, P p ∈ Φ.target
+hν : ∀ k ∈ Ioo a b, ν k ≠ 0
+hRead :
+  ∀ k ∈ Ioo a b,
+    ↑Φ.symm.toPartialEquiv (P (k, 0)) = (γ k, 0) ∧
+      ((fderiv ℝ (fun p => ↑Φ.symm.toPartialEquiv (P p)) (k, 0)) (0, 1)).2 = ν k
+w : (k : ℝ) → TangentSpace JFour (P (k, 0)) :=
+  fun k => (mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (Complex.I * (fderiv ℝ γ k) 1, 0)
+hρ : 0 < ρ
+left✝³ : IsOpen W
+hSource : Φ.source = W ×ˢ ball 0 ρ
+left✝² : Φ.target ⊆ U
+left✝¹ : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγSmooth : ContDiffOn ℝ ∞ γ (Ioo l u)
+left✝ : InjOn γ (Ioo l u)
+hγReg : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hData :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = A t ∧
+        ↑Φ.symm.toPartialEquiv (A t) = (γ t, 0) ∧
+          d (γ t) = A t ∧ ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) d W (γ t) Φ
+xAxis : ℝ → Plane := fun k => (k, 0)
+yAxis : ℝ → ℂ × ℂ := fun k => (γ k, 0)
+vAxis : ℝ → ℂ := fun k => (fderiv ℝ γ k) 1
+hSrc : ∀ k ∈ Ioo a b, yAxis k ∈ Φ.source
+hBase : ∀ k ∈ Ioo a b, P (xAxis k) = ↑Φ.toPartialEquiv (yAxis k)
+heΓ : ∀ k ∈ Ioo a b, Γ k ∈ e.source
+heTar : ∀ k ∈ Ioo a b, γ k ∈ e.target
+heIso : ∀ k ∈ Ioo a b, (mfderiv% ↑e.symm.toPartialEquiv (γ k)).IsInvertible
+hSheetDeriv : ∀ k ∈ Ioo a b, mfderiv% d (γ k) = mfderiv% S (Γ k) ∘SL mfderiv% ↑e.symm.toPartialEquiv (γ k)
+hSheetRank : ∀ k ∈ Ioo a b, Injective ⇑(mfderiv% d (γ k))
+hRange : ∀ k ∈ Ioo a b, (↑(mfderiv% d (γ k))).range = (↑(mfderiv% S (Γ k))).range
+hVelocity : ContinuousOn vAxis (Ioo a b)
+inp : ℝ → TangentBundle TubeModel (ℂ × ℂ) := fun k => ⟨yAxis k, (Complex.I * vAxis k, 0)⟩
+hInput : ContinuousOn inp (Ioo a b)
+hTangent : ContinuousOn (fun k => tangentMap TubeModel JFour (↑Φ.toPartialEquiv) (inp k)) (Ioo a b)
+k : ℝ
+hk : k ∈ Ioo a b
+D : TangentSpace planeModel (k, 0) →L[ℝ] TangentSpace JFour (P (k, 0)) := mfderiv% P (k, 0)
+L : Submodule ℝ (TangentSpace JFour (S (Γ k))) := (↑(mfderiv% S (Γ k))).range
+V : ℂ := (fderiv ℝ γ k) 1
+hp : (k, 0) ∈ edgeBand s t r
+hBand : IsOpen (edgeBand s t r)
+hPD : MDiffAt P (xAxis k)
+hΦD : MDiffAt ↑Φ.toPartialEquiv (yAxis k)
+hxD : HasDerivAt xAxis (1, 0) k
+hxM : MDiffAt xAxis k
+hxd : (mfderiv% xAxis k) 1 = (1, 0)
+hγD : MDiffAt γ k
+hcD : (MDiffAt fun x => 0) k
+hyM : MDiffAt yAxis k
+hyd : (mfderiv% yAxis k) 1 = (V, 0)
+hAxis : P ∘ xAxis =ᶠ[𝓝 k] ↑Φ.toPartialEquiv ∘ yAxis
+hAxisDeriv :
+  mfderiv% P (xAxis k) ∘SL mfderiv% xAxis k =
+    ↑(tangentSpaceCast JFour ((↑Φ.toPartialEquiv ∘ yAxis) k) ((P ∘ xAxis) k)) ∘SL
+      mfderiv% ↑Φ.toPartialEquiv (yAxis k) ∘SL mfderiv% yAxis k
+he : (mfderiv% P (xAxis k)) ((mfderiv% xAxis k) 1) = (mfderiv% ↑Φ.toPartialEquiv (yAxis k)) ((mfderiv% yAxis k) 1)
+⊢ D (1, 0) = (mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (V, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (mfderiv% ↑Φ.toPartialEquiv (yAxis k)) ((mfderiv% yAxis k) 1)
+  has type
+    TangentSpace JFour (↑Φ.toPartialEquiv (yAxis k))
+  but is expected to have type
+    TangentSpace JFour (P (xAxis k))
+  in the application
+    (mfderiv% P (xAxis k)) ((mfderiv% xAxis k) 1) = (mfderiv% ↑Φ.toPartialEquiv (yAxis k)) ((mfderiv% yAxis k) 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:117:32: error: Function expected at
+  𝓝 yAxis
+but this term has type
+  Filter (ℝ → ℂ × ℂ)
+
+Note: Expected a function because this term is being applied to the argument
+  k
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:136:26: error: invalid `▸` notation, expected result type of cast is 
+  w k ∈ L
+however, the equality 
+  hRange k hk
+of type 
+  (↑(mfderiv% d (γ k))).range = (↑(mfderiv% S (Γ k))).range
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:150:8: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.2981
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_sphere_lift/source/NativeWhitneyMiddleSphereLiftCore.lean:150:25: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e : PartialDiffeomorph SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u : ℝ
+P : Plane → X
+ν : ℝ → ℂ
+s t a b r : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hSR : ∀ (z : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S z)
+heSource : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hUnit : Ioo l u ⊆ Ioo 0 1
+hr : 0 < r
+hOuter : Ioo a b ⊆ Ioo s t
+hMiddle : Ioo a b ⊆ Ioo l u
+d : ℂ → X := S ∘ ↑e.symm.toPartialEquiv
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+A : ℝ → X := S ∘ Γ
+hChart : ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (range S) ρ l u d γ A
+hP : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P A s t r
+hTarget : ∀ p ∈ edgeBand a b r, P p ∈ Φ.target
+hν : ∀ k ∈ Ioo a b, ν k ≠ 0
+hRead :
+  ∀ k ∈ Ioo a b,
+    ↑Φ.symm.toPartialEquiv (P (k, 0)) = (γ k, 0) ∧
+      ((fderiv ℝ (fun p => ↑Φ.symm.toPartialEquiv (P p)) (k, 0)) (0, 1)).2 = ν k
+w : (k : ℝ) → TangentSpace JFour (P (k, 0)) :=
+  fun k => (mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (Complex.I * (fderiv ℝ γ k) 1, 0)
+hρ : 0 < ρ
+left✝⁸ : IsOpen W
+hSource : Φ.source = W ×ˢ ball 0 ρ
+left✝⁷ : Φ.target ⊆ U
+left✝⁶ : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγSmooth : ContDiffOn ℝ ∞ γ (Ioo l u)
+left✝⁵ : InjOn γ (Ioo l u)
+hγReg : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hData :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = A t ∧
+        ↑Φ.symm.toPartialEquiv (A t) = (γ t, 0) ∧
+          d (γ t) = A t ∧ ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) d W (γ t) Φ
+xAxis : ℝ → Plane := fun k => (k, 0)
+yAxis : ℝ → ℂ × ℂ := fun k => (γ k, 0)
+vAxis : ℝ → ℂ := fun k => (fderiv ℝ γ k) 1
+hSrc : ∀ k ∈ Ioo a b, yAxis k ∈ Φ.source
+hBase : ∀ k ∈ Ioo a b, P (xAxis k) = ↑Φ.toPartialEquiv (yAxis k)
+heΓ : ∀ k ∈ Ioo a b, Γ k ∈ e.source
+heTar : ∀ k ∈ Ioo a b, γ k ∈ e.target
+heIso : ∀ k ∈ Ioo a b, (mfderiv% ↑e.symm.toPartialEquiv (γ k)).IsInvertible
+hSheetDeriv : ∀ k ∈ Ioo a b, mfderiv% d (γ k) = mfderiv% S (Γ k) ∘SL mfderiv% ↑e.symm.toPartialEquiv (γ k)
+hSheetRank : ∀ k ∈ Ioo a b, Injective ⇑(mfderiv% d (γ k))
+hRange : ∀ k ∈ Ioo a b, (↑(mfderiv% d (γ k))).range = (↑(mfderiv% S (Γ k))).range
+hVelocity : ContinuousOn vAxis (Ioo a b)
+inp : ℝ → TangentBundle TubeModel (ℂ × ℂ) := fun k => ⟨yAxis k, (Complex.I * vAxis k, 0)⟩
+hInput : ContinuousOn inp (Ioo a b)
+hTangent : ContinuousOn (fun k => tangentMap TubeModel JFour (↑Φ.toPartialEquiv) (inp k)) (Ioo a b)
+k : ℝ
+hk : k ∈ Ioo a b
+D : TangentSpace planeModel (k, 0) →L[ℝ] TangentSpace JFour (P (k, 0)) := mfderiv% P (k, 0)
+L : Submodule ℝ (TangentSpace JFour (S (Γ k))) := (↑(mfderiv% S (Γ k))).range
+V : ℂ := (fderiv ℝ γ k) 1
+hp : (k, 0) ∈ edgeBand s t r
+hBand : IsOpen (edgeBand s t r)
+hPD : MDiffAt P (xAxis k)
+hΦD : MDiffAt ↑Φ.toPartialEquiv (yAxis k)
+hxD : HasDerivAt xAxis (1, 0) k
+hxM : MDiffAt xAxis k
+hxd : (mfderiv% xAxis k) 1 = (1, 0)
+hγD : MDiffAt γ k
+hcD : (MDiffAt fun x => 0) k
+hyM : MDiffAt yAxis k
+hyd : (mfderiv% yAxis k) 1 = (V, 0)
+hAxis : P ∘ xAxis =ᶠ[𝓝 k] ↑Φ.toPartialEquiv ∘ yAxis
+hAxisDeriv :
+  mfderiv% P (xAxis k) ∘SL mfderiv% xAxis k =
+    ↑(tangentSpaceCast JFour ((↑Φ.toPartialEquiv ∘ yAxis) k) ((P ∘ xAxis) k)) ∘SL
+      mfderiv% ↑Φ.toPartialEquiv (yAxis k) ∘SL mfderiv% yAxis k
+hLong : D (1, 0) = (mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (V, 0)
+E : TangentSpace JFour (P (k, 0)) →L[ℝ] TangentSpace TubeModel (↑Φ.symm.toPartialEquiv (P (k, 0))) :=
+  mfderiv% ↑Φ.symm.toPartialEquiv (P (k, 0))
+F : TangentSpace TubeModel (γ k, 0) →L[ℝ] TangentSpace JFour (↑Φ.toPartialEquiv (γ k, 0)) :=
+  mfderiv% ↑Φ.toPartialEquiv (γ k, 0)
+hReadAll : ∀ (q : ℂ × ℂ), E (F q) = q
+hReadW : E (w k) = (Complex.I * V, 0)
+hLongRead : E (D (1, 0)) = (V, 0)
+left✝⁴ : γ k ∈ W
+hΦA : ↑Φ.toPartialEquiv (γ k, 0) = A k
+left✝³ : ↑Φ.symm.toPartialEquiv (A k) = (γ k, 0)
+hdA : d (γ k) = A k
+hOverlap : ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) d W (γ k) Φ
+hPd : P (k, 0) = d (γ k)
+hwD : w k ∈ (↑(mfderiv% d (γ k))).range
+hwL : w k ∈ L
+left✝² : (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (k, 0))) ((mfderiv% P (k, 0)) (1, 0)) = 0
+left✝¹ :
+  (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (k, 0))) ((mfderiv% P (k, 0)) (0, 1)) = ν k
+hLine : (↑(mfderiv% P (k, 0))).range ⊓ (↑(mfderiv% S (Γ k))).range = ℝ ∙ (mfderiv% P (k, 0)) (1, 0)
+hRank : Module.finrank ℝ ↥(Submodule.map (↑(mfderiv% P (k, 0))).range.mkQ (↑(mfderiv% S (Γ k))).range) = 1
+left✝ :
+  (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (k, 0)))
+      ((mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (0, Complex.I * ν k)) =
+    Complex.I * ν k
+right✝ : Submodule.Quotient.mk ((mfderiv% ↑Φ.toPartialEquiv (γ k, 0)) (0, Complex.I * ν k)) ≠ 0
+hZero : Submodule.Quotient.mk (w k) = 0
+hwR : w k ∈ (↑D).range
+hwInter : w k ∈ ℝ ∙ (mfderiv% P (k, 0)) (1, 0)
+c : ℝ
+hc : c • (mfderiv% P (k, 0)) (1, 0) = w k
+⊢ c • (V, 0) = c • (V, 0)
+'Poincare4D.ActualNativeWhitneyMiddleSphereLift.nativeWhitneyMiddleSphereLiftTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
