@@ -1,0 +1,44 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-SAME-LIMIT-SPATIAL-EXIT",
+  "owner": "claude",
+  "candidate_sha": "0676efc7b",
+  "base_sha": "4dc9ee7a9",
+  "contract": {
+    "theorem_statement": "-- see source/TypeIISpatialExitTarget.lean (originalSameLimitSpatialTraceTarget) and source/TypeIISpatialExitFullLiteralTarget.lean (originalSameLimitSpatialTraceFullLiteralTarget); proofs spatialExit_holds, spatialExitFullLiteral_holds",
+    "mathematical_source": "Root 2d35fecdf (raw review PASS, Core authorized a2b9b688c): ONE limitGeometry_holds invocation at etause=min eta (m/4), m=min(leftEndpoint e)(1-rightEndpoint e), entire tuple retained, only outer W bound weakened to eta; about the SAME thetaInf: physical read (height thetaInf, spatial = sourceRead) and thetaInf in Ioo 0 1; all-depth spatial trace iff (desc_trace_iff); deep stageBox avoidance for |e'|<|e|+j+3; Gamma compact and in truncDisk 2; exact persistence; Cantor EXIT on Gamma (exists_openGap_of_mem_compl); unique coherent labels (disjoint_descPiece, desc_nested); 4 eps_j separation (StageInv 8 eps); exact height-fiber law (eps_j -> 0). Full literal by Iff.rfl. Not claimed: radial-design shared prefix, source-branch singleton/diameter, global injectivity, cross-disk separation, hairs, mapping cylinder, Lemma 8.1, Casson, DET, Poincare.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-DESCENDANT-LIMIT-GEOMETRY",
+      "CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-LIMIT",
+      "CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP",
+      "CL-ACTUAL-TYPE-II-DESCENDANT-TRACE",
+      "CL-ACTUAL-TYPE-II-FIRST-HEIGHT"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_same_limit_spatial_exit/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitTarget.lean",
+        "sha256": "0a20f442517ce9ee36034f3e37b125f4463ea3a2456cbad73ceea56f6faee850"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitFullLiteralTarget.lean",
+        "sha256": "f410f3b5f7056b2e01759a591a72c955a0a8ac5e1dcd7f5806bc24a503543407"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExit.lean",
+        "sha256": "8d949724cb223ce1ed0fef22374c498e7541d4a250abc10f1c430d7fac776547"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitLiteral.lean",
+        "sha256": "03564bac58f00cb435266a0378608cc1d969869854d0b164e15613283262b6e8"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/AuditTypeIISpatialExit.lean",
+        "sha256": "a8fed8fe41e2a3bc0b14254d1e4cbde809918758485599966f9b53c5fa4d49ed"
+      }
+    ]
+  }
+}
