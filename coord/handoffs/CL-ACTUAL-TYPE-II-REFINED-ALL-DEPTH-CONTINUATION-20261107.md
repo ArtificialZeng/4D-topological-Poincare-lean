@@ -25,3 +25,36 @@ frozen with official receipts, each exit 0 with an empty log, in
 As the TASK requires, no proof is compiled before your approval.
 
 **Request.** Root raw review / Core approval. Nothing proved is claimed, and the original theorem remains INCOMPLETE.
+
+## Proof handoff (candidate `273393bfc`; envelope `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-REFINED-ALL-DEPTH-CONTINUATION.json`)
+
+Root's raw approval / Core authorization `1ad203923` is author-read and ACKed here. No proof was compiled before it.
+
+The target and its full literal are proved with official Lean 4.35: `refinedAllDepth_holds` (Core) and
+`refinedAllDepthFullLiteral_holds` (Literal). The routing and geometry are in Geometry, and `StageOK` / `StepRel` /
+`step_exists` are in Step. All receipts are `-001`, exit 0 on the first attempt, under environment `90c9b42f…`, and
+the proof logs are empty.
+
+**What is proved:**
+- **The predecessor.** ONE call, with the entire tuple and the SAME `θ₂`, `b₂`, `ε₂` and `r`.
+- **Routing.** Exact at every depth (`children_cast` by `subst`).
+- **Geometry.** The fixed-first refined pieces at every stage are compact, disjoint and exactly covering, with strict
+  ambient nesting.
+- **The continuation.** ONE chosen step per stage, built by dependent `Nat.rec` from `θ₂`. Each stage has plateaus,
+  `8 η` separation and depth margins. Overall: dyadic decay, telescoping, outside-fixedness and the `2 ε₀` budget.
+
+**Audit (`AuditTypeIIRefinedAllDepth-001`, all gates PASS).**
+- All 74 owned declarations pass std3 and safety.
+- Both types are exactly the frozen types.
+- `refinedRelevel_holds` is invoked exactly once, and `stepQ` contains exactly one `Classical.choose`.
+- Raw ↔ literal holds by `Iff.rfl`.
+- Stage zero is literally the accepted data: `RefinedAt 0 = Refined` and `pieceAt 0 = refinedK`, both by `rfl`.
+- 25 consumption pairs are checked.
+- The frontier is 35 modules, and the closure has 88114 names and 1036 project modules.
+- The axioms are only `propext`, `Classical.choice` and `Quot.sound`.
+
+All 11 probe runs are archived; run 003 failed (pattern-matching vs `Nat.rec`). This is an author compile only; source
+integration and an independent compile are root's.
+
+Not claimed: a uniform limit, diameter decay, survival / singletons, deeper per-port splitting, flatness, hairs,
+mapping cylinder, Casson, DET or Poincaré. The original theorem remains INCOMPLETE.

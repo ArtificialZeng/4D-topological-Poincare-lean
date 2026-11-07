@@ -1,0 +1,50 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-REFINED-ALL-DEPTH-CONTINUATION",
+  "owner": "claude",
+  "candidate_sha": "273393bfc",
+  "base_sha": "380eae236",
+  "contract": {
+    "theorem_statement": "-- see source/TypeIIRefinedAllDepthTarget.lean (originalRefinedAllDepthContinuationTarget) and source/TypeIIRefinedAllDepthFullLiteralTarget.lean; proofs refinedAllDepth_holds, refinedAllDepthFullLiteral_holds",
+    "mathematical_source": "Root f70bac77a (raw approval / Core authorized 1ad203923): ONE refinedRelevel_holds call with the entire tuple and the SAME theta2/b2/eps2/r; exact all-depth routing ancestor (D+2) j (liftVertex u) = (firstAncestor j u).val (children_cast by subst + induction); fixed-first refined all-depth geometry (pieceAt n compact, disjoint, exact coverage of descPiece (n+1), strict ambient nesting pieceAt (n+1) q subset interior pieceAt n (parentAt n q)) via the SAME componentDescendant_holds on proved routes and desc_nested/isCompact_descPiece/disjoint_descPiece; recursive scalar continuation from the SAME theta2: one chosen stepQ per stage (exits near parents, exists_relevel_finset on interior parent rooms, exists_sep, common_margin at e.length+(n+1)+4), dependent Nat.rec; dyadic decay, telescoping, Theta n = theta2 off initial refined interiors, |Theta n - theta1| <= 2 eps0. Stage 0 = accepted Refined/refinedK by rfl. Not claimed: uniform limit, diameter decay, survival, singletons, deeper per-port splitting, flatness, hairs, mapping cylinder, Casson, DET, Poincare.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-REFINED-DEPTH-ONE-RELEVEL",
+      "CL-ACTUAL-TYPE-II-RAMIFIED-COMPONENT-DESCENDANTS",
+      "CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_refined_all_depth_continuation/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthTarget.lean",
+        "sha256": "39618ada9b051bdc85c9f5bccc5f2a69be00ae69b9a4939f1beb22988d229eeb"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthFullLiteralTarget.lean",
+        "sha256": "cb47d3445e54b3eabec1ac3678b1bbfceab685a8a86e5e6a2bb95f924199117a"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthGeometry.lean",
+        "sha256": "5e94be83450a1303efedf6b50c30272f23498f9773e120203d7bf91878033741"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthStep.lean",
+        "sha256": "5edceb817d6369976e33f3b524970dc15d2137484cfea49352b6cbefe1424f25"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthCore.lean",
+        "sha256": "b839ab3545b891320aa57ecafac5f09a0e5c749e31d26a7de52c75ae68f23be1"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/TypeIIRefinedAllDepthLiteral.lean",
+        "sha256": "9a48fc2c34608e0ed40f76a903ed16da092ac3a4d6764804a1def0313cf6701a"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_refined_all_depth_continuation/source/AuditTypeIIRefinedAllDepth.lean",
+        "sha256": "d4bb7ff2d66f3fc46a5030631d742eee815ab81f31ffee3974497891e4b7753f"
+      }
+    ]
+  }
+}
