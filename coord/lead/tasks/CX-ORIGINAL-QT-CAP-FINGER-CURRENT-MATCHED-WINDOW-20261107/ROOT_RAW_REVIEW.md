@@ -1,0 +1,7 @@
+# Exact raw/full literal PASS and proof leases
+
+Independent corner_germs SOURCE+EVIDENCE review passed. Original fresh-arc proposition remains byte-for-byte after removing the local explicit WindowTail and terminal call; normalized added body equals the prior inline body, applied to SAME B1/G1/Pmove/W/pNext/yNext/gamma. Literal expands exactly seven nativeWholeArcTubeRead clauses; official Iff.rfl succeeds. No new success premise or guard increase. Target003 and Literal001 actual zero-warning/std3; all final source/snapshot/env/log/object bindings checked. Target001/002 ordinary elaboration failures retained, structural hoist resolved recursion pressure without limit changes.
+
+Raw freeze C60bb1342e2470f7d6a71009d334003a1a81ee2df / I4a9e68da05a6182fecec947c6e465aa4bb9d2e3f. Actual Target sourcebe1724aedb65954d760ec92fae2c81b135ae35c80551383bd9768b01083fda71; full literal52d368461c6a2f751c2e798b90c7456fc4ec3d0ae3ab5559b3a2d78c1601188b; env7cc9b1ce2909e98993518859d133e76a9589074f3286a496022aa8a5c4f77c2f.
+
+Root exclusively writes full original Core. native_pairs_gate explicitly ACKed ONLY three Aux modules and actual official compiles. corner_germs explicitly ACKed ONLY Main/Audit/binder/report/verification, waiting actual Core success before dependent builds. No new external writer. Original theorem UNPROVED; new tube only protects Qw, not arbitrary original Q or Qt. Source review is separate from independent rebuild (not done).
