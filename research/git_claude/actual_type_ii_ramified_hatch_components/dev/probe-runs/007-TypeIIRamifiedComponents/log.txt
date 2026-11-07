@@ -1,0 +1,62 @@
+TypeIIRamifiedComponents.lean:89:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.195 / (↑n + 1) + ?m.196 / ?m.194
+in the target expression
+  2 * ↑↑k / (↑n + 1) + 7 / (16 * (↑n + 1)) * ‖v‖ ≤ 2
+
+n : ℕ
+k : Fin n
+v : ℂ
+hv : ‖v‖ ≤ 33 / 128
+hk : ↑↑k + 1 ≤ ↑n
+hn : 0 < ↑n + 1
+⊢ 2 * ↑↑k / (↑n + 1) + 7 / (16 * (↑n + 1)) * ‖v‖ ≤ 2
+TypeIIRamifiedComponents.lean:94:52: error: Ambiguous term
+  hatchAngle
+Possible interpretations:
+  ActualTypeIIHatchMeridian.hatchAngle h : Real.Angle
+  
+  BingShrinking.Whitehead.hatchAngle h : ℝ
+TypeIIRamifiedComponents.lean:122:11: error: Ambiguous term
+  hatchAngle
+Possible interpretations:
+  ActualTypeIIHatchMeridian.hatchAngle h : Real.Angle
+  
+  BingShrinking.Whitehead.hatchAngle h : ℝ
+TypeIIRamifiedComponents.lean:114:74: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k ^^ true
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun b ξ =>
+    hatchMap h
+      (diskUinv (parentSign T D w) (ActualTypeIIHatchMeridian.hatchAngle h)
+        (childA k + childC • conjIf m ((if b = true then -lq else lq) + ↑wtr * ↑ξ)))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+hB0 : phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+hB : phaseBudget k < 1
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : ?m.134 := sorry
+⊢ K = range (G false) ∪ range (G true) ∧
+    (range (G false)).Nonempty ∧
+      (range (G true)).Nonempty ∧
+        IsCompact (range (G false)) ∧
+          IsCompact (range (G true)) ∧
+            IsConnected (range (G false)) ∧
+              IsConnected (range (G true)) ∧
+                Disjoint (range (G false)) (range (G true)) ∧
+                  IsClosedEmbedding (G false) ∧
+                    IsClosedEmbedding (G true) ∧
+                      (∀ p ∈ range (G false), connectedComponentIn K p = range (G false)) ∧
+                        ∀ p ∈ range (G true), connectedComponentIn K p = range (G true)
+
+exit=1 killed=None peak_rss_kb=3851952 secs=8 run=007-TypeIIRamifiedComponents
