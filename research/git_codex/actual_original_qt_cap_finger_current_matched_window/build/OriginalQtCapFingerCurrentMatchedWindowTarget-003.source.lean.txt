@@ -1,0 +1,369 @@
+import OriginalQtCapFingerFreshArcTarget
+import NativeWhitneyPipingWholeArcTubeTarget
+import NativePipingCurrentCapExitTarget
+import OriginalQtCapFingerPuncturedRoomTarget
+import OriginalQtCapFingerFullWitnessTarget
+import OriginalQtProtectedCapFingerTarget
+import OriginalQtSafeMatchedWindowTarget
+import NativeWhitneyCapFingerSignedDoublesTarget
+import ManifoldArcWholeMove
+import CompactChartAmbientTarget
+import ManifoldArcEuclideanCoordinates
+import OriginalImmersionCapPairTarget
+import OriginalMarkedTorusSphereTarget
+import NativeWhitneySelectedCapFingerTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option linter.style.haveILetI false
+open Set Function Filter Metric Topology Manifold
+open scoped ContDiff Manifold Topology
+
+namespace Poincare4D.ActualOriginalQtCapFingerCurrentMatchedWindow
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ActualOriginalC3TransverseAssembly
+open ActualThirdCoreTrack (nativeCrossing)
+open ActualTruncatedThirdCoreIncidence (t₁)
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+open ActualOriginalTorusCompactIncidence (unitTorus)
+open ActualWholeWhitneyBoundarySection (complexLens)
+open ManifoldRelativeImmersion (IPlane JFour)
+open DifferentialGeometry.Topology (CellBoundary)
+open ActualFixedSheetTransverseStep (SphereModel)
+open CleanArcRealization (axis)
+open ActualImmersionSelfPairs (selfPairs tangentTransport doublePointImages NativeSelfTransverse)
+open ActualExpandedSphereResidualLedger (expandedSphereHits)
+open ActualNativeWhitneySignedBoundaryProtectedRoom (ProtectedOriginalSignedBoundaryData)
+open ActualNativeWhitneyTwistCorrectPrescribed (CorrectedOriginalWhitneyData)
+open ActualNativeWhitneyGlobalIntegerTwist (lowerTwistActualDisk)
+open ActualNativeWhitneyOriginalPairCollarJets (originalJetLower originalJetUpper)
+open ActualNativeWhitneyPipingCellAvoidance (pipingArcAvoidanceRead)
+open ActualNativeChartMixedCoefficient (nativeChartPlaneCoefficient complexSheetMatrix)
+open ActualFiniteTripleExclusion (selfTriples)
+open CoreReembedding
+open ManifoldArcRealization (ArcModel ArcParameters arcSplit)
+open RegularEmbeddedArcTube (ClosedArcTubeDomain)
+open ActualNativeWhitneyPipingWholeArcTube (nativeWholeArcTubeRead)
+open ActualCollarImmersionBridge (planeCoordinates)
+open WholeWhitneyCollar (upper)
+open CoreReembedding.ActualArcCassonTransport (startAxis exitAxis)
+
+/-- The same original fresh arcs with actual current-cap tube and complete matched windows. -/
+def originalQtCapFingerCurrentMatchedWindowTarget : Prop :=
+  ∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+    let v := (T.children 1 w).1
+    let j := (T.children 1 w).2
+    letI := lChartedSpace (ieFamily T v)
+    letI := lIsManifold (ieFamily T v)
+    let R := (1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+    let K := closedBall (0 : ℂ) R
+    let z₀ := (originalDiskGluing T w (originalHit T w) : ℂ)
+    let Qt := (ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+    ∀ (F g : ℂ → ieSet T v), OriginalImmersionWitness T hT w F g →
+    ∀ (ι : Type) (S : CellBoundary 3 → ieSet T v) (s₀ : CellBoundary 3)
+      (E : ι ≃ expandedSphereHits S g R) (iPair jPair : ι)
+      (D : ProtectedOriginalSignedBoundaryData S g R E iPair jPair)
+      (C : CorrectedOriginalWhitneyData D) (β : ℂ → ieSet T v)
+      (O : Set ℂ) (p y : ℂ) (t₀ : ℝ) (Favoid : Set ℂ)
+      (γ : ℝ → ℂ) (Q : Set (ieSet T v))
+      (A : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞),
+    let d := lowerTwistActualDisk D.β C.Ψ C.δ C.m
+    let WindowTail := fun (βc f : ℂ → ieSet T v) (Pmove : Set ℂ)
+      (W : Set (ieSet T v)) (pNext yNext : ℂ) (γNext : ℝ → ℂ) =>
+      let Γ := βc ∘ γNext
+      let Qw := g '' Pmove ∪ f '' Pmove
+      let y₀ := yNext
+      let y₁ := D.Δ t₀
+      IsCompact Qw ∧ Disjoint Qw (Γ '' Icc (0 : ℝ) 1) ∧ y₀ ≠ y₁ ∧
+      ∃ (Tarc : PartialDiffeomorph ArcModel JFour ArcParameters (ieSet T v) ∞) (rArc : ℝ),
+        nativeWholeArcTubeRead Γ Qw Tarc rArc ∧
+        ∃ Aw : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞,
+          let Araw := arcSplit.toPartialDiffeomorph.trans Tarc
+          (Aw : (ℂ × ℂ) → (ieSet T v)) = Araw ∧ (Aw.symm : (ieSet T v) → (ℂ × ℂ)) = Araw.symm ∧
+          Aw.source = Araw.source ∩ Araw ⁻¹' W ∧ Aw.target = Araw.target ∩ W ∧ Aw.target ⊆ W ∧
+          (∀ t ∈ Icc (0 : ℝ) 1, axis t ∈ Aw.source ∧ Aw (axis t) = Γ t ∧
+            Γ t ∈ Aw.target ∧ Aw.symm (Γ t) = axis t) ∧
+          (∀ t ∈ Icc (0 : ℝ) 1, (fun s : ℝ => Aw (axis s)) =ᶠ[𝓝 t] Γ) ∧
+          ∃ (c : ℝ) (σ : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞) (V : Set ℂ)
+            (dLens : OpenPartialHomeomorph complexLens {z : ℂ // z.re ≤ 1}),
+            c ≠ 0 ∧ ContDiff ℝ ∞ (σ : ℂ → ℂ) ∧
+            IsOpen V ∧ V ⊆ σ.source ∧ Complex.ofReal '' Icc (0 : ℝ) 1 ⊆ V ∧
+            (∀ t : ℝ, σ (t : ℂ) = γNext t) ∧
+            ((fun u : ℝ => σ (1 + (u : ℂ) * Complex.I)) =ᶠ[𝓝 0]
+              fun u => planeCoordinates.symm (upper (t₀ + c*u))) ∧
+            (∀ z ∈ V, σ z ∈ complexLens ↔ z.re ≤ 1) ∧
+            dLens.source = Subtype.val ⁻¹' (σ '' V) ∧ dLens.target = Subtype.val ⁻¹' V ∧
+            (∀ x ∈ dLens.source, (dLens x).val = σ.symm x.val ∧ σ (dLens x).val = x.val) ∧
+            (∀ z ∈ dLens.target, (dLens.symm z).val = σ z.val ∧ σ.symm (dLens.symm z).val = z.val) ∧
+            let ψ : ℂ → ℂ := fun z => D.Δ (t₀ + c*z.re) + z.im • (Complex.I * deriv D.Δ t₀)
+            let βs := βc ∘ σ
+            let f₀ := fun z : ℂ => f (y₀ + z)
+            let f₁ := f ∘ ψ
+            ∃ Ψ : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞,
+              (0 : ℂ) ∈ Ψ.source ∧ Ψ 0 = y₁ ∧ Ψ.symm y₁ = 0 ∧
+              Ψ.target ⊆ D.WD ∩ (ball (0 : ℂ) R ∩ Pmoveᶜ) ∧ EqOn Ψ ψ Ψ.source ∧
+              EqOn (f ∘ ψ) (g ∘ ψ) Ψ.source ∧ ContMDiffOn IPlane JFour ∞ f₁ Ψ.source ∧
+              (∀ x ∈ Ψ.target, f₁ (Ψ.symm x) = f x) ∧ f₁ 0 = βs 1 ∧
+              f₁ =ᶠ[𝓝 0] (g ∘ ψ) ∧ mfderiv IPlane JFour f₁ 0 = mfderiv IPlane JFour (g ∘ ψ) 0 ∧
+              (∀ᶠ u : ℝ in 𝓝 0, f₁ (u : ℂ) = βs (1 + (u : ℂ)*Complex.I)) ∧
+              mfderiv IPlane JFour f₁ 0 Complex.I ∉ (mfderiv IPlane JFour βs 1).toLinearMap.range ∧
+              ∃ (L : ℂ ≃L[ℝ] ℂ) (M : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞) (δM : ℝ),
+                0 < δM ∧ M.target ⊆ Aw.target ∧
+                ((fun z : ℂ => M (z,0)) =ᶠ[𝓝ˢ (Complex.ofReal '' Icc (0 : ℝ) 1)] βs) ∧
+                (∀ t ∈ Icc (0 : ℝ) 1, axis t ∈ M.source ∧ M (axis t) = Γ t ∧
+                  Γ t ∈ M.target ∧ M.symm (Γ t) = axis t) ∧
+                cthickening δM (axis '' Icc (0 : ℝ) 1) ⊆ M.source ∧
+                (∀ t ∈ Icc (0 : ℝ) 1, ∀ u : ℝ, ∀ w : ℂ,
+                  max |u| ‖w‖ ≤ δM → ((⟨t,u⟩ : ℂ),w) ∈ M.source) ∧
+                (∀ᶠ w : ℂ in 𝓝 0, startAxis w ∈ M.source ∧ M (startAxis w) = f₀ (L w)) ∧
+                (∀ᶠ z : ℂ in 𝓝 0, exitAxis z ∈ M.source ∧ M (exitAxis z) = f₁ z) ∧
+                ∃ (a b : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞)
+                  (Ewin : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞),
+                  Ewin.source ⊆ M.source ∧ Ewin.target ⊆ M.target ∧ Ewin.target ⊆ W ∧
+                  (Ewin : (ℂ × ℂ) → (ieSet T v)) = M ∧ (Ewin.symm : (ieSet T v) → (ℂ × ℂ)) = M.symm ∧
+                  (0 : ℂ) ∈ a.target ∧ (0 : ℂ) ∈ b.target ∧ a.symm 0 = y₀ ∧ b.symm 0 = y₁ ∧
+                  a.source ⊆ ball (0 : ℂ) R ∧ b.source ⊆ ball (0 : ℂ) R ∧ Disjoint a.source b.source ∧
+                  Disjoint a.source (f ⁻¹' (βc '' frontier complexLens)) ∧
+                  (∀ x ∈ a.source, a x = L.symm (x - y₀)) ∧
+                  (∀ z : ℂ, a.symm z = y₀ + L z) ∧
+                  (∀ x ∈ b.source, b x = Ψ.symm x) ∧ (∀ z : ℂ, b.symm z = Ψ z) ∧
+                  (∀ z ∈ interior complexLens, ∀ x ∈ a.source ∩ K, βc z = f x → z = pNext ∧ x = y₀) ∧
+                  (∀ t ∈ Icc (0 : ℝ) 1, axis t ∈ Ewin.source ∧ Ewin (axis t) = Γ t ∧
+                    Γ t ∈ Ewin.target ∧ Ewin.symm (Γ t) = axis t) ∧
+                  K ∩ f ⁻¹' Ewin.target ⊆ a.source ∪ b.source ∧
+                  (∀ x ∈ a.source, startAxis (a x) ∈ Ewin.source ∧ f x = Ewin (startAxis (a x))) ∧
+                  (∀ x ∈ b.source, exitAxis (b x) ∈ Ewin.source ∧ f x = Ewin (exitAxis (b x))) ∧
+                  ((fun z : ℂ => Ewin (z,0)) =ᶠ[𝓝ˢ (Complex.ofReal '' Icc (0 : ℝ) 1)] βs) ∧
+                  ∀ z ∈ complexLens, βc z ∈ Ewin.target →
+                    z ∈ σ '' V ∧ ∃ v ∈ V, v.re ≤ 1 ∧ σ v = z ∧
+                      (v,0) ∈ Ewin.source ∧ βc z = Ewin (v,0)
+    {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2}.Finite →
+    p ∈ interior complexLens → y ∈ ball (0 : ℂ) R →
+    D.Δ t₀ ∈ ball (0 : ℂ) R → y ≠ D.Δ t₀ →
+    t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η) →
+    pipingArcAvoidanceRead D β p y t₀ Favoid γ →
+    (∀ z ∈ K, g z = g y → z = y) →
+    (∀ z ∈ K, g z = g (D.Δ t₀) → z = D.Δ t₀) →
+    (∀ h : g y = β p, IsCompl (mfderiv IPlane JFour β p).range
+      (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour g y)).range)) →
+    IsOpen O → IsCompact (closure O) → closure O ⊆ interior complexLens →
+    EqOn β d (closure O)ᶜ → ContMDiff IPlane JFour ∞ β →
+    (∀ z ∈ complexLens, Injective (mfderiv IPlane JFour β z)) →
+    IsCompact Q → S s₀ = g z₀ → Continuous β → Continuous γ → range S ⊆ Q → A.target ⊆ Qᶜ →
+    (∀ t ∈ Icc (0 : ℝ) 1, axis t ∈ A.source ∧ A (axis t) = β (γ t)) →
+    (∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ interior complexLens) →
+    (∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ complexLens, β z = β (γ t) → z = γ t) →
+    (∀ t ∈ Icc (0 : ℝ) 1, β (γ t) ∈ g '' K ↔ t = 0 ∨ t = 1) →
+    (∀ z ∈ frontier complexLens, ∀ x ∈ complexLens, β z = β x → z = x) →
+    (selfPairs β complexLens).Finite →
+    (∀ z ∈ complexLens, JFour.IsInteriorPoint (β z)) →
+    (∀ z ∈ interior complexLens, ∀ x ∈ K, β z = g x →
+      x ∈ ball (0 : ℂ) R ∧
+      K ∩ g ⁻¹' {β z} = {x} ∧ complexLens ∩ β ⁻¹' {g x} = {z} ∧
+      ∀ h : g x = β z, IsCompl (mfderiv IPlane JFour β z).range
+        (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour g x)).range)) →
+    OriginalImmersionWitness T hT w F g ∧
+    Qt ∩ (g '' K) = {g z₀} ∧ Qt ∩ (g '' K) ⊆ range S ∧
+    ∃ qT : CellBoundary 3 → ieSet T v,
+      ContMDiff SphereModel JFour ∞ qT ∧ range qT = Qt ∧
+      ∃ a b δ : ℝ, 0 < a ∧ a < b ∧ b < 1 ∧ 0 < δ ∧
+        Disjoint ((β ∘ γ) '' (Icc 0 a ∪ Icc b 1)) Qt ∧
+        cthickening δ (axis '' Icc a b) ⊆
+          A.source ∩ A ⁻¹' ((g '' K ∪ β '' frontier complexLens)ᶜ) ∧
+        IsCompact (A '' cthickening δ (axis '' Icc a b)) ∧
+        Disjoint (A '' cthickening δ (axis '' Icc a b))
+          (g '' K ∪ β '' frontier complexLens ∪ Q ∪ range S) ∧
+        ∃ (P : Set (ℂ × ℂ)) (Φ : ℝ → ((ℂ × ℂ) ≃ₘ[ℝ] (ℂ × ℂ)))
+          (H : ℝ → Diffeomorph JFour JFour (ieSet T v) (ieSet T v) ∞),
+          IsCompact P ∧ P ⊆ cthickening δ (axis '' Icc a b) ∧
+          Disjoint P (axis '' (Icc 0 a ∪ Icc b 1)) ∧
+          ContDiff ℝ ∞ (fun q : ℝ × (ℂ × ℂ) => Φ q.1 q.2) ∧
+          ContDiff ℝ ∞ (fun q : ℝ × (ℂ × ℂ) => (Φ q.1).symm q.2) ∧
+          Φ 0 = Diffeomorph.refl 𝓘(ℝ,ℂ × ℂ) (ℂ × ℂ) ∞ ∧
+          (∀ t x, x ∉ P → Φ t x = x ∧ (Φ t).symm x = x) ∧
+          (∀ t, MapsTo (Φ t) A.source A.source ∧ MapsTo (Φ t).symm A.source A.source) ∧
+          (∀ t x, (ManifoldArcRealization.arcSplitLinear (Φ t x)).1 =
+            (ManifoldArcRealization.arcSplitLinear x).1) ∧
+          ContMDiff ((𝓘(ℝ,ℝ)).prod JFour) JFour ∞ (fun q : ℝ × ieSet T v => H q.1 q.2) ∧
+          ContMDiff ((𝓘(ℝ,ℝ)).prod JFour) JFour ∞ (fun q : ℝ × ieSet T v => (H q.1).symm q.2) ∧
+          H 0 = Diffeomorph.refl JFour (ieSet T v) ∞ ∧
+          (∀ t x, H t x = OpenPartialHomeomorph.extendById A.symm.toOpenPartialHomeomorph (Φ t) x) ∧
+          (∀ t x, (H t).symm x = OpenPartialHomeomorph.extendById A.symm.toOpenPartialHomeomorph (Φ t).symm x) ∧
+          (∀ t x, x ∈ A.source → H t (A x) = A (Φ t x) ∧ (H t).symm (A x) = A ((Φ t).symm x)) ∧
+          IsCompact (A '' P) ∧
+          Disjoint (A '' P) (g '' K ∪ β '' frontier complexLens ∪ Q ∪ range S) ∧
+          (∀ t x, x ∉ A '' P → H t x = x ∧ (H t).symm x = x) ∧
+          (∀ t x, x ∈ g '' K ∪ β '' frontier complexLens ∪ Q ∪ range S →
+            (fun y => H t y) =ᶠ[𝓝 x] id ∧ (fun y => (H t).symm y) =ᶠ[𝓝 x] id) ∧
+          (∀ t s, s ∈ Icc 0 a ∪ Icc b 1 → H t (β (γ s)) = β (γ s) ∧
+            (H t).symm (β (γ s)) = β (γ s)) ∧
+          (∀ s ∈ Icc (0 : ℝ) 1, H 1 (β (γ s)) ∉ Qt) ∧
+          ∃ (Csrc : Set ℂ) (B : ℝ → ℂ → ieSet T v),
+            Csrc = complexLens ∩ β ⁻¹' (A '' P) ∧
+            IsCompact Csrc ∧ Csrc ⊆ interior complexLens ∧
+            Continuous (fun q : ℝ × ℂ => B q.1 q.2) ∧
+            (ContMDiff IPlane JFour ∞ β →
+              ContMDiff ((𝓘(ℝ,ℝ)).prod IPlane) JFour ∞ (fun q : ℝ × ℂ => B q.1 q.2)) ∧
+            B 0 = β ∧
+            (∀ t z, z ∈ complexLens → B t z = H t (β z)) ∧
+            (∀ t z, z ∉ Csrc → B t z = β z) ∧
+            (∀ t z, z ∉ complexLens → B t z = β z) ∧
+            (∀ t z y, y ∈ g '' K ∪ Q ∪ range S → (B t z = y ↔ β z = y)) ∧
+            (∀ t z, β z ∈ g '' K ∪ Q ∪ range S → (B t) =ᶠ[𝓝 z] β) ∧
+            (∀ t s, s ∈ Icc 0 a ∪ Icc b 1 → B t (γ s) = β (γ s)) ∧
+            (∀ t s, s ∈ Icc (0 : ℝ) 1 → B t (γ s) = H t (β (γ s))) ∧
+            (∀ s ∈ Icc (0 : ℝ) 1, B 1 (γ s) ∉ Qt) ∧
+            IsCompact Qt ∧
+            ∃ hOpen : IsOpen (Q ∪ Qt)ᶜ,
+              let A₁ := A.trans (H 1).toPartialDiffeomorph
+              ∃ AQt : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞,
+                AQt = ManifoldArcRealization.manifoldAmbientWindow A₁ (Q ∪ Qt)ᶜ hOpen ∧
+                A₁.source = A.source ∧
+                AQt.source = A₁.source ∩ A₁ ⁻¹' (Q ∪ Qt)ᶜ ∧
+                AQt.target = A₁.target ∩ (Q ∪ Qt)ᶜ ∧
+                (∀ x, AQt x = H 1 (A x)) ∧
+                (∀ y, AQt.symm y = A.symm ((H 1).symm y)) ∧
+                AQt.target ⊆ (Q ∪ Qt)ᶜ ∧
+                (∀ s ∈ Icc (0 : ℝ) 1,
+                  axis s ∈ AQt.source ∧ AQt (axis s) = B 1 (γ s) ∧
+                  B 1 (γ s) ∈ AQt.target ∧ AQt.symm (B 1 (γ s)) = axis s) ∧
+                ContMDiff IPlane JFour ∞ (B 1) ∧
+                (∀ z ∈ complexLens, Injective (mfderiv IPlane JFour (B 1) z)) ∧
+                ∃ U : Set ℂ, IsOpen U ∧ Csrc ⊆ U ∧ IsCompact (closure U) ∧
+                  closure U ⊆ interior complexLens ∧
+                  let O₁ := O ∪ U
+                  IsOpen O₁ ∧ IsCompact (closure O₁) ∧ closure O₁ ⊆ interior complexLens ∧
+                    EqOn (B 1) d (closure O₁)ᶜ ∧
+                (∀ z ∈ frontier complexLens, (B 1) =ᶠ[𝓝 z] β) ∧
+                selfPairs (B 1) complexLens = selfPairs β complexLens ∧
+                {z : ℂ × ℂ | z.1 ∈ interior complexLens ∧ z.2 ∈ K ∧ B 1 z.1 = g z.2} =
+                  {z : ℂ × ℂ | z.1 ∈ interior complexLens ∧ z.2 ∈ K ∧ β z.1 = g z.2} ∧
+                (∀ y ∈ Q ∪ range S, (B 1) ⁻¹' {y} = β ⁻¹' {y}) ∧
+                (∀ z, β z ∈ g '' K → (B 1) =ᶠ[𝓝 z] β) ∧
+                  ∃ (aCap bCap : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞)
+                    (BCap : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) (ieSet T v) ∞)
+                    (RsrcCap rCap : ℝ) (hrCap : 0 < rCap) (Pmove : Set ℂ) (G : ℝ → ℂ → (ieSet T v)),
+                    (0 : ℂ) ∈ aCap.target ∧ (0 : ℂ) ∈ bCap.target ∧
+                    aCap.symm 0 = y ∧ bCap.symm 0 = D.Δ t₀ ∧
+                    aCap.source ⊆ ball (0 : ℂ) R ∧ bCap.source ⊆ ball (0 : ℂ) R ∧
+                    Disjoint aCap.source bCap.source ∧
+                    Disjoint aCap.source (g ⁻¹' ((B 1) '' frontier complexLens)) ∧
+                    BCap.target ⊆ AQt.target ∧
+                    (∀ t ∈ Icc (0 : ℝ) 1, axis t ∈ BCap.source ∧ BCap (axis t) = (B 1) (γ t) ∧
+                      BCap.symm ((B 1) (γ t)) = axis t) ∧
+                    K ∩ g ⁻¹' BCap.target ⊆ aCap.source ∪ bCap.source ∧
+                    (∀ x ∈ aCap.source, CoreReembedding.ActualArcCassonTransport.startAxis (aCap x) ∈ BCap.source ∧
+                      g x = BCap (CoreReembedding.ActualArcCassonTransport.startAxis (aCap x))) ∧
+                    (∀ x ∈ bCap.source, CoreReembedding.ActualArcCassonTransport.exitAxis (bCap x) ∈ BCap.source ∧
+                      g x = BCap (CoreReembedding.ActualArcCassonTransport.exitAxis (bCap x))) ∧
+                    (∀ z ∈ complexLens, (B 1) z ∈ BCap.target →
+                      ∃ v : ℂ, (v,0) ∈ BCap.source ∧ v.re ≤ 1 ∧ (B 1) z = BCap (v,0)) ∧
+                    0 < RsrcCap ∧ 4*rCap < RsrcCap ∧ rCap < 1 ∧
+                    closedBall (0 : ℂ) RsrcCap ⊆ aCap.target ∩ bCap.target ∧
+                    (∀ s ∈ Icc (0 : ℝ) (1+rCap^2), ∀ w : ℂ, ‖w‖ ≤ 4*rCap → ((s : ℂ),w) ∈ BCap.source) ∧
+                    Pmove = aCap.symm '' closedBall (0 : ℂ) (4*rCap) ∧ IsCompact Pmove ∧ Pmove ⊆ aCap.source ∧
+                    ContMDiff (𝓘(ℝ,ℝ).prod IPlane) JFour ∞ (fun q : ℝ × ℂ => G q.1 q.2) ∧
+                    G 0 = g ∧ (∀ t : ℝ, EqOn (G t) g Pmoveᶜ) ∧
+                    (∀ (t : ℝ) (x : ℂ), x ∈ K →
+                      Injective (mfderiv IPlane JFour (G t) x) ∧ JFour.IsInteriorPoint (G t x)) ∧
+                    (∀ (t : ℝ) (x : ℂ), x ∈ aCap.source →
+                      StraightArcCassonMove.move rCap hrCap t (aCap x) ∈ BCap.source ∧
+                      G t x = BCap (StraightArcCassonMove.move rCap hrCap t (aCap x))) ∧
+                    (∀ x ∈ K, ∀ x' ∈ K, G 1 x = G 1 x' ↔ g x = g x' ∨
+                      StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x x' ∨
+                      StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x' x) ∧
+                    (∀ x ∈ K, ∀ z ∈ complexLens, G 1 x = (B 1) z ↔ x ∉ aCap.source ∧ g x = (B 1) z) ∧
+                    {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ (B 1) q.1 = G 1 q.2} =
+                      {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ (B 1) q.1 = g q.2} \ {(p,y)} ∧
+                    (∀ t : ℝ, Disjoint ((G t) '' Pmove) (Q ∪ Qt) ∧
+                      K ∩ (G t) ⁻¹' (Q ∪ Qt) = K ∩ g ⁻¹' (Q ∪ Qt) ∧ ((G t) '' K) ∩ (Q ∪ Qt) = (g '' K) ∩ (Q ∪ Qt)) ∧
+                    (∀ t : ℝ, ∀ s : CellBoundary 3, ∀ x : ℂ, S s = G t x ↔ S s = g x) ∧
+                    (∀ (t : ℝ) (x : ℂ), g x ∈ (Q ∪ Qt) → (G t) =ᶠ[𝓝 x] g) ∧
+                    (∀ (t : ℝ) (x : ℂ), g x ∈ (B 1) '' frontier complexLens → (G t) =ᶠ[𝓝 x] g) ∧
+                    (∀ (t : ℝ) (x : ℂ), x ∈ sphere (0 : ℂ) R → (G t) =ᶠ[𝓝 x] g) ∧
+                    let uPlus := aCap.symm (rCap : ℂ)
+                    let uMinus := aCap.symm ((-rCap : ℝ) : ℂ)
+                    let vPlus := bCap.symm ((rCap : ℂ) * Complex.I)
+                    let vMinus := bCap.symm (((-rCap : ℝ) : ℂ) * Complex.I)
+                    let qPlus := BCap (1, (rCap : ℂ))
+                    let qMinus := BCap (1, ((-rCap : ℝ) : ℂ))
+                    let newPairs : Set (ℂ × ℂ) := {(uPlus,vPlus), (vPlus,uPlus), (uMinus,vMinus), (vMinus,uMinus)}
+                    let newImages : Set (ieSet T v) := {qPlus, qMinus}
+                    uPlus ∈ K ∧ uMinus ∈ K ∧ vPlus ∈ K ∧ vMinus ∈ K ∧
+                    uPlus ≠ uMinus ∧ uPlus ≠ vPlus ∧ uPlus ≠ vMinus ∧
+                    uMinus ≠ vPlus ∧ uMinus ≠ vMinus ∧ vPlus ≠ vMinus ∧ qPlus ≠ qMinus ∧
+                    G 1 uPlus = qPlus ∧ G 1 vPlus = qPlus ∧ G 1 uMinus = qMinus ∧ G 1 vMinus = qMinus ∧
+                    K ∩ (G 1) ⁻¹' {qPlus} = {uPlus,vPlus} ∧
+                    K ∩ (G 1) ⁻¹' {qMinus} = {uMinus,vMinus} ∧
+                    selfPairs (G 1) K = selfPairs g K ∪ newPairs ∧
+                    doublePointImages (G 1) K = doublePointImages g K ∪ newImages ∧
+                    Disjoint newPairs (selfPairs g K) ∧
+                    Disjoint newImages (doublePointImages g K ∪ ((Q ∪ Qt) ∪ (B 1) '' complexLens)) ∧
+                    selfTriples (G 1) K = selfTriples g K ∧
+                    ((selfPairs g K).Finite → (selfPairs (G 1) K).Finite) ∧
+                    ((doublePointImages g K).Finite → (doublePointImages (G 1) K).Finite) ∧
+                    (selfTriples g K = ∅ → selfTriples (G 1) K = ∅) ∧
+                    let f := G 1
+                    let c := BCap.symm
+                    qPlus ∈ BCap.target ∧ qMinus ∈ BCap.target ∧
+                    c qPlus = (1, (rCap : ℂ)) ∧ c qMinus = (1, ((-rCap : ℝ) : ℂ)) ∧
+                    (∀ x y : ℂ, (x,y) ∈ newPairs → ∀ h : f x = f y,
+                      IsCompl (mfderiv IPlane JFour f x).range
+                        (((tangentTransport h.symm).toContinuousLinearMap.comp (mfderiv IPlane JFour f y)).range)) ∧
+                    (∃ (hPlus : f uPlus = f vPlus) (hMinus : f uMinus = f vMinus),
+                      let sigmaPlus := nativeChartPlaneCoefficient c f f uPlus vPlus hPlus
+                      let sigmaMinus := nativeChartPlaneCoefficient c f f uMinus vMinus hMinus
+                      (sigmaPlus = 1 ∨ sigmaPlus = -1) ∧ sigmaMinus = -sigmaPlus ∧
+                      nativeChartPlaneCoefficient c f f vPlus uPlus hPlus.symm = sigmaPlus ∧
+                      nativeChartPlaneCoefficient c f f vMinus uMinus hMinus.symm = sigmaMinus) ∧
+                    (NativeSelfTransverse g K → NativeSelfTransverse f K) ∧
+                  {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ B 1 q.1 = G 1 q.2} =
+                    {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2} \ {(p,y)} ∧
+                  (∀ t : ℝ, K ∩ (G t) ⁻¹' Qt = K ∩ g ⁻¹' Qt ∧
+                    ((G t) '' K) ∩ Qt = (g '' K) ∩ Qt) ∧
+                  (∀ (t : ℝ) (z : ℂ), g z ∈ Qt → (G t) =ᶠ[𝓝 z] g) ∧
+                  OriginalImmersionWitness T hT w F (G 1) ∧
+                  (∀ ψ : OpenPartialHomeomorph (ℝ × ℝ) (OriginalExpandedDisk T w),
+                    (1/8,7/36) ∈ ψ.source →
+                    ψ (1/8,7/36) = originalDiskGluing T w (originalHit T w) →
+                    diskChartedC3 T w (fun z : OriginalExpandedDisk T w => G 1 z) ψ
+                      =ᶠ[𝓝 nativeCrossing]
+                    diskChartedC3 T w (fun z : OriginalExpandedDisk T w => g z) ψ) ∧
+                  let W := (g '' Pmove ∪ (G 1) '' Pmove)ᶜ
+                  IsOpen W ∧ (B 1) '' frontier complexLens ⊆ W ∧
+                  complexLens ∩ (B 1) ⁻¹' W = complexLens \ {p} ∧
+                  ((B 1) '' complexLens) ∩ W = (B 1) '' complexLens \ {(B 1) p} ∧
+                  (∀ q ∈ W, ∀ x : ℂ, G 1 x = q ↔ g x = q) ∧
+                  (∀ q ∈ W, (G 1) ⁻¹' {q} = g ⁻¹' {q} ∧
+                    K ∩ (G 1) ⁻¹' {q} = K ∩ g ⁻¹' {q}) ∧
+                  (∀ q ∈ W, ∀ x : ℂ, g x = q → ∀ t : ℝ, (G t) =ᶠ[𝓝 x] g) ∧
+                  (∀ z ∈ complexLens, JFour.IsInteriorPoint (B 1 z)) ∧
+                  (∀ pNext yNext : ℂ,
+                    pNext ∈ interior complexLens → yNext ∈ K → B 1 pNext = G 1 yNext →
+                    yNext ∈ ball (0 : ℂ) R ∧
+                    ∃ γNext : ℝ → ℂ,
+                      pipingArcAvoidanceRead D (B 1) pNext yNext t₀ {p} γNext ∧
+                      ((B 1) ∘ γNext) '' Icc (0 : ℝ) 1 ⊆ W ∧
+                      B 1 (γNext 0) = G 1 yNext ∧
+                      B 1 (γNext 1) = G 1 (D.Δ t₀) ∧
+                      (∀ t ∈ Icc (0 : ℝ) 1,
+                        B 1 (γNext t) ∈ (G 1) '' K ↔ t = 0 ∨ t = 1) ∧
+                      (((B 1) ∘ γNext) '' Icc (0 : ℝ) 1) ∩ ((G 1) '' K) =
+                        {G 1 yNext, G 1 (D.Δ t₀)} ∧
+                      K ∩ (G 1) ⁻¹' {B 1 (γNext 0)} = {yNext} ∧
+                      K ∩ (G 1) ⁻¹' {B 1 (γNext 1)} = {D.Δ t₀} ∧
+                      (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : ℂ,
+                        G 1 x = B 1 (γNext t) ↔ g x = B 1 (γNext t)) ∧
+                      (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : ℂ,
+                        g x = B 1 (γNext t) → ∀ s : ℝ, (G s) =ᶠ[𝓝 x] g) ∧
+                      (∀ h : G 1 yNext = B 1 pNext,
+                        IsCompl (mfderiv IPlane JFour (B 1) pNext).range
+                          (((tangentTransport h).toContinuousLinearMap.comp
+                            (mfderiv IPlane JFour (G 1) yNext)).range)) ∧
+                      WindowTail (B 1) (G 1) Pmove W pNext yNext γNext)
+
+end Poincare4D.ActualOriginalQtCapFingerCurrentMatchedWindow
+
+#print axioms Poincare4D.ActualOriginalQtCapFingerCurrentMatchedWindow.originalQtCapFingerCurrentMatchedWindowTarget
