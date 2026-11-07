@@ -1,0 +1,20 @@
+# Independent source review and successor scope
+
+**Predecessor PASS for source integration.** Claude candidate `c2f89ecdc81a836ce4d1dd948884d42c928d1bf2` and handoff `69cb1f10c5f843bd162ae414ec2911048998439a` now have integration source commit `dd6d2668b820c1bd9173cf128b844c0c5939a4e0` and release `871351b2bee351b174eec275e4a69af17fd91afa`. The review was independent and read-only. The six official compiles are the author's, with no independent rebuild.
+
+- The same explicit (P) is constructed using the actual first component's pointwise child formula. It gives the original `sourceRead` at that first vertex. The exact finite-depth source equality and pointwise iff use the fixed first-ancestor route, actual `relStd`, and injectivity of the original path and pair read. Compactness, disjointness and coverage concern the complete original source piece at each routed label. The ambient strict nesting proof removes the other closed first disk from the open parent interior. The native second-port inverse retains the variable phase and both guards.
+- All 48 manifest entries and six handoff source pins were checked against the fixed Git objects. For all six Lean modules the frozen and live source, source before/after hashes, compiler snapshot, log, environment and present compiled object match the formal receipt. The new object's search path preserves its predecessor order and documents the scope-local Mathlib overlay. There are five empty logs, plus a clean audit log at 154.46 s and 4,578,208 KB.
+- The author's gate verifies 28 owned declarations for safety and standard three axioms, two frozen theorem types, 14 actual supplier checks and the complete `Iff.rfl`. The audit reports 19 direct supplier modules and 87,531 transitive names including 1,014 project modules. Three supplier-internal shrink-named modules appear in the transitive report. The safety verdict is scoped to the owned declarations and the stated direct-origin checks.
+
+| Module | Source SHA-256 | Official receipt SHA-256 |
+| --- | --- | --- |
+| `TypeIIComponentDescendantTarget` | `c22daf350e8714096980a7ef171bb994e279f74be8daf63268c17e1fc35cac0d` | `ce4edd95c7dc16130df06ec5d35dd54f4d20977f97475d20626ad95c4997105b` |
+| `TypeIIComponentDescendantFullLiteralTarget` | `dc2560d770c78ecae68ac3a350783bb3d55c2165fa83f986f9e18ce90b31e9a7` | `cde7c77aa43bea661f91423746ed46fb07771a958e487791f4b9b261bd9c8913` |
+| `TypeIIComponentDescendantRead` | `bf2e3ec142b4e3573d4e92474d0d0ea0a70bd1cb06893bbf257c9f17f4acdfa2` | `0b857d6d1aa99fe9f01cf30158e93aee1c121cc92f9d6a1b156dfb1bbc826fd9` |
+| `TypeIIComponentDescendantCore` | `f48b4d6712d52c2105741f4b32636c583ed7238bdf52bb8772c8835d50ebf1c3` | `5ab261bfe883e03bad9bb4c1bb36ea94b26cff77531b13cc386fa0e97c560d07` |
+| `TypeIIComponentDescendantLiteral` | `76eadaf9f42b5b2f3f2262bd4739208780c17d70825a3ffb284c427f3cee3989` | `445727fd5aa8381eec9cffd3632c7ffe947469cb01ad02a2d1413fe8f16a64e5` |
+| `AuditTypeIIComponentDescendant` | `e2b7cb03e5553b8397d7d072205d47b674e22be9835a508b5534542b0e64af91` | `a34ea35a2c8f7d12266c998657eb97186085b7eb7debe1508cdca2379587f038` |
+
+Manifest `446a89f718fe8e9c3e62699720c5284f984213df0a79336eba9f8cdd92b9a073`, environment `aa341e8e33e44c73ca4a2356f99f39179eb92492e09b62fca410f94f104f1250`, audit log `3c772c12898beb2510278acf7e70cea5e6a79a68de67ef2dceb3c6246bd0701e`.
+
+**Why this successor.** The accepted strict nesting guarantees a real open room for each refined depth-one child. The old first height is constant on that room. That supplies the actual input of the scalar releveling theorem. Whole depth-zero disks can meet the coarse parent's boundary, so using the old first height to move those entire disks would require an unproved open-room premise. The proposed contract moves the strictly nested depth-one children, keeps one unsplit label for each unbudgeted port, and returns the actual perturbation, distinct exits and depth-one margin without assuming successful geometry or retaining only budgeted labels. Empty pieces carry no perturbation support. This task has no all-depth index, limit, contraction, hairs, Casson standardness or Poincaré claim.
