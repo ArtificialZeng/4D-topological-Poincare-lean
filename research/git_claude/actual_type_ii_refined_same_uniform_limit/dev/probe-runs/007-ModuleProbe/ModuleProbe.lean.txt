@@ -1,0 +1,30 @@
+import TypeIIRefinedSameLimitCore
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for n in [`Poincare4D.BingShrinking.Whitehead.exists_uniform_limit,
+      `DS045CantorGapIntervals.exists_openGap_of_mem_compl,
+      `DS045CantorGapIntervals.zero_lt_leftEndpoint, `DS045CantorGapIntervals.rightEndpoint_lt_one,
+      `DS045CantorGapIntervals.closedGap,
+      `Poincare4D.BingShrinking.Whitehead.CantorExit.cantorExitLevels,
+      `Poincare4D.BingShrinking.Whitehead.CantorExit.gapCentre_sub,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.finite_refinedAt,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.pieceAt_sub,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.RefinedAt,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.pieceAt,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.parentAt,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.refinedAllDepth_holds,
+      `Poincare4D.ActualTypeIIRefinedAllDepth.originalRefinedAllDepthContinuationTarget,
+      `Poincare4D.ActualTypeIILimitGeometry.nine_outputs,
+      `Poincare4D.ActualTypeIISameLimitSpatialExit.read_point,
+      `Poincare4D.ActualTypeIISameLimitSpatialExit.trace_point,
+      `Poincare4D.ActualTypeIISameLimitSpatialExit.mem_Ioo_of_budget,
+      `Poincare4D.ActualTypeIIFirstHeight.hatch_subset_truncDisk,
+      `Poincare4D.ActualTypeIIDescendantTrace.descPiece,
+      `Poincare4D.ActualTypeIIRefinedRelevel.refinedK,
+      `Poincare4D.ActualTypeIIRefinedRelevel.Refined,
+      `Poincare4D.BingShrinking.IsFlatTwoCell] do
+    match env.getModuleIdxFor? n with
+    | some idx => IO.println s!"MOD\t{n}\t{env.header.moduleNames[idx.toNat]!}"
+    | none => IO.println s!"MISSING\t{n}"

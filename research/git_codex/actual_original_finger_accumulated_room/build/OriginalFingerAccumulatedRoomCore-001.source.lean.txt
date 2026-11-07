@@ -1,0 +1,194 @@
+import OriginalFingerAccumulatedRoomTarget
+import OriginalQtProtectedSecondCapFingerCore
+import AccumulatedRoomCore
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option linter.style.haveILetI false
+open Set Function Filter Metric Topology Manifold
+open scoped ContDiff Manifold Topology
+
+namespace Poincare4D.ActualOriginalFingerAccumulatedRoom
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ActualOriginalC3TransverseAssembly
+open ActualThirdCoreTrack (nativeCrossing)
+open ActualTruncatedThirdCoreIncidence (t₁)
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+open ActualOriginalTorusCompactIncidence (unitTorus)
+open ActualWholeWhitneyBoundarySection (complexLens)
+open ManifoldRelativeImmersion (IPlane JFour)
+open DifferentialGeometry.Topology (CellBoundary)
+open ActualFixedSheetTransverseStep (SphereModel)
+open CleanArcRealization (axis)
+open ActualImmersionSelfPairs (selfPairs tangentTransport doublePointImages NativeSelfTransverse)
+open ActualExpandedSphereResidualLedger (expandedSphereHits)
+open ActualNativeWhitneySignedBoundaryProtectedRoom (ProtectedOriginalSignedBoundaryData)
+open ActualNativeWhitneyTwistCorrectPrescribed (CorrectedOriginalWhitneyData)
+open ActualNativeWhitneyGlobalIntegerTwist (lowerTwistActualDisk)
+open ActualNativeWhitneyOriginalPairCollarJets (originalJetLower originalJetUpper)
+open ActualNativeWhitneyPipingCellAvoidance (pipingArcAvoidanceRead)
+open ActualNativeChartMixedCoefficient (nativeChartPlaneCoefficient complexSheetMatrix)
+open ActualFiniteTripleExclusion (selfTriples)
+open CoreReembedding
+open CoreReembedding.ActualArcCassonTransport (startAxis exitAxis)
+
+/-- The same two original cap fingers supply an exact cumulative compact obstacle and its punctured room. -/
+theorem originalFingerAccumulatedRoomTarget_holds : originalFingerAccumulatedRoomTarget := by
+  classical
+  intro T hT w
+  let v := (T.children 1 w).1
+  let j := (T.children 1 w).2
+  letI := lChartedSpace (ieFamily T v)
+  letI := lIsManifold (ieFamily T v)
+  let R := (1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+  let K := closedBall (0 : ℂ) R
+  dsimp only
+  intro F g hWitness ι S s₀ E iPair jPair D C β O p y t₀ Favoid γ Q A
+    hMixed hp hy hExit hDifferent ht₀ hArc hyUnique hExitUnique hTrans
+    hO hOC hOI hEq hβS hRank hQC hUnit hβ hγ hSQ hASafe hAxis hInterior hFiber hCapHit
+    hFrontOld hSelfOld hInteriorOld hMixedOldData hSCont hSphereFeet hNoTriple
+  obtain ⟨hW,hQtCap,hQtSphere,qT,hq,hqRange,hNext⟩ :=
+    ActualOriginalQtProtectedSecondCapFinger.originalQtProtectedSecondCapFingerTarget_holds
+      T hT w F g hWitness ι S s₀ E iPair jPair D C β O p y t₀ Favoid γ Q A
+      hMixed hp hy hExit hDifferent ht₀ hArc hyUnique hExitUnique hTrans
+      hO hOC hOI hEq hβS hRank hQC hUnit hβ hγ hSQ hASafe hAxis hInterior hFiber hCapHit
+      hFrontOld hSelfOld hInteriorOld hMixedOldData hSCont hSphereFeet hNoTriple
+  refine ⟨hW,hQtCap,hQtSphere,qT,hq,hqRange,?_⟩
+  obtain ⟨a,b,δ,ha,hab,hb,hδ,hEnd,hRoom,hRoomC,hRoomD,hNext⟩ := hNext
+  refine ⟨a,b,δ,ha,hab,hb,hδ,hEnd,hRoom,hRoomC,hRoomD,?_⟩
+  obtain ⟨P,Φ,H,hPC,hPRoom,hPEnd,hΦ,hΦI,hΦ0,hFix,hMaps,hFirst,hH,hHI,hH0,hFormula,hIFormula,
+    hConjugate,hPhysicalC,hPhysicalD,hOutside,hGerms,hEndFixed,hFinal,hNext⟩ := hNext
+  refine ⟨P,Φ,H,hPC,hPRoom,hPEnd,hΦ,hΦI,hΦ0,hFix,hMaps,hFirst,hH,hHI,hH0,hFormula,hIFormula,
+    hConjugate,hPhysicalC,hPhysicalD,hOutside,hGerms,hEndFixed,hFinal,?_⟩
+  obtain ⟨Csrc,B,hCDef,hC,hCInt,hB,hBS,hB0,hBOn,hBOff,hBOutside,hBFibre,hBGerm,hBEnds,hBArc,hBQt,hQtC,hNext⟩ := hNext
+  refine ⟨Csrc,B,hCDef,hC,hCInt,hB,hBS,hB0,hBOn,hBOff,hBOutside,hBFibre,hBGerm,hBEnds,hBArc,hBQt,hQtC,?_⟩
+  obtain ⟨hOpen,AQt,hAQt,hA₁Source,hAQSource,hAQTarget,hAQ,hAQInv,hAQSafe,hAQAxis,hB₁S,hB₁Rank,hNext⟩ := hNext
+  refine ⟨hOpen,AQt,hAQt,hA₁Source,hAQSource,hAQTarget,hAQ,hAQInv,hAQSafe,hAQAxis,hB₁S,hB₁Rank,?_⟩
+  obtain ⟨U,hU,hCU,hUC,hUI,hOU,hOUC,hOUI,hEq₁,hFront,hSelf,hMixedEq,hProtected,hCapGerm,hNext⟩ := hNext
+  refine ⟨U,hU,hCU,hUC,hUI,hOU,hOUC,hOUI,hEq₁,hFront,hSelf,hMixedEq,hProtected,hCapGerm,?_⟩
+  obtain ⟨aCap,bCap,BCap,RsrcCap,rCap,hrCap,Pmove,G,ha₀,hb₀,haCenter,hbCenter,haBall,hbBall,
+    habCap,haFront,hBA,hAxisB,hClean,hStart,hExitRead,hLensRead,hRsrc,hRadius,hrOne,hBall,hTube,
+    hMoveSet,hMoveCompact,hMoveSource,hSmooth,hZero,hFixed,hRankG,hMove,hFinalG,hLens,hMixedFinal,hNext⟩ := hNext
+  refine ⟨aCap,bCap,BCap,RsrcCap,rCap,hrCap,Pmove,G,ha₀,hb₀,haCenter,hbCenter,haBall,hbBall,
+    habCap,haFront,hBA,hAxisB,hClean,hStart,hExitRead,hLensRead,hRsrc,hRadius,hrOne,hBall,hTube,
+    hMoveSet,hMoveCompact,hMoveSource,hSmooth,hZero,hFixed,hRankG,hMove,hFinalG,hLens,hMixedFinal,?_⟩
+  obtain ⟨hQ,hSphere,hQGerm,hFrontGerm,hRimGerm,
+    huPlus,huMinus,hvPlus,hvMinus,huu,huvPP,huvPM,huvMP,huvMM,hvv,hqq,
+    hFPlus,hEPlus,hFMinus,hEMinus,hFiberPlus,hFiberMinus,hPairs,hImages,
+    hPairsDisjoint,hImagesDisjoint,hTriples,hPairsFinite,hImagesFinite,hNoTriples,
+    hqPlus,hqMinus,hReadPlus,hReadMinus,hNew,hSigns,hTransfer,hNext⟩ := hNext
+  refine ⟨hQ,hSphere,hQGerm,hFrontGerm,hRimGerm,
+    huPlus,huMinus,hvPlus,hvMinus,huu,huvPP,huvPM,huvMP,huvMM,hvv,hqq,
+    hFPlus,hEPlus,hFMinus,hEMinus,hFiberPlus,hFiberMinus,hPairs,hImages,
+    hPairsDisjoint,hImagesDisjoint,hTriples,hPairsFinite,hImagesFinite,hNoTriples,
+    hqPlus,hqMinus,hReadPlus,hReadMinus,hNew,hSigns,hTransfer,?_⟩
+  obtain ⟨hMixedOriginal,hQtPreserve,hQtGerm,hTerminalWitness,hSameChart,
+    hRoomOpen,hFrontW,hSourceW,hImageW,hFiberW,hPreimageW,hGermW,hInterior₁,hFresh⟩ := hNext
+  refine ⟨hMixedOriginal,hQtPreserve,hQtGerm,hTerminalWitness,hSameChart,
+    hRoomOpen,hFrontW,hSourceW,hImageW,hFiberW,hPreimageW,hGermW,hInterior₁,?_⟩
+  intro pNext yNext hpNext hyNext hNextEq
+  obtain ⟨hyBall,γNext,hArcNext,hTrace,hCurrentStart,hCurrentExit,hCapIff,hCapImage,
+    hStartFibre,hExitFibre,hOldFibre,hOldGerm,hCurrentCompl,hSphereTail⟩ :=
+    hFresh pNext yNext hpNext hyNext hNextEq
+  refine ⟨hyBall,γNext,hArcNext,hTrace,hCurrentStart,hCurrentExit,hCapIff,hCapImage,
+    hStartFibre,hExitFibre,hOldFibre,hOldGerm,hCurrentCompl,?_⟩
+  obtain ⟨hFeetEq,hFsFinite,hEnhanced,hSphereDisj,hQCompact,hQComplement,hQDisj,
+    Tarc,rArc,hTube₂,As,hAs,hAsI,hAsSource,hAsTarget,hAsSafe,hAsWSafe,hAsAxis,hAsGerm,
+    hFullCurrent,hQtCap₂,hQtSphere₂,qT₂,hq₂,hqRange₂,hNext⟩ := hSphereTail
+  refine ⟨hFeetEq,hFsFinite,hEnhanced,hSphereDisj,hQCompact,hQComplement,hQDisj,
+    Tarc,rArc,hTube₂,As,hAs,hAsI,hAsSource,hAsTarget,hAsSafe,hAsWSafe,hAsAxis,hAsGerm,
+    hFullCurrent,hQtCap₂,hQtSphere₂,qT₂,hq₂,hqRange₂,?_⟩
+  obtain ⟨a₂,b₂,δ₂,ha₂,hab₂,hb₂,hδ₂,hEnds₂,hRoom₂,hRoomC₂,hRoomD₂,hNext⟩ := hNext
+  refine ⟨a₂,b₂,δ₂,ha₂,hab₂,hb₂,hδ₂,hEnds₂,hRoom₂,hRoomC₂,hRoomD₂,?_⟩
+  obtain ⟨P₂,Φ₂,H₂,hPC₂,hPRoom₂,hPEnd₂,hΦ₂,hΦI₂,hΦ0₂,hFix₂,hMaps₂,hFirst₂,
+    hH₂,hHI₂,hH0₂,hFormula₂,hIFormula₂,hConjugate₂,hPhysicalC₂,hPhysicalSafe₂,
+    hPhysicalD₂,hOutside₂,hGerms₂,hEndFixed₂,hFinal₂,hNext⟩ := hNext
+  refine ⟨P₂,Φ₂,H₂,hPC₂,hPRoom₂,hPEnd₂,hΦ₂,hΦI₂,hΦ0₂,hFix₂,hMaps₂,hFirst₂,
+    hH₂,hHI₂,hH0₂,hFormula₂,hIFormula₂,hConjugate₂,hPhysicalC₂,hPhysicalSafe₂,
+    hPhysicalD₂,hOutside₂,hGerms₂,hEndFixed₂,hFinal₂,?_⟩
+  obtain ⟨Csrc₂,B₂,hCDef₂,hC₂,hCInt₂,hB₂,hBS₂,hBSAll₂,hB0₂,hBOn₂,hBOff₂,hBOutside₂,
+    hBFibre₂,hBGerm₂,hBEnds₂,hBArc₂,hBQt₂,hQtC₂,hNext⟩ := hNext
+  refine ⟨Csrc₂,B₂,hCDef₂,hC₂,hCInt₂,hB₂,hBS₂,hBSAll₂,hB0₂,hBOn₂,hBOff₂,hBOutside₂,
+    hBFibre₂,hBGerm₂,hBEnds₂,hBArc₂,hBQt₂,hQtC₂,?_⟩
+  obtain ⟨hOpen₂,A₂,hA₂,hApostSource,hA₂Source,hA₂Target,hA₂F,hA₂I,hA₂Q,hA₂W,hA₂Axis,
+    hB₂Smooth,hB₂Rank,U₂,hU₂,hCU₂,hUC₂,hUI₂,hO₂,hOC₂,hOI₂,hEq₂,
+    hB₂Front,hSelf₂,hMixed₂,hProtected₂,hCapGerm₂,hTransport,hSecond⟩ := hNext
+  refine ⟨hOpen₂,A₂,hA₂,hApostSource,hA₂Source,hA₂Target,hA₂F,hA₂I,hA₂Q,hA₂W,hA₂Axis,
+    hB₂Smooth,hB₂Rank,U₂,hU₂,hCU₂,hUC₂,hUI₂,hO₂,hOC₂,hOI₂,hEq₂,
+    hB₂Front,hSelf₂,hMixed₂,hProtected₂,hCapGerm₂,hTransport,?_⟩
+  obtain ⟨c,σ,V,dLens,hc,hσSmooth,hV,hVσ,hAxisV,hσγ,hσEdge,hSide,hDSource,hDTarget,hDForward,hDInverse,
+    Ψ,hΨ₀,hΨy,hΨInv,hΨTarget,hΨEq,hΨCapEq,hf₁Smooth,hf₁Read,hf₁Center,hf₁Germ,hf₁Jet,hf₁Edge,hf₁Trans,
+    L,M,δM,hδM,hMT,hMStrip,hMAxis,hMThick,hMBox,hMStart,hMExit,
+    a',b',Ewin,hES,hET,hEW,hEQ,hEF,hEI,hATarget,hBTarget,haCenter₂,hbCenter₂,
+    haBall₂,hbBall₂,habCap₂,haFront₂,hAF,hAI,hBF,hBI,hOnly,hEAxis,hCover,haStart₂,hbExit₂,hEStrip,hLensE,hMoveTail⟩ :=
+    hSecond
+  refine ⟨c,σ,V,dLens,hc,hσSmooth,hV,hVσ,hAxisV,hσγ,hσEdge,hSide,hDSource,hDTarget,hDForward,hDInverse,
+    Ψ,hΨ₀,hΨy,hΨInv,hΨTarget,hΨEq,hΨCapEq,hf₁Smooth,hf₁Read,hf₁Center,hf₁Germ,hf₁Jet,hf₁Edge,hf₁Trans,
+    L,M,δM,hδM,hMT,hMStrip,hMAxis,hMThick,hMBox,hMStart,hMExit,
+    a',b',Ewin,hES,hET,hEW,hEQ,hEF,hEI,hATarget,hBTarget,haCenter₂,hbCenter₂,
+    haBall₂,hbBall₂,habCap₂,haFront₂,hAF,hAI,hBF,hBI,hOnly,hEAxis,hCover,haStart₂,hbExit₂,hEStrip,hLensE,?_⟩
+  obtain ⟨Rsrc₂,r₂,hr₂,Pmove₂,Hcap₂,hRsrc₂,hRadius₂,hrOne₂,hBall₂,hMoveTube₂,
+    hMoveSet₂,hMoveCompact₂,hMoveSource₂,hSmooth₂,hZero₂,hFixed₂,hRank₂,hMove₂,hFinalG₂,hLens₂,
+    hMixedFinal₂,hQProtect₂,hDifferent₂,hBothDeleted,hNative⟩ := hMoveTail
+  refine ⟨Rsrc₂,r₂,hr₂,Pmove₂,Hcap₂,hRsrc₂,hRadius₂,hrOne₂,hBall₂,hMoveTube₂,
+    hMoveSet₂,hMoveCompact₂,hMoveSource₂,hSmooth₂,hZero₂,hFixed₂,hRank₂,hMove₂,hFinalG₂,hLens₂,
+    hMixedFinal₂,hQProtect₂,hDifferent₂,hBothDeleted,hNative,?_⟩
+  let f := G 1
+  let β₂ := B₂ 1
+  let Qw := g '' Pmove ∪ f '' Pmove
+  let Rm : Set (ℂ × ℂ) := {(p,y)}
+  have hFirstPair :
+      (p,y) ∈ {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2} := by
+    obtain ⟨hγ₀,_,_,_,_,_,_,_,_,_,_,_,hHit,_⟩ := hArc
+    exact ⟨hp,ball_subset_closedBall hy,hγ₀ ▸ hHit⟩
+  have hRmSub :
+      Rm ⊆ {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2} := by
+    intro q hq
+    have he : q = (p,y) := mem_singleton_iff.mp hq
+    rw [he]
+    exact hFirstPair
+  have hOldPuncture : complexLens ∩ (B 1) ⁻¹' Qwᶜ = complexLens \ (Prod.fst '' Rm) := by
+    change complexLens ∩ (B 1) ⁻¹' Qwᶜ =
+      complexLens \ (Prod.fst '' ({(p,y)} : Set (ℂ × ℂ)))
+    rw [Set.image_singleton]
+    exact hSourceW
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,hDelete₂,hStartAt₂,_⟩ := hTransport
+  have hCurrentPair :
+      (pNext,yNext) ∈ {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β₂ q.1 = f q.2} :=
+    ⟨hpNext,hyNext,hStartAt₂⟩
+  have hySupport : yNext ∈ Pmove₂ := by
+    rw [hMoveSet₂,← haCenter₂]
+    exact ⟨0,mem_closedBall_self (mul_nonneg (by norm_num) hr₂.le),rfl⟩
+  have hSecondCont (t : ℝ) : Continuous (Hcap₂ t) := by
+    have ht : ContMDiff IPlane JFour ∞ (Hcap₂ t) :=
+      hSmooth₂.comp (contMDiff_const.prodMk contMDiff_id)
+    exact ht.continuous
+  have hAccum :=
+    accumulatedRoomTarget_holds (ieSet T v) g f β (B 1) β₂ Hcap₂ R
+      Pmove Pmove₂ a'.source Rm pNext yNext
+      hWitness.2.2.2.1.continuous hTerminalWitness.2.2.2.1.continuous hSecondCont
+      hMoveCompact (hMoveSource.trans haBall) (hFixed 1)
+      hRmSub (finite_singleton (p,y)) hDelete₂ hCurrentPair hOldPuncture
+      (fun z q hq => hBFibre₂ 1 z q (Or.inl (Or.inr (Or.inl hq))))
+      hMoveCompact₂ hMoveSource₂ haBall₂ hySupport hZero₂ hFixed₂
+      (fun t => (hQProtect₂ t).1.mono_right (fun _ hq => Or.inl (Or.inl hq)))
+      haFront₂ hLens₂ hMixedFinal₂
+  have hRemovedSwap : insert (pNext,yNext) Rm = ({(p,y),(pNext,yNext)} : Set (ℂ × ℂ)) := by
+    change insert (pNext,yNext) ({(p,y)} : Set (ℂ × ℂ)) = _
+    ext q
+    simp only [mem_insert_iff,mem_singleton_iff,or_comm]
+  dsimp only at hAccum
+  rw [hRemovedSwap] at hAccum
+  obtain ⟨hDisjoint,hOldFixed,hNewOldEq,hPCompact,hPBall,hAllFixed,hBIdentity,hBCompact,hWOpen,
+    hRemovedSub,hRemovedFinite,_hNotPreviouslyRemoved,hFinalLedger,hRemovedInterior,hSource,hFrontier,
+    hImage,hFibre,hPreimage,hGerm,_hCapBridge⟩ := hAccum
+  exact ⟨hDisjoint,hOldFixed,hNewOldEq,hPCompact,hPBall,hAllFixed,hBIdentity,hBCompact,hWOpen,
+    hRemovedFinite,hRemovedSub,hFinalLedger,hRemovedInterior,hFrontier,hSource,hImage,hFibre,hPreimage,
+    fun t x hx => hGerm (g x) hx x rfl t⟩
+
+end Poincare4D.ActualOriginalFingerAccumulatedRoom
+
+#print axioms Poincare4D.ActualOriginalFingerAccumulatedRoom.originalFingerAccumulatedRoomTarget_holds

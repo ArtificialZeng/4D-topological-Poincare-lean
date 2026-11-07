@@ -1,0 +1,27 @@
+import TypeIISecondPortLiteral
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let CD := `Poincare4D.ActualTypeIIComponentDescendant
+  let RH := `Poincare4D.ActualTypeIIRamifiedHatch
+  let HM := `Poincare4D.ActualTypeIIHatchMeridian
+  let W := `Poincare4D.BingShrinking.Whitehead
+  let DD := `Poincare4D.ActualDepthDesign
+  let DT := `Poincare4D.ActualTypeIIDescendantTrace
+  let OC := `Poincare4D.ActualDesignOpenCharts
+  for n in [CD ++ `originalRamifiedComponentDescendantTraceTarget, CD ++ `componentDescendant_holds, CD ++ `liftVertex,
+      CD ++ `compW, CD ++ `stdPath_liftVertex, RH ++ `phaseLift, RH ++ `phaseBudget, RH ++ `hatchAlpha, RH ++ `sigmaOf,
+      RH ++ `arc_at, RH ++ `norm_W, RH ++ `norm_source, RH ++ `pi_gt_three'', RH ++ `phaseLift_le,
+      RH ++ `angleH_phaseLift, RH ++ `budget_small, HM ++ `conjIf, HM ++ `hatchMap, HM ++ `hatchAngle,
+      HM ++ `parentSign, HM ++ `diskUinv, HM ++ `lowMap, HM ++ `highMap, HM ++ `hatchMap_injective, HM ++ `childC_eq,
+      HM ++ `norm_angleH_sq, HM ++ `conjIf_conjIf, HM ++ `conjIf_injective, HM ++ `guard_iff, W ++ `slice_generic,
+      W ++ `norm_tubeChart_le_seventeen_sixtyfourths, W ++ `frameMap, W ++ `frameInv, W ++ `frameMap_frameInv,
+      W ++ `frameInv_frameMap, W ++ `norm_frameMap, W ++ `tubeChart, W ++ `stageT, W ++ `mem_tubeChart_source,
+      W ++ `wtr, W ++ `wtε, W ++ `wtR, W ++ `lq, W ++ `AI, W ++ `AIII, DD ++ `stdPath_succ, DD ++ `stdPath,
+      DD ++ `stdPattern, DD ++ `relStd, DD ++ `ancestor, DT ++ `Desc, DT ++ `par, DT ++ `descPiece,
+      OC ++ `childPhase, OC ++ `childA, OC ++ `childC, OC ++ `childC_ne, OC ++ `angleH, OC ++ `toPair,
+      `Poincare4D.ActualTypeIIFirstHeight.sourceRead] do
+    match env.getModuleIdxFor? n with
+    | some idx => IO.println s!"MOD\t{n}\t{env.header.moduleNames[idx.toNat]!}"
+    | none => IO.println s!"MISSING\t{n}"
