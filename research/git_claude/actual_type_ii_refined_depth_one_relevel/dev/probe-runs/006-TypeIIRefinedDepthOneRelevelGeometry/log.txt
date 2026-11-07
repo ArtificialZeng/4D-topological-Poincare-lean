@@ -1,0 +1,440 @@
+TypeIIRefinedDepthOneRelevelGeometry.lean:78:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  descPiece T D w L 0 (h, par T D w 0 u) ∩ firstDisk h (par T D w 0 u) b
+in the target expression
+  descPiece T D w L (0 + 1) (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          b) ⊆
+    interior
+      (descPiece T D w L 0 (h, par T D w 0 u) ∩
+        range
+          ((fun b ξ =>
+              ActualTypeIIHatchMeridian.hatchMap h
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                      (ActualTypeIIHatchMeridian.hatchAngle h)
+                      (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                        ActualDesignOpenCharts.childC •
+                          (fun b ξ =>
+                              ActualTypeIIHatchMeridian.conjIf
+                                (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                    ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                  true)
+                                (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                            b ξ))
+                  b ξ))
+            b))
+
+case refine_2
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+u : Desc T D w 1
+he : eligible (par T D w 0 u)
+P : Bool → ↑(closedBall 0 2) → ActualSignedRamifiedDesignBridge.Parameters
+hd :
+  ∀ (j : ℕ) (u_1 : Desc T D w j),
+    ancestor T (D + 1 + 1) j (liftVertex u_1) = ↑(par T D w 0 u) →
+      (∀ (b : Bool),
+          descPiece T D w L j (h, u_1) ∩
+              range
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.hatchMap h
+                      ((fun b ξ =>
+                          ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                            (ActualTypeIIHatchMeridian.hatchAngle h)
+                            (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                              ActualDesignOpenCharts.childC •
+                                (fun b ξ =>
+                                    ActualTypeIIHatchMeridian.conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                          ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                        true)
+                                      (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) =
+            (fun b ξ =>
+                  ActualTypeIIHatchMeridian.hatchMap h
+                    ((fun b ξ =>
+                        ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                          (ActualTypeIIHatchMeridian.hatchAngle h)
+                          (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                            ActualDesignOpenCharts.childC •
+                              (fun b ξ =>
+                                  ActualTypeIIHatchMeridian.conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                        ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                      true)
+                                    (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                b ξ))
+                      b ξ))
+                b ''
+              {ξ | P b ξ ∈ range (ActualDepthDesign.relStd T (D + 1 + 1) j (liftVertex u_1))}) ∧
+        (∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+            (fun b ξ =>
+                    ActualTypeIIHatchMeridian.hatchMap h
+                      ((fun b ξ =>
+                          ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                            (ActualTypeIIHatchMeridian.hatchAngle h)
+                            (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                              ActualDesignOpenCharts.childC •
+                                (fun b ξ =>
+                                    ActualTypeIIHatchMeridian.conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                          ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                        true)
+                                      (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b ξ ∈
+                descPiece T D w L j (h, u_1) ↔
+              P b ξ ∈ range (ActualDepthDesign.relStd T (D + 1 + 1) j (liftVertex u_1))) ∧
+          IsCompact
+              (descPiece T D w L j (h, u_1) ∩
+                range
+                  ((fun b ξ =>
+                      ActualTypeIIHatchMeridian.hatchMap h
+                        ((fun b ξ =>
+                            ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                              (ActualTypeIIHatchMeridian.hatchAngle h)
+                              (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                ActualDesignOpenCharts.childC •
+                                  (fun b ξ =>
+                                      ActualTypeIIHatchMeridian.conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                            ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                          true)
+                                        (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    false)) ∧
+            IsCompact
+                (descPiece T D w L j (h, u_1) ∩
+                  range
+                    ((fun b ξ =>
+                        ActualTypeIIHatchMeridian.hatchMap h
+                          ((fun b ξ =>
+                              ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                                (ActualTypeIIHatchMeridian.hatchAngle h)
+                                (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                  ActualDesignOpenCharts.childC •
+                                    (fun b ξ =>
+                                        ActualTypeIIHatchMeridian.conjIf
+                                          (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                              ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                            true)
+                                          (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                      b ξ))
+                            b ξ))
+                      true)) ∧
+              Disjoint
+                  (descPiece T D w L j (h, u_1) ∩
+                    range
+                      ((fun b ξ =>
+                          ActualTypeIIHatchMeridian.hatchMap h
+                            ((fun b ξ =>
+                                ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                                  (ActualTypeIIHatchMeridian.hatchAngle h)
+                                  (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                    ActualDesignOpenCharts.childC •
+                                      (fun b ξ =>
+                                          ActualTypeIIHatchMeridian.conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                                ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                              true)
+                                            (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        false))
+                  (descPiece T D w L j (h, u_1) ∩
+                    range
+                      ((fun b ξ =>
+                          ActualTypeIIHatchMeridian.hatchMap h
+                            ((fun b ξ =>
+                                ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                                  (ActualTypeIIHatchMeridian.hatchAngle h)
+                                  (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                    ActualDesignOpenCharts.childC •
+                                      (fun b ξ =>
+                                          ActualTypeIIHatchMeridian.conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                                ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                              true)
+                                            (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        true)) ∧
+                descPiece T D w L j (h, u_1) =
+                  descPiece T D w L j (h, u_1) ∩
+                      range
+                        ((fun b ξ =>
+                            ActualTypeIIHatchMeridian.hatchMap h
+                              ((fun b ξ =>
+                                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                      ActualDesignOpenCharts.childC •
+                                        (fun b ξ =>
+                                            ActualTypeIIHatchMeridian.conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                                true)
+                                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          false) ∪
+                    descPiece T D w L j (h, u_1) ∩
+                      range
+                        ((fun b ξ =>
+                            ActualTypeIIHatchMeridian.hatchMap h
+                              ((fun b ξ =>
+                                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                      ActualDesignOpenCharts.childC •
+                                        (fun b ξ =>
+                                            ActualTypeIIHatchMeridian.conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                                true)
+                                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          true)
+hn :
+  ∀ (j : ℕ) (u_1 : Desc T D w (j + 1)),
+    ancestor T (D + 1 + 1) (j + 1) (liftVertex u_1) = ↑(par T D w 0 u) →
+      ancestor T (D + 1 + 1) j (liftVertex (par T D w j u_1)) = ↑(par T D w 0 u) →
+        ∀ (b : Bool),
+          descPiece T D w L (j + 1) (h, u_1) ∩
+              range
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.hatchMap h
+                      ((fun b ξ =>
+                          ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                            (ActualTypeIIHatchMeridian.hatchAngle h)
+                            (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                              ActualDesignOpenCharts.childC •
+                                (fun b ξ =>
+                                    ActualTypeIIHatchMeridian.conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                          ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                        true)
+                                      (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) ⊆
+            interior
+              (descPiece T D w L j (h, par T D w j u_1) ∩
+                range
+                  ((fun b ξ =>
+                      ActualTypeIIHatchMeridian.hatchMap h
+                        ((fun b ξ =>
+                            ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                              (ActualTypeIIHatchMeridian.hatchAngle h)
+                              (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                                ActualDesignOpenCharts.childC •
+                                  (fun b ξ =>
+                                      ActualTypeIIHatchMeridian.conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                            ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                          true)
+                                        (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    b))
+hcF :
+  IsCompact
+    (descPiece T D w L 1 (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          false))
+hcT :
+  IsCompact
+    (descPiece T D w L 1 (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          true))
+hdj :
+  Disjoint
+    (descPiece T D w L 1 (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          false))
+    (descPiece T D w L 1 (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          true))
+hun :
+  descPiece T D w L 1 (h, u) =
+    descPiece T D w L 1 (h, u) ∩
+        range
+          ((fun b ξ =>
+              ActualTypeIIHatchMeridian.hatchMap h
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                      (ActualTypeIIHatchMeridian.hatchAngle h)
+                      (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                        ActualDesignOpenCharts.childC •
+                          (fun b ξ =>
+                              ActualTypeIIHatchMeridian.conjIf
+                                (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                    ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                  true)
+                                (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                            b ξ))
+                  b ξ))
+            false) ∪
+      descPiece T D w L 1 (h, u) ∩
+        range
+          ((fun b ξ =>
+              ActualTypeIIHatchMeridian.hatchMap h
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                      (ActualTypeIIHatchMeridian.hatchAngle h)
+                      (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                        ActualDesignOpenCharts.childC •
+                          (fun b ξ =>
+                              ActualTypeIIHatchMeridian.conjIf
+                                (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                    ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                  true)
+                                (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                            b ξ))
+                  b ξ))
+            true)
+b : Bool
+hnb :
+  descPiece T D w L (0 + 1) (h, u) ∩
+      range
+        ((fun b ξ =>
+            ActualTypeIIHatchMeridian.hatchMap h
+              ((fun b ξ =>
+                  ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                    (ActualTypeIIHatchMeridian.hatchAngle h)
+                    (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                      ActualDesignOpenCharts.childC •
+                        (fun b ξ =>
+                            ActualTypeIIHatchMeridian.conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                  ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                true)
+                              (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          b) ⊆
+    interior
+      (descPiece T D w L 0 (h, par T D w 0 u) ∩
+        range
+          ((fun b ξ =>
+              ActualTypeIIHatchMeridian.hatchMap h
+                ((fun b ξ =>
+                    ActualTypeIIHatchMeridian.diskUinv (ActualTypeIIHatchMeridian.parentSign T D w)
+                      (ActualTypeIIHatchMeridian.hatchAngle h)
+                      (ActualDesignOpenCharts.childA ((T.children (D + 1)) ↑(par T D w 0 u)).snd +
+                        ActualDesignOpenCharts.childC •
+                          (fun b ξ =>
+                              ActualTypeIIHatchMeridian.conjIf
+                                (T.sign (D + 1) ((T.children (D + 1)) ↑(par T D w 0 u)).fst
+                                    ((T.children (D + 1)) ↑(par T D w 0 u)).snd ^^
+                                  true)
+                                (ActualTypeIIComponentDescendant.compW b ↑ξ))
+                            b ξ))
+                  b ξ))
+            b))
+⊢ descPiece T D w L 1 (h, u) ∩ firstDisk h (par T D w 0 u) b ⊆ interior (firstDisk h (par T D w 0 u) b)
+TypeIIRefinedDepthOneRelevelGeometry.lean:118:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIRefinedDepthOneRelevelGeometry.lean:118:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIRefinedDepthOneRelevelGeometry.lean:143:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIRefinedDepthOneRelevelGeometry.lean:148:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIRefinedDepthOneRelevelGeometry.lean:153:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=3829904 secs=10 run=006-TypeIIRefinedDepthOneRelevelGeometry
