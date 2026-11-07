@@ -1,0 +1,145 @@
+import OriginalAccumulatedSphereQtMatchedWindowTarget
+import NativePipingRelativeArcTransportCore
+import OriginalQtProtectedCapFingerComplementary
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Function Filter Metric Topology Manifold
+open scoped ContDiff Manifold Topology
+
+namespace Poincare4D.ActualOriginalAccumulatedSphereQtMatchedWindow
+open DifferentialGeometry.Topology (CellBoundary)
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualWholeWhitneyBoundarySection (complexLens)
+open ActualExpandedSphereResidualLedger (expandedSphereHits)
+open ActualNativeWhitneySignedBoundaryProtectedRoom (ProtectedOriginalSignedBoundaryData)
+open ActualNativeWhitneyTwistCorrectPrescribed (CorrectedOriginalWhitneyData)
+open ActualNativeWhitneyPipingCellAvoidance (pipingArcAvoidanceRead)
+open ActualNativePipingRelativeArcTransport (nativePipingRelativeArcTransportTarget_holds)
+open ActualOriginalQtProtectedCapFinger (complementary_of_cap_hit_germ)
+open ActualImmersionSelfPairs (tangentTransport)
+
+/--
+Draft of the bounded helper interface. The original consumer supplies all inputs from the
+original state, the chosen B1 arc, and the chosen relative lens detour. The output is the
+entire frozen TransportTail on the same B and γ.
+-/
+def accumulatedTerminalTransportContract : Prop :=
+  ∀ (X ι : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (S : CellBoundary 3 → X) (g : ℂ → X) (R : ℝ)
+    (E : ι ≃ expandedSphereHits S g R) (i j : ι)
+    (D : ProtectedOriginalSignedBoundaryData S g R E i j)
+    (_C : CorrectedOriginalWhitneyData D)
+    (β₀ βcur f : ℂ → X) (Pacc : Set ℂ) (Removed : Set (ℂ × ℂ)) (Qt : Set X)
+    (p y : ℂ) (t₀ : ℝ) (Fs : Set ℂ) (γ : ℝ → ℂ)
+    (H : ℝ → Diffeomorph JFour JFour X X ∞) (B : ℝ → ℂ → X)
+    (A₂ : PartialDiffeomorph 𝓘(ℝ,ℂ × ℂ) JFour (ℂ × ℂ) X ∞),
+    let K := closedBall (0 : ℂ) R
+    let yₑ := D.Δ t₀
+    let M := fun (β cap : ℂ → X) =>
+      {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = cap q.2}
+    let Z := Prod.fst '' Removed
+    let Bacc := g '' Pacc ∪ f '' Pacc
+    let Wacc := Baccᶜ
+    let Qstar := Bacc ∪ range S
+    let Wsafe := Wacc ∩ (range S)ᶜ ∩ Qtᶜ
+    let β₂ := B 1
+    let Γ₂ := β₂ ∘ γ
+    -- Original current state and selected source data.
+    Removed ⊆ M β₀ g →
+    M βcur f = M β₀ g \ Removed →
+    complexLens ∩ βcur ⁻¹' Wacc = complexLens \ Z →
+    (∀ z ∈ complexLens, ∀ x ∈ complexLens, βcur z = βcur x ↔ β₀ z = β₀ x) →
+    (∀ z q, q ∈ g '' K ∪ range S → (βcur z = q ↔ β₀ z = q)) →
+    (∀ z, β₀ z ∈ g '' K → βcur =ᶠ[𝓝 z] β₀) →
+    (∀ z, β₀ z ∈ range S → βcur =ᶠ[𝓝 z] β₀) →
+    (∀ z ∈ frontier complexLens, βcur =ᶠ[𝓝 z] β₀) →
+    (∀ z ∈ complexLens, JFour.IsInteriorPoint (βcur z)) →
+    y ∈ K → yₑ ∈ K →
+    -- Same actual selected B1 arc and its current cap reads.
+    pipingArcAvoidanceRead D βcur p y t₀ Fs γ →
+    g '' K ⊆ f '' K ∪ Bacc →
+    (∀ q ∈ Wacc, ∀ x : ℂ, f x = q ↔ g x = q) →
+    (∀ q ∈ Wacc, ∀ x : ℂ, g x = q → f =ᶠ[𝓝 x] g) →
+    βcur (γ 0) = f y → βcur (γ 1) = f yₑ →
+    (∀ t ∈ Icc (0 : ℝ) 1, βcur (γ t) ∈ f '' K ↔ t = 0 ∨ t = 1) →
+    K ∩ f ⁻¹' {βcur (γ 0)} = {y} → K ∩ f ⁻¹' {βcur (γ 1)} = {yₑ} →
+    (∀ h : f y = βcur p, IsCompl (mfderiv IPlane JFour βcur p).range
+      (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour f y)).range)) →
+    -- Literal projections of the same actual RelativeLensGeometry output.
+    ContMDiff IPlane JFour ∞ β₂ →
+    (∀ t z, z ∈ complexLens → B t z = H t (βcur z)) →
+    (∀ t s, s ∈ Icc (0 : ℝ) 1 → B t (γ s) = H t (βcur (γ s))) →
+    (∀ t z q, q ∈ f '' K ∪ Qstar ∪ range S → (B t z = q ↔ βcur z = q)) →
+    (∀ t z, βcur z ∈ f '' K ∪ Qstar ∪ range S → B t =ᶠ[𝓝 z] βcur) →
+    (∀ z ∈ frontier complexLens, β₂ =ᶠ[𝓝 z] βcur) →
+    M β₂ f = M βcur f →
+    A₂.target ⊆ Wsafe →
+    (∀ s ∈ Icc (0 : ℝ) 1, β₂ (γ s) ∈ A₂.target) →
+    -- Exact frozen TransportTail, with only the literal mixed-set abbreviation M.
+    pipingArcAvoidanceRead D β₂ p y t₀ Fs γ ∧
+    (∀ z ∈ complexLens, JFour.IsInteriorPoint (β₂ z)) ∧
+    Γ₂ '' Icc (0 : ℝ) 1 ⊆ Wsafe ∧
+    (∀ t z q, q ∈ g '' K ∪ range S → (B t z = q ↔ β₀ z = q)) ∧
+    (∀ t z, β₀ z ∈ g '' K ∪ range S → B t =ᶠ[𝓝 z] β₀) ∧
+    (∀ z ∈ frontier complexLens, β₂ =ᶠ[𝓝 z] β₀) ∧
+    (∀ t, EqOn (B t) β₀ Z) ∧ β₂ '' Z = β₀ '' Z ∧
+    (∀ z, β₂ z ∈ Wacc ↔ βcur z ∈ Wacc) ∧
+    β₂ '' frontier complexLens ⊆ Wacc ∧
+    complexLens ∩ β₂ ⁻¹' Wacc = complexLens \ Z ∧
+    (β₂ '' complexLens) ∩ Wacc = (β₂ '' complexLens) \ (β₂ '' Z) ∧
+    (∀ z ∈ complexLens, ∀ x ∈ complexLens, β₂ z = β₂ x ↔ β₀ z = β₀ x) ∧
+    M β₂ f = M β₀ g \ Removed ∧
+    β₂ p = f y ∧ β₂ (γ 0) = f y ∧ β₂ (γ 1) = f yₑ ∧
+    (∀ t ∈ Icc (0 : ℝ) 1, β₂ (γ t) ∈ f '' K ↔ t = 0 ∨ t = 1) ∧
+    (Γ₂ '' Icc (0 : ℝ) 1) ∩ (f '' K) = {f y, f yₑ} ∧
+    K ∩ f ⁻¹' {β₂ (γ 0)} = {y} ∧ K ∩ f ⁻¹' {β₂ (γ 1)} = {yₑ} ∧
+    (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : ℂ, f x = β₂ (γ t) ↔ g x = β₂ (γ t)) ∧
+    (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : ℂ, g x = β₂ (γ t) → f =ᶠ[𝓝 x] g) ∧
+    (∀ h : f y = β₂ p, IsCompl (mfderiv IPlane JFour β₂ p).range
+      (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour f y)).range))
+
+end Poincare4D.ActualOriginalAccumulatedSphereQtMatchedWindow
+
+/-
+Actual call sources, in interface order.
+
+Original-state arguments:
+  hRmSub hLedger hWSource hCollision hValues hGermCap hGermSphere hGermFront hCurInt
+  (ball_subset_closedBall hyBall) (ball_subset_closedBall hExitBall).
+B1 arguments, obtained on its single chosen γ:
+  hArc hBridge hWFibre hWGerm hStart hExit hCapIff hStartFibre hExitFibre hCompl.
+RelativeLensGeometry arguments from its actual H/B/A₂ tuple:
+  hB₂Smooth hBOn hBArc hBFibre hBGerm hBFront hMixed₂ hA₂WSafe
+  (fun t ht => (hA₂Axis t ht).2.2.1).
+  hA₂WSafe is hA₂Target.mono/right after Qsafeᶜ = Wsafe, as already needed by the original raw.
+No independent current-cap homotopy, cap support chart, successful matched window, or another γ.
+
+Proof:
+1. Use hBridge : g '' K ⊆ f '' K ∪ Bacc to include g '' K ∪ range S in the relative
+   protected set f '' K ∪ Qstar ∪ range S. Keep the relative terminal-to-current cap
+   value/germ laws for nativePipingRelativeArcTransportTarget_holds; separately compose
+   them with the historical state value law and corresponding old cap/sphere germs.
+   For the latter, (hValues z (β₀ z) hz).mpr rfl gives βcur z = β₀ z, putting βcur z
+   in the relative protected set. hBOn 1 and hBArc 1 are already literal supplier fields.
+2. Diffeomorphism local interior iff at βcur z gives terminal lens interiority.
+   H 1 injectivity and hBOn preserve exactly the full old collision equivalence.
+   The supplied A₂ axis target read and target subset yield the entire terminal trace safety.
+3. For z in Z, unpack the actual pair in Removed and hRmSub. Its old physical value lies
+   in g '' K. The all-time historical protected iff at q=β₀ z proves EqOn B β₀ Z and
+   image_congr at time 1 gives the exact image equality.
+4. Bacc value preservation gives Wacc equivalence for all z; use it on the full
+   old source puncture equality. Since Z⊆interior L by hRmSub, a frontier source cannot
+   be in Z, and compact_complexLens.isClosed.frontier_subset gives full lens membership.
+   Use the source equality for both directions of the exact physical image puncture:
+   no point of β₂ '' Z lies in Wacc, and a lens representative of an unremoved physical
+   value cannot lie in Z. No global injectivity is needed.
+5. The exact terminal-vs-current mixed equality composes with the original ledger.
+   Transport the current cap endpoint values and cap point iff by per-value protection
+   of f '' K. Use the same endpoint values to rewrite both full K fibres; use the
+   exact trace image with endpoints for the cap image. Wacc trace membership and B1
+   give whole-source f/g reads and germs. The same current cap fibre at p forces the
+   relative β₂~βcur germ, and complementary_of_cap_hit_germ gives native tangent transfer.
+-/
