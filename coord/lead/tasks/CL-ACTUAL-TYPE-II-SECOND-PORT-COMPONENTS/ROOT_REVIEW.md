@@ -1,0 +1,7 @@
+# Root approval: actual second-port source geometry
+
+Root approves frozen ACK 179b6be2d59becdb91b5f6919a0f97684f55445e and authorizes Core NOW in the SAME existing Claude author and exclusive scope. PASS corner_germs independent SOURCE+EVIDENCE exact Entries A/B unary-first, literal second routing, requested numeric margin, same G_b, actual N/J and complete second slice/P2/stdPath/source contraction; root exact Git/source/snapshot/receipt/object/env bindings. No independent recompile.
+
+Both exact Entries A/B retain actual unary-first port and routed second piece. The extra rho1=7/8192 is an exact unary arithmetic consequence and accepted. Preserve original G_b/P, actual N_b/J_b, the complete source slice and P2/second stdPath. Prove whole second components and source contraction under the explicit margin; do not import geometric success as premises. The phase bound must first exclude hooks using the actual guard bound before using the generic slice; do not assume the smaller imaginary bound globally.
+
+Final official gate must bind both raw/full equivalents, one actual parent use per entry, every owned declaration including private/generated, actual supplier provenance and dependency closure. Source review is not independent recompilation. No new-tag separation by the old Theta infinity, no unrestricted ramified-first/hook case, no physical all-depth diameter decay, survival, singleton, shrinking, Casson, DET or original theorem claim. Keep all finite guards/counters/history and release via exact Git handoff.
