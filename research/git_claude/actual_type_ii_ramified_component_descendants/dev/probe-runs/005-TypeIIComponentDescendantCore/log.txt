@@ -1,0 +1,157 @@
+TypeIIComponentDescendantCore.lean:64:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    toPair (stdPath T (D + 1) w (stdPattern sign k (P b ξ))) = toPair (stdPath T (D + 1) _a (stdPattern sign k (P b ξ)))
+Error: Application type mismatch: The argument
+  sign
+has type
+  Fin (T.kinkCount (D + 1) a) → Bool
+but is expected to have type
+  Fin (T.kinkCount (D + 1) _a) → Bool
+in the application
+  stdPattern sign
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+m : Bool := sign k ^^ true
+v : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf m (compW b ↑ξ)
+z : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => diskUinv (parentSign T D w) (hatchAngle h) (childA k + childC • v b ξ)
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ := fun b ξ => hatchMap h (z b ξ)
+α : Bool → ↑(closedBall 0 2) → ℝ :=
+  fun b ξ => ActualTypeIIRamifiedHatch.hatchAlpha h - ActualTypeIIRamifiedHatch.phaseLift sign k (v b ξ)
+σ : Bool → ↑(closedBall 0 2) → ℝ :=
+  fun b ξ => if b = true then (9 * Real.pi - 3 / 4 - α b ξ) / 4 else (α b ξ + 3 * Real.pi - 3 / 4) / 4
+ζ : Bool → ↑(closedBall 0 2) → ℂ :=
+  fun b ξ =>
+    if b = true then BingShrinking.Whitehead.frameInv (BingShrinking.Whitehead.AIII (α b ξ)) true ↑ξ
+    else BingShrinking.Whitehead.frameInv (BingShrinking.Whitehead.AI (α b ξ)) false ↑ξ
+c : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf (sign k) (↑(angleH ↑(σ b ξ) ^ 2)⁻¹ * ζ b ξ)
+hB0 : ActualTypeIIRamifiedHatch.phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+hch :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    have v :=
+      conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+        ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+          ↑BingShrinking.Whitehead.wtr * ↑ξ);
+    have z := diskUinv (parentSign T D w) (hatchAngle h) (childA ((T.children (D + 1)) ↑v₀).snd + childC • v);
+    have α :=
+      ActualTypeIIRamifiedHatch.hatchAlpha h -
+        ActualTypeIIRamifiedHatch.phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+          ((T.children (D + 1)) ↑v₀).snd v;
+    have σ := if b = true then (9 * Real.pi - 3 / 4 - α) / 4 else (α + 3 * Real.pi - 3 / 4) / 4;
+    have ζ :=
+      if b = true then BingShrinking.Whitehead.frameInv (BingShrinking.Whitehead.AIII α) true ↑ξ
+      else BingShrinking.Whitehead.frameInv (BingShrinking.Whitehead.AI α) false ↑ξ;
+    have c :=
+      conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd) (↑(angleH ↑σ ^ 2)⁻¹ * ζ);
+    ‖z‖ ≤ 2 ∧
+      ‖c‖ ≤ 2 ∧
+        hatchMap h z ∈ descPiece T D w L 0 (h, v₀) ∧
+          ↑tubeChart (↑σ, ζ) =
+              (↑α, conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true) v) ∧
+            ∃ zB p,
+              ↑zB = z ∧
+                p.1 = -↑σ ∧
+                  ↑p.2 = c ∧
+                    hatchParam T D w h zB =
+                        stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd p ∧
+                      ∀ (p' : Parameters),
+                        stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd p' =
+                            hatchParam T D w h zB →
+                          p' = p
+hK :
+  descPiece T D w L 0 (h, v₀) =
+    range
+        ((fun b ξ =>
+            hatchMap h
+              (diskUinv (parentSign T D w) (hatchAngle h)
+                (childA ((T.children (D + 1)) ↑v₀).snd +
+                  childC •
+                    conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                      ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                        ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+          false) ∪
+      range
+        ((fun b ξ =>
+            hatchMap h
+              (diskUinv (parentSign T D w) (hatchAngle h)
+                (childA ((T.children (D + 1)) ↑v₀).snd +
+                  childC •
+                    conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                      ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                        ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+          true)
+hdisj :
+  Disjoint
+    (range
+      ((fun b ξ =>
+          hatchMap h
+            (diskUinv (parentSign T D w) (hatchAngle h)
+              (childA ((T.children (D + 1)) ↑v₀).snd +
+                childC •
+                  conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                    ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                      ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+        false))
+    (range
+      ((fun b ξ =>
+          hatchMap h
+            (diskUinv (parentSign T D w) (hatchAngle h)
+              (childA ((T.children (D + 1)) ↑v₀).snd +
+                childC •
+                  conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                    ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                      ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+        true))
+hembF :
+  IsClosedEmbedding
+    ((fun b ξ =>
+        hatchMap h
+          (diskUinv (parentSign T D w) (hatchAngle h)
+            (childA ((T.children (D + 1)) ↑v₀).snd +
+              childC •
+                conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                  ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                    ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+      false)
+hembT :
+  IsClosedEmbedding
+    ((fun b ξ =>
+        hatchMap h
+          (diskUinv (parentSign T D w) (hatchAngle h)
+            (childA ((T.children (D + 1)) ↑v₀).snd +
+              childC •
+                conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                  ((if b = true then -BingShrinking.Whitehead.lq else BingShrinking.Whitehead.lq) +
+                    ↑BingShrinking.Whitehead.wtr * ↑ξ))))
+      true)
+hc2 : ∀ (b : Bool) (ξ : ↑(closedBall 0 2)), ‖c b ξ‖ ≤ 2
+P : Bool → ↑(closedBall 0 2) → Parameters := fun b ξ => (-↑(σ b ξ), ⟨c b ξ, ⋯⟩)
+hlift :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    ∃ zB,
+      ↑zB = z b ξ ∧
+        hatchParam T D w h zB = stdPattern sign k (P b ξ) ∧
+          ∀ (p' : Parameters), stdPattern sign k p' = hatchParam T D w h zB → p' = P b ξ
+b : Bool
+ξ zB : ↑(closedBall 0 2)
+hzB : ↑zB = z b ξ
+hpe : hatchParam T D w h zB = stdPattern sign k (P b ξ)
+hG : G b ξ = hatchMap h ↑zB
+ha : a = w
+⊢ toPair (stdPath T (D + 1) w (stdPattern sign k (P b ξ))) = toPair (stdPath T (D + 1) a (stdPattern sign k (P b ξ)))
+TypeIIComponentDescendantCore.lean:122:6: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualTypeIIDescendantTrace.desc_nested`
+TypeIIComponentDescendantCore.lean:176:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualTypeIIDescendantTrace.isCompact_descPiece`
+TypeIIComponentDescendantCore.lean:177:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualTypeIIDescendantTrace.isCompact_descPiece`
+
+exit=1 killed=None peak_rss_kb=3844832 secs=6 run=005-TypeIIComponentDescendantCore
