@@ -1,0 +1,12 @@
+import TypeIIRefinedAllDepthTarget
+import TypeIIRefinedAllDepthFullLiteralTarget
+open Poincare4D.ActualTypeIIRefinedAllDepth
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+example : originalRefinedAllDepthContinuationTarget ↔ originalRefinedAllDepthContinuationFullLiteralTarget := Iff.rfl
+example (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) :
+    RefinedAt T D w 0 = Poincare4D.ActualTypeIIRefinedRelevel.Refined T D w := rfl
+example (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) :
+    (pieceAt T D w L 0 : Poincare4D.ActualTypeIIRefinedRelevel.Refined T D w → Set (ℝ × ℝ)) =
+      Poincare4D.ActualTypeIIRefinedRelevel.refinedK L := rfl
+example (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (j : ℕ) (u : Poincare4D.ActualTypeIIDescendantTrace.Desc T D w (j + 1)) :
+    firstAncestor T D w (j + 1) u = firstAncestor T D w j (Poincare4D.ActualTypeIIDescendantTrace.par T D w j u) := rfl
