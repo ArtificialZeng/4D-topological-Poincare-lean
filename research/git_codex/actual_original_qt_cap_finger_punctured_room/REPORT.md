@@ -1,0 +1,17 @@
+# The original cap finger leaves a room for the punctured lens
+
+`originalQtCapFingerPuncturedRoomTarget_holds` invokes the complete original cap-finger producer once and retains all its input and output fields. The result uses the same original `T/hT/w`, immersion `F`, historical cap `g`, `S/D/C`, and selected lens deformation `B`, cap deformation `G`, moving source `Pmove` and chart `aCap`. The complete terminal `OriginalImmersionWitness` for `F` and `G 1`, the original native crossing germs, and the exact selected-pair deletion are retained. The expanded `Target`, `Literal` and `Main` share the same statement text, with the entire 15,614-byte predecessor statement preserved before the additional conjunct.
+
+The canonical open set `W = (g '' Pmove ∪ (G 1) '' Pmove)ᶜ` contains the entire frontier image under `B 1`. Its preimage on `complexLens` is exactly `complexLens \ {p}`. Its intersection with the physical lens image is exactly `(B 1) '' complexLens \ {(B 1) p}`. For every `q ∈ W` the entire source inverse fibres of `g` and `G 1` agree, as do their intersections with the closed cap disk `K`. Every old source over `W` has an unchanged cap germ for each real time.
+
+The surviving-room theorem supplies the open set, frontier and whole-source reads. For any interior `z ≠ p`, an old moving-support point mapping to `(B 1) z` would create a mixed source pair distinct from the deleted pair. The exact deletion ledger would then make this a terminal hit, contradicting the full-lens terminal criterion. A terminal moving-support point contradicts that criterion directly. The selected old source `y` is the actual center of `aCap` and lies in `Pmove`, so `(B 1) p = g y` lies in the excluded old moving image. These facts give the physical image equality without an injectivity premise on the lens.
+
+The fresh arc consumer can use this room to transfer whole-cap conditions for an arc in the punctured lens. Intermediate moving-image avoidance, the fresh arc itself, a new matched strip, finite repetition and the original four-dimensional Poincaré theorem remain separate obligations.
+
+## Evidence
+
+The immutable raw freeze is `aad7442d55e528d9aa915cb98a460fefd280eb5a` in the author worktree and `db2502e320aae4ecd75c9129a85a48c0578ee654` in integration. The pre-pause proof snapshot is `4e6b3ef1b422cc9d97ff9124ebad482e5f1a6925`. Explicit resume at `f892031d35c654525aa28113e6be7668c55ddf32` authorized running the remaining checks on the same source. The build uses the original 1,714 search paths in order, two local paths, and two appended paths for the accepted survivor-room supplier. It retains the explicit aliases and the 240-second, 8-GiB and 8-million-heartbeat guards.
+
+All six official attempts succeeded with zero warnings and no guard hits. The audit checked all 18 owned declarations, including 13 generated declarations, and followed the actual dependency closure of 88,635 declarations. It verified three direct proof dependencies, one exact raw target and its fully expanded literal consumer. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. `VERIFICATION.json` binds each accepted source, source snapshot, object, environment and compiler log, and records the immutable provenance of both upstream proof suppliers.
+
+This is author compiler and source-binding evidence. The independent pre-proof raw review passed. Any subsequent independent Core source review is recorded separately by the integration lead. No independent Lean rebuild is claimed.
