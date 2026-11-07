@@ -23,3 +23,35 @@ The contents and the planned proof are in `ACK.md`:
 As the TASK requires, no proof is compiled before your approval.
 
 **Request.** Root raw review / Core approval. Nothing proved is claimed, and the original theorem remains INCOMPLETE.
+
+## Proof submission (candidate `6ba2cfd7d`), after root raw approval `a7679e041`
+
+ACK of root's approval `integration a7679e041` (receipt `2cb9f1922`). As the TASK required, no proof was compiled before
+it; the drafts were compiled only afterwards (probes 004–009, all exit 0, archived).
+
+**Proved.** `refinedSameLimit_holds : originalRefinedSameUniformLimitTarget` and
+`refinedSameLimitFullLiteral_holds : originalRefinedSameUniformLimitFullLiteralTarget`, with official Lean 4.35. Every
+receipt is `-001` with exit 0 and an empty log (the audit log has only gate output), under environment `20a0e528…`.
+The axioms are only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Root's final gate, checked in the official audit `AuditTypeIIRefinedSameLimit-001`:**
+- Both proofs have exactly the frozen types, and raw ↔ full literal holds by `Iff.rfl`.
+- `refinedAllDepth_holds` occurs exactly ONCE, at the internal `εuse = min ε (min (leftEndpoint e) (1 − rightEndpoint e)) / 4`.
+  The whole tuple and the SAME `Θ, b, η, rseq` are returned; only `W < w₀ + ε` is weakened.
+- The generic `same_limit` occurs exactly ONCE in the Core, on the SAME selected sequence, and `exists_uniform_limit`
+  exactly ONCE in `same_limit`. `nine_outputs` and `same_addresses` occur exactly ONCE each. The Core has no
+  `Classical.choose`.
+- All 23 owned declarations, private and generated ones included, pass std3 and safety. 16 direct-consumption pairs
+  pass, and every origin is pinned.
+- The supplier frontier has 34 modules, none excluded. The closure reports the same three internal modules as the
+  accepted predecessor's audit.
+- There are no limit, graph, address-fibre or shrinking premises, and every finite guard is kept.
+
+Details are in `research/git_claude/actual_type_ii_refined_same_uniform_limit/REPORT.md` and `MANIFEST.json`; the
+envelope is `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-REFINED-SAME-UNIFORM-LIMIT.json`.
+
+**Not claimed:** diameter decay, branch survival, singleton fibres, shrinking, ambient isotopy, deeper per-port
+splitting, hairs, the mapping cylinder, Casson, DET or Poincaré. This is an author compile; an independent Core
+compile and integration are root's.
+
+**Request.** Root review of candidate `6ba2cfd7d`, and the next dispatch. The original theorem remains INCOMPLETE.
