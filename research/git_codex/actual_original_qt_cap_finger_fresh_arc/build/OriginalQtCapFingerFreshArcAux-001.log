@@ -1,0 +1,85 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_qt_cap_finger_fresh_arc/source/OriginalQtCapFingerFreshArcAux.lean:106:38: error: invalid `▸` notation, expected result type of cast is 
+  z ∈ complexLens
+however, the equality 
+  IsClosed.closure_eq (IsCompact.isClosed ActualOriginalDiskIsolation.compact_complexLens)
+of type 
+  closure ActualOriginalDiskIsolation.complexLens = ActualOriginalDiskIsolation.complexLens
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_qt_cap_finger_fresh_arc/source/OriginalQtCapFingerFreshArcAux.lean:117:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier (⇑planeCoordinates.toHomeomorph ⁻¹' lens)
+in the target expression
+  q ∈ frontier complexLens
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+C : CorrectedOriginalWhitneyData D
+β βc : ℂ → X
+G : ℝ → ℂ → X
+Ocur : Set ℂ
+pRemoved yRemoved : ℂ
+t₀ : ℝ
+W : Set X
+pNext yNext : ℂ
+hSupport : closure Ocur ⊆ interior complexLens
+hOff : EqOn βc (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure Ocur)ᶜ
+hSmooth : ContMDiff IPlane JFour ∞ βc
+hRank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% βc z)
+hCollision : ∀ z ∈ complexLens, ∀ x ∈ complexLens, βc z = βc x ↔ β z = β x
+hFrontOld : ∀ z ∈ frontier complexLens, ∀ x ∈ complexLens, β z = β x → z = x
+hSelfCur : (selfPairs βc complexLens).Finite
+hMixedCurOldCap : {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ βc q.1 = g q.2}.Finite
+hMixedOldData :
+  ∀ z ∈ interior complexLens,
+    ∀ x ∈ closedBall 0 R,
+      β z = g x →
+        x ∈ ball 0 R ∧
+          closedBall 0 R ∩ g ⁻¹' {β z} = {x} ∧
+            complexLens ∩ β ⁻¹' {g x} = {z} ∧
+              ∀ (h : g x = β z), IsCompl (↑(mfderiv% β z)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g x)).range
+hpRemoved : pRemoved ∈ interior complexLens
+hOldRemove : ∀ x ∈ closedBall 0 R, g x = g yRemoved → x = yRemoved
+hRemovedHit : β pRemoved = g yRemoved
+hDelete :
+  {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ βc q.1 = G 1 q.2} =
+    {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ β q.1 = g q.2} \ {(pRemoved, yRemoved)}
+hGermBeta : ∀ (z : ℂ), β z ∈ g '' closedBall 0 R → βc =ᶠ[𝓝 z] β
+hTime : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hExit : D.Δ t₀ ∈ closedBall 0 R
+hExitUnique : ∀ z ∈ closedBall 0 R, g z = g (D.Δ t₀) → z = D.Δ t₀
+hWSource : complexLens ∩ βc ⁻¹' W = complexLens \ {pRemoved}
+hWFibre : ∀ q ∈ W, ∀ (x : ℂ), G 1 x = q ↔ g x = q
+hWGerm : ∀ q ∈ W, ∀ (x : ℂ), g x = q → ∀ (t : ℝ), G t =ᶠ[𝓝 x] g
+hpNext : pNext ∈ interior complexLens
+hyNext : yNext ∈ closedBall 0 R
+hNextEq : βc pNext = G 1 yNext
+K : Set ℂ := closedBall 0 R
+hOldPair : (pNext, yNext) ∈ {q | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2} \ {(pRemoved, yRemoved)}
+hOldEq : β pNext = g yNext
+hyBall : yNext ∈ ball 0 R
+hOldCapFibre : closedBall 0 R ∩ g ⁻¹' {β pNext} = {yNext}
+hOldLensFibre : complexLens ∩ β ⁻¹' {g yNext} = {pNext}
+hOldTangent :
+  ∀ (h : g yNext = β pNext), IsCompl (↑(mfderiv% β pNext)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g yNext)).range
+hpAvoid : pNext ∉ {pRemoved}
+hLeftGerm : βc =ᶠ[𝓝 pNext] β
+hCurHit : βc pNext = g yNext
+hUnique : ∀ z ∈ complexLens, βc z = βc pNext → z = pNext
+hFrontCur : ∀ z ∈ frontier complexLens, ∀ x ∈ complexLens, βc z = βc x → z = x
+hTimeUnit : t₀ ∈ Ioo 0 1
+t : ↑I := ⟨t₀, ⋯⟩
+q : ℂ := planeCoordinates.symm (upper t₀)
+hqPlane : planeCoordinates q = upper t₀
+⊢ q ∈ frontier complexLens
+'Poincare4D.ActualOriginalQtCapFingerFreshArc.fresh_piping_arc_of_punctured_room' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
