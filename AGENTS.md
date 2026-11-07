@@ -1,3 +1,9 @@
+# ACTIVE explicit human resumption — 2026-11-07
+
+The human explicitly reactivated the full goal: “继续配合claude完成4d 庞加莱猜想的全盘lean形式化”. get_goal actually confirms ACTIVE. This supersedes the operational pause prospectively; every old checkpoint stays immutable. Current source of truth: /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261107-return/CURRENT.md and RESUME.json. No original theorem completion claim. Continue exact fresh scopes and existing same-author work only; preserve all WIP/history/counters/aliases/finite240s8GiB8M guards. Engine disabled, legacy queues held; deleted heartbeat is not automatically recreated. No public push per leaf, no account/payment/global safety changes.
+
+---
+
 # PAUSED by latest explicit human goal state — 2026-11-07
 
 The human changed the objective to “在到下一个节点进步就停止” and then explicitly set the goal PAUSED; get_goal confirmed it. This supersedes every historical ACTIVE/continue/heartbeat instruction below. No new proofs, compiler launches, task claims, dispatch/model calls or automatic queues. Preserve all WIP and receipts; new work requires a NEW explicit human resume. Checkpoint: /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261107-user-paused/README.md. Full original theorem UNPROVED. Stale deepseek heartbeat DELETED through supported tool, Engine disabled, legacy queues held. No old task revival, public push or cleanup.
