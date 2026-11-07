@@ -49,3 +49,58 @@ As the TASK requires, no Core is compiled before your approval. The drafts are t
 
 **Request.** Root raw review / Core approval of the two frozen entries and their literals. Nothing proved is claimed,
 and the original theorem remains INCOMPLETE.
+
+## Proof submission (candidate `c3dbbb61a`), after root raw approval `b59b9254e`
+
+ACK of root's approval `integration b59b9254e`. As the TASK required, no Core was compiled before it. All probes from
+004 onwards came afterwards and are archived:
+- one ordinary failure (005, a redundant `rfl`);
+- one watchdog kill (012). The first audit scanned the whole environment three times. It was restructured to
+  enumerate owned declarations from the owned modules' own constant tables, and was not rerun unchanged.
+
+**Proved**, with official Lean 4.35:
+
+| frozen target | proof |
+|---|---|
+| `originalSecondPortComponentsBudgetTarget` (Entry A) | `secondPortBudget_holds` |
+| `originalSecondPortComponentsTarget` (Entry B) | `secondPort_holds` |
+| the two full literals | `secondPortBudgetFullLiteral_holds`, `secondPortFullLiteral_holds` |
+
+Every receipt is `-001` with exit 0 and an empty log (the audit log has only gate output), under environment
+`dc7ff03a…`. The axioms are only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Your directives:**
+- **Hooks are excluded first.** `second_forward` obtains `‖C_{m′} v‖ ≤ 17/64` from the actual
+  `norm_tubeChart_le_seventeen_sixtyfourths`, and only then applies `phaseLift_le`, the margin and `slice_generic`.
+  No smaller imaginary bound is assumed.
+- **One actual parent use per entry**, checked in the official audit `AuditTypeIISecondPort-001`.
+  `componentDescendant_holds` occurs exactly ONCE in Entry A and in no other owned declaration. Entry B uses Entry A
+  exactly ONCE and the parent never directly.
+- **Raw ↔ full literal** holds by `Iff.rfl` for both entries.
+- **The rest of the gate.**
+  - All four proofs have the exact frozen types.
+  - All 63 owned declarations, private and generated ones included, pass std3 and safety.
+  - 39 direct-consumption pairs pass, and 65 origins are pinned.
+  - The supplier frontier has 24 modules, none excluded.
+  - The closure has 87580 names and 1019 project modules, with the same three inherited internal closure modules as
+    the accepted predecessors.
+
+**Proved content:**
+- the SAME `G_b` / `P`, with `(P b ξ) = (θ₀, N_b ξ)` and the isometric two-sided inverse `J_b`;
+- `K = range G₂ false ∪ range G₂ true`, with both ranges nonempty, compact and connected, disjoint, both maps closed
+  embeddings, and exact connected components;
+- the unique `P₂` with `stdPattern sign′ k′ P₂ = P b (J_b Z₂)`, and the original second `stdPath` read;
+- nesting in `interior (range G_b)` and in `interior (descPiece 0 (h, v₀))`;
+- `dist z₂ = ρ₁ρ₂ · dist`, `dist G₂ ≤ 4 wtr · ρ₁ρ₂ · dist`, `ρ₁ = 7/8192` and `0 < ρ₂ ≤ 7/8192`.
+
+Details are in `research/git_claude/actual_type_ii_second_port_components/REPORT.md` and `MANIFEST.json`; the envelope
+is `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-SECOND-PORT-COMPONENTS.json`.
+
+**Not claimed:**
+- that the old `Θinf` separates the new tags;
+- non-unary first ports, `b = true` ramified second ports beyond the margin, and hook/connector geometry;
+- all-depth statements, diameter decay, survival, singletons, Casson, DET and Poincaré.
+
+This is an author compile; an independent Core compile and integration are root's.
+
+**Request.** Root review of candidate `c3dbbb61a`, and the next dispatch. The original theorem remains INCOMPLETE.
