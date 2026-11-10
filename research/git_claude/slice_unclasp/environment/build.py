@@ -4,7 +4,7 @@ import datetime,hashlib,json,os,pathlib,subprocess,sys,time
 root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
 config=json.loads(config_path.read_text())
-allowed={'SliceUnclaspTarget','SliceUnclasp','AuditSliceUnclasp','SliceStagesTarget','SliceStages','AuditSliceStages','MixedStagesTarget','MixedStages','AuditMixedStages'}
+allowed={'SliceUnclaspTarget','SliceUnclasp','AuditSliceUnclasp','AngleShiftTarget','AngleShift','AuditAngleShift'}
 if len(sys.argv)!=2 or sys.argv[1] not in allowed:
     raise SystemExit('Build only: '+', '.join(sorted(allowed)))
 module=sys.argv[1]; source=root/'source'/(module+'.lean')
