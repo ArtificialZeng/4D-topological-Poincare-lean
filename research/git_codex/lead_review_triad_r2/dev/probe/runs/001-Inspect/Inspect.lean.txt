@@ -1,0 +1,17 @@
+import TriadPresentation
+import Section10SkeletonR2
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+#print Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization
+#check EuclideanSpace.single
+#check EuclideanSpace.norm_single
+#check Metric.sphere_nonempty
+#check Metric.nonempty_sphere
+#check Poincare4D.CompactTriadInterface.FreeFace
+#print Poincare4D.Section10Skeleton.Relative23
+#print Poincare4D.Section10Skeleton.Blueprint
+#check LinearEquiv.finrank_eq
+#check Module.finrank_pi
+#check Module.finrank_fintype_fun_eq_card
+#check Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.point
+#check Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion_eq

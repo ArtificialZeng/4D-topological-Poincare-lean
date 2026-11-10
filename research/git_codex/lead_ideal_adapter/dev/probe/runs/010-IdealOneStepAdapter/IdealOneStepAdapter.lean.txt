@@ -1,0 +1,111 @@
+import IdealOneStepAdapterTarget
+import IdealStep
+import Mathlib.Analysis.Complex.BranchLogRoot
+import Mathlib.Analysis.Convex.Contractible
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.IdealAdapter
+open Set Metric Function
+open Poincare4D.IdealDesign
+open Poincare4D.ActualDesignOpenCharts
+open Poincare4D.ActualTypeIIHatchMeridian (childA_eq childC_eq)
+open Poincare4D.BingShrinking.Whitehead (stageT tubeChart)
+
+/-- A continuous circle-valued function on the plane has a real phase. -/
+theorem exists_real_phase (u : ℂ → Circle) (hu : Continuous u) :
+    ∃ L : ℂ → ℝ, Continuous L ∧ ∀ z, angleH ((L z : ℝ) : Real.Angle) = u z := by
+  have hc : IsSimplyConnected (univ : Set ℂ) := by
+    letI := (convex_univ : Convex ℝ (univ : Set ℂ)).contractibleSpace univ_nonempty
+    infer_instance
+  obtain ⟨f, hf, he⟩ := Complex.exists_continuousOn_eqOn_exp_comp hc isOpen_univ
+    (hu.subtype_val.continuousOn) (by
+      rintro ⟨z, _, hz⟩
+      exact (Circle.coe_ne_zero (u z)) hz)
+  refine ⟨fun z => (f z).im, Complex.continuous_im.comp (continuousOn_univ.mp hf), fun z => ?_⟩
+  have hz : Complex.exp (f z) = (u z : ℂ) := he (mem_univ z)
+  have hr : (f z).re = 0 := by
+    apply Real.exp_eq_one_iff.mp
+    rw [← Complex.norm_exp, hz, Circle.norm_coe]
+  apply Subtype.ext
+  rw [angleH_apply, Real.Angle.toCircle_coe, Circle.coe_exp]
+  rw [← hz]
+  congr 1
+  have h := Complex.re_add_im (f z)
+  simpa [hr] using h
+
+variable {n : ℕ}
+
+def hostRadius (n : ℕ) : ℝ := (9 / 4 : ℝ) * childC (n := n)
+
+theorem host_gap (n : ℕ) : 0 < hostRadius n - 2 * childC (n := n) := by
+  have := childC_pos (n := n)
+  unfold hostRadius
+  nlinarith
+
+/-- All hosting disks fit in a single explicit radial collar. -/
+theorem host_collar (k : Fin n) :
+    ‖childA k‖ + hostRadius n < 2 - 1 / ((n : ℝ) + 1) := by
+  have hn : (0 : ℝ) < n + 1 := by positivity
+  have hk : (k.val : ℝ) + 1 ≤ n := by exact_mod_cast k.isLt
+  rw [childA_eq, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  unfold hostRadius
+  rw [childC_eq]
+  apply (lt_sub_iff_add_lt).mpr
+  rw [← add_div, ← add_div]
+  apply (div_lt_iff₀ hn).mpr
+  nlinarith
+
+/-- Distinct cores cannot meet another port's hosting disk. -/
+theorem centers_separated {k j : Fin n} (h : j ≠ k) :
+    hostRadius n + 2 * childC (n := n) ≤ ‖childA k - childA j‖ := by
+  have hn : (0 : ℝ) < n + 1 := by positivity
+  have hij : k.val ≠ j.val := fun he => h (Fin.ext he.symm)
+  have hd : (1 : ℝ) ≤ |(k.val : ℝ) - j.val| := by
+    rcases lt_or_gt_of_ne hij with hlt | hgt
+    · rw [abs_of_nonpos (by exact_mod_cast hlt.le)]
+      have : (k.val : ℝ) + 1 ≤ j.val := by exact_mod_cast hlt
+      linarith
+    · rw [abs_of_nonneg (by exact_mod_cast hgt.le)]
+      have : (j.val : ℝ) + 1 ≤ k.val := by exact_mod_cast hgt
+      linarith
+  rw [childA_eq, childA_eq, ← Complex.ofReal_sub, Complex.norm_real]
+  have he : 2 * (k.val : ℝ) / ((n : ℝ) + 1) - 2 * (j.val : ℝ) / ((n : ℝ) + 1) =
+      (2 / ((n : ℝ) + 1)) * ((k.val : ℝ) - j.val) := by ring
+  rw [he, abs_mul, abs_of_pos (div_pos (by norm_num) hn)]
+  unfold hostRadius
+  rw [childC_eq]
+  have hm := mul_le_mul_of_nonneg_left hd (le_of_lt (div_pos (by norm_num : (0 : ℝ) < 2) hn))
+  have hb : (9 / 4 : ℝ) * (7 / (16 * ((n : ℝ) + 1))) + 2 * (7 / (16 * ((n : ℝ) + 1))) ≤
+      2 / ((n : ℝ) + 1) := by
+    field_simp
+    nlinarith
+  linarith
+
+/-- A scalar cutoff, equal to one on the core and zero outside its host. -/
+def hostCut (k : Fin n) (Z : ℂ) : ℝ :=
+  max 0 (min 1 ((hostRadius n - ‖Z - childA k‖) / (hostRadius n - 2 * childC (n := n))))
+
+theorem continuous_hostCut (k : Fin n) : Continuous (hostCut k) := by
+  unfold hostCut
+  fun_prop
+
+theorem hostCut_core (k : Fin n) {Z : ℂ} (hZ : Z ∈ childCore k) : hostCut k Z = 1 := by
+  have hz : ‖Z - childA k‖ ≤ 2 * childC (n := n) := mem_closedBall.mp hZ
+  have hg := host_gap n
+  unfold hostCut
+  rw [min_eq_left ((le_div_iff₀ hg).mpr (by linarith)), max_eq_right (by norm_num)]
+
+theorem hostCut_off (k : Fin n) {Z : ℂ} (hZ : hostRadius n ≤ ‖Z - childA k‖) : hostCut k Z = 0 := by
+  unfold hostCut
+  apply max_eq_left
+  exact (min_le_right _ _).trans (div_nonpos_of_nonpos_of_nonneg (by linarith) (host_gap n).le)
+
+theorem hostCut_other {k j : Fin n} (h : j ≠ k) {Z : ℂ} (hZ : Z ∈ childCore k) : hostCut j Z = 0 := by
+  apply hostCut_off
+  have hz : ‖Z - childA k‖ ≤ 2 * childC (n := n) := mem_closedBall.mp hZ
+  have ht := norm_sub_le (childA k) Z (childA j)
+  rw [norm_sub_rev (childA k) Z] at ht
+  have hs := centers_separated h
+  linarith
+

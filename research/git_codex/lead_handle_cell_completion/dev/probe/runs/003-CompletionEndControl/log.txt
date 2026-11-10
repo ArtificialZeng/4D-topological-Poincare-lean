@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionEndControl.lean:12:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.IdealHandleModel.punctured_image`:
+  [MetricSpace X]
+  [MetricSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MetricSpace X] [MetricSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionEndControl.lean:56:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(h ⟨z, hzC⟩)
+in the target expression
+  completePunctured C y₀ h x = completePunctured C y₀ h x
+
+X Y : Type
+inst✝¹ : MetricSpace X
+inst✝ : MetricSpace Y
+C : Set X
+y₀ : Y
+h : ↑Cᶜ ≃ₜ ↑{y₀}ᶜ
+y : Y
+hy : y ≠ y₀
+x : X
+hx : x ∈ completePunctured C y₀ h ⁻¹' {y}
+z : X
+hz : z ∈ completePunctured C y₀ h ⁻¹' {y}
+hxC : x ∉ C
+hzC : z ∉ C
+⊢ completePunctured C y₀ h x = completePunctured C y₀ h x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionEndControl.lean:83:30: error: Function expected at
+  dist_nonneg
+but this term has type
+  0 ≤ dist ?m.140 ?m.141
+
+Note: Expected a function because this term is being applied to the argument
+  (q x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionEndControl.lean:83:30: error: Function expected at
+  dist_nonneg
+but this term has type
+  0 ≤ dist ?m.140 ?m.141
+
+Note: Expected a function because this term is being applied to the argument
+  (q x)
+
+exit=1 killed=None peak_rss_kb=3814752 secs=16 run=003-CompletionEndControl

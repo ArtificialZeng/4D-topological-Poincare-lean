@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:27:13: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑(h ⟨x, hx⟩) ∈ _a
+Error: Application type mismatch: The argument
+  h
+has type
+  ↑Aᶜ ≃ₜ ↑(q '' Aᶜ)
+but is expected to have type
+  ↑Aᶜ ≃ₜ ↑_a
+in the application
+  ⇑h
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X Y : Type
+mX : MetricSpace X
+mY : MetricSpace Y
+q : X → Y
+hc :
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] q
+hcl : IsClosedMap q
+hsur : Function.Surjective q
+A : Set X
+hA : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+hi : ∀ x ∈ A, ∀ (y : X), q y = q x → y = x
+h : ↑Aᶜ ≃ₜ ↑(q '' Aᶜ)
+herr : ∀ (x : ↑Aᶜ), ∀ a ∈ A, dist (q ↑x) ↑(h x) ≤ dist (q ↑x) (q a) / 2
+hsat : q ⁻¹' q '' A = A
+himg : q '' Aᶜ = (q '' A)ᶜ
+right✝ : q ⁻¹' q '' Aᶜ = Aᶜ
+hclosed : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (q '' A)
+f : X → Y := fun x => if hx : x ∈ A then q x else ↑(h ⟨x, hx⟩)
+hfA : ∀ a ∈ A, f a = q a
+hfc : ∀ (x : ↑Aᶜ), f ↑x = ↑(h x)
+x : X
+hx : x ∉ A
+hh : ↑(h ⟨x, hx⟩) ∈ q '' Aᶜ
+⊢ ↑(h ⟨x, hx⟩) ∉ q '' A
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:56:6: error: linarith failed to find a contradiction
+case neg
+X Y : Type
+mX : MetricSpace X
+mY : MetricSpace Y
+q : X → Y
+hc :
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] q
+hcl : IsClosedMap q
+hsur : Function.Surjective q
+A : Set X
+hA : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+hi : ∀ x ∈ A, ∀ (y : X), q y = q x → y = x
+h : ↑Aᶜ ≃ₜ ↑(q '' Aᶜ)
+herr : ∀ (x : ↑Aᶜ), ∀ a ∈ A, dist (q ↑x) ↑(h x) ≤ dist (q ↑x) (q a) / 2
+hsat : q ⁻¹' q '' A = A
+himg : q '' Aᶜ = (q '' A)ᶜ
+right✝ : q ⁻¹' q '' Aᶜ = Aᶜ
+hclosed : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (q '' A)
+f : X → Y := fun x => if hx : x ∈ A then q x else ↑(h ⟨x, hx⟩)
+hfA : ∀ a ∈ A, f a = q a
+hfc : ∀ (x : ↑Aᶜ), f ↑x = ↑(h x)
+hfm : ∀ (x : X), f x ∈ q '' A ↔ x ∈ A
+hfi : Function.Injective f
+hfs : Function.Surjective f
+a : X
+ha : a ∈ A
+x : X
+hx : x ∉ A
+ht : dist (↑(h ⟨x, hx⟩)) (q a) ≤ dist (q x) ↑(h ⟨x, hx⟩) + dist (q x) (q a)
+he : dist (q x) ↑(h ⟨x, hx⟩) ≤ dist (q x) (q a) / 2
+a✝ : 2 * dist (q x) (q a) < dist (↑(h ⟨x, hx⟩)) (q a)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=3839712 secs=11 run=005-ComplementExtension

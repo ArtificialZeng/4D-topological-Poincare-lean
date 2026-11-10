@@ -1,0 +1,34 @@
+TARGET Poincare4D.ThreadingContract.openCassonPairToChartObligation
+{N : Type u} →
+  [inst : TopologicalSpace N] →
+    {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+      {F : Poincare4D.ThreadingContract.FramedTower N Q} →
+        {X : Type u} →
+          [inst_1 : TopologicalSpace X] →
+            Poincare4D.ThreadingContract.OpenCassonPlacement F X →
+              (ρ : ℝ) → 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius → Prop
+TARGET Poincare4D.ThreadingContract.modelCollarTransportTarget
+Prop
+TARGET Poincare4D.ThreadingContract.actualReturnObligation
+{P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              Poincare4D.ThreadingContract.LocalMorseFlow R →
+                {S₀ S₁ : Set ↑(Poincare4D.ThreadingContract.RealW U)} →
+                  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+                    (F₀ : Poincare4D.ThreadingContract.ActualFramedTower R S₀ Q) →
+                      Poincare4D.ThreadingContract.ActualFramedTower R S₁ Q →
+                        {ρ : ℝ} →
+                          {hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius} →
+                            Poincare4D.ThreadingContract.ChosenHandle F₀.framed ρ hρ →
+                              Set ↑(Poincare4D.ThreadingContract.RealW U) → Prop
+ALL_OWNED_COUNT 236
+THREADING_CONTRACT_SAFE_STD3_PASS
+STATEMENTS_AND_CONDITIONAL_TRANSPORT_ONLY; ORIGINAL_THEOREM_INCOMPLETE
+'Poincare4D.ThreadingContract.chosenHandleOfModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ThreadingContract.chosenHandleOfRelative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ThreadingContract.returned_on_same_track' depends on axioms: [propext, Classical.choice, Quot.sound]

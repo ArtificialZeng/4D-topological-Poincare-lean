@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Lead tool: accept a worker scope.
+usage: accept.py <dispatch task> <last_message file name> <worker worktree> <scope rel path> <GateName> <summary> proof:target:module ...
+Prints the worker's final message, checks the receipts (final exit 0, source hash = current file), forbidden tokens,
+the frozen handle-model hashes, runs the lead's gate (mkgate.py, base = the worker scope's environment) and, if the
+gate passes, commits the worker scope on the worker's branch and the gate scope on agent/claude."""
+import json, hashlib, pathlib, subprocess, sys, re
+task, lm, wt, rel, gate, summary = sys.argv[1:7]; triples = sys.argv[7:]
+here = pathlib.Path(__file__).resolve().parent
+D = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch') / task
+S = pathlib.Path(wt) / rel
+print('FINAL MESSAGE:', (D / lm).read_text()[:900].replace('\n', ' | '))
+h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+last = {}
+for r in sorted((S / 'build').glob('*.json')):
+    d = json.loads(r.read_text()); last.setdefault(d['module'], []).append((d['exit_code'], d['source_sha256']))
+bad = []
+for m, v in last.items():
+    src = S / 'source' / (m + '.lean')
+    if not (src.exists() and h(src) == v[-1][1] and v[-1][0] == 0): bad.append((m, [x[0] for x in v]))
+print('RECEIPTS:', {m: [x[0] for x in v] for m, v in last.items()}, 'BAD:', bad)
+tok = subprocess.run('grep -rnE "\\bsorry\\b|\\badmit\\b|^axiom |native_decide|implemented_by|^unsafe " ' + str(S / 'source') + '/*.lean | head -5', shell=True, capture_output=True, text=True).stdout
+print('FORBIDDEN TOKENS:', tok.strip() or 'none')
+print('LINES:', subprocess.run('cat ' + str(S / 'source') + '/*.lean | wc -l', shell=True, capture_output=True, text=True).stdout.strip())
+HM = pathlib.Path('/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_handle_model')
+fr = subprocess.run(['shasum', '-a', '256', '-c', 'TARGET_FREEZE.sha256'], cwd=HM, capture_output=True, text=True)
+print('HANDLE MODEL FREEZE:', 'OK' if fr.returncode == 0 else fr.stdout[-300:])
+g = subprocess.run(['python3', str(here / 'mkgate.py'), str(S), gate, str(S / 'environment/environment.json')] + triples, capture_output=True, text=True)
+out = '\n'.join(l for l in (g.stdout + g.stderr).splitlines() if re.search(r'ACCEPT|WORKER_MODULES|_PASS|exit_code|error|does not|Missing|Nonstandard|Unsafe', l))
+print('GATE:\n' + out[-1500:])
+if g.returncode != 0 or bad or tok.strip():
+    print('NOT ACCEPTED: nothing committed'); sys.exit(1)
+ident = ['-c', 'user.name=Claude lead (LEAD-011)', '-c', 'user.email=claude@local.invalid']
+msg = f"{pathlib.Path(rel).name}: {summary} (Codex/DeepSeek worker task {task}); every listed proof has exactly its frozen type; receipts checked; accepted by the lead's gate {gate}. The proof text was not read line by line.\n\nThe original theorem is INCOMPLETE.\n\nCo-Authored-By: Claude <noreply@anthropic.com>"
+subprocess.run(['git', 'add', '-f', rel], cwd=wt, check=True)
+subprocess.run(['git'] + ident + ['commit', '-q', '-m', msg, '--', rel], cwd=wt, check=True)
+print('WORKER COMMIT:', subprocess.run(['git', 'log', '--oneline', '-1'], cwd=wt, capture_output=True, text=True).stdout.strip()[:70])
+C = '/Users/zeng/Lean4D-worktrees/claude'
+subprocess.run(['git', 'add', '-f', 'research/git_claude/lead_accept/' + gate], cwd=C, check=True)
+subprocess.run(['git'] + ident + ['commit', '-q', '-m', f"lead acceptance: {gate} passes ({summary})\n\nCo-Authored-By: Claude <noreply@anthropic.com>"], cwd=C, check=True)
+print('GATE COMMIT:', subprocess.run(['git', 'log', '--oneline', '-1'], cwd=C, capture_output=True, text=True).stdout.strip()[:70])

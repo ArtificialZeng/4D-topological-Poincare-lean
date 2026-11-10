@@ -1,0 +1,240 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_accumulated_sphere_qt_matched_window/dev/probe/OriginalAccumulatedSphereQtMatchedWindowCore.lean:58:41: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+jt : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+R✝ : ℝ := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+K✝ : Set ℂ := closedBall 0 R✝
+R : ℂ := ↑(originalDiskGluing T w (originalHit T w))
+K : Set ↑(ieSet T v) := ↑(ieMarkedChart T v hT jt).toPartialEquiv '' unitTorus
+z₀ Qt F : ℂ → ↑(ieSet T v)
+g : OriginalImmersionWitness T hT w z₀ Qt
+f : OriginalImmersionWitness T hT w z₀ F
+hFg : Type
+hFf : CellBoundary 3 → ↑(ieSet T v)
+ι : CellBoundary 3
+S : hFg ≃ expandedSphereHits hFf Qt R✝
+s₀ E : hFg
+i : ProtectedOriginalSignedBoundaryData hFf Qt R✝ S s₀ E
+j : CorrectedOriginalWhitneyData i
+D C : ℂ → ↑(ieSet T v)
+β₀ βcur : Set ℂ
+Ocur : Set (ℂ × ℂ)
+Pacc Removed : ℂ
+p : ℝ
+y : ℂ → ↑(ieSet T v) := lowerTwistActualDisk i.β j.Ψ j.δ j.m
+t₀ : Set (ℂ × ℂ) := {a | a.1 ∈ interior complexLens ∧ a.2 ∈ K✝ ∧ D a.1 = Qt a.2}
+d : Set (ℂ × ℂ) := {a | a.1 ∈ interior complexLens ∧ a.2 ∈ K✝ ∧ C a.1 = F a.2}
+M₀ : Set ℂ := Prod.fst '' Ocur
+Mcur : Set ↑(ieSet T v) := Qt '' βcur ∪ F '' βcur
+Z : Set ↑(ieSet T v) := Mcurᶜ
+Bacc : Set ℂ := {z | z ∈ interior complexLens ∧ C z ∈ range hFf}
+Wacc : Set ℂ := M₀ ∪ Bacc
+Sfeet : Set ↑(ieSet T v) := Mcur ∪ range hFf
+Fs : Set ↑(ieSet T v) := Sfeet ∪ K
+Qstar : Set ↑(ieSet T v) := Z ∩ (range hFf)ᶜ ∩ Kᶜ
+Qsafe : ℂ := i.Δ p
+Wsafe : (ℝ → ℂ → ↑(ieSet T v)) → (ℝ → ℂ) → Prop :=
+  fun B γ =>
+    have β₂ := B 1;
+    have Γ₂ := β₂ ∘ γ;
+    pipingArcAvoidanceRead i β₂ Pacc Removed p Wacc γ ∧
+      (∀ z ∈ complexLens, JFour.IsInteriorPoint (β₂ z)) ∧
+        Γ₂ '' Icc 0 1 ⊆ Qstar ∧
+          (∀ (t : ℝ) (z : ℂ), ∀ q ∈ Qt '' K✝ ∪ range hFf, B t z = q ↔ D z = q) ∧
+            (∀ (t : ℝ) (z : ℂ), D z ∈ Qt '' K✝ ∪ range hFf → B t =ᶠ[𝓝 z] D) ∧
+              (∀ z ∈ frontier complexLens, β₂ =ᶠ[𝓝 z] D) ∧
+                (∀ (t : ℝ), EqOn (B t) D M₀) ∧
+                  β₂ '' M₀ = D '' M₀ ∧
+                    (∀ (z : ℂ), β₂ z ∈ Z ↔ C z ∈ Z) ∧
+                      β₂ '' frontier complexLens ⊆ Z ∧
+                        complexLens ∩ β₂ ⁻¹' Z = complexLens \ M₀ ∧
+                          β₂ '' complexLens ∩ Z = β₂ '' complexLens \ β₂ '' M₀ ∧
+                            (∀ z ∈ complexLens, ∀ x ∈ complexLens, β₂ z = β₂ x ↔ D z = D x) ∧
+                              {q | q.1 ∈ interior complexLens ∧ q.2 ∈ K✝ ∧ β₂ q.1 = F q.2} = t₀ \ Ocur ∧
+                                β₂ Pacc = F Removed ∧
+                                  β₂ (γ 0) = F Removed ∧
+                                    β₂ (γ 1) = F Qsafe ∧
+                                      (∀ t ∈ Icc 0 1, β₂ (γ t) ∈ F '' K✝ ↔ t = 0 ∨ t = 1) ∧
+                                        Γ₂ '' Icc 0 1 ∩ F '' K✝ = {F Removed, F Qsafe} ∧
+                                          K✝ ∩ F ⁻¹' {β₂ (γ 0)} = {Removed} ∧
+                                            K✝ ∩ F ⁻¹' {β₂ (γ 1)} = {Qsafe} ∧
+                                              (∀ t ∈ Icc 0 1, ∀ (x : ℂ), F x = β₂ (γ t) ↔ Qt x = β₂ (γ t)) ∧
+                                                (∀ t ∈ Icc 0 1, ∀ (x : ℂ), Qt x = β₂ (γ t) → F =ᶠ[𝓝 x] Qt) ∧
+                                                  ∀ (h : F Removed = β₂ Pacc),
+                                                    IsCompl (↑(mfderiv% β₂ Pacc)).range
+                                                      (↑(↑(tangentTransport h) ∘SL mfderiv% F Removed)).range
+yₑ : (ℂ → ↑(ieSet T v)) → (ℝ → ℂ) → PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T v) ∞ → Prop :=
+  fun β₂ γ A₂ =>
+    have Γ := β₂ ∘ γ;
+    ∃ c σ V dLens,
+      c ≠ 0 ∧
+        ContDiff ℝ ∞ ↑σ.toPartialEquiv ∧
+          IsOpen V ∧
+            V ⊆ σ.source ∧
+              Complex.ofReal '' Icc 0 1 ⊆ V ∧
+                (∀ (t : ℝ), ↑σ.toPartialEquiv ↑t = γ t) ∧
+                  ((fun u => ↑σ.toPartialEquiv (1 + ↑u * Complex.I)) =ᶠ[𝓝 0] fun u =>
+                      planeCoordinates.symm (upper (p + c * u))) ∧
+                    (∀ z ∈ V, ↑σ.toPartialEquiv z ∈ complexLens ↔ z.re ≤ 1) ∧
+                      dLens.source = Subtype.val ⁻¹' ↑σ.toPartialEquiv '' V ∧
+                        dLens.target = Subtype.val ⁻¹' V ∧
+                          (∀ x ∈ dLens.source,
+                              ↑(↑dLens x) = ↑σ.symm.toPartialEquiv ↑x ∧ ↑σ.toPartialEquiv ↑(↑dLens x) = ↑x) ∧
+                            (∀ z ∈ dLens.target,
+                                ↑(↑dLens.symm z) = ↑σ.toPartialEquiv ↑z ∧
+                                  ↑σ.symm.toPartialEquiv ↑(↑dLens.symm z) = ↑z) ∧
+                              have ψ := fun z => i.Δ (p + c * z.re) + z.im • (Complex.I * deriv i.Δ p);
+                              have βs := β₂ ∘ ↑σ.toPartialEquiv;
+                              have f₀ := fun z => F (Removed + z);
+                              have f₁ := F ∘ ψ;
+                              ∃ Ψ,
+                                0 ∈ Ψ.source ∧
+                                  ↑Ψ.toPartialEquiv 0 = Qsafe ∧
+                                    ↑Ψ.symm.toPartialEquiv Qsafe = 0 ∧
+                                      Ψ.target ⊆ i.WD ∩ (ball 0 R✝ ∩ βcurᶜ) ∧
+                                        EqOn (↑Ψ.toPartialEquiv) ψ Ψ.source ∧
+                                          EqOn (F ∘ ψ) (Qt ∘ ψ) Ψ.source ∧
+                                            ContMDiffOn IPlane JFour ∞ f₁ Ψ.source ∧
+                                              (∀ x ∈ Ψ.target, f₁ (↑Ψ.symm.toPartialEquiv x) = F x) ∧
+                                                f₁ 0 = βs 1 ∧
+                                                  f₁ =ᶠ[𝓝 0] Qt ∘ ψ ∧
+                                                    mfderiv% f₁ 0 = mfderiv% (Qt ∘ ψ) 0 ∧
+                                                      (∀ᶠ (u : ℝ) in 𝓝 0, f₁ ↑u = βs (1 + ↑u * Complex.I)) ∧
+                                                        (mfderiv% f₁ 0) Complex.I ∉ (↑(mfderiv% βs 1)).range ∧
+                                                          ∃ L M δM,
+                                                            0 < δM ∧
+                                                              M.target ⊆ A₂.target ∧
+                                                                (fun z =>
+                                                                      ↑M.toPartialEquiv
+                                                                        (z, 0)) =ᶠ[𝓝ˢ (Complex.ofReal '' Icc 0 1)]
+                                                                    βs ∧
+                                                                  (∀ t ∈ Icc 0 1,
+                                                                      axis t ∈ M.source ∧
+                                                                        ↑M.toPartialEquiv (axis t) = Γ t ∧
+                                                                          Γ t ∈ M.target ∧
+                                                                            ↑⋯.toPartialEquiv (Γ t) = axis t) ∧
+                                                                    cthickening δM (axis '' Icc 0 1) ⊆ M.source ∧
+                                                                      (∀ t ∈ Icc 0 1,
+                                                                          ∀ (u : ℝ) (w : ℂ),
+                                                                            max |u| ‖w‖ ≤ δM →
+                                                                              ({ re := t, im := u }, w) ∈ ⋯) ∧
+                                                                        (∀ᶠ (w : ℂ) in 𝓝 0,
+                                                                            startAxis w ∈ M.source ∧
+                                                                              ↑M.toPartialEquiv (startAxis w) =
+                                                                                f₀ (L w)) ∧
+                                                                          (∀ᶠ (z : ℂ) in 𝓝 0,
+                                                                              exitAxis z ∈ ⋯.source ∧
+                                                                                ↑⋯ (exitAxis z) = f₁ z) ∧
+                                                                            ∃ a b Ewin, ⋯ ∧ ⋯
+TransportTail : closure β₀ ⊆ interior complexLens
+MatchTail : EqOn C y (closure β₀)ᶜ
+hSupport : ContMDiff IPlane JFour ∞ C
+hOff : ∀ z ∈ complexLens, Injective ⇑(mfderiv% C z)
+hSmooth : ∀ z ∈ complexLens, ∀ x ∈ complexLens, C z = C x ↔ D z = D x
+hRank : ∀ z ∈ frontier complexLens, ∀ x ∈ complexLens, D z = D x → z = x
+hCollision : (selfPairs D complexLens).Finite
+hFrontOld : t₀.Finite
+hSelfOld :
+  ∀ z ∈ interior complexLens,
+    ∀ x ∈ K✝, D z = Qt x → x ∈ ball 0 R✝ ∧ (∀ x' ∈ K✝, Qt x' = Qt x → x' = x) ∧ ∀ z' ∈ complexLens, D z' = D z → z' = z
+hMixedOld :
+  ∀ z ∈ interior complexLens,
+    ∀ x ∈ K✝, ∀ (h : Qt x = D z), IsCompl (↑(mfderiv% D z)).range (↑(↑(tangentTransport h) ∘SL mfderiv% Qt x)).range
+hOldData : {z | z ∈ interior complexLens ∧ D z ∈ range hFf}.Finite
+hOldCompl : Disjoint (D '' interior complexLens) (range hFf ∩ Qt '' K✝)
+hSphereFeetOld : ∀ (z : ℂ), ∀ q ∈ Qt '' K✝ ∪ range hFf, C z = q ↔ D z = q
+hNoSphereMixedTriple : ∀ (z : ℂ), D z ∈ Qt '' K✝ → C =ᶠ[𝓝 z] D
+hValues : IsCompact βcur
+hGermBeta : EqOn F Qt βcurᶜ
+hPCompact : Ocur ⊆ t₀
+hOffCap : Ocur.Finite
+hRmSub : d = t₀ \ Ocur
+hRmFinite : (Pacc, Removed) ∈ d
+hLedger : complexLens ∩ C ⁻¹' Z = complexLens \ M₀
+hSelected : p ∈ Ioo (originalJetLower i.η) (originalJetUpper i.η)
+hWSource : i.Δ p ∈ ball 0 R✝
+hTime : ∀ x ∈ K✝, Qt x = Qt (i.Δ p) → x = i.Δ p
+hExitBall : Continuous hFf
+hExitUnique : hFf ι = Qt R
+hS : ∀ (x : ℂ), ∀ q ∈ range hFf ∪ K, F x = q ↔ Qt x = q
+hMark : IsOpen β₀
+hCapSphereQt : IsCompact (closure β₀)
+hO : ∀ z ∈ complexLens, JFour.IsInteriorPoint (C z)
+hOC : ∀ z ∈ frontier complexLens, C =ᶠ[𝓝 z] D
+hCurInt : ∀ (z : ℂ), D z ∈ range hFf → C =ᶠ[𝓝 z] D
+⊢ Removed ∈ ball 0 R✝ ∧
+    Removed ≠ i.Δ p ∧
+      Removed ∉ βcur ∧
+        i.Δ p ∉ βcur ∧
+          M₀ ⊆ interior complexLens ∧
+            Bacc = {z | z ∈ interior complexLens ∧ D z ∈ range hFf} ∧
+              Wacc.Finite ∧
+                Pacc ∉ Wacc ∧
+                  planeCoordinates.symm (upper p) ∉ Wacc ∧
+                    {a | a.1 ∈ interior complexLens ∧ a.2 ∈ K✝ ∧ C a.1 = Qt a.2} = t₀ ∧
+                      Qt '' K✝ ⊆ F '' K✝ ∪ Mcur ∧
+                        (∀ q ∈ Z, ∀ (x : ℂ), F x = q ↔ Qt x = q) ∧
+                          (∀ q ∈ Z, ∀ (x : ℂ), Qt x = q → F =ᶠ[𝓝 x] Qt) ∧
+                            ∃ γ,
+                              have Γ := C ∘ γ;
+                              pipingArcAvoidanceRead i C Pacc Removed p Wacc γ ∧
+                                Γ '' Icc 0 1 ⊆ Z ∧
+                                  Disjoint (Γ '' Icc 0 1) (range hFf) ∧
+                                    C (γ 0) = F Removed ∧
+                                      C (γ 1) = F (i.Δ p) ∧
+                                        (∀ t ∈ Icc 0 1, C (γ t) ∈ F '' K✝ ↔ t = 0 ∨ t = 1) ∧
+                                          Γ '' Icc 0 1 ∩ F '' K✝ = {F Removed, F (i.Δ p)} ∧
+                                            K✝ ∩ F ⁻¹' {C (γ 0)} = {Removed} ∧
+                                              K✝ ∩ F ⁻¹' {C (γ 1)} = {i.Δ p} ∧
+                                                (∀ t ∈ Icc 0 1, ∀ (x : ℂ), F x = C (γ t) ↔ Qt x = C (γ t)) ∧
+                                                  (∀ t ∈ Icc 0 1, ∀ (x : ℂ), Qt x = C (γ t) → F =ᶠ[𝓝 x] Qt) ∧
+                                                    (∀ (h : F Removed = C Pacc),
+                                                        IsCompl (↑(mfderiv% C Pacc)).range
+                                                          (↑(↑(tangentTransport h) ∘SL mfderiv% F Removed)).range) ∧
+                                                      IsCompact Sfeet ∧
+                                                        Sfeetᶜ = Z ∩ (range hFf)ᶜ ∧
+                                                          Fsᶜ = Qstar ∧
+                                                            Disjoint Sfeet (Γ '' Icc 0 1) ∧
+                                                              ∃ Tarc rArc,
+                                                                nativeWholeArcTubeRead Γ Sfeet Tarc rArc ∧
+                                                                  ∃ As,
+                                                                    have Araw :=
+                                                                      arcSplit.toPartialDiffeomorph.trans Tarc;
+                                                                    ↑As.toPartialEquiv = ↑Araw.toPartialEquiv ∧
+                                                                      ↑As.symm.toPartialEquiv =
+                                                                          ↑Araw.symm.toPartialEquiv ∧
+                                                                        As.source =
+                                                                            Araw.source ∩
+                                                                              ↑Araw.toPartialEquiv ⁻¹' Sfeetᶜ ∧
+                                                                          As.target = Araw.target ∩ Sfeetᶜ ∧
+                                                                            As.target ⊆ Sfeetᶜ ∧
+                                                                              As.target ⊆ Z ∩ (range hFf)ᶜ ∧
+                                                                                (∀ t ∈ Icc 0 1,
+                                                                                    axis t ∈ As.source ∧
+                                                                                      ↑As.toPartialEquiv (axis t) =
+                                                                                          Γ t ∧
+                                                                                        Γ t ∈ As.target ∧
+                                                                                          ↑⋯.toPartialEquiv (Γ t) =
+                                                                                            axis t) ∧
+                                                                                  (∀ t ∈ Icc 0 1,
+                                                                                      (fun s =>
+                                                                                          ↑As.toPartialEquiv
+                                                                                            (axis s)) =ᶠ[𝓝 t]
+                                                                                        Γ) ∧
+                                                                                    OriginalImmersionWitness T hT w z₀
+                                                                                        F ∧
+                                                                                      K ∩ F '' K✝ = {F R} ∧
+                                                                                        K ∩ F '' K✝ ⊆ range hFf ∧
+                                                                                          ∃ qT,
+                                                                                            ContMDiff SphereModel JFour
+                                                                                                ∞ qT ∧
+                                                                                              range qT = K ∧ ∃ τlo, ⋯
+'Poincare4D.ActualOriginalAccumulatedSphereQtMatchedWindow.originalAccumulatedSphereQtMatchedWindowTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,111 @@
+{
+  "task": "LEAD-CX-OB-SATURATION",
+  "status": "DONE",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_saturation",
+  "original_theorem_complete": false,
+  "proof": "Poincare4D.IdealHandleModel.annularSaturation_holds",
+  "exact_frozen_type": "Poincare4D.IdealHandleModel.annularSaturationTarget",
+  "target_origin": "IdealHandleTargets",
+  "official_builds": [
+    {
+      "module": "AnnularGapBounds",
+      "receipt": "build/AnnularGapBounds-001.json",
+      "exit_code": 0,
+      "source_sha256": "5b9d66b7ebde6fcc90cca212f607a71710e1c76b59c27de29fe4da489152263a",
+      "object_sha256": "d96ef02590781feba05292e9c3b3b6826ebf612f33c8af6f0195d0c9cd4b0054",
+      "seconds": 11.777,
+      "peak_rss_kb": 3827744
+    },
+    {
+      "module": "AnnularSaturation",
+      "receipt": "build/AnnularSaturation-001.json",
+      "exit_code": 0,
+      "source_sha256": "f99451a18619b878b2c9630f1035446ff3a787ef9a254f964f0de047334c0baf",
+      "object_sha256": "ec722124e6a9d9f790ca1bcedb316829c1f2c440ad59e3d4ccb24ea3fb116166",
+      "seconds": 14.897,
+      "peak_rss_kb": 3789152
+    },
+    {
+      "module": "AuditAnnularSaturation",
+      "receipt": "build/AuditAnnularSaturation-001.json",
+      "exit_code": 0,
+      "source_sha256": "4d1bbd66ede8b39ec4dd9f9a4f990b89ee38ea596e8154fd336d13feb454ca38",
+      "object_sha256": "c23b383ff180a07c4e75f175d125c56aca843351712e5393bac24667d310c001",
+      "seconds": 12.846,
+      "peak_rss_kb": 4141456
+    }
+  ],
+  "probe_ledger": [
+    {
+      "run": "001-Imp",
+      "exit_code": 0,
+      "watchdog": "None",
+      "seconds": 14,
+      "log": "dev/probe/runs/001-Imp/log.txt"
+    },
+    {
+      "run": "002-Imp",
+      "exit_code": 0,
+      "watchdog": "None",
+      "seconds": 16,
+      "log": "dev/probe/runs/002-Imp/log.txt"
+    },
+    {
+      "run": "003-AnnularGapBounds",
+      "exit_code": 1,
+      "watchdog": "None",
+      "seconds": 13,
+      "log": "dev/probe/runs/003-AnnularGapBounds/log.txt"
+    },
+    {
+      "run": "004-AnnularGapBounds",
+      "exit_code": 0,
+      "watchdog": "None",
+      "seconds": 16,
+      "log": "dev/probe/runs/004-AnnularGapBounds/log.txt"
+    },
+    {
+      "run": "005-AnnularSaturation",
+      "exit_code": 0,
+      "watchdog": "None",
+      "seconds": 12,
+      "log": "dev/probe/runs/005-AnnularSaturation/log.txt"
+    },
+    {
+      "run": "006-AuditAnnularSaturation",
+      "exit_code": 0,
+      "watchdog": "None",
+      "seconds": 20,
+      "log": "dev/probe/runs/006-AuditAnnularSaturation/log.txt"
+    }
+  ],
+  "audit": {
+    "official_exit_code": 0,
+    "owned_mathematical_constants": 10,
+    "private_or_generated": 0,
+    "transitive_closure": 21506,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_origins_checked": 5,
+    "generator_consumption_checks": 3
+  },
+  "failed_official_builds": {
+    "AnnularGapBounds": 0,
+    "AnnularSaturation": 0,
+    "AuditAnnularSaturation": 0
+  },
+  "failed_probe_compiles": {
+    "AnnularGapBounds": 1,
+    "AnnularSaturation": 0,
+    "AuditAnnularSaturation": 0
+  },
+  "frozen_sources_unchanged": true,
+  "environment_unchanged": true,
+  "source_freeze_sha256": "7295a1d82e48a4ff6870a6b11537ea2a1a05f6b26383551ff13f2d72992f1882",
+  "git_commands_used": false,
+  "subagents_used": false,
+  "next_action": "STOP; hand off to the lead; other handle obligations remain open"
+}

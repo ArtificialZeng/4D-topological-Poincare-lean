@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Gate.lean:18:4: error: Type mismatch
+  liftIO (IO.println "EXACT_FROZEN_TYPE\tPASS")
+has type
+  CommandElabM Unit
+but is expected to have type
+  TermElabM Unit
+def Poincare4D.ChunkBlockCharts.chunkBlockChartsTarget.{u, v} : Prop :=
+∀ {W : Type u} [inst : TopologicalSpace W] [T2Space W] {F : ℕ → Type v} [inst_2 : (i : ℕ) → TopologicalSpace (F i)]
+  (D : Poincare4D.ChunkBlockCharts.ChunkProducts W F),
+  ∃ E,
+    (∀ (i : ℕ) (a : F i × ↑unitInterval), E ↑((D.product i).symm a) = ⟦⟨i, a⟩⟧) ∧
+      ∃ C, C.B = D.Z ∧ ∀ (i : ℕ) (x : ↑(C.B i)), ↑((C.chart i) x) = E ↑x
+'Poincare4D.ChunkBlockCharts.chunkBlockChartsTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.line_two_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.chartsOfMarkedModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.Example.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.Example.middle_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.Example.seam_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ChunkBlockCharts.Example.exampleCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=3276400 secs=11 run=008-Gate

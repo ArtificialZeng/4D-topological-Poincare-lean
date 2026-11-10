@@ -1,0 +1,16 @@
+Poincare4D.CompactTriadInterface.incidence {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.CompactTriadInterface.CompactTriad U}
+  {D : Poincare4D.CompactTriadInterface.RelativeFiltration Z} (H : Poincare4D.CompactTriadInterface.HandleHomology D) :
+  (Fin D.three → ℤ) →ₗ[ℤ] Fin D.two → ℤ
+Poincare4D.ThreadingContract.ReturnedHandle {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R} {S₀ S₁ : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (F₀ : Poincare4D.ThreadingContract.ActualFramedTower R S₀ Q)
+  (F₁ : Poincare4D.ThreadingContract.ActualFramedTower R S₁ Q) {ρ : ℝ}
+  {hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+  (C : Poincare4D.ThreadingContract.ChosenHandle F₀.framed ρ hρ)
+  {protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+  (tube : Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet) : Type
+
+exit=0 killed=None peak_rss_kb=4205520 secs=27 run=008-ImportsR3

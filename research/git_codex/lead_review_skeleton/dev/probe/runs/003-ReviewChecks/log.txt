@@ -1,0 +1,79 @@
+Poincare4D.Consumers.TowerIn.{u} (N : Type u) [TopologicalSpace N] (T : FiniteBranchingPlumbingTower.LevelTree)
+  (m : ℕ) : Type u
+def Poincare4D.Consumers.HandleThrough.{u} : {N : Type u} →
+  [inst : TopologicalSpace N] →
+    {T : FiniteBranchingPlumbingTower.LevelTree} → {m : ℕ} → Consumers.TowerIn N T m → Prop :=
+fun {N} [TopologicalSpace N] {T} {m} W =>
+  ∃ H,
+    IsClosedEmbedding H ∧
+      range H ⊆ range W.e ∧
+        ∀ (a : FiniteKinkPorts.OuterTorus (Consumers.rootKinks T)),
+          H (Consumers.standardTorus (Consumers.rootKinks T) a) = W.e ((Consumers.rootAttaching T m) a)
+def Poincare4D.Consumers.ModelTowerStandard : FiniteBranchingPlumbingTower.LevelTree → ℕ → Prop :=
+fun T m =>
+  ∃ H,
+    IsClosedEmbedding H ∧
+      ∀ (a : FiniteKinkPorts.OuterTorus (Consumers.rootKinks T)),
+        H (Consumers.standardTorus (Consumers.rootKinks T) a) = (Consumers.rootAttaching T m) a
+theorem Poincare4D.Consumers.handleThrough_of_modelTowerStandard.{u} : ∀ {N : Type u} [inst : TopologicalSpace N]
+  {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ} (W : Consumers.TowerIn N T m),
+  Consumers.ModelTowerStandard T m → Consumers.HandleThrough W :=
+fun {N} [TopologicalSpace N] {T} {m} W h =>
+  Exists.casesOn h fun H h =>
+    And.casesOn h fun hH hatt =>
+      Exists.intro (W.e ∘ H)
+        ⟨IsClosedEmbedding.comp W.isClosedEmbedding hH,
+          ⟨range_comp_subset_range H W.e, fun a =>
+            of_eq_true
+              (Eq.trans (congrFun' (congrArg Eq (congrArg W.e (hatt a))) (W.e ((Consumers.rootAttaching T m) a)))
+                (eq_self (W.e ((Consumers.rootAttaching T m) a))))⟩⟩
+structure Poincare4D.CompactBlockStage.CompactBlockCharts.{u, v} (X : Type u) (Y : Type v) [TopologicalSpace X]
+  [TopologicalSpace Y] : Type (max u v)
+number of parameters: 4
+fields:
+  Poincare4D.CompactBlockStage.CompactBlockCharts.B : ℕ → Set X
+  Poincare4D.CompactBlockStage.CompactBlockCharts.C : ℕ → Set Y
+  Poincare4D.CompactBlockStage.CompactBlockCharts.compactB : ∀ (i : ℕ), IsCompact (self.B i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.compactC : ∀ (i : ℕ), IsCompact (self.C i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.chart : (i : ℕ) → ↑(self.B i) ≃ₜ ↑(self.C i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.overlap : ∀ (i j : ℕ) (x : X) (hi : x ∈ self.B i) (hj : x ∈ self.B j),
+      ↑((self.chart i) ⟨x, hi⟩) = ↑((self.chart j) ⟨x, hj⟩)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.incidence : ∀ (i j : ℕ) (x : ↑(self.B i)),
+      ↑((self.chart i) x) ∈ self.C j ↔ ↑x ∈ self.B j
+  Poincare4D.CompactBlockStage.CompactBlockCharts.coverB : ∀ (x : X),
+      ∃ n, x ∈ interior (CompactBlockStage.stageUnion self.B n)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.coverC : ∀ (y : Y),
+      ∃ n, y ∈ interior (CompactBlockStage.stageUnion self.C n)
+constructor:
+  Poincare4D.CompactBlockStage.CompactBlockCharts.mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X]
+    [TopologicalSpace Y] (B : ℕ → Set X) (C : ℕ → Set Y) (compactB : ∀ (i : ℕ), IsCompact (B i))
+    (compactC : ∀ (i : ℕ), IsCompact (C i)) (chart : (i : ℕ) → ↑(B i) ≃ₜ ↑(C i))
+    (overlap : ∀ (i j : ℕ) (x : X) (hi : x ∈ B i) (hj : x ∈ B j), ↑((chart i) ⟨x, hi⟩) = ↑((chart j) ⟨x, hj⟩))
+    (incidence : ∀ (i j : ℕ) (x : ↑(B i)), ↑((chart i) x) ∈ C j ↔ ↑x ∈ B j)
+    (coverB : ∀ (x : X), ∃ n, x ∈ interior (CompactBlockStage.stageUnion B n))
+    (coverC : ∀ (y : Y), ∃ n, y ∈ interior (CompactBlockStage.stageUnion C n)) :
+    CompactBlockStage.CompactBlockCharts X Y
+Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds.{u, v} :
+  ProperExhaustionProduct.properExhaustionProductTarget
+'Poincare4D.Section10Skeleton.H7_to_H8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10Skeleton.ownH7_to_ownH8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10Skeleton.ownH8_to_H9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10Skeleton.ownH7_to_H9' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Poincare4D.ProperEndExhaustion.StepControl.{u, v, w} : {W : Type u} →
+  {P : Type v} →
+    {Q : Type w} →
+      [inst : TopologicalSpace W] →
+        [inst_1 : TopologicalSpace P] →
+          [inst_2 : TopologicalSpace Q] →
+            C(P, W) → C(Q, W) → C(↑unitInterval × W, W) → C(↑unitInterval × W, W) → Set W → Set W → Prop :=
+fun {W} {P} {Q} [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q] i j H J K L =>
+  (∀ (t : ↑unitInterval), ∀ x ∉ L, H (t, x) ∉ K) ∧
+    (∀ (t : ↑unitInterval), ∀ x ∉ L, J (t, x) ∉ K) ∧
+      (∀ (x : W) (γ : Path x x),
+          (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K) ∧
+        (∀ (x : P) (γ : Path x x),
+            (∀ (t : ↑unitInterval), i (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), i (F t) ∉ K) ∧
+          ∀ (x : Q) (γ : Path x x),
+            (∀ (t : ↑unitInterval), j (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), j (F t) ∉ K
+
+exit=0 killed=None peak_rss_kb=4264384 secs=31 run=003-ReviewChecks

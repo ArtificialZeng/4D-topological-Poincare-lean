@@ -1,0 +1,9 @@
+import IdealAmbientLocalizationTarget
+import IdealAmbientRelationTarget
+import DesignOpenCharts
+import Mathlib.Analysis.Complex.Circle
+#check Poincare4D.ActualDesignOpenCharts.angleH
+#check Poincare4D.BingShrinking.IsFlatFourCell
+#check Poincare4D.IdealWholeModel.idealAmbientLocalizationTarget
+#check Complex.ofReal_injective
+#check Circle.norm_coe

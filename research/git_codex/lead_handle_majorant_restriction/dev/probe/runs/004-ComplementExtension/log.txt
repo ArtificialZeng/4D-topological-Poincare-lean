@@ -1,0 +1,79 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:16:52: error: unsolved goals
+X Y : Type
+mX : MetricSpace X
+mY : MetricSpace Y
+q : X → Y
+hc :
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] q
+hcl : IsClosedMap q
+hsur : Function.Surjective q
+A : Set X
+hA : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+hi : ∀ x ∈ A, ∀ (y : X), q y = q x → y = x
+h : ↑Aᶜ ≃ₜ ↑(q '' Aᶜ)
+herr : ∀ (x : ↑Aᶜ), ∀ a ∈ A, dist (q ↑x) ↑(h x) ≤ dist (q ↑x) (q a) / 2
+hsat : q ⁻¹' q '' A = A
+himg : q '' Aᶜ = (q '' A)ᶜ
+right✝ : q ⁻¹' q '' Aᶜ = Aᶜ
+hclosed : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (q '' A)
+f : X → Y := fun x => if hx : x ∈ A then q x else ↑(h ⟨x, hx⟩)
+hfA : ∀ a ∈ A, f a = q a
+x : ↑Aᶜ
+⊢ ↑x ∈ A → q ↑x = ↑(h x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:23:43: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:46:17: error: Function expected at
+  dist_nonneg
+but this term has type
+  0 ≤ dist ?m.356 ?m.357
+
+Note: Expected a function because this term is being applied to the argument
+  (q x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:50:6: error: linarith failed to find a contradiction
+case neg
+X Y : Type
+mX : MetricSpace X
+mY : MetricSpace Y
+q : X → Y
+hc :
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] q
+hcl : IsClosedMap q
+hsur : Function.Surjective q
+A : Set X
+hA : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+hi : ∀ x ∈ A, ∀ (y : X), q y = q x → y = x
+h : ↑Aᶜ ≃ₜ ↑(q '' Aᶜ)
+herr : ∀ (x : ↑Aᶜ), ∀ a ∈ A, dist (q ↑x) ↑(h x) ≤ dist (q ↑x) (q a) / 2
+hsat : q ⁻¹' q '' A = A
+himg : q '' Aᶜ = (q '' A)ᶜ
+right✝ : q ⁻¹' q '' Aᶜ = Aᶜ
+hclosed : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (q '' A)
+f : X → Y := fun x => if hx : x ∈ A then q x else ↑(h ⟨x, hx⟩)
+hfA : ∀ a ∈ A, f a = q a
+hfc : ∀ (x : ↑Aᶜ), f ↑x = ↑(h x)
+hfm : ∀ (x : X), f x ∈ q '' A ↔ x ∈ A
+hfi : Function.Injective f
+hfs : Function.Surjective f
+a : X
+ha : a ∈ A
+x : X
+hx : x ∉ A
+he : dist (↑(h ⟨x, hx⟩)) (q x) ≤ dist (q ↑⟨x, hx⟩) (q a) / 2
+ht : dist (↑(h ⟨x, hx⟩)) (q a) ≤ dist (↑(h ⟨x, hx⟩)) (q x) + dist (q a) (q x)
+a✝ : 2 * dist (q a) (q x) < dist (↑(h ⟨x, hx⟩)) (q a)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:84:6: error: Type mismatch
+  hes x
+has type
+  e.symm ↑(h x) = ↑x
+but is expected to have type
+  (q '' Aᶜ).domRestrict (⇑e.symm) (h x) = ↑(h.symm (h x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_handle_majorant_restriction/dev/probe/ComplementExtension.lean:16:63: warning: This simp argument is unused:
+  x.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3847968 secs=16 run=004-ComplementExtension

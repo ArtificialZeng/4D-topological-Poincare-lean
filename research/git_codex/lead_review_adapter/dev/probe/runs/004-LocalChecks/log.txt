@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:37:70: error: unsolved goals
+case e_fst.e_6
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+x : TorusAmbient
+⊢ childPhase sign k (commonPart sign k x).2 * (commonPart sign k x).1.toCircle =
+    childPhase sign k (commonPart sign k x).2 *
+      ((commonPart sign k x).1.toCircle * ((↑idealShift).toCircle⁻¹ * (↑idealShift).toCircle))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:46:39: warning: This simp argument is unused:
+  mul_inv_cancel_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_assoc, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3823776 secs=14 run=004-LocalChecks

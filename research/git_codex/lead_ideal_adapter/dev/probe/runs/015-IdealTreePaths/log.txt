@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:40:4: error: 'change' tactic failed, pattern
+  v' = w'
+is not definitionally equal to target
+  parent T d v = parent T d w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:64:8: error: 'change' tactic failed, pattern
+  v' = w'
+is not definitionally equal to target
+  parent T d v = parent T d w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:100:95: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.64 = ?m.64
+but is expected to have type
+  vertexPath T ((e ++ [d]).length + 1) w✝ =
+    vertexPath T (e.length + 1) (parent T (e.length + 1) w) ++ [vertexStep T (e.length + 1) w]
+in the application
+  ⟨of_eq_true
+      (Eq.trans (congrArg Not (List.cons_ne_self._simp_1 (vertexStep T (e.length + 1) w) [])) not_false_eq_true),
+    rfl⟩
+
+exit=1 killed=None peak_rss_kb=3829376 secs=66 run=015-IdealTreePaths

@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:18:36: error(lean.unknownIdentifier): Unknown identifier `hF.source_stages`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:17:51: error: unsolved goals
+T : LevelTree
+F : SupportedFamily ↑(BoundarySphere (rootN T)) ↑(BoundarySphere (rootN T))
+⊢ ⋂ D, F.A D = ⋂ D, rootStdTubes T D
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:21:36: error(lean.unknownIdentifier): Unknown identifier `hF.target_stages`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:20:53: error: unsolved goals
+T : LevelTree
+F : SupportedFamily ↑(BoundarySphere (rootN T)) ↑(BoundarySphere (rootN T))
+⊢ ⋂ D, F.S D = ⋂ d, rootIdealTubes T d
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:30:15: error(lean.unknownIdentifier): Unknown identifier `hF.off_support`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:27:71: error: unsolved goals
+T : LevelTree
+y : ↑(BoundarySphere (rootN T))
+hy : y ∈ rootIdealTubes T 1
+hoff : y ∉ rootSupport T
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:42:8: error(lean.unknownIdentifier): Unknown identifier `hF.source_stages`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:45:8: error(lean.unknownIdentifier): Unknown identifier `hF.off_support`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:51:13: error: Function expected at
+  adapter_endsA F
+but this term has type
+  F.endsA = rootStdEnds T
+
+Note: Expected a function because this term is being applied to the argument
+  hF
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealDecompositionAdapter.lean:48:67: error: unsolved goals
+T : LevelTree
+w✝ : SupportedFamily ActualSignedRamifiedDesignBridge.Parameters ActualSignedRamifiedDesignBridge.Parameters
+left✝ : IsParameterAdapter T w✝
+F : SupportedFamily ↑(BoundarySphere (rootN T)) ↑(BoundarySphere (rootN T))
+hF : IsRootAdapter T F
+right✝ :
+  ∀ (d : ℕ) (a : ActualSignedRamifiedDesignBridge.Parameters), (F.G d) (rootCoface T a) = rootCoface T ((w✝.G d) a)
+⊢ ∃ F,
+    IsRootAdapter T F ∧
+      ∃ h,
+        (∀ (x : ↑F.extA), h (Quot.mk (standardEndRel T) ↑x) = Quot.mk (idealEndRel T) ↑(F.exteriorHomeomorph x)) ∧
+          (∀ x ∈ rootStdEnds T,
+              ∃ y ∈ rootIdealEnds T,
+                ∀ (d : ℕ) (w : FiniteBranchingPlumbingTower.Vertex T d),
+                  x ∈ rootStandardTube T d w ↔ y ∈ rootIdealTube T d w) ∧
+            (∀ y ∈ rootIdealEnds T,
+                ∃ x ∈ rootStdEnds T,
+                  ∀ (d : ℕ) (w : FiniteBranchingPlumbingTower.Vertex T d),
+                    x ∈ rootStandardTube T d w ↔ y ∈ rootIdealTube T d w) ∧
+              (∀ x ∈ rootStdEnds T,
+                  ∀ y ∈ rootIdealEnds T,
+                    (∀ (d : ℕ) (w : FiniteBranchingPlumbingTower.Vertex T d),
+                        x ∈ rootStandardTube T d w ↔ y ∈ rootIdealTube T d w) →
+                      h (Quot.mk (standardEndRel T) x) = Quot.mk (idealEndRel T) y) ∧
+                ∀ x ∉ rootSupport T, h (Quot.mk (standardEndRel T) x) = Quot.mk (idealEndRel T) x
+
+exit=1 killed=None peak_rss_kb=3823632 secs=51 run=025-IdealDecompositionAdapter

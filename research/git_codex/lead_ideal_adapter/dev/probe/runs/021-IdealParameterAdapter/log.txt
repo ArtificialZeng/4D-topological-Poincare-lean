@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:36:36: error: Application type mismatch: The argument
+  h
+has type
+  toPair a = toPair b
+but is expected to have type
+  a = b
+in the application
+  congrArg Prod.fst h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:91:64: error: Application type mismatch: The argument
+  a.2.property
+has type
+  ↑a.2 ∈ closedBall 0 2
+but is expected to have type
+  ?m.49.2 ∈ closedBall 0 2
+in the application
+  mem_closedBall_zero_iff.mp a.2.property
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:107:84: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:111:90: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:114:90: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealParameterAdapter.lean:156:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑(delta T D) '' range (stdPath T d ?w)
+in the target expression
+  ⇑(finiteMap T D) '' ⇑(delta T D) '' standardTube T d w = idealTube T d w
+
+case inl
+T : LevelTree
+D d : ℕ
+hd : d ≤ D + 1
+w : Vertex T d
+hlt : d < D + 1
+hD : d ≤ D
+⊢ ⇑(finiteMap T D) '' ⇑(delta T D) '' standardTube T d w = idealTube T d w
+
+exit=1 killed=None peak_rss_kb=4373632 secs=113 run=021-IdealParameterAdapter

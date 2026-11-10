@@ -1,0 +1,11 @@
+import IdealStep
+import Mathlib.Analysis.Complex.BranchLogRoot
+#check Poincare4D.ActualTypeIIHatchMeridian.childA_eq
+#check Circle.coe_exp
+#check Complex.re_add_im
+#check Complex.norm_exp
+#check Real.exp_eq_one_iff
+#check isSimplyConnected_univ
+#check ContractibleSpace.isSimplyConnected
+#check convex_univ.isSimplyConnected
+#check Continuous.sum

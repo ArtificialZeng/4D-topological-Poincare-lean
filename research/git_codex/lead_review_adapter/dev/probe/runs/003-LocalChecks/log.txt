@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:37:70: error: unsolved goals
+case e_fst.e_6
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+x : TorusAmbient
+⊢ childPhase sign k (commonPart sign k x).2 * (commonPart sign k x).1.toCircle =
+    childPhase sign k (commonPart sign k x).2 * (↑idealShift).toCircle ^ (-1) * (commonPart sign k x).1.toCircle *
+      (↑idealShift).toCircle
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:59:25: error: Application type mismatch: The argument
+  a.2.property
+has type
+  ↑a.2 ∈ Metric.closedBall 0 2
+but is expected to have type
+  ?m.19 ∈ stageT ∧
+    List.foldr (fun st f => ↑(stepMap st) ∘ f) id
+        (Nat.rec (motive := fun d => Vertex T d → List Step) (fun x => [])
+          (fun d ih w =>
+            ih ((T.children d) w).fst ++
+              [{ n := T.kinkCount d ((T.children d) w).fst, k := ((T.children d) w).snd,
+                  s := T.sign d ((T.children d) w).fst ((T.children d) w).snd }])
+          0 w)
+        ?m.19 =
+      toPair a
+in the application
+  Exists.intro ?m.19 a.2.property
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:59:9: error: Application type mismatch: The argument
+  mem_univ ?m.18
+has type
+  ?m.18 ∈ univ
+of sort `Prop` but is expected to have type
+  Real.Angle × ℂ
+of sort `Type` in the application
+  Exists.intro (mem_univ ?m.18)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:57:45: warning: This simp argument is unused:
+  List.foldr_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idealTube, vertexPath, pathMap, id_eq, image_id, mem_preimage, mem_univ, iff_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:57:61: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idealTube, vertexPath, pathMap, List.foldr_nil, image_id, mem_preimage, mem_univ, iff_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:57:68: warning: This simp argument is unused:
+  image_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idealTube, vertexPath, pathMap, List.foldr_nil, id_eq, mem_preimage, mem_univ, iff_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/LocalChecks.lean:66:23: error: Type mismatch
+  this
+has type
+  toPair a ∈ stageT
+but is expected to have type
+  a ∈ idealTube T 0 w
+
+exit=1 killed=None peak_rss_kb=3825920 secs=14 run=003-LocalChecks

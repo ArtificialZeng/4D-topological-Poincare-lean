@@ -1,0 +1,27 @@
+import CompactBlockStageTarget
+import Mathlib.Topology.Constructions
+import Lean
+open Set Topology
+#check Homeomorph.image
+#check Homeomorph.sets
+#check Homeomorph.sets_congr
+#check Homeomorph.subtype
+#check Homeomorph.toIsEmbedding
+#check Homeomorph.isOpenMap
+#check Homeomorph.image_interior
+#check Homeomorph.continuous
+#check continuous_quot_mk
+#check continuous_quotient_mk'
+#check continuous_quotient_lift
+#check continuous_sigma
+#check continuous_sigma_iff
+#check continuousOn_iff_continuous_restrict
+#check Quotient.eq_iff_equiv
+#check Quotient.lift_mk
+#check Set.Finite.bddAbove
+#check bddAbove_def
+#check Homeomorph.ofContinuousOpen
+#check Homeomorph.ofEquiv
+#check Homeomorph.Set.Icc
+#check Homeomorph.Icc
+#check Set.Finite.exists_nat_subset_range

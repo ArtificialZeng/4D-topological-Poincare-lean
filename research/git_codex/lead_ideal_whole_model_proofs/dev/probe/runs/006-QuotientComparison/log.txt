@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/QuotientComparison.lean:31:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑e ∘ q
+in the target expression
+  Continuous[inst✝², inst✝] (e.toFun ∘ q)
+
+case refine_1
+X Y Z : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : TopologicalSpace Y
+inst✝ : TopologicalSpace Z
+q : X → Y
+f : X → Z
+hq : IsQuotientMap q
+hf : IsQuotientMap f
+hker : ∀ (x y : X), q x = q y ↔ f x = f y
+g : Y → Z := fun y => f ⋯.choose
+hg : ∀ (x : X), g (q x) = f x
+hi : Function.Injective g
+hs : Function.Surjective g
+e : Y ≃ Z := Equiv.ofBijective g ⋯
+he : ∀ (x : X), e (q x) = f x
+hei : ∀ (x : X), e.symm (f x) = q x
+hh : ⇑e ∘ q = f
+⊢ Continuous[inst✝², inst✝] (e.toFun ∘ q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/QuotientComparison.lean:35:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑e.symm ∘ f
+in the target expression
+  Continuous[inst✝², inst✝¹] (e.invFun ∘ f)
+
+case refine_2
+X Y Z : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : TopologicalSpace Y
+inst✝ : TopologicalSpace Z
+q : X → Y
+f : X → Z
+hq : IsQuotientMap q
+hf : IsQuotientMap f
+hker : ∀ (x y : X), q x = q y ↔ f x = f y
+g : Y → Z := fun y => f ⋯.choose
+hg : ∀ (x : X), g (q x) = f x
+hi : Function.Injective g
+hs : Function.Surjective g
+e : Y ≃ Z := Equiv.ofBijective g ⋯
+he : ∀ (x : X), e (q x) = f x
+hei : ∀ (x : X), e.symm (f x) = q x
+hh : ⇑e.symm ∘ f = q
+⊢ Continuous[inst✝², inst✝¹] (e.invFun ∘ f)
+
+exit=1 killed=None peak_rss_kb=1491328 secs=9 run=006-QuotientComparison
