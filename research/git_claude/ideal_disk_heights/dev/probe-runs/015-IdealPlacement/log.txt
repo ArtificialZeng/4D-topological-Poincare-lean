@@ -1,0 +1,24 @@
+IdealPlacement.lean:155:82: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+IdealPlacement.lean:221:43: error: Application type mismatch: The argument
+  h4
+has type
+  (x.1, x.2.2) = (y.1, y.2.2)
+but is expected to have type
+  x = y
+in the application
+  congrArg Prod.fst h4
+IdealPlacement.lean:222:47: error: Application type mismatch: The argument
+  h4
+has type
+  (x.1, x.2.2) = (y.1, y.2.2)
+but is expected to have type
+  x.2 = y.2
+in the application
+  congrArg Prod.snd h4
+
+exit=1 killed=None peak_rss_kb=3866976 secs=17 run=015-IdealPlacement
