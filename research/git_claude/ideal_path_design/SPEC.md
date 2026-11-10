@@ -78,9 +78,11 @@ pieces in its state.
 | P4a | heights when the next pieces depend on the digit of the values | PROVED `aa78ec511` (`digitPieceHeights_holds`) |
 | P4a′ | the same with gap margin depth `m` | PROVED `0ed6e913d` (`digitPieceMargin_holds`, scope `digit_piece_heights`) |
 | P4b | one-disk heights for a relative design, with clearance one level deeper | PROVED `15be3889f` (`idealDiskHeights_holds`, scope `ideal_disk_heights`) |
-| P2 | path designs: disjointness, nesting, the relative design below a tube, a non-vacuity instance | next |
-| P5 | all disks: the outer induction of §7, Freedman (1)–(4), components of `Wh`, injectivity of the collapse on the disks, nullity | open |
-| I5, I6 | Step 1, Lemma 8.1, Steps 2–3, Theorem 8.1 | open |
+| P2 | path designs: disjointness, nesting, the relative design below a tube, a non-vacuity instance | PROVED `e231e5a40` (`idealPathDesign_holds`) |
+| P5 | all disks: the outer induction of §7, Freedman (1)–(4), limit elements | PROVED `66857d942` (`idealDisks_holds`); independent review PASS_WITH_SCOPE (`ideal_disk_heights/REVIEW-P5-20261110.md`) |
+| I5 | Step 1: four-dimensional stages, their shrinking, the decomposition space, elements of Wh against the disks | PROVED `a06fb6282` (scope `ideal_step_one`: `idealStages_holds`, `idealStageShrink_holds`, `idealStepOne_holds`, `idealWhDisks_holds`) |
+| I6a | Lemma 8.1: the image of each disk is flat in the Step 1 quotient | open; route: slice-fixing model move (scope `slice_unclasp`), stages adapted to a disk, export of the separation of realized pieces |
+| I6b, I6c | Step 2, Step 3, Theorem 8.1 | open |
 | I2 | comparison of a path design with actual tubes | deferred to the final assembly |
 
 ## 7. The outer induction (design for P5; a plan, not a proof)
