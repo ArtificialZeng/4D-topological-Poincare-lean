@@ -146,3 +146,61 @@ decomposition of `∂N` given by the radial images of the continua of the two fa
 
 Leaves H3, H6, H8 of §4 are to be read with this correction; H1, H2, H5 and the conditional assembly are not
 affected.
+
+## 7. Notes for (E′) and for the use of the level criterion (lead, 2026-11-10; arguments, nothing proved)
+
+**(E′) in two stages.** `b = b₂ ∘ b₁`, `b₁ : X_c → X₁ / α₁(D_i)` (the remaining elements of Wh), `b₂` (the other
+disks).
+
+* Smallness at the faces in `X_c`. An element at a level `t` close to `c₊` lies in `p_k × {t}` for a tube `p_k` over
+  `e, 1, 0^k` with `k = k(t) → ∞` as `t → c₊`; the same tubes cut out the face decomposition, so
+  `diam q_c (p_k × {c₊}) → 0` uniformly, and by uniform continuity of `q_c` the straddling pieces
+  `p_k × cellN (e, 1, 0^k)` of large depth have small images (their part inside the hole has height `≤ pad_k → 0`).
+  For a fixed `k` this is false: the image of a straddling piece is as long as the tube.
+* For `ε` take a depth `n₀ > |e|` beyond which the straddling pieces are `ε`-small in `X_c`. Every other piece of
+  depth `n₀` misses `B_i` (a cell of a longer word meets the closed gap of `e` only at an end level). The
+  homeomorphisms of `diskShrink_holds` (supported in a stage, preserving its components, fixing `D_i`) restricted to
+  the pieces which miss `B_i` are the identity on `B_i ∪ D_i`, descend to `X_c`, and shrink the elements in those
+  pieces. This needs the relative Bing criterion on `X_c` directly (`nearHomeomorphismRel_of_shrinkableRel`), not
+  `ShrinksInside`: `ShrinksInside (stage4 P) (D_i ∪ B_i)` is false.
+* `b₂`: the images of the other disks in `X₁ / α₁(D_i)` are a null family of star-like charted sets
+  (`idealLemma81_holds`, restriction to an open set missing `α₁(D_i)`, `starLikeEmbed_holds`), disjoint from the
+  image of `B_i` (`idealHolesTarget`, clause 3); Theorem 7.2 relative to that image.
+
+**Setwise invariance in (C′).** `NearHomeomorphismRel a A` gives agreement on `A` only. Apply the level criterion
+twice, on the compact subspaces `q_c (B_i)` and `X_c - int q_c (B_i)`, each relative to their common frontier (where
+`a` is injective), and glue the two homeomorphisms along the frontier. Then `a′ (q_c B_i) = a (q_c B_i)`.
+The frozen `relLevelStagesTarget` is generic enough for both applications.
+
+## 8. After the independent route review (lead, 2026-11-10; record `REVIEW-STEP3-ROUTE-20261110.md`)
+
+Verdicts of the reviewer: `relLevelStagesTarget` PASS_WITH_SCOPE; route SOUND_WITH_GAPS (three MAJOR gaps with
+fixes, no BLOCKER). Adopted changes; nothing below is proved unless it says so.
+
+* **(C′) uses a pairs form of the level criterion.** New frozen target `relLevelPairTarget`
+  (`source/RelLevelPairTarget.lean`): the chart hypotheses of `relLevelStagesTarget`, a closed `C` with
+  `frontier C ⊆ A`, conclusion `e '' C = f '' C`. One application with `C = q_c (B_i)`; the two applications and the
+  gluing of §7 are withdrawn. `relLevelStagesTarget` stays frozen as it is and is the case `C = ∅`.
+* **Outer end of the model.** The radial copies are crushed for `0 < λ ≤ λ₁`. The outside window of a chart has its
+  upper taper range in `(λ₁, λ₁ + γ(ε)]`, where there are no elements; `γ(ε) ≤ γ₀` for a fixed margin `γ₀`, the cone
+  coordinates extend beyond `λ₁ + γ₀`, and the fixed set `A` does not contain the shell `λ₁ < λ < λ₁ + γ₀`.
+* **Level maps of the charts are piecewise linear, not affine** (as `winH` in Step 1): inner model range
+  `[-1/2, 1/2]` onto the range to be shrunk, both taper ranges compressed (towards the face: into the zone where the
+  radial copies are small in `X_c`; towards the apex or beyond `λ₁`: into a thin range).
+* **(E′), correction of §3.** The sentence "They miss `B_i`" is false for one fibre of `b`: the class of `D_i` in
+  `𝒢_act` is `D_i` with its hairs, and in `X_c` it is a nondegenerate fibre through the point `[D_i] ∈ q_c (B_i)`.
+  The fibres of `b` are injective on `q_c (B_i)` but one of them meets it. So (E′) is proved with the
+  `diskShrink_holds` homeomorphisms (they fix `D_i` pointwise) restricted to the pieces of a depth `n₀` which miss
+  `B_i`; `n₀` is taken with `1.2 · 3^{-n₀} < δ_i`, so that the hairs lie in such pieces. Clause 3 of
+  `idealStepTwoTarget` is not applicable to the other disks relative to the image of `B_i` (that image contains the
+  edge point); the second stage `b₂` uses Theorem 7.2 on the quotient by the one disk `D_i`.
+* **(M2) margin.** A chart of a neighbourhood of hole and disk needs its own injectivity argument (the thin
+  `flatChart` only covers an `η`-ball): in the capsule frame the hatch of the other sheet lies inside `V` at a height
+  `≥ δ_i` from `J`, so the neighbourhood reaches beyond the faces by less than `δ_i` and is thinner than `δ_i` at the
+  hatches.
+* **Leaves added to §4.** H5′ `relLevelPairTarget` (generic; frozen). H3a: charts through a closed quotient map (a
+  closed quotient map restricted to a saturated open set on which it is injective is an open embedding). H3b:
+  smallness of images of deep pieces under a map constant on the classes of a piece system. H8a: the nearest-point
+  cone structure of a compact convex disk (M1). H4b: Step 2 on the quotient by one disk.
+* **Risk added to §5.** (C′) is the first use of the level move with nondegenerate fibres in charted level sets
+  (Step 1 used the local move only); H6 is the first test of that interface.

@@ -1,0 +1,14 @@
+import RelLevelPair
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let B := `Poincare4D.BingShrinking
+  let W := `Poincare4D.BingShrinking.Whitehead
+  for n in #[B ++ `smallFibres, B ++ `isOpen_smallFibres, B ++ `injective_of_mem_smallFibres, B ++ `surjective_of_mem_closure,
+      B ++ `isClosed_agree, B ++ `base, B ++ `comp, W ++ `exists_levelMove, W ++ `isConnected_solidTorus, W ++ `isCompact_solidTorus,
+      W ++ `fixedLevelMoveData, B ++ `exists_homeomorph_of_pairwise_disjoint_supports, `OpenPartialHomeomorph.exists_transport',
+      B ++ `exists_pos_forall_le_fin, W ++ `exists_pos_forall_le_fin, W ++ `levelProj, B ++ `dist_lt_iff_of_compact, `BoundedContinuousFunction.dist_lt_iff_of_compact] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : NOT FOUND"

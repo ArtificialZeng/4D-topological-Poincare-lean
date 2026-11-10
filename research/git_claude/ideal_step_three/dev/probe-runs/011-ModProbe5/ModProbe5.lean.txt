@@ -1,0 +1,9 @@
+import Mathlib.Topology.Homeomorph.Lemmas
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for n in #[`Continuous.piecewise] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : MISSING"
