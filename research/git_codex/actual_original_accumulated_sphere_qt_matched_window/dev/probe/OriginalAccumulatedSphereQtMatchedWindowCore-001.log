@@ -1,0 +1,228 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_accumulated_sphere_qt_matched_window/dev/probe/OriginalAccumulatedSphereQtMatchedWindowCore.lean:61:21: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+R : ℝ := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+K : Set ℂ := closedBall 0 R
+F g f : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hFg : OriginalImmersionWitness T hT w F g
+hFf : OriginalImmersionWitness T hT w F f
+ι : Type
+S : CellBoundary 3 → ↑(ieSet T ((T.children 1) w).fst)
+s₀ : CellBoundary 3
+E : ι ≃ expandedSphereHits S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) E i j
+C : CorrectedOriginalWhitneyData D
+β₀ βcur : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+Ocur Pacc : Set ℂ
+Removed : Set (ℂ × ℂ)
+p y : ℂ
+t₀ : ℝ
+d : closure Ocur ⊆ interior complexLens
+M₀ : EqOn βcur (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure Ocur)ᶜ
+Mcur : ContMDiff IPlane JFour ∞ βcur
+Z : ∀ z ∈ complexLens, Injective ⇑(mfderiv% βcur z)
+Bacc : ∀ z ∈ complexLens, ∀ x ∈ complexLens, βcur z = βcur x ↔ β₀ z = β₀ x
+Wacc : ∀ z ∈ frontier complexLens, ∀ x ∈ complexLens, β₀ z = β₀ x → z = x
+Sfeet : (selfPairs β₀ complexLens).Finite
+Fs :
+  {a |
+      a.1 ∈ interior complexLens ∧
+        a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β₀ a.1 = g a.2}.Finite
+Qstar :
+  ∀ z ∈ interior complexLens,
+    ∀ x ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)),
+      β₀ z = g x →
+        x ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+          (∀ x' ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g x' = g x → x' = x) ∧
+            ∀ z' ∈ complexLens, β₀ z' = β₀ z → z' = z
+Qsafe :
+  ∀ z ∈ interior complexLens,
+    ∀ x ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)),
+      ∀ (h : g x = β₀ z), IsCompl (↑(mfderiv% β₀ z)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g x)).range
+Wsafe : {z | z ∈ interior complexLens ∧ β₀ z ∈ range S}.Finite
+yₑ :
+  Disjoint (β₀ '' interior complexLens)
+    (range S ∩ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)))
+TransportTail :
+  ∀ (z : ℂ),
+    ∀ q ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ range S, βcur z = q ↔ β₀ z = q
+MatchTail :
+  ∀ (z : ℂ), β₀ z ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) → βcur =ᶠ[𝓝 z] β₀
+hSupport : IsCompact Pacc
+hOff : EqOn f g Paccᶜ
+hSmooth :
+  Removed ⊆
+    {a |
+      a.1 ∈ interior complexLens ∧
+        a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β₀ a.1 = g a.2}
+hRank : Removed.Finite
+hCollision :
+  {a |
+      a.1 ∈ interior complexLens ∧
+        a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ βcur a.1 = f a.2} =
+    {a |
+        a.1 ∈ interior complexLens ∧
+          a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β₀ a.1 = g a.2} \
+      Removed
+hFrontOld :
+  (p, y) ∈
+    {a |
+      a.1 ∈ interior complexLens ∧
+        a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ βcur a.1 = f a.2}
+hSelfOld : complexLens ∩ βcur ⁻¹' (g '' Pacc ∪ f '' Pacc)ᶜ = complexLens \ Prod.fst '' Removed
+hMixedOld : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hOldData : D.Δ t₀ ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hOldCompl : ∀ x ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g x = g (D.Δ t₀) → x = D.Δ t₀
+hSphereFeetOld : Continuous S
+hNoSphereMixedTriple : S s₀ = g ↑(originalDiskGluing T w (originalHit T w))
+hValues :
+  ∀ (x : ℂ),
+    ∀ q ∈ range S ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus,
+      f x = q ↔ g x = q
+hGermBeta : IsOpen Ocur
+hPCompact : IsCompact (closure Ocur)
+hOffCap : ∀ z ∈ complexLens, JFour.IsInteriorPoint (βcur z)
+hRmSub : ∀ z ∈ frontier complexLens, βcur =ᶠ[𝓝 z] β₀
+hRmFinite : ∀ (z : ℂ), β₀ z ∈ range S → βcur =ᶠ[𝓝 z] β₀
+⊢ y ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+    y ≠ D.Δ t₀ ∧
+      y ∉ Pacc ∧
+        D.Δ t₀ ∉ Pacc ∧
+          Prod.fst '' Removed ⊆ interior complexLens ∧
+            {z | z ∈ interior complexLens ∧ βcur z ∈ range S} = {z | z ∈ interior complexLens ∧ β₀ z ∈ range S} ∧
+              (Prod.fst '' Removed ∪ {z | z ∈ interior complexLens ∧ βcur z ∈ range S}).Finite ∧
+                p ∉ Prod.fst '' Removed ∪ {z | z ∈ interior complexLens ∧ βcur z ∈ range S} ∧
+                  planeCoordinates.symm (upper t₀) ∉
+                      Prod.fst '' Removed ∪ {z | z ∈ interior complexLens ∧ βcur z ∈ range S} ∧
+                    {a |
+                          a.1 ∈ interior complexLens ∧
+                            a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+                              βcur a.1 = g a.2} =
+                        {a |
+                          a.1 ∈ interior complexLens ∧
+                            a.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+                              β₀ a.1 = g a.2} ∧
+                      g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ⊆
+                          f '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪
+                            (g '' Pacc ∪ f '' Pacc) ∧
+                        (∀ q ∈ (g '' Pacc ∪ f '' Pacc)ᶜ, ∀ (x : ℂ), f x = q ↔ g x = q) ∧
+                          (∀ q ∈ (g '' Pacc ∪ f '' Pacc)ᶜ, ∀ (x : ℂ), g x = q → f =ᶠ[𝓝 x] g) ∧
+                            ∃ γ,
+                              pipingArcAvoidanceRead D βcur p y t₀
+                                  (Prod.fst '' Removed ∪ {z | z ∈ interior complexLens ∧ βcur z ∈ range S}) γ ∧
+                                βcur ∘ γ '' Icc 0 1 ⊆ (g '' Pacc ∪ f '' Pacc)ᶜ ∧
+                                  Disjoint (βcur ∘ γ '' Icc 0 1) (range S) ∧
+                                    βcur (γ 0) = f y ∧
+                                      βcur (γ 1) = f (D.Δ t₀) ∧
+                                        (∀ t ∈ Icc 0 1,
+                                            βcur (γ t) ∈
+                                                f ''
+                                                  closedBall 0
+                                                    ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ↔
+                                              t = 0 ∨ t = 1) ∧
+                                          βcur ∘ γ '' Icc 0 1 ∩
+                                                f ''
+                                                  closedBall 0
+                                                    ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) =
+                                              {f y, f (D.Δ t₀)} ∧
+                                            closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∩
+                                                  f ⁻¹' {βcur (γ 0)} =
+                                                {y} ∧
+                                              closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∩
+                                                    f ⁻¹' {βcur (γ 1)} =
+                                                  {D.Δ t₀} ∧
+                                                (∀ t ∈ Icc 0 1, ∀ (x : ℂ), f x = βcur (γ t) ↔ g x = βcur (γ t)) ∧
+                                                  (∀ t ∈ Icc 0 1, ∀ (x : ℂ), g x = βcur (γ t) → f =ᶠ[𝓝 x] g) ∧
+                                                    (∀ (h : f y = βcur p),
+                                                        IsCompl (↑(mfderiv% βcur p)).range
+                                                          (↑(↑(tangentTransport h) ∘SL mfderiv% f y)).range) ∧
+                                                      IsCompact (g '' Pacc ∪ f '' Pacc ∪ range S) ∧
+                                                        (g '' Pacc ∪ f '' Pacc ∪ range S)ᶜ =
+                                                            (g '' Pacc ∪ f '' Pacc)ᶜ ∩ (range S)ᶜ ∧
+                                                          (g '' Pacc ∪ f '' Pacc ∪ range S ∪
+                                                                  ↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                                                          ((T.children 1) w).snd).toPartialEquiv ''
+                                                                    unitTorus)ᶜ =
+                                                              (g '' Pacc ∪ f '' Pacc)ᶜ ∩ (range S)ᶜ ∩
+                                                                (↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                                                          ((T.children 1) w).snd).toPartialEquiv ''
+                                                                    unitTorus)ᶜ ∧
+                                                            Disjoint (g '' Pacc ∪ f '' Pacc ∪ range S)
+                                                                (βcur ∘ γ '' Icc 0 1) ∧
+                                                              ∃ Tarc rArc,
+                                                                nativeWholeArcTubeRead (βcur ∘ γ)
+                                                                    (g '' Pacc ∪ f '' Pacc ∪ range S) Tarc rArc ∧
+                                                                  ∃ As,
+                                                                    ↑As.toPartialEquiv =
+                                                                        ↑(arcSplit.toPartialDiffeomorph.trans
+                                                                              Tarc).toPartialEquiv ∧
+                                                                      ↑As.symm.toPartialEquiv =
+                                                                          ↑(arcSplit.toPartialDiffeomorph.trans
+                                                                                  Tarc).symm.toPartialEquiv ∧
+                                                                        As.source =
+                                                                            (arcSplit.toPartialDiffeomorph.trans
+                                                                                  Tarc).source ∩
+                                                                              ↑(arcSplit.toPartialDiffeomorph.trans
+                                                                                      Tarc).toPartialEquiv ⁻¹'
+                                                                                (g '' Pacc ∪ f '' Pacc ∪ range S)ᶜ ∧
+                                                                          As.target =
+                                                                              (arcSplit.toPartialDiffeomorph.trans
+                                                                                    Tarc).target ∩
+                                                                                (g '' Pacc ∪ f '' Pacc ∪ range S)ᶜ ∧
+                                                                            As.target ⊆
+                                                                                (g '' Pacc ∪ f '' Pacc ∪ range S)ᶜ ∧
+                                                                              As.target ⊆
+                                                                                  (g '' Pacc ∪ f '' Pacc)ᶜ ∩
+                                                                                    (range S)ᶜ ∧
+                                                                                (∀ t ∈ Icc 0 1,
+                                                                                    axis t ∈ As.source ∧
+                                                                                      ↑As.toPartialEquiv (axis t) =
+                                                                                          (βcur ∘ γ) t ∧
+                                                                                        (βcur ∘ γ) t ∈ As.target ∧
+                                                                                          ↑As.symm.toPartialEquiv
+                                                                                              ((βcur ∘ γ) t) =
+                                                                                            axis t) ∧
+                                                                                  (∀ t ∈ Icc 0 1,
+                                                                                      (fun s =>
+                                                                                          ↑As.toPartialEquiv
+                                                                                            (axis s)) =ᶠ[𝓝 t]
+                                                                                        βcur ∘ γ) ∧
+                                                                                    OriginalImmersionWitness T hT w F
+                                                                                        f ∧
+                                                                                      ↑(ieMarkedChart T ⋯.fst hT
+                                                                                                    ⋯.snd).toPartialEquiv ''
+                                                                                              unitTorus ∩
+                                                                                            f ''
+                                                                                              closedBall 0
+                                                                                                ((1 + t₁) *
+                                                                                                  FiniteKinkPorts.outerRadius
+                                                                                                    (T.kinkCount 2 w)) =
+                                                                                          {f
+                                                                                              ↑(originalDiskGluing T w
+                                                                                                  (originalHit T w))} ∧
+                                                                                        ↑(ieMarkedChart T ⋯ hT
+                                                                                                      ⋯).toPartialEquiv ''
+                                                                                                unitTorus ∩
+                                                                                              f ''
+                                                                                                closedBall 0
+                                                                                                  ((1 + t₁) *
+                                                                                                    FiniteKinkPorts.outerRadius
+                                                                                                      (T.kinkCount 2
+                                                                                                        w)) ⊆
+                                                                                            range S ∧
+                                                                                          ∃ qT,
+                                                                                            ContMDiff SphereModel JFour
+                                                                                                ∞ qT ∧
+                                                                                              range qT =
+                                                                                                  ↑⋯ '' unitTorus ∧
+                                                                                                ∃ τlo τhi δ, ⋯
+'Poincare4D.ActualOriginalAccumulatedSphereQtMatchedWindow.originalAccumulatedSphereQtMatchedWindowTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
