@@ -33,3 +33,36 @@ Probes 001–004 archived (002 compiled with three deprecation warnings, removed
 
 Light per-leaf record; no independent review yet. No tube, disk or design appears in this packet.
 The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P4a′: the same heights with a deeper gap margin (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`digitPieceMargin_holds : digitPieceMarginTarget`. Target frozen in `ac61c8d34` before the proof.
+
+Why: the disk of a tube over the cell `w ++ [d]` lives at heights near the closed gap of `w ++ [d]`. An ancestor
+disk crosses the same region on a piece over the cell `w`. So the heights of a piece must stay away from the closed
+gaps one level deeper than its own word; the earlier statement only kept them away from the gaps up to its own word.
+The margin depth is now a parameter `m` (`StageInvM m`); `m = 0` is the earlier statement.
+
+Changes against `digitPieceHeightsTarget`:
+
+- every stage satisfies `StageInvM m`: every `y` within `4 ε` of a value avoids every closed gap of word length
+  `≤ |word ℓ| + m`;
+- on a realized piece the limit avoids every such gap and lies on the same side of each of them as the value;
+- for every stage `j` (not only the first), the limit equals `θ j` off the interiors of the pieces of `s j`.
+
+The proof repeats the construction of `DigitPieceHeights` with the depth `sup |word| + m + 1` handed to
+`common_margin`, and adds `seqM_add` (the sequence from stage `j` is the sequence started at stage `j`).
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| DigitPieceMarginTarget (frozen) | `-001` | 0 | empty |
+| DigitPieceMargin | `-001` | 0 | empty |
+| AuditDigitPieceMargin | `-001` | 0 | gate and axioms output only |
+
+Audit: 51 owned declarations std3 and safe; exact frozen type; fifteen consumed names pinned; fourteen consumption
+checks. Probe 005 archived (compiled at the first attempt).
+
+Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
