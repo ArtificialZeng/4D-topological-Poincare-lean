@@ -1,0 +1,83 @@
+import IdealDiskHoles
+import WhiteheadSpanningDiskCollarRetained
+
+noncomputable section
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign
+
+open Set Metric Real
+open Poincare4D.BingShrinking.Whitehead (stageT spanMap heightLift truncDisk truncEdge Ambient tubeChart
+  collarNormal continuous_collarNormal norm_collarNormal innerCircleMap spanMap_innerCircleMap truncEdge_eq
+  collarMap_one_mem_truncEdge exists_collarMap_one_eq)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre)
+open Poincare4D.ActualDesignOpenCharts (gaugeH twistH)
+
+/-- The point of the edge longitude over the angle `φ`, in the frame of a tube with sign bit `s`. -/
+def lonW (s : Bool) (φ : Real.Angle) : ℂ := (gaugeH s (twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ)))).2
+
+theorem twist_gauge_lonW (s : Bool) (φ : Real.Angle) :
+    twistH (gaugeH s (φ, lonW s φ)) = (-φ, (2 : ℂ) * collarNormal (-φ)) := by
+  have h1 : (φ, lonW s φ) = gaugeH s (twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ))) := by
+    apply Prod.ext
+    · show φ = - -φ
+      rw [neg_neg]
+    · rfl
+  have h2 : gaugeH s (φ, lonW s φ) = twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ)) := by
+    rw [h1]
+    exact (gaugeH s).symm_apply_apply _
+  rw [h2, Homeomorph.apply_symm_apply]
+
+theorem norm_lonW (s : Bool) (φ : Real.Angle) : ‖lonW s φ‖ = 2 := by
+  have h := norm_twist_gauge s (φ, lonW s φ)
+  rw [twist_gauge_lonW] at h
+  have h2 : ‖(2 : ℂ) * collarNormal (-φ)‖ = 2 := by
+    rw [norm_mul, norm_collarNormal, mul_one]
+    norm_num
+  exact h.symm.trans h2
+
+theorem continuous_lonW (s : Bool) : Continuous (lonW s) := by
+  unfold lonW
+  have h1 : Continuous fun φ : Real.Angle => ((-φ, (2 : ℂ) * collarNormal (-φ)) : Real.Angle × ℂ) :=
+    continuous_neg.prodMk (continuous_const.mul (continuous_collarNormal.comp continuous_neg))
+  exact continuous_snd.comp ((gaugeH s).continuous.comp (twistH.symm.continuous.comp h1))
+
+/-- The path map of a nonempty path at a point of the edge longitude. -/
+theorem pathMap_lonW (q : List Step) (st : Step) (φ : Real.Angle) :
+    pathMap (q ++ [st]) (φ, lonW st.s φ) = placeMap q st (tubeChart (-φ, (2 : ℂ) * collarNormal (-φ))) := by
+  rw [pathMap_append]
+  show pathMap q (stepMap st (φ, lonW st.s φ)) = _
+  rw [stepMap_eq, twist_gauge_lonW]
+  rfl
+
+/-- **The edge of a placed disk in the product chart of its tube.** -/
+theorem placedEdge_eq {p : List Step} (hp : p ≠ []) {θ : ℝ × ℝ → ℝ} {m : ℝ} (hθ : ∀ y ∈ truncEdge 2, θ y = m) :
+    placedEdge p θ = lift4 (pathMap p) '' {X₀ : Ambient | X₀.2.1 = m ∧ X₀.2.2 = lonW (lastSign p) X₀.1} := by
+  obtain ⟨q, st, rfl⟩ : ∃ q st, p = q ++ [st] := ⟨p.dropLast, p.getLast hp, (List.dropLast_append_getLast hp).symm⟩
+  rw [lastSign_concat]
+  have hkey : ∀ u : Real.Angle, lift4 (placeOf (q ++ [st])) (heightLift θ (innerCircleMap 2 u)) =
+      lift4 (pathMap (q ++ [st])) (-u, m, lonW st.s (-u)) := by
+    intro u
+    have hy : innerCircleMap 2 u ∈ truncEdge 2 := collarMap_one_mem_truncEdge (by norm_num) le_rfl u
+    have hsp : spanMap (innerCircleMap 2 u) = tubeChart (u, (2 : ℂ) * collarNormal u) := by
+      have := spanMap_innerCircleMap (R := 2) (by norm_num) le_rfl u
+      simpa using this
+    have hpm : pathMap (q ++ [st]) (-u, lonW st.s (-u)) = placeMap q st (spanMap (innerCircleMap 2 u)) := by
+      rw [pathMap_lonW, neg_neg, hsp]
+    show ((placeOf (q ++ [st]) (spanMap (innerCircleMap 2 u))).1, θ (innerCircleMap 2 u),
+        (placeOf (q ++ [st]) (spanMap (innerCircleMap 2 u))).2) =
+      ((pathMap (q ++ [st]) (-u, lonW st.s (-u))).1, m, (pathMap (q ++ [st]) (-u, lonW st.s (-u))).2)
+    rw [hpm, hθ _ hy, placeOf_concat]
+  ext X
+  constructor
+  · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    obtain ⟨u, rfl⟩ := exists_collarMap_one_eq (R := 2) (by norm_num) le_rfl hy
+    exact ⟨(-u, m, lonW st.s (-u)), ⟨rfl, rfl⟩, (hkey u).symm⟩
+  · rintro ⟨⟨φ, h, w⟩, ⟨hh, hw⟩, rfl⟩
+    have hh' : h = m := hh
+    have hw' : w = lonW st.s φ := hw
+    subst hh' hw'
+    refine ⟨heightLift θ (innerCircleMap 2 (-φ)), ⟨_, collarMap_one_mem_truncEdge (by norm_num) le_rfl (-φ), rfl⟩, ?_⟩
+    rw [hkey (-φ), neg_neg]
+
+end Poincare4D.IdealDesign

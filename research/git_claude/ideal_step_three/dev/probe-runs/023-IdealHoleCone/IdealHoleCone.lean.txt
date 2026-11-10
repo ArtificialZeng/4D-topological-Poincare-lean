@@ -1,0 +1,212 @@
+import IdealHoleConeTarget
+import IdealDiskHoles
+import IdealWhDisks
+import IdealStepOne
+import IdealStepTwo
+import WhiteheadSpanningDiskCollarRetained
+
+/-!
+# Step 3 for a path design, leaf H3: the cone over the faces of a hole and the two comparison decompositions (proof)
+
+Proof of the frozen `idealHoleConeTarget`.
+
+* The edge longitude (`twist_gauge_lonW`, `placedEdge_eq`): `twistH ∘ gaugeH s` carries `(φ, lonW s φ)` to the point
+  `(−φ, 2 · collarNormal (−φ))` of the October inner circle (`spanMap_innerCircleMap`, `truncEdge_eq`), and
+  `pathMap (q ++ [st]) = placeMap q st ∘ tubeChart ∘ twistH ∘ gaugeH st.s`.
+* Convexity (`norm_holeHom_le`, `holeRay_mem_closedHole`): the fibre of the hole is a convex cylinder.
+* Heights (`endpoint_of_mem_stages`): a point of all stages whose height lies in the closed gap of `e` is at an end
+  of the gap (the padded cells of the words below `e, d` approach the gap from one side only).
+* The margin (`exists_face_margin`): the elements in the closed hole lie in the tubes of depth `|e| + 1` below `p`,
+  finitely many compact sets inside the open tube.
+* The disk inside the tube (`disk_in_tube`): the edge at the height of the gap centre, and hatch points at a
+  positive distance from the closed gap (`IsDiskHeight`, clearance clause for `w = []`, `v = e`).
+* The relations: transitivity by the disjointness of the pieces of one depth, `no_disk_at_gap`, the injectivity of
+  the parametrization of the radial copies and their disjointness from the disk; closed graphs by compactness (the
+  graph of the model relation is the diagonal, `D × D`, and the image of a compact set of triples `(lam, X₀, Y₀)`,
+  `0 ≤ lam ≤ lam₁`, whose part at `lam = 0` lies in `D × D`).
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign
+
+open Set Metric Real
+open Poincare4D.BingShrinking (restrictPiece IsFlatTwoCell)
+open Poincare4D.BingShrinking.Whitehead (stageT spanMap spanDomain hatchHomeo heightLift truncDisk truncEdge Ambient
+  tubeChart truncDisk_subset_spanDomain truncDisk_inter_preimage spanClosedTube collarNormal
+  continuous_collarNormal norm_collarNormal innerCircleMap spanMap_innerCircleMap collarMap_one_mem_truncEdge
+  exists_collarMap_one_eq)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapHalfWidth_pos)
+open Poincare4D.ActualDesignOpenCharts (gaugeH twistH)
+open Poincare4D.PieceQuotient (IsPieceSystem SamePiece)
+open DS045CantorGapIntervals (wordMap wordMap_append wordMap_mono wordMap_nonneg wordMap_le_one closedGap
+  leftEndpoint rightEndpoint leftEndpoint_lt_rightEndpoint zero_lt_leftEndpoint rightEndpoint_lt_one)
+
+/-! ### The edge longitude -/
+
+theorem twist_gauge_lonW (s : Bool) (φ : Real.Angle) :
+    twistH (gaugeH s (φ, lonW s φ)) = (-φ, (2 : ℂ) * collarNormal (-φ)) := by
+  have h1 : (φ, lonW s φ) = gaugeH s (twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ))) := by
+    apply Prod.ext
+    · show φ = - -φ
+      rw [neg_neg]
+    · rfl
+  have h2 : gaugeH s (φ, lonW s φ) = twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ)) := by
+    rw [h1]
+    exact (gaugeH s).symm_apply_apply _
+  rw [h2, Homeomorph.apply_symm_apply]
+
+theorem norm_lonW (s : Bool) (φ : Real.Angle) : ‖lonW s φ‖ = 2 := by
+  have h := norm_twist_gauge s (φ, lonW s φ)
+  rw [twist_gauge_lonW] at h
+  have h2 : ‖(2 : ℂ) * collarNormal (-φ)‖ = 2 := by
+    rw [norm_mul, norm_collarNormal, mul_one]
+    norm_num
+  exact h.symm.trans h2
+
+theorem continuous_lonW (s : Bool) : Continuous (lonW s) := by
+  unfold lonW
+  have h1 : Continuous fun φ : Real.Angle => ((-φ, (2 : ℂ) * collarNormal (-φ)) : Real.Angle × ℂ) :=
+    continuous_neg.prodMk (continuous_const.mul (continuous_collarNormal.comp continuous_neg))
+  exact continuous_snd.comp ((gaugeH s).continuous.comp (twistH.symm.continuous.comp h1))
+
+/-- The path map of a nonempty path at a point of the edge longitude. -/
+theorem pathMap_lonW (q : List Step) (st : Step) (φ : Real.Angle) :
+    pathMap (q ++ [st]) (φ, lonW st.s φ) = placeMap q st (tubeChart (-φ, (2 : ℂ) * collarNormal (-φ))) := by
+  rw [pathMap_append]
+  show pathMap q (stepMap st (φ, lonW st.s φ)) = _
+  rw [stepMap_eq, twist_gauge_lonW]
+  rfl
+
+/-- **The edge of a placed disk in the product chart of its tube.** -/
+theorem placedEdge_eq {p : List Step} (hp : p ≠ []) {θ : ℝ × ℝ → ℝ} {m : ℝ} (hθ : ∀ y ∈ truncEdge 2, θ y = m) :
+    placedEdge p θ = lift4 (pathMap p) '' {X₀ : Ambient | X₀.2.1 = m ∧ X₀.2.2 = lonW (lastSign p) X₀.1} := by
+  obtain ⟨q, st, rfl⟩ : ∃ q st, p = q ++ [st] := ⟨p.dropLast, p.getLast hp, (List.dropLast_append_getLast hp).symm⟩
+  rw [lastSign_concat]
+  have hkey : ∀ u : Real.Angle, lift4 (placeOf (q ++ [st])) (heightLift θ (innerCircleMap 2 u)) =
+      lift4 (pathMap (q ++ [st])) (-u, m, lonW st.s (-u)) := by
+    intro u
+    have hy : innerCircleMap 2 u ∈ truncEdge 2 := collarMap_one_mem_truncEdge (by norm_num) le_rfl u
+    have hsp : spanMap (innerCircleMap 2 u) = tubeChart (u, (2 : ℂ) * collarNormal u) := by
+      have := spanMap_innerCircleMap (R := 2) (by norm_num) le_rfl u
+      simpa using this
+    have hpm : pathMap (q ++ [st]) (-u, lonW st.s (-u)) = placeMap q st (spanMap (innerCircleMap 2 u)) := by
+      rw [pathMap_lonW, neg_neg, hsp]
+    show ((placeOf (q ++ [st]) (spanMap (innerCircleMap 2 u))).1, θ (innerCircleMap 2 u),
+        (placeOf (q ++ [st]) (spanMap (innerCircleMap 2 u))).2) =
+      ((pathMap (q ++ [st]) (-u, lonW st.s (-u))).1, m, (pathMap (q ++ [st]) (-u, lonW st.s (-u))).2)
+    rw [hpm, hθ _ hy, placeOf_concat]
+  ext X
+  constructor
+  · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    obtain ⟨u, rfl⟩ := exists_collarMap_one_eq (R := 2) (by norm_num) le_rfl hy
+    exact ⟨(-u, m, lonW st.s (-u)), ⟨rfl, rfl⟩, (hkey u).symm⟩
+  · rintro ⟨⟨φ, h, w⟩, ⟨hh, hw⟩, rfl⟩
+    have hh' : h = m := hh
+    have hw' : w = lonW st.s φ := hw
+    subst hh' hw'
+    refine ⟨heightLift θ (innerCircleMap 2 (-φ)), ⟨_, collarMap_one_mem_truncEdge (by norm_num) le_rfl (-φ), rfl⟩, ?_⟩
+    rw [hkey (-φ), neg_neg]
+
+/-! ### The homothety -/
+
+theorem holeHom_one (s : Bool) (m : ℝ) (X : Ambient) : holeHom s m 1 X = X := by
+  obtain ⟨φ, h, w⟩ := X
+  unfold holeHom
+  simp
+
+theorem holeHom_zero (s : Bool) (m : ℝ) (X : Ambient) : holeHom s m 0 X = (X.1, m, lonW s X.1) := by
+  unfold holeHom
+  simp
+
+theorem norm_holeHom_le (s : Bool) (m : ℝ) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {X : Ambient}
+    (hX : ‖X.2.2‖ ≤ 2) : ‖(holeHom s m lam X).2.2‖ ≤ 2 := by
+  have he : (holeHom s m lam X).2.2 = ((1 - lam : ℝ) : ℂ) * lonW s X.1 + (lam : ℂ) * X.2.2 := by
+    show lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) = _
+    push_cast
+    ring
+  rw [he]
+  calc ‖((1 - lam : ℝ) : ℂ) * lonW s X.1 + (lam : ℂ) * X.2.2‖
+      ≤ ‖((1 - lam : ℝ) : ℂ) * lonW s X.1‖ + ‖(lam : ℂ) * X.2.2‖ := norm_add_le _ _
+    _ = (1 - lam) * 2 + lam * ‖X.2.2‖ := by
+        rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (by linarith),
+          Real.norm_of_nonneg h0, norm_lonW]
+    _ ≤ 2 := by nlinarith
+
+/-- Beyond the faces: a point at norm `≤ r₀` stays in the closed tube for ratios up to `1 + (2 − r₀)/4`. -/
+theorem norm_holeHom_le' (s : Bool) (m : ℝ) {r₀ lam : ℝ} (hr : r₀ ≤ 2) (h0 : 0 ≤ lam)
+    (hlam : lam ≤ 1 + (2 - r₀) / 4) {X : Ambient} (hX : ‖X.2.2‖ ≤ r₀) : ‖(holeHom s m lam X).2.2‖ ≤ 2 := by
+  rcases le_or_gt lam 1 with h1 | h1
+  · exact norm_holeHom_le s m h0 h1 (hX.trans hr)
+  · have he : (holeHom s m lam X).2.2 = X.2.2 + ((lam - 1 : ℝ) : ℂ) * (X.2.2 - lonW s X.1) := by
+      show lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) = _
+      push_cast
+      ring
+    rw [he]
+    have h2 : ‖X.2.2 - lonW s X.1‖ ≤ r₀ + 2 := by
+      calc ‖X.2.2 - lonW s X.1‖ ≤ ‖X.2.2‖ + ‖lonW s X.1‖ := norm_sub_le _ _
+        _ ≤ r₀ + 2 := by rw [norm_lonW]; linarith
+    have h3 : 0 ≤ r₀ := (norm_nonneg _).trans hX
+    calc ‖X.2.2 + ((lam - 1 : ℝ) : ℂ) * (X.2.2 - lonW s X.1)‖
+        ≤ ‖X.2.2‖ + ‖((lam - 1 : ℝ) : ℂ) * (X.2.2 - lonW s X.1)‖ := norm_add_le _ _
+      _ = ‖X.2.2‖ + (lam - 1) * ‖X.2.2 - lonW s X.1‖ := by
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+      _ ≤ r₀ + (lam - 1) * (r₀ + 2) := by nlinarith
+      _ ≤ 2 := by nlinarith
+
+/-! ### The hole in the product chart -/
+
+theorem lift4_spatial (f : Real.Angle × ℂ → Real.Angle × ℂ) (X₀ : Ambient) :
+    ((lift4 f X₀).1, (lift4 f X₀).2.2) = f (X₀.1, X₀.2.2) := rfl
+
+theorem lift4_height (f : Real.Angle × ℂ → Real.Angle × ℂ) (X₀ : Ambient) : (lift4 f X₀).2.1 = X₀.2.1 := rfl
+
+theorem lift4_mem_closedHole {e : List Bool} (p : List Step) {X₀ : Ambient} (hw : ‖X₀.2.2‖ ≤ 2)
+    (hh : X₀.2.1 ∈ closedGap e) : lift4 (pathMap p) X₀ ∈ closedHole e p :=
+  ⟨⟨(X₀.1, X₀.2.2), ⟨mem_univ _, mem_closedBall_zero_iff.2 hw⟩, rfl⟩, hh⟩
+
+theorem exists_model_of_mem_closedHole {e : List Bool} {p : List Step} {X : Ambient} (hX : X ∈ closedHole e p) :
+    ∃ X₀ : Ambient, ‖X₀.2.2‖ ≤ 2 ∧ X₀.2.1 = X.2.1 ∧ lift4 (pathMap p) X₀ = X := by
+  obtain ⟨⟨y, hy, hyX⟩, -⟩ := hX
+  refine ⟨(y.1, X.2.1, y.2), mem_closedBall_zero_iff.1 hy.2, rfl, ?_⟩
+  show ((pathMap p (y.1, y.2)).1, X.2.1, (pathMap p (y.1, y.2)).2) = X
+  rw [show ((y.1, y.2) : Real.Angle × ℂ) = y from rfl, hyX]
+
+theorem lift4_pathMap_inj (p : List Step) {X₀ Y₀ : Ambient} (hX : ‖X₀.2.2‖ ≤ 2) (hY : ‖Y₀.2.2‖ ≤ 2)
+    (h : lift4 (pathMap p) X₀ = lift4 (pathMap p) Y₀) : X₀ = Y₀ := by
+  have h1 : pathMap p (X₀.1, X₀.2.2) = pathMap p (Y₀.1, Y₀.2.2) := by
+    have := congrArg (fun Z : Ambient => ((Z.1, Z.2.2) : Real.Angle × ℂ)) h
+    exact this
+  have h2 : X₀.2.1 = Y₀.2.1 := congrArg (fun Z : Ambient => Z.2.1) h
+  have h3 := pathMap_injOn p (show ((X₀.1, X₀.2.2) : Real.Angle × ℂ) ∈ stageT from
+    ⟨mem_univ _, mem_closedBall_zero_iff.2 hX⟩) (show ((Y₀.1, Y₀.2.2) : Real.Angle × ℂ) ∈ stageT from
+    ⟨mem_univ _, mem_closedBall_zero_iff.2 hY⟩) h1
+  obtain ⟨φ, h, w⟩ := X₀
+  obtain ⟨φ', h', w'⟩ := Y₀
+  have e1 : φ = φ' := congrArg Prod.fst h3
+  have e2 : w = w' := congrArg Prod.snd h3
+  have e3 : h = h' := h2
+  rw [e1, e2, e3]
+
+theorem gapCentre_eq (e : List Bool) : gapCentre e = (leftEndpoint e + rightEndpoint e) / 2 := rfl
+
+theorem gapHalfWidth_eq (e : List Bool) : gapHalfWidth e = (rightEndpoint e - leftEndpoint e) / 2 := rfl
+
+/-- The hole is convex towards the longitude. -/
+theorem holeRay_mem_closedHole (e : List Bool) (p : List Step) {X₀ : Ambient} (hw : ‖X₀.2.2‖ ≤ 2)
+    (hh : X₀.2.1 ∈ closedGap e) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) :
+    holeRay e p lam X₀ ∈ closedHole e p := by
+  refine lift4_mem_closedHole p (norm_holeHom_le _ _ h0 h1 hw) ?_
+  show gapCentre e + lam * (X₀.2.1 - gapCentre e) ∈ Icc (leftEndpoint e) (rightEndpoint e)
+  obtain ⟨hl, hr⟩ := hh
+  have hlr := leftEndpoint_lt_rightEndpoint e
+  rw [gapCentre_eq]
+  constructor <;> nlinarith
+
+theorem holeRay_one (e : List Bool) (p : List Step) (X₀ : Ambient) : holeRay e p 1 X₀ = lift4 (pathMap p) X₀ := by
+  unfold holeRay
+  rw [holeHom_one]
+
+end Poincare4D.IdealDesign
