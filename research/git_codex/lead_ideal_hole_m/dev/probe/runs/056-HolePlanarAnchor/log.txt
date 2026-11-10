@@ -1,0 +1,88 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:38:68: error(lean.invalidField): Invalid field `pipe`: The environment does not contain `And.pipe`, so it is not possible to project the field `pipe` from an expression
+  collarMap_one_mem_truncEdge ?m.98 le_rfl p.1
+of type
+  truncLeft 2 ≤ (collarMap 2 (p.1, ⟨1, ⋯⟩)).1 ∧
+    (collarMap 2 (p.1, ⟨1, ⋯⟩)).1 ≤ truncRight 2 ∧
+      |(collarMap 2 (p.1, ⟨1, ⋯⟩)).2| = truncHalf 2 (collarMap 2 (p.1, ⟨1, ⋯⟩)).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:80:4: error: Type mismatch
+  kappa_mem_disk ?m.26
+has type
+  kappa ?m.26 ∈ truncDisk 2 ↔ 2 ≤ ↑?m.26.2
+but is expected to have type
+  kappa (kappaInv p) ∈ truncDisk 2 ↔ 2 ≤ ↑(kappaInv (kappa (kappaInv p))).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:84:6: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.49 = ?m.49
+with the goal
+  collarClamp (kappaInv p) = kappaInv p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.49.2 = ?m.49.2 → ?m.49 = ?m.49
+
+p : ℝ × ℝ
+hp : p ∈ range kappa
+hm : p ∈ truncDisk 2 ↔ 2 ≤ ↑(kappaInv p).2
+hd : p ∈ truncDisk 2
+⊢ collarClamp (kappaInv p) = kappaInv p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:88:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:90:6: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.80 = ?m.80
+with the goal
+  collarClamp (kappaInv p) = ((kappaInv p).1, ⟨2, ⋯⟩)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.80.2 = ?m.80.2 → ?m.80 = ?m.80
+
+p : ℝ × ℝ
+hp : p ∈ range kappa
+hm : p ∈ truncDisk 2 ↔ 2 ≤ ↑(kappaInv p).2
+hd : p ∉ truncDisk 2
+⊢ collarClamp (kappaInv p) = ((kappaInv p).1, ⟨2, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:98:4: error: Type mismatch
+  kappa_mem_disk ?m.40
+has type
+  kappa ?m.40 ∈ truncDisk 2 ↔ 2 ≤ ↑?m.40.2
+but is expected to have type
+  kappa (kappaInv p) ∈ truncDisk 2 ↔ 2 ≤ ↑(kappaInv (kappa (kappaInv p))).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:102:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:107:19: error: Type mismatch
+  Eq.symm (planarAnchor_on_collar hp)
+has type
+  kappa (collarClamp (kappaInv p)) = planarAnchor p
+but is expected to have type
+  planarAnchor p = ((kappa ∘ collarClamp) ∘ kappaInv) p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:109:50: error: Type mismatch
+  Eq.symm (planarAnchor_of_disk (interior_subset hp))
+has type
+  p = planarAnchor p
+but is expected to have type
+  planarAnchor p = id p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:118:65: error(lean.invalidField): Invalid field `max`: The environment does not contain `Function.max`, so it is not possible to project the field `max` from an expression
+  ContinuousOn.sub continuousOn_const
+    (Continuous.comp_continuousOn continuous_subtype_val
+      (Continuous.comp_continuousOn continuous_snd continuousOn_kappaInv))
+of type
+  ∀ x ∈ range kappa, ContinuousWithinAt ((fun x => ?m.33) - Subtype.val ∘ Prod.snd ∘ kappaInv) (range kappa) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:120:17: error: Type mismatch
+  Eq.symm (planarOutward_on_collar hp)
+has type
+  max (2 - ↑(kappaInv p).2) 0 = planarOutward p
+but is expected to have type
+  planarOutward p = (fun p => max (2 - ↑(kappaInv p).2) 0) p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:122:53: error: Type mismatch
+  Eq.symm (planarOutward_of_disk (interior_subset hp))
+has type
+  0 = planarOutward p
+but is expected to have type
+  planarOutward p = (fun x => ?m.103) p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HolePlanarAnchor.lean:115:80: error: unsolved goals
+hc : ContinuousOn (fun p => max (2 - ↑(kappaInv p).2) 0) (range kappa)
+hC : ContinuousOn planarOutward (range kappa)
+⊢ ContinuousOn planarOutward planarDomain
+
+exit=1 killed=None peak_rss_kb=3848464 secs=40 run=056-HolePlanarAnchor

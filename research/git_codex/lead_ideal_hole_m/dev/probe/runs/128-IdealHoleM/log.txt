@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/IdealHoleM.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.starMap '' C.openInClosed
+in the target expression
+  IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (C.starMap '' {w | ↑w ∈ BingShrinking.openStar C.r})
+
+case hopen
+P : List Bool → Set (List Step)
+_hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+rho eps kap : List Bool → ℝ
+W : List Bool → List Step → ℝ
+theta : List Bool → List Step → ℝ × ℝ → ℝ
+hrho : ∀ (e : List Bool), rho e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e
+hD : IsDiskFamily P rho eps kap W theta
+e : List Bool
+p : List Step
+hp : p ∈ P e
+G : HoleMGeometry e p (theta e p)
+S : G.SmallLevel
+lam1 : ℝ
+h1 : 1 < lam1
+hL : lam1 < G.L
+Xm : Type
+_inst : MetricSpace Xm
+qm : ↑coreK → Xm
+hqm : IsHoleModQuotient P theta e p lam1 qm
+C : S.ChartRadius qm lam1
+this✝ : CompactSpace ↑(S.QuotBase qm) := ⋯
+this : Nonempty ↑(S.QuotBase qm) := ⋯
+hq : UpperSemicontinuous (S.quotientHeight qm)
+hb : ∀ (z : ↑(S.QuotBase qm)), S.quotientHeight qm z ∈ Icc 0 1
+⊢ IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (C.starMap '' {w | ↑w ∈ BingShrinking.openStar C.r})
+
+exit=1 killed=None peak_rss_kb=3816704 secs=9 run=128-IdealHoleM

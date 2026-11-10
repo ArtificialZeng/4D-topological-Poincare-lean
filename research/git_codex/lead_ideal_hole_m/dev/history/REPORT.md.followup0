@@ -1,0 +1,116 @@
+# LEAD-CX-HOLE-M report
+
+Status: BLOCKED during M1. No full milestone M1–M4 is claimed. The frozen
+`Poincare4D.IdealDesign.idealHoleMTarget` and Step 3 remain unproved; the original
+four-dimensional topological Poincaré theorem remains INCOMPLETE.
+
+## M1: officially proved partial results
+
+Module `HoleFibreFormula`, namespace `Poincare4D.IdealDesign.HoleFibre`.
+The exact Lean statements are in `source/HoleFibreFormula.lean`.
+
+Put `ν(u) = collarNormal u`, `c(r,n) = (r : ℂ) + (n : ℂ)*Complex.I`, and
+`strip3(s,t,n) = ((s : Real.Angle), (c(t,n))*WI s)`. The module defines
+
+- `hookAS σ r = spanB + wtε*(1/4-wtr*r)*cos(φA σ)`;
+- `hookBS σ r = spanA - wtε*(1/4-wtr*r)*cos(φB σ)`;
+- `hookAT σ r = 4*(1/4-wtr*r)*sin(φA σ)`;
+- `hookBT σ r = 4*(1/4-wtr*r)*sin(φB σ)`.
+
+Exact mathematical content of the four global-normal corollaries:
+
+| Theorem | Hypotheses | Conclusion |
+|---|---|---|
+| `FF_arcI_collar` | `sW4 < σ < sW1`; all real `r,n` | `tubeChart(σ,c(r,n)*ν(σ)) = strip3(ΘI σ,1-wtr*r/‖WI(ΘI σ)‖,-wtr*n/‖WI(ΘI σ)‖)` |
+| `FF_arcIII_collar` | `sW2 < σ < sW3`; all real `r,n` | `tubeChart(σ,c(r,n)*ν(σ)) = strip3(ΘIII σ,-1+wtr*r/‖WI(ΘIII σ)‖,-wtr*n/‖WI(ΘIII σ)‖)` |
+| `FF_hookA_collar` | `sW1 ≤ σ ≤ sW2`, `r ≤ 3`; all real `n` | `tubeChart(σ,c(r,n)*ν(σ)) = strip3(hookAS σ r,hookAT σ r,-4*wtr*n)` |
+| `FF_hookB_collar` | `sW3 ≤ σ ≤ sW4+2*pi`, `r ≤ 3`; all real `n` | `tubeChart(σ,c(r,n)*ν(σ)) = strip3(hookBS σ r,hookBT σ r,-4*wtr*n)` |
+
+Angles in the first coordinate of `tubeChart` are coerced to `Real.Angle`.
+There is no lower bound on `r` and no bound on `n` in these statements.
+
+Also proved: `FF_arcI`, `FF_arcIII` in the local arc normals, and the unrestricted
+real `r,n` identities `FF_hookA_plateau_frame`, `FF_hookB_plateau_frame`. The latter
+two use the constant frames `lq` and `liq` on the right, respectively. They do not
+identify those constant frames with `WI(hookAS σ r)` or `WI(hookBS σ r)` without
+hypotheses. `FF_hookA` and `FF_hookB` supply exactly this identification under,
+respectively, `3/8+1/128 ≤ hookAS σ r` and `hookBS σ r ≤ 3/8-1/128`.
+`hookAS_plateau` and `hookBS_plateau` prove these hypotheses when `r ≤ 3`.
+
+Arc I follows the supplied independent-review scratch method. The other proofs
+were written in this scope, using only the already compiled October library.
+
+Official command: `python3 environment/build.py HoleFibreFormula`.
+Receipt: `build/HoleFibreFormula-001.json`, exit **0**, no watchdog kill.
+The receipt binds the actual source, source snapshot, log and object hashes.
+
+## M1 blocker: unrestricted hook identity
+
+The literal extension of the hook collar coordinates to all real `r` fails in the
+common `WI` strip. This is distinct from falsity of the frozen target (M), which
+has not been established.
+
+Module `HoleFibreObstruction` records the exact counterexample. Its radius is
+`badHookRadius = 64 + 8192*spanB`, which is greater than 3. At `σ = cA`,
+`φA cA = 0`, `hookAS cA badHookRadius = 0` and `hookAT cA badHookRadius = 0`.
+The global normal is `collarNormal (cA : Real.Angle) = -1`.
+For normal offset 1, the tube expression has complex coordinate `-wtr*I`,
+whereas the common strip expression has complex coordinate `wtr` because
+`WI 0 = liq = I/4`. Their imaginary coordinates are unequal.
+
+`hookA_strip_failure`, `not_unrestricted_FF_hookA` and
+`hookA_collar_strip_failure` certify this failure in Lean. This refutes the
+unrestricted common-strip extension using the collar coordinates above; it does
+not exclude a differently formulated extension outside the tube neighbourhood.
+
+Minimal proposed repair for the lead: require the common-strip overlap formula
+on `r ≤ 3` (already proved, including all normal offsets), or retain the explicit
+plateau hypotheses; keep the constant-frame algebraic identities unrestricted.
+This gives a region extending beyond the edge at radius 2. No frozen interface
+has been changed and no corrected milestone is claimed without the lead.
+
+Official diagnostic command: `python3 environment/build.py HoleFibreObstruction`.
+Receipt: `build/HoleFibreObstruction-001.json`, exit **0**, no watchdog kill.
+Final diagnostic probe: `dev/probe/runs/011-HoleFibreObstruction/log.txt`, exit 0.
+
+## Partial-result audit (not M4)
+
+`python3 environment/build.py AuditHoleFibre`, receipt
+`build/AuditHoleFibre-001.json`, exit **0**, no watchdog kill.
+The throwing gate enumerated all **49** constants from `HoleFibreFormula` and
+`HoleFibreObstruction`, including generated/private constants, and rejected any
+new axiom, unsafe/partial declaration, implemented-by override, or axiom outside
+`propext`, `Classical.choice`, `Quot.sound`. It also checked the provenance of
+`idealHoleMTarget` as module `IdealStepThreeTarget`. Output:
+`PARTIAL_M1_AND_DIAGNOSTIC_OWNED_STD3_PASS`.
+This gate does not claim to prove (M) and is not `AuditIdealHoleM`.
+
+## M2–M4
+
+Not attempted: M1 in its requested unrestricted common-strip form is not proved
+and that literal form has the counterexample above. Still missing are the combined
+parametrization, its continuity/injectivity and neighbourhood-image theorem,
+the compact-base cone coordinates, and the induced quotient star-like chart with
+the openness argument. No `idealHoleM_holds` or `AuditIdealHoleM` was created.
+
+## Failures and resource policy
+
+All attempts use the prepared Lean 4.35.0 runner, 240 s / 8 GiB; no dependency,
+environment or toolchain was rebuilt or edited. No run was killed. All probe
+sources and complete logs are preserved in `dev/probe/runs/`.
+
+| Module | Failed probes | Failed official builds |
+|---|---:|---:|
+| `HoleFibreFormula` | 4 | 0 |
+| `HoleFibreObstruction` | 2 | 0 |
+| `AuditHoleFibre` | 0 | 0 |
+
+Failed probes for `HoleFibreFormula`: 002 (complex simp and projection goals),
+003 (coefficient in the complex identity), 004 (insufficient numeric bound on pi),
+006 (unknown name `Real.pi_gt_three`). All were fixed; final probe 010 exited 0.
+Failed probes for `HoleFibreObstruction`: 005 (dependency had not yet produced an
+object), 008 (overly broad `unfold` and numeral-cast rewrite). Both were fixed.
+No admitted proof is present in delivered sources; failed elaborations are not
+proof evidence. Each failure count is below the specified limit.
+
+Frozen source read-only provenance: `IdealStepThreeTarget.lean` sha256 `4674be04933f7e723fe8f6f0cab756401039846c318d01a39b74cb03a0206506`.

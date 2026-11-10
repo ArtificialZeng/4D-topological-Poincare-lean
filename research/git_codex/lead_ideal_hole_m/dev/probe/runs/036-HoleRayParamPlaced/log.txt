@@ -1,0 +1,88 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:28:48: error: Tactic `rfl` failed: The left-hand side
+  pathMap [] '' stageT
+is not definitionally equal to the right-hand side
+  stageT
+
+s : Bool
+g : Real.Angle × ℂ ≃ₜ Real.Angle × ℂ := (gaugeH s).trans twistH
+hn : ∀ (x : Real.Angle × ℂ), ‖(g x).2‖ = ‖x.2‖
+hg : ⇑g '' stageT = stageT
+⊢ pathMap [] '' stageT = stageT
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:30:2: error: 'change' tactic failed, pattern
+  ↑tubeChart '' ⇑g '' stageT = ↑tubeChart '' stageT
+is not definitionally equal to target
+  ↑tubeChart ∘ ⇑twistH '' ⇑(gaugeH s) '' stageT = ↑tubeChart '' stageT
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:46:38: error: Application type mismatch: The argument
+  he
+has type
+  placeMap q st y = (X.1, X.2.2)
+but is expected to have type
+  lift4 (placeMap q st) (y.1, X.2.1, y.2) = X
+in the application
+  congrArg Prod.fst he
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:46:75: error: Application type mismatch: The argument
+  he
+has type
+  placeMap q st y = (X.1, X.2.2)
+but is expected to have type
+  (lift4 (placeMap q st) (y.1, X.2.1, y.2)).2 = X.2
+in the application
+  congrArg Prod.snd he
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:74:64: error: unsolved goals
+e : List Bool
+s : Bool
+R : List Bool → Set (List Step)
+eps kap W0 : ℝ
+H : ℝ × ℝ → ℝ
+hD : IsDiskHeight e s R eps kap W0 H
+q : List Step
+st : Step
+V : Set Strip
+hV : IsOpen V
+hKV : liftedCompact H (leftEndpoint e) (rightEndpoint e) ⊆ V
+hF : IsOpenEmbedding (V.domRestrict (stripMap H))
+left✝² : IsOpen (stripMap H '' V)
+right✝ : heightLift H '' truncDisk 2 ∪ modelHole (leftEndpoint e) (rightEndpoint e) ⊆ stripMap H '' V
+E : OpenPartialHomeomorph Ambient Ambient := levelProd (placeChart q st) (Homeomorph.refl ℝ)
+hE : ∀ x ∈ liftedCompact H (leftEndpoint e) (rightEndpoint e), stripMap H x ∈ E.source
+V' : Set Strip
+hV' : IsOpen V'
+hKV' : liftedCompact H (leftEndpoint e) (rightEndpoint e) ⊆ V'
+left✝¹ : V' ⊆ V
+left✝ : ∀ x ∈ V', stripMap H x ∈ E.source
+hemb : IsOpenEmbedding (V'.domRestrict (↑E ∘ stripMap H))
+x : Ambient
+⊢ ((pathMap q (outer st (x.1, x.2.2))).1, id x.2.1, (pathMap q (outer st (x.1, x.2.2))).2) =
+    ((pathMap q (outer st (x.1, x.2.2))).1, x.2.1, (pathMap q (outer st (x.1, x.2.2))).2)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayParamPlaced.lean:82:6: error: Tactic `rfl` failed: The left-hand side
+  lift4 (placeMap q st) '' heightLift H '' truncDisk 2 ∪ closedHole e (q ++ [st])
+is not definitionally equal to the right-hand side
+  placedDisk (q ++ [st]) H ∪ closedHole e (q ++ [st])
+
+e : List Bool
+s : Bool
+R : List Bool → Set (List Step)
+eps kap W0 : ℝ
+H : ℝ × ℝ → ℝ
+hD : IsDiskHeight e s R eps kap W0 H
+q : List Step
+st : Step
+V : Set Strip
+hV : IsOpen V
+hKV : liftedCompact H (leftEndpoint e) (rightEndpoint e) ⊆ V
+hF : IsOpenEmbedding (V.domRestrict (stripMap H))
+left✝² : IsOpen (stripMap H '' V)
+right✝ : heightLift H '' truncDisk 2 ∪ modelHole (leftEndpoint e) (rightEndpoint e) ⊆ stripMap H '' V
+E : OpenPartialHomeomorph Ambient Ambient := levelProd (placeChart q st) (Homeomorph.refl ℝ)
+hE : ∀ x ∈ liftedCompact H (leftEndpoint e) (rightEndpoint e), stripMap H x ∈ E.source
+V' : Set Strip
+hV' : IsOpen V'
+hKV' : liftedCompact H (leftEndpoint e) (rightEndpoint e) ⊆ V'
+left✝¹ : V' ⊆ V
+left✝ : ∀ x ∈ V', stripMap H x ∈ E.source
+hemb : IsOpenEmbedding (V'.domRestrict (↑E ∘ stripMap H))
+hEf : ↑E = lift4 (placeMap q st)
+⊢ lift4 (placeMap q st) '' heightLift H '' truncDisk 2 ∪ closedHole e (q ++ [st]) =
+    placedDisk (q ++ [st]) H ∪ closedHole e (q ++ [st])
+
+exit=1 killed=None peak_rss_kb=3845168 secs=11 run=036-HoleRayParamPlaced

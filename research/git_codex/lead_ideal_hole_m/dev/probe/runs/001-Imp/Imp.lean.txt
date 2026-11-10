@@ -1,0 +1,8 @@
+import IdealStepThreeTarget
+import IdealHoleCone
+import ConeMap
+import StarLikeChart
+import StarLikeEmbed
+import WhiteheadSpanningDiskTubeCollar
+#check @Poincare4D.IdealDesign.idealHoleMTarget
+#check @Poincare4D.BingShrinking.StarLikeChart

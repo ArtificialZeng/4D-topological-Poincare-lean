@@ -1,0 +1,12 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBodyStage.lean:15:14: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_closedBall_zero_iff.mp`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBodyStage.lean:14:21: error: unsolved goals
+a b : ℝ
+p : BodyParams a b
+⊢ ‖(p.1, ↑p.2.1).2‖ < 3
+[Elab.command] [0.011968] ✅️ def bodyTube {a b : ℝ} (p : BodyParams a b) : TubeDomain :=
+      ⟨(p.1, p.2.1.val), by
+        have h := Metric.mem_closedBall_zero_iff.mp p.2.1.property
+        dsimp only
+        linarith⟩
+
+exit=1 killed=None peak_rss_kb=3084528 secs=11 run=028-HoleBodyStage

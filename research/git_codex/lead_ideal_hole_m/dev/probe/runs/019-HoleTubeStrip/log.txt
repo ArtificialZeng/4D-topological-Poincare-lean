@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeStrip.lean:30:63: warning: This simp argument is unused:
+  spanMap_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripMap, diskLift, angleCover, flatShear, heightLift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeStrip.lean:43:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑tubeChart (u, ↑2 * collarNormal u)).2
+in the target expression
+  (↑tubeChart (u, 2 * collarNormal u)).2 / WI (innerCircleMap 2 u).1 = ↑(innerCircleMap 2 u).2
+
+H : ℝ × ℝ → ℝ
+u : Real.Angle
+he :
+  (↑(innerCircleMap 2 u).1, ↑(innerCircleMap 2 u).2 * WI (innerCircleMap 2 u).1).2 =
+    (↑tubeChart (u, ↑2 * collarNormal u)).2
+⊢ (↑tubeChart (u, 2 * collarNormal u)).2 / WI (innerCircleMap 2 u).1 = ↑(innerCircleMap 2 u).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeStrip.lean:45:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeStrip.lean:54:32: error: Application type mismatch: The argument
+  he
+has type
+  ((↑tubeChart ↑p.1).1, p.2, (↑tubeChart ↑p.1).2) = ((↑tubeChart ↑q.1).1, q.2, (↑tubeChart ↑q.1).2)
+but is expected to have type
+  ↑tubeChart ↑p.1 = ↑tubeChart ↑q.1
+in the application
+  congrArg Prod.fst he
+
+exit=1 killed=None peak_rss_kb=3088960 secs=6 run=019-HoleTubeStrip

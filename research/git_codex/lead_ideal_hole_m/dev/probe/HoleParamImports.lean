@@ -1,0 +1,4 @@
+import HoleTubeStrip
+import IdealDiskHoles
+#check Poincare4D.IdealDesign.IsDiskHeight
+#check Poincare4D.IdealDesign.HoleParam.stripMap_injOn_tubeStrip

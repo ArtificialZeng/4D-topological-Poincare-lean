@@ -1,0 +1,135 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:18:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.70 = ?m.70
+with the goal
+  (-u, ↑(angleH (-u) ^ 2) * cIf s (lonW s u + ↑t * (w - lonW s u))) =
+    (-u, 2 * collarNormal (-u) + ↑t * (↑(angleH (-u) ^ 2) * cIf s w - 2 * collarNormal (-u)))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.70.2 = ?m.70.2 → ?m.70 = ?m.70
+
+s : Bool
+u : Real.Angle
+w : ℂ
+t : ℝ
+hn : ↑(angleH (-u) ^ 2) * cIf s (lonW s u) = 2 * collarNormal (-u)
+⊢ (-u, ↑(angleH (-u) ^ 2) * cIf s (lonW s u + ↑t * (w - lonW s u))) =
+    (-u, 2 * collarNormal (-u) + ↑t * (↑(angleH (-u) ^ 2) * cIf s w - 2 * collarNormal (-u)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:24:61: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_collarNormal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:61:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  twistH ((gaugeH st.s) ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))
+in the target expression
+  (pathMap q
+        (outer st
+          (↑tubeChart
+            (twistH
+              ((gaugeH st.s)
+                (List.foldr (fun st f => ↑(stepMap st) ∘ f) id []
+                  ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))))))).1 =
+    (placeMap q st
+        (((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+              (↑tubeChart ↑(rayTube st.s X hw t ht)).2).1,
+          ((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+                (↑tubeChart ↑(rayTube st.s X hw t ht)).2).2.2)).1
+
+case fst
+q : List Step
+st : Step
+e : List Bool
+X : Ambient
+hw : ‖X.2.2‖ ≤ 2
+t : ↑Nonneg
+ht : ↑t < 9 / 8
+hf :
+  twistH ((gaugeH st.s) ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2)) =
+    ↑(rayTube st.s X hw t ht)
+⊢ (pathMap q
+        (outer st
+          (↑tubeChart
+            (twistH
+              ((gaugeH st.s)
+                (List.foldr (fun st f => ↑(stepMap st) ∘ f) id []
+                  ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))))))).1 =
+    (placeMap q st
+        (((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+              (↑tubeChart ↑(rayTube st.s X hw t ht)).2).1,
+          ((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+                (↑tubeChart ↑(rayTube st.s X hw t ht)).2).2.2)).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:68:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  twistH ((gaugeH st.s) ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))
+in the target expression
+  (pathMap q
+        (outer st
+          (↑tubeChart
+            (twistH
+              ((gaugeH st.s)
+                (List.foldr (fun st f => ↑(stepMap st) ∘ f) id []
+                  ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))))))).2 =
+    (placeMap q st
+        (((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+              (↑tubeChart ↑(rayTube st.s X hw t ht)).2).1,
+          ((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+                (↑tubeChart ↑(rayTube st.s X hw t ht)).2).2.2)).2
+
+case snd.snd
+q : List Step
+st : Step
+e : List Bool
+X : Ambient
+hw : ‖X.2.2‖ ≤ 2
+t : ↑Nonneg
+ht : ↑t < 9 / 8
+hf :
+  twistH ((gaugeH st.s) ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2)) =
+    ↑(rayTube st.s X hw t ht)
+⊢ (pathMap q
+        (outer st
+          (↑tubeChart
+            (twistH
+              ((gaugeH st.s)
+                (List.foldr (fun st f => ↑(stepMap st) ∘ f) id []
+                  ((holeHom st.s (gapCentre e) (↑t) X).1, (holeHom st.s (gapCentre e) (↑t) X).2.2))))))).2 =
+    (placeMap q st
+        (((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+              (↑tubeChart ↑(rayTube st.s X hw t ht)).2).1,
+          ((↑tubeChart ↑(rayTube st.s X hw t ht)).1, gapCentre e + ↑t * (X.2.1 - gapCentre e),
+                (↑tubeChart ↑(rayTube st.s X hw t ht)).2).2.2)).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:80:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |(-?a)|
+in the target expression
+  |gapHalfWidth e| = gapHalfWidth e
+
+case hh.inl
+H : ℝ × ℝ → ℝ
+e : List Bool
+hH : ∀ p ∈ truncEdge 2, H p = gapCentre e
+s : Bool
+X : Ambient
+hX : X ∈ faceModel e
+t : ↑Nonneg
+ht : ↑t < 9 / 8
+h : X.2.1 - gapCentre e = gapHalfWidth e
+⊢ |gapHalfWidth e| = gapHalfWidth e
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleRayCoordinates.lean:81:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |gapHalfWidth e|
+in the target expression
+  |(-gapHalfWidth e)| = gapHalfWidth e
+
+case hh.inr
+H : ℝ × ℝ → ℝ
+e : List Bool
+hH : ∀ p ∈ truncEdge 2, H p = gapCentre e
+s : Bool
+X : Ambient
+hX : X ∈ faceModel e
+t : ↑Nonneg
+ht : ↑t < 9 / 8
+h : X.2.1 - gapCentre e = -gapHalfWidth e
+⊢ |(-gapHalfWidth e)| = gapHalfWidth e
+
+exit=1 killed=None peak_rss_kb=3840448 secs=11 run=078-HoleRayCoordinates
