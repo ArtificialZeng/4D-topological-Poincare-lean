@@ -1,0 +1,84 @@
+AngleShift.lean:205:49: error: Tactic `unfold` failed to unfold `cE` in
+  v ≤ α - π
+AngleShift.lean:260:34: error: linarith failed to find a contradiction
+α : ℝ
+h1 : 25 / 64 < α
+h2 : α < 2 * π - 25 / 64
+v : ℝ
+hv : |cE| < cE
+hle : |shiftL α v| ≤ cE
+heq : |shiftL α v| = cE
+hinv : cE = v
+h : shiftL α v = cE
+a✝ : cE < 0
+⊢ False
+failed
+AngleShift.lean:263:43: error: linarith failed to find a contradiction
+α : ℝ
+h1 : 25 / 64 < α
+h2 : α < 2 * π - 25 / 64
+v : ℝ
+hv : |cE| < cE
+hle : |shiftL α v| ≤ cE
+heq : |shiftL α v| = cE
+hinv : -cE = v
+h : shiftL α v = -cE
+a✝ : cE < 0
+⊢ False
+failed
+AngleShift.lean:272:34: error: linarith failed to find a contradiction
+α : ℝ
+h1 : 25 / 64 < α
+h2 : α < 2 * π - 25 / 64
+y : ℝ
+hy : |cE| < cE
+hle : |shiftLInv α y| ≤ cE
+heq : |shiftLInv α y| = cE
+hinv : cE = y
+h : shiftLInv α y = cE
+a✝ : cE < 0
+⊢ False
+failed
+AngleShift.lean:275:43: error: linarith failed to find a contradiction
+α : ℝ
+h1 : 25 / 64 < α
+h2 : α < 2 * π - 25 / 64
+y : ℝ
+hy : |cE| < cE
+hle : |shiftLInv α y| ≤ cE
+heq : |shiftLInv α y| = cE
+hinv : -cE = y
+h : shiftLInv α y = -cE
+a✝ : cE < 0
+⊢ False
+failed
+AngleShift.lean:316:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -↑π
+in the target expression
+  ↑π + ↑(vOf θ) = ↑(vOf θ) + ↑(-π)
+
+θ : Angle
+h1 : -π < vOf θ
+h2 : vOf θ ≤ π
+hπ : 0 < π
+h0 : 0 ≤ vOf θ
+⊢ ↑π + ↑(vOf θ) = ↑(vOf θ) + ↑(-π)
+AngleShift.lean:330:18: error: linarith failed to find a contradiction
+case left
+hπ : 0 < π
+a✝ : -(1 / 4) ≤ -π
+⊢ False
+failed
+AngleShift.lean:443:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?b + ?b
+in the target expression
+  θ = θ - ↑π + (θ - ↑π)
+
+α : ℝ
+h1 : 25 / 64 < α
+h2 : α < 2 * π - 25 / 64
+θ : Angle
+h : θ - ↑π = ↑π
+⊢ θ = θ - ↑π + (θ - ↑π)
+
+exit=1 killed=None peak_rss_kb=3192752 secs=7 run=008-AngleShift
