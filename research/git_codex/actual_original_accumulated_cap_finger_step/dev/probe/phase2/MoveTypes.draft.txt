@@ -1,0 +1,82 @@
+structure CapFingerMove (X : Type) where
+  Rsrc : ℝ
+  r : ℝ
+  hr : 0 < r
+  Pnew : Set ℂ
+  G : ℝ → ℂ → X
+
+def capFingerMoveRead
+    (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (g₀ : ℂ → X) (R : ℝ) (S : CellBoundary 3 → X) (Qt : Set X)
+    (before : CapFingerState X) (w : CapFingerWindow X) (p y : ℂ) (m : CapFingerMove X) : Prop :=
+  let K := closedBall (0 : ℂ) R
+  let g := before.f
+  let β := w.B 1
+  let Q := (g₀ '' before.Pacc ∪ before.f '' before.Pacc ∪ range S) ∪ Qt
+  let a := w.a
+  let b := w.b
+  let D := w.Ewin
+  let Rsrc := m.Rsrc
+  let r := m.r
+  let hr := m.hr
+  let Pmove := m.Pnew
+  let H := m.G
+        0 < Rsrc ∧ 4*r < Rsrc ∧ r < 1 ∧
+        closedBall (0 : ℂ) Rsrc ⊆ a.target ∩ b.target ∧
+        (∀ s ∈ Icc (0 : ℝ) (1+r^2), ∀ w : ℂ, ‖w‖ ≤ 4*r → ((s : ℂ),w) ∈ D.source) ∧
+        Pmove = a.symm '' closedBall (0 : ℂ) (4*r) ∧ IsCompact Pmove ∧ Pmove ⊆ a.source ∧
+        ContMDiff (𝓘(ℝ,ℝ).prod IPlane) JFour ∞ (fun q : ℝ × ℂ => H q.1 q.2) ∧
+        H 0 = g ∧ (∀ t : ℝ, EqOn (H t) g Pmoveᶜ) ∧
+        (∀ (t : ℝ) (x : ℂ), x ∈ K →
+          Injective (mfderiv IPlane JFour (H t) x) ∧ JFour.IsInteriorPoint (H t x)) ∧
+        (∀ (t : ℝ) (x : ℂ), x ∈ a.source →
+          StraightArcCassonMove.move r hr t (a x) ∈ D.source ∧
+          H t x = D (StraightArcCassonMove.move r hr t (a x))) ∧
+        (∀ x ∈ K, ∀ x' ∈ K, H 1 x = H 1 x' ↔ g x = g x' ∨
+          StraightArcWholeMove.crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r x x' ∨
+          StraightArcWholeMove.crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r x' x) ∧
+        (∀ x ∈ K, ∀ z ∈ complexLens, H 1 x = β z ↔ x ∉ a.source ∧ g x = β z) ∧
+        {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = H 1 q.2} =
+          {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ β q.1 = g q.2} \ {(p,y)} ∧
+        (∀ t : ℝ, Disjoint ((H t) '' Pmove) Q ∧
+          K ∩ (H t) ⁻¹' Q = K ∩ g ⁻¹' Q ∧
+          ((H t) '' K) ∩ Q = (g '' K) ∩ Q) ∧
+      let uPlus := a.symm (r : ℂ)
+      let uMinus := a.symm ((-r : ℝ) : ℂ)
+      let vPlus := b.symm ((r : ℂ) * Complex.I)
+      let vMinus := b.symm (((-r : ℝ) : ℂ) * Complex.I)
+      let qPlus := D (1, (r : ℂ))
+      let qMinus := D (1, ((-r : ℝ) : ℂ))
+      let newPairs : Set (ℂ × ℂ) := {(uPlus,vPlus), (vPlus,uPlus), (uMinus,vMinus), (vMinus,uMinus)}
+      let newImages : Set (X) := {qPlus, qMinus}
+      uPlus ∈ K ∧ uMinus ∈ K ∧ vPlus ∈ K ∧ vMinus ∈ K ∧
+      uPlus ≠ uMinus ∧ uPlus ≠ vPlus ∧ uPlus ≠ vMinus ∧
+      uMinus ≠ vPlus ∧ uMinus ≠ vMinus ∧ vPlus ≠ vMinus ∧ qPlus ≠ qMinus ∧
+      H 1 uPlus = qPlus ∧ H 1 vPlus = qPlus ∧ H 1 uMinus = qMinus ∧ H 1 vMinus = qMinus ∧
+      K ∩ (H 1) ⁻¹' {qPlus} = {uPlus,vPlus} ∧
+      K ∩ (H 1) ⁻¹' {qMinus} = {uMinus,vMinus} ∧
+      selfPairs (H 1) K = selfPairs g K ∪ newPairs ∧
+      doublePointImages (H 1) K = doublePointImages g K ∪ newImages ∧
+      Disjoint newPairs (selfPairs g K) ∧
+      Disjoint newImages (doublePointImages g K ∪ (Q ∪ β '' complexLens)) ∧
+      selfTriples (H 1) K = selfTriples g K ∧
+      ((selfPairs g K).Finite → (selfPairs (H 1) K).Finite) ∧
+      ((doublePointImages g K).Finite → (doublePointImages (H 1) K).Finite) ∧
+      (selfTriples g K = ∅ → selfTriples (H 1) K = ∅) ∧
+      let fFinal := H 1
+      let c := D.symm
+      qPlus ∈ D.target ∧ qMinus ∈ D.target ∧
+      c qPlus = (1, (r : ℂ)) ∧ c qMinus = (1, ((-r : ℝ) : ℂ)) ∧
+      (∀ x y : ℂ, (x,y) ∈ newPairs → ∀ h : fFinal x = fFinal y,
+        IsCompl (mfderiv IPlane JFour fFinal x).range
+          (((tangentTransport h.symm).toContinuousLinearMap.comp (mfderiv IPlane JFour fFinal y)).range)) ∧
+      (∃ (hPlus : fFinal uPlus = fFinal vPlus) (hMinus : fFinal uMinus = fFinal vMinus),
+        let sigmaPlus := nativeChartPlaneCoefficient c fFinal fFinal uPlus vPlus hPlus
+        let sigmaMinus := nativeChartPlaneCoefficient c fFinal fFinal uMinus vMinus hMinus
+        (sigmaPlus = 1 ∨ sigmaPlus = -1) ∧ sigmaMinus = -sigmaPlus ∧
+        nativeChartPlaneCoefficient c fFinal fFinal vPlus uPlus hPlus.symm = sigmaPlus ∧
+        nativeChartPlaneCoefficient c fFinal fFinal vMinus uMinus hMinus.symm = sigmaMinus) ∧
+      (NativeSelfTransverse g K → NativeSelfTransverse fFinal K)
+
+end Poincare4D.ActualOriginalAccumulatedCapFingerStep

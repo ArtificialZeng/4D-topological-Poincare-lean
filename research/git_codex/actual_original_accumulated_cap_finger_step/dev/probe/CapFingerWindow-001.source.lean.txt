@@ -1,0 +1,141 @@
+import CapFingerTypes
+import OriginalAccumulatedCapFingerStepTarget
+import OriginalAccumulatedSphereQtMatchedWindowCore
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option linter.style.haveILetI false
+open Set Function Filter Metric Topology Manifold
+open scoped ContDiff Manifold Topology
+
+namespace Poincare4D.ActualOriginalAccumulatedCapFingerStep
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ActualOriginalC3TransverseAssembly
+open ActualTruncatedThirdCoreIncidence (t₁)
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+open ActualOriginalTorusCompactIncidence (unitTorus)
+open ActualWholeWhitneyBoundarySection (complexLens)
+open ManifoldRelativeImmersion (IPlane JFour)
+open DifferentialGeometry.Topology (CellBoundary)
+open ActualFixedSheetTransverseStep (SphereModel)
+open CleanArcRealization (axis)
+open ActualImmersionSelfPairs (selfPairs tangentTransport)
+open ActualExpandedSphereResidualLedger (expandedSphereHits)
+open ActualNativeWhitneySignedBoundaryProtectedRoom (ProtectedOriginalSignedBoundaryData)
+open ActualNativeWhitneyTwistCorrectPrescribed (CorrectedOriginalWhitneyData)
+open ActualNativeWhitneyGlobalIntegerTwist (lowerTwistActualDisk)
+open ActualNativeWhitneyOriginalPairCollarJets (originalJetLower originalJetUpper)
+open ActualNativeWhitneyPipingCellAvoidance (pipingArcAvoidanceRead)
+open ActualNativeWhitneyPipingWholeArcTube (nativeWholeArcTubeRead)
+open ManifoldArcRealization (ArcModel ArcParameters arcSplit)
+open RegularEmbeddedArcTube (ClosedArcTubeDomain)
+open ActualCollarImmersionBridge (planeCoordinates)
+open WholeWhitneyCollar (upper)
+open ActualNativeWhitneyPipingSourceArc (pipingUpperHeight)
+open CoreReembedding.ActualArcCassonTransport (startAxis exitAxis)
+
+open ActualImmersionSelfPairs (doublePointImages NativeSelfTransverse)
+open ActualFiniteTripleExclusion (selfTriples)
+open ActualNativeChartMixedCoefficient (nativeChartPlaneCoefficient)
+open CoreReembedding
+
+def capFingerOriginalWindowTarget : Prop :=
+  ∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+    let v := (T.children 1 w).1
+    let j := (T.children 1 w).2
+    letI := lChartedSpace (ieFamily T v)
+    letI := lIsManifold (ieFamily T v)
+    let R := (1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+    let K := closedBall (0 : ℂ) R
+    let z₀ := (originalDiskGluing T w (originalHit T w) : ℂ)
+    let Qt := (ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+    ∀ (F g : ℂ → ieSet T v), OriginalImmersionWitness T hT w F g →
+    ∀ (ι : Type) (S : CellBoundary 3 → ieSet T v) (s₀ : CellBoundary 3)
+      (E : ι ≃ expandedSphereHits S g R) (i j : ι)
+      (D : ProtectedOriginalSignedBoundaryData S g R E i j)
+      (C : CorrectedOriginalWhitneyData D) (β₀ : ℂ → ieSet T v) (t₀ : ℝ),
+    let d := lowerTwistActualDisk D.β C.Ψ C.δ C.m
+    Continuous S → S s₀ = g z₀ →
+    capFingerHistoryRead (ieSet T v) g β₀ R S →
+    t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η) →
+    D.Δ t₀ ∈ ball (0 : ℂ) R →
+    (∀ x ∈ K, g x = g (D.Δ t₀) → x = D.Δ t₀) →
+    ∀ (s : CapFingerState (ieSet T v)),
+    capFingerStateRead (ieSet T v) (OriginalImmersionWitness T hT w F) g β₀ d R S Qt s →
+    ∀ p y : ℂ, (p,y) ∈ {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ s.β q.1 = s.f q.2} →
+    ∃ ω : CapFingerWindow (ieSet T v),
+      capFingerWindowRead (ieSet T v) (CellBoundary 3) complexLens axis startAxis exitAxis
+        (fun β O => capFingerStateRead (ieSet T v) (OriginalImmersionWitness T hT w F)
+          g β₀ d R S Qt { s with β := β, O := O })
+        g R S Qt s.β s.f s.O s.Pacc p y (planeCoordinates.symm (upper t₀)) (D.Δ t₀) ω
+
+theorem cap_finger_original_window : capFingerOriginalWindowTarget := by
+  classical
+  intro T hT w v jt
+  letI := lChartedSpace (ieFamily T v)
+  letI := lIsManifold (ieFamily T v)
+  intro R K z₀ Qt F g hFg ι S s₀ E i j D C β₀ t₀ d hS hMark hHistory
+    hTime hExitBall hExitUnique s hState p y hSelected
+  obtain ⟨hFrontOld,hSelfOld,hMixedOld,hOldData,hOldCompl,hFeetOld,hNoTriple⟩ := hHistory
+  obtain ⟨hFf,hO,hOC,hSupport,hOff,hSmooth,hRank,hInt,hCollision,hValues,hGermCap,
+    hGermSphere,hGermFront,hPC,hPB,hOffCap,hRm,hRmFinite,hLedger,hWSource,hSQt,
+    hAPFin,hAIFin,hAPEq,hAIEq,hAPDisj,hAIDisj,hContain,hTriples,hTrans⟩ := hState
+  obtain ⟨hyBall,hyNe,hyOut,hExitOut,hZInt,hFeet,hFsFinite,hpFs,hqFs,hMixed,
+    hBridge,hWFibre,hWGerm,γ,hArc,hTrace,hSphere,hStart,hExit,hCap,hCapImage,
+    hStartFibre,hExitFibre,hArcFibre,hArcGerm,hCompl,hQ,hQC,hSafe,hDisj,
+    Tarc,rArc,hTube,As,hAF,hAI,hAS,hAT,hAQ,hAW,hAxis,hAxisGerm,
+    hW,hQtCap,hQtSphere,qT,hq,hqRange,τlo,τhi,δ,hlo,hlohi,hhi,hδ,hEnd,hRoom,hRoomC,hRoomD,
+    P,Φ,H,hPC,hPRoom,hPEnd,hΦ,hΦI,hΦ0,hFix,hMaps,hFirst,hH,hHI,hH0,hFormula,hIFormula,
+    hConjugate,hPhysicalC,hPhysicalD,hOutside,hGerms,hEndFixed,hFinal,Csrc,B,hCDef,hC,hCInt,
+    hB,hBS,hB0,hBOn,hBOff,hBOutside,hBFibre,hBGerm,hBEnds,hBArc,hBQt,hQtC,hOpen,
+    A₂,hA₂,hApostSource,hA₂Source,hA₂Target,hA₂Formula,hA₂Inv,hA₂Safe,hA₂W,hA₂Axis,
+    hB₁Smooth,hB₁Rank,U,hUOpen,hCU,hUC,hUI,hO₂,hO₂C,hO₂I,hO₂Off,
+    hBFront,hSelf₂,hMixed₂,hQFibre,hCapGerm,hTransport,hMatch⟩ :=
+    ActualOriginalAccumulatedSphereQtMatchedWindow.originalAccumulatedSphereQtMatchedWindowTarget_holds
+      T hT w F g s.f hFg hFf ι S s₀ E i j D C β₀ s.β s.O s.Pacc s.Removed p y t₀
+      hSupport hOff hSmooth hRank hCollision hFrontOld hSelfOld hMixedOld hOldData hOldCompl
+      hFeetOld hNoTriple hValues hGermCap hPC hOffCap hRm hRmFinite hLedger hSelected
+      hWSource hTime hExitBall hExitUnique hS hMark hSQt hO hOC hInt hGermFront hGermSphere
+  obtain ⟨hγ0,hγ1,hγInj,hγSmooth,hγDeriv,hγInt,hγHeight,hγPos,hΓSmooth,hΓRank,
+    hΓEmbed,hγFibre,hγStart,hγExit,hγCap,hγCapImage,hγAvoid⟩ := hArc
+  obtain ⟨hArc₂,hInt₂,hTrace₂,hHistValue,hHistGerm,hFront₂,hZFix,hZImage,hWRead,
+    hFrontW,hSource₂,hImage₂,hCollision₂,hLedger₂,hHit₂,hStart₂,hExit₂,hCap₂,hCapImage₂,
+    hStartFibre₂,hExitFibre₂,hArcFibre₂,hArcGerm₂,hCompl₂⟩ := hTransport
+  obtain ⟨c,σ,V,dLens,hc,hσSmooth,hV,hVσ,hAxisV,hσγ,hσEdge,hSide,hDSource,hDTarget,hDForward,hDInverse,
+    Ψ,hΨ₀,hΨy,hΨInv,hΨTarget,hΨEq,hΨCapEq,hf₁Smooth,hf₁Read,hf₁Center,hf₁Germ,hf₁Jet,hf₁Edge,hf₁Trans,
+    L,M,δM,hδM,hMT,hMStrip,hMAxis,hMThick,hMBox,hMStart,hMExit,
+    a,b,Ewin,hES,hET,hEW,hEQ,hEF,hEI,hATarget,hBTarget,haCenter,hbCenter,
+    haBall,hbBall,habCap,haFront,hAF,hAI,hBF,hBI,hOnly,hEAxis,hCover,haStart,hbExit,hEStrip,hLensE⟩ := hMatch
+  have hNextState : capFingerStateRead (ieSet T v) (OriginalImmersionWitness T hT w F)
+      g β₀ d R S Qt { s with β := B 1, O := s.O ∪ U } := by
+    exact ⟨hFf,hO₂,hO₂C,hO₂I,hO₂Off,hB₁Smooth,hB₁Rank,hInt₂,hCollision₂,
+      hHistValue 1,(fun z hz => hHistGerm 1 z (Or.inl hz)),
+      (fun z hz => hHistGerm 1 z (Or.inr hz)),hFront₂,hPC,hPB,hOffCap,
+      hRm,hRmFinite,hLedger₂,hSource₂,hSQt,hAPFin,hAIFin,hAPEq,hAIEq,hAPDisj,hAIDisj,
+      hContain,hTriples,hTrans⟩
+  refine ⟨⟨γ,U,H,B,A₂,Ewin,a,b⟩,?_⟩
+  dsimp only [capFingerWindowRead]
+  refine ⟨hNextState,hγ0,hγ1,hγInj,hγSmooth,hγInt,hUOpen,hUC,hUI,hB0,hBS hSmooth,hH0,
+    hBOn,hBOutside,?_,?_,hA₂Safe,hET.trans hMT,hA₂Axis,hATarget,hBTarget,
+    haCenter,hbCenter,haBall,hbBall,habCap,haFront,hEAxis,hCover,haStart,hbExit,?_,hOnly,hHit₂⟩
+  · intro t z q hq
+    apply hBFibre t z q
+    rcases hq with (hq | hq) | hq
+    · exact Or.inl (Or.inl hq)
+    · exact Or.inl (Or.inr (Or.inl hq))
+    · exact Or.inr hq
+  · intro t z hz
+    apply hBGerm t z
+    rcases hz with (hz | hz) | hz
+    · exact Or.inl (Or.inl hz)
+    · exact Or.inl (Or.inr (Or.inl hz))
+    · exact Or.inr hz
+  · intro z hz hzE
+    obtain ⟨_,u,_,huRe,_,huSource,huRead⟩ := hLensE z hz hzE
+    exact ⟨u,huSource,huRe,huRead⟩
+
+end Poincare4D.ActualOriginalAccumulatedCapFingerStep

@@ -1,0 +1,25 @@
+# LEAD-CX-Q2 phase 2
+
+Status: IN_PROGRESS. Frozen phase-1 files preserved; prior handoff in dev/probe/phase2/. Initial state assumed. Remaining mixed lens–cap pairs decrease; a finger adds cap double points. No unconditional original application.
+
+- CapFingerTypes probe-001 hit TIME_LIMIT (240 s), exit 124, no diagnostics. Split window data/read and native-move data/read; caps and environment unchanged. Failed probes for this module: 1.
+
+- CapFingerTypes probe-002 TIME_LIMIT, exit 124, no diagnostics. Failed probes: 2. Changed to generic window interface importing only NativePipingCompactCapClearanceTarget; no original-state definitions copied/replaced. Frozen sources unchanged.
+
+- CapFingerTypes probe-003 TIME_LIMIT, exit 124. Stack sample confirms importModules/findOLean/pathExists/stat work before declaration elaboration. Failed probes: 3. Removed project imports entirely: generic lens/axes/source type parameters, WindowModel = standard half-space model; only Mathlib LocalDiffeomorph and Complex.Basic imported. No environment repair.
+
+- CapFingerTypes probe-004 reached elaboration, exit 1: missing half-space model definitions. Added only Mathlib.Geometry.Manifold.Instances.Real. Failed probes: 4.
+
+- Official PASS: `CapFingerTypes`, `CapFingerTypes-001.json`, exit 0, source SHA-256 `c1c96ba98f7c22ad10ce215f768c2cc561e3b004de12647fb97ea4930053c194`. Frozen hashes rechecked.
+
+- CapFingerWindow probe-001 exit 1: ω parsed as a reserved token in the existential binder. Renamed the binder to win. Failed probes for Window: 1.
+
+- CapFingerWindow probe-002 TIME_LIMIT (240 s), no diagnostics. Failed probes: 2. Reduced unused projection witnesses and applied the existing consumer transparency setting for probe-003.
+
+- CapFingerWindow probe-003 TIME_LIMIT, exit 124. Own-process stack sample locates deep RCases/FVarSubst. Changed long obtain patterns to shallow five-field groups. Failed probes: 3. No resource/environment change.
+
+- CapFingerWindow probe-004 exit 1: extra matcher safety slot inherited from older second-finger template caused rcases to reach the final forall. Removed the extra slot; kept shallow projection groups. Window failed probes: 4.
+
+- CapFingerWindow probe-005 exit 1: Q1 middle-support compactness shadowed current Pacc compactness (hPC). Renamed current support hypothesis hPaccCompact. Window failed probes: 5.
+
+- Official PASS: `CapFingerWindow`, `CapFingerWindow-001.json`, exit 0, source SHA-256 `a5f208744748d725b8011f3c675cf4a42c6e79413978a5ce4c9c81fa94f24665`. Frozen hashes rechecked.

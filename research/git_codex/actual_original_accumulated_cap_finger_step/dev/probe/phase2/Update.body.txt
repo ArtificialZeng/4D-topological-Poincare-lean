@@ -1,0 +1,70 @@
+def updatedState (X : Type) (s : CapFingerState X) (β : ℂ → X) (O Pnew : Set ℂ)
+    (G : ℝ → ℂ → X) (p y : ℂ) (NP : Set (ℂ × ℂ)) (NI : Set X) : CapFingerState X :=
+  { β := β, f := G 1, O := O, Pacc := s.Pacc ∪ Pnew, Removed := insert (p,y) s.Removed,
+    addedPairs := s.addedPairs ∪ NP, addedImages := s.addedImages ∪ NI }
+
+theorem cap_finger_state_update
+    (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (Fw : (ℂ → X) → Prop) (g β₀ d : ℂ → X) (R : ℝ)
+    (S : CellBoundary 3 → X) (Qt : Set X) (s : CapFingerState X)
+    (β : ℂ → X) (O Pnew A : Set ℂ) (G : ℝ → ℂ → X) (p y : ℂ)
+    (NP : Set (ℂ × ℂ)) (NI : Set X)
+    (hs : capFingerStateRead X Fw g β₀ d R S Qt s)
+    (hc : capFingerStateRead X Fw g β₀ d R S Qt {s with β := β, O := O})
+    (hg : Continuous g) (hf : Continuous s.f) (hG : ∀ t, Continuous (G t))
+    (hNC : IsCompact Pnew) (hNA : Pnew ⊆ A) (hAB : A ⊆ ball (0 : ℂ) R) (hyN : y ∈ Pnew)
+    (hZero : G 0 = s.f) (hFixed : ∀ t, EqOn (G t) s.f Pnewᶜ)
+    (hProtected : ∀ t, Disjoint ((G t) '' Pnew) (g '' s.Pacc ∪ s.f '' s.Pacc))
+    (hFront : Disjoint A (s.f ⁻¹' (β '' frontier complexLens)))
+    (hDetour : ∀ z q, q ∈ g '' s.Pacc ∪ s.f '' s.Pacc → (β z = q ↔ s.β z = q))
+    (hLens : ∀ x ∈ closedBall (0 : ℂ) R, ∀ z ∈ complexLens,
+      G 1 x = β z ↔ x ∉ A ∧ s.f x = β z)
+    (hDelete : {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall (0 : ℂ) R ∧ β q.1 = G 1 q.2} =
+      {q : ℂ × ℂ | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall (0 : ℂ) R ∧ β q.1 = s.f q.2} \ {(p,y)})
+    (hSelected : p ∈ interior complexLens ∧ y ∈ closedBall (0 : ℂ) R ∧ β p = s.f y)
+    (hFw : Fw (G 1)) (hNP : NP.Finite) (hNI : NI.Finite)
+    (hPairs : selfPairs (G 1) (closedBall (0 : ℂ) R) = selfPairs s.f (closedBall (0 : ℂ) R) ∪ NP)
+    (hImages : doublePointImages (G 1) (closedBall (0 : ℂ) R) = doublePointImages s.f (closedBall (0 : ℂ) R) ∪ NI)
+    (hPD : Disjoint NP (selfPairs s.f (closedBall (0 : ℂ) R)))
+    (hID : Disjoint NI (doublePointImages s.f (closedBall (0 : ℂ) R)))
+    (hContain : NI ⊆ (G 1) '' Pnew)
+    (hTriples : selfTriples (G 1) (closedBall (0 : ℂ) R) = selfTriples s.f (closedBall (0 : ℂ) R))
+    (hTrans : NativeSelfTransverse s.f (closedBall (0 : ℂ) R) → NativeSelfTransverse (G 1) (closedBall (0 : ℂ) R))
+    (hValues : ∀ x q, q ∈ range S ∪ Qt → (G 1 x = q ↔ g x = q)) :
+    capFingerStateRead X Fw g β₀ d R S Qt (updatedState X s β O Pnew G p y NP NI) ∧
+    Disjoint Pnew s.Pacc ∧ (∀ t, EqOn (G t) g (s.Pacc ∪ Pnew)ᶜ) ∧
+    EqOn (G 1) s.f s.Pacc ∧ EqOn s.f g Pnew ∧ (p,y) ∉ s.Removed := by
+  classical
+  obtain ⟨sFw,sO,sOC,sSupport,sOff,sSmooth,sRank,sInt,sColl,sValues,sGCap,sGSphere,
+    sGFront,sPC,sPB,sFG,sRm,sRmFin,sLedger,sRoom,sSQt,sAPFin,sAIFin,sPairEq,sImgEq,
+    sPD,sID,sContain,sTriples,sTrans⟩ := hs
+  obtain ⟨cFw,cO,cOC,cSupport,cOff,cSmooth,cRank,cInt,cColl,cValues,cGCap,cGSphere,
+    cGFront,cPC,cPB,cFG,cRm,cRmFin,cLedger,cRoom,cSQt,cAPFin,cAIFin,cPairEq,cImgEq,
+    cPD,cID,cContain,cTriples,cTrans⟩ := hc
+  obtain ⟨nDisj,nOldFixed,nNewOld,nPC,nPB,nFixed,nObstacle,nBC,nWO,nRm,nRmFin,nNotRm,
+    nLedger,nZ,nRoom,nFront,nImage,nFibre,nPreimage,nGerm,nBridge⟩ :=
+    ActualOriginalFingerAccumulatedRoom.accumulatedRoomTarget_holds X g s.f β₀ s.β β G R
+      s.Pacc Pnew A s.Removed p y hg hf hG sPC sPB sFG sRm sRmFin cLedger hSelected
+      sRoom hDetour hNC hNA hAB hyN hZero hFixed hProtected hFront hLens hDelete
+  refine ⟨?_,nDisj,nFixed,nOldFixed,nNewOld,nNotRm⟩
+  dsimp only [capFingerStateRead,updatedState]
+  refine ⟨hFw,cO,cOC,cSupport,cOff,cSmooth,cRank,cInt,cColl,cValues,cGCap,cGSphere,
+    cGFront,nPC,nPB,nFixed 1,nRm,nRmFin,nLedger,nRoom,hValues,sAPFin.union hNP,
+    sAIFin.union hNI,?_,?_,?_,?_,?_,hTriples.trans sTriples,fun h => hTrans (sTrans h)⟩
+  · rw [hPairs,sPairEq,union_assoc]
+  · rw [hImages,sImgEq,union_assoc]
+  · apply disjoint_union_left.mpr
+    refine ⟨sPD,hPD.mono_right ?_⟩
+    rw [sPairEq]
+    exact subset_union_left
+  · apply disjoint_union_left.mpr
+    refine ⟨sID,hID.mono_right ?_⟩
+    rw [sImgEq]
+    exact subset_union_left
+  · rintro q (hq | hq)
+    · obtain ⟨x,hx,he⟩ := sContain hq
+      exact ⟨x,Or.inl hx,(nOldFixed hx).trans he⟩
+    · exact (image_mono subset_union_right) (hContain hq)
+
+end Poincare4D.ActualOriginalAccumulatedCapFingerStep

@@ -1,0 +1,9 @@
+import CapFingerCore
+import OriginalAccumulatedCapFingerStepLiteral
+
+namespace Poincare4D.ActualOriginalAccumulatedCapFingerStep
+
+theorem exact_raw_original_accumulated_cap_finger_step : originalAccumulatedCapFingerStepFullLiteralTarget :=
+  originalAccumulatedCapFingerStep_full_literal_iff.mp originalAccumulatedCapFingerStepTarget_holds
+
+end Poincare4D.ActualOriginalAccumulatedCapFingerStep
