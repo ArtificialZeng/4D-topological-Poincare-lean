@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealRootAdapter.lean:65:4: error: Type mismatch
+  rootFiniteMap_attach T 0 y hb
+has type
+  (rootFiniteMap T 0) y = y
+but is expected to have type
+  ↑(↑((rootFiniteMap T 0) y)).1 = ↑(↑((Homeomorph.refl ↑(BoundarySphere (rootN T))) y)).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealRootAdapter.lean:62:95: error: unsolved goals
+case snd
+T : LevelTree
+y : ↑(BoundarySphere (rootN T))
+⊢ ↑(↑((rootFiniteMap T 0) y)).2 = ↑(↑((Homeomorph.refl ↑(BoundarySphere (rootN T))) y)).2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealRootAdapter.lean:84:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((parameterFamily T).G (D + 1)) (((parameterFamily T).G D).symm c)
+in the target expression
+  rootCoface T ((finiteMap T (D + 1)) ((finiteMap T D).symm c)) = y
+
+case inr
+T : LevelTree
+D : ℕ
+y : ↑(BoundarySphere (rootN T))
+hy : y ∉ rootIdealTubes T D
+hn : ‖↑(↑y).2‖ = GlobalSelfPlumbing.normalRadius
+c : Parameters := cofaceInv (rootN T) ⟨y, hn⟩
+hyc : y = rootCoface T c
+hc : c ∉ idealTubes T D
+hi : (rootFiniteMap T D).symm y = rootCoface T ((finiteMap T D).symm c)
+⊢ rootCoface T ((finiteMap T (D + 1)) ((finiteMap T D).symm c)) = y
+
+exit=1 killed=None peak_rss_kb=3834336 secs=31 run=023-IdealRootAdapter

@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:21:60: error: Application type mismatch: The argument
+  T
+has type
+  LevelTree
+but is expected to have type
+  ℕ
+in the application
+  vertexPath_length T
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:21:16: error: unsolved goals
+T : LevelTree
+d : ℕ
+w : Vertex T (d + 1)
+⊢ (vertexPath T d (parent T d w)).length = d
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:37:10: error(lean.unknownIdentifier): Unknown constant `Fin.heq_ext_iff.mpr`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:53:28: error(lean.unknownIdentifier): Unknown constant `Fin.heq_ext_iff.mpr`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:68:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  vertexPath ?T (?d + 1) ?w
+in the target expression
+  pathMap (vertexPath T (0 + (e + 1)) w) x = relIdeal T 0 (e + 1) w x
+
+T : LevelTree
+e : ℕ
+w : Vertex T (0 + (e + 1))
+x : TorusAmbient
+⊢ pathMap (vertexPath T (0 + (e + 1)) w) x = relIdeal T 0 (e + 1) w x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/IdealTreePaths.lean:87:52: error: Application type mismatch: The argument
+  w
+has type
+  Vertex T ((e ++ [d]).length + 1)
+but is expected to have type
+  Vertex T (e.length + 1 + 1)
+in the application
+  parent T (e.length + 1) w
+
+exit=1 killed=None peak_rss_kb=3802080 secs=31 run=014-IdealTreePaths
