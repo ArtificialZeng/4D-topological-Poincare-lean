@@ -62,7 +62,9 @@ No Lean process was running at takeover.
 2. **`CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE`** (Claude; scope
    `claude/research/git_claude/actual_type_ii_ramified_first_normal_inverse`). Raw and full literal frozen and ACKed
    (`fe3c9f02f`, handoff `23c68394d`); root's specification review `1cf1d886c` passed. The raw review that the task
-   required before Core was never done by Codex. Five proof modules are drafted and uncompiled.
+   required before Core was never done by Codex. **Closed on 2026-11-10 after takeover:** independent raw review
+   `80ff29f6e`, proof `19eccd872` (seven official modules, std3, 67 owned declarations audited), integrated
+   `bb400626f`.
 3. Seven packets released on the public branch `713061b8e` are complete and need no action.
 
 ## 4. The one remaining endpoint input
@@ -105,13 +107,14 @@ application and S12 are open; S6–S7 depend on row 8.
 
 ## 6. Lead decisions (2026-11-10)
 
-1. **Review gate.** The raw-first rule stays: target frozen and officially compiled before any proof. The review that
-   root used to do is now done by an independent fresh-context reviewer commissioned by the lead; its report is
-   committed in the scope before Core is compiled. Full audits (owned std3, safety, exact types, consumption) stay.
-2. **Order of work.** (a) Close `CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE`. (b) Write the lead DAG from the
-   endpoint input of §4 down to the present frontier, naming for every open deep node the exact consumer it feeds, so
-   that new packets are chosen for the deep node they close and not for local throughput. (c) Continue the
-   standardness lane (row 10) along that DAG.
+1. **Review cadence** (amended the same day; see `coord/lead/LEAD_PLAN-20261110.md` §2). Every leaf: target frozen
+   and officially compiled before any proof, official proof compile, light audit, short record, commit. Milestones:
+   full audit and an independent fresh-context review. The human's 2026-10-19 instruction puts produced Lean ahead
+   of per-leaf review.
+2. **Order of work.** (a) `CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE`: DONE, `agent/claude 19eccd872`,
+   integrated `bb400626f`. (b) Route decision for row 10 after the clasp-slice certificate
+   (`agent/claude 1f2b78ee2`): the `α` side moves to an ideal standard design; the leaves I1–I6 and the reasons are
+   in the lead plan §3. (c) Rows 6, 7, 8, 11–13 as in the lead plan §4.
 3. **Codex queue (only if the human resumes Codex as engineer).**
    - CX-Q1: finish its own in-flight packet of §3 item 1 on the SAME frozen raw: assembly, literal consumer, audit,
      report; commit its untracked sources and receipts first.
