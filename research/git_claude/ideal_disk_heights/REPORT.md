@@ -206,3 +206,35 @@ Probes 018–021 archived: 019 failed because `List.eq_nil_or_concat` returns `L
 Not claimed: disjointness of the disks (next leaf: it combines items 1–6 with `idealDiskFamily_holds`), holes,
 nullity, the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review
 yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5b-2b: the placed disks are flat and pairwise disjoint (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDiskDisjoint_holds : idealDiskDisjointTarget`. Target frozen in `8f21024f1` before the proof.
+
+Let `P` be a path design without empty paths, `ρ e` less than the width of the gap of `e`, and `(ε, κ, W, θ)` a
+disk family for `ρ` (`IsDiskFamily`, the conclusions of `idealDiskFamily_holds`; `exists_isDiskFamily` restates that
+theorem). With `placedDisk p θ = lift4 (placeOf p) '' (heightLift θ '' truncDisk 2)`:
+
+1. every `placedDisk p (θ e p)`, `p ∈ P e`, is a flat 2-cell of `Ambient`;
+2. `placedDisk p (θ e p)` and `placedDisk p' (θ e' p')` are disjoint whenever `(e, p) ≠ (e', p')`.
+
+This is Freedman 1982 §6, properties (1) and (2) of the disks, for a branch-dependent design. The proof follows
+SPEC §7: incomparable words by the sides of the first different digit; a non-descendant by disjoint
+sub-solid-tori; a descendant by the hatch identification and the separation clause of the family.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDiskDisjointTarget (frozen) | `-001` | 0 | empty |
+| IdealDiskDisjoint | `-001` | 0 | empty |
+| AuditIdealDiskDisjoint | `-001` | 0 | gate and axioms output only |
+
+Audit: owned declarations std3 and safe (count in the receipt log); exact frozen type; 17 consumed names pinned;
+13 consumption checks and the check that `exists_isDiskFamily` is the family theorem. Probes 022–025 archived (the
+proof compiled at the first attempt; 024 had one unused binder in the gate).
+
+Not claimed: avoidance of the holes, the limit elements (at most one point of each on the union of the disks),
+nullity, the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review
+yet. The original theorem is INCOMPLETE.
