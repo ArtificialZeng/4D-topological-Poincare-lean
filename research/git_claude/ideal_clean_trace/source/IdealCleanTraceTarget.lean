@@ -86,10 +86,11 @@ noncomputable def relScale (T : LevelTree) (d e : ℕ) : Vertex T (d + e) → �
 /-- The two angle maps: arc I for `false`, arc III for `true`. -/
 def branch (b : Bool) (α : ℝ) : ℝ := if b then 9 * π / 8 + α / 4 else 5 * π / 8 - α / 4
 
-/-- The angles reached from `α` in `e` steps. -/
-def anglesAt : ℕ → ℝ → Set ℝ
-  | 0, α => {α}
-  | e + 1, α => ⋃ b : Bool, branch b '' anglesAt e α
+/-- The angles reached from `α` in `e` steps: `anglesAt 0 α = {α}` and
+`anglesAt (e + 1) α = ⋃ b, branch b '' anglesAt e α`. (An explicit `Nat.rec`, so that no compiler-only unsafe
+auxiliary declaration is generated.) -/
+def anglesAt (e : ℕ) (α : ℝ) : Set ℝ :=
+  Nat.rec (motive := fun _ => Set ℝ) {α} (fun _ S => ⋃ b : Bool, branch b '' S) e
 
 /-- The invariant interval of angles. -/
 def goodAngles : Set ℝ := Icc (π / 8) (15 * π / 8)
