@@ -20,9 +20,13 @@ have the same image exactly if they are equal or lie in one piece at every depth
    * the stages are a defining sequence for `π` (`DefiningSequenceData`, module `DefiningSequence`);
    * the fibre of a point of `⋂ₙ pieceStage n` is its component in that intersection, and the fibre of every other
      point is the point;
-   * if the stages shrink relative to a set `A` (`ShrinksInside`) and the stage of depth `1` lies in the interior of
-     the stage of depth `0`, then for every `m` and `ε > 0` there is a homeomorphism `X ≃ₜ Y` within `ε` of `π`
-     which agrees with `π` off the stage of depth `m + 1` and on `A`.
+   * `π` is also a quotient map of every other piece system with the same intersection of the stages;
+   * if the stages shrink relative to a set `A` (`ShrinksInside`), then for every `m` and `ε > 0` there is a
+     homeomorphism `X ≃ₜ Y` within `ε` of `π` which agrees with `π` off the stage of depth `m` and on `A`.
+
+Revision 2 (2026-11-10, before any proof was officially compiled, after the independent review of revision 1):
+the hypothesis "the stage of depth `1` lies in the interior of the stage of depth `0`" is dropped and `m + 1`
+becomes `m` (review finding 1), and the clause about a second piece system is added (review finding 2).
 
 Not claimed: that any particular stages shrink (that is an input), anything about the design, standardness, DET,
 Poincaré.
@@ -67,8 +71,10 @@ def pieceQuotientTarget : Prop :=
       DefiningSequenceData π (pieceStage S K) ∧
       (∀ x ∈ ⋂ n, pieceStage S K n, π ⁻¹' {π x} = connectedComponentIn (⋂ n, pieceStage S K n) x) ∧
       (∀ x, x ∉ ⋂ n, pieceStage S K n → π ⁻¹' {π x} = {x}) ∧
-      ∀ A : Set X, ShrinksInside (pieceStage S K) A → pieceStage S K 1 ⊆ interior (pieceStage S K 0) →
+      (∀ {ι' : Type} (S' : ℕ → Set ι') (K' : ι' → Set X), IsPieceSystem S' K' →
+        ⋂ n, pieceStage S' K' n = ⋂ n, pieceStage S K n → IsPieceQuotient S' K' π) ∧
+      ∀ A : Set X, ShrinksInside (pieceStage S K) A →
         ∀ (m : ℕ) (ε : ℝ), 0 < ε → ∃ h : X ≃ₜ Y,
-          (∀ x, dist (h x) (π x) < ε) ∧ (∀ x, x ∉ pieceStage S K (m + 1) → h x = π x) ∧ ∀ x ∈ A, h x = π x
+          (∀ x, dist (h x) (π x) < ε) ∧ (∀ x, x ∉ pieceStage S K m → h x = π x) ∧ ∀ x ∈ A, h x = π x
 
 end Poincare4D.PieceQuotient

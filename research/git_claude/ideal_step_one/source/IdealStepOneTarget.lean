@@ -22,7 +22,10 @@ projection map is `α₁`. By Theorem 7.4, Addendum D, `α₁` is ABH" (p. 427).
    * the fibre of a point of `⋂ₙ stage4 P n` is its component in that intersection (an element of Wh), and the
      fibre of every other point is the point;
    * `π` is approximable by homeomorphisms: for every `m` and `ε > 0` there is a homeomorphism `Ambient ≃ₜ Q`
-     within `ε` of `π` which agrees with `π` off the stage of depth `m + 1`.
+     within `ε` of `π` which agrees with `π` off the stage of depth `m`.
+
+Revision 2 (2026-11-10, before any proof was officially compiled, after the independent review of revision 1):
+`m + 1` becomes `m` (review finding 1).
 
 Not claimed: control relative to the disks (Lemma 8.1), the position of the disks in `Q`, Steps 2–3, Theorem 8.1,
 the comparison with the tubes of an actual Casson handle, standardness, DET, Poincaré.
@@ -56,6 +59,6 @@ def idealStepOneTarget : Prop :=
       (∀ x ∈ ⋂ n, stage4 P n, π ⁻¹' {π x} = connectedComponentIn (⋂ n, stage4 P n) x) ∧
       (∀ x, x ∉ ⋂ n, stage4 P n → π ⁻¹' {π x} = {x}) ∧
       ∀ (m : ℕ) (ε : ℝ), 0 < ε → ∃ h : Ambient ≃ₜ Q,
-        (∀ x, dist (h x) (π x) < ε) ∧ ∀ x, x ∉ stage4 P (m + 1) → h x = π x
+        (∀ x, dist (h x) (π x) < ε) ∧ ∀ x, x ∉ stage4 P m → h x = π x
 
 end Poincare4D.IdealDesign
