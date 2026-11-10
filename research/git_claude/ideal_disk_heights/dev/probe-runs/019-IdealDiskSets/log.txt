@@ -1,0 +1,22 @@
+IdealDiskSets.lean:102:18: error: Application type mismatch: The argument
+  h
+has type
+  p = q.concat st
+but is expected to have type
+  p = q ++ [st]
+in the application
+  Exists.intro st h
+IdealDiskSets.lean:130:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a ++ t :: (u₀ ++ [st])
+in the target expression
+  placeOf (a ++ t :: u₀.concat st) '' spanMap '' spanDomain ⊆ pathMap a '' subTorus t
+
+case inr
+a : List Step
+t : Step
+u₀ : List Step
+st : Step
+e : a ++ t :: (u₀ ++ [st]) = a ++ t :: u₀ ++ [st]
+⊢ placeOf (a ++ t :: u₀.concat st) '' spanMap '' spanDomain ⊆ pathMap a '' subTorus t
+
+exit=1 killed=None peak_rss_kb=3809520 secs=10 run=019-IdealDiskSets

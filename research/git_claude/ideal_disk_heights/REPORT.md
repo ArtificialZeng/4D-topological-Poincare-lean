@@ -172,3 +172,37 @@ Probes 014–017 archived: 015 failed on two `congrArg` elaborations and had one
 
 Not claimed: disjointness of the placed disks, holes, nullity, the decomposition, shrinking, standardness, DET,
 Poincaré. Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5b-2a: the spatial facts of the placed capsules (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDiskSpatial_holds : idealDiskSpatialTarget`. Target frozen in `294e6ec30` before the proof.
+
+`placeOf p = placeMap p.dropLast (lastStep p)` is the placement of the capsule of the tube `p`.
+
+1. **Heights near a closed gap are on the word** (`onSide_of_near_gap`): a height closer to the closed gap of `e`
+   than the width of that gap lies on the side `d` of the gap of `u` for every prefix `u ++ [d]` of `e`. So the
+   heights of a disk over `e` (item 4 of `idealDiskFamilyTarget`, with `ρ e` below the gap width) satisfy `OnWord`
+   for every way of splitting `e`.
+2. For `p ≠ []`: `p = p.dropLast ++ [lastStep p]`, `lastSign p = (lastStep p).s`.
+3. The capsule of `a ++ t :: u` lies in the sub-solid-torus of `t` in the frame of `a`; two paths that first differ
+   at two ports of one valence have disjoint capsules.
+4. A point of the capsule of `p` in the open tube of `p` is a hatch point.
+5. A point of the capsule of `p` in the tube of `p ++ r` lies in `coreTube (lastSign p) r`.
+6. The capsule of `p ++ r`, `r ≠ []`, lies in the open tube of `p` and in the tube of `p ++ r.dropLast`.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDiskSetsTarget (frozen) | `-001` | 0 | empty |
+| IdealDiskSets | `-001` | 0 | empty |
+| AuditIdealDiskSets | `-001` | 0 | gate and axioms output only |
+
+Audit: 23 owned declarations std3 and safe; exact frozen type; 22 consumed names pinned; 23 consumption checks.
+Probes 018–021 archived: 019 failed because `List.eq_nil_or_concat` returns `L.concat b` (converted with
+`List.concat_eq_append` in 020).
+
+Not claimed: disjointness of the disks (next leaf: it combines items 1–6 with `idealDiskFamily_holds`), holes,
+nullity, the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review
+yet. The original theorem is INCOMPLETE.
