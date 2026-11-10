@@ -1,0 +1,66 @@
+@AddCircle.openPartialHomeomorphCoe : {𝕜 : Type u_1} →
+  [inst : AddCommGroup 𝕜] →
+    (p : 𝕜) →
+      [inst_1 : LinearOrder 𝕜] →
+        [IsOrderedAddMonoid 𝕜] →
+          [hp : Fact (0 < p)] →
+            𝕜 →
+              [Archimedean 𝕜] →
+                [inst_4 : TopologicalSpace 𝕜] →
+                  [OrderTopology 𝕜] →
+                    [DiscreteTopology ↥(AddSubgroup.zmultiples p)] → OpenPartialHomeomorph 𝕜 (AddCircle p)
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-002-ambient-manifold/dev/probe/Check.lean:11:8: error(lean.unknownIdentifier): Unknown constant `AddCircle.partialHomeomorphCoe`
+AddCircle.openPartialHomeomorphCoe_source.{u_1} {𝕜 : Type u_1} [AddCommGroup 𝕜] (p : 𝕜) [LinearOrder 𝕜]
+  [IsOrderedAddMonoid 𝕜] [hp : Fact (0 < p)] (a : 𝕜) [Archimedean 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
+  [DiscreteTopology ↥(AddSubgroup.zmultiples p)] : (AddCircle.openPartialHomeomorphCoe p a).source = Ioo a (a + p)
+AddCircle.openPartialHomeomorphCoe_apply.{u_1} {𝕜 : Type u_1} [AddCommGroup 𝕜] (p : 𝕜) [LinearOrder 𝕜]
+  [IsOrderedAddMonoid 𝕜] [hp : Fact (0 < p)] (a : 𝕜) [Archimedean 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
+  [DiscreteTopology ↥(AddSubgroup.zmultiples p)] (a✝ : 𝕜) : ↑(AddCircle.openPartialHomeomorphCoe p a) a✝ = ↑a✝
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-002-ambient-manifold/dev/probe/Check.lean:14:7: error(lean.unknownIdentifier): Unknown constant `AddCircle.coe_openPartialHomeomorphCoe`
+Real.Angle.coe_toReal (θ : Real.Angle) : ↑θ.toReal = θ
+Real.Angle.toReal (θ : Real.Angle) : ℝ
+Real.Angle.coe_toReal (θ : Real.Angle) : ↑θ.toReal = θ
+Real.two_pi_pos : 0 < 2 * Real.pi
+OpenPartialHomeomorph.prod.{u_1, u_2, u_3, u_4} {X : Type u_1} {X' : Type u_2} {Y : Type u_3} {Y' : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
+  (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') : OpenPartialHomeomorph (X × Y) (X' × Y')
+OpenPartialHomeomorph.prod_source.{u_1, u_2, u_3, u_4} {X : Type u_1} {X' : Type u_2} {Y : Type u_3} {Y' : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
+  (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') : (eX.prod eY).source = eX.source ×ˢ eY.source
+OpenPartialHomeomorph.prod_apply.{u_1, u_2, u_3, u_4} {X : Type u_1} {X' : Type u_2} {Y : Type u_3} {Y' : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
+  (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') : ↑(eX.prod eY) = fun p => (↑eX p.1, ↑eY p.2)
+OpenPartialHomeomorph.trans.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  OpenPartialHomeomorph X Z
+OpenPartialHomeomorph.trans_source.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  (e.trans e').source = e.source ∩ ↑e ⁻¹' e'.source
+Homeomorph.toOpenPartialHomeomorph_source.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : X ≃ₜ Y) : e.toOpenPartialHomeomorph.source = univ
+Homeomorph.toOpenPartialHomeomorph.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ₜ Y) : OpenPartialHomeomorph X Y
+Homeomorph.prodAssoc.{u, v, u_2} (X : Type u) (Y : Type v) (Z : Type u_2) [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] : (X × Y) × Z ≃ₜ X × Y × Z
+Complex.equivRealProdCLM : ℂ ≃L[ℝ] ℝ × ℝ
+Complex.equivRealProdCLM.symm : (ℝ × ℝ) ≃L[ℝ] ℂ
+ContinuousLinearEquiv.toHomeomorph.{u_1, u_2, u_4, u_5} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_5} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₁ M₁]
+  [Module R₂ M₂] (e : M₁ ≃SL[σ₁₂] M₂) : M₁ ≃ₜ M₂
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+Homeomorph.refl.{u_4} (X : Type u_4) [TopologicalSpace X] : X ≃ₜ X
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-002-ambient-manifold/dev/probe/Check.lean:32:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.secondCountableTopology`
+QuotientAddGroup.isOpenMap_coe.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G] [SeparatelyContinuousAdd G]
+  {N : AddSubgroup G} : IsOpenMap QuotientAddGroup.mk
+QuotientAddGroup.mk_surjective.{u_1} {α : Type u_1} [AddGroup α] {s : AddSubgroup α} :
+  Function.Surjective QuotientAddGroup.mk
+Real.Angle : Type
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-002-ambient-manifold/dev/probe/Check.lean:41:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SecondCountableTopology (AddCircle (2 * Real.pi))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=0 secs=18 run=002-Check
