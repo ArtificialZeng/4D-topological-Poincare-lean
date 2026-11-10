@@ -138,3 +138,37 @@ in 011.
 Not claimed: the four-dimensional design, disjointness of the disks as sets (it needs the spatial facts of
 SPEC §7 together with items 3 and 4), the decomposition, shrinking, standardness, DET, Poincaré.
 Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5b-1: the placement of the capsules (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealPlacement_holds : idealPlacementTarget`. Target frozen in `b99e391f9` before the proof.
+
+The disk of the tube `q ++ [st]` is the model capsule placed by `placeMap q st = pathMap q ∘ outer st`, where
+`outer st` is the part of the step chart after the tube chart.
+
+1. `stepMap st p = outer st (tubeChart (twistH (gaugeH st.s p)))`.
+2. `placeMap q st '' coreTube st.s r = pathMap (q ++ st :: r) '' stageT`: the tubes that `idealDiskHeights_holds`
+   speaks about in the capsule frame are the design tubes below `q ++ [st]`.
+3. `outer st` carries the core solid torus of radius `17/64`, the model capsule and every `coreTube st.s r` into the
+   sub-solid-torus `subTorus st = S¹ × closedBall (childA st.k) (childC · 17/64)`.
+4. `subTorus st` lies in the open parent tube; two steps with the same valence and different ports have disjoint
+   sub-solid-tori.
+5. Every path map is continuous on the frame, maps the open tube into itself and is open on open subsets of it.
+6. The lifted capsule disk lies over the core solid torus of radius `1/4`; the lifted placement `lift4 (placeMap q
+   st)` is injective on the lift of `outer st ⁻¹' (open tube)`; a flat lifted disk is carried to a flat 2-cell
+   (`IsFlatTwoCell.image_of_openOn` of the October prototype).
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealPlacementTarget (frozen) | `-001` | 0 | empty |
+| IdealPlacement | `-001` | 0 | empty |
+| AuditIdealPlacement | `-001` | 0 | gate and axioms output only |
+
+Audit: 44 owned declarations std3 and safe; exact frozen type; 21 consumed names pinned; 24 consumption checks.
+Probes 014–017 archived: 015 failed on two `congrArg` elaborations and had one unused binder, fixed in 016.
+
+Not claimed: disjointness of the placed disks, holes, nullity, the decomposition, shrinking, standardness, DET,
+Poincaré. Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
