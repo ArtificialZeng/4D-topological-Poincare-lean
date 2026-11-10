@@ -1,0 +1,49 @@
+IdealDiskFamily.lean:44:55: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+IdealDiskFamily.lean:262:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun e p => (diskData P ρ e p).2) e p ((hatchHomeo h) z)
+in the target expression
+  tolOf P ρ (e ++ w ++ [d]) / 4 + tolOf P ρ (e ++ w ++ [d]) / 4 < |(diskData P ρ e p).2 ((hatchHomeo h) z) - y|
+
+case refine_2
+P : List Bool → Set (List Step)
+hP : IsPathDesign P
+ρ : List Bool → ℝ
+hρ : ∀ (e : List Bool), 0 < ρ e
+hsep :
+  ∀ (e w : List Bool) (d : Bool),
+    ∀ p ∈ P e,
+      ∀ r ∈ relBelow P e p w,
+        ∀ (h : Bool) (z : ℂ),
+          ‖z‖ ≤ 2 →
+            spanMap ((hatchHomeo h) z) ∈ coreTube (lastSign p) r →
+              OnWord e w ((diskData P ρ e p).2 ((hatchHomeo h) z)) →
+                ∀ y ∈ closedGap (e ++ w ++ [d]),
+                  tolOf P ρ (e ++ w ++ [d]) / 4 + tolOf P ρ (e ++ w ++ [d]) / 4 <
+                    |(diskData P ρ e p).2 ((hatchHomeo h) z) - y|
+e w : List Bool
+d : Bool
+p : List Step
+hp : p ∈ P e
+r : List Step
+hr : r ∈ relBelow P e p w
+h : Bool
+z : ℂ
+hz : ‖z‖ ≤ 2
+hcore : spanMap ((hatchHomeo h) z) ∈ coreTube (lastSign p) r
+hon : OnWord e w ((fun e p => (diskData P ρ e p).2) e p ((hatchHomeo h) z))
+p' : List Step
+hp' : p' ∈ P (e ++ w ++ [d])
+x' : ℝ × ℝ
+heq : (fun e p => (diskData P ρ e p).2) e p ((hatchHomeo h) z) = (fun e p => (diskData P ρ e p).2) (e ++ w ++ [d]) p' x'
+y : ℝ
+hy : y ∈ closedGap (e ++ w ++ [d])
+hyd : |(diskData P ρ (e ++ w ++ [d]) p').2 x' - y| < tolOf P ρ (e ++ w ++ [d]) / 4 + tolOf P ρ (e ++ w ++ [d]) / 4
+h1 : tolOf P ρ (e ++ w ++ [d]) / 4 + tolOf P ρ (e ++ w ++ [d]) / 4 < |(diskData P ρ e p).2 ((hatchHomeo h) z) - y|
+⊢ False
+
+exit=1 killed=None peak_rss_kb=3821968 secs=6 run=010-IdealDiskFamily

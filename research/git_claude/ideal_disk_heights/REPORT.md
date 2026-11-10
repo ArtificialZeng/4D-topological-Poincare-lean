@@ -96,3 +96,45 @@ direct induction), 007 failed on a wrong module name in a pin of the gate (`stag
 `WhiteheadSpanningDiskSlice`).
 
 Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5a: the heights of all disks of a path design (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDiskFamily_holds : idealDiskFamilyTarget`. Target frozen in `04e12c864` before the proof.
+
+For every path design `P` and every positive tolerance `ρ : List Bool → ℝ` there are `ε κ : List Bool → ℝ` and, for
+every word `e` and path `p`, a width `W e p` and a height `θ e p` with:
+
+1. `0 < ε e`, `0 < κ e`, `ε e + κ e ≤ ρ e`;
+2. for every `p ∈ P e` the full one-disk package:
+   `IsDiskHeight e (lastSign p) (relBelow P e p) (ε e) (κ e) (W e p) (θ e p)` (the predicate is literally the
+   conclusion of `idealDiskHeightsTarget`; the gate checks that `exists_isDiskHeight` is that theorem);
+3. **separation from the ancestors**: a hatch point of the disk of `(e, p)` in a tube below `p` over `e ++ w`, with
+   height on the word `w`, has its height more than `ε e' + κ e'` away from the closed gap of `e' = e ++ w ++ [d]`,
+   and that height differs from every height of every disk over `e'`;
+4. every height of a disk over `e` is less than `ε e + κ e` away from the closed gap of `e`.
+
+This is the outer induction of Freedman 1982, pp. 408–409, as a statement about heights. The disks over a word are
+chosen after the disks over its proper prefixes, with `ε = κ` a quarter of a tolerance that is at most `ρ e` and at
+most the clearances (item 4 of the one-disk theorem) of all disks over the proper prefixes.
+
+Construction: `clr` and `tolv` are chosen numbers that are positive whether or not their defining property is
+satisfiable, so `diskData` is a plain well-founded recursion on the word length (`WellFounded.fix`, unfolded once by
+`diskData_eq`); the properties are proved afterwards without induction.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDiskFamilyTarget (frozen) | `-001` | 0 | empty |
+| IdealDiskFamily | `-001` | 0 | empty |
+| AuditIdealDiskFamily | `-001` | 0 | gate and axioms output only |
+
+Audit: 39 owned declarations std3 and safe; exact frozen type; eleven consumed names pinned; twenty consumption
+checks, among them `diskData` on `WellFounded.fix` and `exists_isDiskHeight` on `idealDiskHeights_holds`. Probes
+009–013 archived: 010 failed on a rewrite with an unreduced beta-redex and had one unused hypothesis, both fixed
+in 011.
+
+Not claimed: the four-dimensional design, disjointness of the disks as sets (it needs the spatial facts of
+SPEC §7 together with items 3 and 4), the decomposition, shrinking, standardness, DET, Poincaré.
+Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
