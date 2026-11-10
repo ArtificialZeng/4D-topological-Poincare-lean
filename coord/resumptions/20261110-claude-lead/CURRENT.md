@@ -103,7 +103,7 @@ Weighted engineering estimate ≈ 62%. The weights are not difficulty; the unpro
 
 ### 5a. Changes since takeover (lead's assessment, 2026-11-10 afternoon)
 
-Only row 10 moved. Lead's estimate for row 10: 15% → about 22%; the weighted total stays at about 63%.
+Only row 10 moved. Lead's estimate for row 10: 15% → about 30% (the whole of Freedman §6 for path designs is proved: `idealDisks_holds`); the weighted total is about 65%. The top of the chain also moved: a terminal for the Morse realization's own `U` (`originalRealizationTerminal_holds`, scope `research/git_claude/top_chain_terminal`).
 
 - Done today on the `α` side (Freedman §6, the design in the standard handle), all proved in official Lean 4.35.0
   with the three standard axioms, on `agent/claude` and integrated here: the ideal one-step chart and its clean
