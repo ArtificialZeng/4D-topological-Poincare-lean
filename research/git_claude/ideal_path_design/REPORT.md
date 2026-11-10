@@ -32,3 +32,31 @@ Probes 001–005 archived (002: a name clash with `stepScale_bounds` of `IdealCl
 variables).
 
 Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
+
+## P3 — the hatch pieces of a tube in the capsule plane: PROVED
+
+`idealHatchPieces_holds : idealHatchPiecesTarget` (official Lean 4.35.0; std3). Target frozen in `ace6758be`.
+
+For a tube whose last step has the sign bit `s`, and each hatch `h` of its accepted model capsule:
+
+- the hatch point is `spanMap (hatchHomeo h z) = tubeChart ((c_h : Angle), z)`; in the tube's own ideal parameters
+  it is `hatchPoint s h z`, on the meridian disk at `hatchGood h + idealShift` (`15π/8` low, `7π/8` high), with the
+  same norm;
+- a hatch point lies in `coreTube s r` (the tube of the relative path `r`, in the core frame) iff its coordinate lies
+  in a hatch disk `hatchDisk s h r β`, `β ∈ anglesFrom r.length (hatchGood h)`;
+- each such hatch disk is `closedBall c (2 · pathScale r)`, and the same centre gives the open disk;
+- hatch disks of one path at different reached angles are disjoint; hatch disks of sibling paths are disjoint;
+- a hatch disk of a longer path lies in the open disk of each head; the empty path gives the whole hatch.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealHatchPiecesTarget (frozen) | `-001` | 0 | empty |
+| IdealHatchPieces | `-001` | 0 | empty |
+| AuditIdealHatchPieces | `-001` | 0 | gate and axioms output only |
+
+Audit: 29 owned declarations std3 and safe; exact frozen type; ten consumed names pinned; nine consumption checks.
+Probes 006–009 archived (007: one membership pattern unpacked at the wrong level).
+
+`environment/build.py`: the allow-list was extended for the P3 and P4b modules; nothing else changed.
+
+Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
