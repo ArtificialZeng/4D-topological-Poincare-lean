@@ -97,3 +97,12 @@ Not claimed:
 - all-depth shrinking, survival, singletons, Casson standardness, DET and Poincaré.
 
 The original theorem remains INCOMPLETE.
+
+## Corrections (2026-11-10, from the independent raw review `RAW_REVIEW.md`)
+
+- "appended VERBATIM": the code of root's block is verbatim; four comment lines were added between its conjuncts.
+- "the generator asserts that it is a substring of the new file": there is no such assertion in
+  `dev/gen_targets.py`. The property holds by construction and was verified by the reviewer byte for byte.
+- The arctan bound used is the project lemma `Poincare4D.ActualTypeIIRamifiedHatch.abs_arctan_le`.
+- The raw review was done by an independent reviewer commissioned by the lead, not by Codex root (idle since
+  2026-11-07; leadership changed on 2026-11-10, integration `b22d0634e`).
