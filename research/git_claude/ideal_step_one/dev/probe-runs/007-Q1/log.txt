@@ -1,0 +1,66 @@
+Q1.lean:5:8: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.directed_iInter`
+@Poincare4D.BingShrinking.exists_homeomorph_glue_rel : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MetricSpace Y] {π : X → Y},
+  Continuous π →
+    Function.Surjective π →
+      IsClosedMap π →
+        ∀ {K : Set X},
+          Poincare4D.BingShrinking.SupportedIn π K →
+            ∀ {A : Set X},
+              Poincare4D.BingShrinking.NearHomeomorphismRel (Poincare4D.BingShrinking.restrictPiece π K)
+                  {x | ↑x ∈ frontier K ∨ ↑x ∈ A} →
+                ∀ {ε : ℝ}, 0 < ε → ∃ h, (∀ (x : X), dist (h x) (π x) < ε) ∧ (∀ x ∉ K, h x = π x) ∧ ∀ x ∈ A, h x = π x
+Q1.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BingShrinking.Whitehead.isClosedMap_of_modulus`
+@Poincare4D.BingShrinking.nearHomeomorphismRel_restrictPiece_off : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : MetricSpace X] [inst_1 : MetricSpace Y] {π : X → Y},
+  Continuous π →
+    ∀ {T : ℕ → Set X},
+      Poincare4D.BingShrinking.DefiningSequenceData π T →
+        (∀ (i : ℕ), T (i + 1) ⊆ T i) →
+          ∀ {A : Set X},
+            Poincare4D.BingShrinking.ShrinksInside T A →
+              ∀ {C : Set X},
+                IsCompact C →
+                  (∀ (i : ℕ), T i ⊆ C) →
+                    ∀ (m : ℕ),
+                      Poincare4D.BingShrinking.NearHomeomorphismRel (Poincare4D.BingShrinking.restrictPiece π C)
+                        {x | ↑x ∈ A ∨ ↑x ∉ T m}
+@Poincare4D.BingShrinking.SupportedIn : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → (X → Y) → Set X → Prop
+structure Poincare4D.BingShrinking.SupportedIn.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MetricSpace X] (π : X → Y)
+  (K : Set X) : Prop
+number of parameters: 5
+fields:
+  Poincare4D.BingShrinking.SupportedIn.isCompact : IsCompact K
+  Poincare4D.BingShrinking.SupportedIn.saturated : ∀ x ∈ K, π ⁻¹' {π x} ⊆ K
+  Poincare4D.BingShrinking.SupportedIn.singleton_of_notMem : ∀ x ∉ K, ∀ (x' : X), π x' = π x → x' = x
+constructor:
+  Poincare4D.BingShrinking.SupportedIn.mk.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MetricSpace X] {π : X → Y}
+    {K : Set X} (isCompact : IsCompact K) (saturated : ∀ x ∈ K, π ⁻¹' {π x} ⊆ K)
+    (singleton_of_notMem : ∀ x ∉ K, ∀ (x' : X), π x' = π x → x' = x) : Poincare4D.BingShrinking.SupportedIn π K
+@Poincare4D.BingShrinking.Whitehead.exists_finiteCollapse : ∀ {X : Type u_1} [inst : MetricSpace X] (l : List (Set X)),
+  (∀ C ∈ l, IsCompact C) →
+    (∀ C ∈ l, C.Nonempty) →
+      List.Pairwise Disjoint l →
+        ∃ Y _inst π,
+          LipschitzWith 1 π ∧
+            Function.Surjective π ∧
+              (∀ (x y : X), π x = π y ↔ x = y ∨ ∃ C ∈ l, x ∈ C ∧ y ∈ C) ∧
+                ∀ (x y : X), ∀ r ≤ dist x y, (∀ C ∈ l, r ≤ Metric.infDist x C) → r ≤ dist (π x) (π y)
+@List.Pairwise.imp_of_mem : ∀ {α : Type u_1} {l : List α} {R S : α → α → Prop},
+  (∀ {a b : α}, a ∈ l → b ∈ l → R a b → S a b) → List.Pairwise R l → List.Pairwise S l
+@Finite.isClosed_biUnion : ∀ {X : Type u_1} {α : Type u_2} [inst : TopologicalSpace X] {s : Set α} {f : α → Set X},
+  s.Finite → (∀ i ∈ s, IsClosed (f i)) → IsClosed (⋃ i ∈ s, f i)
+@Finite.isCompact_biUnion : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] {s : Set ι} {f : ι → Set X},
+  s.Finite → (∀ i ∈ s, IsCompact (f i)) → IsCompact (⋃ i ∈ s, f i)
+@PiCountable.min_dist_le_dist_pi : ∀ {ι : Type u_1} [inst : Encodable ι] {F : ι → Type u_2}
+  [inst_1 : (i : ι) → PseudoMetricSpace (F i)] (x y : (i : ι) → F i) (i : ι),
+  min (2⁻¹ ^ Encodable.encode i) (dist (x i) (y i)) ≤ dist x y
+@Metric.infDist_le_infDist_of_subset : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {s t : Set α} {x : α},
+  s ⊆ t → s.Nonempty → Metric.infDist x t ≤ Metric.infDist x s
+@IsPreconnected.subset_connectedComponentIn : ∀ {α : Type u_1} [inst : TopologicalSpace α] {s : Set α} {x : α}
+  {F : Set α}, IsPreconnected s → x ∈ s → s ⊆ F → s ⊆ connectedComponentIn F x
+@Poincare4D.BingShrinking.NearHomeomorphismRel.mono_set : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MetricSpace Y] {f : X → Y} {A B : Set X},
+  Poincare4D.BingShrinking.NearHomeomorphismRel f A → B ⊆ A → Poincare4D.BingShrinking.NearHomeomorphismRel f B
+
+exit=1 killed=None peak_rss_kb=3040592 secs=17 run=007-Q1

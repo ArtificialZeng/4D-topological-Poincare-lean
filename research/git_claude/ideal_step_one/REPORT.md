@@ -92,5 +92,80 @@ charted `localTube` (the standard level tube over the levels `[-1/32, 0]`, the l
 
 Probe runs (not evidence): `005` failed (one `ring` step with an inverse of a sum), `006` passed.
 
-Not claimed: the decomposition space and its quotient map (I5c), control relative to the disks (Lemma 8.1), Steps 2–3,
-Theorem 8.1, standardness, DET, Poincaré. The original theorem is INCOMPLETE.
+## I5c. Step 1: the decomposition space and the approximation (`idealStepOne_holds`)
+
+**Proved**: `pieceQuotient_holds : pieceQuotientTarget` (general topology, namespace `Poincare4D.PieceQuotient`) and
+`idealStepOne_holds : idealStepOneTarget`. Both targets were reviewed by an independent agent before any proof was
+officially compiled (`REVIEW-I5C-20261110.md`, PASS_WITH_SCOPE); two minor findings changed the targets (revision 2,
+`f2dcc1956`; the revision 1 hashes are kept in `TARGET_FREEZE.rev1.sha256`).
+
+### Statements
+
+*Piece systems.* Index sets `S n` and pieces `K a`: at every depth finitely many compact connected pairwise disjoint
+pieces, each piece of the next depth in a piece of the present depth. A quotient map of the piece system
+(`IsPieceQuotient`) is a continuous closed surjection with `π x = π y` exactly if `x = y` or `x`, `y` lie in one
+piece at every depth. For every piece system in a metric space:
+
+1. a quotient map onto a metric space exists;
+2. for every quotient map `π` onto a metric space: the stages are a defining sequence (`DefiningSequenceData`); the
+   fibre of a point of the intersection of the stages is its component there, other fibres are points; `π` is a
+   quotient map of every other piece system with the same intersection of the stages; and if the stages shrink
+   relative to `A` (`ShrinksInside`), then for every `m` and `ε > 0` there is a homeomorphism onto the quotient
+   within `ε` of `π` which agrees with `π` off the stage of depth `m` and on `A`.
+
+*Step 1.* `IsStepOneMap P π`: `π` is a quotient map of the pieces of the path design `P` (Freedman's `α₁`). For
+every path design: a Step 1 map onto a metric space exists; and for every Step 1 map `π : Ambient → Q`: the stages
+`stage4 P` are a defining sequence; the fibres are the components of `⋂ₙ stage4 P n` (the elements of Wh) and points;
+for every `m` and `ε > 0` there is a homeomorphism `Ambient ≃ₜ Q` within `ε` of `π` which agrees with `π` off
+`stage4 P m`. This is "`α₁` is ABH" (Freedman p. 427, Step 1), with compact support in any stage.
+
+### Proof
+
+- `PieceQuotient.lean` repeats the October proofs of the design quotient for an abstract piece system:
+  `definingSequenceData_of_pieceSystem` (smallness by a sequence argument in the compact stage of depth 0);
+  the quotient as the range of the product of the finite collapses of all depths (`exists_finiteCollapse`), closed
+  by the metric lower bound of the depth-0 collapse (`isClosedMap_of_modulus`); `fibre_eq_component` with
+  `isPreconnected_iInter_nat` (a decreasing intersection of compact connected sets is connected; not in this
+  Mathlib); the approximation from `nearHomeomorphismRel_restrictPiece` for the stages from depth `m` on, glued
+  along the stage of depth `m` by `exists_homeomorph_glue_rel`.
+- `IdealStepOne.lean`: the pieces `piece4 e p`, `p ∈ P e`, are a piece system (I5a); the stages shrink (I5b).
+
+## I5d. The elements of Wh, the disks and the holes (`idealWhDisks_holds`)
+
+**Proved**: `idealWhDisks_holds : idealWhDisksTarget`. Target frozen in `f2dcc1956` before the proof. This leaf
+answers finding 3 of the review of the P5 chain: `idealDiskLimit_holds` speaks about the sets `limitSet t sel`, which
+are decomposition elements only when `t` is no gap endpoint.
+
+For every path design: (1) two points of one element have the same height; (2) an element which meets the closed
+hole of `(u, q)`, `q ∈ P u`, lies in it. For every disk family whose tolerance is smaller than the gap widths (no
+empty paths): (3) a point of all stages whose height lies in a closed gap is on no disk; (4) two points of one
+element which both lie on disks are equal. Items (3), (4) are Freedman's §6 (3)–(4) for all elements of Wh,
+including those at gap endpoints (which lie in the faces of the closed holes and meet no disk).
+
+Proof: the pieces through a point form a chain, nested in word and path (`chain_step`, `exists_chain`); the padded
+cells of the chain have length `(6/5)(1/3)^n` (`same_height`); a height in the closed gap of `u` forces the word of
+depth `|u|` to be `u` (`chain_word`), so the point is in the closed hole of its tube, which the other disks miss and
+the own disk meets only in its boundary longitude at the gap centre (`no_disk_at_gap`, from `idealDiskHoles_holds`);
+otherwise the height is on the words of the chain at every depth and the element lies in a `limitSet`
+(`one_disk_point`, from `idealDiskLimit_holds`).
+
+### Receipts (I5c, I5d)
+
+| Module | Official | Result |
+|---|---|---|
+| `PieceQuotientTarget` | `-001` (revision 1), `-002` (revision 2) | exit 0 |
+| `IdealStepOneTarget` | `-001` (revision 1), `-002` (revision 2) | exit 0 |
+| `IdealWhDisksTarget` | `-001` | exit 0 |
+| `PieceQuotient` | `-001` | exit 0, no warning |
+| `AuditPieceQuotient` | `-001` | exit 0: exact frozen type; 67 owned declarations safe, standard axioms; pinned names; consumption checks |
+| `IdealStepOne` | `-001` | exit 0, no warning |
+| `AuditIdealStepOne` | `-001` | exit 0: exact frozen type; 13 owned declarations; pinned names; consumption; axioms of `pieceQuotient_holds`, I5a, I5b re-checked |
+| `IdealWhDisks` | `-001` | exit 0, no warning |
+| `AuditIdealWhDisks` | `-001` | exit 0: exact frozen type; 17 owned declarations; pinned names; consumption; axioms of the limit, holes and stages theorems re-checked |
+
+Probe runs (not evidence) `007`–`026` are kept in `dev/probe-runs/`; `007` (a lemma name check) and `016` (an unused
+hypothesis) had findings, the others passed.
+
+Not claimed: control relative to the disks (Lemma 8.1), flatness of the images of the disks in the decomposition
+space, Steps 2–3, Theorem 8.1, the comparison with the tubes of an actual Casson handle, standardness, DET,
+Poincaré. The original theorem is INCOMPLETE.
