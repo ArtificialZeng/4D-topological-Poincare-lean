@@ -112,3 +112,37 @@ actually needed), then H8 (the largest explicit construction), then H4, H7, H9, 
   Bing criterion (`nearHomeomorphismRel_of_shrinkableRel`) on `X_c` instead of `ShrinksInside`.
 * Type III (the central 4-cell) and the attaching region are not in the model at all; they belong to the adapter
   between the model and the handle (plan row I2).
+
+## 6. Correction to §3 (lead, 2026-11-10, found while preparing H8; before the route review arrived)
+
+**§3 as written is wrong in one point.** With the level copies crushed only in slabs `|t - c_±| ≤ η`, the quotient
+`X_mod` is NOT a cone on `S³ / (Wh₊ ⊔ Wh₋)` near the image of the hole: at the inner level `c₊ - η` the same
+transition between crushed and uncrushed levels reappears that the face had (the lines over the points of one
+continuum merge), so no cone structure passes through it. Freedman's Stage 2 (p. 430) uses the product structure
+on the WHOLE of `α₁(B) - ∂α₁(d)` (Addendum C on a half-open product), not on a slab.
+
+Corrected model. Let `κ : N°/D ≃ Cone°(∂N)` be a cone structure on a neighbourhood of `B ∪ D` after crushing the
+one disk `D`, in which `B` is a closed star (`B/∂D` is the closed cone on the solid torus
+`T = ∂B - (open neighbourhood of the longitude)`, which contains the two end faces; Freedman: "the closed cone on
+`S¹ × D²` with two disjoint generalized Whitehead decompositions divided out at the base"). Let `𝒲` be the
+decomposition of `∂N` given by the radial images of the continua of the two faces. Then
+
+* `𝒢_mod`: `D` and all radial copies `κ⁻¹ (Δ × {λ})`, `Δ ∈ 𝒲`, for ALL normalized radii `0 < λ ≤ λ₁`
+  (`λ = 1` on `∂B`, `λ₁ > 1`). Near the apex the radial copies are small, so the relation is closed.
+* `X_mod` is, for radii `< λ₁`, the cone on `∂N / 𝒲`, and `E_mod` is the closed star over the image of `T`.
+* (C′) is as before but in cone coordinates: the "level" is the normalized radius, the charts are
+  (Step 1 chart of a sub-tube of a face) × (radius window) composed with the radial parametrization
+  `(v, λ) ↦ κ⁻¹ (z(v), λ q_B (z(v)))` of the cone over the face. The windows avoid `λ = 1`; tapering is needed
+  towards the face (`λ → 1`, both sides) and towards the apex (`λ → 0`, where everything is small).
+  Verticality of the rays near the faces is NOT needed.
+* (M) reduces to: a cone structure `κ` on `N°/D` in which `B` is a closed star with a continuous positive radius
+  on the directions of `T` ("the hole with its disk is a red blood cell, recursively star-like"). Plan: (M1) the
+  round model `D_std = {|u| ≤ 1, v = 0}`, `B_std = {(|u| - 2)² + |v|² ≤ 1}` in `ℂ²`, where the rays are the segments
+  to the nearest point of the convex disk and `B_std` is a union of such segments (its normal cross-sections are
+  round balls through the edge point); (M2) a homeomorphism of triples from a neighbourhood of `B ∪ D` in the
+  capsule frame onto the round model, built on the October flat chart `flatChart` of the lifted spanning disk
+  (`WhiteheadSpanningDiskFlat.lean`), in whose coordinates the hole is `{|ζ ∓ 1| ≤ ρ(s)} × [c₋ - m, c₊ - m]`
+  along the sides because `boxHeight` vanishes near the edge of the spanning domain.
+
+Leaves H3, H6, H8 of §4 are to be read with this correction; H1, H2, H5 and the conditional assembly are not
+affected.
