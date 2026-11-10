@@ -137,7 +137,7 @@ as revision 2 of the targets). Records: plan §4b.
 
 ### 5c. Changes since §5b (lead's assessment, 2026-11-10 night)
 
-Row 10 only: about 36% → about 42%. Lemma 8.1 is proved for the ideal path design, and Step 2 is prepared:
+Row 10 only: about 36% → about 45%. Lemma 8.1 and Steps 1–2 on a compact core are proved for the ideal path design:
 
 - `slice_unclasp`: a model move fixing a whole meridional slice, the stage criterion with a fixed slice, the angular
   reparametrization (`sliceMove_holds`, `sliceStages_holds`, `angleShift_holds`).
@@ -145,14 +145,17 @@ Row 10 only: about 36% → about 42%. Lemma 8.1 is proved for the ideal path des
 - `ideal_lemma81`: `diskShrink_holds` (the stages shrink relative to every disk with separated hatch pieces) and
   `idealLemma81_holds` (the image of the disk in the Step 1 quotient is a flat 2-cell).
 - `ideal_step_two`: generic compact quotients (`compactQuotient_holds`), star-like charts in subspaces
-  (`starLikeSubtype_holds`), nullity/disjointness/injectivity for the images of the disks (`idealDiskNull_holds`);
-  the target for Steps 1–2 on a compact core is frozen and under review, its proof compiles in a probe.
-- Three independent pre-proof reviews were run and recorded today (slice targets, I6a targets, Step 2 targets —
-  the last still running); the I6a review changed the target (redundant depth functions removed).
+  (`starLikeSubtype_holds`), nullity/disjointness/injectivity for the images of the disks (`idealDiskNull_holds`),
+  the compact core (`idealCore_holds`) and Steps 1–2 on it (`idealStepTwo_holds`: the disk quotient `α₂` exists and
+  is approximable by homeomorphisms relative to any closed set missing the disk images).
+- Three independent pre-proof reviews were run and recorded today (slice targets, I6a targets, Step 2 targets);
+  two of them changed a target before its proof was compiled (redundant depth functions removed; relative sets
+  generalized and the core facts frozen as a statement).
 
-Next in row 10: official compile of Steps 1–2 on the core after the review; then Step 3 (plan §4b, row I6c: Theorem
-7.4 along a Cantor branch, Addenda C and E, mapping cylinder charts) — the largest remaining piece of the `α` side;
-then the assembly and the adapter I2. Rows 8, 11–14 unchanged. **The original theorem is INCOMPLETE.**
+Next in row 10: Step 3 (route specification `claude/research/git_claude/ideal_step_three/SPEC.md`: star-like charts
+of the crushed holes through a model decomposition — a relative Addendum E, Theorem 7.4 with Addendum C as a
+statement about pairs, an explicit red blood cell chart) — the largest remaining piece of the `α` side; then the
+assembly and the adapter I2. Rows 8, 11–14 unchanged. **The original theorem is INCOMPLETE.**
 
 Row 10 in more detail is the lane map `claude/research/git_claude/actual_design_decomposition/SPEC.md` (S0–S12):
 S1–S4 and the S9 tools are done; S10 (Edwards, Theorem 8.1) is in progress through the Type-II chain; S5–S8, the S11
