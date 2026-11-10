@@ -86,7 +86,7 @@ Only `Wh_±` as abstract closed decompositions of the solid torus enter (M); the
 
 | Leaf | Content | Depends on |
 |---|---|---|
-| H1 | holes in the quotients: `α₁ B_i` pairwise disjoint, saturated, null; `E_i` pairwise disjoint, closed, null; the quotient `α₃` exists | `closedHole_saturated`, `hole_disjoint`, `idealDiskNull_holds`, `compactQuotient_holds` |
+| H1 | holes in the quotients: `α₁ B_i` pairwise disjoint, saturated (nullity before `α₂` is NOT claimed; correction after `REVIEW-H1H2-20261110.md`, NOTE 3); `E_i` pairwise disjoint, closed, null; the quotient `α₃` exists | `closedHole_saturated`, `hole_disjoint`, `idealDiskNull_holds`, `compactQuotient_holds` |
 | H2 | the 3-dimensional decomposition `Wh_c` of a tube along a Cantor branch as a closed relation; the face levels of a hole are such branches (`c₊`: address `e,1,0,0,…`; `c₋`: `e,0,1,1,…`) | `IsPathDesign`, `wordMap` |
 | H3 | `X_c`, `X_mod`, the maps `a`, `b` | `compactQuotient_holds` |
 | H4 | (E′): relative shrinking of the continua off the face levels and of the other disks, fixing `B_i` | Step 1 and Step 2 machinery; a version of `ShrinksInside` with infinitely many pieces accumulating at the face |

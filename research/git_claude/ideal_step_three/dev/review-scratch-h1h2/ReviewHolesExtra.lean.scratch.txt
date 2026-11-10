@@ -1,0 +1,35 @@
+import IdealHolesTarget
+import IdealStages
+import ReviewHoles
+
+/-!
+Reviewer's scratch: the clause listed in `SPEC.md` §4 row H1 but absent from the frozen `idealHolesTarget` —
+the images of the closed holes in the Step 1 quotient `Q` (before `α₂`) form a null family.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewH1x
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+
+theorem hole_null_Q (P : List Bool → Set (List Step)) (hP : IsPathDesign P)
+    {Q : Type} [MetricSpace Q] (π : Ambient → Q) (hπ : IsStepOneMap P π) (δ : ℝ) (hδ : 0 < δ) :
+    {i : List Bool × List Step | i.2 ∈ P i.1 ∧
+      ∃ x ∈ closedHole i.1 i.2, ∃ x' ∈ closedHole i.1 i.2, δ ≤ dist (π x) (π x')}.Finite := by
+  obtain ⟨i₀, hi₀⟩ := ReviewH1.hole_small hP hπ hδ
+  have hfin : (⋃ n ∈ Finset.range i₀, {i : List Bool × List Step | i.1.length = n ∧ i.2 ∈ P i.1}).Finite :=
+    Set.Finite.biUnion (Finset.finite_toSet _) fun n _ => (idealStages_holds P hP).2.2.2.2.2.2.2 n
+  refine hfin.subset ?_
+  rintro ⟨e, p⟩ ⟨hp, x, hx, x', hx', hd⟩
+  refine mem_iUnion₂.2 ⟨e.length, ?_, rfl, hp⟩
+  rw [Finset.mem_range]
+  by_contra hlt
+  exact absurd hd (not_le.2 (hi₀ e (not_lt.1 hlt) p hp x hx x' hx'))
+
+end ReviewH1x
+
+#print axioms ReviewH1x.hole_null_Q

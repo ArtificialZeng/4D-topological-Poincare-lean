@@ -1,0 +1,58 @@
+import BranchWhTarget
+import PieceSmallTarget
+import IdealPathDesign
+import ReviewBranchWh
+import ReviewBranchExtra
+
+/-!
+Reviewer's scratch: the sub-system below ONE tube `p ∈ P e` has the tube of `p` as its stage of depth `0`, and
+it is the system to which the (later frozen) generic `pieceSmallTarget` applies for a map that crushes the face
+continua of ONE hole only. Typecheck of that instantiation; nothing about any particular map is proved.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewH2y
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.PieceQuotient (IsPieceSystem SamePiece pieceStage)
+open ReviewH2 ReviewH2x
+
+variable {P : List Bool → Set (List Step)}
+
+theorem pieceStage_below_zero (hP : IsPathDesign P) (e : List Bool) {p : List Step} (hp : p ∈ P e)
+    (a : ℕ → Bool) : pieceStage (belowIdx P e p a) tube3 0 = tube3 p := by
+  ext x
+  unfold pieceStage
+  simp only [mem_iUnion, exists_prop]
+  constructor
+  · rintro ⟨p', ⟨hp', hpp'⟩, hx⟩
+    rw [branchWord_zero, List.append_nil] at hp'
+    have h : p = p' := (idealPathDesign_holds.1 P hP).2.1 e p hp p' hp' hpp'
+    rw [h]
+    exact hx
+  · intro hx
+    refine ⟨p, ⟨?_, List.prefix_refl p⟩, hx⟩
+    rw [branchWord_zero, List.append_nil]
+    exact hp
+
+/-- The instantiation of `pieceSmallTarget` that one hole uses: continuity is asked on `Λ × tube3 p` only, and
+constancy on the classes of the sub-system below `p` only. -/
+theorem pieceSmall_below (hsmall : Poincare4D.PieceSmall.pieceSmallTarget) (hP : IsPathDesign P)
+    (e : List Bool) {p : List Step} (hp : p ∈ P e) (a : ℕ → Bool)
+    {Λ : Type} [TopologicalSpace Λ] [CompactSpace Λ] {Y : Type} [PseudoMetricSpace Y]
+    (f : Λ × (Real.Angle × ℂ) → Y) (hf : ContinuousOn f ((univ : Set Λ) ×ˢ tube3 p))
+    (hconst : ∀ (l : Λ) (x y : Real.Angle × ℂ), (∀ n : ℕ, SamePiece (belowIdx P e p a) tube3 n x y) →
+      f (l, x) = f (l, y)) (ε : ℝ) (hε : 0 < ε) :
+    ∃ n : ℕ, ∀ n' : ℕ, n ≤ n' → ∀ q ∈ belowIdx P e p a n', ∀ x ∈ tube3 q, ∀ y ∈ tube3 q, ∀ l : Λ,
+      dist (f (l, x)) (f (l, y)) < ε := by
+  refine hsmall (belowIdx P e p a) tube3 (isPieceSystem_below hP e hp a) f ?_ hconst ε hε
+  rw [pieceStage_below_zero hP e hp a]
+  exact hf
+
+end ReviewH2y
+
+#print axioms ReviewH2y.pieceStage_below_zero
+#print axioms ReviewH2y.pieceSmall_below

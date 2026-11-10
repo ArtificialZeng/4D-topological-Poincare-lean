@@ -1,0 +1,221 @@
+import IdealHolesTarget
+import IdealStepTwo
+import IdealWhDisks
+import IdealDiskHoles
+import IdealStages
+import IdealStepOne
+import IdealPathDesign
+import MixedStages
+import CompactQuotient
+
+/-!
+Reviewer's scratch proof of the frozen `idealHolesTarget` (leaf H1). Independent of the lead's draft.
+Uses only officially compiled upstream modules.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewH1
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece DefiningSequenceData)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+open Poincare4D.CompactQuotient (FamilyRel compactQuotient_holds)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint closedGap closedGap_pairwise_disjoint)
+
+section
+variable {P : List Bool → Set (List Step)}
+
+theorem hole_disjoint' (hP : IsPathDesign P) {e e' : List Bool} {p p' : List Step} (hp : p ∈ P e)
+    (hp' : p' ∈ P e') (hne : e ≠ e' ∨ p ≠ p') : Disjoint (closedHole e p) (closedHole e' p') := by
+  rw [Set.disjoint_left]
+  intro X hX hX'
+  by_cases he : e = e'
+  · subst he
+    have hpp : p ≠ p' := by
+      rcases hne with h | h
+      · exact absurd rfl h
+      · exact h
+    exact Set.disjoint_left.1 (hP.disjoint_tubes hp hp' hpp) hX.1 hX'.1
+  · exact Set.disjoint_left.1 (closedGap_pairwise_disjoint he) hX.2 hX'.2
+
+theorem hole_saturated' (hP : IsPathDesign P) {Q : Type} [MetricSpace Q] {π : Ambient → Q}
+    (hπ : IsStepOneMap P π) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    π ⁻¹' (π '' closedHole e p) = closedHole e p := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, hxy⟩
+    rcases (hπ.2.2.2 x y).1 hxy with h | h
+    · rw [← h]
+      exact hx
+    · exact (idealWhDisks_holds P hP).2.1 x y h e p hp hx
+  · intro hy
+    exact ⟨y, hy, rfl⟩
+
+theorem isClosed_closedHole (e : List Bool) (p : List Step) : IsClosed (closedHole e p) := by
+  have h1 : IsClosed {X : Ambient | (X.1, X.2.2) ∈ pathMap p '' stageT} :=
+    (isCompact_tube p).isClosed.preimage (by fun_prop)
+  have h2 : IsClosed {X : Ambient | X.2.1 ∈ closedGap e} :=
+    (isClosed_Icc (a := leftEndpoint e) (b := rightEndpoint e)).preimage (by fun_prop)
+  exact h1.inter h2
+
+theorem isCompact_closedHole (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    IsCompact (closedHole e p) :=
+  (isCompact_piece4 e p).of_isClosed_subset (isClosed_closedHole e p)
+    ((idealStages_holds P hP).2.2.2.2.2.2.1 e p hp)
+
+/-- The image of a deep hole in the Step 1 quotient is small. -/
+theorem hole_small (hP : IsPathDesign P) {Q : Type} [MetricSpace Q] {π : Ambient → Q}
+    (hπ : IsStepOneMap P π) {η : ℝ} (hη : 0 < η) :
+    ∃ i : ℕ, ∀ e : List Bool, i ≤ e.length → ∀ p ∈ P e, ∀ x ∈ closedHole e p, ∀ x' ∈ closedHole e p,
+      dist (π x) (π x') < η := by
+  obtain ⟨hdef, -⟩ := (idealStepOne_holds P hP).2 π hπ
+  obtain ⟨i, hi⟩ := hdef.small η hη
+  refine ⟨i, fun e hie p hp x hx x' hx' => ?_⟩
+  have hsub : closedHole e p ⊆ piece4 e p := (idealStages_holds P hP).2.2.2.2.2.2.1 e p hp
+  have hp0 : p ∈ P (e.take i ++ e.drop i) := by
+    rw [List.take_append_drop]
+    exact hp
+  obtain ⟨q, hq, r, rfl, -, -⟩ := hP.ancestor (e.take i) (e.drop i) p hp0
+  have hpiece : piece4 e (q ++ r) ⊆ piece4 (e.take i) q := fun X hX =>
+    ⟨tube_append_subset q r hX.1, cellN_take_subset e i hX.2⟩
+  have hlen : (e.take i).length = i := by
+    rw [List.length_take]
+    omega
+  have hstage : piece4 (e.take i) q ⊆ stage4 P i := by
+    intro X hX
+    exact mem_stage4.2 ⟨e.take i, hlen, q, hq, hX⟩
+  have hxq : x ∈ piece4 (e.take i) q := hpiece (hsub hx)
+  have hx'q : x' ∈ piece4 (e.take i) q := hpiece (hsub hx')
+  exact hi x (hstage hxq) x'
+    ((isConnected_piece4 (e.take i) q).isPreconnected.subset_connectedComponentIn hxq hstage hx'q)
+
+end
+
+theorem idealHoles_review : idealHolesTarget := by
+  intro P hP hne ρ ε κ W θ hρ hF Q _ π hπ
+  obtain ⟨hKc, hUo, hUK, -, hcore⟩ := idealCore_holds
+  obtain ⟨-, hholeU, hdiskU, hπcore⟩ := hcore P hP
+  obtain ⟨hUsat, -, -⟩ := hπcore π hπ
+  have hDH := (idealDiskHoles_holds P hP hne ρ ε κ W θ hρ hF).1
+  -- clause 2
+  have h2 : ∀ e, ∀ p ∈ P e, ∀ e', ∀ p' ∈ P e', (e ≠ e' ∨ p ≠ p') →
+      Disjoint (π '' closedHole e p) (π '' closedHole e' p') := by
+    intro e p hp e' p' hp' hnee
+    rw [Set.disjoint_left]
+    rintro _ ⟨x, hx, rfl⟩ ⟨x', hx', hxx'⟩
+    have hmem : x ∈ π ⁻¹' (π '' closedHole e' p') := ⟨x', hx', hxx'⟩
+    rw [hole_saturated' hP hπ hp'] at hmem
+    exact Set.disjoint_left.1 (hole_disjoint' hP hp hp' hnee) hx hmem
+  -- clause 3
+  have h3 : ∀ e, ∀ p ∈ P e, ∀ e', ∀ p' ∈ P e', (e ≠ e' ∨ p ≠ p') →
+      Disjoint (π '' closedHole e p) (π '' placedDisk p' (θ e' p')) := by
+    intro e p hp e' p' hp' hnee
+    rw [Set.disjoint_left]
+    rintro _ ⟨x, hx, rfl⟩ ⟨d, hd, hdx⟩
+    have hmem : d ∈ π ⁻¹' (π '' closedHole e p) := ⟨x, hx, hdx.symm⟩
+    rw [hole_saturated' hP hπ hp] at hmem
+    have hnee' : e' ≠ e ∨ p' ≠ p := by
+      rcases hnee with h | h
+      · exact Or.inl (Ne.symm h)
+      · exact Or.inr (Ne.symm h)
+    exact Set.disjoint_left.1 (hDH e' p' hp' e p hp hnee') hd hmem
+  refine ⟨fun e p hp => hole_saturated' hP hπ hp, h2, h3, ?_⟩
+  intro X₂ _ α₂ hα₂
+  have hX₁ : CompactSpace ↥(π '' coreK) := isCompact_iff_compactSpace.1 (hKc.image hπ.1)
+  have hX₂ : CompactSpace X₂ := ⟨by rw [← hα₂.2.1.range_eq]; exact isCompact_range hα₂.1⟩
+  -- the hole images in `X₁`
+  have hHc : ∀ e, ∀ p ∈ P e, IsCompact (Subtype.val ⁻¹' (π '' closedHole e p) : Set ↥(π '' coreK)) := by
+    intro e p hp
+    exact (((isCompact_closedHole hP hp).image hπ.1).isClosed.preimage continuous_subtype_val).isCompact
+  have h4a : ∀ e, ∀ p ∈ P e, IsClosed (holeImage π α₂ e p) := fun e p hp =>
+    ((hHc e p hp).image hα₂.1).isClosed
+  have h4b : ∀ e, ∀ p ∈ P e, ∀ e', ∀ p' ∈ P e', (e ≠ e' ∨ p ≠ p') →
+      Disjoint (holeImage π α₂ e p) (holeImage π α₂ e' p') := by
+    intro e p hp e' p' hp' hnee
+    rw [Set.disjoint_left]
+    rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hvu⟩
+    rcases (hα₂.2.2 v u).1 hvu with h | ⟨e'', p'', hp'', hv'', hu''⟩
+    · rw [h] at hv
+      exact Set.disjoint_left.1 (h2 e p hp e' p' hp' hnee) hu hv
+    · have h1 : e = e'' ∧ p = p'' := by
+        by_contra hcon
+        have hne1 : e ≠ e'' ∨ p ≠ p'' := by
+          by_contra h
+          exact hcon ⟨by_contra fun h' => h (Or.inl h'), by_contra fun h' => h (Or.inr h')⟩
+        exact Set.disjoint_left.1 (h3 e p hp e'' p'' hp'' hne1) hu hu''
+      have h1' : e' = e'' ∧ p' = p'' := by
+        by_contra hcon
+        have hne1 : e' ≠ e'' ∨ p' ≠ p'' := by
+          by_contra h
+          exact hcon ⟨by_contra fun h' => h (Or.inl h'), by_contra fun h' => h (Or.inr h')⟩
+        exact Set.disjoint_left.1 (h3 e' p' hp' e'' p'' hp'' hne1) hv hv''
+      rcases hnee with h | h
+      · exact h (h1.1.trans h1'.1.symm)
+      · exact h (h1.2.trans h1'.2.symm)
+  have h5 : ∀ δ : ℝ, 0 < δ → {i : List Bool × List Step | i.2 ∈ P i.1 ∧
+      ∃ u ∈ holeImage π α₂ i.1 i.2, ∃ u' ∈ holeImage π α₂ i.1 i.2, δ ≤ dist u u'}.Finite := by
+    intro δ hδ
+    obtain ⟨η, hη, hηα⟩ := Metric.uniformContinuous_iff.1
+      (CompactSpace.uniformContinuous_of_continuous hα₂.1) δ hδ
+    obtain ⟨i₀, hi₀⟩ := hole_small hP hπ hη
+    have hfin : (⋃ n ∈ Finset.range i₀, {i : List Bool × List Step | i.1.length = n ∧ i.2 ∈ P i.1}).Finite :=
+      Set.Finite.biUnion (Finset.finite_toSet _) fun n _ => (idealStages_holds P hP).2.2.2.2.2.2.2 n
+    refine hfin.subset ?_
+    rintro ⟨e, p⟩ ⟨hp, _, ⟨u, ⟨x, hx, hxu⟩, rfl⟩, _, ⟨u', ⟨x', hx', hxu'⟩, rfl⟩, hd⟩
+    simp only [mem_iUnion, Finset.mem_range, mem_setOf_eq, exists_prop]
+    refine ⟨e.length, ?_, rfl, hp⟩
+    by_contra hlt
+    have hle : i₀ ≤ e.length := not_lt.1 hlt
+    have hsmall := hi₀ e hle p hp x hx x' hx'
+    have hdist : dist u u' < η := by
+      rw [Subtype.dist_eq, ← hxu, ← hxu']
+      exact hsmall
+    exact absurd hd (not_le.2 (hηα hdist))
+  have h7 : ∀ e, ∀ p ∈ P e, ∀ x : ↥coreK, (x : Ambient) ∉ coreU →
+      α₂ (restrictPiece π coreK x) ∉ holeImage π α₂ e p := by
+    rintro e p hp x hx ⟨v, ⟨b, hb, hbv⟩, hvx⟩
+    rcases (hα₂.2.2 v (restrictPiece π coreK x)).1 hvx with h | ⟨e'', p'', hp'', -, ⟨d, hd, hdx⟩⟩
+    · have hbx : π b = π (x : Ambient) := by
+        rw [hbv, h]
+        rfl
+      have hmem : (x : Ambient) ∈ π ⁻¹' (π '' closedHole e p) := ⟨b, hb, hbx⟩
+      rw [hole_saturated' hP hπ hp] at hmem
+      exact hx (hholeU e p hmem)
+    · have hdU : d ∈ coreU := hdiskU ρ ε κ W θ hne hρ hF e'' p'' hp'' hd
+      exact hx (hUsat d hdU (x : Ambient) hdx.symm)
+  refine ⟨h4a, h4b, h5, ?_, h7⟩
+  -- the quotient
+  let ι : Type := {i : List Bool × List Step // i.2 ∈ P i.1}
+  let C : ι → Set X₂ := fun i => holeImage π α₂ i.1.1 i.1.2
+  have hCcl : ∀ i, IsClosed (C i) := fun i => h4a i.1.1 i.1.2 i.2
+  have hCdis : ∀ i j, i ≠ j → Disjoint (C i) (C j) := by
+    intro i j hij
+    refine h4b i.1.1 i.1.2 i.2 j.1.1 j.1.2 j.2 ?_
+    by_contra hcon
+    apply hij
+    have h1 : i.1.1 = j.1.1 := by_contra fun h => hcon (Or.inl h)
+    have h2' : i.1.2 = j.1.2 := by_contra fun h => hcon (Or.inr h)
+    exact Subtype.ext (Prod.ext h1 h2')
+  have hCnull : ∀ δ : ℝ, 0 < δ → {i | ∃ x ∈ C i, ∃ x' ∈ C i, δ ≤ dist x x'}.Finite := by
+    intro δ hδ
+    refine Set.Finite.subset ((h5 δ hδ).preimage (Subtype.val_injective.injOn)) ?_
+    rintro i ⟨x, hx, x', hx', hd⟩
+    exact ⟨i.2, x, hx, x', hx', hd⟩
+  obtain ⟨hequiv, hclosed⟩ := compactQuotient_holds.2.1 C hCcl hCdis hCnull
+  obtain ⟨Y, instY, q, -, hqc, hqs, hq⟩ := compactQuotient_holds.1 (FamilyRel C) hequiv hclosed
+  refine ⟨Y, instY, q, hqc, hqs, fun u v => ?_⟩
+  rw [hq u v]
+  constructor
+  · rintro (h | ⟨i, hu, hv⟩)
+    · exact Or.inl h
+    · exact Or.inr ⟨i.1.1, i.1.2, i.2, hu, hv⟩
+  · rintro (h | ⟨e, p, hp, hu, hv⟩)
+    · exact Or.inl h
+    · exact Or.inr ⟨⟨(e, p), hp⟩, hu, hv⟩
+
+end ReviewH1
+
+#print axioms ReviewH1.idealHoles_review
