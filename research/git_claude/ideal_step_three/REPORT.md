@@ -3,7 +3,7 @@
 Claude (lead, LEAD-011), branch `agent/claude`. Route: `SPEC.md` (specification only). Environment: own objects,
 then the `ideal_step_two` environment. Official Lean 4.35.0; axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-**Officially proved in this scope so far: only generic statements — `relLevelPair_holds`, `relLevelStages_holds`, `starLikeEmbed_holds`, `restrictHomeo_holds`, `coneMap_holds` (below). Step 3 itself is NOT proved. The original theorem `poincare_4d_topological` is INCOMPLETE.**
+**Officially proved in this scope so far: only generic statements — `relLevelPair_holds`, `relLevelStages_holds`, `starLikeEmbed_holds`, `restrictHomeo_holds`, `coneMap_holds`, `quotientChart_holds`, `pieceSmall_holds` (below). Step 3 itself is NOT proved. The original theorem `poincare_4d_topological` is INCOMPLETE.**
 
 | Target | Frozen | Proof | Review |
 |---|---|---|---|
@@ -15,6 +15,8 @@ then the `ideal_step_two` environment. Official Lean 4.35.0; axioms `propext`, `
 | `starLikeEmbedTarget` (`StarLikeEmbedTarget.lean`, generic): a star-like chart is carried along an open embedding | `10e2fbfda`, `-001` exit 0 | **PROVED** `starLikeEmbed_holds`: `StarLikeEmbed-001` exit 0, empty log; `AuditStarLikeEmbed-001` exit 0 (exact frozen type, 5 owned declarations std3 and safe, Mathlib/October-only imports, consumption checks) | generic bookkeeping leaf, light audit (as `starLikeSubtype_holds`) |
 | `restrictHomeoTarget` (`RestrictHomeoTarget.lean`, generic): a homeomorphism preserving a set and fixing its frontier restricts to a homeomorphism supported in the set | `f2e7dae90`, `-001` exit 0 | **PROVED** `restrictHomeo_holds`: `RestrictHomeo-001` exit 0, empty log; `AuditRestrictHomeo-001` exit 0 (exact frozen type, 2 owned declarations std3 and safe, Mathlib-only imports) | generic bookkeeping leaf, light audit |
 | `coneMapTarget` (`ConeMapTarget.lean`, generic): the cone of a quotient — a continuous surjection of the bases induces a continuous surjection of the cones whose fibres are the radial copies; closed stars correspond | `f704d70c1`, `-001` exit 0 | **PROVED** `coneMap_holds`: `ConeMap-001` exit 0, empty log; `AuditConeMap-002` exit 0 (exact frozen type, owned declarations std3 and safe; `-001` failed on a pinned name of the gate template that this module does not import) | generic bookkeeping leaf, light audit |
+| `quotientChartTarget` (`QuotientChartTarget.lean`, generic, leaf H3a): a closed quotient map of a compact space is an open embedding on an open set of singleton fibres (an `OpenPartialHomeomorph` with source `U`, target `q '' U`, map `q`) | `e05d3dc50`, `-001` exit 0 | **PROVED** `quotientChart_holds`: `QuotientChart-001` exit 0, empty log; `AuditQuotientChart-001` exit 0 (exact frozen type, 3 owned declarations std3 and safe, Mathlib-only imports) | generic bookkeeping leaf, light audit |
+| `pieceSmallTarget` (`PieceSmallTarget.lean`, generic, leaf H3b): deep pieces of a piece system have uniformly small images under a compact family of maps constant on the classes | `e05d3dc50`, `-001` exit 0 | **PROVED** `pieceSmall_holds` (Cantor intersection): `PieceSmall-001` exit 0, empty log; `AuditPieceSmall-001` exit 0 (exact frozen type, 4 owned declarations std3 and safe, pinned `IsPieceSystem`, `SamePiece`, `pieceStage`) | generic bookkeeping leaf, light audit |
 
 The drafts and the probe runs are not evidence. The gates of both leaves pass on the probe objects
 (`dev/probe-runs/005`, `006`), which is not evidence either.
