@@ -180,3 +180,24 @@ application and S12 are open; S6–S7 depend on row 8.
 4. **No publication** of this takeover or of later packets until the human asks for it.
 
 The original theorem is INCOMPLETE.
+
+## 5d. State on 2026-11-10 late evening (lead-only mode)
+
+- **Mode:** by the human's instruction the lead only plans, briefs, reviews and commits; workers prove
+  (`coord/lead/LEAD_PLAN-20261110.md` §5a). The original theorem is INCOMPLETE.
+- **Row 10, α side, Step 3** (scope `claude/research/git_claude/ideal_step_three`, `REPORT.md` there): officially
+  proved H1 `idealHoles_holds`, H2 `branchWh_holds`, H3 `idealHoleCone_holds` (`agent/claude 6937bcf97`), (E′)
+  `idealHoleE_holds` and the conditional reduction `idealStepThree_reduce` (`bd20ad07b`); all Step 3 targets reviewed
+  PASS. NOT proved: (C′) `idealHoleCTarget`, (M) `idealHoleMTarget`, hence Step 3, the whole model (H10) and the
+  adapter I2.
+- **Workers running (Codex CLI, gpt-6.1-sol ultra):** `LEAD-CX-Q1` (`codex-desk`, Codex's own matched-window packet),
+  `LEAD-CX-HOLE-C` (`codex-2/research/git_codex/lead_ideal_hole_c`), `LEAD-CX-HOLE-M`
+  (`codex-3/research/git_codex/lead_ideal_hole_m`), `LEAD-CX-H7` (`codex-4/research/git_codex/lead_chunk_block_charts`).
+  Briefs: `TASK.md` in each scope; dispatch logs: `claude/research/git_claude/top_down_skeleton/dispatch/<task>/`
+  (`events.jsonl`, `last_message.txt`, `run.txt` appear when a session ends). No result is known yet.
+- **When a worker returns:** read `HANDOFF.md` and `REPORT.md` in its scope; check the receipts (exit 0, source
+  hashes), that the audit module ran and prints its PASS line, and that the frozen target hash is unchanged; then
+  commit the scope on the worker's branch (exact paths, `git add -f`) and integrate. For (C′) and (M): after both,
+  H9 is `idealStepThree_reduce idealHoleE_holds idealHoleC_holds idealHoleM_holds` (one module in the lead's scope
+  whose environment gets the two worker scopes' `objects/` appended).
+- **Next to plan (lead):** H10 and I2 of row 10; `CX-Q2` after `LEAD-CX-Q1`; rows 8 and 11–16 (§5).
