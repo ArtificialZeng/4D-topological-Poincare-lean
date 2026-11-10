@@ -1,0 +1,46 @@
+HoleCharts.lean:297:26: error: don't know how to synthesize placeholder for argument `m`
+context:
+e : List Bool
+p r : List Step
+st : Step
+c : ℝ
+hc : c ≠ gapCentre e
+h : ℝ ≃ₜ ℝ
+r₀ : ℝ
+hr₀ : r₀ < 2
+hmargin : ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀
+hpos : ∀ (t : ℝ), |t| ≤ 1 → 0 < h t ∧ h t < 1 + (2 - r₀) / 4
+q : Ambient
+hq : q ∈ solidTorus 1
+h1 : ‖q.2.2‖ ≤ 1
+h2 : |q.2.1| ≤ 1
+hout : outer st (q.1, q.2.2) ∈ openT
+⊢ ℝ
+HoleCharts.lean:282:57: error: unsolved goals
+e : List Bool
+p r : List Step
+st : Step
+c : ℝ
+hc : c ≠ gapCentre e
+h : ℝ ≃ₜ ℝ
+r₀ : ℝ
+hr₀ : r₀ < 2
+hmargin : ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀
+hpos : ∀ (t : ℝ), |t| ≤ 1 → 0 < h t ∧ h t < 1 + (2 - r₀) / 4
+q : Ambient
+hq : q ∈ solidTorus 1
+h1 : ‖q.2.2‖ ≤ 1
+h2 : |q.2.1| ≤ 1
+hout : outer st (q.1, q.2.2) ∈ openT
+⊢ ‖((holeHom (lastSign p) (gapCentre e)
+              ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.1
+              (((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).1, c,
+                ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.2)).1,
+          (holeHom (lastSign p) (gapCentre e)
+                ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.1
+                (((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).1, c,
+                  ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1,
+                        (pathMap r (outer st (q.1, q.2.2))).2).2.2)).2.2).2‖ <
+    2
+
+exit=1 killed=None peak_rss_kb=3907088 secs=6 run=044-HoleCharts

@@ -1,0 +1,50 @@
+HoleCharts.lean:83:2: error: linarith failed to find a contradiction
+a₀ a₁ a₂ a₃ μ : ℝ
+h1 : μ ≤ a₂ - a₁
+h0 : μ ≤ 2 * (a₁ - a₀)
+h2 : μ ≤ 2 * (a₃ - a₂)
+t t' : ℝ
+htt : t ≤ t'
+hm : plMid t ≤ plMid t'
+hl : plLow t ≤ plLow t'
+hh : plHigh t ≤ plHigh t'
+hs : plMid t + plLow t + plHigh t = t
+hs' : plMid t' + plLow t' + plHigh t' = t'
+a✝ :
+  a₁ + (a₂ - a₁) * (plMid t' + 1 / 2) + 2 * (a₁ - a₀) * plLow t' + 2 * (a₃ - a₂) * plHigh t' -
+      (a₁ + (a₂ - a₁) * (plMid t + 1 / 2) + 2 * (a₁ - a₀) * plLow t + 2 * (a₃ - a₂) * plHigh t) <
+    μ * (t' - t)
+⊢ False
+failed
+HoleCharts.lean:94:2: error: linarith failed to find a contradiction
+a₀ a₁ a₂ a₃ L : ℝ
+h1 : a₂ - a₁ ≤ L
+h0 : 2 * (a₁ - a₀) ≤ L
+h2 : 2 * (a₃ - a₂) ≤ L
+t t' : ℝ
+htt : t ≤ t'
+hm : plMid t ≤ plMid t'
+hl : plLow t ≤ plLow t'
+hh : plHigh t ≤ plHigh t'
+hs : plMid t + plLow t + plHigh t = t
+hs' : plMid t' + plLow t' + plHigh t' = t'
+a✝ :
+  L * (t' - t) <
+    a₁ + (a₂ - a₁) * (plMid t' + 1 / 2) + 2 * (a₁ - a₀) * plLow t' + 2 * (a₃ - a₂) * plHigh t' -
+      (a₁ + (a₂ - a₁) * (plMid t + 1 / 2) + 2 * (a₁ - a₀) * plLow t + 2 * (a₃ - a₂) * plHigh t)
+⊢ False
+failed
+HoleCharts.lean:141:14: error: Type mismatch
+  hmono h1
+has type
+  plFun a₀ a₁ a₂ a₃ (-1) ≤ plFun a₀ a₁ a₂ a₃ t
+but is expected to have type
+  plFun a₀ a₁ a₂ a₃ (-1) ≤ plFun (plFun a₀ a₁ a₂ a₃ (-1)) a₁ a₂ a₃ t
+HoleCharts.lean:141:29: error: Type mismatch
+  hmono h2
+has type
+  plFun a₀ a₁ a₂ a₃ t ≤ plFun a₀ a₁ a₂ a₃ 1
+but is expected to have type
+  plFun a₀ a₁ a₂ (plFun a₀ a₁ a₂ a₃ 1) t ≤ plFun a₀ a₁ a₂ a₃ 1
+
+exit=1 killed=None peak_rss_kb=3880624 secs=9 run=041-HoleCharts

@@ -1,0 +1,153 @@
+import IdealHoleCone
+import IdealStageShrink
+
+/-!
+# Step 3 for a path design, (C′): the level charts over the faces of a hole (draft)
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign
+
+open Set Metric Filter
+open Poincare4D.BingShrinking.Whitehead (stageT Ambient solidTorus levelProd levelProd_apply levelTube levelSet
+  levelProj)
+
+/-! ### A piecewise linear homeomorphism of the line through four points -/
+
+/-- The middle clamp. -/
+def plMid (t : ℝ) : ℝ := max (-(1 / 2)) (min t (1 / 2))
+
+/-- The lower excess. -/
+def plLow (t : ℝ) : ℝ := min (t + 1 / 2) 0
+
+/-- The upper excess. -/
+def plHigh (t : ℝ) : ℝ := max (t - 1 / 2) 0
+
+theorem pl_sum (t : ℝ) : plMid t + plLow t + plHigh t = t := by
+  unfold plMid plLow plHigh
+  rcases le_total t (-(1 / 2)) with h | h
+  · rw [min_eq_left (by linarith), max_eq_left h, min_eq_left (by linarith), max_eq_right (by linarith)]
+    ring
+  · rcases le_total t (1 / 2) with h' | h'
+    · rw [min_eq_left h', max_eq_right h, min_eq_right (by linarith), max_eq_right (by linarith)]
+      ring
+    · rw [min_eq_right h', max_eq_right (by norm_num), min_eq_right (by linarith), max_eq_left (by linarith)]
+      ring
+
+theorem plMid_mono : Monotone plMid := fun _ _ h => max_le_max le_rfl (min_le_min h le_rfl)
+
+theorem plLow_mono : Monotone plLow := fun _ _ h => min_le_min (by linarith) le_rfl
+
+theorem plHigh_mono : Monotone plHigh := fun _ _ h => max_le_max (by linarith) le_rfl
+
+/-- The piecewise linear map through `(-1, a₀)`, `(-1/2, a₁)`, `(1/2, a₂)`, `(1, a₃)`. -/
+def plFun (a₀ a₁ a₂ a₃ : ℝ) (t : ℝ) : ℝ :=
+  a₁ + (a₂ - a₁) * (plMid t + 1 / 2) + 2 * (a₁ - a₀) * plLow t + 2 * (a₃ - a₂) * plHigh t
+
+theorem continuous_plFun (a₀ a₁ a₂ a₃ : ℝ) : Continuous (plFun a₀ a₁ a₂ a₃) := by
+  unfold plFun plMid plLow plHigh
+  fun_prop
+
+section
+
+variable {a₀ a₁ a₂ a₃ : ℝ}
+
+theorem plFun_of_mid {t : ℝ} (h1 : -(1 / 2) ≤ t) (h2 : t ≤ 1 / 2) :
+    plFun a₀ a₁ a₂ a₃ t = a₁ + (a₂ - a₁) * (t + 1 / 2) := by
+  unfold plFun plMid plLow plHigh
+  rw [min_eq_left h2, max_eq_right h1, min_eq_right (by linarith), max_eq_right (by linarith)]
+  ring
+
+theorem plFun_of_low {t : ℝ} (h : t ≤ -(1 / 2)) : plFun a₀ a₁ a₂ a₃ t = a₁ + 2 * (a₁ - a₀) * (t + 1 / 2) := by
+  unfold plFun plMid plLow plHigh
+  rw [min_eq_left (by linarith), max_eq_left h, min_eq_left (by linarith), max_eq_right (by linarith)]
+  ring
+
+theorem plFun_of_high {t : ℝ} (h : 1 / 2 ≤ t) : plFun a₀ a₁ a₂ a₃ t = a₂ + 2 * (a₃ - a₂) * (t - 1 / 2) := by
+  unfold plFun plMid plLow plHigh
+  rw [min_eq_right h, max_eq_right (by norm_num), min_eq_right (by linarith), max_eq_left (by linarith)]
+  ring
+
+/-- The increments are bounded below by the smallest slope and above by the largest slope. -/
+theorem plFun_sub_ge {μ : ℝ} (h1 : μ ≤ a₂ - a₁) (h0 : μ ≤ 2 * (a₁ - a₀)) (h2 : μ ≤ 2 * (a₃ - a₂)) {t t' : ℝ}
+    (htt : t ≤ t') : μ * (t' - t) ≤ plFun a₀ a₁ a₂ a₃ t' - plFun a₀ a₁ a₂ a₃ t := by
+  have hm := plMid_mono htt
+  have hl := plLow_mono htt
+  have hh := plHigh_mono htt
+  have hs := pl_sum t
+  have hs' := pl_sum t'
+  have e1 : t' - t = (plMid t' - plMid t) + (plLow t' - plLow t) + (plHigh t' - plHigh t) := by linarith
+  unfold plFun
+  rw [e1]
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hm), mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 hl),
+    mul_nonneg (sub_nonneg.2 h2) (sub_nonneg.2 hh)]
+
+theorem plFun_sub_le {L : ℝ} (h1 : a₂ - a₁ ≤ L) (h0 : 2 * (a₁ - a₀) ≤ L) (h2 : 2 * (a₃ - a₂) ≤ L) {t t' : ℝ}
+    (htt : t ≤ t') : plFun a₀ a₁ a₂ a₃ t' - plFun a₀ a₁ a₂ a₃ t ≤ L * (t' - t) := by
+  have hm := plMid_mono htt
+  have hl := plLow_mono htt
+  have hh := plHigh_mono htt
+  have hs := pl_sum t
+  have hs' := pl_sum t'
+  have e1 : t' - t = (plMid t' - plMid t) + (plLow t' - plLow t) + (plHigh t' - plHigh t) := by linarith
+  unfold plFun
+  rw [e1]
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hm), mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 hl),
+    mul_nonneg (sub_nonneg.2 h2) (sub_nonneg.2 hh)]
+
+theorem plFun_strictMono (h01 : a₀ < a₁) (h12 : a₁ < a₂) (h23 : a₂ < a₃) : StrictMono (plFun a₀ a₁ a₂ a₃) := by
+  intro t t' htt
+  set μ := min (a₂ - a₁) (min (2 * (a₁ - a₀)) (2 * (a₃ - a₂))) with hμ
+  have hμpos : 0 < μ := lt_min (by linarith) (lt_min (by linarith) (by linarith))
+  have h := plFun_sub_ge (μ := μ) (min_le_left _ _) ((min_le_right _ _).trans (min_le_left _ _))
+    ((min_le_right _ _).trans (min_le_right _ _)) htt.le
+  have : 0 < μ * (t' - t) := mul_pos hμpos (by linarith)
+  linarith
+
+theorem plFun_surjective (h01 : a₀ < a₁) (h12 : a₁ < a₂) (h23 : a₂ < a₃) :
+    Function.Surjective (plFun a₀ a₁ a₂ a₃) := by
+  set μ := min (a₂ - a₁) (min (2 * (a₁ - a₀)) (2 * (a₃ - a₂))) with hμ
+  have hμpos : 0 < μ := lt_min (by linarith) (lt_min (by linarith) (by linarith))
+  have hge : ∀ {t t' : ℝ}, t ≤ t' → μ * (t' - t) ≤ plFun a₀ a₁ a₂ a₃ t' - plFun a₀ a₁ a₂ a₃ t := fun htt =>
+    plFun_sub_ge (min_le_left _ _) ((min_le_right _ _).trans (min_le_left _ _))
+      ((min_le_right _ _).trans (min_le_right _ _)) htt
+  refine (continuous_plFun a₀ a₁ a₂ a₃).surjective ?_ ?_
+  · refine tendsto_atTop_mono' atTop ?_ (tendsto_atTop_add_const_left atTop (plFun a₀ a₁ a₂ a₃ 0)
+      (tendsto_id.const_mul_atTop hμpos))
+    filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
+    have := hge ht
+    simp only [id]
+    linarith
+  · refine tendsto_atBot_mono' atBot ?_ (tendsto_atBot_add_const_left atBot (plFun a₀ a₁ a₂ a₃ 0)
+      (tendsto_id.const_mul_atBot hμpos))
+    filter_upwards [eventually_le_atBot (0 : ℝ)] with t ht
+    have := hge ht
+    simp only [id]
+    linarith
+
+/-- The piecewise linear homeomorphism of the line. -/
+def plH (h01 : a₀ < a₁) (h12 : a₁ < a₂) (h23 : a₂ < a₃) : ℝ ≃ₜ ℝ :=
+  ((plFun_strictMono h01 h12 h23).orderIsoOfSurjective _ (plFun_surjective h01 h12 h23)).toHomeomorph
+
+theorem plH_apply (h01 : a₀ < a₁) (h12 : a₁ < a₂) (h23 : a₂ < a₃) (t : ℝ) :
+    plH h01 h12 h23 t = plFun a₀ a₁ a₂ a₃ t := rfl
+
+/-- On the model range `[-1, 1]` the values lie in `[a₀, a₃]`. -/
+theorem plFun_mem (h01 : a₀ < a₁) (h12 : a₁ < a₂) (h23 : a₂ < a₃) {t : ℝ} (ht : |t| ≤ 1) :
+    a₀ ≤ plFun a₀ a₁ a₂ a₃ t ∧ plFun a₀ a₁ a₂ a₃ t ≤ a₃ := by
+  obtain ⟨h1, h2⟩ := abs_le.1 ht
+  have hmono := (plFun_strictMono h01 h12 h23).monotone
+  have e0 : plFun a₀ a₁ a₂ a₃ (-1) = a₀ := by rw [plFun_of_low (by norm_num)]; ring
+  have e3 : plFun a₀ a₁ a₂ a₃ 1 = a₃ := by rw [plFun_of_high (by norm_num)]; ring
+  constructor
+  · calc a₀ = plFun a₀ a₁ a₂ a₃ (-1) := e0.symm
+      _ ≤ plFun a₀ a₁ a₂ a₃ t := hmono h1
+  · calc plFun a₀ a₁ a₂ a₃ t ≤ plFun a₀ a₁ a₂ a₃ 1 := hmono h2
+      _ = a₃ := e3
+
+end
+
+end Poincare4D.IdealDesign
