@@ -1,0 +1,150 @@
+IdealHoleE.lean:551:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (X ∈ coreK)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+IdealHoleE.lean:555:79: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+IdealHoleE.lean:555:79: error: Type mismatch
+  dif_pos h
+has type
+  dite (X ∈ coreK) ?m.12 ?m.13 = ?m.12 h
+but is expected to have type
+  coreProj X = ⟨X, h⟩
+IdealHoleE.lean:575:25: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+IdealHoleE.lean:576:47: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+IdealHoleE.lean:578:28: error: Application type mismatch: The argument
+  x.2.2
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  x.2 ∈ tube3 ?m.194
+of sort `Prop` in the application
+  face_mem_coreK hc x.2.2
+IdealHoleE.lean:810:12: error: linarith failed to find a contradiction
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hsep : ∀ (e : List Bool), ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)
+e : List Bool
+p : List Step
+hp : p ∈ P e
+Q : Type
+inst✝² : MetricSpace Q
+f : Ambient → Q
+hf : IsStepOneMap P f
+Xc : Type
+inst✝¹ : MetricSpace Xc
+qc : ↑coreK → Xc
+hqc : IsHoleCQuotient P θ e p qc
+Y : Type
+inst✝ : MetricSpace Y
+d₁ : ↑(f '' coreK) → Y
+hd₁c : Continuous d₁
+hd₁s : Function.Surjective d₁
+hd₁ : ∀ (u v : ↑(f '' coreK)), d₁ u = d₁ v ↔ OneDiskRel f (placedDisk p (θ e p)) u v
+b₁ : Xc → Y
+hb₁c : Continuous b₁
+hb₁ : ∀ (x : ↑coreK), b₁ (qc x) = d₁ (restrictPiece f coreK x)
+hK : CompactSpace ↑coreK
+hX₁ : CompactSpace ↑(f '' coreK)
+hb₁s : Function.Surjective b₁
+τ : ℝ
+hτ : 0 < τ
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hqcu : ∀ ⦃a b : ↑coreK⦄, dist a b < δ₁ → dist (qc a) (qc b) < τ / 4
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hd₁u : ∀ ⦃a b : ↑(f '' coreK)⦄, dist a b < δ₂ → dist (d₁ a) (d₁ b) < τ
+hdef : DefiningSequenceData f (stage4 P)
+i₀ : ℕ
+hi₀ : ∀ x ∈ stage4 P i₀, ∀ x' ∈ connectedComponentIn (stage4 P i₀) x, dist (f x) (f x') < δ₂
+δ : ℝ
+hδ : 0 < δ
+hdisk :
+  ∀ X ∈ placedDisk p (θ e p),
+    (X.1, X.2.2) ∈ pathMap p '' stageT → X.2.1 = gapCentre e ∨ ∀ y ∈ closedGap e, δ ≤ |X.2.1 - y|
+htop :
+  ∀ (e : List Bool) (X X' : Ambient),
+    X.2.1 = rightEndpoint e →
+      ((∀ (n : ℕ), SameStagePiece P n X X') ↔
+        X'.2.1 = X.2.1 ∧ ∀ (j : ℕ), SamePiece (branchIdx P e topBranch) tube3 j (X.1, X.2.2) (X'.1, X'.2.2))
+hbot :
+  ∀ (e : List Bool) (X X' : Ambient),
+    X.2.1 = leftEndpoint e →
+      ((∀ (n : ℕ), SameStagePiece P n X X') ↔
+        X'.2.1 = X.2.1 ∧ ∀ (j : ℕ), SamePiece (branchIdx P e botBranch) tube3 j (X.1, X.2.2) (X'.1, X'.2.2))
+hlr : leftEndpoint e < rightEndpoint e
+hcr : rightEndpoint e ∈ closedGap e
+hcl : leftEndpoint e ∈ closedGap e
+N₁ : ℕ
+hN₁ :
+  ∀ (k : ℕ),
+    N₁ ≤ k →
+      ∀ p' ∈ branchBelow P e p topBranch k,
+        ∀ v ∈ tube3 p',
+          ∀ v' ∈ tube3 p',
+            dist (qc (coreProj (v.1, rightEndpoint e, v.2))) (qc (coreProj (v'.1, rightEndpoint e, v'.2))) < τ / 4
+N₂ : ℕ
+hN₂ :
+  ∀ (k : ℕ),
+    N₂ ≤ k →
+      ∀ p' ∈ branchBelow P e p botBranch k,
+        ∀ v ∈ tube3 p',
+          ∀ v' ∈ tube3 p',
+            dist (qc (coreProj (v.1, leftEndpoint e, v.2))) (qc (coreProj (v'.1, leftEndpoint e, v'.2))) < τ / 4
+n₁ : ℕ
+hn₁ : ∀ (n : ℕ), n₁ ≤ n → 6 / 5 * (1 / 3) ^ n < min δ δ₁
+n₀ : ℕ := max (max (e.length + 1) i₀) (max (e.length + max N₁ N₂) n₁)
+hn₀ : n₀ = max (max (e.length + 1) i₀) (max (e.length + max N₁ N₂) n₁)
+hn₀e : e.length + 1 ≤ n₀
+hn₀i : i₀ ≤ n₀
+hn₀N : e.length + max N₁ N₂ ≤ n₀
+hcell : 6 / 5 * (1 / 3) ^ n₀ < min δ δ₁
+hcellδ : 6 / 5 * (1 / 3) ^ n₀ < δ
+hcellδ₁ : 6 / 5 * (1 / 3) ^ n₀ < δ₁
+hsh : ShrinksInside (stage4 P) (placedDisk p (θ e p))
+j : ℕ
+h₁ : Ambient ≃ₜ Ambient
+h₁D : ∀ x ∈ placedDisk p (θ e p), h₁ x = x
+h₁off : ∀ x ∉ goodSet P e p n₀, h₁ x = x
+h₁piece : ∀ (e' : List Bool) (p' : List Step), e'.length = n₀ → p' ∈ P e' → ∀ x ∈ piece4 e' p', h₁ x ∈ piece4 e' p'
+h₁small :
+  ∀ x ∈ goodSet P e p n₀, ∀ (x' : Ambient), SameStagePiece P j x x' → x' ∈ goodSet P e p n₀ → dist (h₁ x) (h₁ x') < δ₁
+hfixB : ∀ x ∈ closedHole e p, h₁ x = x
+hinvB : ∀ (x : Ambient), h₁ x ∈ closedHole e p → h₁ x = x
+hinvD : ∀ (x : Ambient), h₁ x ∈ placedDisk p (θ e p) → h₁ x = x
+hcore : ∀ (x : Ambient), x ∈ coreK ↔ h₁ x ∈ coreK
+x x' : ↑coreK
+hxx' : d₁ (restrictPiece f coreK x) = d₁ (restrictPiece f coreK x')
+hhair : ∀ (y : ↑coreK), f ↑y ∈ f '' placedDisk p (θ e p) → ∃ d ∈ placedDisk p (θ e p), dist (h₁ ↑y) d < δ₁
+hxD : ↑(restrictPiece f coreK x) ∈ f '' placedDisk p (θ e p)
+hx'D : ↑(restrictPiece f coreK x') ∈ f '' placedDisk p (θ e p)
+d : Ambient
+hd : d ∈ placedDisk p (θ e p)
+hdx : dist (h₁ ↑x) d < δ₁
+d' : Ambient
+hd' : d' ∈ placedDisk p (θ e p)
+hdx' : dist (h₁ ↑x') d' < δ₁
+hdK : d ∈ coreK
+hd'K : d' ∈ coreK
+hstar : qc ⟨d, hdK⟩ = qc ⟨d', hd'K⟩
+h1 : dist ((h₁.subtype hcore) x) ⟨d, hdK⟩ < δ₁
+h2 : dist ((h₁.subtype hcore) x') ⟨d', hd'K⟩ < δ₁
+h3 : dist (qc ((h₁.subtype hcore) x)) (qc ⟨d, hdK⟩) < τ / 4
+h4 : dist (qc ((h₁.subtype hcore) x')) (qc ⟨d', hd'K⟩) < τ / 4
+a✝ : τ ≤ dist (qc ((h₁.subtype hcore) x)) (qc ⟨d', hd'K⟩) + dist (qc ((h₁.subtype hcore) x')) (qc ⟨d', hd'K⟩)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=3937216 secs=21 run=036-IdealHoleE
