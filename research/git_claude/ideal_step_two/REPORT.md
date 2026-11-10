@@ -1,4 +1,4 @@
-# Ideal design I6b: Step 2 of §8 for a path design (2026-11-10, in progress)
+# Ideal design I6b: Steps 1–2 of §8 for a path design on a compact core (2026-11-10, CLOSED)
 
 Claude (lead, LEAD-011), branch `agent/claude`. Freedman 1982, §8, Step 2 (p. 427): the images of the spanning disks
 in the quotient by the Whitehead continua are divided out. Environment: own objects, then the `ideal_lemma81`
@@ -69,15 +69,46 @@ over a word longer than `n` lies in one piece of depth `n`. Injectivity is `one_
 | `IdealDiskNull` | `-001` | exit 0, empty log |
 | `AuditIdealDiskNull` | `-002` | exit 0: exact frozen type; 4 owned declarations, each safe and on the three standard axioms; pinned names; consumption checks (`-001` passed with a lint warning about an unused binding of the gate, removed) |
 
-## I6b-2. Steps 1 and 2 on the compact core (`idealStepTwoTarget`) — target frozen, proof pending
+## I6b-2. Steps 1 and 2 on the compact core (`idealCore_holds`, `idealStepTwo_holds`)
 
-Target frozen in `eb3ca7f97`: the compact core `coreK`, the open part `coreU`, `IsDiskQuotient`; Step 1 on the core
-relative to the collar; existence of the disk quotient `α₂`; every disk quotient is approximable by homeomorphisms
-relative to the image of the collar (Theorem 7.2 of the October library through star-like charts in the subspace).
-An independent pre-proof review is running. The proof compiles in a probe only (`dev/probe-runs/009-IdealStepTwo`);
-it is NOT evidence and will be officially compiled after the review.
+**Proved**: `idealCore_holds : idealCoreTarget` and `idealStepTwo_holds : idealStepTwoTarget` (revision 2 of the
+target file, frozen in `2a63a81fa` before the official compile of the proofs).
 
-Probes: `dev/probe-runs/` holds every scratch run with source and log (`008-IdealStepTwo` failed and was corrected).
+* `coreK = {X | X.2.1 ∈ [-1, 2] ∧ ‖X.2.2‖ ≤ 3}` (compact), `coreU` its open part. `idealCoreTarget`: the stages,
+  the closed holes and (for a design without empty paths and a disk family below the gap widths) the placed disks
+  lie in `coreU`; the frontier of `coreK` misses `coreU`; for a Step 1 map `π`, `coreU` is saturated and
+  `π '' coreU` is open and inside `π '' coreK`.
+* `idealStepTwoTarget`, for a Step 1 map `π` and a disk family all of whose disks have `IsDiskSep`:
+  1. for every `m`, `restrictPiece π coreK : ↥coreK → ↥(π '' coreK)` is approximable by homeomorphisms agreeing with
+     it off `stage4 P m`;
+  2. a disk quotient `α₂ : ↥(π '' coreK) → X₂` (metric) exists (`IsDiskQuotient`);
+  3. every disk quotient is approximable by homeomorphisms agreeing with it on any closed set which misses the
+     images of all disks;
+  4. the image of the collar `{x | x ∉ coreU}` is such a set.
 
-Not claimed: Step 3; Theorem 8.1; a statement on the whole non-compact model; the adapter to actual tubes;
-standardness; DET; Poincaré.
+Proof (`IdealStepTwo.lean`, 355 lines): an approximating homeomorphism `h` of `Ambient` with `h = π` off the stage
+maps `coreK` onto `π '' coreK` (off-stage fibres are singletons), so `h.subtype` is the required homeomorphism of
+the subspaces; the disk quotient is `compactQuotient_holds` for the relation of the null disjoint family of disk
+images (`idealDiskNull_holds`); Step 2 is `nearHomeomorphismRel_of_countableNull_of_starLike` (October Theorem 7.2)
+with star-like charts from `idealLemma81_holds` (flatness in `Q`) moved to the subspace by
+`starLikeSubtype_holds` through the open set `π '' coreU`.
+
+## Review
+
+`REVIEW-STEP2-20261110.md`: independent pre-proof review of revision 1 (commit `eb3ca7f97`): `idealDiskNullTarget`
+PASS, `idealStepTwoTarget` PASS_WITH_SCOPE, generic targets PASS; no BLOCKER or MAJOR. Dispositions: revision 2
+(imports decoupled; `idealCoreTarget`; relative sets generalized; collar clause). The exact text of revision 2 was
+not re-reviewed (its clauses are the reviewer's generalized forms). Proof modules: kernel and gates only.
+
+| Module | Official | Result |
+|---|---|---|
+| `IdealStepTwoTarget` | `-001` (rev 1), `-002` (rev 2) | exit 0 |
+| `IdealStepTwo` | `-001` | exit 0, empty log |
+| `AuditIdealStepTwo` | `-001` | exit 0: both proofs have exactly the frozen target types; 28 owned declarations, each safe and on the three standard axioms; pinned names; consumption checks |
+
+Probes: `dev/probe-runs/` holds every scratch run with source and log (`008-IdealStepTwo` failed and was corrected;
+`009` was against revision 1; `010` against revision 2). Probes are not evidence.
+
+Not claimed: Step 3 (specification `../ideal_step_three/SPEC.md`, nothing proved); the composite; Theorem 8.1; a
+statement on the whole non-compact model; the adapter to actual tubes; standardness; DET; Poincaré.
+**The original theorem `poincare_4d_topological` is INCOMPLETE.**
