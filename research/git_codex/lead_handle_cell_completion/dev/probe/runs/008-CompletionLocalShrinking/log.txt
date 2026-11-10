@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionLocalShrinking.lean:38:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.IdealHandleModel.supported_single_fibre`:
+  [MetricSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MetricSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionLocalShrinking.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q ⁻¹' {y₀}
+in the target expression
+  C.Nonempty
+
+X Y : Type
+inst✝² : MetricSpace X
+inst✝¹ : MetricSpace Y
+inst✝ : LocallyCompactSpace X
+q : X → Y
+hq : IsProperMap q
+hs : Surjective q
+y₀ : Y
+hsing : ∀ (y : Y), y ≠ y₀ → (q ⁻¹' {y}).Subsingleton
+A : Set X
+hA : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+hCA : Disjoint (q ⁻¹' {y₀}) A
+C : Set X := q ⁻¹' {y₀}
+hC : IsCompact C
+φ : E4 → X
+hφ : IsOpenEmbedding φ
+he : φ '' (univ ∩ closedBall 0 1) = q ⁻¹' {y₀}
+⊢ C.Nonempty
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionLocalShrinking.lean:73:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_handle_cell_completion/dev/probe/CompletionLocalShrinking.lean:74:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=3798032 secs=15 run=008-CompletionLocalShrinking
