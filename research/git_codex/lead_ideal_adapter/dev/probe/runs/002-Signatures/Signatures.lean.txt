@@ -1,0 +1,13 @@
+import DesignDecompositionRoot
+import IdealPathDesign
+import IdealStepThreeTarget
+#print Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+#check Poincare4D.ActualSignedRamifiedDesignBridge.toPair
+#check Poincare4D.ActualDesignOpenCharts.angleH
+#check Poincare4D.ActualDesignDecomposition.decompositionHomeomorph_holds
+#check Poincare4D.IdealDesign.idealPathDesign_holds
+#print Poincare4D.CassonDesignRealization.ArbitraryFinite.innerPhaseExtension
+#print Poincare4D.FiniteKinkPorts.outerRadius
+#print Poincare4D.FiniteKinkGeneratorTubes.blockCenter
+#check Poincare4D.BingShrinking.Whitehead.stageT
+#check Poincare4D.FiniteBranchingPlumbingTower.rootVertex

@@ -1,0 +1,51 @@
+fun T F h =>
+  decompositionHomeomorph_holds F (parent T) (standardTube T) (idealTube T)
+    h.tubes : ∀ (T : LevelTree) (F : SupportedFamily Parameters Parameters),
+  IsParameterAdapter T F →
+    ∃ h,
+      (∀ (x : ↑F.extA),
+          h (Quot.mk (endRel F.endsA (standardTube T)) ↑x) =
+            Quot.mk (endRel F.endsS (idealTube T)) ↑(F.exteriorHomeomorph x)) ∧
+        (∀ x ∈ F.endsA,
+            ∃ y ∈ F.endsS,
+              ∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                x ∈ standardTube T D w ↔ y ∈ idealTube T D w) ∧
+          (∀ y ∈ F.endsS,
+              ∃ x ∈ F.endsA,
+                ∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                  x ∈ standardTube T D w ↔ y ∈ idealTube T D w) ∧
+            ∀ x ∈ F.endsA,
+              ∀ y ∈ F.endsS,
+                (∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                    x ∈ standardTube T D w ↔ y ∈ idealTube T D w) →
+                  h (Quot.mk (endRel F.endsA (standardTube T)) x) = Quot.mk (endRel F.endsS (idealTube T)) y
+fun T F h =>
+  decompositionHomeomorph_holds F (parent T) (rootStandardTube T) (rootIdealTube T)
+    h.tubes : ∀ (T : LevelTree) (F : SupportedFamily ↑(BoundarySphere (rootN T)) ↑(BoundarySphere (rootN T))),
+  IsRootAdapter T F →
+    ∃ h,
+      (∀ (x : ↑F.extA),
+          h (Quot.mk (endRel F.endsA (rootStandardTube T)) ↑x) =
+            Quot.mk (endRel F.endsS (rootIdealTube T)) ↑(F.exteriorHomeomorph x)) ∧
+        (∀ x ∈ F.endsA,
+            ∃ y ∈ F.endsS,
+              ∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                x ∈ rootStandardTube T D w ↔ y ∈ rootIdealTube T D w) ∧
+          (∀ y ∈ F.endsS,
+              ∃ x ∈ F.endsA,
+                ∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                  x ∈ rootStandardTube T D w ↔ y ∈ rootIdealTube T D w) ∧
+            ∀ x ∈ F.endsA,
+              ∀ y ∈ F.endsS,
+                (∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                    x ∈ rootStandardTube T D w ↔ y ∈ rootIdealTube T D w) →
+                  h (Quot.mk (endRel F.endsA (rootStandardTube T)) x) = Quot.mk (endRel F.endsS (rootIdealTube T)) y
+STATEMENT_ONLY_SAFE_STD3 IdealOneStepAdapterTarget 22
+STATEMENT_ONLY_SAFE_STD3 IdealTreeAdapterTarget 37
+STATEMENT_ONLY_SAFE_STD3 IdealDecompositionAdapterTarget 3
+UNPROVED_PROP_DEFINITION Poincare4D.IdealAdapter.oneStepAdapterTarget
+UNPROVED_PROP_DEFINITION Poincare4D.IdealAdapter.treePathDesignTarget
+UNPROVED_PROP_DEFINITION Poincare4D.IdealAdapter.treeTubeAdapterTarget
+UNPROVED_PROP_DEFINITION Poincare4D.IdealAdapter.decompositionAdapterTarget
+
+exit=0 killed=None peak_rss_kb=4140640 secs=138 run=008-StatementChecks

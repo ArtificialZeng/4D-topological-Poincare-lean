@@ -1,0 +1,37 @@
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : self.width 0 = 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : width 0 = 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children : (d : ℕ) → Fin (width (d + 1)) ≃ (v : Fin (width d)) × Fin (kinkCount d v)) :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_ideal_adapter/dev/probe/Signatures.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualSignedRamifiedDesignBridge.toPair`
+Poincare4D.ActualDesignOpenCharts.angleH : Real.Angle ≃ₜ Circle
+Poincare4D.ActualDesignDecomposition.decompositionHomeomorph_holds :
+  Poincare4D.ActualDesignDecomposition.decompositionHomeomorphTarget
+Poincare4D.IdealDesign.idealPathDesign_holds : Poincare4D.IdealDesign.idealPathDesignTarget
+def Poincare4D.CassonDesignRealization.ArbitraryFinite.innerPhaseExtension : {n : ℕ} →
+  (Fin n → Bool) → Fin n → C(↑(Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius 1)), Circle) :=
+fun {n} sign k =>
+  ∏ j,
+    if h : j = k then 1
+    else
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.innerOtherUnit✝ k j ⋯ ^
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.phaseExponent (sign j)
+def Poincare4D.FiniteKinkPorts.outerRadius : ℕ → ℝ :=
+fun n => 4 * (↑n + 1)
+def Poincare4D.FiniteKinkGeneratorTubes.blockCenter : {n : ℕ} → Fin n → Poincare4D.GlobalSelfPlumbing.Plane :=
+fun {n} k => ↑(4 * ↑↑k)
+Poincare4D.BingShrinking.Whitehead.stageT : Set (Real.Angle × ℂ)
+Poincare4D.FiniteBranchingPlumbingTower.rootVertex (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) :
+  Poincare4D.FiniteBranchingPlumbingTower.Vertex T 0
+
+exit=1 killed=None peak_rss_kb=3801376 secs=10 run=002-Signatures
