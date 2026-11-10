@@ -238,3 +238,37 @@ proof compiled at the first attempt; 024 had one unused binder in the gate).
 Not claimed: avoidance of the holes, the limit elements (at most one point of each on the union of the disks),
 nullity, the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review
 yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5b-3a: the placed disks and the closed holes (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDiskHoles_holds : idealDiskHolesTarget`. Target frozen in `59fca53c1` before the proof.
+
+Under the hypotheses of `idealDiskDisjointTarget`, with `closedHole e p` the tube of `p` times the closed gap of `e`
+and `placedEdge p θ` the image of the truncated boundary:
+
+1. `(e, p) ≠ (e', p')` gives `Disjoint (placedDisk p (θ e p)) (closedHole e' p')`;
+2. `placedDisk p (θ e p) ∩ closedHole e p = placedEdge p (θ e p)`: a disk meets its own closed hole exactly in its
+   boundary longitude;
+3. the disk of a tube over `e ++ [d]` lies in the open tube of a tube over `e`, at heights closer to the closed gap
+   of `e ++ [d]` than its width.
+
+Item 1 and 2 are Freedman 1982 §6 property (1) and the shape of a type II element of §8. Item 3 replaces the
+sentence "the collection of disks is null by construction": in `Ambient` the disks are long (each spans a tube all
+the way round); they become small only after the Whitehead continua are collapsed, because each lies in a stage
+piece one level up.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDiskHolesTarget (frozen) | `-001` | 0 | empty |
+| IdealDiskHoles | `-001` | 0 | empty |
+| AuditIdealDiskHoles | `-001` | 0 | gate and axioms output only |
+
+Audit: 16 owned declarations std3 and safe; exact frozen type; 20 consumed names pinned; 20 consumption checks.
+Probes 026–028 archived (the proof compiled at the first attempt).
+
+Not claimed: the limit elements (at most one point of each on the union of the disks), the decomposition,
+shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review yet.
+The original theorem is INCOMPLETE.
