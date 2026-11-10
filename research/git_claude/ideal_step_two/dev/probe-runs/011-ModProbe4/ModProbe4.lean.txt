@@ -1,0 +1,13 @@
+import IdealStepTwo
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let N := `Poincare4D.IdealDesign
+  let B := `Poincare4D.BingShrinking
+  for n in #[N ++ `closedHole, N ++ `stage4, B ++ `nearHomeomorphismRel_of_countableNull_of_starLike, B ++ `NearHomeomorphismRel,
+      B ++ `restrictPiece, B ++ `IsFlatTwoCell.nonempty_starLikeChart, N ++ `IsDiskSep, N ++ `IsStepOneMap, N ++ `placedDisk,
+      N ++ `idealDiskDisjoint_holds, N ++ `idealStepOne_holds] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : MISSING"
