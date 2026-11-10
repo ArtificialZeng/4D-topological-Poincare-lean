@@ -73,12 +73,47 @@ pieces in its state.
 |---|---|---|
 | I1 + I3 | one-tree clean trace | PROVED `cd19cb4ef` |
 | I4a | heights on a fixed piece tree | PROVED `0fe790fe6` |
-| P1 | clean trace for paths | next |
-| P2 | path designs: disjointness, nesting, the special case of a level tree | open |
-| P3 | hatch pieces of a tube in the capsule plane: `hatchHomeo`-images of the path trace disks | open |
-| P4 | one-disk heights with value-dependent pieces; exact four-dimensional trace | open |
-| P5 | all disks: Freedman (1)–(4), components of `Wh`, injectivity of the collapse on the disks, nullity (ports `WhiteheadTaggedRelevel` … `WhiteheadDiskNullity`) | open |
+| P1 | clean trace for paths | PROVED `42d926ecf` (`idealPathTrace_holds`) |
+| P3 | hatch pieces of a tube in the capsule plane | PROVED `a77448d3c` (`idealHatchPieces_holds`) |
+| P4a | heights when the next pieces depend on the digit of the values | PROVED `aa78ec511` (`digitPieceHeights_holds`) |
+| P4a′ | the same with gap margin depth `m` | PROVED `0ed6e913d` (`digitPieceMargin_holds`, scope `digit_piece_heights`) |
+| P4b | one-disk heights for a relative design, with clearance one level deeper | PROVED `15be3889f` (`idealDiskHeights_holds`, scope `ideal_disk_heights`) |
+| P2 | path designs: disjointness, nesting, the relative design below a tube, a non-vacuity instance | next |
+| P5 | all disks: the outer induction of §7, Freedman (1)–(4), components of `Wh`, injectivity of the collapse on the disks, nullity | open |
 | I5, I6 | Step 1, Lemma 8.1, Steps 2–3, Theorem 8.1 | open |
 | I2 | comparison of a path design with actual tubes | deferred to the final assembly |
+
+## 7. The outer induction (design for P5; a plan, not a proof)
+
+Notation: `P` a path design, `D(e, p)` the disk of `p ∈ P e`, `p = q ++ [st]`, placed by `pathMap q ∘ O_st`; its
+heights lie within `(W − gapHalfWidth e) + κ < ε + κ` of the closed gap of `e`. The relative design below `p` is
+`R w = {r | p ++ r ∈ P (e ++ w)}` (P2).
+
+Where each disk lives. The body (outside the open tube of `p`) lies in the sub-solid-torus of `st` inside the tube
+of `q`; the two hatches are meridian disks of the tube of `p`. Sibling sub-solid-tori are disjoint and lie in the
+interior of the parent tube.
+
+Two disks `D(e, p)`, `D(e', p')`:
+
+1. `e = e'`, `p ≠ p'`: by (anti) the paths first differ at two ports of one valence, so the disks lie in disjoint
+   sub-solid-tori.
+2. `e`, `e'` incomparable: the heights lie in disjoint cells (choose `ε + κ` smaller than the cell margin).
+3. `e' = e ++ w'`, `w' = w ++ [d]`, and `p' = p ++ r'` (otherwise case 1 applies to the ancestor of `p'` in `P e`).
+   `D(e', p')` lies in the interior of the tube of `p`, so it can only meet the hatches of `D(e, p)`. Let `x` be a
+   hatch point of `D(e, p)` with the same space point as a point of `D(e', p')` and the same height `t`. Then `t` is
+   within `ε' + κ'` of the closed gap of `e'`, so `t` is on the word `w'`, hence on `w`; and `x` lies in the tube of
+   the head `r₀ ∈ R w` of `r'`. Clearance (item 4 of `idealDiskHeightsTarget`, with the gap `v = e'` of word length
+   `|e| + |w| + 1`) gives `δ ≤ |t − y|` for all `y` in the closed gap of `e'`. So `ε' + κ' < δ` excludes the point.
+
+So the parameters of `D(e', p')` are chosen after all disks of proper prefixes of `e'`: smaller than the cell margin
+and than the finitely many clearances `δ` of its ancestors. No spatial argument about hatch angles is needed. The
+same computation shows that no decomposition element `C × {c}` (`C` a component of the intersection of the tubes
+along the branch `c`) meets two different disks; within one disk this is item 5 (injectivity on the limit set).
+
+Holes. The closed hole of `(e', p')` is `tube p' × closedGap e'`. `D(e, p)` misses it: for `e' = e`, `p' = p` except
+in the boundary longitude (items 1–3 with `w = []`); for descendants by item 3; for the others by cases 1–2.
+
+Recursion. The family is built along the word length with a state sequence (as `seqM` in `DigitPieceMargin`): the
+state at depth `n` holds `W`, `θ` and the proofs of items 1–5 for all `(e, p)` with `|e| < n`.
 
 Not claimed anywhere above: Casson standardness, DET, Poincaré. The original theorem is INCOMPLETE.

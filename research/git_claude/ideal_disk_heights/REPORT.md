@@ -63,3 +63,36 @@ same `ideal_clean_trace` base; no module name occurs twice among the own directo
 Not claimed: several disks, disjointness of different disks, the four-dimensional design, the decomposition,
 shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review yet.
 The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P2: path designs (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealPathDesign_holds : idealPathDesignTarget`. Target frozen in `2838bedd9` before the proof.
+
+A path design gives every word `e` a finite set `P e` of paths with (ext) and (anti) (`IsPathDesign`). For every
+path design:
+
+- the tubes over one word are pairwise disjoint;
+- two comparable paths over one word are equal;
+- every path over `e ++ w` is `p ++ r` with `p ∈ P e`, `r ≠ []` when `w ≠ []`, and `p` is its only prefix in `P e`;
+- for `w ≠ []` its tube lies in the open tube of that ancestor;
+- `relBelow P e p = fun w => {r | p ++ r ∈ P (e ++ w)}` is a relative design for every `p ∈ P e`. So
+  `idealDiskHeights_holds` applies to every tube of every path design.
+
+Non-vacuity: `uniformDesign n₀ s₀ m` (all paths of `m (|e| + 1)` steps with valence `n₀` and sign bit `s₀`) is a
+path design for `0 < m`, with nonempty levels for `0 < n₀`.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealPathDesignTarget (frozen) | `-001` | 0 | empty |
+| IdealPathDesign | `-001` | 0 | empty |
+| AuditIdealPathDesign | `-002` | 0 | gate and axioms output only (`-001` exit 0 with one unused-variable warning in the gate, removed) |
+
+Audit: 33 owned declarations std3 and safe; exact frozen type; seven consumed names pinned; seventeen consumption
+checks. Probes 004–008 archived: 005 failed on `List.finite_length_eq` (not in this environment; replaced by a
+direct induction), 007 failed on a wrong module name in a pin of the gate (`stageT` lives in
+`WhiteheadSpanningDiskSlice`).
+
+Light per-leaf record; no independent review yet. The original theorem is INCOMPLETE.
