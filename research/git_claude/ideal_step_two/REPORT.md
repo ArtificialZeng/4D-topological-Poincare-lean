@@ -33,6 +33,24 @@ of a countable basis; a class is compact); Urysohn's metrization theorem (`metri
 Use planned: the spaces `Y/(Wh ∪ disks)` and `Y/D(α)` of Steps 2 and 3 on a compact core, and the induced maps
 `α₂`, `α₃`. Not claimed: any of that.
 
+## G'. Star-like charts in subspaces and under homeomorphisms (`starLikeSubtype_holds`) — generic
+
+**Proved**: `starLikeSubtype_holds : starLikeSubtypeTarget` (namespace `Poincare4D.StarLikeSubtype`). Target frozen in
+`d9fe01300` before the official compile of the proof.
+
+1. A star-like chart (`StarLikeChart`, October library) of a nonempty set `T ⊆ U ⊆ K`, `U` open in `X`, gives a
+   star-like chart of `Subtype.val ⁻¹' T` in the subspace `↥K`.
+2. A homeomorphism carries a star-like charted set to a star-like charted set.
+
+Purpose: Theorem 7.2 of the October library is stated for compact metric spaces and asks for star-like charts of the
+fibres; on a compact core the fibres live in a subspace and are images under homeomorphisms.
+
+| Module | Official | Result |
+|---|---|---|
+| `StarLikeSubtypeTarget` | `-001` | exit 0 |
+| `StarLikeSubtype` | `-001` | exit 0, empty log |
+| `AuditStarLikeSubtype` | `-001` | exit 0: exact frozen type; 5 owned declarations, each safe and on the three standard axioms; pinned names; consumption checks |
+
 ## I6b-1. The images of the disks (`idealDiskNullTarget`) — target frozen, proof pending
 
 Target frozen in `9ad6343d9`: a Step 1 map is injective on the union of the placed disks; the images of different
