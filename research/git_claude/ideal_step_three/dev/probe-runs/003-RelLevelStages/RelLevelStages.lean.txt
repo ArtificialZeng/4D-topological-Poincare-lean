@@ -1,0 +1,135 @@
+import RelLevelStagesTarget
+
+/-!
+# The level criterion of Theorem 7.4, relative and with slabs (proof)
+
+Proof of the frozen `relLevelStagesTarget`: the proof of the October criterion
+`nearHomeomorphism_of_levelWhiteheadStages` with the fixed set carried along (the charted tori miss it), the level
+move `exists_levelMove` transported along the finitely many charts given for `ε / 3`, and the three kinds of
+fibres; the conclusion is the relative Bing criterion `nearHomeomorphismRel_of_shrinkableRel`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.RelLevelStages
+
+open Set Metric Topology Function
+open Poincare4D.BingShrinking (NearHomeomorphismRel ShrinkableRel nearHomeomorphismRel_of_shrinkableRel
+  exists_pos_forall_le_fin exists_homeomorph_of_pairwise_disjoint_supports)
+open Poincare4D.BingShrinking.Whitehead (Ambient solidTorus levelSet levelTube levelProj exists_levelMove
+  isCompact_solidTorus norm_snd_le_of_mem_levelTube)
+
+/-- A level set of the `1/64`-tube at a level `|t| ≤ 1/2` lies in the model torus. -/
+theorem levelSet_subset_solidTorus {t : ℝ} (ht : |t| ≤ 1 / 2) :
+    levelSet (levelTube (1 / 64)) t ⊆ solidTorus 1 := by
+  rintro p ⟨hp, hpt⟩
+  show ‖p.2‖ ≤ 1
+  rw [Prod.norm_def]
+  refine max_le ?_ ((norm_snd_le_of_mem_levelTube hp).trans (by norm_num))
+  rw [Real.norm_eq_abs, hpt]
+  linarith
+
+/-- **The level criterion, relative and with slabs.** -/
+theorem relLevelStages_holds : relLevelStagesTarget := by
+  intro X Y _ _ _ _ f hf hsurj A hyp
+  refine nearHomeomorphismRel_of_shrinkableRel f hf hsurj ?_
+  intro ε hε
+  obtain ⟨n, φ, s, hs, hsrc, hdisj, hA, hvert, hslab, hfib⟩ := hyp (ε / 3) (by positivity)
+  -- uniform continuity of the finitely many charts on the compact model torus
+  have hunif : ∀ m, ∃ δ : ℝ, 0 < δ ∧ ∀ p ∈ solidTorus 1, ∀ q ∈ solidTorus 1,
+      dist p q < δ → dist (φ m p) (φ m q) < ε / 3 := by
+    intro m
+    have hc : ContinuousOn (φ m) (solidTorus 1) := (φ m).continuousOn.mono (hsrc m)
+    obtain ⟨δ, hδ, hδ'⟩ := Metric.uniformContinuousOn_iff.1
+      ((isCompact_solidTorus 1).uniformContinuousOn_of_continuous hc) (ε / 3) (by positivity)
+    exact ⟨δ, hδ, hδ'⟩
+  choose δ hδpos hδ using hunif
+  obtain ⟨d, hd, hdle⟩ := exists_pos_forall_le_fin δ hδpos
+  obtain ⟨h, hid, hinv, hlev, hsmall⟩ := exists_levelMove hs hd
+  have htr : ∀ m, ∃ H : X ≃ₜ X, (∀ z ∈ (φ m).source, H (φ m z) = φ m (h z)) ∧
+      ∀ x, x ∉ φ m '' solidTorus 1 → H x = x :=
+    fun m => (φ m).exists_transport' h (isCompact_solidTorus 1) (hsrc m) hid hinv
+  choose H hH hHid using htr
+  obtain ⟨G, hG, hGid⟩ := exists_homeomorph_of_pairwise_disjoint_supports
+    (fun m => φ m '' solidTorus 1) H hdisj
+    (by
+      rintro m x ⟨p, hp, rfl⟩
+      rw [hH m p (hsrc m hp)]
+      exact ⟨h p, hinv p hp, rfl⟩)
+    hHid
+  have hGoff : ∀ x, (∀ m, x ∉ φ m '' solidTorus 1) → G x = x := fun x hx => hGid x hx
+  have hGon : ∀ m, ∀ p ∈ solidTorus 1, G (φ m p) = φ m (h p) := fun m p hp => by
+    rw [hG m _ ⟨p, hp, rfl⟩, hH m p (hsrc m hp)]
+  refine ⟨G, ?_, ?_, ?_⟩
+  · intro x hx
+    exact hGoff x fun m hm => Set.disjoint_left.1 (hA m) hm hx
+  · intro x x' hxx'
+    by_cases hnt : (f ⁻¹' {f x}).Nontrivial
+    · have hx : x ∈ f ⁻¹' {f x} := Set.mem_singleton _
+      have hx' : x' ∈ f ⁻¹' {f x} := Set.mem_singleton_iff.2 hxx'.symm
+      rcases hfib (f x) hnt with ⟨m, t, ht, hsub⟩ | ⟨m, S, hS, hsub, hsl⟩ | ⟨hoff, hsm⟩
+      · obtain ⟨p, hp, rfl⟩ := hsub hx
+        obtain ⟨p', hp', rfl⟩ := hsub hx'
+        have hpT : p ∈ solidTorus 1 := levelSet_subset_solidTorus ht hp
+        have hpT' : p' ∈ solidTorus 1 := levelSet_subset_solidTorus ht hp'
+        rw [hGon m p hpT, hGon m p' hpT']
+        have haT : ‖(h p).2‖ ≤ 1 := hinv p hpT
+        have hbT : ‖(h p').2‖ ≤ 1 := hinv p' hpT'
+        have h3 : dist (levelProj (h p)) (levelProj (h p')) < d := hsmall t ht p hp p' hp'
+        have hlev_ab : |(h p).2.1 - (h p').2.1| ≤ 2 * s := by
+          have h1 : |(h p).2.1 - t| ≤ s := by
+            have h0 := hlev p
+            rwa [hp.2] at h0
+          have h2 : |(h p').2.1 - t| ≤ s := by
+            have h0 := hlev p'
+            rwa [hp'.2] at h0
+          calc |(h p).2.1 - (h p').2.1| ≤ |(h p).2.1 - t| + |t - (h p').2.1| := abs_sub_le _ _ _
+            _ = |(h p).2.1 - t| + |(h p').2.1 - t| := by rw [abs_sub_comm t]
+            _ ≤ 2 * s := by linarith
+        have hqT : (((h p).1, ((h p').2.1, (h p).2.2)) : Ambient) ∈ solidTorus 1 := by
+          show ‖(((h p').2.1, (h p).2.2) : ℝ × ℂ)‖ ≤ 1
+          rw [Prod.norm_def]
+          exact max_le ((norm_fst_le (h p').2).trans hbT) ((norm_snd_le (h p).2).trans haT)
+        have h₁ : dist (φ m (h p)) (φ m ((h p).1, ((h p').2.1, (h p).2.2))) < ε / 3 :=
+          hvert m (h p) haT _ hqT rfl rfl hlev_ab
+        have h₂ : dist (φ m ((h p).1, ((h p').2.1, (h p).2.2))) (φ m (h p')) < ε / 3 := by
+          refine hδ m _ hqT (h p') hbT ?_
+          refine lt_of_le_of_lt ?_ (h3.trans_le (hdle m))
+          simp only [levelProj, Prod.dist_eq, dist_self]
+          exact max_le_max le_rfl (max_le dist_nonneg le_rfl)
+        calc dist (φ m (h p)) (φ m (h p'))
+            ≤ dist (φ m (h p)) (φ m ((h p).1, ((h p').2.1, (h p).2.2))) +
+              dist (φ m ((h p).1, ((h p').2.1, (h p).2.2))) (φ m (h p')) := dist_triangle _ _ _
+          _ < ε / 3 + ε / 3 := add_lt_add h₁ h₂
+          _ < ε := by linarith
+      · obtain ⟨p, hp, rfl⟩ := hsub hx
+        obtain ⟨p', hp', rfl⟩ := hsub hx'
+        rw [hGon m p (hS hp), hGon m p' (hS hp')]
+        have h1 := hsl (h p) (hinv p (hS hp)) (h p') (hinv p' (hS hp')) ⟨p, hp, hlev p⟩ ⟨p', hp', hlev p'⟩
+        linarith
+      · have e1 : G x = x := hGoff x fun m hm => Set.disjoint_left.1 (hoff m) hx hm
+        have e2 : G x' = x' := hGoff x' fun m hm => Set.disjoint_left.1 (hoff m) hx' hm
+        rw [e1, e2]
+        have h1 := hsm x hx x' hx'
+        linarith
+    · rw [Set.not_nontrivial_iff] at hnt
+      have hxx : x = x' := hnt (Set.mem_singleton _) (Set.mem_singleton_iff.2 hxx'.symm)
+      rw [hxx, dist_self]
+      exact hε
+  · intro x
+    by_cases hx : ∃ m, x ∈ φ m '' solidTorus 1
+    · obtain ⟨m, p, hp, rfl⟩ := hx
+      rw [hGon m p hp]
+      have h0 := hlev p
+      rw [abs_sub_comm] at h0
+      have h1 := hslab m p hp (h p) (hinv p hp) h0
+      linarith
+    · have hx' : ∀ m, x ∉ φ m '' solidTorus 1 := fun m hm => hx ⟨m, hm⟩
+      rw [hGoff x hx', dist_self]
+      exact hε
+
+end Poincare4D.RelLevelStages
+
+#print axioms Poincare4D.RelLevelStages.relLevelStages_holds
