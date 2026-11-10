@@ -17,8 +17,9 @@ Proof of the frozen `idealHoleConeTarget`.
 * Convexity (`norm_holeHom_le`, `holeRay_mem_closedHole`): the fibre of the hole is a convex cylinder.
 * Heights (`endpoint_of_mem_stages`): a point of all stages whose height lies in the closed gap of `e` is at an end
   of the gap (the padded cells of the words below `e, d` approach the gap from one side only).
-* The margin (`exists_face_margin`): the elements in the closed hole lie in the tubes of depth `|e| + 1` below `p`,
-  finitely many compact sets inside the open tube.
+* The margin (`exists_tube_margin`, `face_margin_of_tube`, `exists_face_margin`): the tubes of depth `|e| + 1`
+  below `p` are finitely many compact sets inside the open tube, so they lie at model norm `≤ r₀ < 2`; the elements
+  in the closed hole lie in these tubes, with the same bound (review of H3, MINOR 2).
 * The disk inside the tube (`disk_in_tube`): the edge at the height of the gap centre, and hatch points at a
   positive distance from the closed gap (`IsDiskHeight`, clearance clause for `w = []`, `v = e`).
 * The relations: transitivity by the disjointness of the pieces of one depth, `no_disk_at_gap`, the injectivity of
@@ -294,11 +295,11 @@ theorem exists_margin {K : Set (Real.Angle × ℂ)} (hK : IsCompact K) (hsub : K
   · obtain ⟨x, hx, hmax⟩ := hK.exists_isMaxOn h (continuous_snd.norm).continuousOn
     exact ⟨‖x.2‖, mem_ball_zero_iff.1 (hsub hx).2, fun y hy => hmax hy⟩
 
-/-- The points of all stages in the closed hole are face points at a positive distance from the boundary of the
-tube. -/
-theorem exists_face_margin (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
-    ∃ r₀ : ℝ, r₀ < 2 ∧ ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
-      ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀ := by
+/-- **The margin of the tubes** (review of H3, MINOR 2). Every tube of depth one below `p` lies, in the model of
+the tube of `p`, at a positive distance from the boundary of the tube. -/
+theorem exists_tube_margin (hP : IsPathDesign P) (e : List Bool) (p : List Step) :
+    ∃ r₀ : ℝ, r₀ < 2 ∧ ∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) →
+      ∀ x ∈ pathMap r '' stageT, ‖x.2‖ ≤ r₀ := by
   set F : Set (List Step) := {p' | (p' ∈ P (e ++ [false]) ∨ p' ∈ P (e ++ [true])) ∧
     ∃ r : List Step, r ≠ [] ∧ p' = p ++ r} with hFdef
   have hFfin : F.Finite := ((hP.finite (e ++ [false])).union (hP.finite (e ++ [true]))).subset fun p' h => h.1
@@ -311,7 +312,21 @@ theorem exists_face_margin (hP : IsPathDesign P) {e : List Bool} {p : List Step}
     obtain ⟨t, v, rfl⟩ := List.exists_cons_of_ne_nil hr
     exact subTorus_subset_openT t (pathMap_cons_image_subset t v hxr)
   obtain ⟨r₀, hr₀, hbound⟩ := exists_margin hKc hKsub
-  refine ⟨r₀, hr₀, ?_⟩
+  refine ⟨r₀, hr₀, fun d r hr hpr x hx => hbound x ?_⟩
+  refine mem_biUnion (show p ++ r ∈ F from ⟨?_, r, hr, rfl⟩) ?_
+  · cases d with
+    | false => exact Or.inl hpr
+    | true => exact Or.inr hpr
+  · rw [List.drop_left]
+    exact hx
+
+/-- The points of all stages in the closed hole are face points inside the tubes of depth one below `p`: a bound
+for the model norm on these tubes is a bound for them. -/
+theorem face_margin_of_tube (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e) {r₀ : ℝ}
+    (htube : ∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) →
+      ∀ x ∈ pathMap r '' stageT, ‖x.2‖ ≤ r₀) :
+    ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+      ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀ := by
   intro X hX hall
   obtain ⟨E, Q, hEl, hQ, hXp, -, hstep, hQpre, -⟩ := exists_chain hP hall
   have hE : E e.length = e := chain_word (hXp e.length) (hEl e.length) hX.2
@@ -348,17 +363,21 @@ theorem exists_face_margin (hP : IsPathDesign P) {e : List Bool} {p : List Step}
   have heq : ((X₀.1, X₀.2.2) : Real.Angle × ℂ) = pathMap r y :=
     pathMap_injOn p (show ((X₀.1, X₀.2.2) : Real.Angle × ℂ) ∈ stageT from
       ⟨mem_univ _, mem_closedBall_zero_iff.2 hX₀n⟩) (pathMap_mapsTo r hy) (hsp.trans hyX.symm)
-  have hmemK : ((X₀.1, X₀.2.2) : Real.Angle × ℂ) ∈ K := by
-    refine mem_biUnion (show p ++ r ∈ F from ⟨?_, r, hr, rfl⟩) ?_
-    · rw [← hpr]
-      cases d with
-      | false => exact Or.inl hp'
-      | true => exact Or.inr hp'
-    · rw [List.drop_left, heq]
-      exact ⟨y, hy, rfl⟩
-  refine ⟨X₀, ⟨hX₀n, ?_⟩, hbound _ hmemK, hX₀.symm⟩
+  have hmem : ((X₀.1, X₀.2.2) : Real.Angle × ℂ) ∈ pathMap r '' stageT := by
+    rw [heq]
+    exact ⟨y, hy, rfl⟩
+  refine ⟨X₀, ⟨hX₀n, ?_⟩, htube d r hr (hpr ▸ hp') _ hmem, hX₀.symm⟩
   rw [hX₀h]
   exact endpoint_of_mem_stages hP hall hX.2
+
+/-- **The face margin** (clause 4), with the same bound as the margin of the tubes of depth one below `p`. -/
+theorem exists_face_margin (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    ∃ r₀ : ℝ, r₀ < 2 ∧
+      (∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) → ∀ x ∈ pathMap r '' stageT, ‖x.2‖ ≤ r₀) ∧
+      ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+        ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀ := by
+  obtain ⟨r₀, hr₀, htube⟩ := exists_tube_margin hP e p
+  exact ⟨r₀, hr₀, htube, face_margin_of_tube hP hp htube⟩
 
 /-! ### The disk inside the tube -/
 
@@ -863,7 +882,7 @@ theorem idealHoleCone_holds : idealHoleConeTarget := by
   intro P hP hne ρ ε κ W θ hρ hF e p hp
   have hpne : p ≠ [] := fun h => hne e (h ▸ hp)
   obtain ⟨-, -, -, -, -, -, -, hedge, -⟩ := hF.2.1 e p hp
-  obtain ⟨r₀, hr₀, hmargin⟩ := exists_face_margin hP hp
+  obtain ⟨r₀, hr₀, -, hmargin⟩ := exists_face_margin hP hp
   obtain ⟨δ, hδ, hdisk⟩ := disk_in_tube hne hF hp
   have hj := gapHalfWidth_pos e
   have hCe := holeCRel_equivalence hP hne hρ hF hp
