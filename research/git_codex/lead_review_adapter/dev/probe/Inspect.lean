@@ -1,0 +1,21 @@
+import IdealOneStepAdapterTarget
+import IdealTreeAdapterTarget
+import IdealDecompositionAdapterTarget
+import DesignDecomposition
+
+open Poincare4D
+#check IdealAdapter.oneStepAdapterTarget
+#check IdealAdapter.treePathDesignTarget
+#check IdealAdapter.treeTubeAdapterTarget
+#check IdealAdapter.decompositionAdapterTarget
+#print FiniteBranchingPlumbingTower.LevelTree
+#print FiniteBranchingPlumbingTower.Vertex
+#print FiniteBranchingPlumbingTower.rootVertex
+#print ActualDesignComplement.SupportedFamily
+#check ActualDesignDecomposition.decompositionHomeomorph_holds
+#print ActualDesignComplement.SupportedFamily.fwd
+#check Real.Angle.toCircle_add
+#check Real.Angle.toCircle_neg
+#check AddCircle.homeomorphCircle'_apply
+#print IdealDesign.stepMap
+#print IdealDesign.pathMap

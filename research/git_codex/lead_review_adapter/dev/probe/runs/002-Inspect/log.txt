@@ -1,0 +1,60 @@
+Poincare4D.IdealAdapter.oneStepAdapterTarget : Prop
+Poincare4D.IdealAdapter.treePathDesignTarget : Prop
+Poincare4D.IdealAdapter.treeTubeAdapterTarget : Prop
+Poincare4D.IdealAdapter.decompositionAdapterTarget : Prop
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : self.width 0 = 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : width 0 = 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children : (d : ℕ) → Fin (width (d + 1)) ≃ (v : Fin (width d)) × Fin (kinkCount d v)) :
+    FiniteBranchingPlumbingTower.LevelTree
+@[reducible] def Poincare4D.FiniteBranchingPlumbingTower.Vertex : FiniteBranchingPlumbingTower.LevelTree → ℕ → Type :=
+fun T d => Fin (T.width d)
+def Poincare4D.FiniteBranchingPlumbingTower.rootVertex : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  FiniteBranchingPlumbingTower.Vertex T 0 :=
+fun T => ⟨0, ⋯⟩
+structure Poincare4D.ActualDesignComplement.SupportedFamily.{u_1, u_2} (X : Type u_1) (Y : Type u_2)
+  [TopologicalSpace X] [TopologicalSpace Y] : Type (max u_1 u_2)
+number of parameters: 4
+fields:
+  Poincare4D.ActualDesignComplement.SupportedFamily.G : ℕ → X ≃ₜ Y
+  Poincare4D.ActualDesignComplement.SupportedFamily.A : ℕ → Set X
+  Poincare4D.ActualDesignComplement.SupportedFamily.S : ℕ → Set Y
+  Poincare4D.ActualDesignComplement.SupportedFamily.isClosed_A : ∀ (D : ℕ), IsClosed (self.A D)
+  Poincare4D.ActualDesignComplement.SupportedFamily.isClosed_S : ∀ (D : ℕ), IsClosed (self.S D)
+  Poincare4D.ActualDesignComplement.SupportedFamily.A_succ : ∀ (D : ℕ), self.A (D + 1) ⊆ self.A D
+  Poincare4D.ActualDesignComplement.SupportedFamily.S_succ : ∀ (D : ℕ), self.S (D + 1) ⊆ self.S D
+  Poincare4D.ActualDesignComplement.SupportedFamily.image : ∀ (D : ℕ), ⇑(self.G D) '' self.A D = self.S D
+  Poincare4D.ActualDesignComplement.SupportedFamily.support : ∀ (D : ℕ),
+      ∀ y ∉ self.S D, (self.G (D + 1)) ((self.G D).symm y) = y
+constructor:
+  Poincare4D.ActualDesignComplement.SupportedFamily.mk.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+    [TopologicalSpace Y] (G : ℕ → X ≃ₜ Y) (A : ℕ → Set X) (S : ℕ → Set Y) (isClosed_A : ∀ (D : ℕ), IsClosed (A D))
+    (isClosed_S : ∀ (D : ℕ), IsClosed (S D)) (A_succ : ∀ (D : ℕ), A (D + 1) ⊆ A D) (S_succ : ∀ (D : ℕ), S (D + 1) ⊆ S D)
+    (image : ∀ (D : ℕ), ⇑(G D) '' A D = S D) (support : ∀ (D : ℕ), ∀ y ∉ S D, (G (D + 1)) ((G D).symm y) = y) :
+    ActualDesignComplement.SupportedFamily X Y
+Poincare4D.ActualDesignDecomposition.decompositionHomeomorph_holds :
+  ActualDesignDecomposition.decompositionHomeomorphTarget
+def Poincare4D.ActualDesignComplement.SupportedFamily.fwd.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (F : ActualDesignComplement.SupportedFamily X Y) → ↑F.extA → Y :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] F x => (F.G (Classical.choose ⋯)) ↑x
+Real.Angle.toCircle_add (θ₁ θ₂ : Real.Angle) : (θ₁ + θ₂).toCircle = θ₁.toCircle * θ₂.toCircle
+Real.Angle.toCircle_neg (θ : Real.Angle) : (-θ).toCircle = θ.toCircle⁻¹
+AddCircle.homeomorphCircle'_apply (θ : Real.Angle) : AddCircle.homeomorphCircle' θ = θ.toCircle
+def Poincare4D.IdealDesign.stepMap : IdealDesign.Step → OpenPartialHomeomorph (Real.Angle × ℂ) (Real.Angle × ℂ) :=
+fun st => IdealDesign.idealStep (fun x => st.s) st.k
+def Poincare4D.IdealDesign.pathMap : List IdealDesign.Step → Real.Angle × ℂ → Real.Angle × ℂ :=
+fun l => List.foldr (fun st f => ↑(IdealDesign.stepMap st) ∘ f) id l
+
+exit=0 killed=None peak_rss_kb=3793552 secs=18 run=002-Inspect

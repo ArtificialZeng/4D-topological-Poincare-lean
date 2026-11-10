@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/WitnessChecks.lean:54:2: error: Tactic `apply` failed: could not unify the conclusion of `(div_lt_iff₀ hn).mp`
+  ?m.67 < ?m.66 * (↑n + 1)
+with the goal
+  2 * ↑↑k / (↑n + 1) + 9 / 4 * (7 / (16 * (↑n + 1))) < 2
+
+Note: The full type of `(div_lt_iff₀ hn).mp` is
+  ?m.67 / (↑n + 1) < ?m.66 → ?m.67 < ?m.66 * (↑n + 1)
+
+n : ℕ
+k : Fin n
+hn : 0 < ↑n + 1
+hk : ↑↑k + 1 ≤ ↑n
+⊢ 2 * ↑↑k / (↑n + 1) + 9 / 4 * (7 / (16 * (↑n + 1))) < 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/WitnessChecks.lean:64:37: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_closedBall_zero_iff.mp`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_adapter/dev/probe/WitnessChecks.lean:62:44: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+x : TorusAmbient
+hx : x ∈ Poincare4D.BingShrinking.Whitehead.stageT
+⊢ ‖(↑(idealStep sign k) x).2 - childA k‖ ≤ 2 * childC
+
+exit=1 killed=None peak_rss_kb=3828704 secs=14 run=006-WitnessChecks
