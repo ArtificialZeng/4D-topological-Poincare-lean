@@ -1,0 +1,51 @@
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+continuousOn_iff_continuous_domRestrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α]
+  [TopologicalSpace β] {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : Topology.IsClosedEmbedding f
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `IsClosedEmbedding.toIsEmbedding`
+Topology.IsEmbedding.toHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Topology.IsEmbedding f) : X ≃ₜ ↑(Set.range f)
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.equivRange`
+Function.invFunOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Nonempty α] (f : α → β) (s : Set α) (b : β) : α
+Function.invFunOn_mem.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : Function.invFunOn f s b ∈ s
+Function.invFunOn_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : f (Function.invFunOn f s b) = b
+Set.InjOn.leftInvOn_invFunOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} [Nonempty α]
+  (h : Set.InjOn f s) : Set.LeftInvOn (Function.invFunOn f s) f s
+Set.LeftInvOn.{u, v} {α : Type u} {β : Type v} (g : β → α) (f : α → β) (s : Set α) : Prop
+ContinuousOn.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
+  (s : Set X) : Prop
+Set.restrict.{u_1, u_5} {α : Type u_1} {π : α → Type u_5} (s : Set α) (f : (a : α) → π a) (a : ↑s) : π ↑a
+Set.domRestrict.{u_1, u_5} {α : Type u_1} {π : α → Type u_5} (s : Set α) (f : (a : α) → π a) (a : ↑s) : π ↑a
+OpenPartialHomeomorph.mk.{u_5, u_6} {X : Type u_5} {Y : Type u_6} [TopologicalSpace X] [TopologicalSpace Y]
+  (toPartialHomeomorph : PartialHomeomorph X Y) (open_source : IsOpen toPartialHomeomorph.source)
+  (open_target : IsOpen toPartialHomeomorph.target) : OpenPartialHomeomorph X Y
+PartialHomeomorph.mk.{u_5, u_6} {X : Type u_5} {Y : Type u_6} [TopologicalSpace X] [TopologicalSpace Y]
+  (toPartialEquiv : PartialEquiv X Y) (continuousOn_toFun : ContinuousOn (↑toPartialEquiv) toPartialEquiv.source)
+  (continuousOn_invFun : ContinuousOn toPartialEquiv.invFun toPartialEquiv.target) : PartialHomeomorph X Y
+PartialEquiv.mk.{u_5, u_6} {α : Type u_5} {β : Type u_6} (toFun : α → β) (invFun : β → α) (source : Set α)
+  (target : Set β) (map_source' : ∀ ⦃x : α⦄, x ∈ source → toFun x ∈ target)
+  (map_target' : ∀ ⦃x : β⦄, x ∈ target → invFun x ∈ source) (left_inv' : ∀ ⦃x : α⦄, x ∈ source → invFun (toFun x) = x)
+  (right_inv' : ∀ ⦃x : β⦄, x ∈ target → toFun (invFun x) = x) : PartialEquiv α β
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+continuous_subtype_val.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : Continuous Subtype.val
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `IsClosedEmbedding`
+Topology.IsClosedEmbedding.toIsEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [tX : TopologicalSpace X]
+  [tY : TopologicalSpace Y] {f : X → Y} (self : Topology.IsClosedEmbedding f) : Topology.IsEmbedding f
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:25:7: error(lean.unknownIdentifier): Unknown identifier `IsEmbedding.toHomeomorph`
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:26:7: error(lean.unknownIdentifier): Unknown identifier `IsEmbedding.toHomeomorphOfSurjective`
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:27:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofIsEmbedding`
+Set.range.{u, u_1} {α : Type u} {ι : Sort u_1} (f : ι → α) : Set α
+Set.rangeFactorization.{u, u_1} {α : Type u} {ι : Sort u_1} (f : ι → α) : ι → ↑(Set.range f)
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:30:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Set.rangeSplitting`
+Set.rangeSplitting.{u, v} {α : Type u} {β : Type v} (f : α → β) : ↑(Set.range f) → α
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:32:7: error(lean.unknownIdentifier): Unknown identifier `IsEmbedding.rangeSplitting`
+Topology.IsEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
+  (f : X → Y) : Prop
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=003-Check
