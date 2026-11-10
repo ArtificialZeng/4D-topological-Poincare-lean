@@ -1,0 +1,10 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+
+exit=0 killed=None peak_rss_kb=3872784 secs=29 run=004-T1

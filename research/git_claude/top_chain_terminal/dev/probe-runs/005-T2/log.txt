@@ -1,0 +1,41 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+@Poincare4D.CompactBlockStage.poincare_of_actual_compact_block_charts_core : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  (∀ (U : TopologicalSpace.Opens ↑{p}ᶜ) (c : ChartedSpace Poincare4D.Euclidean4 ↑{p}ᶜ),
+      IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ →
+        IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↥U →
+          IsManifold ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+            SecondCountableTopology ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+              SimplyConnectedSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                Poincare4D.SimplyConnectedAtInfinity ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                  Poincare4D.ActualProductConsumer.CappedEndEquivalences U →
+                    ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) →
+                      Disjoint (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+                          (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                        ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) \
+                              (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) =
+                            ∅ →
+                          Module.finrank ℝ (Poincare4D.Euclidean4 × EuclideanSpace ℝ (Fin 1)) = 5 →
+                            Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U) →
+    Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+@Poincare4D.CompactBlockStage.actualBlockProductCore : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] (p : M)
+  (U : TopologicalSpace.Opens ↑{p}ᶜ),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U →
+    ∃ D E,
+      Poincare4D.CompactBlockStage.Realizes D E ∧
+        Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+T2.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `poincare4d_of_type0`
+
+exit=1 killed=None peak_rss_kb=3869552 secs=25 run=005-T2
