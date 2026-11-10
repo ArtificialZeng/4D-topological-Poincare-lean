@@ -1,0 +1,16 @@
+import SliceUnclasp
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let W := `Poincare4D.BingShrinking.Whitehead
+  let B := `Poincare4D.BingShrinking
+  for n in #[W ++ `Ambient, W ++ `solidTorus, W ++ `localTube, W ++ `locθ₀, W ++ `localLift, W ++ `localTwist,
+      W ++ `circleContraction, W ++ `cNorm_circleContraction, W ++ `boxNorm_localTwist_localLift_le,
+      W ++ `exists_iterate_profile_le_half, W ++ `profile, B ++ `ShrinksInside, B ++ `exists_pos_forall_le_fin,
+      B ++ `exists_homeomorph_of_pairwise_disjoint_supports, `OpenPartialHomeomorph.exists_transport',
+      W ++ `levelTube, W ++ `mem_levelTube_iff, W ++ `levelLoop, W ++ `lq, W ++ `levelProj, W ++ `ψLoc, W ++ `clamp01,
+      W ++ `isCompact_solidTorus, W ++ `levelLift_apply_of_notMem, W ++ `iterate_profile_le_pow'] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : MISSING"
