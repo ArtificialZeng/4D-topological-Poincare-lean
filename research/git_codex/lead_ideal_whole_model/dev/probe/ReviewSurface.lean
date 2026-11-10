@@ -1,0 +1,11 @@
+import IdealCompactAssemblyTarget
+import IdealAmbientRelationTarget
+import IdealAmbientLocalizationTarget
+#check Poincare4D.IdealWholeModel.idealCompactAssemblyTarget
+#check Poincare4D.IdealWholeModel.idealAmbientRelationTarget
+#check Poincare4D.IdealWholeModel.idealAmbientLocalizationTarget
+#check Poincare4D.IdealWholeModel.AmbientMinusQuotient
+#check Poincare4D.IdealWholeModel.IsAmbientMinusQuotient
+#print axioms Poincare4D.IdealWholeModel.idealCompactAssemblyTarget
+#print axioms Poincare4D.IdealWholeModel.idealAmbientRelationTarget
+#print axioms Poincare4D.IdealWholeModel.idealAmbientLocalizationTarget

@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model/dev/probe/Imports.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `IsQuotientMap`
+IsProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop
+Relation.EqvGen.{u_1} {α : Type u_1} (r : α → α → Prop) : α → α → Prop
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model/dev/probe/Imports.lean:12:8: error(lean.unknownIdentifier): Unknown constant `Quot.instTopologicalSpace`
+Poincare4D.IdealDesign.idealAssembly_holds : Poincare4D.IdealDesign.idealAssemblyTarget
+Poincare4D.IdealDesign.idealStepOne_holds : Poincare4D.IdealDesign.idealStepOneTarget
+Poincare4D.IdealDesign.idealHoles_holds : Poincare4D.IdealDesign.idealHolesTarget
+@Poincare4D.BingShrinking.nearHomeomorphismRel_of_single_flatFourCell : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : MetricSpace X] [inst_1 : MetricSpace Y] (π : X → Y),
+  Continuous π →
+    ∀ [CompactSpace X] [CompactSpace Y],
+      Function.Surjective π →
+        ∀ {y₀ : Y},
+          Poincare4D.BingShrinking.IsFlatFourCell (π ⁻¹' {y₀}) →
+            (∀ (y : Y), y ≠ y₀ → (π ⁻¹' {y}).Subsingleton) →
+              ∀ {A : Set X}, IsClosed A → Disjoint (π ⁻¹' {y₀}) A → Poincare4D.BingShrinking.NearHomeomorphismRel π A
+
+exit=1 killed=None peak_rss_kb=3809200 secs=11 run=001-Imports
