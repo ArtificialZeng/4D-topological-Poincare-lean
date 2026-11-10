@@ -101,6 +101,22 @@ Weighted engineering estimate ≈ 62%. The weights are not difficulty; the unpro
 | 13 | Proper infinite cancellation and product on the same W | 4% | 20% | end control, infinite assembly |
 | 14 | Final unconditional theorem, unified build, delivery | 1% | 10% | no terminal proof; clean-checkout build unverified |
 
+### 5a. Changes since takeover (lead's assessment, 2026-11-10 afternoon)
+
+Only row 10 moved. Lead's estimate for row 10: 15% → about 22%; the weighted total stays at about 63%.
+
+- Done today on the `α` side (Freedman §6, the design in the standard handle), all proved in official Lean 4.35.0
+  with the three standard axioms, on `agent/claude` and integrated here: the ideal one-step chart and its clean
+  trace (`idealCleanTrace_holds`, `idealPathTrace_holds`), the hatch pieces (`idealHatchPieces_holds`), the height
+  engines (`pieceTreeHeights_holds`, `digitPieceHeights_holds`, `digitPieceMargin_holds`), one disk
+  (`idealDiskHeights_holds`), path designs (`idealPathDesign_holds`) and the heights of all disks with the outer
+  induction (`idealDiskFamily_holds`). Details and commits: `coord/lead/LEAD_PLAN-20261110.md` §4b.
+- Still open in row 10: the four-dimensional placement and Freedman §6 (1)–(4) as statements about sets; Step 1,
+  Lemma 8.1, Steps 2–3 (Theorem 8.1); the whole `β` side (needs row 8); the comparison of the ideal design with the
+  actual tubes; the recognition step.
+- Rows 11–14 are unchanged and have no top-down statement yet (plan §4). A read-only draft of the conditional
+  skeleton for the product hypothesis is being prepared.
+
 Row 10 in more detail is the lane map `claude/research/git_claude/actual_design_decomposition/SPEC.md` (S0–S12):
 S1–S4 and the S9 tools are done; S10 (Edwards, Theorem 8.1) is in progress through the Type-II chain; S5–S8, the S11
 application and S12 are open; S6–S7 depend on row 8.
