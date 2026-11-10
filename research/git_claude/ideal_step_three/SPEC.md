@@ -204,3 +204,47 @@ fixes, no BLOCKER). Adopted changes; nothing below is proved unless it says so.
   cone structure of a compact convex disk (M1). H4b: Step 2 on the quotient by one disk.
 * **Risk added to §5.** (C′) is the first use of the level move with nondegenerate fibres in charted level sets
   (Step 1 used the local move only); H6 is the first test of that interface.
+
+## 9. Design of the tube side and of the cone chart (lead, 2026-11-10; design only, nothing proved)
+
+Facts read off the proved October/November files (not re-proved here):
+
+* `stepMap st = gaugeH s ≫ twistH ≫ tubeChart ≫ conjH ≫ rotC ≫ affH`, `pathMap (q ++ [st]) = pathMap q ∘ stepMap st`;
+  `gaugeH`, `twistH` keep `‖w‖`. So `lift4 (pathMap p)` is a product chart of the hole:
+  `closedHole e p = lift4 (pathMap p) '' {‖w‖ ≤ 2, h ∈ closedGap e}`, a bundle of convex cylinders.
+* `tubeChart` is defined by formulas valid for every cross-section point (`tubeChart_arcI`, `_arcIII`, `_hookA`,
+  `_hookB`); its source contains `‖w‖ < 3`. The clasp disk meets the tube of radius `R ≤ 2` exactly in the radial
+  annulus `{(u, r · collarNormal u)}` and the two hatches (`spanMap_collarMap`, `collarTau`,
+  `spanDomain_inter_preimage_spanClosedTube`); the edge of the truncated disk is `u ↦ (u, 2 · collarNormal u)`.
+* `IsDiskHeight`: `θ = gapCentre + boxHeight W` off the hatch interiors, `θ = gapCentre` on `truncEdge 2`, hatch
+  heights at a positive distance from `closedGap e`, `gapHalfWidth e < W`.
+
+**Tube side (used by H3, (C′), (E′)).** In the coordinates `(φ, h, w)` of `lift4 (pathMap p)` let
+`x₀ φ = (φ, gapCentre e, 2 · ν φ)` be the point of the edge longitude over `φ` (`ν` = `collarNormal` transported by
+`gaugeH`, `twistH`). The **cone over the faces is the fibrewise homothety**
+`hom λ (φ, h, w) = (φ, m + λ (h − m), 2ν + λ (w − 2ν))`, `Γ± (X, λ) = lift4 (pathMap p) (hom λ X₀)` for a face point
+`X = lift4 (pathMap p) X₀`. The hole is convex in each fibre, so `Γ± (X, λ) ∈ B ⟺ λ ≤ 1`; for `λ → 0` the points tend
+to the edge longitude uniformly. The model decomposition is: `D_i`, and the radial copies `Γ± (Δ, λ)`,
+`0 < λ ≤ λ₁`, of the elements `Δ` of Wh in the two faces. No strip coordinates and no flat chart are needed for the
+definitions of `X_c`, `X_mod`, `a`, `b`, nor for (C′) and (E′): the level charts of (C′) are
+`q_c ∘ lift4 (pathMap p) ∘ hom (window t) ∘ (placeChart r st at the face level)`.
+`λ₁ − 1` is small: the copies beyond the face stay inside `V × (J + small)` and miss the hatches.
+
+**Cone chart (M), only for the last step** (a star-like chart of the image of the hole in `X_mod`). Rays: on the tube
+side the straight segments from `x₀ φ` in the fibre (coordinates `(a, n′, h′)`: `a` inward along `−ν`, `n′` along
+`iν`, `h′ = h − m`); over an interior point of the disk the straight segments in its normal plane (strip
+coordinates `(n, h′)`, `Π (s, t; n, h) = ((s : Angle), h, (t + i n) · WI s)`). Radius: the cylinder gauge
+`N = max (|h′| / j, ‖(a₊, n′)‖ / 4)` (`j = gapHalfWidth e`); then both faces are exactly at `N = 1` and the hole is
+the star `{N ≤ q_B}`, `q_B ≤ 1`, `q_B = 1` on the directions through the faces. Base of the cone: the level set
+`{N = ρ₀}` for a small `ρ₀`, a compact subset of `Ambient`. Two descriptions, in tube coordinates near the edge
+longitude (`‖w‖ < 2 + ε′`, both sides) and in strip coordinates over the rest of the disk, which agree on the
+overlap by the **fibre formula** (FF)
+`tubeChart (u, r ν u + n′ i ν u) = Π₃ (κ (u, r); − wtr n′ / ‖WI‖)`, read off piece by piece from `tubeChart_arc*`,
+`tubeChart_hook*`.
+Injectivity (INJ) of the combined parametrization: tube–tube by injectivity of `tubeChart`; tube–strip and
+strip–strip collisions have angles differing by `2π`, so they sit at the clasp: there the heights differ (clasp
+margin; hatch clearance against the fat fibres near the edge, which reach beyond the faces by less than
+`W − gapHalfWidth` and less than the hatch clearance); a compactness lemma (the thin normal fibres over points far
+from the edge and the hatches miss the tube of radius `2 + ε′`) replaces new numerics beyond `R = 2`.
+
+Order of work: H3 (definitions on the tube side, quotients, generic lemmas H3a/H3b) → (E′) → (C′) → (M) → H9.
