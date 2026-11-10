@@ -51,10 +51,33 @@ fibres; on a compact core the fibres live in a subspace and are images under hom
 | `StarLikeSubtype` | `-001` | exit 0, empty log |
 | `AuditStarLikeSubtype` | `-001` | exit 0: exact frozen type; 5 owned declarations, each safe and on the three standard axioms; pinned names; consumption checks |
 
-## I6b-1. The images of the disks (`idealDiskNullTarget`) — target frozen, proof pending
+## I6b-1. The images of the disks (`idealDiskNull_holds`)
 
-Target frozen in `9ad6343d9`: a Step 1 map is injective on the union of the placed disks; the images of different
-disks are disjoint; the images form a null family. In the model the disks themselves are not small (a deep tube is
-thin but long); the nullity comes from the smallness of the images of the components of deep stages.
-The proof is compiled in a probe only; its official compile waits for the modules of scope `ideal_lemma81` it imports
-(`DiskShrink`), which wait for the independent review of their targets.
+**Proved**: `idealDiskNull_holds : idealDiskNullTarget`. Target frozen in `9ad6343d9` before the proof. For a path
+design `P` without empty paths, a disk family `θ` for a tolerance below the gaps and a Step 1 map `π`:
+1. `π` is injective on the union of the placed disks;
+2. the images of two different disks are disjoint;
+3. for every `δ > 0` only finitely many disks have two points whose images are at distance at least `δ`.
+
+In the model the disks themselves are not small (a deep tube is thin but long); the nullity comes from the smallness
+of the images of the components of deep stages (`DefiningSequenceData.small`) and from `disk_subset_piece`: a disk
+over a word longer than `n` lies in one piece of depth `n`. Injectivity is `one_disk_point` (I5d).
+
+| Module | Official | Result |
+|---|---|---|
+| `IdealDiskNullTarget` | `-001` | exit 0 |
+| `IdealDiskNull` | `-001` | exit 0, empty log |
+| `AuditIdealDiskNull` | `-002` | exit 0: exact frozen type; 4 owned declarations, each safe and on the three standard axioms; pinned names; consumption checks (`-001` passed with a lint warning about an unused binding of the gate, removed) |
+
+## I6b-2. Steps 1 and 2 on the compact core (`idealStepTwoTarget`) — target frozen, proof pending
+
+Target frozen in `eb3ca7f97`: the compact core `coreK`, the open part `coreU`, `IsDiskQuotient`; Step 1 on the core
+relative to the collar; existence of the disk quotient `α₂`; every disk quotient is approximable by homeomorphisms
+relative to the image of the collar (Theorem 7.2 of the October library through star-like charts in the subspace).
+An independent pre-proof review is running. The proof compiles in a probe only (`dev/probe-runs/009-IdealStepTwo`);
+it is NOT evidence and will be officially compiled after the review.
+
+Probes: `dev/probe-runs/` holds every scratch run with source and log (`008-IdealStepTwo` failed and was corrected).
+
+Not claimed: Step 3; Theorem 8.1; a statement on the whole non-compact model; the adapter to actual tubes;
+standardness; DET; Poincaré.

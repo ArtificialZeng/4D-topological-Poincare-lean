@@ -1,0 +1,36 @@
+metrizableSpace_of_t3_secondCountable : ∀ (X : Type u_1) [inst : TopologicalSpace X] [T3Space X]
+  [SecondCountableTopology X], MetrizableSpace X
+metrizableSpaceMetric : (X : Type u_1) → [inst : TopologicalSpace X] → [MetrizableSpace X] → MetricSpace X
+@Quotient.compactSpace : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Setoid X} [CompactSpace X],
+  CompactSpace (Quotient s)
+@normal_separation : ∀ {X : Type u_1} [inst : TopologicalSpace X] [NormalSpace X] {s t : Set X},
+  IsClosed s → IsClosed t → Disjoint s t → SeparatedNhds s t
+@isTopologicalBasis_of_isOpen_of_nhds : ∀ {α : Type u_1} [t : TopologicalSpace α] {s : Set (Set α)},
+  (∀ u ∈ s, IsOpen u) → (∀ (a : α) (u : Set α), a ∈ u → IsOpen u → ∃ v ∈ s, a ∈ v ∧ v ⊆ u) → IsTopologicalBasis s
+@IsTopologicalBasis.secondCountableTopology : ∀ {α : Type u_1} [t : TopologicalSpace α] {b : Set (Set α)},
+  IsTopologicalBasis b → b.Countable → SecondCountableTopology α
+exists_countable_basis : ∀ (α : Type u_1) [t : TopologicalSpace α] [SecondCountableTopology α],
+  ∃ b, b.Countable ∧ ∅ ∉ b ∧ IsTopologicalBasis b
+UryProbe.lean:12:8: warning: `Set.countable_setOf_finite_subset` has been deprecated: Use `Set.countable_ofPred_finite_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵c̵o̵u̵n̵t̵a̵b̵l̵e̵_̵s̵e̵t̵O̵f̵_̵f̵i̵n̵i̵t̵e̵_̵s̵u̵b̵s̵e̵t̵S̲e̲t̲.̲c̲o̲u̲n̲t̲a̲b̲l̲e̲_̲o̲f̲P̲r̲e̲d̲_̲f̲i̲n̲i̲t̲e̲_̲s̲u̲b̲s̲e̲t̲
+@Set.countable_setOf_finite_subset : ∀ {α : Type u_1} {s : Set α}, s.Countable → {t | t.Finite ∧ t ⊆ s}.Countable
+UryProbe.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `Topology.isQuotientMap_quotient_mk'`
+UryProbe.lean:14:8: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.isClosed_preimage`
+@IsCompact.elim_finite_subcover : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X} {ι : Type u_2},
+  IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i
+@Set.Finite.isOpen_biInter : ∀ {X : Type u_1} {α : Type u_2} [inst : TopologicalSpace X] {s : Set α} {f : α → Set X},
+  s.Finite → (∀ i ∈ s, IsOpen (f i)) → IsOpen (⋂ i ∈ s, f i)
+@IsClosedMap.isQuotientMap : ∀ {X : Type u_1} {Y : Type u_2} {f : X → Y} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y], IsClosedMap f → Continuous f → Function.Surjective f → Topology.IsQuotientMap f
+@Topology.IsQuotientMap.continuous_iff : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z],
+  Topology.IsQuotientMap f → (Continuous g ↔ Continuous (g ∘ f))
+@T2Space.mk : ∀ {X : Type u_1} [inst : TopologicalSpace X],
+  (Pairwise fun x y => ∃ u v, IsOpen u ∧ IsOpen v ∧ x ∈ u ∧ y ∈ v ∧ Disjoint u v) → T2Space X
+@IsTopologicalBasis.exists_subset_of_mem_open : ∀ {α : Type u_1} [t : TopologicalSpace α] {b : Set (Set α)},
+  IsTopologicalBasis b → ∀ {a : α} {u : Set α}, a ∈ u → IsOpen u → ∃ v ∈ b, a ∈ v ∧ v ⊆ u
+@isOpen_iff_mem_nhds : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X}, IsOpen s ↔ ∀ x ∈ s, s ∈ nhds x
+
+exit=1 killed=None peak_rss_kb=1957632 secs=5 run=002-UryProbe

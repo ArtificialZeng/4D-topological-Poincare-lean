@@ -1,0 +1,23 @@
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.MetricSpace.Basic
+open TopologicalSpace
+#check @TopologicalSpace.metrizableSpace_of_t3_secondCountable
+#check @TopologicalSpace.metrizableSpaceMetric
+#check @Quotient.compactSpace
+#check @normal_separation
+#check @TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds
+#check @TopologicalSpace.IsTopologicalBasis.secondCountableTopology
+#check @TopologicalSpace.exists_countable_basis
+#check @Set.countable_setOf_finite_subset
+#check @Topology.isQuotientMap_quotient_mk'
+#check @Topology.IsQuotientMap.isClosed_preimage
+#check @IsCompact.elim_finite_subcover
+#check @Set.Finite.isOpen_biInter
+#check @IsClosedMap.isQuotientMap
+#check @Topology.IsQuotientMap.continuous_iff
+#check @T2Space.mk
+#check @TopologicalSpace.IsTopologicalBasis.exists_subset_of_mem_open
+#check @isOpen_iff_mem_nhds
+example (X : Type) [MetricSpace X] [CompactSpace X] : NormalSpace X := inferInstance
+example (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] : T3Space X := inferInstance
