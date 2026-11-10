@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:21:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:27:20: error(lean.invalidField): Invalid field `isQuotientMap`: The environment does not contain `Continuous.isQuotientMap`, so it is not possible to project the field `isQuotientMap` from an expression
+  AlphaCoreModel.continuous_F M
+of type `Continuous M.F`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:27:54: error(lean.invalidField): Invalid field `isQuotientMap`: The environment does not contain `Continuous.isQuotientMap`, so it is not possible to project the field `isQuotientMap` from an expression
+  hc
+of type
+  Continuous[_, instTopologicalSpaceSubtype] (restrictPiece q coreK)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:29:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q ?x = q ?y
+in the target expression
+  M.F x = M.F y ↔ ↑(restrictPiece q coreK x) = ↑(restrictPiece q coreK y)
+
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+M : AlphaCoreModel P θ
+hP : IsPathDesign P
+hn : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+Y : Type
+inst✝ : MetricSpace Y
+q : Ambient → Y
+hq : IsAmbientMinusQuotient P θ q
+B : Set ↑coreK
+hrel : NearHomeomorphismRel M.F B
+this : CompactSpace ↑coreK
+hc : Continuous[_, instTopologicalSpaceSubtype] (restrictPiece q coreK)
+hsur : Function.Surjective (restrictPiece q coreK)
+x y : ↑coreK
+⊢ M.F x = M.F y ↔ ↑(restrictPiece q coreK x) = ↑(restrictPiece q coreK y)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:30:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:33:49: error(lean.invalidField): Invalid field `uniformContinuous`: The environment does not contain `Continuous.uniformContinuous`, so it is not possible to project the field `uniformContinuous` from an expression
+  Homeomorph.continuous e
+of type
+  Continuous[_, instTopologicalSpaceSubtype] ⇑e
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:99:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientLocalization.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=3810672 secs=15 run=011-IdealAmbientLocalization

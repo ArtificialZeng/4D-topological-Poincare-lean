@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:41:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (x ∈ coreK)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:43:92: error: unsolved goals
+Y : Type
+f : ↑coreK → Y
+x : ↑coreK
+⊢ sorry () = f x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:44:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:44:20: warning: This simp argument is unused:
+  x.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extendCore]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:108:4: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  ↑x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_whole_model_proofs/dev/probe/IdealAmbientRelation.lean:113:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq Y (F x) (F y)
+but is expected to have type
+  @Eq Y (α₃ (α₂ (restrictPiece π coreK x))) (α₃ (α₂ (restrictPiece π coreK y)))
+
+exit=1 killed=None peak_rss_kb=3844224 secs=41 run=002-IdealAmbientRelation
