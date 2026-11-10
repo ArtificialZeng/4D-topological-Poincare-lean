@@ -36,6 +36,12 @@ Hard rules that stay in force (human, repeated across the project):
 | public `main` (GitHub) | `2707bd748` | 2026-11-07 07:07 | Read over SSH on 2026-11-10: unchanged. |
 | public branch `codex/latest-verified-progress-20261107` | `713061b8e` | 2026-11-07 22:24 | Seven follow-up packets; exists locally and on GitHub, not merged into public `main`. |
 
+The GitHub checkout of `713061b8e` is the worktree `/Users/zeng/Lean4D-worktrees/pr-latest-verified-progress`. All 266
+research files it adds beyond public `main` exist byte-identically on local `integration` (checked by blob id on
+2026-11-10). The root directory `/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182` holds the
+shared `.git`, toolchains, libraries and sources; its own checkout is `main` at the 2026-10-18 baseline `8180f12bb` and
+is not the current work.
+
 Nothing newer exists on GitHub than what is local. No commit by any author between 2026-11-07 22:24 and this takeover.
 No Lean process was running at takeover.
 
