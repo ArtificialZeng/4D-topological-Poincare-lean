@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:38:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:39:18: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:40:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  U.restrict (pasteAnnulus q U h)
+in the target expression
+  Continuous[instTopologicalSpaceSubtype, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+    (U.domRestrict (pasteAnnulus q U h))
+
+X Y : Type
+inst✝¹ : MetricSpace X
+inst✝ : MetricSpace Y
+q : X → Y
+hc :
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] q
+U : Set X
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+h : ↑U ≃ₜ ↑(q '' U)
+hsmall : ∀ (x : ↑U), ∀ z ∉ U, dist (q ↑x) ↑(h x) ≤ dist (↑x) z
+x : X
+hx : x ∈ U
+he : U.restrict (pasteAnnulus q U h) = fun z => ↑(h z)
+⊢ Continuous[instTopologicalSpaceSubtype, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+    (U.domRestrict (pasteAnnulus q U h))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:74:16: error: Function expected at
+  dist_nonneg
+but this term has type
+  0 ≤ dist ?m.167 ?m.168
+
+Note: Expected a function because this term is being applied to the argument
+  (q x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:99:86: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pasteAnnulus q U h x
+in the target expression
+  H x ∈ q '' U
+
+X Y : Type
+inst✝¹ : MetricSpace X
+inst✝ : MetricSpace Y
+q : X → Y
+hq : IsClosedMap q
+U : Set X
+hV : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (q '' U)
+hsat : q ⁻¹' q '' U = U
+h : ↑U ≃ₜ ↑(q '' U)
+hsmall : ∀ (x : ↑U), ∀ y ∉ q '' U, dist (q ↑x) ↑(h x) ≤ dist (q ↑x) y / 2
+H : X → Y := pasteAnnulus q U h
+hbound : ∀ (x : X), ∀ y ∉ q '' U, dist (q x) y ≤ 2 * dist (H x) y
+D : Set X
+hD : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] D
+y : Y
+hy : y ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (pasteAnnulus q U h '' D)
+hyV : y ∈ q '' U
+hyD : y ∉ pasteAnnulus q U h '' D
+O : Set ↑U := Subtype.val ⁻¹' Dᶜ
+V : Set Y := Subtype.val '' ⇑h '' O
+ho : IsOpen[instTopologicalSpaceSubtype] O
+hv : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] V
+hym : y ∈ V
+ε : ℝ
+hε : ε > 0
+hball : ball y ε ⊆ V
+w : Y
+hd : dist y w < ε
+x : X
+hx : x ∈ D
+hw : pasteAnnulus q U h x = w
+v : { x // x ∈ q '' U }
+hvw : ↑v = w
+z : ↑U
+hz : z ∈ O
+hzv : h z = v
+hwq : w ∈ q '' U
+⊢ H x ∈ q '' U
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_handle_majorant_gluing/dev/probe/ControlledPaste.lean:102:6: error: Type mismatch
+  Eq.symm (paste_inside q U h ⟨x, hxU⟩)
+has type
+  ↑(h ⟨x, hxU⟩) = pasteAnnulus q U h ↑⟨x, hxU⟩
+but is expected to have type
+  pasteAnnulus q U h x = ↑(h ⟨x, hxU⟩)
+
+exit=1 killed=None peak_rss_kb=3832624 secs=14 run=003-ControlledPaste
