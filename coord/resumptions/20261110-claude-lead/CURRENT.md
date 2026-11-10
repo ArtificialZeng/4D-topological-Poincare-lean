@@ -135,6 +135,25 @@ as revision 2 of the targets). Records: plan §4b.
   Lemma 8.1 can cite the §6 chain.
 - Rows 11–14 unchanged. The original theorem is INCOMPLETE.
 
+### 5c. Changes since §5b (lead's assessment, 2026-11-10 night)
+
+Row 10 only: about 36% → about 42%. Lemma 8.1 is proved for the ideal path design, and Step 2 is prepared:
+
+- `slice_unclasp`: a model move fixing a whole meridional slice, the stage criterion with a fixed slice, the angular
+  reparametrization (`sliceMove_holds`, `sliceStages_holds`, `angleShift_holds`).
+- `ideal_disk_sep`: the separation export (`idealDiskSep_holds`) — the open review gap of §5b is closed.
+- `ideal_lemma81`: `diskShrink_holds` (the stages shrink relative to every disk with separated hatch pieces) and
+  `idealLemma81_holds` (the image of the disk in the Step 1 quotient is a flat 2-cell).
+- `ideal_step_two`: generic compact quotients (`compactQuotient_holds`), star-like charts in subspaces
+  (`starLikeSubtype_holds`), nullity/disjointness/injectivity for the images of the disks (`idealDiskNull_holds`);
+  the target for Steps 1–2 on a compact core is frozen and under review, its proof compiles in a probe.
+- Three independent pre-proof reviews were run and recorded today (slice targets, I6a targets, Step 2 targets —
+  the last still running); the I6a review changed the target (redundant depth functions removed).
+
+Next in row 10: official compile of Steps 1–2 on the core after the review; then Step 3 (plan §4b, row I6c: Theorem
+7.4 along a Cantor branch, Addenda C and E, mapping cylinder charts) — the largest remaining piece of the `α` side;
+then the assembly and the adapter I2. Rows 8, 11–14 unchanged. **The original theorem is INCOMPLETE.**
+
 Row 10 in more detail is the lane map `claude/research/git_claude/actual_design_decomposition/SPEC.md` (S0–S12):
 S1–S4 and the S9 tools are done; S10 (Edwards, Theorem 8.1) is in progress through the Type-II chain; S5–S8, the S11
 application and S12 are open; S6–S7 depend on row 8.
