@@ -117,6 +117,24 @@ Only row 10 moved. Lead's estimate for row 10: 15% → about 30% (the whole of F
 - Rows 11–14 are unchanged and have no top-down statement yet (plan §4). A read-only draft of the conditional
   skeleton for the product hypothesis is being prepared.
 
+### 5b. Changes since §5a (lead's assessment, 2026-11-10 evening)
+
+Row 10 only: about 30% → about 36%. Freedman §8 Step 1 is proved for path designs (scope
+`claude/research/git_claude/ideal_step_one`, integrated `64f39accd`): the four-dimensional stages
+(`idealStages_holds`), their shrinking (`idealStageShrink_holds`), the decomposition space with the approximation of
+its quotient map by homeomorphisms supported in any stage (`idealStepOne_holds`, on the general
+`pieceQuotient_holds`), and the position of the elements of Wh against the disks and the holes
+(`idealWhDisks_holds`). Two independent reviews were run: the §6 chain (PASS_WITH_SCOPE, three forward gaps, two of
+them closed by this work) and the Step 1 targets before their proofs (PASS_WITH_SCOPE, two minor findings adopted
+as revision 2 of the targets). Records: plan §4b.
+
+- Next in row 10 (lead's own work): Lemma 8.1. The October relative criterion does not fit Freedman's disks (the
+  hatch meets both strands of every doubled tube at different heights); the lead is building a slice-fixing model
+  move and stages adapted to a disk (plan §4b, row I6a). After that Step 2, Step 3, the assembly on a compact core.
+- Open review gap: the separation of the realized pieces of one disk must be exported from the height engine before
+  Lemma 8.1 can cite the §6 chain.
+- Rows 11–14 unchanged. The original theorem is INCOMPLETE.
+
 Row 10 in more detail is the lane map `claude/research/git_claude/actual_design_decomposition/SPEC.md` (S0–S12):
 S1–S4 and the S9 tools are done; S10 (Edwards, Theorem 8.1) is in progress through the Type-II chain; S5–S8, the S11
 application and S12 are open; S6–S7 depend on row 8.
