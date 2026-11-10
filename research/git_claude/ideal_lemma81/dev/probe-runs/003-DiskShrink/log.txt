@@ -1,0 +1,13 @@
+DiskShrink.lean:203:38: error: Application type mismatch: The argument
+  hX
+has type
+  ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (z.1, z.2.2))).1,
+      (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯) z.2.1,
+      (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (z.1, z.2.2))).2) =
+    ((placeOf p₀ (spanMap x)).1, θ e₀ p₀ x, (placeOf p₀ (spanMap x)).2)
+but is expected to have type
+  pathMap p (outer st (z.1, z.2.2)) = placeOf p₀ (spanMap x)
+in the application
+  congrArg Prod.fst hX
+
+exit=1 killed=None peak_rss_kb=3797264 secs=9 run=003-DiskShrink

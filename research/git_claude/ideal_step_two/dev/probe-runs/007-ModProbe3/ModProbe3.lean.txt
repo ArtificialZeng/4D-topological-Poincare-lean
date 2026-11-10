@@ -1,0 +1,10 @@
+import StarLikeChart
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let B := `Poincare4D.BingShrinking
+  for n in #[B ++ `StarLikeChart, B ++ `Cone, B ++ `closedStar] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : MISSING"

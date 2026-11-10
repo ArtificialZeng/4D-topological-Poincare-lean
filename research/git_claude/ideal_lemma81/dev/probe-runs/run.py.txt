@@ -9,7 +9,7 @@ n=len(list((P/'runs').iterdir())); tag='%03d-%s'%(n+1,src.stem)
 d=P/'runs'/tag; d.mkdir(); shutil.copy(src,d/(src.name+'.txt'))
 cmd=[e['lean'],'-DautoImplicit=false','-DmaxHeartbeats=8000000',str(src)]
 if out: cmd+=['-o',str(P/'objs'/out)]
-env=dict(os.environ); env['LEAN_PATH']=str(P/'objs')+':'+str(P.parent/'probe45'/'objs')+':'+e['LEAN_PATH']
+env=dict(os.environ); env['LEAN_PATH']=str(P/'objs')+':'+e['LEAN_PATH']
 for k in ['LEAN_SYSROOT','LEAN_SRC_PATH']: env.pop(k,None)
 t=time.time(); peak=0; killed=None
 with open(d/'log.txt','w') as f:

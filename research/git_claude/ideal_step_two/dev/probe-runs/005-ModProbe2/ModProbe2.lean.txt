@@ -1,0 +1,11 @@
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.Compactness.Compact
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for n in #[`TopologicalSpace.metrizableSpace_of_t3_secondCountable, `TopologicalSpace.metrizableSpaceMetric,
+      `normal_separation, `Quotient.compactSpace] do
+    match env.getModuleIdxFor? n with
+    | some idx => logInfo m!"{n} : {env.header.moduleNames[idx.toNat]!}"
+    | none => logInfo m!"{n} : MISSING"
