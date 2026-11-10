@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:37:22: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  ho
+has type `inst✝¹.1 (range ⇑F.frame)` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:56:9: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:63:55: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:80:0: warning: automatically included section variable(s) unused in theorem `PlacementReview.admissibility_independent`:
+  [ChartedSpace (EuclideanHalfSpace 4) N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace (EuclideanHalfSpace 4) N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:91:19: error: linarith failed to find a contradiction
+N : Type
+inst✝² : TopologicalSpace N
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) N
+Q : LevelTree
+F : FramedTower N Q
+G : SixStageGeometry F
+X : Type
+inst✝ : TopologicalSpace X
+P : OpenCassonPlacement F X
+ρ : ℝ
+hρ : 0 < ρ ∧ ρ < normalRadius
+a✝ : (ρ + normalRadius) / 2 ≤ ρ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:92:18: error: linarith failed to find a contradiction
+N : Type
+inst✝² : TopologicalSpace N
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) N
+Q : LevelTree
+F : FramedTower N Q
+G : SixStageGeometry F
+X : Type
+inst✝ : TopologicalSpace X
+P : OpenCassonPlacement F X
+ρ : ℝ
+hρ : 0 < ρ ∧ ρ < normalRadius
+a✝ : normalRadius ≤ (ρ + normalRadius) / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:97:40: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PlacementReview.root_in_ambient_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlacementReview.no_relative_open_frame' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PlacementReview.finite_retained_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlacementReview.admissibility_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4063872 secs=21 run=003-ReviewChecks
