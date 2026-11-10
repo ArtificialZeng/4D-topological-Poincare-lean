@@ -1,0 +1,13 @@
+PieceSmall.lean:46:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+PieceSmall.lean:64:13: error(lean.invalidField): Invalid field `dist`: The environment does not contain `Function.dist`, so it is not possible to project the field `dist` from an expression
+  h1
+of type
+  ∀ x ∈ T a, ContinuousWithinAt (fun p => f (p.1, p.2.1)) (T a) x
+
+exit=1 killed=None peak_rss_kb=3056064 secs=4 run=017-PieceSmall

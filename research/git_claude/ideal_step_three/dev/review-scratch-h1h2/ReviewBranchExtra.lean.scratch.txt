@@ -1,0 +1,233 @@
+import BranchWhTarget
+import IdealStages
+import IdealWhDisks
+import IdealStageShrink
+import IdealPathDesign
+import MixedStages
+import ReviewBranchWh
+
+/-!
+Reviewer's scratch checks around the frozen `branchWhTarget` (leaf H2):
+* `level_generic`: ONE generic clause (any branch, any level in all padded cells along it) implies clauses 2, 3;
+* `isPieceSystem_below`, `samePiece_below_iff`: the sub-system below ONE tube `p ∈ P e` (what a single hole uses);
+* `right_not_mem_bot`, `left_not_mem_top`: the two branches are not interchangeable at the level of cells;
+* `exists_face_point`: clause 2 is not vacuous (a point of all stages at the upper end level exists);
+* `swapped_false`: clause 2 with `botBranch` in place of `topBranch` is FALSE for a suitable path design.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewH2x
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking.Whitehead (stageT Ambient isConnected_stageT)
+open Poincare4D.PieceQuotient (IsPieceSystem SamePiece)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre)
+open DS045CantorGapIntervals
+open ReviewH2
+
+section
+variable {P : List Bool → Set (List Step)}
+
+/-- One generic clause: a level lying in the padded cell of every word along a branch below `e`. -/
+theorem level_generic (hP : IsPathDesign P) (e : List Bool) (a : ℕ → Bool) (c : ℝ)
+    (hc : ∀ j, c ∈ cellN (e ++ branchWord a j)) (X X' : Ambient) (hX : X.2.1 = c) :
+    (∀ n : ℕ, SameStagePiece P n X X') ↔
+      X'.2.1 = X.2.1 ∧ ∀ j : ℕ, SamePiece (branchIdx P e a) tube3 j (X.1, X.2.2) (X'.1, X'.2.2) := by
+  have hce : c ∈ cellN e := by
+    have h := hc 0
+    rwa [branchWord_zero, List.append_nil] at h
+  constructor
+  · intro h
+    refine ⟨(same_height hP h).symm, fun j => ?_⟩
+    obtain ⟨e', p', hlen, hp', hXp, hX'p⟩ := h (e.length + j)
+    have he' : e' = e ++ branchWord a j := by
+      by_contra hne
+      have hl : e'.length = (e ++ branchWord a j).length := by
+        rw [hlen, List.length_append, branchWord_length]
+      refine Set.disjoint_left.1 (cellN_disjoint_of_ne hl hne) hXp.2 ?_
+      rw [hX]
+      exact hc j
+    subst he'
+    exact ⟨p', hp', hXp.1, hX'p.1⟩
+  · rintro ⟨hh, hs⟩ n
+    by_cases hn : e.length ≤ n
+    · obtain ⟨p, hp, hx, hx'⟩ := hs (n - e.length)
+      refine ⟨e ++ branchWord a (n - e.length), p, ?_, hp, ⟨hx, ?_⟩, ⟨hx', ?_⟩⟩
+      · rw [List.length_append, branchWord_length]
+        omega
+      · rw [hX]
+        exact hc _
+      · rw [hh, hX]
+        exact hc _
+    · obtain ⟨p, hp, hx, hx'⟩ := hs 0
+      have hp0 : p ∈ P (e.take n ++ e.drop n) := by
+        have : branchIdx P e a 0 = P e := by
+          unfold branchIdx
+          rw [branchWord_zero, List.append_nil]
+        rw [this] at hp
+        rw [List.take_append_drop]
+        exact hp
+      obtain ⟨p₀, hp₀, r, rfl, -, -⟩ := hP.ancestor (e.take n) (e.drop n) p hp0
+      have hcell : c ∈ cellN (e.take n) := cellN_take_subset e n hce
+      refine ⟨e.take n, p₀, ?_, hp₀, ⟨tube_append_subset p₀ r hx, ?_⟩, ⟨tube_append_subset p₀ r hx', ?_⟩⟩
+      · rw [List.length_take]
+        omega
+      · rw [hX]
+        exact hcell
+      · rw [hh, hX]
+        exact hcell
+
+/-- The tubes along the branch below ONE tube `p`. -/
+def belowIdx (P : List Bool → Set (List Step)) (e : List Bool) (p : List Step) (a : ℕ → Bool) (j : ℕ) :
+    Set (List Step) := {p' | p' ∈ P (e ++ branchWord a j) ∧ p <+: p'}
+
+theorem isPieceSystem_below (hP : IsPathDesign P) (e : List Bool) {p : List Step} (hp : p ∈ P e)
+    (a : ℕ → Bool) : IsPieceSystem (belowIdx P e p a) tube3 where
+  finite := fun n => (hP.finite _).subset fun _ h => h.1
+  compact := fun _ q _ => isCompact_tube q
+  connected := fun _ q _ => isConnected_stageT.image _ (pathMap_continuousOn q)
+  disjoint := fun _ q hq q' hq' hne => hP.disjoint_tubes hq.1 hq'.1 hne
+  nest := by
+    rintro n b ⟨hb1, hb2⟩
+    have hb' : b ∈ P ((e ++ branchWord a n) ++ [a n]) := by
+      rw [branchWord_succ, ← List.append_assoc] at hb1
+      exact hb1
+    obtain ⟨q, hq, r, -, rfl⟩ := hP.ext _ _ b hb'
+    obtain ⟨p₁, -, -, -, -, huniq⟩ := hP.ancestor e (branchWord a (n + 1)) (q ++ r) hb1
+    obtain ⟨p₀, hp₀, r₀, hq0, -, -⟩ := hP.ancestor e (branchWord a n) q hq
+    have h1 : p = p₁ := huniq p hp hb2
+    have h0 : p₀ = p₁ := huniq p₀ hp₀ (by rw [hq0, List.append_assoc]; exact List.prefix_append _ _)
+    refine ⟨q, ⟨hq, ?_⟩, tube_append_subset q r⟩
+    rw [h1, ← h0, hq0]
+    exact List.prefix_append _ _
+
+/-- On the tube of `p` the relation of the whole branch system is the relation of the sub-system below `p`. -/
+theorem samePiece_below_iff (hP : IsPathDesign P) (e : List Bool) {p : List Step} (hp : p ∈ P e)
+    (a : ℕ → Bool) (j : ℕ) {x y : Real.Angle × ℂ} (hx : x ∈ tube3 p) :
+    SamePiece (branchIdx P e a) tube3 j x y ↔ SamePiece (belowIdx P e p a) tube3 j x y := by
+  constructor
+  · rintro ⟨p', hp', hxp, hyp⟩
+    obtain ⟨p₀, hp₀, r, rfl, -, -⟩ := hP.ancestor e (branchWord a j) p' hp'
+    have hpp : p₀ = p := by
+      by_contra hne
+      exact Set.disjoint_left.1 (hP.disjoint_tubes hp₀ hp hne) (tube_append_subset p₀ r hxp) hx
+    subst hpp
+    exact ⟨p₀ ++ r, ⟨hp', List.prefix_append _ _⟩, hxp, hyp⟩
+  · rintro ⟨p', hp', hxp, hyp⟩
+    exact ⟨p', hp'.1, hxp, hyp⟩
+
+end
+
+/-- The upper end of the gap of `e` is NOT in the padded cell of `e 0`. -/
+theorem right_not_mem_bot (e : List Bool) : rightEndpoint e ∉ cellN (e ++ branchWord botBranch 1) := by
+  have hw : branchWord botBranch 1 = [false] := by
+    rw [branchWord_succ, branchWord_zero]
+    simp [botBranch]
+  rw [hw]
+  intro h
+  have h2 : rightEndpoint e ≤ hiN (e ++ [false]) := h.2
+  have hg := (gap_between e).1
+  have hc : gapCentre e = (leftEndpoint e + rightEndpoint e) / 2 := rfl
+  have hlt := leftEndpoint_lt_rightEndpoint e
+  linarith
+
+/-- The lower end of the gap of `e` is NOT in the padded cell of `e 1`. -/
+theorem left_not_mem_top (e : List Bool) : leftEndpoint e ∉ cellN (e ++ branchWord topBranch 1) := by
+  have hw : branchWord topBranch 1 = [true] := by
+    rw [branchWord_succ, branchWord_zero]
+    simp [topBranch]
+  rw [hw]
+  intro h
+  have h1 : loN (e ++ [true]) ≤ leftEndpoint e := h.1
+  have hg := (gap_between e).2.1
+  have hc : gapCentre e = (leftEndpoint e + rightEndpoint e) / 2 := rfl
+  have hlt := leftEndpoint_lt_rightEndpoint e
+  linarith
+
+/-- Clause 2 is not vacuous: if there is a tube over every word along the upper branch, there is a point of all
+stages at the upper end level. -/
+theorem exists_face_point {P : List Bool → Set (List Step)} (hP : IsPathDesign P) (e : List Bool)
+    (hnon : ∀ j, (P (e ++ branchWord topBranch j)).Nonempty) :
+    ∃ X : Ambient, X.2.1 = rightEndpoint e ∧ ∀ n : ℕ, SameStagePiece P n X X := by
+  have hS := isPieceSystem_branch hP e topBranch
+  let T : ℕ → Set (Real.Angle × ℂ) := fun j => ⋃ p ∈ branchIdx P e topBranch j, tube3 p
+  have hTc : ∀ j, IsCompact (T j) := fun j => (hS.finite j).isCompact_biUnion fun p hp => hS.compact j p hp
+  have hTn : ∀ j, (T j).Nonempty := by
+    intro j
+    obtain ⟨p, hp⟩ := hnon j
+    obtain ⟨y, hy⟩ := (hS.connected j p hp).nonempty
+    exact ⟨y, mem_iUnion₂.2 ⟨p, hp, hy⟩⟩
+  have hTd : ∀ j, T (j + 1) ⊆ T j := by
+    intro j y hy
+    obtain ⟨b, hb, hyb⟩ := mem_iUnion₂.1 hy
+    obtain ⟨q, hq, hbq⟩ := hS.nest j b hb
+    exact mem_iUnion₂.2 ⟨q, hq, hbq hyb⟩
+  obtain ⟨y, hy⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed T hTd hTn (hTc 0)
+    fun j => (hTc j).isClosed
+  refine ⟨(y.1, rightEndpoint e, y.2), rfl, ?_⟩
+  refine ((branchWh_review P hP).2.1 e (y.1, rightEndpoint e, y.2) (y.1, rightEndpoint e, y.2) rfl).2
+    ⟨rfl, fun j => ?_⟩
+  obtain ⟨p, hp, hyp⟩ := mem_iUnion₂.1 (mem_iInter.1 hy j)
+  exact ⟨p, hp, hyp, hyp⟩
+
+/-! ### The swapped statement is false -/
+
+/-- The words along the upper branch below the empty word. -/
+def topSet : Set (List Bool) := {w | ∃ j, w = branchWord topBranch j}
+
+/-- A path design which has tubes exactly over the words `1 0 … 0` (and the empty word). -/
+def Ptop : List Bool → Set (List Step) := fun w => {l | w ∈ topSet ∧ l ∈ uniformDesign 1 false 1 w}
+
+theorem isPathDesign_Ptop : IsPathDesign Ptop := by
+  have hU : IsPathDesign (uniformDesign 1 false 1) := idealPathDesign_holds.2.1 1 false 1 Nat.one_pos
+  refine ⟨fun e => (hU.finite e).subset fun _ h => h.2, ?_, fun e p hp p' hp' hne => hU.anti e p hp.2 p' hp'.2 hne⟩
+  rintro e d p ⟨⟨j, hj⟩, hp⟩
+  cases j with
+  | zero =>
+    rw [branchWord_zero] at hj
+    simp at hj
+  | succ k =>
+    rw [branchWord_succ] at hj
+    have he : e = branchWord topBranch k := (List.append_inj' hj rfl).1
+    obtain ⟨q, hq, r, hr, rfl⟩ := hU.ext e d p hp
+    exact ⟨q, ⟨⟨k, he⟩, hq⟩, r, hr, rfl⟩
+
+/-- Clause 2 of `branchWhTarget` with `botBranch` in place of `topBranch` is false. -/
+theorem swapped_false :
+    ¬ (∀ (P : List Bool → Set (List Step)), IsPathDesign P → ∀ (e : List Bool) (X X' : Ambient),
+      X.2.1 = rightEndpoint e →
+      ((∀ n : ℕ, SameStagePiece P n X X') ↔
+        X'.2.1 = X.2.1 ∧
+          ∀ j : ℕ, SamePiece (branchIdx P e botBranch) tube3 j (X.1, X.2.2) (X'.1, X'.2.2))) := by
+  intro hsw
+  have hnon : ∀ j, (Ptop ([] ++ branchWord topBranch j)).Nonempty := by
+    intro j
+    obtain ⟨l, hl⟩ := idealPathDesign_holds.2.2 1 false 1 Nat.one_pos (branchWord topBranch j)
+    exact ⟨l, by rw [List.nil_append]; exact ⟨⟨j, rfl⟩, hl⟩⟩
+  obtain ⟨X, hX, hall⟩ := exists_face_point isPathDesign_Ptop [] hnon
+  obtain ⟨-, hs⟩ := (hsw Ptop isPathDesign_Ptop [] X X hX).1 hall
+  obtain ⟨b, ⟨⟨j, hj⟩, -⟩, -⟩ := hs 1
+  have hw : branchWord botBranch 1 = [false] := by
+    rw [branchWord_succ, branchWord_zero]
+    simp [botBranch]
+  rw [List.nil_append, hw] at hj
+  have hlen := congrArg List.length hj
+  rw [branchWord_length] at hlen
+  have hj1 : j = 1 := by simpa using hlen.symm
+  subst hj1
+  rw [branchWord_succ, branchWord_zero] at hj
+  simp [topBranch] at hj
+
+end ReviewH2x
+
+#print axioms ReviewH2x.level_generic
+#print axioms ReviewH2x.isPieceSystem_below
+#print axioms ReviewH2x.samePiece_below_iff
+#print axioms ReviewH2x.right_not_mem_bot
+#print axioms ReviewH2x.left_not_mem_top
+#print axioms ReviewH2x.exists_face_point
+#print axioms ReviewH2x.isPathDesign_Ptop
+#print axioms ReviewH2x.swapped_false

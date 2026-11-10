@@ -1,0 +1,147 @@
+import IdealAssemblyTarget
+import IdealStepTwo
+import IdealStages
+import NullStarLikeRel
+import Theorem81Assembly
+import ReviewHoles
+
+/-!
+Reviewer's scratch: a STRONGER form of the conditional assembly, relative to any closed set of the core which
+misses a stage, all disks and all closed holes (the collar is the special case `m = 0`). Same proof as the frozen
+form. Nothing here proves Step 3: `hstar` stays a hypothesis.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewAsmGen
+
+open Set
+open Poincare4D (LargeFiberValues)
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (NearHomeomorphismRel restrictPiece StarLikeChart
+  nearHomeomorphismRel_of_countableNull_of_starLike nearHomeomorphismRel_comp₃)
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+/-- The general relative form. -/
+theorem assembly_general (hH : idealHolesTarget)
+    (P : List Bool → Set (List Step)) (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ)
+    (hsep : ∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p))
+    {Q : Type} [MetricSpace Q] (π : Ambient → Q) (hπ : IsStepOneMap P π)
+    {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂) (hα₂ : IsDiskQuotient P θ π α₂)
+    {Y : Type} [MetricSpace Y] (α₃ : X₂ → Y) (hα₃ : IsHoleQuotient P π α₂ α₃)
+    (hstar : ∀ e, ∀ p ∈ P e, Nonempty (StarLikeChart (holeImage π α₂ e p)))
+    (A : Set ↥coreK) (hA : IsClosed A) (m : ℕ) (hAm : ∀ x ∈ A, (x : Ambient) ∉ stage4 P m)
+    (hAd : ∀ e, ∀ p ∈ P e, ∀ x ∈ A, (x : Ambient) ∉ placedDisk p (θ e p))
+    (hAh : ∀ e, ∀ p ∈ P e, ∀ x ∈ A, (x : Ambient) ∉ closedHole e p) :
+    NearHomeomorphismRel α₃ (α₂ '' (restrictPiece π coreK '' A)) ∧
+      NearHomeomorphismRel (α₃ ∘ α₂ ∘ restrictPiece π coreK) A := by
+  obtain ⟨hKc, -, -, -, -⟩ := idealCore_holds
+  obtain ⟨hstep1, -, hstep2, -, -⟩ := idealStepTwo_holds P hP hne ρ ε κ W θ hρ hF hsep π hπ
+  obtain ⟨hsat, -, -, hH2⟩ := hH P hP hne ρ ε κ W θ hρ hF π hπ
+  obtain ⟨-, h4b, h5, -, -⟩ := hH2 α₂ hα₂
+  have hK : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 hKc
+  have hX₁ : CompactSpace ↥(π '' coreK) := isCompact_iff_compactSpace.1 (hKc.image hπ.1)
+  have hX₂ : CompactSpace X₂ := ⟨by rw [← hα₂.2.1.range_eq]; exact isCompact_range hα₂.1⟩
+  have hY : CompactSpace Y := ⟨by rw [← hα₃.2.1.range_eq]; exact isCompact_range hα₃.1⟩
+  have hα₁c : Continuous (restrictPiece π coreK) := (hπ.1.comp continuous_subtype_val).subtype_mk _
+  have hA₁cl : IsClosed (restrictPiece π coreK '' A) := (hA.isCompact.image hα₁c).isClosed
+  have hA₂cl : IsClosed (α₂ '' (restrictPiece π coreK '' A)) := (hA₁cl.isCompact.image hα₂.1).isClosed
+  -- the image of `A` misses the image of every disk
+  have hA₁d : ∀ e, ∀ p ∈ P e, ∀ u ∈ restrictPiece π coreK '' A, (u : Q) ∉ π '' placedDisk p (θ e p) := by
+    rintro e p hp _ ⟨x, hx, rfl⟩ ⟨d, hd, hdx⟩
+    have hdx' : π d = π (x : Ambient) := hdx
+    rcases (hπ.2.2.2 d (x : Ambient)).1 hdx' with h | h
+    · rw [h] at hd
+      exact hAd e p hp x hx hd
+    · obtain ⟨e', p', hl, hp', -, hxp⟩ := h m
+      exact hAm x hx (mem_stage4.2 ⟨e', hl, p', hp', hxp⟩)
+  have hfib : ∀ y, (α₃ ⁻¹' {y}).Nontrivial → ∃ e, ∃ p ∈ P e, α₃ ⁻¹' {y} = holeImage π α₂ e p := by
+    rintro y ⟨u, hu, v, hv, huv⟩
+    have hu' : α₃ u = y := hu
+    have hv' : α₃ v = y := hv
+    rcases (hα₃.2.2 u v).1 (hu'.trans hv'.symm) with h | ⟨e, p, hp, hue, hve⟩
+    · exact absurd h huv
+    · refine ⟨e, p, hp, ?_⟩
+      ext w
+      constructor
+      · intro hw
+        have hw' : α₃ w = y := hw
+        rcases (hα₃.2.2 w u).1 (hw'.trans hu'.symm) with h | ⟨e', p', hp', hwe, hue'⟩
+        · rw [h]
+          exact hue
+        · by_cases hsame : e = e' ∧ p = p'
+          · obtain ⟨h1, h2⟩ := hsame
+            rw [h1, h2]
+            exact hwe
+          · exfalso
+            have hne' : e ≠ e' ∨ p ≠ p' := by
+              by_contra hcon
+              exact hsame ⟨by_contra fun h => hcon (Or.inl h), by_contra fun h => hcon (Or.inr h)⟩
+            exact Set.disjoint_left.1 (h4b e p hp e' p' hp' hne') hue hue'
+      · intro hw
+        show α₃ w = y
+        rw [← hu']
+        exact (hα₃.2.2 w u).2 (Or.inr ⟨e, p, hp, hw, hue⟩)
+  have h₃ : NearHomeomorphismRel α₃ (α₂ '' (restrictPiece π coreK '' A)) := by
+    refine nearHomeomorphismRel_of_countableNull_of_starLike α₃ hα₃.1 hα₃.2.1 ?_ ?_ hA₂cl ?_
+    · intro δ hδ
+      have hF5 := h5 δ hδ
+      have hfin : (⋃ i ∈ {i : List Bool × List Step | i.2 ∈ P i.1 ∧
+          ∃ u ∈ holeImage π α₂ i.1 i.2, ∃ u' ∈ holeImage π α₂ i.1 i.2, δ ≤ dist u u'},
+          α₃ '' holeImage π α₂ i.1 i.2).Finite := by
+        refine hF5.biUnion fun i hi => Set.Subsingleton.finite ?_
+        rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
+        exact (hα₃.2.2 u v).2 (Or.inr ⟨i.1, i.2, hi.1, hu, hv⟩)
+      refine hfin.subset ?_
+      rintro y ⟨u, u', hu, hu', hd⟩
+      have hne' : u ≠ u' := by
+        rintro rfl
+        rw [dist_self] at hd
+        exact absurd hd (not_le.2 hδ)
+      rcases (hα₃.2.2 u u').1 (hu.trans hu'.symm) with h | ⟨e, p, hp, hue, hue'⟩
+      · exact absurd h hne'
+      · exact mem_iUnion₂.2 ⟨(e, p), ⟨hp, u, hue, u', hue', hd⟩, ⟨u, hue, hu⟩⟩
+    · intro y hy
+      obtain ⟨e, p, hp, heq⟩ := hfib y hy
+      rw [heq]
+      exact hstar e p hp
+    · intro y hy
+      obtain ⟨e, p, hp, heq⟩ := hfib y hy
+      rw [heq, Set.disjoint_left]
+      rintro _ ⟨v, ⟨b, hb, hbv⟩, rfl⟩ ⟨_, ⟨x, hx, rfl⟩, hxv⟩
+      rcases (hα₂.2.2 (restrictPiece π coreK x) v).1 hxv with h | ⟨e'', p'', hp'', hx'', -⟩
+      · have hbx : π b = π (x : Ambient) := by
+          rw [hbv, ← h]
+          rfl
+        have hmem : (x : Ambient) ∈ π ⁻¹' (π '' closedHole e p) := ⟨b, hb, hbx⟩
+        rw [hsat e p hp] at hmem
+        exact hAh e p hp x hx hmem
+      · exact hA₁d e'' p'' hp'' _ ⟨x, hx, rfl⟩ hx''
+  refine ⟨h₃, ?_⟩
+  have h₁ : NearHomeomorphismRel (restrictPiece π coreK) A := by
+    intro η hη
+    obtain ⟨e, he, heA⟩ := hstep1 m η hη
+    exact ⟨e, he, fun x hx => heA x (hAm x hx)⟩
+  have h₂ : NearHomeomorphismRel α₂ (restrictPiece π coreK '' A) := hstep2 α₂ hα₂ _ hA₁cl hA₁d
+  exact nearHomeomorphismRel_comp₃ h₁ h₂ h₃
+
+/-- The frozen target is the case of the collar, `m = 0`. -/
+theorem frozen_of_general (hH : idealHolesTarget) : idealAssemblyTarget := by
+  intro P hP hne ρ ε κ W θ hρ hF hsep Q _ π hπ X₂ _ α₂ hα₂ Y _ α₃ hα₃ hstar
+  obtain ⟨-, hUo, -, -, hcore⟩ := idealCore_holds
+  obtain ⟨hstageU, hholeU, hdiskU, -⟩ := hcore P hP
+  have hA : IsClosed {x : ↥coreK | (x : Ambient) ∉ coreU} :=
+    (hUo.preimage continuous_subtype_val).isClosed_compl
+  exact assembly_general hH P hP hne ρ ε κ W θ hρ hF hsep π hπ α₂ hα₂ α₃ hα₃ hstar _ hA 0
+    (fun x hx hxs => hx (hstageU 0 hxs))
+    (fun e p hp x hx hxd => hx (hdiskU ρ ε κ W θ hne hρ hF e p hp hxd))
+    (fun e p _ x hx hxh => hx (hholeU e p hxh))
+
+end ReviewAsmGen
+
+#print axioms ReviewAsmGen.assembly_general
+#print axioms ReviewAsmGen.frozen_of_general

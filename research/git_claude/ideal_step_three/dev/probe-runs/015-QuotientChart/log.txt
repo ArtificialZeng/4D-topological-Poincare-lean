@@ -1,0 +1,28 @@
+QuotientChart.lean:49:26: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+QuotientChart.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  e.source.restrict ↑e '' Subtype.val ⁻¹' O
+in the target expression
+  IsOpen (e.source.domRestrict ↑e '' Subtype.val ⁻¹' O)
+
+case inr
+X Y : Type
+inst✝³ : TopologicalSpace X
+inst✝² : TopologicalSpace Y
+inst✝¹ : CompactSpace X
+inst✝ : T2Space Y
+q : X → Y
+hq : Continuous q
+hsurj : Function.Surjective q
+U : Set X
+hU : IsOpen U
+hfib : ∀ x ∈ U, ∀ (x' : X), q x' = q x → x' = x
+hX : Nonempty X
+hinj : InjOn q U
+e : PartialEquiv X Y := InjOn.toPartialEquiv q U hinj
+O : Set X
+hO : IsOpen O
+hW : IsOpen (Subtype.val ⁻¹' O)
+himg : e.source.restrict ↑e '' Subtype.val ⁻¹' O = q '' (O ∩ U)
+⊢ IsOpen (e.source.domRestrict ↑e '' Subtype.val ⁻¹' O)
+
+exit=1 killed=None peak_rss_kb=1240880 secs=3 run=015-QuotientChart
