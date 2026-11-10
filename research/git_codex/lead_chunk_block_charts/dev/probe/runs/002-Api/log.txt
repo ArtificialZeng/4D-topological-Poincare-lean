@@ -1,0 +1,36 @@
+Homeomorph.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
+  (s : Set X) : ↑s ≃ₜ ↑(⇑e '' s)
+Homeomorph.sets.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {t : Set Y} (h : X ≃ₜ Y) (h_eq : s = ⇑h ⁻¹' t) : ↑s ≃ₜ ↑t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.sets_congr`
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toIsEmbedding`
+Homeomorph.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  IsOpenMap ⇑h
+Homeomorph.image_interior.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (h : X ≃ₜ Y) (s : Set X) : ⇑h '' interior s = interior (⇑h '' s)
+Homeomorph.continuous.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  Continuous ⇑h
+continuous_quot_mk.{u} {X : Type u} [TopologicalSpace X] {r : X → X → Prop} : Continuous (Quot.mk r)
+continuous_quotient_mk'.{u} {X : Type u} [TopologicalSpace X] {s : Setoid X} : Continuous Quotient.mk'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `continuous_quotient_lift`
+continuous_sigma.{u, u_2, u_4} {X : Type u} {ι : Type u_2} {σ : ι → Type u_4} [(i : ι) → TopologicalSpace (σ i)]
+  [TopologicalSpace X] {f : Sigma σ → X} (hf : ∀ (i : ι), Continuous fun a => f ⟨i, a⟩) : Continuous f
+continuous_sigma_iff.{u, u_2, u_4} {X : Type u} {ι : Type u_2} {σ : ι → Type u_4} [(i : ι) → TopologicalSpace (σ i)]
+  [TopologicalSpace X] {f : Sigma σ → X} : Continuous f ↔ ∀ (i : ι), Continuous fun a => f ⟨i, a⟩
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+Quotient.eq_iff_equiv.{u_1} {α : Sort u_1} {r : Setoid α} {x y : α} : ⟦x⟧ = ⟦y⟧ ↔ x ≈ y
+Quotient.lift_mk.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} {s : Setoid α} (f : α → β)
+  (h : ∀ (a b : α), a ≈ b → f a = f b) (x : α) : Quotient.lift f h ⟦x⟧ = f x
+Set.Finite.bddAbove.{u} {α : Type u} [Preorder α] [IsDirectedOrder α] [Nonempty α] {s : Set α} (hs : s.Finite) :
+  BddAbove s
+bddAbove_def.{u_1} {α : Type u_1} [Preorder α] {s : Set α} : BddAbove s ↔ ∃ x, ∀ y ∈ s, y ≤ x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofContinuousOpen`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:24:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofEquiv`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.Set.Icc`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:26:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.Icc`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_chunk_block_charts/dev/probe/Api.lean:27:7: error(lean.unknownIdentifier): Unknown constant `Set.Finite.exists_nat_subset_range`
+
+exit=1 killed=None peak_rss_kb=3290384 secs=12 run=002-Api
