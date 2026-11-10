@@ -272,3 +272,36 @@ Probes 026–028 archived (the proof compiled at the first attempt).
 Not claimed: the limit elements (at most one point of each on the union of the disks), the decomposition,
 shrinking, standardness, DET, Poincaré. Light per-leaf record; no independent review yet.
 The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5b-3b: the limit elements meet the disks in at most one point (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDiskLimit_holds : idealDiskLimitTarget`. Target frozen in `3baaee43a` before the proof.
+
+A height `t` is on a word `e` when it lies on the side of every digit of `e`. For a choice `sel` of tubes,
+`limitSet t sel` is the set of points at the height `t` whose space point lies in the tube `sel e` for every word
+`e` that `t` is on.
+
+Under the hypotheses of `idealDiskDisjointTarget`: if `t` is on words of every length, `sel e ∈ P e` on the chain
+of `t`, and `sel e` is a prefix of `sel (e ++ [d])` along the chain, then `limitSet t sel` meets the union of ALL
+placed disks in at most one point.
+
+This is Freedman 1982 §6, properties (3) and (4): no disk meets a component of the limit set twice, and no
+component meets two disks. Together with `idealDiskDisjoint_holds` and `idealDiskHoles_holds` the four properties
+of the disks of §6 hold for every path design without empty paths and every disk family with tolerance below the
+gap widths; such families exist (`idealDiskFamily_holds`).
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDiskLimitTarget (frozen) | `-002` | 0 | empty (`-001` exit 1: `π` is a reserved token and cannot be a binder name; renamed `sel`) |
+| IdealDiskLimit | `-001` | 0 | empty |
+| AuditIdealDiskLimit | `-001` | 0 | gate and axioms output only |
+
+Audit: 13 owned declarations std3 and safe; exact frozen type; 13 consumed names pinned; 13 consumption checks.
+Probes 029–032 archived (the proof compiled at the first attempt).
+
+Not claimed: that every component of the limit set of the four-dimensional design lies in some `limitSet t sel`
+(a statement about the design), the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record;
+no independent review yet. The original theorem is INCOMPLETE.
