@@ -1,0 +1,26 @@
+import QuotientChartTarget
+
+/-!
+# A chart from a continuous injective map on a compact set (Mathlib-level; the import only supplies Mathlib)
+
+Used for star-like charts induced by cone maps: a continuous injection of a compact space into a Hausdorff space is
+a homeomorphism onto its image, so it restricts to an open partial homeomorphism on any open subset of the compact
+set whose image is open.
+-/
+
+set_option autoImplicit false
+
+namespace Poincare4D.CompactInjectiveChart
+
+open Set
+
+/-- **Target.** -/
+theorem exists_chart_of_injOn_compact {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
+    [Nonempty X] (f : X → Y) {K U : Set X} (hK : IsCompact K) (hf : ContinuousOn f K) (hinj : Set.InjOn f K)
+    (hU : IsOpen U) (hUK : U ⊆ K) (hfU : IsOpen (f '' U)) :
+    ∃ k : OpenPartialHomeomorph X Y, k.source = U ∧ k.target = f '' U ∧ ∀ x ∈ U, k x = f x := by
+  sorry
+
+end Poincare4D.CompactInjectiveChart
+
+#print axioms Poincare4D.CompactInjectiveChart.exists_chart_of_injOn_compact

@@ -1,0 +1,14 @@
+import IdealStepThreeTarget
+import IdealHoleCone
+import IdealHoleE
+import RelLevelPair
+import PieceSmall
+import QuotientChart
+import BranchWh
+import HoleCharts
+import IdealStageShrink
+#check @Poincare4D.IdealDesign.idealHoleCTarget
+#check @Poincare4D.RelLevelStages.relLevelPair_holds
+#check @Poincare4D.PieceSmall.pieceSmall_holds
+#check @Poincare4D.QuotientChart.quotientChart_holds
+#check @Poincare4D.IdealDesign.coreProj

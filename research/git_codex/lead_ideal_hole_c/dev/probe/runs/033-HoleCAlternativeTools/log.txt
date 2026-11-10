@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCAlternativeTools.lean:39:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  plFun (D.n0 side) (D.n1 side) (D.n2 side) (D.n3 side) t
+in the target expression
+  holeCParam qc e p ((D.window side) t) (chartFace F.r F.st (holeCFaceLevel e F.d) (w.1, t, w.2)) =
+    holeCParam qc e p F.lam Z
+
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ tol : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+B : HoleCBase P θ e p lam₁ qc qm
+D : HoleCData B tol
+y : Xm
+F : D.FibreChart y
+side : Bool
+hl : F.lam ∈ Icc (D.n0 side) (D.n3 side)
+t : ℝ
+ht : |t| ≤ 1
+heq : plFun (D.n0 side) (D.n1 side) (D.n2 side) (D.n3 side) t = F.lam
+hm : |t| ≤ 1 / 2 ↔ F.lam ∈ Icc (D.n1 side) (D.n2 side)
+Z : Ambient
+hZ : Z ∈ F.T
+w : Real.Angle × ℂ
+hw : w ∈ levelTube (1 / 64)
+hew : pathMap F.r (outer F.st w) = (Z.1, Z.2.2)
+⊢ holeCParam qc e p ((D.window side) t) (chartFace F.r F.st (holeCFaceLevel e F.d) (w.1, t, w.2)) =
+    holeCParam qc e p F.lam Z
+
+exit=1 killed=None peak_rss_kb=3862144 secs=15 run=033-HoleCAlternativeTools

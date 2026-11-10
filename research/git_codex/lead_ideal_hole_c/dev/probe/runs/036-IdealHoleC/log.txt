@@ -1,0 +1,171 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:43:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:70:37: error: Application type mismatch: The argument
+  E i
+has type
+  D.Idx
+of sort `Type` but is expected to have type
+  ?m.202 ≠ ?m.203
+of sort `Prop` in the application
+  HoleCData.chart_disjoint D hP hp hqc (E i)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:70:77: error: Application type mismatch: The argument
+  hh
+has type
+  Xc
+of sort `Type` but is expected to have type
+  E i = E j
+of sort `Prop` in the application
+  Equiv.injective E hh
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:81:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  B.a ⁻¹' {y} ⊆ ↑((fun i => D.chart (E i)) (E.symm i)) '' levelSet (levelTube (1 / 64)) t
+
+case refine_6.inl
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+hqm : IsHoleModQuotient P θ e p lam₁ qm
+B : HoleCBase P θ e p lam₁ qc qm
+tol : ℝ
+htol : 0 < tol
+D : HoleCData B tol
+E : Fin (Nat.card D.Idx) ≃ D.Idx := D.finEquiv hP hp
+y : Xm
+hy : (B.a ⁻¹' {y}).Nontrivial
+i : D.Idx
+t : ℝ
+ht : |t| ≤ 1 / 2
+hcover : B.a ⁻¹' {y} ⊆ ↑(D.chart i) '' levelSet (levelTube (1 / 64)) t
+⊢ B.a ⁻¹' {y} ⊆ ↑((fun i => D.chart (E i)) (E.symm i)) '' levelSet (levelTube (1 / 64)) t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:84:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  B.a ⁻¹' {y} ⊆ ↑((fun i => D.chart (E i)) (E.symm i)) '' S
+
+case refine_6.inr.inl.refine_1
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+hqm : IsHoleModQuotient P θ e p lam₁ qm
+B : HoleCBase P θ e p lam₁ qc qm
+tol : ℝ
+htol : 0 < tol
+D : HoleCData B tol
+E : Fin (Nat.card D.Idx) ≃ D.Idx := D.finEquiv hP hp
+y : Xm
+hy : (B.a ⁻¹' {y}).Nontrivial
+i : D.Idx
+S : Set Ambient
+hS : S ⊆ solidTorus 1
+hcover : B.a ⁻¹' {y} ⊆ ↑(D.chart i) '' S
+hsmall :
+  ∀ q ∈ solidTorus 1,
+    ∀ q' ∈ solidTorus 1,
+      (∃ z ∈ S, |q.2.1 - z.2.1| ≤ D.s) →
+        (∃ z ∈ S, |q'.2.1 - z.2.1| ≤ D.s) → dist (↑(D.chart i) q) (↑(D.chart i) q') < tol
+⊢ B.a ⁻¹' {y} ⊆ ↑((fun i => D.chart (E i)) (E.symm i)) '' S
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/IdealHoleC.lean:84:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  ∀ p_1 ∈ solidTorus 1,
+    ∀ p' ∈ solidTorus 1,
+      (∃ z ∈ S, |p_1.2.1 - z.2.1| ≤ D.s) →
+        (∃ z ∈ S, |p'.2.1 - z.2.1| ≤ D.s) →
+          dist (↑((fun i => D.chart (E i)) (E.symm i)) p_1) (↑((fun i => D.chart (E i)) (E.symm i)) p') < tol
+
+case refine_6.inr.inl.refine_2
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+hqm : IsHoleModQuotient P θ e p lam₁ qm
+B : HoleCBase P θ e p lam₁ qc qm
+tol : ℝ
+htol : 0 < tol
+D : HoleCData B tol
+E : Fin (Nat.card D.Idx) ≃ D.Idx := D.finEquiv hP hp
+y : Xm
+hy : (B.a ⁻¹' {y}).Nontrivial
+i : D.Idx
+S : Set Ambient
+hS : S ⊆ solidTorus 1
+hcover : B.a ⁻¹' {y} ⊆ ↑(D.chart i) '' S
+hsmall :
+  ∀ q ∈ solidTorus 1,
+    ∀ q' ∈ solidTorus 1,
+      (∃ z ∈ S, |q.2.1 - z.2.1| ≤ D.s) →
+        (∃ z ∈ S, |q'.2.1 - z.2.1| ≤ D.s) → dist (↑(D.chart i) q) (↑(D.chart i) q') < tol
+⊢ ∀ p_1 ∈ solidTorus 1,
+    ∀ p' ∈ solidTorus 1,
+      (∃ z ∈ S, |p_1.2.1 - z.2.1| ≤ D.s) →
+        (∃ z ∈ S, |p'.2.1 - z.2.1| ≤ D.s) →
+          dist (↑((fun i => D.chart (E i)) (E.symm i)) p_1) (↑((fun i => D.chart (E i)) (E.symm i)) p') < tol
+
+exit=1 killed=None peak_rss_kb=3813552 secs=13 run=036-IdealHoleC

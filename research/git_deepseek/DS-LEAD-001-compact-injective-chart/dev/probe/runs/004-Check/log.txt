@@ -1,0 +1,27 @@
+Homeomorph.apply_symm_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (h : X ≃ₜ Y) (y : Y) : h (h.symm y) = y
+Homeomorph.symm_apply_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (h : X ≃ₜ Y) (x : X) : h.symm (h x) = x
+Topology.IsEmbedding.toHomeomorph_apply_coe.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) (a : X) : ↑(hf.toHomeomorph a) = f a
+Topology.IsEmbedding.toHomeomorph_symm_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) (x : X) : hf.toHomeomorph.symm ⟨f x, ⋯⟩ = x
+Topology.IsEmbedding.homeomorphImage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Topology.IsEmbedding f) (s : Set X) : ↑s ≃ₜ ↑(f '' s)
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-001-compact-injective-chart/dev/probe/Check.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.homeomorphImage_apply_coe`
+Set.InjOn.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) : Prop
+continuousOn_iff_continuous_domRestrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α]
+  [TopologicalSpace β] {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : Topology.IsClosedEmbedding f
+ContinuousOn.mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s t : Set α} (hf : ContinuousOn f s) (h : t ⊆ s) : ContinuousOn f t
+Set.EqOn.{u, v} {α : Type u} {β : Type v} (f₁ f₂ : α → β) (s : Set α) : Prop
+Function.invFunOn_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : f (Function.invFunOn f s b) = b
+Function.invFunOn_mem.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : Function.invFunOn f s b ∈ s
+Set.InjOn.leftInvOn_invFunOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} [Nonempty α]
+  (h : Set.InjOn f s) : Set.LeftInvOn (Function.invFunOn f s) f s
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=004-Check

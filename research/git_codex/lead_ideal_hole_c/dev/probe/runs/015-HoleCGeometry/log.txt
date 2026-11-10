@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCGeometry.lean:68:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(holeChart ?e ?p ?r ?st ?c ?hc ?h) ?q
+in the target expression
+  q ∈ ↑(holeChart e p r st (holeCFaceLevel e d) hc h) ⁻¹' holeCSingletonLocus P θ e p
+
+case refine_1
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hp : p ∈ P e
+r₀ δ : ℝ
+hr₀ : r₀ < 2
+hmargin : ∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) → ∀ x ∈ pathMap r '' stageT, ‖x.2‖ ≤ r₀
+hdisk :
+  ∀ X ∈ placedDisk p (θ e p),
+    (X.1, X.2.2) ∈ pathMap p '' stageT → X.2.1 = gapCentre e ∨ ∀ y ∈ closedGap e, δ ≤ |X.2.1 - y|
+hδ : 0 < δ
+Xc : Type
+inst✝ : MetricSpace Xc
+qc : ↑coreK → Xc
+hqc : IsHoleCQuotient P θ e p qc
+d : Bool
+K : ℕ
+r : List Step
+hr : r ∈ holeCModelIdx P e p d K
+st : Step
+hc : holeCFaceLevel e d ≠ gapCentre e
+h : ℝ ≃ₜ ℝ
+hwindow : ∀ (t : ℝ), |t| ≤ 1 → 0 < h t ∧ h t < 1 + (2 - r₀) / 4 ∧ h t ≤ 2 ∧ (h t - 1) * gapHalfWidth e < δ ∧ h t ≠ 1
+k : OpenPartialHomeomorph Ambient Xc
+hkS : k.source = holeCSingletonLocus P θ e p
+hk : ∀ (x : Ambient), ↑k x = qc (coreProj x)
+q : Ambient
+hq : q ∈ solidTorus 1
+⊢ q ∈ ↑(holeChart e p r st (holeCFaceLevel e d) hc h) ⁻¹' holeCSingletonLocus P θ e p
+
+exit=1 killed=None peak_rss_kb=3700448 secs=10 run=015-HoleCGeometry
