@@ -1,16 +1,20 @@
-import DiskShrinkTarget
+import IdealDiskSepTarget
+import IdealDiskDisjointTarget
 import IdealStepOneTarget
 
 /-!
-# Lemma 8.1 for a path design: the image of a disk is flat (frozen target)
+# Lemma 8.1 for a path design: the image of a disk is flat (frozen target, revision 2)
 
-Freedman 1982, Lemma 8.1 (p. 427): the quotient map `α₁` of the decomposition into the elements of the Whitehead
-type is approximable by homeomorphisms which agree with `α₁` on a disk `d`; hence `α₁(d)` is a flat 2-cell.
+A variant of Freedman 1982, Lemma 8.1 (p. 427). Freedman: the restriction of the quotient map `α₁` (the decomposition
+into the elements of the Whitehead type) to a product neighbourhood `d × Δ²` of a disk `d` is approximable by
+embeddings which agree with `α₁` on `d` and on a neighbourhood of `∂d`; hence `α₁(d)` is flat. Here: `α₁` is
+approximable by homeomorphisms of the whole model which agree with `α₁` on `d` and off any stage.
 
 For a path design `P` (no empty paths), a disk family `θ` for a tolerance `ρ` smaller than the gaps, a Step 1 map
 `π : Ambient → Q` (`IsStepOneMap`: continuous, surjective, closed, and `π x = π y` exactly when `x = y` or `x`, `y` lie
-in one piece of every stage; by `idealStepOneTarget` such maps exist and their fibres are the components of the
-intersection of the stages) and one disk `(e₀, p₀)` with separated hatch pieces (`IsDiskSep`):
+in one piece of every stage; by `idealStepOneTarget` such maps exist, and their fibres are the components of the
+intersection of the stages and the single points off it) and one disk `(e₀, p₀)` with separated hatch pieces
+(`IsDiskSep`):
 
 **`idealLemma81Target`.**
 1. For every depth `m` and every `η > 0` there is a homeomorphism `g : Ambient ≃ₜ Q` within `η` of `π`, equal to `π`
@@ -20,9 +24,14 @@ intersection of the stages) and one disk `(e₀, p₀)` with separated hatch pie
 
 One disk at a time: the homeomorphism of 1 depends on the disk.
 
-Not claimed: a homeomorphism agreeing with `π` on several disks at once; that the images of the disks form a null
-family, or are pairwise disjoint (Step 2); Step 3; Theorem 8.1; the adapter from the ideal path design to actual
-tubes; standardness; DET; Poincaré.
+Revision 2 (2026-11-10), after the independent review `REVIEW-I6A-20261110.md` of revision 1 (commit `68a6a8d00`):
+this comment (the statement is a variant of Freedman's; the singleton fibres are mentioned) and the imports (the
+file no longer imports `DiskShrinkTarget`). The text of the declaration is unchanged.
+
+Not claimed: agreement with `π` on a neighbourhood of the boundary of the disk (it follows from clause 1 once the
+edge of the disk is known to miss a deeper stage; not proved here); a homeomorphism agreeing with `π` on several
+disks at once; that the images of the disks form a null family, or are pairwise disjoint (Step 2); Step 3;
+Theorem 8.1; the adapter from the ideal path design to actual tubes; standardness; DET; Poincaré.
 -/
 
 noncomputable section
