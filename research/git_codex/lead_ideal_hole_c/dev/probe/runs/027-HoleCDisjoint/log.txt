@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:41:29: error: linarith failed to find a contradiction
+case false.true
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ tol : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+B : HoleCBase P θ e p lam₁ qc qm
+D : HoleCData B tol
+hP : IsPathDesign P
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+i j : D.Idx
+hne : i ≠ j
+q : Ambient
+hq : q ∈ solidTorus 1
+q' : Ambient
+hq' : q' ∈ solidTorus 1
+heq : ↑(D.chart j) q' = ↑(D.chart i) q
+hR : D.ratio i q = D.ratio j q'
+hX : D.facePoint i q = D.facePoint j q'
+hl : leftEndpoint e < rightEndpoint e
+hi : D.face i = false
+hj : D.face j = true
+hh : (if false = true then rightEndpoint e else leftEndpoint e) = if True then rightEndpoint e else leftEndpoint e
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:41:29: error: linarith failed to find a contradiction
+case true.false
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ tol : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+B : HoleCBase P θ e p lam₁ qc qm
+D : HoleCData B tol
+hP : IsPathDesign P
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+i j : D.Idx
+hne : i ≠ j
+q : Ambient
+hq : q ∈ solidTorus 1
+q' : Ambient
+hq' : q' ∈ solidTorus 1
+heq : ↑(D.chart j) q' = ↑(D.chart i) q
+hR : D.ratio i q = D.ratio j q'
+hX : D.facePoint i q = D.facePoint j q'
+hl : leftEndpoint e < rightEndpoint e
+hi : D.face i = true
+hj : D.face j = false
+hh : (if True then rightEndpoint e else leftEndpoint e) = if false = true then rightEndpoint e else leftEndpoint e
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:56:6: error: Type mismatch: After simplification, term
+  j.property.left
+ has type
+  (↑j).2.2.1 ∈ holeCModelIdx P e p (↑j).1 D.K
+but is expected to have type
+  D.tube j ∈ holeCModelIdx P e p (D.face i) D.K
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:66:4: error: Type mismatch: After simplification, term
+  hv
+ has type
+  (↑i).2.2.1 ++ (↑i).2.2.2 :: v ∈ {r | p ++ r ∈ P (e ++ branchWord (holeCBranch (↑i).1) (D.K + 1 + 1))}
+but is expected to have type
+  p ++ (D.tube i ++ D.step i :: v) ∈ P (e ++ branchWord (holeCBranch (D.face i)) (D.K + 1 + 1))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:68:4: error: Type mismatch: After simplification, term
+  hv'
+ has type
+  (↑j).2.2.1 ++ (↑j).2.2.2 :: v' ∈ {r | p ++ r ∈ P (e ++ branchWord (holeCBranch (↑j).1) (D.K + 1 + 1))}
+but is expected to have type
+  p ++ (D.tube i ++ D.step j :: v') ∈ P (e ++ branchWord (holeCBranch (D.face i)) (D.K + 1 + 1))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:98:6: error: linarith failed to find a contradiction
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+lam₁ tol : ℝ
+Xc Xm : Type
+inst✝¹ : MetricSpace Xc
+inst✝ : MetricSpace Xm
+qc : ↑coreK → Xc
+qm : ↑coreK → Xm
+B : HoleCBase P θ e p lam₁ qc qm
+D : HoleCData B tol
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+hp : p ∈ P e
+hqc : IsHoleCQuotient P θ e p qc
+i : D.Idx
+q : Ambient
+hq : q ∈ solidTorus 1
+hfront : holeCParam qc e p (D.ratio i q) (D.facePoint i q) ∈ frontier (qc '' holeSet e p)
+hX : D.facePoint i q ∈ faceModel e ∧ ‖(D.facePoint i q).2.2‖ ≤ B.r₀
+hv : 0 < D.ratio i q ∧ D.ratio i q ≤ B.L ∧ D.ratio i q ≠ 1
+hw : D.ratio i q ∈ Icc (D.n0 (D.side i)) (D.n3 (D.side i))
+hd : 0 < D.delta
+hS : holeRay e p (D.ratio i q) (D.facePoint i q) ∈ holeCSingletonLocus P θ e p
+hi : D.side i = false
+hh : D.ratio i q ≤ if false = true then lam₁ + D.gamma else 1 - D.delta / 2
+a✝ : 1 ≤ D.ratio i q
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCDisjoint.lean:97:23: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, n3] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3849856 secs=10 run=027-HoleCDisjoint

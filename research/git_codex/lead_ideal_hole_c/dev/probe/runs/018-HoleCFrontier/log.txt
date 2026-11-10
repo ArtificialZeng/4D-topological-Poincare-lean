@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCFrontier.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCFrontier.lean:58:85: error: Application type mismatch: The argument
+  hz.right
+has type
+  ↑z ∈ interior (closedHole e p)
+but is expected to have type
+  z ∈ interior (holeSet e p)
+in the application
+  interior_subset hz.right
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_hole_c/dev/probe/HoleCFrontier.lean:78:14: error: invalid `▸` notation, expected result type of cast is 
+  holeRay e p lam X ∈ closedHole e p
+however, the equality 
+  Eq.symm h
+of type 
+  ↑y = ↑⟨holeRay e p lam X, hcore⟩
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=3844928 secs=12 run=018-HoleCFrontier
