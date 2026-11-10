@@ -1,5 +1,18 @@
 # ACTIVE — Claude is lead by explicit human instruction (2026-11-10)
 
+## 0. RESTART HERE — checkpoint 20261110T190249Z (UTC; 2026-11-11 local)
+
+Everything is stopped at a checkpoint made on the human's instruction. No worker is running. Read
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261111-checkpoint/CHECKPOINT.md` (restart steps, what is
+proved, what is frozen, defects, the queue, worker commands and thread ids) and
+`/Users/zeng/Lean4D-worktrees/integration/coord/lead/STATUS_BOARD.md`. In short: Step 3 of Freedman §8 for the ideal
+path design is PROVED (`idealStepThree_holds`); seven of the eight obligations of the ideal Theorem 8.1 are proved,
+the eighth needs a reviewed replacement; the comparison with the actual Casson design, the β side, Theorem 5.1 and
+§10 (H1–H6) are open. Mode: the lead plans, briefs, accepts and commits; Codex CLI and DeepSeek workers prove.
+Sections 1–6 below are the takeover record of 2026-11-10 and are older than the checkpoint where they differ.
+The original theorem is INCOMPLETE.
+
+
 Observed 2026-11-10T02:00Z (+08 09:50–10:00). The full original Freedman four-dimensional topological Poincaré goal is
 ACTIVE and UNPROVED. This file is the current source of truth for leadership, in-flight work and priorities. Every
 earlier CURRENT/RESUME file, checkpoint, WIP tree, failure log, counter and attribution stays unchanged.
