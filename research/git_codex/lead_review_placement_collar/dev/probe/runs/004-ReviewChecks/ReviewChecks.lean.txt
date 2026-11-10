@@ -1,0 +1,108 @@
+import PlacementProjection
+import CollarEndpoint
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace PlacementReview
+open Poincare4D Poincare4D.ThreadingContract Poincare4D.PlacementContract
+open Poincare4D.FiniteBranchingPlumbingTower Poincare4D.GlobalSelfPlumbing
+variable {N : Type} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 4) N]
+  {Q : LevelTree} {F : FramedTower N Q} {G : SixStageGeometry F}
+
+-- The actual frozen frontier equation puts every open attaching point in the
+-- ambient frontier, even when the ambient itself has boundary.
+theorem root_in_ambient_frontier (P : ControlledSBPlacement G)
+    (a : CoreCassonTarget.OpenAttachingRegion Q) :
+    F.frame (rootInCollar F a) ∈ frontier (range (F.tower.e ∘ P.intoTower)) := by
+  have hc := P.collar_root a (rootInCollar F a) rfl
+  have he := P.collar_frame (rootInCollar F a)
+  rw [hc] at he
+  rw [← he, P.frontier_eq]
+  exact Or.inr ⟨P.root.openMap a, rfl⟩
+
+-- This conditional obstruction uses a genuine relative-open attaching collar.
+-- It constructs no SixStageGeometry and proves no unconditional counterexample.
+theorem no_relative_open_frame (P : ControlledSBPlacement G)
+    (a : CoreCassonTarget.OpenAttachingRegion Q)
+    (ho : IsOpen (range F.frame)) : False := by
+  have hs : range F.frame ⊆ range (F.tower.e ∘ P.intoTower) := by
+    rintro _ ⟨x,rfl⟩
+    exact ⟨(P.collar x).val, P.collar_frame x⟩
+  have hi : F.frame (rootInCollar F a) ∈
+      interior (range (F.tower.e ∘ P.intoTower)) := by
+    apply interior_mono hs
+    rw [IsOpen.interior_eq ho]
+    exact mem_range_self _
+  have hf := root_in_ambient_frontier P a
+  rw [frontier] at hf
+  exact hf.2 hi
+
+-- Trivial finite/compact retained-space substitutions are rejected.
+theorem finite_retained_rejected (P : ControlledSBPlacement G)
+    (e : Stage Q 5 ≃ₜ P.defining.Retained) : False :=
+  P.no_finiteStage_retained e
+
+theorem compact_retained_rejected (P : ControlledSBPlacement G)
+    [CompactSpace P.defining.Retained] : False :=
+  P.retained_not_compact inferInstance
+
+theorem empty_retained_rejected (P : ControlledSBPlacement G)
+    [IsEmpty P.defining.Retained] (x : OpenCollar Q F.cut) : False :=
+  isEmptyElim (P.collar x)
+
+-- Type-level failed attempts only; not logical nonimplication theorems.
+example (h : Poincare4D.Consumers.ModelTowerStandard Q 5) : True := by
+  fail_if_success exact h
+  fail_if_success
+    have _p : Nonempty (ControlledSBPlacement G) := h
+  trivial
+
+-- No strict nesting follows by definitional conversion from mere inclusion.
+example {A : Type} [TopologicalSpace A] (s t : Set A) (h : s ⊆ t) : True := by
+  fail_if_success
+    have _h : s ⊆ interior t := h
+  trivial
+
+open Poincare4D.CollarEndpoint
+variable {X : Type} [TopologicalSpace X] (P : OpenCassonPlacement F X)
+
+example (e₀ : X ≃ₜ OpenHandle Q) :
+    Nonempty (RelativeOpenStandard P) ↔ RelativeCollarNormalization P e₀ :=
+  normalization_iff P e₀
+
+example (e₀ : X ≃ₜ OpenHandle Q) {ρ : ℝ} (w : CollarWindow F ρ) :
+    Nonempty (RelativeOnWindow P w) ↔ WindowAdmissible P e₀ w :=
+  window_normalization_iff P e₀ w
+
+-- Admissibility does not depend on which initial recognition was chosen.
+theorem admissibility_independent (e₀ e₁ : X ≃ₜ OpenHandle Q) :
+    RelativeCollarNormalization P e₀ ↔ RelativeCollarNormalization P e₁ :=
+  (normalization_iff P e₀).symm.trans (normalization_iff P e₁)
+
+-- The bounds admit a uniform window whenever the compact radius is admissible.
+def explicitWindow (ρ : ℝ) (hρ : 0 < ρ ∧ ρ < normalRadius) : CollarWindow F ρ where
+  cut := F.cut
+  cut_ge := le_rfl
+  cut_lt := F.cut_lt
+  normalBound := (ρ + normalRadius) / 2
+  normal_pos := hρ.1.trans (lt_add_div_two hρ.2)
+  compact_lt := lt_add_div_two hρ.2
+  normal_lt := add_div_two_lt hρ.2
+
+example {Y : Type} [MetricSpace Y] (D : CommonQuotientInput P Y) :
+    RelativeOpenStandard P := ofCommonQuotient D
+
+example {ρ : ℝ} {w : CollarWindow F ρ} (s : RelativeOnWindow P w) : True := by
+  fail_if_success
+    have _s : RelativeOpenStandard P := s
+  trivial
+
+#print axioms root_in_ambient_frontier
+#print axioms no_relative_open_frame
+#print axioms finite_retained_rejected
+#print axioms admissibility_independent
+end PlacementReview

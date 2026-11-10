@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleStarOpenImage.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {b | bundleRadius ?m.188 (gapHalfWidth e) b = 0}
+in the target expression
+  bundleRadius (theta e p) (gapHalfWidth e) b = 0
+
+P : List Bool → Set (List Step)
+theta : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+G : HoleMGeometry e p (theta e p)
+S : G.SmallLevel
+Xm : Type
+inst✝ : MetricSpace Xm
+qm : ↑coreK → Xm
+lam1 : ℝ
+C : S.ChartRadius qm lam1
+hqm : IsHoleModQuotient P theta e p lam1 qm
+b : Bundle
+hb : b ∈ G.B
+hd : b ∈ bundleDisk (theta e p)
+⊢ bundleRadius (theta e p) (gapHalfWidth e) b = 0
+
+exit=1 killed=None peak_rss_kb=3803968 secs=8 run=124-HoleStarOpenImage

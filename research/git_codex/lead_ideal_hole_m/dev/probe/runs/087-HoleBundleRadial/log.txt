@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBundleRadial.lean:20:33: error: unsolved goals
+t : ℝ
+ht : 0 ≤ t
+ht' : t ≤ 1
+x : TubeDomain
+hw : ‖(↑x).2‖ ≤ 2
+hid : (tubeHom t x).2 = ↑(1 - t) * (2 * collarNormal (↑x).1) + ↑t * (↑x).2
+he : ‖2 * collarNormal (↑x).1‖ = 2
+⊢ ‖1 - ↑t‖ = 1 - t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBundleRadial.lean:21:12: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_collarNormal, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht'),
+    abs_of_nonneg ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBundleRadial.lean:22:8: warning: This simp argument is unused:
+  abs_of_nonneg (sub_nonneg.mpr ht')
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_mul, norm_collarNormal, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3833456 secs=13 run=087-HoleBundleRadial

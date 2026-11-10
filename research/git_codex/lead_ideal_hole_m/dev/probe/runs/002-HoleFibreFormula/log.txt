@@ -1,0 +1,158 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:60:53: error: unsolved goals
+σ : ℝ
+h1 : sW2 < σ
+h2 : σ < sW3
+r n' : ℝ
+θ : ℝ := ΘIII σ
+hθ : θ = ΘIII σ
+hW : 0 < ‖WI θ‖
+hWc : ↑‖WI θ‖ ≠ 0
+h3 : frameMap (AIII θ) true (arcIIINormal θ) = unitWI θ
+h4 : ∀ (c z : ℂ), frameMap (AIII θ) true (c * z) = (starRingEnd ℂ) c * frameMap (AIII θ) true z
+⊢ ↑r + -(↑n' * Complex.I) = ↑r - ↑n' * Complex.I ∨ unitWI θ = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:66:17: warning: This simp argument is unused:
+  Bool.true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  15 / 128 + wtε * ((1 / 4 + wtr * (r * -1 - n' * 0)) * Real.cos (φA σ))
+in the target expression
+  ↑(15 / 128 +
+        wtε * ((1 / 4 + wtr * ((↑r + ↑n' * Complex.I).re * -1 - (↑r + ↑n' * Complex.I).im * -0)) * Real.cos (φA σ))) =
+    ↑(2 * Real.pi + 15 / 128 + wtε * (1 / 4 - wtr * r) * Real.cos (φA σ))
+
+case fst
+σ : ℝ
+h1 : sW1 ≤ σ
+h2 : σ ≤ sW2
+r n' : ℝ
+he :
+  15 / 128 + wtε * ((1 / 4 + wtr * (r * -1 - n' * 0)) * Real.cos (φA σ)) =
+    2 * Real.pi + 15 / 128 + wtε * (1 / 4 - wtr * r) * Real.cos (φA σ) - 2 * Real.pi
+⊢ ↑(15 / 128 +
+        wtε * ((1 / 4 + wtr * ((↑r + ↑n' * Complex.I).re * -1 - (↑r + ↑n' * Complex.I).im * -0)) * Real.cos (φA σ))) =
+    ↑(2 * Real.pi + 15 / 128 + wtε * (1 / 4 - wtr * r) * Real.cos (φA σ))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:97:2: error: unsolved goals
+case snd
+σ : ℝ
+h1 : sW1 ≤ σ
+h2 : σ ≤ sW2
+r n' : ℝ
+⊢ -(↑wtr * Complex.I * ↑(↑r + ↑n' * Complex.I).im) - ↑wtr * ↑(↑r + ↑n' * Complex.I).re * Complex.sin ↑(φA σ) +
+      Complex.sin ↑(φA σ) * (1 / 4) =
+    -(↑wtr * ↑r * Complex.sin ↑(φA σ)) - ↑wtr * ↑n' * Complex.I + Complex.sin ↑(φA σ) * (1 / 4)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:92:31: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_im, Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:92:50: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:97:47: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_im, Complex.neg_re, Complex.one_re, Complex.neg_im,
+    Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:97:66: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.neg_re, Complex.one_re, Complex.neg_im,
+    Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:109:2: error: unsolved goals
+case fst
+σ : ℝ
+h1 : sW3 ≤ σ
+h2 : σ ≤ sW4 + 2 * Real.pi
+r n' : ℝ
+⊢ (↑(-15 / 128 + wtε * wtr * (↑r + ↑n' * Complex.I).re * Real.cos (φB σ) + wtε * Real.cos (φB σ) * (-1 / 4)),
+      Complex.I * ↑(-(wtr * (↑r + ↑n' * Complex.I).re * Real.sin (φB σ)) + Real.sin (φB σ) * (1 / 4)) -
+        ↑(wtr * (-↑r - ↑n' * Complex.I).im)) =
+    (↑(-15 / 128 + wtε * wtr * Real.cos (φB σ) * r + wtε * Real.cos (φB σ) * (-1 / 4)),
+      Complex.I * ↑(-(wtr * n' * 4)) * liq + ↑(hookBT σ r) * liq)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:119:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.I * Complex.I
+in the target expression
+  (1 / 4 + ↑wtr * (↑(↑r + ↑n' * Complex.I).re * -1 - ↑(↑r + ↑n' * Complex.I).im * -0)) * Complex.sin ↑(φB σ) *
+        Complex.I -
+      ↑wtr * (↑(↑r + ↑n' * Complex.I).re * -0 + ↑(↑r + ↑n' * Complex.I).im * -1) =
+    (4 * (1 / 4 - ↑wtr * ↑r) * Complex.sin ↑(φB σ) + -4 * ↑wtr * ↑n' * Complex.I) * (1 / 4 * Complex.I)
+
+case snd
+σ : ℝ
+h1 : sW3 ≤ σ
+h2 : σ ≤ sW4 + 2 * Real.pi
+r n' : ℝ
+⊢ (1 / 4 + ↑wtr * (↑(↑r + ↑n' * Complex.I).re * -1 - ↑(↑r + ↑n' * Complex.I).im * -0)) * Complex.sin ↑(φB σ) *
+        Complex.I -
+      ↑wtr * (↑(↑r + ↑n' * Complex.I).re * -0 + ↑(↑r + ↑n' * Complex.I).im * -1) =
+    (4 * (1 / 4 - ↑wtr * ↑r) * Complex.sin ↑(φB σ) + -4 * ↑wtr * ↑n' * Complex.I) * (1 / 4 * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:112:31: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_im, Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:112:50: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.ofReal_re, Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:115:47: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_im, Complex.neg_re, Complex.one_re, Complex.neg_im,
+    Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleFibreFormula.lean:115:66: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.neg_re, Complex.one_re, Complex.neg_im,
+    Complex.one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.IdealDesign.HoleFibre.FF_arcI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.IdealDesign.HoleFibre.FF_arcIII' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.IdealDesign.HoleFibre.FF_hookA_plateau_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.IdealDesign.HoleFibre.FF_hookB_plateau_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=3111824 secs=11 run=002-HoleFibreFormula

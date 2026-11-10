@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:14:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑2 * collarNormal ?u‖
+in the target expression
+  ‖(u, 2 * collarNormal u).2‖ < 3
+
+u : Real.Angle
+⊢ ‖(u, 2 * collarNormal u).2‖ < 3
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:27:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑2 * collarNormal ?u‖
+in the target expression
+  ‖(1 - ↑t) • (2 * collarNormal u) + ↑t • w‖ ≤ (1 - ↑t) * ‖2 * collarNormal u‖ + ↑t * ‖w‖
+
+u : Real.Angle
+w : ℂ
+hw : ‖w‖ < 3
+t : ↑unitInterval
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+hn : ‖(1 - ↑t) • (2 * collarNormal u) + ↑t • w‖ ≤ (1 - ↑t) * ‖2 * collarNormal u‖ + ↑t * ‖w‖
+⊢ ‖(1 - ↑t) • (2 * collarNormal u) + ↑t • w‖ < 3
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:40:9: error: Tactic `unfold` failed to unfold `tubeMix` in
+  Continuous fun x => ((↑x.2).1, (1 - ↑x.1) • (2 * collarNormal (↑x.2).1) + ↑x.1 • (↑x.2).2)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:55:2: error: Type mismatch: After simplification, term
+  Eq.symm he
+ has type
+  @Eq Real.Angle (↑tubeChart ((↑x).1, 2 * collarNormal (↑x).1)).1 (spanMap (innerCircleMap 2 (↑x).1)).1
+but is expected to have type
+  @Eq Real.Angle (↑tubeChart ((↑x).1, 2 * collarNormal (↑x).1)).1 ↑(innerCircleMap 2 (↑x).1).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:68:2: error: Type mismatch: After simplification, term
+  he
+ has type
+  ↑((⋯.liftHomotopy
+          { toFun := fun p => (↑tubeChart ((↑p.2).1, (1 - ↑↑p.1) * (2 * collarNormal (↑p.2).1) + ↑↑p.1 * (↑p.2).2)).1,
+            continuous_toFun := ⋯ }
+          edgeAngleLift ⋯)
+        (1, x)) =
+    { toFun := fun p => (↑tubeChart ((↑p.2).1, (1 - ↑↑p.1) * (2 * collarNormal (↑p.2).1) + ↑↑p.1 * (↑p.2).2)).1,
+        continuous_toFun := ⋯ }
+      (1, x)
+but is expected to have type
+  ↑((liftedTubeAngle._proof_1.liftHomotopy
+          { toFun := fun p => (↑tubeChart ((↑p.2).1, (1 - ↑↑p.1) * (2 * collarNormal (↑p.2).1) + ↑↑p.1 * (↑p.2).2)).1,
+            continuous_toFun := ⋯ }
+          edgeAngleLift ⋯)
+        (1, x)) =
+    (↑tubeChart ↑x).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:79:4: error: 'change' tactic failed, pattern
+  liftedTubeAngle ?m.64 = ?m.66
+is not definitionally equal to target
+  (QuotientAddGroup.mk ∘ ⇑(⋯.liftHomotopy tubeAngleHomotopy edgeAngleLift tubeAngleHomotopy_zero)) (t, edgeSource u) =
+    tubeAngleHomotopy (t, edgeSource u)
+
+exit=1 killed=None peak_rss_kb=3124864 secs=10 run=014-HoleTubeLift

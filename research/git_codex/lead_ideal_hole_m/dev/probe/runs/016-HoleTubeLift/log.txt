@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:31:4: error: linarith failed to find a contradiction
+case inl
+u : Real.Angle
+w : ℂ
+hw : ‖w‖ < 3
+t : ↑unitInterval
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+hn : ‖(1 - ↑↑t) * (2 * collarNormal u) + ↑↑t * w‖ ≤ (1 - ↑t) * 2 + ↑t * ‖w‖
+h : ↑t < 1
+hh : ↑t * ‖w‖ ≤ ↑t * 3
+a✝ : 3 ≤ ‖(1 - ↑t) • (2 * collarNormal u) + ↑t • w‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:33:4: error: linarith failed to find a contradiction
+case inr
+u : Real.Angle
+w : ℂ
+hw : ‖w‖ < 3
+t : ↑unitInterval
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+hn : ‖(1 - ↑1) * (2 * collarNormal u) + ↑1 * w‖ ≤ (1 - 1) * 2 + 1 * ‖w‖
+h : ↑t = 1
+a✝ : 3 ≤ ‖(1 - ↑t) • (2 * collarNormal u) + ↑t • w‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:41:2: error: `fun_prop` was unable to prove `Continuous fun x => ((↑x.2).1, (1 - ↑x.1) • (2 * collarNormal (↑x.2).1) + ↑x.1 • (↑x.2).2)`
+
+Issues:
+  No theorems found for `Poincare4D.BingShrinking.Whitehead.collarNormal` in order to prove `Continuous fun i0 => collarNormal i0`
+  No theorems found for `Poincare4D.BingShrinking.Whitehead.collarNormal` in order to prove `Continuous fun i => collarNormal (↑i.2).1`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:64:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.13 = ?m.13
+with the goal
+  ↑(tubeMix (t, edgeSource u)) = ↑(edgeSource u)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.13.2 = ?m.13.2 → ?m.13 = ?m.13
+
+t : ↑unitInterval
+u : Real.Angle
+⊢ ↑(tubeMix (t, edgeSource u)) = ↑(edgeSource u)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleTubeLift.lean:68:0: warning: Definition `angleCov` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+
+exit=1 killed=None peak_rss_kb=3137952 secs=13 run=016-HoleTubeLift

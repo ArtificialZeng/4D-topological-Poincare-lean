@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleStarModel.lean:25:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bundlePolar H j (z, ↑r)
+in the target expression
+  (z, ↑r) ∈ bundleRadialSet H j m
+
+case mpr
+H : ℝ × ℝ → ℝ
+hH : Continuous H
+j m : ℝ
+hj : 0 < j
+hEdge : ∀ p ∈ truncEdge 2, H p = m
+z : BundleBase H j
+r : ↑RadiusInterval
+left✝ : UpperSemicontinuous (bundleHoleHeight H j m)
+hb : ∀ (z : BundleBase H j), bundleHoleHeight H j m z ∈ Icc 0 1
+hspec : ∀ (z : BundleBase H j) (r : ℝ), (z, r) ∈ bundleRadialSet H j m ↔ 0 ≤ r ∧ r ≤ bundleHoleHeight H j m z
+he : bundlePolar H j (z, ↑r) = ↑(bundleFromCoordinates H j (z, r))
+hr : ↑r ≤ bundleHoleHeight H j m z
+hs : (z, ↑r) ∈ bundleRadialSet H j m
+⊢ ↑(bundleFromCoordinates H j (z, r)) ∈ bundleHole (m - j) (m + j)
+
+exit=1 killed=None peak_rss_kb=3801552 secs=16 run=094-HoleStarModel

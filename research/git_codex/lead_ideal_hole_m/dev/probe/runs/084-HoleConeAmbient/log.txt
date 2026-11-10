@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleConeAmbient.lean:68:85: error: unsolved goals
+P : List Bool → Set (List Step)
+hne : ∀ (e : List Bool), [] ∉ P e
+rho eps kap : List Bool → ℝ
+W0 : List Bool → List Step → ℝ
+H : List Bool → List Step → ℝ × ℝ → ℝ
+hrho : ∀ (e : List Bool), rho e < rightEndpoint e - leftEndpoint e
+hD : IsDiskFamily P rho eps kap W0 H
+e : List Bool
+p : List Step
+hp : p ∈ P e
+left✝⁶ : gapHalfWidth e < W0 e p
+left✝⁵ : W0 e p < gapHalfWidth e + eps e
+left✝⁴ : gapCentre e - W0 e p ∈ CantorExit.cantorExitLevels
+left✝³ : gapCentre e + W0 e p ∈ CantorExit.cantorExitLevels
+hH : Continuous (H e p)
+left✝² : ∀ (p_1 : ℝ × ℝ), |H e p p_1 - (gapCentre e + boxHeight (W0 e p) p_1)| ≤ kap e
+left✝¹ :
+  ∀ p_1 ∉ interior (spanHatchLow 2), p_1 ∉ interior (spanHatchHigh 2) → H e p p_1 = gapCentre e + boxHeight (W0 e p) p_1
+hEdge : ∀ p_1 ∈ truncEdge 2, H e p p_1 = gapCentre e
+right✝ :
+  (∀ r ∈ Icc (-(1 / 8)) (1 / 8), H e p (r, 0) ≠ H e p (r + 2 * Real.pi, 0)) ∧
+    InjOn (heightLift (H e p)) spanDomain ∧
+      BingShrinking.IsFlatTwoCell (heightLift (H e p) '' truncDisk 2) ∧
+        Disjoint (heightLift (H e p) '' truncDisk 2) (spanOpenBox 2 (gapCentre e) (gapHalfWidth e)) ∧
+          (∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → DigitPieceHeights.OnSide e h (H e p ((hatchHomeo h) z))) ∧
+            (∀ (h : Bool) (z : ℂ),
+                ‖z‖ ≤ 2 →
+                  ∀ (w : List Bool),
+                    ∀ r ∈ relBelow P e p w,
+                      spanMap ((hatchHomeo h) z) ∈ coreTube (lastSign p) r →
+                        OnWord e w (H e p ((hatchHomeo h) z)) →
+                          ∀ (v : List Bool),
+                            v.length ≤ e.length + w.length + 1 →
+                              H e p ((hatchHomeo h) z) ∉ DS045CantorGapIntervals.closedGap v) ∧
+              (∀ (w v : List Bool),
+                  v.length ≤ e.length + w.length + 1 →
+                    ∃ δ,
+                      0 < δ ∧
+                        ∀ (h : Bool) (z : ℂ),
+                          ‖z‖ ≤ 2 →
+                            ∀ r ∈ relBelow P e p w,
+                              spanMap ((hatchHomeo h) z) ∈ coreTube (lastSign p) r →
+                                OnWord e w (H e p ((hatchHomeo h) z)) →
+                                  ∀ y ∈ DS045CantorGapIntervals.closedGap v, δ ≤ |H e p ((hatchHomeo h) z) - y|) ∧
+                InjOn (H e p)
+                  {p_1 |
+                    ∃ h z,
+                      ‖z‖ ≤ 2 ∧
+                        p_1 = (hatchHomeo h) z ∧
+                          ∀ (j : ℕ),
+                            ∃ w r,
+                              w.length = j ∧
+                                r ∈ relBelow P e p w ∧ spanMap p_1 ∈ coreTube (lastSign p) r ∧ OnWord e w (H e p p_1)}
+q : List Step
+st : Step
+V : Set Strip
+hpq : p = q ++ [st]
+hV : IsOpen V
+hKV : liftedCompact (H e p) (leftEndpoint e) (rightEndpoint e) ⊆ V
+hi : IsOpenEmbedding (V.domRestrict (lift4 (placeMap q st) ∘ stripMap (H e p)))
+left✝ : placedDisk p (H e p) ∪ closedHole e p ⊆ lift4 (placeMap q st) ∘ stripMap (H e p) '' V
+hcore : lift4 (placeMap q st) ∘ stripMap (H e p) '' V ⊆ coreU
+A : Set Bundle := relativeBundle (H e p) ⁻¹' V
+B : Set Bundle := A ∩ {b | bundleRadius (H e p) (gapHalfWidth e) b < 9 / 8}
+hA : IsOpen A
+hB : IsOpen B
+hKA : bundleDisk (H e p) ∪ bundleHole (leftEndpoint e) (rightEndpoint e) ⊆ A
+hgap1 : leftEndpoint e = gapCentre e - gapHalfWidth e
+hgap2 : rightEndpoint e = gapCentre e + gapHalfWidth e
+b : Bundle
+hb : b ∈ bundleHole (gapCentre e - gapHalfWidth e) (gapCentre e + gapHalfWidth e)
+⊢ ?m.367 < ?m.368
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleConeAmbient.lean:68:27: error: Application type mismatch: The argument
+  bundleHole_radius_le_one (gapHalfWidth_pos e) hEdge hb
+has type
+  b ∈ {b | bundleRadius (H e p) (gapHalfWidth e) b ≤ 1}
+but is expected to have type
+  ?m.366 ≤ ?m.367
+in the application
+  lt_of_le_of_lt (bundleHole_radius_le_one (gapHalfWidth_pos e) hEdge hb)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleConeAmbient.lean:79:21: error: Application type mismatch: The argument
+  hKB
+has type
+  bundleDisk (H e p) ∪ bundleHole (leftEndpoint e) (rightEndpoint e) ⊆ B
+but is expected to have type
+  bundleDisk (H e (q ++ [st])) ∪ bundleHole (leftEndpoint e) (rightEndpoint e) ⊆ B
+in the application
+  image_mono hKB
+
+exit=1 killed=None peak_rss_kb=3839872 secs=18 run=084-HoleConeAmbient

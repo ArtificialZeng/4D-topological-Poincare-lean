@@ -1,0 +1,87 @@
+# HANDOFF — LEAD-CX-HOLE-M
+
+**Status: PARTIAL. Last completed milestone: M1 (accepted by the lead, 2026-11-11).**
+Partial M1 identities and a route diagnostic are officially compiled. No (M),
+Step 3, or original Poincaré completion is claimed. The frozen target was not
+changed, and its falsity has not been established.
+
+## Historical M1 diagnostic — resolved by lead acceptance
+
+The prescribed common-strip identity for hook A cannot be extended to all real
+`r` using the algebraic collar extension `hookAS`, `hookAT` and normal coordinate
+`-4*wtr*n`. The exact disproved proposition is:
+
+```lean
+∀ r n' : ℝ,
+  tubeChart ((cA : Real.Angle),
+    ((r : ℂ) + (n' : ℂ) * Complex.I) * (-1)) =
+      strip3 (hookAS cA r) (hookAT cA r) (-4 * wtr * n')
+```
+
+`not_unrestricted_FF_hookA` proves its negation, and
+`hookA_collar_strip_failure` supplies the same concrete counterexample with
+`collarNormal (cA : Real.Angle)` in place of `-1`.
+Take `r = 64 + 8192*spanB`, `n' = 1`. The real collar coordinate is `s = 0`,
+`t = 0`. The tube gives complex coordinate `-wtr*I`; the common strip gives
+`wtr` since `WI 0 = I/4`. The imaginary coordinates differ.
+This is a defect in the unrestricted collar-to-common-strip extension, not a
+counterexample to `idealHoleMTarget` or to a local cone construction.
+
+## What was tried and proved
+
+Read SPEC §§6,9,10, the target review and the supplied arc-I scratch. Copied the
+arc-I method, used the conjugate-linear frame for arc III, and derived both hook
+identities without bounds on `r,n'` in their constant frames `lq`, `liq`. Attempting
+to identify those frames with `WI` at the extended collar point exposed the
+obstruction above. The counterexample and all subsequent delivery proofs use
+only the three standard axioms.
+
+`HoleFibreFormula` proves the intended common-strip overlap identities on both
+arcs for all real `r,n'`, and on both hooks for `r ≤ 3` and all real `n'`. It also
+proves the unrestricted constant-frame identities and the precise WI-plateau
+hypotheses for the common-strip identities. All four local statements use the
+global `collarNormal`; the radius-3 bound extends beyond the radius-2 disk edge.
+See `REPORT.md` and the exact Lean source declarations.
+
+Proposed minimal repair for the lead: accept the common-strip formula on
+`r ≤ 3` or with the WI-plateau hypotheses, while retaining the unrestricted
+constant-frame algebra. The lead explicitly accepted this correction on 2026-11-11. M2 is now in progress: still missing are the combined parametrization
+with injectivity/neighbourhood image, the compact-base cone coordinates, and the
+induced quotient chart and its openness proof. No `idealHoleM_holds` exists.
+
+## Official evidence and failed-build counts
+
+| Module | Official receipt | Exit | Failed official builds | Failed probes |
+|---|---|---:|---:|---:|
+| `HoleFibreFormula` | `build/HoleFibreFormula-001.json` | 0 | 0 | 4 |
+| `HoleFibreObstruction` | `build/HoleFibreObstruction-001.json` | 0 | 0 | 2 |
+| `AuditHoleFibre` | `build/AuditHoleFibre-001.json` | 0 | 0 | 0 |
+
+No watchdog kills, no rerun of a killed job, no limit raised. Each official command
+is `python3 environment/build.py <Module>`. `AuditHoleFibre` checks all 49 owned
+mathematical constants (private/generated included) for safety and transitive
+axioms, and checks the frozen target's provider module. This is a partial-result
+audit, not the M4 audit. Final successful probes: Formula 010, Obstruction 011.
+
+Last failed Formula probe: 006, unknown constant `Real.pi_gt_three`; fixed using
+October's existing `pi_gt'` bound. Last failed Obstruction probe: 008, `unfold`
+requested absent terms and rewrite could not infer the cast of 1; fixed by
+`simp only` and explicit cast/arguments. Earlier Formula failures: 002 (complex
+simplification), 003 (wrong coefficient), 004 (numeric pi bound too weak).
+Earlier Obstruction failure: 005 (dependency object absent). Complete logs and
+source snapshots are preserved; failed elaborations are not evidence.
+
+All writes are inside the assigned scope. No Git state changes, installs,
+environment edits, dependency rebuilds or sub-agents were used. The prepared
+`Imp` probe is pre-existing and excluded from this run's artifact inventory.
+
+## Current continuation
+
+Follow-up 1 accepts M1 with hook radius `r ≤ 3`; the previous diagnostic is kept
+only for provenance. Guidance statements may be weakened autonomously when that
+still suffices for the frozen target. M2 is in progress in October last-step
+coordinates. M3 and M4 remain open. No new official build yet.
+
+The previous complete hash inventory is preserved in
+`dev/history/HANDOFF.md.followup0` and `dev/history/SHA256SUMS.followup0`.
+A refreshed inventory will be written after the next milestone.

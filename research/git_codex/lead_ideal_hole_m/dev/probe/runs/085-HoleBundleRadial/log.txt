@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBundleRadial.lean:21:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖2 * collarNormal (↑x).1‖
+in the target expression
+  ‖↑(1 - t)‖ * (‖2‖ * ‖collarNormal (↑x).1‖) + ‖↑t * (↑x).2‖ = (1 - t) * 2 + t * ‖(↑x).2‖
+
+t : ℝ
+ht : 0 ≤ t
+ht' : t ≤ 1
+x : TubeDomain
+hw : ‖(↑x).2‖ ≤ 2
+hid : (tubeHom t x).2 = ↑(1 - t) * (2 * collarNormal (↑x).1) + ↑t * (↑x).2
+he : ‖2 * collarNormal (↑x).1‖ = 2
+⊢ ‖↑(1 - t)‖ * (‖2‖ * ‖collarNormal (↑x).1‖) + ‖↑t * (↑x).2‖ = (1 - t) * 2 + t * ‖(↑x).2‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleBundleRadial.lean:23:25: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_left hw ht) ?m.201
+has type
+  t * ‖(↑x).2‖ + ?m.201 ≤ t * 2 + ?m.201
+but is expected to have type
+  (1 - t) * 2 + t * ‖(↑x).2‖ ≤ (1 - t) * 2 + t * 2
+
+exit=1 killed=None peak_rss_kb=3840912 secs=12 run=085-HoleBundleRadial

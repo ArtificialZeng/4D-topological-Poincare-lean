@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleQuotientBase.lean:19:2: error: 'change' tactic failed, pattern
+  qm (G.corePoint (S.model z)) = qm (G.corePoint (S.model w)) ↔ ?m.52
+is not definitionally equal to target
+  S.g qm z = S.g qm w ↔ G.DirectionRel P z w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_ideal_hole_m/dev/probe/HoleQuotientBase.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  HoleModRel ?m.91 theta e p lam1 (G.F (bundlePolar (theta e p) (gapHalfWidth e) (z, r)))
+    (G.F (bundlePolar (theta e p) (gapHalfWidth e) (w, s)))
+in the target expression
+  HoleModRel P theta e p lam1 ↑(G.corePoint ⟨bundlePolar (theta e p) (gapHalfWidth e) (z, r), hz⟩)
+      ↑(G.corePoint ⟨bundlePolar (theta e p) (gapHalfWidth e) (w, s), hw⟩) ↔
+    r = s ∧ S.g qm z = S.g qm w
+
+P : List Bool → Set (List Step)
+theta : List Bool → List Step → ℝ × ℝ → ℝ
+e : List Bool
+p : List Step
+G : HoleMGeometry e p (theta e p)
+S : G.SmallLevel
+Xm : Type
+inst✝ : MetricSpace Xm
+qm : ↑coreK → Xm
+lam1 : ℝ
+h1 : 1 < lam1
+hL : lam1 < G.L
+hqm : IsHoleModQuotient P theta e p lam1 qm
+r s : ℝ
+hr : 0 < r
+hs : 0 < s
+hr1 : r ≤ lam1
+hs1 : s ≤ lam1
+z w : G.Base
+hz : bundlePolar (theta e p) (gapHalfWidth e) (z, r) ∈ G.B
+hw : bundlePolar (theta e p) (gapHalfWidth e) (w, s) ∈ G.B
+⊢ HoleModRel P theta e p lam1 ↑(G.corePoint ⟨bundlePolar (theta e p) (gapHalfWidth e) (z, r), hz⟩)
+      ↑(G.corePoint ⟨bundlePolar (theta e p) (gapHalfWidth e) (w, s), hw⟩) ↔
+    r = s ∧ S.g qm z = S.g qm w
+
+exit=1 killed=None peak_rss_kb=3814240 secs=12 run=113-HoleQuotientBase
