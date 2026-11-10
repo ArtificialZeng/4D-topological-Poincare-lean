@@ -1,0 +1,11 @@
+IdealStages.lean:191:24: error(lean.unknownIdentifier): Unknown identifier `list_exists_concat`
+IdealStages.lean:191:9: error: Tactic `rcases` failed: `x✝ : ?m.65` is not an inductive datatype
+IdealStages.lean:233:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+exit=1 killed=None peak_rss_kb=3839856 secs=10 run=002-IdealStages
