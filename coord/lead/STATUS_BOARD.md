@@ -1,4 +1,4 @@
-# Status board of the lead (overwritten at every round; last update 2026-11-11, round 6)
+# Status board of the lead (overwritten at every round; last update 2026-11-11, round 7)
 
 Mode: lead-only (plan, brief, review, commit); workers prove. The original theorem `poincare_4d_topological` is
 INCOMPLETE. Branch heads are the commits named here; `integration` has the α-side scopes up to (C′).
@@ -19,27 +19,34 @@ INCOMPLETE. Branch heads are the commits named here; `integration` has the α-si
 | (M) `idealHoleMTarget` | `codex-3/…/lead_ideal_hole_m` | fibre formula done; model neighbourhood theorem compiled; transport and chart RUNNING |
 | Cap finger step and its iteration | `codex-desk/…/actual_original_accumulated_cap_finger_step` | review PASS/PASS_WITH_SCOPE (`agent/codex-desk 4d004ce00`); proofs RUNNING; the initial state is assumed |
 
-## Theorem 8.1 for the ideal design: frozen model, reviewed, obligations in proof
+## Theorem 8.1 for the ideal design: frozen model, reviewed, obligations
 Model and statements: `codex-2/…/lead_ideal_handle_model` (`943ecd915`); review PASS_WITH_SCOPE, no major defect
-(`agent/codex 23864cea9`). `idealTheorem81Target` follows from the proved Ambient statements, Step 3 and:
-| Obligation | Worker scope | State |
+(`agent/codex 23864cea9`). `idealTheorem81Target` follows from the proved Ambient statements, Step 3 and eight
+obligations. Seven are proved and accepted by the lead's gates (`claude/research/git_claude/lead_accept/`):
+| Obligation | Worker scope and commit | Lead gate |
 |---|---|---|
-| `annularSaturationTarget` | `codex/…/lead_handle_saturation` | RUNNING |
-| `typeIIIFlatTarget` | `codex-4/…/lead_handle_flat_cell` | RUNNING |
-| `handleQuotientTopologyTarget` | `codex-2/…/lead_handle_quotient_topology` | RUNNING |
-| `ambientManifoldTarget` | `deepseek-3/…/DS-LEAD-002-ambient-manifold` (DeepSeek harness) | RUNNING |
-| `majorantOpenRestrictionTarget` (hardest: needs a majorant shrinking principle) | `codex/…/lead_handle_majorant_restriction` | RUNNING (plan first) |
-| `majorantTransportTarget`, `annularCollarGluingTarget`, `singleFlatCellCompletionTarget` | — | NOT dispatched yet (next free sessions) |
-| `idealTheorem81ReductionTarget` | — | after the obligations |
+| `ambientManifoldTarget` | `deepseek-3/…/DS-LEAD-002-ambient-manifold` (`e49f812be`, DeepSeek harness) | `AcceptAmbientManifold` |
+| `typeIIIFlatTarget` | `codex-4/…/lead_handle_flat_cell` (`5e899525d`) | `AcceptHandleFlatCell` |
+| `annularSaturationTarget` | `codex/…/lead_handle_saturation` (`0e49c246d`) | `AcceptHandleSaturation` |
+| `handleQuotientTopologyTarget` | `codex-2/…/lead_handle_quotient_topology` (`15469b198`) | `AcceptHandleQuotientTopology` |
+| `majorantTransportTarget`, `annularCollarGluingTarget` | `codex-2/…/lead_handle_majorant_gluing` (`4a1596ae8`) | `AcceptHandleMajorantGluing` |
+| `singleFlatCellCompletionTarget` | `codex-desk/…/lead_handle_cell_completion` (`4c0fe608a`) | `AcceptHandleCellCompletion` |
 
-## Design (statements only), review running or pending
+NOT provable as frozen: `majorantOpenRestrictionTarget` is equivalent (proved, `agent/codex 26346a715`) to the general
+majorant shrinking principle (Freedman 7.3) for arbitrary proper quotient maps of 4-manifolds, which needs a
+deformation theorem the project does not have. Lead decision: replace its one use (the Ambient quotient restricted
+to the annular domain) by an application-specific statement `annularMajorantTarget` and a revised reduction
+`idealTheorem81ReductionR2Target`; design RUNNING in `codex/…/lead_handle_annular_majorant`; then independent review,
+then proofs. RISK: elements may accumulate at the frontier of the annular domain.
+
+## Design (statements only)
 | Task | Scope | State |
 |---|---|---|
-| Compact triad interface | `codex-4/…/lead_triad_interface` | revision 1 REJECTED by review (`274764b7d`: BLOCKER, compiled); revision 2 RUNNING (honest instances are now a deliverable) |
-| §10 skeleton | `codex-4/…/lead_section10_skeleton` | revision 2 has a MAJOR defect (same review); revision 3 RUNNING |
-| Threading contract and `CONSUMER_OF_ROWS_8_10.md` | `codex-3/…/lead_threading_contract` (`9a2fe1edd`) | reviewed (`c6c9b60be`): PASS_WITH_SCOPE / PASS; chain of 13 links to `RelativeOpenStandard P` with owners |
-| Relative-collar endpoint and the official `ofCommonQuotient` adapter | `codex-3/…/lead_collar_endpoint` | RUNNING |
-| Theorem 5.1 placement contract and the state of row 8 | `codex-3/…/lead_placement_contract` | RUNNING |
+| Compact triad interface | `codex-4/…/lead_triad_interface` | revision 1 REJECTED by review; revision 2 BLOCKED (`b1f7873cc`: honest instances not constructed); PARKED by the lead |
+| §10 skeleton | `codex-4/…/lead_section10_skeleton` | revision 3 committed (`e4f944f96`), not re-reviewed; H1–H6 DESIGN-OPEN |
+| Threading contract and `CONSUMER_OF_ROWS_8_10.md` | `codex-3/…/lead_threading_contract` (`9a2fe1edd`) | reviewed (`c6c9b60be`) |
+| Relative-collar endpoint, `ofCommonQuotient` adapter (proved, elementary) | `codex-3/…/lead_collar_endpoint` (`c37ecd26b`) | review RUNNING (`LEAD-CX-REVIEW-PLACEMENT`) |
+| Theorem 5.1 placement contract, `ROW8_STATE.md` | `codex-3/…/lead_placement_contract` (`07ffa4285`) | review RUNNING (same session) |
 
 ## Known gaps without an owner (do not report as planned work)
 - The heightwise branch comparison between the ideal 4D design and the actual Casson design (adapter review,
