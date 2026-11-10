@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_review_threading/dev/probe/ReviewChecks.lean:14:58: error: Application type mismatch: The argument
+  Stage Q 5
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Type u
+of sort `Type (u + 1)` in the application
+  @OpenCassonPlacement N inst✝¹ Q F (Stage Q 5)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_review_threading/dev/probe/ReviewChecks.lean:35:2: error: unsolved goals
+case refine_1
+N : Type u
+inst✝ : TopologicalSpace N
+Q : LevelTree
+F : FramedTower N Q
+r : ℝ := FiniteKinkPorts.outerRadius (rootKinks Q)
+hr : 0 < r
+hz : 0 ∈ ball 0 normalRadius
+hn : ‖↑r‖ = r
+⊢ r ≤ FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_review_threading/dev/probe/ReviewChecks.lean:138:16: error: Type mismatch
+  continuousOn_empty
+has type
+  ∀ (f : ?m.66 → ?m.67), ContinuousOn f ∅
+but is expected to have type
+  ContinuousOn (fun tw => tw.2) ∅
+'Poincare4D.ThreadingReview.chartObligation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ThreadingReview.ofCommonQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ThreadingReview.stationaryReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4366016 secs=22 run=001-ReviewChecks
