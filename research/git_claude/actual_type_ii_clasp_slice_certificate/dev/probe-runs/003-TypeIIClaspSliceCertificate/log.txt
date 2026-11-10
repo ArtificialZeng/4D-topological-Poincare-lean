@@ -1,0 +1,44 @@
+TypeIIClaspSliceCertificate.lean:157:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (u, ζ).1
+in the target expression
+  u' = u
+
+case refine_11
+hπ : 3 < π
+hπ4 : π ≤ 4
+hπ0 : 0 < π
+i j : Fin 4
+hij : i ≠ j
+u : Angle
+ζ : ℂ
+hu : (u, ζ).1 = ↑(sPar i)
+hζ : (u, ζ).2 ∈ closedBall 0 2
+u' : Angle
+ζ' : ℂ
+he : ↑tubeChart (u', ζ') = ↑tubeChart (u, ζ)
+hu' : (u', ζ').1 = ↑(sPar j)
+hζ' : (u', ζ').2 ∈ closedBall 0 2
+hs : ∀ (v : Angle), ∀ z ∈ closedBall 0 2, (v, z) ∈ tubeChart.source
+this : (u', ζ') = (u, ζ)
+h1 : u' = u
+⊢ False
+TypeIIClaspSliceCertificate.lean:160:34: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.680 = ?m.680
+but is expected to have type
+  ?m.675.1 ∈ {↑(sPar i)}
+in the application
+  And.intro rfl
+TypeIIClaspSliceCertificate.lean:160:60: error: unsolved goals
+hπ : 3 < π
+hπ4 : π ≤ 4
+hπ0 : 0 < π
+i : Fin 4
+⊢ 0 ≤ ?m.684
+'Poincare4D.ActualTypeIIClaspCertificate.claspSliceCertificate_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=3818880 secs=5 run=003-TypeIIClaspSliceCertificate
