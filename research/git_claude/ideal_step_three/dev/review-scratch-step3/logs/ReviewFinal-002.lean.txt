@@ -1,0 +1,86 @@
+import ReviewSufficiency
+import ReviewSanity
+import ReviewE3
+import RelLevelPair
+
+/-!
+Review scratch (not project evidence): what remains for Step 3 after the scratch proof of (E′).
+
+* `stepThree_of_cone_C_M`: `idealHoleConeTarget`, (C′) and (M) imply `idealStepThreeTarget` (with the scratch proof
+  `ReviewE.idealHoleE_review` of (E′)); `assembly_of_cone_C_M`: hence the composite on the core.
+* `holeC_of_levelCharts`: the frozen conclusion of (C′) follows from the proved level criterion for pairs
+  (`relLevelPair_holds`) applied to the canonical map `a : X_c → X_m`, `C = qc '' holeSet e p` and the fixed set
+  `A = qc '' (frontier (holeSet e p) ∪ disk)`: what remains for (C′) is exactly the family of charted tori.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewStep3
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece)
+open Poincare4D.BingShrinking.Whitehead (Ambient solidTorus levelSet levelTube)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+/-- With the scratch proof of (E′), Step 3 follows from the cone target, (C′) and (M). -/
+theorem stepThree_of_cone_C_M (hcone : idealHoleConeTarget) (hC : idealHoleCTarget) (hM : idealHoleMTarget) :
+    idealStepThreeTarget :=
+  stepThree_of_three hcone ReviewE.idealHoleE_review hC hM
+
+theorem assembly_of_cone_C_M (hcone : idealHoleConeTarget) (hC : idealHoleCTarget) (hM : idealHoleMTarget) :
+    assemblyUnconditional :=
+  assembly_unconditional_of_stepThree (stepThree_of_cone_C_M hcone hC hM)
+
+/-- **(C′) from the level criterion for pairs.** For the ratios allowed by `idealHoleConeTarget`: if the canonical
+map `a : X_c → X_m` satisfies the chart hypothesis of `relLevelPairTarget` relative to
+`A = qc '' (frontier (holeSet e p) ∪ disk)`, then the conclusion of (C′) holds. -/
+theorem holeC_of_levelCharts (hcone : idealHoleConeTarget) {P : List Bool → Set (List Step)} (hP : IsPathDesign P)
+    (hne : ∀ e, ([] : List Step) ∉ P e) {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+    {θ : List Bool → List Step → ℝ × ℝ → ℝ} (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e)
+    (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    ∃ Λ₀ : ℝ, 1 < Λ₀ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ₀ →
+      ∀ {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc →
+      ∀ {Xm : Type} [MetricSpace Xm] (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm →
+        ∃ a : Xc → Xm, Continuous a ∧ (∀ x, a (qc x) = qm x) ∧
+          ((∀ ε' : ℝ, 0 < ε' → ∃ (n : ℕ) (φ : Fin n → OpenPartialHomeomorph Ambient Xc) (s : ℝ), 0 < s ∧
+            (∀ m, solidTorus 1 ⊆ (φ m).source) ∧
+            (Pairwise fun m m' => Disjoint (φ m '' solidTorus 1) (φ m' '' solidTorus 1)) ∧
+            (∀ m, Disjoint (φ m '' solidTorus 1)
+              (qc '' (frontier (holeSet e p) ∪ {x : ↥coreK | (x : Ambient) ∈ placedDisk p (θ e p)}))) ∧
+            (∀ m, ∀ p₁ ∈ solidTorus 1, ∀ q₁ ∈ solidTorus 1, p₁.1 = q₁.1 → p₁.2.2 = q₁.2.2 →
+              |p₁.2.1 - q₁.2.1| ≤ 2 * s → dist (φ m p₁) (φ m q₁) < ε') ∧
+            (∀ m, ∀ p₁ ∈ solidTorus 1, ∀ q₁ ∈ solidTorus 1, |p₁.2.1 - q₁.2.1| ≤ s →
+              dist (a (φ m p₁)) (a (φ m q₁)) < ε') ∧
+            ∀ y : Xm, (a ⁻¹' {y}).Nontrivial →
+              (∃ m, ∃ t : ℝ, |t| ≤ 1 / 2 ∧ a ⁻¹' {y} ⊆ φ m '' levelSet (levelTube (1 / 64)) t) ∨
+              (∃ m, ∃ S : Set Ambient, S ⊆ solidTorus 1 ∧ a ⁻¹' {y} ⊆ φ m '' S ∧
+                ∀ p₁ ∈ solidTorus 1, ∀ p₂ ∈ solidTorus 1, (∃ z ∈ S, |p₁.2.1 - z.2.1| ≤ s) →
+                  (∃ z ∈ S, |p₂.2.1 - z.2.1| ≤ s) → dist (φ m p₁) (φ m p₂) < ε') ∨
+              ((∀ m, Disjoint (a ⁻¹' {y}) (φ m '' solidTorus 1)) ∧
+                ∀ x ∈ a ⁻¹' {y}, ∀ x' ∈ a ⁻¹' {y}, dist x x' < ε')) →
+          ∃ a' : Xc ≃ₜ Xm, a' '' (qc '' holeSet e p) = qm '' holeSet e p) := by
+  obtain ⟨Λ₀, hΛ₀, hcan⟩ := hole_pair_canonical hcone hP hne hρ hF hp
+  refine ⟨Λ₀, hΛ₀, ?_⟩
+  intro lam₁ h1 h2 Xc _ qc hqc Xm _ qm hqm
+  obtain ⟨a, hac, has, ha, himg, -⟩ := hcan lam₁ h1 h2 qc hqc qm hqm
+  refine ⟨a, hac, ha, fun hcharts => ?_⟩
+  have hK : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  have hXc : CompactSpace Xc := ⟨by
+    rw [← hqc.2.1.range_eq]
+    exact isCompact_range hqc.1⟩
+  have hXm : CompactSpace Xm := ⟨by
+    rw [← hqm.2.1.range_eq]
+    exact isCompact_range hqm.1⟩
+  obtain ⟨hCcl, hfr⟩ := frontier_hole_image qc hqc
+  obtain ⟨a', -, -, hC'⟩ := Poincare4D.RelLevelStages.relLevelPair_holds hac has
+    (qc '' (frontier (holeSet e p) ∪ {x : ↥coreK | (x : Ambient) ∈ placedDisk p (θ e p)}))
+    (qc '' holeSet e p) hCcl hfr hcharts 1 one_pos
+  exact ⟨a', by rw [hC', himg]⟩
+
+end ReviewStep3
+
+#print axioms ReviewStep3.stepThree_of_cone_C_M
+#print axioms ReviewStep3.assembly_of_cone_C_M
+#print axioms ReviewStep3.holeC_of_levelCharts

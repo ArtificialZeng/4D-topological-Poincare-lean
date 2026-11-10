@@ -1,0 +1,126 @@
+import ReviewE3
+import IdealDiskSep
+import IdealPathDesign
+
+/-!
+Review scratch (not project evidence): (E′) is not vacuous.
+
+* `exists_holeCQuotient`: a quotient of the compact core by `𝒢_c` exists (independent of `idealHoleConeTarget`:
+  `HoleCRel` is an equivalence relation with closed graph, `compactQuotient_holds`).
+* `holeE_nonvacuous`: for `uniformDesign 1 false 1` all hypotheses of (E′) hold together, and (by the scratch proof
+  `idealHoleE_review`) so does its conclusion.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewE
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+open Poincare4D.CompactQuotient (compactQuotient_holds)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint leftEndpoint_lt_rightEndpoint)
+
+variable {P : List Bool → Set (List Step)} {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+  {θ : List Bool → List Step → ℝ × ℝ → ℝ}
+
+theorem holeCRel_equivalence (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) : Equivalence (HoleCRel P θ e p) := by
+  obtain ⟨-, hsat, hdk⟩ := idealWhDisks_holds P hP
+  obtain ⟨hnodisk, -⟩ := hdk hne ρ ε κ W θ hρ hF
+  have hmix : ∀ y z : Ambient, y ∈ placedDisk p (θ e p) → y ∈ closedHole e p →
+      (∀ n : ℕ, SameStagePiece P n y z) → False := fun y z hyD hyB hyz =>
+    hnodisk y (fun n => same_left (hyz n)) e hyB.2 (mem_iUnion.2 ⟨e, mem_iUnion₂.2 ⟨p, hp, hyD⟩⟩)
+  refine ⟨fun x => Or.inl rfl, ?_, ?_⟩
+  · rintro x y (rfl | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl ⟨h2, h1⟩)
+    · exact Or.inr (Or.inr ⟨hsat x y h2 e p hp h1, fun n => same_symm (h2 n)⟩)
+  · rintro x y z (rfl | ⟨h1, h2⟩ | ⟨h1, h2⟩) hyz
+    · exact hyz
+    · rcases hyz with rfl | ⟨h3, h4⟩ | ⟨h3, h4⟩
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · exact Or.inr (Or.inl ⟨h1, h4⟩)
+      · exact (hmix y z h2 h3 h4).elim
+    · rcases hyz with rfl | ⟨h3, h4⟩ | ⟨h3, h4⟩
+      · exact Or.inr (Or.inr ⟨h1, h2⟩)
+      · exact (hmix y x h3 (hsat x y h2 e p hp h1) fun n => same_symm (h2 n)).elim
+      · exact Or.inr (Or.inr ⟨h1, fun n => same_trans hP (h2 n) (h4 n)⟩)
+
+theorem isClosed_holeCRel (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) : IsClosed {q : Ambient × Ambient | HoleCRel P θ e p q.1 q.2} := by
+  have hDc : IsClosed (placedDisk p (θ e p)) :=
+    (isCompact_of_isFlatTwoCell ((idealDiskDisjoint_holds P hP hne ρ ε κ W θ hρ hF).1 e p hp)).isClosed
+  have h : {q : Ambient × Ambient | HoleCRel P θ e p q.1 q.2} =
+      Set.diagonal Ambient ∪ (placedDisk p (θ e p) ×ˢ placedDisk p (θ e p) ∪
+        ({q : Ambient × Ambient | q.1 ∈ closedHole e p} ∩ ⋂ n : ℕ, {q : Ambient × Ambient |
+          SameStagePiece P n q.1 q.2})) := by
+    ext q
+    constructor
+    · rintro (h | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · exact Or.inr (Or.inr ⟨h1, mem_iInter.2 h2⟩)
+    · rintro (h | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · exact Or.inr (Or.inr ⟨h1, mem_iInter.1 h2⟩)
+  rw [h]
+  exact isClosed_diagonal.union ((hDc.prod hDc).union
+    (((isCompact_closedHole e p).isClosed.preimage continuous_fst).inter
+      (isClosed_iInter fun n => isClosed_same hP n)))
+
+/-- A quotient of the compact core by `𝒢_c` exists. -/
+theorem exists_holeCQuotient (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) :
+    ∃ (Xc : Type) (_ : MetricSpace Xc) (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc := by
+  have hK : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  have heq := holeCRel_equivalence hP hne hρ hF hp
+  have hr : Equivalence fun x y : ↥coreK => HoleCRel P θ e p x y :=
+    ⟨fun x => heq.refl _, fun h => heq.symm h, fun h h' => heq.trans h h'⟩
+  have hcl : IsClosed {q : ↥coreK × ↥coreK | HoleCRel P θ e p q.1 q.2} :=
+    (isClosed_holeCRel hP hne hρ hF hp).preimage
+      ((continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd))
+  obtain ⟨Xc, inst, qc, -, hc, hs, hrel⟩ := compactQuotient_holds.1 _ hr hcl
+  exact ⟨Xc, inst, qc, hc, hs, hrel⟩
+
+/-- **(E′) is not vacuous**: hypotheses and conclusion hold together for a design with a tube over every word. -/
+theorem holeE_nonvacuous :
+    ∃ (P : List Bool → Set (List Step)) (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ)
+      (θ : List Bool → List Step → ℝ × ℝ → ℝ) (e : List Bool) (p : List Step),
+      IsPathDesign P ∧ (∀ e, ([] : List Step) ∉ P e) ∧
+      (∀ e, ρ e < rightEndpoint e - leftEndpoint e) ∧ IsDiskFamily P ρ ε κ W θ ∧
+      (∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) ∧ p ∈ P e ∧
+      ∃ (Q : Type) (_ : MetricSpace Q) (π : Ambient → Q), IsStepOneMap P π ∧
+      ∃ (X₂ : Type) (_ : MetricSpace X₂) (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ ∧
+      ∃ (Xc : Type) (_ : MetricSpace Xc) (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc ∧
+      ∃ b' : Xc ≃ₜ X₂, ∀ x ∈ holeSet e p, b' (qc x) = α₂ (restrictPiece π coreK x) := by
+  have hP : IsPathDesign (uniformDesign 1 false 1) := idealPathDesign_holds.2.1 1 false 1 Nat.one_pos
+  have hne : ∀ e, ([] : List Step) ∉ uniformDesign 1 false 1 e := by
+    rintro e ⟨hl, -⟩
+    simp at hl
+  obtain ⟨p, hp⟩ : (uniformDesign 1 false 1 []).Nonempty := idealPathDesign_holds.2.2 1 false 1 Nat.one_pos []
+  have hρpos : ∀ e : List Bool, 0 < (rightEndpoint e - leftEndpoint e) / 2 := fun e => by
+    have := leftEndpoint_lt_rightEndpoint e
+    linarith
+  obtain ⟨ε, κ, W, θ, hF, hsep⟩ := idealDiskSep_holds.2 _ hP _ hρpos
+  have hρ : ∀ e : List Bool, (rightEndpoint e - leftEndpoint e) / 2 < rightEndpoint e - leftEndpoint e :=
+    fun e => by
+      have := leftEndpoint_lt_rightEndpoint e
+      linarith
+  obtain ⟨Q, instQ, π, hπ⟩ := (idealStepOne_holds _ hP).1
+  obtain ⟨-, ⟨X₂, instX₂, α₂, hα₂⟩, -, -, -⟩ :=
+    idealStepTwo_holds _ hP hne _ ε κ W θ hρ hF hsep π hπ
+  obtain ⟨Xc, instXc, qc, hqc⟩ := exists_holeCQuotient hP hne hρ hF hp
+  exact ⟨_, _, ε, κ, W, θ, [], p, hP, hne, hρ, hF, hsep, hp, Q, instQ, π, hπ, X₂, instX₂, α₂, hα₂, Xc, instXc,
+    qc, hqc, idealHoleE_review _ hP hne _ ε κ W θ hρ hF hsep [] p hp π hπ α₂ hα₂ qc hqc⟩
+
+end ReviewE
+
+#print axioms ReviewE.exists_holeCQuotient
+#print axioms ReviewE.holeE_nonvacuous

@@ -1,0 +1,41 @@
+import ReviewFinal
+import ReviewNonvac
+
+/-!
+Review scratch gate: the scratch proof of (E′) has exactly the frozen type, the frozen targets come from the
+official module `IdealStepThreeTarget`, and every scratch declaration rests on the three standard axioms only.
+-/
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  -- exact frozen types
+  let checks : Array (Name × Name) := #[
+    (`ReviewE.idealHoleE_review, `Poincare4D.IdealDesign.idealHoleETarget)]
+  for (thm, tgt) in checks do
+    let some ci := env.find? thm | throwError "missing {thm}"
+    unless ci.type == mkConst tgt do throwError "type mismatch for {thm}"
+  -- the targets come from the official module
+  for tgt in #[`Poincare4D.IdealDesign.idealHoleETarget, `Poincare4D.IdealDesign.idealHoleCTarget,
+      `Poincare4D.IdealDesign.idealHoleMTarget, `Poincare4D.IdealDesign.idealStepThreeTarget,
+      `Poincare4D.IdealDesign.holeSet] do
+    let some idx := env.getModuleIdxFor? tgt | throwError "no module for {tgt}"
+    let modName := env.header.moduleNames[idx.toNat]!
+    unless modName == `IdealStepThreeTarget do throwError "{tgt} comes from {modName}"
+  -- axioms of all scratch declarations (one shared traversal)
+  let mods : Array Name := #[`ReviewE1, `ReviewE2, `ReviewE3, `ReviewSufficiency, `ReviewSanity, `ReviewFinal,
+    `ReviewNonvac]
+  let mut names : Array Name := #[]
+  for m in mods do
+    let some i := env.getModuleIdx? m | throwError "module {m} not imported"
+    names := names ++ env.header.moduleData[i.toNat]!.constNames
+  let (_, s) := ((names.forM fun c => Lean.CollectAxioms.collect c).run env).run {}
+  for a in s.axioms do
+    unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+      throwError "a scratch declaration uses the axiom {a}"
+  -- no unsafe / partial declarations among the scratch declarations
+  for c in names do
+    let some ci := env.find? c | throwError "missing {c}"
+    if ci.isUnsafe || ci.isPartial then throwError "{c} is unsafe or partial"
+  logInfo m!"gate OK: {names.size} scratch declarations, axioms {s.axioms}; idealHoleE_review has the exact frozen type; targets from module IdealStepThreeTarget"
