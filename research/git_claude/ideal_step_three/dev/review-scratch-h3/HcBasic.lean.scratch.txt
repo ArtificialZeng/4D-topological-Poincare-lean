@@ -1,0 +1,305 @@
+import HcLon
+import IdealWhDisks
+import IdealStepTwo
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): the product chart of the hole, clauses 3 and 4,
+the hatch clearance. Not project evidence.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking.Whitehead (Ambient collarNormal stageT spanMap heightLift truncEdge truncDisk
+  hatchHomeo)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapCentre_mem_closedGap gapCentre_sub
+  gapCentre_add gapHalfWidth_pos)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint wordMap wordMap_mono wordMap_append
+  wordMap_le_one wordMap_nonneg leftEndpoint_lt_rightEndpoint)
+open Poincare4D.DigitPieceHeights (OnSide)
+
+/-! ### The lifted chart -/
+
+theorem lift4_spatial (f : Real.Angle × ℂ → Real.Angle × ℂ) (Z : Ambient) :
+    ((lift4 f Z).1, (lift4 f Z).2.2) = f (Z.1, Z.2.2) := rfl
+
+theorem lift4_height (f : Real.Angle × ℂ → Real.Angle × ℂ) (Z : Ambient) : (lift4 f Z).2.1 = Z.2.1 := rfl
+
+/-- The model region of the chart: the closed frame times all heights. -/
+def modelK : Set Ambient := {Z | ‖Z.2.2‖ ≤ 2}
+
+theorem injOn_lift4 (p : List Step) : InjOn (lift4 (pathMap p)) modelK := by
+  intro Z hZ Z' hZ' h
+  have h1 : pathMap p (Z.1, Z.2.2) = pathMap p (Z'.1, Z'.2.2) :=
+    congrArg (fun Y : Ambient => (Y.1, Y.2.2)) h
+  have h2 := pathMap_injOn p (show (Z.1, Z.2.2) ∈ stageT from ⟨mem_univ _, mem_closedBall_zero_iff.2 hZ⟩)
+    (show (Z'.1, Z'.2.2) ∈ stageT from ⟨mem_univ _, mem_closedBall_zero_iff.2 hZ'⟩) h1
+  have h3' : (lift4 (pathMap p) Z).2.1 = (lift4 (pathMap p) Z').2.1 := by rw [h]
+  have h3 : Z.2.1 = Z'.2.1 := h3'
+  obtain ⟨a, b, c⟩ := Z
+  obtain ⟨a', b', c'⟩ := Z'
+  simp only [Prod.mk.injEq] at h2 h3 ⊢
+  exact ⟨h2.1, h3, h2.2⟩
+
+theorem continuousOn_lift4 (p : List Step) : ContinuousOn (lift4 (pathMap p)) modelK := by
+  have hg : Continuous fun Z : Ambient => (Z.1, Z.2.2) :=
+    continuous_fst.prodMk (continuous_snd.comp continuous_snd)
+  have hm : MapsTo (fun Z : Ambient => (Z.1, Z.2.2)) modelK stageT :=
+    fun Z hZ => ⟨mem_univ _, mem_closedBall_zero_iff.2 hZ⟩
+  have hc : ContinuousOn (fun Z : Ambient => pathMap p (Z.1, Z.2.2)) modelK :=
+    (pathMap_continuousOn p).comp hg.continuousOn hm
+  exact (continuous_fst.comp_continuousOn hc).prodMk
+    ((continuous_fst.comp continuous_snd).continuousOn.prodMk (continuous_snd.comp_continuousOn hc))
+
+theorem lift4_mem_closedHole {e : List Bool} {p : List Step} {Z : Ambient} (h1 : ‖Z.2.2‖ ≤ 2)
+    (h2 : Z.2.1 ∈ closedGap e) : lift4 (pathMap p) Z ∈ closedHole e p :=
+  ⟨⟨(Z.1, Z.2.2), ⟨mem_univ _, mem_closedBall_zero_iff.2 h1⟩, rfl⟩, h2⟩
+
+theorem exists_model {e : List Bool} {p : List Step} {X : Ambient} (hX : X ∈ closedHole e p) :
+    ∃ Z : Ambient, ‖Z.2.2‖ ≤ 2 ∧ Z.2.1 = X.2.1 ∧ lift4 (pathMap p) Z = X := by
+  obtain ⟨⟨y, hy, hye⟩, -⟩ := hX
+  refine ⟨(y.1, X.2.1, y.2), mem_closedBall_zero_iff.1 hy.2, rfl, ?_⟩
+  show ((pathMap p (y.1, y.2)).1, X.2.1, (pathMap p (y.1, y.2)).2) = X
+  rw [show ((y.1, y.2) : Real.Angle × ℂ) = y from rfl, hye]
+
+/-! ### The homothety -/
+
+theorem holeHom_fst (s : Bool) (m lam : ℝ) (X : Ambient) : (holeHom s m lam X).1 = X.1 := rfl
+
+theorem holeHom_height (s : Bool) (m lam : ℝ) (X : Ambient) :
+    (holeHom s m lam X).2.1 = m + lam * (X.2.1 - m) := rfl
+
+theorem holeHom_normal (s : Bool) (m lam : ℝ) (X : Ambient) :
+    (holeHom s m lam X).2.2 = lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) := rfl
+
+theorem holeHom_one (s : Bool) (m : ℝ) (X : Ambient) : holeHom s m 1 X = X := by
+  obtain ⟨a, h, w⟩ := X
+  simp [holeHom]
+
+theorem holeHom_zero (s : Bool) (m : ℝ) (X : Ambient) : holeHom s m 0 X = (X.1, m, lonW s X.1) := by
+  obtain ⟨a, h, w⟩ := X
+  simp [holeHom]
+
+theorem continuous_holeHom (s : Bool) (m : ℝ) :
+    Continuous fun t : ℝ × Ambient => holeHom s m t.1 t.2 := by
+  have h1 : Continuous fun t : ℝ × Ambient => t.2.1 := continuous_fst.comp continuous_snd
+  have h2 : Continuous fun t : ℝ × Ambient => t.2.2.1 := continuous_fst.comp (continuous_snd.comp continuous_snd)
+  have h3 : Continuous fun t : ℝ × Ambient => t.2.2.2 := continuous_snd.comp (continuous_snd.comp continuous_snd)
+  have h4 : Continuous fun t : ℝ × Ambient => lonW s t.2.1 := (continuous_lonW s).comp h1
+  have h5 : Continuous fun t : ℝ × Ambient => ((t.1 : ℝ) : ℂ) := Complex.continuous_ofReal.comp continuous_fst
+  exact h1.prodMk ((continuous_const.add (continuous_fst.mul (h2.sub continuous_const))).prodMk
+    (h4.add (h5.mul (h3.sub h4))))
+
+theorem norm_holeHom_le (s : Bool) (m : ℝ) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {X : Ambient}
+    (hX : ‖X.2.2‖ ≤ 2) : ‖(holeHom s m lam X).2.2‖ ≤ 2 := by
+  have e : lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) =
+      ((1 - lam : ℝ) : ℂ) * lonW s X.1 + (lam : ℂ) * X.2.2 := by
+    push_cast
+    ring
+  rw [holeHom_normal, e]
+  have h2 : ‖((1 - lam : ℝ) : ℂ) * lonW s X.1‖ = (1 - lam) * 2 := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith), norm_lonW]
+  have h3 : ‖(lam : ℂ) * X.2.2‖ = lam * ‖X.2.2‖ := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h0]
+  have h4 := norm_add_le (((1 - lam : ℝ) : ℂ) * lonW s X.1) ((lam : ℂ) * X.2.2)
+  nlinarith
+
+/-- Beyond the face: a point at norm `≤ r₀ < 2` stays in the open frame for ratios close to `1`. -/
+theorem norm_holeHom_lt (s : Bool) (m : ℝ) {lam r₀ : ℝ} (h1 : 1 ≤ lam) (hlam : (lam - 1) * 4 < 2 - r₀)
+    {X : Ambient} (hX : ‖X.2.2‖ ≤ r₀) : ‖(holeHom s m lam X).2.2‖ < 2 := by
+  have e : lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) =
+      (lam : ℂ) * X.2.2 + ((1 - lam : ℝ) : ℂ) * lonW s X.1 := by
+    push_cast
+    ring
+  rw [holeHom_normal, e]
+  have h2 : ‖((1 - lam : ℝ) : ℂ) * lonW s X.1‖ = (lam - 1) * 2 := by
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith), norm_lonW]
+    ring
+  have h3 : ‖(lam : ℂ) * X.2.2‖ = lam * ‖X.2.2‖ := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+  have h4 := norm_add_le ((lam : ℂ) * X.2.2) (((1 - lam : ℝ) : ℂ) * lonW s X.1)
+  have h5 : lam * ‖X.2.2‖ ≤ lam * r₀ := mul_le_mul_of_nonneg_left hX (by linarith)
+  have h6 : r₀ < 2 := by nlinarith
+  nlinarith
+
+/-! ### Clause 3 -/
+
+theorem clause3 (e : List Bool) (p : List Step) (X₀ : Ambient) (hX : ‖X₀.2.2‖ ≤ 2)
+    (hh : X₀.2.1 ∈ closedGap e) :
+    (∀ lam : ℝ, 0 ≤ lam → lam ≤ 1 → holeRay e p lam X₀ ∈ closedHole e p) ∧
+      holeRay e p 1 X₀ = lift4 (pathMap p) X₀ := by
+  refine ⟨fun lam h0 h1 => lift4_mem_closedHole (norm_holeHom_le _ _ h0 h1 hX) ?_, ?_⟩
+  · rw [holeHom_height]
+    have hm : leftEndpoint e ≤ gapCentre e ∧ gapCentre e ≤ rightEndpoint e := gapCentre_mem_closedGap e
+    have hh' : leftEndpoint e ≤ X₀.2.1 ∧ X₀.2.1 ≤ rightEndpoint e := hh
+    show leftEndpoint e ≤ gapCentre e + lam * (X₀.2.1 - gapCentre e) ∧
+      gapCentre e + lam * (X₀.2.1 - gapCentre e) ≤ rightEndpoint e
+    constructor
+    · nlinarith [mul_nonneg h0 (sub_nonneg.2 hh'.1), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hm.1)]
+    · nlinarith [mul_nonneg h0 (sub_nonneg.2 hh'.2), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hm.2)]
+  · show lift4 (pathMap p) (holeHom (lastSign p) (gapCentre e) 1 X₀) = _
+    rw [holeHom_one]
+
+/-! ### Clause 4 -/
+
+section Design
+
+variable {P : List Bool → Set (List Step)}
+
+/-- The tubes over the two sub-words below `p` lie in a smaller concentric frame. -/
+theorem exists_inner_radius (hP : IsPathDesign P) (e : List Bool) (p : List Step) :
+    ∃ r₀ : ℝ, 0 ≤ r₀ ∧ r₀ < 2 ∧ ∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) →
+      ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀ := by
+  let S : Set (List Step) := {r | r ≠ [] ∧ ∃ d : Bool, p ++ r ∈ P (e ++ [d])}
+  have hS : S.Finite := by
+    have h1 : (⋃ d : Bool, P (e ++ [d])).Finite := Set.finite_iUnion fun d => hP.finite (e ++ [d])
+    refine (h1.preimage (f := fun r : List Step => p ++ r) (List.append_right_injective p).injOn).subset ?_
+    rintro r ⟨-, d, hd⟩
+    exact mem_iUnion.2 ⟨d, hd⟩
+  let K : Set (Real.Angle × ℂ) := ⋃ r ∈ S, pathMap r '' stageT
+  have hK : IsCompact K := hS.isCompact_biUnion fun r _ => isCompact_tube r
+  have hlt : ∀ y ∈ K, ‖y.2‖ < 2 := by
+    intro y hy
+    obtain ⟨r, hr, x, hx, rfl⟩ := mem_iUnion₂.1 hy
+    exact pathMap_norm_lt hr.1 hx
+  have hmemK : ∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) → ∀ x ∈ stageT,
+      pathMap r x ∈ K := fun d r hr hpr x hx =>
+    mem_biUnion (show r ∈ S from ⟨hr, d, hpr⟩) (mem_image_of_mem _ hx)
+  rcases K.eq_empty_or_nonempty with hKe | hKn
+  · refine ⟨0, le_rfl, by norm_num, fun d r hr hpr x hx => ?_⟩
+    have := hmemK d r hr hpr x hx
+    rw [hKe] at this
+    exact ((Set.mem_empty_iff_false _).1 this).elim
+  · obtain ⟨y₀, hy₀, hmax⟩ := hK.exists_isMaxOn hKn
+      (continuous_norm.comp (continuous_snd (X := Real.Angle) (Y := ℂ))).continuousOn
+    refine ⟨‖y₀.2‖, norm_nonneg _, hlt y₀ hy₀, fun d r hr hpr x hx => ?_⟩
+    exact (isMaxOn_iff.1 hmax) _ (hmemK d r hr hpr x hx)
+
+/-- A height in a closed gap which lies in padded cells of every depth is an end of the gap. -/
+theorem endpoint_of_chain (hP : IsPathDesign P) {X : Ambient} (h : ∀ n : ℕ, SameStagePiece P n X X)
+    {e : List Bool} (he : X.2.1 ∈ closedGap e) : X.2.1 = leftEndpoint e ∨ X.2.1 = rightEndpoint e := by
+  obtain ⟨E, Q, hEl, -, hXp, -, hstep, -, hpre⟩ := exists_chain hP h
+  have hEe : E e.length = e := chain_word (hXp e.length) (hEl e.length) he
+  obtain ⟨d, hd⟩ := hstep e.length
+  rw [hEe] at hd
+  have he' : leftEndpoint e ≤ X.2.1 ∧ X.2.1 ≤ rightEndpoint e := he
+  -- the cells of the deeper words
+  have hcell : ∀ n, e.length + 1 ≤ n → ∃ w : List Bool, E n = e ++ d :: w := by
+    intro n hn
+    obtain ⟨w, hw⟩ := hpre _ _ hn
+    refine ⟨w, ?_⟩
+    rw [← hw, hd, List.append_assoc]
+    rfl
+  have hsmall : ∀ c : ℝ, 0 < c → ∃ n, e.length + 1 ≤ n ∧ cellPad n < c := by
+    intro c hc
+    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hc (show (1 / 3 : ℝ) < 1 by norm_num)
+    refine ⟨max n (e.length + 1), le_max_right _ _, ?_⟩
+    have h1 : cellPad (max n (e.length + 1)) ≤ cellPad n := cellPad_anti (le_max_left _ _)
+    have h2 : cellPad n ≤ (1 / 3 : ℝ) ^ n := by
+      unfold cellPad
+      have : (0 : ℝ) ≤ (1 / 3 : ℝ) ^ n := by positivity
+      linarith
+    linarith
+  cases d
+  · left
+    refine le_antisymm ?_ he'.1
+    by_contra hcon
+    obtain ⟨n, hn, hpad⟩ := hsmall (X.2.1 - leftEndpoint e) (by linarith [not_le.1 hcon])
+    obtain ⟨w, hw⟩ := hcell n hn
+    have h1 : X.2.1 ≤ wordMap (E n) 1 + cellPad (E n).length := (hXp n).2.2
+    rw [hEl] at h1
+    have h2 : wordMap (E n) 1 ≤ leftEndpoint e := by
+      rw [hw, wordMap_append]
+      show wordMap e (wordMap (false :: w) 1) ≤ wordMap e (1 / 3)
+      refine wordMap_mono e ?_
+      rw [wordMap_cons_eq]
+      have h := wordMap_le_one (le_refl (1 : ℝ)) w
+      simp only [Bool.false_eq_true, ↓reduceIte]
+      linarith
+    linarith
+  · right
+    refine le_antisymm he'.2 ?_
+    by_contra hcon
+    obtain ⟨n, hn, hpad⟩ := hsmall (rightEndpoint e - X.2.1) (by linarith [not_le.1 hcon])
+    obtain ⟨w, hw⟩ := hcell n hn
+    have h1 : wordMap (E n) 0 - cellPad (E n).length ≤ X.2.1 := (hXp n).2.1
+    rw [hEl] at h1
+    have h2 : rightEndpoint e ≤ wordMap (E n) 0 := by
+      rw [hw, wordMap_append]
+      show wordMap e (2 / 3) ≤ wordMap e (wordMap (true :: w) 0)
+      refine wordMap_mono e ?_
+      rw [wordMap_cons_eq]
+      have h := wordMap_nonneg (le_refl (0 : ℝ)) w
+      simp only [↓reduceIte]
+      linarith
+    linarith
+
+/-- **Clause 4** (with `0 ≤ r₀`). -/
+theorem clause4 (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    ∃ r₀ : ℝ, 0 ≤ r₀ ∧ r₀ < 2 ∧ ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+      ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀ := by
+  obtain ⟨r₀, h0, h2, hr⟩ := exists_inner_radius hP e p
+  refine ⟨r₀, h0, h2, fun X hX hall => ?_⟩
+  obtain ⟨e', p', hlen, hp', hXp', -⟩ := hall (e.length + 1)
+  have hXp : X ∈ piece4 e p := ⟨hX.1, closedGap_subset_cellN e hX.2⟩
+  obtain ⟨⟨d, rfl⟩, hpre⟩ := chain_step hP hp hp' hlen hXp hXp'
+  obtain ⟨r, rfl⟩ := hpre
+  have hrne : r ≠ [] := by
+    rintro rfl
+    rw [List.append_nil] at hp'
+    obtain ⟨q, hq, r', hr', hqe⟩ := hP.ext e d p hp'
+    have hqp : q = p := hP.eq_of_prefix hq hp ⟨r', hqe.symm⟩
+    subst hqp
+    have : (q ++ r').length = q.length := by rw [← hqe]
+    rw [List.length_append] at this
+    exact hr' (List.length_eq_zero_iff.1 (by omega))
+  obtain ⟨y, hy, hye⟩ := hXp'.1
+  rw [pathMap_append] at hye
+  have hye' : pathMap p (pathMap r y) = (X.1, X.2.2) := hye
+  refine ⟨((pathMap r y).1, X.2.1, (pathMap r y).2),
+    ⟨(pathMap_norm_lt hrne hy).le, endpoint_of_chain hP hall hX.2⟩, hr d r hrne hp' y hy, ?_⟩
+  show X = ((pathMap p ((pathMap r y).1, (pathMap r y).2)).1, X.2.1,
+    (pathMap p ((pathMap r y).1, (pathMap r y).2)).2)
+  rw [show (((pathMap r y).1, (pathMap r y).2) : Real.Angle × ℂ) = pathMap r y from rfl, hye']
+
+end Design
+
+/-! ### The hatches of the disk -/
+
+/-- The hatch heights keep a positive distance from the closed gap. -/
+theorem exists_hatch_clearance {e : List Bool} {θ : ℝ × ℝ → ℝ} (hθ : Continuous θ)
+    (hside : ∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → OnSide e h (θ (hatchHomeo h z))) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 →
+      θ (hatchHomeo h z) ≤ leftEndpoint e - δ ∨ rightEndpoint e + δ ≤ θ (hatchHomeo h z) := by
+  have hK : IsCompact (closedBall (0 : ℂ) 2) := isCompact_closedBall 0 2
+  have hne : (closedBall (0 : ℂ) 2).Nonempty := ⟨0, mem_closedBall_self (by norm_num)⟩
+  have hc : ∀ h : Bool, Continuous fun z : ℂ => θ (hatchHomeo h z) := fun h =>
+    hθ.comp (hatchHomeo h).continuous
+  obtain ⟨z₁, hz₁, hmin₁⟩ := hK.exists_isMinOn hne
+    ((continuous_const.sub (hc false)).continuousOn (f := fun z : ℂ => leftEndpoint e - θ (hatchHomeo false z)))
+  obtain ⟨z₂, hz₂, hmin₂⟩ := hK.exists_isMinOn hne
+    (((hc true).sub continuous_const).continuousOn (f := fun z : ℂ => θ (hatchHomeo true z) - rightEndpoint e))
+  have h1 : θ (hatchHomeo false z₁) < leftEndpoint e := by
+    have := hside false z₁ (mem_closedBall_zero_iff.1 hz₁)
+    simpa [OnSide] using this
+  have h2 : rightEndpoint e < θ (hatchHomeo true z₂) := by
+    have := hside true z₂ (mem_closedBall_zero_iff.1 hz₂)
+    simpa [OnSide] using this
+  refine ⟨min (leftEndpoint e - θ (hatchHomeo false z₁)) (θ (hatchHomeo true z₂) - rightEndpoint e),
+    lt_min (by linarith) (by linarith), fun h z hz => ?_⟩
+  cases h
+  · left
+    have := (isMinOn_iff.1 hmin₁) z (mem_closedBall_zero_iff.2 hz)
+    have hm := min_le_left (leftEndpoint e - θ (hatchHomeo false z₁)) (θ (hatchHomeo true z₂) - rightEndpoint e)
+    linarith
+  · right
+    have := (isMinOn_iff.1 hmin₂) z (mem_closedBall_zero_iff.2 hz)
+    have hm := min_le_right (leftEndpoint e - θ (hatchHomeo false z₁)) (θ (hatchHomeo true z₂) - rightEndpoint e)
+    linarith
+
+end Poincare4D.IdealDesign.ReviewH3

@@ -1,0 +1,100 @@
+import IdealHoleConeTarget
+import IdealDiskHoles
+import WhiteheadSpanningDiskCollarRetained
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): clauses 1 and 2.
+Not project evidence.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking.Whitehead (Ambient collarNormal stageT spanMap heightLift truncEdge truncDisk
+  innerCircleMap spanMap_innerCircleMap truncEdge_eq range_innerCircleMap norm_collarNormal
+  continuous_collarNormal tubeChart)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapCentre_mem_closedGap)
+open Poincare4D.ActualDesignOpenCharts (gaugeH twistH)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint)
+
+/-- The pair `(φ, lonW s φ)` is the gauge of the untwisted inner-circle point over `-φ`. -/
+theorem lon_pair (s : Bool) (φ : Real.Angle) :
+    (φ, lonW s φ) = gaugeH s (twistH.symm (-φ, (2 : ℂ) * collarNormal (-φ))) := by
+  refine Prod.ext ?_ rfl
+  show φ = -(-φ)
+  rw [neg_neg]
+
+theorem gauge_gauge (s : Bool) (x : Real.Angle × ℂ) : gaugeH s (gaugeH s x) = x :=
+  (gaugeH s).symm_apply_apply x
+
+/-- **Orientation check.** In the frame of the tube chart the longitude is the October inner circle. -/
+theorem twist_gauge_lon (s : Bool) (φ : Real.Angle) :
+    twistH (gaugeH s (φ, lonW s φ)) = (-φ, (2 : ℂ) * collarNormal (-φ)) := by
+  rw [lon_pair, gauge_gauge, Homeomorph.apply_symm_apply]
+
+theorem norm_lonW (s : Bool) (φ : Real.Angle) : ‖lonW s φ‖ = 2 := by
+  have h := norm_twist_gauge s (φ, lonW s φ)
+  rw [twist_gauge_lon] at h
+  have h2 : ‖(2 : ℂ) * collarNormal (-φ)‖ = 2 := by
+    rw [norm_mul, norm_collarNormal, mul_one]
+    norm_num
+  exact h.symm.trans h2
+
+theorem continuous_lonW (s : Bool) : Continuous (lonW s) := by
+  have h1 : Continuous fun φ : Real.Angle => (-φ, (2 : ℂ) * collarNormal (-φ)) :=
+    continuous_neg.prodMk (continuous_const.mul (continuous_collarNormal.comp continuous_neg))
+  exact continuous_snd.comp ((gaugeH s).continuous.comp (twistH.symm.continuous.comp h1))
+
+/-- The step chart on the longitude: the placed inner circle of the capsule. -/
+theorem stepMap_lon (st : Step) (φ : Real.Angle) :
+    stepMap st (φ, lonW st.s φ) = outer st (spanMap (innerCircleMap 2 (-φ))) := by
+  rw [stepMap_eq, twist_gauge_lon, spanMap_innerCircleMap (by norm_num) le_rfl]
+  norm_num
+
+theorem lift4_apply (f : Real.Angle × ℂ → Real.Angle × ℂ) (x : Ambient) :
+    lift4 f x = ((f (x.1, x.2.2)).1, x.2.1, (f (x.1, x.2.2)).2) := rfl
+
+/-- **Clause 2**: the edge of the placed disk is the image of the longitude. -/
+theorem placedEdge_eq_lon {e : List Bool} {p : List Step} (hp : p ≠ []) {θ : ℝ × ℝ → ℝ}
+    (hedge : ∀ x ∈ truncEdge 2, θ x = gapCentre e) :
+    placedEdge p θ =
+      lift4 (pathMap p) '' {X₀ : Ambient | X₀.2.1 = gapCentre e ∧ X₀.2.2 = lonW (lastSign p) X₀.1} := by
+  obtain ⟨q, st, rfl⟩ := exists_concat hp
+  have hE : truncEdge 2 = range (innerCircleMap 2) := by
+    rw [range_innerCircleMap, truncEdge_eq (by norm_num) le_rfl]
+  have key : ∀ φ : Real.Angle, lift4 (placeOf (q ++ [st])) (heightLift θ (innerCircleMap 2 (-φ))) =
+      lift4 (pathMap (q ++ [st])) (φ, gapCentre e, lonW (lastSign (q ++ [st])) φ) := by
+    intro φ
+    have hx : innerCircleMap 2 (-φ) ∈ truncEdge 2 := by rw [hE]; exact mem_range_self _
+    have h1 : pathMap (q ++ [st]) (φ, lonW st.s φ) = placeMap q st (spanMap (innerCircleMap 2 (-φ))) := by
+      rw [pathMap_append]
+      show pathMap q (stepMap st (φ, lonW st.s φ)) = pathMap q (outer st (spanMap (innerCircleMap 2 (-φ))))
+      rw [stepMap_lon]
+    rw [placeOf_concat, lastSign_concat, lift4_apply, lift4_apply]
+    show ((placeMap q st (spanMap (innerCircleMap 2 (-φ)))).1, θ (innerCircleMap 2 (-φ)),
+        (placeMap q st (spanMap (innerCircleMap 2 (-φ)))).2) =
+      ((pathMap (q ++ [st]) (φ, lonW st.s φ)).1, gapCentre e, (pathMap (q ++ [st]) (φ, lonW st.s φ)).2)
+    rw [h1, hedge _ hx]
+  ext X
+  constructor
+  · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+    rw [hE] at hx
+    obtain ⟨u, rfl⟩ := hx
+    refine ⟨(-u, gapCentre e, lonW (lastSign (q ++ [st])) (-u)), ⟨rfl, rfl⟩, ?_⟩
+    have := key (-u)
+    rw [neg_neg] at this
+    exact this.symm
+  · rintro ⟨⟨φ, h, w⟩, ⟨h1, h2⟩, rfl⟩
+    simp only at h1 h2
+    subst h1
+    subst h2
+    refine ⟨heightLift θ (innerCircleMap 2 (-φ)), ⟨_, ?_, rfl⟩, key φ⟩
+    rw [hE]
+    exact mem_range_self _
+
+end Poincare4D.IdealDesign.ReviewH3
