@@ -1,0 +1,22 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+IdealStageShrink.lean:322:54: error: unsolved goals
+x : Angle × ℂ
+hx : ‖x.2‖ ≤ 1
+n : ℕ
+k : Fin n
+s : Bool
+h1 : ‖(outer { n := n, k := k, s := s } x).2 - childA k‖ = childC * ‖x.2‖
+hk : ↑↑k + 1 ≤ ↑n
+hn : 0 < ↑n + 1
+hA : ‖childA k‖ = 2 * ↑↑k / (↑n + 1)
+hC : childC = 7 / (16 * (↑n + 1))
+h2 : ‖(outer { n := n, k := k, s := s } x).2‖ ≤ ‖childA k‖ + childC * ‖x.2‖
+h3 : childC * ‖x.2‖ ≤ childC * 1
+⊢ ↑↑k * (1 + ↑n)⁻¹ * 2 + (16 + ↑n * 16)⁻¹ * 7 = ↑↑k * (1 + ↑n)⁻¹ * 2 + (1 + ↑n)⁻¹ * (7 / 16)
+
+exit=1 killed=None peak_rss_kb=3890624 secs=29 run=005-IdealStageShrink
