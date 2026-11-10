@@ -1,0 +1,213 @@
+DiskShrink.lean:501:17: warning: unused name: h'
+DiskShrink.lean:502:10: error(lean.unknownIdentifier): Unknown identifier `h'.choose_spec`
+DiskShrink.lean:503:2: error: No goals to be solved
+DiskShrink.lean:764:49: error: linarith failed to find a contradiction
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+e₀ : List Bool
+p₀ : List Step
+hp₀ : p₀ ∈ P e₀
+N L : ℕ → ℕ
+hN : ∀ (k : ℕ), N k = e₀.length + 1 + k
+hNL : ∀ (k : ℕ), N k ≤ L k
+hL1 : ∀ (k : ℕ), L k + 1 ≤ L (k + 1)
+hsys : IsPieceSystem (mixIdx P N L) mixPiece
+δw : List Bool → ℝ
+hδw : ∀ (w : List Bool), SepAt e₀ (lastSign p₀) (relBelow P e₀ p₀) (θ e₀ p₀) w (δw w)
+hwin : ∀ (k : ℕ) (w : List Bool), w.length = k + 1 → 3 / 2 * (1 / 3) ^ L (k + 1) < δw w
+hfin : ∀ (k : ℕ), Finite ↑(dIdx P N L k)
+E : (k : ℕ) → Fin (Nat.card ↑(dIdx P N L k)) ≃ ↑(dIdx P N L k) := fun k => (Finite.equivFin ↑(dIdx P N L k)).symm
+η : ℝ
+hη : 0 < η
+δ₀ : ℝ
+hδ₀ : δ₀ > 0
+hδ₀' : ∀ x ∈ stageT, ∀ y ∈ stageT, dist x y < δ₀ → dist (pathMap p₀ x) (pathMap p₀ y) < η
+hδpos : 0 < min δ₀ η
+K₁ : ℕ
+hK₁ : (7 / 8192) ^ K₁ * 4 < min δ₀ η
+K₂ : ℕ
+hK₂ : (1 / 3) ^ K₂ * (3 / 2) < η
+hpow : ∀ (n : ℕ), K₁ ≤ n → 4 * (7 / 8192) ^ n < min δ₀ η
+hδA : ∀ b ∈ stageT, ∀ b' ∈ stageT, dist b b' < min δ₀ η → dist (pathMap [] b) (pathMap [] b') < η
+hδB : ∀ b ∈ stageT, ∀ b' ∈ stageT, dist b b' < min δ₀ η → dist (pathMap p₀ b) (pathMap p₀ b') < η
+k : ℕ
+hk : max (K₁ + p₀.length) K₂ ≤ k
+m : Fin (Nat.card ↑(dIdx P N L k))
+q : Ambient
+hq : q ∈ slice ∩ solidTorus 1
+q' : Ambient
+hq' : q' ∈ slice ∩ solidTorus 1
+hk1 : K₁ + p₀.length ≤ k
+hk2 : K₂ ≤ k
+ê : List Bool
+d : Bool
+p : List Step
+st : Step
+hc : (ê, d, p, st) ∈ dIdx P N L k
+hl : ê.length + 1 = L (k + 1)
+hp : p ∈ P (List.take (N k) (ê ++ [d]))
+g1 : N k ≤ L k
+g2 : L k + 1 ≤ L (k + 1)
+g3 : N k = e₀.length + 1 + k
+hs1 : ∀ (p_1 : Ambient), ((shiftOf (sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st))) p_1).2 = p_1.2
+hs2 :
+  ∀ (p_1 : Ambient),
+    ((shiftOf (sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st))) p_1).1 =
+        ↑(sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st)) ↔
+      p_1 ∈ slice
+y : Ambient
+hyT : y ∈ solidTorus 1
+y' : Ambient
+hyT' : y' ∈ solidTorus 1
+α : ℝ
+hadm : Adm p₀ (ê, d, p, st) α
+hα : α ∈ goodAngles
+hy1 : y.1 = ↑α
+hy1' : y'.1 = ↑α
+hv : ‖y.2.2‖ ≤ 1
+hv' : ‖y'.2.2‖ ≤ 1
+hplen : N k ≤ p.length
+hspat : dist (pathMap p (outer st (y.1, y.2.2))) (pathMap p (outer st (y'.1, y'.2.2))) < η
+b1 :
+  winLo (ê, d, p, st).1 (ê, d, p, st).2.1 ≤
+      ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).2).2.1 ∧
+    ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).2).2.1 ≤
+      winHi (ê, d, p, st).1 (ê, d, p, st).2.1
+b2 :
+  winLo (ê, d, p, st).1 (ê, d, p, st).2.1 ≤
+      ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y'.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).2).2.1 ∧
+    ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y'.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).2).2.1 ≤
+      winHi (ê, d, p, st).1 (ê, d, p, st).2.1
+c1 : winLo ê d ≤ (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1
+c2 : (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1 ≤ winHi ê d
+c3 : winLo ê d ≤ (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1
+c4 : (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1 ≤ winHi ê d
+hwl : winHi ê d - winLo ê d = 3 / 2 * (1 / 3) ^ (ê.length + 1)
+hpow3 : (1 / 3) ^ (ê.length + 1) ≤ (1 / 3) ^ K₂
+a✝ : ?m.1426 < (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1 - (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1
+⊢ False
+failed
+DiskShrink.lean:764:62: error: linarith failed to find a contradiction
+P : List Bool → Set (List Step)
+ρ ε κ : List Bool → ℝ
+W : List Bool → List Step → ℝ
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+hP : IsPathDesign P
+hne : ∀ (e : List Bool), [] ∉ P e
+hρ : ∀ (e : List Bool), ρ e < rightEndpoint e - leftEndpoint e
+hF : IsDiskFamily P ρ ε κ W θ
+e₀ : List Bool
+p₀ : List Step
+hp₀ : p₀ ∈ P e₀
+N L : ℕ → ℕ
+hN : ∀ (k : ℕ), N k = e₀.length + 1 + k
+hNL : ∀ (k : ℕ), N k ≤ L k
+hL1 : ∀ (k : ℕ), L k + 1 ≤ L (k + 1)
+hsys : IsPieceSystem (mixIdx P N L) mixPiece
+δw : List Bool → ℝ
+hδw : ∀ (w : List Bool), SepAt e₀ (lastSign p₀) (relBelow P e₀ p₀) (θ e₀ p₀) w (δw w)
+hwin : ∀ (k : ℕ) (w : List Bool), w.length = k + 1 → 3 / 2 * (1 / 3) ^ L (k + 1) < δw w
+hfin : ∀ (k : ℕ), Finite ↑(dIdx P N L k)
+E : (k : ℕ) → Fin (Nat.card ↑(dIdx P N L k)) ≃ ↑(dIdx P N L k) := fun k => (Finite.equivFin ↑(dIdx P N L k)).symm
+η : ℝ
+hη : 0 < η
+δ₀ : ℝ
+hδ₀ : δ₀ > 0
+hδ₀' : ∀ x ∈ stageT, ∀ y ∈ stageT, dist x y < δ₀ → dist (pathMap p₀ x) (pathMap p₀ y) < η
+hδpos : 0 < min δ₀ η
+K₁ : ℕ
+hK₁ : (7 / 8192) ^ K₁ * 4 < min δ₀ η
+K₂ : ℕ
+hK₂ : (1 / 3) ^ K₂ * (3 / 2) < η
+hpow : ∀ (n : ℕ), K₁ ≤ n → 4 * (7 / 8192) ^ n < min δ₀ η
+hδA : ∀ b ∈ stageT, ∀ b' ∈ stageT, dist b b' < min δ₀ η → dist (pathMap [] b) (pathMap [] b') < η
+hδB : ∀ b ∈ stageT, ∀ b' ∈ stageT, dist b b' < min δ₀ η → dist (pathMap p₀ b) (pathMap p₀ b') < η
+k : ℕ
+hk : max (K₁ + p₀.length) K₂ ≤ k
+m : Fin (Nat.card ↑(dIdx P N L k))
+q : Ambient
+hq : q ∈ slice ∩ solidTorus 1
+q' : Ambient
+hq' : q' ∈ slice ∩ solidTorus 1
+hk1 : K₁ + p₀.length ≤ k
+hk2 : K₂ ≤ k
+ê : List Bool
+d : Bool
+p : List Step
+st : Step
+hc : (ê, d, p, st) ∈ dIdx P N L k
+hl : ê.length + 1 = L (k + 1)
+hp : p ∈ P (List.take (N k) (ê ++ [d]))
+g1 : N k ≤ L k
+g2 : L k + 1 ≤ L (k + 1)
+g3 : N k = e₀.length + 1 + k
+hs1 : ∀ (p_1 : Ambient), ((shiftOf (sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st))) p_1).2 = p_1.2
+hs2 :
+  ∀ (p_1 : Ambient),
+    ((shiftOf (sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st))) p_1).1 =
+        ↑(sliceAngle p₀ (placedDisk p₀ (θ e₀ p₀)) (ê, d, p, st)) ↔
+      p_1 ∈ slice
+y : Ambient
+hyT : y ∈ solidTorus 1
+y' : Ambient
+hyT' : y' ∈ solidTorus 1
+α : ℝ
+hadm : Adm p₀ (ê, d, p, st) α
+hα : α ∈ goodAngles
+hy1 : y.1 = ↑α
+hy1' : y'.1 = ↑α
+hv : ‖y.2.2‖ ≤ 1
+hv' : ‖y'.2.2‖ ≤ 1
+hplen : N k ≤ p.length
+hspat : dist (pathMap p (outer st (y.1, y.2.2))) (pathMap p (outer st (y'.1, y'.2.2))) < η
+b1 :
+  winLo (ê, d, p, st).1 (ê, d, p, st).2.1 ≤
+      ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).2).2.1 ∧
+    ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y.1, y.2.2))).2).2.1 ≤
+      winHi (ê, d, p, st).1 (ê, d, p, st).2.1
+b2 :
+  winLo (ê, d, p, st).1 (ê, d, p, st).2.1 ≤
+      ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y'.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).2).2.1 ∧
+    ((pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).1,
+            (winH (loN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) (hiN ((ê, d, p, st).1 ++ [(ê, d, p, st).2.1])) ⋯)
+              y'.2.1,
+            (pathMap (ê, d, p, st).2.2.1 (outer (ê, d, p, st).2.2.2 (y'.1, y'.2.2))).2).2.1 ≤
+      winHi (ê, d, p, st).1 (ê, d, p, st).2.1
+c1 : winLo ê d ≤ (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1
+c2 : (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1 ≤ winHi ê d
+c3 : winLo ê d ≤ (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1
+c4 : (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1 ≤ winHi ê d
+hwl : winHi ê d - winLo ê d = 3 / 2 * (1 / 3) ^ (ê.length + 1)
+hpow3 : (1 / 3) ^ (ê.length + 1) ≤ (1 / 3) ^ K₂
+a✝ : ?m.1426 < (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y'.2.1 - (winH (loN (ê ++ [d])) (hiN (ê ++ [d])) ⋯) y.2.1
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=3928176 secs=18 run=006-DiskShrink
