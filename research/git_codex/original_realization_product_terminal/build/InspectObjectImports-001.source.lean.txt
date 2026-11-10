@@ -1,0 +1,23 @@
+import Lean
+
+open Lean Elab Command in
+run_cmd do
+  let mut todo : Array (Name × Array Name) := #[( `OriginalCountableMorseDecomposition, #[]),
+    (`PoincareUniverseLift, #[]), (`BoundaryEndAdapter, #[])]
+  let mut seen : Std.HashSet Name := {}
+  for _ in [:2000] do
+    if todo.isEmpty then break
+    let (n, trace) := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if ["Init", "Lean", "Std", "Mathlib", "Batteries", "Qq", "Aesop",
+        "ProofWidgets", "Plausible", "ImportGraph", "LeanSearchClient"].contains n.getRoot.toString then
+      continue
+    let p ← liftIO <| findOLean n
+    let (d, _) ← liftIO <| readModuleData p
+    liftIO <| IO.println s!"IMPORTS\t{n}\t{p}\t{d.imports.map (·.module)}"
+    if n.toString.endsWith "DerivedHandleLink" || n == `RelativeAgree then
+      liftIO <| IO.println s!"TRACE\t{trace.push n}"
+    for i in d.imports do
+      todo := todo.push (i.module, trace.push n)
