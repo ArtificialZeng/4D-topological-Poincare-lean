@@ -1,0 +1,125 @@
+import HcIface
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): a candidate revision of the target, scratch-proved.
+
+`idealHoleConeTargetPlus` is the frozen statement with ONE more clause in group 6 (after the injectivity clause):
+for every face point `X₀` whose image lies in all stages and every ratio `0 < lam ≤ lam₁`
+* the model point `holeHom … lam X₀` lies in the OPEN frame `‖w‖ < 2`,
+* the radial copy `holeRay e p lam X₀` misses the disk of `(e, p)`,
+* it lies in `coreU`,
+* it lies in the closed hole exactly if `lam ≤ 1`.
+
+`plus_implies_frozen`: the candidate implies the frozen target. Not project evidence.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece)
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapHalfWidth_pos)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint)
+
+/-- The candidate extra clause of group 6. -/
+def Clause6h (P : List Bool → Set (List Step)) (θ : List Bool → List Step → ℝ × ℝ → ℝ) (e : List Bool)
+    (p : List Step) (lam₁ : ℝ) : Prop :=
+  ∀ lam : ℝ, 0 < lam → lam ≤ lam₁ → ∀ X₀ ∈ faceModel e,
+    (∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) X₀)) →
+      ‖(holeHom (lastSign p) (gapCentre e) lam X₀).2.2‖ < 2 ∧
+      holeRay e p lam X₀ ∉ placedDisk p (θ e p) ∧ holeRay e p lam X₀ ∈ coreU ∧
+      (holeRay e p lam X₀ ∈ closedHole e p ↔ lam ≤ 1)
+
+/-- The frozen target with `Clause6h` added to group 6. -/
+def idealHoleConeTargetPlus : Prop :=
+  (∀ (s : Bool), (∀ φ : Real.Angle, ‖lonW s φ‖ = 2) ∧ Continuous (lonW s)) ∧
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e,
+      placedEdge p (θ e p) =
+        lift4 (pathMap p) '' {X₀ : Ambient | X₀.2.1 = gapCentre e ∧ X₀.2.2 = lonW (lastSign p) X₀.1} ∧
+      (∀ X₀ : Ambient, ‖X₀.2.2‖ ≤ 2 → X₀.2.1 ∈ closedGap e →
+        (∀ lam : ℝ, 0 ≤ lam → lam ≤ 1 → holeRay e p lam X₀ ∈ closedHole e p) ∧
+        holeRay e p 1 X₀ = lift4 (pathMap p) X₀) ∧
+      (∃ r₀ : ℝ, r₀ < 2 ∧ ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+        ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀) ∧
+      (Equivalence (HoleCRel P θ e p) ∧ IsClosed {q : Ambient × Ambient | HoleCRel P θ e p q.1 q.2} ∧
+        (∀ x y : Ambient, HoleCRel P θ e p x y → x ≠ y → x ∈ coreU ∧ y ∈ coreU) ∧
+        ∀ {Q : Type} [MetricSpace Q] (π : Ambient → Q), IsStepOneMap P π →
+          ∀ {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ →
+            ∀ x y : ↥coreK, HoleCRel P θ e p x y →
+              α₂ (restrictPiece π coreK x) = α₂ (restrictPiece π coreK y)) ∧
+      (∃ Λ₀ : ℝ, 1 < Λ₀ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ₀ →
+        Equivalence (HoleModRel P θ e p lam₁) ∧
+        IsClosed {q : Ambient × Ambient | HoleModRel P θ e p lam₁ q.1 q.2} ∧
+        (∀ x y : Ambient, HoleCRel P θ e p x y → HoleModRel P θ e p lam₁ x y) ∧
+        (∀ x y : Ambient, HoleModRel P θ e p lam₁ x y → x ≠ y → x ∈ coreU ∧ y ∈ coreU) ∧
+        (∀ x y : Ambient, HoleModRel P θ e p lam₁ x y → x ∈ closedHole e p ∪ placedDisk p (θ e p) →
+          y ∈ closedHole e p ∪ placedDisk p (θ e p)) ∧
+        (∀ (lam lam' : ℝ), 0 < lam → lam ≤ lam₁ → 0 < lam' → lam' ≤ lam₁ →
+          ∀ X₀ ∈ faceModel e, ∀ Y₀ ∈ faceModel e,
+            (∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) X₀)) →
+            (∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) Y₀) (lift4 (pathMap p) Y₀)) →
+            holeRay e p lam X₀ = holeRay e p lam' Y₀ → lam = lam' ∧ X₀ = Y₀) ∧
+        Clause6h P θ e p lam₁ ∧
+        ∃ (Xm : Type) (_ : MetricSpace Xm) (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm) ∧
+      ∃ (Xc : Type) (_ : MetricSpace Xc) (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc
+
+theorem idealHoleConePlus_review : idealHoleConeTargetPlus := by
+  refine ⟨fun s => ⟨norm_lonW s, continuous_lonW s⟩, ?_⟩
+  intro P hP hne ρ ε κ W θ hρ hF e p hp
+  have hD : DiskFacts P θ e p := diskFacts hP hne hρ hF hp
+  have hCE := holeCRel_equiv hP hp hD
+  have hCC := holeCRel_closed hP hD
+  obtain ⟨r₀, hr0, hr2, hface⟩ := clause4 hP hp
+  obtain ⟨δ, hδ, hhatch⟩ := hD.hatch
+  refine ⟨hD.edge_eq, clause3 e p, ⟨r₀, hr2, hface⟩, ⟨hCE, hCC, holeCRel_coreU hP hp hD, ?_⟩, ?_,
+    exists_core_quotient _ hCE hCC⟩
+  · intro Q _ π hπ X₂ _ α₂ hα₂ x y h
+    exact holeCRel_alpha hp π hπ α₂ hα₂ x y h
+  · have hj := gapHalfWidth_pos e
+    refine ⟨1 + min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1, ?_, fun lam₁ h1 h2 => ?_⟩
+    · have : 0 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 :=
+        lt_min (lt_min (by linarith) (div_pos hδ hj)) one_pos
+      linarith
+    · have hmin : lam₁ - 1 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 := by linarith
+      have ha : lam₁ - 1 < (2 - r₀) / 4 :=
+        lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_left _ _))
+      have hb : lam₁ - 1 < δ / gapHalfWidth e :=
+        lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_right _ _))
+      have hc : lam₁ - 1 < 1 := lt_of_lt_of_le hmin (min_le_right _ _)
+      have hC : Consts P θ e p r₀ δ lam₁ :=
+        { face := hface
+          hatch := hhatch
+          one_lt := h1
+          lt_two := by linarith
+          radius := by linarith
+          clear := (lt_div_iff₀ hj).1 hb }
+      have hME := holeModRel_equiv hD hP hC
+      have hMC := holeModRel_closed hD hP hC
+      refine ⟨hME, hMC, holeCRel_le_mod hP hp hC, holeModRel_coreU hD hC, holeModRel_sat hD hC, ?_, ?_,
+        exists_core_quotient _ hME hMC⟩
+      · intro lam lam' h0 hl h0' hl' X₀ hX Y₀ hY hallX hallY h
+        exact ray_inj hC h0 hl h0' hl' hX hY (face_norm hC hX hallX) (face_norm hC hY hallY) h
+      · intro lam h0 hl X₀ hX hall
+        exact extra_facts hD hC h0 hl hX (face_norm hC hX hall)
+
+/-- The candidate is a strengthening of the frozen target. -/
+theorem plus_implies_frozen (h : idealHoleConeTargetPlus) : idealHoleConeTarget := by
+  refine ⟨h.1, ?_⟩
+  intro P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨h2, h3, h4, h5, ⟨Λ₀, hΛ, h6⟩, h7⟩ := h.2 P hP hne ρ ε κ W θ hρ hF e p hp
+  refine ⟨h2, h3, h4, h5, ⟨Λ₀, hΛ, fun lam₁ h1 h1' => ?_⟩, h7⟩
+  obtain ⟨a, b, c, d, f, g, -, k⟩ := h6 lam₁ h1 h1'
+  exact ⟨a, b, c, d, f, g, k⟩
+
+#print axioms idealHoleConePlus_review
+#print axioms plus_implies_frozen
+
+end Poincare4D.IdealDesign.ReviewH3

@@ -1,0 +1,190 @@
+import HcBasic
+import IdealStepOne
+import IdealHoles
+import CompactQuotient
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): the disk, clause 5 (`HoleCRel`) and clause 7.
+Not project evidence.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece IsFlatTwoCell)
+open Poincare4D.BingShrinking.Whitehead (Ambient collarNormal stageT spanMap heightLift truncEdge truncDisk
+  hatchHomeo)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapCentre_mem_closedGap gapCentre_sub
+  gapCentre_add gapHalfWidth_pos)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint leftEndpoint_lt_rightEndpoint)
+open Poincare4D.DigitPieceHeights (OnSide)
+open Poincare4D.PieceQuotient (pieceStage SamePiece IsPieceSystem)
+open Poincare4D.CompactQuotient (compactQuotient_holds)
+
+section Design
+
+variable {P : List Bool → Set (List Step)} {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+  {θ : List Bool → List Step → ℝ × ℝ → ℝ}
+
+/-! ### The same-piece relation -/
+
+theorem ssp_symm {n : ℕ} {x y : Ambient} (h : SameStagePiece P n x y) : SameStagePiece P n y x := by
+  obtain ⟨e, p, h1, h2, h3, h4⟩ := h
+  exact ⟨e, p, h1, h2, h4, h3⟩
+
+theorem ssp_left {n : ℕ} {x y : Ambient} (h : SameStagePiece P n x y) : SameStagePiece P n x x := by
+  obtain ⟨e, p, h1, h2, h3, -⟩ := h
+  exact ⟨e, p, h1, h2, h3, h3⟩
+
+theorem ssp_right {n : ℕ} {x y : Ambient} (h : SameStagePiece P n x y) : SameStagePiece P n y y :=
+  ssp_left (ssp_symm h)
+
+theorem ssp_trans (hP : IsPathDesign P) {n : ℕ} {x y z : Ambient} (h : SameStagePiece P n x y)
+    (h' : SameStagePiece P n y z) : SameStagePiece P n x z := by
+  obtain ⟨e, p, h1, h2, h3, h4⟩ := h
+  obtain ⟨e', p', h1', h2', h3', h4'⟩ := h'
+  have heq : e = e' ∧ p = p' := by
+    by_contra hcon
+    have hne : e ≠ e' ∨ p ≠ p' := by
+      by_contra h2c
+      exact hcon ⟨by_contra fun h => h2c (Or.inl h), by_contra fun h => h2c (Or.inr h)⟩
+    exact Set.disjoint_left.1 (piece4_disjoint hP (h1.trans h1'.symm) h2 h2' hne) h4 h3'
+  obtain ⟨rfl, rfl⟩ := heq
+  exact ⟨e, p, h1, h2, h3, h4'⟩
+
+theorem isClosed_sspAll (hP : IsPathDesign P) :
+    IsClosed {q : Ambient × Ambient | ∀ n : ℕ, SameStagePiece P n q.1 q.2} := by
+  have e : {q : Ambient × Ambient | ∀ n : ℕ, SameStagePiece P n q.1 q.2} =
+      ⋂ n : ℕ, {q : Ambient × Ambient | SamePiece (stageIdx P) stagePiece n q.1 q.2} := by
+    ext q
+    simp only [mem_ofPred_eq, mem_iInter, samePiece_iff]
+  rw [e]
+  exact isClosed_iInter fun n => (isPieceSystem_stage hP).isClosed_samePiece n
+
+/-! ### The disk of `(e, p)` -/
+
+/-- The data of the disk used below. -/
+structure DiskFacts (P : List Bool → Set (List Step)) (θ : List Bool → List Step → ℝ × ℝ → ℝ) (e : List Bool)
+    (p : List Step) : Prop where
+  compact : IsCompact (placedDisk p (θ e p))
+  coreU : placedDisk p (θ e p) ⊆ coreU
+  own : placedDisk p (θ e p) ∩ closedHole e p = placedEdge p (θ e p)
+  edge_height : ∀ X ∈ placedEdge p (θ e p), X.2.1 = gapCentre e
+  edge_eq : placedEdge p (θ e p) =
+    lift4 (pathMap p) '' {X₀ : Ambient | X₀.2.1 = gapCentre e ∧ X₀.2.2 = lonW (lastSign p) X₀.1}
+  no_wh : ∀ X : Ambient, (∀ n : ℕ, SameStagePiece P n X X) → X ∈ closedHole e p → X ∉ placedDisk p (θ e p)
+  hatch : ∃ δ : ℝ, 0 < δ ∧ ∀ X ∈ placedDisk p (θ e p), (X.1, X.2.2) ∈ pathMap p '' openT →
+    X.2.1 ≤ leftEndpoint e - δ ∨ rightEndpoint e + δ ≤ X.2.1
+
+theorem diskFacts (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) : DiskFacts P θ e p := by
+  have hpne : p ≠ [] := fun h => hne e (h ▸ hp)
+  obtain ⟨-, -, -, -, hθc, -, -, hedge, -, -, hflat, -, hsides, -⟩ := hF.2.1 e p hp
+  obtain ⟨-, hown, -⟩ := idealDiskHoles_holds P hP hne ρ ε κ W θ hρ hF
+  obtain ⟨-, -, -, -, hhatch, -, -⟩ := idealDiskSpatial_holds
+  have hcoreP := idealCore_holds.2.2.2.2
+  have hcoreU := (hcoreP P hP).2.2.1 ρ ε κ W θ hne hρ hF e p hp
+  refine ⟨?_, hcoreU, hown e p hp, ?_, placedEdge_eq_lon hpne hedge, ?_, ?_⟩
+  · -- compact
+    obtain ⟨q, st, rfl⟩ := exists_concat hpne
+    have hfl : IsFlatTwoCell (placedDisk (q ++ [st]) (θ e (q ++ [st]))) := by
+      unfold placedDisk
+      rw [placeOf_concat]
+      exact idealPlacement_holds.2.2.2.2.2.2.2.2.2.2 q st _ hflat
+    exact isCompact_of_isFlatTwoCell hfl
+  · rintro X ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+    exact hedge x hx
+  · intro X hall hX hXd
+    obtain ⟨-, -, hdisk⟩ := idealWhDisks_holds P hP
+    exact (hdisk hne ρ ε κ W θ hρ hF).1 X hall e hX.2
+      (mem_iUnion.2 ⟨e, mem_iUnion₂.2 ⟨p, hp, hXd⟩⟩)
+  · obtain ⟨δ, hδ, hcl⟩ := exists_hatch_clearance hθc hsides
+    refine ⟨δ, hδ, fun X hX hopen => ?_⟩
+    obtain ⟨x, hx, rfl⟩ := mem_placedDisk hX
+    obtain ⟨h, z, hz, rfl⟩ := hhatch p hpne x hx hopen
+    exact hcl h z hz
+
+/-! ### Clause 5 -/
+
+theorem holeCRel_equiv (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e)
+    (hD : DiskFacts P θ e p) : Equivalence (HoleCRel P θ e p) := by
+  refine ⟨fun x => Or.inl rfl, ?_, ?_⟩
+  · rintro x y (rfl | ⟨hx, hy⟩ | ⟨hx, hs⟩)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl ⟨hy, hx⟩)
+    · exact Or.inr (Or.inr ⟨closedHole_saturated hP hs hp hx, fun n => ssp_symm (hs n)⟩)
+  · rintro x y z (rfl | ⟨hx, hy⟩ | ⟨hx, hs⟩) h2
+    · exact h2
+    · rcases h2 with rfl | ⟨-, hz⟩ | ⟨hy', hs'⟩
+      · exact Or.inr (Or.inl ⟨hx, hy⟩)
+      · exact Or.inr (Or.inl ⟨hx, hz⟩)
+      · exact absurd hy (hD.no_wh y (fun n => ssp_left (hs' n)) hy')
+    · rcases h2 with rfl | ⟨hy', -⟩ | ⟨-, hs'⟩
+      · exact Or.inr (Or.inr ⟨hx, hs⟩)
+      · exact absurd hy' (hD.no_wh y (fun n => ssp_right (hs n)) (closedHole_saturated hP hs hp hx))
+      · exact Or.inr (Or.inr ⟨hx, fun n => ssp_trans hP (hs n) (hs' n)⟩)
+
+theorem holeCRel_closed (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hD : DiskFacts P θ e p) :
+    IsClosed {q : Ambient × Ambient | HoleCRel P θ e p q.1 q.2} := by
+  have e1 : {q : Ambient × Ambient | HoleCRel P θ e p q.1 q.2} =
+      {q : Ambient × Ambient | q.1 = q.2} ∪ (placedDisk p (θ e p) ×ˢ placedDisk p (θ e p)) ∪
+        ((closedHole e p ×ˢ (univ : Set Ambient)) ∩
+          {q : Ambient × Ambient | ∀ n : ℕ, SameStagePiece P n q.1 q.2}) := by
+    ext q
+    constructor
+    · rintro (h | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · exact Or.inl (Or.inl h)
+      · exact Or.inl (Or.inr ⟨h1, h2⟩)
+      · exact Or.inr ⟨⟨h1, mem_univ _⟩, h2⟩
+    · rintro ((h | ⟨h1, h2⟩) | ⟨⟨h1, -⟩, h2⟩)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · exact Or.inr (Or.inr ⟨h1, h2⟩)
+  rw [e1]
+  exact ((isClosed_eq continuous_fst continuous_snd).union
+    (hD.compact.isClosed.prod hD.compact.isClosed)).union
+    (((isCompact_closedHole e p).isClosed.prod isClosed_univ).inter (isClosed_sspAll hP))
+
+theorem holeCRel_coreU (hP : IsPathDesign P) {e : List Bool} {p : List Step} (hp : p ∈ P e)
+    (hD : DiskFacts P θ e p) (x y : Ambient) (h : HoleCRel P θ e p x y) (hxy : x ≠ y) :
+    x ∈ coreU ∧ y ∈ coreU := by
+  rcases h with h | ⟨hx, hy⟩ | ⟨hx, hs⟩
+  · exact absurd h hxy
+  · exact ⟨hD.coreU hx, hD.coreU hy⟩
+  · exact ⟨closedHole_subset_coreU e p hx, closedHole_subset_coreU e p (closedHole_saturated hP hs hp hx)⟩
+
+theorem holeCRel_alpha {e : List Bool} {p : List Step} (hp : p ∈ P e) {Q : Type} [MetricSpace Q]
+    (π : Ambient → Q) (hπ : IsStepOneMap P π) {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂)
+    (hα₂ : IsDiskQuotient P θ π α₂) (x y : ↥coreK) (h : HoleCRel P θ e p x y) :
+    α₂ (restrictPiece π coreK x) = α₂ (restrictPiece π coreK y) := by
+  rcases h with h | ⟨hx, hy⟩ | ⟨-, hs⟩
+  · rw [Subtype.ext h]
+  · exact (hα₂.2.2 _ _).2 (Or.inr ⟨e, p, hp, ⟨x, hx, rfl⟩, ⟨y, hy, rfl⟩⟩)
+  · have h1 : π x = π y := (hπ.2.2.2 x y).2 (Or.inr hs)
+    have h2 : restrictPiece π coreK x = restrictPiece π coreK y := Subtype.ext h1
+    rw [h2]
+
+end Design
+
+/-! ### Quotients of the core by a closed equivalence relation of `Ambient` -/
+
+theorem exists_core_quotient (r : Ambient → Ambient → Prop) (hr : Equivalence r)
+    (hcl : IsClosed {q : Ambient × Ambient | r q.1 q.2}) :
+    ∃ (Y : Type) (_ : MetricSpace Y) (q : ↥coreK → Y), Continuous q ∧ Function.Surjective q ∧
+      ∀ x y : ↥coreK, q x = q y ↔ r x y := by
+  have : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  have hE : Equivalence fun x y : ↥coreK => r x y :=
+    ⟨fun x => hr.refl x, fun h => hr.symm h, fun h1 h2 => hr.trans h1 h2⟩
+  have hC : IsClosed {q : ↥coreK × ↥coreK | r q.1 q.2} :=
+    hcl.preimage ((continuous_subtype_val.comp continuous_fst).prodMk
+      (continuous_subtype_val.comp continuous_snd))
+  obtain ⟨Y, inst, q, -, hq1, hq2, hq3⟩ := compactQuotient_holds.1 (fun x y : ↥coreK => r x y) hE hC
+  exact ⟨Y, inst, q, hq1, hq2, hq3⟩
+
+end Poincare4D.IdealDesign.ReviewH3

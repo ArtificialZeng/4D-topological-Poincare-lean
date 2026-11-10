@@ -1,0 +1,30 @@
+IdealHoleE.lean:285:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.take ?i ?l ++ List.drop ?i ?l
+in the target expression
+  e' = List.take e.length e' ++ List.drop (List.take e.length e').length e'
+
+e e' : List Bool
+hlen : e.length < e'.length
+s : ℝ
+hs : s ∈ cellN e'
+hsg : s ∈ closedGap e
+htake : List.take e.length e' = e
+hdrop : List.drop e.length e' ≠ []
+d : Bool
+w : List Bool
+hdw : List.drop e.length e' = d :: w
+⊢ e' = List.take e.length e' ++ List.drop (List.take e.length e').length e'
+IdealHoleE.lean:358:53: warning: Variable name `hne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+IdealHoleE.lean:359:5: warning: Variable name `hF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=1 killed=None peak_rss_kb=3877440 secs=6 run=033-IdealHoleE

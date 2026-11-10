@@ -1,0 +1,85 @@
+import ReviewFinal
+import ReviewNonvac
+import IdealHoleCone
+
+/-!
+Review scratch (not project evidence): the composite of (C′) and (M) as one statement about `X_c`, without the model
+quotient and the ratio `lam₁` in the interface.
+
+* `holeCMStatement`: for every quotient `qc` by `𝒢_c` the image of the closed hole has a star-like chart in `X_c`.
+* `CM_of_C_M`: (C′) and (M) imply it (with the official `idealHoleCone_holds` for the existence of a model
+  quotient at a common ratio).
+* `stepThree_of_E_CM`: (E′) and it imply `idealStepThreeTarget`; `stepThree_of_CM`: with the scratch proof of (E′),
+  it alone implies `idealStepThreeTarget`.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewStep3
+
+open Set
+open Poincare4D.IdealDesign Poincare4D.BingShrinking
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+/-- The composite of (C′) and (M): a star-like chart of the image of the hole in the quotient by `𝒢_c`. -/
+def holeCMStatement : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e,
+      ∀ {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc →
+        Nonempty (StarLikeChart (qc '' holeSet e p))
+
+theorem CM_of_C_M (hC : idealHoleCTarget) (hM : idealHoleMTarget) : holeCMStatement := by
+  intro P hP hne ρ ε κ W θ hρ hF e p hp Xc _ qc hqc
+  obtain ⟨-, hcone'⟩ := idealHoleCone_holds
+  obtain ⟨-, -, -, -, ⟨Λ₁, hΛ₁, hmod⟩, -⟩ := hcone' P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λ₂, hΛ₂, hC'⟩ := hC P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λ₃, hΛ₃, hM'⟩ := hM P hP hne ρ ε κ W θ hρ hF e p hp
+  have hΛ1 : 1 < min Λ₁ (min Λ₂ Λ₃) := lt_min hΛ₁ (lt_min hΛ₂ hΛ₃)
+  have h1 : 1 < (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 := by linarith
+  have h2 : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < min Λ₁ (min Λ₂ Λ₃) := by linarith
+  have hl₁ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₁ := h2.trans_le (min_le_left _ _)
+  have hl₂ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₂ := h2.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+  have hl₃ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₃ := h2.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨-, -, -, -, -, -, ⟨Xm, instXm, qm, hqm⟩⟩ := hmod _ h1 hl₁
+  obtain ⟨a', ha'⟩ := hC' _ h1 hl₂ qc hqc qm hqm
+  obtain ⟨c⟩ := hM' _ h1 hl₃ qm hqm
+  have key : qc '' holeSet e p = a'.symm '' (qm '' holeSet e p) := by
+    rw [← ha']
+    ext u
+    constructor
+    · intro hu
+      exact ⟨a' u, ⟨u, hu, rfl⟩, by simp⟩
+    · rintro ⟨_, ⟨u, hu, rfl⟩, rfl⟩
+      simpa using hu
+  rw [key]
+  exact Poincare4D.StarLikeSubtype.starLikeSubtype_holds.2 a'.symm ⟨c⟩
+
+theorem stepThree_of_E_CM (hE : idealHoleETarget) (hCM : holeCMStatement) : idealStepThreeTarget := by
+  intro P hP hne ρ ε κ W θ hρ hF hsep Q _ π hπ X₂ _ α₂ hα₂ e p hp
+  obtain ⟨Xc, instXc, qc, hqc⟩ := ReviewE.exists_holeCQuotient hP hne hρ hF hp
+  obtain ⟨b', hb'⟩ := hE P hP hne ρ ε κ W θ hρ hF hsep e p hp π hπ α₂ hα₂ qc hqc
+  obtain ⟨c⟩ := hCM P hP hne ρ ε κ W θ hρ hF e p hp qc hqc
+  have hsub : closedHole e p ⊆ coreK := fun x hx => coreU_subset_coreK (closedHole_subset_coreU e p hx)
+  have key : holeImage π α₂ e p = b' '' (qc '' holeSet e p) := by
+    rw [holeImage_eq π α₂ e p hsub]
+    ext u
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨qc x, ⟨x, hx, rfl⟩, hb' x hx⟩
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨x, hx, (hb' x hx).symm⟩
+  rw [key]
+  exact Poincare4D.StarLikeSubtype.starLikeSubtype_holds.2 b' ⟨c⟩
+
+theorem stepThree_of_CM (hCM : holeCMStatement) : idealStepThreeTarget :=
+  stepThree_of_E_CM ReviewE.idealHoleE_review hCM
+
+end ReviewStep3
+
+#print axioms ReviewStep3.CM_of_C_M
+#print axioms ReviewStep3.stepThree_of_E_CM
+#print axioms ReviewStep3.stepThree_of_CM

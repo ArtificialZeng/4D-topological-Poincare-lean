@@ -1,0 +1,40 @@
+HoleCharts.lean:262:78: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+
+Note: It is not possible to treat `gapCentre` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+HoleCharts.lean:265:30: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+HoleCharts.lean:271:88: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+
+Note: It is not possible to treat `gapCentre` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+HoleCharts.lean:278:89: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+
+Note: It is not possible to treat `gapCentre` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+HoleCharts.lean:291:34: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+HoleCharts.lean:292:30: error(lean.unknownIdentifier): Unknown identifier `gapCentre`
+HoleCharts.lean:281:57: error: unsolved goals
+e : List Bool
+p r : List Step
+st : Step
+c : ℝ
+hc : c ≠ sorry
+h : ℝ ≃ₜ ℝ
+r₀ : ℝ
+hr₀ : r₀ < 2
+hmargin : ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀
+hpos : ∀ (t : ℝ), |t| ≤ 1 → 0 < h t ∧ h t < 1 + (2 - r₀) / 4
+q : Ambient
+hq : q ∈ solidTorus 1
+h1 : ‖q.2.2‖ ≤ 1
+h2 : |q.2.1| ≤ 1
+hout : outer st (q.1, q.2.2) ∈ openT
+⊢ ‖((holeHom (lastSign p) sorry
+              ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.1
+              (((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).1, c,
+                ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.2)).1,
+          (holeHom (lastSign p) sorry
+                ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).2.1
+                (((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1, (pathMap r (outer st (q.1, q.2.2))).2).1, c,
+                  ((pathMap r (outer st (q.1, q.2.2))).1, h q.2.1,
+                        (pathMap r (outer st (q.1, q.2.2))).2).2.2)).2.2).2‖ <
+    2
+
+exit=1 killed=None peak_rss_kb=3879872 secs=6 run=043-HoleCharts

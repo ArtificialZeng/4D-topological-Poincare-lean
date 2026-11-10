@@ -1,0 +1,132 @@
+import IdealStepThreeTarget
+import IdealStepTwo
+import IdealHoles
+import IdealStages
+import IdealStepOne
+import IdealWhDisks
+
+/-!
+Review scratch (not project evidence), towards a scratch proof of (E′), part 1: pieces of the stages and the
+smallness in `X_c` of the pieces which meet the closed hole.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewE
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+
+variable {P : List Bool → Set (List Step)}
+
+theorem same_succ (hP : IsPathDesign P) {m : ℕ} {x y : Ambient} (h : SameStagePiece P (m + 1) x y) :
+    SameStagePiece P m x y := by
+  obtain ⟨e', p', he', hp', hx, hy⟩ := h
+  obtain ⟨e, d, rfl⟩ : ∃ (e : List Bool) (d : Bool), e' = e ++ [d] := by
+    rcases List.eq_nil_or_concat e' with h | ⟨e, d, h⟩
+    · rw [h] at he'
+      simp at he'
+    · exact ⟨e, d, by rw [h, List.concat_eq_append]⟩
+  obtain ⟨p, hp, hsub⟩ := piece4_concat_subset hP e d hp'
+  have hlen : e.length = m := by
+    simp only [List.length_append, List.length_cons, List.length_nil] at he'
+    omega
+  exact ⟨e, p, hlen, hp, hsub hx, hsub hy⟩
+
+theorem same_add (hP : IsPathDesign P) {m : ℕ} {x y : Ambient} :
+    ∀ k : ℕ, SameStagePiece P (m + k) x y → SameStagePiece P m x y
+  | 0, h => h
+  | k + 1, h => same_add hP k (same_succ hP h)
+
+theorem same_le (hP : IsPathDesign P) {m i : ℕ} (hmi : m ≤ i) {x y : Ambient} (h : SameStagePiece P i x y) :
+    SameStagePiece P m x y := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmi
+  exact same_add hP k h
+
+theorem same_symm {m : ℕ} {x y : Ambient} (h : SameStagePiece P m x y) : SameStagePiece P m y x := by
+  obtain ⟨e, p, h1, h2, h3, h4⟩ := h
+  exact ⟨e, p, h1, h2, h4, h3⟩
+
+theorem same_left {m : ℕ} {x y : Ambient} (h : SameStagePiece P m x y) : SameStagePiece P m x x := by
+  obtain ⟨e, p, h1, h2, h3, -⟩ := h
+  exact ⟨e, p, h1, h2, h3, h3⟩
+
+theorem same_trans (hP : IsPathDesign P) {m : ℕ} {x y z : Ambient} (h : SameStagePiece P m x y)
+    (h' : SameStagePiece P m y z) : SameStagePiece P m x z := by
+  obtain ⟨e, p, h1, h2, h3, h4⟩ := h
+  obtain ⟨e', p', h1', h2', h3', h4'⟩ := h'
+  by_cases hE : e = e' ∧ p = p'
+  · obtain ⟨rfl, rfl⟩ := hE
+    exact ⟨e, p, h1, h2, h3, h4'⟩
+  · exfalso
+    have hne' : e ≠ e' ∨ p ≠ p' := by
+      by_contra hcon
+      exact hE ⟨by_contra fun h => hcon (Or.inl h), by_contra fun h => hcon (Or.inr h)⟩
+    exact Set.disjoint_left.1 (piece4_disjoint hP (h1.trans h1'.symm) h2 h2' hne') h4 h3'
+
+theorem isClosed_same (hP : IsPathDesign P) (m : ℕ) :
+    IsClosed {q : Ambient × Ambient | SameStagePiece P m q.1 q.2} := by
+  have h : {q : Ambient × Ambient | SameStagePiece P m q.1 q.2} =
+      ⋃ i ∈ stageIdx P m, piece4 i.1 i.2 ×ˢ piece4 i.1 i.2 := by
+    ext q
+    simp only [mem_setOf_eq, mem_iUnion, mem_prod, exists_prop]
+    constructor
+    · rintro ⟨e, p, he, hp, h1, h2⟩
+      exact ⟨(e, p), ⟨he, hp⟩, h1, h2⟩
+    · rintro ⟨i, ⟨he, hp⟩, h1, h2⟩
+      exact ⟨i.1, i.2, he, hp, h1, h2⟩
+  rw [h]
+  exact (finite_stageIdx hP m).isClosed_biUnion fun i _ =>
+    (isCompact_piece4 i.1 i.2).isClosed.prod (isCompact_piece4 i.1 i.2).isClosed
+
+/-- **Smallness at the crushed faces.** For every `η > 0` there is a depth `m` such that two points which lie
+with a point of the closed hole in one piece of depth `m` have `η`-close images in `X_c`. -/
+theorem straddle_small (hP : IsPathDesign P) {θ : List Bool → List Step → ℝ × ℝ → ℝ} {e : List Bool}
+    {p : List Step} {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc) (hqc : IsHoleCQuotient P θ e p qc) {η : ℝ}
+    (hη : 0 < η) :
+    ∃ m : ℕ, ∀ b x y : ↥coreK, (b : Ambient) ∈ closedHole e p → SameStagePiece P m b x →
+      SameStagePiece P m b y → dist (qc x) (qc y) < η := by
+  haveI : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  by_contra hcon
+  push_neg at hcon
+  let t : ℕ → Set (↥coreK × ↥coreK × ↥coreK) := fun m =>
+    {q | (q.1 : Ambient) ∈ closedHole e p ∧ SameStagePiece P m q.1 q.2.1 ∧ SameStagePiece P m q.1 q.2.2 ∧
+      η ≤ dist (qc q.2.1) (qc q.2.2)}
+  have htd : ∀ m, t (m + 1) ⊆ t m := fun m q hq => ⟨hq.1, same_succ hP hq.2.1, same_succ hP hq.2.2.1, hq.2.2.2⟩
+  have htn : ∀ m, (t m).Nonempty := fun m => by
+    obtain ⟨b, x, y, hb, hx, hy, hd⟩ := hcon m
+    exact ⟨(b, x, y), hb, hx, hy, hd⟩
+  have htcl : ∀ m, IsClosed (t m) := by
+    intro m
+    have c1 : Continuous fun q : ↥coreK × ↥coreK × ↥coreK => (q.1 : Ambient) :=
+      continuous_subtype_val.comp continuous_fst
+    have c2 : Continuous fun q : ↥coreK × ↥coreK × ↥coreK => (q.2.1 : Ambient) :=
+      continuous_subtype_val.comp (continuous_fst.comp continuous_snd)
+    have c3 : Continuous fun q : ↥coreK × ↥coreK × ↥coreK => (q.2.2 : Ambient) :=
+      continuous_subtype_val.comp (continuous_snd.comp continuous_snd)
+    have k1 : IsClosed {q : ↥coreK × ↥coreK × ↥coreK | (q.1 : Ambient) ∈ closedHole e p} :=
+      (isCompact_closedHole e p).isClosed.preimage c1
+    have k2 : IsClosed {q : ↥coreK × ↥coreK × ↥coreK | SameStagePiece P m q.1 q.2.1} :=
+      (isClosed_same hP m).preimage (c1.prodMk c2)
+    have k3 : IsClosed {q : ↥coreK × ↥coreK × ↥coreK | SameStagePiece P m q.1 q.2.2} :=
+      (isClosed_same hP m).preimage (c1.prodMk c3)
+    have k4 : IsClosed {q : ↥coreK × ↥coreK × ↥coreK | η ≤ dist (qc q.2.1) (qc q.2.2)} :=
+      isClosed_le continuous_const
+        ((hqc.1.comp (continuous_fst.comp continuous_snd)).dist (hqc.1.comp (continuous_snd.comp continuous_snd)))
+    exact k1.inter (k2.inter (k3.inter k4))
+  obtain ⟨⟨b, x, y⟩, hmem⟩ :=
+    IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed t htd htn (htcl 0).isCompact htcl
+  have hall := mem_iInter.1 hmem
+  have hbx : qc b = qc x := (hqc.2.2 b x).2 (Or.inr (Or.inr ⟨(hall 0).1, fun n => (hall n).2.1⟩))
+  have hby : qc b = qc y := (hqc.2.2 b y).2 (Or.inr (Or.inr ⟨(hall 0).1, fun n => (hall n).2.2.1⟩))
+  have hd := (hall 0).2.2.2
+  have hd' : η ≤ dist (qc x) (qc y) := hd
+  rw [← hbx, ← hby, dist_self] at hd'
+  linarith
+
+end ReviewE
+
+#print axioms ReviewE.straddle_small

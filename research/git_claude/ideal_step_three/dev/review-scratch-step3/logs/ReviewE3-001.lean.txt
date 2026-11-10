@@ -1,0 +1,297 @@
+import ReviewE2
+import IdealLemma81
+import IdealDiskNull
+import QuotientChart
+import StarLikeEmbed
+import StarLikeSubtype
+import NullStarLikeRel
+import IdealHoles
+
+/-!
+Review scratch (not project evidence), scratch proof of (E′), part 3: the second stage `b₂` (the other disks, on the
+quotient of the Step 1 quotient by the one disk of `(e, p)`), and the assembly
+
+  `idealHoleE_review : idealHoleETarget`.
+
+Only officially compiled upstream `_holds` theorems are used; `idealHoleConeTarget` is NOT used.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewE
+
+open Set Metric
+open Poincare4D (LargeFiberValues)
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece NearHomeomorphismRel StarLikeChart IsFlatTwoCell
+  nearHomeomorphismRel_of_countableNull_of_starLike)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+open Poincare4D.CompactQuotient (compactQuotient_holds)
+open Poincare4D.StarLikeSubtype (starLikeSubtype_holds starLikeEmbed_holds)
+open Poincare4D.QuotientChart (quotientChart_holds)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+variable {P : List Bool → Set (List Step)} {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+  {θ : List Bool → List Step → ℝ × ℝ → ℝ}
+
+/-- **The second stage of (E′).** The map `b₂ : X' → X₂` which crushes the images of the other disks is approximable
+by homeomorphisms which agree with it on the image of the closed hole (Theorem 7.2 on the quotient by one disk). -/
+theorem b2_near (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ)
+    (hsep : ∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) {Q : Type} [MetricSpace Q] (π : Ambient → Q) (hπ : IsStepOneMap P π)
+    {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂) (hα₂ : IsDiskQuotient P θ π α₂)
+    {X' : Type} [MetricSpace X'] (α' : ↥(π '' coreK) → X') (hα'c : Continuous α')
+    (hα's : Function.Surjective α')
+    (hα'r : ∀ u v : ↥(π '' coreK), α' u = α' v ↔
+      u = v ∨ ((u : Q) ∈ π '' placedDisk p (θ e p) ∧ (v : Q) ∈ π '' placedDisk p (θ e p)))
+    (b₂ : X' → X₂) (hb₂c : Continuous b₂) (hb₂ : ∀ u, b₂ (α' u) = α₂ u) :
+    NearHomeomorphismRel b₂ (α' '' (Subtype.val ⁻¹' (π '' closedHole e p))) := by
+  haveI : CompactSpace ↥(π '' coreK) := isCompact_iff_compactSpace.1 (isCompact_coreK.image hπ.1)
+  haveI : CompactSpace X' := ⟨by
+    rw [← hα's.range_eq]
+    exact isCompact_range hα'c⟩
+  haveI : CompactSpace X₂ := ⟨by
+    rw [← hα₂.2.1.range_eq]
+    exact isCompact_range hα₂.1⟩
+  obtain ⟨-, hdisj, hnull⟩ := idealDiskNull_holds P hP hne ρ ε κ W θ hρ hF π hπ
+  obtain ⟨-, -, hholedisk, -⟩ := idealHoles_holds P hP hne ρ ε κ W θ hρ hF π hπ
+  have hb₂s : Function.Surjective b₂ := fun y => by
+    obtain ⟨u, rfl⟩ := hα₂.2.1 y
+    exact ⟨α' u, hb₂ u⟩
+  -- a nontrivial fibre is the image of one of the other disks
+  have hfib : ∀ y : X₂, (b₂ ⁻¹' {y}).Nontrivial → ∃ e₁ : List Bool, ∃ p₁ ∈ P e₁, (e₁ ≠ e ∨ p₁ ≠ p) ∧
+      b₂ ⁻¹' {y} = α' '' (Subtype.val ⁻¹' (π '' placedDisk p₁ (θ e₁ p₁))) := by
+    rintro y ⟨u', hu', v', hv', huv'⟩
+    obtain ⟨u, rfl⟩ := hα's u'
+    obtain ⟨v, rfl⟩ := hα's v'
+    have hu : α₂ u = y := by
+      rw [← hb₂ u]
+      exact hu'
+    have hv : α₂ v = y := by
+      rw [← hb₂ v]
+      exact hv'
+    rcases (hα₂.2.2 u v).1 (hu.trans hv.symm) with h | ⟨e₁, p₁, hp₁, hue, hve⟩
+    · exact absurd (congrArg α' h) huv'
+    · have hne₁ : e₁ ≠ e ∨ p₁ ≠ p := by
+        by_contra hcon
+        have h1 : e₁ = e := by_contra fun h => hcon (Or.inl h)
+        have h2 : p₁ = p := by_contra fun h => hcon (Or.inr h)
+        rw [h1, h2] at hue hve
+        exact huv' ((hα'r u v).2 (Or.inr ⟨hue, hve⟩))
+      refine ⟨e₁, p₁, hp₁, hne₁, ?_⟩
+      ext w'
+      constructor
+      · intro hw'
+        obtain ⟨w, rfl⟩ := hα's w'
+        have hw : α₂ w = y := by
+          rw [← hb₂ w]
+          exact hw'
+        refine ⟨w, ?_, rfl⟩
+        rcases (hα₂.2.2 w u).1 (hw.trans hu.symm) with h | ⟨e₂, p₂, hp₂, hwe, hue₂⟩
+        · rw [h]
+          exact hue
+        · by_cases hsame : e₁ = e₂ ∧ p₁ = p₂
+          · obtain ⟨h1, h2⟩ := hsame
+            rw [h1, h2]
+            exact hwe
+          · exact absurd hue₂ (Set.disjoint_left.1 (hdisj e₁ p₁ hp₁ e₂ p₂ hp₂ (ne_of_not_and hsame)) hue)
+      · rintro ⟨w, hw, rfl⟩
+        show b₂ (α' w) = y
+        rw [hb₂ w, ← hu]
+        exact (hα₂.2.2 w u).2 (Or.inr ⟨e₁, p₁, hp₁, hw, hue⟩)
+  refine nearHomeomorphismRel_of_countableNull_of_starLike b₂ hb₂c hb₂s ?_ ?_ ?_ ?_
+  · -- nullity
+    intro δ hδ
+    obtain ⟨δ', hδ', hα'u⟩ := Metric.uniformContinuous_iff.1
+      (CompactSpace.uniformContinuous_of_continuous hα'c) δ hδ
+    refine ((hnull δ' hδ').biUnion (t := fun i => α₂ '' (Subtype.val ⁻¹' (π '' placedDisk i.2 (θ i.1 i.2))))
+      fun i hi => ?_).subset ?_
+    · refine Set.Subsingleton.finite ?_
+      rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
+      exact (hα₂.2.2 u v).2 (Or.inr ⟨i.1, i.2, hi.1, hu, hv⟩)
+    · rintro y ⟨u', v', hu', hv', hd⟩
+      obtain ⟨u, rfl⟩ := hα's u'
+      obtain ⟨v, rfl⟩ := hα's v'
+      have hu : α₂ u = y := by
+        rw [← hb₂ u]
+        exact hu'
+      have hv : α₂ v = y := by
+        rw [← hb₂ v]
+        exact hv'
+      have huv : u ≠ v := by
+        rintro rfl
+        rw [dist_self] at hd
+        linarith
+      rcases (hα₂.2.2 u v).1 (hu.trans hv.symm) with h | ⟨e₁, p₁, hp₁, hue, hve⟩
+      · exact absurd h huv
+      · obtain ⟨x, hx, hxu⟩ := hue
+        obtain ⟨x', hx', hxv⟩ := hve
+        have hd' : δ' ≤ dist (π x) (π x') := by
+          by_contra hlt
+          have hlt' : dist (π x) (π x') < δ' := not_le.1 hlt
+          have h1 : dist u v < δ' := by
+            show dist (u : Q) (v : Q) < δ'
+            rw [← hxu, ← hxv]
+            exact hlt'
+          exact absurd (hα'u h1) (not_lt.2 hd)
+        exact mem_biUnion (show ((e₁, p₁) : List Bool × List Step) ∈ {i : List Bool × List Step | i.2 ∈ P i.1 ∧
+            ∃ x ∈ placedDisk i.2 (θ i.1 i.2), ∃ x' ∈ placedDisk i.2 (θ i.1 i.2), δ' ≤ dist (π x) (π x')} from
+          ⟨hp₁, x, hx, x', hx', hd'⟩) ⟨u, ⟨x, hx, hxu⟩, hu⟩
+  · -- star-like charts
+    intro y hnt
+    obtain ⟨e₁, p₁, hp₁, hne₁, hfy⟩ := hfib y hnt
+    have hnt' := hnt
+    rw [hfy] at hnt'
+    rw [hfy]
+    have hflat : IsFlatTwoCell (π '' placedDisk p₁ (θ e₁ p₁)) :=
+      (idealLemma81_holds P hP hne ρ ε κ W θ hρ hF π hπ e₁ p₁ hp₁ (hsep e₁ p₁ hp₁)).2
+    have hDcl : IsClosed (π '' placedDisk p (θ e p)) :=
+      ((isCompact_of_isFlatTwoCell ((idealDiskDisjoint_holds P hP hne ρ ε κ W θ hρ hF).1 e p hp)).image
+        hπ.1).isClosed
+    have hUo : IsOpen (π '' coreU \ π '' placedDisk p (θ e p)) := (isOpen_image_coreU hP π hπ).sdiff hDcl
+    have hUK : π '' coreU \ π '' placedDisk p (θ e p) ⊆ π '' coreK := fun q hq =>
+      image_mono coreU_subset_coreK hq.1
+    have hTU : π '' placedDisk p₁ (θ e₁ p₁) ⊆ π '' coreU \ π '' placedDisk p (θ e p) := fun q hq =>
+      ⟨image_mono (placedDisk_subset_coreU hne hρ hF hp₁) hq,
+        fun hqD => Set.disjoint_left.1 (hdisj e₁ p₁ hp₁ e p hp hne₁) hq hqD⟩
+    have hTne : (π '' placedDisk p₁ (θ e₁ p₁)).Nonempty := by
+      obtain ⟨w', hw', -⟩ := hnt'
+      obtain ⟨w, hw, -⟩ := hw'
+      exact ⟨(w : Q), hw⟩
+    obtain ⟨c₁⟩ := starLikeSubtype_holds.1 hUo hTU (subset_refl _) hTne hflat.nonempty_starLikeChart
+    -- the open embedding of the open set into the quotient by the one disk
+    have hO : IsOpen (Subtype.val ⁻¹' (π '' coreU \ π '' placedDisk p (θ e p)) : Set ↥(π '' coreK)) :=
+      hUo.preimage continuous_subtype_val
+    have hinj : ∀ x ∈ (Subtype.val ⁻¹' (π '' coreU \ π '' placedDisk p (θ e p)) : Set ↥(π '' coreK)),
+        ∀ x' : ↥(π '' coreK), α' x' = α' x → x' = x := by
+      intro x hx x' hxx'
+      rcases (hα'r x' x).1 hxx' with h | ⟨-, h⟩
+      · exact h
+      · exact absurd h hx.2
+    obtain ⟨k, hks, -, hk⟩ := quotientChart_holds α' hα'c hα's _ hO hinj
+    let f : ↥(π '' coreU \ π '' placedDisk p (θ e p)) → X' := fun u => α' ⟨u.1, hUK u.2⟩
+    have hf : Topology.IsOpenEmbedding f := by
+      refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+      · exact hα'c.comp (continuous_subtype_val.subtype_mk _)
+      · intro a b hab
+        have h1 := hinj ⟨b.1, hUK b.2⟩ b.2 ⟨a.1, hUK a.2⟩ hab
+        exact Subtype.ext (congrArg Subtype.val h1)
+      · intro V hV
+        obtain ⟨V₀, hV₀, rfl⟩ := isOpen_induced_iff.1 hV
+        have himgV : f '' (Subtype.val ⁻¹' V₀) =
+            k '' (Subtype.val ⁻¹' (V₀ ∩ (π '' coreU \ π '' placedDisk p (θ e p))) : Set ↥(π '' coreK)) := by
+          ext z
+          constructor
+          · rintro ⟨u, hu, rfl⟩
+            exact ⟨⟨u.1, hUK u.2⟩, ⟨hu, u.2⟩, hk _⟩
+          · rintro ⟨w, ⟨hw1, hw2⟩, rfl⟩
+            exact ⟨⟨w.1, hw2⟩, hw1, (hk w).symm⟩
+        rw [himgV]
+        refine k.isOpen_image_of_subset_source ((hV₀.inter hUo).preimage continuous_subtype_val) ?_
+        rw [hks]
+        exact fun w hw => hw.2
+    have hTne' : (Subtype.val ⁻¹' (π '' placedDisk p₁ (θ e₁ p₁)) :
+        Set ↥(π '' coreU \ π '' placedDisk p (θ e p))).Nonempty := by
+      obtain ⟨q, hq⟩ := hTne
+      exact ⟨⟨q, hTU hq⟩, hq⟩
+    have h3 := starLikeEmbed_holds f hf hTne' ⟨c₁⟩
+    have himg : f '' (Subtype.val ⁻¹' (π '' placedDisk p₁ (θ e₁ p₁)) :
+        Set ↥(π '' coreU \ π '' placedDisk p (θ e p))) =
+        α' '' (Subtype.val ⁻¹' (π '' placedDisk p₁ (θ e₁ p₁))) := by
+      ext z
+      constructor
+      · rintro ⟨u, hu, rfl⟩
+        exact ⟨⟨u.1, hUK u.2⟩, hu, rfl⟩
+      · rintro ⟨w, hw, rfl⟩
+        exact ⟨⟨w.1, hTU hw⟩, hw, rfl⟩
+    rw [← himg]
+    exact h3
+  · -- the image of the hole is closed
+    have h1 : IsClosed (Subtype.val ⁻¹' (π '' closedHole e p) : Set ↥(π '' coreK)) :=
+      ((isCompact_closedHole e p).image hπ.1).isClosed.preimage continuous_subtype_val
+    exact (h1.isCompact.image hα'c).isClosed
+  · -- the nontrivial fibres miss the image of the hole
+    intro y hnt
+    obtain ⟨e₁, p₁, hp₁, hne₁, hfy⟩ := hfib y hnt
+    rw [hfy, Set.disjoint_left]
+    rintro _ ⟨w, hw, rfl⟩ ⟨v, hv, hvw⟩
+    rcases (hα'r v w).1 hvw with h | ⟨-, h⟩
+    · rw [h] at hv
+      exact Set.disjoint_left.1 (hholedisk e p hp e₁ p₁ hp₁ (hne₁.imp Ne.symm Ne.symm)) hv hw
+    · exact Set.disjoint_left.1 (hdisj e₁ p₁ hp₁ e p hp hne₁) hw h
+
+/-- **(E′), scratch proof.** -/
+theorem idealHoleE_review : idealHoleETarget := by
+  intro P hP hne ρ ε κ W θ hρ hF hsep e p hp Q _ π hπ X₂ _ α₂ hα₂ Xc _ qc hqc
+  haveI : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  haveI : CompactSpace ↥(π '' coreK) := isCompact_iff_compactSpace.1 (isCompact_coreK.image hπ.1)
+  have hDc : IsCompact (placedDisk p (θ e p)) :=
+    isCompact_of_isFlatTwoCell ((idealDiskDisjoint_holds P hP hne ρ ε κ W θ hρ hF).1 e p hp)
+  have hS : IsClosed (Subtype.val ⁻¹' (π '' placedDisk p (θ e p)) : Set ↥(π '' coreK)) :=
+    (hDc.image hπ.1).isClosed.preimage continuous_subtype_val
+  -- the quotient of the Step 1 quotient by the one disk
+  have hr'eq : Equivalence (fun u v : ↥(π '' coreK) =>
+      u = v ∨ ((u : Q) ∈ π '' placedDisk p (θ e p) ∧ (v : Q) ∈ π '' placedDisk p (θ e p))) := by
+    refine ⟨fun u => Or.inl rfl, ?_, ?_⟩
+    · rintro u v (h | ⟨h1, h2⟩)
+      · exact Or.inl h.symm
+      · exact Or.inr ⟨h2, h1⟩
+    · rintro u v w (h | ⟨h1, h2⟩) (h' | ⟨h1', h2'⟩)
+      · exact Or.inl (h.trans h')
+      · rw [h]
+        exact Or.inr ⟨h1', h2'⟩
+      · rw [← h']
+        exact Or.inr ⟨h1, h2⟩
+      · exact Or.inr ⟨h1, h2'⟩
+  have hr'cl : IsClosed {q : ↥(π '' coreK) × ↥(π '' coreK) |
+      q.1 = q.2 ∨ ((q.1 : Q) ∈ π '' placedDisk p (θ e p) ∧ (q.2 : Q) ∈ π '' placedDisk p (θ e p))} := by
+    have h : {q : ↥(π '' coreK) × ↥(π '' coreK) |
+        q.1 = q.2 ∨ ((q.1 : Q) ∈ π '' placedDisk p (θ e p) ∧ (q.2 : Q) ∈ π '' placedDisk p (θ e p))} =
+        Set.diagonal ↥(π '' coreK) ∪
+          (Subtype.val ⁻¹' (π '' placedDisk p (θ e p))) ×ˢ (Subtype.val ⁻¹' (π '' placedDisk p (θ e p))) := by
+      ext q
+      exact Iff.rfl
+    rw [h]
+    exact isClosed_diagonal.union (hS.prod hS)
+  obtain ⟨X', instX', α', -, hα'c, hα's, hα'r⟩ := compactQuotient_holds.1 _ hr'eq hr'cl
+  have hα'r' : ∀ u v : ↥(π '' coreK), α' u = α' v ↔
+      u = v ∨ ((u : Q) ∈ π '' placedDisk p (θ e p) ∧ (v : Q) ∈ π '' placedDisk p (θ e p)) := hα'r
+  have hrp : Continuous (restrictPiece π coreK) := (hπ.1.comp continuous_subtype_val).subtype_mk _
+  -- the two factors of the canonical map
+  obtain ⟨b₁, hb₁c, hb₁⟩ := compactQuotient_holds.2.2 qc (fun x => α' (restrictPiece π coreK x)) hqc.1 hqc.2.1
+    (hα'c.comp hrp) (by
+      intro x y hxy
+      rcases (hqc.2.2 x y).1 hxy with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rw [Subtype.ext h]
+      · exact (hα'r' _ _).2 (Or.inr ⟨⟨x, h1, rfl⟩, ⟨y, h2, rfl⟩⟩)
+      · have h3 : restrictPiece π coreK x = restrictPiece π coreK y :=
+          Subtype.ext ((hπ.2.2.2 x y).2 (Or.inr h2))
+        show α' (restrictPiece π coreK x) = α' (restrictPiece π coreK y)
+        rw [h3])
+  have hb₁' : ∀ x, b₁ (qc x) = α' (restrictPiece π coreK x) := hb₁
+  have hb₁s : Function.Surjective b₁ := by
+    intro v
+    obtain ⟨u, rfl⟩ := hα's v
+    obtain ⟨z, hz, hzu⟩ := u.2
+    refine ⟨qc ⟨z, hz⟩, ?_⟩
+    rw [hb₁']
+    exact congrArg α' (Subtype.ext hzu)
+  obtain ⟨b₂, hb₂c, hb₂⟩ := compactQuotient_holds.2.2 α' α₂ hα'c hα's hα₂.1 (by
+    intro u v huv
+    rcases (hα'r' u v).1 huv with h | ⟨h1, h2⟩
+    · rw [h]
+    · exact (hα₂.2.2 u v).2 (Or.inr ⟨e, p, hp, h1, h2⟩))
+  have h1 := b1_near hP hne hρ hF hp (hsep e p hp) π hπ qc hqc α' hα'c hα'r' b₁ hb₁c hb₁s hb₁'
+  have h2 := b2_near hP hne hρ hF hsep hp π hπ α₂ hα₂ α' hα'c hα's hα'r' b₂ hb₂c hb₂
+  obtain ⟨e₁, -, he₁⟩ := h1 1 one_pos
+  obtain ⟨e₂, -, he₂⟩ := h2 1 one_pos
+  refine ⟨e₁.trans e₂, fun x hx => ?_⟩
+  show e₂ (e₁ (qc x)) = α₂ (restrictPiece π coreK x)
+  rw [he₁ (qc x) ⟨x, hx, rfl⟩, hb₁' x, he₂ _ ⟨restrictPiece π coreK x, ⟨x, hx, rfl⟩, rfl⟩, hb₂]
+
+end ReviewE
+
+#print axioms ReviewE.b2_near
+#print axioms ReviewE.idealHoleE_review

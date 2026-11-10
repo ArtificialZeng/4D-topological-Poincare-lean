@@ -1,0 +1,152 @@
+holeSet : List Bool → List Step → Set ↑coreK
+def Poincare4D.IdealDesign.holeSet : List Bool → List Step → Set ↑coreK :=
+fun e p => {x | ↑x ∈ closedHole e p}
+def Poincare4D.IdealDesign.idealHoleETarget : Prop :=
+∀ (P : List Bool → Set (List Step)),
+  IsPathDesign P →
+    (∀ (e : List Bool), [] ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e) →
+          IsDiskFamily P ρ ε κ W θ →
+            (∀ (e : List Bool), ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) →
+              ∀ (e : List Bool),
+                ∀ p ∈ P e,
+                  ∀ {Q : Type} [inst : MetricSpace Q] (π : Whitehead.Ambient → Q),
+                    IsStepOneMap P π →
+                      ∀ {X₂ : Type} [inst_1 : MetricSpace X₂] (α₂ : ↑(π '' coreK) → X₂),
+                        IsDiskQuotient P θ π α₂ →
+                          ∀ {Xc : Type} [inst : MetricSpace Xc] (qc : ↑coreK → Xc),
+                            IsHoleCQuotient P θ e p qc →
+                              ∃ b', ∀ x ∈ holeSet e p, b' (qc x) = α₂ (restrictPiece π coreK x)
+def Poincare4D.IdealDesign.idealHoleCTarget : Prop :=
+∀ (P : List Bool → Set (List Step)),
+  IsPathDesign P →
+    (∀ (e : List Bool), [] ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e) →
+          IsDiskFamily P ρ ε κ W θ →
+            ∀ (e : List Bool),
+              ∀ p ∈ P e,
+                ∃ Λ₀,
+                  1 < Λ₀ ∧
+                    ∀ (lam₁ : ℝ),
+                      1 < lam₁ →
+                        lam₁ < Λ₀ →
+                          ∀ {Xc : Type} [inst : MetricSpace Xc] (qc : ↑coreK → Xc),
+                            IsHoleCQuotient P θ e p qc →
+                              ∀ {Xm : Type} [inst_1 : MetricSpace Xm] (qm : ↑coreK → Xm),
+                                IsHoleModQuotient P θ e p lam₁ qm → ∃ a', ⇑a' '' qc '' holeSet e p = qm '' holeSet e p
+def Poincare4D.IdealDesign.idealHoleMTarget : Prop :=
+∀ (P : List Bool → Set (List Step)),
+  IsPathDesign P →
+    (∀ (e : List Bool), [] ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e) →
+          IsDiskFamily P ρ ε κ W θ →
+            ∀ (e : List Bool),
+              ∀ p ∈ P e,
+                ∃ Λ₀,
+                  1 < Λ₀ ∧
+                    ∀ (lam₁ : ℝ),
+                      1 < lam₁ →
+                        lam₁ < Λ₀ →
+                          ∀ {Xm : Type} [inst : MetricSpace Xm] (qm : ↑coreK → Xm),
+                            IsHoleModQuotient P θ e p lam₁ qm → Nonempty (StarLikeChart (qm '' holeSet e p))
+def Poincare4D.IdealDesign.idealStepThreeTarget : Prop :=
+∀ (P : List Bool → Set (List Step)),
+  IsPathDesign P →
+    (∀ (e : List Bool), [] ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e) →
+          IsDiskFamily P ρ ε κ W θ →
+            (∀ (e : List Bool), ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) →
+              ∀ {Q : Type} [inst : MetricSpace Q] (π : Whitehead.Ambient → Q),
+                IsStepOneMap P π →
+                  ∀ {X₂ : Type} [inst_1 : MetricSpace X₂] (α₂ : ↑(π '' coreK) → X₂),
+                    IsDiskQuotient P θ π α₂ →
+                      ∀ (e : List Bool), ∀ p ∈ P e, Nonempty (StarLikeChart (holeImage π α₂ e p))
+def Poincare4D.IdealDesign.idealAssemblyTarget : Prop :=
+∀ (P : List Bool → Set (List Step)),
+  IsPathDesign P →
+    (∀ (e : List Bool), [] ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ (e : List Bool), ρ e < DS045CantorGapIntervals.rightEndpoint e - DS045CantorGapIntervals.leftEndpoint e) →
+          IsDiskFamily P ρ ε κ W θ →
+            (∀ (e : List Bool), ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) →
+              ∀ {Q : Type} [inst : MetricSpace Q] (π : Whitehead.Ambient → Q),
+                IsStepOneMap P π →
+                  ∀ {X₂ : Type} [inst_1 : MetricSpace X₂] (α₂ : ↑(π '' coreK) → X₂),
+                    IsDiskQuotient P θ π α₂ →
+                      ∀ {Y : Type} [inst_2 : MetricSpace Y] (α₃ : X₂ → Y),
+                        IsHoleQuotient P π α₂ α₃ →
+                          (∀ (e : List Bool), ∀ p ∈ P e, Nonempty (StarLikeChart (holeImage π α₂ e p))) →
+                            ∀ (A : Set ↑coreK),
+                              IsClosed A →
+                                ∀ (m : ℕ),
+                                  (∀ x ∈ A, ↑x ∉ stage4 P m) →
+                                    (∀ (e : List Bool), ∀ p ∈ P e, ∀ x ∈ A, ↑x ∉ placedDisk p (θ e p)) →
+                                      (∀ (e : List Bool), ∀ p ∈ P e, ∀ x ∈ A, ↑x ∉ closedHole e p) →
+                                        NearHomeomorphismRel α₃ (α₂ '' restrictPiece π coreK '' A) ∧
+                                          NearHomeomorphismRel (α₃ ∘ α₂ ∘ restrictPiece π coreK) A
+@StarLikeChart : {X : Type u_1} → [TopologicalSpace X] → Set X → Type (max 1 u_1)
+structure Poincare4D.BingShrinking.StarLikeChart.{u_1} {X : Type u_1} [TopologicalSpace X] (T : Set X) :
+  Type (max 1 u_1)
+number of parameters: 3
+fields:
+  Poincare4D.BingShrinking.StarLikeChart.Z : Type
+  Poincare4D.BingShrinking.StarLikeChart.metricZ : MetricSpace self.Z
+  Poincare4D.BingShrinking.StarLikeChart.compactZ : CompactSpace self.Z
+  Poincare4D.BingShrinking.StarLikeChart.k : PartialHomeomorph X (Cone self.Z)
+  Poincare4D.BingShrinking.StarLikeChart.isOpen_source : IsOpen self.k.source
+  Poincare4D.BingShrinking.StarLikeChart.isOpen_target : IsOpen self.k.target
+  Poincare4D.BingShrinking.StarLikeChart.q : self.Z → ℝ
+  Poincare4D.BingShrinking.StarLikeChart.usc_q : UpperSemicontinuous self.q
+  Poincare4D.BingShrinking.StarLikeChart.nonneg_q : ∀ (z : self.Z), 0 ≤ self.q z
+  Poincare4D.BingShrinking.StarLikeChart.subset_source : T ⊆ self.k.source
+  Poincare4D.BingShrinking.StarLikeChart.image_eq : ↑self.k '' T = starLike self.q
+constructor:
+  Poincare4D.BingShrinking.StarLikeChart.mk.{u_1} {X : Type u_1} [TopologicalSpace X] {T : Set X} (Z : Type)
+    [metricZ : MetricSpace Z] [compactZ : CompactSpace Z] (k : PartialHomeomorph X (Cone Z))
+    (isOpen_source : IsOpen k.source) (isOpen_target : IsOpen k.target) (q : Z → ℝ) (usc_q : UpperSemicontinuous q)
+    (nonneg_q : ∀ (z : Z), 0 ≤ q z) (subset_source : T ⊆ k.source) (image_eq : ↑k '' T = starLike q) : StarLikeChart T
+idealCore_holds : idealCoreTarget
+Poincare4D.StarLikeSubtype.starLikeSubtype_holds : Poincare4D.StarLikeSubtype.starLikeSubtypeTarget
+@restrictPiece : {X : Type u_1} → {Y : Type u_2} → (π : X → Y) → (K : Set X) → ↑K → ↑(π '' K)
+def Poincare4D.IdealDesign.holeImage : {Q : Type} →
+  [MetricSpace Q] → (π : Whitehead.Ambient → Q) → {X₂ : Type} → (↑(π '' coreK) → X₂) → List Bool → List Step → Set X₂ :=
+fun {Q} [MetricSpace Q] π {X₂} α₂ e p => α₂ '' Subtype.val ⁻¹' π '' closedHole e p
+def Poincare4D.IdealDesign.IsHoleCQuotient : (List Bool → Set (List Step)) →
+  (List Bool → List Step → ℝ × ℝ → ℝ) →
+    List Bool → List Step → {Xc : Type} → [TopologicalSpace Xc] → (↑coreK → Xc) → Prop :=
+fun P θ e p {Xc} [TopologicalSpace Xc] qc =>
+  Continuous qc ∧ Function.Surjective qc ∧ ∀ (x y : ↑coreK), qc x = qc y ↔ HoleCRel P θ e p ↑x ↑y
+def Poincare4D.IdealDesign.IsHoleModQuotient : (List Bool → Set (List Step)) →
+  (List Bool → List Step → ℝ × ℝ → ℝ) →
+    List Bool → List Step → ℝ → {Xm : Type} → [TopologicalSpace Xm] → (↑coreK → Xm) → Prop :=
+fun P θ e p lam₁ {Xm} [TopologicalSpace Xm] qm =>
+  Continuous qm ∧ Function.Surjective qm ∧ ∀ (x y : ↑coreK), qm x = qm y ↔ HoleModRel P θ e p lam₁ ↑x ↑y
+def Poincare4D.IdealDesign.HoleCRel : (List Bool → Set (List Step)) →
+  (List Bool → List Step → ℝ × ℝ → ℝ) → List Bool → List Step → Whitehead.Ambient → Whitehead.Ambient → Prop :=
+fun P θ e p x y =>
+  x = y ∨ x ∈ placedDisk p (θ e p) ∧ y ∈ placedDisk p (θ e p) ∨ x ∈ closedHole e p ∧ ∀ (n : ℕ), SameStagePiece P n x y
+def Poincare4D.IdealDesign.HoleModRel : (List Bool → Set (List Step)) →
+  (List Bool → List Step → ℝ × ℝ → ℝ) → List Bool → List Step → ℝ → Whitehead.Ambient → Whitehead.Ambient → Prop :=
+fun P θ e p lam₁ x y =>
+  x = y ∨
+    x ∈ placedDisk p (θ e p) ∧ y ∈ placedDisk p (θ e p) ∨
+      ∃ lam,
+        0 < lam ∧
+          lam ≤ lam₁ ∧
+            ∃ X₀ ∈ faceModel e,
+              ∃ Y₀ ∈ faceModel e,
+                (∀ (n : ℕ), SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) Y₀)) ∧
+                  x = holeRay e p lam X₀ ∧ y = holeRay e p lam Y₀
+def Poincare4D.IdealDesign.coreK : Set Whitehead.Ambient :=
+{X | X.2.1 ∈ Set.Icc (-1) 2 ∧ ‖X.2.2‖ ≤ 3}
+@NearHomeomorphismRel : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → [MetricSpace Y] → (X → Y) → Set X → Prop
+def Poincare4D.BingShrinking.NearHomeomorphismRel.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [MetricSpace X] → [MetricSpace Y] → (X → Y) → Set X → Prop :=
+fun {X} {Y} [MetricSpace X] [MetricSpace Y] f A =>
+  ∀ (ε : ℝ), 0 < ε → ∃ e, (∀ (x : X), dist (f x) (e x) < ε) ∧ ∀ x ∈ A, e x = f x
+'Poincare4D.IdealDesign.idealStepThreeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.IdealDesign.idealHoleETarget' depends on axioms: [propext, Classical.choice, Quot.sound]

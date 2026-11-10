@@ -1,0 +1,43 @@
+import IdealHoleCone
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let N := `Poincare4D.IdealDesign
+  let B := `Poincare4D.BingShrinking
+  let W := `Poincare4D.BingShrinking.Whitehead
+  let C := `Poincare4D.CompactQuotient
+  for n in #[N ++ `idealHoleCone_holds, N ++ `idealHoleConeTarget, N ++ `exists_chain, N ++ `chain_word,
+      N ++ `closedHole_saturated, N ++ `no_disk_at_gap, N ++ `placedDisk_subset_coreU, N ++ `closedHole_subset_coreU,
+      N ++ `isCompact_coreK, N ++ `isCompact_tube, N ++ `subTorus_subset_openT, N ++ `pathMap_cons_image_subset,
+      N ++ `pathMap_injOn, N ++ `pathMap_mapsTo, N ++ `pathMap_append, N ++ `IsPathDesign, N ++ `IsDiskFamily,
+      N ++ `IsStepOneMap, N ++ `IsDiskQuotient, N ++ `SameStagePiece, N ++ `piece4, N ++ `closedHole,
+      N ++ `placedDisk, N ++ `placedEdge, N ++ `coreK, N ++ `coreU, N ++ `lift4, N ++ `pathMap, N ++ `lastSign,
+      N ++ `isCompact_closedHole, N ++ `IsDiskHeight, N ++ `cellPad, N ++ `cellN,
+      C ++ `compactQuotient_holds, B ++ `restrictPiece,
+      W ++ `spanMap_innerCircleMap, W ++ `truncEdge_eq, W ++ `collarNormal, W ++ `tubeChart,
+      `Poincare4D.ActualDesignOpenCharts.gaugeH, `Poincare4D.ActualDesignOpenCharts.twistH,
+      W ++ `CantorExit.gapCentre, W ++ `CantorExit.gapHalfWidth, `DS045CantorGapIntervals.closedGap] do
+    match env.getModuleIdxFor? n with
+    | some idx => liftIO <| IO.println s!"{n}\t{env.header.moduleNames[idx.toNat]!}"
+    | none => liftIO <| IO.println s!"{n}\tMISSING"
+  -- constants used by the main proof and by its helper lemmas, outside the owned modules
+  let owned : Array Name := #[`IdealHoleConeTarget, `IdealHoleCone]
+  let mut used : Array Name := #[]
+  for i in [0:env.header.moduleNames.size] do
+    if owned.contains env.header.moduleNames[i]! then
+      for c in env.header.moduleData[i]!.constNames do
+        match env.find? c with
+        | some (.thmInfo v) => used := used ++ v.value.getUsedConstants
+        | some (.defnInfo v) => used := used ++ v.value.getUsedConstants
+        | _ => pure ()
+  let mut seen : Array Name := #[]
+  for c in used do
+    if seen.contains c then continue
+    seen := seen.push c
+    if (`Poincare4D).isPrefixOf c || (`DS045CantorGapIntervals).isPrefixOf c then
+      match env.getModuleIdxFor? c with
+      | some idx =>
+        let m := env.header.moduleNames[idx.toNat]!
+        unless owned.contains m do liftIO <| IO.println s!"USED\t{c}\t{m}"
+      | none => pure ()

@@ -1,0 +1,51 @@
+import HcIface
+import IdealStepThreeTarget
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): the frozen consumer statements
+`idealHoleETarget`, `idealHoleCTarget`, `idealHoleMTarget` (read for alignment only, NOT reviewed and NOT proved)
+together with `idealHoleConeTarget` give `idealStepThreeTarget`. This checks that the definitions of the reviewed
+leaf carry the route to its last step. Not project evidence; the three statements are HYPOTHESES here.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece StarLikeChart)
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+
+theorem holeIn_eq {X : Type} (q : ↥coreK → X) (e : List Bool) (p : List Step) :
+    holeIn q e p = q '' holeSet e p := rfl
+
+/-- **Conditional reduction** (hypotheses: the frozen target under review and the three frozen, unproved
+comparison statements). -/
+theorem stepThree_of_leaves (H3 : idealHoleConeTarget) (HE : idealHoleETarget) (HC : idealHoleCTarget)
+    (HM : idealHoleMTarget) : idealStepThreeTarget := by
+  intro P hP hne ρ ε κ W θ hρ hF hsep Q _ π hπ X₂ _ α₂ hα₂ e p hp
+  obtain ⟨-, -, -, -, ⟨Λ₀, hΛ₀, h6⟩, ⟨Xc, iXc, qc, hqc⟩⟩ := H3.2 P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λc, hΛc, hC⟩ := HC P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λm, hΛm, hM⟩ := HM P hP hne ρ ε κ W θ hρ hF e p hp
+  have hmin : 1 < min Λ₀ (min Λc Λm) := lt_min hΛ₀ (lt_min hΛc hΛm)
+  have h1 : 1 < (1 + min Λ₀ (min Λc Λm)) / 2 := by linarith
+  have h2 : (1 + min Λ₀ (min Λc Λm)) / 2 < min Λ₀ (min Λc Λm) := by linarith
+  have h20 := lt_of_lt_of_le h2 (min_le_left Λ₀ (min Λc Λm))
+  have h2c := lt_of_lt_of_le h2 ((min_le_right Λ₀ (min Λc Λm)).trans (min_le_left _ _))
+  have h2m := lt_of_lt_of_le h2 ((min_le_right Λ₀ (min Λc Λm)).trans (min_le_right _ _))
+  obtain ⟨-, -, -, -, -, -, ⟨Xm, iXm, qm, hqm⟩⟩ := h6 _ h1 h20
+  exact hstar_of_leaves π α₂ qc qm (hC _ h1 h2c qc hqc qm hqm)
+    (HE P hP hne ρ ε κ W θ hρ hF hsep e p hp π hπ α₂ hα₂ qc hqc) (hM _ h1 h2m qm hqm)
+
+/-- With the scratch proof of the target: the three comparison statements give Step 3. -/
+theorem stepThree_of_three (HE : idealHoleETarget) (HC : idealHoleCTarget) (HM : idealHoleMTarget) :
+    idealStepThreeTarget :=
+  stepThree_of_leaves idealHoleCone_review HE HC HM
+
+#print axioms stepThree_of_leaves
+#print axioms stepThree_of_three
+
+end Poincare4D.IdealDesign.ReviewH3

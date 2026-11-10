@@ -1,0 +1,300 @@
+import ReviewE1
+import DiskShrink
+import RestrictHomeo
+import QuotientShrink
+import CompactQuotient
+import IdealDiskHoles
+
+/-!
+Review scratch (not project evidence), towards a scratch proof of (E′), part 2: the first stage `b₁` (the elements
+of Wh off the faces of the hole, and the hairs of the disk) is approximable by homeomorphisms which agree with it on
+the image of the hole.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewE
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece ShrinksInside DefiningSequenceData NearHomeomorphismRel)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+open Poincare4D.RestrictHomeo (restrictHomeo_holds)
+open Poincare4D.QuotientShrink (quotientShrink_holds)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+variable {P : List Bool → Set (List Step)}
+
+/-- The union of the pieces of depth `i` which miss the closed hole. -/
+def offHole (P : List Bool → Set (List Step)) (e : List Bool) (p : List Step) (i : ℕ) : Set Ambient :=
+  {x | ∃ (e' : List Bool) (p' : List Step), e'.length = i ∧ p' ∈ P e' ∧ x ∈ piece4 e' p' ∧
+    Disjoint (piece4 e' p') (closedHole e p)}
+
+/-- The union of the pieces of depth `i` which meet the closed hole. -/
+def onHole (P : List Bool → Set (List Step)) (e : List Bool) (p : List Step) (i : ℕ) : Set Ambient :=
+  {x | ∃ (e' : List Bool) (p' : List Step), e'.length = i ∧ p' ∈ P e' ∧ x ∈ piece4 e' p' ∧
+    ¬Disjoint (piece4 e' p') (closedHole e p)}
+
+theorem ne_of_not_and {e' e'' : List Bool} {p' p'' : List Step} (hE : ¬(e' = e'' ∧ p' = p'')) :
+    e' ≠ e'' ∨ p' ≠ p'' := by
+  by_contra hcon
+  exact hE ⟨by_contra fun h => hcon (Or.inl h), by_contra fun h => hcon (Or.inr h)⟩
+
+theorem not_mem_offHole (hP : IsPathDesign P) {e : List Bool} {p : List Step} {i : ℕ} {e' : List Bool}
+    {p' : List Step} (he' : e'.length = i) (hp' : p' ∈ P e') {x : Ambient} (hx : x ∈ piece4 e' p')
+    (hd : ¬Disjoint (piece4 e' p') (closedHole e p)) : x ∉ offHole P e p i := by
+  rintro ⟨e'', p'', he'', hp'', hx'', hd''⟩
+  by_cases hE : e' = e'' ∧ p' = p''
+  · obtain ⟨rfl, rfl⟩ := hE
+    exact hd hd''
+  · exact Set.disjoint_left.1 (piece4_disjoint hP (he'.trans he''.symm) hp' hp'' (ne_of_not_and hE)) hx hx''
+
+theorem isClosed_onHole (hP : IsPathDesign P) (e : List Bool) (p : List Step) (i : ℕ) :
+    IsClosed (onHole P e p i) := by
+  have h : onHole P e p i =
+      ⋃ idx ∈ {idx ∈ stageIdx P i | ¬Disjoint (piece4 idx.1 idx.2) (closedHole e p)}, piece4 idx.1 idx.2 := by
+    ext x
+    simp only [onHole, mem_iUnion, exists_prop]
+    constructor
+    · rintro ⟨e', p', he', hp', hx, hd⟩
+      exact ⟨(e', p'), ⟨⟨he', hp'⟩, hd⟩, hx⟩
+    · rintro ⟨idx, ⟨⟨he', hp'⟩, hd⟩, hx⟩
+      exact ⟨idx.1, idx.2, he', hp', hx, hd⟩
+  rw [h]
+  exact ((finite_stageIdx hP i).subset fun _ h => h.1).isClosed_biUnion fun idx _ =>
+    (isCompact_piece4 idx.1 idx.2).isClosed
+
+theorem isClosed_offHole (hP : IsPathDesign P) (e : List Bool) (p : List Step) (i : ℕ) :
+    IsClosed (offHole P e p i) := by
+  have h : offHole P e p i =
+      ⋃ idx ∈ {idx ∈ stageIdx P i | Disjoint (piece4 idx.1 idx.2) (closedHole e p)}, piece4 idx.1 idx.2 := by
+    ext x
+    simp only [offHole, mem_iUnion, exists_prop]
+    constructor
+    · rintro ⟨e', p', he', hp', hx, hd⟩
+      exact ⟨(e', p'), ⟨⟨he', hp'⟩, hd⟩, hx⟩
+    · rintro ⟨idx, ⟨⟨he', hp'⟩, hd⟩, hx⟩
+      exact ⟨idx.1, idx.2, he', hp', hx, hd⟩
+  rw [h]
+  exact ((finite_stageIdx hP i).subset fun _ h => h.1).isClosed_biUnion fun idx _ =>
+    (isCompact_piece4 idx.1 idx.2).isClosed
+
+theorem offHole_subset_stage (e : List Bool) (p : List Step) (i : ℕ) : offHole P e p i ⊆ stage4 P i := by
+  rintro x ⟨e', p', he', hp', hx, -⟩
+  exact mem_stage4.2 ⟨e', he', p', hp', hx⟩
+
+/-- A homeomorphism supported in a stage and preserving its components, restricted to the pieces which miss the
+closed hole. -/
+theorem exists_restricted (hP : IsPathDesign P) (e : List Bool) (p : List Step) (i : ℕ) (H : Ambient ≃ₜ Ambient)
+    (hoff : ∀ x, x ∉ stage4 P i → H x = x)
+    (hcomp : ∀ x ∈ stage4 P i, H x ∈ connectedComponentIn (stage4 P i) x) :
+    ∃ H' : Ambient ≃ₜ Ambient, (∀ x ∈ offHole P e p i, H' x = H x) ∧ ∀ x, x ∉ offHole P e p i → H' x = x := by
+  -- `H` keeps every piece
+  have hpiece : ∀ (e' : List Bool) (p' : List Step), e'.length = i → p' ∈ P e' → ∀ x ∈ piece4 e' p',
+      H x ∈ piece4 e' p' := by
+    intro e' p' he' hp' x hx
+    subst he'
+    exact component_stage4 hP hp' hx (hcomp x (mem_stage4.2 ⟨e', rfl, p', hp', hx⟩))
+  refine restrictHomeo_holds H (offHole P e p i) ?_ ?_
+  · intro x
+    constructor
+    · rintro ⟨e', p', he', hp', hHx, hd⟩
+      by_cases hxs : x ∈ stage4 P i
+      · obtain ⟨e'', he'', p'', hp'', hx''⟩ := mem_stage4.1 hxs
+        have hHx'' := hpiece e'' p'' he'' hp'' x hx''
+        by_cases hE : e' = e'' ∧ p' = p''
+        · obtain ⟨rfl, rfl⟩ := hE
+          exact ⟨e', p', he', hp', hx'', hd⟩
+        · exact absurd hHx'' (Set.disjoint_left.1
+            (piece4_disjoint hP (he'.trans he''.symm) hp' hp'' (ne_of_not_and hE)) hHx)
+      · rw [hoff x hxs] at hHx
+        exact ⟨e', p', he', hp', hHx, hd⟩
+    · rintro ⟨e', p', he', hp', hx, hd⟩
+      exact ⟨e', p', he', hp', hpiece e' p' he' hp' x hx, hd⟩
+  · intro x hx
+    have hxF : x ∈ offHole P e p i := (isClosed_offHole hP e p i).frontier_subset hx
+    have hsub : (offHole P e p i)ᶜ ⊆ onHole P e p i ∪ (stage4 P i)ᶜ := by
+      intro y hy
+      by_cases hys : y ∈ stage4 P i
+      · obtain ⟨e', he', p', hp', hy'⟩ := mem_stage4.1 hys
+        left
+        refine ⟨e', p', he', hp', hy', fun hd => hy ⟨e', p', he', hp', hy', hd⟩⟩
+      · exact Or.inr hys
+    have hxc : x ∈ closure (offHole P e p i)ᶜ := by
+      have := hx
+      rw [frontier_eq_closure_inter_closure] at this
+      exact this.2
+    have hxc' : x ∈ onHole P e p i ∪ closure (stage4 P i)ᶜ := by
+      have := closure_mono hsub hxc
+      rwa [closure_union, (isClosed_onHole hP e p i).closure_eq] at this
+    rcases hxc' with ⟨e', p', he', hp', hx', hd⟩ | hx'
+    · exact absurd hxF (not_mem_offHole hP he' hp' hx' hd)
+    · have hcl : IsClosed {y : Ambient | H y = y} := isClosed_eq H.continuous continuous_id
+      exact closure_minimal (fun y hy => hoff y hy) hcl hx'
+
+variable {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ} {θ : List Bool → List Step → ℝ × ℝ → ℝ}
+
+/-- **The first stage of (E′).** The map `b₁ : X_c → X'` onto the quotient of the Step 1 quotient by the image of the
+one disk of `(e, p)` is approximable by homeomorphisms which agree with it on the image of the closed hole. -/
+theorem b1_near (hP : IsPathDesign P) (hne : ∀ e, ([] : List Step) ∉ P e)
+    (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e) (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool}
+    {p : List Step} (hp : p ∈ P e) (hsep : IsDiskSep e (lastSign p) (relBelow P e p) (θ e p))
+    {Q : Type} [MetricSpace Q] (π : Ambient → Q) (hπ : IsStepOneMap P π)
+    {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc) (hqc : IsHoleCQuotient P θ e p qc)
+    {X' : Type} [MetricSpace X'] (α' : ↥(π '' coreK) → X') (hα'c : Continuous α')
+    (hα'r : ∀ u v : ↥(π '' coreK), α' u = α' v ↔
+      u = v ∨ ((u : Q) ∈ π '' placedDisk p (θ e p) ∧ (v : Q) ∈ π '' placedDisk p (θ e p)))
+    (b₁ : Xc → X') (hb₁c : Continuous b₁) (hb₁s : Function.Surjective b₁)
+    (hb₁ : ∀ x, b₁ (qc x) = α' (restrictPiece π coreK x)) :
+    NearHomeomorphismRel b₁ (qc '' holeSet e p) := by
+  haveI : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  haveI : CompactSpace ↥(π '' coreK) := isCompact_iff_compactSpace.1 (isCompact_coreK.image hπ.1)
+  obtain ⟨-, hsat, -⟩ := idealWhDisks_holds P hP
+  obtain ⟨hdef, -, -, -⟩ := (idealStepOne_holds P hP).2 π hπ
+  have hshr := diskShrink_holds P hP hne ρ ε κ W θ hρ hF e p hp hsep
+  have hDU : placedDisk p (θ e p) ⊆ coreU := placedDisk_subset_coreU hne hρ hF hp
+  have hanti : ∀ {a b : ℕ}, a ≤ b → stage4 P b ⊆ stage4 P a := fun hab =>
+    antitone_nat_of_succ_le (fun n => stage4_succ_subset hP n) hab
+  refine quotientShrink_holds.2 qc b₁ hqc.1 hqc.2.1 hb₁c hb₁s (holeSet e p) ?_
+  intro ε' hε'
+  obtain ⟨δ₁, hδ₁, hqcu⟩ := Metric.uniformContinuous_iff.1
+    (CompactSpace.uniformContinuous_of_continuous hqc.1) (ε' / 2) (half_pos hε')
+  obtain ⟨δ₂, hδ₂, hα'u⟩ := Metric.uniformContinuous_iff.1
+    (CompactSpace.uniformContinuous_of_continuous hα'c) ε' hε'
+  obtain ⟨i₁, hi₁⟩ := hdef.small δ₂ hδ₂
+  obtain ⟨m, hm⟩ := straddle_small hP qc hqc (half_pos hε')
+  obtain ⟨j, H, hHD, hHoff, hHcomp, hHsmall⟩ := hshr (max i₁ m) δ₁ hδ₁
+  obtain ⟨H', hH'on, hH'off⟩ := exists_restricted hP e p (max i₁ m) H hHoff hHcomp
+  -- properties of the restricted homeomorphism
+  have hH'D : ∀ x ∈ placedDisk p (θ e p), H' x = x := by
+    intro x hx
+    by_cases hxF : x ∈ offHole P e p (max i₁ m)
+    · rw [hH'on x hxF]
+      exact hHD x hx
+    · exact hH'off x hxF
+  have hH'B : ∀ x ∈ closedHole e p, H' x = x := by
+    intro x hx
+    apply hH'off
+    rintro ⟨e', p', -, -, hx', hd⟩
+    exact Set.disjoint_left.1 hd hx' hx
+  have hH'stage : ∀ x, x ∉ stage4 P (max i₁ m) → H' x = x := fun x hx =>
+    hH'off x fun h => hx (offHole_subset_stage e p _ h)
+  have hH'comp : ∀ x ∈ stage4 P (max i₁ m), H' x ∈ connectedComponentIn (stage4 P (max i₁ m)) x := by
+    intro x hx
+    by_cases hxF : x ∈ offHole P e p (max i₁ m)
+    · rw [hH'on x hxF]
+      exact hHcomp x hx
+    · rw [hH'off x hxF]
+      exact mem_connectedComponentIn hx
+  have hfix : ∀ x, H' (H' x) = H' x → H' x = x := fun x h => H'.injective h
+  have hSK : stage4 P (max i₁ m) ⊆ coreK := (stage4_subset_coreU _).trans coreU_subset_coreK
+  have hiff : ∀ x, x ∈ coreK ↔ H' x ∈ coreK := by
+    intro x
+    by_cases hx : x ∈ stage4 P (max i₁ m)
+    · exact ⟨fun _ => hSK (connectedComponentIn_subset _ _ (hH'comp x hx)), fun _ => hSK hx⟩
+    · rw [hH'stage x hx]
+  -- elements of Wh
+  have subE : ∀ x x' : ↥coreK, (∀ n : ℕ, SameStagePiece P n x x') →
+      dist (qc (H'.subtype hiff x)) (qc (H'.subtype hiff x')) < ε' / 2 := by
+    intro x x' hel
+    obtain ⟨e', p', he', hp', hx, hx'⟩ := hel (max i₁ m)
+    by_cases hd : Disjoint (piece4 e' p') (closedHole e p)
+    · have hxF : (x : Ambient) ∈ offHole P e p (max i₁ m) := ⟨e', p', he', hp', hx, hd⟩
+      have hx'F : (x' : Ambient) ∈ offHole P e p (max i₁ m) := ⟨e', p', he', hp', hx', hd⟩
+      obtain ⟨e₂, p₂, he₂, hp₂, hx₂, hx₂'⟩ := hel j
+      have hxj : (x : Ambient) ∈ stage4 P j := mem_stage4.2 ⟨e₂, he₂, p₂, hp₂, hx₂⟩
+      have hsubj : piece4 e₂ p₂ ⊆ stage4 P j := fun z hz => mem_stage4.2 ⟨e₂, he₂, p₂, hp₂, hz⟩
+      have hcc : (x' : Ambient) ∈ connectedComponentIn (stage4 P j) x :=
+        (isConnected_piece4 e₂ p₂).isPreconnected.subset_connectedComponentIn hx₂ hsubj hx₂'
+      have hdist : dist (H x) (H x') < δ₁ := hHsmall x hxj x' hcc
+      apply hqcu
+      show dist (H' x) (H' x') < δ₁
+      rw [hH'on _ hxF, hH'on _ hx'F]
+      exact hdist
+    · obtain ⟨b, hb1, hb2⟩ := Set.not_disjoint_iff.1 hd
+      have e1 : H'.subtype hiff x = x := Subtype.ext (hH'off _ (not_mem_offHole hP he' hp' hx hd))
+      have e2 : H'.subtype hiff x' = x' := Subtype.ext (hH'off _ (not_mem_offHole hP he' hp' hx' hd))
+      rw [e1, e2]
+      have hbK : b ∈ coreK := coreU_subset_coreK (closedHole_subset_coreU e p hb2)
+      exact hm ⟨b, hbK⟩ x x' hb2 (same_le hP (le_max_right _ _) ⟨e', p', he', hp', hb1, hx⟩)
+        (same_le hP (le_max_right _ _) ⟨e', p', he', hp', hb1, hx'⟩)
+  -- the class of the disk
+  have subD : ∀ x : ↥coreK, π x ∈ π '' placedDisk p (θ e p) →
+      ∃ d : ↥coreK, (d : Ambient) ∈ placedDisk p (θ e p) ∧ dist (qc (H'.subtype hiff x)) (qc d) < ε' / 2 := by
+    rintro x ⟨d, hd, hdx⟩
+    refine ⟨⟨d, coreU_subset_coreK (hDU hd)⟩, hd, ?_⟩
+    rcases (hπ.2.2.2 d x).1 hdx with h1 | h1
+    · have e0 : (⟨d, coreU_subset_coreK (hDU hd)⟩ : ↥coreK) = x := Subtype.ext h1
+      have e1 : H'.subtype hiff x = x := Subtype.ext (hH'D _ (h1 ▸ hd))
+      rw [e1, e0, dist_self]
+      exact half_pos hε'
+    · have h2 := subE ⟨d, coreU_subset_coreK (hDU hd)⟩ x h1
+      have e1 : H'.subtype hiff ⟨d, coreU_subset_coreK (hDU hd)⟩ = ⟨d, coreU_subset_coreK (hDU hd)⟩ :=
+        Subtype.ext (hH'D _ hd)
+      rw [e1, dist_comm] at h2
+      exact h2
+  refine ⟨H'.subtype hiff, ?_, ?_, ?_, ?_⟩
+  · intro x y
+    rw [hqc.2.2, hqc.2.2]
+    show HoleCRel P θ e p x y ↔ HoleCRel P θ e p (H' x) (H' y)
+    constructor
+    · rintro (h1 | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · left
+        rw [h1]
+      · right; left
+        rw [hH'D _ h1, hH'D _ h2]
+        exact ⟨h1, h2⟩
+      · have hyB := hsat x y h2 e p hp h1
+        right; right
+        rw [hH'B _ h1, hH'B _ hyB]
+        exact ⟨h1, h2⟩
+    · rintro (h1 | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · left
+        exact H'.injective h1
+      · have e1 := hfix x (hH'D _ h1)
+        have e2 := hfix y (hH'D _ h2)
+        rw [e1] at h1
+        rw [e2] at h2
+        exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · have hyB : H' y ∈ closedHole e p := hsat _ _ h2 e p hp h1
+        have e1 := hfix x (hH'B _ h1)
+        have e2 := hfix y (hH'B _ hyB)
+        rw [e1] at h1 h2
+        rw [e2] at h2
+        exact Or.inr (Or.inr ⟨h1, h2⟩)
+  · intro x hx
+    exact congrArg qc (Subtype.ext (hH'B _ hx))
+  · intro x x' hb
+    rw [hb₁, hb₁] at hb
+    rcases (hα'r _ _).1 hb with h1 | ⟨h1, h2⟩
+    · have hπ' : π x = π x' := congrArg Subtype.val h1
+      rcases (hπ.2.2.2 x x').1 hπ' with h2 | h2
+      · have h3 : x = x' := Subtype.ext h2
+        rw [h3, dist_self]
+        exact hε'
+      · exact (subE x x' h2).trans (half_lt_self hε')
+    · obtain ⟨d, hd, hdx⟩ := subD x h1
+      obtain ⟨d', hd', hdx'⟩ := subD x' h2
+      have hdd : qc d = qc d' := (hqc.2.2 d d').2 (Or.inr (Or.inl ⟨hd, hd'⟩))
+      calc dist (qc (H'.subtype hiff x)) (qc (H'.subtype hiff x'))
+          ≤ dist (qc (H'.subtype hiff x)) (qc d) + dist (qc d) (qc (H'.subtype hiff x')) := dist_triangle _ _ _
+        _ < ε' / 2 + ε' / 2 := by
+            rw [hdd, dist_comm (qc d')]
+            exact add_lt_add hdx hdx'
+        _ = ε' := add_halves ε'
+  · intro x
+    rw [hb₁, hb₁]
+    apply hα'u
+    show dist (π x) (π (H' x)) < δ₂
+    by_cases hx : (x : Ambient) ∈ stage4 P (max i₁ m)
+    · have h1 := hH'comp x hx
+      have h2 : connectedComponentIn (stage4 P (max i₁ m)) (x : Ambient) ⊆
+          connectedComponentIn (stage4 P i₁) x := connectedComponentIn_mono _ (hanti (le_max_left _ _))
+      exact hi₁ x (hanti (le_max_left _ _) hx) (H' x) (h2 h1)
+    · rw [hH'stage _ hx, dist_self]
+      exact hδ₂
+
+end ReviewE
+
+#print axioms ReviewE.b1_near

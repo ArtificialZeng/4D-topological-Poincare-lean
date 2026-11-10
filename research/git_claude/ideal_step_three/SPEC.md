@@ -248,3 +248,47 @@ margin; hatch clearance against the fat fibres near the edge, which reach beyond
 from the edge and the hatches miss the tube of radius `2 + ε′`) replaces new numerics beyond `R = 2`.
 
 Order of work: H3 (definitions on the tube side, quotients, generic lemmas H3a/H3b) → (E′) → (C′) → (M) → H9.
+
+## 10. State and proof plans after the tube side (lead, 2026-11-10 evening; plans only where it says so)
+
+**State.** Frozen: `idealHoleConeTarget` (H3: `lonW`, `holeHom`, `holeRay`, `faceModel`, `HoleCRel`, `HoleModRel`,
+quotients), `idealHoleETarget` (E′), `idealHoleCTarget` (C′), `idealHoleMTarget` (M), `idealStepThreeTarget`.
+Probe drafts which compile on the three standard axioms (NOT official; both targets under independent review):
+`dev/drafts/IdealHoleCone.lean.draft.txt` (H3, 914 lines), `dev/drafts/IdealHoleE.lean.draft.txt` ((E′), 866
+lines), `dev/drafts/IdealStepThreeReduce.lean.draft.txt` ((E′) ∧ (C′) ∧ (M) ⟹ Step 3). Open: (C′) and (M).
+
+**Plan for (C′)** (`relLevelPair_holds` with `X = Xc`, `Y = Xm`, `f = a` the factor of `qm` through `qc`,
+`C = qc '' holeSet`, `A = frontier C`).
+* Charts, one per face (top/bottom), side (inside/outside), tube `p ++ r` of depth `K` along the branch below `p`
+  and first step `st` below it: `levelProd (placeChart r st) h` (the 3-dimensional chart of Step 1 in the
+  coordinates of the tube `p`, times a piecewise linear level map `h`), then the cone map
+  `(φ, τ, w) ↦ holeHom s m τ (φ, c, w)` (an `OpenPartialHomeomorph` on `τ > 0`), then `lift4 (pathChart p)`, then
+  the inclusion of `coreU` into the core, then the chart of `qc` on the open set of singleton fibres
+  (`quotientChart_holds`).
+* Level maps through `(-1, a₀), (-1/2, a₁), (1/2, a₂), (1, a₃)`: inside `(λ_lo/2, λ_lo, 1 − δ, 1 − δ/2)`, outside
+  `(1 + δ/2, 1 + δ, lam₁, lam₁ + γ)`.
+* Fibres of `a`: `qc` of the radial copy of a face element at a ratio `λ ≠ 1`. Inner range: first alternative (the
+  next tube lies in `placeChart r st '' levelTube (1/64)`, the 3-dimensional content of `piece_subset_chart`).
+  Taper ranges: second alternative. Ratios within `δ/2` of `1` or below `λ_lo/2`: third alternative.
+* Smallness: `pieceSmall_holds` for the sub-system below `p` with the compact parameter `λ ∈ [0, lam₁]` and the
+  map `(λ, v) ↦ qm (holeRay λ (v, c))` (uniform smallness of the copies of deep tubes in `Xm`); the same with `qc`
+  at `λ = 1` (`face_small_branch` of the (E′) draft); uniform continuity for the zones near the face, the apex and
+  beyond `lam₁`.
+* Disjointness from `A`: inside charts lie in `qc` of the open set `{open tube of p} × {open gap}` (open in `Xc`,
+  inside `C`); outside charts miss `C` (heights beyond the gap; `C` closed).
+
+**Plan for (M).** In the unrolled strip coordinates `(s, y, t + i n)` (October `flatShear`, `angleCover`) the disk
+is the planar region `truncDisk 2` (`y = n = 0`). Rays: over an interior point of the disk the straight segments in
+the normal `(n, y)`-plane; over an edge point `L̃ u` the straight segments, in tube coordinates, into the half space
+of the cross-section of the tube on the side of the hole (`holeHom` towards the longitude). Radius: the cylinder
+gauge `max (|h′|/j, ‖(a₊, n′)‖/4)`; both faces at radius `1`. Inputs still to be proved:
+* (FF) `tubeChart (u, r ν u + n′ i ν u) = Π₃ (κ (u, r); − wtr n′ / ‖WI‖)` for all `r`, `n′`, by the four cases
+  `tubeChart_arcI`, `_arcIII`, `_hookA`, `_hookB` (`ν = collarNormal`);
+* (INJ) injectivity of the strip chart on (the tube of radius `2 + ε′`) ∪ (thin normal fibres over the disk):
+  `exists_clasp_margin`, the hatch clearance, and a compactness lemma (thin fibres over points far from the edge
+  and the hatches miss the tube of radius `2 + ε′`);
+* the outer collar of the truncated disk in the strip plane given by `κ (u, r)`, `2 − ε′ < r ≤ 2`, is a planar
+  neighbourhood of the edge (from the openness of the tube, (FF) and local injectivity);
+* the cone chart `K : U → Cone Z` constant exactly on the classes of `𝒢_mod`, `Z` the quotient of the base by the
+  radial projections of the face elements (`compactQuotient_holds`, `coneMap_holds`), and the induced chart of the
+  model quotient.

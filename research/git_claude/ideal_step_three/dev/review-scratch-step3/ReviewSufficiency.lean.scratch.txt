@@ -1,0 +1,117 @@
+import IdealStepThreeTarget
+import IdealAssemblyTarget
+import IdealAssembly
+import IdealStepTwo
+import StarLikeSubtype
+
+/-!
+Review scratch (not project evidence). Question (a): shape and sufficiency of the four frozen Step 3 targets.
+
+* `stepThree_of_three`: `idealHoleConeTarget` (only the existence of the quotients, clauses 6-7, is used),
+  (E′), (C′), (M) imply `idealStepThreeTarget`.
+* `assembly_unconditional_of_stepThree`: `idealStepThreeTarget` discharges exactly the hypothesis `hstar` of the
+  proved conditional `idealAssembly_holds`.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewStep3
+
+open Set
+open Poincare4D.IdealDesign Poincare4D.BingShrinking
+open Poincare4D.BingShrinking.Whitehead (Ambient)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint)
+
+/-- The hole image of `IdealHolesTarget` is the image of `holeSet` under the composite. -/
+theorem holeImage_eq {Q : Type} [MetricSpace Q] (π : Ambient → Q) {X₂ : Type} (α₂ : ↥(π '' coreK) → X₂)
+    (e : List Bool) (p : List Step) (hsub : closedHole e p ⊆ coreK) :
+    holeImage π α₂ e p = (fun x : ↥coreK => α₂ (restrictPiece π coreK x)) '' holeSet e p := by
+  ext u
+  constructor
+  · rintro ⟨v, ⟨y, hy, hyv⟩, rfl⟩
+    refine ⟨⟨y, hsub hy⟩, hy, ?_⟩
+    show α₂ (restrictPiece π coreK ⟨y, hsub hy⟩) = α₂ v
+    congr 1
+    exact Subtype.ext hyv
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨restrictPiece π coreK x, ⟨x.1, hx, rfl⟩, rfl⟩
+
+/-- **(a), first half.** The three comparison statements and the existence of the two quotients give Step 3. -/
+theorem stepThree_of_three (hcone : idealHoleConeTarget) (hE : idealHoleETarget) (hC : idealHoleCTarget)
+    (hM : idealHoleMTarget) : idealStepThreeTarget := by
+  intro P hP hne ρ ε κ W θ hρ hfam hsep Q _ π hπ X₂ _ α₂ hα₂ e p hp
+  obtain ⟨-, hcone'⟩ := hcone
+  obtain ⟨-, -, -, -, ⟨Λ₁, hΛ₁, hmod⟩, ⟨Xc, instXc, qc, hqc⟩⟩ := hcone' P hP hne ρ ε κ W θ hρ hfam e p hp
+  obtain ⟨Λ₂, hΛ₂, hC'⟩ := hC P hP hne ρ ε κ W θ hρ hfam e p hp
+  obtain ⟨Λ₃, hΛ₃, hM'⟩ := hM P hP hne ρ ε κ W θ hρ hfam e p hp
+  have hΛ1 : 1 < min Λ₁ (min Λ₂ Λ₃) := lt_min hΛ₁ (lt_min hΛ₂ hΛ₃)
+  have h1 : 1 < (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 := by linarith
+  have h2 : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < min Λ₁ (min Λ₂ Λ₃) := by linarith
+  have hl₁ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₁ := h2.trans_le (min_le_left _ _)
+  have hl₂ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₂ := h2.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+  have hl₃ : (1 + min Λ₁ (min Λ₂ Λ₃)) / 2 < Λ₃ := h2.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨-, -, -, -, -, -, ⟨Xm, instXm, qm, hqm⟩⟩ := hmod _ h1 hl₁
+  obtain ⟨b', hb'⟩ := hE P hP hne ρ ε κ W θ hρ hfam hsep e p hp π hπ α₂ hα₂ qc hqc
+  obtain ⟨a', ha'⟩ := hC' _ h1 hl₂ qc hqc qm hqm
+  obtain ⟨c⟩ := hM' _ h1 hl₃ qm hqm
+  have hsub : closedHole e p ⊆ coreK := fun x hx =>
+    idealCore_holds.2.2.1 ((idealCore_holds.2.2.2.2 P hP).2.1 e p hx)
+  have key : holeImage π α₂ e p = (a'.symm.trans b') '' (qm '' holeSet e p) := by
+    rw [holeImage_eq π α₂ e p hsub, ← ha']
+    ext u
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨a' (qc x), ⟨qc x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
+      simp [hb' x hx]
+    · rintro ⟨_, ⟨_, ⟨x, hx, rfl⟩, rfl⟩, rfl⟩
+      exact ⟨x, hx, by simp [hb' x hx]⟩
+  rw [key]
+  exact Poincare4D.StarLikeSubtype.starLikeSubtype_holds.2 (a'.symm.trans b') ⟨c⟩
+
+/-- The composite on the compact core, without the hypothesis `hstar`. -/
+def assemblyUnconditional : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    (∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) →
+    ∀ {Q : Type} [MetricSpace Q] (π : Ambient → Q), IsStepOneMap P π →
+    ∀ {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ →
+    ∀ {Y : Type} [MetricSpace Y] (α₃ : X₂ → Y), IsHoleQuotient P π α₂ α₃ →
+      ∀ A : Set ↥coreK, IsClosed A → ∀ m : ℕ, (∀ x ∈ A, (x : Ambient) ∉ stage4 P m) →
+        (∀ e, ∀ p ∈ P e, ∀ x ∈ A, (x : Ambient) ∉ placedDisk p (θ e p)) →
+        (∀ e, ∀ p ∈ P e, ∀ x ∈ A, (x : Ambient) ∉ closedHole e p) →
+        NearHomeomorphismRel α₃ (α₂ '' (restrictPiece π coreK '' A)) ∧
+        NearHomeomorphismRel (α₃ ∘ α₂ ∘ restrictPiece π coreK) A
+
+/-- **(a), second half.** `idealStepThreeTarget` is the hypothesis `hstar` of the conditional assembly: the same
+binders in the same order. -/
+theorem assembly_unconditional_of_stepThree (h3 : idealStepThreeTarget) : assemblyUnconditional :=
+  fun P hP hne ρ ε κ W θ hρ hfam hsep _ _ π hπ _ _ α₂ hα₂ _ _ α₃ hα₃ =>
+    idealAssembly_holds P hP hne ρ ε κ W θ hρ hfam hsep π hπ α₂ hα₂ α₃ hα₃
+      (h3 P hP hne ρ ε κ W θ hρ hfam hsep π hπ α₂ hα₂)
+
+/-- Conversely the hypothesis `hstar`, universally closed over the binders of the assembly which precede it and do
+not involve `α₃`, is literally `idealStepThreeTarget` (definitional unfolding only). -/
+theorem stepThree_iff_hstar :
+    idealStepThreeTarget ↔
+      ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+      ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+        (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+        (∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) →
+        ∀ {Q : Type} [MetricSpace Q] (π : Ambient → Q), IsStepOneMap P π →
+        ∀ {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ →
+          (∀ e, ∀ p ∈ P e, Nonempty (StarLikeChart (holeImage π α₂ e p))) :=
+  Iff.rfl
+
+/-- All four hypotheses together give the composite on the core. -/
+theorem assembly_of_three (hcone : idealHoleConeTarget) (hE : idealHoleETarget) (hC : idealHoleCTarget)
+    (hM : idealHoleMTarget) : assemblyUnconditional :=
+  assembly_unconditional_of_stepThree (stepThree_of_three hcone hE hC hM)
+
+end ReviewStep3
+
+#print axioms ReviewStep3.stepThree_of_three
+#print axioms ReviewStep3.assembly_unconditional_of_stepThree
+#print axioms ReviewStep3.stepThree_iff_hstar
+#print axioms ReviewStep3.assembly_of_three

@@ -1,0 +1,235 @@
+import IdealStepThreeTarget
+import IdealStepTwo
+import IdealDiskSep
+import IdealDiskHoles
+import IdealWhDisks
+import IdealStepOne
+import IdealPathDesign
+import IdealHoles
+import CompactQuotient
+
+/-!
+Review scratch (not project evidence): necessary conditions and bookkeeping for the frozen Step 3 targets.
+
+* `canonical_injOn_hole`: the composite `α₂ ∘ restrictPiece π coreK` identifies two points of the closed hole only
+  if they are related by `𝒢_c`. So the canonical map `X_c → X₂` is injective on the image of the hole: the
+  conclusion of (E′) is not contradictory.
+* `frontier_image_subset`, `frontier_hole_image`: the frontier of `qc '' holeSet e p` lies in the image of the
+  frontier of the hole and of the disk. This is a possible fixed set `A` for `relLevelPairTarget` in (C′); it needs
+  no hypothesis on the design.
+* `hole_pair_canonical`: for the ratios allowed by `idealHoleConeTarget` the canonical map `a : X_c → X_m` exists,
+  `a '' (qc '' holeSet) = qm '' holeSet` and `a ⁻¹' (qm '' holeSet) = qc '' holeSet`: the pair statement of (C′) is
+  the right one for a homeomorphism near `a`.
+* `hypotheses_satisfiable`: given `idealHoleConeTarget`, all hypotheses of (E′), (C′), (M) are satisfiable together.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewStep3
+
+open Set
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre)
+open Poincare4D.CompactQuotient (compactQuotient_holds)
+open DS045CantorGapIntervals (leftEndpoint rightEndpoint closedGap leftEndpoint_lt_rightEndpoint)
+
+/-- **Necessary condition for (E′).** Two points of the closed hole with the same image in the Step 2 quotient are
+related by `𝒢_c`. -/
+theorem canonical_injOn_hole {P : List Bool → Set (List Step)} (hP : IsPathDesign P)
+    (hne : ∀ e, ([] : List Step) ∉ P e) {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+    {θ : List Bool → List Step → ℝ × ℝ → ℝ} (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e)
+    (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool} {p : List Step} (hp : p ∈ P e)
+    {Q : Type} [MetricSpace Q] (π : Ambient → Q) (hπ : IsStepOneMap P π)
+    {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂) (hα₂ : IsDiskQuotient P θ π α₂)
+    {x y : ↥coreK} (hx : x ∈ holeSet e p) (hy : y ∈ holeSet e p)
+    (h : α₂ (restrictPiece π coreK x) = α₂ (restrictPiece π coreK y)) :
+    HoleCRel P θ e p x y := by
+  obtain ⟨-, hsat, hdk⟩ := idealWhDisks_holds P hP
+  obtain ⟨hnodisk, -⟩ := hdk hne ρ ε κ W θ hρ hF
+  obtain ⟨hmiss, -, -⟩ := idealDiskHoles_holds P hP hne ρ ε κ W θ hρ hF
+  have key : ∀ z : Ambient, z ∈ closedHole e p → ∀ e' : List Bool, ∀ p' ∈ P e',
+      π z ∈ π '' placedDisk p' (θ e' p') → z ∈ placedDisk p (θ e p) := by
+    rintro z hz e' p' hp' ⟨d, hd, hdz⟩
+    rcases (hπ.2.2.2 d z).1 hdz with hdz' | hdz'
+    · subst hdz'
+      by_cases hE : e' = e ∧ p' = p
+      · obtain ⟨h1, h2⟩ := hE
+        subst h1
+        subst h2
+        exact hd
+      · exfalso
+        have hne' : e' ≠ e ∨ p' ≠ p := by
+          by_contra hcon
+          exact hE ⟨by_contra fun h => hcon (Or.inl h), by_contra fun h => hcon (Or.inr h)⟩
+        exact Set.disjoint_left.1 (hmiss e' p' hp' e p hp hne') hd hz
+    · exfalso
+      have hsym : ∀ n : ℕ, SameStagePiece P n z d := fun n => by
+        obtain ⟨e₁, p₁, h1, h2, h3, h4⟩ := hdz' n
+        exact ⟨e₁, p₁, h1, h2, h4, h3⟩
+      have hdh : d ∈ closedHole e p := hsat z d hsym e p hp hz
+      have hdd : ∀ n : ℕ, SameStagePiece P n d d := fun n => by
+        obtain ⟨e₁, p₁, h1, h2, h3, -⟩ := hdz' n
+        exact ⟨e₁, p₁, h1, h2, h3, h3⟩
+      exact hnodisk d hdd e hdh.2 (mem_iUnion.2 ⟨e', mem_iUnion₂.2 ⟨p', hp', hd⟩⟩)
+  rcases (hα₂.2.2 _ _).1 h with huv | ⟨e', p', hp', hu, hv⟩
+  · have hπxy : π x = π y := congrArg Subtype.val huv
+    rcases (hπ.2.2.2 x y).1 hπxy with h1 | h1
+    · exact Or.inl h1
+    · exact Or.inr (Or.inr ⟨hx, h1⟩)
+  · exact Or.inr (Or.inl ⟨key x hx e' p' hp' hu, key y hy e' p' hp' hv⟩)
+
+/-- The frontier of the image of a closed set `H` under a quotient map of a compact space, when the saturation of
+`H` lies in `H ∪ K`: it lies in the image of `frontier H ∪ K`. -/
+theorem frontier_image_subset {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [T2Space Y]
+    (q : X → Y) (hq : Continuous q) (hs : Function.Surjective q) (H K : Set X) (hH : IsClosed H)
+    (hsat : ∀ x y, q x = q y → y ∈ H → x ∈ H ∪ K) :
+    frontier (q '' H) ⊆ q '' (frontier H ∪ K) := by
+  intro y hy
+  have hcl : IsClosed (q '' H) := (hH.isCompact.image hq).isClosed
+  have hyH : y ∈ q '' H := hcl.frontier_subset hy
+  obtain ⟨x₀, hx₀, rfl⟩ := hyH
+  by_contra hcon
+  have hfib : ∀ x, q x = q x₀ → x ∈ interior H := by
+    intro x hx
+    have h1 : x ∉ frontier H ∪ K := fun h => hcon ⟨x, h, hx⟩
+    have h2 : x ∈ H := (hsat x x₀ hx hx₀).resolve_right fun h => h1 (Or.inr h)
+    by_contra h3
+    exact h1 (Or.inl (by rw [hH.frontier_eq]; exact ⟨h2, h3⟩))
+  have hVo : IsOpen (q '' (interior H)ᶜ)ᶜ :=
+    (hq.isClosedMap _ isOpen_interior.isClosed_compl).isOpen_compl
+  have hyV : q x₀ ∈ (q '' (interior H)ᶜ)ᶜ := by
+    rintro ⟨x, hx, hxy⟩
+    exact hx (hfib x hxy)
+  have hVsub : (q '' (interior H)ᶜ)ᶜ ⊆ q '' H := by
+    intro v hv
+    obtain ⟨x, rfl⟩ := hs v
+    have : x ∈ interior H := by
+      by_contra h
+      exact hv ⟨x, h, rfl⟩
+    exact ⟨x, interior_subset this, rfl⟩
+  have hint : q x₀ ∈ interior (q '' H) := mem_interior.2 ⟨_, hVsub, hVo, hyV⟩
+  exact hy.2 hint
+
+theorem isClosed_holeSet (e : List Bool) (p : List Step) : IsClosed (holeSet e p) :=
+  (isCompact_closedHole e p).isClosed.preimage continuous_subtype_val
+
+/-- **The frontier of the image of the hole in `X_c`** lies in the image of the frontier of the hole and of the
+disk. No hypothesis on the design. -/
+theorem frontier_hole_image {P : List Bool → Set (List Step)} {θ : List Bool → List Step → ℝ × ℝ → ℝ}
+    {e : List Bool} {p : List Step} {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc)
+    (hqc : IsHoleCQuotient P θ e p qc) :
+    IsClosed (qc '' holeSet e p) ∧
+    frontier (qc '' holeSet e p) ⊆
+      qc '' (frontier (holeSet e p) ∪ {x : ↥coreK | (x : Ambient) ∈ placedDisk p (θ e p)}) := by
+  haveI : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  refine ⟨((isClosed_holeSet e p).isCompact.image hqc.1).isClosed, ?_⟩
+  refine frontier_image_subset qc hqc.1 hqc.2.1 _ _ (isClosed_holeSet e p) ?_
+  intro x y hxy hy
+  rcases (hqc.2.2 x y).1 hxy with h | ⟨h, -⟩ | ⟨h, -⟩
+  · left
+    show (x : Ambient) ∈ closedHole e p
+    rw [h]
+    exact hy
+  · exact Or.inr h
+  · exact Or.inl h
+
+/-- **Necessary condition for (C′), and the pair statement.** For the ratios allowed by `idealHoleConeTarget`: the
+canonical map `a : X_c → X_m` exists, carries the image of the hole onto the image of the hole, and the image of the
+hole in `X_c` is the full preimage of the image of the hole in `X_m`. -/
+theorem hole_pair_canonical (hcone : idealHoleConeTarget) {P : List Bool → Set (List Step)} (hP : IsPathDesign P)
+    (hne : ∀ e, ([] : List Step) ∉ P e) {ρ ε κ : List Bool → ℝ} {W : List Bool → List Step → ℝ}
+    {θ : List Bool → List Step → ℝ × ℝ → ℝ} (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e)
+    (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    ∃ Λ₀ : ℝ, 1 < Λ₀ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ₀ →
+      ∀ {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc →
+      ∀ {Xm : Type} [MetricSpace Xm] (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm →
+        ∃ a : Xc → Xm, Continuous a ∧ Function.Surjective a ∧ (∀ x, a (qc x) = qm x) ∧
+          a '' (qc '' holeSet e p) = qm '' holeSet e p ∧ a ⁻¹' (qm '' holeSet e p) = qc '' holeSet e p := by
+  obtain ⟨-, hc⟩ := hcone
+  obtain ⟨hedge, -, -, -, ⟨Λ₀, hΛ₀, hmod⟩, -⟩ := hc P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨-, hown, -⟩ := idealDiskHoles_holds P hP hne ρ ε κ W θ hρ hF
+  refine ⟨Λ₀, hΛ₀, ?_⟩
+  intro lam₁ h1 h2 Xc _ qc hqc Xm _ qm hqm
+  obtain ⟨-, -, hsub, -, hsat, -, -⟩ := hmod lam₁ h1 h2
+  haveI : CompactSpace ↥coreK := isCompact_iff_compactSpace.1 isCompact_coreK
+  -- a point of the edge longitude
+  set l : Ambient := lift4 (pathMap p) ((0 : Real.Angle), gapCentre e, lonW (lastSign p) 0) with hl
+  have hlE : l ∈ placedEdge p (θ e p) := by
+    rw [hedge]
+    exact ⟨_, ⟨rfl, rfl⟩, rfl⟩
+  have hlDH : l ∈ placedDisk p (θ e p) ∩ closedHole e p := by
+    rw [hown e p hp]
+    exact hlE
+  have hlK : l ∈ coreK := coreU_subset_coreK (closedHole_subset_coreU e p hlDH.2)
+  obtain ⟨a, hac, ha⟩ := compactQuotient_holds.2.2 qc qm hqc.1 hqc.2.1 hqm.1
+    (fun x y hxy => (hqm.2.2 x y).2 (hsub _ _ ((hqc.2.2 x y).1 hxy)))
+  have hiff : ∀ x : ↥coreK, qm x ∈ qm '' holeSet e p ↔ qc x ∈ qc '' holeSet e p := by
+    intro x
+    constructor
+    · rintro ⟨y, hy, hyx⟩
+      have hrel : HoleModRel P θ e p lam₁ y x := (hqm.2.2 y x).1 hyx
+      rcases hsat _ _ hrel (Or.inl hy) with hxH | hxD
+      · exact ⟨x, hxH, rfl⟩
+      · exact ⟨⟨l, hlK⟩, hlDH.2, (hqc.2.2 _ _).2 (Or.inr (Or.inl ⟨hlDH.1, hxD⟩))⟩
+    · rintro ⟨y, hy, hyx⟩
+      exact ⟨y, hy, (hqm.2.2 y x).2 (hsub _ _ ((hqc.2.2 y x).1 hyx))⟩
+  refine ⟨a, hac, ?_, ha, ?_, ?_⟩
+  · intro v
+    obtain ⟨x, rfl⟩ := hqm.2.1 v
+    exact ⟨qc x, ha x⟩
+  · ext v
+    constructor
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+      exact ⟨x, hx, (ha x).symm⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨qc x, ⟨x, hx, rfl⟩, ha x⟩
+  · ext u
+    obtain ⟨x, rfl⟩ := hqc.2.1 u
+    show a (qc x) ∈ qm '' holeSet e p ↔ qc x ∈ qc '' holeSet e p
+    rw [ha x]
+    exact hiff x
+
+/-- **Non-vacuity.** Given `idealHoleConeTarget`, the hypotheses of (E′), (C′), (M) hold together for a design with
+a tube over every word, and the two quotients exist for all ratios close to `1`. -/
+theorem hypotheses_satisfiable (hcone : idealHoleConeTarget) :
+    ∃ (P : List Bool → Set (List Step)) (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ)
+      (θ : List Bool → List Step → ℝ × ℝ → ℝ) (e : List Bool) (p : List Step),
+      IsPathDesign P ∧ (∀ e, ([] : List Step) ∉ P e) ∧
+      (∀ e, ρ e < rightEndpoint e - leftEndpoint e) ∧ IsDiskFamily P ρ ε κ W θ ∧
+      (∀ e, ∀ p ∈ P e, IsDiskSep e (lastSign p) (relBelow P e p) (θ e p)) ∧ p ∈ P e ∧
+      (∃ (Q : Type) (_ : MetricSpace Q) (π : Ambient → Q), IsStepOneMap P π ∧
+        ∃ (X₂ : Type) (_ : MetricSpace X₂) (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂) ∧
+      (∃ (Xc : Type) (_ : MetricSpace Xc) (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc) ∧
+      ∃ Λ₀ : ℝ, 1 < Λ₀ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ₀ →
+        ∃ (Xm : Type) (_ : MetricSpace Xm) (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm := by
+  have hP : IsPathDesign (uniformDesign 1 false 1) := idealPathDesign_holds.2.1 1 false 1 Nat.one_pos
+  have hne : ∀ e, ([] : List Step) ∉ uniformDesign 1 false 1 e := by
+    rintro e ⟨hl, -⟩
+    simp at hl
+  obtain ⟨p, hp⟩ : (uniformDesign 1 false 1 []).Nonempty := idealPathDesign_holds.2.2 1 false 1 Nat.one_pos []
+  have hρpos : ∀ e : List Bool, 0 < (rightEndpoint e - leftEndpoint e) / 2 := fun e => by
+    have := leftEndpoint_lt_rightEndpoint e
+    linarith
+  obtain ⟨ε, κ, W, θ, hF, hsep⟩ := idealDiskSep_holds.2 _ hP _ hρpos
+  have hρ : ∀ e : List Bool, (rightEndpoint e - leftEndpoint e) / 2 < rightEndpoint e - leftEndpoint e :=
+    fun e => by
+      have := leftEndpoint_lt_rightEndpoint e
+      linarith
+  obtain ⟨Q, instQ, π, hπ⟩ := (idealStepOne_holds _ hP).1
+  obtain ⟨-, ⟨X₂, instX₂, α₂, hα₂⟩, -, -, -⟩ :=
+    idealStepTwo_holds _ hP hne _ ε κ W θ hρ hF hsep π hπ
+  obtain ⟨-, hc⟩ := hcone
+  obtain ⟨-, -, -, -, ⟨Λ₀, hΛ₀, hmod⟩, hXc⟩ := hc _ hP hne _ ε κ W θ hρ hF [] p hp
+  refine ⟨_, _, ε, κ, W, θ, [], p, hP, hne, hρ, hF, hsep, hp, ⟨Q, instQ, π, hπ, X₂, instX₂, α₂, hα₂⟩, hXc,
+    Λ₀, hΛ₀, fun lam₁ h1 h2 => (hmod lam₁ h1 h2).2.2.2.2.2.2⟩
+
+end ReviewStep3
+
+#print axioms ReviewStep3.canonical_injOn_hole
+#print axioms ReviewStep3.frontier_image_subset
+#print axioms ReviewStep3.frontier_hole_image
+#print axioms ReviewStep3.hole_pair_canonical
+#print axioms ReviewStep3.hypotheses_satisfiable

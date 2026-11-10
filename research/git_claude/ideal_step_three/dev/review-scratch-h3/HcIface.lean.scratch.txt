@@ -1,0 +1,334 @@
+import HcMod
+import StarLikeSubtype
+import IdealDisks
+import IdealAssemblyTarget
+import WhiteheadOuterInduction
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): adequacy checks.
+
+* `closedHole_eq_image`: the sentence of the doc comment "the hole is the image of `{‖w‖ ≤ 2, h ∈ closedGap e}`".
+* `class_of_ray`, `class_of_disk`: the classes of `HoleModRel` are the disk and the radial copies.
+* `extra_facts`, `holeConeExtra_holds`: facts used for transitivity which the frozen target does not export.
+* `hstar_of_leaves`, `hstar_of_statements`: the three later leaves, stated with the definitions of this leaf only,
+  give the hypothesis `hstar` of the conditional assembly.
+* `hypotheses_satisfiable`, `hole_not_saturated`: sanity.
+
+Not project evidence. Nothing here proves (C′), (E′), (M) or Step 3.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece StarLikeChart)
+open Poincare4D.BingShrinking.Whitehead (Ambient stageT hatchHomeo heightLift truncDisk hatchHomeo_mem_truncDisk)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapHalfWidth_pos
+  gapCentre_mem_closedGap)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint leftEndpoint_lt_rightEndpoint)
+open Poincare4D.StarLikeSubtype (starLikeSubtype_holds)
+
+/-! ### The doc comment: the hole in the chart -/
+
+theorem closedHole_eq_image (e : List Bool) (p : List Step) :
+    closedHole e p = lift4 (pathMap p) '' {Z : Ambient | ‖Z.2.2‖ ≤ 2 ∧ Z.2.1 ∈ closedGap e} := by
+  ext X
+  constructor
+  · intro hX
+    obtain ⟨Z, hZ, hh, rfl⟩ := exists_model hX
+    exact ⟨Z, ⟨hZ, hX.2⟩, rfl⟩
+  · rintro ⟨Z, ⟨h1, h2⟩, rfl⟩
+    exact lift4_mem_closedHole h1 h2
+
+/-! ### The classes of the model relation -/
+
+section Design
+
+variable {P : List Bool → Set (List Step)} {θ : List Bool → List Step → ℝ × ℝ → ℝ} {e : List Bool}
+  {p : List Step} {r₀ δ lam₁ : ℝ}
+
+/-- The class of a point of a radial copy is the radial copy of the element. -/
+theorem class_of_ray (hD : DiskFacts P θ e p) (hC : Consts P θ e p r₀ δ lam₁) {lam : ℝ} (h0 : 0 < lam)
+    (h1 : lam ≤ lam₁) {X₀ : Ambient} (hX : X₀ ∈ faceModel e)
+    (hall : ∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) X₀)) (y : Ambient) :
+    HoleModRel P θ e p lam₁ (holeRay e p lam X₀) y ↔
+      ∃ Y₀ ∈ faceModel e, (∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) Y₀)) ∧
+        y = holeRay e p lam Y₀ := by
+  constructor
+  · rintro (h | ⟨hx, -⟩ | ⟨lam', h0', h1', X₁, hX₁, Y₁, hY₁, hs, hx, hy⟩)
+    · exact ⟨X₀, hX, hall, h.symm⟩
+    · exact absurd hx (ray_not_disk hD hC h0 h1 hX (face_norm hC hX hall))
+    · obtain ⟨hl, hXX⟩ := ray_inj hC h0 h1 h0' h1' hX hX₁ (face_norm hC hX hall)
+        (face_norm hC hX₁ fun n => ssp_left (hs n)) hx
+      subst hl
+      subst hXX
+      exact ⟨Y₁, hY₁, hs, hy⟩
+  · rintro ⟨Y₀, hY, hs, rfl⟩
+    exact Or.inr (Or.inr ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, rfl, rfl⟩)
+
+/-- The class of a point of the disk is the disk. -/
+theorem class_of_disk (hD : DiskFacts P θ e p) (hC : Consts P θ e p r₀ δ lam₁) {x : Ambient}
+    (hx : x ∈ placedDisk p (θ e p)) (y : Ambient) :
+    HoleModRel P θ e p lam₁ x y ↔ y ∈ placedDisk p (θ e p) := by
+  constructor
+  · rintro (rfl | ⟨-, hy⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, rfl, -⟩)
+    · exact hx
+    · exact hy
+    · exact absurd hx (ray_not_disk hD hC h0 h1 hX (face_norm hC hX fun n => ssp_left (hs n)))
+  · intro hy
+    exact Or.inr (Or.inl ⟨hx, hy⟩)
+
+/-! ### Facts not exported by the frozen target -/
+
+theorem norm_holeHom_lt_of_le_one (s : Bool) (m : ℝ) {lam r : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1) (hr : r < 2)
+    {X : Ambient} (hX : ‖X.2.2‖ ≤ r) : ‖(holeHom s m lam X).2.2‖ < 2 := by
+  have e : lonW s X.1 + (lam : ℂ) * (X.2.2 - lonW s X.1) =
+      ((1 - lam : ℝ) : ℂ) * lonW s X.1 + (lam : ℂ) * X.2.2 := by
+    push_cast
+    ring
+  rw [holeHom_normal, e]
+  have h2 : ‖((1 - lam : ℝ) : ℂ) * lonW s X.1‖ = (1 - lam) * 2 := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith), norm_lonW]
+  have h3 : ‖(lam : ℂ) * X.2.2‖ = lam * ‖X.2.2‖ := by
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h0.le]
+  have h4 := norm_add_le (((1 - lam : ℝ) : ℂ) * lonW s X.1) ((lam : ℂ) * X.2.2)
+  have h5 : lam * ‖X.2.2‖ ≤ lam * r := mul_le_mul_of_nonneg_left hX h0.le
+  have h6 : lam * r < lam * 2 := mul_lt_mul_of_pos_left hr h0
+  linarith
+
+/-- For every face point of norm at most `r₀` (in all stages or not) and every ratio `0 < lam ≤ lam₁`: the model
+point lies in the open frame, the copy misses the disk, lies in `coreU`, and lies in the hole iff `lam ≤ 1`. -/
+theorem extra_facts (hD : DiskFacts P θ e p) (hC : Consts P θ e p r₀ δ lam₁) {lam : ℝ} (h0 : 0 < lam)
+    (h1 : lam ≤ lam₁) {X₀ : Ambient} (hX : X₀ ∈ faceModel e) (hr : ‖X₀.2.2‖ ≤ r₀) :
+    ‖(holeHom (lastSign p) (gapCentre e) lam X₀).2.2‖ < 2 ∧ holeRay e p lam X₀ ∉ placedDisk p (θ e p) ∧
+      holeRay e p lam X₀ ∈ coreU ∧ (holeRay e p lam X₀ ∈ closedHole e p ↔ lam ≤ 1) := by
+  refine ⟨?_, ray_not_disk hD hC h0 h1 hX hr, ray_coreU hC h0 h1 hX hr, fun h => ray_hole_le h0 hX h,
+    fun hl => (clause3 e p X₀ hX.1 (face_height_mem hX)).1 lam h0.le hl⟩
+  rcases le_or_gt lam 1 with hl | hl
+  · exact norm_holeHom_lt_of_le_one _ _ h0 hl hC.r0_lt hr
+  · exact (ray_model hC h0.le h1 hr).2 hl
+
+/-- Clause 4 in the form for the tubes over the two sub-words; it implies the frozen form. -/
+theorem clause4_tubes (hP : IsPathDesign P) (hp : p ∈ P e) :
+    ∃ r₀ : ℝ, 0 ≤ r₀ ∧ r₀ < 2 ∧
+      (∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) → ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀) ∧
+      ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+        ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀ := by
+  obtain ⟨r₀, h0, h2, hr⟩ := exists_inner_radius hP e p
+  refine ⟨r₀, h0, h2, hr, fun X hX hall => ?_⟩
+  obtain ⟨e', p', hlen, hp', hXp', -⟩ := hall (e.length + 1)
+  have hXp : X ∈ piece4 e p := ⟨hX.1, closedGap_subset_cellN e hX.2⟩
+  obtain ⟨⟨d, rfl⟩, hpre⟩ := chain_step hP hp hp' hlen hXp hXp'
+  obtain ⟨r, rfl⟩ := hpre
+  have hrne : r ≠ [] := by
+    rintro rfl
+    rw [List.append_nil] at hp'
+    obtain ⟨q, hq, r', hr', hqe⟩ := hP.ext e d p hp'
+    have hqp : q = p := hP.eq_of_prefix hq hp ⟨r', hqe.symm⟩
+    subst hqp
+    have : (q ++ r').length = q.length := by rw [← hqe]
+    rw [List.length_append] at this
+    exact hr' (List.length_eq_zero_iff.1 (by omega))
+  obtain ⟨y, hy, hye⟩ := hXp'.1
+  rw [pathMap_append] at hye
+  have hye' : pathMap p (pathMap r y) = (X.1, X.2.2) := hye
+  refine ⟨((pathMap r y).1, X.2.1, (pathMap r y).2),
+    ⟨(pathMap_norm_lt hrne hy).le, endpoint_of_chain hP hall hX.2⟩, hr d r hrne hp' y hy, ?_⟩
+  show X = ((pathMap p ((pathMap r y).1, (pathMap r y).2)).1, X.2.1,
+    (pathMap p ((pathMap r y).1, (pathMap r y).2)).2)
+  rw [show (((pathMap r y).1, (pathMap r y).2) : Real.Angle × ℂ) = pathMap r y from rfl, hye']
+
+end Design
+
+/-- A candidate strengthening of clauses 4 and 6: `r₀` is quantified before `Λ₀`, clause 4 is also stated for the
+tubes over the two sub-words, and the facts used for the transitivity of `HoleModRel` are exported. -/
+def holeConeExtra : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e,
+      ∃ r₀ : ℝ, r₀ < 2 ∧
+        (∀ (d : Bool) (r : List Step), r ≠ [] → p ++ r ∈ P (e ++ [d]) →
+          ∀ x ∈ stageT, ‖(pathMap r x).2‖ ≤ r₀) ∧
+        (∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+          ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀) ∧
+        ∃ Λ₀ : ℝ, 1 < Λ₀ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ₀ →
+          Equivalence (HoleModRel P θ e p lam₁) ∧
+          IsClosed {q : Ambient × Ambient | HoleModRel P θ e p lam₁ q.1 q.2} ∧
+          ∀ lam : ℝ, 0 < lam → lam ≤ lam₁ → ∀ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ →
+            ‖(holeHom (lastSign p) (gapCentre e) lam X₀).2.2‖ < 2 ∧
+            holeRay e p lam X₀ ∉ placedDisk p (θ e p) ∧ holeRay e p lam X₀ ∈ coreU ∧
+            (holeRay e p lam X₀ ∈ closedHole e p ↔ lam ≤ 1)
+
+theorem holeConeExtra_holds : holeConeExtra := by
+  intro P hP hne ρ ε κ W θ hρ hF e p hp
+  have hD : DiskFacts P θ e p := diskFacts hP hne hρ hF hp
+  obtain ⟨r₀, hr0, hr2, htube, hface⟩ := clause4_tubes hP hp
+  obtain ⟨δ, hδ, hhatch⟩ := hD.hatch
+  have hj := gapHalfWidth_pos e
+  refine ⟨r₀, hr2, htube, hface, 1 + min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1, ?_,
+    fun lam₁ h1 h2 => ?_⟩
+  · have : 0 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 :=
+      lt_min (lt_min (by linarith) (div_pos hδ hj)) one_pos
+    linarith
+  · have hmin : lam₁ - 1 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 := by linarith
+    have ha : lam₁ - 1 < (2 - r₀) / 4 :=
+      lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_left _ _))
+    have hb : lam₁ - 1 < δ / gapHalfWidth e :=
+      lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_right _ _))
+    have hc : lam₁ - 1 < 1 := lt_of_lt_of_le hmin (min_le_right _ _)
+    have hC : Consts P θ e p r₀ δ lam₁ :=
+      { face := hface
+        hatch := hhatch
+        one_lt := h1
+        lt_two := by linarith
+        radius := by linarith
+        clear := (lt_div_iff₀ hj).1 hb }
+    exact ⟨holeModRel_equiv hD hP hC, holeModRel_closed hD hP hC,
+      fun lam h0 hl X₀ hX hr => extra_facts hD hC h0 hl hX hr⟩
+
+/-! ### The later leaves, stated with the definitions of this leaf only -/
+
+/-- The image of the closed hole under a map of the core. -/
+def holeIn {X : Type} (q : ↥coreK → X) (e : List Bool) (p : List Step) : Set X :=
+  q '' {x : ↥coreK | (x : Ambient) ∈ closedHole e p}
+
+theorem holeImage_eq {Q : Type} [MetricSpace Q] (π : Ambient → Q) {X₂ : Type} (α₂ : ↥(π '' coreK) → X₂)
+    (e : List Bool) (p : List Step) :
+    holeImage π α₂ e p = holeIn (fun x => α₂ (restrictPiece π coreK x)) e p := by
+  ext u
+  constructor
+  · rintro ⟨v, ⟨y, hy, hyv⟩, rfl⟩
+    have hyK : y ∈ coreK := coreU_subset_coreK (closedHole_subset_coreU e p hy)
+    refine ⟨⟨y, hyK⟩, hy, ?_⟩
+    show α₂ (restrictPiece π coreK ⟨y, hyK⟩) = α₂ v
+    congr 1
+    exact Subtype.ext hyv
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨restrictPiece π coreK x, ⟨x, hx, rfl⟩, rfl⟩
+
+/-- (C′), (E′) and (M) for one hole and fixed quotients give a star-like chart of the hole image. -/
+theorem hstar_of_leaves {e : List Bool} {p : List Step} {Q : Type} [MetricSpace Q] (π : Ambient → Q)
+    {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂) {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc)
+    {Xm : Type} [MetricSpace Xm] (qm : ↥coreK → Xm)
+    (hC' : ∃ h : Xc ≃ₜ Xm, h '' holeIn qc e p = holeIn qm e p)
+    (hE' : ∃ h : Xc ≃ₜ X₂, ∀ x : ↥coreK, (x : Ambient) ∈ closedHole e p →
+      h (qc x) = α₂ (restrictPiece π coreK x))
+    (hM : Nonempty (StarLikeChart (holeIn qm e p))) : Nonempty (StarLikeChart (holeImage π α₂ e p)) := by
+  obtain ⟨hc, hcB⟩ := hC'
+  obtain ⟨he, heB⟩ := hE'
+  have h1 : (hc.symm.trans he) '' holeIn qm e p = holeImage π α₂ e p := by
+    rw [holeImage_eq, ← hcB]
+    ext u
+    constructor
+    · rintro ⟨_, ⟨_, ⟨x, hx, rfl⟩, rfl⟩, rfl⟩
+      refine ⟨x, hx, ?_⟩
+      show α₂ (restrictPiece π coreK x) = he (hc.symm (hc (qc x)))
+      rw [Homeomorph.symm_apply_apply, heB x hx]
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨hc (qc x), ⟨qc x, ⟨x, hx, rfl⟩, rfl⟩, ?_⟩
+      show he (hc.symm (hc (qc x))) = α₂ (restrictPiece π coreK x)
+      rw [Homeomorph.symm_apply_apply, heB x hx]
+  rw [← h1]
+  exact starLikeSubtype_holds.2 (hc.symm.trans he) hM
+
+/-- A possible statement of (C′) (NOT proved). -/
+def CPrimeStmt : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e, ∃ Λ : ℝ, 1 < Λ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ →
+      ∀ {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc →
+      ∀ {Xm : Type} [MetricSpace Xm] (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm →
+        ∃ h : Xc ≃ₜ Xm, h '' holeIn qc e p = holeIn qm e p
+
+/-- A possible statement of (E′) (NOT proved). -/
+def EPrimeStmt : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e,
+      ∀ {Q : Type} [MetricSpace Q] (π : Ambient → Q), IsStepOneMap P π →
+      ∀ {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ →
+      ∀ {Xc : Type} [MetricSpace Xc] (qc : ↥coreK → Xc), IsHoleCQuotient P θ e p qc →
+        ∃ h : Xc ≃ₜ X₂, ∀ x : ↥coreK, (x : Ambient) ∈ closedHole e p →
+          h (qc x) = α₂ (restrictPiece π coreK x)
+
+/-- A possible statement of (M) (NOT proved). -/
+def MStmt : Prop :=
+  ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+  ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+    (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+    ∀ (e : List Bool), ∀ p ∈ P e, ∃ Λ : ℝ, 1 < Λ ∧ ∀ lam₁ : ℝ, 1 < lam₁ → lam₁ < Λ →
+      ∀ {Xm : Type} [MetricSpace Xm] (qm : ↥coreK → Xm), IsHoleModQuotient P θ e p lam₁ qm →
+        Nonempty (StarLikeChart (holeIn qm e p))
+
+/-- **Interface check**: the frozen target and the three later leaves in the forms above give the hypothesis
+`hstar` of `idealAssemblyTarget`. (The three leaves are hypotheses here; nothing about them is proved.) -/
+theorem hstar_of_statements (H3 : idealHoleConeTarget) (HC : CPrimeStmt) (HE : EPrimeStmt) (HM : MStmt) :
+    ∀ (P : List Bool → Set (List Step)), IsPathDesign P → (∀ e, ([] : List Step) ∉ P e) →
+    ∀ (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ) (θ : List Bool → List Step → ℝ × ℝ → ℝ),
+      (∀ e, ρ e < rightEndpoint e - leftEndpoint e) → IsDiskFamily P ρ ε κ W θ →
+      ∀ {Q : Type} [MetricSpace Q] (π : Ambient → Q), IsStepOneMap P π →
+      ∀ {X₂ : Type} [MetricSpace X₂] (α₂ : ↥(π '' coreK) → X₂), IsDiskQuotient P θ π α₂ →
+      ∀ (e : List Bool), ∀ p ∈ P e, Nonempty (StarLikeChart (holeImage π α₂ e p)) := by
+  intro P hP hne ρ ε κ W θ hρ hF Q _ π hπ X₂ _ α₂ hα₂ e p hp
+  obtain ⟨-, -, -, -, ⟨Λ₀, hΛ₀, h6⟩, ⟨Xc, iXc, qc, hqc⟩⟩ := H3.2 P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λc, hΛc, hC⟩ := HC P hP hne ρ ε κ W θ hρ hF e p hp
+  obtain ⟨Λm, hΛm, hM⟩ := HM P hP hne ρ ε κ W θ hρ hF e p hp
+  have hmin : 1 < min Λ₀ (min Λc Λm) := lt_min hΛ₀ (lt_min hΛc hΛm)
+  have h1 : 1 < (1 + min Λ₀ (min Λc Λm)) / 2 := by linarith
+  have h2 : (1 + min Λ₀ (min Λc Λm)) / 2 < min Λ₀ (min Λc Λm) := by linarith
+  have h20 := lt_of_lt_of_le h2 (min_le_left Λ₀ (min Λc Λm))
+  have h2c := lt_of_lt_of_le h2 ((min_le_right Λ₀ (min Λc Λm)).trans (min_le_left _ _))
+  have h2m := lt_of_lt_of_le h2 ((min_le_right Λ₀ (min Λc Λm)).trans (min_le_right _ _))
+  obtain ⟨-, -, -, -, -, -, ⟨Xm, iXm, qm, hqm⟩⟩ := h6 _ h1 h20
+  exact hstar_of_leaves π α₂ qc qm (hC _ h1 h2c qc hqc qm hqm)
+    (HE P hP hne ρ ε κ W θ hρ hF e p hp π hπ α₂ hα₂ qc hqc) (hM _ h1 h2m qm hqm)
+
+/-! ### Sanity -/
+
+/-- The hypotheses of the target are jointly satisfiable, with a tube over every word. -/
+theorem hypotheses_satisfiable :
+    ∃ (P : List Bool → Set (List Step)) (ρ ε κ : List Bool → ℝ) (W : List Bool → List Step → ℝ)
+      (θ : List Bool → List Step → ℝ × ℝ → ℝ), IsPathDesign P ∧ (∀ e, ([] : List Step) ∉ P e) ∧
+      (∀ e, ρ e < rightEndpoint e - leftEndpoint e) ∧ IsDiskFamily P ρ ε κ W θ ∧ ∀ e, (P e).Nonempty := by
+  obtain ⟨h1, h2⟩ := idealDisks_holds
+  obtain ⟨hP, hne, hnon⟩ := h2 1 false 1 one_pos one_pos
+  obtain ⟨ε, κ, W, θ, hF, -⟩ := h1 _ hP hne
+  exact ⟨_, _, ε, κ, W, θ, hP, hne, fun e => by have := leftEndpoint_lt_rightEndpoint e; linarith, hF, hnon⟩
+
+/-- The closed hole alone is not saturated for `HoleCRel` (hence not for `HoleModRel`): the class of the disk
+meets it in the edge and leaves it through a hatch. -/
+theorem hole_not_saturated {P : List Bool → Set (List Step)} {ρ ε κ : List Bool → ℝ}
+    {W : List Bool → List Step → ℝ} {θ : List Bool → List Step → ℝ × ℝ → ℝ} (hP : IsPathDesign P)
+    (hne : ∀ e, ([] : List Step) ∉ P e) (hρ : ∀ e, ρ e < rightEndpoint e - leftEndpoint e)
+    (hF : IsDiskFamily P ρ ε κ W θ) {e : List Bool} {p : List Step} (hp : p ∈ P e) :
+    ∃ x y : Ambient, HoleCRel P θ e p x y ∧ x ∈ closedHole e p ∧ y ∉ closedHole e p := by
+  have hD := diskFacts hP hne hρ hF hp
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hsides, -⟩ := hF.2.1 e p hp
+  have h0 : ‖(0 : ℂ)‖ ≤ 2 := by simp
+  have hx : holeRay e p 0 ((0 : Real.Angle), gapCentre e, (0 : ℂ)) ∈ placedDisk p (θ e p) := ray_zero_mem hD _
+  have hxh : holeRay e p 0 ((0 : Real.Angle), gapCentre e, (0 : ℂ)) ∈ closedHole e p :=
+    (clause3 e p ((0 : Real.Angle), gapCentre e, (0 : ℂ)) h0 (gapCentre_mem_closedGap e)).1 0 le_rfl zero_le_one
+  have hy : lift4 (placeOf p) (heightLift (θ e p) (hatchHomeo true 0)) ∈ placedDisk p (θ e p) :=
+    ⟨_, ⟨_, hatchHomeo_mem_truncDisk true h0, rfl⟩, rfl⟩
+  have hyh : lift4 (placeOf p) (heightLift (θ e p) (hatchHomeo true 0)) ∉ closedHole e p := by
+    intro h
+    have h1 : θ e p (hatchHomeo true 0) ∈ closedGap e := h.2
+    exact not_mem_closedGap_of_onSide (hsides true 0 h0) h1
+  exact ⟨_, _, Or.inr (Or.inl ⟨hx, hy⟩), hxh, hyh⟩
+
+#print axioms holeConeExtra_holds
+#print axioms hstar_of_statements
+#print axioms class_of_ray
+#print axioms class_of_disk
+#print axioms closedHole_eq_image
+#print axioms hypotheses_satisfiable
+#print axioms hole_not_saturated
+
+end Poincare4D.IdealDesign.ReviewH3

@@ -1,0 +1,395 @@
+import HcCRel
+
+/-!
+Scratch (independent review of `idealHoleConeTarget`): clause 6 (`HoleModRel`) and the assembly of the target.
+Not project evidence.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.IdealDesign.ReviewH3
+
+open Set Metric
+open Poincare4D.IdealDesign
+open Poincare4D.BingShrinking (restrictPiece IsFlatTwoCell)
+open Poincare4D.BingShrinking.Whitehead (Ambient collarNormal stageT spanMap heightLift truncEdge truncDisk
+  hatchHomeo)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (gapCentre gapHalfWidth gapCentre_mem_closedGap gapCentre_sub
+  gapCentre_add gapHalfWidth_pos)
+open DS045CantorGapIntervals (closedGap leftEndpoint rightEndpoint leftEndpoint_lt_rightEndpoint
+  zero_lt_leftEndpoint rightEndpoint_lt_one)
+
+/-! ### Face points -/
+
+theorem faceModel_subset_modelK (e : List Bool) : faceModel e ⊆ modelK := fun _ h => h.1
+
+theorem face_height_mem {e : List Bool} {X₀ : Ambient} (hX : X₀ ∈ faceModel e) : X₀.2.1 ∈ closedGap e := by
+  have h := leftEndpoint_lt_rightEndpoint e
+  rcases hX.2 with h1 | h1
+  · rw [h1]
+    exact ⟨le_rfl, h.le⟩
+  · rw [h1]
+    exact ⟨h.le, le_rfl⟩
+
+/-- The height of a face point relative to the centre. -/
+theorem face_height_sub {e : List Bool} {X₀ : Ambient} (hX : X₀ ∈ faceModel e) :
+    X₀.2.1 - gapCentre e = -gapHalfWidth e ∨ X₀.2.1 - gapCentre e = gapHalfWidth e := by
+  rcases hX.2 with h1 | h1
+  · left
+    rw [h1, ← gapCentre_sub]
+    ring
+  · right
+    rw [h1, ← gapCentre_add]
+    ring
+
+theorem isCompact_faceModel (e : List Bool) : IsCompact (faceModel e) := by
+  have h : faceModel e = (univ : Set Real.Angle) ×ˢ
+      (({leftEndpoint e, rightEndpoint e} : Set ℝ) ×ˢ closedBall (0 : ℂ) 2) := by
+    ext X
+    simp only [faceModel, mem_ofPred_eq, mem_prod, mem_univ, true_and, mem_insert_iff, mem_singleton_iff,
+      mem_closedBall_zero_iff]
+    tauto
+  rw [h]
+  exact isCompact_univ.prod (((finite_singleton _).insert _).isCompact.prod (isCompact_closedBall _ _))
+
+theorem ray_height (e : List Bool) (p : List Step) (lam : ℝ) (X₀ : Ambient) :
+    (holeRay e p lam X₀).2.1 = gapCentre e + lam * (X₀.2.1 - gapCentre e) := rfl
+
+theorem ray_spatial (e : List Bool) (p : List Step) (lam : ℝ) (X₀ : Ambient) :
+    ((holeRay e p lam X₀).1, (holeRay e p lam X₀).2.2) =
+      pathMap p ((holeHom (lastSign p) (gapCentre e) lam X₀).1,
+        (holeHom (lastSign p) (gapCentre e) lam X₀).2.2) := rfl
+
+section Design
+
+variable {P : List Bool → Set (List Step)} {θ : List Bool → List Step → ℝ × ℝ → ℝ} {e : List Bool}
+  {p : List Step} {r₀ δ lam₁ : ℝ}
+
+/-- The standing hypotheses on the constants `r₀` (clause 4), `δ` (hatch clearance) and the ratio `lam₁`. -/
+structure Consts (P : List Bool → Set (List Step)) (θ : List Bool → List Step → ℝ × ℝ → ℝ) (e : List Bool)
+    (p : List Step) (r₀ δ lam₁ : ℝ) : Prop where
+  face : ∀ X ∈ closedHole e p, (∀ n : ℕ, SameStagePiece P n X X) →
+    ∃ X₀ ∈ faceModel e, ‖X₀.2.2‖ ≤ r₀ ∧ X = lift4 (pathMap p) X₀
+  hatch : ∀ X ∈ placedDisk p (θ e p), (X.1, X.2.2) ∈ pathMap p '' openT →
+    X.2.1 ≤ leftEndpoint e - δ ∨ rightEndpoint e + δ ≤ X.2.1
+  one_lt : 1 < lam₁
+  lt_two : lam₁ < 2
+  radius : (lam₁ - 1) * 4 < 2 - r₀
+  clear : (lam₁ - 1) * gapHalfWidth e < δ
+
+theorem Consts.r0_lt (hC : Consts P θ e p r₀ δ lam₁) : r₀ < 2 := by
+  have h1 := hC.one_lt
+  have h2 := hC.radius
+  nlinarith
+
+/-- A face point whose image lies in all stages has norm at most `r₀`. -/
+theorem face_norm (hC : Consts P θ e p r₀ δ lam₁) {X₀ : Ambient} (hX : X₀ ∈ faceModel e)
+    (hall : ∀ n : ℕ, SameStagePiece P n (lift4 (pathMap p) X₀) (lift4 (pathMap p) X₀)) : ‖X₀.2.2‖ ≤ r₀ := by
+  obtain ⟨X₁, hX₁, hr, he⟩ := hC.face _ (lift4_mem_closedHole hX.1 (face_height_mem hX)) hall
+  have : X₀ = X₁ := injOn_lift4 p (faceModel_subset_modelK e hX) (faceModel_subset_modelK e hX₁) he
+  rw [this]
+  exact hr
+
+/-- The model point of a radial copy lies in the closed frame, and in the open frame beyond the face. -/
+theorem ray_model (hC : Consts P θ e p r₀ δ lam₁) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ lam₁) {X₀ : Ambient}
+    (hr : ‖X₀.2.2‖ ≤ r₀) :
+    holeHom (lastSign p) (gapCentre e) lam X₀ ∈ modelK ∧
+      (1 < lam → ‖(holeHom (lastSign p) (gapCentre e) lam X₀).2.2‖ < 2) := by
+  have hlt : 1 ≤ lam → ‖(holeHom (lastSign p) (gapCentre e) lam X₀).2.2‖ < 2 := fun hl =>
+    norm_holeHom_lt _ _ hl (by have := hC.radius; nlinarith) hr
+  refine ⟨?_, fun hl => hlt hl.le⟩
+  rcases le_total lam 1 with hl | hl
+  · exact norm_holeHom_le _ _ h0 hl (hr.trans hC.r0_lt.le)
+  · exact (hlt hl).le
+
+variable (hD : DiskFacts P θ e p)
+
+include hD in
+/-- The ray at ratio `0` ends on the edge of the disk. -/
+theorem ray_zero_mem (X₀ : Ambient) : holeRay e p 0 X₀ ∈ placedDisk p (θ e p) := by
+  have h1 : holeRay e p 0 X₀ ∈ placedEdge p (θ e p) := by
+    rw [hD.edge_eq]
+    refine ⟨(X₀.1, gapCentre e, lonW (lastSign p) X₀.1), ⟨rfl, rfl⟩, ?_⟩
+    show _ = lift4 (pathMap p) (holeHom (lastSign p) (gapCentre e) 0 X₀)
+    rw [holeHom_zero]
+  rw [← hD.own] at h1
+  exact h1.1
+
+include hD in
+/-- **The radial copies miss the disk.** -/
+theorem ray_not_disk (hC : Consts P θ e p r₀ δ lam₁) {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ lam₁) {X₀ : Ambient}
+    (hX : X₀ ∈ faceModel e) (hr : ‖X₀.2.2‖ ≤ r₀) : holeRay e p lam X₀ ∉ placedDisk p (θ e p) := by
+  intro hd
+  have hj := gapHalfWidth_pos e
+  have hh := ray_height e p lam X₀
+  have hL := gapCentre_sub e
+  have hR := gapCentre_add e
+  rcases le_or_gt lam 1 with hl | hl
+  · have hhole : holeRay e p lam X₀ ∈ closedHole e p :=
+      (clause3 e p X₀ hX.1 (face_height_mem hX)).1 lam h0.le hl
+    have hedge : holeRay e p lam X₀ ∈ placedEdge p (θ e p) := by
+      rw [← hD.own]
+      exact ⟨hd, hhole⟩
+    have hm := hD.edge_height _ hedge
+    rw [hh] at hm
+    have hprod : lam * (X₀.2.1 - gapCentre e) = 0 := by linarith
+    rcases face_height_sub hX with h | h <;> rw [h] at hprod <;> nlinarith
+  · have hopen : ((holeRay e p lam X₀).1, (holeRay e p lam X₀).2.2) ∈ pathMap p '' openT := by
+      rw [ray_spatial]
+      exact ⟨_, ⟨mem_univ _, mem_ball_zero_iff.2 ((ray_model hC h0.le h1 hr).2 hl)⟩, rfl⟩
+    have hcl := hC.hatch _ hd hopen
+    rw [hh] at hcl
+    have hmul : (lam - 1) * gapHalfWidth e ≤ (lam₁ - 1) * gapHalfWidth e :=
+      mul_le_mul_of_nonneg_right (by linarith) hj.le
+    have hclear := hC.clear
+    have hpos : 0 < lam * gapHalfWidth e := mul_pos h0 hj
+    have hδ : 0 < δ := lt_of_le_of_lt (mul_nonneg (by linarith) hj.le) (lt_of_le_of_lt hmul hclear)
+    rcases face_height_sub hX with h | h <;> rw [h] at hcl <;> rcases hcl with hcl | hcl <;> nlinarith
+
+/-- A radial copy lies in the closed hole only for ratios at most `1`. -/
+theorem ray_hole_le {lam : ℝ} (h0 : 0 < lam) {X₀ : Ambient} (hX : X₀ ∈ faceModel e)
+    (h : holeRay e p lam X₀ ∈ closedHole e p) : lam ≤ 1 := by
+  have hj := gapHalfWidth_pos e
+  have hh : leftEndpoint e ≤ (holeRay e p lam X₀).2.1 ∧ (holeRay e p lam X₀).2.1 ≤ rightEndpoint e := h.2
+  rw [ray_height, ← gapCentre_sub, ← gapCentre_add] at hh
+  by_contra hcon
+  have hl : 1 < lam := not_le.1 hcon
+  have hmul : gapHalfWidth e < lam * gapHalfWidth e := by nlinarith
+  rcases face_height_sub hX with h | h <;> rw [h] at hh <;> nlinarith [hh.1, hh.2]
+
+theorem ray_coreU (hC : Consts P θ e p r₀ δ lam₁) {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ lam₁) {X₀ : Ambient}
+    (hX : X₀ ∈ faceModel e) (hr : ‖X₀.2.2‖ ≤ r₀) : holeRay e p lam X₀ ∈ coreU := by
+  have hj := gapHalfWidth_pos e
+  have hL := zero_lt_leftEndpoint e
+  have hR := rightEndpoint_lt_one e
+  have hsub := gapCentre_sub e
+  have hadd := gapCentre_add e
+  have hl2 : lam < 2 := lt_of_le_of_lt h1 hC.lt_two
+  have hmul : lam * gapHalfWidth e < 2 * gapHalfWidth e := mul_lt_mul_of_pos_right hl2 hj
+  have hpos : 0 < lam * gapHalfWidth e := mul_pos h0 hj
+  refine ⟨?_, ?_⟩
+  · rw [ray_height]
+    rcases face_height_sub hX with h | h <;> rw [h] <;> constructor <;> nlinarith
+  · have hmem : pathMap p ((holeHom (lastSign p) (gapCentre e) lam X₀).1,
+        (holeHom (lastSign p) (gapCentre e) lam X₀).2.2) ∈ stageT :=
+      pathMap_mapsTo p ⟨mem_univ _, mem_closedBall_zero_iff.2 (ray_model hC h0.le h1 hr).1⟩
+    have h2 : ‖(holeRay e p lam X₀).2.2‖ ≤ 2 := mem_closedBall_zero_iff.1 hmem.2
+    linarith
+
+/-- **The parametrization of the radial copies is injective.** -/
+theorem ray_inj (hC : Consts P θ e p r₀ δ lam₁) {lam lam' : ℝ} (h0 : 0 < lam) (h1 : lam ≤ lam₁)
+    (h0' : 0 < lam') (h1' : lam' ≤ lam₁) {X₀ Y₀ : Ambient} (hX : X₀ ∈ faceModel e) (hY : Y₀ ∈ faceModel e)
+    (hrX : ‖X₀.2.2‖ ≤ r₀) (hrY : ‖Y₀.2.2‖ ≤ r₀) (h : holeRay e p lam X₀ = holeRay e p lam' Y₀) :
+    lam = lam' ∧ X₀ = Y₀ := by
+  have hj := gapHalfWidth_pos e
+  have hm : holeHom (lastSign p) (gapCentre e) lam X₀ = holeHom (lastSign p) (gapCentre e) lam' Y₀ :=
+    injOn_lift4 p (ray_model hC h0.le h1 hrX).1 (ray_model hC h0'.le h1' hrY).1 h
+  have ha' : (holeHom (lastSign p) (gapCentre e) lam X₀).1 =
+      (holeHom (lastSign p) (gapCentre e) lam' Y₀).1 := by rw [hm]
+  have ha : X₀.1 = Y₀.1 := ha'
+  have hh' : (holeHom (lastSign p) (gapCentre e) lam X₀).2.1 =
+      (holeHom (lastSign p) (gapCentre e) lam' Y₀).2.1 := by rw [hm]
+  have hh : gapCentre e + lam * (X₀.2.1 - gapCentre e) = gapCentre e + lam' * (Y₀.2.1 - gapCentre e) := hh'
+  have hw' : (holeHom (lastSign p) (gapCentre e) lam X₀).2.2 =
+      (holeHom (lastSign p) (gapCentre e) lam' Y₀).2.2 := by rw [hm]
+  have hw : lonW (lastSign p) X₀.1 + (lam : ℂ) * (X₀.2.2 - lonW (lastSign p) X₀.1) =
+      lonW (lastSign p) Y₀.1 + (lam' : ℂ) * (Y₀.2.2 - lonW (lastSign p) Y₀.1) := hw'
+  have hpos : 0 < lam * gapHalfWidth e := mul_pos h0 hj
+  have hpos' : 0 < lam' * gapHalfWidth e := mul_pos h0' hj
+  have hlam : lam = lam' ∧ X₀.2.1 = Y₀.2.1 := by
+    rcases face_height_sub hX with hx | hx <;> rcases face_height_sub hY with hy | hy <;>
+      rw [hx, hy] at hh
+    · have : lam * gapHalfWidth e = lam' * gapHalfWidth e := by linarith
+      exact ⟨mul_right_cancel₀ hj.ne' this, by linarith⟩
+    · exfalso; linarith
+    · exfalso; linarith
+    · have : lam * gapHalfWidth e = lam' * gapHalfWidth e := by linarith
+      exact ⟨mul_right_cancel₀ hj.ne' this, by linarith⟩
+  obtain ⟨hl, hheight⟩ := hlam
+  refine ⟨hl, ?_⟩
+  rw [← ha, ← hl] at hw
+  have h3 : (lam : ℂ) * (X₀.2.2 - lonW (lastSign p) X₀.1) = (lam : ℂ) * (Y₀.2.2 - lonW (lastSign p) X₀.1) :=
+    add_left_cancel hw
+  have hlamc : (lam : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 h0.ne'
+  have h4 : X₀.2.2 = Y₀.2.2 := sub_left_injective (mul_left_cancel₀ hlamc h3)
+  obtain ⟨a, b, c⟩ := X₀
+  obtain ⟨a', b', c'⟩ := Y₀
+  simp only at ha hheight h4
+  rw [ha, hheight, h4]
+
+/-! ### The model relation -/
+
+include hD in
+theorem holeModRel_equiv (hP : IsPathDesign P) (hC : Consts P θ e p r₀ δ lam₁) :
+    Equivalence (HoleModRel P θ e p lam₁) := by
+  refine ⟨fun x => Or.inl rfl, ?_, ?_⟩
+  · rintro x y (rfl | ⟨hx, hy⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, hx, hy⟩)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl ⟨hy, hx⟩)
+    · exact Or.inr (Or.inr ⟨lam, h0, h1, Y₀, hY, X₀, hX, fun n => ssp_symm (hs n), hy, hx⟩)
+  · rintro x y z (rfl | ⟨hx, hy⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, hx, hy⟩) h2
+    · exact h2
+    · rcases h2 with rfl | ⟨-, hz⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, hy', -⟩
+      · exact Or.inr (Or.inl ⟨hx, hy⟩)
+      · exact Or.inr (Or.inl ⟨hx, hz⟩)
+      · rw [hy'] at hy
+        exact absurd hy (ray_not_disk hD hC h0 h1 hX (face_norm hC hX fun n => ssp_left (hs n)))
+    · rcases h2 with rfl | ⟨hy', -⟩ | ⟨lam', h0', h1', X₁, hX₁, Y₁, hY₁, hs', hy', hz⟩
+      · exact Or.inr (Or.inr ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, hx, hy⟩)
+      · rw [hy] at hy'
+        exact absurd hy' (ray_not_disk hD hC h0 h1 hY (face_norm hC hY fun n => ssp_right (hs n)))
+      · have heq : holeRay e p lam Y₀ = holeRay e p lam' X₁ := hy.symm.trans hy'
+        obtain ⟨hl, hYX⟩ := ray_inj hC h0 h1 h0' h1' hY hX₁ (face_norm hC hY fun n => ssp_right (hs n))
+          (face_norm hC hX₁ fun n => ssp_left (hs' n)) heq
+        subst hl
+        subst hYX
+        exact Or.inr (Or.inr ⟨lam, h0, h1, X₀, hX, Y₁, hY₁, fun n => ssp_trans hP (hs n) (hs' n), hx, hz⟩)
+
+/-- The parameters of the related pairs of radial copies, with the ratio `0` included. -/
+def relParam (P : List Bool → Set (List Step)) (e : List Bool) (p : List Step) (lam₁ : ℝ) :
+    Set (ℝ × Ambient × Ambient) :=
+  (Icc (0 : ℝ) lam₁ ×ˢ (faceModel e ×ˢ faceModel e)) ∩
+    (fun t : ℝ × Ambient × Ambient => (lift4 (pathMap p) t.2.1, lift4 (pathMap p) t.2.2)) ⁻¹'
+      {q : Ambient × Ambient | ∀ n : ℕ, SameStagePiece P n q.1 q.2}
+
+/-- The pair of radial copies of a parameter. -/
+def rayPair (e : List Bool) (p : List Step) (t : ℝ × Ambient × Ambient) : Ambient × Ambient :=
+  (holeRay e p t.1 t.2.1, holeRay e p t.1 t.2.2)
+
+theorem isCompact_relParam (hP : IsPathDesign P) (e : List Bool) (p : List Step) (lam₁ : ℝ) :
+    IsCompact (relParam P e p lam₁) := by
+  have hCc : IsCompact (Icc (0 : ℝ) lam₁ ×ˢ (faceModel e ×ˢ faceModel e)) :=
+    isCompact_Icc.prod ((isCompact_faceModel e).prod (isCompact_faceModel e))
+  have hg : ContinuousOn
+      (fun t : ℝ × Ambient × Ambient => (lift4 (pathMap p) t.2.1, lift4 (pathMap p) t.2.2))
+      (Icc (0 : ℝ) lam₁ ×ˢ (faceModel e ×ˢ faceModel e)) := by
+    refine ContinuousOn.prodMk ?_ ?_
+    · exact (continuousOn_lift4 p).comp (continuous_fst.comp continuous_snd).continuousOn
+        (fun t ht => faceModel_subset_modelK e ht.2.1)
+    · exact (continuousOn_lift4 p).comp (continuous_snd.comp continuous_snd).continuousOn
+        (fun t ht => faceModel_subset_modelK e ht.2.2)
+  exact hCc.of_isClosed_subset (hg.preimage_isClosed_of_isClosed hCc.isClosed (isClosed_sspAll hP))
+    inter_subset_left
+
+theorem continuousOn_rayPair (hC : Consts P θ e p r₀ δ lam₁) :
+    ContinuousOn (rayPair e p) (relParam P e p lam₁) := by
+  refine ContinuousOn.prodMk ?_ ?_
+  · refine (continuousOn_lift4 p).comp ((continuous_holeHom (lastSign p) (gapCentre e)).comp
+      (continuous_fst.prodMk (continuous_fst.comp continuous_snd))).continuousOn ?_
+    intro t ht
+    exact (ray_model hC ht.1.1.1 ht.1.1.2 (face_norm hC ht.1.2.1 fun n => ssp_left (ht.2 n))).1
+  · refine (continuousOn_lift4 p).comp ((continuous_holeHom (lastSign p) (gapCentre e)).comp
+      (continuous_fst.prodMk (continuous_snd.comp continuous_snd))).continuousOn ?_
+    intro t ht
+    exact (ray_model hC ht.1.1.1 ht.1.1.2 (face_norm hC ht.1.2.2 fun n => ssp_right (ht.2 n))).1
+
+include hD in
+theorem holeModRel_closed (hP : IsPathDesign P) (hC : Consts P θ e p r₀ δ lam₁) :
+    IsClosed {q : Ambient × Ambient | HoleModRel P θ e p lam₁ q.1 q.2} := by
+  have e1 : {q : Ambient × Ambient | HoleModRel P θ e p lam₁ q.1 q.2} =
+      {q : Ambient × Ambient | q.1 = q.2} ∪ (placedDisk p (θ e p) ×ˢ placedDisk p (θ e p)) ∪
+        rayPair e p '' relParam P e p lam₁ := by
+    ext q
+    constructor
+    · rintro (h | ⟨h1, h2⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, hx, hy⟩)
+      · exact Or.inl (Or.inl h)
+      · exact Or.inl (Or.inr ⟨h1, h2⟩)
+      · exact Or.inr ⟨(lam, X₀, Y₀), ⟨⟨⟨h0.le, h1⟩, hX, hY⟩, hs⟩, Prod.ext hx.symm hy.symm⟩
+    · rintro ((h | ⟨h1, h2⟩) | ⟨⟨lam, X₀, Y₀⟩, ⟨⟨⟨h0, h1⟩, hX, hY⟩, hs⟩, rfl⟩)
+      · exact Or.inl h
+      · exact Or.inr (Or.inl ⟨h1, h2⟩)
+      · rcases h0.eq_or_lt with h00 | h00
+        · have h00' : lam = 0 := h00.symm
+          subst h00'
+          exact Or.inr (Or.inl ⟨ray_zero_mem hD X₀, ray_zero_mem hD Y₀⟩)
+        · exact Or.inr (Or.inr ⟨lam, h00, h1, X₀, hX, Y₀, hY, hs, rfl, rfl⟩)
+  rw [e1]
+  exact ((isClosed_eq continuous_fst continuous_snd).union
+    (hD.compact.isClosed.prod hD.compact.isClosed)).union
+    (((isCompact_relParam hP e p lam₁).image_of_continuousOn (continuousOn_rayPair hC)).isClosed)
+
+omit hD in
+theorem holeCRel_le_mod (hP : IsPathDesign P) (hp : p ∈ P e) (hC : Consts P θ e p r₀ δ lam₁) (x y : Ambient)
+    (h : HoleCRel P θ e p x y) : HoleModRel P θ e p lam₁ x y := by
+  rcases h with h | h | ⟨hx, hs⟩
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · have hy : y ∈ closedHole e p := closedHole_saturated hP hs hp hx
+    obtain ⟨X₀, hX₀, -, hxe⟩ := hC.face x hx fun n => ssp_left (hs n)
+    obtain ⟨Y₀, hY₀, -, hye⟩ := hC.face y hy fun n => ssp_right (hs n)
+    refine Or.inr (Or.inr ⟨1, one_pos, hC.one_lt.le, X₀, hX₀, Y₀, hY₀, ?_, ?_, ?_⟩)
+    · rw [← hxe, ← hye]
+      exact hs
+    · rw [(clause3 e p X₀ hX₀.1 (face_height_mem hX₀)).2]
+      exact hxe
+    · rw [(clause3 e p Y₀ hY₀.1 (face_height_mem hY₀)).2]
+      exact hye
+
+include hD in
+theorem holeModRel_coreU (hC : Consts P θ e p r₀ δ lam₁) (x y : Ambient)
+    (h : HoleModRel P θ e p lam₁ x y) (hxy : x ≠ y) : x ∈ coreU ∧ y ∈ coreU := by
+  rcases h with h | ⟨hx, hy⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, rfl, rfl⟩
+  · exact absurd h hxy
+  · exact ⟨hD.coreU hx, hD.coreU hy⟩
+  · exact ⟨ray_coreU hC h0 h1 hX (face_norm hC hX fun n => ssp_left (hs n)),
+      ray_coreU hC h0 h1 hY (face_norm hC hY fun n => ssp_right (hs n))⟩
+
+include hD in
+theorem holeModRel_sat (hC : Consts P θ e p r₀ δ lam₁) (x y : Ambient)
+    (h : HoleModRel P θ e p lam₁ x y) (hx : x ∈ closedHole e p ∪ placedDisk p (θ e p)) :
+    y ∈ closedHole e p ∪ placedDisk p (θ e p) := by
+  rcases h with rfl | ⟨-, hy⟩ | ⟨lam, h0, h1, X₀, hX, Y₀, hY, hs, rfl, rfl⟩
+  · exact hx
+  · exact Or.inr hy
+  · rcases hx with hx | hx
+    · have hl : lam ≤ 1 := ray_hole_le h0 hX hx
+      exact Or.inl ((clause3 e p Y₀ hY.1 (face_height_mem hY)).1 lam h0.le hl)
+    · exact absurd hx (ray_not_disk hD hC h0 h1 hX (face_norm hC hX fun n => ssp_left (hs n)))
+
+end Design
+
+/-! ### The target -/
+
+/-- **Scratch proof of the frozen target** (independent review; not project evidence). -/
+theorem idealHoleCone_review : idealHoleConeTarget := by
+  refine ⟨fun s => ⟨norm_lonW s, continuous_lonW s⟩, ?_⟩
+  intro P hP hne ρ ε κ W θ hρ hF e p hp
+  have hD : DiskFacts P θ e p := diskFacts hP hne hρ hF hp
+  have hCE := holeCRel_equiv hP hp hD
+  have hCC := holeCRel_closed hP hD
+  obtain ⟨r₀, hr0, hr2, hface⟩ := clause4 hP hp
+  obtain ⟨δ, hδ, hhatch⟩ := hD.hatch
+  refine ⟨hD.edge_eq, clause3 e p, ⟨r₀, hr2, hface⟩, ⟨hCE, hCC, holeCRel_coreU hP hp hD, ?_⟩, ?_,
+    exists_core_quotient _ hCE hCC⟩
+  · intro Q _ π hπ X₂ _ α₂ hα₂ x y h
+    exact holeCRel_alpha hp π hπ α₂ hα₂ x y h
+  · have hj := gapHalfWidth_pos e
+    refine ⟨1 + min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1, ?_, fun lam₁ h1 h2 => ?_⟩
+    · have : 0 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 :=
+        lt_min (lt_min (by linarith) (div_pos hδ hj)) one_pos
+      linarith
+    · have hmin : lam₁ - 1 < min (min ((2 - r₀) / 4) (δ / gapHalfWidth e)) 1 := by linarith
+      have ha : lam₁ - 1 < (2 - r₀) / 4 :=
+        lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_left _ _))
+      have hb : lam₁ - 1 < δ / gapHalfWidth e :=
+        lt_of_lt_of_le hmin ((min_le_left _ _).trans (min_le_right _ _))
+      have hc : lam₁ - 1 < 1 := lt_of_lt_of_le hmin (min_le_right _ _)
+      have hC : Consts P θ e p r₀ δ lam₁ :=
+        { face := hface
+          hatch := hhatch
+          one_lt := h1
+          lt_two := by linarith
+          radius := by linarith
+          clear := (lt_div_iff₀ hj).1 hb }
+      have hME := holeModRel_equiv hD hP hC
+      have hMC := holeModRel_closed hD hP hC
+      refine ⟨hME, hMC, holeCRel_le_mod hP hp hC, holeModRel_coreU hD hC, holeModRel_sat hD hC, ?_,
+        exists_core_quotient _ hME hMC⟩
+      intro lam lam' h0 hl h0' hl' X₀ hX Y₀ hY hallX hallY h
+      exact ray_inj hC h0 hl h0' hl' hX hY (face_norm hC hX hallX) (face_norm hC hY hallY) h
+
+#print axioms idealHoleCone_review
+
+end Poincare4D.IdealDesign.ReviewH3

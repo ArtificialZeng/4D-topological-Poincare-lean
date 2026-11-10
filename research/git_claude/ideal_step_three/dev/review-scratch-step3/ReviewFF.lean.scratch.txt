@@ -1,0 +1,47 @@
+import WhiteheadSpanningDiskTubeCollar
+
+/-!
+Review scratch (not project evidence): a spot-check of the fibre formula (FF) of `SPEC.md` §§9–10 on arc I, for ALL
+radii `r` and normal offsets `n'` (no restriction `r ≤ 2`): the tube chart carries the point
+`(r + i n') · ν(u)` of the cross-section over the source angle `u` to the point `(t + i n) · WI s` of the strip
+plane, with `t = 1 - wtr r / ‖WI s‖`, `n = - wtr n' / ‖WI s‖`.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace ReviewFF
+
+open Poincare4D.BingShrinking.Whitehead
+
+theorem FF_arcI {σ : ℝ} (h1 : sW4 < σ) (h2 : σ < sW1) (r n' : ℝ) :
+    tubeChart ((σ : Real.Angle), ((r : ℂ) + (n' : ℂ) * Complex.I) * arcINormal (ΘI σ)) =
+      ((ΘI σ : Real.Angle),
+        (((1 - wtr * r / ‖WI (ΘI σ)‖ : ℝ) : ℂ) + ((-(wtr * n') / ‖WI (ΘI σ)‖ : ℝ) : ℂ) * Complex.I) *
+          WI (ΘI σ)) := by
+  rw [tubeChart_arcI h1 h2]
+  set θ := ΘI σ with hθ
+  have hW := norm_WI_pos θ
+  have hWc : (((‖WI θ‖ : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hW.ne'
+  show ((θ : Real.Angle), WI θ + (wtr : ℂ) * frameMap (AI θ) false
+      (((r : ℂ) + (n' : ℂ) * Complex.I) * arcINormal θ)) = _
+  have hfm : frameMap (AI θ) false (((r : ℂ) + (n' : ℂ) * Complex.I) * arcINormal θ) =
+      ((r : ℂ) + (n' : ℂ) * Complex.I) * (-unitWI θ) := by
+    have h3 : frameMap (AI θ) false (arcINormal θ) = -unitWI θ := by
+      rw [arcINormal, frameMap_frameInv]
+    have h4 : ∀ c z : ℂ, frameMap (AI θ) false (c * z) = c * frameMap (AI θ) false z := by
+      intro c z
+      unfold frameMap
+      simp only [Bool.false_eq_true, ↓reduceIte]
+      ring
+    rw [h4, h3]
+  rw [hfm]
+  congr 1
+  simp only [unitWI]
+  push_cast
+  field_simp
+  ring
+
+end ReviewFF
+
+#print axioms ReviewFF.FF_arcI

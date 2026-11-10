@@ -1,0 +1,32 @@
+@Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap : ∀ {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y],
+  Continuous f → Function.Injective f → IsOpenMap f → Topology.IsOpenEmbedding f
+@OpenPartialHomeomorph.isOpen_image_of_subset_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {s : Set X}, IsOpen s → s ⊆ e.source → IsOpen (↑e '' s)
+@QuotientChart.quotientChart_holds : QuotientChart.quotientChartTarget
+@StarLikeSubtype.starLikeEmbed_holds : StarLikeSubtype.starLikeEmbedTarget
+StarLikeSubtype.starLikeSubtype_holds : StarLikeSubtype.starLikeSubtypeTarget
+@nearHomeomorphismRel_of_countableNull_of_starLike : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MetricSpace Y] (π : X → Y),
+  Continuous π →
+    ∀ [CompactSpace X] [CompactSpace Y],
+      Function.Surjective π →
+        (∀ (δ : ℝ), 0 < δ → (LargeFiberValues π δ).Finite) →
+          (∀ (y : Y), (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y}))) →
+            ∀ {A : Set X},
+              IsClosed A → (∀ (y : Y), (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) → NearHomeomorphismRel π A
+def Poincare4D.LargeFiberValues.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → (X → Y) → ℝ → Set Y :=
+fun {X} {Y} [MetricSpace X] f δ => {y | ∃ x x', f x = y ∧ f x' = y ∧ δ ≤ dist x x'}
+@IsFlatTwoCell.nonempty_starLikeChart : ∀ {X : Type u_1} [inst : TopologicalSpace X] {C : Set X},
+  IsFlatTwoCell C → Nonempty (StarLikeChart C)
+idealLemma81_holds : idealLemma81Target
+idealDiskNull_holds : idealDiskNullTarget
+idealHoles_holds : idealHolesTarget
+@isOpen_induced_iff : ∀ {α : Type u_1} {β : Type u_2} [t : TopologicalSpace β] {s : Set α} {f : α → β},
+  IsOpen s ↔ ∃ t_1, IsOpen t_1 ∧ f ⁻¹' t_1 = s
+@IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (t : ℕ → Set X),
+  (∀ (i : ℕ), t (i + 1) ⊆ t i) →
+    (∀ (i : ℕ), (t i).Nonempty) → IsCompact (t 0) → (∀ (i : ℕ), IsClosed (t i)) → (⋂ i, t i).Nonempty
+@isCompact_of_isFlatTwoCell : ∀ {X : Type} [inst : TopologicalSpace X] {C : Set X}, IsFlatTwoCell C → IsCompact C
+idealDiskDisjoint_holds : idealDiskDisjointTarget

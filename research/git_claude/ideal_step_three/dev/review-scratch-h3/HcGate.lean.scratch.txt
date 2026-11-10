@@ -1,0 +1,38 @@
+import HcStepThree
+import HcPlus
+
+/-!
+Scratch gate (independent review of `idealHoleConeTarget`): the scratch theorem has exactly the frozen type, the
+frozen target comes from the official module, and every declaration of the scratch modules depends on the three
+standard axioms only. Not project evidence.
+-/
+
+open Poincare4D.IdealDesign Poincare4D.IdealDesign.ReviewH3
+
+example : idealHoleConeTarget := idealHoleCone_review
+
+open Lean Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let some tm := env.getModuleFor? ``Poincare4D.IdealDesign.idealHoleConeTarget
+    | throwError "target not found"
+  unless tm == `IdealHoleConeTarget do throwError "target from an unexpected module {tm}"
+  let ty := (← liftCoreM (getConstInfo ``Poincare4D.IdealDesign.ReviewH3.idealHoleCone_review)).type
+  unless ty == mkConst ``Poincare4D.IdealDesign.idealHoleConeTarget do
+    throwError "scratch theorem does not have the frozen type"
+  let mods := [`HcLon, `HcBasic, `HcCRel, `HcMod, `HcIface, `HcStepThree, `HcPlus]
+  let mut total : Nat := 0
+  let mut bad : Array Name := #[]
+  for m in mods do
+    let some idx := env.getModuleIdx? m | throwError "module {m} not found"
+    let md := env.header.moduleData[idx.toNat]!
+    for c in md.constNames do
+      total := total + 1
+      let ax ← liftCoreM (collectAxioms c)
+      for a in ax do
+        unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+          bad := bad.push c
+  unless bad.isEmpty do throwError "non-standard axioms in {bad}"
+  logInfo m!"GATE OK: target module {tm}; exact frozen type; {total} scratch declarations, all on propext/Classical.choice/Quot.sound"
+
+#print axioms Poincare4D.IdealDesign.ReviewH3.idealHoleCone_review
