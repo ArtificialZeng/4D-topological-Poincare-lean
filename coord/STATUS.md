@@ -1,3 +1,9 @@
+# ACTIVE current source: 20261110-claude-lead
+
+Observed 2026-11-10T02:00Z. Human made Claude the lead (verbatim instruction in `coord/LEADERSHIP.json`). Source of truth: coord/resumptions/20261110-claude-lead/CURRENT.md. Codex's last commit was abec93675 (2026-11-07 11:05 +08); no author committed afterwards until this takeover. Taken over in flight: Codex `actual_original_accumulated_sphere_qt_matched_window` (raw+literal frozen 38b9cd22b; Ambient001/Transport002 compiled, untracked, assembly unwritten) and Claude `CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE` (raw+literal frozen fe3c9f02f; proof drafted, uncompiled). Public main 2707bd748 and public branch 713061b8e unchanged. Full original Freedman4D topological Poincare goal ACTIVE/UNPROVED. Everything below is historical.
+
+---
+
 # ACTIVE current source: 20261107-return
 
 Observed 2026-11-07T03:05:45.118770+00:00. Full original Freedman4D topological Poincare goal ACTIVE/UNPROVED. This CURRENT/RESUME is source of truth; historical checkpoints/WIP remain unchanged. Engine disabled, legacy queues HELD, deleted heartbeat not recreated, no daemon claim. No per-leaf publication or percentage inflation.

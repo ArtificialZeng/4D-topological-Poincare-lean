@@ -1,0 +1,117 @@
+# ACTIVE — Claude is lead by explicit human instruction (2026-11-10)
+
+Observed 2026-11-10T02:00Z (+08 09:50–10:00). The full original Freedman four-dimensional topological Poincaré goal is
+ACTIVE and UNPROVED. This file is the current source of truth for leadership, in-flight work and priorities. Every
+earlier CURRENT/RESUME file, checkpoint, WIP tree, failure log, counter and attribution stays unchanged.
+
+## 1. Authority
+
+Human, verbatim, to the Claude session (worktree `claude`, branch `agent/claude`):
+
+> 查看当前的git 是不是最新的， 以及现在我是让你当主控了， 把gpt之前的进度接过来， 现在是多少进度（各个模块的进度）， 并且全力完成 4d庞加莱猜想的全盘Lean形式化
+
+- Leader, route decisions, task decomposition and allocation: **Claude** (`coord/LEADERSHIP.json`, entry 2026-11-10).
+- Codex: proof engineer under this lead, if and when the human resumes it. No autonomous dispatch, route change,
+  acceptance decision or session control by Codex. A resumed Codex reads this file first and takes only a task listed
+  in §6.
+- No daemon, heartbeat, orchestrator or new permission layer was installed. The Engine stays disabled and the legacy
+  queues stay held.
+
+Hard rules that stay in force (human, repeated across the project):
+
+- Formal proofs contain no `sorry`, `admit`, `sorryAx` or new unproved axiom; accepted work uses only
+  `propext`, `Classical.choice`, `Quot.sound`.
+- A conditional reduction is never reported as the original theorem. Sub-theorems are never reported as the main one.
+- All WIP, history, sources and failure logs are preserved. No reset, clean, force or history rewrite. No overwrite
+  of another author's files. No public push without the human's instruction.
+- No account, provider, payment or global security change.
+
+## 2. Git state at takeover
+
+| Ref | Head | Date (+08) | Note |
+|---|---|---|---|
+| `integration` | `abec93675` | 2026-11-07 11:05 | Codex's last commit. Five modified `task.json`/`state.json` files and two untracked `coord/` directories are Codex's uncommitted administrative WIP; left untouched. |
+| `agent/claude` | `23c68394d` | 2026-11-07 11:05 | Clean except old untracked scratch. |
+| `agent/codex-desk` | `38b9cd22b` | 2026-11-07 11:01 | Untracked in-flight sources and receipts, see §3. |
+| public `main` (GitHub) | `2707bd748` | 2026-11-07 07:07 | Read over SSH on 2026-11-10: unchanged. |
+| public branch `codex/latest-verified-progress-20261107` | `713061b8e` | 2026-11-07 22:24 | Seven follow-up packets; exists locally and on GitHub, not merged into public `main`. |
+
+Nothing newer exists on GitHub than what is local. No commit by any author between 2026-11-07 22:24 and this takeover.
+No Lean process was running at takeover.
+
+## 3. In-flight work taken over
+
+1. **`CX-ORIGINAL-ACCUMULATED-SPHERE-QT-MATCHED-WINDOW-20261107`** (Codex root; scope
+   `codex-desk/research/git_codex/actual_original_accumulated_sphere_qt_matched_window`).
+   Raw and full literal are frozen and committed (`38b9cd22b`, both official `-001` exit 0, `RAW_REVIEW.json` PASS).
+   Untracked on disk, preserved in place, not accepted:
+
+   | File | sha256 (first 16) | Receipt |
+   |---|---|---|
+   | `source/…Ambient.lean` | `82cb323d121be888` | `-001` exit 0 |
+   | `source/…Transport.lean` | `c9721c58320b81d5` | `-001` exit 1 (kept), `-002` exit 0 |
+   | `RAW_REVIEW.json` | `900c9d80e8239134` | — |
+
+   The assembly (Core/Main), the literal consumer and the audit are not written. The original producer is UNPROVED.
+2. **`CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE`** (Claude; scope
+   `claude/research/git_claude/actual_type_ii_ramified_first_normal_inverse`). Raw and full literal frozen and ACKed
+   (`fe3c9f02f`, handoff `23c68394d`); root's specification review `1cf1d886c` passed. The raw review that the task
+   required before Core was never done by Codex. Five proof modules are drafted and uncompiled.
+3. Seven packets released on the public branch `713061b8e` are complete and need no action.
+
+## 4. The one remaining endpoint input
+
+`Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product`
+(`codex/research/git_codex/universe_actual_puncture_smoothing/ActualProductEndpointUniverse.lean`) proves
+`Nonempty (M ≃ₜ Sphere4)` from `M ≃ₕ Sphere4` and ONE explicit hypothesis: for the actual smooth structures and every
+open `U` of the punctured space `P = {p}ᶜ` with the listed properties (smooth 5-manifold `CappedCylinder U` with
+boundary `bottom ∪ top`, simply connected, simply connected at infinity, `CappedEndEquivalences U`),
+
+`Nonempty (CappedCylinder U ≃ₜ P × unitInterval)`.
+
+That hypothesis is the five-dimensional proper h-cobordism theorem for this cobordism. Everything still open
+(rows 4–14 below) is the proof of that product.
+
+## 5. Module ledger (Codex's last published assessment, 2026-11-07; nothing has changed since)
+
+Weighted engineering estimate ≈ 62%. The weights are not difficulty; the unproved part is the mathematical core.
+
+| # | Module | Weight | Estimate | Open boundary |
+|---|---|---:|---:|---|
+| 1 | Outer reduction, depuncture, one-point compactification | 3% | 100% | conditional outer contract only |
+| 2 | Proper homotopy, five-dimensional W, initial end control | 5% | 100% | not the final product |
+| 3 | Compatible smoothing of this punctured space | 5% | 100% | this contract only |
+| 4 | Morse, level bands, countable attachment on the same W | 8% | 70% | global assembly |
+| 5 | Finite Casson stages, marked attaching pairs | 7% | 85% | finite stages only |
+| 6 | Original disks, caps, finite general position | 6% | 97% | full intersection removal not assembled |
+| 7 | Normal tubes, orientation, Whitney framing preparation | 8% | 99% | not an embedded Whitney disk |
+| 8 | Freedman 4.3–5.1 reembedding preparation and interfaces | 14% | 82% | full-scale controlled reembedding in the original tower is open |
+| 9 | Theorem 9.1 shrinking tools (relative, countable) | 4% | 100% | tools only |
+| 10 | Infinite Casson standardness, controlled shrinking | 18% | 15% | four-dimensional assembly, shrinking, recognition |
+| 11 | Embedded separated Whitney disks, Whitney move, DET | 12% | 17% | embedding and the move chain |
+| 12 | Actual 2/3-handle finite geometric cancellation | 5% | 55% | geometric conditions on the actual handles |
+| 13 | Proper infinite cancellation and product on the same W | 4% | 20% | end control, infinite assembly |
+| 14 | Final unconditional theorem, unified build, delivery | 1% | 10% | no terminal proof; clean-checkout build unverified |
+
+Row 10 in more detail is the lane map `claude/research/git_claude/actual_design_decomposition/SPEC.md` (S0–S12):
+S1–S4 and the S9 tools are done; S10 (Edwards, Theorem 8.1) is in progress through the Type-II chain; S5–S8, the S11
+application and S12 are open; S6–S7 depend on row 8.
+
+## 6. Lead decisions (2026-11-10)
+
+1. **Review gate.** The raw-first rule stays: target frozen and officially compiled before any proof. The review that
+   root used to do is now done by an independent fresh-context reviewer commissioned by the lead; its report is
+   committed in the scope before Core is compiled. Full audits (owned std3, safety, exact types, consumption) stay.
+2. **Order of work.** (a) Close `CL-ACTUAL-TYPE-II-RAMIFIED-FIRST-NORMAL-INVERSE`. (b) Write the lead DAG from the
+   endpoint input of §4 down to the present frontier, naming for every open deep node the exact consumer it feeds, so
+   that new packets are chosen for the deep node they close and not for local throughput. (c) Continue the
+   standardness lane (row 10) along that DAG.
+3. **Codex queue (only if the human resumes Codex as engineer).**
+   - CX-Q1: finish its own in-flight packet of §3 item 1 on the SAME frozen raw: assembly, literal consumer, audit,
+     report; commit its untracked sources and receipts first.
+   - CX-Q2: the successor already named by Codex itself, finite repetition of the protected cap finger on the same
+     original data (public progress report 2026-11-07, gap 1).
+   Codex writes only inside `research/git_codex/**` of its own worktrees and reports through its usual handoff files.
+4. **No publication** of this takeover or of later packets until the human asks for it.
+
+The original theorem is INCOMPLETE.

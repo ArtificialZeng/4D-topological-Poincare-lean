@@ -1,12 +1,12 @@
 {
   "schema": "freedman4d/leadership/v1",
-  "effective_at": "2026-11-07T00:07:59.689421+00:00",
-  "source": "Latest human explicit goal continue cooperating with Claude on full original no-sorry formalization; get_goal active confirmed",
-  "leader": "codex",
-  "route_decisions": "codex_with_scoped_independent_review",
-  "task_decomposition_and_allocation": "codex",
-  "codex_role": "foreground_coordinator_and_direct_proof_engineer",
-  "codex_autonomous_new_dispatch": true,
+  "effective_at": "2026-11-10T02:00:31.654002+00:00",
+  "source": "Explicit human instruction to the Claude session on 2026-11-10 (+08)",
+  "leader": "claude",
+  "route_decisions": "claude",
+  "task_decomposition_and_allocation": "claude",
+  "codex_role": "proof_engineer_under_claude_lead_when_resumed_by_the_human",
+  "codex_autonomous_new_dispatch": false,
   "old_root_dispatch_clauses_superseded": true,
   "existing_author_permissions_unchanged": [
     "file_read_write",
@@ -16,10 +16,10 @@
     "independent_proof_design_within_task"
   ],
   "preserve_all_WIP": true,
-  "main_handoff": "coord/resumptions/20261107-return/CURRENT.md",
+  "main_handoff": "coord/resumptions/20261110-claude-lead/CURRENT.md",
   "checkpoint": "coord/checkpoints/20261107-user-paused/README.md",
   "automation": "deepseek deleted; not automatically recreated; Engine disabled and legacy queues held",
-  "scheduler_enforcement_note": "This records human authority and persistent instructions; no new authentication/permission layer or Claude CLI orchestrator was installed.",
+  "scheduler_enforcement_note": "This records human authority and persistent instructions; no new authentication/permission layer, daemon or orchestrator was installed. Fields below this header that describe Codex-era runtime state are historical.",
   "original_theorem_complete": false,
   "original_theorem_submitted": false,
   "previous_instruction_sha256": {
@@ -243,16 +243,30 @@
       "source": "Latest human explicit goal continue cooperating with Claude on full original no-sorry formalization; get_goal active confirmed",
       "operating_mode": "ACTIVE_FOREGROUND_WITH_CLAUDE",
       "codex_autonomous_new_dispatch": true
+    },
+    {
+      "effective_at": "2026-11-10T02:00:31.654002+00:00",
+      "source": "Explicit human instruction to the Claude session on 2026-11-10 (+08)",
+      "human_instruction_verbatim": "查看当前的git 是不是最新的， 以及现在我是让你当主控了， 把gpt之前的进度接过来， 现在是多少进度（各个模块的进度）， 并且全力完成 4d庞加莱猜想的全盘Lean形式化",
+      "leader": "claude",
+      "route_decisions": "claude",
+      "task_decomposition_and_allocation": "claude",
+      "codex_role": "proof_engineer_under_claude_lead_when_resumed_by_the_human",
+      "codex_autonomous_new_dispatch": false,
+      "previous_leader": "codex",
+      "previous_leader_last_commit": "abec93675e05d260d9be1fbd60b9ad6105304a40 (2026-11-07 11:05 +08); idle since",
+      "main_handoff": "coord/resumptions/20261110-claude-lead/CURRENT.md",
+      "original_theorem_complete": false
     }
   ],
   "coordination_claim": "coord/lead/claims/CODEX-USER-RESUMED-20261022.md",
-  "operating_mode": "ACTIVE_FOREGROUND_WITH_CLAUDE",
+  "operating_mode": "ACTIVE_CLAUDE_LEAD",
   "no_new_model_calls": false,
   "stop_record": "coord/STOP_AFTER_CURRENT.json",
-  "mode": "ACTIVE_FOREGROUND_EXPLICIT_HUMAN_RESUMPTION",
+  "mode": "ACTIVE_CLAUDE_LEAD_BY_EXPLICIT_HUMAN_INSTRUCTION",
   "current_resumption": "coord/resumptions/20261105-return2/RESUME.json",
   "current_task": "CX-ORIGINAL-NATIVE-READ-ZERO-20261105",
-  "current_source_of_truth": "coord/resumptions/20261105-return2/CURRENT.md",
+  "current_source_of_truth": "coord/resumptions/20261110-claude-lead/CURRENT.md",
   "last_checked_at": "2026-11-05T06:22:15.933436+00:00",
   "last_completed_task": "CX-ORIGINAL-FINITE-SOURCE-FOOT-NORMALIZATION",
   "freeze": {
@@ -759,7 +773,7 @@
       "source_integration": "243442ddc4d487d7f404c9570a90c1edaa407e84"
     }
   },
-  "codex_new_dispatch_permitted": true,
+  "codex_new_dispatch_permitted": false,
   "next_task": null,
   "latest_candidate_archive_commit": "565e3817c439319752f6ee7d963647150bc156f9",
   "latest_candidates_acceptance": "S8 AUTHOR_COMPILED_PENDING_FULL_GATE_AND_REVIEW; S9 AUTHOR_COMPILED_GATE_PASSED_PENDING_INDEPENDENT_REVIEW",

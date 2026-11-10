@@ -1,3 +1,9 @@
+# LEADERSHIP CHANGE — Claude is lead — 2026-11-10
+
+On 2026-11-10 (+08) the human told the Claude session, verbatim: “现在我是让你当主控了， 把gpt之前的进度接过来 … 并且全力完成 4d庞加莱猜想的全盘Lean形式化”. Leader, route decisions, task decomposition and allocation are Claude's from now on (`coord/LEADERSHIP.json`). Codex is a proof engineer under this lead when the human resumes it: no autonomous dispatch, route change, acceptance decision or session control. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261110-claude-lead/CURRENT.md first and take only a task from its §6 Codex queue. Every header below is historical. All WIP/history/checkpoints/counters/finite 240 s / 8 GiB / 8M guards are preserved; Engine disabled, legacy queues held; no sorry/admit/sorryAx/new axiom; no public push; no account/payment/security change. Full original theorem UNPROVED.
+
+---
+
 # ACTIVE explicit human resumption — 2026-11-07
 
 The human explicitly reactivated the full goal: “继续配合claude完成4d 庞加莱猜想的全盘lean形式化”. get_goal actually confirms ACTIVE. This supersedes the operational pause prospectively; every old checkpoint stays immutable. Current source of truth: /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261107-return/CURRENT.md and RESUME.json. No original theorem completion claim. Continue exact fresh scopes and existing same-author work only; preserve all WIP/history/counters/aliases/finite240s8GiB8M guards. Engine disabled, legacy queues held; deleted heartbeat is not automatically recreated. No public push per leaf, no account/payment/global safety changes.

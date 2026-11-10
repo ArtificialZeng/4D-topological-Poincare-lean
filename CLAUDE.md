@@ -1,3 +1,9 @@
+# LEADERSHIP CHANGE — Claude is lead — 2026-11-10
+
+On 2026-11-10 (+08) the human told the Claude session, verbatim: “现在我是让你当主控了， 把gpt之前的进度接过来 … 并且全力完成 4d庞加莱猜想的全盘Lean形式化”. Leader, route decisions, task decomposition and allocation are Claude's from now on (`coord/LEADERSHIP.json`). Codex is a proof engineer under this lead when the human resumes it: no autonomous dispatch, route change, acceptance decision or session control. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261110-claude-lead/CURRENT.md first and take only a task from its §6 Codex queue. Every header below is historical. All WIP/history/checkpoints/counters/finite 240 s / 8 GiB / 8M guards are preserved; Engine disabled, legacy queues held; no sorry/admit/sorryAx/new axiom; no public push; no account/payment/security change. Full original theorem UNPROVED.
+
+---
+
 # ACTIVE explicit human goal reactivation — 2026-11-05
 
 Latest human reactivates full original sorry-free theorem goal and asks continuous proof. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261105-return2/CURRENT.md. This supersedes old operational stop headers prospectively; ALL checkpoints remain immutable. Root actual_suspension_zero_finish and separate exact internal actual_initial_cocore_axis leases only; raw first, actual compiler/ACK evidence. No old external queue revival or overlapping authors. Preserve allWIP/history/attribution/locks/counters/aliases/finiteguards. GoalACTIVE, full original theoremUNPROVED; scoped compile is not global completion. Five-minute heartbeat recovery explicitly resumed, Engine remainsdisabled. No account/payment/security/paidAPI/destructiveGit/publicpush changes.
