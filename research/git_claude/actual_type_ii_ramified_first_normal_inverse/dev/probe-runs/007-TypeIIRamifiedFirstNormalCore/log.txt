@@ -1,0 +1,804 @@
+TypeIIRamifiedFirstNormalCore.lean:79:40: error: linarith failed to find a contradiction
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+m : Bool := sign k ^^ true
+v : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf m (compW b ↑ξ)
+z : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => diskUinv (parentSign T D w) (hatchAngle h) (childA k + childC • v b ξ)
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ := fun b ξ => hatchMap h (z b ξ)
+α : Bool → ↑(closedBall 0 2) → ℝ := fun b ξ => hatchAlpha h - phaseLift sign k (v b ξ)
+σ : Bool → ↑(closedBall 0 2) → ℝ :=
+  fun b ξ => if b = true then (9 * Real.pi - 3 / 4 - α b ξ) / 4 else (α b ξ + 3 * Real.pi - 3 / 4) / 4
+ζ : Bool → ↑(closedBall 0 2) → ℂ :=
+  fun b ξ => if b = true then frameInv (AIII (α b ξ)) true ↑ξ else frameInv (AI (α b ξ)) false ↑ξ
+c : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf (sign k) (↑(angleH ↑(σ b ξ) ^ 2)⁻¹ * ζ b ξ)
+hB0 : phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+P : Bool → ↑(closedBall 0 2) → Parameters
+hPf :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    (P b ξ).1 =
+        -↑((fun b ξ =>
+                if b = true then
+                  (9 * Real.pi - 3 / 4 -
+                      (fun b ξ =>
+                          hatchAlpha h -
+                            phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                              ((fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                        b ξ) /
+                    4
+                else
+                  ((fun b ξ =>
+                            hatchAlpha h -
+                              phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                ((fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                          b ξ +
+                        3 * Real.pi -
+                      3 / 4) /
+                    4)
+              b ξ) ∧
+      ↑(P b ξ).2 =
+        (fun b ξ =>
+            conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd)
+              (↑(angleH
+                        ↑((fun b ξ =>
+                              if b = true then
+                                (9 * Real.pi - 3 / 4 -
+                                    (fun b ξ =>
+                                        hatchAlpha h -
+                                          phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+                                            ((T.children (D + 1)) ↑v₀).snd
+                                            ((fun b ξ =>
+                                                conjIf
+                                                  (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                      ((T.children (D + 1)) ↑v₀).snd ^^
+                                                    true)
+                                                  (compW b ↑ξ))
+                                              b ξ))
+                                      b ξ) /
+                                  4
+                              else
+                                ((fun b ξ =>
+                                          hatchAlpha h -
+                                            phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+                                              ((T.children (D + 1)) ↑v₀).snd
+                                              ((fun b ξ =>
+                                                  conjIf
+                                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                        ((T.children (D + 1)) ↑v₀).snd ^^
+                                                      true)
+                                                    (compW b ↑ξ))
+                                                b ξ))
+                                        b ξ +
+                                      3 * Real.pi -
+                                    3 / 4) /
+                                  4)
+                            b ξ) ^
+                      2)⁻¹ *
+                (fun b ξ =>
+                    if b = true then
+                      frameInv
+                        (AIII
+                          ((fun b ξ =>
+                              hatchAlpha h -
+                                phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                  ((fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                            b ξ))
+                        true ↑ξ
+                    else
+                      frameInv
+                        (AI
+                          ((fun b ξ =>
+                              hatchAlpha h -
+                                phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                  ((fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                            b ξ))
+                        false ↑ξ)
+                  b ξ))
+          b ξ
+hlift :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    ∃ zB,
+      ↑zB =
+          (fun b ξ =>
+              diskUinv (parentSign T D w) (hatchAngle h)
+                (childA ((T.children (D + 1)) ↑v₀).snd +
+                  childC •
+                    (fun b ξ =>
+                        conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                          (compW b ↑ξ))
+                      b ξ))
+            b ξ ∧
+        hatchParam T D w h zB =
+            stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd (P b ξ) ∧
+          ∀ (p' : Parameters),
+            stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd p' =
+                hatchParam T D w h zB →
+              p' = P b ξ
+hread :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    sourceRead T D w L
+        ((fun b ξ =>
+            hatchMap h
+              ((fun b ξ =>
+                  diskUinv (parentSign T D w) (hatchAngle h)
+                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                      childC •
+                        (fun b ξ =>
+                            conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                              (compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          b ξ) =
+      toPair (stdPath T (D + 1 + 1) (↑v₀) (P b ξ))
+hdesc :
+  ∀ (j : ℕ) (u : Desc T D w j),
+    ancestor T (D + 1 + 1) j (liftVertex u) = ↑v₀ →
+      (∀ (b : Bool),
+          descPiece T D w L j (h, u) ∩
+              range
+                ((fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) =
+            (fun b ξ =>
+                  hatchMap h
+                    ((fun b ξ =>
+                        diskUinv (parentSign T D w) (hatchAngle h)
+                          (childA ((T.children (D + 1)) ↑v₀).snd +
+                            childC •
+                              (fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                      b ξ))
+                b ''
+              {ξ | P b ξ ∈ range (relStd T (D + 1 + 1) j (liftVertex u))}) ∧
+        (∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+            (fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b ξ ∈
+                descPiece T D w L j (h, u) ↔
+              P b ξ ∈ range (relStd T (D + 1 + 1) j (liftVertex u))) ∧
+          IsCompact
+              (descPiece T D w L j (h, u) ∩
+                range
+                  ((fun b ξ =>
+                      hatchMap h
+                        ((fun b ξ =>
+                            diskUinv (parentSign T D w) (hatchAngle h)
+                              (childA ((T.children (D + 1)) ↑v₀).snd +
+                                childC •
+                                  (fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    false)) ∧
+            IsCompact
+                (descPiece T D w L j (h, u) ∩
+                  range
+                    ((fun b ξ =>
+                        hatchMap h
+                          ((fun b ξ =>
+                              diskUinv (parentSign T D w) (hatchAngle h)
+                                (childA ((T.children (D + 1)) ↑v₀).snd +
+                                  childC •
+                                    (fun b ξ =>
+                                        conjIf
+                                          (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                              ((T.children (D + 1)) ↑v₀).snd ^^
+                                            true)
+                                          (compW b ↑ξ))
+                                      b ξ))
+                            b ξ))
+                      true)) ∧
+              Disjoint
+                  (descPiece T D w L j (h, u) ∩
+                    range
+                      ((fun b ξ =>
+                          hatchMap h
+                            ((fun b ξ =>
+                                diskUinv (parentSign T D w) (hatchAngle h)
+                                  (childA ((T.children (D + 1)) ↑v₀).snd +
+                                    childC •
+                                      (fun b ξ =>
+                                          conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                ((T.children (D + 1)) ↑v₀).snd ^^
+                                              true)
+                                            (compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        false))
+                  (descPiece T D w L j (h, u) ∩
+                    range
+                      ((fun b ξ =>
+                          hatchMap h
+                            ((fun b ξ =>
+                                diskUinv (parentSign T D w) (hatchAngle h)
+                                  (childA ((T.children (D + 1)) ↑v₀).snd +
+                                    childC •
+                                      (fun b ξ =>
+                                          conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                ((T.children (D + 1)) ↑v₀).snd ^^
+                                              true)
+                                            (compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        true)) ∧
+                descPiece T D w L j (h, u) =
+                  descPiece T D w L j (h, u) ∩
+                      range
+                        ((fun b ξ =>
+                            hatchMap h
+                              ((fun b ξ =>
+                                  diskUinv (parentSign T D w) (hatchAngle h)
+                                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                                      childC •
+                                        (fun b ξ =>
+                                            conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                  ((T.children (D + 1)) ↑v₀).snd ^^
+                                                true)
+                                              (compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          false) ∪
+                    descPiece T D w L j (h, u) ∩
+                      range
+                        ((fun b ξ =>
+                            hatchMap h
+                              ((fun b ξ =>
+                                  diskUinv (parentSign T D w) (hatchAngle h)
+                                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                                      childC •
+                                        (fun b ξ =>
+                                            conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                  ((T.children (D + 1)) ↑v₀).snd ^^
+                                                true)
+                                              (compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          true)
+hnest :
+  ∀ (j : ℕ) (u : Desc T D w (j + 1)),
+    ancestor T (D + 1 + 1) (j + 1) (liftVertex u) = ↑v₀ →
+      ancestor T (D + 1 + 1) j (liftVertex (par T D w j u)) = ↑v₀ →
+        ∀ (b : Bool),
+          descPiece T D w L (j + 1) (h, u) ∩
+              range
+                ((fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) ⊆
+            interior
+              (descPiece T D w L j (h, par T D w j u) ∩
+                range
+                  ((fun b ξ =>
+                      hatchMap h
+                        ((fun b ξ =>
+                            diskUinv (parentSign T D w) (hatchAngle h)
+                              (childA ((T.children (D + 1)) ↑v₀).snd +
+                                childC •
+                                  (fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    b))
+hdepth :
+  ∀ (u : Desc T D w 1),
+    let a' := ((T.children (D + 1 + 1)) (liftVertex u)).fst;
+    have k' := ((T.children (D + 1 + 1)) (liftVertex u)).snd;
+    have sign' := T.sign (D + 1 + 1) a';
+    have m' := sign' k' ^^ true;
+    a' = ↑v₀ →
+      ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+        have θ := (toPair (P b ξ)).1;
+        have Z := (toPair (P b ξ)).2;
+        have v' := childC⁻¹ • (Z - childA k');
+        have y' := (angleH.symm ((childPhase sign' k' v')⁻¹ * angleH θ), conjIf m' v');
+        have x' := ↑tubeChart.symm y';
+        have c' := conjIf (sign' k') (↑(angleH x'.1 ^ 2)⁻¹ * x'.2);
+        ((fun b ξ =>
+                  hatchMap h
+                    ((fun b ξ =>
+                        diskUinv (parentSign T D w) (hatchAngle h)
+                          (childA ((T.children (D + 1)) ↑v₀).snd +
+                            childC •
+                              (fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                      b ξ))
+                b ξ ∈
+              descPiece T D w L 1 (h, u) ↔
+            y' ∈ tubeChart.target ∧ ‖x'.2‖ ≤ 2) ∧
+          (y' ∈ tubeChart.target →
+            ‖x'.2‖ ≤ 2 →
+              ‖c'‖ ≤ 2 ∧
+                ∃ p',
+                  p'.1 = -x'.1 ∧
+                    ↑p'.2 = c' ∧
+                      stdPattern sign' k' p' = P b ξ ∧ ∀ (p'' : Parameters), stdPattern sign' k' p'' = P b ξ → p'' = p')
+hB : phaseBudget k < 1
+hdisk : ∀ (b : Bool) (ξ : B), ‖v b ξ‖ ≤ 33 / 128 ∧ |(v b ξ).im| ≤ 1 / 128
+h4a : ∀ (b : Bool) (ξ : B), |phaseLift sign k (v b ξ)| ≤ phaseBudget k / 30 ∧ 1 < α b ξ
+b : Bool
+ξ ξ' : B
+a✝ : 17 / 64 < ‖?m.273‖
+⊢ False
+failed
+TypeIIRamifiedFirstNormalCore.lean:79:70: error: linarith failed to find a contradiction
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+sign : Fin (T.kinkCount (D + 1) a) → Bool := T.sign (D + 1) a
+m : Bool := sign k ^^ true
+v : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf m (compW b ↑ξ)
+z : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => diskUinv (parentSign T D w) (hatchAngle h) (childA k + childC • v b ξ)
+G : Bool → ↑(closedBall 0 2) → ℝ × ℝ := fun b ξ => hatchMap h (z b ξ)
+α : Bool → ↑(closedBall 0 2) → ℝ := fun b ξ => hatchAlpha h - phaseLift sign k (v b ξ)
+σ : Bool → ↑(closedBall 0 2) → ℝ :=
+  fun b ξ => if b = true then (9 * Real.pi - 3 / 4 - α b ξ) / 4 else (α b ξ + 3 * Real.pi - 3 / 4) / 4
+ζ : Bool → ↑(closedBall 0 2) → ℂ :=
+  fun b ξ => if b = true then frameInv (AIII (α b ξ)) true ↑ξ else frameInv (AI (α b ξ)) false ↑ξ
+c : Bool → ↑(closedBall 0 2) → ℂ := fun b ξ => conjIf (sign k) (↑(angleH ↑(σ b ξ) ^ 2)⁻¹ * ζ b ξ)
+hB0 : phaseBudget k < 1 ∨ T.kinkCount (D + 1) w ≤ 9
+P : Bool → ↑(closedBall 0 2) → Parameters
+hPf :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    (P b ξ).1 =
+        -↑((fun b ξ =>
+                if b = true then
+                  (9 * Real.pi - 3 / 4 -
+                      (fun b ξ =>
+                          hatchAlpha h -
+                            phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                              ((fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                        b ξ) /
+                    4
+                else
+                  ((fun b ξ =>
+                            hatchAlpha h -
+                              phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                ((fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                          b ξ +
+                        3 * Real.pi -
+                      3 / 4) /
+                    4)
+              b ξ) ∧
+      ↑(P b ξ).2 =
+        (fun b ξ =>
+            conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd)
+              (↑(angleH
+                        ↑((fun b ξ =>
+                              if b = true then
+                                (9 * Real.pi - 3 / 4 -
+                                    (fun b ξ =>
+                                        hatchAlpha h -
+                                          phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+                                            ((T.children (D + 1)) ↑v₀).snd
+                                            ((fun b ξ =>
+                                                conjIf
+                                                  (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                      ((T.children (D + 1)) ↑v₀).snd ^^
+                                                    true)
+                                                  (compW b ↑ξ))
+                                              b ξ))
+                                      b ξ) /
+                                  4
+                              else
+                                ((fun b ξ =>
+                                          hatchAlpha h -
+                                            phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+                                              ((T.children (D + 1)) ↑v₀).snd
+                                              ((fun b ξ =>
+                                                  conjIf
+                                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                        ((T.children (D + 1)) ↑v₀).snd ^^
+                                                      true)
+                                                    (compW b ↑ξ))
+                                                b ξ))
+                                        b ξ +
+                                      3 * Real.pi -
+                                    3 / 4) /
+                                  4)
+                            b ξ) ^
+                      2)⁻¹ *
+                (fun b ξ =>
+                    if b = true then
+                      frameInv
+                        (AIII
+                          ((fun b ξ =>
+                              hatchAlpha h -
+                                phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                  ((fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                            b ξ))
+                        true ↑ξ
+                    else
+                      frameInv
+                        (AI
+                          ((fun b ξ =>
+                              hatchAlpha h -
+                                phaseLift (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd
+                                  ((fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                            b ξ))
+                        false ↑ξ)
+                  b ξ))
+          b ξ
+hlift :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    ∃ zB,
+      ↑zB =
+          (fun b ξ =>
+              diskUinv (parentSign T D w) (hatchAngle h)
+                (childA ((T.children (D + 1)) ↑v₀).snd +
+                  childC •
+                    (fun b ξ =>
+                        conjIf (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                          (compW b ↑ξ))
+                      b ξ))
+            b ξ ∧
+        hatchParam T D w h zB =
+            stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd (P b ξ) ∧
+          ∀ (p' : Parameters),
+            stdPattern (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst) ((T.children (D + 1)) ↑v₀).snd p' =
+                hatchParam T D w h zB →
+              p' = P b ξ
+hread :
+  ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+    sourceRead T D w L
+        ((fun b ξ =>
+            hatchMap h
+              ((fun b ξ =>
+                  diskUinv (parentSign T D w) (hatchAngle h)
+                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                      childC •
+                        (fun b ξ =>
+                            conjIf
+                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^ true)
+                              (compW b ↑ξ))
+                          b ξ))
+                b ξ))
+          b ξ) =
+      toPair (stdPath T (D + 1 + 1) (↑v₀) (P b ξ))
+hdesc :
+  ∀ (j : ℕ) (u : Desc T D w j),
+    ancestor T (D + 1 + 1) j (liftVertex u) = ↑v₀ →
+      (∀ (b : Bool),
+          descPiece T D w L j (h, u) ∩
+              range
+                ((fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) =
+            (fun b ξ =>
+                  hatchMap h
+                    ((fun b ξ =>
+                        diskUinv (parentSign T D w) (hatchAngle h)
+                          (childA ((T.children (D + 1)) ↑v₀).snd +
+                            childC •
+                              (fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                      b ξ))
+                b ''
+              {ξ | P b ξ ∈ range (relStd T (D + 1 + 1) j (liftVertex u))}) ∧
+        (∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+            (fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b ξ ∈
+                descPiece T D w L j (h, u) ↔
+              P b ξ ∈ range (relStd T (D + 1 + 1) j (liftVertex u))) ∧
+          IsCompact
+              (descPiece T D w L j (h, u) ∩
+                range
+                  ((fun b ξ =>
+                      hatchMap h
+                        ((fun b ξ =>
+                            diskUinv (parentSign T D w) (hatchAngle h)
+                              (childA ((T.children (D + 1)) ↑v₀).snd +
+                                childC •
+                                  (fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    false)) ∧
+            IsCompact
+                (descPiece T D w L j (h, u) ∩
+                  range
+                    ((fun b ξ =>
+                        hatchMap h
+                          ((fun b ξ =>
+                              diskUinv (parentSign T D w) (hatchAngle h)
+                                (childA ((T.children (D + 1)) ↑v₀).snd +
+                                  childC •
+                                    (fun b ξ =>
+                                        conjIf
+                                          (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                              ((T.children (D + 1)) ↑v₀).snd ^^
+                                            true)
+                                          (compW b ↑ξ))
+                                      b ξ))
+                            b ξ))
+                      true)) ∧
+              Disjoint
+                  (descPiece T D w L j (h, u) ∩
+                    range
+                      ((fun b ξ =>
+                          hatchMap h
+                            ((fun b ξ =>
+                                diskUinv (parentSign T D w) (hatchAngle h)
+                                  (childA ((T.children (D + 1)) ↑v₀).snd +
+                                    childC •
+                                      (fun b ξ =>
+                                          conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                ((T.children (D + 1)) ↑v₀).snd ^^
+                                              true)
+                                            (compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        false))
+                  (descPiece T D w L j (h, u) ∩
+                    range
+                      ((fun b ξ =>
+                          hatchMap h
+                            ((fun b ξ =>
+                                diskUinv (parentSign T D w) (hatchAngle h)
+                                  (childA ((T.children (D + 1)) ↑v₀).snd +
+                                    childC •
+                                      (fun b ξ =>
+                                          conjIf
+                                            (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                ((T.children (D + 1)) ↑v₀).snd ^^
+                                              true)
+                                            (compW b ↑ξ))
+                                        b ξ))
+                              b ξ))
+                        true)) ∧
+                descPiece T D w L j (h, u) =
+                  descPiece T D w L j (h, u) ∩
+                      range
+                        ((fun b ξ =>
+                            hatchMap h
+                              ((fun b ξ =>
+                                  diskUinv (parentSign T D w) (hatchAngle h)
+                                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                                      childC •
+                                        (fun b ξ =>
+                                            conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                  ((T.children (D + 1)) ↑v₀).snd ^^
+                                                true)
+                                              (compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          false) ∪
+                    descPiece T D w L j (h, u) ∩
+                      range
+                        ((fun b ξ =>
+                            hatchMap h
+                              ((fun b ξ =>
+                                  diskUinv (parentSign T D w) (hatchAngle h)
+                                    (childA ((T.children (D + 1)) ↑v₀).snd +
+                                      childC •
+                                        (fun b ξ =>
+                                            conjIf
+                                              (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst
+                                                  ((T.children (D + 1)) ↑v₀).snd ^^
+                                                true)
+                                              (compW b ↑ξ))
+                                          b ξ))
+                                b ξ))
+                          true)
+hnest :
+  ∀ (j : ℕ) (u : Desc T D w (j + 1)),
+    ancestor T (D + 1 + 1) (j + 1) (liftVertex u) = ↑v₀ →
+      ancestor T (D + 1 + 1) j (liftVertex (par T D w j u)) = ↑v₀ →
+        ∀ (b : Bool),
+          descPiece T D w L (j + 1) (h, u) ∩
+              range
+                ((fun b ξ =>
+                    hatchMap h
+                      ((fun b ξ =>
+                          diskUinv (parentSign T D w) (hatchAngle h)
+                            (childA ((T.children (D + 1)) ↑v₀).snd +
+                              childC •
+                                (fun b ξ =>
+                                    conjIf
+                                      (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                        true)
+                                      (compW b ↑ξ))
+                                  b ξ))
+                        b ξ))
+                  b) ⊆
+            interior
+              (descPiece T D w L j (h, par T D w j u) ∩
+                range
+                  ((fun b ξ =>
+                      hatchMap h
+                        ((fun b ξ =>
+                            diskUinv (parentSign T D w) (hatchAngle h)
+                              (childA ((T.children (D + 1)) ↑v₀).snd +
+                                childC •
+                                  (fun b ξ =>
+                                      conjIf
+                                        (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                          true)
+                                        (compW b ↑ξ))
+                                    b ξ))
+                          b ξ))
+                    b))
+hdepth :
+  ∀ (u : Desc T D w 1),
+    let a' := ((T.children (D + 1 + 1)) (liftVertex u)).fst;
+    have k' := ((T.children (D + 1 + 1)) (liftVertex u)).snd;
+    have sign' := T.sign (D + 1 + 1) a';
+    have m' := sign' k' ^^ true;
+    a' = ↑v₀ →
+      ∀ (b : Bool) (ξ : ↑(closedBall 0 2)),
+        have θ := (toPair (P b ξ)).1;
+        have Z := (toPair (P b ξ)).2;
+        have v' := childC⁻¹ • (Z - childA k');
+        have y' := (angleH.symm ((childPhase sign' k' v')⁻¹ * angleH θ), conjIf m' v');
+        have x' := ↑tubeChart.symm y';
+        have c' := conjIf (sign' k') (↑(angleH x'.1 ^ 2)⁻¹ * x'.2);
+        ((fun b ξ =>
+                  hatchMap h
+                    ((fun b ξ =>
+                        diskUinv (parentSign T D w) (hatchAngle h)
+                          (childA ((T.children (D + 1)) ↑v₀).snd +
+                            childC •
+                              (fun b ξ =>
+                                  conjIf
+                                    (T.sign (D + 1) ((T.children (D + 1)) ↑v₀).fst ((T.children (D + 1)) ↑v₀).snd ^^
+                                      true)
+                                    (compW b ↑ξ))
+                                b ξ))
+                      b ξ))
+                b ξ ∈
+              descPiece T D w L 1 (h, u) ↔
+            y' ∈ tubeChart.target ∧ ‖x'.2‖ ≤ 2) ∧
+          (y' ∈ tubeChart.target →
+            ‖x'.2‖ ≤ 2 →
+              ‖c'‖ ≤ 2 ∧
+                ∃ p',
+                  p'.1 = -x'.1 ∧
+                    ↑p'.2 = c' ∧
+                      stdPattern sign' k' p' = P b ξ ∧ ∀ (p'' : Parameters), stdPattern sign' k' p'' = P b ξ → p'' = p')
+hB : phaseBudget k < 1
+hdisk : ∀ (b : Bool) (ξ : B), ‖v b ξ‖ ≤ 33 / 128 ∧ |(v b ξ).im| ≤ 1 / 128
+h4a : ∀ (b : Bool) (ξ : B), |phaseLift sign k (v b ξ)| ≤ phaseBudget k / 30 ∧ 1 < α b ξ
+b : Bool
+ξ ξ' : B
+a✝ : 17 / 64 < ‖?m.274‖
+⊢ False
+failed
+Try this:
+  [apply] abel_nf
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+
+exit=1 killed=None peak_rss_kb=3849840 secs=13 run=007-TypeIIRamifiedFirstNormalCore
