@@ -4,7 +4,7 @@ import datetime,hashlib,json,os,pathlib,subprocess,sys,time
 root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
 config=json.loads(config_path.read_text())
-allowed={'IdealDiskHeightsTarget','IdealDiskHeights','AuditIdealDiskHeights','IdealPathDesignTarget','IdealPathDesign','AuditIdealPathDesign','IdealDiskFamilyTarget','IdealDiskFamily','AuditIdealDiskFamily','IdealPlacementTarget','IdealPlacement','AuditIdealPlacement','IdealDiskSetsTarget','IdealDiskSets','AuditIdealDiskSets','IdealDiskDisjointTarget','IdealDiskDisjoint','AuditIdealDiskDisjoint','IdealDiskHolesTarget','IdealDiskHoles','AuditIdealDiskHoles','IdealDiskLimitTarget','IdealDiskLimit','AuditIdealDiskLimit'}
+allowed={'IdealDiskHeightsTarget','IdealDiskHeights','AuditIdealDiskHeights','IdealPathDesignTarget','IdealPathDesign','AuditIdealPathDesign','IdealDiskFamilyTarget','IdealDiskFamily','AuditIdealDiskFamily','IdealPlacementTarget','IdealPlacement','AuditIdealPlacement','IdealDiskSetsTarget','IdealDiskSets','AuditIdealDiskSets','IdealDiskDisjointTarget','IdealDiskDisjoint','AuditIdealDiskDisjoint','IdealDiskHolesTarget','IdealDiskHoles','AuditIdealDiskHoles','IdealDiskLimitTarget','IdealDiskLimit','AuditIdealDiskLimit','IdealDisksTarget','IdealDisks','AuditIdealDisks'}
 if len(sys.argv)!=2 or sys.argv[1] not in allowed:
     raise SystemExit('Build only: '+', '.join(sorted(allowed)))
 module=sys.argv[1]; source=root/'source'/(module+'.lean')

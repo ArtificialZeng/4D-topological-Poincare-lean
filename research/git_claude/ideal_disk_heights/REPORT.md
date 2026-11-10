@@ -305,3 +305,41 @@ Probes 029–032 archived (the proof compiled at the first attempt).
 Not claimed: that every component of the limit set of the four-dimensional design lies in some `limitSet t sel`
 (a statement about the design), the decomposition, shrinking, standardness, DET, Poincaré. Light per-leaf record;
 no independent review yet. The original theorem is INCOMPLETE.
+
+---
+
+# Ideal design P5: the disks of a path design, capstone (2026-11-10)
+
+**Proved** (official Lean 4.35.0, axioms `propext`, `Classical.choice`, `Quot.sound`):
+`idealDisks_holds : idealDisksTarget`. Target frozen in `5f76cd926` before the proof.
+
+One existence statement for Freedman 1982 §6 on a design whose tubes depend on the Cantor branch:
+
+1. For every path design `P` without empty paths there is a disk family for the tolerance "half the gap width"
+   (`IsDiskFamily`) such that every placed disk is a flat 2-cell; placed disks of different indices are disjoint;
+   a placed disk misses the closed hole of every other index and meets its own closed hole exactly in its boundary
+   longitude; the disk of a tube over `e ++ [d]` lies in the open tube of a tube over `e`; every limit set meets
+   the union of all placed disks in at most one point.
+2. Instance: `uniformDesign n₀ s₀ m` with `0 < m`, `0 < n₀` is a path design without empty paths and with nonempty
+   levels.
+
+The proof only combines `exists_isDiskFamily`, `idealDiskDisjoint_holds`, `idealDiskHoles_holds` and
+`idealDiskLimit_holds` on one family.
+
+| module | receipt | exit | log |
+|---|---|---|---|
+| IdealDisksTarget (frozen) | `-001` | 0 | empty |
+| IdealDisks | `-001` | 0 | empty |
+| AuditIdealDisks | `-001` | 0 | gate and axioms output only |
+
+Audit: 5 owned declarations std3 and safe; exact frozen type; 15 consumed theorems of the chain pinned to their
+modules; 7 consumption checks; the nine theorems of the chain below the capstone re-checked for the three
+standard axioms (`idealCleanTrace_holds`, `idealPathTrace_holds`, `idealHatchPieces_holds`,
+`digitPieceMargin_holds`, `idealDiskHeights_holds`, `idealPathDesign_holds`, `idealDiskFamily_holds`,
+`idealPlacement_holds`, `idealDiskSpatial_holds`). Probes 033–035 archived (compiled at the first attempt).
+
+This closes leaf P5 of the lead plan. It is a milestone: an independent fresh-context review of the chain is due
+before anything consumes it.
+
+Not claimed: the decomposition of the standard handle, Theorem 7.4, Lemma 8.1, Theorem 8.1, the comparison with
+the actual Casson tubes, the `β` side, standardness, DET, Poincaré. The original theorem is INCOMPLETE.
