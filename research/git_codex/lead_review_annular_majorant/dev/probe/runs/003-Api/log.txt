@@ -1,0 +1,29 @@
+exists_nat_one_div_lt.{u_4} {K : Type u_4} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {ε : K}
+  (hε : 0 < ε) : ∃ n, 1 / (↑n + 1) < ε
+exists_nat_gt.{u_1} {R : Type u_1} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] (x : R) :
+  ∃ n, x < ↑n
+Set.countable_iUnion.{u, x} {α : Type u} {ι : Sort x} {t : ι → Set α} [Countable ι] (ht : ∀ (i : ι), (t i).Countable) :
+  (⋃ i, t i).Countable
+Set.Countable.image.{u, v} {α : Type u} {β : Type v} {s : Set α} (hs : s.Countable) (f : α → β) : (f '' s).Countable
+Set.Finite.countable.{u} {α : Type u} {s : Set α} (hs : s.Finite) : s.Countable
+Set.Nontrivial.{u} {α : Type u} (s : Set α) : Prop
+Poincare4D.LargeFiberValues.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MetricSpace X] (f : X → Y) (δ : ℝ) : Set Y
+Poincare4D.IdealDesign.IsStepOneMap (P : List Bool → Set (List Poincare4D.IdealDesign.Step)) {Q : Type}
+  [TopologicalSpace Q] (π : Poincare4D.BingShrinking.Whitehead.Ambient → Q) : Prop
+Poincare4D.IdealWholeModel.AmbientMinusGen (P : List Bool → Set (List Poincare4D.IdealDesign.Step))
+  (θ : List Bool → List Poincare4D.IdealDesign.Step → ℝ × ℝ → ℝ) (x y : Poincare4D.BingShrinking.Whitehead.Ambient) :
+  Prop
+Poincare4D.IdealHandleModel.chart (X : Poincare4D.IdealHandleModel.Annular) : Poincare4D.IdealHandleModel.Handle
+Poincare4D.IdealHandleModel.protectedCollar : Set Poincare4D.IdealHandleModel.Handle
+Poincare4D.IdealHandleModel.continuous_error_control {X Y Z : Type} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
+  (q : X → Y) (hq : Continuous q) (f : Y → Z) (hf : Continuous f) (η : X → ℝ) (hη : Continuous η)
+  (hp : ∀ (x : X), 0 < η x) :
+  ∃ δ, Continuous δ ∧ (∀ (x : X), 0 < δ x) ∧ ∀ (x : X) (y : Y), dist (q x) y < δ x → dist (f (q x)) (f y) < η x
+Poincare4D.StarLikeSubtype.starLikeSubtype_holds : Poincare4D.StarLikeSubtype.starLikeSubtypeTarget
+DS045CantorGapIntervals.wordMap : List Bool → ℝ → ℝ
+Poincare4D.IdealDesign.IsPathDesign.ancestor {P : List Bool → Set (List Poincare4D.IdealDesign.Step)}
+  (hP : Poincare4D.IdealDesign.IsPathDesign P) (e w : List Bool) (p' : List Poincare4D.IdealDesign.Step) :
+  p' ∈ P (e ++ w) → ∃ p ∈ P e, ∃ r, p' = p ++ r ∧ (w ≠ [] → r ≠ []) ∧ ∀ q ∈ P e, q <+: p' → q = p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_annular_majorant/dev/probe/Api.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.IdealDesign.IsPathDesign.inner_tubes`
+
+exit=1 killed=None peak_rss_kb=3777104 secs=6 run=003-Api
