@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularComposite.lean:19:45: error: Type mismatch
+  Eq.symm (image_image g f U)
+has type
+  (fun x => g (f x)) '' U = g '' f '' U
+but is expected to have type
+  g '' f '' U = g ∘ f '' U
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularComposite.lean:23:42: error: Application type mismatch: The argument
+  hfix x hx
+has type
+  e x = (imageRestriction g (f '' U) ∘ imageRestriction f U) x
+but is expected to have type
+  (e.trans (Homeomorph.setCongr heq)) x = imageRestriction (g ∘ f) U x
+in the application
+  congrArg Subtype.val (hfix x hx)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularComposite.lean:32:2: error: Type mismatch: After simplification, term
+  stepThree_annular M hs hA
+ has type
+  MajorantNearHomeomorphismRel (imageRestriction M.α₃ (M.α₂ '' firstMap M '' coreAnnulus))
+    (Subtype.val ⁻¹' (fun x => M.α₂ (firstMap M x)) '' coreFixed)
+but is expected to have type
+  MajorantNearHomeomorphismRel (imageRestriction M.α₃ (M.α₂ ∘ firstMap M '' coreAnnulus))
+    (Subtype.val ⁻¹' (fun x => M.α₂ (firstMap M x)) '' coreFixed)
+
+exit=1 killed=None peak_rss_kb=3810976 secs=7 run=041-AnnularComposite

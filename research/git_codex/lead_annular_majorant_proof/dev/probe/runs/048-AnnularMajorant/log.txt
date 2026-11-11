@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularMajorant.lean:57:14: error: invalid `▸` notation, expected result type of cast is 
+  x ∈ annularCore
+however, the equality 
+  hxy
+of type 
+  ↑y = ↑x
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularMajorant.lean:68:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/AnnularMajorant.lean:86:57: error: Application type mismatch: The argument
+  he
+has type
+  (q₀ ∘ ⇑annularCoreSwap) x = (q₀ ∘ ⇑annularCoreSwap) y
+but is expected to have type
+  ↑(imageRestriction q annularCore x) = ↑(imageRestriction q annularCore y)
+in the application
+  congrArg Subtype.val he
+
+exit=1 killed=None peak_rss_kb=3836352 secs=7 run=048-AnnularMajorant

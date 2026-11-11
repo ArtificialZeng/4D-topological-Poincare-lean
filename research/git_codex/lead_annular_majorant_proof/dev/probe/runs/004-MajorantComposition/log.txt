@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/MajorantComposition.lean:16:53: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/MajorantComposition.lean:19:60: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/MajorantComposition.lean:24:51: error: linarith failed to find a contradiction
+X Y Z : Type
+inst✝² : MetricSpace X
+inst✝¹ : MetricSpace Y
+inst✝ : MetricSpace Z
+r₁ : X → Y
+r₂ : Y → Z
+hc₁ : Continuous r₁
+hc₂ : Continuous r₂
+A : Set X
+h₁ : MajorantNearHomeomorphismRel r₁ A
+h₂ : MajorantNearHomeomorphismRel r₂ (r₁ '' A)
+η : X → ℝ
+hη : Continuous η
+hp : ∀ (x : X), 0 < η x
+δ : X → ℝ
+hδ : Continuous δ
+hδp : ∀ (x : X), 0 < δ x
+hctrl : ∀ (x : X) (y : Y), dist (r₁ x) y < δ x → dist (r₂ (r₁ x)) (r₂ y) < η x / 2
+e₁ : X ≃ₜ Y
+he₁ : ∀ (x : X), dist (r₁ x) (e₁ x) < δ x
+hfix₁ : ∀ x ∈ A, e₁ x = r₁ x
+e₂ : Y ≃ₜ Z
+he₂ : ∀ (x : Y), dist (r₂ x) (e₂ x) < η (e₁.symm x) / 2
+hfix₂ : ∀ x ∈ r₁ '' A, e₂ x = r₂ x
+x : X
+h1 : dist (r₂ (r₁ x)) (r₂ (e₁ x)) < η x / 2
+h2 : dist (r₂ (e₁ x)) (e₂ (e₁ x)) < η x / 2
+a✝ : η x ≤ dist ((r₂ ∘ r₁) x) ?m.195 + dist ?m.195 ((e₁.trans e₂) x)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=3797856 secs=7 run=004-MajorantComposition

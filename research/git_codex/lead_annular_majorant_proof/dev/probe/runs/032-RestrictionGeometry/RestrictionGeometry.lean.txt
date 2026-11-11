@@ -1,0 +1,48 @@
+import WordPieces
+import Mathlib.Topology.LocalAtTarget
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.AnnularLayers
+open Set Topology
+open Poincare4D.IdealHandleModel Poincare4D.IdealWholeModel
+variable {X Y : Type} [MetricSpace X] [MetricSpace Y]
+
+theorem imageRestriction_proper (q : X → Y) (hp : IsProperMap q)
+    (U : Set X) (hsat : q ⁻¹' (q '' U) = U) : IsProperMap (imageRestriction q U) := by
+  exact (hp.restrictPreimage (q '' U)).comp (Homeomorph.setCongr hsat.symm).isProperMap
+
+def nestedImageHomeo (q : X → Y) (U K : Set X) (h : K ⊆ U) :
+    ↥(imageRestriction q U '' (Subtype.val ⁻¹' K)) ≃ₜ ↥(q '' K) where
+  toFun y := ⟨y.1.1,by obtain ⟨x,hx,he⟩ := y.2; exact ⟨x.1,hx,congrArg Subtype.val he⟩⟩
+  invFun y := ⟨⟨y.1,image_mono h y.2⟩,by obtain ⟨x,hx,he⟩ := y.2; exact ⟨⟨x,h hx⟩,hx,Subtype.ext he⟩⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+
+theorem nested_approx (q : X → Y) (U K : Set X) (h : K ⊆ U) (A : Set X)
+    (approx : ∀ ε : ℝ, 0 < ε → ∃ e : ↥K ≃ₜ ↥(q '' K),
+      (∀ x : ↥K, dist (q x) (e x : Y) < ε) ∧ ∀ x : ↥K, (x : X) ∈ A → (e x : Y) = q x) :
+    ∀ ε : ℝ, 0 < ε → ∃ e : ↥(Subtype.val ⁻¹' K : Set ↥U) ≃ₜ
+      ↥(imageRestriction q U '' (Subtype.val ⁻¹' K)),
+      (∀ x, dist (imageRestriction q U x) (e x : ↥(q '' U)) < ε) ∧
+      ∀ x : ↥(Subtype.val ⁻¹' K : Set ↥U), (x : ↥U).1 ∈ A → (e x : ↥(q '' U)) = imageRestriction q U x := by
+  intro ε hε
+  obtain ⟨e,he,hfix⟩ := approx ε hε
+  let s := nestedHomeo U K h
+  let t := nestedImageHomeo q U K h
+  refine ⟨(s.trans e).trans t.symm,fun x => he (s x),fun x hx => ?_⟩
+  exact Subtype.ext (hfix (s x) hx)
+
+theorem compact_nested (U K : Set X) (h : K ⊆ U) (hc : IsCompact K) :
+    IsCompact (Subtype.val ⁻¹' K : Set ↥U) := by
+  rw [← isCompact_iff_compactSpace] at *
+  letI : CompactSpace ↥K := hc
+  exact (nestedHomeo U K h).symm.compactSpace
+
+theorem majorant_mono (q : X → Y) {A B : Set X} (h : A ⊆ B)
+    (hb : MajorantNearHomeomorphismRel q B) : MajorantNearHomeomorphismRel q A := by
+  intro η hc hp
+  obtain ⟨e,he,hfix⟩ := hb η hc hp
+  exact ⟨e,he,fun x hx => hfix x (h hx)⟩
+end Poincare4D.AnnularLayers

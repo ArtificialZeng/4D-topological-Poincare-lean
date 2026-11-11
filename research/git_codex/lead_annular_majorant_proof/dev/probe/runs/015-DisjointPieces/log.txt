@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:9:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.AnnularLayers.imageRestriction_surj`:
+  [MetricSpace X]
+  [MetricSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MetricSpace X] [MetricSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:13:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.AnnularLayers.disjoint_images`:
+  [MetricSpace X]
+  [MetricSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MetricSpace X] [MetricSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:65:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:68:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:72:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:73:57: error: typeclass instance problem is stuck
+  Nonempty (Subtype ?m.284)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Nonempty` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:134:59: error: invalid `▸` notation, expected result type of cast is 
+  z ∈ q ⁻¹' q '' T i
+however, the equality 
+  hez
+of type 
+  q z = ↑((E (some i)) x)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/DisjointPieces.lean:147:6: error: Type mismatch: After simplification, term
+  hηp x
+ has type
+  0 < η x
+but is expected to have type
+  dist (q x) ↑(((Equiv.ofBijective (imageRestriction q C) ⋯).toHomeomorphOfContinuousClosed ⋯ ⋯) ⟨x, hx⟩) < η x
+
+exit=1 killed=None peak_rss_kb=3833904 secs=7 run=015-DisjointPieces

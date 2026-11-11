@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:11:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:16:72: error: Type mismatch
+  e x
+has type
+  ↑(imageRestriction (firstMap M) coreAnnulus '' T i)
+but is expected to have type
+  ↑(firstOpen M)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:17:58: error: Type mismatch
+  e x
+has type
+  ↑(imageRestriction (firstMap M) coreAnnulus '' T i)
+but is expected to have type
+  ↑(firstOpen M)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:23:10: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:34:46: error: Application type mismatch: The argument
+  hi
+has type
+  x ∈ interior (T i)
+but is expected to have type
+  ↑↑x ∈ interior (wordPiece ?m.234 ?m.235)
+in the application
+  interior_subset hi
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_annular_majorant_proof/dev/probe/IdealFirstFactorOpen.lean:10:108: error: unsolved goals
+P : List Bool → Set (List Step)
+θ : List Bool → List Step → ℝ × ℝ → ℝ
+M : AlphaCoreModel P θ
+hA : AdmissibleDesign P θ
+this : CompactSpace ↑coreK := isCompact_iff_compactSpace.mp isCompact_coreK
+hP : IsPathDesign P
+T : Bool × ℕ → Set ↑coreAnnulus := fun i => annularWord P (flipWord i.1 i.2)
+happrox :
+  ∀ (i : Bool × ℕ) (δ : ℝ),
+    0 < δ →
+      ∃ e,
+        (∀ (x : ↑(T i)), dist (imageRestriction (firstMap M) coreAnnulus ↑x) sorry < δ) ∧
+          ∀ (x : ↑(T i)), ↑x ∈ frontier (T i) → sorry = imageRestriction (firstMap M) coreAnnulus ↑x
+hp : IsProperMap (imageRestriction (firstMap M) coreAnnulus)
+x : ↑coreAnnulus
+hx : x ∈ Subtype.val ⁻¹' coreFixed
+hi✝ : x ∈ ⋃ i, interior (T i)
+i : Bool × ℕ
+hi : x ∈ interior (T i)
+⊢ False
+
+exit=1 killed=None peak_rss_kb=3682528 secs=7 run=038-IdealFirstFactorOpen
