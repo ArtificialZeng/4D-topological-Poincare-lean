@@ -1,0 +1,39 @@
+idealTheorem81ReductionR2Target : Prop
+idealStepThree_holds : idealStepThreeTarget
+idealAmbientRelation_holds : idealAmbientRelationTarget
+idealAmbientLocalization_holds : idealAmbientLocalizationTarget
+annularSaturation_holds : annularSaturationTarget
+typeIIIFlat_holds : typeIIIFlatTarget
+handleQuotientTopology_holds : handleQuotientTopologyTarget
+ambientManifold_holds : ambientManifoldTarget
+fun {X Y X' Y'} [MetricSpace X] [MetricSpace Y] [MetricSpace X'] [MetricSpace Y'] [LocallyCompactSpace X] =>
+  majorantTransport_holds : ∀ {X Y X' Y' : Type} [inst : MetricSpace X] [inst_1 : MetricSpace Y]
+  [inst_2 : MetricSpace X'] [inst_3 : MetricSpace Y'] [LocallyCompactSpace X] (q : X → Y) (hs : X' ≃ₜ X) (ht : Y ≃ₜ Y')
+  (A : Set X), MajorantNearHomeomorphismRel q A → MajorantNearHomeomorphismRel (fun x => ht (q (hs x))) (⇑hs ⁻¹' A)
+fun {Y} [MetricSpace Y] =>
+  annularCollarGluing_holds : ∀ {Y : Type} [inst : MetricSpace Y] (q : Handle → Y),
+  IsProperMap q →
+    Topology.IsQuotientMap q →
+      ∀ (y₀ : Y),
+        q ⁻¹' {y₀} = typeIII →
+          IsOpen (q '' annularImage) →
+            q ⁻¹' q '' annularImage = annularImage →
+              IsOpen (q '' collarRegion) →
+                Topology.IsQuotientMap (imageRestriction q collarRegion) →
+                  Function.Injective (imageRestriction q collarRegion) →
+                    MajorantNearHomeomorphismRel (imageRestriction q annularImage) (Subtype.val ⁻¹' protectedCollar) →
+                      MajorantNearHomeomorphismRel (imageRestriction q typeIIIᶜ) (Subtype.val ⁻¹' protectedCollar)
+fun {X Y} [MetricSpace X] [MetricSpace Y] [LocallyCompactSpace X] =>
+  singleFlatCellCompletion_holds : ∀ {X Y : Type} [inst : MetricSpace X] [inst_1 : MetricSpace Y]
+  [LocallyCompactSpace X] (q : X → Y),
+  IsProperMap q →
+    Topology.IsQuotientMap q →
+      ∀ (C A : Set X) (y₀ : Y),
+        q ⁻¹' {y₀} = C →
+          Poincare4D.BingShrinking.IsFlatFourCell C →
+            IsClosed A →
+              Disjoint C A →
+                MajorantNearHomeomorphismRel (imageRestriction q Cᶜ) (Subtype.val ⁻¹' A) →
+                  MajorantNearHomeomorphismRel q A
+
+exit=0 killed=None peak_rss_kb=3808672 secs=26 run=002-Imp

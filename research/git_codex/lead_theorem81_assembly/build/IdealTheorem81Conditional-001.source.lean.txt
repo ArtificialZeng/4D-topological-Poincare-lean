@@ -1,0 +1,26 @@
+import IdealTheorem81ReductionR2
+import IdealStepThree
+import IdealAmbientRelation
+import IdealAmbientLocalization
+import AnnularSaturation
+import HandleTypeIIIFlat
+import HandleQuotientTopology
+import AmbientManifold
+import MajorantTransport
+import AnnularCollarGluing
+import SingleFlatCellCompletion
+
+set_option autoImplicit false
+namespace Poincare4D.IdealHandleModel
+open Poincare4D.IdealDesign
+open Poincare4D.IdealWholeModel
+
+theorem idealTheorem81_of_annularMajorant : annularMajorantTarget → idealTheorem81Target := by
+  intro hAnn
+  exact idealTheorem81ReductionR2_holds idealStepThree_holds
+    idealAmbientRelation_holds idealAmbientLocalization_holds
+    annularSaturation_holds typeIIIFlat_holds handleQuotientTopology_holds
+    ambientManifold_holds hAnn majorantTransport_holds
+    annularCollarGluing_holds singleFlatCellCompletion_holds
+
+end Poincare4D.IdealHandleModel
