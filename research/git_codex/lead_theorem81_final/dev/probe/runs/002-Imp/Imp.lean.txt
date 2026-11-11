@@ -1,0 +1,7 @@
+import IdealTheorem81Conditional
+import AnnularMajorant
+#check @Poincare4D.IdealHandleModel.idealTheorem81_of_annularMajorant
+#check @Poincare4D.IdealHandleModel.annularMajorant_holds
+#check @Poincare4D.IdealHandleModel.idealTheorem81Target
+#print axioms Poincare4D.IdealHandleModel.idealTheorem81_of_annularMajorant
+#print axioms Poincare4D.IdealHandleModel.annularMajorant_holds
