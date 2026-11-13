@@ -56,3 +56,44 @@ H3Target R
 2. A4 and D2 are one supplier (Theorem 10.1 for sphere collections with duals in a level). A2, A3, D1 are its hypotheses.
 3. C2, D6, the `honest_block` part of A7 and the transport part of A5 can go to a weaker prover now.
 4. Downstream edits required by findings F1, F2 (SPEC §1) belong to the H5 and H4 owners, not to H3.
+
+
+## Revision 3 (re-review RR1–RR5): current root and leaves
+
+Root: `H3.H3StatementR3 R` (OPEN) `= ∀ O B F, Hypotheses B → Nonempty (PackageR3 B F)`. It takes TWO exports as inputs that H2 owes:
+`F : FlowExportR3 B` (in the statement) and, for H3b only, `Γ : CellularExportR3 B.core`.
+
+```
+H3StatementR3 R
+ └─ h3StatementR3_of_subtargets (DONE) ── for every O, B, F with Hypotheses B:
+     ├─ H3aTargetR3 B F ── A0, A0′, A1, A2, A3, A4, A5, A6′, A8, A10, A11, T-shrink
+     ├─ H3bTargetR3 B F ── h3b_of_cellular (DONE) ── B1a cellular export (H2), B1b flow lemma, B1c excision lemma
+     ├─ H3cTargetR3 B F ── C1 (DONE), C2, C3, C4
+     └─ H3dTargetR3 B F ── D1, D2, D3, D4, D5, D6, D7, A10, T-shrink
+```
+
+Done in revision 3 (official builds): `h3_assemblyR3`, `h3StatementR3_of_subtargets`, `g0middle_of_R3`, `PackageR3.toR2`,
+`nonsingular_of_cellular`, `h3b_of_cellular`, `hX3_is3`, `hX2_not_is3`, `hB2_not_is3`, `hB3_succ_not_is3`, `two_returns_same_towerR3`,
+`Sanity.zeroFlow_not_export`, `Sanity.zeroFlow_no_package`, `Sanity.constHeight_rejected`, `Sanity.oneMove_trivial`.
+
+| Leaf | Statement | Freedman | Size | Existing objects | Weaker prover |
+|---|---|---|---|---|---|
+| F0 (H2) | `FlowExportR3 B`: the global gradient-like flow, heights affine in the chunk heights, `EvenConvention`. | 3637–3640, 3766–3767, 3822–3825 | L | `ThreadingContract.LocalMorseFlow`, `ChunkMorse`, `CollarSlabEquivalence` | No (H2 owner). |
+| A0 | Immersion data and oriented ambients (`OrientedSheets`, `AugmentedOrientation`), `Agrees`. | 3771–3773, 3841 | L | `R34IntersectionDefs` | No. |
+| A0′ (H2) | Oriented signs in `MiddleLevelRegular`; then `honest_block`. | 3680–3682 | M | `honest_block_iff_entry` | Second half: yes. |
+| A0″ | Other orientation data flip only whole connected sheets. | — | M | `OrientedCharts.positive_transition` | Yes. |
+| A1–A5, A8 | As in revision 1 (levels, Lemma 10.2, Casson moves, B towers, B signs, negligibility). | see above | L/XL | see above | see above |
+| A6′ | `KIsSurgery`, `KFlow`, `XFlow`, `DirectFlowR3` for the exported flow. | 3821–3825, 3834–3840 | L | `LocalMorseFlow.add`, `SameTrackTube` | `DirectFlowR3` from the two pushes: yes, once flow domains compose (S–M). |
+| A10 | Disjointness fields: `towers_off_sheets`, `CleanAttachment`, `copies_disjoint`, `XDisjointR3`, `CollarOff`, `X_off_*`, `Xshadow_*`. | 3779–3781, 3826–3828, 3851–3853 | with A4/D2 | tower supplier | With the supplier. |
+| A11 | `MinusThreads` and both pushed collars (`PushedCollar`). | 3875–3881 | M | `AlongFlow` | No. |
+| T-shrink (RR5) | A Theorem 10.1 supplier whose first-stage disk ends ON the sheets yields towers disjoint from the sheets plus a `CleanAttachment`: remove a collar of the first-stage disk; the collar is the shadow annulus, the rest is re-parametrised onto `Stage Q 5`. | 3779–3781, 3851–3853 | M | `TowerIn`, `rootOpenIn`, `FramedTower.frame`, `OpenCollar`, `CleanAttachment` | Yes, given the supplier's statement. |
+| B1a (H2) | `CellularExportR3 B.core` with the Diagram 10.6 incidence, for the flow of F0. | 3633–3636, 3855–3866 | L–XL | `TriadContractR3.incidence`, `reindexedIncidenceR5`, `homology_basis`, `classToTailTargetR21` | No. |
+| B1b | `exchangedChainTargetR3 B F Γ` (flow lemma): oriented matrix = exchanged block. Intersection numbers are preserved by the flow and by surgery along sheets that are not met. | 3821–3825, 3871–3873 | L | A0, A6′, `aIndexEquivR3` | No. |
+| B1c | `excisionTargetR3 B`: every block of every cellular export is bijective. Pure algebra on `Handle →₀ ℤ`. RISK: the frozen fields may be insufficient (a triangularity field is probably missing); then strengthen `CellularExportR3`, do not weaken the target. | 3866–3868 | M–L | Mathlib `Finsupp`, `LinearMap` | Yes, after a paper proof from the frozen fields exists. |
+| C2–C4 | As before; C4 now includes `passedD` and `G0pass`. | 3843 | M/L | see above | see above |
+| D1–D6 | As before. | 3846–3853, 3875–3883 | see above | see above | see above |
+| D7 | K⁻ requests, clean attachments, `minus_pushed`, flow equalities. | 3878–3881 | L | `ThreadingRequestR3` | No. |
+| H5′ (H5) | `OneMoveActionR3` for real towers: Casson then Whitney, one formula per tower, `plus_transport`. | 3884–3899 | L | `oneMove_trivial` (trivial case only) | No. Check the reservation in `SPEC_R3.md` §4 first. |
+
+Order: F0 and A0 first (everything quantifies over them); then the tower supplier with T-shrink (A4, D2, A10); B1a–B1c in parallel;
+owner edits per `OWNER_EDITS_R3.md` before H4/H5 are re-frozen.

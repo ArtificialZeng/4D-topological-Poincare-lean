@@ -1,0 +1,180 @@
+structure Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] [T2Space P]
+  (U : TopologicalSpace.Opens P) : Type
+number of parameters: 6
+fields:
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_nonempty : (↑U).Nonempty
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_euclidean : Nonempty (↥U ≃ₜ Euclidean4)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_disk : ∃ d,
+      Topology.IsClosedEmbedding d ∧
+        d '' DifferentialGeometry.Topology.diskInterior 4 = ↑U ∧
+          ∃ φ, φ.source = ↑U ∧ φ.target = ProperCobordism.UnitCap Euclidean4
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.contractible : ContractibleSpace
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.simply_connected : SimplyConnectedSpace
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.simply_connected_at_infinity : SimplyConnectedAtInfinity
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retraction : C(↑(ProperCobordism.CappedCylinder
+          ↑U),
+      P)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retraction : C(↑(ProperCobordism.CappedCylinder
+          ↑U),
+      ↥U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_deformation : (ContinuousMap.id
+          ↑(ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+      ((ProperCobordism.bottom ↑U).comp self.bottom_retraction) (Set.range ⇑(ProperCobordism.bottom ↑U))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_deformation : (ContinuousMap.id
+          ↑(ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+      ((ProperCobordism.top ↑U).comp self.top_retraction) (Set.range ⇑(ProperCobordism.top ↑U))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_exhaustion : CompactExhaustion
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retracts : self.bottom_retraction.comp
+        (ProperCobordism.bottom ↑U) =
+      ContinuousMap.id P
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retracts : self.top_retraction.comp
+        (ProperCobordism.top ↑U) =
+      ContinuousMap.id ↥U
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_proper : IsProperMap
+      ⇑(ProperCobordism.bottom ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_proper : IsProperMap ⇑(ProperCobordism.top ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retraction_proper : IsProperMap
+      ⇑self.bottom_retraction
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retraction_proper : IsProperMap
+      ⇑self.top_retraction
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_deformation_proper : IsProperMap
+      ⇑self.bottom_deformation
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_deformation_proper : IsProperMap
+      ⇑self.top_deformation
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_control : ∀ (n : ℕ),
+      ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U)
+        self.bottom_deformation.toContinuousMap self.top_deformation.toContinuousMap (self.original_exhaustion n)
+        (self.original_exhaustion (n + 1))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.function : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_function : P → ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_function : ↥U → ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.data : CountableMorseSupplier.OriginalMorseData U
+      self.function self.bottom_function self.top_function
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.function_bounded_below : ∀
+      (x : ↑(ProperCobordism.CappedCylinder ↑U)), -3 < self.function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_baseline : ∀ (x : P),
+      self.function ((ProperCobordism.bottom ↑U) x) = self.bottom_function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_baseline : ∀ (x : ↑↑U),
+      self.function ((ProperCobordism.top ↑U) x) = self.top_function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.inputs : CountableBufferedAttachments.MorseInputs U
+      self.function self.bottom_function self.top_function
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.neighborhood_eq : self.inputs.neighborhood =
+      self.data.neighborhood
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion : CompactExhaustion
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion_eq : ∀ (n : ℕ),
+      self.exhaustion n = {x | self.function x ≤ self.inputs.level n}
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_exhaustion_inside : ∀ (n : ℕ),
+      self.original_exhaustion n ⊆ interior (self.exhaustion n)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.control : ∀ (n : ℕ),
+      ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U)
+        self.bottom_deformation.toContinuousMap self.top_deformation.toContinuousMap (self.exhaustion n)
+        (self.exhaustion (n + 1))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.realization : CountableBufferedAttachments.actualColimit
+        self.inputs ⋯ ⋯ ⋯ ⋯ ≃ₜ
+      ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.realization_eq : self.realization =
+      CountableBufferedAttachments.actualCountableHomeomorph self.inputs ⋯ ⋯ ⋯ ⋯
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.point : ∀ (n : ℕ)
+      (x : (CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).carrier),
+      self.realization (CountableBufferedAttachments.colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n x) =
+        ↑((CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).homeo x)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.ends : ∀
+      (z : CountableBufferedAttachments.actualColimit self.inputs ⋯ ⋯ ⋯ ⋯),
+      (self.realization z ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔
+          z ∈ CountableBufferedAttachments.colimitBottomTrace self.inputs ⋯ ⋯ ⋯ ⋯) ∧
+        (self.realization z ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔
+          z ∈ CountableBufferedAttachments.colimitTopTrace self.inputs ⋯ ⋯ ⋯ ⋯)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.closed_stages : ∀ (n : ℕ),
+      Topology.IsClosedEmbedding (CountableBufferedAttachments.colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n)
+constructor:
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] [T2Space P]
+    {U : TopologicalSpace.Opens P} (cap_nonempty : (↑U).Nonempty) (cap_euclidean : Nonempty (↥U ≃ₜ Euclidean4))
+    (cap_disk :
+      ∃ d,
+        Topology.IsClosedEmbedding d ∧
+          d '' DifferentialGeometry.Topology.diskInterior 4 = ↑U ∧
+            ∃ φ, φ.source = ↑U ∧ φ.target = ProperCobordism.UnitCap Euclidean4)
+    (contractible : ContractibleSpace ↑(ProperCobordism.CappedCylinder ↑U))
+    (simply_connected : SimplyConnectedSpace ↑(ProperCobordism.CappedCylinder ↑U))
+    (simply_connected_at_infinity : SimplyConnectedAtInfinity ↑(ProperCobordism.CappedCylinder ↑U))
+    (bottom_retraction : C(↑(ProperCobordism.CappedCylinder ↑U), P))
+    (top_retraction : C(↑(ProperCobordism.CappedCylinder ↑U), ↥U))
+    (bottom_deformation :
+      (ContinuousMap.id ↑(ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+        ((ProperCobordism.bottom ↑U).comp bottom_retraction) (Set.range ⇑(ProperCobordism.bottom ↑U)))
+    (top_deformation :
+      (ContinuousMap.id ↑(ProperCobordism.CappedCylinder ↑U)).HomotopyRel ((ProperCobordism.top ↑U).comp top_retraction)
+        (Set.range ⇑(ProperCobordism.top ↑U)))
+    (original_exhaustion : CompactExhaustion ↑(ProperCobordism.CappedCylinder ↑U))
+    (bottom_retracts : bottom_retraction.comp (ProperCobordism.bottom ↑U) = ContinuousMap.id P)
+    (top_retracts : top_retraction.comp (ProperCobordism.top ↑U) = ContinuousMap.id ↥U)
+    (bottom_proper : IsProperMap ⇑(ProperCobordism.bottom ↑U)) (top_proper : IsProperMap ⇑(ProperCobordism.top ↑U))
+    (bottom_retraction_proper : IsProperMap ⇑bottom_retraction) (top_retraction_proper : IsProperMap ⇑top_retraction)
+    (bottom_deformation_proper : IsProperMap ⇑bottom_deformation)
+    (top_deformation_proper : IsProperMap ⇑top_deformation)
+    (original_control :
+      ∀ (n : ℕ),
+        ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U)
+          bottom_deformation.toContinuousMap top_deformation.toContinuousMap (original_exhaustion n)
+          (original_exhaustion (n + 1)))
+    (function : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) (bottom_function : P → ℝ) (top_function : ↥U → ℝ)
+    (data : CountableMorseSupplier.OriginalMorseData U function bottom_function top_function)
+    (function_bounded_below : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)), -3 < function x)
+    (bottom_baseline : ∀ (x : P), function ((ProperCobordism.bottom ↑U) x) = bottom_function x)
+    (top_baseline : ∀ (x : ↑↑U), function ((ProperCobordism.top ↑U) x) = top_function x)
+    (inputs : CountableBufferedAttachments.MorseInputs U function bottom_function top_function)
+    (neighborhood_eq : inputs.neighborhood = data.neighborhood)
+    (exhaustion : CompactExhaustion ↑(ProperCobordism.CappedCylinder ↑U))
+    (exhaustion_eq : ∀ (n : ℕ), exhaustion n = {x | function x ≤ inputs.level n})
+    (original_exhaustion_inside : ∀ (n : ℕ), original_exhaustion n ⊆ interior (exhaustion n))
+    (control :
+      ∀ (n : ℕ),
+        ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U)
+          bottom_deformation.toContinuousMap top_deformation.toContinuousMap (exhaustion n) (exhaustion (n + 1)))
+    (realization :
+      CountableBufferedAttachments.actualColimit inputs ⋯ ⋯ bottom_baseline top_baseline ≃ₜ
+        ↑(ProperCobordism.CappedCylinder ↑U))
+    (realization_eq :
+      realization = CountableBufferedAttachments.actualCountableHomeomorph inputs ⋯ ⋯ bottom_baseline top_baseline)
+    (point :
+      ∀ (n : ℕ) (x : (CountableBufferedAttachments.stages inputs ⋯ ⋯ bottom_baseline top_baseline n).carrier),
+        realization (CountableBufferedAttachments.colimitInclusion inputs ⋯ ⋯ bottom_baseline top_baseline n x) =
+          ↑((CountableBufferedAttachments.stages inputs ⋯ ⋯ bottom_baseline top_baseline n).homeo x))
+    (ends :
+      ∀ (z : CountableBufferedAttachments.actualColimit inputs ⋯ ⋯ bottom_baseline top_baseline),
+        (realization z ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔
+            z ∈ CountableBufferedAttachments.colimitBottomTrace inputs ⋯ ⋯ bottom_baseline top_baseline) ∧
+          (realization z ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔
+            z ∈ CountableBufferedAttachments.colimitTopTrace inputs ⋯ ⋯ bottom_baseline top_baseline))
+    (closed_stages :
+      ∀ (n : ℕ),
+        Topology.IsClosedEmbedding
+          (CountableBufferedAttachments.colimitInclusion inputs ⋯ ⋯ bottom_baseline top_baseline n)) :
+    OriginalRealization U
+@TriadContractR3.incidence : {A B X : Type} →
+  [inst : TopologicalSpace A] →
+    [inst_1 : TopologicalSpace B] →
+      [inst_2 : TopologicalSpace X] →
+        {FX : TriadContractR3.Faces X} →
+          {D : TriadContractR3.Filtration FX} → TriadContractR3.Homology D → (Fin D.three → ℤ) →ₗ[ℤ] Fin D.two → ℤ
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/dev/probe/P6.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `integralRelativeHomology`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/dev/probe/P6.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `integralRelativeHomologyMap`
+@[reducible] def Poincare4D.ThreadingContract.CompactHandle : FiniteBranchingPlumbingTower.LevelTree → ℝ → Type :=
+fun Q ρ => ↑(Metric.closedBall 0 (FiniteKinkPorts.outerRadius (Consumers.rootKinks Q))) × ↑(Metric.closedBall 0 ρ)
+@H2R5Port.WhitneyActionR3.Bcoordinate_action : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R}
+  {B : H2R5.BlueprintCore E} {T : H2R5Port.RawMiddleR3 B} {N : H2R5Port.PassNormalizationR3 T}
+  {J : H2R5Port.RequestFamilyR3 T} {H : H2R5Port.ReturnedFamilyR3 J} {M : H2R5Port.PrescribedMotionR3 H}
+  (self : H2R5Port.WhitneyActionR3 N H M) (i : ℕ) (j : Fin (T.Bconstructed i).count) (t : ↑unitInterval)
+  (z : ThreadingContract.CompactHandle ((T.Bconstructed i).tree j) (J.Brequest i j).radius),
+  ((self.Bmove i).map t) ↑((H.Bchosen i j).returned.chart z) = (M.Bformula i j) (t, z)
+
+exit=1 killed=None peak_rss_kb=4286720 secs=4 run=023-P6

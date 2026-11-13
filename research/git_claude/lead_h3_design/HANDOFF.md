@@ -1,31 +1,33 @@
-# HANDOFF — LEAD-CL-H3-DESIGN, revision 2 (answer to review R1–R8)
+# HANDOFF — LEAD-CL-H3-DESIGN, revision 3 (re-review RR1–RR5 with decisions D-RR1..D-RR5)
 
-Status: **REVISION 2 COMPLETE as a design package, R7 PARTIAL** (2026-11-13). The original theorem is INCOMPLETE; `H3.H3TargetR2` is OPEN.
-Directory: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design`. Revision 1 handoff: `HANDOFF_R1.md`.
+Status: **REVISION 3 COMPLETE as a design package** (2026-11-13). The original theorem is INCOMPLETE; `H3.H3StatementR3` is OPEN.
+No lead decision is overridden. Directory: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design`.
+Earlier handoffs: `HANDOFF_R1.md`, `HANDOFF_R2.md`.
 
 ## Read in this order
-1. `REPORT.md` §1 (status per item) and §3 (six points to check).
-2. `SPEC_R2.md` (per item: stated / proved / argued / open; corrected citations in §0; changed leaves in §9).
-3. `source/H3TargetR2.lean` (frozen, sha256 `00bddfb059d4…`), `source/H3AssemblyR2.lean`, `source/H3SanityR2.lean`.
+1. `REPORT.md` §2 (decisions applied) and §3 (six points to check).
+2. `SPEC_R3.md` (§0 decisions and reservations; §1–5 per RR item).
+3. `OWNER_EDITS_R3.md` (H2, bridge, H4, H5, H6).
+4. `source/H3TargetR3.lean` (frozen, `STATEMENT_FREEZE_R3.sha256`), `source/H3AssemblyR3.lean`, `source/H3SanityR3.lean`.
+5. `PROOF_DAG.md`, last section.
 
 ## Official builds (receipts in `build/`), all exit 0
-`H3TargetR2-002`, `H3AssemblyR2-002`, `H3SanityR2-002`, `H3AuditR2-002` (current). The `-001` receipts of the four are a superseded
-first freeze. Build order: H3TargetR2, H3AssemblyR2, H3SanityR2, H3AuditR2 (the audit takes about 80 s).
-Revision 1: unchanged (`H3Target-001`, `H3Assembly-001`, `H3Sanity-002`, `H3Audit-001`).
+`H3TargetR3-002` (current; `-001` superseded by a rename), `H3AssemblyR3-001`, `H3SanityR3-001`, `H3AuditR3-001`.
+Build order: H3Target, H3Assembly, H3Sanity, H3TargetR2, H3AssemblyR2, H3SanityR2, H3TargetR3, H3AssemblyR3, H3SanityR3, H3AuditR3
+(the audit takes about 110 s). Revisions 1 and 2 are unchanged.
 
 ## Needs a decision or action by the lead
-- **R7:** `exchangedChainTarget` enforces Q3(1) and Q3(3); Q3(2) is only the conclusion `Excision`. A cellular complex of `(W,V)` is
-  missing. See the parity question in `SPEC_R2.md` §7 before commissioning B1.
-- **Owner edits:** bridge (`K⁻` slot), H4 (`MinusReturned`), H5 (`BsupportR2`, `Bcoordinate_action` for the `K⁻` charts),
-  H2 (`EvenConvention`, oriented signs in `MiddleLevelRegular`).
-- **Check two readings:** tower images are disjoint from the sheets; odd `i` is upright.
+- `plus_transport` (D-RR4a): frozen as decided; its satisfiability for a real Whitney motion is unchecked (REPORT §3.1).
+- Chunk `0`: towers of `B_0` moved by the K⁺ handle; three-handles of `B_0` in no exchanged block.
+- `excisionTargetR3`: needs a paper proof from the fields of `CellularExportR3` before it is given to a prover; the fields may have to
+  be strengthened (triangularity).
+- Owner edits (not applied): `OWNER_EDITS_R3.md`.
+- The frozen top statement is named `H3StatementR3`, not `H3TargetR3` (name clash with the skeleton port).
 
 ## Not done
-- No blueprint-dependent instance. Orientation data are not derived from `W`. `KIsSurgery` is necessary-only.
-- `PROOF_DAG.md` not rewritten (citations corrected; new leaves in `SPEC_R2.md` §9).
+- No blueprint-dependent instance; all checks are conditional.
 - Not reviewed.
 
 ## Housekeeping
 - `FILES.sha256` lists all sources and documents except this file.
-- `dev/SPEC_R1_before_R8.md`, `dev/PROOF_DAG_R1_before_R8.md`: revision-1 documents before the citation fix.
-- Probe copies and probe objects are in `dev/probe/`; not evidence.
+- Probe copies and objects are in `dev/probe/`; not evidence.
