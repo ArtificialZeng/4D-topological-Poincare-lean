@@ -1,0 +1,169 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:23:16: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, h0, h1, Ne.symm h0, Ne.symm h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:23:46: warning: This simp argument is unused:
+  Ne.symm h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, Finsupp.single_apply, h0, h1, Ne.symm h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:23:58: warning: This simp argument is unused:
+  Ne.symm h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, Finsupp.single_apply, h0, h1, Ne.symm h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:29:28: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:30:16: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, h0, h1, Ne.symm h0, Ne.symm h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:30:46: warning: This simp argument is unused:
+  Ne.symm h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, Finsupp.single_apply, h0, h1, Ne.symm h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:30:58: warning: This simp argument is unused:
+  Ne.symm h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, inv, Finsupp.single_apply, h0, h1, Ne.symm h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:37:55: error: unsolved goals
+case neg
+b : ℕ →₀ ℤ
+r : ℕ
+hr0 : ¬r = 0
+hr1 : ¬r = 1
+⊢ ¬0 = r
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:40:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:43:84: error: unsolved goals
+case neg
+b : ℕ →₀ ℤ
+r : ℕ
+hr0 : ¬r = 0
+hr1 : ¬r = 1
+⊢ ¬1 = r
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:47:18: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case pos
+b : ℕ →₀ ℤ
+h0 : ¬1 = 0
+hi : ∀ (r : ℕ), inc r 1 = (if r = 0 then 1 else 0) + if r = 1 then 1 else 0
+h✝¹ : b 0 = 0
+h✝ : b 1 = 0
+⊢ b 1 + b 0 = 0 + 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:47:18: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case neg
+b : ℕ →₀ ℤ
+h0 : ¬1 = 0
+hi : ∀ (r : ℕ), inc r 1 = (if r = 0 then 1 else 0) + if r = 1 then 1 else 0
+h✝¹ : b 0 = 0
+h✝ : ¬b 1 = 0
+⊢ b 1 + b 0 = 0 + b 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:47:18: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case pos
+b : ℕ →₀ ℤ
+h0 : ¬1 = 0
+hi : ∀ (r : ℕ), inc r 1 = (if r = 0 then 1 else 0) + if r = 1 then 1 else 0
+h✝¹ : ¬b 0 = 0
+h✝ : b 1 = 0
+⊢ b 1 + b 0 = b 0 + 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:47:18: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case neg
+b : ℕ →₀ ℤ
+h0 : ¬1 = 0
+hi : ∀ (r : ℕ), inc r 1 = (if r = 0 then 1 else 0) + if r = 1 then 1 else 0
+h✝¹ : ¬b 0 = 0
+h✝ : ¬b 1 = 0
+⊢ b 1 + b 0 = b 0 + b 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:48:53: error: unsolved goals
+case neg
+b : ℕ →₀ ℤ
+c : ℕ
+h0 : ¬c = 0
+h1 : ¬c = 1
+r : ℕ
+hr0 : r = 0
+⊢ ¬0 = c
+
+case pos
+b : ℕ →₀ ℤ
+c : ℕ
+h0 : ¬c = 0
+h1 : ¬c = 1
+r : ℕ
+hr1 : r = 1
+⊢ ¬1 = c
+
+case neg
+b : ℕ →₀ ℤ
+c : ℕ
+h0 : ¬c = 0
+h1 : ¬c = 1
+r : ℕ
+hr0 : ¬r = 0
+hr1 : ¬r = 1
+⊢ (if c = r then 1 else 0) = if r = c then 1 else 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:52:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:50:11: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, h0, h1, Ne.symm h0, Ne.symm h1, hi, Finsupp.sum, mul_ite, Finset.sum_ite_eq',
+    Finsupp.mem_support_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:50:41: warning: This simp argument is unused:
+  Ne.symm h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Finsupp.single_apply, h0, h1, Ne.symm h1, hi, Finsupp.sum, mul_ite, Finset.sum_ite_eq',
+    Finsupp.mem_support_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:50:53: warning: This simp argument is unused:
+  Ne.symm h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Finsupp.single_apply, h0, h1, Ne.symm h0, hi, Finsupp.sum, mul_ite, Finset.sum_ite_eq',
+    Finsupp.mem_support_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:62:15: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, hz, hj0, Ne.symm hj0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:62:42: warning: This simp argument is unused:
+  Ne.symm hj0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, hz, Finsupp.single_apply, hj0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Model.lean:67:64: error: Type mismatch
+  congrArg (fun f => ?m.63) (dinv c)
+has type
+  ?m.64 (d (inv c)) = ?m.63
+but is expected to have type
+  (d (inv c)) x✝¹ = c x✝¹
+
+exit=1 killed=None peak_rss_kb=4329600 secs=5 run=005-RevH3R3Model
