@@ -1,0 +1,24 @@
+Poincare4D.SBase.a4_holds : Poincare4D.SBase.A4
+Poincare4D.SBase.a4_child_topology (n : ℕ) (sign : Fin n → Bool) (δ : ℝ) (hδ : 0 < δ) :
+  ∃ ε,
+    0 < ε ∧
+      ε < δ ∧
+        ε < 1 / 16 ∧
+          ∃ Γ,
+            Poincare4D.SBase.ChildCoordinates sign δ ε Γ ∧
+              (∀ (τ : ℝ), Topology.IsOpenEmbedding fun q => Γ ↑q) ∧
+                Poincare4D.SBase.ChildTrace sign δ ε Γ ∧ Poincare4D.SBase.ChildBoundary sign δ ε Γ
+Poincare4D.SBase.childOutside_open {n : ℕ} (tw : ℤ) {δ ε τ : ℝ} (hδ : 0 < δ) (hε : ε < 1 / 16) :
+  Topology.IsOpenEmbedding fun q => Poincare4D.SBase.childOutside tw hδ hε ↑q ⋯
+Poincare4D.ParentCollarLead.pcollCornerHomeo_holds : Poincare4D.ParentCollarLead.pcollCornerHomeoTarget
+Poincare4D.SBase.childChart_normal_compat {n : ℕ} (sign : Fin n → Bool) {δ ε : ℝ} (hδ : 0 < δ) (hε0 : 0 < ε)
+  (hε : ε < 1 / 16) (τ θ cθ η : ℝ) (c : ℂ) (e : Poincare4D.SBase.Chart sign)
+  (hη : η < Poincare4D.GlobalSelfPlumbing.normalRadius) (he : Poincare4D.SBase.NormalChart sign c cθ η e) :
+  Poincare4D.SmoothStageLead.Compat (Poincare4D.SBase.childChart sign hδ hε0 hε τ θ) e
+Poincare4D.SBase.baseChart_compat {n : ℕ} (sign : Fin n → Bool) (i j : Poincare4D.SBase.BaseIndex sign) :
+  Poincare4D.SmoothStageLead.Compat (Poincare4D.SBase.baseChart sign i) (Poincare4D.SBase.baseChart sign j)
+Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [TopologicalSpace X] [TopologicalSpace Y] (h₁ : Continuous f) (h₂ : Function.Injective f) (h₃ : IsOpenMap f) :
+  Topology.IsOpenEmbedding f
+
+exit=0 killed=None peak_rss_kb=4085952 secs=11 run=044-SBA5ResidualR2API

@@ -58,3 +58,25 @@ Three failed construction probes per new module; official receipts only through 
 StageBase is constructed from A1 alone. Every collar field is proved or constructed except: (1) openness of the fixed map on each phase window, (2) parent piece-chart compatibility with the constructed base, (3) child piece-chart compatibility with the constructed base. Continuity plus window injectivity have been proved, so full IsOpenEmbedding is reduced to IsOpenMap. The gap jointly selects admissible Halves, ParentCharts and these three properties; it does not demand them for every profile allowed by A2. Existence of Halves and ParentCharts is already supplied by A4/A2R2/plugR2.
 
 R2 audit must walk the final theorem closures separately and reject any use of ParentCollar, pcollA2Target, pcollA3JunctionTarget, pcollParentHalfTarget, AssemblyResidualTarget or the R1 assembly theorems. Shared unchanged corner/outside definitions remain allowed. The original theorem remains incomplete.
+
+# Continuation 2: discharge frozen CollarResidualTargetR2
+
+R1/R2 sources and manifests remain unchanged. New SBA5ResidualR2* modules only. Probe the completed SBaseChildCompat and PCollHomeo suppliers first.
+
+(a) Openness: prove closed-child-half openness from explicit coordinates; prove openness from blockwise preimages using the finite closed block cover; glue parent and child half images using incidence and core trace. This part is independent of the chosen off-seam base.
+(b) Parent/base compatibility: reduce transported charts to raw same-block transitions; use canonical disjointness for other blocks. Check the actual base retains the raw chart shape required to invoke corner/outside/junction smoothness.
+(c) Child/base compatibility: use A4 childChart_normal_compat for raw normal charts, and explicit block-family transitions for other literal chart shapes, then transport.
+
+Potential interface issue to test: RawAtlas contains only I/chart/cover/good/compat. rawAtlas_of_A1 discards the A1 shape conjunct and rawOfA1 uses Classical.choice of Nonempty RawAtlas. Such a choice is an arbitrary inhabitant of the weaker type; it is not justified to treat its charts as the literal A1 family. Do not silently replace the accepted base or claim this alone proves the frozen residual false. Formalize the exact choice fact and retain certified shape data in a new diagnostic construction if necessary.
+
+Three failed probes per module; no new axiom, no modifications of frozen suppliers or prior accepted files. The original Poincare theorem is incomplete.
+
+## Continuation 2 observed outcome
+
+(a) Fully proved: collarOpenness_holds for arbitrary Halves, using a new closed-child-half open embedding and finite closed block-cover openness.
+(b) Proved the exact same-block raw-compatibility-to-selected-base transport reduction. The proposed literal A1 smoothness reduction cannot currently be completed for the frozen selected raw atlas: RawAtlas has only I/chart/cover/good/compat and rawOfA1 takes arbitrary Classical.choice of Nonempty RawAtlas.
+(c) Proved transport of the completed A4 childChart_normal_compat for literal normal charts. The selected family's normal/literal shape premise is not supplied by the current RawAtlas contract.
+
+Independent construction attempts: direct use of literal-family classification encounters the discarded conjunct; the GoodChart/canonical route supplies only interior transition compatibility; retaining the classification in CertifiedRawAtlas succeeds but produces a different certified value that cannot silently replace the frozen base. The latter is delivered as a diagnostic repair candidate, without changing accepted files or asserting an equality with the old selection.
+
+The exact frozen residual is reduced by a proved iff to the two compatibility families. It is not discharged; no R3 theorem is asserted and no new compatibility hypothesis is concealed in one. This is a proof-interface blockage, not a compiled counterexample or non-derivability theorem.

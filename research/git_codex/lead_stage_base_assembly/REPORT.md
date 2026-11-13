@@ -1,47 +1,30 @@
-# LEAD-CX-STAGE-BASE-A5 — R2 continuation
+# A5 continuation 2 — PARTIAL / BLOCKED on selected-atlas compatibility
 
-**StageBase is constructed from SBase.A1 alone. Full A5 remains conditional on three remaining field families.**
+**Part (a) is proved. The frozen residual is NOT discharged and no R3 theorem is produced.** Parts (b)/(c) have precise transport reductions, but their use against the frozen selected base is blocked by a lost chart-shape certificate. See BLOCKER_RESIDUAL_R2.md for exact source locations, compiled choice facts and the certificate-retaining repair candidate.
 
-The accepted R1 partial package (`e0c2ceb1c`, as supplied by the lead) is preserved. No R1 source or freeze manifest was changed. R1's positive-sign junction target is false according to the independent review; the new assembly uses ParentCollarR2, pcollA2TargetR2, pcollA3JunctionTargetR2 and pcollParentHalfTargetR2. The unchanged corner and outside targets remain their exact frozen Props. PASS_WITH_SCOPE of R2 is not treated as a proof of those leaf Props.
+## Proven modules
 
-## What is proved
-
-`Poincare4D.SBA5.BaseR2.baseOfA1 T m hA1 : StageBase T m` is a concrete construction. Its only mathematical input is `hA1 : Poincare4D.SBase.A1`. The theorem `stageBaseData_of_A1R2` exposes precisely `A1 → ∀ T m, Nonempty (StageBase T m)`. No StageBase-existence hypothesis remains.
-
-| StageBase field | Proof |
+| Module | Exact result / scope |
 |---|---|
-| chart | A1 boundary charts plus literal canonical block-interior charts (rawAtlas_of_A1), restricted to offBlock and lifted through A0 offSeamMap |
-| off_seams | Every restricted point carries non-membership in the closed seam locus |
-| cover | Stage block coverage plus the covering raw atlas; the point supplies a nonempty restricted domain |
-| reads | Outside the seam locus, physicalBoundary equals raw block boundary; explicit subtypeRestr_source rewrite |
-| compat | Same-block compatibility transports; different-block overlap would be a seam by A0 |
-| canon | The canonical interior chart agrees on source with the transported raw canonical chart, followed by GoodChart compatibility |
+| SBA5ResidualR2Choice | The weak rawOfA1 choice is insensitive to its Nonempty proof; this is not an equality with the supplied witness |
+| SBA5ResidualR2ChildClosed | Open embedding of the entire closed child half, including depth zero, into the raw child block; explicit inverse on a relatively open outside target |
+| SBA5ResidualR2OpenCover | `collarOpenness_holds` for every Halves witness: exact parent/child block preimages, no other block image, finite compact closed block-cover openness |
+| SBA5ResidualR2Transport | Same-block raw transition compatibility implies compatibility with every transported base chart; completed A4 normal-chart compatibility transports for literal normal charts |
+| SBA5ResidualR2Certified | From the exact frozen A1, constructs a stronger CertifiedRawAtlas retaining the A1 shape/canonical chart certificate. Diagnostic candidate only; no frozen consumer is changed |
+| SBA5ResidualR2Reduction | Frozen CollarResidualTargetR2 iff the two compatibility families, with openness now supplied by its proved theorem |
+| SBA5ResidualR2Audit | Throwing full-closure safety/std3 audit, exact-type checks, no R1 dependencies for new roots, and exact weak RawAtlas field check |
 
-The old failed candidate is untouched. The explicitly authorized NEW SBA5BaseR2 succeeded on its first probe (023) and first official build.
+The openness proof assumes only `s : SeamIndex T m` and `H : Halves s`. It needs no A1 or extra A3 hypothesis. ParentCollarR2 already contains the parent-side open embedding; the closed child-side embedding is proved from its explicit A4 coordinate data. `SBase.a4_holds` and `ParentCollarLead.pcollCornerHomeo_holds` were probed and audited as available suppliers; the openness theorem does not need to re-assume their conclusions once H is given.
 
-## R2 collar construction
+## Compatibility blockage and corrected prior description
 
-A4 first supplies a child witness C. The exact arbitrarily-small A2R2 target supplies P with P.epsilon <= C.epsilon. The glued map uses the parent at nonpositive depth and the child otherwise. Its width is P.epsilon, so the exact R2 plug supplies parent piece charts without shrinking them or converting P to the false R1 ParentCollar.
+RawAtlas has exactly `[I, chart, cover, good, compat]`. The A1 shape conjunct is discarded when proving Nonempty RawAtlas, and `rawOfA1` takes Classical.choice of that WEAKER type. The prior explanation that baseOfA1 directly retained the literal A1 family was not justified. The existing StageBase result is still valid; the type does not retain the certificate needed for the proposed boundary-compatibility proof.
 
-| Collar field | Disposition |
-|---|---|
-| epsilon, positive, upper bound | ParentCollarR2 |
-| periodic, inj | SBA5TransportR2, including adjacent-block cross-side exclusion |
-| emb | Continuity and strict window injectivity proved in SBA5TopologyR2; only IsOpenMap remains |
-| seam | R2 trace and A0 childMark = parentMark |
-| off_seams, off_others | SBA5IncidenceR2 and SBA5AvoidanceR2 |
-| child, child_interior, parent | SBA5TransportR2 |
-| boundary | SBA5BoundaryR2: physicalBoundary exactly equals modelBoundary, including the closed rim |
-| parentChart/source/apply | Explicit ParentCharts from pcollParentHalfTargetR2 |
-| parentChart_base | Remaining compatibility family |
-| childChart/source/apply | Explicit sheetTarget/sheetQ inverse construction, given emb; no chart-existence/formula residual |
-| childChart_base | Remaining compatibility family |
+No assertion is made that the frozen residual is false, that the selected atlas is incompatible, or that no other proof route could work. The unresolved point is an actual comparison/certificate for the selected raw boundary charts. Interior GoodChart compatibility and the completed A4 normal-chart theorem do not supply that comparison through the current interface. The new CertifiedRawAtlas construction demonstrates a concrete way to retain the missing data from the same A1. It is not substituted into BaseR2.baseOfA1.
 
-SBA5OpenSeamsR2 proves that openSeams is exactly the union of corrected marks with open normal disks. It proves a closed seam point is in physicalBoundary exactly at its normal rim. The continuity proof includes the depth-zero outer annulus on the parent side, instead of incorrectly treating it as a closed child disk.
+## Final theorem and exact hypotheses
 
-## Exact final hypotheses
-
-`Poincare4D.SBA5.stageBase_of_leavesR2` has these hypotheses, in order:
+There is no `collarResidualTargetR2_holds` and no `stageBase_of_leavesR3` in this delivery. The latest available full assembly remains the accepted `Poincare4D.SBA5.stageBase_of_leavesR2`, unchanged, with exactly:
 
 1. `Poincare4D.SBase.A1`
 2. `Poincare4D.SBase.A4`
@@ -50,48 +33,28 @@ SBA5OpenSeamsR2 proves that openSeams is exactly the union of corrected marks wi
 5. `Poincare4D.ParentCollarLead.pcollA3OutsideTarget`
 6. `Poincare4D.ParentCollarLead.pcollA3JunctionTargetR2`
 7. `Poincare4D.ParentCollarLead.pcollParentHalfTargetR2`
-8. **`Poincare4D.SBA5.R2.CollarResidualTargetR2` — extra, OPEN.**
+8. **`Poincare4D.SBA5.R2.CollarResidualTargetR2` — still OPEN.**
 
-Conclusion: `Poincare4D.SmoothStageLead.stageBaseTarget`.
+It concludes SmoothStageLead.stageBaseTarget. The residual can now be equivalently presented as just its two compatibility families, but neither is silently assumed or renamed into an allegedly complete R3 result. The original `poincare_4d_topological` remains INCOMPLETE.
 
-`smoothStage_of_leavesR2` has exactly the same eight hypotheses and concludes smoothStageTarget using the accepted rounding/reduction. The local/outside/junction A3 inputs are forwarded to the residual interface unchanged; this does not prove the remaining three properties from those inputs.
+## Verification and preserved boundaries
 
-## Final frozen residual
+Every new mathematical module is officially compiled through environment/build.py. All development runs use dev/probe/run.py; no raw Lean invocation, network, sub-agent, Git mutation, install, configuration/environment change or write outside the authorized scope occurred. Accepted R1/R2 sources, frozen targets, source manifests and gap manifests were preserved unchanged. No new compatibility axiom or hypothesis is introduced into a purported final theorem.
 
-`source/SBA5GapR2.lean` is frozen by GAP_R2_FREEZE.sha256. Its one extra Prop requests only the joint existence of:
+SOURCE_RESIDUAL_R2_FREEZE.sha256 records the six new mathematical sources. INPUTS_RESIDUAL_R2.json records the read-only completed A4/family/homeomorphism suppliers. REPORT_R2_ACCEPTED.md preserves the previous report. All successful evidence remains in build/ and per-probe archives. The certificate repair is a local review artifact; leadership and interface decisions remain with Claude.
 
-1. phase-window `IsOpenMap` for the fixed glued map;
-2. compatibility of the fixed parent charts with BaseR2.baseOfA1;
-3. compatibility of the explicitly constructed child charts with that same base.
-
-Existence of valid Halves and ParentCharts is provided as antecedent data by the proved A4/A2R2/plugR2 transports. The residual jointly selects suitable witnesses; it does not demand these properties for every arbitrary A2 profile. This avoids imposing unnecessarily strong universal profile conditions when A3 thresholds may require a suitable choice. It requests no base, boundary, seam avoidance, continuity, injectivity or chart-formula field. No inhabitant is supplied. These are the remaining construction obligations, not a proof of logical independence or impossibility.
-
-The first R2 draft used a stronger universal quantifier on admissible witnesses. Its -001 build snapshots are retained. Final Gap and Assembly are the -002 receipts; all final hashes use that weaker existential formulation.
-
-## Audit and boundaries
-
-SBA5AuditR2 checks all generated and handwritten constants in the new mathematical modules and the five reused owned helper modules. Owned declarations reject axioms, unsafe, partial and implemented_by. The explicit closure walk follows types, opaque bodies, inductive constructors and recursor RHS; unknown constants throw, unsafe/partial constants throw, and every axiom outside propext/Classical.choice/Quot.sound throws. Exact-type theorems check the A1-only base and the eight-input final assembly.
-
-A separate walk from the three new final theorems rejects ParentCollar, pcollA2Target, pcollA3JunctionTarget, pcollParentHalfTarget, the old AssemblyResidualTarget and both R1 assembly theorem constants. Shared unchanged foundational definitions are allowed. Thus the new result does not rely on the false R1 junction statement or an R1 collar inhabitant.
-
-All Lean runs used the authorized probe/official wrappers, under 240 seconds and 8 GiB per process. No network, sub-agents, Git mutation, supplier edit, environment edit or write outside this scope was performed. R1 source freeze checks remain part of the new audit. INPUTS_R2_FREEZE.sha256 records the frozen leaf sources; INPUTS_R2.json records principal source/object hashes; SOURCE_R2_FREEZE.sha256 records the ten final mathematical sources. Official audit source is bound by its own receipt snapshot.
-
-The original `poincare_4d_topological` remains INCOMPLETE. The frozen leaves and the three-field residual are hypotheses, not proved producers in this package.
+Probe history: API 044 passed; Choice 045 passed; ChildClosed 046 had one complex-imaginary-part error, 047 passed; OpenCover 048 had two finite-cover complement errors, 049 passed; Transport 050 passed; Certified 051 passed; Reduction 052 passed; Audit 053 had a record-layout syntax error, 054 passed. No module reached three failed attempts.
 
 ## Final official receipts
 
 | Module | Receipt | Exit |
 |---|---|---|
-| SBA5BaseR2 | build/SBA5BaseR2-001.json | 0 |
-| SBA5TransportR2 | build/SBA5TransportR2-001.json | 0 |
-| SBA5ChildChartsR2 | build/SBA5ChildChartsR2-001.json | 0 |
-| SBA5IncidenceR2 | build/SBA5IncidenceR2-001.json | 0 |
-| SBA5OpenSeamsR2 | build/SBA5OpenSeamsR2-001.json | 0 |
-| SBA5AvoidanceR2 | build/SBA5AvoidanceR2-001.json | 0 |
-| SBA5BoundaryR2 | build/SBA5BoundaryR2-001.json | 0 |
-| SBA5TopologyR2 | build/SBA5TopologyR2-001.json | 0 |
-| SBA5GapR2 | build/SBA5GapR2-002.json | 0 |
-| SBA5AssemblyR2 | build/SBA5AssemblyR2-002.json | 0 |
-| SBA5AuditR2 | build/SBA5AuditR2-001.json | 0 |
+| SBA5ResidualR2Choice | build/SBA5ResidualR2Choice-001.json | 0 |
+| SBA5ResidualR2ChildClosed | build/SBA5ResidualR2ChildClosed-001.json | 0 |
+| SBA5ResidualR2OpenCover | build/SBA5ResidualR2OpenCover-001.json | 0 |
+| SBA5ResidualR2Transport | build/SBA5ResidualR2Transport-001.json | 0 |
+| SBA5ResidualR2Certified | build/SBA5ResidualR2Certified-001.json | 0 |
+| SBA5ResidualR2Reduction | build/SBA5ResidualR2Reduction-001.json | 0 |
+| SBA5ResidualR2Audit | build/SBA5ResidualR2Audit-001.json | 0 |
 
-Audit: 234 owned constants; 145 theorem declarations; all-owned closure 82,430; new theorem-root closure 82,316; exactly propext, Quot.sound, Classical.choice. No forbidden R1 dependency in the new-root closure. Final source/snapshot/object/log hashes, all five manifests and principal frozen input source/object hashes verified. See VERIFICATION_R2.json.
+Final audit: 308 owned constants / 195 theorem declarations / 82,681 closure constants. New-root closure 81,845. Exactly propext, Quot.sound, Classical.choice; no forbidden R1 dependency. RawAtlas fields are exactly [I,chart,cover,good,compat]. All final source/snapshot/object/log hashes, all six manifests and current supplier source/object hashes verify. See VERIFICATION_RESIDUAL_R2.json.
