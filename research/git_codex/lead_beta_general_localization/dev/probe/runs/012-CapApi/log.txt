@@ -1,0 +1,28 @@
+Continuous.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} [(a : α) → Decidable (a ∈ s)] (hs : ∀ a ∈ frontier s, f a = g a) (hf : Continuous f) (hg : Continuous g) :
+  Continuous (s.piecewise f g)
+ContinuousOn.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s t : Set α} [(a : α) → Decidable (a ∈ t)] (ht : ∀ a ∈ s ∩ frontier t, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure t)) (hg : ContinuousOn g (s ∩ closure tᶜ)) : ContinuousOn (t.piecewise f g) s
+continuous_piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} [(a : α) → Decidable (a ∈ s)] (hs : ∀ a ∈ frontier s, f a = g a) (hf : ContinuousOn f (closure s))
+  (hg : ContinuousOn g (closure sᶜ)) : Continuous (s.piecewise f g)
+Continuous.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ frontier {x | p x}, f a = g a) (hf : Continuous f)
+  (hg : Continuous g) : Continuous fun a => if p a then f a else g a
+IsNowhereDense.mono.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (ht : t ⊆ s) (hs : IsNowhereDense s) :
+  IsNowhereDense t
+Poincare4D.mem_singularValues_iff_distinct_fiber.{u_4, u_5} {A : Type u_4} {C : Type u_5} (f : A → C) (a : C) :
+  a ∈ Poincare4D.SingularValues f ↔ ∃ x x', x ≠ x'
+def Poincare4D.SingularValues.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → (X → Y) → Set Y :=
+fun {X} {Y} f => {y | ∃ x x', x ≠ x' ∧ f x = y ∧ f x' = y}
+IsClosed.frontier_subset.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsClosed s → frontier s ⊆ s
+frontier_eq_closure_inter_closure.{u} {X : Type u} [TopologicalSpace X] {s : Set X} :
+  frontier s = closure s ∩ closure sᶜ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_beta_general_localization/dev/probe/CapApi.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `frontier_eq_closure_sdiff_interior`
+Set.piecewise_eq_of_mem.{u_1, u_6} {α : Type u_1} {δ : α → Sort u_6} (s : Set α) (f g : (i : α) → δ i)
+  [(j : α) → Decidable (j ∈ s)] {i : α} (hi : i ∈ s) : s.piecewise f g i = f i
+Set.piecewise_eq_of_notMem.{u_1, u_6} {α : Type u_1} {δ : α → Sort u_6} (s : Set α) (f g : (i : α) → δ i)
+  [(j : α) → Decidable (j ∈ s)] {i : α} (hi : i ∉ s) : s.piecewise f g i = g i
+
+exit=1 killed=None peak_rss_kb=4120464 secs=4 run=012-CapApi
