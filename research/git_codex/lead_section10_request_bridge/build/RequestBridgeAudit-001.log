@@ -1,0 +1,88 @@
+PASS_INDEX Poincare4D.Section10RequestBridge.PostPassConfiguration
+PASS_INDEX Poincare4D.Section10RequestBridge.PostPassTowers
+PASS_INDEX Poincare4D.Section10RequestBridge.RequestFamily
+SUPPLIER Poincare4D.PlacementContractR2.SourcePlacement MODULE ControlledSBPlacementTargetR2
+SUPPLIER Poincare4D.PlacementContractR2.sourceTheorem51Target MODULE ControlledSBPlacementTargetR2
+SUPPLIER Poincare4D.PlacementContractR2.rawModelComparisonTarget MODULE ControlledSBPlacementTargetR2
+SUPPLIER Poincare4D.PlacementContractR2.collarLiftTarget MODULE ControlledSBPlacementTargetR2
+SUPPLIER Poincare4D.PlacementContractR2.ControlledSBPlacement.toPlacement MODULE PlacementProjectionR2
+SUPPLIER Poincare4D.ThreadingContract.ActualFramedTower MODULE ThreadingReturnTarget
+SUPPLIER Poincare4D.ThreadingContract.ReturnedHandle MODULE ThreadingReturnTarget
+SUPPLIER Poincare4D.Section10SkeletonR3.H4TargetR3 MODULE Section10SkeletonTargetR3
+TARGET Poincare4D.Section10RequestBridge.postPassTowerTarget MODULE PostPassTowerTarget
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                  {T : Poincare4D.Section10RequestBridge.RawMiddle B} →
+                    Poincare4D.Section10RequestBridge.PassNormalization T → Prop
+TARGET Poincare4D.Section10RequestBridge.requestFamilyTarget MODULE RequestBridgeTarget
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                  {T : Poincare4D.Section10RequestBridge.RawMiddle B} →
+                    {N : Poincare4D.Section10RequestBridge.PassNormalization T} →
+                      {C : Poincare4D.Section10RequestBridge.PostPassConfiguration N} →
+                        Poincare4D.Section10RequestBridge.PostPassTowers N C → Prop
+TARGET Poincare4D.Section10RequestBridge.requestBridgeTarget MODULE RequestBridgeTarget
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                  {T : Poincare4D.Section10RequestBridge.RawMiddle B} →
+                    {N : Poincare4D.Section10RequestBridge.PassNormalization T} →
+                      {C : Poincare4D.Section10RequestBridge.PostPassConfiguration N} →
+                        {X : Poincare4D.Section10RequestBridge.PostPassTowers N C} →
+                          Poincare4D.Section10RequestBridge.RequestFamily N C X → Prop
+TARGET Poincare4D.Section10RequestBridge.h4RequestTarget MODULE RequestBridgeTarget
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                  {T : Poincare4D.Section10RequestBridge.RawMiddle B} →
+                    {N : Poincare4D.Section10RequestBridge.PassNormalization T} →
+                      {C : Poincare4D.Section10RequestBridge.PostPassConfiguration N} →
+                        {X : Poincare4D.Section10RequestBridge.PostPassTowers N C} →
+                          Poincare4D.Section10RequestBridge.RequestFamily N C X → Prop
+TARGET Poincare4D.Section10RequestBridge.placementInputTarget MODULE RequestBridgeTarget
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} →
+                {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+                  Poincare4D.Section10SkeletonR3.ThreadingRequestR3 R S₀ S₁ Q → Prop
+TARGET Poincare4D.Section10RequestBridge.Placement.controlledPlacementTarget MODULE PlacementAliasR2
+TYPE Prop
+REQUEST_BRIDGE_ALL_OWNED_COUNT 320
+REQUEST_BRIDGE_ALL_OWNED_SAFE_STD3_AND_BINDINGS_PASS
+GEOMETRIC_PRODUCERS_OPEN; ORIGINAL_THEOREM_INCOMPLETE
+'Poincare4D.Section10RequestBridge.requestBridgeTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10RequestBridge.restrictReturnedHandle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10RequestBridge.per_request_attaching_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
