@@ -92,7 +92,31 @@ run_cmd do
   liftTermElabM do
     let expected ← instantiateMVars (← Term.elabType stx)
     unless ci.type == expected do throwError "EXPECT FAILED Poincare4D.TriadContractR3.ProductInstance.noHandles_nonempty: {ci.type} vs {expected}"
-  liftIO <| IO.println "EXPECT_OK\tPoincare4D.TriadContractR3.ProductInstance.noHandles_nonempty"
+  let env := env.setExporting false
+  let p : Name := `Poincare4D.TriadContractR3.ProductInstance.noHandles_nonempty
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {c} in the closure of {p}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
+
+  liftIO <| IO.println s!"EXPECT_OK\tPoincare4D.TriadContractR3.ProductInstance.noHandles_nonempty\t{axs}\tCLOSURE_OK {visited}"
 
 open Poincare4D Poincare4D.TriadContractR3 Poincare4D.CompactTriadInterface Poincare4D.CompactTriadInterfaceR2 DifferentialGeometry.Topology in
 open Lean Elab Command in
@@ -105,7 +129,31 @@ run_cmd do
   liftTermElabM do
     let expected ← instantiateMVars (← Term.elabType stx)
     unless ci.type == expected do throwError "EXPECT FAILED Poincare4D.TriadContractR3.ProductInstance.noHandles_boundary_zero: {ci.type} vs {expected}"
-  liftIO <| IO.println "EXPECT_OK\tPoincare4D.TriadContractR3.ProductInstance.noHandles_boundary_zero"
+  let env := env.setExporting false
+  let p : Name := `Poincare4D.TriadContractR3.ProductInstance.noHandles_boundary_zero
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {c} in the closure of {p}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
+
+  liftIO <| IO.println s!"EXPECT_OK\tPoincare4D.TriadContractR3.ProductInstance.noHandles_boundary_zero\t{axs}\tCLOSURE_OK {visited}"
 
 open Poincare4D Poincare4D.TriadContractR3 Poincare4D.CompactTriadInterface Poincare4D.CompactTriadInterfaceR2 DifferentialGeometry.Topology in
 open Lean Elab Command in
@@ -118,4 +166,28 @@ run_cmd do
   liftTermElabM do
     let expected ← instantiateMVars (← Term.elabType stx)
     unless ci.type == expected do throwError "EXPECT FAILED Poincare4D.TriadContractR3.OnePair.orientedIncidence_one: {ci.type} vs {expected}"
-  liftIO <| IO.println "EXPECT_OK\tPoincare4D.TriadContractR3.OnePair.orientedIncidence_one"
+  let env := env.setExporting false
+  let p : Name := `Poincare4D.TriadContractR3.OnePair.orientedIncidence_one
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {c} in the closure of {p}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
+
+  liftIO <| IO.println s!"EXPECT_OK\tPoincare4D.TriadContractR3.OnePair.orientedIncidence_one\t{axs}\tCLOSURE_OK {visited}"

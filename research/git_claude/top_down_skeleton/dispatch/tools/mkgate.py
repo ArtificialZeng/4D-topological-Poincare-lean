@@ -113,12 +113,45 @@ run_cmd do
   liftIO <| IO.println s!"WORKER_MODULES\\t{{found}}\\tCONSTANTS\\t{{count}}"
   liftIO <| IO.println "LEAD_ACCEPT_{gate.upper()}_PASS"
 '''
-expects = []; opens = []
+expects = []; opens = []; roots = []
 i = 0
 while i < len(rest):
     if rest[i] == '--expect': expects.append((rest[i + 1], rest[i + 2])); i += 3
     elif rest[i] == '--open': opens.append(rest[i + 1]); i += 2
+    elif rest[i] == '--root': roots.append(rest[i + 1]); i += 2
     else: i += 1
+# explicit constant-closure walk (collectAxioms skips unknown constants in Lean 4.35), shared by --expect and --root
+WALK = '''
+  let mut seen : Std.HashSet Name := {{}}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {{c}} in the closure of {{p}}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {{c}} in the closure of {{p}}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {{p}}: {{axs}}"
+'''
+for n in roots:
+    src += f'''
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let p : Name := {nm(n)}{WALK.format()}
+  liftIO <| IO.println s!"ROOT_OK\\t{n}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
+'''
 for k, (n, ty) in enumerate(expects):
     # exact-type check of a proof/term against a type the LEAD wrote (syntactic equality after elaboration, not defeq)
     tyq = ty.replace('\\', '\\\\').replace('"', '\\"')
@@ -134,7 +167,9 @@ run_cmd do
   liftTermElabM do
     let expected ← instantiateMVars (← Term.elabType stx)
     unless ci.type == expected do throwError "EXPECT FAILED {n}: {{ci.type}} vs {{expected}}"
-  liftIO <| IO.println "EXPECT_OK\\t{n}"
+  let env := env.setExporting false
+  let p : Name := {nm(n)}{WALK.format()}
+  liftIO <| IO.println s!"EXPECT_OK\\t{n}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
 '''
 (scope / 'source' / (gate + '.lean')).write_text(src)
 r = subprocess.run(['python3', str(scope / 'environment/build.py'), gate], capture_output=True, text=True)

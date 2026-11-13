@@ -94,4 +94,28 @@ run_cmd do
   liftTermElabM do
     let expected ← instantiateMVars (← Term.elabType stx)
     unless ci.type == expected do throwError "EXPECT FAILED Poincare4D.Thm51Rows34.secondMeridianFilling: {ci.type} vs {expected}"
-  liftIO <| IO.println "EXPECT_OK\tPoincare4D.Thm51Rows34.secondMeridianFilling"
+  let env := env.setExporting false
+  let p : Name := `Poincare4D.Thm51Rows34.secondMeridianFilling
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {c} in the closure of {p}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
+
+  liftIO <| IO.println s!"EXPECT_OK\tPoincare4D.Thm51Rows34.secondMeridianFilling\t{axs}\tCLOSURE_OK {visited}"
