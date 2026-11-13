@@ -1,0 +1,14 @@
+@Lean.ConstantInfo.value? : Lean.ConstantInfo → optParam Bool false → Option Lean.Expr
+Lean.ConstantInfo.type : Lean.ConstantInfo → Lean.Expr
+Lean.Expr.getUsedConstants : Lean.Expr → Array Lean.Name
+@Lean.Environment.find? : Lean.Environment → Lean.Name → optParam Bool false → Option Lean.ConstantInfo
+Lean.Compiler.getImplementedBy? : Lean.Environment → Lean.Name → Option Lean.Name
+@Lean.collectAxioms : {m : Type → Type} → [Monad m] → [Lean.MonadEnv m] → Lean.Name → m (Array Lean.Name)
+@Std.HashSet.insert : {α : Type u_1} → {x : BEq α} → {x_1 : Hashable α} → Std.HashSet α → α → Std.HashSet α
+@Std.HashSet.contains : {α : Type u_1} → {x : BEq α} → {x_1 : Hashable α} → Std.HashSet α → α → Bool
+@Std.HashSet.size : {α : Type u_1} → {x : BEq α} → {x_1 : Hashable α} → Std.HashSet α → ℕ
+Lean.ConstantInfo.isUnsafe : Lean.ConstantInfo → Bool
+Lean.ConstantInfo.isPartial : Lean.ConstantInfo → Bool
+Lean.ConstantInfo.isAxiom : Lean.ConstantInfo → Bool
+
+exit=0 killed=None peak_rss_kb=3998128 secs=13 run=007-AuditNames

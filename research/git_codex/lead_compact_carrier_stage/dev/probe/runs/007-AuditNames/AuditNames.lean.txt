@@ -1,0 +1,14 @@
+import CompactCarrierTarget
+import Lean
+#check @Lean.ConstantInfo.value?
+#check @Lean.ConstantInfo.type
+#check @Lean.Expr.getUsedConstants
+#check @Lean.Environment.find?
+#check @Lean.Compiler.getImplementedBy?
+#check @Lean.collectAxioms
+#check @Std.HashSet.insert
+#check @Std.HashSet.contains
+#check @Std.HashSet.size
+#check @Lean.ConstantInfo.isUnsafe
+#check @Lean.ConstantInfo.isPartial
+#check @Lean.ConstantInfo.isAxiom
