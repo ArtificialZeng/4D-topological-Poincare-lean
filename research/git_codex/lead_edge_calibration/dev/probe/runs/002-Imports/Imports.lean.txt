@@ -1,0 +1,12 @@
+import PlacementGeometry
+import Poincare4D.Freedman.Casson.FiniteCancellation.FiniteMarkedPair
+#check Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair
+#check Poincare4D.CoreFramedTubeBridge.explicitAttachMap
+#check Homeomorph.sumCongr
+#check Topology.IsQuotientMap.homeomorph
+#check Topology.IsQuotientMap.quotientMap
+#check Quotient.congr
+#check Homeomorph.sigmaCongrRight
+#check Homeomorph.sigmaUnique
+#check Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+#print Poincare4D.FiniteBranchingPlumbingTower.LevelTree

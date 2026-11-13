@@ -1,0 +1,178 @@
+THEOREM Poincare4D.EdgeCalibration.EdgeData.mk.sizeOf_spec
+∀ (n : ℕ) (sign : Fin n → Bool) (count : Fin n → ℕ) (childSign : (k : Fin n) → Fin (count k) → Bool),
+  sizeOf { n := n, sign := sign, count := count, childSign := childSign } = 1 + sizeOf n
+THEOREM Poincare4D.EdgeCalibration.rawAttach._proof_1
+NeZero (0 + 1)
+THEOREM Poincare4D.EdgeCalibration.EdgeData.mk.injEq
+∀ (n : ℕ) (sign : Fin n → Bool) (count : Fin n → ℕ) (childSign : (k : Fin n) → Fin (count k) → Bool) (n_1 : ℕ)
+  (sign_1 : Fin n_1 → Bool) (count_1 : Fin n_1 → ℕ) (childSign_1 : (k : Fin n_1) → Fin (count_1 k) → Bool),
+  ({ n := n, sign := sign, count := count, childSign := childSign } =
+      { n := n_1, sign := sign_1, count := count_1, childSign := childSign_1 }) =
+    (n = n_1 ∧ sign ≍ sign_1 ∧ count ≍ count_1 ∧ childSign ≍ childSign_1)
+THEOREM Poincare4D.EdgeCalibration.rawAttach._proof_2
+∀ (σ : Fin 1 → Bool), Continuous ⇑(Poincare4D.FiniteCorrectedOuterMark.markingTwist σ)
+THEOREM Poincare4D.EdgeCalibration.EdgeData.mk.inj
+∀ {n : ℕ} {sign : Fin n → Bool} {count : Fin n → ℕ} {childSign : (k : Fin n) → Fin (count k) → Bool} {n_1 : ℕ}
+  {sign_1 : Fin n_1 → Bool} {count_1 : Fin n_1 → ℕ} {childSign_1 : (k : Fin n_1) → Fin (count_1 k) → Bool},
+  { n := n, sign := sign, count := count, childSign := childSign } =
+      { n := n_1, sign := sign_1, count := count_1, childSign := childSign_1 } →
+    n = n_1 ∧ sign ≍ sign_1 ∧ count ≍ count_1 ∧ childSign ≍ childSign_1
+THEOREM Poincare4D.EdgeCalibration.standardMark._proof_1
+∀ (n : ℕ) (a : Poincare4D.FiniteKinkPorts.OuterTorus n),
+  ↑a.1 ∈ Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius n)
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_5
+∀ (s σ : Fin 1 → Bool) (x x_1 : Poincare4D.EdgeCalibration.OneSource s),
+  Poincare4D.EdgeCalibration.oneRelation s σ x x_1 →
+    Quot.mk (Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ))
+        ((Poincare4D.EdgeCalibration.eraseSource s σ).symm x) =
+      Quot.mk (Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ))
+        ((Poincare4D.EdgeCalibration.eraseSource s σ).symm x_1)
+THEOREM Poincare4D.EdgeCalibration.normalization_holds
+Poincare4D.EdgeCalibration.normalizationStatement
+THEOREM Poincare4D.EdgeCalibration.native_of_calibration
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (Z : Poincare4D.PlacementContract.ZeroFramingCalibration T),
+  Poincare4D.EdgeCalibration.NativeCalibrated (Poincare4D.EdgeCalibration.nodeData T d v)
+THEOREM Poincare4D.EdgeCalibration.unerase_relation
+∀ (s σ : Fin 1 → Bool) (x y : Poincare4D.EdgeCalibration.OneSource s),
+  Poincare4D.EdgeCalibration.oneRelation s σ x y →
+    Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ)
+      ((Poincare4D.EdgeCalibration.eraseSource s σ).symm x) ((Poincare4D.EdgeCalibration.eraseSource s σ).symm y)
+THEOREM Poincare4D.EdgeCalibration.eraseChildren._proof_5
+Continuous (Sigma.mk 0)
+THEOREM Poincare4D.EdgeCalibration.specialization_holds
+Poincare4D.EdgeCalibration.specializationStatement
+THEOREM Poincare4D.EdgeCalibration.eraseChildren._proof_2
+∀ (x : (_ : Fin 1) × Poincare4D.EdgeCalibration.Handle 1), ⟨0, x.snd⟩ = x
+THEOREM Poincare4D.EdgeCalibration.eraseChildren._proof_3
+∀ (x : Poincare4D.EdgeCalibration.Handle 1), ⟨0, x⟩.snd = ⟨0, x⟩.snd
+THEOREM Poincare4D.EdgeCalibration.unaryTree._proof_1
+1 = 1
+THEOREM Poincare4D.EdgeCalibration.target_of_all_calibrations
+(∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+    Nonempty (Poincare4D.PlacementContract.ZeroFramingCalibration T)) →
+  Poincare4D.EdgeCalibration.edgeCalibrationOneOneTarget
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_6
+∀ (s σ : Fin 1 → Bool),
+  Continuous
+    (Quot.lift
+      (fun x =>
+        Quot.mk (Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ))
+          ((Poincare4D.EdgeCalibration.eraseSource s σ).symm x))
+      ⋯)
+THEOREM Poincare4D.EdgeCalibration.calibrated_of_native
+∀ (s σ : Fin 1 → Bool),
+  Poincare4D.EdgeCalibration.NativeCalibrated (Poincare4D.EdgeCalibration.oneData s σ) →
+    Poincare4D.EdgeCalibration.Calibrated s σ
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient_parent
+∀ (s σ : Fin 1 → Bool) (x : Poincare4D.EdgeCalibration.Block s),
+  (Poincare4D.EdgeCalibration.eraseQuotient s σ)
+      (Quot.mk (Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ)) (Sum.inl x)) =
+    Quot.mk (Poincare4D.EdgeCalibration.oneRelation s σ) (Sum.inl x)
+THEOREM Poincare4D.EdgeCalibration.unaryTree._proof_2
+∀ (x : Fin 1), 0 = x
+THEOREM Poincare4D.EdgeCalibration.unaryTree._proof_3
+∀ (x : (_ : Fin 1) × Fin 1), ⟨0, 0⟩ = x
+THEOREM Poincare4D.EdgeCalibration.eraseChildren._proof_1
+NeZero (0 + 1)
+THEOREM Poincare4D.EdgeCalibration.eraseChildren._proof_4
+Continuous fun x => x.snd
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_2
+∀ (s σ : Fin 1 → Bool) (z : Poincare4D.EdgeCalibration.OneOneFilled s σ),
+  Quot.map ⇑(Poincare4D.EdgeCalibration.eraseSource s σ) ⋯
+      (Quot.map ⇑(Poincare4D.EdgeCalibration.eraseSource s σ).symm ⋯ z) =
+    z
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_3
+∀ (s σ : Fin 1 → Bool) (x x_1 : Poincare4D.EdgeCalibration.NativeSource (Poincare4D.EdgeCalibration.oneData s σ)),
+  Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ) x x_1 →
+    Quot.mk (Poincare4D.EdgeCalibration.oneRelation s σ) ((Poincare4D.EdgeCalibration.eraseSource s σ) x) =
+      Quot.mk (Poincare4D.EdgeCalibration.oneRelation s σ) ((Poincare4D.EdgeCalibration.eraseSource s σ) x_1)
+THEOREM Poincare4D.EdgeCalibration.unary_nodeData
+∀ (s σ : Fin 1 → Bool),
+  Poincare4D.EdgeCalibration.nodeData (Poincare4D.EdgeCalibration.unaryTree s σ) 0
+      (Poincare4D.FiniteBranchingPlumbingTower.rootVertex (Poincare4D.EdgeCalibration.unaryTree s σ)) =
+    Poincare4D.EdgeCalibration.oneData s σ
+THEOREM Poincare4D.EdgeCalibration.calibration_at_one_one_node
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (Z : Poincare4D.PlacementContract.ZeroFramingCalibration T),
+  T.kinkCount d v = 1 →
+    (∀ (k : Fin (T.kinkCount d v)), Poincare4D.FiniteBranchingPlumbingTower.childCount T d ⟨v, k⟩ = 1) →
+      ∃ s σ,
+        Poincare4D.EdgeCalibration.nodeData T d v = Poincare4D.EdgeCalibration.oneData s σ ∧
+          Poincare4D.EdgeCalibration.Calibrated s σ
+THEOREM Poincare4D.EdgeCalibration.erase_relation
+∀ (s σ : Fin 1 → Bool) (x y : Poincare4D.EdgeCalibration.NativeSource (Poincare4D.EdgeCalibration.oneData s σ)),
+  Poincare4D.EdgeCalibration.nativeRelation (Poincare4D.EdgeCalibration.oneData s σ) x y →
+    Poincare4D.EdgeCalibration.oneRelation s σ ((Poincare4D.EdgeCalibration.eraseSource s σ) x)
+      ((Poincare4D.EdgeCalibration.eraseSource s σ) y)
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_1
+∀ (s σ : Fin 1 → Bool) (z : Poincare4D.EdgeCalibration.NativeFilled (Poincare4D.EdgeCalibration.oneData s σ)),
+  Quot.map ⇑(Poincare4D.EdgeCalibration.eraseSource s σ).symm ⋯
+      (Quot.map ⇑(Poincare4D.EdgeCalibration.eraseSource s σ) ⋯ z) =
+    z
+THEOREM Poincare4D.EdgeCalibration.eraseQuotient._proof_4
+∀ (s σ : Fin 1 → Bool),
+  Continuous
+    (Quot.lift
+      (fun x => Quot.mk (Poincare4D.EdgeCalibration.oneRelation s σ) ((Poincare4D.EdgeCalibration.eraseSource s σ) x))
+      ⋯)
+THEOREM Poincare4D.EdgeCalibration.boundaryBase._proof_2
+Continuous fun x => ⟨↑((Poincare4D.FiniteOuterCoordinates.circleCoordinate 1).symm x), ⋯⟩
+THEOREM Poincare4D.EdgeCalibration.boundaryBase._proof_1
+∀ (θ : DifferentialGeometry.Topology.loopCircle),
+  ↑((Poincare4D.FiniteOuterCoordinates.circleCoordinate 1).symm θ) ∈
+    Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius 1)
+THEOREM Poincare4D.EdgeCalibration.correctedAttach._proof_1
+NeZero (0 + 1)
+THEOREM Poincare4D.EdgeCalibration.correctedDescend_surjective
+∀ (s : Fin 1 → Bool), Function.Surjective (Poincare4D.EdgeCalibration.correctedDescend s)
+THEOREM Poincare4D.EdgeCalibration.corrected_mixed
+∀ (s : Fin 1 → Bool) (p : Poincare4D.EdgeCalibration.Block s) (x : Poincare4D.EdgeCalibration.Handle 1),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.block s) p =
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.cap s 0 1) x →
+    Quot.mk (Poincare4D.EdgeCalibration.correctedRelation s) (Sum.inl p) =
+      Quot.mk (Poincare4D.EdgeCalibration.correctedRelation s) (Sum.inr x)
+THEOREM Poincare4D.EdgeCalibration.correctedHomeomorph_outer
+∀ (s : Fin 1 → Bool) (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+  (Poincare4D.EdgeCalibration.correctedHomeomorph s) (Poincare4D.EdgeCalibration.correctedParentMark s a) =
+    Poincare4D.EdgeCalibration.standardMark 1 a
+THEOREM Poincare4D.EdgeCalibration.correctedEvaluation_continuous
+∀ (s : Fin 1 → Bool), Continuous (Poincare4D.EdgeCalibration.correctedEvaluation s)
+THEOREM Poincare4D.EdgeCalibration.correctedHomeomorph._proof_2
+∀ (s : Fin 1 → Bool), IsClosedMap (Poincare4D.EdgeCalibration.correctedDescend s)
+THEOREM Poincare4D.EdgeCalibration.correctedDescend_continuous
+∀ (s : Fin 1 → Bool), Continuous (Poincare4D.EdgeCalibration.correctedDescend s)
+THEOREM Poincare4D.EdgeCalibration.correctedEvaluation_relation
+∀ (s : Fin 1 → Bool) (x y : Poincare4D.EdgeCalibration.OneSource s),
+  Poincare4D.EdgeCalibration.correctedRelation s x y →
+    Poincare4D.EdgeCalibration.correctedEvaluation s x = Poincare4D.EdgeCalibration.correctedEvaluation s y
+THEOREM Poincare4D.EdgeCalibration.correctedDescend_injective
+∀ (s : Fin 1 → Bool), Function.Injective (Poincare4D.EdgeCalibration.correctedDescend s)
+THEOREM Poincare4D.EdgeCalibration.correctedHomeomorph._proof_1
+∀ (s : Fin 1 → Bool),
+  Function.Injective (Poincare4D.EdgeCalibration.correctedDescend s) ∧
+    Function.Surjective (Poincare4D.EdgeCalibration.correctedDescend s)
+THEOREM Poincare4D.EdgeCalibration.correctedEvaluation._proof_1
+NeZero (0 + 1)
+THEOREM Poincare4D.EdgeCalibration.rawFromComparison_holds
+Poincare4D.EdgeCalibration.rawFromComparisonStatement
+THEOREM Poincare4D.EdgeCalibration.edgeCalibrationOneOneCorrected_holds
+Poincare4D.EdgeCalibration.edgeCalibrationOneOneCorrectedTarget
+THEOREM Poincare4D.EdgeCalibration.oneKinkCorrection_holds
+Poincare4D.EdgeCalibration.oneKinkCorrectionStatement
+THEOREM Poincare4D.EdgeCalibration.normalLoopObstruction_holds
+Poincare4D.EdgeCalibration.normalLoopObstructionStatement
+THEOREM Poincare4D.EdgeCalibration.oneKinkCorrectionNonzero_holds
+Poincare4D.EdgeCalibration.oneKinkCorrectionNonzeroStatement
+THEOREM Poincare4D.EdgeCalibration.diskExtensionObstruction_holds
+Poincare4D.EdgeCalibration.diskExtensionObstructionStatement
+THEOREM Poincare4D.EdgeCalibration.normalWinding_refl
+∀ {r : ℝ} (w : Poincare4D.FramingInvariant.PuncturedDisk r), Poincare4D.FramingInvariant.normalWinding (Path.refl w) = 0
+THEOREM AddCircle.windingNumberIso.congr_simp
+∀ {p : ℝ} [hp : Fact (0 < p)] (x : AddCircle p), x.windingNumberIso = x.windingNumberIso
+theorem Poincare4D.EdgeCalibration.EdgeData.mk.sizeOf_spec : ∀ (n : ℕ) (sign : Fin n → Bool) (count : Fin n → ℕ)
+  (childSign : (k : Fin n) → Fin (count k) → Bool),
+  sizeOf { n := n, sign := sign, count := count, childSign := childSign } = 1 + sizeOf n :=
+fun n sign count childSign => Eq.refl (1 + sizeOf n)
+
+exit=0 killed=None peak_rss_kb=4184864 secs=13 run=022-GeneratedTypes

@@ -1,0 +1,25 @@
+Poincare4D.PlacementContract.ZeroFramingCalibration : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → Type
+Poincare4D.PlacementContract.edgeFillRel : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) →
+      Poincare4D.PlacementContract.EdgeFillSource T d v → Poincare4D.PlacementContract.EdgeFillSource T d v → Prop
+Poincare4D.PlacementContract.EdgeFilled : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) → Poincare4D.FiniteBranchingPlumbingTower.Vertex T d → Type
+@Poincare4D.CoreCassonTarget.FilledParent : {n : ℕ} → (Fin n → Bool) → Type
+@Poincare4D.FiniteCorrectedOuterMark.markingTwist : {n : ℕ} →
+  (Fin n → Bool) → Poincare4D.FiniteKinkPorts.OuterTorus n ≃ₜ Poincare4D.FiniteKinkPorts.OuterTorus n
+@Poincare4D.FiniteKinkActualChildren.attachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) →
+      (k : Fin n) →
+        C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkActualChildren.Parent parentSign)
+@Poincare4D.CoreCassonTarget.raw_attachment_on_corrected_mark : ∀ {n : ℕ} (parentSign : Fin n → Bool)
+  (count : Fin n → ℕ) (childSign : (k : Fin n) → Fin (count k) → Bool) (k : Fin n)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (count k)),
+  (Poincare4D.FiniteKinkActualChildren.childInclusion parentSign count childSign k)
+      (Poincare4D.FiniteCorrectedOuterMark.correctedMark (childSign k) a) =
+    (Poincare4D.FiniteKinkActualChildren.parentInclusion parentSign count childSign)
+      ((Poincare4D.FiniteKinkActualChildren.attachMap parentSign count k)
+        ((Poincare4D.FiniteCorrectedOuterMark.markingTwist (childSign k)) a))
+
+exit=0 killed=None peak_rss_kb=4059872 secs=9 run=001-Imp

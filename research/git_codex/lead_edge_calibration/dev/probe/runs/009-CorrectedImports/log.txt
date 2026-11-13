@@ -1,0 +1,25 @@
+Poincare4D.CassonDesignRealization.ArbitraryTree.cap_trace {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (q : ℕ)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus q) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k q) (⟨↑a.1, ⋯⟩, a.2) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign)
+      ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap sign (fun x => q) k) a)
+Poincare4D.CassonDesignRealization.ArbitraryTree.block_caps_cover {n : ℕ} (sign : Fin n → Bool) (count : Fin n → ℕ) :
+  Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) ∪
+      ⋃ k, Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (count k)) =
+    Set.univ
+Poincare4D.CassonDesignRealization.ArbitraryTree.block_mem_cap_iff {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (q : ℕ)
+  (p : Poincare4D.FiniteKinkPlumbing.Space sign) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p ∈
+      Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k q) ↔
+    p ∈ Set.range ⇑(Poincare4D.CoreFramedTubeBridge.explicitAttachMap sign (fun x => q) k)
+Poincare4D.CassonDesignRealization.ArbitraryTree.block_outer {n : ℕ} (sign : Fin n → Bool)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus n) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign)
+      (Poincare4D.FiniteCorrectedOuterMark.correctedMark sign a) =
+    (⟨↑a.1, ⋯⟩, a.2)
+Continuous.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) : IsClosedMap f
+Equiv.toHomeomorphOfContinuousClosed.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ Y) (h₁ : Continuous ⇑e) (h₂ : IsClosedMap ⇑e) : X ≃ₜ Y
+
+exit=0 killed=None peak_rss_kb=4022944 secs=10 run=009-CorrectedImports
