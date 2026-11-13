@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJConsequences.lean:26:51: error: linarith failed to find a contradiction
+f : ℂ × ℂ → ℂ × ℂ
+j : Bool
+δ ρ η p μ : ℝ
+hf : ContinuousOn f (jBoxR2 j δ ρ η)
+hm :
+  ∀ q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im < 0},
+    ∀ r ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im < 0}, μ * nsq (q - r) ≤ jPair p j (f q - f r) (q - r)
+q r : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+hr : r ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+sh : ℝ → ℂ × ℂ → ℂ × ℂ := fun t z => (z.1 - ↑t * Complex.I, z.2)
+hshim : ∀ (t : ℝ) (z : ℂ × ℂ), (sh t z).1.im = z.1.im - t
+z : ℂ × ℂ
+hz : z ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+hgap : 0 < η - |z.1.im|
+t : ℝ
+ht : t ∈ Ioo 0 (η - |z.1.im|)
+a✝ : 0 ≤ z.1.im - t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJConsequences.lean:77:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑A v
+in the target expression
+  A v - A w = 0
+
+A : ℂ × ℂ →L[ℝ] ℂ × ℂ
+j : Bool
+p μ : ℝ
+hμ : 0 < μ
+hm : ∀ (v : ℂ × ℂ), μ * nsq v ≤ jPair p j (A v) v
+hker : ∀ (v : ℂ × ℂ), A v = 0 → v = 0
+v w : ℂ × ℂ
+he : ↑A v = ↑A w
+⊢ A v - A w = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJConsequences.lean:90:22: error: Application type mismatch: The argument
+  LT.lt.le ?m.160
+has type
+  ?m.158 ≤ ?m.159
+but is expected to have type
+  q ∈ {q | q.1.im ≤ 0}
+in the application
+  ⟨hq.left, LT.lt.le ?m.160⟩
+
+exit=1 killed=None peak_rss_kb=4005008 secs=10 run=024-PCJConsequences

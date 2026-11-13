@@ -1,0 +1,11 @@
+import R34Row3R2
+import Row3Output
+import TorusCommutator
+open Poincare4D
+#print CassonDesignRealization.ArbitraryFinite.CompactHandle
+#check CassonDesignRealization.ArbitraryTree.isClosedEmbedding_nodeBlock
+#check Metric.isClosed_ball
+#check Topology.IsProperMap.isClosedMap
+#check IsCompact.isClosed
+#check ContinuousMap.codRestrict
+#print Poincare4D.ThreeStageMeridian.coreCircle_face

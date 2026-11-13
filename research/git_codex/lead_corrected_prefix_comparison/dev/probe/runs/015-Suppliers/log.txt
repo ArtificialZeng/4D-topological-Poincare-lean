@@ -1,0 +1,48 @@
+Poincare4D.EdgeCalibration.edgeCalibrationOneOneCorrected_holds :
+  Poincare4D.EdgeCalibration.edgeCalibrationOneOneCorrectedTarget
+Poincare4D.EdgeCalibration.correctedHomeomorph (s : Fin 1 → Bool) :
+  Poincare4D.EdgeCalibration.CorrectedFilled s ≃ₜ Poincare4D.EdgeCalibration.Handle 1
+Poincare4D.EdgeCalibration.correctedHomeomorph_outer (s : Fin 1 → Bool) (a : Poincare4D.FiniteKinkPorts.OuterTorus 1) :
+  (Poincare4D.EdgeCalibration.correctedHomeomorph s) (Poincare4D.EdgeCalibration.correctedParentMark s a) =
+    Poincare4D.EdgeCalibration.standardMark 1 a
+Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair {n : ℕ} (sign : Fin n → Bool) :
+  Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign ≃ₜ
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n
+Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair_outer {n : ℕ} (sign : Fin n → Bool)
+  (p : Poincare4D.FiniteKinkPorts.OuterTorus n) :
+  (Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign)
+      (Poincare4D.CassonDesignRealization.ArbitraryFinite.outerIn sign p) =
+    (⟨↑p.1, ⋯⟩, p.2)
+Poincare4D.CassonDesignRealization.ArbitraryTree.cap_trace {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (q : ℕ)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus q) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k q) (⟨↑a.1, ⋯⟩, a.2) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign)
+      ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap sign (fun x => q) k) a)
+Poincare4D.CassonDesignRealization.ArbitraryTree.node_trace (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (d : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1))
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount (d + 1) v)) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T (d + 1) v) (⟨↑a.1, ⋯⟩, a.2) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d ((T.children d) v).fst)
+      ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap (T.sign d ((T.children d) v).fst)
+          (fun x => T.kinkCount (d + 1) v) ((T.children d) v).snd)
+        a)
+Poincare4D.PlacementContractR3.correctedCalibration : Poincare4D.PlacementContractR3.CorrectedCalibration
+Poincare4D.ActualCorrectedInfiniteCasson.complete_corrected_seam (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (n d : ℕ) (hd : d + 1 ≤ n) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1))
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount (d + 1) w)) :
+  (Poincare4D.ActualCorrectedInfiniteCasson.stageBlock T n d ⋯ ((T.children d) w).fst)
+      ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap (T.sign d ((T.children d) w).fst)
+          (fun x => T.kinkCount (d + 1) w) ((T.children d) w).snd)
+        a) =
+    (Poincare4D.ActualCorrectedInfiniteCasson.stageBlock T n (d + 1) hd w)
+      (Poincare4D.FiniteCorrectedOuterMark.correctedMark (T.sign (d + 1) w) a)
+Poincare4D.ActualCorrectedInfiniteCasson.rootStageHomeomorph (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) :
+  Poincare4D.FiniteKinkPlumbing.Space (T.sign 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)) ≃ₜ
+    Poincare4D.ActualCorrectedInfiniteCasson.Stage T 0
+Poincare4D.ActualCorrectedInfiniteCasson.stageRootMark (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (n : ℕ) :
+  C(Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)),
+    Poincare4D.ActualCorrectedInfiniteCasson.Stage T n)
+Poincare4D.CorrectedPresentation.correctedUnionTarget_holds : Poincare4D.CorrectedPresentation.correctedUnionTarget
+Poincare4D.CorrectedPresentation.rootMarkTarget_holds : Poincare4D.CorrectedPresentation.rootMarkTarget
+
+exit=0 killed=None peak_rss_kb=4080608 secs=13 run=015-Suppliers

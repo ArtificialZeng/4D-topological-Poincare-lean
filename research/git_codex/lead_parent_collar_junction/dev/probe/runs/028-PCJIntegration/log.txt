@@ -1,0 +1,11 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJIntegration.lean:39:6: error: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const t r) (HasDerivAt.smul_const (hasDerivAt_id t) Δ)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => r) + fun y => id y • Δ) Δ
+    t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ⋯ (fun s => r + s • Δ) Δ t
+
+exit=1 killed=None peak_rss_kb=4063120 secs=9 run=028-PCJIntegration

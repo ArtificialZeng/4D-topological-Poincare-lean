@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSubstitution2.lean:18:31: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSubstitution2.lean:42:4: error: Type mismatch: After simplification, term
+  ContDiffAt.mul hphi (ContDiffAt.add hWC (ContDiff.contDiffAt contDiff_im_fst))
+ has type
+  ContDiffAt ℝ ∞ (fun x => jCut η (x.1.re - jTau j) * (regDepth lam (-x.1.im) x.2 + x.1.im)) q
+but is expected to have type
+  ContDiffAt ℝ ∞ (pcjLowering j lam η) q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSubstitution2.lean:46:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ
+    (pcjLocalJet2 negative j ∘ pcjProfileLift2 lam + fun y =>
+      (((fun p => regDepth lam (-p.1.im) p.2) + fun p => p.1.im) - pcjLowering j lam η) y • (1, 0))
+    q
+in the target expression
+  (fderiv ℝ
+        (fun q =>
+          pcjLocalJet2 negative j (pcjProfileLift2 lam q) +
+            (regDepth lam (-q.1.im) q.2 + q.1.im - pcjLowering j lam η q) • (1, 0))
+        q)
+      v =
+    (fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q))
+        (v, (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v) +
+      ((fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v + v.1.im - (fderiv ℝ (pcjLowering j lam η) q) v) • (1, 0)
+
+negative j : Bool
+lam : ℝ → ℝ
+δ L κ η : ℝ
+hδ : 0 < δ
+hη : 0 < η
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+hg : pcjRegPoint lam q ∈ goodL negative
+v : ℂ × ℂ
+hRp : pcjJetReg2 (pcjProfileLift2 lam q) = pcjRegPoint lam q
+hH :
+  HasFDerivAt (pcjLocalJet2 negative j) (fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q))
+    (pcjProfileLift2 lam q)
+hWC : ContDiffAt ℝ ∞ (fun p => regDepth lam (-p.1.im) p.2) q
+hWF : HasFDerivAt (fun p => regDepth lam (-p.1.im) p.2) (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) q
+hP :
+  HasFDerivAt (pcjProfileLift2 lam)
+    ((ContinuousLinearMap.id ℝ (ℂ × ℂ)).prod (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q)) q
+hIm : HasFDerivAt (fun p => p.1.im) (Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) q
+hphi : ContDiffAt ℝ ∞ (fun p => jCut η (p.1.re - jTau j)) q
+hLow : ContDiffAt ℝ ∞ (pcjLowering j lam η) q
+hb :
+  HasFDerivAt (((fun p => regDepth lam (-p.1.im) p.2) + fun p => p.1.im) - pcjLowering j lam η)
+    (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q + Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ -
+      fderiv ℝ (pcjLowering j lam η) q)
+    q
+hd :
+  HasFDerivAt
+    (pcjLocalJet2 negative j ∘ pcjProfileLift2 lam + fun y =>
+      (((fun p => regDepth lam (-p.1.im) p.2) + fun p => p.1.im) - pcjLowering j lam η) y • (1, 0))
+    (fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q) ∘SL
+        (ContinuousLinearMap.id ℝ (ℂ × ℂ)).prod (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) +
+      (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q + Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ -
+            fderiv ℝ (pcjLowering j lam η) q).smulRight
+        (1, 0))
+    q
+⊢ (fderiv ℝ
+        (fun q =>
+          pcjLocalJet2 negative j (pcjProfileLift2 lam q) +
+            (regDepth lam (-q.1.im) q.2 + q.1.im - pcjLowering j lam η q) • (1, 0))
+        q)
+      v =
+    (fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q))
+        (v, (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v) +
+      ((fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v + v.1.im - (fderiv ℝ (pcjLowering j lam η) q) v) • (1, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSubstitution2.lean:67:43: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+
+exit=1 killed=None peak_rss_kb=4158080 secs=10 run=054-PCJLocalSubstitution2

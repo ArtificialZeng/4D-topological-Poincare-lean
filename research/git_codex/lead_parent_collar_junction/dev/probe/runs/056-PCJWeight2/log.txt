@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJWeight2.lean:29:47: error: Application type mismatch: The argument
+  HasDerivAt.comp_hasFDerivAt q (hasDerivAt_st (pcjConeY2 j lam q)) hY
+has type
+  HasFDerivAt (Real.smoothTransition ∘ pcjConeY2 j lam)
+    (stD (pcjConeY2 j lam q) •
+      ((2 * jSide j * ((⇑Complex.reCLM ∘ ⇑(ContinuousLinearMap.fst ℝ ℂ ℂ)) q - jTau j)) •
+          -(regDepth lam (-q.1.im) q.2 ^ 2)⁻¹ • fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q +
+        ((fun y => y⁻¹) ∘ fun p => regDepth lam (-p.1.im) p.2) q •
+          (2 * jSide j) • Complex.reCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ))
+    q
+but is expected to have type
+  HasFDerivAt ?m.341 ?m.343 1
+in the application
+  HasFDerivAt.sub (hasFDerivAt_const q 1) (HasDerivAt.comp_hasFDerivAt q (hasDerivAt_st (pcjConeY2 j lam q)) hY)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJWeight2.lean:59:56: error: unsolved goals
+j : Bool
+lam : ℝ → ℝ
+δ L κ ρ η : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η
+hi : q.1.im ≤ 0
+v : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+hL : 0 ≤ L
+hB : 0 ≤ jB
+hd : ¬stD (pcjConeY2 j lam q) = 0
+hy : 0 ≤ pcjConeY2 j lam q ∧ pcjConeY2 j lam q ≤ 1
+hy0 : 0 ≤ pcjConeY2 j lam q
+hy1 : pcjConeY2 j lam q ≤ 1
+hdv : |(fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v| ≤ (1 + L) * ‖v‖
+⊢ 0 ≤ ?m.172
+
+exit=1 killed=None peak_rss_kb=4102880 secs=17 run=056-PCJWeight2

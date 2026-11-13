@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:31:22: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:38:32: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:42:4: error: typeclass instance problem is stuck
+  Module ?m.14 ℝ
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:67:49: error: unsolved goals
+negative j : Bool
+ζ : ℂ
+hu : |ζ.re| < 1 / 16
+p0 : (ℂ × ℂ) × ℝ := ((↑(jTau j), ζ), 0)
+⊢ { re := jTau j, im := 0 } = ↑(jTau j)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:74:13: error(lean.unknownIdentifier): Unknown identifier `pcj_delta_slice_deriv2`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalSlice2.lean:65:48: error: unsolved goals
+negative j : Bool
+ζ : ℂ
+hu : |ζ.re| < 1 / 16
+p0 : (ℂ × ℂ) × ℝ := ((↑(jTau j), ζ), 0)
+hR : pcjJetReg2 p0 = (↑(jTau j), ζ)
+hg : pcjJetReg2 p0 ∈ goodL negative
+hl : HasFDerivAt (jLocal negative j ∘ ⇑pcjJetReg2) (LA negative j ∘SL pcjJetReg2) p0
+he : fderiv ℝ (jLocal negative j) (pcjJetReg2 p0) = LA negative j
+⊢ HasFDerivAt (pcjLocalJet2 negative j) (pcjJetA2 negative j) ((↑(jTau j), ζ), 0)
+
+exit=1 killed=None peak_rss_kb=4132192 secs=11 run=046-PCJLocalSlice2

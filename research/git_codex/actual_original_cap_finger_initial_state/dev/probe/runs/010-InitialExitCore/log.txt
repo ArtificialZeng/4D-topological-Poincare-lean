@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cap_finger_initial_state/dev/probe/InitialExitCore.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (g ∘ D.Δ) (1 / 2)
+in the target expression
+  g (D.Δ (1 / 2)) ∈ D.ΦD.target
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+ι : Type
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+hη : D.η ≤ 1 / 8
+hηpos : 0 < D.η
+hTime : 1 / 2 ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+ht : 1 / 2 ∈ Ioo D.l D.u
+hBall : D.Δ (1 / 2) ∈ ball 0 R
+x : ℂ
+hx : x ∈ closedBall 0 R
+he : g x = g (D.Δ (1 / 2))
+hρ : 0 < D.ρD
+hW : IsOpen D.WD
+hSource : D.ΦD.source = D.WD ×ˢ ball 0 D.ρD
+hTarget : D.ΦD.target ⊆ D.UD
+hSheet : ∀ z ∈ D.ΦD.source, ↑D.ΦD.toPartialEquiv z ∈ g '' closedBall 0 R ↔ z.2 = 0
+hDiff : ContDiffOn ℝ ∞ D.Δ (Ioo D.l D.u)
+hInj : InjOn D.Δ (Ioo D.l D.u)
+hNonzero : ∀ t ∈ Ioo D.l D.u, (fderiv ℝ D.Δ t) 1 ≠ 0
+hRead :
+  ∀ t ∈ Ioo D.l D.u,
+    D.Δ t ∈ D.WD ∧
+      ↑D.ΦD.toPartialEquiv (D.Δ t, 0) = (g ∘ D.Δ) t ∧
+        ↑D.ΦD.symm.toPartialEquiv ((g ∘ D.Δ) t) = (D.Δ t, 0) ∧
+          g (D.Δ t) = (g ∘ D.Δ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (g '' closedBall 0 R) g D.WD (D.Δ t) D.ΦD
+hr :
+  D.Δ (1 / 2) ∈ D.WD ∧
+    ↑D.ΦD.toPartialEquiv (D.Δ (1 / 2), 0) = (g ∘ D.Δ) (1 / 2) ∧
+      ↑D.ΦD.symm.toPartialEquiv ((g ∘ D.Δ) (1 / 2)) = (D.Δ (1 / 2), 0) ∧
+        g (D.Δ (1 / 2)) = (g ∘ D.Δ) (1 / 2) ∧
+          ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (g '' closedBall 0 R) g D.WD (D.Δ (1 / 2)) D.ΦD
+hSrc : (D.Δ (1 / 2), 0) ∈ D.ΦD.source
+⊢ g (D.Δ (1 / 2)) ∈ D.ΦD.target
+
+exit=1 killed=None peak_rss_kb=4777808 secs=45 run=010-InitialExitCore

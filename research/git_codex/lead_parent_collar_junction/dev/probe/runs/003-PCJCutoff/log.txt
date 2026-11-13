@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:29:49: error: Application type mismatch: The argument
+  he
+has type
+  (fun x => 1) =ᶠ[𝓝 0] jCut η
+but is expected to have type
+  jCut η =ᶠ[𝓝 0] fun x => ?m.157
+in the application
+  ContDiffAt.congr_of_eventuallyEq contDiffAt_const he
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:46:49: error: Application type mismatch: The argument
+  he
+has type
+  (fun x => 0) =ᶠ[𝓝 0] fun z => lam ‖z‖
+but is expected to have type
+  (fun ζ => lam ‖ζ‖) =ᶠ[𝓝 0] fun x => ?m.144
+in the application
+  ContDiffAt.congr_of_eventuallyEq contDiffAt_const he
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:55:49: error: unsolved goals
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hl : ContDiffAt ℝ ∞ ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q
+hd : ContDiffAt ℝ ∞ (fun x => -x.1.im) q
+he : (-q.1.im) ^ 2 + lam ‖q.2‖ ^ 2 = 0
+hW : 0 < q.1.im ^ 2 + lam ‖q.2‖ ^ 2
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:57:20: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [regDepth] at hW
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:65:4: error: `fun_prop` was unable to prove `ContDiffAt ℝ ∞ (fun p => 2 * jSide j * (p.1.re - jTau j)) q`
+
+Issues:
+  No theorems found for `Complex.re` in order to prove `ContDiffAt ℝ ∞ (fun x0 => x0.re) q.1`
+  No theorems found for `Complex.re` in order to prove `ContDiffAt ℝ ∞ (fun x => x.1.re) q`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJCutoff.lean:70:53: error: Application type mismatch: The argument
+  hW
+has type
+  0 < regDepth lam (-q.1.im) q.2
+but is expected to have type
+  (fun p => regDepth lam (-p.1.im) p.2) q < ?m.517
+in the application
+  gt_mem_nhds hW
+
+exit=1 killed=None peak_rss_kb=3947680 secs=11 run=003-PCJCutoff

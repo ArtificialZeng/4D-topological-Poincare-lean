@@ -1,0 +1,42 @@
+exists_contMDiffMap_zero_one_nhds_of_isClosed.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
+  [FiniteDimensional ℝ E] [IsManifold I ∞ M] {n : ℕ∞} [T2Space M] [NormalSpace M] [SigmaCompactSpace M] {s t : Set M}
+  (hs : IsClosed s) (ht : IsClosed t) (hd : Disjoint s t) :
+  ∃ f, (∀ᶠ (x : M) in 𝓝ˢ s, f x = 0) ∧ (∀ᶠ (x : M) in 𝓝ˢ t, f x = 1) ∧ ∀ (x : M), f x ∈ Icc 0 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_improvement1/dev/probe/H1I1Inspect.lean:9:7: error(lean.unknownIdentifier): Unknown constant `CompactExhaustion.exists_superset`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_improvement1/dev/probe/H1I1Inspect.lean:10:7: error(lean.unknownIdentifier): Unknown constant `CompactExhaustion.exists_subset`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_improvement1/dev/probe/H1I1Inspect.lean:11:7: error(lean.unknownIdentifier): Unknown constant `CompactExhaustion.sigmaCompactSpace`
+Poincare4D.ActualImprovedCompactEndComponents.actual_locallyConnectedSpace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} :
+  LocallyConnectedSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.inputs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (self : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  Poincare4D.CountableBufferedAttachments.MorseInputs U self.function self.bottom_function self.top_function
+Poincare4D.CountableBufferedAttachments.MorseInputs.regular {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) :
+  g x ∈ Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x
+Poincare4D.CountableBufferedAttachments.MorseInputs.bottom_regular {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ) (x : P) :
+  f₀ x ∈ Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₀ x
+IsCompact.bddAbove_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] [Nonempty α] {f : β → α} {K : Set β} (hK : IsCompact K)
+  (hf : ContinuousOn f K) : BddAbove (f '' K)
+Filter.EventuallyEq.mfderiv_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} (hL : f₁ =ᶠ[𝓝 x] f) :
+  mfderiv% f₁ x = ↑(tangentSpaceCast I' (f x) (f₁ x)) ∘SL mfderiv% f x
+Filter.EventuallyEq.comp_tendsto.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {l : Filter α}
+  {f f' : α → β} (H : f =ᶠ[l] f') {g : γ → α} {lc : Filter γ} (hg : Filter.Tendsto g lc l) : f ∘ g =ᶠ[lc] f' ∘ g
+mem_nhdsSet_iff_forall.{u_2} {X : Type u_2} [TopologicalSpace X] {s t : Set X} : s ∈ 𝓝ˢ t ↔ ∀ x ∈ t, s ∈ 𝓝 x
+
+exit=1 killed=None peak_rss_kb=4241888 secs=9 run=004-H1I1Inspect

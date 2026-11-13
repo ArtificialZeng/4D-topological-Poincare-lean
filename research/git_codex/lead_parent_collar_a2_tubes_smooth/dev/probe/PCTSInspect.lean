@@ -1,0 +1,13 @@
+import PCA2MainS
+open Poincare4D
+#print CoreFramedTubeBridge.explicitAttachMap
+#print ThreeStageSmoothAtlas.negWindow
+#check @FiniteKinkGeneratorTubes.translatedOutside
+#check @FiniteKinkGeneratorTubes.old_mem_base_of_translated
+#check @FiniteKinkGeneratorTubes.coordinateLift_spec
+#print FiniteKinkPorts.center
+#print GlobalSelfPlumbing.center
+#check @ThreeStageSmoothAtlas.gamma_mem_corridor
+#check @CoreFramedTubeBridge.explicitAttachMap
+#check @FiniteOuterCoordinates.circleCoordinate
+#print CoreFramedTubeBridge.explicitOuterCoordinates

@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJJointTaylor2.lean:14:92: error: unsolved goals
+negative j : Bool
+ζ : ℂ
+hr : pcjJetReg2 ((↑(jTau j), ζ), 0) = (↑(jTau j), ζ)
+⊢ { re := 0, im := 0 } = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJJointTaylor2.lean:28:22: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJJointTaylor2.lean:94:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  jOut negative j z0.1 - pcjLocalJet2 negative j z0
+in the target expression
+  (fun p => jOut negative j p.1 - pcjLocalJet2 negative j p - T p) z0 = -T z0
+
+negative j : Bool
+ρ r ε : ℝ
+hρ : ρ < 1 / 16
+hsoft :
+  ∀ (q : ℂ × ℂ) (W : ℝ),
+    ‖q.1 - ↑(jTau j)‖ < r →
+      |W| < r →
+        ‖q.2‖ ≤ ρ →
+          pcjJetReg2 (q, W) ∈ goodL negative ∧
+            q ∈ goodB j ∧
+              ‖fderiv ℝ (pcjLocalJet2 negative j) (q, W) - pcjJetA2 negative j‖ ≤ ε ∧
+                ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+q : ℂ × ℂ
+W : ℝ
+h1 : ‖q.1 - ↑(jTau j)‖ < r
+h2 : |W| < r
+h3 : ‖q.2‖ ≤ ρ
+z : (ℂ × ℂ) × ℝ := (q, W)
+z0 : (ℂ × ℂ) × ℝ := ((↑(jTau j), q.2), 0)
+T : (ℂ × ℂ) × ℝ →L[ℝ] ℂ × ℂ := pcjJetB2 negative j - pcjJetA2 negative j
+F : (ℂ × ℂ) × ℝ → ℂ × ℂ := fun p => jOut negative j p.1 - pcjLocalJet2 negative j p - T p
+hF : F = fun p => jOut negative j p.1 - pcjLocalJet2 negative j p - T p
+hseg : ∀ p ∈ segment ℝ z0 z, ‖p.1.1 - ↑(jTau j)‖ < r ∧ |p.2| < r ∧ ‖p.1.2‖ ≤ ρ
+hdiff : ∀ p ∈ segment ℝ z0 z, DifferentiableAt ℝ F p
+hbound : ∀ p ∈ segment ℝ z0 z, ‖fderiv ℝ F p‖ ≤ 2 * ε
+hmv : ‖F z - F z0‖ ≤ 2 * ε * ‖z - z0‖
+hu : |q.2.re| < 1 / 16
+hzero : jOut negative j z0.1 - pcjLocalJet2 negative j z0 = 0
+⊢ (fun p => jOut negative j p.1 - pcjLocalJet2 negative j p - T p) z0 = -T z0
+
+exit=1 killed=None peak_rss_kb=4140736 secs=26 run=050-PCJJointTaylor2

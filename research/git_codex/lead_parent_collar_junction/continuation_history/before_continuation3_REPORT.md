@@ -1,0 +1,154 @@
+# FINAL CONTINUATION — PARTIAL; PCJTransfer2 STOPPED AT THREE STRIKES
+
+* PCJIntegration2: PROVED, official -001 exit 0. Actual derivative coercivity integrates to strong monotonicity on the exact negative-depth R2 box. Coercivity itself remains an input.
+* PCJTransfer2: three probes 058/059/060 exit 1; no official build, no accepted target inhabitant. Ten new mathematical modules officially compile exit 0: the cutoff/cone overlap and mismatch absorption, independent-depth local jet, exact slice derivative, uniform C1 neighborhood, joint Taylor remainder, depth substitution bounds, actual-local derivative/error and full weight derivative are proved. The final actual blend/coercivity candidate remains unaccepted.
+* PCJAudit2: final official build/PCJAudit2-002.json exit 0. 24 imported mathematical/check modules, 174 owned declarations (154 theorem declarations including generated auxiliaries), 36,836 closure constants; exactly propext, Quot.sound, Classical.choice. Unknown-constant, unsafe/partial, owned implemented-by and nonstandard-axiom guards retained. Only source-bound PCJExactTypes/PCJExactTypes2 may be empty because examples export no constants.
+* Exact types: PCJExactTypes2-001 exit 0 checks all 32 new theorem and 13 new definition signatures. With original PCJExactTypes: 78 public mathematical theorem signatures and 20 definitions checked. Full frozen target definition identity unchanged; no inhabitant supplied.
+
+The frozen pcollA3JunctionTargetR2 remains UNPROVED for BOTH signs. Original poincare_4d_topological remains INCOMPLETE. Latest official receipts for all 25 accepted modules are exit 0; the failed Transfer2 probes are not official successes. New results have author builds/self-audit; no new independent lead acceptance is claimed.
+
+Numerics and certified constants: stable-log scan of about 604k points per sign/ratio includes the tiny active overlap. Original ratio 1/1024 is numerically safe (underflow is explicitly recorded); formal proof instead shrinks c to min(1/1024,1/(16*(1+(A+2)*jB))) before profiles, certifying mismatch <=1/16 and model margin p/8. No numerical conclusion is used as a Lean proof.
+
+See HANDOFF.md for every remaining compiler location and EVIDENCE2.json / EVIDENCE2.sha256 for the latest receipts, hashes and 146 bound files. Old failed candidates byte-match their terminal snapshots. All source modules <=400 lines.
+
+--- Historical run log follows ---
+
+# CONTINUATION ACTIVE — 2026-11-13
+
+Lead accepted previous partial packet via AcceptPCollJunctionPartial, d0d8d6851. New authorized modules PCJIntegration2, PCJTransfer2, PCJAudit2; old failed candidates and receipts remain unchanged. Each new module has three fresh failure strikes. No other historical queue is resumed. Full frozen target and original theorem remain unproved.
+
+# FINAL STATUS — PARTIAL, STOPPED AT STRIKE LIMITS
+
+1. PLAN.md complete: numerical prerequisite, provisional eta0=c=1/1024, actual J0 eta=min(r/4,1/1024), and exact intended J0-J4 interfaces. Corrected float scan: 1080 points per sign/junction, determinant sign constant, D/W spans [0,1]. Numerical evidence only.
+2. Twelve mathematical PCJ modules officially compile, all exit 0. J0 is proved for both signs/junctions with constants before profiles. J1 exact derivative/model results and J2 lowering-zeta/cutoff bounds are proved. Full actual-map comparison and full blend Taylor errors are missing. J3 closure and J4 consumers are conditional. PCJIntegration and PCJTransfer exhausted three failed probes each. The exact frozen pcollA3JunctionTargetR2 is UNPROVED for both signs; poincare_4d_topological remains INCOMPLETE.
+3. PCJExactTypes officially compiles, exit 0: all 46 theorem signatures, seven definition signatures and exact frozen definition identity checked. PCJAudit source contains the throwing constant-closure walk, but its three probes FAILED (034/035/036), last at EMPTY_OWNED_MODULE PCJExactTypes, before the safety/closure traversal. NO std3 closure PASS is claimed. PCJAudit has no official receipt. All thirteen existing official receipts are exit 0. Mathematical source and receipt snapshots match.
+
+See EVIDENCE.json for the complete receipt/status inventory, EVIDENCE.sha256 for 75 bound files, and HANDOFF.md for exact unaccepted candidates and next obligations. Every source module is <=400 lines. No further Lean launches or proof edits after the strike caps; only final evidence/report administration.
+
+---
+
+# Execution report
+
+Numerical prerequisite complete; no Lean theorem claimed yet. See PLAN.md and dev/num/pcj_scan.json.
+
+## PCJDomain — proved prerequisite (not full J0)
+
+Probe 002 exit 0; official build/PCJDomain-001.json exit 0. Seven theorems: candidate constant inequalities; kappa/eta ratio; nonnegative regularized depth; |D| <= Dtilde; positive Dtilde on the frozen box; parent-side D/Dtilde in [0,1]; openness of the frozen box. No failed attempts.
+
+## PCJCutoff — proved smoothness prerequisites
+
+Probe 003 exit 1 (eventual equality orientation, square normalization, composition inference, neighborhood API); corrected probe 004 exit 0. Official build/PCJCutoff-001.json exit 0. Proves exact flat-core equality of jCut, global C-infinity cutoff smoothness for eta>0, global smoothness of lam composed with complex norm including zero, and local smoothness of regDepth and jWeightR wherever Dtilde>0. One failed attempt. Does not prove the geometric local-radius nonvanishing or J0 yet.
+
+## PCJRegBounds — proved size/transport prerequisites
+
+Probe 005 exit 0; official build/PCJRegBounds-001.json exit 0. Profile and kappa nonnegative, Dtilde <= |D|+kappa, regularized-depth auxiliary point is smooth when Dtilde>0, and it stays in the old geometric box if 2*eta <= r and kappa <= eta. No failed attempts.
+
+## PCJSmooth — J0 PROVED
+
+Probe 006 exit 1 (one missing explicit function type in a composition); probe 007 exit 0. Official build/PCJSmooth-001.json exit 0. `pcj_J0` proves the entire frozen smoothness component uniformly before delta/profile, for all signs and junctions. It selects eta=min(r/4,1/1024), with r from the old geometric box, and c=1/1024. Eta also satisfies eta<0.009; c<1/8. The old box is used ONLY for goodL/goodB, never its derivative errors. One failed attempt. J1-J4 and target still open.
+
+## PCJDeriv — exact chain-rule part of J1/J2 PROVED
+
+Probe 008 exit 1 (implicit junction and function/product normalization); corrected probe 009 exit 0. Official build/PCJDeriv-001.json exit 0. Exact full fderiv of jPolarR2 and exact directional derivative of the lowering term, retaining both the cutoff differential and the full regularized-depth differential (including zeta). This is not the two-parameter model comparison/error estimate. One failed attempt.
+
+## PCJDepthDeriv — explicit two-parameter differential prerequisite PROVED
+
+Probes 010,011 exit 1 (composition normalization and obsolete projection lemma names); probe 012 exit 0. Official build/PCJDepthDeriv-001.json exit 0, with an unreachable cleanup tactic removed. Proves dW(v) = (Im(x)*Im(vx)+lam(norm zeta)*d(lam(norm zeta))(v))/W, and dW(I,0)=Im(x)/W=-D/W. Thus the order-one depth-ratio effect is retained, rather than treated as small error. Two failed attempts.
+
+## PCJModel — quantitative radial model slope PROVED
+
+Probe 013 exit 1 (unreduced composition and negative-division normalization); probe 014 exit 0. Official build/PCJModel-001.json exit 0 (style-only tactic warnings). Exact coneModel derivative and uniform slope <= -min(a,b) under b-a<=2; in particular <=-1/2 for positive sign and <=-3/2 for negative sign. This strengthens the supplied strict monotonicity to a quantitative differential margin. One failed attempt.
+
+## PCJLowerDisk — full lowering zeta/Im derivatives PROVED
+
+Probe 015 exit 1 (overaggressive simplification before ring); probe 016 exit 0. Official build/PCJLowerDisk-001.json exit 0. Cutoff differential vanishes on re(vx)=0; lowering zeta derivative is phi*(lam/W)*d(lam norm); lowering Im derivative is phi*(1-D/W). In particular, in the cutoff strip the leading radial Im coefficient is 1-phi*(1-D/W), not identically D/W. One failed attempt.
+
+## PCJLowerBounds — lowering normal-disk error bound PROVED
+
+Probe 017 exit 0; official build/PCJLowerBounds-001.json exit 0. Proves L>=0; norm of d(lam(norm zeta)) <= L; lam/W in [0,1]; |d(lowering)(0,v)| <= L*norm(v); cutoff-strip effective coefficient 1-phi*(1-D/W) in [0,1]. No failed attempts. These discharge the previously missing lowering zeta term, but not the full blend zeta Taylor estimate.
+
+## PCJCutoffBounds — explicit cutoff error PROVED
+
+Probes 018,019 exit 1 (explicit derivative order, norm/absolute-value conversion and simplifier normalization); probe 020 exit 0. Official build/PCJCutoffBounds-001.json exit 0. A global B>=0 bounds the cutoff derivative by 2B/eta, including the cusp. On the parent side, the lowering cutoff differential costs <=2Bc*norm(v), explicitly assuming kappa<=c*eta. Two failed attempts.
+
+## PCJModelPair — two-parameter model coercivity PROVED
+
+Probes 021,022 exit 1 (explicit positivity/projections and Boolean reduction); probe 023 exit 0. Official build/PCJModelPair-001.json exit 0. Proves a uniform cr(y,t) bound with t in [0,1] and four-coordinate jPair coercivity for the model pcjModelD, using a small radial weight p. This is a model result; fderiv of the actual blend has not been compared to it. Two failed attempts.
+
+## PCJConsequences — J3 closure and J4 conditional consumers PROVED
+
+Probe 024 exit 1 (set-membership reduction and linear-map coercion); probe 025 exit 0. Official build/PCJConsequences-001.json exit 0. Generic downward-shift closure on the exact R2 domain, coercivity-to-injectivity, derivative coercivity-to-invertibility, and IFT open image of the exact negative-depth domain. All missing coercivity/invertibility inputs are explicit; these do NOT prove J3/J4 for the actual blend. One failed attempt.
+
+## PCJIntegration — BLOCKED, three strikes exhausted
+
+Probes 026,027,028 exit 1. No official build or accepted object. The generic MVT integration proof reaches a HasDerivAt line-construction mismatch between product algebra/topology instances (NormedSpace.toModule versus Prod.instModule). The third candidate is retained only at dev/probe/PCJIntegration.lean. No fourth attempt. The separate closure/J4 consumers in PCJConsequences remain accepted. Continue independent actual-derivative transfer; no imported dependency on this failed module.
+
+## PCJTransfer — BLOCKED, three strikes exhausted
+
+Probes 029,030,031 exit 1; no official build/accepted object. 029 proves the model coercivity and fails transferring it to the actual derivative. 030 obtains actual geometric conditions and expands the exact blend derivative; the unresolved goal is a uniform norm error bound for the revised local jet and collar difference. 031 replaces the globally inappropriate core ratio by the cutoff effective ratio and adds the proved zeta/cutoff estimates, but first fails on a missing explicit `(j := j)` in a local auxiliary `have`. No fourth attempt or post-failure correction. The substantive norm-error gap of 030 remains. The latest candidate is dev/probe/PCJTransfer.lean (unaccepted).
+
+No additional mathematical proof attempts after these caps. Complete only the requested exact-type/constant-closure audit and evidence administration. Full frozen target remains UNPROVED for both signs.
+
+## PCJExactTypes — audit prerequisite PROVED
+
+Probe 032 exit 1 (header extractor swallowed two one-line theorem bodies); corrected extraction gives probe 033 exit 0. Official build/PCJExactTypes-001.json exit 0. Kernel checks every one of the 46 public theorem signatures, all seven public definition signatures, and the full frozen junction definition identity. The latter equality does not inhabit the target. One failed attempt. Thirteen official modules total before PCJAudit.
+
+## PCJAudit — BLOCKED, three strikes exhausted
+
+Probe 034 exit 1: run_elab/Command liftIO monad mismatch and missing Nat annotation. Probe 035 exit 1: TermElabM has no liftIO identifier. Probe 036 uses the existing project's run_cmd pattern, passes the SHA manifest check, then exits 1 at EMPTY_OWNED_MODULE PCJExactTypes. Lean examples typecheck but export no constants. The remaining closure walk is therefore NOT executed, and std3/safety has not been certified by this audit. No official build and no fourth attempt. A next authorized run can exclude PCJExactTypes from the mathematical owned-module array while retaining its import and receipt as exact-type evidence; then execute the unmodified safety/closure gates. This correction has NOT been made.
+
+## Continuation PCJIntegration2 — PROVED, no failed attempts
+
+Probe 037-PCJIntegration2 exit 0; official build/PCJIntegration2-001.json exit 0. Explicit CLM inclusion L(s)=s*v, full Frechet chain rule followed by the scalar identity derivative, repairs the old instance mismatch. Generic integration of actual derivative coercivity on the exact R2 negative-depth box is proved. Actual derivative coercivity remains an input. Old 026-028 evidence unchanged.
+
+## Continuation PCJAudit2 — PASS
+
+Probe 038 exit 0; official build/PCJAudit2-001.json exit 0. Only the source-bound check-only module PCJExactTypes may be empty. All other safety/implemented-by/unknown-constant/axiom checks retained. 14 imported owned/check modules, 86 declarations, 79 theorem declarations including generated auxiliaries, full closure 36,722 constants, exactly propext/Quot.sound/Classical.choice. Audit includes PCJIntegration2. Failed PCJAudit unchanged. New mathematical helpers, if compiled later, require inclusion in a subsequent PCJAudit2 receipt.
+
+## PCJStripBounds2 — cutoff/active-cone mismatch bound PROVED
+
+Probe 039 exit 1 (redundant dsimp and missing explicit positivity/projection facts); corrected probe 040 exit 0. Official build/PCJStripBounds2-001.json exit 0. Proves W>=eta on active cutoff/cone overlap, 0<=teff-t<=kappa/eta there, and globally E<= (kappa/eta)*(A+2)*jB. This is a uniform real theorem, not a float conclusion. One strike.
+
+## PCJStripModel2 — mismatch absorption PROVED
+
+Probe 041 exit 1 (multiplication reassociation and an explicit positivity fact); probe 042 exit 0. Official build/PCJStripModel2-001.json exit 0. Chooses c=min(1/1024,1/(16*(1+(A+2)*jB))) before profiles, certifying E<=1/16. Model retains distinct true-depth and effective-cutoff coefficients; its paired lower bound remains p/8*nsq after mismatch. One strike. This closes the cutoff mismatch at model level, not the remaining actual local-jet/Taylor error.
+
+## PCJLocalJet2 — actual local formula lifted to independent depths PROVED
+
+Probes 043/044 exit 1 (explicit complex projections, smoothness order; broad add_comm caused heartbeat exhaustion in 044). Probe 045 exit 0 after restricting the square-root commutation and explicit projections. Official build/PCJLocalJet2-001.json exit 0 (style-only warning). Exact identity for jLocalR2 = profile-independent smooth joint jet H(q,W) plus the scalar cutoff addback (1-phi)*(W-D) in the base radius. Joint jet smooth wherever the regularized point is in goodL. Two strikes. This constructs the actual primitive needed for the missing uniform comparison; it does not yet supply its first jet/Taylor bound.
+
+## PCJLocalSlice2 — exact independent-depth first jet PROVED
+
+Probes 046/047 exit 1 (scalar-field inference, explicit complex projections, HasFDerivAt API/module-instance normalization); probe 048 exit 0. Official build/PCJLocalSlice2-001.json exit 0. The square-root correction has zero derivative on the full junction slice. The lifted jet has constant derivative pcjJetA2, explicitly: radial=-s*a*v_tau-v_W, normal=v_Im, phases=(s*v_zeta_re/2,v_zeta_im). Width is an independent column, so substitution later retains the order-one depth ratio. Two strikes.
+
+## PCJLocalUniform2 — new uniform C1 comparison PROVED
+
+Probe 049 exit 0; official build/PCJLocalUniform2-001.json exit 0. A compact-slice neighborhood bounds the NEW independent-depth local-jet derivative by any prescribed epsilon relative to its exact slice matrix; common radius also controls the unchanged outside derivative. Radius selected before every profile. No strikes. This is a genuine new primitive estimate, not reuse of the old local bound for jLocalR2.
+
+## PCJJointTaylor2 — independent-depth collar-difference Taylor bound PROVED
+
+Probe 050 exit 1 (zero complex literal, function beta reduction); probe 051 exit 0. Official build/PCJJointTaylor2-001.json exit 0. Joint Taylor remainder <=2*epsilon*max(norm(x-tau_j),abs(W)), with exact main jump radial=s*(a-b)*X+W and zero other rows. Its input neighborhood is supplied by the proved pcj_joint_uniform2. This produces the new Taylor estimate needed for zeta-dependent weight control. One strike.
+
+## PCJDepthControl2 — profile substitution control PROVED
+
+Probe 052 exit 1 (unfolded ratio rewrite); probe 053 exit 0. Official build/PCJDepthControl2-001.json exit 0. Bounds the profile part of dW by L*norm(v), the full dW by (1+L)*norm(v) on the parent side, and the derivative of q->(q,W(q)) by the same factor. One strike.
+
+## PCJLocalSubstitution2 — actual local derivative/error PROVED
+
+Probe 054 exit 1 (unfolded function identity and beta normalization); probe 055 exit 0. Official build/PCJLocalSubstitution2-001.json exit 0. Exact actual-local Frechet derivative through the joint jet plus cutoff addback; model error <=(epsilon*(1+L)+L+2Bc)*norm(v), with explicit effective cutoff coefficient and kappa<=c*eta. One strike.
+
+## PCJWeight2 — full regularized cone-weight derivative/control PROVED
+
+Probe 056 exit 1 (constant-derivative argument order and scalar inequality inference); probe 057 exit 0. Official build/PCJWeight2-001.json exit 0. Exact full derivative includes dW in every direction, and its parent-side norm is <=jB/W*(3+L)*norm(v), with the flat-support branch handled separately. One strike.
+
+## PCJTransfer2 — STOPPED at three fresh strikes, no official build
+
+Probes 058/059/060 all exit 1. The final 272-line candidate contains the full proposed error decomposition and constant budget but is NOT accepted. 058 reaches actual-vs-model norm comparison after the new producers. 059 proves the model expansion and active-cone Taylor scaling inside the unaccepted module; final norm still open. 060 attempts the full vector/slope/product assembly and has remaining Lean obligations at lines 155 (untyped inner norm comparison), 182/204 (unfolded W vs raw regDepth inverse cancellation), 190 (redundant simp), 222/226/255/259 (ring after field_simp already closed the goal), 249 (jB*4 vs 4*jB). No fourth attempt or post-cap edits to PCJTransfer2. No source/PCJTransfer2.lean or official receipt is supplied. Frozen target both signs and original theorem remain unproved. Only requested audit/evidence administration follows.
+
+## PCJExactTypes2 — continuation exact interfaces checked
+
+Probe 061 exit 1 (prototype extractor stopped at the named argument `(k := ...)`); balanced-delimiter extraction gives probe 062 exit 0. Official build/PCJExactTypes2-001.json exit 0. Every public interface of the ten accepted continuation math modules is checked: 32 theorem signatures and 13 definition signatures. Alongside original checks: 78 public theorems, 20 definitions. No target inhabitant; only expected-type checks. One strike.
+
+## Final PCJAudit2 refresh — PASS covering ALL accepted helpers
+
+Probe 063 exit 0; official build/PCJAudit2-002.json exit 0. 24 modules, 174 declarations, 154 theorem declarations including generated auxiliaries, 36,836 closure constants; exactly std3. Binding manifest has 146 files and includes failed Transfer2 evidence. Final ExactTypes2 and Audit2 are audit administration only after the Transfer2 cap. No mathematical proof edits or extra Transfer2 launches after probe 060.

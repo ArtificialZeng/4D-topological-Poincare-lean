@@ -1,0 +1,17 @@
+import PlacementSuppliersR3
+import CorrectedFiniteConsumers
+import CorrectedCarrier
+set_option pp.universes false
+#check Poincare4D.EdgeCalibration.edgeCalibrationOneOneCorrected_holds
+#check Poincare4D.EdgeCalibration.correctedHomeomorph
+#check Poincare4D.EdgeCalibration.correctedHomeomorph_outer
+#check Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair
+#check Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair_outer
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.cap_trace
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.node_trace
+#check Poincare4D.PlacementContractR3.correctedCalibration
+#check Poincare4D.ActualCorrectedInfiniteCasson.complete_corrected_seam
+#check Poincare4D.ActualCorrectedInfiniteCasson.rootStageHomeomorph
+#check Poincare4D.ActualCorrectedInfiniteCasson.stageRootMark
+#check Poincare4D.CorrectedPresentation.correctedUnionTarget_holds
+#check Poincare4D.CorrectedPresentation.rootMarkTarget_holds

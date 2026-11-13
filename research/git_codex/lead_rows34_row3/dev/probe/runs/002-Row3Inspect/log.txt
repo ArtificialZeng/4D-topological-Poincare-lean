@@ -1,0 +1,27 @@
+@FiniteKinkPorts.norm_center_le : ∀ {n : ℕ} (a : FiniteKinkPorts.Label n), ‖FiniteKinkPorts.center a‖ ≤ 4 * ↑n + 1
+@FiniteKinkPorts.center_separation : ∀ {n : ℕ} (a b : FiniteKinkPorts.Label n),
+  a ≠ b → 2 ≤ dist (FiniteKinkPorts.center a) (FiniteKinkPorts.center b)
+KinkyPlumbing.closedPlumbingHomeomorph : (negative : Bool) →
+  {r R : ℝ} → (hrR : r ≤ R) → KinkyPlumbing.ClosedPlumbing negative hrR ≃ₜ ↑(KinkyPlumbing.closedCrossSet r R)
+ThreeStageMeridian.child_mem : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 1),
+  ∀ q ∉ FiniteKinkRetraction.coreSet (T.sign 1 v),
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) q ∈
+      ThreeStageMeridian.threeStagePrefix T \ ThreeStageMeridian.lowSpine T
+@ThreeStageMeridian.local_not_core : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (q : GlobalSelfPlumbing.LocalPatch (sign k)),
+  (KinkyPlumbing.closedRealization (sign k) ⋯ q).1 ≠ 0 →
+    (KinkyPlumbing.closedRealization (sign k) ⋯ q).2 ≠ 0 →
+      FiniteKinkPlumbing.localInclusion sign k q ∉ FiniteKinkRetraction.coreSet sign
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_rows34_row3/dev/probe/Row3Inspect.lean:10:8: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopic.comp_left`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_rows34_row3/dev/probe/Row3Inspect.lean:11:8: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopic.comp_right`
+@ContinuousMap.Nullhomotopic.comp_left : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : C(Y, Z)},
+  f.Nullhomotopic → ∀ (g : C(X, Y)), (f.comp g).Nullhomotopic
+@ContinuousMap.Nullhomotopic.comp_right : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : C(X, Y)},
+  f.Nullhomotopic → ∀ (g : C(Y, Z)), (g.comp f).Nullhomotopic
+GlobalSelfPlumbing.normalRadius : ℝ
+CoreCassonTarget.NoTerminalVertices : CoreCassonTarget.Tree → Prop
+
+exit=1 killed=None peak_rss_kb=4091648 secs=21 run=002-Row3Inspect

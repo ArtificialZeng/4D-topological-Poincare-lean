@@ -1,0 +1,275 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:19:54: error: unsolved goals
+case fst
+p : (ℂ × ℂ) × ℝ
+⊢ ↑p.1.1.re + -(↑p.2 * Complex.I) = { re := p.1.1.re, im := -p.2 }
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:35:98: error: unsolved goals
+case false.fst
+negative : Bool
+lam : ℝ → ℝ
+η : ℝ
+q : ℂ × ℂ
+⊢ {
+      re :=
+        1 / 8 + q.1.im - q.1.im * jCut η (q.1.re - jTau false) +
+              (collarBase negative (regDepth lam (-q.1.im) q.2)
+                    ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                          (BoundaryPeriodicLocal.rightParameter negative))
+                        (q.1.re * 2),
+                      q.2.re)).1 *
+                (1 / 2) +
+            √(q.1.im ^ 2 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 ^
+                    2) *
+              (1 / 2) -
+          jCut η (q.1.re - jTau false) * regDepth lam (-q.1.im) q.2,
+      im :=
+        1 / 8 + q.1.im +
+            (collarBase negative (regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                        (BoundaryPeriodicLocal.rightParameter negative))
+                      (q.1.re * 2),
+                    q.2.re)).1 *
+              (-1 / 2) +
+          √(q.1.im ^ 2 +
+                (collarBase negative (regDepth lam (-q.1.im) q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                            (BoundaryPeriodicLocal.rightParameter negative))
+                          (q.1.re * 2),
+                        q.2.re)).1 ^
+                  2) *
+            (1 / 2) } =
+    {
+          re :=
+            1 / 8 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 *
+                    (1 / 2) -
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (1 / 2),
+          im :=
+            1 / 8 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 *
+                    (-1 / 2) -
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (1 / 2) } +
+        {
+          re :=
+            √(q.1.im ^ 2 +
+                    (collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2) *
+                (1 / 2) +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (-1 / 2),
+          im :=
+            q.1.im +
+                  √(q.1.im ^ 2 +
+                        (collarBase negative (regDepth lam (-q.1.im) q.2)
+                              ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                    (BoundaryPeriodicLocal.rightParameter negative))
+                                  (q.1.re * 2),
+                                q.2.re)).1 ^
+                          2) *
+                    (1 / 2) +
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (-1 / 2) } +
+      {
+        re :=
+          q.1.im - q.1.im * jCut η (q.1.re - jTau false) - jCut η (q.1.re - jTau false) * regDepth lam (-q.1.im) q.2 +
+            regDepth lam (-q.1.im) q.2,
+        im := 0 }
+
+case true.fst
+negative : Bool
+lam : ℝ → ℝ
+η : ℝ
+q : ℂ × ℂ
+⊢ {
+      re :=
+        1 / 8 + q.1.im - q.1.im * jCut η (q.1.re - jTau true) +
+              (collarBase negative (regDepth lam (-q.1.im) q.2)
+                    ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                          (BoundaryPeriodicLocal.rightParameter negative))
+                        (q.1.re * 2),
+                      q.2.re)).1 *
+                (-1 / 2) +
+            √(q.1.im ^ 2 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 ^
+                    2) *
+              (1 / 2) -
+          jCut η (q.1.re - jTau true) * regDepth lam (-q.1.im) q.2,
+      im :=
+        1 / 8 + q.1.im +
+            (collarBase negative (regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                        (BoundaryPeriodicLocal.rightParameter negative))
+                      (q.1.re * 2),
+                    q.2.re)).1 *
+              (1 / 2) +
+          √(q.1.im ^ 2 +
+                (collarBase negative (regDepth lam (-q.1.im) q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                            (BoundaryPeriodicLocal.rightParameter negative))
+                          (q.1.re * 2),
+                        q.2.re)).1 ^
+                  2) *
+            (1 / 2) } =
+    {
+          re :=
+            1 / 8 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 *
+                    (-1 / 2) -
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (1 / 2),
+          im :=
+            1 / 8 +
+                  (collarBase negative (regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                              (BoundaryPeriodicLocal.rightParameter negative))
+                            (q.1.re * 2),
+                          q.2.re)).1 *
+                    (1 / 2) -
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (1 / 2) } +
+        {
+          re :=
+            √(q.1.im ^ 2 +
+                    (collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2) *
+                (1 / 2) +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (-1 / 2),
+          im :=
+            q.1.im +
+                  √(q.1.im ^ 2 +
+                        (collarBase negative (regDepth lam (-q.1.im) q.2)
+                              ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                    (BoundaryPeriodicLocal.rightParameter negative))
+                                  (q.1.re * 2),
+                                q.2.re)).1 ^
+                          2) *
+                    (1 / 2) +
+                regDepth lam (-q.1.im) q.2 +
+              √((collarBase negative (regDepth lam (-q.1.im) q.2)
+                          ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+                                (BoundaryPeriodicLocal.rightParameter negative))
+                              (q.1.re * 2),
+                            q.2.re)).1 ^
+                      2 +
+                    regDepth lam (-q.1.im) q.2 ^ 2) *
+                (-1 / 2) } +
+      {
+        re :=
+          q.1.im - q.1.im * jCut η (q.1.re - jTau true) - jCut η (q.1.re - jTau true) * regDepth lam (-q.1.im) q.2 +
+            regDepth lam (-q.1.im) q.2,
+        im := 0 }
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:43:13: error: don't know how to synthesize implicit argument `n`
+  @ContDiff.contDiffAt ℝ DenselyNormedField.toNontriviallyNormedField ((ℂ × ℂ) × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace (⇑pcjJetReg2) p ?m.34
+    (ContinuousLinearMap.contDiff pcjJetReg2)
+context:
+negative j : Bool
+p : (ℂ × ℂ) × ℝ
+hg : pcjJetReg2 p ∈ goodL negative
+⊢ ℕ∞ω
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:43:13: error: don't know how to synthesize implicit argument `n`
+  @ContinuousLinearMap.contDiff ℝ ((ℂ × ℂ) × ℝ) (ℂ × ℂ) DenselyNormedField.toNontriviallyNormedField
+    Prod.normedAddCommGroup Prod.normedSpace Prod.normedAddCommGroup Prod.normedSpace ?m.34 pcjJetReg2
+context:
+negative j : Bool
+p : (ℂ × ℂ) × ℝ
+hg : pcjJetReg2 p ∈ goodL negative
+⊢ ℕ∞ω
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:43:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJLocalJet2.lean:42:89: error: unsolved goals
+negative j : Bool
+p : (ℂ × ℂ) × ℝ
+hg : pcjJetReg2 p ∈ goodL negative
+⊢ ContDiffAt ℝ ∞ (pcjLocalJet2 negative j) p
+
+exit=1 killed=None peak_rss_kb=4127888 secs=10 run=043-PCJLocalJet2

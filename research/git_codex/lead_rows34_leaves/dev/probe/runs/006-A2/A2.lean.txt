@@ -1,0 +1,25 @@
+import R34SpineConverse
+import CollarInj
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology
+open scoped ContinuousMap
+namespace Poincare4D.Thm51Rows34
+open FiniteBranchingPlumbingTower (LevelTree Vertex rootVertex)
+open PlacementContractR3
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected (BlockUnion homeomorph)
+open ThreeStageMeridian (threeStagePrefix lowSpine coreImage)
+#check Topology.IsEmbedding.subtype_mk
+#check Topology.IsEmbedding.codRestrict
+#check Topology.IsInducing.subtype_mk
+#check Equiv.toHomeomorphOfIsInducing
+#check fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
+#check Poincare4D.fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
+#check CategoryTheory.Functor.FullyFaithful.mapBijective
+#check CategoryTheory.Functor.map_injective
+#check CategoryTheory.Functor.map_surjective
+#check Homeomorph.toHomotopyEquiv
+#check isEmbedding_subtype_val
+end Poincare4D.Thm51Rows34

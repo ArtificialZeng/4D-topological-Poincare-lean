@@ -1,0 +1,118 @@
+import R34Transfer
+import SourceMeridian
+
+/-!
+The proof of MeridianDisk.lemma41_meridian_filling discards its global nonterminal
+argument. Reuse that construction, and the SourceMeridian circle-slide proof,
+with their actual geometric inputs. No new chart geometry is introduced.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+namespace Poincare4D.Thm51Rows34
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected (BlockUnion blockIn)
+open GlobalSelfPlumbing (Plane normalRadius)
+open FiniteKinkCore (SourceDisk sourceCenter)
+open ThreeStageMeridian ActualLowSpinePi1Proof
+open PlacementContractR3 (carriedSpines)
+
+/-- The existing second-core meridian construction uses no nonterminal hypothesis. -/
+theorem row3MeridianFilling (T : LevelTree) (v : Vertex T 1) :
+    ∃ F : C(UnitDisk,ThreeStageLowSpineComplement T),
+      ∀ z : S1, F (rim z) = secondCoreMeridian T v z := by
+  let s : I := ⟨1 / 2, by norm_num, by norm_num⟩
+  have hs0 : 0 < (s : ℝ) := by change (0 : ℝ) < 1 / 2; norm_num
+  have hs : (s : ℝ) < 1 := by change (1 / 2 : ℝ) < 1; norm_num
+  obtain ⟨c, -, hdesc⟩ := tubeMeridian_holds T v (faceBPoint T v)
+  obtain ⟨H₁, h₁0, h₁1⟩ := hdesc s hs
+  obtain ⟨H₂, h₂0, h₂1⟩ := torusCommutator_holds T v c s hs0 hs
+  let e₁ : C(sphere (0 : ℂ) 1, I × sphere (0 : ℂ) 1) := ⟨fun z => (1, z), by fun_prop⟩
+  let A : ContinuousMap.Homotopy (secondCoreMeridian T v) (H₁.comp e₁) :=
+    { toContinuousMap := H₁
+      map_zero_left := fun z => Subtype.ext (h₁0 z)
+      map_one_left := fun _ => rfl }
+  let B : ContinuousMap.Homotopy (H₁.comp e₁) (H₂.comp e₁) :=
+    { toContinuousMap := H₂
+      map_zero_left := fun z => Subtype.ext ((h₂0 z).trans (h₁1 z).symm)
+      map_one_left := fun _ => rfl }
+  have hnull : (secondCoreMeridian T v).Nullhomotopic :=
+    nullhomotopic_of_homotopic ⟨A.trans B⟩ (squareEnd_null T v s hs0 hs (H₂.comp e₁) h₂1)
+  obtain ⟨u, hu⟩ := exists_continuous_closedBall_of_nullhomotopic hnull
+  exact ⟨u, fun z => congrArg (fun g => g z) hu⟩
+
+/-- The source-circle slide with its meridian filling supplied by the preceding construction. -/
+theorem row3SourceMeridianNull (T : LevelTree) (v : Vertex T 1)
+    (x : SourceDisk (T.kinkCount 1 v)) (hx : ∀ a, x ≠ sourceCenter a)
+    (r : ℝ) (hr0 : 0 < r) (hr : r ≤ normalRadius) :
+    (sourceCircle T v x hx r hr0 hr).Nullhomotopic := by
+  obtain ⟨γ, hγ⟩ := exists_source_path x (meridianSource _) hx (meridianSource_ne _)
+  let ρ : I → ℝ := fun s => (1 - (s : ℝ)) * r + (s : ℝ) * meridianRadius
+  have hρ0 : ∀ s, 0 < ρ s := fun s => by
+    have h0 := s.2.1
+    have h1 := s.2.2
+    rcases eq_or_lt_of_le h1 with h | h
+    · simp only [ρ, h, sub_self, zero_mul, zero_add, one_mul]; exact meridianRadius_pos
+    · have : 0 < 1 - (s : ℝ) := by linarith
+      have := mul_pos this hr0
+      have := mul_nonneg h0 meridianRadius_pos.le
+      simp only [ρ]; linarith
+  have hρ1 : ∀ s, ρ s ≤ normalRadius := fun s => by
+    have h0 := s.2.1
+    have h1 := s.2.2
+    have hm := meridianRadius_le
+    simp only [ρ]; nlinarith
+  have hcont : Continuous fun p : I × sphere (0 : ℂ) 1 =>
+      FiniteNormalPushOff.jointPush (T.sign 1 v)
+        (γ p.1, normalCirclePoint (ρ p.1) (hρ0 p.1).le (hρ1 p.1) p.2) := by
+    refine (FiniteNormalPushOff.jointPush _).continuous.comp ((γ.continuous.comp continuous_fst).prodMk ?_)
+    refine Continuous.subtype_mk ?_ _
+    exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul continuous_const |>.add
+      ((continuous_subtype_val.comp continuous_fst).mul continuous_const)).smul
+        (continuous_subtype_val.comp continuous_snd)
+  let K : ContinuousMap.Homotopy (sourceCircle T v x hx r hr0 hr)
+      (sourceCircle T v (meridianSource _) (meridianSource_ne _) meridianRadius meridianRadius_pos
+        meridianRadius_le) :=
+    { toFun := fun p => ⟨_, jointPush_mem T v (γ p.1) (hγ p.1) _ (normalCirclePoint_ne_zero (hρ0 p.1) (hρ1 p.1) p.2)⟩
+      continuous_toFun := ((blockIn T 1 v).continuous.comp hcont).subtype_mk _
+      map_zero_left := fun u => by
+        apply Subtype.ext
+        exact congrArg (fun q => blockIn T 1 v (FiniteNormalPushOff.jointPush (T.sign 1 v) q))
+          (Prod.ext γ.source (Subtype.ext (by
+            change ρ 0 • (u : ℂ) = r • (u : ℂ)
+            simp [ρ])))
+      map_one_left := fun u => by
+        apply Subtype.ext
+        exact congrArg (fun q => blockIn T 1 v (FiniteNormalPushOff.jointPush (T.sign 1 v) q))
+          (Prod.ext γ.target (Subtype.ext (by
+            change ρ 1 • (u : ℂ) = meridianRadius • (u : ℂ)
+            simp [ρ]))) }
+  obtain ⟨u, hu⟩ := row3MeridianFilling T v
+  have hnull : (secondCoreMeridian T v).Nullhomotopic :=
+    DifferentialGeometry.Topology.nullhomotopic_of_exists_continuous_closedBall zero_le_one
+      ⟨u, ContinuousMap.ext fun z => hu z⟩
+  obtain ⟨c, hc⟩ := hnull
+  rw [← sourceCircle_meridian T v] at hc
+  have hK : ContinuousMap.Homotopic (sourceCircle T v x hx r hr0 hr)
+      (sourceCircle T v (meridianSource _) (meridianSource_ne _) meridianRadius meridianRadius_pos
+        meridianRadius_le) := ⟨K⟩
+  exact ⟨c, hK.trans hc⟩
+
+/-- A3 for the corrected-carrier meridian filling. -/
+theorem secondMeridianFilling_of_lowNonterminal (T : LevelTree) (_hT : LowNonterminal T 2)
+    (v : Vertex T 1) :
+    Nonempty (CircleFilling (carriedSpines T 2) 1 (linkingCircle T 2 1 one_le_two v)) := by
+  obtain ⟨F,hF⟩ := row3MeridianFilling T v
+  refine ⟨⟨(transferMap T).comp F,fun z => ?_⟩⟩
+  apply Subtype.ext
+  change compare T (F (rim z)).val = _
+  rw [hF]
+  exact compare_block T 1 v _
+
+/-- The universal second-stage filling target with the prescribed finite-tree hypothesis. -/
+theorem row3SecondMeridianNullTarget_holds : secondMeridianNullTarget :=
+  secondMeridianFilling_of_lowNonterminal
+end Poincare4D.Thm51Rows34
