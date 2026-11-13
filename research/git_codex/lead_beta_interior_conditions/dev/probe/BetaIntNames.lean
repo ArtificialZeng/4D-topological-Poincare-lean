@@ -1,0 +1,8 @@
+import BetaGeneralAdapter
+open Poincare4D
+#print CoreCassonTarget.rootKinks
+#print FiniteBranchingPlumbingTower.Consumers.rootKinks
+#print PlacementContract.FullHandle
+#print PlacementContract.SBDefiningData.closedAttaching
+#print PlacementContract.SBDefiningData.openAttaching
+#print ActualBetaDesign.BetaPresentation.negativeFace

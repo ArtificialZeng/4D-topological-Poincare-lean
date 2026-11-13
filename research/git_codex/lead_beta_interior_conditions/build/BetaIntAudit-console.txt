@@ -1,0 +1,230 @@
+EXACT_TYPE Poincare4D.BetaInterior.interior_surjective: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) → Function.Surjective ⇑q
+EXACT_TYPE Poincare4D.BetaInterior.interior_open_source: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {X : Type}
+  [inst : MetricSpace X] (m : X ≃ₜ ↑D.Retained), IsOpen (⇑m ⁻¹' B.Interior)
+EXACT_TYPE Poincare4D.BetaInterior.interiorConditions_of_geometry: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B →
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior)
+EXACT_TYPE Poincare4D.BetaInterior.geometry_iff_interiorConditions: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    (Poincare4D.BetaInterior.BetaInteriorGeometry B ↔
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior))
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_surjective: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) → Function.Surjective ⇑q
+OWNED_EXACT_TYPE Poincare4D.CoreCassonTarget.rootKinks.eq_1: ∀ (T : Poincare4D.CoreCassonTarget.Tree),
+  Poincare4D.CoreCassonTarget.rootKinks T = T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_open_source_retained: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D), IsOpen B.Interior
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.closed_closedAttaching._simp_1_1: ∀ {α : Type u} [inst : PseudoMetricSpace α]
+  {x y : α} {ε : ℝ}, (y ∈ Metric.sphere x ε) = (dist y x = ε)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.defining_attaching_singleton: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (D : Poincare4D.PlacementContract.SBDefiningData T)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.CoreCassonTarget.rootKinks T))
+  (y : Poincare4D.PlacementContract.FullHandle T), D.q (⟨↑a.1, ⋯⟩, a.2) = D.q y → y = (⟨↑a.1, ⋯⟩, a.2)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.attaching_not_region: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (D : Poincare4D.PlacementContract.SBDefiningData T)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.CoreCassonTarget.rootKinks T))
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2), (⟨↑a.1, ⋯⟩, a.2) ∉ D.region 1 v
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.closed_closedAttaching: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (D : Poincare4D.PlacementContract.SBDefiningData T),
+  IsClosed (range D.closedAttaching)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.negative_eq_closed: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D),
+  B.negativeFace = Subtype.val ⁻¹' range D.closedAttaching
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_quotient: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) → IsQuotientMap ⇑q
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_open_source: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {X : Type}
+  [inst : MetricSpace X] (m : X ≃ₜ ↑D.Retained), IsOpen (⇑m ⁻¹' B.Interior)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.casesOn: {T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    {B : Poincare4D.ActualBetaDesign.BetaPresentation D} →
+      {motive : Poincare4D.BetaInterior.BetaInteriorGeometry B → Sort u} →
+        (t : Poincare4D.BetaInterior.BetaInteriorGeometry B) →
+          ((proper : IsProperMap ⇑B.q) →
+              (regular_negative : ∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x) → motive ⋯) →
+            motive t
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_regular_complement: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B → ∀ x ∉ ⇑m ⁻¹' B.Interior, ∀ (z : X), q z = q x → z = x
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.geometry_iff_interiorConditions: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    (Poincare4D.BetaInterior.BetaInteriorGeometry B ↔
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior))
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry: {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} → Poincare4D.ActualBetaDesign.BetaPresentation D → Prop
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.regular_negative: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  {B : Poincare4D.ActualBetaDesign.BetaPresentation D},
+  Poincare4D.BetaInterior.BetaInteriorGeometry B → ∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.mk: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  {B : Poincare4D.ActualBetaDesign.BetaPresentation D},
+  IsProperMap ⇑B.q →
+    (∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x) → Poincare4D.BetaInterior.BetaInteriorGeometry B
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.saturated_of_regular: ∀ {X : Type u_1} {Y : Type u_2} {q : X → Y} {U : Set X},
+  (∀ x ∉ U, ∀ (z : X), q z = q x → z = x) → q ⁻¹' q '' U = U
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.rec: {T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    {B : Poincare4D.ActualBetaDesign.BetaPresentation D} →
+      {motive : Poincare4D.BetaInterior.BetaInteriorGeometry B → Sort u} →
+        ((proper : IsProperMap ⇑B.q) →
+            (regular_negative : ∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x) → motive ⋯) →
+          (t : Poincare4D.BetaInterior.BetaInteriorGeometry B) → motive t
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_proper: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B → IsProperMap ⇑q
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_open_target: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B → IsOpen (⇑q '' ⇑m ⁻¹' B.Interior)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interiorConditions_of_geometry: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B →
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior)
+OWNED_EXACT_TYPE Poincare4D.ActualBetaDesign.realizedBetaMap.eq_1: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y : Type v} [inst : MetricSpace Y] (r : B.Space ≃ₜ Y),
+  Poincare4D.ActualBetaDesign.realizedBetaMap B r = { toFun := fun x => r (B.q x), continuous_toFun := ⋯ }
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.recOn: {T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    {B : Poincare4D.ActualBetaDesign.BetaPresentation D} →
+      {motive : Poincare4D.BetaInterior.BetaInteriorGeometry B → Sort u} →
+        (t : Poincare4D.BetaInterior.BetaInteriorGeometry B) →
+          ((proper : IsProperMap ⇑B.q) →
+              (regular_negative : ∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x) → motive ⋯) →
+            motive t
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.mk._flat_ctor: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  {B : Poincare4D.ActualBetaDesign.BetaPresentation D},
+  IsProperMap ⇑B.q →
+    (∀ x ∈ B.negativeFace, ∀ (z : ↑D.Retained), B.q z = B.q x → z = x) → Poincare4D.BetaInterior.BetaInteriorGeometry B
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.geometry_of_support_separation: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D),
+  IsProperMap ⇑B.q → Disjoint B.negativeFace B.support → Poincare4D.BetaInterior.BetaInteriorGeometry B
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.interior_saturated: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B → ⇑q ⁻¹' ⇑q '' ⇑m ⁻¹' B.Interior = ⇑m ⁻¹' B.Interior
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.BetaInteriorGeometry.proper: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  {B : Poincare4D.ActualBetaDesign.BetaPresentation D},
+  Poincare4D.BetaInterior.BetaInteriorGeometry B → IsProperMap ⇑B.q
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.geometry_of_interiorConditions: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior) →
+      Poincare4D.BetaInterior.BetaInteriorGeometry B
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_image: ⇑Poincare4D.BetaInterior.Counter.collapse ''
+    Poincare4D.BetaInterior.Counter.U =
+  {0}
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.quotient_open_source_insufficient: IsQuotientMap
+    ⇑Poincare4D.BetaInterior.Counter.collapse ∧
+  IsOpen Poincare4D.BetaInterior.Counter.U ∧
+    ¬IsProperMap ⇑Poincare4D.BetaInterior.Counter.collapse ∧
+      ¬IsOpen (⇑Poincare4D.BetaInterior.Counter.collapse '' Poincare4D.BetaInterior.Counter.U) ∧
+        ⇑Poincare4D.BetaInterior.Counter.collapse ⁻¹'
+              ⇑Poincare4D.BetaInterior.Counter.collapse '' Poincare4D.BetaInterior.Counter.U ≠
+            Poincare4D.BetaInterior.Counter.U ∧
+          ¬∀ x ∉ Poincare4D.BetaInterior.Counter.U,
+              ∀ (z : ℝ), Poincare4D.BetaInterior.Counter.collapse z = Poincare4D.BetaInterior.Counter.collapse x → z = x
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse.eq_1: Poincare4D.BetaInterior.Counter.collapse =
+  { toFun := Real.toNNReal, continuous_toFun := continuous_real_toNNReal }
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_not_proper: ¬IsProperMap
+    ⇑Poincare4D.BetaInterior.Counter.collapse
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactU_open: IsOpen Poincare4D.BetaInterior.Counter.compactU
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_quotient: IsQuotientMap
+  ⇑Poincare4D.BetaInterior.Counter.collapse
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactCollapse_proper: IsProperMap
+  ⇑Poincare4D.BetaInterior.Counter.compactCollapse
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_not_saturated: ⇑Poincare4D.BetaInterior.Counter.collapse ⁻¹'
+    ⇑Poincare4D.BetaInterior.Counter.collapse '' Poincare4D.BetaInterior.Counter.U ≠
+  Poincare4D.BetaInterior.Counter.U
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.U_open: IsOpen Poincare4D.BetaInterior.Counter.U
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactU.eq_1: Poincare4D.BetaInterior.Counter.compactU = {x | 0 < ↑x}
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_not_proper._simp_1_2: ∀ {r : ℝ}, (r.toNNReal = 0) = (r ≤ 0)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactCollapse_quotient: IsQuotientMap
+  ⇑Poincare4D.BetaInterior.Counter.compactCollapse
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactCollapse_not_regular: ¬∀
+    x ∉ Poincare4D.BetaInterior.Counter.compactU,
+    ∀ (z : ↑unitInterval),
+      Poincare4D.BetaInterior.Counter.compactCollapse z = Poincare4D.BetaInterior.Counter.compactCollapse x → z = x
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse: C(ℝ, NNReal)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactCollapse._proof_1: Continuous fun x => ()
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactCollapse: C(↑unitInterval, Unit)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_not_open_target: ¬IsOpen
+    (⇑Poincare4D.BetaInterior.Counter.collapse '' Poincare4D.BetaInterior.Counter.U)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.compactU: Set ↑unitInterval
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.U.eq_1: Poincare4D.BetaInterior.Counter.U = Iio 0
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.U: Set ℝ
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.Counter.collapse_not_regular_complement: ¬∀
+    x ∉ Poincare4D.BetaInterior.Counter.U,
+    ∀ (z : ℝ), Poincare4D.BetaInterior.Counter.collapse z = Poincare4D.BetaInterior.Counter.collapse x → z = x
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.TypeAudit.exact_equivalence: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    (Poincare4D.BetaInterior.BetaInteriorGeometry B ↔
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior))
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.TypeAudit.exact_open_source: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {X : Type} [inst : MetricSpace X] (m : X ≃ₜ ↑D.Retained),
+  IsOpen (⇑m ⁻¹' B.Interior)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.TypeAudit.exact_consumer: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B →
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior)
+OWNED_EXACT_TYPE Poincare4D.BetaInterior.TypeAudit.exact_surjective: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) → Function.Surjective ⇑q
+BETA_INT_OWNED_SAFE_STD3_PASS count=53
+BETA_INT_EXPLICIT_CLOSURE_PASS count=42513 axioms=[Quot.sound, Classical.choice, propext]
+NO_FULL_PRESENTATION_COUNTEREXAMPLE; FOUR_FULL_FIELD_CLAUSES_UNRESOLVED; ORIGINAL_THEOREM_INCOMPLETE
+'Poincare4D.BetaInterior.interior_open_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.interior_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.interiorConditions_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.geometry_iff_interiorConditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.Counter.quotient_open_source_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code=0 peak_rss_kb=4600944 receipt=/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/build/BetaIntAudit-001.json
