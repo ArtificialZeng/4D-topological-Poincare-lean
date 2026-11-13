@@ -1,0 +1,61 @@
+def noneOutsideCoordinates (sign : Fin n → Bool) : OutsideCoordinates sign (blockPatch sign none).half where
+  F := fun y => ambientEquiv.symm (logMap y)
+  G := fun z => expMap (ambientEquiv z)
+  inverse u hu := by
+    obtain ⟨p,rfl⟩ := (blockPatch sign none).half_target_mem hu
+    refine ⟨FiniteNormalGerms.outsideLift p, ?_, ?_⟩
+    · change p.val = ambientEquiv.symm (logMap ((modelChart (ambientEquiv p.val)).val))
+      rw [ThreeStageSmoothAtlas.modelChart_val, SmoothStageLead.AmbientPatch.logMap_expMap,
+        ContinuousLinearEquiv.symm_apply_apply]
+    · exact (blockPatch sign none).half_symm_apply p
+  forward o ho := by
+    rw [SmoothStageLead.AmbientPatch.half_source] at ho
+    obtain ⟨p,hp⟩ := ho
+    have he : FiniteNormalGerms.outsideLift p = o :=
+      (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective hp
+    have hc : p.val = outsideCoords o := congrArg outsideCoords he
+    rw [← hp, SmoothStageLead.AmbientPatch.half_apply, ThreeStageSmoothAtlas.modelChart_val, hc]
+  smooth_inverse y hy hyr := by
+    have hp := (blockPatch sign none).half_target_pos hy
+    have he : ((𝓡∂ 4).symm y).val = y := (𝓡∂ 4).right_inv hyr
+    rw [he] at hp
+    have hl := ThreeStageSmoothAtlas.contDiffOn_logMap.contDiffAt
+      ((isOpen_lt (by fun_prop) continuous_const).mem_nhds hp)
+    exact ambientEquiv.symm.contDiff.contDiffAt.comp y hl
+  smooth_forward _ _ :=
+    (ThreeStageSmoothAtlas.contDiff_expMap.comp ambientEquiv.contDiff).contDiffAt
+
+theorem blockPatch_source_interior (sign : Fin n → Bool) (i : Option (FiniteKinkPorts.Label n))
+    {x : Block sign} (hx : x ∈ (blockPatch sign i).half.source) :
+    x ∉ FiniteKinkBoundary.boundarySet sign := by
+  rw [SmoothStageLead.AmbientPatch.half_source] at hx
+  obtain ⟨p,rfl⟩ := hx
+  exact (ThreeStageSmoothAtlas.blockMap sign i p).property
+
+theorem good_of_none (sign : Fin n → Bool) (e : Chart sign)
+    (hr : ∀ x ∈ e.source, x ∈ FiniteKinkBoundary.boundarySet sign ↔ (e x).val 0 = 0)
+    (hc : Compat e (blockPatch sign none).half)
+    (hi : ∀ x ∈ e.source, x ∉ FiniteKinkBoundary.boundarySet sign → x ∈ (blockPatch sign none).half.source) :
+    GoodChart sign e := by
+  refine ⟨hr, fun i => SmoothStageLead.compat_of_local ?_⟩
+  intro y hy
+  rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source] at hy
+  have hx : e.symm y ∈ e.source := e.map_target hy.1
+  exact ⟨(blockPatch sign none).half, hi _ hx (blockPatch_source_interior sign i hy.2),
+    hc, blockPatch_compat sign none i⟩
+
+theorem childChart_good (sign : Fin n → Bool) {δ ε : ℝ} (hδ : 0 < δ) (hε0 : 0 < ε) (hε : ε < 1/16)
+    (τ θ : ℝ) : GoodChart sign (childChart sign hδ hε0 hε τ θ) := by
+  apply good_of_none sign _ (childChart_reads sign hδ hε0 hε τ θ)
+    (outside_coordinates_compat sign (childOutsideCoordinates sign hδ hε0 hε τ θ) (noneOutsideCoordinates sign))
+  intro x hx hnb
+  rw [childChart_source] at hx
+  obtain ⟨q,hq,rfl⟩ := hx
+  have hcl := (piece_positive hq).1.1
+  have hn : ‖q.2‖ < δ := lt_of_le_of_ne hcl.2.2 (by
+    intro he
+    apply hnb
+    exact (childMap_boundary sign hδ hε0 hε q hcl hq.1.2.1).mpr he.symm)
+  obtain ⟨h,he⟩ := (childMap_coordinates sign hδ hε0 hε).2 q hcl hq.1.2.1 hn
+  rw [SmoothStageLead.AmbientPatch.half_source]
+  exact ⟨⟨_,h⟩,he.symm⟩

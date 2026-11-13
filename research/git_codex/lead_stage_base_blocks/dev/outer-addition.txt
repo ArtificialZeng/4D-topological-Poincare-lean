@@ -1,0 +1,126 @@
+def outerF (n : ℕ) (α : ℝ) (y : E4) : Ambient :=
+  ((outerRadius n-y 0) • ThreeStageSmoothAtlas.expI (α+y 1),Complex.equivRealProdCLM.symm (y 2,y 3))
+def outerG (n : ℕ) (α : ℝ) (z : Ambient) : E4 :=
+  !₂[outerRadius n-‖z.1‖,argNear α z.1-α,z.2.re,z.2.im]
+
+theorem outside_inverse_info (sign : Fin n → Bool) (e : Chart sign) (F : E4 → Ambient)
+    (hi : ∀ u ∈ e.target, OutsideRep sign (F u.val) (e.symm u))
+    (o : FiniteKinkPorts.Outside n) (ho : FiniteKinkPlumbing.outsideInclusion sign o ∈ e.source) :
+    outsideCoords o = F (e (FiniteKinkPlumbing.outsideInclusion sign o)).val := by
+  obtain ⟨op,hc,hx⟩ := hi _ (e.map_source ho)
+  have hh : op = o := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective (hx.symm.trans (e.left_inv ho))
+  exact (congrArg outsideCoords hh).symm.trans hc
+
+theorem rootOuterChart_topology (sign : Fin n → Bool) (η α : ℝ) (hη0 : 0 < η) (hη : η < 1/16) :
+    (rootOuterChart sign η α hη0 hη).target = outerDomain η ∧
+    ∀ u ∈ outerDomain η, OutsideRep sign (outerF n α u.val) ((rootOuterChart sign η α hη0 hη).symm u) := by
+  refine ⟨chartFrom_target _ _ _ _ _, ?_⟩
+  intro u hu
+  exact ⟨outerOutside n η α hη ⟨u,hu⟩,rfl,chartFrom_symm _ _ _ _ _ ⟨u,hu⟩⟩
+
+theorem outerG_F (η α : ℝ) (hη : η < 1/16) (u : outerDomain η) : outerG n α (outerF n α u.val.val) = u.val.val := by
+  have hr : 0 < outerRadius n-u.val.val 0 := by linarith [u.property.1,radius_ge_four n]
+  have hn : ‖(outerF n α u.val.val).1‖ = outerRadius n-u.val.val 0 := by
+    rw [outerF,norm_smul,ThreeStageSmoothAtlas.norm_expI,mul_one,Real.norm_of_nonneg hr.le]
+  have ha : argNear α (outerF n α u.val.val).1 = α+u.val.val 1 :=
+    ThreeStageSmoothAtlas.argAt_polar hr (by simpa using u.property.2.1)
+  ext i
+  fin_cases i
+  · change outerRadius n-‖(outerF n α u.val.val).1‖ = u.val.val 0
+    rw [hn]; ring
+  · change argNear α (outerF n α u.val.val).1-α = u.val.val 1
+    rw [ha]; ring
+  · rfl
+  · rfl
+
+def rootOuterCoordinates (sign : Fin n → Bool) (η α : ℝ) (hη0 : 0 < η) (hη : η < 1/16) :
+    OutsideCoordinates sign (rootOuterChart sign η α hη0 hη) where
+  F := outerF n α
+  G := outerG n α
+  inverse u hu := (rootOuterChart_topology sign η α hη0 hη).2 u
+    (by rwa [← (rootOuterChart_topology sign η α hη0 hη).1])
+  forward o ho := by
+    have ht := rootOuterChart_topology sign η α hη0 hη
+    have hi : ∀ u ∈ (rootOuterChart sign η α hη0 hη).target,
+      OutsideRep sign (outerF n α u.val) ((rootOuterChart sign η α hη0 hη).symm u) :=
+      fun u hu => ht.2 u (by rwa [← ht.1])
+    rw [outside_inverse_info sign _ _ hi o ho]
+    exact (outerG_F η α hη ⟨_,by rw [← ht.1]; exact (rootOuterChart sign η α hη0 hη).map_source ho⟩).symm
+  smooth_inverse y _ _ := by
+    have hc := ThreeStageSmoothAtlas.contDiff_expI
+    unfold outerF
+    fun_prop
+  smooth_forward o ho := by
+    have ht := rootOuterChart_topology sign η α hη0 hη
+    have hi : ∀ u ∈ (rootOuterChart sign η α hη0 hη).target,
+      OutsideRep sign (outerF n α u.val) ((rootOuterChart sign η α hη0 hη).symm u) :=
+      fun u hu => ht.2 u (by rwa [← ht.1])
+    let u : outerDomain η := ⟨_,by rw [← ht.1]; exact (rootOuterChart sign η α hη0 hη).map_source ho⟩
+    have hc : outsideCoords o = outerF n α u.val.val := outside_inverse_info sign _ _ hi o ho
+    have hr : 0 < outerRadius n-u.val.val 0 := by linarith [u.property.1,radius_ge_four n]
+    have hz : (outsideCoords o).1 ≠ 0 := by rw [hc]; exact smul_ne_zero hr.ne' (Circle.coe_ne_zero _)
+    have hs : (outsideCoords o).1 * (Circle.exp (-α) : ℂ) ∈ Complex.slitPlane := by
+      rw [hc]; exact polar_slit hr (by simpa using u.property.2.1)
+    have hn : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.1‖) (outsideCoords o) :=
+      (contDiffAt_norm ℝ hz).comp _ contDiffAt_fst
+    have ha : ContDiffAt ℝ ∞ (fun z : Ambient => argNear α z.1) (outsideCoords o) :=
+      (ThreeStageSmoothAtlas.cda_argAt α hs).comp _ contDiffAt_fst
+    apply (contDiffAt_piLp 2).mpr
+    intro i
+    fin_cases i
+    · exact contDiffAt_const.sub hn
+    · exact ha.sub contDiffAt_const
+    · exact Complex.reCLM.contDiff.contDiffAt.comp _ contDiffAt_snd
+    · exact Complex.imCLM.contDiff.contDiffAt.comp _ contDiffAt_snd
+
+theorem rootOuterChart_reads (sign : Fin n → Bool) (η α : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (x : Block sign) (hx : x ∈ (rootOuterChart sign η α hη0 hη).source) :
+    x ∈ FiniteKinkBoundary.boundarySet sign ↔ (rootOuterChart sign η α hη0 hη x).val 0 = 0 := by
+  rw [rootOuterChart,chartFrom_source] at hx
+  obtain ⟨u,rfl⟩ := hx
+  rw [rootOuterChart,chartFrom_apply]
+  change FiniteKinkPlumbing.outsideInclusion sign (outerOutside n η α hη u) ∈ _ ↔ u.val.val 0 = 0
+  rw [FiniteKinkBoundary.outsideInclusion_mem_iff,FiniteKinkBoundary.outsideBoundary_iff]
+  have hn : ‖((outerOutside n η α hη u).2 : ℂ)‖ < normalRadius := u.property.2.2
+  rw [or_iff_left (ne_of_lt hn)]
+  change ‖(radialWindow (outerRadius n) η _ α (outerParams η u).1 : ℂ)‖ = outerRadius n ↔ _
+  rw [PlumbingCorner.norm_radialWindow]
+  change outerRadius n-u.val.val 0 = outerRadius n ↔ u.val.val 0 = 0
+  constructor <;> intro h <;> linarith
+
+theorem outer_band_free {z : ℂ} (hb : bandRadius n < ‖z‖) (hR : ‖z‖ < outerRadius n) :
+    z ∈ FiniteKinkAtlas.freeBase n := by
+  refine ⟨hR,fun a => ?_⟩
+  have ht := dist_triangle z (FiniteKinkPorts.center a) 0
+  rw [dist_zero_right,dist_zero_right] at ht
+  have hc := FiniteKinkPorts.norm_center_le a
+  norm_num [bandRadius,outerRadius,GlobalSelfPlumbing.portRadius] at hb ⊢
+  linarith
+
+theorem rootOuterChart_good (sign : Fin n → Bool) (η α : ℝ) (hη0 : 0 < η) (hη : η < 1/16) :
+    GoodChart sign (rootOuterChart sign η α hη0 hη) := by
+  apply good_of_none sign _ (rootOuterChart_reads sign η α hη0 hη)
+    (outside_coordinates_compat sign (rootOuterCoordinates sign η α hη0 hη) (noneOutsideCoordinates sign))
+  intro x hx hnb
+  rw [rootOuterChart,chartFrom_source] at hx
+  obtain ⟨u,rfl⟩ := hx
+  let o := outerOutside n η α hη u
+  have he : ‖(o.1:ℂ)‖ ≠ outerRadius n := by
+    intro h
+    apply hnb
+    rw [FiniteKinkBoundary.outsideInclusion_mem_iff,FiniteKinkBoundary.outsideBoundary_iff]
+    exact Or.inl h
+  have hR : ‖(o.1:ℂ)‖ < outerRadius n := lt_of_le_of_ne (mem_closedBall_zero_iff.mp o.1.property.1) he
+  exact outside_none_source sign o (outer_band_free (outerOutside_band η α hη u) hR) u.property.2.2
+
+theorem a1_root_outer : A1RootOuter := by
+  intro n sign α
+  have hp : (0 : ℝ) < 1/32 := by norm_num
+  have hl : (1/32 : ℝ) < 1/16 := by norm_num
+  exact ⟨1/32,hp,hl,rootOuterChart sign _ α hp hl,(rootOuterChart_topology sign _ α hp hl).1,
+    (rootOuterChart_topology sign _ α hp hl).2,rootOuterChart_good sign _ α hp hl⟩
+
+theorem rootOuterChart_compat (sign : Fin n → Bool) (η κ α β : ℝ)
+    (hη0 : 0 < η) (hκ0 : 0 < κ) (hη : η < 1/16) (hκ : κ < 1/16) :
+    Compat (rootOuterChart sign η α hη0 hη) (rootOuterChart sign κ β hκ0 hκ) :=
+  outside_coordinates_compat sign (rootOuterCoordinates sign η α hη0 hη) (rootOuterCoordinates sign κ β hκ0 hκ)

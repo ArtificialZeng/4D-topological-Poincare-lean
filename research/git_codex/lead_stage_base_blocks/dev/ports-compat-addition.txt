@@ -1,0 +1,139 @@
+open InteriorHalfSpace (E4 modelChart)
+open GlobalPlumbingInteriorAtlas (ambientEquiv)
+
+def FullPortRep (sign : Fin n → Bool) (a : Label n) (y : Ambient) (x : Block sign) : Prop :=
+  ∃ p : fullPortSource a, p.val=y ∧ x=fullPortMap sign a p
+
+structure FullPortCoordinates (sign : Fin n → Bool) (a : Label n) (e : Chart sign) where
+  F : E4 → Ambient
+  G : Ambient → E4
+  inverse : ∀ u ∈ e.target, FullPortRep sign a (F u.val) (e.symm u)
+  forward : ∀ o : fullPortSource a,
+    fullPortMap sign a o ∈ e.source →
+    (e (fullPortMap sign a o)).val = G (o.val)
+  smooth_inverse : ∀ y : E4, (𝓡∂ 4).symm y ∈ e.target → y ∈ range (𝓡∂ 4) → ContDiffAt ℝ ∞ F y
+  smooth_forward : ∀ o : fullPortSource a,
+    fullPortMap sign a o ∈ e.source → ContDiffAt ℝ ∞ G (o.val)
+
+theorem fullPort_coordinates_transition (sign : Fin n → Bool) (a : Label n) {e e' : Chart sign}
+    (A : FullPortCoordinates sign a e) (B : FullPortCoordinates sign a e') :
+    ContDiffOn ℝ ∞ ((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm)
+      ((𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)) := by
+  let S := (𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)
+  have info (y : E4) (hy : y ∈ S) :
+      (∀ f : E4 → E4, f = B.G ∘ A.F → ContDiffAt ℝ ∞ f y) ∧
+      (((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm) y = B.G (A.F y)) := by
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source] at hu
+    have hyv : ((𝓡∂ 4).symm y).val = y := (𝓡∂ 4).right_inv hy.2
+    obtain ⟨o, ho, hx⟩ := A.inverse _ hu.1
+    have hos : fullPortMap sign a o ∈ e'.source := by rw [← hx]; exact hu.2
+    change o.val = A.F (((𝓡∂ 4).symm y).val) at ho
+    have hG := B.smooth_forward o hos
+    rw [ho, hyv] at hG
+    refine ⟨?_, ?_⟩
+    · intro f hf
+      rw [hf]
+      exact hG.comp y (A.smooth_inverse y hu.1 hy.2)
+    · change (e' (e.symm ((𝓡∂ 4).symm y))).val = _
+      rw [hx, B.forward o hos, ho, hyv]
+  have hs : ContDiffOn ℝ ∞ (B.G ∘ A.F) S := fun y hy => ((info y hy).1 _ rfl).contDiffWithinAt
+  exact hs.congr fun y hy => (info y hy).2
+
+theorem fullPort_coordinates_compat (sign : Fin n → Bool) (a : Label n) {e e' : Chart sign}
+    (A : FullPortCoordinates sign a e) (B : FullPortCoordinates sign a e') : Compat e e' := by
+  refine mem_groupoid_of_pregroupoid.mpr ⟨fullPort_coordinates_transition sign a A B, ?_⟩
+  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.symm_symm]
+  exact fullPort_coordinates_transition sign a B A
+
+theorem fullPort_inverse_info (sign : Fin n → Bool) (a : Label n) (e : Chart sign) (F : E4 → Ambient)
+    (hi : ∀ u∈e.target, FullPortRep sign a (F u.val) (e.symm u))
+    (p : fullPortSource a) (hp : fullPortMap sign a p∈e.source) : p.val=F (e (fullPortMap sign a p)).val := by
+  obtain ⟨q,hc,hx⟩ := hi _ (e.map_source hp)
+  have hh := fullPortMap_injective sign a (hx.symm.trans (e.left_inv hp))
+  exact (congrArg Subtype.val hh).symm.trans hc
+
+def diskPortCoordinates (sign : Fin n → Bool) (a : Label n) : FullPortCoordinates sign a (blockPatch sign (some a)).half where
+  F := fun y => ambientEquiv.symm (logMap y)
+  G := fun z => expMap (ambientEquiv z)
+  inverse u hu := by
+    obtain ⟨p,rfl⟩ := (blockPatch sign (some a)).half_target_mem hu
+    refine ⟨⟨p.val,p.property.1,p.property.2.le⟩,?_,?_⟩
+    · change p.val=ambientEquiv.symm (logMap ((modelChart (ambientEquiv p.val)).val))
+      rw [ThreeStageSmoothAtlas.modelChart_val,SmoothStageLead.AmbientPatch.logMap_expMap,ContinuousLinearEquiv.symm_apply_apply]
+    · exact ((blockPatch sign (some a)).half_symm_apply p).trans (fullPortMap_disk sign a p).symm
+  forward p hp := by
+    rw [SmoothStageLead.AmbientPatch.half_source] at hp
+    obtain ⟨q,hq⟩ := hp
+    have he := fullPortMap_injective sign a ((fullPortMap_disk sign a q).trans hq)
+    have hc : q.val=p.val := congrArg Subtype.val he
+    rw [← hq,SmoothStageLead.AmbientPatch.half_apply,ThreeStageSmoothAtlas.modelChart_val,hc]
+  smooth_inverse y hy hyr := by
+    have hp := (blockPatch sign (some a)).half_target_pos hy
+    have he : ((𝓡∂ 4).symm y).val=y := (𝓡∂ 4).right_inv hyr
+    rw [he] at hp
+    exact ambientEquiv.symm.contDiff.contDiffAt.comp y
+      (ThreeStageSmoothAtlas.contDiffOn_logMap.contDiffAt ((isOpen_lt continuous_const (by fun_prop)).mem_nhds hp))
+  smooth_forward _ _ := (ThreeStageSmoothAtlas.contDiff_expMap.comp ambientEquiv.contDiff).contDiffAt
+
+theorem polar_normal_inverse (θ η : ℝ) (hη : η<normalRadius) (u : H4) (hu : u.val 0<η) (ha : |u.val 3|<Real.pi) :
+    normalG θ (normalF θ u.val)=u.val := by
+  have hr : 0<normalRadius-u.val 0 := sub_pos.mpr (hu.trans hη)
+  have hn : ‖(normalF θ u.val).2‖=normalRadius-u.val 0 := by
+    rw [normalF,norm_smul,norm_expI,mul_one,Real.norm_of_nonneg hr.le]
+  have hb : SmoothStageLead.argNear θ (normalF θ u.val).2=θ+u.val 3 :=
+    ThreeStageSmoothAtlas.argAt_polar hr (by simpa using ha)
+  ext i
+  fin_cases i
+  · change normalRadius-‖(normalF θ u.val).2‖=u.val 0
+    rw [hn];ring
+  · rfl
+  · rfl
+  · change SmoothStageLead.argNear θ (normalF θ u.val).2-θ=u.val 3
+    rw [hb];ring
+
+theorem port_inverse (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius)
+    (u : H4) (hu : u∈(portChart sign a c θ η hc hη0 hη).target) :
+    FullPortRep sign a (normalF θ u.val) ((portChart sign a c θ η hc hη0 hη).symm u) := by
+  rw [(portChart_topology sign a c θ η hc hη0 hη).1] at hu
+  let p := portToClosed a c θ η hη ⟨u,hu⟩
+  refine ⟨⟨p.val,p.property.1,p.property.2.1⟩,rfl,?_⟩
+  exact (chartFrom_symm _ _ _ _ _ ⟨u,hu⟩).trans (fullPortMap_closed sign a p).symm
+
+def portCoordinates (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius) :
+    FullPortCoordinates sign a (portChart sign a c θ η hc hη0 hη) where
+  F := normalF θ
+  G := normalG θ
+  inverse := port_inverse sign a c θ η hc hη0 hη
+  forward p hp := by
+    have hi := port_inverse sign a c θ η hc hη0 hη
+    have hu := (portChart sign a c θ η hc hη0 hη).map_source hp
+    have ht := hu
+    rw [(portChart_topology sign a c θ η hc hη0 hη).1] at ht
+    rw [fullPort_inverse_info sign a _ _ hi p hp]
+    exact (polar_normal_inverse θ η hη _ ht.1 ht.2.2.2.2).symm
+  smooth_inverse y _ _ := by
+    have hs := contDiff_expI
+    unfold normalF
+    fun_prop
+  smooth_forward p hp := by
+    have hi := port_inverse sign a c θ η hc hη0 hη
+    let u : portDomain a c η := ⟨portChart sign a c θ η hc hη0 hη (fullPortMap sign a p),by
+      rw [← (portChart_topology sign a c θ η hc hη0 hη).1]
+      exact (portChart sign a c θ η hc hη0 hη).map_source hp⟩
+    have he : p.val=normalF θ u.val.val := fullPort_inverse_info sign a _ _ hi p hp
+    have hr : 0<normalRadius-u.val.val 0 := sub_pos.mpr (u.property.1.trans hη)
+    have hz : p.val.2≠0 := by rw [he];exact smul_ne_zero hr.ne' (Circle.coe_ne_zero _)
+    have hs : p.val.2*(Circle.exp (-θ):ℂ)∈Complex.slitPlane := by rw [he];exact polar_slit hr (by simpa using u.property.2.2.2.2)
+    have hn : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.2‖) p.val := (contDiffAt_norm ℝ hz).comp _ contDiffAt_snd
+    have ha : ContDiffAt ℝ ∞ (fun z : Ambient => SmoothStageLead.argNear θ z.2) p.val :=
+      (cda_argAt θ hs).comp _ contDiffAt_snd
+    apply (contDiffAt_piLp 2).mpr
+    intro i
+    fin_cases i
+    · exact contDiffAt_const.sub hn
+    · exact Complex.reCLM.contDiff.contDiffAt.comp _ contDiffAt_fst
+    · exact Complex.imCLM.contDiff.contDiffAt.comp _ contDiffAt_fst
+    · exact ha.sub contDiffAt_const

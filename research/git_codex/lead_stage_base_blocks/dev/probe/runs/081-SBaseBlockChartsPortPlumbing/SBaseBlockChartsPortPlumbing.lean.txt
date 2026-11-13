@@ -1,0 +1,118 @@
+import SBaseBlockChartsCross
+import SBaseBlockChartsPlumbingCompat
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.SBase
+open GlobalSelfPlumbing (Ambient normalRadius portRadius)
+open SmoothStageLead (H4 Compat argNear)
+open ThreeStageSmoothAtlas (collarRadius1 collarRadius2 collarRadialInv)
+open InteriorHalfSpace (E4)
+open FiniteKinkPorts (Label center)
+variable {n : ℕ}
+
+theorem plumbingGE_smooth_distinct (α β : ℝ) (z : Ambient) (hz1 : z.1≠0) (hz2 : z.2≠0)
+    (ha : z.1*(Circle.exp (-α):ℂ)∈Complex.slitPlane) (hb : z.2*(Circle.exp (-β):ℂ)∈Complex.slitPlane)
+    (hN : ‖z.1‖≠‖z.2‖) : ContDiffAt ℝ ∞ (plumbingGE α β) z := by
+  have hρ1 : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.1‖) z := (contDiffAt_norm ℝ hz1).comp z contDiffAt_fst
+  have hρ2 : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.2‖) z := (contDiffAt_norm ℝ hz2).comp z contDiffAt_snd
+  let m := ‖z.1‖+‖z.2‖-2*normalRadius
+  let s := ‖z.1‖-‖z.2‖
+  have hne : m^2+3*s^2≠0 := by
+    have hs : s≠0 := sub_ne_zero.mpr hN
+    have hh : 0<s^2 := sq_pos_of_ne_zero hs
+    nlinarith [sq_nonneg m]
+  have hM := (hρ1.add hρ2).sub (contDiffAt_const (c := 2*normalRadius))
+  have hS := hρ1.sub hρ2
+  have hQ := ((hM.pow 2).add ((hS.pow 2).const_smul (3:ℝ))).sqrt hne
+  have hA := (ThreeStageSmoothAtlas.cda_argAt α ha).comp z contDiffAt_fst
+  have hB := (ThreeStageSmoothAtlas.cda_argAt β hb).comp z contDiffAt_snd
+  apply (contDiffAt_piLp 2).mpr
+  intro i
+  fin_cases i
+  · exact ((hM.const_smul (-2:ℝ)).add hQ).div_const 3
+  · exact hS
+  · exact hA.sub contDiffAt_const
+  · exact hB.sub contDiffAt_const
+
+theorem plumbing_fullPort_collision (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (u : plumbingDomain σ η) (p : fullPortSource (k,b))
+    (he : plumbingBlock sign k σ η α β u=fullPortMap sign (k,b) p) :
+    p.val=ThreeStageSmoothAtlas.portMap sign (k,b) (plumbingCoord α β u)+(FiniteKinkPorts.center (k,b),0) ∧
+    ThreeStageSmoothAtlas.patchCoord sign (k,b) p=plumbingCoord α β u := by
+  by_cases hd : portRadius≤dist p.val.1 (FiniteKinkPorts.center (k,b))
+  · rw [fullPortMap_out sign (k,b) p hd] at he
+    exfalso
+    apply ThreeStageSmoothAtlas.cell_ne_lower sign k (plumbingLocal sign k σ η α β u) ?_ ?_ _ he
+    · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).1‖<portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm]
+      change ‖(plumbingCoord α β u).1‖<portRadius
+      rw [(plumbingCoord_norms σ η α β u).1]
+      exact u.property.2.2.2.2.2.1
+    · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).2‖<portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm]
+      change ‖(plumbingCoord α β u).2‖<portRadius
+      rw [(plumbingCoord_norms σ η α β u).2]
+      exact u.property.2.2.2.2.2.2.2
+  · rw [fullPortMap_in sign (k,b) p (not_le.mp hd)] at he
+    have hq := (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign k).injective he
+    have hr := congrArg (fun q : GlobalSelfPlumbing.LocalPatch (sign k) => (ThreeStageSmoothAtlas.homeo sign k q : Ambient)) hq
+    dsimp only [plumbingLocal] at hr
+    simp only [Homeomorph.apply_symm_apply] at hr
+    change plumbingCoord α β u=ThreeStageSmoothAtlas.patchCoord sign (k,b) p at hr
+    have hp := ThreeStageSmoothAtlas.diskPoint_patchCoord sign (k,b) p.val
+    rw [← hr] at hp
+    exact ⟨hp.symm,hr.symm⟩
+
+theorem plumbingFE_sigma_smooth (α β : ℝ) (y : E4) (hy : y 1≠0) : ContDiffAt ℝ ∞ (plumbingFE α β) y := by
+  have h0 : ContDiffAt ℝ ∞ (fun y : E4 => y 0) y := by fun_prop
+  have h1 : ContDiffAt ℝ ∞ (fun y : E4 => y 1) y := by fun_prop
+  have hQ : ContDiffAt ℝ ∞ (fun y : E4 => Real.sqrt ((y 1)^2+(y 0)^2)) y := by
+    simpa only [add_comm] using ThreeStageSmoothAtlas.cda_sqrt_sum h1 h0 hy
+  have hr1 : ContDiffAt ℝ ∞ (fun y : E4 => collarRadius1 (y 0) (y 1)) y :=
+    (contDiffAt_const.add ((h1.add hQ).div_const 2)).sub h0
+  have hr2 : ContDiffAt ℝ ∞ (fun y : E4 => collarRadius2 (y 0) (y 1)) y :=
+    (contDiffAt_const.add ((h1.neg.add hQ).div_const 2)).sub h0
+  have hc := ThreeStageSmoothAtlas.contDiff_expI
+  unfold plumbingFE
+  fun_prop
+
+theorem plumbing_norm_difference (σ η α β : ℝ) (u : plumbingDomain σ η) :
+    ‖(plumbingCoord α β u).1‖-‖(plumbingCoord α β u).2‖=u.val.val 1 := by
+  rw [(plumbingCoord_norms σ η α β u).1,(plumbingCoord_norms σ η α β u).2]
+  unfold collarRadius1 collarRadius2
+  ring
+
+theorem plumbing_sigma_ne_of_annulus (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (u : plumbingDomain σ η) (p : fullPortSource (k,b))
+    (hAnn : normalRadius<dist p.val.1 (center (k,b)))
+    (he : ThreeStageSmoothAtlas.patchCoord sign (k,b) p=plumbingCoord α β u) : u.val.val 1≠0 := by
+  have hN := congrArg (fun z : Ambient => ‖z.1‖-‖z.2‖) he
+  rw [plumbing_norm_difference σ η α β u] at hN
+  have hnorm := p.property.2
+  rw [dist_eq_norm] at hAnn
+  cases b
+  · change ‖p.val.1-center (k,false)‖-‖p.val.2‖=u.val.val 1 at hN
+    intro h
+    rw [h] at hN
+    linarith
+  · change ‖KinkyPlumbing.planeTwist (sign k) p.val.2‖-‖KinkyPlumbing.planeTwist (sign k) (p.val.1-center (k,true))‖=u.val.val 1 at hN
+    rw [ThreeStageSmoothAtlas.norm_planeTwist,ThreeStageSmoothAtlas.norm_planeTwist] at hN
+    intro h
+    rw [h] at hN
+    linarith
+
+theorem port_full_annulus (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ κ : ℝ)
+    (hc : dist c (center a)=portRadius) (hκ0 : 0<κ) (hκ : κ<normalRadius)
+    (p : fullPortSource a) (hp : fullPortMap sign a p∈(portChart sign a c θ κ hc hκ0 hκ).source) :
+    normalRadius<dist p.val.1 (center a) := by
+  have hv := (portChart sign a c θ κ hc hκ0 hκ).map_source hp
+  rw [(portChart_topology sign a c θ κ hc hκ0 hκ).1] at hv
+  have he := fullPort_inverse_info sign a _ _ (portCoordinates sign a c θ κ hc hκ0 hκ).inverse p hp
+  rw [he]
+  exact hv.2.2.1
+
+end Poincare4D.SBase

@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsRimFaces.lean:55:4: error: `fun_prop` was unable to prove `ContDiffAt ℝ ∞
+  (fun y =>
+    ((outerRadius n - y.ofLp 0 / (2 * (rimDepthsE y).2)) • ThreeStageSmoothAtlas.expI (α + y.ofLp 2),
+      (normalRadius - (rimDepthsE y).2) • ThreeStageSmoothAtlas.expI (β + y.ofLp 3)))
+  y`
+
+Issues:
+  No theorems found for `Poincare4D.ThreeStageSmoothAtlas.expI` in order to prove `ContDiffAt ℝ ∞ (fun i0 => ThreeStageSmoothAtlas.expI i0) (α + y.ofLp 2)`
+  No theorems found for `Poincare4D.ThreeStageSmoothAtlas.expI` in order to prove `ContDiffAt ℝ ∞ (fun i => ThreeStageSmoothAtlas.expI (α + i.ofLp 2)) y`
+  Failed to prove necessary assumption `(√(y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2) - y.ofLp 1) / 2 ≠ 0` when applying theorem `Real.contDiffAt_sqrt`.
+  Failed to prove necessary assumption `(√(y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2) - y.ofLp 1) / 2 ≠ 0` when applying theorem `ContDiffAt.sqrt`.
+  Failed to prove necessary assumption `y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2 ≠ 0` when applying theorem `Real.contDiffAt_sqrt`.
+  Failed to prove necessary assumption `y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2 ≠ 0` when applying theorem `ContDiffAt.sqrt`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsRimFaces.lean:60:4: error: `fun_prop` was unable to prove `ContDiffAt ℝ ∞
+  (fun y =>
+    ((outerRadius n - (rimDepthsE y).1) • ThreeStageSmoothAtlas.expI (α + y.ofLp 2),
+      (normalRadius - y.ofLp 0 / (2 * (rimDepthsE y).1)) • ThreeStageSmoothAtlas.expI (β + y.ofLp 3)))
+  y`
+
+Issues:
+  Failed to prove necessary assumption `(√(y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2) + y.ofLp 1) / 2 ≠ 0` when applying theorem `Real.contDiffAt_sqrt`.
+  Failed to prove necessary assumption `(√(y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2) + y.ofLp 1) / 2 ≠ 0` when applying theorem `ContDiffAt.sqrt`.
+  Failed to prove necessary assumption `y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2 ≠ 0` when applying theorem `Real.contDiffAt_sqrt`.
+  Failed to prove necessary assumption `y.ofLp 1 ^ 2 + y.ofLp 0 ^ 2 ≠ 0` when applying theorem `ContDiffAt.sqrt`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsRimFaces.lean:67:60: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+α β : ℝ
+u : H4
+hm : 2 * (rimDepths u).1 * (rimDepths u).2 = (↑u).ofLp 0
+hp : 0 < if false = true then (rimDepths u).1 else (rimDepths u).2
+a✝ : (rimDepths u).1 * (2 * if false = true then (rimDepths u).1 else (rimDepths u).2) < (↑u).ofLp 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsRimFaces.lean:72:60: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+α β : ℝ
+u : H4
+hm : 2 * (rimDepths u).1 * (rimDepths u).2 = (↑u).ofLp 0
+hp : 0 < if true = true then (rimDepths u).1 else (rimDepths u).2
+a✝ : (rimDepths u).2 * (2 * if true = true then (rimDepths u).1 else (rimDepths u).2) < (↑u).ofLp 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsRimFaces.lean:98:96: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F y
+in the target expression
+  A.G (rimF n α β y) = (A.G ∘ F) y
+
+n : ℕ
+sign : Fin n → Bool
+η α β : ℝ
+hη0 : 0 < η
+hη : η < 1 / 16
+e : Chart sign
+A : OutsideCoordinates sign e
+F : E4 → Ambient
+hF :
+  ∀ y ∈ ↑(𝓡∂ 4).symm ⁻¹' (OpenPartialHomeomorph.symm (rootRimChart sign η α β hη0 hη) ≫ₕ e).source ∩ range ↑(𝓡∂ 4),
+    ContDiffAt ℝ ∞ F y ∧ F y = rimF n α β y
+R : Chart sign := rootRimChart sign η α β hη0 hη
+hs : ContDiffOn ℝ ∞ (A.G ∘ F) (↑(𝓡∂ 4).symm ⁻¹' (OpenPartialHomeomorph.symm R ≫ₕ e).source ∩ range ↑(𝓡∂ 4))
+y : E4
+hy : y ∈ ↑(𝓡∂ 4).symm ⁻¹' (OpenPartialHomeomorph.symm R ≫ₕ e).source ∩ range ↑(𝓡∂ 4)
+⊢ A.G (rimF n α β y) = (A.G ∘ F) y
+
+exit=1 killed=None peak_rss_kb=4180976 secs=12 run=068-SBaseBlockChartsRimFaces

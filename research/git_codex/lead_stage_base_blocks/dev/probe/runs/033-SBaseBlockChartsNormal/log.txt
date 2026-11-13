@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsNormal.lean:109:64: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.F ↑(↑e x)
+in the target expression
+  ∀ u ∈ e.target, (A.F ↑u).1 ∈ FiniteKinkAtlas.freeBase n
+
+n : ℕ
+sign : Fin n → Bool
+e : Chart sign
+A : OutsideCoordinates sign e
+hr : ∀ x ∈ e.source, x ∈ FiniteKinkBoundary.boundarySet sign ↔ (↑(↑e x)).ofLp 0 = 0
+hb : ∀ u ∈ e.target, (A.F ↑u).1 ∈ FiniteKinkAtlas.freeBase n
+x : Block sign
+hx : x ∈ e.source
+hnb : x ∉ FiniteKinkBoundary.boundarySet sign
+o : FiniteKinkPorts.Outside n
+hc : (↑o.1, ↑o.2) = A.F ↑(↑e x)
+he : x = FiniteKinkPlumbing.outsideInclusion sign o
+⊢ ↑o.1 ∈ FiniteKinkAtlas.freeBase n
+
+exit=1 killed=None peak_rss_kb=4129120 secs=58 run=033-SBaseBlockChartsNormal

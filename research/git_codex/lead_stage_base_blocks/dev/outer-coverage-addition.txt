@@ -1,0 +1,26 @@
+theorem root_outer_coverage (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside n)
+    (hb : ‖(o.1 : ℂ)‖ = outerRadius n) (hn : ‖(o.2 : ℂ)‖ < normalRadius) :
+    ∃ (α η : ℝ) (hη0 : 0 < η) (hη : η < 1/16),
+      FiniteKinkPlumbing.outsideInclusion sign o ∈ (rootOuterChart sign η α hη0 hη).source := by
+  let η : ℝ := 1/32
+  have hp : 0 < η := by norm_num [η]
+  have hl : η < 1/16 := by norm_num [η]
+  let α := argNear 0 (o.1 : ℂ)
+  let u : outerDomain η := ⟨⟨!₂[(0:ℝ),0,(o.2:ℂ).re,(o.2:ℂ).im],by simp⟩,
+    hp,by simpa using Real.pi_pos,hn⟩
+  refine ⟨α,η,hp,hl,?_⟩
+  rw [rootOuterChart,chartFrom_source]
+  refine ⟨u,?_⟩
+  apply congrArg (FiniteKinkPlumbing.outsideInclusion sign)
+  apply Prod.ext <;> apply Subtype.ext
+  · change (outerRadius n-0) • (Circle.exp (α+0) : ℂ) = (o.1 : ℂ)
+    simpa only [sub_zero,add_zero,hb,α,SmoothStageLead.argNear,ThreeStageSmoothAtlas.argAt] using
+      ThreeStageSmoothAtlas.norm_smul_argAt 0 (o.1 : ℂ)
+  · rfl
+
+theorem rootOuterChart_normal_compat (sign : Fin n → Bool) (η α : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (c : ℂ) (θ κ : ℝ) (hc : c ∈ FiniteKinkAtlas.freeBase n) (hκ0 : 0 < κ) (hκ : κ < normalRadius) :
+    Compat (rootOuterChart sign η α hη0 hη) (normalChart sign c θ κ hc hκ0 hκ) := by
+  have ht := normalChart_topology sign c θ κ hc hκ0 hκ
+  exact outside_coordinates_compat sign (rootOuterCoordinates sign η α hη0 hη)
+    (normalOutsideCoordinates sign c θ κ hκ _ ht.1 ht.2)

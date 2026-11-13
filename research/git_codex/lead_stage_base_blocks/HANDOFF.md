@@ -1,79 +1,66 @@
-# LEAD-CX-STAGE-BASE-A14 — BLOCKED / partial delivery
+# LEAD-CX-STAGE-BASE-A14 — final handoff to Claude
 
-Claude retains leadership. No new dispatch or change of route is requested.
-The original theorem, stageBaseTarget, full A4 and full A1 remain OPEN.
-Stopping at the unresolved boundary-chart proof under the non-interactive policy.
+2026-11-13. Status: **complete for the frozen raw-block A4 and A1 leaves**.
+No assigned frozen obligation remains open. The original Poincare theorem and
+`stageBaseTarget` remain INCOMPLETE; StageBase/SeamCollar assembly is not claimed.
 
-## Ready to reuse
+## Import and use
 
-- SBaseStatements: compiled/frozen exact raw-block targets; SHA in
-  STATEMENT_FREEZE.sha256. No target file outside this scope changed.
-- Poincare4D.SBase.a4_closed_geometry : A4ClosedGeometry (SBaseChild).
-- Poincare4D.SBase.a4_closed_coordinates : A4ClosedCoordinates (SBaseChild).
-- Poincare4D.SBase.a4_child_topology (SBaseChildOpen): forall finite signs and
-  delta>0, epsilon=min(delta/2,1/32), a literal childCoord-valued map, positive
-  depth open embeddings on every phase window INCLUDING norm(zeta)=delta,
-  exact corrected-mark trace at depth zero, strict-radius canonical chart
-  agreement, and child boundary iff norm(zeta)=delta.
-- SBaseBlockChartsPlumbing: exact collarRadialInv inverse, explicit plumbing
-  domain openness/nonemptiness and two-sheet boundary iff D=0.
+Import `SBaseBlockChartsFamily` for the completed raw-block obligations and
+`SBaseChildTransitions` for the explicit transition identities. The principal
+constants are:
 
-All FIVE official modules, including SBaseAudit, exit 0 without warnings.
-Receipts: build/SBaseStatements-001.json, SBaseChild-001.json,
-SBaseChildOpen-001.json, SBaseBlockChartsPlumbing-001.json, SBaseAudit-001.json.
-Audit: 99 owned constants; 57 theorems; closure 39523; only propext,
-Quot.sound and Classical.choice. It throws on unknown closure constants.
-Current source/snapshot/object/log/environment hashes were checked against
-receipts; see dev/SOURCE_RECEIPT_CHECK.json. Full report: REPORT.md.
+* `Poincare4D.SBase.a4_holds : Poincare4D.SBase.A4`
+* `Poincare4D.SBase.a1_holds : Poincare4D.SBase.A1`
+* `Poincare4D.SBase.a1_block_family : Poincare4D.SBase.A1BlockFamily`
+* `childChart`, `childChart_target`, `childChart_source`, `childChart_apply`,
+  `childChart_symm_apply`, `childChart_good`, `childChart_normal_compat`
+* `childF_coordinates`, `child_normal_coordinates`,
+  `child_normal_chart_transition`, `child_normal_chart_local_branch`
+* `BaseIndex`, `baseChart`, `baseChart_good`, `baseChart_compat`, `baseChart_covers`
 
-## Exact blocker and next proof
+All unqualified names in the last three bullets are in `Poincare4D.SBase`.
+The child target is the explicit half-space window from the brief. Its source
+is exactly the image of `childPiece ∩ phaseWindow`; the frozen evaluation
+formula and closed normal sheet are proved. The transition module gives the
+specified normal height/base and a fixed integer angle branch on each actual
+overlap neighborhood for every NormalChart.
 
-A4's final angular-sheet conjunct remains unproved. Construct a chart with
-explicit half-space target
+The A1 family contains outside normal, plumbing/concave corner, root outer,
+convex rim, and port charts. Every chart is GoodChart; every pair is Compat;
+coverage is of the literal finite-block boundarySet. No placeholder field,
+new axiom, or unproved side condition replaces these obligations.
 
-  u0 < delta,
-  |u1-tau0| < 1/4,
-  0 < u2 < epsilon,
-  |u3-theta0| < pi
+## Verification
 
-(where H4 already supplies u0>=0), whose inverse is childMap at
+All **19 current modules have official exit 0**, with no warnings. All 33
+official builds in this scope succeeded. The current receipt for every
+mathematical module is `build/<Module>-001.json`. The current audit receipt is
+`build/SBaseAudit-015.json`, exit 0.
 
-  q = (Complex.mk u1 u2, (delta-u0) * exp(i*u3)).
+The final throwing audit checks 671 owned constants, 504 theorems and a closure
+of 40,606 constants. Only Classical.choice, propext and Quot.sound occur.
+It checks exact A1/A4 theorem types, ownership/safety and unknown constants.
+`dev/verify_delivery.py` passed source/snapshot/object/log/environment hashes
+for every current module and the forbidden-token scan. Full receipt mapping
+is in REPORT.md and `dev/SOURCE_RECEIPT_CHECK.json`.
 
-The raw positive-depth open embedding is childMap_open, so the remaining
-chart topology can be reduced to the polar disk chart. A source candidate is
-Poincare4D.PlumbingCorner.radialWindow in the read-only supplier
-stable435/formal/Poincare4D/PlumbingRadialWindow.lean: it takes a nonnegative
-radial deficit and the full (-pi,pi) angle window into the closed disk as an
-open embedding. This supplier was READ, not copied, rebuilt or imported here.
-The inverse must evaluate exactly as frozen childChart_apply, and its source
-must be exactly the image of childPiece intersect phaseWindow.
+The statement freeze is unchanged:
+`a6f05ffef85c3c232bdfafeb5d5af70d2f0eb437b9387ca6ca87bf0dc554d0d7`.
+No module reached three failed official builds or fifteen failed probes.
+The largest failed-probe count is eight (plumbing chart construction).
+Compact family search timed out once; the final proof is explicit and passed.
+An audit probe saw a stale family probe object; the refreshed object and final
+expanded audits pass. All diagnostic runs remain archived in dev/probe/runs.
 
-Then prove GoodChart and Compat with every NormalChart. On an angular overlap,
-the forward transition to an A1 normal chart has coordinates
+## Remaining work belongs to assembly
 
-  normal height = (normalRadius/delta) * u0,
-  base = (outerRadius-u2) * exp(2*pi*i*u1),
-  normal angle = 2*pi*twist*u1 + u3
+Transport/restrict this raw-block family through the A5 Stage carrier and
+excision data, then instantiate the frozen StageBase/SeamCollar fields with
+their exact carrier maps. The field-oriented comments and domains remain in
+the accepted frozen SBaseStatements. No arbitrary StageBase compatibility is
+presumed. This handoff proves leaves and supplies integration inputs; it does
+not prove `stageBaseTarget` or `poincare_4d_topological`.
 
-with the locally constant integer branch adjustment for the chosen normal
-angle window. These formulas are guidance, NOT compiled transition proofs.
-Interior-only AmbientPatch.half has strictly positive height and cannot be
-substituted for the required boundary chart. No claim of childChart_base is
-made from canonical compatibility alone.
-
-A1: all six target Props remain uninhabited. The plumbing support is radial
-model geometry only, not an OpenPartialHomeomorph. Outside normal, root outer,
-convex rim and port charts still require construction plus GoodChart; the
-family also needs pairwise Compat and actual literal boundary coverage.
-The coverage source named FiniteBoundaryRegularCover.lean actually exports
-ActualFiniteBoundaryRegularCover.every_original_boundary_point, and proves
-coverage by topological charts plus closed ports, not the smooth atlas.
-A5 must still carry raw-block results to Stage and excise closed tubes and
-non-root outer faces. No StageBase or SeamCollar value is supplied.
-
-## Proof search accounting
-
-No failed official builds. Failed probes: Statements 1; Child 3; ChildOpen 2;
-Plumbing 2; Audit 1; separate lookups 2. All below the caps; final probes passed.
-No live compiler remains. Preserve all local source and archived probes.
+All writes were confined to this scope; no Git mutations, network, subagents,
+installs, environment edits or supplier edits were performed.

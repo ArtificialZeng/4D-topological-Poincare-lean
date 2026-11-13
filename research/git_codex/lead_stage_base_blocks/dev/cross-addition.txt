@@ -1,0 +1,106 @@
+theorem portChart_normal_compat (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius)
+    (d : ℂ) (φ κ : ℝ) (hκ : κ<normalRadius) (e : Chart sign) (he : NormalChart sign d φ κ e) :
+    Compat (portChart sign a c θ η hc hη0 hη) e :=
+  port_outside_compat sign a (portCoordinates sign a c θ η hc hη0 hη)
+    (normalOutsideCoordinates sign d φ κ hκ e he.1 he.2.1)
+
+theorem portChart_outer_compat (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius)
+    (κ α : ℝ) (hκ0 : 0<κ) (hκ : κ<1/16) :
+    Compat (portChart sign a c θ η hc hη0 hη) (rootOuterChart sign κ α hκ0 hκ) :=
+  port_outside_compat sign a (portCoordinates sign a c θ η hc hη0 hη) (rootOuterCoordinates sign κ α hκ0 hκ)
+
+theorem portDiskMap_ne_outer (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a)
+    (o : FiniteKinkPorts.Outside n) (hband : bandRadius n<‖(o.1:ℂ)‖) :
+    portDiskMap sign a p≠FiniteKinkPlumbing.outsideInclusion sign o := by
+  intro he
+  by_cases hd : portRadius≤dist p.val.1 (center a)
+  · rw [portDiskMap_out sign a p hd] at he
+    have hq := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective he
+    have hn := congrArg (fun q : FiniteKinkPorts.Outside n => ‖(q.1:ℂ)‖) hq
+    change ‖p.val.1‖=‖(o.1:ℂ)‖ at hn
+    rw [← hn] at hband
+    have ht := dist_triangle p.val.1 (center a) 0
+    rw [dist_zero_right,dist_zero_right] at ht
+    have hc := FiniteKinkPorts.norm_center_le a
+    unfold bandRadius outerRadius at hband
+    linarith [p.property.1]
+  · exact (portDiskMap_in_ne_lower sign a p (not_le.mp hd) o) he
+
+theorem portChart_rim_disjoint (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius)
+    (κ α β : ℝ) (hκ0 : 0<κ) (hκ : κ<1/16) :
+    Disjoint (portChart sign a c θ η hc hη0 hη).source (rootRimChart sign κ α β hκ0 hκ).source := by
+  rw [disjoint_left]
+  intro x hx hx'
+  rw [portChart,chartFrom_source] at hx
+  rw [rootRimChart,chartFrom_source] at hx'
+  obtain ⟨u,hu⟩ := hx
+  obtain ⟨v,hv⟩ := hx'
+  exact portDiskMap_ne_outer sign a (portToClosed a c θ η hη u) (rimOutside n κ α β hκ v)
+    (rimOutside_band κ α β hκ v) (hu.trans hv.symm)
+
+theorem portChart_rim_compat (sign : Fin n → Bool) (a : Label n) (c : ℂ) (θ η : ℝ)
+    (hc : dist c (center a)=portRadius) (hη0 : 0<η) (hη : η<normalRadius)
+    (κ α β : ℝ) (hκ0 : 0<κ) (hκ : κ<1/16) :
+    Compat (portChart sign a c θ η hc hη0 hη) (rootRimChart sign κ α β hκ0 hκ) :=
+  SmoothStageLead.compat_of_disjoint (portChart_rim_disjoint sign a c θ η hc hη0 hη κ α β hκ0 hκ)
+
+theorem portDiskMap_collision_label (sign : Fin n → Bool) (a b : Label n) (p : closedPortSource a) (q : closedPortSource b)
+    (he : portDiskMap sign a p=portDiskMap sign b q) : a=b := by
+  by_cases hp : portRadius≤dist p.val.1 (center a) <;> by_cases hq : portRadius≤dist q.val.1 (center b)
+  · rw [portDiskMap_out sign a p hp,portDiskMap_out sign b q hq] at he
+    have hh := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective he
+    have hb : p.val.1=q.val.1 := congrArg (fun o : FiniteKinkPorts.Outside n => (o.1:ℂ)) hh
+    by_contra hab
+    have hs := FiniteKinkPorts.center_separation a b hab
+    have ht := dist_triangle (center a) p.val.1 (center b)
+    rw [dist_comm (center a) p.val.1,hb] at ht
+    linarith [p.property.1,q.property.1]
+  · rw [portDiskMap_out sign a p hp] at he
+    exact False.elim ((portDiskMap_in_ne_lower sign b q (not_le.mp hq) _) he.symm)
+  · rw [portDiskMap_out sign b q hq] at he
+    exact False.elim ((portDiskMap_in_ne_lower sign a p (not_le.mp hp) _) he)
+  · rw [portDiskMap_in sign a p (not_le.mp hp),portDiskMap_in sign b q (not_le.mp hq)] at he
+    rcases a with ⟨k,s⟩
+    rcases b with ⟨l,t⟩
+    have hSig := (FiniteKinkPlumbing.isClosedEmbedding_localsInclusion sign).injective he
+    have hkl : k=l := congrArg Sigma.fst hSig
+    subst l
+    have hLoc := (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign k).injective he
+    have hCoord := congrArg (fun q : GlobalSelfPlumbing.LocalPatch (sign k) => (ThreeStageSmoothAtlas.homeo sign k q : Ambient)) hLoc
+    simp only [Homeomorph.apply_symm_apply] at hCoord
+    change ThreeStageSmoothAtlas.patchCoord sign (k,s) p=ThreeStageSmoothAtlas.patchCoord sign (k,t) q at hCoord
+    cases s <;> cases t
+    · rfl
+    · have hn := congrArg (fun z : Ambient => ‖z.1‖) hCoord
+      change ‖p.val.1-center (k,false)‖=‖KinkyPlumbing.planeTwist (sign k) q.val.2‖ at hn
+      rw [ThreeStageSmoothAtlas.norm_planeTwist] at hn
+      have hb : normalRadius<‖p.val.1-center (k,false)‖ := by simpa only [dist_eq_norm] using p.property.2.2
+      linarith [q.property.2.1]
+    · have hn := congrArg (fun z : Ambient => ‖z.2‖) hCoord
+      change ‖KinkyPlumbing.planeTwist (sign k) (p.val.1-center (k,true))‖=‖q.val.2‖ at hn
+      rw [ThreeStageSmoothAtlas.norm_planeTwist] at hn
+      have hb : normalRadius<‖p.val.1-center (k,true)‖ := by simpa only [dist_eq_norm] using p.property.2.2
+      linarith [q.property.2.1]
+    · rfl
+
+theorem portChart_different_disjoint (sign : Fin n → Bool) (a b : Label n) (hab : a≠b) (c d : ℂ) (θ φ η κ : ℝ)
+    (hc : dist c (center a)=portRadius) (hd : dist d (center b)=portRadius)
+    (hη0 : 0<η) (hκ0 : 0<κ) (hη : η<normalRadius) (hκ : κ<normalRadius) :
+    Disjoint (portChart sign a c θ η hc hη0 hη).source (portChart sign b d φ κ hd hκ0 hκ).source := by
+  rw [disjoint_left]
+  intro x hx hx'
+  rw [portChart,chartFrom_source] at hx hx'
+  obtain ⟨u,hu⟩ := hx
+  obtain ⟨v,hv⟩ := hx'
+  exact hab (portDiskMap_collision_label sign a b (portToClosed a c θ η hη u) (portToClosed b d φ κ hκ v) (hu.trans hv.symm))
+
+theorem portChart_all_compat (sign : Fin n → Bool) (a b : Label n) (c d : ℂ) (θ φ η κ : ℝ)
+    (hc : dist c (center a)=portRadius) (hd : dist d (center b)=portRadius)
+    (hη0 : 0<η) (hκ0 : 0<κ) (hη : η<normalRadius) (hκ : κ<normalRadius) :
+    Compat (portChart sign a c θ η hc hη0 hη) (portChart sign b d φ κ hd hκ0 hκ) := by
+  by_cases h : a=b
+  · subst b;exact portChart_compat sign a c d θ φ η κ hc hd hη0 hκ0 hη hκ
+  · exact SmoothStageLead.compat_of_disjoint (portChart_different_disjoint sign a b h c d θ φ η κ hc hd hη0 hκ0 hη hκ)

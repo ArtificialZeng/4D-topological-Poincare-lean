@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:453:106: error(lean.unknownIdentifier): Unknown constant `Prod.add_snd`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:454:6: error: 'change' tactic failed, pattern
+  ‖(plumbingCoord α β ↑u).2‖ < normalRadius
+is not definitionally equal to target
+  ‖(↑(plumbingCross σ η α β u) + (FiniteKinkPorts.center (k, false), 0)).2‖ < normalRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:457:89: error(lean.unknownIdentifier): Unknown constant `Prod.add_snd`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:458:6: error: 'change' tactic failed, pattern
+  ‖(KinkyPlumbing.planeTwist (sign k)) (plumbingCoord α β ↑u).1‖ < normalRadius
+is not definitionally equal to target
+  ‖(↑(KinkyPlumbing.signedSwap (sign k)) ↑(plumbingCross σ η α β u) + (FiniteKinkPorts.center (k, true), 0)).2‖ <
+    normalRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:453:119: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ThreeStageSmoothAtlas.portMap, Bool.false_eq_true, ↓reduceIte, ContinuousLinearMap.id_apply,
+    Prod.add_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:457:58: warning: This simp argument is unused:
+  KinkyPlumbing.signedSwap_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ThreeStageSmoothAtlas.portMap, ↓reduceIte, Prod.add_snd, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:457:102: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ThreeStageSmoothAtlas.portMap, ↓reduceIte, KinkyPlumbing.signedSwap_apply, Prod.add_snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4194176 secs=12 run=073-SBaseBlockChartsPlumbingChart

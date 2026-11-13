@@ -1,15 +1,28 @@
-import SBaseChildOpen
+import SBaseBlockChartsCross
+import SBaseBlockChartsFamily
+import SBaseChildTransitions
+import SBaseBlockChartsPortPlumbing
+import SBaseBlockChartsPlumbingCompat
+import SBaseBlockChartsRimFaces
 import SBaseBlockChartsPlumbing
 import Lean
 
-/-! Throwing audit. A4/A1 remain open. Exact smaller child results are checked
-against frozen Props, followed by full all-owned constant-closure inspection. -/
+/-! Throwing audit of exact frozen A4/A1 statements and every owned proof constant.
+The raw-block obligations do not assert Stage assembly or the Poincare theorem. -/
 noncomputable section
 set_option autoImplicit false
 namespace Poincare4D.SBaseAuditExact
 open Poincare4D.SBase
 open GlobalSelfPlumbing (normalRadius)
 open ThreeStageSmoothAtlas (collarRadius1 collarRadius2 collarRadialInv)
+theorem full_block : A1 := a1_holds
+theorem block_family : A1BlockFamily := a1_block_family
+theorem plumbing_charts : A1Plumbing := a1_plumbing
+theorem port_charts : A1Port := a1_port
+theorem root_rim : A1RootRim := a1_root_rim
+theorem root_outer : A1RootOuter := a1_root_outer
+theorem outside_normal : A1OutsideNormal := a1_outside_normal
+theorem full_child : A4 := a4_holds
 theorem closed_coordinates : A4ClosedCoordinates := a4_closed_coordinates
 theorem closed_geometry : A4ClosedGeometry := a4_closed_geometry
 theorem child_topology (n : ℕ) (sign : Fin n → Bool) (δ : ℝ) (hδ : 0 < δ) :
@@ -34,7 +47,7 @@ run_cmd do
     cmd := "/usr/bin/shasum", args := #["-a", "256", "-c", root ++ "/STATEMENT_FREEZE.sha256"], cwd := some root }
   unless check.exitCode == 0 do throwError "Statement freeze changed: {check.stdout} {check.stderr}"
   let env := (← getEnv).setExporting false
-  let modules : Array Name := #[`SBaseStatements, `SBaseChild, `SBaseChildOpen, `SBaseBlockChartsPlumbing]
+  let modules : Array Name := #[`SBaseStatements, `SBaseChild, `SBaseChildOpen, `SBaseChildChart, `SBaseChildCompat, `SBaseChildTransitions, `SBaseBlockChartsNormal, `SBaseBlockChartsOuter, `SBaseBlockChartsRim, `SBaseBlockChartsRimCompat, `SBaseBlockChartsRimFaces, `SBaseBlockChartsPorts, `SBaseBlockChartsPlumbingChart, `SBaseBlockChartsCross, `SBaseBlockChartsFamily, `SBaseBlockChartsPortPlumbing, `SBaseBlockChartsPlumbingCompat, `SBaseBlockChartsPlumbing]
   let mut owned : Array Name := #[]
   for m in modules do
     let mut found := false
@@ -75,20 +88,18 @@ run_cmd do
       | _ => pure ()
   unless axioms.size == 3 do throwError "Expected standard three axioms, found {axioms}"
   let ns := `Poincare4D.SBase
-  for (thm, target) in #[(ns ++ `a4_closed_coordinates, ns ++ `A4ClosedCoordinates),
-      (ns ++ `a4_closed_geometry, ns ++ `A4ClosedGeometry)] do
+  for (thm, target) in #[(ns ++ `a1_holds, ns ++ `A1), (ns ++ `a1_block_family, ns ++ `A1BlockFamily),
+      (ns ++ `a4_closed_coordinates, ns ++ `A4ClosedCoordinates),
+      (ns ++ `a4_closed_geometry, ns ++ `A4ClosedGeometry), (ns ++ `a4_holds, ns ++ `A4), (ns ++ `a1_outside_normal, ns ++ `A1OutsideNormal), (ns ++ `a1_root_outer, ns ++ `A1RootOuter), (ns ++ `a1_root_rim, ns ++ `A1RootRim), (ns ++ `a1_port, ns ++ `A1Port), (ns ++ `a1_plumbing, ns ++ `A1Plumbing)] do
     match env.find? thm with
     | some (.thmInfo v) =>
       unless v.type == mkConst target do throwError "Exact type mismatch: {thm}"
     | _ => throwError "Missing theorem {thm}"
-  let openTargets : Array Name := #[`A4, `A1, `A1OutsideNormal, `A1Plumbing,
-    `A1RootOuter, `A1RootRim, `A1Port, `A1BlockFamily]
-  for short in openTargets do
+  let targets : Array Name := #[`A1, `A1BlockFamily, `A4, `A1OutsideNormal,
+    `A1Plumbing, `A1RootOuter, `A1RootRim, `A1Port]
+  for short in targets do
     let target := ns ++ short
     match env.find? target with
     | some (.defnInfo v) => unless v.type.isProp do throwError "Not a named Prop: {target}"
     | _ => throwError "Missing target definition {target}"
-    for n in owned do
-      let some ci := env.find? n | throwError "UNKNOWN_OWNED_CONSTANT {n}"
-      if ci.type == mkConst target then throwError "Unexpected full-target inhabitant {n}"
-  logInfo m!"PASS: {owned.size} owned constants; {theorems} theorems; closure {seen.size}; axioms {axioms}. A4/A1 remain OPEN."
+  logInfo m!"PASS: {owned.size} owned constants; {theorems} theorems; closure {seen.size}; axioms {axioms}. A4 and A1 PROVED; stageBaseTarget remains OPEN."

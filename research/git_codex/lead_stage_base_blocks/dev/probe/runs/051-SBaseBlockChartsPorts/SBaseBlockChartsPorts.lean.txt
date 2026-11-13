@@ -1,0 +1,283 @@
+import SBaseBlockChartsRim
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Function Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.SBase
+open GlobalSelfPlumbing (Ambient Plane normalRadius portRadius)
+open FiniteKinkPorts (Label center outerRadius)
+open DifferentialGeometry.Topology
+open ThreeStageSmoothAtlas
+variable {n : ℕ}
+
+def closedPortSource (a : Label n) : Set Ambient :=
+  {p | dist p.1 (center a)<1/2 ∧ ‖p.2‖≤normalRadius ∧ normalRadius<dist p.1 (center a)}
+
+def portDiskMap (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a) : Block sign :=
+  if hd : portRadius≤dist (p:Ambient).1 (center a) then
+    FiniteKinkPlumbing.outsideInclusion sign
+      (⟨(p:Ambient).1,outside_mem hd p.property.1⟩,⟨(p:Ambient).2,mem_closedBall_zero_iff.mpr p.property.2.1⟩)
+  else FiniteKinkPlumbing.localInclusion sign a.1
+    ((homeo sign a.1).symm ⟨patchCoord sign a p,
+      patchCoord_mem_le sign a p.property.2.1 (not_le.mp hd).le⟩)
+
+theorem portDiskMap_out (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a)
+    (h : portRadius≤dist (p:Ambient).1 (center a)) :
+    portDiskMap sign a p = FiniteKinkPlumbing.outsideInclusion sign
+      (⟨(p:Ambient).1,outside_mem h p.property.1⟩,⟨(p:Ambient).2,mem_closedBall_zero_iff.mpr p.property.2.1⟩) := dite_eq_left h
+
+theorem portDiskMap_in (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a)
+    (h : dist (p:Ambient).1 (center a)<portRadius) :
+    portDiskMap sign a p = FiniteKinkPlumbing.localInclusion sign a.1
+      ((homeo sign a.1).symm ⟨patchCoord sign a p,patchCoord_mem_le sign a p.property.2.1 h.le⟩) :=
+  dite_eq_right (not_le.mpr h)
+
+theorem portDiskMap_le (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a)
+    (h : dist (p : Ambient).1 (center a) ≤ portRadius) :
+    portDiskMap sign a p = FiniteKinkPlumbing.localInclusion sign a.1
+      ((homeo sign a.1).symm ⟨patchCoord sign a p, patchCoord_mem_le sign a p.2.2.1 h⟩) := by
+  rcases h.lt_or_eq with h | h
+  · rw [portDiskMap_in sign a p h]
+  rw [portDiskMap_out sign a p h.ge]
+  let t : GlobalSelfPlumbing.Torus :=
+    (⟨(p : Ambient).1 - center a, mem_sphere_zero_iff_norm.mpr (by rw [← dist_eq_norm]; exact h)⟩,
+      ⟨(p : Ambient).2, mem_closedBall_zero_iff.mpr p.2.2.1⟩)
+  have ho : ((⟨(p : Ambient).1, outside_mem h.ge p.2.1⟩, ⟨(p : Ambient).2, mem_closedBall_zero_iff.mpr p.2.2.1⟩) :
+      FiniteKinkPorts.Outside n) = FiniteKinkPorts.outsidePort ⟨a, t⟩ := by
+    refine Prod.ext (Subtype.ext ?_) rfl
+    change (p : Ambient).1 = center a + ((p : Ambient).1 - center a)
+    rw [add_sub_cancel]
+  rw [ho, ← FiniteKinkPlumbing.port_coherence sign ⟨a, t⟩]
+  congr 1
+  apply (homeo sign a.1).injective
+  rw [Homeomorph.apply_symm_apply]
+  apply Subtype.ext
+  change KinkyPlumbing.closedRealization (sign a.1) _ (GlobalSelfPlumbing.localPorts (sign a.1) (a.2, t)) = _
+  rw [realization_localPorts]
+  show _ = patchCoord sign a p
+  unfold patchCoord portMap
+  split_ifs <;> rfl
+
+theorem closed_patchCoord_norms (sign : Fin n → Bool) (a : Label n) {p : Ambient}
+    (hw : ‖p.2‖≤normalRadius) (hb : dist p.1 (center a)<portRadius) :
+    ‖(patchCoord sign a p).1‖<portRadius ∧ ‖(patchCoord sign a p).2‖<portRadius := by
+  have hnp : normalRadius<portRadius := by norm_num
+  rw [dist_eq_norm] at hb
+  unfold patchCoord portMap
+  split_ifs
+  · change ‖KinkyPlumbing.planeTwist _ p.2‖<_ ∧ ‖KinkyPlumbing.planeTwist _ (p.1-center a)‖<_
+    rw [norm_planeTwist,norm_planeTwist]
+    exact ⟨hw.trans_lt hnp,hb⟩
+  · exact ⟨hb,hw.trans_lt hnp⟩
+
+theorem portDiskMap_in_ne_lower (sign : Fin n → Bool) (a : Label n) (p : closedPortSource a)
+    (h : dist (p : Ambient).1 (center a) < portRadius) (o : FiniteKinkPorts.Outside n) :
+    portDiskMap sign a p ≠ FiniteKinkPlumbing.outsideInclusion sign o := by
+  rw [portDiskMap_in sign a p h]
+  have hn := closed_patchCoord_norms sign a p.2.2.1 h
+  apply cell_ne_lower
+  · rw [realization_symm]; exact hn.1
+  · rw [realization_symm]; exact hn.2
+
+theorem portDiskMap_injective (sign : Fin n → Bool) (a : Label n) : Injective (portDiskMap sign a) := by
+  intro p q hpq
+  by_cases hp : portRadius ≤ dist (p : Ambient).1 (center a) <;>
+    by_cases hq : portRadius ≤ dist (q : Ambient).1 (center a)
+  · rw [portDiskMap_out sign a p hp, portDiskMap_out sign a q hq] at hpq
+    exact Subtype.ext (outsideCoords_eq ((FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective hpq))
+  · rw [portDiskMap_out sign a p hp] at hpq
+    exact absurd hpq.symm (portDiskMap_in_ne_lower sign a q (not_le.mp hq) _)
+  · rw [portDiskMap_out sign a q hq] at hpq
+    exact absurd hpq (portDiskMap_in_ne_lower sign a p (not_le.mp hp) _)
+  · rw [portDiskMap_in sign a p (not_le.mp hp), portDiskMap_in sign a q (not_le.mp hq)] at hpq
+    have h1 := (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign a.1).injective hpq
+    have h2 := congrArg (fun y : KinkyPlumbing.closedCrossSet normalRadius portRadius => portMap sign a (y : Ambient)) ((homeo sign a.1).symm.injective h1)
+    simp only [patchCoord, portMap_portMap] at h2
+    apply Subtype.ext
+    obtain ⟨e1, e2⟩ := Prod.ext_iff.mp h2
+    exact Prod.ext (sub_left_inj.mp e1) e2
+
+theorem continuous_portDiskMap (sign : Fin n → Bool) (a : Label n) : Continuous (portDiskMap sign a) := by
+  let s₁ : Set (closedPortSource a) := {p | portRadius ≤ dist (p : Ambient).1 (center a)}
+  let s₂ : Set (closedPortSource a) := {p | dist (p : Ambient).1 (center a) ≤ portRadius}
+  have hd : Continuous fun p : closedPortSource a => dist (p : Ambient).1 (center a) :=
+    (continuous_fst.comp continuous_subtype_val).dist continuous_const
+  have hs₁ : IsClosed s₁ := isClosed_le continuous_const hd
+  have hs₂ : IsClosed s₂ := isClosed_le hd continuous_const
+  have h₁ : ContinuousOn (portDiskMap sign a) s₁ := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : s₁.domRestrict (portDiskMap sign a) = fun p : s₁ => FiniteKinkPlumbing.outsideInclusion sign
+        (⟨(p.1 : Ambient).1, outside_mem p.2 p.1.2.1⟩,
+          ⟨(p.1 : Ambient).2, mem_closedBall_zero_iff.mpr p.1.2.2.1⟩) := by
+      funext p
+      exact portDiskMap_out sign a p.1 p.2
+    rw [this]
+    exact (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).continuous.comp
+      (((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _).prodMk
+        ((continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _))
+  have h₂ : ContinuousOn (portDiskMap sign a) s₂ := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : s₂.domRestrict (portDiskMap sign a) = fun p : s₂ => FiniteKinkPlumbing.localInclusion sign a.1
+        ((homeo sign a.1).symm ⟨patchCoord sign a (p.1 : Ambient),
+          patchCoord_mem_le sign a p.1.2.2.1 p.2⟩) := by
+      funext p
+      exact portDiskMap_le sign a p.1 p.2
+    rw [this]
+    exact (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign a.1).continuous.comp
+      ((homeo sign a.1).symm.continuous.comp
+        (((continuous_patchCoord sign a).comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _))
+  have hu : s₁ ∪ s₂ = univ :=
+    eq_univ_of_forall fun p => (le_total portRadius (dist (p : Ambient).1 (center a)) : _)
+  rw [← continuousOn_univ, ← hu]
+  exact h₁.union_of_isClosed h₂ hs₁ hs₂
+
+
+
+theorem closedPort_local_normal (sign : Fin n → Bool) (a : Label n) (q : GlobalSelfPlumbing.LocalPatch (sign a.1))
+    (h : normalRadius<dist (diskPoint sign a q).1 (center a)) : ‖(diskPoint sign a q).2‖≤normalRadius := by
+  have hc : patchCoord sign a (diskPoint sign a q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius := by
+    rw [patchCoord_diskPoint]
+    exact (homeo sign a.1 q).property
+  rw [dist_eq_norm] at h
+  unfold patchCoord portMap at hc
+  split_ifs at hc
+  · change (‖KinkyPlumbing.planeTwist _ (diskPoint sign a q).2‖≤portRadius ∧
+      ‖KinkyPlumbing.planeTwist _ ((diskPoint sign a q).1-center a)‖≤normalRadius) ∨
+      (‖KinkyPlumbing.planeTwist _ (diskPoint sign a q).2‖≤normalRadius ∧
+      ‖KinkyPlumbing.planeTwist _ ((diskPoint sign a q).1-center a)‖≤portRadius) at hc
+    simp only [norm_planeTwist] at hc
+    rcases hc with hc|hc
+    · exact False.elim (not_le_of_gt h hc.2)
+    · exact hc.1
+  · change (‖(diskPoint sign a q).1-center a‖≤portRadius ∧ ‖(diskPoint sign a q).2‖≤normalRadius) ∨
+      (‖(diskPoint sign a q).1-center a‖≤normalRadius ∧ ‖(diskPoint sign a q).2‖≤portRadius) at hc
+    rcases hc with hc|hc
+    · exact hc.2
+    · exact False.elim (not_le_of_gt h hc.1)
+
+theorem closedPort_local_preimage_open (sign : Fin n → Bool) (a : Label n) (U : Set Ambient) (hU : IsOpen U) :
+    IsOpen (diskPoint sign a ⁻¹' (U ∩ closedPortSource a)) := by
+  have hd : Continuous (fun q : GlobalSelfPlumbing.LocalPatch (sign a.1) => dist (diskPoint sign a q).1 (center a)) :=
+    (continuous_fst.comp (continuous_diskPoint sign a)).dist continuous_const
+  have he : diskPoint sign a ⁻¹' (U ∩ closedPortSource a) =
+      diskPoint sign a ⁻¹' U ∩ {q | dist (diskPoint sign a q).1 (center a)<1/2 ∧ normalRadius<dist (diskPoint sign a q).1 (center a)} := by
+    ext q
+    constructor
+    · rintro ⟨h1,h2⟩
+      exact ⟨h1,h2.1,h2.2.2⟩
+    · rintro ⟨h1,h2,h3⟩
+      exact ⟨h1,h2,closedPort_local_normal sign a q h3,h3⟩
+  rw [he]
+  exact (hU.preimage (continuous_diskPoint sign a)).inter
+    ((isOpen_lt hd continuous_const).inter (isOpen_lt continuous_const hd))
+
+theorem closedPort_outside_preimage_open (a : Label n) (U : Set Ambient) (hU : IsOpen U) :
+    IsOpen ((fun o : FiniteKinkPorts.Outside n => ((o.1:ℂ),(o.2:ℂ))) ⁻¹' (U ∩ closedPortSource a)) := by
+  have hd : Continuous (fun o : FiniteKinkPorts.Outside n => dist (o.1:ℂ) (center a)) :=
+    (continuous_subtype_val.comp continuous_fst).dist continuous_const
+  have he : (fun o : FiniteKinkPorts.Outside n => ((o.1:ℂ),(o.2:ℂ))) ⁻¹' (U ∩ closedPortSource a) =
+      outsideCoords ⁻¹' U ∩ {o | dist (o.1:ℂ) (center a)<1/2 ∧ normalRadius<dist (o.1:ℂ) (center a)} := by
+    ext o
+    constructor
+    · rintro ⟨h1,h2⟩
+      exact ⟨h1,h2.1,h2.2.2⟩
+    · rintro ⟨h1,h2,h3⟩
+      exact ⟨h1,h2,mem_closedBall_zero_iff.mp o.2.property,h3⟩
+  rw [he]
+  exact (hU.preimage continuous_outsideCoords).inter ((isOpen_lt hd continuous_const).inter (isOpen_lt continuous_const hd))
+
+theorem isOpenMap_portDiskMap (sign : Fin n → Bool) (a : Label n) : IsOpenMap (portDiskMap sign a) := by
+  intro S hS
+  obtain ⟨S', hS', rfl⟩ := isOpen_induced_iff.mp hS
+  apply (isQuotientMap_adjunctionMk (FiniteKinkPlumbing.localPorts sign)
+    FiniteKinkPorts.outsidePort).isCoinducing.isOpen_preimage.mp
+  rw [isOpen_sum_iff]
+  constructor
+  · rw [isOpen_sigma_iff]
+    intro k
+    by_cases hk : k = a.1
+    · subst hk
+      have he : (fun q : GlobalSelfPlumbing.LocalPatch (sign a.1) => (⟨a.1, q⟩ : FiniteKinkPlumbing.LocalPatches sign)) ⁻¹'
+          (Sum.inl ⁻¹' (adjunctionMk (FiniteKinkPlumbing.localPorts sign) FiniteKinkPorts.outsidePort ⁻¹'
+            (portDiskMap sign a '' (Subtype.val ⁻¹' S')))) = diskPoint sign a ⁻¹' (S' ∩ closedPortSource a) := by
+        ext q
+        simp only [mem_preimage, mem_image]
+        constructor
+        · rintro ⟨p, hp, he⟩
+          change portDiskMap sign a p = FiniteKinkPlumbing.localInclusion sign a.1 q at he
+          by_cases hd : dist (p : Ambient).1 (center a) ≤ portRadius
+          · rw [portDiskMap_le sign a p hd] at he
+            have hq := (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign a.1).injective he
+            subst hq
+            have : diskPoint sign a ((homeo sign a.1).symm ⟨patchCoord sign a p, patchCoord_mem_le sign a p.2.2.1 hd⟩) =
+                (p : Ambient) := by
+              unfold diskPoint
+              rw [Homeomorph.apply_symm_apply]
+              exact diskPoint_patchCoord sign a p
+            rw [this]
+            exact ⟨hp, p.2⟩
+          · rw [portDiskMap_out sign a p (le_of_lt (not_le.mp hd))] at he
+            obtain ⟨b, hb⟩ := lower_eq_cell sign a.1 q _ he
+            have hl := label_eq_of_close p.2.1 hb
+            rw [← hl] at hb
+            exact absurd hb.le hd
+        · rintro ⟨hq, hqs⟩
+          refine ⟨⟨diskPoint sign a q, hqs⟩, hq, ?_⟩
+          change portDiskMap sign a ⟨diskPoint sign a q, hqs⟩ = FiniteKinkPlumbing.localInclusion sign a.1 q
+          rw [portDiskMap_le sign a _ (diskPoint_dist sign a q)]
+          congr 1
+          apply (homeo sign a.1).injective
+          rw [Homeomorph.apply_symm_apply]
+          exact Subtype.ext (patchCoord_diskPoint sign a q)
+      rw [he]
+      exact closedPort_local_preimage_open sign a S' hS'
+    · have he : (fun q : GlobalSelfPlumbing.LocalPatch (sign k) => (⟨k, q⟩ : FiniteKinkPlumbing.LocalPatches sign)) ⁻¹'
+          (Sum.inl ⁻¹' (adjunctionMk (FiniteKinkPlumbing.localPorts sign) FiniteKinkPorts.outsidePort ⁻¹'
+            (portDiskMap sign a '' (Subtype.val ⁻¹' S')))) = ∅ := by
+        ext q
+        simp only [mem_preimage, mem_image, mem_empty_iff_false, iff_false, not_exists, not_and]
+        intro p _ he
+        change portDiskMap sign a p = FiniteKinkPlumbing.localInclusion sign k q at he
+        by_cases hd : dist (p : Ambient).1 (center a) ≤ portRadius
+        · rw [portDiskMap_le sign a p hd] at he
+          have := (FiniteKinkPlumbing.isClosedEmbedding_localsInclusion sign).injective he
+          exact hk (congrArg Sigma.fst this).symm
+        · rw [portDiskMap_out sign a p (le_of_lt (not_le.mp hd))] at he
+          obtain ⟨b, hb⟩ := lower_eq_cell sign k q _ he
+          have hl := label_eq_of_close p.2.1 hb
+          exact hk (congrArg Prod.fst hl).symm
+      rw [he]
+      exact isOpen_empty
+  · have he : Sum.inr ⁻¹' (adjunctionMk (FiniteKinkPlumbing.localPorts sign) FiniteKinkPorts.outsidePort ⁻¹'
+        (portDiskMap sign a '' (Subtype.val ⁻¹' S'))) =
+        (fun o : FiniteKinkPorts.Outside n => ((o.1 : Plane), (o.2 : Plane))) ⁻¹' (S' ∩ closedPortSource a) := by
+      ext o
+      simp only [mem_preimage, mem_image]
+      constructor
+      · rintro ⟨p, hp, he⟩
+        change portDiskMap sign a p = FiniteKinkPlumbing.outsideInclusion sign o at he
+        by_cases hd : portRadius ≤ dist (p : Ambient).1 (center a)
+        · rw [portDiskMap_out sign a p hd] at he
+          have := outsideCoords_eq ((FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective he)
+          rw [← this]
+          exact ⟨hp, p.2⟩
+        · exact absurd he (portDiskMap_in_ne_lower sign a p (not_le.mp hd) o)
+      · rintro ⟨ho, hos⟩
+        refine ⟨⟨_, hos⟩, ho, ?_⟩
+        have hd : portRadius ≤ dist (o.1 : Plane) (center a) := by
+          have := o.1.2.2
+          rw [mem_iUnion, not_exists] at this
+          exact not_lt.mp (this a)
+        change portDiskMap sign a ⟨_, hos⟩ = FiniteKinkPlumbing.outsideInclusion sign o
+        rw [portDiskMap_out sign a _ hd]
+    rw [he]
+    exact closedPort_outside_preimage_open a S' hS'
+
+theorem isOpenEmbedding_portDiskMap (sign : Fin n → Bool) (a : Label n) : IsOpenEmbedding (portDiskMap sign a) :=
+  IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_portDiskMap sign a)
+    (portDiskMap_injective sign a) (isOpenMap_portDiskMap sign a)
+
+
+end Poincare4D.SBase

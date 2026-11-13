@@ -48,10 +48,17 @@ coverage by topological charts and closed ports, not smooth compatibility.
 The raw child_base_mem theorem allows arbitrary phases and nonnegative depth
 below 1/16; the outside-arc proof does not cover the closed normal sheet.
 
-## Final checkpoint
+## Final checkpoint (continuation completed, 2026-11-13)
 
-Five official modules exit 0. Statements frozen; A4 child topology and closed
-normal-disk geometry proved; A1 plumbing model lemmas proved. Full A4/A1 remain
-OPEN at boundary chart construction and smooth compatibility. SBaseAudit
-passes all-owned/throwing-closure checks (99 constants, closure 39523, std3).
-Status BLOCKED / partial under the non-interactive policy; see HANDOFF.md.
+The frozen raw-block `A4` and `A1` statements are proved by `a4_holds` and
+`a1_holds`. The A1 family proves all 25 compatibility cases and literal boundary
+coverage. The child angular chart uses the importable PlumbingRadialWindow
+supplier; supplemental proved identities expose the height/base and a fixed
+integer angle branch for every NormalChart overlap.
+
+All 19 current modules have official exit 0, with no warnings. Final throwing
+audit `SBaseAudit-015` passes: 671 owned constants, 504 theorems, closure 40606,
+std3 only. The statement SHA is unchanged. Receipt/hash verification passes;
+see REPORT.md, HANDOFF.md and dev/SOURCE_RECEIPT_CHECK.json. No strike cap was
+reached. Stage carrier transport, excision and assembly remain separate; the
+original Poincare theorem and stageBaseTarget remain INCOMPLETE.

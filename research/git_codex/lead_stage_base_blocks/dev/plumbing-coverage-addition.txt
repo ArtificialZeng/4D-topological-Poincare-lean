@@ -1,0 +1,54 @@
+theorem plumbing_boundary_coverage (sign : Fin n → Bool) (k : Fin n) (q : GlobalSelfPlumbing.LocalPatch (sign k))
+    (hb : FiniteKinkPlumbing.localInclusion sign k q∈FiniteKinkBoundary.boundarySet sign)
+    (hR1 : ‖(KinkyPlumbing.closedRealization (sign k) (by norm_num : normalRadius≤portRadius) q).1‖<portRadius)
+    (hR2 : ‖(KinkyPlumbing.closedRealization (sign k) (by norm_num : normalRadius≤portRadius) q).2‖<portRadius) :
+    ∃ (σ η α β : ℝ) (hσ : |σ|<portRadius-normalRadius) (hη : 0<η),
+      FiniteKinkPlumbing.localInclusion sign k q∈(plumbingChart sign k σ η α β hσ hη).source := by
+  let z : Cross := ThreeStageSmoothAtlas.homeo sign k q
+  have h1 : normalRadius≤‖z.val.1‖ := by
+    by_contra h
+    exact ((ThreeStageSmoothAtlas.localInclusion_interior_iff sign k q).mpr (Or.inl (lt_of_not_ge h))) hb
+  have h2 : normalRadius≤‖z.val.2‖ := by
+    by_contra h
+    exact ((ThreeStageSmoothAtlas.localInclusion_interior_iff sign k q).mpr (Or.inr (lt_of_not_ge h))) hb
+  have hR1' : ‖z.val.1‖<portRadius := hR1
+  have hR2' : ‖z.val.2‖<portRadius := hR2
+  have hmin : ‖z.val.1‖≤normalRadius ∨ ‖z.val.2‖≤normalRadius := by
+    rcases z.property with h|h
+    · exact Or.inr h.2
+    · exact Or.inl h.1
+  have hD := ThreeStageSmoothAtlas.collarRadialInv_nonneg hmin
+  have hRad := ThreeStageSmoothAtlas.collarRadius_radialInv ‖z.val.1‖ ‖z.val.2‖
+  have hD0 : (collarRadialInv ‖z.val.1‖ ‖z.val.2‖).2=0 :=
+    (plumbing_both_boundary_iff _ _ hD).mp (by rw [hRad.1,hRad.2];exact ⟨h1,h2⟩)
+  let σ := (collarRadialInv ‖z.val.1‖ ‖z.val.2‖).1
+  have hσ : |σ|<portRadius-normalRadius := by
+    change |‖z.val.1‖-‖z.val.2‖|<portRadius-normalRadius
+    rw [abs_lt]
+    constructor <;> linarith
+  let η : ℝ := 1/32
+  have hη : 0<η := by norm_num [η]
+  let α := argNear 0 z.val.1
+  let β := argNear 0 z.val.2
+  have hp1 : 0<‖z.val.1‖ := lt_of_lt_of_le (by norm_num [normalRadius]) h1
+  have hp2 : 0<‖z.val.2‖ := lt_of_lt_of_le (by norm_num [normalRadius]) h2
+  have he1 : ‖z.val.1‖ • (Circle.exp α:ℂ)=z.val.1 := by
+    simpa only [α,SmoothStageLead.argNear,ThreeStageSmoothAtlas.argAt] using ThreeStageSmoothAtlas.norm_smul_argAt 0 z.val.1
+  have he2 : ‖z.val.2‖ • (Circle.exp β:ℂ)=z.val.2 := by
+    simpa only [β,SmoothStageLead.argNear,ThreeStageSmoothAtlas.argAt] using ThreeStageSmoothAtlas.norm_smul_argAt 0 z.val.2
+  have hs1 : z.val.1*(Circle.exp (-α):ℂ)∈Complex.slitPlane := by
+    have h := polar_slit (a := α) (c := α) hp1 (by simpa using Real.pi_pos)
+    simpa only [he1] using h
+  have hs2 : z.val.2*(Circle.exp (-β):ℂ)∈Complex.slitPlane := by
+    have h := polar_slit (a := β) (c := β) hp2 (by simpa using Real.pi_pos)
+    simpa only [he2] using h
+  let Z : plumbingImage σ η α β := ⟨z,hp1,hR1',hp2,hR2',hs1,hs2,by rw [hD0];exact hη,
+    by change |σ-σ|<η;simpa using hη⟩
+  let u := (plumbingHomeo σ η α β).symm Z
+  have hu : plumbingCross σ η α β u=z := congrArg Subtype.val ((plumbingHomeo σ η α β).apply_symm_apply Z)
+  refine ⟨σ,η,α,β,hσ,hη,?_⟩
+  rw [plumbingChart_source]
+  refine ⟨u,?_⟩
+  change FiniteKinkPlumbing.localInclusion sign k ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))=_
+  rw [hu]
+  exact congrArg (FiniteKinkPlumbing.localInclusion sign k) ((ThreeStageSmoothAtlas.homeo sign k).symm_apply_apply q)
