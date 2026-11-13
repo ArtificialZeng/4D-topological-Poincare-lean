@@ -1,0 +1,60 @@
+def Poincare4D.BoundaryCompatibleSeed.height.{u} : {P : Type u} →
+  [inst : TopologicalSpace P] → (U : Opens P) → ↑(BoundaryCompatibleSeed.W U) → ℝ :=
+fun {P} [TopologicalSpace P] U z => ↑(↑z).2
+@openSubtypePartialDiffeomorph : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          (I : ModelWithCorners ℝ E H) →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (U : Opens M) → Nonempty ↥U → PartialDiffeomorph I I (↥U) M ∞
+@openSubtypePartialDiffeomorph_target : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {H : Type u_2} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (U : Opens M) (hU : Nonempty ↥U), (openSubtypePartialDiffeomorph I U hU).target = ↑U
+@openSubtypePartialDiffeomorph_source : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {H : Type u_2} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (U : Opens M) (hU : Nonempty ↥U), (openSubtypePartialDiffeomorph I U hU).source = univ
+@ContMDiff.subtypeVal_comp_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] {E' : Type u_5}
+  [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_7 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_8 : TopologicalSpace M'] [inst_9 : ChartedSpace H M]
+  [inst_10 : ChartedSpace H' M'] (U : Opens M') (f : M → ↥U), ContMDiff I I' ∞ (Subtype.val ∘ f) ↔ ContMDiff I I' ∞ f
+@contMDiff_subtype_val : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {n : ℕ∞ω}
+  {U : Opens M}, ContMDiff I I n Subtype.val
+@mfderiv_subtypeVal_Icc_one : ∀ {x y : ℝ} [h : Fact (x < y)] (z : ↑(Icc x y)), (mfderiv% Subtype.val z) 1 = 1
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P2.lean:23:16: error: Ambiguous term
+  W
+Possible interpretations:
+  ↑(BoundaryCompatibleSeed.W U) : Type
+  
+  ↑(Section10Skeleton.W U) : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P2.lean:23:16: error: Ambiguous term
+  W
+Possible interpretations:
+  ↑(BoundaryCompatibleSeed.W U) : Type
+  
+  ↑(Section10Skeleton.W U) : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P2.lean:24:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (EuclideanSpace ℝ (Fin 1)) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  EuclideanSpace ℝ (Fin 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P2.lean:24:87: error: unsolved goals
+case «0»
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+u : EuclideanSpace ℝ (Fin 1)
+⊢ u.ofLp 0 = u.ofLp 0 * (sorry ()).ofLp 0
+
+exit=1 killed=None peak_rss_kb=4206912 secs=19 run=003-P2

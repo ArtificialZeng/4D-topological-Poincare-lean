@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P1.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `height`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P1.lean:13:7: error(lean.unknownIdentifier): Unknown constant `height`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P1.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `openSubtypePartialDiffeomorph`
+@DifferentialGeometry.VectorField.isInvertible_mfderiv_partialDiffeomorph : ∀ {𝕜 : Type u_1}
+  [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace H M] {F : Type u_5} [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F] {G : Type u_6}
+  [inst_8 : TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace G N] {n : ℕ∞ω} (f : PartialDiffeomorph I J M N n),
+  n ≠ 0 → ∀ {x : M}, x ∈ f.source → (mfderiv% ↑f.toPartialEquiv x).IsInvertible
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P1.lean:16:8: warning: `mfderiv_subtype_coe_Icc_one` has been deprecated: Use `mfderiv_subtypeVal_Icc_one` instead
+
+Hint: Replace the deprecated name:
+  m̵f̵d̵e̵r̵i̵v̵_̵s̵u̵b̵t̵y̵p̵e̵_̵c̵o̵e̵_̵I̵c̵c̵_̵o̵n̵e̵m̲f̲d̲e̲r̲i̲v̲_̲s̲u̲b̲t̲y̲p̲e̲V̲a̲l̲_̲I̲c̲c̲_̲o̲n̲e̲
+@mfderiv_subtype_coe_Icc_one : ∀ {x y : ℝ} [h : Fact (x < y)] (z : ↑(Icc x y)), (mfderiv% Subtype.val z) 1 = 1
+@contMDiff_subtypeVal_Icc : ∀ {x y : ℝ} [h : Fact (x < y)] {n : ℕ∞ω}, ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) n fun z => ↑z
+@neatLevelTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P] (U : Opens P),
+  neatLevelTarget U
+@NativeBoundaryFlow.exists_capped_complete_solution_family : ∀ {P : Type u_1} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] (U : Opens P)
+  (V : (z : ↑(CappedCylinder ↑U)) → TangentSpace (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) z),
+  (ContMDiff (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)).tangent ∞ fun z => ⟨z, V z⟩) →
+    NativeFlow.TangentToEnds U V → IsCompact (tsupport V) → NativeBoundaryFlow.HasNativeCompleteSolutionFamily U V
+structure PartialDiffeomorph.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] (I : ModelWithCorners 𝕜 E H₁)
+  (J : ModelWithCorners 𝕜 F H₂) (M : Type u_8) [TopologicalSpace M] [ChartedSpace H₁ M] (N : Type u_9)
+  [TopologicalSpace N] [ChartedSpace H₂ N] (n : ℕ∞ω) : Type (max u_8 u_9)
+number of parameters: 21
+parents:
+  PartialDiffeomorph.toPartialEquiv : PartialEquiv M N
+fields:
+  PartialEquiv.toFun : M → N
+  PartialEquiv.invFun : N → M
+  PartialEquiv.source : Set M
+  PartialEquiv.target : Set N
+  PartialEquiv.map_source' : ∀ ⦃x : M⦄, x ∈ self.source → ↑self.toPartialEquiv x ∈ self.target
+  PartialEquiv.map_target' : ∀ ⦃x : N⦄, x ∈ self.target → self.invFun x ∈ self.source
+  PartialEquiv.left_inv' : ∀ ⦃x : M⦄, x ∈ self.source → self.invFun (↑self.toPartialEquiv x) = x
+  PartialEquiv.right_inv' : ∀ ⦃x : N⦄, x ∈ self.target → ↑self.toPartialEquiv (self.invFun x) = x
+  PartialDiffeomorph.open_source : IsOpen[inst✝³] self.source
+  PartialDiffeomorph.open_target : IsOpen[inst✝¹] self.target
+  PartialDiffeomorph.contMDiffOn_toFun : ContMDiffOn I J n (↑self.toPartialEquiv) self.source
+  PartialDiffeomorph.contMDiffOn_invFun : ContMDiffOn J I n self.invFun self.target
+constructor:
+  PartialDiffeomorph.mk.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5}
+    [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁}
+    {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M] {N : Type u_9}
+    [TopologicalSpace N] [ChartedSpace H₂ N] {n : ℕ∞ω} (toPartialEquiv : PartialEquiv M N)
+    (open_source : IsOpen toPartialEquiv.source) (open_target : IsOpen toPartialEquiv.target)
+    (contMDiffOn_toFun : ContMDiffOn I J n (↑toPartialEquiv) toPartialEquiv.source)
+    (contMDiffOn_invFun : ContMDiffOn J I n toPartialEquiv.invFun toPartialEquiv.target) : PartialDiffeomorph I J M N n
+field notation resolution order:
+  PartialDiffeomorph, PartialEquiv
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P1.lean:21:8: error(lean.unknownIdentifier): Unknown identifier `openSubtypePartialDiffeomorph_target`
+def Poincare4D.ProperCobordism.bottom.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(X, ↑(CappedCylinder U)) :=
+fun {X} [TopologicalSpace X] U => { toFun := fun x => ⟨(x, 0), ⋯⟩, continuous_toFun := ⋯ }
+def Poincare4D.ProperCobordism.top.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(↑U, ↑(CappedCylinder U)) :=
+fun {X} [TopologicalSpace X] U => { toFun := fun x => ⟨(↑x, 1), ⋯⟩, continuous_toFun := ⋯ }
+def Poincare4D.ProperCobordism.CappedCylinder.{u} : {X : Type u} → Set X → Set (X × ↑unitInterval) :=
+fun {X} U => {z | z.2 < 1 ∨ z.1 ∈ U}
+@RegularSlabFields.exists_interior_local_field : ∀ {E : Type u_1} {H : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace X]
+  [inst_4 : ChartedSpace H X] (I : ModelWithCorners ℝ E H) [inst_5 : IsManifold I ∞ X] (g : X → ℝ),
+  ContMDiff I 𝓘(ℝ, ℝ) ∞ g →
+    ∀ (x : X),
+      I.IsInteriorPoint x →
+        ¬Morse.IsCriticalPointAt I g x →
+          ∃ O,
+            x ∈ O ∧
+              IsOpen O ∧
+                O ⊆ ModelWithCorners.interior X ∧
+                  ∃ V,
+                    ContMDiffOn I I.tangent ∞ (fun y => ⟨y, V y⟩) O ∧
+                      ∀ y ∈ O, (NormedSpace.fromTangentSpace (g y)) ((mfderiv% g y) (V y)) = -1
+@RegularSlabFields.exists_local_horizontal_transport : ∀ {P : Type u_1} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {E : Type u_2} {H : Type u_3} {X : Type u_4}
+  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] [inst_5 : TopologicalSpace H] [inst_6 : TopologicalSpace X]
+  [inst_7 : ChartedSpace H X] {J : ModelWithCorners ℝ E H} [inst_8 : IsManifold J ∞ X]
+  (e : PartialDiffeomorph (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) J (P × ↑unitInterval) X ∞) (g height : X → ℝ) (f : P → ℝ),
+  ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f →
+    ∀ (r : ↑unitInterval → ℝ),
+      ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ r →
+        ∀ (N : Set X),
+          IsOpen N →
+            (∀ q ∈ e.source, ↑e.toPartialEquiv q ∈ N → g (↑e.toPartialEquiv q) = f q.1 + r q.2) →
+              (∀ q ∈ e.source, height (↑e.toPartialEquiv q) = ↑q.2) →
+                ∀ x ∈ e.target,
+                  x ∈ N →
+                    ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f (↑e.symm.toPartialEquiv x).1 →
+                      ∃ O,
+                        x ∈ O ∧
+                          IsOpen O ∧
+                            O ⊆ N ∩ e.target ∧
+                              ∃ V,
+                                ContMDiffOn J J.tangent ∞ (fun y => ⟨y, V y⟩) O ∧
+                                  (∀ y ∈ O, (NormedSpace.fromTangentSpace (g y)) ((mfderiv% g y) (V y)) = -1) ∧
+                                    ∀ y ∈ O, (NormedSpace.fromTangentSpace (height y)) ((mfderiv% height y) (V y)) = 0
+@hc_uniform_capped_flow : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (V : (w : ↑(W U)) → TangentSpace nativeModel w),
+  (ContMDiff nativeModel nativeModel.tangent ∞ fun w => ⟨w, V w⟩) →
+    NativeFlow.TangentToEnds U V →
+      IsCompact (tsupport V) →
+        ∀ (K : Set ↑(W U)),
+          IsCompact K →
+            ∃ R,
+              IsOpen R ∧
+                K ⊆ R ∧
+                  ∃ ε,
+                    0 < ε ∧
+                      ∃ F,
+                        ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (R ×ˢ Ioo (-ε) ε) ∧
+                          (∀ (w : ↑(W U)), F (w, 0) = w) ∧
+                            (∀ (w : ↑(W U)) (t : ℝ) (e : Side), F (w, t) ∈ sideSet U e ↔ w ∈ sideSet U e) ∧
+                              (∀ (w : ↑(W U)), IsMIntegralCurve (fun t => F (w, t)) V) ∧
+                                ∀ (w : ↑(W U)) (s t : ℝ), F (w, t + s) = F (F (w, s), t)
+@[reducible] def Poincare4D.NativeComparisonTransport.nativeModel : ModelWithCorners ℝ
+  (Euclidean4 × EuclideanSpace ℝ (Fin 1)) (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)
+
+exit=1 killed=None peak_rss_kb=4237008 secs=4 run=002-P1

@@ -1,0 +1,77 @@
+@contMDiffOn_projIcc : ∀ {x y : ℝ} [h : Fact (x < y)] {n : ℕ∞ω}, ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) n (projIcc x y ⋯) (Icc x y)
+@generalized_tube_lemma : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set X},
+  IsCompact s →
+    ∀ {t : Set Y},
+      IsCompact t → ∀ {n : Set (X × Y)}, IsOpen n → s ×ˢ t ⊆ n → ∃ u v, IsOpen u ∧ IsOpen v ∧ s ⊆ u ∧ t ⊆ v ∧ u ×ˢ v ⊆ n
+@IsOpen.is_const_of_deriv_eq_zero : ∀ {𝕜 : Type u_1} {G : Type u_2} [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup G]
+  [inst_2 : NormedSpace 𝕜 G] {f : 𝕜 → G} {s : Set 𝕜},
+  IsOpen s → IsPreconnected s → DifferentiableOn 𝕜 f s → EqOn (deriv f) 0 s → ∀ {x y : 𝕜}, x ∈ s → y ∈ s → f x = f y
+@strictMonoOn_of_deriv_pos : ∀ {D : Set ℝ},
+  Convex ℝ D → ∀ {f : ℝ → ℝ}, ContinuousOn f D → (∀ x ∈ interior D, 0 < deriv f x) → StrictMonoOn f D
+@hasMFDerivAt_iff_hasFDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3} [inst_3 : NormedAddCommGroup E']
+  [inst_4 : NormedSpace 𝕜 E'] {f : E → E'} {x : E} {f' : TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E') (f x)},
+  HasMFDerivAt% f x f' ↔ HasFDerivAt f f' x
+def IsMIntegralCurve.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (ℝ → M) → ((x : M) → TangentSpace I x) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {I} {M} [TopologicalSpace M]
+    [ChartedSpace H M] γ v =>
+  ∀ (t : ℝ), HasMFDerivAt% γ t (ContinuousLinearMap.smulRight 1 (v (γ t)))
+def IsMIntegralCurveAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (ℝ → M) → ((x : M) → TangentSpace I x) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {I} {M} [TopologicalSpace M]
+    [ChartedSpace H M] γ v t₀ =>
+  ∀ᶠ (t : ℝ) in 𝓝 t₀, HasMFDerivAt% γ t (ContinuousLinearMap.smulRight 1 (v (γ t)))
+@HasMFDerivAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5} [inst_6 : NormedAddCommGroup E']
+  [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M'] {E'' : Type u_8}
+  [inst_11 : NormedAddCommGroup E''] [inst_12 : NormedSpace 𝕜 E''] {H'' : Type u_9} [inst_13 : TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [inst_14 : TopologicalSpace M''] [inst_15 : ChartedSpace H'' M'']
+  {f : M → M'} (x : M) {g : M' → M''} {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)}
+  {g' : TangentSpace I' (f x) →L[𝕜] TangentSpace I'' (g (f x))},
+  HasMFDerivAt% g (f x) g' → HasMFDerivAt% f x f' → HasMFDerivAt% (g ∘ f) x (g' ∘SL f')
+@ContinuousOn.isOpen_inter_preimage : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] {f : α → β} {s : Set α} {t : Set β},
+  ContinuousOn f s → IsOpen s → IsOpen t → IsOpen (s ∩ f ⁻¹' t)
+@projIcc : {α : Type u_1} → [inst : LinearOrder α] → (a b : α) → a ≤ b → α → ↑(Icc a b)
+@Poincare4D.H1.Handle.hc_uniform_capped_flow : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  (V : (w : ↑(Poincare4D.Section10Skeleton.W U)) → TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w),
+  (ContMDiff Poincare4D.NativeComparisonTransport.nativeModel Poincare4D.NativeComparisonTransport.nativeModel.tangent ∞
+      fun w => ⟨w, V w⟩) →
+    Poincare4D.NativeFlow.TangentToEnds U V →
+      IsCompact (tsupport V) →
+        ∀ (K : Set ↑(Poincare4D.Section10Skeleton.W U)),
+          IsCompact K →
+            ∃ R,
+              IsOpen R ∧
+                K ⊆ R ∧
+                  ∃ ε,
+                    0 < ε ∧
+                      ∃ F,
+                        ContMDiffOn (Poincare4D.NativeComparisonTransport.nativeModel.prod 𝓘(ℝ, ℝ))
+                            Poincare4D.NativeComparisonTransport.nativeModel ∞ F (R ×ˢ Ioo (-ε) ε) ∧
+                          (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)), F (w, 0) = w) ∧
+                            (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)) (t : ℝ) (e : Poincare4D.H1.Handle.Side),
+                                F (w, t) ∈ Poincare4D.H1.Handle.sideSet U e ↔ w ∈ Poincare4D.H1.Handle.sideSet U e) ∧
+                              (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)), IsMIntegralCurve (fun t => F (w, t)) V) ∧
+                                ∀ (w : ↑(Poincare4D.Section10Skeleton.W U)) (s t : ℝ), F (w, t + s) = F (F (w, s), t)
+
+exit=0 killed=None peak_rss_kb=4257984 secs=4 run=020-P4

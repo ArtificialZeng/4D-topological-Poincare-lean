@@ -1,0 +1,177 @@
+@SmoothBumpFunction.nhds_basis_tsupport : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {H : Type u_2} [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (c : M) [inst_5 : FiniteDimensional ℝ E] [T2Space M],
+  (𝓝 c).HasBasis (fun x => True) fun f => tsupport ↑f
+@SmoothBumpFunction.eventuallyEq_one : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {H : Type u_2} [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {c : M} (f : SmoothBumpFunction I c) [inst_5 : FiniteDimensional ℝ E], ↑f =ᶠ[𝓝 c] 1
+@SmoothBumpFunction.contMDiff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2}
+  [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {c : M} (f : SmoothBumpFunction I c) [inst_5 : FiniteDimensional ℝ E] [T2Space M]
+  [IsManifold I ∞ M], ContMDiff I 𝓘(ℝ, ℝ) ∞ ↑f
+@SmoothBumpFunction.tsupport_subset_symm_image_closedBall : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {c : M} (f : SmoothBumpFunction I c)
+  [inst_5 : FiniteDimensional ℝ E] [T2Space M],
+  tsupport ↑f ⊆ ↑(extChartAt I c).symm '' (closedBall (↑(extChartAt I c) c) f.rOut ∩ range ↑I)
+@ContMDiffOn.smul_section_of_tsupport : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {F : Type u_5}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F] {n : ℕ∞ω} {V : M → Type u_6}
+  [inst_8 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_9 : (x : M) → TopologicalSpace (V x)]
+  [inst_10 : FiberBundle F V] [inst_11 : (x : M) → AddCommGroup (V x)] [inst_12 : (x : M) → Module 𝕜 (V x)]
+  [VectorBundle 𝕜 F V] {u : Set M} {s : (x : M) → V x} {ψ : M → 𝕜},
+  ContMDiffOn I 𝓘(𝕜, 𝕜) n ψ u →
+    IsOpen u →
+      tsupport ψ ⊆ u →
+        ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u → ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, (ψ • s) x⟩
+@ContMDiff.smul_section : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {F : Type u_5}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F] {n : ℕ∞ω} {V : M → Type u_6}
+  [inst_8 : TopologicalSpace (Bundle.TotalSpace F V)] [inst_9 : (x : M) → TopologicalSpace (V x)]
+  [inst_10 : FiberBundle F V] [inst_11 : (x : M) → AddCommGroup (V x)] [inst_12 : (x : M) → Module 𝕜 (V x)]
+  [VectorBundle 𝕜 F V] {f : M → 𝕜} {s : (x : M) → V x},
+  ContMDiff I 𝓘(𝕜, 𝕜) n f →
+    ContMDiff I (I.prod 𝓘(𝕜, F)) n (T% s) → ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, (f • s) x⟩
+@ContMDiff.contMDiff_tangentMap : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {m n : ℕ∞ω} {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {f : M → M'} [Is : IsManifold I 1 M] [I's : IsManifold I' 1 M'],
+  ContMDiff I I' n f → m + 1 ≤ n → ContMDiff I.tangent I'.tangent m (tangentMap I I' f)
+@ContMDiffOn.contMDiffOn_tangentMapWithin : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {m n : ℕ∞ω}
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {f : M → M'} {s : Set M} [Is : IsManifold I 1 M] [I's : IsManifold I' 1 M'],
+  ContMDiffOn I I' n f s →
+    m + 1 ≤ n →
+      UniqueMDiff[s] → ContMDiffOn I.tangent I'.tangent m (tangentMapWithin I I' f s) (Bundle.TotalSpace.proj ⁻¹' s)
+@Poincare4D.NativeFlow.integralCurveOn_Ioo_eqOn : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [inst_5 : IsManifold I 1 M] {γ γ' : ℝ → M}
+  {v : (x : M) → TangentSpace I x} {t₀ : ℝ} [T2Space M] {a b : ℝ},
+  t₀ ∈ Ioo a b →
+    (ContMDiff I I.tangent 1 fun x => ⟨x, v x⟩) →
+      IsMIntegralCurveOn γ v (Ioo a b) → IsMIntegralCurveOn γ' v (Ioo a b) → γ t₀ = γ' t₀ → EqOn γ γ' (Ioo a b)
+@Poincare4D.NativeFlow.integralCurve_eq : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H} [inst_5 : IsManifold I 1 M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
+  [T2Space M],
+  (ContMDiff I I.tangent 1 fun x => ⟨x, v x⟩) → IsMIntegralCurve γ v → IsMIntegralCurve γ' v → γ t₀ = γ' t₀ → γ = γ'
+@DifferentialGeometry.Topology.Morse.exists_open_unitSpeedVectorField_at_noncritical : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  [inst_6 : IsManifold I ∞ M] (f : M → ℝ),
+  ContMDiff I 𝓘(ℝ, ℝ) ∞ f →
+    ∀ {x₀ : M},
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x₀ →
+        ∃ U,
+          x₀ ∈ U ∧
+            IsOpen U ∧
+              ∃ W,
+                (∀ x ∈ U, (NormedSpace.fromTangentSpace (f x)) ((mfderiv% f x) (W x)) = -1) ∧
+                  ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (fun x => ⟨x, W x⟩) U
+@Poincare4D.RegularSlabFields.exists_local_horizontal_transport : ∀ {P : Type u_1} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {E : Type u_2}
+  {H : Type u_3} {X : Type u_4} [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] [inst_5 : TopologicalSpace H]
+  [inst_6 : TopologicalSpace X] [inst_7 : ChartedSpace H X] {J : ModelWithCorners ℝ E H} [inst_8 : IsManifold J ∞ X]
+  (e : PartialDiffeomorph (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) J (P × ↑unitInterval) X ∞) (g height : X → ℝ)
+  (f : P → ℝ),
+  ContMDiff 𝓘(ℝ, Poincare4D.Euclidean4) 𝓘(ℝ, ℝ) ∞ f →
+    ∀ (r : ↑unitInterval → ℝ),
+      ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ r →
+        ∀ (N : Set X),
+          IsOpen N →
+            (∀ q ∈ e.source, ↑e.toPartialEquiv q ∈ N → g (↑e.toPartialEquiv q) = f q.1 + r q.2) →
+              (∀ q ∈ e.source, height (↑e.toPartialEquiv q) = ↑q.2) →
+                ∀ x ∈ e.target,
+                  x ∈ N →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f
+                          (↑e.symm.toPartialEquiv x).1 →
+                      ∃ O,
+                        x ∈ O ∧
+                          IsOpen O ∧
+                            O ⊆ N ∩ e.target ∧
+                              ∃ V,
+                                ContMDiffOn J J.tangent ∞ (fun y => ⟨y, V y⟩) O ∧
+                                  (∀ y ∈ O, (NormedSpace.fromTangentSpace (g y)) ((mfderiv% g y) (V y)) = -1) ∧
+                                    ∀ y ∈ O, (NormedSpace.fromTangentSpace (height y)) ((mfderiv% height y) (V y)) = 0
+@Poincare4D.RegularSlabFields.exists_interior_local_field : ∀ {E : Type u_1} {H : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace X]
+  [inst_4 : ChartedSpace H X] (I : ModelWithCorners ℝ E H) [inst_5 : IsManifold I ∞ X] (g : X → ℝ),
+  ContMDiff I 𝓘(ℝ, ℝ) ∞ g →
+    ∀ (x : X),
+      I.IsInteriorPoint x →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x →
+          ∃ O,
+            x ∈ O ∧
+              IsOpen O ∧
+                O ⊆ ModelWithCorners.interior X ∧
+                  ∃ V,
+                    ContMDiffOn I I.tangent ∞ (fun y => ⟨y, V y⟩) O ∧
+                      ∀ y ∈ O, (NormedSpace.fromTangentSpace (g y)) ((mfderiv% g y) (V y)) = -1
+@Poincare4D.NativeBoundaryFlow.exists_capped_complete_solution_family : ∀ {P : Type u_1} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+  (U : Opens P)
+  (V :
+    (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → TangentSpace (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) z),
+  (ContMDiff (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)).tangent ∞ fun z =>
+      ⟨z, V z⟩) →
+    Poincare4D.NativeFlow.TangentToEnds U V →
+      IsCompact (tsupport V) → Poincare4D.NativeBoundaryFlow.HasNativeCompleteSolutionFamily U V
+@VectorField.mpullback : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {H : Type u_2} →
+      [inst_1 : TopologicalSpace H] →
+        {E : Type u_3} →
+          [inst_2 : NormedAddCommGroup E] →
+            [inst_3 : NormedSpace 𝕜 E] →
+              (I : ModelWithCorners 𝕜 E H) →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] →
+                      {H' : Type u_5} →
+                        [inst_6 : TopologicalSpace H'] →
+                          {E' : Type u_6} →
+                            [inst_7 : NormedAddCommGroup E'] →
+                              [inst_8 : NormedSpace 𝕜 E'] →
+                                (I' : ModelWithCorners 𝕜 E' H') →
+                                  {M' : Type u_7} →
+                                    [inst_9 : TopologicalSpace M'] →
+                                      [inst_10 : ChartedSpace H' M'] →
+                                        (M → M') → ((x : M') → TangentSpace I' x) → (x : M) → TangentSpace I x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/dev/probe/P5.lean:19:8: error(lean.unknownIdentifier): Unknown constant `ContDiffAt.to_openPartialHomeomorph`
+@HasStrictFDerivAt.toOpenPartialHomeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                (f : E → F) →
+                  {f' : E ≃L[𝕜] F} →
+                    {a : E} → [CompleteSpace E] → HasStrictFDerivAt f (↑f') a → OpenPartialHomeomorph E F
+@OpenPartialHomeomorph.contDiffAt_symm : ∀ {𝕜 : Type u_3} [inst : NontriviallyNormedField 𝕜] {E : Type u_1}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_2} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {n : ℕ∞ω} [CompleteSpace E] (f : OpenPartialHomeomorph E F) {f₀' : E ≃L[𝕜] F} {a : F},
+  a ∈ f.target → HasFDerivAt (↑f) (↑f₀') (↑f.symm a) → ContDiffAt 𝕜 n (↑f) (↑f.symm a) → ContDiffAt 𝕜 n (↑f.symm) a
+@Poincare4D.CappedBoundary.boundary_eq_ends : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {X : Type u_1} [inst_2 : TopologicalSpace X] [inst_3 : ChartedSpace E X] (U : Opens X),
+  ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+    range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U)
+Real.smoothTransition : ℝ → ℝ
+@DifferentialGeometry.Topology.Manifold.exists_interior_coordinates : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M] {x : M},
+  I.IsInteriorPoint x →
+    ∃ d,
+      x ∈ d.source ∧
+        d.source ⊆ ModelWithCorners.interior M ∧
+          ↑d.toPartialEquiv = ↑(extChartAt I x) ∧ ↑d.symm.toPartialEquiv = ↑(extChartAt I x).symm
+
+exit=1 killed=None peak_rss_kb=4217584 secs=3 run=028-P5
