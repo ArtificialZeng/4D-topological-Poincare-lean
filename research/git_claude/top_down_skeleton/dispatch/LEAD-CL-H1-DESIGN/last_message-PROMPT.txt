@@ -1,0 +1,39 @@
+All four deliverables are done and every official build exited 0. H1 itself is not proved: it is reduced, in compiled Lean, to six open leaves, and the original theorem remains incomplete.
+
+## Status per deliverable
+
+| # | Deliverable | Status |
+|---|---|---|
+| 1 | `SPEC.md` | Done. Freedman page/line for each of the five invariants and for the progressive exchange, what `ImprovedEndsR2` and `H1TargetR3` say now, and eight gaps. |
+| 2 | `H1Target.lean` frozen, plus `H1Sanity.lean` | Done. `H1Target R := Nonempty (H1Output R)` for the same `R : OriginalRealization U`. |
+| 3 | Assembly reduction and `PROOF_DAG.md` | Done. `h1Target_of_leaves : (∀ k < 5, improveTarget R k) → neatLevelTarget U → H1Target R` is proved (about 570 lines over five modules). |
+| 4 | Throwing audit, `REPORT.md`, `HANDOFF.md` | Done. |
+
+## Official exit codes
+
+All exit 0, first attempt each, no warnings in the logs: `H1Target-001`, `H1Band-001`, `H1Thinning-001`, `H1Stage0-001`, `H1Assembly-001`, `H1Sanity-001`, `H1NeatPiece-001`, `H1Audit-001` (six modules) and `H1Audit-002` (seven modules, current). The audit walks 257 owned roots and reports only `propext`, `Classical.choice`, `Quot.sound`.
+
+## What the design is
+
+- **Output record:** `H1Output R` holds the unchanged `ImprovedEndsR2 R` that `BlueprintR4`, `ChunkProvenanceR4` and H6 T2 consume, plus two new fields.
+- **Provenance and protection:** each improved tail equals an original superlevel set of `R.function` outside its own band between levels of `R`, and consecutive bands are separated.
+- **Neat frontiers:** each tail has a regular defining function on W, on the bottom and on the top. This is stronger than the existing `SmoothFourPiece` field.
+- **Conclusions in disguise:** `nested`, `compact_complement`, `cofinal`, `original_comparison`, `frontier_compact` and `control` all follow from band provenance and are now proved once.
+- **Reindexing:** Freedman's skipped "indexing the indexes" is the proved lemma `thin`, with an explicit parity-preserving subsequence.
+- **Sanity:** a protected stage exists for every `R` (no invariants; the library has no critical-point-free realization). Three false variants are rejected.
+
+## Open leaves
+
+- `improveTarget R 0..4`, one per improvement. Improvement 1 can be assigned now.
+- `neatLevelTarget U`: the frontier of a regular superlevel set is the whole level. It can be assigned now and has no Freedman content. An existing accepted theorem then yields the frontier charts.
+
+## Things you should know
+
+1. **The exchange itself is not formalized.** Protection is recorded through disjoint bands and cumulative invariants, not a list of handles. I drafted a handle-move relation and did not freeze it, because I could not settle from the text how a subtracted 2-handle in improvement 4 meets V'. The common sub-leaf "one handle keeps a neat frontier" has no statement yet and blocks improvements 2–5; it should be designed together with H2.
+2. **The open leaves are checked by reading Freedman only.** Two corrections came out of that reading and are in the frozen statement: improvements must be allowed on a subsequence, and parity must survive every reindexing.
+3. **The skeleton still has a free field.** `RemainingGeometryR3.protected_exchanges` needs to be set to `H1.protectedExchanges R`; I cannot edit it. The port `h1TargetR3_of_h1Target` is proved under that hypothesis.
+4. **Existing material for improvements 1 and 2 was located by name and statement only.** I did not check that the earlier π0 construction's tails carry a neat-frontier certificate.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/HANDOFF.md`
+
+[cost_usd=6.172298999999999 is_error=False]

@@ -1,0 +1,38 @@
+**Overall verdict: PASS_WITH_SCOPE.** There is no BLOCKER and no MAJOR finding. The handoff file is `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/HANDOFF.md`, and the full review is `REVIEW.md` next to it.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Are the five `improveTarget R k` faithful to Freedman? | PASS_WITH_SCOPE |
+| 2 | Is `neatLevelTarget` true? | PASS: true. Bottom and top strata COMPILED, interior ARGUED |
+| 3 | Is `H1Output` what H2 and H6 T2 consume? | PASS_WITH_SCOPE |
+| 4 | Is protection without a handle-level exchange a legitimate interface? | PASS_WITH_SCOPE |
+
+My Lean checks are in `source/RevH1Checks.lean`. The official build `build/RevH1Checks-002.json` passed (exit 0, no `sorry`, standard axioms only). My first build attempt, `-001`, failed after I made a cosmetic edit; it is not evidence and was replaced by the probe-verified file.
+
+**Question 1:**
+- **COMPILED:** every `improveTarget R k` (k ≤ 4) follows from `H1Target R` (`improveTarget_of_h1Target`). The author already proved the leaves imply `H1Target`. So, given `neatLevelTarget`, `H1Target R` holds exactly when all five leaves do. No leaf is stronger than H1, and no unusual stage can make a leaf false. This answers the author's own worry in REPORT.md.
+- **COMPILED:** the input stage is bookkeeping only (`ofSandwich`, `improveTarget_of_stageFree`). A leaf can be met with any closed, neat, deep tails that have the k+1 invariants, using `sel = id`. Earlier gains are kept only because each leaf must re-prove all k+1 invariants. That is enough, since every invariant concerns a single tail.
+- **ARGUED:** the five invariants and the page/line references match Freedman (F:3462–3536), including the odd/even side convention the blueprint uses.
+- **The two corrections:**
+  - The parity rule is genuinely needed by the reindexing step.
+  - The subsequence was already in Freedman (F:3465–3467) and is not needed. The author's stated reason for it is wrong.
+
+**Question 2:**
+- **COMPILED:** at the bottom and top, the boundary regularity field does give a descending direction inside `W U`. It runs along the boundary itself (`bottom_mem_frontier`, `top_mem_frontier`).
+- **ARGUED:** the interior case follows from invariance of domain plus the ordinary derivative. There is no counterexample.
+
+**Question 3:**
+- **COMPILED:** band provenance is exactly a sandwich between two levels of the same `R.function`; the `src` index is decorative (`outside_iff`). This is a real tie to `R`, not a conclusion in disguise, but it is weak. It does not give H2 the handle structure of `R`, so the SPEC's claim G2 is overstated.
+- H6 T2 gets `cofinal` unchanged.
+- **UNVERIFIED:** I could not find `BlueprintR4` or `ChunkProvenanceR4` anywhere I could read, so fit with the R4 definitions is unchecked.
+
+**Question 4 (ARGUED):** the interface is legitimate. No consumer reads the exchange handles, and Freedman's blueprint picks its own handle structure (F:3577–3579). The handle content still has to be supplied by whoever proves I2–I5. The "one handle keeps a neat frontier" sub-leaf is unfrozen, and the author says so openly.
+
+**Required changes:**
+- **R1:** set the skeleton's free relation `protected_exchanges` to `H1.protectedExchanges R`, or state H2 over `H1Output R` directly, so `provenance` and `neat` can be used without choice and a cast.
+- **R2:** freeze the handle sub-leaf before I2–I5 are assigned. This is the most important change.
+- **R3:** correct the reason given for the subsequence in SPEC §4 and REPORT item 2.
+- **R4:** correct SPEC G2: band provenance is a level sandwich and gives no access to R's handles.
+- **R5:** once the R4 H2 definitions are published, check they need nothing beyond `chunk_between`, `nested` and the two neat frontiers.
+
+[cost_usd=2.1279812000000002 is_error=False]

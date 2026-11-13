@@ -1,0 +1,34 @@
+**Overall verdict: PASS_WITH_SCOPE.** The BLOCKER from my first review is resolved: I found no collisions in the revised cone for either sign. None of the revision-2 frozen statements turned out false, so no re-freeze is needed. What remains is fixing claims and constraints in `PLAN_R2.md`.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Revised junction target plausible for both signs | **PASS_WITH_SCOPE** |
+| 2 | Plug of `ParentCollarR2` into `SeamCollar` | **PASS** (COMPILED) |
+| 3 | J0–J4 split precise enough, sizes credible | **PASS_WITH_SCOPE** |
+
+1. **Junction target (NUMERIC + ARGUED).** I wrote my own float version of the frozen revision-2 cone from the Lean source (`dev/num/r2.py`), not reusing the author's scripts. I used the same parameters that broke revision 1.
+   - **Collisions:** the old colliding pair now differs by 2.5e-4. The Newton search finds 0 colliding pairs on the parent side in all four sign/junction cases, against 224 and 203 for revision 1 with the positive sign.
+   - **Determinant:** its sign is constant over fine scans through the whole box, in every valid box size.
+   - **Two undocumented constraints** on the box size `η₀` and threshold `c`. The target only asserts these exist, so it stays satisfiable, but `PLAN_R2.md` doesn't say so:
+     - *Positive sign:* `κ/η₀` must stay below 1/8, or the determinant changes sign in the cutoff region. I saw that at `κ/η₀ = 0.2`.
+     - *Negative sign:* `η₀` must be below about 0.0092, because the local arc reaches its corner crossing at X ≈ 0.0184. At `η₀ = 1/32` the determinant changes sign. That also forces `ε` below 0.0092.
+   - **Wrong claim:** the author's statement that the design is robust for `κ/η₀` up to 0.5 is wrong. That scan never covered the cutoff region at large `κ/η₀`.
+2. **Plug (COMPILED).** `seamCollar_of_plugR2` fills the frozen `SeamCollar` constructor, with the child-side fields taken as hypotheses.
+   - `ParentCollarR2.restrict` shows the `κ` decoupling works: any collar restricts to any smaller `ε` with the same profile, `κ`, `η₀` and `G`. So `pcollA2TargetR2` follows from one collar per tube.
+   - The gluing fact `parentMark = childMark` is still a hypothesis. The lemma `PLAN_R2.md` cites for it is not on the LEAN_PATH available to this review.
+3. **J0–J4 split.** The structure is right, including J3's argument for reaching depth zero by shifting `Im x` down and taking a limit. J1/J2 understate the model, though:
+   - **Not an error term:** the redesign changes the radial row's `Im x` coefficient from 1 to `D/D̃` (checked numerically: 0.033 and 0.71 instead of 1.0). That is an O(1) change.
+   - **Soft estimates can't be reused as is:** the coefficient jumps near the rim, so the existing soft estimates from `JunctionBlend` can't be applied to the new cone directly.
+   - **J1 restatement:** the model should be a two-parameter family in `y` and `D/D̃`.
+   - **J2 additions:** the ζ-derivative of the lowering term and the explicit cutoff condition.
+   - **Sizes:** my estimate is 1300–2200 lines, not 1050–1600.
+
+**Builds:** `RevPCPlugR2-001` and `RevPCAuditR2-002` exited 0, with axioms only `propext`, `Classical.choice`, `Quot.sound`. One official build, `RevPCAuditR2-001`, failed on a field-notation slip and was fixed in `-002`. Nothing was written outside the review directory.
+
+Files are in `research/git_claude/lead_review_parent_collar/`:
+- REVIEW_R2.md
+- HANDOFF.md
+
+HANDOFF.md path: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_parent_collar/HANDOFF.md`
+
+[cost_usd=5.411786999999999 is_error=False]

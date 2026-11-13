@@ -1,0 +1,26 @@
+**Overall verdict: BLOCKER.** The shared handle statement `handleNeatTarget` is false as frozen whenever the handle runs along `V` or `V'`. Correcting it is a small, local change to `HandleResult`, and the lead's reductions survive it with small edits.
+
+| Q | Verdict | Finding |
+|---|---|---|
+| 1 | **BLOCKER** | For handles inside the 5-manifold, the statement holds (ARGUED): both retractions and the (5−k)-dim cocore come from the standard handle. For half-handles along `V` or `V'`, the cocore is frozen as a (4−k)-disk lying inside `V` or `V'`. That makes `retract_cocore` impossible (ARGUED): in the standard model, attaching the cocore creates a sphere that is nonzero in `fY ∪ C` but bounds inside the trace, so there can be no retraction. A Lefschetz-duality sketch says no other choice of new tail or cocore helps. The correct dual object is a (5−k)-dim half-disk whose flat face lies in `V`. No compiled counterexample: it would need a constructed handle site and homology, and neither exists in this environment. |
+| 2 | **MAJOR** | The compiled reductions are sound. i2 and i5 match the text, with stated limits. i3 is too narrow (ARGUED). In Freedman, the arc γ′ lies in `V_{n−1}` (F:3504–3505), so the pieces outside `W_n` touch `V`. "Back and forth" (F:3502) also means alternating attach and subtract steps, not one attach batch. While Q1 stands, I2 and I4 can be "proved" vacuously by picking a batch that has no result (COMPILED). Neat input tails exist (COMPILED). Nobody has constructed a handle site. |
+| 3 | **MAJOR** | The subtracted 2-handles may attach along `V'` (ARGUED from the text). They are 2-handles of `(W_n, ∂⁻W_n)` with `∂⁻ = Fr(W_n) ∪ V'_n` (F:3510, F:3515: "subtracting 2-handles representing a generating set"). Improvement 5 states "attaching region in Fr(Wn)" explicitly (F:3531–3532); improvement 4 has no such restriction. So `i4Geometry` is too narrow. It needs sites whose attaching circle lies in `Fr ∪ V'` and may cross the corner between them; the "relative site" in SPEC §4.3 is not enough. |
+| 4 | **MAJOR** | HA1 as written does not pin down the new tail: an arbitrary blob-shaped tail satisfies it and admits neither retraction. So "HA2 for the `Y` of HA1" is not a statement a Codex worker can take. Freeze first, in order: (1) the corrected `HandleResult`; (2) a `HandleModel` structure, i.e. an embedding of an explicit model handle around each core plus a normal form of the tail in that chart, whose existence (tubular neighbourhood plus collar) is its own XL leaf; (3) HA1 as "the new tail is a fixed model set in those charts"; (4) HA2a, the retractions on Euclidean model sets; (5) HA2b, gluing them back, including continuity where the trace thins to zero. |
+
+Required changes are R1–R5 in `REVIEW.md`. The main ones:
+- **R1:** replace the half-handle cocore.
+- **R2:** add the mixed site kinds to improvement 4.
+- **R3:** allow finite sequences of batches in i3 and i5, plus handles along `V` in i3.
+- **R4:** freeze the handle-model split.
+
+HA, I3 and I4 should not be assigned before these are done.
+
+**Compiled checks:** `source/RevHHChecks.lean` built with exit 0 (`build/RevHHChecks-003.json`), uses only the three standard axioms, and contains no `sorry`. The first two build attempts failed on syntax only.
+
+All writes stayed inside `lead_review_h1_handle`.
+
+Files are in `research/git_claude/lead_review_h1_handle/`:
+- `REVIEW.md`
+- `HANDOFF.md`
+
+[cost_usd=1.970064 is_error=False]
