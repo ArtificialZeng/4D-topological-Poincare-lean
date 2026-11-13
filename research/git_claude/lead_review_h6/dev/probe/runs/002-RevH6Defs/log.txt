@@ -1,0 +1,23 @@
+@[reducible] def Poincare4D.CompactTriadInterface.Handle : ℕ → Type :=
+fun k => DifferentialGeometry.Topology.Disk k × DifferentialGeometry.Topology.Disk (5 - k)
+def Poincare4D.CompactTriadInterface.Foot : (k : ℕ) → Set (CompactTriadInterface.Handle k) :=
+fun k => {q | ‖↑q.1‖ = 1}
+def Poincare4D.CompactTriadInterface.FreeFace : (k : ℕ) → Set (CompactTriadInterface.Handle k) :=
+fun k => {q | ‖↑q.2‖ = 1}
+def Poincare4D.CompactTriadInterface.sphereDisk : ↑CompactTriadInterface.Sphere2 →
+  DifferentialGeometry.Topology.Disk 3 :=
+fun s => ⟨↑s, ⋯⟩
+def Poincare4D.CompactTriadInterface.zeroDisk : (k : ℕ) → DifferentialGeometry.Topology.Disk k :=
+fun k => ⟨0, ⋯⟩
+@[reducible] def DifferentialGeometry.Topology.Disk : ℕ → Type :=
+fun n => ↑(Metric.closedBall 0 1)
+@Section10SkeletonR3.TriadProductR3 : {P : Type} →
+  [inst : TopologicalSpace P] → {U : TopologicalSpace.Opens P} → Section10Skeleton.RelTriad U → Type
+@[reducible] def Poincare4D.Section10SkeletonR3.TriadProductR3 : {P : Type} →
+  [inst : TopologicalSpace P] → {U : TopologicalSpace.Opens P} → Section10Skeleton.RelTriad U → Type :=
+fun {P} [TopologicalSpace P] {U} Z => Section10Skeleton.TriadProduct Z
+@OpenPartialHomeomorph.isOpen_image_iff_of_subset_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {s : Set X},
+  s ⊆ e.source → (IsOpen (↑e '' s) ↔ IsOpen s)
+
+exit=0 killed=None peak_rss_kb=4262576 secs=16 run=002-RevH6Defs

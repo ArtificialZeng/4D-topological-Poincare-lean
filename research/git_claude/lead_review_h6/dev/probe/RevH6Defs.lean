@@ -1,0 +1,13 @@
+import TopChunkTarget
+import OneChunkTarget
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open Poincare4D
+#print CompactTriadInterface.Handle
+#print CompactTriadInterface.Foot
+#print CompactTriadInterface.FreeFace
+#print CompactTriadInterface.sphereDisk
+#print CompactTriadInterface.zeroDisk
+#print DifferentialGeometry.Topology.Disk
+#check @Section10SkeletonR3.TriadProductR3
+#print Section10SkeletonR3.TriadProductR3
+#check @OpenPartialHomeomorph.isOpen_image_iff_of_subset_source

@@ -1,0 +1,40 @@
+structure Poincare4D.CompactBlockStage.CompactBlockCharts.{u, v} (X : Type u) (Y : Type v) [TopologicalSpace X]
+  [TopologicalSpace Y] : Type (max u v)
+number of parameters: 4
+fields:
+  Poincare4D.CompactBlockStage.CompactBlockCharts.B : ℕ → Set X
+  Poincare4D.CompactBlockStage.CompactBlockCharts.C : ℕ → Set Y
+  Poincare4D.CompactBlockStage.CompactBlockCharts.compactB : ∀ (i : ℕ), IsCompact (self.B i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.compactC : ∀ (i : ℕ), IsCompact (self.C i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.chart : (i : ℕ) → ↑(self.B i) ≃ₜ ↑(self.C i)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.overlap : ∀ (i j : ℕ) (x : X) (hi : x ∈ self.B i) (hj : x ∈ self.B j),
+      ↑((self.chart i) ⟨x, hi⟩) = ↑((self.chart j) ⟨x, hj⟩)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.incidence : ∀ (i j : ℕ) (x : ↑(self.B i)),
+      ↑((self.chart i) x) ∈ self.C j ↔ ↑x ∈ self.B j
+  Poincare4D.CompactBlockStage.CompactBlockCharts.coverB : ∀ (x : X),
+      ∃ n, x ∈ interior (CompactBlockStage.stageUnion self.B n)
+  Poincare4D.CompactBlockStage.CompactBlockCharts.coverC : ∀ (y : Y),
+      ∃ n, y ∈ interior (CompactBlockStage.stageUnion self.C n)
+constructor:
+  Poincare4D.CompactBlockStage.CompactBlockCharts.mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X]
+    [TopologicalSpace Y] (B : ℕ → Set X) (C : ℕ → Set Y) (compactB : ∀ (i : ℕ), IsCompact (B i))
+    (compactC : ∀ (i : ℕ), IsCompact (C i)) (chart : (i : ℕ) → ↑(B i) ≃ₜ ↑(C i))
+    (overlap : ∀ (i j : ℕ) (x : X) (hi : x ∈ B i) (hj : x ∈ B j), ↑((chart i) ⟨x, hi⟩) = ↑((chart j) ⟨x, hj⟩))
+    (incidence : ∀ (i j : ℕ) (x : ↑(B i)), ↑((chart i) x) ∈ C j ↔ ↑x ∈ B j)
+    (coverB : ∀ (x : X), ∃ n, x ∈ interior (CompactBlockStage.stageUnion B n))
+    (coverC : ∀ (y : Y), ∃ n, y ∈ interior (CompactBlockStage.stageUnion C n)) :
+    CompactBlockStage.CompactBlockCharts X Y
+def Poincare4D.Section10SkeletonR3.H7TargetR3 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → OriginalCountableMorseDecomposition.OriginalRealization U → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U} R =>
+  Section10Skeleton.H7Target R
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h6/dev/probe/RevH6Defs2.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Section10Skeleton.bottom`
+def Poincare4D.ProperCobordism.CappedCylinder.{u} : {X : Type u} → Set X → Set (X × ↑unitInterval) :=
+fun {X} U => {z | z.2 < 1 ∨ z.1 ∈ U}
+
+exit=1 killed=None peak_rss_kb=4234736 secs=14 run=004-RevH6Defs2
