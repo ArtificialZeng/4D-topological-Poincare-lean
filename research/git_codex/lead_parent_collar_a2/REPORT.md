@@ -1,125 +1,121 @@
-# LEAD-CX-PCOLL-A2 continuation 2 — compiled partial construction
+# LEAD-CX-PCOLL-A2 continuation 3 — small-scale construction and four open fields
 
-Date: 2026-11-13. Lead: Claude. **The requested one-hypothesis A2 implication is not proved.** Original `poincare_4d_topological` is INCOMPLETE.
+Updated 2026-11-14; allocation dated 2026-11-13. Claude leads. **The implication from junctionSmallTarget alone remains UNPROVED.** Original `poincare_4d_topological` is INCOMPLETE.
 
-All new official builds passed after successful probes. No excluded module was edited or rebuilt. The accepted Profile/Formula/Width/Junction/Transition source bytes remain unchanged. Previous terminal artifacts are preserved under `continuation_history/before_continuation2_*` and earlier initial snapshots.
+## Item 0 — plan and numeric truth check
 
-## Exact theorem status
+PLAN4.md was written before the first new Lean invocation, with seven arguments, constants, actual file:line suppliers, and named missing steps. It was subsequently updated with results/progress. The reviewer model definitions were copied into this scope as `dev/num/model4.py` without executing external files or editing them. `dev/num/check4.py` uses only the standard Python library.
 
-Requested and still **undeclared/unproved**:
+The initial etaCap=1/128 passed; no lowering was needed. Twelve cases cover both signs, both junctions and kappa/eta =1/64,1/32,1/16. There were 33792 sampled used-cone points. Minimum strict base lower margin was 0.071520058..., minimum base upper margin 0.25, maximum normal excess 0. Maximum sampled radial slope across the interface was about -0.301241. All 1200 deterministic Newton starts converged, with zero accepted cross-interface collisions. Results are in `dev/num/check4_results.json` and `check4.log`.
 
-```lean
-Poincare4D.ParentCollarLead.pcollA2TargetR2_of_junctionUniform :
-  junctionUniformTarget → pcollA2TargetR2
-```
+These are finite floating diagnostics, not a proof of global injection or satisfiability of the remaining fields. The formal membership proof below uses compactness and exact identities, not the numerical results.
 
-The exact compiled conditional reduction is:
+## Official module status and exit codes
 
-```lean
-Poincare4D.ParentCollarLead.PCA2.pcollA2TargetR2_of_junctionUniform_and_assembly
-  (hJ : junctionUniformTarget)
-  (hA : Poincare4D.ParentCollarLead.PCA2.UniformAssemblyAvailable) :
-  pcollA2TargetR2
-```
+Every new module was probed successfully before its official build. All latest receipt hashes match current exact source bytes; every attempt has identical before/after source hashes. No official attempt failed or was watchdog-killed. Modules are at most 269 lines (field cap 400).
 
-**Both hypotheses are explicit.** `hA` is new, UNPROVED, and is not an accepted input. It demands actual cone membership and the six `ResidualGeometry` fields: global injectivity modulo integers, phase-window open embedding into the block, boundary equivalence, off-tube separation, off-outer separation, and both directions of canonical negative-depth compatibility. It quantifies over every prepared data set with the stated outside-width bounds, which is stronger than the existence needed for A2. No satisfiability/nonvacuity theorem for this assembly assumption is claimed. This conditional reduction is not a solution of the requested implication.
-
-## Module statuses and official exits
-
-All entries below are official receipt codes; probes are diagnostic only. Each module has ≤300 lines, and no module uses more than two of its three official attempts in this continuation.
-
-| Module | Status | Attempt: official exit | Lines |
+| Module | Exact status | Attempt: official exit | Lines |
 | --- | --- | --- | --- |
-| `PCA2JunctionUniform` | DONE: frozen uniform statement and forgetting implication | 001: 0 | 25 |
-| `PCA2Coords2` | COMPILED PARTIAL: local/outside membership; actual cone bounds still inputs | 001: 0 | 209 |
-| `PCA2UniformData` | DONE: common-scale analytic/profile preparation | 001: 0 | 42 |
-| `PCA2Separation` | COMPILED PARTIAL: map, periodicity, trace, all pinned formulas; global separation open | 001: 0, 002: 0 | 226 |
-| `PCA2Embedding` | COMPILED PARTIAL: polar negative-box embedding and ambient local inverses; block embeddings open | 001: 0 | 65 |
-| `PCA2Smooth` | COMPILED PARTIAL: actual local polar smoothness; canonical compatibility open | 001: 0 | 57 |
-| `PCA2Main` | COMPILED CONDITIONAL REDUCTION: extra unproved assembly assumption | 001: 0, 002: 0 | 130 |
-| `PCA2UniformAudit` | PASS: cumulative throwing audit | 001: 0 | 73 |
-| `PCA2Coords2Audit` | PASS: cumulative throwing audit | 001: 0 | 74 |
-| `PCA2UniformDataAudit` | PASS: cumulative throwing audit | 001: 0 | 75 |
-| `PCA2SeparationAudit` | PASS: cumulative throwing audit | 001: 0, 002: 0 | 76 |
-| `PCA2EmbeddingAudit` | PASS: cumulative throwing audit | 001: 0 | 77 |
-| `PCA2SmoothAudit` | PASS: cumulative throwing audit | 001: 0 | 78 |
-| `PCA2MainAudit` | PASS: cumulative throwing audit | 001: 0 | 89 |
+| `PCA2JunctionSmall` | DONE: new frozen target; forgetting implication proved | 001: 0 | 24 |
+| `PCA2SmallData` | DONE: cap and profile/width preparation | 001: 0 | 63 |
+| `PCA2ConeControl` | DONE: profile-independent compact radial control | 001: 0 | 85 |
+| `PCA2ConeMem` | DONE: all actual cone membership; normal boundary bounds | 001: 0, 002: 0 | 269 |
+| `PCA2SmallChoice` | DONE: actual selected coordinates from the small hypothesis | 001: 0 | 51 |
+| `PCA2Boundary` | DONE: complete boundary field | 001: 0 | 149 |
+| `PCA2OffOuter` | DONE: complete off_outer field | 001: 0 | 81 |
+| `PCA2OffTubes` | PARTIAL: closed-core labels; full field conditional on annular exclusion | 001: 0 | 51 |
+| `PCA2Inj` | PARTIAL: same-cone injection with angular assumptions and integer bookkeeping; global injection open | 001: 0 | 90 |
+| `PCA2Emb` | PARTIAL: actual polar embedding; relative block embedding open | 001: 0 | 27 |
+| `PCA2SmoothNeg` | PARTIAL: actual local polar smoothness; canonical both-direction compatibility open | 001: 0 | 32 |
+| `PCA2MainS` | CONDITIONAL on four actual-output predicates | 001: 0 | 51 |
+| `PCA2Audit4` | PASS: conditional proof closure only | 001: 0 | 103 |
 
-Latest successful receipts match exact current source bytes. Earlier successful revisions of Separation and Main are preserved with their original snapshots and superseded by 002. No watchdog kills.
+PCA2ConeMem was accidentally built officially twice on identical bytes. Both 001/002 exit 0 and match current source; this duplicate invocation is disclosed and preserved, rather than hidden/reset. Every other new module was officially built once. No accepted or excluded older Lean source was edited or rebuilt.
 
-## Uniform statement freeze
+## Item 1 — exact statement freeze
 
-`source/PCA2JunctionUniform.lean` contains `junctionUniformTarget`, with one η₀ and c for both junctions. Its analytic body is mechanically compared with the frozen original: the negative/j/ρ quantifier is split and `∀ j : Bool` is placed inside the existential after the η₀/c bounds; all profile conditions and four analytic conclusions are unchanged. Comparison returned true.
+`PCA2JunctionSmall.lean` defines the requested `junctionSmallTarget`. It universally accepts a positive requested eta1 before choosing eta0,c, with eta0<=eta1 and eta0<=1/32, and the exact old analytic body after `forall j`. A byte comparison of that body with frozen `PCA2JunctionUniform.lean` returned true.
 
-`STATEMENT_FREEZE_A2.sha256` records the exact compiled module bytes. Every new cumulative audit checks this manifest as well as the accepted input manifests. The frozen module proves exactly:
+`STATEMENT_FREEZE_A2S.sha256` records the exact new module. The old `STATEMENT_FREEZE_A2.sha256` is unchanged and still verifies. The only producer theorem in the new statement module is:
 
 ```lean
-pcollA3JunctionTargetR2_of_junctionUniform :
-  junctionUniformTarget → pcollA3JunctionTargetR2
+junctionUniformTarget_of_junctionSmall :
+  junctionSmallTarget → junctionUniformTarget
 ```
 
-The uniform target is a hypothesis here, not asserted as an axiom or independently proved.
+No proof or axiom of junctionSmallTarget is supplied; it is the upstream analytic hypothesis.
 
-## What the coordinate and map modules actually prove
+## Items 2–3 — actual small preparation and cone membership proved
 
-`PCA2Coords2` repairs the excluded Coords proof in a fresh module. It proves the actual tube radius is <1/16, constructs the attaching-torus point without fallback, proves radial cross membership, controls the negative-sign regularized base, proves longitudinal margin bounds from the pinned interval, and proves `parent_local_mem` for both signs from a profile, δ>0, η>0, η≤1/32, δ+ε≤1/16, ε+κ≤η, parent-domain membership and η≤Re x≤1/2−η. It also proves actual outside membership on the closed outside arc with explicit transverse-width and depth bounds.
+`PCA2SmallData.prepare_small` calls accepted `exists_small_data` at eta/2; it does not copy the accepted profile proof. It requests eta<=min(eta1,1/128), selects the profile afterwards, and supplies epsilon<=eta/16, kappa/eta<1/16, the original profile/width bounds, and both analytic certificates at the SAME eta. `prepare_small_tube` also leaves strict outside-strip room for the actual tube radius.
 
-`disk_mem_of_polar` proves port-disk membership from the three scalar inequalities:
+`PCA2ConeControl` proves a profile-independent uniform radial neighborhood of the exact junction slices. Its local radial model has independent true depth, profile value and longitudinal displacement parameters. At parameter zero the base row is exactly portRadius for every transverse point in the closed 1/16-disk. Global continuity of the local radial formula and the outside base norm, compactness of that disk, and the generalized tube lemma supply a positive threshold. Both signs and junctions are included.
 
-- normalRadius < `(jPolarR2 ...).1.re`;
+`PCA2ConeMem.controlRadius` selects one such positive threshold per sign, common to both junctions. The preparation requests eta<=controlRadius/2 BEFORE choosing its analytic witnesses. The real parameter triple has norm<eta; consequently both original base rows stay within 1/32 of portRadius. The cutoff correction is between zero and kappa. Convex combination then proves exactly:
+
+- `normalRadius < (jPolarR2 ...).1.re`;
 - `(jPolarR2 ...).1.re < 1/2`;
-- `|(jPolarR2 ...).1.im| ≤ normalRadius`.
+- `|(jPolarR2 ...).1.im| <= normalRadius`.
 
-A producer of these inequalities on all required parent cone points remains open. No fallback point conceals their absence.
+The normal row also satisfies true-depth bounds between normalRadius-D and normalRadius-D/2, hence its boundary norm occurs exactly at D=0. These statements hold for **all** parent cone points at the selected scale, including zero-depth closed-core points. No restricted membership field, PieceParametersS or pieceMapS is needed.
 
-`PCA2UniformData.prepare_uniform` assumes exactly the uniform target and the numerical conditions 0<δ<ρ<1/16 and ε₀>0. It obtains one η, one common profile, κ/η<1/8, ε+κ≤η, and both full-box analytic certificates at that same η. There is no map-dependent minimum-scale transport.
+`PCA2SmallChoice.chosenTube hJ sign k epsilon0 hpositive` is the fixed actual output of that preparation. Its `.coordinates` constructs every field of accepted PieceParameters, including cone membership via the new theorem. It has no unproved coordinate-membership input. The accepted pieceMap, periodicity, trace and all pinned formulas are reused by calling their lemmas.
 
-`PCA2Main.prepare_uniform_tube` specializes this to every actual tube, and chooses an extended radius and width fitting the outside strip. Its hypotheses are only the uniform target, sign/k and ε₀>0. The chosen ε is ≤ε₀ and δ+ε<ρ<outsideWidth, with ρ<1/16. Thus all scalar local/outside inputs have a producer. The selected η is only certified ≤1/32; the review's auxiliary negative-sign η<0.009 bound has NOT been supplied. It must be addressed if the remaining geometric proof uses that regime; η was not silently shrunk.
+Thus the negative-sign bad regime eta=1/32 is formally excluded: actual eta<=1/128<0.0092, in addition to the possibly much smaller compact radial threshold. No map-dependent scale is shrunk after invoking the analytic hypothesis. The old universal-preparation assembly proposition is not used.
 
-`PCA2Separation.PieceParameters` (actual namespace `PCA2.PieceParameters`) keeps actual cone membership as an explicit field. Given these parameters, `pieceMap` has no membership-failure branch on the parent domain. Its additional total-extension branch is used only outside that domain. This module proves:
+## Item 4 — exact status of the six fields
 
-- periodicity for every q;
-- the exact original attaching trace on the closed disk at depth zero;
-- the pinned local formula;
-- the pinned cone formula, including the local endpoints;
-- the pinned outside formula on [1/2,1], including both endpoint identifications.
+**Boundary: proved.** PCA2Boundary establishes the complete boundary equivalence for the actual selected map. The core branch uses explicitAttachMap_mem_boundary. The local branch uses exact radial norms, the original local inclusion boundary law and true-depth radius bounds. The cone branch uses cdisk_interior_iff and the new true-depth normal boundary identity. The outside branch uses the actual outside chart law, strict base norm below outerRadius and the normal radius normalRadius+Im x. Phase reduction preserves Im x.
 
-Endpoint proofs use exact outside polar coordinates and `cdisk_out`; no quotient equality is assumed. Global separation is not proved despite the allocation/module name.
+**Off outer: proved.** PCA2OffOuter even proves the field for every accepted PieceParameters map, not merely the selected one. Local points are disjoint from the corrected outer mark via the original quotient disjointness; outside points have strictly smaller base norm; cdisk reduces to these two cases; core points use the original explicitAttachMap_ne_correctedMark.
 
-## Embedding and smoothness limits
+**Off tubes: open only on the annulus.** PCA2OffTubes proves closed-core collision labels k'=k for arbitrary source counts using original disjoint_tubes. The proved boundary law forces every attach-map collision to depth zero. The full field follows from the remaining `OffTubesAnnulusProduced hJ`: exclusion of collisions at Im x=0 and norm(zeta)>delta for the actual chosen outputs. That predicate is not proved.
 
-`PCA2Embedding.uniform_neg_chart` proves that the actual common-scale polar cone on `jBoxR2 ∩ {Im x<0}` is an open embedding into the polar ambient space and has a single smooth inverse on its image. It uses the accepted inverse-function theorem and uniform analytic certificates.
+**Injection: open globally.** PCA2Inj proves same-cone block injection from the uniform polar InjOn, cdisk injection and explicit angular-window hypotheses. It also proves all phase-reduction and integer-shift bookkeeping: `FundamentalInjectivityProduced hJ`, injection of the actual map on the normalized [0,1) fundamental domain, implies the full requested integer-shift field. The missing angular-window producer and cross-piece region-ordering proof are not assumed silently. Local phase windows have length 1/2, so their local injection cannot alone rule out global winding/multiple-sheet behavior.
 
-`uniform_junction_ambient_local` gives an ambient open partial homeomorphism near every admissible parent-side point of the open regularized junction box, including its depth-zero extended-annulus points. Depth-zero closed-core points are excluded from that regularized box. Neither theorem establishes the requested relative block embedding on complete phase windows or the closed core.
+**Embedding: open in the block.** PCA2Emb supplies the actual negative polar-box embedding through the accepted analytic inverse-function theorem. `EmbProduced hJ` is exactly the still-unproved open embedding into the block on every phase window, including the closed core, for the actual chosen outputs.
 
-`PCA2Smooth` proves the true-depth radial/angle map smooth away from zero depth, `toCollar` smooth, and the actual corrected local polar formula smooth at every negative-depth point of norm <1/16, hence on all actual negative model windows satisfying δ+ε≤1/16. This is a derived smoothness result for `collarRealR`; it is not yet both-direction compatibility of `pieceMap` with every canonical block chart.
+**Smooth negative compatibility: open canonically.** PCA2SmoothNeg supplies the actual chosen local polar smoothness through PCA2Smooth. `SmoothNegProduced hJ` is exactly both compatibility directions with every actual canonical block chart, for chosen outputs. A local smooth inverse of another polar chart is not substituted for the canonical inverse.
 
-## Conditional assembly and the exact block
+No field was disproved, and no explicit counterexample was found. Numerical passes do not establish their truth.
 
-`PCA2Main.ResidualGeometry` names precisely the six remaining global fields for the explicit piecewise map. `collar_of_residual` constructs an actual ParentCollarR2 from PieceParameters, ε<δ, and a proof of those six fields. It uses the now-proved periodic/trace/local/outside/cone formulas. The conditional A2 reduction above obtains quantitative data from the uniform target and obtains the remaining geometry only from its explicit `hA` assumption.
+## Item 5 — exact conditional theorem and hypotheses
 
-Diagnostic probes preserve the actual unsuccessful attempts:
+Compiled in PCA2MainS, and this is its FULL hypothesis list:
 
-- `dev/probe/runs/031-PCA2ConeFromUniform/log.txt`: applying port-disk membership leaves the three polar inequalities above.
-- `dev/probe/runs/032-PCA2AssemblyAttempt/log.txt`: initial exact-target assembly attempt.
-- `dev/probe/runs/039-PCA2AssemblyAttempt/log.txt`: after all formula fields were supplied, the three polar inequalities and the six residual global fields remain unsolved.
+```lean
+Poincare4D.ParentCollarLead.pcollA2TargetR2_of_junctionSmall
+    (hJ : junctionSmallTarget)
+    (hT : PCA2.OffTubesAnnulusProduced hJ)
+    (hI : PCA2.FundamentalInjectivityProduced hJ)
+    (hE : PCA2.EmbProduced hJ)
+    (hS : PCA2.SmoothNegProduced hJ) : pcollA2TargetR2
+```
 
-All diagnostic failures have exit 1; they are not official evidence or proofs. No holes are imported into any compiled module, and the exact requested theorem has not been declared with extra assumptions disguised in its type.
+The four named predicates quantify only over original task inputs n/sign/k/N/positive epsilon0, and the maps/widths produced by the SINGLE fixed `chosenTube hJ ...` function. There is no quantification over every preparation and no use of UniformAssemblyAvailable. Cone membership, boundary and off_outer have no extra assumptions. This direct ParentCollarR2 constructor uses the actual existing frozen structure; no field or target was weakened.
 
-## Throwing audit
+### Satisfiability and the unresolved requirement
 
-Latest `build/PCA2MainAudit-001.json`: official exit 0. Its probe was run 038, exit 0. It enumerates every owned declaration (including private/generated declarations) in twelve compiled mathematical modules, checks disallowed declaration mechanisms, traverses the full transitive constant closure, validates all source freeze manifests, and type-checks the explicit conditional result with both hypotheses.
+The coordinate preparation is **proved inhabited under hJ**, including positive epsilon and all scalar, profile, radius and analytic constraints. The review's known false large-scale parameter regime is excluded. The remaining predicates are exactly geometric properties of that explicit valid map; they do not introduce unrelated data or inconsistent numerical bounds.
+
+However, **joint satisfiability of those four geometric predicates is NOT established in this run**. The prospective argument and its genuine remaining gaps are in PLAN4.md: lift pieces to the own-label component of actualMap, use the fixed closed-core trace plus full injection to exclude own annular collisions, establish cross-piece phase ordering, prove relative openness at the closed core, and identify actual canonical inverse transitions. Those missing steps are precisely why the predicates remain open. Numeric checks and inhabited coordinate data do not prove this satisfiability claim.
+
+Consequently the conditional theorem is a partial result, **not an audited nonvacuous resolution** of A2. The request to certify satisfiability of all additional fields is still unmet; no contrary claim is made. A diagnostic attempt at the one-hypothesis target in `dev/probe/runs/066-PCA2ResidualProbe4/log.txt` exits 1 with these four obligations open.
+
+## Item 6 — cumulative throwing audit
+
+PCA2Audit4 probe 065 exit 0; official `build/PCA2Audit4-001.json` exit 0. It enumerates all owned declarations in 23 mathematical modules, including generated/private declarations; rejects disallowed declaration mechanisms; traverses the full type/value/recursor/constructor constant closure; throws on unknown constants and nonstandard axioms; checks both statement freezes and exact source/numeric manifests. It additionally throws if the superseded UniformAssemblyAvailable occurs in the closure.
 
 ```
-PCA2MainAudit_PARTIAL_PASS modules=12 owned=211 theorems=142 closure=43249
+PCA2Audit4_CONDITIONAL_PASS modules=23 owned=316 theorems=215 closure=43419
 axioms=[propext, Quot.sound, Classical.choice]
-REQUESTED_ONE_HYPOTHESIS_A2_TARGET_UNPROVED
+FOUR_CHOSEN_OUTPUT_GEOMETRIC_PREDICATES_REMAIN_UNPROVED
 ```
 
-The 142 count includes generated theorems. Excluded `PCA2Candidate` and `PCA2Coords` are not imported; both still match the failed 003 source hashes. The audit explicitly checks that the requested one-hypothesis target declaration is absent. It is a partial proof-closure audit, not a claim of A2 completion.
+The theorem count includes generated theorems. This verifies the conditional proof, not truth of its open hypotheses. All final source bytes match official receipts. Accepted/frozen older modules and excluded Candidate/Coords remain unchanged.
 
-## Boundaries and continuation
+## Scope and stop
 
-All writes remained inside the assigned scope. No network, agents, Git mutations, installations, toolchain/environment/configuration edits or dependency rebuilds occurred. Every Lean invocation used the authorized probe/build wrapper. `STATEMENT_FREEZE_A2.sha256`, `CONTINUATION2_PROVENANCE.json` and `CONTINUATION2_DELIVERABLES.sha256` record exact artifacts and receipts.
+All writes stayed in this scope. No agents, network, Git mutations, installs, toolchain/environment/configuration edits or dependency rebuilds occurred. Lean ran only through the authorized wrappers. The single duplicate official ConeMem invocation is disclosed above; no module exceeded its three-official-strike budget. All new modules are <=400 lines. No watchdog kills.
 
-The run stops on the remaining mathematical assembly obligations, not on an exhausted new module budget or a syntax error. No questions or approval requests are pending. Next proof work must produce cone membership and the six residual global properties; local analytic open embeddings and local smoothness do not supply these by themselves. The original topological Poincare theorem remains incomplete.
+The run stops at the remaining mathematical field/satisfiability block, not a syntax error or fresh official-build limit. No questions are pending. HANDOFF.md lists the exact reusable results and open work. Original Poincare remains incomplete.

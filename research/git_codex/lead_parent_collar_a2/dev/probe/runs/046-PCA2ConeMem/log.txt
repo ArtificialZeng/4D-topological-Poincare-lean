@@ -1,0 +1,135 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeMem.lean:155:101: error: linarith failed to find a contradiction
+negative : Bool
+δ ρ ε₀ η₁ : ℝ
+P : SmallPreparation negative δ ρ ε₀ η₁
+hscale : P.data.η ≤ controlRadius negative / 2
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide δ P.data.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < P.data.η
+η : ℝ := P.data.η
+κ : ℝ := P.data.κ
+lam : ℝ → ℝ := P.data.lam
+D : ℝ := -q.1.im
+hη : 0 < η
+hD : 0 ≤ D
+hDε : D < P.data.ε
+hκ : κ < η / 16
+hell : 0 ≤ lam ‖q.2‖
+hellκ : lam ‖q.2‖ ≤ κ
+hx : |q.1.re - jTau j| < η
+hp✝ : ‖(D, lam ‖q.2‖, q.1.re - jTau j)‖ < controlRadius negative
+hζ✝ : ‖q.2‖ ≤ 1 / 16
+hl✝ : |(jLocalR negative j lam q).1.re - portRadius| < 1 / 32
+ho✝¹ : |outsideBaseParam j (D, lam ‖q.2‖, q.1.re - jTau j) q.2 - portRadius| < 1 / 32
+hc0 : 0 ≤ (2 - 2 * |q.1.re - jTau j| / η).smoothTransition
+hc1 : (2 - 2 * |q.1.re - jTau j| / η).smoothTransition ≤ 1
+hcut : 0 ≤ jCut η (q.1.re - jTau j) * (regDepth lam D q.2 - D) ∧ jCut η (q.1.re - jTau j) * (regDepth lam D q.2 - D) ≤ κ
+hLu : (jLocalR2 negative j lam η q).1.re < 1 / 2
+hLc : 1 / 8 < (jLocalR2 negative j lam η q).1.re
+hκ32 : κ < 1 / 32
+hdiffκ : regDepth lam D q.2 ≤ κ + D
+hdiff0 : D ≤ regDepth lam D q.2
+hnhi : (jLocalR negative j lam q).1.im ≤ 1 / 8 - -q.1.im / 2
+hnlo : 1 / 8 + q.1.im ≤ (jLocalR negative j lam q).1.im
+hb : 1 / 8 < (jLocalR negative j lam q).1.re
+hou : (jOut ?negative j q).1.re - 1 / 4 < 1 / 32
+hol : 1 / 4 < 1 / 32 + (jOut ?negative j q).1.re
+hlu : (jLocalR negative j lam q).1.re - 1 / 4 < 1 / 32
+hll : 1 / 4 < 1 / 32 + (jLocalR negative j lam q).1.re
+ho✝ : |(jOut ?negative j q).1.re - 1 / 4| < 1 / 32
+ho : |outsideBaseParam j (D, lam ‖q.2‖, q.1.re - jTau j) q.2 - 1 / 4| < 1 / 32
+hl : |(jLocalR negative j lam q).1.re - 1 / 4| < 1 / 32
+hζ : ‖q.2‖ ≤ 1 / 16
+hp : |D| < controlRadius negative ∧ |lam ‖q.2‖| < controlRadius negative ∧ |q.1.re - jTau j| < controlRadius negative
+a✝ : (jOut negative j q).1.re ≤ 1 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeMem.lean:156:82: error: linarith failed to find a contradiction
+negative : Bool
+δ ρ ε₀ η₁ : ℝ
+P : SmallPreparation negative δ ρ ε₀ η₁
+hscale : P.data.η ≤ controlRadius negative / 2
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide δ P.data.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < P.data.η
+η : ℝ := P.data.η
+κ : ℝ := P.data.κ
+lam : ℝ → ℝ := P.data.lam
+D : ℝ := -q.1.im
+hη : 0 < η
+hD : 0 ≤ D
+hDε : D < P.data.ε
+hκ : κ < η / 16
+hell : 0 ≤ lam ‖q.2‖
+hellκ : lam ‖q.2‖ ≤ κ
+hx : |q.1.re - jTau j| < η
+hp : ‖(D, lam ‖q.2‖, q.1.re - jTau j)‖ < controlRadius negative
+hζ : ‖q.2‖ ≤ 1 / 16
+hl : |(jLocalR negative j lam q).1.re - portRadius| < 1 / 32
+ho✝ : |outsideBaseParam j (D, lam ‖q.2‖, q.1.re - jTau j) q.2 - portRadius| < 1 / 32
+ho : |(jOut ?negative j q).1.re - portRadius| < 1 / 32
+hll : -(1 / 32) < (jLocalR negative j lam q).1.re - portRadius
+hlu : (jLocalR negative j lam q).1.re - portRadius < 1 / 32
+hol : -(1 / 32) < (jOut ?negative j q).1.re - portRadius
+hb : normalRadius < (jLocalR negative j lam q).1.re
+hnlo : normalRadius - -q.1.im ≤ (jLocalR negative j lam q).1.im
+hnhi : (jLocalR negative j lam q).1.im ≤ normalRadius - -q.1.im / 2
+hdiff0 : 0 ≤ regDepth lam D q.2 - D
+hdiffκ : regDepth lam D q.2 - D ≤ κ
+hc0 : 0 ≤ (2 - 2 * |q.1.re - jTau j| / η).smoothTransition
+hc1 : (2 - 2 * |q.1.re - jTau j| / η).smoothTransition ≤ 1
+hcut : 0 ≤ jCut η (q.1.re - jTau j) * (regDepth lam D q.2 - D) ∧ jCut η (q.1.re - jTau j) * (regDepth lam D q.2 - D) ≤ κ
+hκ32 : κ < 1 / 32
+hLc : normalRadius < (jLocalR2 negative j lam η q).1.re
+hLu : (jLocalR2 negative j lam η q).1.re < 1 / 2
+hOc : normalRadius < (jOut negative j q).1.re
+hou : (jOut ?negative j q).1.re - 1 / 4 < 1 / 32
+a✝ : 1 / 2 ≤ (jOut negative j q).1.re
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeMem.lean:160:4: error: 'change' tactic failed, pattern
+  ?m.1750 + ?m.1752 * (?m.1754 - ?m.1756) = ?m.1758
+is not definitionally equal to target
+  (jPolarR2 negative j lam η q).1.re =
+    (1 - jWeightR j lam q) * (jLocalR2 negative j lam η q).1.re + jWeightR j lam q * (jOut negative j q).1.re
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeMem.lean:169:6: error: 'change' tactic failed, pattern
+  ?m.1820 + ?m.1822 * (?m.1824 - ?m.1826) = ?m.1828
+is not definitionally equal to target
+  (jPolarR2 negative j lam η q).1.im =
+    (1 - jWeightR j lam q) * (jLocalR negative j lam q).1.im + jWeightR j lam q * (normalRadius - D)
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+
+exit=1 killed=None peak_rss_kb=4194352 secs=19 run=046-PCA2ConeMem

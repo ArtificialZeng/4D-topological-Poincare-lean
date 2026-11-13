@@ -1,0 +1,140 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:18:49: error: Type mismatch
+  le_refl 0
+has type
+  0 ≤ 0
+but is expected to have type
+  t ≤ t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:65:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < T.coordinates.η
+h :
+  jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q) ∈ cReg (k, j)
+hd : -q.1.im < T.coordinates.ε
+hs : T.small.data.ε ≤ T.small.data.η / 16
+hc : T.small.data.η ≤ 1 / 128
+hD : q.1.im ≤ 0
+a✝ : 1 / 8 < -q.1.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:70:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < T.coordinates.η
+h :
+  jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q) ∈ cReg (k, j)
+hb :
+  1 / 4 < 1 / 32 + (jLocalR (sign k) j T.small.data.lam q).1.re ∧
+    (jLocalR (sign k) j T.small.data.lam q).1.re - 1 / 4 < 1 / 32
+hDn : -q.1.im ≤ 1 / 8
+hD : q.1.im ≤ 0
+a✝ : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ 1 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:101:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+o : FiniteKinkPorts.Outside n
+ho : (↑o.1, ↑o.2) = parentCoord sign k q
+hc : BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re ∈ TwoKinkGeneratorTubes.corridor
+hb : ‖(parentCoord sign k q).1‖ < FiniteKinkPorts.outerRadius n
+hd : -q.1.im < T.coordinates.ε
+hs : T.small.data.ε ≤ T.small.data.η / 16
+he : T.small.data.η ≤ 1 / 128
+hz : |q.2.re| ≤ 1 / 16
+hτ : q.1.re ≤ 1 ∧ 2 ≤ 1 + 2 * q.1.re
+ht : 1 / 2 ≤ q.1.re ∧ q.1.re ≤ 1
+a✝ : 1 / 8 + q.1.im < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑o.1, ↑o.2).2
+in the target expression
+  ‖↑o.2‖ = normalRadius + q.1.im
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+ht : q.1.re ∈ Icc (1 / 2) 1
+o : FiniteKinkPorts.Outside n
+ho : (↑o.1, ↑o.2) = parentCoord sign k q
+hτ : 2 - 2 * q.1.re ∈ Icc 0 1
+hz : |q.2.re| ≤ 1 / 16
+hc : BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re ∈ TwoKinkGeneratorTubes.corridor
+hb : ‖(parentCoord sign k q).1‖ < FiniteKinkPorts.outerRadius n
+hD : 0 ≤ normalRadius + q.1.im
+ho1 : (↑o.1, ↑o.2).1 = (parentCoord sign k q).1
+ho2 : (↑o.1, ↑o.2).2 = (parentCoord sign k q).2
+⊢ ‖↑o.2‖ = normalRadius + q.1.im
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:108:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑o.1, ↑o.2).1
+in the target expression
+  ‖↑o.1‖ < FiniteKinkPorts.outerRadius n ∧ ‖↑o.2‖ < normalRadius ↔ q.1.im < 0
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+ht : q.1.re ∈ Icc (1 / 2) 1
+o : FiniteKinkPorts.Outside n
+ho : (↑o.1, ↑o.2) = parentCoord sign k q
+hτ : 2 - 2 * q.1.re ∈ Icc 0 1
+hz : |q.2.re| ≤ 1 / 16
+hc : BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re ∈ TwoKinkGeneratorTubes.corridor
+hb : ‖(parentCoord sign k q).1‖ < FiniteKinkPorts.outerRadius n
+hD : 0 ≤ normalRadius + q.1.im
+ho1 : (↑o.1, ↑o.2).1 = (parentCoord sign k q).1
+ho2 : (↑o.1, ↑o.2).2 = (parentCoord sign k q).2
+hn2 : ‖↑o.2‖ = normalRadius + q.1.im
+⊢ ‖↑o.1‖ < FiniteKinkPorts.outerRadius n ∧ ‖↑o.2‖ < normalRadius ↔ q.1.im < 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:123:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+ht : 0 ≤ q.1.re ∧ q.1.re < 1
+hd : -q.1.im < T.coordinates.ε
+hs : T.small.data.ε ≤ T.small.data.η / 16
+hc : T.small.data.η ≤ 1 / 128
+hD : q.1.im ≤ 0
+a✝ : 1 / 8 < -q.1.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Boundary.lean:133:4: error: Type mismatch
+  Classical.choose_spec ?m.299
+has type
+  ?m.298 (Classical.choose ?m.299)
+but is expected to have type
+  (↑(Classical.choose ⋯).1, ↑(Classical.choose ⋯).2) = parentCoord sign k q
+
+exit=1 killed=None peak_rss_kb=4153088 secs=13 run=054-PCA2Boundary

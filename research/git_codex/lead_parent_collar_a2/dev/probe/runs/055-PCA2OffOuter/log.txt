@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OffOuter.lean:63:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(Classical.choose ⋯).1, ↑(Classical.choose ⋯).2).1
+in the target expression
+  ‖↑(Classical.choose ⋯).1‖ < FiniteKinkPorts.outerRadius n
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PieceParameters sign k
+N : ℕ
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+ht : 0 ≤ q.1.re ∧ q.1.re < 1
+a : FiniteKinkPorts.OuterTorus n
+hcore : ¬(q.1.im = 0 ∧ ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k)
+hleft : ¬q.1.re < C.η
+hlocal : ¬q.1.re ≤ 1 / 2 - C.η
+hright : ¬q.1.re ≤ 1 / 2
+he : (↑(Classical.choose ⋯).1, ↑(Classical.choose ⋯).2).1 = (parentCoord sign k q).1
+⊢ ‖↑(Classical.choose ⋯).1‖ < FiniteKinkPorts.outerRadius n
+
+exit=1 killed=None peak_rss_kb=4131744 secs=13 run=055-PCA2OffOuter
