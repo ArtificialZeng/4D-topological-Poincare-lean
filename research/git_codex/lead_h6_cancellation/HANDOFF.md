@@ -1,38 +1,31 @@
-# LEAD-CX-H6-CANCEL final handoff
+# LEAD-CX-H6-CANCEL continuation handoff
 
-Lead: Claude. Work stopped at the authorized three-module C2 geometry cap. All writes stayed in this scope. No questions or external actions are pending.
-
-## Proved status
-
-1. C1 COMPLETE: H6CPair — explicit crossing quotient homeomorphism compatible with both cell maps; distinct pairs disjoint; exact exposed-feet intersection with the base; base meetings at time one off side; compact pair carriers.
-2. C4 COMPLETE: H6CLens — finite disjoint closed lens absorption in collar coordinates, transport to an embedded base range, lower identity, off-support/side identity, and upper graph marking. C3 is imported from RevH6Check, not reproved. C2 must still supply the ambient-frontier zero condition.
-3. C2 statement FROZEN in H6CPairModel; C5 COMPLETE in H6CAssemble:
+C2 COMPLETE. Six further geometry modules, all officially compiled with exit 0 before the next.
 
 ```lean
-Poincare4D.Section10H6.cancellationProduct_of_pairModel :
-  PairModelStatement → cancellationProductTarget
+Poincare4D.Section10H6.pairModelStatement_holds : PairModelStatement
+Poincare4D.Section10H6.cancellationProductTarget_holds : cancellationProductTarget
 ```
 
-The frozen source was compiled and hashed before any consumer was written. Its SHA256 is `78dc35efede508373c2ae07ef3508640925c9023853f76ee3992b988891ddf27`. See STATEMENT_FREEZE.sha256. It has not changed.
+Defined/proved in `source/H6CModelFinish.lean`. All frozen PairLensModel fields are discharged; no C2 premise remains. The original `poincare_4d_topological` remains INCOMPLETE.
 
-4. C2 PARTIAL: three officially compiled geometry modules: H6CModelNormalize (tame double-disk patch normalization), H6CModelCone (radius-preserving coning), H6CModelTransport (handle and crossing-quotient changes between two supplied tame presentations). There is NO relative lens model. No fourth geometry module was started. REPORT.md states the remaining reference patch, marked reference lens, abstract-reference transport, exposed-feet, ambient-frontier, and upper-boundary obligations precisely.
-5. H6CAudit COMPLETE: exact types, all owned declarations safe/std3, explicit unknown-rejecting constant-closure walk. 219 roots; 28,229 closure constants; only propext, Classical.choice, Quot.sound.
+The accepted eight baseline sources and frozen C2 statement remain unchanged. SHA256: `78dc35efede508373c2ae07ef3508640925c9023853f76ee3992b988891ddf27`.
 
-## Official receipts
+## Official geometry exits
 
-- `build/H6CPair-001.json`: exit 0.
-- `build/H6CLens-001.json`: exit 0.
-- `build/H6CPairModel-001.json`: exit 0.
-- `build/H6CAssemble-001.json`: exit 0.
-- `build/H6CModelNormalize-001.json`: exit 0.
-- `build/H6CModelCone-001.json`: exit 0.
-- `build/H6CModelTransport-001.json`: exit 0.
-- `build/H6CAudit-001.json`: exit 0.
+- `build/H6CModelReference-001.json`: **0**.
+- `build/H6CModelPatches-001.json`: **0**.
+- `build/H6CModelPair-001.json`: **0**.
+- `build/H6CModelQuotient-001.json`: **0**.
+- `build/H6CModelLens-001.json`: **0**.
+- `build/H6CModelFinish-001.json`: **0**.
 
-All eight official attempts succeeded first time; no official failures. Probe failures: Pair 2, Lens 6, PairModel 0, Assemble 4, Normalize 2, Cone 0, Transport 0, Audit 1. One initial missing-file runner failure occurred before Lean. No strike threshold was reached. Every current source and object hash matches its receipt. SOURCE_SHA256SUMS.txt records current source hashes.
+All first attempts succeeded. No module reached its strike limit. Geometry stopped after exactly six further modules because C2 was proved.
 
-## Remaining target
+## Audit
 
-`PairModelStatement` is unproved. `cancellationProductTarget` is proved ONLY from that frozen statement. The original `poincare_4d_topological` remains INCOMPLETE. No unconditional cancellation or original Poincare theorem is claimed.
+H6CContinuationAudit probe PASS: exact frozen terminal types, all owned declarations safe, full unknown-rejecting closure walk, 607 roots and 54,460 constants, only propext / Classical.choice / Quot.sound. Official receipt `build/H6CContinuationAudit-001.json`: **exit 0**. Exact-type and closure checks PASS.
 
-Next consumer: read REPORT.md and the frozen PairLensModel fields; finish the explicit marked reference lens geometry under a new allocation, then supply PairModelStatement to the existing audited C5 theorem. Existing environment and all probe WIP are preserved.
+REPORT.md explains the construction, exact scope and provenance. CONTINUATION_PROGRESS.md preserves the earlier report and per-module updates. No remaining C2 fields or proof obligations. Next: lead acceptance review of the new six modules and audit; use cancellationProductTarget_holds at the previously accepted C5/C0 consumers. This handoff makes no claim that the global Poincare formalization is finished.
+
+Final verification: all seven continuation official exits 0, each first attempt. All new source/snapshot/object hashes match their receipts; all accepted baseline source hashes and the frozen statement hash are unchanged. See CONTINUATION_SOURCE_SHA256SUMS.txt. Failed Lean probes: H6CModelReference: 1, H6CModelPatches: 3, H6CModelPair: 1, H6CModelQuotient: 2, H6CModelLens: 1, H6CModelFinish: 2, H6CContinuationAudit: 0. The separate module-Pair generation/runner failure preceded Lean. No strike limit reached.

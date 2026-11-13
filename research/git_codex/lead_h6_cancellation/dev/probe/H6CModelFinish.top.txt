@@ -1,0 +1,140 @@
+
+theorem pair_cell2_index (j : Fin D.two) (p : Handle 2)
+    (h : D.cell2 (j,p) ∈ pairCarrier D k) : j = D.matching k := by
+  rcases h with ⟨r,hr⟩ | ⟨r,hr⟩
+  · exact (Prod.mk.inj (D.cell2_embedding.injective hr)).1.symm
+  · exact (D.crossing_only k r j p hr).1
+
+theorem pair_cell3_index (l : Fin D.three) (p : Handle 3)
+    (h : D.cell3 (l,p) ∈ pairCarrier D k) : l = k := by
+  by_contra hn
+  exact Set.disjoint_left.1 (pairCarrier_disjoint D hn) (Or.inr ⟨p,rfl⟩) h
+
+theorem referencePair_of_cell2 (q : Quotient (pairSetoid D k)) (p : Handle 2)
+    (h : (pairHomeomorph D k q).val = D.cell2 (D.matching k,p)) :
+    (referencePairHomeomorph D k q).val = (model2 D k p).val := by
+  have hq : q = Quotient.mk _ (.inl p) := (pairHomeomorph D k).injective (Subtype.ext h)
+  rw [hq]; rfl
+
+theorem referencePair_of_cell3 (q : Quotient (pairSetoid D k)) (p : Handle 3)
+    (h : (pairHomeomorph D k q).val = D.cell3 (k,p)) :
+    (referencePairHomeomorph D k q).val = (model3 D k p).val := by
+  have hq : q = Quotient.mk _ (.inr p) := (pairHomeomorph D k).injective (Subtype.ext h)
+  rw [hq]; rfl
+
+theorem reference_base_roof (q : Quotient (pairSetoid D k))
+    (hb : (pairHomeomorph D k q).val ∈ range D.baseMap)
+    (hn : (pairHomeomorph D k q).val ∉ D.cell2 '' {q | q.2 ∈ openFoot 2} ∪ D.cell3 '' {q | q.2 ∈ openFoot 3}) :
+    referenceRoof (referencePairHomeomorph D k q).val := by
+  induction q using Quotient.inductionOn with | h q =>
+    cases q with
+    | inl p =>
+      change referenceRoof (model2 D k p).val
+      by_contra hr
+      obtain ⟨b,hb⟩ := hb
+      have hp := (D.cell2_base (D.matching k,p) b hb.symm).1
+      exact hn (model2_base_open D k p hp hr)
+    | inr p =>
+      change referenceRoof (model3 D k p).val
+      by_contra hr
+      obtain ⟨b,hb⟩ := hb
+      have hp := (D.cell3_base (k,p) b hb.symm).1
+      have hco : ‖p.2.val‖ < 1 := lt_of_le_of_ne (disk2_norm_le p.2)
+        (fun he => hr ((model3_roof_iff D k p).2 he))
+      exact hn (Or.inr ⟨(k,p),⟨hp,hco⟩,rfl⟩)
+
+theorem reference_upper_roof (q : Quotient (pairSetoid D k))
+    (hu : (pairHomeomorph D k q).val ∈ Z.upper) :
+    referenceRoof (referencePairHomeomorph D k q).val := by
+  rw [D.upper_eq] at hu
+  rcases hu with (hb | h2) | h3
+  · obtain ⟨b,hb1,hbe⟩ := hb.1
+    exact reference_base_roof D k q ⟨b,hbe⟩ hb.2
+  · obtain ⟨⟨j,p⟩,hp,hpe⟩ := h2.1
+    have hj : j = D.matching k := pair_cell2_index D k j p (by rw [hpe]; exact (pairHomeomorph D k q).property)
+    subst j
+    rw [referencePair_of_cell2 D k q p hpe.symm]
+    by_contra hr
+    have hs : (model2Cylinder D k p).val.1 = 0 := by
+      rcases (model2_free_iff D k p).1 hp with h | h | h
+      · exact h
+      · exact (hr ((model2_roof_iff D k p).2 (Or.inl h))).elim
+      · exact (hr ((model2_roof_iff D k p).2 (Or.inr h))).elim
+    apply h2.2
+    rw [← hpe]
+    exact model2_open3 D k p hs hr
+  · obtain ⟨⟨l,p⟩,hp,hpe⟩ := h3
+    have hl : l = k := pair_cell3_index D k l p (by rw [hpe]; exact (pairHomeomorph D k q).property)
+    subst l
+    rw [referencePair_of_cell3 D k q p hpe.symm]
+    exact (model3_roof_iff D k p).2 hp
+
+theorem model2_roof_upper (p : Handle 2) (hr : referenceRoof (model2 D k p).val) :
+    D.cell2 (D.matching k,p) ∈ Z.upper := by
+  have hp : p ∈ FreeFace 2 := (model2_free_iff D k p).2 (Or.inr ((model2_roof_iff D k p).1 hr))
+  have hn : D.cell2 (D.matching k,p) ∉ D.cell3 '' {q | q.2 ∈ openFoot 3} := by
+    rintro ⟨⟨l,q⟩,hq,he⟩
+    obtain ⟨hm,c,a,hq',hp'⟩ := D.crossing_only l q (D.matching k) p he
+    have hl : l = k := (D.matching.injective hm).symm
+    subst l
+    have heq : (model3 D k q).val = (model2 D k p).val := by
+      rw [hq',hp']; exact model_cross D k c a
+    have hf : q ∈ FreeFace 3 := (model3_roof_iff D k q).1 (by rw [heq]; exact hr)
+    exact (ne_of_lt hq.2) hf
+  rw [D.upper_eq]
+  exact Or.inl (Or.inr ⟨⟨(D.matching k,p),hp,rfl⟩,hn⟩)
+
+theorem reference_roof_upper (q : Quotient (pairSetoid D k))
+    (hr : referenceRoof (referencePairHomeomorph D k q).val) :
+    (pairHomeomorph D k q).val ∈ Z.upper := by
+  induction q using Quotient.inductionOn with | h q =>
+    cases q with
+    | inl p => exact model2_roof_upper D k p hr
+    | inr p =>
+      have hp := (model3_roof_iff D k p).1 hr
+      rw [D.upper_eq]
+      exact Or.inr ⟨(k,p),hp,rfl⟩
+
+theorem reference_graph_roof (p : ReferenceBody) : p.val.2 = φstd p.val.1 ↔ referenceRoof p.val := by
+  have h := (reference_body_iff p.val).1 p.property
+  have hmin : φstd p.val.1 = min (2-‖p.val.1.1‖) (4-2*‖p.val.1.2‖) :=
+    max_eq_right (le_min (by linarith [h.1,h.2.1]) (by linarith [h.1,h.2.2]))
+  rw [hmin]
+  unfold referenceRoof
+  constructor
+  · intro he
+    rcases le_total (2-‖p.val.1.1‖) (4-2*‖p.val.1.2‖) with hh | hh
+    · rw [min_eq_left hh] at he; left; linarith
+    · rw [min_eq_right hh] at he; right; linarith
+  · intro he
+    apply le_antisymm (le_min (by linarith [h.2.1]) (by linarith [h.2.2]))
+    rcases he with he | he
+    · exact (min_le_left _ _).trans (by linarith)
+    · exact (min_le_right _ _).trans (by linarith)
+
+theorem actualPairLensHomeomorph_top (q : Quotient (pairSetoid D k)) :
+    (pairHomeomorph D k q).val ∈ Z.upper ↔
+      (actualPairLensHomeomorph D k q).val.2 = actualLensHeight D k (actualPairLensHomeomorph D k q).val.1 := by
+  have hg : (actualPairLensHomeomorph D k q).val.2 = actualLensHeight D k (actualPairLensHomeomorph D k q).val.1 ↔
+      referenceRoof (referencePairHomeomorph D k q).val := by
+    change (referencePairHomeomorph D k q).val.2 = φstd
+      (attachingHomeomorph D k ((attachingHomeomorph D k).symm
+        (referenceLensHomeomorph (referencePairHomeomorph D k q)).val.1)).val ↔ _
+    rw [Homeomorph.apply_symm_apply]
+    exact reference_graph_roof _
+  exact ⟨fun h => hg.2 (reference_upper_roof D k q h),fun h => reference_roof_upper D k q (hg.1 h)⟩
+
+def actualPairLensModel (c : TopCertificate Z) : PairLensModel D k where
+  height := actualLensHeight D k
+  nonneg x := φstd_nonneg _
+  zero_iff := actualLensHeight_zero_iff D k c
+  e := actualPairLensHomeomorph D k
+  rel := actualPairLensHomeomorph_rel D k
+  top := actualPairLensHomeomorph_top D k
+
+theorem pairModelStatement_holds : PairModelStatement := by
+  intro P _ _ _ U Z c D k
+  exact ⟨actualPairLensModel D k c⟩
+
+theorem cancellationProductTarget_holds : cancellationProductTarget :=
+  cancellationProduct_of_pairModel pairModelStatement_holds
