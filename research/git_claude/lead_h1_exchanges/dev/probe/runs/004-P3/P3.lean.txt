@@ -1,0 +1,15 @@
+import Section10SkeletonTargetR3
+import Section10ControlR2
+import OriginalRealizationTerminal
+import OneChunkTarget
+import RequestBridgeTarget
+open Poincare4D
+open CompactTriadInterface
+#print Handle
+#print Foot
+#print FreeFace
+#print zeroDisk
+#print CompactTriadInterface.Disk
+#print Section10Skeleton.RelTriad
+#check @Morse.IsCriticalPointAt
+#print DifferentialGeometry.Topology.Morse.IsCriticalPointAt

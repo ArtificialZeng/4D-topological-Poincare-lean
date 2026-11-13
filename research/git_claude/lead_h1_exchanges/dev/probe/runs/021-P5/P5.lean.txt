@@ -1,0 +1,9 @@
+import H1Target
+import ActualFullLevelSmoothStructure
+import ActualClosedCompactComponentDeletion
+import CofinalFiniteAugmentation
+open Poincare4D
+#check @ActualRegularMiddleLevelSmooth.exists_actual_full_level_smooth_structure
+#print ActualRegularMiddleLevelSmooth.FullLevel
+#check @ActualCofinalFiniteAugmentation.CofinalFamily.lower_subset
+#check @ActualCofinalFiniteAugmentation.CofinalFamily.deep_subset

@@ -1,0 +1,144 @@
+@OriginalRealization.inputs : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (self : OriginalRealization U) → MorseInputs U self.function self.bottom_function self.top_function
+@OriginalRealization.data : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (self : OriginalRealization U) → OriginalMorseData U self.function self.bottom_function self.top_function
+structure Poincare4D.CountableBufferedAttachments.MorseInputs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] (U : TopologicalSpace.Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ) :
+  Type
+number of parameters: 7
+fields:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.level : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.buffer : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.lower : ∀ (n : ℕ), self.level n < self.buffer n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.upper : ∀ (n : ℕ), self.buffer n < self.level (n + 1)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.cofinal : ∀ (c : ℝ), ∃ n, c < self.level n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.neighborhood : Set ↑(CappedCylinder ↑U)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.family : (n : ℕ) →
+      ProperJointHandles.JointFamily U g f₀ f₁ (self.buffer n) (self.level (n + 1)) self.neighborhood
+  Poincare4D.CountableBufferedAttachments.MorseInputs.ends : ∀ (n : ℕ),
+      HCAllStrataCriticalValueContract.RegularEndpoints
+  Poincare4D.CountableBufferedAttachments.MorseInputs.regular : ∀ (n : ℕ) (x : ↑(CappedCylinder ↑U)),
+      g x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.bottom_regular : ∀ (n : ℕ) (x : P),
+      f₀ x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.top_regular : ∀ (n : ℕ) (x : ↥U),
+      f₁ x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x
+constructor:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} (level buffer : ℕ → ℝ)
+    (lower : ∀ (n : ℕ), level n < buffer n) (upper : ∀ (n : ℕ), buffer n < level (n + 1))
+    (cofinal : ∀ (c : ℝ), ∃ n, c < level n) (neighborhood : Set ↑(CappedCylinder ↑U))
+    (family : (n : ℕ) → ProperJointHandles.JointFamily U g f₀ f₁ (buffer n) (level (n + 1)) neighborhood)
+    (ends : ∀ (n : ℕ), HCAllStrataCriticalValueContract.RegularEndpoints)
+    (regular :
+      ∀ (n : ℕ) (x : ↑(CappedCylinder ↑U)),
+        g x ∈ Set.Icc (level n) (buffer n) → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x)
+    (bottom_regular :
+      ∀ (n : ℕ) (x : P),
+        f₀ x ∈ Set.Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x)
+    (top_regular :
+      ∀ (n : ℕ) (x : ↥U),
+        f₁ x ∈ Set.Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x) :
+    MorseInputs U g f₀ f₁
+structure Poincare4D.CountableMorseSupplier.OriginalMorseData {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] (U : TopologicalSpace.Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ) :
+  Type
+number of parameters: 7
+fields:
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.smooth : ContMDiff nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.proper : IsProperMap g
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.sublevels : ∀ (a : ℝ), IsCompact {x | g x ≤ a}
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.morse : ∀ (x : ↑(CappedCylinder ↑U)),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x →
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt nativeModel g x
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.finite : ∀ (K : Set ↑(CappedCylinder ↑U)),
+      IsCompact K → {x | x ∈ K ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x}.Finite
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_smooth : ContMDiff (modelWithCornersSelf ℝ Euclidean4)
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) f₀
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_proper : IsProperMap f₀
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_morse : ∀ (x : P),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x →
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_smooth : ContMDiff (modelWithCornersSelf ℝ Euclidean4)
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) f₁
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_proper : IsProperMap f₁
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_morse : ∀ (x : ↥U),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x →
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.neighborhood : Set ↑(CappedCylinder ↑U)
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.neighborhood_open : IsOpen self.neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.boundary_in : ModelWithCorners.boundary ↑(CappedCylinder ↑U) ⊆
+      self.neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.noncritical : ∀ x ∈ self.neighborhood,
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_neighborhood : Set ↑(CappedCylinder ↑U)
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_neighborhood : Set ↑(CappedCylinder ↑U)
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_open : IsOpen self.bottom_neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_open : IsOpen self.top_neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_in : Set.range ⇑(bottom ↑U) ⊆ self.bottom_neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_in : Set.range ⇑(top ↑U) ⊆ self.top_neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.bottom_form : Set.EqOn g (fun z => f₀ (↑z).1 + ↑(↑z).2)
+      self.bottom_neighborhood
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.top_form : Set.EqOn g
+      (fun z => if hp : (↑z).1 ∈ U then f₁ ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) self.top_neighborhood
+constructor:
+  Poincare4D.CountableMorseSupplier.OriginalMorseData.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+    (smooth : ContMDiff nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (proper : IsProperMap g)
+    (sublevels : ∀ (a : ℝ), IsCompact {x | g x ≤ a})
+    (morse :
+      ∀ (x : ↑(CappedCylinder ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x →
+          DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt nativeModel g x)
+    (finite :
+      ∀ (K : Set ↑(CappedCylinder ↑U)),
+        IsCompact K → {x | x ∈ K ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x}.Finite)
+    (bottom_smooth : ContMDiff (modelWithCornersSelf ℝ Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f₀)
+    (bottom_proper : IsProperMap f₀)
+    (bottom_morse :
+      ∀ (x : P),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x →
+          DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x)
+    (top_smooth : ContMDiff (modelWithCornersSelf ℝ Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f₁)
+    (top_proper : IsProperMap f₁)
+    (top_morse :
+      ∀ (x : ↥U),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x →
+          DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x)
+    (neighborhood : Set ↑(CappedCylinder ↑U)) (neighborhood_open : IsOpen neighborhood)
+    (boundary_in : ModelWithCorners.boundary ↑(CappedCylinder ↑U) ⊆ neighborhood)
+    (noncritical : ∀ x ∈ neighborhood, ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x)
+    (bottom_neighborhood top_neighborhood : Set ↑(CappedCylinder ↑U)) (bottom_open : IsOpen bottom_neighborhood)
+    (top_open : IsOpen top_neighborhood) (bottom_in : Set.range ⇑(bottom ↑U) ⊆ bottom_neighborhood)
+    (top_in : Set.range ⇑(top ↑U) ⊆ top_neighborhood)
+    (bottom_form : Set.EqOn g (fun z => f₀ (↑z).1 + ↑(↑z).2) bottom_neighborhood)
+    (top_form : Set.EqOn g (fun z => if hp : (↑z).1 ∈ U then f₁ ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) top_neighborhood) :
+    OriginalMorseData U g f₀ f₁
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P2.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Disk`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P2.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `diskInterior`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P2.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `zeroDisk`
+@CompactExhaustion.isCompact : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X) (n : ℕ),
+  IsCompact (K n)
+@CompactExhaustion.exists_superset_of_isCompact : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X)
+  {s : Set X}, IsCompact s → ∃ n, s ⊆ K n
+@CompactExhaustion.subset : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X) ⦃m n : ℕ⦄,
+  m ≤ n → K m ⊆ K n
+@CompactExhaustion.subset_interior_succ : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X)
+  (n : ℕ), K n ⊆ interior (K (n + 1))
+
+exit=1 killed=None peak_rss_kb=4246176 secs=3 run=003-P2
