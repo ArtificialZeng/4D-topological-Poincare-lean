@@ -1,0 +1,123 @@
+import TopChunkTarget
+import Mathlib.Topology.Homeomorph.Lemmas
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+namespace Poincare4D.Section10H6
+open Section10Skeleton ProperCobordism
+open DifferentialGeometry.Topology (Disk)
+open CompactTriadInterface (Handle Foot FreeFace sphereDisk)
+variable {P : Type} [TopologicalSpace P] {U : Opens P}
+
+/-- The actual carrier of one matched pair. -/
+def pairCarrier {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) : Set (W U) :=
+  range (fun q : Handle 2 => D.cell2 (D.matching k,q)) ∪
+    range (fun q : Handle 3 => D.cell3 (k,q))
+
+/-- The explicit crossing relation, including its diagonal and reverse. -/
+def pairRelation {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Handle 2 ⊕ Handle 3 → Handle 2 ⊕ Handle 3 → Prop
+  | .inl p, .inl q => p = q
+  | .inr p, .inr q => p = q
+  | .inl p, .inr q => ∃ c a : Disk 2,
+      p = (c,sphereDisk (D.along k a)) ∧ q = (sphereDisk (D.across k c),a)
+  | .inr q, .inl p => ∃ c a : Disk 2,
+      p = (c,sphereDisk (D.along k a)) ∧ q = (sphereDisk (D.across k c),a)
+
+/-- Each summand maps by its own frozen characteristic map. -/
+def pairMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Handle 2 ⊕ Handle 3 → W U :=
+  Sum.elim (fun q => D.cell2 (D.matching k,q)) (fun q => D.cell3 (k,q))
+
+theorem pairRelation_iff {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three)
+    (x y : Handle 2 ⊕ Handle 3) : pairRelation D k x y ↔ pairMap D k x = pairMap D k y := by
+  cases x with
+  | inl p =>
+    cases y with
+    | inl q =>
+      change p = q ↔ D.cell2 (D.matching k,p) = D.cell2 (D.matching k,q)
+      exact ⟨fun h => h ▸ rfl, fun h => (Prod.mk.inj (D.cell2_embedding.injective h)).2⟩
+    | inr q =>
+      constructor
+      · rintro ⟨c,a,rfl,rfl⟩
+        exact (D.crossing k c a).symm
+      · intro h
+        obtain ⟨_,c,a,hq,hp⟩ := D.crossing_only k q (D.matching k) p h.symm
+        exact ⟨c,a,hp,hq⟩
+  | inr q =>
+    cases y with
+    | inl p =>
+      constructor
+      · rintro ⟨c,a,rfl,rfl⟩
+        exact D.crossing k c a
+      · intro h
+        obtain ⟨_,c,a,hq,hp⟩ := D.crossing_only k q (D.matching k) p h
+        exact ⟨c,a,hp,hq⟩
+    | inr p =>
+      change q = p ↔ D.cell3 (k,q) = D.cell3 (k,p)
+      exact ⟨fun h => h ▸ rfl, fun h => (Prod.mk.inj (D.cell3_embedding.injective h)).2⟩
+
+def pairSetoid {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Setoid (Handle 2 ⊕ Handle 3) where
+  r := pairRelation D k
+  iseqv := ⟨fun x => (pairRelation_iff D k x x).2 rfl,
+    fun {x y} h => (pairRelation_iff D k y x).2 ((pairRelation_iff D k x y).1 h).symm,
+    fun {x y z} h h' => (pairRelation_iff D k x z).2
+      (((pairRelation_iff D k x y).1 h).trans ((pairRelation_iff D k y z).1 h'))⟩
+
+def pairInto {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Handle 2 ⊕ Handle 3 → pairCarrier D k := fun x => ⟨pairMap D k x, by
+  cases x with
+  | inl p => exact Or.inl ⟨p,rfl⟩
+  | inr q => exact Or.inr ⟨q,rfl⟩⟩
+
+theorem pairInto_continuous {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Continuous (pairInto D k) := by
+  apply Continuous.subtype_mk
+  apply continuous_sum_dom.2
+  exact ⟨D.cell2.continuous.comp (continuous_const.prodMk continuous_id),
+    D.cell3.continuous.comp (continuous_const.prodMk continuous_id)⟩
+
+def pairQuotientMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+    Quotient (pairSetoid D k) → pairCarrier D k :=
+  Quotient.lift (pairInto D k) (fun x y h => Subtype.ext ((pairRelation_iff D k x y).1 h))
+
+theorem pairQuotientMap_bijective {Z : RelTriad U} (D : CancellingPresentation Z)
+    (k : Fin D.three) : Bijective (pairQuotientMap D k) := by
+  constructor
+  · intro x y
+    induction x using Quotient.inductionOn with | h x =>
+      induction y using Quotient.inductionOn with | h y =>
+        intro h
+        apply Quotient.sound
+        exact (pairRelation_iff D k x y).2 (congrArg Subtype.val h)
+  · rintro ⟨x,hx⟩
+    rcases hx with ⟨p,rfl⟩ | ⟨q,rfl⟩
+    · exact ⟨Quotient.mk _ (.inl p),rfl⟩
+    · exact ⟨Quotient.mk _ (.inr q),rfl⟩
+
+/-- The point-set quotient homeomorphism; no pair-model geometry is assumed. -/
+def pairHomeomorph [T2Space P] {Z : RelTriad U} (D : CancellingPresentation Z)
+    (k : Fin D.three) : Quotient (pairSetoid D k) ≃ₜ pairCarrier D k :=
+  (pairInto_continuous D k).quotient_lift _ |>.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective (pairQuotientMap D k) (pairQuotientMap_bijective D k))
+
+@[simp] theorem pairHomeomorph_inl [T2Space P] {Z : RelTriad U} (D : CancellingPresentation Z)
+    (k : Fin D.three) (p : Handle 2) :
+    (pairHomeomorph D k (Quotient.mk _ (.inl p))).val = D.cell2 (D.matching k,p) := rfl
+@[simp] theorem pairHomeomorph_inr [T2Space P] {Z : RelTriad U} (D : CancellingPresentation Z)
+    (k : Fin D.three) (q : Handle 3) :
+    (pairHomeomorph D k (Quotient.mk _ (.inr q))).val = D.cell3 (k,q) := rfl
+
+theorem pairCarrier_disjoint {Z : RelTriad U} (D : CancellingPresentation Z)
+    {k l : Fin D.three} (hkl : k ≠ l) : Disjoint (pairCarrier D k) (pairCarrier D l) := by
+  rw [Set.disjoint_left]
+  rintro x (⟨p,rfl⟩ | ⟨q,rfl⟩) (⟨p',h⟩ | ⟨q',h⟩)
+  · exact hkl (D.matching.injective (Prod.mk.inj (D.cell2_embedding.injective h.symm)).1)
+  · exact hkl (D.matching.injective (D.crossing_only l q' (D.matching k) p h).1)
+  · exact hkl (D.matching.injective (D.crossing_only k q (D.matching l) p' h.symm).1.symm)
+  · exact hkl (Prod.mk.inj (D.cell3_embedding.injective h.symm)).1
+
+#print CompactTriadInterface.Foot
+#print CompactTriadInterface.sphereDisk
+end Poincare4D.Section10H6

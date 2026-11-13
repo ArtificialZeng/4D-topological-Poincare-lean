@@ -1,0 +1,72 @@
+import RevH6Check
+import Mathlib.Topology.Piecewise
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+namespace Poincare4D.Section10H6
+
+/-- Extension by zero from a closed attaching region. -/
+def lensHeight {X : Type*} [TopologicalSpace X] (E : Set X) (τ : C(E,ℝ)) (x : X) : ℝ := by
+  classical
+  exact if hx : x ∈ E then τ ⟨x,hx⟩ else 0
+
+theorem lensHeight_continuous {X : Type*} [TopologicalSpace X] {E : Set X}
+    (hE : IsClosed E) (τ : C(E,ℝ)) (hτ : ∀ x : E, x.val ∈ frontier E → τ x = 0) :
+    Continuous (lensHeight E τ) := by
+  classical
+  have hin : ContinuousOn (lensHeight E τ) E := by
+    rw [continuousOn_iff_continuous_restrict]
+    simpa only [Set.restrict, lensHeight, dif_pos, Subtype.coe_prop] using τ.continuous
+  have hout : ContinuousOn (lensHeight E τ) (closure Eᶜ) := by
+    have hz : ContinuousOn (fun _ : X => (0 : ℝ)) (closure Eᶜ) := continuousOn_const
+    apply hz.congr
+    intro x hx
+    by_cases he : x ∈ E
+    · exact (hτ ⟨x,he⟩ (by rw [frontier_eq_closure_inter_closure]; exact ⟨subset_closure he,hx⟩)).symm.trans
+        (by simp [lensHeight,he])
+    · simp [lensHeight,he]
+  have hc : ContinuousOn (lensHeight E τ) (E ∪ closure Eᶜ) :=
+    hin.union_of_isClosed hout hE isClosed_closure
+  have hu : E ∪ closure Eᶜ = univ := by
+    apply eq_univ_of_forall
+    intro x
+    by_cases hx : x ∈ E
+    · exact Or.inl hx
+    · exact Or.inr (subset_closure hx)
+  rw [hu] at hc
+  exact continuousOn_univ.1 hc
+
+/-- A collar with the nonnegative lens height added to its upper end. -/
+abbrev LensCollar {X : Type*} [TopologicalSpace X] (h : X → ℝ) :=
+  {p : X × ℝ // 0 ≤ p.2 ∧ p.2 ≤ 1 + h p.1}
+
+/-- Fibrewise affine absorption of all lenses. -/
+def lensRescale {X : Type*} [TopologicalSpace X] (h : X → ℝ) (hc : Continuous h)
+    (hn : ∀ x, 0 ≤ h x) : LensCollar h ≃ₜ X × unitInterval where
+  toFun p := (p.val.1, ⟨p.val.2 / (1 + h p.val.1),
+    div_nonneg p.property.1 (by linarith [hn p.val.1]),
+    (div_le_one (by linarith [hn p.val.1])).2 p.property.2⟩)
+  invFun p := ⟨(p.1,(p.2 : ℝ) * (1 + h p.1)),
+    mul_nonneg p.2.property.1 (by linarith [hn p.1]),
+    by nlinarith [p.2.property.2,hn p.1]⟩
+  left_inv p := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · exact div_mul_cancel₀ _ (by linarith [hn p.val.1])
+  right_inv p := by
+    apply Prod.ext
+    · rfl
+    · apply Subtype.ext
+      exact mul_div_cancel_right₀ _ (by linarith [hn p.1])
+  continuous_toFun := by
+    apply Continuous.prodMk (continuous_fst.comp continuous_subtype_val)
+    apply Continuous.subtype_mk
+    exact (continuous_snd.comp continuous_subtype_val).div
+      (continuous_const.add (hc.comp (continuous_fst.comp continuous_subtype_val)))
+      (fun p => by linarith [hn p.val.1])
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact continuous_fst.prodMk
+      ((continuous_subtype_val.comp continuous_snd).mul (continuous_const.add (hc.comp continuous_fst)))
+end Poincare4D.Section10H6

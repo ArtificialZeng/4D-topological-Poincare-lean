@@ -1,0 +1,72 @@
+
+theorem modelProductHomeomorph_upper (z : Z.carrier) :
+    z.val ∈ Z.upper ↔ (modelProductHomeomorph D M z).2 = 1 := by
+  obtain ⟨a,rfl⟩ := pairAtlasMap_surjective D z
+  rw [modelProductHomeomorph_atlas,absorbLenses_top_iff]
+  cases a with
+  | inl b =>
+    change D.baseMap b ∈ Z.upper ↔ (b.2 : ℝ) = 1 +
+      lensesHeight (pairAttachingRegion D) (fun k => (M k).height) b.1
+    rw [base_upper_iff]
+    constructor
+    · rintro ⟨ht,hh⟩
+      rw [hh,add_zero]
+      exact congrArg Subtype.val ht
+    · intro h
+      have hn := lensesHeight_nonneg (pairAttachingRegion D) (fun k => (M k).height)
+        (fun k => (M k).nonneg) b.1
+      have hh : lensesHeight (pairAttachingRegion D) (fun k => (M k).height) b.1 = 0 :=
+        by linarith [b.2.property.2]
+      exact ⟨Subtype.ext (by simpa [hh] using h),hh⟩
+  | inr a =>
+    obtain ⟨k,p⟩ := a
+    change p.val ∈ Z.upper ↔ (pairCoordinates D M k p).2 = 1 +
+      lensesHeight (pairAttachingRegion D) (fun k => (M k).height) (pairCoordinates D M k p).1
+    rw [lensesHeight_on _ _ (pairAttachingRegion_disjoint D) k
+      ⟨_,pairCoordinates_mem D M k p⟩]
+    rw [modelOnPair_top]
+    change _ = _ ↔ 1 + (modelOnPair D M k p).val.2 = 1 + _
+    exact ⟨fun h => congrArg (fun u : ℝ => 1+u) h,fun h => add_left_cancel h⟩
+
+theorem modelProductHomeomorph_lower (x : Z.lower) :
+    modelProductHomeomorph D M ⟨x.val,Z.lower_in x.property⟩ = (x,0) := by
+  have heq : pairAtlasMap D (.inl (x,0)) = ⟨x.val,Z.lower_in x.property⟩ :=
+    Subtype.ext (D.base_lower x)
+  rw [← heq,modelProductHomeomorph_atlas]
+  exact absorbLenses_lower _ _ _ _ _ _ x
+
+theorem modelProductHomeomorph_side (x : Z.side) :
+    ((modelProductHomeomorph D M ⟨x.val,Z.side_in x.property⟩).1.val,
+      (modelProductHomeomorph D M ⟨x.val,Z.side_in x.property⟩).2) =
+    ((Z.side_chart x).1.val,(Z.side_chart x).2) := by
+  let b : Z.lower × unitInterval :=
+    (edgeLower Z (Z.side_chart x).1,(Z.side_chart x).2)
+  have heq : pairAtlasMap D (.inl b) = ⟨x.val,Z.side_in x.property⟩ :=
+    Subtype.ext (D.base_side x)
+  have hside : b.1.val ∈ Z.side := by
+    have h := (Z.side_chart x).1.property
+    rw [Z.edge_eq] at h
+    exact h.1
+  have hoff : ∀ k, b.1 ∉ pairAttachingRegion D k := by
+    intro k hk
+    exact pairAttachingRegion_off_side D k ⟨b.1,hk⟩ hside
+  rw [← heq,modelProductHomeomorph_atlas]
+  have hf := absorbLenses_off (pairAttachingRegion D) (fun k => (M k).height)
+    (pairAttachingRegion_closed D) (pairAttachingRegion_disjoint D) (fun k => (M k).nonneg)
+    (fun k x hx => ((M k).zero_iff x).2 hx) (atlasLensCoordinates D M (.inl b)) hoff
+  apply Prod.ext
+  · exact congrArg (fun p : Z.lower × ℝ => p.1.val) hf
+  · apply Subtype.ext
+    exact congrArg (fun p : Z.lower × ℝ => p.2) hf
+
+/-- The whole marked product, conditional only on the individual frozen C2 models. -/
+def triadProductOfPairModels : TriadProduct Z where
+  e := modelProductHomeomorph D M
+  lower := modelProductHomeomorph_lower D M
+  upper := modelProductHomeomorph_upper D M
+  side := modelProductHomeomorph_side D M
+
+/-- C5: no existence or whole-carrier assembly is hidden in the C2 hypothesis. -/
+theorem cancellationProduct_of_pairModel : PairModelStatement → cancellationProductTarget := by
+  intro h P _ _ _ U Z c D
+  exact ⟨triadProductOfPairModels D (fun k => Classical.choice (h Z c D k))⟩
