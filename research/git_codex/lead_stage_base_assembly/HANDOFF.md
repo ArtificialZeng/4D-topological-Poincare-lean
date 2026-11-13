@@ -1,43 +1,46 @@
-# FINAL HANDOFF — PARTIAL / A5 still open
+# FINAL R2 HANDOFF — StageBase built; A5 conditional
 
-Authority remains Claude. No dispatch or state-changing Git operation was made.
+Authority remains Claude. Scope and all original boundaries were respected. No network, sub-agents, Git mutation, environment edit or supplier write occurred. R1 modules and original freeze manifests are byte-for-byte preserved. The original Poincare theorem remains INCOMPLETE.
 
-The seven frozen leaf Props plus the explicit extra `Poincare4D.SBA5.AssemblyResidualTarget` imply `stageBaseTarget` in the officially compiled `source/SBA5Assembly.lean`. The same inputs imply `smoothStageTarget` conditionally. **This is not the requested leaf-only completion.** The original Poincare theorem is INCOMPLETE.
+## Concrete result
 
-The extra Prop includes actual StageBase existence and all fields listed in `CollarRemainder`: emb, off_seams, off_others, boundary, parent and child piece charts/source/apply/base compatibility. It is much broader than parentChart_base. These are unfinished construction obligations, not a theorem of logical insufficiency of the frozen leaves.
+SBA5BaseR2 constructs `BaseR2.baseOfA1 T m hA1 : StageBase T m` from SBase.A1 alone. `stageBaseData_of_A1R2` has precisely that one hypothesis. Canonical interior charts and A1 boundary charts are restricted away from all closed seams and transported through the A0 open embedding. Every StageBase field has its own small lemma.
 
-All eight official modules, including the throwing audit, have -001 exit 0 receipts. The audit covered 121 owned constants / 72 theorem declarations / 82,178 closure constants, with exactly the three standard axioms. Source/snapshot/object/log SHA checks and both manifests passed. See REPORT.md and VERIFICATION.json for the exact hypothesis list and receipts.
+SBA5AssemblyR2 re-bases all parent data onto ParentCollarR2 and the exact R2 A2/junction/plug targets. The actual base is constructed internally. All collar fields are proved/constructed except the three residual families below. R1's false junction statement is not used: the final throwing audit checks the entire new theorem-root closure for forbidden R1 constants.
 
-`SBA5Base` stopped after three failed probes (011/012/013), with only the source-membership rewrite at line 109 still failing. The candidate is preserved at dev/probe/SBA5Base.lean and has no accepted object. No fourth attempt was made. Lead review can inspect the source-membership conversion and then the remaining geometric and relative-compatibility constructions. Do not import the failed candidate or discharge AssemblyResidualTarget by assumption silently.
+## Exact final theorem
 
-GAP_FREEZE.sha256 freezes source/SBA5Gap.lean. SOURCE_FREEZE.sha256 freezes the seven successful mathematical sources. All writes stayed inside this authorized scope; suppliers and environment were unchanged.
+`Poincare4D.SBA5.stageBase_of_leavesR2` concludes SmoothStageLead.stageBaseTarget with exactly these hypotheses:
 
----
-Prior per-module checkpoints follow.
+1. Poincare4D.SBase.A1
+2. Poincare4D.SBase.A4
+3. Poincare4D.ParentCollarLead.pcollA2TargetR2
+4. Poincare4D.ParentCollarLead.pcollCornerSmoothTarget
+5. Poincare4D.ParentCollarLead.pcollA3OutsideTarget
+6. Poincare4D.ParentCollarLead.pcollA3JunctionTargetR2
+7. Poincare4D.ParentCollarLead.pcollParentHalfTargetR2
+8. Poincare4D.SBA5.R2.CollarResidualTargetR2 — extra, OPEN.
 
-# A5 handoff checkpoint: Transport
+The SmoothStage corollary has the same eight hypotheses. The unchanged corner/outside A3 statements and the R2 junction statement are forwarded explicitly to the remaining interface. No claim is made that the frozen leaves alone close A5.
 
-SBA5Transport probe 004 failed (two elaboration issues), probe 005 succeeded. Official source copied unchanged; official build SBA5Transport-001 exit 0.
+## Remaining frozen interface
 
-Proved: extract every frozen A4 conjunct into ChildHalf; choose common minimum width; define the adjacent parent/child glued map; prove positive width, width bound, parent membership, exact positive child coordinates, child interior formula, corrected seam trace, and equality of the two raw transports on the closed core. The trace equality uses the actual adjacent-block mark equality proved in A0.
+`source/SBA5GapR2.lean`, frozen in GAP_R2_FREEZE.sha256, requests only joint selection of valid leaf witnesses with:
 
-Not yet proved: global periodicity/injectivity/openness and boundary/off-other-seams; StageBase atlas; relative piece-chart compatibility; final assembly. No unconditional stageBaseTarget or Poincare theorem claim. Continue in SBA5Gluing / SBA5Assembly.
+- phase-window IsOpenMap for the fixed glued map;
+- parentChart compatibility with the concrete A1 base;
+- explicit childChart compatibility with that same base.
 
-SBA5Gluing-001 exit 0: periodicity on the whole seam model and injectivity modulo integers on the parent-parent branch. SBA5AtlasTransport-001 exit 0: restriction and transport along an open embedding preserves compatibility; exact A1 supplies a raw block atlas covering boundary and interior, with boundary reading and pairwise/canonical compatibility. Atlas probes: 007/008 failed, 009 succeeded (third construction attempt; module complete).
+Continuity and strict window injectivity are proved; they turn IsOpenMap into the required IsOpenEmbedding. Halves and parent-chart existence are supplied by the proved A4/A2R2/plugR2 transports. Boundary, seam avoidance, other-seam avoidance, traces, periodicity, injectivity, child/parent formulas and both piece-chart source/apply constructions are proved. The final residual permits a suitable choice of leaf witnesses rather than requiring every admissible profile to work. It supplies no StageBase or arbitrary collar-map replacement. No residual inhabitant is provided.
 
-## SBA5Base STOPPED at three failed construction attempts
-Probes 011,012,013. Last remaining error at line 109: membership in `(e.subtypeRestr hU).source` is not definitionally raw membership; a theorem-based rewrite using `OpenPartialHomeomorph.subtypeRestr_source` is needed. All other StageBase fields in that candidate elaborated, but the module as a whole DID NOT compile. No SBA5Base official receipt, no accepted olean, and no claim that StageBase was constructed. Candidate preserved in dev/probe/SBA5Base.lean; do not consume as proof. User three-strike rule forbids further edits to that module in this run.
+## Official verification
 
-SBA5ChildInjectivity-001 exit 0: explicit child coordinates are injective modulo integer phase; this transfers through outsideInclusion and blockIn to the positive-positive branch. No extra geometric hypothesis beyond positive delta and the A4 witness.
+All eleven new official module builds return exit 0. Final GapR2 and AssemblyR2 are -002; the other nine are -001. Exact receipts are in REPORT.md and VERIFICATION_R2.json. Audit: 234 owned constants, 145 theorem declarations, closure 82,430; new theorem-root closure 82,316; exactly propext, Quot.sound, Classical.choice. Unknown constants throw; owned unsafe/partial/axiom/implemented_by declarations throw; unsafe/partial or non-std3 closure dependencies throw. The new-root closure contains no R1 collar, R1 A2/junction/plug target, R1 assembly theorem or old residual.
 
-SBA5Injectivity-001 exit 0: full glued-map injectivity modulo integers. The cross-side case uses adjacent_block_equal_iff and proves a positive child point cannot equal any corrected outer mark.
+Current source/snapshot/object/log hashes, R1 and R2 source/gap freeze manifests, and frozen input hashes all match. Only SBA5BaseR2 has a harmless unused-tactic warning. No failed module was consumed as proof.
 
-SBA5Gap probe 017 exit 0. Its AssemblyResidualTarget deliberately records ALL unresolved A5 data: an actual StageBase, phase-window open embeddings, off-seam/other-seam avoidance, physical-boundary equivalence, parent/child piece charts and their relative compatibility. This is much broader than the parentChart_base omission in the frozen parent plug. It is NOT proved that these other residual fields are logically absent from the frozen leaves; they are unfinished construction work. The requested leaf-only A5 theorem has NOT been completed.
+## Attempts and provenance
 
-SBA5Gap-001 official exit 0; exact bytes frozen in GAP_FREEZE.sha256. SBA5Assembly probe 018 exit 0. Final theorem has seven exact frozen leaf Props plus the one explicit AssemblyResidualTarget. A conditional SmoothStage corollary uses the existing rounding/reduction, with the SAME remaining extra input.
+BaseR2: probe 023 success. TransportR2: 024 success. IncidenceR2: 025/027 failed, third probe 032 succeeded; no fourth attempt. ChildChartsR2: 026/028 failed, third probe 029 succeeded. OpenSeamsR2: 030 failed, 031 succeeded. AvoidanceR2: 033 success. BoundaryR2: 034 success. TopologyR2: 035 failed, 036 succeeded. Gap/Assembly first probes 037/038 succeeded; a weaker existential witness selection was then checked in 040/041 and officially rebuilt -002. Audit probes 039 and final 042 both passed; final official audit -001 passed. All runs stayed under the prepared caps.
 
-SBA5Assembly-001 official exit 0. All seven successful mathematical module sources match their source-bound official receipts. SBA5Audit probe 019 failed on inferred meta-level counter type (MessageData rather than Nat); correcting within its three-attempt budget.
-
-Audit probe 020 rejected an overstrict check of imported compiler mappings: Lean.Name.num has a core implementation mapping. No owned mapping was allowed or introduced. The final audit follows kernel type/body constants, constructors and recursor RHS, rejects every unknown/unsafe/partial constant and every non-std3 axiom; owned declarations additionally reject implemented_by. Core compiler execution mappings are not treated as new mathematical axioms. Third audit probe follows.
-
-SBA5Audit probe 021 passed: 121 owned constants, 72 theorem declarations, explicit closure walk of 82,178 constants; exactly propext, Quot.sound, Classical.choice. Every unknown closure constant throws. All owned declarations are safe, total, axiom-free and have no implemented_by. Official audit build launched from byte-identical source.
+The old failed SBA5Base candidate remains untouched and uncompiled. The new module name was explicitly authorized in this continuation. REPORT_R1.md preserves the previous report; HANDOFF_CHECKPOINT_HISTORY.md preserves per-module checkpoints. INPUTS_R2.json records principal read-only suppliers. No new task allocation or proof-route authority is asserted here.

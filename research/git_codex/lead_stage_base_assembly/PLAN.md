@@ -32,3 +32,29 @@ Develop in SBA5-prefixed probes first. At most three failed construction attempt
 - SBA5Base stopped at probes 011/012/013, final error is the source-membership rewrite at line 109. The module has no official acceptance.
 - Unfinished fields are explicitly collected in CollarRemainder; actual StageBase existence is also in AssemblyResidualTarget. No claim is made that all residual fields need new mathematical assumptions.
 - The final conditional theorem adds exactly one named residual Prop, but the requested theorem from frozen leaves alone is NOT completed.
+
+# R2 continuation (2026-11-13, Claude lead)
+
+R1 source files and freeze manifests remain unchanged. The R1 junction statement is false; no R1 collar inhabitant or R1 junction hypothesis will be used by the new assembly. The reviewed frozen PCollStatementsR2 replaces ParentCollar, A2, junction and plug.
+
+| New base field / helper | Exact construction |
+|---|---|
+| offBlock | Preimage of the open complement of A0 closed seamLocus under blockIn |
+| raw atlas | Existing rawAtlas_of_A1: A1 boundary family plus literal canonical block-interior charts |
+| chart | Existing transport: subtypeRestr to offBlock, then lift through A0 isOpenEmbedding_offSeamMap |
+| off_seams | Each transported point carries its offBlock property |
+| cover | Stage is the union of blocks; raw atlas covers its raw block point; off-seam point supplies the nonempty restricted domain |
+| reads | openSeams subset seamLocus; outside seamLocus, physicalBoundary equals the raw boundary. Rewrite subtypeRestr_source explicitly (the old failed step) |
+| compat | Same block: transport_compat and raw atlas compatibility. Distinct blocks: A0 block_meet_seam makes any overlap a seam, excluded by offBlock |
+| canon | Canonical interior points avoid blockBoundary, hence all seams; canonical Stage chart agrees on source with transported raw canonical chart. Use raw GoodChart and EqOnSource compatibility |
+| StageBase | Assemble the six small field lemmas; only SBase.A1 is an input |
+
+R2 collar transport will use the common fields of ParentCollarR2 directly, never a conversion to the false R1 ParentCollar. The R2 A2 target gives arbitrarily small collars, so choose a parent width no larger than the A4 child width; use the exact R2 plug without post-hoc shrinking of its charts. Record every remaining collar field individually; freeze only unproved obligations relative to the now-constructed base.
+
+Three failed construction probes per new module; official receipts only through environment/build.py. No writes outside scope, network, sub-agents, Git changes or environment edits.
+
+## R2 observed field disposition
+
+StageBase is constructed from A1 alone. Every collar field is proved or constructed except: (1) openness of the fixed map on each phase window, (2) parent piece-chart compatibility with the constructed base, (3) child piece-chart compatibility with the constructed base. Continuity plus window injectivity have been proved, so full IsOpenEmbedding is reduced to IsOpenMap. The gap jointly selects admissible Halves, ParentCharts and these three properties; it does not demand them for every profile allowed by A2. Existence of Halves and ParentCharts is already supplied by A4/A2R2/plugR2.
+
+R2 audit must walk the final theorem closures separately and reject any use of ParentCollar, pcollA2Target, pcollA3JunctionTarget, pcollParentHalfTarget, AssemblyResidualTarget or the R1 assembly theorems. Shared unchanged corner/outside definitions remain allowed. The original theorem remains incomplete.
