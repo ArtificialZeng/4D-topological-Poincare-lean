@@ -1,5 +1,7 @@
 # SPEC — §10 H3 (LEAD-CL-H3-DESIGN)
 
+> Revision 2 (R8): all `F:` line numbers in this file were re-checked against the current text file with `grep -n` and corrected. The revision-1 text is kept in `dev/`. Revision 2 statements are in `SPEC_R2.md`.
+
 The original theorem is INCOMPLETE. This is a design: definitions, frozen statements, a proof DAG. Nothing geometric is proved.
 
 Sources. `F:n` = line `n` of `freedman1982.txt` (pp. 447–451). Lean objects are the R5.1/R2.1 ports:
@@ -11,16 +13,16 @@ existing objects, listed in `PROOF_DAG.md`; **FINDING** = defect or disguised co
 
 | Step | Lines | Content |
 |---|---|---|
-| a1 | F:3761–3762 | Handle structures of `B_i`, `X_i` are upside-down for even `i`. |
-| a2 | F:3763–3767 | Middle level `N` of `B`; `B ∪ (1/7)S¹ ∪ (1/7)S²` has middle level `N^{1/7} ⊇ N`. Integral intersections of `{d}`, `{a}` vanish in `N`; over `Z[π₁]` in `N^{1/7}`. |
-| a3 | F:3767–3770, 3775–3813 | Lemma 10.2 gives spherical duals; Lemma 10.1 gives Casson moves in `N^{1/7}` making `{d} ∪ {a}` π₁-negligible. |
-| a4 | F:3770–3774 | Six more mini-slabs give `N¹`; Theorem 10.1 gives disjoint π₁-negligible Whitney towers `{T}` pairing all `d ∩ a`. |
-| a5 | F:3819–3823 | `K = {d} ∪ {a} ∪ spines`, `K⁺ = K` surgered on `{d}` (pushed to `∂⁺B`), `K⁻ = K` surgered on `{a}` (pushed to `∂⁻B`); `K⁺_i ∪ K⁻_{i+1}` pushed to `M¹_i`, the middle level of `X_i` with one slab of index `i` and one of index `i+1` (superscripts illegible). |
-| a6 | F:3824–3836 | In `M¹`: honest ascending spheres of `X_i`, disjoint from the components of `K⁺_i ∪ K⁻_{i+1}`; total collection `{A}`, π₁-negligible; `{D}` the descending spheres of `X_i`; components have main sections. |
-| b | F:3837–3838, 3851–3869 | The pairing `{A} × {D}` in `M¹` is nonsingular over `Z`: cross with `I`, bend, apply the sixth improvement in dimension 6; `Z̄_i` is a `Z`-homology h-cobordism with 2- and 3-handles; its `C₃ → C₂` is the pairing, through natural bijections `{D̄} ↔ {D}`, `{Ā} ↔ {A}`. |
-| c | F:3838–3839 | Change `{D}` by handle passes so that the pairing is `δ`. |
-| d1 | F:3842–3850 | In `M^{8/14}` the pairing is `δ` over `Z[π₁]`; in `M²` insert Whitney towers `T'` on all excess intersections; `{D} ∪ {A} ∪ {T'}` is π₁-negligible in `M²`. |
-| d2 | F:3870–3878 | Thread a topological 2-handle through every tower: the `T ⊂ K⁺_i`, `T ⊂ K⁻_{i+1}` as they sit in `M¹_i`, and the `T'` in `M²_i`. Slide the handles back along gradient lines: `T'` is not moved, a `T ⊂ K⁺_i` goes to `N¹_i`, a `T ⊂ K⁻_{i+1}` to `N¹_{i+1}`. |
+| a1 | F:3766–3767 | Handle structures of `B_i`, `X_i` are upside-down for even `i`. |
+| a2 | F:3768–3773 | Middle level `N` of `B`; `B ∪ (1/7)S¹ ∪ (1/7)S²` has middle level `N^{1/7} ⊇ N`. Integral intersections of `{d}`, `{a}` vanish in `N`; over `Z[π₁]` in `N^{1/7}`. |
+| a3 | F:3774–3777, 3783–3814 | Lemma 10.2 gives spherical duals; Lemma 10.1 gives Casson moves in `N^{1/7}` making `{d} ∪ {a}` π₁-negligible. |
+| a4 | F:3777–3781 | Six more mini-slabs give `N¹`; Theorem 10.1 gives disjoint π₁-negligible Whitney towers `{T}` pairing all `d ∩ a`. |
+| a5 | F:3821–3825 | `K = {d} ∪ {a} ∪ spines`, `K⁺ = K` surgered on `{d}` (pushed to `∂⁺B`), `K⁻ = K` surgered on `{a}` (pushed to `∂⁻B`); `K⁺_i ∪ K⁻_{i+1}` pushed to `M¹_i`, the middle level of `X_i` with one slab of index `i` and one of index `i+1` (superscripts illegible). |
+| a6 | F:3826–3840 | In `M¹`: honest ascending spheres of `X_i`, disjoint from the components of `K⁺_i ∪ K⁻_{i+1}`; total collection `{A}`, π₁-negligible; `{D}` the descending spheres of `X_i`; components have main sections. |
+| b | F:3841–3842, 3854–3873 | The pairing `{A} × {D}` in `M¹` is nonsingular over `Z`: cross with `I`, bend, apply the sixth improvement in dimension 6; `Z̄_i` is a `Z`-homology h-cobordism with 2- and 3-handles; its `C₃ → C₂` is the pairing, through natural bijections `{D̄} ↔ {D}`, `{Ā} ↔ {A}`. |
+| c | F:3843 | Change `{D}` by handle passes so that the pairing is `δ`. |
+| d1 | F:3846–3853 | In `M^{8/14}` the pairing is `δ` over `Z[π₁]`; in `M²` insert Whitney towers `T'` on all excess intersections; `{D} ∪ {A} ∪ {T'}` is π₁-negligible in `M²`. |
+| d2 | F:3875–3883 | Thread a topological 2-handle through every tower: the `T ⊂ K⁺_i`, `T ⊂ K⁻_{i+1}` as they sit in `M¹_i`, and the `T'` in `M²_i`. Slide the handles back along gradient lines: `T'` is not moved, a `T ⊂ K⁺_i` goes to `N¹_i`, a `T ⊂ K⁻_{i+1}` to `N¹_{i+1}`. |
 
 ## 1. H3a — the B tower system and the augmented D/A system
 
@@ -62,7 +64,7 @@ free `±1` labels); `Bconstructed` (a tower family in `N i 7`); `BthreadLevel`, 
   post-Casson sheets. So `Bmove` must be (Whitney motion) ∘ (Casson isotopy), and the Casson isotopy is not supported in the tubes.
   `Bsupport ∧ offB` is satisfiable only if no Casson move is needed. H5 must either enlarge `Bsupport` by `casson.support` or state `offB`
   on `BSystem.d`. H3 exports `casson` so that either repair is possible.
-- **F2 (two pushed copies).** Every B tower lies in `K⁺_i` (pushed to `M¹_i`) and in `K⁻_i` (pushed to `M¹_{i-1}`); F:3871–3876 threads
+- **F2 (two pushed copies).** Every B tower lies in `K⁺_i` (pushed to `M¹_i`) and in `K⁻_i` (pushed to `M¹_{i-1}`); F:3875–3881 threads
   both. `RawMiddle` has one `BthreadLevel i` and one `Bthread i j`. H3 certifies the `K⁺` copy only (`BthreadLevel i = M1 i`). The `K⁻`
   copy has no slot; H4/H5 owners must decide whether one handle per tower suffices.
 - **F3 (upside-down).** a1 has no counterpart. `K.plus`/`K.minus` are not located relative to `B_i.upper`/`B_i.lower`. Not stated.
@@ -79,7 +81,7 @@ free `±1` labels); `Bconstructed` (a tower family in `N i 7`); `BthreadLevel`, 
 **FINDINGS.**
 - **F4 (the exchanged presentation is five-dimensional).** `ExchangedBoundaryIdentificationTargetR21` quantifies over a SMOOTH
   presentation of an exchanged chunk inside `W U` (dimension 5). Freedman has a smooth exchanged chunk only in `W × I` (dimension 6,
-  F:3852–3858); in dimension 5 the exchange is the topological conclusion of the whole section (F:3885–3889). As an input to H3b the R21
+  F:3855–3862); in dimension 5 the exchange is the topological conclusion of the whole section (F:3889–3893). As an input to H3b the R21
   target asks for more than the paper proves at this point. It must not be used as the H3b leaf.
 - **F5 (conclusion in disguise).** With `boundary` a free field, "there is a bijective complex identified with the coefficient map" is
   EQUIVALENT to nonsingularity: `H3.exchangedComplex_iff` (proved). The record has content only when `boundary` is the cellular boundary
@@ -87,7 +89,7 @@ free `±1` labels); `Bconstructed` (a tower family in `N i 7`); `BthreadLevel`, 
 - **OPEN O-b1.** A six-dimensional triad contract (or a chain-level substitute: the cellular complex of the decomposition of
   `(W, V)` with its handle filtration, and Siebenmann's excision argument on it). This is the largest undetermined leaf of H3.
 - **Count identity** (consequence, proved as `H3.count_identity`): nonsingularity and the K bijections force
-  `three(X_i) = two(X_i) + two(B_i) + three(B_{i+1})`, the handle count of `Z̄_i` (F:3858–3861).
+  `three(X_i) = two(X_i) + two(B_i) + three(B_{i+1})`, the handle count of `Z̄_i` (F:3863–3866).
 
 ## 3. H3c — actual handle passes
 
