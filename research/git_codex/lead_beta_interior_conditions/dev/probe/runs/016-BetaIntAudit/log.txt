@@ -1,0 +1,33 @@
+EXACT_TYPE Poincare4D.BetaInterior.interior_surjective: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) → Function.Surjective ⇑q
+EXACT_TYPE Poincare4D.BetaInterior.interior_open_source: ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {X : Type}
+  [inst : MetricSpace X] (m : X ≃ₜ ↑D.Retained), IsOpen (⇑m ⁻¹' B.Interior)
+EXACT_TYPE Poincare4D.BetaInterior.interiorConditions_of_geometry: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    Poincare4D.BetaInterior.BetaInteriorGeometry B →
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior)
+EXACT_TYPE Poincare4D.BetaInterior.geometry_iff_interiorConditions: ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData T}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type} [inst : MetricSpace Y] [inst_1 : MetricSpace X]
+  (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    (Poincare4D.BetaInterior.BetaInteriorGeometry B ↔
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior))
+BETA_INT_OWNED_SAFE_STD3_PASS count=53
+BETA_INT_EXPLICIT_CLOSURE_PASS count=42513 axioms=[Quot.sound, Classical.choice, propext]
+NO_FULL_PRESENTATION_COUNTEREXAMPLE; FOUR_FULL_FIELD_CLAUSES_UNRESOLVED; ORIGINAL_THEOREM_INCOMPLETE
+'Poincare4D.BetaInterior.interior_open_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.interior_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.interiorConditions_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.geometry_iff_interiorConditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BetaInterior.Counter.quotient_open_source_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4594720 secs=5 run=016-BetaIntAudit

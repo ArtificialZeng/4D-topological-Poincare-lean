@@ -1,0 +1,51 @@
+@[reducible] def Poincare4D.CompactTriadInterface.Handle : ℕ → Type :=
+fun k => DifferentialGeometry.Topology.Disk k × DifferentialGeometry.Topology.Disk (5 - k)
+def Poincare4D.CompactTriadInterface.Foot : (k : ℕ) → Set (Handle k) :=
+fun k => {q | ‖↑q.1‖ = 1}
+def Poincare4D.CompactTriadInterface.FreeFace : (k : ℕ) → Set (Handle k) :=
+fun k => {q | ‖↑q.2‖ = 1}
+def Poincare4D.CompactTriadInterface.zeroDisk : (k : ℕ) → DifferentialGeometry.Topology.Disk k :=
+fun k => ⟨0, ⋯⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P3.lean:12:7: error(lean.unknownIdentifier): Unknown constant `CompactTriadInterface.Disk`
+structure Poincare4D.Section10Skeleton.RelTriad {P : Type} [TopologicalSpace P] (U : TopologicalSpace.Opens P) : Type
+number of parameters: 3
+fields:
+  Poincare4D.Section10Skeleton.RelTriad.carrier : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.lower : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.upper : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.side : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.edge : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.boundary : Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.RelTriad.compact : IsCompact self.carrier
+  Poincare4D.Section10Skeleton.RelTriad.lower_compact : IsCompact self.lower
+  Poincare4D.Section10Skeleton.RelTriad.upper_compact : IsCompact self.upper
+  Poincare4D.Section10Skeleton.RelTriad.side_compact : IsCompact self.side
+  Poincare4D.Section10Skeleton.RelTriad.lower_in : self.lower ⊆ self.carrier
+  Poincare4D.Section10Skeleton.RelTriad.upper_in : self.upper ⊆ self.carrier
+  Poincare4D.Section10Skeleton.RelTriad.side_in : self.side ⊆ self.carrier
+  Poincare4D.Section10Skeleton.RelTriad.boundary_eq : self.boundary = self.lower ∪ self.side ∪ self.upper
+  Poincare4D.Section10Skeleton.RelTriad.edge_eq : self.edge = self.side ∩ self.lower
+  Poincare4D.Section10Skeleton.RelTriad.side_chart : ↑self.side ≃ₜ ↑self.edge × ↑unitInterval
+  Poincare4D.Section10Skeleton.RelTriad.side_lower : ∀ (x : ↑self.side), ↑x ∈ self.lower ↔ (self.side_chart x).2 = 0
+  Poincare4D.Section10Skeleton.RelTriad.side_upper : ∀ (x : ↑self.side), ↑x ∈ self.upper ↔ (self.side_chart x).2 = 1
+constructor:
+  Poincare4D.Section10Skeleton.RelTriad.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    (carrier lower upper side edge boundary : Set ↑(Section10Skeleton.W U)) (compact : IsCompact carrier)
+    (lower_compact : IsCompact lower) (upper_compact : IsCompact upper) (side_compact : IsCompact side)
+    (lower_in : lower ⊆ carrier) (upper_in : upper ⊆ carrier) (side_in : side ⊆ carrier)
+    (boundary_eq : boundary = lower ∪ side ∪ upper) (edge_eq : edge = side ∩ lower)
+    (side_chart : ↑side ≃ₜ ↑edge × ↑unitInterval) (side_lower : ∀ (x : ↑side), ↑x ∈ lower ↔ (side_chart x).2 = 0)
+    (side_upper : ∀ (x : ↑side), ↑x ∈ upper ↔ (side_chart x).2 = 1) : Section10Skeleton.RelTriad U
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P3.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `Morse.IsCriticalPointAt`
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+
+exit=1 killed=None peak_rss_kb=4247008 secs=3 run=004-P3

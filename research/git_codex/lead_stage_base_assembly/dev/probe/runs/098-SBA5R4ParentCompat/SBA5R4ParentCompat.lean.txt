@@ -1,0 +1,19 @@
+import SBA5R4RawReduction
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 200000
+open scoped Manifold ContDiff
+namespace Poincare4D.SBA5.R4
+open SmoothStageLead ParentCollarLead
+
+theorem parentCompatibilityTargetR4_holds : ParentCompatibilityTargetR4 := by
+  apply parentCompatibilityTargetR4_of_shape_compat
+  · intro n sign k N P hP τ b
+    have hneg := P.smooth_neg τ b
+    exact?
+  · intro n sign k N P hP τ e he
+    have hcone := parent_cone_inverse P hP
+    have hlocal := parent_local_model_inverse P
+    have hreads := rawParentChart_reads P τ
+    exact?
+end Poincare4D.SBA5.R4

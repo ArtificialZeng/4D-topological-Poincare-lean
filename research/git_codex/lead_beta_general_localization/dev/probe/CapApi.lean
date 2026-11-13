@@ -1,0 +1,13 @@
+import BetaCappedLayer
+#check Continuous.piecewise
+#check ContinuousOn.piecewise
+#check continuous_piecewise
+#check Continuous.if
+#check IsNowhereDense.mono
+#check Poincare4D.mem_singularValues_iff_distinct_fiber
+#print Poincare4D.SingularValues
+#check IsClosed.frontier_subset
+#check frontier_eq_closure_inter_closure
+#check frontier_eq_closure_sdiff_interior
+#check Set.piecewise_eq_of_mem
+#check Set.piecewise_eq_of_notMem

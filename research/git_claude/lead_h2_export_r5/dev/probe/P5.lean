@@ -1,0 +1,5 @@
+import TriadContractR51Target
+open DifferentialGeometry.Topology
+#check @integralRelativeHomologyMap_id
+#check @integralRelativeHomologyMap_id_of_mapsTo
+#check @integralRelativeHomologyMap_comp

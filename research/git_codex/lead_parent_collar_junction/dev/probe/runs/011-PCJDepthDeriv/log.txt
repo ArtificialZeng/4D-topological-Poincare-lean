@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:34:36: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.fst_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:36:2: error: 'change' tactic failed, pattern
+  1 / (2 * regDepth lam (-q.1.im) q.2) * (2 * q.1.im * v.1.im + 2 * lam ‖q.2‖ * (fderiv ℝ (fun p => lam ‖p.2‖) q) v) =
+    ?m.487
+is not definitionally equal to target
+  1 / (2 * √(q.1.im ^ 2 + lam ‖q.2‖ ^ 2)) *
+      (2 * q.1.im ^ (2 - 1) * ((ContinuousLinearMap.fst ℝ ℂ ℂ) v).im +
+        2 * lam ‖q.2‖ ^ (2 - 1) * (fderiv ℝ (fun x => lam ‖x.2‖) q) v) =
+    (q.1.im * v.1.im + lam ‖q.2‖ * (fderiv ℝ (fun p => lam ‖p.2‖) q) v) / regDepth lam (-q.1.im) q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:33:65: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_apply, add_apply, smul_eq_mul, Nat.cast_ofNat, nsmul_eq_mul, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.fst_apply, Complex.imCLM_apply] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:50:49: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.snd_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:46:45: error: unsolved goals
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+ha : DifferentiableAt ℝ (fun ζ => lam ‖ζ‖) q.2
+he : fderiv ℝ ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q = fderiv ℝ (fun ζ => lam ‖ζ‖) q.2 ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ
+⊢ (q.1.im + lam ‖q.2‖ * (fderiv ℝ (fun p => lam ‖p.2‖) q) (Complex.I, 0)) / regDepth lam (-q.1.im) q.2 =
+    q.1.im / regDepth lam (-q.1.im) q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:50:13: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.snd_apply, map_zero, mul_zero, add_zero,
+    Complex.I_im, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:50:17: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ContinuousLinearMap.snd_apply, map_zero, mul_zero, add_zero, Complex.I_im, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:50:80: warning: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ContinuousLinearMap.comp_apply, ContinuousLinearMap.snd_apply, mul_zero, add_zero,
+    Complex.I_im, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:51:4: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ContinuousLinearMap.comp_apply, ContinuousLinearMap.snd_apply, map_zero, add_zero,
+    Complex.I_im, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:51:14: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ContinuousLinearMap.comp_apply, ContinuousLinearMap.snd_apply, map_zero, mul_zero,
+    Complex.I_im, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4091712 secs=10 run=011-PCJDepthDeriv

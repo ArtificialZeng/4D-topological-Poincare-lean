@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer.lean:37:2: error: linarith failed to find a contradiction
+negative j : Bool
+ρ : ℝ
+hρ : ρ < 1 / 16
+η c : ℝ
+hη : 0 < η
+hη32 : η ≤ 1 / 32
+left✝¹ : η < 9 / 1000
+hc : 0 < c
+left✝ : c < 1 / 8
+hs :
+  ∀ (δ : ℝ) (lam : ℝ → ℝ) (L κ : ℝ),
+    0 < δ →
+      δ < ρ → IsProfile lam δ L κ → L ≤ c → κ ≤ c * η → ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η)
+a : ℝ := 2 * jRL negative
+C : ℝ := 1 + (a + 2) * jB
+p : ℝ := 1 / (2 * C ^ 2)
+ha : 1 / 2 ≤ a
+hC : 1 ≤ C
+hp0 : 0 < p
+hp1 : p ≤ 1
+δ : ℝ
+lam : ℝ → ℝ
+L κ : ℝ
+hδ : 0 < δ
+hδρ : δ < ρ
+hp : IsProfile lam δ L κ
+hL : L ≤ c
+hκ : κ ≤ c * η
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+v : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+y : ℝ := 2 * jSide j * (q.1.re - jTau j) / regDepth lam (-q.1.im) q.2
+t : ℝ := -q.1.im / regDepth lam (-q.1.im) q.2
+ht : 0 ≤ t ∧ t ≤ 1
+hcr : |pcjCr a y t| ≤ C
+hm : p / 4 * nsq v ≤ jPair p j (pcjModelD a j y t v) v
+hnorm : ‖v‖ ^ 2 ≤ nsq v
+a✝ : jPair p j ((fderiv ℝ (jPolarR2 negative j lam η) q) v) v < p / 16 * nsq v
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4128704 secs=13 run=029-PCJTransfer

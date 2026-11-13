@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_review_h3_r4/source/RevH3R4Cellular.lean:21:2: error: unsolved goals
+case inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+E : Section10SkeletonR2.ImprovedEndsR2 R
+Bc : BlueprintCore E
+G : CellularExportR4 Bc
+k0 : Fin (Bc.raw.Xhandles 0).two
+k1 : Fin (Bc.raw.Xhandles 1).two
+hn : ¬G.toR3.inc (hX2 Bc 0 k0) (hX2 Bc 1 k1) = 0
+i : ℕ
+hi :
+  (fun i => i % 2 = 1) i ∧
+    hX2 Bc 0 k0 ∈ (fun i => range (rowHandleR4 i)) i ∧ hX2 Bc 1 k1 ∈ (fun i => range (colHandleR4 i)) i
+k : Fin (Bc.raw.Xhandles i).three
+hk : i = 0 ∧ Sum.inl (Sum.inr k) ≍ Sum.inr (Sum.inr k0)
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_review_h3_r4/source/RevH3R4Cellular.lean:23:2: error: unsolved goals
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+E : Section10SkeletonR2.ImprovedEndsR2 R
+Bc : BlueprintCore E
+G : CellularExportR4 Bc
+k0 : Fin (Bc.raw.Xhandles 0).two
+k1 : Fin (Bc.raw.Xhandles 1).two
+hn : ¬G.toR3.inc (hX2 Bc 0 k0) (hX2 Bc 1 k1) = 0
+i : ℕ
+hi :
+  ¬(fun i => i % 2 = 1) i ∧
+    hX2 Bc 0 k0 ∈ (fun i => range (colHandleR4 i)) i ∧ hX2 Bc 1 k1 ∈ (fun i => range (rowHandleR4 i)) i
+k : Fin (Bc.raw.Xhandles i).three
+hk : i = 1 ∧ Sum.inl (Sum.inr k) ≍ Sum.inr (Sum.inr k1)
+⊢ False
+'Poincare4D.H3.excisionR4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3.RevH3R4Cellular.model_entry_rejects_export' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3.RevH3R4Cellular.pairs_reject_singular_block' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+DifferentialGeometry.VectorField.contMDiffOn_mpullback_partialDiffeomorph.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_6} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [TopologicalSpace N] [ChartedSpace G N] [IsManifold I 1 M]
+  [IsManifold J 1 N] {m n : ℕ∞ω} (f : PartialDiffeomorph I J M N n) (hmn : m + 1 ≤ n) {V : (y : N) → TangentSpace J y}
+  (hV : ContMDiffOn J J.tangent m (fun y => ⟨y, V y⟩) f.target) :
+  ContMDiffOn I I.tangent m (fun y => ⟨y, VectorField.mpullback I J (↑f.toPartialEquiv) V y⟩) f.source
+ContinuousLinearMap.IsInvertible.inverse_comp_apply_of_right.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2}
+  {M₂ : Type u_3} {M₃ : Type u_4} [TopologicalSpace M] [TopologicalSpace M₂] [TopologicalSpace M₃] [Semiring R]
+  [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid M₃] [Module R M₃] {g : M₂ →L[R] M₃}
+  {f : M →L[R] M₂} {v : M₃} (hf : f.IsInvertible) : (g ∘SL f).inverse v = f.inverse (g.inverse v)
+DifferentialGeometry.VectorField.isInvertible_mfderiv_partialDiffeomorph.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_6} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω}
+  (f : PartialDiffeomorph I J M N n) (hn : n ≠ 0) {x : M} (hx : x ∈ f.source) :
+  (mfderiv% ↑f.toPartialEquiv x).IsInvertible
+DifferentialGeometry.VectorField.inverse_mfderiv_partialDiffeomorph.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_6} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω}
+  (f : PartialDiffeomorph I J M N n) (hn : n ≠ 0) {x : M} (hx : x ∈ f.source) :
+  (mfderiv% ↑f.toPartialEquiv x).inverse = mfderiv% ↑f.symm.toPartialEquiv (↑f.toPartialEquiv x)
+
+exit=0 killed=None peak_rss_kb=4219392 secs=5 run=025-HTP2PullChecks
+

@@ -1,0 +1,18 @@
+def Poincare4D.BoundaryPeriodicOutside.gammaX : ℝ → ℝ → ℝ :=
+fun t u =>
+  (1 - 2 * t) *
+    (1 + 2 * BoundaryPeriodicOutside.hump t -
+      (GlobalSelfPlumbing.portRadius + 5 * GlobalSelfPlumbing.portRadius * BoundaryPeriodicOutside.hump t) *
+        Real.sin (u / 2))
+def Poincare4D.BoundaryPeriodicOutside.gammaY : ℝ → ℝ → ℝ :=
+fun t u =>
+  (GlobalSelfPlumbing.portRadius + 3 * GlobalSelfPlumbing.portRadius * BoundaryPeriodicOutside.hump t) *
+      Real.cos (u / 2) -
+    4 * u * BoundaryPeriodicOutside.hump t ^ 2
+def Poincare4D.FiniteKinkPorts.centerReal : {n : ℕ} → FiniteKinkPorts.Label n → ℝ :=
+fun {n} a => 4 * ↑↑a.1 + if a.2 = true then -1 else 1
+def Poincare4D.BoundaryPeriodicLocal.longitudinal : Bool → ↑unitInterval → ℝ :=
+fun negative t =>
+  (AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative) (BoundaryPeriodicLocal.rightParameter negative)) ↑t
+
+exit=0 killed=None peak_rss_kb=3714064 secs=6 run=031-P6

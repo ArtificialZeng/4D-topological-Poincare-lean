@@ -1,0 +1,93 @@
+import SSRimCompat
+import Mathlib.Analysis.InnerProductSpace.Calculus
+noncomputable section
+set_option autoImplicit false
+open Set Topology
+open scoped ContDiff Manifold
+namespace Poincare4D.SSRimCompat
+open SmoothStageLead SSRimCharts
+open GlobalSelfPlumbing (Ambient)
+open InteriorHalfSpace (E4)
+
+theorem sector_mem_slitPlane {u : ℂ} (hu : u ∈ SSLeafPow.sector) (hne : u ≠ 0) :
+    u ∈ Complex.slitPlane := by
+  apply Complex.mem_slitPlane_iff_arg.mpr
+  refine ⟨?_, hne⟩
+  intro he
+  have hh := SSLeafPow.sector_arg hu
+  rw [he, abs_of_pos Real.pi_pos] at hh
+  linarith [Real.pi_pos]
+
+theorem pow23_contDiffAt {u : ℂ} (hu : u ∈ Complex.slitPlane) : ContDiffAt ℝ ∞ SSLeafPow.pow23 u := by
+  exact SSLeafPow.contDiffOn_pow23.contDiffAt
+    ((Complex.isOpen_slitPlane.inter (isOpen_ne continuous_id continuous_const)).mem_nhds
+      ⟨hu, Complex.slitPlane_ne_zero hu⟩)
+
+theorem pow32_contDiffAt {u : ℂ} (hu : u ∈ Complex.slitPlane) : ContDiffAt ℝ ∞ SSLeafPow.pow32 u := by
+  exact SSLeafPow.contDiffOn_pow32.contDiffAt
+    ((Complex.isOpen_slitPlane.inter (isOpen_ne continuous_id continuous_const)).mem_nhds
+      ⟨hu, Complex.slitPlane_ne_zero hu⟩)
+
+theorem forwardNormal_ne_zero {δ : ℝ} {q : Ambient} (hq : ‖q.2‖ < δ) : forwardNormal δ q ≠ 0 := by
+  unfold forwardNormal rotateNormal
+  apply mul_ne_zero
+  · apply neg_ne_zero.mpr
+    intro he
+    have hr := congrArg Complex.re he
+    simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      Complex.ofReal_im, mul_zero, zero_mul, sub_self, add_zero, Complex.zero_re] at hr
+    linarith
+  · simp [Circle.coe_exp, Complex.exp_ne_zero]
+
+def forwardValueExt (δ θ : ℝ) (q : Ambient) : E4 :=
+  !₂[(SSLeafPow.pow23 (forwardNormal δ q)).re, q.1.re,
+    (SSLeafPow.pow23 (forwardNormal δ q)).im, argNear θ q.2]
+
+theorem forwardValueExt_contDiffAt {δ θ : ℝ} {q : Ambient}
+    (hz : q.2 ≠ 0) (ha : q.2 * (Circle.exp (-θ) : ℂ) ∈ Complex.slitPlane)
+    (hu : forwardNormal δ q ∈ Complex.slitPlane) : ContDiffAt ℝ ∞ (forwardValueExt δ θ) q := by
+  have hn : ContDiffAt ℝ ∞ (fun q : Ambient => ‖q.2‖) q := contDiffAt_snd.norm ℂ hz
+  have hi : ContDiffAt ℝ ∞ (fun q : Ambient => q.1.im) q :=
+    Complex.imCLM.contDiff.contDiffAt.comp q contDiffAt_fst
+  have hr : ContDiffAt ℝ ∞ (fun q : Ambient => ((‖q.2‖ - δ : ℝ) : ℂ)) q :=
+    Complex.ofRealCLM.contDiff.contDiffAt.comp q (hn.sub contDiffAt_const)
+  have hc : ContDiffAt ℝ ∞ (fun q : Ambient => (q.1.im : ℂ)) q :=
+    Complex.ofRealCLM.contDiff.contDiffAt.comp q hi
+  have hu' : ContDiffAt ℝ ∞ (forwardNormal δ) q := (hr.add (hc.mul contDiffAt_const)).neg.mul contDiffAt_const
+  have hp : ContDiffAt ℝ ∞ (fun q : Ambient => SSLeafPow.pow23 (forwardNormal δ q)) q :=
+    (pow23_contDiffAt hu).comp q hu'
+  apply (contDiffAt_piLp 2).mpr
+  intro i
+  fin_cases i
+  · exact Complex.reCLM.contDiff.contDiffAt.comp q hp
+  · change ContDiffAt ℝ ∞ (fun q : Ambient => q.1.re) q
+    exact Complex.reCLM.contDiff.contDiffAt.comp q contDiffAt_fst
+  · exact Complex.imCLM.contDiff.contDiffAt.comp q hp
+  · change ContDiffAt ℝ ∞ (fun q : Ambient => argNear θ q.2) q
+    exact (contDiffAt_argNear θ ha).comp q contDiffAt_snd
+
+def inverseNormalExt (y : E4) : ℂ :=
+  -SSLeafPow.pow32 ((y 0 : ℂ) + (y 2 : ℂ) * Complex.I) * (Circle.exp (Real.pi / 4) : ℂ)
+
+def inverseModelExt (δ : ℝ) (y : E4) : Ambient :=
+  ((y 1 : ℂ) + ((inverseNormalExt y).im : ℂ) * Complex.I,
+    ((δ + (inverseNormalExt y).re : ℝ) : ℂ) * (Circle.exp (y 3) : ℂ))
+
+theorem inverseModelExt_contDiffAt {δ : ℝ} {y : E4}
+    (hw : (y 0 : ℂ) + (y 2 : ℂ) * Complex.I ∈ Complex.slitPlane) :
+    ContDiffAt ℝ ∞ (inverseModelExt δ) y := by
+  have he (i : Fin 4) : ContDiffAt ℝ ∞ (fun y : E4 => (y i : ℂ)) y :=
+    Complex.ofRealCLM.contDiff.contDiffAt.comp y (by fun_prop)
+  have hpow : ContDiffAt ℝ ∞ (fun y : E4 => SSLeafPow.pow32 ((y 0 : ℂ) + (y 2 : ℂ) * Complex.I)) y :=
+    (pow32_contDiffAt hw).comp y ((he 0).add ((he 2).mul contDiffAt_const))
+  have hn : ContDiffAt ℝ ∞ inverseNormalExt y := hpow.neg.mul contDiffAt_const
+  have hr : ContDiffAt ℝ ∞ (fun y : E4 => (inverseNormalExt y).re) y :=
+    Complex.reCLM.contDiff.contDiffAt.comp y hn
+  have hi : ContDiffAt ℝ ∞ (fun y : E4 => (inverseNormalExt y).im) y :=
+    Complex.imCLM.contDiff.contDiffAt.comp y hn
+  have hc : ContDiffAt ℝ ∞ (fun y : E4 => (Circle.exp (y 3) : ℂ)) y :=
+    (Complex.contDiff_exp : ContDiff ℝ ∞ Complex.exp).contDiffAt.comp y ((he 3).mul contDiffAt_const)
+  exact ((he 1).add ((Complex.ofRealCLM.contDiff.contDiffAt.comp y hi).mul contDiffAt_const)).prodMk
+    ((Complex.ofRealCLM.contDiff.contDiffAt.comp y (contDiffAt_const.add hr)).mul hc)
+
+end Poincare4D.SSRimCompat

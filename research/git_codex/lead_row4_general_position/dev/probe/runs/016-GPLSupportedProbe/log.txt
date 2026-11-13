@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLSupportedProbe.lean:101:2: error: unsolved goals
+case refine_3.snd
+ρ : E → ℝ
+K W : Set E
+hρ : Cutoff ρ K W
+L : ℝ≥0
+hL : LipschitzWith L ρ
+v : E
+hv : ‖v‖ < 1 / (↑L + 1)
+hprod : ↑L * ‖v‖ < 1
+hn : ∀ (t : ℝ), ‖t.smoothTransition • v‖ ≤ ‖v‖
+hc : ∀ (t : ℝ), L * ‖t.smoothTransition • v‖₊ < 1
+H : ℝ → E ≃ₜ E := ⋯
+hf : ∀ (t : ℝ) (x : E), (H t) x = x + ρ x • t.smoothTransition • v
+hg : ContDiff ℝ ∞ fun z => ρ z.2 • z.1.smoothTransition • v
+hlip : ∀ (t : ℝ), LipschitzWith (L * ‖v‖₊) fun x => ρ x • t.smoothTransition • v
+hdist : ∀ (t : ℝ) (x : E), dist ((H t) x) x ≤ ‖v‖
+t : ℝ
+ht : t ≤ 0
+x : E
+⊢ ((H t) x).2 = ((Homeomorph.refl E) x).2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLSupportedProbe.lean:104:2: error: unsolved goals
+case refine_4.snd
+ρ : E → ℝ
+K W : Set E
+hρ : Cutoff ρ K W
+L : ℝ≥0
+hL : LipschitzWith L ρ
+v : E
+hv : ‖v‖ < 1 / (↑L + 1)
+hprod : ↑L * ‖v‖ < 1
+hn : ∀ (t : ℝ), ‖t.smoothTransition • v‖ ≤ ‖v‖
+hc : ∀ (t : ℝ), L * ‖t.smoothTransition • v‖₊ < 1
+H : ℝ → E ≃ₜ E := ⋯
+hf : ∀ (t : ℝ) (x : E), (H t) x = x + ρ x • t.smoothTransition • v
+hg : ContDiff ℝ ∞ fun z => ρ z.2 • z.1.smoothTransition • v
+hlip : ∀ (t : ℝ), LipschitzWith (L * ‖v‖₊) fun x => ρ x • t.smoothTransition • v
+hdist : ∀ (t : ℝ) (x : E), dist ((H t) x) x ≤ ‖v‖
+t : ℝ
+ht : 1 ≤ t
+x : E
+⊢ ((H t) x).2 = ((H 1) x).2
+
+exit=1 killed=None peak_rss_kb=4129824 secs=11 run=016-GPLSupportedProbe

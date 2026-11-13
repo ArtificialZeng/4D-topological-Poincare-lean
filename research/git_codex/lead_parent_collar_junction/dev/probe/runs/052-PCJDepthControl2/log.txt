@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthControl2.lean:40:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |-q.1.im / regDepth lam (-q.1.im) q.2|
+in the target expression
+  |pcjDepthT2 lam q| * |v.1.im| ≤ ‖v‖
+
+lam : ℝ → ℝ
+δ L κ ρ η : ℝ
+j : Bool
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η
+hi : q.1.im ≤ 0
+v : ℂ × ℂ
+hr : |(fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v + pcjDepthT2 lam q * v.1.im| ≤ L * ‖v‖
+ht : 0 ≤ -q.1.im / regDepth lam (-q.1.im) q.2 ∧ -q.1.im / regDepth lam (-q.1.im) q.2 ≤ 1
+⊢ |pcjDepthT2 lam q| * |v.1.im| ≤ ‖v‖
+
+exit=1 killed=None peak_rss_kb=4091056 secs=15 run=052-PCJDepthControl2

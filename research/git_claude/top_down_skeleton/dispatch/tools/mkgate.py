@@ -11,7 +11,13 @@ the three standard axioms, and the optional consumptions hold; then runs the off
 import json, pathlib, subprocess, sys, re
 args = sys.argv[1:]
 worker = pathlib.Path(args[0]); gate = args[1]; base = pathlib.Path(args[2]); rest = args[3:]
-triples = [a for a in rest if not a.startswith('--') and a.count(':') == 2]
+ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1, '--exclude': 1}
+triples = []
+_i = 0
+while _i < len(rest):  # option arguments (e.g. an --expect type with colons) are never triples
+    if rest[_i] in ARITY: _i += 1 + ARITY[rest[_i]]; continue
+    if rest[_i].count(':') == 2: triples.append(rest[_i])
+    _i += 1
 consume = []
 i = 0
 while i < len(rest):
@@ -22,10 +28,11 @@ scope = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/le
 subprocess.run(['python3', str(here / 'mkscope.py'), str(scope), 'Lead acceptance gate for ' + str(worker)], check=True, capture_output=True)
 b = json.loads(base.read_text()); e = json.loads((scope / 'environment/environment.json').read_text())
 e['lean'] = b['lean']
-e['LEAN_PATH'] = ':'.join([str(scope / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')] + [str(worker / 'objects')])
+e['LEAN_PATH'] = ':'.join([str(scope / 'objects'), str(worker / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')])  # worker objects FIRST: a same-named module elsewhere must not shadow the worker's
 e['worker_scope'] = str(worker)
 (scope / 'environment/environment.json').write_text(json.dumps(e, indent=1) + '\n')
-mods = sorted(p.stem for p in (worker / 'source').glob('*.lean'))
+excl = {rest[i + 1] for i in range(len(rest) - 1) if rest[i] == '--exclude'}
+mods = sorted(p.stem for p in (worker / 'source').glob('*.lean') if p.stem not in excl)
 tmods = sorted({t.split(':')[2] for t in triples})
 proof_mods = [m for m in mods if not m.lower().startswith(('audit', 'gate'))]
 imports = '\n'.join('import ' + m for m in proof_mods)
@@ -63,13 +70,32 @@ run_cmd do
   let names' := names
   let check (p t m : Name) : CommandElabM Unit := do
     let some ci := env.find? p | throwError "Missing proof {{p}}"
-    unless ci.type == mkConst t do throwError "{{p}} does not have the frozen type {{t}}"
+    unless ci.type == mkConst t (ci.levelParams.map Level.param) do throwError "{{p}} does not have the frozen type {{t}}"
     unless names'.contains p do throwError "{{p}} is not in the worker modules"
     let some idx := env.getModuleIdxFor? t | throwError "Missing target {{t}}"
     unless env.header.moduleNames[idx.toNat]! == m do
       throwError "Target {{t}} is not from module {{m}} (found {{env.header.moduleNames[idx.toNat]!}})"
     let axs ← collectAxioms p
-    liftIO <| IO.println s!"ACCEPT\\t{{p}} : {{t}}\\t{{axs}}"
+    -- explicit constant-closure walk: collectAxioms skips unknown constants (Lean 4.35)
+    let mut seen : Std.HashSet Name := {{}}
+    let mut todo : Array Name := #[p]
+    let mut visited := 0
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      visited := visited + 1
+      let some info := env.find? c | throwError "UNKNOWN CONSTANT {{c}} in the closure of {{p}}"
+      let mut next := info.type.getUsedConstants
+      match info with
+      | .thmInfo v => next := next ++ v.value.getUsedConstants
+      | .defnInfo v => next := next ++ v.value.getUsedConstants
+      | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+      | _ => pure ()
+      for d in next do
+        unless seen.contains d do todo := todo.push d
+    liftIO <| IO.println s!"ACCEPT\\t{{p}} : {{t}}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
   let body (n : Name) : Option (Array Name) :=
     match env.find? n with
     | some (.thmInfo v) => some v.value.getUsedConstants
@@ -93,6 +119,64 @@ run_cmd do
 {cons}
   liftIO <| IO.println s!"WORKER_MODULES\\t{{found}}\\tCONSTANTS\\t{{count}}"
   liftIO <| IO.println "LEAD_ACCEPT_{gate.upper()}_PASS"
+'''
+expects = []; opens = []; roots = []
+i = 0
+while i < len(rest):
+    if rest[i] == '--expect': expects.append((rest[i + 1], rest[i + 2])); i += 3
+    elif rest[i] == '--open': opens.append(rest[i + 1]); i += 2
+    elif rest[i] == '--root': roots.append(rest[i + 1]); i += 2
+    else: i += 1
+# explicit constant-closure walk (collectAxioms skips unknown constants in Lean 4.35), shared by --expect and --root
+WALK = '''
+  let mut seen : Std.HashSet Name := {{}}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {{c}} in the closure of {{p}}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {{c}} in the closure of {{p}}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {{p}}: {{axs}}"
+'''
+for n in roots:
+    src += f'''
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let p : Name := {nm(n)}{WALK.format()}
+  liftIO <| IO.println s!"ROOT_OK\\t{n}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
+'''
+for k, (n, ty) in enumerate(expects):
+    # exact-type check of a proof/term against a type the LEAD wrote (syntactic equality after elaboration, not defeq)
+    tyq = ty.replace('\\', '\\\\').replace('"', '\\"')
+    src += f'''
+{('open ' + ' '.join(opens) + ' in') if opens else ''}
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let stx ← match Parser.runParserCategory env `term "{tyq}" with
+    | .ok s => pure s
+    | .error e => throwError "EXPECT PARSE {n}: {{e}}"
+  let some ci := env.find? {nm(n)} | throwError "missing {n}"
+  liftTermElabM do
+    let expected ← instantiateMVars (← Term.elabType stx)
+    unless ci.type == expected do throwError "EXPECT FAILED {n}: {{ci.type}} vs {{expected}}"
+  let env := env.setExporting false
+  let p : Name := {nm(n)}{WALK.format()}
+  liftIO <| IO.println s!"EXPECT_OK\\t{n}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
 '''
 (scope / 'source' / (gate + '.lean')).write_text(src)
 r = subprocess.run(['python3', str(scope / 'environment/build.py'), gate], capture_output=True, text=True)

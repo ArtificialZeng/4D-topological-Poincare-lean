@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignTubeFacts.lean:43:48: error: Application type mismatch: The argument
+  mapsTo_univ ?m.156 ?m.157
+has type
+  MapsTo ?m.156 ?m.157 univ
+but is expected to have type
+  modelRegion (S i).placement (S i).k ⊆ T.tube i ⁻¹' ?m.142
+in the application
+  ContMDiffOn.comp (ContMDiff.contMDiffOn N.smooth) (T.smooth i) (mapsTo_univ ?m.156 ?m.157)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignTubeFacts.lean:42:77: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+C : CollarData X N S O
+T : TubeData X N S O C
+i : Fin j
+⊢ ContDiffOn ℝ ∞ (N.ρ ∘ T.tube i) (modelRegion (S i).placement (S i).k)
+
+exit=1 killed=None peak_rss_kb=4273696 secs=4 run=035-HNFSignTubeFacts

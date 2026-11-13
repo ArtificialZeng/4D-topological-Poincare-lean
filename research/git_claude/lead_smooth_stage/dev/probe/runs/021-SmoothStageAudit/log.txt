@@ -1,0 +1,30 @@
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.stageBaseTarget
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.singleSeamRoundingTarget
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.smoothStageTarget
+RECORD Poincare4D.SmoothStageLead.StageBase FIELDS [ι, chart, off_seams, cover, reads, compat, canon]
+RECORD Poincare4D.SmoothStageLead.SeamCollar FIELDS [ε,
+ ε_pos,
+ ε_lt,
+ Γ,
+ periodic,
+ inj,
+ emb,
+ seam,
+ off_seams,
+ off_others,
+ child,
+ child_interior,
+ parent,
+ boundary,
+ parentChart,
+ parentChart_source,
+ parentChart_apply,
+ parentChart_base,
+ childChart,
+ childChart_source,
+ childChart_apply,
+ childChart_base]
+RECORD Poincare4D.SmoothStageLead.RoundedSeam FIELDS [ι, chart, cover, off_others, reads, compat, base]
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/SmoothStageAudit.lean:34:0: error: Poincare4D.SmoothStageLead.stageBlockMap type does not mention Poincare4D.PlacementContractR3.stageSet
+
+exit=1 killed=None peak_rss_kb=4738128 secs=15 run=021-SmoothStageAudit

@@ -1,0 +1,68 @@
+def Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.entry : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : Section10Skeleton.RelTriad U} →
+          {Q : Section10Skeleton.Relative23 Z} →
+            {K : Section10SkeletonR2.KFamilyR2 U} →
+              {i : ℕ} →
+                {S : Set ↑(Section10Skeleton.W U)} →
+                  {F : Section10SkeletonR2.XSystemR2 Q K i S} →
+                    Section10SkeletonR2.SignedIntersectionsR2 F →
+                      Fin Q.three → Section10SkeletonR2.AIndexR2 Q K i → ℤ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} {Q} {K} {i} {S} {F} q k a =>
+  ∑ p ∈ q.hits k a, q.sign k a p
+def Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.Nonsingular : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : Section10Skeleton.RelTriad U} →
+          {Q : Section10Skeleton.Relative23 Z} →
+            {K : Section10SkeletonR2.KFamilyR2 U} →
+              {i : ℕ} →
+                {S : Set ↑(Section10Skeleton.W U)} →
+                  {F : Section10SkeletonR2.XSystemR2 Q K i S} → Section10SkeletonR2.SignedIntersectionsR2 F → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} {Q} {K} {i} {S} {F} q =>
+  Function.Bijective ⇑q.intersectionMap
+@H2R5PortBridge.RequestFamily.toLegacy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : H2R5.BlueprintCore E} →
+                  {T : H2R5PortBridge.RawMiddle B} →
+                    {N : H2R5PortBridge.PassNormalization T} →
+                      {C : H2R5PortBridge.PostPassConfiguration N} →
+                        {X : H2R5PortBridge.PostPassTowers N C} →
+                          H2R5PortBridge.RequestFamily N C X → H2R5Port.RequestFamilyR3 (T.withPostPass X)
+@H2R5PortBridge.PassNormalization.toLegacy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : H2R5.BlueprintCore E} →
+                  {T : H2R5PortBridge.RawMiddle B} →
+                    (N : H2R5PortBridge.PassNormalization T) →
+                      {C : H2R5PortBridge.PostPassConfiguration N} →
+                        (X : H2R5PortBridge.PostPassTowers N C) → H2R5Port.PassNormalizationR3 (T.withPostPass X)
+@H2R5Port.H5TargetR3 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : OriginalCountableMorseDecomposition.OriginalRealization U) →
+              H2R5Port.RemainingGeometryR3 R →
+                {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                  {B : H2R5.BlueprintCore E} →
+                    {T : H2R5Port.RawMiddleR3 B} →
+                      H2R5Port.PassNormalizationR3 T →
+                        {J : H2R5Port.RequestFamilyR3 T} → H2R5Port.ReturnedFamilyR3 J → Prop
+
+exit=0 killed=None peak_rss_kb=4070736 secs=3 run=008-RevH3Print7

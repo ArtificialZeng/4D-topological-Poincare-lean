@@ -1,0 +1,16 @@
+import H1HandleTargetR21
+import HA2Statements
+#print Poincare4D.H1.NeatFrontier
+#print Poincare4D.H1.Handle.MS
+#print Poincare4D.H1.Handle.modelDomain
+#check ContMDiffOn.comp
+#check ContMDiffOn.prodMk
+#check ContMDiffOn.mfderivWithin
+#check mfderivWithin_comp
+#check mfderivWithin_id
+#check UniqueMDiffOn
+#check IsOpenMap
+#check Real.sq_sqrt
+#check norm_smul
+#check Real.sqrt_pos.2
+#check Set.MapsTo

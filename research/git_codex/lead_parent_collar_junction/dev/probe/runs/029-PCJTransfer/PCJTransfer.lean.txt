@@ -1,0 +1,39 @@
+import PCJConsequences
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+open scoped ContDiff
+namespace Poincare4D.ParentCollarLead
+open ThreeStageSmoothAtlas
+
+/-- Missing actual-map packet. This file is a bounded proof attempt, not accepted source. -/
+theorem pcj_actual_packet (negative j : Bool) {ρ : ℝ} (hρ : ρ < 1 / 16) :
+    ∃ η c p : ℝ, 0 < η ∧ η ≤ 1 / 32 ∧ 0 < c ∧ 0 < p ∧ p ≤ 1 ∧
+      ∀ (δ : ℝ) (lam : ℝ → ℝ) (L κ : ℝ), 0 < δ → δ < ρ →
+        IsProfile lam δ L κ → L ≤ c → κ ≤ c * η →
+        ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η) ∧
+        ∀ q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}, ∀ v,
+          p / 16 * nsq v ≤ jPair p j (fderiv ℝ (jPolarR2 negative j lam η) q v) v := by
+  obtain ⟨η, c, hη, hη32, _, hc, _, hs⟩ := pcj_J0 negative j hρ
+  let a := 2 * jRL negative
+  let C := 1 + (a + 2) * jB
+  let p := 1 / (2 * C ^ 2)
+  have ha : 1 / 2 ≤ a := by dsimp [a]; linarith [(jRL_bounds negative).1]
+  have hC : 1 ≤ C := by dsimp [C]; nlinarith [jB_nonneg]
+  have hp0 : 0 < p := by dsimp [p]; positivity
+  have hp1 : p ≤ 1 := by dsimp [p]; apply (div_le_one (by positivity)).2; nlinarith
+  refine ⟨η, c, p, hη, hη32, hc, hp0, hp1, ?_⟩
+  intro δ lam L κ hδ hδρ hp hL hκ
+  refine ⟨hs δ lam L κ hδ hδρ hp hL hκ, ?_⟩
+  intro q hq v
+  have hW := pcj_regDepth_pos hp hq.1
+  let y := 2 * jSide j * (q.1.re - jTau j) / regDepth lam (-q.1.im) q.2
+  let t := (-q.1.im) / regDepth lam (-q.1.im) q.2
+  have ht : 0 ≤ t ∧ t ≤ 1 := pcj_depth_ratio hp hq.1 hq.2
+  have hcr : |pcjCr a y t| ≤ C := pcj_cr_bound ha (le_refl a) ht.1 ht.2 jB_nonneg (stD_le_jB y)
+  have hm := pcj_model_coercive ha hC hp0 (le_refl p) hcr j v
+  have hnorm := norm_sq_le_nsq v
+  nlinarith [hm]
+
+end Poincare4D.ParentCollarLead

@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGCocore.lean:34:51: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+hm : modelRetractTarget
+M : HandleModel X N S O
+hc : IsClosed[instTopologicalSpaceSubtype] M.tail
+r : ℝ
+hr : 0 < r
+hr1 : r ≤ 1
+hz : hg_cocoreHeight r = 0
+i : Fin j
+f : CD (S i).k → MS (S i).k := hg_cocoreParam (S i).placement (S i).k ⋯ ⋯ r
+hf : Continuous f
+hfo : ∀ (q : CD (S i).k), f q ∈ modelOpen (S i).placement (S i).k
+hfr : ∀ (q : CD (S i).k), f q ∈ modelRegion (S i).placement (S i).k
+q : CD (S i).k
+hq : q ∈ cocoreDom (S i).placement (S i).k
+⊢ 1 ≤ (S i).k
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+hm : modelRetractTarget
+M : HandleModel X N S O
+hc : IsClosed[instTopologicalSpaceSubtype] M.tail
+r : ℝ
+hr : 0 < r
+hr1 : r ≤ 1
+hz : hg_cocoreHeight r = 0
+i : Fin j
+f : CD (S i).k → MS (S i).k := hg_cocoreParam (S i).placement (S i).k ⋯ ⋯ r
+hf : Continuous f
+hfo : ∀ (q : CD (S i).k), f q ∈ modelOpen (S i).placement (S i).k
+hfr : ∀ (q : CD (S i).k), f q ∈ modelRegion (S i).placement (S i).k
+q : CD (S i).k
+hq : q ∈ cocoreDom (S i).placement (S i).k
+⊢ (S i).k ≤ 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGCocore.lean:82:8: error: 'change' tactic failed, pattern
+  fc (f q).2 = 0
+is not definitionally equal to target
+  f q ∈ modelFace (S i).placement (S i).k
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGCocore.lean:90:8: error: 'change' tactic failed, pattern
+  fc (f q).2 ≠ 0
+is not definitionally equal to target
+  f q ∉ modelFace (S i).placement (S i).k

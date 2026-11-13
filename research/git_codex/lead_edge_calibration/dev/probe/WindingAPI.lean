@@ -1,0 +1,12 @@
+import EdgeCalibrationPartialTarget
+import Mathlib.Analysis.Convex.Contractible
+#check Convex.contractibleSpace
+#check Metric.convex_closedBall
+#check Poincare4D.FramingInvariant.normalWinding
+#check Poincare4D.FramingInvariant.normalRotationLoop
+#check Path.map_map
+#check Path.map_coe
+#check Path.Homotopic.map
+#check Path.Homotopic.cast
+#check ContinuousMap.Homotopic
+#check isEmpty_iff

@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cap_finger_initial_state/dev/probe/InitialLensCore.lean:22:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier (⇑planeCoordinates.toHomeomorph ⁻¹' lens)
+in the target expression
+  z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+ι : Type
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+hPairs :
+  have β' := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m;
+  ActualImmersionSelfPairs.selfPairs β' complexLens = ActualImmersionSelfPairs.selfPairs D.β complexLens ∧
+    (∀ p ∈ ActualImmersionSelfPairs.selfPairs D.β complexLens,
+        p.1 ∉ ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDomain C.δ ∧
+          p.2 ∉ ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDomain C.δ ∧
+            β' =ᶠ[𝓝 p.1] D.β ∧ β' =ᶠ[𝓝 p.2] D.β) ∧
+      ActualImmersionSelfPairs.NativeSelfTransverse β' complexLens ∧
+        ActualFiniteTripleExclusion.selfTriples β' complexLens = ∅ ∧
+          (ActualImmersionSelfPairs.selfPairs β' complexLens).Finite ∧
+            ActualImmersionSelfPairs.ActualPairInvolution β' complexLens ∧
+              ActualImmersionSelfPairs.doublePointImages β' complexLens =
+                  ActualImmersionSelfPairs.doublePointImages D.β complexLens ∧
+                (ActualImmersionSelfPairs.doublePointImages β' complexLens).Finite ∧
+                  ∃ P, ∀ (p : ↑P.representatives), (↑↑p).1 ∈ interior complexLens ∧ (↑↑p).2 ∈ interior complexLens
+z : ℂ
+hz : z ∈ frontier complexLens
+x : ℂ
+hx : x ∈ complexLens
+he :
+  ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m z =
+    ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m x
+⊢ z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+
+exit=1 killed=None peak_rss_kb=4655744 secs=52 run=006-InitialLensCore

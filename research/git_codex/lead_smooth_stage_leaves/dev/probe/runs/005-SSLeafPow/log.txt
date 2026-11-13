@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:92:56: error(lean.invalidField): Invalid field `restrictScalars`: The environment does not contain `ContDiffWithinAt.match_1.restrictScalars`, so it is not possible to project the field `restrictScalars` from an expression
+  contDiffAt_log hs
+of type
+  match ?m.43 with
+  | none =>
+    ∃ u_1 ∈ 𝓝[insert u univ] u, ∃ p, HasFTaylorSeriesUpToOn ω log p u_1 ∧ ∀ (i : ℕ), AnalyticOn ℂ (fun x => p x i) u_1
+  | some n => ∀ (m : ℕ), ↑m ≤ n → ∃ u_1 ∈ 𝓝[insert u univ] u, ∃ p, HasFTaylorSeriesUpToOn (↑m) log p u_1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:94:18: error(lean.invalidField): Invalid field `restrictScalars`: The environment does not contain `ContDiffWithinAt.match_1.restrictScalars`, so it is not possible to project the field `restrictScalars` from an expression
+  contDiff_exp
+of type
+  match ?m.65 with
+  | none => ∃ p, HasFTaylorSeriesUpTo ω cexp p ∧ ∀ (i : ℕ), AnalyticOnNhd ?m.62 (fun x => p x i) univ
+  | some n => ∃ p, HasFTaylorSeriesUpTo ↑n cexp p
+
+exit=1 killed=None peak_rss_kb=4091104 secs=11 run=005-SSLeafPow

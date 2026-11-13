@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/dev/probe/H3AssemblyR4.lean:159:22: error: Application type mismatch: The argument
+  he
+has type
+  (⇑((Xmove i).map 1) '' Subtype.val '' range ⇑(N.descending i k) ∩
+      match α, hm with
+      | Sum.inl val, hm => (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inl val), hm => ⇑((Bmove i).map 1) '' (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inr val), hm => ⇑((Bmove (i + 1)).map 1) '' (T.withPostPass X).Xascending i α) =
+    {p}
+but is expected to have type
+  (⇑((Xmove i).map 1) '' Subtype.val '' range ⇑(N.descending i k) ∩
+      match α with
+      | Sum.inl val => (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inl val) => ⇑((Bmove i).map 1) '' (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inr val) => ⇑((Bmove (i + 1)).map 1) '' (T.withPostPass X).Xascending i α) =
+    {p}
+in the application
+  Eq.trans (hp i k α).left he
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/dev/probe/H3AssemblyR4.lean:159:44: error: Application type mismatch: The argument
+  he
+has type
+  (⇑((Xmove i).map 1) '' Subtype.val '' range ⇑(N.descending i k) ∩
+      match α, hm with
+      | Sum.inl val, hm => (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inl val), hm => ⇑((Bmove i).map 1) '' (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inr val), hm => ⇑((Bmove (i + 1)).map 1) '' (T.withPostPass X).Xascending i α) =
+    {p}
+but is expected to have type
+  (⇑((Xmove i).map 1) '' Subtype.val '' range ⇑(N.descending i k) ∩
+      match α with
+      | Sum.inl val => (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inl val) => ⇑((Bmove i).map 1) '' (T.withPostPass X).Xascending i α
+      | Sum.inr (Sum.inr val) => ⇑((Bmove (i + 1)).map 1) '' (T.withPostPass X).Xascending i α) =
+    {p}
+in the application
+  (hp i k α).right hm p he
+
+exit=1 killed=None peak_rss_kb=4341600 secs=5 run=039-H3AssemblyR4

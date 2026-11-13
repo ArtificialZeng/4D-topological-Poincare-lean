@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGCocoreSurj.lean:43:6: error: Tactic `apply` failed: could not unify the conclusion of `(div_eq_one_iff_eq
+    (mul_ne_zero (LT.lt.ne' hd) (LT.lt.ne' hzn))).mpr`
+  ?m.357 / (d * ‖z‖) = 1
+with the goal
+  r * (d * ‖u‖) / (d * ‖z‖) * d = 1
+
+Note: The full type of `(div_eq_one_iff_eq (mul_ne_zero (LT.lt.ne' hd) (LT.lt.ne' hzn))).mpr` is
+  ?m.357 = d * ‖z‖ → ?m.357 / (d * ‖z‖) = 1
+
+n : ℕ
+r : ℝ
+hr : 0 < r
+z : Disk (n + 1)
+hz : z ∈ closedBall 0 r
+hz1 : ‖z‖ ≤ r
+hz0 : ¬z = 0
+u : Disk n × ℝ := hg_unstack z
+hu : u ≠ 0
+hun : 0 < ‖u‖
+hzn : 0 < ‖z‖
+d : ℝ := ‖z‖ / (r * ‖u‖)
+hd : 0 < d
+hde : d * (r * ‖u‖) = ‖z‖
+q : Disk n × ℝ := d • u
+hnq : ‖q‖ = d * ‖u‖
+hq1 : ‖q‖ ≤ 1
+hst : hg_stack q = d • z
+hnst : ‖hg_stack q‖ = d * ‖z‖
+⊢ r * (d * ‖u‖) / (d * ‖z‖) * d = 1

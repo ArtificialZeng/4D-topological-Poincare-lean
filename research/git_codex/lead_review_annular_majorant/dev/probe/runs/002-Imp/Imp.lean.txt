@@ -1,0 +1,9 @@
+import IdealTheorem81ReductionR2Target
+import IdealAmbientLocalization
+import AnnularSaturation
+import NullStarLikeRel
+import IdealStepTwo
+import IdealHoles
+import IdealStages
+#check @Poincare4D.IdealHandleModel.annularMajorantTarget
+#check @Poincare4D.IdealHandleModel.idealTheorem81ReductionR2Target

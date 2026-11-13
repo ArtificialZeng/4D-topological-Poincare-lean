@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_annular_majorant/dev/probe/RelativeAndComposition.lean:45:53: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_annular_majorant/dev/probe/RelativeAndComposition.lean:48:60: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_annular_majorant/dev/probe/RelativeAndComposition.lean:53:54: error: linarith failed to find a contradiction
+X Y Z : Type
+inst✝² : MetricSpace X
+inst✝¹ : MetricSpace Y
+inst✝ : MetricSpace Z
+f : X → Y
+g : Y → Z
+hf : Continuous f
+hg : Continuous g
+A : Set X
+h₁ : MajorantNearHomeomorphismRel f A
+h₂ : MajorantNearHomeomorphismRel g (f '' A)
+η : X → ℝ
+hη : Continuous η
+hp : ∀ (x : X), 0 < η x
+δ : X → ℝ
+hδ : Continuous δ
+hpδ : ∀ (x : X), 0 < δ x
+hc : ∀ (x : X) (y : Y), dist (f x) y < δ x → dist (g (f x)) (g y) < η x / 2
+e₁ : X ≃ₜ Y
+he₁ : ∀ (x : X), dist (f x) (e₁ x) < δ x
+hfix₁ : ∀ x ∈ A, e₁ x = f x
+e₂ : Y ≃ₜ Z
+he₂ : ∀ (x : Y), dist (g x) (e₂ x) < η (e₁.symm x) / 2
+hfix₂ : ∀ x ∈ f '' A, e₂ x = g x
+x : X
+hfirst : dist (g (f x)) (g (e₁ x)) < η x / 2
+hsecond : dist (g (e₁ x)) (e₂ (e₁ x)) < η x / 2
+a✝ : η x ≤ dist ((g ∘ f) x) (g (e₁ x)) + dist (g (e₁ x)) ((e₁.trans e₂) x)
+⊢ False
+failed
+'Review.compose' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=3820576 secs=8 run=004-RelativeAndComposition

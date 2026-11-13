@@ -1,0 +1,11 @@
+import PCTSSmoothOutside
+#check Real.pi_le_four
+#check Real.pi_lt_four
+#check Real.two_le_pi
+#check Real.two_lt_pi
+#check Real.pi_gt_three
+#check Real.pi_lt_d2
+#check Real.pi_le_sqrt_two_mul_add
+#check Real.one_sub_sq_div_two_le_cos
+#check Circle.coe_exp
+#print Real.pi

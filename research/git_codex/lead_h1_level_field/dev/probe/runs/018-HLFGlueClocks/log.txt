@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlueClocks.lean:15:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_rate_smoothOn`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlueClocks.lean:39:87: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlueClocks.lean:34:88: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Function.continuous`, so it is not possible to project the field `continuous` from an expression
+  ContMDiffOn.continuousOn (hlf_rate_smooth (hlf_Qb_smooth N) (ContMDiff.contMDiffOn hV))
+of type
+  ∀ x ∈ ?m.208, ContinuousWithinAt (fun w => haD (haQb N) w (V w)) ?m.208 x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlueClocks.lean:39:10: error: Fields missing: `K_sub`, `rate`, `Nb`, `Nb_open`, `Kb_sub`, `b_clock`, `Nt`, `Nt_open`, `Kt_sub`, `t_inU`, `t_clock`
+
+exit=1 killed=None peak_rss_kb=4258032 secs=4 run=018-HLFGlueClocks

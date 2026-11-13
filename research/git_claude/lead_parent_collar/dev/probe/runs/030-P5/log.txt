@@ -1,0 +1,14 @@
+def Poincare4D.BoundaryPeriodicOutside.gamma : ℝ → ℝ → GlobalSelfPlumbing.Plane :=
+fun t u => ↑(BoundaryPeriodicOutside.gammaX t u) + Complex.I * ↑(BoundaryPeriodicOutside.gammaY t u)
+def Poincare4D.BoundaryPeriodicOutside.smoothstep : ℝ → ℝ :=
+fun t => 3 * t ^ 2 - 2 * t ^ 3
+def Poincare4D.BoundaryPeriodicOutside.hump : ℝ → ℝ :=
+fun t => t * (1 - t)
+def Poincare4D.FiniteKinkGeneratorTubes.blockCenter : {n : ℕ} → Fin n → GlobalSelfPlumbing.Plane :=
+fun {n} k => ↑(4 * ↑↑k)
+def Poincare4D.FiniteKinkPorts.center : {n : ℕ} → FiniteKinkPorts.Label n → GlobalSelfPlumbing.Plane :=
+fun {n} a => ↑(FiniteKinkPorts.centerReal a)
+def Poincare4D.ThreeStageSmoothAtlas.expI : ℝ → ℂ :=
+fun θ => ↑(Circle.exp θ)
+
+exit=0 killed=None peak_rss_kb=3703136 secs=6 run=030-P5

@@ -1,0 +1,10 @@
+@integralRelativeHomologyMap_id : ∀ {X : Type u_1} [inst : TopologicalSpace X] (n : ℕ) (A : Set X),
+  integralRelativeHomologyMap n (ContinuousMap.id X) ⋯ = LinearMap.id
+@integralRelativeHomologyMap_id_of_mapsTo : ∀ {X : Type u_1} [inst : TopologicalSpace X] (n : ℕ) (A : Set X)
+  (h : Set.MapsTo (⇑(ContinuousMap.id X)) A A), integralRelativeHomologyMap n (ContinuousMap.id X) h = LinearMap.id
+@integralRelativeHomologyMap_comp : ∀ {X Y Z : Type u_1} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : TopologicalSpace Z] (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) {A : Set X} {B : Set Y} {D : Set Z}
+  (hf : Set.MapsTo (⇑f) A B) (hg : Set.MapsTo (⇑g) B D),
+  integralRelativeHomologyMap n (g.comp f) ⋯ = integralRelativeHomologyMap n g hg ∘ₗ integralRelativeHomologyMap n f hf
+
+exit=0 killed=None peak_rss_kb=3808208 secs=3 run=011-P5

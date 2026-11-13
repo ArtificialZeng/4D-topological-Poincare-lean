@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGTransport.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `homeoOfEquivCompactToT2`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGTransport.lean:40:0: error: Not a definitional equality: the left-hand side
+  ↑((hg_traceHomeomorph M i) w)
+is not definitionally equal to the right-hand side
+  M.chart i ↑w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGTransport.lean:42:54: error: Type mismatch
+  rfl
+has type
+  ?m.74 = ?m.74
+but is expected to have type
+  ↑((hg_traceHomeomorph M i) w) = M.chart i ↑w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGTransport.lean:62:2: error: Tactic `rfl` failed: The left-hand side
+  ↑(e (H' (t, w)))
+is not definitionally equal to the right-hand side
+  M.chart i (H (t, w))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModel X N S O
+i : Fin j
+H : C(↑unitInterval × ↑(modelTrace (S i).placement (S i).k), MS (S i).k)
+hstay : ∀ (t : ↑unitInterval) (x : ↑(modelTrace (S i).placement (S i).k)), H (t, x) ∈ modelTrace (S i).placement (S i).k
+e : ↑(modelTrace (S i).placement (S i).k) ≃ₜ ↑(M.chart i '' modelTrace (S i).placement (S i).k) :=
+  hg_traceHomeomorph M i
+H' : C(↑unitInterval × ↑(modelTrace (S i).placement (S i).k), ↑(modelTrace (S i).placement (S i).k)) :=
+  { toFun := fun x => ⟨H x, ⋯⟩, continuous_toFun := ⋯ }
+K : C(↑unitInterval × ↑(M.chart i '' modelTrace (S i).placement (S i).k), ↑(W U)) :=
+  { toFun := fun x => ↑(e (H' (x.1, e.symm x.2))), continuous_toFun := ⋯ }
+t : ↑unitInterval
+w : ↑(modelTrace (S i).placement (S i).k)
+⊢ ↑(e (H' (t, w))) = M.chart i (H (t, w))

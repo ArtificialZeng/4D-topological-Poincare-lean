@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:97:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:113:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.S10R4.old_free_face_upper`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:121:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.S10R4.old_upper_coordinate_zero`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:128:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.S10R4.old_foot_seam`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:180:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:181:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:196:19: warning: `ContinuousLinearMap.coe_comp'` has been deprecated: Use `ContinuousLinearMap.coe_comp` instead
+
+Hint: Replace the deprecated name:
+  ContinuousLinearMap.coe_comp'̵
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/dev/probe/S10R4OldExportObstruction.lean:178:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.S10R4.old_export_corner_germ_false`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+exit=0 killed=None peak_rss_kb=4316432 secs=17 run=006-S10R4OldExportObstruction

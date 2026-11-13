@@ -1,0 +1,40 @@
+ContDiff.continuous_fderiv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : WithTop ℕ∞}
+  (h : ContDiff 𝕜 n f) (hn : n ≠ 0) : Continuous (fderiv 𝕜 f)
+ContDiff.continuous_fderiv_apply.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {n : WithTop ℕ∞} (h : ContDiff 𝕜 n f) (hn : n ≠ 0) : Continuous fun p => (fderiv 𝕜 f p.1) p.2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/dev/probe/PCSChecks.lean:5:7: error(lean.unknownIdentifier): Unknown constant `ContDiffAt.eventually_contDiffAt`
+HasFDerivAt.congr_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f f₁ : E → F} {f' : E →L[𝕜] F} {x : E} (h : HasFDerivAt f f' x) (h₁ : f₁ =ᶠ[nhds x] f) : HasFDerivAt f₁ f' x
+ContinuousLinearMap.inr_apply.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] {M₁ : Type u_2} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R M₁] {M₂ : Type u_3} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] (x : M₂) :
+  (ContinuousLinearMap.inr R M₁ M₂) x = (0, x)
+ContinuousLinearMap.IsInvertible.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] (f : M →L[R] M₂) :
+  Prop
+norm_deriv_le_of_lipschitz.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x₀ : 𝕜} {C : NNReal} (hlip : LipschitzWith C f) : ‖deriv f x₀‖ ≤ ↑C
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+HasDerivAt.hasFDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : F} :
+  HasDerivAt f f' x → HasFDerivAt f (ContinuousLinearMap.toSpanSingleton 𝕜 f') x
+hasDerivAt_iff_hasFDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : F} :
+  HasDerivAt f f' x ↔ HasFDerivAt f (ContinuousLinearMap.toSpanSingleton 𝕜 f') x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/dev/probe/PCSChecks.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isInvertible_iff_isUnit`
+ContDiffAt.eventually.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  (h : ContDiffAt 𝕜 n f x) (h' : n ≠ ↑⊤) : ∀ᶠ (y : E) in nhds x, ContDiffAt 𝕜 n f y
+ContDiff.contDiffAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  (h : ContDiff 𝕜 n f) : ContDiffAt 𝕜 n f x
+Poincare4D.ThreeStageSmoothAtlas.cda_complexMk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {U W : E → ℝ} {x : E} (hU : ContDiffAt ℝ (↑⊤) U x) (hW : ContDiffAt ℝ (↑⊤) W x) :
+  ContDiffAt ℝ (↑⊤) (fun y => { re := U y, im := W y }) x
+
+exit=1 killed=None peak_rss_kb=3947888 secs=10 run=003-PCSChecks
+

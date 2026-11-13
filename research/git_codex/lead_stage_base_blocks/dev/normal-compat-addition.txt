@@ -1,0 +1,89 @@
+def normalF (θ : ℝ) (y : E4) : Ambient :=
+  (Complex.equivRealProdCLM.symm (y 1, y 2), (normalRadius - y 0) • ThreeStageSmoothAtlas.expI (θ + y 3))
+def normalG (θ : ℝ) (z : Ambient) : E4 :=
+  !₂[normalRadius - ‖z.2‖, z.1.re, z.1.im, argNear θ z.2 - θ]
+
+theorem polar_slit {r a c : ℝ} (hr : 0 < r) (ha : |a-c| < Real.pi) :
+    (r • (Circle.exp a : ℂ)) * (Circle.exp (-c) : ℂ) ∈ Complex.slitPlane := by
+  have harg := ThreeStageSmoothAtlas.argAt_polar hr ha
+  have hb : Complex.arg ((r • (Circle.exp a : ℂ)) * (Circle.exp (-c) : ℂ)) < Real.pi := by
+    change c + Complex.arg ((r • (Circle.exp a : ℂ)) * (Circle.exp (-c) : ℂ)) = a at harg
+    linarith [(abs_lt.mp ha).2]
+  apply Complex.mem_slitPlane_iff_arg.mpr
+  refine ⟨ne_of_lt hb, mul_ne_zero ?_ (Circle.coe_ne_zero _)⟩
+  exact smul_ne_zero hr.ne' (Circle.coe_ne_zero _)
+
+theorem normalG_F {θ η c : ℝ} (hη : η < normalRadius) (u : normalDomain (n := n) c η) :
+    normalG θ (normalF θ u.val.val) = u.val.val := by
+  have hr : 0 < normalRadius - u.val.val 0 := sub_pos.mpr (u.property.1.trans hη)
+  have hn : ‖(normalF θ u.val.val).2‖ = normalRadius - u.val.val 0 := by
+    rw [normalF, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
+  have ha : argNear θ (normalF θ u.val.val).2 = θ + u.val.val 3 :=
+    ThreeStageSmoothAtlas.argAt_polar hr (by simpa using u.property.2.2.2)
+  ext i
+  fin_cases i <;> simp [normalG, normalF, hn, ha]
+
+theorem normal_info (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ) (e : Chart sign)
+    (ht : e.target = normalDomain c η)
+    (hf : ∀ u ∈ normalDomain c η, OutsideRep sign (normalF θ u.val) (e.symm u))
+    (o : FiniteKinkPorts.Outside n) (ho : FiniteKinkPlumbing.outsideInclusion sign o ∈ e.source) :
+    outsideCoords o = normalF θ (e (FiniteKinkPlumbing.outsideInclusion sign o)).val := by
+  have hv := e.map_source ho
+  rw [ht] at hv
+  obtain ⟨op,hc,hx⟩ := hf _ hv
+  have hh : op = o := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective (hx.symm.trans (e.left_inv ho))
+  rw [← hh]
+  exact hc
+
+def normalOutsideCoordinates (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ) (hη : η < normalRadius)
+    (e : Chart sign) (ht : e.target = normalDomain c η)
+    (hf : ∀ u ∈ normalDomain c η, OutsideRep sign (normalF θ u.val) (e.symm u)) : OutsideCoordinates sign e where
+  F := normalF θ
+  G := normalG θ
+  inverse u hu := hf u (by rwa [← ht])
+  forward o ho := by
+    rw [normal_info sign c θ η e ht hf o ho]
+    exact (normalG_F hη ⟨e (FiniteKinkPlumbing.outsideInclusion sign o), by rw [← ht]; exact e.map_source ho⟩).symm
+  smooth_inverse y _ _ := by
+    have hc := ThreeStageSmoothAtlas.contDiff_expI
+    unfold normalF
+    fun_prop
+  smooth_forward o ho := by
+    let u : normalDomain (n := n) c η := ⟨e (FiniteKinkPlumbing.outsideInclusion sign o), by rw [← ht]; exact e.map_source ho⟩
+    have hc : outsideCoords o = normalF θ u.val.val := normal_info sign c θ η e ht hf o ho
+    have hr : 0 < normalRadius - u.val.val 0 := sub_pos.mpr (u.property.1.trans hη)
+    have hz : (outsideCoords o).2 ≠ 0 := by rw [hc]; exact smul_ne_zero hr.ne' (Circle.coe_ne_zero _)
+    have hs : (outsideCoords o).2 * (Circle.exp (-θ) : ℂ) ∈ Complex.slitPlane := by
+      rw [hc]
+      exact polar_slit hr (by simpa using u.property.2.2.2)
+    have hn : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.2‖) (outsideCoords o) :=
+      (contDiffAt_norm ℝ hz).comp _ contDiffAt_snd
+    have ha : ContDiffAt ℝ ∞ (fun z : Ambient => argNear θ z.2) (outsideCoords o) :=
+      (ThreeStageSmoothAtlas.cda_argAt θ hs).comp _ contDiffAt_snd
+    apply (contDiffAt_piLp 2).mpr
+    intro i
+    fin_cases i
+    · exact contDiffAt_const.sub hn
+    · exact Complex.reCLM.contDiff.contDiffAt.comp _ contDiffAt_fst
+    · exact Complex.imCLM.contDiff.contDiffAt.comp _ contDiffAt_fst
+    · exact ha.sub contDiffAt_const
+
+theorem childChart_normal_compat (sign : Fin n → Bool) {δ ε : ℝ} (hδ : 0 < δ) (hε0 : 0 < ε) (hε : ε < 1/16)
+    (τ θ cθ η : ℝ) (c : ℂ) (e : Chart sign) (hη : η < normalRadius)
+    (he : NormalChart sign c cθ η e) : Compat (childChart sign hδ hε0 hε τ θ) e :=
+  outside_coordinates_compat sign (childOutsideCoordinates sign hδ hε0 hε τ θ)
+    (normalOutsideCoordinates sign c cθ η hη e he.1 he.2.1)
+
+theorem a4_holds : A4 := by
+  intro n sign δ hδ
+  let ε := min (δ/2) (1/32)
+  have hp : 0 < ε := lt_min (half_pos hδ) (by norm_num)
+  have hd : ε < δ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδ)
+  have he : ε < 1/16 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+  refine ⟨ε,hp,hd,he,childMap sign hδ hp he,childMap_coordinates sign hδ hp he,
+    fun _ => childMap_open sign hδ hp he, childMap_trace sign hδ hp he, childMap_boundary sign hδ hp he, ?_⟩
+  intro τ θ
+  refine ⟨childChart sign hδ hp he τ θ, childChart_source sign hδ hp he τ θ,
+    childChart_apply sign hδ hp he τ θ, childChart_good sign hδ hp he τ θ, ?_⟩
+  intro c θ' η e _ hη hn
+  exact childChart_normal_compat sign hδ hp he τ θ θ' η c e hη hn

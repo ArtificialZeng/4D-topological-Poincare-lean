@@ -1,0 +1,8 @@
+import IdealTheorem81
+import ActualIdealRootComparison
+import CollarEndpoint
+import CommonQuotientTarget
+import OriginalRealizationTerminal
+
+#check Poincare4D.IdealHandleModel.idealTheorem81_holds
+#check Poincare4D.TopChainTerminal.originalRealizationTerminal_holds

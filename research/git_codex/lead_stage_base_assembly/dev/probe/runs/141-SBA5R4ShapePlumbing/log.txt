@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePlumbing.lean:28:6: error: linarith failed to find a contradiction
+case pos
+n : ℕ
+sign : Fin n → Bool
+e : SBase.Chart sign
+k : Fin n
+σ α β η : ℝ
+hη : 0 < η
+he : SBase.Formula sign (SBase.plumbingDomain σ η) (SBase.plumbingCoord α β) (SBase.LocalRep sign k) e
+x : SBase.Block sign
+hx : x ∈ e.source
+hb : x ∈ FiniteKinkBoundary.boundarySet sign
+u : H4 := ↑e x
+hu : u ∈ SBase.plumbingDomain σ η
+hz : (↑u).ofLp 0 = 0
+h1 : normalRadius + ((↑u).ofLp 1 + (↑u).ofLp 1) / 2 < portRadius
+h2 : normalRadius + (-(↑u).ofLp 1 + |(↑u).ofLp 1|) / 2 < portRadius
+hs : 0 ≤ (↑u).ofLp 1
+a✝ : portRadius - normalRadius ≤ (↑u).ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePlumbing.lean:30:6: error: linarith failed to find a contradiction
+case neg
+n : ℕ
+sign : Fin n → Bool
+e : SBase.Chart sign
+k : Fin n
+σ α β η : ℝ
+hη : 0 < η
+he : SBase.Formula sign (SBase.plumbingDomain σ η) (SBase.plumbingCoord α β) (SBase.LocalRep sign k) e
+x : SBase.Block sign
+hx : x ∈ e.source
+hb : x ∈ FiniteKinkBoundary.boundarySet sign
+u : H4 := ↑e x
+hu : u ∈ SBase.plumbingDomain σ η
+hz : (↑u).ofLp 0 = 0
+h1 : normalRadius + ((↑u).ofLp 1 + |(↑u).ofLp 1|) / 2 < portRadius
+h2 : normalRadius + (-(↑u).ofLp 1 + -(↑u).ofLp 1) / 2 < portRadius
+hs : ¬0 ≤ (↑u).ofLp 1
+a✝ : portRadius - normalRadius ≤ -(↑u).ofLp 1
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4114592 secs=34 run=141-SBA5R4ShapePlumbing

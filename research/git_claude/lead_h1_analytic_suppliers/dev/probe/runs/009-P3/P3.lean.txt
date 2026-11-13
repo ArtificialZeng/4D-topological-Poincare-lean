@@ -1,0 +1,16 @@
+import HTCollar
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport DifferentialGeometry.Manifold
+example : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1 := by simp
+example : Module.finrank ℝ (_root_.EuclideanSpace ℝ (Fin 1)) = 1 := by simp
+#check @EuclideanSpace
+#check (∞ : ℕ∞ω)
+example : (∞ : ℕ∞ω) ≠ 0 := by simp
+example (t : unitInterval) (X : TangentSpace (𝓡∂ 1) t) (c : ℝ) : mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : unitInterval → ℝ) t (c • X) = c • mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : unitInterval → ℝ) t X := by
+  exact map_smul _ _ _
+end Poincare4D.H1.Handle

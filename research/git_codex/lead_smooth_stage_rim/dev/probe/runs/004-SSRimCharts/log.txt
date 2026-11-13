@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCharts.lean:53:4: warning: Unused tactic linter: `change s.delta - C.ε < ‖q.2‖` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCharts.lean:67:68: error: Application type mismatch: The argument
+  hc
+has type
+  ContinuousAt (fun z => z * ↑(Circle.exp (-θ))) z
+but is expected to have type
+  ContinuousAt (HMul.hMul z) ↑(Circle.exp (-θ))
+in the application
+  ContinuousAt.comp (Complex.continuousAt_arg hz) hc
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCharts.lean:92:2: error: `fun_prop` was unable to prove `Continuous fun h =>
+  (↑((↑h).ofLp 1) + ↑(inverseNormal h).im * Complex.I,
+    ↑(δ + (inverseNormal h).re) * Complex.exp (↑((↑h).ofLp 3) * Complex.I))`
+
+Issues:
+  No theorems found for `Poincare4D.SSLeafPow.pow32` in order to prove `Continuous fun i0 => SSLeafPow.pow32 i0`
+  No theorems found for `Poincare4D.SSLeafPow.pow32` in order to prove `Continuous fun i => SSLeafPow.pow32 (↑((↑i).ofLp 0) + ↑((↑i).ofLp 2) * Complex.I)`
+
+exit=1 killed=None peak_rss_kb=4099296 secs=10 run=004-SSRimCharts

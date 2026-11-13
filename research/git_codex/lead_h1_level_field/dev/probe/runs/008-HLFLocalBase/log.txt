@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:16:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_rate_smooth`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:24:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_Qb_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_Qt_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:80:4: error: linarith failed to find a contradiction
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+w : ↑(W U)
+hw : N.ρ w = N.c
+hi : w ∈ interiorStratum U
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+O : Set ↑(W U)
+hwO : w ∈ O
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hOi : O ⊆ ModelWithCorners.interior ↑(W U)
+V : (y : ↑(W U)) → TangentSpace nativeModel y
+hV : ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, V y⟩) O
+hr : ∀ y ∈ O, (NormedSpace.fromTangentSpace (N.ρ y)) ((mfderiv% N.ρ y) (V y)) = -1
+y : ↑(W U)
+hy : y ∈ O
+h : haD N.ρ y (V y) = -1
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4274320 secs=4 run=008-HLFLocalBase

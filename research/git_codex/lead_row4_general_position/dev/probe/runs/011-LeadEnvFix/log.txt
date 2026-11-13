@@ -1,0 +1,10 @@
+@MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E}
+  [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  (∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) → (∀ x ∈ s, (f' x).det = 0) → μ (f '' s) = 0
+@MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E}
+  [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure],
+  DifferentiableOn ℝ f s → μ s = 0 → μ (f '' s) = 0
+
+exit=0 killed=None peak_rss_kb=4096208 secs=13 run=011-LeadEnvFix

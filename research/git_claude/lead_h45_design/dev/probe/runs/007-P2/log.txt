@@ -1,0 +1,63 @@
+@Section10SkeletonR2.AmbientIsotopyR2.fixed_outside : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} (self : Section10SkeletonR2.AmbientIsotopyR2 U) (t : ↑unitInterval),
+  ∀ x ∉ self.support, (self.map t) x = x
+@Section10SkeletonR2.AmbientIsotopyR2.map : {P : Type} →
+  [inst : TopologicalSpace P] →
+    {U : TopologicalSpace.Opens P} →
+      Section10SkeletonR2.AmbientIsotopyR2 U → ↑unitInterval → ↑(Section10Skeleton.W U) ≃ₜ ↑(Section10Skeleton.W U)
+@Section10SkeletonR2.AmbientIsotopyR2.joint : ∀ {P : Type} [inst : TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (self : Section10SkeletonR2.AmbientIsotopyR2 U), Continuous fun tx => (self.map tx.1) tx.2
+@Section10SkeletonR2.AmbientIsotopyR2.initial : ∀ {P : Type} [inst : TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (self : Section10SkeletonR2.AmbientIsotopyR2 U) (x : ↑(Section10Skeleton.W U)), (self.map 0) x = x
+@Section10SkeletonR2.boundaryCarrierR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {S : Set ↑(Section10Skeleton.W U)} → Section10Skeleton.SmoothFourPiece U S → Set ↑(Section10Skeleton.W U)
+def Poincare4D.Section10Skeleton.inc : {X : Type} → [inst : TopologicalSpace X] → (A B : Set X) → A ⊆ B → C(↑A, ↑B) :=
+fun {X} [TopologicalSpace X] A B h => { toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h45_design/dev/probe/P2.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `H3.Sanity.idIsotopy`
+@H2R5PortBridge.h4RequestTarget_of_returns : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalCountableMorseDecomposition.OriginalRealization U}
+  {E : Section10SkeletonR2.ImprovedEndsR2 R} {B : H2R5.BlueprintCore E} {T : H2R5PortBridge.RawMiddle B}
+  {N : H2R5PortBridge.PassNormalization T} {C : H2R5PortBridge.PostPassConfiguration N}
+  {X : H2R5PortBridge.PostPassTowers N C} (J : H2R5PortBridge.RequestFamily N C X)
+  (H : H2R5Port.ReturnedFamilyR3 J.toLegacy), H2R5PortBridge.h4RequestTarget J
+@H3.PackageR3.skeletonH3 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalCountableMorseDecomposition.OriginalRealization U} {O : H1.H1Output R}
+  {B : H2R5.BlueprintR21 O} {F : H3.FlowExportR3 B} (p : H3.PackageR3 B F) (D : H2R5Port.RemainingGeometryR3 R),
+  D.towers O.ends B.core p.toR2.legacyMiddle → H2R5Port.H3TargetR3 R D B.core
+@H3.PackageR3.exchangePort : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : H1.H1Output R} →
+                {B : H2R5.BlueprintR21 O} →
+                  {F : H3.FlowExportR3 B} →
+                    (p : H3.PackageR3 B F) →
+                      {H : H2R5Port.ReturnedFamilyR3 p.J.toLegacy} →
+                        {M : H2R5Port.PrescribedMotionR3 H} → H2R5Port.WhitneyActionR3 (p.N.toLegacy p.X) H M → ℕ → Prop
+def Poincare4D.H3.PackageR3.exchangePort : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : H1.H1Output R} →
+                {B : H2R5.BlueprintR21 O} →
+                  {F : H3.FlowExportR3 B} →
+                    (p : H3.PackageR3 B F) →
+                      {H : H2R5Port.ReturnedFamilyR3 p.J.toLegacy} →
+                        {M : H2R5Port.PrescribedMotionR3 H} →
+                          H2R5Port.WhitneyActionR3 (p.N.toLegacy p.X) H M → ℕ → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U} {R} {O} {B} {F} p {H} {M} I i =>
+  H2R5PortH6.oneChunkExchangeTarget I i
+
+exit=1 killed=None peak_rss_kb=4145248 secs=3 run=007-P2

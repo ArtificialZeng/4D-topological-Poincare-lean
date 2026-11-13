@@ -1,0 +1,93 @@
+import SBaseChildOpen
+import Poincare4D.PlumbingRadialWindow
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Topology
+namespace Poincare4D.SBase
+open SmoothStageLead (H4 childPiece phaseWindow argNear)
+open GlobalSelfPlumbing (Ambient)
+open PlumbingCorner (Deficit radialWindow)
+open BoundaryPhaseCoordinates (AngleWindow)
+variable {n : ℕ}
+
+def sheetTarget (δ ε τ θ : ℝ) : Set H4 :=
+  {u | u.val 0 < δ ∧ |u.val 1 - τ| < 1 / 4 ∧ 0 < u.val 2 ∧ u.val 2 < ε ∧ |u.val 3 - θ| < Real.pi}
+
+def sheetQ (δ : ℝ) (u : H4) : Ambient :=
+  (⟨u.val 1, u.val 2⟩, (δ - u.val 0) • (Circle.exp (u.val 3) : ℂ))
+
+theorem sheetTarget_open (δ ε τ θ : ℝ) : IsOpen (sheetTarget δ ε τ θ) := by
+  have hc (i : Fin 4) : Continuous (fun u : H4 => u.val i) := by fun_prop
+  exact (isOpen_lt (hc 0) continuous_const).inter
+    ((isOpen_lt (((hc 1).sub continuous_const).abs) continuous_const).inter
+    ((isOpen_lt continuous_const (hc 2)).inter
+    ((isOpen_lt (hc 2) continuous_const).inter
+      (isOpen_lt (((hc 3).sub continuous_const).abs) continuous_const))))
+
+theorem sheetTarget_nonempty {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (τ θ : ℝ) :
+    Nonempty (sheetTarget δ ε τ θ) := by
+  refine ⟨⟨⟨!₂[(0 : ℝ), τ, ε/2, θ], by simp⟩, ?_⟩⟩
+  change 0 < δ ∧ |τ-τ| < 1/4 ∧ 0 < ε/2 ∧ ε/2 < ε ∧ |θ-θ| < Real.pi
+  exact ⟨hδ, by norm_num, half_pos hε, half_lt_self hε, by simpa using Real.pi_pos⟩
+
+abbrev PhaseWin (τ : ℝ) := {t : ℝ // |t - τ| < 1 / 4}
+abbrev DepthWin (ε : ℝ) := Ioo (0 : ℝ) ε
+
+def sheetParams (δ ε τ θ : ℝ) :
+    sheetTarget δ ε τ θ ≃ₜ (PhaseWin τ × DepthWin ε) × (Deficit δ × AngleWindow) where
+  toFun u := ((⟨u.val.val 1, u.property.2.1⟩, ⟨u.val.val 2, u.property.2.2.1, u.property.2.2.2.1⟩),
+    (⟨u.val.val 0, u.val.property, u.property.1⟩,
+      ⟨u.val.val 3 - θ, (abs_lt.mp u.property.2.2.2.2).1, (abs_lt.mp u.property.2.2.2.2).2⟩))
+  invFun p := ⟨⟨!₂[(p.2.1 : ℝ), p.1.1, p.1.2, θ + (p.2.2 : ℝ)], p.2.1.property.1⟩,
+    p.2.1.property.2, p.1.1.property, p.1.2.property.1, p.1.2.property.2,
+      by simpa using (abs_lt.mpr p.2.2.property)⟩
+  left_inv u := by
+    apply Subtype.ext
+    apply Subtype.ext
+    ext i
+    fin_cases i <;> simp
+  right_inv p := by
+    rcases p with ⟨⟨t,d⟩,h,a⟩
+    simp
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+def positiveParams (δ ε τ : ℝ) :
+    (PhaseWin τ × DepthWin ε) × closedBall (0 : ℂ) δ ≃ₜ childPositive δ ε τ where
+  toFun p := ⟨(⟨p.1.1, p.1.2⟩, p.2),
+    ⟨⟨p.1.2.property.1.le, p.1.2.property.2, mem_closedBall_zero_iff.mp p.2.property⟩,
+      p.1.2.property.1⟩, p.1.1.property⟩
+  invFun q := ((⟨q.val.1.re, q.property.2⟩, ⟨q.val.1.im, q.property.1.2, q.property.1.1.2.1⟩),
+    ⟨q.val.2, mem_closedBall_zero_iff.mpr q.property.1.1.2.2⟩)
+  left_inv p := by rfl
+  right_inv q := by apply Subtype.ext; exact Prod.ext (Complex.ext rfl rfl) rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+def sheetToPositive (δ ε τ θ : ℝ) : sheetTarget δ ε τ θ → childPositive δ ε τ :=
+  (positiveParams δ ε τ) ∘ (Prod.map id (radialWindow δ δ le_rfl θ)) ∘ (sheetParams δ ε τ θ)
+
+theorem sheetToPositive_val (δ ε τ θ : ℝ) (u : sheetTarget δ ε τ θ) :
+    (sheetToPositive δ ε τ θ u).val = sheetQ δ u := by
+  apply Prod.ext
+  · rfl
+  · change (δ - u.val.val 0) • (Circle.exp (θ + (u.val.val 3 - θ)) : ℂ) = _
+    rw [show θ + (u.val.val 3 - θ) = u.val.val 3 by ring]
+    rfl
+
+theorem sheetToPositive_open (δ ε τ θ : ℝ) : IsOpenEmbedding (sheetToPositive δ ε τ θ) :=
+  (positiveParams δ ε τ).isOpenEmbedding.comp
+    ((IsOpenEmbedding.id.prodMap (PlumbingCorner.isOpenEmbedding_radialWindow δ δ le_rfl θ)).comp
+      (sheetParams δ ε τ θ).isOpenEmbedding)
+
+def sheetMap (sign : Fin n → Bool) {δ ε : ℝ} (hδ : 0 < δ) (hε0 : 0 < ε) (hε : ε < 1/16)
+    (τ θ : ℝ) (u : sheetTarget δ ε τ θ) : Block sign :=
+  childMap sign hδ hε0 hε (sheetToPositive δ ε τ θ u)
+
+theorem sheetMap_open (sign : Fin n → Bool) {δ ε : ℝ} (hδ : 0 < δ) (hε0 : 0 < ε) (hε : ε < 1/16)
+    (τ θ : ℝ) : IsOpenEmbedding (sheetMap sign hδ hε0 hε τ θ) :=
+  (childMap_open sign hδ hε0 hε).comp (sheetToPositive_open δ ε τ θ)
+
+end Poincare4D.SBase

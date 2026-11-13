@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:47:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+q : Ambient
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hn : q.1.im < 0
+ht : 1 / 2 < q.1.re ∧ q.1.re < 1
+hu : |q.2.re| < BoundaryPeriodicFamily.outsideWidth
+hu16 : |q.2.re| ≤ 1 / 16
+hb :
+  FiniteKinkGeneratorTubes.blockCenter k + BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re ∈
+    FiniteKinkAtlas.freeBase n
+hr : 0 < normalRadius + q.1.im
+a✝ :
+  normalRadius ≤
+    (normalRadius + q.1.im) *
+      ‖↑(Circle.exp (BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q.1.re) q.2.re q.2.im))‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:53:73: error: Invalid `⟨...⟩` notation: The expected type `Real.le✝ (1 / 2) q.1.re` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:53:9: error: Tactic `rcases` failed: `x✝ : q.1.re ≤ 1 →
+  ∃ o,
+    (↑o.1, ↑o.2) = parentCoord sign k q ∧
+      pieceMap T.coordinates N q = FiniteKinkPlumbing.outsideInclusion sign o` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:46:57: warning: This simp argument is unused:
+  norm_expI
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [parentCoord, norm_smul, Real.norm_eq_abs, mul_one, abs_of_pos hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:46:68: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [parentCoord, norm_smul, Real.norm_eq_abs, norm_expI, abs_of_pos hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutside.lean:85:31: error: Application type mismatch: The argument
+  negWindow_injective hJ hI sign k N ε₀ hε₀ τ₀ he
+has type
+  ⟨↑q, ⋯⟩ = ⟨↑q', ⋯⟩
+but is expected to have type
+  q = q'
+in the application
+  congrArg Subtype.val (negWindow_injective hJ hI sign k N ε₀ hε₀ τ₀ he)
+
+exit=1 killed=None peak_rss_kb=4148176 secs=10 run=019-PCTSSmoothOutside

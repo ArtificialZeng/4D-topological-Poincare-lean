@@ -1,0 +1,37 @@
+**Overall verdict: BLOCKER.** The frozen junction cone statement is false for one of the two block signs (the positive one), so `ParentCollar` and `pcollA2Target` can't be satisfied for every block as frozen. The three theorems the gate accepted (`pcollEstimate_holds`, `pcollInj_holds`, `pcollCornerHomeo_holds`) are about the corner map, not the cone, so they still stand.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Plug into the frozen `SeamCollar` parent fields | **PASS_WITH_SCOPE** |
+| 2 | Depth-zero trace still equals `explicitAttachMap` | **PASS** |
+| 3 | Profile with `L(1 + 16h) < 1` exists | **PASS** |
+| 4 | Junction A3 statement and the 600–1000-line estimate | **BLOCKER** |
+
+1. **Plug (COMPILED, `RevPCPlug`).** From the plug target and a `ParentCollar`, I built a full `SeamCollar` value, with the child-side fields taken as hypotheses. Nothing in the plug is weaker than the field it fills. Three scope notes:
+   - Filling `seam` needs the Stage gluing fact `parentMark a = childMark a`. That belongs to A0 and is not in the package; I took it as a hypothesis.
+   - The profile bound is tied to `ε` (`κ = ε`, `PCollStatements.lean:124`). So a `ParentCollar` can't be shrunk to a smaller `ε`, but `SeamCollar` needs one `ε` shared with the child side.
+   - Given item 4, the plug is vacuous for positive-sign ports.
+2. **Trace (COMPILED, `RevPCCore`).** For every admissible profile, not just `λ = 0`, the corrected formulas equal the old ones wherever `‖ζ‖ ≤ δ` and `D ≥ 0`. So the depth-zero trace is exactly the old `explicitAttachMap`. Continuity at the rim, approached from the annulus, is ARGUED only.
+3. **Profile (COMPILED, `exists_profile`).** For every `δ` and every `ε > 0` there is a profile with Lipschitz constant 1/4 and bound `ε`, so `L(1 + 16h) = 1/2 < 1`. It is `c·smoothTransition(s − δ)` with a small enough `c`.
+4. **Junction cones.** For the positive sign, the corrected cone map is not injective near depth zero on the annulus.
+   - **Cause (ARGUED):** the cone width is now the regularised depth `D̃`, but the radial jump still carries the true depth `D`. Where `D ≪ D̃` the original monotonicity factor drops from at least 1/2 to at most 0. Since `2·jRL false = 1/2`, the X-derivative of the radial row is about `−3/2 + (y·smoothTransition)'`, and that term peaks at about 1.94. So the derivative changes sign, which rules out an injective map.
+   - **Model (COMPILED, `modelR_not_inj`):** the linear model at depth zero sends `X = D̃/4` and `X = D̃/2` to the same point. The original cone separates them (`modelRorig_differs`).
+   - **Float check of the actual frozen formulas (`dev/num/`):** the Jacobian determinant changes sign. A search found two distinct points, both at negative depth inside the cone region, with the same image to float precision. That contradicts `ParentCollar.inj`.
+   - **Why it can't be tuned away:** the failure does not shrink with `L`, so no threshold `c` fixes it. Because the profile goes to 0 near the rim, the bad region fits in every junction box size `η`. The plan's "O(L) errors" analysis (`PLAN.md:129-132`) is therefore wrong, and the 600–1000-line estimate is not sound.
+   - **MAJOR:** the target also chooses `η` after the profile, which is too weak to cover the A2 cone region even where the statement holds.
+
+**Required changes** (for the author, not repaired here):
+- Redesign the cone. Options are a transition with a different shape, or a depth term in the radial jump that scales with `D̃`; I have not checked that either works.
+- Restate the junction target to require injectivity only on the parent side, with `η` chosen uniformly before the profile.
+- Decouple `κ` from `ε`.
+- Re-freeze `PCollStatements.lean` and re-estimate the junction work after the redesign.
+
+**Builds:** `RevPCPlug-001`, `RevPCProfile-001`, `RevPCCore-001` and `RevPCAudit-002` all exited 0. Axioms are only `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`. Nothing was written outside the review directory and no Git state was changed.
+
+Files are in `research/git_claude/lead_review_parent_collar/`:
+- REVIEW.md
+- HANDOFF.md
+
+HANDOFF.md path: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_parent_collar/HANDOFF.md`
+
+[cost_usd=2.6557041999999997 is_error=False]

@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseChildCompat.lean:58:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑o.1, ↑o.2)
+in the target expression
+  ContDiffAt ℝ ∞ B.G (outsideCoords o)
+
+n : ℕ
+sign : Fin n → Bool
+e e' : Chart sign
+A : OutsideCoordinates sign e
+B : OutsideCoordinates sign e'
+S : Set (EuclideanSpace ℝ (Fin 4)) := ↑(𝓡∂ 4).symm ⁻¹' (OpenPartialHomeomorph.symm e ≫ₕ e').source ∩ range ↑(𝓡∂ 4)
+y : E4
+hy : y ∈ S
+hu : y ∈ ↑(𝓡∂ 4).symm ⁻¹' (e.target ∩ ↑(OpenPartialHomeomorph.symm e) ⁻¹' e'.source)
+hyv : ↑(↑(𝓡∂ 4).symm y) = y
+o : FiniteKinkPorts.Outside n
+ho : (↑o.1, ↑o.2) = A.F ↑(↑(𝓡∂ 4).symm y)
+hx : ↑(OpenPartialHomeomorph.symm e) (↑(𝓡∂ 4).symm y) = FiniteKinkPlumbing.outsideInclusion sign o
+hos : FiniteKinkPlumbing.outsideInclusion sign o ∈ e'.source
+hG : ContDiffAt ℝ ∞ B.G (outsideCoords o)
+⊢ (∀ (f : E4 → E4), f = B.G ∘ A.F → ContDiffAt ℝ ∞ f y) ∧
+    (↑(𝓡∂ 4) ∘ ↑(OpenPartialHomeomorph.symm e ≫ₕ e') ∘ ↑(𝓡∂ 4).symm) y = B.G (A.F y)
+
+exit=1 killed=None peak_rss_kb=4149632 secs=71 run=027-SBaseChildCompat

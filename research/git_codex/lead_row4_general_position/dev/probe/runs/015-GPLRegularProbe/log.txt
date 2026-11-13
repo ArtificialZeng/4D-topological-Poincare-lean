@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLRegularProbe.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (g ∘ Prod.snd - f ∘ Prod.fst) p
+in the target expression
+  (fderiv ℝ (difference f g) p) q = (fderiv ℝ g p.2) q.2 - (fderiv ℝ f p.1) q.1
+
+f g : ℂ → E
+hf : Differentiable ℝ f
+hg : Differentiable ℝ g
+p q : E
+hd :
+  HasFDerivAt (g ∘ Prod.snd - f ∘ Prod.fst)
+    (fderiv ℝ g p.2 ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ - fderiv ℝ f p.1 ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) p
+⊢ (fderiv ℝ (difference f g) p) q = (fderiv ℝ g p.2) q.2 - (fderiv ℝ f p.1) q.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLRegularProbe.lean:137:43: warning: This simp argument is unused:
+  LinearEquiv.coe_ofIsUnitDet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, LinearMap.equivOfDetNeZero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4143888 secs=11 run=015-GPLRegularProbe

@@ -1,0 +1,134 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+@Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x)
+  (H J :
+    C(↑unitInterval × ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    ∃ A,
+      A.neighborhood = D.neighborhood ∧
+        ∃ Q,
+          (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+            (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+              (∀ (n : ℕ),
+                  Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                    (Poincare4D.ProperCobordism.top ↑U) H J (Q n) (Q (n + 1))) ∧
+                ∃ E,
+                  E = Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph A ⋯ ⋯ hbottom htop ∧
+                    (∀ (n : ℕ) (x : (Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).carrier),
+                        E (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n x) =
+                          ↑((Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).homeo x)) ∧
+                      (∀ (z : Poincare4D.CountableBufferedAttachments.actualColimit A ⋯ ⋯ hbottom htop),
+                          (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace A ⋯ ⋯ hbottom htop) ∧
+                            (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace A ⋯ ⋯ hbottom htop)) ∧
+                        ∀ (n : ℕ),
+                          Topology.IsClosedEmbedding
+                            (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n)
+@Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.point : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (self : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (x : (Poincare4D.CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).carrier),
+  self.realization (Poincare4D.CountableBufferedAttachments.colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n x) =
+    ↑((Poincare4D.CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).homeo x)
+@Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.ends : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (self : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (z : Poincare4D.CountableBufferedAttachments.actualColimit self.inputs ⋯ ⋯ ⋯ ⋯),
+  (self.realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace self.inputs ⋯ ⋯ ⋯ ⋯) ∧
+    (self.realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace self.inputs ⋯ ⋯ ⋯ ⋯)
+@Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion_eq : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (self : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  self.exhaustion n = {x | self.function x ≤ self.inputs.level n}
+@Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.attachingAt_original_point : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (D : Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData F a b) (i : Fin D.n)
+  (q : (D.crossing i).scales.cut.face),
+  ↑(((D.crossing i).beforeHomeo (D.before i)) (D.attachingAt i q)) = (D.crossing i).scales.cut.allCellMap ↑q
+@Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.homeomorph_ends : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (D : Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData F a b) (z : D.model),
+  (↑(D.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔ z ∈ D.bottomTrace) ∧
+    (↑(D.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔ z ∈ D.topTrace)
+@Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  (A : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁) →
+                    (hg :
+                        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) →
+                      (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                          (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                            Poincare4D.CountableBufferedAttachments.actualColimit A hg hsub hbottom htop ≃ₜ
+                              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+@Poincare4D.CountableBufferedAttachments.colimitInclusion_closedEmbedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (A : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) (n : ℕ),
+  Topology.IsClosedEmbedding (Poincare4D.CountableBufferedAttachments.colimitInclusion A hg hsub hbottom htop n)
+@Poincare4D.CompactBlockStage.compactBlockStageTarget_holds : Poincare4D.CompactBlockStage.compactBlockStageTarget
+@Poincare4D.CompactBlockStage.CompactBlockCharts.cofinal_K : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (D : Poincare4D.CompactBlockStage.CompactBlockCharts X Y) [inst_2 : T2Space X]
+  [inst_3 : T2Space Y] (S : Set X), IsCompact S → ∃ n, S ⊆ interior (D.exhaustion.K n)
+@Poincare4D.CompactBlockStage.CompactBlockCharts.stage_marked : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (D : Poincare4D.CompactBlockStage.CompactBlockCharts X Y)
+  [inst_2 : T2Space X] [inst_3 : T2Space Y] (A : Set X) (mark : X → Y),
+  (∀ (i : ℕ) (x : ↑(D.B i)), ↑x ∈ A → ↑((D.chart i) x) = mark ↑x) →
+    ∀ (n : ℕ) (x : ↑(D.exhaustion.K n)), ↑x ∈ A → ↑((D.exhaustion.e n) x) = mark ↑x
+@Poincare4D.CompactBlockStage.actualBlockProductCore : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] (p : M)
+  (U : TopologicalSpace.Opens ↑{p}ᶜ),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U →
+    ∃ D E,
+      Poincare4D.CompactBlockStage.Realizes D E ∧
+        Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds : Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget
+@Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds : Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget
+@Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs.homeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs X Y → X ≃ₜ Y
+Poincare4D.TopChainTerminal.OwnRealizationProduct : Prop
+Poincare4D.TopChainTerminal.OwnRealizationBlockCharts : Prop
+Poincare4D.TopChainTerminal.originalRealizationTerminal_holds : Poincare4D.TopChainTerminal.originalRealizationTerminalTarget
+Poincare4D.TopChainTerminal.terminal_of_ownBlockCharts : Poincare4D.TopChainTerminal.OwnRealizationBlockCharts →
+  ∀ (M : Type u_1) [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+    (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4), Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+
+exit=0 killed=None peak_rss_kb=3750128 secs=10 run=002-RowsChecks

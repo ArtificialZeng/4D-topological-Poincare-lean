@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:19:26: error: Application type mismatch: The argument
+  x
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  0 ≤ ?m.231
+of sort `Prop` in the application
+  mul_nonneg x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:26:29: error: linarith failed to find a contradiction
+t : ℝ
+hx : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 / 64 → x * (1 + x) ≤ 1 / 32 ∧ 0 ≤ 3 * x ^ 2 + 2 * x ^ 3 ∧ 3 * x ^ 2 + 2 * x ^ 3 ≤ 1
+ht : t ∈ Icc (-1 / 64) 0
+ha : -t * (1 + -t) ≤ 1 / 32
+hb : 0 ≤ 3 * (-t) ^ 2 + 2 * (-t) ^ 3
+hc : 3 * (-t) ^ 2 + 2 * (-t) ^ 3 ≤ 1
+a✝ : 1 / 32 < t * (1 - t)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:30:29: error: linarith failed to find a contradiction
+t : ℝ
+hx : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 / 64 → x * (1 + x) ≤ 1 / 32 ∧ 0 ≤ 3 * x ^ 2 + 2 * x ^ 3 ∧ 3 * x ^ 2 + 2 * x ^ 3 ≤ 1
+ht : t ∈ Icc 1 (65 / 64)
+ha : (t - 1) * (1 + (t - 1)) ≤ 1 / 32
+hb : 0 ≤ 3 * (t - 1) ^ 2 + 2 * (t - 1) ^ 3
+hc : 3 * (t - 1) ^ 2 + 2 * (t - 1) ^ 3 ≤ 1
+a✝ : 1 / 32 < t * (1 - t)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:58:87: error: linarith failed to find a contradiction
+t u : ℝ
+ht : t ∈ Icc (-1 / 64) 0 ∨ t ∈ Icc 1 (65 / 64)
+hu : |u| ≤ 1 / 16
+hh : |hump t| ≤ 1 / 32
+hh' : -(1 / 32) ≤ hump t ∧ hump t ≤ 1 / 32
+hh2 : hump t ^ 2 ≤ 1 / 1024
+hu' : -(1 / 16) ≤ u ∧ u ≤ 1 / 16
+hc : 7 / 8 ≤ Real.cos (u / 2)
+hp : 7 / 32 ≤ portRadius + 3 * portRadius * hump t
+a✝ : portRadius + 3 * portRadius * hump t < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:99:14: error(lean.unknownIdentifier): Unknown identifier `abs_add`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:80:69: error: unsolved goals
+negative j : Bool
+q : Ambient
+hu : |q.2.re| ≤ 1 / 16
+hv : |q.2.im| ≤ 1 / 16
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) ≤ 1 / 128
+ht : jOutT j q ∈ Icc (-1 / 64) 0 ∨ jOutT j q ∈ Icc 1 (65 / 64)
+hY : 0 < (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re).im
+hY' : 0 < (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re - jShift j).im
+hs : 0 ≤ smoothstep (jOutT j q) ∧ smoothstep (jOutT j q) ≤ 1
+heps : |epsilon negative| = 1
+hstep : |1 - 2 * smoothstep (jOutT j q)| ≤ 1
+hmul : |epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2| ≤ 1 / 32
+he :
+  jTheta negative (jOut negative j q) - Real.pi / 2 =
+    -(epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2) + q.2.im
+⊢ |-(epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2) + q.2.im| < Real.pi / 2
+
+exit=1 killed=None peak_rss_kb=4180240 secs=12 run=026-PCTSSmoothOutAngles

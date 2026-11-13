@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDerivChecks.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `mfderivWithin_congr_of_eventuallyEq`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDerivChecks.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `mfderivWithin_congr'`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDerivChecks.lean:6:7: error(lean.unknownIdentifier): Unknown constant `HasMFDerivWithinAt.congr`
+MDifferentiableWithinAt.hasMFDerivWithinAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {x : M}
+  {s : Set M} (h : MDiffAt[s] f x) : HasMFDerivAt[s] f x (mfderiv[s] f x)
+mfderivWithin_eq_fderivWithin.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'}
+  {s : Set E} {x : E} :
+  mfderiv[s] f x =
+    ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderivWithin 𝕜 f s x ∘SL ↑(NormedSpace.fromTangentSpace x)
+fderivWithin_congr.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f f₁ : E → F}
+  {x : E} {s : Set E} (hs : EqOn f₁ f s) (hx : f₁ x = f x) : fderivWithin 𝕜 f₁ s x = fderivWithin 𝕜 f s x
+ContMDiffOn.contDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {s : Set E} :
+  ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s → ContDiffOn 𝕜 n f s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDerivChecks.lean:11:7: error(lean.unknownIdentifier): Unknown constant `ModelWithCorners.tangentSpaceCast`
+convex_closedBall.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a : E) (r : ℝ) :
+  Convex ℝ (Metric.closedBall a r)
+uniqueDiffOn_convex.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
+  {s : Set E} [IsTopologicalAddGroup E] (conv : Convex ℝ s) (hs : (interior s).Nonempty) : UniqueDiffOn ℝ s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDerivChecks.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Convex.uniqueDiffWithinAt`
+uniqueDiffWithinAt_convex.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
+  {s : Set E} [IsTopologicalAddGroup E] (conv : Convex ℝ s) (hs : (interior s).Nonempty) {x : E} (hx : x ∈ closure s) :
+  UniqueDiffWithinAt ℝ s x
+Convex.prod.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
+  [AddCommMonoid F] [SMul 𝕜 E] [SMul 𝕜 F] {s : Set E} {t : Set F} (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) :
+  Convex 𝕜 (s ×ˢ t)
+IsOpen.uniqueDiffOn.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [DivisionSemiring 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  [TopologicalSpace E] [TopologicalSpace 𝕜] [(nhdsWithin 0 {0}ᶜ).NeBot] [ContinuousSMul 𝕜 E] {s : Set E}
+  [ContinuousAdd E] (hs : IsOpen s) : UniqueDiffOn 𝕜 s
+HasMFDerivWithinAt.comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {s : Set M} {g : M' → M''} {u : Set M'}
+  {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} {g' : TangentSpace I' (f x) →L[𝕜] TangentSpace I'' (g (f x))}
+  (hg : HasMFDerivAt[u] g (f x) g') (hf : HasMFDerivAt[s] f x f') (hst : s ⊆ f ⁻¹' u) :
+  HasMFDerivAt[s] (g ∘ f) x (g' ∘SL f')
+
+exit=1 killed=None peak_rss_kb=4071376 secs=3 run=005-HNFDerivChecks

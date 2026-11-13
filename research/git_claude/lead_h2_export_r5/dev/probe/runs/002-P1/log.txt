@@ -1,0 +1,58 @@
+@DifferentialGeometry.Topology.integralRelativeHomologyMap : {X Y : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      (n : ℕ) →
+        (f : C(X, Y)) →
+          {A : Set X} →
+            {B : Set Y} →
+              Set.MapsTo (⇑f) A B →
+                ↑(DifferentialGeometry.Topology.integralRelativeHomology n A) →ₗ[ℤ]
+                  ↑(DifferentialGeometry.Topology.integralRelativeHomology n B)
+@DifferentialGeometry.Topology.integralRelativeHomology : {X : Type u_1} →
+  [TopologicalSpace X] → ℕ → Set X → ModuleCat ℤ
+CompactTriadInterface.triadModel : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+  (ModelProd (EuclideanHalfSpace 4) (EuclideanHalfSpace 1))
+@[reducible] def Poincare4D.CompactTriadInterface.Corner5 : Type :=
+ModelProd (EuclideanHalfSpace 4) (EuclideanHalfSpace 1)
+NativeComparisonTransport.nativeModel : ModelWithCorners ℝ (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+  (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/dev/probe/P1.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `Morse.IsCriticalPointAt`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/dev/probe/P1.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `Morse.IsNondegenerateCriticalPointAt`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/dev/probe/P1.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `CompactTriadInterface.sigNeg`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/dev/probe/P1.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `CompactTriadInterface.chartHessianAt`
+@CompactTriadInterface.twoCenter : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : CompactTriadInterface.CompactTriad U} →
+          (D : CompactTriadInterface.RelativeFiltration Z) → Fin D.two → ↑Z.carrier
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/dev/probe/P1.lean:19:8: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.H1Output.chunk_between`
+def Poincare4D.ProperCobordism.CappedCylinder.{u} : {X : Type u} → Set X → Set (X × ↑unitInterval) :=
+fun {X} U => {z | z.2 < 1 ∨ z.1 ∈ U}
+@OriginalCountableMorseDecomposition.OriginalRealization.function : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            OriginalCountableMorseDecomposition.OriginalRealization U → ↑(ProperCobordism.CappedCylinder ↑U) → ℝ
+TriadContractR51.Cylinder.noHandles51 : TriadContractR51.OneTriad51 TriadContractR5.Cylinder.X
+  TriadContractR5.Cylinder.X TriadContractR5.Cylinder.X TriadContractR5.Cylinder.P TriadContractR5.Cylinder.P
+@[reducible] def Poincare4D.TriadContractR5.Cylinder.P : Type :=
+↑unitInterval × ↑TriadContractR5.Cylinder.Sphere3
+CompactTriadInterface.CollaredFace : (X : Type) →
+  [inst : TopologicalSpace X] → [ChartedSpace CompactTriadInterface.Corner5 X] → Set X → Type
+structure Poincare4D.Section10SkeletonR2.ImprovedEndsR2 {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.Section10SkeletonR2.ImprovedEndsR2.raw : Section10Skeleton.ImprovedEnds R
+  Poincare4D.Section10SkeletonR2.ImprovedEndsR2.selected : Section10SkeletonR2.BufferedControlsR2 self.raw
+constructor:
+  Poincare4D.Section10SkeletonR2.ImprovedEndsR2.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {R : OriginalCountableMorseDecomposition.OriginalRealization U} (raw : Section10Skeleton.ImprovedEnds R)
+    (selected : Section10SkeletonR2.BufferedControlsR2 raw) : Section10SkeletonR2.ImprovedEndsR2 R
+
+exit=1 killed=None peak_rss_kb=4238608 secs=3 run=002-P1

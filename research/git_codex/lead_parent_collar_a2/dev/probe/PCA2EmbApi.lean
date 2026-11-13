@@ -1,0 +1,10 @@
+import PCA2Certified
+import PCA2InjAngles
+#check isOpen_induced_iff
+#check isOpen_subtype_iff
+#check IsOpen.isOpenMap_subtype_val
+#check Subtype.isOpen_iff
+#check Poincare4D.SmoothStageLead.phaseWindow
+#print Poincare4D.SmoothStageLead.phaseWindow
+#check Poincare4D.ThreeStageSmoothAtlas.jDiskInv_rho
+#check IsOpenEmbedding.of_continuous_injective_isOpenMap

@@ -1,0 +1,42 @@
+expNegInvGlue.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) expNegInvGlue
+expNegInvGlue.monotone : Monotone expNegInvGlue
+Monotone.deriv_nonneg.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [OrderTopology 𝕜] {g : 𝕜 → 𝕜} (hg : Monotone g) : 0 ≤ deriv g x
+StrictMono.orderIsoOfSurjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LinearOrder α] [Preorder β] (f : α → β)
+  (h_mono : StrictMono f) (h_surj : Function.Surjective f) : α ≃o β
+OrderIso.toHomeomorph.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] [TopologicalSpace α]
+  [TopologicalSpace β] [OrderTopology α] [OrderTopology β] (e : α ≃o β) : α ≃ₜ β
+Continuous.surjective.{u, u_1} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {δ : Type u_1} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ] {f : α → δ}
+  (hf : Continuous f) (h_top : Tendsto f atTop atTop) (h_bot : Tendsto f atBot atBot) : Function.Surjective f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Continuous.surjective_of_tendsto`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Continuous.surjective_of_tendsto'`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:13:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.toOpenPartialHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:14:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.localInverse`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:15:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.contDiffAt_symm`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:16:7: error(lean.unknownIdentifier): Unknown constant `PartialHomeomorph.contDiffAt_symm`
+OpenPartialHomeomorph.contDiffAt_symm.{uE, uF, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
+  [CompleteSpace E] (f : OpenPartialHomeomorph E F) {f₀' : E ≃L[𝕜] F} {a : F} (ha : a ∈ f.target)
+  (hf₀' : HasFDerivAt (↑f) (↑f₀') (↑f.symm a)) (hf : ContDiffAt 𝕜 n (↑f) (↑f.symm a)) : ContDiffAt 𝕜 n (↑f.symm) a
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:18:7: error(lean.unknownIdentifier): Unknown constant `ContDiffAt.of_local_left_inverse`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:19:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.contDiffAt_symm`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:20:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.contDiffAt_localInverse`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi.lean:21:7: error(lean.unknownIdentifier): Unknown constant `StrictMono.continuous_invFun`
+Filter.tendsto_atTop_add_const_right.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] [PartialOrder G]
+  [IsOrderedAddMonoid G] (l : Filter α) {f : α → G} (C : G) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => f x + C) l atTop
+Filter.tendsto_atBot_add_const_right.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] [PartialOrder G]
+  [IsOrderedAddMonoid G] (l : Filter α) {f : α → G} (C : G) (hf : Tendsto f l atBot) :
+  Tendsto (fun x => f x + C) l atBot
+HasDerivAt.add_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (c : F) : HasDerivAt f f' x → HasDerivAt (fun x => f x + c) f' x
+Real.smoothTransition.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) Real.smoothTransition
+contDiff_iff_contDiffAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : WithTop ℕ∞} :
+  ContDiff 𝕜 n f ↔ ∀ (x : E), ContDiffAt 𝕜 n f x
+ContDiffAt.congr_of_eventuallyEq.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f f₁ : E → F} {x : E}
+  {n : WithTop ℕ∞} (h : ContDiffAt 𝕜 n f x) (hg : f₁ =ᶠ[𝓝 x] f) : ContDiffAt 𝕜 n f₁ x
+
+exit=1 killed=None peak_rss_kb=4232992 secs=4 run=002-HNFCApi

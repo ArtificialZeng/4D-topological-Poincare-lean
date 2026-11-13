@@ -1,0 +1,24 @@
+import PlacementGeometry
+import CommonQuotientTarget
+import FlatCellStar
+import Poincare4D.RelativeSphereShrinking
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.Maps.Proper.Basic
+open Set Topology
+#check Poincare4D.PlacementContract.SBDefiningData
+#check Poincare4D.PlacementContract.SBDefiningData.K
+#check ConnectedComponents.mk
+#check ConnectedComponents.exact
+#check connectedComponentIn
+#check Setoid.ker
+#check continuous_quotient_mk'
+#check isQuotientMap_quotient_mk'
+#check OnePoint.rec
+#check OnePoint.some
+#check OnePoint.none
+#check Poincare4D.DiagramSphere
+#check Poincare4D.LargeFiberValues
+#check Poincare4D.SingularValues
+#check Poincare4D.HasFlatCellNeighborhoods
+#check Poincare4D.BingShrinking.IsFlatTwoCell
+#check IsProperMap

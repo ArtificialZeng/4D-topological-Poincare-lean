@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothOutAngles.lean:105:24: error: linarith failed to find a contradiction
+negative j : Bool
+q : Ambient
+hu : |q.2.re| ≤ 1 / 16
+hv : |q.2.im| ≤ 1 / 16
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) ≤ 1 / 128
+ht : jOutT j q ∈ Icc (-1 / 64) 0 ∨ jOutT j q ∈ Icc 1 (65 / 64)
+hY : 0 < (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re).im
+hY' : 0 < (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re - jShift j).im
+hs : 0 ≤ smoothstep (jOutT j q) ∧ smoothstep (jOutT j q) ≤ 1
+heps : |epsilon negative| = 1
+hstep : |1 - 2 * smoothstep (jOutT j q)| ≤ 1
+hmul : |epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2| ≤ 1 / 32
+he :
+  jTheta negative (jOut negative j q) - Real.pi / 2 =
+    -(epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2) + q.2.im
+hb : |epsilon negative * (1 - 2 * smoothstep (jOutT j q)) * q.2.re / 2 + q.2.im| ≤ 32⁻¹ + 1 / 16
+a✝ : ?m.546 ≤ 32⁻¹ + 1 / 16
+⊢ False
+failed
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+
+exit=1 killed=None peak_rss_kb=4185984 secs=21 run=027-PCTSSmoothOutAngles

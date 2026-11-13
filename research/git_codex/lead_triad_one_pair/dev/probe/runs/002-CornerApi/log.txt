@@ -1,0 +1,70 @@
+IsLocalMin.hasFDerivAt_eq_zero.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
+  {f' : StrongDual ℝ E} {a : E} (h : IsLocalMin f a) (hf : HasFDerivAt f f' a) : f' = 0
+IsLocalMin.hasDerivAt_eq_zero {f : ℝ → ℝ} {f' a : ℝ} (h : IsLocalMin f a) (hf : HasDerivAt f f' a) : f' = 0
+IsMinOn.isLocalMin.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder β] {f : α → β} {s : Set α} {a : α}
+  (hf : IsMinOn f s a) (hs : s ∈ 𝓝 a) : IsLocalMin f a
+HasDerivAt.comp_hasFDerivAt.{u, w, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type w} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {h₂ : 𝕜' → 𝕜'} {h₂' : 𝕜'}
+  {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x : E) (hh : HasDerivAt h₂ h₂' (f x)) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (h₂ ∘ f) (h₂' • f') x
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerApi.lean:12:7: error(lean.unknownIdentifier): Unknown constant `HasDerivWithinAt.unique`
+HasDerivWithinAt.congr_of_eventuallyEq.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {f' : F} {x : 𝕜} {s : Set 𝕜} (h : HasDerivWithinAt f f' s x)
+  (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) : HasDerivWithinAt f₁ f' s x
+HasDerivWithinAt.congr_of_mem.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {f' : F} {x : 𝕜} {s : Set 𝕜} (h : HasDerivWithinAt f f' s x)
+  (hs : ∀ x ∈ s, f₁ x = f x) (hx : x ∈ s) : HasDerivWithinAt f₁ f' s x
+HasFDerivAt.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {g : F → G} {g' : F →L[𝕜] G} (hg : HasFDerivAt g g' (f x))
+  (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g' ∘SL f') x
+HasFDerivAt.clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E}
+  {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {u : E → G}
+  {u' : E →L[𝕜] G} (hc : HasFDerivAt c c' x) (hu : HasFDerivAt u u' x) :
+  HasFDerivAt (fun y => (c y) (u y)) (c x ∘SL u' + c'.flip (u x)) x
+HasFDerivAt.hasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : 𝕜 →L[𝕜] F} :
+  HasFDerivAt f f' x → HasDerivAt f (f' 1) x
+hasDerivAt_id.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : HasDerivAt id 1 x
+hasDerivAt_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  (x : 𝕜) (c : F) : HasDerivAt (fun x => c) 0 x
+HasDerivAt.smul_const.{u, v, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {𝕜' : Type u_2} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F]
+  [IsScalarTower 𝕜 𝕜' F] {c : 𝕜 → 𝕜'} {c' : 𝕜'} (hc : HasDerivAt c c' x) (f : F) :
+  HasDerivAt (fun y => c y • f) (c' • f) x
+uniqueDiffWithinAt_Ici (x : ℝ) : UniqueDiffWithinAt ℝ (Ici x) x
+ContinuousLinearMap.proj.{u_1, u_4, u_5} {R : Type u_1} [Semiring R] {ι : Type u_4} {φ : ι → Type u_5}
+  [(i : ι) → TopologicalSpace (φ i)] [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)] (i : ι) :
+  ((i : ι) → φ i) →L[R] φ i
+Pi.single_apply.{u_1, u_7} {ι : Type u_1} [DecidableEq ι] {M : Type u_7} [Zero M] (i : ι) (x : M) (i' : ι) :
+  Pi.single i x i' = if i' = i then x else 0
+LinearMap.surjective_of_injective.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {f : V →ₗ[K] V} (hinj : Injective ⇑f) : Surjective ⇑f
+LinearMap.ker_eq_bot.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Ring R]
+  [Ring R₂] [AddCommGroup M] [AddCommGroup M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ Injective ⇑f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerApi.lean:26:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.ker_le_ker_iff`
+Pi.basisFun.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] : Module.Basis η R (η → R)
+Pi.basisFun_apply.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] [DecidableEq η] (i : η) :
+  (Pi.basisFun R η) i = Pi.single i 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerApi.lean:29:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_single`
+ContinuousLinearMap.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) {x : E} : HasFDerivAt (⇑f) f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerApi.lean:31:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.eventuallyEq`
+HasFDerivAt.congr_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f f₁ : E → F} {f' : E →L[𝕜] F} {x : E} (h : HasFDerivAt f f' x) (h₁ : f₁ =ᶠ[𝓝 x] f) : HasFDerivAt f₁ f' x
+IsLocalMin.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder β] (f : α → β) (a : α) : Prop
+def IsLocalMin.{u, v} : {α : Type u} → {β : Type v} → [TopologicalSpace α] → [Preorder β] → (α → β) → α → Prop :=
+fun {α} {β} [TopologicalSpace α] [Preorder β] f a => IsMinFilter f (𝓝 a) a
+IsMinOn.{u, v} {α : Type u} {β : Type v} [Preorder β] (f : α → β) (s : Set α) (a : α) : Prop
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerApi.lean:37:7: error(lean.unknownIdentifier): Unknown constant `PiLp.sum_single`
+
+exit=1 killed=None peak_rss_kb=3695168 secs=9 run=002-CornerApi

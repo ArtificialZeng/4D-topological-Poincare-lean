@@ -1,0 +1,12 @@
+import SmoothStageTargets
+open Poincare4D
+#print PlacementContractR3.Block
+#check @ThreeStageSmoothAtlas.blockSrc
+#check @ThreeStageSmoothAtlas.blockMap
+#check @ThreeStageSmoothAtlas.blockFamily
+#check @Poincare4D.SmoothStageLead.stageBlockMap
+#check @Poincare4D.SmoothStageLead.Compat
+#print Poincare4D.SmoothStageLead.Compat
+#print Poincare4D.SmoothStageLead.AmbientPatch
+#check @FiniteKinkPorts.OuterTorus
+#print Real.smoothTransition

@@ -1,0 +1,15 @@
+import R34SpineConverse
+import TorusOff
+import SourceMeridian
+open Poincare4D
+#check @FiniteKinkPorts.norm_center_le
+#check @FiniteKinkPorts.center_separation
+#check @KinkyPlumbing.closedPlumbingHomeomorph
+#check @ThreeStageMeridian.child_mem
+#check @ThreeStageMeridian.local_not_core
+#check @ContinuousMap.Homotopic.comp_left
+#check @ContinuousMap.Homotopic.comp_right
+#check @ContinuousMap.Nullhomotopic.comp_left
+#check @ContinuousMap.Nullhomotopic.comp_right
+#check @GlobalSelfPlumbing.normalRadius
+#check @CoreCassonTarget.NoTerminalVertices

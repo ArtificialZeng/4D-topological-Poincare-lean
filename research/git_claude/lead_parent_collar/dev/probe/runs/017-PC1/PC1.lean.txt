@@ -1,0 +1,29 @@
+import PCollInj
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ParentCollarLead
+open ThreeStageSmoothAtlas
+
+theorem continuous_sq2 (a : ℝ) : Continuous (fun p : ℝ × ℝ => Real.sqrt ((p.2 + a) ^ 2 + p.1 ^ 2)) :=
+  Real.continuous_sqrt.comp (((continuous_snd.add continuous_const).pow 2).add (continuous_fst.pow 2))
+
+theorem continuous_weight : Continuous (fun p : ℝ × ℝ => smoothWeight p.1 p.2) := by
+  have e : (fun p : ℝ × ℝ => smoothWeight p.1 p.2) = fun p =>
+      1 / 2 + (Real.sqrt ((p.2 + -(BoundaryPeriodicLocal.gap / 2)) ^ 2 + p.1 ^ 2) -
+        Real.sqrt ((p.2 + BoundaryPeriodicLocal.gap / 2) ^ 2 + p.1 ^ 2)) / (2 * BoundaryPeriodicLocal.gap) := by
+    funext p; simp only [smoothWeight, sub_eq_add_neg]
+  rw [e]
+  exact continuous_const.add (((continuous_sq2 _).sub (continuous_sq2 _)).div_const _)
+
+theorem continuous_graph : Continuous (fun p : ℝ × ℝ => smoothGraph p.1 p.2) := by
+  have e : (fun p : ℝ × ℝ => smoothGraph p.1 p.2) = fun p =>
+      Real.pi - p.2 + 2 * ((p.2 + -(Real.pi / 2) + Real.sqrt ((p.2 + -(Real.pi / 2)) ^ 2 + p.1 ^ 2)) / 2) -
+        2 * ((p.2 + -(3 * Real.pi / 2) + Real.sqrt ((p.2 + -(3 * Real.pi / 2)) ^ 2 + p.1 ^ 2)) / 2) := by
+    funext p; simp only [smoothGraph, smoothMax, sub_eq_add_neg]
+  rw [e]
+  have h1 := continuous_sq2 (-(Real.pi / 2))
+  have h2 := continuous_sq2 (-(3 * Real.pi / 2))
+  exact ((continuous_const.sub continuous_snd).add (continuous_const.mul
+    (((continuous_snd.add continuous_const).add h1).div_const _))).sub
+    (continuous_const.mul (((continuous_snd.add continuous_const).add h2).div_const _))
+end Poincare4D.ParentCollarLead

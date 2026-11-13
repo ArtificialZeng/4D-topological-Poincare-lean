@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5Transport.lean:61:26: error: Application type mismatch: The argument
+  add_le_add_left (min_le_left ?m.62 ?m.63) ?m.64
+has type
+  min ?m.62 ?m.63 + ?m.64 ≤ ?m.62 + ?m.64
+but is expected to have type
+  s.delta + width s P C ≤ s.delta + P.ε
+in the application
+  lt_of_lt_of_le hq.right.left (add_le_add_left (min_le_left ?m.62 ?m.63) ?m.64)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5Transport.lean:88:11: error: unsolved goals
+T : LevelTree
+m : ℕ
+s : SeamIndex T m
+P : Parent s
+C : Child s
+q : Ambient
+hq : q ∈ seamModel s.delta (width s P C)
+hi : 0 < q.1.im
+hz : ‖q.2‖ < s.delta
+h :
+  childCoord (T.kinkCount (s.d + 1) s.w) (FiniteCorrectedOuterMark.correction (T.sign (s.d + 1) s.w)) s.delta q ∈
+    ThreeStageSmoothAtlas.blockSrc none
+hG :
+  C.G q =
+    ↑(ThreeStageSmoothAtlas.blockMap (T.sign (s.d + 1) s.w) none
+        ⟨childCoord (T.kinkCount (s.d + 1) s.w) (FiniteCorrectedOuterMark.correction (T.sign (s.d + 1) s.w)) s.delta q,
+          h⟩)
+⊢ (blockIn T m (s.d + 1) ⋯ s.w)
+      ↑(ThreeStageSmoothAtlas.blockMap (T.sign (s.d + 1) s.w) none
+          ⟨childCoord (T.kinkCount (s.d + 1) s.w) (FiniteCorrectedOuterMark.correction (T.sign (s.d + 1) s.w)) s.delta
+              q,
+            h⟩) =
+    (blockIn T m (s.d + 1) ⋯ s.w)
+      ↑(ThreeStageSmoothAtlas.blockMap (T.sign (s.d + 1) s.w) none ⟨childCoord s.count s.twist s.delta q, h⟩)
+
+exit=1 killed=None peak_rss_kb=4024448 secs=15 run=004-SBA5Transport

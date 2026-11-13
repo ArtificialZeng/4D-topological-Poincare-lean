@@ -1,0 +1,121 @@
+{
+  "status": "BLOCKED_INCOMPLETE",
+  "contract_defect_established": false,
+  "requested_targets_present": false,
+  "original_theorem_complete": false,
+  "official_receipts": {
+    "Pair4Attach": {
+      "path": "build/Pair4Attach-001.json",
+      "exit_code": 0,
+      "sha256": "67a83601880288445d856744e3a8b88a76715e62d1de7913fad284807df24625",
+      "source_sha256": "0dc2937f494d1bfa76c382ad49d9855eee892dbd7bbb577b8c719efad0cc643d"
+    },
+    "Pair4Quotients": {
+      "path": "build/Pair4Quotients-001.json",
+      "exit_code": 0,
+      "sha256": "de37c5e7572a1cdddf15cd0ac174db8f4db451911b2d4913a4741af7cce147d4",
+      "source_sha256": "5c9da576c678568c90bf182ea1dc276094439e5e658011b60c5d76b3759d85e4"
+    },
+    "Pair4Faces": {
+      "path": "build/Pair4Faces-001.json",
+      "exit_code": 0,
+      "sha256": "1dd2dfb4c5772bfd63023d9d80488a33a6cb96c8e9afd9d1de13a5026a9e057d",
+      "source_sha256": "b2f9ed64c67eb1b5e15c33d8d33e88deb3d385e37285c36b5d14bb0524367c17"
+    },
+    "Pair4ThreeAttach": {
+      "path": "build/Pair4ThreeAttach-001.json",
+      "exit_code": 0,
+      "sha256": "907a58ab1d491433e2bcd2ddca3b804432d10875aa2dd8125dc9143e4c6cde00",
+      "source_sha256": "5ffb9c1de91b271615392993de4c5ffef6a938a7f914856923527b5c4e73e7db"
+    },
+    "Pair4AuditCore": {
+      "path": "build/Pair4AuditCore-001.json",
+      "exit_code": 0,
+      "sha256": "a3b31456a4a3f4c13a4a45d92df8dd87a089ab5cd08f578eacd41bafcfbe29ff",
+      "source_sha256": "1ba51155aac1aa31fc4adf1090f6df4b0db6d98dcaeb179ad3482cb3f41bbdec"
+    },
+    "Pair4Audit": {
+      "path": "build/Pair4Audit-001.json",
+      "exit_code": 1,
+      "sha256": "bcdeaee3bd7c631594e5e3cf1ccef1c5b1fadc367af858caa98f60892b404020",
+      "source_sha256": "db8a147f309f1f5b14907e938b902571f334118eaa410e2725281558c9ce3d0f"
+    }
+  },
+  "partial_audit": {
+    "owned_declarations": 167,
+    "closure_constants": 28437,
+    "allowed_and_reached_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "probes": {
+    "Pair4Api": {
+      "success": [
+        "002-Pair4Api"
+      ],
+      "failed": []
+    },
+    "Pair4Attach": {
+      "success": [
+        "005-Pair4Attach",
+        "007-Pair4Attach"
+      ],
+      "failed": [
+        "003-Pair4Attach",
+        "004-Pair4Attach",
+        "006-Pair4Attach"
+      ]
+    },
+    "Pair4QuotientApi": {
+      "success": [],
+      "failed": [
+        "008-Pair4QuotientApi"
+      ]
+    },
+    "Pair4Quotients": {
+      "success": [
+        "011-Pair4Quotients"
+      ],
+      "failed": [
+        "009-Pair4Quotients",
+        "010-Pair4Quotients"
+      ]
+    },
+    "Pair4Faces": {
+      "success": [
+        "012-Pair4Faces",
+        "013-Pair4Faces"
+      ],
+      "failed": []
+    },
+    "Pair4ThreeAttach": {
+      "success": [
+        "021-Pair4ThreeAttach"
+      ],
+      "failed": [
+        "014-Pair4ThreeAttach",
+        "015-Pair4ThreeAttach",
+        "016-Pair4ThreeAttach",
+        "017-Pair4ThreeAttach",
+        "018-Pair4ThreeAttach",
+        "019-Pair4ThreeAttach",
+        "020-Pair4ThreeAttach"
+      ]
+    },
+    "Pair4AuditCore": {
+      "success": [
+        "022-Pair4AuditCore"
+      ],
+      "failed": []
+    },
+    "Pair4Audit": {
+      "success": [],
+      "failed": [
+        "023-Pair4Audit"
+      ]
+    }
+  },
+  "full_gate_error": "REQUIRED_TARGETS_MISSING: OnePair4.triad, OnePair4.triad_boundary"
+}

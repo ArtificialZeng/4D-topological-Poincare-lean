@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:16:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_rate_smooth`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:24:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hlf_Qb_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:44:2: error: Type mismatch
+  e.right_inv' (hm hy)
+has type
+  ↑e.toPartialEquiv (e.invFun (haPi U y)) = haPi U y
+but is expected to have type
+  ↑⟨haPi U y, hy⟩ = ↑((e.invFun ∘ haPi U) y)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:59:2: error: Type mismatch
+  Eq.symm (DFunLike.congr_fun (Eq.trans (Eq.symm h1) h2) u)
+has type
+  (mfderiv% (haQb N) ((bottom ↑U) p) ∘SL mfderiv% ⇑(bottom ↑U) p) u =
+    (mfderiv% N.ρ ((bottom ↑U) p) ∘SL mfderiv% ⇑(bottom ↑U) p) u
+but is expected to have type
+  (mfderiv% N.ρ ((bottom ↑U) p)) ((mfderiv% ⇑(bottom ↑U) p) u) =
+    (mfderiv% (haQb N) ((bottom ↑U) p)) ((mfderiv% ⇑(bottom ↑U) p) u)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:69:4: error: 'change' tactic failed, pattern
+  w ∉ ModelWithCorners.boundary ↑(W U)
+is not definitionally equal to target
+  nativeModel.IsInteriorPoint w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:78:4: error: Type mismatch: After simplification, term
+  congrArg Neg.neg h
+ has type
+  @Eq ℝ (-(mfderiv% N.ρ y) (V y)) 1
+but is expected to have type
+  @Eq ℝ (-(mfderiv% N.ρ y) (V y)) 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalBase.lean:82:4: error: Type mismatch
+  hOi hy
+has type
+  y ∈ ModelWithCorners.interior ↑(W U)
+but is expected to have type
+  y ∉ ModelWithCorners.boundary ↑(CappedCylinder ↑U)
+
+exit=1 killed=None peak_rss_kb=4260288 secs=4 run=006-HLFLocalBase

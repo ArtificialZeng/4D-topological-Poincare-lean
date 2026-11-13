@@ -1,0 +1,30 @@
+def Poincare4D.CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) → (k : Fin n) → C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkPlumbing.Space parentSign) :=
+fun {n} parentSign count k =>
+  (ExplicitFiniteGeneratorTubes.tube parentSign k).comp
+    ↑(FiniteOuterCoordinates.torusCoordinates (count k) (ExplicitFiniteGeneratorTubes.radius parentSign k) ⋯)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSInspect.lean:4:7: error(lean.unknownIdentifier): Unknown constant `ThreeStageSmoothAtlas.negWindow`
+@FiniteKinkGeneratorTubes.translatedOutside : {n : ℕ} →
+  Fin n → TwoKinkGeneratorTubes.CorridorOutside → FiniteKinkPorts.Outside n
+@FiniteKinkGeneratorTubes.old_mem_base_of_translated : ∀ {n : ℕ} (k : Fin n) {z : GlobalSelfPlumbing.Plane},
+  z ∈ TwoKinkGeneratorTubes.corridor →
+    (FiniteKinkGeneratorTubes.translation k) z ∈ FiniteKinkPorts.outsideBase n → z ∈ GlobalSelfPlumbing.outsideBase
+@FiniteKinkGeneratorTubes.coordinateLift_spec : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : FiniteKinkGeneratorTubes.SolidTorus sign k),
+  FiniteKinkGeneratorTubes.oldMap sign ((FiniteKinkGeneratorTubes.coordinateLift sign k) p) =
+    (FiniteKinkGeneratorTubes.oldTube sign k) p
+def Poincare4D.FiniteKinkPorts.center : {n : ℕ} → FiniteKinkPorts.Label n → GlobalSelfPlumbing.Plane :=
+fun {n} a => ↑(FiniteKinkPorts.centerReal a)
+def Poincare4D.GlobalSelfPlumbing.center : Bool → GlobalSelfPlumbing.Plane :=
+fun b => if b = true then -1 else 1
+@ThreeStageSmoothAtlas.gamma_mem_corridor : ∀ {t u : ℝ},
+  t ∈ Set.Icc 0 1 → |u| ≤ 1 / 16 → BoundaryPeriodicOutside.gamma t u ∈ TwoKinkGeneratorTubes.corridor
+@CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) → (k : Fin n) → C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkPlumbing.Space parentSign)
+FiniteOuterCoordinates.circleCoordinate : (n : ℕ) →
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSInspect.lean:13:7: error(lean.unknownIdentifier): Unknown constant `CoreFramedTubeBridge.explicitOuterCoordinates`
+
+exit=1 killed=None peak_rss_kb=4116704 secs=11 run=002-PCTSInspect

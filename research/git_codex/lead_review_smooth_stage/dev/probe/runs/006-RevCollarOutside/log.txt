@@ -1,0 +1,194 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:18:18: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (nodeBlock T (↑d) v) p = ↑x
+
+T : LevelTree
+m : ℕ
+x : ↑(Stage T m)
+d : Fin (m + 1)
+hx : ↑x ∈ ⋃ v, range ⇑(nodeBlock T (↑d) v)
+v : Vertex T ↑d
+p : FiniteKinkPlumbing.Space (T.sign (↑d) v)
+h✝ : (nodeBlock T (↑d) v) p = ↑x
+⊢ ↑x ∈ InfiniteCorrected.Complement T
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:31:44: error: Application type mismatch: The argument
+  h
+has type
+  (fun q => ⟨↑(f q), ⋯⟩) x = (fun q => ⟨↑(f q), ⋯⟩) y
+but is expected to have type
+  f x = f y
+in the application
+  congrArg Subtype.val h
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:39:56: error: Application type mismatch: The argument
+  he
+has type
+  f q = stageToComplement T m z
+but is expected to have type
+  F q = z
+in the application
+  congrArg Subtype.val he
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:58:14: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+in the application
+  Γ q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:63:14: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+in the application
+  Γ q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:55:17: error(lean.invalidField): Invalid field `val`: The environment does not contain `Prod.val`, so it is not possible to project the field `val` from an expression
+  q
+of type `ℂ × ℂ`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:60:21: error(lean.invalidField): Invalid field `val`: The environment does not contain `Prod.val`, so it is not possible to project the field `val` from an expression
+  q
+of type `ℂ × ℂ`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:91:25: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)
+in the application
+  hp q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:93:14: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)
+in the application
+  f q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:97:25: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)
+in the application
+  hc q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:99:14: error: Application type mismatch: The argument
+  q
+has type
+  ℂ × ℂ
+but is expected to have type
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)
+in the application
+  f q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:107:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((⇑(IC unaryTree) ∘ Ψ) q)
+is not definitionally equal to the right-hand side
+  ↑(outsideSeam.childMark a)
+
+case refine_3
+ε : ℝ
+hε : 0 < ε
+Ψ :
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+    InfiniteCorrected.BlockUnion unaryTree
+hΨ : IsOpenEmbedding Ψ
+hp :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im < 0 →
+      ∃ (h :
+        ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            ((unaryTree.children 1) outsideSeam.w).snd ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 1 ((unaryTree.children 1) outsideSeam.w).fst)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+              ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+                  ((unaryTree.children 1) outsideSeam.w).snd ↑q,
+                h⟩)
+hc :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    0 < (↑q).1.im →
+      ∃ (h :
+        ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+            (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+            (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 2 outsideSeam.w)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 2 outsideSeam.w)
+              ⟨ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+                  (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+                  (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q,
+                h⟩)
+hs :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im = 0 →
+      ∃ a,
+        a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re ∧
+          ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2 ∧
+            Ψ q =
+              (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+                (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+f : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+  ↑(InfiniteCorrected.Complement unaryTree) :=
+  ⇑(IC unaryTree) ∘ Ψ
+hf : IsOpenEmbedding f
+hm :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    ↑(f q) ∈ PlacementContractR3.stageSet unaryTree 2
+Γ : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε) → ↑(Stage unaryTree 2) := fun q => ⟨↑(f q), ⋯⟩
+q : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+hq : (↑q).1.im = 0
+a : FiniteKinkPorts.OuterTorus (unaryTree.kinkCount 2 outsideSeam.w)
+ha : a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re
+hn : ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2
+he :
+  Ψ q =
+    (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+      (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+⊢ ↑((⇑(IC unaryTree) ∘ Ψ) q) = ↑(outsideSeam.childMark a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:82:47: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:85:47: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:100:43: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:106:18: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, he, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:106:39: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:106:43: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.SmoothStageLead.Rev.outside_arc' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4434096 secs=29 run=006-RevCollarOutside

@@ -1,0 +1,33 @@
+I've written the corrected design for the extended parent collar, frozen A2 and A3 as named statements, and proved the estimate and injectivity. I also proved one extra part, but only for the local-arc coordinate map. A2 and A3 themselves are not proved, and the original theorem is still incomplete: no `ParentCollar`, `SeamCollar` or `SmoothStage` has been built.
+
+**Status per deliverable**
+
+1. **`PLAN.md`** — done (design, mathematics only).
+   - **Corrected formula.** The regularised depth `D̃ = √(D² + λ(‖ζ‖)²)` replaces the depth only inside the smoothing terms (`smoothGraph`, `smoothWeight` and the junction cone weight). The true depth `D` stays in every radius. When `D̃ = 0`, which is exactly the closed seam core, the collar is the original `explicitAttachMap`. The outside arc is unchanged. The junction uses the corrected cone `jPolarR`, and the rest of the local arc uses `collarRealR`.
+   - **Zero-depth trace branch.** The cone weight has its own branch at `D̃ = 0`. With `λ = 0` it equals the old `jWC` exactly, so the review's divide-by-zero value is never used.
+   - **Replacement for the false unit bound.** The bound is now on the whole inverse coordinate map, not the scalar weight: `|Re ζ_d − Re ζ_d'| ≤ (1 + 16|Im ζ|)·|d − d'|`.
+   - **Why it works.** With a profile whose Lipschitz constant `L` satisfies `L(1 + 16h) < 1`, this gives a contraction. The contraction gives injectivity, a continuous inverse and an open image. The plan also explains the smooth inverse and the boundary equivalence; those parts are argued, not proved.
+2. **`PCollStatements.lean`** — frozen and compiled (`PCollStatements-001`, exit 0; hash in `STATEMENT_FREEZE.sha256`). It defines:
+   - `ParentCollar`: A2 at block level, with the formula pinned and fields matching the frozen `SeamCollar` ones.
+   - The open targets: A2 itself, smoothness of the local-arc coordinate map (`pcollCornerSmoothTarget`), A3 on the outside arc, A3 at the junctions, and the plug into `SeamCollar.parent` / `seam` / `parentChart_source` / `parentChart_apply`.
+   - The plug does not cover `parentChart_base`: that field depends on how the base `B` is built and on the A1 charts.
+3. **Proofs** (namespace `Poincare4D.ParentCollarLead`, all official exit 0):
+   - `pcollEstimate_holds` proves the estimate (`PCollEstimate-001`).
+   - `pcollInj_holds` proves injectivity of the corrected map on the whole slab `|Im ζ| ≤ h` (`PCollInj-001`).
+   - Extra: `pcollCornerHomeo_holds` shows the image of the open slab is open and gives a continuous inverse built from the fixed point (`PCollHomeo-001`). This covers the local-arc coordinate map only, not the open embedding into the block or the Stage.
+   - Extra: `PCollSanity-001` checks that with `λ = 0` the corrected formulas are literally the old `collarReal`, `jLocal`, `jWC` and `jPolarC`.
+4. **Audit, `REPORT.md`, `HANDOFF.md`** — done. The throwing audit (`PCollAudit-001`, exit 0) walks 81,267 constants and finds only the three standard axioms. The proved theorems match their frozen statements, the five open targets have no proofs, and nothing constructs a `ParentCollar`.
+
+**Still open** (sizes for a Codex worker are in `HANDOFF.md`):
+- **Junction cones (main risk).** The junction monotonicity argument has to be redone with `D̃`, and the Lipschitz threshold it needs is not computed. Estimated 600–1000 lines.
+- **Smoothness and smooth inverse** of the local-arc coordinate map, via the inverse function theorem.
+- **Outside-arc A3.**
+- **An admissible profile `λ`.** Its existence is not proved yet.
+- **Assembling `ParentCollar`.** Tube separation at the enlarged radius `δ + ε` is unchecked.
+- **The plug into `SeamCollar`**, which needs A0.
+
+**Rule slips:** I once wrote probe output to `/tmp/pc_out.txt`, outside the allowed directory. I moved it into `dev/tmp/` and deleted the `/tmp` copy. Two exploratory probes contained `sorry` to inspect goals; they are not evidence, and no source module contains one. There were no failed official builds and 13 failed probes in total, at most 9 for any one module.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/HANDOFF.md`
+
+[cost_usd=5.751752000000001 is_error=False]

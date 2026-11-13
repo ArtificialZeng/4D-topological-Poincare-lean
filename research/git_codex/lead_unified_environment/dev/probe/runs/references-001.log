@@ -1,0 +1,18 @@
+Poincare4D.IdealWholeModel.quotient_comparison {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] (q : X → Y) (f : X → Z) (hq : Topology.IsQuotientMap q) (hf : Topology.IsQuotientMap f)
+  (hker : ∀ (x y : X), q x = q y ↔ f x = f y) : ∃ e, ∀ (x : X), e (q x) = f x
+'Poincare4D.IdealHandleModel.idealTheorem81_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.TopChainTerminal.originalRealizationTerminal_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_unified_environment/dev/probe/JointReferences.lean:16:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Lean.MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Lean.MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_unified_environment/dev/probe/JointReferences.lean:19:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd Lean.MessageData ℕ Lean.MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

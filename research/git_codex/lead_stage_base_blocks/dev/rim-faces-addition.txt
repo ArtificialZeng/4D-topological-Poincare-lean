@@ -1,0 +1,67 @@
+theorem rim_raw_norms (η α β : ℝ) (hη : η<1/16) (u : rimDomain η) :
+    ‖(rimF n α β u.val.val).1‖=outerRadius n-(rimDepths u).1 ∧
+    ‖(rimF n α β u.val.val).2‖=normalRadius-(rimDepths u).2 := by
+  have hr1 : 0<outerRadius n-(rimDepths u).1 := by linarith [u.property.1,radius_ge_four n]
+  have hr2 : 0<normalRadius-(rimDepths u).2 := by norm_num [normalRadius] at *;linarith [u.property.2.1]
+  constructor
+  · rw [rimF,norm_smul,ThreeStageSmoothAtlas.norm_expI,mul_one]
+    change ‖outerRadius n-(rimDepths u).1‖=_
+    exact Real.norm_of_nonneg hr1.le
+  · rw [rimF,norm_smul,ThreeStageSmoothAtlas.norm_expI,mul_one]
+    change ‖normalRadius-(rimDepths u).2‖=_
+    exact Real.norm_of_nonneg hr2.le
+
+theorem rim_compat_of_face (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0<η) (hη : η<1/16)
+    (side : Bool) (e : Chart sign) (A : OutsideCoordinates sign e)
+    (hFace : ∀ o : FiniteKinkPorts.Outside n, FiniteKinkPlumbing.outsideInclusion sign o∈e.source →
+      if side then ‖(o.1:ℂ)‖<outerRadius n else ‖(o.2:ℂ)‖<normalRadius) :
+    Compat (rootRimChart sign η α β hη0 hη) e := by
+  apply rim_compat_of_extension sign η α β hη0 hη e A (rimFaceExt side n α β)
+  intro y hy
+  have hu := hy.1
+  rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+  have hyv : ((𝓡∂ 4).symm y).val=y := (𝓡∂ 4).right_inv hy.2
+  let u : rimDomain η := ⟨(𝓡∂ 4).symm y,by rw [← (rootRimChart_topology sign η α β hη0 hη).1];exact hu.1⟩
+  have huval : u.val.val=y := hyv
+  obtain ⟨o,ho,hx⟩ := rim_inverse sign η α β hη0 hη _ hu.1
+  change outsideCoords o=rimF n α β u.val.val at ho
+  have hos : FiniteKinkPlumbing.outsideInclusion sign o∈e.source := by rw [← hx];exact hu.2
+  have hb := hFace o hos
+  change (if side then ‖(outsideCoords o).1‖<outerRadius n else ‖(outsideCoords o).2‖<normalRadius) at hb
+  rw [ho] at hb
+  have hp : 0<(if side then (rimDepths u).1 else (rimDepths u).2) := by
+    cases side <;> simp only [Bool.false_eq_true,↓reduceIte] at hb ⊢
+    · rw [(rim_raw_norms η α β hη u).2] at hb
+      linarith
+    · rw [(rim_raw_norms η α β hη u).1] at hb
+      linarith
+  have he := rimFaceExt_eq side n α β u.val hp
+  change 0<(if side then (rimDepthsE u.val.val).1 else (rimDepthsE u.val.val).2) at hp
+  rw [huval] at hp he
+  exact ⟨rimFaceExt_smooth side n α β y hp,he⟩
+
+theorem rootRimChart_normal_compat (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0<η) (hη : η<1/16)
+    (c : ℂ) (θ κ : ℝ) (hκ : κ<normalRadius) (e : Chart sign) (he : NormalChart sign c θ κ e) :
+    Compat (rootRimChart sign η α β hη0 hη) e := by
+  apply rim_compat_of_face sign η α β hη0 hη true e
+    (normalOutsideCoordinates sign c θ κ hκ e he.1 he.2.1)
+  intro o ho
+  have hv := e.map_source ho
+  rw [he.1] at hv
+  have hc := normal_info sign c θ κ e he.1 he.2.1 o ho
+  change ‖(outsideCoords o).1‖<outerRadius n
+  rw [hc]
+  exact hv.2.2.1.1
+
+theorem rootRimChart_outer_compat (sign : Fin n → Bool) (η κ α β γ : ℝ)
+    (hη0 : 0<η) (hκ0 : 0<κ) (hη : η<1/16) (hκ : κ<1/16) :
+    Compat (rootRimChart sign η α β hη0 hη) (rootOuterChart sign κ γ hκ0 hκ) := by
+  apply rim_compat_of_face sign η α β hη0 hη false _ (rootOuterCoordinates sign κ γ hκ0 hκ)
+  intro o ho
+  have ht := rootOuterChart_topology sign κ γ hκ0 hκ
+  have hv := (rootOuterChart sign κ γ hκ0 hκ).map_source ho
+  rw [ht.1] at hv
+  have hc := outside_inverse_info sign _ _ (rootOuterCoordinates sign κ γ hκ0 hκ).inverse o ho
+  change ‖(outsideCoords o).2‖<normalRadius
+  rw [hc]
+  exact hv.2.2

@@ -1,0 +1,34 @@
+convex_halfSpace_ge.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
+  [PosSMulMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | r ≤ f w}
+convex_halfSpace_le.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
+  [PosSMulMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | f w ≤ r}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Convex.halfSpace_ge`
+convex_iff_forall_pos.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
+  [Module 𝕜 E] {s : Set E} :
+  Convex 𝕜 s ↔ ∀ ⦃x : E⦄, x ∈ s → ∀ ⦃y : E⦄, y ∈ s → ∀ ⦃a b : 𝕜⦄, 0 < a → 0 < b → a + b = 1 → a • x + b • y ∈ s
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:9:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.norm_single`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.convex_preimage`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Convex.preimage`
+interior_prod_eq.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (s : Set X) (t : Set Y) :
+  interior (s ×ˢ t) = interior s ×ˢ interior t
+interior_closedBall.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (x : E) {r : ℝ} (hr : r ≠ 0) :
+  interior (closedBall x r) = ball x r
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `interior_nonempty_iff`
+IsOpen.mem_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) : s ∈ nhds x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomainChecks.lean:16:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.mem_interior`
+interior_mono.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (h : s ⊆ t) : interior s ⊆ interior t
+Continuous.isOpen_preimage.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (self : Continuous f) (s : Set Y) : IsOpen s → IsOpen (f ⁻¹' s)
+Convex.inter.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
+  {s t : Set E} (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) : Convex 𝕜 (s ∩ t)
+ContinuousLinearMap.coe_pi.{u_1, u_2, u_4, u_5} {R : Type u_1} [Semiring R] {M : Type u_2} [TopologicalSpace M]
+  [AddCommMonoid M] [Module R M] {ι : Type u_4} {φ : ι → Type u_5} [(i : ι) → TopologicalSpace (φ i)]
+  [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)] (f : (i : ι) → M →L[R] φ i) :
+  ↑(ContinuousLinearMap.pi f) = LinearMap.pi fun i => ↑(f i)
+
+exit=1 killed=None peak_rss_kb=4242992 secs=4 run=010-HNFDomainChecks

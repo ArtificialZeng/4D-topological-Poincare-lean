@@ -1,0 +1,35 @@
+SeparatedNhds.of_isCompact_isCompact.{u_1} {X : Type u_1} [TopologicalSpace X] [T2Space X] {s t : Set X}
+  (hs : IsCompact s) (ht : IsCompact t) (hst : Disjoint s t) : SeparatedNhds s t
+SeparatedNhds.disjoint_nhdsSet.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} :
+  SeparatedNhds s t → Disjoint (𝓝ˢ s) (𝓝ˢ t)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_tubular/dev/probe/HTChecks.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Pairwise.exists_mem_filter_basis`
+Pairwise.exists_mem_filter_of_disjoint.{u, u_1} {α : Type u} {ι : Type u_1} [Finite ι] {l : ι → Filter α}
+  (hd : Pairwise (Disjoint on l)) : ∃ s, (∀ (i : ι), s i ∈ l i) ∧ Pairwise (Disjoint on s)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_tubular/dev/probe/HTChecks.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `nhdsSet_basis_open`
+mem_nhdsSet_iff_exists.{u_2} {X : Type u_2} [TopologicalSpace X] {s t : Set X} :
+  s ∈ 𝓝ˢ t ↔ ∃ U, IsOpen U ∧ t ⊆ U ∧ U ⊆ s
+ProperSpace.isCompact_closedBall.{u} {α : Type u} {inst✝ : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ) :
+  IsCompact (closedBall x r)
+Continuous.continuousOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s : Set α} (h : Continuous f) : ContinuousOn f s
+ContMDiff.continuous.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {n : ℕ∞ω} (hf : ContMDiff I I' n f) : Continuous f
+continuous_apply.{u_2, u_3} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)] (i : ι) :
+  Continuous fun p => p i
+isClosed_le.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsClosed {b | f b ≤ g b}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_tubular/dev/probe/HTChecks.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `isCompact_inter_isClosed`
+IsCompact.inter_right.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t) :
+  IsCompact (s ∩ t)
+Set.PairwiseDisjoint.mono.{u_1, u_4} {α : Type u_1} {ι : Type u_4} [PartialOrder α] [OrderBot α] {s : Set ι}
+  {f g : ι → α} (hs : s.PairwiseDisjoint f) (h : g ≤ f) : s.PairwiseDisjoint g
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_tubular/dev/probe/HTChecks.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `disjoint_mono`
+Fin.elim0.{u} {α : Sort u} : Fin 0 → α
+Poincare4D.H1.Handle.fc {k : ℕ} (x : Poincare4D.H1.Handle.Disk k) : ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_tubular/dev/probe/HTChecks.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.CappedBoundary.instT2Space`
+
+exit=1 killed=None peak_rss_kb=4228160 secs=3 run=002-HTChecks
+

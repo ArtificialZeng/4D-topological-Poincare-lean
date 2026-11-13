@@ -1,0 +1,73 @@
+open GlobalPlumbingInteriorAtlas (ambientEquiv)
+
+def plumbingFE (α β : ℝ) (y : E4) : Ambient :=
+  (collarRadius1 (y 0) (y 1) • ThreeStageSmoothAtlas.expI (α+y 2),
+   collarRadius2 (y 0) (y 1) • ThreeStageSmoothAtlas.expI (β+y 3))
+def plumbingGE (α β : ℝ) (z : Ambient) : E4 :=
+  !₂[(collarRadialInv ‖z.1‖ ‖z.2‖).2,(collarRadialInv ‖z.1‖ ‖z.2‖).1,argNear α z.1-α,argNear β z.2-β]
+
+theorem plumbingFE_smooth (α β : ℝ) (y : E4) (hy : 0<y 0) : ContDiffAt ℝ ∞ (plumbingFE α β) y := by
+  have h0 : ContDiffAt ℝ ∞ (fun y : E4 => y 0) y := by fun_prop
+  have h1 : ContDiffAt ℝ ∞ (fun y : E4 => y 1) y := by fun_prop
+  have hr1 := ThreeStageSmoothAtlas.cda_collarRadius1 h0 h1 hy.ne'
+  have hr2 := ThreeStageSmoothAtlas.cda_collarRadius2 h0 h1 hy.ne'
+  have hc := ThreeStageSmoothAtlas.contDiff_expI
+  unfold plumbingFE
+  fun_prop
+
+theorem plumbingGE_FE (σ η α β : ℝ) (u : plumbingDomain σ η) : plumbingGE α β (plumbingFE α β u.val.val)=u.val.val :=
+  congrArg Subtype.val (plumbingInv_cross σ η α β u)
+
+theorem plumbingGE_smooth (α β : ℝ) (z : Ambient) (hz1 : z.1≠0) (hz2 : z.2≠0)
+    (ha : z.1*(Circle.exp (-α):ℂ)∈Complex.slitPlane) (hb : z.2*(Circle.exp (-β):ℂ)∈Complex.slitPlane)
+    (hD : 0<(collarRadialInv ‖z.1‖ ‖z.2‖).2) : ContDiffAt ℝ ∞ (plumbingGE α β) z := by
+  have hρ1 : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.1‖) z := (contDiffAt_norm ℝ hz1).comp z contDiffAt_fst
+  have hρ2 : ContDiffAt ℝ ∞ (fun z : Ambient => ‖z.2‖) z := (contDiffAt_norm ℝ hz2).comp z contDiffAt_snd
+  let m := ‖z.1‖+‖z.2‖-2*normalRadius
+  let s := ‖z.1‖-‖z.2‖
+  have hne : m^2+3*s^2≠0 := by
+    intro h
+    have hm : m=0 := by nlinarith [sq_nonneg m,sq_nonneg s]
+    have hs : s=0 := by nlinarith [sq_nonneg m,sq_nonneg s]
+    change 0<(-2*m+Real.sqrt (m^2+3*s^2))/3 at hD
+    rw [hm,hs] at hD
+    norm_num at hD
+  have hM := (hρ1.add hρ2).sub (contDiffAt_const (c := 2*normalRadius))
+  have hS := hρ1.sub hρ2
+  have hQ := ((hM.pow 2).add ((hS.pow 2).const_smul (3:ℝ))).sqrt hne
+  have hA := (ThreeStageSmoothAtlas.cda_argAt α ha).comp z contDiffAt_fst
+  have hB := (ThreeStageSmoothAtlas.cda_argAt β hb).comp z contDiffAt_snd
+  apply (contDiffAt_piLp 2).mpr
+  intro i
+  fin_cases i
+  · exact ((hM.const_smul (-2:ℝ)).add hQ).div_const 3
+  · exact hS
+  · exact hA.sub contDiffAt_const
+  · exact hB.sub contDiffAt_const
+
+theorem plumbing_disk_collision (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (u : plumbingDomain σ η) (p : ThreeStageSmoothAtlas.diskSource (k,b))
+    (he : plumbingBlock sign k σ η α β u=ThreeStageSmoothAtlas.diskChart sign (k,b) p) :
+    p.val=ThreeStageSmoothAtlas.portMap sign (k,b) (plumbingCoord α β u)+(FiniteKinkPorts.center (k,b),0) ∧
+    ThreeStageSmoothAtlas.patchCoord sign (k,b) p=plumbingCoord α β u := by
+  by_cases hd : portRadius≤dist p.val.1 (FiniteKinkPorts.center (k,b))
+  · rw [ThreeStageSmoothAtlas.diskChart_out sign (k,b) p hd] at he
+    exfalso
+    apply ThreeStageSmoothAtlas.cell_ne_lower sign k (plumbingLocal sign k σ η α β u) ?_ ?_ _ he
+    · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).1‖<portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm]
+      change ‖(plumbingCoord α β u).1‖<portRadius
+      rw [(plumbingCoord_norms σ η α β u).1]
+      exact u.property.2.2.2.2.2.1
+    · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).2‖<portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm]
+      change ‖(plumbingCoord α β u).2‖<portRadius
+      rw [(plumbingCoord_norms σ η α β u).2]
+      exact u.property.2.2.2.2.2.2.2
+  · rw [ThreeStageSmoothAtlas.diskChart_in sign (k,b) p (not_le.mp hd)] at he
+    have hq := (FiniteKinkPlumbing.isClosedEmbedding_localInclusion sign k).injective he
+    have hr := congrArg (fun q : GlobalSelfPlumbing.LocalPatch (sign k) => (ThreeStageSmoothAtlas.homeo sign k q : Ambient)) hq
+    change plumbingCoord α β u=ThreeStageSmoothAtlas.patchCoord sign (k,b) p at hr
+    have hp := ThreeStageSmoothAtlas.diskPoint_patchCoord sign (k,b) p.val
+    rw [← hr] at hp
+    exact ⟨hp.symm,hr.symm⟩

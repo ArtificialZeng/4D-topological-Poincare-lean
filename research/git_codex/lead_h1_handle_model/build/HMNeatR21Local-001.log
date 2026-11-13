@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:64:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousAt.preimage_mem_nhds
+  (Continuous.continuousAt (Continuous.comp continuous_norm (Continuous.comp continuous_fst hc)))`
+  (fun a => ‖a‖) ∘ Prod.fst ∘ c ⁻¹' ?m.84 ∈ 𝓝 ?m.83
+with the goal
+  ∀ᶠ (t : ℝ) in 𝓝 1, ‖(c t).1‖ < 40
+
+Note: The full type of `ContinuousAt.preimage_mem_nhds
+  (Continuous.continuousAt (Continuous.comp continuous_norm (Continuous.comp continuous_fst hc)))` is
+  ?m.84 ∈ 𝓝 (((fun a => ‖a‖) ∘ Prod.fst ∘ c) ?m.83) → (fun a => ‖a‖) ∘ Prod.fst ∘ c ⁻¹' ?m.84 ∈ 𝓝 ?m.83
+
+k : ℕ
+p : Placement
+w : MS k
+hw : w ∈ modelOpen p k
+c : ℝ → MS k
+hc : Continuous c
+hc1 : c 1 = w
+hd : ∀ (t : ℝ), 0 ≤ t → c t ∈ modelDomain p k
+⊢ ∀ᶠ (t : ℝ) in 𝓝 1, ‖(c t).1‖ < 40
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:67:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousAt.preimage_mem_nhds
+  (Continuous.continuousAt (Continuous.comp continuous_norm (Continuous.comp continuous_snd hc)))`
+  (fun a => ‖a‖) ∘ Prod.snd ∘ c ⁻¹' ?m.137 ∈ 𝓝 ?m.136
+with the goal
+  ∀ᶠ (t : ℝ) in 𝓝 1, ‖(c t).2‖ < 40
+
+Note: The full type of `ContinuousAt.preimage_mem_nhds
+  (Continuous.continuousAt (Continuous.comp continuous_norm (Continuous.comp continuous_snd hc)))` is
+  ?m.137 ∈ 𝓝 (((fun a => ‖a‖) ∘ Prod.snd ∘ c) ?m.136) → (fun a => ‖a‖) ∘ Prod.snd ∘ c ⁻¹' ?m.137 ∈ 𝓝 ?m.136
+
+k : ℕ
+p : Placement
+w : MS k
+hw : w ∈ modelOpen p k
+c : ℝ → MS k
+hc : Continuous c
+hc1 : c 1 = w
+hd : ∀ (t : ℝ), 0 ≤ t → c t ∈ modelDomain p k
+hx : ∀ᶠ (t : ℝ) in 𝓝 1, ‖(c t).1‖ < 40
+⊢ ∀ᶠ (t : ℝ) in 𝓝 1, ‖(c t).2‖ < 40
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:79:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.r21_hasSmoothModelInverse`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:95:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.r21_chart_curve_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:119:64: error: Application type mismatch: The argument
+  ?m.372
+has type
+  1 ≤ ∞
+but is expected to have type
+  ∞ ≠ 0
+in the application
+  ContMDiffAt.mdifferentiableAt hf ?m.372
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Local.lean:121:26: error: Application type mismatch: The argument
+  ?m.419
+has type
+  1 ≤ ∞
+but is expected to have type
+  ∞ ≠ 0
+in the application
+  ContMDiffAt.mdifferentiableAt hγ ?m.419

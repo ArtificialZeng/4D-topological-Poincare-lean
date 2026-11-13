@@ -1,0 +1,35 @@
+import R34Transfer
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology
+namespace Poincare4D.Thm51Rows34
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open PlacementContractR3
+#check ThreeStageMeridian.child_mem
+#check ThreeStageMeridian.local_not_core
+#check ThreeStageMeridian.childTorPoint_mem
+#check Circle
+#check Complex.abs
+
+theorem torusPatch_not_core {n : ℕ} (s : Fin n → Bool) (k : Fin n) (p : S1 × S1) :
+    FiniteKinkPlumbing.localInclusion s k (torusPatch (s k) p) ∉ FiniteKinkRetraction.coreSet s := by
+  apply ThreeStageMeridian.local_not_core
+  all_goals
+    change (torusAmbient p)._ ≠ 0
+    apply smul_ne_zero
+    · norm_num [GlobalSelfPlumbing.normalRadius, ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap]
+    · intro h
+      have hz := mem_sphere_zero_iff_norm.mp p.1.property
+      have hw := mem_sphere_zero_iff_norm.mp p.2.property
+      simp_all
+
+theorem torusOffTarget_holds : torusOffTarget := by
+  intro T v k p hp
+  let x := CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v
+    (FiniteKinkPlumbing.localInclusion (T.sign 1 v) k (torusPatch (T.sign 1 v k) p))
+  have hx := ThreeStageMeridian.child_mem T v _ (torusPatch_not_core (T.sign 1 v) k p)
+  apply hx.2
+  exact spine_pullback T x (distinguishedTorus T 2 1 one_le_two v k p) hp (compare_block T 1 v _)
+end Poincare4D.Thm51Rows34

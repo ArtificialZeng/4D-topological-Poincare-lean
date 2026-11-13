@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:38:28: error: Application type mismatch: The argument
+  Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1)
+has type
+  (n : ℕ∞ω) → EuclideanHalfSpace 1 ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ EuclideanHalfSpace 1
+but is expected to have type
+  EuclideanHalfSpace 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ EuclideanHalfSpace 1
+in the application
+  sideDiffeomorph.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:67:62: error: Application type mismatch: The argument
+  h
+has type
+  (∀ (x : X), swap x ∈ (twoEndCollar resident).source) →
+    ContMDiff triadModel triadModel ∞ (↑(twoEndCollar resident) ∘ ⇑swap)
+but is expected to have type
+  ContMDiffOn ?m.96 triadModel ∞ ?m.119 ?m.121
+in the application
+  ContMDiff.comp_contMDiffOn (Diffeomorph.contMDiff sideNormalDiffeomorph) h
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:65:85: error: unsolved goals
+h :
+  (∀ (x : X), swap x ∈ (twoEndCollar resident).source) →
+    ContMDiff triadModel triadModel ∞ (↑(twoEndCollar resident) ∘ ⇑swap)
+⊢ ContMDiffOn triadModel triadModel ∞ (↑collar) collar.source
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:72:61: error: Application type mismatch: The argument
+  h
+has type
+  (∀ (x : ↑side × EuclideanHalfSpace 1), sideNormalDiffeomorph.symm x ∈ (twoEndCollar resident).target) →
+    ContMDiff triadModel triadModel ∞ (↑(twoEndCollar resident).symm ∘ ⇑sideNormalDiffeomorph.symm)
+but is expected to have type
+  ContMDiffOn ?m.163 triadModel ∞ ?m.186 ?m.188
+in the application
+  ContMDiff.comp_contMDiffOn (Diffeomorph.contMDiff swapDiffeomorph.symm) h
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:70:90: error: unsolved goals
+h :
+  (∀ (x : ↑side × EuclideanHalfSpace 1), sideNormalDiffeomorph.symm x ∈ (twoEndCollar resident).target) →
+    ContMDiff triadModel triadModel ∞ (↑(twoEndCollar resident).symm ∘ ⇑sideNormalDiffeomorph.symm)
+⊢ ContMDiffOn triadModel triadModel ∞ (↑collar.symm) collar.target
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderCollar.lean:87:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun b => (↑collar ↑b).1
+in the target expression
+  mfderiv% ((Prod.fst ∘ ↑collar) ∘ Subtype.val) a = mfderiv% (Prod.fst ∘ ↑collar) ↑a ∘SL mfderiv% Subtype.val a
+
+a : ↑side
+ht : (a, collarZero) ∈ collar.target
+hs : ↑a ∈ collar.source
+hc : ContMDiffAt triadModel triadModel ∞ ↑collar ↑a
+hv : ContMDiffAt (𝓡∂ 4) triadModel ∞ Subtype.val a
+he : ∀ (b : ↑side), (↑collar ↑b).1 = b
+hm : mfderiv% ((Prod.fst ∘ ↑collar) ∘ Subtype.val) a = mfderiv% (Prod.fst ∘ ↑collar) ↑a ∘SL mfderiv% Subtype.val a
+hh : (fun b => (↑collar ↑b).1) = id
+⊢ Injective ⇑(mfderiv% Subtype.val a)
+
+exit=1 killed=None peak_rss_kb=3928832 secs=9 run=043-TriadR5CylinderCollar

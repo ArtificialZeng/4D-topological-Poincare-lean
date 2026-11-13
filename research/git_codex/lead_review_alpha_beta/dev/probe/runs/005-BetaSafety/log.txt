@@ -1,0 +1,77 @@
+BETA_TARGET betaCollarSeparationTarget
+TYPE {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} → Poincare4D.ActualBetaDesign.BetaPresentation D → Prop
+VALUE fun {T} {D} B => Disjoint (Set.range ⇑B.collar) B.support
+BETA_TARGET actualBetaRecognitionTarget
+TYPE {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    (B : Poincare4D.ActualBetaDesign.BetaPresentation D) → {Y : Type v} → [inst : MetricSpace Y] → B.Space ≃ₜ Y → Prop
+VALUE fun {T} {D} B {Y} [MetricSpace Y] r =>
+  IsProperMap ⇑(Poincare4D.ActualBetaDesign.realizedBetaMap B r) ∧
+    Poincare4D.CollarEndpoint.RelativeMajorantApproximation (Poincare4D.ActualBetaDesign.realizedBetaMap B r)
+      (Set.range ⇑B.collar)
+BETA_TARGET betaSphereControlTarget
+TYPE {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} → Poincare4D.ActualBetaDesign.BetaPresentation D → Prop
+VALUE fun {T} {D} B =>
+  ∃ s t,
+    (∀ (δ : ℝ), 0 < δ → (Poincare4D.LargeFiberValues (⇑(Poincare4D.ActualBetaDesign.betaSphereMap B s t)) δ).Finite) ∧
+      IsNowhereDense (Poincare4D.SingularValues ⇑(Poincare4D.ActualBetaDesign.betaSphereMap B s t)) ∧
+        ∃ C,
+          IsClosed C ∧
+            Disjoint C (Poincare4D.SingularValues ⇑(Poincare4D.ActualBetaDesign.betaSphereMap B s t)) ∧
+              (Poincare4D.ActualBetaDesign.betaSphereMap B s t) (s OnePoint.infty) ∈ C ∧
+                ∀ (x : ↑B.Interior),
+                  ↑x ∈ Set.range ⇑B.collar → (Poincare4D.ActualBetaDesign.betaSphereMap B s t) (s ↑x) ∈ C
+BETA_TARGET actualBetaDesignIdentificationTarget
+TYPE {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    (B : Poincare4D.ActualBetaDesign.BetaPresentation D) →
+      {Φ : Type u} →
+        [inst : TopologicalSpace Φ] →
+          {Y : Type v} →
+            [inst_1 : TopologicalSpace Y] → C(Φ, Y) → C(↑(Poincare4D.ThreadingContract.OpenCollar T B.cut), Φ) → Prop
+VALUE fun {T} {D} B {Φ} [TopologicalSpace Φ] {Y} [TopologicalSpace Y] designToY designCollar =>
+  ∃ g,
+    Topology.IsEmbedding ⇑g ∧
+      Set.range ⇑g = B.openDesign ∧
+        (∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar T B.cut)), g (designCollar x) = B.collar x) ∧
+          ∃ r, ∀ (z : Φ), r (B.q (g z)) = designToY z
+BETA_TARGET actualBetaToCommonQuotientTarget
+TYPE {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContract.SBDefiningData T} →
+    Poincare4D.ActualBetaDesign.BetaPresentation D →
+      {N X : Type u} →
+        [inst : TopologicalSpace N] →
+          [inst_1 : TopologicalSpace X] →
+            {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+              {F : Poincare4D.ThreadingContract.FramedTower N Q} →
+                Poincare4D.ThreadingContract.OpenCassonPlacement F X →
+                  X ≃ₜ ↑D.Retained →
+                    {Y : Type v} → [inst : MetricSpace Y] → C(Poincare4D.ThreadingContract.OpenHandle Q, Y) → Prop
+VALUE fun {T} {D} B {N X} [TopologicalSpace N] [TopologicalSpace X] {Q} {F} P model {Y} [MetricSpace Y] qα =>
+  ∃ r,
+    Topology.IsQuotientMap ⇑(Poincare4D.ActualBetaDesign.betaOnPlacement B P model r) ∧
+      IsProperMap ⇑(Poincare4D.ActualBetaDesign.betaOnPlacement B P model r) ∧
+        Poincare4D.CollarEndpoint.RelativeMajorantApproximation
+            (Poincare4D.ActualBetaDesign.betaOnPlacement B P model r) (Set.range ⇑P.collar) ∧
+          ∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q F.cut)),
+            qα ↑x = (Poincare4D.ActualBetaDesign.betaOnPlacement B P model r) (P.collar x)
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.quotient_q AXIOMS [propext, Classical.choice, Quot.sound]
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.q_eq_iff AXIOMS [propext, Classical.choice, Quot.sound]
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.singleton_off_support AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.q_eq_iff_of_mem_support AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.compact_frontier_singleton AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+BETA_SANITY Poincare4D.ActualBetaDesign.BetaPresentation.sphere_infty_singleton AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+BETA_OWNED_SAFE_STD3 73
+LEAN_VERSION 4.35.0
+
+exit=0 killed=None peak_rss_kb=4340784 secs=11 run=005-BetaSafety

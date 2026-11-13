@@ -1,0 +1,30 @@
+def Poincare4D.BoundaryPeriodicLocal.epsilon : Bool → ℝ :=
+fun negative => if negative = true then -1 else 1
+def Poincare4D.BoundaryPeriodicLocal.gap : ℝ :=
+GlobalSelfPlumbing.portRadius - GlobalSelfPlumbing.normalRadius
+def Poincare4D.BoundaryPeriodicLocal.phaseConstant : Bool → ℝ :=
+fun negative => if negative = true then 0 else Real.pi
+def Poincare4D.BoundaryPeriodicLocal.leftParameter : Bool → ℝ :=
+fun negative => if negative = true then Real.pi / 2 - BoundaryPeriodicLocal.gap else -BoundaryPeriodicLocal.gap
+def Poincare4D.BoundaryPeriodicLocal.rightParameter : Bool → ℝ :=
+fun negative => if negative = true then 3 * Real.pi / 2 + BoundaryPeriodicLocal.gap else BoundaryPeriodicLocal.gap
+@CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) → (k : Fin n) → C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkPlumbing.Space parentSign)
+@FiniteKinkBoundary.boundarySet : {n : ℕ} → (sign : Fin n → Bool) → Set (FiniteKinkPlumbing.Space sign)
+@FiniteKinkPlumbing.localInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → (k : Fin n) → GlobalSelfPlumbing.LocalPatch (sign k) → FiniteKinkPlumbing.Space sign
+PlacementContractR3.blockIn : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (m d : ℕ) →
+    d ≤ m →
+      (v : FiniteBranchingPlumbingTower.Vertex T d) →
+        C(PlacementContractR3.Block (T.sign d v), ↑(PlacementContractR3.Stage T m))
+@ThreeStageSmoothAtlas.blockInterior : {n : ℕ} → (sign : Fin n → Bool) → Set (FiniteKinkPlumbing.Space sign)
+PlacementContractR3.physicalBoundary : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (m : ℕ) → Set ↑(PlacementContractR3.Stage T m)
+@[reducible] def Poincare4D.GlobalSelfPlumbing.normalRadius : ℝ :=
+1 / 8
+@[reducible] def Poincare4D.GlobalSelfPlumbing.portRadius : ℝ :=
+1 / 4
+
+exit=0 killed=None peak_rss_kb=4098672 secs=12 run=002-P1

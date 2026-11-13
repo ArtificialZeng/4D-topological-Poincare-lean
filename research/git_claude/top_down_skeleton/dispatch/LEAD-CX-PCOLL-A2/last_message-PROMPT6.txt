@@ -1,0 +1,20 @@
+Blocked by a proved obstruction: one real-phase readout cannot satisfy both modulo recovery and continuity on every phase-window image.
+
+- `PCA2ReadoutDef`: exact requirements and conditional injection reduction.
+- `PCA2ReadoutAgree`, `PCA2ReadoutLeft`: obstruction proved on the actual periodic core.
+- `PCA2ReadoutEmb`, `PCA2MainS3`: unproved.
+- `PCA2Audit6`: passes; only the three allowed axioms.
+
+All four built modules have official `001` exit **0**.
+
+The obstruction assumes only `C : PieceParameters sign k` and `N : ℕ`. Both A2 conditionals retain exactly:
+```lean
+(hJ : junctionSmallTarget)
+(hT : PCA2.OffTubesAnnulusProduced hJ)
+(hI : PCA2.FundamentalInjectivityProduced hJ)
+(hE : PCA2.EmbProduced hJ)
+(hS : PCA2.SmoothNegProduced hJ)
+```
+A circle-valued phase or window-dependent lifts avoid this obstruction; A2 remains incomplete.
+
+[HANDOFF.md](/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/HANDOFF.md)

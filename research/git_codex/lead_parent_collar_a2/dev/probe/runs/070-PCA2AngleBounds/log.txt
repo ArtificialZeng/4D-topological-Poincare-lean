@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2AngleBounds.lean:16:31: error: Application type mismatch: The argument
+  h
+has type
+  √((σ - gap / 2) ^ 2 + d ^ 2) ≤ √((σ + gap / 2) ^ 2 + d ^ 2) + gap
+but is expected to have type
+  |?m.97| ≤ ?m.98
+in the application
+  abs_le.mp h
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2AngleBounds.lean:27:6: error: Type mismatch
+  Complex.exp_pi_div_two_mul_I
+has type
+  Complex.exp (↑Real.pi / 2 * Complex.I) = Complex.I
+but is expected to have type
+  Complex.exp (↑(Real.pi / 2) * Complex.I) = Complex.I
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2AngleBounds.lean:39:105: error: unsolved goals
+case false
+q : ℂ × ℂ
+hs : 0 ≤ q.1.re * (1 / 128 - q.1.re)
+hhi : q.1.re ≤ 1 / 128
+hlo : 0 ≤ q.1.re
+⊢ (2 * q.1.re ≤ 1 / 64 ∧ -(2 * q.1.re) ≤ 65 / 64) ∧
+    2 * q.1.re * (1 + 2 * q.1.re) ≤ 1 / 32 ∧ 0 ≤ 2 * q.1.re * (1 + 2 * q.1.re)
+
+case true
+q : ℂ × ℂ
+hs : 0 ≤ (1 / 2 - q.1.re) * (1 / 128 - (1 / 2 - q.1.re))
+hhi : 1 / 2 ≤ 1 / 128 + q.1.re
+hlo : q.1.re ≤ 1 / 2
+⊢ (2 * q.1.re ≤ 129 / 64 ∧ 2 ≤ 65 / 64 + 2 * q.1.re) ∧
+    -(1 / 32) ≤ (2 - 2 * q.1.re) * (1 - (2 - 2 * q.1.re)) ∧ (2 - 2 * q.1.re) * (1 - (2 - 2 * q.1.re)) ≤ 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2AngleBounds.lean:68:63: error: linarith failed to find a contradiction
+t u : ℝ
+hh0 : -1 / 32 ≤ BoundaryPeriodicOutside.hump t
+hh1 : BoundaryPeriodicOutside.hump t ≤ 0
+hu : |u| ≤ 1 / 16
+hu' : -(1 / 16) ≤ u ∧ u ≤ 1 / 16
+hsq : 0 ≤ (u + 1 / 16) * (1 / 16 - u)
+hcos : 1 / 2 ≤ Real.cos (u / 2)
+h : ℝ := BoundaryPeriodicOutside.hump t
+hh : h ^ 2 ≤ 1 / 32
+he : 4 * u * h ^ 2 ≤ 1 / 128
+ha : 29 / 128 ≤ portRadius + 3 * portRadius * h
+a✝ : portRadius + 3 * portRadius * h < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2AngleBounds.lean:103:2: error: Type mismatch: After simplification, term
+  hn
+ has type
+  |BoundaryPeriodicFamily.normalAngle negative (jOutT j q) q.2.re q.2.im - Real.pi / 2| < Real.pi / 2
+but is expected to have type
+  |BoundaryPeriodicFamily.normalAngle negative (jOutT j q) q.2.re q.2.im +
+                epsilon negative * argAt (Real.pi / 2) (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re - jShift j) -
+              phaseConstant negative -
+            epsilon negative * argAt (Real.pi / 2) (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re - jShift j) +
+          phaseConstant negative -
+        Real.pi / 2| <
+    Real.pi / 2
+
+exit=1 killed=None peak_rss_kb=4169728 secs=10 run=070-PCA2AngleBounds

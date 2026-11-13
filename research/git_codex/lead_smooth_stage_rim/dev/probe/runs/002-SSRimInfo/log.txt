@@ -1,0 +1,27 @@
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [Nonempty X] :
+  (IsOpenEmbedding.toOpenPartialHomeomorph f h).source = univ
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [Nonempty X] :
+  (IsOpenEmbedding.toOpenPartialHomeomorph f h).target = range f
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimInfo.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsOpenEmbedding.toOpenPartialHomeomorph_symm_apply`
+OpenPartialHomeomorph.continuousOn_symm.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) : ContinuousOn (↑e.symm) e.target
+Complex.continuousAt_arg {x : ℂ} (h : x ∈ Complex.slitPlane) : ContinuousAt Complex.arg x
+Complex.norm_exp_ofReal_mul_I (x : ℝ) : ‖Complex.exp (↑x * Complex.I)‖ = 1
+Complex.exp_add (x y : ℂ) : Complex.exp (x + y) = Complex.exp x * Complex.exp y
+Complex.exp_ne_zero (x : ℂ) : Complex.exp x ≠ 0
+continuous_pi_iff.{u, u_2, u_3} {X : Type u} {ι : Type u_2} {A : ι → Type u_3} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} : Continuous f ↔ ∀ (i : ι), Continuous fun a => f a i
+continuous_iff_continuousAt.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} : Continuous f ↔ ∀ (x : X), ContinuousAt f x
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+Topology.IsOpenEmbedding.continuous.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) : Continuous f
+Complex.arg_mul_eq_add_arg_iff {x y : ℂ} (hx₀ : x ≠ 0) (hy₀ : y ≠ 0) :
+  (x * y).arg = x.arg + y.arg ↔ x.arg + y.arg ∈ Ioc (-Real.pi) Real.pi
+Complex.abs_arg_le_pi_div_two_iff {z : ℂ} : |z.arg| ≤ Real.pi / 2 ↔ 0 ≤ z.re
+
+exit=1 killed=None peak_rss_kb=4092320 secs=12 run=002-SSRimInfo

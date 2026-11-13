@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMapFlow.lean:46:2: error: 'change' tactic failed, pattern
+  ?m.492 = (mfderiv% T.inv (F.map w t)) (1 • htaNormalizedField T D.b (F.map w t))
+is not definitionally equal to target
+  (fun t => T.inv (F.map w t)) = T.inv ∘ F.map w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMapFlow.lean:55:4: error: Type mismatch: After simplification, term
+  HasFDerivAtFilter.snd (hta_flow_inv_deriv T D F hw t)
+ has type
+  HasFDerivAtFilter (fun x => (T.inv (F.map w x)).2)
+    (ContinuousLinearMap.snd ℝ (Disk S.k) (Disk (5 - S.k)) ∘SL
+      ContinuousLinearMap.toSpanSingleton ℝ
+        ((D.b (F.map w t) / htaRadialRate T (F.map w t)) • (T.inv (F.map w t)).1, 0))
+    (Filter.map (fun a => (a, t)) (𝓝 t))
+but is expected to have type
+  HasDerivAt (fun t => (T.inv (F.map w t)).2) 0 t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMapFlow.lean:64:37: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+w : ↑(W U)
+hw : w ∈ htaPositiveRegion T
+hz : (T.inv w).1 = 0
+⊢ (mfderiv% N.ρ w) ((mfderiv[modelRegion S.placement S.k] T.tube (T.inv w)) (0, 0)) = 0
+
+exit=1 killed=None peak_rss_kb=4244880 secs=4 run=043-HTAMapFlow

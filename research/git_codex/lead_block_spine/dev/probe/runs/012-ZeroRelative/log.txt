@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroRelative.lean:25:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteCorrectedOuterMark.correctedMark ?sign (?z, GlobalPlumbingCore.normalZero)
+in the target expression
+  (fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero))
+      ⟨↑((coordinatesZero s) ↑c).1, ⋯⟩ =
+    ↑c
+
+case mp
+s : Fin 0 → Bool
+c : ↑(ActualCore s)
+hc : ↑c ∈ negativeFace s
+hb : ‖↑((coordinatesZero s) ↑c).1‖ = FiniteKinkPorts.outerRadius 0
+⊢ (fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero))
+      ⟨↑((coordinatesZero s) ↑c).1, ⋯⟩ =
+    ↑c
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroRelative.lean:27:15: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)) z = ↑c
+
+case mpr
+s : Fin 0 → Bool
+c : ↑(ActualCore s)
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius 0))
+h✝ : (fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)) z = ↑c
+⊢ ↑c ∈ negativeFace s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroRelative.lean:68:37: error: invalid `▸` notation, expected result type of cast is 
+  ↑c ∈ negativeFace s
+however, the equality 
+  Eq.symm hy
+of type 
+  x = (cylinderMapZero s) (Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(collapseZero s)) (Sum.inr c))
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4012448 secs=9 run=012-ZeroRelative

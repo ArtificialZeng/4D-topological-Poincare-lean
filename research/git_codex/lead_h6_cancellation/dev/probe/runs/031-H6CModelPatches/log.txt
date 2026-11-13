@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:26:42: error: linarith failed to find a contradiction
+c : Disk 2
+a✝ : 1 < (2 - 2 * coScale c, (coScale c)⁻¹ • ↑c).1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:28:46: error: Application type mismatch: The argument
+  le_max_right ?m.171 ?m.172
+has type
+  ?m.172 ≤ max ?m.171 ?m.172
+but is expected to have type
+  ‖↑c‖ ≤ coScale c * 1
+in the application
+  (inv_mul_le_iff₀ (coScale_pos c)).mpr (le_max_right ?m.171 ?m.172)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:33:2: error: 'change' tactic failed, pattern
+  (1 - (2 - 2 * coScale c) / 2) • (coScale c)⁻¹ • ↑c = ↑c
+is not definitionally equal to target
+  (1 - (↑(coCap c)).1 / 2) • (↑(coCap c)).2 = ↑c
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:45:4: error: 'change' tactic failed, pattern
+  2 - 2 * max (1 / 2) ‖↑c‖ = 1
+is not definitionally equal to target
+  (↑(coCap c)).1 = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:49:4: error: 'change' tactic failed, pattern
+  ‖(max (1 / 2) ‖↑c‖)⁻¹ • ↑c‖ = 1
+is not definitionally equal to target
+  ‖(↑(coCap c)).2‖ = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:55:2: error: 'change' tactic failed, pattern
+  (0, ↑c) = (2 - 2 * max (1 / 2) ‖↑c‖, (max (1 / 2) ‖↑c‖)⁻¹ • ↑c)
+is not definitionally equal to target
+  ↑(cap c) = ↑(coCap c)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:59:33: error: Type mismatch
+  Eq.symm (congrArg (fun x => (↑x).1) h)
+has type
+  (↑(coCap d)).1 = (↑(cap c)).1
+but is expected to have type
+  2 - 2 * coScale d = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:80:10: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:80:22: error: Application type mismatch: The argument
+  LT.lt.le ha
+has type
+  0 ≤ a
+but is expected to have type
+  a ≤ 1
+in the application
+  mul_le_one₀ (LT.lt.le ha)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:91:4: error: 'change' tactic failed, pattern
+  2 - 2 * coScale c = (↑y).1
+is not definitionally equal to target
+  (↑(coCap c)).1 = (↑y).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:93:4: error: 'change' tactic failed, pattern
+  (coScale c)⁻¹ • a • (↑y).2 = (↑y).2
+is not definitionally equal to target
+  (↑(coCap c)).2 = (↑y).2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:104:58: error(lean.unknownIdentifier): Unknown identifier `ClosedCell`
+
+Note: It is not possible to treat `ClosedCell` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:109:59: error(lean.unknownIdentifier): Unknown identifier `ClosedCell`
+
+Note: It is not possible to treat `ClosedCell` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:115:11: error(lean.unknownIdentifier): Unknown identifier `spherePatch`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:116:12: error(lean.unknownIdentifier): Unknown identifier `spherePatch`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:117:23: error(lean.unknownIdentifier): Unknown identifier `spherePatch`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:119:24: error(lean.unknownIdentifier): Unknown identifier `spherePatch`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:121:11: error: unsolved goals
+B : Type
+inst✝ : TopologicalSpace B
+e : sorry
+f g : C(Disk 2, B)
+hf : Injective ⇑f
+hg : Injective ⇑g
+hfn : ∀ (c : ?m.91 e f g hf hg), ‖?m.20‖ = 1
+hgn : ∀ (c : ?m.95 e f g hf hg hfn), ‖?m.30‖ = 1
+hcover : ∀ (y : B), ‖?m.39‖ = 1 → y ∈ range ⇑f ∪ range ⇑g
+hseam : ∀ (c : Disk 2), ‖↑c‖ = 1 → f c = g c
+hglue : ∀ (c d : Disk 2), f c = g d → ‖↑c‖ = 1 ∧ d = c
+s : ↑S2
+⊢ s ∈ range ⇑sorry ∪ range ⇑sorry
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:135:39: error(lean.unknownIdentifier): Unknown identifier `tameFromCell`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelPatches.lean:148:40: error(lean.unknownIdentifier): Unknown identifier `tameFromCell`
+
+exit=1 killed=None peak_rss_kb=4314112 secs=12 run=031-H6CModelPatches

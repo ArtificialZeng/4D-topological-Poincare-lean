@@ -1,0 +1,10 @@
+Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2 : Prop
+@Poincare4D.ParentCollarLead.ParentJunctionCertified : {n : ℕ} →
+  {sign : Fin n → Bool} → {k : Fin n} → {N : ℕ} → Poincare4D.ParentCollarLead.ParentCollarR2 sign k N → Prop
+Poincare4D.ParentCollarLead.pcollA2TargetR2_of_junctionSmall : ∀ (hJ : Poincare4D.ParentCollarLead.junctionSmallTarget),
+  Poincare4D.ParentCollarLead.PCA2.OffTubesAnnulusProduced hJ →
+    Poincare4D.ParentCollarLead.PCA2.FundamentalInjectivityProduced hJ →
+      Poincare4D.ParentCollarLead.PCA2.EmbProduced hJ →
+        Poincare4D.ParentCollarLead.PCA2.SmoothNegProduced hJ → Poincare4D.ParentCollarLead.pcollA2TargetR2
+
+exit=0 killed=None peak_rss_kb=4112224 secs=10 run=067-ImpCert

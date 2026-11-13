@@ -1,0 +1,41 @@
+import H1Thinning
+import H1NeatPiece
+
+/-! REVIEWER checks (LEAD-CL-REVIEW-H1). No sorry, no axioms. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace Filter
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.RevH1
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- On a manifold modelled on `Euclidean4` (no boundary), a local minimum is critical. -/
+theorem mfderiv_eq_zero_of_isLocalMin {M : Type} [TopologicalSpace M] [ChartedSpace Euclidean4 M]
+    (g : M → ℝ) (p : M) (h : IsLocalMin g p) : mfderiv 𝓘(ℝ,Euclidean4) 𝓘(ℝ) g p = 0 := by
+  by_cases hd : MDifferentiableAt 𝓘(ℝ,Euclidean4) 𝓘(ℝ) g p
+  · have H := hd.hasMFDerivAt.2
+    simp only [modelWithCornersSelf_coe, Set.range_id, hasFDerivWithinAt_univ] at H
+    have ht : Tendsto (extChartAt 𝓘(ℝ,Euclidean4) p).symm
+        (𝓝 (extChartAt 𝓘(ℝ,Euclidean4) p p)) (𝓝 p) := by
+      have := continuousAt_extChartAt_symm (I := 𝓘(ℝ,Euclidean4)) p
+      rwa [ContinuousAt, extChartAt_to_inv] at this
+    have h' : IsMinFilter g (𝓝 p)
+        ((extChartAt 𝓘(ℝ,Euclidean4) p).symm (extChartAt 𝓘(ℝ,Euclidean4) p p)) := by
+      rw [extChartAt_to_inv]; exact h
+    have hmin : IsLocalMin (g ∘ (extChartAt 𝓘(ℝ,Euclidean4) p).symm)
+        (extChartAt 𝓘(ℝ,Euclidean4) p p) := h'.comp_of_tendsto ht
+    have hw : writtenInExtChartAt 𝓘(ℝ,Euclidean4) 𝓘(ℝ) p g =
+        g ∘ (extChartAt 𝓘(ℝ,Euclidean4) p).symm := by
+      funext y; simp [writtenInExtChartAt, extChartAt_model_space_eq_id]
+    rw [hw] at H
+    exact hmin.hasFDerivAt_eq_zero H
+  · exact mfderiv_zero_of_not_mdifferentiableAt hd
+
+#check @Morse.IsCriticalPointAt
+end Poincare4D.H1.RevH1

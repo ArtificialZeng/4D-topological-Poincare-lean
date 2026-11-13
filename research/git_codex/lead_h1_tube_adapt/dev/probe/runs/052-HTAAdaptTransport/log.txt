@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAAdaptTransport.lean:74:8: error: Tactic `assumption` failed
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+e : ℝ
+he : 0 < e
+he1 : e ≤ 1
+B : Set (MS S.k) := {u | ‖u.2‖ < e * 40}
+hB : IsOpen B
+w : MS S.k
+hw : w ∈ modelOpen S.placement S.k
+hb : ‖w.2‖ < e * 40
+v : MS S.k := (w.1, e⁻¹ • w.2)
+hv : htaNormalScale e v = w
+⊢ w ∈ modelDomain S.placement S.k
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAAdaptTransport.lean:129:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.inv (T.tube (w.1, e • w.2))
+in the target expression
+  htaNormalScale e⁻¹ (T.inv (T.tube (htaNormalScale e w))) = w
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+H : ↑(W U) ≃ₜ ↑(W U)
+hH : ContMDiff nativeModel nativeModel ∞ ⇑H
+hHi : ContMDiff nativeModel nativeModel ∞ ⇑H.symm
+hcore : ∀ x ∈ coreDom S.placement S.k, H (S.core x) = S.core x
+hside : ∀ (s : Side), MapsTo (⇑H) (sideSet U s) (sideSet U s)
+hinterior : MapsTo (⇑H) (interiorStratum U) (interiorStratum U)
+hG : MapsTo (⇑H) G G
+e : ℝ
+he : 0 < e
+he1 : e ≤ 1
+hadapt :
+  ∀ x ∈ attachArc S.placement S.k,
+    ∀ (z : Disk (5 - S.k)), (x, z) ∈ modelRegion S.placement S.k → H (T.tube (x, e • z)) ∈ frontier X
+hscale : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, MS S.k) ∞ (htaNormalScale e)
+hscalei : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, MS S.k) ∞ (htaNormalScale e⁻¹)
+f : MS S.k → ↑(W U) := fun w => H (T.tube (htaNormalScale e w))
+hmap : MapsTo (⇑H.symm) (f '' modelOpen S.placement S.k) (T.tube '' modelOpen S.placement S.k)
+w : MS S.k
+hw : w ∈ modelRegion S.placement S.k
+⊢ htaNormalScale e⁻¹ (T.inv (T.tube (htaNormalScale e w))) = w
+
+exit=1 killed=None peak_rss_kb=4264272 secs=4 run=052-HTAAdaptTransport

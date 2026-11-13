@@ -1,0 +1,37 @@
+All five review items are answered with new revision-2 files, and every official build exited 0; the original `H1HandleTarget.lean` was not edited. The original theorem is still incomplete: no handle move is built and none of I2–I5 is proved. One thing to know up front: the half-handle fix (R1) and the new mixed handles are supported by hand arguments only, not by a compiled check.
+
+| Module | Receipt | Exit |
+|---|---|---|
+| `H1HandleTargetR2` (frozen) | `build/H1HandleTargetR2-002.json` | 0 |
+| `H1HandleReduceR2` | `build/H1HandleReduceR2-002.json` | 0 |
+| `H1HandleSanityR2` | `build/H1HandleSanityR2-002.json` | 0 |
+| `H1HandleAuditR2` | `build/H1HandleAuditR2-001.json` | 0; all checks pass, axioms only `propext`, `Classical.choice`, `Quot.sound` |
+
+The `-002` builds exist because the audit rejected a compiler-generated helper. I marked `iterProg` `noncomputable` and rebuilt the three modules; the `-001` builds had also exited 0.
+
+- **R1 (done):** a half-handle's cocore is now a (5−k)-dimensional half-disk whose flat face lies in `V` or `V'`. The retraction now targets that half-disk. Interior handles are unchanged.
+- **R2 (done, one gap):** there is a new "mixed" handle placement. Its core is a half-disk with the curved edge in `Fr(W_n)` and the flat edge in `V'` (or `V`), crossing the corner transversally. Its cocore is a (5−k)-disk inside `V'` (or `V`), which I argued but did not check. `i4GeometryR2` subtracts 2-handles of any placement, including mixed. I5 stays restricted to interior handles attached in `Fr(W_n)` (F:3531–3532).
+  - **Still open:** attaching circles that cross the corner more than twice. Circles lying wholly in `V'_n` are argued to reduce to the mixed case; that is not checked.
+- **R3 (done):** every geometry statement is now a finite sequence of handle batches, each chosen after the previous result, in either mode (`seqProg`, `stepR2`). I3 allows 1- and 2-handles in any placement, including along `V`.
+- **R4 (done):** frozen in your order:
+  - **`HandleModel`:** explicit model charts with the normal form `chart w ∈ X ↔ |x|² − |z|² − 1 ≥ 0`. The new tail is the fixed set `μ₁ ≥ 0` for a fixed cut-off function.
+  - **HA0 `handleModelExistsTarget`:** the charts exist (tubular neighbourhood plus collar).
+  - **HA1 `handleNeatModelTarget`:** the model tail is closed and has a regular defining function.
+  - **HA2a `modelRetractTarget`:** the retractions on the Euclidean model sets.
+  - **HA2b `handleGlueTarget`:** gluing them through the charts.
+  - **Proved:** HA0, HA1, HA2a and HA2b together give the attaching handle leaf.
+- **R5 (done):**
+  - **Subtraction:** proved from attachment again, for every placement.
+  - **Vacuity hole:** each official batch step now requires that a result actually exists. So `i2GeometryR2`–`i5GeometryR2` imply `improveTarget R 1..4` with no handle assumption, and a batch with no result cannot discharge them (`not_afterBatchR2_of_isEmpty`).
+  - **Weak forms:** `iℓGeometryW` are the versions a geometry worker would naturally prove. They lead to the same targets only together with the handle leaf. A compiled check shows they would be vacuous without it.
+  - **Combined result:** `improveTargets_of_split` combines I1, the four handle leaves and the four weak geometry statements into all five improvement targets.
+
+Still not done:
+- No handle site is ever constructed, so the "no support" variant is rejected only conditionally.
+- The regularity of `μ₁` depends on an unchecked bound on the slope of Mathlib's `smoothTransition`; if that bound failed, HA1 would be false.
+
+Recommended order for workers: HA2a and HA1 first (self-contained), then HA2b, then HA0 (XL, since Mathlib has no tubular-neighbourhood theorem), then I2. `SPEC_R2.md` has the design; `REPORT.md` has a new revision-2 section with sizes.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/HANDOFF.md`
+
+[cost_usd=8.623700999999997 is_error=False]

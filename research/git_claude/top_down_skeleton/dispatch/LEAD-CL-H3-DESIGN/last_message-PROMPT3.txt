@@ -1,0 +1,40 @@
+Revision 3 is frozen and every revision-3 official build exits 0; no lead decision is overridden. The original theorem remains incomplete, the frozen statement is open, and nothing geometric is constructed.
+
+## Status per deliverable
+
+| # | Deliverable | Status | Official exit code |
+|---|---|---|---|
+| 1 | `SPEC_R3.md` | done | — |
+| 2 | `H3TargetR3.lean`, `STATEMENT_FREEZE_R3.sha256` | done | `-001`: 0 (superseded by a rename), `-002`: 0 |
+| 2 | `H3AssemblyR3.lean` (138 lines) | done | `-001`: 0 |
+| 2 | `H3SanityR3.lean` | done | `-001`: 0 |
+| 3 | `OWNER_EDITS_R3.md` | done | — |
+| 4 | `PROOF_DAG.md` (revision-3 section appended), `H3AuditR3.lean`, `REPORT.md`, `HANDOFF.md` | done | `H3AuditR3-001`: 0 |
+
+`H3Target.lean` and `H3TargetR2.lean` are untouched. The audit finds only the three standard axioms and no unknown constant.
+
+The frozen top statement is named `H3StatementR3`, not `H3TargetR3`: the skeleton port already has an `H3TargetR3`, and consumers open both namespaces.
+
+## Decisions as applied
+
+- **D-RR1 (flow).** `FlowExportR3` is an input owed by H2, with `EvenConvention` as a field. Every target takes `F`, and the certificate has no flow field. Compiled: the zero flow is the flow of no export, hence of no package, as soon as W has one non-critical point.
+- **D-RR2 (exchanged chain).** No cellular complex of (W,V) exists in the environment, so `CellularExportR3` is defined here. The exchanged blocks are defined from it, transposed for even `i`. `Identified` and `Excision` are open Props, not fields, and together they are proved to give H3b.
+- **D-RR3 (disjointness).** Added as explicit fields: copies pairwise disjoint and off the honest A's; pushed collars off the D's, X towers and X shadows. Shadows are not put into the K cores. Freedman's spines do reach the sheets (F:3821, 3835–3838), but the surgery description has no spine object, so it would be a half statement.
+- **D-RR4a (one move).** `OneMoveActionR3` has one formula per tower, on the chart returned from the K⁻ copy, plus the K⁺ flow-transport field. Compiled: with no B towers and trivial Casson isotopies the action exists for any returned charts, so `two_returns_same_towerR3` forces nothing.
+- **D-RR4b (Casson).** `Bmove` is Casson on the first half and Whitney on the second; the coordinate action is stated on the Whitney part only.
+- **D-RR5.** The collar-shrink leaf is in `PROOF_DAG.md`.
+
+## Points to check
+
+- **K⁺ transport field (D-RR4a).** Frozen as decided, but I could not check that it is satisfiable for a real Whitney motion. Freedman says only that the K⁻ columns are moved (F:3898–3899). After the move the K⁺ column should be the honest push of `a_j`, not the moved image of a tubed complex. The compiled check covers the no-tower case only.
+- **Chunk 0.** No K⁻ copy of the towers of B_0 is in use, so they are moved by the K⁺ handle; the decision did not cover this. The three-handles of B_0 also belong to no exchanged block.
+- **Excision is not derived.** The tail-homology fields are my chain-level rendering of Spec #3 (F:3633–3636) and may be insufficient; a triangularity field is probably missing. It needs a paper proof before going to a prover.
+- **Cellular incidence is tied to geometry only on the diagonal blocks.** `Identified` is true only for the genuine complex of the exported flow, and that tie cannot be stated with existing objects. It is an H2 obligation.
+- **No duality sign on the even-`i` transposition.**
+- **H6 against an edited H5 was not compiled.** H6 needs no edit of content if H5 edits `WhitneyActionR3` and `PrescribedMotionR3` in place; otherwise only a mechanical re-indexing.
+
+No instance of the package or either export exists, because no `BlueprintR21` instance exists, so all compiled checks are conditional. No owner edit is applied. Revision 3 is unreviewed.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/HANDOFF.md`
+
+[cost_usd=25.882915200000003 is_error=False]

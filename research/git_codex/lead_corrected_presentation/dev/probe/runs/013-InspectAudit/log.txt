@@ -1,0 +1,15 @@
+AUDIT_MODULE_OWN_CONSTANTS 0
+AUDIT_MODULE_SAFE_STD3_PASS
+@Poincare4D.CorrectedPresentation.definingDataQuotientComparison : {T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (D : Poincare4D.PlacementContractR3.SBDefiningData T) →
+    D.region = Poincare4D.CorrectedPresentation.definingRegion T →
+      D.K ≃ₜ Poincare4D.CorrectedPresentation.Compactification T
+Poincare4D.CorrectedPresentation.retainedQuotientMap_range : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Set.range ⇑(Poincare4D.CorrectedPresentation.retainedQuotientMap T) = (Poincare4D.CorrectedPresentation.endSet T)ᶜ
+Poincare4D.CorrectedPresentation.quotient_branch_fibre : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.CassonGeometricControl.End T)),
+  ⇑(Poincare4D.CorrectedPresentation.quotientMap T) ⁻¹' {↑((Poincare4D.CorrectedPresentation.endHomeomorph T) b)} =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b
+
+exit=0 killed=None peak_rss_kb=4378192 secs=10 run=013-InspectAudit

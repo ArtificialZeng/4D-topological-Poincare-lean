@@ -1,0 +1,147 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:15:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.pairAttachingRegion_disjoint`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:22:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.pairAttachingRegion_off_side`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:90:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.pairAtlasMap_continuous`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:98:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.pairAtlasMap_surjective`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:109:33: error: Invalid field notation: Function `compactSpace` does not have a usable parameter of type `Function` for which to substitute `Z.lower_compact`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:109:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:110:57: error: Invalid field notation: Function `compactSpace` does not have a usable parameter of type `Function` for which to substitute `pairCarrier_isCompact
+  D k`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:110:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:150:71: error: invalid `▸` notation, expected result type of cast is 
+  b.1 ∈ pairAttachingRegion D k
+however, the equality 
+  Eq.symm h
+of type 
+  ↑p = D.baseMap b
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:158:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (b.1, ↑b.2).2
+in the target expression
+  1 ≤ ↑b.2
+
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : CancellingPresentation Z
+M : (k : Fin D.three) → PairLensModel D k
+k : Fin D.three
+b : ↑Z.lower × ↑unitInterval
+p : ↑(pairCarrier D k)
+h : (b.1, ↑b.2) = pairCoordinates D M k p
+⊢ 1 ≤ ↑b.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:162:38: error: Application type mismatch: The argument
+  h
+has type
+  (b.1, ↑b.2) = pairCoordinates D M k p
+but is expected to have type
+  b = ((pairCoordinates D M k p).1, 1)
+in the application
+  congrArg Prod.fst h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:194:42: error: linarith failed to find a contradiction
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : CancellingPresentation Z
+M : (k : Fin D.three) → PairLensModel D k
+k : Fin D.three
+p : ↑(pairCarrier D k)
+l : PairLens D k (M k).height := (modelOnPair D M k) p
+a✝ : (atlasCoordinates D M (Sum.inr ⟨k, p⟩)).2 < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:194:69: error: linarith failed to find a contradiction
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : CancellingPresentation Z
+M : (k : Fin D.three) → PairLensModel D k
+k : Fin D.three
+p : ↑(pairCarrier D k)
+l : PairLens D k (M k).height := (modelOnPair D M k) p
+a✝ :
+  1 + ((fun k => (M k).height) k) ⟨(atlasCoordinates D M (Sum.inr ⟨k, p⟩)).1, ⋯⟩ <
+    (atlasCoordinates D M (Sum.inr ⟨k, p⟩)).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:196:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:212:6: error: 'change' tactic failed, pattern
+  D.baseMap a = D.baseMap b ↔ (a.1, ↑a.2) = (b.1, ↑b.2)
+is not definitionally equal to target
+  ↑↑(pairAtlasMap D (Sum.inl a)) = ↑↑(pairAtlasMap D (Sum.inl b)) ↔
+    atlasLensCoordinates D M (Sum.inl a) = atlasLensCoordinates D M (Sum.inl b)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:218:15: error: Type mismatch
+  base_pair_kernel D M b.fst a b.snd
+has type
+  D.baseMap a = ↑b.snd ↔ (a.1, ↑a.2) = pairCoordinates D M b.fst b.snd
+but is expected to have type
+  ↑↑(pairAtlasMap D (Sum.inl a)) = ↑↑(pairAtlasMap D (Sum.inr b)) ↔
+    atlasLensCoordinates D M (Sum.inl a) = atlasLensCoordinates D M (Sum.inr b)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:221:67: error: Application type mismatch: The argument
+  Eq.symm h
+has type
+  ↑↑(pairAtlasMap D (Sum.inl b)) = ↑↑(pairAtlasMap D (Sum.inr a))
+but is expected to have type
+  D.baseMap b = ↑a.snd
+in the application
+  (base_pair_kernel D M a.fst b a.snd).mp (Eq.symm h)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:222:53: error: Application type mismatch: The argument
+  Eq.symm h
+has type
+  atlasLensCoordinates D M (Sum.inl b) = atlasLensCoordinates D M (Sum.inr a)
+but is expected to have type
+  (b.1, ↑b.2) = pairCoordinates D M a.fst a.snd
+in the application
+  (base_pair_kernel D M a.fst b a.snd).mpr (Eq.symm h)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CAssemble.lean:223:15: error: Type mismatch
+  pair_pair_kernel D M a.fst b.fst a.snd b.snd
+has type
+  ↑a.snd = ↑b.snd ↔ pairCoordinates D M a.fst a.snd = pairCoordinates D M b.fst b.snd
+but is expected to have type
+  ↑↑(pairAtlasMap D (Sum.inr a)) = ↑↑(pairAtlasMap D (Sum.inr b)) ↔
+    atlasLensCoordinates D M (Sum.inr a) = atlasLensCoordinates D M (Sum.inr b)
+
+exit=1 killed=None peak_rss_kb=4319808 secs=77 run=017-H6CAssemble

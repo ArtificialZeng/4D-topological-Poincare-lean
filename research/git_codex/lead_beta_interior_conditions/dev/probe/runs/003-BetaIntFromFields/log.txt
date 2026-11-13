@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:35:43: error: invalid `▸` notation, expected result type of cast is 
+  (⟨↑a.1, ⋯⟩, a.2) ∈ D.region 1 v
+however, the equality 
+  hx
+of type 
+  x = p
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:38:43: error: invalid `▸` notation, expected result type of cast is 
+  (⟨↑a.1, ⋯⟩, a.2) ∈ D.region 1 v
+however, the equality 
+  hy
+of type 
+  y = p
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:41:4: error: Type mismatch when assigning motive
+  let p := (⟨↑a.1, ⋯⟩, a.2);
+  fun y he =>
+  D.q (⟨↑a.1, ⋯⟩, a.2) = D.q y → (∀ (x y : FullHandle T), D.relation x y → (x = p ↔ y = p)) → (p = p ↔ y = p)
+has type
+  let p := (⟨↑a.1, ⋯⟩, a.2);
+  (y : FullHandle T) → Relation.EqvGen D.relation p y → Prop
+but is expected to have type
+  (a a_1 : FullHandle T) → Relation.EqvGen D.relation a a_1 → Prop
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:57:12: error(lean.unknownIdentifier): Unknown identifier `mem_sphere_zero_iff.mp`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:59:23: error(lean.unknownIdentifier): Unknown identifier `mem_sphere_zero_iff.mpr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:94:20: error(lean.unknownIdentifier): Unknown identifier `B.quotient_q.surjective`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:94:9: error: Tactic `rcases` failed: `x✝ : ?m.26` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:105:26: error(lean.unknownIdentifier): Unknown identifier `r`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:105:30: error(lean.unknownIdentifier): Unknown identifier `B.q`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:105:36: error(lean.unknownIdentifier): Unknown identifier `m`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:105:48: error(lean.unknownIdentifier): Unknown identifier `model_eq`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_beta_interior_conditions/dev/probe/BetaIntFromFields.lean:104:47: error: unsolved goals
+Y X : Type
+inst✝¹ : MetricSpace Y
+inst✝ : MetricSpace X
+q : C(X, Y)
+⊢ IsQuotientMap ⇑q
+
+exit=1 killed=None peak_rss_kb=4152544 secs=3 run=003-BetaIntFromFields

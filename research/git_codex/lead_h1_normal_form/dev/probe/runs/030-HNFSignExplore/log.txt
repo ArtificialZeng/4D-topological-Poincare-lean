@@ -1,0 +1,54 @@
+ContDiffOn.continuousOn_fderivWithin.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E}
+  {f : E → F} {n : ℕ∞ω} (h : ContDiffOn 𝕜 n f s) (hs : UniqueDiffOn 𝕜 s) (hn : 1 ≤ n) :
+  ContinuousOn (fderivWithin 𝕜 f s) s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignExplore.lean:6:7: error(lean.unknownIdentifier): Unknown constant `ContDiffOn.contDiffOn_fderivWithin`
+ContDiffOn.fderivWithin.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {m n : ℕ∞ω}
+  (hf : ContDiffOn 𝕜 n f s) (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) : ContDiffOn 𝕜 m (fderivWithin 𝕜 f s) s
+UniqueDiffWithinAt.prod.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] [ContinuousAdd F] [ContinuousConstSMul 𝕜 F] {x : E} {s : Set E} {y : F} {t : Set F}
+  (hs : UniqueDiffWithinAt 𝕜 s x) (ht : UniqueDiffWithinAt 𝕜 t y) : UniqueDiffWithinAt 𝕜 (s ×ˢ t) (x, y)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignExplore.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `uniqueDiffWithinAt_closedBall`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignExplore.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_thickening_of_dist_lt`
+Metric.mem_thickening_iff.{u} {δ : ℝ} {X : Type u} [PseudoMetricSpace X] {E : Set X} {x : X} :
+  x ∈ thickening δ E ↔ ∃ z ∈ E, dist x z < δ
+ContinuousOn.clm_apply.{u_1, u_2, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {X : Type u_5} [TopologicalSpace X] {f : X → E →L[𝕜] F} {g : X → E} {s : Set X} (hf : ContinuousOn f s)
+  (hg : ContinuousOn g s) : ContinuousOn (fun x => (f x) (g x)) s
+HasFDerivWithinAt.hasDerivWithinAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F]
+  [Module 𝕜 F] [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} {s : Set 𝕜} [ContinuousSMul 𝕜 F] {f' : 𝕜 →L[𝕜] F} :
+  HasFDerivWithinAt f f' s x → HasDerivWithinAt f (f' 1) s x
+HasFDerivWithinAt.comp_hasDerivWithinAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F}
+  (x : 𝕜) {s : Set 𝕜} {l : F → E} {l' : F →L[𝕜] E} {t : Set F} (hl : HasFDerivWithinAt l l' t (f x))
+  (hf : HasDerivWithinAt f f' s x) (hst : MapsTo f s t) : HasDerivWithinAt (l ∘ f) (l' f') s x
+HasFDerivWithinAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} {t : Set F} (hl : HasFDerivWithinAt l l' t (f x)) (hf : HasDerivAt f f' x)
+  (ht : ∀ᶠ (x' : 𝕜) in 𝓝 x, f x' ∈ t) : HasDerivAt (l ∘ f) (l' f') x
+HasDerivWithinAt.derivWithin.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} {s : Set 𝕜} (h : HasDerivWithinAt f f' s x)
+  (hxs : UniqueDiffWithinAt 𝕜 s x) : derivWithin f s x = f'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignExplore.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `strictMonoOn_of_derivWithin_pos`
+strictMonoOn_of_deriv_pos {D : Set ℝ} (hD : Convex ℝ D) {f : ℝ → ℝ} (hf : ContinuousOn f D)
+  (hf' : ∀ x ∈ interior D, 0 < deriv f x) : StrictMonoOn f D
+fderivWithin_comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} (x : E) {s : Set E} {g : F → G} {t : Set F} (hg : DifferentiableWithinAt 𝕜 g t (f x))
+  (hf : DifferentiableWithinAt 𝕜 f s x) (h : MapsTo f s t) (hxs : UniqueDiffWithinAt 𝕜 s x) :
+  fderivWithin 𝕜 (g ∘ f) s x = fderivWithin 𝕜 g t (f x) ∘SL fderivWithin 𝕜 f s x
+ContinuousOn.prodMk.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {f : α → β} {g : α → γ} {s : Set α} (hf : ContinuousOn f s)
+  (hg : ContinuousOn g s) : ContinuousOn (fun x => (f x, g x)) s
+IsCompact.prod.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} {t : Set Y}
+  (hs : IsCompact s) (ht : IsCompact t) : IsCompact (s ×ˢ t)
+Poincare4D.H1.Handle.HandleSiteR2.placement_ne_mixed {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  {N : Poincare4D.H1.NeatFrontier U X} {mode : Poincare4D.H1.Handle.Mode}
+  (S : Poincare4D.H1.Handle.HandleSiteR2 X N mode) (s : Poincare4D.H1.Handle.Side) :
+  S.placement ≠ Poincare4D.H1.Handle.Placement.mixed s
+
+exit=1 killed=None peak_rss_kb=4211152 secs=5 run=030-HNFSignExplore

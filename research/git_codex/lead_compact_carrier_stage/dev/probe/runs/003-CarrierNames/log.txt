@@ -1,0 +1,77 @@
+@OriginalRealization : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] → [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] → [T2Space P] → Opens P → Type
+@OriginalRealization.exhaustion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] → {U : Opens P} → OriginalRealization U → CompactExhaustion ↑(CappedCylinder ↑U)
+@OriginalRealization.exhaustion_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (self : OriginalRealization U) (n : ℕ),
+  self.exhaustion n = {x | self.function x ≤ self.inputs.level n}
+@OriginalRealization.point : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (self : OriginalRealization U) (n : ℕ)
+  (x : (stages self.inputs ⋯ ⋯ ⋯ ⋯ n).carrier),
+  self.realization (colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n x) = ↑((stages self.inputs ⋯ ⋯ ⋯ ⋯ n).homeo x)
+@CompactExhaustion.exists_superset_of_isCompact : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X)
+  {s : Set X}, IsCompact s → ∃ n, s ⊆ K n
+@stages : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+                [T2Space P] →
+                  (A : MorseInputs U g f₀ f₁) →
+                    ContMDiff NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g →
+                      (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+                          (∀ (x : ↥U), g ((top ↑U) x) = f₁ x) → (n : ℕ) → Stage U g (A.level n)
+@colimitInclusion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] →
+          {U : Opens P} →
+            {g : ↑(CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  (A : MorseInputs U g f₀ f₁) →
+                    (hg : ContMDiff NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g) →
+                      (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+                          (htop : ∀ (x : ↥U), g ((top ↑U) x) = f₁ x) →
+                            (n : ℕ) → (stages A hg hsub hbottom htop n).carrier → actualColimit A hg hsub hbottom htop
+@Homeomorph.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y), IsClosedEmbedding ⇑h
+@Continuous.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [CompactSpace X] [T2Space Y] {f : X → Y},
+  Continuous f → Injective f → IsClosedEmbedding f
+@Continuous.subtype_mk : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {p : X → Prop} {f : Y → X}, Continuous f → ∀ (hp : ∀ (x : Y), p (f x)), Continuous fun x => ⟨f x, ⋯⟩
+@continuous_subtype_val : ∀ {X : Type u_1} [inst : TopologicalSpace X] {p : X → Prop}, Continuous Subtype.val
+@Subtype.val_injective : ∀ {α : Sort u_1} {p : α → Prop}, Injective Subtype.val
+@IsClosedEmbedding.comp : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z],
+  IsClosedEmbedding g → IsClosedEmbedding f → IsClosedEmbedding (g ∘ f)
+def Poincare4D.CountableBufferedAttachments.stages : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+                [T2Space P] →
+                  (A : MorseInputs U g f₀ f₁) →
+                    ContMDiff NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g →
+                      (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+                          (∀ (x : ↥U), g ((top ↑U) x) = f₁ x) → (n : ℕ) → Stage U g (A.level n) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P]
+    A hg hsub hbottom htop n =>
+  Nat.rec (initial A) (fun n S => nextStage A hg hsub hbottom htop n S) n
+
+exit=0 killed=None peak_rss_kb=3809920 secs=12 run=003-CarrierNames

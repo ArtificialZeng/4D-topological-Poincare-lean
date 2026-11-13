@@ -1,0 +1,14 @@
+module
+import all PCJTransfer3
+import PCJJunctionUniform3
+import PCA2JunctionSmall
+import Lean
+open Lean Elab Command
+run_cmd do
+  let env := (← getEnv).setExporting false
+  for i in [0:env.header.moduleNames.size] do
+    if env.header.moduleNames[i]! == `PCJTransfer3 then
+      for n in env.header.moduleData[i]!.constNames do
+        if n.toString.endsWith "pcj_strip_formula3" then logInfo m!"GENERIC_PRIVATE_HELPER {n}"
+
+#check Poincare4D.ParentCollarLead.pcj_strip_formula3

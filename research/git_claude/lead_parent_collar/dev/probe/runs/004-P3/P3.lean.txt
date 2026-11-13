@@ -1,0 +1,14 @@
+import SmoothStageTargets
+import JunctionOpen
+open Poincare4D
+#print GlobalSelfPlumbing.Ambient
+#check @ThreeStageSmoothAtlas.cdisk
+#check @ThreeStageSmoothAtlas.jWC
+#check @FiniteCorrectedOuterMark.correctedMark
+#check @KinkyPlumbing.closedPlumbingHomeomorph
+#check @BoundaryPeriodicFamily.normalAngle
+#print BoundaryPeriodicFamily.normalAngle
+#check @FiniteKinkPorts.Outside
+#check @FiniteKinkPlumbing.outsideInclusion
+#check @FiniteOuterCoordinates.circleCoordinate
+#check @ThreeStageSmoothAtlas.compatOn

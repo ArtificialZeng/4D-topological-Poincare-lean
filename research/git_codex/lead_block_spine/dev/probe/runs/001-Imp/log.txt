@@ -1,0 +1,14 @@
+@Poincare4D.PlacementContract.BlockSpine : {n : ℕ} → (Fin n → Bool) → Type
+Poincare4D.ActualReembeddingContract.actualBlockMappingCylinderTarget : Prop
+@Poincare4D.ActualReembeddingContract.negativeFace_eq_raw : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Poincare4D.ActualReembeddingContract.negativeFace sign = Set.range (Poincare4D.FiniteKinkPlumbing.outerMark sign)
+@Poincare4D.FiniteKinkRetraction.strongDeformationRetractActualCore : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    DifferentialGeometry.Topology.Homotopy.StrongDeformationRetract
+      (Set.range ⇑(Poincare4D.FiniteKinkCore.coreDisk sign))
+@Poincare4D.FiniteKinkCore.coreDisk : {n : ℕ} →
+  (sign : Fin n → Bool) → C(↑(Poincare4D.FiniteKinkCore.SourceDisk n), Poincare4D.FiniteKinkPlumbing.Space sign)
+@Poincare4D.FiniteKinkBoundary.boundarySet : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkPlumbing.Space sign)
+
+exit=0 killed=None peak_rss_kb=3865200 secs=10 run=001-Imp

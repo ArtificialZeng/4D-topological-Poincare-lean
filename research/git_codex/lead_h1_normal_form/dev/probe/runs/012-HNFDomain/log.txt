@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:17:2: error: Type mismatch: After simplification, term
+  Convex.prod (convex_closedBall 0 40) (convex_closedBall 0 40)
+ has type
+  @Convex ℝ (Disk k × Disk (5 - k)) Real.semiring Real.partialOrder Prod.instAddCommMonoid Prod.instSMul
+    ({y | ‖y‖ ≤ 40} ×ˢ {y | ‖y‖ ≤ 40})
+but is expected to have type
+  @Convex ℝ (MS k) Real.semiring Real.partialOrder Prod.instAddCommMonoid Prod.instSMul {w | ‖w.1‖ ≤ 40 ∧ ‖w.2‖ ≤ 40}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:34:52: error(lean.invalidField): Invalid field `isLinearMap`: The environment does not contain `ContinuousLinearMap.isLinearMap`, so it is not possible to project the field `isLinearMap` from an expression
+  L
+of type `MS k →L[ℝ] ℝ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:40:16: error: Type mismatch
+  LT.lt.le ?m.169
+has type
+  ?m.167 ≤ ?m.168
+but is expected to have type
+  x✝ ∈ {w | 0 ≤ L w}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:55:4: error: 'change' tactic failed, pattern
+  0 < (HNFfc k) (t • v)
+is not definitionally equal to target
+  0 < fc (t • v)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:69:25: error: Application type mismatch: The argument
+  hp
+has type
+  0 < fc z
+but is expected to have type
+  0 < (HNFfc (5 - k) ∘SL ContinuousLinearMap.snd ℝ (Disk k) (Disk (5 - k))) (0, z)
+in the application
+  HNFhalf_unique k (HNFfc (5 - k) ∘SL ContinuousLinearMap.snd ℝ (Disk k) (Disk (5 - k))) (0, z) ?m.136 hz hp
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:73:25: error: Application type mismatch: The argument
+  hp
+has type
+  0 < fc x
+but is expected to have type
+  0 < (HNFfc k ∘SL ContinuousLinearMap.fst ℝ (Disk k) (Disk (5 - k))) (x, 0)
+in the application
+  HNFhalf_unique k (HNFfc k ∘SL ContinuousLinearMap.fst ℝ (Disk k) (Disk (5 - k))) (x, 0) hx ?m.210 hp
+
+exit=1 killed=None peak_rss_kb=4214160 secs=4 run=012-HNFDomain

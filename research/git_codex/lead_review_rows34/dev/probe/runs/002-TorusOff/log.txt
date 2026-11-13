@@ -1,0 +1,23 @@
+Poincare4D.ThreeStageMeridian.child_mem (T : LevelTree) (v : Vertex T 1) (q : FiniteKinkPlumbing.Space (T.sign 1 v))
+  (hq : q ∉ FiniteKinkRetraction.coreSet (T.sign 1 v)) :
+  (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) q ∈
+    ThreeStageMeridian.threeStagePrefix T \ ThreeStageMeridian.lowSpine T
+Poincare4D.ThreeStageMeridian.local_not_core {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (q : GlobalSelfPlumbing.LocalPatch (sign k)) (hy1 : (KinkyPlumbing.closedRealization (sign k) ⋯ q).1 ≠ 0)
+  (hy2 : (KinkyPlumbing.closedRealization (sign k) ⋯ q).2 ≠ 0) :
+  FiniteKinkPlumbing.localInclusion sign k q ∉ FiniteKinkRetraction.coreSet sign
+Poincare4D.ThreeStageMeridian.childTorPoint_mem (T : LevelTree) (v : Vertex T 1) (j : Fin (T.kinkCount 1 v))
+  (u : Circle × Circle) :
+  ThreeStageMeridian.childTorPoint T v j u ∈ ThreeStageMeridian.threeStagePrefix T \ ThreeStageMeridian.lowSpine T
+Circle : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_rows34/dev/probe/TorusOff.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Complex.abs`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_rows34/dev/probe/TorusOff.lean:20:28: error(lean.invalidField): Invalid field `_`: The environment does not contain `Prod._`, so it is not possible to project the field `_` from an expression
+  torusAmbient p
+of type
+  KinkyPlumbing.Plane × KinkyPlumbing.Plane
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_rows34/dev/probe/TorusOff.lean:20:28: error(lean.invalidField): Invalid field `_`: The environment does not contain `Prod._`, so it is not possible to project the field `_` from an expression
+  torusAmbient p
+of type
+  KinkyPlumbing.Plane × KinkyPlumbing.Plane
+
+exit=1 killed=None peak_rss_kb=3959792 secs=12 run=002-TorusOff

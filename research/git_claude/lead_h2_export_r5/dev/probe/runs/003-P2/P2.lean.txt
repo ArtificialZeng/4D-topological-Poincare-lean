@@ -1,0 +1,15 @@
+import TriadContractR51Target
+import H1Assembly
+import OneChunkTarget
+open Poincare4D DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+#check @IsCriticalPointAt
+#check @IsNondegenerateCriticalPointAt
+open CompactTriadInterface ProperCobordism NativeComparisonTransport OriginalCountableMorseDecomposition CountableBufferedAttachments in
+#check @sigNeg
+open CompactTriadInterface ProperCobordism NativeComparisonTransport OriginalCountableMorseDecomposition CountableBufferedAttachments in
+#check @chartHessianAt
+#check @H1.H1Output.chunk_between
+#print axioms H1.H1Output.chunk_between
+#check @CompactTriadInterface.zeroDisk
+#print CompactTriadInterface.Handle
+#print CompactTriadInterface.CollaredFace

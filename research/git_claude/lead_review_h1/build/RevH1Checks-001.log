@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:42:89: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:57:50: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:81:35: error: Ambiguous term
+  mem_sdiff
+Possible interpretations:
+  Filter.mem_sdiff : ?m.176 ∈ ?m.174 \ ?m.175 ↔ ∀ t ∈ ?m.175, ?m.176 ⊆ t → t ∈ ?m.174
+  
+  Set.mem_sdiff : ∀ (x : ?m.173), x ∈ ?m.174 \ ?m.175 ↔ x ∈ ?m.174 ∧ x ∉ ?m.175
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:83:32: error: Application type mismatch: The argument
+  lt_of_lt_of_le h1 hx
+has type
+  R.inputs.level a < R.function x
+but is expected to have type
+  x ∈ {x | R.inputs.level a < R.function x ∧ R.function x < R.inputs.level b}
+in the application
+  hb (lt_of_lt_of_le h1 hx)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:84:51: error: Type mismatch
+  hx
+has type
+  R.inputs.level b ≤ R.function x
+but is expected to have type
+  False
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:81:61: warning: This simp argument is unused:
+  not_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [originalTail, band, mem_sdiff, mem_ofPred_eq, not_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/source/RevH1Checks.lean:81:70: warning: This simp argument is unused:
+  not_lt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [originalTail, band, mem_sdiff, mem_ofPred_eq, not_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.H1.RevH1.improveTarget_of_h1Target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H1.RevH1.bottom_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.RevH1.top_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.RevH1.outside_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H1.RevH1.improveTarget_of_stageFree' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

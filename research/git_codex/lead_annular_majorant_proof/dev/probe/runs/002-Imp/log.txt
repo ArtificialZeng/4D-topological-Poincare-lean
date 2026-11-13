@@ -1,0 +1,22 @@
+annularMajorantTarget : Prop
+idealStepThree_holds : idealStepThreeTarget
+idealAmbientLocalization_holds : idealAmbientLocalizationTarget
+annularSaturation_holds : annularSaturationTarget
+fun {X Y X' Y'} [MetricSpace X] [MetricSpace Y] [MetricSpace X'] [MetricSpace Y'] [LocallyCompactSpace X] =>
+  majorantTransport_holds : ∀ {X Y X' Y' : Type} [inst : MetricSpace X] [inst_1 : MetricSpace Y]
+  [inst_2 : MetricSpace X'] [inst_3 : MetricSpace Y'] [LocallyCompactSpace X] (q : X → Y) (hs : X' ≃ₜ X) (ht : Y ≃ₜ Y')
+  (A : Set X), MajorantNearHomeomorphismRel q A → MajorantNearHomeomorphismRel (fun x => ht (q (hs x))) (⇑hs ⁻¹' A)
+@nearHomeomorphismRel_of_countableNull_of_starLike : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X]
+  [inst_1 : MetricSpace Y] (π : X → Y),
+  Continuous π →
+    ∀ [CompactSpace X] [CompactSpace Y],
+      Function.Surjective π →
+        (∀ (δ : ℝ), 0 < δ → (Poincare4D.LargeFiberValues π δ).Finite) →
+          (∀ (y : Y), (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y}))) →
+            ∀ {A : Set X},
+              IsClosed A → (∀ (y : Y), (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) → NearHomeomorphismRel π A
+idealStepTwo_holds : idealStepTwoTarget
+idealHoles_holds : idealHolesTarget
+idealStages_holds : idealStagesTarget
+
+exit=0 killed=None peak_rss_kb=3711504 secs=12 run=002-Imp

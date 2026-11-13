@@ -1,0 +1,20 @@
+import HNFStatements
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+open Set Filter Topology
+#check Homeomorph.toOpenPartialHomeomorph
+#check ContinuousLinearEquiv.unitsEquivAut
+#check ContinuousLinearEquiv.smulOfNeZero
+#check ContinuousLinearEquiv.smulOfUnit
+#check ContinuousLinearEquiv.smulRight
+#check hasDerivAt_iff_hasFDerivAt
+#check HasDerivAt.hasFDerivAt
+#check ContinuousLinearEquiv.toSpanNonzeroSingleton
+#check ContinuousLinearEquiv.toContinuousLinearMap_injective
+#check expNegInvGlue.le_one
+#check tendsto_atTop_mono
+#check tendsto_atBot_mono
+#check Filter.EventuallyLE.trans_tendsto
+#check Filter.Tendsto.congr'
+#check contDiff_infty
+#check ContDiff.differentiable
+#check HasDerivAt.clm_apply

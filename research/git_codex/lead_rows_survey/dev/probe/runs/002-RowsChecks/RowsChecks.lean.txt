@@ -1,0 +1,22 @@
+import OriginalRealizationTerminal
+
+#check @Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition
+#check @Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data
+#check @Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.point
+#check @Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.ends
+#check @Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion_eq
+#check @Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.attachingAt_original_point
+#check @Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.homeomorph_ends
+#check @Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph
+#check @Poincare4D.CountableBufferedAttachments.colimitInclusion_closedEmbedding
+#check @Poincare4D.CompactBlockStage.compactBlockStageTarget_holds
+#check @Poincare4D.CompactBlockStage.CompactBlockCharts.cofinal_K
+#check @Poincare4D.CompactBlockStage.CompactBlockCharts.stage_marked
+#check @Poincare4D.CompactBlockStage.actualBlockProductCore
+#check @Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds
+#check @Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds
+#check @Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs.homeomorph
+#check @Poincare4D.TopChainTerminal.OwnRealizationProduct
+#check @Poincare4D.TopChainTerminal.OwnRealizationBlockCharts
+#check @Poincare4D.TopChainTerminal.originalRealizationTerminal_holds
+#check @Poincare4D.TopChainTerminal.terminal_of_ownBlockCharts

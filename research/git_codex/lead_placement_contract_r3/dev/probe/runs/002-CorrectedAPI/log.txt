@@ -1,0 +1,20 @@
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type
+Poincare4D.CassonDesignRealization.ArbitraryTree.Windows.Window (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (height d : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) : Type
+Poincare4D.CassonDesignRealization.ArbitraryTree.Windows.coordinates
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (height d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) :
+  Poincare4D.CassonDesignRealization.ArbitraryTree.Windows.Window T height d v ≃ₜ
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (T.kinkCount d v)
+Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (d : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) :
+  C(Poincare4D.FiniteKinkPlumbing.Space (T.sign d v), Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)
+Poincare4D.CoreFramedTubeBridge.corrected_coherence {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ)
+  (childSign : (k : Fin n) → Fin (count k) → Bool) (k : Fin n) (a : Poincare4D.FiniteKinkPorts.OuterTorus (count k)) :
+  (Poincare4D.CoreFramedTubeBridge.childrenInclusion parentSign count childSign)
+      ⟨k, Poincare4D.FiniteCorrectedOuterMark.correctedMark (childSign k) a⟩ =
+    (Poincare4D.CoreFramedTubeBridge.parentInclusion parentSign count childSign)
+      ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap parentSign count k) a)
+
+exit=0 killed=None peak_rss_kb=4044688 secs=12 run=002-CorrectedAPI

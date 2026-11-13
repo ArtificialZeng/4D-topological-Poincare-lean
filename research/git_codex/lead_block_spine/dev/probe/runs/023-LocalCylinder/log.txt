@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/LocalCylinder.lean:113:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(Prod.swap (localCylinder t p)).2‖
+in the target expression
+  ‖(localCylinder t p).1‖ = (2 - ↑t) * ‖p.1‖ - 2 * (1 - ↑t) * normalRadius
+
+case inr
+t : ↑I
+p : KinkyPlumbing.Ambient
+hp : p ∈ localRim
+h : ‖p.1‖ ≤ ‖p.2‖
+hn :
+  ‖(Prod.swap (localCylinder t p)).1‖ = (2 - ↑t) * ‖(Prod.swap p).1‖ - 2 * (1 - ↑t) * normalRadius ∧
+    ‖(Prod.swap (localCylinder t p)).2‖ = ↑t * normalRadius
+hb : ‖p.1‖ = normalRadius
+⊢ ‖(localCylinder t p).1‖ = (2 - ↑t) * ‖p.1‖ - 2 * (1 - ↑t) * normalRadius
+
+exit=1 killed=None peak_rss_kb=3984592 secs=9 run=023-LocalCylinder

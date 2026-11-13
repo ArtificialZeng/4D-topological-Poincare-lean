@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:112:43: error: Application type mismatch: The argument
+  Disjoint.symm d23
+has type
+  Disjoint P3 P2
+but is expected to have type
+  ∀ ⦃a : ?m.963⦄, a ∈ ?m.964 → a ∉ ?m.965
+in the application
+  disjoint_left.mpr (Disjoint.symm d23)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:165:80: error: linarith failed to find a contradiction
+case inl.inr
+p : ↑DiagramSphere
+a b : ℝ
+y : ↑DiagramSphere
+hy : y ≠ p
+h : ‖↑(stereo p) y‖ = a
+hc : y ≠ p ∧ b < a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:165:80: error: linarith failed to find a contradiction
+case inr.inl.inl
+p : ↑DiagramSphere
+a b : ℝ
+y : ↑DiagramSphere
+hy : y ≠ p
+h : ‖↑(stereo p) y‖ = b
+hc : y ≠ p ∧ b < a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:193:29: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:185:56: error: linarith failed to find a contradiction
+F : C(↑DiagramSphere, ↑DiagramSphere)
+hs : Function.Surjective ⇑F
+hn : ∀ (δ : ℝ), 0 < δ → (LargeFiberValues (⇑F) δ).Finite
+hND : IsNowhereDense (SingularValues ⇑F)
+C : Set ↑DiagramSphere
+hC : IsClosed C
+hreg : Disjoint C (SingularValues ⇑F)
+p : ↑DiagramSphere
+hp : p ∈ C
+a b : ℝ
+hb : 0 ≤ b
+hwall : ∀ y ∈ SingularValues ⇑F, ‖↑(stereo p) y‖ ≠ a ∧ ‖↑(stereo p) y‖ ≠ b
+v : E4
+h1 : ‖v‖ < a
+h2 : v ∈ {b | a < ‖b‖} ∩ {b_1 | ‖b_1‖ < b}
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:190:15: error(lean.unknownIdentifier): Unknown identifier `hwall_dummy_absurd`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:192:56: error: linarith failed to find a contradiction
+F : C(↑DiagramSphere, ↑DiagramSphere)
+hs : Function.Surjective ⇑F
+hn : ∀ (δ : ℝ), 0 < δ → (LargeFiberValues (⇑F) δ).Finite
+hND : IsNowhereDense (SingularValues ⇑F)
+C : Set ↑DiagramSphere
+hC : IsClosed C
+hreg : Disjoint C (SingularValues ⇑F)
+p : ↑DiagramSphere
+hp : p ∈ C
+a b : ℝ
+hb : 0 ≤ b
+hwall : ∀ y ∈ SingularValues ⇑F, ‖↑(stereo p) y‖ ≠ a ∧ ‖↑(stereo p) y‖ ≠ b
+v : E4
+h1 : v ∈ {b | a < ‖b‖} ∩ {b_1 | ‖b_1‖ < b}
+h2 : b < ‖v‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:185:17: warning: This simp argument is unused:
+  inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [shell, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:185:24: warning: This simp argument is unused:
+  shell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:187:17: warning: This simp argument is unused:
+  inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [outer, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:187:24: warning: This simp argument is unused:
+  outer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:192:17: warning: This simp argument is unused:
+  shell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [outer, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:192:24: warning: This simp argument is unused:
+  outer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [shell, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:195:30: warning: This simp argument is unused:
+  inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [closedShell, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BandPreservation.lean:197:30: warning: This simp argument is unused:
+  outer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [closedShell, mem_ofPred_eq] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4161488 secs=5 run=006-BandPreservation

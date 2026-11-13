@@ -1,0 +1,1648 @@
+[
+  {
+    "name": "pcj_actual_uniform_packet3",
+    "file": "source/PCJTransfer3.lean",
+    "line": 24,
+    "calls": [
+      "pcjC",
+      "pcjConeY2",
+      "pcjCr",
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcjEta",
+      "pcjJetA2",
+      "pcjJetReg2",
+      "pcjJetReg2_apply",
+      "pcjLocalD2",
+      "pcjLocalJet2",
+      "pcjProfileLift2",
+      "pcjRegPoint",
+      "pcjStripD2",
+      "pcj_L_nonneg",
+      "pcj_active_ratio_gap2",
+      "pcj_cda_jPolarR2",
+      "pcj_constants",
+      "pcj_cr_bound",
+      "pcj_cutoff_bound",
+      "pcj_depth_le",
+      "pcj_depth_remainder2",
+      "pcj_effective_ratio",
+      "pcj_exists_strip_threshold2",
+      "pcj_fderiv_blend",
+      "pcj_joint_taylor2",
+      "pcj_joint_uniform2",
+      "pcj_local_error_bound2",
+      "pcj_local_jet_identity2",
+      "pcj_regDepth_le",
+      "pcj_regDepth_nonneg",
+      "pcj_regDepth_pos",
+      "pcj_strip_budget2",
+      "pcj_strip_coercive2",
+      "pcj_strip_formula3",
+      "pcj_weight_deriv2",
+      "pcj_weight_deriv_bound2"
+    ],
+    "eta_lines": [
+      {
+        "line": 25,
+        "text": "∃ η c p : ℝ, 0 < η ∧ η ≤ 1 / 32 ∧ 0 < c ∧ 0 < p ∧ p ≤ 1 ∧"
+      },
+      {
+        "line": 27,
+        "text": "IsProfile lam δ L κ → L ≤ c → κ ≤ c * η →"
+      },
+      {
+        "line": 28,
+        "text": "ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η) ∧"
+      },
+      {
+        "line": 29,
+        "text": "∀ q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}, ∀ v,"
+      },
+      {
+        "line": 30,
+        "text": "p / 16 * nsq v ≤ jPair p j (fderiv ℝ (jPolarR2 negative j lam η) q v) v := by"
+      },
+      {
+        "line": 71,
+        "text": "let η := min (r / 8) pcjEta"
+      },
+      {
+        "line": 72,
+        "text": "have hη : 0 < η := lt_min (by positivity) pcj_constants.1"
+      },
+      {
+        "line": 73,
+        "text": "have hη32 : η ≤ 1 / 32 := (min_le_right _ _).trans pcj_constants.2.1"
+      },
+      {
+        "line": 74,
+        "text": "have hηr : 2 * η < r := by have hh := min_le_left (r / 8) pcjEta; dsimp [η]; linarith"
+      },
+      {
+        "line": 75,
+        "text": "refine ⟨η, c, p, hη, hη32, hc, hp0, hp1, ?_⟩"
+      },
+      {
+        "line": 77,
+        "text": "have hkη : κ ≤ η := by nlinarith"
+      },
+      {
+        "line": 78,
+        "text": "have hNear : ∀ q ∈ jBoxR2 j δ ρ η,"
+      },
+      {
+        "line": 89,
+        "text": "have hGeom : ∀ q ∈ jBoxR2 j δ ρ η,"
+      },
+      {
+        "line": 96,
+        "text": "have hsmooth : ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η) := by"
+      },
+      {
+        "line": 98,
+        "text": "exact (pcj_cda_jPolarR2 negative j hη hδ hp (pcj_regDepth_pos hp hq)"
+      },
+      {
+        "line": 105,
+        "text": "let u := pcjCutoffT2 j lam η q"
+      },
+      {
+        "line": 109,
+        "text": "have hE := pcj_strip_budget2 ha (le_refl a) hcBudget hp hη hκ hq.1 hq.2"
+      },
+      {
+        "line": 112,
+        "text": "have hlocal := pcj_local_error_bound2 negative j hδ hη hp hε.le hBcut hκ hq.1 hq.2"
+      },
+      {
+        "line": 113,
+        "text": "(hGeom q hq.1).1 (hGeom q hq.1).2.2.1 (hCut η hη j q) v"
+      },
+      {
+        "line": 121,
+        "text": "have herror : |jPair p j (fderiv ℝ (jPolarR2 negative j lam η) q v - pcjStripD2 a j y t u v) v| ≤ p / 16 * nsq v := by"
+      },
+      {
+        "line": 122,
+        "text": "have hmod := pcj_strip_formula3 negative j lam η q hW v"
+      },
+      {
+        "line": 149,
+        "text": "let EL := fderiv ℝ (jLocalR2 negative j lam η) q v - A0"
+      },
+      {
+        "line": 151,
+        "text": "let EJ := jOut negative j q - jLocalR2 negative j lam η q - J"
+      },
+      {
+        "line": 185,
+        "text": "let φ := jCut η (q.1.re - jTau j)"
+      },
+      {
+        "line": 196,
+        "text": "· have hgap := pcj_active_ratio_gap2 hp hη hq.1 hq.2 hd hφ"
+      },
+      {
+        "line": 197,
+        "text": "have hcR : κ / η ≤ c := (div_le_iff₀ hη).2 hκ"
+      },
+      {
+        "line": 204,
+        "text": "have hLH : jLocalR2 negative j lam η q - pcjLocalJet2 negative j (q, W) = R • base := by"
+      },
+      {
+        "line": 212,
+        "text": "have hLHn : ‖jLocalR2 negative j lam η q - pcjLocalJet2 negative j (q, W)‖ ≤ c * W := by"
+      },
+      {
+        "line": 217,
+        "text": "(jLocalR2 negative j lam η q - pcjLocalJet2 negative j (q, W)) := by dsimp [EJ]; abel"
+      },
+      {
+        "line": 250,
+        "text": "have heVec : fderiv ℝ (jPolarR2 negative j lam η) q v - pcjStripD2 a j y t u v ="
+      },
+      {
+        "line": 252,
+        "text": "rw [pcj_fderiv_blend negative j hη hδ hp hW (hGeom q hq.1).1 (hGeom q hq.1).2.1, hmEq]"
+      },
+      {
+        "line": 256,
+        "text": "have hN : ‖fderiv ℝ (jPolarR2 negative j lam η) q v - pcjStripD2 a j y t u v‖ ≤"
+      },
+      {
+        "line": 281,
+        "text": "have hNB : ‖fderiv ℝ (jPolarR2 negative j lam η) q v - pcjStripD2 a j y t u v‖ ≤ (p / 64) * ‖v‖ :="
+      },
+      {
+        "line": 284,
+        "text": "_ ≤ 4 * ‖fderiv ℝ (jPolarR2 negative j lam η) q v - pcjStripD2 a j y t u v‖ * ‖v‖ := abs_jPair_le hp0.le hp1 j _ v"
+      },
+      {
+        "line": 289,
+        "text": "have hneg := neg_abs_le (jPair p j (fderiv ℝ (jPolarR2 negative j lam η) q v) v -"
+      }
+    ]
+  },
+  {
+    "name": "pcj_weight_deriv_bound2",
+    "file": "source/PCJWeight2.lean",
+    "line": 41,
+    "calls": [
+      "pcjConeY2",
+      "pcj_L_nonneg",
+      "pcj_depth_deriv_bound2",
+      "pcj_regDepth_pos",
+      "pcj_weight_deriv2"
+    ],
+    "eta_lines": [
+      {
+        "line": 41,
+        "text": "theorem pcj_weight_deriv_bound2 {j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ} (hδ : 0 < δ)"
+      },
+      {
+        "line": 42,
+        "text": "(hp : IsProfile lam δ L κ) {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_weight_deriv2",
+    "file": "source/PCJWeight2.lean",
+    "line": 10,
+    "calls": [
+      "pcjConeY2",
+      "pcj_cda_regDepth"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cda_regDepth",
+    "file": "source/PCJCutoff.lean",
+    "line": 49,
+    "calls": [
+      "pcj_contDiff_profile_norm"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_contDiff_profile_norm",
+    "file": "source/PCJCutoff.lean",
+    "line": 33,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjConeY2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_regDepth_pos",
+    "file": "source/PCJDomain.lean",
+    "line": 33,
+    "calls": [
+      "pcj_depth_le"
+    ],
+    "eta_lines": [
+      {
+        "line": 34,
+        "text": "{j : Bool} {ρ η : ℝ} {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) :"
+      }
+    ]
+  },
+  {
+    "name": "pcj_depth_le",
+    "file": "source/PCJDomain.lean",
+    "line": 28,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_depth_deriv_bound2",
+    "file": "source/PCJDepthControl2.lean",
+    "line": 33,
+    "calls": [
+      "pcjDepthT2",
+      "pcj_depth_ratio",
+      "pcj_depth_remainder2",
+      "pcj_regDepth_pos"
+    ],
+    "eta_lines": [
+      {
+        "line": 33,
+        "text": "theorem pcj_depth_deriv_bound2 {lam : ℝ → ℝ} {δ L κ ρ η : ℝ} {j : Bool} (hδ : 0 < δ)"
+      },
+      {
+        "line": 34,
+        "text": "(hp : IsProfile lam δ L κ) {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_depth_remainder2",
+    "file": "source/PCJDepthControl2.lean",
+    "line": 11,
+    "calls": [
+      "pcjDepthT2",
+      "pcj_fderiv_depth",
+      "pcj_lam_ratio",
+      "pcj_norm_fderiv_profile"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_norm_fderiv_profile",
+    "file": "source/PCJLowerBounds.lean",
+    "line": 15,
+    "calls": [
+      "pcj_L_nonneg"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_L_nonneg",
+    "file": "source/PCJLowerBounds.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_lam_ratio",
+    "file": "source/PCJLowerBounds.lean",
+    "line": 27,
+    "calls": [
+      "pcj_profile_nonneg"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_profile_nonneg",
+    "file": "source/PCJRegBounds.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_fderiv_depth",
+    "file": "source/PCJDepthDeriv.lean",
+    "line": 11,
+    "calls": [
+      "pcj_contDiff_profile_norm"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjDepthT2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 13,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_depth_ratio",
+    "file": "source/PCJDomain.lean",
+    "line": 42,
+    "calls": [
+      "pcj_depth_le",
+      "pcj_regDepth_pos"
+    ],
+    "eta_lines": [
+      {
+        "line": 43,
+        "text": "{j : Bool} {ρ η : ℝ} {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_strip_formula3",
+    "file": "source/PCJTransfer3.lean",
+    "line": 10,
+    "calls": [
+      "pcjConeY2",
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcjLocalD2",
+      "pcjSlope",
+      "pcjStripD2"
+    ],
+    "eta_lines": [
+      {
+        "line": 10,
+        "text": "private theorem pcj_strip_formula3 (negative j : Bool) (lam : ℝ → ℝ) (η : ℝ) (q : ℂ × ℂ)"
+      },
+      {
+        "line": 12,
+        "text": "pcjStripD2 (2 * jRL negative) j (pcjConeY2 j lam q) (pcjDepthT2 lam q) (pcjCutoffT2 j lam η q) v ="
+      },
+      {
+        "line": 13,
+        "text": "pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v +"
+      },
+      {
+        "line": 15,
+        "text": "(mB j v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v) +"
+      }
+    ]
+  },
+  {
+    "name": "pcjStripD2",
+    "file": "source/PCJStripModel2.lean",
+    "line": 41,
+    "calls": [
+      "pcjSlope"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjSlope",
+    "file": "source/PCJModel.lean",
+    "line": 12,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjLocalD2",
+    "file": "source/PCJLocalSubstitution2.lean",
+    "line": 52,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjCutoffT2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 16,
+    "calls": [
+      "pcjDepthT2"
+    ],
+    "eta_lines": [
+      {
+        "line": 16,
+        "text": "def pcjCutoffT2 (j : Bool) (lam : ℝ → ℝ) (η : ℝ) (q : ℂ × ℂ) : ℝ :="
+      },
+      {
+        "line": 17,
+        "text": "1 - jCut η (q.1.re - jTau j) * (1 - pcjDepthT2 lam q)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_strip_coercive2",
+    "file": "source/PCJStripModel2.lean",
+    "line": 47,
+    "calls": [
+      "pcjCr",
+      "pcjModelD",
+      "pcjStripD2",
+      "pcj_model_coercive"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_model_coercive",
+    "file": "source/PCJModelPair.lean",
+    "line": 50,
+    "calls": [
+      "pcjCr",
+      "pcjModelD",
+      "pcjSlope",
+      "pcj_slope_le"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_slope_le",
+    "file": "source/PCJModel.lean",
+    "line": 28,
+    "calls": [
+      "pcjSlope"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjModelD",
+    "file": "source/PCJModelPair.lean",
+    "line": 45,
+    "calls": [
+      "pcjCr",
+      "pcjSlope"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjCr",
+    "file": "source/PCJModelPair.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_strip_budget2",
+    "file": "source/PCJStripModel2.lean",
+    "line": 27,
+    "calls": [
+      "pcjConeY2",
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcj_strip_mismatch2"
+    ],
+    "eta_lines": [
+      {
+        "line": 28,
+        "text": "(hc : c * (A + 2) * jB ≤ 1 / 16) {j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ}"
+      },
+      {
+        "line": 29,
+        "text": "(hp : IsProfile lam δ L κ) (hη : 0 < η) (hκ : κ ≤ c * η)"
+      },
+      {
+        "line": 30,
+        "text": "{q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0) :"
+      },
+      {
+        "line": 31,
+        "text": "|(pcjCutoffT2 j lam η q - pcjDepthT2 lam q) * pcjConeY2 j lam q *"
+      },
+      {
+        "line": 36,
+        "text": "_ ≤ (κ / η) * (A + 2) * jB := pcj_strip_mismatch2 ha hA hp hη hq hi"
+      },
+      {
+        "line": 37,
+        "text": "_ ≤ c * (A + 2) * jB := by gcongr; exact (div_le_iff₀ hη).2 hκ"
+      }
+    ]
+  },
+  {
+    "name": "pcj_strip_mismatch2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 76,
+    "calls": [
+      "pcjConeY2",
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcj_active_ratio_gap2",
+      "pcj_kappa_nonneg"
+    ],
+    "eta_lines": [
+      {
+        "line": 77,
+        "text": "{j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ} (hp : IsProfile lam δ L κ)"
+      },
+      {
+        "line": 78,
+        "text": "(hη : 0 < η) {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0) :"
+      },
+      {
+        "line": 79,
+        "text": "|(pcjCutoffT2 j lam η q - pcjDepthT2 lam q) * pcjConeY2 j lam q *"
+      },
+      {
+        "line": 81,
+        "text": "(κ / η) * (A + 2) * jB := by"
+      },
+      {
+        "line": 88,
+        "text": "by_cases hφ : jCut η (q.1.re - jTau j) = 1"
+      },
+      {
+        "line": 89,
+        "text": "· have he : pcjCutoffT2 j lam η q - pcjDepthT2 lam q = 0 := by"
+      },
+      {
+        "line": 96,
+        "text": "have hg := pcj_active_ratio_gap2 hp hη hq hi hd hφ"
+      },
+      {
+        "line": 108,
+        "text": "_ ≤ ((κ / η) * 1) * (A + 2) * jB := by gcongr"
+      }
+    ]
+  },
+  {
+    "name": "pcj_kappa_nonneg",
+    "file": "source/PCJRegBounds.lean",
+    "line": 16,
+    "calls": [
+      "pcj_profile_nonneg"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_active_ratio_gap2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 42,
+    "calls": [
+      "pcjConeY2",
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcj_active_width2",
+      "pcj_depth_ratio",
+      "pcj_kappa_nonneg",
+      "pcj_regDepth_le",
+      "pcj_regDepth_pos"
+    ],
+    "eta_lines": [
+      {
+        "line": 42,
+        "text": "theorem pcj_active_ratio_gap2 {j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ}"
+      },
+      {
+        "line": 43,
+        "text": "(hp : IsProfile lam δ L κ) (hη : 0 < η) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 44,
+        "text": "(hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0)"
+      },
+      {
+        "line": 45,
+        "text": "(hd : stD (pcjConeY2 j lam q) ≠ 0) (hφ : jCut η (q.1.re - jTau j) ≠ 1) :"
+      },
+      {
+        "line": 46,
+        "text": "0 ≤ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ∧"
+      },
+      {
+        "line": 47,
+        "text": "pcjCutoffT2 j lam η q - pcjDepthT2 lam q ≤ κ / η := by"
+      },
+      {
+        "line": 49,
+        "text": "have hηW := pcj_active_width2 hp hη hq hd hφ"
+      },
+      {
+        "line": 51,
+        "text": "have hφ0 : 0 ≤ jCut η (q.1.re - jTau j) := Real.smoothTransition.nonneg _"
+      },
+      {
+        "line": 52,
+        "text": "have hφ1 : jCut η (q.1.re - jTau j) ≤ 1 := Real.smoothTransition.le_one _"
+      },
+      {
+        "line": 56,
+        "text": "have hgap : 1 - pcjDepthT2 lam q ≤ κ / η := by"
+      },
+      {
+        "line": 62,
+        "text": "apply (div_le_div_iff₀ hW hη).2"
+      },
+      {
+        "line": 64,
+        "text": "_ ≤ κ * η := mul_le_mul_of_nonneg_right (by linarith : regDepth lam (-q.1.im) q.2 - -q.1.im ≤ κ) hη.le"
+      },
+      {
+        "line": 65,
+        "text": "_ ≤ _ := mul_le_mul_of_nonneg_left hηW hk"
+      },
+      {
+        "line": 66,
+        "text": "have he : pcjCutoffT2 j lam η q - pcjDepthT2 lam q ="
+      },
+      {
+        "line": 67,
+        "text": "(1 - jCut η (q.1.re - jTau j)) * (1 - pcjDepthT2 lam q) := by"
+      }
+    ]
+  },
+  {
+    "name": "pcj_regDepth_le",
+    "file": "source/PCJRegBounds.lean",
+    "line": 19,
+    "calls": [
+      "pcj_kappa_nonneg",
+      "pcj_profile_nonneg"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_active_width2",
+    "file": "source/PCJStripBounds2.lean",
+    "line": 20,
+    "calls": [
+      "pcjConeY2",
+      "pcj_jCut_core",
+      "pcj_regDepth_pos"
+    ],
+    "eta_lines": [
+      {
+        "line": 20,
+        "text": "theorem pcj_active_width2 {j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ}"
+      },
+      {
+        "line": 21,
+        "text": "(hp : IsProfile lam δ L κ) (hη : 0 < η) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 22,
+        "text": "(hq : q ∈ jBoxR2 j δ ρ η) (hd : stD (pcjConeY2 j lam q) ≠ 0)"
+      },
+      {
+        "line": 23,
+        "text": "(hφ : jCut η (q.1.re - jTau j) ≠ 1) : η ≤ regDepth lam (-q.1.im) q.2 := by"
+      },
+      {
+        "line": 26,
+        "text": "have hx : η / 2 < |q.1.re - jTau j| := by"
+      },
+      {
+        "line": 28,
+        "text": "exact hφ (pcj_jCut_core hη (not_lt.mp h))"
+      }
+    ]
+  },
+  {
+    "name": "pcj_jCut_core",
+    "file": "source/PCJCutoff.lean",
+    "line": 11,
+    "calls": [],
+    "eta_lines": [
+      {
+        "line": 11,
+        "text": "theorem pcj_jCut_core {η X : ℝ} (hη : 0 < η) (hX : |X| ≤ η / 2) : jCut η X = 1 := by"
+      },
+      {
+        "line": 13,
+        "text": "change 1 ≤ 2 - 2 * |X| / η"
+      },
+      {
+        "line": 14,
+        "text": "have hd : 2 * |X| / η ≤ 1 := (div_le_one hη).2 (by linarith)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_regDepth_nonneg",
+    "file": "source/PCJDomain.lean",
+    "line": 25,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_jet_identity2",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 33,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetReg2_apply",
+      "pcjLocalJet2"
+    ],
+    "eta_lines": [
+      {
+        "line": 33,
+        "text": "theorem pcj_local_jet_identity2 (negative j : Bool) (lam : ℝ → ℝ) (η : ℝ) (q : ℂ × ℂ) :"
+      },
+      {
+        "line": 34,
+        "text": "jLocalR2 negative j lam η q ="
+      },
+      {
+        "line": 36,
+        "text": "((⟨(1 - jCut η (q.1.re - jTau j)) * (regDepth lam (-q.1.im) q.2 + q.1.im), 0⟩ : ℂ), 0) := by"
+      }
+    ]
+  },
+  {
+    "name": "pcjLocalJet2",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 28,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetReg2",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 11,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetDelta2",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 24,
+    "calls": [
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetReg2_apply",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 18,
+    "calls": [
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_error_bound2",
+    "file": "source/PCJLocalSubstitution2.lean",
+    "line": 73,
+    "calls": [
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcjJetA2",
+      "pcjLocalD2",
+      "pcjLocalJet2",
+      "pcjProfileLift2",
+      "pcjRegPoint",
+      "pcj_L_nonneg",
+      "pcj_cutoff_cost",
+      "pcj_depth_deriv_bound2",
+      "pcj_depth_remainder2",
+      "pcj_local_error_identity2",
+      "pcj_regDepth_pos"
+    ],
+    "eta_lines": [
+      {
+        "line": 73,
+        "text": "theorem pcj_local_error_bound2 (negative j : Bool) {lam : ℝ → ℝ} {δ L κ ρ η ε c B : ℝ}"
+      },
+      {
+        "line": 74,
+        "text": "(hδ : 0 < δ) (hη : 0 < η) (hp : IsProfile lam δ L κ) (hε : 0 ≤ ε) (hB : 0 ≤ B)"
+      },
+      {
+        "line": 75,
+        "text": "(hκ : κ ≤ c * η) {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0)"
+      },
+      {
+        "line": 78,
+        "text": "(hcut : ‖fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η)"
+      },
+      {
+        "line": 80,
+        "text": "‖fderiv ℝ (jLocalR2 negative j lam η) q v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v‖ ≤"
+      },
+      {
+        "line": 84,
+        "text": "have hphi0 : 0 ≤ jCut η (q.1.re - jTau j) := Real.smoothTransition.nonneg _"
+      },
+      {
+        "line": 85,
+        "text": "have hphi1 : jCut η (q.1.re - jTau j) ≤ 1 := Real.smoothTransition.le_one _"
+      },
+      {
+        "line": 87,
+        "text": "have hcost := pcj_cutoff_cost hp hη hB hκ j q v hi hcut"
+      },
+      {
+        "line": 88,
+        "text": "have hprof : |jCut η (q.1.re - jTau j) *"
+      },
+      {
+        "line": 92,
+        "text": "have hs : |-jCut η (q.1.re - jTau j) *"
+      },
+      {
+        "line": 95,
+        "text": "fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v| ≤"
+      },
+      {
+        "line": 98,
+        "text": "(-(jCut η (q.1.re - jTau j) * (fderiv ℝ (fun p : ℂ × ℂ => regDepth lam (-p.1.im) p.2) q v + pcjDepthT2 lam q * v.1.im)))"
+      },
+      {
+        "line": 99,
+        "text": "(-((regDepth lam (-q.1.im) q.2 - -q.1.im) * fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v))"
+      },
+      {
+        "line": 107,
+        "text": "rw [pcj_local_error_identity2 negative j hδ hη hp hW hg]"
+      },
+      {
+        "line": 111,
+        "text": "‖(-jCut η (q.1.re - jTau j) * (fderiv ℝ (fun p : ℂ × ℂ => regDepth lam (-p.1.im) p.2) q v + pcjDepthT2 lam q * v.1.im) -"
+      },
+      {
+        "line": 112,
+        "text": "(regDepth lam (-q.1.im) q.2 - -q.1.im) * fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v) •"
+      }
+    ]
+  },
+  {
+    "name": "pcj_local_error_identity2",
+    "file": "source/PCJLocalSubstitution2.lean",
+    "line": 57,
+    "calls": [
+      "pcjCutoffT2",
+      "pcjDepthT2",
+      "pcjJetA2",
+      "pcjJetA2_apply",
+      "pcjLocalD2",
+      "pcjLocalJet2",
+      "pcjProfileLift2",
+      "pcjRegPoint",
+      "pcj_fderiv_local_substitution2",
+      "pcj_fderiv_lowering"
+    ],
+    "eta_lines": [
+      {
+        "line": 57,
+        "text": "theorem pcj_local_error_identity2 (negative j : Bool) {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 58,
+        "text": "(hδ : 0 < δ) (hη : 0 < η) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 60,
+        "text": "fderiv ℝ (jLocalR2 negative j lam η) q v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v ="
+      },
+      {
+        "line": 63,
+        "text": "(-jCut η (q.1.re - jTau j) *"
+      },
+      {
+        "line": 66,
+        "text": "fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v) • (((1 : ℂ), 0) : ℂ × ℂ) := by"
+      },
+      {
+        "line": 67,
+        "text": "rw [pcj_fderiv_local_substitution2 negative j hδ hη hp hW hg,"
+      },
+      {
+        "line": 68,
+        "text": "pcj_fderiv_lowering hη hδ hp hW, sub_apply, pcjJetA2_apply]"
+      }
+    ]
+  },
+  {
+    "name": "pcj_fderiv_lowering",
+    "file": "source/PCJDeriv.lean",
+    "line": 28,
+    "calls": [
+      "pcjLowering",
+      "pcj_cda_regDepth",
+      "pcj_contDiff_jCut"
+    ],
+    "eta_lines": [
+      {
+        "line": 28,
+        "text": "theorem pcj_fderiv_lowering {j : Bool} {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 29,
+        "text": "(hη : 0 < η) (hδ : 0 < δ) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 31,
+        "text": "fderiv ℝ (pcjLowering j lam η) q v ="
+      },
+      {
+        "line": 32,
+        "text": "jCut η (q.1.re - jTau j) *"
+      },
+      {
+        "line": 35,
+        "text": "fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v := by"
+      },
+      {
+        "line": 36,
+        "text": "have hc : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q :="
+      },
+      {
+        "line": 37,
+        "text": "(pcj_contDiff_jCut hη).contDiffAt.comp q (contDiff_re_fst.contDiffAt.sub contDiffAt_const)"
+      },
+      {
+        "line": 44,
+        "text": "change fderiv ℝ (pcjLowering j lam η) q v = _ at hx"
+      }
+    ]
+  },
+  {
+    "name": "pcj_contDiff_jCut",
+    "file": "source/PCJCutoff.lean",
+    "line": 18,
+    "calls": [
+      "pcj_jCut_core"
+    ],
+    "eta_lines": [
+      {
+        "line": 18,
+        "text": "theorem pcj_contDiff_jCut {η : ℝ} (hη : 0 < η) : ContDiff ℝ ∞ (jCut η) := by"
+      },
+      {
+        "line": 23,
+        "text": "have he : (fun _ : ℝ => (1 : ℝ)) =ᶠ[𝓝 0] jCut η := by"
+      },
+      {
+        "line": 24,
+        "text": "have hn : {x : ℝ | |x| < η / 2} ∈ 𝓝 (0 : ℝ) := by"
+      },
+      {
+        "line": 26,
+        "text": "simpa using half_pos hη"
+      },
+      {
+        "line": 28,
+        "text": "exact (pcj_jCut_core hη hx.le).symm"
+      },
+      {
+        "line": 31,
+        "text": "(contDiffAt_const.sub ((contDiffAt_const.mul (contDiffAt_id.abs hX)).div_const η))"
+      }
+    ]
+  },
+  {
+    "name": "pcjLowering",
+    "file": "source/PCJDeriv.lean",
+    "line": 25,
+    "calls": [],
+    "eta_lines": [
+      {
+        "line": 25,
+        "text": "def pcjLowering (j : Bool) (lam : ℝ → ℝ) (η : ℝ) (q : ℂ × ℂ) : ℝ :="
+      },
+      {
+        "line": 26,
+        "text": "jCut η (q.1.re - jTau j) * (regDepth lam (-q.1.im) q.2 - -q.1.im)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_fderiv_local_substitution2",
+    "file": "source/PCJLocalSubstitution2.lean",
+    "line": 20,
+    "calls": [
+      "pcjJetReg2",
+      "pcjJetReg2_apply",
+      "pcjLocalJet2",
+      "pcjLowering",
+      "pcjProfileLift2",
+      "pcjRegPoint",
+      "pcj_cda_local_jet2",
+      "pcj_cda_regDepth",
+      "pcj_contDiff_jCut",
+      "pcj_local_substitution2"
+    ],
+    "eta_lines": [
+      {
+        "line": 20,
+        "text": "theorem pcj_fderiv_local_substitution2 (negative j : Bool) {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 21,
+        "text": "(hδ : 0 < δ) (hη : 0 < η) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 23,
+        "text": "fderiv ℝ (jLocalR2 negative j lam η) q v ="
+      },
+      {
+        "line": 27,
+        "text": "fderiv ℝ (pcjLowering j lam η) q v) • (((1 : ℂ), 0) : ℂ × ℂ) := by"
+      },
+      {
+        "line": 39,
+        "text": "have hphi : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q :="
+      },
+      {
+        "line": 40,
+        "text": "(pcj_contDiff_jCut hη).contDiffAt.comp q (contDiff_re_fst.contDiffAt.sub contDiffAt_const)"
+      },
+      {
+        "line": 41,
+        "text": "have hLow : ContDiffAt ℝ ∞ (pcjLowering j lam η) q := by"
+      },
+      {
+        "line": 48,
+        "text": "(regDepth lam (-p.1.im) p.2 + p.1.im - pcjLowering j lam η p) • (((1 : ℂ), 0) : ℂ × ℂ)) _ q at hd"
+      }
+    ]
+  },
+  {
+    "name": "pcj_local_substitution2",
+    "file": "source/PCJLocalSubstitution2.lean",
+    "line": 11,
+    "calls": [
+      "pcjLocalJet2",
+      "pcjLowering",
+      "pcjProfileLift2",
+      "pcj_local_jet_identity2"
+    ],
+    "eta_lines": [
+      {
+        "line": 11,
+        "text": "theorem pcj_local_substitution2 (negative j : Bool) (lam : ℝ → ℝ) (η : ℝ) :"
+      },
+      {
+        "line": 12,
+        "text": "jLocalR2 negative j lam η = fun q => pcjLocalJet2 negative j (pcjProfileLift2 lam q) +"
+      },
+      {
+        "line": 13,
+        "text": "(regDepth lam (-q.1.im) q.2 + q.1.im - pcjLowering j lam η q) • (((1 : ℂ), 0) : ℂ × ℂ) := by"
+      }
+    ]
+  },
+  {
+    "name": "pcjProfileLift2",
+    "file": "source/PCJDepthControl2.lean",
+    "line": 50,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cda_local_jet2",
+    "file": "source/PCJLocalJet2.lean",
+    "line": 44,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetReg2",
+      "pcjLocalJet2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjRegPoint",
+    "file": "source/PCJRegBounds.lean",
+    "line": 33,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetA2_apply",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 24,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetNormal2",
+      "pcjJetNormal2_apply",
+      "pcjJetReg2",
+      "pcjJetReg2_apply"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetNormal2_apply",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 16,
+    "calls": [
+      "pcjJetNormal2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetNormal2",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetA2",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 21,
+    "calls": [
+      "pcjJetNormal2",
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cutoff_cost",
+    "file": "source/PCJCutoffBounds.lean",
+    "line": 47,
+    "calls": [
+      "pcj_depth_le",
+      "pcj_kappa_nonneg",
+      "pcj_regDepth_le"
+    ],
+    "eta_lines": [
+      {
+        "line": 47,
+        "text": "theorem pcj_cutoff_cost {lam : ℝ → ℝ} {δ L κ η c B : ℝ}"
+      },
+      {
+        "line": 48,
+        "text": "(hp : IsProfile lam δ L κ) (hη : 0 < η) (hB : 0 ≤ B)"
+      },
+      {
+        "line": 49,
+        "text": "(hκ : κ ≤ c * η) (j : Bool) (q v : ℂ × ℂ) (hi : q.1.im ≤ 0)"
+      },
+      {
+        "line": 50,
+        "text": "(hcut : ‖fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η) :"
+      },
+      {
+        "line": 52,
+        "text": "fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v| ≤ 2 * B * c * ‖v‖ := by"
+      },
+      {
+        "line": 58,
+        "text": "have hcost : κ * (2 * B / η) ≤ 2 * B * c := by"
+      },
+      {
+        "line": 60,
+        "text": "_ ≤ (c * η) * (2 * B / η) := mul_le_mul_of_nonneg_right hκ (by positivity)"
+      },
+      {
+        "line": 61,
+        "text": "_ = 2 * B * c := by field_simp [hη.ne']"
+      },
+      {
+        "line": 62,
+        "text": "have hop : |fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q v| ≤"
+      },
+      {
+        "line": 63,
+        "text": "‖fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q‖ * ‖v‖ := by"
+      },
+      {
+        "line": 65,
+        "text": "(fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q).le_opNorm v"
+      },
+      {
+        "line": 68,
+        "text": "_ ≤ κ * (‖fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q‖ * ‖v‖) := by"
+      },
+      {
+        "line": 70,
+        "text": "_ ≤ κ * ((2 * B / η) * ‖v‖) := mul_le_mul_of_nonneg_left"
+      },
+      {
+        "line": 72,
+        "text": "_ = (κ * (2 * B / η)) * ‖v‖ := by ring"
+      }
+    ]
+  },
+  {
+    "name": "pcj_joint_uniform2",
+    "file": "source/PCJLocalUniform2.lean",
+    "line": 67,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetReg2",
+      "pcjLocalJet2",
+      "pcj_local_uniform2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_uniform2",
+    "file": "source/PCJLocalUniform2.lean",
+    "line": 21,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetGood2",
+      "pcjJetReg2",
+      "pcjJetReg2_apply",
+      "pcjLocalJet2",
+      "pcj_cdo_jet2",
+      "pcj_isOpen_jetGood2",
+      "pcj_local_slice_deriv2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_slice_deriv2",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 65,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetDelta2",
+      "pcjJetNormal2",
+      "pcjJetReg2",
+      "pcjJetReg2_apply",
+      "pcjLocalJet2",
+      "pcj_delta_slice_deriv2",
+      "pcj_local_jet_decompose2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_jet_decompose2",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 33,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetNormal2",
+      "pcjJetNormal2_apply",
+      "pcjJetReg2",
+      "pcjLocalJet2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_delta_slice_deriv2",
+    "file": "source/PCJLocalSlice2.lean",
+    "line": 41,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetReg2",
+      "pcjJetReg2_apply"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_isOpen_jetGood2",
+    "file": "source/PCJLocalUniform2.lean",
+    "line": 13,
+    "calls": [
+      "pcjJetGood2",
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetGood2",
+    "file": "source/PCJLocalUniform2.lean",
+    "line": 10,
+    "calls": [
+      "pcjJetReg2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cdo_jet2",
+    "file": "source/PCJLocalUniform2.lean",
+    "line": 16,
+    "calls": [
+      "pcjJetGood2",
+      "pcjLocalJet2",
+      "pcj_cda_local_jet2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_joint_taylor2",
+    "file": "source/PCJJointTaylor2.lean",
+    "line": 31,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetB2",
+      "pcjJetReg2",
+      "pcjLocalJet2",
+      "pcj_cda_local_jet2",
+      "pcj_jet_difference2",
+      "pcj_local_jet_slice2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_local_jet_slice2",
+    "file": "source/PCJJointTaylor2.lean",
+    "line": 13,
+    "calls": [
+      "pcjJetDelta2",
+      "pcjJetReg2",
+      "pcjJetReg2_apply",
+      "pcjLocalJet2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_jet_difference2",
+    "file": "source/PCJJointTaylor2.lean",
+    "line": 21,
+    "calls": [
+      "pcjJetA2",
+      "pcjJetA2_apply",
+      "pcjJetB2",
+      "pcj_joint_uniform2"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjJetB2",
+    "file": "source/PCJJointTaylor2.lean",
+    "line": 10,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_fderiv_blend",
+    "file": "source/PCJDeriv.lean",
+    "line": 11,
+    "calls": [
+      "pcjRegPoint",
+      "pcj_cda_jLocalR2",
+      "pcj_cda_jWeightR"
+    ],
+    "eta_lines": [
+      {
+        "line": 11,
+        "text": "theorem pcj_fderiv_blend (negative j : Bool) {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 12,
+        "text": "(hη : 0 < η) (hδ : 0 < δ) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 15,
+        "text": "fderiv ℝ (jPolarR2 negative j lam η) q ="
+      },
+      {
+        "line": 16,
+        "text": "fderiv ℝ (jLocalR2 negative j lam η) q +"
+      },
+      {
+        "line": 17,
+        "text": "(jWeightR j lam q • (fderiv ℝ (jOut negative j) q - fderiv ℝ (jLocalR2 negative j lam η) q) +"
+      },
+      {
+        "line": 18,
+        "text": "(fderiv ℝ (jWeightR j lam) q).smulRight (jOut negative j q - jLocalR2 negative j lam η q)) := by"
+      },
+      {
+        "line": 19,
+        "text": "have hl := (pcj_cda_jLocalR2 negative j hη hδ hp hW hg).differentiableAt (by simp)"
+      }
+    ]
+  },
+  {
+    "name": "pcj_cda_jWeightR",
+    "file": "source/PCJCutoff.lean",
+    "line": 62,
+    "calls": [
+      "pcj_cda_regDepth"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cda_jLocalR2",
+    "file": "source/PCJSmooth.lean",
+    "line": 50,
+    "calls": [
+      "pcjRegPoint",
+      "pcj_cda_jLocalR",
+      "pcj_cda_regDepth",
+      "pcj_contDiff_jCut"
+    ],
+    "eta_lines": [
+      {
+        "line": 50,
+        "text": "theorem pcj_cda_jLocalR2 (negative j : Bool) {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 51,
+        "text": "(hη : 0 < η) (hδ : 0 < δ) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 53,
+        "text": "ContDiffAt ℝ ∞ (jLocalR2 negative j lam η) q := by"
+      },
+      {
+        "line": 55,
+        "text": "have hc : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q :="
+      },
+      {
+        "line": 56,
+        "text": "(pcj_contDiff_jCut hη).contDiffAt.comp q"
+      }
+    ]
+  },
+  {
+    "name": "pcj_cda_jLocalR",
+    "file": "source/PCJSmooth.lean",
+    "line": 17,
+    "calls": [
+      "pcjRegPoint",
+      "pcj_cda_regDepth",
+      "pcj_cda_regPoint",
+      "pcj_jBase_regPoint"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_jBase_regPoint",
+    "file": "source/PCJSmooth.lean",
+    "line": 11,
+    "calls": [
+      "pcjRegPoint"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cda_regPoint",
+    "file": "source/PCJRegBounds.lean",
+    "line": 36,
+    "calls": [
+      "pcjRegPoint",
+      "pcj_cda_regDepth"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_exists_strip_threshold2",
+    "file": "source/PCJStripModel2.lean",
+    "line": 11,
+    "calls": [
+      "pcjC",
+      "pcj_constants"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_constants",
+    "file": "source/PCJDomain.lean",
+    "line": 16,
+    "calls": [
+      "pcjC",
+      "pcjEta"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjEta",
+    "file": "source/PCJDomain.lean",
+    "line": 12,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcjC",
+    "file": "source/PCJDomain.lean",
+    "line": 14,
+    "calls": [],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_effective_ratio",
+    "file": "source/PCJLowerBounds.lean",
+    "line": 67,
+    "calls": [
+      "pcj_depth_ratio"
+    ],
+    "eta_lines": [
+      {
+        "line": 67,
+        "text": "theorem pcj_effective_ratio {j : Bool} {lam : ℝ → ℝ} {δ L κ ρ η : ℝ}"
+      },
+      {
+        "line": 68,
+        "text": "(hp : IsProfile lam δ L κ) {q : ℂ × ℂ} (hq : q ∈ jBoxR2 j δ ρ η) (hi : q.1.im ≤ 0) :"
+      },
+      {
+        "line": 69,
+        "text": "0 ≤ 1 - jCut η (q.1.re - jTau j) * (1 - (-q.1.im) / regDepth lam (-q.1.im) q.2) ∧"
+      },
+      {
+        "line": 70,
+        "text": "1 - jCut η (q.1.re - jTau j) * (1 - (-q.1.im) / regDepth lam (-q.1.im) q.2) ≤ 1 := by"
+      },
+      {
+        "line": 72,
+        "text": "have hφ0 : 0 ≤ jCut η (q.1.re - jTau j) := Real.smoothTransition.nonneg _"
+      },
+      {
+        "line": 73,
+        "text": "have hφ1 : jCut η (q.1.re - jTau j) ≤ 1 := Real.smoothTransition.le_one _"
+      }
+    ]
+  },
+  {
+    "name": "pcj_cutoff_bound",
+    "file": "source/PCJCutoffBounds.lean",
+    "line": 11,
+    "calls": [],
+    "eta_lines": [
+      {
+        "line": 11,
+        "text": "theorem pcj_cutoff_bound : ∃ B : ℝ, 0 ≤ B ∧ ∀ (η : ℝ), 0 < η → ∀ (j : Bool) (q : ℂ × ℂ),"
+      },
+      {
+        "line": 12,
+        "text": "‖fderiv ℝ (fun p : ℂ × ℂ => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η := by"
+      },
+      {
+        "line": 21,
+        "text": "intro η hη j q"
+      },
+      {
+        "line": 25,
+        "text": "have harg : |(2 - 2 * |p.1.re - jTau j| / η) - (2 - 2 * |q.1.re - jTau j| / η)| ≤"
+      },
+      {
+        "line": 26,
+        "text": "(2 / η) * ‖p - q‖ := by"
+      },
+      {
+        "line": 27,
+        "text": "have he : (2 - 2 * |p.1.re - jTau j| / η) - (2 - 2 * |q.1.re - jTau j| / η) ="
+      },
+      {
+        "line": 28,
+        "text": "(2 / η) * (|q.1.re - jTau j| - |p.1.re - jTau j|) := by ring"
+      },
+      {
+        "line": 29,
+        "text": "rw [he, abs_mul, abs_of_pos (div_pos (by norm_num) hη)]"
+      },
+      {
+        "line": 36,
+        "text": "change |jCut η (p.1.re - jTau j) - jCut η (q.1.re - jTau j)| ≤ _"
+      },
+      {
+        "line": 38,
+        "text": "_ ≤ B * |(2 - 2 * |p.1.re - jTau j| / η) - (2 - 2 * |q.1.re - jTau j| / η)| := by"
+      },
+      {
+        "line": 39,
+        "text": "have ht := hlip.dist_le_mul (2 - 2 * |p.1.re - jTau j| / η) (2 - 2 * |q.1.re - jTau j| / η)"
+      },
+      {
+        "line": 40,
+        "text": "change |jCut η (p.1.re - jTau j) - jCut η (q.1.re - jTau j)| ≤"
+      },
+      {
+        "line": 41,
+        "text": "B * |(2 - 2 * |p.1.re - jTau j| / η) - (2 - 2 * |q.1.re - jTau j| / η)| at ht"
+      },
+      {
+        "line": 43,
+        "text": "_ ≤ B * ((2 / η) * ‖p - q‖) := mul_le_mul_of_nonneg_left harg hB"
+      },
+      {
+        "line": 44,
+        "text": "_ = (2 * B / η) * ‖p - q‖ := by ring"
+      }
+    ]
+  },
+  {
+    "name": "pcj_cr_bound",
+    "file": "source/PCJModelPair.lean",
+    "line": 14,
+    "calls": [
+      "pcjCr"
+    ],
+    "eta_lines": []
+  },
+  {
+    "name": "pcj_cda_jPolarR2",
+    "file": "source/PCJSmooth.lean",
+    "line": 64,
+    "calls": [
+      "pcjRegPoint",
+      "pcj_cda_jLocalR2",
+      "pcj_cda_jWeightR"
+    ],
+    "eta_lines": [
+      {
+        "line": 64,
+        "text": "theorem pcj_cda_jPolarR2 (negative j : Bool) {lam : ℝ → ℝ} {δ L κ η : ℝ}"
+      },
+      {
+        "line": 65,
+        "text": "(hη : 0 < η) (hδ : 0 < δ) (hp : IsProfile lam δ L κ) {q : ℂ × ℂ}"
+      },
+      {
+        "line": 67,
+        "text": "(hb : q ∈ goodB j) : ContDiffAt ℝ ∞ (jPolarR2 negative j lam η) q := by"
+      },
+      {
+        "line": 68,
+        "text": "have hl := pcj_cda_jLocalR2 negative j hη hδ hp hW hg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+import HTP2RadialInChart
+import ProductEndHorizontalSeed
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+#check BoundarylessManifold.isInteriorPoint
+#check Poincare4D.NativeEndHorizontalSeed.horizontalLift_smoothAt
+#check ContinuousLinearMap.IsInvertible.self_apply_inverse
+#check mfderiv_fst

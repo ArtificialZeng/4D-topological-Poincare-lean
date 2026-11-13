@@ -1,0 +1,38 @@
+All four deliverables are done, and every official build exited 0 on its first attempt. The original theorem is still incomplete: no handle move is built, and none of improvements 2–5 is proved. What is proved is a set of reductions.
+
+**1. `SPEC.md` — done.** For each of I2–I5 it gives Freedman's handle operation, the page and line, and the one shared sub-statement. I could not find `freedman1982.txt` anywhere I can read, so the page/line references and paraphrases come from the frozen SPEC of `lead_h1_exchanges`, which the reviewer had checked against the text.
+
+**2. `source/H1HandleTarget.lean` — frozen** (`build/H1HandleTarget-001.json`, exit 0).
+- **`handleNeatTarget U mode`** (open) covers attaching and subtracting. Its explicit hypotheses are:
+  - k = 1 or 2;
+  - a smooth embedded core disk whose boundary sphere lies in the tail's frontier and crosses it transversally;
+  - the disk lies in one of three places: the interior of `W U` away from the bottom and the cap, or as a half-handle along the bottom `V` or the top `V'`.
+- **Its conclusion** is a closed tail with a new `NeatFrontier` that equals the old tail outside the support `O`, plus cocores and two strata-preserving deformation retractions of the region between the old and new frontiers. The retractions are what let the invariants be read off afterwards; without them any neat set equal to the old one outside `O` would count as a result.
+- **Batches:** it handles a batch of disjoint handles at once, and the support only has to be some open set containing the cores. The band constraint enters through the support `O ⊆ band R a b`.
+- **Framing** is not a hypothesis. Whoever proves the leaf chooses it, because none of the five invariants depends on it. That departs from your list, so please confirm.
+- **The four improvement statements:** each improvement's own geometry is a separate statement, built from `AfterBatch` and `improvementGeometry`:
+  - `i2Geometry`, `i3Geometry` and `i5Geometry` are frozen and open.
+  - `i4Geometry` is only a candidate. If Freedman's subtracted 2-handles can attach along `V'` rather than the frontier, they are not covered and the statement may be too narrow (SPEC §4.3). I could not settle this without the text.
+  - Inside I3 and I5, the transversality and disk-embedding steps are still open.
+
+**3. Reductions and sanity checks — proved.**
+- `H1HandleReduce` (`build/H1HandleReduce-001.json`, exit 0):
+  - Subtracting handles follows from attaching them, applied to the closed complement.
+  - `improveTarget R 1`, `2`, `3` and `4` each follow from `handleNeatTarget U .attach` plus the matching `i2`–`i5Geometry`.
+  - `improveTargets_of_handle` combines these with I1 to give all five improvement targets. I did not write the final step to `H1Target` as one theorem because it needs the I1 imports; it is a short corollary.
+- `H1HandleSanity` (`build/H1HandleSanity-001.json`, exit 0):
+  - **Honest instance:** an empty batch always has a result.
+  - **Rejected variant:** dropping "the support contains the cores" is refuted. This only holds conditionally (as soon as one handle site exists), because no site is constructed.
+
+**4. Audit and reports — done.**
+- The audit `build/H1HandleAudit-001.json` exited 0. All checks passed, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, `admit` or other forbidden construct.
+- `REPORT.md` gives sizes for workers:
+  - **`handleNeatTarget`:** XL. Split it into HA1 (the smooth neat-frontier part, L, suitable for a weaker prover) and HA2 (the retractions and cocores, L–XL).
+  - **The geometry statements:** I2 is L; I3, I4 and I5 are XL, and they need someone who knows Freedman's argument.
+  - **Order:** HA1, then HA2, then I2. Do not assign I4 until the §4.3 question is decided.
+
+One boundary slip: one probe output was briefly written to `/tmp/r1.txt` and deleted at once. Nothing else outside the task directory was written.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/HANDOFF.md`
+
+[cost_usd=4.228486999999999 is_error=False]

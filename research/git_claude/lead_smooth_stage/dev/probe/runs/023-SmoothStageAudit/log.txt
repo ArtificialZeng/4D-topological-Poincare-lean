@@ -1,0 +1,32 @@
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.stageBaseTarget
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.singleSeamRoundingTarget
+OPEN_TARGET_DEF Poincare4D.SmoothStageLead.smoothStageTarget
+RECORD Poincare4D.SmoothStageLead.StageBase FIELDS [ι, chart, off_seams, cover, reads, compat, canon]
+RECORD Poincare4D.SmoothStageLead.SeamCollar FIELDS [ε,
+ ε_pos,
+ ε_lt,
+ Γ,
+ periodic,
+ inj,
+ emb,
+ seam,
+ off_seams,
+ off_others,
+ child,
+ child_interior,
+ parent,
+ boundary,
+ parentChart,
+ parentChart_source,
+ parentChart_apply,
+ parentChart_base,
+ childChart,
+ childChart_source,
+ childChart_apply,
+ childChart_base]
+RECORD Poincare4D.SmoothStageLead.RoundedSeam FIELDS [ι, chart, cover, off_others, reads, compat, base]
+SMOOTH_STAGE_OWNED 278; THEOREMS 160; CLOSURE 81612; AXIOMS #[propext, Quot.sound, Classical.choice]
+FREEZE_SAFE_CLOSURE_STD3_PASS; REDUCTION_PROVED_AT_FROZEN_TYPE; THREE_OPEN_TARGET_DEFS
+SMOOTH_STAGE_NOT_CONSTRUCTED; ORIGINAL_POINCARE_THEOREM_INCOMPLETE
+
+exit=0 killed=None peak_rss_kb=4736640 secs=16 run=023-SmoothStageAudit

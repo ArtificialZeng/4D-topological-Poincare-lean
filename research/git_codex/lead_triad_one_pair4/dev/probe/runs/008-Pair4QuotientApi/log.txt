@@ -1,0 +1,29 @@
+Quot.eq.{u_3} {α : Type u_3} {r : α → α → Prop} {x y : α} : Quot.mk r x = Quot.mk r y ↔ Relation.EqvGen r x y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Quot.exact`
+Relation.EqvGen.rec.{u_1} {α : Type u_1} {r : α → α → Prop} {motive : (a a_1 : α) → Relation.EqvGen r a a_1 → Prop}
+  (rel : ∀ (x y : α) (a : r x y), motive x y ⋯) (refl : ∀ (x : α), motive x x ⋯)
+  (symm : ∀ (x y : α) (a : Relation.EqvGen r x y), motive x y a → motive y x ⋯)
+  (trans :
+    ∀ (x y z : α) (a : Relation.EqvGen r x y) (a_1 : Relation.EqvGen r y z),
+      motive x y a → motive y z a_1 → motive x z ⋯)
+  {a✝ a✝¹ : α} (t : Relation.EqvGen r a✝ a✝¹) : motive a✝ a✝¹ t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.isClosed_preimage`
+Topology.IsQuotientMap.isCoinducing.{u_3, u_4} {X : Type u_3} {Y : Type u_4} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (self : IsQuotientMap f) : IsCoinducing f
+Topology.IsCoinducing.isClosed_preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsCoinducing f) {s : Set Y} : IsClosed (f ⁻¹' s) ↔ IsClosed s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:9:7: error(lean.unknownIdentifier): Unknown constant `IsClosedMap.isClosedEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `isClosedMap_iff`
+isClosed_sum_iff.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set (X ⊕ Y)} :
+  IsClosed s ↔ IsClosed (Sum.inl ⁻¹' s) ∧ IsClosed (Sum.inr ⁻¹' s)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `isClosedEmbedding_iff_continuous_injective_isClosedMap`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:13:7: error(lean.unknownIdentifier): Unknown constant `IsClosedMap.isEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:14:7: error(lean.unknownIdentifier): Unknown constant `IsClosedMap.prodMap`
+Topology.IsClosedEmbedding.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsClosedEmbedding f) : IsClosedMap f
+isClosedMap_inl.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] : IsClosedMap Sum.inl
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `compactSpace_quot`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `compactSpace_quotient`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4QuotientApi.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `isClosedEmbedding_iff_isEmbedding_isClosed`
+
+exit=1 killed=None peak_rss_kb=3878448 secs=10 run=008-Pair4QuotientApi

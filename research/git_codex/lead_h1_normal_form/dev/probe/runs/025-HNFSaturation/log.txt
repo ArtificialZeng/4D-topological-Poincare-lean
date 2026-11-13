@@ -1,0 +1,8 @@
+intervalIntegral.integral_congr.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
+  {μ : MeasureTheory.Measure ℝ} {a b : ℝ} (h : EqOn f g (uIcc a b)) :
+  ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] (c : E) : ∫ (x : ℝ) in a..b, c = (b - a) • c
+Set.mem_uIcc.{u_1} {α : Type u_1} [LinearOrder α] {a b c : α} : a ∈ uIcc b c ↔ b ≤ a ∧ a ≤ c ∨ c ≤ a ∧ a ≤ b
+
+exit=0 killed=None peak_rss_kb=4230832 secs=4 run=025-HNFSaturation

@@ -1,0 +1,22 @@
+OWNED Poincare4D.CompactCarrierStage.compactCarrierStageTarget._proof_2 AXIOMS #[propext, Classical.choice, Quot.sound]
+OWNED Poincare4D.CompactCarrierStage.compactCarrierStageTarget._proof_3 AXIOMS #[propext, Classical.choice, Quot.sound]
+OWNED Poincare4D.CompactCarrierStage.compactCarrierStageTarget AXIOMS #[propext, Classical.choice, Quot.sound]
+OWNED Poincare4D.CompactCarrierStage.compactCarrierStageTarget._proof_1 AXIOMS #[propext]
+OWNED Poincare4D.CompactCarrierStage.compactCarrierStageTarget_holds AXIOMS #[propext, Classical.choice, Quot.sound]
+OWNED_COUNT 5 CLOSURE_COUNT 55568 AXIOM_COUNT 3
+COMPACT_CARRIER_EXACT_TYPE_OWNED_SAFETY_STD3_CLOSURE_PASS
+def Poincare4D.CompactCarrierStage.compactCarrierStageTarget : Prop :=
+∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  (U : TopologicalSpace.Opens P) (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (Z : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  IsCompact Z →
+    ∃ n j,
+      Topology.IsClosedEmbedding j ∧
+        ∀ (z : ↑Z),
+          R.realization (Poincare4D.CountableBufferedAttachments.colimitInclusion R.inputs ⋯ ⋯ ⋯ ⋯ n (j z)) = ↑z
+'Poincare4D.CompactCarrierStage.compactCarrierStageTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4445456 secs=14 run=010-AuditCompactCarrier

@@ -1,0 +1,145 @@
+import H6CModelLens
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology Metric TopologicalSpace
+namespace Poincare4D.Section10H6
+open Section10Skeleton ProperCobordism RefGeometry
+
+theorem referenceBase_interior (z : Base) : z ∈ interior ReferenceBase ↔ ‖z.1‖ < 2 ∧ ‖z.2‖ < 2 := by
+  have hK : ReferenceBase = closedBall (0:E2) 2 ×ˢ closedBall (0:E2) 2 := by
+    ext z; simp [ReferenceBase,Metric.mem_closedBall,dist_zero_right]
+  rw [hK,interior_prod_eq,interior_closedBall _ (by norm_num : (2:ℝ) ≠ 0),
+    interior_closedBall _ (by norm_num : (2:ℝ) ≠ 0)]
+  simp only [mem_prod,Metric.mem_ball,dist_zero_right]
+
+theorem referenceHeight_zero_iff (z : ReferenceBase) : φstd z.val = 0 ↔ z.val ∉ interior ReferenceBase := by
+  rw [referenceBase_interior]
+  constructor
+  · intro h ⟨ha,hb⟩
+    have hp : 0 < min (2-‖z.val.1‖) (4-2*‖z.val.2‖) := lt_min (by linarith) (by linarith)
+    have hm := lt_of_lt_of_le hp (le_max_right 0 (min (2-‖z.val.1‖) (4-2*‖z.val.2‖)))
+    change 0 < φstd z.val at hm
+    rw [h] at hm
+    exact (lt_irrefl _ hm)
+  · intro h
+    by_contra hn
+    exact h (φstd_support z.val hn)
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] {U : Opens P} {Z : RelTriad U}
+variable (D : CancellingPresentation Z) (k : Fin D.three)
+
+def referenceCoordinate (x : Z.lower) : Base := by
+  classical
+  exact if hx : x ∈ pairAttachingRegion D k then (attachingHomeomorph D k ⟨x,hx⟩).val else 0
+
+theorem referenceCoordinate_on (x : pairAttachingRegion D k) :
+    referenceCoordinate D k x.val = (attachingHomeomorph D k x).val := by
+  unfold referenceCoordinate
+  rw [dite_eq_left x.property]
+
+theorem referenceCoordinate_continuousOn : ContinuousOn (referenceCoordinate D k) (pairAttachingRegion D k) := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  change Continuous (fun x : pairAttachingRegion D k => referenceCoordinate D k x.val)
+  have heq := funext (referenceCoordinate_on D k)
+  rw [heq]
+  exact continuous_subtype_val.comp (attachingHomeomorph D k).continuous
+
+theorem referenceCoordinate_injOn : InjOn (referenceCoordinate D k) (pairAttachingRegion D k) := by
+  intro x hx y hy h
+  rw [referenceCoordinate_on D k ⟨x,hx⟩,referenceCoordinate_on D k ⟨y,hy⟩] at h
+  exact congrArg Subtype.val ((attachingHomeomorph D k).injective (Subtype.ext h))
+
+def referenceAttach (x₀ : Z.lower) (z : Base) : Z.lower := by
+  classical
+  exact if hz : z ∈ ReferenceBase then ((attachingHomeomorph D k).symm ⟨z,hz⟩).val else x₀
+
+theorem referenceAttach_on (x₀ : Z.lower) (z : ReferenceBase) :
+    referenceAttach D k x₀ z.val = ((attachingHomeomorph D k).symm z).val := by
+  unfold referenceAttach
+  rw [dite_eq_left z.property]
+
+theorem referenceAttach_continuousOn (x₀ : Z.lower) :
+    ContinuousOn (referenceAttach D k x₀) ReferenceBase := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  change Continuous (fun z : ReferenceBase => referenceAttach D k x₀ z.val)
+  rw [funext (referenceAttach_on D k x₀)]
+  exact continuous_subtype_val.comp (attachingHomeomorph D k).symm.continuous
+
+theorem referenceAttach_injOn (x₀ : Z.lower) : InjOn (referenceAttach D k x₀) ReferenceBase := by
+  intro z hz w hw h
+  rw [referenceAttach_on D k x₀ ⟨z,hz⟩,referenceAttach_on D k x₀ ⟨w,hw⟩] at h
+  exact congrArg Subtype.val ((attachingHomeomorph D k).symm.injective (Subtype.ext h))
+
+def baseEuclidean : Euclidean4 ≃ₜ Base :=
+  (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := 2) (m := 2)).toHomeomorph
+
+variable [ChartedSpace Euclidean4 P]
+
+theorem attaching_interior_of_reference (c : TopCertificate Z) (x : pairAttachingRegion D k)
+    (hx : (attachingHomeomorph D k x).val ∈ interior ReferenceBase) :
+    x.val ∈ interior (pairAttachingRegion D k) := by
+  let V : Set Euclidean4 := baseEuclidean ⁻¹' interior ReferenceBase
+  let f : Euclidean4 → Z.lower := referenceAttach D k x.val ∘ baseEuclidean
+  have hV : IsOpen V := isOpen_interior.preimage baseEuclidean.continuous
+  have hf : ContinuousOn f V := (referenceAttach_continuousOn D k x.val).comp
+    baseEuclidean.continuous.continuousOn (fun y hy => interior_subset hy)
+  have hinj : InjOn f V := by
+    intro y hy z hz h
+    exact baseEuclidean.injective (referenceAttach_injOn D k x.val (interior_subset hy) (interior_subset hz) h)
+  have hside : ∀ y ∈ V, (f y).val ∉ Z.side := by
+    intro y hy
+    change (referenceAttach D k x.val (baseEuclidean y)).val ∉ Z.side
+    rw [referenceAttach_on D k x.val ⟨baseEuclidean y,interior_subset hy⟩]
+    exact pairAttachingRegion_off_side D k _
+  have hopen := revH6_lower_open_image Z c hV f hf hinj hside
+  have hmem : x.val ∈ f '' V := by
+    refine ⟨baseEuclidean.symm (attachingHomeomorph D k x).val,?_,?_⟩
+    · change baseEuclidean (baseEuclidean.symm _) ∈ _
+      rwa [Homeomorph.apply_symm_apply]
+    · change referenceAttach D k x.val (baseEuclidean (baseEuclidean.symm _)) = x.val
+      rw [Homeomorph.apply_symm_apply,referenceAttach_on D k x.val (attachingHomeomorph D k x),
+        Homeomorph.symm_apply_apply]
+  have hsub : f '' V ⊆ pairAttachingRegion D k := by
+    rintro y ⟨z,hz,rfl⟩
+    change referenceAttach D k x.val (baseEuclidean z) ∈ _
+    rw [referenceAttach_on D k x.val ⟨baseEuclidean z,interior_subset hz⟩]
+    exact ((attachingHomeomorph D k).symm _).property
+  exact interior_maximal hsub hopen hmem
+
+theorem reference_interior_of_attaching (c : TopCertificate Z) (x : pairAttachingRegion D k)
+    (hx : x.val ∈ interior (pairAttachingRegion D k)) :
+    (attachingHomeomorph D k x).val ∈ interior ReferenceBase := by
+  obtain ⟨e,hxe,_⟩ := c.lower_manifold x.val (pairAttachingRegion_off_side D k x)
+  let V : Set Euclidean4 := e.target ∩ e.symm ⁻¹' interior (pairAttachingRegion D k)
+  let g : Euclidean4 → Base := referenceCoordinate D k ∘ e.symm
+  have hV : IsOpen V := e.isOpen_inter_preimage_symm isOpen_interior
+  have hg : ContinuousOn g V := (referenceCoordinate_continuousOn D k).comp
+    (e.continuousOn_symm.mono inter_subset_left) (fun y hy => interior_subset hy.2)
+  have hinj : InjOn g V := by
+    intro y hy z hz h
+    exact e.symm.injOn hy.1 hz.1
+      (referenceCoordinate_injOn D k (interior_subset hy.2) (interior_subset hz.2) h)
+  have hdim : Module.finrank ℝ Euclidean4 = Module.finrank ℝ Base := by
+    simpa only using (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := 2) (m := 2)).toLinearEquiv.finrank_eq
+  have hopen := DifferentialGeometry.Topology.invariance_of_domain_isOpen_image_of_finrank_eq hdim hV hg hinj
+  have hmem : (attachingHomeomorph D k x).val ∈ g '' V := by
+    refine ⟨e x.val,⟨e.map_source hxe,?_⟩,?_⟩
+    · change e.symm (e x.val) ∈ _
+      rwa [e.left_inv hxe]
+    · change referenceCoordinate D k (e.symm (e x.val)) = _
+      rw [e.left_inv hxe,referenceCoordinate_on]
+  have hsub : g '' V ⊆ ReferenceBase := by
+    rintro y ⟨z,hz,rfl⟩
+    change referenceCoordinate D k (e.symm z) ∈ ReferenceBase
+    rw [referenceCoordinate_on D k ⟨e.symm z,interior_subset hz.2⟩]
+    exact (attachingHomeomorph D k _).property
+  exact interior_maximal hsub hopen hmem
+
+theorem actualLensHeight_zero_iff (c : TopCertificate Z) (x : pairAttachingRegion D k) :
+    actualLensHeight D k x = 0 ↔ x.val ∈ frontier (pairAttachingRegion D k) := by
+  change φstd (attachingHomeomorph D k x).val = 0 ↔ _
+  rw [referenceHeight_zero_iff,frontier, (pairAttachingRegion_closed D k).closure_eq]
+  change _ ↔ x.val ∈ pairAttachingRegion D k ∧ x.val ∉ interior (pairAttachingRegion D k)
+  simp only [x.property,true_and]
+  exact not_congr ⟨reference_interior_of_attaching D k c x,attaching_interior_of_reference D k c x⟩
+end Poincare4D.Section10H6

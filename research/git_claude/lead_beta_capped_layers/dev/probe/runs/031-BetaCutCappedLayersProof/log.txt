@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BetaCutCappedLayersProof.lean:24:49: error: Application type mismatch: The argument
+  h
+has type
+  B.q ↑w = B.q ↑w'
+but is expected to have type
+  B.sphereBetaLabel ↑w = B.sphereBetaLabel ↑w'
+in the application
+  congrArg (fun z => z) h
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BetaCutCappedLayersProof.lean:53:27: error(lean.unknownIdentifier): Unknown constant `OnePoint.range_coe`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BetaCutCappedLayersProof.lean:89:34: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Poincare4D.BetaLocalization.LayerCover.comap`, so it is not possible to project the field `comap` from an expression
+  roundCover ρ hρ1 hρ2
+of type `LayerCover E4`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/BetaCutCappedLayersProof.lean:26:51: error: unsolved goals
+L : FiniteBranchingPlumbingTower.LevelTree
+D : PlacementContract.SBDefiningData L
+B : ActualBetaDesign.BetaPresentation D
+Y : Type
+inst✝¹ : MetricSpace Y
+r : B.Space ≃ₜ Y
+X : Type
+inst✝ : MetricSpace X
+m : X ≃ₜ ↑D.Retained
+q : C(X, Y)
+hq : ∀ (x : X), q x = (ActualBetaDesign.realizedBetaMap B r) (m x)
+s : OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+t : B.SphereQuotient ≃ₜ ↑DiagramSphere
+C : Set ↑DiagramSphere
+hC : IsClosed C
+F : C(↑DiagramSphere, ↑DiagramSphere) := ActualBetaDesign.betaSphereMap B s t
+hnull : ∀ (δ : ℝ), 0 < δ → (LargeFiberValues (⇑F) δ).Finite
+hND : IsNowhereDense (SingularValues ⇑F)
+hreg : Disjoint C (SingularValues ⇑F)
+hcol : ∀ (x : ↑B.Interior), ↑x ∈ range ⇑B.collar → F (s ↑x) ∈ C
+hFdef : F = ActualBetaDesign.betaSphereMap B s t
+hFapp : ∀ (z : ↑DiagramSphere), F z = t (B.sphereQ (s.symm z))
+U : Set X := ⇑m ⁻¹' B.Interior
+hc : InteriorConditions q U
+hUdef : U = ⇑m ⁻¹' B.Interior
+ps : ↑DiagramSphere := s ∞
+hps : ps = s ∞
+pt : ↑DiagramSphere := F ps
+hinf : pt ∈ C
+hpt : pt = F ps
+hsurj : Function.Surjective ⇑F
+hfib0 : ∀ (z : ↑DiagramSphere), F z = pt → z = ps
+hfib : ⇑F ⁻¹' {pt}ᶜ = {ps}ᶜ
+a1 : ↑U ≃ₜ ↑B.Interior := m.subtype ⋯
+a2 : ↑B.Interior ≃ₜ ↑{∞}ᶜ := ⋯.toHomeomorph.trans (Homeomorph.setCongr ⋯)
+a3 : ↑{∞}ᶜ ≃ₜ ↑{ps}ᶜ := s.subtype ⋯
+a : ↑U ≃ₜ ↑{ps}ᶜ := a1.trans (a2.trans a3)
+ha : ∀ (x : ↑U), ↑(a x) = s ↑⟨m ↑x, ⋯⟩
+g : C(↑U, ↑(⇑q '' U)) := interiorMap q U
+hg : IsQuotientMap ⇑g
+hFq : IsQuotientMap ⇑F
+Fp : ↑{ps}ᶜ → { x // x ∈ {pt}ᶜ } := fun z => ⟨F ↑z, ⋯⟩
+hFp : IsQuotientMap Fp
+hh : IsQuotientMap (Fp ∘ ⇑a)
+hFa : ∀ (x : ↑U), F ↑(a x) = t (B.sphereQ ↑⟨m ↑x, ⋯⟩)
+hqx : ∀ (x : ↑U), q ↑x = r (B.q (m ↑x))
+hfibs : ∀ (x y : ↑U), g x = g y ↔ (Fp ∘ ⇑a) x = (Fp ∘ ⇑a) y
+e : ↑(⇑q '' U) ≃ₜ { x // x ∈ {pt}ᶜ }
+he : ∀ (x : ↑U), e (g x) = (Fp ∘ ⇑a) x
+hcomm : ∀ (x : ↑U), ↑(e (g x)) = F ↑(a x)
+φ : OpenPartialHomeomorph (↑DiagramSphere) E4 := stereo pt
+ψ0 : ↑{pt}ᶜ ≃ₜ E4 :=
+  (Homeomorph.setCongr ⋯).trans
+    (φ.toHomeomorphSourceTarget.trans ((Homeomorph.setCongr ⋯).trans (Homeomorph.Set.univ E4)))
+hψ0 : ∀ (z : ↑{pt}ᶜ), ψ0 z = ↑φ ↑z
+ψ : ↑(⇑q '' U) ≃ₜ E4 := e.trans ψ0
+N : Set ℝ := (fun y => ‖↑φ y‖) '' SingularValues ⇑F
+hN : N.Countable
+ρ : ℕ → ℝ
+hρN : ∀ (n : ℕ), ρ n ∉ N
+hρ1 : ∀ (n : ℕ), ↑n + 1 < ρ n
+hρ2 : ∀ (n : ℕ), ρ n < ↑n + 2
+⊢ Nonempty (InteriorLayers q U (⇑m ⁻¹' range ⇑B.collar))
+
+exit=1 killed=None peak_rss_kb=4207248 secs=6 run=031-BetaCutCappedLayersProof

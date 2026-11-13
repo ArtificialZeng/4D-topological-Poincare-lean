@@ -1,0 +1,52 @@
+IsCompact.inter_left.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (ht : IsCompact t) (hs : IsClosed s) :
+  IsCompact (s ∩ t)
+IsCompact.inter_right.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t) :
+  IsCompact (s ∩ t)
+IsCompact.image_of_continuousOn.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {f : X → Y} (hs : IsCompact s) (hf : ContinuousOn f s) : IsCompact (f '' s)
+ContMDiffOn.continuousOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : WithTop ℕ∞} (hf : ContMDiffOn I I' n f s) : ContinuousOn f s
+isClosed_iUnion_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsClosed (s i)) : IsClosed (⋃ i, s i)
+isClosed_le.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsClosed {b | f b ≤ g b}
+contDiff_norm_sq.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {n : WithTop ℕ∞} : ContDiff ℝ n fun x => ‖x‖ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/dev/probe/HMNeatCheck.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `hasFDerivAt_norm_sq`
+fderiv_norm_sq.{u_3} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] :
+  (fderiv ℝ fun x => ‖x‖ ^ 2) = 2 • ⇑(innerSL ℝ)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/dev/probe/HMNeatCheck.lean:11:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.fderiv`
+HasFDerivAt.hasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : 𝕜 →L[𝕜] F} :
+  HasFDerivAt f f' x → HasDerivAt f (f' 1) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/dev/probe/HMNeatCheck.lean:13:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.hasDerivAt_smul_const`
+HasFDerivAt.clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E}
+  {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {u : E → G}
+  {u' : E →L[𝕜] G} (hc : HasFDerivAt c c' x) (hu : HasFDerivAt u u' x) :
+  HasFDerivAt (fun y => (c y) (u y)) (c x ∘SL u' + c'.flip (u x)) x
+DifferentiableAt.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {x : E} (h : DifferentiableAt 𝕜 f x) : HasFDerivAt f (fderiv 𝕜 f x) x
+HasDerivAt.comp_hasFDerivAt.{u, w, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type w} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {h₂ : 𝕜' → 𝕜'} {h₂' : 𝕜'}
+  {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x : E) (hh : HasDerivAt h₂ h₂' (f x)) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (h₂ ∘ f) (h₂' • f') x
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+HasFDerivAt.unique.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul 𝕜 E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] [ContinuousAdd F] [ContinuousSMul 𝕜 F] {f : E → F} {f' f₁' : E →L[𝕜] F} {x : E} [T2Space F]
+  (h₀ : HasFDerivAt f f' x) (h₁ : HasFDerivAt f f₁' x) : f' = f₁'
+hasFDerivAt_id.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E] [Module 𝕜 E]
+  [TopologicalSpace E] (x : E) : HasFDerivAt id (ContinuousLinearMap.id 𝕜 E) x
+ContinuousLinearMap.fst.{u_1, u_2, u_3} (R : Type u_1) [Semiring R] (M₁ : Type u_2) [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R M₁] (M₂ : Type u_3) [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] :
+  M₁ × M₂ →L[R] M₁
+
+exit=1 killed=None peak_rss_kb=4083744 secs=3 run=005-HMNeatCheck
+

@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAField.lean:21:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HAUnadaptedTube.right_inv`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAField.lean:26:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HAUnadaptedTube.inv_mem`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAField.lean:41:45: error: unsolved goals
+case e_4
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+hu : UniqueMDiff[modelRegion S.placement S.k]
+ht :
+  ContMDiffOn 𝓘(ℝ, MS S.k).tangent nativeModel.tangent ∞
+    (tangentMapWithin 𝓘(ℝ, MS S.k) nativeModel T.tube (modelRegion S.placement S.k))
+    (Bundle.TotalSpace.proj ⁻¹' modelRegion S.placement S.k)
+hr : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, MS S.k).tangent ∞ fun u => ⟨u, (u.1, 0)⟩
+hc :
+  ContMDiffOn nativeModel nativeModel.tangent ∞
+    (tangentMapWithin 𝓘(ℝ, MS S.k) nativeModel T.tube (modelRegion S.placement S.k) ∘ (fun u => ⟨u, (u.1, 0)⟩) ∘ T.inv)
+    (T.tube '' modelOpen S.placement S.k)
+w : ↑(W U)
+hw : w ∈ T.tube '' modelOpen S.placement S.k
+hi : T.tube (T.inv w) = w
+⊢ w = T.tube (T.inv w)
+
+exit=1 killed=None peak_rss_kb=4274640 secs=5 run=025-HTAField

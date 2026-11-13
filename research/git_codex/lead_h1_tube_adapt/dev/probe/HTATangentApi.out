@@ -1,0 +1,25 @@
+def Poincare4D.NativeFlow.TangentToEnds.{u_1} : {P : Type u_1} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      (U : TopologicalSpace.Opens P) →
+        ((z : ↑(ProperCobordism.CappedCylinder ↑U)) →
+            TangentSpace ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) z) →
+          Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] U V =>
+  ∀ z ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ∪ Set.range ⇑(ProperCobordism.top ↑U),
+    (NormedSpace.fromTangentSpace (BoundaryCompatibleSeed.height U z))
+        ((mfderiv% (BoundaryCompatibleSeed.height U) z) (V z)) =
+      0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTATangentApi.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `NativeFlow.isMIntegralCurve_const`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTATangentApi.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Manifold.IsMIntegralCurve.const`
+Poincare4D.H1.Handle.ha_bottom_range {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : TopologicalSpace.Opens P} (q : P) (w : ↑(Section10Skeleton.W U)) (hq : (ProperCobordism.bottom ↑U) q = w)
+  (v : TangentSpace NativeComparisonTransport.nativeModel w) (hv : (mfderiv% (H1.Handle.haHeight U) w) v = 0) :
+  v ∈ Set.range ⇑(mfderiv% ⇑(ProperCobordism.bottom ↑U) q)
+Poincare4D.H1.Handle.ha_top_range {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : TopologicalSpace.Opens P} (q : ↥U) (w : ↑(Section10Skeleton.W U)) (hq : (ProperCobordism.top ↑U) q = w)
+  (v : TangentSpace NativeComparisonTransport.nativeModel w) (hv : (mfderiv% (H1.Handle.haHeight U) w) v = 0) :
+  v ∈ Set.range ⇑((mfderiv% fun x => (ProperCobordism.top ↑U) x) q)
+
+exit=1 killed=None peak_rss_kb=4243376 secs=4 run=038-HTATangentApi
+

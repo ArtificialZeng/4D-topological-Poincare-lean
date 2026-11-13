@@ -1,0 +1,5 @@
+import R4DStatements
+import GPLStatements
+import Mathlib.MeasureTheory.Function.Jacobian
+#check @MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+#check @MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero

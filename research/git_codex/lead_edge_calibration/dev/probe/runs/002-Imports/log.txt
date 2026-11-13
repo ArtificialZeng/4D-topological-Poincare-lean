@@ -1,0 +1,32 @@
+Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair {n : ℕ} (sign : Fin n → Bool) :
+  Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign ≃ₜ
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n
+Poincare4D.CoreFramedTubeBridge.explicitAttachMap {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) :
+  C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkPlumbing.Space parentSign)
+Homeomorph.sumCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {X' : Type u_5}
+  {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') : X ⊕ Y ≃ₜ X' ⊕ Y'
+Topology.IsQuotientMap.homeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : C(X, Y)} (hf : Topology.IsQuotientMap ⇑f) : Quotient (Setoid.ker ⇑f) ≃ₜ Y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/Imports.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.quotientMap`
+Quotient.congr.{u, v} {α : Sort u} {β : Sort v} {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
+  (eq : ∀ (a₁ a₂ : α), ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quotient ra ≃ Quotient rb
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/Imports.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.sigmaCongrRight`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/Imports.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.sigmaUnique`
+Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : self.width 0 = 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : width 0 = 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children : (d : ℕ) → Fin (width (d + 1)) ≃ (v : Fin (width d)) × Fin (kinkCount d v)) :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+
+exit=1 killed=None peak_rss_kb=4067232 secs=18 run=002-Imports

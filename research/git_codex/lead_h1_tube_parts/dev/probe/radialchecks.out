@@ -1,0 +1,17 @@
+Metric.nhds_basis_closedBall.{u} {α : Type u} [PseudoMetricSpace α] {x : α} :
+  (𝓝 x).HasBasis (fun ε => 0 < ε) (Metric.closedBall x)
+ContDiffBump.hasCompactSupport.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] {c : E}
+  (f : ContDiffBump c) [FiniteDimensional ℝ E] : HasCompactSupport ↑f
+image_eq_zero_of_notMem_tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] {f : X → α}
+  {x : X} (hx : x ∉ tsupport f) : f x = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTPRadialChecks.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `image_eq_zero_of_not_mem_tsupport`
+HasCompactSupport.smul_left.{u_2, u_7, u_8} {α : Type u_2} {M : Type u_7} {R : Type u_8} [TopologicalSpace α] [Zero M]
+  [SMulZeroClass R M] {f : α → R} {f' : α → M} (hf : HasCompactSupport f') : HasCompactSupport (f • f')
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTPRadialChecks.lean:10:7: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.of_isClosed_subset`
+tsupport_smul_subset_left.{u_1, u_9, u_10} {X : Type u_1} [TopologicalSpace X] {M : Type u_9} {α : Type u_10} [Zero M]
+  [Zero α] [SMulWithZero M α] (f : X → M) (g : X → α) : (tsupport fun x => f x • g x) ⊆ tsupport f
+ContDiffBump.eventuallyEq_one.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] {c : E}
+  (f : ContDiffBump c) : ↑f =ᶠ[𝓝 c] 1
+
+exit=1 killed=None peak_rss_kb=4201248 secs=4 run=012-HTPRadialChecks
+

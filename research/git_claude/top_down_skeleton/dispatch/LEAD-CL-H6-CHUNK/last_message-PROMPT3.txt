@@ -1,0 +1,44 @@
+The export is rebased on triad R4 and all five official builds exit 0, but deliverable 1 is only a conditional result. The corner obstruction is compiled against the old export only under an explicit chart-level hypothesis, not from a bare old record. The original theorem remains INCOMPLETE.
+
+## Status per deliverable
+
+1. **Old-export obstruction — conditional transfer, compiled.** `S10R4OldExportObstruction.old_export_corner_germ_false` derives `False` from any old `CanonicalPresentationR3` plus a `CornerGerm` at one three-handle corner, contradicting the old `cells_tangent` there. The gaps:
+   - **Not compiled:** producing a `CornerGerm` from a bare old record of a cancelling pair. The record does not say how a handle chart sits at a corner, and it has no smoothness field for the inclusion of the middle stage into the final triad. Deriving the ray configuration from those two facts was also not written.
+   - **Not shown non-vacuous:** no `CornerGerm` instance is exhibited.
+   
+   I judged this enough to move the port and went on to deliverable 2; say so if you want the unconditional transfer first.
+
+2. **`S10R4ExportTarget.lean` — frozen** (`TARGET_FREEZE.sha256`).
+   - `CanonicalPresentationR4 U` is a `OneTriad4` plus one closed embedding of the final space into the same `W U`; earlier stages are realized through the triad's own characteristic inclusions.
+   - `PresentationExportR4`, `ChunkProvenanceR4` and `BlueprintR4` (`Bexport4`/`Xexport4`, other R3 fields unchanged) follow, with `BhandleTrace4` replacing the old trace.
+   - Frozen open Props: `chunkExportTarget`, `chunkProvenanceTarget`, `emptySideTarget`, `classToTailTarget`, `ExchangedBoundaryIdentificationTargetR4`, `H2ExportTargetR4`.
+   - Sanity: `noHandles4` with the identity realization over `Sphere4` inhabits `CanonicalPresentationR4`. `PresentationExportR4` and `BlueprintR4` have no instance, since they need a legacy `Relative23` and an `OriginalRealization`.
+   - False variant: `allPointTangentVariant_false` is compiled, but it is a direct corollary of the supplier's corner model. Probe 011 (expected failure) shows only that the new exports are not accepted by the old `BlueprintR3` fields.
+
+3. **`PLAN.md`, `REPORT.md` — done.** Only `Section10CanonicalR3.lean` reads inside the old export. Everything else in the skeleton, the request bridge and H6 is merely indexed by `BlueprintR3` and needs re-indexing by `BlueprintR4`; the H6→H7 bridge is unaffected.
+
+4. **Throwing audit — done.** 200 owned declarations, a 64,842-constant closure walk that throws on unknown constants, and only `propext`, `Classical.choice`, `Quot.sound`.
+
+## Official exit codes
+
+All `-001`, no watchdog kill, 0 failed official builds:
+
+| Module | Exit |
+|---|---:|
+| `S10R4OldExportObstruction` | 0 |
+| `S10R4ExportTarget` | 0 |
+| `S10R4Export` | 0 |
+| `S10R4ExportSanity` | 0 |
+| `S10R4Audit` | 0 |
+
+Failed probes of mine: three, one of them the expected failure.
+
+## Things to know before using it
+
+- The new export types live in `Type 1`, because the export bundles its spaces. The targets are still Props.
+- Three places are my reading of the source, not checked against Diagram 10.6, which is missing from the local text: `in_tail` and `slab_faces` in `ChunkProvenanceR4`, and the subspace the lower face maps into in `classToTailTarget`.
+- `H2ExportTargetR4` is necessary only. `RemainingGeometryR3.blueprint` is still indexed by the old blueprint and must be restated by the skeleton owner.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_section10_export_r4/HANDOFF.md`
+
+[cost_usd=24.5873186 is_error=False]

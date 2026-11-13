@@ -1,0 +1,556 @@
+{
+  "task": "LEAD-CX-H1-HANDLE-MODEL",
+  "status": "HA2a_and_HA1_R21_proved_audited",
+  "original_theorem_complete": false,
+  "ha2a_exact_proved": true,
+  "ha2a_exact_theorem": "Poincare4D.H1.Handle.HM.modelRetractTarget_holds",
+  "ha1_target_revision": "R21",
+  "ha1_exact_proved": true,
+  "ha1_R21_exact_proved": true,
+  "ha1_R21_exact_theorem": "Poincare4D.H1.Handle.handleNeatModelTargetR21_holds",
+  "ha1_R2_exact_proved": false,
+  "ha1_R2_conditional_theorem": "Poincare4D.H1.Handle.handleNeatModelTarget_of_model_inverses",
+  "ha1_R2_remaining_input": "Poincare4D.H1.Handle.R2ModelInverseProvider U",
+  "ha1_R2_inverse_provider_proved": false,
+  "failed_HMSlope_preserved_unchanged": true,
+  "audit": {
+    "receipt": "build/HMAudit-003.json",
+    "exit_code": 0,
+    "owned_constants": 203,
+    "closure_constants": 36847,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "modules": [
+      "HMNeatClosed",
+      "HMNeatR21",
+      "HMNeatR21Blend",
+      "HMNeatR21Ends",
+      "HMNeatR21Global",
+      "HMNeatR21Local",
+      "HMNeatR21Patch",
+      "HMNeatR21Set",
+      "HMNeatR21Transition",
+      "HMNeatR21Witness",
+      "HMNeatR2Bridge",
+      "HMNeatRegular",
+      "HMNeatTransfer",
+      "HMRetract",
+      "HMRetract2",
+      "HMRoot"
+    ],
+    "failed_HMSlope_excluded": true
+  },
+  "official_build_histories": {
+    "HMAudit": [
+      0,
+      0,
+      0
+    ],
+    "HMNeatClosed": [
+      0
+    ],
+    "HMNeatR21": [
+      0
+    ],
+    "HMNeatR21Blend": [
+      1,
+      0
+    ],
+    "HMNeatR21Ends": [
+      1,
+      1,
+      0
+    ],
+    "HMNeatR21Global": [
+      1,
+      0
+    ],
+    "HMNeatR21Local": [
+      1,
+      0
+    ],
+    "HMNeatR21Patch": [
+      1,
+      1,
+      0
+    ],
+    "HMNeatR21Set": [
+      1,
+      1,
+      0
+    ],
+    "HMNeatR21Transition": [
+      1,
+      0
+    ],
+    "HMNeatR21Witness": [
+      0
+    ],
+    "HMNeatR2Bridge": [
+      0
+    ],
+    "HMNeatRegular": [
+      0
+    ],
+    "HMNeatTransfer": [
+      0
+    ],
+    "HMRetract": [
+      1,
+      1,
+      0
+    ],
+    "HMRetract2": [
+      0
+    ],
+    "HMRoot": [
+      1,
+      0
+    ],
+    "HMSlope": [
+      1,
+      1,
+      1
+    ]
+  },
+  "official_receipts": [
+    {
+      "receipt": "build/HMAudit-001.json",
+      "module": "HMAudit",
+      "exit_code": 0,
+      "source_sha256": "25255467835e20e6043e01e49eac9c47558b7b17cf95d98ff31fc3b4e660deb4",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4598288
+    },
+    {
+      "receipt": "build/HMAudit-002.json",
+      "module": "HMAudit",
+      "exit_code": 0,
+      "source_sha256": "21e07aa2bf8d0377f5f16df3b954dbb47106730eb743c5b860f39c61a1884d71",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4682496
+    },
+    {
+      "receipt": "build/HMAudit-003.json",
+      "module": "HMAudit",
+      "exit_code": 0,
+      "source_sha256": "5b6fb5d519a3ac95da4d0abc5e93aeaa72f1213a235fecffb868ea7e498cad6b",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4710016
+    },
+    {
+      "receipt": "build/HMNeatClosed-001.json",
+      "module": "HMNeatClosed",
+      "exit_code": 0,
+      "source_sha256": "79ee8c25350198fcf3dd089a175b89dc86c674f062ea88d22017b7cb813cefef",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4294336
+    },
+    {
+      "receipt": "build/HMNeatR21-001.json",
+      "module": "HMNeatR21",
+      "exit_code": 0,
+      "source_sha256": "4d0ffe8ac887fb224850d13d11b64f7427117079db42c926eb8e55a35cb4290a",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4269824
+    },
+    {
+      "receipt": "build/HMNeatR21Blend-001.json",
+      "module": "HMNeatR21Blend",
+      "exit_code": 1,
+      "source_sha256": "09f012acb228f8dc85def920793a241038206f815ff10396e6abd301a02ce798",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4108688
+    },
+    {
+      "receipt": "build/HMNeatR21Blend-002.json",
+      "module": "HMNeatR21Blend",
+      "exit_code": 0,
+      "source_sha256": "82a1ab9722c65ec41ae5d22a473c52737d122c0ba3f289dd80eeb407a8a4eac2",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4243760
+    },
+    {
+      "receipt": "build/HMNeatR21Ends-001.json",
+      "module": "HMNeatR21Ends",
+      "exit_code": 1,
+      "source_sha256": "e6028e968766f16d12da9547f60954d17d4ac6949e879f6116242be06cf93606",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4282656
+    },
+    {
+      "receipt": "build/HMNeatR21Ends-002.json",
+      "module": "HMNeatR21Ends",
+      "exit_code": 1,
+      "source_sha256": "17912099788fcbc98b8db4efa9a72edc809db363cd2749289ecab6a136a285e7",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4274752
+    },
+    {
+      "receipt": "build/HMNeatR21Ends-003.json",
+      "module": "HMNeatR21Ends",
+      "exit_code": 0,
+      "source_sha256": "89298e2c0298a8fb7f8b88d3f499f490f6caba3520b7f2cb3b6ec55419ac06f1",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4245008
+    },
+    {
+      "receipt": "build/HMNeatR21Global-001.json",
+      "module": "HMNeatR21Global",
+      "exit_code": 1,
+      "source_sha256": "b091aac2b73670b97cb9e39c66a2bd0f6dfbcef7b702b9ac23d5cc5583de3ab0",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4277696
+    },
+    {
+      "receipt": "build/HMNeatR21Global-002.json",
+      "module": "HMNeatR21Global",
+      "exit_code": 0,
+      "source_sha256": "64bd68a3257873fd9b5e853552d7f32b980d562435f6a1458ba07b7dc1e3f142",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4280832
+    },
+    {
+      "receipt": "build/HMNeatR21Local-001.json",
+      "module": "HMNeatR21Local",
+      "exit_code": 1,
+      "source_sha256": "6e964aceb1d64bcd99bd8cadda97d063a6016143788d496c23cf58968c53d5ab",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4273552
+    },
+    {
+      "receipt": "build/HMNeatR21Local-002.json",
+      "module": "HMNeatR21Local",
+      "exit_code": 0,
+      "source_sha256": "16ba327ecca3f9671b51b776777b6cdc11e0df1a41204ed3106f55e7e70de0f6",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4271264
+    },
+    {
+      "receipt": "build/HMNeatR21Patch-001.json",
+      "module": "HMNeatR21Patch",
+      "exit_code": 1,
+      "source_sha256": "d7b39d51ece97fc3d22ac232e985a87def4e901a52834617683c8cdab42c8cab",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4273392
+    },
+    {
+      "receipt": "build/HMNeatR21Patch-002.json",
+      "module": "HMNeatR21Patch",
+      "exit_code": 1,
+      "source_sha256": "38aac2d21e2612b3ff4ab3de868a46f676377d72c35a2f0f367ca60f6348cfe5",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4295616
+    },
+    {
+      "receipt": "build/HMNeatR21Patch-003.json",
+      "module": "HMNeatR21Patch",
+      "exit_code": 0,
+      "source_sha256": "a4f12e6ede934915ba37faae85d35e6cd37d8792299fc7f7c223557a2180c482",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4231648
+    },
+    {
+      "receipt": "build/HMNeatR21Set-001.json",
+      "module": "HMNeatR21Set",
+      "exit_code": 1,
+      "source_sha256": "4ccdcfd49ac390047f6589539daa00f0f9772f739a25fefd32a5f4d7d8841128",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4193296
+    },
+    {
+      "receipt": "build/HMNeatR21Set-002.json",
+      "module": "HMNeatR21Set",
+      "exit_code": 1,
+      "source_sha256": "ebb958d647c071de9653e4643d856468bd901e5dbdb2f993eb3e8abd63b1ec20",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4083728
+    },
+    {
+      "receipt": "build/HMNeatR21Set-003.json",
+      "module": "HMNeatR21Set",
+      "exit_code": 0,
+      "source_sha256": "e8130e75a0d56695c8e47ba53051ad096bd8c033765df3c68c57c5251ac090ba",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4125664
+    },
+    {
+      "receipt": "build/HMNeatR21Transition-001.json",
+      "module": "HMNeatR21Transition",
+      "exit_code": 1,
+      "source_sha256": "731d25f33aec02aed5132bf01ed8b20214cb8c57ea904b343cca551ddd979a6d",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4290352
+    },
+    {
+      "receipt": "build/HMNeatR21Transition-002.json",
+      "module": "HMNeatR21Transition",
+      "exit_code": 0,
+      "source_sha256": "141ab7475bdb8670356755f2625e4f5c23f020cb236de3df8c938604ec4bedca",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4275104
+    },
+    {
+      "receipt": "build/HMNeatR21Witness-001.json",
+      "module": "HMNeatR21Witness",
+      "exit_code": 0,
+      "source_sha256": "ed7feb30951ca11f86339c149036316ca2baf3db2a0247d47d76c65b8fa5aa3c",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4280688
+    },
+    {
+      "receipt": "build/HMNeatR2Bridge-001.json",
+      "module": "HMNeatR2Bridge",
+      "exit_code": 0,
+      "source_sha256": "66f37a07dae0c58be74fcc9f7a641dcad3512d2bab5240e23398520de2793d3e",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4267232
+    },
+    {
+      "receipt": "build/HMNeatRegular-001.json",
+      "module": "HMNeatRegular",
+      "exit_code": 0,
+      "source_sha256": "409bc333efdb43fa2d9b74f599749cb84140aa696623db8f06fa47fea7571ca5",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4297616
+    },
+    {
+      "receipt": "build/HMNeatTransfer-001.json",
+      "module": "HMNeatTransfer",
+      "exit_code": 0,
+      "source_sha256": "bb1c08479efbed385e2c22cbd122289dfdad28de93e7cd9a8845eaa39bd54228",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4175472
+    },
+    {
+      "receipt": "build/HMRetract-001.json",
+      "module": "HMRetract",
+      "exit_code": 1,
+      "source_sha256": "37d7853fd768309d102ce58f71f725bbf22298bd142ab8a3f9cf8b0556d57b50",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4240064
+    },
+    {
+      "receipt": "build/HMRetract-002.json",
+      "module": "HMRetract",
+      "exit_code": 1,
+      "source_sha256": "b919300423a8da0f7b59a52835f7f98cafc875ed22279c836ff6cdc83cdd83cc",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4267648
+    },
+    {
+      "receipt": "build/HMRetract-003.json",
+      "module": "HMRetract",
+      "exit_code": 0,
+      "source_sha256": "29955e310630fe97670a1cc464e6b1ae72eb9ba1e8edd67c2516f489c00c50f9",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4239360
+    },
+    {
+      "receipt": "build/HMRetract2-001.json",
+      "module": "HMRetract2",
+      "exit_code": 0,
+      "source_sha256": "d612fa8b2daaee06794a56fc4e479cfa1c7eb7e1a0d86c9d10968fe63983b1b1",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4295536
+    },
+    {
+      "receipt": "build/HMRoot-001.json",
+      "module": "HMRoot",
+      "exit_code": 1,
+      "source_sha256": "3561b38f6adceb9510a356871f4370bcc6426111ba7daf12fae840bad98d6938",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4237552
+    },
+    {
+      "receipt": "build/HMRoot-002.json",
+      "module": "HMRoot",
+      "exit_code": 0,
+      "source_sha256": "76669dc9804a55988b921a42a7b86f770c2771d9fa00fdcb2f2b15a429acb55f",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4298752
+    },
+    {
+      "receipt": "build/HMSlope-001.json",
+      "module": "HMSlope",
+      "exit_code": 1,
+      "source_sha256": "15b424214137af006accce8609409f8b0d4bc69e580ef5ae9fd54c64cbb27f38",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4235872
+    },
+    {
+      "receipt": "build/HMSlope-002.json",
+      "module": "HMSlope",
+      "exit_code": 1,
+      "source_sha256": "f1d686d7e8b31fe3cccfb2d19e5b7547309425e3883cde309549a5b110007651",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4300176
+    },
+    {
+      "receipt": "build/HMSlope-003.json",
+      "module": "HMSlope",
+      "exit_code": 1,
+      "source_sha256": "e380e004163e0b61996e3a62ae6883339f0801b4f176ff76408ac66dddbec0f4",
+      "source_unchanged": true,
+      "watchdog_kill": null,
+      "peak_rss_kb": 4293952
+    }
+  ],
+  "latest_passing_receipts": {
+    "HMAudit": "build/HMAudit-003.json",
+    "HMNeatClosed": "build/HMNeatClosed-001.json",
+    "HMNeatR21": "build/HMNeatR21-001.json",
+    "HMNeatR21Blend": "build/HMNeatR21Blend-002.json",
+    "HMNeatR21Ends": "build/HMNeatR21Ends-003.json",
+    "HMNeatR21Global": "build/HMNeatR21Global-002.json",
+    "HMNeatR21Local": "build/HMNeatR21Local-002.json",
+    "HMNeatR21Patch": "build/HMNeatR21Patch-003.json",
+    "HMNeatR21Set": "build/HMNeatR21Set-003.json",
+    "HMNeatR21Transition": "build/HMNeatR21Transition-002.json",
+    "HMNeatR21Witness": "build/HMNeatR21Witness-001.json",
+    "HMNeatR2Bridge": "build/HMNeatR2Bridge-001.json",
+    "HMNeatRegular": "build/HMNeatRegular-001.json",
+    "HMNeatTransfer": "build/HMNeatTransfer-001.json",
+    "HMRetract": "build/HMRetract-003.json",
+    "HMRetract2": "build/HMRetract2-001.json",
+    "HMRoot": "build/HMRoot-002.json"
+  },
+  "source_files": {
+    "source/HMAudit.lean": {
+      "sha256": "5b6fb5d519a3ac95da4d0abc5e93aeaa72f1213a235fecffb868ea7e498cad6b",
+      "lines": 145,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatClosed.lean": {
+      "sha256": "79ee8c25350198fcf3dd089a175b89dc86c674f062ea88d22017b7cb813cefef",
+      "lines": 117,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21.lean": {
+      "sha256": "4d0ffe8ac887fb224850d13d11b64f7427117079db42c926eb8e55a35cb4290a",
+      "lines": 86,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Blend.lean": {
+      "sha256": "82a1ab9722c65ec41ae5d22a473c52737d122c0ba3f289dd80eeb407a8a4eac2",
+      "lines": 113,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Ends.lean": {
+      "sha256": "89298e2c0298a8fb7f8b88d3f499f490f6caba3520b7f2cb3b6ec55419ac06f1",
+      "lines": 179,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Global.lean": {
+      "sha256": "64bd68a3257873fd9b5e853552d7f32b980d562435f6a1458ba07b7dc1e3f142",
+      "lines": 103,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Local.lean": {
+      "sha256": "16ba327ecca3f9671b51b776777b6cdc11e0df1a41204ed3106f55e7e70de0f6",
+      "lines": 142,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Patch.lean": {
+      "sha256": "a4f12e6ede934915ba37faae85d35e6cd37d8792299fc7f7c223557a2180c482",
+      "lines": 152,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Set.lean": {
+      "sha256": "e8130e75a0d56695c8e47ba53051ad096bd8c033765df3c68c57c5251ac090ba",
+      "lines": 97,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Transition.lean": {
+      "sha256": "141ab7475bdb8670356755f2625e4f5c23f020cb236de3df8c938604ec4bedca",
+      "lines": 118,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR21Witness.lean": {
+      "sha256": "ed7feb30951ca11f86339c149036316ca2baf3db2a0247d47d76c65b8fa5aa3c",
+      "lines": 113,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatR2Bridge.lean": {
+      "sha256": "66f37a07dae0c58be74fcc9f7a641dcad3512d2bab5240e23398520de2793d3e",
+      "lines": 34,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatRegular.lean": {
+      "sha256": "409bc333efdb43fa2d9b74f599749cb84140aa696623db8f06fa47fea7571ca5",
+      "lines": 125,
+      "status": "officially_compiled"
+    },
+    "source/HMNeatTransfer.lean": {
+      "sha256": "bb1c08479efbed385e2c22cbd122289dfdad28de93e7cd9a8845eaa39bd54228",
+      "lines": 61,
+      "status": "officially_compiled"
+    },
+    "source/HMRetract.lean": {
+      "sha256": "29955e310630fe97670a1cc464e6b1ae72eb9ba1e8edd67c2516f489c00c50f9",
+      "lines": 238,
+      "status": "officially_compiled"
+    },
+    "source/HMRetract2.lean": {
+      "sha256": "d612fa8b2daaee06794a56fc4e479cfa1c7eb7e1a0d86c9d10968fe63983b1b1",
+      "lines": 189,
+      "status": "officially_compiled"
+    },
+    "source/HMRoot.lean": {
+      "sha256": "76669dc9804a55988b921a42a7b86f770c2771d9fa00fdcb2f2b15a429acb55f",
+      "lines": 107,
+      "status": "officially_compiled"
+    },
+    "source/HMSlope.lean": {
+      "sha256": "e380e004163e0b61996e3a62ae6883339f0801b4f176ff76408ac66dddbec0f4",
+      "lines": 105,
+      "status": "failed_preserved"
+    }
+  },
+  "inputs_sha256": {
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/source/H1HandleTargetR2.lean": "b9b5f055394936caebc55ebdb2c74c036c46c5a6261029d556ec8e2032e4849d",
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/objects/H1HandleTargetR2.olean": "47277aec729318f9f6afef9da723f4c662233bc23508c8569125a7c4e7672720",
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/source/H1HandleTargetR21.lean": "a4bba8b735ce59d0f2a89fe9e85262fe241791ae1442bd7bbb9ccf22144f434d",
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/objects/H1HandleTargetR21.olean": "a95d08cb8463e6c8558e1ebc74aa2ddf566b916d31fb4e30c491a2cb2d789eb5",
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1_handle/source/RevHHR2Checks.lean": "d88e28d3a235f86378ba2c1933abd2ca80063e9099afa503979dfbadeee1e524",
+    "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1_handle/objects/RevHHR2Checks.olean": "89ac1262fc881dbd17e2bc50bf4e324053c819b746211c8fc6e14e568cd0b3d1"
+  },
+  "environment_sha256": "5b67690ee9c72867d4ba146003680f6f77223f708d2abc77d05127ea2d38ad47"
+}

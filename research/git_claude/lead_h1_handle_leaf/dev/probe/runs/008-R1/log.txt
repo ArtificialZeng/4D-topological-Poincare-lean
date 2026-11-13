@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/dev/probe/R1.lean:58:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.neat_isClosed`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/dev/probe/R1.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.neat_frontier_eq`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/dev/probe/R1.lean:100:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.stratRetract_congr`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/dev/probe/R1.lean:144:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.compact_cores`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/dev/probe/R1.lean:220:37: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+h : handleNeatTarget U Mode.attach
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSite X N Mode.subtract
+hdisj : Pairwise fun i i' => Disjoint (S i).disk (S i').disk
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hcore : ∀ (i : Fin j), (S i).disk ⊆ O
+this : LocallyCompactSpace ↑(W U)
+O₀ : Set ↑(W U)
+hO₀ : IsOpen[instTopologicalSpaceSubtype] O₀
+hK : ⋃ i, (S i).disk ⊆ O₀
+hcl : closure[instTopologicalSpaceSubtype] O₀ ⊆ O
+S' : Fin j → HandleSite {x | N.ρ x ≤ N.c} (negNeat N) Mode.attach := fun i => (S i).toComplement
+Res : HandleResult {x | N.ρ x ≤ N.c} (negNeat N) Mode.attach S' O₀
+M : NeatFrontier U Res.tail := Res.neat
+hO₀O : O₀ ⊆ O
+hA' : closure[instTopologicalSpaceSubtype] Res.tailᶜ = {x | M.ρ x ≤ M.c}
+hX : closure[instTopologicalSpaceSubtype] {x | N.ρ x ≤ N.c}ᶜ = X
+hRes : Res.tail = {x | M.c ≤ M.ρ x}
+hagree :
+  Res.tailᶜ ∩ (closure[instTopologicalSpaceSubtype] O₀)ᶜ =
+    {x | N.ρ x ≤ N.c}ᶜ ∩ (closure[instTopologicalSpaceSubtype] O₀)ᶜ
+hG : IsOpen[instTopologicalSpaceSubtype] (closure[instTopologicalSpaceSubtype] O₀)ᶜ
+htrace : trace Mode.attach {x | N.ρ x ≤ N.c} Res.tail = trace Mode.subtract X {x | M.ρ x ≤ M.c}
+hfrM : frontier Res.tail = frontier {x | M.ρ x ≤ M.c}
+hfrN : frontier {x | N.ρ x ≤ N.c} = frontier X
+⊢ frontier X ∪ ⋃ i, (S' i).disk = frontier X ∪ ⋃ i, (S i).disk
+
+exit=1 killed=None peak_rss_kb=4282352 secs=6 run=008-R1

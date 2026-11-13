@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseChild.lean:76:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(outerRadius n - q.1.im) • ThreeStageSmoothAtlas.eArg q.1.re‖ = outerRadius n ∨ ?m.81
+in the target expression
+  ‖(childCoord n (FiniteCorrectedOuterMark.correction sign) δ q).1‖ = outerRadius n ∨
+      ‖(childCoord n (FiniteCorrectedOuterMark.correction sign) δ q).2‖ = normalRadius ↔
+    ‖q.2‖ = δ
+
+n : ℕ
+sign : Fin n → Bool
+δ ε : ℝ
+hδ : 0 < δ
+hε0 : 0 < ε
+hε : ε < 1 / 16
+q : Ambient
+hq : q ∈ childClosed δ ε
+him : 0 < q.1.im
+hb : ‖(outerRadius n - q.1.im) • ThreeStageSmoothAtlas.eArg q.1.re‖ < outerRadius n
+⊢ ‖(childCoord n (FiniteCorrectedOuterMark.correction sign) δ q).1‖ = outerRadius n ∨
+      ‖(childCoord n (FiniteCorrectedOuterMark.correction sign) δ q).2‖ = normalRadius ↔
+    ‖q.2‖ = δ
+
+exit=1 killed=None peak_rss_kb=4133248 secs=10 run=008-SBaseChild

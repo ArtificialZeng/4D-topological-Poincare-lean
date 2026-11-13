@@ -1,0 +1,83 @@
+@H2R5PortH6.ExchangedChunk.kept : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R} {B : BlueprintCore E} {T : RawMiddle B}
+  {N : PassNormalization T} {C : PostPassConfiguration N} {X : PostPassTowers N C} {J : RequestFamily N C X}
+  {H : ReturnedFamilyR3 J.toLegacy} {M : PrescribedMotionR3 H} {I : WhitneyActionR3 (N.toLegacy X) H M} {i : ℕ}
+  (self : H2R5PortH6.ExchangedChunk I i) (k : Fin self.presentation.three),
+  self.presentation.keptPoint k ∈
+    H2R5PortH6.movedDescending I i (self.threeIndex k) ∩
+      H2R5PortH6.movedAscending I i ((N.matching i) (self.threeIndex k))
+@H2R5PortH6.ExchangedChunk.twoIndex : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {R : OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintCore E} →
+                  {T : RawMiddle B} →
+                    {N : PassNormalization T} →
+                      {C : PostPassConfiguration N} →
+                        {X : PostPassTowers N C} →
+                          {J : RequestFamily N C X} →
+                            {H : ReturnedFamilyR3 J.toLegacy} →
+                              {M : PrescribedMotionR3 H} →
+                                {I : WhitneyActionR3 (N.toLegacy X) H M} →
+                                  {i : ℕ} →
+                                    (self : H2R5PortH6.ExchangedChunk I i) → Fin self.presentation.two ≃ AIndex T i
+@H2R5PortH6.ExchangedChunk.presentation : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {R : OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintCore E} →
+                  {T : RawMiddle B} →
+                    {N : PassNormalization T} →
+                      {C : PostPassConfiguration N} →
+                        {X : PostPassTowers N C} →
+                          {J : RequestFamily N C X} →
+                            {H : ReturnedFamilyR3 J.toLegacy} →
+                              {M : PrescribedMotionR3 H} →
+                                {I : WhitneyActionR3 (N.toLegacy X) H M} →
+                                  {i : ℕ} →
+                                    (self : H2R5PortH6.ExchangedChunk I i) →
+                                      Section10H6.CancellingPresentation self.triad
+@H2R5PortH6.movedAscending : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {R : OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintCore E} →
+                  {T : RawMiddle B} →
+                    {N : PassNormalization T} →
+                      {C : PostPassConfiguration N} →
+                        {X : PostPassTowers N C} →
+                          {J : RequestFamily N C X} →
+                            {H : ReturnedFamilyR3 J.toLegacy} →
+                              {M : PrescribedMotionR3 H} →
+                                WhitneyActionR3 (N.toLegacy X) H M → (i : ℕ) → AIndex T i → Set ↑(W U)
+@Section10H6.ExchangedChunk.kept : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R} {B : Section10SkeletonR3.BlueprintR3 E}
+  {T : Section10RequestBridge.RawMiddle B} {N : Section10RequestBridge.PassNormalization T}
+  {C : Section10RequestBridge.PostPassConfiguration N} {X : Section10RequestBridge.PostPassTowers N C}
+  {J : Section10RequestBridge.RequestFamily N C X} {H : Section10SkeletonR3.ReturnedFamilyR3 J.toLegacy}
+  {M : Section10SkeletonR3.PrescribedMotionR3 H} {I : Section10SkeletonR3.WhitneyActionR3 (N.toLegacy X) H M} {i : ℕ}
+  (self : Section10H6.ExchangedChunk I i) (k : Fin self.presentation.three),
+  self.presentation.keptPoint k ∈
+    Section10H6.movedDescending I i (self.threeIndex k) ∩
+      Section10H6.movedAscending I i ((N.matching i) (self.threeIndex k))
+Finsupp.sum_single_index.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [AddCommMonoid N]
+  {a : α} {b : M} {h : α → M → N} (h_zero : h a 0 = 0) : (Finsupp.single a b).sum h = h a b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_review_h3_r3/dev/probe/RevH3R3Info.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.sum_eq_zero`
+Finsupp.sum_apply.{u_1, u_7, u_8, u_10} {α : Type u_1} {β : Type u_7} {M : Type u_8} {N : Type u_10} [Zero M]
+  [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} {a₂ : β} : (f.sum g) a₂ = f.sum fun a₁ b => (g a₁ b) a₂
+
+exit=1 killed=None peak_rss_kb=4276192 secs=3 run=003-RevH3R3Info

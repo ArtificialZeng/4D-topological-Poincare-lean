@@ -1,0 +1,51 @@
+theorem base_upper_time (b : Z.lower × unitInterval) (hb : D.baseMap b ∈ Z.upper) : b.2 = 1 := by
+  rw [D.upper_eq] at hb
+  rcases hb with (hbase | hcell) | hcell
+  · obtain ⟨⟨b',hb',heq⟩,hn⟩ := hbase
+    exact (congrArg Prod.snd (D.base_embedding.injective heq)).symm.trans hb'
+  · obtain ⟨q,hq,heq⟩ := hcell.1
+    exact (D.cell2_base q b heq).2.1
+  · obtain ⟨q,hq,heq⟩ := hcell
+    exact (D.cell3_base q b heq).2.1
+
+theorem base_top_upper_outside (x : Z.lower) (hx : ∀ k, x ∉ pairAttachingRegion D k) :
+    D.baseMap (x,1) ∈ Z.upper := by
+  rw [D.upper_eq]
+  left; left
+  refine ⟨⟨(x,1),rfl,rfl⟩,?_⟩
+  rintro (⟨⟨j,q⟩,hq,heq⟩ | ⟨⟨k,q⟩,hq,heq⟩)
+  · apply hx (D.matching.symm j)
+    exact Or.inl ⟨q,by simpa using heq⟩
+  · exact hx k (Or.inr ⟨q,heq⟩)
+
+theorem modelOnPair_top (k : Fin D.three) (p : pairCarrier D k) :
+    p.val ∈ Z.upper ↔ (modelOnPair D M k p).val.2 = (M k).height (modelOnPair D M k p).val.1 := by
+  have h := (M k).top ((pairHomeomorph D k).symm p)
+  simpa only [Homeomorph.apply_symm_apply] using h
+
+theorem base_upper_iff (b : Z.lower × unitInterval) :
+    D.baseMap b ∈ Z.upper ↔ b.2 = 1 ∧
+      lensesHeight (pairAttachingRegion D) (fun k => (M k).height) b.1 = 0 := by
+  classical
+  constructor
+  · intro hb
+    have ht := base_upper_time D b hb
+    refine ⟨ht,?_⟩
+    by_cases hx : ∃ k, b.1 ∈ pairAttachingRegion D k
+    · obtain ⟨k,hx⟩ := hx
+      rw [lensesHeight_on _ _ (pairAttachingRegion_disjoint D) k ⟨b.1,hx⟩]
+      have hp := (modelOnPair_top D M k ⟨D.baseMap (b.1,1),hx⟩).1 (by simpa only [← ht] using hb)
+      rw [modelOnPair_rel] at hp
+      exact hp.symm
+    · exact lensesHeight_off _ _ b.1 (by simpa only [not_exists] using hx)
+  · rintro ⟨ht,hh⟩
+    by_cases hx : ∃ k, b.1 ∈ pairAttachingRegion D k
+    · obtain ⟨k,hx⟩ := hx
+      have hp := (modelOnPair_top D M k ⟨D.baseMap (b.1,1),hx⟩)
+      rw [modelOnPair_rel] at hp
+      have hupper : D.baseMap (b.1,1) ∈ Z.upper := hp.2 (by
+        rw [lensesHeight_on _ _ (pairAttachingRegion_disjoint D) k ⟨b.1,hx⟩] at hh
+        exact hh.symm)
+      simpa only [← ht] using hupper
+    · have h := base_top_upper_outside D b.1 (by simpa only [not_exists] using hx)
+      simpa only [← ht] using h

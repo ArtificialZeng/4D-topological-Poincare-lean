@@ -1,0 +1,55 @@
+structure Poincare4D.Thm51Rows34.R2.OrientedCharts.{u_1, u_2} (E : Type u_1) (X : Type u_2) [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace X] : Type (max u_1 u_2)
+number of parameters: 6
+fields:
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.regular : Set X
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.open_regular : IsOpen self.regular
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.chart : X → OpenPartialHomeomorph X E
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.source_subset : ∀ (x : X), (self.chart x).source ⊆ self.regular
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.mem_source : ∀ x ∈ self.regular, x ∈ (self.chart x).source
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.smooth_transition : ∀ (x y : X),
+      ContDiffOn ℝ (↑⊤) (↑(self.chart y) ∘ ↑(self.chart x).symm)
+        ((self.chart x).target ∩ ↑(self.chart x).symm ⁻¹' (self.chart y).source)
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.positive_transition : ∀ (x y z : X),
+      z ∈ (self.chart x).source →
+        z ∈ (self.chart y).source →
+          0 < LinearMap.det ↑(fderiv ℝ (↑(self.chart y) ∘ ↑(self.chart x).symm) (↑(self.chart x) z))
+constructor:
+  Poincare4D.Thm51Rows34.R2.OrientedCharts.mk.{u_1, u_2} {E : Type u_1} {X : Type u_2} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace X] (regular : Set X) (open_regular : IsOpen regular)
+    (chart : X → OpenPartialHomeomorph X E) (source_subset : ∀ (x : X), (chart x).source ⊆ regular)
+    (mem_source : ∀ x ∈ regular, x ∈ (chart x).source)
+    (smooth_transition :
+      ∀ (x y : X),
+        ContDiffOn ℝ (↑⊤) (↑(chart y) ∘ ↑(chart x).symm) ((chart x).target ∩ ↑(chart x).symm ⁻¹' (chart y).source))
+    (positive_transition :
+      ∀ (x y z : X),
+        z ∈ (chart x).source →
+          z ∈ (chart y).source → 0 < LinearMap.det ↑(fderiv ℝ (↑(chart y) ∘ ↑(chart x).symm) (↑(chart x) z))) :
+    Thm51Rows34.R2.OrientedCharts E X
+def Poincare4D.Thm51Rows34.R2.intersectionDerivative.{u_1, u_2, u_3} : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            {M : Thm51Rows34.R2.IntersectionAmbient X} →
+              {f : C(A, X)} →
+                {g : C(B, X)} →
+                  Thm51Rows34.R2.ImmersedSurface M f →
+                    Thm51Rows34.R2.ImmersedSurface M g →
+                      A → B → Thm51Rows34.R2.FourSpace →L[ℝ] Thm51Rows34.R2.FourSpace :=
+fun {X} {A} {B} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B] {M} {f} {g} F G a b =>
+  (fderiv ℝ (Thm51Rows34.R2.sheetCoordinates M F.source f a (f a)) (↑(F.source.chart a) a)).coprod
+    (fderiv ℝ (Thm51Rows34.R2.sheetCoordinates M G.source g b (f a)) (↑(G.source.chart b) b))
+def Poincare4D.Thm51Rows34.R2.sheetCoordinates.{u_1, u_2} : {X : Type u_1} →
+  {A : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace A] →
+        Thm51Rows34.R2.IntersectionAmbient X →
+          Thm51Rows34.R2.OrientedCharts Thm51Rows34.R2.Plane A →
+            C(A, X) → A → X → Thm51Rows34.R2.Plane → Thm51Rows34.R2.FourSpace :=
+fun {X} {A} [TopologicalSpace X] [TopologicalSpace A] M S f a x =>
+  ↑(M.charts.chart (M.into x)) ∘ ⇑M.into ∘ ⇑f ∘ ↑(S.chart a).symm
+
+exit=0 killed=None peak_rss_kb=4076832 secs=3 run=012-RevH3P9

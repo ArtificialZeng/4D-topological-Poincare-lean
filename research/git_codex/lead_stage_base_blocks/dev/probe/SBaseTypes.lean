@@ -1,0 +1,11 @@
+import RevCollarOutside
+import HalfCollarAlgebra
+open Poincare4D
+#check GlobalPlumbingInteriorCharts.realization
+#check GlobalPlumbingInteriorCharts.patchCoord
+#check FiniteNormalGerms.patchCoord
+#check FiniteNormalGerms.diskPoint
+#check KinkyPlumbing.closedRealization
+#check ThreeStageSmoothAtlas.collarRadialInv_radius
+#check FiniteCorrectedOuterMark.untwist
+#check FiniteCorrectedOuterMark.correctedMark

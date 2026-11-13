@@ -1,0 +1,57 @@
+def Poincare4D.ProperEndExhaustion.StepControl.{u, v, w} : {W : Type u} →
+  {P : Type v} →
+    {Q : Type w} →
+      [inst : TopologicalSpace W] →
+        [inst_1 : TopologicalSpace P] →
+          [inst_2 : TopologicalSpace Q] →
+            C(P, W) → C(Q, W) → C(↑unitInterval × W, W) → C(↑unitInterval × W, W) → Set W → Set W → Prop :=
+fun {W} {P} {Q} [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q] i j H J K L =>
+  (∀ (t : ↑unitInterval), ∀ x ∉ L, H (t, x) ∉ K) ∧
+    (∀ (t : ↑unitInterval), ∀ x ∉ L, J (t, x) ∉ K) ∧
+      (∀ (x : W) (γ : Path x x),
+          (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K) ∧
+        (∀ (x : P) (γ : Path x x),
+            (∀ (t : ↑unitInterval), i (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), i (F t) ∉ K) ∧
+          ∀ (x : Q) (γ : Path x x),
+            (∀ (t : ↑unitInterval), j (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), j (F t) ∉ K
+@Section10SkeletonR2.bufferedControlsR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              (E : Section10Skeleton.ImprovedEnds R) → Section10SkeletonR2.BufferedControlsR2 E
+@Section10SkeletonR2.closedTailControl_of_bufferR2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalCountableMorseDecomposition.OriginalRealization U}
+  (E : Section10Skeleton.ImprovedEnds R) (a b : ℕ),
+  a + 2 ≤ b → Section10SkeletonR2.ClosedTailControlR2 R (E.tail a) (E.tail b)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P1.lean:10:7: error(lean.unknownIdentifier): Unknown constant `OriginalCountableMorseDecomposition.MorseInputs`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_exchanges/dev/probe/P1.lean:11:7: error(lean.unknownIdentifier): Unknown constant `OriginalCountableMorseDecomposition.OriginalMorseData`
+@DifferentialGeometry.Topology.integralRelativeHomology : {X : Type u_1} →
+  [TopologicalSpace X] → ℕ → Set X → ModuleCat ℤ
+@ProperCobordism.bottom : {X : Type u_1} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(X, ↑(ProperCobordism.CappedCylinder U))
+@ProperCobordism.top : {X : Type u_1} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(↑U, ↑(ProperCobordism.CappedCylinder U))
+@ProperCobordism.CappedCylinder : {X : Type u_1} → Set X → Set (X × ↑unitInterval)
+def Poincare4D.SimplyConnectedAtInfinity.{u_1} : (X : Type u_1) → [TopologicalSpace X] → Prop :=
+fun X [TopologicalSpace X] =>
+  ∀ (K : Set X),
+    IsCompact K →
+      ∃ L,
+        IsCompact L ∧
+          K ⊆ L ∧
+            ∀ (x : X) (γ : Path x x),
+              (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K
+@Section10SkeletonR3.selected_closed_controlR3 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalCountableMorseDecomposition.OriginalRealization U}
+  (E : Section10SkeletonR2.ImprovedEndsR2 R) (n : ℕ),
+  Section10SkeletonR2.ClosedTailControlR2 R (Section10SkeletonR3.selectedTailR3 E n)
+    (Section10SkeletonR3.selectedTailR3 E (n + 1))
+NativeComparisonTransport.nativeModel : ModelWithCorners ℝ (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+  (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+
+exit=1 killed=None peak_rss_kb=4078192 secs=5 run=002-P1

@@ -1,0 +1,148 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:47:11: error: Application type mismatch: The argument
+  CoreFramedTubeBridge.explicitAttachMap_mem_boundary ?m.49 (T.kinkCount (d + 1)) w a
+has type
+  (CoreFramedTubeBridge.explicitAttachMap ?m.49 (T.kinkCount (d + 1)) w) a ∈ FiniteKinkBoundary.boundarySet ?m.49
+but is expected to have type
+  BdPoint T
+    (blockPoint T d ((T.children d) w).fst
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign d ((T.children d) w).fst) (fun x => T.kinkCount (d + 1) w)
+          ((T.children d) w).snd)
+        a))
+in the application
+  And.intro (CoreFramedTubeBridge.explicitAttachMap_mem_boundary ?m.49 (T.kinkCount (d + 1)) w a)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:81:63: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:85:26: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:108:2: warning: Unused tactic linter: `ext x` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:109:2: warning: Unused tactic linter: `constructor` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:110:2: warning: Unused tactic linter: `·
+  rintro ⟨p, hp, rfl⟩ hx
+  rcases hx with ⟨p', hp', hpp⟩ | hx
+  · have : p' = p := (isClosedEmbedding_nodeBlock T d v).injective hpp
+    exact hp (this ▸ hp')
+  · obtain ⟨e, hx⟩ := mem_iUnion.mp hx
+    obtain ⟨w, hx⟩ := mem_iUnion.mp hx
+    obtain ⟨hne, q, hq⟩ := mem_iUnion.mp hx
+    have hs := nodeBlock_eq_of_interior T hp hq.symm
+    exact hne (congrArg Sigma.fst hs).symm` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:119:2: warning: Unused tactic linter: `·
+  intro hx
+  obtain ⟨y, hy⟩ := x
+  obtain ⟨⟨e, he⟩, hy'⟩ := mem_iUnion.mp hy
+  obtain ⟨w, q, rfl⟩ := mem_iUnion.mp hy'
+  by_cases hi : (⟨e, w⟩ : Index T) = ⟨d, v⟩
+  · cases hi
+    refine ⟨q, fun hq => hx (Or.inl ⟨q, hq, rfl⟩), rfl⟩
+  · exact absurd (Or.inr (mem_iUnion.mpr ⟨⟨e, he⟩, mem_iUnion.mpr ⟨w, mem_iUnion.mpr ⟨hi, q, rfl⟩⟩⟩)) hx` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:108:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:109:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:110:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:119:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:129:6: error(lean.unknownIdentifier): Unknown identifier `interiorImage_eq`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:128:106: error: unsolved goals
+T : LevelTree
+m d : ℕ
+hd : d ≤ m
+v : Vertex T d
+⊢ sorry
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:133:69: error(lean.unknownIdentifier): Unknown identifier `T`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:133:71: error(lean.unknownIdentifier): Unknown identifier `m`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:136:89: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:139:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:146:4: warning: Unused tactic linter: `exact ⟨⟨p, hp⟩, rfl⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:146:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:149:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:152:4: warning: Unused tactic linter: `rw [range_interiorMap]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:152:28: warning: Unused tactic linter: `exact isOpen_interiorImage T m d hd v` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:152:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:152:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:155:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:156:5: warning: Variable name `hne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:160:2: warning: Unused tactic linter: `exact
+  hne (congrArg Sigma.fst (nodeBlock_eq_of_interior T hp (congrArg Subtype.val hq).symm))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:160:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:163:83: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:173:86: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:174:46: error: Ambiguous term
+  physicalBoundary
+Possible interpretations:
+  PlacementContractR3.physicalBoundary T m : Set ↑(PlacementContractR3.Stage T m)
+  
+  FiniteBranchingPlumbingTower.physicalBoundary T m : Set (FiniteBranchingPlumbingTower.Stage T m)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:178:39: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:188:78: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:191:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/StageInterior.lean:195:8: warning: declaration uses `sorry`
+
+exit=1 killed=None peak_rss_kb=4041888 secs=16 run=004-StageInterior

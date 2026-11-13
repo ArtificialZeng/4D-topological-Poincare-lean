@@ -1,0 +1,154 @@
+NODE_R3 Poincare4D.Section10SkeletonR3.H1TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D =>
+  ∃ E, D.protected_exchanges E
+NODE_R3 Poincare4D.Section10SkeletonR3.H2TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R →
+                Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D E =>
+  ∃ B, D.blueprint E B
+NODE_R3 Poincare4D.Section10SkeletonR3.H3TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R →
+                {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                  Poincare4D.Section10SkeletonR3.BlueprintR3 E → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D {E} B =>
+  ∃ T, Poincare4D.Section10SkeletonR3.AugmentedNonsingularTargetR3 T ∧ D.towers E B T
+NODE_R3 Poincare4D.Section10SkeletonR3.HandlePassTargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R →
+                {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                  {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                    Poincare4D.Section10SkeletonR3.RawMiddleR3 B → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D {E} {B} T =>
+  ∃ N, D.passes E B T N
+NODE_R3 Poincare4D.Section10SkeletonR3.H4TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                  {T : Poincare4D.Section10SkeletonR3.RawMiddleR3 B} →
+                    Poincare4D.Section10SkeletonR3.RequestFamilyR3 T → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {R} {E} {B} {T} J =>
+  Nonempty (Poincare4D.Section10SkeletonR3.ReturnedFamilyR3 J)
+NODE_R3 Poincare4D.Section10SkeletonR3.H5TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R →
+                {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                  {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                    {T : Poincare4D.Section10SkeletonR3.RawMiddleR3 B} →
+                      Poincare4D.Section10SkeletonR3.PassNormalizationR3 T →
+                        {J : Poincare4D.Section10SkeletonR3.RequestFamilyR3 T} →
+                          Poincare4D.Section10SkeletonR3.ReturnedFamilyR3 J → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D {E} {B} {T} N {J} H =>
+  ∃ M, D.whitney_formula E B T J H M ∧ Nonempty (Poincare4D.Section10SkeletonR3.WhitneyActionR3 N H M)
+NODE_R3 Poincare4D.Section10SkeletonR3.H6TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              Poincare4D.Section10SkeletonR3.RemainingGeometryR3 R →
+                {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} →
+                  {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E} →
+                    {T : Poincare4D.Section10SkeletonR3.RawMiddleR3 B} →
+                      {N : Poincare4D.Section10SkeletonR3.PassNormalizationR3 T} →
+                        {J : Poincare4D.Section10SkeletonR3.RequestFamilyR3 T} →
+                          {H : Poincare4D.Section10SkeletonR3.ReturnedFamilyR3 J} →
+                            {M : Poincare4D.Section10SkeletonR3.PrescribedMotionR3 H} →
+                              Poincare4D.Section10SkeletonR3.WhitneyActionR3 N H M → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R D {E} {B} {T} {N} {J} {H} {M} I =>
+  ∃ C, D.exchange_geometry E B T N J H M I C
+NODE_R3 Poincare4D.Section10SkeletonR3.H7TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R =>
+  Poincare4D.Section10Skeleton.H7Target R
+NODE_R3 Poincare4D.Section10SkeletonR3.H8TargetR3 MODULE Section10SkeletonTargetR3
+TYPE {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+STATEMENT fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R =>
+  Poincare4D.Section10Skeleton.H8Target R
+NODE_R3 Poincare4D.Section10SkeletonR3.OwnH7TargetR3 MODULE Section10SkeletonTargetR3
+TYPE Prop
+STATEMENT Poincare4D.Section10Skeleton.OwnH7Target
+NODE_R3 Poincare4D.Section10SkeletonR3.OwnH8TargetR3 MODULE Section10SkeletonTargetR3
+TYPE Prop
+STATEMENT Poincare4D.Section10Skeleton.OwnH8Target
+NODE_R3 Poincare4D.Section10SkeletonR3.H9TargetR3 MODULE Section10SkeletonTargetR3
+TYPE Prop
+STATEMENT Poincare4D.Section10Skeleton.H9Target
+SUPPLIER_R3 Poincare4D.CompactTriadInterface.incidence TriadPresentationTarget
+SUPPLIER_R3 Poincare4D.ThreadingContract.ChosenHandle ThreadingChartTarget
+SUPPLIER_R3 Poincare4D.ThreadingContract.ReturnedHandle ThreadingReturnTarget
+SUPPLIER_R3 Poincare4D.ThreadingContract.returned_on_same_track ThreadingTransport
+SUPPLIER_R3 Poincare4D.CollarEndpoint.RelativeCollarNormalization CollarEndpointTarget
+SUPPLIER_R3 Poincare4D.CollarEndpoint.commonQuotientConsumerStatement_holds CollarEndpoint
+SUPPLIER_R3 Poincare4D.CollarEndpoint.normalization_iff CollarEndpoint
+SUPPLIER_R3 Poincare4D.PlacementContract.controlledSBPlacementTarget ControlledSBPlacementTarget
+R3_ALL_OWNED_COUNT 336
+SECTION10_R3_ALL_OWNED_SAFE_STD3_AND_BINDINGS_PASS
+DESIGN_OPEN_GEOMETRY; NO_NODE_PROVED; ORIGINAL_THEOREM_INCOMPLETE
+'Poincare4D.Section10SkeletonR3.returned_same_trackR3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.Section10SkeletonR3.characteristic_trace_nonemptyR3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.Section10SkeletonR3.ownH7_to_H9R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4532816 secs=11 run=003-ReviewSafety

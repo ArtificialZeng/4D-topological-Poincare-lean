@@ -1,0 +1,7 @@
+import HTPRadialPatch
+import HTPCenterNormal
+import HTPFlow
+import HLFGlue
+import HLFLocalBase
+open DifferentialGeometry.Topology DifferentialGeometry.Manifold Poincare4D.NativeComparisonTransport
+#check @RegularSlabFields.exists_interior_local_field

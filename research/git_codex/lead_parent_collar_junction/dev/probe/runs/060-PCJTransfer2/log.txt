@@ -1,0 +1,456 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:20:80: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:21:24: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:149:79: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:155:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ?m.2575 ≤ ?m.2576
+
+negative j : Bool
+ρ : ℝ
+hρ : ρ < 1 / 16
+a : ℝ := 2 * jRL negative
+ha : 1 / 2 ≤ a
+ha2 : 0 ≤ a + 2
+hB : 0 ≤ jB
+C : ℝ := 1 + (a + 2) * jB
+hC : 1 ≤ C
+p : ℝ := 1 / (2 * C ^ 2)
+hp0 : 0 < p
+hp1 : p ≤ 1
+B : ℝ
+hBcut : 0 ≤ B
+hCut : ∀ (η : ℝ), 0 < η → ∀ (j : Bool) (q : ℂ × ℂ), ‖fderiv ℝ (fun p => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η
+Ke : ℝ := 5 + 16 * jB
+Kc : ℝ := 3 + 4 * B + (a + 6) * jB
+hKe : 0 < Ke
+hKc : 0 < Kc
+ε : ℝ := p / (128 * Ke)
+hε : 0 < ε
+r : ℝ
+hr : 0 < r
+hsoft :
+  ∀ (q : ℂ × ℂ) (W : ℝ),
+    ‖q.1 - ↑(jTau j)‖ < r →
+      |W| < r →
+        ‖q.2‖ ≤ ρ →
+          pcjJetReg2 (q, W) ∈ goodL negative ∧
+            q ∈ goodB j ∧
+              ‖fderiv ℝ (pcjLocalJet2 negative j) (q, W) - pcjJetA2 negative j‖ ≤ ε ∧
+                ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+cs : ℝ
+hcs : 0 < cs
+hcsC : cs ≤ pcjC
+left✝ : cs < 1 / 8
+hcsBudget : cs * (a + 2) * jB ≤ 1 / 16
+c : ℝ := min cs (p / (128 * Kc))
+hc : 0 < c
+hc1 : c ≤ 1
+hcBudget : c * (a + 2) * jB ≤ 1 / 16
+η : ℝ := min (r / 8) pcjEta
+hη : 0 < η
+hη32 : η ≤ 1 / 32
+hηr : 2 * η < r
+δ : ℝ
+lam : ℝ → ℝ
+L κ : ℝ
+hδ : 0 < δ
+hδρ : δ < ρ
+hp : IsProfile lam δ L κ
+hL : L ≤ c
+hκ : κ ≤ c * η
+hkη : κ ≤ η
+hNear : ∀ q ∈ jBoxR2 j δ ρ η, ‖q.1 - ↑(jTau j)‖ < r ∧ |regDepth lam (-q.1.im) q.2| < r
+hGeom :
+  ∀ q ∈ jBoxR2 j δ ρ η,
+    pcjRegPoint lam q ∈ goodL negative ∧
+      q ∈ goodB j ∧
+        ‖fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q) - pcjJetA2 negative j‖ ≤ ε ∧
+          ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+hsmooth : ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η)
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+v : ℂ × ℂ
+W : ℝ := regDepth lam (-q.1.im) q.2
+y : ℝ := pcjConeY2 j lam q
+t : ℝ := pcjDepthT2 lam q
+u : ℝ := pcjCutoffT2 j lam η q
+hW : 0 < W
+hu : 0 ≤ u ∧ u ≤ 1
+hE :
+  |(pcjCutoffT2 j lam η q - pcjDepthT2 lam q) * pcjConeY2 j lam q * (1 + (a - 3 / 2) * pcjConeY2 j lam q / 2) *
+        stD (pcjConeY2 j lam q)| ≤
+    1 / 16
+hcr : |pcjCr a y u| ≤ C
+hm : p / 8 * nsq v ≤ jPair p j (pcjStripD2 a j y (pcjDepthT2 lam q) u v) v
+hlocal :
+  ‖(fderiv ℝ (jLocalR2 negative j lam η) q) v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v‖ ≤
+    (ε * (1 + L) + L + 2 * B * c) * ‖v‖
+hout : ‖(fderiv ℝ (jOut negative j) q) v - mB j v‖ ≤ ε * ‖v‖
+hT :
+  ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+    2 * ε * max ‖q.1 - ↑(jTau j)‖ |W|
+hweight : |(fderiv ℝ (jWeightR j lam) q) v| ≤ jB / regDepth lam (-q.1.im) q.2 * ((3 + L) * ‖v‖)
+hwformula :
+  (fderiv ℝ (jWeightR j lam) q) v =
+    -(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+      (2 * jSide j * v.1.re - pcjConeY2 j lam q * (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v)
+hmod :
+  pcjStripD2 (2 * jRL negative) j (pcjConeY2 j lam q) (pcjDepthT2 lam q) (pcjCutoffT2 j lam η q) v =
+    pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v +
+        (1 - (pcjConeY2 j lam q).smoothTransition) • (mB j v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v) +
+      (-(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+          (2 * jSide j * v.1.re + pcjConeY2 j lam q * pcjDepthT2 lam q * v.1.im)) •
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + regDepth lam (-q.1.im) q.2, im := 0 }, 0)
+hActive : stD y ≠ 0 → ‖q.1 - ↑(jTau j)‖ ≤ 2 * W
+hCore :
+  stD y ≠ 0 →
+    ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+          ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+      4 * ε * W
+base : ℂ × ℂ := (1, 0)
+J : ℂ × ℂ := ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)
+A0 : ℂ × ℂ := pcjLocalD2 negative j u v
+EL : ℂ × ℂ := (fderiv ℝ (jLocalR2 negative j lam η) q) v - A0
+EB : ℂ × ℂ := (fderiv ℝ (jOut negative j) q) v - mB j v
+EJ : ℂ × ℂ := jOut negative j q - jLocalR2 negative j lam η q - J
+w : ℝ := jWeightR j lam q
+dw : ℝ := (fderiv ℝ (jWeightR j lam) q) v
+dW : ℝ := (fderiv ℝ (fun z => regDepth lam (-z.1.im) z.2) q) v
+dwn : ℝ := -(stD y / W) * (2 * jSide j * v.1.re + y * t * v.1.im)
+Aerr : ℝ := ε * (1 + L) + L + 2 * B * c
+hL0 : 0 ≤ L
+hL1 : L ≤ 1
+hLE : ‖EL‖ ≤ Aerr * ‖v‖
+hBE : ‖EB‖ ≤ ε * ‖v‖
+hwf : dw = -(stD y / W) * (2 * jSide j * v.1.re - y * dW)
+hwEq : w = 1 - y.smoothTransition
+hw0 : 0 ≤ w
+hw1 : w ≤ 1
+⊢ ?m.2575 ≤ ?m.2576
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:182:40: error: unsolved goals
+negative j : Bool
+ρ : ℝ
+hρ : ρ < 1 / 16
+a : ℝ := 2 * jRL negative
+ha : 1 / 2 ≤ a
+ha2 : 0 ≤ a + 2
+hB : 0 ≤ jB
+C : ℝ := 1 + (a + 2) * jB
+hC : 1 ≤ C
+p : ℝ := 1 / (2 * C ^ 2)
+hp0 : 0 < p
+hp1 : p ≤ 1
+B : ℝ
+hBcut : 0 ≤ B
+hCut : ∀ (η : ℝ), 0 < η → ∀ (j : Bool) (q : ℂ × ℂ), ‖fderiv ℝ (fun p => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η
+Ke : ℝ := 5 + 16 * jB
+Kc : ℝ := 3 + 4 * B + (a + 6) * jB
+hKe : 0 < Ke
+hKc : 0 < Kc
+ε : ℝ := p / (128 * Ke)
+hε : 0 < ε
+r : ℝ
+hr : 0 < r
+hsoft :
+  ∀ (q : ℂ × ℂ) (W : ℝ),
+    ‖q.1 - ↑(jTau j)‖ < r →
+      |W| < r →
+        ‖q.2‖ ≤ ρ →
+          pcjJetReg2 (q, W) ∈ goodL negative ∧
+            q ∈ goodB j ∧
+              ‖fderiv ℝ (pcjLocalJet2 negative j) (q, W) - pcjJetA2 negative j‖ ≤ ε ∧
+                ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+cs : ℝ
+hcs : 0 < cs
+hcsC : cs ≤ pcjC
+left✝ : cs < 1 / 8
+hcsBudget : cs * (a + 2) * jB ≤ 1 / 16
+c : ℝ := min cs (p / (128 * Kc))
+hc : 0 < c
+hc1 : c ≤ 1
+hcBudget : c * (a + 2) * jB ≤ 1 / 16
+η : ℝ := min (r / 8) pcjEta
+hη : 0 < η
+hη32 : η ≤ 1 / 32
+hηr : 2 * η < r
+δ : ℝ
+lam : ℝ → ℝ
+L κ : ℝ
+hδ : 0 < δ
+hδρ : δ < ρ
+hp : IsProfile lam δ L κ
+hL : L ≤ c
+hκ : κ ≤ c * η
+hkη : κ ≤ η
+hNear : ∀ q ∈ jBoxR2 j δ ρ η, ‖q.1 - ↑(jTau j)‖ < r ∧ |regDepth lam (-q.1.im) q.2| < r
+hGeom :
+  ∀ q ∈ jBoxR2 j δ ρ η,
+    pcjRegPoint lam q ∈ goodL negative ∧
+      q ∈ goodB j ∧
+        ‖fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q) - pcjJetA2 negative j‖ ≤ ε ∧
+          ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+hsmooth : ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η)
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+v : ℂ × ℂ
+W : ℝ := regDepth lam (-q.1.im) q.2
+y : ℝ := pcjConeY2 j lam q
+t : ℝ := pcjDepthT2 lam q
+u : ℝ := pcjCutoffT2 j lam η q
+hW : 0 < W
+hu : 0 ≤ u ∧ u ≤ 1
+hE :
+  |(pcjCutoffT2 j lam η q - pcjDepthT2 lam q) * pcjConeY2 j lam q * (1 + (a - 3 / 2) * pcjConeY2 j lam q / 2) *
+        stD (pcjConeY2 j lam q)| ≤
+    1 / 16
+hcr : |pcjCr a y u| ≤ C
+hm : p / 8 * nsq v ≤ jPair p j (pcjStripD2 a j y (pcjDepthT2 lam q) u v) v
+hlocal :
+  ‖(fderiv ℝ (jLocalR2 negative j lam η) q) v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v‖ ≤
+    (ε * (1 + L) + L + 2 * B * c) * ‖v‖
+hout : ‖(fderiv ℝ (jOut negative j) q) v - mB j v‖ ≤ ε * ‖v‖
+hT :
+  ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+    2 * ε * max ‖q.1 - ↑(jTau j)‖ |W|
+hweight : |(fderiv ℝ (jWeightR j lam) q) v| ≤ jB / regDepth lam (-q.1.im) q.2 * ((3 + L) * ‖v‖)
+hwformula :
+  (fderiv ℝ (jWeightR j lam) q) v =
+    -(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+      (2 * jSide j * v.1.re - pcjConeY2 j lam q * (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v)
+hmod :
+  pcjStripD2 (2 * jRL negative) j (pcjConeY2 j lam q) (pcjDepthT2 lam q) (pcjCutoffT2 j lam η q) v =
+    pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v +
+        (1 - (pcjConeY2 j lam q).smoothTransition) • (mB j v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v) +
+      (-(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+          (2 * jSide j * v.1.re + pcjConeY2 j lam q * pcjDepthT2 lam q * v.1.im)) •
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + regDepth lam (-q.1.im) q.2, im := 0 }, 0)
+hActive : stD y ≠ 0 → ‖q.1 - ↑(jTau j)‖ ≤ 2 * W
+hCore :
+  stD y ≠ 0 →
+    ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+          ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+      4 * ε * W
+base : ℂ × ℂ := (1, 0)
+J : ℂ × ℂ := ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)
+A0 : ℂ × ℂ := pcjLocalD2 negative j u v
+EL : ℂ × ℂ := (fderiv ℝ (jLocalR2 negative j lam η) q) v - A0
+EB : ℂ × ℂ := (fderiv ℝ (jOut negative j) q) v - mB j v
+EJ : ℂ × ℂ := jOut negative j q - jLocalR2 negative j lam η q - J
+w : ℝ := jWeightR j lam q
+dw : ℝ := (fderiv ℝ (jWeightR j lam) q) v
+dW : ℝ := (fderiv ℝ (fun z => regDepth lam (-z.1.im) z.2) q) v
+dwn : ℝ := -(stD y / W) * (2 * jSide j * v.1.re + y * t * v.1.im)
+Aerr : ℝ := ε * (1 + L) + L + 2 * B * c
+hL0 : 0 ≤ L
+hL1 : L ≤ 1
+hLE : ‖EL‖ ≤ Aerr * ‖v‖
+hBE : ‖EB‖ ≤ ε * ‖v‖
+hwf : dw = -(stD y / W) * (2 * jSide j * v.1.re - y * dW)
+hwEq : w = 1 - y.smoothTransition
+hw0 : 0 ≤ w
+hw1 : w ≤ 1
+hBase : ‖EL + w • (EB - EL)‖ ≤ (2 * Aerr + ε) * ‖v‖
+hd : ¬stD y = 0
+hy : 0 ≤ y ∧ y ≤ 1
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+φ : ℝ := jCut η (q.1.re - jTau j)
+R : ℝ := (1 - φ) * (W + q.1.im)
+hφ0 : 0 ≤ φ
+hφ1 : φ ≤ 1
+hDle : -q.1.im ≤ regDepth lam (-q.1.im) q.2
+hRn : 0 ≤ R
+hφ : ¬φ = 1
+hgap : 0 ≤ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ∧ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ≤ κ / η
+hcR : κ / η ≤ c
+⊢ -(jCut η (q.1.re - jTau j) * q.1.im) - jCut η (q.1.re - jTau j) * regDepth lam (-q.1.im) q.2 + q.1.im +
+      regDepth lam (-q.1.im) q.2 =
+    -(jCut η (q.1.re - jTau j) * q.1.im * regDepth lam (-q.1.im) q.2 * (regDepth lam (-q.1.im) q.2)⁻¹) -
+          jCut η (q.1.re - jTau j) * regDepth lam (-q.1.im) q.2 +
+        q.1.im * regDepth lam (-q.1.im) q.2 * (regDepth lam (-q.1.im) q.2)⁻¹ +
+      regDepth lam (-q.1.im) q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:190:8: error: `simp` made no progress
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:204:41: error: unsolved goals
+case refine_1
+negative j : Bool
+ρ : ℝ
+hρ : ρ < 1 / 16
+a : ℝ := 2 * jRL negative
+ha : 1 / 2 ≤ a
+ha2 : 0 ≤ a + 2
+hB : 0 ≤ jB
+C : ℝ := 1 + (a + 2) * jB
+hC : 1 ≤ C
+p : ℝ := 1 / (2 * C ^ 2)
+hp0 : 0 < p
+hp1 : p ≤ 1
+B : ℝ
+hBcut : 0 ≤ B
+hCut : ∀ (η : ℝ), 0 < η → ∀ (j : Bool) (q : ℂ × ℂ), ‖fderiv ℝ (fun p => jCut η (p.1.re - jTau j)) q‖ ≤ 2 * B / η
+Ke : ℝ := 5 + 16 * jB
+Kc : ℝ := 3 + 4 * B + (a + 6) * jB
+hKe : 0 < Ke
+hKc : 0 < Kc
+ε : ℝ := p / (128 * Ke)
+hε : 0 < ε
+r : ℝ
+hr : 0 < r
+hsoft :
+  ∀ (q : ℂ × ℂ) (W : ℝ),
+    ‖q.1 - ↑(jTau j)‖ < r →
+      |W| < r →
+        ‖q.2‖ ≤ ρ →
+          pcjJetReg2 (q, W) ∈ goodL negative ∧
+            q ∈ goodB j ∧
+              ‖fderiv ℝ (pcjLocalJet2 negative j) (q, W) - pcjJetA2 negative j‖ ≤ ε ∧
+                ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+cs : ℝ
+hcs : 0 < cs
+hcsC : cs ≤ pcjC
+left✝ : cs < 1 / 8
+hcsBudget : cs * (a + 2) * jB ≤ 1 / 16
+c : ℝ := min cs (p / (128 * Kc))
+hc : 0 < c
+hc1 : c ≤ 1
+hcBudget : c * (a + 2) * jB ≤ 1 / 16
+η : ℝ := min (r / 8) pcjEta
+hη : 0 < η
+hη32 : η ≤ 1 / 32
+hηr : 2 * η < r
+δ : ℝ
+lam : ℝ → ℝ
+L κ : ℝ
+hδ : 0 < δ
+hδρ : δ < ρ
+hp : IsProfile lam δ L κ
+hL : L ≤ c
+hκ : κ ≤ c * η
+hkη : κ ≤ η
+hNear : ∀ q ∈ jBoxR2 j δ ρ η, ‖q.1 - ↑(jTau j)‖ < r ∧ |regDepth lam (-q.1.im) q.2| < r
+hGeom :
+  ∀ q ∈ jBoxR2 j δ ρ η,
+    pcjRegPoint lam q ∈ goodL negative ∧
+      q ∈ goodB j ∧
+        ‖fderiv ℝ (pcjLocalJet2 negative j) (pcjProfileLift2 lam q) - pcjJetA2 negative j‖ ≤ ε ∧
+          ‖fderiv ℝ (jOut negative j) q - LB negative j‖ ≤ ε
+hsmooth : ContDiffOn ℝ ∞ (jPolarR2 negative j lam η) (jBoxR2 j δ ρ η)
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η ∩ {q | q.1.im ≤ 0}
+v : ℂ × ℂ
+W : ℝ := regDepth lam (-q.1.im) q.2
+y : ℝ := pcjConeY2 j lam q
+t : ℝ := pcjDepthT2 lam q
+u : ℝ := pcjCutoffT2 j lam η q
+hW : 0 < W
+hu : 0 ≤ u ∧ u ≤ 1
+hE :
+  |(pcjCutoffT2 j lam η q - pcjDepthT2 lam q) * pcjConeY2 j lam q * (1 + (a - 3 / 2) * pcjConeY2 j lam q / 2) *
+        stD (pcjConeY2 j lam q)| ≤
+    1 / 16
+hcr : |pcjCr a y u| ≤ C
+hm : p / 8 * nsq v ≤ jPair p j (pcjStripD2 a j y (pcjDepthT2 lam q) u v) v
+hlocal :
+  ‖(fderiv ℝ (jLocalR2 negative j lam η) q) v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v‖ ≤
+    (ε * (1 + L) + L + 2 * B * c) * ‖v‖
+hout : ‖(fderiv ℝ (jOut negative j) q) v - mB j v‖ ≤ ε * ‖v‖
+hT :
+  ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+    2 * ε * max ‖q.1 - ↑(jTau j)‖ |W|
+hweight : |(fderiv ℝ (jWeightR j lam) q) v| ≤ jB / regDepth lam (-q.1.im) q.2 * ((3 + L) * ‖v‖)
+hwformula :
+  (fderiv ℝ (jWeightR j lam) q) v =
+    -(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+      (2 * jSide j * v.1.re - pcjConeY2 j lam q * (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v)
+hmod :
+  pcjStripD2 (2 * jRL negative) j (pcjConeY2 j lam q) (pcjDepthT2 lam q) (pcjCutoffT2 j lam η q) v =
+    pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v +
+        (1 - (pcjConeY2 j lam q).smoothTransition) • (mB j v - pcjLocalD2 negative j (pcjCutoffT2 j lam η q) v) +
+      (-(stD (pcjConeY2 j lam q) / regDepth lam (-q.1.im) q.2) *
+          (2 * jSide j * v.1.re + pcjConeY2 j lam q * pcjDepthT2 lam q * v.1.im)) •
+        ({ re := jSide j * (2 * jRL negative - 3 / 2) * (q.1.re - jTau j) + regDepth lam (-q.1.im) q.2, im := 0 }, 0)
+hActive : stD y ≠ 0 → ‖q.1 - ↑(jTau j)‖ ≤ 2 * W
+hCore :
+  stD y ≠ 0 →
+    ‖jOut negative j q - pcjLocalJet2 negative j (q, W) -
+          ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)‖ ≤
+      4 * ε * W
+base : ℂ × ℂ := (1, 0)
+J : ℂ × ℂ := ({ re := jSide j * (a - 3 / 2) * (q.1.re - jTau j) + W, im := 0 }, 0)
+A0 : ℂ × ℂ := pcjLocalD2 negative j u v
+EL : ℂ × ℂ := (fderiv ℝ (jLocalR2 negative j lam η) q) v - A0
+EB : ℂ × ℂ := (fderiv ℝ (jOut negative j) q) v - mB j v
+EJ : ℂ × ℂ := jOut negative j q - jLocalR2 negative j lam η q - J
+w : ℝ := jWeightR j lam q
+dw : ℝ := (fderiv ℝ (jWeightR j lam) q) v
+dW : ℝ := (fderiv ℝ (fun z => regDepth lam (-z.1.im) z.2) q) v
+dwn : ℝ := -(stD y / W) * (2 * jSide j * v.1.re + y * t * v.1.im)
+Aerr : ℝ := ε * (1 + L) + L + 2 * B * c
+hL0 : 0 ≤ L
+hL1 : L ≤ 1
+hLE : ‖EL‖ ≤ Aerr * ‖v‖
+hBE : ‖EB‖ ≤ ε * ‖v‖
+hwf : dw = -(stD y / W) * (2 * jSide j * v.1.re - y * dW)
+hwEq : w = 1 - y.smoothTransition
+hw0 : 0 ≤ w
+hw1 : w ≤ 1
+hBase : ‖EL + w • (EB - EL)‖ ≤ (2 * Aerr + ε) * ‖v‖
+hd : ¬stD y = 0
+hy : 0 ≤ y ∧ y ≤ 1
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+φ : ℝ := jCut η (q.1.re - jTau j)
+R : ℝ := (1 - φ) * (W + q.1.im)
+hφ0 : 0 ≤ φ
+hφ1 : φ ≤ 1
+hDle : -q.1.im ≤ regDepth lam (-q.1.im) q.2
+hRn : 0 ≤ R
+hR : |R| ≤ c * W
+hLH : jLocalR2 negative j lam η q - pcjLocalJet2 negative j (q, W) = R • base
+hLHn : ‖jLocalR2 negative j lam η q - pcjLocalJet2 negative j (q, W)‖ ≤ c * W
+hEJ : ‖EJ‖ ≤ (4 * ε + c) * W
+k : ℝ := 1 + (a - 3 / 2) * y / 2
+hk0 : 0 ≤ k
+hk1 : k ≤ a + 2
+⊢ jSide j * a * q.1.re * 2 - jSide j * a * jTau j * 2 - jSide j * q.1.re * 3 + jSide j * jTau j * 3 + W * 2 =
+    jSide j * a * q.1.re * W * (regDepth lam (-q.1.im) q.2)⁻¹ * 2 -
+            jSide j * a * jTau j * W * (regDepth lam (-q.1.im) q.2)⁻¹ * 2 -
+          jSide j * q.1.re * W * (regDepth lam (-q.1.im) q.2)⁻¹ * 3 +
+        jSide j * jTau j * W * (regDepth lam (-q.1.im) q.2)⁻¹ * 3 +
+      W * 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:222:43: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:226:43: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:249:33: error: Application type mismatch: The argument
+  mul_le_mul_of_nonneg_left ?m.4712 hB
+has type
+  jB * (3 + L) ≤ jB * 4
+but is expected to have type
+  jB * (3 + L) ≤ 4 * jB
+in the application
+  mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?m.4712 hB)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:255:76: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJTransfer2.lean:259:42: error: No goals to be solved
+
+exit=1 killed=None peak_rss_kb=4308224 secs=84 run=060-PCJTransfer2

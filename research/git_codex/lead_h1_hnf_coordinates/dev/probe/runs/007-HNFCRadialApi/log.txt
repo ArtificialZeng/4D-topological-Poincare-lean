@@ -1,0 +1,50 @@
+contDiffAt_norm.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {n : ℕ∞ω} {x : E} (hx : x ≠ 0) : ContDiffAt ℝ n norm x
+ContDiffAt.norm.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : G → E} {x : G} {n : ℕ∞ω}
+  (hf : ContDiffAt ℝ n f x) (h0 : f x ≠ 0) : ContDiffAt ℝ n (fun y => ‖f y‖) x
+ContDiff.norm_sq.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : G → E} {n : ℕ∞ω}
+  (hf : ContDiff ℝ n f) : ContDiff ℝ n fun x => ‖f x‖ ^ 2
+ContDiffAt.sqrt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ∞ω} {x : E}
+  (hf : ContDiffAt ℝ n f x) (hx : f x ≠ 0) : ContDiffAt ℝ n (fun y => √(f y)) x
+ContDiff.sqrt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ∞ω} (hf : ContDiff ℝ n f)
+  (h : ∀ (x : E), f x ≠ 0) : ContDiff ℝ n fun y => √(f y)
+ContDiffAt.div.{uE, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {f g : E → 𝕜} {n : ℕ∞ω} (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) (hx : g x ≠ 0) :
+  ContDiffAt 𝕜 n (f / g) x
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+Homeomorph.trans.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] (h₁ : X ≃ₜ Y) (h₂ : Y ≃ₜ Z) : X ≃ₜ Z
+ContDiff.contMDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContDiff 𝕜 n f → ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f
+ContMDiff.contMDiffOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : ℕ∞ω} (hf : ContMDiff I I' n f) : ContMDiffOn I I' n f s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCRadialApi.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Continuous.eventually`
+Metric.eventually_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {p : α → Prop} :
+  (∀ᶠ (y : α) in 𝓝 x, p y) ↔ ∃ ε > 0, ∀ ⦃y : α⦄, dist y x < ε → p y
+ContinuousAt.eventually_lt.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  {f g : β → α} [TopologicalSpace β] {x₀ : β} (hf : ContinuousAt f x₀) (hg : ContinuousAt g x₀) (hfg : f x₀ < g x₀) :
+  ∀ᶠ (x : β) in 𝓝 x₀, f x < g x
+ContinuousAt.eventually_ne.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [T1Space Y] {g : X → Y} {x : X} {y : Y} (hg1 : ContinuousAt g x) (hg2 : g x ≠ y) : ∀ᶠ (z : X) in 𝓝 x, g z ≠ y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCRadialApi.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Filter.eventually_ne_nhds`
+ContinuousLinearEquiv.contDiff.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} (f : E ≃L[𝕜] F) :
+  ContDiff 𝕜 n ⇑f
+Homeomorph.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  IsOpenMap ⇑h
+Set.image_inter.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set α} (H : Injective f) :
+  f '' (s ∩ t) = f '' s ∩ f '' t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCRadialApi.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.image_inter`
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+Real.norm_eq_abs (r : ℝ) : ‖r‖ = |r|
+
+exit=1 killed=None peak_rss_kb=4214576 secs=4 run=007-HNFCRadialApi

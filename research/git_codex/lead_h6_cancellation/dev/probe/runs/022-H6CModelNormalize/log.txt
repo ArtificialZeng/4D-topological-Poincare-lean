@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelNormalize.lean:21:4: error: unsolved goals
+case symm.inl.inr
+val✝¹ val✝ : Disk 2
+h : val✝¹ = val✝ ∧ ‖↑val✝¹‖ = 1
+⊢ ‖↑val✝‖ = 1
+
+case symm.inr.inl
+val✝¹ val✝ : Disk 2
+h : val✝¹ = val✝ ∧ ‖↑val✝¹‖ = 1
+⊢ ‖↑val✝‖ = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelNormalize.lean:23:4: error: unsolved goals
+case trans.inl.inl.inr
+val✝² val✝¹ val✝ : Disk 2
+h' : val✝¹ = val✝ ∧ ‖↑val✝¹‖ = 1
+⊢ ‖↑val✝‖ = 1
+
+case trans.inr.inr.inl
+val✝² val✝¹ val✝ : Disk 2
+h' : val✝¹ = val✝ ∧ ‖↑val✝¹‖ = 1
+⊢ ‖↑val✝‖ = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelNormalize.lean:44:40: error: Application type mismatch: The argument
+  A.first_embedding.injective
+has type
+  Injective ⇑A.first
+but is expected to have type
+  A.map (Sum.inl c) = A.map (Sum.inl d) → doubleDiskRelation (Sum.inl c) (Sum.inl d)
+in the application
+  { mp := congrArg ⇑A.first, mpr := A.first_embedding.injective }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelNormalize.lean:59:40: error: Application type mismatch: The argument
+  A.second_embedding.injective
+has type
+  Injective ⇑A.second
+but is expected to have type
+  A.map (Sum.inr c) = A.map (Sum.inr d) → doubleDiskRelation (Sum.inr c) (Sum.inr d)
+in the application
+  { mp := congrArg ⇑A.second, mpr := A.second_embedding.injective }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelNormalize.lean:79:26: error: Application type mismatch: The argument
+  ContinuousMap.continuous A.first
+has type
+  Continuous ⇑A.first
+but is expected to have type
+  Continuous[?m.7, ?m.9] (?m.10 ∘ Sum.inl)
+in the application
+  And.intro (ContinuousMap.continuous A.first)
+
+exit=1 killed=None peak_rss_kb=4255328 secs=14 run=022-H6CModelNormalize

@@ -1,0 +1,21 @@
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2DerivChecks.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `mfderiv_eq_fderiv_of_mem`
+theorem mfderiv_eq_fderiv.{u_1, u_2, u_5} : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_5} [inst_3 : NormedAddCommGroup E']
+  [inst_4 : NormedSpace 𝕜 E'] {f : E → E'} {x : E},
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x) :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E'} [NormedAddCommGroup E']
+    [NormedSpace 𝕜 E'] {f} {x} =>
+  Eq.mpr
+    (Eq.refl
+      (mfderiv% f x =
+        ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)))
+    mvfderiv_eq_fderiv
+contMDiffOn_iff_contDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω}
+  {f : E → E'} {s : Set E} : ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s ↔ ContDiffOn 𝕜 n f s
+
+exit=1 killed=None peak_rss_kb=4229776 secs=4 run=031-HTP2DerivChecks
+

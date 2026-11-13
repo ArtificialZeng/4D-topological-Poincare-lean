@@ -1,0 +1,5 @@
+import IdealTheorem81
+import ActualIdealRootComparison
+import DesignDecompositionRoot
+#check @Poincare4D.IdealHandleModel.idealTheorem81_holds
+#check @Poincare4D.IdealAdapter.actualIdealRootComparison_holds

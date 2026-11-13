@@ -1,0 +1,14 @@
+import PCSSmoothRegularity
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let modules : Array Name := #[`PCSSmoothRegularity]
+  let mut owned : Array Name := #[]
+  let mut frozenOwned : Array Name := #[]
+  for m in modules do
+    let mut found := false
+    for i in [0:env.header.moduleNames.size] do
+      if env.header.moduleNames[i]! == m then
+        found := true
+        logInfo m!"PCS_AUDIT_PASS owned={owned.size} theorems={theorems} closure={seen.size} axioms={ax}"

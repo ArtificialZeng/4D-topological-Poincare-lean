@@ -1,0 +1,19 @@
+import H1NeatLevel
+import H1Band
+import RevH1Checks
+import ActualClosedCompactComponentDeletion
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+open Set Topology
+open scoped Manifold ContDiff
+#check exists_contMDiffMap_zero_one_nhds_of_isClosed
+#check CompactExhaustion.exists_superset
+#check CompactExhaustion.exists_subset
+#check CompactExhaustion.sigmaCompactSpace
+#check Poincare4D.ActualImprovedCompactEndComponents.actual_locallyConnectedSpace
+#check Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.inputs
+#check Poincare4D.CountableBufferedAttachments.MorseInputs.regular
+#check Poincare4D.CountableBufferedAttachments.MorseInputs.bottom_regular
+#check IsCompact.bddAbove_image
+#check Filter.EventuallyEq.mfderiv_eq
+#check Filter.EventuallyEq.comp_tendsto
+#check mem_nhdsSet_iff_forall

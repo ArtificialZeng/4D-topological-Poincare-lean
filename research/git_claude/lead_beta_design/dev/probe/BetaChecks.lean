@@ -1,0 +1,11 @@
+import ActualBetaCommonQuotientTarget
+open Poincare4D.ActualBetaDesign
+#print axioms BetaPresentation.quotient_q
+#print axioms BetaPresentation.q_eq_iff
+#print axioms BetaPresentation.singleton_off_support
+#print axioms BetaPresentation.q_eq_iff_of_mem_support
+#print axioms BetaPresentation.compact_frontier_singleton
+#print axioms BetaPresentation.sphere_infty_singleton
+#check actualBetaRecognitionTarget
+#check actualBetaDesignIdentificationTarget
+#check actualBetaToCommonQuotientTarget

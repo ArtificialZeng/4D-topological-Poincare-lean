@@ -1,0 +1,31 @@
+import PCollEstimate
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ParentCollarLead
+open ThreeStageSmoothAtlas
+open BoundaryPeriodicLocal (gap epsilon phaseConstant leftParameter rightParameter)
+
+def cornerFwd (negative : Bool) (d : ℝ) (x : ℝ × ℂ) : ℝ × ℝ × ℝ :=
+  let b := collarBase negative d
+    (AffineMap.lineMap (leftParameter negative) (rightParameter negative) (2 * x.1), x.2.re)
+  collarAngle negative d (b.1, b.2, x.2.im)
+
+theorem collarCoordR_eq (negative : Bool) (lam : ℝ → ℝ) (p : (ℝ × ℂ) × ℝ) :
+    collarCoordR negative lam p = (p.2, cornerFwd negative (regDepth lam p.2 p.1.2) p.1) := rfl
+
+theorem param_ne (negative : Bool) : rightParameter negative - leftParameter negative ≠ 0 := by
+  have hg : gap = 1 / 8 := by
+    simp only [BoundaryPeriodicLocal.gap, GlobalSelfPlumbing.portRadius, GlobalSelfPlumbing.normalRadius]
+    norm_num
+  cases negative <;> simp [BoundaryPeriodicLocal.rightParameter, BoundaryPeriodicLocal.leftParameter, hg] <;>
+    nlinarith [Real.pi_pos]
+
+theorem cornerInv_fwd (negative : Bool) (d : ℝ) (x : ℝ × ℂ) :
+    cornerInv negative d (cornerFwd negative d x) = x := by
+  have hp := param_ne negative
+  cases negative
+  · simp [cornerInv, cornerFwd, collarBase, collarAngle, collarAngleInv, collarBaseInv,
+      BoundaryPeriodicLocal.epsilon, BoundaryPeriodicLocal.phaseConstant, AffineMap.lineMap_apply] at hp ⊢
+    sorry
+  · sorry
+end Poincare4D.ParentCollarLead

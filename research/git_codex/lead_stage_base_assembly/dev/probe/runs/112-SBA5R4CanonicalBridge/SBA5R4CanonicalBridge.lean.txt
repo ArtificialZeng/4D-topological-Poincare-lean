@@ -1,0 +1,59 @@
+import SBA5R4CanonicalParams
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set
+open scoped Manifold ContDiff
+namespace Poincare4D.SBA5.R4
+open ParentCollarLead SmoothStageLead
+open GlobalSelfPlumbing (Ambient)
+open InteriorHalfSpace (E4 modelChart)
+open GlobalPlumbingInteriorAtlas (ambientEquiv)
+open ThreeStageSmoothAtlas (expMap logMap modelChart_val contDiff_expMap contDiffOn_logMap)
+variable {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {N : ℕ}
+
+theorem rawParentChart_canonical_compat (P : ParentCollarR2 sign k N) (τ : ℝ)
+    (b : Option (FiniteKinkPorts.Label n)) : Compat (rawParentChart P τ) ((SBase.blockPatch sign b).half) := by
+  let e := rawParentChart P τ
+  let A := SBase.blockPatch sign b
+  let c := fun q : negWindow (ExplicitFiniteGeneratorTubes.radius sign k) P.ε τ => P.G q
+  obtain ⟨hf,hb⟩ := P.smooth_neg τ b
+  apply compatOn_to_groupoid e A.half c A.map hf hb parentParamsE
+    (fun y => ambientEquiv.symm (logMap y)) (fun q => expMap (ambientEquiv q)) parentCoords
+  · intro y hy
+    exact contDiff_parentParamsE.contDiffAt
+  · intro y hy
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    have hv : ((𝓡∂ 4).symm y).val = y := (𝓡∂ 4).right_inv hy.2
+    have hpos : 0 < y 0 := by rw [← hv]; exact A.half_target_pos hu.1
+    have hopen : IsOpen {y : E4 | 0 < y 0} := isOpen_lt continuous_const (by fun_prop)
+    exact ambientEquiv.symm.contDiff.contDiffAt.comp y (contDiffOn_logMap.contDiffAt (hopen.mem_nhds hpos))
+  · intro q
+    exact (contDiff_expMap.comp ambientEquiv.contDiff).contDiffAt
+  · intro p
+    exact contDiff_parentCoords.contDiffAt
+  · intro y hy
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    obtain ⟨q,r,hq,hr,hcoords,hcan⟩ := raw_parent_canonical_overlap P τ b _ (e.map_target hu.1) hu.2
+    have hv : ((𝓡∂ 4).symm y).val = y := (𝓡∂ 4).right_inv hy.2
+    have hcy : y = parentCoords q.val := by
+      rw [← hv,← e.right_inv hu.1]
+      exact hcoords
+    refine ⟨q,r,?_,hq.trans hr.symm,?_⟩
+    · rw [hcy,parentParamsE_coords]
+    · change (A.half (e.symm ((𝓡∂ 4).symm y))).val = _
+      rw [hcan,modelChart_val]
+  · intro y hy
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    obtain ⟨q,r,hq,hr,hcoords,hcan⟩ := raw_parent_canonical_overlap P τ b _ hu.2 (A.half.map_target hu.1)
+    have hv : ((𝓡∂ 4).symm y).val = y := (𝓡∂ 4).right_inv hy.2
+    have hcy : y = expMap (ambientEquiv r.val) := by
+      rw [← hv,← A.half.right_inv hu.1,hcan,modelChart_val]
+    refine ⟨r,q,?_,hr.trans hq.symm,?_⟩
+    · rw [hcy,AmbientPatch.logMap_expMap,ContinuousLinearEquiv.symm_apply_apply]
+    · exact hcoords
+end Poincare4D.SBA5.R4

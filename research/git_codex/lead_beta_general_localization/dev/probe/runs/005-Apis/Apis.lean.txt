@@ -1,0 +1,9 @@
+import BetaLocalizationTarget
+#check IsProperMap.isCompact_preimage
+#check IsProperMap.restrictPreimage
+#check IsProperMap.comp
+#check LocallyFinite.preimage_continuous
+#check Poincare4D.AnnularLayers.paste_closed
+#check Poincare4D.AnnularLayers.scalarBandCover_exists
+#check Homeomorph.isProperMap
+#check Homeomorph.sets

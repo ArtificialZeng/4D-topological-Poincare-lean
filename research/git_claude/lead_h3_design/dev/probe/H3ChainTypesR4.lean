@@ -1,0 +1,9 @@
+import H3AssemblyR3
+#check DifferentialGeometry.Homology.relativeChainComplex
+#check DifferentialGeometry.Topology.integralRelativeHomology
+#check DifferentialGeometry.Topology.integralRelativeHomologyMap
+#check HomologicalComplex.X
+#check HomologicalComplex.d
+#check ModuleCat.of
+#check Poincare4D.H2R5.PresentationExportR21
+#print Poincare4D.H2R5.PresentationExportR21

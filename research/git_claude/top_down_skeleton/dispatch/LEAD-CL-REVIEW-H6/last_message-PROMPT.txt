@@ -1,0 +1,46 @@
+**Overall verdict: PASS_WITH_SCOPE.** No MAJOR or BLOCKER findings. Everything I'm asking for is a change to records or documentation; no frozen statement needs to change.
+
+| # | Verdict | Basis |
+|---|---|---|
+| 1. `cancellationProductTarget` | **PASS** | True as stated. The C3 check compiled; the rest of C1–C5 is argued. |
+| 2. `TopCertificate` | **PASS_WITH_SCOPE** | Honest and not too weak. Downstream never reads it. |
+| 3. `Itinerary` | **PASS_WITH_SCOPE** | A faithful formulation, but `unique` assumes half of the conclusion (compiled). |
+| 4. `oneChunkExchangeTarget` | **PASS_WITH_SCOPE** | Correctly an open port, not vacuous, not trivially false. Two pinning gaps. |
+
+**Q1.**
+- **C3 compiled.** `revH6_lower_open_image` shows that `InvarianceOfDomainManifold` applies in dimension 4 to the `lower_manifold` charts of `Z.lower`.
+- **C4 is sound without tameness.** It does not need the attaching region's boundary to be tame inside the lower face. Extending τ by zero is continuous by the pasting lemma, using only C3, so a wild foot boundary is harmless.
+- **`upper_eq` checked.** It agrees point class by point class with the new top produced by the lens construction.
+- **No unsatisfiable field.** I found no field of `CancellingPresentation` that a genuine cancelling pair cannot satisfy, so there is no `False` derivation. `crossing_only` holds after thinning the matched handles (argued).
+- **Remaining weight.** C2, the explicit model of the glued pair, is the large piece. No instance with a nonempty handle family is compiled.
+
+**Q2.**
+- **Strength.** The charts cover every point, and the certificate pins the boundary to exactly the faces. `closed_embedding` is redundant.
+- **Use.** The cancellation argument uses only `lower_manifold`. The bridge never reads the certificate.
+- **Side fields untested.** The fields about the side are only exercised by the empty-side sanity instance.
+
+**Q3.**
+- **Faithful parts.** `two_legs` is a correct reading of "never through more than two chunks", and the bottom marks and time windows are correct too.
+- **Compiled.** `revH6_unique_of_bridgeConclusion` shows the bridge's own output forces `Itinerary.unique` (the same reasoning gives `rooted`, argued).
+- **Consequence.** The proved bridge does not establish that product lines never collide. That stays open in leaf T1e.
+- **Diagram 10.6.** The figure is blank in the local text, so neither `side_eq` nor `unique` can be checked against it.
+
+**Q4.**
+- **Not trivially false.** The port is consistent with `WhitneyActionR3.delta`.
+- **Pinning gaps.** The exchanged triad's lower and upper faces are not tied to anything, and neither are the K-component belt spheres.
+- **R3 role assignment (low confidence).** R3 removes B-handle traces, while the scanned text seems to subtract the X_i handles. That is R3's choice, not this package's; the scan is too garbled to be sure.
+
+Required changes R1–R5 are in `REVIEW.md`:
+1. Mark C3 as small and retire Risk 1.
+2. Record that the bridge does not discharge uniqueness (rows survey row 13 and leaf T1e).
+3. List the unpinned faces and belt spheres as scope.
+4. Compile a nonempty-side instance and a one-pair instance.
+5. Lead to reconcile R3's B/X assignment with the printed text.
+
+The compiled checks are in `source/RevH6Check.lean`, built with receipt `build/RevH6Check-001.json`. It exited 0 and uses only the standard axioms, with no sorry. Scratch runs 002–005 had no failed attempts.
+
+Files are in `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h6`:
+- `REVIEW.md`
+- `HANDOFF.md`
+
+[cost_usd=2.1157855999999997 is_error=False]

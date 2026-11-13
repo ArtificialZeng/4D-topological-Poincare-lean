@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_rows34_leaves/dev/probe/B1.lean:35:10: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hs.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_rows34_leaves/dev/probe/B1.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖radialCoeff t (inclusion p) • ↑(↑(inclusion p)).2‖
+in the target expression
+  scale (↑(radial t (inclusion p))).1 * normalRadius < ‖radialCoeff t (inclusion p) • ↑(↑p).2‖
+
+t : ↑unitInterval
+p : Outer
+hscale : scale (↑(radial t (inclusion p))).1 ≤ scale (↑p).1
+hw : ‖↑(↑p).2‖ ≤ normalRadius
+⊢ scale (↑(radial t (inclusion p))).1 * normalRadius < ‖radialCoeff t (inclusion p) • ↑(↑p).2‖
+
+exit=1 killed=None peak_rss_kb=4173488 secs=11 run=016-B1

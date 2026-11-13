@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:36:8: warning: `ext` did not consume the patterns `a`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:38:43: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:35:70: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+R : HARadialField S G
+x : Disk S.k
+hx : ‖x‖ ≤ 1
+b t : ℝ
+ht : t ∈ Ioo 0 b
+hq : ‖Real.exp (-t) • x‖ ≤ 1
+hd : HasDerivAt (fun t => Real.exp (-t) • x) (-(Real.exp (-t) • x)) t
+hm : HasMFDerivAt% (fun t => Real.exp (-t) • x) t (ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)))
+hc :
+  HasMFDerivAt% (S.core ∘ fun t => Real.exp (-t) • x) t
+    (mfderiv% S.core (Real.exp (-t) • x) ∘SL ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)))
+⊢ (mfderiv% S.core (Real.exp (-t) • x)) ((ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x))) 1) =
+    1 • (mfderiv% S.core (Real.exp (-t) • x)) (-(Real.exp (-t) • x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:41:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% S.core (Real.exp (-t) • x) ∘SL ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x))
+in the target expression
+  HasMFDerivAt% (S.core ∘ fun t => Real.exp (-t) • x) t
+    (mfderiv% S.core (Real.exp (-t) • x) ∘SL ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+R : HARadialField S G
+x : Disk S.k
+hx : ‖x‖ ≤ 1
+b t : ℝ
+ht : t ∈ Ioo 0 b
+hq : ‖Real.exp (-t) • x‖ ≤ 1
+hd : HasDerivAt (fun t => Real.exp (-t) • x) (-(Real.exp (-t) • x)) t
+hm : HasMFDerivAt% (fun t => Real.exp (-t) • x) t (ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)))
+hc :
+  HasMFDerivAt% (S.core ∘ fun t => Real.exp (-t) • x) t
+    (mfderiv% S.core (Real.exp (-t) • x) ∘SL ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)))
+he :
+  mfderiv% S.core (Real.exp (-t) • x) ∘SL ContinuousLinearMap.toSpanSingleton ℝ (-(Real.exp (-t) • x)) =
+    ContinuousLinearMap.smulRight 1 (R.R (S.core (Real.exp (-t) • x)))
+⊢ HasMFDerivAt[Ioo 0 b] (fun t => S.core (Real.exp (-t) • x)) t
+    (ContinuousLinearMap.smulRight 1 (R.R ((fun t => S.core (Real.exp (-t) • x)) t)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:39:6: warning: This simp argument is unused:
+  ContinuousLinearMap.toSpanSingleton_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.one_apply, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrinkCore.lean:39:49: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.one_apply, ContinuousLinearMap.toSpanSingleton_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4271552 secs=5 run=006-HTAShrinkCore

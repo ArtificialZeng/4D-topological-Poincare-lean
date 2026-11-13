@@ -1,0 +1,70 @@
+def IsMIntegralCurveOn.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (ℝ → M) → ((x : M) → TangentSpace I x) → Set ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {I} {M} [TopologicalSpace M]
+    [ChartedSpace H M] γ v s =>
+  ∀ t ∈ s, HasMFDerivAt[s] γ t (ContinuousLinearMap.smulRight 1 (v (γ t)))
+def IsMIntegralCurveAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (ℝ → M) → ((x : M) → TangentSpace I x) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {I} {M} [TopologicalSpace M]
+    [ChartedSpace H M] γ v t₀ =>
+  ∀ᶠ (t : ℝ) in 𝓝 t₀, HasMFDerivAt% γ t (ContinuousLinearMap.smulRight 1 (v (γ t)))
+def IsMIntegralCurve.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] → (ℝ → M) → ((x : M) → TangentSpace I x) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {I} {M} [TopologicalSpace M]
+    [ChartedSpace H M] γ v =>
+  ∀ (t : ℝ), HasMFDerivAt% γ t (ContinuousLinearMap.smulRight 1 (v (γ t)))
+Set.EqOn.closure.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+  {s : Set Y} {f g : Y → X} (h : EqOn f g s) (hf : Continuous f) (hg : Continuous g) : EqOn f g (closure s)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTACoreApi.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Set.EqOn.of_subset`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTACoreApi.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.eqOn_closure`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTACoreApi.lean:11:7: error(lean.unknownIdentifier): Unknown constant `HasMFDerivAt.comp_hasDerivAt`
+IsMIntegralCurve.isMIntegralCurveOn.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace H M] {γ : ℝ → M} {v : (x : M) → TangentSpace I x} (h : IsMIntegralCurve γ v) (s : Set ℝ) :
+  IsMIntegralCurveOn γ v s
+HasMFDerivAt.hasMFDerivWithinAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {x : M} {s : Set M}
+  {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} (h : HasMFDerivAt% f x f') : HasMFDerivAt[s] f x f'
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+hasDerivAt_exp.{u_1} {𝕂 : Type u_1} [RCLike 𝕂] {x : 𝕂} : HasDerivAt NormedSpace.exp (NormedSpace.exp x) x
+Real.hasDerivAt_exp (x : ℝ) : HasDerivAt Real.exp (Real.exp x) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTACoreApi.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `mem_closure_Ioo`
+closure_Ioo.{u_1} {α : Type u_1} [TopologicalSpace α] [LinearOrder α] [OrderTopology α] [DenselyOrdered α] {a b : α}
+  (hab : a ≠ b) : closure (Ioo a b) = Icc a b
+Real.exp_le_one_iff {x : ℝ} : Real.exp x ≤ 1 ↔ x ≤ 0
+
+exit=1 killed=None peak_rss_kb=4178624 secs=23 run=004-HTACoreApi

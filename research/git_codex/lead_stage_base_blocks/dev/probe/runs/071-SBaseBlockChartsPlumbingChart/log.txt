@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:420:53: error: Type mismatch: After simplification, term
+  u.property.right.right.left
+ has type
+  |(↑↑u).ofLp 2| < Real.pi
+but is expected to have type
+  |?m.734 - ?m.735| < Real.pi
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:453:6: error: 'change' tactic failed, pattern
+  ‖(plumbingCoord α β ↑u).2‖ < normalRadius
+is not definitionally equal to target
+  ‖((ThreeStageSmoothAtlas.portMap sign (k, false)) ↑(plumbingCross σ η α β u) +
+          (FiniteKinkPorts.center (k, false), 0)).2‖ <
+    normalRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_stage_base_blocks/dev/probe/SBaseBlockChartsPlumbingChart.lean:456:6: error: 'change' tactic failed, pattern
+  ‖(KinkyPlumbing.planeTwist (sign k)) (plumbingCoord α β ↑u).1‖ < normalRadius
+is not definitionally equal to target
+  ‖((ThreeStageSmoothAtlas.portMap sign (k, true)) ↑(plumbingCross σ η α β u) +
+          (FiniteKinkPorts.center (k, true), 0)).2‖ <
+    normalRadius
+
+exit=1 killed=None peak_rss_kb=4214000 secs=11 run=071-SBaseBlockChartsPlumbingChart

@@ -1,0 +1,41 @@
+continuous_quot_lift.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {r : X → X → Prop}
+  {f : X → Y} (hr : ∀ (a b : X), r a b → f a = f b) (h : Continuous f) : Continuous (Quot.lift f hr)
+Quot.map.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} {ra : α → α → Prop} {rb : β → β → Prop} (f : α → β)
+  (h : ∀ ⦃a b : α⦄, ra a b → rb (f a) (f b)) : Quot ra → Quot rb
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/QuotAPI.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Quot.map_mk`
+Quot.lift_mk.{u_1, u_4} {α : Sort u_1} {γ : Sort u_4} {r : α → α → Prop} (f : α → γ)
+  (h : ∀ (a₁ a₂ : α), r a₁ a₂ → f a₁ = f a₂) (a : α) : Quot.lift f h (Quot.mk r a) = f a
+Homeomorph.mk.{u_4, u_5} {X : Type u_4} {Y : Type u_5} [TopologicalSpace X] [TopologicalSpace Y] (toEquiv : X ≃ Y)
+  (continuous_toFun : Continuous toEquiv.toFun := by
+    first
+    | fun_prop
+    | eta_expand; dsimp; fun_prop
+    | skip)
+  (continuous_invFun : Continuous toEquiv.invFun := by
+    first
+    | fun_prop
+    | eta_expand; dsimp; fun_prop
+    | skip) :
+  X ≃ₜ Y
+continuous_sum_dom.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X ⊕ Y → Z} : Continuous f ↔ Continuous (f ∘ Sum.inl) ∧ Continuous (f ∘ Sum.inr)
+continuous_sigma.{u, u_2, u_4} {X : Type u} {ι : Type u_2} {σ : ι → Type u_4} [(i : ι) → TopologicalSpace (σ i)]
+  [TopologicalSpace X] {f : Sigma σ → X} (hf : ∀ (i : ι), Continuous fun a => f ⟨i, a⟩) : Continuous f
+continuous_sigmaMk.{u_2, u_4} {ι : Type u_2} {σ : ι → Type u_4} [(i : ι) → TopologicalSpace (σ i)] {i : ι} :
+  Continuous (Sigma.mk i)
+Poincare4D.FramingInvariant.normalWinding_homotopic {r : ℝ} {w : Poincare4D.FramingInvariant.PuncturedDisk r}
+  {p q : Path w w} (h : p.Homotopic q) :
+  Poincare4D.FramingInvariant.normalWinding p = Poincare4D.FramingInvariant.normalWinding q
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/QuotAPI.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.FramingInvariant.normalWinding_const`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/QuotAPI.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.FramingInvariant.normalWinding_refl`
+Poincare4D.FramingInvariant.PuncturedDisk (r : ℝ) : Type
+Poincare4D.FramingInvariant.baseCircleLoop : Path 0 0
+Path.Homotopic.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ : X} (p₀ p₁ : Path x₀ x₁) : Prop
+ContinuousMap.Nullhomotopic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) : Prop
+ContractibleSpace.{u_1} (X : Type u_1) [TopologicalSpace X] : Prop
+SimplyConnectedSpace.paths_homotopic.{u_3} {X : Type u_3} [TopologicalSpace X] [SimplyConnectedSpace X] {x y : X}
+  (p₁ p₂ : Path x y) : p₁.Homotopic p₂
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/QuotAPI.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `Metric.instContractibleSpaceClosedBall`
+
+exit=1 killed=None peak_rss_kb=4062752 secs=11 run=007-QuotAPI

@@ -1,0 +1,187 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:43:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑L
+in the target expression
+  L ((mfderiv% c a) u) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+
+case e'_1
+D : Type u_1
+E : Type u_2
+F : Type u_3
+H : Type u_4
+M : Type u_5
+inst✝¹² : NormedAddCommGroup D
+inst✝¹¹ : NormedSpace ℝ D
+inst✝¹⁰ : FiniteDimensional ℝ D
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : TopologicalSpace H
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace H M
+I : ModelWithCorners ℝ F H
+inst✝ : IsManifold I ∞ M
+c : D → M
+hc : ContMDiff 𝓘(ℝ, D) I ∞ c
+K : Set D
+hK : IsCompact K
+hinj : InjOn c K
+a : D
+ha : a ∈ K
+hi : Injective ⇑(mfderiv% c a)
+d : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞
+hda : c a ∈ d.source
+A : Set D := c ⁻¹' d.source
+hA : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+f : D → E := ↑d.toPartialEquiv ∘ c
+hf : ContDiffOn ℝ ∞ f A
+g : D → E
+hg : ContDiff ℝ ∞ g
+hgf : g =ᶠ[𝓝 a] f
+hder : ∀ (u : D), (fderiv ℝ g a) u = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+L : TangentSpace I (c a) ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (↑d.toPartialEquiv (c a))
+hL : ↑L = mfderiv% ↑d.toPartialEquiv (c a)
+u v : D
+huv : (fderiv ℝ g a) u = (fderiv ℝ g a) v
+h : (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) v)
+⊢ L ((mfderiv% c a) u) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    D
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, D) a
+  in the application
+    (mfderiv% c a) u
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:43:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑L
+in the target expression
+  L ((mfderiv% c a) v) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) v)
+
+case e'_2
+D : Type u_1
+E : Type u_2
+F : Type u_3
+H : Type u_4
+M : Type u_5
+inst✝¹² : NormedAddCommGroup D
+inst✝¹¹ : NormedSpace ℝ D
+inst✝¹⁰ : FiniteDimensional ℝ D
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : TopologicalSpace H
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace H M
+I : ModelWithCorners ℝ F H
+inst✝ : IsManifold I ∞ M
+c : D → M
+hc : ContMDiff 𝓘(ℝ, D) I ∞ c
+K : Set D
+hK : IsCompact K
+hinj : InjOn c K
+a : D
+ha : a ∈ K
+hi : Injective ⇑(mfderiv% c a)
+d : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞
+hda : c a ∈ d.source
+A : Set D := c ⁻¹' d.source
+hA : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+f : D → E := ↑d.toPartialEquiv ∘ c
+hf : ContDiffOn ℝ ∞ f A
+g : D → E
+hg : ContDiff ℝ ∞ g
+hgf : g =ᶠ[𝓝 a] f
+hder : ∀ (u : D), (fderiv ℝ g a) u = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+L : TangentSpace I (c a) ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (↑d.toPartialEquiv (c a))
+hL : ↑L = mfderiv% ↑d.toPartialEquiv (c a)
+u v : D
+huv : (fderiv ℝ g a) u = (fderiv ℝ g a) v
+h : (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) v)
+⊢ L ((mfderiv% c a) v) = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) v)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    D
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, D) a
+  in the application
+    (mfderiv% c a) v
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:50:34: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hB hxB
+has type `(𝓝 x).1 B` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f x
+in the target expression
+  R (↑d.toPartialEquiv (c x)) = (fderiv ℝ g x) (-x)
+
+D : Type u_1
+E : Type u_2
+F : Type u_3
+H : Type u_4
+M : Type u_5
+inst✝¹² : NormedAddCommGroup D
+inst✝¹¹ : NormedSpace ℝ D
+inst✝¹⁰ : FiniteDimensional ℝ D
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : TopologicalSpace H
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace H M
+I : ModelWithCorners ℝ F H
+inst✝ : IsManifold I ∞ M
+c : D → M
+hc : ContMDiff 𝓘(ℝ, D) I ∞ c
+K : Set D
+hK : IsCompact K
+hinj : InjOn c K
+a : D
+ha : a ∈ K
+hi : Injective ⇑(mfderiv% c a)
+d : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞
+hda : c a ∈ d.source
+A : Set D := ⋯
+hA : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+f : D → E := ⋯
+hf : ContDiffOn ℝ ∞ f A
+g : D → E
+hg : ContDiff ℝ ∞ g
+hgf : g =ᶠ[𝓝 a] f
+hder : ∀ (u : D), (fderiv ℝ g a) u = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+L : TangentSpace I (c a) ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (↑d.toPartialEquiv (c a))
+hL : ↑L = mfderiv% ↑d.toPartialEquiv (c a)
+hgi : Injective ⇑(fderiv ℝ g a)
+R : E → E
+hR : ContDiff ℝ ∞ R
+_hRc : IsCompact (tsupport R)
+_hRs : tsupport R ⊆ univ
+hRc : ∀ᶠ (x : D) in 𝓝 a, R (g x) = (fderiv ℝ g x) (-x)
+V : (x : M) → TangentSpace I x := ⋯
+hV : ContMDiffOn I I.tangent ∞ (fun y => ⟨y, VectorField.mpullback I 𝓘(ℝ, E) (↑d.toPartialEquiv) R y⟩) d.source
+B : Set D
+hBsub : B ⊆ {x | (fun x => g x = f x) x}
+hB : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] B
+haB : a ∈ B
+x : D
+hxA : x ∈ A
+hxB : x ∈ B
+hxR : R (g x) = (fderiv ℝ g x) (-x)
+hfx : g =ᶠ[𝓝 x] ↑d.toPartialEquiv ∘ c
+⊢ R (↑d.toPartialEquiv (c x)) = (fderiv ℝ g x) (-x)
+
+exit=1 killed=None peak_rss_kb=4286912 secs=4 run=040-HTP2RadialInChart

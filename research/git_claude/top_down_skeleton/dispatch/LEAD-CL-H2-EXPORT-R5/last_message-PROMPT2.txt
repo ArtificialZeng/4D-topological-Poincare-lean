@@ -1,0 +1,37 @@
+Revision 2.1 is complete: all six items are applied and all five new official builds exit 0. `H2R5Target.lean` is untouched (sha256 prefix `a247ee73e771…`, as reviewed); the new freeze is `source/H2R5TargetR21.lean`. `H2TargetR21` is OPEN and the original theorem remains INCOMPLETE.
+
+## Status per item
+
+| Item | Status | What was done |
+|---|---|---|
+| 1 (R1) | done | `REINDEX.md` §3 now lists `Section10SkeletonAuditR3.lean:103` and the probe `RegressionGuardsR3.lean:37` with replacements (`characteristic_trace_nonemptyR21`, compiled). The two files are read-only and were not edited. |
+| 2 (R2) | done | `PresentationExportR21.middle_eq : Q.middle = equivalence.middleLevel`, the time-one image of the characteristic middle face. Compiled: it lies in the chunk, reaches the chunk's side, and contains every marked tube at its literal position. |
+| 3 (R3) | done | `SPEC.md` §2 and §3 state that the equivalence alone is no tie to Freedman's chunk; the ties are the class-to-tail comparison and the provenance target. |
+| 4 (R4) | done | `BoundaryCollar`, `CarvedSlab`, `slabConventionR21`, `slabFacesTargetR21`, and `inTailTarget5R21` restated as `low i ≤ tailIndex i ≤ high i`. Sanity on the product chunk: a collar of `W ⊤`, the slab `P × [0,1/4]` carved from it, and a pushed-off core meeting it only in `slab.upper ∩ core.lower`. |
+| 5 (R5) | done | `middleLevelRegularTarget`, outside `H2TargetR21` (audit separation pin). The product chunk satisfies its topological part. |
+| 6 | done | The port statement changed, so it is re-proved as `h2TargetR3_of_h2TargetR21` (with `h1_h2_chainR21`). `REPORT.md` §0 and `HANDOFF.md` are rewritten. |
+
+## Official exit codes
+
+| Module | Receipt | Exit |
+|---|---|---|
+| `H2R5TargetR21` | `build/H2R5TargetR21-001.json` | 0 |
+| `H2R5LemmasR21` | `build/H2R5LemmasR21-001.json` | 0 |
+| `H2R5SanityR21` | `build/H2R5SanityR21-001.json` | 0 |
+| `H2R5ReindexR21` | `build/H2R5ReindexR21-001.json` | 0 |
+| `H2R5AuditR21` | `build/H2R5AuditR21-001.json` | 0 |
+
+The audit reports only `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. The revision 1 modules were not rebuilt; their receipts still match their sources.
+
+## Things you should know
+
+- **The slab Props are not load-bearing.** `H2TargetR21` keeps the two reviewed conjuncts (class-to-tail and provenance). `slabConventionR21`, `slabFacesTargetR21`, `inTailTarget5R21` and `middleLevelRegularTarget` are separate open Props. Your decision said they "stay", not that they join H2; say so if you want them conjoined.
+- **"Only Diagram 10.6 slabs are legacy slabs" is a convention, not a checked field.** It governs what the producer lists in `raw.slabs`; it is recorded in the docstring and in `SPEC.md` §6.
+- **`middleLevelRegularTarget` is necessary for H3, not complete.** Its signs are labels, as in the existing `SignedIntersectionsR2`; agreement with orientations is not stated.
+- **R2 adds one small argued risk.** The legacy `Relative23.smooth` is now asked on a set that, near the side, is the image of a topological map. The producer chooses the isotopy, so I believe this is harmless.
+- **No new instances beyond the no-handle product chunk.** The Props that need a blueprint have none.
+- **The supplier defect is unchanged.** `PlacementGeometryR2` still refers to three undefined constants; I did not re-run `H2R5PortAudit`.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/HANDOFF.md`
+
+[cost_usd=18.937582599999992 is_error=False]

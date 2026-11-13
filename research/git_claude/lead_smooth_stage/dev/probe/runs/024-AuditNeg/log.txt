@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/AuditNeg.lean:5:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/AuditNeg.lean:7:0: error: don't know how to synthesize implicit argument `α`
+  @discard CommandElabM ?kResultTy✝ ReaderT.instFunctorOfMonad do
+    let __do_lift ← getEnv
+    let env : Environment := __do_lift.setExporting false
+    let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+    let r1 ←
+      tryCatch
+          (match env.find? `Poincare4D.SmoothStageLead.thisConstantDoesNotExist with
+          | some val => pure false
+          | x => Lean.throwError (toMessageData "UNKNOWN_CONSTANT_IN_CLOSURE"))
+          fun x => pure true
+    have __do_jp : Unit → CommandElabM ?kResultTy✝ := fun __r => do
+      logInfo ((MessageData.ofFormat ∘ format) "UNKNOWN_CONSTANT_REJECTED")
+      let pending : Array Name := #[`auditNegBad]
+      let seen : Std.HashSet Name := ∅
+      let _ ←
+        forIn { } (pending, seen) fun x __s =>
+            let pending := __s.1;
+            let seen := __s.2;
+            if (!pending.isEmpty) = true then
+              let n := pending.back!;
+              let pending := pending.pop;
+              if seen.contains n = true then pure (ForInStep.yield (pending, seen))
+              else
+                let seen := seen.insert n;
+                match env.find? n with
+                | some ci =>
+                  have __do_jp := fun __r =>
+                    have __do_jp := fun __r =>
+                      let pending := pending ++ ci.type.getUsedConstants;
+                      have __do_jp := fun __r pending =>
+                        match ci with
+                        | ConstantInfo.inductInfo v =>
+                          let pending := pending ++ v.ctors.toArray;
+                          pure (ForInStep.yield (pending, seen))
+                        | ConstantInfo.recInfo v => do
+                          let __s ←
+                            forIn v.rules pending fun r __s =>
+                                let pending := __s;
+                                let pending := pending ++ r.rhs.getUsedConstants;
+                                pure (ForInStep.yield pending)
+                          let pending : Array Name := __s
+                          pure (ForInStep.yield (pending, seen))
+                        | x => pure (ForInStep.yield (pending, seen));
+                      match ci.value? true with
+                      | some value =>
+                        let pending := pending ++ value.getUsedConstants;
+                        __do_jp () pending
+                      | x => __do_jp () pending;
+                    if ci.isAxiom = true then
+                      if allowed.contains n = true then __do_jp ()
+                      else do
+                        let __r ← Lean.throwError (toMessageData "Nonstandard closure axiom " ++ toMessageData n)
+                        __do_jp __r
+                    else __do_jp ();
+                  if (ci.isUnsafe || ci.isPartial) = true then do
+                    let __r ← Lean.throwError (toMessageData "Unsafe/partial closure constant " ++ toMessageData n)
+                    __do_jp __r
+                  else __do_jp ()
+                | x => do
+                  Lean.throwError (toMessageData "UNKNOWN_CONSTANT_IN_CLOSURE " ++ toMessageData n)
+                  pure (ForInStep.yield (pending, seen))
+            else pure (ForInStep.done (pending, seen))
+      Lean.throwError (toMessageData "the walk did not reject sorryAx")
+    if r1 = true then __do_jp ()
+      else do
+        let __r ← Lean.throwError (toMessageData "the walk did not reject an unknown constant")
+        __do_jp __r
+context:
+⊢ Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/AuditNeg.lean:38:2: error: don't know how to synthesize implicit argument `α`
+  @Lean.throwError CommandElabM ?kResultTy✝ instMonadCommandElabM
+    { toMonadExceptOf := instMonadExceptOfExceptionCommandElabM, toMonadRef := instMonadRefCommandElabM,
+      toAddErrorMessageContext := instAddErrorMessageContextCommandElabM }
+    (toMessageData "the walk did not reject sorryAx")
+context:
+env : Environment := ⋯
+allowed : Array Name := ⋯
+r1 : Bool
+__r✝⁴ : Unit
+pending✝ : Array Name := ⋯
+seen✝ : Std.HashSet Name := ⋯
+__s✝ : Array Name × Std.HashSet Name
+pending : Array Name := ⋯
+seen : Std.HashSet Name := ⋯
+⊢ Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/AuditNeg.lean:16:2: error: don't know how to synthesize implicit argument `α`
+  @ite (CommandElabM ?kResultTy✝) (r1 = true) (instDecidableEqBool r1 true) (__do_jp✝ ()) do
+    let __r ← Lean.throwError (toMessageData "the walk did not reject an unknown constant")
+    __do_jp✝ __r
+context:
+env : Environment := ⋯
+allowed : Array Name := ⋯
+r1 : Bool
+⊢ Type
+
+exit=1 killed=None peak_rss_kb=4392352 secs=14 run=024-AuditNeg

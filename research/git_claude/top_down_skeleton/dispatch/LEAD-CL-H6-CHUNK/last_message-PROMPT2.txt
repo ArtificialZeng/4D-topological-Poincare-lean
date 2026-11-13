@@ -1,0 +1,33 @@
+All four deliverables are written and every official build exited 0. The original theorem remains INCOMPLETE; this is a statement freeze plus a proof of the H6→H7 bridge, not a proof of H6.
+
+## Status per deliverable
+
+1. **`SPEC.md` — done.** The interface is `RelTriad U` (unchanged, so the output is R3's own `TriadProductR3`) plus two new records:
+   - `TopCertificate`: closed embedding, half-space charts whose boundary is exactly the faces, end faces locally ℝ⁴, edge locally ℝ³, topological collars with neat corners.
+   - `CancellingPresentation`: a 2/3-handle presentation on a marked lower collar, with the crossing stated at tube level.
+   - Nothing is smooth, and every field carries a Freedman page and line.
+2. **Frozen targets — done.** `TARGET_FREEZE.sha256` pins `source/TopChunkTarget.lean` and `source/OneChunkTarget.lean`.
+   - `oneChunkProductTarget`, `finiteChunksTarget` and the underlying `cancellationProductTarget` are frozen and OPEN.
+   - `oneChunkExchangeTarget` is an open port: it is not derivable from the R3 records alone and depends on H1–H5.
+   - `chunkTrajectoryBridgeTarget` is **proved** (`chunkTrajectoryBridgeTarget_holds`), as is `h6ToH7Target_holds`. Its antecedent is an `Itinerary` (per-chunk bottom marks and time windows), which nobody has constructed for the actual chunks.
+   - Sanity: the whole cylinder over any compact `P` is a certified chunk with zero handles, empty exchange and identity product; instantiated at `Sphere4`.
+   - False variant: the compiled refutation `inheritedCarrierVariant_false` is set-level only (an exchanged chunk need not keep the pre-move carrier). The literal smooth-inclusion variant is rejected only by an archived expected-failure probe (run 012), which shows the topological record carries no smooth data, not that no smooth structure exists.
+3. **`PROOF_DAG.md` — done.** Every leaf has a statement, reference lemmas, a size and a weaker-prover verdict. Branch C (cancellation), F1 and T0 do not depend on H1–H5; branch E (the exchange), F2, T1 and T2 do.
+4. **Audit and `REPORT.md` — done.** 403 owned declarations, a 64,948-constant closure walk that throws on unknown constants, and only `propext`, `Classical.choice`, `Quot.sound`.
+
+## Official exit codes
+
+All six modules exit 0 in both rounds (`-001` and `-002`), with no watchdog kill: `TopChunkTarget`, `OneChunkTarget`, `ChunkTrajectoryBridge`, `OneChunkReductions`, `OneChunkSanity`, `OneChunkAudit`. Failed official builds: 0. Failed probes of mine: four, one of them the expected failure; no strike limit was reached.
+
+The `-002` round is the current freeze. I revised `CancellingPresentation` once before finishing, adding complementary-disk fields so the cancellation proof needs no Schoenflies theorem.
+
+## What you should know before using it
+
+- **`cancellationProductTarget` is unproved and machine-checked only for zero handles.** I believe it is true; the argument is in SPEC §3. One step (leaf C3) needs invariance of domain, which Mathlib lacks. Adding extended attaching tubes to the presentation would avoid it; I left that for your decision.
+- **`ExchangedChunk I i` has no instance.** Building one needs an `OriginalRealization` and every upstream node.
+- **Two fields rest on Diagram 10.6, which is missing from the local text:** `side_eq` (the exchange leaves the vertical side untouched) and the global law `unique` in `Itinerary`. Both are flagged for review against the printed paper.
+- I emptied `dev/probe/objs/` after the first official builds so later probes resolve the official objects. Nothing outside the scope was written.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/HANDOFF.md`
+
+[cost_usd=16.363491000000003 is_error=False]

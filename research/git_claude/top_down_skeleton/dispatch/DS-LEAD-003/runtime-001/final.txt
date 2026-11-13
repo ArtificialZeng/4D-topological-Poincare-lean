@@ -1,0 +1,16 @@
+DONE — completed in one compile (no fixes needed).
+
+**Proof** (`dev/probe/WeakOpenAway.lean` → `source/WeakOpenAway.lean`):
+1. `intro X Y _ _ e B he hopen`
+2. `hf : IsEmbedding (fun x : ↥Bᶜ => e x.val)` via `he.comp Topology.IsEmbedding.subtypeVal` (the `Topology.` prefix was needed, as confirmed by the existing `Imp.lean` probe)
+3. Proved `Set.range (fun x : ↥Bᶜ => e x.val) = e '' Bᶜ` by extensionality + subtype/range membership
+4. Packaged `IsOpenEmbedding` as `⟨hf, by rw [hr]; exact hopen⟩`
+5. Concluded `exact ho.isOpenMap`
+
+**Verification:**
+- `dev/probe/run.py`: `exit=0`, axioms exactly `[propext, Classical.choice, Quot.sound]`
+- Copied unchanged to `source/WeakOpenAway.lean`
+- `environment/build.py WeakOpenAway`: `exit_code=0`, receipt `build/WeakOpenAway-001.json`
+- `HANDOFF.md` written with `DONE`
+
+Statement, definition, import, and names were left untouched; no `sorry`/`admit`/`axiom`.

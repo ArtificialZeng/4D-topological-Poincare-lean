@@ -1,0 +1,23 @@
+Real.smoothTransition.nonneg (x : ℝ) : 0 ≤ x.smoothTransition
+Real.smoothTransition.one_of_one_le {x : ℝ} (h : 1 ≤ x) : x.smoothTransition = 1
+Real.smoothTransition.zero_of_nonpos {x : ℝ} (h : x ≤ 0) : x.smoothTransition = 0
+Real.smoothTransition.le_one (x : ℝ) : x.smoothTransition ≤ 1
+ContMDiffOn.continuousOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : ℕ∞ω} (hf : ContMDiffOn I I' n f s) : ContinuousOn f s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/dev/probe/HGAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedEmbedding`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/dev/probe/HGAPI.lean:12:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isEmbedding`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/dev/probe/HGAPI.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.isClosedMap`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/dev/probe/HGAPI.lean:14:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.isClosedEmbedding`
+ProperSpace.isCompact_closedBall.{u} {α : Type u} {inst✝ : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ) :
+  IsCompact (closedBall x r)
+IsCompact.prod.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} {t : Set Y}
+  (hs : IsCompact s) (ht : IsCompact t) : IsCompact (s ×ˢ t)
+Poincare4D.H1.Handle.neat_interior_eq {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P} {A : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (N : Poincare4D.H1.NeatFrontier U A) : interior A = {x | N.c < N.ρ x}
+
+exit=1 killed=None peak_rss_kb=4074976 secs=3 run=004-HGAPI
+

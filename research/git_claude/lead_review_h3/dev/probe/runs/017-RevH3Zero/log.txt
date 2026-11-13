@@ -1,0 +1,14 @@
+@isMIntegralCurve_const : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2}
+  [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {v : (x : M) → TangentSpace I x} {x : M}, v x = 0 → IsMIntegralCurve (fun x_1 => x) v
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/dev/probe/RevH3Zero.lean:17:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(ThreadingContract.RealW U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/dev/probe/RevH3Zero.lean:17:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(ThreadingContract.RealW U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/dev/probe/RevH3Zero.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAddCommGroupTangentSpace', which is 'noncomputable'
+
+exit=1 killed=None peak_rss_kb=4293024 secs=4 run=017-RevH3Zero

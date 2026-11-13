@@ -1,0 +1,85 @@
+@FundamentalGroup.map : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x)
+def FundamentalGroup.map.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x) :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] f x =>
+  CategoryTheory.Functor.mapEnd { as := x } (FundamentalGroupoid.map f)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/dev/probe/P1.lean:11:8: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.map_comp`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/dev/probe/P1.lean:12:8: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.map_id`
+def Poincare4D.PlacementContractR2.SmoothEmbedding4 : {X Y : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      [ChartedSpace (EuclideanHalfSpace 4) X] → [ChartedSpace (EuclideanHalfSpace 4) Y] → (X → Y) → Prop :=
+fun {X Y} [TopologicalSpace X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 4) X]
+    [ChartedSpace (EuclideanHalfSpace 4) Y] f =>
+  ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f ∧
+    Topology.IsEmbedding f ∧ ∀ (x : X), Function.Injective ⇑(mfderiv% f x)
+def Poincare4D.Thm51Rows34.R2.complementAmbient : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    (D : Spines T m) →
+      (j : Fin (m + 1)) → OrientedCharts FourSpace (Handle T) → IntersectionAmbient (SpineComplement D j) :=
+fun {T} {m} D j charts =>
+  { Space := Handle T, topology := inferInstance, into := { toFun := fun x => ↑↑x, continuous_toFun := ⋯ },
+    embedding := ⋯, charts := charts }
+def Poincare4D.Thm51Rows34.R2.identityAmbient : {X : Type} →
+  [inst : TopologicalSpace X] → OrientedCharts FourSpace X → IntersectionAmbient X :=
+fun {X} [TopologicalSpace X] charts =>
+  { Space := X, topology := inferInstance, into := ContinuousMap.id X, embedding := ⋯, charts := charts }
+structure Poincare4D.Thm51Rows34.Row3Output {T : FiniteBranchingPlumbingTower.LevelTree} (D : Spines T 2) : Type
+number of parameters: 2
+fields:
+  Poincare4D.Thm51Rows34.Row3Output.filling : (v : FiniteBranchingPlumbingTower.Vertex T 1) →
+      CircleFilling D 1 (linkingCircle T 2 1 ⋯ v)
+  Poincare4D.Thm51Rows34.Row3Output.torus : (v : FiniteBranchingPlumbingTower.Vertex T 1) →
+      Fin (T.kinkCount 1 v) → C(↑S1 × ↑S1, SpineComplement D 1)
+  Poincare4D.Thm51Rows34.Row3Output.torus_eq : ∀ (v : FiniteBranchingPlumbingTower.Vertex T 1)
+      (k : Fin (T.kinkCount 1 v)) (p : ↑S1 × ↑S1), ↑((self.torus v k) p) = (distinguishedTorus T 2 1 ⋯ v k) p
+  Poincare4D.Thm51Rows34.Row3Output.compression : (v : FiniteBranchingPlumbingTower.Vertex T 1) →
+      (k : Fin (T.kinkCount 1 v)) → TorusCompression (self.torus v k)
+  Poincare4D.Thm51Rows34.Row3Output.dualCap : (v : FiniteBranchingPlumbingTower.Vertex T 1) →
+      Fin (T.kinkCount 1 v) → C(↑UnitDisk, SpineComplement D 1)
+  Poincare4D.Thm51Rows34.Row3Output.dualCap_boundary : ∀ (v : FiniteBranchingPlumbingTower.Vertex T 1)
+      (k : Fin (T.kinkCount 1 v)) (w : ↑S1), (self.dualCap v k) (rim w) = (self.torus v k) (one, w)
+constructor:
+  Poincare4D.Thm51Rows34.Row3Output.mk {T : FiniteBranchingPlumbingTower.LevelTree} {D : Spines T 2}
+    (filling : (v : FiniteBranchingPlumbingTower.Vertex T 1) → CircleFilling D 1 (linkingCircle T 2 1 ⋯ v))
+    (torus : (v : FiniteBranchingPlumbingTower.Vertex T 1) → Fin (T.kinkCount 1 v) → C(↑S1 × ↑S1, SpineComplement D 1))
+    (torus_eq :
+      ∀ (v : FiniteBranchingPlumbingTower.Vertex T 1) (k : Fin (T.kinkCount 1 v)) (p : ↑S1 × ↑S1),
+        ↑((torus v k) p) = (distinguishedTorus T 2 1 ⋯ v k) p)
+    (compression :
+      (v : FiniteBranchingPlumbingTower.Vertex T 1) → (k : Fin (T.kinkCount 1 v)) → TorusCompression (torus v k))
+    (dualCap :
+      (v : FiniteBranchingPlumbingTower.Vertex T 1) → Fin (T.kinkCount 1 v) → C(↑UnitDisk, SpineComplement D 1))
+    (dualCap_boundary :
+      ∀ (v : FiniteBranchingPlumbingTower.Vertex T 1) (k : Fin (T.kinkCount 1 v)) (w : ↑S1),
+        (dualCap v k) (rim w) = (torus v k) (one, w)) :
+    Row3Output D
+def Poincare4D.PlacementContractR3.spinesOfEdges : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (m : ℕ) →
+    (e :
+        (d : Fin m) →
+          (a : FiniteBranchingPlumbingTower.PortIndex T ↑d) →
+            C(↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a))),
+              ↑(PlacementContract.PositiveBoundary (T.sign (↑d) a.fst)))) →
+      (∀ (d : Fin m) (a : FiniteBranchingPlumbingTower.PortIndex T ↑d)
+          (z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a)))),
+          ↑((e d a) z) = (generatorCircle T (↑d) a) z) →
+        Spines T m :=
+fun T m e he => { block := fun x x_1 => BlockSpineInstances.blockSpine (T.sign (↑x) x_1), edge := e, edge_eq := he }
+@BlockSpineInstances.blockSpine : {n : ℕ} → (s : Fin n → Bool) → PlacementContract.BlockSpine s
+r2_spines_eq : ∀ (T : FiniteBranchingPlumbingTower.LevelTree) (m : ℕ),
+  carriedSpines T m = SpinesR3Assembly.finiteSpines T m
+r2_lowSpinePi1Target_holds : R2.lowSpinePi1Target
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/dev/probe/P1.lean:21:8: error(lean.unknownIdentifier): Unknown identifier `GeometricDualMeridian.loop_nullhomotopic`
+def Poincare4D.Thm51Rows34.restrictSpines : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {n m : ℕ} → n ≤ m → Spines T m → Spines T n :=
+fun {T} {n m} h D => { block := fun d v => D.block ⟨↑d, ⋯⟩ v, edge := fun d a => D.edge ⟨↑d, ⋯⟩ a, edge_eq := ⋯ }
+coordinatePlaneIntersections : FiniteIntersections firstPlaneImmersion secondPlaneImmersion
+'Poincare4D.Thm51Rows34.R2.r2_lowSpinePi1Target_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4067648 secs=15 run=003-P1

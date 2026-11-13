@@ -1,0 +1,281 @@
+# LEAD-CX-BLOCK-SPINE handoff
+
+## Status
+
+| Milestone | Status | Last official exit |
+|---|---|---|
+| M0 reading | DONE | Import probe 0 |
+| M1 zero kink | DONE | ZeroRelative-001, 0 |
+| M2 arbitrary finite corner and closure | DONE | PositiveGeometry-001, 0 |
+| M3 both one-kink signs | DONE | SpineRelative-001, 0 |
+| M4 arbitrary finite signed blocks | DONE | BlockSpineInstances-001, 0 |
+| Audit | DONE | AuditBlockSpine-001, 0 |
+
+The three delivered instances are in `source/BlockSpineInstances.lean`, lines 9, 13 and 17, in namespace `Poincare4D.BlockSpineInstances`. Their result type is exactly the frozen original `Poincare4D.PlacementContract.BlockSpine s`. All seven fields are supplied. The audit reports `BLOCK_SPINE_EXACT_TYPE_STD3_PASS` and checks 158 owned declarations. The audit module itself has zero persistent declarations, verified by probe 046.
+
+## Construction state
+
+M3 is complete for every `s : Fin 1 → Bool`. M4 is complete for every finite sign family. There is no remaining one-kink construction step. The actual boundary restriction of the SDR realizes the lead's radial stretch at the existing radii R=2r. Local injectivity, local coverage, quotient compatibility, global bijectivity and compact-to-Hausdorff promotion are proved separately. No structure statement was changed.
+
+The next project consumer can import `BlockSpineInstances` and use `blockSpine`. The subsequent geometric work includes coherent connecting cylinders and piecewise-smooth multi-stage realization, under the lead's allocation. Theorem 5.1 and the original Poincaré theorem remain open.
+
+## Failure counts
+
+Every module has zero failed official builds. There were 26 failed probes, distributed below. All final modules are officially compiled, and every source/log/object/environment hash in all 17 receipts matches the current files.
+
+| Probe module | Passed | Failed |
+|---|---|---|
+| `Imp` | 2 | 0 |
+| `ZeroGeometry` | 1 | 4 |
+| `ZeroCoordinates` | 1 | 1 |
+| `ZeroBijective` | 1 | 1 |
+| `ZeroRelative` | 1 | 1 |
+| `PositiveGeometry` | 1 | 1 |
+| `SpineCandidate` | 1 | 3 |
+| `LocalCylinder` | 1 | 4 |
+| `LocalCylinderInjective` | 1 | 1 |
+| `LocalCylinderCover` | 1 | 3 |
+| `ActualLocalCylinder` | 1 | 0 |
+| `ActualCoreMembership` | 1 | 1 |
+| `CylinderPieces` | 1 | 3 |
+| `CylinderSurjective` | 1 | 0 |
+| `CylinderInjective` | 1 | 2 |
+| `SpineRelative` | 1 | 1 |
+| `BlockSpineInstances` | 1 | 0 |
+| `AuditBlockSpine` | 1 | 0 |
+| `InspectAudit` | 1 | 0 |
+
+## Leaf lemmas for a weak prover
+
+none
+
+## Source SHA-256
+
+| File | SHA-256 |
+|---|---|
+| `source/ActualCoreMembership.lean` | `ffe8b6c0856ad87db1c9f145dbd0fae5348aa7c901e5f0554a3be1682255a2c1` |
+| `source/ActualLocalCylinder.lean` | `171d08f0a5e09f6ded14bca824f144199367776965de2122151aa2ad27a91c2b` |
+| `source/AuditBlockSpine.lean` | `b920904a9037a635b1a6ed3cf692de24878ace368569b6cb25c7f2671d7d6c49` |
+| `source/BlockSpineInstances.lean` | `a8de7c114878ab74101d6b2394d7922cc8ccaa60c057924ee33b1d3e7f5db17d` |
+| `source/CylinderInjective.lean` | `a9f6c51f29dcc77dc3c65f147b6d112e4a563f4a5736b78cd64aabcf89842ad0` |
+| `source/CylinderPieces.lean` | `fb370784b35d4c784a3e11f61b19860bb7f90841bb14a30ecd8d41408dc5762b` |
+| `source/CylinderSurjective.lean` | `ff8fb65f936b7888b53b1abdeef10062d77e3f9ec08ba0389db15126db2d5331` |
+| `source/LocalCylinder.lean` | `e61ad437c59a978549502699e59b286a60a3341f9054527375eae7bdb1aa0e4b` |
+| `source/LocalCylinderCover.lean` | `51464ee55566d309f040cd82ca79c93a62ac16c6c8a1bffb9f86cc8518ccda1c` |
+| `source/LocalCylinderInjective.lean` | `5635c3bc3e5f2058bb32b0538530c9bbbf8f18114c55daeeed25dfb06485a1ab` |
+| `source/PositiveGeometry.lean` | `dbcd388c1b5ae3b580e382938e798f0cae6e05771a5a9360996d00a4d5e2aaca` |
+| `source/SpineCandidate.lean` | `d14b63d7e3e038f4357c8dad29cbdbd14d78a464035b410d11b6e15d834bc2da` |
+| `source/SpineRelative.lean` | `6f60cec964e9176fbf67b47dec8d09a4335ae9241686b83118bdc1a22ddb5a6d` |
+| `source/ZeroBijective.lean` | `8ab89c2fb382bbbe781da613c96423d943ff520b590345dab9880341048be170` |
+| `source/ZeroCoordinates.lean` | `9af3ccfe37320967bbd2863db92a07e1295640f92e5c153d25b2adc0b011d1aa` |
+| `source/ZeroGeometry.lean` | `8bba54de8e7c9d478185c1dc14996054042f28b23fa9782c249f3604fa17e95c` |
+| `source/ZeroRelative.lean` | `02479efde4be937151876b1231e1b2513c7ebdf544cf75e2b5252a69fcce3797` |
+
+## Complete scoped file SHA-256 inventory
+
+The following inventory records every existing regular file in this scope except HANDOFF.md itself and the detached inventory FILES.sha256. FILES.sha256 additionally records HANDOFF.md. FILES.sha256 excludes itself to avoid cryptographic self-reference. No file outside this scope was written. REPORT.md records the commands, receipts, proof scope and remaining project obligations.
+
+```text
+8df4a43a772d523f120373fca41482319d00b3ce60aef5e28d26d8cd3b98a239  NOTES.md
+5f86d4dd3ddad7b613da2965168fe23e28511195582662c96a908af591739afc  REPORT.md
+eac5ae5060ea46406c8a92aa392198fc712e00a2ff0383edd399773a959d3f32  build/ActualCoreMembership-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ActualCoreMembership-001.log
+ffe8b6c0856ad87db1c9f145dbd0fae5348aa7c901e5f0554a3be1682255a2c1  build/ActualCoreMembership-001.source.lean.txt
+3ee893c787f102244a49b22e9858bdf9a6a1e712455fcd0d5d31f0f217956e2b  build/ActualLocalCylinder-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ActualLocalCylinder-001.log
+171d08f0a5e09f6ded14bca824f144199367776965de2122151aa2ad27a91c2b  build/ActualLocalCylinder-001.source.lean.txt
+38594d85e1913c886e65d1785575caad8115a247565dc6b4da6e9994bb6592c2  build/AuditBlockSpine-001.json
+ea17b81716e905cae7ee7b402a6fb49992f9a84ef4787ea9414f18ad775b938e  build/AuditBlockSpine-001.log
+b920904a9037a635b1a6ed3cf692de24878ace368569b6cb25c7f2671d7d6c49  build/AuditBlockSpine-001.source.lean.txt
+3f225aeef431c2dd63920899f4c31cd8180c64df39b3fbcdc9bebaeec763d5af  build/BlockSpineInstances-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/BlockSpineInstances-001.log
+a8de7c114878ab74101d6b2394d7922cc8ccaa60c057924ee33b1d3e7f5db17d  build/BlockSpineInstances-001.source.lean.txt
+c37658556c6a1c905b081cc16b3583990d55dc92486a971349ec002af8804f0c  build/CylinderInjective-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/CylinderInjective-001.log
+a9f6c51f29dcc77dc3c65f147b6d112e4a563f4a5736b78cd64aabcf89842ad0  build/CylinderInjective-001.source.lean.txt
+91edacfea9087b85606fad6bf92dc36f8c11e44de2625272e64c071a6e20baad  build/CylinderPieces-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/CylinderPieces-001.log
+fb370784b35d4c784a3e11f61b19860bb7f90841bb14a30ecd8d41408dc5762b  build/CylinderPieces-001.source.lean.txt
+0bab44997ed7ff4eae08f9a5887e17b94997429a0fedfc2fb3e36a749ca20ee8  build/CylinderSurjective-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/CylinderSurjective-001.log
+ff8fb65f936b7888b53b1abdeef10062d77e3f9ec08ba0389db15126db2d5331  build/CylinderSurjective-001.source.lean.txt
+8532b061cd375a72b921f6d5a817082bc7efe0e8a6a17a14cb2b55439497a540  build/LocalCylinder-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/LocalCylinder-001.log
+e61ad437c59a978549502699e59b286a60a3341f9054527375eae7bdb1aa0e4b  build/LocalCylinder-001.source.lean.txt
+183baf7969b5970142997306437ec578af61b87a58fb012f2871f6a55de754d3  build/LocalCylinderCover-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/LocalCylinderCover-001.log
+51464ee55566d309f040cd82ca79c93a62ac16c6c8a1bffb9f86cc8518ccda1c  build/LocalCylinderCover-001.source.lean.txt
+29bc71cf8b4ebadb5d84a8ac043e7499655345086bbcc5150c45208b5887dab8  build/LocalCylinderInjective-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/LocalCylinderInjective-001.log
+5635c3bc3e5f2058bb32b0538530c9bbbf8f18114c55daeeed25dfb06485a1ab  build/LocalCylinderInjective-001.source.lean.txt
+60199f6cf8e4c46b54bf2fcd227f371ba01262d06690fa89c3e86b238ab52b20  build/PositiveGeometry-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/PositiveGeometry-001.log
+dbcd388c1b5ae3b580e382938e798f0cae6e05771a5a9360996d00a4d5e2aaca  build/PositiveGeometry-001.source.lean.txt
+750f50b5bfaf87d1a4232836b25d271e9e5fa185a3ae4cf79d11ffd5d0179976  build/SpineCandidate-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/SpineCandidate-001.log
+d14b63d7e3e038f4357c8dad29cbdbd14d78a464035b410d11b6e15d834bc2da  build/SpineCandidate-001.source.lean.txt
+0a783b21b0780ea31e9a4ce884c3742b4ae0df530b372d920dac9b43efe71d44  build/SpineRelative-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/SpineRelative-001.log
+6f60cec964e9176fbf67b47dec8d09a4335ae9241686b83118bdc1a22ddb5a6d  build/SpineRelative-001.source.lean.txt
+5b2cf18ef3cc83ecb5cb0b54ebfed0d7a5c85c41f7888e95a7e9ffd04e8ce98f  build/ZeroBijective-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ZeroBijective-001.log
+8ab89c2fb382bbbe781da613c96423d943ff520b590345dab9880341048be170  build/ZeroBijective-001.source.lean.txt
+cc698390730cb67c2258024cfe8522bf4b2658e2ef0863525340a06f8f28d90b  build/ZeroCoordinates-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ZeroCoordinates-001.log
+9af3ccfe37320967bbd2863db92a07e1295640f92e5c153d25b2adc0b011d1aa  build/ZeroCoordinates-001.source.lean.txt
+737b13009a6cf8f2635cf0282498a1231fbd534e366ec74242fc212b78222f6b  build/ZeroGeometry-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ZeroGeometry-001.log
+8bba54de8e7c9d478185c1dc14996054042f28b23fa9782c249f3604fa17e95c  build/ZeroGeometry-001.source.lean.txt
+7c615ac5c13a25672c5cc02eb1bff4a468b956b6287eba1f0d7039118dbf819c  build/ZeroRelative-001.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/ZeroRelative-001.log
+02479efde4be937151876b1231e1b2513c7ebdf544cf75e2b5252a69fcce3797  build/ZeroRelative-001.source.lean.txt
+e94f6cfeddfa0d091b77cb7e86619884cc6a46919b08bbfa8b1da918a0e2aa24  build/file-integrity-check.txt
+ffe8b6c0856ad87db1c9f145dbd0fae5348aa7c901e5f0554a3be1682255a2c1  dev/probe/ActualCoreMembership.lean
+171d08f0a5e09f6ded14bca824f144199367776965de2122151aa2ad27a91c2b  dev/probe/ActualLocalCylinder.lean
+b920904a9037a635b1a6ed3cf692de24878ace368569b6cb25c7f2671d7d6c49  dev/probe/AuditBlockSpine.lean
+a8de7c114878ab74101d6b2394d7922cc8ccaa60c057924ee33b1d3e7f5db17d  dev/probe/BlockSpineInstances.lean
+a9f6c51f29dcc77dc3c65f147b6d112e4a563f4a5736b78cd64aabcf89842ad0  dev/probe/CylinderInjective.lean
+fb370784b35d4c784a3e11f61b19860bb7f90841bb14a30ecd8d41408dc5762b  dev/probe/CylinderPieces.lean
+ff8fb65f936b7888b53b1abdeef10062d77e3f9ec08ba0389db15126db2d5331  dev/probe/CylinderSurjective.lean
+b7d3459caa13fc8f9121313acbdc7abbc41776107d31838933c191b83c0dcf3f  dev/probe/Imp.lean
+1773f52f22be808364b09aac85b68a7343b4a22f2dec4f51aa361b1d2036a0f5  dev/probe/InspectAudit.lean
+e61ad437c59a978549502699e59b286a60a3341f9054527375eae7bdb1aa0e4b  dev/probe/LocalCylinder.lean
+51464ee55566d309f040cd82ca79c93a62ac16c6c8a1bffb9f86cc8518ccda1c  dev/probe/LocalCylinderCover.lean
+5635c3bc3e5f2058bb32b0538530c9bbbf8f18114c55daeeed25dfb06485a1ab  dev/probe/LocalCylinderInjective.lean
+4a1d30b889ef1edee209ff03d4518decab5fd4b4631a6ea2189e1a242c033c95  dev/probe/PositiveGeometry.lean
+d14b63d7e3e038f4357c8dad29cbdbd14d78a464035b410d11b6e15d834bc2da  dev/probe/SpineCandidate.lean
+6f60cec964e9176fbf67b47dec8d09a4335ae9241686b83118bdc1a22ddb5a6d  dev/probe/SpineRelative.lean
+8ab89c2fb382bbbe781da613c96423d943ff520b590345dab9880341048be170  dev/probe/ZeroBijective.lean
+9af3ccfe37320967bbd2863db92a07e1295640f92e5c153d25b2adc0b011d1aa  dev/probe/ZeroCoordinates.lean
+8bba54de8e7c9d478185c1dc14996054042f28b23fa9782c249f3604fa17e95c  dev/probe/ZeroGeometry.lean
+02479efde4be937151876b1231e1b2513c7ebdf544cf75e2b5252a69fcce3797  dev/probe/ZeroRelative.lean
+2fdf4e6e9dfb2c70b53b3617fc23a5fff80ab1acaaeb85ef308786d706a488c5  dev/probe/run.py
+b7d3459caa13fc8f9121313acbdc7abbc41776107d31838933c191b83c0dcf3f  dev/probe/runs/001-Imp/Imp.lean.txt
+4c02137ecb84610963546e13fb1739cfac9579a484934f8682435b21375f3ba8  dev/probe/runs/001-Imp/log.txt
+b7d3459caa13fc8f9121313acbdc7abbc41776107d31838933c191b83c0dcf3f  dev/probe/runs/002-Imp/Imp.lean.txt
+9cae405cd51aeb1bc11b3ac1330f32f2657a8e93ea9ea604337685ce7304ff97  dev/probe/runs/002-Imp/log.txt
+3d26a21278eb34a595348d6ff886b25e9bf775c25dab393ebb528845a2f40e6d  dev/probe/runs/003-ZeroGeometry/ZeroGeometry.lean.txt
+a370fd77101f7e69377249a7dd5f9151da585113921a01e6de09e05fd0d5d5eb  dev/probe/runs/003-ZeroGeometry/log.txt
+82ebbc394d29aefa6795c360bf52ffc8e2fd7fe17643d97934a31171ba971028  dev/probe/runs/004-ZeroGeometry/ZeroGeometry.lean.txt
+ece7685e8e265679af148d45737d5ed26044a5dbde28697ea63a38e7b7c4af2c  dev/probe/runs/004-ZeroGeometry/log.txt
+89de46bef1b05acac81219a8be8884386f6c9e95b3620a9f3d6f365e10120b16  dev/probe/runs/005-ZeroGeometry/ZeroGeometry.lean.txt
+ef963d71231be95c0b3a7e2aa5ba0e51cee84d54ada9137ed0b3f1d73f82f207  dev/probe/runs/005-ZeroGeometry/log.txt
+491a85de800ece0491ffb18c2345d8ea0da272cc334bf28ea29785c2cbd8e0c7  dev/probe/runs/006-ZeroGeometry/ZeroGeometry.lean.txt
+c9637a67d0ab2945d42ae4f90d31fdcbc800b36e335c9507196d0d2dcc341724  dev/probe/runs/006-ZeroGeometry/log.txt
+8bba54de8e7c9d478185c1dc14996054042f28b23fa9782c249f3604fa17e95c  dev/probe/runs/007-ZeroGeometry/ZeroGeometry.lean.txt
+586814c913e63e9594c272f8ee82de5aed8433a63e6f855722bc88919ac1c4c2  dev/probe/runs/007-ZeroGeometry/log.txt
+7fa33acefbd8a93fe5e8e965920d4994eab3d7d79bdd050ebc61df9ba8095ad4  dev/probe/runs/008-ZeroCoordinates/ZeroCoordinates.lean.txt
+0f413678eb40645802b432380f59268fca671004b3c44f8dc4b5c21998da7273  dev/probe/runs/008-ZeroCoordinates/log.txt
+9af3ccfe37320967bbd2863db92a07e1295640f92e5c153d25b2adc0b011d1aa  dev/probe/runs/009-ZeroCoordinates/ZeroCoordinates.lean.txt
+be7e71f1ef1895e2cb77bcb5b325e92ca6146fd1a71d4b694c4ee5e80f0f2f32  dev/probe/runs/009-ZeroCoordinates/log.txt
+3b0006d6ddfcc1eddd7d4089e09f958e6c68c2b2698a97b859795a3f35ce8dd1  dev/probe/runs/010-ZeroBijective/ZeroBijective.lean.txt
+0fd497bb2187d5fe1981ecd5e242abde2480cf9b221667d79af232156c251c53  dev/probe/runs/010-ZeroBijective/log.txt
+8ab89c2fb382bbbe781da613c96423d943ff520b590345dab9880341048be170  dev/probe/runs/011-ZeroBijective/ZeroBijective.lean.txt
+495e2302cb7ca1127bb3aba38fa791d8ade2708fefa8038ac1c2b94788d82182  dev/probe/runs/011-ZeroBijective/log.txt
+b67ba90cf812e666f9eb989877b513382559497e7c75009c38f5d7dcb168fb12  dev/probe/runs/012-ZeroRelative/ZeroRelative.lean.txt
+bc68657c88940060602becf93b6ebaeaec08391e99ac6ffc096a2bb82d7e507a  dev/probe/runs/012-ZeroRelative/log.txt
+02479efde4be937151876b1231e1b2513c7ebdf544cf75e2b5252a69fcce3797  dev/probe/runs/013-ZeroRelative/ZeroRelative.lean.txt
+260c172a81916a7be4b2c85df9dacf5ab2d2612a9e0e758fb23e829f77215527  dev/probe/runs/013-ZeroRelative/log.txt
+6becddc66c2e7ff65f829e72241849cce0efc0ba8600fa7a21212d128c90f5e8  dev/probe/runs/014-PositiveGeometry/PositiveGeometry.lean.txt
+3876dc722b7bd27ddebaf876bcda369d8cf2a7959e0beb774d9a2a6c3fcc74d7  dev/probe/runs/014-PositiveGeometry/log.txt
+4a1d30b889ef1edee209ff03d4518decab5fd4b4631a6ea2189e1a242c033c95  dev/probe/runs/015-PositiveGeometry/PositiveGeometry.lean.txt
+f44cff6ceb913b1f9dc6cb3a2ece39ba706675f0eeb96a074011c3f2b63a7f3e  dev/probe/runs/015-PositiveGeometry/log.txt
+f0d3d15090ebd5b6fb6161684f9a10d411fdc3a3ae97c5396a7ee2e9bdbcb677  dev/probe/runs/016-SpineCandidate/SpineCandidate.lean.txt
+6f3d6b90b10e99ab1e081fe0bc4d64871a01fe181cdde9294fb538c766e127db  dev/probe/runs/016-SpineCandidate/log.txt
+18e921eb4a01d6ae13be0b6e651ec0b2af01dcb273ddccf05b67997aa0771bac  dev/probe/runs/017-SpineCandidate/SpineCandidate.lean.txt
+c8025b23f1c9d9fa48df11176f53bd965894bae2b7e80f4fc85c2461d69ac6b1  dev/probe/runs/017-SpineCandidate/log.txt
+289284784e54ff99e949681b2c008da1541fc665d249faa0a3ffb821c30ed82b  dev/probe/runs/018-LocalCylinder/LocalCylinder.lean.txt
+e5350d7a0cb7b0296e15c80b07ee0b011f789301dd7553617074d46a22bac464  dev/probe/runs/018-LocalCylinder/log.txt
+b2faafd64da6d90bfb8250f5e184b4bd79bf09bab4efe34c7d89afcee0f2d3f4  dev/probe/runs/019-SpineCandidate/SpineCandidate.lean.txt
+ed7269f6476dd854df892ab7f1d19d484fd6bd2b7e8564ee19c3404584fa500a  dev/probe/runs/019-SpineCandidate/log.txt
+387cb6fa2921dcd2e3bbe5a903d4ce4277bc0d8d6403e9907d535d7b46cc999f  dev/probe/runs/020-LocalCylinder/LocalCylinder.lean.txt
+0b86f2e39b5c50b70e661f9a1e6b803ac860dce1daf417d481a02a2900c63e60  dev/probe/runs/020-LocalCylinder/log.txt
+d14b63d7e3e038f4357c8dad29cbdbd14d78a464035b410d11b6e15d834bc2da  dev/probe/runs/021-SpineCandidate/SpineCandidate.lean.txt
+d1793ffb67c9b8f8896a9ff05ad79e160251324cf4aae8456dfaf8c2e39a2be7  dev/probe/runs/021-SpineCandidate/log.txt
+2f079ba22d25c4ebe2d227a9e5577994969b6f49f7519285434273f3575fc56e  dev/probe/runs/022-LocalCylinder/LocalCylinder.lean.txt
+d0aefbb77fb87afa684ac822bfacf61898920ee1850c050e6a69e41374dcb616  dev/probe/runs/022-LocalCylinder/log.txt
+57c8a5a0d3d7d1a2c2de1d963b0183ef3c2a6b616a4b6b5dc643fadfa788706e  dev/probe/runs/023-LocalCylinder/LocalCylinder.lean.txt
+2cebd293a9c5aab6d500056c25dab15f6e50f25967cce722343b869cbc634a0f  dev/probe/runs/023-LocalCylinder/log.txt
+e61ad437c59a978549502699e59b286a60a3341f9054527375eae7bdb1aa0e4b  dev/probe/runs/024-LocalCylinder/LocalCylinder.lean.txt
+82e6d024ba89b495c76b1154312b4552bbb3308e8681cdd08480d45b3717545c  dev/probe/runs/024-LocalCylinder/log.txt
+6fd9b1b731af569968bfb6d0d4aeb7378656100d02e19f74aba276012343048b  dev/probe/runs/025-LocalCylinderInjective/LocalCylinderInjective.lean.txt
+5449eed491e9ebfe684c556477f697b375dc6e793cdd169cf68448fc4da84304  dev/probe/runs/025-LocalCylinderInjective/log.txt
+5635c3bc3e5f2058bb32b0538530c9bbbf8f18114c55daeeed25dfb06485a1ab  dev/probe/runs/026-LocalCylinderInjective/LocalCylinderInjective.lean.txt
+d952d71281dde169fd3ef14f801b891ddbda0dc791b71ef54f73c05854d8697e  dev/probe/runs/026-LocalCylinderInjective/log.txt
+3e9b0bc0f1663a065af8e77191b077c50515dc6d03e79f7165259f5a6af73fc6  dev/probe/runs/027-LocalCylinderCover/LocalCylinderCover.lean.txt
+d66d17002d46207f00c80daea077881da21cbe3c55a3311e43622764a40ebd9c  dev/probe/runs/027-LocalCylinderCover/log.txt
+171d08f0a5e09f6ded14bca824f144199367776965de2122151aa2ad27a91c2b  dev/probe/runs/028-ActualLocalCylinder/ActualLocalCylinder.lean.txt
+4f51625858cb7c69173da8b0db3cdb5a40559f8ed29aca8df70771eff12f1d2d  dev/probe/runs/028-ActualLocalCylinder/log.txt
+c48b2b695e69c6266ae5373543cf75b20f17fca534cca683abf7bba2b302737a  dev/probe/runs/029-LocalCylinderCover/LocalCylinderCover.lean.txt
+1ba8a80f911ee90ba1081799bdd1335aa7c6e41f0e7dc5871bb5ca9a3d61f828  dev/probe/runs/029-LocalCylinderCover/log.txt
+41afa24a68eaa3f710cded800d49bc1f38822f36724cb9136de89609e015c403  dev/probe/runs/030-LocalCylinderCover/LocalCylinderCover.lean.txt
+538f2aa96df9efa3a898cf971b0bb9bbbab09c0f7850ed24099b256cf90a44f2  dev/probe/runs/030-LocalCylinderCover/log.txt
+51464ee55566d309f040cd82ca79c93a62ac16c6c8a1bffb9f86cc8518ccda1c  dev/probe/runs/031-LocalCylinderCover/LocalCylinderCover.lean.txt
+a7d0320c15099b543f1eeb71c6a0dfb27a6c4d1b325db8939c6f79d9ce998fcb  dev/probe/runs/031-LocalCylinderCover/log.txt
+6ed1d0019f285c0a1e591bf6799da3d3265b8bd32f013164fb4a40db0a9afd0e  dev/probe/runs/032-ActualCoreMembership/ActualCoreMembership.lean.txt
+f370c6b2af8b3f5791a16bca1c038294bed088122e88138f84627dafa478ec08  dev/probe/runs/032-ActualCoreMembership/log.txt
+ffe8b6c0856ad87db1c9f145dbd0fae5348aa7c901e5f0554a3be1682255a2c1  dev/probe/runs/033-ActualCoreMembership/ActualCoreMembership.lean.txt
+5a616f5da76e31554a21039f6c5758ab965bc7dcba7e066dc68d58a76b6e3675  dev/probe/runs/033-ActualCoreMembership/log.txt
+b6bb8e1159447120ddb4b805a03a6b26a71598b3baa0a93794774d6b9026c3ca  dev/probe/runs/034-CylinderPieces/CylinderPieces.lean.txt
+efb8b137273aa8317a5cd079d2efe0cbc122c2319d7765aa9c24d908cf9a99ab  dev/probe/runs/034-CylinderPieces/log.txt
+6d09c09bb86dfda20b1beb255ffc05df20ccb51de0a612aed4ec60e468a7086d  dev/probe/runs/035-CylinderPieces/CylinderPieces.lean.txt
+9f1cb5f9f79b49ccfab6fc75663e143c3f936b9f616d90fcb5bd44172cbdd693  dev/probe/runs/035-CylinderPieces/log.txt
+a8d855ec65019d5b01dd8932380656c10e27b30c7dc9fc1bb3550e776ca7fbb6  dev/probe/runs/036-CylinderPieces/CylinderPieces.lean.txt
+3ff4e288e890b327e4716be9cf3e808b9602a5b602125c039b8aeab8b3ddffce  dev/probe/runs/036-CylinderPieces/log.txt
+fb370784b35d4c784a3e11f61b19860bb7f90841bb14a30ecd8d41408dc5762b  dev/probe/runs/037-CylinderPieces/CylinderPieces.lean.txt
+4de882290138112e55b5119f05a774d1dab043e4d111a1aa5649692804665c55  dev/probe/runs/037-CylinderPieces/log.txt
+ff8fb65f936b7888b53b1abdeef10062d77e3f9ec08ba0389db15126db2d5331  dev/probe/runs/038-CylinderSurjective/CylinderSurjective.lean.txt
+95b8803aa7a372b3dd9b6dd0202b61082e70389a646c4de1029d82ebe8f9ab27  dev/probe/runs/038-CylinderSurjective/log.txt
+569441f5ddfa2a608b7af59ade581bd5281325d7dcb1a04b5217b04ac4a918a2  dev/probe/runs/039-CylinderInjective/CylinderInjective.lean.txt
+7a8d0ae3ff02d114889a026dce91817fe028e5af37551bf6ffe9464c5a718afa  dev/probe/runs/039-CylinderInjective/log.txt
+3443cefd5b14d6d633e21c9d934fa3d165145526d8fb99345f1eadef044acb7b  dev/probe/runs/040-CylinderInjective/CylinderInjective.lean.txt
+604736070932fe783274bc7efecad0dff6cab350c68bb7ebbf76bcc642e7f2d7  dev/probe/runs/040-CylinderInjective/log.txt
+a9f6c51f29dcc77dc3c65f147b6d112e4a563f4a5736b78cd64aabcf89842ad0  dev/probe/runs/041-CylinderInjective/CylinderInjective.lean.txt
+06c8809fff9a9dff9adf79555bf2d78d329585598aa68a38c7e9319bd41ae148  dev/probe/runs/041-CylinderInjective/log.txt
+69b3f9acf2abf7f24fbf3d657baa1fe30624d76821a7fbd2f68bd04c461bbf16  dev/probe/runs/042-SpineRelative/SpineRelative.lean.txt
+9fb3aa4eec792df63cd38ec98e14d013ac67c3525b95aca1d70ae34ed533c20e  dev/probe/runs/042-SpineRelative/log.txt
+6f60cec964e9176fbf67b47dec8d09a4335ae9241686b83118bdc1a22ddb5a6d  dev/probe/runs/043-SpineRelative/SpineRelative.lean.txt
+59d6809ea94d3af2a8ebc001c8bcb4b5616e005e5fa11ff67b1acab55e9f9278  dev/probe/runs/043-SpineRelative/log.txt
+a8de7c114878ab74101d6b2394d7922cc8ccaa60c057924ee33b1d3e7f5db17d  dev/probe/runs/044-BlockSpineInstances/BlockSpineInstances.lean.txt
+8350e53e8c81a475a43eab70baea8eb2647ae6b5c0438af82e75d48b44851213  dev/probe/runs/044-BlockSpineInstances/log.txt
+b920904a9037a635b1a6ed3cf692de24878ace368569b6cb25c7f2671d7d6c49  dev/probe/runs/045-AuditBlockSpine/AuditBlockSpine.lean.txt
+dd75b03b1adc4003a3feb5e310c1a1a440d059f8985abc60d790ec72b05c25b1  dev/probe/runs/045-AuditBlockSpine/log.txt
+1773f52f22be808364b09aac85b68a7343b4a22f2dec4f51aa361b1d2036a0f5  dev/probe/runs/046-InspectAudit/InspectAudit.lean.txt
+4f7827fa2fa696f8aaf660ec3e2de93eea841629ad93769f4e27c4f0d2f3527c  dev/probe/runs/046-InspectAudit/log.txt
+d25f426c1ccf9d753dc6f85853c8d5799f6420fa1d315e8a789b9f7c3f826434  environment/build.py
+066d288c417e5886efc50d121490fd7141ad0611f3b343d92fe6a4534decb7e5  environment/environment.json
+82c2005f4cda6a7f8308cee2fbe0f5879317c825221b55747b4e679db79b9f8e  objects/ActualCoreMembership.olean
+82a49e6744c50b82544b601fd01f5a8cd43b0018aacca62b97e27b0655af722d  objects/ActualLocalCylinder.olean
+e3c396f306e65c1159c0cde42f3b5cc8b1a7bc1f75d14d4148bb768329bca4d9  objects/AuditBlockSpine.olean
+c03e749d7be22f50fbb97a95c7a31218c0be2031992b24e608a15ca985b0ad3d  objects/BlockSpineInstances.olean
+c34b1b8c15aa80043e723415dd8f9921de2e3fc7a4adb4a45c8176cc5d95dcf7  objects/CylinderInjective.olean
+cee46bd69f3b28aae81341d310cb2fd1d28d3ecb5161479fec8ddeaa4b31ab54  objects/CylinderPieces.olean
+ae5cd255db7ed77a627107f9f4f9d789a6bddc8c10f2c673200700bdee0db644  objects/CylinderSurjective.olean
+588c3cdc6a633a14315b6dde57981edc8c7b265f766409f30198d411ee34ebd2  objects/LocalCylinder.olean
+b98f0826736554cba8cf03efa2a3f3dfc0c6c3223a9c180bb9df71951e3e57fd  objects/LocalCylinderCover.olean
+1a1de00afb617ae93cd925e9b552c501e58a3ed52592197b1bb6fe828dc40616  objects/LocalCylinderInjective.olean
+0cb45650741d92b02f6fedeb20453523e7d3917926d2c0e6e925818b0697dc40  objects/PositiveGeometry.olean
+e556d15b9f9fae83a57bb97e0ac17d5ed1c165db921e8d0846d88713ac0065f0  objects/SpineCandidate.olean
+5c555911aadef999a2525d0803ab40ac93b2e44093094d57443e5332ea4deb05  objects/SpineRelative.olean
+82b81c8900b9061a8799be24b652085d4c15907f53eeecef21065f96755ba019  objects/ZeroBijective.olean
+29f427280dc4ed5b390c8bdfe799ae814dc1efe2f1d5b255c746b83b8bc4d7ab  objects/ZeroCoordinates.olean
+fea3f238ad8698abc198d3f34df1e5dbe12c99d49cd2d2599d4cdf145bd1c389  objects/ZeroGeometry.olean
+6332b2b9323d3a4669cc4a803f3d667d1aea883d0cb7f4c8a97af7f6beb1c942  objects/ZeroRelative.olean
+ffe8b6c0856ad87db1c9f145dbd0fae5348aa7c901e5f0554a3be1682255a2c1  source/ActualCoreMembership.lean
+171d08f0a5e09f6ded14bca824f144199367776965de2122151aa2ad27a91c2b  source/ActualLocalCylinder.lean
+b920904a9037a635b1a6ed3cf692de24878ace368569b6cb25c7f2671d7d6c49  source/AuditBlockSpine.lean
+a8de7c114878ab74101d6b2394d7922cc8ccaa60c057924ee33b1d3e7f5db17d  source/BlockSpineInstances.lean
+a9f6c51f29dcc77dc3c65f147b6d112e4a563f4a5736b78cd64aabcf89842ad0  source/CylinderInjective.lean
+fb370784b35d4c784a3e11f61b19860bb7f90841bb14a30ecd8d41408dc5762b  source/CylinderPieces.lean
+ff8fb65f936b7888b53b1abdeef10062d77e3f9ec08ba0389db15126db2d5331  source/CylinderSurjective.lean
+e61ad437c59a978549502699e59b286a60a3341f9054527375eae7bdb1aa0e4b  source/LocalCylinder.lean
+51464ee55566d309f040cd82ca79c93a62ac16c6c8a1bffb9f86cc8518ccda1c  source/LocalCylinderCover.lean
+5635c3bc3e5f2058bb32b0538530c9bbbf8f18114c55daeeed25dfb06485a1ab  source/LocalCylinderInjective.lean
+dbcd388c1b5ae3b580e382938e798f0cae6e05771a5a9360996d00a4d5e2aaca  source/PositiveGeometry.lean
+d14b63d7e3e038f4357c8dad29cbdbd14d78a464035b410d11b6e15d834bc2da  source/SpineCandidate.lean
+6f60cec964e9176fbf67b47dec8d09a4335ae9241686b83118bdc1a22ddb5a6d  source/SpineRelative.lean
+8ab89c2fb382bbbe781da613c96423d943ff520b590345dab9880341048be170  source/ZeroBijective.lean
+9af3ccfe37320967bbd2863db92a07e1295640f92e5c153d25b2adc0b011d1aa  source/ZeroCoordinates.lean
+8bba54de8e7c9d478185c1dc14996054042f28b23fa9782c249f3604fa17e95c  source/ZeroGeometry.lean
+02479efde4be937151876b1231e1b2513c7ebdf544cf75e2b5252a69fcce3797  source/ZeroRelative.lean
+```

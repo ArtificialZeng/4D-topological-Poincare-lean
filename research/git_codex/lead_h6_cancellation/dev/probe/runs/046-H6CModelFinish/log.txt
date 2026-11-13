@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelFinish.lean:108:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.reference_interior_of_attaching`:
+  [ChartedSpace Euclidean4 P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelFinish.lean:149:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.model2_formula`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelFinish.lean:166:32: error: linarith failed to find a contradiction
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : CancellingPresentation Z
+k : Fin D.three
+inst✝ : ChartedSpace Euclidean4 P
+p : Handle 2
+ht : (↑((model2 D k) p)).2 ≤ 2
+a✝ : ?m.161 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelFinish.lean:174:32: error: linarith failed to find a contradiction
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : CancellingPresentation Z
+k : Fin D.three
+inst✝ : ChartedSpace Euclidean4 P
+q : Handle 3
+ht : (↑((model3 D k) q)).2 ≤ 1
+a✝ : ?m.151 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h6_cancellation/dev/probe/H6CModelFinish.lean:176:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.Section10H6.model2_free_iff`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+exit=1 killed=None peak_rss_kb=4342512 secs=11 run=046-H6CModelFinish

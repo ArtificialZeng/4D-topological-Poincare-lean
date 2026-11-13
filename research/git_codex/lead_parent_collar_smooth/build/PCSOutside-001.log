@@ -1,0 +1,193 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:23:65: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q => (2 - 2 * q.1.re, q.2.re)`
+
+Issues:
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ ∞ fun x0 => x0.re`
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ ∞ fun x => x.1.re`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:28:4: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q =>
+  Real.pi / 2 -
+      BoundaryPeriodicLocal.epsilon negative * (1 - 2 * (3 * (2 - 2 * q.1.re) ^ 2 - 2 * (2 - 2 * q.1.re) ^ 3)) *
+          q.2.re /
+        2 +
+    q.2.im`
+
+Issues:
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ ∞ fun x0 => x0.re`
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ ∞ fun x => x.1.re`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:29:12: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q => -q.1.im`
+
+Issues:
+  No theorems found for `Complex.im` in order to prove `ContDiff ℝ ∞ fun x0 => x0.im`
+  No theorems found for `Complex.im` in order to prove `ContDiff ℝ ∞ fun x => x.1.im`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:51:6: error: Type mismatch
+  ContDiffAt.comp a hgc ?m.433
+has type
+  ContDiffAt ℝ ∞ (g ∘ G) a
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun z => g z.2.1) (outsideF negative q₀)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:51:17: error: Application type mismatch: The argument
+  ContDiffAt.comp ?m.432 contDiffAt_fst contDiffAt_snd
+has type
+  ContDiffAt ?m.423 ?m.431 (Prod.fst ∘ Prod.snd) ?m.432
+but is expected to have type
+  ContDiffAt ℝ ∞ G a
+in the application
+  ContDiffAt.comp a hgc (ContDiffAt.comp ?m.432 contDiffAt_fst contDiffAt_snd)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSOutside.lean:80:13: error: unsolved goals
+case hl.snd.fst
+negative : Bool
+q₀ : ℂ × ℂ
+ht : q₀.1.re ∈ Icc (1 / 2) 1
+hu : ‖q₀.2‖ < 1 / 16
+G : ℝ × ℝ → ℂ := ⋯
+a : ℝ × ℝ := ⋯
+hta : a.1 ∈ Icc 0 1
+hua : |a.2| < 1 / 16
+e : (ℝ × ℝ) ≃L[ℝ] GlobalSelfPlumbing.Plane
+he : ↑e = fderiv ℝ (fun p => BoundaryPeriodicOutside.gamma p.1 p.2) (a.1, a.2)
+hcG : ContDiff ℝ ∞ G
+hdG : HasFDerivAt G (↑e) a
+hsG : HasStrictFDerivAt G (↑e) a
+g : ℂ → ℝ × ℝ := ⋯
+hgc : ContDiffAt ℝ ∞ g (G a)
+Q : ℝ × ℂ × ℝ → ℂ × ℂ := ⋯
+hQ : ContDiffAt ℝ ∞ Q (outsideF negative q₀)
+hleft : (fun q => Q (outsideF negative q)) =ᶠ[𝓝 q₀] id
+A : ℂ × ℂ →L[ℝ] ℝ × ℂ × ℝ := ⋯
+B : ℝ × ℂ × ℝ →L[ℝ] ℂ × ℂ := ⋯
+hd : HasFDerivAt Q (fderiv ℝ Q (outsideF negative q₀)) (outsideF negative q₀)
+hF : HasFDerivAt (outsideF negative) (fderiv ℝ (outsideF negative) q₀) q₀
+hBA : B ∘SL A = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hinj : Function.Injective ⇑A
+hdim : Module.finrank ℝ (ℂ × ℂ) = Module.finrank ℝ (ℝ × ℂ × ℝ)
+eqv : (ℂ × ℂ) ≃L[ℝ] ℝ × ℂ × ℝ := ⋯
+x : ℂ
+⊢ ((↑eqv ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) x).2.1 =
+    ((fderiv ℝ (outsideF negative) q₀ ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) x).2.1
+
+case hl.snd.snd
+negative : Bool
+q₀ : ℂ × ℂ
+ht : q₀.1.re ∈ Icc (1 / 2) 1
+hu : ‖q₀.2‖ < 1 / 16
+G : ℝ × ℝ → ℂ := ⋯
+a : ℝ × ℝ := ⋯
+hta : a.1 ∈ Icc 0 1
+hua : |a.2| < 1 / 16
+e : (ℝ × ℝ) ≃L[ℝ] GlobalSelfPlumbing.Plane
+he : ↑e = fderiv ℝ (fun p => BoundaryPeriodicOutside.gamma p.1 p.2) (a.1, a.2)
+hcG : ContDiff ℝ ∞ G
+hdG : HasFDerivAt G (↑e) a
+hsG : HasStrictFDerivAt G (↑e) a
+g : ℂ → ℝ × ℝ := ⋯
+hgc : ContDiffAt ℝ ∞ g (G a)
+Q : ℝ × ℂ × ℝ → ℂ × ℂ := ⋯
+hQ : ContDiffAt ℝ ∞ Q (outsideF negative q₀)
+hleft : (fun q => Q (outsideF negative q)) =ᶠ[𝓝 q₀] id
+A : ℂ × ℂ →L[ℝ] ℝ × ℂ × ℝ := ⋯
+B : ℝ × ℂ × ℝ →L[ℝ] ℂ × ℂ := ⋯
+hd : HasFDerivAt Q (fderiv ℝ Q (outsideF negative q₀)) (outsideF negative q₀)
+hF : HasFDerivAt (outsideF negative) (fderiv ℝ (outsideF negative) q₀) q₀
+hBA : B ∘SL A = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hinj : Function.Injective ⇑A
+hdim : Module.finrank ℝ (ℂ × ℂ) = Module.finrank ℝ (ℝ × ℂ × ℝ)
+eqv : (ℂ × ℂ) ≃L[ℝ] ℝ × ℂ × ℝ := ⋯
+x : ℂ
+⊢ ((↑eqv ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) x).2.2 =
+    ((fderiv ℝ (outsideF negative) q₀ ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) x).2.2
+
+case hr.fst
+negative : Bool
+q₀ : ℂ × ℂ
+ht : q₀.1.re ∈ Icc (1 / 2) 1
+hu : ‖q₀.2‖ < 1 / 16
+G : ℝ × ℝ → ℂ := ⋯
+a : ℝ × ℝ := ⋯
+hta : a.1 ∈ Icc 0 1
+hua : |a.2| < 1 / 16
+e : (ℝ × ℝ) ≃L[ℝ] GlobalSelfPlumbing.Plane
+he : ↑e = fderiv ℝ (fun p => BoundaryPeriodicOutside.gamma p.1 p.2) (a.1, a.2)
+hcG : ContDiff ℝ ∞ G
+hdG : HasFDerivAt G (↑e) a
+hsG : HasStrictFDerivAt G (↑e) a
+g : ℂ → ℝ × ℝ := ⋯
+hgc : ContDiffAt ℝ ∞ g (G a)
+Q : ℝ × ℂ × ℝ → ℂ × ℂ := ⋯
+hQ : ContDiffAt ℝ ∞ Q (outsideF negative q₀)
+hleft : (fun q => Q (outsideF negative q)) =ᶠ[𝓝 q₀] id
+A : ℂ × ℂ →L[ℝ] ℝ × ℂ × ℝ := ⋯
+B : ℝ × ℂ × ℝ →L[ℝ] ℂ × ℂ := ⋯
+hd : HasFDerivAt Q (fderiv ℝ Q (outsideF negative q₀)) (outsideF negative q₀)
+hF : HasFDerivAt (outsideF negative) (fderiv ℝ (outsideF negative) q₀) q₀
+hBA : B ∘SL A = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hinj : Function.Injective ⇑A
+hdim : Module.finrank ℝ (ℂ × ℂ) = Module.finrank ℝ (ℝ × ℂ × ℝ)
+eqv : (ℂ × ℂ) ≃L[ℝ] ℝ × ℂ × ℝ := ⋯
+x : ℂ
+⊢ ((↑eqv ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).1 =
+    ((fderiv ℝ (outsideF negative) q₀ ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).1
+
+case hr.snd.fst
+negative : Bool
+q₀ : ℂ × ℂ
+ht : q₀.1.re ∈ Icc (1 / 2) 1
+hu : ‖q₀.2‖ < 1 / 16
+G : ℝ × ℝ → ℂ := ⋯
+a : ℝ × ℝ := ⋯
+hta : a.1 ∈ Icc 0 1
+hua : |a.2| < 1 / 16
+e : (ℝ × ℝ) ≃L[ℝ] GlobalSelfPlumbing.Plane
+he : ↑e = fderiv ℝ (fun p => BoundaryPeriodicOutside.gamma p.1 p.2) (a.1, a.2)
+hcG : ContDiff ℝ ∞ G
+hdG : HasFDerivAt G (↑e) a
+hsG : HasStrictFDerivAt G (↑e) a
+g : ℂ → ℝ × ℝ := ⋯
+hgc : ContDiffAt ℝ ∞ g (G a)
+Q : ℝ × ℂ × ℝ → ℂ × ℂ := ⋯
+hQ : ContDiffAt ℝ ∞ Q (outsideF negative q₀)
+hleft : (fun q => Q (outsideF negative q)) =ᶠ[𝓝 q₀] id
+A : ℂ × ℂ →L[ℝ] ℝ × ℂ × ℝ := ⋯
+B : ℝ × ℂ × ℝ →L[ℝ] ℂ × ℂ := ⋯
+hd : HasFDerivAt Q (fderiv ℝ Q (outsideF negative q₀)) (outsideF negative q₀)
+hF : HasFDerivAt (outsideF negative) (fderiv ℝ (outsideF negative) q₀) q₀
+hBA : B ∘SL A = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hinj : Function.Injective ⇑A
+hdim : Module.finrank ℝ (ℂ × ℂ) = Module.finrank ℝ (ℝ × ℂ × ℝ)
+eqv : (ℂ × ℂ) ≃L[ℝ] ℝ × ℂ × ℝ := ⋯
+x : ℂ
+⊢ ((↑eqv ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).2.1 =
+    ((fderiv ℝ (outsideF negative) q₀ ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).2.1
+
+case hr.snd.snd
+negative : Bool
+q₀ : ℂ × ℂ
+ht : q₀.1.re ∈ Icc (1 / 2) 1
+hu : ‖q₀.2‖ < 1 / 16
+G : ℝ × ℝ → ℂ := ⋯
+a : ℝ × ℝ := ⋯
+hta : a.1 ∈ Icc 0 1
+hua : |a.2| < 1 / 16
+e : (ℝ × ℝ) ≃L[ℝ] GlobalSelfPlumbing.Plane
+he : ↑e = fderiv ℝ (fun p => BoundaryPeriodicOutside.gamma p.1 p.2) (a.1, a.2)
+hcG : ContDiff ℝ ∞ G
+hdG : HasFDerivAt G (↑e) a
+hsG : HasStrictFDerivAt G (↑e) a
+g : ℂ → ℝ × ℝ := ⋯
+hgc : ContDiffAt ℝ ∞ g (G a)
+Q : ℝ × ℂ × ℝ → ℂ × ℂ := ⋯
+hQ : ContDiffAt ℝ ∞ Q (outsideF negative q₀)
+hleft : (fun q => Q (outsideF negative q)) =ᶠ[𝓝 q₀] id
+A : ℂ × ℂ →L[ℝ] ℝ × ℂ × ℝ := ⋯
+B : ℝ × ℂ × ℝ →L[ℝ] ℂ × ℂ := ⋯
+hd : HasFDerivAt Q (fderiv ℝ Q (outsideF negative q₀)) (outsideF negative q₀)
+hF : HasFDerivAt (outsideF negative) (fderiv ℝ (outsideF negative) q₀) q₀
+hBA : B ∘SL A = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hinj : Function.Injective ⇑A
+hdim : Module.finrank ℝ (ℂ × ℂ) = Module.finrank ℝ (ℝ × ℂ × ℝ)
+eqv : (ℂ × ℂ) ≃L[ℝ] ℝ × ℂ × ℝ := ⋯
+x : ℂ
+⊢ ((↑eqv ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).2.2 =
+    ((fderiv ℝ (outsideF negative) q₀ ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) x).2.2
+'Poincare4D.ParentCollarLead.pcollA3OutsideTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

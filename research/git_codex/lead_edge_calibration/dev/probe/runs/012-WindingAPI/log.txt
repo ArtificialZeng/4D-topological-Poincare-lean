@@ -1,0 +1,19 @@
+Convex.contractibleSpace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (hs : Convex ℝ s) (hne : s.Nonempty) : ContractibleSpace ↑s
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/WindingAPI.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `Metric.convex_closedBall`
+Poincare4D.FramingInvariant.normalWinding {r : ℝ} {w : Poincare4D.FramingInvariant.PuncturedDisk r} (p : Path w w) : ℤ
+Poincare4D.FramingInvariant.normalRotationLoop (r : ℝ) (m : ℤ) (w : Poincare4D.FramingInvariant.PuncturedDisk r) :
+  Path w w
+Path.map_map.{u_1, u_2, u_4} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X}
+  (γ : Path x y) {Z : Type u_4} [TopologicalSpace Z] {f : X → Y} (hf : Continuous f) {g : Y → Z} (hg : Continuous g) :
+  (γ.map hf).map hg = γ.map ⋯
+Path.map_coe.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} (γ : Path x y)
+  {f : X → Y} (h : Continuous f) : ⇑(γ.map h) = f ∘ ⇑γ
+Path.Homotopic.map.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {x₀ x₁ : X}
+  {p q : Path x₀ x₁} (h : p.Homotopic q) (f : C(X, Y)) : (p.map ⋯).Homotopic (q.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_edge_calibration/dev/probe/WindingAPI.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Path.Homotopic.cast`
+ContinuousMap.Homotopic.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y)) :
+  Prop
+isEmpty_iff.{u} {α : Sort u} : IsEmpty α ↔ ∀ (a : α), False
+
+exit=1 killed=None peak_rss_kb=4060704 secs=10 run=012-WindingAPI

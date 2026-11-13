@@ -1,0 +1,179 @@
+structure Poincare4D.ThreadingContract.LocalMorseFlow {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ThreadingContract.LocalMorseFlow.height : ↑(ThreadingContract.RealW U) → ℝ
+  Poincare4D.ThreadingContract.LocalMorseFlow.field : (w : ↑(ThreadingContract.RealW U)) →
+      TangentSpace NativeComparisonTransport.nativeModel w
+  Poincare4D.ThreadingContract.LocalMorseFlow.map : ℝ → ↑(ThreadingContract.RealW U) → ↑(ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain : Set (ℝ × ↑(ThreadingContract.RealW U))
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain_open : IsOpen self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.continuous : ContinuousOn (fun tw => self.map tw.1 tw.2) self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.zero : ∀ (w : ↑(ThreadingContract.RealW U)),
+      (0, w) ∈ self.domain → self.map 0 w = w
+  Poincare4D.ThreadingContract.LocalMorseFlow.add : ∀ (s t : ℝ) (w : ↑(ThreadingContract.RealW U)),
+      (t, w) ∈ self.domain →
+        (s, self.map t w) ∈ self.domain → (s + t, w) ∈ self.domain → self.map (s + t) w = self.map s (self.map t w)
+  Poincare4D.ThreadingContract.LocalMorseFlow.integral : ∀ (w : ↑(ThreadingContract.RealW U)),
+      IsMIntegralCurveOn (fun t => self.map t w) self.field {t | (t, w) ∈ self.domain}
+constructor:
+  Poincare4D.ThreadingContract.LocalMorseFlow.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P} {R : OriginalRealization U}
+    (height : ↑(ThreadingContract.RealW U) → ℝ)
+    (field : (w : ↑(ThreadingContract.RealW U)) → TangentSpace NativeComparisonTransport.nativeModel w)
+    (map : ℝ → ↑(ThreadingContract.RealW U) → ↑(ThreadingContract.RealW U))
+    (domain : Set (ℝ × ↑(ThreadingContract.RealW U))) (domain_open : IsOpen domain)
+    (continuous : ContinuousOn (fun tw => map tw.1 tw.2) domain)
+    (zero : ∀ (w : ↑(ThreadingContract.RealW U)), (0, w) ∈ domain → map 0 w = w)
+    (add :
+      ∀ (s t : ℝ) (w : ↑(ThreadingContract.RealW U)),
+        (t, w) ∈ domain → (s, map t w) ∈ domain → (s + t, w) ∈ domain → map (s + t) w = map s (map t w))
+    (integral :
+      ∀ (w : ↑(ThreadingContract.RealW U)), IsMIntegralCurveOn (fun t => map t w) field {t | (t, w) ∈ domain}) :
+    ThreadingContract.LocalMorseFlow R
+structure Poincare4D.ThreadingContract.SameTrackTube {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalRealization U) (Φ : ThreadingContract.LocalMorseFlow R)
+  (S₀ S₁ protectedSet : Set ↑(ThreadingContract.RealW U)) : Type
+number of parameters: 11
+fields:
+  Poincare4D.ThreadingContract.SameTrackTube.source : Set ↑S₀
+  Poincare4D.ThreadingContract.SameTrackTube.source_open : IsOpen self.source
+  Poincare4D.ThreadingContract.SameTrackTube.target : Set ↑S₁
+  Poincare4D.ThreadingContract.SameTrackTube.target_open : IsOpen self.target
+  Poincare4D.ThreadingContract.SameTrackTube.terminal : ↑self.source ≃ₜ ↑self.target
+  Poincare4D.ThreadingContract.SameTrackTube.duration : C(↑self.source, ℝ)
+  Poincare4D.ThreadingContract.SameTrackTube.box : OpenPartialHomeomorph (ℝ × ↑self.source) ↑(ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.SameTrackTube.box_start : ∀ (x : ↑self.source), ↑self.box (0, x) = ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.segment_source : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      (↑t * self.duration x, x) ∈ self.box.source
+  Poincare4D.ThreadingContract.SameTrackTube.box_flow : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑self.box (s, x) = Φ.map s ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.box_end : ∀ (x : ↑self.source),
+      ↑self.box (self.duration x, x) = ↑↑(self.terminal x)
+  Poincare4D.ThreadingContract.SameTrackTube.height_smooth : ContMDiffOn NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height self.box.target
+  Poincare4D.ThreadingContract.SameTrackTube.field_nonzero : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → Φ.field (↑self.box (s, x)) ≠ 0
+  Poincare4D.ThreadingContract.SameTrackTube.nonsingular : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s
+  Poincare4D.ThreadingContract.SameTrackTube.avoids : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      ↑self.box (↑t * self.duration x, x) ∉ protectedSet
+constructor:
+  Poincare4D.ThreadingContract.SameTrackTube.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P} {R : OriginalRealization U}
+    {Φ : ThreadingContract.LocalMorseFlow R} {S₀ S₁ protectedSet : Set ↑(ThreadingContract.RealW U)} (source : Set ↑S₀)
+    (source_open : IsOpen source) (target : Set ↑S₁) (target_open : IsOpen target) (terminal : ↑source ≃ₜ ↑target)
+    (duration : C(↑source, ℝ)) (box : OpenPartialHomeomorph (ℝ × ↑source) ↑(ThreadingContract.RealW U))
+    (box_start : ∀ (x : ↑source), ↑box (0, x) = ↑↑x)
+    (segment_source : ∀ (t : ↑unitInterval) (x : ↑source), (↑t * duration x, x) ∈ box.source)
+    (box_flow : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑box (s, x) = Φ.map s ↑↑x)
+    (box_end : ∀ (x : ↑source), ↑box (duration x, x) = ↑↑(terminal x))
+    (height_smooth :
+      ContMDiffOn NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height box.target)
+    (field_nonzero : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → Φ.field (↑box (s, x)) ≠ 0)
+    (nonsingular :
+      ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s)
+    (avoids : ∀ (t : ↑unitInterval) (x : ↑source), ↑box (↑t * duration x, x) ∉ protectedSet) :
+    ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet
+@Thm51Rows34.R2.intersectionSign : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            {M : Thm51Rows34.R2.IntersectionAmbient X} →
+              {f : C(A, X)} →
+                {g : C(B, X)} → Thm51Rows34.R2.ImmersedSurface M f → Thm51Rows34.R2.ImmersedSurface M g → A → B → ℤ
+@Thm51Rows34.R2.FiniteIntersections : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            {M : Thm51Rows34.R2.IntersectionAmbient X} →
+              {f : C(A, X)} →
+                {g : C(B, X)} →
+                  Thm51Rows34.R2.ImmersedSurface M f → Thm51Rows34.R2.ImmersedSurface M g → Type (max u_2 u_3)
+structure Poincare4D.H2R5.BlueprintCore {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P} {R : OriginalRealization U}
+  (E : Section10SkeletonR2.ImprovedEndsR2 R) : Type
+number of parameters: 8
+fields:
+  Poincare4D.H2R5.BlueprintCore.raw : Blueprint R E.raw
+  Poincare4D.H2R5.BlueprintCore.BhandleTrace : (i : ℕ) → Fin (self.raw.Bhandles i).three → Set ↑(W U)
+  Poincare4D.H2R5.BlueprintCore.selectedIndex : ℕ → ℕ
+  Poincare4D.H2R5.BlueprintCore.selected_strict : StrictMono self.selectedIndex
+  Poincare4D.H2R5.BlueprintCore.index_eq : ∀ (i : ℕ), self.raw.tailIndex i = E.selected.index (self.selectedIndex i)
+constructor:
+  Poincare4D.H2R5.BlueprintCore.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P} {R : OriginalRealization U}
+    {E : Section10SkeletonR2.ImprovedEndsR2 R} (raw : Blueprint R E.raw)
+    (BhandleTrace : (i : ℕ) → Fin (raw.Bhandles i).three → Set ↑(W U)) (selectedIndex : ℕ → ℕ)
+    (selected_strict : StrictMono selectedIndex)
+    (index_eq : ∀ (i : ℕ), raw.tailIndex i = E.selected.index (selectedIndex i)) : H2R5.BlueprintCore E
+structure Poincare4D.H2R5PortBridge.RelativeMorseData {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalRealization U) (S₀ S₁ : Set ↑(W U)) : Type
+number of parameters: 9
+fields:
+  Poincare4D.H2R5PortBridge.RelativeMorseData.flow : ThreadingContract.LocalMorseFlow R
+  Poincare4D.H2R5PortBridge.RelativeMorseData.sourceHeight : ℝ
+  Poincare4D.H2R5PortBridge.RelativeMorseData.targetHeight : ℝ
+  Poincare4D.H2R5PortBridge.RelativeMorseData.source_level : ∀ (x : ↑S₀), self.flow.height ↑x = self.sourceHeight
+  Poincare4D.H2R5PortBridge.RelativeMorseData.target_level : ∀ (x : ↑S₁), self.flow.height ↑x = self.targetHeight
+  Poincare4D.H2R5PortBridge.RelativeMorseData.protectedSet : Set ↑(W U)
+  Poincare4D.H2R5PortBridge.RelativeMorseData.radius : ℝ
+  Poincare4D.H2R5PortBridge.RelativeMorseData.radius_ok : 0 < self.radius ∧
+      self.radius < GlobalSelfPlumbing.normalRadius
+constructor:
+  Poincare4D.H2R5PortBridge.RelativeMorseData.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P} {R : OriginalRealization U}
+    {S₀ S₁ : Set ↑(W U)} (flow : ThreadingContract.LocalMorseFlow R) (sourceHeight targetHeight : ℝ)
+    (source_level : ∀ (x : ↑S₀), flow.height ↑x = sourceHeight)
+    (target_level : ∀ (x : ↑S₁), flow.height ↑x = targetHeight) (protectedSet : Set ↑(W U)) (radius : ℝ)
+    (radius_ok : 0 < radius ∧ radius < GlobalSelfPlumbing.normalRadius) : H2R5PortBridge.RelativeMorseData R S₀ S₁
+@H2R5.SlabConventionR21 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalRealization U} → {O : H1.H1Output R} → H2R5.BlueprintR21 O → Type
+structure Poincare4D.H2R5.CollarSlabEquivalence {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (C : H2R5.CanonicalPresentationR5 U) (Z : RelTriad U) : Type
+number of parameters: 5
+fields:
+  Poincare4D.H2R5.CollarSlabEquivalence.push : C(↑unitInterval × C.spaces.X, ↑(W U))
+  Poincare4D.H2R5.CollarSlabEquivalence.push_zero : ∀ (x : C.spaces.X), self.push (0, x) = C.final x
+  Poincare4D.H2R5.CollarSlabEquivalence.push_embedding : ∀ (t : ↑unitInterval),
+      Topology.IsClosedEmbedding fun x => self.push (t, x)
+  Poincare4D.H2R5.CollarSlabEquivalence.push_in : ∀ (t : ↑unitInterval) (x : C.spaces.X), self.push (t, x) ∈ Z.carrier
+  Poincare4D.H2R5.CollarSlabEquivalence.push_fixed : ∀ (t : ↑unitInterval),
+      ∀ x ∈ C.handleSupport, self.push (t, x) = C.final x
+  Poincare4D.H2R5.CollarSlabEquivalence.carrier_eq : Z.carrier = Set.range fun x => self.push (1, x)
+  Poincare4D.H2R5.CollarSlabEquivalence.lower_eq : Z.lower = (fun x => self.push (1, x)) '' C.triad.faces.lower
+  Poincare4D.H2R5.CollarSlabEquivalence.upper_eq : Z.upper = (fun x => self.push (1, x)) '' C.triad.faces.upper
+  Poincare4D.H2R5.CollarSlabEquivalence.side_eq : Z.side = (fun x => self.push (1, x)) '' C.triad.sides.side
+  Poincare4D.H2R5.CollarSlabEquivalence.side_chart_eq : ∀ (x : ↑C.triad.sides.side) (hx : self.push (1, ↑x) ∈ Z.side),
+      (↑(Z.side_chart ⟨self.push (1, ↑x), hx⟩).1, (Z.side_chart ⟨self.push (1, ↑x), hx⟩).2) =
+        (self.push (1, ↑(C.triad.sides.product x).1), (C.triad.sides.product x).2)
+constructor:
+  Poincare4D.H2R5.CollarSlabEquivalence.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    {C : H2R5.CanonicalPresentationR5 U} {Z : RelTriad U} (push : C(↑unitInterval × C.spaces.X, ↑(W U)))
+    (push_zero : ∀ (x : C.spaces.X), push (0, x) = C.final x)
+    (push_embedding : ∀ (t : ↑unitInterval), Topology.IsClosedEmbedding fun x => push (t, x))
+    (push_in : ∀ (t : ↑unitInterval) (x : C.spaces.X), push (t, x) ∈ Z.carrier)
+    (push_fixed : ∀ (t : ↑unitInterval), ∀ x ∈ C.handleSupport, push (t, x) = C.final x)
+    (carrier_eq : Z.carrier = Set.range fun x => push (1, x))
+    (lower_eq : Z.lower = (fun x => push (1, x)) '' C.triad.faces.lower)
+    (upper_eq : Z.upper = (fun x => push (1, x)) '' C.triad.faces.upper)
+    (side_eq : Z.side = (fun x => push (1, x)) '' C.triad.sides.side)
+    (side_chart_eq :
+      ∀ (x : ↑C.triad.sides.side) (hx : push (1, ↑x) ∈ Z.side),
+        (↑(Z.side_chart ⟨push (1, ↑x), hx⟩).1, (Z.side_chart ⟨push (1, ↑x), hx⟩).2) =
+          (push (1, ↑(C.triad.sides.product x).1), (C.triad.sides.product x).2)) :
+    H2R5.CollarSlabEquivalence C Z
+
+exit=0 killed=None peak_rss_kb=4269536 secs=4 run=015-P5

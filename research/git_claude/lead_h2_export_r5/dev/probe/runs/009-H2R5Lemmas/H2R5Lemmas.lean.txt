@@ -1,0 +1,170 @@
+import H2R5Target
+import H1Assembly
+
+/-!
+LEAD-CL-H2-EXPORT-R5. Elementary consequences of the frozen records. Original theorem
+INCOMPLETE. No export, chunk or blueprint of Freedman's proof is constructed.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H2R5
+open Section10Skeleton Section10SkeletonR3 OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology
+open CompactTriadInterface (Handle Foot FreeFace zeroDisk)
+
+section Export
+variable {P : Type} [TopologicalSpace P] {U : Opens P}
+
+namespace CanonicalPresentationR5
+variable (C : CanonicalPresentationR5 U)
+
+theorem middleMap_embedding : IsClosedEmbedding C.middleMap :=
+  C.final_embedding.comp C.triad.filtration.threeLayer.inclusion_embedding
+
+theorem initialMap_embedding : IsClosedEmbedding C.initialMap :=
+  C.middleMap_embedding.comp C.triad.filtration.twoLayer.inclusion_embedding
+
+theorem threeTrace_nonempty (k : Fin C.triad.filtration.three) : (C.threeTrace k).Nonempty :=
+  ⟨_, ⟨(zeroDisk 3, zeroDisk 2), rfl⟩⟩
+
+theorem threeTrace_eq (k : Fin C.triad.filtration.three) :
+    C.threeTrace k = C.final '' C.triad.threeTrace k := by
+  ext w; constructor
+  · rintro ⟨q,rfl⟩; exact ⟨_,⟨q,rfl⟩,rfl⟩
+  · rintro ⟨_,⟨q,rfl⟩,rfl⟩; exact ⟨q,rfl⟩
+
+theorem twoTrace_eq (j : Fin C.triad.filtration.two) :
+    C.twoTrace j = C.final '' C.triad.twoTrace j := by
+  ext w; constructor
+  · rintro ⟨q,rfl⟩; exact ⟨_,⟨q,rfl⟩,rfl⟩
+  · rintro ⟨_,⟨q,rfl⟩,rfl⟩; exact ⟨q,rfl⟩
+
+theorem threeTrace_subset (k : Fin C.triad.filtration.three) : C.threeTrace k ⊆ C.carrier := by
+  rintro _ ⟨q,rfl⟩; exact ⟨_, rfl⟩
+
+/-- Every marked belt tube lies in the trace of its two-handle. -/
+theorem ascendingTube_mem (j : Fin C.triad.filtration.two)
+    (z : CompactTriadInterface.Sphere2 × Disk 2) : C.ascendingTube j z ∈ C.twoTrace j := by
+  obtain ⟨s,a⟩ := z
+  exact ⟨(a, CompactTriadInterface.sphereDisk s),
+    congrArg C.middleMap (C.triad.marks.belt_eq j s a).symm⟩
+
+/-- Every marked attaching tube lies in the trace of its three-handle. -/
+theorem descendingTube_mem (k : Fin C.triad.filtration.three)
+    (z : CompactTriadInterface.Sphere2 × Disk 2) : C.descendingTube k z ∈ C.threeTrace k := by
+  obtain ⟨s,a⟩ := z
+  refine ⟨(CompactTriadInterface.sphereFoot s a).val, ?_⟩
+  change C.final _ = C.final (C.triad.filtration.threeLayer.inclusion _)
+  rw [C.triad.marks.foot_eq k s a]
+  exact congrArg C.final
+    (C.triad.filtration.threeLayer.seam (k, CompactTriadInterface.sphereFoot s a))
+
+theorem twoTrace_support (j : Fin C.triad.filtration.two) :
+    C.triad.twoTrace j ⊆ C.handleSupport :=
+  fun _ hx => Or.inl (mem_iUnion.2 ⟨j,hx⟩)
+
+theorem threeTrace_support (k : Fin C.triad.filtration.three) :
+    C.triad.threeTrace k ⊆ C.handleSupport :=
+  fun _ hx => Or.inr (mem_iUnion.2 ⟨k,hx⟩)
+
+end CanonicalPresentationR5
+
+namespace CollarSlabEquivalence
+variable {C : CanonicalPresentationR5 U} {Z : RelTriad U} (e : CollarSlabEquivalence C Z)
+
+/-- The canonical realization is a core of the legacy chunk. -/
+theorem core_subset : C.carrier ⊆ Z.carrier := by
+  rintro _ ⟨x,rfl⟩; rw [← e.push_zero x]; exact e.push_in 0 x
+
+theorem spread_injective : Injective e.spread := (e.push_embedding 1).injective
+
+/-- CONSEQUENCE (recorded, review of triad R5, S1/S2): the legacy triad must be the
+OPENED chunk. Its faces are disjoint, like those of every R5.1 triad. -/
+theorem faces_disjoint : Disjoint Z.lower Z.upper := by
+  rw [e.lower_eq, e.upper_eq]
+  exact (Set.disjoint_image_iff e.spread_injective).2 C.triad.faces.disjoint
+
+/-- The three-handle traces are literal: no stage of the equivalence moves them. -/
+theorem threeTrace_fixed (t : unitInterval) (k : Fin C.triad.filtration.three) :
+    (fun x => e.push (t,x)) '' C.triad.threeTrace k = C.threeTrace k := by
+  rw [C.threeTrace_eq]
+  exact Set.image_congr fun x hx => e.push_fixed t x (C.threeTrace_support k hx)
+
+theorem twoTrace_fixed (t : unitInterval) (j : Fin C.triad.filtration.two) :
+    (fun x => e.push (t,x)) '' C.triad.twoTrace j = C.twoTrace j := by
+  rw [C.twoTrace_eq]
+  exact Set.image_congr fun x hx => e.push_fixed t x (C.twoTrace_support j hx)
+
+theorem threeTrace_in (k : Fin C.triad.filtration.three) : C.threeTrace k ⊆ Z.carrier :=
+  (C.threeTrace_subset k).trans e.core_subset
+
+end CollarSlabEquivalence
+
+/-- COMPILED REFUTATION of the literal variant for Freedman's literal faces: if the
+legacy faces meet (lines 3568–3570), no R5.1 presentation is literally the chunk. -/
+theorem literalIdentity_false_of_meet (C : CanonicalPresentationR5 U) (Z : RelTriad U)
+    (h : (Z.lower ∩ Z.upper).Nonempty) : ¬ LiteralIdentity C Z := by
+  intro L
+  have hd : Disjoint Z.lower Z.upper := by
+    rw [L.lower_eq, L.upper_eq]
+    exact (Set.disjoint_image_iff C.final_embedding.injective).2 C.triad.faces.disjoint
+  exact (Set.disjoint_iff_inter_eq_empty.1 hd ▸ h).ne_empty rfl
+
+/-- COMPILED REFUTATION of the literal variant for a proper core: whenever the
+realization is not onto the chunk, literal identity fails. -/
+theorem literalIdentity_false_of_proper (C : CanonicalPresentationR5 U) (Z : RelTriad U)
+    (w : W U) (hw : w ∈ Z.carrier) (hn : w ∉ C.carrier) : ¬ LiteralIdentity C Z :=
+  fun L => hn (L.carrier_eq ▸ hw)
+
+/-! ### The image triad and the trivial equivalence -/
+
+/-- The legacy triad literally carried by a canonical presentation. -/
+def CanonicalPresentationR5.imageTriad (C : CanonicalPresentationR5 U) : RelTriad U :=
+  have hc : CompactSpace C.spaces.X := C.triad.compact
+  let sideIm : C.triad.sides.side ≃ₜ C.side :=
+    (C.final_embedding.isEmbedding.comp IsEmbedding.subtypeVal).toHomeomorph.trans
+      (Homeomorph.setCongr (by rw [range_comp, Subtype.range_coe]; rfl))
+  let edgeIm : (C.triad.sides.side ∩ C.triad.faces.lower : Set C.spaces.X) ≃ₜ
+      (C.side ∩ C.lower : Set (W U)) :=
+    (C.final_embedding.isEmbedding.comp IsEmbedding.subtypeVal).toHomeomorph.trans
+      (Homeomorph.setCongr (by
+        rw [range_comp, Subtype.range_coe]
+        exact Set.image_inter C.final_embedding.injective))
+  { carrier := C.carrier
+    lower := C.lower
+    upper := C.upper
+    side := C.side
+    edge := C.side ∩ C.lower
+    boundary := C.lower ∪ C.side ∪ C.upper
+    compact := isCompact_range C.final.continuous
+    lower_compact := C.triad.faces.lower_closed.isCompact.image C.final.continuous
+    upper_compact := C.triad.faces.upper_closed.isCompact.image C.final.continuous
+    side_compact := C.triad.sides.closed.isCompact.image C.final.continuous
+    lower_in := image_subset_range _ _
+    upper_in := image_subset_range _ _
+    side_in := image_subset_range _ _
+    boundary_eq := rfl
+    edge_eq := rfl
+    side_chart := sideIm.symm.trans (C.triad.sides.product.trans (edgeIm.prodCongr (Homeomorph.refl _)))
+    side_lower := by
+      intro x
+      obtain ⟨y,rfl⟩ := sideIm.surjective x
+      rw [show (sideIm.symm.trans (C.triad.sides.product.trans
+        (edgeIm.prodCongr (Homeomorph.refl _)))) (sideIm y) =
+          (edgeIm (C.triad.sides.product y).1, (C.triad.sides.product y).2) by simp]
+      rw [← C.triad.sides.lower y]
+      exact C.final_embedding.injective.mem_set_image
+    side_upper := by
+      intro x
+      obtain ⟨y,rfl⟩ := sideIm.surjective x
+      rw [show (sideIm.symm.trans (C.triad.sides.product.trans
+        (edgeIm.prodCongr (Homeomorph.refl _)))) (sideIm y) =
+          (edgeIm (C.triad.sides.product y).1, (C.triad.sides.product y).2) by simp]
+      rw [← C.triad.sides.upper y]
+      exact C.final_embedding.injective.mem_set_image }
+
+end Export
+end Poincare4D.H2R5

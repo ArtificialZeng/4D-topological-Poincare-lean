@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFBase.lean:25:2: error: Tactic `apply` failed: could not unify the conclusion of `@ContDiff.smul`
+  ContDiff ?𝕜 ?n (?f • ?g)
+with the goal
+  ContDiff ℝ ∞ fun w => (√(1 + ‖w.2‖ ^ 2))⁻¹ • w.1
+
+Note: The full type of `@ContDiff.smul` is
+  ∀ {𝕜 : Type ?u.11} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.13} [inst_1 : NormedAddCommGroup E]
+    [inst_2 : NormedSpace 𝕜 E] {F : Type ?u.12} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {n : ℕ∞ω}
+    {𝕜' : Type ?u.10} [inst_5 : NormedRing 𝕜'] [inst_6 : NormedAlgebra 𝕜 𝕜'] [inst_7 : Module 𝕜' F] [IsBoundedSMul 𝕜' F]
+    [IsScalarTower 𝕜 𝕜' F] {f : E → 𝕜'} {g : E → F}, ContDiff 𝕜 n f → ContDiff 𝕜 n g → ContDiff 𝕜 n (f • g)
+
+k : ℕ
+⊢ ContDiff ℝ ∞ fun w => (√(1 + ‖w.2‖ ^ 2))⁻¹ • w.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFBase.lean:36:30: error: Application type mismatch: The argument
+  ContDiff.smul contDiff_const contDiff_snd
+has type
+  ContDiff ?m.53 ?m.61 ((fun x => ?m.35) • Prod.snd)
+but is expected to have type
+  ContDiff ℝ ∞ fun x => δ • x.2
+in the application
+  ContDiff.prodMk HNFbase_smooth (ContDiff.smul contDiff_const contDiff_snd)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFBase.lean:41:4: error: Tactic `apply` failed: could not unify the conclusion of `@ContDiff.smul`
+  ContDiff ?𝕜 ?n (?f • ?g)
+with the goal
+  ContDiff ℝ ∞ fun x => √(1 + ‖δ⁻¹ • x.2‖ ^ 2) • x.1
+
+Note: The full type of `@ContDiff.smul` is
+  ∀ {𝕜 : Type ?u.16} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.18} [inst_1 : NormedAddCommGroup E]
+    [inst_2 : NormedSpace 𝕜 E] {F : Type ?u.17} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {n : ℕ∞ω}
+    {𝕜' : Type ?u.15} [inst_5 : NormedRing 𝕜'] [inst_6 : NormedAlgebra 𝕜 𝕜'] [inst_7 : Module 𝕜' F] [IsBoundedSMul 𝕜' F]
+    [IsScalarTower 𝕜 𝕜' F] {f : E → 𝕜'} {g : E → F}, ContDiff 𝕜 n f → ContDiff 𝕜 n g → ContDiff 𝕜 n (f • g)
+
+case hf
+k : ℕ
+δ : ℝ
+⊢ ContDiff ℝ ∞ fun x => √(1 + ‖δ⁻¹ • x.2‖ ^ 2) • x.1
+
+exit=1 killed=None peak_rss_kb=4161920 secs=5 run=022-HNFBase

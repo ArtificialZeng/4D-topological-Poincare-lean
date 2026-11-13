@@ -1,6 +1,16 @@
 # ACTIVE — Claude is lead by explicit human instruction (2026-11-10)
 
-## 0. RESTART HERE — checkpoint 20261110T190249Z (UTC; 2026-11-11 local)
+## 0. RESTART HERE — checkpoint 20261113T175842Z (UTC; 2026-11-14 local)
+
+Everything is stopped at a checkpoint made on the human's instruction ("现在停在检查点", 2026-11-14). No worker is running. Read
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261114-checkpoint/CHECKPOINT.md` (restart steps, branch heads, what
+rounds 12–14 proved, the ledger, the queue with thread ids, what the lead recommends changing before a restart) and
+`/Users/zeng/Lean4D-worktrees/integration/coord/lead/STATUS_BOARD.md`. In short: on the weighted ledger the project stands at about
+71% (about 65% with the reembedding row at the lead's estimate); the H1 handle model lacks one Euclidean supplier, SmoothStage lacks
+A2 injectivity/embedding/smoothness and three boundary cases; §10 H2–H5 geometry, Theorem 5.1 rows 4–8 and the actual comparison
+of the infinite design are open. The original theorem is INCOMPLETE.
+
+## 0a. Earlier checkpoint 20261110T190249Z (UTC; 2026-11-11 local) — superseded by §0
 
 Everything is stopped at a checkpoint made on the human's instruction. No worker is running. Read
 `/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261111-checkpoint/CHECKPOINT.md` (restart steps, what is

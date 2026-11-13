@@ -1,0 +1,20 @@
+def Real.smoothTransition : ℝ → ℝ :=
+fun x => expNegInvGlue x / (expNegInvGlue x + expNegInvGlue (1 - x))
+def expNegInvGlue : ℝ → ℝ :=
+fun x => if x ≤ 0 then 0 else rexp (-x⁻¹)
+@smoothTransition.zero_of_nonpos : ∀ {x : ℝ}, x ≤ 0 → x.smoothTransition = 0
+@smoothTransition.one_of_one_le : ∀ {x : ℝ}, 1 ≤ x → x.smoothTransition = 1
+@smoothTransition.contDiff : ∀ {n : ℕ∞}, ContDiff ℝ (↑n) smoothTransition
+smoothTransition.pos_denom : ∀ (x : ℝ), 0 < expNegInvGlue x + expNegInvGlue (1 - x)
+@expNegInvGlue.zero_of_nonpos : ∀ {x : ℝ}, x ≤ 0 → expNegInvGlue x = 0
+@ContDiff.continuous_deriv : ∀ {𝕜 : Type u_1} {F : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {n : WithTop ℕ∞} {f : 𝕜 → F},
+  ContDiff 𝕜 n f → 1 ≤ n → Continuous (deriv f)
+@Filter.EventuallyEq.deriv_eq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {x : 𝕜},
+  f₁ =ᶠ[nhds x] f → deriv f₁ x = deriv f x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1_handle/dev/probe/RevHHST.lean:14:8: error(lean.unknownIdentifier): Unknown constant `Real.add_pow_le_pow_mul_pow_of_sq_le_sq`
+exp_one_lt_d9 : rexp 1 < 2.7182818286
+pow_div_factorial_le_exp : ∀ (x : ℝ), 0 ≤ x → ∀ (n : ℕ), x ^ n / ↑n.factorial ≤ rexp x
+
+exit=1 killed=None peak_rss_kb=4244304 secs=5 run=006-RevHHST

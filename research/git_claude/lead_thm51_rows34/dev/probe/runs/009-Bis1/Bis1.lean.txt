@@ -1,0 +1,63 @@
+import R34Row4
+import ZeroKinkCoreComplement
+
+/-!
+# LEAD-CL-THM51-R34, module 4: honest instances on the actual zero-kink tower
+
+`zeroTree` is the tower whose only kinky handle has no kink: its finite stage is the literal block
+`FiniteKinkPlumbing.Space zeroSign`, i.e. `D² × D²` in the coordinates
+`ZeroKinkCoreComplement.wholeCoordinates`.
+
+Terms delivered (all on the corrected carrier, all proved):
+* `zeroInternal m n : InternalTower zeroTree m zeroTree n` — a genuinely smaller tower
+  (`‖w‖ ≤ λ(‖z‖)·normalRadius`, `λ = 1` exactly on the attaching region).  NOT the identity.
+* `zeroCompression m : TorusCompression (zeroTorus m)` — a torus in the actual complement
+  `T − C₁` with its Lemma-4.2 cap; `zeroCompression m |>.sphere` is the surgered sphere.
+* `zeroRow3Output : Row3Output (carriedSpines zeroTree 2)` — DEGENERATE: the tower has no second
+  stage, every family is empty.
+* `constantMove` : `RelativeCoreMove` for EVERY tree (the trivial move, empty support).
+* `zeroCleanCollar` — DEGENERATE: no port.
+`linearTree` (one kink at every node) is the tree of the nondegenerate filling in `R34Transfer`.
+-/
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology
+open scoped ContinuousMap
+namespace Poincare4D.Thm51Rows34
+open FiniteBranchingPlumbingTower (LevelTree Vertex PortIndex childCount rootVertex rootVertex_unique)
+open GlobalSelfPlumbing (Plane normalRadius portRadius)
+open PlacementContractR3
+open Reembedding44.ZeroKinkCoreComplement (zeroSign BaseDisk NormalDisk wholeCoordinates)
+
+/-! ## Two trees -/
+
+/-- The tower with a single kinky handle without kinks. -/
+def zeroTree : LevelTree where
+  width := fun d => match d with | 0 => 1 | _+1 => 0
+  width_zero := rfl
+  kinkCount := fun _ _ => 0
+  sign := fun _ _ => zeroSign
+  children := fun _ =>
+    ⟨fun v => Fin.elim0 v,fun a => Fin.elim0 a.2,fun v => Fin.elim0 v,fun a => Fin.elim0 a.2⟩
+
+/-- The unramified tower: one positive kink at every node. -/
+def linearTree : LevelTree where
+  width := fun _ => 1
+  width_zero := rfl
+  kinkCount := fun _ _ => 1
+  sign := fun _ _ _ => false
+  children := fun _ =>
+    ⟨fun v => ⟨v,0⟩,fun a => a.1,fun _ => rfl,
+      fun a => Sigma.ext rfl (heq_of_eq (Subsingleton.elim _ _))⟩
+
+theorem linearTree_noTerminal : CoreCassonTarget.NoTerminalVertices linearTree :=
+  fun _ _ => Nat.one_pos
+
+theorem linearTree_lowNonterminal (m : ℕ) : LowNonterminal linearTree m :=
+  fun _ _ _ => Nat.one_pos
+
+
+end Poincare4D.Thm51Rows34

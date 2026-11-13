@@ -1,0 +1,26 @@
+import QuotientChartTarget
+
+/-!
+# A restriction of an embedding to a complement is an open map if its image is open (Mathlib level)
+
+`weakOpenAwayTarget`, proposed in the placement contract revision 2 (`HANDOFF.md`, "Leaf lemmas for a weak prover").
+-/
+
+set_option autoImplicit false
+
+namespace Poincare4D.WeakOpenAway
+
+open Set Topology
+
+def weakOpenAwayTarget : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X → Y) (B : Set X),
+    IsEmbedding e → IsOpen (e '' Bᶜ) →
+      IsOpenMap (fun x : ↥Bᶜ => e x.val)
+
+theorem weakOpenAway_holds : weakOpenAwayTarget := by
+  sorry
+
+end Poincare4D.WeakOpenAway
+
+#print axioms Poincare4D.WeakOpenAway.weakOpenAway_holds

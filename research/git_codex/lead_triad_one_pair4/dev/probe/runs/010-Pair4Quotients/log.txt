@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Quotients.lean:13:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.TriadContractR4.OnePair4.lower_injective`:
+  [TopologicalSpace S]
+  [TopologicalSpace Y]
+  [TopologicalSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace S] [TopologicalSpace Y] [TopologicalSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Quotients.lean:31:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.TriadContractR4.OnePair4.cell_injective`:
+  [TopologicalSpace S]
+  [TopologicalSpace Y]
+  [TopologicalSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace S] [TopologicalSpace Y] [TopologicalSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Quotients.lean:96:13: error: Type mismatch: After simplification, term
+  hqc {b} isClosed_singleton
+ has type
+  @IsClosed (AdjunctionSpace i a) instTopologicalSpaceQuot {q b}
+but is expected to have type
+  @IsClosed (AdjunctionSpace i a) instTopologicalSpaceQuot {Quot.mk (adjunctionRel i a) b}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Quotients.lean:93:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=3913632 secs=14 run=010-Pair4Quotients

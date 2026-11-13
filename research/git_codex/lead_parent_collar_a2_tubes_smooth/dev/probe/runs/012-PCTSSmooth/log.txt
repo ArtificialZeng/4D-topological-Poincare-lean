@@ -1,0 +1,131 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:20:23: error: Application type mismatch: The argument
+  q.property.left.right
+has type
+  ↑q ∈ SmoothStageLead.phaseWindow τ₀
+but is expected to have type
+  |?m.67| < ?m.68
+in the application
+  abs_lt.mp q.property.left.right
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:87:70: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+j : Bool
+S : Set Ambient
+hS :
+  ∀ q ∈ S,
+    q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε ∧
+      q.1.im < 0 ∧
+        0 ≤ jSide j * (q.1.re - jTau j) ∧
+          jSide j * (q.1.re - jTau j) < T.coordinates.η ∧
+            jPolarOK (sign k) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q)
+i : Option (FiniteKinkPorts.Label n)
+F : ℂ × ℂ → ℂ × ℂ := jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η
+D : ℂ × ℂ → Ambient := jDisk (sign k) (FiniteKinkPorts.center (k, j))
+U : Set (ℂ × ℂ) := junctionNeg j (ExplicitFiniteGeneratorTubes.radius sign k) T.ρ T.coordinates.η
+q : Ambient
+hq : q ∈ S
+hp : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hn : q.1.im < 0
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < T.coordinates.η
+right✝ : jPolarOK (sign k) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q)
+hx : |q.1.re - jTau j| < T.coordinates.η
+he : T.small.data.ε ≤ T.small.data.η / 16
+hη : 0 < T.coordinates.η
+a✝ : T.small.data.η < T.small.data.ε
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:114:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ↑S
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:114:33: error: Application type mismatch: The argument
+  hDa (↑q) q.property
+has type
+  ContDiffAt ℝ ∞ (fun q => D (F q)) ↑q
+but is expected to have type
+  ContDiffAt ℝ ∞ ?m.770 q
+in the application
+  ContDiffAt.comp q (ContDiff.contDiffAt hτ₂) (hDa (↑q) q.property)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:132:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ↑(blockSrc i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:132:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ↑(blockSrc i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:132:36: error: Application type mismatch: The argument
+  ContDiff.contDiffAt hτ₁
+has type
+  ContDiffAt ℝ ∞ τ₁ ?m.930
+but is expected to have type
+  ContDiffAt ?m.906 ?m.919 ?m.917 p
+in the application
+  ContDiffAt.comp p ?m.920 (ContDiff.contDiffAt hτ₁)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmooth.lean:134:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q (jPolarR2 (sign k) j T.small.data.lam T.small.data.η ↑q)
+in the target expression
+  ↑q = Q (F ↑q)
+
+case right.right
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+j : Bool
+S : Set Ambient
+hS :
+  ∀ q ∈ S,
+    q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε ∧
+      q.1.im < 0 ∧
+        0 ≤ jSide j * (q.1.re - jTau j) ∧
+          jSide j * (q.1.re - jTau j) < T.coordinates.η ∧
+            jPolarOK (sign k) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q)
+i : Option (FiniteKinkPorts.Label n)
+F : ℂ × ℂ → ℂ × ℂ := jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η
+D : ℂ × ℂ → Ambient := jDisk (sign k) (FiniteKinkPorts.center (k, j))
+U : Set (ℂ × ℂ) := junctionNeg j (ExplicitFiniteGeneratorTubes.radius sign k) T.ρ T.coordinates.η
+hU : ∀ q ∈ S, q ∈ U
+hF : ContDiffOn ℝ ∞ F U
+hEmb : IsOpenEmbedding fun q => jPolarR2 (sign k) j T.small.data.lam T.small.data.η ↑q
+Q : ℂ × ℂ → ℂ × ℂ
+hQ :
+  ContDiffOn ℝ ∞ Q
+    (jPolarR2 (sign k) j T.small.data.lam T.small.data.η ''
+      junctionNeg j (ExplicitFiniteGeneratorTubes.radius sign k) T.ρ T.small.data.η)
+hQl :
+  ∀ q ∈ junctionNeg j (ExplicitFiniteGeneratorTubes.radius sign k) T.ρ T.small.data.η,
+    Q (jPolarR2 (sign k) j T.small.data.lam T.small.data.η q) = q
+hFo : IsOpen (F '' U)
+hQa : ∀ q ∈ S, ContDiffAt ℝ ∞ Q (F q)
+hDa : ∀ q ∈ S, ContDiffAt ℝ ∞ (fun q => D (F q)) q
+τ₁ : Ambient → Ambient
+hτ₁ : ContDiff ℝ ∞ τ₁
+he₁ :
+  ∀ (p : ↑(blockSrc i)) (q : ↑(blockSrc (some (k, j)))), blockMap sign i p = blockMap sign (some (k, j)) q → ↑q = τ₁ ↑p
+τ₂ : Ambient → Ambient
+hτ₂ : ContDiff ℝ ∞ τ₂
+he₂ :
+  ∀ (p : ↑(blockSrc (some (k, j)))) (q : ↑(blockSrc i)), blockMap sign (some (k, j)) p = blockMap sign i q → ↑q = τ₂ ↑p
+hform :
+  ∀ (q : ↑S), ∃ (hd : D (F ↑q) ∈ diskSource (k, j)), pieceMap T.coordinates N ↑q = diskChart sign (k, j) ⟨D (F ↑q), hd⟩
+p : ↑(blockSrc i)
+q : ↑S
+he : ↑(blockMap sign i p) = pieceMap T.coordinates N ↑q
+hd : D (F ↑q) ∈ diskSource (k, j)
+hformq : pieceMap T.coordinates N ↑q = diskChart sign (k, j) ⟨D (F ↑q), hd⟩
+hb : blockMap sign i p = blockMap sign (some (k, j)) ⟨D (F ↑q), hd⟩
+ht : D (F ↑q) = τ₁ ↑p
+hOK : jPolarOK (sign k) (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η ↑q)
+hDi : ContDiffAt ℝ ∞ (jDiskInv (sign k) (FiniteKinkPorts.center (k, j))) (τ₁ ↑p)
+hinv : jDiskInv (sign k) (FiniteKinkPorts.center (k, j)) (τ₁ ↑p) = F ↑q
+⊢ ↑q = Q (F ↑q)
+
+exit=1 killed=None peak_rss_kb=4149040 secs=10 run=012-PCTSSmooth

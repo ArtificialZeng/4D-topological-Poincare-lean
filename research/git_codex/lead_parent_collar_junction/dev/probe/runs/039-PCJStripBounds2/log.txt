@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJStripBounds2.lean:31:4: error: `dsimp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJStripBounds2.lean:87:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJStripBounds2.lean:95:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJStripBounds2.lean:107:40: error: unsolved goals
+case h₁
+a A : ℝ
+ha : 1 / 2 ≤ a
+hA : a ≤ A
+j : Bool
+lam : ℝ → ℝ
+δ L κ ρ η : ℝ
+hp : IsProfile lam δ L κ
+hη : 0 < η
+q : ℂ × ℂ
+hq : q ∈ jBoxR2 j δ ρ η
+hi : q.1.im ≤ 0
+hk : 0 ≤ κ
+hAB : 0 < A + 2
+hd : ¬stD (pcjConeY2 j lam q) = 0
+hφ : ¬jCut η (q.1.re - jTau j) = 1
+hg : 0 ≤ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ∧ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ≤ κ / η
+hy : 0 ≤ pcjConeY2 j lam q ∧ pcjConeY2 j lam q ≤ 1
+hy0 : 0 ≤ pcjConeY2 j lam q
+hy1 : pcjConeY2 j lam q ≤ 1
+hs : 0 ≤ stD (pcjConeY2 j lam q)
+hsB : stD (pcjConeY2 j lam q) ≤ jB
+hk0 : 0 ≤ 1 + (a - 3 / 2) * pcjConeY2 j lam q / 2
+hk1 : 1 + (a - 3 / 2) * pcjConeY2 j lam q / 2 ≤ A + 2
+⊢ pcjCutoffT2 j lam η q - pcjDepthT2 lam q ≤ κ / η
+
+exit=1 killed=None peak_rss_kb=4145088 secs=11 run=039-PCJStripBounds2

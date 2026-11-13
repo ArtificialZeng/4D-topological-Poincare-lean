@@ -1,0 +1,28 @@
+def tangentSpaceCastModel.{u_1, u_2, u_3, u_4} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              (I : ModelWithCorners 𝕜 E H) →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] → [inst_5 : ChartedSpace H M] → (x : M) → TangentSpace I x ≃L[𝕜] E :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H} [TopologicalSpace H] I {M}
+    [TopologicalSpace M] [ChartedSpace H M] x =>
+  { toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+def TangentSpace.{u, u_1, u_2, u_3} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_2} →
+            [inst_3 : TopologicalSpace H] →
+              ModelWithCorners 𝕜 E H → {M : Type u_3} → [inst : TopologicalSpace M] → [ChartedSpace H M] → M → Type u :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H} [TopologicalSpace H] I {M}
+    [TopologicalSpace M] [ChartedSpace H M] _x =>
+  E
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2CastChecks.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `tangentSpaceCastModel_apply`
+
+exit=1 killed=None peak_rss_kb=4073632 secs=3 run=034-HTP2CastChecks

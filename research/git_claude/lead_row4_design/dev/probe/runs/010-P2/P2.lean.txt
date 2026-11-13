@@ -1,0 +1,11 @@
+import R4DStatements
+#print CategoryTheory.Functor.mapEnd
+theorem t1 {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (f : C(X,Y)) (g : C(Y,Z)) (x : X) (p : FundamentalGroup X x) :
+    FundamentalGroup.map (g.comp f) x p = FundamentalGroup.map g (f x) (FundamentalGroup.map f x p) := by
+  simp only [FundamentalGroup.map, CategoryTheory.Functor.mapEnd_apply]
+  trace_state
+  first
+  | exact Path.Homotopic.Quotient.map_comp
+  | (simp only [FundamentalGroupoid.map_map]; exact Path.Homotopic.Quotient.map_comp)
+  | (rw [FundamentalGroupoid.map_comp]; rfl)

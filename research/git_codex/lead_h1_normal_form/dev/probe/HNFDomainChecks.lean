@@ -1,0 +1,20 @@
+import HNFStatements
+open Set Function Metric
+#check convex_halfSpace_ge
+#check convex_halfSpace_le
+#check Convex.halfSpace_ge
+#check convex_iff_forall_pos
+#check EuclideanSpace.proj
+#check EuclideanSpace.single
+#check EuclideanSpace.norm_single
+#check ContinuousLinearMap.convex_preimage
+#check Convex.preimage
+#check interior_prod_eq
+#check interior_closedBall
+#check interior_nonempty_iff
+#check IsOpen.mem_nhds
+#check IsOpen.mem_interior
+#check interior_mono
+#check Continuous.isOpen_preimage
+#check Convex.inter
+#check ContinuousLinearMap.coe_pi

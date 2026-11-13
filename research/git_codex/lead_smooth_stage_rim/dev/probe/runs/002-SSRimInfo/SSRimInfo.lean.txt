@@ -1,0 +1,19 @@
+import SSLeafPow
+import SSLeafCrossing
+import SSLeafFields
+open Set Topology
+open Poincare4D.SmoothStageLead
+#check IsOpenEmbedding.toOpenPartialHomeomorph_source
+#check IsOpenEmbedding.toOpenPartialHomeomorph_target
+#check IsOpenEmbedding.toOpenPartialHomeomorph_symm_apply
+#check OpenPartialHomeomorph.continuousOn_symm
+#check Complex.continuousAt_arg
+#check Complex.norm_exp_ofReal_mul_I
+#check Complex.exp_add
+#check Complex.exp_ne_zero
+#check continuous_pi_iff
+#check continuous_iff_continuousAt
+#check ContinuousOn.comp_continuous
+#check IsOpenEmbedding.continuous
+#check Complex.arg_mul_eq_add_arg_iff
+#check Complex.abs_arg_le_pi_div_two_iff

@@ -1,0 +1,21 @@
+def Poincare4D.FiniteBranchingPlumbingTower.childCount : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) → Poincare4D.FiniteBranchingPlumbingTower.PortIndex T d → ℕ :=
+fun T d a => T.kinkCount (d + 1) ((T.children d).symm a)
+def Poincare4D.CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) →
+      (k : Fin n) →
+        C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkPlumbing.Space parentSign) :=
+fun {n} parentSign count k =>
+  (Poincare4D.ExplicitFiniteGeneratorTubes.tube parentSign k).comp
+    ↑(Poincare4D.FiniteOuterCoordinates.torusCoordinates (count k)
+        (Poincare4D.ExplicitFiniteGeneratorTubes.radius parentSign k) ⋯)
+Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children (self : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (d : ℕ) : Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+OpenPartialHomeomorph.EqOnSource.symm'.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {e e' : OpenPartialHomeomorph X Y} (h : e ≈ e') : e.symm ≈ e'.symm
+OpenPartialHomeomorph.EqOnSource.trans'.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {e e' : OpenPartialHomeomorph X Y}
+  {f f' : OpenPartialHomeomorph Y Z} (he : e ≈ e') (hf : f ≈ f') : e.trans f ≈ e'.trans f'
+
+exit=0 killed=None peak_rss_kb=4074048 secs=11 run=010-SBA5TreeAPI

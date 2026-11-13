@@ -1,0 +1,148 @@
+import SBaseBlockChartsOuter
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.SBase
+open SmoothStageLead (H4 Compat argNear)
+open GlobalSelfPlumbing (Ambient normalRadius)
+open FiniteKinkPorts (outerRadius bandRadius)
+open PlumbingCorner (Deficit radialWindow)
+open BoundaryPhaseCoordinates (AngleWindow)
+open InteriorHalfSpace (E4)
+variable {n : ℕ}
+
+theorem rimDepths_inverse (u : H4) :
+    2*(rimDepths u).1*(rimDepths u).2 = u.val 0 ∧
+      (rimDepths u).1^2-(rimDepths u).2^2 = u.val 1 := by
+  let Q := Real.sqrt ((u.val 1)^2+(u.val 0)^2)
+  have hQ : Q^2 = (u.val 1)^2+(u.val 0)^2 := Real.sq_sqrt (by positivity)
+  have hab : |u.val 1| ≤ Q := (ThreeStageSmoothAtlas.sqrt_sum_bounds (u.val 1) (u.val 0)).1
+  have hp : 0 ≤ (Q+u.val 1)/2 := by linarith [neg_abs_le (u.val 1)]
+  have hm : 0 ≤ (Q-u.val 1)/2 := by linarith [le_abs_self (u.val 1)]
+  have ha : (rimDepths u).1^2 = (Q+u.val 1)/2 := Real.sq_sqrt hp
+  have hb : (rimDepths u).2^2 = (Q-u.val 1)/2 := Real.sq_sqrt hm
+  have hmul : (2*(rimDepths u).1*(rimDepths u).2)^2 = (u.val 0)^2 := by
+    calc (2*(rimDepths u).1*(rimDepths u).2)^2 = 4*((rimDepths u).1^2*(rimDepths u).2^2) := by ring
+      _ = 4*((Q+u.val 1)/2*((Q-u.val 1)/2)) := by rw [ha,hb]
+      _ = Q^2-(u.val 1)^2 := by ring
+      _ = (u.val 0)^2 := by linarith
+  have hn : 0 ≤ 2*(rimDepths u).1*(rimDepths u).2 := by unfold rimDepths; positivity
+  exact ⟨by nlinarith [u.property],by linarith⟩
+
+theorem rimDepths_square (a b α β : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    rimDepths (⟨!₂[2*a*b,a^2-b^2,α,β],by simpa using mul_nonneg (mul_nonneg (by norm_num : (0:ℝ)≤2) ha) hb⟩ : H4) = (a,b) := by
+  change (Real.sqrt ((Real.sqrt ((a^2-b^2)^2+(2*a*b)^2)+(a^2-b^2))/2),
+    Real.sqrt ((Real.sqrt ((a^2-b^2)^2+(2*a*b)^2)-(a^2-b^2))/2)) = _
+  rw [show (a^2-b^2)^2+(2*a*b)^2 = (a^2+b^2)^2 by ring,Real.sqrt_sq_eq_abs,
+    abs_of_nonneg (by positivity : 0 ≤ a^2+b^2),
+    show (a^2+b^2+(a^2-b^2))/2 = a^2 by ring,
+    show (a^2+b^2-(a^2-b^2))/2 = b^2 by ring,
+    Real.sqrt_sq_eq_abs,Real.sqrt_sq_eq_abs,abs_of_nonneg ha,abs_of_nonneg hb]
+
+def rimParams (η : ℝ) : rimDomain η ≃ₜ (Deficit η × AngleWindow) × (Deficit η × AngleWindow) where
+  toFun u := ((⟨(rimDepths u).1,Real.sqrt_nonneg _,u.property.1⟩,⟨u.val.val 2,abs_lt.mp u.property.2.2.1⟩),
+    ⟨(rimDepths u).2,Real.sqrt_nonneg _,u.property.2.1⟩,⟨u.val.val 3,abs_lt.mp u.property.2.2.2⟩)
+  invFun p := ⟨⟨!₂[2*(p.1.1:ℝ)*(p.2.1:ℝ),(p.1.1:ℝ)^2-(p.2.1:ℝ)^2,p.1.2,p.2.2],
+    by simpa using mul_nonneg (mul_nonneg (by norm_num : (0:ℝ)≤2) p.1.1.property.1) p.2.1.property.1⟩,
+    by simpa only [rimDomain,mem_setOf_eq,rimDepths_square _ _ _ _ p.1.1.property.1 p.2.1.property.1] using
+      (show (p.1.1:ℝ)<η ∧ (p.2.1:ℝ)<η ∧ |(p.1.2:ℝ)|<Real.pi ∧ |(p.2.2:ℝ)|<Real.pi from
+        ⟨p.1.1.property.2,p.2.1.property.2,abs_lt.mpr p.1.2.property,abs_lt.mpr p.2.2.property⟩)⟩
+  left_inv u := by
+    apply Subtype.ext
+    apply Subtype.ext
+    ext i
+    fin_cases i
+    · exact (rimDepths_inverse u).1
+    · exact (rimDepths_inverse u).2
+    · rfl
+    · rfl
+  right_inv p := by
+    apply Prod.ext <;> apply Prod.ext
+    · apply Subtype.ext
+      exact congrArg Prod.fst (rimDepths_square _ _ _ _ p.1.1.property.1 p.2.1.property.1)
+    · rfl
+    · apply Subtype.ext
+      exact congrArg Prod.snd (rimDepths_square _ _ _ _ p.1.1.property.1 p.2.1.property.1)
+    · rfl
+  continuous_toFun := by dsimp only [rimDepths]; fun_prop
+  continuous_invFun := by fun_prop
+
+theorem rimDomain_open (η : ℝ) : IsOpen (rimDomain η) := by
+  have h1 : Continuous (fun u : H4 => (rimDepths u).1) := by unfold rimDepths; fun_prop
+  have h2 : Continuous (fun u : H4 => (rimDepths u).2) := by unfold rimDepths; fun_prop
+  have h3 : Continuous (fun u : H4 => |u.val 2|) := by fun_prop
+  have h4 : Continuous (fun u : H4 => |u.val 3|) := by fun_prop
+  exact (isOpen_lt h1 continuous_const).inter ((isOpen_lt h2 continuous_const).inter
+    ((isOpen_lt h3 continuous_const).inter (isOpen_lt h4 continuous_const)))
+
+theorem rimDomain_nonempty {η : ℝ} (hη : 0 < η) : Nonempty (rimDomain η) := by
+  refine ⟨⟨⟨!₂[(0:ℝ),0,0,0],by simp⟩,?_⟩⟩
+  simp [rimDomain,rimDepths,hη,Real.pi_pos]
+
+def rimOutside (n : ℕ) (η α β : ℝ) (hη : η < 1/16) : rimDomain η → FiniteKinkPorts.Outside n :=
+  Prod.map (outerBase n η α hη) (radialWindow normalRadius η (by norm_num [normalRadius] at *; linarith) β) ∘ rimParams η
+
+theorem rimOutside_open (n : ℕ) (η α β : ℝ) (hη : η < 1/16) : IsOpenEmbedding (rimOutside n η α β hη) :=
+  ((outerBase_open n η α hη).prodMap (PlumbingCorner.isOpenEmbedding_radialWindow _ _ _ β)).comp
+    (rimParams η).isOpenEmbedding
+
+theorem rimOutside_band (η α β : ℝ) (hη : η < 1/16) (u : rimDomain η) :
+    rimOutside n η α β hη u ∈ FiniteKinkPlumbing.outerOpen n := by
+  change bandRadius n < ‖(radialWindow (outerRadius n) η (by linarith [radius_ge_four n]) α (rimParams η u).1 : ℂ)‖
+  rw [PlumbingCorner.norm_radialWindow]
+  unfold bandRadius
+  change outerRadius n-1 < outerRadius n-(rimDepths u).1
+  linarith [u.property.1]
+
+def rimMap (sign : Fin n → Bool) (η α β : ℝ) (hη : η < 1/16) : rimDomain η → Block sign :=
+  FiniteKinkPlumbing.outsideInclusion sign ∘ rimOutside n η α β hη
+
+theorem rimMap_open (sign : Fin n → Bool) (η α β : ℝ) (hη : η < 1/16) : IsOpenEmbedding (rimMap sign η α β hη) :=
+  (FiniteKinkPlumbing.isOpenEmbedding_outerOpenMap sign).comp
+    (open_codRestrict _ (rimOutside_open n η α β hη) _ (rimOutside_band η α β hη))
+
+def rootRimChart (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16) : Chart sign :=
+  chartFrom (rimDomain η) (rimDomain_open η) (rimDomain_nonempty hη0)
+    (rimMap sign η α β hη) (rimMap_open sign η α β hη)
+
+theorem rootRimChart_topology (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16) :
+    (rootRimChart sign η α β hη0 hη).target = rimDomain η ∧
+    ∀ u ∈ rimDomain η, OutsideRep sign (rimCoord n α β u) ((rootRimChart sign η α β hη0 hη).symm u) := by
+  refine ⟨chartFrom_target _ _ _ _ _, ?_⟩
+  intro u hu
+  exact ⟨rimOutside n η α β hη ⟨u,hu⟩,rfl,chartFrom_symm _ _ _ _ _ ⟨u,hu⟩⟩
+
+theorem rootRimChart_reads (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (x : Block sign) (hx : x ∈ (rootRimChart sign η α β hη0 hη).source) :
+    x ∈ FiniteKinkBoundary.boundarySet sign ↔ (rootRimChart sign η α β hη0 hη x).val 0 = 0 := by
+  rw [rootRimChart,chartFrom_source] at hx
+  obtain ⟨u,rfl⟩ := hx
+  rw [rootRimChart,chartFrom_apply]
+  change FiniteKinkPlumbing.outsideInclusion sign (rimOutside n η α β hη u) ∈ _ ↔ u.val.val 0 = 0
+  rw [FiniteKinkBoundary.outsideInclusion_mem_iff,FiniteKinkBoundary.outsideBoundary_iff]
+  have ha : ‖((rimOutside n η α β hη u).1 : ℂ)‖ = outerRadius n-(rimDepths u).1 :=
+    PlumbingCorner.norm_radialWindow (outerRadius n) η (by linarith [radius_ge_four n]) α (rimParams η u).1
+  have hb : ‖((rimOutside n η α β hη u).2 : ℂ)‖ = normalRadius-(rimDepths u).2 :=
+    PlumbingCorner.norm_radialWindow normalRadius η (by norm_num [normalRadius] at *; linarith) β (rimParams η u).2
+  rw [ha,hb]
+  have hprod := (rimDepths_inverse u).1
+  constructor
+  · rintro (h|h)
+    · have hz : (rimDepths u).1=0 := by linarith
+      rw [hz] at hprod
+      simpa using hprod.symm
+    · have hz : (rimDepths u).2=0 := by linarith
+      rw [hz] at hprod
+      simpa using hprod.symm
+  · intro h
+    have hm : 2*(rimDepths u).1*(rimDepths u).2=0 := hprod.trans h
+    rcases mul_eq_zero.mp hm with h|h
+    · have hz : (rimDepths u).1=0 := (mul_eq_zero.mp h).resolve_left (by norm_num)
+      exact Or.inl (by rw [hz];ring)
+    · exact Or.inr (by rw [h];ring)
+
+end Poincare4D.SBase
+

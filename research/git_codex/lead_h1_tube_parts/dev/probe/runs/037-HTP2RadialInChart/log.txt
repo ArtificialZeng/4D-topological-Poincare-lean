@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:42:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑L
+in the target expression
+  L ((mfderiv% c a) u) = L ((mfderiv% c a) v)
+
+D : Type u_1
+E : Type u_2
+F : Type u_3
+H : Type u_4
+M : Type u_5
+inst✝¹² : NormedAddCommGroup D
+inst✝¹¹ : NormedSpace ℝ D
+inst✝¹⁰ : FiniteDimensional ℝ D
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : TopologicalSpace H
+inst✝³ : TopologicalSpace M
+inst✝² : T2Space M
+inst✝¹ : ChartedSpace H M
+I : ModelWithCorners ℝ F H
+inst✝ : IsManifold I ∞ M
+c : D → M
+hc : ContMDiff 𝓘(ℝ, D) I ∞ c
+K : Set D
+hK : IsCompact K
+hinj : InjOn c K
+a : D
+ha : a ∈ K
+hi : Injective ⇑(mfderiv% c a)
+d : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞
+hda : c a ∈ d.source
+A : Set D := ⋯
+hA : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+f : D → E := ⋯
+hf : ContDiffOn ℝ ∞ f A
+g : D → E
+hg : ContDiff ℝ ∞ g
+hgf : g =ᶠ[𝓝 a] f
+hder : ∀ (u : D), (fderiv ℝ g a) u = (mfderiv% ↑d.toPartialEquiv (c a)) ((mfderiv% c a) u)
+L : TangentSpace I (c a) ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (↑d.toPartialEquiv (c a))
+hL : ↑L = mfderiv% ↑d.toPartialEquiv (c a)
+u v : D
+huv : (fderiv ℝ g a) u = (fderiv ℝ g a) v
+⊢ L ((mfderiv% c a) u) = L ((mfderiv% c a) v)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    D
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, D) a
+  in the application
+    (mfderiv% c a) u
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:47:29: error: Ambiguous term
+  mem_nhds_iff.mp
+Possible interpretations:
+  _root_.mem_nhds_iff.mp
+    hgf : ∃ t ⊆ {x | (fun x => g x = f x) x}, IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] t ∧ a ∈ t
+  
+  Metric.mem_nhds_iff.mp hgf : ∃ ε > 0, ball a ε ⊆ {x | (fun x => g x = f x) x}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialInChart.lean:47:9: error: Tactic `rcases` failed: `x✝ : ?m.758` is not an inductive datatype
+
+exit=1 killed=None peak_rss_kb=4156496 secs=4 run=037-HTP2RadialInChart

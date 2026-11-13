@@ -1,0 +1,19 @@
+import Pair4Attach
+open Set Function Topology
+#check Quot.eq
+#check Quot.exact
+#check Relation.EqvGen.rec
+#check Topology.IsQuotientMap.isClosed_preimage
+#check Topology.IsQuotientMap.isCoinducing
+#check Topology.IsCoinducing.isClosed_preimage
+#check IsClosedMap.isClosedEmbedding
+#check isClosedMap_iff
+#check isClosed_sum_iff
+#check isClosedEmbedding_iff_continuous_injective_isClosedMap
+#check IsClosedMap.isEmbedding
+#check IsClosedMap.prodMap
+#check Topology.IsClosedEmbedding.isClosedMap
+#check isClosedMap_inl
+#check compactSpace_quot
+#check compactSpace_quotient
+#check isClosedEmbedding_iff_isEmbedding_isClosed

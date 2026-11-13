@@ -1,0 +1,147 @@
+import Pair4Faces
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+namespace Poincare4D.TriadContractR4.OnePair4
+open DifferentialGeometry.Topology CompactTriadInterface TriadContractR3
+
+def tailVector (s : Sphere2) : V2 := WithLp.toLp 2 ![s.val 1,s.val 2]
+
+theorem sphere_tail_sq (s : Sphere2) : (s.val 0)^2 + ‖tailVector s‖^2 = 1 := by
+  have hn : ‖s.val‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using s.property
+  have hs := EuclideanSpace.real_norm_sq_eq s.val
+  rw [hn] at hs
+  rw [EuclideanSpace.real_norm_sq_eq]
+  simp [tailVector,Fin.sum_univ_succ] at *
+  nlinarith
+
+theorem tailVector_le (s : Sphere2) : ‖tailVector s‖ ≤ 1 := by
+  have hs := sphere_tail_sq s
+  nlinarith [norm_nonneg (tailVector s)]
+
+def tailDisk (s : Sphere2) : Disk 2 := ⟨tailVector s,by
+  simpa only [Metric.mem_closedBall,dist_zero_right] using tailVector_le s⟩
+
+theorem tailDisk_continuous : Continuous tailDisk := by
+  apply Continuous.subtype_mk
+  apply (EuclideanSpace.equiv (Fin 2) ℝ).symm.continuous.comp
+  apply continuous_pi_iff.mpr
+  intro i; fin_cases i <;> dsimp [tailVector] <;> fun_prop
+
+def R : ℝ := Real.sqrt (3/4 : ℝ)
+theorem R_pos : 0 < R := Real.sqrt_pos.mpr (by norm_num)
+theorem R_sq : R^2 = (3/4 : ℝ) := Real.sq_sqrt (by norm_num)
+
+def oldScale (s : Sphere2) : ℝ := Real.sqrt (1 - (3/4 : ℝ)*‖tailVector s‖^2)
+
+theorem oldScale_sq (s : Sphere2) : oldScale s ^ 2 = 1 - (3/4 : ℝ)*‖tailVector s‖^2 := by
+  apply Real.sq_sqrt
+  have hn := tailVector_le s
+  nlinarith [norm_nonneg (tailVector s)]
+
+theorem oldScale_ge (s : Sphere2) : (1/2 : ℝ) ≤ oldScale s := by
+  have hs := oldScale_sq s
+  have hn := tailVector_le s
+  have hz : 0 ≤ oldScale s := Real.sqrt_nonneg _
+  nlinarith [norm_nonneg (tailVector s)]
+
+def southVector (q : Sphere2 × Disk 2) : V5 :=
+  join23 (R • (tailDisk q.1).val) (oldScale q.1 • (cap q.2).val)
+
+theorem southVector_norm (q : Sphere2 × Disk 2) : ‖southVector q‖ = 1 := by
+  have hc : ‖(cap q.2).val‖ = 1 := capVector_norm q.2
+  have hs := oldScale_sq q.1
+  have hz : 0 ≤ oldScale q.1 := le_trans (by norm_num) (oldScale_ge q.1)
+  have h : ‖southVector q‖^2 = 1 := by
+    rw [southVector,join23_norm_sq]
+    simp only [norm_smul,Real.norm_eq_abs,abs_of_pos R_pos,abs_of_nonneg hz,hc,mul_one]
+    change (R * ‖tailVector q.1‖)^2 + oldScale q.1 ^ 2 = 1
+    nlinarith [R_sq]
+  nlinarith [norm_nonneg (southVector q)]
+
+def southPoint (q : Sphere2 × Disk 2) : A :=
+  (⟨southVector q,by simpa only [Sphere4,Metric.mem_sphere,dist_zero_right] using southVector_norm q⟩,1)
+
+theorem oldScale_continuous : Continuous oldScale := by
+  unfold oldScale
+  have ht : Continuous (fun s : Sphere2 => (tailDisk s).val) :=
+    continuous_subtype_val.comp tailDisk_continuous
+  fun_prop
+
+theorem southPoint_continuous : Continuous southPoint := by
+  apply Continuous.prodMk _ continuous_const
+  apply Continuous.subtype_mk
+  change Continuous ((fun q : V2 × V3 => join23 q.1 q.2) ∘
+    fun q : Sphere2 × Disk 2 => (R • (tailDisk q.1).val,oldScale q.1 • (cap q.2).val))
+  apply join23_continuous.comp
+  exact (continuous_const.smul (continuous_subtype_val.comp (tailDisk_continuous.comp continuous_fst))).prodMk
+    ((oldScale_continuous.comp continuous_fst).smul
+      (continuous_subtype_val.comp (cap_continuous.comp continuous_snd)))
+
+def northTube (q : Sphere2 × Disk 2) : B := cellTwo (0,(tailDisk q.1,sphereDisk (cap q.2)))
+def southTube (q : Sphere2 × Disk 2) : B := oldTwo (southPoint q)
+
+theorem northTube_continuous : Continuous northTube := by
+  apply cellTwo.continuous.comp
+  apply Continuous.prodMk continuous_const
+  apply Continuous.prodMk (tailDisk_continuous.comp continuous_fst)
+  exact (continuous_subtype_val.comp (cap_continuous.comp continuous_snd)).subtype_mk _
+
+theorem southTube_continuous : Continuous southTube := oldTwo.continuous.comp southPoint_continuous
+
+theorem tube_seam (q : Sphere2 × Disk 2) (h : q.1.val 0 = 0) : northTube q = southTube q := by
+  have ht : ‖tailVector q.1‖ = 1 := by
+    have hs := sphere_tail_sq q.1
+    rw [h] at hs
+    nlinarith [norm_nonneg (tailVector q.1)]
+  let f : Fin 1 × Foot 2 := (0,⟨(tailDisk q.1,sphereDisk (cap q.2)),ht⟩)
+  have ha : alphaTwo f = southPoint q := by
+    apply Prod.ext
+    · apply Subtype.ext
+      change join23 (scale2 (sphereDisk (cap q.2)) • (tailDisk q.1).val)
+        ((1/2 : ℝ) • (cap q.2).val) = southVector q
+      have hc : ‖(sphereDisk (cap q.2)).val‖ = 1 := capVector_norm q.2
+      have hscale : scale2 (sphereDisk (cap q.2)) = R := by
+        dsimp [scale2,R]; rw [hc]; norm_num
+      have hsouth : oldScale q.1 = (1/2 : ℝ) := by
+        have hs := oldScale_sq q.1
+        have hp := oldScale_ge q.1
+        rw [ht] at hs
+        nlinarith
+      rw [hscale]
+      simp only [southVector,hsouth]
+    · rfl
+  exact (two_seam f).trans (congrArg oldTwo ha)
+
+def threeTubeFun (q : Sphere2 × Disk 2) : B :=
+  if 0 ≤ q.1.val 0 then northTube q else southTube q
+
+theorem threeTubeFun_continuous : Continuous threeTubeFun := by
+  apply northTube_continuous.if_le southTube_continuous continuous_const (by fun_prop)
+  intro q h
+  exact tube_seam q h.symm
+
+theorem northTube_upper (q : Sphere2 × Disk 2) : northTube q ∈ middleUpper := by
+  apply Or.inr
+  refine ⟨(0,(tailDisk q.1,sphereDisk (cap q.2))),?_,rfl⟩
+  exact capVector_norm q.2
+
+theorem southPoint_retained (q : Sphere2 × Disk 2) : southPoint q ∈ retainedTwo := by
+  rw [retainedTwo_eq]
+  refine ⟨rfl,?_⟩
+  change (1/2 : ℝ) ≤ ‖right23 (southVector q)‖
+  rw [southVector,right23_join,norm_smul]
+  have hc : ‖(cap q.2).val‖ = 1 := capVector_norm q.2
+  rw [Real.norm_eq_abs,abs_of_nonneg (le_trans (by norm_num) (oldScale_ge q.1)),hc,mul_one]
+  exact oldScale_ge q.1
+
+theorem threeTubeFun_upper (q : Sphere2 × Disk 2) : threeTubeFun q ∈ middleUpper := by
+  unfold threeTubeFun
+  split
+  · exact northTube_upper q
+  · exact Or.inl ⟨southPoint q,southPoint_retained q,rfl⟩
+
+def threeTube : C(Sphere2 × Disk 2,middleFaces.upper) :=
+  ⟨fun q => ⟨threeTubeFun q,threeTubeFun_upper q⟩,threeTubeFun_continuous.subtype_mk _⟩
+
+end Poincare4D.TriadContractR4.OnePair4

@@ -1,0 +1,105 @@
+import SBaseBlockChartsPlumbingChart
+import SBaseBlockChartsRimFaces
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.SBase
+open GlobalSelfPlumbing (Ambient normalRadius portRadius)
+open SmoothStageLead (H4 Compat)
+open InteriorHalfSpace (E4)
+open FiniteKinkPorts (Label center outerRadius bandRadius)
+variable {n : ℕ}
+
+theorem fullPort_eq_outside (sign : Fin n → Bool) (a : Label n) (p : fullPortSource a)
+    (o : FiniteKinkPorts.Outside n) (he : fullPortMap sign a p=FiniteKinkPlumbing.outsideInclusion sign o) : p.val=outsideCoords o := by
+  by_cases hd : portRadius≤dist p.val.1 (center a)
+  · rw [fullPortMap_out sign a p hd] at he
+    exact congrArg outsideCoords ((FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion sign).injective he)
+  · exact False.elim ((fullPortMap_in_ne_lower sign a p (not_le.mp hd) o) he)
+
+theorem port_outside_transition (sign : Fin n → Bool) (a : Label n) {e e' : Chart sign}
+    (A : FullPortCoordinates sign a e) (B : OutsideCoordinates sign e') :
+    ContDiffOn ℝ ∞ ((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm)
+      ((𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)) := by
+  let S := (𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)
+  have info (y : E4) (hy : y∈S) :
+      ((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm) y=B.G (A.F y) ∧ ContDiffAt ℝ ∞ (B.G ∘ A.F) y := by
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    have hyv : ((𝓡∂ 4).symm y).val=y := (𝓡∂ 4).right_inv hy.2
+    obtain ⟨p,hp,hxP⟩ := A.inverse _ hu.1
+    obtain ⟨o,_,hxO⟩ := B.inverse _ (e'.map_source hu.2)
+    have hx : e.symm ((𝓡∂ 4).symm y)=FiniteKinkPlumbing.outsideInclusion sign o :=
+      (e'.left_inv hu.2).symm.trans hxO
+    have hc : outsideCoords o=A.F y := by
+      have hpc := fullPort_eq_outside sign a p o (hxP.symm.trans hx)
+      exact hpc.symm.trans (hp.trans (congrArg A.F hyv))
+    have hos : FiniteKinkPlumbing.outsideInclusion sign o∈e'.source := by rw [← hx];exact hu.2
+    have hG := B.smooth_forward o hos
+    rw [hc] at hG
+    refine ⟨?_,hG.comp y (A.smooth_inverse y hu.1 hy.2)⟩
+    change (e' (e.symm ((𝓡∂ 4).symm y))).val=_
+    rw [hx,B.forward o hos,hc]
+  have hs : ContDiffOn ℝ ∞ (B.G ∘ A.F) S := fun y hy => (info y hy).2.contDiffWithinAt
+  exact hs.congr (fun y hy => (info y hy).1)
+
+theorem outside_port_transition (sign : Fin n → Bool) (a : Label n) {e e' : Chart sign}
+    (A : OutsideCoordinates sign e) (B : FullPortCoordinates sign a e') :
+    ContDiffOn ℝ ∞ ((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm)
+      ((𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)) := by
+  let S := (𝓡∂ 4).symm ⁻¹' (e.symm ≫ₕ e').source ∩ range (𝓡∂ 4)
+  have info (y : E4) (hy : y∈S) :
+      ((𝓡∂ 4) ∘ (e.symm ≫ₕ e') ∘ (𝓡∂ 4).symm) y=B.G (A.F y) ∧ ContDiffAt ℝ ∞ (B.G ∘ A.F) y := by
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    have hyv : ((𝓡∂ 4).symm y).val=y := (𝓡∂ 4).right_inv hy.2
+    obtain ⟨o,ho,hxO⟩ := A.inverse _ hu.1
+    obtain ⟨p,_,hxP⟩ := B.inverse _ (e'.map_source hu.2)
+    have hx : e.symm ((𝓡∂ 4).symm y)=fullPortMap sign a p := (e'.left_inv hu.2).symm.trans hxP
+    have hc : p.val=A.F y := by
+      exact (fullPort_eq_outside sign a p o (hx.symm.trans hxO)).trans (ho.trans (congrArg A.F hyv))
+    have hps : fullPortMap sign a p∈e'.source := by rw [← hx];exact hu.2
+    have hG := B.smooth_forward p hps
+    rw [hc] at hG
+    refine ⟨?_,hG.comp y (A.smooth_inverse y hu.1 hy.2)⟩
+    change (e' (e.symm ((𝓡∂ 4).symm y))).val=_
+    rw [hx,B.forward p hps,hc]
+  have hs : ContDiffOn ℝ ∞ (B.G ∘ A.F) S := fun y hy => (info y hy).2.contDiffWithinAt
+  exact hs.congr (fun y hy => (info y hy).1)
+
+theorem port_outside_compat (sign : Fin n → Bool) (a : Label n) {e e' : Chart sign}
+    (A : FullPortCoordinates sign a e) (B : OutsideCoordinates sign e') : Compat e e' := by
+  refine mem_groupoid_of_pregroupoid.mpr ⟨port_outside_transition sign a A B,?_⟩
+  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,OpenPartialHomeomorph.symm_symm]
+  exact outside_port_transition sign a B A
+
+theorem plumbingBlock_ne_outside (sign : Fin n → Bool) (k : Fin n) (σ η α β : ℝ) (u : plumbingDomain σ η)
+    (o : FiniteKinkPorts.Outside n) : plumbingBlock sign k σ η α β u≠FiniteKinkPlumbing.outsideInclusion sign o := by
+  apply ThreeStageSmoothAtlas.cell_ne_lower sign k (plumbingLocal sign k σ η α β u)
+  · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).1‖<portRadius
+    rw [ThreeStageSmoothAtlas.realization_symm]
+    change ‖(plumbingCoord α β u).1‖<portRadius
+    rw [(plumbingCoord_norms σ η α β u).1]
+    exact u.property.2.2.2.2.2.1
+  · change ‖(KinkyPlumbing.closedRealization (sign k) _ ((ThreeStageSmoothAtlas.homeo sign k).symm (plumbingCross σ η α β u))).2‖<portRadius
+    rw [ThreeStageSmoothAtlas.realization_symm]
+    change ‖(plumbingCoord α β u).2‖<portRadius
+    rw [(plumbingCoord_norms σ η α β u).2]
+    exact u.property.2.2.2.2.2.2.2
+
+theorem plumbing_outside_disjoint (sign : Fin n → Bool) (k : Fin n) (σ η α β : ℝ)
+    (hσ : |σ|<portRadius-normalRadius) (hη : 0<η) (e : Chart sign)
+    (he : ∀ u∈e.target,∃ o : FiniteKinkPorts.Outside n,e.symm u=FiniteKinkPlumbing.outsideInclusion sign o) :
+    Disjoint (plumbingChart sign k σ η α β hσ hη).source e.source := by
+  rw [disjoint_left]
+  intro x hx hx'
+  rw [plumbingChart_source] at hx
+  obtain ⟨u,hu⟩ := hx
+  obtain ⟨o,ho⟩ := he _ (e.map_source hx')
+  rw [e.left_inv hx'] at ho
+  exact plumbingBlock_ne_outside sign k σ η α β u o (hu.trans ho)
+
+end Poincare4D.SBase

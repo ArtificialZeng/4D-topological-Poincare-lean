@@ -1,0 +1,53 @@
+def ModelWithCorners.IsInteriorPoint.{u_1, u_2, u_3, u_4} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              ModelWithCorners 𝕜 E H → {M : Type u_4} → [inst : TopologicalSpace M] → [ChartedSpace H M] → M → Prop :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H} [TopologicalSpace H] I {M}
+    [TopologicalSpace M] [ChartedSpace H M] x =>
+  ↑(extChartAt I x) x ∈ interior (range ↑I)
+def writtenInExtChartAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    {M : Type u_3} →
+      {H : Type u_4} →
+        {E' : Type u_5} →
+          {M' : Type u_6} →
+            {H' : Type u_7} →
+              [inst : NontriviallyNormedField 𝕜] →
+                [inst_1 : NormedAddCommGroup E] →
+                  [inst_2 : NormedSpace 𝕜 E] →
+                    [inst_3 : TopologicalSpace H] →
+                      [inst_4 : TopologicalSpace M] →
+                        ModelWithCorners 𝕜 E H →
+                          [inst_5 : NormedAddCommGroup E'] →
+                            [inst_6 : NormedSpace 𝕜 E'] →
+                              [inst_7 : TopologicalSpace H'] →
+                                [inst_8 : TopologicalSpace M'] →
+                                  ModelWithCorners 𝕜 E' H' →
+                                    [ChartedSpace H M] → [ChartedSpace H' M'] → M → (M → M') → E → E' :=
+fun {𝕜} {E} {M} {H} {E'} {M'} {H'} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [TopologicalSpace H] [TopologicalSpace M] I [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
+    [TopologicalSpace M'] I' [ChartedSpace H M] [ChartedSpace H' M'] x f =>
+  ↑(extChartAt I' (f x)) ∘ f ∘ ↑(extChartAt I x).symm
+fderivWithin_of_mem_nhds.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {x : E} {s : Set E} (h : s ∈ 𝓝 x) : fderivWithin 𝕜 f s x = fderiv 𝕜 f x
+IsLocalMin.comp_continuous.{u, v, x} {α : Type u} {β : Type v} {δ : Type x} [TopologicalSpace α] [Preorder β]
+  {f : α → β} [TopologicalSpace δ] {g : δ → α} {b : δ} (hf : IsLocalMin f (g b)) (hg : ContinuousAt g b) :
+  IsLocalMin (f ∘ g) b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:9:7: error(lean.unknownIdentifier): Unknown constant `IsLocalMin.comp_continuousAt`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContinuousAt.isLocalMin_comp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `extChartAt_to_eq`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `extChartAt_left_inv`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `mfderiv_eq_zero_of_not_mdifferentiableAt`
+Poincare4D.CappedBoundary.boundary_eq_ends.{u, u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : Type u}
+  [TopologicalSpace X] [ChartedSpace E X] (U : Opens X) :
+  ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+    range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ProperCobordism.continuous_bottom`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_neat_level/dev/probe/H1NeatExplore.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ProperCobordism.continuous_top`
+
+exit=1 killed=None peak_rss_kb=4202512 secs=5 run=002-H1NeatExplore

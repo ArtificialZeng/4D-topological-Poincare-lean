@@ -1,0 +1,72 @@
+structure Poincare4D.Section10SkeletonR2.KFamilyR2 {P : Type} [TopologicalSpace P] (U : TopologicalSpace.Opens P) : Type
+number of parameters: 3
+fields:
+  Poincare4D.Section10SkeletonR2.KFamilyR2.plus : ℕ → Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10SkeletonR2.KFamilyR2.minus : ℕ → Set ↑(Section10Skeleton.W U)
+  Poincare4D.Section10SkeletonR2.KFamilyR2.finitePlus : (i : ℕ) → Fintype (ConnectedComponents ↑(self.plus i))
+  Poincare4D.Section10SkeletonR2.KFamilyR2.finiteMinus : (i : ℕ) → Fintype (ConnectedComponents ↑(self.minus i))
+  Poincare4D.Section10SkeletonR2.KFamilyR2.mainPlus : (i : ℕ) →
+      (c : ConnectedComponents ↑(self.plus i)) → Set ↑(Section10SkeletonR2.ComponentDomain (self.plus i) c)
+  Poincare4D.Section10SkeletonR2.KFamilyR2.mainMinus : (i : ℕ) →
+      (c : ConnectedComponents ↑(self.minus i)) → Set ↑(Section10SkeletonR2.ComponentDomain (self.minus i) c)
+constructor:
+  Poincare4D.Section10SkeletonR2.KFamilyR2.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    (plus minus : ℕ → Set ↑(Section10Skeleton.W U)) (finitePlus : (i : ℕ) → Fintype (ConnectedComponents ↑(plus i)))
+    (finiteMinus : (i : ℕ) → Fintype (ConnectedComponents ↑(minus i)))
+    (mainPlus : (i : ℕ) → (c : ConnectedComponents ↑(plus i)) → Set ↑(Section10SkeletonR2.ComponentDomain (plus i) c))
+    (mainMinus :
+      (i : ℕ) → (c : ConnectedComponents ↑(minus i)) → Set ↑(Section10SkeletonR2.ComponentDomain (minus i) c)) :
+    Section10SkeletonR2.KFamilyR2 U
+structure Poincare4D.Section10SkeletonR2.XSystemR2 {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {Z : Section10Skeleton.RelTriad U} (Q : Section10Skeleton.Relative23 Z)
+  (K : Section10SkeletonR2.KFamilyR2 U) (i : ℕ) (S : Set ↑(Section10Skeleton.W U)) : Type
+number of parameters: 9
+fields:
+  Poincare4D.Section10SkeletonR2.XSystemR2.middle_in : Q.middle ⊆ S
+  Poincare4D.Section10SkeletonR2.XSystemR2.pushPlus : C(↑(K.plus i), ↑S)
+  Poincare4D.Section10SkeletonR2.XSystemR2.pushMinus : C(↑(K.minus (i + 1)), ↑S)
+constructor:
+  Poincare4D.Section10SkeletonR2.XSystemR2.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {Z : Section10Skeleton.RelTriad U} {Q : Section10Skeleton.Relative23 Z}
+    {K : Section10SkeletonR2.KFamilyR2 U} {i : ℕ} {S : Set ↑(Section10Skeleton.W U)} (middle_in : Q.middle ⊆ S)
+    (pushPlus : C(↑(K.plus i), ↑S)) (pushMinus : C(↑(K.minus (i + 1)), ↑S)) : Section10SkeletonR2.XSystemR2 Q K i S
+structure Poincare4D.Section10SkeletonR2.SignedIntersectionsR2 {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {Z : Section10Skeleton.RelTriad U}
+  {Q : Section10Skeleton.Relative23 Z} {K : Section10SkeletonR2.KFamilyR2 U} {i : ℕ} {S : Set ↑(Section10Skeleton.W U)}
+  (F : Section10SkeletonR2.XSystemR2 Q K i S) : Type
+number of parameters: 10
+fields:
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.hits : Fin Q.three →
+      Section10SkeletonR2.AIndexR2 Q K i → Finset ↑S
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.exact_hits : ∀ (k : Fin Q.three)
+      (a : Section10SkeletonR2.AIndexR2 Q K i), ↑(self.hits k a) = Set.range ⇑(F.descending k) ∩ F.ascendingCarrier a
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.on_main : ∀ (k : Fin Q.three)
+      (a : Section10SkeletonR2.AIndexR2 Q K i), ∀ p ∈ self.hits k a, ∃ x ∈ F.mainSection a, (F.ascending a) x = p
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.sign : Fin Q.three → Section10SkeletonR2.AIndexR2 Q K i → ↑S → ℤ
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.sign_unit : ∀ (k : Fin Q.three)
+      (a : Section10SkeletonR2.AIndexR2 Q K i), ∀ p ∈ self.hits k a, self.sign k a p = 1 ∨ self.sign k a p = -1
+constructor:
+  Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {Z : Section10Skeleton.RelTriad U} {Q : Section10Skeleton.Relative23 Z}
+    {K : Section10SkeletonR2.KFamilyR2 U} {i : ℕ} {S : Set ↑(Section10Skeleton.W U)}
+    {F : Section10SkeletonR2.XSystemR2 Q K i S} (hits : Fin Q.three → Section10SkeletonR2.AIndexR2 Q K i → Finset ↑S)
+    (exact_hits :
+      ∀ (k : Fin Q.three) (a : Section10SkeletonR2.AIndexR2 Q K i),
+        ↑(hits k a) = Set.range ⇑(F.descending k) ∩ F.ascendingCarrier a)
+    (on_main :
+      ∀ (k : Fin Q.three) (a : Section10SkeletonR2.AIndexR2 Q K i),
+        ∀ p ∈ hits k a, ∃ x ∈ F.mainSection a, (F.ascending a) x = p)
+    (sign : Fin Q.three → Section10SkeletonR2.AIndexR2 Q K i → ↑S → ℤ)
+    (sign_unit :
+      ∀ (k : Fin Q.three) (a : Section10SkeletonR2.AIndexR2 Q K i), ∀ p ∈ hits k a, sign k a p = 1 ∨ sign k a p = -1) :
+    Section10SkeletonR2.SignedIntersectionsR2 F
+@[reducible] def Poincare4D.Section10SkeletonR2.AIndexR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : Section10Skeleton.RelTriad U} →
+          Section10Skeleton.Relative23 Z → Section10SkeletonR2.KFamilyR2 U → ℕ → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} Q K i =>
+  Fin Q.two ⊕ ConnectedComponents ↑(K.plus i) ⊕ ConnectedComponents ↑(K.minus (i + 1))
+
+exit=0 killed=None peak_rss_kb=4239312 secs=5 run=002-RevH3Print

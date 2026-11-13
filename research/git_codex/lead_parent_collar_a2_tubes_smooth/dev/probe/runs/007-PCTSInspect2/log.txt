@@ -1,0 +1,10 @@
+def Poincare4D.SmoothStageLead.seamModel : ℝ → ℝ → Set (ℂ × ℂ) :=
+fun δ ε => {q | |q.1.im| < ε ∧ ‖q.2‖ < δ + ε ∧ (q.1.im ≤ 0 ∨ ‖q.2‖ ≤ δ)}
+def Poincare4D.SmoothStageLead.phaseWindow : ℝ → Set (ℂ × ℂ) :=
+fun τ₀ => {q | |q.1.re - τ₀| < 1 / 4}
+@Quotient.exists_rep : ∀ {α : Sort u_1} {s : Setoid α} (q : Quotient s), ∃ a, ⟦a⟧ = q
+BoundaryTubeMarking.diskScale_coe : ∀ (r s : ℝ) (hr : 0 < r) (hs : 0 < s) (z : ↑(Metric.closedBall 0 r)),
+  ↑((BoundaryTubeMarking.diskScale r s hr hs) z) = (s / r) • ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSInspect2.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `PCA2.FundamentalInjectivityProduced`
+
+exit=1 killed=None peak_rss_kb=3994896 secs=9 run=007-PCTSInspect2

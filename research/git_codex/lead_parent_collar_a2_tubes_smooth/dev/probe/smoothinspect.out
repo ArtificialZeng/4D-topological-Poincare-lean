@@ -1,0 +1,18 @@
+@SmoothFamily.cover : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M},
+  SmoothFamily src map → ∀ (x : M), ∃ i, x ∈ Set.range (map i)
+@blockFamily : ∀ {n : ℕ} (sign : Fin n → Bool), SmoothFamily blockSrc (blockMap sign)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothInspect.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `blockFamily_coverage`
+@LocalFamily.cover : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M},
+  LocalFamily src map → ∀ (x : M), ∃ i, x ∈ Set.range (map i)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothInspect.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ParentCollarLead.PCA2.prepared_neg_polar_embedding`
+isOpen_jDiskDom : ∀ (c : ℂ), IsOpen (jDiskDom c)
+cda_jDiskInv : ∀ (negative : Bool) (c : ℂ) {x : GlobalSelfPlumbing.Ambient},
+  x ∈ jDiskDom c → ContDiffAt ℝ (↑⊤) (jDiskInv negative c) x
+jDiskInv_jDisk : ∀ (negative : Bool) (c : ℂ) {y : ℂ × ℂ},
+  jPolarOK negative y → jDiskInv negative c (jDisk negative c y) = y
+jPolarOK : Bool → ℂ × ℂ → Prop
+
+exit=1 killed=None peak_rss_kb=3925280 secs=10 run=011-PCTSSmoothInspect
+

@@ -1,0 +1,95 @@
+def rimDepthsE (y : E4) : ℝ × ℝ :=
+  (Real.sqrt ((Real.sqrt ((y 1)^2+(y 0)^2)+y 1)/2),
+   Real.sqrt ((Real.sqrt ((y 1)^2+(y 0)^2)-y 1)/2))
+def rimF (n : ℕ) (α β : ℝ) (y : E4) : Ambient :=
+  ((outerRadius n-(rimDepthsE y).1) • ThreeStageSmoothAtlas.expI (α+y 2),
+   (normalRadius-(rimDepthsE y).2) • ThreeStageSmoothAtlas.expI (β+y 3))
+def rimG (n : ℕ) (α β : ℝ) (z : Ambient) : E4 :=
+  let a := outerRadius n-‖z.1‖
+  let b := normalRadius-‖z.2‖
+  !₂[2*a*b,a^2-b^2,argNear α z.1-α,argNear β z.2-β]
+
+theorem rimF_interior_smooth (n : ℕ) (α β : ℝ) (y : E4) (hy : 0 < y 0) : ContDiffAt ℝ ∞ (rimF n α β) y := by
+  have h0 : ContDiffAt ℝ ∞ (fun y : E4 => y 0) y := by fun_prop
+  have h1 : ContDiffAt ℝ ∞ (fun y : E4 => y 1) y := by fun_prop
+  have hQ := ThreeStageSmoothAtlas.cda_sqrt_sum h0 h1 hy.ne'
+  let Q := Real.sqrt ((y 1)^2+(y 0)^2)
+  have hsq : Q^2 = (y 1)^2+(y 0)^2 := Real.sq_sqrt (by positivity)
+  have hQ0 : 0 ≤ Q := Real.sqrt_nonneg _
+  have hab : |y 1| < Q := by
+    have ha : |y 1|^2 = (y 1)^2 := sq_abs _
+    have hh : 0 < (y 0)^2 := sq_pos_of_pos hy
+    nlinarith [abs_nonneg (y 1)]
+  have hp : 0 < (Q+y 1)/2 := by linarith [neg_abs_le (y 1)]
+  have hm : 0 < (Q-y 1)/2 := by linarith [le_abs_self (y 1)]
+  have ha : ContDiffAt ℝ ∞ (fun y : E4 => (rimDepthsE y).1) y := ((hQ.add h1).div_const 2).sqrt hp.ne'
+  have hb : ContDiffAt ℝ ∞ (fun y : E4 => (rimDepthsE y).2) y := ((hQ.sub h1).div_const 2).sqrt hm.ne'
+  have hc := ThreeStageSmoothAtlas.contDiff_expI
+  unfold rimF
+  fun_prop
+
+theorem rimG_F (η α β : ℝ) (hη : η < 1/16) (u : rimDomain η) : rimG n α β (rimF n α β u.val.val) = u.val.val := by
+  have hr1 : 0 < outerRadius n-(rimDepths u).1 := by linarith [u.property.1,radius_ge_four n]
+  have hr2 : 0 < normalRadius-(rimDepths u).2 := by norm_num [normalRadius] at *; linarith [u.property.2.1]
+  have hn1 : ‖(rimF n α β u.val.val).1‖ = outerRadius n-(rimDepths u).1 := by
+    rw [rimF,norm_smul,ThreeStageSmoothAtlas.norm_expI,mul_one,Real.norm_of_nonneg hr1.le]
+  have hn2 : ‖(rimF n α β u.val.val).2‖ = normalRadius-(rimDepths u).2 := by
+    rw [rimF,norm_smul,ThreeStageSmoothAtlas.norm_expI,mul_one,Real.norm_of_nonneg hr2.le]
+  have ha : argNear α (rimF n α β u.val.val).1 = α+u.val.val 2 :=
+    ThreeStageSmoothAtlas.argAt_polar hr1 (by simpa using u.property.2.2.1)
+  have hb : argNear β (rimF n α β u.val.val).2 = β+u.val.val 3 :=
+    ThreeStageSmoothAtlas.argAt_polar hr2 (by simpa using u.property.2.2.2)
+  ext i
+  fin_cases i
+  · change 2*(outerRadius n-‖(rimF n α β u.val.val).1‖)*(normalRadius-‖(rimF n α β u.val.val).2‖) = u.val.val 0
+    rw [hn1,hn2,sub_sub_cancel,sub_sub_cancel]
+    exact (rimDepths_inverse u).1
+  · change (outerRadius n-‖(rimF n α β u.val.val).1‖)^2-(normalRadius-‖(rimF n α β u.val.val).2‖)^2 = u.val.val 1
+    rw [hn1,hn2,sub_sub_cancel,sub_sub_cancel]
+    exact (rimDepths_inverse u).2
+  · change argNear α (rimF n α β u.val.val).1-α = u.val.val 2
+    rw [ha];ring
+  · change argNear β (rimF n α β u.val.val).2-β = u.val.val 3
+    rw [hb];ring
+
+theorem rim_inverse (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (u : H4) (hu : u ∈ (rootRimChart sign η α β hη0 hη).target) :
+    OutsideRep sign (rimF n α β u.val) ((rootRimChart sign η α β hη0 hη).symm u) :=
+  (rootRimChart_topology sign η α β hη0 hη).2 u (by rwa [← (rootRimChart_topology sign η α β hη0 hη).1])
+
+theorem rim_forward (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (o : FiniteKinkPorts.Outside n) (ho : FiniteKinkPlumbing.outsideInclusion sign o ∈ (rootRimChart sign η α β hη0 hη).source) :
+    (rootRimChart sign η α β hη0 hη (FiniteKinkPlumbing.outsideInclusion sign o)).val = rimG n α β (outsideCoords o) := by
+  rw [outside_inverse_info sign _ _ (rim_inverse sign η α β hη0 hη) o ho]
+  exact (rimG_F η α β hη ⟨_,by rw [← (rootRimChart_topology sign η α β hη0 hη).1];
+    exact (rootRimChart sign η α β hη0 hη).map_source ho⟩).symm
+
+theorem rim_forward_smooth (sign : Fin n → Bool) (η α β : ℝ) (hη0 : 0 < η) (hη : η < 1/16)
+    (o : FiniteKinkPorts.Outside n) (ho : FiniteKinkPlumbing.outsideInclusion sign o ∈ (rootRimChart sign η α β hη0 hη).source) :
+    ContDiffAt ℝ ∞ (rimG n α β) (outsideCoords o) := by
+  let u : rimDomain η := ⟨_,by rw [← (rootRimChart_topology sign η α β hη0 hη).1];
+    exact (rootRimChart sign η α β hη0 hη).map_source ho⟩
+  have hc : outsideCoords o = rimF n α β u.val.val := outside_inverse_info sign _ _ (rim_inverse sign η α β hη0 hη) o ho
+  have hr1 : 0 < outerRadius n-(rimDepths u).1 := by linarith [u.property.1,radius_ge_four n]
+  have hr2 : 0 < normalRadius-(rimDepths u).2 := by norm_num [normalRadius] at *; linarith [u.property.2.1]
+  have hz1 : (outsideCoords o).1 ≠ 0 := by rw [hc]; exact smul_ne_zero hr1.ne' (Circle.coe_ne_zero _)
+  have hz2 : (outsideCoords o).2 ≠ 0 := by rw [hc]; exact smul_ne_zero hr2.ne' (Circle.coe_ne_zero _)
+  have hs1 : (outsideCoords o).1 * (Circle.exp (-α) : ℂ) ∈ Complex.slitPlane := by
+    rw [hc];exact polar_slit hr1 (by simpa using u.property.2.2.1)
+  have hs2 : (outsideCoords o).2 * (Circle.exp (-β) : ℂ) ∈ Complex.slitPlane := by
+    rw [hc];exact polar_slit hr2 (by simpa using u.property.2.2.2)
+  have hn1 : ContDiffAt ℝ ∞ (fun z : Ambient => outerRadius n-‖z.1‖) (outsideCoords o) :=
+    contDiffAt_const.sub ((contDiffAt_norm ℝ hz1).comp _ contDiffAt_fst)
+  have hn2 : ContDiffAt ℝ ∞ (fun z : Ambient => normalRadius-‖z.2‖) (outsideCoords o) :=
+    contDiffAt_const.sub ((contDiffAt_norm ℝ hz2).comp _ contDiffAt_snd)
+  have ha : ContDiffAt ℝ ∞ (fun z : Ambient => argNear α z.1) (outsideCoords o) :=
+    (ThreeStageSmoothAtlas.cda_argAt α hs1).comp _ contDiffAt_fst
+  have hb : ContDiffAt ℝ ∞ (fun z : Ambient => argNear β z.2) (outsideCoords o) :=
+    (ThreeStageSmoothAtlas.cda_argAt β hs2).comp _ contDiffAt_snd
+  apply (contDiffAt_piLp 2).mpr
+  intro i
+  fin_cases i
+  · exact (contDiffAt_const.mul hn1).mul hn2
+  · exact (hn1.pow 2).sub (hn2.pow 2)
+  · exact ha.sub contDiffAt_const
+  · exact hb.sub contDiffAt_const

@@ -1,0 +1,50 @@
+@ha_flowRegularityTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, ha_flowRegularityTarget U
+@ha_centerChartTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}, ha_centerChartTarget U
+@ha_radialFieldTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P},
+  ha_radialFieldTarget U
+@hcCompactLevelCollarsTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, hcCompactLevelCollarsTarget U
+@handleCollarTarget_holds_of_compactLevelCollars : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, hcCompactLevelCollarsTarget U → handleCollarTarget U
+@handleTubularTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P},
+  ht_singleSiteTubularTarget U → handleTubularTarget U
+@handleTubularTarget_iff_oneCore : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, handleTubularTarget U ↔ ht_oneCoreTubularTarget U
+@handleNeatModelTargetR21_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P), handleNeatModelTargetR21 U
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_assembly/dev/probe/H1AInspect.lean:23:8: error(lean.unknownIdentifier): Unknown identifier `modelRetractTarget_holds`
+@handleGlueTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}, handleGlueTarget U
+@handleModelExistsTargetR21_of_split : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P},
+  handleCollarTarget U → handleTubularTarget U → handleNormalFormTarget U → handleModelExistsTargetR21 U
+@handleNeatTargetR2_attach_of_splitR21 : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P},
+  handleModelExistsTargetR21 U →
+    handleNeatModelTargetR21 U → modelRetractTarget → handleGlueTarget U → handleNeatTargetR2 U Mode.attach
+@improveTargets_of_splitR21 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : OriginalCountableMorseDecomposition.OriginalRealization U),
+  improveTarget R 0 →
+    handleCollarTarget U →
+      handleTubularTarget U →
+        handleNormalFormTarget U →
+          handleNeatModelTargetR21 U →
+            modelRetractTarget →
+              handleGlueTarget U →
+                i2GeometryW R →
+                  i3GeometryW R → i4GeometryWR21 R → i5GeometryW R → stagesMeetFrontier R → ∀ k < 5, improveTarget R k
+'Poincare4D.H1.Handle.handleTubularTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4129760 secs=5 run=002-H1AInspect

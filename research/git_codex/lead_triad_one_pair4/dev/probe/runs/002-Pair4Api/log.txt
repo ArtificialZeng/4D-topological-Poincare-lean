@@ -1,0 +1,20 @@
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+EuclideanSpace.real_norm_sq_eq.{u_7} {n : Type u_7} [Fintype n] (x : EuclideanSpace ℝ n) : ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+WithLp.toLp.{u_1} (p : ENNReal) {V : Type u_1} (ofLp : V) : WithLp p V
+WithLp.ofLp.{u_1} {p : ENNReal} {V : Type u_1} (self : WithLp p V) : V
+Fin.append.{u_1} {m n : ℕ} {α : Sort u_1} (a : Fin m → α) (b : Fin n → α) : Fin (m + n) → α
+Fin.sum_univ_add.{u_2} {M : Type u_2} [AddCommMonoid M] {a b : ℕ} (f : Fin (a + b) → M) :
+  ∑ i, f i = ∑ i, f (Fin.castAdd b i) + ∑ i, f (Fin.natAdd a i)
+continuous_pi_iff.{u, u_2, u_3} {X : Type u} {ι : Type u_2} {A : ι → Type u_3} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} : Continuous f ↔ ∀ (i : ι), Continuous fun a => f a i
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+DifferentialGeometry.Topology.continuous_adjunctionLower.{u, v, w} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) : Continuous (adjunctionLower φ)
+DifferentialGeometry.Topology.continuous_adjunctionCell.{u, v, w} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) : Continuous (adjunctionCell i φ)
+DifferentialGeometry.Topology.adjunctionCell.{u, v, w} {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) :
+  B → AdjunctionSpace i φ
+DifferentialGeometry.Topology.Disk (n : ℕ) : Type
+Poincare4D.Sphere4 : Set (EuclideanSpace ℝ (Fin 5))
+
+exit=0 killed=None peak_rss_kb=3801120 secs=9 run=002-Pair4Api

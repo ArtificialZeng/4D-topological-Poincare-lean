@@ -1,0 +1,48 @@
+import HNFAlgebra
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle
+
+def HNFbaseMap {k : ℕ} (δ : ℝ) (w : MS k) : MS k := (HNFbase w, δ • w.2)
+def HNFbaseInverse {k : ℕ} (δ : ℝ) (v : MS k) : MS k :=
+  (Real.sqrt (1 + ‖δ⁻¹ • v.2‖ ^ 2) • v.1, δ⁻¹ • v.2)
+
+theorem HNFbaseMap_left {k : ℕ} {δ : ℝ} (hδ : δ ≠ 0) (w : MS k) :
+    HNFbaseInverse δ (HNFbaseMap δ w) = w := by
+  have hs : Real.sqrt (1 + ‖w.2‖ ^ 2) ≠ 0 := by positivity
+  ext <;> simp [HNFbaseInverse, HNFbaseMap, HNFbase, smul_smul, hδ, hs]
+
+theorem HNFbaseMap_right {k : ℕ} {δ : ℝ} (hδ : δ ≠ 0) (v : MS k) :
+    HNFbaseMap δ (HNFbaseInverse δ v) = v := by
+  have hs : Real.sqrt (1 + ‖δ⁻¹ • v.2‖ ^ 2) ≠ 0 := by positivity
+  ext <;> simp [HNFbaseInverse, HNFbaseMap, HNFbase, smul_smul, hδ, hs]
+
+theorem HNFbase_smooth {k : ℕ} : ContDiff ℝ ∞ (HNFbase (k := k)) := by
+  unfold HNFbase
+  apply ContDiff.smul
+  · apply ContDiff.inv
+    · apply ContDiff.sqrt
+      · fun_prop
+      · intro w
+        positivity
+    · intro w
+      positivity
+  · fun_prop
+
+theorem HNFbaseMap_smooth {k : ℕ} (δ : ℝ) : ContDiff ℝ ∞ (HNFbaseMap (k := k) δ) := by
+  exact HNFbase_smooth.prodMk (contDiff_const.smul contDiff_snd)
+
+theorem HNFbaseInverse_smooth {k : ℕ} (δ : ℝ) : ContDiff ℝ ∞ (HNFbaseInverse (k := k) δ) := by
+  unfold HNFbaseInverse
+  apply ContDiff.prodMk
+  · apply ContDiff.smul
+    · apply ContDiff.sqrt
+      · fun_prop
+      · intro w
+        positivity
+    · fun_prop
+  · fun_prop
+end Poincare4D.H1.Handle

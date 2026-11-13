@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCanonTry.lean:91:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (expMap ?x).ofLp 0
+in the target expression
+  expMap (ambientEquiv ↑p) ∈ {b | 0 < b.ofLp 0}
+
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ : ℝ
+F : E4 → E4 := fun y => expMap (ambientEquiv (childCoord s.count s.twist s.delta (ambientEquiv.symm (logMap y))))
+G : E4 → E4 :=
+  fun y =>
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ) (ambientEquiv.symm (logMap y))))
+hδ : 0 < s.delta
+p : ↑(ThreeStageSmoothAtlas.blockSrc none)
+q : ℂ × ℂ
+hq : q ∈ crossingSrc C τ
+hqp : C.Γ q = stageBlockMap T m (s.d + 1) ⋯ s.w none p
+he : ↑p = childCoord s.count s.twist s.delta q
+hdom : ↑p ∈ ThreeStageSmoothAtlas.childDomJ (2 * Real.pi * τ)
+hv : ↑(↑(canonChart T m (s.d + 1) ⋯ s.w none) (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) = expMap (ambientEquiv ↑p)
+hi : ContDiffAt ℝ ∞ (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ)) ↑p
+⊢ expMap (ambientEquiv ↑p) ∈ {b | 0 < b.ofLp 0}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCanonTry.lean:110:2: error: unsolved goals
+case hg
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ : ℝ
+F : E4 → E4 := fun y => expMap (ambientEquiv (childCoord s.count s.twist s.delta (ambientEquiv.symm (logMap y))))
+G : E4 → E4 :=
+  fun y =>
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ) (ambientEquiv.symm (logMap y))))
+hδ : 0 < s.delta
+p : ↑(ThreeStageSmoothAtlas.blockSrc none)
+q : ℂ × ℂ
+hq : q ∈ crossingSrc C τ
+hqp : C.Γ q = stageBlockMap T m (s.d + 1) ⋯ s.w none p
+he : ↑p = childCoord s.count s.twist s.delta q
+hv : ↑(↑(canonChart T m (s.d + 1) ⋯ s.w none) (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) = expMap (ambientEquiv ↑p)
+hwin : |2 * Real.pi * q.1.re - 2 * Real.pi * τ| < Real.pi
+⊢ ↑(↑(crossingPatch C τ).half (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) =
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ)
+          (ambientEquiv.symm
+            (logMap ↑(↑(canonChart T m (s.d + 1) ⋯ s.w none) (stageBlockMap T m (s.d + 1) ⋯ s.w none p))))))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCanonTry.lean:122:129: error: unexpected token ')'; expected command
+
+exit=1 killed=None peak_rss_kb=4128736 secs=11 run=028-SSRimCanonTry

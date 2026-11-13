@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/dev/probe/PCollHomeo.lean:104:17: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/dev/probe/PCollHomeo.lean:104:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/dev/probe/PCollHomeo.lean:122:15: error: ring failed, ring expressions not equal
+negative : Bool
+d : ℝ
+y : ℝ × ℝ × ℝ
+he : epsilon negative * epsilon negative = 1
+⊢ y.2.1 * epsilon negative * smoothWeight d y.1 - y.2.1 * epsilon negative ^ 3 * smoothWeight d y.1 -
+            epsilon negative ^ 2 * smoothWeight d y.1 * y.2.2 +
+          epsilon negative ^ 2 * smoothWeight d y.1 * phaseConstant negative +
+        smoothWeight d y.1 * y.2.2 -
+      smoothWeight d y.1 * phaseConstant negative =
+    0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/dev/probe/PCollHomeo.lean:123:15: error: ring failed, ring expressions not equal
+negative : Bool
+d : ℝ
+y : ℝ × ℝ × ℝ
+he : epsilon negative * epsilon negative = 1
+⊢ -(epsilon negative * y.2.1 * smoothWeight d y.1 * 2) - epsilon negative ^ 2 * y.2.1 +
+                epsilon negative ^ 2 * smoothWeight d y.1 * y.2.2 * 2 -
+              epsilon negative ^ 2 * smoothWeight d y.1 * phaseConstant negative * 2 +
+            epsilon negative ^ 3 * y.2.1 * smoothWeight d y.1 * 2 +
+          y.2.1 -
+        smoothWeight d y.1 * y.2.2 * 2 +
+      smoothWeight d y.1 * phaseConstant negative * 2 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/dev/probe/PCollHomeo.lean:138:111: error: unsolved goals
+negative : Bool
+d : ℝ
+y : ℝ × ℝ × ℝ
+hp : rightParameter negative - leftParameter negative ≠ 0
+c : ℝ × ℝ := collarBaseInv negative d (y.1, betaOf negative d y)
+hc : c = collarBaseInv negative d (y.1, betaOf negative d y)
+⊢ -(leftParameter negative * c.1 * (-leftParameter negative + rightParameter negative)⁻¹) +
+      rightParameter negative * c.1 * (-leftParameter negative + rightParameter negative)⁻¹ =
+    c.1
+'Poincare4D.ParentCollarLead.pcollCornerHomeo_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4172320 secs=63 run=024-PCollHomeo

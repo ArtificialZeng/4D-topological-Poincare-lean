@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/CylinderPieces.lean:39:114: error: unsolved goals
+case false
+b : Bool
+z : ↑(sphere 0 portRadius)
+w : ↑(closedBall 0 normalRadius)
+hw : ‖↑(false, z, w).2.2‖ ≤ portRadius
+hz : ‖↑(false, z, w).2.1‖ = portRadius
+⊢ ‖↑w‖ ≤ 4⁻¹
+
+case true
+b : Bool
+z : ↑(sphere 0 portRadius)
+w : ↑(closedBall 0 normalRadius)
+hw : ‖↑(true, z, w).2.2‖ ≤ portRadius
+hz : ‖↑(true, z, w).2.1‖ = portRadius
+⊢ ‖↑w‖ ≤ 4⁻¹
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/CylinderPieces.lean:47:54: warning: This simp argument is unused:
+  min_eq_left hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, hz, min_eq_right hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/CylinderPieces.lean:47:69: warning: This simp argument is unused:
+  min_eq_right hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, hz, min_eq_left hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/CylinderPieces.lean:83:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  positiveFace ?s
+in the target expression
+  ↑a ∈ PositiveBoundary s
+
+n : ℕ
+s : Fin n → Bool
+a : ↑(PositiveBoundary s)
+t : ↑I
+ha : ↑a ∈ PositiveBoundary s
+⊢ (height s) ((cylinderProductCandidate s) (a, t)) = ↑t
+
+exit=1 killed=None peak_rss_kb=4064688 secs=10 run=034-CylinderPieces

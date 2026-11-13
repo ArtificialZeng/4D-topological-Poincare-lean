@@ -1,0 +1,13 @@
+@MonoidAlgebra.single_right_injective : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R] {m : M},
+  Function.Injective (MonoidAlgebra.single m)
+@MonoidAlgebra.single_right_inj : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R] {r₁ r₂ : R} {m : M},
+  MonoidAlgebra.single m r₁ = MonoidAlgebra.single m r₂ ↔ r₁ = r₂
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/dev/probe/P3.lean:4:8: warning: `MonoidAlgebra.single_apply` has been deprecated: Use `MonoidAlgebra.coeff_single_apply` instead
+
+Hint: Replace the deprecated name:
+  MonoidAlgebra.c̲o̲e̲f̲f̲_̲single_apply
+@MonoidAlgebra.single_apply : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R] {a a' : M} {b : R}
+  [inst_1 : Decidable (a = a')], (MonoidAlgebra.single a b).coeff a' = if a = a' then b else 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/dev/probe/P3.lean:5:8: error(lean.unknownIdentifier): Unknown constant `MonoidAlgebra.single_injective`
+
+exit=1 killed=None peak_rss_kb=3927728 secs=12 run=015-P3

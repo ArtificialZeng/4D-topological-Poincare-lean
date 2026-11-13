@@ -1,0 +1,17 @@
+@CappedBoundary.cappedChartedSpace : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    {X : Type u_1} →
+      [inst_1 : TopologicalSpace X] →
+        [ChartedSpace E X] →
+          (U : TopologicalSpace.Opens X) →
+            ChartedSpace (ModelProd E (EuclideanHalfSpace 1)) ↑(ProperCobordism.CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/dev/probe/RevH3Zero.lean:18:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=0 killed=None peak_rss_kb=4229184 secs=13 run=022-RevH3Zero

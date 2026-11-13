@@ -1,0 +1,30 @@
+def Poincare4D.ProperCobordism.CappedCylinder.{u} : {X : Type u} → Set X → Set (X × ↑unitInterval) :=
+fun {X} U => {z | z.2 < 1 ∨ z.1 ∈ U}
+@[instance_reducible] def Poincare4D.CappedBoundary.cappedChartedSpace.{u, u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    {X : Type u} →
+      [inst_1 : TopologicalSpace X] →
+        [ChartedSpace E X] →
+          (U : TopologicalSpace.Opens X) →
+            ChartedSpace (ModelProd E (EuclideanHalfSpace 1)) ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) :=
+fun {E} [NormedAddCommGroup E] {X} [TopologicalSpace X] [ChartedSpace E X] U =>
+  (Poincare4D.CappedBoundary.cappedOpen U).instChartedSpace
+@DifferentialGeometry.Topology.Morse.IsCriticalPointAt : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+
+exit=0 killed=None peak_rss_kb=4242448 secs=4 run=004-RevHHDefs2

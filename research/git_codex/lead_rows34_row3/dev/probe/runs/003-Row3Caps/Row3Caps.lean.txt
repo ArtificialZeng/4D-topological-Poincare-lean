@@ -1,0 +1,93 @@
+import R34SpineConverse
+import TorusOff
+import SourceMeridian
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology
+namespace Poincare4D.Thm51Rows34
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open GlobalSelfPlumbing (Plane normalRadius portRadius)
+open FiniteKinkCore (SourceDisk SmallDisk sourceCenter)
+open PlacementContractR3
+open ActualLowSpinePi1Proof
+
+/-- A point in a specified source sheet, with its literal chart coordinate. -/
+def sourceNear {n : ℕ} (a : FiniteKinkPorts.Label n) (z : SmallDisk) : SourceDisk n :=
+  ⟨FiniteKinkPorts.center a + (z : Plane), by
+    rw [mem_closedBall_zero_iff]
+    have hc := FiniteKinkPorts.norm_center_le a
+    have hz := mem_closedBall_zero_iff.mp z.property
+    calc
+      ‖FiniteKinkPorts.center a + (z : Plane)‖ ≤ ‖FiniteKinkPorts.center a‖ + ‖(z : Plane)‖ := norm_add_le _ _
+      _ ≤ FiniteKinkPorts.outerRadius n := by
+        dsimp [FiniteKinkPorts.outerRadius]
+        norm_num [portRadius] at hz
+        linarith⟩
+
+theorem sourceNear_mem {n : ℕ} (a : FiniteKinkPorts.Label n) (z : SmallDisk) :
+    sourceNear a z ∈ FiniteKinkCore.holePiece a := by
+  change dist (FiniteKinkPorts.center a + (z : Plane)) (FiniteKinkPorts.center a) ≤ portRadius
+  simpa only [dist_eq_norm, add_sub_cancel_left] using mem_closedBall_zero_iff.mp z.property
+
+theorem sourceNear_ne {n : ℕ} (a : FiniteKinkPorts.Label n) (z : SmallDisk)
+    (hz : (z : Plane) ≠ 0) (b : FiniteKinkPorts.Label n) : sourceNear a z ≠ sourceCenter b := by
+  intro h
+  have hv := congrArg Subtype.val h
+  change FiniteKinkPorts.center a + (z : Plane) = FiniteKinkPorts.center b at hv
+  by_cases hab : a = b
+  · subst b
+    apply hz
+    exact add_left_cancel (hv.trans (add_zero _).symm)
+  · have hs := FiniteKinkPorts.center_separation a b hab
+    have hd : dist (FiniteKinkPorts.center a) (FiniteKinkPorts.center b) = ‖(z : Plane)‖ := by
+      rw [← hv, dist_self_add_left]
+    rw [hd] at hs
+    have hb := mem_closedBall_zero_iff.mp z.property
+    norm_num [portRadius] at hb
+    linarith
+
+theorem jointPush_sourceNear {n : ℕ} (s : Fin n → Bool) (a : FiniteKinkPorts.Label n)
+    (z : SmallDisk) (w : GlobalPlumbingPushOff.NormalDisk) :
+    FiniteNormalPushOff.jointPush s (sourceNear a z, w) =
+      FiniteKinkPlumbing.localInclusion s a.1 (GlobalPlumbingPushOff.localSheet (s a.1) a.2 z w) := by
+  rw [FiniteNormalPushOff.jointPush_on_piece s (some a) ⟨_, sourceNear_mem a z⟩]
+  change FiniteKinkPlumbing.localInclusion s a.1
+    (GlobalPlumbingPushOff.localSheet (s a.1) a.2
+      (FiniteKinkCore.holeCoordinate a ⟨sourceNear a z, sourceNear_mem a z⟩) w) = _
+  have he : FiniteKinkCore.holeCoordinate a ⟨sourceNear a z, sourceNear_mem a z⟩ = z := by
+    apply Subtype.ext
+    exact add_sub_cancel_left _ _
+  rw [he]
+
+/-- The source normal circle, now identified with the indicated plumbing sheet. -/
+def sheetCircle (T : LevelTree) (v : Vertex T 1) (k : Fin (T.kinkCount 1 v))
+    (b : Bool) (z : SmallDisk) (hz : (z : Plane) ≠ 0) :
+    C(S1, ThreeStageMeridian.ThreeStageLowSpineComplement T) :=
+  sourceCircle T v (sourceNear (k,b) z) (sourceNear_ne (k,b) z hz)
+    normalRadius (by norm_num [normalRadius]) le_rfl
+
+theorem sheetCircle_val (T : LevelTree) (v : Vertex T 1) (k : Fin (T.kinkCount 1 v))
+    (b : Bool) (z : SmallDisk) (hz : (z : Plane) ≠ 0) (u : S1) :
+    (sheetCircle T v k b z hz u).val =
+      CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v
+        (FiniteKinkPlumbing.localInclusion (T.sign 1 v) k
+          (GlobalPlumbingPushOff.localSheet (T.sign 1 v k) b z
+            (normalCirclePoint normalRadius (by norm_num [normalRadius]) le_rfl u))) := by
+  change CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v
+    (FiniteNormalPushOff.jointPush _ _) = _
+  rw [jointPush_sourceNear]
+
+theorem sheetCircle_null (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T)
+    (v : Vertex T 1) (k : Fin (T.kinkCount 1 v)) (b : Bool)
+    (z : SmallDisk) (hz : (z : Plane) ≠ 0) : (sheetCircle T v k b z hz).Nullhomotopic := by
+  obtain ⟨m, hm, hn⟩ := sourceMeridianNullTarget_holds T hT v
+    (sourceNear (k,b) z) (sourceNear_ne (k,b) z hz)
+    normalRadius (by norm_num [normalRadius]) le_rfl
+  have he : m = sheetCircle T v k b z hz := by
+    ext u
+    exact hm u
+  exact he ▸ hn
+end Poincare4D.Thm51Rows34

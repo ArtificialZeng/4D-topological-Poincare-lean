@@ -1,0 +1,17 @@
+def Poincare4D.ExplicitFiniteGeneratorTubes.radius : {n : ℕ} → (Fin n → Bool) → Fin n → ℝ :=
+fun {n} sign k => ⋯.choose
+Poincare4D.ExplicitFiniteGeneratorTubes.radius_pos {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  0 < ExplicitFiniteGeneratorTubes.radius sign k
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2Inspect.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `ExplicitFiniteGeneratorTubes.radius_small`
+Poincare4D.ExplicitFiniteGeneratorTubes.radius_lt {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  ExplicitFiniteGeneratorTubes.radius sign k < ExplicitProtectedTube.radius (sign k)
+Real.sqrt_le_sqrt {x y : ℝ} (h : x ≤ y) : √x ≤ √y
+ContDiff.mul.{uE, u_1, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {n : WithTop ℕ∞} {𝔸 : Type u_3} [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸] {f g : E → 𝔸}
+  (hf : ContDiff 𝕜 n f) (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => f x * g x
+Topology.IsOpenEmbedding.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsOpenEmbedding g) (hf : IsOpenEmbedding f) :
+  IsOpenEmbedding (g ∘ f)
+'Poincare4D.RevPC.exists_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4116560 secs=16 run=005-PCA2Inspect

@@ -1,0 +1,56 @@
+@ContinuousMap.HomotopyEquiv.right_inv : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (self : X ≃ₕ Y), (self.toFun.comp self.invFun).Homotopic (ContinuousMap.id Y)
+@ContinuousMap.HomotopyEquiv.left_inv : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (self : X ≃ₕ Y), (self.invFun.comp self.toFun).Homotopic (ContinuousMap.id X)
+@ContinuousMap.Homotopy.apply_zero : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} (F : f₀.Homotopy f₁) (x : X), F (0, x) = f₀ x
+@ContinuousMap.Homotopy.apply_one : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} (F : f₀.Homotopy f₁) (x : X), F (1, x) = f₁ x
+@ContinuousMap.Homotopic : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → C(X, Y) → C(X, Y) → Prop
+@Joined.map : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {x y : X}
+  {f : X → Y}, Joined x y → Continuous f → Joined (f x) (f y)
+@Joined.trans : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x y z : X}, Joined x y → Joined y z → Joined x z
+@Joined.symm : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x y : X}, Joined x y → Joined y x
+@PathConnectedSpace.joined : ∀ {X : Type u_1} {inst : TopologicalSpace X} [self : PathConnectedSpace X] (x y : X),
+  Joined x y
+@PathConnectedSpace.mk : ∀ {X : Type u_1} [inst : TopologicalSpace X],
+  Nonempty X → (∀ (x y : X), Joined x y) → PathConnectedSpace X
+@FundamentalGroupoidFunctor.equivOfHomotopyEquiv : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        X ≃ₕ Y →
+          (↑(FundamentalGroupoid.fundamentalGroupoidFunctor.obj ↧X) ≌
+            ↑(FundamentalGroupoid.fundamentalGroupoidFunctor.obj ↧Y))
+@FundamentalGroup.map : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x)
+@CategoryTheory.Functor.mapEnd : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    (X : C) →
+      {D : Type u_4} →
+        [inst_1 : CategoryTheory.Category.{u_2, u_4} D] →
+          (f : CategoryTheory.Functor C D) → CategoryTheory.End X →* CategoryTheory.End (f.obj X)
+@CategoryTheory.Equivalence.fullyFaithfulFunctor : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    {E : Type u_4} → [inst_1 : CategoryTheory.Category.{u_2, u_4} E] → (e : C ≌ E) → e.functor.FullyFaithful
+@CategoryTheory.Functor.FullyFaithful.map_injective : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C]
+  {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_2, u_4} D] {F : CategoryTheory.Functor C D} (hF : F.FullyFaithful)
+  {X Y : C} {f g : X ⟶ Y}, F.map f = F.map g → f = g
+@CategoryTheory.Functor.FullyFaithful.preimage : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_2, u_4} D] →
+        {F : CategoryTheory.Functor C D} → F.FullyFaithful → {X Y : C} → (F.obj X ⟶ F.obj Y) → (X ⟶ Y)
+@CategoryTheory.Functor.FullyFaithful.map_preimage : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_1, u_3} C]
+  {D : Type u_4} [inst_1 : CategoryTheory.Category.{u_2, u_4} D] {F : CategoryTheory.Functor C D}
+  (self : F.FullyFaithful) {X Y : C} (f : F.obj X ⟶ F.obj Y), F.map (self.preimage f) = f
+@CategoryTheory.Functor.FullyFaithful.preimageIso : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    {D : Type u_4} →
+      [inst_1 : CategoryTheory.Category.{u_2, u_4} D] →
+        {F : CategoryTheory.Functor C D} → F.FullyFaithful → {X Y : C} → (F.obj X ≅ F.obj Y) → (X ≅ Y)
+
+exit=0 killed=None peak_rss_kb=1730016 secs=4 run=001-Names

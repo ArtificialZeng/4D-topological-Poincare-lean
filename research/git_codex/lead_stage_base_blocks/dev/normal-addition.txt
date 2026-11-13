@@ -1,0 +1,82 @@
+theorem chartFrom_symm {X : Type*} [TopologicalSpace X] (V : Set H4) (hV : IsOpen V)
+    (hne : Nonempty V) (f : V → X) (hf : IsOpenEmbedding f) (u : V) :
+    (chartFrom V hV hne f hf).symm u = f u := by
+  have hs : f u ∈ (chartFrom V hV hne f hf).source := by rw [chartFrom_source]; exact ⟨u,rfl⟩
+  have he := (chartFrom V hV hne f hf).left_inv hs
+  rwa [chartFrom_apply] at he
+
+theorem normalChart_topology (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ)
+    (hc : c ∈ FiniteKinkAtlas.freeBase n) (hη0 : 0 < η) (hη : η < normalRadius) :
+    (normalChart sign c θ η hc hη0 hη).target = normalDomain (n := n) c η ∧
+    ∀ u ∈ normalDomain (n := n) c η,
+      OutsideRep sign (normalF θ u.val) ((normalChart sign c θ η hc hη0 hη).symm u) := by
+  refine ⟨chartFrom_target _ _ _ _ _, ?_⟩
+  intro u hu
+  refine ⟨normalOutside c θ η hη.le ⟨u,hu⟩,rfl,?_⟩
+  exact chartFrom_symm _ _ _ _ _ ⟨u,hu⟩
+
+theorem normalChart_reads (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ)
+    (hc : c ∈ FiniteKinkAtlas.freeBase n) (hη0 : 0 < η) (hη : η < normalRadius)
+    (x : Block sign) (hx : x ∈ (normalChart sign c θ η hc hη0 hη).source) :
+    x ∈ FiniteKinkBoundary.boundarySet sign ↔ (normalChart sign c θ η hc hη0 hη x).val 0 = 0 := by
+  rw [normalChart,chartFrom_source] at hx
+  obtain ⟨u,rfl⟩ := hx
+  rw [normalChart,chartFrom_apply]
+  change FiniteKinkPlumbing.outsideInclusion sign (normalOutside c θ η hη.le u) ∈ _ ↔ u.val.val 0 = 0
+  rw [FiniteKinkBoundary.outsideInclusion_mem_iff,FiniteKinkBoundary.outsideBoundary_iff]
+  have hb : ‖((normalOutside c θ η hη.le u).1 : ℂ)‖ < FiniteKinkPorts.outerRadius n := u.property.2.2.1.1
+  rw [or_iff_right (ne_of_lt hb)]
+  change ‖(radialWindow normalRadius η hη.le θ (normalParams n c η u).2 : ℂ)‖ = normalRadius ↔ _
+  rw [PlumbingCorner.norm_radialWindow]
+  change normalRadius - u.val.val 0 = normalRadius ↔ u.val.val 0 = 0
+  constructor <;> intro h <;> linarith
+
+theorem normalChart_good (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ)
+    (hc : c ∈ FiniteKinkAtlas.freeBase n) (hη0 : 0 < η) (hη : η < normalRadius) :
+    GoodChart sign (normalChart sign c θ η hc hη0 hη) := by
+  have ht := normalChart_topology sign c θ η hc hη0 hη
+  apply good_outside sign _ (normalOutsideCoordinates sign c θ η hη _ ht.1 ht.2)
+    (normalChart_reads sign c θ η hc hη0 hη)
+  intro u hu
+  rw [ht.1] at hu
+  exact hu.2.2.1
+
+theorem normalChart_normal (sign : Fin n → Bool) (c : ℂ) (θ η : ℝ)
+    (hc : c ∈ FiniteKinkAtlas.freeBase n) (hη0 : 0 < η) (hη : η < normalRadius) :
+    NormalChart sign c θ η (normalChart sign c θ η hc hη0 hη) :=
+  ⟨(normalChart_topology sign c θ η hc hη0 hη).1,
+    (normalChart_topology sign c θ η hc hη0 hη).2,normalChart_good sign c θ η hc hη0 hη⟩
+
+theorem a1_outside_normal : A1OutsideNormal := by
+  intro n sign c hc θ
+  have hp : 0 < normalRadius/2 := by norm_num [normalRadius]
+  have hl : normalRadius/2 < normalRadius := by norm_num [normalRadius]
+  exact ⟨normalRadius/2,hp,hl,normalChart sign c θ _ hc hp hl,normalChart_normal sign c θ _ hc hp hl⟩
+
+theorem normalChart_compat (sign : Fin n → Bool) (c d : ℂ) (θ φ η κ : ℝ)
+    (hc : c ∈ FiniteKinkAtlas.freeBase n) (hd : d ∈ FiniteKinkAtlas.freeBase n)
+    (hη0 : 0 < η) (hκ0 : 0 < κ) (hη : η < normalRadius) (hκ : κ < normalRadius) :
+    Compat (normalChart sign c θ η hc hη0 hη) (normalChart sign d φ κ hd hκ0 hκ) := by
+  have A := normalChart_topology sign c θ η hc hη0 hη
+  have B := normalChart_topology sign d φ κ hd hκ0 hκ
+  exact outside_coordinates_compat sign (normalOutsideCoordinates sign c θ η hη _ A.1 A.2)
+    (normalOutsideCoordinates sign d φ κ hκ _ B.1 B.2)
+
+theorem normal_sheet_coverage (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside n)
+    (hb : (o.1 : ℂ) ∈ FiniteKinkAtlas.freeBase n) (hn : ‖(o.2 : ℂ)‖ = normalRadius) :
+    ∃ θ η (hη0 : 0 < η) (hη : η < normalRadius),
+      FiniteKinkPlumbing.outsideInclusion sign o ∈ (normalChart sign o.1 θ η hb hη0 hη).source := by
+  let η := normalRadius/2
+  have hp : 0 < η := by norm_num [η,normalRadius]
+  have hl : η < normalRadius := by norm_num [η,normalRadius]
+  let θ := SmoothStageLead.argNear 0 (o.2 : ℂ)
+  let u : normalDomain (n := n) o.1 η := ⟨⟨!₂[(0:ℝ),(o.1:ℂ).re,(o.1:ℂ).im,0],by simp⟩,
+    hp,by simpa using hp,hb,by simpa using Real.pi_pos⟩
+  refine ⟨θ,η,hp,hl,?_⟩
+  rw [normalChart,chartFrom_source]
+  refine ⟨u,?_⟩
+  apply congrArg (FiniteKinkPlumbing.outsideInclusion sign)
+  apply Prod.ext <;> apply Subtype.ext
+  · rfl
+  · change (normalRadius - 0) • (Circle.exp (θ+0) : ℂ) = (o.2 : ℂ)
+    simpa only [sub_zero,add_zero,hn] using ThreeStageSmoothAtlas.norm_smul_argAt 0 (o.2 : ℂ)

@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun p => √(p.1.im ^ 2 + lam ‖p.2‖ ^ 2)
+in the target expression
+  HasFDerivAt (fun y => √(((fun x => x.1.im ^ 2) + fun x => ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) x ^ 2) y))
+    ((1 / (2 * √(((fun x => x.1.im ^ 2) + fun x => ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) x ^ 2) q))) •
+      ((2 • q.1.im ^ (2 - 1)) • Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ +
+        (2 • ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q ^ (2 - 1)) • fderiv ℝ ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q))
+    q
+
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+v : ℂ × ℂ
+ha : DifferentiableAt ℝ ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q
+hi : HasFDerivAt (fun p => p.1.im) (Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) q
+hr : q.1.im ^ 2 + lam ‖q.2‖ ^ 2 ≠ 0
+hs :
+  HasFDerivAt (fun y => √(((fun x => x.1.im ^ 2) + fun x => ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) x ^ 2) y))
+    ((1 / (2 * √(((fun x => x.1.im ^ 2) + fun x => ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) x ^ 2) q))) •
+      ((2 • q.1.im ^ (2 - 1)) • Complex.imCLM ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ +
+        (2 • ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q ^ (2 - 1)) • fderiv ℝ ((fun ζ => lam ‖ζ‖) ∘ Prod.snd) q))
+    q
+he : (fun p => √(p.1.im ^ 2 + lam ‖p.2‖ ^ 2)) = fun p => regDepth lam (-p.1.im) p.2
+⊢ (fderiv ℝ (fun p => regDepth lam (-p.1.im) p.2) q) v =
+    (q.1.im * v.1.im + lam ‖q.2‖ * (fderiv ℝ (fun p => lam ‖p.2‖) q) v) / regDepth lam (-q.1.im) q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:47:13: error: don't know how to synthesize implicit argument `x`
+  @DifferentiableAt.hasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun ζ => lam ‖ζ‖) ?m.95
+    (Differentiable.differentiableAt
+      (ContDiff.differentiable (pcj_contDiff_profile_norm hδ hp)
+        (of_eq_true
+          (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))))
+context:
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+⊢ ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:47:13: error: don't know how to synthesize implicit argument `x`
+  @Differentiable.differentiableAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun ζ => lam ‖ζ‖) ?m.95
+    (ContDiff.differentiable (pcj_contDiff_profile_norm hδ hp)
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+context:
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+⊢ ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:47:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_junction/dev/probe/PCJDepthDeriv.lean:45:45: error: unsolved goals
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hp : IsProfile lam δ L κ
+q : ℂ × ℂ
+hW : 0 < regDepth lam (-q.1.im) q.2
+⊢ (q.1.im * (Complex.I, 0).1.im + lam ‖q.2‖ * (fderiv ℝ (fun p => lam ‖p.2‖) q) (Complex.I, 0)) /
+      regDepth lam (-q.1.im) q.2 =
+    q.1.im / regDepth lam (-q.1.im) q.2
+
+exit=1 killed=None peak_rss_kb=4073120 secs=11 run=010-PCJDepthDeriv

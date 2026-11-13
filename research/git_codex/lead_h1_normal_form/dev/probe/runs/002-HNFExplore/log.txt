@@ -1,0 +1,90 @@
+structure Poincare4D.H1.NeatFrontier {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  (U : TopologicalSpace.Opens P) (A : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 5
+fields:
+  Poincare4D.H1.NeatFrontier.ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.H1.NeatFrontier.c : ℝ
+  Poincare4D.H1.NeatFrontier.smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.ρ
+  Poincare4D.H1.NeatFrontier.eq : A = {x | self.c ≤ self.ρ x}
+  Poincare4D.H1.NeatFrontier.regular : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+      self.ρ x = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.ρ x
+  Poincare4D.H1.NeatFrontier.bottom_regular : ∀ (p : P),
+      self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p
+  Poincare4D.H1.NeatFrontier.top_regular : ∀ (u : ↥U),
+      self.ρ ((Poincare4D.ProperCobordism.top ↑U) u) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u
+constructor:
+  Poincare4D.H1.NeatFrontier.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {A : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    (ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) (c : ℝ)
+    (smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) ρ)
+    (eq : A = {x | c ≤ ρ x})
+    (regular :
+      ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+        ρ x = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel ρ x)
+    (bottom_regular :
+      ∀ (p : P),
+        ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p)
+    (top_regular :
+      ∀ (u : ↥U),
+        ρ ((Poincare4D.ProperCobordism.top ↑U) u) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u) :
+    Poincare4D.H1.NeatFrontier U A
+@[reducible] def Poincare4D.H1.Handle.MS : ℕ → Type :=
+fun k => Poincare4D.H1.Handle.Disk k × Poincare4D.H1.Handle.Disk (5 - k)
+def Poincare4D.H1.Handle.modelDomain : Poincare4D.H1.Handle.Placement → (k : ℕ) → Set (Poincare4D.H1.Handle.MS k) :=
+fun p k =>
+  match p with
+  | Poincare4D.H1.Handle.Placement.interior => Set.univ
+  | Poincare4D.H1.Handle.Placement.half s => {w | 0 ≤ Poincare4D.H1.Handle.fc w.2}
+  | Poincare4D.H1.Handle.Placement.mixed s => {w | 0 ≤ Poincare4D.H1.Handle.fc w.1}
+ContMDiffOn.comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {s : Set M} {n : WithTop ℕ∞} {t : Set M'} {g : M' → M''}
+  (hg : ContMDiffOn I' I'' n g t) (hf : ContMDiffOn I I' n f s) (st : s ⊆ f ⁻¹' t) : ContMDiffOn I I'' n (g ∘ f) s
+ContMDiffOn.prodMk.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_11, u_12, u_13} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {s : Set M} {n : WithTop ℕ∞} {f : M → M'} {g : M → N'} (hf : ContMDiffOn I I' n f s)
+  (hg : ContMDiffOn I J' n g s) : ContMDiffOn I (I'.prod J') n (fun x => (f x, g x)) s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFExplore.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffOn.mfderivWithin`
+mfderivWithin_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {s : Set M} {g : M' → M''} {u : Set M'}
+  (hg : MDiffAt[u] g (f x)) (hf : MDiffAt[s] f x) (h : s ⊆ f ⁻¹' u) (hxs : UniqueMDiffAt[s] x) :
+  mfderiv[s] (g ∘ f) x = mfderiv[u] g (f x) ∘SL mfderiv[s] f x
+mfderivWithin_id.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M]
+  [ChartedSpace H M] {s : Set M} {x : M} (hxs : UniqueMDiffAt[s] x) :
+  mfderiv[s] id x = ContinuousLinearMap.id 𝕜 (TangentSpace I x)
+UniqueMDiffOn.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) {M : Type u_4} [TopologicalSpace M]
+  [ChartedSpace H M] (s : Set M) : Prop
+IsOpenMap.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+Real.sqrt_pos.mpr : 0 < ?m.1 → 0 < √?m.1
+Set.MapsTo.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) (t : Set β) : Prop
+
+exit=1 killed=None peak_rss_kb=4053360 secs=5 run=002-HNFExplore

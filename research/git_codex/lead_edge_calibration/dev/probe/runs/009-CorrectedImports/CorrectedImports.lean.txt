@@ -1,0 +1,8 @@
+import EdgeCalibrationTarget
+import Poincare4D.Freedman.Casson.TreeRealization.ActualFiniteCaps
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.cap_trace
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.block_caps_cover
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.block_mem_cap_iff
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.block_outer
+#check Continuous.isClosedMap
+#check Equiv.toHomeomorphOfContinuousClosed

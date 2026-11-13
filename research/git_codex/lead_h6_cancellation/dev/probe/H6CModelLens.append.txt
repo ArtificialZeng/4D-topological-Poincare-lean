@@ -1,0 +1,102 @@
+
+def footQuotient (x : pairAttachingRegion D k) : Quotient (pairSetoid D k) :=
+  (pairHomeomorph D k).symm ⟨D.baseMap (x.val,1),x.property⟩
+
+theorem footQuotient_bottom (x : pairAttachingRegion D k) :
+    (referencePairHomeomorph D k (footQuotient D k x)).val.2 = 0 := by
+  apply (referencePair_base_iff D k _).1
+  change (pairHomeomorph D k ((pairHomeomorph D k).symm _)).val ∈ _
+  rw [Homeomorph.apply_symm_apply]
+  exact ⟨(x.val,1),rfl⟩
+
+def attachingReference (x : pairAttachingRegion D k) : ReferenceBase :=
+  (referenceLensHomeomorph (referencePairHomeomorph D k (footQuotient D k x))).val.1
+
+theorem attachingReference_continuous : Continuous (attachingReference D k) := by
+  have hf : Continuous (footQuotient D k) :=
+    (pairHomeomorph D k).symm.continuous.comp
+      ((D.baseMap.continuous.comp (continuous_subtype_val.prodMk continuous_const)).subtype_mk _)
+  exact continuous_fst.comp (continuous_subtype_val.comp (referenceLensHomeomorph.continuous.comp
+    ((referencePairHomeomorph D k).continuous.comp hf)))
+
+theorem attachingReference_injective : Injective (attachingReference D k) := by
+  intro x y h
+  have hb : referencePairHomeomorph D k (footQuotient D k x) =
+      referencePairHomeomorph D k (footQuotient D k y) := by
+    apply Subtype.ext
+    apply Prod.ext
+    · exact congrArg (fun z : ReferenceBase => z.val) h
+    · rw [footQuotient_bottom,footQuotient_bottom]
+  have hq := (referencePairHomeomorph D k).injective hb
+  have ha := congrArg (fun q => (pairHomeomorph D k q).val) hq
+  simp only [footQuotient,Homeomorph.apply_symm_apply] at ha
+  exact Subtype.ext (Prod.mk.inj (D.base_embedding.injective ha)).1
+
+theorem attachingReference_surjective : Surjective (attachingReference D k) := by
+  intro z
+  let p : ReferenceBody := referenceLensHomeomorph.symm ⟨(z,0),le_rfl,φstd_nonneg z.val⟩
+  let q := (referencePairHomeomorph D k).symm p
+  have ht : (referencePairHomeomorph D k q).val.2 = 0 := by
+    rw [show referencePairHomeomorph D k q = p from Homeomorph.apply_symm_apply _ _]
+    rfl
+  obtain ⟨b,hb⟩ := (referencePair_base_iff D k q).2 ht
+  have hbmem : D.baseMap b ∈ pairCarrier D k := by rw [hb]; exact (pairHomeomorph D k q).property
+  have hb1 := (pair_base_top_off_side D k b hbmem).1
+  let x : pairAttachingRegion D k := ⟨b.1,by
+    change D.baseMap (b.1,1) ∈ pairCarrier D k
+    simpa only [← hb1] using hbmem⟩
+  have hx : footQuotient D k x = q := by
+    apply (pairHomeomorph D k).injective
+    change (pairHomeomorph D k ((pairHomeomorph D k).symm _)) = _
+    rw [Homeomorph.apply_symm_apply]
+    apply Subtype.ext
+    simpa only [x,← hb1] using hb
+  refine ⟨x,?_⟩
+  change (referenceLensHomeomorph (referencePairHomeomorph D k (footQuotient D k x))).val.1 = z
+  rw [hx,show referencePairHomeomorph D k q = p from Homeomorph.apply_symm_apply _ _]
+  change (referenceLensHomeomorph (referenceLensHomeomorph.symm _)).val.1 = _
+  rw [Homeomorph.apply_symm_apply]
+
+def attachingHomeomorph : pairAttachingRegion D k ≃ₜ ReferenceBase := by
+  letI : CompactSpace Z.lower := isCompact_iff_compactSpace.mp Z.lower_compact
+  letI : CompactSpace (pairAttachingRegion D k) :=
+    isCompact_iff_compactSpace.mp (pairAttachingRegion_closed D k).isCompact
+  exact (attachingReference_continuous D k).homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective (attachingReference D k)
+      ⟨attachingReference_injective D k,attachingReference_surjective D k⟩)
+
+def actualLensHeight : C(pairAttachingRegion D k,ℝ) :=
+  ⟨fun x => φstd (attachingHomeomorph D k x).val,
+    continuous_φstd.comp (continuous_subtype_val.comp (attachingHomeomorph D k).continuous)⟩
+
+def actualLensBaseChange : ReferenceLens ≃ₜ PairLens D k (actualLensHeight D k) where
+  toFun p := ⟨((attachingHomeomorph D k).symm p.val.1,p.val.2),p.property.1,by
+    change p.val.2 ≤ φstd (attachingHomeomorph D k ((attachingHomeomorph D k).symm p.val.1)).val
+    rw [Homeomorph.apply_symm_apply]; exact p.property.2⟩
+  invFun p := ⟨(attachingHomeomorph D k p.val.1,p.val.2),p.property⟩
+  left_inv p := by
+    apply Subtype.ext
+    exact Prod.ext ((attachingHomeomorph D k).apply_symm_apply _) rfl
+  right_inv p := by
+    apply Subtype.ext
+    exact Prod.ext ((attachingHomeomorph D k).symm_apply_apply _) rfl
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact ((attachingHomeomorph D k).symm.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+      (continuous_snd.comp continuous_subtype_val)
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact ((attachingHomeomorph D k).continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+      (continuous_snd.comp continuous_subtype_val)
+
+def actualPairLensHomeomorph : Quotient (pairSetoid D k) ≃ₜ PairLens D k (actualLensHeight D k) :=
+  (referencePairHomeomorph D k).trans (referenceLensHomeomorph.trans (actualLensBaseChange D k))
+
+theorem actualPairLensHomeomorph_rel (x : pairAttachingRegion D k) :
+    actualPairLensHomeomorph D k (footQuotient D k x) =
+      ⟨(x,0),le_rfl,φstd_nonneg (attachingHomeomorph D k x).val⟩ := by
+  apply Subtype.ext
+  apply Prod.ext
+  · change (attachingHomeomorph D k).symm (attachingReference D k x) = x
+    exact (attachingHomeomorph D k).symm_apply_apply x
+  · exact footQuotient_bottom D k x

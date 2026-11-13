@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:17:58: error: unsolved goals
+he : ModelWithCorners.boundary P = ModelWithCorners.boundary P
+h0 : ⊥ = 0
+h1 : ⊤ = 1
+p : ↑unitInterval × ↑Sphere3
+⊢ p ∈ univ.prod ∅ ∨ p ∈ {0, 1}.prod univ ↔ p.1 = 0 ∨ p.1 = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:24:40: warning: This simp argument is unused:
+  Set.mem_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [baseBoundary, boundary_Icc, h0, h1, ModelWithCorners.Boundaryless.boundary_eq_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:83:2: error: 'change' tactic failed, pattern
+  ↑x = ↑(sideHomeo (sideHomeo.symm x))
+is not definitionally equal to target
+  ↑x = ((Sum.elim (fun p => ((0, p.2), p.1)) fun p => ((1, p.2), p.1)) ∘ ⇑sideDiffeomorph.symm) x
+
+exit=1 killed=None peak_rss_kb=3910528 secs=9 run=034-TriadR5CylinderSide

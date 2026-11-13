@@ -1,0 +1,108 @@
+theorem plumbing_reverse_transition (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (hσ : |σ|<portRadius-normalRadius) (hη : 0<η) :
+    ContDiffOn ℝ ∞ ((𝓡∂ 4) ∘ ((blockPatch sign (some (k,b))).half.symm ≫ₕ plumbingChart sign k σ η α β hσ hη) ∘ (𝓡∂ 4).symm)
+      ((𝓡∂ 4).symm ⁻¹' ((blockPatch sign (some (k,b))).half.symm ≫ₕ plumbingChart sign k σ η α β hσ hη).source ∩ range (𝓡∂ 4)) := by
+  let e := plumbingChart sign k σ η α β hσ hη
+  let C := (blockPatch sign (some (k,b))).half
+  let S := (𝓡∂ 4).symm ⁻¹' (C.symm ≫ₕ e).source ∩ range (𝓡∂ 4)
+  have info (y : E4) (hy : y∈S) :
+      ((𝓡∂ 4) ∘ (C.symm ≫ₕ e) ∘ (𝓡∂ 4).symm) y=plumbingDiskG sign k b α β y ∧
+      ContDiffAt ℝ ∞ (plumbingDiskG sign k b α β) y := by
+    have hu := hy.1
+    rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hu
+    have hyv : ((𝓡∂ 4).symm y).val=y := (𝓡∂ 4).right_inv hy.2
+    obtain ⟨p,hp⟩ := (blockPatch sign (some (k,b))).half_target_mem hu.1
+    have hex : C.symm ((𝓡∂ 4).symm y)=(blockPatch sign (some (k,b))).map p := by
+      rw [hp]
+      exact (blockPatch sign (some (k,b))).half_symm_apply p
+    have hs := hu.2
+    rw [hex,plumbingChart_source] at hs
+    obtain ⟨u,he⟩ := hs
+    have hcol := plumbing_disk_collision sign k b σ η α β u p he
+    have hnb := blockPatch_source_interior sign (some (k,b)) (C.map_target hu.1)
+    rw [hex,← he] at hnb
+    have hpos := plumbing_positive_of_interior sign k σ η α β hσ hη u hnb
+    have hyexp : y=expMap (ambientEquiv p.val) := by
+      calc y=((𝓡∂ 4).symm y).val := hyv.symm
+        _=(InteriorHalfSpace.modelChart (ambientEquiv p.val)).val := congrArg Subtype.val hp
+        _=expMap (ambientEquiv p.val) := ThreeStageSmoothAtlas.modelChart_val _
+    have hpraw : ambientEquiv.symm (logMap y)=p.val := by
+      rw [hyexp,SmoothStageLead.AmbientPatch.logMap_expMap,ContinuousLinearEquiv.symm_apply_apply]
+    have hval : plumbingDiskG sign k b α β y=u.val.val := by
+      unfold plumbingDiskG
+      rw [hpraw,hcol.2]
+      exact plumbingGE_FE σ η α β u
+    refine ⟨?_,?_⟩
+    · change (e (C.symm ((𝓡∂ 4).symm y))).val=_
+      rw [hex,← he,plumbingChart_apply]
+      exact hval.symm
+    · have hz1 : (plumbingCoord α β u).1≠0 := norm_pos_iff.mp (by rw [(plumbingCoord_norms σ η α β u).1];exact u.property.2.2.2.2.1)
+      have hz2 : (plumbingCoord α β u).2≠0 := norm_pos_iff.mp (by rw [(plumbingCoord_norms σ η α β u).2];exact u.property.2.2.2.2.2.2.1)
+      have ha := polar_slit u.property.2.2.2.2.1 (by simpa using u.property.2.2.1)
+      have hb := polar_slit u.property.2.2.2.2.2.2.1 (by simpa using u.property.2.2.2.1)
+      have hD : 0<(collarRadialInv ‖(plumbingCoord α β u).1‖ ‖(plumbingCoord α β u).2‖).2 := by
+        rw [(plumbingCoord_norms σ η α β u).1,(plumbingCoord_norms σ η α β u).2,ThreeStageSmoothAtlas.collarRadialInv_radius]
+        exact hpos
+      have hG := plumbingGE_smooth α β (plumbingCoord α β u) hz1 hz2 ha hb hD
+      have hraw : ThreeStageSmoothAtlas.patchCoord sign (k,b) (ambientEquiv.symm (logMap y))=plumbingCoord α β u := by
+        rw [hpraw];exact hcol.2
+      rw [← hraw] at hG
+      have hP : ContDiff ℝ ∞ (ThreeStageSmoothAtlas.patchCoord sign (k,b)) := by
+        unfold ThreeStageSmoothAtlas.patchCoord
+        fun_prop
+      exact hG.comp y (hP.contDiffAt.comp y ((diskPortCoordinates sign (k,b)).smooth_inverse y hu.1 hy.2))
+  have hs : ContDiffOn ℝ ∞ (plumbingDiskG sign k b α β) S := fun y hy => (info y hy).2.contDiffWithinAt
+  exact hs.congr (fun y hy => (info y hy).1)
+
+theorem plumbingChart_disk_compat (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (hσ : |σ|<portRadius-normalRadius) (hη : 0<η) :
+    SmoothStageLead.Compat (plumbingChart sign k σ η α β hσ hη) (blockPatch sign (some (k,b))).half := by
+  refine mem_groupoid_of_pregroupoid.mpr ⟨plumbing_forward_transition sign k b σ η α β hσ hη,?_⟩
+  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,OpenPartialHomeomorph.symm_symm]
+  exact plumbing_reverse_transition sign k b σ η α β hσ hη
+
+theorem plumbing_diskSource_of_radius (sign : Fin n → Bool) (k : Fin n) (b : Bool) (σ η α β : ℝ)
+    (u : plumbingDomain σ η)
+    (h : if b then collarRadius1 (u.val.val 0) (u.val.val 1)<normalRadius else collarRadius2 (u.val.val 0) (u.val.val 1)<normalRadius) :
+    ThreeStageSmoothAtlas.diskPoint sign (k,b) (plumbingLocal sign k σ η α β u)∈ThreeStageSmoothAtlas.diskSource (k,b) := by
+  constructor
+  · exact lt_of_le_of_lt (ThreeStageSmoothAtlas.diskPoint_dist sign (k,b) _) (by norm_num [portRadius])
+  · unfold ThreeStageSmoothAtlas.diskPoint
+    dsimp only [plumbingLocal]
+    rw [Homeomorph.apply_symm_apply]
+    cases b
+    · change ‖(plumbingCoord α β u).2‖<normalRadius
+      rw [(plumbingCoord_norms σ η α β u).2]
+      exact h
+    · change ‖KinkyPlumbing.planeTwist (sign k) (plumbingCoord α β u).1‖<normalRadius
+      rw [ThreeStageSmoothAtlas.norm_planeTwist,(plumbingCoord_norms σ η α β u).1]
+      exact h
+
+theorem plumbingChart_good (sign : Fin n → Bool) (k : Fin n) (σ η α β : ℝ)
+    (hσ : |σ|<portRadius-normalRadius) (hη : 0<η) : GoodChart sign (plumbingChart sign k σ η α β hσ hη) := by
+  refine ⟨plumbingChart_reads sign k σ η α β hσ hη,fun i => SmoothStageLead.compat_of_local ?_⟩
+  intro y hy
+  let e := plumbingChart sign k σ η α β hσ hη
+  rw [OpenPartialHomeomorph.trans_source,OpenPartialHomeomorph.symm_source] at hy
+  have hx := e.map_target hy.1
+  rw [plumbingChart_source] at hx
+  obtain ⟨u,he⟩ := hx
+  have hnb := blockPatch_source_interior sign i hy.2
+  rw [← he] at hnb
+  have hp := plumbing_positive_of_interior sign k σ η α β hσ hη u hnb
+  have hr := plumbing_positive_interior hp (u.val.val 1)
+  have key (b : Bool) (hb : if b then collarRadius1 (u.val.val 0) (u.val.val 1)<normalRadius else collarRadius2 (u.val.val 0) (u.val.val 1)<normalRadius) :
+      e.symm y∈(blockPatch sign (some (k,b))).half.source := by
+    rw [← he,SmoothStageLead.AmbientPatch.half_source]
+    let q := plumbingLocal sign k σ η α β u
+    let p : ThreeStageSmoothAtlas.diskSource (k,b) := ⟨ThreeStageSmoothAtlas.diskPoint sign (k,b) q,plumbing_diskSource_of_radius sign k b σ η α β u hb⟩
+    exact ⟨p,ThreeStageSmoothAtlas.diskChart_diskPoint sign (k,b) q p.property⟩
+  rcases hr with hr|hr
+  · exact ⟨(blockPatch sign (some (k,true))).half,key true hr,plumbingChart_disk_compat sign k true σ η α β hσ hη,blockPatch_compat sign (some (k,true)) i⟩
+  · exact ⟨(blockPatch sign (some (k,false))).half,key false hr,plumbingChart_disk_compat sign k false σ η α β hσ hη,blockPatch_compat sign (some (k,false)) i⟩
+
+theorem a1_plumbing : A1Plumbing := by
+  intro n sign k σ α β hσ
+  have hp : (0:ℝ)<1/32 := by norm_num
+  exact ⟨1/32,hp,plumbingChart sign k σ _ α β hσ hp,(plumbingChart_topology sign k σ _ α β hσ hp).1,
+    (plumbingChart_topology sign k σ _ α β hσ hp).2,plumbingChart_good sign k σ _ α β hσ hp⟩

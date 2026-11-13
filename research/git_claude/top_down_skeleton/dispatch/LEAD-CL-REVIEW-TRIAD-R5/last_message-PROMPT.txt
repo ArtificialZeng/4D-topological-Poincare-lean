@@ -1,0 +1,23 @@
+**Overall verdict: PASS_WITH_SCOPE.** R5 is a usable base for restating the §10 export, with two scope notes and two minor fixes. The original theorem `poincare_4d_topological` is still INCOMPLETE.
+
+| # | Verdict | Main point |
+|---|---|---|
+| 1 | **PASS_WITH_SCOPE** | I found no field an honest chunk cannot satisfy and could not derive `False`. **S1:** a chunk fits only after reshaping. Freedman's lower and upper faces meet along a 3-manifold Σ, but R5 faces never meet (**COMPILED**). So Σ must be opened into a thin Σ × I side, and the two ridges lying inside the faces must be rounded. The R5 triad is then a collar-equivalent copy of the chunk, not the chunk itself. **S2:** every R5 triad has a nonempty side, and both faces have nonempty boundary (**COMPILED**). That holds for every §10 block, chunk and slab (**ARGUED**). It rules out cobordisms whose faces are closed manifolds. |
+| 2 | **PASS** (**ARGUED**) | The corner relaxation from D1 is unchanged, and near the handles an R5 triad looks exactly like an R4 one. The new side conditions (attaching maps avoid the side; side collars agree across stages) can be met with collars chosen away from the attaching images. There is still no sided instance with handles; the package's only instance has none. |
+| 3 | **PASS** | Homology relative to the lower face alone is exactly Freedman's pair (B_i, ∂⁻B_i): Spec 2/3, p.444, F:3611–3621. Related text: p.441 F:3510 and p.445 F:3663–3680. A compiled vertical collapse shows lower ∪ side retracts onto lower, so relative to lower ∪ side gives the same groups. Lower-only is the safer choice for the map into (W_i, ∂⁻W_i), because the side may sit in the upper part. |
+| 4 | **PASS_WITH_SCOPE** | All five items of the export review's required change 1 are present: corner relaxation kept, product side, corners only where the side meets a face, compact faces with boundary, and handles attached away from the side. `REVIEW.md` lists the fields an R5-based export would read. That review's changes 2 (smoothness of the map into `W U`) and 3 (chunk identity up to collar equivalence) are still owed by the export. S1 makes change 3 necessary. |
+
+**Required changes:**
+1. **Export wording (S1):** state chunk identity and face matching up to collar/slab equivalence.
+2. **Scope label (S2):** record R5 as a sided §10 contract, not a general triad contract.
+3. **Minor (M1):** add a `product_bottom` field, because the side product is not required to be the identity on its base. The export needs this before H6 compares side coordinates across chunks.
+4. **Minor (M2), optional:** add a lemma linking `initialSide` to `Filtration.initialProduct`.
+5. **Recommended:** build a sided instance with a cancelling pair, which would turn Q2 from argued into compiled.
+
+**Compiled checks:** in `source/RevT5Checks.lean`, official build `build/RevT5Checks-001.json` (exit 0, only the three standard axioms, no `sorry`). They are `faces_never_meet`, `lower_edge_nonempty`, `upper_edge_nonempty`, `lower_compact`, and the collapse lemmas. The target's freeze hash and `FILES.sha256` both match the files on disk.
+
+Files are in `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_triad_r5/`:
+- REVIEW.md
+- HANDOFF.md — /Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_triad_r5/HANDOFF.md
+
+[cost_usd=1.5385538 is_error=False]

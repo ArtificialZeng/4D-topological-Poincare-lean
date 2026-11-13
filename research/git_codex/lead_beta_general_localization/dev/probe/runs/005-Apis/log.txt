@@ -1,0 +1,22 @@
+IsProperMap.isCompact_preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (h : IsProperMap f) {K : Set Y} (hK : IsCompact K) : IsCompact (f ⁻¹' K)
+IsProperMap.restrictPreimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} (H : IsProperMap f) (s : Set β) : IsProperMap (s.restrictPreimage f)
+IsProperMap.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Y} {g : Y → Z} (hg : IsProperMap g) (hf : IsProperMap f) : IsProperMap (g ∘ f)
+LocallyFinite.preimage_continuous.{u_1, u_4, u_5} {ι : Type u_1} {X : Type u_4} {Y : Type u_5} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : ι → Set X} {g : Y → X} (hf : LocallyFinite f) (hg : Continuous g) :
+  LocallyFinite fun x => g ⁻¹' f x
+Poincare4D.AnnularLayers.paste_closed {X Y ι : Type} [TopologicalSpace X] [TopologicalSpace Y] (R : ι → Set X)
+  (S : ι → Set Y) (hR : ∀ (i : ι), IsClosed (R i)) (hS : ∀ (i : ι), IsClosed (S i)) (cR : ⋃ i, R i = Set.univ)
+  (cS : ⋃ i, S i = Set.univ) (lR : LocallyFinite R) (lS : LocallyFinite S) (e : (i : ι) → ↑(R i) ≃ₜ ↑(S i))
+  (agree : ∀ (i j : ι) (x : X) (hi : x ∈ R i) (hj : x ∈ R j), ↑((e i) ⟨x, hi⟩) = ↑((e j) ⟨x, hj⟩))
+  (reflect : ∀ (i j : ι) (x : ↑(R i)), ↑((e i) x) ∈ S j → ↑x ∈ R j) : ∃ H, ∀ (i : ι) (x : ↑(R i)), H ↑x = ↑((e i) x)
+Poincare4D.AnnularLayers.scalarBandCover_exists {Y : Type} [MetricSpace Y] [CompactSpace Y] (V : Set Y) (hV : IsOpen V)
+  (N : Set Y) (hN : N.Countable) : Nonempty (Poincare4D.AnnularLayers.ScalarBandCover V N)
+Homeomorph.isProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+  IsProperMap ⇑e
+Homeomorph.sets.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {t : Set Y} (h : X ≃ₜ Y) (h_eq : s = ⇑h ⁻¹' t) : ↑s ≃ₜ ↑t
+
+exit=0 killed=None peak_rss_kb=3985072 secs=4 run=005-Apis

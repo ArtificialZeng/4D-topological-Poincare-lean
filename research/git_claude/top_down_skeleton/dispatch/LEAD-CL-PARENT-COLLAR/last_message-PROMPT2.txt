@@ -1,0 +1,30 @@
+I redesigned the junction cone so it is injective in the model and in float tests for both signs, and froze the revised statements. The full junction injectivity proof (item 3) is not done: I estimate 1050–1600 lines, so I wrote a step-by-step plan for Codex instead. All four new official builds exit 0, and the original theorem is still incomplete.
+
+**1. Redesign, float tests and the model lemma — done.**
+- **The fix:** inside each junction box, the local collar's base radius is lowered by `jCut η₀ X · (D̃ − D)`. `jCut` is a smooth cutoff equal to 1 for `|X| ≤ η₀/2` and 0 for `|X| ≥ η₀`. The radial jump then carries the same regularised depth `D̃` as the cone width, which removes the sign change the review found.
+- **What stays the same:** the normal radius still uses the true depth, so the boundary is still read exactly at depth zero, and both phases are unchanged. On the closed core `D̃ = D`, so the depth-zero trace is still the original `explicitAttachMap`.
+- **Float tests (evidence, not proof),** in `dev/num/jcone2*.py` with outputs beside them:
+  - Revision 1 reproduces the review: for the positive sign the Jacobian changes sign and Newton search finds 87 distinct points with the same image.
+  - Revision 2, both signs and both junctions: the Jacobian sign is constant on every sampled point, including across the cutoff region and slightly above depth zero, and no colliding pairs were found.
+  - This holds for profile Lipschitz constants up to about 2 and `κ/η₀` up to 0.5.
+- **Lean (`PCollConeModel-001`, exit 0):** `coneModel_strictAnti` proves the model radial row is strictly decreasing for both signs and every depth, without derivatives. `coneModel2_injective` gives the 2D version, and `coneModel_separates_review_pair` separates the review's colliding pair.
+
+**2. Revised statements — done (`PCollStatementsR2-001`, exit 0; hash in `STATEMENT_FREEZE_R2.sha256`).**
+- **Junction target:** `η₀` and the threshold `c` are now chosen before the tube radius and the profile. It asks for injectivity and an invertible derivative only on the parent side `Im x ≤ 0`, and smoothness on the whole box.
+- **`ParentCollarR2`:** the profile bound `κ` is now its own field, constrained only by `ε + κ ≤ η₀`. The A2 target now asks for collars of arbitrarily small width, and the plug is restated for the new structure.
+- **Unchanged:** the three accepted theorems need no re-proof, because the corner map they are about did not change. The audit re-checks them against their original statements.
+- **Checks on the new formula (`PCollR2Sanity-001`, exit 0):** `jPolarR2_core` shows it equals the old `jPolarC` on the core for every profile. `jLocalR2_far` shows it is literally the old local collar outside the box.
+- **Revision-1 file:** not edited.
+
+**3. Full junction injectivity — not proved.** `PLAN_R2.md` §3 splits it into five steps, J0–J4, with sizes, who can do each, and which existing lemmas to reuse. What remains is choosing the constants; the review's obstruction no longer appears in the model or in the float tests.
+
+**4. Audit, report, handoff — done (`PCollAuditR2-001`, exit 0).**
+- The audit checks both freeze hashes and finds only the three standard axioms.
+- The 8 open targets have no proofs, and nothing constructs a `ParentCollar` or `ParentCollarR2`. Three of them are the revision-1 targets, now marked superseded.
+- I added an erratum to `PLAN.md` §5: its claim that the new junction terms were small errors was wrong.
+
+No official build failed; two probes failed in this revision.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_parent_collar/HANDOFF.md`
+
+[cost_usd=9.951131599999998 is_error=False]

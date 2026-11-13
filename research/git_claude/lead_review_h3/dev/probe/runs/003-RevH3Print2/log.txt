@@ -1,0 +1,59 @@
+structure Poincare4D.Section10Skeleton.TowerFamily {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (S : Set ↑(W U)) : Type
+number of parameters: 4
+fields:
+  Poincare4D.Section10Skeleton.TowerFamily.count : ℕ
+  Poincare4D.Section10Skeleton.TowerFamily.tree : Fin self.count → FiniteBranchingPlumbingTower.LevelTree
+  Poincare4D.Section10Skeleton.TowerFamily.tower : (j : Fin self.count) → Consumers.TowerIn (↑S) (self.tree j) 5
+  Poincare4D.Section10Skeleton.TowerFamily.disjoint : Pairwise fun i j =>
+      Disjoint (Set.range (self.tower i).e) (Set.range (self.tower j).e)
+constructor:
+  Poincare4D.Section10Skeleton.TowerFamily.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    {S : Set ↑(W U)} (count : ℕ) (tree : Fin count → FiniteBranchingPlumbingTower.LevelTree)
+    (tower : (j : Fin count) → Consumers.TowerIn (↑S) (tree j) 5)
+    (disjoint : Pairwise fun i j => Disjoint (Set.range (tower i).e) (Set.range (tower j).e)) : TowerFamily S
+def Poincare4D.Section10Skeleton.Pi1Negligible : {X : Type} → [TopologicalSpace X] → Set X → Prop :=
+fun {X} [TopologicalSpace X] A => Pi1Iso Aᶜ Set.univ ⋯
+def Poincare4D.Section10SkeletonR2.XSystemR2.ascendingCarrier : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : RelTriad U} →
+          {Q : Relative23 Z} →
+            {K : Section10SkeletonR2.KFamilyR2 U} →
+              {i : ℕ} →
+                {S : Set ↑(W U)} →
+                  Section10SkeletonR2.XSystemR2 Q K i S → Section10SkeletonR2.AIndexR2 Q K i → Set ↑S :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} {Q} {K} {i} {S} F a => Set.range ⇑(F.ascending a)
+def Poincare4D.Section10SkeletonR2.XSystemR2.mainSection : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : RelTriad U} →
+          {Q : Relative23 Z} →
+            {K : Section10SkeletonR2.KFamilyR2 U} →
+              {i : ℕ} →
+                {S : Set ↑(W U)} →
+                  (F : Section10SkeletonR2.XSystemR2 Q K i S) →
+                    (a : Section10SkeletonR2.AIndexR2 Q K i) → Set (F.domain a) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} {Q} {K} {i} {S} F x =>
+  match x with
+  | Sum.inl val => Set.univ
+  | Sum.inr (Sum.inl c) => K.mainPlus i c
+  | Sum.inr (Sum.inr c) => K.mainMinus (i + 1) c
+def Poincare4D.Section10SkeletonR2.SignedIntersectionsR2.intersectionMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {Z : RelTriad U} →
+          {Q : Relative23 Z} →
+            {K : Section10SkeletonR2.KFamilyR2 U} →
+              {i : ℕ} →
+                {S : Set ↑(W U)} →
+                  {F : Section10SkeletonR2.XSystemR2 Q K i S} →
+                    Section10SkeletonR2.SignedIntersectionsR2 F →
+                      (Fin Q.three → ℤ) →ₗ[ℤ] Section10SkeletonR2.AIndexR2 Q K i → ℤ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {Z} {Q} {K} {i} {S} {F} q =>
+  LinearMap.pi fun a => ∑ k, q.entry k a • LinearMap.proj k
+
+exit=0 killed=None peak_rss_kb=4261968 secs=6 run=003-RevH3Print2

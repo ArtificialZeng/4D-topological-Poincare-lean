@@ -1,0 +1,105 @@
+import SSLeafPow
+import SSLeafCrossing
+import SSLeafFields
+
+noncomputable section
+set_option autoImplicit false
+open Set Topology
+open scoped ContDiff
+namespace Poincare4D.SSRimCharts
+open SmoothStageLead
+open FiniteBranchingPlumbingTower (LevelTree)
+open PlacementContractR3 (Stage)
+open GlobalSelfPlumbing (Ambient)
+variable {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m}
+
+/-- The ambient open restrictions in addition to the model and phase window. -/
+def rimExtra (C : SeamCollar B s) (θ : ℝ) : Set Ambient :=
+  {q | s.delta - C.ε < ‖q.2‖ ∧ q.2 * (Circle.exp (-θ) : ℂ) ∈ Complex.slitPlane}
+
+def rimSrc (C : SeamCollar B s) (τ θ : ℝ) : Set Ambient :=
+  (seamModel s.delta C.ε ∩ phaseWindow τ) ∩ rimExtra C θ
+
+theorem rimSrc_model (C : SeamCollar B s) (τ θ : ℝ) :
+    rimSrc C τ θ ⊆ seamModel s.delta C.ε ∩ phaseWindow τ := fun _ h => h.1
+
+theorem isOpen_rimExtra (C : SeamCollar B s) (θ : ℝ) : IsOpen (rimExtra C θ) := by
+  change IsOpen ({q : Ambient | s.delta - C.ε < ‖q.2‖} ∩
+    ((fun q : Ambient => q.2 * (Circle.exp (-θ) : ℂ)) ⁻¹' Complex.slitPlane))
+  exact (isOpen_lt continuous_const (by fun_prop)).inter
+    (Complex.isOpen_slitPlane.preimage (by fun_prop))
+
+theorem rimSrc_relative_open (C : SeamCollar B s) (τ θ : ℝ) :
+    IsOpen {q : (seamModel s.delta C.ε ∩ phaseWindow τ : Set Ambient) | (q : Ambient) ∈ rimSrc C τ θ} := by
+  have he : {q : (seamModel s.delta C.ε ∩ phaseWindow τ : Set Ambient) | (q : Ambient) ∈ rimSrc C τ θ} =
+      Subtype.val ⁻¹' rimExtra C θ := by
+    ext q; exact and_iff_right q.property
+  rw [he]
+  exact (isOpen_rimExtra C θ).preimage continuous_subtype_val
+
+def rimMap (C : SeamCollar B s) (τ θ : ℝ) (q : rimSrc C τ θ) : Stage T m := C.Γ q
+
+theorem rimMap_openEmbedding (C : SeamCollar B s) (τ θ : ℝ) :
+    IsOpenEmbedding (rimMap C τ θ) :=
+  (C.emb τ).comp (IsOpenEmbedding.inclusion (rimSrc_model C τ θ) (rimSrc_relative_open C τ θ))
+
+theorem rimSrc_covers_rim (C : SeamCollar B s) {q : Ambient}
+    (hq : q ∈ seamModel s.delta C.ε) (hz : ‖q.2‖ = s.delta) :
+    q ∈ rimSrc C q.1.re q.2.arg := by
+  have hd : 0 < s.delta := lt_trans C.ε_pos C.ε_lt
+  refine ⟨⟨hq, ?_⟩, ?_, SSLeafFields.rotate_mem_slitPlane ?_⟩
+  · change |q.1.re - q.1.re| < 1 / 4
+    norm_num
+  · change s.delta - C.ε < ‖q.2‖
+    rw [hz]; linarith [C.ε_pos]
+  · exact norm_pos_iff.mp (hz ▸ hd)
+
+theorem rimSrc_normal_ne_zero (C : SeamCollar B s) {τ θ : ℝ} {q : Ambient}
+    (hq : q ∈ rimSrc C τ θ) : q.2 ≠ 0 := by
+  have hp : 0 < ‖q.2‖ := lt_trans (sub_pos.mpr C.ε_lt) hq.2.1
+  exact norm_pos_iff.mp hp
+
+theorem continuousOn_argNear (θ : ℝ) :
+    ContinuousOn (argNear θ) {z | z * (Circle.exp (-θ) : ℂ) ∈ Complex.slitPlane} := by
+  intro z hz
+  have hc : ContinuousAt (fun z : ℂ => z * (Circle.exp (-θ) : ℂ)) z := by fun_prop
+  change ContinuousWithinAt (fun z : ℂ => θ + Complex.arg (z * (Circle.exp (-θ) : ℂ))) _ z
+  exact (continuousAt_const.add ((Complex.continuousAt_arg hz).comp hc)).continuousWithinAt
+
+/-- The proposed inverse normal coordinate, before reconstructing polar coordinates. -/
+def inverseNormal (h : H4) : ℂ :=
+  -SSLeafPow.pow32 ((h.val 0 : ℂ) + (h.val 2 : ℂ) * Complex.I) *
+    Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * Complex.I)
+
+@[fun_prop] theorem continuous_inverseNormal : Continuous inverseNormal := by
+  have hw : Continuous (fun h : H4 => (h.val 0 : ℂ) + (h.val 2 : ℂ) * Complex.I) := by fun_prop
+  have hp : Continuous (fun h : H4 => SSLeafPow.pow32 ((h.val 0 : ℂ) + (h.val 2 : ℂ) * Complex.I)) := by
+    apply continuous_iff_continuousAt.mpr
+    intro h
+    apply (SSLeafPow.continuousAt_pow32 ?_).comp hw.continuousAt
+    change 0 ≤ ((h.val 0 : ℂ) + (h.val 2 : ℂ) * Complex.I).re
+    simpa using h.property
+  exact hp.neg.mul continuous_const
+
+/-- The proposed inverse expressed entirely in the two complex model coordinates. -/
+def inverseModel (δ : ℝ) (h : H4) : Ambient :=
+  ((h.val 1 : ℂ) + ((inverseNormal h).im : ℂ) * Complex.I,
+    ((δ + (inverseNormal h).re : ℝ) : ℂ) * Complex.exp ((h.val 3 : ℂ) * Complex.I))
+
+@[fun_prop] theorem continuous_inverseModel (δ : ℝ) : Continuous (inverseModel δ) := by
+  have hn := continuous_inverseNormal
+  unfold inverseModel
+  fun_prop
+
+/-- Continuity of the Stage-valued inverse on any verified target.
+Target membership is an explicit hypothesis; this is not a chart construction. -/
+theorem continuousOn_inverse (C : SeamCollar B s) (τ : ℝ) (U : Set H4)
+    (hU : MapsTo (inverseModel s.delta) U (seamModel s.delta C.ε ∩ phaseWindow τ)) :
+    ContinuousOn (fun h => C.Γ (inverseModel s.delta h)) U := by
+  let f : U → (seamModel s.delta C.ε ∩ phaseWindow τ : Set Ambient) :=
+    fun h => ⟨inverseModel s.delta h, hU h.property⟩
+  have hf : Continuous f := ((continuous_inverseModel s.delta).comp continuous_subtype_val).subtype_mk _
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact (C.emb τ).continuous.comp hf
+
+end Poincare4D.SSRimCharts

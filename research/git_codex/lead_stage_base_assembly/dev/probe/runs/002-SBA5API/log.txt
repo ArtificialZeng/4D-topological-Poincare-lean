@@ -1,0 +1,18 @@
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : Topology.IsOpenEmbedding f) [Nonempty X] : OpenPartialHomeomorph X Y
+OpenPartialHomeomorph.subtypeRestr.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) {s : TopologicalSpace.Opens X} (hs : Nonempty ↥s) : OpenPartialHomeomorph (↥s) Y
+OpenPartialHomeomorph.restr.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : OpenPartialHomeomorph X Y
+OpenPartialHomeomorph.trans.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  OpenPartialHomeomorph X Z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5API.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.PlacementContractR3.isEmbedding_blockIn`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5API.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.FiniteKinkPlumbing.outsideInclusion_injective`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5API.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.FiniteKinkPlumbing.isEmbedding_outsideInclusion`
+Poincare4D.FiniteOuterCoordinates.circleCoordinate (n : ℕ) :
+  ↑(Metric.sphere 0 (Poincare4D.FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+Poincare4D.SmoothStageLead.Compat.{u_1} {X : Type u_1} [TopologicalSpace X]
+  (e e' : OpenPartialHomeomorph X Poincare4D.SmoothStageLead.H4) : Prop
+
+exit=1 killed=None peak_rss_kb=4082448 secs=10 run=002-SBA5API

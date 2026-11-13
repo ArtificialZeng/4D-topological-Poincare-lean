@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:14:64: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:13:98: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+a : FiniteKinkPorts.Label n
+⊢ Continuous
+    (let __LinearMap := ↑(portMap sign a);
+      { toLinearMap := __LinearMap, invFun := sorry, left_inv := ⋯, right_inv := ⋯ }).invFun
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:70:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+j : Bool
+q : Ambient
+τ₀ : ℝ
+hq : q ∈ localNeg sign k j T.coordinates τ₀
+a✝ : (-q.1.im) ^ 2 + T.coordinates.lam ‖q.2‖ ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:90:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hq : q ∈ localPhaseNeg (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε T.coordinates.η τ₀
+a✝ : (-q.1.im) ^ 2 + T.coordinates.lam ‖q.2‖ ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:98:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hq : q ∈ localPhaseNeg (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε T.coordinates.η τ₀
+hreg : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hm : collarRealR (sign k) T.coordinates.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+he : pieceMap T.coordinates N q = localPoint sign k T.coordinates.lam q hm
+p : GlobalSelfPlumbing.LocalPatch (sign k) :=
+  (homeo sign k).symm ⟨collarRealR (sign k) T.coordinates.lam (toCollar q), hm⟩
+hb : pieceMap T.coordinates N q ∈ FiniteKinkBoundary.boundarySet sign
+hz : q.1.im = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  localDiskF sign k true T.coordinates.lam q
+in the target expression
+  q ∈ localDiskF sign k true T.coordinates.lam ⁻¹' diskSource (k, true)
+
+case inl
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hq : q ∈ localPhaseNeg (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε T.coordinates.η τ₀
+hreg : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hm : collarRealR (sign k) T.coordinates.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+he : pieceMap T.coordinates N q = localPoint sign k T.coordinates.lam q hm
+p : GlobalSelfPlumbing.LocalPatch (sign k) :=
+  (homeo sign k).symm ⟨collarRealR (sign k) T.coordinates.lam (toCollar q), hm⟩
+hint : FiniteKinkPlumbing.localInclusion sign k p ∈ blockInterior sign
+hF : ∀ (j : Bool), localDiskF sign k j T.coordinates.lam q = diskPoint sign (k, j) p
+h1 : ‖(KinkyPlumbing.closedRealization (sign k) ⋯ p).1‖ < normalRadius
+⊢ q ∈ localDiskF sign k true T.coordinates.lam ⁻¹' diskSource (k, true)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSSmoothLocal.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  localDiskF sign k false T.coordinates.lam q
+in the target expression
+  q ∈ localDiskF sign k false T.coordinates.lam ⁻¹' diskSource (k, false)
+
+case inr
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hq : q ∈ localPhaseNeg (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε T.coordinates.η τ₀
+hreg : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hm : collarRealR (sign k) T.coordinates.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+he : pieceMap T.coordinates N q = localPoint sign k T.coordinates.lam q hm
+p : GlobalSelfPlumbing.LocalPatch (sign k) :=
+  (homeo sign k).symm ⟨collarRealR (sign k) T.coordinates.lam (toCollar q), hm⟩
+hint : FiniteKinkPlumbing.localInclusion sign k p ∈ blockInterior sign
+hF : ∀ (j : Bool), localDiskF sign k j T.coordinates.lam q = diskPoint sign (k, j) p
+h2 : ‖(KinkyPlumbing.closedRealization (sign k) ⋯ p).2‖ < normalRadius
+⊢ q ∈ localDiskF sign k false T.coordinates.lam ⁻¹' diskSource (k, false)
+
+exit=1 killed=None peak_rss_kb=4101744 secs=12 run=035-PCTSSmoothLocal

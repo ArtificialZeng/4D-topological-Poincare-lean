@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Transition.lean:16:4: error: Type mismatch
+  IsOpen.inter (isOpen_lt ?m.57 continuous_const) (isOpen_lt ?m.75 continuous_const)
+has type
+  IsOpen[?m.78] ({b | ?m.55 b < ?m.62} ∩ {b | ?m.73 b < ?m.80})
+but is expected to have type
+  IsOpen {v | ‖v.1‖ < 40 ∧ ‖v.2‖ < 40}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Transition.lean:16:19: error: `fun_prop` was unable to prove `Continuous[?m.78, ?m.61] ?m.55`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Transition.lean:16:68: error: `fun_prop` was unable to prove `Continuous[?m.78, ?m.79] ?m.73`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Transition.lean:104:32: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+w : MS (S i).k
+hw : w ∈ modelOpen (S i).placement (S i).k
+hz : patchedDefining M (M.chart i w) = 0
+hq : 0 < patchCutoff (patchRadius w) ∧ patchCutoff (patchRadius w) < 1
+hs : 1000 < patchRadius w
+he : mu1 w = mu0 w
+hsign : 0 ≤ oldDefining N (M.chart i w) ↔ 0 ≤ mu1 w
+hzero : oldDefining N (M.chart i w) = 0 ∧ mu1 w = 0
+hmu0 : ‖w.1‖ ^ 2 - ‖w.2‖ ^ 2 - 1 = 0
+hA : 0 < ‖w.1‖ ^ 2
+hr : ∀ᶠ (t : ℝ) in 𝓝 1, radialCurveX w t ∈ modelRegion (S i).placement (S i).k
+hg : HasDerivAt (oldDefining N ∘ M.chart i ∘ radialCurveX w) (deriv (oldDefining N ∘ M.chart i ∘ radialCurveX w) 1) 1
+t : ℝ
+ht : radialCurveX w t ∈ modelRegion (S i).placement (S i).k
+hgt : t ∈ Ioi 1
+a✝ : t ^ 2 - 1 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Transition.lean:113:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (patchedDefining M ∘ M.chart i ∘ radialCurveX w)
+    ((1 - patchCutoff (‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2)) * deriv (oldDefining N ∘ M.chart i ∘ radialCurveX w) 1 +
+      patchCutoff (‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2) * (2 * ‖w.1‖ ^ 2 * (1 + 2 * deriv beta (‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2))))
+    1
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (patchedDefining M ∘ M.chart i ∘ radialCurveX w) d 1

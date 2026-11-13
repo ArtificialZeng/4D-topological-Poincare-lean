@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCrossingTry.lean:186:22: error: Application type mismatch: The argument
+  ht
+has type
+  ContDiffAt ℝ ∞ (phaseShift n ∘ ⇑ambientEquiv.symm ∘ logMap) ↑(↑(crossingPatch C τ).half (C.Γ a))
+but is expected to have type
+  ContDiffAt ℝ ∞ (phaseShift n) (ambientEquiv.symm (logMap ↑(↑(crossingPatch C τ).half (C.Γ a))))
+in the application
+  ContDiffAt.comp (ambientEquiv.symm (logMap ↑(↑(crossingPatch C τ).half (C.Γ a)))) hf ht
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCrossingTry.lean:215:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Γ a
+in the target expression
+  ↑(↑(crossingPatch C τ).half (C.Γ b)) = expMap (ambientEquiv (phaseShift (-n) b))
+
+case pos.hg
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ υ θ : ℝ
+p : ↑(crossingSrc C τ)
+q : ↑(rimSrc C υ θ)
+hpq : C.Γ ↑p = C.Γ ↑q
+left✝¹ : (↑q).2 = (↑p).2
+left✝ : (↑q).1.im = (↑p).1.im
+n : ℤ
+hn : (↑q).1.re = (↑p).1.re + ↑n
+hshift : ∀ {a b : Ambient}, a ∈ crossingSrc C τ → b ∈ rimSrc C υ θ → C.Γ a = C.Γ b → b = phaseShift n a
+b : ℂ × ℂ
+hb : b ∈ rimSrc C υ θ
+a : ℂ × ℂ
+ha : a ∈ crossingSrc C τ
+hab : C.Γ a = C.Γ b
+hi : inverseModelExt s.delta ↑(↑(rimChart C υ θ) (C.Γ b)) = b
+⊢ ↑(↑(crossingPatch C τ).half (C.Γ b)) = expMap (ambientEquiv (phaseShift (-n) b))
+
+exit=1 killed=None peak_rss_kb=4155936 secs=68 run=021-SSRimCrossingTry

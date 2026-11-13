@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:33:33: error: `fun_prop` was unable to prove `Continuous fun x =>
+  (if false = true then 2 - 2 * ({ re := jTau false + x.1.2.2, im := 0 }, x.2).1.re
+    else -2 * ({ re := jTau false + x.1.2.2, im := 0 }, x.2).1.re,
+    x.2.re)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun x3x4 => if false = true then x3x4.1 else x3x4.2`
+  No theorems found for `ite` in order to prove `Continuous fun x =>
+  if false = true then 2 - 2 * ({ re := jTau false + x.1.2.2, im := 0 }, x.2).1.re
+  else -2 * ({ re := jTau false + x.1.2.2, im := 0 }, x.2).1.re`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:33:33: error: `fun_prop` was unable to prove `Continuous fun x =>
+  (if true = true then 2 - 2 * ({ re := jTau true + x.1.2.2, im := 0 }, x.2).1.re
+    else -2 * ({ re := jTau true + x.1.2.2, im := 0 }, x.2).1.re,
+    x.2.re)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun x3x4 => if true = true then x3x4.1 else x3x4.2`
+  No theorems found for `ite` in order to prove `Continuous fun x =>
+  if true = true then 2 - 2 * ({ re := jTau true + x.1.2.2, im := 0 }, x.2).1.re
+  else -2 * ({ re := jTau true + x.1.2.2, im := 0 }, x.2).1.re`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:41:91: error: unsolved goals
+negative j : Bool
+ζ : ℂ
+hζ : ‖ζ‖ ≤ 1 / 16
+hu : |ζ.re| < gap
+he : jLocalR negative j (fun x => 0) (↑(jTau j), ζ) = jLocal negative j (↑(jTau j), ζ)
+hs : jLocal negative j (↑(jTau j), ζ) = jSlice j ζ
+⊢ { re := jTau j, im := 0 } = ↑(jTau j)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:43:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  jLocalR negative j (fun x => 0) (↑(jTau j), ζ)
+in the target expression
+  (jLocalR negative j (fun x => 0.2.1) (↑(jTau j), ζ)).1.re = portRadius
+
+negative j : Bool
+ζ : ℂ
+hζ : ‖ζ‖ ≤ 1 / 16
+hu : |ζ.re| < gap
+he : jLocalR negative j (fun x => 0) (↑(jTau j), ζ) = jLocal negative j (↑(jTau j), ζ)
+hs : jLocal negative j (↑(jTau j), ζ) = jSlice j ζ
+hq : { re := jTau j + 0.2.2, im := -0.1 } = ↑(jTau j)
+⊢ (jLocalR negative j (fun x => 0.2.1) (↑(jTau j), ζ)).1.re = portRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:50:2: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ‖BoundaryPeriodicOutside.gamma (jOutT j (↑(jTau j), ζ)) ζ.re - jShift j‖ = (jSlice j ζ).1.re
+but is expected to have type
+  ‖BoundaryPeriodicOutside.gamma (jOutT j ({ re := jTau j + 0.2.2, im := 0 }, ζ)) ζ.re - jShift j‖ = portRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeControl.lean:67:69: error: unsolved goals
+f : RadialParam × ℂ → ℝ
+hf : Continuous f
+hzero : ∀ (ζ : ℂ), ‖ζ‖ ≤ 1 / 16 → f (0, ζ) = portRadius
+O : Set (RadialParam × ℂ) := {x | |f x - portRadius| < 1 / 32}
+hO : IsOpen O
+hsub : {0} ×ˢ closedBall 0 (1 / 16) ⊆ O
+U : Set RadialParam
+V : Set ℂ
+hU : IsOpen U
+left✝ : IsOpen V
+h0U : {0} ⊆ U
+hKV : closedBall 0 (1 / 16) ⊆ V
+hUV : U ×ˢ V ⊆ O
+⊢ ?m.309 = 0
+
+exit=1 killed=None peak_rss_kb=4149792 secs=31 run=042-PCA2ConeControl

@@ -1,0 +1,106 @@
+import SBaseBlockChartsPorts
+import SBaseBlockChartsPlumbing
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+open Set Metric Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.SBase
+open GlobalSelfPlumbing (Ambient normalRadius portRadius)
+open SmoothStageLead (H4 argNear)
+open ThreeStageSmoothAtlas (collarRadius1 collarRadius2 collarRadialInv)
+open InteriorHalfSpace (E4)
+variable {n : ℕ}
+abbrev Cross := KinkyPlumbing.closedCrossSet normalRadius portRadius
+
+theorem plumbing_min_le (u : H4) : collarRadius1 (u.val 0) (u.val 1)≤normalRadius ∨
+    collarRadius2 (u.val 0) (u.val 1)≤normalRadius := by
+  by_cases hd : u.val 0=0
+  · rcases (plumbing_boundary_iff _ _ u.property).mpr hd with h|h
+    · exact Or.inl h.1.le
+    · exact Or.inr h.1.le
+  · exact (plumbing_positive_interior (lt_of_le_of_ne u.property (Ne.symm hd)) (u.val 1)).imp le_of_lt le_of_lt
+
+theorem plumbingCoord_norms (σ η α β : ℝ) (u : plumbingDomain σ η) :
+    ‖(plumbingCoord α β u).1‖=collarRadius1 (u.val.val 0) (u.val.val 1) ∧
+    ‖(plumbingCoord α β u).2‖=collarRadius2 (u.val.val 0) (u.val.val 1) := by
+  constructor
+  · change ‖collarRadius1 (u.val.val 0) (u.val.val 1) • (Circle.exp (α+u.val.val 2):ℂ)‖=_
+    rw [norm_smul,Circle.norm_coe,mul_one,Real.norm_of_nonneg u.property.2.2.2.2.1.le]
+  · change ‖collarRadius2 (u.val.val 0) (u.val.val 1) • (Circle.exp (β+u.val.val 3):ℂ)‖=_
+    rw [norm_smul,Circle.norm_coe,mul_one,Real.norm_of_nonneg u.property.2.2.2.2.2.2.1.le]
+
+def plumbingCross (σ η α β : ℝ) (u : plumbingDomain σ η) : Cross :=
+  ⟨plumbingCoord α β u,by
+    change (‖(plumbingCoord α β u).1‖≤portRadius ∧ ‖(plumbingCoord α β u).2‖≤normalRadius) ∨
+      (‖(plumbingCoord α β u).1‖≤normalRadius ∧ ‖(plumbingCoord α β u).2‖≤portRadius)
+    rw [(plumbingCoord_norms σ η α β u).1,(plumbingCoord_norms σ η α β u).2]
+    rcases plumbing_min_le u with h|h
+    · exact Or.inr ⟨h,u.property.2.2.2.2.2.2.2.le⟩
+    · exact Or.inl ⟨u.property.2.2.2.2.2.1.le,h⟩⟩
+
+def plumbingImage (σ η α β : ℝ) : Set Cross :=
+  {z | 0<‖z.val.1‖ ∧ ‖z.val.1‖<portRadius ∧ 0<‖z.val.2‖ ∧ ‖z.val.2‖<portRadius ∧
+    z.val.1*(Circle.exp (-α):ℂ)∈Complex.slitPlane ∧ z.val.2*(Circle.exp (-β):ℂ)∈Complex.slitPlane ∧
+    (collarRadialInv ‖z.val.1‖ ‖z.val.2‖).2<η ∧ |(collarRadialInv ‖z.val.1‖ ‖z.val.2‖).1-σ|<η}
+
+theorem plumbingImage_open (σ η α β : ℝ) : IsOpen (plumbingImage σ η α β) := by
+  have h1 : Continuous (fun z : Cross => ‖z.val.1‖) := by fun_prop
+  have h2 : Continuous (fun z : Cross => ‖z.val.2‖) := by fun_prop
+  have hd : Continuous (fun z : Cross => (collarRadialInv ‖z.val.1‖ ‖z.val.2‖).2) := by unfold collarRadialInv;fun_prop
+  have hs : Continuous (fun z : Cross => |(collarRadialInv ‖z.val.1‖ ‖z.val.2‖).1-σ|) := by unfold collarRadialInv;fun_prop
+  have ha : IsOpen {z : Cross | z.val.1*(Circle.exp (-α):ℂ)∈Complex.slitPlane} :=
+    Complex.isOpen_slitPlane.preimage (by fun_prop)
+  have hb : IsOpen {z : Cross | z.val.2*(Circle.exp (-β):ℂ)∈Complex.slitPlane} :=
+    Complex.isOpen_slitPlane.preimage (by fun_prop)
+  exact (isOpen_lt continuous_const h1).inter ((isOpen_lt h1 continuous_const).inter
+    ((isOpen_lt continuous_const h2).inter ((isOpen_lt h2 continuous_const).inter
+    (ha.inter (hb.inter ((isOpen_lt hd continuous_const).inter (isOpen_lt hs continuous_const)))))))
+
+theorem plumbingCross_image (σ η α β : ℝ) (u : plumbingDomain σ η) : plumbingCross σ η α β u∈plumbingImage σ η α β := by
+  have hn := plumbingCoord_norms σ η α β u
+  have hr := ThreeStageSmoothAtlas.collarRadialInv_radius (u.val.val 1) (u.val.val 0)
+  change 0<‖(plumbingCoord α β u).1‖ ∧ ‖(plumbingCoord α β u).1‖<portRadius ∧
+    0<‖(plumbingCoord α β u).2‖ ∧ ‖(plumbingCoord α β u).2‖<portRadius ∧ _
+  dsimp only [plumbingCross]
+  rw [hn.1,hn.2,hr]
+  exact ⟨u.property.2.2.2.2.1,u.property.2.2.2.2.2.1,u.property.2.2.2.2.2.2.1,u.property.2.2.2.2.2.2.2,
+    polar_slit u.property.2.2.2.2.1 (by simpa using u.property.2.2.1),
+    polar_slit u.property.2.2.2.2.2.2.1 (by simpa using u.property.2.2.2.1),u.property.1,u.property.2.1⟩
+
+def plumbingInv (α β : ℝ) (z : Cross) : H4 :=
+  ⟨!₂[(collarRadialInv ‖z.val.1‖ ‖z.val.2‖).2,(collarRadialInv ‖z.val.1‖ ‖z.val.2‖).1,
+    argNear α z.val.1-α,argNear β z.val.2-β],by
+    apply ThreeStageSmoothAtlas.collarRadialInv_nonneg
+    rcases z.property with h|h
+    · exact Or.inr h.2
+    · exact Or.inl h.1⟩
+
+theorem plumbingInv_target (σ η α β : ℝ) (z : plumbingImage σ η α β) : plumbingInv α β z.val∈plumbingDomain σ η := by
+  have hR := ThreeStageSmoothAtlas.collarRadius_radialInv ‖z.val.val.1‖ ‖z.val.val.2‖
+  change (collarRadialInv ‖z.val.val.1‖ ‖z.val.val.2‖).2<η ∧
+    |(collarRadialInv ‖z.val.val.1‖ ‖z.val.val.2‖).1-σ|<η ∧
+    |argNear α z.val.val.1-α|<Real.pi ∧ |argNear β z.val.val.2-β|<Real.pi ∧ _
+  refine ⟨z.property.2.2.2.2.2.2.1,z.property.2.2.2.2.2.2.2,?_,?_,?_⟩
+  · change |α+Complex.arg (z.val.val.1*(Circle.exp (-α):ℂ))-α|<Real.pi
+    simpa using abs_lt.mpr ⟨Complex.neg_pi_lt_arg _,lt_of_le_of_ne (Complex.arg_le_pi _) (Complex.slitPlane_arg_ne_pi z.property.2.2.2.2.1)⟩
+  · change |β+Complex.arg (z.val.val.2*(Circle.exp (-β):ℂ))-β|<Real.pi
+    simpa using abs_lt.mpr ⟨Complex.neg_pi_lt_arg _,lt_of_le_of_ne (Complex.arg_le_pi _) (Complex.slitPlane_arg_ne_pi z.property.2.2.2.2.2.1)⟩
+  · change 0<collarRadius1 _ _ ∧ collarRadius1 _ _<portRadius ∧ 0<collarRadius2 _ _ ∧ collarRadius2 _ _<portRadius
+    rw [hR.1,hR.2]
+    exact ⟨z.property.1,z.property.2.1,z.property.2.2.1,z.property.2.2.2.1⟩
+
+theorem plumbingInv_cross (σ η α β : ℝ) (u : plumbingDomain σ η) : plumbingInv α β (plumbingCross σ η α β u)=u.val := by
+  have hn := plumbingCoord_norms σ η α β u
+  have hr := ThreeStageSmoothAtlas.collarRadialInv_radius (u.val.val 1) (u.val.val 0)
+  have ha : argNear α (plumbingCoord α β u).1=α+u.val.val 2 := ThreeStageSmoothAtlas.argAt_polar u.property.2.2.2.2.1 (by simpa using u.property.2.2.1)
+  have hb : argNear β (plumbingCoord α β u).2=β+u.val.val 3 := ThreeStageSmoothAtlas.argAt_polar u.property.2.2.2.2.2.2.1 (by simpa using u.property.2.2.2.1)
+  apply Subtype.ext
+  change !₂[(collarRadialInv ‖(plumbingCoord α β u).1‖ ‖(plumbingCoord α β u).2‖).2,
+    (collarRadialInv ‖(plumbingCoord α β u).1‖ ‖(plumbingCoord α β u).2‖).1,
+    argNear α (plumbingCoord α β u).1-α,argNear β (plumbingCoord α β u).2-β]=u.val.val
+  rw [hn.1,hn.2,hr,ha,hb]
+  ext i;fin_cases i <;> simp
+
+end Poincare4D.SBase

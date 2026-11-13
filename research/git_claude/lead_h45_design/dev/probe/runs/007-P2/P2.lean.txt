@@ -1,0 +1,13 @@
+import H45Target
+open Poincare4D
+#check @Section10SkeletonR2.AmbientIsotopyR2.fixed_outside
+#check @Section10SkeletonR2.AmbientIsotopyR2.map
+#check @Section10SkeletonR2.AmbientIsotopyR2.joint
+#check @Section10SkeletonR2.AmbientIsotopyR2.initial
+#check @Section10SkeletonR2.boundaryCarrierR2
+#print Section10Skeleton.inc
+#check @H3.Sanity.idIsotopy
+#check @H2R5PortBridge.h4RequestTarget_of_returns
+#check @H3.PackageR3.skeletonH3
+#check @H3.PackageR3.exchangePort
+#print H3.PackageR3.exchangePort

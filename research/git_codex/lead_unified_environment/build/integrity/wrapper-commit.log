@@ -1,0 +1,78 @@
+commit 8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe
+Author:     Codex proof engineer <codex@local.invalid>
+AuthorDate: Mon Oct 19 05:40:43 2026 +0800
+Commit:     Codex integration <codex@local.invalid>
+CommitDate: Mon Oct 19 05:41:25 2026 +0800
+
+    proof: actual formal germ Kan property and closed restriction fibration
+
+ .../formal_closed_pasting/API-BASELINE.json        |   5 +
+ .../ClosedRepresentativePasting.lean               |  78 +++
+ research/git_codex/formal_closed_pasting/REVIEW.md | 134 ++++
+ .../build/ActualFormalMilestone-001.json           |  14 +
+ .../build/ActualFormalMilestone-001.log            |  13 +
+ .../build/FormalGermKan-001.json                   |  14 +
+ .../build/FormalGermKan-001.log                    |   4 +
+ .../build/FormalHornExt-001.json                   |  14 +
+ .../build/FormalHornExt-001.log                    |   1 +
+ .../build/FormalParameterDescent-001.json          |  14 +
+ .../build/FormalParameterDescent-001.log           |   1 +
+ .../build/FormalRestrictionFibration-002.json      |  14 +
+ .../build/FormalRestrictionFibration-002.log       |   1 +
+ .../formal_closed_pasting/build/run-002.json       |  14 +
+ .../formal_closed_pasting/build/run-002.log        |   0
+ .../formal_closed_pasting/build/run-003.json       |  14 +
+ .../formal_closed_pasting/build/run-003.log        |   3 +
+ .../formal_closed_pasting/build/run-004.json       |  14 +
+ .../formal_closed_pasting/build/run-004.log        |   1 +
+ .../formal_closed_pasting/build/run-006.json       |  14 +
+ .../formal_closed_pasting/build/run-006.log        |   2 +
+ .../git_codex/formal_closed_pasting/compile.py     |  23 +
+ .../formal_closed_pasting/environment.json         |   6 +
+ .../ClosedParameterRepresentatives.lean            | 132 ++++
+ .../CommonFaceRepresentatives.lean                 | 101 +++
+ .../formal_horn_assembly/DoubleFaceOverlap.lean    | 127 ++++
+ .../FormalHornGermRepresentatives.lean             | 144 +++++
+ research/git_codex/formal_horn_assembly/HANDOFF.md |  43 ++
+ .../git_codex/formal_horn_assembly/PEER-REVIEW.md  |  56 ++
+ .../build-double-face/run-04.json                  |  14 +
+ .../build-double-face/run-04.log                   |   0
+ .../formal_horn_assembly/build/closed-02.json      |  13 +
+ .../formal_horn_assembly/build/closed-02.log       |   0
+ .../formal_horn_assembly/build/common-02.json      |  13 +
+ .../formal_horn_assembly/build/common-02.log       |   6 +
+ .../formal_horn_assembly/build/delivery.json       |  34 ++
+ .../formal_horn_assembly/build/horn-01.json        |  13 +
+ .../formal_horn_assembly/build/horn-01.log         |   6 +
+ .../formal_horn_restriction/AmbientPullback.lean   |  76 +++
+ .../formal_horn_restriction/FINAL_FREEZE.json      |  34 ++
+ .../FormalHornRestriction.lean                     |  84 +++
+ .../git_codex/formal_horn_restriction/HANDOFF.md   |  23 +
+ .../NativeFormalHornRestriction.lean               | 163 +++++
+ .../git_codex/formal_horn_restriction/REPORT.md    |  11 +
+ .../formal_horn_restriction/ROOT-REVIEW.md         |  23 +
+ .../formal_horn_restriction/SOURCE_FREEZE.json     |  43 ++
+ .../git_codex/formal_horn_restriction/TARGET.md    |  17 +
+ .../formal_horn_restriction/TerminalCheck.lean     |  46 ++
+ .../formal_horn_restriction/build/adapter-01.json  |  17 +
+ .../formal_horn_restriction/build/adapter-01.log   |   0
+ .../build/coordinate-02.json                       |  17 +
+ .../build/coordinate-02.log                        |   1 +
+ .../formal_horn_restriction/build/environment.json |   5 +
+ .../formal_horn_restriction/build/native-05.json   |  17 +
+ .../formal_horn_restriction/build/native-05.log    |   0
+ .../formal_horn_restriction/build/terminal-01.json |  17 +
+ .../formal_horn_restriction/build/terminal-01.log  |  15 +
+ .../git_codex/formal_horn_restriction/compile.py   |   8 +
+ .../formal_kan/ActualFormalMilestone.lean          |  27 +
+ research/git_codex/formal_kan/DELIVERY_FREEZE.json | 675 +++++++++++++++++++++
+ .../formal_kan/EmptyParameterFormalGerm.lean       |  33 +
+ research/git_codex/formal_kan/FormalGermKan.lean   |  57 ++
+ research/git_codex/formal_kan/FormalHornExt.lean   |  38 ++
+ .../formal_kan/FormalParameterDescent.lean         |  77 +++
+ .../formal_kan/FormalRestrictionFibration.lean     |  68 +++
+ research/git_codex/formal_kan/FormalWholeHorn.lean |  60 ++
+ research/git_codex/formal_kan/HANDOFF.md           |  13 +
+ research/git_codex/formal_kan/NEXT_COMPARISON.md   | 123 ++++
+ .../Microbundle/HornRepresentativeExtension.lean   |  46 ++
+ 69 files changed, 2934 insertions(+)

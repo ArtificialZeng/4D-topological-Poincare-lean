@@ -1,0 +1,7 @@
+import HA4Tube
+import CompactSmoothFlow
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+#print Poincare4D.NativeBoundaryFlow.HasNativeCompleteSolutionFamily
+#check Poincare4D.contMDiff_compact_solution_family
+#check contMDiff_compact_solution_family

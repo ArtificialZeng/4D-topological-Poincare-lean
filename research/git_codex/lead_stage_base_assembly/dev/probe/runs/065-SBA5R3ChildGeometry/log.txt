@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ChildGeometry.lean:18:22: error(lean.unknownIdentifier): Unknown identifier `adjunction_cell_eq_lower_iff`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ChildGeometry.lean:18:9: error: Tactic `rcases` failed: `x✝ : ?m.10` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ChildGeometry.lean:30:8: error: Application type mismatch: The argument
+  SBase.childOutside_outerOpen ?m.94 hδ hε q hc
+has type
+  SBase.childOutside ?m.94 hδ hε q hc ∈ FiniteKinkPlumbing.outerOpen ?m.93
+but is expected to have type
+  ?m.99 < ?m.100
+in the application
+  LT.lt.le (SBase.childOutside_outerOpen ?m.94 hδ hε q hc)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ChildGeometry.lean:41:2: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+δ ε : ℝ
+hδ : 0 < δ
+hε0 : 0 < ε
+hε : ε < 1 / 16
+τ θ : ℝ
+o : FiniteKinkPorts.Outside n
+ho : FiniteKinkPlumbing.outsideInclusion sign o ∈ (SBase.childChart sign hδ hε0 hε τ θ).source
+q : ℂ × ℂ
+hq : q ∈ childPiece δ ε θ ∩ phaseWindow τ
+hcoords : SBase.outsideCoords o = ThreeStageSmoothAtlas.childCoord n (FiniteCorrectedOuterMark.correction sign) δ q
+right✝ : SBase.childMap sign hδ hε0 hε q = FiniteKinkPlumbing.outsideInclusion sign o
+hc : q ∈ SBase.childPositive δ ε τ
+hb : ↑o.1 = (outerRadius n - q.1.im) • eArg q.1.re
+a✝ : outerRadius n ≤ outerRadius n - q.1.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ChildGeometry.lean:73:15: error(lean.unknownIdentifier): Unknown identifier `norm_le_dist_add_norm`
+
+exit=1 killed=None peak_rss_kb=4073744 secs=9 run=065-SBA5R3ChildGeometry
