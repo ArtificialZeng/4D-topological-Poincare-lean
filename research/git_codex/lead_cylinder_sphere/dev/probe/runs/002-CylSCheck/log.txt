@@ -1,0 +1,40 @@
+Complex.norm_def (z : ℂ) : ‖z‖ = √(Complex.normSq z)
+Complex.normSq_apply (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im
+Complex.normSq_eq_norm_sq (z : ℂ) : Complex.normSq z = ‖z‖ ^ 2
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z
+Real.sqrt_mul {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x * y) = √x * √y
+Real.sqrt_sq {x : ℝ} (h : 0 ≤ x) : √(x ^ 2) = x
+max_mul_of_nonneg.{u} {R : Type u} [Semiring R] [LinearOrder R] {c : R} [MulPosMono R] (a b : R) (hc : 0 ≤ c) :
+  max a b * c = max (a * c) (b * c)
+mul_max_of_nonneg.{u} {R : Type u} [Semiring R] [LinearOrder R] {a : R} [PosMulMono R] (b c : R) (ha : 0 ≤ a) :
+  a * max b c = max (a * b) (a * c)
+PiLp.ext.{u_1, u_2} {p : ENNReal} {ι : Type u_1} {α : ι → Type u_2} {x y : PiLp p α}
+  (h : ∀ (i : ι), x.ofLp i = y.ofLp i) : x = y
+continuous_pi.{u, u_2, u_3} {X : Type u} {ι : Type u_2} {A : ι → Type u_3} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} (h : ∀ (i : ι), Continuous fun a => f a i) :
+  Continuous f
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+mem_sphere_zero_iff_norm.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ Metric.sphere 0 r ↔ ‖a‖ = r
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+norm_smul_of_nonneg.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {t : ℝ} (ht : 0 ≤ t) (x : E) :
+  ‖t • x‖ = t * ‖x‖
+inv_smul_smul₀.{u_4, u_5} {α : Type u_4} {β : Type u_5} [GroupWithZero α] [MulAction α β] {a : α} (ha : a ≠ 0) (x : β) :
+  a⁻¹ • a • x = x
+smul_inv_smul₀.{u_4, u_5} {α : Type u_4} {β : Type u_5} [GroupWithZero α] [MulAction α β] {a : α} (ha : a ≠ 0) (x : β) :
+  a • a⁻¹ • x = x
+Continuous.homeoOfEquivCompactToT2.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X ≃ Y} (hf : Continuous ⇑f) : X ≃ₜ Y
+PiLp.continuous_ofLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous WithLp.ofLp
+PiLp.continuous_toLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous (WithLp.toLp p)
+WithLp.toLp.{u_1} (p : ENNReal) {V : Type u_1} (ofLp : V) : WithLp p V
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+unitInterval.nonneg (x : ↑unitInterval) : 0 ≤ ↑x
+unitInterval.le_one (x : ↑unitInterval) : ↑x ≤ 1
+@[reducible] def Poincare4D.Thm51Rows34.UnitDisk : Set ℂ :=
+Metric.closedBall 0 1
+
+exit=0 killed=None peak_rss_kb=4089360 secs=17 run=002-CylSCheck
