@@ -1,0 +1,55 @@
+@Dense.exists_between : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : LinearOrder α] [OrderClosedTopology α]
+  [DenselyOrdered α] {s : Set α}, Dense s → ∀ {x y : α}, x < y → ∃ z ∈ s, z ∈ Ioo x y
+@Countable.dense_compl : ∀ {E : Type u_1} (𝕜 : Type u_2) [inst : NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [inst_2 : AddCommGroup E] [inst_3 : Module 𝕜 E] [Nontrivial E] [inst_5 : TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul 𝕜 E] {s : Set E}, s.Countable → Dense sᶜ
+@isPreconnected_sphere : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E],
+  1 < Module.rank ℝ E → ∀ (x : E) (r : ℝ), IsPreconnected (sphere x r)
+inferInstance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1)
+@finrank_euclideanSpace_fin : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : ℕ},
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 (Fin n)) = n
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/Api.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `rank_euclideanSpace_fin`
+@Homeomorph.image_symm : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (h : X ≃ₜ Y), image ⇑h.symm = preimage ⇑h
+@Homeomorph.preimage_symm : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (h : X ≃ₜ Y), preimage ⇑h.symm = image ⇑h
+@Disjoint.closure_right : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s t : Set X},
+  Disjoint s t → IsOpen s → Disjoint s (closure t)
+@OpenPartialHomeomorph.isOpen_inter_preimage : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {s : Set Y}, IsOpen s → IsOpen (e.source ∩ ↑e ⁻¹' s)
+@OpenPartialHomeomorph.continuousOn_symm : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y), ContinuousOn (↑e.symm) e.target
+stereographic' 4 ⟨EuclideanSpace.single 0 1, ⋯⟩ : OpenPartialHomeomorph (↑(sphere 0 1)) (EuclideanSpace ℝ (Fin 4))
+@IsQuotientMap.lift : {X : Type u_1} →
+  {Y : Type u_2} →
+    {Z : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          [inst_2 : TopologicalSpace Z] →
+            {f : C(X, Y)} → IsQuotientMap ⇑f → (g : C(X, Z)) → Function.FactorsThrough ⇑g ⇑f → C(Y, Z)
+@IsClosedMap.isQuotientMap : ∀ {X : Type u_1} {Y : Type u_2} {f : X → Y} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y], IsClosedMap f → Continuous f → Function.Surjective f → IsQuotientMap f
+@IsProperMap.isClosedMap : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {f : X → Y}, IsProperMap f → IsClosedMap f
+@Continuous.isClosedMap : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y}, Continuous f → IsClosedMap f
+@OnePoint.isOpenEmbedding_coe : ∀ {X : Type u_1} [inst : TopologicalSpace X], IsOpenEmbedding OnePoint.some
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/Api.lean:21:8: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.subtypeMap`
+@IsEmbedding.homeomorphImage : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → {f : X → Y} → IsEmbedding f → (s : Set X) → ↑s ≃ₜ ↑(f '' s)
+@Homeomorph.isCompact_preimage : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {s : Set Y} (h : X ≃ₜ Y), IsCompact (⇑h ⁻¹' s) ↔ IsCompact s
+@LocallyFinite.preimage_continuous : ∀ {ι : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : ι → Set X} {g : Y → X},
+  LocallyFinite f → Continuous g → LocallyFinite fun x => g ⁻¹' f x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/Api.lean:25:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BetaLocalization.cappedLayer_of_marking`
+Poincare4D.BetaSphereBridge.sphereUniform_holds : Poincare4D.BetaSphereBridge.sphereUniformTarget
+@Module.lt_rank_of_lt_finrank : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] {n : ℕ}, n < Module.finrank R M → ↑n < Module.rank R M
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/Api.lean:29:6: error(lean.unknownIdentifier): Unknown identifier `rank_euclideanSpace_fin`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/dev/probe/Api.lean:28:45: error: unsolved goals
+⊢ 1 < Module.rank ℝ E4
+
+exit=1 killed=None peak_rss_kb=4143392 secs=3 run=003-Api
