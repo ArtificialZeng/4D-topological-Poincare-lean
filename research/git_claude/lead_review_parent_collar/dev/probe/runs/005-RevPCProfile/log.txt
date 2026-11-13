@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_parent_collar/dev/probe/RevPCProfile.lean:27:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |ThreeStageSmoothAtlas.stD z|
+in the target expression
+  |deriv Real.smoothTransition z| ≤ B
+
+δ ε : ℝ
+hε : 0 < ε
+B : ℝ
+hB0 : 0 ≤ B
+hB : ∀ (y : ℝ), ThreeStageSmoothAtlas.stD y ≤ B
+c : ℝ := min ε (1 / (4 * (B + 1)))
+hc : c = min ε (1 / (4 * (B + 1)))
+hc0 : 0 < c
+hcε : c ≤ ε
+hcB : c * B ≤ 1 / 4
+x y z : ℝ
+x✝ : z ∈ univ
+⊢ |deriv Real.smoothTransition z| ≤ B
+
+exit=1 killed=None peak_rss_kb=4090064 secs=10 run=005-RevPCProfile
