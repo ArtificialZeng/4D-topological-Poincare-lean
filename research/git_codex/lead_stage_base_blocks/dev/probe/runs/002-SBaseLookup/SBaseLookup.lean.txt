@@ -1,0 +1,17 @@
+import RevCollarOutside
+import HalfCollarTarget
+open Poincare4D
+#check ThreeStageSmoothAtlas.child_base_mem
+#check ThreeStageSmoothAtlas.childCoord
+#check ThreeStageSmoothAtlas.blockFamily
+#check ThreeStageSmoothAtlas.halfChart
+#check ThreeStageSmoothAtlas.collarRadialInv_radius
+#check FiniteKinkPlumbing.localInclusion
+#check GlobalSelfPlumbing.realization
+#check GlobalSelfPlumbing.LocalPatch
+#check FiniteKinkBoundary.boundarySet
+#check FiniteKinkBoundary.outsideInclusion_mem_iff
+#check FiniteKinkBoundary.outsideBoundary_iff
+#check SmoothStageLead.SeamIndex.delta_pos
+#check FiniteCorrectedOuterMark.correctedMark
+#check FiniteCorrectedOuterMark.correctedMark_apply
