@@ -1,0 +1,9 @@
+# Continuation 6 plan
+
+ReadoutLaw requires no continuity. Separate local/certificate/core inverses are allowed; no inverse of the whole pieceMap may be selected by choosing a preimage. Use the radial inverse, argAt with proved angle windows, and accepted cornerQ for the local realization. For cones use only the certified InjOn inverse on the actual parent junction box, then jDiskInv. Core inversion uses the attaching map inverse. A global selection test still requires showing that it chooses the correct inverse for every actual image; no whole-chart disjointness is assumed.
+
+First prove global local-angle windows for both signs and the extended disk. The negative zero-depth PL graph confines its base phase to [pi/2+u/2,3pi/2+u/2], independently of the longitudinal parameter. Regularized phase changes by at most regularized depth/2. The chosen preparation has depth <= eta <= 1/32, and both transverse coordinates <=1/16. Thus both local phases have one fixed argument window per sign. Prove a genuine local left inverse and same-local injection.
+
+For the embedding, phaseWindow tau has radius 1/4 and length 1/2 < 1. Use an indexed phase lift a+fract(s-a), a=tau-1/2. It recovers the original real phase on phaseWindow tau and is continuous locally wherever the lifted phase stays inside this cut interval. Per-window readouts can differ by integers on overlaps. No single continuous global real phase is required.
+
+The unresolved analytic/geometric step remains actual inverse selection and overlap agreement across pieces, plus the outside inverse on the extended strip. Attempt image tests using certified polar coordinates and the recovered candidate domain, not a chosen preimage of pieceMap. If not proved, preserve exact open statements and do not remove injection/embedding hypotheses from either A2 target. Finish with cumulative throwing audit and exact reports. New files only, <=300 lines; probe before each official build.
