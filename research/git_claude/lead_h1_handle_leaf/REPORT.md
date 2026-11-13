@@ -132,3 +132,46 @@ Order: HA2a and HA1 first (self-contained), then HA2b, HA0; then I2.
   face-preserving strong deformation retraction exists; cocore inside `V_s` as frozen.
 - μ₁ regularity: see SPEC_R2 §R4. If the bound `sup smoothTransition' < 999/2` failed, HA1 would be false; it holds by a
   wide margin (smoothTransition' is bounded by a small constant), but this is not compiled.
+
+---------------------------------------------------------------------------------------------------------------
+# REVISION 2.1 (re-review REVIEW_R2.md, changes C1 and C2)
+
+| Module | Receipt | Exit |
+|---|---|---|
+| `H1HandleTargetR21` (FROZEN, 186 lines) | `build/H1HandleTargetR21-001.json` | 0 |
+| `H1HandleReduceR21` (133) | `build/H1HandleReduceR21-001.json` | 0 |
+| `H1HandleAuditR21` | `build/H1HandleAuditR21-001.json` | 0: EXACT_TYPES, FROZEN_DEFINITIONS_AND_OPEN_STATUS, closure 59160 / 118 roots, axioms std3 |
+No strikes; R2 files untouched.
+
+- C1: `HandleModelR21 extends HandleModel` with `inv i`, `ContMDiffOn nativeModel 𝓘(ℝ, MS k)` on `chart i '' modelOpen`
+  (includes points of `V`/`V'`), `inv ∘ chart = id` on `modelRegion`. HA1 restated as `handleNeatModelTargetR21` (same
+  content; PROVED `handleNeatModelTargetR21_of_R2`, so it is no harder than the r2 HA1).
+- C2: HA0 = HA0a `handleCollarTarget` (`CollarData`: relatively compact open `G ⊆ O` around the cores; frontier collar
+  flow `fflow` with `ρ(fflow(w,s)) = ρ w + s`, strata-preserving, near the level; collars `bflow`/`tflow` of `V`/`V'`
+  preserving `ρ`, injective, leaving the stratum) → HA0b `handleTubularTarget` (`TubeData`: model-region tubes with
+  smooth inverses, extending the cores, face ↔ `V_s`, disjoint, in `G`, normal slices over the attaching arc inside
+  `Fr X`) → HA0c `handleNormalFormTarget` (models with inverses in the normal form). PROVED:
+  `handleModelExistsTargetR21_of_split`, `handleNeatTargetR2_attach_of_splitR21`.
+- Q4 condition: `ComponentsMeetFrontier U s X`, side `minusSide n` (V' for n odd). It is a hypothesis of `i4GeometryR21`
+  / `i4GeometryWR21` (PROVED weaker than the r2 I4: `i4GeometryR21_of_R2`) and, as `stagesMeetFrontier R`, of the I4
+  reductions `improveTarget_three_of_R21`, `_of_WR21` (via the new generic `improveTarget_of_geometryIf`).
+  `stagesMeetFrontier R` is NOT proved and NOT an H1 leaf of Freedman's; it is an assumption on `R` (ARGUED true when
+  `V`, `V'` are connected and not contained in a deep tail). If the lead wants no assumption, use the r2 `i4GeometryR2`.
+- Slope: the reviewer's `RevHHSlope.mu1_partials` is NOT on this LEAN_PATH (probe run 023: unknown module). It is
+  recorded as the cited definition `muSlopeCited` (reviewer receipt `RevHHR2Checks-002.json`, exit 0); no statement
+  here assumes it; HA1's statement is unchanged.
+- Re-export: `improveTargets_of_splitR21` (I1 + HA0a + HA0b + HA0c + HA1r2.1 + HA2a + HA2b + weak I2, I3, I5 + weak
+  r2.1 I4 + `stagesMeetFrontier R` ⇒ all five `improveTarget R k`).
+
+## Leaves (r2.1 sizes)
+| Leaf | Prop | Size | Weaker prover? |
+|---|---|---|---|
+| HA0a | `handleCollarTarget U` | L–XL (flows of a gradient-like field on a manifold with boundary; Mathlib flows are boundaryless) | partly |
+| HA0b | `handleTubularTarget U` | XL (tubular neighbourhood of an embedded disk, face cases, boundary inverse) | no |
+| HA0c | `handleNormalFormTarget U` | L–XL (straighten `Fr X` to the hyperboloid in the tube using the collar) | no |
+| HA1 | `handleNeatModelTargetR21 U` | L (inverse supplied) | YES |
+| HA2a | `modelRetractTarget` | M | YES |
+| HA2b | `handleGlueTarget U` | L | YES |
+| I2, I3, I4 (r2.1), I5 | weak geometry | L, XL, XL, XL | NO |
+| — | `stagesMeetFrontier R` (assumption) | M if `V'` connected | YES given the connectivity |
+Gate rule C3 (reviewer) applies unchanged.

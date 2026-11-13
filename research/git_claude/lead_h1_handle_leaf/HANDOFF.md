@@ -32,3 +32,13 @@ R1 DONE (half-disk cocores; TargetR2-002). R2 DONE (mixed sites; ≥4 corner cro
 both modes, i3 any placement). R4 DONE (HandleModel, HA0/HA1/HA2a/HA2b frozen; split ⇒ attach PROVED). R5 DONE
 (ReduceR2-002: subtract⇐attach, improveTarget 1..4 ⇐ R2 geometry unconditionally; weak+HA bridge; vacuity closed,
 SanityR2-002). Audit AuditR2-001 exit 0. Original theorem INCOMPLETE.
+
+# REVISION 2.1 (2026-11-13) — re-review C1 (smooth chart inverse) and C2 (HA0 split)
+Status: STARTED. Step 0: reading REVIEW_R2.md and RevHHR2Checks.lean; probing reviewer objects on path.
+- Reviewer objects NOT on LEAN_PATH (probe run 023: unknown module RevHHR2Checks) → slope lemma cited as a fact.
+- R2.1 STEP 1 DONE: H1HandleTargetR21 frozen (build/H1HandleTargetR21-001.json). Next: H1HandleReduceR21.
+## R2.1 FINAL STATUS
+C1 DONE (HandleModelR21 with smooth inverse; HA1 r2.1). C2 DONE (HA0a/HA0b/HA0c with CollarData/TubeData; Q4
+condition ComponentsMeetFrontier / stagesMeetFrontier as explicit hypotheses of i4GeometryR21 and the I4 reduction).
+Slope lemma: reviewer object not on path → cited def muSlopeCited. Builds: TargetR21-001, ReduceR21-001,
+AuditR21-001 all exit 0. REPORT.md r2.1 section appended. Original theorem INCOMPLETE.
