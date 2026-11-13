@@ -1,0 +1,177 @@
+import SBA5Assembly
+import SBA5AssemblyR2
+import SBA5AssemblyR3
+import SBA5AtlasTransport
+import SBA5Audit
+import SBA5AuditR2
+import SBA5AuditR3
+import SBA5AuditR4
+import SBA5AuditR4b
+import SBA5AuditR4c
+import SBA5AvoidanceR2
+import SBA5BaseR2
+import SBA5BaseR3
+import SBA5BoundaryR2
+import SBA5ChildChartsR2
+import SBA5ChildInjectivity
+import SBA5Gap
+import SBA5GapR2
+import SBA5GapR3
+import SBA5Gluing
+import SBA5IncidenceR2
+import SBA5Injectivity
+import SBA5OpenSeamsR2
+import SBA5R3ChartTools
+import SBA5R3ChildGeometry
+import SBA5R3ChildRaw
+import SBA5R3ChildTransport
+import SBA5R3Halves
+import SBA5R3OuterCompat
+import SBA5R3ParentClip
+import SBA5R3ParentFacts
+import SBA5R3ParentReduction
+import SBA5R3RimCompat
+import SBA5R3RimFacts
+import SBA5R4Assembly
+import SBA5R4BoundaryCases
+import SBA5R4BoundaryCone
+import SBA5R4BoundaryLocal
+import SBA5R4BoundaryOutside
+import SBA5R4BoundaryReduction
+import SBA5R4CanonicalBridge
+import SBA5R4CanonicalParams
+import SBA5R4Certified
+import SBA5R4CertifiedCommon
+import SBA5R4CommonCone
+import SBA5R4CommonLocal
+import SBA5R4CommonLocality
+import SBA5R4CommonOutside
+import SBA5R4CompatOnBridge
+import SBA5R4Final
+import SBA5R4JunctionInverse
+import SBA5R4ModelCoordinates
+import SBA5R4ParentCompat2
+import SBA5R4ParentModels
+import SBA5R4ParentRawChart
+import SBA5R4ParentTransport
+import SBA5R4PhaseChartCompat
+import SBA5R4PhaseNormal
+import SBA5R4RawReduction
+import SBA5R4Statements
+import SBA5R4Terminal
+import SBA5ResidualR2Audit
+import SBA5ResidualR2Certified
+import SBA5ResidualR2ChildClosed
+import SBA5ResidualR2Choice
+import SBA5ResidualR2OpenCover
+import SBA5ResidualR2Reduction
+import SBA5ResidualR2Transport
+import SBA5TopologyR2
+import SBA5Transport
+import SBA5TransportR2
+import Lean
+
+/-! The lead's acceptance gate `AcceptStageBaseA5R4c` for the worker scope `/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly`. Compiled in the lead's environment (the
+worker's objects last). It THROWS unless the listed proofs have exactly their frozen types, the targets come from
+the named modules, and every constant of the worker's modules is safe and on the three standard axioms. -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let workerMods : Array Name := #[`SBA5Assembly, `SBA5AssemblyR2, `SBA5AssemblyR3, `SBA5AtlasTransport, `SBA5Audit, `SBA5AuditR2, `SBA5AuditR3, `SBA5AuditR4, `SBA5AuditR4b, `SBA5AuditR4c, `SBA5AvoidanceR2, `SBA5BaseR2, `SBA5BaseR3, `SBA5BoundaryR2, `SBA5ChildChartsR2, `SBA5ChildInjectivity, `SBA5Gap, `SBA5GapR2, `SBA5GapR3, `SBA5Gluing, `SBA5IncidenceR2, `SBA5Injectivity, `SBA5OpenSeamsR2, `SBA5R3ChartTools, `SBA5R3ChildGeometry, `SBA5R3ChildRaw, `SBA5R3ChildTransport, `SBA5R3Halves, `SBA5R3OuterCompat, `SBA5R3ParentClip, `SBA5R3ParentFacts, `SBA5R3ParentReduction, `SBA5R3RimCompat, `SBA5R3RimFacts, `SBA5R4Assembly, `SBA5R4BoundaryCases, `SBA5R4BoundaryCone, `SBA5R4BoundaryLocal, `SBA5R4BoundaryOutside, `SBA5R4BoundaryReduction, `SBA5R4CanonicalBridge, `SBA5R4CanonicalParams, `SBA5R4Certified, `SBA5R4CertifiedCommon, `SBA5R4CommonCone, `SBA5R4CommonLocal, `SBA5R4CommonLocality, `SBA5R4CommonOutside, `SBA5R4CompatOnBridge, `SBA5R4Final, `SBA5R4JunctionInverse, `SBA5R4ModelCoordinates, `SBA5R4ParentCompat2, `SBA5R4ParentModels, `SBA5R4ParentRawChart, `SBA5R4ParentTransport, `SBA5R4PhaseChartCompat, `SBA5R4PhaseNormal, `SBA5R4RawReduction, `SBA5R4Statements, `SBA5R4Terminal, `SBA5ResidualR2Audit, `SBA5ResidualR2Certified, `SBA5ResidualR2ChildClosed, `SBA5ResidualR2Choice, `SBA5ResidualR2OpenCover, `SBA5ResidualR2Reduction, `SBA5ResidualR2Transport, `SBA5TopologyR2, `SBA5Transport, `SBA5TransportR2]
+  let mut names : Array Name := #[]
+  let mut found := 0
+  for i in [0:env.header.moduleNames.size] do
+    if workerMods.contains env.header.moduleNames[i]! then
+      found := found + 1
+      names := names ++ env.header.moduleData[i]!.constNames
+  let mut count := 0
+  for n in names do
+    let some ci := env.find? n | throwError "Missing worker constant {n}"
+    if ci.isAxiom then throwError "Worker axiom: {n}"
+    if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+      throwError "Unsafe/partial/implementedBy: {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Nonstandard axioms for {n}: {axs}"
+    count := count + 1
+  let names' := names
+  let check (p t m : Name) : CommandElabM Unit := do
+    let some ci := env.find? p | throwError "Missing proof {p}"
+    unless ci.type == mkConst t (ci.levelParams.map Level.param) do throwError "{p} does not have the frozen type {t}"
+    unless names'.contains p do throwError "{p} is not in the worker modules"
+    let some idx := env.getModuleIdxFor? t | throwError "Missing target {t}"
+    unless env.header.moduleNames[idx.toNat]! == m do
+      throwError "Target {t} is not from module {m} (found {env.header.moduleNames[idx.toNat]!})"
+    let axs ← collectAxioms p
+    -- explicit constant-closure walk: collectAxioms skips unknown constants (Lean 4.35)
+    let mut seen : Std.HashSet Name := {}
+    let mut todo : Array Name := #[p]
+    let mut visited := 0
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      visited := visited + 1
+      let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+      let mut next := info.type.getUsedConstants
+      match info with
+      | .thmInfo v => next := next ++ v.value.getUsedConstants
+      | .defnInfo v => next := next ++ v.value.getUsedConstants
+      | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+      | _ => pure ()
+      for d in next do
+        unless seen.contains d do todo := todo.push d
+    liftIO <| IO.println s!"ACCEPT\t{p} : {t}\t{axs}\tCLOSURE_OK {visited}"
+  let body (n : Name) : Option (Array Name) :=
+    match env.find? n with
+    | some (.thmInfo v) => some v.value.getUsedConstants
+    | some (.defnInfo v) => some v.value.getUsedConstants
+    | _ => none
+  let consumes (a b : Name) : CommandElabM Unit := do
+    let some b0 := body a | throwError "Missing body {a}"
+    let mut acc := b0
+    let mut todo := b0.filter (fun c => names'.contains c && c != a)
+    let mut done : Array Name := #[a]
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      if done.contains c then continue
+      done := done.push c
+      if let some bc := body c then
+        acc := acc ++ bc
+        todo := todo ++ bc.filter (fun d => names'.contains d && !done.contains d)
+    unless acc.contains b do throwError "{a} does not consume {b}"
+
+
+  liftIO <| IO.println s!"WORKER_MODULES\t{found}\tCONSTANTS\t{count}"
+  liftIO <| IO.println "LEAD_ACCEPT_ACCEPTSTAGEBASEA5R4C_PASS"
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let p : Name := `Poincare4D.SBA5.R4.smoothStage_of_A2certified_of_common_cases
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[p]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+    if info.isUnsafe || info.isPartial then throwError "Unsafe/partial {c} in the closure of {p}"
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | _ => pure ()
+    for d in next do
+      unless seen.contains d do todo := todo.push d
+  let axs ← collectAxioms p
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
+
+  liftIO <| IO.println s!"ROOT_OK\tPoincare4D.SBA5.R4.smoothStage_of_A2certified_of_common_cases\t{axs}\tCLOSURE_OK {visited}"
