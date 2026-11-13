@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_thm51_rows34/dev/probe/Scratch1.lean:5:8: error(lean.unknownIdentifier): Unknown constant `Circle.isEmbedding_coe`
+Circle.coe_injective : Function.Injective Subtype.val
+def Circle : Type :=
+↥(Submonoid.unitSphere ℂ)
+@ContinuousMap.liftClosedCover : {ι : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          (S : ι → Set X) →
+            (φ : (i : ι) → C(↑(S i), Y)) →
+              (∀ (i j : ι) (x : X) (hxi : x ∈ S i) (hxj : x ∈ S j), (φ i) ⟨x, hxi⟩ = (φ j) ⟨x, hxj⟩) →
+                ⋃ i, S i = univ → (∀ (i : ι), IsClosed (S i)) → LocallyFinite S → C(X, Y)
+@ContinuousOn.union_of_isClosed : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] {s t : Set α} {f : α → β},
+  ContinuousOn f s → ContinuousOn f t → IsClosed s → IsClosed t → ContinuousOn f (s ∪ t)
+Poincare4D.ThreeStageMeridian.lemma41_meridian_filling_target : Prop
+def Poincare4D.ThreeStageMeridian.lemma41_meridian_filling_target : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+      ∃ F, ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (Poincare4D.ThreeStageMeridian.secondCoreMeridian T v) z
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph_block : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)),
+  ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T)
+        ((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p)) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p
+@Poincare4D.FiniteKinkRetraction.homotopyFun : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    ↑unitInterval × Poincare4D.FiniteKinkPlumbing.Space sign → Poincare4D.FiniteKinkPlumbing.Space sign
+@Poincare4D.ThreeStageMeridian.local_not_core : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (q : Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k)),
+  (Poincare4D.KinkyPlumbing.closedRealization (sign k) ⋯ q).1 ≠ 0 →
+    (Poincare4D.KinkyPlumbing.closedRealization (sign k) ⋯ q).2 ≠ 0 →
+      Poincare4D.FiniteKinkPlumbing.localInclusion sign k q ∉ Poincare4D.FiniteKinkRetraction.coreSet sign
+@Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion : ∀ {n : ℕ} (sign : Fin n → Bool),
+  IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.outsideInclusion sign)
+@Poincare4D.FiniteKinkPlumbing.localInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) → Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k) → Poincare4D.FiniteKinkPlumbing.Space sign
+Circle.exp : C(ℝ, Circle)
+Poincare4D.CoreCassonTarget.NoTerminalVertices : Poincare4D.CoreCassonTarget.Tree → Prop
+
+exit=1 killed=None peak_rss_kb=4025120 secs=11 run=004-Scratch1

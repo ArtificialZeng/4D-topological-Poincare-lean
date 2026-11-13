@@ -1,0 +1,19 @@
+import R34Carrier
+import TorusCommutatorTarget
+import MeridianDisk
+open Set Metric Topology
+#check @Circle.isEmbedding_coe
+#check @Circle.coe_injective
+#print Circle
+#check @ContinuousMap.liftClosedCover
+#check @ContinuousOn.union_of_isClosed
+#check @Poincare4D.ThreeStageMeridian.lemma41_meridian_filling_target
+#print Poincare4D.ThreeStageMeridian.lemma41_meridian_filling_target
+#check @Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph_block
+#check @Poincare4D.FiniteKinkRetraction.homotopyFun
+#check @Poincare4D.ThreeStageMeridian.local_not_core
+#check @Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion
+#check @Poincare4D.FiniteKinkPlumbing.localInclusion
+#check @Circle.exp
+#check @Poincare4D.CoreCassonTarget.NoTerminalVertices
+example (z : ℂ) (h : ‖z‖ = 1) : Circle := ⟨z, by simpa [Submonoid.unitSphere] using h⟩
