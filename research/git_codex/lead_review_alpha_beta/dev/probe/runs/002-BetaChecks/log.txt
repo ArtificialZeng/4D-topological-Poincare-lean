@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_alpha_beta/dev/probe/BetaChecks.lean:20:64: error: unsolved goals
+T : LevelTree
+D : SBDefiningData T
+B : BetaPresentation D
+⊢ ⋃ x,
+      { design := univ, design_closed := ⋯, frontier_in_design := ⋯, negative_in_design := ⋯, disk := B.disk,
+            disk_embedding := ⋯, disk_flat := ⋯, disk_disjoint := ⋯, disk_in_design := ⋯, cut := B.cut, cut_pos := ⋯,
+            cut_lt := ⋯, collar := B.collar, collar_embedding := ⋯, collar_root := ⋯, collar_in_design := ⋯ }.bareGap
+        x ⊆
+    ⋃ n, range ⇑(B.disk n)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_alpha_beta/dev/probe/BetaChecks.lean:33:11: error: Application type mismatch: The argument
+  n
+has type
+  ℕ
+but is expected to have type
+  Set ↑D.Retained
+in the application
+  Exists.intro n
+Poincare4D.ActualBetaDesign.BetaPresentation.quotient_q {T : LevelTree} {D : SBDefiningData T}
+  (B : BetaPresentation D) : IsQuotientMap ⇑B.q
+Poincare4D.ActualBetaDesign.BetaPresentation.q_eq_iff {T : LevelTree} {D : SBDefiningData T} (B : BetaPresentation D)
+  (x y : ↑D.Retained) : B.q x = B.q y ↔ B.betaLabel x = B.betaLabel y
+Poincare4D.ActualBetaDesign.BetaPresentation.compact_frontier_singleton {T : LevelTree} {D : SBDefiningData T}
+  (B : BetaPresentation D) {x y : D.K} (hx : x ∈ D.positiveFrontier) (h : B.compactQ x = B.compactQ y) : x = y
+Poincare4D.ActualBetaDesign.BetaPresentation.sphere_infty_singleton {T : LevelTree} {D : SBDefiningData T}
+  (B : BetaPresentation D) {z : OnePoint ↑B.Interior} (h : B.sphereQ z = B.sphereQ OnePoint.infty) : z = OnePoint.infty
+Poincare4D.ActualBetaDesign.actualBetaDesignIdentificationTarget.{u, v} {T : LevelTree} {D : SBDefiningData T}
+  (B : BetaPresentation D) {Φ : Type u} [TopologicalSpace Φ] {Y : Type v} [TopologicalSpace Y] (designToY : C(Φ, Y))
+  (designCollar : C(↑(ThreadingContract.OpenCollar T B.cut), Φ)) : Prop
+Poincare4D.ActualBetaDesign.actualBetaToCommonQuotientTarget.{u, v} {T : LevelTree} {D : SBDefiningData T}
+  (B : BetaPresentation D) {N X : Type u} [TopologicalSpace N] [TopologicalSpace X] {Q : LevelTree}
+  {F : ThreadingContract.FramedTower N Q} (P : ThreadingContract.OpenCassonPlacement F X) (model : X ≃ₜ ↑D.Retained)
+  {Y : Type v} [MetricSpace Y] (qα : C(ThreadingContract.OpenHandle Q, Y)) : Prop
+Poincare4D.CollarEndpoint.CommonQuotientInput.{u, v} {N : Type u} [TopologicalSpace N] {Q : LevelTree}
+  {F : ThreadingContract.FramedTower N Q} {X : Type u} [TopologicalSpace X]
+  (P : ThreadingContract.OpenCassonPlacement F X) (Y : Type v) [MetricSpace Y] : Type (max u v)
+'IndependentBetaReview.collar_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentBetaReview.designCollar_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4165792 secs=11 run=002-BetaChecks
