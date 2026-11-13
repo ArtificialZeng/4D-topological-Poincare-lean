@@ -1,71 +1,66 @@
-# LEAD-CX-PCOLL-A2 continuation 4 report
+# LEAD-CX-PCOLL-A2 continuation 5 report
 
-2026-11-14. PARTIAL. Claude leads. Item 1 is complete with exactly its requested hypotheses. FundamentalInjectivityProduced and EmbProduced remain open. The requested PCA2MainS2 reduction to junctionSmallTarget plus only OffTubesAnnulusProduced and SmoothNegProduced is NOT proved. No counterexample to either target or either residual field was found. The original poincare_4d_topological remains INCOMPLETE.
+2026-11-14. BLOCKED on a proved inconsistency of the specified intermediate readout. The collar target is not disproved. Neither FundamentalInjectivityProduced nor EmbProduced was produced; PCA2MainS3 with only SmoothNegProduced is not proved. Original poincare_4d_topological remains INCOMPLETE.
 
 ## Official results
 
-| New module | Probe exit-0 run | Official receipt | Exit | Lines | Proved scope |
-|---|---:|---|---:|---:|---|
-| PCA2Certified | 068 | build/PCA2Certified-001.json | 0 | 49 | Certified target with the same five hypotheses as MainS |
-| PCA2AngleBounds | 072 | build/PCA2AngleBounds-001.json | 0 | 147 | Outside angular estimates and local phase perturbation estimates |
-| PCA2InjAngles | 075 | build/PCA2InjAngles-001.json | 0 | 164 | Actual produced cone jPolarOK, including both strict angular windows |
-| PCA2InjRegions | 076 | build/PCA2InjRegions-001.json | 0 | 80 | Opposite port regions are disjoint; whole-chart overlaps proved |
-| PCA2InjMain | 078 | build/PCA2InjMain-001.json | 0 | 106 | Complete same-cone injection, opposite-cone exclusion, closed-core injection |
-| PCA2EmbMain | 082 | build/PCA2EmbMain-001.json | 0 | 118 | Relative polar/block chart including closed normal face; phase-window injection reduction |
-| PCA2Audit5 | 083 | build/PCA2Audit5-001.json | 0 | 117 | Cumulative throwing closure/hash audit and exact theorem consumers |
+| Module | Exit-0 probe | Official receipt | Exit | Lines |
+|---|---:|---|---:|---:|
+| PCA2ReadoutDef | 084 | build/PCA2ReadoutDef-001.json | 0 | 53 |
+| PCA2ReadoutAgree | 087 | build/PCA2ReadoutAgree-001.json | 0 | 76 |
+| PCA2ReadoutLeft | 089 | build/PCA2ReadoutLeft-001.json | 0 | 78 |
+| PCA2Audit6 | 090 | build/PCA2Audit6-001.json | 0 | 127 |
 
-Each new module was probed successfully before its sole official build. There were no new official failed builds or watchdog kills. All seven current source hashes equal both hashes in their official receipts. Every source with an exit-0 receipt was left unchanged after its successful build. No accepted module was rebuilt. PROVENANCE5.json records receipt/source hashes and audit counts.
+All four modules passed probes before their sole official builds. No new official failures or watchdog kills. All source hashes match both source hashes in their receipts. No exit-0 module was subsequently edited or rebuilt. PROVENANCE6.json records these checks. Earlier reports and per-module checkpoint updates are preserved in continuation_history/.
 
-## Exact certified theorem: conditional
+## Exact readout requirements and the obstruction
 
-```lean
-Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2_of_junctionSmall
-    (hJ : junctionSmallTarget)
-    (hT : PCA2.OffTubesAnnulusProduced hJ)
-    (hI : PCA2.FundamentalInjectivityProduced hJ)
-    (hE : PCA2.EmbProduced hJ)
-    (hS : PCA2.SmoothNegProduced hJ) : pcollA2CertifiedTargetR2
-```
+PCA2ReadoutDef:11 defines ReadoutLaw C N R as recovery of the actual normal coordinate and depth, with (R(G(q))).1.re = q.1.re + z for some integer z. This is the literal phase-modulo-integers law requested for a readout into Complex x Complex. PCA2ReadoutDef:18 defines WindowReadoutContinuous C N R as continuity of the SAME R on G(parentSide intersect phaseWindow tau) for every tau. Continuity away from those images is not required.
 
-This supplies exactly pcollA2CertifiedTargetR2 from the staged SBA5R4Certified object. producedCollar reuses collar_of_residual with accepted field suppliers. producedCollar_certified supplies chosenTube.rho, disk_lt, rho_lt and small.data.good. Thus the junction body is at the resulting collar's own eta/profile. It is not a certificate transported from another cutoff or from an unrelated collar. Staged certificate source and object hashes match imports/SBA5R4Certified/PROVENANCE.json.
-
-The existing noncertified theorem remains:
+The new negative theorem is:
 
 ```lean
-pcollA2TargetR2_of_junctionSmall
-    (hJ : junctionSmallTarget)
-    (hT : PCA2.OffTubesAnnulusProduced hJ)
-    (hI : PCA2.FundamentalInjectivityProduced hJ)
-    (hE : PCA2.EmbProduced hJ)
-    (hS : PCA2.SmoothNegProduced hJ) : pcollA2TargetR2
+Poincare4D.ParentCollarLead.PCA2.no_single_window_continuous_readout
+    {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+    (C : PCA2.PieceParameters sign k) (N : ℕ) :
+    ¬ ∃ R : FiniteKinkPlumbing.Space sign → ℂ × ℂ,
+      PCA2.ReadoutLaw C N R ∧ PCA2.WindowReadoutContinuous C N R
 ```
 
-All four Produced predicates remain exactly the accepted definitions, quantified only over actual chosenTube outputs. No other worker's predicates were renamed, edited or attacked. Their joint satisfiability is not established here.
+It assumes only the displayed accepted PieceParameters and count. No junction hypothesis or residual geometric predicate is used. no_produced_continuous_readout (source/PCA2ReadoutLeft.lean:71) specializes the theorem to the actual chosenTube(hJ,sign,k,epsilon0,hpositive), with no further hypotheses.
 
-## Item 2: results and precise remaining injection work
+The proof is exact. Put q(t)=((t:Complex),0). coreParam_parent puts it in the actual parent side. pieceMap_coreLoop identifies its image with the original continuous attaching core loop. coreLoop_one_eq_zero proves G(q(1))=G(q(0)). If R satisfied window-image continuity, windowReadout_core_continuous proves r(t)=(R(G(q(t)))).1.re continuous on the entire real line: near each t, q(u) is in the phase window centered at t. The modulo law gives r(t)=t+z(t) with integer z(t). Periodicity gives r(1)=r(0). Thus g(t)=r(t)-t is continuous and integer-valued with g(1)=g(0)-1. The IVT supplies the noninteger value g(0)-1/2, a contradiction.
 
-The numerical check preceded the angular proof: 67584 samples at eta=1/128, both signs and junctions, kappa/eta up to 1/16, epsilon/eta up to 1/16. Max |alpha-pi/2|=.03120288367253643; max |theta-pi/2|=.06959021609316118; min normal radius=.12451171875. dev/num/check_angles5.py and its JSON/log reproduce the diagnostic. These numbers are not used as proof.
+The exact numeric seam parameters are t=0 and t=1, depth=0, normal coordinate=0. core_zero_in_two_window_images proves the same block point lies in both corresponding window images. seam_real_lifts_disagree proves local lifts recovering those parameters exactly differ by 1 at this common point. This is the mandated periodic identification, not a collision forbidden by A2. No collision away from shared endpoints is claimed.
 
-cone_angles_produced proves jPolarOK for every actual parent cone point. The proof uses the accepted compact radial threshold, forces the outer linear PL graph branches at zero depth, bounds the regularized phase change, proves the explicit outside gammaY positive, and uses the convex weight. No angular hypothesis remains in same_cone_inj. parent_cone_box and parent_noncore_depth discharge the other assumptions of the accepted cone_block_inj.
+READOUT_OBSTRUCTION6.md gives the mathematical diagnosis. The result concerns an unwrapped REAL phase in a single map together with the stated continuity. It does not forbid a circle-valued phase or a circular encoding with a different readout law.
 
-cdisk_left_ne_right proves disjointness of the two entire port-disk regions of one patch directly from their definitions and the quotient inclusions. different_cones_ne applies this to actual pieceMap values. core_inj uses the attaching-map closed embedding and the fundamental phase interval, including all zero-depth closed-disk points.
+## Status per requested item
 
-The broad local/outside chart ranges cannot serve as the other pairwise-disjoint regions. cReg_overlaps_local gives an exact polar witness with base radius 3/16 and normal radius 1/16; cReg_overlaps_outside uses base radius 3/8 and normal radius 1/16. Both use polar phase pair (0,0), any sign, either port. These witnesses refute coarse whole-chart disjointness, not actual piece-map injection. The actual phase-ordered local/cone/outside images have not been separated.
+1. Exact readout law and continuity requirement defined. readout_fundamental_inj proves that the modulo left law supplies fundamental injection. fundamentalInjectivityProduced_of_readouts packages this conditional implication for chosen outputs. A readout producer satisfying the requested continuity cannot exist, by the theorem above; none was asserted or postulated.
+2. The periodic overlap is formalized and exact real local lifts disagree there. Agreement modulo integers is valid. Patching them into ONE real phase continuous on every window image is impossible, even allowing arbitrary integer choices in the left law. Other inverse-image overlap claims remain open.
+3. No actual readout left law was produced; the conditional implication to FundamentalInjectivityProduced is proved. This does not supply global injection.
+4. No PCA2ReadoutEmb producer exists on this branch: the needed R with the stated continuity is impossible. The previously accepted relative polar/block chart remains unchanged. EmbProduced remains open.
+5. No PCA2MainS3 theorem with only SmoothNegProduced was proved. The other worker's off-tubes and smoothness definitions/results were not changed or worked on. The lead-provided reduction offTubesAnnulusProduced_of_inj cannot be used to remove a hypothesis until injection is supplied. PCA2Audit6 is complete.
 
-Remaining: local and outside injection after unwrapping angles on the extended transverse disk; adjacent cone/local and cone/outside ordered-image membership and separation; core versus noncore separation. The accepted integer-shift bookkeeping is ready once fundamental injection is supplied. FundamentalInjectivityProduced itself is not a theorem in this output.
+A corrected route would use a phase in AddCircle 1, hence a codomain ((AddCircle 1) x Real) x Complex, or window-dependent real readouts with integer overlap transition functions. A complex circular encoding is another possible representation but requires a different left law. These corrections do not themselves prove the missing inverse overlap/ordering or openness claims. They do not change ParentCollarR2 or either frozen A2 target.
 
-## Item 3: results and precise remaining embedding work
+## Unchanged target theorem hypotheses
 
-isOpenEmbedding_cdisk proves the whole relative cReg chart is an open embedding into the actual block. isOpenEmbedding_polarDisk and isOpenEmbedding_polarBlock prove an open embedding from PolarHalf, defined by jPolarOK and normal row <= normalRadius. This includes the closed normal face. The proof uses the exact jDisk inverse, the relative topology, and isOpen_cdisk_image.
+Both accepted pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSmall retain exactly:
 
-polarBlock_comp_iff reduces a parametrized block cone embedding exactly to its polar half-space parametrization. phase_window_injective removes all integer shifts on phase windows once fundamental injection is available. embProduced_of_continuous_open is an explicit reduction, not a producer: continuity and IsOpenMap of every actual phase-window restriction remain inputs.
+```lean
+(hJ : junctionSmallTarget)
+(hT : PCA2.OffTubesAnnulusProduced hJ)
+(hI : PCA2.FundamentalInjectivityProduced hJ)
+(hE : PCA2.EmbProduced hJ)
+(hS : PCA2.SmoothNegProduced hJ)
+```
 
-Remaining: continuity of the actual piecewise map through the closed core and interfaces, and relative openness of its parametrization there. An ambient local inverse on a noncore analytic box alone does not prove the zero-depth closed-core obligation. EmbProduced itself is not proved.
+Their conclusions are pcollA2TargetR2 and pcollA2CertifiedTargetR2 respectively. They remain conditional on all four Produced predicates. No claim of their joint satisfiability or an unconditional A2 solution is made here.
 
-## Item 4 and audit
+## Throwing audit and boundaries
 
-No PCA2MainS2 module or theorem with only the two other worker predicates was produced. Removing hI or hE without their proofs would be unjustified. The exact certified and noncertified conditionals above are the final available target statements.
+PCA2Audit6 official 001 exit 0: 32 modules, 389 declarations, 278 theorem declarations including generated ones, constant closure 43658. It throws on unknown constants, disallowed owned declarations, unsafe/partial closure declarations, and every axiom outside propext, Quot.sound, Classical.choice. It also rejects the superseded UniformAssemblyAvailable from proof closure. Both statement freezes, previous input manifests, and FROZEN_INPUTS6.sha256 verify. Exact consumers check the unchanged certified/noncertified conditionals and the new obstruction statement.
 
-PCA2Audit5 official 001 exit 0: 29 owned modules, 366 declarations, 259 theorem declarations (including generated ones), constant closure 43634. It throws on unknown constants, unsafe/partial closure declarations, and every axiom outside propext, Quot.sound, Classical.choice. The closure does not use the superseded UniformAssemblyAvailable assumption. The source imports PCA2Main only through the existing constructor's safe dependencies; the obsolete assembly predicate is absent from the proof closure. Frozen input manifests and both statement freezes verify. FROZEN_INPUTS5.sha256 additionally pins all six new proof modules and the staged certificate object/provenance.
-
-All writes stayed inside the allocated scope. No network, subagents, Git mutations, installs, environment/toolchain/configuration edits or dependency rebuilds were used. Failed probes and all WIP are preserved. HANDOFF.md records the mathematical block. Earlier continuation reports/checkpoint updates are preserved in continuation_history/.
+All writes stayed inside scope. No subagents, network, Git mutation, installs, environment/toolchain/configuration edits or dependency rebuilds. Accepted/frozen modules, excluded evidence and all WIP were preserved. The single-real-phase readout branch stops on the proved obstruction. HANDOFF.md gives the continuation point; no questions or approvals are pending.
