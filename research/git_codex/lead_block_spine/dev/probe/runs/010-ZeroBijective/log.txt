@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroBijective.lean:55:70: error: linarith failed to find a contradiction
+case h1
+s : Fin 0 → Bool
+a : ↑(PositiveBoundary s)
+t : ↑I
+c : ↑(ActualCore s)
+h : (cylinderProductZero s) (a, t) = ↑c
+he : t = 0
+a✝ : t < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroBijective.lean:97:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.241 = ?m.241
+with the goal
+  ((p.1, ⟨↑w, ⋯⟩).1, scaleNormal t (p.1, ⟨↑w, ⋯⟩).2) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.241.2 = ?m.241.2 → ?m.241 = ?m.241
+
+case neg
+s : Fin 0 → Bool
+p : FiniteKinkPorts.Outside 0
+hw : ¬↑p.2 = 0
+hnorm : 0 < ‖↑p.2‖
+w : ↑(sphere 0 normalRadius) := ⋯
+a : ↑(PositiveBoundary s) := ⋯
+t : ↑I := ⋯
+⊢ ((p.1, ⟨↑w, ⋯⟩).1, scaleNormal t (p.1, ⟨↑w, ⋯⟩).2) = p
+
+exit=1 killed=None peak_rss_kb=4065280 secs=12 run=010-ZeroBijective

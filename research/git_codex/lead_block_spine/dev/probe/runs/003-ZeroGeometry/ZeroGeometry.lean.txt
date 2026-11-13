@@ -1,0 +1,67 @@
+import PlacementGeometry
+import ReembeddingCoreConsistency
+import Poincare4D.FiniteKinkRetraction
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.BlockSpineConstruction
+open Set Metric Topology ContinuousMap unitInterval
+open DifferentialGeometry.Topology
+open GlobalSelfPlumbing (Plane normalRadius)
+open PlacementContract
+
+abbrev ZeroBase := FiniteKinkPorts.Base 0
+abbrev NormalDisk := closedBall (0 : Plane) normalRadius
+
+ theorem zero_base (z : Plane) : z ∈ FiniteKinkPorts.outsideBase 0 ↔ ‖z‖ ≤ 4 := by
+  simp [FiniteKinkPorts.outsideBase, FiniteKinkPorts.Label,
+    FiniteKinkPorts.outerRadius, mem_closedBall_zero_iff]
+
+ theorem outside_surjective_zero (s : Fin 0 → Bool) :
+    Function.Surjective (FiniteKinkPlumbing.outsideInclusion s) := by
+  intro x
+  induction x using Quot.ind with
+  | mk x =>
+    cases x with
+    | inl x => exact Fin.elim0 x.1
+    | inr x => exact ⟨x, rfl⟩
+
+ def outsideHomeomorphZero (s : Fin 0 → Bool) :
+    FiniteKinkPorts.Outside 0 ≃ₜ Block s :=
+  Homeomorph.homeomorphOfContinuousOpen
+    (Equiv.ofBijective _ ⟨(FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).injective,
+      outside_surjective_zero s⟩)
+    (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).continuous
+    (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).isOpenMap
+
+ theorem negative_outside_zero (s : Fin 0 → Bool) (p : FiniteKinkPorts.Outside 0) :
+    FiniteKinkPlumbing.outsideInclusion s p ∈ negativeFace s ↔ ‖(p.1 : Plane)‖ = 4 := by
+  change _ ∈ range (FiniteCorrectedOuterMark.correctedMark s) ↔ _
+  rw [FiniteCorrectedOuterMark.range_correctedMark]
+  constructor
+  · rintro ⟨a, ha⟩
+    have h := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).injective ha
+    have hb := congrArg (fun q : FiniteKinkPorts.Outside 0 => (q.1 : Plane)) h
+    exact hb ▸ mem_sphere_zero_iff_norm.mp a.1.2
+  · intro hp
+    exact ⟨(⟨(p.1 : Plane), mem_sphere_zero_iff_norm.mpr hp⟩, p.2), rfl⟩
+
+ def normalRimZero (s : Fin 0 → Bool) : Set (Block s) :=
+  FiniteKinkPlumbing.outsideInclusion s '' {p | ‖(p.2 : Plane)‖ = normalRadius}
+
+ theorem normalRimZero_closed (s : Fin 0 → Bool) : IsClosed (normalRimZero s) :=
+  (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).isClosedMap _
+    (isClosed_eq (continuous_subtype_val.comp continuous_snd).norm continuous_const)
+
+ theorem boundary_diff_subset_rim_zero (s : Fin 0 → Bool) :
+    FiniteKinkBoundary.boundarySet s \ negativeFace s ⊆ normalRimZero s := by
+  intro x hx
+  obtain ⟨p, rfl⟩ := outside_surjective_zero s x
+  have hb := (FiniteKinkBoundary.outsideInclusion_mem_iff s p).mp hx.1
+  rcases (FiniteKinkBoundary.outsideBoundary_iff p).mp hb with hb | hn
+  · exact (hx.2 ((negative_outside_zero s p).mpr hb)).elim
+  · exact ⟨p, hn, rfl⟩
+
+end Poincare4D.BlockSpineConstruction

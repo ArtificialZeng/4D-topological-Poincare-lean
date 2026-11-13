@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/LocalCylinderCover.lean:41:98: error: typeclass instance problem is stuck
+  Preorder ?m.444
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Preorder` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/LocalCylinderCover.lean:41:92: error: Type mismatch
+  le_rfl
+has type
+  ?m.446 ≤ ?m.446
+but is expected to have type
+  ‖q.1‖ ≤ portRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/LocalCylinderCover.lean:50:6: error: linarith failed to find a contradiction
+case h1
+p : KinkyPlumbing.Ambient
+ha : 0 < ‖p.1‖
+hb : 0 < ‖p.2‖
+horder : ‖p.2‖ ≤ ‖p.1‖
+har : ‖p.1‖ ≤ portRadius
+hbr : ‖p.2‖ ≤ normalRadius
+t : ↑I := ⟨‖p.2‖ / normalRadius, ⋯⟩
+ht : 0 < ↑t
+hd : 0 < 2 - ↑t
+A : ℝ := (‖p.1‖ + 2 * (1 - ↑t) * normalRadius) / (2 - ↑t)
+htr : ↑t * normalRadius = ‖p.2‖
+hAeq : (2 - ↑t) * A = ‖p.1‖ + 2 * (1 - ↑t) * normalRadius
+hAl : normalRadius ≤ A
+hAu : A ≤ portRadius
+hA : 0 < A
+q : KinkyPlumbing.Ambient := ((A / ‖p.1‖) • p.1, (normalRadius / ‖p.2‖) • p.2)
+hq1 : ‖q.1‖ = A
+hq2 : ‖q.2‖ = normalRadius
+hq : q ∈ localRim
+a✝ : ↑t * A * 8 + (1 - ↑t) * 2 * (A * 8 - 1) < 8 * ‖p.1‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/LocalCylinderCover.lean:73:94: error: Application type mismatch: The argument
+  Or.inl
+has type
+  ?m.123 → ?m.123 ∨ ?m.124
+but is expected to have type
+  p ∈ KinkyPlumbing.closedTube portRadius normalRadius →
+    Prod.swap p ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+in the application
+  Or.elim hp ?m.122 Or.inl
+
+exit=1 killed=None peak_rss_kb=4091120 secs=10 run=027-LocalCylinderCover

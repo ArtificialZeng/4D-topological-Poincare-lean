@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroCoordinates.lean:14:33: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  (outsideHomeomorphZero s).symm
+of type
+  Block s ≃ₜ FiniteKinkPorts.Outside 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroCoordinates.lean:18:2: error: Type mismatch
+  Homeomorph.symm_apply_apply (outsideHomeomorphZero s) p
+has type
+  (outsideHomeomorphZero s).symm ((outsideHomeomorphZero s) p) = p
+but is expected to have type
+  (coordinatesZero s) (FiniteKinkPlumbing.outsideInclusion s p) = p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_block_spine/dev/probe/ZeroCoordinates.lean:22:2: error: Type mismatch
+  Homeomorph.apply_symm_apply (outsideHomeomorphZero s) x
+has type
+  (outsideHomeomorphZero s) ((outsideHomeomorphZero s).symm x) = x
+but is expected to have type
+  FiniteKinkPlumbing.outsideInclusion s ((coordinatesZero s) x) = x
+
+exit=1 killed=None peak_rss_kb=4092960 secs=10 run=008-ZeroCoordinates

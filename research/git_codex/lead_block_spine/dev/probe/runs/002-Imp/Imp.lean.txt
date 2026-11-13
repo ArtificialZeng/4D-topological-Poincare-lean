@@ -1,0 +1,9 @@
+import PlacementGeometry
+import ReembeddingCoreConsistency
+import Poincare4D.FiniteKinkRetraction
+#check @Poincare4D.PlacementContract.BlockSpine
+#check @Poincare4D.ActualReembeddingContract.actualBlockMappingCylinderTarget
+#check @Poincare4D.ActualReembeddingContract.negativeFace_eq_raw
+#check @Poincare4D.FiniteKinkRetraction.strongDeformationRetractActualCore
+#check @Poincare4D.FiniteKinkCore.coreDisk
+#check @Poincare4D.FiniteKinkBoundary.boundarySet
