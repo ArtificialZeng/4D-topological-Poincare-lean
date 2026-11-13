@@ -1,0 +1,73 @@
+@DifferentialGeometry.Topology.integralRelativeHomologyMap : {X Y : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      (n : ℕ) →
+        (f : C(X, Y)) →
+          {A : Set X} →
+            {B : Set Y} →
+              Set.MapsTo (⇑f) A B →
+                ↑(DifferentialGeometry.Topology.integralRelativeHomology n A) →ₗ[ℤ]
+                  ↑(DifferentialGeometry.Topology.integralRelativeHomology n B)
+@OriginalCountableMorseDecomposition.OriginalRealization.exhaustion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            OriginalCountableMorseDecomposition.OriginalRealization U →
+              CompactExhaustion ↑(ProperCobordism.CappedCylinder ↑U)
+@[reducible] def Poincare4D.TriadContractR3.NoHandles.X : Type :=
+↑Sphere4 × ↑unitInterval
+@TriadContractR3.incidence : {A B X : Type} →
+  [inst : TopologicalSpace A] →
+    [inst_1 : TopologicalSpace B] →
+      [inst_2 : TopologicalSpace X] →
+        {FX : TriadContractR3.Faces X} →
+          {D : TriadContractR3.Filtration FX} → TriadContractR3.Homology D → (Fin D.three → ℤ) →ₗ[ℤ] Fin D.two → ℤ
+@MDifferentiableAt.mfderiv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {f : M → M'} {x : M},
+  MDiffAt f x →
+    mfderiv% f x =
+      ↑(tangentSpaceCastModel I' (f x)).symm ∘SL
+        fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (Set.range ↑I) (↑(extChartAt I x) x) ∘SL
+          ↑(tangentSpaceCastModel I x)
+@MDifferentiableAt.differentiableWithinAt_writtenInExtChartAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {f : M → M'} {x : M},
+  MDiffAt f x → DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (Set.range ↑I) (↑(extChartAt I x) x)
+@LinearMap.injective_iff_surjective_of_finrank_eq_finrank : ∀ {K : Type u_1} {V : Type u_2} [inst : DivisionRing K]
+  [inst_1 : AddCommGroup V] [inst_2 : Module K V] {V₂ : Type u_3} [inst_3 : AddCommGroup V₂] [inst_4 : Module K V₂]
+  [FiniteDimensional K V] [FiniteDimensional K V₂],
+  Module.finrank K V = Module.finrank K V₂ → ∀ {f : V →ₗ[K] V₂}, Function.Injective ⇑f ↔ Function.Surjective ⇑f
+@Section10SkeletonR3.selectedTailR3 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              Section10SkeletonR2.ImprovedEndsR2 R → ℕ → Set ↑(Section10Skeleton.W U)
+@TriadContractR3.OnePair.CornerObstruction.old_patch_normal_zero : ∀
+  {H : TriadContractR3.OnePair.CornerObstruction.F → TriadContractR3.OnePair.CornerObstruction.E}
+  {D : TriadContractR3.OnePair.CornerObstruction.F →L[ℝ] TriadContractR3.OnePair.CornerObstruction.E},
+  HasFDerivAt H D 0 →
+    TriadContractR3.OnePair.CornerObstruction.normal (H 0) = 0 →
+      (∀ᶠ (w : TriadContractR3.OnePair.CornerObstruction.F) in nhds 0,
+          0 ≤ TriadContractR3.OnePair.CornerObstruction.normal (H w)) →
+        TriadContractR3.OnePair.CornerObstruction.normal ∘SL D = 0
+@TriadContractR3.OnePair.CornerObstruction.ray_derivative : ∀ {V : Type} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] {f : V → ℝ} {f' : V →L[ℝ] ℝ},
+  HasFDerivAt f f' 0 → ∀ (v : V), HasDerivAt (fun t => f (t • v)) (f' v) 0
+@HasFDerivWithinAt.comp_hasDerivWithinAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {E : Type u_3} [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {s : Set 𝕜} {l : F → E} {l' : F →L[𝕜] E} {t : Set F},
+  HasFDerivWithinAt l l' t (f x) → HasDerivWithinAt f f' s x → Set.MapsTo f s t → HasDerivWithinAt (l ∘ f) (l' f') s x
+
+exit=0 killed=None peak_rss_kb=4256272 secs=16 run=004-Names
