@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:20:2: error: Tactic `subst` failed: did not find equation for eliminating 'z'
+
+p : Placement
+k : ℕ
+x : Disk k
+z : Disk (5 - k)
+hd : (x, z) ∈ modelDomain p k
+hz : (x, z).2 = 0
+hn : ‖(x, z).1‖ ≤ 1
+⊢ (x, z) ∈ modelRegion p k
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:46:6: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModel X N S O
+i : Fin j
+w : MS (S i).k
+hw : w ∈ modelRegion (S i).placement (S i).k ∩ {w | 0 ≤ mu1 w}
+hx : M.chart i w ∉ X
+h : M.chart i w ∈ ⋃ i, M.chart i '' (modelRegion (S i).placement (S i).k ∩ {w | 0 ≤ mu1 w})
+hm : mu0 w < 0
+hn : ¬‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2 < 1000
+hb : beta (‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2) = 0
+hp : w ∈ {w | 0 ≤ mu0 w + 2 * beta (‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2)}
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:45:22: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mu1, mul_zero, add_zero] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:45:26: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mu1, hb, add_zero] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:45:36: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mu1, hb, mul_zero] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:66:4: error: Tactic `subst` failed: did not find equation for eliminating 'z'
+
+case mp
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModel X N S O
+i : Fin j
+x : Disk (S i).k
+z : Disk (5 - (S i).k)
+hw : (x, z) ∈ modelCore (S i).placement (S i).k
+hz : (x, z).2 = 0
+⊢ M.chart i (x, z) ∈ (S i).disk
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGResidual.lean:77:33: error: invalid `▸` notation, failed to compute motive for the substitution

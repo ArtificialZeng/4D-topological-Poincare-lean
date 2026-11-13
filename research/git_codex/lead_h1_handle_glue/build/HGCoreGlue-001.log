@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_handle_glue/source/HGCoreGlue.lean:45:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+hm : modelRetractTarget
+M : HandleModel X N S O
+i : Fin j
+left✝ :
+  modelTrace (S i).placement (S i).k ∩ {w | mu0 w = 0} ∪ modelCore (S i).placement (S i).k ⊆
+    modelTrace (S i).placement (S i).k
+right✝ :
+  ∃ H,
+    (∀ (x : ↑(modelTrace (S i).placement (S i).k)), H (0, x) = ↑x) ∧
+      (∀ (t : ↑unitInterval) (x : ↑(modelTrace (S i).placement (S i).k)),
+          H (t, x) ∈ modelTrace (S i).placement (S i).k) ∧
+        (∀ (x : ↑(modelTrace (S i).placement (S i).k)),
+            H (1, x) ∈ modelTrace (S i).placement (S i).k ∩ {w | mu0 w = 0} ∪ modelCore (S i).placement (S i).k) ∧
+          (∀ (t : ↑unitInterval) (x : ↑(modelTrace (S i).placement (S i).k)),
+              ↑x ∈ modelTrace (S i).placement (S i).k ∩ {w | mu0 w = 0} ∪ modelCore (S i).placement (S i).k →
+                H (t, x) = ↑x) ∧
+            ∀ (t : ↑unitInterval) (x : ↑(modelTrace (S i).placement (S i).k)),
+              ↑x ∈ modelFace (S i).placement (S i).k → H (t, x) ∈ modelFace (S i).placement (S i).k
+⊢ HGLocalRetraction (trace Mode.attach X M.tail) (frontier X ∪ ⋃ i, (S i).disk) (hg_patches M (some i))
