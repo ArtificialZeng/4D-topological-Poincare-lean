@@ -1,0 +1,14 @@
+import ActualBetaRecognitionTarget
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+#check Homeomorph.sets
+#check Homeomorph.subtype
+#check Homeomorph.subtypeCongr
+#check Homeomorph.setCongr
+#check Homeomorph.image
+#check IsCompact.exists_isMinOn
+#check IsCompact.exists_forall_le
+#check OnePoint.continuous_coe
+#check IsProperMap.isClosedMap
+#check isProperMap_iff_isClosedMap_and_compact_fibers
+#check ContinuousMap.continuous
+#check Metric.continuous_iff

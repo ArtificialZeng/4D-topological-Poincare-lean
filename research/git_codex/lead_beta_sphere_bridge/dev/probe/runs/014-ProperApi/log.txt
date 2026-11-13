@@ -1,0 +1,10 @@
+Homeomorph.isProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+  IsProperMap ⇑e
+IsProperMap.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Y} {g : Y → Z} (hg : IsProperMap g) (hf : IsProperMap f) : IsProperMap (g ∘ f)
+ContinuousMap.ext.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f g : C(X, Y)}
+  (h : ∀ (a : X), f a = g a) : f = g
+Homeomorph.trans_apply.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (h₁ : X ≃ₜ Y) (h₂ : Y ≃ₜ Z) (x : X) : (h₁.trans h₂) x = h₂ (h₁ x)
+
+exit=0 killed=None peak_rss_kb=4071120 secs=10 run=014-ProperApi

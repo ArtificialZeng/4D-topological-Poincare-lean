@@ -1,0 +1,23 @@
+Homeomorph.sets.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {t : Set Y} (h : X ≃ₜ Y) (h_eq : s = ⇑h ⁻¹' t) : ↑s ≃ₜ ↑t
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_beta_sphere_bridge/dev/probe/Apis.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.subtypeCongr`
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+Homeomorph.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
+  (s : Set X) : ↑s ≃ₜ ↑(⇑e '' s)
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_beta_sphere_bridge/dev/probe/Apis.lean:9:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.exists_forall_le`
+OnePoint.continuous_coe.{u_1} {X : Type u_1} [TopologicalSpace X] : Continuous OnePoint.some
+IsProperMap.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (h : IsProperMap f) : IsClosedMap f
+isProperMap_iff_isClosedMap_and_compact_fibers.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} : IsProperMap f ↔ Continuous f ∧ IsClosedMap f ∧ ∀ (y : Y), IsCompact (f ⁻¹' {y})
+ContinuousMap.continuous.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) : Continuous ⇑f
+Metric.continuous_iff.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
+  Continuous f ↔ ∀ (b : α), ∀ ε > 0, ∃ δ > 0, ∀ (a : α), dist a b < δ → dist (f a) (f b) < ε
+
+exit=1 killed=None peak_rss_kb=4081376 secs=10 run=004-Apis
