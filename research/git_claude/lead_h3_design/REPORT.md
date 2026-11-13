@@ -1,3 +1,92 @@
+# REPORT — LEAD-CX-H3-R4 (2026-11-14)
+
+R4 is a conditional design candidate under Claude leadership. Original theorem
+INCOMPLETE; no actual BlueprintR21, JointExportR4, H3 phase, H5 motion or H6 chunk
+has been constructed. No lead decision is overridden. Earlier REPORT content
+is preserved below. SPEC_R4.md and OWNER_EDITS_R4.md are the current contracts.
+
+## Delivered results
+
+- Frozen H3TargetR4: 198 lines; SHA in STATEMENT_FREEZE_R4.sha256.
+- H3AssemblyR4: 176 lines; Excision is derived from explicit pair compatibility
+  and R3 tail equations. H3b and the four-stage assembly reduce to joint H2
+  inputs and H3a/c/d. No block inverse or Excision is an export field.
+- H3SanityR4: 162 lines. The review's exact reduced matrix, restored to global
+  parity grading, violates the new support law at the (0,1) cross-X entry.
+  Zero flow is rejected if a noncritical point exists. Same-tower returns,
+  incompatible formulas and redoing a removed pair are checked. Nonempty
+  identity-block support/sign checks and conditional empty-pair/no-tower action
+  checks pass; no actual geometric blueprint nonvacuity is claimed.
+- H2 joint forgetful maps, all-column final belt/pairing types, full Casson-then-
+  Whitney endpoint, fixed honest plus source, no initial towers, empty initial
+  formula family, and port removed-zero consequences compile.
+- Both H6 versions and H45 adapters are covered by the owner ledger. Revision-4
+  DAG includes exact leaves, estimated sizes and weaker-prover suitability.
+
+## Official receipts
+
+All Lean invocations use the existing capped wrappers (240 s / 8 GiB); no
+installs, environment edits or alternate Lean executable. Every official build
+has a preceding successful probe of the same source. Official failures: NONE.
+
+| Module | Receipt | Exit | Peak RSS KiB |
+|---|---|---|---|
+| H3TargetR4 | H3TargetR4-001 | 0 | 4368464 |
+| H3AssemblyR4 | H3AssemblyR4-001 | 0 | 4298048 |
+| H3SanityR4 | H3SanityR4-001 | 0 | 4297296 |
+| H3AuditR4 | H3AuditR4-001 | 0 | 4930496 |
+
+Audit COMPLETE: probe 044 exit 0; official H3AuditR4-001 exit 0. 1,360 roots,
+66,174 closure constants, exactly STD3. R4 official attempts: one per module,
+all exit 0; zero strikes. Source snapshots, logs and JSON receipts are in build/.
+Probes are development records, not official evidence. Failed exploratory
+probes are retained. Probe 043 initially rejected standard Lean.Name.anonymous
+compiler metadata; this is not an owned implementation. The final audit uses
+the established policy: every owned declaration rejects unsafe/partial/runtime
+implementation annotations; the full kernel constant closure throws on unknown
+constants and rejects every axiom outside propext/Classical.choice/Quot.sound.
+
+## Decisions and mathematical limits for lead review
+
+1. RR3-1 uses the allowed explicit relative-pair compatibility option. Support
+   is also exported and excludes the model. The compiled excision proof uses
+   the stronger include/restrict chain-map equations plus tail fields; it does
+   not purport to derive these pair equations from the support law alone.
+2. RR3-4 chooses the exact Identified/even orientation convention as a FIELD,
+   not a derived theorem. Parity and unit signs have compiled consistency checks.
+   Canonical centres, complete/unique signed orbit counts, the incidence and
+   actual relative chain-map equation refer to one B and one F. Construction
+   from characteristic cells and the homological comparison remain H2 work.
+   In particular compare_d alone admits zero comparison maps; R4 does not claim
+   it proves a geometric comparison or quasi-isomorphism. The owner ledger
+   expressly requires characteristic normalization and the acyclic/tail proof.
+3. RR3-2 deletes K-plus fixed-flow transport. Final honest belt data are a
+   separate H5 output. FinalPairingR4 is the named OPEN complex/sphere pairing
+   bridge; final_deltaR4 proves its conditional all-column consequence. H5 must
+   additionally prove the sphere maps embedded and at M2, as explicitly required
+   by OWNER_EDITS_R4. AlongFlow alone is not such an embedding theorem.
+4. RR3-3 takes the explicit whole-pair initial convention. F:3518–3521 and
+   3614–3621 motivate initialEmpty; H2 must prove that the actual initial
+   selection/normalization exists and survives improvement. The current strict
+   selectedIndex does not imply it. The restriction is now visible, not silently
+   inferred from inconsistent use of B0. No arbitrary R3 blueprint is upgraded.
+5. RR3-5 fallback applies: probe 033 cannot import H45Assembly from the immutable
+   H3 LEAN_PATH. Exact owner regression source is
+   dev/probe/H3OwnerH45CheckR4.lean. Its H5Output.portH5, all toPort_* equations
+   and final-belt kept-point transfer are PENDING compilation in the owner
+   environment. No H45 integration or both-version H6 rebuild is claimed here.
+
+## Scope/preservation
+
+All writes are inside lead_h3_design. No network, sub-agents, installs,
+Git mutations, other worktree edits or environment edits. R1–R3 targets and
+all exit-0 Lean sources are preserved. The latest receipts for H3Target,
+H3TargetR2 and H3TargetR3 still match their current source hashes. HANDOFF.md
+has a checkpoint after every deliverable. The original theorem remains OPEN.
+
+---
+## Preserved revision-3 report
+
 # REPORT — LEAD-CL-H3-DESIGN, revision 3 (re-review RR1–RR5, decisions D-RR1..D-RR5)
 
 The original theorem is INCOMPLETE. Design package: statements, elementary reductions, compiled checks. No geometric producer.

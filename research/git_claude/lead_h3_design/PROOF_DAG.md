@@ -97,3 +97,55 @@ Done in revision 3 (official builds): `h3_assemblyR3`, `h3StatementR3_of_subtarg
 
 Order: F0 and A0 first (everything quantifies over them); then the tower supplier with T-shrink (A4, D2, A10); B1a–B1c in parallel;
 owner edits per `OWNER_EDITS_R3.md` before H4/H5 are re-frozen.
+
+
+## Revision 4 — LEAD-CX-H3-R4 (2026-11-14)
+
+This section supersedes R3's missing-excision and K-plus-transport leaves.
+The original theorem remains INCOMPLETE. S <100 lines; M 100–500;
+L 500–2000; XL requires a geometric supplier. Sizes are estimates of new
+proof work, not claims of existing code. Weaker-prover suitability assumes
+all named geometric inputs and exact types are already fixed.
+
+```text
+H3StatementR4 [OPEN]
+  h3StatementR4_of_subtargets [COMPILED reduction]
+    JointExportR4 [OPEN H2 producer, not supplied by H3]
+      flowExport / SAME B canonical handle centres
+      signed cross-chunk connecting orbits / exact Identified orientation
+      cellular.support / pairs / initialEmpty / actual relative-chain comparison
+    H3aTargetR4 [OPEN, R3 shape]
+    H3b_of_jointR4 [COMPILED]
+      identified [FIELD, OPEN geometry]
+      excisionR4 [COMPILED]
+        pairs.include_d + restrict_d [OPEN H2 relative-pair maps]
+        R3 tail_surj + tail_ker [FIELD, OPEN geometric provenance]
+    H3cTargetR4 [OPEN, R3 shape]
+    H3dTargetR4 [OPEN, R3 shape]
+PackageR4.toR3 -> unchanged H4 request family / MinusReturned
+H4 returns -> OneMoveActionR4 [OPEN H5, no plus_transport]
+  FinalBeltDataR4 + H5 belt_embedding / belt_level [OPEN]
+  FinalPairingR4 [OPEN H5 comparison]
+    final_deltaR4 [COMPILED conditional transfer for every column]
+  BOTH H6 presentations: all-column honest belt equation [OPEN owner edits]
+  initialEmpty -> no B0 towers / formula0 unique / port removed 0 empty [COMPILED]
+```
+
+| Leaf | Exact obligation / owner | F: lines | Size | Weaker prover |
+|---|---|---|---|---|
+| R4-H2-INIT | Preserve whole-pair initial selection through improved-end construction; prove initialEmpty, not merely strict selectedIndex. | 3518–3521, 3614–3621 | L | No: selection normalization needs geometric design. |
+| R4-H2-SUPPORT | Diagram 10.6 incidences satisfy IncidenceSupportR4; reduced model violates it. | 3607–3609, 3863–3868 | L | No: attachment/pair provenance. |
+| R4-H2-PAIR | Construct row/col inclusions, support/evaluation and include_d/restrict_d of PairCompatibilityR4 in each direction. | 3633–3640, 3854–3873 | L | Coordinate equations S–M after geometric decomposition fixed: yes. Pair construction: no. |
+| R4-EXCISION | Excision from pair maps and tail fields. | 3866–3870 | S–M, DONE | Yes; compiled excisionR4. |
+| R4-H2-ORBIT | Finite oriented connecting orbits for SAME exported flow; complete/unique representatives and exact incidence. | 3822–3825, 3871–3873 | XL | No; gradient-like dynamics and orientation. |
+| R4-H2-COMPARE | Construct compare2/3 from canonical oriented characteristic cells; prove compare_d and the homology/tail comparisons. The bare chain-map equation admits zero maps, so characteristic normalization remains explicit owner work. | 3614–3621, 3854–3873 | XL | No; new cellular/singular comparison supplier. |
+| R4-H2-IDENT | Exact Identified field, including even dual orientation. | 3766–3767, 3871–3873 | L | Sign bookkeeping M: yes after orientation geometry fixed. |
+| R4-H5-ACTION | OneMoveActionR4; unchanged one-formula/minus-return/support/half-time fields, without K transport. | 3875–3886 | L | No; topological Whitney formula supplier. |
+| R4-H5-BELTS | Honest plus push of a_j, moved raw minus endpoint, Casson/Whitney fixing a_j; embedded maps at M2. | 3771–3782, 3897–3899 | L | Phase endpoint algebra S: DONE. Embedded sphere production: no. |
+| R4-H5-PAIR | FinalPairingR4: complex/sphere crossing equality and standard transverse matched point. | 3897–3899 | L | No until the local replacement/push is geometrically defined. |
+| R4-FINAL-DELTA | Transfer old X delta to honest belts, every augmented column. | 3897–3899 | S, DONE | Yes; compiled final_deltaR4. |
+| R4-H6-PORT | Both ExchangedChunk records: all-column ascending_eq, final-belt kept/transverse points, removed0 empty, preserve side/exchange. | 3889–3899 | M | API changes yes. Genuine exchanged topological chunk no. |
+| R4-H45-GATE | Exact pending H45 port/consumer regression in dev/probe/H3OwnerH45CheckR4.lean. Missing fixed-path module, no environment edit. | 3889–3899 | S | Yes in owner environment. |
+
+Other A/C/D leaves and the collar-shrink obligation from R3 remain OPEN and
+unchanged. No old conditional reduction has become a geometric producer.

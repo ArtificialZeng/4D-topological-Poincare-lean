@@ -1,0 +1,64 @@
+DifferentialGeometry.Homology.relativeChainComplex.{u} (X : TopCat) (s : Set ↑X) {k : Type u} [Ring k]
+  (R : ModuleCat k) : ChainComplex (ModuleCat k) ℕ
+DifferentialGeometry.Topology.integralRelativeHomology.{u} {X : Type u} [TopologicalSpace X] (n : ℕ) (A : Set X) :
+  ModuleCat ℤ
+DifferentialGeometry.Topology.integralRelativeHomologyMap.{u} {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+  (n : ℕ) (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : Set.MapsTo (⇑f) A B) :
+  ↑(DifferentialGeometry.Topology.integralRelativeHomology n A) →ₗ[ℤ]
+    ↑(DifferentialGeometry.Topology.integralRelativeHomology n B)
+HomologicalComplex.X.{v, u, u_1} {ι : Type u_1} {V : Type u} [CategoryTheory.Category.{v, u} V]
+  [CategoryTheory.Limits.HasZeroMorphisms V] {c : ComplexShape ι} (self : HomologicalComplex V c) : ι → V
+HomologicalComplex.d.{v, u, u_1} {ι : Type u_1} {V : Type u} [CategoryTheory.Category.{v, u} V]
+  [CategoryTheory.Limits.HasZeroMorphisms V] {c : ComplexShape ι} (self : HomologicalComplex V c) (i j : ι) :
+  self.X i ⟶ self.X j
+ModuleCat.of.{v, u} (R : Type u) [Ring R] (X : Type v) [AddCommGroup X] [Module R X] : ModuleCat R
+Poincare4D.H2R5.PresentationExportR21 {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U}
+  (Q : Poincare4D.Section10Skeleton.Relative23 Z) : Type 1
+structure Poincare4D.H2R5.PresentationExportR21 {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U}
+  (Q : Poincare4D.Section10Skeleton.Relative23 Z) : Type 1
+number of parameters: 6
+fields:
+  Poincare4D.H2R5.PresentationExportR21.canonical : Poincare4D.H2R5.CanonicalPresentationR5 U
+  Poincare4D.H2R5.PresentationExportR21.smooth : Poincare4D.H2R5.SmoothRealizationR5 self.canonical
+  Poincare4D.H2R5.PresentationExportR21.equivalence : Poincare4D.H2R5.CollarSlabEquivalence self.canonical Z
+  Poincare4D.H2R5.PresentationExportR21.d : Fin Q.three ≃ Fin self.canonical.triad.filtration.three
+  Poincare4D.H2R5.PresentationExportR21.a : Fin Q.two ≃ Fin self.canonical.triad.filtration.two
+  Poincare4D.H2R5.PresentationExportR21.middle_eq : Q.middle = self.equivalence.middleLevel
+  Poincare4D.H2R5.PresentationExportR21.ascending_eq : ∀ (j : Fin Q.two) (s : ↑Poincare4D.Section10Skeleton.Sphere2),
+      ↑((Q.ascending j) s) = self.canonical.ascendingTube (self.a j) (s, Poincare4D.CompactTriadInterface.zeroDisk 2)
+  Poincare4D.H2R5.PresentationExportR21.descending_eq : ∀ (k : Fin Q.three) (s : ↑Poincare4D.Section10Skeleton.Sphere2),
+      ↑((Q.descending k) s) = self.canonical.descendingTube (self.d k) (s, Poincare4D.CompactTriadInterface.zeroDisk 2)
+  Poincare4D.H2R5.PresentationExportR21.ascending_tube_eq : ∀ (j : Fin Q.two)
+      (s : ↑Poincare4D.Section10Skeleton.Sphere2) (z : DifferentialGeometry.Topology.Disk 2),
+      ↑((Q.ascending_tube j) (s, z)) = self.canonical.ascendingTube (self.a j) (s, z)
+  Poincare4D.H2R5.PresentationExportR21.descending_tube_eq : ∀ (k : Fin Q.three)
+      (s : ↑Poincare4D.Section10Skeleton.Sphere2) (z : DifferentialGeometry.Topology.Disk 2),
+      ↑((Q.descending_tube k) (s, z)) = self.canonical.descendingTube (self.d k) (s, z)
+  Poincare4D.H2R5.PresentationExportR21.incidence_eq : Q.boundary =
+      Poincare4D.H2R5.reindexedIncidenceR5 self.canonical self.d self.a
+constructor:
+  Poincare4D.H2R5.PresentationExportR21.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U}
+    {Q : Poincare4D.Section10Skeleton.Relative23 Z} (canonical : Poincare4D.H2R5.CanonicalPresentationR5 U)
+    (smooth : Poincare4D.H2R5.SmoothRealizationR5 canonical)
+    (equivalence : Poincare4D.H2R5.CollarSlabEquivalence canonical Z)
+    (d : Fin Q.three ≃ Fin canonical.triad.filtration.three) (a : Fin Q.two ≃ Fin canonical.triad.filtration.two)
+    (middle_eq : Q.middle = equivalence.middleLevel)
+    (ascending_eq :
+      ∀ (j : Fin Q.two) (s : ↑Poincare4D.Section10Skeleton.Sphere2),
+        ↑((Q.ascending j) s) = canonical.ascendingTube (a j) (s, Poincare4D.CompactTriadInterface.zeroDisk 2))
+    (descending_eq :
+      ∀ (k : Fin Q.three) (s : ↑Poincare4D.Section10Skeleton.Sphere2),
+        ↑((Q.descending k) s) = canonical.descendingTube (d k) (s, Poincare4D.CompactTriadInterface.zeroDisk 2))
+    (ascending_tube_eq :
+      ∀ (j : Fin Q.two) (s : ↑Poincare4D.Section10Skeleton.Sphere2) (z : DifferentialGeometry.Topology.Disk 2),
+        ↑((Q.ascending_tube j) (s, z)) = canonical.ascendingTube (a j) (s, z))
+    (descending_tube_eq :
+      ∀ (k : Fin Q.three) (s : ↑Poincare4D.Section10Skeleton.Sphere2) (z : DifferentialGeometry.Topology.Disk 2),
+        ↑((Q.descending_tube k) (s, z)) = canonical.descendingTube (d k) (s, z))
+    (incidence_eq : Q.boundary = Poincare4D.H2R5.reindexedIncidenceR5 canonical d a) :
+    Poincare4D.H2R5.PresentationExportR21 Q
+
+exit=0 killed=None peak_rss_kb=4255552 secs=3 run=036-H3ChainTypesR4
