@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:26:2: error: Tactic `apply` failed: could not unify the conclusion of `arg_pow_real hz (2 / 3)`
+  (u ^ ↑(2 / 3)).arg = u.arg * (2 / 3)
+with the goal
+  (pow23 u).arg = u.arg * (2 / 3)
+
+Note: The full type of `arg_pow_real hz (2 / 3)` is
+  -Real.pi < u.arg * (2 / 3) → u.arg * (2 / 3) ≤ Real.pi → (u ^ ↑(2 / 3)).arg = u.arg * (2 / 3)
+
+case neg
+u : ℂ
+hu : u ∈ sector
+hz : ¬u = 0
+h : -(3 * Real.pi / 4) ≤ u.arg ∧ u.arg ≤ 3 * Real.pi / 4
+⊢ (pow23 u).arg = u.arg * (2 / 3)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:42:2: error: Tactic `apply` failed: could not unify the conclusion of `arg_pow_real hz (3 / 2)`
+  (w ^ ↑(3 / 2)).arg = w.arg * (3 / 2)
+with the goal
+  (pow32 w).arg = w.arg * (3 / 2)
+
+Note: The full type of `arg_pow_real hz (3 / 2)` is
+  -Real.pi < w.arg * (3 / 2) → w.arg * (3 / 2) ≤ Real.pi → (w ^ ↑(3 / 2)).arg = w.arg * (3 / 2)
+
+case neg
+w : ℂ
+hw : w ∈ halfPlane
+hz : ¬w = 0
+h : -(Real.pi / 2) ≤ w.arg ∧ w.arg ≤ Real.pi / 2
+⊢ (pow32 w).arg = w.arg * (3 / 2)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:86:47: error: expected token
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:96:40: error: expected token
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafPow.lean:97:40: error: expected token
+
+exit=1 killed=None peak_rss_kb=3967104 secs=10 run=003-SSLeafPow

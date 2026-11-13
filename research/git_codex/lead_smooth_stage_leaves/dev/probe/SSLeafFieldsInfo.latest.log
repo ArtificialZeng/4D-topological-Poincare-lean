@@ -1,0 +1,13 @@
+Circle.coe_exp (t : ℝ) : ↑(Circle.exp t) = Complex.exp (↑t * Complex.I)
+Complex.mem_slitPlane_iff {z : ℂ} : z ∈ Complex.slitPlane ↔ 0 < z.re ∨ z.im ≠ 0
+Complex.norm_mul_exp_arg_mul_I (x : ℂ) : ↑‖x‖ * Complex.exp (↑x.arg * Complex.I) = x
+QuotientAddGroup.mk_surjective.{u_1} {α : Type u_1} [AddGroup α] {s : AddSubgroup α} :
+  Function.Surjective QuotientAddGroup.mk
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafFieldsInfo.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `BoundaryTubeMarking.diskScale_symm_coe`
+Poincare4D.BoundaryTubeMarking.diskScale_symm_coe (r s : ℝ) (hr : 0 < r) (hs : 0 < s) (z : ↑(Metric.closedBall 0 s)) :
+  ↑((Poincare4D.BoundaryTubeMarking.diskScale r s hr hs).symm z) = (r / s) • ↑z
+Poincare4D.GlobalSelfPlumbing.normalRadius : ℝ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafFieldsInfo.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.GlobalSelfPlumbing.normalRadius_pos`
+
+exit=1 killed=None peak_rss_kb=3910672 secs=11 run=016-SSLeafFieldsInfo
+

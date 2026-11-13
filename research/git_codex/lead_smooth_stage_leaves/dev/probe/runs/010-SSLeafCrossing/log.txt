@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:27:2: error: Tactic `apply` failed: could not unify the conclusion of `IsOpen.inter (isOpen_lt ?m.22 continuous_const)`
+  IsOpen[?m.25] ({b | ?m.20 b < ?m.27} ∩ ?m.13)
+with the goal
+  IsOpen (crossingSrc C τ)
+
+Note: The full type of `IsOpen.inter (isOpen_lt ?m.22 continuous_const)` is
+  IsOpen[?m.25] ?m.13 → IsOpen[?m.25] ({b | ?m.20 b < ?m.27} ∩ ?m.13)
+
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ : ℝ
+⊢ IsOpen (crossingSrc C τ)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:30:63: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage T m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage T m : Type
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:40:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:42:2: warning: Unused tactic linter: `rw [AmbientPatch.half_source]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:43:2: warning: Unused tactic linter: `ext x` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:44:2: warning: Unused tactic linter: `exact ⟨fun ⟨q, h⟩ => ⟨q, q.property, h⟩, fun ⟨q, hq, h⟩ => ⟨⟨q, hq⟩, h⟩⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:43:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:44:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_leaves/dev/probe/SSLeafCrossing.lean:61:4: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.3
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+
+exit=1 killed=None peak_rss_kb=4135184 secs=17 run=010-SSLeafCrossing

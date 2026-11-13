@@ -1,0 +1,103 @@
+import SmoothStageTargets
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Topology
+namespace Poincare4D.SSLeafCarrier
+open SmoothStageLead
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open CassonDesignRealization.ArbitraryTree
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected
+open PlacementContractR3 (Stage blockIn Block)
+variable (T : LevelTree) (m : ℕ)
+
+def seamIndexEquiv : SeamIndex T m ≃ (Σ d : Fin m, Vertex T (d.val + 1)) where
+  toFun s := ⟨⟨s.d, s.hd⟩, s.w⟩
+  invFun s := ⟨s.1.val, s.1.isLt, s.2⟩
+  left_inv s := by cases s; rfl
+  right_inv s := by cases s; rfl
+instance finite_seamIndex : Finite (SeamIndex T m) := Finite.of_equiv _ (seamIndexEquiv T m).symm
+
+theorem childMark_eq_parentMark (s : SeamIndex T m) (a : FiniteKinkPorts.OuterTorus s.count) :
+    s.childMark a = s.parentMark a := by
+  apply Subtype.ext
+  exact ((adjacent_block_equal_iff T s.d s.w _ _).mpr ⟨a, rfl, rfl⟩).symm
+
+theorem isClosed_closedSeam (s : SeamIndex T m) : IsClosed (closedSeam T m s) := by
+  apply IsCompact.isClosed
+  apply isCompact_range
+  exact (blockIn T m (s.d + 1) s.hd s.w).continuous.comp
+    (FiniteCorrectedOuterMark.isClosedEmbedding_correctedMark (T.sign (s.d + 1) s.w)).continuous
+
+theorem isClosed_seamLocus : IsClosed (seamLocus T m) :=
+  isClosed_iUnion_of_finite (isClosed_closedSeam T m)
+
+theorem same_level_vertex {d : ℕ} {v w : Vertex T d}
+    {p : Block (T.sign d v)} {q : Block (T.sign d w)}
+    (h : nodeBlock T d v p = nodeBlock T d w q) : v = w := by
+  by_contra hv
+  exact disjoint_left.mp (disjoint_regions T d hv)
+    ⟨_, rfl⟩ ⟨_, h.symm⟩
+
+theorem correctedMark_ne_attach {n : ℕ} (sign : Fin n → Bool)
+    (count : Fin n → ℕ) (k : Fin n) (a : FiniteKinkPorts.OuterTorus n)
+    (b : FiniteKinkPorts.OuterTorus (count k)) :
+    FiniteCorrectedOuterMark.correctedMark sign a ≠ CoreFramedTubeBridge.explicitAttachMap sign count k b := by
+  intro h
+  apply disjoint_left.mp (ExplicitFiniteGeneratorTubes.disjoint_tube_outerCollar sign k)
+    (a := CoreFramedTubeBridge.explicitAttachMap sign count k b)
+  · exact ⟨_, rfl⟩
+  · rw [← h]
+    exact ⟨(FiniteCorrectedOuterMark.markingTwist sign a, 0), FiniteChildOuterCollar.collar_zero sign _⟩
+
+theorem disjoint_closedSeam (s t : SeamIndex T m) (hne : s ≠ t) :
+    Disjoint (closedSeam T m s) (closedSeam T m t) := by
+  suffices ordered : ∀ (s t : SeamIndex T m), s.d ≤ t.d → s ≠ t →
+      Disjoint (closedSeam T m s) (closedSeam T m t) by
+    rcases le_total s.d t.d with h | h
+    · exact ordered s t h hne
+    · exact (ordered t s h (Ne.symm hne)).symm
+  intro s t hst hne
+  rw [disjoint_left]
+  rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
+  have h : nodeBlock T (s.d + 1) s.w (FiniteCorrectedOuterMark.correctedMark _ a) =
+      nodeBlock T (t.d + 1) t.w (FiniteCorrectedOuterMark.correctedMark _ b) :=
+    (congrArg Subtype.val hb).symm
+  by_cases hd : s.d = t.d
+  · cases s with
+    | mk d hdS w =>
+      cases t with
+      | mk e hdT v =>
+        dsimp at hd
+        subst e
+        have hw : w = v := same_level_vertex T h
+        subst v
+        exact hne rfl
+  · have hlt : s.d < t.d := lt_of_le_of_ne hst hd
+    by_cases ha : t.d = s.d + 1
+    · have ht : nodeBlock T (t.d + 1) t.w (FiniteCorrectedOuterMark.correctedMark _ b) =
+          nodeBlock T t.d t.parent (CoreFramedTubeBridge.explicitAttachMap _ (fun _ => t.count) t.port b) :=
+        congrArg Subtype.val (childMark_eq_parentMark T m t b)
+      have hp : (⟨s.d + 1, s.w⟩ : Index T) = ⟨t.d, t.parent⟩ := by
+        cases s with
+        | mk d hds w =>
+          cases t with
+          | mk e hdt v =>
+            dsimp at ha
+            subst e
+            have hv := same_level_vertex T (h.trans ht)
+            exact congrArg (fun v => (⟨d+1, v⟩ : Index T)) hv
+      have he : (⟨⟨s.d+1, s.w⟩, FiniteCorrectedOuterMark.correctedMark _ a⟩ : BlockSum T) =
+          ⟨⟨t.d, t.parent⟩, CoreFramedTubeBridge.explicitAttachMap _ (fun _ => t.count) t.port b⟩ := by
+        cases hp
+        exact congrArg (fun p => (⟨_, p⟩ : BlockSum T))
+          ((isClosedEmbedding_nodeBlock T _ _).injective (h.trans ht))
+      cases hp
+      have he' := Sigma.mk.inj_iff.mp he
+      exact correctedMark_ne_attach _ _ _ a b (eq_of_heq he'.2)
+    · have hm : nodeBlock T (t.d + 1) t.w (FiniteCorrectedOuterMark.correctedMark _ b) ∈ levelSet T (t.d+1) :=
+        mem_iUnion.mpr ⟨t.w, ⟨_, rfl⟩⟩
+      have hh : s.d + 1 + 2 ≤ t.d + 1 := by omega
+      exact block_not_mem_two_levels T (s.d+1) s.w _ (h ▸ antitone_levelSet T hh hm)
+end Poincare4D.SSLeafCarrier
