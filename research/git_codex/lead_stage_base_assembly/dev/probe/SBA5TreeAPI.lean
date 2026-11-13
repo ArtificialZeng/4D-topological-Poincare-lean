@@ -1,0 +1,6 @@
+import SBA5AtlasTransport
+#print Poincare4D.FiniteBranchingPlumbingTower.childCount
+#print Poincare4D.CoreFramedTubeBridge.explicitAttachMap
+#check Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children
+#check OpenPartialHomeomorph.EqOnSource.symm'
+#check OpenPartialHomeomorph.EqOnSource.trans'

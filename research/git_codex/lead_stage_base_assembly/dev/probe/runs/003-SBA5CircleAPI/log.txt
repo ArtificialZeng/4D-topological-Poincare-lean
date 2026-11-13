@@ -1,0 +1,15 @@
+Circle.exp_add (x y : ℝ) : Circle.exp (x + y) = Circle.exp x * Circle.exp y
+Circle.exp_two_pi : Circle.exp (2 * Real.pi) = 1
+Circle.exp_int_mul_two_pi (n : ℤ) : Circle.exp (↑n * (2 * Real.pi)) = 1
+Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion {n : ℕ} (sign : Fin n → Bool) :
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.outsideInclusion sign)
+Poincare4D.SmoothStageLead.blockIn_injective (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (m d : ℕ)
+  (hd : d ≤ m) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) :
+  Function.Injective ⇑(Poincare4D.PlacementContractR3.blockIn T m d hd v)
+Poincare4D.ThreeStageSmoothAtlas.childCoord (nC : ℕ) (m : ℤ) (δ : ℝ) (q : ℂ × ℂ) : ℂ × ℂ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5CircleAPI.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.SBase.child_norm`
+Poincare4D.ThreeStageSmoothAtlas.childInvJ_childCoord (nC : ℕ) (m : ℤ) {δ : ℝ} (hδ : 0 < δ) {c : ℝ} {q : ℂ × ℂ}
+  (hre : |2 * Real.pi * q.1.re - c| < Real.pi) (hR : q.1.im < Poincare4D.FiniteKinkPorts.outerRadius nC) :
+  Poincare4D.ThreeStageSmoothAtlas.childInvJ nC m δ c (Poincare4D.ThreeStageSmoothAtlas.childCoord nC m δ q) = q
+
+exit=1 killed=None peak_rss_kb=4087936 secs=11 run=003-SBA5CircleAPI

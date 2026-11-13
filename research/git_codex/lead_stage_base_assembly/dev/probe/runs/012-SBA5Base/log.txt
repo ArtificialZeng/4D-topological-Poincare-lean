@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5Base.lean:24:66: error: unsolved goals
+T : LevelTree
+m : ℕ
+d : Fin m
+w : Fin (T.width (↑d + 1))
+b : PlacementContractR3.OpenTorus (childCount T (↑d) ((T.children ↑d) w))
+hx✝ :
+  ((blockIn T m ↑d ⋯ ((T.children ↑d) w).fst).comp
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign (↑d) ((T.children ↑d) w).fst)
+              (fun k => childCount T ↑d ⟨((T.children ↑d) w).fst, k⟩) ((T.children ↑d) w).snd).comp
+          (PlacementContractR3.fullParameter (childCount T (↑d) ((T.children ↑d) w)))))
+      b ∈
+    openSeams T m
+hx :
+  ((blockIn T m ↑d ⋯ ((T.children ↑d) w).fst).comp
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign (↑d) ((T.children ↑d) w).fst)
+              (fun k => childCount T ↑d ⟨((T.children ↑d) w).fst, k⟩) ((T.children ↑d) w).snd).comp
+          (PlacementContractR3.fullParameter (childCount T (↑d) ((T.children ↑d) w)))))
+      b ∈
+    ⋃ a,
+      range
+        ⇑((blockIn T m ↑d ⋯ a.fst).comp
+            ((CoreFramedTubeBridge.explicitAttachMap (T.sign (↑d) a.fst) (fun k => childCount T ↑d ⟨a.fst, k⟩)
+                  a.snd).comp
+              (PlacementContractR3.fullParameter (childCount T (↑d) a))))
+s : SeamIndex T m := { d := ↑d, hd := ⋯, w := w }
+hb : childCount T (↑d) ((T.children ↑d) w) = s.count
+b' : PlacementContractR3.OpenTorus s.count := hb ▸ b
+hs : s.parentMark ((PlacementContractR3.fullParameter s.count) b') ∈ seamLocus T m
+⊢ (blockIn T m ↑d ⋯ ((T.children ↑d) w).fst)
+      ((ExplicitFiniteGeneratorTubes.tube (T.sign (↑d) ((T.children ↑d) w).fst) ((T.children ↑d) w).snd)
+        ((FiniteOuterCoordinates.torusCoordinates
+            (T.kinkCount (↑d + 1) ((T.children ↑d).symm ⟨((T.children ↑d) w).fst, ((T.children ↑d) w).snd⟩))
+            (ExplicitFiniteGeneratorTubes.radius (T.sign (↑d) ((T.children ↑d) w).fst) ((T.children ↑d) w).snd) ⋯)
+          ((PlacementContractR3.fullParameter (T.kinkCount (↑d + 1) ((T.children ↑d).symm ((T.children ↑d) w)))) b))) =
+    (blockIn T m ↑d ⋯ ((T.children ↑d) w).fst)
+      ((ExplicitFiniteGeneratorTubes.tube (T.sign (↑d) ((T.children ↑d) w).fst) ((T.children ↑d) w).snd)
+        ((FiniteOuterCoordinates.torusCoordinates { d := ↑d, hd := ⋯, w := w }.count
+            (ExplicitFiniteGeneratorTubes.radius (T.sign (↑d) ((T.children ↑d) w).fst) ((T.children ↑d) w).snd) ⋯)
+          ((PlacementContractR3.fullParameter { d := ↑d, hd := ⋯, w := w }.count) (hb ▸ b))))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5Base.lean:99:85: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ (OpenPartialHomeomorph.subtypeRestr ((A i.d i.v).chart i.i) ⋯).source
+but is expected to have type
+  ↑p ∈ ((A i.d i.v).chart i.i).source
+in the application
+  ((A i.d i.v).good i.i).left (↑p) hp
+
+exit=1 killed=None peak_rss_kb=4060256 secs=11 run=012-SBA5Base

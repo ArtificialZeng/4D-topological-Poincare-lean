@@ -1,0 +1,11 @@
+import SBaseChildOpen
+import PCollStatements
+import SSLeafCarrier
+#check Circle.exp_add
+#check Circle.exp_two_pi
+#check Circle.exp_int_mul_two_pi
+#check Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion
+#check Poincare4D.SmoothStageLead.blockIn_injective
+#check Poincare4D.ThreeStageSmoothAtlas.childCoord
+#check Poincare4D.SBase.child_norm
+#check Poincare4D.ThreeStageSmoothAtlas.childInvJ_childCoord
