@@ -1,0 +1,81 @@
+Poincare4D.PlacementContract.EdgeFilled NOT FOUND
+Poincare4D.Section10RequestBridge.PlacementInput found kind axiom=false
+[TopologicalSpace,
+ T2Space,
+ ChartedSpace,
+ Poincare4D.Euclidean4,
+ PiLp.topologicalSpace,
+ OfNat.ofNat,
+ ENNReal,
+ instOfNatAtLeastTwo,
+ AddMonoidWithOne.toNatCast,
+ AddCommMonoidWithOne.toAddMonoidWithOne,
+ ENNReal.instAddCommMonoidWithOne,
+ PiLp.innerProductSpace._proof_1,
+ Fin,
+ Nat,
+ instOfNatNat,
+ Real,
+ UniformSpace.toTopologicalSpace,
+ PseudoMetricSpace.toUniformSpace,
+ Real.pseudoMetricSpace,
+ IsManifold,
+ DenselyNormedField.toNontriviallyNormedField,
+ Real.denselyNormedField,
+ PiLp.normedAddCommGroup,
+ fact_one_le_two_ennreal,
+ Fin.fintype,
+ Real.normedAddCommGroup,
+ PiLp.normedSpace,
+ NontriviallyNormedField.toNormedField,
+ NonUnitalSeminormedRing.toSeminormedAddCommGroup,
+ NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing,
+ SeminormedCommRing.toNonUnitalSeminormedCommRing,
+ NormedCommRing.toSeminormedCommRing,
+ Real.normedCommRing,
+ InnerProductSpace.toNormedSpace,
+ Real.instRCLike,
+ RCLike.toInnerProductSpaceReal,
+ SeminormedAddCommGroup.toPseudoMetricSpace,
+ NormedAddCommGroup.toSeminormedAddCommGroup,
+ modelWithCornersSelf,
+ WithTop.some,
+ ENat,
+ Top.top,
+ instTopENat,
+ TopologicalSpace.Opens,
+ Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization,
+ Set,
+ Set.Elem,
+ Prod,
+ unitInterval,
+ Poincare4D.Section10Skeleton.W,
+ Poincare4D.FiniteBranchingPlumbingTower.LevelTree,
+ Poincare4D.Section10SkeletonR3.ThreadingRequestR3]
+structure Poincare4D.Section10RequestBridge.PlacementInput {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (J : Poincare4D.Section10SkeletonR3.ThreadingRequestR3 R S₀ S₁ Q) : Type
+number of parameters: 11
+fields:
+  Poincare4D.Section10RequestBridge.PlacementInput.geometry : Poincare4D.PlacementContractR2.SixStageGeometry
+      J.sourceFrame.framed
+  Poincare4D.Section10RequestBridge.PlacementInput.source : Poincare4D.PlacementContractR2.SourcePlacement
+      self.geometry.geometric
+  Poincare4D.Section10RequestBridge.PlacementInput.raw : Poincare4D.PlacementContractR2.RawModelComparison self.source
+  Poincare4D.Section10RequestBridge.PlacementInput.lift : Poincare4D.PlacementContractR2.CollarLift self.geometry
+      self.source
+constructor:
+  Poincare4D.Section10RequestBridge.PlacementInput.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    {J : Poincare4D.Section10SkeletonR3.ThreadingRequestR3 R S₀ S₁ Q}
+    (geometry : Poincare4D.PlacementContractR2.SixStageGeometry J.sourceFrame.framed)
+    (source : Poincare4D.PlacementContractR2.SourcePlacement geometry.geometric)
+    (raw : Poincare4D.PlacementContractR2.RawModelComparison source)
+    (lift : Poincare4D.PlacementContractR2.CollarLift geometry source) :
+    Poincare4D.Section10RequestBridge.PlacementInput J
+
+exit=0 killed=None peak_rss_kb=4356624 secs=4 run=041-P6

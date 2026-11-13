@@ -1,0 +1,28 @@
+sigNeg
+DifferentialGeometry.Topology.Morse.chartHessianAt
+DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+def DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  IsCriticalPointAt I f x ∧
+    LinearMap.SeparatingLeft
+      (QuadraticMap.associated (chartHessianAt (fun y => f (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x)))
+
+exit=0 killed=None peak_rss_kb=3697440 secs=3 run=006-P3

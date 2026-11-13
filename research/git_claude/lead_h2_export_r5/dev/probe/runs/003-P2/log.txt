@@ -1,0 +1,69 @@
+@IsCriticalPointAt : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop
+@IsNondegenerateCriticalPointAt : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop
+@sigNeg : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : AddCommGroup M] → [inst_1 : CommRing R] → [LinearOrder R] → [inst_3 : Module R M] → QuadraticForm R M → ℕ
+@chartHessianAt : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → ℝ) → E → QuadraticForm ℝ E
+@H1.H1Output.chunk_between : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : OriginalCountableMorseDecomposition.OriginalRealization U} (O : H1.H1Output R)
+  {m n : ℕ},
+  0 < m →
+    0 < n →
+      O.ends.raw.tail m \ interior (O.ends.raw.tail n) ⊆
+        {x | R.inputs.level (O.provenance.lo m) < R.function x ∧ R.function x ≤ R.inputs.level (O.provenance.hi n)}
+'Poincare4D.H1.H1Output.chunk_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompactTriadInterface.zeroDisk : (k : ℕ) → Disk k
+@[reducible] def Poincare4D.CompactTriadInterface.Handle : ℕ → Type :=
+fun k => Disk k × Disk (5 - k)
+structure Poincare4D.CompactTriadInterface.CollaredFace (X : Type) [TopologicalSpace X]
+  [ChartedSpace CompactTriadInterface.Corner5 X] (A : Set X) : Type
+number of parameters: 4
+fields:
+  Poincare4D.CompactTriadInterface.CollaredFace.charts : ChartedSpace (EuclideanHalfSpace 4) ↑A
+  Poincare4D.CompactTriadInterface.CollaredFace.manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑A
+  Poincare4D.CompactTriadInterface.CollaredFace.smooth : ContMDiff (modelWithCornersEuclideanHalfSpace 4)
+      CompactTriadInterface.triadModel (↑⊤) Subtype.val
+  Poincare4D.CompactTriadInterface.CollaredFace.tangent_injective : ∀ (x : ↑A),
+      Function.Injective ⇑(mfderiv% Subtype.val x)
+  Poincare4D.CompactTriadInterface.CollaredFace.collar : OpenPartialHomeomorph X (↑A × EuclideanHalfSpace 1)
+  Poincare4D.CompactTriadInterface.CollaredFace.zero_in : ∀ (a : ↑A),
+      (a, CompactTriadInterface.collarZero) ∈ self.collar.target
+  Poincare4D.CompactTriadInterface.CollaredFace.zero_eq : ∀ (a : ↑A),
+      ↑self.collar.symm (a, CompactTriadInterface.collarZero) = ↑a
+  Poincare4D.CompactTriadInterface.CollaredFace.face_iff : ∀ x ∈ self.collar.source,
+      x ∈ A ↔ (↑(↑self.collar x).2).ofLp 0 = 0
+  Poincare4D.CompactTriadInterface.CollaredFace.forward_smooth : ContMDiffOn CompactTriadInterface.triadModel
+      CompactTriadInterface.triadModel (↑⊤) (↑self.collar) self.collar.source
+  Poincare4D.CompactTriadInterface.CollaredFace.inverse_smooth : ContMDiffOn CompactTriadInterface.triadModel
+      CompactTriadInterface.triadModel (↑⊤) (↑self.collar.symm) self.collar.target
+constructor:
+  Poincare4D.CompactTriadInterface.CollaredFace.mk {X : Type} [TopologicalSpace X]
+    [ChartedSpace CompactTriadInterface.Corner5 X] {A : Set X} (charts : ChartedSpace (EuclideanHalfSpace 4) ↑A)
+    (manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑A)
+    (smooth : ContMDiff (modelWithCornersEuclideanHalfSpace 4) CompactTriadInterface.triadModel (↑⊤) Subtype.val)
+    (tangent_injective : ∀ (x : ↑A), Function.Injective ⇑(mfderiv% Subtype.val x))
+    (collar : OpenPartialHomeomorph X (↑A × EuclideanHalfSpace 1))
+    (zero_in : ∀ (a : ↑A), (a, CompactTriadInterface.collarZero) ∈ collar.target)
+    (zero_eq : ∀ (a : ↑A), ↑collar.symm (a, CompactTriadInterface.collarZero) = ↑a)
+    (face_iff : ∀ x ∈ collar.source, x ∈ A ↔ (↑(↑collar x).2).ofLp 0 = 0)
+    (forward_smooth :
+      ContMDiffOn CompactTriadInterface.triadModel CompactTriadInterface.triadModel (↑⊤) (↑collar) collar.source)
+    (inverse_smooth :
+      ContMDiffOn CompactTriadInterface.triadModel CompactTriadInterface.triadModel (↑⊤) (↑collar.symm) collar.target) :
+    CompactTriadInterface.CollaredFace X A
+
+exit=0 killed=None peak_rss_kb=4252384 secs=3 run=003-P2
