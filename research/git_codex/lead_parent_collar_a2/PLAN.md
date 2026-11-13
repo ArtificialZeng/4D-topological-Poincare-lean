@@ -34,3 +34,13 @@ Every module is at most 400 lines and has at most three official attempts. Recor
 ## Final execution status
 
 Completed and audited PCA2Profile, PCA2Formula, PCA2Width, and PCA2Junction (18 hand-written theorems). PCA2Candidate exhausted three failed official attempts and is preserved unbuilt. PCA2Audit attempt 002 passes for the four compiled support modules only. The requested A2 implication and every global collar field beyond scalar data remain open; candidate periodicity/trace scripts are not accepted because the module did not compile. See HANDOFF.md for the exact stop and remaining proof obligations.
+
+## Continuation allocation (Claude, 2026-11-13)
+
+Accepted support is frozen; PCA2Candidate remains frozen and unbuilt. New module caps: 300 lines, three official attempts each for PCA2Coords, PCA2Transition, PCA2Separation, PCA2Embedding, PCA2Smooth, PCA2Main. Each built module gets a separate throwing audit and updated report/handoff.
+
+Frozen junction quantifier rechecked: `∀ negative j ρ, ρ < 1/16 → ∃ η₀ c, ... ∀ δ lam L κ, ...`. There is no universal η₀ parameter. Reapplying the hypothesis cannot by itself certify a chosen minimum scale. This does not establish impossibility of A2; a mathematical transition or scale-uniformity lemma remains required.
+
+## Continuation terminal status
+
+PCA2Coords stopped after three failed official builds (1,1,1), exact 003 source preserved. PCA2Transition compiles (001 exit 0), supplying common-half smoothness/invertibility and an exact shell scale-discrepancy identity; its full allocated annulus obligation remains open. Cumulative PCA2TransitionAudit 001 exit 0. Separation/Embedding/Smooth/Main blocked and not started. Frozen A3 is existential in eta, so prescribed-minimum-scale reapplication is not justified by its universal profile quantifiers. Requested A2 implication remains unproved.

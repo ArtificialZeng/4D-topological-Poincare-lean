@@ -1,0 +1,35 @@
+def Poincare4D.ThreeStageSmoothAtlas.parentCoord : {n : ℕ} → (Fin n → Bool) → Fin n → ℂ × ℂ → ℂ × ℂ :=
+fun {n} sign k q =>
+  (FiniteKinkGeneratorTubes.blockCenter k + BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re,
+    (GlobalSelfPlumbing.normalRadius + q.1.im) •
+      ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q.1.re) q.2.re q.2.im)))
+@[reducible] def Poincare4D.FiniteKinkPorts.Outside : ℕ → Type :=
+fun n => ↑(FiniteKinkPorts.Base n) × ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)
+@[reducible] def Poincare4D.FiniteKinkPorts.Base : ℕ → Set GlobalSelfPlumbing.Plane :=
+fun n => FiniteKinkPorts.outsideBase n
+mem_closedBall_zero_iff.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} :
+  a ∈ Metric.closedBall 0 r ↔ ‖a‖ ≤ r
+Poincare4D.ThreeStageSmoothAtlas.expI (θ : ℝ) : ℂ
+Poincare4D.ThreeStageSmoothAtlas.norm_expI (θ : ℝ) : ‖expI θ‖ = 1
+Poincare4D.ThreeStageSmoothAtlas.smoothGraph_zero (t : ℝ) : smoothGraph 0 t = BoundaryLocalFlowbox.graph t
+Poincare4D.ThreeStageSmoothAtlas.collarRadius_bounds {d : ℝ} (hd : 0 ≤ d) (σ : ℝ) :
+  GlobalSelfPlumbing.normalRadius - d ≤ collarRadius1 d σ ∧
+    GlobalSelfPlumbing.normalRadius - d ≤ collarRadius2 d σ ∧
+      collarRadius1 d σ ≤ GlobalSelfPlumbing.normalRadius + |σ| ∧
+        collarRadius2 d σ ≤ GlobalSelfPlumbing.normalRadius + |σ| ∧
+          (collarRadius1 d σ ≤ GlobalSelfPlumbing.normalRadius - d / 2 ∨
+            collarRadius2 d σ ≤ GlobalSelfPlumbing.normalRadius - d / 2)
+Poincare4D.ExplicitPeriodicTube.radius_lt_width (negative : Bool) :
+  ExplicitPeriodicTube.radius negative < BoundaryPeriodicFamily.width
+Poincare4D.BoundaryPeriodicOutside.half_strip_mem_outsideBase
+Poincare4D.BoundaryPeriodicOutside.reflected_mem_baseSet
+Poincare4D.BoundaryPeriodicOutside.projection_le_norm
+Poincare4D.BoundaryPeriodicOutside.half_strip_mem_baseSet
+Poincare4D.BoundaryPeriodicOutside.norm_direction
+Poincare4D.BoundaryPeriodicOutside.gamma_core_norm_lt
+Poincare4D.BoundaryPeriodicOutside.smoothstep_mem
+Poincare4D.BoundaryPeriodicOutside.reflected_mem_outsideBase._simp_1_1
+Poincare4D.BoundaryPeriodicOutside.reflected_mem_outsideBase
+Poincare4D.BoundaryPeriodicOutside.half_strip_mem_outsideBase._simp_1_1
+
+exit=0 killed=None peak_rss_kb=4379648 secs=28 run=012-PCA2CoordsInspect
