@@ -1,9 +1,11 @@
 # Rebuild and source-copy record
 
-Rebuilt accepted modules: **0**. Minimal rebuild list: `[]`.
+Follow-up 1 rebuilt exactly **one** accepted module in dependency order 1.
 
-Copied accepted Lean sources: **0**. Source-copy / original-path / SHA256 manifest: `environment/copied_sources.json` (`[]`). No source identity comparisons are needed because no accepted source was copied or rebuilt.
+`Poincare4D.Freedman.Smoothing.Microbundle.HornRepresentativeExtension` comes from commit `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe` and path `stable435/formal/Poincare4D/Freedman/Smoothing/Microbundle/HornRepresentativeExtension.lean`. The source copy has SHA256 `80025716e55a33a3366cd7c7018562efff66a757d8a5d58b057504cff68e5900` and matches the committed blob and original file byte for byte.
 
-`objects/` remains empty. All proof objects in the union are symlinks to existing external objects. The Lean probes and inspection tool are newly authored local tools, run with no `-o` argument; they produce no object files. Every Lean invocation uses the exact binary in the family environment files and the local 240 second / 8 GiB RSS watchdog (`capped_lean.py`). No job was killed by that watchdog.
+The local object has SHA256 `52cffbcaa173de4876dfaca0626e745617c4c8a4e3456d2cd1e2bda90302510a`. Build receipt `dev/probe/runs/rebuild-horn-001.json` exits 0. The object is also byte-identical to the historical wrapper object.
 
-No installation, network, toolchain change, sub-agent, Git write, or write to an external object directory occurred.
+`environment/repaired.json` selects it through the complete `repaired_union/` overlay. The 19 requested theorem closures then have zero unresolved constants. Full provenance appears in `environment/copied_sources.json`, `environment/rebuilt_modules.json`, and `INTEGRITY.md`.
+
+The initial accepted unification task, commit `bbb43cebf`, had zero source copies and zero rebuilds. This follow-up adds the one source copy and one object described above.
