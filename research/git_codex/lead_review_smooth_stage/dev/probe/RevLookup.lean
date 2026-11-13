@@ -1,0 +1,14 @@
+import SmoothStageTargets
+import SmoothStageReduction
+import SmoothStageSanity
+import SeamChart
+import HalfCollarTarget
+import JunctionTarget
+open Poincare4D
+#check ThreeStageSmoothAtlas.outsideArcFormula_holds
+#check ThreeStageSmoothAtlas.outsideArcSeamChart_holds
+#check SmoothStageLead.interiorImage_not_blockBoundary
+#check SmoothStageLead.stageBlockMap
+#check SmoothStageLead.unarySeam_delta_pos
+#check PlacementContractR3.adjacent_block_equal_iff
+#check SmoothStageLead.stageBlockMap_apply

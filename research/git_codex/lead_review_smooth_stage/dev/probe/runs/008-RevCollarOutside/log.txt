@@ -1,0 +1,299 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:96:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((⇑(IC unaryTree) ∘ Ψ) q)
+is not definitionally equal to the right-hand side
+  ↑((blockIn unaryTree 2 1 ⋯ outsideSeam.parent)
+      (FiniteNormalGerms.outsideChart (unaryTree.sign 1 outsideSeam.parent)
+        ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 outsideSeam.parent) outsideSeam.port ↑q, h⟩))
+
+case refine_1
+ε : ℝ
+hε : 0 < ε
+Ψ :
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+    InfiniteCorrected.BlockUnion unaryTree
+hΨ : IsOpenEmbedding Ψ
+hp :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im < 0 →
+      ∃ (h :
+        ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            ((unaryTree.children 1) outsideSeam.w).snd ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 1 ((unaryTree.children 1) outsideSeam.w).fst)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+              ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+                  ((unaryTree.children 1) outsideSeam.w).snd ↑q,
+                h⟩)
+hc :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    0 < (↑q).1.im →
+      ∃ (h :
+        ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+            (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+            (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 2 outsideSeam.w)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 2 outsideSeam.w)
+              ⟨ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+                  (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+                  (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q,
+                h⟩)
+hs :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im = 0 →
+      ∃ a,
+        a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re ∧
+          ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2 ∧
+            Ψ q =
+              (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+                (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+f : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+  ↑(InfiniteCorrected.Complement unaryTree) :=
+  ⇑(IC unaryTree) ∘ Ψ
+hf : IsOpenEmbedding f
+hm :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    ↑(f q) ∈ PlacementContractR3.stageSet unaryTree 2
+Γ : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε) → ↑(Stage unaryTree 2) := fun q => ⟨↑(f q), ⋯⟩
+q : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+hq : (↑q).1.im < 0
+h :
+  ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+      ((unaryTree.children 1) outsideSeam.w).snd ↑q ∈
+    FiniteNormalGerms.outsideSource (unaryTree.kinkCount 1 ((unaryTree.children 1) outsideSeam.w).fst)
+he :
+  Ψ q =
+    (InfiniteCorrected.blockIn unaryTree 1 ((unaryTree.children 1) outsideSeam.w).fst)
+      (FiniteNormalGerms.outsideChart (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+        ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            ((unaryTree.children 1) outsideSeam.w).snd ↑q,
+          h⟩)
+⊢ ↑((⇑(IC unaryTree) ∘ Ψ) q) =
+    ↑((blockIn unaryTree 2 1 ⋯ outsideSeam.parent)
+        (FiniteNormalGerms.outsideChart (unaryTree.sign 1 outsideSeam.parent)
+          ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 outsideSeam.parent) outsideSeam.port ↑q, h⟩))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:102:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((⇑(IC unaryTree) ∘ Ψ) q)
+is not definitionally equal to the right-hand side
+  ↑(stageBlockMap unaryTree 2 2 ⋯ outsideSeam.w none
+      ⟨childCoord outsideSeam.count outsideSeam.twist outsideSeam.delta ↑q, h⟩)
+
+case refine_2
+ε : ℝ
+hε : 0 < ε
+Ψ :
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+    InfiniteCorrected.BlockUnion unaryTree
+hΨ : IsOpenEmbedding Ψ
+hp :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im < 0 →
+      ∃ (h :
+        ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            ((unaryTree.children 1) outsideSeam.w).snd ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 1 ((unaryTree.children 1) outsideSeam.w).fst)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+              ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+                  ((unaryTree.children 1) outsideSeam.w).snd ↑q,
+                h⟩)
+hc :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    0 < (↑q).1.im →
+      ∃ (h :
+        ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+            (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+            (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 2 outsideSeam.w)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 2 outsideSeam.w)
+              ⟨ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+                  (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+                  (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q,
+                h⟩)
+hs :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im = 0 →
+      ∃ a,
+        a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re ∧
+          ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2 ∧
+            Ψ q =
+              (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+                (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+f : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+  ↑(InfiniteCorrected.Complement unaryTree) :=
+  ⇑(IC unaryTree) ∘ Ψ
+hf : IsOpenEmbedding f
+hm :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    ↑(f q) ∈ PlacementContractR3.stageSet unaryTree 2
+Γ : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε) → ↑(Stage unaryTree 2) := fun q => ⟨↑(f q), ⋯⟩
+q : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+hq : 0 < (↑q).1.im
+h :
+  ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+      (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+      (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q ∈
+    FiniteNormalGerms.outsideSource (unaryTree.kinkCount 2 outsideSeam.w)
+he :
+  Ψ q =
+    (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+      (FiniteNormalGerms.outsideChart (unaryTree.sign 2 outsideSeam.w)
+        ⟨ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+            (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+            (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q,
+          h⟩)
+⊢ ↑((⇑(IC unaryTree) ∘ Ψ) q) =
+    ↑(stageBlockMap unaryTree 2 2 ⋯ outsideSeam.w none
+        ⟨childCoord outsideSeam.count outsideSeam.twist outsideSeam.delta ↑q, h⟩)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:108:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((⇑(IC unaryTree) ∘ Ψ) q)
+is not definitionally equal to the right-hand side
+  ↑(outsideSeam.childMark a)
+
+case refine_3
+ε : ℝ
+hε : 0 < ε
+Ψ :
+  ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+    InfiniteCorrected.BlockUnion unaryTree
+hΨ : IsOpenEmbedding Ψ
+hp :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im < 0 →
+      ∃ (h :
+        ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            ((unaryTree.children 1) outsideSeam.w).snd ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 1 ((unaryTree.children 1) outsideSeam.w).fst)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 1 ((unaryTree.children 1) outsideSeam.w).fst)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+              ⟨ThreeStageSmoothAtlas.parentCoord (unaryTree.sign 1 ((unaryTree.children 1) outsideSeam.w).fst)
+                  ((unaryTree.children 1) outsideSeam.w).snd ↑q,
+                h⟩)
+hc :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    0 < (↑q).1.im →
+      ∃ (h :
+        ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+            (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+            (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q ∈
+          FiniteNormalGerms.outsideSource (unaryTree.kinkCount 2 outsideSeam.w)),
+        Ψ q =
+          (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+            (FiniteNormalGerms.outsideChart (unaryTree.sign 2 outsideSeam.w)
+              ⟨ThreeStageSmoothAtlas.childCoord (unaryTree.kinkCount 2 outsideSeam.w)
+                  (FiniteCorrectedOuterMark.correction (unaryTree.sign 2 outsideSeam.w))
+                  (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ↑q,
+                h⟩)
+hs :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    (↑q).1.im = 0 →
+      ∃ a,
+        a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re ∧
+          ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2 ∧
+            Ψ q =
+              (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+                (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+f : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε) →
+  ↑(InfiniteCorrected.Complement unaryTree) :=
+  ⇑(IC unaryTree) ∘ Ψ
+hf : IsOpenEmbedding f
+hm :
+  ∀ (q : ↑(ThreeStageSmoothAtlas.seamSrc (ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) ε)),
+    ↑(f q) ∈ PlacementContractR3.stageSet unaryTree 2
+Γ : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε) → ↑(Stage unaryTree 2) := fun q => ⟨↑(f q), ⋯⟩
+q : ↑(ThreeStageSmoothAtlas.seamSrc outsideSeam.delta ε)
+hq : (↑q).1.im = 0
+a : FiniteKinkPorts.OuterTorus (unaryTree.kinkCount 2 outsideSeam.w)
+ha : a.1 = (FiniteOuterCoordinates.circleCoordinate (unaryTree.kinkCount 2 outsideSeam.w)).symm ↑(↑q).1.re
+hn : ↑a.2 = (GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta unaryTree outsideSeam.w) • (↑q).2
+he :
+  Ψ q =
+    (InfiniteCorrected.blockIn unaryTree 2 outsideSeam.w)
+      (FiniteCorrectedOuterMark.correctedMark (unaryTree.sign 2 outsideSeam.w) a)
+⊢ ↑((⇑(IC unaryTree) ∘ Ψ) q) = ↑(outsideSeam.childMark a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:83:47: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:86:47: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:95:18: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, he, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:95:39: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:95:43: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:101:18: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, he, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:101:39: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:101:43: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:107:18: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, he, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:107:39: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, InfiniteCorrected.homeomorph_block]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_smooth_stage/dev/probe/RevCollarOutside.lean:107:43: warning: This simp argument is unused:
+  InfiniteCorrected.homeomorph_block
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, Function.comp_apply, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.SmoothStageLead.Rev.outside_arc' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4091952 secs=12 run=008-RevCollarOutside
