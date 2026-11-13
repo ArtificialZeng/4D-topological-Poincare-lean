@@ -1,0 +1,11 @@
+import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Topology.Connected.PathConnected
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+open scoped ContinuousMap
+def d2Target : Prop := ∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [PathConnectedSpace X] (_e : X ≃ₕ Y), PathConnectedSpace Y
+def d1Target : Prop := ∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₕ Y) (x : X), Function.Bijective (FundamentalGroup.map e.toFun x)
+example {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₕ Y) :
+    (FundamentalGroupoidFunctor.equivOfHomotopyEquiv e).functor = FundamentalGroupoid.map e.toFun := rfl

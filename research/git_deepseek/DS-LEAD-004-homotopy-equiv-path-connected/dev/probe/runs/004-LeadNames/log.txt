@@ -1,0 +1,18 @@
+@PathConnectedSpace.mk : ∀ {X : Type u_1} [inst : TopologicalSpace X],
+  Nonempty X → (∀ (x y : X), Joined x y) → PathConnectedSpace X
+@ContinuousMap.HomotopyEquiv.right_inv : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (self : X ≃ₕ Y), (self.toFun.comp self.invFun).Homotopic (ContinuousMap.id Y)
+@ContinuousMap.Homotopy.apply_zero : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} (F : f₀.Homotopy f₁) (x : X), F (0, x) = f₀ x
+/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-LEAD-004-homotopy-equiv-path-connected/dev/probe/LeadNames.lean:7:8: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopic.some`
+def ContinuousMap.Homotopic.{u, v} : {X : Type u} →
+  {Y : Type v} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → C(X, Y) → C(X, Y) → Prop :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] f₀ f₁ => Nonempty (f₀.Homotopy f₁)
+@ContinuousMap.Homotopy.curry : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → {f₀ f₁ : C(X, Y)} → f₀.Homotopy f₁ → C(↑unitInterval, C(X, Y))
+/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-LEAD-004-homotopy-equiv-path-connected/dev/probe/LeadNames.lean:10:8: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.HomotopyWith.evalAt`
+/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-LEAD-004-homotopy-equiv-path-connected/dev/probe/LeadNames.lean:11:8: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopy.evalAt`
+
+exit=1 killed=None peak_rss_kb=1768064 secs=4 run=004-LeadNames
