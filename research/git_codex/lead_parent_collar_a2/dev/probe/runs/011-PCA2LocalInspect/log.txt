@@ -1,0 +1,20 @@
+def Poincare4D.BoundaryPeriodicLocal.gap : ℝ :=
+GlobalSelfPlumbing.portRadius - GlobalSelfPlumbing.normalRadius
+def Poincare4D.BoundaryPeriodicLocal.leftParameter : Bool → ℝ :=
+fun negative => if negative = true then Real.pi / 2 - BoundaryPeriodicLocal.gap else -BoundaryPeriodicLocal.gap
+def Poincare4D.BoundaryPeriodicLocal.rightParameter : Bool → ℝ :=
+fun negative => if negative = true then 3 * Real.pi / 2 + BoundaryPeriodicLocal.gap else BoundaryPeriodicLocal.gap
+@[reducible] def Poincare4D.GlobalSelfPlumbing.portRadius : ℝ :=
+1 / 4
+def Poincare4D.KinkyPlumbing.closedTube : ℝ → ℝ → Set KinkyPlumbing.Ambient :=
+fun r R => {z | ‖z.1‖ ≤ R ∧ ‖z.2‖ ≤ r}
+Poincare4D.ExplicitPeriodicTube.radius_lt_width (negative : Bool) :
+  ExplicitPeriodicTube.radius negative < BoundaryPeriodicFamily.width
+def Poincare4D.BoundaryPeriodicFamily.width : ℝ :=
+min (BoundaryPeriodicLocal.gap / 2) (BoundaryPeriodicFamily.outsideWidth / 2)
+Complex.norm_real (r : ℝ) : ‖↑r‖ = ‖r‖
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalInspect.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_smul`
+Circle.norm_coe (z : Circle) : ‖↑z‖ = 1
+Complex.abs_re_le_norm (z : ℂ) : |z.re| ≤ ‖z‖
+
+exit=1 killed=None peak_rss_kb=4223152 secs=12 run=011-PCA2LocalInspect

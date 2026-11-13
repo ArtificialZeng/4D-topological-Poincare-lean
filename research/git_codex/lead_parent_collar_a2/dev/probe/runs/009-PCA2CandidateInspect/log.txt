@@ -1,0 +1,19 @@
+Int.fract_add_one.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] [IsOrderedAddMonoid R] (a : R) :
+  Int.fract (a + 1) = Int.fract a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2CandidateInspect.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Int.fract_add_int`
+Int.fract_eq_self.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] {a : R} : Int.fract a = a ↔ 0 ≤ a ∧ a < 1
+Poincare4D.CoreFramedTubeBridge.explicitAttachMap {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) :
+  C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkPlumbing.Space parentSign)
+Poincare4D.FiniteOuterCoordinates.circleCoordinate (n : ℕ) :
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+DifferentialGeometry.Topology.loopCircle : Type
+Poincare4D.KinkyPlumbing.closedPlumbingHomeomorph (negative : Bool) {r R : ℝ} (hrR : r ≤ R) :
+  KinkyPlumbing.ClosedPlumbing negative hrR ≃ₜ ↑(KinkyPlumbing.closedCrossSet r R)
+ContDiffOn.congr.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f f₁ : E → F} {n : WithTop ℕ∞}
+  (h : ContDiffOn 𝕜 n f s) (h₁ : ∀ x ∈ s, f₁ x = f x) : ContDiffOn 𝕜 n f₁ s
+def Poincare4D.KinkyPlumbing.closedCrossSet : ℝ → ℝ → Set KinkyPlumbing.Ambient :=
+fun r R => KinkyPlumbing.closedTube r R ∪ KinkyPlumbing.closedTube R r
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2CandidateInspect.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ExplicitPeriodicTube.radius.property`
+
+exit=1 killed=None peak_rss_kb=4090320 secs=10 run=009-PCA2CandidateInspect
