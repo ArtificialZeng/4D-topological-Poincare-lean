@@ -59,11 +59,11 @@ print('GATE:\n' + out[-1500:])
 if g.returncode != 0 or bad or tok.strip():
     print('NOT ACCEPTED: nothing committed'); sys.exit(1)
 ident = ['-c', 'user.name=Claude lead (LEAD-011)', '-c', 'user.email=claude@local.invalid']
-msg = f"{pathlib.Path(rel).name}: {summary} (Codex/DeepSeek worker task {task}); every listed proof has exactly its frozen type; receipts checked; accepted by the lead's gate {gate}. The proof text was not read line by line.\n\nThe original theorem is INCOMPLETE.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+msg = f"{pathlib.Path(rel).name}: {summary} (Codex/DeepSeek worker task {task}); every listed proof has exactly its frozen type; receipts checked; accepted by the lead's gate {gate}. The proof text was not read line by line.\n\nThe original theorem is INCOMPLETE.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
 subprocess.run(['git', 'add', '-f', rel], cwd=wt, check=True)
 subprocess.run(['git'] + ident + ['commit', '-q', '-m', msg, '--', rel], cwd=wt, check=True)
 print('WORKER COMMIT:', subprocess.run(['git', 'log', '--oneline', '-1'], cwd=wt, capture_output=True, text=True).stdout.strip()[:70])
 C = '/Users/zeng/Lean4D-worktrees/claude'
 subprocess.run(['git', 'add', '-f', 'research/git_claude/lead_accept/' + gate], cwd=C, check=True)
-subprocess.run(['git'] + ident + ['commit', '-q', '-m', f"lead acceptance: {gate} passes ({summary})\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], cwd=C, check=True)
+subprocess.run(['git'] + ident + ['commit', '-q', '-m', f"lead acceptance: {gate} passes ({summary})\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"], cwd=C, check=True)
 print('GATE COMMIT:', subprocess.run(['git', 'log', '--oneline', '-1'], cwd=C, capture_output=True, text=True).stdout.strip()[:70])
