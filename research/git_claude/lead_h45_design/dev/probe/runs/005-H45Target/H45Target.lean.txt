@@ -1,0 +1,237 @@
+import H3AssemblyR3
+import ThreadingTransport
+
+/-!
+# §10 H4 and H5 — FROZEN statements (LEAD-CL-H45-DESIGN)
+
+Definitions and targets ONLY. The original theorem is INCOMPLETE. Nothing is proved to
+exist. Everything is stated over the SAME H3 revision-3 package `Pk : PackageR3 B F` and
+its flow export `F`. Line numbers `F:n` refer to the Freedman text file.
+
+H4 (F:3874–3881), per request `ρ` (a `K⁺` request `Pk.J.Brequest i j`, a `K⁻` request
+`Pk.d.base.minusRequest i j` or an X request `Pk.J.Xrequest i j`):
+* `Threaded ρ`: the EXACT consumer interface of Theorems 5.1/1.1 in the threading
+  contract (`OpenCassonPlacement` + `RelativeOpenStandard`); `suppliedThreadingTarget` is
+  the same interface through the bridge's `PlacementInput`.
+* `TowerTube ρ`: the slide along `ρ.flow`: a `SameTrackTube` avoiding `ρ.protectedSet`
+  whose source contains the whole source tower, which lands in the target tower and
+  carries the source frame to the target frame.
+* `H4Output Pk`: the returned charts of all three request families.
+
+H5 (F:3882–3900): `H5Output Pk Ho` = the one-move B action of H3 revision 3
+(`OneMoveActionR3`, reused literally) together with the X side and `delta`, in the
+shapes read by H6 (`movedDescending`, `movedAscending`, `removed`, `added`).
+`RemovesPair` is the set-level effect of ONE Whitney trick.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap BigOperators
+namespace Poincare4D.H45
+open Poincare4D.H2R5 (BlueprintCore BlueprintR21)
+open Poincare4D.H3
+open Section10Skeleton H2R5Port H2R5PortBridge OriginalCountableMorseDecomposition
+open FiniteBranchingPlumbingTower Consumers
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+
+/-! ## H4, one request -/
+section Request
+variable {R : OriginalRealization U} {S₀ S₁ : Set (W U)} {Q : LevelTree}
+
+/-- H4, threading (F:3874–3875 "thread a topological 2-handle (by Theorems 5.1 and
+1.1)"). EXACTLY the threading contract's consumer interface: a placement of an open
+Casson space in the source tower of the request, with the request's prescribed collar,
+and its relative standardisation. Nothing stronger is restated. -/
+structure Threaded (ρ : ThreadingRequestR3 R S₀ S₁ Q) where
+  X : Type
+  top : TopologicalSpace X
+  placement : ThreadingContract.OpenCassonPlacement ρ.sourceFrame.framed X
+  standard : ThreadingContract.RelativeOpenStandard placement
+
+/-- The chosen chart of a threaded request: the contract's own construction. -/
+def Threaded.chosen {ρ : ThreadingRequestR3 R S₀ S₁ Q} (θ : Threaded ρ) :
+    ThreadingContract.ChosenHandle ρ.sourceFrame.framed ρ.radius ρ.radius_ok :=
+  letI := θ.top
+  ThreadingContract.chosenHandleOfRelative θ.placement θ.standard ρ.radius ρ.radius_ok
+
+/-- OPEN. H4a for one request. -/
+def threadingTarget (ρ : ThreadingRequestR3 R S₀ S₁ Q) : Prop := Nonempty (Threaded ρ)
+
+/-- The placement projected from the bridge's per-request placement input (the port of
+`Section10RequestBridge.PlacementInput.placement`). -/
+def placementOf {ρ : ThreadingRequestR3 R S₀ S₁ Q} (I : PlacementInput ρ) :
+    ThreadingContract.OpenCassonPlacement ρ.sourceFrame.framed I.source.defining.Retained :=
+  letI := ρ.sourceFrame.charts
+  Section10RequestBridge.Placement.toPlacement ⟨I.source, I.raw, I.lift⟩
+
+/-- OPEN, supplier form of H4a: Theorem 5.1 (`PlacementInput`: six-stage geometry,
+source placement, raw model comparison, collar lift) and Theorem 1.1 with the collar
+normalisation (`RelativeOpenStandard`) for THAT placement. -/
+def suppliedThreadingTarget (ρ : ThreadingRequestR3 R S₀ S₁ Q) : Prop :=
+  ∃ I : PlacementInput ρ, Nonempty (ThreadingContract.RelativeOpenStandard (placementOf I))
+
+/-- H4b, the slide (F:3877–3881 "slide them along gradient lines of the Morse function
+back into the level in which their containing tower was first constructed").
+* `tube`: a flow box of the request's flow whose tracks avoid the protected set;
+* `covers`: its source contains the WHOLE source tower (so every chosen handle fits);
+* `tower_in`: the source tower lands in the target tower;
+* `cut_le`, `frame_eq`: the source collar is carried to the target collar, with the
+  normal coordinates (the framing), wherever the target collar is defined. -/
+structure TowerTube (ρ : ThreadingRequestR3 R S₀ S₁ Q) where
+  tube : ThreadingContract.SameTrackTube R ρ.flow S₀ S₁ ρ.protectedSet
+  covers : range ρ.sourceFrame.framed.tower.e ⊆ tube.source
+  tower_in : ∀ x (hx : x ∈ range ρ.sourceFrame.framed.tower.e),
+    (tube.terminal ⟨x, covers hx⟩).val ∈ range ρ.targetFrame.framed.tower.e
+  cut_le : ρ.sourceFrame.framed.cut ≤ ρ.targetFrame.framed.cut
+  frame_eq : ∀ (x : ThreadingContract.OpenCollar Q ρ.targetFrame.framed.cut)
+    (hx : ρ.sourceFrame.framed.frame ⟨x.val, lt_of_le_of_lt cut_le x.property⟩ ∈ tube.source),
+    (tube.terminal ⟨_, hx⟩).val = ρ.targetFrame.framed.frame x
+
+/-- OPEN. H4b for one request. -/
+def returnTarget (ρ : ThreadingRequestR3 R S₀ S₁ Q) : Prop := Nonempty (TowerTube ρ)
+
+/-- A returned chart whose tube contains the whole source tower. -/
+def Covered {ρ : ThreadingRequestR3 R S₀ S₁ Q} (c : ReturnedChartR3 ρ) : Prop :=
+  range ρ.sourceFrame.framed.tower.e ⊆ c.tube.source
+
+/-- OPEN. H4 for one request: a returned chart with a covering tube. -/
+def requestTarget (ρ : ThreadingRequestR3 R S₀ S₁ Q) : Prop :=
+  ∃ c : ReturnedChartR3 ρ, Covered c
+
+end Request
+
+/-! ## H4, the package -/
+section H4
+variable {R : OriginalRealization U} {O : H1.H1Output R} {B : BlueprintR21 O}
+  {F : FlowExportR3 B}
+
+/-- The output of H4 for the H3 package `Pk`: the returned charts of the `K⁺` and X
+requests (`H`, the port's family for `Pk.J.toLegacy`) and of the `K⁻` requests (`Hm`),
+each with a tube containing its whole source tower. H4 does not construct requests. -/
+structure H4Output (Pk : PackageR3 B F) where
+  H : ReturnedFamilyR3 Pk.J.toLegacy
+  Hm : MinusReturned Pk.d.base
+  Bcovered : ∀ i j, Covered (H.Bchosen i j)
+  Xcovered : ∀ i j, Covered (H.Xchosen i j)
+  Mcovered : ∀ i j, Covered (Hm.chosen i j)
+
+/-- OPEN. H4a for all requests of the package. -/
+def H4aTarget (Pk : PackageR3 B F) : Prop :=
+  (∀ i j, threadingTarget (Pk.J.Brequest i j)) ∧
+  (∀ i j, threadingTarget (Pk.J.Xrequest i j)) ∧
+  ∀ i j, threadingTarget (Pk.d.base.minusRequest i j)
+
+/-- OPEN. H4b for all requests of the package. -/
+def H4bTarget (Pk : PackageR3 B F) : Prop :=
+  (∀ i j, returnTarget (Pk.J.Brequest i j)) ∧
+  (∀ i j, returnTarget (Pk.J.Xrequest i j)) ∧
+  ∀ i j, returnTarget (Pk.d.base.minusRequest i j)
+
+/-- H4 for one package. OPEN. -/
+def H4TargetAt (Pk : PackageR3 B F) : Prop := Nonempty (H4Output Pk)
+
+end H4
+
+/-! ## H5 -/
+section H5
+variable {R : OriginalRealization U} {O : H1.H1Output R} {B : BlueprintR21 O}
+  {F : FlowExportR3 B}
+
+/-- The set-level effect of ONE Whitney trick `h` on the pair `{p,q}` of intersection
+points of the sheets `D`, `A`: both points are intersections, they are removed, and no
+intersection is created or otherwise lost (F:3882–3883). -/
+structure RemovesPair (h : W U → W U) (D A : Set (W U)) (p q : W U) : Prop where
+  mem_p : p ∈ D ∩ A
+  mem_q : q ∈ D ∩ A
+  ne : p ≠ q
+  result : h '' D ∩ A = (D ∩ A) \ {p, q}
+
+/-- The moved passed descending sphere `k` of `X_i` (the set H6 reads). -/
+def movedD (Pk : PackageR3 B F) (Xmove : ℕ → Section10SkeletonR2.AmbientIsotopyR2 U) (i : ℕ)
+    (k : Fin (B.core.raw.Xhandles i).three) : Set (W U) :=
+  (Xmove i).map 1 '' (Subtype.val '' range (Pk.N.descending i k))
+
+/-- The moved augmented ascending carrier `a` (the set H6 reads): honest spheres fixed,
+`K⁺_i` columns moved by `Bmove i`, `K⁻_{i+1}` columns by `Bmove (i+1)` (F:3898–3899). -/
+def movedA (Pk : PackageR3 B F) (Bmove : ℕ → Section10SkeletonR2.AmbientIsotopyR2 U) (i : ℕ)
+    (a : AIndex Pk.T i) : Set (W U) :=
+  match a with
+  | .inl _ => (Pk.T.withPostPass Pk.X).Xascending i a
+  | .inr (.inl _) => (Bmove i).map 1 '' (Pk.T.withPostPass Pk.X).Xascending i a
+  | .inr (.inr _) => (Bmove (i+1)).map 1 '' (Pk.T.withPostPass Pk.X).Xascending i a
+
+/-- H5, B side (levels `N¹_m`): the one-move action of H3 revision 3, verbatim, and the
+boundary condition for the Whitney half. -/
+structure BSide (Pk : PackageR3 B F) (Ho : H4Output Pk) where
+  act : OneMoveActionR3 F.flow Pk.d Ho.H Ho.Hm
+  boundary : ∀ m t x, x ∈ Section10SkeletonR2.boundaryCarrierR2 (Pk.T.Nsmooth m 7) →
+    (act.whitney m).map t x = x
+
+/-- H5, X side (levels `M²_i`, F:3882 "at all the levels `N¹_i` and `M²_i`"), for a
+given B motion: ONE formula per X tower on its returned chart (the X towers are not
+moved by H4), support in the X tubes, and the conclusion `delta` (F:3896–3900). -/
+structure XSide (Pk : PackageR3 B F) (Ho : H4Output Pk)
+    (Bmove : ℕ → Section10SkeletonR2.AmbientIsotopyR2 U) where
+  Xmove : ℕ → Section10SkeletonR2.AmbientIsotopyR2 U
+  formula : ∀ i j, C(unitInterval × ThreadingContract.CompactHandle
+    ((Pk.X.XT i).tree j) (Pk.J.Xrequest i j).radius, W U)
+  start : ∀ i j z, formula i j (0,z) = ((Ho.H.Xchosen i j).returned.chart z).val
+  action : ∀ i j t z,
+    (Xmove i).map t ((Ho.H.Xchosen i j).returned.chart z).val = formula i j (t,z)
+  support : ∀ i, (Xmove i).support ⊆ ⋃ j, (Ho.H.Xchosen i j).tube.box.target
+  boundary : ∀ i t x, x ∈ Section10SkeletonR2.boundaryCarrierR2 (Pk.T.M2smooth i) →
+    (Xmove i).map t x = x
+  level : ∀ i t, (Xmove i).map t '' (Pk.T.M2 i) = Pk.T.M2 i
+  local_supports : LocallyFinite (fun i => (Bmove i).support ∪ (Xmove i).support)
+  delta : ∀ i k a,
+    (Pk.N.matching i k = a → ∃ p, movedD Pk Xmove i k ∩ movedA Pk Bmove i a = {p} ∧
+      Nonempty (Section10SkeletonR2.StandardTransversePointR2 (Pk.T.M2 i)
+        (movedA Pk Bmove i a) (movedD Pk Xmove i k) p)) ∧
+    (Pk.N.matching i k ≠ a → Disjoint (movedD Pk Xmove i k) (movedA Pk Bmove i a))
+
+/-- The output of H5: the ambient isotopy `ℓ` (F:3883), chunk by chunk. -/
+structure H5Output (Pk : PackageR3 B F) (Ho : H4Output Pk) where
+  b : BSide Pk Ho
+  x : XSide Pk Ho b.act.Bmove
+
+/-- What H6 reads of an H5 output. -/
+def H5Output.movedTrace {Pk : PackageR3 B F} {Ho : H4Output Pk} (I : H5Output Pk Ho) (i : ℕ)
+    (k : Fin (B.core.raw.Bhandles i).three) : Set (W U) :=
+  (I.b.act.Bmove i).map 1 '' B.core.BhandleTrace i k
+def H5Output.removed {Pk : PackageR3 B F} {Ho : H4Output Pk} (I : H5Output Pk Ho) (i : ℕ) :
+    Set (W U) := ⋃ k, I.movedTrace i k
+def H5Output.added {Pk : PackageR3 B F} {Ho : H4Output Pk} (I : H5Output Pk Ho) (i : ℕ) :
+    Set (W U) := ⋃ k, I.movedTrace (i+1) k
+
+/-- OPEN. H5, B side. -/
+def H5BTarget (Pk : PackageR3 B F) (Ho : H4Output Pk) : Prop := Nonempty (BSide Pk Ho)
+
+/-- OPEN. H5, X side, for ONE given B side (not claimed for every B side). -/
+def H5XTarget {Pk : PackageR3 B F} {Ho : H4Output Pk} (b : BSide Pk Ho) : Prop :=
+  Nonempty (XSide Pk Ho b.act.Bmove)
+
+/-- H5 for one package and one H4 output. OPEN. -/
+def H5TargetAt (Pk : PackageR3 B F) (Ho : H4Output Pk) : Prop := Nonempty (H5Output Pk Ho)
+
+end H5
+
+/-! ## Frozen statements -/
+section Statements
+
+/-- FROZEN H4 statement: every H3 revision-3 package has returned charts for all its
+requests. -/
+def H4Statement {U : Opens P} (R : OriginalRealization U) : Prop :=
+  ∀ (O : H1.H1Output R) (B : BlueprintR21 O) (F : FlowExportR3 B) (Pk : PackageR3 B F),
+    H4TargetAt Pk
+
+/-- FROZEN H5 statement: for every package there are an H4 output and a Whitney action
+on its returned charts. (Existential in the H4 output: the tubes are chosen by H4.) -/
+def H5Statement {U : Opens P} (R : OriginalRealization U) : Prop :=
+  ∀ (O : H1.H1Output R) (B : BlueprintR21 O) (F : FlowExportR3 B) (Pk : PackageR3 B F),
+    ∃ Ho : H4Output Pk, H5TargetAt Pk Ho
+
+end Statements
+end Poincare4D.H45
