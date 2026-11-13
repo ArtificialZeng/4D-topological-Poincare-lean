@@ -1,0 +1,27 @@
+@ha_flowRegularityTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P},
+  ha_flowRegularityTarget U
+def Poincare4D.H1.Handle.ha_flowRegularityTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] → TopologicalSpace.Opens P → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] U =>
+  ∀ (V : (w : ↑(Poincare4D.Section10Skeleton.W U)) → TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w),
+    (ContMDiff Poincare4D.NativeComparisonTransport.nativeModel Poincare4D.NativeComparisonTransport.nativeModel.tangent
+        ↑⊤ fun w => ⟨w, V w⟩) →
+      Poincare4D.NativeFlow.TangentToEnds U V →
+        IsCompact (tsupport V) →
+          ∃ Φ,
+            (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)), Φ w 0 = w) ∧
+              (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)), IsMIntegralCurve (Φ w) V) ∧
+                (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)) (s t : ℝ), Φ w (t + s) = Φ (Φ w s) t) ∧
+                  (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)) (t : ℝ) (e : Side),
+                      Φ w t ∈ sideSet U e ↔ w ∈ sideSet U e) ∧
+                    (∀ (w : ↑(Poincare4D.Section10Skeleton.W U)) (t : ℝ), Φ w t ∈ tsupport V ↔ w ∈ tsupport V) ∧
+                      (∀ w ∉ tsupport V, ∀ (t : ℝ), Φ w t = w) ∧
+                        ContMDiff ((modelWithCornersSelf ℝ ℝ).prod Poincare4D.NativeComparisonTransport.nativeModel)
+                          Poincare4D.NativeComparisonTransport.nativeModel ↑⊤ fun q => Φ q.2 q.1
+
+exit=0 killed=None peak_rss_kb=4078144 secs=4 run=002-TypeT1

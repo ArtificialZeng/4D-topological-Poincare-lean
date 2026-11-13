@@ -1,0 +1,32 @@
+**Overall verdict: PASS_WITH_SCOPE.** I found no blocker and no major issue, and I could not derive `False` from any field of the export. The handoff is at `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h2_r5/HANDOFF.md`, and the full review is `REVIEW.md` in the same folder.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Can an honest chunk with handles inhabit the export? | PASS_WITH_SCOPE |
+| 2 | Is `classToTailTarget5` faithful and weaker than R4? | PASS |
+| 3 | Is `chunkMorseProvenanceTarget` a real tie to the same `R`? | PASS_WITH_SCOPE |
+| 4 | Slab convention | Recommend carved slabs inside one fixed collar of ∂W, with push-off |
+| 5 | Is `REINDEX.md` sound? | PASS_WITH_SCOPE (one omission) |
+
+1. **Inhabiting the export.** No field is impossible for an honest chunk (ARGUED). Forcing the legacy chunks to have disjoint faces is harmless as things stand: it only changes how the boundary is split into faces, not the chunk itself. Two weaknesses:
+   - The collar/slab equivalence never binds on its own: every core is equivalent to its own image (COMPILED). So the only ties to Freedman's actual chunks are the class-to-tail comparison and the provenance target.
+   - The legacy middle level lies in the core, not in the chunk (COMPILED), so it stops short of the chunk's side.
+2. **Class-to-tail.** It is faithful to F:3620–3621. Freedman's block includes a slab "away from ∞" (F:3651–3653), so it leaves the tail. That is why the literal R4 form fails for his blocks and the weaker form is the one needed (ARGUED). R4 implies R5 (the author's compiled proof, which I re-read).
+3. **Provenance.** The sandwich between two levels of the same `R.function` is real, and it is not vacuous: a blueprint whose B cores never move fails it (COMPILED). Part (a) is something the producer must supply, not a disguised conclusion. On its own it is not enough for H3, because nothing relates the creased handle-model middle level to the smooth regular level, or the incidence to intersection numbers there (ARGUED).
+4. **Slab convention.** I recommend carving every slab out of one fixed collar of ∂W, pushing any adjacent piece off along the collar.
+   - The text allows it ("whether stuck on or carved out", F:3589).
+   - It keeps the H1 tails fixed; reparametrizing W would move them and break the same-`R` chain.
+   - Only the slabs of Diagram 10.6 should be legacy slabs; those of Diagrams 10.7 and 10.8 become part of the B and X cores.
+   - Under this convention `slabFacesTarget5` becomes plausible, but `inTailTarget5` becomes false and should be retired or restated as `low i ≤ tailIndex i ≤ high i`.
+5. **Re-indexing.** I compiled one port against its original (Phases/Action): at `coreOfR3 B` the ported records and definitions are identical to the originals, with round trips by `rfl`. Both lemma deletions are justified. However, `REINDEX.md` misses `Section10SkeletonAuditR3.lean:103`, a `#print axioms` of a deleted lemma that will break the audit build after the edit. A dev probe, `RegressionGuardsR3.lean:37`, also uses it.
+
+**Required changes:**
+- **R1 (minor):** add audit line 103 to `REINDEX.md`.
+- **R2 (minor):** state `middle_eq` at the time-one map of the equivalence, so the middle level reaches the chunk's side.
+- **R3 (minor, docs):** say in `SPEC.md` that the equivalence alone does not tie the core to Freedman's chunk.
+- **R4 (decision for you):** adopt the slab convention above.
+- **R5 (for H3):** add an open Prop, outside the export target, relating the handle-model middle level to the regular level and the incidence to intersection numbers.
+
+Both checks have official receipts (`build/RevH2Port-001`, `build/RevH2Checks-001`; exit 0, no `sorry`). I did not re-run the author's generator or audits, and I wrote only inside the review directory.
+
+[cost_usd=1.9270369999999999 is_error=False]

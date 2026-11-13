@@ -1,0 +1,29 @@
+**Overall verdict on revision 2: MAJOR.** It is a real improvement on round 1 and can stay accepted for `h3_assemblyR2`. But `PackageR2` should not feed H4/H5, and B1 should not be commissioned, until the four required changes below are made. My checks are in `source/RevH3CheckR2.lean`; the official build `RevH3CheckR2-001` passed on the first attempt (exit 0, no `sorry`, standard axioms only).
+
+1. **R1–R8: MAJOR, narrower than before.**
+   - **Resolved:** R2 (signs), R6 and R8.
+   - **Tricks retried (both rejected, COMPILED):** flipping the sign of one intersection breaks the agreement with the orientation data. A tower point on a sheet is ruled out. Changing the orientation data can only flip whole rows or columns, which does no harm (ARGUED).
+   - **Free flow (still open):** the flow inside the certificate is any vector field, with no tie to the Morse functions. COMPILED: the stationary flow (zero field) satisfies `EvenConvention`. So the K provenance (R1) and the even-`i` convention (R5) have no Morse content. Because H3b and `Identified` quantify over every certified phase, they become unprovable and probably false with fake flows (ARGUED).
+   - **Still missing disjointness (R3):** the tower copies are not required to be pairwise disjoint or disjoint from the honest ascending spheres. The pushed collars are not required to avoid the D's, the X towers or the X shadows.
+   - **R4:** done on the H3 side. R7 is partial (see 2).
+
+2. **Parity question: the author is right, and I retract my round-1 Q3 item 3.** The text supports it at F:3633–3639, 3766–3767, 3864–3866, 3889–3891 and 3898. In chunk `i`'s direction the `B_{i+1}` handles are ordinary 2-handles. So every column, K⁻ included, is a cellular incidence; for even `i` it is the transposed block. `exchangedChainTarget` must still be re-frozen, because its blocks are free fields and it restates the conclusion. It should require:
+   - blocks defined from a frozen cellular complex of `(W,V)`;
+   - `Identified` stated as a lemma about the genuine flow;
+   - `Excision` derived from acyclicity plus the chunk-face homology facts.
+
+   That makes B1 much smaller than a six-dimensional supplier.
+
+3. **Towers off the sheets, joined by a shadow annulus: PASS_WITH_SCOPE.** This matches the bridge's `WhitneyAttachment`. Towers are closed embeddings and the root circle lies on the tower's boundary, so the annulus can leave the tower cleanly. Two things are still needed: a "collar shrink" leaf for the tower supplier, and the Whitney-framing comparison, which remains open.
+
+4. **Owner edits: MAJOR.**
+   - **Two Whitney moves on one pair:** the K⁺ and K⁻ requests of a `B_{i+1}` tower return to the same tower (COMPILED). Asking H5 to apply the Whitney formula on both returned charts therefore prescribes two moves on one Whitney pair (ARGUED unsatisfiable). The lead needs to decide on one move per tower, with the other track handled by transport along the flow.
+   - **Casson isotopy vs `Bcoordinate_action`:** the Casson part of `Bmove` conflicts with `Bcoordinate_action`, which fixes `Bmove` at all times on the returned charts.
+   - **`EvenConvention` cannot move to H2 as proposed:** it is a statement about the free flow, which H3 chooses. It can move only if H2 exports the global gradient-like flow and H3 is required to use it.
+   - **Fine as listed:** the rest of the list (bridge K⁻ slots, H4 returning the K⁻ charts, oriented signs in H2) is consistent, and H6 needs no change.
+
+REVIEW_R2.md has the findings, the file:line references and the required changes RR1–RR5. Round 1 is kept in REVIEW.md.
+
+HANDOFF: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/HANDOFF.md`
+
+[cost_usd=6.802534400000002 is_error=False]

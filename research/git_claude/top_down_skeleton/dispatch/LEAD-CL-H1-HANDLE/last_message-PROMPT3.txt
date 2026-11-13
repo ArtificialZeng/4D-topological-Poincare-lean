@@ -1,0 +1,44 @@
+C1 and C2 are done, and all three official builds exited 0 on the first attempt; I did not touch the frozen R2 files. The reviewer's slope lemma is not on our Lean path, so it is cited rather than imported. The original theorem is still incomplete: nothing new is proved about handles themselves, only how the new pieces fit together.
+
+| Module | Receipt | Exit |
+|---|---|---|
+| `H1HandleTargetR21` (frozen) | `build/H1HandleTargetR21-001.json` | 0 |
+| `H1HandleReduceR21` | `build/H1HandleReduceR21-001.json` | 0 |
+| `H1HandleAuditR21` | `build/H1HandleAuditR21-001.json` | 0 — all checks pass; only the axioms `propext`, `Classical.choice`, `Quot.sound` |
+
+- **C1 (smooth chart inverse):** `HandleModelR21` adds to `HandleModel` a smooth inverse for each chart.
+  - It is smooth on the chart image, including points on `V` and `V'`, and undoes the chart on the whole model region.
+  - HA1 now uses these models (`handleNeatModelTargetR21`). Its content is unchanged and it is proved to follow from the R2 version, so it is no harder.
+- **C2 (HA0 split):** HA0 is now three named Props, each feeding the next:
+  - **`handleCollarTarget`:** a compact neighbourhood of the cores carrying a collar flow of the frontier (it raises `ρ` by exactly `s` and keeps `V` and `V'`), plus collars of `V` and `V'` near the frontier that keep `ρ` fixed.
+  - **`handleTubularTarget`:** given the collars, a tubular neighbourhood of each core with a smooth inverse. The core does not have to fit in one chart, and the normal slices over the attaching arc lie in the frontier.
+  - **`handleNormalFormTarget`:** given both, model charts with inverses in which the tail is `|x|² − |z|² − 1 ≥ 0`.
+  - **Proved:** the three together give HA0 (`handleModelExistsTargetR21_of_split`), and HA0, HA1, HA2a and HA2b together give the attaching handle leaf.
+- **The `V'_n` circle condition:**
+  - `ComponentsMeetFrontier` says every component of `X ∩ V_s` meets the frontier, with `V'` used for odd `n` and `V` for even `n` (F:3510).
+  - It is an explicit hypothesis of the new I4 geometry statements `i4GeometryR21` / `i4GeometryWR21`. I proved these are weaker than the R2 version.
+  - As `stagesMeetFrontier R`, it is a hypothesis of the I4 reductions (`improveTarget_three_of_R21`, `_of_WR21`).
+  - **Decision for you:** `stagesMeetFrontier R` is not proved. It is an assumption on `R`, argued true when `V` and `V'` are connected. If you would rather have no assumption, the R2 statement `i4GeometryR2` still gives the I4 target without it.
+- **Reductions re-exported:** `improveTargets_of_splitR21` gives all five improvement targets from:
+  - I1;
+  - HA0a, HA0b, HA0c, the new HA1, HA2a and HA2b;
+  - the weak I2, I3 and I5 geometry and the new weak I4 geometry;
+  - `stagesMeetFrontier R`.
+- **Slope lemma:** a probe confirmed the reviewer's module is not on our path. It is recorded as the definition `muSlopeCited`, citing `RevHHSlope.mu1_partials` and the reviewer's receipt `RevHHR2Checks-002.json` (exit 0). No statement here assumes it, and HA1's statement is unchanged.
+
+**Leaf sizes for workers** (full table in `REPORT.md`):
+
+| Leaf | Size | Weaker prover? |
+|---|---|---|
+| HA0a (collars) | L–XL | partly |
+| HA0b (tubular neighbourhood) | XL | no |
+| HA0c (normal form) | L–XL | no |
+| HA1 | L | yes |
+| HA2a | M | yes |
+| HA2b | L | yes |
+
+The geometry leaves are unchanged (I2 is L; I3, I4, I5 are XL).
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_handle_leaf/HANDOFF.md`
+
+[cost_usd=11.2175684 is_error=False]

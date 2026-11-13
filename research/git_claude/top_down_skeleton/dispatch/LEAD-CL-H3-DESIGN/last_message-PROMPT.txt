@@ -1,0 +1,38 @@
+H3 is frozen as a design package: all four deliverables are done and every current source has an official exit-0 receipt. The original theorem remains incomplete, `H3.H3Target` is open, and nothing geometric is constructed.
+
+## Status per deliverable
+
+| # | Deliverable | Status | Official exit code |
+|---|---|---|---|
+| 1 | `SPEC.md` (H3a–H3d against Freedman lines 3761–3878) | done | — |
+| 2 | `source/H3Target.lean` (frozen statements) | done | `H3Target-001`: 0 |
+| 2 | `source/H3Sanity.lean` (honest instances, rejected variants) | done | `H3Sanity-001`: 1 (my broken edit), `H3Sanity-002`: 0 |
+| 3 | `source/H3Assembly.lean` (reduction, algebra, consumers) and `PROOF_DAG.md` (19 open leaves) | done | `H3Assembly-001`: 0 |
+| 4 | `source/H3Audit.lean`, `REPORT.md`, `HANDOFF.md` | done | `H3Audit-001`: 0 |
+
+The audit walks 401 owned declarations and a closure of 65128 constants. It finds only `propext`, `Classical.choice` and `Quot.sound`, and no unknown constant.
+
+## What is frozen
+
+- **Input:** `B : BlueprintR21 O` with `O : H1.H1Output R`. I used the revision 2.1 blueprint, which supersedes `BlueprintR5`.
+- **Output:** `H3.Package B`, the bridge data `(T, N, C, X, J)` plus four certificates.
+- **Imports:** the H3 modules import the generated `BlueprintCore` ports (`H2R5ReindexR21`, `H2R5PortReductions`), not the `BlueprintR3` bridge in `dev/probe/Imp.lean`, whose types cannot take an R2.1 blueprint.
+- **Assembly:** `h3_assembly` proves H3a ∧ H3b ∧ H3c ∧ H3d ⇒ H3, and `h3TargetAt_iff` shows the split loses nothing.
+- **Consumers:** the package discharges `postPassTowerTarget`, `requestFamilyTarget` and `requestBridgeTarget`. It yields the skeleton `H3TargetR3` and `HandlePassTargetR3` once their `D.towers`/`D.passes` slots hold, and it types H6's `oneChunkExchangeTarget`.
+- **Sanity:** the empty-handle instance exists only for the blueprint-free structures (empty sheet system, empty tower family), because no `BlueprintR21` instance exists. Three false variants are rejected, including a pass normal form without nonsingularity.
+
+## Decisions for you
+
+- **Provenance slot.** Intersection signs are still free ±1 labels everywhere, so "every certified middle phase is nonsingular" would probably be false. H3b–H3d therefore quantify over data satisfying one explicit predicate, `H3.Provenance`, which H3a must produce. The sub-targets are bounded but not independent until that predicate is defined (leaf A0). The alternative is to define oriented signs first and re-freeze without the slot.
+- **Casson moves vs. H5 (F1).** `WhitneyActionR3` asks for `offB` on the raw descending spheres and `Bsupport` inside the returned tubes. The B towers pair the post-Casson sheets, so both hold only if no Casson move is needed. H3 exports the Casson isotopy so H5 can repair either field.
+- **Two tower copies (F2).** Each B tower is pushed twice (inside K⁺ and inside K⁻), but `RawMiddle` has one `Bthread` slot. H3 certifies the K⁺ copy only.
+- **H3b leaf (F4, F5).** `ExchangedBoundaryIdentificationTargetR21` asks for a smooth five-dimensional exchanged presentation, which Freedman has only in dimension 6. With a free boundary field the exchanged complex is provably equivalent to nonsingularity (`exchangedComplex_iff`). A six-dimensional or chain-level supplier is needed; this is the largest undetermined leaf (B1).
+- **Pass algebra (F6).** `basis`, `matching` and `delta` of `PassNormalization` exist iff the pairing is nonsingular (`passNormalForm_iff`). H3c now ties `descending` to them by requiring a second exported presentation of the same `X_i` with the changed incidence.
+
+Smaller choices (only `d` moves under Casson; slab superscripts are data because the source text is illegible there) are in `REPORT.md` §3.
+
+Not stated at all: Lemma 10.2, group-ring pairings, the surgery and flow origin of K, sign orientation, Whitney framings. I did not check whether Theorem 10.1, the tower supplier for leaves A4 and D2, has a frozen statement elsewhere. The design is unreviewed.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/HANDOFF.md`
+
+[cost_usd=6.9308576 is_error=False]

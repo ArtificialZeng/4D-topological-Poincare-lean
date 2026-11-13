@@ -1,0 +1,45 @@
+Both suppliers are still open, and the original theorem is incomplete. Supplier 1 is now reduced to one vector-field statement by a proved theorem; supplier 2 is reduced to five frozen statements by a proved assembly, with its corner case proved vacuous.
+
+## Decision for you
+The frozen `HandleSiteR2` has no mixed sites at all (`HandleSiteR2.placement_ne_mixed`, proved). `core` is smooth on all of `ℝ^k` into `W U`, so the height has an interior extremum at the face and `face_transverse` cannot hold.
+
+- **If you accept the frozen definition:** supplier 2 only has the interior and half cases, but the I3/I4 leaves can never contain a mixed handle. I did not check whether they stay provable without one.
+- **If you repair it** (core smooth on the half-space only): the mixed tube case comes back, and it is not designed here.
+
+## Status per deliverable
+1. **`SPEC.md`** — done. It gives a route for each supplier with existing lemmas, new lemmas and size estimates; the estimates are unmeasured.
+   - Supplier 1: one field with `dρ(V) = 1` near the compact set, and all three collar maps from its flow.
+   - Supplier 2: shrink the core to its centre by a flow, take one chart there, flow back, then correct levels by a flow time shift. Every inverse is explicit, with no tubular-neighbourhood theorem and no inverse function theorem through the boundary.
+2. **Frozen statements** — done. `HA2Statements` compiles officially with eight open `Prop`s; the hash is in `STATEMENT_FREEZE.sha256` and verifies.
+3. **Proved:**
+   - `HA1Mixed`: the mixed-vacuity theorem and `ht_oneCoreTubularTarget_iff_nonMixed`.
+   - `HA3Flow` + `HA3Collar`: `hcCompactLevelCollarsTarget_of_levelField : ha_levelFieldTarget U → hcCompactLevelCollarsTarget U`. The two boundary collars are injective by a monotone-clock argument.
+   - `HA4Tube`: `ht_oneCoreTubularTarget_of_parts` and `handleCollar_and_tubular_of_parts` (seven open statements give the frozen HA0a and HA0b).
+4. **`PROOF_DAG.md`, audit, `REPORT.md`, `HANDOFF.md`** — done.
+
+## Official exit codes
+
+| Module | Exit |
+|---|---:|
+| `HA1Mixed-001` | 0 |
+| `HA2Statements-001` | 0 |
+| `HA3Flow-001` | 0 |
+| `HA3Collar-001` | 0 |
+| `HA4Tube-001` | 0 |
+| `HA5Audit-001` | 1 |
+| `HA5Audit-002` | 0 |
+
+The one failed audit run was my own name check matching the upstream conditional theorem `handleTubularTarget_holds`; one strike. The passing audit walks 52,584 closure constants and finds only `propext`, `Classical.choice`, `Quot.sound`.
+
+## What is not established
+- The eight frozen statements are argued on paper only. Only `ha_levelFieldTarget` has a Lean consumer confirming it is strong enough.
+- The five tube statements are consumed only by a trivial assembly, so a wrong record field would surface only when a worker attempts them.
+- `ha_adaptTubeTarget` is the largest and least certain item. I estimate it above the 400-line limit; the spec gives a split point, but the intermediate record is not frozen.
+
+## Deviations
+- Proof volume is 852 lines plus 71 of assembly, against the ~800 guide.
+- `source/HA3Collar.lean` held two `sorry` placeholders during one probe run; they were removed before any official build of that module.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h1_analytic_suppliers/HANDOFF.md`
+
+[cost_usd=16.817333999999995 is_error=False]

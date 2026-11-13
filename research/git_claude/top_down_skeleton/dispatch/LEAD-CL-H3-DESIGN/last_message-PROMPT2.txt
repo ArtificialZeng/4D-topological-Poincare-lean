@@ -1,0 +1,44 @@
+Revision 2 answers R1–R6 and R8 on the H3 side; R7 is only partly met. All eight official revision-2 builds exit 0, and the frozen `H3Target.lean` is unchanged. The original theorem remains incomplete, and `H3.H3TargetR2` is open.
+
+## Status per item
+
+| Item | Status | What exists now | Limit |
+|---|---|---|---|
+| R2 oriented signs | Done, with limits | B-side sheets have no sign field; signs are `intersectionSign` of immersion data. The bridge's coefficient and post-pass signs must equal it. `resign_rejected` compiles the review's sign-flip trick as a rejected variant. | Orientation data are certificate data, not derived from an orientation of W, so the rejection holds for fixed orientation data. Agreement with `honest_block` is reduced to an entrywise statement, not proved. |
+| R3 disjointness | Done | Towers off sheets; shadows embedded, off sheets and off other towers; K⁻ copies off K⁺ copies; both copies off the D's; X towers and X shadows off D's, A's and both copies. | The bridge's `PostPassTowers` is not revised; the conditions sit beside it. |
+| R1 frozen provenance | Done, with limits | `G0middle` and `G0pass` are fixed predicates with no slot; `PackageR2.prov` stores them; `H3TargetR2` is frozen over it. K is tied to surgered complexes in N¹ and to flow pushes; `Bthread i j` is pointwise the push of tower `j`. | The surgery description is necessary-only: tubes and spines are not described. |
+| R4 K⁻ copies | Done on the H3 side | A copy in `M1 i` for every tower of B_{i+1} as the flow push of that tower, with its request, clean attachment, and collar pushed onto the copy. `BsupportR2` is the support statement proposed to H5, and `bsupportR2_of_port` shows the port's `Bsupport` implies it. `delta` needs no change. | `RawMiddle`, `RequestFamily`, `H4TargetR3` and `WhitneyActionR3` are not mine and are unchanged. |
+| R5 even `i` | Done as a hypothesis | `dir i` and `EvenConvention` (inside `G0middle`); every push direction is stated with `dir`. | Not proved for the H2 export. |
+| R6 | Done | Casson support localised; slab indices injective; `M8` located by a proved lemma (`M1 ⊆ M8 ⊆ M2`, same slab union). | The 1/7 fraction is still not expressible. |
+| R7 | **Partial** | `exchangedChainTarget`: blocks depend on the blueprint only; the oriented matrix must equal them column by column, including the K⁻ columns; `h3b_of_exchangedChain` proves it gives H3b. | Acyclicity is frozen only as its conclusion, not as a derivation from data on (W,V). No cellular complex of (W,V) exists in the environment. |
+| R8 citations | Done | `SPEC.md` and `PROOF_DAG.md` corrected against `grep -n`; verified table in `SPEC_R2.md` §0. | Docstrings in the frozen `H3Target.lean` keep the old numbers. |
+| Assembly, consumers, sanity, audit | Done | `h3_assemblyR2`, `PackageR2.*` adapters, empty oriented instance, three rejected variants (sign flip, tower on sheet, shadow on sheet). Audit: 895 owned declarations, three standard axioms, no unknown constant. | No blueprint-dependent instance; no `BlueprintR21` instance exists. |
+
+## Official exit codes
+
+| Module | Receipts | Exit |
+|---|---|---|
+| `H3TargetR2` | `-001` (superseded), `-002` | 0, 0 |
+| `H3AssemblyR2` | `-001`, `-002` | 0, 0 |
+| `H3SanityR2` | `-001`, `-002` | 0, 0 |
+| `H3AuditR2` | `-001`, `-002` | 0, 0 |
+
+The `-001` set is a first freeze; I then added shadow disjointness for the X and K⁻ attachments and three "same flow" equalities, and rebuilt all four.
+
+## Points to check
+
+- **R7 parity question.** Lines 3889–3890 and 3898 call the B_{i+1} handles "3-handles with respect to the inverted handle structure". Under the even-`i` convention they would be 2-handles in the flow direction, and the K⁻ columns would be ordinary cellular incidences. That contradicts review Q3 item 3 and would make the missing supplier much smaller. I did not act on it; it is worth deciding before commissioning that leaf.
+- **Tower images are assumed disjoint from the sheets**, joined to the Whitney loop by the shadow annulus, following the bridge's `WhitneyAttachment`. If the tower supplier's towers contain their Whitney circle, those fields are false.
+- **Odd `i` is read as upright**, even `i` as running against the flow.
+- **Orientation convention.** That a convention satisfying `honest_block` exists cannot be proved until H2's `MiddleLevelRegular.sign` stops being a free label.
+- **Owner edits still needed:**
+  - bridge: a K⁻ slot in `RawMiddle` and `RequestFamily`;
+  - H4: return the K⁻ charts;
+  - H5: adopt `BsupportR2` and cover the K⁻ charts;
+  - H2: `EvenConvention` and oriented signs.
+
+`PROOF_DAG.md` was not rewritten; the changed leaves are in `SPEC_R2.md` §9. Revision 2 has not been reviewed.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h3_design/HANDOFF.md`
+
+[cost_usd=17.495539000000004 is_error=False]

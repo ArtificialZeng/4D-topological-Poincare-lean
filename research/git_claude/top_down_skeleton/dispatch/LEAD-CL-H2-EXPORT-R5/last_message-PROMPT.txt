@@ -1,0 +1,44 @@
+All four deliverables are done as a design package, and every official build exited 0. Nothing here constructs a Freedman chunk; `H2TargetR5` stays OPEN and the original theorem remains INCOMPLETE.
+
+## Status per deliverable
+
+| # | Deliverable | Status | Official exit codes |
+|---|---|---|---|
+| 1 | `SPEC.md` (Freedman page/line, field-by-field on R5.1) | done | — |
+| 2 | `H2R5Target.lean` frozen, plus `H2R5Lemmas`, `H2R5Sanity` | done | `H2R5Target` 0, `H2R5Lemmas` 0, `H2R5Sanity` 0 |
+| 3 | `REINDEX.md` and adapters | done | twelve `H2R5Port*` modules 0 each; `H2R5Reindex` 0 (two receipts, second is current) |
+| 4 | `PROOF_DAG.md`, throwing audit, `REPORT.md`, `HANDOFF.md` | done | `H2R5Audit` 0 (two receipts, second is current); `H2R5PortAudit` 0 |
+
+That is 20 receipts for 19 modules, with no official failure and no watchdog kill. Only `propext`, `Classical.choice` and `Quot.sound` appear.
+
+## What the target says
+
+- **Core plus collar.** `CanonicalPresentationR5` is a `OneTriad51` with a closed embedding of the final space into the same `W U`. Its image is a smooth core of the chunk, not the chunk.
+- **Explicit equivalence.** `CollarSlabEquivalence` is an isotopy of closed embeddings from that core to a triad homeomorphism onto the legacy chunk. It never moves a handle cell and matches faces, side and side coordinates at time one.
+- **Smoothness is stated, not deferred.** `SmoothRealizationR5` is a field of `PresentationExportR5`.
+- **Class-to-tail** is a homology comparison through an enlarged pair with an H₃-bijective inclusion; the R4 form implies it (compiled).
+- **Provenance.** `chunkMorseProvenanceTarget` replaces `in_stage`. Its only tie to `R` is a sandwich between two levels of `R.function`, which is all H1 supplies. I did not claim the chunk handles are `R`'s handles, because Freedman picks a fresh handle structure.
+- **Separated.** `inTailTarget5` and `slabFacesTarget5` are outside `H2TargetR5`.
+- **Sanity.** The no-handle product chunk inhabits `CanonicalPresentationR5` and `ChunkMorse`. A middle-half core is collar/slab equivalent to that chunk by a non-stationary isotopy, and the literal-identity variant is refuted for that same pair.
+
+## Re-indexing
+
+All twelve consumer files (four skeleton, five request bridge, three H6) compile as generated copies after one edit: the binder `BlueprintR3 E` becomes `BlueprintCore E`. The consumer packages themselves are unchanged; a worker still has to apply `REINDEX.md` there.
+
+- **Two lemmas the R4 review flagged as missed** (`Section10SkeletonR3` 36–38 and 63–66) port unchanged.
+- **Two lemmas must be deleted** (17–18 and 20–23); compiled replacements exist.
+- **Audit re-pins** for `Section10SkeletonAuditR3` 60 and 68–69 are given as Lean snippets in `REINDEX.md` §3.
+
+## Things you should know
+
+1. **Supplier defect, not caused by this package.** The loaded environment has dangling constants: `PlacementGeometryR2` refers to `Poincare4D.PlacementContract.EdgeFilled`, `EdgeFillSource` and `edgeFillRel`, which no loaded module defines. I confirmed this on the original `RequestBridgeTarget` and `OneChunkTarget` alone. The request bridge and H6 closures cannot be walked until that module is rebuilt. `H2R5PortAudit` allows exactly those three names and throws if they stop being reached.
+2. **The adapter is not into the old `BlueprintR3`.** `h2TargetR3_of_h2TargetR5` targets the re-indexed `H2TargetR3` over `BlueprintCore`. An adapter into the old record would need the old corner tangents, which R5.1 does not supply.
+3. **The export forces legacy chunks to have disjoint faces** (the opened junction). This is a deliberate convention; Freedman's literal meeting faces are not a legal legacy chunk for it.
+4. **No instance with handles, and none of `SmoothRealizationR5`, `PresentationExportR5` or `BlueprintR5`.** That the chamfered core is smooth at every point is argued, not compiled.
+5. **Slab convention is undecided.** Diagram 10.7 is missing from the text; the proof DAG lists this as the first decision before H2 work starts.
+
+`REPORT.md` §8 lists the failed and killed probe runs.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h2_export_r5/HANDOFF.md`
+
+[cost_usd=11.507515999999995 is_error=False]

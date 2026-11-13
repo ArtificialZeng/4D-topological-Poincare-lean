@@ -1,0 +1,36 @@
+No revision-2 row-4 target is proved. What this session delivers is a design, a frozen statement set, and compiled reductions of all six row-4 targets to 14 unproved leaves, none of which is proved or has an instance. The original theorem remains incomplete.
+
+## Status per deliverable
+
+1. **`SPEC.md`** — written. Paper map for Lemma 3.1 and its Addendum, the Addendum to Theorem 3.2, and Theorems 4.1–4.4 with proofs; per step: target served, existing names, what is missing, conclusion in disguise.
+2. **Statement freeze** — `source/R4DStatements.lean`, `STATEMENT_FREEZE.sha256` (hash `25b5ce67…`, verified), `source/R4DSanity.lean`. Frozen: A9, B4 (moves, negligibility, whole), B5, B7a–c, B8 (restriction, shadows, correction, chain, step), B9, B10 (five- and seven-stage), and the terminal reduction as a Prop. Sanity has one honest instance (two coordinate planes, pairing = 1) and two compiled rejections of false variants.
+3. **Assembly** — `source/R4DAssembly.lean`, compiled. `row4_of_leaves` derives `theorem41Target … theorem44Target`, `embeddedShadowTarget` and `cleanCollarTarget` from the 14 leaves.
+   - Only the 4.1 reduction carries a real argument: three composed π₁-bijections, using the already proved row-3 `r2_lowSpinePi1Target_holds`.
+   - The 4.2, 4.3 and 4.4 reductions are logic over the leaves, except that nullity in 4.3 is derived rather than assumed.
+   - Unconditional small leaves: Freedman's paired form of an algebraic dual implies the frozen group-ring pairing; the block pin implies the spine-record equation; internal towers compose.
+4. **`PROOF_DAG.md`, `R4DAudit`, `REPORT.md`, `HANDOFF.md`** — written. The audit throws on unknown, unsafe or partial closure constants and nonstandard axioms. It found 437 owned declarations, closure 84,137, and exactly `propext`, `Classical.choice`, `Quot.sound`.
+
+## Official exit codes
+
+All seven official builds exited 0: `R4DStatements-001`, `R4DAssembly-001`, `R4DSanity-001`, `R4DStatements-002`, `R4DAssembly-002`, `R4DSanity-002`, `R4DAudit-001`.
+
+The `-002` round exists because I rewrote `rootPortOf` with `Nat.rec` before freezing. The equation-compiler version generates an `_unsafe_rec` auxiliary that my own audit rejects.
+
+## Findings for you
+
+- **The frozen targets do not chain.** They assert agreement at one index, but the proofs of 4.2 and 4.4 need the lower indices too. I froze strong forms and proved strong ⇒ frozen; rows 5–8 should consume `theorem44Strong`.
+- **Row 3's algebraic-dual target cannot feed 4.1 as frozen.** Its charts are not tied to the consumer's smooth stage, and it has no normal-crossing clause. `a9Target` adds both, which raises the bar for the already blocked row-3 geometry.
+- **The clean collar needs a diagonal family of geometric duals.** Freedman's text gives a triangular one; the extra tubing step is my addition and is unchecked.
+- **"Set T₁¹ = T₁⁰" contradicts `boundary_meet` literally.** The graft statement leaves thinning the root block to its prover.
+- **The row will be decided by two things the library lacks.** One is a general-position/transversality existence layer; the other is a tubular neighbourhood of an immersed disk as a smooth kinky handle. Most leaves cannot start without them.
+
+## Not established
+
+- The leaves' truth is my reading of the paper; known weak points are in `PROOF_DAG.md` §5.
+- No inhabitant of a pinned `GeometricTower` is known, so every `∀ G` statement here is untested on an example.
+- The terminal reduction is only a Prop, with no route.
+- Startable today: the tree and topological half of B7a (Codex) and three Mathlib-level tasks (DeepSeek), listed in `PROOF_DAG.md` §3.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_row4_design/HANDOFF.md`
+
+[cost_usd=8.6205518 is_error=False]

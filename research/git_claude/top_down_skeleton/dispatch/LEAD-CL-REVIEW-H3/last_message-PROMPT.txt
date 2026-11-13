@@ -1,0 +1,41 @@
+**Overall verdict: MAJOR.** The assembly theorem `h3_assembly` is correct and can stay accepted. But the frozen `H3.Package`/`H3Target` is not yet good enough to be the input that H4, H5 and H6 consume. I found nothing in H3a–H3d that is false for honest data, apart from two points I could not decide (below). The problems are omissions: things Freedman relies on that the statements never require.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Faithfulness of H3a–H3d | **MAJOR** |
+| 2 | D3: is the K⁻ copy used later? | **MAJOR**: yes, it is used |
+| 3 | D4: chain-level supplier for the exchanged boundary | **PASS_WITH_SCOPE** |
+| 4 | D1: provenance slot | **MAJOR** |
+| 5 | Consumers | **PASS** (COMPILED) |
+| — | D2: Casson isotopy export (also checked) | **PASS_WITH_SCOPE** |
+
+1. **Faithfulness.**
+   - **Signs are free.** The intersection signs are not tied to orientations anywhere. COMPILED: any H3a certificate stays valid when the signs on the K columns are changed arbitrarily, while nonsingularity depends on those signs. ARGUED: a package can therefore contain "Whitney pairs" that cannot actually be cancelled, so H5's target can be false for it.
+   - **Towers may meet the sheets.** Nothing requires the towers or their attaching annuli to miss the spheres they pair, or the X towers to miss the K spines and the B-tower copies.
+   - **K is not tied to the B system.** Only its component counts and embeddings are fixed. The B thread copy is not required to be the pushed copy of the same tower.
+   - **Undecided.** First, whether the K-component counts are right for even `i`; the blueprint has no B/X seam field to check against. Second, whether the eventual sign convention agrees with the hard-coded honest block. If either goes wrong, H3a becomes false.
+2. **D3.** Freedman threads the towers in both K⁺_i and K⁻_{i+1} (F:3875–3881), and says the K⁻ spheres are "also moved" (F:3898). The H5 and H6 ports move the K⁻_{i+1} columns of chunk `i` with `Bmove (i+1)` (COMPILED). Under K⁺-only certification nothing puts a B_{i+1} handle in `M¹_i`, so that motion has nothing to act on (ARGUED). H3 must additionally certify, for each tower of B_{i+1}:
+   - its K⁻ copy in `M1 i`, as the push of that tower;
+   - disjointness of that copy from the K⁺ copies and the X towers;
+   - a B request for it, and its attachment to the pushed Whitney circle.
+
+   This needs new slots in `RawMiddle`/`RequestFamily`.
+3. **D4.** No consumer reads the six-dimensional object; downstream only needs nonsingularity. A chain-level supplier is adequate provided:
+   - its boundary is the oriented intersection matrix itself, not a free field;
+   - acyclicity is derived by Siebenmann's excision from frozen data on `(W,V)`;
+   - the K⁻ columns are proved equal to their block of the exchanged complex, since they are not entries of the original cellular boundary.
+4. **D1.** As frozen, the slot is decorative. `H3Target` and `Package` never mention it, and a matching slot can always be built after the fact from any package. Requiring the slot to be defined before H3b–H3d proofs constrains one route to `H3Target`, not the target itself. Two changes are needed:
+   - the slot must be added to `Package` and `H3Target` re-frozen;
+   - the definition must fix where K comes from (surgery and gradient flow), not just oriented signs.
+
+   A sketch of such a definition is in REVIEW §Q4. I did not find an explicit counterexample to H3b with a signs-only slot; that remains ARGUED.
+5. **Consumers.** COMPILED: the package discharges the request bridge targets, and the H4, H5 and H6 targets (including `oneChunkExchangeTarget`) all typecheck on it. The bridge targets hold by projection, so all the real content sits in H3d.
+6. **D2.** The coherent repair is to enlarge H5's `Bsupport` by the Casson isotopy's support. H3 must also say where that support lies, or H5's local-finiteness condition cannot be proved.
+
+The package's citations to Freedman are about 5 lines off from the current text file; REVIEW.md gives examples.
+
+REVIEW.md has the findings with file and line references and the required changes R1–R8. The compiled checks are in `source/RevH3Check.lean`; the official build `build/RevH3Check-003.json` exited 0, with no `sorry` and only the standard axioms.
+
+HANDOFF: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h3/HANDOFF.md`
+
+[cost_usd=3.1328458 is_error=False]

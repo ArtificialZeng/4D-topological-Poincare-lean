@@ -1,0 +1,27 @@
+**Overall verdict for revision 2: PASS_WITH_SCOPE.** My revision-1 BLOCKER is fixed, and nothing in this re-review rises to BLOCKER or MAJOR. Three changes (C1–C3) are required before the related work is assigned or accepted.
+
+1. **R1–R5: PASS_WITH_SCOPE.**
+   - **R1 (cocore):** fixed (ARGUED). The new half-handle cocore is exactly the half-disk I proposed, so the earlier homology obstruction is gone. I also checked the new mixed-placement cocore (a ball inside `V_s`) by hand for k = 1 and k = 2; both retractions come out consistent.
+   - **R2 (mixed sites for improvement 4):** resolved, within the scope given in item 4.
+   - **R3 (sequences):** resolved. Each step is chosen after seeing the previous result, and an empty sequence still asks the goal of the input tail, so it is not a loophole (COMPILED).
+   - **R5 (vacuity):** my trick no longer works against the official step, which now requires a result to exist (COMPILED). It still works against the weak `iℓGeometryW` forms (COMPILED). Those are what `improveTargets_of_split` takes, so they are safe only while HA0–HA2b are true.
+
+2. **HA1 and the slope bound: PASS.** I proved in Lean that `|deriv smoothTransition x| ≤ 45` for every x (COMPILED). So the cut-off's slope is below 1/4, which gives both derivative signs the regularity of `μ₁` needs (`RevHHSlope.mu1_partials`). The author's argument needed only a bound below 999/2. With that, HA1 is true (ARGUED): the only critical point is the origin, where `μ₁ = 1`, and the gluing at the chart edge works.
+
+3. **Precision and sizing of HA0–HA2b: PASS_WITH_SCOPE.**
+   - **HA2a and HA2b:** precise and true (ARGUED). The two model retractions can be written down explicitly by radially shrinking z or x.
+   - **HA0:** correctly sized XL, arguably more. A core disk need not fit in one chart, and Mathlib has no tubular neighbourhood theorem. I recommend splitting it into three parts: a collar, a tubular neighbourhood, and the normal form.
+   - **HA1:** undersized. It needs a smooth inverse of each chart, including at points on `V` or `V'`, and Mathlib has no inverse function theorem there as far as I know (ARGUED). `HandleModel` does not supply one, so either add the inverse to it (C1) or resize HA1 to XL.
+
+4. **More than two corner crossings: not needed (ARGUED).** Improvement 4's input already has improvement 3 (π₁(W_n, V'_n) = 0). That lets any generator disk crossing the corner 2m times be split into classes crossing at most twice. Circles lying wholly in `V'_n` still rely on the author's finger move. That needs every component of `X ∩ V_s` to meet `Fr X`, which holds for example when `V'` is connected.
+
+Required changes:
+- **C1:** add a chart inverse to `HandleModel`, or resize HA1 to XL.
+- **C2:** split HA0 and record the condition from item 4.
+- **C3 (gate rule):** accept proofs of `iℓGeometryW` only together with closed HA0–HA2b, or require the official R2 forms. Either way, reject any proof that discharges a step through a batch with no result.
+
+The compiled checks are in `source/RevHHR2Checks.lean` and built with exit 0 (`build/RevHHR2Checks-002.json`), with only the three standard axioms. The full findings are in `REVIEW_R2.md` in the same folder.
+
+HANDOFF.md path: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1_handle/HANDOFF.md`
+
+[cost_usd=4.5548384 is_error=False]

@@ -1,0 +1,49 @@
+The `PlacementGeometry` collision is fixed in revision 3 with no rebuilds, and every required probe exits 0.
+
+**Item 1 decision: case (b), select the committed placement object.**
+- **Variant A (R2's choice, `1c3d3b69…`)** is not a separate design. It is byte-identical to the placement scope's first draft build (`PlacementGeometry-001`), whose source was never committed, and the `codex-4` scope has no source for it. It has 189 constants.
+- **Variant B (`codex-3/…/lead_placement_contract`, `2bf5912f…`)** was built from the committed source (commit `07ffa4285`). It has 197 constants.
+- **Why it is not case (a):** B has every name A has, but 24 shared declarations differ. 18 differ in type: the constructors and recursors of `BlockSpine` and `ZeroFramingCalibration`, which gain two fields each in B. Six more differ only in value.
+- **Which modules need which:** 88 modules in the union mention placement names. Only five use a declaration that differs or exists only in B: `BlockSpineInstances`, `SpineRelative`, `ZeroRelative`, `PlacementGeometryR2` and `EdgeCalibrationSpecialization`. All five were compiled against B. No module needs A, so the minimal rebuild set is empty.
+- **Kernel re-check:** I re-typechecked every declaration of the 120 modules that depend on `PlacementGeometry` under unified R3: 7156 checks, 0 failures. Under A there are 27 failures, including a real type error at `BlockSpine.mk` in `BlockSpineInstances`. So R2 was ill-typed there, not just missing three names.
+
+**Item 2:** `environment/unified_r3.json` and the regenerated union `union_r3/` (58,594 links). Compared with R2, one file changed (`PlacementGeometry`), none were removed, and 52 were added. The 52 are the H2 export modules (family `AcceptH2ExportR5`), needed because `H2R5Target` is not in R2's union; they don't conflict with any R2 selection. `CONFLICTS_R3.md` records all of this.
+
+**Item 3:**
+- (a) **`Item3A`: exit 0.**
+  - `chunkTrajectoryBridgeTarget` passes (9,285 constants, 0 unknown).
+  - `h2TargetR3_of_h2TargetR5` passes (64,519 constants, 0 unknown).
+  - I added a scan of the whole loaded environment for references to undefined names: 652,816 constants, none found.
+- A control run with A swapped back in exits 1 with 42 references to the 3 missing names, reproducing the H2 author's finding. The two root walks still pass in the control, because those closures never reach the affected code. Only the environment-wide scan and the kernel re-check detect this kind of defect.
+- (b) **`Item3B`: exit 0.** `cappedLayers_holds` (45,673 constants) and `interiorConditions_of_geometry` (42,661) both pass with 0 unknown.
+
+**Item 4 (`SWEEP_R3.md`):** the acceptance logs contain 143 root entries (125 distinct).
+
+| Result | Entries | Distinct roots |
+|---|---|---|
+| Swept | 106 | 91 |
+| PASS | 106 | 91 |
+| FAIL | 0 | 0 |
+| Not resolvable in R3 | 37 | 34 |
+
+No swept root reaches an unknown name. The unresolvable ones are listed with reasons. 13 logs import modules the union doesn't contain. `AcceptTriadR51-001` also fails because it needs `RevT5Checks`, which no R3 source provides. I left that one out because its environment resolves 57 modules to different bytes than the union.
+
+**Rebuilds: 0** (`objects/` is empty).
+
+**For you to decide:**
+- **Other R2 conflicts are unchecked.** R2's other conflicts with differing bytes have never been kernel re-checked. Root walks can't detect this kind of type mismatch, so I recommend the same re-check for them.
+- **H2 audit will throw if rebuilt.** The H2 author's audit module (`H2R5PortAudit`) deliberately throws once the defect disappears, so rebuilding it against R3 will fail until its owner removes that exception.
+
+**Deviations:**
+- **Probe runner replaced.** The pre-scaffolded runner had no `--environment` option, so I replaced it with R2's runner. The old one is kept as `dev/probe/run_legacy_prescaffold.py`.
+- **`environment.json` overwritten.** `environment/environment.json` is now a copy of `unified_r3.json`; the original is saved as `environment.prescaffold.json`.
+- **Write outside the scope.** One shell command briefly wrote a temporary file in `/tmp`. I deleted it straight away; nothing else was written outside the scope.
+
+Files are in `lead_unified_environment_r3`:
+- `HANDOFF.md` (full path `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_unified_environment_r3/HANDOFF.md`)
+- `REPORT.md`
+- `USAGE.md`
+- `CONFLICTS_R3.md`
+- `SWEEP_R3.md`
+
+[cost_usd=2.4022926 is_error=False]
