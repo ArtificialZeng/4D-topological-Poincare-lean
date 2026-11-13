@@ -1,0 +1,168 @@
+ * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := parameters_of_cones P hρout hεsub hcone
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+fst snd : ℂ
+a : (fst, snd) ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+a_1 : fst.im = 0
+⊢ pieceMap (parameters_of_cones P hρout hεsub hcone) N (fst, snd) ∈ FiniteKinkBoundary.boundarySet sign
+
+case refine_4.left
+hJ : junctionUniformTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+ρ b : ℝ
+P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b
+hδρ : ExplicitFiniteGeneratorTubes.radius sign k < ρ
+hρout : ρ < BoundaryPeriodicFamily.outsideWidth
+hεsub : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ
+hcone :
+  ∀ (j : Bool),
+    ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+      0 ≤ jSide j * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := ⋯
+count : Fin n → ℕ
+k' : Fin n
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+fst snd : ℂ
+a : (fst, snd) ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+val : GlobalSelfPlumbing.Plane
+property : val ∈ Metric.sphere 0 (FiniteKinkPorts.outerRadius (count k'))
+val_1 : GlobalSelfPlumbing.Plane
+property_1 : val_1 ∈ Metric.closedBall 0 GlobalSelfPlumbing.normalRadius
+a_2 :
+  pieceMap (parameters_of_cones P hρout hεsub hcone) N (fst, snd) =
+    (CoreFramedTubeBridge.explicitAttachMap sign count k') (⟨val, property⟩, ⟨val_1, property_1⟩)
+⊢ k' = k
+
+case refine_4.right
+hJ : junctionUniformTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+ρ b : ℝ
+P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b
+hδρ : ExplicitFiniteGeneratorTubes.radius sign k < ρ
+hρout : ρ < BoundaryPeriodicFamily.outsideWidth
+hεsub : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ
+hcone :
+  ∀ (j : Bool),
+    ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+      0 ≤ jSide j * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := ⋯
+count : Fin n → ℕ
+k' : Fin n
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+fst snd : ℂ
+a : (fst, snd) ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+val : GlobalSelfPlumbing.Plane
+property : val ∈ Metric.sphere 0 (FiniteKinkPorts.outerRadius (count k'))
+val_1 : GlobalSelfPlumbing.Plane
+property_1 : val_1 ∈ Metric.closedBall 0 GlobalSelfPlumbing.normalRadius
+a_2 :
+  pieceMap (parameters_of_cones P hρout hεsub hcone) N (fst, snd) =
+    (CoreFramedTubeBridge.explicitAttachMap sign count k') (⟨val, property⟩, ⟨val_1, property_1⟩)
+⊢ (fst, snd) ∈ SmoothStageLead.seamModelCore (ExplicitFiniteGeneratorTubes.radius sign k)
+
+case refine_5
+hJ : junctionUniformTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+ρ b : ℝ
+P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b
+hδρ : ExplicitFiniteGeneratorTubes.radius sign k < ρ
+hρout : ρ < BoundaryPeriodicFamily.outsideWidth
+hεsub : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ
+hcone :
+  ∀ (j : Bool),
+    ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+      0 ≤ jSide j * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := parameters_of_cones P hρout hεsub hcone
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+fst snd : ℂ
+a : (fst, snd) ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+val : GlobalSelfPlumbing.Plane
+property : val ∈ Metric.sphere 0 (FiniteKinkPorts.outerRadius n)
+val_1 : GlobalSelfPlumbing.Plane
+property_1 : val_1 ∈ Metric.closedBall 0 GlobalSelfPlumbing.normalRadius
+a_1 :
+  pieceMap (parameters_of_cones P hρout hεsub hcone) N (fst, snd) =
+    FiniteCorrectedOuterMark.correctedMark sign (⟨val, property⟩, ⟨val_1, property_1⟩)
+⊢ False
+
+case refine_6.left
+hJ : junctionUniformTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+ρ b : ℝ
+P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b
+hδρ : ExplicitFiniteGeneratorTubes.radius sign k < ρ
+hρout : ρ < BoundaryPeriodicFamily.outsideWidth
+hεsub : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ
+hcone :
+  ∀ (j : Bool),
+    ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+      0 ≤ jSide j * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := ⋯
+τ₀ : ℝ
+i : Option (FiniteKinkPorts.Label n)
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+⊢ compatOn (fun p => pieceMap (parameters_of_cones P hρout hεsub hcone) N ↑p) fun p => ↑(blockMap sign i p)
+
+case refine_6.right
+hJ : junctionUniformTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+ρ b : ℝ
+P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b
+hδρ : ExplicitFiniteGeneratorTubes.radius sign k < ρ
+hρout : ρ < BoundaryPeriodicFamily.outsideWidth
+hεsub : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ
+hcone :
+  ∀ (j : Bool),
+    ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+      0 ≤ jSide j * (q.1.re - jTau j) →
+        jSide j * (q.1.re - jTau j) < P.η →
+          jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)
+C : PieceParameters sign k := ⋯
+τ₀ : ℝ
+i : Option (FiniteKinkPorts.Label n)
+hρ16 : ρ < 16⁻¹
+hεle : P.ε ≤ ε₀
+⊢ compatOn (fun p => ↑(blockMap sign i p)) fun p => pieceMap (parameters_of_cones P hρout hεsub hcone) N ↑p
+
+exit=1 killed=None peak_rss_kb=4149392 secs=10 run=039-PCA2AssemblyAttempt
+

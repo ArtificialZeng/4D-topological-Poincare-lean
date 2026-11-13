@@ -44,3 +44,11 @@ Frozen junction quantifier rechecked: `∀ negative j ρ, ρ < 1/16 → ∃ η�
 ## Continuation terminal status
 
 PCA2Coords stopped after three failed official builds (1,1,1), exact 003 source preserved. PCA2Transition compiles (001 exit 0), supplying common-half smoothness/invertibility and an exact shell scale-discrepancy identity; its full allocated annulus obligation remains open. Cumulative PCA2TransitionAudit 001 exit 0. Separation/Embedding/Smooth/Main blocked and not started. Frozen A3 is existential in eta, so prescribed-minimum-scale reapplication is not justified by its universal profile quantifiers. Requested A2 implication remains unproved.
+
+## Continuation 2 — fresh allocation
+
+Freeze PCA2JunctionUniform (same analytic body, one eta/c for both j), probe before every official build. Preserve excluded Candidate and Coords. New Coords2 has a fresh three-official-attempt budget. Then construct actual separation/embedding/smoothness and Main on junctionUniformTarget; report every unresolved input explicitly.
+
+## Continuation 2 terminal status
+
+Uniform statement freeze and forgetting proof DONE. Coords2, UniformData and all scalar preparation compile. Separation compiles with actual map periodicity/trace and all three pinned formulas, conditional on actual cone membership. Embedding and Smooth provide genuine local analytic results, not full block/global fields. Main compiles a collar constructor and a conditional target reduction requiring UniformAssemblyAvailable; that additional strong assembly input is UNPROVED. The requested uniform-only A2 theorem is absent. Final MainAudit 001 exit 0, only standard axioms, exact target absence logged. Remaining work: actual cone polar bounds and six global fields.

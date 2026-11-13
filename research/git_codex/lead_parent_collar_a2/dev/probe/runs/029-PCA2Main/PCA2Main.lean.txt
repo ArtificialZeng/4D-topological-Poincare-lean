@@ -1,0 +1,59 @@
+import PCA2Separation
+import PCA2Embedding
+import PCA2Smooth
+
+/-! Quantitative preparation for actual tubes. The final A2 implication is not proved here. -/
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ParentCollarLead
+namespace PCA2
+open Set ThreeStageSmoothAtlas
+
+/-- Choose a common junction profile and collar width that also fits the extended outside strip. -/
+theorem prepare_uniform_tube (hJ : junctionUniformTarget) {n : ℕ}
+    (sign : Fin n → Bool) (k : Fin n) (ε₀ : ℝ) (hε₀ : 0 < ε₀) :
+    ∃ (ρ b : ℝ) (P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b),
+      ExplicitFiniteGeneratorTubes.radius sign k < ρ ∧ ρ < 1 / 16 ∧
+      ρ < BoundaryPeriodicFamily.outsideWidth ∧ P.ε ≤ ε₀ ∧
+      ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ := by
+  let δ := ExplicitFiniteGeneratorTubes.radius sign k
+  let R : ℝ := min (1 / 16) BoundaryPeriodicFamily.outsideWidth
+  have hδ : 0 < δ := ExplicitFiniteGeneratorTubes.radius_pos sign k
+  have hδR : δ < R := lt_min (tube_radius_lt_sixteenth sign k) (seamRadius_lt_outsideWidth sign k)
+  let ρ : ℝ := (δ + R) / 2
+  have hδρ : δ < ρ := by dsimp [ρ]; linarith
+  have hρR : ρ < R := by dsimp [ρ]; linarith
+  have hρ16 : ρ < 1 / 16 := hρR.trans_le (min_le_left _ _)
+  have hρout : ρ < BoundaryPeriodicFamily.outsideWidth := hρR.trans_le (min_le_right _ _)
+  let b : ℝ := min ε₀ ((ρ - δ) / 2)
+  have hb : 0 < b := lt_min hε₀ (by positivity)
+  obtain ⟨P⟩ := prepare_uniform hJ (sign k) δ ρ b hδ hδρ hρ16 hb
+  have hb0 : b ≤ ε₀ := min_le_left _ _
+  have hbρ : b ≤ (ρ - δ) / 2 := min_le_right _ _
+  exact ⟨ρ, b, P, hδρ, hρ16, hρout, P.ε_le.trans hb0, by linarith [P.ε_le]⟩
+
+/-- The remaining coordinate input is exactly the actual cone membership statement.
+This constructor does not assert that analytic injectivity implies that membership. -/
+def parameters_of_cones {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ρ b : ℝ}
+    (P : UniformPreparation (sign k) (ExplicitFiniteGeneratorTubes.radius sign k) ρ b)
+    (hρout : ρ < BoundaryPeriodicFamily.outsideWidth)
+    (hε : ExplicitFiniteGeneratorTubes.radius sign k + P.ε < ρ)
+    (hcone : ∀ j q, q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      0 ≤ jSide j * (q.1.re - jTau j) → jSide j * (q.1.re - jTau j) < P.η →
+      jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j P.lam P.η q) ∈ cReg (k, j)) :
+    PieceParameters sign k where
+  ε := P.ε
+  ε_pos := P.ε_pos
+  η := P.η
+  η_pos := P.η_pos
+  η_small := P.η_small
+  κ := P.κ
+  lam := P.lam
+  profile := P.profile
+  small := P.ε_small
+  fits := P.cone_fits
+  outside_width := (hε.trans hρout).le
+  cone_mem := hcone
+
+end PCA2
+end Poincare4D.ParentCollarLead
