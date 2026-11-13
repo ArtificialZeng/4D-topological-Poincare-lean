@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_joint_association/dev/probe/JointAssociationSanity.lean:20:29: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_joint_association/dev/probe/JointAssociationSanity.lean:54:60: error: Application type mismatch: The argument
+  Eq.symm (List.replicate_add ?m.100 ?m.101 ?m.102)
+has type
+  List.replicate ?m.100 ?m.102 ++ List.replicate ?m.101 ?m.102 = List.replicate (?m.100 + ?m.101) ?m.102
+but is expected to have type
+  List.replicate (startDepth e) unaryStep ++ List.replicate d unaryStep = vertexPath unary (startDepth e + d) v
+in the application
+  ⟨Exists.intro 0 ?m.98, Eq.symm (List.replicate_add ?m.100 ?m.101 ?m.102)⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_joint_association/dev/probe/JointAssociationSanity.lean:56:25: error: Application type mismatch: The argument
+  Eq.symm (List.replicate_add ?m.158 ?m.159 ?m.160)
+has type
+  List.replicate ?m.158 ?m.160 ++ List.replicate ?m.159 ?m.160 = List.replicate (?m.158 + ?m.159) ?m.160
+but is expected to have type
+  vertexPath unary (startDepth e + d) 0 = List.replicate (startDepth e) unaryStep ++ vertexPath unary d v
+in the application
+  Exists.intro 0 (Eq.symm (List.replicate_add ?m.158 ?m.159 ?m.160))
+
+exit=1 killed=None peak_rss_kb=4202160 secs=3 run=013-JointAssociationSanity
