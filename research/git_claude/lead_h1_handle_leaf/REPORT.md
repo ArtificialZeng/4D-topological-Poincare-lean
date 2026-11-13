@@ -88,3 +88,47 @@ Recommended order: HA1, then HA2, then I2. Do not assign I4 until §4.3 is decid
 - No H2 consumer design was available. Review R5 (does H2 need the handles in `H1Output`?) remains open.
 - Boundary slip: one probe output was redirected once to `/tmp/r1.txt` and deleted immediately. Nothing else
   outside this directory was written.
+
+
+---------------------------------------------------------------------------------------------------------------
+# REVISION 2 (answers review R1–R5) — see SPEC_R2.md
+
+| Module | Receipt | Exit |
+|---|---|---|
+| `H1HandleTargetR2` (FROZEN, 333 lines) | `build/H1HandleTargetR2-002.json` | 0 (001 also 0; 002 only marks `iterProg` `noncomputable` so the audit sees no compiler `_unsafe_rec`) |
+| `H1HandleReduceR2` (284) | `build/H1HandleReduceR2-002.json` | 0 |
+| `H1HandleSanityR2` (119) | `build/H1HandleSanityR2-002.json` | 0 |
+| `H1HandleAuditR2` (133) | `build/H1HandleAuditR2-001.json` | 0: EXACT_TYPES, FROZEN_DEFINITIONS_AND_OPEN_STATUS, closure 59190 constants / 289 roots, axioms std3 |
+
+No strikes. r1 files untouched.
+
+## Proved in r2 (exactly)
+- `handleNeatTargetR2_subtract_of_attach` (all placements incl. mixed; cocore transfer per placement).
+- `handleNeatTargetR2_attach_of_split`: HA0 ∧ HA1 ∧ HA2a ∧ HA2b ⇒ attaching leaf.
+- `runs_seqR2` (no hypothesis), `afterBatchR2_nonvacuous`, `improveTarget_{one..four}_of_R2`, `improveTargets_of_R2`.
+- `improveTarget_{one..four}_of_W`, `improveTargets_of_split` (I1 + HA0–HA2b + four weak geometries ⇒ all five leaves).
+- Sanity: empty batch result (R2); R1 shape checks (`finrank (CD k) = 5 − k`, half cocore domain, face in `V_s`);
+  `noSupportVariantR2_false` (conditional on one site); `not_afterBatchR2_of_isEmpty`; `afterBatchW_of_isEmpty`.
+- Still NOT done: no `HandleSiteR2` constructed; no singular-homology check of the R1 fix (ARGUED only).
+
+## Leaves for workers (r2)
+| Leaf | Prop | Size | Weaker prover? |
+|---|---|---|---|
+| HA0 | `handleModelExistsTarget U` | XL (no tubular-neighbourhood theorem in Mathlib) | partly: split by placement |
+| HA1 | `handleNeatModelTarget U` | L | YES (gluing of two defining functions near the chart edge; regularity of μ₁ is a 1-variable estimate on `smoothTransition'`) |
+| HA2a | `modelRetractTarget` | M–L | YES (pure Euclidean; 3 placements × k = 1, 2) |
+| HA2b | `handleGlueTarget U` | L | YES (pasting lemma; cocore parametrisation by `CD k`) |
+| I2 | `i2GeometryW R` | L | NO |
+| I3 | `i3GeometryW R` | XL | NO (transversality of Δ in dim 5) |
+| I4 | `i4GeometryW R` | XL | NO (finiteness of H₂, Hurewicz; ≥ 4 corner crossings DESIGN-OPEN) |
+| I5 | `i5GeometryW R` | XL | NO |
+Order: HA2a and HA1 first (self-contained), then HA2b, HA0; then I2.
+
+## Truth checks (ARGUED, not compiled)
+- Half placements, R1: model `D^k × D^(4−k) × [0,1)`; trace retracts onto `fY ∪ ({0} × D^(4−k) × [0,1))` strata-wise
+  (review F1.3); the Lefschetz obstruction of review F1.2 disappears since the half-cocore is not a cycle rel `fY`.
+- Mixed placements: the model handle is `D^k_+ × D^(5−k)`; `(D^k_+ × D^(5−k), D^k_+ × S^(4−k) ∪ {0} × D^(5−k))` with
+  `0` on the face is a contractible CW pair, and the face slice is the 4-dimensional (k−1)-handle pair, so a
+  face-preserving strong deformation retraction exists; cocore inside `V_s` as frozen.
+- μ₁ regularity: see SPEC_R2 §R4. If the bound `sup smoothTransition' < 999/2` failed, HA1 would be false; it holds by a
+  wide margin (smoothTransition' is bounded by a small constant), but this is not compiled.
