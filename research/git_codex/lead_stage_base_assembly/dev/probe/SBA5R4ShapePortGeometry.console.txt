@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:14:10: error: Application type mismatch: The argument
+  cReg_norm_lt ?m.38
+has type
+  ‖?m.37.1‖ < FiniteKinkPorts.outerRadius ?m.35
+but is expected to have type
+  ‖b‖ < FiniteKinkPorts.outerRadius n
+in the application
+  And.intro (cReg_norm_lt ?m.38)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:32:33: error: Type mismatch
+  hl
+has type
+  normalRadius < dist b (FiniteKinkPorts.center a)
+but is expected to have type
+  normalRadius < d
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:33:31: error: Type mismatch
+  hh
+has type
+  dist b (FiniteKinkPorts.center a) ≤ portRadius
+but is expected to have type
+  d ≤ portRadius
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:37:4: error: 'change' tactic failed, pattern
+  ‖(portRadius / d) • z‖ = portRadius
+is not definitionally equal to target
+  ‖c - FiniteKinkPorts.center a‖ = portRadius
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:42:60: error: ring failed, ring expressions not equal
+n : ℕ
+a : FiniteKinkPorts.Label n
+b : ℂ
+hl : normalRadius < dist b (FiniteKinkPorts.center a)
+hh : dist b (FiniteKinkPorts.center a) ≤ portRadius
+z : ℂ := ⋯
+d : ℝ := ⋯
+hd : 0 < d
+hdl : normalRadius < d
+hdu : d ≤ portRadius
+c : GlobalSelfPlumbing.Plane := ⋯
+hc : dist c (FiniteKinkPorts.center a) = portRadius
+⊢ 1 = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ShapePortGeometry.lean:44:69: error: Application type mismatch: The argument
+  hdu
+has type
+  d ≤ portRadius
+but is expected to have type
+  ?m.207 * d ≤ ?m.208
+in the application
+  (le_div_iff₀ hd).mpr hdu
+
+exit=1 killed=None peak_rss_kb=4103760 secs=15 run=147-SBA5R4ShapePortGeometry
+

@@ -43,3 +43,11 @@ All eight official builds followed byte-identical passing probes and exited 0. Z
 Seventeen freeze manifests verify. `BOUNDARY_CASE_FREEZE_R4b.sha256` and earlier frozen bytes are preserved. The excluded ParentCompat source and three historical failed receipts are preserved, and its object remains absent. `SOURCE_R4c_FREEZE.sha256`, `INPUTS_R4c.json`, `INPUTS_R4c_FREEZE.sha256` and `VERIFICATION_R4c.json` contain the new source, supplier and build evidence. `HANDOFF_R4c_CHECKPOINT_HISTORY.md` preserves this turn's per-module updates. `REPORT.md` records the complete proof scope and limitations.
 
 The original Poincare theorem remains incomplete.
+
+Continuation 8 checkpoint. ShapeWindows probe 138 exits 0. It proves uniqueness of outside/local representatives and compatibility/source inclusion for nested literal Formula windows. Probe 137 exposed the orientation of the accepted inverse-extension lemma, then 138 passed. ShapeNormal and ShapePlumbing construct concrete standard chart windows at a literal chart boundary point.
+
+ShapeWindows-001 official exit 0. ShapeNormal probe 140 exits 0 after adding explicit n parameters to normalDomain. It constructs a compatible concrete standard normal chart containing any boundary point of a literal normal chart. Plumbing follows. PortRep work identifies arbitrary literal PortRep inverses with the canonical closed-port map, to support the port shape comparison.
+
+ShapeNormal-001 official exit 0. ShapePlumbing, ShapePortRep probes 144 and ShapeOuter probe 143 exit 0. Plumbing constructs a standard compatible window at every boundary point; Outer identifies a compatible standard chart globally. PortRep proves physical representative uniqueness and the generic full-port inverse formula. Their official builds follow passing probes.
+
+ShapePlumbing-001, ShapeOuter-001, ShapePortRep-001 officially exit 0. ShapePortCoordinates probe 146 exits 0 and constructs FullPortCoordinates for every literal port Formula chart, without requiring its center to lie on the port circle. This is an actual arbitrary-shape comparison ingredient. PortGeometry and the symmetric rim-face extension are next.
