@@ -1,0 +1,62 @@
+ContMDiffOn.mdifferentiableOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : ℕ∞ω}
+  (hf : ContMDiffOn I I' n f s) (hn : n ≠ 0) : MDiff[s] f
+ContMDiffOn.continuousOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : ℕ∞ω} (hf : ContMDiffOn I I' n f s) : ContinuousOn f s
+ContinuousOn.isOpen_inter_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} {t : Set β} (hf : ContinuousOn f s) (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ∩ f ⁻¹' t)
+ContinuousOn.isOpen_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} {t : Set β} (h : ContinuousOn f s) (hs : IsOpen s) (hp : f ⁻¹' t ⊆ s) (ht : IsOpen t) :
+  IsOpen (f ⁻¹' t)
+mfderivWithin_congr.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} {s : Set M} (hL : ∀ x ∈ s, f₁ x = f x) (hx : f₁ x = f x) :
+  mfderiv[s] f₁ x = ↑(tangentSpaceCast I' (f x) (f₁ x)) ∘SL mfderiv[s] f x
+MDifferentiableWithinAt.congr.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} {s : Set M} (h : MDiffAt[s] f x)
+  (ht : ∀ x ∈ s, f₁ x = f x) (hx : f₁ x = f x) : MDiffAt[s] f₁ x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFChecks.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Set.InjOn.of_leftInvOn`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFChecks.lean:11:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.isOpen_iff_mem_nhds`
+uniqueMDiffOn_iff_uniqueDiffOn.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {s : Set E} : UniqueMDiff[s] ↔ UniqueDiffOn 𝕜 s
+uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {s : Set E} {x : E} : UniqueMDiffAt[s] x ↔ UniqueDiffWithinAt 𝕜 s x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFChecks.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Convex.uniqueDiffOn`
+UniqueDiffOn.uniqueMDiffOn.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {s : Set E} : UniqueDiffOn 𝕜 s → UniqueMDiff[s]
+Set.LeftInvOn.injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {f₁' : β → α}
+  (h : LeftInvOn f₁' f s) : InjOn f s
+Poincare4D.H1.NeatFrontier.frontier_subset {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : Opens P} {A : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U A) :
+  frontier A ⊆ {x | N.ρ x = N.c}
+ContMDiffOn.mono.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s t : Set M} {n : ℕ∞ω} (hf : ContMDiffOn I I' n f s) (hts : t ⊆ s) :
+  ContMDiffOn I I' n f t
+mfderivWithin_congr_set.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {x : M} {s t : Set M} (h : s =ᶠ[𝓝 x] t) : mfderiv[s] f x = mfderiv[t] f x
+HasMFDerivWithinAt.mfderivWithin.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {x : M} {s : Set M}
+  {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} (h : HasMFDerivAt[s] f x f') (hxs : UniqueMDiffAt[s] x) :
+  mfderiv[s] f x = f'
+
+exit=1 killed=None peak_rss_kb=4211472 secs=4 run=003-HNFChecks

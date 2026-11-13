@@ -1,0 +1,34 @@
+import HNFStatements
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+theorem HNFimmersion {k : ℕ} {s : Set (MS k)} {f : MS k → W U}
+    {g : W U → MS k} (hf : ContMDiffOn 𝓘(ℝ, MS k) nativeModel ∞ f s)
+    (hg : ContMDiffOn nativeModel 𝓘(ℝ, MS k) ∞ g (f '' s))
+    (hleft : ∀ w ∈ s, g (f w) = w) (hu : UniqueMDiffOn 𝓘(ℝ, MS k) s)
+    (w : MS k) (hw : w ∈ s) :
+    Injective (mfderivWithin 𝓘(ℝ, MS k) nativeModel f s w) := by
+  have hc := mfderivWithin_comp w
+    (hg.mdifferentiableOn (by simp) _ ⟨w, hw, rfl⟩)
+    (hf.mdifferentiableOn (by simp) w hw) (by intro x hx; exact ⟨x, hx, rfl⟩)
+    (hu w hw)
+  have hid : mfderivWithin 𝓘(ℝ, MS k) 𝓘(ℝ, MS k) (g ∘ f) s w =
+      ContinuousLinearMap.id ℝ (MS k) := by
+    rw [mfderivWithin_eq_fderivWithin]
+    rw [fderivWithin_congr (f := id) hleft (hleft w hw)]
+    simp [fderivWithin_id (hu w hw).uniqueDiffWithinAt]
+  intro v v' hv
+  have hh := congrArg (fun L : MS k →L[ℝ] MS k => L v) (hc.symm.trans hid)
+  have hh' := congrArg (fun L : MS k →L[ℝ] MS k => L v') (hc.symm.trans hid)
+  simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
+    hh.symm.trans ((congrArg (mfderivWithin nativeModel 𝓘(ℝ, MS k) g (f '' s) (f w)) hv).trans hh')
+end Poincare4D.H1.Handle

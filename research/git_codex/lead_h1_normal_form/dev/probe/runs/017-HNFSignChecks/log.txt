@@ -1,0 +1,32 @@
+ContMDiff.contDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f → ContDiff 𝕜 n f
+contMDiff_iff_contDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f ↔ ContDiff 𝕜 n f
+ContDiff.differentiable.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f)
+  (hn : n ≠ 0) : Differentiable 𝕜 f
+fderivWithin_eq_fderiv.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {x : E} {s : Set E} [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
+  (hs : UniqueDiffWithinAt 𝕜 s x) (h : DifferentiableAt 𝕜 f x) : fderivWithin 𝕜 f s x = fderiv 𝕜 f x
+Set.InjOn.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) : Prop
+ContMDiff.comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {n : ℕ∞ω} {g : M' → M''} (hg : ContMDiff I' I'' n g)
+  (hf : ContMDiff I I' n f) : ContMDiff I I'' n (g ∘ f)
+Real.smoothTransition (x : ℝ) : ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignChecks.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Real.smoothTransition_of_nonpos`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignChecks.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Real.smoothTransition_of_one_le`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignChecks.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Real.contDiff_smoothTransition`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignChecks.lean:13:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.exists_forall_mem_ball`
+IsCompact.exists_thickening_subset_open.{u} {α : Type u} [PseudoEMetricSpace α] {s t : Set α} (hs : IsCompact s)
+  (ht : IsOpen t) (hst : s ⊆ t) : ∃ δ, 0 < δ ∧ Metric.thickening δ s ⊆ t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignChecks.lean:15:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.exists_isOpen_superset_and_closure_subset`
+
+exit=1 killed=None peak_rss_kb=4087664 secs=3 run=017-HNFSignChecks

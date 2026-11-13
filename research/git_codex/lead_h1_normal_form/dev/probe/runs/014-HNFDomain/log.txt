@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:17:2: error: Type mismatch: After simplification, term
+  Convex.prod (convex_closedBall 0 40) (convex_closedBall 0 40)
+ has type
+  @Convex ℝ (Disk k × Disk (5 - k)) Real.semiring Real.partialOrder Prod.instAddCommMonoid Prod.instSMul
+    ({y | ‖y‖ ≤ 40} ×ˢ {y | ‖y‖ ≤ 40})
+but is expected to have type
+  @Convex ℝ (MS k) Real.semiring Real.partialOrder Prod.instAddCommMonoid Prod.instSMul {w | ‖w.1‖ ≤ 40 ∧ ‖w.2‖ ≤ 40}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:56:4: warning: Unused tactic linter: `change 0 < HNFfc k (t • v)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:69:4: error: Type mismatch
+  HNFhalf_unique k (HNFfc (5 - k) ∘SL ContinuousLinearMap.snd ℝ (Disk k) (Disk (5 - k))) (0, z)
+    (of_eq_true (Eq.trans (congrFun' (congrArg LT.lt norm_zero) 40) Nat.ofNat_pos._simp_1)) hz
+    (Eq.mpr (id (congrArg (LT.lt 0) (HNFfc_apply z))) hp)
+has type
+  UniqueMDiff[{w | 0 ≤ (HNFfc (5 - k) ∘SL ContinuousLinearMap.snd ℝ (Disk k) (Disk (5 - k))) w} ∩
+      {w | ‖w.1‖ ≤ 40 ∧ ‖w.2‖ ≤ 40}]
+but is expected to have type
+  UniqueMDiff[modelRegion (Placement.half s) k]
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFDomain.lean:73:4: error: Type mismatch
+  HNFhalf_unique k (HNFfc k ∘SL ContinuousLinearMap.fst ℝ (Disk k) (Disk (5 - k))) (x, 0) hx
+    (of_eq_true (Eq.trans (congrFun' (congrArg LT.lt norm_zero) 40) Nat.ofNat_pos._simp_1))
+    (Eq.mpr (id (congrArg (LT.lt 0) (HNFfc_apply x))) hp)
+has type
+  UniqueMDiff[{w | 0 ≤ (HNFfc k ∘SL ContinuousLinearMap.fst ℝ (Disk k) (Disk (5 - k))) w} ∩
+      {w | ‖w.1‖ ≤ 40 ∧ ‖w.2‖ ≤ 40}]
+but is expected to have type
+  UniqueMDiff[modelRegion (Placement.mixed s) k]
+
+exit=1 killed=None peak_rss_kb=4259040 secs=4 run=014-HNFDomain
