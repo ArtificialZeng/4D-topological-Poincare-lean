@@ -5,7 +5,9 @@ Prints the worker's final message, checks the receipts (final exit 0, source has
 the frozen handle-model hashes, runs the lead's gate (mkgate.py, base = the worker scope's environment) and, if the
 gate passes, commits the worker scope on the worker's branch and the gate scope on agent/claude."""
 import json, hashlib, pathlib, subprocess, sys, re
-task, lm, wt, rel, gate, summary = sys.argv[1:7]; triples = sys.argv[7:]
+task, lm, wt, rel, gate, summary = sys.argv[1:7]; triples = [a for a in sys.argv[7:] if not a.startswith('--superseded=')]
+# --superseded=M1,M2: receipts of modules whose source was REMOVED from source/ (renamed by the worker); never excuses a mismatch
+superseded = {m for a in sys.argv[7:] if a.startswith('--superseded=') for m in a.split('=', 1)[1].split(',') if m}
 here = pathlib.Path(__file__).resolve().parent
 D = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch') / task
 S = pathlib.Path(wt) / rel
@@ -17,6 +19,7 @@ for r in sorted((S / 'build').glob('*.json')):
 bad = []
 for m, v in last.items():
     src = S / 'source' / (m + '.lean')
+    if m in superseded and not src.exists(): print('SUPERSEDED (source removed):', m); continue
     if not (src.exists() and h(src) == v[-1][1] and v[-1][0] == 0): bad.append((m, [x[0] for x in v]))
 print('RECEIPTS:', {m: [x[0] for x in v] for m, v in last.items()}, 'BAD:', bad)
 tok = subprocess.run('grep -rnE "\\bsorry\\b|\\badmit\\b|^axiom |native_decide|implemented_by|^unsafe " ' + str(S / 'source') + '/*.lean | head -5', shell=True, capture_output=True, text=True).stdout

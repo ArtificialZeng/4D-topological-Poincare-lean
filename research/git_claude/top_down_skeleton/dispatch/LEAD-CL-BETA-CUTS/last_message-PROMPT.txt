@@ -1,0 +1,29 @@
+**Status: done, but the result is conditional.** I proved and officially compiled the capped-layer producer. With it, the literal `actualBetaRecognitionTarget B r` follows for actual β presentations, so the open "cofinal compatible capped-layer producer" hypothesis is no longer needed. The original theorem is still incomplete.
+
+Three inputs remain named hypotheses:
+- **B8 (`betaSphereControlTarget B`)**: still open for the actual handle.
+- **`InteriorConditions`**: properness, saturation, openness and singleton fibres off the interior; still open.
+- **The metric model equation.**
+
+There is also still no actual Φ(S(T)) `BetaPresentation`.
+
+**What was proved:**
+- `cappedLayers_holds : cappedLayersTarget` (frozen; sha256 in `TARGET_FREEZE.sha256`). For every actual presentation it produces `Nonempty (InteriorLayers q (m⁻¹' B.Interior) (m⁻¹' range B.collar))`, exactly the input `actualBetaRecognition_of_layers` takes.
+- `actualBetaRecognitionFromControl_holds`: the literal recognition target under the same three hypotheses.
+
+**Change from the brief: cuts in the target, not at stage boundaries.** I did not use Freedman's stage-boundary cuts or the tree regions. Nothing proves those regions are saturated for the β quotient or that their boundaries avoid the singular values. Instead:
+- **Cuts:** round spheres in stereographic coordinates on the target sphere, centred on the point at infinity, with radii chosen off the countable set of singular-value norms. The bands are compact, locally finite and cover the open target, so they are cofinal.
+- **Caps and seams:** these come from the existing relative sphere theorem, applied with the walls held fixed. Each piece of the complement is connected, so the resulting homeomorphism maps each band exactly onto itself. That gives the band marking, and the existing `cappedLayer_of_marking` builds the capped map.
+- **Transfer back:** two quotient maps with the same fibres identify the open target with the sphere minus a point. I proved this decompactification step; B8 had left it unstated.
+
+No field of `InteriorLayers` or `CappedLayer` turned out to be false for the actual handle, so I propose no corrected field.
+
+**Official exit codes (all 0):** `CappedLayersTarget-001`, `RoundBands-001`, `BandPreservation-001`, `CapTransport-001` (superseded), `BetaCutCapTransport-001`, `BetaCutCappedLayersProof-001`, `AuditBetaCutCappedLayers-001`. No official build failed and no strike limit was reached.
+
+**Audit passed.** It checks 100 owned constants, uses only `propext`, `Classical.choice` and `Quot.sound`, and walks a 45,713-constant closure that throws on unknown constants. It also confirms the exact frozen types and checks the source and object hashes.
+
+**Name collision (fixed).** My first transport module was called `CapTransport`, which already exists in the union environment. Because this scope's objects come first on the Lean path, my file shadowed the existing one. After that, every probe importing `PlacementGeometry`, including the lead's baseline `Imp`, hit the 8 GiB memory cap. I moved that object to `build/shadowed_name_collision/` and renamed the module `BetaCutCapTransport`; memory went back to about 4.1 GB. The failed probes are itemised in `REPORT.md`.
+
+Handoff: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_beta_capped_layers/HANDOFF.md`
+
+[cost_usd=8.573194400000002 is_error=False]
