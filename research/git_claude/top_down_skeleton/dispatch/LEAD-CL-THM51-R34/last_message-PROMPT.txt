@@ -1,0 +1,43 @@
+**Status: design delivered, author-verified only, not reviewed.** Rows 3 and 4 are not proved; Theorem 5.1 and the original theorem remain incomplete. I was not blocked and stopped after deliverable 5.
+
+## Official exit codes
+
+Nine official builds, all exit 0, no warnings or errors in any log. Three modules were built twice because I added one instance late; the `-002` receipts are final.
+
+| Module | Final receipt | Exit |
+|---|---|---:|
+| `R34Carrier` (frozen) | `build/R34Carrier-001.json` | 0 |
+| `R34Row3` (frozen) | `build/R34Row3-001.json` | 0 |
+| `R34Row4` (frozen) | `build/R34Row4-001.json` | 0 |
+| `R34Instances` | `build/R34Instances-002.json` | 0 |
+| `R34Transfer` | `build/R34Transfer-002.json` | 0 |
+| `R34Audit` | `build/R34Audit-002.json` | 0 |
+
+The audit walks the closure of all 396 owned declarations (82,880 constants), throws on unknown names, and finds only `propext`, `Classical.choice`, `Quot.sound`. A negative probe confirms the same walk rejects a `sorry` and an unknown constant.
+
+## What you have
+
+- **Frozen statements:** ten unproved targets — five for row 3 (including Lemma 4.1's two clauses and the row-3 output) and five for row 4 (Theorems 4.1–4.4 and the clean collar). `theorem44Target` is the row-4 output for mitosis.
+- **Lemma 4.1 last clause, moved to the corrected carrier:** `secondMeridianFilling` shows the small linking circle to `C₂` bounds a disk in `T₃ − C₁₋₂` on the revision-3 stage with the accepted spines, for trees without terminal vertices. It works because the accepted block cylinder is literally the reversed retraction track, so the earlier carrier and spine are the corrected ones.
+- **Honest instances:**
+  - a strictly smaller internal tower in the zero-kink tower (the identity map fails the boundary convention, so the record is not trivially inhabited);
+  - a compressed torus with its surgered sphere in the actual zero-kink complement;
+  - a nondegenerate disk filling on the one-kink tower, at three and six stages.
+- **Degenerate instances:** the row-3 output record and the clean-collar record are inhabited only because the zero tower has no second stage and no port. On a one-kink tower the row-3 output is blocked at the torus fields; the clean collar is blocked by needing Theorem 4.2 first.
+
+## Limits you should know before relying on it
+
+- **Row 3 does not yet feed row 4 for a general tower.** Row-3 targets are pinned to the accepted cylinders; row-4 targets take the arbitrary `G.spines` of a `GeometricTower`. I recommend pinning the spines upstream; the alternative is proving row 3 for every block spine.
+- **The row-3 output record may be unsatisfiable.** It requires the second-stage distinguished tori to miss `C₁₋₂`, which I argued but did not prove. Check that first (`PROOF_DAG.md` node A4).
+- **No tower can be fed to the row-4 targets today**, because no `SmoothStage` term exists for any tree.
+- **Row 4 is a frame, not a plan down to leaves.** Not represented at all: the dual 3-manifolds and free bases, the algebraic-dual statement, Lemma 3.1, the step producing a new tower from moved cores, the chain of reembeddings, the Norman trick and framing formula, and the Addendum to Theorem 3.2.
+- **The transfer covers only trees without terminal vertices**, whereas the frozen target assumes only non-terminal levels 0–2.
+- **The earlier π₁ isomorphism is not importable** from this scope's path; `SPEC.md` §3 lists what its transfer needs.
+- **`carriedSpines` is a local copy of the row-2 wrapper** and should be swapped for the official one.
+- **Three readings of mine are in the frozen statements:** negligibility adds path-connectedness of `T⁰ − T¹`, the root equation is pointwise with equal root kink counts, and no-linking is a free-homotopy form.
+
+Work that can start now from the written plan: the converse spine inclusion, the torus-off-spine check, the cylinder-sphere homeomorphism, and negligibility of the zero-kink instance.
+
+`HANDOFF.md`: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_thm51_rows34/HANDOFF.md`
+
+[cost_usd=12.6603218 is_error=False]
