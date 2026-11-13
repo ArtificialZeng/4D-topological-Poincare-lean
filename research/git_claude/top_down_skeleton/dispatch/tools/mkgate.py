@@ -22,7 +22,7 @@ scope = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/le
 subprocess.run(['python3', str(here / 'mkscope.py'), str(scope), 'Lead acceptance gate for ' + str(worker)], check=True, capture_output=True)
 b = json.loads(base.read_text()); e = json.loads((scope / 'environment/environment.json').read_text())
 e['lean'] = b['lean']
-e['LEAN_PATH'] = ':'.join([str(scope / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')] + [str(worker / 'objects')])
+e['LEAN_PATH'] = ':'.join([str(scope / 'objects'), str(worker / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')])  # worker objects FIRST: a same-named module elsewhere must not shadow the worker's
 e['worker_scope'] = str(worker)
 (scope / 'environment/environment.json').write_text(json.dumps(e, indent=1) + '\n')
 mods = sorted(p.stem for p in (worker / 'source').glob('*.lean'))
@@ -63,7 +63,7 @@ run_cmd do
   let names' := names
   let check (p t m : Name) : CommandElabM Unit := do
     let some ci := env.find? p | throwError "Missing proof {{p}}"
-    unless ci.type == mkConst t do throwError "{{p}} does not have the frozen type {{t}}"
+    unless ci.type == mkConst t (ci.levelParams.map Level.param) do throwError "{{p}} does not have the frozen type {{t}}"
     unless names'.contains p do throwError "{{p}} is not in the worker modules"
     let some idx := env.getModuleIdxFor? t | throwError "Missing target {{t}}"
     unless env.header.moduleNames[idx.toNat]! == m do

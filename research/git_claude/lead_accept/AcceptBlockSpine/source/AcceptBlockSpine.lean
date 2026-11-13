@@ -49,7 +49,25 @@ run_cmd do
     unless names.contains p do throwError "{p} not in the worker modules"
     let ok ← liftTermElabM <| forallTelescope ci.type fun _ body => pure (body.getAppFn.constName? == some BS)
     unless ok do throwError "{p} does not end in PlacementContract.BlockSpine"
-    liftIO <| IO.println s!"ACCEPT\t{p} : {ci.type}"
+    let mut seen : Std.HashSet Name := {}
+    let mut todo : Array Name := #[p]
+    let mut visited := 0
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      visited := visited + 1
+      let some info := env.find? c | throwError "UNKNOWN CONSTANT {c} in the closure of {p}"
+      let mut next := info.type.getUsedConstants
+      match info with
+      | .thmInfo v => next := next ++ v.value.getUsedConstants
+      | .defnInfo v => next := next ++ v.value.getUsedConstants
+      | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+      | _ => pure ()
+      for d in next do
+        unless seen.contains d do todo := todo.push d
+    liftIO <| IO.println s!"ACCEPT\t{p} : {ci.type}\tCLOSURE_OK {visited}"
   -- the general instance must quantify over every n and every sign family
   let some ci := env.find? `Poincare4D.BlockSpineInstances.blockSpine | throwError "Missing"
   let same ← liftTermElabM do
