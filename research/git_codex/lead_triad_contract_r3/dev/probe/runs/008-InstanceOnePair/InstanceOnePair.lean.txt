@@ -1,0 +1,63 @@
+import InstanceNoHandles
+import Mathlib.LinearAlgebra.Determinant
+
+/-! The explicit middle of a standard cancelling pair. The five-dimensional
+attaching quotients and their homology comparison are still to be constructed. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.TriadContractR3.OnePair
+open DifferentialGeometry.Topology CompactTriadInterface
+abbrev S := Sphere2
+abbrev V := EuclideanSpace ℝ (Fin 2)
+abbrev M := S × S
+abbrev J := (𝓡 2).prod (𝓡 2)
+def p : S := ⟨EuclideanSpace.single 0 (1 : ℝ), by
+  simp [EuclideanSpace.single,PiLp.norm_single]⟩
+def ascending : C(S,M) := ⟨fun s => (s,p),by fun_prop⟩
+def descending : C(S,M) := ⟨fun s => (p,s),by fun_prop⟩
+theorem ascending_smooth : ContMDiff (𝓡 2) J ∞ ascending :=
+  contMDiff_id.prodMk contMDiff_const
+theorem descending_smooth : ContMDiff (𝓡 2) J ∞ descending :=
+  contMDiff_const.prodMk contMDiff_id
+theorem ascending_embedding : IsClosedEmbedding ascending :=
+  ascending.continuous.isClosedEmbedding (by intro a b h; exact congrArg Prod.fst h)
+theorem descending_embedding : IsClosedEmbedding descending :=
+  descending.continuous.isClosedEmbedding (by intro a b h; exact congrArg Prod.snd h)
+theorem unique_intersection (a d : S) : ascending a = descending d ↔ a = p ∧ d = p := by
+  constructor
+  · intro h; exact ⟨congrArg Prod.fst h,(congrArg Prod.snd h).symm⟩
+  · rintro ⟨rfl,rfl⟩; rfl
+
+/-- The differential of the actual two product sheets, in the product frame. -/
+def tangent : (V × V) →L[ℝ] (V × V) :=
+  (mfderiv (𝓡 2) J ascending p).comp (ContinuousLinearMap.fst ℝ V V) +
+    (mfderiv (𝓡 2) J descending p).comp (ContinuousLinearMap.snd ℝ V V)
+
+theorem ascending_derivative (v : V) : mfderiv (𝓡 2) J ascending p v = (v,0) := by
+  rw [show (ascending : S → M) = (fun s => (s,p)) from rfl]
+  rw [mfderiv_prodMk (contMDiff_id.mdifferentiableAt (by decide))
+    (contMDiff_const.mdifferentiableAt (by decide))]
+  simp
+
+theorem descending_derivative (v : V) : mfderiv (𝓡 2) J descending p v = (0,v) := by
+  rw [show (descending : S → M) = (fun s => (p,s)) from rfl]
+  rw [mfderiv_prodMk (contMDiff_const.mdifferentiableAt (by decide))
+    (contMDiff_id.mdifferentiableAt (by decide))]
+  simp
+
+theorem tangent_identity : tangent = ContinuousLinearMap.id ℝ (V × V) := by
+  ext v
+  change mfderiv (𝓡 2) J ascending p v.1 + mfderiv (𝓡 2) J descending p v.2 = v
+  rw [ascending_derivative,descending_derivative]
+  simp
+
+def orientedIncidence : ℤ :=
+  if 0 < LinearMap.det tangent.toLinearMap then 1
+  else if LinearMap.det tangent.toLinearMap < 0 then -1 else 0
+
+theorem orientedIncidence_one : orientedIncidence = 1 := by
+  simp [orientedIncidence,tangent_identity]
+
+end Poincare4D.TriadContractR3.OnePair

@@ -1,0 +1,140 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:45:68: error: unsolved goals
+x : ↑Sphere4 × ↑(Icc 0 1)
+⊢ x ∈ univ.prod {⊥, ⊤} ↔ x.2 = 0 ∨ x.2 = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:73:2: error: Type mismatch: After simplification, term
+  ContMDiffOn.prodMap (ContMDiff.contMDiffOn contMDiff_id) contMDiffOn_chart
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × ↑unitInterval) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval)
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1)) ∞
+    (Prod.map id ↑(IccLeftChart 0 1)) (univ ×ˢ (IccLeftChart 0 1).source)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I X instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval)
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1)) ∞
+    (fun p => (p.1, ↑(IccLeftChart 0 1) p.2)) (univ ×ˢ (IccLeftChart 0 1).source)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:78:2: error: Type mismatch: After simplification, term
+  ContMDiffOn.prodMap (ContMDiff.contMDiffOn contMDiff_id) contMDiffOn_chart_symm
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1))
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × ↑unitInterval) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval) ∞
+    (Prod.map id ↑(IccLeftChart 0 1).symm) (univ ×ˢ (IccLeftChart 0 1).target)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1))
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I X instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval) ∞
+    (fun p => (p.1, ↑(IccLeftChart 0 1).symm p.2)) (univ ×ˢ (IccLeftChart 0 1).target)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:82:2: error: Type mismatch: After simplification, term
+  ContMDiffOn.prodMap (ContMDiff.contMDiffOn contMDiff_id) contMDiffOn_chart
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × ↑unitInterval) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval)
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1)) ∞
+    (Prod.map id ↑(IccRightChart 0 1)) (univ ×ˢ (IccRightChart 0 1).source)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I X instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval)
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1)) ∞
+    (fun p => (p.1, ↑(IccRightChart 0 1) p.2)) (univ ×ˢ (IccRightChart 0 1).source)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:87:2: error: Type mismatch: After simplification, term
+  ContMDiffOn.prodMap (ContMDiff.contMDiffOn contMDiff_id) contMDiffOn_chart_symm
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1))
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) ((𝓡 4).prod (𝓡∂ 1))
+    (↑Sphere4 × ↑unitInterval) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval) ∞
+    (Prod.map id ↑(IccRightChart 0 1).symm) (univ ×ˢ (IccRightChart 0 1).target)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I
+    (↑Sphere4 × EuclideanHalfSpace 1) instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) (EuclideanHalfSpace 1))
+    (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)) I X instTopologicalSpaceProd
+    (prodChartedSpace (EuclideanSpace ℝ (Fin 4)) (↑Sphere4) (EuclideanHalfSpace 1) ↑unitInterval) ∞
+    (fun p => (p.1, ↑(IccRightChart 0 1).symm p.2)) (univ ×ˢ (IccRightChart 0 1).target)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:123:29: error(lean.unknownIdentifier): Unknown identifier `continuous_of_subsingleton`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:134:24: error: unsolved goals
+case «0»
+⊢ 0 ≤ ?m.47 0
+
+case «1»
+⊢ 0 ≤ ?m.47 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:135:5: error: unsolved goals
+case «0»
+⊢ ?m.47 0 ≤ 1
+
+case «1»
+⊢ ?m.47 1 ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:137:2: error: Type mismatch
+  productTransport_startR2 ?m.14 ?m.15 ?m.16 x
+has type
+  (productTransportR2 ?m.14 ⋯ ?m.16) (0, x) = ↑((productCutHomeomorphR2 ?m.14 ?m.15 ?m.16) x)
+but is expected to have type
+  (transport i) (0, x) = ↑((regular i) x)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:139:2: error: Type mismatch
+  productTransport_endR2 ?m.11 ?m.12 ?m.13 x
+has type
+  (productTransportR2 ?m.11 ?m.12 ?m.13) (1, x) = x
+but is expected to have type
+  (transport i) (1, x) = x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:141:43: error: Type mismatch
+  productTransport_lowerR2 ?m.13 ?m.14 ?m.15 t p
+has type
+  (productTransportR2 ?m.13 ?m.14 ?m.15) (t, p, 0) = (p, 0)
+but is expected to have type
+  (transport i) (t, bottom p) = bottom p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/InstanceNoHandles.lean:179:21: error: unsolved goals
+case snd
+x : X
+⊢ 0 = ↑((singularSubspaceInclusion lower) (retractLower x)).2
+
+exit=1 killed=None peak_rss_kb=3903520 secs=11 run=003-InstanceNoHandles

@@ -1,0 +1,70 @@
+boundary_product.{u_1, u_2, u_3} {x y : ℝ} [hxy : Fact (x < y)] {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace H M] [I.Boundaryless] : ModelWithCorners.boundary (M × ↑(Icc x y)) = univ.prod {⊥, ⊤}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_triad_contract_r3/dev/probe/NoHandlesApi.lean:8:7: error(lean.unknownIdentifier): Unknown constant `IsManifold.boundary_product`
+contMDiffOn_chart.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M]
+  [ChartedSpace H M] {n : ℕ∞ω} {x : M} [IsManifold I n M] : ContMDiffOn I I n (↑(chartAt H x)) (chartAt H x).source
+contMDiffOn_chart_symm.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {x : M} [IsManifold I n M] :
+  ContMDiffOn I I n (↑(chartAt H x).symm) (chartAt H x).target
+OpenPartialHomeomorph.prod.{u_1, u_2, u_3, u_4} {X : Type u_1} {X' : Type u_2} {Y : Type u_3} {Y' : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
+  (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') : OpenPartialHomeomorph (X × Y) (X' × Y')
+ContMDiffOn.prodMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F : Type u_8}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_9} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
+  {N : Type u_10} [TopologicalSpace N] [ChartedSpace G N] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {f : M → M'} {s : Set M} {n : ℕ∞ω} {g : N → N'} {r : Set N} (hf : ContMDiffOn I I' n f s)
+  (hg : ContMDiffOn J J' n g r) : ContMDiffOn (I.prod J) (I'.prod J') n (Prod.map f g) (s ×ˢ r)
+LinearEquiv.ofSubsingleton.{u_1, u_5, u_7} {R : Type u_1} (M : Type u_5) (M₂ : Type u_7) [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M₂] [Module R M] [Module R M₂] [Subsingleton M] [Subsingleton M₂] : M ≃ₗ[R] M₂
+DifferentialGeometry.Topology.integralRelative_exact_absolute.{u} {X : Type u} [TopologicalSpace X] (n : ℕ)
+  (A : Set X) : Exact ⇑(integralSingularHomologyMap n (singularSubspaceInclusion A)) ⇑(integralAbsoluteToRelative n A)
+DifferentialGeometry.Topology.integralRelative_exact_relative.{u} {X : Type u} [TopologicalSpace X] (n : ℕ)
+  (A : Set X) : Exact ⇑(integralAbsoluteToRelative (n + 1) A) ⇑(integralRelativeConnecting n A)
+DifferentialGeometry.Topology.integralRelative_exact_subspace.{u} {X : Type u} [TopologicalSpace X] (n : ℕ)
+  (A : Set X) : Exact ⇑(integralRelativeConnecting n A) ⇑(integralSingularHomologyMap n (singularSubspaceInclusion A))
+Function.Exact.{u_2, u_4, u_6} {M : Type u_2} {N : Type u_4} {P : Type u_6} (f : M → N) (g : N → P) [Zero P] : Prop
+DifferentialGeometry.Topology.integralSingularHomologyMap_homotopic.{u} {X Y : Type u} [TopologicalSpace X]
+  [TopologicalSpace Y] (n : ℕ) {f g : C(X, Y)} (h : f.Homotopic g) :
+  integralSingularHomologyMap n f = integralSingularHomologyMap n g
+DifferentialGeometry.Topology.integralSingularHomologyMap_comp.{u} {X Y Z : Type u} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) :
+  integralSingularHomologyMap n (g.comp f) = integralSingularHomologyMap n g ∘ₗ integralSingularHomologyMap n f
+ContMDiff.prodMk.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_11, u_12, u_13} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {n : ℕ∞ω} {f : M → M'} {g : M → N'} (hf : ContMDiff I I' n f) (hg : ContMDiff I J' n g) :
+  ContMDiff I (I'.prod J') n fun x => (f x, g x)
+contMDiff_iff_comp_subtypeVal_Icc.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type u_2}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {x y : ℝ}
+  [h : Fact (x < y)] {n : ℕ∞ω} {f : M → ↑(Icc x y)} :
+  ContMDiff I (𝓡∂ 1) n f ↔ Continuous f ∧ ContMDiff I 𝓘(ℝ, ℝ) n ((fun z => ↑z) ∘ f)
+structure ContinuousMap.Homotopy.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  (f₀ f₁ : C(X, Y)) : Type (max u v)
+number of parameters: 6
+parents:
+  ContinuousMap.Homotopy.toContinuousMap : C(↑unitInterval × X, Y)
+fields:
+  ContinuousMap.toFun : ↑unitInterval × X → Y
+  ContinuousMap.continuous_toFun : Continuous[instTopologicalSpaceProd, inst✝] self.toFun := by
+    fun_prop
+  ContinuousMap.Homotopy.map_zero_left : ∀ (x : X), self.toFun (0, x) = f₀ x
+  ContinuousMap.Homotopy.map_one_left : ∀ (x : X), self.toFun (1, x) = f₁ x
+constructor:
+  ContinuousMap.Homotopy.mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ : C(X, Y)}
+    (toContinuousMap : C(↑unitInterval × X, Y)) (map_zero_left : ∀ (x : X), toContinuousMap.toFun (0, x) = f₀ x)
+    (map_one_left : ∀ (x : X), toContinuousMap.toFun (1, x) = f₁ x) : f₀.Homotopy f₁
+field notation resolution order:
+  ContinuousMap.Homotopy, ContinuousMap
+
+exit=1 killed=None peak_rss_kb=3698528 secs=10 run=002-NoHandlesApi
