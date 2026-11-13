@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h2_r5/dev/probe/RevH2Checks.lean:23:0: warning: automatically included section variable(s) unused in theorem `RevH2.middle_in_core`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RevH2.middle_in_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevH2.provenance_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h2_r5/dev/probe/RevH2Checks.lean:44:8: error(lean.unknownIdentifier): Unknown identifier `NativeComparisonTransport.nativeModel`
+Poincare4D.CompactTriadInterface.triadModel : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 1))
+  (ModelProd (EuclideanHalfSpace 4) (EuclideanHalfSpace 1))
+
+exit=1 killed=None peak_rss_kb=4247872 secs=4 run=003-RevH2Checks
