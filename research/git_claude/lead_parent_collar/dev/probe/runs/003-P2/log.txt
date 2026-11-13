@@ -1,0 +1,39 @@
+@[reducible] def Poincare4D.PlacementContractR3.Block : {n : ℕ} → (Fin n → Bool) → Type :=
+fun {n} s => FiniteKinkPlumbing.Space s
+@ThreeStageSmoothAtlas.blockSrc : {n : ℕ} → Option (FiniteKinkPorts.Label n) → Set GlobalSelfPlumbing.Ambient
+@ThreeStageSmoothAtlas.blockMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (i : Option (FiniteKinkPorts.Label n)) →
+      ↑(ThreeStageSmoothAtlas.blockSrc i) → ↑(ThreeStageSmoothAtlas.blockInterior sign)
+@ThreeStageSmoothAtlas.blockFamily : ∀ {n : ℕ} (sign : Fin n → Bool),
+  ThreeStageSmoothAtlas.SmoothFamily ThreeStageSmoothAtlas.blockSrc (ThreeStageSmoothAtlas.blockMap sign)
+SmoothStageLead.stageBlockMap : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (m d : ℕ) →
+    d ≤ m →
+      (v : FiniteBranchingPlumbingTower.Vertex T d) →
+        (i : Option (FiniteKinkPorts.Label (T.kinkCount d v))) →
+          ↑(ThreeStageSmoothAtlas.blockSrc i) → ↑(PlacementContractR3.Stage T m)
+@SmoothStageLead.Compat : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    OpenPartialHomeomorph X SmoothStageLead.H4 → OpenPartialHomeomorph X SmoothStageLead.H4 → Prop
+def Poincare4D.SmoothStageLead.Compat.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    OpenPartialHomeomorph X SmoothStageLead.H4 → OpenPartialHomeomorph X SmoothStageLead.H4 → Prop :=
+fun {X} [TopologicalSpace X] e e' => e.symm.trans e' ∈ contDiffGroupoid (↑⊤) (modelWithCornersEuclideanHalfSpace 4)
+structure Poincare4D.SmoothStageLead.AmbientPatch.{u_2} (X : Type u_2) [TopologicalSpace X] : Type u_2
+number of parameters: 2
+fields:
+  Poincare4D.SmoothStageLead.AmbientPatch.src : Set GlobalSelfPlumbing.Ambient
+  Poincare4D.SmoothStageLead.AmbientPatch.map : ↑self.src → X
+  Poincare4D.SmoothStageLead.AmbientPatch.isOpen_src : IsOpen self.src
+  Poincare4D.SmoothStageLead.AmbientPatch.nonempty : Nonempty ↑self.src
+  Poincare4D.SmoothStageLead.AmbientPatch.emb : Topology.IsOpenEmbedding self.map
+constructor:
+  Poincare4D.SmoothStageLead.AmbientPatch.mk.{u_2} {X : Type u_2} [TopologicalSpace X]
+    (src : Set GlobalSelfPlumbing.Ambient) (map : ↑src → X) (isOpen_src : IsOpen src) (nonempty : Nonempty ↑src)
+    (emb : Topology.IsOpenEmbedding map) : SmoothStageLead.AmbientPatch X
+FiniteKinkPorts.OuterTorus : ℕ → Type
+def Real.smoothTransition : ℝ → ℝ :=
+fun x => expNegInvGlue x / (expNegInvGlue x + expNegInvGlue (1 - x))
+
+exit=0 killed=None peak_rss_kb=4094176 secs=11 run=003-P2

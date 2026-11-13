@@ -1,0 +1,12 @@
+KinkyPlumbing.closedCrossSet : ℝ → ℝ → Set KinkyPlumbing.Ambient
+FiniteKinkPorts.Label : ℕ → Type
+@FiniteKinkPorts.center : {n : ℕ} → FiniteKinkPorts.Label n → GlobalSelfPlumbing.Plane
+ThreeStageSmoothAtlas.jDisk : Bool → ℂ → ℂ × ℂ → GlobalSelfPlumbing.Ambient
+@ThreeStageSmoothAtlas.cReg : {n : ℕ} → FiniteKinkPorts.Label n → Set GlobalSelfPlumbing.Ambient
+@ExplicitFiniteGeneratorTubes.radius : {n : ℕ} → (Fin n → Bool) → Fin n → ℝ
+@[reducible] def Poincare4D.FiniteKinkPorts.Outside : ℕ → Type :=
+fun n => ↑(FiniteKinkPorts.Base n) × ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)
+@[reducible] def Poincare4D.FiniteKinkPorts.OuterTorus : ℕ → Type :=
+fun n => ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) × ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)
+
+exit=0 killed=None peak_rss_kb=3919232 secs=10 run=005-P4

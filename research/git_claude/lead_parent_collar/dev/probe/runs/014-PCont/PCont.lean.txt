@@ -1,0 +1,24 @@
+import PCollInj
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ParentCollarLead
+open ThreeStageSmoothAtlas
+open BoundaryPeriodicLocal (gap epsilon phaseConstant leftParameter rightParameter)
+
+theorem continuous_mk : Continuous (fun p : ℝ × ℝ => (⟨p.1, p.2⟩ : ℂ)) :=
+  Complex.equivRealProdCLM.symm.continuous
+
+theorem psi_continuous (negative : Bool) (lam : ℝ → ℝ) (hlam : Continuous lam) :
+    Continuous (fun w : (ℝ × ℝ × ℝ × ℝ) × ℝ =>
+      cornerInv negative (regDepth lam w.1.1 ⟨w.2, imOf negative w.1.2⟩) w.1.2) := by
+  have hn : Continuous (fun w : (ℝ × ℝ × ℝ × ℝ) × ℝ => ‖(⟨w.2, imOf negative w.1.2⟩ : ℂ)‖) := by
+    refine continuous_norm.comp (continuous_mk.comp ?_)
+    unfold imOf; fun_prop
+  have hd : Continuous (fun w : (ℝ × ℝ × ℝ × ℝ) × ℝ => regDepth lam w.1.1 ⟨w.2, imOf negative w.1.2⟩) := by
+    unfold regDepth
+    exact Real.continuous_sqrt.comp ((continuous_fst.comp continuous_fst).pow 2 |>.add ((hlam.comp hn).pow 2))
+  cases negative
+  · simp only [cornerInv, collarAngleInv, collarBaseInv, Bool.false_eq_true, ↓reduceIte]
+    sorry
+  · sorry
+end Poincare4D.ParentCollarLead

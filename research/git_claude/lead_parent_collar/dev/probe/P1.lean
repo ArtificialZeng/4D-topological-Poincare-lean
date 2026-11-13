@@ -1,0 +1,17 @@
+import SmoothStageTargets
+import HalfCollarTarget
+import JunctionTarget
+open Poincare4D
+#print BoundaryPeriodicLocal.epsilon
+#print BoundaryPeriodicLocal.gap
+#print BoundaryPeriodicLocal.phaseConstant
+#print BoundaryPeriodicLocal.leftParameter
+#print BoundaryPeriodicLocal.rightParameter
+#check @CoreFramedTubeBridge.explicitAttachMap
+#check @FiniteKinkBoundary.boundarySet
+#check @FiniteKinkPlumbing.localInclusion
+#check @PlacementContractR3.blockIn
+#check @ThreeStageSmoothAtlas.blockInterior
+#check @PlacementContractR3.physicalBoundary
+#print GlobalSelfPlumbing.normalRadius
+#print GlobalSelfPlumbing.portRadius
