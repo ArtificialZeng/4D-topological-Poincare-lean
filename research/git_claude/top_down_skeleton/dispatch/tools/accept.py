@@ -15,7 +15,9 @@ print('FINAL MESSAGE:', (D / lm).read_text()[:900].replace('\n', ' | '))
 h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 last = {}
 for r in sorted((S / 'build').glob('*.json')):
-    d = json.loads(r.read_text()); last.setdefault(d['module'], []).append((d['exit_code'], d['source_sha256']))
+    d = json.loads(r.read_text())
+    if not ('module' in d and 'exit_code' in d and 'source_sha256' in d): print('NOT A RECEIPT (skipped):', r.name); continue
+    last.setdefault(d['module'], []).append((d['exit_code'], d['source_sha256']))
 bad = []
 for m, v in last.items():
     src = S / 'source' / (m + '.lean')
