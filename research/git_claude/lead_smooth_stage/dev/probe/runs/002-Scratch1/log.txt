@@ -1,0 +1,221 @@
+@isManifold_of_contDiffOn : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type u_4) [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M],
+  (∀ (e e' : OpenPartialHomeomorph M H),
+      e ∈ atlas H M →
+        e' ∈ atlas H M →
+          ContDiffOn 𝕜 n (↑I ∘ ↑(e.symm ≫ₕ e') ∘ ↑I.symm) (↑I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range ↑I)) →
+    IsManifold I n M
+@contMDiffOn_iff_of_mem_maximalAtlas' : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {e : OpenPartialHomeomorph M H} {e' : OpenPartialHomeomorph M' H'} {f : M → M'} {s : Set M} {n : ℕ∞ω},
+  e ∈ IsManifold.maximalAtlas I n M →
+    e' ∈ IsManifold.maximalAtlas I' n M' →
+      s ⊆ e.source →
+        MapsTo f s e'.source →
+          (ContMDiffOn I I' n f s ↔ ContDiffOn 𝕜 n (↑(e'.extend I') ∘ f ∘ ↑(e.extend I).symm) (↑(e.extend I) '' s))
+@contMDiffOn_iff_of_mem_maximalAtlas : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5}
+  [inst_6 : NormedAddCommGroup E'] [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M']
+  {e : OpenPartialHomeomorph M H} {e' : OpenPartialHomeomorph M' H'} {f : M → M'} {s : Set M} {n : ℕ∞ω},
+  e ∈ IsManifold.maximalAtlas I n M →
+    e' ∈ IsManifold.maximalAtlas I' n M' →
+      s ⊆ e.source →
+        MapsTo f s e'.source →
+          (ContMDiffOn I I' n f s ↔
+            ContinuousOn f s ∧ ContDiffOn 𝕜 n (↑(e'.extend I') ∘ f ∘ ↑(e.extend I).symm) (↑(e.extend I) '' s))
+@ModelWithCorners.isBoundaryPoint_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {x : M},
+  I.IsBoundaryPoint x ↔ ↑(extChartAt I x) x ∈ frontier (range ↑I)
+frontier_range_modelWithCornersEuclideanHalfSpace : ∀ (n : ℕ) [inst : NeZero n],
+  frontier (range ↑(𝓡∂ n)) = {y | 0 = y.ofLp 0}
+@mem_groupoid_of_pregroupoid : ∀ {H : Type u_1} [inst : TopologicalSpace H] {PG : Pregroupoid H}
+  {e : OpenPartialHomeomorph H H}, e ∈ PG.groupoid ↔ PG.property (↑e) e.source ∧ PG.property (↑e.symm) e.target
+contDiffGroupoid : ℕ∞ω →
+  {𝕜 : Type u_1} →
+    [inst : NontriviallyNormedField 𝕜] →
+      {E : Type u_2} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace 𝕜 E] →
+            {H : Type u_3} → [inst_3 : TopologicalSpace H] → ModelWithCorners 𝕜 E H → StructureGroupoid H
+@StructureGroupoid.mem_of_eqOnSource : ∀ {H : Type u_1} [inst : TopologicalSpace H] (G : StructureGroupoid H)
+  {e e' : OpenPartialHomeomorph H H}, e ∈ G → e' ≈ e → e' ∈ G
+@HasGroupoid.compatible : ∀ {H : Type u_1} {inst : TopologicalSpace H} {M : Type u_2} {inst_1 : TopologicalSpace M}
+  {inst_2 : ChartedSpace H M} {G : StructureGroupoid H} [self : HasGroupoid M G] {e e' : OpenPartialHomeomorph M H},
+  e ∈ atlas H M → e' ∈ atlas H M → e.symm ≫ₕ e' ∈ G
+@IsManifold.subset_maximalAtlas : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  [IsManifold I n M], atlas H M ⊆ IsManifold.maximalAtlas I n M
+@IsManifold.chart_mem_maximalAtlas : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  [IsManifold I n M] (x : M), chartAt H x ∈ IsManifold.maximalAtlas I n M
+@PartialDiffeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                {H₁ : Type u_4} →
+                  [inst_5 : TopologicalSpace H₁] →
+                    {H₂ : Type u_5} →
+                      [inst_6 : TopologicalSpace H₂] →
+                        ModelWithCorners 𝕜 E H₁ →
+                          ModelWithCorners 𝕜 F H₂ →
+                            (M : Type u_6) →
+                              [inst : TopologicalSpace M] →
+                                [ChartedSpace H₁ M] →
+                                  (N : Type u_7) →
+                                    [inst : TopologicalSpace N] → [ChartedSpace H₂ N] → ℕ∞ω → Type (max u_6 u_7)
+structure PartialDiffeomorph.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] (I : ModelWithCorners 𝕜 E H₁)
+  (J : ModelWithCorners 𝕜 F H₂) (M : Type u_8) [TopologicalSpace M] [ChartedSpace H₁ M] (N : Type u_9)
+  [TopologicalSpace N] [ChartedSpace H₂ N] (n : ℕ∞ω) : Type (max u_8 u_9)
+number of parameters: 21
+parents:
+  PartialDiffeomorph.toPartialEquiv : PartialEquiv M N
+fields:
+  PartialEquiv.toFun : M → N
+  PartialEquiv.invFun : N → M
+  PartialEquiv.source : Set M
+  PartialEquiv.target : Set N
+  PartialEquiv.map_source' : ∀ ⦃x : M⦄, x ∈ self.source → ↑self.toPartialEquiv x ∈ self.target
+  PartialEquiv.map_target' : ∀ ⦃x : N⦄, x ∈ self.target → self.invFun x ∈ self.source
+  PartialEquiv.left_inv' : ∀ ⦃x : M⦄, x ∈ self.source → self.invFun (↑self.toPartialEquiv x) = x
+  PartialEquiv.right_inv' : ∀ ⦃x : N⦄, x ∈ self.target → ↑self.toPartialEquiv (self.invFun x) = x
+  PartialDiffeomorph.open_source : IsOpen[inst✝³] self.source
+  PartialDiffeomorph.open_target : IsOpen[inst✝¹] self.target
+  PartialDiffeomorph.contMDiffOn_toFun : ContMDiffOn I J n (↑self.toPartialEquiv) self.source
+  PartialDiffeomorph.contMDiffOn_invFun : ContMDiffOn J I n self.invFun self.target
+constructor:
+  PartialDiffeomorph.mk.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5}
+    [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁}
+    {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M] {N : Type u_9}
+    [TopologicalSpace N] [ChartedSpace H₂ N] {n : ℕ∞ω} (toPartialEquiv : PartialEquiv M N)
+    (open_source : IsOpen toPartialEquiv.source) (open_target : IsOpen toPartialEquiv.target)
+    (contMDiffOn_toFun : ContMDiffOn I J n (↑toPartialEquiv) toPartialEquiv.source)
+    (contMDiffOn_invFun : ContMDiffOn J I n toPartialEquiv.invFun toPartialEquiv.target) : PartialDiffeomorph I J M N n
+field notation resolution order:
+  PartialDiffeomorph, PartialEquiv
+@IsOpenEmbedding.toOpenPartialHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : X → Y) → IsOpenEmbedding f → [Nonempty X] → OpenPartialHomeomorph X Y
+@ModelWithCorners.boundary : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              {I : ModelWithCorners 𝕜 E H} → (M : Type u_4) → [inst : TopologicalSpace M] → [ChartedSpace H M] → Set M
+@OpenPartialHomeomorph.EqOnSource : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → OpenPartialHomeomorph X Y → OpenPartialHomeomorph X Y → Prop
+@contMDiffOn_symm_of_mem_maximalAtlas : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {n : ℕ∞ω}
+  {e : OpenPartialHomeomorph M H}, e ∈ IsManifold.maximalAtlas I n M → ContMDiffOn I I n (↑e.symm) e.target
+@contMDiffOn_of_mem_maximalAtlas : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {n : ℕ∞ω}
+  {e : OpenPartialHomeomorph M H}, e ∈ IsManifold.maximalAtlas I n M → ContMDiffOn I I n (↑e) e.source
+@Poincare4D.ThreeStageSmoothAtlas.halfChart : {M : Type u_1} →
+  [inst : TopologicalSpace M] →
+    {ι : Type u_2} →
+      {src : ι → Set Poincare4D.GlobalSelfPlumbing.Ambient} →
+        {map : (i : ι) → ↑(src i) → M} →
+          Poincare4D.ThreeStageSmoothAtlas.SmoothFamily src map → ι → OpenPartialHomeomorph M (EuclideanHalfSpace 4)
+@Poincare4D.ThreeStageSmoothAtlas.blockFamily : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Poincare4D.ThreeStageSmoothAtlas.SmoothFamily Poincare4D.ThreeStageSmoothAtlas.blockSrc
+    (Poincare4D.ThreeStageSmoothAtlas.blockMap sign)
+@Poincare4D.ThreeStageSmoothAtlas.chartDiffeo : {M : Type u_1} →
+  [inst : TopologicalSpace M] →
+    {ι : Type u_2} →
+      {src : ι → Set Poincare4D.GlobalSelfPlumbing.Ambient} →
+        {map : (i : ι) → ↑(src i) → M} →
+          (h : Poincare4D.ThreeStageSmoothAtlas.SmoothFamily src map) →
+            ι →
+              PartialDiffeomorph 𝓘(ℝ, Poincare4D.GlobalSelfPlumbing.Ambient) (𝓡∂ 4)
+                Poincare4D.GlobalSelfPlumbing.Ambient M ∞
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.evaluation_eq_iff_generated : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (x y : Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockSum T),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.evaluation T) x =
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.evaluation T) y ↔
+    Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Generated T x y
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockMap : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (a : Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Index T) →
+    C(Poincare4D.FiniteKinkPlumbing.Space (T.sign a.fst a.snd),
+      ↑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement T))
+def Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockMap : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (a : Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Index T) →
+    C(Poincare4D.FiniteKinkPlumbing.Space (T.sign a.fst a.snd),
+      ↑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement T)) :=
+fun T a =>
+  { toFun := fun p => ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T a.fst a.snd) p, ⋯⟩,
+    continuous_toFun := ⋯ }
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Index : Poincare4D.FiniteBranchingPlumbingTower.LevelTree →
+  Type :=
+fun T => (d : ℕ) × Poincare4D.FiniteBranchingPlumbingTower.Vertex T d
+@[reducible] def Poincare4D.FiniteBranchingPlumbingTower.Vertex : Poincare4D.FiniteBranchingPlumbingTower.LevelTree →
+  ℕ → Type :=
+fun T d => Fin (T.width d)
+@[reducible] def Poincare4D.FiniteBranchingPlumbingTower.PortIndex : Poincare4D.FiniteBranchingPlumbingTower.LevelTree →
+  ℕ → Type :=
+fun T d => (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) × Fin (T.kinkCount d v)
+def Poincare4D.FiniteBranchingPlumbingTower.childCount : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) → Poincare4D.FiniteBranchingPlumbingTower.PortIndex T d → ℕ :=
+fun T d a => T.kinkCount (d + 1) ((T.children d).symm a)
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : self.width 0 = 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : width 0 = 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children : (d : ℕ) → Fin (width (d + 1)) ≃ (v : Fin (width d)) × Fin (kinkCount d v)) :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+@Poincare4D.FiniteKinkPlumbing.outerMark : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPlumbing.Space sign
+def Poincare4D.FiniteCorrectedOuterMark.correctedMark : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPlumbing.Space sign :=
+fun {n} sign => Poincare4D.FiniteKinkPlumbing.outerMark sign ∘ ⇑(Poincare4D.FiniteCorrectedOuterMark.markingTwist sign)
+@Poincare4D.FiniteKinkBoundary.outsideInclusion_mem_iff : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (p : Poincare4D.FiniteKinkPorts.Outside n),
+  Poincare4D.FiniteKinkPlumbing.outsideInclusion sign p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign ↔
+    p ∈ Poincare4D.FiniteKinkBoundary.outsideBoundary
+def Poincare4D.FiniteKinkPlumbing.outerMark : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPlumbing.Space sign :=
+fun {n} sign => Poincare4D.FiniteKinkPlumbing.outsideInclusion sign ∘ Poincare4D.FiniteKinkPorts.outerMark
+@isManifold_of_contDiffOn : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type u_4) [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M],
+  (∀ (e e' : OpenPartialHomeomorph M H),
+      e ∈ atlas H M →
+        e' ∈ atlas H M →
+          ContDiffOn 𝕜 n (↑I ∘ ↑(e.symm ≫ₕ e') ∘ ↑I.symm) (↑I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range ↑I)) →
+    IsManifold I n M
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/Scratch1.lean:41:8: error(lean.unknownIdentifier): Unknown constant `ModelWithCorners.boundary_eq_complement_interior`
+
+exit=1 killed=None peak_rss_kb=4093248 secs=15 run=002-Scratch1

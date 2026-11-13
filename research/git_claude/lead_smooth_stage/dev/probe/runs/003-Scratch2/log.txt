@@ -1,0 +1,46 @@
+def Poincare4D.FiniteKinkPorts.outerMark : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPorts.Outside n :=
+fun {n} a => (⟨↑a.1, ⋯⟩, a.2)
+@[reducible] def Poincare4D.FiniteKinkPorts.OuterTorus : ℕ → Type :=
+fun n =>
+  ↑(Metric.sphere 0 (Poincare4D.FiniteKinkPorts.outerRadius n)) ×
+    ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+@[reducible] def Poincare4D.FiniteKinkPorts.Outside : ℕ → Type :=
+fun n => ↑(Poincare4D.FiniteKinkPorts.Base n) × ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+def Poincare4D.ThreeStageSmoothAtlas.blockInterior : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign => (Poincare4D.FiniteKinkBoundary.boundarySet sign)ᶜ
+@Poincare4D.FiniteKinkBoundary.isClosed_boundarySet : ∀ {n : ℕ} (sign : Fin n → Bool),
+  IsClosed (Poincare4D.FiniteKinkBoundary.boundarySet sign)
+def Poincare4D.FiniteKinkBoundary.outsideGood : {n : ℕ} → Set (Poincare4D.FiniteKinkPorts.Outside n) :=
+fun {n} => {p | ‖↑p.1‖ < Poincare4D.FiniteKinkPorts.outerRadius n ∧ ‖↑p.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+@IsEmbedding.of_comp : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z],
+  Continuous f → Continuous g → IsEmbedding (g ∘ f) → IsEmbedding f
+@IsOpenEmbedding.toOpenPartialHomeomorph_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [inst_2 : Nonempty X],
+  (IsOpenEmbedding.toOpenPartialHomeomorph f h).source = univ
+def Poincare4D.ThreeStageSmoothAtlas.diskSource : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.Label n → Set Poincare4D.GlobalSelfPlumbing.Ambient :=
+fun {n} a =>
+  {p | dist p.1 (Poincare4D.FiniteKinkPorts.center a) < 1 / 2 ∧ ‖p.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+def Poincare4D.FiniteNormalGerms.outsideSource : ℕ → Set Poincare4D.GlobalSelfPlumbing.Ambient :=
+fun n => {p | p.1 ∈ Poincare4D.FiniteKinkAtlas.freeBase n ∧ ‖p.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T => (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSetᶜ
+Poincare4D.ThreeStageSmoothAtlas.contDiffOn_logMap : ContDiffOn ℝ ∞ Poincare4D.ThreeStageSmoothAtlas.logMap
+  {y | 0 < y.ofLp 0}
+@Poincare4D.ThreeStageSmoothAtlas.halfChart_apply : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set Poincare4D.GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M}
+  (h : Poincare4D.ThreeStageSmoothAtlas.SmoothFamily src map) (i : ι) (p : ↑(src i)),
+  ↑(Poincare4D.ThreeStageSmoothAtlas.halfChart h i) (map i p) =
+    ↑Poincare4D.InteriorHalfSpace.modelChart (Poincare4D.GlobalPlumbingInteriorAtlas.ambientEquiv ↑p)
+Poincare4D.GlobalPlumbingInteriorAtlas.ambientEquiv : Poincare4D.GlobalSelfPlumbing.Ambient ≃L[ℝ]
+  Poincare4D.GlobalPlumbingInteriorAtlas.E4
+@[reducible] def Poincare4D.InteriorHalfSpace.E4 : Type :=
+EuclideanSpace ℝ (Fin 4)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_smooth_stage/dev/probe/Scratch2.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.PlacementSanityR3.zeroTree`
+
+exit=1 killed=None peak_rss_kb=3909696 secs=10 run=003-Scratch2
