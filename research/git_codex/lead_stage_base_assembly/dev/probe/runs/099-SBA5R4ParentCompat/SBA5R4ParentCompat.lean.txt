@@ -1,0 +1,25 @@
+import SBA5R4RawReduction
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 200000
+open scoped Manifold ContDiff
+namespace Poincare4D.SBA5.R4
+open SmoothStageLead ParentCollarLead
+
+theorem parentCompatibilityTargetR4_holds : ParentCompatibilityTargetR4 := by
+  apply parentCompatibilityTargetR4_of_shape_compat
+  · intro n sign k N P hP τ b
+    have hneg := P.smooth_neg τ b
+    apply mem_groupoid_of_pregroupoid.mpr
+    constructor <;> intro y hy <;> fun_prop
+  · intro n sign k N P hP τ e he
+    have hcone := parent_cone_inverse P hP
+    have hlocal := parent_local_model_inverse P
+    have hsrc := rawParentChart_source P τ
+    have happ := rawParentChart_apply P τ
+    rcases he with ⟨c,α,η,hη,hs,hN⟩ | ⟨l,σ,α,β,η,hη,hL⟩ |
+      ⟨α,η,hη,hs,hO⟩ | ⟨α,β,η,hη,hs,hR⟩ | ⟨a,c,α,η,hη,hs,hPort⟩
+    all_goals
+      apply mem_groupoid_of_pregroupoid.mpr
+      constructor <;> intro y hy <;> fun_prop
+end Poincare4D.SBA5.R4

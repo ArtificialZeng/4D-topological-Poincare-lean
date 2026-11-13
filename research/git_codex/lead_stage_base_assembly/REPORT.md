@@ -1,111 +1,59 @@
-# A5 certified-base continuation 3
+**A5 continuation 5 is a partial delivery.** The two frozen interfaces and the certified conditional assembly are complete. The parent model inverses, raw parent chart, Stage transport and boundary reduction are proved. Parent compatibility and the requested single-input terminal remain pending after three official failed builds of `SBA5R4ParentCompat`.
 
-## Partial delivery
+Item 1 is complete. `SBA5R4Certified` imports exactly `PCollStatementsR2`. The namespace is `Poincare4D.ParentCollarLead`. Argument order and names match the frozen definitions without adjustments. `ParentJunctionCertified P` uses a common radius strictly above `radius sign k + P.ε` and below `1/16`, and the exact four frozen junction clauses at `P.lam` and `P.η₀`. The open box includes positive-depth points, while injectivity and derivative invertibility use its nonpositive-depth part. Its negative-depth image has the frozen openness clause. The certificate expresses the junction worker's analytic conclusions at the actual collar parameters. Certified collar existence remains the A2 producer's input.
 
-The certified off-seam base, full child-chart/base-chart compatibility, the parent-only residual reduction and conditional R3 assembly are officially compiled. Parent-chart/base-chart compatibility remains open. The requested residual-free `stageBase_of_leavesR3`, `smoothStage_of_leavesR3` and two-input `smoothStage_of_A2_and_junction` remain pending.
+`pcollA2CertifiedTargetR2` and `pcollA2TargetR2_of_certified` are officially compiled. `SBA5R4Statements` freezes the requested universal certified-parent compatibility target. The proved PCS suppliers are used directly by the supporting proofs. `STATEMENT_FREEZE_R4.sha256` covers exactly these two source files, frozen before subsequent proof work.
 
-## Certified base and frozen gap
-
-`SBA5BaseR3` selects `R2.CertifiedRawAtlas` in its strong type through `BaseR3.certifiedFamily`. `BaseR3.rawFamily_literal` retains the literal-shape/canonical certificate for every selected chart. `baseOfA1Certified` projects the raw atlas only when passing it to the accepted `BaseR2.baseOfRaw` constructor. All seven `StageBase` fields use the accepted off-seam transport proofs. `raw_transition_to_certified_base` gives the relative compatibility reduction for this selected family.
-
-`SBA5GapR3` defines the exact authorized R2 residual with `baseOfA1Certified` substituted. Its source SHA256 is
-
-```
-0a7a9554b568e4abddf5f8e116a7967bb985c723cc0c35c79d1dbafa70319e53
-```
-
-`GAP_FREEZE_R3.sha256` verifies these bytes. `SOURCE_R3_FREEZE.sha256` covers the fifteen new official modules. The previous accepted source/gap/input manifests still verify.
-
-## Child compatibility and collar openness
-
-`R3.concreteHalves` in `SBA5R3Halves` uses the explicit `SBase.childMap` at exactly the chosen parent width. This witness choice is an implementation decision. It lets the Stage child chart be identified on its source with the transported raw child chart.
-
-The child proof covers every certified chart shape.
-
-| Certified raw chart | Proof |
+| Frozen source | SHA256 |
 |---|---|
-| NormalChart | Accepted `SBase.childChart_normal_compat` |
-| Plumbing Formula | Local-inclusion and retained-band source disjointness |
-| Outer Formula | Equality on source with the canonical outer chart and OutsideCoordinates compatibility |
-| Rim Formula | Explicit rim inverse and smooth transition, valid for all frozen `η < normalRadius` |
-| Port Formula | Port/local branch separation from the child retained band |
-| Canonical block chart | `childChart_good` and the canonical compatibility field |
+| `source/SBA5R4Certified.lean` | `b498951157ddf571d5016e2de567c8d33fc701e7172cd34d8bc6eb0f5d966df8` |
+| `source/SBA5R4Statements.lean` | `50b83ad2224a49fde1210ed5a2f2f1d32f575b32cd6f945a4ac6c9f2e8ff709a` |
 
-`R3.raw_child_compat_certified` assembles the six cases using the retained certificate. `R3.child_compat_certified_base` transports the result to every certified Stage base chart, for all phases and angular parameters. `R2.collarOpenness_holds` supplies openness for the concrete halves. `R3.parentCharts_changeChild` preserves a supplied parent chart while changing its child witness.
+Item 2 is complete. `Poincare4D.SBA5.R4.stageBase_of_A2certified_and_parentR4` concludes `stageBaseTarget`, and `Poincare4D.SBA5.R4.smoothStage_of_A2certified_and_parentR4` concludes `smoothStageTarget`. Both have exactly these hypotheses, in order.
 
-`R3.collarResidualTargetR3_iff_parent` proves
+1. `Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2`
+2. `Poincare4D.SBA5.R4.ParentCompatibilityTargetR4`
 
-```lean
-R3.CollarResidualTargetR3 ↔ R3.ParentCompatibilityTargetR3
-```
+For each seam, the assembly requests a certified collar with width bound 1, then retains that same `P` through `R3.concreteHalves`. The collar's own fields supply the required stricter geometric width bounds. This is the witness selection used in the assembly. The child map remains the accepted explicit child map at the parent width. The assembly reuses `R2.collarOpenness_holds`, `R3.child_compat_certified_base`, `assembleCollarR2`, `smoothStage_of_targets` and `SSRimRounding.singleSeamRoundingTarget_holds`. The target theorem supplies `Q` for that particular certified `P`.
 
-The remaining right-hand Prop asks for a parent witness `P` and parent charts over `concreteHalves s P` compatible with every chart of `baseOfA1Certified`. It retains the corner-smoothness, outside-A3 and R2 junction-A3 implications of the frozen residual. The remaining parent-chart transitions in block coordinates have yet to be constructed.
+Item 3 has the following proved components.
 
-## Parent-side attempts and stopping point
+| Module | Proved construction |
+|---|---|
+| `SBA5R4JunctionInverse` | The junction box is open. A smooth ambient function with invertible derivative has a smooth local inverse. Applying this to the certificate gives a local inverse at every certified nonpositive-depth point, including depth zero. |
+| `SBA5R4ParentModels` | The parent width is below its cutoff. Parent-piece points have positive regularized depth and lie in the local regularity region. Those in a junction phase box lie in the certified open box and have smooth cone inverses. |
+| `SBA5R4ParentRawChart` | The explicit block parent chart has source `P.G '' (parentPiece ∩ phaseWindow)`, target `parentTarget`, and coordinates `(-Im x, Re x, Re z, Im z)`. |
+| `SBA5R4ParentTransport` | The raw parent source avoids the Stage seams. Every supplied parent chart equals the transported raw chart on its source. Raw compatibility therefore transports to every certified base chart. |
+| `SBA5R4ModelCoordinates` | The accepted corner and outside suppliers give smooth model maps and smooth left inverses at all relevant parent-piece points. |
+| `SBA5R4RawReduction` | The raw parent chart reads the boundary exactly. Canonical compatibility and compatibility with all five literal shapes suffice for `ParentCompatibilityTargetR4`. |
+| `SBA5R4BoundaryReduction` | Every literal shape is a GoodChart. Given canonical compatibility, the remaining literal-chart compatibility reduces to common charts on boundary overlaps. |
 
-`SBA5R3ParentFacts` proves junction cutoff agreement on an inner interval, zero profile derivative at the attaching radius, and local derivative bounds. `SBA5R3ParentClip` constructs a smooth clipping function with a global derivative bound and its rescaled version near the attaching radius.
+The unfinished construction identifies the actual forward and reverse chart transitions with compositions of these model maps and smooth inverses. Canonical overlaps still need the adapter from `P.smooth_neg` to half-space chart transitions. At a boundary overlap, the final candidate proves zero depth, the off-core annulus condition, positive regularized depth and the availability of the local and cone inverse data. It still needs the common boundary charts and the corresponding coordinate identities, including phase normalization and agreement of the pinned formulas on neighborhoods.
 
-The preliminary `profile_local_extension` candidate in `dev/probe/SBA5R3ParentExtension.lean` stopped after three failed probes 080, 081 and 082, each exit 1. Probe 082 leaves one type mismatch at line 79 between the real Lipschitz coefficient `L'` and the coercion of its `NNReal` packaging. The archived candidate and logs are preserved. It has no compiled probe or official object and has no official consumers. Parent-chart compatibility requires further work beyond this preliminary lemma.
+The main module was tried in three distinct forms. Official attempt 001 sought direct compatibility from the analytic data. Attempt 002 split the canonical and five literal shapes and expanded membership in the smooth groupoid into both actual overlap transitions. Attempt 003 used the boundary reduction and specialized the model data to boundary overlap points. Their official exit codes are 1, 1 and 1. `SBA5R4ParentCompat` stopped at that official strike limit. Its source, probe snapshots and all three official snapshots/logs are preserved. It has no probe or official object and is excluded from completed-source freezes and audit imports. The accepted modules contain the completed reductions and analytic results.
 
-## Exact compiled hypothesis lists
+Item 4 remains pending for `parentCompatibilityTargetR4_holds` and `smoothStage_of_A2certified`. The exact compiled terminal retains the two hypotheses listed above. The profile-localization approach was dropped as directed. The new junction producers were unnecessary for the completed items and were not imported.
 
-`stageBase_of_leavesR3_of_residual` concludes `stageBaseTarget`. `smoothStage_of_leavesR3_of_residual` concludes `smoothStageTarget`. Each has exactly these eight hypotheses, in order.
-
-1. `SBase.A1`
-2. `SBase.A4`
-3. `ParentCollarLead.pcollA2TargetR2`
-4. `ParentCollarLead.pcollCornerSmoothTarget`
-5. `ParentCollarLead.pcollA3OutsideTarget`
-6. `ParentCollarLead.pcollA3JunctionTargetR2`
-7. `ParentCollarLead.pcollParentHalfTargetR2`
-8. `SBA5.R3.CollarResidualTargetR3`
-
-The smooth theorem uses the accepted `smoothStage_of_targets`, which composes `smoothStage_of_seams` with `SSRimRounding.singleSeamRoundingTarget_holds`.
-
-`PCSSmooth`, `PCSOutside` and `PCSPlug` import successfully. Their proved suppliers and the accepted `SBase.a1_holds` / `SBase.a4_holds` are used in `smoothStage_of_A2_junction_and_parent`. Its exact three hypotheses are
-
-1. `ParentCollarLead.pcollA2TargetR2`
-2. `ParentCollarLead.pcollA3JunctionTargetR2`
-3. `SBA5.R3.ParentCompatibilityTargetR3`
-
-Its conclusion is `smoothStageTarget`. The parent compatibility premise is explicit in its type.
-
-## Official receipts
-
-All fifteen new official modules passed their first official build through the prepared Lean 4.35.0 wrapper.
+The current official receipts are listed below.
 
 | Module | Receipt | Exit code |
 |---|---|---|
-| `SBA5BaseR3` | `build/SBA5BaseR3-001.json` | 0 |
-| `SBA5GapR3` | `build/SBA5GapR3-001.json` | 0 |
-| `SBA5R3ChartTools` | `build/SBA5R3ChartTools-001.json` | 0 |
-| `SBA5R3Halves` | `build/SBA5R3Halves-001.json` | 0 |
-| `SBA5R3ChildGeometry` | `build/SBA5R3ChildGeometry-001.json` | 0 |
-| `SBA5R3RimFacts` | `build/SBA5R3RimFacts-001.json` | 0 |
-| `SBA5R3RimCompat` | `build/SBA5R3RimCompat-001.json` | 0 |
-| `SBA5R3OuterCompat` | `build/SBA5R3OuterCompat-001.json` | 0 |
-| `SBA5R3ChildRaw` | `build/SBA5R3ChildRaw-001.json` | 0 |
-| `SBA5R3ChildTransport` | `build/SBA5R3ChildTransport-001.json` | 0 |
-| `SBA5R3ParentFacts` | `build/SBA5R3ParentFacts-001.json` | 0 |
-| `SBA5R3ParentClip` | `build/SBA5R3ParentClip-001.json` | 0 |
-| `SBA5R3ParentReduction` | `build/SBA5R3ParentReduction-001.json` | 0 |
-| `SBA5AssemblyR3` | `build/SBA5AssemblyR3-001.json` | 0 |
-| `SBA5AuditR3` | `build/SBA5AuditR3-001.json` | 0 |
+| `SBA5R4Certified` | `build/SBA5R4Certified-001.json` | 0 |
+| `SBA5R4Statements` | `build/SBA5R4Statements-001.json` | 0 |
+| `SBA5R4Assembly` | `build/SBA5R4Assembly-001.json` | 0 |
+| `SBA5R4JunctionInverse` | `build/SBA5R4JunctionInverse-001.json` | 0 |
+| `SBA5R4ParentModels` | `build/SBA5R4ParentModels-001.json` | 0 |
+| `SBA5R4ParentRawChart` | `build/SBA5R4ParentRawChart-001.json` | 0 |
+| `SBA5R4ParentTransport` | `build/SBA5R4ParentTransport-001.json` | 0 |
+| `SBA5R4ModelCoordinates` | `build/SBA5R4ModelCoordinates-001.json` | 0 |
+| `SBA5R4RawReduction` | `build/SBA5R4RawReduction-001.json` | 0 |
+| `SBA5R4BoundaryReduction` | `build/SBA5R4BoundaryReduction-001.json` | 0 |
+| `SBA5AuditR4` | `build/SBA5AuditR4-002.json` | 0 |
 
-Maximum official elapsed time was 26.530 seconds. Maximum sampled official RSS was 4,815,456 KiB. `VERIFICATION_R3.json` records the exact source, snapshot, object, log and receipt hashes, and the corresponding successful probes. Every module has a passing probe with the same Lean code. The GapR3 source differs from its probe only in its revision-number comment.
+The earlier `SBA5AuditR4-001` receipt also has exit 0. Receipt 002 adds the boundary reduction to the audited ownership and root closures. The eleven completed modules all have a byte-identical successful probe. Every module is at most 112 lines. Maximum elapsed time among the current successful official receipts is 17.959 seconds and maximum sampled RSS is 4,811,776 KiB. The failed main attempts also stayed within the prepared caps. Probe failures contributed zero strikes.
 
-## Throwing audit
+`SBA5AuditR4` is a throwing closure audit. It checks 426 owned constants, including 295 theorem declarations. The full closure contains 83,571 constants and the R4 root closure contains 83,268. Each closure uses exactly `propext`, `Quot.sound`, `Classical.choice`. The walk follows types, opaque bodies, inductive constructors and recursor rule right-hand sides. It throws on unknown constants, disallowed owned declarations, unsafe/partial closure declarations and nonstandard axioms. It checks the exact interface and conditional theorem types. The new roots exclude the R1 parent collar, the old weak selected base and the R2/R3 residual assumptions and conditional terminals. It verifies the certified module's single import and rejects unexpected unresolved theorem declarations in the imported environment.
 
-`SBA5AuditR3` checks 387 owned constants, including 262 theorem declarations. The full closure has 83,527 constants and the R3 root closure has 83,243. Both use exactly `propext`, `Quot.sound`, `Classical.choice`.
+`VERIFICATION_R4.json` records current receipt/source/snapshot/object/log hashes, successful probes, all three failed main receipts and the exact terminal hypotheses. Twelve freeze manifests verify, including the previous accepted manifests. `INPUTS_R4.json` and `INPUTS_R4_FREEZE.sha256` record fourteen supplier source/object pairs. `SOURCE_R4_FREEZE.sha256` covers the eleven completed modules. `REPORT_R3_ACCEPTED_20261114.md` and `HANDOFF_R4_CHECKPOINT_HISTORY.md` preserve the accepted report and the per-module checkpoints.
 
-The walk throws on an unknown constant. It follows declaration types, opaque bodies, inductive constructors and recursor-rule right-hand sides. It checks owned declarations for axiom, unsafe, partial and implemented-by status. It rejects unsafe/partial closure constants and every axiom outside the allowed three. Exact-type checks verify the base existence, full child compatibility, residual equivalence, eight-input assembly and three-input terminal.
-
-The R3 root closure excludes the R1 collar/targets, the old weak selected `BaseR2.baseOfA1`, its weak choice function, the R2 residual and the old assembly theorems. The audit verifies the strong atlas has exactly `raw` and `literal` fields. It checks that the unresolved residual inhabitants and requested residual-free theorem names are absent.
-
-Nine freeze manifests verify, including six previous accepted manifests and the new gap/source/input manifests. `INPUTS_R3.json` records fourteen current supplier source/object pairs. Source keyword checks and the kernel closure audit pass. The failed ParentExtension candidate is excluded from all official modules.
-
-## Process deviations
-
-The initial batched inspection and a later LEAN_PATH inspection exceeded the requested 8 KB output cap. Probe 071 was terminated by the prepared 240-second watchdog. Probe 076 ran before its dependency object was available. Audit probe 083 failed because its exact-type helper was declared as a theorem returning data. Audit probe 084 completed both closure walks, then failed to write the object because its output argument duplicated the probe object directory. Probe 085 and official AuditR3-001 both exit 0.
-
-`REPORT_RESIDUAL_R2_ACCEPTED.md` preserves the previous accepted report. `HANDOFF_R3_CHECKPOINT_HISTORY.md` preserves this turn's per-module checkpoints. All writes stayed in the allocated scope. The original `poincare_4d_topological` remains incomplete.
+All writes were confined to the assigned scope. Builds used the prepared Lean 4.35.0 wrappers. The original `poincare_4d_topological` remains incomplete.
