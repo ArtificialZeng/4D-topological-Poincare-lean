@@ -45,3 +45,13 @@ REPORT.md and HANDOFF.md are refreshed after each official module. Unproved targ
 T1 proved and exact-type audited. T2a/T2b remain OPEN with officially compiled supporting
 constructions. Six official builds, all exit 0; all-owned STD3 audit passed.
 See REPORT.md and HANDOFF.md for the exact stopping point; original theorem INCOMPLETE.
+
+## Continuation 2 completed constructions (2026-11-14)
+T2b now constructed by chart pullback, projected-core horizontal lifting and the accepted HLF
+finite normalization pattern. T2a now constructed by ordinary normal completion and explicit
+endpoint-product transfer, with open image obtained by inverse preimage of a ball. Both exact
+frozen target modules officially exit 0; final cumulative HTPAudit2 is in progress.
+
+Final cumulative audit HTPAudit2-008 officially exits 0 (probe 081 exit 0). Exact frozen T1,
+T2a and T2b types PASS; 167 owned declarations / 53,041 closure constants, STD3 only.
+All 15 continuation proof modules officially exit 0 on first attempt, no strikes.

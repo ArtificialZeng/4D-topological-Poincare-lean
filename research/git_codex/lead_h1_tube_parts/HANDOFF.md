@@ -1,52 +1,37 @@
-# HANDOFF — LEAD-CX-H1-TUBEPARTS
+# HANDOFF — LEAD-CX-H1-TUBEPARTS, continuation 2
 
-Lead: Claude. Author: Codex proof engineer. Date: 2026-11-13.
-Original `poincare_4d_topological` is **INCOMPLETE**.
+Lead: Claude. Codex: proof engineer. Date: 2026-11-14.
 
-**T1 PROVED. T2a OPEN. T2b OPEN.**
+**T1 PROVED (accepted). T2a PROVED. T2b PROVED.**
+Original `poincare_4d_topological`: **INCOMPLETE**.
 
-`import HTPFlow` supplies the exact frozen theorem
-`Poincare4D.H1.Handle.ha_flowRegularityTarget_holds : ha_flowRegularityTarget U`.
-It strengthens the original complete flow, preserving all its laws, with global joint smoothness
-via the existing `CompactSmoothFlow` lemma on the supplied LEAN_PATH.
+Use these imports and exact frozen suppliers:
 
-HTPFlow-001, HTPCenter-001, HTPCenterNormal-001, HTPRadial-001 and HTPRadialPatch-001 all have
-official exit 0, after successful probes. No official strikes were spent on a failing module.
-The throwing HTPAudit probe AND official HTPAudit-001 passed (exit 0) on all nine owned
-declarations and their 52,456-constant closure, with exactly `propext`, `Classical.choice`,
-`Quot.sound`. The audit verified T1's exact frozen type and kept T2a/T2b explicitly open.
-All six receipt source hashes match the final files. No watchdog kill.
+* `import HTPFlow`: `Poincare4D.H1.Handle.ha_flowRegularityTarget_holds`.
+* `import HTP2Center`: `Poincare4D.H1.Handle.ha_centerChartTarget_holds`.
+* `import HTP2Radial`: `Poincare4D.H1.Handle.ha_radialFieldTarget_holds`.
 
-| Official module | Exit |
-|---|---|
-| HTPFlow-001 | 0 |
-| HTPCenter-001 | 0 |
-| HTPCenterNormal-001 | 0 |
-| HTPRadial-001 | 0 |
-| HTPRadialPatch-001 | 0 |
-| HTPAudit-001 | 0 |
+T1/prerequisites accepted by `AcceptH1TubeT1`, lead commit `bb62398b2`.
+T2a: `build/HTP2Center-001.json`, official exit 0 after probe 080.
+T2b: `build/HTP2Radial-001.json`, official exit 0 after probe 056.
+All 15 continuation proof modules have official exit 0 on their first build; no official strike
+or watchdog kill. Source hashes match receipts. Cumulative audits 001–008 all exit 0.
+Final `build/HTPAudit2-008.json`: **exit 0**, after probe 081 exit 0. Exact frozen T1, T2a and T2b
+types all PASS; **167 owned declarations / 53,041 closure constants** pass the throwing safety,
+totality, implementation-override and STD3 axiom checks. Only `propext`, `Classical.choice`,
+`Quot.sound` occur. Author verified and ready for Claude's acceptance gate.
 
-The useful T2 prerequisites are in `HTPCenter`, `HTPCenterNormal`, `HTPRadial`, `HTPRadialPatch`:
-explicit smooth local Euclidean retraction, projected half-core immersion, finite-dimensional
-normal completion, ordinary normal chart with explicit inverse, compact local radial extension,
-compact-core isolation, and weighted local radial patches correct on the entire compact core.
-None of these is asserted to supply the frozen T2a/T2b records.
+T2a constructs ordinary normal charts, explicit coordinate inverses, the physical-height product
+for both half sides, and the haBox/open-image/strata/support fields. T2b constructs actual local
+tangent sections, horizontal half fields, and a finite normalized bump sum with the exact
+closed-core identity. No tubular-neighborhood theorem or boundary inverse theorem is assumed.
 
-## Stopping point
+The next existing consumer is `ht_oneCoreTubularTarget_of_parts` in HA4Tube. Its remaining
+inputs are T3 `ha_shrinkTubeTarget U` and T4 `ha_adaptTubeTarget U`; they are not supplied here.
+No unresolved construction or verification remains for this task's T1/T2a/T2b targets.
 
-T2a is blocked at the capped-chart realization: a locally smooth chart-coordinate core must
-be extended or used in a local version of the normal-chart lemma, transported back in the
-interior case, and lifted via P-chart times height in the half case. The required haBox,
-open-image, smooth inverse, strata and support fields are not constructed.
-
-T2b is blocked at transport of Euclidean patches into smooth tangent sections on W, horizontal
-lifting in the half case, and finite bump normalization over the embedded compact disk.
-Local patch compatibility with every point of the compact core is already proved, so it need
-not be assumed. `NativeFlow.TangentToEnds` and the exact closed-disk identity remain to prove.
-No obstruction/counterexample to the frozen targets has been established.
-
-Full result statements and remaining obligations: `REPORT.md`. Construction plan: `PLAN.md`.
-Frozen inputs and reused object/source hashes: `PROVENANCE.json`. Official receipts: `build/`.
-All source files and all writes are confined to this scope; no Git state changes or commits.
-
-Scope: `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts`.
+`REPORT.md`: construction details and all official receipt paths.
+`PROVENANCE2.json`: read-only input/source/object/environment hashes.
+`PLAN.md`: original plan, retained and updated with the completed continuation outcome.
+No Git state change or commit was made, per boundary. All files are in
+`/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts`.

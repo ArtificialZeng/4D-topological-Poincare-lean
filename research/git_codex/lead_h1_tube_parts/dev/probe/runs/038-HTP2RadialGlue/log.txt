@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialGlue.lean:81:49: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialGlue.lean:39:45: error: Application type mismatch: The argument
+  hiy
+has type
+  y ∈ B i
+but is expected to have type
+  1 ∈ interior (Eq (↑(φ i) y))
+in the application
+  interior_subset hiy
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialGlue.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  haD (haHeight U) y (V i y)
+in the target expression
+  ↑(φ i) y • (mfderiv% (haHeight U) y) (V i y) = 0
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+H : HTP2LocalRadial S
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hSG : S.disk ⊆ G
+K : Set ↑(W U) := S.disk
+hK : IsCompact K
+O : ↑K → Set ↑(W U)
+hO : ∀ (x : ↑K), IsOpen[instTopologicalSpaceSubtype] (O x)
+hx : ∀ (x : ↑K), ↑x ∈ O x
+V : ↑K → (y : ↑(W U)) → TangentSpace nativeModel y
+hV : ∀ (x : ↑K), ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, V x y⟩) (O x)
+ht : ∀ (x : ↑K), ∀ y ∈ O x, y ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U) → haD (haHeight U) y (V x y) = 0
+hc : ∀ (x : ↑K), ∀ x_1 ∈ closedBall 0 1, S.core x_1 ∈ O x → V x (S.core x_1) = (mfderiv% S.core x_1) (-x_1)
+φ : (x : ↑K) → SmoothBumpFunction nativeModel ↑x
+hφ : ∀ (x : ↑K), tsupport ↑(φ x) ⊆ G ∩ O x
+B : ↑K → Set ↑(W U) := fun x => interior {y | ↑(φ x) y = 1}
+hxB : ∀ (x : ↑K), ↑x ∈ B x
+s : Finset ↑K
+hcover : K ⊆ ⋃ i ∈ s, B i
+D : ↑(W U) → ℝ := fun y => ∑ i ∈ s, ↑(φ i) y
+hD : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ D
+hD0 : ∀ (y : ↑(W U)), 0 ≤ D y
+hKD : ∀ y ∈ K, 1 ≤ D y
+g : ↑(W U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+hgD : ∀ (w : ↑(W U)), 1 / 2 < D w → g w * D w = 1
+F : ↑K → (y : ↑(W U)) → TangentSpace nativeModel y := fun i y => ↑(φ i) y • V i y
+hF : ∀ (i : ↑K), ContMDiff nativeModel nativeModel.tangent ∞ fun y => ⟨y, F i y⟩
+Z : (y : ↑(W U)) → TangentSpace nativeModel y := fun y => g y • ∑ i ∈ s, F i y
+hZ : ContMDiff nativeModel nativeModel.tangent ∞ fun y => ⟨y, Z y⟩
+i : ↑K
+y : ↑(W U)
+hy : y ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hz : ¬↑(φ i) y = 0
+⊢ ↑(φ i) y • (mfderiv% (haHeight U) y) (V i y) = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2RadialGlue.lean:81:10: error: Fields missing: `compact`, `support`, `core`
+
+exit=1 killed=None peak_rss_kb=4275728 secs=4 run=038-HTP2RadialGlue

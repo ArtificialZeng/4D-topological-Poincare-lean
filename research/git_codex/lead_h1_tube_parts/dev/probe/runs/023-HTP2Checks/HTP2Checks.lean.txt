@@ -1,0 +1,14 @@
+import HTPCenterNormal
+import HTPRadialPatch
+import HLFGlue
+import HLFLocalBase
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Manifold DifferentialGeometry.VectorField
+#check contMDiffOn_mpullback_partialDiffeomorph
+#check mfderiv_mpullback_partialDiffeomorph
+#check mpullback_partialDiffeomorph
+#check Poincare4D.H1.Handle.hlf_scalar_normalization
+#check PartialDiffeomorph
+#check VectorField.mpullback
+#check ContinuousLinearMap.IsInvertible.comp_inverse

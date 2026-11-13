@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2CenterHalfTransfer.lean:37:4: error: 'change' tactic failed, pattern
+  E.embed (C.chart (0, 0), 0) = S.core 0
+is not definitionally equal to target
+  chart 0 = S.core 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2CenterHalfTransfer.lean:48:6: error: Type mismatch
+  C.zero_mem
+has type
+  (0, 0) ∈ C.source
+but is expected to have type
+  0 ∈ B0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2CenterHalfTransfer.lean:49:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chart 0
+in the target expression
+  0 ∈ chart ⁻¹' (G ∩ E.A)
+
+case refine_2
+P : Type
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : T2Space P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : Type
+inst✝² : TopologicalSpace B
+inst✝¹ : ChartedSpace Euclidean4 B
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ B
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+s : Side
+hp : S.placement = Placement.half s
+E : HTP2EndProduct B U s
+c : Disk S.k → B
+GB : Set B
+C : HTP2NormalCoordinates 𝓘(ℝ, Euclidean4) c GB
+hcore : ∀ x ∈ closedBall 0 1, E.embed (c x, 0) = S.core x
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hSG : S.disk ⊆ G
+L : Disk (5 - S.k) ≃L[ℝ] ℝ × Disk (4 - S.k) := htp2_split S.k ⋯
+qb : MS S.k → Disk S.k × Disk (4 - S.k) := fun y => (y.1, (L y.2).2)
+t : MS S.k → ℝ := fun y => (L y.2).1
+hqb : ContDiff ℝ ∞ qb
+ht : ContDiff ℝ ∞ t
+htf : ∀ (y : MS S.k), t y = fc y.2
+chart : MS S.k → ↑(W U) := fun y => E.embed (C.chart (qb y), t y)
+inv : ↑(W U) → MS S.k := fun w => ((C.inv (E.pi w)).1, L.symm (E.height w, (C.inv (E.pi w)).2))
+B0 : Set (MS S.k) := qb ⁻¹' C.source
+hB0 : IsOpen B0
+hch : ContinuousOn chart B0
+hzeroC : chart 0 = S.core 0
+Q : Set (MS S.k) := B0 ∩ chart ⁻¹' (G ∩ E.A) ∩ {y | t y < 1 / 2 ∧ ‖y.1‖ < 1}
+hQ : IsOpen Q
+h0SG : S.core 0 ∈ G
+h0EA : S.core 0 ∈ E.A
+⊢ 0 ∈ chart ⁻¹' (G ∩ E.A)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTP2CenterHalfTransfer.lean:67:13: error(lean.invalidField): Invalid field `fst`: The environment does not contain `Function.fst`, so it is not possible to project the field `fst` from an expression
+  hc
+of type
+  ∀ x ∈ A, ContMDiffWithinAt nativeModel 𝓘(ℝ, Disk S.k × Disk (4 - S.k)) ∞ (fun w => C.inv (E.pi w)) A x
+
+exit=1 killed=None peak_rss_kb=4295456 secs=5 run=075-HTP2CenterHalfTransfer

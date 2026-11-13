@@ -1,0 +1,9 @@
+import HTPRadialPatch
+import HLFLocalBase
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Manifold DifferentialGeometry.VectorField
+#check contMDiffOn_mpullback_partialDiffeomorph
+#check ContinuousLinearMap.IsInvertible.inverse_comp_apply_of_right
+#check isInvertible_mfderiv_partialDiffeomorph
+#check inverse_mfderiv_partialDiffeomorph
