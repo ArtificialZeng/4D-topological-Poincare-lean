@@ -69,7 +69,26 @@ run_cmd do
     unless env.header.moduleNames[idx.toNat]! == m do
       throwError "Target {{t}} is not from module {{m}} (found {{env.header.moduleNames[idx.toNat]!}})"
     let axs ← collectAxioms p
-    liftIO <| IO.println s!"ACCEPT\\t{{p}} : {{t}}\\t{{axs}}"
+    -- explicit constant-closure walk: collectAxioms skips unknown constants (Lean 4.35)
+    let mut seen : Std.HashSet Name := {{}}
+    let mut todo : Array Name := #[p]
+    let mut visited := 0
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      visited := visited + 1
+      let some info := env.find? c | throwError "UNKNOWN CONSTANT {{c}} in the closure of {{p}}"
+      let mut next := info.type.getUsedConstants
+      match info with
+      | .thmInfo v => next := next ++ v.value.getUsedConstants
+      | .defnInfo v => next := next ++ v.value.getUsedConstants
+      | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+      | _ => pure ()
+      for d in next do
+        unless seen.contains d do todo := todo.push d
+    liftIO <| IO.println s!"ACCEPT\\t{{p}} : {{t}}\\t{{axs}}\\tCLOSURE_OK {{visited}}"
   let body (n : Name) : Option (Array Name) :=
     match env.find? n with
     | some (.thmInfo v) => some v.value.getUsedConstants
