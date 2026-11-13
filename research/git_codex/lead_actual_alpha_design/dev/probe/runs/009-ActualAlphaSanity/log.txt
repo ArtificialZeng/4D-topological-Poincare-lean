@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_actual_alpha_design/dev/probe/ActualAlphaSanity.lean:53:90: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Vertex (forkCode.tree [false]) (blockDepth [false])) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Vertex (forkCode.tree [false]) (blockDepth [false])
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_actual_alpha_design/dev/probe/ActualAlphaSanity.lean:51:100: error: unsolved goals
+he : pathDesignOf forkCode [false] = pathDesignOf forkCode [true]
+hv : vertexPath (forkCode.tree [true]) (blockDepth [true]) 0 = vertexPath (forkTree true) 12 0
+hs :
+  Option.map Step.s
+      (Nat.rec (motive := fun d => Vertex (forkCode.tree [true]) d → List Step) (fun x => [])
+          (fun d ih w =>
+            ih (((forkCode.tree [true]).children d) w).fst ++
+              [{ n := (forkCode.tree [true]).kinkCount d (((forkCode.tree [true]).children d) w).fst,
+                  k := (((forkCode.tree [true]).children d) w).snd,
+                  s :=
+                    (forkCode.tree [true]).sign d (((forkCode.tree [true]).children d) w).fst
+                      (((forkCode.tree [true]).children d) w).snd }])
+          (blockDepth [true]) 0)[6]? =
+    Option.map Step.s
+      (Nat.rec (motive := fun d => Vertex (forkTree true) d → List Step) (fun x => [])
+          (fun d ih w =>
+            ih (((forkTree true).children d) w).fst ++
+              [{ n := (forkTree true).kinkCount d (((forkTree true).children d) w).fst,
+                  k := (((forkTree true).children d) w).snd,
+                  s :=
+                    (forkTree true).sign d (((forkTree true).children d) w).fst (((forkTree true).children d) w).snd }])
+          12 0)[6]?
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_actual_alpha_design/dev/probe/ActualAlphaSanity.lean:67:80: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Vertex ((repeatedCode (unaryTree fun x => false)).tree e) (blockDepth e)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Vertex ((repeatedCode (unaryTree fun x => false)).tree e) (blockDepth e)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=3815136 secs=8 run=009-ActualAlphaSanity
