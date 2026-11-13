@@ -113,6 +113,29 @@ run_cmd do
   liftIO <| IO.println s!"WORKER_MODULES\\t{{found}}\\tCONSTANTS\\t{{count}}"
   liftIO <| IO.println "LEAD_ACCEPT_{gate.upper()}_PASS"
 '''
+expects = []; opens = []
+i = 0
+while i < len(rest):
+    if rest[i] == '--expect': expects.append((rest[i + 1], rest[i + 2])); i += 3
+    elif rest[i] == '--open': opens.append(rest[i + 1]); i += 2
+    else: i += 1
+for k, (n, ty) in enumerate(expects):
+    # exact-type check of a proof/term against a type the LEAD wrote (syntactic equality after elaboration, not defeq)
+    tyq = ty.replace('\\', '\\\\').replace('"', '\\"')
+    src += f'''
+{('open ' + ' '.join(opens) + ' in') if opens else ''}
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let stx ← match Parser.runParserCategory env `term "{tyq}" with
+    | .ok s => pure s
+    | .error e => throwError "EXPECT PARSE {n}: {{e}}"
+  let some ci := env.find? {nm(n)} | throwError "missing {n}"
+  liftTermElabM do
+    let expected ← instantiateMVars (← Term.elabType stx)
+    unless ci.type == expected do throwError "EXPECT FAILED {n}: {{ci.type}} vs {{expected}}"
+  liftIO <| IO.println "EXPECT_OK\\t{n}"
+'''
 (scope / 'source' / (gate + '.lean')).write_text(src)
 r = subprocess.run(['python3', str(scope / 'environment/build.py'), gate], capture_output=True, text=True)
 print((r.stdout + r.stderr)[-2500:])
