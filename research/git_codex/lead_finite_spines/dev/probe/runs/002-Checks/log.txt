@@ -1,0 +1,59 @@
+@Poincare4D.BlockSpineInstances.blockSpine : {n : ℕ} → (s : Fin n → Bool) → Poincare4D.PlacementContract.BlockSpine s
+Poincare4D.PlacementContractR2.FiniteSpines : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → ℕ → Type
+@Poincare4D.PlacementContractR2.connecting : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    Poincare4D.PlacementContractR2.FiniteSpines T m →
+      (d : Fin m) →
+        (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex T ↑d) →
+          C(↑(Metric.sphere 0
+                  (Poincare4D.FiniteKinkPorts.outerRadius
+                    (Poincare4D.FiniteBranchingPlumbingTower.childCount T (↑d) a))) ×
+              ↑unitInterval,
+            Poincare4D.PlacementContract.Block (T.sign (↑d) a.fst))
+@Poincare4D.PlacementContractR2.lowerSpine : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    Poincare4D.PlacementContractR2.FiniteSpines T m →
+      Fin (m + 1) → Set (Poincare4D.FiniteBranchingPlumbingTower.Stage T m)
+Poincare4D.PlacementContract.generatorCircle : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex T d) →
+      C(↑(Metric.sphere 0
+            (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.FiniteBranchingPlumbingTower.childCount T d a))),
+        Poincare4D.PlacementContract.Block (T.sign d a.fst))
+Poincare4D.PlacementContract.blockIn : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (m d : ℕ) →
+    d ≤ m →
+      (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) →
+        C(Poincare4D.PlacementContract.Block (T.sign d v), Poincare4D.FiniteBranchingPlumbingTower.Stage T m)
+@Poincare4D.FiniteKinkGeneratorTubes.tube_mem_boundary : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.FiniteKinkGeneratorTubes.tube sign k) p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign
+@Poincare4D.BlockSpineConstruction.positive_eq_model : ∀ {n : ℕ} (s : Fin n → Bool),
+  Poincare4D.PlacementContract.positiveFace s = Poincare4D.BlockSpineConstruction.positiveModel s
+@Poincare4D.BlockSpineConstruction.corner_eq : ∀ {n : ℕ} (s : Fin n → Bool),
+  Poincare4D.PlacementContract.positiveFace s ∩ Poincare4D.PlacementContract.negativeFace s =
+    Poincare4D.FiniteCorrectedOuterMark.correctedMark s '' Poincare4D.FiniteCorrectedOuterMark.torusBoundary n
+def Poincare4D.FiniteKinkGeneratorTubes.tube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) → C(Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign k =>
+  {
+    toFun :=
+      Poincare4D.FiniteKinkGeneratorTubes.actualMap sign ∘ ⇑(Poincare4D.FiniteKinkGeneratorTubes.coordinateLift sign k),
+    continuous_toFun := ⋯ }
+def Poincare4D.PlacementContract.generatorCircle : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex T d) →
+      C(↑(Metric.sphere 0
+            (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.FiniteBranchingPlumbingTower.childCount T d a))),
+        Poincare4D.PlacementContract.Block (T.sign d a.fst)) :=
+fun T d a =>
+  {
+    toFun := fun z =>
+      (Poincare4D.FiniteKinkGeneratorTubes.tube (T.sign d a.fst) a.snd)
+        ((Poincare4D.FiniteOuterCoordinates.torusCoordinates (Poincare4D.FiniteBranchingPlumbingTower.childCount T d a)
+            (Poincare4D.FiniteKinkGeneratorTubes.radius (T.sign d a.fst) a.snd) ⋯)
+          (z, Poincare4D.GlobalPlumbingCore.normalZero)),
+    continuous_toFun := ⋯ }
+
+exit=0 killed=None peak_rss_kb=3970592 secs=10 run=002-Checks
