@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSSmooth.lean:40:89: error: Tactic `assumption` failed
+
+negative : Bool
+lam : ℝ → ℝ
+δ L κ : ℝ
+hδ : 0 < δ
+hl : IsProfile lam δ L κ
+hL : 0 ≤ L
+hK : L * 2 < 1
+hK' : L * (1 + 16 * (1 / 16)) < 1
+hlam : ∀ (s s' : ℝ), |lam s - lam s'| ≤ L * |s - s'|
+S : Set ((ℝ × ℂ) × ℝ) := slab (1 / 16)
+R : Set ((ℝ × ℂ) × ℝ) := regRegion δ (1 / 16)
+F : (ℝ × ℂ) × ℝ → ℝ × ℝ × ℝ × ℝ := collarCoordR negative lam
+Q : ℝ × ℝ × ℝ × ℝ → (ℝ × ℂ) × ℝ := cornerQ negative lam
+hleft : ∀ p ∈ S, Q (F p) = p
+himage : F '' S = tSlab negative (1 / 16)
+hQ : ContinuousOn Q (F '' S)
+hR : IsOpen R
+hS : IsOpen (F '' S)
+he : F '' R = F '' S ∩ Q ⁻¹' R
+p : (ℝ × ℂ) × ℝ
+hp : p ∈ regRegion δ (1 / 16)
+hi : imOf negative (F p).2 = p.1.2.im
+⊢ |p.1.2.im| < 1 / 16
+'Poincare4D.ParentCollarLead.pcollCornerSmoothTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

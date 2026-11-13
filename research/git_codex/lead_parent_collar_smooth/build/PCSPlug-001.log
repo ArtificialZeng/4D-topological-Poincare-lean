@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_smooth/source/PCSPlug.lean:71:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Γ q
+in the target expression
+  ↑(↑e ((fun q => (blockIn T m s.d ⋯ s.parent) (P.G q)) q)) = !₂[-q.1.im, q.1.re, q.2.re, q.2.im]
+
+case refine_2.refine_2
+T : LevelTree
+m : ℕ
+s : SmoothStageLead.SeamIndex T m
+P : ParentCollarR2 (T.sign s.d s.parent) s.port s.count
+Γ : ℂ × ℂ → ↑(Stage T m) := fun q => (blockIn T m s.d ⋯ s.parent) (P.G q)
+τ : ℝ
+D : Set (ℂ × ℂ) := parentPiece s.delta P.ε ∩ phaseWindow τ
+W : Set (ℂ × ℂ) := parentSide s.delta P.ε ∩ phaseWindow τ
+hsub : D ⊆ W
+O : Set (ℂ × ℂ) := {q | q.1.im < 0 ∨ s.delta < ‖q.2‖}
+hO : IsOpen O
+he : Subtype.val ⁻¹' D = Subtype.val ⁻¹' O
+hinc : IsOpenEmbedding (inclusion hsub)
+g : ↑D → FiniteKinkPlumbing.Space (T.sign s.d s.parent) := fun q => P.G ↑q
+hg : IsOpenEmbedding g
+U : Set (FiniteKinkPlumbing.Space (T.sign s.d s.parent)) := range g
+hfree : ∀ p ∈ U, FreeBlockPoint T ⟨⟨s.d, s.parent⟩, p⟩
+hb : IsOpenEmbedding fun p => (blockIn T m s.d ⋯ s.parent) ↑p
+hgr : IsOpenEmbedding fun x => ⟨g x, ⋯⟩
+hΓ : IsOpenEmbedding fun q => Γ ↑q
+V : Set H4 := parentTarget s.delta P.ε τ
+f : ↑V → ↑(Stage T m) := fun u => Γ (parentQ ↑u)
+hf : IsOpenEmbedding f
+hδ : 0 < s.delta
+e : OpenPartialHomeomorph (↑(Stage T m)) H4 := SBase.chartFrom V ⋯ ⋯ f hf
+q : ℂ × ℂ
+hq : q ∈ parentPiece s.delta P.ε ∩ phaseWindow τ
+u : ↑V := (parentParams s.delta P.ε τ) ⟨q, hq⟩
+hu : f u = Γ q
+⊢ ↑(↑e ((fun q => (blockIn T m s.d ⋯ s.parent) (P.G q)) q)) = !₂[-q.1.im, q.1.re, q.2.re, q.2.im]
+'Poincare4D.ParentCollarLead.pcollParentHalfTargetR2_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

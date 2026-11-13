@@ -1,0 +1,16 @@
+import PCollHomeo
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+#check ContDiff.continuous_fderiv
+#check ContDiff.continuous_fderiv_apply
+#check ContDiffAt.eventually_contDiffAt
+#check HasFDerivAt.congr_of_eventuallyEq
+#check ContinuousLinearMap.inr_apply
+#check ContinuousLinearMap.IsInvertible
+#check norm_deriv_le_of_lipschitz
+#check HasFDerivAt.comp_hasDerivAt
+#check HasDerivAt.hasFDerivAt
+#check hasDerivAt_iff_hasFDerivAt
+#check ContinuousLinearMap.isInvertible_iff_isUnit
+#check ContDiffAt.eventually
+#check ContDiff.contDiffAt
+#check Poincare4D.ThreeStageSmoothAtlas.cda_complexMk
