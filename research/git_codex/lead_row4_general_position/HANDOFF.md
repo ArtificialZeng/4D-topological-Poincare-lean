@@ -1,3 +1,24 @@
+# Continuation 2 — regular deliverable
+
+GPLRegular probe 017 exit 0; official GPLRegular-001 launched.
+Equal-dimension Sard proved for countably many maps and one arbitrarily small regular value.
+Regular differences imply sheet spanning; native R34.TransverseAt bridge supplied with explicit same-chart derivative identifications.
+Compact regular fibers finite by inverse function theorem and compact discrete subtype.
+Combined theorem gives finite transverse incidences on every pair of compact pieces.
+Prior statement freeze untouched; all supported work uses native Mathlib and compatible GP-a/shell suppliers, no GP-b.
+
+---
+
+# Continuation 2 ACTIVE — 2026-11-14
+
+Claude leads; same boundaries and frozen statements. Previous delivery preserved below.
+Lead correction: equal-dimension Sard IS available in Mathlib.MeasureTheory.Function.Jacobian.
+GP-b is permanently excluded in this environment family (incompatible DifferentialGeometry objects); no retry or copies.
+Plan: regular translations and compact transverse fibers, native supported perturbations, exact target proofs where bounded, GPLAudit2 and receipts.
+No new official attempts yet.
+
+---
+
 # FINAL HANDOFF — LEAD-CX-GP-DESIGN
 
 Status: PARTIAL DELIVERY; STOPPED AT EXPLICIT BLOCKERS, 2026-11-14.
