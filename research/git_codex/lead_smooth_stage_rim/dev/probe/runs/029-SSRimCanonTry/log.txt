@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCanonTry.lean:122:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ)
+    (ThreeStageSmoothAtlas.childCoord s.count s.twist s.delta q)
+in the target expression
+  ↑(↑(crossingPatch C τ).half (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) =
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ)
+          (childCoord s.count s.twist s.delta q)))
+
+case hg
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ : ℝ
+F : E4 → E4 := fun y => expMap (ambientEquiv (childCoord s.count s.twist s.delta (ambientEquiv.symm (logMap y))))
+G : E4 → E4 :=
+  fun y =>
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ) (ambientEquiv.symm (logMap y))))
+hδ : 0 < s.delta
+p : ↑(ThreeStageSmoothAtlas.blockSrc none)
+q : ℂ × ℂ
+hq : q ∈ crossingSrc C τ
+hqp : C.Γ q = stageBlockMap T m (s.d + 1) ⋯ s.w none p
+he : ↑p = childCoord s.count s.twist s.delta q
+hv : ↑(↑(canonChart T m (s.d + 1) ⋯ s.w none) (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) = expMap (ambientEquiv ↑p)
+hwin : |2 * Real.pi * q.1.re - 2 * Real.pi * τ| < Real.pi
+⊢ ↑(↑(crossingPatch C τ).half (stageBlockMap T m (s.d + 1) ⋯ s.w none p)) =
+    expMap
+      (ambientEquiv
+        (ThreeStageSmoothAtlas.childInvJ s.count s.twist s.delta (2 * Real.pi * τ)
+          (childCoord s.count s.twist s.delta q)))
+
+exit=1 killed=None peak_rss_kb=4155248 secs=13 run=029-SSRimCanonTry

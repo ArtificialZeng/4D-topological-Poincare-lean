@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCompat.lean:134:4: error: Type mismatch
+  ContDiffAt.comp z ?m.121 hc
+has type
+  ContDiffAt ℝ ∞ (?m.119 ∘ fun z => z * ↑(Circle.exp (-θ))) z
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun z => Complex.log (z * ↑(Circle.exp (-θ)))) z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCompat.lean:136:2: error: Type mismatch: After simplification, term
+  ContDiffAt.add contDiffAt_const hi
+ has type
+  ContDiffAt ℝ ∞ (fun x => ?m.171 + (⇑Complex.imCLM ∘ fun z => Complex.log (z * ↑(Circle.exp (-θ)))) x) z
+but is expected to have type
+  ContDiffAt ℝ ∞ (argNear θ) z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCompat.lean:154:10: error: Application type mismatch: The argument
+  contDiffAt_argNear φ hy
+has type
+  ContDiffAt ℝ ∞ (argNear φ) ↑(Circle.exp (y.ofLp 3))
+but is expected to have type
+  ContDiffAt ℝ ∞ (HAdd.hAdd φ) (↑(Circle.exp (y.ofLp 3)) * ↑(Circle.exp (-φ))).arg
+in the application
+  ContDiffAt.comp y (contDiffAt_argNear φ hy)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCompat.lean:197:82: error: unsolved goals
+case «3»
+T : LevelTree
+m : ℕ
+B : StageBase T m
+s : SeamIndex T m
+C : SeamCollar B s
+τ θ υ φ : ℝ
+a b : GlobalSelfPlumbing.Ambient
+ha : a ∈ rimSrc C τ θ
+hb : b ∈ rimSrc C υ φ
+hab : C.Γ a = C.Γ b
+n : ℤ
+hn : b.1.re = a.1.re + ↑n
+hz : b.2 = a.2
+hi : b.1.im = a.1.im
+w✝ : ℤ
+h✝ : b.1.re = a.1.re + ↑w✝
+hf : forwardNormal s.delta b = forwardNormal s.delta a
+hev :
+  ↑(↑(rimChart C υ φ) (C.Γ a)) =
+    !₂[(SSLeafPow.pow23 (forwardNormal s.delta b)).re, b.1.re, (SSLeafPow.pow23 (forwardNormal s.delta b)).im,
+      argNear φ b.2]
+⊢ argNear φ a.2 = argNear φ (Complex.exp (↑(argNear θ a.2) * Complex.I))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_smooth_stage_rim/dev/probe/SSRimCompat.lean:207:48: warning: This simp argument is unused:
+  argNear_circle θ φ (rimSrc_normal_ne_zero C ha)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [angleShift, hf, hz, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4171632 secs=47 run=017-SSRimCompat
