@@ -8,6 +8,10 @@ import json, hashlib, pathlib, subprocess, sys, re
 task, lm, wt, rel, gate, summary = sys.argv[1:7]; triples = [a for a in sys.argv[7:] if not a.startswith('--superseded=')]
 # --superseded=M1,M2: receipts of modules whose source was REMOVED from source/ (renamed by the worker); never excuses a mismatch
 superseded = {m for a in sys.argv[7:] if a.startswith('--superseded=') for m in a.split('=', 1)[1].split(',') if m}
+# --exclude=M1,M2: modules whose official builds FAILED and which the worker abandoned (source kept as evidence); they must have only
+# failing receipts, are left out of the gate's imports, and no other worker module may import them
+excluded = {m for a in sys.argv[7:] if a.startswith('--exclude=') for m in a.split('=', 1)[1].split(',') if m}
+triples = [t for t in triples if not t.startswith('--exclude=')]
 here = pathlib.Path(__file__).resolve().parent
 D = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch') / task
 S = pathlib.Path(wt) / rel
@@ -22,6 +26,11 @@ bad = []
 for m, v in last.items():
     src = S / 'source' / (m + '.lean')
     if m in superseded and not src.exists(): print('SUPERSEDED (source removed):', m); continue
+    if m in excluded:
+        if any(x[0] == 0 for x in v): bad.append((m, 'excluded module has a passing receipt')); continue
+        if any(re.search(r'^import\s+' + re.escape(m) + r'\s*$', f.read_text(), re.M) for f in (S / 'source').glob('*.lean') if f.stem != m):
+            bad.append((m, 'excluded module is imported by another module')); continue
+        print('EXCLUDED (failed, abandoned):', m); continue
     if not (src.exists() and h(src) == v[-1][1] and v[-1][0] == 0): bad.append((m, [x[0] for x in v]))
 print('RECEIPTS:', {m: [x[0] for x in v] for m, v in last.items()}, 'BAD:', bad)
 def _strip_comments(t):  # forbidden tokens are searched in code only (block comments, docstrings and line comments removed)
@@ -44,7 +53,7 @@ print('LINES:', subprocess.run('cat ' + str(S / 'source') + '/*.lean | wc -l', s
 HM = pathlib.Path('/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_handle_model')
 fr = subprocess.run(['shasum', '-a', '256', '-c', 'TARGET_FREEZE.sha256'], cwd=HM, capture_output=True, text=True)
 print('HANDLE MODEL FREEZE:', 'OK' if fr.returncode == 0 else fr.stdout[-300:])
-g = subprocess.run(['python3', str(here / 'mkgate.py'), str(S), gate, str(S / 'environment/environment.json')] + triples, capture_output=True, text=True)
+g = subprocess.run(['python3', str(here / 'mkgate.py'), str(S), gate, str(S / 'environment/environment.json')] + triples + [x for m in sorted(excluded) for x in ('--exclude', m)], capture_output=True, text=True)
 out = '\n'.join(l for l in (g.stdout + g.stderr).splitlines() if re.search(r'ACCEPT|WORKER_MODULES|_PASS|exit_code|error|does not|Missing|Nonstandard|Unsafe', l))
 print('GATE:\n' + out[-1500:])
 if g.returncode != 0 or bad or tok.strip():

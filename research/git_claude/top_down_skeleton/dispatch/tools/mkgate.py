@@ -11,7 +11,7 @@ the three standard axioms, and the optional consumptions hold; then runs the off
 import json, pathlib, subprocess, sys, re
 args = sys.argv[1:]
 worker = pathlib.Path(args[0]); gate = args[1]; base = pathlib.Path(args[2]); rest = args[3:]
-ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1}
+ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1, '--exclude': 1}
 triples = []
 _i = 0
 while _i < len(rest):  # option arguments (e.g. an --expect type with colons) are never triples
@@ -31,7 +31,8 @@ e['lean'] = b['lean']
 e['LEAN_PATH'] = ':'.join([str(scope / 'objects'), str(worker / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')])  # worker objects FIRST: a same-named module elsewhere must not shadow the worker's
 e['worker_scope'] = str(worker)
 (scope / 'environment/environment.json').write_text(json.dumps(e, indent=1) + '\n')
-mods = sorted(p.stem for p in (worker / 'source').glob('*.lean'))
+excl = {rest[i + 1] for i in range(len(rest) - 1) if rest[i] == '--exclude'}
+mods = sorted(p.stem for p in (worker / 'source').glob('*.lean') if p.stem not in excl)
 tmods = sorted({t.split(':')[2] for t in triples})
 proof_mods = [m for m in mods if not m.lower().startswith(('audit', 'gate'))]
 imports = '\n'.join('import ' + m for m in proof_mods)
