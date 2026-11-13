@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_review_rows34/dev/probe/ReviewChecks.lean:13:29: error: unsolved goals
+case mk.mk
+T : LevelTree
+m : ℕ
+block✝¹ : (d : Fin (m + 1)) → (v : Fin (T.width ↑d)) → PlacementContract.BlockSpine (T.sign (↑d) v)
+edge✝¹ :
+  (d : Fin m) →
+    (a : FiniteBranchingPlumbingTower.PortIndex T ↑d) →
+      C(↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a))),
+        ↑(PlacementContract.PositiveBoundary (T.sign (↑d) a.fst)))
+edge_eq✝¹ :
+  ∀ (d : Fin m) (a : FiniteBranchingPlumbingTower.PortIndex T ↑d)
+    (z : ↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a)))),
+    ↑((edge✝¹ d a) z) = (generatorCircle T (↑d) a) z
+block✝ : (d : Fin (m + 1)) → (v : Fin (T.width ↑d)) → PlacementContract.BlockSpine (T.sign (↑d) v)
+edge✝ :
+  (d : Fin m) →
+    (a : FiniteBranchingPlumbingTower.PortIndex T ↑d) →
+      C(↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a))),
+        ↑(PlacementContract.PositiveBoundary (T.sign (↑d) a.fst)))
+edge_eq✝ :
+  ∀ (d : Fin m) (a : FiniteBranchingPlumbingTower.PortIndex T ↑d)
+    (z : ↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a)))),
+    ↑((edge✝ d a) z) = (generatorCircle T (↑d) a) z
+hb :
+  ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)),
+    (carriedSpines T m).block d v = BlockSpineInstances.blockSpine (T.sign (↑d) v)
+hblock : block✝¹ = (carriedSpines T m).block
+hedge : edge✝¹ = (carriedSpines T m).edge
+⊢ (carriedSpines T m).block = block✝ ∧ (carriedSpines T m).edge = edge✝
+
+exit=1 killed=None peak_rss_kb=4066736 secs=12 run=004-ReviewChecks
