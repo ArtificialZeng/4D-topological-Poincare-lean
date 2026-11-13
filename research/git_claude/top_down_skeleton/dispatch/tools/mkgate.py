@@ -11,7 +11,13 @@ the three standard axioms, and the optional consumptions hold; then runs the off
 import json, pathlib, subprocess, sys, re
 args = sys.argv[1:]
 worker = pathlib.Path(args[0]); gate = args[1]; base = pathlib.Path(args[2]); rest = args[3:]
-triples = [a for a in rest if not a.startswith('--') and a.count(':') == 2]
+ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1}
+triples = []
+_i = 0
+while _i < len(rest):  # option arguments (e.g. an --expect type with colons) are never triples
+    if rest[_i] in ARITY: _i += 1 + ARITY[rest[_i]]; continue
+    if rest[_i].count(':') == 2: triples.append(rest[_i])
+    _i += 1
 consume = []
 i = 0
 while i < len(rest):
