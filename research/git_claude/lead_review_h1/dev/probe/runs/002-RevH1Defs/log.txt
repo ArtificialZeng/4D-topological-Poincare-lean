@@ -1,0 +1,17 @@
+@Section10Skeleton.W : {P : Type} → [inst : TopologicalSpace P] → TopologicalSpace.Opens P → Set (P × ↑unitInterval)
+@[reducible] def Poincare4D.Section10Skeleton.W : {P : Type} →
+  [inst : TopologicalSpace P] → TopologicalSpace.Opens P → Set (P × ↑unitInterval) :=
+fun {P} [TopologicalSpace P] U => ProperCobordism.CappedCylinder ↑U
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_h1/dev/probe/RevH1Defs.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `Section10Skeleton.nativeModel`
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+
+exit=1 killed=None peak_rss_kb=4249472 secs=15 run=002-RevH1Defs
