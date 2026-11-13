@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2EmbMain.lean:56:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  jDiskInv neg c (jDisk neg c ↑y)
+in the target expression
+  jDisk neg c ↑y ∈ jDiskInv neg c ⁻¹' (V ∩ {y | jPolarOK neg y})
+
+case mp
+n : ℕ
+sign : Fin n → Bool
+a : FiniteKinkPorts.Label n
+neg : Bool := sign a.1
+c : GlobalSelfPlumbing.Plane := FiniteKinkPorts.center a
+hc : Continuous (polarDisk sign a)
+hi : Function.Injective (polarDisk sign a)
+U : Set ↑(PolarHalf (sign a.1))
+hU : IsOpen U
+V : Set (ℂ × ℂ)
+hV : IsOpen V
+hVU : Subtype.val ⁻¹' V = U
+W : Set Ambient := jDiskDom c ∩ jDiskInv neg c ⁻¹' (V ∩ {y | jPolarOK neg y})
+hci : ContinuousOn (jDiskInv neg c) (jDiskDom c)
+hW : IsOpen W
+y : ↑(PolarHalf (sign a.1))
+hy : y ∈ U
+⊢ jDisk neg c ↑y ∈ jDiskInv neg c ⁻¹' (V ∩ {y | jPolarOK neg y})
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2EmbMain.lean:60:33: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  x.property.right.right
+has type `Real.le✝ ‖(↑x).2‖ normalRadius` which is not a one-constructor inductive type.
+
+exit=1 killed=None peak_rss_kb=4152192 secs=11 run=080-PCA2EmbMain
