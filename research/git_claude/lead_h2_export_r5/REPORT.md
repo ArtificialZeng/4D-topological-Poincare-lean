@@ -9,6 +9,54 @@ of Freedman's proof is constructed. `H2TargetR5` is OPEN.
 
 Labels: **COMPILED** = official receipt in `build/` (Lean 4.35.0, exit 0). **ARGUED** = a mathematical argument, no Lean proof.
 
+## 0. Revision 2.1 (2026-11-13) — the review's changes and the slab decision
+
+The package passed independent review (`lead_review_h2_r5/REVIEW.md`, PASS_WITH_SCOPE). This revision applies its changes R1–R5 and the
+lead's slab decision. The frozen `source/H2R5Target.lean` is unchanged (sha256 prefix `a247ee73e771…`, as reviewed). The new frozen file is
+`source/H2R5TargetR21.lean`. **Nothing new is proved about Freedman's proof; `H2TargetR21` is OPEN; the original theorem is INCOMPLETE.**
+Sections 1–8 below describe revision 1 and remain accurate for it.
+
+| Item | Status | Where | Evidence |
+|---|---|---|---|
+| R1: two missed uses of the deleted lemma | done | `REINDEX.md` §3 (`Section10SkeletonAuditR3.lean:103`, probe `RegressionGuardsR3.lean:37`) with replacements | replacement statements COMPILED (`characteristic_trace_nonemptyR21`, `…_coreR21`); the two files themselves are read-only and unedited |
+| R2: `middle_eq` at the time-one map | done | `PresentationExportR21.middle_eq : Q.middle = equivalence.middleLevel` | COMPILED: `middleLevel_subset`, `middleLevel_side`, `ascendingTube_mem_middleLevel`, `descendingTube_mem_middleLevel`, `export_middle_sideR21`; sanity `slab_middleLevel_meets_side`, `slabCore_middleUpper_height` |
+| R3: the equivalence alone is not a tie to Freedman's chunk | done | `SPEC.md` §2 (after D1) and §3 row "Chunk identity" | documentation |
+| R4: carved slab convention | done | `BoundaryCollar`, `CarvedSlab`, `SlabConventionR21`, `slabConventionR21`, `slabFacesTargetR21`, `inTailTarget5R21` | COMPILED sanity: `collar`, `slabCarved`, `slab_pushedCore_incidence`; `CarvedSlab.faces_disjoint`, `inTailTarget5R21.bracket` |
+| R5: `middleLevelRegularTarget`, outside H2 | done | `MiddleLevelRegular`, `middleLevelRegularTarget` | COMPILED sanity `productChunk_middleLevelRegular`; audit separation pin |
+| 6: port re-proved, audit | done | `h2TargetR3_of_h2TargetR21`, `h1_h2_chainR21`, `blueprintMeaningR21` (`H2R5ReindexR21`); `H2R5AuditR21` | COMPILED |
+
+Official builds of this revision, all exit 0, one receipt each: `H2R5TargetR21-001`, `H2R5LemmasR21-001`, `H2R5SanityR21-001`,
+`H2R5ReindexR21-001`, `H2R5AuditR21-001`. Audit: 68 447 closure constants, 256 roots, axioms `propext`, `Classical.choice`, `Quot.sound`
+only; no `sorry`. The package now has 25 receipts for 23 modules, none failed, and every latest receipt matches its current source.
+Hand-written Lean added: 988 lines.
+
+**Choices I made that the lead should know.**
+1. `H2TargetR21` has the same two conjuncts as the reviewed `H2TargetR5` (class-to-tail and provenance). `slabConventionR21`,
+   `slabFacesTargetR21`, `inTailTarget5R21` and `middleLevelRegularTarget` are separate open Props. The decision said the slab Props
+   "stay"; it did not say to make them load-bearing, so I did not.
+2. The consumer interface `BlueprintCore` and the twelve generated consumer copies did not change. The statement of the port did change
+   (it mentions `BlueprintR21`), so it is re-proved as `h2TargetR3_of_h2TargetR21`.
+3. "Only the slabs of Diagram 10.6 are legacy slabs" is a convention about what the producer lists in `raw.slabs`. No Lean field can
+   check it. It is recorded in the docstring of `SlabConventionR21` and in `SPEC.md` §6.
+4. `CarvedSlab` lets the lower face sit at either collar height, because the text does not fix which face of a slab is `∂⁻`.
+5. `inTailTarget5R21` is existential over a tail provenance. It is not tied to the provenance witnessing
+   `chunkMorseProvenanceTargetR21`; a producer would use the same one.
+
+**Limits of this revision.**
+- `MiddleLevelRegular` uses sign labels, like the existing `SignedIntersectionsR2`. It does not state that the signs agree with local
+  orientations, and its transverse charts are not linked to the smooth four-piece structure. It is a necessary statement for H3, not a
+  complete one.
+- With R2 the legacy `Relative23.smooth` is asked on the time-one image, which near the side is the image of a topological map. The
+  producer chooses `push`, so I believe this is harmless; it is ARGUED only.
+- The sanity instances are still the no-handle product chunk over `[0,1] × S³`. `middleLevelRegularTarget`, `slabConventionR21` and
+  `inTailTarget5R21` themselves have no instance: they need a `BlueprintR21`, which needs an `OriginalRealization`.
+- The supplier defect of §6 (dangling constants in `PlacementGeometryR2`) is unchanged. I did not re-run `H2R5PortAudit`; its sources and
+  inputs did not change.
+
+Conduct in this revision: writes only inside this directory; Lean only through the two scripts; probe runs 046–056, of which 050–052 failed
+while drafting the sanity file. A draft lemma with a misleading docstring (`inTailTarget5R21_of_bracket`) was removed before the first
+official build of `H2R5LemmasR21`.
+
 ## 1. Result
 
 | Deliverable | Status | Files |

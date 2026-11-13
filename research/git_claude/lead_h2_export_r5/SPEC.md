@@ -3,6 +3,9 @@
 LEAD-CL-H2-EXPORT-R5, author Claude (Fable 5.2), 2026-11-13. **The original theorem is INCOMPLETE.** This is a design: definitions and
 frozen statements. Nothing here constructs a chunk, a blueprint or an export of Freedman's proof.
 
+**Revision 2.1 (2026-11-13).** The frozen file of revision 1, `source/H2R5Target.lean`, is unchanged. `source/H2R5TargetR21.lean`
+supersedes its export, blueprint and targets. The changes are marked "R2.1" below and collected in §6.
+
 Notation. `F:n` is line n of `research/sources/freedman1982.txt` (OCR). `T` is `source/H2R5Target.lean`. `W U` is the capped cylinder
 `P × [0,1) ∪ U × {1}`. Freedman's `V`, `V'` are the two physical ends (bottom `P × {0}` and top `U × {1}`). Diagrams 10.4–10.8 are absent
 from the OCR, so every statement about them is ARGUED from the surrounding text.
@@ -47,6 +50,13 @@ inside `W U`, so `final` can be a smooth immersion at every point (ARGUED). The 
 material removed by the chamfer. `CollarSlabEquivalence` (T) states this explicitly: an isotopy `push` of closed embeddings inside
 `Z.carrier`, from `final` to a homeomorphism of triads onto `Z`, which never moves a handle cell.
 
+**What the equivalence does not say (review R3).** `CollarSlabEquivalence` alone does not tie the core to Freedman's chunk. Every core is
+equivalent to the triad it carries, by the stationary isotopy (COMPILED `trivialEquivalence`; reviewer's `equivalence_always`). The legacy
+`Blueprint` leaves `z i`, `B i`, `X i` free apart from `B_in` and `X_closed_carving`. So "chunk identity up to collar/slab" means: the
+legacy chunk is whatever the producer chose, up to a collar. It is not the statement that the chunk is `W_n \ W_{n+k} ∪ slabs`. The only
+ties to Freedman's chunks are the class-to-tail comparison (`classToTailTargetR21`) and the provenance target
+(`chunkMorseProvenanceTargetR21`, through `ChunkTailProvenanceR21`). `inTailTarget5R21` adds the index link when it is assumed.
+
 **D2. The legacy triad is the opened chunk.** At time one, `push` is injective, so `Z.lower` and `Z.upper` are disjoint and `Z.side` is the
 image of the triad's side (COMPILED `CollarSlabEquivalence.faces_disjoint`). This is the "nonempty side" convention of the legacy
 `RelTriad` (`boundary = lower ∪ side ∪ upper`, `side ≃ edge × [0,1]`). The legacy `raw : Blueprint` is chosen by the H2 producer, so the
@@ -85,12 +95,12 @@ canonical realization, as in R3 and R4. The equivalence is stationary on `handle
 | Freedman | Lean (T) | R5.1 fields read | Status |
 |---|---|---|---|
 | Chunk `B_i` or `X_i` as a compact piece of `W` | `CanonicalPresentationR5.final`, `final_embedding`; `carrier = range final` | `compact` | core only (D1) |
-| Chunk identity | `CollarSlabEquivalence.carrier_eq`, `push_in`, `push_zero`, `push_embedding` | — | up to collar/slab |
+| Chunk identity | `CollarSlabEquivalence.carrier_eq`, `push_in`, `push_zero`, `push_embedding` | — | up to collar/slab; always inhabitable at `C.imageTriad`, so by itself no tie to Freedman's chunk (see D1) |
 | `∂⁻`, `∂⁺` (Spec 2) | `lower_eq`, `upper_eq` at time one of `push` | `faces.lower`, `faces.upper`, `lowerCollar`, `upperCollar` | up to collar/slab |
 | Vertical side, product with `I` (Spec 2, F:3584) | `side_eq`, `side_chart_eq` | `sides.side`, `sides.product`, `product_bottom` | up to collar/slab; coordinates literal at time one |
 | 2- and 3-handles (Spec 3, 4) | `twoTrace`, `threeTrace` (definitions) | `filtration.twoLayer.cells`, `threeLayer.cells`, `threeLayer.inclusion` | literal |
 | Handles stay put under the collar | `push_fixed` on `handleSupport` | `OneTriad51.twoTrace`, `threeTrace` | literal |
-| Middle level | `PresentationExportR5.middle_eq` to `middleUpper` | `filtration.middleFaces.upper` | literal |
+| Middle level | R2.1: `PresentationExportR21.middle_eq` to `equivalence.middleLevel` (time-one image of the characteristic middle face). Revision 1 used `middleUpper` (the core's level). | `filtration.middleFaces.upper`, `threeLayer.inclusion` | at time one; literal on the handle cells and marks |
 | Ascending and descending spheres, tubes | `ascending_eq`, `descending_eq`, `ascending_tube_eq`, `descending_tube_eq` | `marks.ascending`, `marks.descending` | literal |
 | Boundary map = intersection with ascending spheres (F:3680) | `incidence_eq`, `reindexedIncidenceR5`, `PresentationExportR5.boundary` | `OneTriad51.boundary` (= `incidence homology`) | literal |
 | Zero boundary map on B (Spec 3) | legacy `Blueprint.B_boundary_zero` with `incidence_eq` | `homology` | literal |
@@ -107,6 +117,8 @@ R5.1 fields that the export does not read: `sideCollar`, `sideCollars`, `horizon
 `boundary_eq`, the off-corner smoothness of cells and attaching maps. They constrain the triad; no ambient statement uses them yet.
 
 ## 4. Open Props and their risk
+
+(Revision 1 table. After the slab decision the two "at risk" rows are superseded: see the table at the end of §6.)
 
 | Prop | In `H2TargetR5` | Risk | Reason |
 |---|---|---|---|
@@ -127,3 +139,50 @@ R5.1 fields that the export does not read: `sideCollar`, `sideCollars`, `horizon
   characteristic middle face has a crease along the feet of the three-handles; the smooth model is the regular level `{height = cuts 1}`.
   No statement here relates the two.
 - `H2TargetR5` is necessary only. Spec 0, 1, 5 and the slab identities are not stated.
+
+## 6. Revision 2.1
+
+**R2. Middle level at time one.** In revision 1 the legacy middle level was the core's (`middleUpper`), so it stopped at collar distance
+from the side of the chunk (reviewer's `middle_in_core`). Now `Q.middle = equivalence.middleLevel`, the image of the characteristic middle
+face under the time-one map. It lies in the chunk (`middleLevel_subset`), meets the side of the chunk wherever the middle face meets the
+middle side (`middleLevel_side`), and still contains every marked tube at its literal position, because `push_fixed` covers the handle
+cells (`ascendingTube_mem_middleLevel`, `descendingTube_mem_middleLevel`). All COMPILED. Marks and incidence equations are unchanged.
+New small risk: the legacy `Relative23.smooth` now asks for smooth charts on a set that is the image of a topological map near the side.
+The producer chooses `push`, so this is believed harmless (ARGUED).
+
+**R4. Slab convention (lead decision, ADOPTED).** Freedman: slabs are relative collars along the boundary, "whether stuck on or carved
+out" (F:3589).
+- One collar of `∂W` of width two is fixed for the blueprint: `BoundaryCollar U`, an embedding of `(P ⊕ U) × [0,2]` into `W U` that is
+  `bottom` and `top` at height zero.
+- Every legacy slab is carved from it: `CarvedSlab K Z` says `Z.carrier = K.map (base × [lo,hi])` with `base` compact, the two faces at
+  the collar heights `lo` and `hi` (either order), and the side a union of collar lines (Spec 1). `slabConventionR21 B` asks this for
+  every `raw.slabs i s` with one common collar.
+- The H1 tails are not moved; `W U` is not reparametrized. A piece adjacent to a slab is pushed off along the collar coordinate.
+- Only the slabs of Diagram 10.6 are legacy slabs. The slabs of Diagrams 10.7 and 10.8 (inside `Y⁺` and `Q⁺`) are part of the B and X
+  cores and are not listed in `raw.slabs`. This sentence is a convention about what the producer puts in `raw.slabs`; no Lean field can
+  check it.
+- Consequences: `slabFacesTargetR21` stays (a pushed-off neighbour meets a slab only in a face or side). The literal `inTailTarget5` is
+  false: the away-from-infinity slab of `Y⁺` lies outside `W_n`. It is restated as `inTailTarget5R21`: some tail provenance has
+  `low i ≤ tailIndex i ≤ high i`.
+- Sanity (COMPILED, `H2R5SanityR21`): a collar of the product `W ⊤`; the slab `P × [0,1/4]` is a `CarvedSlab`; the core pushed off to
+  `P × [1/4,1/2]` meets it only in `slab.upper ∩ core.lower`.
+
+**R5. Middle level versus regular level (for H3).** `middleLevelRegularTarget B` is an open Prop outside `H2TargetR21`. For every B and X
+triad it asks: the regular level `final '' {height = cuts 1}` is a smooth four-piece of `W U`; the triad's own `middle_transport` is an
+isotopy of closed embeddings of the characteristic middle face, from the regular level to the characteristic level; in the regular level
+the transported attaching sphere `k` and belt sphere `j` meet in finitely many standard transverse points; and the canonical incidence
+coefficient is the signed count (F:3680–3682). Caveats: the signs are labels, as in the existing `SignedIntersectionsR2`; their agreement
+with orientations is not stated. The smooth four-piece and the transverse charts are not linked to each other. Sanity: the product chunk
+satisfies the topological part (`productChunk_middleLevelRegular`, COMPILED; it has no handles, so no intersection point).
+
+**Open Props, revision 2.1.**
+
+| Prop | In `H2TargetR21` | Risk |
+|---|---|---|
+| `chunkExportTargetR21` (through `BlueprintR21`) | yes | medium, as before |
+| `classToTailTargetR21` | yes | low–medium, as before |
+| `chunkMorseProvenanceTargetR21` | yes | low, as before |
+| `slabConventionR21` | no | low once leaf A2 is done this way; it is a convention |
+| `slabFacesTargetR21` | no | medium; depends on Spec 0 (Diagram 10.6 missing) |
+| `inTailTarget5R21` | no | low under the carved convention (ARGUED) |
+| `middleLevelRegularTarget` | no | medium; an R5.1 supplier fact that nobody has proved, needed by H3 |

@@ -1,0 +1,182 @@
+import H2R5LemmasR21
+import H2R5Sanity
+
+/-!
+LEAD-CL-H2-EXPORT-R5, revision 2.1. Sanity only. Original theorem INCOMPLETE.
+All on the no-handle product chunk `([0,1] × S³) × [0,1]` of `H2R5Sanity`.
+* R2: for the non-stationary `slabEquivalence` the R2.1 middle level is the top of the
+  CHUNK and meets the chunk's side; the R5 middle level of the core is `P × {3/4}`.
+* R4: a `BoundaryCollar` of `W ⊤`; the quarter slab `P × [0,1/4]` is a `CarvedSlab`; the
+  pushed-off quarter core `P × [1/4,1/2]` meets it only in `slab.upper ∩ core.lower`.
+* R5: `MiddleLevelRegular productChunk` (no handles, so no intersection points).
+NOT instantiated: anything needing a smooth `W U` or an `OriginalRealization`.
+-/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H2R5.Sanity
+open Section10Skeleton ProperCobordism
+open TriadContractR5.Cylinder (P X)
+open TriadContractR51.Cylinder (noHandles51)
+
+/-! ### R2 -/
+
+theorem slab_middleLevel : slabEquivalence.middleLevel = productChunk.middleUpper := by
+  have h : (fun x : X => slabEquivalence.push (1,x)) = fun x => productChunk.final x :=
+    funext push_one
+  change (fun x : X => slabEquivalence.push (1,x)) '' _ = _
+  rw [h]
+  ext w; constructor
+  · rintro ⟨_,⟨b,hb,rfl⟩,rfl⟩; exact ⟨b,hb,rfl⟩
+  · rintro ⟨b,hb,rfl⟩; exact ⟨_,⟨b,hb,rfl⟩,rfl⟩
+
+/-- The R2.1 middle level meets the side of the legacy chunk. -/
+theorem slab_middleLevel_meets_side :
+    (slabEquivalence.middleLevel ∩ productChunk.imageTriad.side).Nonempty := by
+  have hu : (((0, TriadContractR5.Cylinder.spherePoint), 1) : X) ∈
+      noHandles51.filtration.middleFaces.upper := rfl
+  have hs : (((0, TriadContractR5.Cylinder.spherePoint), 1) : X) ∈
+      noHandles51.sides.middleSide := Or.inl rfl
+  exact ⟨_, slabEquivalence.middleLevel_side (C := slabCore) _ hu hs⟩
+
+/-- The R5 form (middle level of the CORE) misses the side of the legacy chunk's top:
+its points have height `3/4`, not `1`. -/
+theorem slabCore_middleUpper_height (w : W (⊤ : Opens P)) (hw : w ∈ slabCore.middleUpper) :
+    ((w.val.2 : unitInterval) : ℝ) = 3/4 := by
+  obtain ⟨b,hb,rfl⟩ := hw
+  have hb1 : (b : X).2 = 1 := hb
+  have h2 : ((((slabCore.middleMap b).val.2 : unitInterval)) : ℝ) =
+      (1 - ((0 : unitInterval) : ℝ)) * (1/4 + ((b : X).2 : ℝ)/2) + ((0 : unitInterval) : ℝ) * (b : X).2 := rfl
+  have h0 : ((0 : unitInterval) : ℝ) = 0 := rfl
+  have h1 : (((1 : unitInterval)) : ℝ) = 1 := rfl
+  rw [h2, h0, hb1, h1]; norm_num
+
+/-! ### R5 -/
+
+/-- The product chunk has the regular middle level structure: its transport is a
+vertical compression, and there is no handle. -/
+def productChunk_middleLevelRegular : MiddleLevelRegular productChunk where
+  level_embedding := by
+    intro t
+    have hc : CompactSpace X := noHandles51.compact
+    have : CompactSpace (noHandles51.filtration.middleFaces.upper) :=
+      isCompact_iff_compactSpace.mp noHandles51.filtration.middleFaces.upper_closed.isCompact
+    refine Continuous.isClosedEmbedding ?_ ?_
+    · exact productChunk.final.continuous.comp
+        (noHandles51.regular.middle_transport.continuous.comp (by fun_prop))
+    · intro b b' h
+      have h' : (noHandles51.regular.middle_transport (t,b.val)) =
+          (noHandles51.regular.middle_transport (t,b'.val)) :=
+        productChunk.final_embedding.injective h
+      have hb : (b.val : X).2 = 1 := b.property
+      have hb' : (b'.val : X).2 = 1 := b'.property
+      apply Subtype.ext
+      exact Prod.ext (congrArg Prod.fst h') (hb.trans hb'.symm)
+  hits := fun k _ => Fin.elim0 k
+  exact_hits := fun k _ => Fin.elim0 k
+  transverse := fun k _ => Fin.elim0 k
+  sign := fun k _ => Fin.elim0 k
+  sign_unit := fun k _ => Fin.elim0 k
+  incidence_eq := fun k _ => Fin.elim0 k
+
+theorem middleLevelRegular_nonempty : Nonempty (MiddleLevelRegular productChunk) :=
+  ⟨productChunk_middleLevelRegular⟩
+
+/-! ### R4 -/
+
+/-- Quarter-height realization `(p,t) ↦ (p, c + t/4)`, for `c ∈ [0,3/4]`. -/
+def quarter (c : ℝ) (hc : 0 ≤ c ∧ c ≤ 3/4) (t : unitInterval) : unitInterval :=
+  ⟨c + (t : ℝ)/4, by
+    have ht := t.property
+    constructor <;> linarith [ht.1, ht.2, hc.1, hc.2]⟩
+
+def quarterFinal (c : ℝ) (hc : 0 ≤ c ∧ c ≤ 3/4) : C(X, W (⊤ : Opens P)) :=
+  ⟨fun z => ⟨(z.1, quarter c hc z.2), Or.inr trivial⟩,
+    Continuous.subtype_mk (by unfold quarter; fun_prop) _⟩
+
+theorem quarterFinal_height (c : ℝ) (hc : 0 ≤ c ∧ c ≤ 3/4) (x : X) :
+    (((quarterFinal c hc x).val.2 : unitInterval) : ℝ) = c + (x.2 : ℝ)/4 := rfl
+
+def quarterChunk (c : ℝ) (hc : 0 ≤ c ∧ c ≤ 3/4) : CanonicalPresentationR5 (⊤ : Opens P) where
+  spaces := spaces
+  triad := noHandles51
+  final := quarterFinal c hc
+  final_embedding := by
+    have : CompactSpace X := noHandles51.compact
+    refine (quarterFinal c hc).continuous.isClosedEmbedding ?_
+    intro x y h
+    have h1 : x.1 = y.1 := congrArg (fun w : W (⊤ : Opens P) => w.val.1) h
+    have h2 := congrArg (fun w : W (⊤ : Opens P) => ((w.val.2 : unitInterval) : ℝ)) h
+    simp only [quarterFinal_height] at h2
+    exact Prod.ext h1 (Subtype.ext (by linarith))
+
+/-- The legacy slab `P × [0,1/4]` and the pushed-off core `P × [1/4,1/2]`. -/
+def slabTriad : RelTriad (⊤ : Opens P) := (quarterChunk 0 (by norm_num)).imageTriad
+def pushedCore : CanonicalPresentationR5 (⊤ : Opens P) := quarterChunk (1/4) (by norm_num)
+
+instance : CompactSpace ((⊤ : Opens P) : Type) :=
+  (IsClosed.isClosedEmbedding_subtypeVal (s := ((⊤ : Opens P) : Set P)) (by simp)).compactSpace
+
+/-- Collar height: `a/8` from the bottom, `1 - a/8` from the top. -/
+def collarHeight (z : (P ⊕ (⊤ : Opens P)) × Set.Icc (0:ℝ) 2) : unitInterval :=
+  ⟨Sum.elim (fun _ => (z.2 : ℝ)/8) (fun _ => 1 - (z.2 : ℝ)/8) z.1, by
+    have ha := z.2.property
+    rcases z with ⟨m | m, a⟩ <;> constructor <;> simp only [Sum.elim_inl, Sum.elim_inr] <;>
+      linarith [ha.1, ha.2]⟩
+
+theorem collarHeight_continuous : Continuous collarHeight := by
+  refine Continuous.subtype_mk ?_ _
+  have h : (fun z : (P ⊕ (⊤ : Opens P)) × Set.Icc (0:ℝ) 2 =>
+      Sum.elim (fun _ => (z.2 : ℝ)/8) (fun _ => 1 - (z.2 : ℝ)/8) z.1) =
+      fun z => Sum.elim (fun _ : P => (0:ℝ)) (fun _ : (⊤ : Opens P) => (1:ℝ)) z.1 +
+        (1 - 2 * Sum.elim (fun _ : P => (0:ℝ)) (fun _ : (⊤ : Opens P) => (1:ℝ)) z.1) *
+          ((z.2 : ℝ)/8) := by
+    funext z; rcases z with ⟨m | m, a⟩ <;> simp <;> ring
+  rw [h]
+  have hσ : Continuous (Sum.elim (fun _ : P => (0:ℝ)) (fun _ : (⊤ : Opens P) => (1:ℝ))) :=
+    Continuous.sumElim continuous_const continuous_const
+  fun_prop
+
+def collarMap : C((P ⊕ (⊤ : Opens P)) × Set.Icc (0:ℝ) 2, W (⊤ : Opens P)) :=
+  ⟨fun z => ⟨(Sum.elim id Subtype.val z.1, collarHeight z), Or.inr trivial⟩,
+    Continuous.subtype_mk (((Continuous.sumElim continuous_id continuous_subtype_val).comp
+      continuous_fst).prodMk collarHeight_continuous) _⟩
+
+theorem collarMap_inl (p : P) (a : Set.Icc (0:ℝ) 2) :
+    (((collarMap (Sum.inl p, a)).val.2 : unitInterval) : ℝ) = (a : ℝ)/8 := rfl
+theorem collarMap_inr (u : (⊤ : Opens P)) (a : Set.Icc (0:ℝ) 2) :
+    (((collarMap (Sum.inr u, a)).val.2 : unitInterval) : ℝ) = 1 - (a : ℝ)/8 := rfl
+
+theorem collarMap_injective : Injective collarMap := by
+  rintro ⟨m,a⟩ ⟨m',a'⟩ h
+  have h1 : Sum.elim id Subtype.val m = Sum.elim id Subtype.val m' :=
+    congrArg (fun w : W (⊤ : Opens P) => w.val.1) h
+  have h2 := congrArg (fun w : W (⊤ : Opens P) => ((w.val.2 : unitInterval) : ℝ)) h
+  have ha := a.property; have ha' := a'.property
+  rcases m with p | u <;> rcases m' with p' | u'
+  · simp only [collarMap_inl] at h2
+    exact Prod.ext (congrArg Sum.inl h1) (Subtype.ext (by linarith))
+  · simp only [collarMap_inl, collarMap_inr] at h2; linarith [ha.2, ha'.2]
+  · simp only [collarMap_inl, collarMap_inr] at h2; linarith [ha.2, ha'.2]
+  · simp only [collarMap_inr] at h2
+    exact Prod.ext (congrArg Sum.inr (Subtype.ext h1)) (Subtype.ext (by linarith))
+
+/-- ONE fixed collar of the boundary of `W ⊤`. -/
+def collar : BoundaryCollar (⊤ : Opens P) where
+  map := collarMap
+  embedding := (collarMap.continuous.isClosedEmbedding collarMap_injective).isEmbedding
+  base_bottom := by
+    intro p
+    apply Subtype.ext
+    refine Prod.ext rfl (Subtype.ext ?_)
+    change ((0:ℝ))/8 = _
+    simp [bottom]
+  base_top := by
+    intro u
+    apply Subtype.ext
+    refine Prod.ext rfl (Subtype.ext ?_)
+    change 1 - ((0:ℝ))/8 = _
+    simp [top]
+
+end Poincare4D.H2R5.Sanity

@@ -4,6 +4,10 @@ LEAD-CL-H2-EXPORT-R5. **The original theorem is INCOMPLETE. Every leaf below is 
 of Lean lines: S under 150, M 150–500, L 500–1500, XL over 1500. "Weaker prover" means a worker model can attempt the leaf from a frozen
 statement without design decisions. Freedman line numbers `F:n` as in SPEC.md.
 
+> **Revision 2.1.** The root is now `H2TargetR21 R` (same shape, names with `R21`). Leaf A2 is DECIDED (carved slabs in one fixed
+> collar, lead decision R4). A new leaf F1 is added for `middleLevelRegularTarget`, which is outside the root and feeds H3. See the
+> section "Revision 2.1" at the end. The tree and table below are otherwise unchanged.
+
 ## Root
 
 ```
@@ -79,3 +83,16 @@ Total estimate: about 9 000–14 000 lines, of which roughly 3 000 are suitable 
 - If the relative Morse function of B2 cannot be taken equal to the triad's `regular.height`, `ChunkMorse` must refer to a second function.
 - If the core cannot be made smooth at the opened junction inside `W U`, `SmoothRealizationR5` must be restricted to the complement of the
   edges `side ∩ (lower ∪ upper)`.
+
+## Revision 2.1
+
+| Leaf | Statement (informal) | Source | Size | Weaker prover | Remarks |
+|---|---|---|---|---|---|
+| A2 (decided) | Fix one collar `BoundaryCollar U` of width two from H1 data. Realize every slab of Diagram 10.6 as a `CarvedSlab`; realize "stuck on" by carving and pushing the neighbour off along the collar. Slabs of Diagrams 10.7, 10.8 go into the cores. Output: `slabConventionR21`. | F:3586–3592; review Q4 | L | partly | A2a: the collar exists (collar neighbourhood theorem for `∂W U`, M, weaker prover yes if the capped charts give it). A2b: the push-off map, identity outside the collar (M, yes; the sanity `slab_pushedCore_incidence` is the model). A2c: the slabs of Diagram 10.6 themselves still need the vertex labels (with E2). |
+| A2d | `inTailTarget5R21`: `low i ≤ tailIndex i ≤ high i`. | review Q3 scope 1 | S | yes | Bookkeeping with E1, once A2 fixes how far the away-from-infinity slab reaches. |
+| A2e | `slabFacesTargetR21`. | Spec 0, 1 | M | no | Needs Diagram 10.6 incidence. |
+| R2 | `middle_eq` at time one. | review R2 | S | yes | Part of E3: take `Q.middle := equivalence.middleLevel`. Legacy `Relative23.smooth` must then be given on that set. |
+| F1 | `middleLevelRegularTarget`: regular level is a smooth four-piece; transport is an isotopy of embeddings of the middle face; marks transverse there; incidence = signed count. | F:3680–3682; review R5 | L | no | Outside the root; needed by H3. Belongs with B3 (the triad supplier): F1a level sets and transport (M, with B3b), F1b transversality by general position in the level (M), F1c incidence equals intersection number (L; needs the cellular boundary formula for handle chain complexes, shared with C1). The orientation convention for the signs must be fixed first. |
+
+Updated order: A2a, A2b can start now. F1 should be frozen together with B3a, since both are R5.1 supplier work.
+Updated estimate: add about 800–1 500 lines for F1; A2 is unchanged in size but no longer blocked on a decision.

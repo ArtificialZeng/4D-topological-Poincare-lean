@@ -7,6 +7,11 @@ below marked COMPILED has an official receipt in `build/`.
 Paths: `SK` = `codex-4/research/git_codex/lead_section10_skeleton/source`, `RB` = `codex-4/research/git_codex/lead_section10_request_bridge/source`,
 `H6` = `claude-q/research/git_claude/lead_h6_one_chunk/source`. Line numbers are those of the current files there.
 
+> **Revision 2.1 (2026-11-13).** The consumer interface `BlueprintCore`, the one-token edit and the twelve generated copies are unchanged.
+> Only the producer side moved: use `BlueprintR21`, `BlueprintR21.core`, `BlueprintR21.BhandleTrace`, `PresentationExportR21` and the
+> adapters of `H2R5ReindexR21` wherever this file says `BlueprintR5`, `BhandleTrace5`, `PresentationExportR5`, `H2R5Reindex` (§7). Two
+> lines missed in revision 1 are added in §3 (review R1).
+
 ## 1. The rule
 
 The consumers read four things from a blueprint `B`: `B.raw`, `B.BhandleTrace`, `B.selectedIndex` and `B.index_eq` (review of the R4
@@ -95,6 +100,16 @@ ns5 ++ `CanonicalPresentationR5.threeTrace          -- plus the existing Whitney
 (ns ++ `WhitneyActionR3.movedTrace, ns5 ++ `BlueprintCore.BhandleTrace)      -- ns5 = `Poincare4D.H2R5
 ```
 
+**Two further uses of the deleted lemma (review R1; missed in revision 1).**
+
+| File | Line | Content | Replacement |
+|---|---|---|---|
+| `SK/Section10SkeletonAuditR3.lean` | 103 | `#print axioms Poincare4D.Section10SkeletonR3.characteristic_trace_nonemptyR3` | It stops elaborating once the lemma is deleted. Replace by `#print axioms Poincare4D.H2R5.characteristic_trace_nonemptyR21` (or delete the line). |
+| `codex-4/…/lead_section10_skeleton/dev/probe/RegressionGuardsR3.lean` (a probe, not a source) | 37 (the `example` at 34–37) | proves `B.BhandleTrace i k ≠ ∅` for `B : BlueprintR3 E` from the deleted lemma | Restate for `B : BlueprintR21 O`: `B.BhandleTrace i k ≠ ∅ := Set.nonempty_iff_ne_empty.mp (H2R5.characteristic_trace_nonemptyR21 B i k)`. For a bare core the guard is false (`core_trace_is_free`), so it must not be restated over `BlueprintCore`. |
+
+Both replacements are COMPILED as statements: `characteristic_trace_nonemptyR21` (`H2R5LemmasR21`) and
+`characteristic_trace_nonempty_coreR21` (`H2R5ReindexR21`). I did not edit either file (read-only).
+
 `BlueprintCore.BhandleTrace` is a field by design. The pin that matters is the third one: the only core a target may use is
 `BlueprintR5.core`, whose trace is the derived `BhandleTrace5` (COMPILED `core_trace : B.core.BhandleTrace = B.BhandleTrace5 := rfl`,
 `movedTrace_core`).
@@ -152,3 +167,23 @@ python3 environment/build.py H2R5PortPhases   # then Action, Target, Skeleton, P
 python3 environment/build.py H2R5Reindex
 python3 environment/build.py H2R5Audit ; python3 environment/build.py H2R5PortAudit   # about 80 s each
 ```
+
+## 7. Revision 2.1 names
+
+| Revision 1 | Revision 2.1 | Module |
+|---|---|---|
+| `PresentationExportR5` (+`.boundary`, `.toChunk`) | `PresentationExportR21` (+`.boundary`, `.toChunk`); `middle_eq` now at the time-one map | `H2R5TargetR21` |
+| `BlueprintR5`, `.Bexport5`, `.Xexport5`, `.BhandleTrace5`, `.core` | `BlueprintR21`, `.Bexport`, `.Xexport`, `.BhandleTrace`, `.core` | `H2R5TargetR21` |
+| `classToTailTarget5`, `chunkMorseProvenanceTarget`, `ChunkTailProvenance` | `classToTailTargetR21`, `chunkMorseProvenanceTargetR21`, `ChunkTailProvenanceR21` | `H2R5TargetR21` |
+| `inTailTarget5` (literal; false under the carved convention) | `inTailTarget5R21` | `H2R5TargetR21` |
+| `slabFacesTarget5` | `slabFacesTargetR21`, with `slabConventionR21` | `H2R5TargetR21` |
+| — | `middleLevelRegularTarget` (for H3) | `H2R5TargetR21` |
+| `H2TargetR5At`, `H2TargetR5` | `H2TargetR21At`, `H2TargetR21` | `H2R5TargetR21` |
+| `ExchangedBoundaryIdentificationTargetR5` | `ExchangedBoundaryIdentificationTargetR21` | `H2R5TargetR21` |
+| `blueprintMeaning`, `h2TargetR3_of_h2TargetR5`, `h1_h2_chain`, `movedTrace_core`, `…_core` | `blueprintMeaningR21`, `h2TargetR3_of_h2TargetR21`, `h1_h2_chainR21`, `movedTrace_coreR21`, `…_coreR21` | `H2R5ReindexR21` |
+
+The audit pins of §3 keep their shape with these names; `H2R5AuditR21` checks them (COMPILED). One new consumer-side fact: at an R2.1
+core, `T.N i 0 = (B.Bexport i).equivalence.middleLevel` (`rawMiddle_first_coreR21`, COMPILED). The first level of the raw middle phase is
+therefore a set inside the legacy chunk that reaches its side, and it still contains the marks at their literal positions.
+Build order for revision 2.1, after the revision 1 modules: `H2R5TargetR21`, `H2R5LemmasR21`, `H2R5SanityR21`, `H2R5ReindexR21`,
+`H2R5AuditR21`.
