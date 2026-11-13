@@ -1,0 +1,94 @@
+Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  CassonDecompositionEnds.Regions (Poincare4D.CassonGeometricControl.parent T)
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)
+Poincare4D.CassonDesignRealization.ArbitraryTree.region_nested : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1)),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.region T (d + 1) v ⊆
+    Poincare4D.CassonDesignRealization.ArbitraryTree.region T d (Poincare4D.CassonGeometricControl.parent T d v)
+Poincare4D.CassonDesignRealization.ArbitraryTree.region_layer_cover : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v =
+    Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) ∪
+      ⋃ k, Poincare4D.CassonDesignRealization.ArbitraryTree.region T (d + 1) ((T.children d).symm ⟨v, k⟩)
+Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter_not_mem_limit : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T a ∉
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet
+Poincare4D.CassonDesignRealization.ArbitraryTree.quotient_rootOuter_injective : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Function.Injective fun a =>
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T a)
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T ≃ₜ
+    ↑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement T)
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph_block : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)),
+  ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T)
+        ((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p)) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph_root_outer : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))),
+  ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T)
+        ((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 0
+            (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))
+          (Poincare4D.FiniteCorrectedOuterMark.correctedMark
+            (T.sign 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)) a))) =
+    Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T a
+@CassonDecompositionEnds.Regions.quotient_branch_fiber : ∀ {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u_1} [inst : TopologicalSpace H]
+  [inst_1 : T2Space H] (S : CassonDecompositionEnds.Regions parent H) (b : ↑(CassonDecompositionEnds.Branch parent)),
+  S.quotientMap ⁻¹' {S.quotientMap (S.branchPoint b)} = S.branchFiber b
+@CassonDecompositionEnds.Regions.branchFiber_eq_connectedComponentIn : ∀ {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u_1} [inst : TopologicalSpace H]
+  [inst_1 : T2Space H] [CompactSpace H] (S : CassonDecompositionEnds.Regions parent H),
+  (∀ (n : ℕ) (v : Fin (width n)), IsConnected (S.region n v)) →
+    ∀ (b : ↑(CassonDecompositionEnds.Branch parent)),
+      S.branchFiber b = connectedComponentIn S.limitSet (S.branchPoint b)
+@CassonDecompositionEnds.Regions.endHomeomorph : {width : ℕ → ℕ} →
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} →
+    {H : Type u_1} →
+      [inst : TopologicalSpace H] →
+        [T2Space H] →
+          (S : CassonDecompositionEnds.Regions parent H) →
+            [CompactSpace H] → ↑(CassonDecompositionEnds.Branch parent) ≃ₜ ↑S.endSet
+@CassonDecompositionEnds.Regions.quotient_region_basis : ∀ {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u_1} [inst : TopologicalSpace H]
+  [inst_1 : T2Space H] (S : CassonDecompositionEnds.Regions parent H) (b : ↑(CassonDecompositionEnds.Branch parent))
+  {U : Set S.Space}, IsOpen U → S.endPoint b ∈ U → ∃ n, S.quotientMap '' S.region n (↑b n) ⊆ U
+@Poincare4D.BlockSpineInstances.blockSpine : {n : ℕ} → (s : Fin n → Bool) → Poincare4D.PlacementContract.BlockSpine s
+Poincare4D.FiniteSpinesAssembly.allNodeSpines : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.PlacementContract.SpineData T
+Poincare4D.FiniteSpinesAssembly.finiteSpines : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (m : ℕ) → Poincare4D.PlacementContractR2.FiniteSpines T m
+Poincare4D.PlacementContractR3.SBDefiningData : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → Type
+Poincare4D.PlacementContractR3.rootMark : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (m : ℕ) → C(Poincare4D.PlacementContractR3.RootTorus T, ↑(Poincare4D.PlacementContractR3.Stage T m))
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T => (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSetᶜ
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle : Poincare4D.FiniteBranchingPlumbingTower.LevelTree →
+  Type :=
+fun T =>
+  Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle
+    (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle : ℕ → Type :=
+fun n =>
+  ↑(Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius n)) ×
+    ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+@[reducible] def Poincare4D.CoreCassonTarget.StandardCompactHandle : ℕ → Type :=
+fun n =>
+  ↑(Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius n)) ×
+    ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+def Poincare4D.CoreCassonTarget.rootKinks : Poincare4D.CoreCassonTarget.Tree → ℕ :=
+fun T => T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)
+
+exit=0 killed=None peak_rss_kb=3907296 secs=13 run=004-Checks
