@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldTangency.lean:25:14: error: Type mismatch: After simplification, term
+  hw.left
+ has type
+  w ∈ {w | 0 ≤ fc w.2}
+but is expected to have type
+  (x, w.2) ∈ {w | 0 ≤ fc w.2}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldTangency.lean:77:16: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hp, modelFace] at hface
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldTangency.lean:87:13: error: Type mismatch: After simplification, term
+  hface
+ has type
+  w ∈ {w | fc w.2 = 0}
+but is expected to have type
+  (x, w.2) ∈ {w | fc w.2 = 0}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldTangency.lean:97:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.483 (const ?m.485 ?c)
+in the target expression
+  (fderiv ℝ (fun x => c) w.1) w.1 = 0
+
+case half
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+w : MS S.k
+hw : w ∈ modelOpen S.placement S.k
+hface : w ∈ modelFace S.placement S.k
+e : Side
+hp : S.placement = Placement.half e
+c : ℝ :=
+  match e, hp with
+  | Side.bottom, hp => 0
+  | Side.top, hp => 1
+heq : (fun x => haHeight U (T.tube (x, w.2))) =ᶠ[𝓝 w.1] fun x => c
+⊢ (fderiv ℝ (fun x => c) w.1) w.1 = 0
+
+exit=1 killed=None peak_rss_kb=4298352 secs=5 run=034-HTAFieldTangency

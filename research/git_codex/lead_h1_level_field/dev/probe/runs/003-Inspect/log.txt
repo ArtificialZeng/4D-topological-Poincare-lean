@@ -1,0 +1,92 @@
+ContMDiff.contMDiff_tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] (hf : ContMDiff I I' n f) (hmn : m + 1 ≤ n) :
+  ContMDiff I.tangent I'.tangent m (tangentMap I I' f)
+ContMDiffOn.contMDiffOn_tangentMapWithin.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {s : Set M} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] (hf : ContMDiffOn I I' n f s) (hmn : m + 1 ≤ n) (hs : UniqueMDiff[s]) :
+  ContMDiffOn I.tangent I'.tangent m (tangentMapWithin I I' f s) (Bundle.TotalSpace.proj ⁻¹' s)
+ContMDiffOn.smul_section.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)] [VectorBundle 𝕜 F V] {f : M → 𝕜}
+  {s : (x : M) → V x} {u : Set M} (hf : ContMDiffOn I 𝓘(𝕜, 𝕜) n f u) (hs : ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u) :
+  ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (fun x => ⟨x, (f • s) x⟩) u
+ContMDiffOn.smul_section_of_tsupport.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)]
+  [(x : M) → TopologicalSpace (V x)] [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)]
+  [VectorBundle 𝕜 F V] {u : Set M} {s : (x : M) → V x} {ψ : M → 𝕜} (hψ : ContMDiffOn I 𝓘(𝕜, 𝕜) n ψ u) (ht : IsOpen u)
+  (ht' : tsupport ψ ⊆ u) (hs : ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u) :
+  ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, (ψ • s) x⟩
+ContMDiff.smul_section.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)] [VectorBundle 𝕜 F V] {f : M → 𝕜}
+  {s : (x : M) → V x} (hf : ContMDiff I 𝓘(𝕜, 𝕜) n f) (hs : ContMDiff I (I.prod 𝓘(𝕜, F)) n (T% s)) :
+  ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, (f • s) x⟩
+ContMDiffOn.neg_section.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)] [VectorBundle 𝕜 F V] {s : (x : M) → V x}
+  {u : Set M} (hs : ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u) :
+  ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (fun x => ⟨x, (-s) x⟩) u
+ContMDiffOn.inv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {H : Type u_2}
+  [TopologicalSpace H] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}
+  {G : Type u_4} [TopologicalSpace G] [ChartedSpace H G] [Group G] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_7}
+  [TopologicalSpace M] [ChartedSpace H' M] [LieGroup I n G] {f : M → G} {s : Set M} (hf : ContMDiffOn I' I n f s) :
+  ContMDiffOn I' I n (fun x => (f x)⁻¹) s
+ContMDiffOn.div.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {H : Type u_2}
+  [TopologicalSpace H] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}
+  {G : Type u_4} [TopologicalSpace G] [ChartedSpace H G] [Group G] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_7}
+  [TopologicalSpace M] [ChartedSpace H' M] [LieGroup I n G] {f g : M → G} {s : Set M} (hf : ContMDiffOn I' I n f s)
+  (hg : ContMDiffOn I' I n g s) : ContMDiffOn I' I n (fun x => f x / g x) s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/Inspect.lean:14:7: error(lean.unknownIdentifier): Unknown constant `TangentBundle.contMDiff_proj`
+contMDiff_snd.{u_1, u_2, u_3, u_4, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_8} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {G : Type u_9} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [TopologicalSpace N]
+  [ChartedSpace G N] {n : ℕ∞ω} : ContMDiff (I.prod J) J n Prod.snd
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/Inspect.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_normedSpace`
+Poincare4D.CappedBoundary.boundary_eq_ends.{u, u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : Type u}
+  [TopologicalSpace X] [ChartedSpace E X] (U : Opens X) :
+  ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+    range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U)
+def Poincare4D.H1.Handle.stratumSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    (U : Opens P) → Poincare4D.H1.Handle.Stratum → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] U x =>
+  match x with
+  | Poincare4D.H1.Handle.Stratum.interior =>
+    (range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U))ᶜ
+  | Poincare4D.H1.Handle.Stratum.bottom => range ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+  | Poincare4D.H1.Handle.Stratum.top => range ⇑(Poincare4D.ProperCobordism.top ↑U)
+ModelWithCorners.interior.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  (M : Type u_4) [TopologicalSpace M] [ChartedSpace H M] : Set M
+ModelWithCorners.isOpen_interior.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M] (hn : n ≠ 0) :
+  IsOpen (ModelWithCorners.interior M)
+Poincare4D.NativeFlow.TangentToEnds.{u_1} {P : Type u_1} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  (U : Opens P)
+  (V :
+    (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → TangentSpace (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) z) :
+  Prop
+SmoothBumpFunction.nhds_basis_tsupport.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] (c : M)
+  [FiniteDimensional ℝ E] [T2Space M] : (𝓝 c).HasBasis (fun x => True) fun f => tsupport ↑f
+
+exit=1 killed=None peak_rss_kb=4232528 secs=5 run=003-Inspect

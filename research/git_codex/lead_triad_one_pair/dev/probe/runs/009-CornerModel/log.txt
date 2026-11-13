@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:19:2: error: `fun_prop` was unable to prove `Differentiable ℝ fun x => ![x 0 * x 1, x 0 - x 1, x 2, x 3, x 4]`
+
+Issues:
+  No theorems found for `Matrix.vecCons` in order to prove `Differentiable ℝ fun x2x3 => Matrix.vecCons x2x3.1 x2x3.2`
+  No theorems found for `Matrix.vecCons` in order to prove `Differentiable ℝ fun x => ![x 0 * x 1, x 0 - x 1, x 2, x 3, x 4]`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:29:46: error: unsolved goals
+case «1»
+w : F
+⊢ Fin.cases 0 w 1 = w 0
+
+case «2»
+w : F
+⊢ Fin.cases 0 w 2 = w 1
+
+case «3»
+w : F
+⊢ Fin.cases 0 w 3 = w 2
+
+case «4»
+w : F
+⊢ Fin.cases 0 w 4 = w 3
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:38:52: error: linarith failed to find a contradiction
+case h1
+x : E
+hx : x ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+y : E
+hy : y ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+hxy : cornerMap x = cornerMap y
+hp : x 0 * x 1 = y 0 * y 1
+hd : x 0 - x 1 = y 0 - y 1
+a✝ : (x 0 + x 1) ^ 2 < (y 0 + y 1) ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:43:4: error: linarith failed to find a contradiction
+case «0».h1
+x : E
+hx : x ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+y : E
+hy : y ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+hxy : cornerMap x = cornerMap y
+hp : x 0 * x 1 = y 0 * y 1
+hd : x 0 - x 1 = y 0 - y 1
+hs : (x 0 + x 1) ^ 2 = (y 0 + y 1) ^ 2
+hs' : x 0 + x 1 = y 0 + y 1
+a✝ : x ((fun i => i) ⟨0, ⋯⟩) < y ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:44:4: error: linarith failed to find a contradiction
+case «1».h1
+x : E
+hx : x ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+y : E
+hy : y ∈ {x | 0 ≤ x 0 ∧ 0 ≤ x 1}
+hxy : cornerMap x = cornerMap y
+hp : x 0 * x 1 = y 0 * y 1
+hd : x 0 - x 1 = y 0 - y 1
+hs : (x 0 + x 1) ^ 2 = (y 0 + y 1) ^ 2
+hs' : x 0 + x 1 = y 0 + y 1
+a✝ : x ((fun i => i) ⟨1, ⋯⟩) < y ((fun i => i) ⟨1, ⋯⟩)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:58:67: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normal, cornerMap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair/dev/probe/CornerModel.lean:63:61: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cornerMap, oldPatch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3927952 secs=15 run=009-CornerModel

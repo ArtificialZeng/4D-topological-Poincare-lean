@@ -1,0 +1,37 @@
+import TriadContractR3Target
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+open Set Function Filter
+open scoped Topology
+#check IsLocalMin.hasFDerivAt_eq_zero
+#check IsLocalMin.hasDerivAt_eq_zero
+#check IsMinOn.isLocalMin
+#check HasDerivAt.comp_hasFDerivAt
+#check HasFDerivAt.comp_hasDerivAt
+#check HasDerivWithinAt.unique
+#check HasDerivWithinAt.congr_of_eventuallyEq
+#check HasDerivWithinAt.congr_of_mem
+#check HasFDerivAt.comp
+#check HasFDerivAt.clm_apply
+#check HasFDerivAt.hasDerivAt
+#check hasDerivAt_id
+#check hasDerivAt_const
+#check HasDerivAt.smul_const
+#check uniqueDiffWithinAt_Ici
+#check ContinuousLinearMap.proj
+#check Pi.single_apply
+#check LinearMap.surjective_of_injective
+#check LinearMap.ker_eq_bot
+#check LinearMap.ker_le_ker_iff
+#check Pi.basisFun
+#check Pi.basisFun_apply
+#check Fintype.sum_single
+#check ContinuousLinearMap.hasFDerivAt
+#check HasFDerivAt.eventuallyEq
+#check HasFDerivAt.congr_of_eventuallyEq
+#check IsLocalMin
+#print IsLocalMin
+#check IsMinOn
+#check EuclideanSpace.single
+#check PiLp.sum_single

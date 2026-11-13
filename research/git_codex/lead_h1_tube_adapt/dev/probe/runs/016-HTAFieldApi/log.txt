@@ -1,0 +1,50 @@
+contMDiffOn_iff_contDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω}
+  {f : E → E'} {s : Set E} : ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s ↔ ContDiffOn 𝕜 n f s
+ContMDiffOn.contDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {s : Set E} :
+  ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s → ContDiffOn 𝕜 n f s
+ContDiffWithinAt.contDiffAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {x : E} {n : ℕ∞ω}
+  (h : ContDiffWithinAt 𝕜 n f s x) (hx : s ∈ 𝓝 x) : ContDiffAt 𝕜 n f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldApi.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `uniqueDiffOn_closedBall`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldApi.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `uniqueDiffWithinAt_closedBall`
+DifferentiableAt.fderivWithin.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {x : E} {s : Set E} [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
+  (h : DifferentiableAt 𝕜 f x) (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 f s x = fderiv 𝕜 f x
+fderivWithin_congr.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f f₁ : E → F}
+  {x : E} {s : Set E} (hs : EqOn f₁ f s) (hx : f₁ x = f x) : fderivWithin 𝕜 f₁ s x = fderivWithin 𝕜 f s x
+fderivWithin_congr'.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f f₁ : E → F}
+  {x : E} {s : Set E} (hs : EqOn f₁ f s) (hx : x ∈ s) : fderivWithin 𝕜 f₁ s x = fderivWithin 𝕜 f s x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldApi.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `fderiv_eq_fderivWithin`
+ContDiffAt.differentiableAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (h : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) : DifferentiableAt 𝕜 f x
+ContDiffOn.differentiableOn.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {n : ℕ∞ω}
+  (h : ContDiffOn 𝕜 n f s) (hn : n ≠ 0) : DifferentiableOn 𝕜 f s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldApi.lean:16:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.contDiff_fderiv`
+SmoothBumpFunction.nhds_basis_tsupport.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] (c : M)
+  [FiniteDimensional ℝ E] [T2Space M] : (𝓝 c).HasBasis (fun x => True) fun f => tsupport ↑f
+ContMDiffOn.smul_section_of_tsupport.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)]
+  [(x : M) → TopologicalSpace (V x)] [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)]
+  [VectorBundle 𝕜 F V] {u : Set M} {s : (x : M) → V x} {ψ : M → 𝕜} (hψ : ContMDiffOn I 𝓘(𝕜, 𝕜) n ψ u) (ht : IsOpen u)
+  (ht' : tsupport ψ ⊆ u) (hs : ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u) :
+  ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, (ψ • s) x⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldApi.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `smoothBumpFunction_ne_one`
+ContMDiffOn.contMDiffOn_tangentMapWithin.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {s : Set M} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] (hf : ContMDiffOn I I' n f s) (hmn : m + 1 ≤ n) (hs : UniqueMDiff[s]) :
+  ContMDiffOn I.tangent I'.tangent m (tangentMapWithin I I' f s) (Bundle.TotalSpace.proj ⁻¹' s)
+
+exit=1 killed=None peak_rss_kb=4246128 secs=4 run=016-HTAFieldApi

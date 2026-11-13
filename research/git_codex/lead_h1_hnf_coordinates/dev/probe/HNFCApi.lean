@@ -1,0 +1,27 @@
+import HNFStatements
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Topology.Order.MonotoneContinuity
+open Set Filter Topology
+#check expNegInvGlue.contDiff
+#check expNegInvGlue.monotone
+#check Monotone.deriv_nonneg
+#check StrictMono.orderIsoOfSurjective
+#check OrderIso.toHomeomorph
+#check Continuous.surjective
+#check Continuous.surjective_of_tendsto
+#check Continuous.surjective_of_tendsto'
+#check HasFDerivAt.toOpenPartialHomeomorph
+#check HasDerivAt.localInverse
+#check HasDerivAt.contDiffAt_symm
+#check PartialHomeomorph.contDiffAt_symm
+#check OpenPartialHomeomorph.contDiffAt_symm
+#check ContDiffAt.of_local_left_inverse
+#check ContDiff.contDiffAt_symm
+#check HasDerivAt.contDiffAt_localInverse
+#check StrictMono.continuous_invFun
+#check tendsto_atTop_add_const_right
+#check tendsto_atBot_add_const_right
+#check HasDerivAt.add_const
+#check Real.smoothTransition.contDiff
+#check contDiff_iff_contDiffAt
+#check ContDiffAt.congr_of_eventuallyEq

@@ -1,0 +1,36 @@
+Homeomorph.toOpenPartialHomeomorph.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ₜ Y) : OpenPartialHomeomorph X Y
+ContinuousLinearEquiv.unitsEquivAut.{u_1} (R : Type u_1) [Semiring R] [TopologicalSpace R] [ContinuousMul R] :
+  Rˣ ≃ R ≃L[R] R
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:6:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.smulOfNeZero`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:7:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.smulOfUnit`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.smulRight`
+hasDerivAt_iff_hasFDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : F} :
+  HasDerivAt f f' x ↔ HasFDerivAt f (ContinuousLinearMap.toSpanSingleton 𝕜 f') x
+HasDerivAt.hasFDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : F} :
+  HasDerivAt f f' x → HasFDerivAt f (ContinuousLinearMap.toSpanSingleton 𝕜 f') x
+ContinuousLinearEquiv.toSpanNonzeroSingleton.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [NormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] (x : E) (h : x ≠ 0) : 𝕜 ≃L[𝕜] ↥(𝕜 ∙ x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:12:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.toContinuousLinearMap_injective`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:13:7: error(lean.unknownIdentifier): Unknown constant `expNegInvGlue.le_one`
+Filter.tendsto_atTop_mono.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Preorder β] {l : Filter α} {f g : α → β}
+  (h : ∀ (n : α), f n ≤ g n) : Tendsto f l atTop → Tendsto g l atTop
+Filter.tendsto_atBot_mono.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Preorder β] {l : Filter α} {f g : α → β}
+  (h : ∀ (n : α), g n ≤ f n) : Tendsto f l atBot → Tendsto g l atBot
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_hnf_coordinates/dev/probe/HNFCApi2.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Filter.EventuallyLE.trans_tendsto`
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+contDiff_infty.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} :
+  ContDiff 𝕜 (↑⊤) f ↔ ∀ (n : ℕ), ContDiff 𝕜 (↑n) f
+ContDiff.differentiable.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : WithTop ℕ∞}
+  (h : ContDiff 𝕜 n f) (hn : n ≠ 0) : Differentiable 𝕜 f
+HasDerivAt.clm_apply.{u, v, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {G : Type u_2} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {c : 𝕜 → F →L[𝕜] G} {c' : F →L[𝕜] G}
+  {u : 𝕜 → F} {u' : F} (hc : HasDerivAt c c' x) (hu : HasDerivAt u u' x) :
+  HasDerivAt (fun y => (c y) (u y)) (c' (u x) + (c x) u') x
+
+exit=1 killed=None peak_rss_kb=4144336 secs=4 run=003-HNFCApi2

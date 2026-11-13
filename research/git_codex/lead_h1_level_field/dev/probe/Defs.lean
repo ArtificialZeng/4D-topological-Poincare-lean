@@ -1,0 +1,10 @@
+import HA3Collar
+import InteriorRegularSlabField
+open scoped Manifold ContDiff
+#print ModelWithCorners.boundary
+#print ModelWithCorners.interior
+#print ModelWithCorners.IsInteriorPoint
+#check ModelWithCorners.mem_interior
+#check ModelWithCorners.isInteriorPoint_iff
+#check ModelWithCorners.isInteriorPoint_iff_not_mem_boundary
+#check ModelWithCorners.interior_eq_compl_boundary

@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalNormalize.lean:31:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑q ∈ ↑U) ?m.320 ?m.321
+in the target expression
+  N.ρ ((top ↑U) q) = if h : ↑q ∈ U then N.ρ ((top ↑U) ⟨↑q, h⟩) else 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+p : ↥U
+v : TangentSpace nativeModel ((top ↑U) p)
+hv : haD (haHeight U) ((top ↑U) p) v = 0
+u : TangentSpace 𝓘(ℝ, Euclidean4) p
+hu : ((mfderiv% fun x => (top ↑U) x) p) u = v
+h1 : mfderiv% (N.ρ ∘ fun x => (top ↑U) x) p = mfderiv% N.ρ ((top ↑U) p) ∘SL (mfderiv% fun x => (top ↑U) x) p
+h2 : mfderiv% (haQt N ∘ ⇑(top ↑U)) p = mfderiv% (haQt N) ((top ↑U) p) ∘SL mfderiv% ⇑(top ↑U) p
+q : ↑↑U
+⊢ N.ρ ((top ↑U) q) = if h : ↑q ∈ U then N.ρ ((top ↑U) ⟨↑q, h⟩) else 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalNormalize.lean:74:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DivisionMonoid (Sort ?u.347)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFLocalNormalize.lean:74:34: error: Application type mismatch: The argument
+  ⋯.mpr ?m.741
+has type
+  (-?m.736)⁻¹
+but is expected to have type
+  (d y)⁻¹ < 0
+in the application
+  mul_pos_of_neg_of_neg (inv_neg.mpr ?m.741)
+
+exit=1 killed=None peak_rss_kb=4280416 secs=4 run=012-HLFLocalNormalize

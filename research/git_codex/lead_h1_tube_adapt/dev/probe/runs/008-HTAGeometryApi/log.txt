@@ -1,0 +1,50 @@
+ContinuousOn.isOpen_inter_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} {t : Set β} (hf : ContinuousOn f s) (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ∩ f ⁻¹' t)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAGeometryApi.lean:6:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.preimage_open_of_open`
+ContMDiffOn.comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {s : Set M} {n : ℕ∞ω} {t : Set M'} {g : M' → M''}
+  (hg : ContMDiffOn I' I'' n g t) (hf : ContMDiffOn I I' n f s) (st : s ⊆ f ⁻¹' t) : ContMDiffOn I I'' n (g ∘ f) s
+ContMDiffOn.const_smul.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {H : Type u_2} [TopologicalSpace H] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {I : ModelWithCorners 𝕜 E H} {H' : Type u_4} [TopologicalSpace H'] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_6} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type u_7} [TopologicalSpace N] [ChartedSpace H' N] {Γ : Type u_8} [SMul Γ M] {n : ℕ∞ω}
+  [ContMDiffConstSMul I n Γ M] {f : N → M} {s : Set N} (hf : ContMDiffOn I' I n f s) (γ : Γ) :
+  ContMDiffOn I' I n (γ • f) s
+ContMDiff.const_smul.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {H : Type u_2}
+  [TopologicalSpace H] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H}
+  {H' : Type u_4} [TopologicalSpace H'] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_6} [TopologicalSpace M] [ChartedSpace H M] {N : Type u_7}
+  [TopologicalSpace N] [ChartedSpace H' N] {Γ : Type u_8} [SMul Γ M] {n : ℕ∞ω} [ContMDiffConstSMul I n Γ M] {f : N → M}
+  (hf : ContMDiff I' I n f) (γ : Γ) : ContMDiff I' I n (γ • f)
+contMDiff_iff_contDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f ↔ ContDiff 𝕜 n f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAGeometryApi.lean:11:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.smulOfNeZero`
+Homeomorph.smul.{u_2, u_4} {α : Type u_2} {G : Type u_4} [TopologicalSpace α] [Group G] [MulAction G α]
+  [ContinuousConstSMul G α] (γ : G) : α ≃ₜ α
+Homeomorph.isOpen_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y)
+  {s : Set X} : IsOpen (⇑h '' s) ↔ IsOpen s
+Real.log_neg {x : ℝ} (h0 : 0 < x) (h1 : x < 1) : Real.log x < 0
+PiLp.smul_apply.{u_1, u_2, u_4} {p : ENNReal} {𝕜 : Type u_1} {ι : Type u_2} (β : ι → Type u_4) [Semiring 𝕜]
+  [(i : ι) → SeminormedAddCommGroup (β i)] [(i : ι) → Module 𝕜 (β i)] (c : 𝕜) (x : PiLp p β) (i : ι) :
+  (c • x).ofLp i = c • x.ofLp i
+ContinuousLinearMap.toSpanSingleton_apply.{u_1, u_4} (R₁ : Type u_1) [Semiring R₁] {M₁ : Type u_4} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] [TopologicalSpace R₁] [ContinuousSMul R₁ M₁] (x : M₁) (r : R₁) :
+  (ContinuousLinearMap.toSpanSingleton R₁ x) r = r • x
+Set.EqOn.mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s₁ s₂ : Set α} {f₁ f₂ : α → β} (hs : s₁ ⊆ s₂)
+  (hf : EqOn f₁ f₂ s₂) : EqOn f₁ f₂ s₁
+ContMDiffOn.contMDiffOn_tangentMapWithin.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {s : Set M} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] (hf : ContMDiffOn I I' n f s) (hmn : m + 1 ≤ n) (hs : UniqueMDiff[s]) :
+  ContMDiffOn I.tangent I'.tangent m (tangentMapWithin I I' f s) (Bundle.TotalSpace.proj ⁻¹' s)
+
+exit=1 killed=None peak_rss_kb=4244688 secs=4 run=008-HTAGeometryApi

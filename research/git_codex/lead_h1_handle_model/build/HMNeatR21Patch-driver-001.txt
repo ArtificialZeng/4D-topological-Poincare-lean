@@ -1,0 +1,178 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:60:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (y ∈ chartPatchOpen M i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:64:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.chartPatchSupport_compact`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:69:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.chartPatchSupport_subset`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:85:2: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+y : ↑(W U)
+hy : y ∉ chartPatchSupport M i
+ho : y ∉ chartPatchOpen M i
+⊢ sorry () = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:83:15: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:83:26: warning: This simp argument is unused:
+  ite_eq_left (show M.chart i w ∈ chartPatchOpen M i from ⟨w, hw, rfl⟩)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chartPatch, M.left_inv i w hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:83:94: warning: This simp argument is unused:
+  M.left_inv i w hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chartPatch, ite_eq_left (show M.chart i w ∈ chartPatchOpen M i from ⟨w, hw, rfl⟩)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:85:21: warning: This simp argument is unused:
+  ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chartPatch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:87:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.oldDefining_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:95:2: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+y : ↑(W U)
+hy : y ∈ chartPatchOpen M i
+hf :
+  ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞
+    (fun y => patchCutoff (patchRadius (M.inv i y)) * (mu1 (M.inv i y) - oldDefining N y)) (chartPatchOpen M i)
+z : ↑(W U)
+hz : z ∈ M.chart i '' modelOpen (S i).placement (S i).k
+⊢ sorry () = patchCutoff (patchRadius (M.inv i z)) * (mu1 (M.inv i z) - oldDefining N z)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:102:10: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:102:21: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chartPatch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:115:8: error(lean.unknownIdentifier): Unknown identifier `contMDiff_sum`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:116:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:119:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.chartPatchOpen_disjoint`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:133:4: error: unsolved goals
+case h₀
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+w : MS (S i).k
+hw : w ∈ modelOpen (S i).placement (S i).k
+hy : M.chart i w ∈ chartPatchOpen M i
+l : Fin j
+hl : l ∈ Finset.univ
+hli : l ≠ i
+hn : M.chart i w ∉ chartPatchOpen M l
+⊢ sorry () = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:128:103: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+w : MS (S i).k
+hw : w ∈ modelOpen (S i).placement (S i).k
+hy : M.chart i w ∈ chartPatchOpen M i
+hsum : ∑ l, chartPatch M l (M.chart i w) = chartPatch M i (M.chart i w)
+⊢ oldDefining N (M.chart i w) + sorry =
+    oldDefining N (M.chart i w) - oldDefining N (M.chart i w) * patchCutoff (patchRadius w) +
+      patchCutoff (patchRadius w) * mu1 w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:136:12: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:136:23: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chartPatch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:140:24: warning: This simp argument is unused:
+  ite_eq_left hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chartPatch, M.left_inv i w (modelOpen_subset_region _ _ hw)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Patch.lean:140:39: warning: This simp argument is unused:
+  M.left_inv i w (modelOpen_subset_region _ _ hw)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chartPatch, ite_eq_left hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit_code=1 peak_rss_kb=4273392 receipt=/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/build/HMNeatR21Patch-001.json

@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:24:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 1) ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:27:4: error: Application type mismatch: The argument
+  ContMDiff.mdifferentiableAt contMDiff_subtypeVal_Icc
+    (of_eq_true
+      (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+has type
+  (MDiffAt fun z => ↑z) (↑w).2
+but is expected to have type
+  MDiffAt ?m.193 (?m.192 w)
+in the application
+  mfderiv_comp w
+    (ContMDiff.mdifferentiableAt contMDiff_subtypeVal_Icc
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:79:27: error: Application type mismatch: The argument
+  w
+has type
+  ↑(W U)
+but is expected to have type
+  HAUnadaptedTube ?m.92 ?m.93
+in the application
+  field w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:80:28: error(lean.unknownIdentifier): Unknown identifier `T`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:80:30: error(lean.unknownIdentifier): Unknown identifier `D.b`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:80:34: error(lean.unknownIdentifier): Unknown identifier `D.smooth`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:80:43: error(lean.unknownIdentifier): Unknown identifier `D.support`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:94:32: error: Application type mismatch: The argument
+  w
+has type
+  ↑(W U)
+but is expected to have type
+  HAUnadaptedTube ?m.93 ?m.94
+in the application
+  field w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:95:41: error(lean.unknownIdentifier): Unknown identifier `T`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:95:59: error(lean.unknownIdentifier): Unknown identifier `D.b`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAFieldSupply.lean:94:42: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+⊢ ∃ O, IsOpen[instTopologicalSpaceSubtype] O ∧ S.core '' attachArc S.placement S.k ⊆ O ∧ ∀ w ∈ O, haD N.ρ w sorry = 1
+
+exit=1 killed=None peak_rss_kb=4287008 secs=4 run=040-HTAFieldSupply

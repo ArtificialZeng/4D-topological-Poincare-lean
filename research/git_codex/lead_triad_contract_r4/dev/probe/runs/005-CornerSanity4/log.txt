@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:14:4: error: typeclass instance problem is stuck, it is often due to metavariables
+  (i : ℕ) → Module ?m.61 (?m.64 i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:18:2: error: Tactic `apply` failed: could not unify the conclusion of `hasFDerivAt_pi.mpr`
+  HasFDerivAt (fun x i => ?m.22 i x) (ContinuousLinearMap.pi ?m.23) ?m.17
+with the goal
+  HasFDerivAt cornerMap (cornerDerivative x) x
+
+Note: The full type of `hasFDerivAt_pi.mpr` is
+  (∀ (i : ?m.18), HasFDerivAt (?m.22 i) (?m.23 i) ?m.17) →
+    HasFDerivAt (fun x i => ?m.22 i x) (ContinuousLinearMap.pi ?m.23) ?m.17
+
+x : E
+⊢ HasFDerivAt cornerMap (cornerDerivative x) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:27:38: error: expected token
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:45:61: error: Type mismatch
+  congrFun hvw 0
+has type
+  (cornerDerivative x) v 0 = (cornerDerivative x) w 0
+but is expected to have type
+  x 1 * v 0 + x 0 * v 1 = x 1 * w 0 + x 0 * w 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:46:37: error: Type mismatch
+  congrFun hvw 1
+has type
+  (cornerDerivative x) v 1 = (cornerDerivative x) w 1
+but is expected to have type
+  v 0 - v 1 = w 0 - w 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:55:4: error: Type mismatch
+  congrFun hvw 2
+has type
+  (cornerDerivative x) v 2 = (cornerDerivative x) w 2
+but is expected to have type
+  v ((fun i => i) ⟨2, ⋯⟩) = w ((fun i => i) ⟨2, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:56:4: error: Type mismatch
+  congrFun hvw 3
+has type
+  (cornerDerivative x) v 3 = (cornerDerivative x) w 3
+but is expected to have type
+  v ((fun i => i) ⟨3, ⋯⟩) = w ((fun i => i) ⟨3, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:57:4: error: Type mismatch
+  congrFun hvw 4
+has type
+  (cornerDerivative x) v 4 = (cornerDerivative x) w 4
+but is expected to have type
+  v ((fun i => i) ⟨4, ⋯⟩) = w ((fun i => i) ⟨4, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:61:28: error: expected token
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r4/dev/probe/CornerSanity4.lean:61:17: error: Type mismatch
+  ContDiff ℝ
+has type
+  WithTop ℕ∞ → (?m.3 → ?m.6) → Prop
+but is expected to have type
+  Prop
+
+exit=1 killed=None peak_rss_kb=3857040 secs=13 run=005-CornerSanity4

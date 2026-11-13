@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAAdapt.lean:40:76: error: unexpected token 'include'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAAdapt.lean:61:37: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at hxn
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAAdapt.lean:80:4: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+D : HTAAdaptFieldData T
+F : HTAFlow (htaNormalizedField T D.b)
+A : Set ↑(W U)
+hA : IsOpen[instTopologicalSpaceSubtype] A
+hKA : S.core '' attachArc S.placement S.k ⊆ A
+hrate : ∀ w ∈ A, haD N.ρ w (htaNormalizedField T D.b w) = 1
+hK : IsCompact (S.core '' attachArc S.placement S.k)
+f : ↑(W U) × ℝ → ↑(W U) := fun q => F.map q.1 q.2
+hf : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] f
+R : Set ↑(W U)
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hKR : S.core '' attachArc S.placement S.k ⊆ R
+left✝¹ : R ⊆ univ
+a : ℝ
+ha : 0 < a
+left✝ : a ≤ 1
+hstay : ∀ w ∈ R, ∀ s ∈ Ioo (-a) a, f (w, s) ∈ A
+Q : Set ↑(W U) := htaDirectionDomain T ∩ htaAdaptTime T ⁻¹' Ioo (-a) a
+hQ : IsOpen[instTopologicalSpaceSubtype] Q
+hKQ : S.core '' attachArc S.placement S.k ⊆ Q
+e : ℝ
+he : 0 < e
+he80 : e ≤ 1 / 80
+hsmall :
+  ∀ x ∈ attachArc S.placement S.k,
+    ∀ (z : Disk (5 - S.k)), (x, z) ∈ modelRegion S.placement S.k → T.tube (x, e • z) ∈ R ∩ Q
+x : Disk S.k
+hx : x ∈ attachArc S.placement S.k
+z : Disk (5 - S.k)
+hw : (x, z) ∈ modelRegion S.placement S.k
+hs : T.tube (x, e • z) ∈ R ∩ Q
+w : ↑(W U) := T.tube (x, e • z)
+ht : htaAdaptTime T w ∈ Ioo (-a) a
+hlevel : N.ρ (F.map w (N.c - N.ρ (T.tube (x, e • z)))) = N.ρ w + (N.c - N.ρ (T.tube (x, e • z)))
+a✝ : N.ρ (F.map w (htaAdaptTime T w)) < N.c
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4239216 secs=5 run=055-HTAAdapt

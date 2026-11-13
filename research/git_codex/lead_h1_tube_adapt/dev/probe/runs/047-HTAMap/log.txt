@@ -1,0 +1,166 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:26:5: error: Function expected at
+  isOpen_ne
+but this term has type
+  IsOpen[?m.122] {y | y ≠ ?m.124}
+
+Note: Expected a function because this term is being applied to the argument
+  continuous_fst
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:29:6: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:37:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hta_direction_norm`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:64:13: error: don't know how to synthesize implicit argument `s`
+  @ContMDiff.comp_contMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1)) nativeModel (↑(W U)) instTopologicalSpaceSubtype
+    (MS S.k) Prod.normedAddCommGroup Prod.normedSpace (MS S.k) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, MS S.k) (MS S.k) instTopologicalSpaceProd ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (CappedBoundary.cappedChartedSpace U)
+    (chartedSpaceSelf (MS S.k)) (chartedSpaceSelf ℝ) ∞ T.inv (fun u => htaNormalCutoff u.2)
+    (T.tube '' modelOpen S.placement S.k ∩ ?m.696) hb (ContMDiffOn.mono T.inv_smooth inter_subset_left)
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+hn :
+  ContMDiffOn nativeModel 𝓘(ℝ, MS S.k) ∞ (fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2)) (htaDirectionDomain T)
+hr :
+  ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ (N.ρ ∘ T.tube ∘ fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2))
+    (htaDirectionDomain T)
+hb : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, ℝ) ∞ fun u => htaNormalCutoff u.2
+⊢ Set ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:64:34: error: don't know how to synthesize implicit argument `t`
+  @ContMDiffOn.mono ℝ DenselyNormedField.toNontriviallyNormedField (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1)) nativeModel (↑(W U)) instTopologicalSpaceSubtype
+    (CappedBoundary.cappedChartedSpace U) (MS S.k) Prod.normedAddCommGroup Prod.normedSpace (MS S.k)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, MS S.k) (MS S.k) instTopologicalSpaceProd
+    (chartedSpaceSelf (MS S.k)) T.inv (T.tube '' modelOpen S.placement S.k)
+    (T.tube '' modelOpen S.placement S.k ∩ ?m.696) ∞ T.inv_smooth inter_subset_left
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+hn :
+  ContMDiffOn nativeModel 𝓘(ℝ, MS S.k) ∞ (fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2)) (htaDirectionDomain T)
+hr :
+  ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ (N.ρ ∘ T.tube ∘ fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2))
+    (htaDirectionDomain T)
+hb : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, ℝ) ∞ fun u => htaNormalCutoff u.2
+⊢ Set ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:64:52: error: don't know how to synthesize implicit argument `t`
+  @inter_subset_left (↑(W U)) (T.tube '' modelOpen S.placement S.k) ?m.696
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+hn :
+  ContMDiffOn nativeModel 𝓘(ℝ, MS S.k) ∞ (fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2)) (htaDirectionDomain T)
+hr :
+  ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ (N.ρ ∘ T.tube ∘ fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2))
+    (htaDirectionDomain T)
+hb : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, ℝ) ∞ fun u => htaNormalCutoff u.2
+⊢ Set ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:64:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:50:30: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+hn :
+  ContMDiffOn nativeModel 𝓘(ℝ, MS S.k) ∞ (fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2)) (htaDirectionDomain T)
+hr :
+  ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ (N.ρ ∘ T.tube ∘ fun w => (‖(T.inv w).1‖⁻¹ • (T.inv w).1, (T.inv w).2))
+    (htaDirectionDomain T)
+hb : ContMDiff 𝓘(ℝ, MS S.k) 𝓘(ℝ, ℝ) ∞ fun u => htaNormalCutoff u.2
+⊢ ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ (htaAdaptTime T) (htaDirectionDomain T)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:77:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.hta_timeShift_smooth`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:94:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  htaAdaptTime T (F.map ?w ?t)
+in the target expression
+  (fun w => F.map w (-htaAdaptTime T w)) ((fun w => F.map w (htaAdaptTime T w)) w) = w
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+D : HTAAdaptFieldData T
+F : HTAFlow (htaNormalizedField T D.b)
+w : ↑(W U)
+⊢ (fun w => F.map w (-htaAdaptTime T w)) ((fun w => F.map w (htaAdaptTime T w)) w) = w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAMap.lean:97:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  htaAdaptTime T (F.map ?w ?t)
+in the target expression
+  (fun w => F.map w (htaAdaptTime T w)) ((fun w => F.map w (-htaAdaptTime T w)) w) = w
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+T : HAUnadaptedTube S G
+D : HTAAdaptFieldData T
+F : HTAFlow (htaNormalizedField T D.b)
+w : ↑(W U)
+⊢ (fun w => F.map w (htaAdaptTime T w)) ((fun w => F.map w (-htaAdaptTime T w)) w) = w
+
+exit=1 killed=None peak_rss_kb=4247936 secs=5 run=047-HTAMap

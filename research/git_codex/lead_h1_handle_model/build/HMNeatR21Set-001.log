@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:37:17: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => N.c ≤ N.ρ y ↔ y ∈ _a
+Error: Application type mismatch: The argument
+  N
+has type
+  NeatFrontier U X
+but is expected to have type
+  NeatFrontier U _a
+in the application
+  N.c
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+y : ↑(W U)
+⊢ N.c ≤ N.ρ y ↔ y ∈ X
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:53:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:58:6: error: Tactic `assumption` failed
+
+case mp.inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.attach
+O : Set ↑(W U)
+M : HandleModelR21 X N S O
+i : Fin j
+w : MS (S i).k
+hw : w ∈ modelRegion (S i).placement (S i).k ∩ {w | 0 ≤ mu1 w}
+hy : M.chart i w ∉ ⋃ i, chartPatchOpen M i
+h : M.chart i w ∈ ⋃ i, M.chart i '' (modelRegion (S i).placement (S i).k ∩ {w | 0 ≤ mu1 w})
+ho : w ∉ modelOpen (S i).placement (S i).k
+he : 40 ≤ ‖w.1‖ ∨ 40 ≤ ‖w.2‖
+hs : 1000 ≤ ‖w.1‖ ^ 2 + 2 * ‖w.2‖ ^ 2
+⊢ 0 ≤ mu1 w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:59:4: error: Type mismatch
+  model_tail_contains M.toHandleModel
+has type
+  X ⊆ M.tail
+but is expected to have type
+  y ∈ X → y ∈ M.tail

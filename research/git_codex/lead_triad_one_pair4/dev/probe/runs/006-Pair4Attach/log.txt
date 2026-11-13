@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Attach.lean:142:43: warning: This simp argument is unused:
+  Fin.val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [capVector, Fin.sum_univ_succ, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ,
+    Fin.succ_zero_eq_one, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Attach.lean:143:27: warning: This simp argument is unused:
+  Fin.succ_zero_eq_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [capVector, Fin.sum_univ_succ, Fin.val_zero, Fin.isValue, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Attach.lean:166:4: error: linarith failed to find a contradiction
+case «0».h1
+b c : Disk 2
+h : cap b = cap c
+hv : ↑(cap b) = ↑(cap c)
+hi : 1 / 2 * (↑b).ofLp 0 = 1 / 2 * (↑c).ofLp 0
+a✝ : (↑b).ofLp ((fun i => i) ⟨0, ⋯⟩) < (↑c).ofLp ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_one_pair4/dev/probe/Pair4Attach.lean:169:4: error: linarith failed to find a contradiction
+case «1».h1
+b c : Disk 2
+h : cap b = cap c
+hv : ↑(cap b) = ↑(cap c)
+hi : 1 / 2 * (↑b).ofLp 1 = 1 / 2 * (↑c).ofLp 1
+a✝ : (↑b).ofLp ((fun i => i) ⟨1, ⋯⟩) < (↑c).ofLp ((fun i => i) ⟨1, ⋯⟩)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=3952352 secs=11 run=006-Pair4Attach

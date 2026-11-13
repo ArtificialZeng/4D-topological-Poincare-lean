@@ -1,0 +1,22 @@
+@Poincare4D.PlacementContract.ControlledSBPlacement : {N : Type} →
+  [inst : TopologicalSpace N] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) N] →
+      {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+        {F : Poincare4D.ThreadingContract.FramedTower N Q} → Poincare4D.PlacementContract.SixStageGeometry F → Type
+Poincare4D.PlacementContract.controlledSBPlacementTarget : Prop
+@Poincare4D.PlacementContract.ControlledSBPlacement.toPlacement : {N : Type} →
+  [inst : TopologicalSpace N] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) N] →
+      {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+        {F : Poincare4D.ThreadingContract.FramedTower N Q} →
+          {G : Poincare4D.PlacementContract.SixStageGeometry F} →
+            (P : Poincare4D.PlacementContract.ControlledSBPlacement G) →
+              Poincare4D.ThreadingContract.OpenCassonPlacement F ↑P.defining.Retained
+@Poincare4D.ThreadingContract.OpenCassonPlacement : {N : Type u_1} →
+  [inst : TopologicalSpace N] →
+    {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+      Poincare4D.ThreadingContract.FramedTower N Q → (X : Type u_1) → [TopologicalSpace X] → Type u_1
+Poincare4D.FiniteBranchingPlumbingTower.physicalBoundary : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) → Set (Poincare4D.FiniteBranchingPlumbingTower.Stage T d)
+
+exit=0 killed=None peak_rss_kb=3905984 secs=13 run=001-Imp

@@ -1,0 +1,10 @@
+import HMNeatRegular
+#check ContDiff.contMDiff
+#check contMDiff_iff_contDiff
+#check ContMDiff.comp_contMDiffOn
+#check ContMDiffOn.comp
+#check Set.Pairwise
+#check Pairwise
+#check Set.disjoint_left
+#check Function.Injective
+#check Set.InjOn

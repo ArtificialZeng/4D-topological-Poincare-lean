@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlue.lean:35:45: error: Application type mismatch: The argument
+  hiy
+has type
+  y ∈ B i
+but is expected to have type
+  1 ∈ interior (Eq (↑(φ i) y))
+in the application
+  interior_subset hiy
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlue.lean:85:26: error: Tactic `assumption` failed
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+H : ha_localLevelFieldTarget U
+X : Set ↑(W U)
+N : NeatFrontier U X
+K : Set ↑(W U)
+hK : IsCompact K
+hlev : K ⊆ {w | N.ρ w = N.c}
+O : ↑K → Set ↑(W U)
+hO : ∀ (x : ↑K), IsOpen[instTopologicalSpaceSubtype] (O x)
+hx : ∀ (x : ↑K), ↑x ∈ O x
+V : ↑K → (y : ↑(W U)) → TangentSpace nativeModel y
+hV : ∀ (x : ↑K), ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, V x y⟩) (O x)
+hr : ∀ (x : ↑K), ∀ y ∈ O x, haD N.ρ y (V x y) = 1
+hs :
+  ∀ (x : ↑K),
+    O x ⊆ interiorStratum U ∨
+      (O x ⊆ {y | haHeight U y < 1 / 2} ∧ ∀ y ∈ O x, haD (haHeight U) y (V x y) = 0 ∧ 0 < haD (haQb N) y (V x y)) ∨
+        O x ⊆ {y | 1 / 2 < haHeight U y ∧ haPi U y ∈ U} ∧
+          ∀ y ∈ O x, haD (haHeight U) y (V x y) = 0 ∧ 0 < haD (haQt N) y (V x y)
+φ : (x : ↑K) → SmoothBumpFunction nativeModel ↑x
+hφ : ∀ (x : ↑K), tsupport ↑(φ x) ⊆ O x
+B : ↑K → Set ↑(W U) := fun x => interior {y | ↑(φ x) y = 1}
+hxB : ∀ (x : ↑K), ↑x ∈ B x
+s : Finset ↑K
+hcover : K ⊆ ⋃ i ∈ s, B i
+D : ↑(W U) → ℝ := fun y => ∑ i ∈ s, ↑(φ i) y
+hD : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ D
+hD0 : ∀ (y : ↑(W U)), 0 ≤ D y
+hKD : ∀ y ∈ K, 1 ≤ D y
+g : ↑(W U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+hgD : ∀ (w : ↑(W U)), 1 / 2 < D w → g w * D w = 1
+F : ↑K → (y : ↑(W U)) → TangentSpace nativeModel y := fun i y => ↑(φ i) y • V i y
+hF : ∀ (i : ↑K), ContMDiff nativeModel nativeModel.tangent ∞ fun y => ⟨y, F i y⟩
+Z : (y : ↑(W U)) → TangentSpace nativeModel y := fun y => g y • ∑ i ∈ s, F i y
+hZ : ContMDiff nativeModel nativeModel.tangent ∞ fun y => ⟨y, Z y⟩
+hFr : ∀ (i : ↑K) (y : ↑(W U)), haD N.ρ y (F i y) = ↑(φ i) y
+hFh : ∀ (i : ↑K), ∀ y ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U), haD (haHeight U) y (F i y) = 0
+hZt : NativeFlow.TangentToEnds U Z
+C : Set ↑(W U) := ⋃ i ∈ s, tsupport ↑(φ i)
+hC : IsCompact C
+y : ↑(W U)
+hy : y ∈ support Z
+hn : y ∉ C
+hz : ∀ i ∈ s, ↑(φ i) y = 0
+⊢ ?m.1193 ∈ s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlue.lean:85:6: error: `simp` made no progress
+
+exit=1 killed=None peak_rss_kb=4297296 secs=5 run=022-HLFGlue

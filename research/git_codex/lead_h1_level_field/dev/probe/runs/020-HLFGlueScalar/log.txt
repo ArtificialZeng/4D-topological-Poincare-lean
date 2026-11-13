@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/HLFGlueScalar.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  θ w
+in the target expression
+  (fun w => θ w / (D w + 1 - θ w)) w * D w = 1
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+D : ↑(W U) → ℝ
+hD : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ D
+hD0 : ∀ (w : ↑(W U)), 0 ≤ D w
+θ : ↑(W U) → ℝ := fun w => (4 * D w - 1).smoothTransition
+hθ : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ θ
+hp : ∀ (w : ↑(W U)), 0 < D w + 1 - θ w
+w : ↑(W U)
+hw : 1 / 2 < D w
+ht : θ w = 1
+⊢ (fun w => θ w / (D w + 1 - θ w)) w * D w = 1
+
+exit=1 killed=None peak_rss_kb=4227024 secs=4 run=020-HLFGlueScalar

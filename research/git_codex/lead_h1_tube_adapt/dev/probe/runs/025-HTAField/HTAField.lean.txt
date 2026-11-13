@@ -1,0 +1,56 @@
+import HTAFieldCore
+import HTAFieldGeometry
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport DifferentialGeometry.Manifold
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+variable {X : Set (W U)} {N : NeatFrontier U X} {S : HandleSiteR2 X N .attach}
+  {G : Set (W U)} (T : HAUnadaptedTube S G)
+
+theorem HAUnadaptedTube.right_inv {w : W U}
+    (hw : w ∈ T.tube '' modelRegion S.placement S.k) : T.tube (T.inv w) = w := by
+  obtain ⟨u, hu, rfl⟩ := hw
+  rw [T.left_inv u hu]
+
+theorem HAUnadaptedTube.inv_mem {w : W U}
+    (hw : w ∈ T.tube '' modelOpen S.placement S.k) :
+    T.inv w ∈ modelRegion S.placement S.k := by
+  obtain ⟨u, hu, rfl⟩ := hw
+  rw [T.left_inv u (hta_modelOpen_subset _ _ hu)]
+  exact hta_modelOpen_subset _ _ hu
+
+/-- The pushed radial coordinate field, before cutoff and rate normalisation. -/
+def htaPushRadial (w : W U) : TangentSpace nativeModel w :=
+  mfderivWithin 𝓘(ℝ, MS S.k) nativeModel T.tube (modelRegion S.placement S.k)
+    (T.inv w) ((T.inv w).1, 0)
+
+/-- Smoothness of the pushed field through the physical boundary. -/
+theorem htaPushRadial_smooth : ContMDiffOn nativeModel nativeModel.tangent ∞
+    (fun w => (⟨w, htaPushRadial T w⟩ : TangentBundle nativeModel (W U)))
+    (T.tube '' modelOpen S.placement S.k) := by
+  have hu := (hta_modelRegion_uniqueDiff S.le_two S.placement S.placement_ne_mixed).uniqueMDiffOn
+  have ht := T.smooth.contMDiffOn_tangentMapWithin (m := ∞) (by simp) hu
+  have hr : ContMDiff 𝓘(ℝ, MS S.k) (𝓘(ℝ, MS S.k)).tangent ∞
+      (fun u : MS S.k => (⟨u, (u.1, 0)⟩ : TangentBundle 𝓘(ℝ, MS S.k) (MS S.k))) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr (contDiff_fst.prodMk contDiff_const)
+  have hc := ht.comp (hr.comp_contMDiffOn T.inv_smooth) (by
+    intro w hw
+    exact T.inv_mem hw)
+  apply hc.congr
+  intro w hw
+  have hi := T.right_inv ((image_mono (hta_modelOpen_subset _ _)) hw)
+  dsimp only [Function.comp_apply, tangentMapWithin, htaPushRadial]
+  congr 1
+
+end Poincare4D.H1.Handle

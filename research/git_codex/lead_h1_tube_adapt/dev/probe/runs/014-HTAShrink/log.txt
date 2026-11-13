@@ -1,0 +1,309 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.map (f ?w) s
+in the target expression
+  (fun y => F.map y s) (f w) ∈ C.chart '' haBox S.placement S.k C.r
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+w : MS S.k
+hw : w ∈ modelOpen S.placement S.k
+⊢ (fun y => F.map y s) (f w) ∈ C.chart '' haBox S.placement S.k C.r
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:44:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffConstSMul 𝓘(ℝ, MS S.k) ∞ ℝ (MS S.k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:57:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f '' modelOpen S.placement S.k
+in the target expression
+  ContMDiffConstSMul 𝓘(ℝ, MS S.k) ∞ ℝ (MS S.k)
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+heq : f '' modelOpen S.placement S.k = ⇑(F.homeomorph (-s)) '' C.chart '' haBox S.placement S.k (a * 40)
+⊢ ContMDiffConstSMul 𝓘(ℝ, MS S.k) ∞ ℝ (MS S.k)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:59:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffConstSMul 𝓘(ℝ, MS S.k) ∞ ℝ (MS S.k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.map (f ?w) s
+in the target expression
+  ContMDiffWithinAt nativeModel 𝓘(ℝ, MS S.k) ∞ (fun y => a⁻¹ • C.inv (F.map y s)) (f '' modelOpen S.placement S.k) w
+
+case refine_3
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+w : ↑(W U)
+hw : w ∈ f '' modelOpen S.placement S.k
+⊢ ContMDiffWithinAt nativeModel 𝓘(ℝ, MS S.k) ∞ (fun y => a⁻¹ • C.inv (F.map y s)) (f '' modelOpen S.placement S.k) w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:63:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (MS S.k) (Set (Disk S.k))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:64:67: error: Tactic `tauto` failed
+
+case interior
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+x : MS S.k
+hp : S.placement = Placement.interior
+hx : x ∈ modelRegion Placement.interior S.k
+⊢ sorry
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:64:67: error: Tactic `tauto` failed
+
+case half
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+x : MS S.k
+s✝ : Side
+hp : S.placement = Placement.half s✝
+hx : x ∈ modelRegion (Placement.half s✝) S.k
+⊢ sorry
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:64:67: error: Tactic `tauto` failed
+
+case mixed
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+x : MS S.k
+s✝ : Side
+hp : S.placement = Placement.mixed s✝
+hx : x ∈ modelRegion (Placement.mixed s✝) S.k
+⊢ sorry
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:67:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖a • ?x‖
+in the target expression
+  ‖a • x‖ < C.r
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+x : MS S.k
+hx : x ∈ modelRegion S.placement S.k
+hxball : sorry
+hxnorm : ‖x‖ ≤ 1
+⊢ ‖a • x‖ < C.r
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:69:54: error: Application type mismatch: The argument
+  x
+has type
+  MS S.k
+but is expected to have type
+  Disk S.k
+in the application
+  S.core x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:69:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (MS S.k × ℕ) (MS S.k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:74:19: error: Tactic `rcases` failed: `hp : (match S.placement with
+  | Placement.mixed s => closedBall 0 1 ∩ {x | 0 ≤ fc x}
+  | x => closedBall 0 1)
+  e` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:79:13: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  Placement.half y = S.4
+at case `Eq.refl`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:83:52: error: Application type mismatch: The argument
+  hw
+has type
+  w ∈ modelRegion S.placement S.k \ modelFace S.placement S.k
+but is expected to have type
+  w ∈ modelRegion S.placement S.k
+in the application
+  hscale hw
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:26:27: error: unsolved goals
+case refine_8
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : HandleSiteR2 X N Mode.attach
+G : Set ↑(W U)
+C : HACenterChart S G
+R : HARadialField S G
+F : HTAFlow R.R
+s : ℝ
+hs : 0 < s
+har : Real.exp (-s) * 40 < C.r
+a : ℝ := Real.exp (-s)
+ha : 0 < a
+ha1 : a ≤ 1
+har' : a * 40 < C.r
+ha_r : a < C.r
+f : MS S.k → ↑(W U) := fun w => F.map (C.chart (a • w)) (-s)
+hscale : MapsTo (fun w => a • w) (modelRegion S.placement S.k) (haBox S.placement S.k C.r)
+hcancel : ∀ (w : MS S.k), F.map (f w) s = C.chart (a • w)
+hmap : MapsTo (fun y => F.map y s) (f '' modelOpen S.placement S.k) (C.chart '' haBox S.placement S.k C.r)
+⊢ f '' modelRegion S.placement S.k ⊆ G
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_tube_adapt/dev/probe/HTAShrink.lean:64:48: warning: This simp argument is unused:
+  coreDom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4263728 secs=15 run=014-HTAShrink

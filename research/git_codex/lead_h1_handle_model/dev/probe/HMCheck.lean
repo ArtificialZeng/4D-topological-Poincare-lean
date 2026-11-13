@@ -1,0 +1,16 @@
+import H1HandleTargetR2
+#check Metric.continuousAt_iff
+#check squeeze_zero_norm
+#check squeeze_zero_norm'
+#check ContinuousAt.smul
+#check ContinuousAt.div
+#check ContinuousAt.sqrt
+#check Real.sqrt_sq_eq_abs
+#check Real.sq_sqrt
+#check Real.sqrt_le_iff
+#check Continuous.prodMk
+#check ContinuousMap.mk
+#check Continuous.subtype_mk
+#check norm_smul
+#check Real.smoothTransition.monotone
+#check EuclideanSpace.norm_sq_eq

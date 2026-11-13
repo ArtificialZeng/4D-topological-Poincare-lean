@@ -1,0 +1,9 @@
+import PlacementProjectionR2
+#check ChartedSpace.atlas
+#check atlas
+#check ChartedSpace.chartAt
+#check OpenPartialHomeomorph
+#check PartialDiffeomorph
+#check isCompact_iff_compactSpace
+#check Homeomorph.t2Space
+#print ChartedSpace

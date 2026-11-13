@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:17:58: error: unsolved goals
+he : ModelWithCorners.boundary P = ModelWithCorners.boundary P
+h0 : ⊥ = 0
+h1 : ⊤ = 1
+p : ↑unitInterval × ↑Sphere3
+⊢ p ∈ univ.prod ∅ ∨ p ∈ {0, 1}.prod univ ↔ p.1 = 0 ∨ p.1 = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:35:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+x : ↑side
+⊢ ↑(Sum.elim (fun p => ⟨((0, p.2), p.1), ⋯⟩) (fun p => ⟨((1, p.2), p.1), ⋯⟩)
+        ((fun x => if (↑x).1.1 = 0 then Sum.inl ((↑x).2, (↑x).1.2) else Sum.inr ((↑x).2, (↑x).1.2)) x)) =
+    ↑x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:50:18: error: `fun_prop` was unable to prove `Continuous (⇑sideEquiv ∘ Sum.inl)`
+
+Issues:
+  No theorems found for `Equiv.mk` in order to prove `Continuous fun a6 =>
+  { toFun := Sum.elim (fun p => ⟨((0, p.2), p.1), ⋯⟩) fun p => ⟨((1, p.2), p.1), ⋯⟩,
+      invFun := fun x => if (↑x).1.1 = 0 then Sum.inl ((↑x).2, (↑x).1.2) else Sum.inr ((↑x).2, (↑x).1.2),
+      left_inv := sideEquiv._proof_3, right_inv := ⋯ }
+    a6`
+  No theorems found for `Equiv.mk` in order to prove `Continuous fun a =>
+  { toFun := Sum.elim (fun p => ⟨((0, p.2), p.1), ⋯⟩) fun p => ⟨((1, p.2), p.1), ⋯⟩,
+      invFun := fun x => if (↑x).1.1 = 0 then Sum.inl ((↑x).2, (↑x).1.2) else Sum.inr ((↑x).2, (↑x).1.2),
+      left_inv := sideEquiv._proof_3, right_inv := ⋯ }
+    (Sum.inl a)`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:50:18: error: `fun_prop` was unable to prove `Continuous (⇑sideEquiv ∘ Sum.inr)`
+
+Issues:
+  No theorems found for `Equiv.mk` in order to prove `Continuous fun a6 =>
+  { toFun := Sum.elim (fun p => ⟨((0, p.2), p.1), ⋯⟩) fun p => ⟨((1, p.2), p.1), ⋯⟩,
+      invFun := fun x => if (↑x).1.1 = 0 then Sum.inl ((↑x).2, (↑x).1.2) else Sum.inr ((↑x).2, (↑x).1.2),
+      left_inv := sideEquiv._proof_3, right_inv := ⋯ }
+    a6`
+  No theorems found for `Equiv.mk` in order to prove `Continuous fun a =>
+  { toFun := Sum.elim (fun p => ⟨((0, p.2), p.1), ⋯⟩) fun p => ⟨((1, p.2), p.1), ⋯⟩,
+      invFun := fun x => if (↑x).1.1 = 0 then Sum.inl ((↑x).2, (↑x).1.2) else Sum.inr ((↑x).2, (↑x).1.2),
+      left_inv := sideEquiv._proof_3, right_inv := ⋯ }
+    (Sum.inr a)`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5CylinderSide.lean:78:2: error: Type mismatch
+  Eq.symm he
+has type
+  ↑x = ↑(sideHomeo (sideHomeo.symm x))
+but is expected to have type
+  ↑x = ((Sum.elim (fun p => ((0, p.2), p.1)) fun p => ((1, p.2), p.1)) ∘ ⇑sideDiffeomorph.symm) x
+
+exit=1 killed=None peak_rss_kb=3888400 secs=9 run=033-TriadR5CylinderSide

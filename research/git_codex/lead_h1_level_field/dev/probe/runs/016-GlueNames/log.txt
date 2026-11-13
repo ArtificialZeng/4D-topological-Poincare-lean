@@ -1,0 +1,56 @@
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+IsCompact.elim_finite_subcover_image.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set X} {b : Set ι}
+  {c : ι → Set X} (hs : IsCompact s) (hc₁ : ∀ i ∈ b, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i ∈ b, c i) :
+  ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i
+SmoothBumpFunction.eventuallyEq_one.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] {c : M}
+  (f : SmoothBumpFunction I c) [FiniteDimensional ℝ E] : ↑f =ᶠ[𝓝 c] 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/GlueNames.lean:7:7: error(lean.unknownIdentifier): Unknown constant `SmoothBumpFunction.isCompact_tsupport`
+SmoothBumpFunction.nonneg.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] {c : M}
+  (f : SmoothBumpFunction I c) {x : M} [FiniteDimensional ℝ E] : 0 ≤ ↑f x
+SmoothBumpFunction.le_one.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] {c : M}
+  (f : SmoothBumpFunction I c) {x : M} [FiniteDimensional ℝ E] : ↑f x ≤ 1
+Real.smoothTransition (x : ℝ) : ℝ
+Real.smoothTransition.zero_of_nonpos {x : ℝ} (h : x ≤ 0) : x.smoothTransition = 0
+Real.smoothTransition.one_of_one_le {x : ℝ} (h : 1 ≤ x) : x.smoothTransition = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/GlueNames.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Real.contDiff_smoothTransition`
+Real.smoothTransition.nonneg (x : ℝ) : 0 ≤ x.smoothTransition
+Real.smoothTransition.le_one (x : ℝ) : x.smoothTransition ≤ 1
+ContMDiffAt.contMDiffAt_tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] {X : TangentBundle I M} (hf : ContMDiffAt I I' n f X.proj) (hmn : m + 1 ≤ n) :
+  ContMDiffAt I.tangent I'.tangent m (tangentMap I I' f) X
+ContMDiffOn.sum_section.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)] [VectorBundle 𝕜 F V] {u : Set M}
+  {ι : Type u_7} {t : ι → (x : M) → V x} {s : Finset ι} (hs : ∀ i ∈ s, ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% t) u) :
+  ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (fun x => ⟨x, ∑ i ∈ s, t i x⟩) u
+ContMDiff.sum_section.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] [(x : M) → AddCommGroup (V x)] [(x : M) → Module 𝕜 (V x)] [VectorBundle 𝕜 F V] {ι : Type u_7}
+  {t : ι → (x : M) → V x} {s : Finset ι} (hs : ∀ i ∈ s, ContMDiff I (I.prod 𝓘(𝕜, F)) n (T% t)) :
+  ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, ∑ i ∈ s, t i x⟩
+ContMDiff.sum.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {ι : Type u_1} {𝕜 : Type u_2} [NontriviallyNormedField 𝕜]
+  {n : ℕ∞ω} {H : Type u_3} [TopologicalSpace H] {E : Type u_4} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {I : ModelWithCorners 𝕜 E H} {G : Type u_5} [AddCommMonoid G] [TopologicalSpace G] [ChartedSpace H G]
+  [ContMDiffAdd I n G] {E' : Type u_6} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_7} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H' M] {t : Finset ι} {f : ι → M → G}
+  (h : ∀ i ∈ t, ContMDiff I' I n (f i)) : ContMDiff I' I n fun x => ∑ i ∈ t, f i x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/GlueNames.lean:20:7: error(lean.unknownIdentifier): Unknown identifier `tsupport_sum_subset`
+tsupport_smul_subset_left.{u_1, u_9, u_10} {X : Type u_1} [TopologicalSpace X] {M : Type u_9} {α : Type u_10} [Zero M]
+  [Zero α] [SMulWithZero M α] (f : X → M) (g : X → α) : (tsupport fun x => f x • g x) ⊆ tsupport f
+tsupport_smul_subset_right.{u_1, u_9, u_10} {X : Type u_1} [TopologicalSpace X] {M : Type u_9} {α : Type u_10} [Zero α]
+  [SMulZeroClass M α] (f : X → M) (g : X → α) : (tsupport fun x => f x • g x) ⊆ tsupport g
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/GlueNames.lean:23:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.iUnion`
+
+exit=1 killed=None peak_rss_kb=4245792 secs=4 run=016-GlueNames

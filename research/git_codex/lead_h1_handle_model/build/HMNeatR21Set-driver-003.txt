@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:34:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.HM.oldDefining_nonneg_iff`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/source/HMNeatR21Set.lean:53:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+exit_code=0 peak_rss_kb=4125664 receipt=/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_handle_model/build/HMNeatR21Set-003.json

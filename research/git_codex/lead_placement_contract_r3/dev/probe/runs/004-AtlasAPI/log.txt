@@ -1,0 +1,31 @@
+ChartedSpace.atlas.{u_4, u_5} {H : Type u_4} {inst✝ : TopologicalSpace H} {M : Type u_5} {inst✝¹ : TopologicalSpace M}
+  [self : ChartedSpace H M] : Set (OpenPartialHomeomorph M H)
+atlas.{u_4, u_5} (H : Type u_4) [TopologicalSpace H] (M : Type u_5) [TopologicalSpace M] [ChartedSpace H M] :
+  Set (OpenPartialHomeomorph M H)
+ChartedSpace.chartAt.{u_4, u_5} {H : Type u_4} {inst✝ : TopologicalSpace H} {M : Type u_5} {inst✝¹ : TopologicalSpace M}
+  [self : ChartedSpace H M] : M → OpenPartialHomeomorph M H
+OpenPartialHomeomorph.{u_5, u_6} (X : Type u_5) (Y : Type u_6) [TopologicalSpace X] [TopologicalSpace Y] :
+  Type (max u_5 u_6)
+PartialDiffeomorph.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5}
+  [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] (I : ModelWithCorners 𝕜 E H₁)
+  (J : ModelWithCorners 𝕜 F H₂) (M : Type u_8) [TopologicalSpace M] [ChartedSpace H₁ M] (N : Type u_9)
+  [TopologicalSpace N] [ChartedSpace H₂ N] (n : WithTop ℕ∞) : Type (max u_8 u_9)
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+Homeomorph.t2Space.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+  (h : X ≃ₜ Y) : T2Space Y
+class ChartedSpace.{u_4, u_5} (H : Type u_4) [TopologicalSpace H] (M : Type u_5) [TopologicalSpace M] :
+  Type (max u_4 u_5)
+number of parameters: 4
+fields:
+  ChartedSpace.atlas : Set (OpenPartialHomeomorph M H)
+  ChartedSpace.chartAt : M → OpenPartialHomeomorph M H
+  ChartedSpace.mem_chart_source : ∀ (x : M), x ∈ (ChartedSpace.chartAt x).source
+  ChartedSpace.chart_mem_atlas : ∀ (x : M), ChartedSpace.chartAt x ∈ ChartedSpace.atlas
+constructor:
+  ChartedSpace.mk.{u_4, u_5} {H : Type u_4} [TopologicalSpace H] {M : Type u_5} [TopologicalSpace M]
+    (atlas : Set (OpenPartialHomeomorph M H)) (chartAt : M → OpenPartialHomeomorph M H)
+    (mem_chart_source : ∀ (x : M), x ∈ (chartAt x).source) (chart_mem_atlas : ∀ (x : M), chartAt x ∈ atlas) :
+    ChartedSpace H M
+
+exit=0 killed=None peak_rss_kb=4068656 secs=10 run=004-AtlasAPI

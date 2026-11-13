@@ -1,0 +1,31 @@
+SmoothBumpFunction.hasCompactSupport.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] {c : M}
+  (f : SmoothBumpFunction I c) [FiniteDimensional ℝ E] [T2Space M] : HasCompactSupport ↑f
+SmoothBumpFunction.contMDiff.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type uH}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] {c : M}
+  (f : SmoothBumpFunction I c) [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] : ContMDiff I 𝓘(ℝ, ℝ) ∞ ↑f
+Real.smoothTransition.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) Real.smoothTransition
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/BumpNames.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `contDiff_smoothTransition`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/BumpNames.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Real.smoothTransition.contMDiff`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/BumpNames.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `isCompact_biUnion`
+Finset.isCompact_biUnion.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] (s : Finset ι) {f : ι → Set X}
+  (hf : ∀ i ∈ s, IsCompact (f i)) : IsCompact (⋃ i ∈ s, f i)
+IsCompact.union.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
+  IsCompact (s ∪ t)
+isClosed_tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] (f : X → α) :
+  IsClosed (tsupport f)
+closure_minimal.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (h₁ : s ⊆ t) (h₂ : IsClosed t) : closure s ⊆ t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/BumpNames.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `notMem_tsupport`
+image_eq_zero_of_notMem_tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] {f : X → α}
+  {x : X} (hx : x ∉ tsupport f) : f x = 0
+ContMDiffOn.contMDiffAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {x : M} {n : ℕ∞ω} (h : ContMDiffOn I I' n f s) (hx : s ∈ 𝓝 x) :
+  ContMDiffAt I I' n f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_level_field/dev/probe/BumpNames.lean:17:7: error(lean.unknownIdentifier): Unknown constant `ModelWithCorners.uniqueMDiff`
+Bundle.TotalSpace.ext.{u_1, u_4, u_5} {B : Type u_1} {F : Type u_4} {E : B → Type u_5} {x y : Bundle.TotalSpace F E}
+  (proj : x.proj = y.proj) (snd : x.snd ≍ y.snd) : x = y
+
+exit=1 killed=None peak_rss_kb=4240864 secs=4 run=017-BumpNames

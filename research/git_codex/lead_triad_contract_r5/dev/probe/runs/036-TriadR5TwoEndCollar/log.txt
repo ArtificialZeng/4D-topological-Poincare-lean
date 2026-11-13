@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:55:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.TriadContractR5.ProductTopology.branch_sources`:
+  [CompactSpace P]
+  [T2Space P]
+  [ChartedSpace (EuclideanHalfSpace 4) P]
+  [IsManifold (𝓡∂ 4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace P] [T2Space P] [ChartedSpace (EuclideanHalfSpace 4) P] [IsManifold (𝓡∂ 4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:67:24: error: Application type mismatch: The argument
+  Eq.trans ha (Eq.symm hb)
+has type
+  Eq.{1} (Sum.inl a) (Sum.inr b)
+but is expected to have type
+  Eq.{?u.39 + 2} ?m.82 ?m.85
+in the application
+  Sum.noConfusion ⋯
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:70:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : P × ↑unitInterval) → Decidable (x ∈ (lowerBranch p0).source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:76:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : P × ↑unitInterval) → Decidable (x ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:76:68: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : P × ↑unitInterval) → Decidable (x ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:97:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : P × ↑unitInterval) → Decidable (x ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_triad_contract_r5/dev/probe/TriadR5TwoEndCollar.lean:97:73: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (x : P × ↑unitInterval) → Decidable (x ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=3905712 secs=10 run=036-TriadR5TwoEndCollar
