@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R3ParentReduction.lean:27:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (PlacementContractR3.blockIn T m s.d ⋯ s.parent) (H.P.G q)
+in the target expression
+  ↑(↑(Q.chart τ) ((PlacementContractR3.blockIn T m s.d ⋯ s.parent) ((concreteHalves s H.P).P.G q))) =
+    !₂[-q.1.im, q.1.re, q.2.re, q.2.im]
+
+T : LevelTree
+m : ℕ
+s : SeamIndex T m
+H : Halves s
+Q : ParentCharts s H
+τ : ℝ
+q : ℂ × ℂ
+hq : q ∈ parentPiece s.delta (concreteHalves s H.P).P.ε ∩ phaseWindow τ
+hi : q.1.im ≤ 0
+⊢ ↑(↑(Q.chart τ) ((PlacementContractR3.blockIn T m s.d ⋯ s.parent) ((concreteHalves s H.P).P.G q))) =
+    !₂[-q.1.im, q.1.re, q.2.re, q.2.im]
+
+exit=1 killed=None peak_rss_kb=3983984 secs=11 run=075-SBA5R3ParentReduction

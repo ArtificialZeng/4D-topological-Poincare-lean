@@ -1,42 +1,73 @@
-# FINAL HANDOFF — continuation 2 PARTIAL / BLOCKED
+# A5 continuation 3 handoff
 
-Authority remains Claude. No accepted R1/R2 source, frozen target or manifest was changed. No network, sub-agent, Git mutation, installation, environment edit or write outside this scope occurred. The original Poincare theorem remains INCOMPLETE.
+## Stopped with parent compatibility open
 
-## Completed part (a)
+Claude's certified-base revision is implemented. Fifteen new modules officially compile with exit 0. The remaining mathematical obligation is `Poincare4D.SBA5.R3.ParentCompatibilityTargetR3`, equivalent by a compiled theorem to the frozen `CollarResidualTargetR3`.
 
-`Poincare4D.SBA5.R2.collarOpenness_holds` in source/SBA5ResidualR2OpenCover.lean proves `CollarOpenness s H` for every seam s and every valid R2 Halves H. The exact input is the structure H; there is no new A1, A3 or openness hypothesis. It constructs the closed-child open embedding including depth zero, proves exact parent/child block preimage identities and uses the finite compact closed block cover. All previous continuity/injectivity fields now give full CollarEmbedding without a residual openness assumption.
+## Completed
 
-## Blocked parts (b)/(c)
+- `SBA5BaseR3` builds `baseOfA1Certified` by selecting the strong `CertifiedRawAtlas` and preserving its literal/canonical certificate.
+- `SBA5GapR3` freezes the authorized residual substitution. SHA256 is `0a7a9554b568e4abddf5f8e116a7967bb985c723cc0c35c79d1dbafa70319e53`.
+- The child family uses `SBase.childMap` at the selected parent width. `SBA5R3ChildRaw` proves compatibility with all five A1 shapes and canonical charts. `SBA5R3ChildTransport` proves full compatibility with every certified Stage base chart.
+- Accepted `R2.collarOpenness_holds` supplies openness. `parentCharts_changeChild` keeps the parent charts valid for the concrete child witness.
+- `SBA5R3ParentReduction` proves `CollarResidualTargetR3 ↔ ParentCompatibilityTargetR3`.
+- `SBA5R3ParentFacts` and `SBA5R3ParentClip` prove inner cutoff agreement, local profile derivative bounds and smooth clipping estimates.
+- `SBA5AssemblyR3` supplies explicitly conditional stage and smooth targets. The accepted PCS suppliers import and are consumed in the three-input terminal.
+- `SBA5AuditR3` officially passes with 387 owned constants, 262 theorems, full closure 83,527 and R3-root closure 83,243. Both closures use exactly the three allowed axioms.
 
-The proposed literal-chart reduction requires a chart-shape or actual raw-transition certificate for the SELECTED atlas used in BaseR2.baseOfA1. The accepted RawAtlas type stores exactly I/chart/cover/good/compat. The A1 literal-shape conjunct was discarded by rawAtlas_of_A1; rawOfA1 uses Classical.choice of Nonempty of that weaker type. The prior description that this selection retained the particular literal A1 family was not justified. The accepted StageBase result is valid, but that certificate is not in its selected atlas type.
+## Remaining construction and strike limit
 
-SBA5ResidualR2Choice formally checks proof-insensitivity of that selection. SBA5ResidualR2Transport proves the exact raw-compatibility-to-selected-base reduction and the completed A4 normal-chart transport. They do not invent a NormalChart/literal-shape premise for an arbitrary selected chart. SBA5ResidualR2Certified constructs a stronger CertifiedRawAtlas from the SAME frozen A1 and proves its selected value retains its literal/canonical certificate. This is a reviewable repair candidate, not an equality with the old chosen value and not a replacement of the frozen consumer.
+The parent charts still need compatibility with each certified raw A1 shape in block coordinates, followed by off-seam transport. The corner-smoothness, outside-A3 and R2 junction hypotheses are available. The current unfinished approach localizes a profile so that existential junction parameters can be used consistently with a chosen parent witness. The compiled inner cutoff agreement is available for comparing junction models.
 
-See BLOCKER_RESIDUAL_R2.md for exact source locations and limits. This is not a compiled counterexample or a non-derivability theorem for the residual. The direct literal, interior GoodChart and retained-certificate routes were examined; the current frozen selected-family comparison is not proved. Under the non-interactive blocking instruction, compatibility work stops at this interface issue rather than changing the frozen target or hiding a new assumption.
+`SBA5R3ParentExtension` reached three failed probes, runs 080, 081, 082, each exit 1. Its final archived source has a Lipschitz coefficient coercion mismatch at line 79. The candidate claims only preliminary profile localization. It supplies no compiled parent transition theorem. Its candidate and logs remain in `dev/probe/`, with no probe or official object and no official import. Work on this module stopped at the binding strike limit.
 
-## Exact remaining target
+The requested `collarResidualTargetR3_holds`, seven-input `stageBase_of_leavesR3`, `smoothStage_of_leavesR3` and two-input `smoothStage_of_A2_and_junction` remain pending. The next proof work is the parent compatibility family.
 
-SBA5ResidualR2Reduction proves `CollarResidualTargetR2 ↔ CompatibilityOnlyTargetR2`, which removes the now-proved openness field and leaves exactly the two compatibility families against the unchanged base. Neither side is inhabited in this delivery. No `collarResidualTargetR2_holds` or `stageBase_of_leavesR3` is asserted.
+## Exact available theorem types
 
-The final available full assembly remains the accepted `Poincare4D.SBA5.stageBase_of_leavesR2`, with EXACTLY:
+`stageBase_of_leavesR3_of_residual` yields `stageBaseTarget`. `smoothStage_of_leavesR3_of_residual` yields `smoothStageTarget`. Both take exactly
 
-1. Poincare4D.SBase.A1
-2. Poincare4D.SBase.A4
-3. Poincare4D.ParentCollarLead.pcollA2TargetR2
-4. Poincare4D.ParentCollarLead.pcollCornerSmoothTarget
-5. Poincare4D.ParentCollarLead.pcollA3OutsideTarget
-6. Poincare4D.ParentCollarLead.pcollA3JunctionTargetR2
-7. Poincare4D.ParentCollarLead.pcollParentHalfTargetR2
-8. Poincare4D.SBA5.R2.CollarResidualTargetR2 — still OPEN.
+1. `SBase.A1`
+2. `SBase.A4`
+3. `ParentCollarLead.pcollA2TargetR2`
+4. `ParentCollarLead.pcollCornerSmoothTarget`
+5. `ParentCollarLead.pcollA3OutsideTarget`
+6. `ParentCollarLead.pcollA3JunctionTargetR2`
+7. `ParentCollarLead.pcollParentHalfTargetR2`
+8. `SBA5.R3.CollarResidualTargetR3`
 
-Conclusion: SmoothStageLead.stageBaseTarget. The same-gap SmoothStage corollary is unchanged. No renamed compatibility hypothesis is presented as a residual-free R3 theorem.
+`smoothStage_of_A2_junction_and_parent` yields `smoothStageTarget` from exactly
 
-## Official builds and audit
+1. `ParentCollarLead.pcollA2TargetR2`
+2. `ParentCollarLead.pcollA3JunctionTargetR2`
+3. `SBA5.R3.ParentCompatibilityTargetR3`
 
-All seven new modules have -001 official receipts with exit 0: Choice, ChildClosed, OpenCover, Transport, Certified, Reduction and Audit (each prefixed SBA5ResidualR2). The exact receipt paths are listed in REPORT.md and VERIFICATION_RESIDUAL_R2.json.
+## Official status and verification
 
-Throwing audit: 308 owned constants, 195 theorem declarations, closure 82,681; new-root closure 81,845; exactly propext, Quot.sound, Classical.choice. Unknown constants throw; all owned declarations are safe/total/axiom-free with no implemented_by; unsafe/partial or non-std3 closure constants throw. The new-root closure has no forbidden R1 dependency. Exact-type checks also verify the now-completed SBase.a4_holds and pcollCornerHomeo_holds suppliers. The audit confirms exactly five weak RawAtlas fields and rejects any unexpected residual inhabitant or R3 claim.
+| Module | Receipt | Exit code |
+|---|---|---|
+| `SBA5BaseR3` | `build/SBA5BaseR3-001.json` | 0 |
+| `SBA5GapR3` | `build/SBA5GapR3-001.json` | 0 |
+| `SBA5R3ChartTools` | `build/SBA5R3ChartTools-001.json` | 0 |
+| `SBA5R3Halves` | `build/SBA5R3Halves-001.json` | 0 |
+| `SBA5R3ChildGeometry` | `build/SBA5R3ChildGeometry-001.json` | 0 |
+| `SBA5R3RimFacts` | `build/SBA5R3RimFacts-001.json` | 0 |
+| `SBA5R3RimCompat` | `build/SBA5R3RimCompat-001.json` | 0 |
+| `SBA5R3OuterCompat` | `build/SBA5R3OuterCompat-001.json` | 0 |
+| `SBA5R3ChildRaw` | `build/SBA5R3ChildRaw-001.json` | 0 |
+| `SBA5R3ChildTransport` | `build/SBA5R3ChildTransport-001.json` | 0 |
+| `SBA5R3ParentFacts` | `build/SBA5R3ParentFacts-001.json` | 0 |
+| `SBA5R3ParentClip` | `build/SBA5R3ParentClip-001.json` | 0 |
+| `SBA5R3ParentReduction` | `build/SBA5R3ParentReduction-001.json` | 0 |
+| `SBA5AssemblyR3` | `build/SBA5AssemblyR3-001.json` | 0 |
+| `SBA5AuditR3` | `build/SBA5AuditR3-001.json` | 0 |
 
-All final source/snapshot/object/log hashes, unchanged R1/R2 source/gap/input freezes, the six new source freezes and current supplier source/object hashes verify. No new module reached three failed attempts. The only failed probes were ChildClosed 046 (then 047 passed), OpenCover 048 (then 049 passed), Audit 053 (then 054 passed); all official builds passed first attempt. All runs stayed under the prepared caps.
+Each row is an official first build with exit 0. All source/snapshot/object/log/receipt hashes verify. Every official module has a successful probe with the same Lean code. The only GapR3 probe/source difference is a revision-number comment. Nine freeze manifests verify. `VERIFICATION_R3.json` and `INPUTS_R3.json` provide the machine-readable results. All previous accepted source and gap bytes are preserved.
 
-REPORT_R2_ACCEPTED.md preserves the previous report. HANDOFF_RESIDUAL_CHECKPOINT_HISTORY.md preserves per-module checkpoints. SOURCE_RESIDUAL_R2_FREEZE.sha256 and INPUTS_RESIDUAL_R2.json record current proof sources/suppliers. The original R1/R2 accepted consumer files remain unchanged. No new task allocation, priority change or interface revision is asserted; the certified-selection candidate is left for the lead's review.
+Audit roots exclude the R1 parent collar and old weak selected base. The audit checks the exact theorem inputs, throws on unknown constants and rejects disallowed owned declarations and closure axioms.
+
+## Process record
+
+The initial batched inspection and later LEAN_PATH inspection exceeded the 8 KB output cap. Probe 071 hit the 240-second watchdog. Assembly probe 076 ran before a dependency object existed. Audit probe 083 had a data-returning theorem declaration error. Audit probe 084 passed its closure walks and failed writing a duplicated output-directory path. Corrected probe 085 and official audit both pass. The failed ParentExtension remains stopped after its three attempts.
+
+`PLAN.md` contains the field disposition. `REPORT.md` contains proof scope and receipts. `HANDOFF_R3_CHECKPOINT_HISTORY.md` preserves every checkpoint from this turn. The explicit childMap selection at parent width is the implementation choice to review. The original Poincare theorem remains incomplete.

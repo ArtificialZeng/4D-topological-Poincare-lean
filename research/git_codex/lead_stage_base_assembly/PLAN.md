@@ -80,3 +80,36 @@ Three failed probes per module; no new axiom, no modifications of frozen supplie
 Independent construction attempts: direct use of literal-family classification encounters the discarded conjunct; the GoodChart/canonical route supplies only interior transition compatibility; retaining the classification in CertifiedRawAtlas succeeds but produces a different certified value that cannot silently replace the frozen base. The latter is delivered as a diagnostic repair candidate, without changing accepted files or asserting an equality with the old selection.
 
 The exact frozen residual is reduced by a proved iff to the two compatibility families. It is not discharged; no R3 theorem is asserted and no new compatibility hypothesis is concealed in one. This is a proof-interface blockage, not a compiled counterexample or non-derivability theorem.
+
+# Continuation 3, authorized certified-base revision
+
+Build BaseR3.certifiedFamily by choice of the STRONG CertifiedRawAtlas type. Only project to RawAtlas when passing the family into baseOfRaw. Keep a theorem exposing the literal/canonical certificate for every selected index. Construct baseOfA1Certified with all existing off-seam field proofs.
+
+Freeze CollarResidualTargetR3 by substituting baseOfA1Certified into the exact R2 residual. Reuse the proved collarOpenness_holds.
+
+Child compatibility cases: canonical charts use GoodChart. Normal charts use the exact A4 childChart_normal_compat. Plumbing and port cases use outer-collar/port separation. Outer and rim cases reduce to explicit outside coordinate changes, with the rim square-root inverse smooth away from the zero-depth corner. Transport raw compatibility through raw_transition_to_base and identify the fixed Stage child chart on its source.
+
+Parent compatibility cases: construct/identify a raw parent chart on its off-core piece. Reduce same-block transitions to the literal certified A1 shapes. Use corner-smoothness for local plumbing coordinates, outside-A3 for the outside arc, and junction-A3 R2 for the junction pieces. Different blocks are disjoint off seams. Check existential junction parameters against the chosen ParentCollarR2 witness when applying the target.
+
+Probe PCSSmooth, PCSOutside and PCSPlug before the two-hypothesis corollary. Official receipts only in build, wrappers only, three failed attempts per module. Each unfinished obligation is attempted directly in a small module. All prior accepted files remain covered by their freeze manifests.
+
+## Continuation 3 field disposition
+
+| Field | Certified-base construction and result |
+|---|---|
+| `StageBase.ι` | `BaseIndex` of the raw projection of the selected `CertifiedRawAtlas` |
+| `StageBase.chart` | `BaseR2.baseChart` restricts each certified raw chart to `offBlock` and lifts through A0 |
+| `StageBase.off_seams` | `baseChart_off`, with off-seam membership carried by the subtype |
+| `StageBase.cover` | `baseChart_cover`, from the certified raw cover and A0 off-seam openness |
+| `StageBase.reads` | `baseChart_reads`, from each raw chart's `GoodChart` boundary reading |
+| `StageBase.compat` | `baseChart_compat`, using raw compatibility and off-seam disjointness of different blocks |
+| `StageBase.canon` | `baseChart_canon`, using `GoodChart` compatibility and canonical transport |
+| Collar openness | Reuse `R2.collarOpenness_holds` |
+| Collar child geometry | Select the explicit `SBase.childMap` at the chosen parent width |
+| `SeamCollar.childChart_base` | `R3.child_compat_certified_base`, for every base index and every phase |
+| `SeamCollar.parentChart_base` | Unresolved parent raw-chart compatibility with the certified shapes |
+| Other collar fields | `assembleCollarR2` reuses the accepted geometry, injectivity, embedding, avoidance, boundary and chart formula proofs |
+
+The child proof covers NormalChart, plumbing, outer, rim, port and canonical cases. The rim lemmas allow the full frozen `η < normalRadius` range. The parent-side prerequisites now include cutoff agreement, derivative flatness and a smooth clipping construction. The preliminary profile-localization candidate stopped after three failed probes. The exact remaining family is `ParentCompatibilityTargetR3`, proved equivalent to the frozen `CollarResidualTargetR3`.
+
+The compiled assembly keeps this parent/residual premise explicit. The requested seven-leaf assembly and two-leaf terminal remain pending. Current conditional terminal inputs are recorded in REPORT.md and HANDOFF.md.
