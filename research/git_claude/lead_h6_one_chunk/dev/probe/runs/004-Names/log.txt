@@ -1,0 +1,83 @@
+Handle : ℕ → Type
+@[reducible] def Poincare4D.CompactTriadInterface.Handle : ℕ → Type :=
+fun k => DifferentialGeometry.Topology.Disk k × DifferentialGeometry.Topology.Disk (5 - k)
+DifferentialGeometry.Topology.Disk : ℕ → Type
+@[reducible] def DifferentialGeometry.Topology.Disk : ℕ → Type :=
+fun n => ↑(Metric.closedBall 0 1)
+Foot : (k : ℕ) → Set (Handle k)
+sphereDisk : ↑CompactTriadInterface.Sphere2 → DifferentialGeometry.Topology.Disk 3
+def Poincare4D.CompactTriadInterface.sphereDisk : ↑CompactTriadInterface.Sphere2 →
+  DifferentialGeometry.Topology.Disk 3 :=
+fun s => ⟨↑s, ⋯⟩
+sphereFoot : ↑CompactTriadInterface.Sphere2 → DifferentialGeometry.Topology.Disk 2 → ↑(Foot 3)
+def Poincare4D.CompactTriadInterface.sphereFoot : ↑CompactTriadInterface.Sphere2 →
+  DifferentialGeometry.Topology.Disk 2 → ↑(Foot 3) :=
+fun s a => ⟨(sphereDisk s, a), ⋯⟩
+zeroDisk : (k : ℕ) → DifferentialGeometry.Topology.Disk k
+@[reducible] def Poincare4D.CompactTriadInterface.Sphere2 : Set (EuclideanSpace ℝ (Fin 3)) :=
+Metric.sphere 0 1
+@Section10RequestBridge.PassNormalization.toLegacy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) (↑⊤) P] →
+          {U : Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintR3 E} →
+                  {T : Section10RequestBridge.RawMiddle B} →
+                    (N : Section10RequestBridge.PassNormalization T) →
+                      {C : Section10RequestBridge.PostPassConfiguration N} →
+                        (X : Section10RequestBridge.PostPassTowers N C) → PassNormalizationR3 (T.withPostPass X)
+@Section10RequestBridge.RequestFamily.toLegacy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) (↑⊤) P] →
+          {U : Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintR3 E} →
+                  {T : Section10RequestBridge.RawMiddle B} →
+                    {N : Section10RequestBridge.PassNormalization T} →
+                      {C : Section10RequestBridge.PostPassConfiguration N} →
+                        {X : Section10RequestBridge.PostPassTowers N C} →
+                          Section10RequestBridge.RequestFamily N C X → RequestFamilyR3 (T.withPostPass X)
+@WhitneyActionR3 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) (↑⊤) P] →
+          {U : Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {E : Section10SkeletonR2.ImprovedEndsR2 R} →
+                {B : BlueprintR3 E} →
+                  {T : RawMiddleR3 B} →
+                    PassNormalizationR3 T →
+                      {J : RequestFamilyR3 T} → (H : ReturnedFamilyR3 J) → PrescribedMotionR3 H → Type
+CompactBlockStage.CompactBlockCharts : (X : Type u_1) →
+  (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+IccLeftChart : (x y : ℝ) → [h : Fact (x < y)] → OpenPartialHomeomorph (↑(Set.Icc x y)) (EuclideanHalfSpace 1)
+IccRightChart : (x y : ℝ) → [h : Fact (x < y)] → OpenPartialHomeomorph (↑(Set.Icc x y)) (EuclideanHalfSpace 1)
+@Topology.IsEmbedding.toHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → {f : X → Y} → Topology.IsEmbedding f → X ≃ₜ ↑(Set.range f)
+@LocallyFinite.finite_nonempty_inter_compact : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] {s : Set X}
+  {f : ι → Set X}, LocallyFinite f → IsCompact s → {i | (f i ∩ s).Nonempty}.Finite
+ChartedSpace.locallyCompactSpace : ∀ (H : Type u_1) (M : Type u_2) [inst : TopologicalSpace H]
+  [inst_1 : TopologicalSpace M] [ChartedSpace H M] [LocallyCompactSpace H], LocallyCompactSpace M
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/dev/probe/Names.lean:28:77: error: Ambiguous term
+  W
+Possible interpretations:
+  ↑(CompactTriadInterface.W U) : Type
+  
+  ↑(Section10Skeleton.W U) : Type
+@TriadProduct : {P : Type} → [inst : TopologicalSpace P] → {U : Opens P} → RelTriad U → Type
+Sphere4 : Set (EuclideanSpace ℝ (Fin 5))
+Euclidean4 : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/dev/probe/Names.lean:32:0: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instChartedSpaceEuclideanSpaceRealFinElemHAddNatOfNatSphere', which is 'noncomputable'
+def Poincare4D.CompactBlockStage.stageUnion.{u} : {X : Type u} → (ℕ → Set X) → ℕ → Set X :=
+fun {X} B n => {x | ∃ i ≤ n, x ∈ B i}
+
+exit=1 killed=None peak_rss_kb=4259344 secs=12 run=004-Names
