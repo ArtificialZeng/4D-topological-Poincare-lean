@@ -52,3 +52,18 @@ Blocking formal steps after splitting and proving seeds:
 - For hQ, complete the scalar primitive bound, radial smooth map and smooth inverse on its image, then the smallness/relative openness/face package. HNFBase proves the explicit smooth two-sided base inverse; HNFSaturation proves the positive smooth density and its strictly increasing smooth primitive with identity/sign properties. These do not yet construct HNFCoordinates.
 
 Neither gap is asserted false, discharged by an axiom, or replaced by a weakened frozen target. No human input was requested. Stop as instructed rather than assert an unsupported final theorem. See REPORT.md for exact formulas, signatures, evidence and the audit probe correction; VERIFICATION.json and SOURCE_MANIFEST.json provide machine-readable bindings. No outside writes, Git mutations, environment edits, network or sub-agents. Original theorem INCOMPLETE.
+
+## Continuation 2 — active sign-control supplier
+Accepted prior partial commit: 95bdb06600, lead gate AcceptH1NormalFormPartial. Only hnf_signControlTarget is assigned here; another worker owns Euclidean compression. Exit-0 Lean modules and the frozen statements are immutable. New sign-control modules and HNFAudit2 will be added; probes precede official builds. No new official attempts yet.
+
+### Continuation 2: HNFSignCompact
+Probe 031 exit 0; official HNFSignCompact-001 exit 0. Relative compact-neighbourhood lemma HNFcompact_tube and positive-radius closed-ball unique differentiability proved. All earlier exit-0 modules unchanged.
+
+### Continuation 2: HNFSignAnnulus
+Probe 034 exit 0; official HNFSignAnnulus-001 exit 0. Uniform radial strict monotonicity proved for an arbitrary relative transverse domain with zero in it. The proof uses continuous within derivatives and compact sphere times zero; no ambient extension.
+
+### Continuation 2: HNFSignScalar
+Probe 037 exit 0; official HNFSignScalar-001 exit 0. Generic exact sign control proved from the annulus, adapted zero slices and compact inner-core strict negativity. No additional analytic supplier is assumed.
+
+### Continuation 2: HNFSignTubeFacts
+Probe 036 exit 0; official HNFSignTubeFacts-001 exit 0. Nonmixed domain identification, scalar smoothness and full-region radial derivative positivity proved from frozen tube/core fields. The previous auxiliary core-domain differentiability input is supplied by HNFball_uniqueDiff; no extra hypothesis remains.

@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_normal_form/dev/probe/HNFSignAnnulus.lean:65:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r • ?y - ?s • ?y
+in the target expression
+  ‖(r • 1 • θ, z).1 - (1 • θ, 0).1‖ < ε
+
+E : Type u_1
+F : Type u_2
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : ProperSpace E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+Z : Set F
+hZ : 0 ∈ Z
+f : E × F → ℝ
+hf : ContDiffOn ℝ ∞ f (HNFsignRegion Z)
+hu : UniqueDiffOn ℝ (HNFsignRegion Z)
+ht : ∀ (θ : E), ‖θ‖ = 1 → 0 < (fderivWithin ℝ f (HNFsignRegion Z) (θ, 0)) (θ, 0)
+D : Set (E × F) := HNFsignRegion Z
+d : E × F → ℝ := fun w => (fderivWithin ℝ f D w) (w.1, 0)
+K : Set (E × F) := sphere 0 1 ×ˢ {0}
+hc : ContinuousOn d D
+hK : IsCompact K
+hKD : K ⊆ D
+hKpos : MapsTo d K (Ioi 0)
+ε : ℝ
+hε : ε > 0
+hpos : ∀ w ∈ D, ∀ v ∈ K, dist w v < ε → d w ∈ Ioi 0
+a : ℝ := min (ε / 2) (1 / 2)
+b : ℝ := min (ε / 2) 1
+ha : 0 < a
+haε : a < ε
+ha1 : a ≤ 1 / 2
+hb : 0 < b
+hbε : b < ε
+hb1 : b ≤ 1
+θ : E
+hθ : ‖θ‖ = 1
+z : F
+hz : z ∈ Z
+hzb : ‖z‖ < b
+hnz : ‖z‖ < 40
+hmap : MapsTo (fun r => (r • θ, z)) (Icc (1 - a) (1 + a)) D
+r : ℝ
+hr : r ∈ Ioo (1 - a) (1 + a)
+hr0 : 0 < r
+hwr : (r • θ, z) ∈ D
+⊢ ‖(r • 1 • θ, z).1 - (1 • θ, 0).1‖ < ε
+
+exit=1 killed=None peak_rss_kb=4281040 secs=5 run=033-HNFSignAnnulus
