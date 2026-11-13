@@ -1,0 +1,68 @@
+structure ParentCollarR2 {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (N : ℕ) where
+  ε : ℝ
+  ε_pos : 0 < ε
+  ε_lt : ε < ExplicitFiniteGeneratorTubes.radius sign k
+  ε_small : ExplicitFiniteGeneratorTubes.radius sign k + ε ≤ 1 / 16
+  /-- The half-width of the junction boxes (the cutoff scale of `jPolarR2`). -/
+  η₀ : ℝ
+  η₀_pos : 0 < η₀
+  η₀_small : η₀ ≤ 1 / 32
+  /-- The profile bound, DECOUPLED from `ε`. -/
+  κ : ℝ
+  lam : ℝ → ℝ
+  lam_profile : IsProfile lam (ExplicitFiniteGeneratorTubes.radius sign k) (1 / 4) κ
+  /-- The cones `|X| ≤ D̃/2 ≤ (ε + κ)/2` lie well inside the junction boxes. -/
+  cone_fits : ε + κ ≤ η₀
+  G : ℂ × ℂ → FiniteKinkPlumbing.Space sign
+  periodic : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε, G (q.1 + 1, q.2) = G q
+  inj : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    ∀ q' ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε, G q = G q' →
+      q'.2 = q.2 ∧ q'.1.im = q.1.im ∧ ∃ z : ℤ, q'.1.re = q.1.re + z
+  /-- Open embedding INTO THE BLOCK on every phase window of the parent side (depth zero included). -/
+  emb : ∀ τ₀ : ℝ, IsOpenEmbedding
+    (fun q : (parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε ∩ SmoothStageLead.phaseWindow τ₀ :
+      Set (ℂ × ℂ)) => G q)
+  /-- The zero-depth trace on the closed disk: the original attaching map. -/
+  trace : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε, q.1.im = 0 →
+    ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k →
+    ∃ a : FiniteKinkPorts.OuterTorus N,
+      a.1 = (FiniteOuterCoordinates.circleCoordinate N).symm ((q.1.re : ℝ) : loopCircle) ∧
+      (a.2 : ℂ) = (normalRadius / ExplicitFiniteGeneratorTubes.radius sign k) • q.2 ∧
+      G q = CoreFramedTubeBridge.explicitAttachMap sign (fun _ => N) k a
+  /-- Boundary exactly at depth zero. -/
+  boundary : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    (G q ∈ FiniteKinkBoundary.boundarySet sign ↔ q.1.im = 0)
+  /-- The collar meets the attached tubes only in its own core. -/
+  off_tubes : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    ∀ (count : Fin n → ℕ) (k' : Fin n) (a : FiniteKinkPorts.OuterTorus (count k')),
+      G q = CoreFramedTubeBridge.explicitAttachMap sign count k' a →
+        k' = k ∧ q ∈ SmoothStageLead.seamModelCore (ExplicitFiniteGeneratorTubes.radius sign k)
+  /-- The collar misses the block's own outer mark. -/
+  off_outer : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    ∀ a : FiniteKinkPorts.OuterTorus n, G q ≠ FiniteCorrectedOuterMark.correctedMark sign a
+  /-- Pinned formula, local middle `η₀ ≤ τ ≤ 1/2 − η₀`, off the core: the corrected local collar. -/
+  local_formula : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    0 < regDepth lam (-q.1.im) q.2 → η₀ ≤ q.1.re → q.1.re ≤ 1 / 2 - η₀ →
+    ∃ h : collarRealR (sign k) lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius,
+      G q = FiniteKinkPlumbing.localInclusion sign k
+        ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) (by norm_num : normalRadius ≤ portRadius)).symm ⟨_, h⟩)
+  /-- Pinned formula, outside arc `1/2 ≤ τ ≤ 1`, off the core: the unchanged `parentCoord`. -/
+  outside_formula : ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    0 < regDepth lam (-q.1.im) q.2 → 1 / 2 ≤ q.1.re → q.1.re ≤ 1 →
+    ∃ o : FiniteKinkPorts.Outside n, ((o.1 : ℂ), (o.2 : ℂ)) = parentCoord sign k q ∧
+      G q = FiniteKinkPlumbing.outsideInclusion sign o
+  /-- Pinned formula, the local side of the junction boxes `0 ≤ s_j(τ − τ_j) < η₀`, off the core: the
+  redesigned cone `jPolarR2` (it is the exact local collar for `s_j(τ − τ_j) ≥ η₀`, the exact outside collar for
+  `s_j(τ − τ_j) ≤ 0`). -/
+  cone_formula : ∀ (j : Bool), ∀ q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) ε,
+    0 < regDepth lam (-q.1.im) q.2 → 0 ≤ jSide j * (q.1.re - jTau j) → jSide j * (q.1.re - jTau j) < η₀ →
+    ∃ h : jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jPolarR2 (sign k) j lam η₀ q) ∈
+        cReg ((k, j) : FiniteKinkPorts.Label n),
+      G q = cdisk sign (k, j) ⟨_, h⟩
+  /-- Negative depth: smooth with smooth inverse against every canonical chart of the block. -/
+  smooth_neg : ∀ (τ₀ : ℝ) (i : Option (FiniteKinkPorts.Label n)),
+    compatOn (fun p : negWindow (ExplicitFiniteGeneratorTubes.radius sign k) ε τ₀ => G p)
+        (fun p : blockSrc i => (blockMap sign i p : FiniteKinkPlumbing.Space sign)) ∧
+      compatOn (fun p : blockSrc i => (blockMap sign i p : FiniteKinkPlumbing.Space sign))
+        (fun p : negWindow (ExplicitFiniteGeneratorTubes.radius sign k) ε τ₀ => G p)
+

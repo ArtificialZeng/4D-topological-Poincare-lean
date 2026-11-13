@@ -122,6 +122,9 @@ for `D > 0` (ARGUED: uses that the old trace has `ρ = r` at the port). So `G q 
 
 ## 5. Junction and outside parts (what is still DESIGN work)
 
+**ERRATUM (revision 2).** The junction paragraph below is WRONG (review F1): the new terms are not `O(L)`, and
+the rev-1 cone is not injective for the positive sign. Superseded by `PLAN_R2.md` and `PCollStatementsR2.lean`.
+
 - Outside arc: no change, `D̃` does not enter. Smooth with boundary against the A1 normal-sheet chart
   `(h, base, θ)` because `(τ, ζ) ↦ (gamma(2−2τ, Re ζ), normalAngle(…))` is a local diffeo on `|Re ζ| < 1/16`
   (`gammaJacobian_holds`; `∂θ/∂Im ζ = 1`). Injectivity across the arc as in `outsideArcSeamChart_holds`.

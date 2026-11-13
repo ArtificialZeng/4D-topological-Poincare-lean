@@ -52,3 +52,19 @@ on a loaded machine), below the per-module cap of 15.
   to `dev/tmp/` and deleted the `/tmp` copy immediately; nothing else was written outside the scope.
 - Two exploratory probes (`009-PInv`, `010-PInv`) contained `sorry` (goal inspection only); they are not evidence,
   and no source module contains `sorry`.
+
+# REVISION 2 (after review `lead_review_parent_collar/REVIEW.md`, BLOCKER F1)
+
+Official builds (all exit 0): `PCollConeModel-001`, `PCollStatementsR2-001`, `PCollR2Sanity-001`,
+`PCollAuditR2-001`. Revision-1 sources and `STATEMENT_FREEZE.sha256` unchanged (re-checked by the audit).
+Failed probes in revision 2: 2 (one per module, `PCollConeModel`, `PCollR2Sanity`). No failed official build.
+
+| item | status |
+|---|---|
+| 1 redesign + numerics + model lemma | DONE. Base-radius row of the local collar lowered by `jCut·(D̃ − D)` in the junction box, so the radial jump carries `D̃` like the width. NUMERIC (`dev/num/jcone2*.py`, outputs `*_out.txt`): rev 1 reproduces the review (positive sign: sign change, 87 collisions); rev 2 constant Jacobian sign and 0 collisions, both signs, both junctions, robust in the profile parameters. PROVED: `coneModel_strictAnti` (both signs, every depth), `coneModel2_injective`, `coneModel_separates_review_pair` |
+| 2 frozen R2 statements | DONE. `PCollStatementsR2.lean` (`86fce1c4…`, `STATEMENT_FREEZE_R2.sha256`): `jCut`, `jLocalR2`, `jPolarR2`, `jBoxR2`, `ParentCollarR2` (`κ` decoupled, `η₀` field), `pcollA2TargetR2` (arbitrarily small `ε`), `pcollA3JunctionTargetR2` (`η₀, c` before `δ`, profile; injective + invertible derivative on `Im x ≤ 0`; smooth across), `pcollParentHalfTargetR2`. The three accepted theorems are unchanged (the corner map is unchanged); the audit re-checks them at their frozen types. PROVED sanity: `jPolarR2_core` (= old `jPolarC` on the core for every profile, so the trace is unchanged), `jLocalR2_far`, `jLocalR2_normal` |
+| 3 junction injectivity | NOT PROVED: estimated 1050–1600 lines (> 600). Precise DAG J0–J4 with sizes and reuse in `PLAN_R2.md` §3 |
+| 4 audit, report, handoff | DONE. `PCollAuditR2`: both freezes, safety, closure 81352 constants, axioms exactly `propext`, `Classical.choice`, `Quot.sound`; 8 open target defs uninhabited (3 rev-1 targets marked SUPERSEDED); no owned `ParentCollar`/`ParentCollarR2` producer |
+
+Corrections to revision 1: PLAN.md §5 "O(L) errors" is wrong (erratum added); `pcollA3JunctionTarget`,
+`pcollA2Target` (positive sign) are believed FALSE as frozen (review F1, reproduced numerically) and superseded.
