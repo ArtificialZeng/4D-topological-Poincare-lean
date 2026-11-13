@@ -1,0 +1,48 @@
+**Overall verdict: BLOCKER** against adopting `S10R4ExportTarget` as the port for the H2 export. Leaving the old export is still the right call. The problem is that the new side-free (R4) export can't represent Freedman's actual B/X chunks, so the old export fails at handle corners and the new one fails at chunk sides.
+
+| # | Question | Verdict |
+|---|---|---|
+| 1 | Faithfulness of `CanonicalPresentationR4` | **MAJOR** |
+| 2 | The open Props, and the three readings resting on Diagram 10.6 | **BLOCKER** |
+| 3 | The conditional obstruction `CornerGerm` | **PASS_WITH_SCOPE** |
+| 4 | Re-indexing | **PASS_WITH_SCOPE** |
+
+**Q1.** Two things are lost besides the corner tangents:
+- **Ambient smoothness, dropped without mention.** The old `inclusion_smooth`/`inclusion_tangent` made every stage a smooth piece of `W U`. Now `final` is only a continuous closed embedding. R4 does not force this: its final space has no corners. I showed a smooth-immersion requirement on `final` can be stated on R4 (COMPILED, `SmoothRealizationR4`).
+- **Side support is gone.** The old `side`/`side_product`/`side_eq` fields become `side_empty`. This is stated openly, but PLAN treats it as a rename when it is a lost capability.
+- No Lean consumer reads either one through the export. H6 does read chunk sides through the legacy `RelTriad.side` (`OneChunkTarget.lean` lines 29, 43, 100, 165–167).
+
+**Q2.**
+- **The statements are honest and have content (COMPILED).** Any R4 export forces disjoint lower/upper faces and an empty side, so `chunkExportTarget` is false for a chunk whose faces meet or that has a side.
+- **The blocker (ARGUED).** The local Freedman text says chunk faces meet along a 3-manifold (F:3568–3570, 3637–3639; Spec 2 at F:3611–3613). In this formalization `W U = P×[0,1) ∪ U×{1}` (COMPILED, run 007), so every frontier `Fr W_m` meets the cap `U×{1}`. So `∂⁻B_i` is a 4-manifold *with* boundary, while R4 faces must be boundaryless and disjoint. Hence `emptySideTarget` is false, and `BlueprintR4` and `H2ExportTargetR4` cannot be met by honest data.
+- **`classToTailTarget`.** The subspace is right: the legacy `homology_basis` type forces it, and it matches Spec 3. But the statement demands a literal map of pairs, which forces each B carrier into its tail (COMPILED). Freedman's slab collars may break that.
+- **`in_tail` and `slab_faces`** are at risk on the surrounding text (F:3652–3672, 3711–3712, 3727–3731).
+- **`in_stage` proves nothing** (COMPILED: every chunk carrier lies in some stage of `R.exhaustion` automatically). There is no Morse provenance at all, which review obligation 2 asks for.
+- REPORT's "unsatisfiable, not false" is wrong for an existential target: the two are the same.
+
+**Q3.** `CornerGerm` is a fair chart-level hypothesis that an honest old record would satisfy (ARGUED). It is the classical "straightening the angle" problem. It applies to any honest three-handle corner, not only cancelling pairs, so it is broader than PLAN says. The move away from the old export is justified without the unconditional transfer.
+
+**Q4.** Confirmed by grep: only `Section10CanonicalR3.lean` reads inside the old export. Consumers read only `B.raw`, `B.BhandleTrace`, `B.selectedIndex` and `B.index_eq`. The author's list misses five items:
+- `Section10SkeletonR3` lines 36–38 and 63–66.
+- `Section10SkeletonAuditR3` lines 60 and 68–69.
+- `RequestBridgeAudit`, which needs a re-run.
+- The triad R4 `Section10AdapterTarget`, which should be marked superseded.
+- The `integration/` copies of these packages.
+
+The full file-and-line table is in `REVIEW.md` F6. The re-indexing should wait until there is an R4 with sides; otherwise it gets done twice.
+
+**Required changes:**
+1. A reviewed side-boundary extension of R4, then restate the export and `H2ExportTargetR4` on it.
+2. Add the smooth-immersion fields for `final`, or list their omission as deferred.
+3. Weaken `classToTailTarget` to a homology comparison. Move `in_tail` and `slab_faces` out of `BlueprintR4` into separate open Props. Replace `in_stage` with real Morse provenance.
+
+**Evidence:** official build `build/RevS10Checks-001.json` (exit 0; uses only the standard axioms `propext`, `Classical.choice`, `Quot.sound`). Probe runs 002–007; run 006 failed on a namespace typo. Hashes of the reviewed package match its freeze files.
+
+Files are in `research/git_claude/lead_review_s10_export_r4/`:
+- `REVIEW.md`
+- `HANDOFF.md`
+- `source/RevS10Checks.lean`
+
+HANDOFF: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_review_s10_export_r4/HANDOFF.md`
+
+[cost_usd=2.8185576 is_error=False]
