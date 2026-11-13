@@ -1,0 +1,7 @@
+import R4DStatements
+open Set Poincare4D Poincare4D.Thm51Rows34 Poincare4D.Thm51Rows34.R2 PlacementContractR3 Poincare4D.Row4Design
+theorem t1 {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (f : C(X,Y)) (g : C(Y,Z)) (x : X) (p : FundamentalGroup X x) :
+    FundamentalGroup.map (g.comp f) x p = FundamentalGroup.map g (f x) (FundamentalGroup.map f x p) := by
+  induction p using Quotient.inductionOn
+  rfl
