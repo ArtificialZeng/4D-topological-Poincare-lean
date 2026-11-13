@@ -1,0 +1,36 @@
+structure Poincare4D.ThreadingContract.LocalMorseFlow {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ThreadingContract.LocalMorseFlow.height : ↑(ThreadingContract.RealW U) → ℝ
+  Poincare4D.ThreadingContract.LocalMorseFlow.field : (w : ↑(ThreadingContract.RealW U)) →
+      TangentSpace NativeComparisonTransport.nativeModel w
+  Poincare4D.ThreadingContract.LocalMorseFlow.map : ℝ → ↑(ThreadingContract.RealW U) → ↑(ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain : Set (ℝ × ↑(ThreadingContract.RealW U))
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain_open : IsOpen self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.continuous : ContinuousOn (fun tw => self.map tw.1 tw.2) self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.zero : ∀ (w : ↑(ThreadingContract.RealW U)),
+      (0, w) ∈ self.domain → self.map 0 w = w
+  Poincare4D.ThreadingContract.LocalMorseFlow.add : ∀ (s t : ℝ) (w : ↑(ThreadingContract.RealW U)),
+      (t, w) ∈ self.domain →
+        (s, self.map t w) ∈ self.domain → (s + t, w) ∈ self.domain → self.map (s + t) w = self.map s (self.map t w)
+  Poincare4D.ThreadingContract.LocalMorseFlow.integral : ∀ (w : ↑(ThreadingContract.RealW U)),
+      IsMIntegralCurveOn (fun t => self.map t w) self.field {t | (t, w) ∈ self.domain}
+constructor:
+  Poincare4D.ThreadingContract.LocalMorseFlow.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {R : OriginalCountableMorseDecomposition.OriginalRealization U} (height : ↑(ThreadingContract.RealW U) → ℝ)
+    (field : (w : ↑(ThreadingContract.RealW U)) → TangentSpace NativeComparisonTransport.nativeModel w)
+    (map : ℝ → ↑(ThreadingContract.RealW U) → ↑(ThreadingContract.RealW U))
+    (domain : Set (ℝ × ↑(ThreadingContract.RealW U))) (domain_open : IsOpen domain)
+    (continuous : ContinuousOn (fun tw => map tw.1 tw.2) domain)
+    (zero : ∀ (w : ↑(ThreadingContract.RealW U)), (0, w) ∈ domain → map 0 w = w)
+    (add :
+      ∀ (s t : ℝ) (w : ↑(ThreadingContract.RealW U)),
+        (t, w) ∈ domain → (s, map t w) ∈ domain → (s + t, w) ∈ domain → map (s + t) w = map s (map t w))
+    (integral :
+      ∀ (w : ↑(ThreadingContract.RealW U)), IsMIntegralCurveOn (fun t => map t w) field {t | (t, w) ∈ domain}) :
+    ThreadingContract.LocalMorseFlow R
+
+exit=0 killed=None peak_rss_kb=4111856 secs=4 run=014-RevH3P11

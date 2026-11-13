@@ -1,0 +1,68 @@
+structure Poincare4D.Thm51Rows34.R2.IntersectionAmbient.{u_1} (X : Type u_1) [TopologicalSpace X] : Type (max 1 u_1)
+number of parameters: 2
+fields:
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.Space : Type
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.topology : TopologicalSpace self.Space
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.into : C(X, self.Space)
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.embedding : Topology.IsEmbedding ⇑self.into
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.charts : Thm51Rows34.R2.OrientedCharts Thm51Rows34.R2.FourSpace
+      self.Space
+constructor:
+  Poincare4D.Thm51Rows34.R2.IntersectionAmbient.mk.{u_1} {X : Type u_1} [TopologicalSpace X] (Space : Type)
+    (topology : TopologicalSpace Space) (into : C(X, Space)) (embedding : Topology.IsEmbedding ⇑into)
+    (charts : Thm51Rows34.R2.OrientedCharts Thm51Rows34.R2.FourSpace Space) : Thm51Rows34.R2.IntersectionAmbient X
+structure Poincare4D.Thm51Rows34.R2.ImmersedSurface.{u_1, u_2} {X : Type u_1} {A : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace A] (M : Thm51Rows34.R2.IntersectionAmbient X) (f : C(A, X)) : Type u_2
+number of parameters: 6
+fields:
+  Poincare4D.Thm51Rows34.R2.ImmersedSurface.source : Thm51Rows34.R2.OrientedCharts Thm51Rows34.R2.Plane A
+  Poincare4D.Thm51Rows34.R2.ImmersedSurface.image_regular : ∀ a ∈ self.source.regular, M.into (f a) ∈ M.charts.regular
+  Poincare4D.Thm51Rows34.R2.ImmersedSurface.smooth : ∀ a ∈ self.source.regular,
+      ContDiffAt ℝ (↑⊤) (Thm51Rows34.R2.sheetCoordinates M self.source f a (f a)) (↑(self.source.chart a) a)
+  Poincare4D.Thm51Rows34.R2.ImmersedSurface.rank_two : ∀ a ∈ self.source.regular,
+      Function.Injective
+        ⇑(fderiv ℝ (Thm51Rows34.R2.sheetCoordinates M self.source f a (f a)) (↑(self.source.chart a) a))
+constructor:
+  Poincare4D.Thm51Rows34.R2.ImmersedSurface.mk.{u_1, u_2} {X : Type u_1} {A : Type u_2} [TopologicalSpace X]
+    [TopologicalSpace A] {M : Thm51Rows34.R2.IntersectionAmbient X} {f : C(A, X)}
+    (source : Thm51Rows34.R2.OrientedCharts Thm51Rows34.R2.Plane A)
+    (image_regular : ∀ a ∈ source.regular, M.into (f a) ∈ M.charts.regular)
+    (smooth :
+      ∀ a ∈ source.regular,
+        ContDiffAt ℝ (↑⊤) (Thm51Rows34.R2.sheetCoordinates M source f a (f a)) (↑(source.chart a) a))
+    (rank_two :
+      ∀ a ∈ source.regular,
+        Function.Injective ⇑(fderiv ℝ (Thm51Rows34.R2.sheetCoordinates M source f a (f a)) (↑(source.chart a) a))) :
+    Thm51Rows34.R2.ImmersedSurface M f
+structure Poincare4D.Thm51Rows34.R2.TransverseAt.{u_1, u_2, u_3} {X : Type u_1} {A : Type u_2} {B : Type u_3}
+  [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B] {M : Thm51Rows34.R2.IntersectionAmbient X}
+  {f : C(A, X)} {g : C(B, X)} (F : Thm51Rows34.R2.ImmersedSurface M f) (G : Thm51Rows34.R2.ImmersedSurface M g) (a : A)
+  (b : B) : Prop
+number of parameters: 13
+fields:
+  Poincare4D.Thm51Rows34.R2.TransverseAt.first_regular : a ∈ F.source.regular
+  Poincare4D.Thm51Rows34.R2.TransverseAt.second_regular : b ∈ G.source.regular
+  Poincare4D.Thm51Rows34.R2.TransverseAt.incidence : f a = g b
+  Poincare4D.Thm51Rows34.R2.TransverseAt.determinant_ne : LinearMap.det
+        ↑(Thm51Rows34.R2.intersectionDerivative F G a b) ≠
+      0
+constructor:
+  Poincare4D.Thm51Rows34.R2.TransverseAt.mk.{u_1, u_2, u_3} {X : Type u_1} {A : Type u_2} {B : Type u_3}
+    [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B] {M : Thm51Rows34.R2.IntersectionAmbient X}
+    {f : C(A, X)} {g : C(B, X)} {F : Thm51Rows34.R2.ImmersedSurface M f} {G : Thm51Rows34.R2.ImmersedSurface M g}
+    {a : A} {b : B} (first_regular : a ∈ F.source.regular) (second_regular : b ∈ G.source.regular)
+    (incidence : f a = g b) (determinant_ne : LinearMap.det ↑(Thm51Rows34.R2.intersectionDerivative F G a b) ≠ 0) :
+    Thm51Rows34.R2.TransverseAt F G a b
+def Poincare4D.Thm51Rows34.R2.intersectionSign.{u_1, u_2, u_3} : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            {M : Thm51Rows34.R2.IntersectionAmbient X} →
+              {f : C(A, X)} →
+                {g : C(B, X)} → Thm51Rows34.R2.ImmersedSurface M f → Thm51Rows34.R2.ImmersedSurface M g → A → B → ℤ :=
+fun {X} {A} {B} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B] {M} {f} {g} F G a b =>
+  if 0 < LinearMap.det ↑(Thm51Rows34.R2.intersectionDerivative F G a b) then 1 else -1
+
+exit=0 killed=None peak_rss_kb=4169360 secs=4 run=011-RevH3P8

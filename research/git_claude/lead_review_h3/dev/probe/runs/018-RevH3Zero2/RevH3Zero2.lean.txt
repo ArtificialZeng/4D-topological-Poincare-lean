@@ -1,0 +1,7 @@
+import H3TargetR2
+open Lean Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  for (n, _) in env.constants.toList do
+    let s := n.toString
+    if (s.splitOn "NativeComparisonTransport").length > 1 && ((s.splitOn "nst").length > 1 || (s.splitOn "harted").length > 1) then logInfo s
