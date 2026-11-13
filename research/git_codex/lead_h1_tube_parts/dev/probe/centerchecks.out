@@ -1,0 +1,46 @@
+ContDiffAt.toOpenPartialHomeomorph.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] (f : E → F)
+  {f' : E ≃L[𝕂] F} {a : E} {n : ℕ∞ω} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  OpenPartialHomeomorph E F
+ContDiffAt.to_localInverse.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] {f : E → F}
+  {f' : E ≃L[𝕂] F} {a : E} {n : ℕ∞ω} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  ContDiffAt 𝕂 n (hf.localInverse hf' hn) (f a)
+ContDiffAt.localInverse_apply_image.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] {f : E → F}
+  {f' : E ≃L[𝕂] F} {a : E} {n : ℕ∞ω} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  hf.localInverse hf' hn (f a) = a
+OpenPartialHomeomorph.eventually_left_inverse.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {x : X} (hx : x ∈ e.source) :
+  ∀ᶠ (y : X) in 𝓝 x, ↑e.symm (↑e y) = y
+ContDiff.fderiv.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {m n : ℕ∞ω} {f : E → F → G} {g : E → F} (hf : ContDiff 𝕜 m (uncurry f))
+  (hg : ContDiff 𝕜 n g) (hnm : n + 1 ≤ m) : ContDiff 𝕜 n fun x => fderiv 𝕜 (f x) (g x)
+ContDiffAt.fderiv.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x₀ : E} {m n : ℕ∞ω} {f : E → F → G} {g : E → F}
+  (hf : ContDiffAt 𝕜 n (uncurry f) (x₀, g x₀)) (hg : ContDiffAt 𝕜 m g x₀) (hmn : m + 1 ≤ n) :
+  ContDiffAt 𝕜 m (fun x => fderiv 𝕜 (f x) (g x)) x₀
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTPCenterChecks.lean:12:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.contDiff_fderiv`
+ContDiff.fderiv_apply.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {m n : ℕ∞ω} {f : E → F → G} {g k : E → F} (hf : ContDiff 𝕜 m (uncurry f))
+  (hg : ContDiff 𝕜 n g) (hk : ContDiff 𝕜 n k) (hnm : n + 1 ≤ m) : ContDiff 𝕜 n fun x => (fderiv 𝕜 (f x) (g x)) (k x)
+ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional.{u_7, u_8, u_9} {𝕜 : Type u_7}
+  [NontriviallyNormedField 𝕜] {E : Type u_8} {F : Type u_9} [TopologicalSpace E] [AddCommGroup E] [Module 𝕜 E]
+  [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [TopologicalSpace F] [AddCommGroup F] [Module 𝕜 F]
+  [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [T2Space F] {f : E →L[𝕜] F} [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
+  (hf : Injective ⇑f) : f.HasLeftInverse
+ContinuousLinearEquiv.refl.{u_1, u_4} (R₁ : Type u_1) [Semiring R₁] (M₁ : Type u_4) [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] : M₁ ≃L[R₁] M₁
+hasFDerivAt_id.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E] [Module 𝕜 E]
+  [TopologicalSpace E] (x : E) : HasFDerivAt id (ContinuousLinearMap.id 𝕜 E) x
+Poincare4D.H1.Handle.ha_core_height_deriv_zero {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {k : ℕ} (core : Poincare4D.H1.Handle.Disk k → ↑(Poincare4D.Section10Skeleton.W U))
+  (hcore : ContMDiff 𝓘(ℝ, Poincare4D.H1.Handle.Disk k) Poincare4D.NativeComparisonTransport.nativeModel ∞ core)
+  (x : Poincare4D.H1.Handle.Disk k) (s : Poincare4D.H1.Handle.Side) (hx : core x ∈ Poincare4D.H1.Handle.sideSet U s)
+  (e : Poincare4D.H1.Handle.Disk k) : (mfderiv% (Poincare4D.H1.Handle.haHeight U) (core x)) ((mfderiv% core x) e) = 0
+
+exit=1 killed=None peak_rss_kb=4217728 secs=4 run=005-HTPCenterChecks
+

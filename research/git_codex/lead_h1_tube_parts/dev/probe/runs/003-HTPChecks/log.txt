@@ -1,0 +1,30 @@
+def Poincare4D.NativeBoundaryFlow.HasNativeCompleteSolutionFamily.{u_1} : {P : Type u_1} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      (U : Opens P) →
+        ((z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+            TangentSpace (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) z) →
+          Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U V =>
+  ∃ Φ,
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), Φ x 0 = x) ∧
+      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (Φ x) V) ∧
+        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+              (Φ x t ∈ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                  x ∈ range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                (Φ x t ∈ range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔ x ∈ range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                  (Φ x t ∈ tsupport V ↔ x ∈ tsupport V)) ∧
+            (∀ x ∉ tsupport V, ∀ (t : ℝ), Φ x t = x) ∧
+              ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                ∃ O,
+                  IsOpen O ∧
+                    p ∈ O ∧
+                      ∃ T,
+                        0 < T ∧
+                          ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)))
+                            (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) ∞ (fun q => Φ q.2 q.1) (Ioo (-T) T ×ˢ O)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTPChecks.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.contMDiff_compact_solution_family`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_tube_parts/dev/probe/HTPChecks.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_compact_solution_family`
+
+exit=1 killed=None peak_rss_kb=4048960 secs=4 run=003-HTPChecks
