@@ -1,0 +1,16 @@
+import H1HandleTargetR2
+import H1HandleReduceR2
+import H1HandleSanityR2
+open Real
+#print Real.smoothTransition
+#print expNegInvGlue
+#check @Real.smoothTransition.zero_of_nonpos
+#check @Real.smoothTransition.one_of_one_le
+#check @Real.smoothTransition.contDiff
+#check @Real.smoothTransition.pos_denom
+#check @expNegInvGlue.zero_of_nonpos
+#check @ContDiff.continuous_deriv
+#check @Filter.EventuallyEq.deriv_eq
+#check @Real.add_pow_le_pow_mul_pow_of_sq_le_sq
+#check @Real.exp_one_lt_d9
+#check @Real.pow_div_factorial_le_exp
