@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/deepseek-6/research/git_deepseek/DS-LEAD-005-homotopy-equiv-pi1/dev/probe/HomotopyEquivPi1.lean:25:4: error: Type mismatch: After simplification, term
+  congrArg CategoryTheory.End.asHom hab
+ has type
+  @Eq ({ as := e.toFun x } ⟶ { as := e.toFun x }) (Path.Homotopic.Quotient.map a.asHom e.toFun)
+    (Path.Homotopic.Quotient.map b.asHom e.toFun)
+but is expected to have type
+  @Eq ((FundamentalGroupoid.map e.toFun).obj { as := x } ⟶ (FundamentalGroupoid.map e.toFun).obj { as := x })
+    (Path.Homotopic.Quotient.map a.asHom e.toFun) (Path.Homotopic.Quotient.map b.asHom e.toFun)
+/Users/zeng/Lean4D-worktrees/deepseek-6/research/git_deepseek/DS-LEAD-005-homotopy-equiv-pi1/dev/probe/HomotopyEquivPi1.lean:29:4: error: Type mismatch: After simplification, term
+  hF.map_preimage q.asHom
+ has type
+  @Eq ((FundamentalGroupoid.map e.toFun).obj { as := x } ⟶ (FundamentalGroupoid.map e.toFun).obj { as := x })
+    (Path.Homotopic.Quotient.map (hF.preimage q.asHom) e.toFun) q.asHom
+but is expected to have type
+  @Eq ({ as := e.toFun x } ⟶ { as := e.toFun x }) (Path.Homotopic.Quotient.map (hF.preimage q.asHom) e.toFun) q.asHom
+'Poincare4D.HomotopyEquivTools.fundamentalGroup_map_bijective_of_homotopyEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=001-HomotopyEquivPi1
