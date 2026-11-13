@@ -24,7 +24,21 @@ for m, v in last.items():
     if m in superseded and not src.exists(): print('SUPERSEDED (source removed):', m); continue
     if not (src.exists() and h(src) == v[-1][1] and v[-1][0] == 0): bad.append((m, [x[0] for x in v]))
 print('RECEIPTS:', {m: [x[0] for x in v] for m, v in last.items()}, 'BAD:', bad)
-tok = subprocess.run('grep -rnE "\\bsorry\\b|\\badmit\\b|^axiom |native_decide|implemented_by|^unsafe " ' + str(S / 'source') + '/*.lean | head -5', shell=True, capture_output=True, text=True).stdout
+def _strip_comments(t):  # forbidden tokens are searched in code only (block comments, docstrings and line comments removed)
+    out, i, depth = [], 0, 0
+    while i < len(t):
+        if t.startswith('/-', i): depth += 1; i += 2; continue
+        if depth and t.startswith('-/', i): depth -= 1; i += 2; continue
+        if depth: out.append('\n' if t[i] == '\n' else ' '); i += 1; continue
+        if t.startswith('--', i):
+            j = t.find('\n', i); i = len(t) if j < 0 else j; continue
+        out.append(t[i]); i += 1
+    return ''.join(out)
+_hits = []
+for _f in sorted((S / 'source').glob('*.lean')):
+    for _n, _l in enumerate(_strip_comments(_f.read_text()).splitlines(), 1):
+        if re.search(r'\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|^unsafe ', _l): _hits.append(f'{_f}:{_n}:{_l.strip()[:120]}')
+tok = '\n'.join(_hits[:5])
 print('FORBIDDEN TOKENS:', tok.strip() or 'none')
 print('LINES:', subprocess.run('cat ' + str(S / 'source') + '/*.lean | wc -l', shell=True, capture_output=True, text=True).stdout.strip())
 HM = pathlib.Path('/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_ideal_handle_model')
