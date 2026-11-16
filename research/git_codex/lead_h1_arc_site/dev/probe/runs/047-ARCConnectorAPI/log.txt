@@ -1,0 +1,21 @@
+DifferentiableOn.dense_compl_image_of_dimH_lt_finrank.{u_5, u_6} {E : Type u_5} {F : Type u_6} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] {f : E → F} {t : Set E} [NormedSpace ℝ E] [NormedSpace ℝ F] (h : DifferentiableOn ℝ f t)
+  (htF : dimH t < ↑(Module.finrank ℝ F)) : Dense (f '' t)ᶜ
+dimH_mono.{u_2} {X : Type u_2} [EMetricSpace X] {s t : Set X} (h : s ⊆ t) : dimH s ≤ dimH t
+Real.dimH_univ_eq_finrank.{u_4} (E : Type u_4) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
+  dimH Set.univ = ↑(Module.finrank ℝ E)
+Dense.inter_open_nonempty.{u} {X : Type u} [TopologicalSpace X] {s : Set X} :
+  Dense s → ∀ (U : Set X), IsOpen U → U.Nonempty → (U ∩ s).Nonempty
+Dense.exists_mem_open.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : Dense s) {U : Set X} (ho : IsOpen U)
+  (hne : U.Nonempty) : ∃ x ∈ s, x ∈ U
+DifferentiableOn.inv.{u_1, u_2, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {R : Type u_4} [NormedDivisionRing R] [NormedAlgebra 𝕜 R] {h : E → R} {S : Set E}
+  (hf : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S, h x ≠ 0) : DifferentiableOn 𝕜 h⁻¹ S
+ContDiff.prodMk.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {n : WithTop ℕ∞} {f : E → F} {g : E → G} (hf : ContDiff 𝕜 n f)
+  (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => (f x, g x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCConnectorAPI.lean:10:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.snd`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCConnectorAPI.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `mfderiv_comp`
+
+exit=1 killed=None peak_rss_kb=2570768 secs=2 run=047-ARCConnectorAPI

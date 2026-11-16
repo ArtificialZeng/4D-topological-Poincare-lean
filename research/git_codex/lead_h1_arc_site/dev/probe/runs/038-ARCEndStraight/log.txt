@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCEndStraight.lean:38:15: error: Application type mismatch: The argument
+  DifferentiableAt.hasDerivAt
+    (ContDiff.differentiable hγ
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+      1)
+has type
+  HasDerivAt γ (deriv γ 1) 1
+but is expected to have type
+  HasDerivAt ?m.842 ?m.843 (η 0)
+in the application
+  HasDerivAt.scomp 0
+    (DifferentiableAt.hasDerivAt
+      (ContDiff.differentiable hγ
+        (of_eq_true
+          (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+        1))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCEndStraight.lean:41:15: error: Application type mismatch: The argument
+  HasDerivAt.hasFDerivAt hcomder
+has type
+  HasFDerivAt (γ ∘ η) (ContinuousLinearMap.toSpanSingleton ℝ w) 0
+but is expected to have type
+  HasFDerivAt ?m.906 ?m.907 (ℓ 0)
+in the application
+  HasFDerivAt.comp 0 (HasDerivAt.hasFDerivAt hcomder)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCEndStraight.lean:21:48: error: unsolved goals
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : CompleteSpace E
+inst✝¹ : Nontrivial E
+inst✝ : FiniteDimensional ℝ E
+γ : ℝ → E
+q w : E
+hγ : ContDiff ℝ ∞ γ
+hγ1 : γ 1 = q
+hw : deriv γ 1 = w
+ℓ : E →L[ℝ] ℝ
+hℓ : ℓ w = 1
+R : ℝ
+hR : 0 < R
+η : ℝ → ℝ
+ε : ℝ
+hε : 0 < ε
+hηs : ContDiffOn ℝ ∞ η (ball 0 ε)
+hη0 : η 0 = 1
+hηd : deriv η 0 = 1
+hright : ∀ s ∈ ball 0 ε, ℓ (γ (η s) - q) = s
+hleft : ∀ᶠ (t : ℝ) in 𝓝 1, η (ℓ (γ t - q)) = t
+S : Set E := ⇑ℓ ⁻¹' ball 0 ε
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+hS0 : 0 ∈ S
+g : E → E := fun x => ℓ x • w - (γ (η (ℓ x)) - q)
+hηcomp : ContDiffOn ℝ ∞ (fun x => η (ℓ x)) S
+hgs : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hηat : ContDiffAt ℝ ∞ η 0
+hηder : HasDerivAt η 1 0
+hcomder : HasDerivAt (γ ∘ η) w 0
+hlin : HasFDerivAt (fun x => γ (η (ℓ x))) (ℓ.smulRight w) 0
+⊢ ∃ φ η b,
+    0 < b ∧
+      ContDiff ℝ ∞ ⇑φ ∧
+        ContDiff ℝ ∞ ⇑φ.symm ∧
+          φ q = q ∧
+            (∀ z ∉ ball q R, φ z = z) ∧
+              ContDiffOn ℝ ∞ η (ball 0 b) ∧
+                η 0 = 1 ∧
+                  deriv η 0 = 1 ∧ (∀ s ∈ ball 0 b, φ (γ (η s)) = q + s • w) ∧ ∀ᶠ (t : ℝ) in 𝓝 1, η (ℓ (γ t - q)) = t
+
+exit=1 killed=None peak_rss_kb=2707936 secs=3 run=038-ARCEndStraight

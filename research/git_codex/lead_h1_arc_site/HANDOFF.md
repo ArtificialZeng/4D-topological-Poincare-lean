@@ -1,6 +1,6 @@
 # LEAD-CX-H1-ARC handoff
 
-Status: STOPPED — E PROVED, T OPEN; relative manifold transport gap, 2026-11-16. Claude leads; this scope only.
+Status: continuation 2 conditional fallback delivered — E accepted, T OPEN, 2026-11-16. Claude leads; this scope only.
 No network, subagents, state-changing Git, installs or environment edits.
 Lean is run only through the supplied probe/build wrappers (240 s / 8 GiB).
 Every module must have a successful probe before an official build; at most
@@ -164,3 +164,172 @@ collars do not by themselves bridge several stratum charts or prove that
 global relative embedding. No success premise has been silently supplied.
 See REPORT.md for six precise bounded follow-up lemmas and proof hints.
 No more work or leadership/task-allocation changes are performed.
+
+## Continuation 2 start
+Lead accepts E (AcceptH1ArcEuclid). New authorized route: supported stratum
+moves of one seed, endpoint straightening, one null-set-avoiding connector.
+Order: ARCEndStraight; frozen ARCTransportStatements; individual step proofs;
+exact core assembly and arcSiteLeaf_holds, or an explicit named-statement
+conditional reduction if individual proof steps cannot be closed.
+Previously frozen/accepted source is preserved. Probe before every official
+build; official builds are the three-per-module strikes. No stop merely on
+an unresolved step. No network/subagents/Git state/environment edits.
+
+## ARCCutoff completed (continuation 2)
+Probe 031 exit 0; official ARCCutoff-001 exit 0.
+cutoff_lipschitz proves a global Lipschitz bound for a cutoff product from
+local Lipschitz/value bounds on its support. cutoff_smooth proves global
+smoothness from smoothness on a neighbourhood of the cutoff's closed support.
+These are new helpers for compact endpoint graph straightening.
+
+## ARCJetExtension and ARCEndCoordinate completed
+ARCJetExtension: probe 036 exit 0; official 001 exit 0. Smooth zero-first-jet
+germs have globally smooth, ball-supported extensions with Lipschitz K<1.
+ARCEndCoordinate: probe 037 exit 0; official 001 exit 0 (style warnings only).
+endpoint_coordinate proves the scalar inverse, its derivative, smoothness on
+one actual open interval, and both local inverse identities.
+
+## ARCEndStraight completed (deliverable a)
+Probe 041 exit 0; official ARCEndStraight-001 exit 0.
+endpoint_graph_straightening proves a genuine smooth ambient homeomorphism
+with smooth inverse, fixing q and identity off any prescribed ball around q.
+On a smaller scalar interval it sends γ(η(s)) exactly to q+s•w. The scalar
+coordinate η is smooth on that interval, η(0)=1, η'(0)=1, and is the local
+inverse of ℓ(γ(t)-q). This discharges both new Euclidean sublemmas.
+
+## ARCTransportStatements frozen (deliverable b)
+Probe 044 exit 0; official 001 exit 0. Hash in ARC_TRANSPORT_FREEZE.sha256.
+ChartMove is a homeomorphism of the stratum subtype, supported compactly
+inside one exterior chart, with explicit Euclidean conjugacy and smooth/
+immersion action laws in both directions. Finite composites are lists.
+MoveTarget, ReachTarget, EndTarget, ConnectorTarget freeze steps 1,3,4,5.
+SeedTarget, JoinedTipsTarget and AssemblyTarget make the additional collar,
+path-component and one-junction gluing obligations explicit.
+
+## ARCTransportMoves and ARCEndParam completed
+ARCTransportMoves probe 045 / official 001 both exit 0. Finite composition,
+inverses, exterior preservation, compact support and identity neighbourhoods
+are proved. Smoothness, immersion and injectivity propagate through composites.
+The actual chart-move producer MoveTarget is still a separate open statement.
+ARCEndParam probe 046 / official 001 both exit 0. The stronger
+endpoint_parameter_straightening gives φ(γ(t))=q+(t-1)•w near t=1,
+with prescribed ball support and smooth inverse. This retains the original
+seed parametrisation required by Prepared.straight.
+
+## ARCTransportReach completed
+Probe 049 / official 001 both exit 0. Topological propagation now works
+on the stratum subtype without assuming a global metric or one chart.
+reachTarget_of_joinedTips proves ReachTarget from JoinedTipsTarget; the only
+other reach premise is the frozen local MoveTarget. The half-ball comparison
+for the actual request path remains explicit as JoinedTipsTarget.
+
+## ARCConnectorAvoidance completed
+Probe 051 / official 001 both exit 0. connector_middle_avoidance proves
+arbitrarily small tangential offsets outside the image of the forbidden
+parameter map χ(s(t))⁻¹•y(t), by Hausdorff dimension ≤1. It covers all
+nonzero-cutoff intersections. connector_regular proves every connector
+is globally smooth, injective and immersed. Compact support/zero-cutoff
+segments and actual target-chart assembly remain in ConnectorTarget.
+
+## ARCTransportReduction completed
+Probe 052 / official 001 both exit 0.
+exactArcCoreTarget_of_transportTargets and arcSiteLeaf_of_transportTargets
+consume MoveTarget, SeedTarget, JoinedTipsTarget, EndTarget, ConnectorTarget,
+and AssemblyTarget. ReachTarget is supplied by reachTarget_of_joinedTips.
+All six remaining geometric inputs are explicit; no unconditional T claimed.
+
+## ARCSeedAxis completed
+Probe 054 / official 001 both exit 0. collar_axis uses the actual HCLevelCollars
+fflow, not an assumed chart: the negative-time axis is smooth on its collar
+interval, injective by the exact height equation, exterior at positive time,
+and preserves each side stratum. SeedTarget still needs extension to a global
+Disk-1 seed and the full target collar product chart.
+
+## ARCTransportGlue and ARCConnectorLocal completed
+ARCTransportGlue probe 057 / official 001 both exit 0. smooth_glue works
+directly into the actual W U, using a common smooth model on the two relevant
+half-germs. injective_glue proves injectivity from separated branch images.
+ARCConnectorLocal probe 058 / official 001 both exit 0. The offset-avoidance
+argument now assumes only chart-local ContDiffOn on an arbitrary parameter
+set. Compactness separates any excluded endpoint from an earlier curve piece,
+and connector_cutoff constructs the required positive middle cutoff exactly.
+The full AssemblyTarget and ConnectorTarget still include chart/model
+conversion and their geometric support/germ obligations.
+
+## Continuation 2 audit probe
+Probe 059 exit 0 (75 s, peak RSS 4,740,272 KiB). All 285 owned
+declarations in 23 mathematical modules and their 48,521-constant closure
+pass the throwing gate; axioms are only Quot.sound, Classical.choice, propext.
+The exact named-input conditional type, reach reduction and accepted E type
+pass, and no unconditional arcSiteLeaf_holds is present.
+Official ARCContinuationAudit-001 is running.
+
+## Current six open producer statements (one line each)
+MoveTarget U: finite chart-move laws proved; actual chart-supported move construction not supplied.
+SeedTarget U: actual smooth/injective/exterior collar axes proved; global seed and target product chart not supplied.
+JoinedTipsTarget U: stratum orbit propagation proved; actual request-path/collar half-ball comparison not supplied.
+EndTarget U: compact Euclidean exact-parameter straightening proved; target-stratum chart action not supplied.
+ConnectorTarget U: chart-local null-image avoidance, cutoff and compact separation proved; complete chart connector packaging not supplied.
+AssemblyTarget U: native smooth gluing and injective gluing proved; matching rescalings and all Disk-1 core clauses not supplied.
+
+These are precise frozen definitions, not newly asserted axioms. T is still
+open. The requested explicit conditional fallback is compiled in
+ARCTransportReduction. No module with a placeholder proof was submitted,
+no new official attempt failed, and no artificial repeat/failure builds
+were used to consume strike counters. The accepted E sources are unchanged.
+
+## ARCContinuationAudit completed; continuation 2 delivery
+Probe 059 exit 0; official ARCContinuationAudit-001 exit 0. Peak RSS
+4,767,040 KiB. All 285 owned roots / 48,521 closure constants PASS, only
+Quot.sound, Classical.choice, propext. Named conditional types PASS.
+No unconditional arcSiteLeaf_holds is present.
+
+### New modules and official exits
+
+| Module | Official attempt and exit |
+|---|---|
+| ARCConnectorAvoidance | 001 → 0 |
+| ARCConnectorLocal | 001 → 0 |
+| ARCContinuationAudit | 001 → 0 |
+| ARCCutoff | 001 → 0 |
+| ARCEndCoordinate | 001 → 0 |
+| ARCEndParam | 001 → 0 |
+| ARCEndStraight | 001 → 0 |
+| ARCJetExtension | 001 → 0 |
+| ARCSeedAxis | 001 → 0 |
+| ARCTransportGlue | 001 → 0 |
+| ARCTransportMoves | 001 → 0 |
+| ARCTransportReach | 001 → 0 |
+| ARCTransportReduction | 001 → 0 |
+| ARCTransportStatements | 001 → 0 |
+
+Every current source matches its successful official source snapshot and an
+archived successful probe. All 25 source modules are ≤300 lines, and official
+attempt counts are ≤3. Both freeze hashes verify. All eleven continuation-1
+source modules, including accepted E, are unchanged. No new protocol incident.
+ARCManifest.json records the full table; old manifest/report are archived
+inside this scope as ARCManifest_CONTINUATION1.json and
+ARC_REPORT_CONTINUATION1.md.
+
+### Main new theorem names
+ARC.endpoint_coordinate
+ARC.small_jet_extension
+ARC.endpoint_graph_straightening
+ARC.endpoint_parameter_straightening
+ARC.connector_middle_avoidance_on
+Poincare4D.H1.Handle.H1I2.ARCTransport.collar_axis
+Poincare4D.H1.Handle.H1I2.ARCTransport.reachTarget_of_joinedTips
+Poincare4D.H1.Handle.H1I2.ARCTransport.smooth_glue
+Poincare4D.H1.Handle.H1I2.ARCTransport.injective_glue
+Poincare4D.H1.Handle.H1I2.ARCTransport.exactArcCoreTarget_of_transportTargets
+Poincare4D.H1.Handle.H1I2.ARCTransport.arcSiteLeaf_of_transportTargets
+
+### Exact remaining boundary
+The six frozen producer statements above are still open, with the one-line
+attempt record given above and in REPORT.md. ReachTarget itself is reduced
+to JoinedTipsTarget (and its already frozen MoveTarget premise).
+exactArcCoreTarget U and ArcSiteLeaf U remain unproved unconditionally.
+The conditional fallback explicitly permitted in continuation 2 is delivered;
+no success premise is silently supplied. All file changes are confined to
+this scope. No Git state change, network, install, subagent or environment
+edit was performed.

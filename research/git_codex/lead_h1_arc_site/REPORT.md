@@ -1,223 +1,154 @@
-# LEAD-CX-H1-ARC report — 2026-11-16
+# LEAD-CX-H1-ARC — continuation 2
 
-Claude leads. Work was confined to this scope; no network, subagents, installs,
-state-changing Git commands or environment edits were used. I2 was read-only.
-The original four-dimensional theorem is not claimed.
+Claude leads. The accepted Euclidean theorem E and its frozen source are
+unchanged. This continuation proves the requested new Euclidean endpoint
+lemmas and supplies the explicitly named conditional transport reduction.
+The unconditional H1 leaf T is **not proved**.
 
-## Proved result E
+## New Euclidean endpoint results (deliverable a)
 
-`ARC.Final.embeddedArcTarget_holds` proves the exact frozen definition
-`ARC.embeddedArcTarget E` for every finite-dimensional real inner product space.
-Completeness and nontriviality are supplied internally. See
-`source/ARCStatements.lean` and `STATEMENT_FREEZE.sha256` for the frozen statement.
-The dimension assumption is `2 ≤ Module.finrank ℝ E`.
+`ARC.endpoint_coordinate` constructs the smooth local inverse η of
+`t ↦ ℓ (γ t - q)` at a regular endpoint. It proves smoothness on one actual
+open interval, η(0)=1, η'(0)=1, and both local inverse identities.
 
-The final form allows a positive constant initial speed c, and asks for
-`deriv γ 1 = d • v` with d positive. The proof actually chooses d=1.
-It retains global C∞ smoothness, injectivity and nonvanishing derivative on
-[0,1], both endpoints, and the whole image in the requested open set.
-The positive terminal tangent clause suffices for the strict transversality
-sign after composition with a defining function. It supplies no automatic
-relative exterior-avoidance assertion at frontier endpoints.
+`ARC.endpoint_graph_straightening` constructs an actual smooth homeomorphism
+φ of E with smooth inverse, φ(q)=q, and φ equal to the identity off an
+arbitrarily prescribed ball B(q,R). On a smaller interval,
 
-`straight_segment_instance` directly proves the frozen conclusion for the
-explicit affine segment with u=v=q-p and b=c=d=1. The comment in the frozen
-statement explains the false dimension-one variant (0 to 1, initial direction
--1). This is an argued rejection, not a separately formalised counterexample.
-
-## Proof route and source modules
-
-* ARCBump: identity plus a strict Lipschitz contraction is bijective; its inverse
-  is continuous, and smooth when the perturbation is smooth. The derivative is
-  a unit by the norm-small geometric-series theorem. The actual ball-supported
-  local translation is `local_move`. Probe 005 first verified the generic step;
-  probe 006 verified the complete ball-supported module before official 001.
-* ARCMoves: supported smooth ambient homeomorphisms fixing a neighbourhood of
-  p form the allowed moves. Local reachability is equivalent in both directions
-  using the inverse of a move centred at the limit point.
-* ARCReach: locally constant membership propagates on preconnected sets.
-  Punctured balls are connected in dimension at least two, via the global
-  punctured-space theorem and the actual normed-space-to-ball homeomorphism.
-  This deals with the exceptional starting point, which cannot itself be the
-  terminal point of an injective arc. `reach_joined` proves the orbit result.
-* ARCStart: transports a short affine seed to the requested endpoint. A smooth
-  homeomorphism with smooth inverse has injective differential; thus the curve
-  remains immersed as well as embedded.
-* ARCTurn: a scalar cutoff times a linear functional changes a terminal velocity
-  w to a nearby v while fixing the endpoint. Its size is controlled by the
-  finite Lipschitz constant of the compactly supported scalar function.
-* ARCEnd: the derivative orbit is locally constant on E minus zero. Connectedness
-  makes it all of E minus zero. Composing with this move prescribes the terminal
-  velocity, while preserving a smaller initial germ.
-* ARCFinal: removes the auxiliary CompleteSpace and Nontrivial instances from
-  the public theorem interface.
-* ARCSite: checks the previous worker's exact-core-to-site constructor as an
-  explicit conditional theorem. It does not produce the core.
-
-## Exact open boundary for T
-
-`Poincare4D.H1.Handle.H1I2.exactArcCoreTarget U` is defined in
-`source/ARCSite.lean`. It is exactly:
-
-```lean
-∀ (X : Set (W U)) (N : NeatFrontier U X) (A : ArcRequest X),
-  ∃ f : Disk 1 → W U,
-    ContMDiff 𝓘(ℝ, Disk 1) nativeModel ∞ f ∧
-    InjOn f (coreDom A.placement 1) ∧
-    (∀ x ∈ coreDom A.placement 1,
-      Injective (mfderiv 𝓘(ℝ, Disk 1) nativeModel f x)) ∧
-    CoreStratum A.placement f ∧
-    f '' attachArc A.placement 1 = {A.source, A.target} ∧
-    f '' (coreDom A.placement 1 \ attachArc A.placement 1) ⊆ Xᶜ ∧
-    (∀ x ∈ attachArc A.placement 1,
-      Transverse .attach (N.ρ ∘ f) x) ∧
-    f '' coreDom A.placement 1 ⊆ A.support
+```
+φ (γ (η s)) = q + s • w.
 ```
 
-`arcSiteLeaf_of_exactCore : exactArcCoreTarget U → ArcSiteLeaf U` is proved.
-`exactArcCoreTarget U` and the frozen `ArcSiteLeaf U` remain OPEN.
-No declaration `arcSiteLeaf_holds` is introduced.
+`ARC.endpoint_parameter_straightening` proves the stronger parametrised form:
 
-The existing `request_endpoint_collars` and `collar_negative_exterior` supply
-actual transverse exterior germs in both requested strata. What is missing is
-transport and gluing: a global relative embedded curve in the stratum, staying
-outside X away from its endpoints, assembled from those two germs and the given
-continuous exterior path. An arbitrary open neighbourhood of a frontier point
-contains points of X, so the Euclidean open-set theorem alone cannot establish
-this relative conclusion. A path may also cross several charts; no single
-chart containment is assumed or inferred.
-
-## Small follow-up lemmas for a weaker prover
-
-These are proposed isolated statements, not claimed proved results. Each is
-intended as a roughly 40–70-line proof after the indicated prerequisite helpers
-are available; this is a decomposition estimate, not evidence of completion.
-Use the same Lean wrappers, statement probes and bounded modules. In the first,
-second and sixth statements E is a finite-dimensional real inner product space.
-All norms, derivatives and intervals are real. The code blocks state the exact
-intended interfaces in their stated contexts.
-
-### 1. Scalar coordinate for a regular endpoint (40–55 lines)
-
-Context: `γ : ℝ → E`, `q w : E`, `ℓ : E →L[ℝ] ℝ`.
-
-```lean
-ContDiff ℝ ∞ γ → γ 1 = q → deriv γ 1 = w → ℓ w = 1 →
-∃ (η : ℝ → ℝ) (ε : ℝ), 0 < ε ∧
-  ContDiffAt ℝ ∞ η 0 ∧ η 0 = 1 ∧ deriv η 0 = 1 ∧
-  ∀ s ∈ Set.Ioo (-ε) ε, ℓ (γ (η s) - q) = s
+```
+φ (γ t) = q + (t-1) • w       for t near 1.
 ```
 
-Hint: apply the one-dimensional inverse function theorem to
-`t ↦ ℓ (γ t - q)` at 1. Its derivative is one. Restrict to a small target
-interval and use the smooth local inverse, including its derivative formula.
+This stronger form fits the exact terminal seed germ without a separate
+reparametrisation. These statements assume γ is globally smooth,
+γ(1)=q, γ'(1)=w, and ℓ(w)=1. They do not assume injectivity of γ.
 
-### 2. Supported endpoint graph straightening (55–70 lines)
+The construction is a compactly supported correction with zero first jet at
+the endpoint. `small_jet_extension` produces a globally smooth, ball-supported
+extension F with Lipschitz K<1. The accepted perturbation inverse theorem gives
+a genuine global smooth inverse. There is no topological-only extension hidden
+in the proof.
 
-Context: `γ : ℝ → E`, `q w : E`, `ℓ : E →L[ℝ] ℝ`, `η : ℝ → ℝ`, `r ε : ℝ`.
+Helpers: `cutoff_lipschitz`, `cutoff_smooth`, `small_jet_extension`.
 
-```lean
-ContDiff ℝ ∞ γ → γ 1 = q → deriv γ 1 = w → ℓ w = 1 →
-0 < r → 0 < ε → ContDiffAt ℝ ∞ η 0 → η 0 = 1 → deriv η 0 = 1 →
-(∀ s ∈ Set.Ioo (-ε) ε, ℓ (γ (η s) - q) = s) →
-∃ (φ : E ≃ₜ E) (b : ℝ), 0 < b ∧
-  ContDiff ℝ ∞ (φ : E → E) ∧ ContDiff ℝ ∞ (φ.symm : E → E) ∧
-  φ q = q ∧ (∀ z, z ∉ Metric.ball q r → φ z = z) ∧
-  ∀ s ∈ Set.Ioo (-b) b, φ (γ (η s)) = q + s • w
-```
+## Frozen transport interfaces (deliverable b)
 
-Hint: the graph correction has zero value and zero differential at q. Cut it
-off in a sufficiently small ball, bound its Lipschitz constant below one, and
-use `perturbationHomeomorph` plus `perturbation_smooth`. Prove the cutoff
-Lipschitz estimate separately if it exceeds this proof budget. This lemma is
-stronger than the terminal tangent clause proved here and is still open.
+`source/ARCTransportStatements.lean` is frozen by
+`ARC_TRANSPORT_FREEZE.sha256`. It uses the actual stratum subtype
+`St A := arcStratum U A.placement` and
+`exterior A := {x | x.val ∈ A.support ∧ x.val ∉ X}`.
 
-### 3. Smooth gluing of matching germs (40–50 lines)
+`ChartMove` is a homeomorphism of St, compactly supported inside an exterior
+chart, with a smooth Euclidean conjugate and explicit smooth-curve and immersion
+laws in both directions. `composite` is a finite list of these moves. Moves
+along a face act on the face stratum; no ambient homeomorphism supported only
+on the boundary is asserted.
 
-Context: `F` is a real normed vector space; `f g : ℝ → F`, `a : ℝ`.
+`Seed`, `TargetCollar`, `Prepared` and `Connector` spell out the intermediate
+geometry. The target collar has tangential dimension at least three and
+`N.ρ = N.c - s`. Its positive axis is exterior. Prepared seeds have the exact
+straight terminal germ. Connectors have the exact one-point image intersection
+with the prepared seed and matching straight initial germ.
 
-```lean
-ContDiff ℝ ∞ f → ContDiff ℝ ∞ g → f =ᶠ[nhds a] g →
-ContDiff ℝ ∞ ((Set.Iic a).piecewise f g)
-```
+The frozen proof obligations are `MoveTarget`, `SeedTarget`,
+`JoinedTipsTarget`, `ReachTarget`, `EndTarget`, `ConnectorTarget`, and
+`AssemblyTarget`. Mixed placement is excluded by the existing ArcRequest.
+No frozen original I2 declaration was edited.
 
-Hint: at the seam the piecewise map equals f in a neighbourhood. Strictly
-away from the seam it locally equals the appropriate branch. Apply
-`contDiff_iff_contDiffAt`; do not glue only finitely many derivatives.
+## Step proofs and useful parts (deliverable c)
 
-### 4. Injectivity of a separated glued arc (40–60 lines)
+* Step 1, ARCTransportMoves: inverse and finite-composite laws, preservation of
+  exterior, compact support of composites, identity near every protected
+  endpoint, and preservation of smoothness, injectivity and immersion. The
+  local chart-move constructor `MoveTarget` itself remains open.
+* Seed ingredient, ARCSeedAxis: uses the actual `HCLevelCollars.fflow` to prove
+  smoothness on a collar interval, the exact level equation, injectivity,
+  exterior membership at positive axis time, and preservation of both side
+  strata. It does not assert that the already supplied level-flow package is
+  a full product chart.
+* Step 3, ARCTransportReach: topological propagation directly on the stratum
+  subtype. `orbit_joined` proves propagation along any actual exterior path;
+  `reachTarget_of_joinedTips : JoinedTipsTarget U → ReachTarget U` discharges
+  the complete orbit argument. `ReachTarget` itself has the `MoveTarget`
+  premise, exactly as frozen.
+* Step 4, ARCEndStraight and ARCEndParam: the new Euclidean input is fully
+  proved, including exact original-parameter straightening. Transfer through
+  the actual stratum chart is still required by `EndTarget`.
+* Step 5, ARCConnectorAvoidance and ARCConnectorLocal: the forbidden offset
+  image has Hausdorff dimension at most one; arbitrarily small offsets avoid
+  all intersections where χ is nonzero. The local version only assumes
+  `ContDiffOn` on an arbitrary parameter set, suitable for the portion of a
+  curve inside a chart. All offset connectors are smooth, injective and
+  immersed. Compactness separates excluded endpoints from closed curve
+  pieces. A nonnegative smooth χ with exactly the required open middle
+  support is constructed. Actual collar/support placement and the χ=0
+  portions still have to be assembled in `ConnectorTarget`.
+* Step 6, ARCTransportGlue: `smooth_glue` works directly with W U and a common
+  smooth model on the relevant half-germs. It does not require the unused
+  branch extensions to agree. `injective_glue` proves global injectivity from
+  the exact one-point image intersection. The reparametrisation to Disk 1 and
+  all eight original core clauses still have to be assembled in
+  `AssemblyTarget`.
 
-Context: `F` is any type; `f g : ℝ → F`, `a : ℝ`.
+## Compiled conditional fallback (deliverable d)
 
-```lean
-0 < a → a < 1 →
-Set.InjOn f (Set.Icc 0 a) → Set.InjOn g (Set.Icc a 1) → f a = g a →
-(f '' Set.Icc 0 a) ∩ (g '' Set.Icc a 1) = {f a} →
-Set.InjOn ((Set.Iic a).piecewise f g) (Set.Icc 0 1)
-```
-
-Hint: split the two parameters at a. In the cross case the image-intersection
-hypothesis forces both points to be the seam. Keep injectivity distinct from
-smooth gluing so the geometric separation premise remains visible.
-
-### 5. Extension of a chart-supported smooth change (55–70 lines with a topological extension helper)
-
-Context: `M` has `TopologicalSpace`, `T2Space`, `ChartedSpace E M`, and
-`IsManifold 𝓘(ℝ,E) ∞ M`; `e : OpenPartialHomeomorph M E`, `φ : E ≃ₜ E`,
-`K : Set E`.
-
-```lean
-ContMDiffOn 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ e e.source →
-ContMDiffOn 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ e.symm e.target →
-IsCompact K → K ⊆ e.target →
-ContDiff ℝ ∞ (φ : E → E) → ContDiff ℝ ∞ (φ.symm : E → E) →
-(∀ z, z ∉ K → φ z = z) →
-∃ Φ : M ≃ₜ M,
-  ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ Φ ∧
-  ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ Φ.symm ∧
-  (∀ x, x ∉ e.source → Φ x = x) ∧
-  ∀ x ∈ e.source, Φ x = e.symm (φ (e x))
-```
-
-Hint: first show φ preserves e.target, since it is the identity off K. Extend
-the conjugate by the identity. Compact support strictly inside the chart gives
-identity neighbourhoods at every seam point; use local equality for smoothness.
-Prove the topological extension separately if no existing helper fits. Run this
-on the interior stratum and the actual side manifold separately.
-
-### 6. Local connectivity of a regular exterior (50–70 lines with the submersion chart)
-
-Context: `ρ : E → ℝ`, `p : E`, `O : Set E`, `c : ℝ`.
+Namespace: `Poincare4D.H1.Handle.H1I2.ARCTransport`.
 
 ```lean
-ContDiff ℝ ∞ ρ → IsOpen O → p ∈ O → ρ p = c → fderiv ℝ ρ p ≠ 0 →
-∃ V : Set E, IsOpen V ∧ p ∈ V ∧ V ⊆ O ∧
-  ∀ x ∈ V, ρ x < c → ∀ y ∈ V, ρ y < c →
-    JoinedIn (O ∩ {z | ρ z < c}) x y
+exactArcCoreTarget_of_transportTargets :
+  MoveTarget U → SeedTarget U → JoinedTipsTarget U → EndTarget U →
+  ConnectorTarget U → AssemblyTarget U → exactArcCoreTarget U
+
+arcSiteLeaf_of_transportTargets :
+  MoveTarget U → SeedTarget U → JoinedTipsTarget U → EndTarget U →
+  ConnectorTarget U → AssemblyTarget U → ArcSiteLeaf U
 ```
 
-Hint: use a submersion chart for the nonzero real-valued differential. Choose
-a small product box in O; its negative half is convex in the chart. This is the
-local ingredient for comparing the continuous requested path with the actual
-negative-time endpoint collars. The manuscript's neat-frontier regularity must
-supply this on each actual stratum; do not assume it for arbitrary X.
+The reduction constructs the intermediate seed/collar, finite moved tip,
+prepared end and connector, then invokes the single-junction assembly and the
+previous `arcSiteLeaf_of_exactCore`. `ReachTarget` is proved from the named
+joined-tip statement. The conditional result assumes no `exactArcCoreTarget`
+or `ArcSiteLeaf` supplier and does not claim either unconditionally.
 
-## Receipts, audit and protocol record
+## Exact open statements and one-line attempts
 
-All official attempts are recorded under build/, including source snapshots,
-logs, hashes and resource peaks. All successful source modules have fewer than
-300 lines. Every successful official source was first probed successfully.
-The sole failed official attempt is ARCTurn-001, exit 1; ARCTurn-002 passes.
+All six statements below have the exact types frozen in
+`source/ARCTransportStatements.lean`.
 
-Procedural correction: ARCTurn-001 was accidentally launched in the same tool
-orchestration as reading a failed probe result, without first inspecting it.
-This violated the prescribed order and is counted as a strike. It was not used
-as evidence. All later builds followed an inspected exit-zero probe. The first
-broad read-only inventory also exceeded the requested output cap; later output
-was bounded. Neither incident changed files outside the scope.
+| Open statement | What was tried/proved; remaining construction |
+|---|---|
+| `MoveTarget U` | Proved every finite-move/inverse/support/smoothness law; did not construct the chart-supported homeomorphism and smooth action laws in actual interior/face charts. |
+| `SeedTarget U` | Proved the actual negative-time collar axes smooth, injective, exterior and stratum-preserving; global Disk-1 seed extension and target product-chart construction remain. |
+| `JoinedTipsTarget U` | Proved topological orbit propagation on St; comparison of the actual request path with the collar half-balls remains. |
+| `EndTarget U` | Proved compact Euclidean graph and exact-parameter straightening; transfer to the target stratum chart and packaging the moved seed remain. |
+| `ConnectorTarget U` | Proved the chart-local dimension/null-image avoidance, cutoff and endpoint separation ingredients; zero-cutoff portions, support and native immersion packaging remain. |
+| `AssemblyTarget U` | Proved native-manifold smooth gluing and separated-image injectivity; matching rescalings, Disk-1 conversion and all endpoint/transversality clauses remain. |
 
-The final throwing ARCAudit checks the exact public Euclidean interface and
-conditional site interface, rejects an unexpected unconditional site theorem,
-and checks every owned declaration including private/generated declarations
-for forbidden construction flags and nonstandard axioms in its full closure.
-Final audit results and the complete exit table are in HANDOFF.md.
+Consequently `exactArcCoreTarget U`, the frozen `ArcSiteLeaf U`, and an
+unconditional `arcSiteLeaf_holds` remain open. No unconditional declaration of
+that name is introduced. The fallback is an honest decomposition, not a
+resolution of T. The previous generic “manifold transport gap” has been split
+into these explicit interfaces and the proved components listed above.
+
+## Build and audit record
+
+Every new official source was first probed successfully and inspected before
+its official build. Every new proof module currently has official attempt 001
+exit 0. No new failing official attempts or watchdog kills occurred. The old
+ARCTurn-001/002 history and prior protocol incidents remain in HANDOFF.md.
+No artificial repeat builds were spent to exhaust strike counters.
+
+All modules are at most 300 lines. Existing environment wrappers, toolchain,
+imports and accepted files were preserved; no dependency rebuild, network,
+subagent, install, Git state change or environment edit was used. All writes
+are in this authorized scope. Exact successful receipt/source/probe hashes,
+freeze verification, full official exit table and the throwing audit result
+are recorded in HANDOFF.md and ARCManifest.json when final verification ends.
+
+The continuation-1 report is preserved as ARC_REPORT_CONTINUATION1.md.

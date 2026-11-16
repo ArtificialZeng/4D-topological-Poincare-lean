@@ -1,0 +1,12 @@
+import ARCFinal
+#check ContDiffOn.continuousOn_fderiv
+#check ContDiffOn.differentiableOn
+#check ContDiffOn.contDiffAt
+#check Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+#check ContinuousAt.eventually_norm_sub_lt
+#check LipschitzWith.norm_sub_le
+#check LipschitzOnWith.norm_sub_le
+#check Metric.mem_ball_zero_iff
+#check ContDiffBump.one_of_mem_closedBall
+#check tsupport_comp_subset
+#check norm_smul

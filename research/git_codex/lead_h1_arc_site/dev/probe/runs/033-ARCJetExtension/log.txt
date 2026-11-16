@@ -1,0 +1,220 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:23:39: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:26:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousAt.preimage_mem_nhds (ContinuousAt.norm hdf)`
+  (fun x => ‖fderiv ℝ g x‖) ⁻¹' ?m.251 ∈ 𝓝 0
+with the goal
+  {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+
+Note: The full type of `ContinuousAt.preimage_mem_nhds (ContinuousAt.norm hdf)` is
+  ?m.251 ∈ 𝓝 ‖fderiv ℝ g 0‖ → (fun x => ‖fderiv ℝ g x‖) ⁻¹' ?m.251 ∈ 𝓝 0
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+g : E → E
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+h0 : 0 ∈ S
+hg : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hd0 : fderiv ℝ g 0 = 0
+R : ℝ
+hR : 0 < R
+ψ : ContDiffBump 0 := { rIn := 1 / 2, rOut := 1, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+L : ℝ≥0
+hL : LipschitzWith L ↑ψ
+C : ℝ≥0 := ⟨1 / (2 * (↑L + 1)), ⋯⟩
+hC : 0 < ↑C
+hdf : ContinuousAt (fderiv ℝ g) 0
+⊢ {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:61:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (ball ?m.758 ?m.759)
+in the target expression
+  closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (ball 0 r) ⊆ ball 0 δ
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+g : E → E
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+h0 : 0 ∈ S
+hg : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hd0 : fderiv ℝ g 0 = 0
+R : ℝ
+hR : 0 < R
+ψ : ContDiffBump 0 := ⋯
+L : ℝ≥0
+hL : LipschitzWith L ↑ψ
+C : ℝ≥0 := ⋯
+hC : 0 < ↑C
+hdf : ContinuousAt (fderiv ℝ g) 0
+hn : {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδsub : ball 0 δ ⊆ S ∩ {x | ‖fderiv ℝ g x‖ < ↑C}
+hgd : ∀ x ∈ ball 0 δ, DifferentiableAt ℝ g x
+hglip : LipschitzOnWith C g (ball 0 δ)
+r : ℝ := ⋯
+hr : 0 < r
+hrδ : r < δ
+hrR : r < R
+θ : E → ℝ := ⋯
+hscale : LipschitzWith ‖r⁻¹‖₊ fun x => r⁻¹ • x
+hθlip : LipschitzWith (L * ‖r⁻¹‖₊) θ
+hθsmooth : ContDiff ℝ ∞ θ
+hθ1 : ∀ (x : E), ‖θ x‖ ≤ 1
+hθzero : ∀ x ∉ ball 0 r, θ x = 0
+⊢ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (ball 0 r) ⊆ ball 0 δ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:61:23: error: Application type mismatch: The argument
+  ne_of_gt hr
+has type
+  r ≠ 0
+of sort `Prop` but is expected to have type
+  ?m.751
+of sort `Type ?u.362` in the application
+  @closure_ball ?m.751 ?m.752 ?m.753 (ne_of_gt hr)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:79:4: error: linarith failed to find a contradiction
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+g : E → E
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+h0 : 0 ∈ S
+hg : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hd0 : fderiv ℝ g 0 = 0
+R : ℝ
+hR : 0 < R
+ψ : ContDiffBump 0 := { rIn := 1 / 2, rOut := 1, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+L : ℝ≥0
+hL : LipschitzWith L ↑ψ
+C : ℝ≥0 := ⟨1 / (2 * (↑L + 1)), ⋯⟩
+hC : 0 < ↑C
+hdf : ContinuousAt (fderiv ℝ g) 0
+hn : {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδsub : ball 0 δ ⊆ S ∩ {x | ‖fderiv ℝ g x‖ < ↑C}
+hgd : ∀ x ∈ ball 0 δ, DifferentiableAt ℝ g x
+hglip : LipschitzOnWith C g (ball 0 δ)
+r : ℝ := min δ R / 2
+hr : 0 < r
+hrδ : r < δ
+hrR : r < R
+θ : E → ℝ := fun x => ↑ψ (r⁻¹ • x)
+hscale : LipschitzWith ‖r⁻¹‖₊ fun x => r⁻¹ • x
+hθlip : LipschitzWith (L * ‖r⁻¹‖₊) θ
+hθsmooth : ContDiff ℝ ∞ θ
+hθ1 : ∀ (x : E), ‖θ x‖ ≤ 1
+hθzero : ∀ x ∉ ball 0 r, θ x = 0
+hθsupport : tsupport θ ⊆ ball 0 δ
+hbound : ∀ x ∈ ball 0 r, ‖g x‖ ≤ ↑(C * ⟨r, ⋯⟩)
+K : ℝ≥0 := C + L * ‖r⁻¹‖₊ * (C * ⟨r, ⋯⟩)
+hLpos : 0 < ↑L + 1
+a✝ : 1 ≤ ↑⟨1 / (2 * (↑L + 1)), ⋯⟩ * (1 + ↑L)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:91:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  θ x
+in the target expression
+  (fun x => θ x • g x) x = g x
+
+case refine_1
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+g : E → E
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+h0 : 0 ∈ S
+hg : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hd0 : fderiv ℝ g 0 = 0
+R : ℝ
+hR : 0 < R
+ψ : ContDiffBump 0 := { rIn := 1 / 2, rOut := 1, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+L : ℝ≥0
+hL : LipschitzWith L ↑ψ
+C : ℝ≥0 := ⟨1 / (2 * (↑L + 1)), ⋯⟩
+hC : 0 < ↑C
+hdf : ContinuousAt (fderiv ℝ g) 0
+hn : {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδsub : ball 0 δ ⊆ S ∩ {x | ‖fderiv ℝ g x‖ < ↑C}
+hgd : ∀ x ∈ ball 0 δ, DifferentiableAt ℝ g x
+hglip : LipschitzOnWith C g (ball 0 δ)
+r : ℝ := min δ R / 2
+hr : 0 < r
+hrδ : r < δ
+hrR : r < R
+θ : E → ℝ := fun x => ↑ψ (r⁻¹ • x)
+hscale : LipschitzWith ‖r⁻¹‖₊ fun x => r⁻¹ • x
+hθlip : LipschitzWith (L * ‖r⁻¹‖₊) θ
+hθsmooth : ContDiff ℝ ∞ θ
+hθ1 : ∀ (x : E), ‖θ x‖ ≤ 1
+hθzero : ∀ x ∉ ball 0 r, θ x = 0
+hθsupport : tsupport θ ⊆ ball 0 δ
+hbound : ∀ x ∈ ball 0 r, ‖g x‖ ≤ ↑(C * ⟨r, ⋯⟩)
+K : ℝ≥0 := C + L * ‖r⁻¹‖₊ * (C * ⟨r, ⋯⟩)
+hK : K < 1
+x : E
+hx : x ∈ ball 0 (r / 2)
+hθx : θ x = 1
+⊢ (fun x => θ x • g x) x = g x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCJetExtension.lean:93:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  θ x
+in the target expression
+  (fun x => θ x • g x) x = 0
+
+case refine_2
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+g : E → E
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+h0 : 0 ∈ S
+hg : ContDiffOn ℝ ∞ g S
+hg0 : g 0 = 0
+hd0 : fderiv ℝ g 0 = 0
+R : ℝ
+hR : 0 < R
+ψ : ContDiffBump 0 := { rIn := 1 / 2, rOut := 1, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+L : ℝ≥0
+hL : LipschitzWith L ↑ψ
+C : ℝ≥0 := ⟨1 / (2 * (↑L + 1)), ⋯⟩
+hC : 0 < ↑C
+hdf : ContinuousAt (fderiv ℝ g) 0
+hn : {x | ‖fderiv ℝ g x‖ < ↑C} ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδsub : ball 0 δ ⊆ S ∩ {x | ‖fderiv ℝ g x‖ < ↑C}
+hgd : ∀ x ∈ ball 0 δ, DifferentiableAt ℝ g x
+hglip : LipschitzOnWith C g (ball 0 δ)
+r : ℝ := min δ R / 2
+hr : 0 < r
+hrδ : r < δ
+hrR : r < R
+θ : E → ℝ := fun x => ↑ψ (r⁻¹ • x)
+hscale : LipschitzWith ‖r⁻¹‖₊ fun x => r⁻¹ • x
+hθlip : LipschitzWith (L * ‖r⁻¹‖₊) θ
+hθsmooth : ContDiff ℝ ∞ θ
+hθ1 : ∀ (x : E), ‖θ x‖ ≤ 1
+hθzero : ∀ x ∉ ball 0 r, θ x = 0
+hθsupport : tsupport θ ⊆ ball 0 δ
+hbound : ∀ x ∈ ball 0 r, ‖g x‖ ≤ ↑(C * ⟨r, ⋯⟩)
+K : ℝ≥0 := C + L * ‖r⁻¹‖₊ * (C * ⟨r, ⋯⟩)
+hK : K < 1
+x : E
+hx : x ∉ ball 0 R
+⊢ (fun x => θ x • g x) x = 0
+
+exit=1 killed=None peak_rss_kb=2706112 secs=15 run=033-ARCJetExtension
