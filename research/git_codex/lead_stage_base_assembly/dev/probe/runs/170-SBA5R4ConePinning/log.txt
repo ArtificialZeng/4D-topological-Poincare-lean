@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ConePinning.lean:51:6: error: Type mismatch
+  P.periodic r ⟨hr.left, RevPC.parentPiece_im hr⟩
+has type
+  P.G (r.1 + 1, r.2) = P.G r
+but is expected to have type
+  P.G r' = P.G r
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4ConePinning.lean:52:4: error: unsolved goals
+case true
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+r : Ambient
+hr : r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+o : FiniteKinkPorts.Outside n
+hphase : |r.1.re - jTau true| < P.η₀
+hout : jSide true * (r.1.re - jTau true) ≤ 0
+r' : Ambient := r + jLift true
+hside : r' ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hmem : r' ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hl : 1 / 2 ≤ r'.1.re
+hu : r'.1.re ≤ 1
+ho : (↑o.1, ↑o.2) = parentCoord sign k r'
+hg : P.G r' = FiniteKinkPlumbing.outsideInclusion sign o
+⊢ P.G (r + (0, 0)) = P.G r
+
+exit=1 killed=None peak_rss_kb=4159584 secs=14 run=170-SBA5R4ConePinning

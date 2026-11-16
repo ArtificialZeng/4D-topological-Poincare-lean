@@ -1,0 +1,192 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4OutsideRecord.lean:87:20: error: unexpected token '∂'; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4OutsideRecord.lean:51:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+τ θ : ℝ
+V : Set Ambient
+hV : IsOpen V
+Q : ℝ × ℂ × ℝ → Ambient
+e : SBase.Chart sign := rawParentChart P τ
+W : Set H4 := {u | parentParamsE ↑u ∈ V}
+hW : IsOpen W
+U : Set (SBase.Block sign) := e.source ∩ ↑e ⁻¹' W
+hU : IsOpen U
+c : OpenPartialHomeomorph (SBase.Block sign) H4 := OpenPartialHomeomorph.restr e U
+r : Ambient
+hr : r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hi : -P.ε < r.1.im
+he : ExplicitFiniteGeneratorTubes.radius sign k + P.ε ≤ 1 / 16
+rep :
+  ∀ (a b : KinkyPlumbing.Plane),
+    (a, b) ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      (a, b) ∈ V → SBase.OutsideRep sign (parentCoord sign k (a, b)) (P.G (a, b))
+info :
+  ∀ x ∈ c.source,
+    ∃ a b,
+      ((a, b) ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∧ (a, b) ∈ phaseWindow τ) ∧
+        (a, b) ∈ V ∧ P.G (a, b) = x ∧ ↑(↑c x) = parentCoords (a, b)
+hdata :
+  ∀ (a b : KinkyPlumbing.Plane),
+    (a, b) ∈ V →
+      (a, b) ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+        1 / 2 < a.re ∧
+          a.re < 1 ∧
+            |(outsideModel (sign k) (a, b)).2.2 - θ| < Real.pi ∧
+              ContDiffAt ℝ ∞ (outsideModel (sign k)) (a, b) ∧
+                ContDiffAt ℝ ∞ Q (outsideModel (sign k) (a, b)) ∧ Q (outsideModel (sign k) (a, b)) = (a, b)
+a✝ : 1 / 8 + r.1.im ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4OutsideRecord.lean:58:24: error: Type mismatch: After simplification, term
+  ho'
+ has type
+  @Eq (GlobalSelfPlumbing.Plane × GlobalSelfPlumbing.Plane) (↑o.1, ↑o.2) (parentCoord sign k r)
+but is expected to have type
+  @Eq Ambient (SBase.outsideCoords o) (parentCoord sign k r)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4OutsideRecord.lean:84:4: error: unsolved goals
+case hyv
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+τ θ : ℝ
+V : Set Ambient
+hV : IsOpen V
+Q : ℝ × ℂ × ℝ → Ambient
+hdata :
+  ∀ r ∈ V,
+    r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      1 / 2 < r.1.re ∧
+        r.1.re < 1 ∧
+          |(outsideModel (sign k) r).2.2 - θ| < Real.pi ∧
+            ContDiffAt ℝ ∞ (outsideModel (sign k)) r ∧
+              ContDiffAt ℝ ∞ Q (outsideModel (sign k) r) ∧ Q (outsideModel (sign k) r) = r
+e : SBase.Chart sign := rawParentChart P τ
+W : Set H4 := {u | parentParamsE ↑u ∈ V}
+hW : IsOpen W
+U : Set (SBase.Block sign) := e.source ∩ ↑e ⁻¹' W
+hU : IsOpen U
+c : OpenPartialHomeomorph (SBase.Block sign) H4 := OpenPartialHomeomorph.restr e U
+info :
+  ∀ x ∈ c.source,
+    ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ,
+      r ∈ V ∧ P.G r = x ∧ ↑(↑c x) = parentCoords r
+rep :
+  ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+    r ∈ V → SBase.OutsideRep sign (parentCoord sign k r) (P.G r)
+pos : ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε, 0 < normalRadius + r.1.im
+coord :
+  ∀ (o : FiniteKinkPorts.Outside n),
+    FiniteKinkPlumbing.outsideInclusion sign o ∈ c.source →
+      ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+        r ∈ V ∧
+          SBase.outsideCoords o = parentCoord sign k r ∧
+            ↑(↑c (FiniteKinkPlumbing.outsideInclusion sign o)) = parentCoords r
+y : E4
+hy : ↑(modelWithCornersEuclideanHalfSpace 4).symm y ∈ (OpenPartialHomeomorph.restr (rawParentChart P τ) U).target
+hyR : y ∈ range ↑(modelWithCornersEuclideanHalfSpace 4)
+r : ℂ × ℂ
+hr : r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ
+hv : r ∈ V
+hx : P.G r = ↑c.symm (↑(modelWithCornersEuclideanHalfSpace 4).symm y)
+hc : ↑(↑(modelWithCornersEuclideanHalfSpace 4).symm y) = parentCoords r
+⊢ (_ : sorry) ×' sorry
+
+case refine_2.refine_3
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+τ θ : ℝ
+V : Set Ambient
+hV : IsOpen V
+Q : ℝ × ℂ × ℝ → Ambient
+hdata :
+  ∀ r ∈ V,
+    r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      1 / 2 < r.1.re ∧
+        r.1.re < 1 ∧
+          |(outsideModel (sign k) r).2.2 - θ| < Real.pi ∧
+            ContDiffAt ℝ ∞ (outsideModel (sign k)) r ∧
+              ContDiffAt ℝ ∞ Q (outsideModel (sign k) r) ∧ Q (outsideModel (sign k) r) = r
+e : SBase.Chart sign := rawParentChart P τ
+W : Set H4 := {u | parentParamsE ↑u ∈ V}
+hW : IsOpen W
+U : Set (SBase.Block sign) := e.source ∩ ↑e ⁻¹' W
+hU : IsOpen U
+c : OpenPartialHomeomorph (SBase.Block sign) H4 := OpenPartialHomeomorph.restr e U
+info :
+  ∀ x ∈ c.source,
+    ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ,
+      r ∈ V ∧ P.G r = x ∧ ↑(↑c x) = parentCoords r
+rep :
+  ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+    r ∈ V → SBase.OutsideRep sign (parentCoord sign k r) (P.G r)
+pos : ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε, 0 < normalRadius + r.1.im
+coord :
+  ∀ (o : FiniteKinkPorts.Outside n),
+    FiniteKinkPlumbing.outsideInclusion sign o ∈ c.source →
+      ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+        r ∈ V ∧
+          SBase.outsideCoords o = parentCoord sign k r ∧
+            ↑(↑c (FiniteKinkPlumbing.outsideInclusion sign o)) = parentCoords r
+y : E4
+hy : ↑(modelWithCornersEuclideanHalfSpace 4).symm y ∈ (OpenPartialHomeomorph.restr (rawParentChart P τ) U).target
+hyR : y ∈ range ↑(modelWithCornersEuclideanHalfSpace 4)
+r : ℂ × ℂ
+hr : r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ
+hv : r ∈ V
+hx : P.G r = ↑c.symm (↑(modelWithCornersEuclideanHalfSpace 4).symm y)
+hc : ↑(↑(modelWithCornersEuclideanHalfSpace 4).symm y) = parentCoords r
+hyv : (_ : sorry) ×' sorry
+⊢ ContDiffAt ℝ ∞ (fun y => parentCoord sign k (parentParamsE y)) y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4OutsideRecord.lean:66:2: error: unsolved goals
+case refine_2.refine_4
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+τ θ : ℝ
+V : Set Ambient
+hV : IsOpen V
+Q : ℝ × ℂ × ℝ → Ambient
+hdata :
+  ∀ r ∈ V,
+    r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      1 / 2 < r.1.re ∧
+        r.1.re < 1 ∧
+          |(outsideModel (sign k) r).2.2 - θ| < Real.pi ∧
+            ContDiffAt ℝ ∞ (outsideModel (sign k)) r ∧
+              ContDiffAt ℝ ∞ Q (outsideModel (sign k) r) ∧ Q (outsideModel (sign k) r) = r
+e : SBase.Chart sign := rawParentChart P τ
+W : Set H4 := {u | parentParamsE ↑u ∈ V}
+hW : IsOpen W
+U : Set (SBase.Block sign) := e.source ∩ ↑e ⁻¹' W
+hU : IsOpen U
+c : OpenPartialHomeomorph (SBase.Block sign) H4 := OpenPartialHomeomorph.restr e U
+info :
+  ∀ x ∈ c.source,
+    ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ,
+      r ∈ V ∧ P.G r = x ∧ ↑(↑c x) = parentCoords r
+rep :
+  ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+    r ∈ V → SBase.OutsideRep sign (parentCoord sign k r) (P.G r)
+pos : ∀ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε, 0 < normalRadius + r.1.im
+coord :
+  ∀ (o : FiniteKinkPorts.Outside n),
+    FiniteKinkPlumbing.outsideInclusion sign o ∈ c.source →
+      ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+        r ∈ V ∧
+          SBase.outsideCoords o = parentCoord sign k r ∧
+            ↑(↑c (FiniteKinkPlumbing.outsideInclusion sign o)) = parentCoords r
+⊢ ∀ (o : FiniteKinkPorts.Outside n),
+    FiniteKinkPlumbing.outsideInclusion sign o ∈ (OpenPartialHomeomorph.restr (rawParentChart P τ) U).source →
+      ContDiffAt ℝ ∞ (fun z => parentCoords (Q (outsideDecode k θ z))) (SBase.outsideCoords o)
+
+exit=1 killed=None peak_rss_kb=4144352 secs=11 run=163-SBA5R4OutsideRecord
