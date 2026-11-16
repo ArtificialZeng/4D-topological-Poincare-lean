@@ -1,34 +1,30 @@
-# HANDOFF — LEAD-CX-PCOLL-A2 continuation 5
+# HANDOFF — LEAD-CX-PCOLL-A2 continuation 7
 
-2026-11-14. BLOCKED: the specified ONE real-phase readout plus continuity on every phase-window image is formally impossible. Stop this branch. This is not a counterexample to ParentCollarR2 or either A2 target. Claude remains lead; original poincare_4d_topological is INCOMPLETE.
+2026-11-16. PARTIAL: global injection and embedding remain open. The earlier run was interrupted by the lead at a checkpoint, not failed. This restart completed new actual image tests and the cumulative audit. No questions pending. Claude leads; original poincare_4d_topological is INCOMPLETE.
 
-## Exact certified obstruction
+## New modules and official exits
 
-```lean
-Poincare4D.ParentCollarLead.PCA2.no_single_window_continuous_readout
-    {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
-    (C : PCA2.PieceParameters sign k) (N : ℕ) :
-    ¬ ∃ R : FiniteKinkPlumbing.Space sign → ℂ × ℂ,
-      PCA2.ReadoutLaw C N R ∧ PCA2.WindowReadoutContinuous C N R
-```
+All official 001 exits are 0; probes passed first:
 
-Only C and N are explicit hypotheses; no junction or residual geometric predicate is used. no_produced_continuous_readout specializes it to the actual chosenTube under hJ. ReadoutLaw is the literal requested normal/depth recovery and real phase equal to q.1.re plus an integer. WindowReadoutContinuous is continuity of the SAME R on every actual phase-window image, with no assumption outside those images.
+- PCA2ReadoutLocalRegion, probe 103: actual local branch avoids every outside-inclusion value, using strict realization radii below portRadius.
+- PCA2ReadoutOutside, probe 104: exact outsidePolarReadout on the extended disk, actual local A3 inverse families, and injection within a common inverse domain.
+- PCA2CutoffOrder, probe 106: smoothTransition(x)<=2x and jCut(eta,X)<=4(eta-X)/eta.
+- PCA2MainS4, probe 107: finished the interrupted owner composite; injection and embedding remain explicit hypotheses.
+- PCA2ConeOrder, probe 109: lambda(norm zeta)<=epsilon/4, regularized-depth excess<=epsilon/4, cutoff perturbation<=(eta-X)/16, positive zero-weight phase ordering.
+- PCA2ConeLocalTest, probe 110: actual positive-sign cone/local exclusion for either cone when its blend weight is zero; no extra port-membership hypothesis.
+- PCA2Audit8, probe 111: 43 modules, 498 declarations, 357 theorem declarations, closure 43838, exactly propext/Quot.sound/Classical.choice. Unknown constants throw. Superseded UniformAssemblyAvailable is absent from closure.
 
-The exact core parameters t=0 and t=1, depth=0, normal=0, give the same block point. The core loop is continuous, and the window-image continuity condition makes r(t)=(R(G(q(t)))).1.re continuous. The left law makes r(t)-t integer-valued, but its values at 1 and 0 differ by -1. IVT forces the forbidden value m-1/2. This rules out even a globally chosen real representative with arbitrary integer adjustments. Local real lifts at the two seam windows differ by 1; they must agree modulo integers, rather than as real numbers. These are allowed periodic identifications, not forbidden collisions.
+No new official failures or watchdog kills. Sources match receipt hashes. Accepted inverse/lift WIP modules were checked but not edited or rebuilt. Every new module is <=300 lines. FROZEN_INPUTS8.sha256 and PROVENANCE8.json pin these results. Audit8 covers the interrupted accepted WIP; no Audit7 receipt is asserted.
 
-## Status and official exits
+## Status of the requested three items
 
-- PCA2ReadoutDef: exact requirements and conditional implication from a modulo readout law to fundamental injection. Probe 084; official 001 exit 0; 53 lines. No readout producer asserted.
-- PCA2ReadoutAgree: actual continuous core trace; exact periodic overlap and disagreement of real local lifts. Probe 087; official 001 exit 0; 76 lines.
-- PCA2ReadoutLeft: general IVT obstruction, window-continuity composition proof, and nonexistence of the requested readout for actual preparations. Probe 089; official 001 exit 0; 78 lines.
-- PCA2ReadoutEmb and PCA2MainS3: not produced. FundamentalInjectivityProduced and EmbProduced remain open. The prescribed readout intermediate cannot supply them.
-- PCA2Audit6: probe 090; official 001 exit 0; 127 lines. 32 modules, 389 declarations, 278 theorem declarations, closure 43658, only propext/Quot.sound/Classical.choice. Unknown constants throw; obsolete UniformAssemblyAvailable is absent from closure.
+1. fundamentalInjectivityProduced_holds is NOT proved. Local/outside separation and positive zero-weight cone/local exclusion are genuine new cross-piece tests. Outside inverse families are local; they are not a single globally certified inverse. No global pieceMap preimage is chosen.
+2. embProduced_holds is NOT proved. The accepted width-1/2 window lift and window_openEmbedding_of_readout are correct, but actual continuity, inverse continuity through interfaces/core, and relative openness remain open.
+3. PCA2MainS5 with only hJ,hT,hS is NOT proved. Both accepted A2 targets retain all four Produced predicates. PCA2MainS4 was completed as the explicit owner composite below.
 
-All four new source hashes match their official receipts; no watchdog kills or new official failed builds. No accepted module was edited or rebuilt. Frozen hashes verify. FROZEN_INPUTS6.sha256 pins new proof inputs; PROVENANCE6.json records receipts.
+## Exact target hypothesis lists
 
-## Final A2 hypothesis lists remain unchanged
-
-Both pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSmall still require:
+Accepted pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSmall:
 
 ```lean
 (hJ : junctionSmallTarget)
@@ -38,20 +34,25 @@ Both pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSm
 (hS : PCA2.SmoothNegProduced hJ)
 ```
 
-The conclusions are pcollA2TargetR2 and pcollA2CertifiedTargetR2. Neither the one-residual theorem nor unconditional A2 is proved. The other worker's offTubesAnnulusProduced_of_inj reduction cannot be applied without a supplied injection theorem; no off-tubes or negative smoothness work was performed here and their definitions remain unchanged.
+Completed PCA2MainS4 theorems pcollA2TargetR2_of_inj_emb_smooth_and_offTubesReduction and pcollA2CertifiedTargetR2_of_inj_emb_smooth_and_offTubesReduction:
 
-## Continuation point
+```lean
+(hJ : junctionSmallTarget)
+(hTI : PCA2.FundamentalInjectivityProduced hJ → PCA2.OffTubesAnnulusProduced hJ)
+(hI : PCA2.FundamentalInjectivityProduced hJ)
+(hE : PCA2.EmbProduced hJ)
+(hS : PCA2.SmoothNegProduced hJ)
+```
 
-A consistent replacement is a circle-valued phase, with readout into ((AddCircle 1) x Real) x Complex, or window-dependent real lifts whose transition functions are integers. Circular encoding inside a complex coordinate also requires a different left law. These modifications preserve the final collar target but do not automatically settle inverse agreement, global injection or relative openness. No away-from-endpoint collision was found or asserted. This is a route correction for the lead, not a new task allocation.
+The respective conclusions are pcollA2TargetR2 and pcollA2CertifiedTargetR2. No injection or embedding producer is hidden in these statements. Joint satisfiability of the remaining hypotheses is not established here.
 
-REPORT.md has exact theorem scope and status. READOUT_OBSTRUCTION6.md explains the contradiction. PLAN6.md was written before Lean work. Earlier reports/checkpoint updates and every failed probe/WIP are preserved in continuation_history/ and dev/probe/. No writes outside scope, network, subagents, Git mutation, installs or environment changes occurred. Stop here with the proved obstruction recorded; no questions pending.
+## Exact mathematical block
 
-Continuation 6 checkpoint: PCA2WindowLift probe 093 and official 001 exit 0. phaseWindow has radius 1/4 and length 1/2. Indexed windowLift is invariant under integer phase shifts, is locally continuous on each translated branch, and recovers the exact phase on the window. windowReadout_left derives a true window left inverse from the discontinuous ReadoutLaw. No global continuous real readout is used; the actual readout producer and its piecewise selection are still open.
+- Outside global selection: outsidePolarReadout recovers outsideF exactly, but the A3 inverse only has a left law on its U. Need uniqueness across different inverse domains on norm zeta < delta+epsilon. The older parentCoord_injOn covers norm zeta < delta only. Do not apply it to the extended annulus without a new proof.
+- Adjacent cone tests: active blend and negative-sign cone/local ordering remain, as do cone/outside candidate-domain selection and uniqueness. An invFunOn extension has no inverse law off its certified image. Whole cReg/local/outside chart ranges overlap and cannot be used as disjoint sets.
+- Core versus noncore: boundary excludes negative depth from a core value, but zero-depth extended-annular exclusion is still needed inside the injection proof. Off-tubes and negative smoothness remain the other worker's allocation; their definitions were untouched.
+- Embedding: the finite piecewise map and the indexed lifts need actual continuity and relative open-image proofs through interfaces and the closed core. The polar/block chart alone does not supply those properties for the full parametrization.
 
-Continuation 6 checkpoint: PCA2ReadoutAngles probe 095 and official 001 exit 0. Both phases of the corrected local realization are in fixed argument windows, for either sign and every actual parent point in the extended disk. Negative base-phase bounds use the PL graph and the accepted depth perturbation estimate; no additional angle hypothesis is assumed. Local/cone inverse formulas are being checked in PCA2ReadoutPieces.
+READOUT_SELECTION8.md gives the remaining image tests and a possible outside polar monotonicity route (not proved). PLAN8.md records the restart plan. check_gamma8.py is diagnostic only: max near-endpoint ratio .7685199699404814 over 33024 samples; sampled first-half derivative extrema are of order 1e-9 at t=0. No actual away-from-endpoint collision was found or claimed; no field was shown false.
 
-Continuation 6 checkpoint: PCA2EmbWindow probe 096 and official 001 exit 0. A continuous window-dependent readout on the actual image, together with continuity of the window map and ReadoutLaw, gives IsEmbedding. Open image then gives IsOpenEmbedding. These are explicit conditional lemmas; actual continuity/openness and a global readout producer are not asserted.
-
-Continuation 6 checkpoint: PCA2ReadoutPieces probe 098 and official 001 exit 0. localAmbientReadout is an explicit left inverse of the actual corrected local realization on every parent point, using radial inverse, argAt and accepted cornerQ. same_local_inj proves actual local-piece injection on the full extended disk for both signs. conePolarReadout uses only the junction certificate inverse on its parent box; coneAmbientReadout_left recovers phaseReduce q. No preimage of global pieceMap is chosen. A global inverse-selection test and the outside piece remain open.
-
-Continuation 6 checkpoint: PCA2ReadoutInj probe 100 and official 001 exit 0. coreBlockReadout inverts the original attaching torus and uses AddCircle.equivIco for the normalized phase; its left law on all core points is phaseReduce q. actual_local_inj removes depth side conditions using actual branch membership. FundamentalInjectivityProduced remains open: the outside inverse and global inverse-selection/overlap tests are not supplied. Diagnostic check_readout7 sampled 14784 used-cone values; the recovered local phase stayed on the cone side of the local cutoff (max excess 1.11e-16). This is finite evidence, not a proof or identification of a chosen preparation.
+REPORT.md gives theorem scope and receipts. Earlier reports and all checkpoint updates are in continuation_history/; all failed probes/WIP are preserved. No writes outside scope, network, subagents, Git mutation, installs or environment changes occurred. Stop with the above proof gaps recorded; do not report the requested three-hypothesis theorem or the original Poincare theorem as proved.
