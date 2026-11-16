@@ -1,0 +1,31 @@
+Matrix.mul_diagonal.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  [DecidableEq n] (d : n → α) (M : Matrix m n α) (i : m) (j : n) : (M * Matrix.diagonal d) i j = M i j * d j
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+Matrix.vecMul_vecMul.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype m] (v : m → α) (M : Matrix m n α) (N : Matrix n o α) :
+  Matrix.vecMul (Matrix.vecMul v M) N = Matrix.vecMul v (M * N)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/API.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Matrix.vecMul_mul`
+Matrix.vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : n → α
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Matrix.one_apply.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] {i j : n} :
+  1 i j = if i = j then 1 else 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/API.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Int.natAbs_emod_lt_natAbs`
+Int.emod_lt (a : ℤ) {b : ℤ} (h : b ≠ 0) : a % b < ↑b.natAbs
+Int.emod_nonneg (a : ℤ) {b : ℤ} : b ≠ 0 → 0 ≤ a % b
+Int.emod_eq_zero_of_dvd {a b : ℤ} : a ∣ b → b % a = 0
+Int.emod_add_ediv_mul (a b : ℤ) : a % b + a / b * b = a
+linearIndependent_iff.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M] [Module R M]
+  {v : ι → M} : LinearIndependent R v ↔ ∀ (l : ι →₀ R), (Finsupp.linearCombination R v) l = 0 → l = 0
+Fintype.linearIndependent_iff.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M]
+  [Module R M] {v : ι → M} [Fintype ι] : LinearIndependent R v ↔ ∀ (g : ι → R), ∑ i, g i • v i = 0 → ∀ (i : ι), g i = 0
+Fintype.linearIndependent_iff'.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} {v : ι → M} [Ring R]
+  [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι] :
+  LinearIndependent R v ↔ ((LinearMap.lsum R (fun x => R) ℕ) fun i => LinearMap.id.smulRight (v i)).ker = ⊥
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/API.lean:18:7: error(lean.unknownIdentifier): Unknown constant `LinearIndependent.sum_eq_zero_iff`
+Finset.sum_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (h : s₁ ⊆ s₂) (hf : ∀ x ∈ s₂, x ∉ s₁ → f x = 0) : ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+
+exit=1 killed=None peak_rss_kb=1819744 secs=2 run=004-API

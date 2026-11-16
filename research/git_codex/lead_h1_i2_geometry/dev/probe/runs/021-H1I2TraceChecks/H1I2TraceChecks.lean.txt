@@ -1,0 +1,9 @@
+import H1I2Components
+#check LocPathConnectedSpace
+#check LocallyConnectedSpace
+#check IsCompact.elim_finite_subcover
+#check isOpen_connectedComponent
+#check connectedComponent_eq
+#check ContinuousOn.piecewise
+#check Continuous.if_le
+#check Continuous.subtype_mk

@@ -1,0 +1,11 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:21:6: error(lean.unknownIdentifier): Unknown identifier `image_range`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:20:51: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 0
+m : ℕ
+⊢ ⇑(into Q a m) '' range ⇑(rootMark (tree Q a) m) =
+    range
+      ⇑((blockIn Q (m + 1) 0 ⋯ a.fst).comp
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd))
+
+exit=1 killed=None peak_rss_kb=3926944 secs=11 run=011-B7ASpines

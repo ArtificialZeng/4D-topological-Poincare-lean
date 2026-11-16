@@ -1,0 +1,20 @@
+Int.natAbs_of_nonneg {a : ℤ} (H : 0 ≤ a) : ↑a.natAbs = a
+Int.natCast_natAbs (n : ℤ) : ↑n.natAbs = |n|
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/RowAPI.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Int.natAbs_ofNat`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/RowAPI.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Int.natCast_lt`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/RowAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Int.natCast_lt_natCast`
+Int.natAbs_lt_natAbs_of_nonneg_of_lt {a b : ℤ} (w₁ : 0 ≤ a) (w₂ : a < b) : a.natAbs < b.natAbs
+Nat.strong_induction_on {p : ℕ → Prop} (n : ℕ) (h : ∀ (n : ℕ), (∀ m < n, p m) → p n) : p n
+Finset.induction_on.{u_3} {α : Type u_3} {motive : Finset α → Prop} [DecidableEq α] (s : Finset α) (empty : motive ∅)
+  (insert : ∀ (a : α) (s : Finset α), a ∉ s → motive s → motive (insert a s)) : motive s
+List.toFinset.{u_1} {α : Type u_1} [DecidableEq α] (l : List α) : Finset α
+Matrix.vecMul_eq_sum.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : Matrix.vecMul v M = ∑ i, v i • M i
+Matrix.vecMul_one.{v, u_2} {m : Type u_2} {α : Type v} [NonAssocSemiring α] [Fintype m] [DecidableEq m] (v : m → α) :
+  Matrix.vecMul v 1 = v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/RowAPI.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Matrix.row_mul`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/RowAPI.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Matrix.vecMul_eq_transpose_mulVec`
+Matrix.vecMul_zero.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) : Matrix.vecMul v 0 = 0
+
+exit=1 killed=None peak_rss_kb=1636192 secs=2 run=009-RowAPI

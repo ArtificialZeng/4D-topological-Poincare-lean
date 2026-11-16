@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ATree.lean:47:32: error: Dependent elimination failed: Failed to solve equation
+  ⟨↑p.fst, p.snd⟩ = (Q.children (d + 1)).1 ((Q.children (d + 1)).symm ⟨↑p.fst, p.snd⟩)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ATree.lean:52:0: error: declaration `Poincare4D.B7A.tree` contains universe level metavariables at the expression
+  Fintype.card.{?u.45} PUnit.{?u.45 + 1}
+in the declaration body
+  fun Q a =>
+    { width := fun d => Fintype.card (Fiber Q a d), width_zero := ⋯,
+      kinkCount := fun d v => Q.kinkCount (d + 1) ↑((vertexEquiv Q a d) v),
+      sign := fun d v => Q.sign (d + 1) ↑((vertexEquiv Q a d) v),
+      children := fun d =>
+        ((vertexEquiv Q a (d + 1)).trans (fiberChildren Q a d)).trans
+          ((vertexEquiv Q a d).sigmaCongr fun x =>
+              Equiv.refl (Fin (Q.kinkCount (d + 1) ↑((vertexEquiv Q a d) x)))).symm }
+
+exit=1 killed=None peak_rss_kb=3998576 secs=10 run=003-B7ATree

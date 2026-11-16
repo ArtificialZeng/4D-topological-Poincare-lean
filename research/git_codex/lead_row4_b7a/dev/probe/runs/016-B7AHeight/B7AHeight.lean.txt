@@ -1,0 +1,28 @@
+import B7AMap
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+namespace Poincare4D.B7A
+open PlacementContract BlockSpineConstruction DifferentialGeometry.Topology
+variable {n : ℕ} (s : Fin n → Bool)
+theorem positive_height (a : PositiveBoundary s) : height s a.val = 1 := by
+  rw [← (BlockSpineInstances.blockSpine s).boundary_eq a]
+  exact height_product s a 1
+
+theorem explicit_positive (count : Fin n → ℕ) (k : Fin n)
+    (p : FiniteKinkPorts.OuterTorus (count k)) :
+    CoreFramedTubeBridge.explicitAttachMap s count k p ∈ positiveFace s := by
+  apply subset_closure
+  constructor
+  · exact ExplicitFiniteGeneratorTubes.tube_mem_boundary s k _
+  · exact FiniteSpinesAssembly.actualMap_not_negative s _
+
+theorem core_not_attach (count : Fin n → ℕ) (k : Fin n)
+    (p : ActualCore s) : p.val ∉ range (CoreFramedTubeBridge.explicitAttachMap s count k) := by
+  rintro ⟨q,hq⟩
+  have h0 := height_core s p
+  have h1 := positive_height s ⟨_,explicit_positive s count k q⟩
+  rw [hq] at h1
+  linarith
+
+end Poincare4D.B7A

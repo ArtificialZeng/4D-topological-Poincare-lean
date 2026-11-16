@@ -1,0 +1,83 @@
+structure Poincare4D.PlacementContract.BlockSpine {n : ℕ} (s : Fin n → Bool) : Type
+number of parameters: 2
+fields:
+  Poincare4D.PlacementContract.BlockSpine.collapse : C(↑(PlacementContract.PositiveBoundary s),
+      ↑(PlacementContract.ActualCore s))
+  Poincare4D.PlacementContract.BlockSpine.cylinder : DifferentialGeometry.Topology.MappingCylinder self.collapse ≃ₜ
+      PlacementContract.Block s
+  Poincare4D.PlacementContract.BlockSpine.core_eq : ∀ (c : ↑(PlacementContract.ActualCore s)),
+      self.cylinder ((DifferentialGeometry.Topology.mappingCylinderOriginal self.collapse) c) = ↑c
+  Poincare4D.PlacementContract.BlockSpine.boundary_eq : ∀ (a : ↑(PlacementContract.PositiveBoundary s)),
+      self.cylinder ((MappingCylinderHomotopy.freeEnd self.collapse) a) = ↑a
+  Poincare4D.PlacementContract.BlockSpine.corner_eq : PlacementContract.positiveFace s ∩
+        PlacementContract.negativeFace s =
+      FiniteCorrectedOuterMark.correctedMark s '' FiniteCorrectedOuterMark.torusBoundary n
+  Poincare4D.PlacementContract.BlockSpine.projection_edge : Set.MapsTo ⇑self.collapse
+      {a | ↑a ∈ PlacementContract.negativeFace s}
+      {c | ↑c ∈ Set.range fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)}
+  Poincare4D.PlacementContract.BlockSpine.negative_eq : ⇑self.cylinder ''
+        (⇑(DifferentialGeometry.Topology.mappingCylinderProduct self.collapse) ''
+            {a | ↑a ∈ PlacementContract.negativeFace s} ×ˢ Set.univ ∪
+          ⇑(DifferentialGeometry.Topology.mappingCylinderOriginal self.collapse) ''
+            {c | ↑c ∈ Set.range fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)}) =
+      PlacementContract.negativeFace s
+constructor:
+  Poincare4D.PlacementContract.BlockSpine.mk {n : ℕ} {s : Fin n → Bool}
+    (collapse : C(↑(PlacementContract.PositiveBoundary s), ↑(PlacementContract.ActualCore s)))
+    (cylinder : DifferentialGeometry.Topology.MappingCylinder collapse ≃ₜ PlacementContract.Block s)
+    (core_eq :
+      ∀ (c : ↑(PlacementContract.ActualCore s)),
+        cylinder ((DifferentialGeometry.Topology.mappingCylinderOriginal collapse) c) = ↑c)
+    (boundary_eq :
+      ∀ (a : ↑(PlacementContract.PositiveBoundary s)), cylinder ((MappingCylinderHomotopy.freeEnd collapse) a) = ↑a)
+    (corner_eq :
+      PlacementContract.positiveFace s ∩ PlacementContract.negativeFace s =
+        FiniteCorrectedOuterMark.correctedMark s '' FiniteCorrectedOuterMark.torusBoundary n)
+    (projection_edge :
+      Set.MapsTo ⇑collapse {a | ↑a ∈ PlacementContract.negativeFace s}
+        {c | ↑c ∈ Set.range fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)})
+    (negative_eq :
+      ⇑cylinder ''
+          (⇑(DifferentialGeometry.Topology.mappingCylinderProduct collapse) ''
+              {a | ↑a ∈ PlacementContract.negativeFace s} ×ˢ Set.univ ∪
+            ⇑(DifferentialGeometry.Topology.mappingCylinderOriginal collapse) ''
+              {c |
+                ↑c ∈ Set.range fun z => FiniteCorrectedOuterMark.correctedMark s (z, GlobalPlumbingCore.normalZero)}) =
+        PlacementContract.negativeFace s) :
+    PlacementContract.BlockSpine s
+Poincare4D.CoreFramedTubeBridge.explicitAttachMap {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) :
+  C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkPlumbing.Space parentSign)
+Poincare4D.CassonDesignRealization.ArbitraryTree.block_outer {n : ℕ} (sign : Fin n → Bool)
+  (a : FiniteKinkPorts.OuterTorus n) :
+  (CassonDesignRealization.ArbitraryTree.block sign) (FiniteCorrectedOuterMark.correctedMark sign a) = (⟨↑a.1, ⋯⟩, a.2)
+Topology.IsClosedEmbedding.isEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : Topology.IsClosedEmbedding f) : Topology.IsEmbedding f
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : Topology.IsClosedEmbedding f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AInspect.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+Set.range_comp.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {ι : Sort u_4} (g : α → β) (f : ι → α) :
+  Set.range (g ∘ f) = g '' Set.range f
+def Poincare4D.PlacementContractR3.connecting : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    PlacementContractR3.Spines T m →
+      (d : Fin m) →
+        (a : FiniteBranchingPlumbingTower.PortIndex T ↑d) →
+          C(↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a))) ×
+              ↑unitInterval,
+            PlacementContractR3.Block (T.sign (↑d) a.fst)) :=
+fun {T} {m} D d a =>
+  {
+    toFun := fun z =>
+      (D.block ⟨↑d, ⋯⟩ a.fst).cylinder
+        ((DifferentialGeometry.Topology.mappingCylinderProduct (D.block ⟨↑d, ⋯⟩ a.fst).collapse)
+          ((D.edge d a) z.1, z.2)),
+    continuous_toFun := ⋯ }
+Poincare4D.FiniteKinkCore.coreDisk {n : ℕ} (sign : Fin n → Bool) :
+  C(↑(FiniteKinkCore.SourceDisk n), FiniteKinkPlumbing.Space sign)
+Poincare4D.FiniteSpinesAssembly.connecting_one (T : FiniteBranchingPlumbingTower.LevelTree) (m : ℕ) (d : Fin m)
+  (a : FiniteBranchingPlumbingTower.PortIndex T ↑d)
+  (z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount T (↑d) a)))) :
+  (PlacementContractR2.connecting (FiniteSpinesAssembly.finiteSpines T m) d a) (z, 1) =
+    (PlacementContract.generatorCircle T (↑d) a) z
+
+exit=1 killed=None peak_rss_kb=3921216 secs=10 run=010-B7AInspect

@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AHeight.lean:46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (BlockSpineInstances.blockSpine s).cylinder
+    ((MappingCylinderHomotopy.freeEnd (BlockSpineInstances.blockSpine s).collapse) ?a)
+in the target expression
+  (BlockSpineInstances.blockSpine s).cylinder
+      ((mappingCylinderProduct (BlockSpineInstances.blockSpine s).collapse) (e, 1)) =
+    (CoreFramedTubeBridge.explicitAttachMap s count k) p
+
+n : ℕ
+s : Fin n → Bool
+count : Fin n → ℕ
+k l : Fin n
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius (count l)))
+e : ↑(PositiveBoundary s)
+he : ↑e = (CoreFramedTubeBridge.explicitAttachMap s count l) (z, GlobalPlumbingCore.normalZero)
+p : FiniteKinkPorts.OuterTorus (count k)
+h1 : (height s) ((CoreFramedTubeBridge.explicitAttachMap s count k) p) = 1
+hp :
+  (BlockSpineInstances.blockSpine s).cylinder
+      ((mappingCylinderProduct (BlockSpineInstances.blockSpine s).collapse) (e, 1)) =
+    (CoreFramedTubeBridge.explicitAttachMap s count k) p
+ht : 1 = ↑1
+⊢ p.2 = GlobalPlumbingCore.normalZero
+
+exit=1 killed=None peak_rss_kb=4095040 secs=11 run=018-B7AHeight

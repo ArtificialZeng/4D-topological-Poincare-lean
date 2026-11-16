@@ -1,0 +1,26 @@
+import H1I2CompactFrontier
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle.H1I2
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- Attempt 2: supply the local connectivity needed for finite component selection. -/
+theorem networkLeaf_holds (R : OriginalRealization U) : NetworkLeaf R := by
+  refine ⟨1, ?_⟩
+  intro m n hn X N hX hInv hdeep h htail
+  have hfrontier := frontier_compact_of_upper_tail R h htail
+  have hnoncompact : Inv1 X := hInv.1 (by omega)
+  have horiginal := H1I1.finite_compact_components R (m + 1)
+  have hlocal : LocallyConnectedSpace X := by
+    infer_instance
+  letI := hlocal
+  exact?
+end Poincare4D.H1.Handle.H1I2

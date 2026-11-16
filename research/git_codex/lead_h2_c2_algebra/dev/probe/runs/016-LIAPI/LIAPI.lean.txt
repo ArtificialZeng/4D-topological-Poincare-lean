@@ -1,0 +1,14 @@
+import C2ALift
+import Mathlib.LinearAlgebra.LinearIndependent.Basic
+#check Fintype.sum_subtype
+#check Finset.sum_subtype
+#check Finset.sum_subtype_eq_sum_filter
+#check Fin.sum_univ_castSucc
+#check Fin.sum_univ_succ
+#check Matrix.mulVec
+#check Matrix.mulVec_zero
+#check LinearIndependent.of_comp
+#check linearIndependent_empty_type
+#check LinearIndependent.of_subsingleton
+#check Equiv.Set.univ
+#check Fin.lastCases

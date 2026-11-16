@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2AOps.lean:32:69: error: unsolved goals
+n m : ℕ
+A : Matrix (Fin n) (Fin m) ℤ
+i j : Fin m
+a : Fin n
+b : Fin m
+⊢ (A * fun a b => if a = (Equiv.swap i j) b then 1 else 0) a b = A a ((Equiv.swap i j) b)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2AOps.lean:33:24: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ColOp.toMatrix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2AOps.lean:50:34: warning: This simp argument is unused:
+  diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [ColOp.toMatrix, one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=1825408 secs=2 run=006-C2AOps

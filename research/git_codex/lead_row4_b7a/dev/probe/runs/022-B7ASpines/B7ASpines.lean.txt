@@ -1,0 +1,146 @@
+import B7AMap
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Topology
+open scoped ContinuousMap
+namespace Poincare4D.B7A
+open FiniteBranchingPlumbingTower (LevelTree Vertex PortIndex rootVertex childCount)
+open PlacementContractR3
+open CassonDesignRealization.ArbitraryTree
+open Row4Design
+
+theorem range_attach {n : ℕ} (s : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) :
+    range (CoreFramedTubeBridge.explicitAttachMap s count k) =
+      range (ExplicitFiniteGeneratorTubes.tube s k) := by
+  change range ((ExplicitFiniteGeneratorTubes.tube s k) ∘
+    FiniteOuterCoordinates.torusCoordinates (count k)
+      (ExplicitFiniteGeneratorTubes.radius s k) (ExplicitFiniteGeneratorTubes.radius_pos s k)) = _
+  rw [range_comp, Homeomorph.range_coe, image_univ]
+
+/-- The subtree outer marking is the original parent attaching solid torus. -/
+theorem root_eq (Q : LevelTree) (a : PortIndex Q 0) (m : ℕ) :
+    into Q a m '' range (rootMark (tree Q a) m) =
+    range ((blockIn Q (m+1) 0 (Nat.zero_le _) a.1).comp
+      (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.1)
+        (fun k => childCount Q 0 ⟨a.1,k⟩) a.2)) := by
+  rw [← range_comp]
+  let w := vertex Q a 0 (rootVertex (tree Q a))
+  have hw : Q.children 0 w = a := vertex_mem Q a 0 _
+  have he : ∀ p : RootTorus (tree Q a),
+      into Q a m (rootMark (tree Q a) m p) =
+        blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+            (fun _ => Q.kinkCount 1 w) (Q.children 0 w).2 p) := by
+    intro p
+    change into Q a m (blockIn (tree Q a) m 0 (by omega) _ _) = _
+    rw [into_block]
+    apply Subtype.ext
+    change nodeEmbedding Q 1 w
+      (block ((tree Q a).sign 0 (rootVertex (tree Q a)))
+        (FiniteCorrectedOuterMark.correctedMark ((tree Q a).sign 0 (rootVertex (tree Q a))) p)) = _
+    rw [block_outer]
+    exact node_trace Q 0 w p
+  have hr : range (fun p => into Q a m (rootMark (tree Q a) m p)) =
+      range (fun p : FiniteKinkPorts.OuterTorus (Q.kinkCount 1 w) =>
+        blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+            (fun _ => Q.kinkCount 1 w) (Q.children 0 w).2 p)) := by
+    congr 1
+    exact funext he
+  change range (fun p => into Q a m (rootMark (tree Q a) m p)) = _
+  rw [hr]
+  change _ = range (fun p => blockIn Q (m+1) 0 (by omega) a.1
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.1)
+      (fun k => childCount Q 0 ⟨a.1,k⟩) a.2 p))
+  rw [← hw]
+  change range ((blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1) ∘
+      CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+        (fun _ => Q.kinkCount 1 w) (Q.children 0 w).2) =
+    range ((blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1) ∘
+      CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+        (fun k => childCount Q 0 ⟨(Q.children 0 w).1,k⟩) (Q.children 0 w).2)
+  rw [range_comp,range_comp,range_attach,range_attach]
+
+section Height
+open PlacementContract BlockSpineConstruction DifferentialGeometry.Topology
+variable {n : ℕ} (s : Fin n → Bool)
+theorem positive_height (a : PositiveBoundary s) : height s a.val = 1 := by
+  rw [← (BlockSpineInstances.blockSpine s).boundary_eq a]
+  exact height_product s a 1
+
+theorem explicit_positive (count : Fin n → ℕ) (k : Fin n)
+    (p : FiniteKinkPorts.OuterTorus (count k)) :
+    CoreFramedTubeBridge.explicitAttachMap s count k p ∈ positiveFace s := by
+  apply subset_closure
+  constructor
+  · exact ExplicitFiniteGeneratorTubes.tube_mem_boundary s k _
+  · exact FiniteSpinesAssembly.actualMap_not_negative s _
+
+theorem core_not_attach (count : Fin n → ℕ) (k : Fin n)
+    (p : ActualCore s) : p.val ∉ range (CoreFramedTubeBridge.explicitAttachMap s count k) := by
+  rintro ⟨q,hq⟩
+  have h0 := height_core s p
+  have h1 := positive_height s ⟨_,explicit_positive s count k q⟩
+  change height s (CoreFramedTubeBridge.explicitAttachMap s count k q) = 1 at h1
+  rw [hq] at h1
+  linarith
+
+theorem connecting_attach_normal_zero (count : Fin n → ℕ) (k l : Fin n)
+    (z : sphere (0 : ℂ) (FiniteKinkPorts.outerRadius (count l)))
+    (e : PositiveBoundary s)
+    (he : e.val = CoreFramedTubeBridge.explicitAttachMap s count l (z,GlobalPlumbingCore.normalZero))
+    (t : unitInterval) (p : FiniteKinkPorts.OuterTorus (count k))
+    (hp : (BlockSpineInstances.blockSpine s).cylinder
+      (mappingCylinderProduct (BlockSpineInstances.blockSpine s).collapse (e,t)) =
+      CoreFramedTubeBridge.explicitAttachMap s count k p) :
+    p.2 = GlobalPlumbingCore.normalZero := by
+  have ht := height_product s e t
+  have h1 := positive_height s ⟨_,explicit_positive s count k p⟩
+  change height s (CoreFramedTubeBridge.explicitAttachMap s count k p) = 1 at h1
+  change height s ((BlockSpineInstances.blockSpine s).cylinder
+    (mappingCylinderProduct (BlockSpineInstances.blockSpine s).collapse (e,t))) = t.val at ht
+  rw [hp,h1] at ht
+  have ht1 : t = 1 := Subtype.ext ht.symm
+  subst t
+  have hb : (BlockSpineInstances.blockSpine s).cylinder
+      (mappingCylinderProduct (BlockSpineInstances.blockSpine s).collapse (e,1)) = e.val :=
+    (BlockSpineInstances.blockSpine s).boundary_eq e
+  rw [hb,he] at hp
+  have hkl : k = l := by
+    by_contra h
+    exact disjoint_left.mp (ExplicitFiniteGeneratorTubes.disjoint_tubes s h)
+      ⟨_,hp.symm⟩ ⟨_,rfl⟩
+  subst l
+  exact (congrArg Prod.snd ((CoreFramedTubeBridge.isClosedEmbedding_explicitAttachMap s count k).injective hp)).symm
+
+end Height
+
+/-- Local connecting cylinder with its child-circle parametrization kept abstract. -/
+def localConnecting {n : ℕ} (s : Fin n → Bool) (k : Fin n) (q : ℕ) :
+    C(Metric.sphere (0 : ℂ) (FiniteKinkPorts.outerRadius q) × unitInterval,Block s) :=
+  ⟨fun p => (BlockSpineInstances.blockSpine s).cylinder
+    (DifferentialGeometry.Topology.mappingCylinderProduct
+      (BlockSpineInstances.blockSpine s).collapse
+      (⟨CoreFramedTubeBridge.explicitAttachMap s (fun _ => q) k
+          (p.1,GlobalPlumbingCore.normalZero),
+        explicit_positive s (fun _ => q) k (p.1,GlobalPlumbingCore.normalZero)⟩,p.2)),
+    by fun_prop⟩
+
+theorem connecting_local {T : LevelTree} {m : ℕ} (D : Spines T m)
+    (hp : ∀ d v, D.block d v = BlockSpineInstances.blockSpine (T.sign d.val v))
+    (d : Fin m) (a : PortIndex T d.val) :
+    connecting D d a = localConnecting (T.sign d.val a.1) a.2 (childCount T d.val a) := by
+  ext z
+  change (D.block ⟨d.val,by omega⟩ a.1).cylinder
+    (DifferentialGeometry.Topology.mappingCylinderProduct _ (D.edge d a z.1,z.2)) = _
+  rw [hp]
+  congr 2
+  apply Prod.ext
+  · apply Subtype.ext
+    exact D.edge_eq d a z.1
+  · rfl
+
+end Poincare4D.B7A

@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:20:51: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 0
+m : ℕ
+w : Vertex Q (0 + 1) := vertex Q a 0 (rootVertex (tree Q a))
+hw : (Q.children 0) w = a
+he :
+  ∀ (p : RootTorus (tree Q a)),
+    (into Q a m) ((rootMark (tree Q a) m) p) =
+      (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+            ((Q.children 0) w).snd)
+          p)
+hr :
+  (range fun p => (into Q a m) ((rootMark (tree Q a) m) p)) =
+    range fun p =>
+      (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+            ((Q.children 0) w).snd)
+          p)
+hc : childCount Q 0 ((Q.children 0) w) = Q.kinkCount 1 w
+⊢ (range fun p =>
+      (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        (((ExplicitFiniteGeneratorTubes.tube (Q.sign 0 ((Q.children 0) w).fst) ((Q.children 0) w).snd).comp
+            ↑(FiniteOuterCoordinates.torusCoordinates (Q.kinkCount 1 w)
+                (ExplicitFiniteGeneratorTubes.radius (Q.sign 0 ((Q.children 0) w).fst) ((Q.children 0) w).snd) ⋯))
+          p)) =
+    range fun p =>
+      (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        (((ExplicitFiniteGeneratorTubes.tube (Q.sign 0 ((Q.children 0) w).fst) ((Q.children 0) w).snd).comp
+            ↑(FiniteOuterCoordinates.torusCoordinates (childCount Q 0 ⟨((Q.children 0) w).fst, ((Q.children 0) w).snd⟩)
+                (ExplicitFiniteGeneratorTubes.radius (Q.sign 0 ((Q.children 0) w).fst) ((Q.children 0) w).snd) ⋯))
+          p)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:55:13: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4123152 secs=11 run=014-B7ASpines
