@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Real.hasDerivAt_tanh`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Real.deriv_tanh`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Real.tendsto_tanh_atTop`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Real.tendsto_tanh_atBot`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Real.continuous_tanh`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Real.differentiable_tanh`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Real.hasDerivAt_tanh`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:19:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.tanh`
+hasDerivAt_pi.{u, u_1, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {ι : Type u_1} {E' : ι → Type u_2}
+  [(i : ι) → NormedAddCommGroup (E' i)] [(i : ι) → NormedSpace 𝕜 (E' i)] {φ : 𝕜 → (i : ι) → E' i}
+  {φ' : (i : ι) → E' i} : HasDerivAt φ φ' x ↔ ∀ (i : ι), HasDerivAt (fun x => φ x i) (φ' i) x
+tendsto_pi_nhds.{v, u_2, u_3} {Y : Type v} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)]
+  {f : Y → (i : ι) → A i} {g : (i : ι) → A i} {u : Filter Y} :
+  Tendsto f u (𝓝 g) ↔ ∀ (x : ι), Tendsto (fun i => f i x) u (𝓝 (g x))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `continuous_axis`
+continuous_pi.{u, u_2, u_3} {X : Type u} {ι : Type u_2} {A : ι → Type u_3} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} (h : ∀ (i : ι), Continuous fun a => f a i) :
+  Continuous f
+tendsto_const_nhds.{u, u_1} {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {f : Filter α} :
+  Tendsto (fun x_1 => x) f (𝓝 x)
+Filter.Tendsto.const_mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M]
+  {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) :
+  Tendsto (fun x => b * f x) x (𝓝 (b * a))
+Filter.tendsto_id.{u_1} {α : Type u_1} {x : Filter α} : Tendsto id x x
+Filter.Tendsto.const_mul_atTop.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Semifield α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => r * f x) l atTop
+Filter.Tendsto.const_mul_atBot.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Field α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Tendsto f l atBot) :
+  Tendsto (fun x => r * f x) l atBot
+Filter.tendsto_atTop_atTop_of_monotone.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Preorder α] [Preorder β] {f : α → β}
+  (hf : Monotone f) (h : ∀ (b : β), ∃ a, b ≤ f a) : Tendsto f atTop atTop
+Continuous.tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) (x : X) : Tendsto f (𝓝 x) (𝓝 (f x))
+ContinuousAt.tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  {x : X} (h : ContinuousAt f x) : Tendsto f (𝓝 x) (𝓝 (f x))
+HasDerivAt.comp.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'} (hh₂ : HasDerivAt h₂ h₂' (h x))
+  (hh : HasDerivAt h h' x) : HasDerivAt (h₂ ∘ h) (h₂' * h') x
+HasDerivAt.const_mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸) (hd : HasDerivAt d d' x) : HasDerivAt (fun y => c * d y) (c * d') x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:34:7: error(lean.unknownIdentifier): Unknown identifier `Pi.continuous_apply`
+
+exit=1 killed=None peak_rss_kb=0 secs=5 run=001-Check
