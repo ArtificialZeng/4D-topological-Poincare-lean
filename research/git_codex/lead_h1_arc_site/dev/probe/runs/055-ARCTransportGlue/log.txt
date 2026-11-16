@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:23:6: error(lean.unknownIdentifier): Unknown identifier `contMDiff_iff_contMDiffAt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:22:60: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+f g h : ℝ → ↑(W U)
+a r : ℝ
+hr : 0 < r
+hf : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ f
+hg : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ g
+hh : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ h a
+hleft : ∀ t ∈ ball a r, t ≤ a → f t = h t
+hright : ∀ t ∈ ball a r, a ≤ t → g t = h t
+⊢ ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ ((Iic a).piecewise f g)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:60:39: error: Application type mismatch: The argument
+  hsa
+has type
+  s ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_mem ?m.235 ?m.236 ?m.237 ?m.238 hsa
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:60:68: error: Application type mismatch: The argument
+  hta
+has type
+  t ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_mem ?m.235 ?m.236 ?m.237 ?m.238 hta
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:60:4: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:62:39: error: Application type mismatch: The argument
+  hsa
+has type
+  s ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_mem ?m.235 ?m.236 ?m.237 ?m.238 hsa
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:62:71: error: Application type mismatch: The argument
+  hta
+has type
+  ¬t ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_notMem ?m.235 ?m.236 ?m.237 ?m.238 hta
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:62:4: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:64:42: error: Application type mismatch: The argument
+  hsa
+has type
+  ¬s ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_notMem ?m.235 ?m.236 ?m.237 ?m.238 hsa
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:64:71: error: Application type mismatch: The argument
+  hta
+has type
+  t ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_mem ?m.235 ?m.236 ?m.237 ?m.238 hta
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:64:4: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:66:42: error: Application type mismatch: The argument
+  hsa
+has type
+  ¬s ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_notMem ?m.235 ?m.236 ?m.237 ?m.238 hsa
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:66:74: error: Application type mismatch: The argument
+  hta
+has type
+  ¬t ≤ a
+but is expected to have type
+  (i : ?m.235) → ?m.236 i
+in the application
+  @piecewise_eq_of_notMem ?m.235 ?m.236 ?m.237 ?m.238 hta
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTransportGlue.lean:66:4: error: `simp` made no progress
+
+exit=1 killed=None peak_rss_kb=4260480 secs=4 run=055-ARCTransportGlue

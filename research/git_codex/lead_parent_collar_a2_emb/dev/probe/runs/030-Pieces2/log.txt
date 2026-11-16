@@ -1,0 +1,253 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:92:71: error: unsolved goals
+negative j : Bool
+lam : ℝ → ℝ
+δ L κ : ℝ
+hp : IsProfile lam δ L κ
+η : ℝ
+q : ℂ × ℂ
+him : q.1.im = 0
+hz : ‖q.2‖ ≤ δ
+hu : |q.2.re| < 1 / 16
+hX : 0 ≤ jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 = 0
+hcL : ContinuousAt (jLocalR2 negative j lam η) q
+hzero : 0 = jSide j * (q.1.re - jTau j)
+hre : q.1.re - jTau j = 0
+hslice : q = (↑(jTau j), q.2)
+hcB : ContinuousAt (jOut negative j) q
+⊢ ({
+        re :=
+          (if j = true then
+                  ({
+                      re :=
+                        collarRadius2 0
+                          (collarBase negative (regDepth lam 0 q.2)
+                              ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                q.2.re)).1,
+                      im :=
+                        collarRadius1 0
+                          (collarBase negative (regDepth lam 0 q.2)
+                              ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                q.2.re)).1 },
+                    {
+                      re :=
+                        -(collarBase negative (regDepth lam 0 q.2)
+                                    ((AffineMap.lineMap (leftParameter negative) (rightParameter negative))
+                                        (2 * q.1.re),
+                                      q.2.re)).2 +
+                              epsilon negative * phaseConstant negative +
+                            epsilon negative *
+                                (1 -
+                                  smoothWeight (regDepth lam 0 q.2)
+                                    (collarBase negative (regDepth lam 0 q.2)
+                                        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative))
+                                            (2 * q.1.re),
+                                          q.2.re)).1) *
+                              q.2.im +
+                          if negative = true then 2 * Real.pi else 0,
+                      im := q.2.im })
+                else
+                  ({
+                      re :=
+                        collarRadius1 0
+                          (collarBase negative (regDepth lam 0 q.2)
+                              ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                q.2.re)).1,
+                      im :=
+                        collarRadius2 0
+                          (collarBase negative (regDepth lam 0 q.2)
+                              ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                q.2.re)).1 },
+                    {
+                      re :=
+                        (collarBase negative (regDepth lam 0 q.2)
+                              ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                q.2.re)).2 +
+                          epsilon negative *
+                              smoothWeight (regDepth lam 0 q.2)
+                                (collarBase negative (regDepth lam 0 q.2)
+                                    ((AffineMap.lineMap (leftParameter negative) (rightParameter negative))
+                                        (2 * q.1.re),
+                                      q.2.re)).1 *
+                            q.2.im,
+                      im := q.2.im })).1.re -
+            jCut η (q.1.re - jTau j) * regDepth lam 0 q.2,
+        im :=
+          (if j = true then
+                ({
+                    re :=
+                      collarRadius2 0
+                        (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1,
+                    im :=
+                      collarRadius1 0
+                        (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1 },
+                  {
+                    re :=
+                      -(collarBase negative (regDepth lam 0 q.2)
+                                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                    q.2.re)).2 +
+                            epsilon negative * phaseConstant negative +
+                          epsilon negative *
+                              (1 -
+                                smoothWeight (regDepth lam 0 q.2)
+                                  (collarBase negative (regDepth lam 0 q.2)
+                                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative))
+                                          (2 * q.1.re),
+                                        q.2.re)).1) *
+                            q.2.im +
+                        if negative = true then 2 * Real.pi else 0,
+                    im := q.2.im })
+              else
+                ({
+                    re :=
+                      collarRadius1 0
+                        (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1,
+                    im :=
+                      collarRadius2 0
+                        (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1 },
+                  {
+                    re :=
+                      (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).2 +
+                        epsilon negative *
+                            smoothWeight (regDepth lam 0 q.2)
+                              (collarBase negative (regDepth lam 0 q.2)
+                                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                    q.2.re)).1 *
+                          q.2.im,
+                    im := q.2.im })).1.im },
+      (if j = true then
+          ({
+              re :=
+                collarRadius2 0
+                  (collarBase negative (regDepth lam 0 q.2)
+                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1,
+              im :=
+                collarRadius1 0
+                  (collarBase negative (regDepth lam 0 q.2)
+                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                        q.2.re)).1 },
+            {
+              re :=
+                -(collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).2 +
+                      epsilon negative * phaseConstant negative +
+                    epsilon negative *
+                        (1 -
+                          smoothWeight (regDepth lam 0 q.2)
+                            (collarBase negative (regDepth lam 0 q.2)
+                                ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                                  q.2.re)).1) *
+                      q.2.im +
+                  if negative = true then 2 * Real.pi else 0,
+              im := q.2.im })
+        else
+          ({
+              re :=
+                collarRadius1 0
+                  (collarBase negative (regDepth lam 0 q.2)
+                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1,
+              im :=
+                collarRadius2 0
+                  (collarBase negative (regDepth lam 0 q.2)
+                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                        q.2.re)).1 },
+            {
+              re :=
+                (collarBase negative (regDepth lam 0 q.2)
+                      ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).2 +
+                  epsilon negative *
+                      smoothWeight (regDepth lam 0 q.2)
+                        (collarBase negative (regDepth lam 0 q.2)
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1 *
+                    q.2.im,
+              im := q.2.im })).2) =
+    if j = true then
+      ({
+          re :=
+            collarRadius2 0
+              (collarBase negative 0
+                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1,
+          im :=
+            collarRadius1 0
+              (collarBase negative 0
+                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1 },
+        {
+          re :=
+            -(collarBase negative 0
+                        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                          q.2.re)).2 +
+                  epsilon negative * phaseConstant negative +
+                epsilon negative *
+                    (1 -
+                      smoothWeight 0
+                        (collarBase negative 0
+                            ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                              q.2.re)).1) *
+                  q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({
+          re :=
+            collarRadius1 0
+              (collarBase negative 0
+                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1,
+          im :=
+            collarRadius2 0
+              (collarBase negative 0
+                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).1 },
+        {
+          re :=
+            (collarBase negative 0
+                  ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re)).2 +
+              epsilon negative *
+                  smoothWeight 0
+                    (collarBase negative 0
+                        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re),
+                          q.2.re)).1 *
+                q.2.im,
+          im := q.2.im })
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:93:44: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jLocalR2, jLocalR, jLocal, him, neg_zero, sub_self, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:93:63: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jLocalR2, jLocalR, jLocal, hd, him, neg_zero, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:93:73: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jLocalR2, jLocalR, jLocal, hd, him, neg_zero, sub_self, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:123:10: error: Application type mismatch: The argument
+  LE.le.trans (add_le_add_right hD ?m.323) ?m.336
+has type
+  ?m.323 + -q.1.im ≤ ?m.328
+but is expected to have type
+  -q.1.im + T.coordinates.κ ≤ T.coordinates.η
+in the application
+  LE.le.trans (regDepth_le_add T.coordinates.profile (neg_nonneg.mpr hq.left.right) q.2)
+    (LE.le.trans (add_le_add_right hD ?m.323) ?m.336)
+
+exit=1 killed=None peak_rss_kb=4126496 secs=11 run=030-Pieces2

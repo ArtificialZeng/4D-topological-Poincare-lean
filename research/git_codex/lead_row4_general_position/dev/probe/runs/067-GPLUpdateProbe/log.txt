@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLUpdateProbe.lean:118:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => G (v, x)) z
+in the target expression
+  ‖G (v, z) - G (0, z)‖ < ε ∧ ‖fderiv ℝ (fun x => G (v, x)) z - fderiv ℝ (fun x => G (0, x)) z‖ < ε
+
+F : E × ℂ → E
+Ω : Set (E × ℂ)
+hΩ : IsOpen Ω
+hF : ContDiffOn ℝ ∞ F Ω
+K : Set ℂ
+hK : IsCompact K
+h0 : {0} ×ˢ K ⊆ Ω
+ε : ℝ
+hε : 0 < ε
+G : E × ℂ → E
+hG : ContDiff ℝ ∞ G
+heq : ∀ x ∈ {0} ×ˢ K, G =ᶠ[𝓝 x] F
+hfibre : {0} ×ˢ K ⊆ interior {p | G p = F p}
+U : Set E
+V : Set ℂ
+hU : IsOpen U
+left✝ : IsOpen V
+h0U : {0} ⊆ U
+hKV : K ⊆ V
+hUV : U ×ˢ V ⊆ interior {p | G p = F p}
+r : ℝ
+hr : r > 0
+hrU : ball 0 r ⊆ U
+s : ℝ
+hs : 0 < s
+hbound :
+  ∀ (v : E),
+    ‖v‖ < s → ∀ z ∈ K, ‖G (v, z) - G (0, z)‖ < ε ∧ ‖fderiv ℝ (fun x => G (v, x)) z - fderiv ℝ (fun x => G (0, x)) z‖ < ε
+v : E
+hv : ‖v‖ < min r s
+z : ℂ
+hz : z ∈ K
+hvU : v ∈ U
+hloc : G =ᶠ[𝓝 (v, z)] F
+hloc0 : G =ᶠ[𝓝 (0, z)] F
+he : (fun x => G (v, x)) =ᶠ[𝓝 z] fun x => F (v, x)
+he0 : (fun x => G (0, x)) =ᶠ[𝓝 z] fun x => F (0, x)
+hd : fderiv ℝ (fun x => G (v, x)) z = fderiv ℝ (fun x => F (v, x)) z
+hd0 : fderiv ℝ (fun x => G (0, x)) z = fderiv ℝ (fun x => F (0, x)) z
+hb : ‖G (v, z) - G (0, z)‖ < ε ∧ ‖fderiv ℝ (fun x => G (v, x)) z - fderiv ℝ (fun x => G (0, x)) z‖ < ε
+⊢ ‖F (v, z) - F (0, z)‖ < ε ∧ ‖fderiv ℝ (fun x => F (v, x)) z - fderiv ℝ (fun x => F (0, x)) z‖ < ε
+
+exit=1 killed=None peak_rss_kb=4143328 secs=19 run=067-GPLUpdateProbe

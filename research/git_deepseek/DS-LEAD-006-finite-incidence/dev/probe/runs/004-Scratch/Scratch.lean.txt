@@ -1,0 +1,17 @@
+import R34IntersectionDefs
+set_option autoImplicit false
+open scoped ContinuousMap
+open Poincare4D.Thm51Rows34.R2
+
+structure Foo where
+  count : ℕ
+  first : Fin count → ℕ
+  second : Fin count → ℕ
+
+example (A B : Type) (f : A → ℕ) (g : B → ℕ) : Nonempty Foo := by
+  refine ⟨{ count := Fintype.card {p : A × B | f p.1 = g p.2},
+    first := fun _ => 0,
+    second := fun _ => 0 }⟩
+
+example (A B : Type) (f : A → ℕ) (g : B → ℕ) : ℕ :=
+  Fintype.card ({p : A × B | f p.1 = g p.2} : Set (A × B))

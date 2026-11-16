@@ -1,0 +1,11 @@
+import ARCFinal
+#check OpenPartialHomeomorph.hasDerivAt_symm
+#check OpenPartialHomeomorph.hasFDerivAt_symm
+#check ContDiffAt.eventually
+#check ContDiffAt.contDiffOn
+#check ContDiffAt.contDiffWithinAt
+#check OpenPartialHomeomorph.contDiffAt_symm_deriv
+#check HasDerivAt.localInverse
+#check HasStrictFDerivAt.localInverse_apply_image
+#check HasStrictFDerivAt.eventually_right_inverse
+#check OpenPartialHomeomorph.symm_apply_apply

@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:63:2: error: unsolved goals
+case pos
+j : Bool
+lam : ℝ → ℝ
+q : ℂ × ℂ
+hX : 0 < jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 ≤ 2 * (jSide j * (q.1.re - jTau j))
+hp : ¬0 < regDepth lam (-q.1.im) q.2
+h✝ : jSide j * (q.1.re - jTau j) ≤ 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:57:28: error: unsolved goals
+case neg
+j : Bool
+lam : ℝ → ℝ
+q : ℂ × ℂ
+hX : 0 < jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 ≤ 2 * (jSide j * (q.1.re - jTau j))
+hp : ¬0 < regDepth lam (-q.1.im) q.2
+h✝ : ¬jSide j * (q.1.re - jTau j) ≤ 0
+⊢ 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:63:10: warning: This simp argument is unused:
+  not_le.mpr hX
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:90:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q
+in the target expression
+  ?m.167 ∈ goodB j
+
+negative j : Bool
+lam : ℝ → ℝ
+δ L κ : ℝ
+hp : IsProfile lam δ L κ
+η : ℝ
+q : ℂ × ℂ
+him : q.1.im = 0
+hz : ‖q.2‖ ≤ δ
+hu : |q.2.re| < 1 / 16
+hX : 0 ≤ jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 = 0
+hcL : ContinuousAt (jLocalR2 negative j lam η) q
+hzero : 0 = jSide j * (q.1.re - jTau j)
+hre : q.1.re - jTau j = 0
+hslice : q = (↑(jTau j), q.2)
+⊢ ?m.167 ∈ goodB j
+
+exit=1 killed=None peak_rss_kb=4126816 secs=12 run=028-Pieces2

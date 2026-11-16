@@ -1,0 +1,19 @@
+LocPathConnectedSpace.{u_4} (X : Type u_4) [TopologicalSpace X] : Prop
+LocallyConnectedSpace.{u_3} (α : Type u_3) [TopologicalSpace α] : Prop
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+isOpen_connectedComponent.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {x : α} :
+  IsOpen (connectedComponent x)
+connectedComponent_eq.{u} {α : Type u} [TopologicalSpace α] {x y : α} (h : y ∈ connectedComponent x) :
+  connectedComponent x = connectedComponent y
+ContinuousOn.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s t : Set α} [(a : α) → Decidable (a ∈ t)] (ht : ∀ a ∈ s ∩ frontier t, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure t)) (hg : ContinuousOn g (s ∩ closure tᶜ)) : ContinuousOn (t.piecewise f g) s
+Continuous.if_le.{u, v, w} {α : Type u} {β : Type v} {γ : Type w} [TopologicalSpace α] [LinearOrder α]
+  [OrderClosedTopology α] {f g : β → α} [TopologicalSpace β] [TopologicalSpace γ] [(x : β) → Decidable (f x ≤ g x)]
+  {f' g' : β → γ} (hf' : Continuous f') (hg' : Continuous g') (hf : Continuous f) (hg : Continuous g)
+  (hfg : ∀ (x : β), f x = g x → f' x = g' x) : Continuous fun x => if f x ≤ g x then f' x else g' x
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+
+exit=0 killed=None peak_rss_kb=4254576 secs=4 run=021-H1I2TraceChecks

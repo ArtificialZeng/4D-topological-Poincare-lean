@@ -1,0 +1,25 @@
+@i2GeometryW : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@handleNeatTargetR2_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (mode : Mode), handleNeatTargetR2 U mode
+@improveTargets_of_splitR21 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H1.improveTarget R 0 →
+    handleCollarTarget U →
+      handleTubularTarget U →
+        handleNormalFormTarget U →
+          handleNeatModelTargetR21 U →
+            modelRetractTarget →
+              handleGlueTarget U →
+                i2GeometryW R →
+                  i3GeometryW R →
+                    i4GeometryWR21 R → i5GeometryW R → stagesMeetFrontier R → ∀ k < 5, Poincare4D.H1.improveTarget R k
+
+exit=0 killed=None peak_rss_kb=4086672 secs=8 run=001-Imp

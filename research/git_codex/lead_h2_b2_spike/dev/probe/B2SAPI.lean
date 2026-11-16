@@ -1,0 +1,12 @@
+import H2R5TargetR21
+import OriginalNativeRelativeSwap
+#check @DifferentialGeometry.Topology.morseIndex
+#check @DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+#check @Poincare4D.CompactTriadInterface.triadModel
+#check @Poincare4D.Section10Skeleton.Pi1Iso
+#check @Poincare4D.Section10Skeleton.Pi1Zero
+#check @DifferentialGeometry.Topology.GradientLikeStrip
+#check @DifferentialGeometry.Topology.Morse.chartHessianAt
+#check @DifferentialGeometry.Topology.Morse.sigNeg
+#check @Homeomorph
+#check @ContDiff

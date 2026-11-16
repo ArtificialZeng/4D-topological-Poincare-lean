@@ -1,0 +1,20 @@
+DifferentialGeometry.Topology.HasInvarianceOfDomain.{u_2} (X : Type u_2) [TopologicalSpace X] : Prop
+DifferentialGeometry.Topology.invariance_of_domain_isOpen_image_of_finrank_eq.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] (hdim : Module.finrank ℝ E = Module.finrank ℝ F) {U : Set E} (hU : IsOpen U) {f : E → F}
+  (hf : ContinuousOn f U) (hinj : Set.InjOn f U) : IsOpen (f '' U)
+class DifferentialGeometry.Topology.HasInvarianceOfDomain.{u_2} (X : Type u_2) [TopologicalSpace X] : Prop
+number of parameters: 2
+fields:
+  DifferentialGeometry.Topology.HasInvarianceOfDomain.invariance_of_domain : ∀ {x : X} {s : Set X}
+      {f : PartialEquiv X X}, ContinuousOn (↑f) f.source → s ∈ nhds x → s ⊆ f.source → ↑f '' s ∈ nhds (↑f x)
+constructor:
+  DifferentialGeometry.Topology.HasInvarianceOfDomain.mk.{u_2} {X : Type u_2} [TopologicalSpace X]
+    (invariance_of_domain :
+      ∀ {x : X} {s : Set X} {f : PartialEquiv X X},
+        ContinuousOn (↑f) f.source → s ∈ nhds x → s ⊆ f.source → ↑f '' s ∈ nhds (↑f x)) :
+    HasInvarianceOfDomain X
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/IDNames.lean:8:6: error: unexpected token 'prefix'; expected 'axioms', 'eqns', 'equations', 'sig', 'sorries', 'tactic', identifier or string literal
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/IDNames.lean:8:13: error: unexpected identifier; expected ':'
+
+exit=1 killed=None peak_rss_kb=4111696 secs=24 run=003-IDNames

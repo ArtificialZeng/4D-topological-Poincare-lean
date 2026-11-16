@@ -1,0 +1,57 @@
+import B7AMap
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Topology
+open scoped ContinuousMap
+namespace Poincare4D.B7A
+open FiniteBranchingPlumbingTower (LevelTree Vertex PortIndex rootVertex childCount)
+open PlacementContractR3
+open CassonDesignRealization.ArbitraryTree
+open Row4Design
+
+/-- The subtree outer marking is the original parent attaching solid torus. -/
+theorem root_eq (Q : LevelTree) (a : PortIndex Q 0) (m : ℕ) :
+    into Q a m '' range (rootMark (tree Q a) m) =
+    range ((blockIn Q (m+1) 0 (Nat.zero_le _) a.1).comp
+      (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.1)
+        (fun k => childCount Q 0 ⟨a.1,k⟩) a.2)) := by
+  rw [← range_comp]
+  let w := vertex Q a 0 (rootVertex (tree Q a))
+  have hw : Q.children 0 w = a := vertex_mem Q a 0 _
+  have he : ∀ p : RootTorus (tree Q a),
+      into Q a m (rootMark (tree Q a) m p) =
+        blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+            (fun _ => Q.kinkCount 1 w) (Q.children 0 w).2 p) := by
+    intro p
+    change into Q a m (blockIn (tree Q a) m 0 (by omega) _ _) = _
+    rw [into_block]
+    apply Subtype.ext
+    change nodeEmbedding Q 1 w
+      (block ((tree Q a).sign 0 (rootVertex (tree Q a)))
+        (FiniteCorrectedOuterMark.correctedMark ((tree Q a).sign 0 (rootVertex (tree Q a))) p)) = _
+    rw [block_outer]
+    exact node_trace Q 0 w p
+  have hr : range (fun p => into Q a m (rootMark (tree Q a) m p)) =
+      range (fun p : FiniteKinkPorts.OuterTorus (Q.kinkCount 1 w) =>
+        blockIn Q (m+1) 0 (by omega) (Q.children 0 w).1
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (Q.children 0 w).1)
+            (fun _ => Q.kinkCount 1 w) (Q.children 0 w).2 p)) := by
+    congr 1
+    exact funext he
+  change range (fun p => into Q a m (rootMark (tree Q a) m p)) = _
+  rw [hr]
+  have hc : childCount Q 0 (Q.children 0 w) = Q.kinkCount 1 w := by
+    unfold childCount
+    rw [(Q.children 0).symm_apply_apply]
+  change _ = range (fun p => blockIn Q (m+1) 0 (by omega) a.1
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.1)
+      (fun k => childCount Q 0 ⟨a.1,k⟩) a.2 p))
+  rw [← hw]
+  unfold CoreFramedTubeBridge.explicitAttachMap
+  simp only [hc]
+
+end Poincare4D.B7A

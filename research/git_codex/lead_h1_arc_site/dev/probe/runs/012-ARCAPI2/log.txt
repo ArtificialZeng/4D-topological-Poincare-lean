@@ -1,0 +1,30 @@
+Module.finrank_eq_rank.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M]
+  [StrongRankCondition R] [Module.Finite R M] : ↑(Module.finrank R M) = Module.rank R M
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI2.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_lt_iff_rank_lt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI2.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_lt_iff_rank_lt'`
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+HasDerivAt.scomp.{u, v, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] (x : 𝕜) {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] [NormedSpace 𝕜' F]
+  [IsScalarTower 𝕜 𝕜' F] {h : 𝕜 → 𝕜'} {h' : 𝕜'} {g₁ : 𝕜' → F} {g₁' : F} (hg : HasDerivAt g₁ g₁' (h x))
+  (hh : HasDerivAt h h' x) : HasDerivAt (g₁ ∘ h) (h' • g₁') x
+IsOpen.mem_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) : s ∈ nhds x
+Continuous.tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) (x : X) : Filter.Tendsto f (nhds x) (nhds (f x))
+HasFDerivAt.unique.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul 𝕜 E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] [ContinuousAdd F] [ContinuousSMul 𝕜 F] {f : E → F} {f' f₁' : E →L[𝕜] F} {x : E} [T2Space F]
+  (h₀ : HasFDerivAt f f' x) (h₁ : HasFDerivAt f f₁' x) : f' = f₁'
+smul_right_injective.{u_1, u_3} {R : Type u_1} (M : Type u_3) [Semiring R] [AddCommMonoid M] [Module R M] {r : R}
+  [Module.IsTorsionFree R M] [IsCancelMulZero R] (hr : r ≠ 0) : Function.Injective fun x => r • x
+smul_left_injective.{u_1, u_3} (R : Type u_1) {M : Type u_3} [Ring R] [AddCommGroup M] [Module R M] {m : M}
+  [IsCancelMulZero R] [Module.IsTorsionFree R M] (hm : m ≠ 0) : Function.Injective fun x => x • m
+smul_eq_zero.{u_1, u_3} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] {r : R} {m : M}
+  [Module.IsTorsionFree R M] [IsCancelMulZero R] : r • m = 0 ↔ r = 0 ∨ m = 0
+ContDiff.differentiable.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : WithTop ℕ∞}
+  (h : ContDiff 𝕜 n f) (hn : n ≠ 0) : Differentiable 𝕜 f
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI2.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `Eventually.exists_forall_of_atTop`
+
+exit=1 killed=None peak_rss_kb=2543856 secs=2 run=012-ARCAPI2

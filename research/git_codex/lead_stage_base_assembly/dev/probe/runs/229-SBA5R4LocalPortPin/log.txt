@@ -1,0 +1,120 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalPortPin.lean:82:80: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalPortPin.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist y.1 (FiniteKinkPorts.center (k, j))
+in the target expression
+  SBase.LocalRep sign (k, j).1 (patchCoord sign (k, j) y) (P.G q)
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+j : Bool
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hσ :
+  if j = true then (collarCoordR (sign k) P.lam (toCollar q)).2.1 < 0
+  else 0 < (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₁ : 0 < collarRadius1 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₂ : 0 < collarRadius2 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+σ : ℝ := ⋯
+r₁ : ℝ := ⋯
+r₂ : ℝ := ⋯
+hreg : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+hg :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hreg⟩)
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = r₁
+hn₂ : ‖(collarRealR (sign k) P.lam (toCollar q)).2‖ = r₂
+hb : r₁ ≤ portRadius ∧ r₂ ≤ normalRadius ∨ r₁ ≤ normalRadius ∧ r₂ ≤ portRadius
+hdiff : r₁ - r₂ = σ
+hnrR : normalRadius ≤ portRadius
+hbound : (if j = true then r₂ else r₁) ≤ portRadius ∧ (if j = true then r₁ else r₂) ≤ normalRadius
+y : Ambient := ⋯
+hbase : dist y.1 (FiniteKinkPorts.center (k, j)) = if j = true then r₂ else r₁
+hnormal : ‖y.2‖ = if j = true then r₁ else r₂
+⊢ SBase.LocalRep sign (k, j).1 (patchCoord sign (k, j) y) (P.G q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalPortPin.lean:109:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖y.2‖
+in the target expression
+  dist y.1 (FiniteKinkPorts.center (k, j)) < 1 / 2
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+j : Bool
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hσ :
+  if j = true then (collarCoordR (sign k) P.lam (toCollar q)).2.1 < 0
+  else 0 < (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₁ : 0 < collarRadius1 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₂ : 0 < collarRadius2 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+σ : ℝ := (collarCoordR (sign k) P.lam (toCollar q)).2.1
+r₁ : ℝ := collarRadius1 (-q.1.im) σ
+r₂ : ℝ := collarRadius2 (-q.1.im) σ
+hreg : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+hg :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hreg⟩)
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = r₁
+hn₂ : ‖(collarRealR (sign k) P.lam (toCollar q)).2‖ = r₂
+hb : r₁ ≤ portRadius ∧ r₂ ≤ normalRadius ∨ r₁ ≤ normalRadius ∧ r₂ ≤ portRadius
+hdiff : r₁ - r₂ = σ
+hnrR : normalRadius ≤ portRadius
+hbound : (if j = true then r₂ else r₁) ≤ portRadius ∧ (if j = true then r₁ else r₂) ≤ normalRadius
+y : Ambient := jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jLocalR (sign k) j P.lam q)
+hbase : dist y.1 (FiniteKinkPorts.center (k, j)) = if j = true then r₂ else r₁
+hnormal : ‖y.2‖ = if j = true then r₁ else r₂
+⊢ dist y.1 (FiniteKinkPorts.center (k, j)) < 1 / 2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalPortPin.lean:111:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  patchCoord ?sign (?k, ?j) (jDisk (?sign ?k) (FiniteKinkPorts.center (?k, ?j)) (jLocalR (?sign ?k) ?j ?lam ?q))
+in the target expression
+  ‖y.2‖ ≤ normalRadius
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+j : Bool
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hσ :
+  if j = true then (collarCoordR (sign k) P.lam (toCollar q)).2.1 < 0
+  else 0 < (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₁ : 0 < collarRadius1 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+hr₂ : 0 < collarRadius2 (-q.1.im) (collarCoordR (sign k) P.lam (toCollar q)).2.1
+σ : ℝ := (collarCoordR (sign k) P.lam (toCollar q)).2.1
+r₁ : ℝ := collarRadius1 (-q.1.im) σ
+r₂ : ℝ := collarRadius2 (-q.1.im) σ
+hreg : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+hg :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hreg⟩)
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = r₁
+hn₂ : ‖(collarRealR (sign k) P.lam (toCollar q)).2‖ = r₂
+hb : r₁ ≤ portRadius ∧ r₂ ≤ normalRadius ∨ r₁ ≤ normalRadius ∧ r₂ ≤ portRadius
+hdiff : r₁ - r₂ = σ
+hnrR : normalRadius ≤ portRadius
+hbound : (if j = true then r₂ else r₁) ≤ portRadius ∧ (if j = true then r₁ else r₂) ≤ normalRadius
+y : Ambient := jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jLocalR (sign k) j P.lam q)
+hbase : dist y.1 (FiniteKinkPorts.center (k, j)) = if j = true then r₂ else r₁
+hnormal : ‖y.2‖ = if j = true then r₁ else r₂
+⊢ ‖y.2‖ ≤ normalRadius
+
+exit=1 killed=None peak_rss_kb=4118912 secs=10 run=229-SBA5R4LocalPortPin

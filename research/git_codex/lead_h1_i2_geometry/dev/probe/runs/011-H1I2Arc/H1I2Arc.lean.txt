@@ -1,0 +1,26 @@
+import H1I2Prelim
+import ActualOriginalRegularEndArcs
+import CompactFlowLocalization
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle.H1I2
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- Attempt 1: turn the given path itself into the regular embedded core. -/
+theorem arcSiteLeaf_holds : ArcSiteLeaf U := by
+  intro X N A
+  have hjoin : JoinedIn A.support A.source A.target := by
+    exact ⟨A.path, fun t => A.in_support ⟨t, rfl⟩⟩
+  obtain ⟨γ, hγ, h0, h1, hD, hinj, himm⟩ :=
+    ActualOriginalRegularEndArcs.exists_original_model_regular_arc
+      A.open_support A.distinct hjoin
+  exact?
+end Poincare4D.H1.Handle.H1I2

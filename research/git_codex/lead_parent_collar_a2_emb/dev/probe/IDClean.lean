@@ -1,0 +1,5 @@
+import PCA2MainS4
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open DifferentialGeometry.Topology
+#check HasInvarianceOfDomain
+#check invariance_of_domain_isOpen_image_of_finrank_eq

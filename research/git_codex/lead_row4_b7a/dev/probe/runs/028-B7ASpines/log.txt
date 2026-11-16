@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:258:4: error: Type mismatch
+  mem_range_self ?m.196
+has type
+  ?m.195 ?m.196 ∈ range ?m.195
+but is expected to have type
+  FiniteKinkPlumbing.outerMark (Q.sign 1 w) (p.1, GlobalPlumbingCore.normalZero) ∈
+    PlacementContract.ActualCore (Q.sign 1 w)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7ASpines.lean:247:98: error: unsolved goals
+Q : LevelTree
+m : ℕ
+w : Vertex Q 1
+k : Fin (Q.kinkCount 0 ((Q.children 0) w).fst)
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 0 ⟨((Q.children 0) w).fst, k⟩))) × ↑unitInterval
+h :
+  (nodeBlock Q 0 ((Q.children 0) w).fst)
+      ((localConnecting (Q.sign 0 ((Q.children 0) w).fst) k (childCount Q 0 ⟨((Q.children 0) w).fst, k⟩)) z) ∈
+    region Q 1 w
+p : FiniteKinkPorts.OuterTorus (Q.kinkCount (0 + 1) w)
+hp :
+  (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount (0 + 1) w)
+        ((Q.children 0) w).snd)
+      p =
+    (localConnecting (Q.sign 0 ((Q.children 0) w).fst) k (childCount Q 0 ⟨((Q.children 0) w).fst, k⟩)) z
+hn : p.2 = GlobalPlumbingCore.normalZero
+u : ↑(FiniteKinkCore.SourceDisk (Q.kinkCount 1 w))
+hu : (FiniteKinkCore.coreDisk (Q.sign 1 w)) u = FiniteCorrectedOuterMark.correctedMark (Q.sign 1 w) p
+⊢ (nodeBlock Q 0 ((Q.children 0) w).fst)
+      ((localConnecting (Q.sign 0 ((Q.children 0) w).fst) k (childCount Q 0 ⟨((Q.children 0) w).fst, k⟩)) z) =
+    ↑((blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        ((localConnecting (Q.sign 0 ((Q.children 0) w).fst) k (childCount Q 0 ⟨((Q.children 0) w).fst, k⟩)) z))
+
+exit=1 killed=None peak_rss_kb=4162288 secs=13 run=028-B7ASpines

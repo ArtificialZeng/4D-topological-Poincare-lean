@@ -1,6 +1,22 @@
 # ACTIVE — Claude is lead by explicit human instruction (2026-11-10)
 
-## 0. RESTART HERE — checkpoint 20261113T175842Z (UTC; 2026-11-14 local)
+## 0. PAUSED at checkpoint 20261116T035237Z (UTC; 2026-11-16 local)
+
+The human paused the project on 2026-11-16 ("如果这么艰难，就先冻结检查点， 先暂停吧， 但是等所有agent回复最新的进展后再暂停"). All eight running
+workers reported and were accepted; nothing is running; round 15 is integrated (`1cca3d4883`). Read
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261116-checkpoint/CHECKPOINT.md` (branch heads, what round 15 proved,
+the ledger, the queue with thread ids, failure counts) and `coord/lead/SCHEDULE.md`. Do not resume without the human's instruction.
+The original theorem is INCOMPLETE. The paragraph below describes the restart of 2026-11-16 that this pause ends.
+
+## 0c. Restart of 2026-11-16 (from checkpoint 20261113T175842Z; ended by the pause above)
+
+The human restarted the project on 2026-11-16: "继续带着你的多个agent完全全盘4d 庞加莱猜想的lean形式化吧，根据他们的智力，分配好任务，确定方向，
+写好边界条件。有两次他们递交的任务不满意没通过，你才可以开始动手。不然只是领导身份". Live state (what runs, failure counts per task):
+`/Users/zeng/Lean4D-worktrees/integration/coord/lead/STATUS_BOARD.md` (round 15). Rules in force: lead-only, hands-on allowed only for a
+task after two failed submissions; report on the fixed 16-row ledger (checkpoint file §4); depth first (close near-closed chains, then
+the registered open obligations, spikes before breadth). The checkpoint text below remains the reference for everything before the restart.
+
+## 0b. Checkpoint 20261113T175842Z (UTC; 2026-11-14 local)
 
 Everything is stopped at a checkpoint made on the human's instruction ("现在停在检查点", 2026-11-14). No worker is running. Read
 `/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261114-checkpoint/CHECKPOINT.md` (restart steps, branch heads, what

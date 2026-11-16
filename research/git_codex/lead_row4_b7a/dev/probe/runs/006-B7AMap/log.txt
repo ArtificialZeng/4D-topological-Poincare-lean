@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:30:7: error(lean.unknownIdentifier): Unknown identifier `CassonDesignRealization.ArbitraryFinite.cap`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:50:9: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage (tree Q a) m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage (tree Q a) m : Type
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:52:9: error: Tactic `rcases` failed: `h✝ : ?m.39 d v ?m.16` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:57:6: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage (tree Q a) m) : Type
+  
+  FiniteBranchingPlumbingTower.Stage (tree Q a) m : Type
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:57:25: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage Q (m + 1)) : Type
+  
+  FiniteBranchingPlumbingTower.Stage Q (m + 1) : Type
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:61:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:66:2: warning: Unused tactic linter: `exact handleIn_block Q a d v p` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:70:2: warning: Unused tactic linter: `intro x y h` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:71:2: warning: Unused tactic linter: `apply Subtype.ext` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:72:2: warning: Unused tactic linter: `exact (isClosedEmbedding_nodeEmbedding Q 1 _).injective (congrArg Subtype.val h)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:70:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:71:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:72:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:80:2: warning: Unused tactic linter: `ext x` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:81:2: warning: Unused tactic linter: `constructor` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:82:2: warning: Unused tactic linter: `·
+  rintro ⟨y, rfl⟩
+  obtain ⟨d, hd⟩ := mem_iUnion.mp y.property
+  obtain ⟨v, p, hp⟩ := mem_iUnion.mp hd
+  have hy : y = blockIn (tree Q a) m d.val (by omega) v p := Subtype.ext hp.symm
+  rw [hy, into_block]
+  exact
+    mem_iUnion.mpr
+      ⟨d, mem_iUnion.mpr ⟨vertex Q a d.val v, mem_iUnion.mpr ⟨vertex_mem Q a d.val v, mem_range_self p⟩⟩⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:89:2: warning: Unused tactic linter: `·
+  intro hx
+  obtain ⟨d, hd⟩ := mem_iUnion.mp hx
+  obtain ⟨v, hv⟩ := mem_iUnion.mp hd
+  obtain ⟨ha, p, hp⟩ := mem_iUnion.mp hv
+  let w := (vertexEquiv Q a d.val).symm ⟨v, ha⟩
+  have hw : vertex Q a d.val w = v := congrArg Subtype.val ((vertexEquiv Q a d.val).apply_symm_apply ⟨v, ha⟩)
+  subst v
+  exact ⟨blockIn (tree Q a) m d.val (by omega) w p, (into_block Q a m d.val (by omega) w p).trans hp⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:80:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:81:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:82:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_b7a/dev/probe/B7AMap.lean:89:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+exit=1 killed=None peak_rss_kb=3910992 secs=11 run=006-B7AMap

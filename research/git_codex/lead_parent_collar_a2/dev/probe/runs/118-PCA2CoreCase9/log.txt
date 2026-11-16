@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2CoreCase9.lean:24:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k)
+        ((FiniteOuterCoordinates.circleCoordinate N).symm ↑q.1.re, a.2) =
+      FiniteKinkPlumbing.localInclusion sign k
+        ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarReal (sign k) ((q.1.re, _a), 0), h✝⟩)
+Error: Application type mismatch: The argument
+  h✝
+has type
+  collarReal (sign k) ((q.1.re, (ExplicitFiniteGeneratorTubes.radius sign k / normalRadius) • ↑a.2), 0) ∈
+    KinkyPlumbing.closedCrossSet normalRadius portRadius
+but is expected to have type
+  collarReal (sign k) ((q.1.re, _a), 0) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+in the application
+  ⟨collarReal (sign k) ((q.1.re, _a), 0), h✝⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PieceParameters sign k
+N : ℕ
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+hc : q.1.im = 0 ∧ ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k
+ht : q.1.re ∈ Icc 0 (1 / 2)
+a : FiniteKinkPorts.OuterTorus N
+ha : a.1 = (FiniteOuterCoordinates.circleCoordinate N).symm ↑q.1.re
+hζ : ↑a.2 = (normalRadius / ExplicitFiniteGeneratorTubes.radius sign k) • q.2
+he : pieceMap C N q = (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) a
+hb : (ExplicitFiniteGeneratorTubes.radius sign k / normalRadius) • ↑a.2 = q.2
+h✝ :
+  collarReal (sign k) ((q.1.re, (ExplicitFiniteGeneratorTubes.radius sign k / normalRadius) • ↑a.2), 0) ∈
+    KinkyPlumbing.closedCrossSet normalRadius portRadius
+h : collarReal (sign k) ((q.1.re, q.2), 0) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+hattach :
+  (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k)
+      ((FiniteOuterCoordinates.circleCoordinate N).symm ↑q.1.re, a.2) =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm
+        ⟨collarReal (sign k) ((q.1.re, (ExplicitFiniteGeneratorTubes.radius sign k / normalRadius) • ↑a.2), 0), h✝⟩)
+⊢ ∃ (hm : collarRealR (sign k) C.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius),
+    pieceMap C N q = localPoint sign k C.lam q hm
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2CoreCase9.lean:52:4: error: Tactic `apply` failed: could not unify the type of `Prod.ext (Complex.ext rfl ?m.176) rfl`
+  ?m.170 = ?m.170
+with the goal
+  (↑q.1.re, q.2) = q
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PieceParameters sign k
+N : ℕ
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+hc : q.1.im = 0 ∧ ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k
+ht : q.1.re ∈ Icc (1 / 2) 1
+a : FiniteKinkPorts.OuterTorus N
+ha : a.1 = (FiniteOuterCoordinates.circleCoordinate N).symm ↑q.1.re
+hζ : ↑a.2 = (normalRadius / ExplicitFiniteGeneratorTubes.radius sign k) • q.2
+he : pieceMap C N q = (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) a
+hb : (ExplicitFiniteGeneratorTubes.radius sign k / normalRadius) • ↑a.2 = q.2
+o : FiniteKinkPorts.Outside n
+hattach :
+  (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k)
+      ((FiniteOuterCoordinates.circleCoordinate N).symm ↑q.1.re, a.2) =
+    FiniteKinkPlumbing.outsideInclusion sign o
+hcoord : (↑o.1, ↑o.2) = parentCoord sign k (↑q.1.re, q.2)
+⊢ (↑q.1.re, q.2) = q
+
+exit=1 killed=None peak_rss_kb=4111680 secs=12 run=118-PCA2CoreCase9

@@ -1,0 +1,21 @@
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.SpecificLimits.Normed
+open Set Function
+#check ApproximatesLinearOn
+#check approximatesLinearOn_iff_lipschitzOnWith
+#check AntilipschitzWith.add_lipschitzWith
+#check ContinuousLinearEquiv.refl
+#check ContinuousLinearEquiv.norm_coe_one
+#check ContinuousLinearEquiv.ofUnit
+#check ContinuousLinearEquiv.coe_ofUnit
+#check LipschitzWith.const_smul
+#check LipschitzWith.smul_const
+#check IsUnit.unit_spec
+#check Equiv.ofBijective
+#check Homeomorph.contDiff_symm
+#check norm_fderiv_le_of_lipschitz
+#check ContDiffBump
+#check ContDiff.lipschitzWith_of_hasCompactSupport

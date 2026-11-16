@@ -1,0 +1,15 @@
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+IsPathConnected.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {F : Set X}
+  (hF : IsPathConnected F) {f : X → Y} (hf : Continuous f) : IsPathConnected (f '' F)
+IsOpen.isOpenMap_subtype_val.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsOpen s) : IsOpenMap Subtype.val
+IsOpen.locallyPathConnectedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] [LocallyPathConnectedSpace X] {U : Set X}
+  (h : IsOpen U) : LocallyPathConnectedSpace ↑U
+max_lt_iff.{u_1} {α : Type u_1} [LinearOrder α] {a b c : α} : max a b < c ↔ a < c ∧ b < c
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2LocalChecks.lean:18:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LocallyPathConnectedSpace ↑(W U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=4164496 secs=10 run=041-H1I2LocalChecks

@@ -1,0 +1,30 @@
+IsClosed.isClosedEmbedding_subtypeVal.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsClosed s) :
+  IsClosedEmbedding Subtype.val
+Topology.IsClosedEmbedding.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsClosedEmbedding f) : IsClosedMap f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames2.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `frontier_preimage_subset`
+Continuous.frontier_preimage_subset.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Continuous f) (t : Set Y) : frontier (f ⁻¹' t) ⊆ f ⁻¹' frontier t
+Topology.IsClosedEmbedding.isClosed_iff_image_isClosed.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [TopologicalSpace X] [TopologicalSpace Y] (hf : IsClosedEmbedding f) {s : Set X} : IsClosed s ↔ IsClosed (f '' s)
+IsClosed.closure_subset_iff.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (h₁ : IsClosed t) :
+  closure s ⊆ t ↔ s ⊆ t
+isClosed_closure.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsClosed (closure s)
+isClosed_connectedComponent.{u} {α : Type u} [TopologicalSpace α] {x : α} : IsClosed (connectedComponent x)
+IsClopen.eq_univ.{u} {α : Type u} [TopologicalSpace α] [PreconnectedSpace α] {s : Set α} (h' : IsClopen s)
+  (h : s.Nonempty) : s = univ
+PreconnectedSpace.isPreconnected_univ.{u} {α : Type u} {inst✝ : TopologicalSpace α} [self : PreconnectedSpace α] :
+  IsPreconnected univ
+IsPreconnected.image.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  (H : IsPreconnected s) (f : α → β) (hf : ContinuousOn f s) : IsPreconnected (f '' s)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames2.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Continuous.surjective.preconnectedSpace`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames2.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Function.Surjective.preconnectedSpace`
+connectedComponentIn_mem_nhds.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {F : Set α} {x : α}
+  (h : F ∈ 𝓝 x) : connectedComponentIn F x ∈ 𝓝 x
+IsPreconnected.subset_connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] {s : Set α} {x : α} {F : Set α}
+  (hs : IsPreconnected s) (hxs : x ∈ s) (hsF : s ⊆ F) : s ⊆ connectedComponentIn F x
+ContinuousOn.image_connectedComponentIn_subset.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α]
+  [TopologicalSpace β] {f : α → β} {s : Set α} {a : α} (hf : ContinuousOn f s) (hx : a ∈ s) :
+  f '' connectedComponentIn s a ⊆ connectedComponentIn (f '' s) (f a)
+
+exit=1 killed=None peak_rss_kb=4258656 secs=4 run=003-H1FNames2

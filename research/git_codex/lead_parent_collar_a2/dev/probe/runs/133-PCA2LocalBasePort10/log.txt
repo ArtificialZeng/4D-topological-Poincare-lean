@@ -1,0 +1,85 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:22:41: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:22:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:44:47: error: Type mismatch
+  hs.right
+has type
+  2⁻¹ - q.1.re < T.coordinates.η
+but is expected to have type
+  -(q.1.re - 2⁻¹) < T.coordinates.η
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:61:93: warning: This simp argument is unused:
+  jSide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [σ, u, hn, collarBase, lineMap_real, leftParameter, rightParameter, jTau, portSpeed]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:68:82: warning: This simp argument is unused:
+  jSide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseRef, σ, u, hn, lineMap_real, leftParameter, rightParameter, jTau, portSpeed] at hh' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:70:25: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte] at hsg hσ
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:92:4: error: linarith failed to find a contradiction
+case false
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : ParentCond T q
+u : ℝ := (AffineMap.lineMap (leftParameter (sign k)) (rightParameter (sign k))) (2 * q.1.re)
+d : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2
+σ : ℝ := (collarBase (sign k) d (u, q.2.re)).1
+σ₀ : ℝ := (collarBase (sign k) 0 (u, q.2.re)).1
+hlip : |σ| - |σ₀| ≤ d / 2
+hr :
+  collarRadius1 (-q.1.im) σ ≤ normalRadius + |σ| - -q.1.im / 2 ∧
+    collarRadius2 (-q.1.im) σ ≤ normalRadius + |σ| - -q.1.im / 2
+hs : ConeCond T false q
+hz : normalRadius + |σ₀| = portRadius - portSpeed (sign k) * (jSide false * (q.1.re - jTau false))
+hv : 1 / 2 * (jSide false * (q.1.re - jTau false)) ≤ portSpeed (sign k) * (jSide false * (q.1.re - jTau false))
+a✝ :
+  portRadius - jSide false * (q.1.re - jTau false) / 2 + (regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im) / 2 <
+    collarRadius1 (-q.1.im) σ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2LocalBasePort10.lean:95:4: error: linarith failed to find a contradiction
+case true
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : ParentCond T q
+u : ℝ := (AffineMap.lineMap (leftParameter (sign k)) (rightParameter (sign k))) (2 * q.1.re)
+d : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2
+σ : ℝ := (collarBase (sign k) d (u, q.2.re)).1
+σ₀ : ℝ := (collarBase (sign k) 0 (u, q.2.re)).1
+hlip : |σ| - |σ₀| ≤ d / 2
+hr :
+  collarRadius1 (-q.1.im) σ ≤ normalRadius + |σ| - -q.1.im / 2 ∧
+    collarRadius2 (-q.1.im) σ ≤ normalRadius + |σ| - -q.1.im / 2
+hs : ConeCond T true q
+hz : normalRadius + |σ₀| = portRadius - portSpeed (sign k) * (jSide true * (q.1.re - jTau true))
+hv : 1 / 2 * (jSide true * (q.1.re - jTau true)) ≤ portSpeed (sign k) * (jSide true * (q.1.re - jTau true))
+a✝ :
+  portRadius - jSide true * (q.1.re - jTau true) / 2 + (regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im) / 2 <
+    collarRadius2 (-q.1.im) σ
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4163664 secs=18 run=133-PCA2LocalBasePort10

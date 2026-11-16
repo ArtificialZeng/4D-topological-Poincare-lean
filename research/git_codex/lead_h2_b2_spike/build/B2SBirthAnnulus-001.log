@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/source/B2SBirthAnnulus.lean:15:78: error: unsolved goals
+case refine_2
+V : Set E5
+hV : IsOpen V
+h0 : 0 ∈ V
+R : ℝ
+hR : R > 0
+hRV : Metric.ball 0 R ⊆ V
+χ : E5 → ℝ
+hχV : tsupport χ ⊆ V
+hχK : HasCompactSupport χ
+hχsmooth : ContDiff ℝ ∞ χ
+hχrange : range χ ⊆ Icc 0 1
+hχ0 : χ 0 = 1
+⊢ ∃ O, IsOpen O ∧ axis '' Icc (-(R / 8)) (R / 8) ⊆ O ∧ EqOn χ 1 O
+
+case refine_3
+V : Set E5
+hV : IsOpen V
+h0 : 0 ∈ V
+R : ℝ
+hR : R > 0
+hRV : Metric.ball 0 R ⊆ V
+χ : E5 → ℝ
+hχV : tsupport χ ⊆ V
+hχK : HasCompactSupport χ
+hχsmooth : ContDiff ℝ ∞ χ
+hχrange : range χ ⊆ Icc 0 1
+hχ0 : χ 0 = 1
+⊢ ∀ (x : E5), fderiv ℝ (blend χ (3 * (R / 8) ^ 2)) x = 0 ↔ x = axis (R / 8) ∨ x = axis (-(R / 8))

@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCEnd.lean:61:6: error: unsolved goals
+case mpr.refine_1
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : CompleteSpace E
+inst✝¹ : Nontrivial E
+inst✝ : FiniteDimensional ℝ E
+hdim : 2 ≤ Module.finrank ℝ E
+O : Set E
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+p q w v : E
+hq : q ∈ O
+hqp : q ≠ p
+hw : w ≠ 0
+hv : v ≠ 0
+hrank : 1 < Module.rank ℝ E
+x : E
+hx : x ∈ {0}ᶜ
+δ : ℝ
+hδ : 0 < δ
+hmove : ∀ v ∈ ball x δ, ∃ f, f.homeo q = q ∧ (fderiv ℝ (⇑f.homeo) q) x = v
+y : E
+hy : y ∈ ball x δ
+a✝ : y ∈ {0}ᶜ
+f : AmbientMove O p
+hfq : f.homeo q = q
+hfd : (fderiv ℝ (⇑f.homeo) q) x = y
+g : AmbientMove O p
+hgq : g.homeo q = q
+hgd : (fderiv ℝ (⇑g.homeo) q) w = y
+⊢ q = f.homeo q
+
+exit=1 killed=None peak_rss_kb=2684336 secs=6 run=020-ARCEnd

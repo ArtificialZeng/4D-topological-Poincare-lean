@@ -1,3 +1,65 @@
+# REPORT — continuation 5 (2026-11-16)
+
+**COMPLETE accepted-theorem glue, conditional on the exact remaining inputs.** PCTSFinal proves certified and ordinary A2 from the single hypothesis `PCA2.FundamentalInjectivityProduced junctionSmallTarget_holds`. The accepted finite injection assembly also gives the `PCA2.RemainingInjectionCases junctionSmallTarget_holds` variants. The accepted outside-gamma theorem discharges the outside-diagonal field; the final three-case variants require ONLY the original universally quantified core_other, cone_local, cone_far field types on `chosenTube junctionSmallTarget_holds`. HANDOFF.md contains the exact quantifiers and all nine signatures; FINAL_TYPES5.txt contains the full compiler-printed types.
+
+No new mathematics or remaining-case producer is supplied. All theorems are compositions of the accepted small-junction, annular, embedding, smoothness, outside-gamma and finite-case assembly results. The three injection case families remain open inputs; the original Poincare theorem remains INCOMPLETE. New independent semantic review / lead acceptance remains pending.
+
+| New module | Successful pre-build probe | Official attempt | Exit |
+| --- | --- | --- | --- |
+| PCTSFinal | 080 | 001 | 0 |
+| PCTSAudit5 | 081 | 001 | 0 |
+
+No official failures or watchdog kills. PCTSFinal is 80 lines and PCTSAudit5 is 90 lines, each below 300. Cumulative throwing audit: 31 proof modules / 205 owned declarations / 163 theorems / 61979 closure declarations; exactly propext, Quot.sound, Classical.choice. Every final theorem's type is printed and its hypothesis arity checked. The old universal-assembly hypothesis is rejected.
+
+The final verifier checks 478 bound files, 118 matched import-graph modules, all 35 pre-audit local receipts, both new receipt/source/snapshot/object/log/current-environment hashes, and successful matching probes before official starts. Accepted old nonenvironment inputs remain unchanged. The sole old environment-binding difference is the user-authorized LEAN_PATH addition; its old/new hashes and explicit handling are in PLAN5.md, INPUT_BINDINGS5.json, VERIFICATION5.json and HANDOFF.md. No worker environment edit or dependency rebuild is claimed. All 81 probe archives are preserved, including exploratory failures. `python3 dev/verify5.py` revalidates the packet without launching Lean.
+
+PCTSAudit5: probe 081 exit 0, official 001 exit 0. Final packet ready for lead review. Exact remaining work belongs to the existing upstream injection scope; it was not duplicated.
+
+## Preserved continuation-4 and earlier reports
+
+# REPORT — continuation 4 (2026-11-16)
+
+**COMPLETE for the requested hI-conditional scoped goal.** `smoothNegProduced_of_inj` proves `PCA2.SmoothNegProduced hJ` with exactly `hJ : junctionSmallTarget` and `hI : PCA2.FundamentalInjectivityProduced hJ`. The actual two-sided edge formulas, boundary differential, junction slices, integer transport and full negative-window open cover are all discharged. `pcollA2TargetR2_of_junctionSmall_inj_emb` in `PCTSMain4` (namespace `Poincare4D.ParentCollarLead`) concludes `pcollA2TargetR2` with exactly hJ, hI and `hE : PCA2.EmbProduced hJ`. Smoothness and annular exclusion are derived for the same actual preparation.
+
+No hJ-only smoothness theorem or upstream hJ/hI/hE producer is claimed. The original `poincare_4d_topological` remains INCOMPLETE. Independent review of this continuation is pending. Earlier accepted source/objects/receipts are unchanged; earlier open/STOP statements below are preserved historical records superseded by this continuation.
+
+The corrected edge formula is jLocalR2, not the refuted plain local formula in the shell. The outside edge is covered on (-5eta/4,-3eta/4); the local edge is covered on (3eta/4,5eta/4), with signed phase X and both junctions. Direct smoothness, the cutoff's zero edge differential, positive-radii disk membership and port inverse give two-sided canonical compatibility. Exact periodicity and a genuine open cover complete every negWindow. PLAN4.md and HANDOFF.md give the proof dependencies.
+
+## Final official receipts
+
+Every row had a matching successful probe BEFORE official build 001. No official failure or watchdog kill. No final source was edited after its official build. Lean 4.35.0, 240-second / 8-GiB / 8M-heartbeat guards. All new modules have at most 144 lines; observed peak RSS across these builds is 4564272 KiB.
+
+| Module | Official attempt | Exit |
+| --- | --- | --- |
+| PCTSEdgePreflight | 001 | 0 |
+| PCTSEdgeSmooth | 001 | 0 |
+| PCTSEdgeDeriv | 001 | 0 |
+| PCTSEdgeCoords | 001 | 0 |
+| PCTSEdgeMembership | 001 | 0 |
+| PCTSEdgeFormula | 001 | 0 |
+| PCTSPortInverse | 001 | 0 |
+| PCTSEdgeInvertible | 001 | 0 |
+| PCTSEdgeCompat | 001 | 0 |
+| PCTSInteger | 001 | 0 |
+| PCTSOutsideEdge | 001 | 0 |
+| PCTSConeBoth | 001 | 0 |
+| PCTSPiecePackages | 001 | 0 |
+| PCTSSmoothAll | 001 | 0 |
+| PCTSMain4 | 001 | 0 |
+| PCTSAudit4 | 001 | 0 |
+
+PCTSAudit4: probe 076 exit 0, official 001 exit 0. Cumulative audit: 30 proof modules, 196 owned declarations, 154 theorems, 43736 declarations in the transitive closure; only propext, Quot.sound, Classical.choice. It checks the exact final theorem types and rejects forbidden owned declarations and the superseded universal-preparation assumption. Binding checks cover 144 inputs and confirm accepted prior inputs unchanged. VERIFICATION4.json records final hashes and all 16 new receipts; dev/verify4.py revalidates them without launching Lean. All 76 probe archives are preserved; failed exploratory probes are not official strikes.
+
+## Preserved continuation-3 and earlier records
+
+# REPORT — continuation 3 (2026-11-16)
+
+**The outer-half-box formula-coincidence premise is FALSE; stopped under the lead's requested false-premise branch.** jCut=1 at |X|=eta/2, jCut=1/2 at |X|=3eta/4, and jCut=0 at |X|=eta. jWeightR=0 does not eliminate this separate radial correction. For EVERY actual chosen tube, the negative annular input q=(3eta/4-i eps/2, delta+eps/2) has d>D and an exact positive base-radius difference (d-D)/2. The produced cone point and uncorrected local polar point have unequal images in the SAME genuine canonical diskChart. Only hJ : junctionSmallTarget is assumed geometrically.
+
+This is a disproof of the proposed coincidence shortcut, NOT a disproof of SmoothNegProduced. Neither full smoothness producer nor Main3 is supplied. Prior accepted proofs remain byte-unchanged. PLAN3.md records the definition check BEFORE new Lean; HANDOFF.md TOP contains the exact formulas, numbers, actual-preparation theorem and remaining flat-jet route.
+
+## Preserved detailed records
+
 # REPORT — continuation 2 (2026-11-14)
 
 **PARTIAL / STOP at the endpoint-neighborhood proof boundary.** Cone pointwise hypotheses are fully discharged. BOTH canonical compatOn directions are proved for the whole used-cone pieces (hJ only), the whole open central local phase piece (hJ+hI), and the whole open outside phase piece (hJ+hI). Genuine open-cover gluing is proved and applied to the central local piece. Exact domains, hypotheses, missing two-sided endpoint identities and periodic transport are in the TOP of HANDOFF.md.
@@ -75,3 +137,50 @@ PCTSSmoothGlue: probe 038 exit 0, official 001 exit 0. Proves actual open embedd
 - PCTSAudit2: probe passed before official 001, official exit 0, 63 lines.
 
 PCTSAudit2 official 001 exit 0. Fourteen proof modules, 88 owned declarations / 79 theorems, closure 43608, exactly three standard axioms. All ten continuation-2 source/snapshot/object/log/environment/receipt bindings verified. Accepted continuation-1 bindings unchanged. No official failures or watchdog kills; no further proof/compiler work from this task. Endpoint/periodic full-window gluing and Main2 remain OPEN.
+
+## Continuation 3 — coincidence premise FALSE
+
+PCTSEndpoint: final probe 044 exit 0, official 001 exit 0 (213 lines). The frozen cutoff is 1 on |X|<=eta/2, strictly between 0 and 1 on eta/2<|X|<eta, and 0 on |X|>=eta. At X=3eta/4 it is exactly 1/2. shell_radius_defect proves the nonzero radial difference on the outer shell; prepared_shell_defect supplies the defect for EVERY actual PreparedTube, using q=((3eta/4,-epsilon/2),delta+epsilon/2). produced_shell_noncoincidence proves that for the actual chosen map BOTH relevant points are in the SAME original canonical diskSource and that their diskChart images differ. Exact geometric hypothesis: hJ : junctionSmallTarget only (plus arbitrary ordinary n/sign/k/N/epsilon0/positive parameters). No fundamental injectivity or new coordinate hypothesis.
+
+This follows the lead's explicit false-premise reporting branch. It is not a disproof of smoothness. Integer/full-window glue and Main3 are not supplied on the basis of a false formula identity. Cumulative throwing audit next.
+
+## Continuation-3 final official verification
+
+- PCTSEndpoint: successful probe before official 001; official exit 0; 213 lines.
+- PCTSAudit3: successful probe before official 001; official exit 0; 69 lines.
+
+PCTSAudit3 official 001 exit 0: 15 proof modules, 101 owned declarations, 91 theorem declarations, closure 43624, only propext / Quot.sound / Classical.choice. Exact source/snapshot/object/log/environment/receipt bindings verified; accepted inputs unchanged. No official failures, no watchdog kills, no counterexample to smoothness claimed. Stopped under the lead's explicit false-coincidence reporting branch; SmoothNegProduced and Main3 remain open.
+
+## Continuation 4 — active 2026-11-16 endpoint resumption
+
+Numerical preflight dev/num/check4.py ran before new Lean: A and B each tested at 4860 radial-blend samples, maximum error 0.0. Diagnostic only, not a geometry certificate. PCTSEdgePreflight probe 046 exit 0, official 001 exit 0. Proves the exact A polar identity, B polar identity and actual epsilon+kappa<eta/8 (stronger than the requested 5eta/8). PLAN4.md records the actual source piece table and the distinction between polar identities and produced-map chart formulas. Existing accepted modules unchanged.
+
+PCTSEdgeSmooth: probe 048 exit 0, official 001 exit 0. Direct ContDiffAt for jLocalR at EVERY negative point of an admissible profile, and for jLocalR2 wherever the phase displacement is nonzero. No open-junction-box certificate or local pinned-interval assumption is used. This establishes direct smoothness across |X|=eta, but not the actual two-sided produced-map identity or invertibility yet.
+
+PCTSEdgeDeriv: probe 054 exit 0, official 001 exit 0. edge_cutoff_hasFDeriv_zero proves the exact zero differential at |X|=eta via a local minimum. edge_jLocalR2_fderiv_eq proves the redesigned formula and plain local formula have IDENTICAL ambient differentials at that boundary, under precisely an admissible profile, delta>0, eta>0 and negative depth. This is pointwise/jet equality, not the false neighborhood coincidence. Invertibility and the actual chart-side formula still require their separate producers.
+
+PCTSEdgeCoords: probe 055 exit 0, official 001 exit 0. Proves patchCoord_jLocalR and jDisk_jLocalR for both signs/junctions, including the negative right-port 2pi phase lift. These are exact identities with the corrected local collar and the SAME original canonical port coordinate map. The algebra adapts the frozen JunctionFormula calculation, retaining regularized depth in the angles and true depth in the radii.
+
+PCTSEdgeMembership: probe 057 exit 0, official 001 exit 0. The compact geometry control is extended to |phase displacement|<2eta using the actual eta<=controlRadius/2 guard. Both original radial rows are controlled. edge_disk_data proves positive radii and genuine membership of jDisk(jLocalR2) in the same diskSource over this enlarged region at negative depth; edge_disk_mem forgets the extra radii. No supplied chart-membership assumption remains.
+
+PCTSEdgeFormula: probe 059 exit 0, official 001 exit 0. Items A and B are now ACTUAL produced-piece identities, with genuine typed source membership. outside_edge_formula covers signed X in (-5eta/4,-3eta/4) via parentCoord(q+jLift j). local_edge_formula covers signed X in (3eta/4,5eta/4), including X=eta, via the single original diskChart of jDisk(jLocalR2). Both signs/junctions, arbitrary source N; only actual PreparedTube data plus the displayed negative-window membership. No hI or additional chart hypothesis. This completes the requested formula-coincidence correction rather than reusing the refuted plain-local shell claim.
+
+PCTSPortInverse: probe 061 exit 0, official 001 exit 0. Provides a smooth portRead inverse with angular centers chosen at the actual point and proves jDisk differential invertibility at every positive-radii input. No fixed global angular-window assumption. This lets the edge proof compose the actual physical disk map with the redesigned polar formula without assuming the old pi/2 window producer on the enlarged interval.
+
+PCTSEdgeInvertible: probe 062 exit 0, official 001 exit 0. Proves local port-polar differential invertibility from the actual local chart map, then invertibility of jLocalR2 on the WHOLE positive-edge interval: certificate strictly inside the box, the proved flat-jet equality at X=eta, and local-formula invertibility outside. edgeDiskF_invertible composes with the genuine port inverse and positive-radii data. No hI is required for these differential statements.
+
+PCTSEdgeCompat: probe 063 exit 0, official 001 exit 0. local_edge_chart gives actual open embedding AND both compatOn directions with EVERY canonical block chart on the whole two-sided positive-edge interval. Exact geometric hypotheses: hJ and actual FundamentalInjectivityProduced hJ. The boundary point is included, with no extra endpoint, smoothness, derivative, embedding or angular premise. Integer transport and the two-sided junction cones are next.
+
+PCTSInteger: probe 066 exit 0, official 001 exit 0. Exact phaseReduce_int_shift and pieceMap_int_shift hold for EVERY integer and all actual source points. phaseShift_window preserves the full negative window with shifted center. compatOn_phaseShift transports BOTH directions through an affine phase shift (including restriction); openEmbedding_phaseShift transports genuine open chart embeddings via a phaseShiftHomeomorph. No new global-injection theorem is proved or assumed here beyond the hypotheses of the transported chart.
+
+PCTSConeBoth: probe 069 exit 0, official 001 exit 0. Genuine TWO-SIDED cone neighborhoods |Re x-jTau j|<eta are now typed in the same canonical port chart, including the outside half and the original junction slice. The outside half uses the actual lifted outside formula and original quotient/disk-chart identity; both positive radii are proved. coneBoth_chart gives actual open embedding plus BOTH canonical transition directions throughout these neighborhoods under exactly hJ+hI. This closes the one-sided cone boundary gap; no new angular or endpoint hypothesis.
+
+PCTSOutsideEdge: probe 071 exit 0, official 001 exit 0. Both canonical compatOn directions on the full two-sided negative signed box edge (-5eta/4,-3eta/4), for both junctions. Left port uses the exact +1 integer translation, right port the zero translation; the actual negative window center is transported as well. Exact geometric hypotheses hJ+hI, no extra endpoint/chart assumption. Both requested edge compatibilities are now official.
+
+PCTSPiecePackages: probe 073 exit 0, official 001 exit 0. phase_package supplies openness, actual negative-window inclusion, actual open embedding and both canonical compatibilities for every local port patch, outside piece, positive-edge chart and two-sided junction cone. fundamental_phase_cover proves these OPEN sources cover every point of [0,1), including the exact interface values. Only hJ+hI are used geometrically for chart packages; no uncovered endpoint remains in the fundamental interval.
+
+PCTSSmoothAll: probe 074 exit 0, official 001 exit 0. EXACT requested theorem smoothNegProduced_of_inj : (hJ : junctionSmallTarget) → PCA2.FundamentalInjectivityProduced hJ → PCA2.SmoothNegProduced hJ is proved. Arbitrary negative-window centers and every canonical block chart are covered by translated genuine open phase charts. The proof invokes compatOn_open_cover with all source/open-image/reverse-partner obligations discharged. No embedding, angular, endpoint, periodic or smoothness premise is added. The hJ-only producer is not claimed; the allowed hI-conditional goal is complete.
+
+PCTSMain4: probe 075 exit 0, official 001 exit 0. pcollA2TargetR2_of_junctionSmall_inj_emb has EXACTLY hJ : junctionSmallTarget, hI : PCA2.FundamentalInjectivityProduced hJ, hE : PCA2.EmbProduced hJ, and concludes pcollA2TargetR2. Both former extra fields OffTubesAnnulusProduced and SmoothNegProduced are derived for the SAME actual chosen map. No original Poincare completion is claimed. Cumulative throwing audit is the final remaining check.
+
+PCTSFinal: probe 080 exit 0, official 001 exit 0. Nine accepted-theorem compositions: certified and ordinary A2 from the sole actual fundamental-injectivity input at junctionSmallTarget_holds; finite remaining-case assembly; and the three-field variant with outside supplied by the accepted gamma theorem. Exactly core_other, cone_local, cone_far remain in that variant. No new residual mathematics is proved. Prior sources/objects/receipts unchanged; lead-authorized environment transition recorded in PLAN5.md. Final audit pending.

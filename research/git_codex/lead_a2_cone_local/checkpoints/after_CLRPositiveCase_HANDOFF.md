@@ -1,0 +1,15 @@
+# CLR handoff after CLRGeometry
+
+CLRGeometry-001 official exit 0 (probe003 exit0), 65 lines. Proves actual parent W<5epsilon/4, active cone X<5eta/128, adjacent entire local interval jPolarR2=jLocalR. No added preparation hypotheses. Zero official failures.
+
+Target ConeLocalRemainingCase remains unproved. Frozen hJ retains box injectivity but not the packet's quantitative coercivity constants; chosenTube has eta<=1/128 and epsilon<=eta/16. Trying direct phase separation instead of assuming arbitrary chosen preparations are the packet's own existential witnesses.
+
+Float phase_scan.py/JSON: 144000 points, both signs and ports, eta=1/128,1/1024,1e-5, epsilon=eta/16, profile slope<=1/4, annulus/core radial samples. No positive phase overshoot. This is evidence only, not a proof or a counterexample. Next: quantitative outside radial estimate and positive active-weight exclusion, then negative phase/graph estimate.
+
+Original Poincare theorem INCOMPLETE. All external scopes read-only; no agents/network/Git mutations/environment edits.
+
+CLRRadius-001 official exit0 (probe005 exit0), 77 lines. Quantitative outside radius lower bound portRadius-4X, both ports, X<=1/128 and |Re zeta|<=1/16, proved by projection and a polynomial coefficient estimate. Next positive full phase exclusion; negative inverse stability still to be proved.
+
+CLRPositiveOrder-001 official exit0, probe009 exit0. Complete positive signed-phase order for all cone weights (noncore depth>0): signed recovered phase stays <eta. This is a genuine strengthening of the prior zero-weight estimate. Next translating it to actual pieceMap inequality.
+
+CLRPositiveCase-001 official exit0 (probe010 exit0), 52 lines: actual cone/local pieceMap inequality for EVERY prepared tube with sign k=false, all weights. Positive active-weight part of the requested remaining case is now closed. Full requested theorem still unproved. Trying negative active radial separation; negative zero-weight inverse stability remains.

@@ -1,0 +1,23 @@
+import B2SBirthPatch
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology
+open scoped ContDiff
+namespace Poincare4D.B2S
+
+/-- OPEN geometric subleaf: a bump with control throughout its transition zone.
+This source is an attempt; it must NOT be imported without a successful receipt. -/
+theorem birth_annular_cutoff (V : Set E5) (hV : IsOpen V) (h0 : (0 : E5) ∈ V) :
+    ∃ (r : ℝ) (χ : E5 → ℝ) (K : Set E5),
+      0 < r ∧ ContDiff ℝ ∞ χ ∧ IsCompact K ∧ K ⊆ V ∧
+      EqOn χ 0 Kᶜ ∧
+      (∃ O : Set E5, IsOpen O ∧ axis '' Icc (-r) r ⊆ O ∧ EqOn χ 1 O) ∧
+      (∀ x, fderiv ℝ (blend χ (3*r^2)) x = 0 ↔ x = axis r ∨ x = axis (-r)) := by
+  obtain ⟨R,hR,hRV⟩ := Metric.isOpen_iff.mp hV 0 h0
+  obtain ⟨χ,hχV,hχK,hχsmooth,hχrange,hχ0⟩ :=
+    exists_contDiff_tsupport_subset (n := ⊤) (hV.mem_nhds h0)
+  refine ⟨R/8,χ,tsupport χ,by positivity,hχsmooth,hχK.isCompact,hχV,?_,?_,?_⟩
+  · intro x hx
+    change χ x = 0
+    by_contra hn
+    exact hx (subset_closure hn)

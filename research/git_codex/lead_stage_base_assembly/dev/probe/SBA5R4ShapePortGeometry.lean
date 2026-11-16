@@ -11,7 +11,7 @@ theorem port_outside_base_free (a : FiniteKinkPorts.Label n) (b : ℂ)
     (hd : portRadius < dist b (FiniteKinkPorts.center a))
     (hu : dist b (FiniteKinkPorts.center a) < 1/2) : b ∈ FiniteKinkAtlas.freeBase n := by
   have hb := outside_mem hd.le hu
-  refine ⟨cReg_norm_lt hu,?_⟩
+  refine ⟨cReg_norm_lt (a := a) (p := (b,0)) hu,?_⟩
   intro a'
   have hge : portRadius ≤ dist b (FiniteKinkPorts.center a') := by
     by_contra h
@@ -29,19 +29,22 @@ theorem port_center_window (a : FiniteKinkPorts.Label n) (b : ℂ)
   let z := b-FiniteKinkPorts.center a
   let d := ‖z‖
   have hd : 0 < d := by change 0 < ‖b-FiniteKinkPorts.center a‖; rw [← dist_eq_norm]; linarith [show 0 < normalRadius by norm_num [normalRadius]]
-  have hdl : normalRadius < d := hl
-  have hdu : d ≤ portRadius := hh
+  have hdl : normalRadius < d := by simpa only [d,z,dist_eq_norm] using hl
+  have hdu : d ≤ portRadius := by simpa only [d,z,dist_eq_norm] using hh
   let c := FiniteKinkPorts.center a + (portRadius/d) • z
   have hc : dist c (FiniteKinkPorts.center a) = portRadius := by
-    rw [dist_eq_norm]
-    change ‖(portRadius/d) • z‖ = portRadius
+    dsimp only [c]
+    rw [dist_eq_norm,add_sub_cancel_left]
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (div_pos (by norm_num [portRadius]) hd)]
     change portRadius/d*d = portRadius
     exact div_mul_cancel₀ _ hd.ne'
   have hbc : dist b c = portRadius-d := by
-    have he : b-c = (1-portRadius/d) • z := by dsimp [c,z]; module
+    have he : b-c = (1-portRadius/d) • z := by
+      rw [sub_smul,one_smul]
+      dsimp only [c,z]
+      abel
     rw [dist_eq_norm,he,norm_smul,Real.norm_eq_abs]
-    have hle : 1-portRadius/d ≤ 0 := by have := (le_div_iff₀ hd).mpr hdu; linarith
+    have hle : 1-portRadius/d ≤ 0 := by have hdv : (1 : ℝ) ≤ portRadius/d := (le_div_iff₀ hd).mpr (by simpa using hdu); linarith
     rw [abs_of_nonpos hle]
     change -(1-portRadius/d)*d = portRadius-d
     rw [neg_sub,sub_mul,div_mul_cancel₀ _ hd.ne',one_mul]

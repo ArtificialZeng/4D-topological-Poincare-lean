@@ -1,0 +1,102 @@
+
+research/git_codex/actual_relative_index_ordering
+# Bounded relative index-ordering interface handoff
+
+- Task: `CX-ACTUAL-RELATIVE-INDEX-ORDERING-INTERFACE`.
+- Author: Codex subagent `progress_deepseek`; not external DeepSeek.
+- Proof commit: `54490c3cf573458d5179679394f9667de492f4cc`.
+- Status: **BOUNDED_INVESTIGATION_COMPLETE_PARTIAL_HELPERS_VERIFIED_ORDERING_NOT_PROVED**.
+- Entry import: `NativeRelativeRearrangement`.
+- Objects: `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_index_ordering/objects`.
+
+## Actually proved
+
+`original_morse_strip` produces a genuine compact native `MorseStrip` from the original actual `OriginalMorseData` and actual three-stratum regular endpoints. `original_critical_interior` and `orig
+FILES NativeRelativeRearrangement.lean, ActualCompactMorseSlab.lean, Audit.lean
+NativeRelativeRearrangement.lean:9: namespace Poincare4D.ActualRelativeIndexOrdering
+NativeRelativeRearrangement.lean:19: def relativeFormula (g μ : CappedCylinder (U:Set P)→ℝ) (ρ : ℝ→ℝ) :
+NativeRelativeRearrangement.lean:22: theorem relativeFormula_smooth (D : OriginalMorseData U g f₀ f₁)
+NativeRelativeRearrangement.lean:31: theorem relativeFormula_modifiedWithin (μ : CappedCylinder (U:Set P)→ℝ)
+NativeRelativeRearrangement.lean:43: theorem relativeFormula_eqOn (μ : CappedCylinder (U:Set P)→ℝ)
+NativeRelativeRearrangement.lean:53: theorem relativeFormula_original_end_formulas (D : OriginalMorseData U g f₀ f₁)
+NativeRelativeRearrangement.lean:77: theorem relativeFormula_zero (ρ : ℝ→ℝ) : relativeFormula g (fun _=>0) ρ=g := by
+ActualCompactMorseSlab.lean:9: namespace Poincare4D.ActualRelativeIndexOrdering
+ActualCompactMorseSlab.lean:19: theorem original_morse_strip (D : OriginalMorseData U g f₀ f₁)
+ActualCompactMorseSlab.lean:32: theorem original_critical_interior (D : OriginalMorseData U g f₀ f₁)
+ActualCompactMorseSlab.lean:43: theorem original_critical_set_compact (D : OriginalMorseData U g f₀ f₁) (a b : ℝ) :
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_relative_cancellation_assembly
+# HANDOFF — CL-ACTUAL-RELATIVE-CANCELLATION-ASSEMBLY (Claude-Q → root)
+
+- Branch `agent/claude-q`; scope `research/git_claude/actual_relative_cancellation_assembly/`. Not pushed. No root or
+  frozen predecessor directory modified.
+- Commits:
+  - ACK `9ece01d35`;
+  - freeze `d4f192524` (no new premise);
+  - **proof `afb918990`**;
+  - this handoff = the commit that adds this file.
+
+**Status: PROVED exactly as frozen.**
+- `∃ C : X ≃ₜ C₂.lowerSet`, where `X = SublevelSpace g (c₃ + C₃.scales.b/4)`.
+- EACH physical end is kept as a set.
+- One common deep threshold `d ≤ c₂ − δ₂`, `d ≤ c₃ + b₃/4`, with pointwise fixing in both directions.
+- Off `Z`, `C` inverts the original lower placement.
+- It sit
+FILES RelativeCancellationAssemblyTarget.lean, RelativeCancellationAssemblyRaw.lean, RelativeCancellationAssemblyRetains.lean, GateRelativeCancellationAssembly.lean, RelativeCancellationAssembly.lean
+RelativeCancellationAssemblyTarget.lean:33: namespace Poincare4D.ActualRelativeCancellationAssemblyNext
+RelativeCancellationAssemblyTarget.lean:55: def relativeCancellationAssemblyTarget : Prop :=
+RelativeCancellationAssemblyRaw.lean:31: namespace Poincare4D.ActualRelativeCancellationAssemblyNext
+RelativeCancellationAssemblyRaw.lean:41: theorem exactRaw (h : relativeCancellationAssemblyTarget) :
+RelativeCancellationAssemblyRetains.lean:34: namespace Poincare4D.ActualRelativeCancellationAssemblyRetains
+RelativeCancellationAssemblyRetains.lean:38: theorem retains_pair_relative : Poincare4D.ActualPairReplacementRelativeNext.pairRelativeTarget := by
+GateRelativeCancellationAssembly.lean:56: namespace Poincare4D.ActualRelativeCancellationAssemblyGate
+GateRelativeCancellationAssembly.lean:63: theorem gate_relativeCancellationAssembly : relativeCancellationAssemblyTarget :=
+RelativeCancellationAssembly.lean:48: namespace Poincare4D.ActualRelativeCancellationAssemblyProof
+RelativeCancellationAssembly.lean:55: theorem relativeCancellationAssemblyTarget_holds :
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_finite_chart_isotopy
+# HANDOFF — CL-ACTUAL-FINITE-CHART-ISOTOPY
+
+Status: **DONE (author-compiled).**
+- ACK `c80031bab`, freeze `c17b53fe3`, proof `ba6b9c38b`, report `d6b2d0834`.
+- Accepted gate: Gate-001, ALL6, std3, `@exactRaw`, zero warnings.
+- Receipts: `build/ChartIsotopy{Target,Raw}-001.json`, `build/ChartIsotopy-001.json`, `build/GateChartIsotopy-001.json`.
+
+## Consumer API
+
+Module `ChartIsotopy`, namespace `Poincare4D.ActualFiniteChartIsotopyProof`. For the `LEAN_PATH`, see
+`environment/environment.json` (it includes my sealed `actual_finite_chart_supported_extension/objects`).
+
+- `finiteChartIsotopyTarget_holds`.
+- `isotopy sign i hK hKs h hfix hc hci h0`. The input is a local family fixing the same `Kᶜ
+FILES ChartIsotopyRaw.lean, ChartIsotopy.lean, GateChartIsotopy.lean, ChartIsotopyTarget.lean
+ChartIsotopyRaw.lean:5: namespace Poincare4D.ActualFiniteChartIsotopyNext
+ChartIsotopyRaw.lean:11: theorem exactRaw (hT : finiteChartIsotopyTarget) :
+ChartIsotopy.lean:29: namespace Poincare4D.ActualFiniteChartIsotopyProof
+ChartIsotopy.lean:39: theorem restrict_symm_coe (hKs : K ⊆ sourceSet i) (h : Ambient ≃ₜ Ambient) (hfix : ∀ x ∉ K, h x = x)
+ChartIsotopy.lean:46: theorem isotopy (hK : IsCompact K) (hKs : K ⊆ sourceSet i) (h : ℝ → Ambient ≃ₜ Ambient)
+ChartIsotopy.lean:145: theorem finiteChartIsotopyTarget_holds : finiteChartIsotopyTarget :=
+GateChartIsotopy.lean:29: namespace Poincare4D.ActualFiniteChartIsotopyGate
+GateChartIsotopy.lean:36: theorem gate_finiteChartIsotopy : finiteChartIsotopyTarget := finiteChartIsotopyTarget_holds
+ChartIsotopyTarget.lean:5: namespace Poincare4D.ActualFiniteChartIsotopyNext
+ChartIsotopyTarget.lean:19: def finiteChartIsotopyTarget : Prop :=
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/supported_avoiding_isotopy_milestone_review
+# HANDOFF — CL-SUPPORTED-AVOIDING-ISOTOPY-MILESTONE-REVIEW
+
+- Contract: integration `fddc2c63c`.
+- Reviewer: Claude-Q (`agent/claude-q`). Commits: ACK `9f7fb82ce`, review `d6d2a1063`.
+- Full evidence: `REPORT.md`. No push.
+
+**Disclosure.** I authored GP-a `110cc9b61`, the extension `cd351e59a` and the isotopy `ba6b9c38b`, which this chain
+consumes. Independence covers root's proofs and assembly only.
+
+## Verdicts
+
+| root commit | handoff | scope | verdict |
+|---|---|---|---|
+| `ee6c86481` | `0991b520e` | supported translation | **PASS_WITH_SCOPE** |
+| `4416b6a3f` | `91f9be91b` | compact avoidance | **PASS_WITH_SCOPE** |
+| `eb97d202e` | `e0d4ce28a` | cutoff isotopy | **PASS_WITH_SCOPE** |
+| `
+FILES 

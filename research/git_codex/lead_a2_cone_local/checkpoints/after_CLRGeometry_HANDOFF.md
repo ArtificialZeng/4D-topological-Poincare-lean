@@ -1,0 +1,9 @@
+# CLR handoff after CLRGeometry
+
+CLRGeometry-001 official exit 0 (probe003 exit0), 65 lines. Proves actual parent W<5epsilon/4, active cone X<5eta/128, adjacent entire local interval jPolarR2=jLocalR. No added preparation hypotheses. Zero official failures.
+
+Target ConeLocalRemainingCase remains unproved. Frozen hJ retains box injectivity but not the packet's quantitative coercivity constants; chosenTube has eta<=1/128 and epsilon<=eta/16. Trying direct phase separation instead of assuming arbitrary chosen preparations are the packet's own existential witnesses.
+
+Float phase_scan.py/JSON: 144000 points, both signs and ports, eta=1/128,1/1024,1e-5, epsilon=eta/16, profile slope<=1/4, annulus/core radial samples. No positive phase overshoot. This is evidence only, not a proof or a counterexample. Next: quantitative outside radial estimate and positive active-weight exclusion, then negative phase/graph estimate.
+
+Original Poincare theorem INCOMPLETE. All external scopes read-only; no agents/network/Git mutations/environment edits.

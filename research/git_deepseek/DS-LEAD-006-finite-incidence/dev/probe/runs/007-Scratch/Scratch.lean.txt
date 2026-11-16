@@ -1,0 +1,21 @@
+import R34IntersectionDefs
+set_option autoImplicit false
+
+structure Foo where
+  count : ℕ
+  first : Fin count → ℕ
+  second : Fin count → ℕ
+
+example : Nonempty Foo :=
+  ⟨{ count := 3, first := fun _ => 0, second := fun _ => 0 }⟩
+
+example : Nonempty Foo := by
+  refine ⟨{ count := 3, first := fun _ => 0, second := fun _ => 0 }⟩
+
+example : Foo :=
+  { count := 3, first := fun _ => 0, second := fun _ => 0 }
+
+example : Foo :=
+  { count := 3
+    first := fun _ => 0
+    second := fun _ => 0 }

@@ -1,0 +1,12 @@
+import B7ATree
+open Poincare4D
+#print PlacementContract.BlockSpine
+#check CoreFramedTubeBridge.explicitAttachMap
+#check CassonDesignRealization.ArbitraryTree.block_outer
+#check Topology.IsClosedEmbedding.isEmbedding
+#check Continuous.isClosedEmbedding
+#check Set.image_range
+#check Set.range_comp
+#print PlacementContractR3.connecting
+#check FiniteKinkCore.coreDisk
+#check FiniteSpinesAssembly.connecting_one

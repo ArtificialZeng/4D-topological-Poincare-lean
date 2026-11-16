@@ -1,0 +1,33 @@
+import H1I2Prelim
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle.H1I2
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- Attempt 2: use accepted compatible endpoint level collars before gluing. -/
+theorem arcSiteLeaf_holds : ArcSiteLeaf U := by
+  intro X N A
+  have hK : IsCompact ({A.source, A.target} : Set (W U)) :=
+    (isCompact_singleton : IsCompact ({A.target} : Set (W U))).insert A.source
+  have hlevels : {A.source, A.target} ⊆ {w | N.ρ w = N.c} := by
+    intro w hw
+    rcases hw with hw | hw
+    · subst w; exact request_source_height N A
+    · have hw' : w = A.target := by simpa using hw
+      subst w; exact request_target_height N A
+  obtain ⟨O, hO, hKO, ε, hε, ⟨C⟩⟩ :=
+    hcCompactLevelCollarsTarget_holds X N _ hK hlevels
+  have hsourceO : A.source ∈ O := hKO (by simp)
+  have htargetO : A.target ∈ O := hKO (by simp)
+  have hsource_flow := C.fflow_level A.source hsourceO
+  have htarget_flow := C.fflow_level A.target htargetO
+  exact?
+end Poincare4D.H1.Handle.H1I2

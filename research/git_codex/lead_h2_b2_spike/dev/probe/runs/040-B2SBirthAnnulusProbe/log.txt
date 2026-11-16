@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SBirthAnnulusProbe.lean:73:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at heval
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SBirthAnnulusProbe.lean:85:74: error(lean.invalidField): Invalid field `hasFDerivAt`: The environment does not contain `Function.hasFDerivAt`, so it is not possible to project the field `hasFDerivAt` from an expression
+  ContDiff.differentiable hφsmooth ?m.1184
+of type
+  ∀ (x : E5), DifferentiableAt ℝ φ x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SBirthAnnulusProbe.lean:85:4: error: unsolved goals
+case pos
+V : Set E5
+hV : IsOpen V
+h0 : 0 ∈ V
+R : ℝ
+hR : R > 0
+hRV : Metric.ball 0 R ⊆ V
+χ : E5 → ℝ
+hχV : tsupport χ ⊆ V
+hχK : HasCompactSupport χ
+hχsmooth : ContDiff ℝ ∞ χ
+hχrange : range χ ⊆ Icc 0 1
+hχ0 : χ 0 = 1
+φ : E5 → ℝ := ⋯
+hφsmooth : ContDiff ℝ ∞ φ
+O : Set E5 := ⋯
+hO : IsOpen O
+haxis : Continuous axis
+hpre : IsOpen (axis ⁻¹' O)
+hmem : 0 ∈ axis ⁻¹' O
+δ : ℝ
+hδ : δ > 0
+hδO : Metric.ball 0 δ ⊆ axis ⁻¹' O
+r : ℝ := ⋯
+hr : 0 < r
+hsegment : axis '' Icc (-r) r ⊆ O
+hφone : EqOn φ 1 O
+hφzero : EqOn φ 0 (tsupport χ)ᶜ
+hcore : ∀ x ∈ O, fderiv ℝ (blend φ (3 * r ^ 2)) x = 0 ↔ x = axis r ∨ x = axis (-r)
+hout : ∀ x ∉ tsupport χ, fderiv ℝ (blend φ (3 * r ^ 2)) x ≠ 0
+x : E5
+hx : x ∉ O
+hcandidates : x = axis r ∨ x = axis (-r) → x ∈ O
+hK : x ∈ tsupport χ
+⊢ 1 + φ x * (3 * x 0 ^ 2 - 3 * r ^ 2 - 1) + (birth (3 * r ^ 2) x - x 0) * ?m.1173 (Pi.single 0 1) ≠ 0
+
+V : Set E5
+hV : IsOpen V
+h0 : 0 ∈ V
+R : ℝ
+hR : R > 0
+hRV : Metric.ball 0 R ⊆ V
+χ : E5 → ℝ
+hχV : tsupport χ ⊆ V
+hχK : HasCompactSupport χ
+hχsmooth : ContDiff ℝ ∞ χ
+hχrange : range χ ⊆ Icc 0 1
+hχ0 : χ 0 = 1
+φ : E5 → ℝ := ⋯
+hφsmooth : ContDiff ℝ ∞ φ
+O : Set E5 := ⋯
+hO : IsOpen O
+haxis : Continuous axis
+hpre : IsOpen (axis ⁻¹' O)
+hmem : 0 ∈ axis ⁻¹' O
+δ : ℝ
+hδ : δ > 0
+hδO : Metric.ball 0 δ ⊆ axis ⁻¹' O
+r : ℝ := ⋯
+hr : 0 < r
+hsegment : axis '' Icc (-r) r ⊆ O
+hφone : EqOn φ 1 O
+hφzero : EqOn φ 0 (tsupport χ)ᶜ
+hcore : ∀ x ∈ O, fderiv ℝ (blend φ (3 * r ^ 2)) x = 0 ↔ x = axis r ∨ x = axis (-r)
+hout : ∀ x ∉ tsupport χ, fderiv ℝ (blend φ (3 * r ^ 2)) x ≠ 0
+x : E5
+hx : x ∉ O
+hcandidates : x = axis r ∨ x = axis (-r) → x ∈ O
+hK : x ∈ tsupport χ
+⊢ E5 →L[ℝ] ℝ
+
+exit=1 killed=None peak_rss_kb=4226336 secs=4 run=040-B2SBirthAnnulusProbe

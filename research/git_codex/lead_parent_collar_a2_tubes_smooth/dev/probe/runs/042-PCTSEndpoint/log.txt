@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:34:59: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:159:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:161:86: error(lean.unknownIdentifier): Unknown constant `Complex.mk_re`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:185:4: error: linarith failed to find a contradiction
+hJ : junctionSmallTarget
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+T : PreparedTube sign k ε₀ := chosenTube hJ sign k ε₀ hε₀
+q : Ambient := shellPoint T
+c : ℂ × ℂ := jPolarR2 (sign k) false T.coordinates.lam T.coordinates.η q
+l : ℂ × ℂ := jLocalR (sign k) false T.coordinates.lam q
+hq : shellPoint T ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hn : (shellPoint T).1.im < 0
+hlo : 0 ≤ jSide false * (q.1.re - jTau false)
+hhi : jSide false * (q.1.re - jTau false) < T.coordinates.η
+left✝¹ : jWeightR false T.coordinates.lam (shellPoint T) = 0
+left✝ : jCut T.coordinates.η ((shellPoint T).1.re - jTau false) = 1 / 2
+hdef : 0 < regDepth T.coordinates.lam (-(shellPoint T).1.im) (shellPoint T).2 + (shellPoint T).1.im
+he :
+  (jLocalR (sign k) false T.coordinates.lam (shellPoint T)).1.re -
+      (jPolarR2 (sign k) false T.coordinates.lam T.coordinates.η (shellPoint T)).1.re =
+    (regDepth T.coordinates.lam (-(shellPoint T).1.im) (shellPoint T).2 + (shellPoint T).1.im) / 2
+hc :
+  jDisk (sign k) (FiniteKinkPorts.center (k, false)) (jPolarR2 (sign k) false T.coordinates.lam T.coordinates.η q) ∈
+    diskSource (k, false)
+hmap :
+  pieceMap T.coordinates N q =
+    diskChart sign (k, false)
+      ⟨jDisk (sign k) (FiniteKinkPorts.center (k, false)) (jPolarR2 (sign k) false T.coordinates.lam T.coordinates.η q),
+        hc⟩
+hcp : 0 < c.1.re
+hdistc : dist (jDisk (sign k) (FiniteKinkPorts.center (k, false)) c).1 (FiniteKinkPorts.center (k, false)) = c.1.re
+hbase : |(jLocalR (sign k) false T.small.data.lam q).1.re - portRadius| < 1 / 32
+hbl : normalRadius < l.1.re ∧ l.1.re < 1 / 2
+hD : 0 ≤ -q.1.im
+hnlo : normalRadius - -q.1.im ≤ (jLocalR (sign k) false T.coordinates.lam q).1.im
+hnp : 0 < l.1.im
+hnhi : l.1.im ≤ normalRadius - -q.1.im / 2
+a✝ : normalRadius ≤ l.1.im
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4171904 secs=12 run=042-PCTSEndpoint

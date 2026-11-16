@@ -1,0 +1,32 @@
+ApproximatesLinearOn.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (f' : E →L[𝕜] F) (s : Set E)
+  (c : NNReal) : Prop
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `approximatesLinearOn_iff_lipschitzOnWith`
+AntilipschitzWith.add_lipschitzWith.{u_4, u_5} {α : Type u_4} {E : Type u_5} [SeminormedAddCommGroup E]
+  [PseudoEMetricSpace α] {Kf Kg : NNReal} {f g : α → E} (hf : AntilipschitzWith Kf f) (hg : LipschitzWith Kg g)
+  (hK : Kg < Kf⁻¹) : AntilipschitzWith (Kf⁻¹ - Kg)⁻¹ fun x => f x + g x
+ContinuousLinearEquiv.refl.{u_1, u_4} (R₁ : Type u_1) [Semiring R₁] (M₁ : Type u_4) [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] : M₁ ≃L[R₁] M₁
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.norm_coe_one`
+ContinuousLinearEquiv.ofUnit.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  [TopologicalSpace M] (f : (M →L[R] M)ˣ) : M ≃L[R] M
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.coe_ofUnit`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI.lean:14:7: error(lean.unknownIdentifier): Unknown constant `LipschitzWith.const_smul`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCAPI.lean:15:7: error: Invalid field notation: Function `smul_const` does not have a usable parameter of type `Function` for which to substitute `LipschitzWith`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+IsUnit.unit_spec.{u_1} {M : Type u_1} [Monoid M] {a : M} (h : IsUnit a) : ↑h.unit = a
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Bijective f) : α ≃ β
+Homeomorph.contDiff_symm.{uE, uF, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} [CompleteSpace E]
+  (f : E ≃ₜ F) {f₀' : E → E ≃L[𝕜] F} (hf₀' : ∀ (a : E), HasFDerivAt (⇑f) (↑(f₀' a)) a) (hf : ContDiff 𝕜 n ⇑f) :
+  ContDiff 𝕜 n ⇑f.symm
+norm_fderiv_le_of_lipschitz.{u_1, u_2, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x₀ : E}
+  {C : NNReal} (hlip : LipschitzWith C f) : ‖fderiv 𝕜 f x₀‖ ≤ ↑C
+ContDiffBump.{u_1} {E : Type u_1} (c : E) : Type
+ContDiff.lipschitzWith_of_hasCompactSupport.{u_1, u_2, u_3} {n : WithTop ℕ∞} {𝕂 : Type u_1} [RCLike 𝕂] {E' : Type u_2}
+  [NormedAddCommGroup E'] [NormedSpace 𝕂 E'] {F' : Type u_3} [NormedAddCommGroup F'] [NormedSpace 𝕂 F'] {f : E' → F'}
+  (hf : HasCompactSupport f) (h'f : ContDiff 𝕂 n f) (hn : n ≠ 0) : ∃ C, LipschitzWith C f
+
+exit=1 killed=None peak_rss_kb=2509424 secs=2 run=002-ARCAPI

@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSPiecePackages.lean:97:4: error: Type mismatch
+  h0
+has type
+  q.1.re < T.coordinates.η
+but is expected to have type
+  q ∈ {q | |q.1.re| < T.coordinates.η}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSPiecePackages.lean:115:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?m.438| < ?m.439
+in the target expression
+  q ∈ {q | |q.1.re - 1 / 2| < T.coordinates.η}
+
+case pos
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hq : q ∈ negWindow (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε τ₀
+ht : 0 ≤ q.1.re ∧ q.1.re < 1
+hη : 0 < T.coordinates.η
+h0 : ¬q.1.re < T.coordinates.η
+he0 : ¬q.1.re = T.coordinates.η
+hgt0 : T.coordinates.η < q.1.re
+hL : ¬q.1.re < 1 / 2 - T.coordinates.η
+he1 : ¬q.1.re = 1 / 2 - T.coordinates.η
+hgt1 : 1 / 2 - T.coordinates.η < q.1.re
+hc : q.1.re < 1 / 2 + T.coordinates.η
+⊢ q ∈ {q | |q.1.re - 1 / 2| < T.coordinates.η}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSPiecePackages.lean:96:59: warning: This simp argument is unused:
+  abs_of_nonneg ht.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jTau, Bool.false_eq_true, ↓reduceIte, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4069792 secs=11 run=072-PCTSPiecePackages

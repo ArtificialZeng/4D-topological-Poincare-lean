@@ -1,0 +1,32 @@
+exists_contDiff_tsupport_subset.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {s : Set E} {x : E} {n : ℕ∞} (hs : s ∈ 𝓝 x) :
+  ∃ f, tsupport f ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ (↑n) f ∧ range f ⊆ Icc 0 1 ∧ f x = 1
+Real.smoothTransition (x : ℝ) : ℝ
+Real.smoothTransition.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) Real.smoothTransition
+Real.smoothTransition.one_of_one_le {x : ℝ} (h : 1 ≤ x) : x.smoothTransition = 1
+Real.smoothTransition.zero_of_nonpos {x : ℝ} (h : x ≤ 0) : x.smoothTransition = 0
+tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] (f : X → α) : Set X
+HasCompactSupport.{u_2, u_4} {α : Type u_2} {β : Type u_4} [TopologicalSpace α] [Zero β] (f : α → β) : Prop
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `isCompact_tsupport`
+IsCompact.of_isClosed_subset.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t)
+  (h : t ⊆ s) : IsCompact t
+image_eq_zero_of_notMem_tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] {f : X → α}
+  {x : X} (hx : x ∉ tsupport f) : f x = 0
+notMem_tsupport_iff_eventuallyEq.{u_2, u_4} {α : Type u_2} {β : Type u_4} [TopologicalSpace α] [Zero β] {f : α → β}
+  {x : α} : x ∉ tsupport f ↔ f =ᶠ[𝓝 x] 0
+ContDiff.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {n : ℕ∞ω} {g : F → G} {f : E → F} (hg : ContDiff 𝕜 n g)
+  (hf : ContDiff 𝕜 n f) : ContDiff 𝕜 n (g ∘ f)
+contDiff_const.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} {c : F} :
+  ContDiff 𝕜 n fun x => c
+isOpen_lt.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsOpen {b | f b < g b}
+isOpen_Ioi.{u} {α : Type u} [TopologicalSpace α] [LinearOrder α] [ClosedIicTopology α] {a : α} : IsOpen (Ioi a)
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_preimage`
+Set.EqOn.{u, v} {α : Type u} {β : Type v} (f₁ f₂ : α → β) (s : Set α) : Prop
+mem_nhds_iff.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} : s ∈ 𝓝 x ↔ ∃ t ⊆ s, IsOpen t ∧ x ∈ t
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:27:7: error(lean.unknownIdentifier): Unknown identifier `hV.mem_nhds`
+
+exit=1 killed=None peak_rss_kb=0 secs=12 run=002-Scratch

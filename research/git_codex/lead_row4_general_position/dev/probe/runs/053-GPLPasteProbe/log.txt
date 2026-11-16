@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:26:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c.target ∩ K
+in the target expression
+  IsCompact (c.symm.source ∩ K)
+
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+c : OpenPartialHomeomorph Z E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ c.target
+h : E ≃ₜ E
+hfix : ∀ x ∉ K, h x = x
+hi : ∀ (x : E), x ∈ c.target ↔ h x ∈ c.target
+e : ↑c.symm.source ≃ₜ ↑c.symm.source := h.subtype hi
+j : ↑c.symm.source → Z := c.symm.source.domRestrict ↑c.symm
+⊢ IsCompact (c.symm.source ∩ K)
+
+exit=1 killed=None peak_rss_kb=4035120 secs=12 run=053-GPLPasteProbe

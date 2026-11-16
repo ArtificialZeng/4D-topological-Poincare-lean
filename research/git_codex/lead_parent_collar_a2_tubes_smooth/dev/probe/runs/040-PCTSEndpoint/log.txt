@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:34:59: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:80:97: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+hε : 0 < T.coordinates.ε
+hδ : 0 < ExplicitFiniteGeneratorTubes.radius sign k
+⊢ ‖↑(ExplicitFiniteGeneratorTubes.radius sign k) + ↑T.coordinates.ε / 2‖ =
+    ExplicitFiniteGeneratorTubes.radius sign k + T.coordinates.ε / 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:81:21: warning: This simp argument is unused:
+  Complex.norm_real
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shellPoint,
+    abs_of_pos (by positivity : 0 < ExplicitFiniteGeneratorTubes.radius sign k + T.coordinates.ε / 2)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:81:39: warning: This simp argument is unused:
+  abs_of_pos (by positivity : 0 < ExplicitFiniteGeneratorTubes.radius sign k + T.coordinates.ε / 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shellPoint, Complex.norm_real]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEndpoint.lean:116:4: error: Type mismatch
+  sub_pos.mpr hs
+has type
+  0 < √((-q.1.im) ^ 2 + T.coordinates.lam ‖q.2‖ ^ 2) - -q.1.im
+but is expected to have type
+  0 < regDepth T.coordinates.lam (-q.1.im) q.2 + q.1.im
+
+exit=1 killed=None peak_rss_kb=4137200 secs=11 run=040-PCTSEndpoint

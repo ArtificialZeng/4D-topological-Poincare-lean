@@ -1,0 +1,41 @@
+@ContinuousLinearMap.proj : {R : Type u_1} →
+  [inst : Semiring R] →
+    {ι : Type u_2} →
+      {φ : ι → Type u_3} →
+        [inst_1 : (i : ι) → TopologicalSpace (φ i)] →
+          [inst_2 : (i : ι) → AddCommMonoid (φ i)] →
+            [inst_3 : (i : ι) → Module R (φ i)] → (i : ι) → ((i : ι) → φ i) →L[R] φ i
+@ContinuousLinearMap.hasFDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : AddCommGroup E] [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] {F : Type u_3} [inst_4 : AddCommGroup F]
+  [inst_5 : Module 𝕜 F] [inst_6 : TopologicalSpace F] (f : E →L[𝕜] F) {x : E}, HasFDerivAt (⇑f) f x
+@HasFDerivAt.pow : ∀ {𝕜 : Type u_1} {𝔸 : Type u_2} {E : Type u_3} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedCommRing 𝔸] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedAlgebra 𝕜 𝔸] [inst_4 : NormedSpace 𝕜 E]
+  {f : E → 𝔸} {f' : E →L[𝕜] 𝔸} {x : E},
+  HasFDerivAt f f' x → ∀ (n : ℕ), HasFDerivAt (fun x => f x ^ n) ((n • f x ^ (n - 1)) • f') x
+@HasFDerivAt.const_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : E} {𝔸 : Type u_3} [inst_3 : NormedRing 𝔸]
+  [inst_4 : NormedAlgebra 𝕜 𝔸] {a : E → 𝔸} {a' : E →L[𝕜] 𝔸},
+  HasFDerivAt a a' x → ∀ (b : 𝔸), HasFDerivAt (fun y => b * a y) (b • a') x
+@Diffeomorph.refl : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              (I : ModelWithCorners 𝕜 E H) →
+                (M : Type u_4) →
+                  [inst_4 : TopologicalSpace M] → [inst_5 : ChartedSpace H M] → (n : WithTop ℕ∞) → Diffeomorph I I M M n
+OpenPartialHomeomorph.refl : (X : Type u_1) → [inst : TopologicalSpace X] → OpenPartialHomeomorph X X
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SCalcAPI.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Topology.Morse.isCriticalPointAt_iff`
+@mfderiv_eq_fderiv : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3} [inst_3 : NormedAddCommGroup E'] [inst_4 : NormedSpace 𝕜 E'] {f : E → E'}
+  {x : E},
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+@exists_contDiff_tsupport_subset : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {s : Set E} {x : E} {n : ℕ∞},
+  s ∈ nhds x → ∃ f, tsupport f ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ (↑n) f ∧ Set.range f ⊆ Set.Icc 0 1 ∧ f x = 1
+@ContDiffBump : {E : Type u_1} → E → Type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SCalcAPI.lean:12:8: error(lean.unknownIdentifier): Unknown constant `ContDiffBump.exists_tsupport_subset`
+
+exit=1 killed=None peak_rss_kb=4128560 secs=3 run=018-B2SCalcAPI

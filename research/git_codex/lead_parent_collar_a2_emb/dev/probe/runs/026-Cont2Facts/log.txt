@@ -1,0 +1,283 @@
+Poincare4D.ThreeStageSmoothAtlas.fderiv_jLocal_slice: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    ∀ (Δ : ℂ × ℂ),
+      (fderiv ℝ (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j) (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ))
+          Δ =
+        Poincare4D.ThreeStageSmoothAtlas.mA negative j Δ
+Poincare4D.ThreeStageSmoothAtlas.fderiv_jLocal_eq_LA: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    fderiv ℝ (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j) (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) =
+      Poincare4D.ThreeStageSmoothAtlas.LA negative j
+Poincare4D.RevPC.jPolarR_core: ∀ (negative j : Bool) (lam : ℝ → ℝ) {δ L κ : ℝ},
+  Poincare4D.ParentCollarLead.IsProfile lam δ L κ →
+    ∀ (q : ℂ × ℂ),
+      q.1.im ≤ 0 →
+        ‖q.2‖ ≤ δ →
+          Poincare4D.ParentCollarLead.jPolarR negative j lam q = Poincare4D.ThreeStageSmoothAtlas.jPolarC negative j q
+Poincare4D.ThreeStageSmoothAtlas.jLocal_rho_zero: ∀ (negative j : Bool) {q : ℂ × ℂ},
+  0 < Poincare4D.ThreeStageSmoothAtlas.jSide j * (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 →
+    q.1.im = 0 →
+      (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q).1.im = Poincare4D.GlobalSelfPlumbing.normalRadius
+Poincare4D.ParentCollarLead.jLocalR2_core: ∀ (negative j : Bool) (lam : ℝ → ℝ) {δ L κ : ℝ},
+  Poincare4D.ParentCollarLead.IsProfile lam δ L κ →
+    ∀ (η₀ : ℝ) (q : ℂ × ℂ),
+      q.1.im ≤ 0 →
+        ‖q.2‖ ≤ δ →
+          Poincare4D.ParentCollarLead.jLocalR2 negative j lam η₀ q =
+            Poincare4D.ParentCollarLead.jLocalR negative j lam q
+Poincare4D.ThreeStageSmoothAtlas.jLocal_line_tau: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    HasDerivAt
+      (fun t =>
+        Poincare4D.ThreeStageSmoothAtlas.jLocal negative j
+          ((↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) + t • (1, 0)))
+      ({ re := -Poincare4D.ThreeStageSmoothAtlas.jSide j * (2 * Poincare4D.ThreeStageSmoothAtlas.jRL negative),
+          im := 0 },
+        0)
+      0
+Poincare4D.RevPC.collarRealR_core: ∀ (negative : Bool) (lam : ℝ → ℝ) {δ L κ : ℝ},
+  Poincare4D.ParentCollarLead.IsProfile lam δ L κ →
+    ∀ (p : (ℝ × ℂ) × ℝ),
+      0 ≤ p.2 →
+        ‖p.1.2‖ ≤ δ →
+          Poincare4D.ParentCollarLead.collarRealR negative lam p =
+            Poincare4D.ThreeStageSmoothAtlas.collarReal negative p
+Poincare4D.ThreeStageSmoothAtlas.patchCoord_jLocal: ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (j : Bool) (q : ℂ × ℂ),
+  Poincare4D.ThreeStageSmoothAtlas.patchCoord sign (k, j)
+      (Poincare4D.ThreeStageSmoothAtlas.jDisk (sign k) (Poincare4D.FiniteKinkPorts.center (k, j))
+        (Poincare4D.ThreeStageSmoothAtlas.jLocal (sign k) j q)) =
+    Poincare4D.ThreeStageSmoothAtlas.crossParent (sign k) q
+Poincare4D.ParentCollarLead.jLocalR2_far: ∀ (negative j : Bool) (lam : ℝ → ℝ) {η₀ : ℝ},
+  0 < η₀ →
+    ∀ (q : ℂ × ℂ),
+      η₀ ≤ |q.1.re - Poincare4D.ThreeStageSmoothAtlas.jTau j| →
+        Poincare4D.ParentCollarLead.jLocalR2 negative j lam η₀ q = Poincare4D.ParentCollarLead.jLocalR negative j lam q
+Poincare4D.ParentCollarLead.jLocalR2_normal: ∀ (negative j : Bool) (lam : ℝ → ℝ) (η₀ : ℝ) (q : ℂ × ℂ),
+  (Poincare4D.ParentCollarLead.jLocalR2 negative j lam η₀ q).1.im =
+      (Poincare4D.ParentCollarLead.jLocalR negative j lam q).1.im ∧
+    (Poincare4D.ParentCollarLead.jLocalR2 negative j lam η₀ q).2 =
+      (Poincare4D.ParentCollarLead.jLocalR negative j lam q).2
+Poincare4D.ThreeStageSmoothAtlas.jLocal_rho_gt: ∀ (negative j : Bool) {q : ℂ × ℂ},
+  0 < Poincare4D.ThreeStageSmoothAtlas.jSide j * (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 →
+    0 < q.1.im →
+      Poincare4D.GlobalSelfPlumbing.normalRadius < (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q).1.im
+Poincare4D.ThreeStageSmoothAtlas.contDiffOn_jLocal: ∀ (negative j : Bool),
+  ContDiffOn ℝ (↑⊤) (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j)
+    (Poincare4D.ThreeStageSmoothAtlas.goodL negative)
+Poincare4D.ThreeStageSmoothAtlas.jLocal_line_re: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    HasDerivAt
+      (fun t =>
+        Poincare4D.ThreeStageSmoothAtlas.jLocal negative j
+          ((↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) + t • (0, 1)))
+      (0, { re := Poincare4D.ThreeStageSmoothAtlas.jSide j / 2, im := 0 }) 0
+Poincare4D.ParentCollarLead.collarRealR_zero: ∀ (negative : Bool) (p : (ℝ × ℂ) × ℝ),
+  0 ≤ p.2 →
+    Poincare4D.ParentCollarLead.collarRealR negative (fun x => 0) p =
+      Poincare4D.ThreeStageSmoothAtlas.collarReal negative p
+Poincare4D.ThreeStageSmoothAtlas.jLocal_line_im: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    HasDerivAt
+      (fun t =>
+        Poincare4D.ThreeStageSmoothAtlas.jLocal negative j
+          ((↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) + t • (0, Complex.I)))
+      (0, { re := 0, im := 1 }) 0
+Poincare4D.ThreeStageSmoothAtlas.jLocal_slice: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < Poincare4D.BoundaryPeriodicLocal.gap →
+    Poincare4D.ThreeStageSmoothAtlas.jLocal negative j (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) =
+      Poincare4D.ThreeStageSmoothAtlas.jSlice j ζ
+Poincare4D.ParentCollarLead.jLocalR2.eq_1: ∀ (negative j : Bool) (lam : ℝ → ℝ) (η₀ : ℝ) (q : ℂ × ℂ),
+  Poincare4D.ParentCollarLead.jLocalR2 negative j lam η₀ q =
+    ({
+        re :=
+          (Poincare4D.ParentCollarLead.jLocalR negative j lam q).1.re -
+            Poincare4D.ParentCollarLead.jCut η₀ (q.1.re - Poincare4D.ThreeStageSmoothAtlas.jTau j) *
+              (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2 - -q.1.im),
+        im := (Poincare4D.ParentCollarLead.jLocalR negative j lam q).1.im },
+      (Poincare4D.ParentCollarLead.jLocalR negative j lam q).2)
+Poincare4D.ParentCollarLead.collarRealR.eq_1: ∀ (negative : Bool) (lam : ℝ → ℝ) (p : (ℝ × ℂ) × ℝ),
+  Poincare4D.ParentCollarLead.collarRealR negative lam p =
+    (Poincare4D.ThreeStageSmoothAtlas.collarRadius1 (Poincare4D.ParentCollarLead.collarCoordR negative lam p).1
+          (Poincare4D.ParentCollarLead.collarCoordR negative lam p).2.1 •
+        ↑(Circle.exp (Poincare4D.ParentCollarLead.collarCoordR negative lam p).2.2.1),
+      Poincare4D.ThreeStageSmoothAtlas.collarRadius2 (Poincare4D.ParentCollarLead.collarCoordR negative lam p).1
+          (Poincare4D.ParentCollarLead.collarCoordR negative lam p).2.1 •
+        ↑(Circle.exp (Poincare4D.ParentCollarLead.collarCoordR negative lam p).2.2.2))
+Poincare4D.ThreeStageSmoothAtlas.cda_jLocal: ∀ (negative j : Bool) {q : ℂ × ℂ},
+  q ∈ Poincare4D.ThreeStageSmoothAtlas.goodL negative →
+    ContDiffAt ℝ (↑⊤) (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j) q
+Poincare4D.ThreeStageSmoothAtlas.jLocal_eq: ∀ (negative j : Bool),
+  Poincare4D.ThreeStageSmoothAtlas.jLocal negative j = fun q =>
+    if j = true then
+      ({
+          re :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius2 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1,
+          im :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius1 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 },
+        {
+          re :=
+            -(Poincare4D.ThreeStageSmoothAtlas.jBase negative q).2 +
+                  Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                    Poincare4D.BoundaryPeriodicLocal.phaseConstant negative +
+                Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                    (1 -
+                      Poincare4D.ThreeStageSmoothAtlas.smoothWeight (-q.1.im)
+                        (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1) *
+                  q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({
+          re :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius1 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1,
+          im :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius2 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 },
+        {
+          re :=
+            (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).2 +
+              Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                  Poincare4D.ThreeStageSmoothAtlas.smoothWeight (-q.1.im)
+                    (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 *
+                q.2.im,
+          im := q.2.im })
+Poincare4D.ThreeStageSmoothAtlas.jLocal_rho_lt: ∀ (negative j : Bool) {q : ℂ × ℂ},
+  0 < Poincare4D.ThreeStageSmoothAtlas.jSide j * (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 →
+    q.1.im < 0 →
+      (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q).1.im < Poincare4D.GlobalSelfPlumbing.normalRadius
+Poincare4D.ParentCollarLead.jLocalR.eq_1: ∀ (negative j : Bool) (lam : ℝ → ℝ) (q : ℂ × ℂ),
+  Poincare4D.ParentCollarLead.jLocalR negative j lam q =
+    if j = true then
+      ({
+          re :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius2 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                  (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                        (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                      (2 * q.1.re),
+                    q.2.re)).1,
+          im :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius1 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                  (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                        (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                      (2 * q.1.re),
+                    q.2.re)).1 },
+        {
+          re :=
+            -(Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                        (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                              (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                            (2 * q.1.re),
+                          q.2.re)).2 +
+                  Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                    Poincare4D.BoundaryPeriodicLocal.phaseConstant negative +
+                Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                    (1 -
+                      Poincare4D.ThreeStageSmoothAtlas.smoothWeight
+                        (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                        (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                            (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                            ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                                  (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                                (2 * q.1.re),
+                              q.2.re)).1) *
+                  q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({
+          re :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius1 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                  (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                        (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                      (2 * q.1.re),
+                    q.2.re)).1,
+          im :=
+            Poincare4D.ThreeStageSmoothAtlas.collarRadius2 (-q.1.im)
+              (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                  (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                        (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                      (2 * q.1.re),
+                    q.2.re)).1 },
+        {
+          re :=
+            (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                  (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                        (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                      (2 * q.1.re),
+                    q.2.re)).2 +
+              Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                  Poincare4D.ThreeStageSmoothAtlas.smoothWeight (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                    (Poincare4D.ThreeStageSmoothAtlas.collarBase negative
+                        (Poincare4D.ParentCollarLead.regDepth lam (-q.1.im) q.2)
+                        ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+                              (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+                            (2 * q.1.re),
+                          q.2.re)).1 *
+                q.2.im,
+          im := q.2.im })
+Poincare4D.ThreeStageSmoothAtlas.jLocal_r_seam: ∀ (negative j : Bool) {δ η : ℝ},
+  δ < 1 / 16 →
+    Poincare4D.ThreeStageSmoothAtlas.JBox2 negative j δ η →
+      ∀ {q : ℂ × ℂ},
+        q ∈ Poincare4D.ThreeStageSmoothAtlas.jSrc δ η j →
+          q.1.im = 0 →
+            (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q).1.re =
+              Poincare4D.GlobalSelfPlumbing.portRadius -
+                Poincare4D.ThreeStageSmoothAtlas.jSide j * (2 * Poincare4D.ThreeStageSmoothAtlas.jRL negative) *
+                  (q.1.re - Poincare4D.ThreeStageSmoothAtlas.jTau j)
+Poincare4D.ThreeStageSmoothAtlas.jLocal_map_nhds: ∀ (negative j : Bool) {ζ : ℂ},
+  |ζ.re| < 1 / 16 →
+    Filter.map (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j)
+        (nhds (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ)) =
+      nhds (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ))
+Poincare4D.ParentCollarLead.jLocalR_zero: ∀ (negative j : Bool) (q : ℂ × ℂ),
+  q.1.im ≤ 0 →
+    Poincare4D.ParentCollarLead.jLocalR negative j (fun x => 0) q = Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q
+Poincare4D.ThreeStageSmoothAtlas.jLocal_tau_eq: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    ∀ (t : ℝ),
+      |2 * Poincare4D.ThreeStageSmoothAtlas.jRL negative * t| < Poincare4D.BoundaryPeriodicLocal.gap / 2 →
+        Poincare4D.ThreeStageSmoothAtlas.jLocal negative j (↑(Poincare4D.ThreeStageSmoothAtlas.jTau j + t), ζ) =
+          ({
+              re :=
+                Poincare4D.GlobalSelfPlumbing.portRadius -
+                  Poincare4D.ThreeStageSmoothAtlas.jSide j * (2 * Poincare4D.ThreeStageSmoothAtlas.jRL negative) * t,
+              im := Poincare4D.GlobalSelfPlumbing.normalRadius },
+            (Poincare4D.ThreeStageSmoothAtlas.jSlice j ζ).2)
+Poincare4D.ParentCollarLead.PCA2.jLocalR2_same_inner: ∀ (negative j : Bool) (lam : ℝ → ℝ) {η η' : ℝ},
+  0 < η →
+    0 < η' →
+      ∀ (q : ℂ × ℂ),
+        |q.1.re - Poincare4D.ThreeStageSmoothAtlas.jTau j| ≤ η / 2 →
+          |q.1.re - Poincare4D.ThreeStageSmoothAtlas.jTau j| ≤ η' / 2 →
+            Poincare4D.ParentCollarLead.jLocalR2 negative j lam η q =
+              Poincare4D.ParentCollarLead.jLocalR2 negative j lam η' q
+Poincare4D.ThreeStageSmoothAtlas.jLocal_rho: ∀ (negative j : Bool) (q : ℂ × ℂ),
+  0 < Poincare4D.ThreeStageSmoothAtlas.jSide j * (Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 →
+    (Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q).1.im =
+      Poincare4D.GlobalSelfPlumbing.normalRadius +
+          (√((Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1 ^ 2 + q.1.im ^ 2) -
+              |(Poincare4D.ThreeStageSmoothAtlas.jBase negative q).1|) /
+            2 +
+        q.1.im
+Poincare4D.ThreeStageSmoothAtlas.jLocal_line_depth: ∀ (negative j : Bool) (ζ : ℂ),
+  |ζ.re| < 1 / 16 →
+    HasDerivAt
+      (fun t =>
+        Poincare4D.ThreeStageSmoothAtlas.jLocal negative j
+          ((↑(Poincare4D.ThreeStageSmoothAtlas.jTau j), ζ) + t • (Complex.I, 0)))
+      ({ re := 1, im := 1 }, { re := 0, im := 0 }) 0
+
+exit=0 killed=None peak_rss_kb=4440448 secs=11 run=026-Cont2Facts

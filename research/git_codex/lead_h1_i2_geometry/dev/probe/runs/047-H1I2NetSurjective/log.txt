@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2NetSurjective.lean:45:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R.bottom_deformation.toFun (1, w)
+in the target expression
+  R.bottom_deformation (1, w) ∈ sideSet U Side.bottom
+
+case bottom.hone
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+X : Set ↑(W U)
+N : NeatFrontier U X
+hInv : Inv1 X
+h : ℕ
+htail : {w | R.inputs.level h ≤ R.function w} ⊆ X
+w : ↑(W U)
+⊢ R.bottom_deformation (1, w) ∈ sideSet U Side.bottom
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2NetSurjective.lean:50:18: error: Application type mismatch: The argument
+  le_of_lt (not_le.mp ?m.228)
+has type
+  ?m.225 ≤ ?m.224
+but is expected to have type
+  R.bottom_deformation.toContinuousMap (t, w) ∈ {w | R.inputs.level h ≤ R.function w}
+in the application
+  htail (le_of_lt (not_le.mp ?m.228))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2NetSurjective.lean:57:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R.top_deformation.toFun (1, w)
+in the target expression
+  R.top_deformation (1, w) ∈ sideSet U Side.top
+
+case top.hone
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+X : Set ↑(W U)
+N : NeatFrontier U X
+hInv : Inv1 X
+h : ℕ
+htail : {w | R.inputs.level h ≤ R.function w} ⊆ X
+w : ↑(W U)
+⊢ R.top_deformation (1, w) ∈ sideSet U Side.top
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2NetSurjective.lean:62:18: error: Application type mismatch: The argument
+  le_of_lt (not_le.mp ?m.377)
+has type
+  ?m.374 ≤ ?m.373
+but is expected to have type
+  R.top_deformation.toContinuousMap (t, w) ∈ {w | R.inputs.level h ≤ R.function w}
+in the application
+  htail (le_of_lt (not_le.mp ?m.377))
+
+exit=1 killed=None peak_rss_kb=4247136 secs=4 run=047-H1I2NetSurjective

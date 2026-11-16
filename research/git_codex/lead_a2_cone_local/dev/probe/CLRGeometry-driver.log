@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRGeometry.lean:17:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRGeometry.lean:41:2: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hd : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hw : jWeightR j T.coordinates.lam q ≠ 0
+hx : 2 * (jSide j * (q.1.re - jTau j)) < regDepth T.coordinates.lam (-q.1.im) q.2
+hb : regDepth T.coordinates.lam (-q.1.im) q.2 < 5 * T.coordinates.ε / 4
+he : T.small.data.ε ≤ T.small.data.η / 16
+a✝ : 5 * T.coordinates.η / 128 ≤ jSide j * (q.1.re - jTau j)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRGeometry.lean:56:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hd : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hlo : T.coordinates.η ≤ q.1.re
+hhi : q.1.re ≤ 1 / 2 - T.coordinates.η
+hx : T.coordinates.η ≤ jSide j * (q.1.re - jTau j)
+hb : regDepth T.coordinates.lam (-q.1.im) q.2 < 5 * T.coordinates.ε / 4
+he : T.small.data.ε ≤ T.small.data.η / 16
+a✝ : 2 * (jSide j * (q.1.re - jTau j)) < regDepth T.coordinates.lam (-q.1.im) q.2
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4376800 secs=19 run=002-CLRGeometry
+

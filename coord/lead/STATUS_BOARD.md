@@ -1,4 +1,69 @@
-# Status board of the lead (round 14, CHECKPOINT 2026-11-14 02:00 +08)
+# Status board of the lead (round 15, RESTARTED 2026-11-16 08:45 +08)
+
+**ACTIVE again.** The human restarted the project on 2026-11-16 ("继续带着你的多个agent完全全盘…"), with one new rule: the lead stays
+lead-only, but may do a task hands-on after TWO worker submissions of that task failed or were unsatisfactory. Reporting uses the fixed
+16-row ledger of `coord/resumptions/20261114-checkpoint/CHECKPOINT.md` §4 only. The original theorem is INCOMPLETE.
+
+## Round 15 (depth first: close the near-closed chains, register every open obligation, spike the decisive unknowns)
+| Task | Worker (thread) | Goal | Unsatisfactory submissions so far |
+|---|---|---|---|
+| `LEAD-CX-HNF-COORDS` PROMPT2 | codex-3 (`01a1d608…`) | `hnf_coordinatesTarget_holds`, then `handleNormalFormTarget_holds` and the unconditional H1 handle chain (`handleNeatTargetR2_holds`) | 0 (interrupted once by the lead) |
+| `LEAD-CX-PCOLL-A2` PROMPT8 | codex-4 (`01a1d54a…`) | A2 `FundamentalInjectivityProduced`, `EmbProduced` | 2 (continuation 4 partial; continuation 5 refuted the lead's route) |
+| `LEAD-CX-PCOLL-A2-TS` PROMPT3 | codex-desk (`01a1d5c7…`) | A2 `SmoothNegProduced` (endpoints by formula coincidence under the cutoff, integers by periodicity) | 2 (both partial) |
+| `LEAD-CX-STAGE-BASE-A5` PROMPT9 | codex-2 (`01a1d4da…`) | three boundary case targets via the existing `*_compat` shape lemmas of `lead_stage_base_blocks`, then `smoothStage_of_A2certified` | 3 (continuations 6, 7, 8) |
+| `LEAD-CX-GP-DESIGN` PROMPT3 | codex (`01a1d5e5…`) | supported general position (`GPLSupported`, `supportedAvoidanceTarget`) | 1 |
+| `LEAD-CX-REGISTER` | Codex in `claude-q` | register of ALL open obligations per ledger row (`lead_obligation_register`: `OBLIGATIONS.md`, `CRITICAL_PATH.md`) | 0 |
+| `LEAD-CX-H2-B2-SPIKE` | codex | feasibility verdict on H2 leaf B2 (2/3-handle body structure by handle trading) | 0 |
+The lead may take over A2 injectivity/embedding, A2 smoothness and the A5 boundary cases if this round's submissions fail again.
+
+### Round 15 log (2026-11-16, local morning)
+- **H1 handle model CLOSED** (AcceptH1HandleChain `4b04c508b5`): `handleNeatTargetR2_holds : ∀ mode, handleNeatTargetR2 U mode`, no
+  hypotheses (type and axioms checked by the lead). H1 now needs only `i2GeometryW`, `i3GeometryW`, `i4GeometryWR21`, `i5GeometryW`,
+  `stagesMeetFrontier` (`improveTargets_of_splitR21`). Dispatched: `LEAD-CX-H1-I2` (codex-3): status theorem and I2.
+- **General position**: `supportedAvoidanceTarget_holds`, `loopAvoidanceTarget_holds` at exact frozen types (AcceptGPLSupported
+  `94aec54b66`); last frozen statement `diskTransversalityTarget` dispatched (PROMPT4, route given).
+- **H2 C2 algebra PROVED** (AcceptH2C2Algebra `1cec86a038`): `columnReductionTarget_holds`, `kernelBasisTarget_holds` (integer column
+  reduction by slides/negations/swaps; kernel basis). Geometric half of C2 open.
+- **H2 B2 spike verdict** (codex `b23e93e48d`, documents): NO-GO with the current libraries; eight missing producers B2S1–B2S8,
+  7,100–14,100 new lines (plus B3 800–1,600; D1 not included). Lead decision: the library is funded; continuation 2 freezes the eight
+  statements and proves B2S4 (local birth of a (2,3) pair) and the Euclidean core of B2S5 first. Environment item: an inventory closure
+  hits the unknown constant `Poincare4D.ActualMarkedTubeRadiusTransport.radialTransportLaws` (dangling legacy dependency; to be located).
+- **A2 smoothness**: third unsatisfactory submission — the worker REFUTED the lead's premise (`produced_shell_noncoincidence`,
+  AcceptPCollA2ShellRefutation `b4c2b8b031`). Lead read the definitions; continuation 4 uses `jLocalR2` on both sides of the box edge
+  (`jLocalR2_far`, flat cutoff). Next failure: the lead takes it over.
+- New: `LEAD-CX-ROW4-B7A` (codex-3): row-4 leaf B7a, tree and topological half.
+- DeepSeek: idle by decision (no scaffolded 40–70-line Mathlib leaf; every brief now asks the worker to list such sub-lemmas).
+- **Register of open obligations** (`claude-q/research/git_codex/lead_obligation_register`, commit `aaa2297461`; `OBLIGATIONS.md`,
+  `CRITICAL_PATH.md`, `SUMMARY.md`, `obligations.json`): 262 entries — 49 PROVED, 22 CONDITIONAL, 112 FROZEN-OPEN, 41 DESIGN-OPEN,
+  21 NOT STATED IN LEAN, 17 UNKNOWN (evidence not found; rows 2, 5, 6, 7 among them). Per ledger row (proved/conditional/frozen-open/
+  design-open/not stated/unknown): row 8: 14/5/30/11/5/1; row 10: 10/2/11/5/2/1; rows 15: 20/2/22/6/10/7; row 16: 0/9/44/16/4/1.
+  Counts include parents and adapters. Future reports quote these counts next to the 16-row ledger.
+- **General-position layer complete at chart level** (AcceptGPLDisk `94d59bdb6f`): `diskTransversalityTarget_holds`; all five frozen GPL
+  statements proved. Continuation 5: the global statement over `R34IntersectionDefs`. DeepSeek `DS-LEAD-006` (deepseek-5): the bridge
+  lemma `finiteIntersections_of_finite_incidence` proposed by the worker.
+- **A2 injectivity/embedding**: third unsatisfactory submission (AcceptPCollA2Readout8 `3ece7b4dbf`, partial). Lead found the library
+  facts the worker lacked (`FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion`/`_localInclusion`; the junction certificate is
+  two-sided) and split the task: injectivity (codex-4, PROMPT9, last brief before a lead takeover), embedding from injectivity via
+  continuity + invariance of domain with boundary (`LEAD-CX-PCOLL-A2-EMB`, codex-desk).
+No Claude CLI lane (no API key on the machine). DeepSeek: no scaffolded leaf at the moment.
+
+- **Round 15, midday** (2026-11-16 ~10:10 +08): A5 down to ONE residual `LocalEndpointTargetR4` (AcceptStageBaseA5R4f `a7a0d85ff9`:
+  cone, outside and strict local cases proved; continuation 11 on the two endpoint phases). A2: embedding reduced to injectivity +
+  `ContinuousProduced` by half-space invariance of domain (AcceptPCollA2Emb `867bca7b00`); injectivity's fourth submission closed two
+  more families (AcceptPCollA2Cases9 `91675d019c`), the four named remaining cases are SPLIT: `OutsideGammaInjective`
+  (`LEAD-CX-A2-GAMMA`, claude-q worktree), `ConeLocalRemainingCase` (`LEAD-CX-A2-CONELOCAL`, junction thread), `core_other` + `cone_far`
+  (codex-4). The lead chose the split over a personal takeover (four independent named Props).
+- H1 I2 reduced to `ArcSiteLeaf`, `NetworkLeaf`, `GraphReplacementLeaf` (AcceptH1I2Reduction `c5c8616aae`); split: network + graph
+  (codex-3), general smooth embedded arc lemma + `ArcSiteLeaf` (`LEAD-CX-H1-ARC`, codex). Row 4 B7a topological half PROVED
+  (AcceptRow4B7a `fc94f2bea1`; needs only `SubTowerSmoothInput`). GP global statement frozen, C¹ stability proved (`ff424d54dc`).
+- H2 B2 programme: B2S1–B2S8 FROZEN, `b2_of_leaves`, cubic model facts (AcceptH2B2Programme `4c37135ae0`); continuation 3: birth
+  producer with a product cutoff. Environment item: module-name collision `RadiusTarget` in the unified environment (one inventory theorem,
+  `relativeCancellationAssemblyTarget_holds`, reaches an unknown constant there); excluded from new work, repair pending.
+- DeepSeek: `DS-LEAD-006` PROVED (AcceptDSFiniteIncidence `85f5014dbe`); `DS-LEAD-007`…`011` running (five B2 helper Props from
+  `B2SWorkerTargets`, scaffolded by the lead, on deepseek, -2, -3, -4, -6).
+
+---
+(Below: the board as of the 2026-11-14 checkpoint.)
 
 **STOPPED at checkpoint 20261113T175842Z on the human's instruction. Nothing is running.** Restart guide, ledger, queue and thread
 ids: `coord/resumptions/20261114-checkpoint/CHECKPOINT.md`. The "Running" tables below describe the state BEFORE the stop; five runs
@@ -198,3 +263,35 @@ then proofs. RISK: elements may accumulate at the frontier of the annular domain
 Briefs: `TASK.md` in each scope; dispatch logs and follow-ups:
 `claude/research/git_claude/top_down_skeleton/dispatch/<task>/`. Resume a session with its thread id (first line of
 its `events.jsonl`): `codex exec resume --dangerously-bypass-approvals-and-sandbox -m gpt-6.1-sol -c 'model_reasoning_effort="ultra"' --json -o … <thread> - < PROMPT.md`.
+
+### Round 15, afternoon log (2026-11-16, lead)
+- Accepted: AcceptPCollA2SmoothNeg (6337cf3590), AcceptH1ArcEuclid (5f92a04f92), AcceptDSBirthOrbit (0754aa1e49, DS-LEAD-010 second
+  attempt), AcceptH1I2Graph (3bdfbc7f3c: `graphReplacementLeaf_holds`, `componentTransferLeaf_holds_unconditional`),
+  AcceptPCollA2Glue (c453e8274c: certified A2 target depends only on `core_other`, `cone_local`, `cone_far`),
+  AcceptH1Frontier (d5594e31d2: `stagesMeetFrontier_of_sides`, CONDITIONAL on `SideNonContainment R`).
+- Running: LEAD-CX-PCOLL-A2 PROMPT10 (core_other, cone_far), LEAD-CX-A2-CONELOCAL, LEAD-CX-STAGE-BASE-A5 PROMPT11,
+  LEAD-CX-GP-DESIGN PROMPT6, LEAD-CX-H2-B2-SPIKE PROMPT3, LEAD-CX-H1-ARC PROMPT2 (manifold transport, lead route: one seed, ambient
+  moves, one junction), LEAD-CX-H1-I2 PROMPT3 (`NetInjectiveRouting R`), LEAD-CX-H1-FRONTIER PROMPT3 (`SideNonContainment R`),
+  LEAD-CX-REGISTER PROMPT2 (true leaf count: decomposition evidence for the 79 undecomposed entries).
+- LEAD-CX-H1-FRONTIER died once with Codex "Bad Request" (not counted as a failed submission); resumed on the same thread.
+- Schedule written on the human's request: `coord/lead/SCHEDULE.md` (e4f80a727d): 191 open register entries, about 507 leaves
+  (estimate, range 350–750), about 546 worker-days, centre 24 weeks (2027-05-02), range about 3–10 months; decision points
+  11/22, 12/06, 12/20, 01/31. The leaf estimate is to be replaced by LEAD-CX-REGISTER PROMPT2's evidence.
+- Failure counts unchanged: A2 injectivity cases and A5 endpoints are over the two-failure threshold (lead may take over on the
+  next failure); H1 network leaf 1; H1 arc leaf 1 (third I2 attempt) + stop at transport gap.
+
+### PAUSE REQUESTED by the human (2026-11-16, about 02:50Z)
+Verbatim: "如果这么艰难，就先冻结检查点， 先暂停吧， 但是等所有agent回复最新的进展后再暂停".
+- From this moment the lead launches NO new task and NO continuation. The prepared I3 assignment for codex-2 is NOT launched.
+- Accepted just before: AcceptStageBaseA5Endpoints (c36a1040ac): `localEndpointTargetR4_holds`, `parentCompatibilityTargetR4_holds`,
+  `smoothStage_of_A2certified : pcollA2CertifiedTargetR2 → smoothStageTarget` (only hypothesis: certified A2).
+- Still running, each to be accepted (or recorded with a checkpoint note) when its final message arrives, then nothing follows it:
+  LEAD-CX-PCOLL-A2 PROMPT10, LEAD-CX-A2-CONELOCAL, LEAD-CX-GP-DESIGN PROMPT6, LEAD-CX-H2-B2-SPIKE PROMPT3, LEAD-CX-H1-ARC PROMPT2,
+  LEAD-CX-REGISTER PROMPT2, LEAD-CX-H1-I2 PROMPT3, LEAD-CX-H1-FRONTIER PROMPT3.
+- After the last report: checkpoint in `coord/resumptions/20261116-checkpoint/CHECKPOINT.md`, local commits only (no push unless asked).
+
+### PAUSED — checkpoint 20261116T035237Z
+All eight sessions reported; accepted: AcceptH1FrontierAnchors (9c1fc55870), AcceptPCollA2ConeFar (c723838d8a), AcceptGPLGlobalParts
+(40e2a3afdf), leaf inventory (claude-q 7c7bcc5a95, no gate: no Lean), AcceptH1I2Routing (cec4611b62), AcceptH1ArcTransportParts
+(67487e3587), AcceptPCollA2ConeLocal (b4ccc74203), AcceptB2BirthParts (8dfefb8f3d). Round 15 integrated in 1cca3d4883.
+Nothing is running. Restart guide: `coord/resumptions/20261116-checkpoint/CHECKPOINT.md`. Not pushed.

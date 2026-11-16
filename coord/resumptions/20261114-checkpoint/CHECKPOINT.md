@@ -31,8 +31,21 @@ The human chose to stop at a checkpoint rather than continue in that mode.
 | `agent/deepseek-5` | `98a923ca2a` |
 | `agent/deepseek-6` | `7fa6d2f289` |
 
-NOT pushed to GitHub at the time of writing (the human had not asked; tool: `dispatch/tools/push_checkpoint.py <ts> <branches…>`,
-private repository, no force, remote `main` untouched). Not in Git: the workers' ignored `events-*.jsonl` logs (on disk under
+**Pushed 2026-11-14 on the human's instruction ("推送到私有仓库")** to the private repository
+`git@github.com:ArtificialZeng/4D-topological-Poincare-lean.git`, without force; remote `main` (`2707bd748`) untouched; every ref below was
+verified with `git ls-remote`. (This paragraph was committed after the push: the remote holds `integration 5353c2cc31`.)
+- Identical to the local heads, as `checkpoint-history/20261113T175842Z/branches/<branch>`: `agent/claude`, `agent/claude-q`, `agent/codex`,
+  `agent/codex-2`, `agent/codex-4`, `agent/deepseek-5`, `agent/deepseek-6`.
+- GitHub rejects files over 100 MB, and the history of three branches contains two worker-written dumps:
+  `research/git_codex/lead_placement_contract_r3/FROZEN_TYPES.txt` (347.5 MB) and
+  `research/git_codex/lead_corrected_prefix_comparison/FROZEN_TYPES.txt` (149.4 MB). For these branches the remote holds SNAPSHOT commits
+  as `checkpoint-history/20261113T175842Z/snapshots/<branch>`: tree = the branch head's tree minus those files (checked: no other
+  difference), parent = the commit pushed at checkpoint 20261110T190249Z, the files' sha256 in the commit message:
+  `agent/codex-3` → `42c6656a24`, `agent/codex-desk` → `0d088f0ea3`, `integration` → `d6cb7bae4f`
+  (= `claude/latest-checkpoint-20261113`). Local history is unchanged; the snapshots are also kept locally under
+  `refs/checkpoint-snapshots/20261113T175842Z/<branch>`. The two dumps exist only in the local repository.
+Tool: `dispatch/tools/push_checkpoint.py <ts> <branches…>` (it prints only the last error line; a rejected push needs a manual
+`git push` to see the reason; in zsh write `"${c}:refs/…"`, never `$c:refs`). Not in Git: the workers' ignored `events-*.jsonl` logs (on disk under
 `claude/research/git_claude/top_down_skeleton/dispatch/<task>/`), object directories, the union symlink directories of the unified
 environment, and old uncommitted WIP that predates the lead (left untouched). The Claude API key was only ever in the lead's
 session scratchpad, never in a repository; its account has no credit left and the human was advised to rotate it.

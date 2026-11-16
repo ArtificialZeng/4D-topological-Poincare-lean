@@ -1,0 +1,22 @@
+import H1I2TracePaths
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle.H1I2
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- Attempt 1: the trace paths supplied by the accepted handle result. -/
+theorem componentTransferLeaf_holds : ComponentTransferLeaf U := by
+  intro n X N hX j A S hdisj hreal hgraph O Res
+  have hpaths := stratRetract_component_paths Res.retract_core
+  have hnest : X ⊆ Res.tail := Res.nested
+  have hold := (invUpTo_two_iff n (networkGraph X A)).mp hgraph
+  exact?
+end Poincare4D.H1.Handle.H1I2

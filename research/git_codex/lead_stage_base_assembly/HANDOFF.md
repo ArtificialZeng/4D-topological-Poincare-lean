@@ -1,53 +1,23 @@
-**Continuation 7 handoff.** All three frozen common-chart case Props remain unproved. No counterexample has been established. This turn proves the localisation bridge, indexed-atlas common-chart construction, literal normal-pair compatibility, outside endpoint reduction and phase-chart compatibility. The final theorem remains conditional on certified A2 and the same three case Props.
+Continuation 11 — completed; the frozen endpoint residual is discharged.
 
-The route check found two details required by the frozen types. `HasCommonBoundaryChart` uses block charts, so the relevant indexed atlas is `CertifiedRawAtlas.raw`. Its `compat` field applies to two selected indices. The case input `e` has `A1Shape`, which supplies its literal formula and GoodChart data without a selected index. An application of raw.compat therefore needs an explicit index identification or a proved comparison with that arbitrary literal chart. PLAN.md records this check. No frozen statement was edited, and no false-case conclusion follows from the route check.
+The exact final theorem is:
+Poincare4D.SBA5.R4.smoothStage_of_A2certified :
+  Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2 →
+  Poincare4D.SmoothStageLead.smoothStageTarget.
+Its only hypothesis is pcollA2CertifiedTargetR2. This delivery does not prove that A2 input or the original poincare_4d_topological theorem; the latter remains incomplete.
 
-The proved locality entry points in `SBA5R4CommonLocality` are
+source/SBA5R4Close3.lean proves localEndpointTargetR4_holds, boundaryLocalCaseTargetR4_holds and parentCompatibilityTargetR4_holds without additional global hypotheses, then supplies the endpoint proof to the accepted conditional assembly. No local, cone, outside or parent-compatibility residual remains. The original frozen endpoint statement was not edited.
 
-- `compat_restr_right`, `compat_restr_left` and `compat_trans_of_source_subset`
-- `compat_iff_neighborhood_restriction`, the iff for global compatibility versus compatible restrictions near all overlap points
-- `common_boundary_iff_neighborhood`, the iff for the frozen common-chart condition versus one compatible parent restriction near the point
+The key endpoint geometry is now proved. For sign k=true, negative_collar_scale_bound derives eta0 <= gap/(2*(pi+2*gap)) from P.cone_formula. A larger window gives near-core annulus points with negative sigma in the left cone, contradicting cReg. GraphStrict and EndpointSigma then prove the correct strict sigma sign at both endpoints. For sign k=false, the explicit linear local base and eta0<=1/32 suffice. Thus sigma=0 at an endpoint is excluded from the frozen collar data, without a new hypothesis.
 
-`SBA5R4CertifiedCommon` gives `selected_chart_compat`, `selected_common_chart`, and `selected_common_chart_of_eq`. These require the actual selected indices and the restricted parent compatibility proof. `literal_normal_pair_compat` handles arbitrary literal normal charts directly.
+LocalPolarCoords gives algebraic corner/polar read-write identities and their smoothness off sigma=0. LocalPolarDeriv transfers the proved local-coordinate differential invertibility to jLocalR. EndpointData transfers it across the zero cutoff jet to jLocalR2 and then through jDisk; it also supplies ambient neighbourhood smoothness. LocalPortPin proves physical local pinning in the full port map. EndpointPin merges cone and local pinning on a two-sided neighbourhood. OpenModel constructs the full-port record; Endpoint supplies the common chart against every A1Shape. Both closed endpoint phases are covered.
 
-`SBA5R4CommonLocal`, `SBA5R4CommonOutside`, and `SBA5R4CommonCone` prove the exact restriction-localisation iff for each frozen case. Their case inhabitants remain open. `common_from_outside_coordinates` and `common_from_port_coordinates` construct witnesses once the indicated coordinate records are supplied. Constructing the parent records and the comparison to each A1 shape remains the mathematical work.
+All 12 new official receipts (11 proof modules listed in R4g_MODULES.json plus SBA5AuditR4g) are -001, exit 0, each preceded by a byte-identical passing probe. No new official failed builds. All modules are <=300 lines and use Lean 4.35.0 through the prepared wrappers.
 
-`boundaryOutsideCaseTargetR4_of_interior_and_cone` reduces the outside case to its strict interior plus the frozen cone case. Phase `1/2` is the right cone endpoint. Phase `1` normalizes periodically to phase zero in the left cone. This endpoint reduction is compiled.
+SBA5AuditR4g-001 exits 0: 673 owned declarations, 524 theorems, closure 83,878, only propext/Quot.sound/Classical.choice. Unknown closure constants throw. The post-R4c new-root closure rejects the old weak-base/residual dependencies. Exact closed target inhabitants and the single-input terminal type are checked. Do not import SBA5R4ParentCompat: the excluded old three-strike evidence source remains unchanged.
 
-`SBA5R4PhaseChartCompat.rawParentChart_phase_compat` proves compatibility of any two parent phase charts. The source overlap has a unique integer lift difference, and the transitions are smooth affine shifts. `common_boundary_change_phase` and `common_boundary_from_centered_phase` allow the remaining construction to be centered at the model point. They handle the phase-window change using a restricted common chart.
+SBA5VerifyR4g.py and VERIFICATION_R4g.json verify the 12 new receipt/source/snapshot/object/log/environment hashes, prior passing probes, compiler paths, resource caps, source line bounds and 24 manifests. SOURCE_R4g_FREEZE.sha256 and INPUTS_R4g_FREEZE.sha256 freeze the new sources/inputs. No new gap freeze is needed; all former statement freezes remain unchanged.
 
-The remaining local construction must identify the pinned plumbing model and inverse with the relevant block boundary chart coordinates. The outside construction must build the restricted parent OutsideCoordinates, with exact inverse/forward identities and smoothness, then compare to arbitrary literal shapes. The cone construction must build the corresponding FullPortCoordinates on a restricted parent source and compare it to the literal shapes. The accepted neighbourhood inverse results supply analytic ingredients. Endpoint agreements still need to be carried through these actual chart identities.
+PCTSEdgeCompat import probe 214 still fails on this prepared path. Generic read-only coordinate arguments were reproduced locally with attribution. Optional Pi.Bounds import probe 222 failed and was removed in favour of available Real.two_le_pi. No path, environment or toolchain edit was made. Failed probes are not official strikes.
 
-The requested constants `boundaryLocalCaseTargetR4_holds`, `boundaryOutsideCaseTargetR4_holds`, `boundaryConeCaseTargetR4_holds`, and `smoothStage_of_A2certified` remain absent from the compiled environment. The exact new conditional theorem is `Poincare4D.SBA5.R4.smoothStage_of_A2certified_of_common_cases : smoothStageTarget`, with hypotheses
-
-1. `Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2`
-2. `Poincare4D.SBA5.R4.BoundaryLocalCaseTargetR4`
-3. `Poincare4D.SBA5.R4.BoundaryOutsideCaseTargetR4`
-4. `Poincare4D.SBA5.R4.BoundaryConeCaseTargetR4`
-
-`SBA5R4Final` invokes the accepted conditional terminal. It supplies no extra case proof.
-
-| New module | Official receipt | Exit code |
-|---|---|---|
-| `SBA5R4CommonLocality` | `build/SBA5R4CommonLocality-001.json` | 0 |
-| `SBA5R4CertifiedCommon` | `build/SBA5R4CertifiedCommon-001.json` | 0 |
-| `SBA5R4CommonLocal` | `build/SBA5R4CommonLocal-001.json` | 0 |
-| `SBA5R4CommonOutside` | `build/SBA5R4CommonOutside-001.json` | 0 |
-| `SBA5R4CommonCone` | `build/SBA5R4CommonCone-001.json` | 0 |
-| `SBA5R4PhaseChartCompat` | `build/SBA5R4PhaseChartCompat-001.json` | 0 |
-| `SBA5R4Final` | `build/SBA5R4Final-001.json` | 0 |
-| `SBA5AuditR4c` | `build/SBA5AuditR4c-001.json` | 0 |
-
-All eight official builds followed byte-identical passing probes and exited 0. Zero new official strikes occurred. Every module has at most 136 lines. The cumulative audit checks 489 owned constants and 350 theorems, with full closure 83,652 and new-root closure 83,035. Both closures use exactly the allowed three axioms. Unknown constants throw. The exact-type and excluded-module checks pass.
-
-Seventeen freeze manifests verify. `BOUNDARY_CASE_FREEZE_R4b.sha256` and earlier frozen bytes are preserved. The excluded ParentCompat source and three historical failed receipts are preserved, and its object remains absent. `SOURCE_R4c_FREEZE.sha256`, `INPUTS_R4c.json`, `INPUTS_R4c_FREEZE.sha256` and `VERIFICATION_R4c.json` contain the new source, supplier and build evidence. `HANDOFF_R4c_CHECKPOINT_HISTORY.md` preserves this turn's per-module updates. `REPORT.md` records the complete proof scope and limitations.
-
-The original Poincare theorem remains incomplete.
-
-Continuation 8 checkpoint. ShapeWindows probe 138 exits 0. It proves uniqueness of outside/local representatives and compatibility/source inclusion for nested literal Formula windows. Probe 137 exposed the orientation of the accepted inverse-extension lemma, then 138 passed. ShapeNormal and ShapePlumbing construct concrete standard chart windows at a literal chart boundary point.
-
-ShapeWindows-001 official exit 0. ShapeNormal probe 140 exits 0 after adding explicit n parameters to normalDomain. It constructs a compatible concrete standard normal chart containing any boundary point of a literal normal chart. Plumbing follows. PortRep work identifies arbitrary literal PortRep inverses with the canonical closed-port map, to support the port shape comparison.
-
-ShapeNormal-001 official exit 0. ShapePlumbing, ShapePortRep probes 144 and ShapeOuter probe 143 exit 0. Plumbing constructs a standard compatible window at every boundary point; Outer identifies a compatible standard chart globally. PortRep proves physical representative uniqueness and the generic full-port inverse formula. Their official builds follow passing probes.
-
-ShapePlumbing-001, ShapeOuter-001, ShapePortRep-001 officially exit 0. ShapePortCoordinates probe 146 exits 0 and constructs FullPortCoordinates for every literal port Formula chart, without requiring its center to lie on the port circle. This is an actual arbitrary-shape comparison ingredient. PortGeometry and the symmetric rim-face extension are next.
+PLAN11.md and REPORT.md describe the final route. Previous accepted report and per-module checkpoint history are preserved in REPORT_R4f_WITH_R4g_CHECKPOINTS_20261116.md and HANDOFF_R4g_CHECKPOINT_HISTORY.md. No counterexample was needed. No network, subagents, installs, state-changing Git or writes outside this scope were used. Inspections were bounded in this continuation.

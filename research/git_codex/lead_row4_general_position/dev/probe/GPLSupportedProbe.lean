@@ -112,6 +112,60 @@ theorem native_supported_isotopy {ρ : E → ℝ} {K W : Set E}
     refine ⟨hdist t x, ?_⟩
     simpa only [Homeomorph.apply_symm_apply, dist_comm] using hdist t ((H t).symm x)
 
+/-- The literal bump support controls both directions and the closure of the
+moved set; this is stronger than fixation merely outside a chosen chart. -/
+theorem fixed_off_bump {ρ : E → ℝ} {v : E} {H : ℝ → E ≃ₜ E}
+    (hf : ∀ t x, H t x = x + ρ x • (Real.smoothTransition t • v)) :
+    (∀ t x, x ∉ tsupport ρ → H t x = x ∧ (H t).symm x = x) ∧
+    (∀ t, closure {x | H t x ≠ x} ⊆ tsupport ρ) := by
+  have hfix : ∀ t x, x ∉ tsupport ρ → H t x = x ∧ (H t).symm x = x := by
+    intro t x hx
+    have hzero : ρ x = 0 := image_eq_zero_of_notMem_tsupport hx
+    have heq : H t x = x := by rw [hf, hzero, zero_smul, add_zero]
+    exact ⟨heq, (H t).injective (by simp [heq])⟩
+  refine ⟨hfix, fun t => closure_minimal ?_ (isClosed_tsupport ρ)⟩
+  intro x hx
+  by_contra hn
+  exact hx (hfix t x hn).1
+
+/-- The terminal map is exactly translation near any point at which the bump
+is locally one, including boundary points of the specified compact piece. -/
+theorem terminal_translation_of_near_one {ρ : E → ℝ} {v : E}
+    {H : ℝ → E ≃ₜ E}
+    (hf : ∀ t x, H t x = x + ρ x • (Real.smoothTransition t • v))
+    {x : E} (hnear : ρ =ᶠ[nhds x] (fun _ => 1)) :
+    (fun y => H 1 y) =ᶠ[nhds x] (fun y => y + v) := by
+  filter_upwards [hnear] with y hy
+  rw [hf, hy, one_smul, Real.smoothTransition.one_of_one_le le_rfl, one_smul]
+
+/-- At interior points of the translation core, the terminal map agrees with
+translation on a neighbourhood, so derivatives also agree there. -/
+theorem terminal_translation_near {ρ : E → ℝ} {K W : Set E} {v : E}
+    {H : ℝ → E ≃ₜ E} (hρ : Cutoff ρ K W)
+    (hf : ∀ t x, H t x = x + ρ x • (Real.smoothTransition t • v))
+    {x : E} (hx : x ∈ interior K) :
+    (fun y => H 1 y) =ᶠ[nhds x] (fun y => y + v) := by
+  filter_upwards [isOpen_interior.mem_nhds hx] with y hy
+  rw [hf, hρ.2.2.2.1 (interior_subset hy), one_smul,
+    Real.smoothTransition.one_of_one_le le_rfl, one_smul]
+
+/-- Leave a positive collar around the specified compact piece: the cutoff
+is identically one on a neighbourhood of every point of closedBall c r. -/
+theorem exists_neighbourhood_cutoff (c : E) (r R : ℝ) (hr : 0 < r) (hR : r < R) :
+    ∃ (ρ : E → ℝ) (L : ℝ≥0),
+      Cutoff ρ (closedBall c r) (ball c R) ∧ LipschitzWith L ρ ∧
+      ∀ x ∈ closedBall c r, ρ =ᶠ[nhds x] (fun _ => 1) := by
+  obtain ⟨ρ, hρ⟩ := exists_normed_ball_cutoff c ((r + R) / 2) R (by linarith) (by linarith)
+  obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hρ.2.1 hρ.1 (by simp)
+  refine ⟨ρ, L, ⟨hρ.1, hρ.2.1, hρ.2.2.1, ?_, hρ.2.2.2.2⟩, hL, ?_⟩
+  · intro x hx
+    exact hρ.2.2.2.1 (closedBall_subset_closedBall (by linarith) hx)
+  · intro x hx
+    have hball : x ∈ ball c ((r + R) / 2) := by
+      exact lt_of_le_of_lt (mem_closedBall.mp hx) (by linarith)
+    filter_upwards [isOpen_ball.mem_nhds hball] with y hy
+    exact hρ.2.2.2.1 (ball_subset_closedBall hy)
+
 /-- The original frozen target, with shell separation and cutoff generated
 from its original finite compact pieces. No successful move is an input. -/
 theorem supportedAvoidanceTarget_holds : supportedAvoidanceTarget := by

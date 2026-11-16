@@ -1,0 +1,11 @@
+import ARCFinal
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+#check DifferentiableOn.dense_compl_image_of_dimH_lt_finrank
+#check dimH_mono
+#check Real.dimH_univ_eq_finrank
+#check Dense.inter_open_nonempty
+#check Dense.exists_mem_open
+#check DifferentiableOn.inv
+#check ContDiff.prodMk
+#check HasDerivAt.snd
+#check mfderiv_comp

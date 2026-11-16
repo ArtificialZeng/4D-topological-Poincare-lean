@@ -1,0 +1,30 @@
+OpenPartialHomeomorph.hasDerivAt_symm.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (f : OpenPartialHomeomorph 𝕜 𝕜)
+  {a f' : 𝕜} (ha : a ∈ f.target) (hf' : f' ≠ 0) (htff' : HasDerivAt (↑f) f' (↑f.symm a)) : HasDerivAt (↑f.symm) f'⁻¹ a
+OpenPartialHomeomorph.hasFDerivAt_symm.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  (f : OpenPartialHomeomorph E F) {f' : E ≃L[𝕜] F} {a : F} (ha : a ∈ f.target)
+  (htff' : HasFDerivAt (↑f) (↑f') (↑f.symm a)) : HasFDerivAt (↑f.symm) (↑f'.symm) a
+ContDiffAt.eventually.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  (h : ContDiffAt 𝕜 n f x) (h' : n ≠ ↑⊤) : ∀ᶠ (y : E) in nhds x, ContDiffAt 𝕜 n f y
+ContDiffAt.contDiffOn.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {m n : WithTop ℕ∞}
+  (h : ContDiffAt 𝕜 n f x) (hm : m ≤ n) (h' : m = ↑⊤ → n = ⊤) : ∃ u ∈ nhds x, ContDiffOn 𝕜 m f u
+ContDiffAt.contDiffWithinAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {x : E}
+  {n : WithTop ℕ∞} (h : ContDiffAt 𝕜 n f x) : ContDiffWithinAt 𝕜 n f s x
+OpenPartialHomeomorph.contDiffAt_symm_deriv.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
+  [CompleteSpace 𝕜] (f : OpenPartialHomeomorph 𝕜 𝕜) {f₀' a : 𝕜} (h₀ : f₀' ≠ 0) (ha : a ∈ f.target)
+  (hf₀' : HasDerivAt (↑f) f₀' (↑f.symm a)) (hf : ContDiffAt 𝕜 n (↑f) (↑f.symm a)) : ContDiffAt 𝕜 n (↑f.symm) a
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCInvAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.localInverse`
+HasStrictFDerivAt.localInverse_apply_image.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E ≃L[𝕜] F} {a : E} [CompleteSpace E] (hf : HasStrictFDerivAt f (↑f') a) :
+  HasStrictFDerivAt.localInverse f f' a hf (f a) = a
+HasStrictFDerivAt.eventually_right_inverse.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E ≃L[𝕜] F} {a : E} [CompleteSpace E] (hf : HasStrictFDerivAt f (↑f') a) :
+  ∀ᶠ (y : F) in nhds (f a), f (HasStrictFDerivAt.localInverse f f' a hf y) = y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCInvAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.symm_apply_apply`
+
+exit=1 killed=None peak_rss_kb=2578192 secs=4 run=029-ARCInvAPI

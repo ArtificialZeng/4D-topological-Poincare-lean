@@ -1,0 +1,43 @@
+Filter.Tendsto.div_atTop.{u_1, u_2} {𝕜 : Type u_1} {α : Type u_2} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [TopologicalSpace 𝕜] [OrderTopology 𝕜] {l : Filter α} {f g : α → 𝕜} {a : 𝕜} (h : Tendsto f l (𝓝 a))
+  (hg : Tendsto g l atTop) : Tendsto (fun x => f x / g x) l (𝓝 0)
+Filter.Tendsto.div_atTop.{u_1, u_2} {𝕜 : Type u_1} {α : Type u_2} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [TopologicalSpace 𝕜] [OrderTopology 𝕜] {l : Filter α} {f g : α → 𝕜} {a : 𝕜} (h : Tendsto f l (𝓝 a))
+  (hg : Tendsto g l atTop) : Tendsto (fun x => f x / g x) l (𝓝 0)
+Filter.tendsto_atTop_add_const_right.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] [PartialOrder G]
+  [IsOrderedAddMonoid G] (l : Filter α) {f : α → G} (C : G) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => f x + C) l atTop
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check3.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.atTop_add_const`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check3.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.atTop_add_const`
+Filter.tendsto_atTop_add_const_left.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] [PartialOrder G]
+  [IsOrderedAddMonoid G] (l : Filter α) {f : α → G} (C : G) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => C + f x) l atTop
+HasDerivAt.const_sub.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (c : F) (hf : HasDerivAt f f' x) :
+  HasDerivAt (fun x => c - f x) (-f') x
+HasDerivAt.sub_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (c : F) : HasDerivAt f f' x → HasDerivAt (fun x => f x - c) f' x
+HasDerivAt.add_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (c : F) : HasDerivAt f f' x → HasDerivAt (fun x => f x + c) f' x
+HasDerivAt.const_add.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (c : F) : HasDerivAt f f' x → HasDerivAt (fun x => c + f x) f' x
+HasDerivAt.div.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c d : 𝕜 → 𝕜'} {c' d' : 𝕜'} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) (hx : d x ≠ 0) :
+  HasDerivAt (c / d) ((c' * d x - c x * d') / d x ^ 2) x
+div_eq_mul_inv.{u_1} {G : Type u_1} [DivInvMonoid G] (a b : G) : a / b = a * b⁻¹
+Filter.Tendsto.const_mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M]
+  {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) :
+  Tendsto (fun x => b * f x) x (𝓝 (b * a))
+Real.exp_pos (x : ℝ) : 0 < Real.exp x
+ne_of_gt.{u_1} {α : Type u_1} [Preorder α] {a b : α} (h : b < a) : a ≠ b
+HasDerivAt.congr_deriv.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' g' : F} {x : 𝕜} (h : HasDerivAt f f' x) (h' : f' = g') : HasDerivAt f g' x
+HasDerivAt.congr_of_eventuallyEq.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) (h₁ : f₁ =ᶠ[𝓝 x] f) : HasDerivAt f₁ f' x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check3.lean:29:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.filter_mono`
+HasDerivAt.neg.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) : HasDerivAt (-f) (-f') x
+HasDerivAt.const_mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸) (hd : HasDerivAt d d' x) : HasDerivAt (fun y => c * d y) (c * d') x
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=004-Check3

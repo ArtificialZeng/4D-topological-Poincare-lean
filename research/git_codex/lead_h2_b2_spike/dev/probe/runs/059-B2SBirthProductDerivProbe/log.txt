@@ -1,0 +1,85 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SBirthProductDerivProbe.lean:9:65: error: unsolved goals
+case e'_11
+a R c : ℝ
+C : ProductCutoffs a R c
+s0 s1 : ℝ
+p : BirthSpace
+ht : HasFDerivAt (fun z => z.1) (ContinuousLinearMap.fst ℝ ℝ BirthTrans) p
+hy : HasFDerivAt (fun z => z.2) (ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hu :
+  HasFDerivAt (C.u ∘ Prod.fst)
+    (ContinuousLinearMap.toSpanSingleton ℝ (C.du p.1) ∘SL ContinuousLinearMap.fst ℝ ℝ BirthTrans) p
+hv : HasFDerivAt (C.v ∘ Prod.snd) (C.dv p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hq : HasFDerivAt (transverseQ ∘ Prod.snd) (transverseD p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hf :
+  HasFDerivAt
+    (((fun x => x.1 ^ 3) + ((fun x => s0) - fun y => (s0 + s1) * (C.u ∘ Prod.fst * C.v ∘ Prod.snd) y) * fun z => z.1) +
+      transverseQ ∘ Prod.snd)
+    ((3 • p.1 ^ (3 - 1)) • ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+        (((fun x => s0) - fun y => (s0 + s1) * (C.u ∘ Prod.fst * C.v ∘ Prod.snd) y) p •
+            ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+          p.1 •
+            (0 -
+              (s0 + s1) •
+                ((C.u ∘ Prod.fst) p • C.dv p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans +
+                  (C.v ∘ Prod.snd) p •
+                    ContinuousLinearMap.toSpanSingleton ℝ (C.du p.1) ∘SL ContinuousLinearMap.fst ℝ ℝ BirthTrans))) +
+      transverseD p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans)
+    p
+w : BirthSpace
+⊢ True ∨ w.1 = 0
+
+case hr
+a R c : ℝ
+C : ProductCutoffs a R c
+s0 s1 : ℝ
+p : BirthSpace
+ht : HasFDerivAt (fun z => z.1) (ContinuousLinearMap.fst ℝ ℝ BirthTrans) p
+hy : HasFDerivAt (fun z => z.2) (ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hu :
+  HasFDerivAt (C.u ∘ Prod.fst)
+    (ContinuousLinearMap.toSpanSingleton ℝ (C.du p.1) ∘SL ContinuousLinearMap.fst ℝ ℝ BirthTrans) p
+hv : HasFDerivAt (C.v ∘ Prod.snd) (C.dv p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hq : HasFDerivAt (transverseQ ∘ Prod.snd) (transverseD p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans) p
+hf :
+  HasFDerivAt
+    (((fun x => x.1 ^ 3) + ((fun x => s0) - fun y => (s0 + s1) * (C.u ∘ Prod.fst * C.v ∘ Prod.snd) y) * fun z => z.1) +
+      transverseQ ∘ Prod.snd)
+    ((3 • p.1 ^ (3 - 1)) • ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+        (((fun x => s0) - fun y => (s0 + s1) * (C.u ∘ Prod.fst * C.v ∘ Prod.snd) y) p •
+            ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+          p.1 •
+            (0 -
+              (s0 + s1) •
+                ((C.u ∘ Prod.fst) p • C.dv p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans +
+                  (C.v ∘ Prod.snd) p •
+                    ContinuousLinearMap.toSpanSingleton ℝ (C.du p.1) ∘SL ContinuousLinearMap.fst ℝ ℝ BirthTrans))) +
+      transverseD p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans)
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝¹ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+he✝ : Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+w : BirthTrans
+⊢ (productD C s0 s1 p ∘SL ContinuousLinearMap.inr ℝ ℝ BirthTrans) w =
+    (((3 • p.1 ^ (3 - 1)) • ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+            (((fun x => s0) - fun y => (s0 + s1) * (C.u ∘ Prod.fst * C.v ∘ Prod.snd) y) p •
+                ContinuousLinearMap.fst ℝ ℝ BirthTrans +
+              p.1 •
+                (0 -
+                  (s0 + s1) •
+                    ((C.u ∘ Prod.fst) p • C.dv p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans +
+                      (C.v ∘ Prod.snd) p •
+                        ContinuousLinearMap.toSpanSingleton ℝ (C.du p.1) ∘SL ContinuousLinearMap.fst ℝ ℝ BirthTrans))) +
+          transverseD p.2 ∘SL ContinuousLinearMap.snd ℝ ℝ BirthTrans) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ BirthTrans)
+      w
+
+exit=1 killed=None peak_rss_kb=4302544 secs=4 run=059-B2SBirthProductDerivProbe

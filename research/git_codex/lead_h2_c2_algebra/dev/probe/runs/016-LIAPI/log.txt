@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/LIAPI.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_subtype`
+Finset.sum_subtype.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {p : ι → Prop} {F : Fintype (Subtype p)}
+  (s : Finset ι) (h : ∀ (x : ι), x ∈ s ↔ p x) (f : ι → M) : ∑ a ∈ s, f a = ∑ a, f ↑a
+Finset.sum_subtype_eq_sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (f : ι → M)
+  {p : ι → Prop} [DecidablePred p] : ∑ x ∈ Finset.subtype p s, f ↑x = ∑ x ∈ s with p x, f x
+Fin.sum_univ_castSucc.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) :
+  ∑ i, f i = ∑ i, f i.castSucc + f (Fin.last n)
+Fin.sum_univ_succ.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∑ i, f i = f 0 + ∑ i, f i.succ
+Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (M : Matrix m n α) (v : n → α) : m → α
+Matrix.mulVec_zero.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (A : Matrix m n α) : A.mulVec 0 = 0
+LinearIndependent.of_comp.{u', u_2, u_4, u_5} {ι : Type u'} {R : Type u_2} {M : Type u_4} {M' : Type u_5} {v : ι → M}
+  [Semiring R] [AddCommMonoid M] [AddCommMonoid M'] [Module R M] [Module R M'] (f : M →ₗ[R] M')
+  (hfv : LinearIndependent R (⇑f ∘ v)) : LinearIndependent R v
+linearIndependent_empty_type.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} {v : ι → M} [Semiring R]
+  [AddCommMonoid M] [Module R M] [IsEmpty ι] : LinearIndependent R v
+LinearIndependent.of_subsingleton.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M]
+  [Module R M] {v : ι → M} [IsDomain R] [Module.IsTorsionFree R M] [Subsingleton ι] (i : ι) (hi : v i ≠ 0) :
+  LinearIndependent R v
+Equiv.Set.univ.{u_3} (α : Type u_3) : ↑Set.univ ≃ α
+Fin.lastCases.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} (last : motive (Fin.last n))
+  (cast : (i : Fin n) → motive i.castSucc) (i : Fin (n + 1)) : motive i
+
+exit=1 killed=None peak_rss_kb=1797280 secs=2 run=016-LIAPI

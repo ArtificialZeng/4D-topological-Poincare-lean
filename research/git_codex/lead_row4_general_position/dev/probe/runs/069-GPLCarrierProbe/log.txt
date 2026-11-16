@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLCarrierProbe.lean:13:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLCarrierProbe.lean:35:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  Continuous[instTopologicalSpaceProd, _]
+    (Function.comp.{u_1 + 1, 1, 1} (fun p => (H p.1) p.2) fun x => (x.1, M.into x.2))
+but is expected to have type
+  Continuous[instTopologicalSpaceProd, _] (Function.comp.{u_1 + 1, u_1 + 1, 1} ⇑M.into fun p => (k p.1) p.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLCarrierProbe.lean:38:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  Continuous[instTopologicalSpaceProd, _]
+    (Function.comp.{u_1 + 1, 1, 1} (fun p => (H p.1).symm p.2) fun x => (x.1, M.into x.2))
+but is expected to have type
+  Continuous[instTopologicalSpaceProd, _] (Function.comp.{u_1 + 1, u_1 + 1, 1} ⇑M.into fun p => (k p.1).symm p.2)
+
+exit=1 killed=None peak_rss_kb=4096352 secs=11 run=069-GPLCarrierProbe

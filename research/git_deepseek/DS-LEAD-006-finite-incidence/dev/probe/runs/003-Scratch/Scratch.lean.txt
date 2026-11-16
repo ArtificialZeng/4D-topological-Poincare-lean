@@ -1,0 +1,9 @@
+import R34IntersectionDefs
+set_option autoImplicit false
+open scoped ContinuousMap
+open Poincare4D.Thm51Rows34.R2
+
+#check fun {A B X : Type*} (f : A → X) (g : B → X) => Fintype.card {p : A × B | f p.1 = g p.2}
+
+example {A B X : Type*} (f : A → X) (g : B → X) : ℕ :=
+  Fintype.card {p : A × B | f p.1 = g p.2}

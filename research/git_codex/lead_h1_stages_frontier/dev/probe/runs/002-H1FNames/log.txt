@@ -1,0 +1,73 @@
+Topology.IsClosedEmbedding.isClosed_iff_image_isClosed.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [TopologicalSpace X] [TopologicalSpace Y] (hf : IsClosedEmbedding f) {s : Set X} : IsClosed s ↔ IsClosed (f '' s)
+Topology.IsClosedEmbedding.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsClosedEmbedding f) : IsClosedMap f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.connectedComponentIn`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:10:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.preimage`
+IsPreconnected.image.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  (H : IsPreconnected s) (f : α → β) (hf : ContinuousOn f s) : IsPreconnected (f '' s)
+Homeomorph.locallyConnectedSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [i : LocallyConnectedSpace Y] (h : X ≃ₜ Y) : LocallyConnectedSpace X
+Homeomorph.locallyPathConnectedSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [LocallyPathConnectedSpace X] (h : X ≃ₜ Y) : LocallyPathConnectedSpace Y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:14:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.preconnectedSpace`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.preconnectedSpace_iff`
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofEmbedding`
+isClosed_induced_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} [t : TopologicalSpace β] {s : Set α} {f : α → β} :
+  IsClosed[induced f t] s ↔ ∃ t_1, IsClosed t_1 ∧ f ⁻¹' t_1 = s
+IsClosed.preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) {t : Set Y} (h : IsClosed t) : IsClosed (f ⁻¹' t)
+connectedComponentIn_eq_image.{u} {α : Type u} [TopologicalSpace α] {F : Set α} {x : α} (h : x ∈ F) :
+  connectedComponentIn F x = Subtype.val '' connectedComponent ⟨x, h⟩
+IsPreconnected.subset_connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] {s : Set α} {x : α} {F : Set α}
+  (hs : IsPreconnected s) (hxs : x ∈ s) (hsF : s ⊆ F) : s ⊆ connectedComponentIn F x
+Poincare4D.ProperCobordism.bottom.{u} {X : Type u} [TopologicalSpace X] (U : Set X) : C(X, ↑(CappedCylinder U))
+Poincare4D.ProperCobordism.top.{u} {X : Type u} [TopologicalSpace X] (U : Set X) : C(↑U, ↑(CappedCylinder U))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ProperCobordism.bottom_injective`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_stages_frontier/dev/probe/H1FNames.lean:25:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ProperCobordism.top_injective`
+structure Poincare4D.CountableBufferedAttachments.MorseInputs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] (U : Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ) : Type
+number of parameters: 7
+fields:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.level : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.buffer : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.lower : ∀ (n : ℕ), self.level n < self.buffer n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.upper : ∀ (n : ℕ), self.buffer n < self.level (n + 1)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.cofinal : ∀ (c : ℝ), ∃ n, c < self.level n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.neighborhood : Set ↑(CappedCylinder ↑U)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.family : (n : ℕ) →
+      ProperJointHandles.JointFamily U g f₀ f₁ (self.buffer n) (self.level (n + 1)) self.neighborhood
+  Poincare4D.CountableBufferedAttachments.MorseInputs.ends : ∀ (n : ℕ),
+      HCAllStrataCriticalValueContract.RegularEndpoints
+  Poincare4D.CountableBufferedAttachments.MorseInputs.regular : ∀ (n : ℕ) (x : ↑(CappedCylinder ↑U)),
+      g x ∈ Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.bottom_regular : ∀ (n : ℕ) (x : P),
+      f₀ x ∈ Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.top_regular : ∀ (n : ℕ) (x : ↥U),
+      f₁ x ∈ Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x
+constructor:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} (level buffer : ℕ → ℝ)
+    (lower : ∀ (n : ℕ), level n < buffer n) (upper : ∀ (n : ℕ), buffer n < level (n + 1))
+    (cofinal : ∀ (c : ℝ), ∃ n, c < level n) (neighborhood : Set ↑(CappedCylinder ↑U))
+    (family : (n : ℕ) → ProperJointHandles.JointFamily U g f₀ f₁ (buffer n) (level (n + 1)) neighborhood)
+    (ends : ∀ (n : ℕ), HCAllStrataCriticalValueContract.RegularEndpoints)
+    (regular :
+      ∀ (n : ℕ) (x : ↑(CappedCylinder ↑U)),
+        g x ∈ Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x)
+    (bottom_regular :
+      ∀ (n : ℕ) (x : P),
+        f₀ x ∈ Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x)
+    (top_regular :
+      ∀ (n : ℕ) (x : ↥U),
+        f₁ x ∈ Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x) :
+    CountableBufferedAttachments.MorseInputs U g f₀ f₁
+
+exit=1 killed=None peak_rss_kb=4121216 secs=7 run=002-H1FNames

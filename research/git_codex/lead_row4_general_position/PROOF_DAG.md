@@ -1,52 +1,87 @@
-# GPL proof DAG — local author results, original theorem INCOMPLETE
+# Continuation 6 DAG -- global existence is still OPEN
 
-Frozen names: `Poincare4D.GPL.*` in `GPLStatements`. No row-4 leaf is closed.
-Sizes below count anticipated NEW Lean proof lines, not total imported work.
+Claude leads. Previous accepted modules and both freezes are unchanged.
 
-```text
-GP-a difference-map differentiability / dimH image bound (existing)
-    └─ family: dimH bad union ≤3, one arbitrarily small good vector (existing)
-         └─ translationAvoidanceTarget_holds (PROVED here)
-              └─ freeLoopAvoidanceTarget_holds (PROVED here)
-
-GP-a + compact shell separation + smooth cutoff isotopy (existing supplier)
-    └─ supportedAvoidanceTarget (OPEN HERE: supplier import blocked)
-         └─ loopAvoidanceTarget (OPEN: based, protected-neighbourhood version)
-              └─ native chart subdivision and finite-cover induction (OPEN)
-                   └─ loop part of B4b / B8c / B9 / B10 (OPEN)
-
-relative smoothing of null homotopies (OPEN)
-    └─ relative immersion / finite self-crossings production (OPEN)
-relative Sard for a 4-dimensional difference map (OPEN)
-    └─ diskTransversalityTarget (OPEN coordinate interface)
-         └─ avoid singular values + R2 chart/finite-ledger bridge (OPEN)
-              └─ disk parts A9.4 / B4a / B4b / B8c / B9 / B10 (OPEN)
+```
+accepted local disk/cutoff/Sard/stability results
+  |
+  +-- GPLPaste [COMPILED]
+  |    arbitrary ambient chart extension with compact common support
+  |    joint continuity AND joint smoothness in every chart, both directions
+  |    identity/stationarity, regular-locus and chart-smallness transport
+  |    compact chart-inverse modulus for ambient-metric smallness
+  |
+  +-- GPLTransport [COMPILED]
+  |    slice smoothness + genuine coordinate local inverse
+  |    -> DERIVED native ImmersedSurface with exactly the same source charts
+  |
+  +-- GPLCarrier [COMPILED]
+  |    Geometry -> ambient T2
+  |    ambient family -> joint native lift and joint inverse
+  |    -> native identity/stationarity from original embedding
+  |
+  +-- GPLUpdate [COMPILED suppliers]
+  |    smooth extension near compact sets
+  |    tube lemma -> uniform parameter control
+  |    -> actual uniform C1 slice control near {0} x K
+  |    (smoothness only near the compact fibre suffices)
+  |
+  +-- accepted finite incidence enumeration [GPLIncidence local restatement]
+  |
+  +-- actual Problem-piece refinement and local improvement [OPEN]
+       simultaneous obstacle branches, admissible support, prepared set,
+       updated coordinate extensions and old-pair stability budgets
+       -> GPLInduct finite-cover construction [OPEN]
+       -> compact native isolated incidences + enumeration [not assembled]
+       -> globalDiskTransversalityTarget_holds [NOT PROVED]
 ```
 
-## Leaves and suitable proof budgets
+## What is now discharged
 
-| Node | Status | Size | Weaker prover suitability |
-|---|---|---|---|
-| union disjointness from pairwise disjointness | PROVED | 8 lines | Yes, set membership only |
-| countable translation avoidance of unions, uniform dimH bound | PROVED | 9 lines | Yes, once GP-a is available |
-| continuous free loop homotopy, closed ends and displacement | PROVED | 25 lines | Yes, topology and norm estimates |
-| extract all-time compact support / fixed-neighbourhood control from GP-b | OPEN; missing transitive olean | 80–160 estimated | Yes after the supplier is loadable; no original geometry |
-| based loop specialization | OPEN | 40–80 estimated | Yes after preceding node |
-| scalar cutoff/point vs disk avoidance | Existing techniques; not implemented here | 100–250 estimated | Suitable with frozen explicit parameter data |
-| explicit chart-coordinate/R2 ledger bridge | OPEN | 150–350 given geometric inputs | Experienced Lean prover; ensure same oriented chart and regular loci |
-| native continuous loops → finite smooth chart pieces | OPEN | No bounded plan yet | No; needs exact stage geometry and approximation interface |
-| finite chart COVER induction | OPEN | No bounded plan yet | No; preserve earlier avoidance and fixed collars quantitatively |
-| relative Sard/critical values, dimension 4→4 | OPEN | No credible ≤400-line plan from supplied library | No; strict dimH avoidance is insufficient |
-| relative immersed disk production from null homotopy | OPEN | No bounded plan | No; cannot be achieved by ambient isotopy of an arbitrary map |
-| cap pairing / Whitney boundary normal data / framing / Norman trick | OPEN, outside this scope | Unbounded here | No; these remain consumer-specific geometry |
+G1 has actual pasted families, not an assumed global producer. G2 has an actual
+native immersion constructor: regularity, smoothness and rank are derived.
+G3 has the global-extension and uniform local-C1 analytic ingredients, not yet
+a theorem updating every field of the frozen Window/Piece data after a move.
+G4 remains open. No conditional one-step producer is used to claim the goal.
 
-## Exact stopping reason
+The original chart goals remain closed and the global specification remains
+frozen/nonvacuous. No native row-4 leaf or original theorem is closed.
 
-The only attempted GP-b import failed in probe 003 because the read-only
-environment resolves a transitive `Perturbation` module to a missing object.
-No environment repair was authorized. Restoring a compatible supplier object
-is the lead's environment task; it is not a mathematical assumption.
-Even after that repair the disk route still lacks a relative regular-value
-theorem and relative smoothing/immersion. The coordinate disk target does not
-pretend to be the full manifold or native row-4 target. Proofs here use no open
-target as an assumption. No new dispatch or priority decision is made.
+## Consumers
+
+| Row-4 leaf | New supplier available | Remaining original work |
+|---|---|---|
+| A9.4 / Row3WhitneyDual.intersections | arbitrary ambient chart pasting and SAME-source native immersion transport; enumeration available | actual compact surgery-sphere/core chart data, local-improvement/cover induction, finite native incidence proof, paired cap signs and group labels |
+| B4a lemma31MovesTarget | jointly continuous track in SAME X; properness can be preserved by native homeomorphisms; source charts retained | immersed Whitney filling with boundary-normal/framing data, regular-interior/collar formulation where boundary arcs coincide, actual moves and diagonal duals |
+| B8c collarCorrectionTarget | supported native chart families and native immersion transport while fixing the given protected region | choose actual annular/end-collar supports and chart pieces, complete finite induction, preserve geometric dual conditions |
+
+## Smallness and stability
+
+The frozen ChartSmall is EXISTENTIAL in the finite atlas, not a bound in every
+chart. PastedFamily.chart_small uses the chart of the move; PastedFamily.symm
+provides the inverse case. Chart inverse uniform continuity controls the
+ambient metric on the fixed compact support. This does not yet prove chart
+smallness after several moves in different charts. That requires a uniform
+finite-atlas/compact-support constant, then summable ambient displacement.
+A precise 40-70-line helper for it is stated in REPORT.md.
+
+Artificial refinement disks also need care: diskTransversalityTarget has a
+boundary-image-in-F premise that an arbitrary patch does not automatically
+satisfy. Use the accepted underlying cutoff-transversality helper on arbitrary
+parameter subsets, or prove boundary preparation first; do not strengthen the
+global target with a new assumed preparation certificate.
+
+Do not protect all earlier ambient IMAGE pieces solely because one branch is
+already transverse: another branch at the same image may be tangent. Preserve
+previous parameter-pair sets by the proved C1 bounds while allowing movement.
+
+## Boundedness
+
+All new source modules are <=300 lines; exact counts and hashes are in
+VERIFICATION5.json. GPLPaste imports the existing compatible generic C0 support
+extension; its base gluing uses ContinuousOn.union_of_isOpen. Our joint proof
+uses continuous_iff_continuousAt and ContinuousAt.congr_of_eventuallyEq.
+No incompatible CutoffIsotopy module is imported. GPLTransport's local rank
+helper from the previous report is now proved, not a future task.
+
+Previous DAG retained as PROOF_DAG.continuation5.md. No new dispatch made.

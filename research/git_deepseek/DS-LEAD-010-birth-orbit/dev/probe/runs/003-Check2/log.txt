@@ -1,0 +1,8 @@
+Real.hasDerivAt_exp (x : ℝ) : HasDerivAt Real.exp (Real.exp x) x
+HasDerivAt.div.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c d : 𝕜 → 𝕜'} {c' d' : 𝕜'} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) (hx : d x ≠ 0) :
+  HasDerivAt (c / d) ((c' * d x - c x * d') / d x ^ 2) x
+Real.tendsto_exp_atBot : Tendsto Real.exp atBot (𝓝 0)
+Real.tendsto_exp_atTop : Tendsto Real.exp atTop atTop
+
+exit=0 killed=None peak_rss_kb=0 secs=3 run=003-Check2

@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:32:94: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  e - f ≥ 1
+  d ≥ 0
+  d - e ≥ 1
+  d - f ≥ 1
+  b ≥ 0
+  b - d ≤ 0
+where
+ b := ↑↑j.castSucc
+ d := ↑m
+ e := ↑↑j
+ f := ↑↑i
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:32:18: error: unsolved goals
+case slide
+n m : ℕ
+A : Matrix (Fin n) (Fin (m + 1)) ℤ
+a : Fin n
+i j : Fin m
+h : i ≠ j
+c : ℤ
+⊢ Fin.last m = j.castSucc → A a j.castSucc + c * A a i.castSucc = A a (Fin.last m)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:33:90: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ 0
+where
+ b := ↑↑i.castSucc
+ c := ↑m
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:33:13: error: unsolved goals
+case negate
+n m : ℕ
+A : Matrix (Fin n) (Fin (m + 1)) ℤ
+a : Fin n
+i : Fin m
+⊢ Fin.last m = i.castSucc → -A a (Fin.last m) = A a (Fin.last m)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:34:13: error: unsolved goals
+case swap
+n m : ℕ
+A : Matrix (Fin n) (Fin (m + 1)) ℤ
+a : Fin n
+i j : Fin m
+⊢ A a ((Equiv.swap i.castSucc j.castSucc) (Fin.last m)) = A a (Fin.last m)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_c2_algebra/dev/probe/C2ALift.lean:35:4: error: unexpected identifier; expected command
+
+exit=1 killed=None peak_rss_kb=1795920 secs=2 run=014-C2ALift

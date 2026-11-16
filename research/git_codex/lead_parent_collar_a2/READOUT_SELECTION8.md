@@ -1,0 +1,21 @@
+# Exact remaining image tests after restart
+
+The accepted cone and core inverses and the new local inverse are not inverses of the whole pieceMap: each applies to its own pinned formula. No global pieceMap preimage is selected. The following missing tests must be proved before a finite image-based classifier can be certified.
+
+1. Outside global inverse: the new outsidePolarReadout recovers exactly (-Im x, gamma(2-2 Re x, Re zeta), normalAngle). outsideAmbientReadout gives a left inverse on each accepted OutsideInverse.U. Missing: uniqueness when two source points of the extended outside strip belong to different such U. pcollA3OutsideTarget_holds supplies local domains, not global strip injectivity. The earlier parentCoord_injOn theorem has transverse radius delta, while the actual map uses norm zeta < delta+epsilon. It cannot be applied to the annulus without a new argument.
+
+2. Cone/local interfaces: use recovered local phase as the image test wherever a cone value lies in the local chart. For left cone values it must stay below eta; for right cone values it must stay above 1/2-eta. PCA2ConeOrder proves the relevant positive-sign radial-phase inequality when jWeightR=0. The active blend and negative sign remain open. The new cutoff bound jCut eta X <= 4(eta-X)/eta and the actual profile estimate lambda(norm zeta)<=epsilon/4 are available to control the cutoff perturbation quantitatively.
+
+3. Cone/outside interfaces: a certified cone inverse has a closed-parent box domain, but its global extension by invFunOn has no inverse law outside the actual polar image. The classifier must verify its actual candidate domain and pinned forward formula. Uniqueness against the far outside strip remains to be proved; cone box injectivity alone does not imply this.
+
+4. Core/noncore collisions: the core readout is normalized and exact on the attaching torus. Candidate selection must exclude a noncore point from another piece producing a core value. The boundary law excludes negative-depth points from that value, but the zero-depth extended annulus still needs an argument within the injection proof. Off-tubes is assigned to the other worker and is not redefined here.
+
+Actual local/outside separation is now proved: both local realization radii are strictly below portRadius, and cell_ne_lower excludes every outside-inclusion point. The two cones are separated by the accepted opposite-port result. No assertion that the full cReg is disjoint from the local/outside chart ranges is used.
+
+Embedding: the accepted per-window criterion is correct for width 1/2. Still missing are continuity of the actual finite piecewise map, continuity of the lifted inverse through the interfaces and closed core, and relative openness of the actual window images. The polar/block chart alone does not establish those properties for the full parameterization.
+
+No genuine away-from-endpoint collision has been found or certified. The diagnostic local inverse ordering sample from continuation 6 is evidence only and does not discharge these tests. FundamentalInjectivityProduced and EmbProduced remain open, and the requested MainS5 theorem with only hJ,hT,hS is not established.
+
+Update: PCA2ConeLocalTest now upgrades the positive zero-weight radial inequality to actual block-level cone/local exclusion, with no extra port-membership hypothesis. The active positive blend and negative-sign cases are still missing.
+
+Possible outside-strip argument, not yet formalized: split the outside arc at t=1/2 using reflection gamma(1-t,u)=-conj(gamma(t,u)) and the sign of Re gamma. On 0<=t<=1/2 use polar radius rho and argument theta about center 1. A sufficient test is rho strictly increasing in t and nonincreasing in u, while theta is nondecreasing in t and strictly increasing in u. Equal rho would force the opposite u ordering from equal theta, hence injection. The derivative signs still require proof from the explicit formula. The diagnostic check_gamma8.py samples these signs and the near-endpoint bound norm(gamma(t,u)-gamma(0,u))<=2|t|; its largest near-endpoint ratio is .7685199699404814 over 33024 samples. Derivative violations of order 1e-9 occur only as endpoint finite-difference noise; this is not a proof of the signs or of injection.

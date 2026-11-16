@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2R3Exterior.lean:15:62: error(lean.invalidField): Invalid field `continuousWithinAt`: The environment does not contain `Function.continuousWithinAt`, so it is not possible to project the field `continuousWithinAt` from an expression
+  Filter.Tendsto.smul
+    (Filter.Tendsto.mul (Filter.Tendsto.max continuousAt_const (ContinuousAt.norm continuousAt_id))
+      (ContinuousAt.inv₀ (ContinuousAt.norm continuousAt_id) hn))
+    continuousAt_id
+of type
+  ∀ ⦃U : Set E⦄,
+    U ∈ 𝓝 ((max ((fun x => ?m.82) x) ((fun x => ‖id x‖) x) * (fun x => ‖id x‖)⁻¹ x) • id x) →
+      U ∈ Filter.map (fun x => (max ?m.82 ‖id x‖ * (fun x => ‖id x‖)⁻¹ x) • id x) (𝓝 x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i2_geometry/dev/probe/H1I2R3Exterior.lean:26:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖f y‖
+in the target expression
+  f y ∈ {x | r ≤ ‖x‖}
+
+case mp
+E : Type u
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+hd : 1 < Module.rank ℝ E
+r : ℝ
+hr : 0 < r
+f : E → E := fun x => (max r ‖x‖ * ‖x‖⁻¹) • x
+hf : ContinuousOn f {0}ᶜ
+hnorm : ∀ (x : E), x ≠ 0 → ‖f x‖ = max r ‖x‖
+y : E
+hy : y ∈ {0}ᶜ
+⊢ f y ∈ {x | r ≤ ‖x‖}
+
+exit=1 killed=None peak_rss_kb=2227184 secs=2 run=068-H1I2R3Exterior

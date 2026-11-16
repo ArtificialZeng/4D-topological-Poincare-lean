@@ -1,0 +1,97 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2GammaPort10.lean:33:4: error: 'change' tactic failed, pattern
+  (-B / 4 * Real.sin (u / 2)) ^ 2 + (C / 4 * Real.cos (u / 2)) ^ 2 ≤ (C / 4) ^ 2
+is not definitionally equal to target
+  Complex.normSq z ≤ (C / 4) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2GammaPort10.lean:45:38: error: Application type mismatch: The argument
+  sq_nonneg ?m.1311
+has type
+  0 ≤ ?m.1311 ^ 2
+but is expected to have type
+  0 ≤ -4
+in the application
+  abs_of_nonneg (sq_nonneg ?m.1311)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2GammaPort10.lean:51:61: error: unsolved goals
+case a
+a u : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1 / 64
+hu : |u| ≤ 1 / 16
+B : ℝ := 1 - 3 * a - 15 * a ^ 2 - 10 * a ^ 3
+C : ℝ := 1 - 3 * a - 3 * a ^ 2
+h2 : a ^ 2 ≤ (1 / 64) ^ 2
+h3 : a ^ 3 ≤ (1 / 64) ^ 3
+h3' : a ^ 3 ≤ a ^ 2 / 64
+h4 : a ^ 4 ≤ a ^ 2 / 4096
+h2' : a ^ 2 ≤ a / 64
+hB : 0 ≤ B
+hBC : B ≤ C
+hC : 0 ≤ C
+hC1 : C ≤ 1
+hBCsq : B ^ 2 ≤ C ^ 2
+z : ℂ := { re := -B / 4 * Real.sin (u / 2), im := C / 4 * Real.cos (u / 2) }
+hz : ‖z‖ ≤ C / 4
+e : ℂ := { re := -6 * a ^ 2 - 4 * a ^ 3, im := -4 * u * (a + a ^ 2) ^ 2 }
+hA : |e.re| ≤ 7 * a ^ 2
+hH : (a + a ^ 2) ^ 2 ≤ 2 * a ^ 2
+hI : |e.im| ≤ a ^ 2
+he : ‖e‖ ≤ 8 * a ^ 2
+⊢ a * (Complex.sin (↑u * (1 / 2))).re * (3 / 4) + a * (Complex.cos (↑u * (1 / 2))).im * (3 / 4) - a ^ 2 * 6 +
+                  a ^ 2 * (Complex.sin (↑u * (1 / 2))).re * (15 / 4) +
+                a ^ 2 * (Complex.cos (↑u * (1 / 2))).im * (3 / 4) -
+              a ^ 3 * 4 +
+            a ^ 3 * (Complex.sin (↑u * (1 / 2))).re * (5 / 2) +
+          (Complex.sin (↑u * (1 / 2))).re * (-1 / 4) +
+        u * (↑a ^ 2 + ↑a ^ 3 * 2 + ↑a ^ 4).im * 4 +
+      (Complex.cos (↑u * (1 / 2))).im * (-1 / 4) =
+    a * Real.sin (u * (1 / 2)) * (3 / 4) - a ^ 2 * 6 + a ^ 2 * Real.sin (u * (1 / 2)) * (15 / 4) - a ^ 3 * 4 +
+        a ^ 3 * Real.sin (u * (1 / 2)) * (5 / 2) +
+      Real.sin (u * (1 / 2)) * (-1 / 4)
+
+case a
+a u : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1 / 64
+hu : |u| ≤ 1 / 16
+B : ℝ := 1 - 3 * a - 15 * a ^ 2 - 10 * a ^ 3
+C : ℝ := 1 - 3 * a - 3 * a ^ 2
+h2 : a ^ 2 ≤ (1 / 64) ^ 2
+h3 : a ^ 3 ≤ (1 / 64) ^ 3
+h3' : a ^ 3 ≤ a ^ 2 / 64
+h4 : a ^ 4 ≤ a ^ 2 / 4096
+h2' : a ^ 2 ≤ a / 64
+hB : 0 ≤ B
+hBC : B ≤ C
+hC : 0 ≤ C
+hC1 : C ≤ 1
+hBCsq : B ^ 2 ≤ C ^ 2
+z : ℂ := { re := -B / 4 * Real.sin (u / 2), im := C / 4 * Real.cos (u / 2) }
+hz : ‖z‖ ≤ C / 4
+e : ℂ := { re := -6 * a ^ 2 - 4 * a ^ 3, im := -4 * u * (a + a ^ 2) ^ 2 }
+hA : |e.re| ≤ 7 * a ^ 2
+hH : (a + a ^ 2) ^ 2 ≤ 2 * a ^ 2
+hI : |e.im| ≤ a ^ 2
+he : ‖e‖ ≤ 8 * a ^ 2
+⊢ a * (Complex.sin (↑u * (1 / 2))).im * (3 / 4) + a * (Complex.cos (↑u * (1 / 2))).re * (-3 / 4) +
+                a ^ 2 * (Complex.sin (↑u * (1 / 2))).im * (15 / 4) +
+              a ^ 2 * (Complex.cos (↑u * (1 / 2))).re * (-3 / 4) +
+            a ^ 3 * (Complex.sin (↑u * (1 / 2))).im * (5 / 2) +
+          (Complex.sin (↑u * (1 / 2))).im * (-1 / 4) +
+        (Complex.cos (↑u * (1 / 2))).re * (1 / 4) -
+      u * (↑a ^ 2 + ↑a ^ 3 * 2 + ↑a ^ 4).re * 4 =
+    a * Real.cos (u * (1 / 2)) * (-3 / 4) - a ^ 2 * u * 4 + a ^ 2 * Real.cos (u * (1 / 2)) * (-3 / 4) - a ^ 3 * u * 8 -
+        a ^ 4 * u * 4 +
+      Real.cos (u * (1 / 2)) * (1 / 4)
+
+exit=1 killed=None peak_rss_kb=4153760 secs=12 run=129-PCA2GammaPort10

@@ -1,0 +1,98 @@
+Real.hasDerivAt_exp (x : ℝ) : HasDerivAt Real.exp (Real.exp x) x
+Real.tendsto_exp_atTop : Tendsto Real.exp atTop atTop
+Real.tendsto_exp_atBot : Tendsto Real.exp atBot (𝓝 0)
+Real.tendsto_exp_neg_atTop_nhds_zero : Tendsto (fun x => Real.exp (-x)) atTop (𝓝 0)
+Real.exp_pos (x : ℝ) : 0 < Real.exp x
+Real.exp_ne_zero (x : ℝ) : Real.exp x ≠ 0
+Real.exp_add (x y : ℝ) : Real.exp (x + y) = Real.exp x * Real.exp y
+Real.exp_neg (x : ℝ) : Real.exp (-x) = (Real.exp x)⁻¹
+HasDerivAt.div.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c d : 𝕜 → 𝕜'} {c' d' : 𝕜'} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) (hx : d x ≠ 0) :
+  HasDerivAt (c / d) ((c' * d x - c x * d') / d x ^ 2) x
+HasDerivAt.mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {c d : 𝕜 → 𝔸} {c' d' : 𝔸} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) :
+  HasDerivAt (c * d) (c' * d x + c x * d') x
+HasDerivAt.sub.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f g : 𝕜 → F} {f' g' : F} {x : 𝕜} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) : HasDerivAt (f - g) (f' - g') x
+HasDerivAt.add.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f g : 𝕜 → F} {f' g' : F} {x : 𝕜} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) : HasDerivAt (f + g) (f' + g') x
+HasDerivAt.const_mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸) (hd : HasDerivAt d d' x) : HasDerivAt (fun y => c * d y) (c * d') x
+HasDerivAt.comp.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'} (hh₂ : HasDerivAt h₂ h₂' (h x))
+  (hh : HasDerivAt h h' x) : HasDerivAt (h₂ ∘ h) (h₂' * h') x
+hasDerivAt_const.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  (x : 𝕜) (c : F) : HasDerivAt (fun x => c) 0 x
+hasDerivAt_id.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : HasDerivAt id 1 x
+hasDerivAt_neg.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : HasDerivAt Neg.neg (-1) x
+ContinuousAt.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  [ContinuousMul G₀] {f g : α → G₀} [TopologicalSpace α] {a : α} (hf : ContinuousAt f a) (hg : ContinuousAt g a)
+  (h₀ : g a ≠ 0) : ContinuousAt (f / g) a
+Filter.Tendsto.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀]
+  [ContinuousInv₀ G₀] [ContinuousMul G₀] {f g : α → G₀} {l : Filter α} {a b : G₀} (hf : Tendsto f l (𝓝 a))
+  (hg : Tendsto g l (𝓝 b)) (hy : b ≠ 0) : Tendsto (f / g) l (𝓝 (a / b))
+Filter.Tendsto.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀]
+  [ContinuousInv₀ G₀] [ContinuousMul G₀] {f g : α → G₀} {l : Filter α} {a b : G₀} (hf : Tendsto f l (𝓝 a))
+  (hg : Tendsto g l (𝓝 b)) (hy : b ≠ 0) : Tendsto (f / g) l (𝓝 (a / b))
+tendsto_inv_atTop_zero.{u_1} {𝕜 : Type u_1} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜] : Tendsto (fun r => r⁻¹) atTop (𝓝 0)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:34:7: error(lean.unknownIdentifier): Unknown identifier `tendsto_one_div_atTop_nhds_zero`
+tendsto_const_nhds.{u, u_1} {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {f : Filter α} :
+  Tendsto (fun x_1 => x) f (𝓝 x)
+Filter.Tendsto.const_mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M]
+  {α : Type u_2} {f : α → M} {x : Filter α} {a : M} (b : M) (hf : Tendsto f x (𝓝 a)) :
+  Tendsto (fun x => b * f x) x (𝓝 (b * a))
+Filter.Tendsto.neg.{u_1, u_2} {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Neg G] [ContinuousNeg G] {f : α → G}
+  {l : Filter α} {y : G} (h : Tendsto f l (𝓝 y)) : Tendsto (fun x => -f x) l (𝓝 (-y))
+Filter.Tendsto.inv₀.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [Zero G₀] [Inv G₀] [TopologicalSpace G₀]
+  [ContinuousInv₀ G₀] {l : Filter α} {f : α → G₀} {a : G₀} (hf : Tendsto f l (𝓝 a)) (ha : a ≠ 0) :
+  Tendsto (fun x => (f x)⁻¹) l (𝓝 a⁻¹)
+Filter.Tendsto.inv.{u_1, u_2} {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Inv G] [ContinuousInv G] {f : α → G}
+  {l : Filter α} {y : G} (h : Tendsto f l (𝓝 y)) : Tendsto (fun x => (f x)⁻¹) l (𝓝 y⁻¹)
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+Filter.Tendsto.comp.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : α → β} {g : β → γ} {x : Filter α}
+  {y : Filter β} {z : Filter γ} (hg : Tendsto g y z) (hf : Tendsto f x y) : Tendsto (g ∘ f) x z
+tendsto_pi_nhds.{v, u_2, u_3} {Y : Type v} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)]
+  {f : Y → (i : ι) → A i} {g : (i : ι) → A i} {u : Filter Y} :
+  Tendsto f u (𝓝 g) ↔ ∀ (x : ι), Tendsto (fun i => f i x) u (𝓝 (g x))
+HasDerivAt.congr_deriv.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' g' : F} {x : 𝕜} (h : HasDerivAt f f' x) (h' : f' = g') : HasDerivAt f g' x
+HasDerivAt.congr_of_eventuallyEq.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) (h₁ : f₁ =ᶠ[𝓝 x] f) : HasDerivAt f₁ f' x
+hasDerivAt_pi.{u, u_1, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {ι : Type u_1} {E' : ι → Type u_2}
+  [(i : ι) → NormedAddCommGroup (E' i)] [(i : ι) → NormedSpace 𝕜 (E' i)] {φ : 𝕜 → (i : ι) → E' i}
+  {φ' : (i : ι) → E' i} : HasDerivAt φ φ' x ↔ ∀ (i : ι), HasDerivAt (fun x => φ x i) (φ' i) x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-LEAD-010-birth-orbit/dev/probe/Check.lean:47:7: error(lean.unknownIdentifier): Unknown identifier `tendsto_nhds_iff`
+Continuous.tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) (x : X) : Tendsto f (𝓝 x) (𝓝 (f x))
+continuous_pi.{u, u_2, u_3} {X : Type u} {ι : Type u_2} {A : ι → Type u_3} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} (h : ∀ (i : ι), Continuous fun a => f a i) :
+  Continuous f
+continuous_apply.{u_2, u_3} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)] (i : ι) :
+  Continuous fun p => p i
+continuous_const.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {y : Y} :
+  Continuous fun x => y
+Filter.tendsto_atTop_atTop_of_monotone.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Preorder α] [Preorder β] {f : α → β}
+  (hf : Monotone f) (h : ∀ (b : β), ∃ a, b ≤ f a) : Tendsto f atTop atTop
+Filter.tendsto_neg_atTop_atBot.{u_2} {G : Type u_2} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G] :
+  Tendsto Neg.neg atTop atBot
+Filter.tendsto_neg_atBot_atTop.{u_2} {G : Type u_2} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G] :
+  Tendsto Neg.neg atBot atTop
+Filter.tendsto_id.{u_1} {α : Type u_1} {x : Filter α} : Tendsto id x x
+Filter.Tendsto.const_mul_atTop.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Semifield α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => r * f x) l atTop
+Filter.Tendsto.const_mul_atBot.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Field α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Tendsto f l atBot) :
+  Tendsto (fun x => r * f x) l atBot
+Filter.Tendsto.const_mul_atTop.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Semifield α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => r * f x) l atTop
+Monotone.tendsto_atTop_atTop.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Preorder α] [Preorder β] {f : α → β}
+  (hf : Monotone f) (h : ∀ (b : β), ∃ a, b ≤ f a) : Tendsto f atTop atTop
+Real.exp_monotone : Monotone Real.exp
+
+exit=1 killed=None peak_rss_kb=0 secs=5 run=002-Check

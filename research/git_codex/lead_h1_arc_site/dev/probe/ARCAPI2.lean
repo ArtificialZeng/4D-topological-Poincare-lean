@@ -1,0 +1,14 @@
+import ARCReach
+#check Module.finrank_eq_rank
+#check Module.finrank_lt_iff_rank_lt
+#check Module.finrank_lt_iff_rank_lt'
+#check HasFDerivAt.comp_hasDerivAt
+#check HasDerivAt.scomp
+#check IsOpen.mem_nhds
+#check Continuous.tendsto
+#check HasFDerivAt.unique
+#check smul_right_injective
+#check smul_left_injective
+#check smul_eq_zero
+#check ContDiff.differentiable
+#check Eventually.exists_forall_of_atTop

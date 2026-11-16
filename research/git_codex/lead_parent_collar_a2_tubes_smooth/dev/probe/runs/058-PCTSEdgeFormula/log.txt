@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeFormula.lean:56:4: error: unsolved goals
+case true
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+τ₀ : ℝ
+q : Ambient
+hp : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hn : q.1.im < 0
+hη : 0 < T.coordinates.η
+hcap : T.coordinates.η ≤ 1 / 128
+hq : q ∈ outsideEdge true (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε T.coordinates.η τ₀
+hlo : -5 * T.coordinates.η / 4 < jSide true * (q.1.re - jTau true)
+hhi : jSide true * (q.1.re - jTau true) < -3 * T.coordinates.η / 4
+hpl : q + jLift true ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hnl : (q + jLift true).1.im < 0
+ht : 1 / 2 < (q + jLift true).1.re ∧ (q + jLift true).1.re < 1
+hd : parentCoord sign k (q + jLift true) ∈ FiniteNormalGerms.outsideSource n
+he :
+  pieceMap T.coordinates N (q + jLift true) =
+    FiniteNormalGerms.outsideChart sign ⟨parentCoord sign k (q + jLift true), hd⟩
+⊢ pieceMap T.coordinates N (q + (0, 0)) = pieceMap T.coordinates N q
+
+exit=1 killed=None peak_rss_kb=4165696 secs=15 run=058-PCTSEdgeFormula

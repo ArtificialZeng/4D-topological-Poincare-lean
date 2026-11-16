@@ -1,3 +1,33 @@
+# Current correction — continuation 4, 2026-11-16
+
+GPLDisk-001 proves the exact frozen diskTransversalityTarget. Together with
+the accepted earlier modules, all five frozen GPL targets now have proofs.
+The proof treats the transition region by localized Sard for the cutoff-
+normalized difference map; no C¹ stability margin or new hypothesis is used.
+Compact support is disjoint F and fixes an open neighbourhood of F in both
+directions at every time. Finite ALL-incidence sets follow from the accepted
+inverse-function/compactness lemma. See PLAN4.md and the current REPORT/DAG.
+The original native row-4 geometry and original theorem remain INCOMPLETE.
+All older status paragraphs below are historical; no frozen Lean file changed.
+
+---
+
+# Current correction — continuation 3, 2026-11-16
+
+The historical specification below is retained as design provenance.
+Equal-dimension Sard IS in Mathlib.MeasureTheory.Function.Jacobian; the lead
+identified it and GPLRegular is now accepted by AcceptGPLRegular. The claim
+below that no such theorem was available is superseded.
+GPLSupported-001 proves the exact frozen supportedAvoidanceTarget and based-
+relative loopAvoidanceTarget, with no GP-b import or environment change.
+Native inverse-function/implicit-function machinery supplies joint smoothness
+and explicit norm(v)<1/(L+1); ψ is one near the compact piece and compactly
+supported inside the chosen chart ball. See current PROOF_DAG.md and REPORT.md.
+The fully relative disk target and native multi-chart consumer applications
+remain OPEN. No frozen Lean statement was changed.
+
+---
+
 # GPL specification — LEAD-CX-GP-DESIGN
 
 2026-11-14. Claude leads. This scope changes no row-4 statement. The original

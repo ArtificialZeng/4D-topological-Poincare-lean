@@ -1,0 +1,76 @@
+malRadius GlobalSelfPlumbing.portRadius),
+    pieceMap P N q = localPoint sign k P.lam q h
+Poincare4D.ParentCollarLead.PCA2.pieceMap_outside_formula {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+  (P : PieceParameters sign k) (N : ℕ) (q : ℂ × ℂ)
+  (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) P.ε) (hd : 0 < regDepth P.lam (-q.1.im) q.2)
+  (hlo : 1 / 2 ≤ q.1.re) (hhi : q.1.re ≤ 1) :
+  ∃ o, (↑o.1, ↑o.2) = parentCoord sign k q ∧ pieceMap P N q = FiniteKinkPlumbing.outsideInclusion sign o
+Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion {n : ℕ} (sign : Fin n → Bool) :
+  Topology.IsClosedEmbedding (FiniteKinkPlumbing.outsideInclusion sign)
+Poincare4D.ParentCollarLead.PCA2.outsidePolarReadout_left {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+  (C : PieceParameters sign k) (q : ℂ × ℂ) (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε)
+  (ht : q.1.re ∈ Set.Icc (1 / 2) 1) : outsidePolarReadout sign k (parentCoord sign k q) = outsideF (sign k) q
+Poincare4D.ParentCollarLead.PCA2.same_outside_inverse_domain_inj {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+  (C : PieceParameters sign k) {q₀ : ℂ × ℂ} (I : OutsideInverse (sign k) q₀) (q q' : ℂ × ℂ)
+  (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε)
+  (hq' : q' ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε) (ht : q.1.re ∈ Set.Icc (1 / 2) 1)
+  (ht' : q'.1.re ∈ Set.Icc (1 / 2) 1) (hU : q ∈ I.U) (hU' : q' ∈ I.U)
+  (he : parentCoord sign k q = parentCoord sign k q') : q = q'
+Poincare4D.ThreeStageSmoothAtlas.parentCoord_injOn {n : ℕ} (sign : Fin n → Bool) (k : Fin n) {ε : ℝ}
+  (hε : ε ≤ GlobalSelfPlumbing.normalRadius) :
+  Set.InjOn (parentCoord sign k) (seamSrc (ExplicitFiniteGeneratorTubes.radius sign k) ε ∩ {q | q.1.im ≤ 0})
+Poincare4D.ParentCollarLead.PCA2.jPolarR2_outside (negative j : Bool) (lam : ℝ → ℝ) (η : ℝ) (q : ℂ × ℂ)
+  (hX : jSide j * (q.1.re - jTau j) ≤ 0) : jPolarR2 negative j lam η q = jOut negative j q
+Poincare4D.ThreeStageSmoothAtlas.jDisk_jOut {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (j : Bool) (q : ℂ × ℂ) :
+  jDisk (sign k) (FiniteKinkPorts.center (k, j)) (jOut (sign k) j q) = parentCoord sign k (q + jLift j)
+Poincare4D.ParentCollarLead.jLocalR2_far (negative j : Bool) (lam : ℝ → ℝ) {η₀ : ℝ} (hη : 0 < η₀) (q : ℂ × ℂ)
+  (hX : η₀ ≤ |q.1.re - jTau j|) : jLocalR2 negative j lam η₀ q = jLocalR negative j lam q
+Poincare4D.ParentCollarLead.jLocalR2_normal (negative j : Bool) (lam : ℝ → ℝ) (η₀ : ℝ) (q : ℂ × ℂ) :
+  (jLocalR2 negative j lam η₀ q).1.im = (jLocalR negative j lam q).1.im ∧
+    (jLocalR2 negative j lam η₀ q).2 = (jLocalR negative j lam q).2
+Poincare4D.FiniteKinkPlumbing.locals_eq_outside_iff {n : ℕ} (sign : Fin n → Bool)
+  (q : FiniteKinkPlumbing.LocalPatches sign) (p : FiniteKinkPorts.Outside n) :
+  FiniteKinkPlumbing.localsInclusion sign q = FiniteKinkPlumbing.outsideInclusion sign p ↔
+    ∃ a, FiniteKinkPlumbing.localPorts sign a = q ∧ FiniteKinkPorts.outsidePort a = p
+Poincare4D.ParentCollarLead.PCA2.local_point_ne_outside {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+  (C : PieceParameters sign k) (q : ℂ × ℂ) (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε)
+  (hlo : C.η ≤ q.1.re) (hhi : q.1.re ≤ 1 / 2 - C.η)
+  (hm :
+    collarRealR (sign k) C.lam (toCollar q) ∈
+      KinkyPlumbing.closedCrossSet GlobalSelfPlumbing.normalRadius GlobalSelfPlumbing.portRadius)
+  (o : FiniteKinkPorts.Outside n) : localPoint sign k C.lam q hm ≠ FiniteKinkPlumbing.outsideInclusion sign o
+Poincare4D.ParentCollarLead.PCA2.core_inj {n : ℕ} {sign : Fin n → Bool} {k : Fin n} (C : PieceParameters sign k) (N : ℕ)
+  (q q' : ℂ × ℂ) (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε)
+  (hq' : q' ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε) (ht : 0 ≤ q.1.re ∧ q.1.re < 1)
+  (ht' : 0 ≤ q'.1.re ∧ q'.1.re < 1) (hc : q.1.im = 0 ∧ ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k)
+  (hc' : q'.1.im = 0 ∧ ‖q'.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k) (heq : pieceMap C N q = pieceMap C N q') :
+  q = q'
+Poincare4D.ParentCollarLead.PCA2.pieceMap_boundary {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ε₀ : ℝ}
+  (T : PreparedTube sign k ε₀) (N : ℕ) (q : ℂ × ℂ)
+  (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε) :
+  pieceMap T.coordinates N q ∈ FiniteKinkBoundary.boundarySet sign ↔ q.1.im = 0
+Poincare4D.ParentCollarLead.PCA2.coreBlockReadout_left {n : ℕ} {sign : Fin n → Bool} {k : Fin n}
+  (C : PieceParameters sign k) (N : ℕ) (q : ℂ × ℂ)
+  (hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε)
+  (hc : q.1.im = 0 ∧ ‖q.2‖ ≤ ExplicitFiniteGeneratorTubes.radius sign k) :
+  coreBlockReadout sign k N (pieceMap C N q) = phaseReduce q
+def Poincare4D.ThreeStageSmoothAtlas.collarRadius1 : ℝ → ℝ → ℝ :=
+fun d σ => GlobalSelfPlumbing.normalRadius + (σ + √(σ ^ 2 + d ^ 2)) / 2 - d
+def Poincare4D.ThreeStageSmoothAtlas.collarRadius2 : ℝ → ℝ → ℝ :=
+fun d σ => GlobalSelfPlumbing.normalRadius + (-σ + √(σ ^ 2 + d ^ 2)) / 2 - d
+Poincare4D.ThreeStageSmoothAtlas.localArcFormula {n : ℕ} (sign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) (τ : ℝ)
+  (hτ : τ ∈ Set.Icc 0 (1 / 2)) (nn : ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)) :
+  ∃ (h :
+    collarReal (sign k) ((τ, (ExplicitFiniteGeneratorTubes.radius sign k / GlobalSelfPlumbing.normalRadius) • ↑nn), 0) ∈
+      KinkyPlumbing.closedCrossSet GlobalSelfPlumbing.normalRadius GlobalSelfPlumbing.portRadius),
+    (CoreFramedTubeBridge.explicitAttachMap sign count k)
+        ((FiniteOuterCoordinates.circleCoordinate (count k)).symm ↑τ, nn) =
+      FiniteKinkPlumbing.localInclusion sign k
+        ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm
+          ⟨collarReal (sign k)
+              ((τ, (ExplicitFiniteGeneratorTubes.radius sign k / GlobalSelfPlumbing.normalRadius) • ↑nn), 0),
+            h⟩)
+Poincare4D.ThreeStageSmoothAtlas.outsideArcFormula_holds : outsideArcFormulaTarget
+
+exit=0 killed=None peak_rss_kb=4098896 secs=10 run=115-PCA2FactProbe9
+

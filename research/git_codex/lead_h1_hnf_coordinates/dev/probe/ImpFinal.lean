@@ -1,0 +1,9 @@
+import HNFAssembly
+import HNFSignControl
+import HNFCInverse
+import H1AChain
+import H1ASuppliers
+open Poincare4D.H1.Handle
+#check @handleNormalFormTarget_of_HNF
+#check @hnf_signControlTarget_holds
+#check @handleNeatTargetR2_of_normalForm

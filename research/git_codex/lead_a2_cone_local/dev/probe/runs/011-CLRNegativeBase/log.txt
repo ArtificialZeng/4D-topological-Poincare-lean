@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRNegativeBase.lean:52:14: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRNegativeBase.lean:60:4: error: linarith failed to find a contradiction
+case hulo
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : T.coordinates.η ≤ q.1.re
+hhi : q.1.re ≤ 1 / 2 - T.coordinates.η
+hd : 0 ≤ regDepth T.coordinates.lam (-q.1.im) q.2
+he : T.coordinates.ε ≤ T.coordinates.η / 16
+hb : regDepth T.coordinates.lam (-q.1.im) q.2 < 5 * T.coordinates.ε / 4
+hη : 0 < T.coordinates.η
+hηcap : T.coordinates.η ≤ 1 / 128
+hD : regDepth T.coordinates.lam (-q.1.im) q.2 ≤ T.coordinates.η / 8
+hz : |q.2.re| ≤ 1 / 16
+a : ℝ := 2 * (rightParameter true - leftParameter true)
+ha : 2 ≤ a
+hal : 0 ≤ a
+hu0 :
+  2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * T.coordinates.η ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * q.1.re
+hu1 :
+  2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * q.1.re ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) *
+      (1 / 2 - T.coordinates.η)
+haη :
+  2 * T.coordinates.η ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * T.coordinates.η
+a✝ :
+  (if True then Real.pi / 2 - gap else -gap) +
+      2 * q.1.re * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) <
+    Real.pi / 2 - gap + 2 * T.coordinates.η
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRNegativeBase.lean:63:4: error: linarith failed to find a contradiction
+case huhi
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : T.coordinates.η ≤ q.1.re
+hhi : q.1.re ≤ 1 / 2 - T.coordinates.η
+hd : 0 ≤ regDepth T.coordinates.lam (-q.1.im) q.2
+he : T.coordinates.ε ≤ T.coordinates.η / 16
+hb : regDepth T.coordinates.lam (-q.1.im) q.2 < 5 * T.coordinates.ε / 4
+hη : 0 < T.coordinates.η
+hηcap : T.coordinates.η ≤ 1 / 128
+hD : regDepth T.coordinates.lam (-q.1.im) q.2 ≤ T.coordinates.η / 8
+hz : |q.2.re| ≤ 1 / 16
+a : ℝ := 2 * (rightParameter true - leftParameter true)
+ha : 2 ≤ a
+hal : 0 ≤ a
+hu0 :
+  2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * T.coordinates.η ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * q.1.re
+hu1 :
+  2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * q.1.re ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) *
+      (1 / 2 - T.coordinates.η)
+haη :
+  2 * T.coordinates.η ≤
+    2 * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap) * T.coordinates.η
+a✝ :
+  3 * Real.pi / 2 + gap - 2 * T.coordinates.η <
+    (if True then Real.pi / 2 - gap else -gap) +
+      2 * q.1.re * ((if True then 3 * Real.pi / 2 + gap else gap) - if True then Real.pi / 2 - gap else -gap)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4452992 secs=12 run=011-CLRNegativeBase

@@ -1,0 +1,12 @@
+import R34IntersectionDefs
+set_option autoImplicit false
+open scoped ContinuousMap
+open Poincare4D.Thm51Rows34.R2
+def leadTarget : Prop := ∀ {X A B : Type} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
+    {M : IntersectionAmbient X} {f : C(A, X)} {g : C(B, X)}
+    (F : ImmersedSurface M f) (G : ImmersedSurface M g),
+    {p : A × B | f p.1 = g p.2}.Finite → (∀ a b, f a = g b → TransverseAt F G a b) →
+    Nonempty (FiniteIntersections F G)
+#check @Set.Finite.fintype
+#check @Fintype.equivFin
+#check @FiniteIntersections.mk
