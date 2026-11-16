@@ -1,0 +1,24 @@
+def HasCompactSupport.{u_2, u_4} : {α : Type u_2} → {β : Type u_4} → [TopologicalSpace α] → [Zero β] → (α → β) → Prop :=
+fun {α} {β} [TopologicalSpace α] [Zero β] f => IsCompact (tsupport f)
+HasCompactSupport.isCompact.{u_2, u_4} {α : Type u_2} {β : Type u_4} [TopologicalSpace α] [Zero β] {f : α → β}
+  (hf : HasCompactSupport f) : IsCompact (tsupport f)
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:11:7: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.isCompact_tsupport`
+IsOpen.mem_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) : s ∈ 𝓝 x
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:13:7: error: Invalid field notation: Function `const_mul` does not have a usable parameter of type `Function` for which to substitute `ContDiff`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+ContDiff.sub.{uE, uF, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} {f g : E → F} (hf : ContDiff 𝕜 n f)
+  (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => f x - g x
+ContDiff.continuous.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f) :
+  Continuous f
+Continuous.const_mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [SeparatelyContinuousMul M] {X : Type u_2}
+  [TopologicalSpace X] {f : X → M} (hf : Continuous f) (b : M) : Continuous fun x => b * f x
+Continuous.sub.{u_1, u_3} {G : Type u_1} {X : Type u_3} [TopologicalSpace X] [TopologicalSpace G] [Sub G]
+  [ContinuousSub G] {f g : X → G} (hf : Continuous f) (hg : Continuous g) : Continuous (f - g)
+continuous_const.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {y : Y} :
+  Continuous fun x => y
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-LEAD-008-flat-cutoff/dev/probe/Scratch.lean:19:7: error(lean.unknownIdentifier): Unknown constant `Real.contDiff_smoothTransition`
+
+exit=1 killed=None peak_rss_kb=0 secs=6 run=003-Scratch
