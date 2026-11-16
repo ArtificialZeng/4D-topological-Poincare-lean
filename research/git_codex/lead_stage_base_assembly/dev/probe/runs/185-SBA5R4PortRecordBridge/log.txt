@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4PortRecordBridge.lean:71:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(𝓡∂ 4) (↑(𝓡∂ 4).symm y)
+in the target expression
+  ↑(↑(𝓡∂ 4).symm y) = parentCoords r
+
+case refine_2.refine_3
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+τ : ℝ
+a : FiniteKinkPorts.Label n
+V : Set Ambient
+hV : IsOpen V
+F Q : Ambient → Ambient
+hdata :
+  ∀ r ∈ V,
+    r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
+      SBase.FullPortRep sign a (F r) (P.G r) ∧ ContDiffAt ℝ ∞ F r ∧ ContDiffAt ℝ ∞ Q (F r) ∧ Q (F r) = r
+e : SBase.Chart sign := rawParentChart P τ
+W : Set H4 := {u | parentParamsE ↑u ∈ V}
+hW : IsOpen W
+U : Set (SBase.Block sign) := e.source ∩ ↑e ⁻¹' W
+hU : IsOpen U
+c : OpenPartialHomeomorph (SBase.Block sign) H4 := OpenPartialHomeomorph.restr e U
+info :
+  ∀ x ∈ c.source,
+    ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ,
+      r ∈ V ∧ P.G r = x ∧ ↑(↑c x) = parentCoords r
+coord :
+  ∀ (p : ↑(SBase.fullPortSource a)),
+    SBase.fullPortMap sign a p ∈ c.source →
+      ∃ r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε,
+        r ∈ V ∧ ↑p = F r ∧ ↑(↑c (SBase.fullPortMap sign a p)) = parentCoords r
+y : InteriorHalfSpace.E4
+hy : ↑(𝓡∂ 4).symm y ∈ (OpenPartialHomeomorph.restr (rawParentChart P τ) U).target
+hyR : y ∈ range ↑(𝓡∂ 4)
+r : ℂ × ℂ
+hr : r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε ∩ phaseWindow τ
+hv : r ∈ V
+left✝ : P.G r = ↑c.symm (↑(𝓡∂ 4).symm y)
+hc : ↑(↑(𝓡∂ 4).symm y) = parentCoords r
+⊢ ContDiffAt ℝ ∞ (fun y => F (parentParamsE y)) y
+
+exit=1 killed=None peak_rss_kb=4139424 secs=10 run=185-SBA5R4PortRecordBridge

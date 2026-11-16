@@ -1,0 +1,243 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:27:82: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hr : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+h✝ :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hr⟩)
+σ : (fun x => ℝ) 1 := (localParentCoordinates P 0 0 q).ofLp 1
+hD : (collarCoordR (sign k) P.lam (toCollar q)).1 = 0
+hr₁ : 0 ≤ collarRadius1 0 σ
+hr₂ : 0 ≤ collarRadius2 0 σ
+⊢ ‖collarRadius1 0 (collarCoordR (sign k) P.lam (toCollar q)).2.1‖ = collarRadius1 0 σ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:29:82: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hr : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+h✝ :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hr⟩)
+σ : (fun x => ℝ) 1 := (localParentCoordinates P 0 0 q).ofLp 1
+hD : (collarCoordR (sign k) P.lam (toCollar q)).1 = 0
+hr₁ : 0 ≤ collarRadius1 0 σ
+hr₂ : 0 ≤ collarRadius2 0 σ
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = collarRadius1 0 σ
+⊢ ‖collarRadius2 0 (collarCoordR (sign k) P.lam (toCollar q)).2.1‖ = collarRadius2 0 σ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:43:31: error: linarith failed to find a contradiction
+case inl
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hr : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+h✝ :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hr⟩)
+σ : (fun x => ℝ) 1 := (localParentCoordinates P 0 0 q).ofLp 1
+hD : (collarCoordR (sign k) P.lam (toCollar q)).1 = 0
+hr₁ : 0 ≤ collarRadius1 0 σ
+hr₂ : 0 ≤ collarRadius2 0 σ
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = collarRadius1 0 σ
+hn₂ : ‖(collarRealR (sign k) P.lam (toCollar q)).2‖ = collarRadius2 0 σ
+hR : normalRadius ≤ portRadius
+hb₁ : normalRadius + (σ + σ) / 2 ≤ portRadius
+hb₂ : normalRadius + (-σ + σ) / 2 ≤ portRadius
+h : 0 ≤ σ
+a✝ : portRadius - normalRadius < σ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:44:31: error: linarith failed to find a contradiction
+case inr
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hl : P.η₀ ≤ q.1.re
+hu : q.1.re ≤ 1 / 2 - P.η₀
+hr : collarRealR (sign k) P.lam (toCollar q) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius
+h✝ :
+  P.G q =
+    FiniteKinkPlumbing.localInclusion sign k
+      ((KinkyPlumbing.closedPlumbingHomeomorph (sign k) ⋯).symm ⟨collarRealR (sign k) P.lam (toCollar q), hr⟩)
+σ : (fun x => ℝ) 1 := (localParentCoordinates P 0 0 q).ofLp 1
+hD : (collarCoordR (sign k) P.lam (toCollar q)).1 = 0
+hr₁ : 0 ≤ collarRadius1 0 σ
+hr₂ : 0 ≤ collarRadius2 0 σ
+hn₁ : ‖(collarRealR (sign k) P.lam (toCollar q)).1‖ = collarRadius1 0 σ
+hn₂ : ‖(collarRealR (sign k) P.lam (toCollar q)).2‖ = collarRadius2 0 σ
+hR : normalRadius ≤ portRadius
+hb₁ : normalRadius + (σ + -σ) / 2 ≤ portRadius
+hb₂ : normalRadius + (-σ + -σ) / 2 ≤ portRadius
+h : σ ≤ 0
+a✝ : portRadius - normalRadius < -σ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:28:64: warning: This simp argument is unused:
+  Real.norm_of_nonneg hr₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [collarRealR, hD, norm_smul, Circle.norm_coe, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:30:64: warning: This simp argument is unused:
+  Real.norm_of_nonneg hr₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [collarRealR, hD, norm_smul, Circle.norm_coe, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:66:66: error: Type mismatch: After simplification, term
+  hqV
+ has type
+  q ∈ V
+but is expected to have type
+  ↑e q ∈ ↑e.symm ⁻¹' V
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4LocalBounds.lean:78:4: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hl : P.η₀ < q.1.re
+hu : q.1.re < 1 / 2 - P.η₀
+F : Ambient → E4 := localParentCoordinates P 0 0
+hs : ContDiffAt ℝ ∞ (localParentCoordinates P 0 0) q
+A : Ambient ≃L[ℝ] E4
+hA : ↑A = fderiv ℝ (localParentCoordinates P 0 0) q
+hd : HasFDerivAt F (↑A) q
+e : OpenPartialHomeomorph Ambient E4 := ContDiffAt.toOpenPartialHomeomorph F hs hd ⋯
+hqe : q ∈ e.source
+V : Set Ambient :=
+  {r |
+    P.η₀ < r.1.re ∧
+      r.1.re < 1 / 2 - P.η₀ ∧
+        ExplicitFiniteGeneratorTubes.radius sign k < ‖r.2‖ ∧ ‖r.2‖ < ExplicitFiniteGeneratorTubes.radius sign k + P.ε}
+hV : IsOpen V
+hqV : q ∈ V
+hopen : IsOpen (e.target ∩ ↑e.symm ⁻¹' V)
+hy : ↑e q ∈ e.target ∩ ↑e.symm ⁻¹' V
+z : E4
+hzU : z ∈ e.target ∩ ↑e.symm ⁻¹' V
+hz0 : z.ofLp 0 = (↑e q).ofLp 0
+r : Ambient := ↑e.symm z
+hrV : r ∈ V
+her : ↑e r = z
+ht :
+  ![-r.1.im,
+        (collarAngle (sign k) (regDepth P.lam (-r.1.im) r.2)
+            ((collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                        (BoundaryPeriodicLocal.rightParameter (sign k)))
+                      (2 * r.1.re),
+                    r.2.re)).1,
+              (collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                        (BoundaryPeriodicLocal.rightParameter (sign k)))
+                      (2 * r.1.re),
+                    r.2.re)).2,
+              r.2.im)).1,
+        (collarAngle (sign k) (regDepth P.lam (-r.1.im) r.2)
+                ((collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * r.1.re),
+                        r.2.re)).1,
+                  (collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * r.1.re),
+                        r.2.re)).2,
+                  r.2.im)).2.1 -
+          0,
+        (collarAngle (sign k) (regDepth P.lam (-r.1.im) r.2)
+                ((collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * r.1.re),
+                        r.2.re)).1,
+                  (collarBase (sign k) (regDepth P.lam (-r.1.im) r.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * r.1.re),
+                        r.2.re)).2,
+                  r.2.im)).2.2 -
+          0]
+      0 =
+    ![0,
+        (collarAngle (sign k) (regDepth P.lam 0 q.2)
+            ((collarBase (sign k) (regDepth P.lam 0 q.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                        (BoundaryPeriodicLocal.rightParameter (sign k)))
+                      (2 * q.1.re),
+                    q.2.re)).1,
+              (collarBase (sign k) (regDepth P.lam 0 q.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                        (BoundaryPeriodicLocal.rightParameter (sign k)))
+                      (2 * q.1.re),
+                    q.2.re)).2,
+              q.2.im)).1,
+        (collarAngle (sign k) (regDepth P.lam 0 q.2)
+                ((collarBase (sign k) (regDepth P.lam 0 q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * q.1.re),
+                        q.2.re)).1,
+                  (collarBase (sign k) (regDepth P.lam 0 q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * q.1.re),
+                        q.2.re)).2,
+                  q.2.im)).2.1 -
+          0,
+        (collarAngle (sign k) (regDepth P.lam 0 q.2)
+                ((collarBase (sign k) (regDepth P.lam 0 q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * q.1.re),
+                        q.2.re)).1,
+                  (collarBase (sign k) (regDepth P.lam 0 q.2)
+                      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter (sign k))
+                            (BoundaryPeriodicLocal.rightParameter (sign k)))
+                          (2 * q.1.re),
+                        q.2.re)).2,
+                  q.2.im)).2.2 -
+          0]
+      0
+a✝ : r.1.im < 0
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4146656 secs=12 run=200-SBA5R4LocalBounds
