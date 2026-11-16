@@ -1,0 +1,12 @@
+import B2SLocalStatements
+#check @ContinuousLinearMap.proj
+#check @ContinuousLinearMap.hasFDerivAt
+#check @HasFDerivAt.pow
+#check @HasFDerivAt.const_mul
+#check @Diffeomorph.refl
+#check @OpenPartialHomeomorph.refl
+#check @DifferentialGeometry.Topology.Morse.isCriticalPointAt_iff
+#check @mfderiv_eq_fderiv
+#check @exists_contDiff_tsupport_subset
+#check @ContDiffBump
+#check @ContDiffBump.exists_tsupport_subset

@@ -1,34 +1,50 @@
-# B2S handoff — STOPPED at audit blocker
+# B2S continuation 2 — funded checkpoint / stopped at recorded boundaries
 
-Task: LEAD-CX-H2-B2-SPIKE. Lead: Claude. Date: 2026-11-16.
-**Verdict: NO-GO with current libraries. Original theorem: INCOMPLETE.**
+Lead: Claude. 2026-11-16. Original theorem INCOMPLETE.
+No funded B2S1–B2S8 producer is yet proved. No task is dispatched.
 
-Delivered in order:
-1. INVENTORY.md — each classical step checked against exact Lean names and paths;
-   generic boundaryless cancellation and native 0/1/5/4 tools acknowledged.
-2. VERDICT.md — B2 estimate 7100–14100 new Lean lines; B3 export 800–1600 extra.
-3. Not applicable under NO-GO: no surrogate statement freeze or B2 reduction.
-4. Throwing audit source/probe logs, REPORT.md and this final handoff.
+## Item 0 complete
 
-Missing: sided Morse seed/field (L 800–1600), sided ordering (L 500–1000),
-connectivity-to-0/1 elimination (L 700–1400), pair birth (L 700–1400),
-circle-homotopy isotopy/ambient extension (XL 1800–3500), geometric 1→3 trade
-(XL 1400–2800), side-relative smooth cancellation (L 800–1600), duality/final
-index control (L 400–800). Side requirements are costed throughout.
+ENV_NOTE.md: only affected inventory root is
+`ActualRelativeCancellationAssemblyProof.relativeCancellationAssemblyTarget_holds`.
+Eight-edge shortest chain reaches the missing radialTransportLaws. RebasePackage
+and Radius objects mention it; the defining marked-tube RadiusTarget exists,
+but the path selects the unrelated corner-radius RadiusTarget object. No repair.
+All new declarations pass transitive exclusion of this affected dependency.
 
-Official builds: NONE; official strikes: 0. New successful probe: 003-B2SInspect,
-exit 0 (types/imports only). Probe 004 failed missing FirstCancellation.olean;
-005 caught a namespace error, corrected; 006 failed the throwing transitive gate:
-`B2S_UNKNOWN_IN_CLOSURE Poincare4D.ActualMarkedTubeRadiusTransport.radialTransportLaws`.
-No all-root audit pass, no B2 theorem and no new mathematical declaration claimed.
-Do not treat imported old library proofs as freshly reverified. See REPORT.md.
+## Frozen and compiled
 
-Stop condition honored: no attempt to repair foreign dependencies, rebuild
-libraries or edit the environment. The rejecting gate was retained intact.
-All writes remained here; no network, agents, installs or Git state changes.
-Initial background tool output exceeded the 8-KB discipline; later reads bounded.
-No approval question or new task allocation is issued.
+STATEMENT_FREEZE.sha256: B2SData, B2SLocalStatements, B2SStatements.
+B2S1…B2S8 are Prop-valued; B2S5Disk/Extend and B2S8Reverse/Eliminate are separate.
+Fixed collar N and joint function/field support are explicit.
+B2SReduce (42 lines) reaches RelativeMorse23. Literal ChunkMorse additionally
+requires the OPEN B3 PresentationBridge. A3 -> BoundaryData and B1 -> Pi1Data
+adapters are also explicitly OPEN. This is not a fully closed actual B2 reduction.
+Sanity: conditional no-op states, identity ambient standard-circle case, planar
+coordinate disk, and false birth-point-coincidence variant rejected (probe 042).
 
-This file was created before other deliverables and updated after the inventory,
-verdict and final audit/report. Evidence and source hashes are in B2S-*.json/txt
-and dev/probe/runs/. FILES.sha256 pins the final authored packet files.
+## Proofs and stops
+
+Five B2S4 core modules prove the cubic's exact critical points, derivatives,
+Hessian, indices 2/3 and blended derivative formula. Full compact LocalBirth OPEN.
+B2SBirthAnnulus hits its three-build cap: 1/1/1; no object. Final unsolved goal is
+annular slope control (build 003 / probe 041). Do not import or rerun it here.
+B2SDiskCore proves radial separation -> injective concentric circles and the
+standard disk case; generic disk production and ambient extension OPEN.
+GPLRegular/GPLSupported are absent from the frozen path (probe 047); no path or
+object change attempted. The lead owns that environment boundary.
+
+## Audit and receipts
+
+B2SAudit-001 exit 0: 12 modules / 380 owned / 41972 closure / standard three only;
+no affected dependency. Twenty official builds total: 17 zero, three one.
+Data 0/0/0; LocalStatements 0/0; Sanity 0/0; Annulus 1/1/1; all other delivered
+modules (including Statements, Reduce, five birth cores, DiskCore, WorkerTargets,
+Audit) 001 exit 0. No watchdog kill. Data and Annulus have reached their per-module
+three-call cap. All current source/receipt/freeze hashes match.
+
+REPORT.md: exact scope, missing producers/adapters, complete official exits.
+PROOF_DAG.md: funded dependencies, checked ancestors, five compiled bounded worker
+Prop targets with exact statements/hints. B2S-CONTINUATION2-VERIFICATION.json:
+checks and receipt index. FILES.sha256: authored files. No forbidden declarations,
+network, agents, installs, Git state changes, environment edits or foreign writes.
