@@ -1,0 +1,21 @@
+@Set.Finite.fintype : {α : Type u_1} → {s : Set α} → s.Finite → Fintype ↑s
+Fintype.equivFin : (α : Type u_1) → [inst : Fintype α] → α ≃ Fin (Fintype.card α)
+@FiniteIntersections.mk : {X : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace A] →
+          [inst_2 : TopologicalSpace B] →
+            {M : IntersectionAmbient X} →
+              {f : C(A, X)} →
+                {g : C(B, X)} →
+                  {F : ImmersedSurface M f} →
+                    {G : ImmersedSurface M g} →
+                      (count : ℕ) →
+                        (first : Fin count → A) →
+                          (second : Fin count → B) →
+                            (∀ (i : Fin count), TransverseAt F G (first i) (second i)) →
+                              (∀ (a : A) (b : B), f a = g b ↔ ∃! i, first i = a ∧ second i = b) →
+                                FiniteIntersections F G
+
+exit=0 killed=None peak_rss_kb=3911264 secs=12 run=001-LeadCheck

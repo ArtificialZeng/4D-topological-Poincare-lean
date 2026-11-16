@@ -1,0 +1,27 @@
+import R34IntersectionDefs
+set_option autoImplicit false
+open scoped ContinuousMap
+open Poincare4D.Thm51Rows34.R2
+
+namespace Poincare4D.GPLBridge
+
+theorem test_parse
+    {X A B : Type*} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
+    {M : IntersectionAmbient X} {f : C(A, X)} {g : C(B, X)}
+    (F : ImmersedSurface M f) (G : ImmersedSurface M g)
+    (hfin : {p : A × B | f p.1 = g p.2}.Finite)
+    (htr : ∀ a b, f a = g b → TransverseAt F G a b) :
+    Nonempty (FiniteIntersections F G) := by
+  classical
+  let S : Set (A × B) := {p : A × B | f p.1 = g p.2}
+  haveI : Fintype S := hfin.fintype
+  let e := Fintype.equivFin S
+  let n := Fintype.card S
+  refine ⟨{ count := n,
+    first := fun i => (e.symm i).1.1,
+    second := fun i => (e.symm i).1.2,
+    transverse := ?_,
+    complete := ?_ }⟩
+  all_goals sorry
+
+end Poincare4D.GPLBridge
