@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-009-birth-nondegenerate/dev/probe/Scratch.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `isNondegenerateCriticalPointAt_model_iff`
+Poincare4D.B2S.birth_second (s : ℝ) (x v w : E5) :
+  ((fderiv ℝ (fderiv ℝ (birth s)) x) v) w =
+    6 * x 0 * v 0 * w 0 - 2 * v 1 * w 1 - 2 * v 2 * w 2 + 2 * v 3 * w 3 + 2 * v 4 * w 4
+Poincare4D.B2S.birth_critical_exact (r : ℝ) (x : E5) : fderiv ℝ (birth (3 * r ^ 2)) x = 0 ↔ x = axis r ∨ x = axis (-r)
+Poincare4D.B2S.birth_hessian (s : ℝ) (x : E5) :
+  chartHessianAt (birth s) x = QuadraticMap.weightedSumSquares ℝ ![6 * x 0, -2, -2, 2, 2]
+Poincare4D.B2S.birth_smooth (s : ℝ) : ContDiff ℝ ∞ (birth s)
+def DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  IsCriticalPointAt I f x ∧
+    LinearMap.SeparatingLeft
+      (QuadraticMap.associated (chartHessianAt (fun y => f (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x)))
+QuadraticMap.weightedSumSquares.{u_1, u_3, u_8} {S : Type u_1} (R : Type u_3) [CommSemiring R] {ι : Type u_8}
+  [Fintype ι] [Monoid S] [DistribMulAction S R] [SMulCommClass S R R] (w : ι → S) : QuadraticMap R (ι → R) R
+DifferentialGeometry.Topology.Morse.chartHessianAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : E → ℝ) (y : E) : QuadraticForm ℝ E
+DifferentialGeometry.Topology.Morse.chartHessianBilinAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (g : E → ℝ) (y : E) : LinearMap.BilinForm ℝ E
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=001-Scratch

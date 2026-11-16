@@ -1,0 +1,22 @@
+import B2SWorkerTargets
+import B2SBirthHessian
+import B2SBirthIndex
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.B2S
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+
+#check isNondegenerateCriticalPointAt_model_iff
+#check birth_second
+#check birth_critical_exact
+#check birth_hessian
+#check birth_smooth
+#print IsNondegenerateCriticalPointAt
+#check QuadraticMap.weightedSumSquares
+#check chartHessianAt
+#check chartHessianBilinAt
+
+end Poincare4D.B2S

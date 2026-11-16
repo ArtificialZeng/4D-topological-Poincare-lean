@@ -1,0 +1,62 @@
+def LinearMap.SeparatingLeft.{u_1, u_2, u_3, u_5, u_6, u_7} : {R : Type u_1} →
+  {R₁ : Type u_2} →
+    {R₂ : Type u_3} →
+      {M : Type u_5} →
+        {M₁ : Type u_6} →
+          {M₂ : Type u_7} →
+            [inst : CommSemiring R] →
+              [inst_1 : AddCommMonoid M] →
+                [inst_2 : Module R M] →
+                  [inst_3 : CommSemiring R₁] →
+                    [inst_4 : AddCommMonoid M₁] →
+                      [inst_5 : Module R₁ M₁] →
+                        [inst_6 : CommSemiring R₂] →
+                          [inst_7 : AddCommMonoid M₂] →
+                            [inst_8 : Module R₂ M₂] →
+                              {I₁ : R₁ →+* R} → {I₂ : R₂ →+* R} → (M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M) → Prop :=
+fun {R} {R₁} {R₂} {M} {M₁} {M₂} [CommSemiring R] [AddCommMonoid M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁]
+    [Module R₁ M₁] [CommSemiring R₂] [AddCommMonoid M₂] [Module R₂ M₂] {I₁} {I₂} B =>
+  ∀ (x : M₁), (∀ (y : M₂), (B x) y = 0) → x = 0
+@[reducible] def QuadraticMap.associated.{u_3, u_4, u_5} : {R : Type u_3} →
+  {M : Type u_4} →
+    {N : Type u_5} →
+      [inst : CommRing R] →
+        [inst_1 : AddCommGroup M] →
+          [inst_2 : Module R M] →
+            [inst_3 : AddCommGroup N] →
+              [inst_4 : Module R N] → [Invertible 2] → QuadraticMap R M N →ₗ[R] LinearMap.BilinMap R M N :=
+fun {R} {M} {N} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Invertible 2] =>
+  QuadraticMap.associatedHom R
+extChartAt_model_space_eq_id.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (x : E) : extChartAt 𝓘(𝕜, E) x = PartialEquiv.refl E
+QuadraticMap.associated_left_inverse.{u_1, u_3, u_4, u_5} (S : Type u_1) {R : Type u_3} {M : Type u_4} {N : Type u_5}
+  [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [CommSemiring S] [Algebra S R] [Module S N]
+  [IsScalarTower S R N] [Invertible 2] {B₁ : LinearMap.BilinMap R M N} (h : ∀ (x y : M), (B₁ x) y = (B₁ y) x) :
+  (QuadraticMap.associatedHom S) B₁.toQuadraticMap = B₁
+QuadraticMap.weightedSumSquares_apply.{u_1, u_3, u_8} {S : Type u_1} {R : Type u_3} [CommSemiring R] {ι : Type u_8}
+  [Fintype ι] [Monoid S] [DistribMulAction S R] [SMulCommClass S R R] (w : ι → S) (v : ι → R) :
+  (QuadraticMap.weightedSumSquares R w) v = ∑ i, w i • (v i * v i)
+QuadraticMap.weightedSumSquares.{u_1, u_3, u_8} {S : Type u_1} (R : Type u_3) [CommSemiring R] {ι : Type u_8}
+  [Fintype ι] [Monoid S] [DistribMulAction S R] [SMulCommClass S R R] (w : ι → S) : QuadraticMap R (ι → R) R
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-009-birth-nondegenerate/dev/probe/Scratch.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `isNondegenerateCriticalPointAt_transContinuousLinearEquiv_iff`
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-009-birth-nondegenerate/dev/probe/Scratch.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `isNondegenerateCriticalPointAt_const_sub_iff`
+/Users/zeng/Lean4D-worktrees/deepseek-3/research/git_deepseek/DS-LEAD-009-birth-nondegenerate/dev/probe/Scratch.lean:20:7: error(lean.unknownIdentifier): Unknown identifier `isNondegenerateCriticalPointAt_comp_diffeomorph_iff`
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+Pi.single_eq_same.{u_1, u_4} {ι : Type u_1} {M : ι → Type u_4} [(i : ι) → Zero (M i)] [DecidableEq ι] (i : ι)
+  (x : M i) : Pi.single i x i = x
+Pi.single_eq_of_ne.{u_1, u_4} {ι : Type u_1} {M : ι → Type u_4} [(i : ι) → Zero (M i)] [DecidableEq ι] {i i' : ι}
+  (h : i' ≠ i) (x : M i) : Pi.single i x i' = 0
+
+exit=1 killed=None peak_rss_kb=0 secs=4 run=002-Scratch

@@ -1,0 +1,1 @@
+DONE (the worker reached its step limit right after the target file compiled in probe 006; the lead copied the UNCHANGED probe file to source/ and ran the official build, as documented in WORKER_CAPABILITIES.md; no proof text written by the lead)
