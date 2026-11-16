@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OutsideCase9.lean:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 - 2 * q.1.re, q.2.re).2
+in the target expression
+  BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q.1.re) q.2.re q.2.im =
+    BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q'.1.re) q'.2.re q'.2.im
+
+hγ : OutsideGammaInjective
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PieceParameters sign k
+q q' : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+hq' : q' ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+ht : q.1.re ∈ Icc (1 / 2) 1
+ht' : q'.1.re ∈ Icc (1 / 2) 1
+he : outsideF (sign k) q = outsideF (sign k) q'
+hu : |q.2.re| < 1 / 16
+hu' : |q'.2.re| < 1 / 16
+hbase : (outsideF (sign k) q).2.1 = (outsideF (sign k) q').2.1
+htu : (2 - 2 * q.1.re, q.2.re) = (2 - 2 * q'.1.re, q'.2.re)
+hr : (2 - 2 * q.1.re, q.2.re).1 = (2 - 2 * q'.1.re, q'.2.re).1
+huq : (2 - 2 * q.1.re, q.2.re).2 = (2 - 2 * q'.1.re, q'.2.re).2
+him : -q.1.im = -q'.1.im
+hv :
+  BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q.1.re) q.2.re q.2.im =
+    BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q'.1.re) q'.2.re q'.2.im
+⊢ q = q'
+
+exit=1 killed=None peak_rss_kb=4143184 secs=11 run=114-PCA2OutsideCase9

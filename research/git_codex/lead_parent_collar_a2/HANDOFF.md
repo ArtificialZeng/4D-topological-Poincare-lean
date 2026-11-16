@@ -1,58 +1,53 @@
-# HANDOFF — LEAD-CX-PCOLL-A2 continuation 7
+# HANDOFF — LEAD-CX-PCOLL-A2 continuation 8
 
-2026-11-16. PARTIAL: global injection and embedding remain open. The earlier run was interrupted by the lead at a checkpoint, not failed. This restart completed new actual image tests and the cumulative audit. No questions pending. Claude leads; original poincare_4d_topological is INCOMPLETE.
+2026-11-16. PARTIAL; ready for lead takeover. The hJ-only fundamentalInjectivityProduced_holds theorem remains UNPROVED. This run worked ONLY on injectivity, not embedding. No genuine collision was found or certified. Original poincare_4d_topological is INCOMPLETE.
 
-## New modules and official exits
+## Ordered case table
 
-All official 001 exits are 0; probes passed first:
+K=closed core, F=left cone, L=local middle, T=right cone, O=outside. D=proved. Z=negative depth excluded; zero-depth extended annulus remains. M=positive zero-weight regime proved; negative/active regime remains. B=common junction box proved; far case remains. G=outside coordinate recovery and same-inverse-domain injection proved; global outside diagonal remains. Every reversed ordered pair follows by symmetry.
 
-- PCA2ReadoutLocalRegion, probe 103: actual local branch avoids every outside-inclusion value, using strict realization radii below portRadius.
-- PCA2ReadoutOutside, probe 104: exact outsidePolarReadout on the extended disk, actual local A3 inverse families, and injection within a common inverse domain.
-- PCA2CutoffOrder, probe 106: smoothTransition(x)<=2x and jCut(eta,X)<=4(eta-X)/eta.
-- PCA2MainS4, probe 107: finished the interrupted owner composite; injection and embedding remain explicit hypotheses.
-- PCA2ConeOrder, probe 109: lambda(norm zeta)<=epsilon/4, regularized-depth excess<=epsilon/4, cutoff perturbation<=(eta-X)/16, positive zero-weight phase ordering.
-- PCA2ConeLocalTest, probe 110: actual positive-sign cone/local exclusion for either cone when its blend weight is zero; no extra port-membership hypothesis.
-- PCA2Audit8, probe 111: 43 modules, 498 declarations, 357 theorem declarations, closure 43838, exactly propext/Quot.sound/Classical.choice. Unknown constants throw. Superseded UniformAssemblyAvailable is absent from closure.
+| source/target | K | F | L | T | O |
+|---|---|---|---|---|---|
+| K | D | Z | D | Z | Z |
+| F | Z | D | M | D | B |
+| L | D | M | D | M | D |
+| T | Z | D | M | D | B |
+| O | Z | B | D | B | G |
 
-No new official failures or watchdog kills. Sources match receipt hashes. Accepted inverse/lift WIP modules were checked but not edited or rebuilt. Every new module is <=300 lines. FROZEN_INPUTS8.sha256 and PROVENANCE8.json pin these results. Audit8 covers the interrupted accepted WIP; no Audit7 receipt is asserted.
+Closed suppliers: core_inj, same_cone_inj, actual_local_inj, different_cones_ne, pieceMap_local_ne_outside, and new core_ne_local. Common-box cone/outside is now closed by new cone_outside_near_ne, using the correct jLift at the left port. Positive zero-weight cone/local uses the accepted positive_zero_weight_cone_ne_local. Boundary supplies every zero/negative-depth exclusion through zero_ne_negative.
 
-## Status of the requested three items
+## Official exits
 
-1. fundamentalInjectivityProduced_holds is NOT proved. Local/outside separation and positive zero-weight cone/local exclusion are genuine new cross-piece tests. Outside inverse families are local; they are not a single globally certified inverse. No global pieceMap preimage is chosen.
-2. embProduced_holds is NOT proved. The accepted width-1/2 window lift and window_openEmbedding_of_readout are correct, but actual continuity, inverse continuity through interfaces/core, and relative openness remain open.
-3. PCA2MainS5 with only hJ,hT,hS is NOT proved. Both accepted A2 targets retain all four Produced predicates. PCA2MainS4 was completed as the explicit owner composite below.
+All official 001 exits are 0, with exit-0 probes first:
 
-## Exact target hypothesis lists
+PCA2OutsideCase9 (119), PCA2CoreCase9 (120), PCA2OutsideBox9 (121), PCA2RadialCase9 (123), PCA2NearOutside9 (124), PCA2CasesRemaining9 (125), PCA2InjFinal (127), PCA2Audit9 (128). All source hashes match receipts; no watchdog kills or new official failures; every new module <=300 lines. Accepted modules were not edited/rebuilt.
 
-Accepted pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSmall:
+Audit9: 50 modules, 542 declarations, 386 theorem declarations, closure 43921; only propext/Quot.sound/Classical.choice. Unknown constants throw. The obsolete UniformAssemblyAvailable is rejected. Both frozen statements and all input manifests verify. PROVENANCE9.json and FROZEN_INPUTS9.sha256 pin the output.
 
-```lean
-(hJ : junctionSmallTarget)
-(hT : PCA2.OffTubesAnnulusProduced hJ)
-(hI : PCA2.FundamentalInjectivityProduced hJ)
-(hE : PCA2.EmbProduced hJ)
-(hS : PCA2.SmoothNegProduced hJ)
-```
-
-Completed PCA2MainS4 theorems pcollA2TargetR2_of_inj_emb_smooth_and_offTubesReduction and pcollA2CertifiedTargetR2_of_inj_emb_smooth_and_offTubesReduction:
+## Exact compiled final theorem — CONDITIONAL
 
 ```lean
-(hJ : junctionSmallTarget)
-(hTI : PCA2.FundamentalInjectivityProduced hJ → PCA2.OffTubesAnnulusProduced hJ)
-(hI : PCA2.FundamentalInjectivityProduced hJ)
-(hE : PCA2.EmbProduced hJ)
-(hS : PCA2.SmoothNegProduced hJ)
+Poincare4D.ParentCollarLead.PCA2.fundamentalInjectivityProduced_of_remaining_cases
+    (hJ : junctionSmallTarget)
+    (hR : PCA2.RemainingInjectionCases hJ) : PCA2.FundamentalInjectivityProduced hJ
 ```
 
-The respective conclusions are pcollA2TargetR2 and pcollA2CertifiedTargetR2. No injection or embedding producer is hidden in these statements. Joint satisfiability of the remaining hypotheses is not established here.
+The requested hJ-only producer is not present. RemainingInjectionCases is an explicit Prop-valued input, not an axiom or an established producer. Its four fields are quantified only over chosenTube outputs:
 
-## Exact mathematical block
+1. core_other: core versus nonlocal noncore. coreOther_of_zero_annulus in PCA2InjFinal reduces it to the zero-depth extended annulus; negative depth is already supplied by boundary.
+2. cone_local: only negative-sign or nonzero-weight regimes. Positive zero weight is supplied internally.
+3. cone_far: only lifted outside points not in the common box. The common-box case is supplied internally.
+4. outside: full outside diagonal on the extended disk. outsideDiagonal_of_gamma supplies it from the still-unproved sufficient planar strip condition OutsideGammaInjective.
 
-- Outside global selection: outsidePolarReadout recovers outsideF exactly, but the A3 inverse only has a left law on its U. Need uniqueness across different inverse domains on norm zeta < delta+epsilon. The older parentCoord_injOn covers norm zeta < delta only. Do not apply it to the extended annulus without a new proof.
-- Adjacent cone tests: active blend and negative-sign cone/local ordering remain, as do cone/outside candidate-domain selection and uniqueness. An invFunOn extension has no inverse law off its certified image. Whole cReg/local/outside chart ranges overlap and cannot be used as disjoint sets.
-- Core versus noncore: boundary excludes negative depth from a core value, but zero-depth extended-annular exclusion is still needed inside the injection proof. Off-tubes and negative smoothness remain the other worker's allocation; their definitions were untouched.
-- Embedding: the finite piecewise map and the indexed lifts need actual continuity and relative open-image proofs through interfaces and the closed core. The polar/block chart alone does not supply those properties for the full parametrization.
+All ordered and reversed phase cases are assembled in PCA2InjFinal. No hidden arbitrary-preparation assembly hypothesis is used. The four inputs are NOT proved jointly true here.
 
-READOUT_SELECTION8.md gives the remaining image tests and a possible outside polar monotonicity route (not proved). PLAN8.md records the restart plan. check_gamma8.py is diagnostic only: max near-endpoint ratio .7685199699404814 over 33024 samples; sampled first-half derivative extrema are of order 1e-9 at t=0. No actual away-from-endpoint collision was found or claimed; no field was shown false.
+## Checks of the lead's six facts
 
-REPORT.md gives theorem scope and receipts. Earlier reports and all checkpoint updates are in continuation_history/; all failed probes/WIP are preserved. No writes outside scope, network, subagents, Git mutation, installs or environment changes occurred. Stop with the above proof gaps recorded; do not report the requested three-hypothesis theorem or the original Poincare theorem as proved.
+Probe 115 exit 0 checks every cited formula/inclusion/representative lemma. FACT_CHECKS9.md gives exact consequences. Two distinctions remain essential:
+
+- Outside inclusion injection recovers equal parentCoord; outsidePolarReadout_left recovers equal outsideF, NOT the original q. Time/Re-zeta recovery still requires planar gamma-strip injection. PCA2OutsideCase9 formalizes this exact reduction on the extended disk; a common local inverse domain is no longer the only recorded route.
+- The radial row is not affine in true depth. PCA2RadialCase9 proves a general midpoint inequality, including sigma=1/8 and depths 0,1/4096,1/2048. This refutes the shortcut's affinity premise only; it is not an actual collision case.
+
+The lead's common-box cone/outside argument is now implemented completely, including outside angular windows, port membership and block agreement. The far case is still open. The core/local case is now complete, including the zero-depth annulus. Core versus other nonlocal annular pieces is still open. The junction certificate excludes the closed core itself, through the box condition Im x<0 or delta<norm zeta.
+
+REPORT.md details proof scope and remaining mathematics. PLAN9.md contains the full case table and its final update. All earlier reports/checkpoint updates, failed probes and WIP are preserved in continuation_history/ and dev/probe/. No network, agents, Git mutation, installs, environment changes or outside-scope writes occurred. Stop here with the four explicit proof gaps; do not report the requested hJ-only producer as proved.

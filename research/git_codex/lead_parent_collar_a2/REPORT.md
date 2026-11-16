@@ -1,74 +1,77 @@
-# LEAD-CX-PCOLL-A2 continuation 7 report
+# LEAD-CX-PCOLL-A2 continuation 8 report
 
-2026-11-16. PARTIAL. The earlier 2026-11-14 run was interrupted by the lead at a checkpoint, not failed. This restart preserved every accepted object and completed additional inverse/region lemmas and the cumulative audit. Global FundamentalInjectivityProduced and EmbProduced remain open. The requested PCA2MainS5 result from only junctionSmallTarget, OffTubesAnnulusProduced and SmoothNegProduced is NOT proved. Original poincare_4d_topological is INCOMPLETE.
+2026-11-16. PARTIAL. This run worked only on fundamental injectivity. The requested theorem fundamentalInjectivityProduced_holds from hJ alone is NOT proved. New common-box cone/outside and full core/local cases are proved. PCA2InjFinal compiles the full finite case assembly with exactly four still-open families supplied as explicit inputs. No collision counterexample to the target was found. Original poincare_4d_topological is INCOMPLETE.
 
-## New official receipts
+## Official receipts
 
-| Module | Exit-0 probe | Official receipt | Exit | Scope |
-|---|---:|---|---:|---|
-| PCA2ReadoutLocalRegion | 103 | build/PCA2ReadoutLocalRegion-001.json | 0 | Actual local/outside separation |
-| PCA2ReadoutOutside | 104 | build/PCA2ReadoutOutside-001.json | 0 | Outside polar coordinate recovery and local inverse families |
-| PCA2CutoffOrder | 106 | build/PCA2CutoffOrder-001.json | 0 | Quantitative smooth cutoff estimates |
-| PCA2MainS4 | 107 | build/PCA2MainS4-001.json | 0 | Completed interrupted owner composite, still conditional |
-| PCA2ConeOrder | 109 | build/PCA2ConeOrder-001.json | 0 | Actual depth-excess bound and positive zero-weight phase ordering |
-| PCA2ConeLocalTest | 110 | build/PCA2ConeLocalTest-001.json | 0 | Actual positive zero-weight cone/local exclusion |
-| PCA2Audit8 | 111 | build/PCA2Audit8-001.json | 0 | Cumulative throwing audit |
+| Module | Exit-0 probe | Official receipt | Exit |
+|---|---:|---|---:|
+| PCA2OutsideCase9 | 119 | build/PCA2OutsideCase9-001.json | 0 |
+| PCA2CoreCase9 | 120 | build/PCA2CoreCase9-001.json | 0 |
+| PCA2OutsideBox9 | 121 | build/PCA2OutsideBox9-001.json | 0 |
+| PCA2RadialCase9 | 123 | build/PCA2RadialCase9-001.json | 0 |
+| PCA2NearOutside9 | 124 | build/PCA2NearOutside9-001.json | 0 |
+| PCA2CasesRemaining9 | 125 | build/PCA2CasesRemaining9-001.json | 0 |
+| PCA2InjFinal | 127 | build/PCA2InjFinal-001.json | 0 |
+| PCA2Audit9 | 128 | build/PCA2Audit9-001.json | 0 |
 
-Each new module passed a probe before its sole official build. No new official failed builds or watchdog kills. All seven current sources match both source hashes in their receipts, and all modules are <=300 lines. Accepted PCA2ReadoutAngles, PCA2ReadoutPieces, PCA2ReadoutInj, PCA2WindowLift and PCA2EmbWindow were checked against their existing receipts and were not edited or rebuilt. PROVENANCE8.json records these checks.
+Each module passed a probe before its sole official build. No new official failures or watchdog kills. All eight current source hashes match both hashes in their official receipts; all modules are <=300 lines. No accepted/frozen module was edited or rebuilt. PROVENANCE9.json records hashes, sizes and audit counts. The inspection probe of all six cited facts completed at run 115 exit 0.
 
-## What is proved
+## Ordered case table
 
-PCA2ReadoutLocalRegion strengthens the actual local interval estimate to a strict port margin, for both signs and at all parent depths including zero. local_base_strict gives |sigma|<gap; local_realization_norms_lt puts both realization radii below portRadius. local_point_ne_outside and pieceMap_local_ne_outside exclude every outside-inclusion point from the actual local branch. This is an actual image test, not disjointness of complete chart ranges.
+K=closed core, F=left cone, L=local middle, T=right cone, O=outside. D=proved. Z=negative depth excluded; zero-depth extended annulus remains. M=positive zero-weight regime proved; negative/active regime remains. B=common junction box proved; far case remains. G=outside coordinate recovery and same-inverse-domain injection proved; global outside diagonal remains. Every reversed ordered pair follows by symmetry.
 
-PCA2ReadoutOutside defines outsidePolarReadout, reading true depth from the normal norm, base point after removing the tube center, and normal angle through argAt(pi/2). outsidePolarReadout_left proves it recovers exactly outsideF on the full extended outside strip of any actual parent point. The argument bound and positive normal radius are discharged from the preparation. OutsideInverse and outsideAmbientReadout are the accepted A3 inverse families chosen before evaluating an image point. outsideAmbientReadout_left is a genuine local left inverse; same_outside_inverse_domain_inj handles two points in one such domain. No inverse of the whole pieceMap is chosen. Global uniqueness between different inverse domains remains unproved.
+| source/target | K | F | L | T | O |
+|---|---|---|---|---|---|
+| K | D | Z | D | Z | Z |
+| F | Z | D | M | D | B |
+| L | D | M | D | M | D |
+| T | Z | D | M | D | B |
+| O | Z | B | D | B | G |
 
-PCA2CutoffOrder proves smoothTransition(x)<=2x for x>=0 and jCut(eta,X)<=4(eta-X)/eta on 0<=X<=eta. The proof uses the frozen cutoff definition and exp inequalities, with no extra assumption about its slope.
+D suppliers: K/K core_inj; F/F and T/T same_cone_inj; L/L actual_local_inj; F/T different_cones_ne; L/O pieceMap_local_ne_outside; new K/L core_ne_local. New B supplier: cone_outside_near_ne, with the exact left-port phase shift. The positive zero-weight part of M uses positive_zero_weight_cone_ne_local. New zero_ne_negative and coreOther_of_zero_annulus discharge the negative-depth part of Z.
 
-PCA2ConeOrder proves the sharper actual profile estimate lambda(norm zeta)<=epsilon/4, then 0<=regularizedDepth-trueDepth<=epsilon/4. cutGap_le_edge bounds the cutoff perturbation by (eta-X)/16 using the produced epsilon<=eta/16. positive_zero_weight_order places the recovered positive radial phase strictly on the cone side when the blend weight is zero.
+## Exact scope of new case proofs
 
-PCA2ConeLocalTest upgrades this last scalar estimate to an actual block-level separation theorem. positive_zero_weight_cone_ne_local handles either cone of a positive-sign tube, with no extra port-membership input. If the cone value is on the outside port side, the new local/outside theorem applies; otherwise local realization norms recover the positive phase and contradict the local interval. The active blend and negative-sign cases are not claimed.
+PCA2OutsideCase9: outside_collision_coordinates uses injectivity of outsideInclusion on the entire Outside type and reads off parentCoord and outsideF equality. This works on the extended disk. It does not infer source equality solely from equality of gamma base and normal angle. outside_piece_inj_of_gamma supplies the diagonal under OutsideGammaInjective, a stated sufficient planar strip-injection hypothesis which is NOT proved or assumed as an axiom.
 
-The accepted per-window lift has width 1/2 (radius 1/4), and window_openEmbedding_of_readout remains available. Its continuity and open-image inputs for the entire actual map are not proved by the new lemmas above.
+PCA2OutsideBox9: the actual produced eta and compact control give outside base radii near portRadius on BOTH phase sides. gammaY positivity on the outside time interval and the existing normal-angle estimates prove admissible unwrapped angles. outside_box_disk_mem proves the full closed port membership, including depth zero.
 
-## Exact remaining goals
+PCA2NearOutside9: outside_piece_cdisk identifies the actual outside branch at r+jLift j with cdisk(jDisk(jOut r)). It uses the original Outside membership to choose the outside side of the port chart. common_box_cone_outside_eq then converts a collision to equal polar values and applies the two-sided junction InjOn certificate. cone_outside_near_ne excludes the pair on fundamental phases; allowed shared endpoints are treated exactly before the strict fundamental phase exclusions.
 
-No global readout with an image-based classifier and ReadoutLaw has been produced. The following remain:
+PCA2CoreCase9: core_local_formula and core_outside_formula read the original attaching trace in the corresponding chart on the WHOLE closed normal disk. core_ne_local uses the global corrected local left inverse on the local core half, and strict local/outside exclusion on the outside core half. It handles both signs and every zero-depth annular local point. zero_ne_negative packages the boundary exclusion for all actual pieces.
 
-1. Global inverse/uniqueness on the EXTENDED outside strip, across distinct OutsideInverse domains. The accepted parentCoord_injOn has transverse radius delta, not delta+epsilon. Local A3 inverse domains alone do not justify global injection.
-2. Active-blend and negative-sign cone/local ordering; cone/outside overlap uniqueness and candidate-domain selection. A total certificate inverse has a left law only on its certified image, so it cannot be used as a test without checking that domain.
-3. Core/noncore exclusion at depth zero in the extended annulus. The accepted boundary law handles negative depth; the core inverse alone does not settle the annulus.
-4. Continuity of the actual finite piecewise map and of its window lifts across all interfaces and the closed core, and relative openness of the full window images. No EmbProduced producer is asserted.
+PCA2RadialCase9: radial_midpoint_ne proves the true-depth radial row is nonaffine at every positive sigma, arbitrarily close to depth zero. The exact instance sigma=1/8, depths 0,1/4096,1/2048 refutes the affinity premise in the suggested depth-replacement shortcut. This is not a pair of equal G values and not a counterexample to an injection case.
 
-READOUT_SELECTION8.md states these tests in terms of the actual inverse coordinates and gives a possible outside monotonic-coordinate argument. check_gamma8.py supplies only finite diagnostics: 33024 near-endpoint samples give max norm(gamma(t,u)-gamma(0,u))/|t|=.7685199699404814. First-half derivative signs were sampled, with endpoint finite-difference extrema of order 1e-9. None of this proves the global signs or injection. No genuine away-from-endpoint collision was found or certified.
+FACT_CHECKS9.md records all six fact checks, their valid consequences and the remaining steps. The full source table and proof plan were written in PLAN9.md before new Lean work, then updated with the final case statuses.
 
-## Exact final target hypotheses
-
-The accepted pcollA2TargetR2_of_junctionSmall and pcollA2CertifiedTargetR2_of_junctionSmall still require exactly:
-
-```lean
-(hJ : junctionSmallTarget)
-(hT : PCA2.OffTubesAnnulusProduced hJ)
-(hI : PCA2.FundamentalInjectivityProduced hJ)
-(hE : PCA2.EmbProduced hJ)
-(hS : PCA2.SmoothNegProduced hJ)
-```
-
-Their conclusions remain pcollA2TargetR2 and pcollA2CertifiedTargetR2, respectively. Their joint residual hypotheses are not established here. No weaker frozen target was substituted.
-
-The interrupted PCA2MainS4 module is now compiled. Its theorems pcollA2TargetR2_of_inj_emb_smooth_and_offTubesReduction and pcollA2CertifiedTargetR2_of_inj_emb_smooth_and_offTubesReduction have exactly:
+## Exact compiled final statement: conditional
 
 ```lean
-(hJ : junctionSmallTarget)
-(hTI : PCA2.FundamentalInjectivityProduced hJ → PCA2.OffTubesAnnulusProduced hJ)
-(hI : PCA2.FundamentalInjectivityProduced hJ)
-(hE : PCA2.EmbProduced hJ)
-(hS : PCA2.SmoothNegProduced hJ)
+Poincare4D.ParentCollarLead.PCA2.fundamentalInjectivityProduced_of_remaining_cases
+    (hJ : junctionSmallTarget)
+    (hR : PCA2.RemainingInjectionCases hJ) : PCA2.FundamentalInjectivityProduced hJ
 ```
 
-This lets the reduction's owner substitute its offTubesAnnulusProduced_of_inj theorem. It is not the requested three-hypothesis MainS5, and still requires injection and embedding explicitly. No off-tubes or negative smoothness definition/result was changed or worked on.
+RemainingInjectionCases hJ has exactly four fields, each instantiated ONLY at chosenTube(hJ,sign,k,epsilon0,hpositive):
 
-## Cumulative audit and boundaries
+- core_other: core versus a nonlocal noncore point. coreOther_of_zero_annulus reduces this input to the zero-depth extended annulus; boundary supplies negative depth.
+- cone_local: cone/local pairs only when sign is negative or the blend weight is nonzero. The positive zero-weight part is supplied internally.
+- cone_far: cone/outside pairs with the outside lifted phase outside the common junction box. The near part is supplied internally.
+- outside: the full outside diagonal on the extended disk. outsideDiagonal_of_gamma supplies this field if planar strip injection is proved.
 
-PCA2Audit8 official 001 exit 0: 43 modules, 498 declarations, 357 theorem declarations including generated ones, constant closure 43838. Only propext, Quot.sound and Classical.choice occur as axioms. The audit throws on unknown constants, disallowed owned declarations, unsafe/partial closure declarations and other axioms. It rejects the superseded UniformAssemblyAvailable from closure. Both statement freezes, prior input manifests and FROZEN_INPUTS8.sha256 verify. Audit8 covers every accepted inverse/lift WIP module from the interrupted run as well as all new proof modules; no Audit7 receipt is claimed.
+These fields are definitions of unproved propositions, not new axioms or producer theorems. Their truth is NOT asserted. They quantify over actual produced preparations, not every arbitrary preparation. The conditional theorem performs every core/phase split and every reversed case; it is not an hJ-only injection result.
 
-All writes remained inside the allocated scope. No network, subagents, Git mutation, installs, environment/toolchain/configuration edits or dependency rebuilds. Exit-0 and other frozen files were not edited or rebuilt. Failed probes and WIP are preserved. HANDOFF.md records the precise mathematical block. The original Poincare theorem is neither completed nor claimed as completed.
+## Remaining mathematics
+
+Global outside strip injection is still needed after exact coordinate recovery. The older parentCoord_injOn has transverse radius delta and cannot directly handle delta+epsilon. The common inverse-domain lemma and the cited inclusion embedding do not themselves prove the full diagonal.
+
+Negative-sign and active-blend cone/local pairs need the remaining monotone/image-order argument. The radial row is nonlinear in true depth, and changing only that depth would also affect the retained normal row. The accepted positive zero-weight proof is preserved and called by the assembly.
+
+Far cone/outside pairs and core versus nonlocal zero-depth annulus need their actual image tests. The common-box certificate applies to the open phase/disk box intersected with the closed parent depth half, and excludes the closed core itself. It cannot directly supply these remaining cases. No embedding task or off-tubes/smoothness task was undertaken.
+
+## Throwing audit and provenance
+
+PCA2Audit9 official 001 exit 0: 50 modules, 542 declarations, 386 theorem declarations including generated ones, closure 43921. Exactly propext, Quot.sound, Classical.choice occur as axioms. The audit throws on unknown constants, disallowed owned declarations, unsafe/partial closure declarations, and all other axioms. It rejects superseded UniformAssemblyAvailable from closure. Both statement freezes, earlier input manifests and FROZEN_INPUTS9.sha256 verify. The typed consumer checks the exact new conditional statement.
+
+All writes stayed inside scope. No network, subagents, Git mutation, installs, environment/toolchain/configuration edits or dependency rebuilds. All failed probes and earlier WIP are preserved. HANDOFF.md is the lead takeover point, with the case table and exact remaining fields. No hJ-only producer, collision counterexample, or completed original Poincare theorem is claimed.

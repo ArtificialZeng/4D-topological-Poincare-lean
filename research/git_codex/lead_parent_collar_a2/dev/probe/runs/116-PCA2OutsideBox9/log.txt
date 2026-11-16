@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OutsideBox9.lean:22:63: error: linarith failed to find a contradiction
+t u : ℝ
+ht : t ∈ Icc 0 1
+hu : |u| ≤ 1 / 16
+h : ℝ := BoundaryPeriodicOutside.hump t
+hh0 : 0 ≤ h
+hh1 : h ≤ 1 / 4
+hsq : h ^ 2 ≤ 1 / 16
+hcos : 1 / 2 ≤ Real.cos (u / 2)
+ha : 1 / 4 ≤ portRadius + 3 * portRadius * h
+a✝ : portRadius + 3 * portRadius * h < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OutsideBox9.lean:55:45: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+habs : |q.1.re - jTau j| < T.coordinates.η
+hs : jSide j * (q.1.re - jTau j) ≤ 0
+hζ : ‖q.2‖ ≤ 1 / 16
+hp : ‖(0, 0, q.1.re - jTau j)‖ < controlRadius (sign k)
+hbase : |(jOut (sign k) j q).1.re - portRadius| < 1 / 32
+hx : jTau j + (q.1.re - jTau j) = q.1.re
+he : outsideBaseParam j (0, 0, q.1.re - jTau j) q.2 = (jOut (sign k) j q).1.re
+ht : jOutT j q ∈ Icc 0 1
+hu : |q.2.re| ≤ 1 / 16
+hv : |q.2.im| ≤ 1 / 16
+hy : 0 < BoundaryPeriodicOutside.gammaY (jOutT j q) q.2.re
+harg : 0 < (BoundaryPeriodicOutside.gamma (jOutT j q) q.2.re - jShift j).im
+a✝ : ?m.589 < -1 / 64
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OutsideBox9.lean:68:14: error: Type mismatch
+  hθ
+has type
+  |BoundaryPeriodicFamily.normalAngle (sign k) (65 / 64) q.2.re q.2.im - Real.pi / 2| < Real.pi / 2
+but is expected to have type
+  |BoundaryPeriodicFamily.normalAngle (sign k) (jOutT j q) q.2.re q.2.im - Real.pi / 2| < Real.pi / 2
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2OutsideBox9.lean:80:2: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+habs : |q.1.re - jTau j| < T.coordinates.η
+hs : jSide j * (q.1.re - jTau j) ≤ 0
+h : jPolarOK (sign k) (jOut (sign k) j q)
+a✝ : normalRadius < normalRadius + q.1.im
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4147584 secs=11 run=116-PCA2OutsideBox9
