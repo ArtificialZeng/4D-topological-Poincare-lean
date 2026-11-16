@@ -1,0 +1,122 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:92:43: error: Application type mismatch: The argument
+  hi
+has type
+  ContinuousAt.{u_1, 0} ((fun p => (h p.1) p.2) ∘ fun x => (x.1, (↑c ∘ Prod.snd) x)) p
+but is expected to have type
+  ContinuousAt.{0, 0} (⇑(h p.1)) (↑c p.2)
+in the application
+  ContinuousAt.comp (OpenPartialHomeomorph.continuousAt c.symm hmem) hi
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:92:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousAt.congr_of_eventuallyEq
+  (ContinuousAt.comp (OpenPartialHomeomorph.continuousAt c.symm hmem) sorry)`
+  ContinuousAt.{0, u_1} ?m.234 (↑c p.2)
+with the goal
+  ContinuousAt.{u_1, u_1} (fun p => (H p.1) p.2) p
+
+Note: The full type of `ContinuousAt.congr_of_eventuallyEq
+  (ContinuousAt.comp (OpenPartialHomeomorph.continuousAt c.symm hmem) sorry)` is
+  ?m.234 =ᶠ[𝓝 (↑c p.2)] ↑c.symm ∘ ⇑(h p.1) → ContinuousAt ?m.234 (↑c p.2)
+
+case pos
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+c : OpenPartialHomeomorph Z E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ c.target
+h : ℝ → E ≃ₜ E
+hh : Continuous fun p => (h p.1) p.2
+hf : ∀ (t : ℝ), ∀ x ∉ K, (h t) x = x
+H : ℝ → Z ≃ₜ Z
+hm : ∀ (t : ℝ), ∀ x ∈ c.source, (H t) x = ↑c.symm ((h t) (↑c x))
+hfix : ∀ (t : ℝ), ∀ x ∉ ↑c.symm '' K, (H t) x = x
+hclosed : IsClosed[inst✝¹] (↑c.symm '' K)
+p : ℝ × Z
+hx : p.2 ∈ c.source
+hmem : (h p.1) (↑c p.2) ∈ c.target
+hc : ContinuousAt (↑c ∘ Prod.snd) p
+hi : ContinuousAt ((fun p => (h p.1) p.2) ∘ fun x => (x.1, (↑c ∘ Prod.snd) x)) p
+⊢ ContinuousAt (fun p => (H p.1) p.2) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:120:50: error: Application type mismatch: The argument
+  Continuous.continuousAt continuous_snd
+has type
+  ContinuousAt Prod.snd ?m.238
+but is expected to have type
+  ContinuousAt (↑a) x
+in the application
+  ContinuousAt.comp (OpenPartialHomeomorph.continuousAt a.symm (OpenPartialHomeomorph.map_source a hxi))
+    (Continuous.continuousAt continuous_snd)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:135:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑a.symm (↑a x)
+in the target expression
+  (fun p => ↑a.symm p.2) (t, ↑a x) ∈ c.source
+
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+M : IntersectionAmbient X
+inst✝ : T2Space M.Space
+q : M.Space
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ (M.charts.chart q).target
+h : ℝ → E ≃ₜ E
+hh : ContDiff ℝ ∞ fun p => (h p.1) p.2
+hf : ∀ (t : ℝ), ∀ x ∉ K, (h t) x = x
+H : ℝ → M.Space ≃ₜ M.Space
+hm : ∀ (t : ℝ), ∀ x ∈ (M.charts.chart q).source, (H t) x = ↑(M.charts.chart q).symm ((h t) (↑(M.charts.chart q) x))
+hfix : ∀ (t : ℝ), ∀ x ∉ ↑(M.charts.chart q).symm '' K, (H t) x = x
+c : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart q
+hclosed : IsClosed (↑c.symm '' K)
+t : ℝ
+i j x : M.Space
+hxi : x ∈ (M.charts.chart i).source
+hxj : (H t) x ∈ (M.charts.chart j).source
+a : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart i
+b : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart j
+ha : ContinuousAt (fun p => ↑a.symm p.2) (t, ↑a x)
+hx : x ∈ c.source
+hmem : (h t) (↑c x) ∈ (M.charts.chart q).target
+hHc : (H t) x ∈ c.source
+hcoord : ↑c ((H t) x) = (h t) (↑c x)
+hout : ContDiffAt ℝ ∞ (↑(M.charts.chart j) ∘ ↑(M.charts.chart q).symm) ((h t) (↑c x))
+hin : ContDiffAt ℝ ∞ ((↑(M.charts.chart q) ∘ ↑(M.charts.chart i).symm) ∘ Prod.snd) (t, ↑a x)
+hmid :
+  ContDiffAt ℝ ∞
+    ((fun p => (h p.1) p.2) ∘ fun x => (x.1, ((↑(M.charts.chart q) ∘ ↑(M.charts.chart i).symm) ∘ Prod.snd) x)) (t, ↑a x)
+hmid' : ContDiffAt ℝ ∞ (fun p => (h p.1) (↑c (↑a.symm p.2))) (t, ↑a x)
+hout' : ContDiffAt ℝ ∞ (↑b ∘ ↑c.symm) ((h t) (↑c (↑a.symm (↑a x))))
+⊢ (fun p => ↑a.symm p.2) (t, ↑a x) ∈ c.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:145:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑a.symm (↑a x)
+in the target expression
+  (fun p => ↑a.symm p.2) (t, ↑a x) ∈ (↑c.symm '' K)ᶜ
+
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+M : IntersectionAmbient X
+inst✝ : T2Space M.Space
+q : M.Space
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ (M.charts.chart q).target
+h : ℝ → E ≃ₜ E
+hh : ContDiff ℝ ∞ fun p => (h p.1) p.2
+hf : ∀ (t : ℝ), ∀ x ∉ K, (h t) x = x
+H : ℝ → M.Space ≃ₜ M.Space
+hm : ∀ (t : ℝ), ∀ x ∈ (M.charts.chart q).source, (H t) x = ↑(M.charts.chart q).symm ((h t) (↑(M.charts.chart q) x))
+hfix : ∀ (t : ℝ), ∀ x ∉ ↑(M.charts.chart q).symm '' K, (H t) x = x
+c : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart q
+hclosed : IsClosed (↑c.symm '' K)
+t : ℝ
+i j x : M.Space
+hxi : x ∈ (M.charts.chart i).source
+hxj : (H t) x ∈ (M.charts.chart j).source
+a : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart i
+b : OpenPartialHomeomorph M.Space FourSpace := M.charts.chart j
+ha : ContinuousAt (fun p => ↑a.symm p.2) (t, ↑a x)
+hx : x ∉ c.source
+hxK : x ∉ ↑c.symm '' K
+hxj' : x ∈ b.source
+⊢ (fun p => ↑a.symm p.2) (t, ↑a x) ∈ (↑c.symm '' K)ᶜ
+
+exit=1 killed=None peak_rss_kb=4095936 secs=11 run=056-GPLPasteProbe

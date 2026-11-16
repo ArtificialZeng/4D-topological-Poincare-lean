@@ -1,3 +1,151 @@
+# FINAL -- continuation 6, 2026-11-16
+
+Status: PARTIAL; exact globalDiskTransversalityTarget_holds NOT PROVED.
+Claude leads. Original theorem INCOMPLETE; no native row-4 leaf closed.
+
+## Concrete new proofs
+- GPLPaste: arbitrary chart extension, joint continuity both ways, joint
+  smoothness in EVERY native chart both ways, compact common support,
+  regular-locus preservation, temporal identity/equality transport,
+  existential chart-smallness both ways and compact chart-inverse modulus.
+- GPLTransport: actual native ImmersedSurface for moved k f, with EXACT same
+  source charts; smoothness and injective derivative derived from the ambient
+  family/inverse and marking. No desired terminal immersion assumed.
+- GPLUpdate: global smooth extensions near compact sets; tube-lemma uniform
+  parameter control; actual uniform C1 bounds near zero; local version needs
+  smoothness only on an open neighbourhood of {0} x K.
+- GPLCarrier: Geometry supplies ambient T2; actual JOINT native family/inverse
+  lifts and temporal equalities follow from the original embedding.
+- GPLIncidence: authorized one-line source restatement of accepted DS bridge
+  after probe 046 found the object prefix unavailable. No object/path changed.
+
+## Official receipts (all first attempts, exit 0, no warnings/kills)
+GPLIncidence-001 after probe 052; GPLPaste-001 after 062;
+GPLTransport-001 after 064; GPLUpdate-001 after 068;
+GPLCarrier-001 after 070; GPLAudit5-001 after 071.
+Sizes: 18/267/126/120/59/101 lines, all <=300.
+Audit5: 423 owned declarations, 50988 closure constants, std3 only.
+Five chart targets remain closed; global target explicitly OPEN in the gate.
+
+## Exact next proof obligation, not an assumed producer
+Refine the actual Problem source windows into small parameter disks; represent
+all relevant fixed branches in common charts; choose an admissible support
+inside region away fixedSet; choose one vector meeting local GP and all old
+C1 budgets; paste/lift/transport using the proven suppliers; update every
+Window/Piece coordinate extension and retain an interior cover. Then prove
+finite induction, composed support/time/metric/chart budgets, compact native
+incidence finiteness, and apply the available enumeration bridge.
+No GPLInduct or GPLGlobal goal proof is claimed.
+
+CAUTION: the frozen chart disk theorem assumes boundary-image subset F.
+An artificial refinement disk does not automatically satisfy this. Do not add
+an unprepared artificial boundary to F. The accepted underlying
+GPLDiskRegular.exists_small_cutoff_transverse on arbitrary parameter sets
+avoids that boundary premise, or boundary preparation must first be proved.
+Similarly, previously transverse ambient IMAGE pieces need not be prepared
+for another branch at a self-intersection; preserve them by C1 stability,
+not a false fixed-image premise. Neither issue makes the global target false.
+
+## Smallness and gluing precision
+Frozen ChartSmall is existential in the finite atlas. One pasted move uses
+its own anchor chart (and PastedFamily.symm for inverse). Other-chart smoothness
+is proved; no bound in every other chart is claimed. A finite-atlas uniform
+constant for composed smallness remains; REPORT gives its exact 40-70-line
+helper and hints. Base C0 supplier uses ContinuousOn.union_of_isOpen; our joint
+open-cover argument uses ContinuousAt.congr_of_eventuallyEq.
+
+## Preservation and evidence
+VERIFICATION5.json checks ALL earlier exit-0 sources/objects and both freezes
+unchanged, and all new receipts/snapshots/logs/objects. Original environment
+and wrappers match their original hashes. No GP-b cutoff import, network,
+agent, Git mutation, install, object copy, dependency rebuild, environment edit
+or write outside this scope. All new exit-0 sources are now read-only.
+No independent acceptance is claimed. No work remains running.
+REPORT.md and PROOF_DAG.md map this partial result to A9.4/B4a/B8c and retain
+the exact remaining obligations. Previous documents are preserved separately.
+
+---
+
+## Preserved historical ledger
+
+# Continuation 6 -- audit probe passed, global goal still OPEN
+
+GPLAudit5 probe 071 exit 0: 423 owned declarations, closure 50988, std3 only.
+Official GPLAudit5-001 launched. Five chart targets remain closed; the frozen
+global target is explicitly OPEN, with no claimed global theorem.
+GPLIncidence/Paste/Transport/Update/Carrier official builds all exit 0 on first
+attempts. New modules supply G1/G2 and substantial G3 helpers, but no finite
+cover local-improvement theorem for the actual Problem pieces or G4 induction.
+Preparing exact remaining-work handoff and verification; no environment edit.
+
+---
+
+# Continuation 6 -- component results
+
+Official GPLIncidence-001, GPLPaste-001, GPLTransport-001 and GPLUpdate-001
+all exit 0, first official attempts. GPLCarrier probe 070 exit 0; official
+GPLCarrier-001 launched. Joint native lifts and their inverse continuity are
+derived from the embedding, not assumed; compatible metric supplies T2.
+G1 pasting and G2 native immersion transport have actual supplier proofs.
+G3 now has global extension and local uniform-C1 parameter suppliers.
+The native local-improvement/refinement and G4 induction are still OPEN.
+No global target theorem or desired one-step producer hypothesis is introduced.
+Preparing audit5 and exact continuation handoff.
+
+---
+
+# Continuation 6 -- transport official, generic update probe complete
+
+GPLTransport-001 official exit 0 after direct probe 064.
+GPLUpdate probe 068 exit 0; GPLUpdate-001 launched. Proves a global smooth
+extension near compact sets; tube-lemma uniform parameter control; actual
+uniform C1 slice bounds for jointly smooth families; and the local version
+requiring smoothness only near {0} x K, as chart transitions provide.
+These are real suppliers, but their application to the finite Problem pieces
+and the support-admissible local improvement/finite induction is not yet done.
+GPLCarrier joint native lift is being probed. No global target proof claimed.
+
+---
+
+# Continuation 6 -- pasting official, native transport probe passed
+
+GPLPaste-001 official exit 0. Probe 064 of GPLTransport exit 0; official
+GPLTransport-001 launched. transport_immersion constructs the actual native
+ImmersedSurface with exactly the old source charts, deriving smoothness and
+rank from the ambient smooth family and inverse. Fixed g is not changed.
+Pasting gluing provenance checked by probe 065: the compatible generic C0
+supplier uses Mathlib ContinuousOn.union_of_isOpen; our joint-family proof
+uses continuous_iff_continuousAt and ContinuousAt.congr_of_eventuallyEq.
+No incompatible cutoff-isotopy import. Remaining: update/C1 budget suppliers
+and the finite-cover global induction (not yet proved).
+
+---
+
+# Continuation 6 -- pasted-family proof probe passed
+
+GPLIncidence-001 official exit 0: authorized one-line source restatement of
+accepted DS-LEAD-006 after import probe 046 failed (prefix unavailable).
+No object copied or environment edited.
+GPLPaste probe 062 exit 0; GPLPaste-001 launched. Contains actual chart
+extension, joint continuity both ways, smoothness in every chart both ways,
+compact support, regular-locus preservation, identity/stationarity transport,
+chart smallness in both directions (via symm), and compact inverse modulus
+for ambient-metric smallness. Uses the importable generic C0 extension,
+not the incompatible cutoff isotopy. GPLTransport is in probe development.
+
+---
+
+# Continuation 6 ACTIVE -- 2026-11-16
+
+Claude leads. AcceptGPLGlobalPartial (ff424d54dc) accepted the global freeze,
+sanity, stability and one-move lift. Exact goal remains the frozen global
+existence theorem. All previous exit-0 modules/freezes stay read-only.
+Order: chart pasting, native transport, updated extensions/C1 budgets, finite
+induction. Probe the accepted DeepSeek incidence object before any local use.
+No new builds yet. No agents/network/Git mutations/environment edits.
+
+---
+
 # FINAL -- continuation 5, 2026-11-16
 
 Status: PARTIAL DELIVERY; global finite-cover existence remains OPEN.

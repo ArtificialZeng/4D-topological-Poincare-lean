@@ -1,0 +1,2 @@
+import FiniteIncidence
+#check @Poincare4D.GPLBridge.finiteIntersections_of_finite_incidence

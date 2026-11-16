@@ -1,0 +1,74 @@
+import GPLGlobalLift
+import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+import Mathlib.Topology.UniformSpace.HeineCantor
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+open scoped ContDiff
+namespace Poincare4D.GPL.Global
+open Thm51Rows34.R2
+
+/-- Extend a genuine chart-domain homeomorphism by identity. The generic
+supplier uses open-cover continuity; no quotient-specific extension is used. -/
+theorem exists_chart_extension {Z : Type*} [TopologicalSpace Z] [T2Space Z]
+    (c : OpenPartialHomeomorph Z E) {K : Set E} (hK : IsCompact K) (hKt : K ⊆ c.target)
+    (h : E ≃ₜ E) (hfix : ∀ x, x ∉ K → h x = x) :
+    ∃ H : Z ≃ₜ Z,
+      (∀ x ∈ c.source, H x = c.symm (h (c x))) ∧
+      (∀ x ∈ c.source, H.symm x = c.symm (h.symm (c x))) ∧
+      (∀ x, x ∉ c.symm '' K → H x = x ∧ H.symm x = x) ∧
+      IsCompact (c.symm '' K) ∧ c.symm '' K ⊆ c.source := by
+  have hi := invariant_of_fixed_compl h hKt hfix
+  let e : ↥c.symm.source ≃ₜ ↥c.symm.source := h.subtype hi
+  let j : ↥c.symm.source → Z := c.symm.source.domRestrict c.symm
+  have hsub : IsCompact (Subtype.val ⁻¹' K : Set ↥c.symm.source) := by
+    rw [Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_right.mpr hKt]
+    exact hK
+  obtain ⟨H, hm, hf, _⟩ := DifferentialGeometry.Topology.exists_homeomorph_extension_of_isOpenEmbedding
+    c.symm.isOpenEmbedding_restrict e hsub (fun p hp => Subtype.ext (hfix p hp))
+  have hsupport : j '' (Subtype.val ⁻¹' K : Set ↥c.symm.source) = c.symm '' K := by
+    ext x
+    constructor
+    · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
+    · rintro ⟨p, hp, rfl⟩; exact ⟨⟨p, hKt hp⟩, hp, rfl⟩
+  have hm' : ∀ y : ↥c.symm.source, H (j y) = j (e y) := hm
+  have hf' : ∀ x, x ∉ j '' (Subtype.val ⁻¹' K : Set ↥c.symm.source) → H x = x := hf
+  have hinv (p : ↥c.symm.source) : H.symm (j p) = j (e.symm p) := by
+    apply H.injective
+    rw [H.apply_symm_apply, hm', e.apply_symm_apply]
+  refine ⟨H, ?_, ?_, ?_, ?_, ?_⟩
+  · intro x hx
+    have hh := hm ⟨c x, c.map_source hx⟩
+    change H (c.symm (c x)) = c.symm (h (c x)) at hh
+    rwa [c.left_inv hx] at hh
+  · intro x hx
+    have hh := hinv ⟨c x, c.map_source hx⟩
+    change H.symm (c.symm (c x)) = c.symm (h.symm (c x)) at hh
+    rwa [c.left_inv hx] at hh
+  · intro x hx
+    have he := hf' x (by rwa [hsupport])
+    exact ⟨he, H.symm_apply_eq.mpr he.symm⟩
+  · exact hK.image_of_continuousOn (c.continuousOn_symm.mono hKt)
+  · rintro x ⟨y, hy, rfl⟩; exact c.map_target (hKt hy)
+
+/-- Smooth chart transitions at an actual overlap point, in the original atlas. -/
+theorem transition_smooth_at {Z : Type*} [TopologicalSpace Z]
+    (C : OrientedCharts E Z) (i j x : Z)
+    (hi : x ∈ (C.chart i).source) (hj : x ∈ (C.chart j).source) :
+    ContDiffAt ℝ ∞ ((C.chart j) ∘ (C.chart i).symm) (C.chart i x) := by
+  have ho : IsOpen ((C.chart i).target ∩ (C.chart i).symm ⁻¹' (C.chart j).source) :=
+    ((C.chart i).symm.trans (C.chart j)).open_source
+  apply (C.smooth_transition i j).contDiffAt (ho.mem_nhds ?_)
+  exact ⟨(C.chart i).map_source hi, by change (C.chart i).symm ((C.chart i) x) ∈ (C.chart j).source; rw [(C.chart i).left_inv hi]; exact hj⟩
+
+/-- Uniform ambient-metric smallness on the SAME compact chart support. -/
+theorem chart_inverse_modulus {Z : Type*} [MetricSpace Z]
+    (c : OpenPartialHomeomorph Z E) {K : Set E} (hK : IsCompact K) (hKt : K ⊆ c.target)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ K, ∀ y ∈ K,
+      dist x y < δ → dist (c.symm x) (c.symm y) < ε := by
+  exact Metric.uniformContinuousOn_iff.mp
+    (hK.uniformContinuousOn_of_continuous (c.continuousOn_symm.mono hKt)) ε hε
+
+end Poincare4D.GPL.Global

@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:26:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c.target ∩ K
+in the target expression
+  IsCompact (c.symm.source ∩ K)
+
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+c : OpenPartialHomeomorph Z E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ c.target
+h : E ≃ₜ E
+hfix : ∀ x ∉ K, h x = x
+hi : ∀ (x : E), x ∈ c.target ↔ h x ∈ c.target
+e : ↑c.symm.source ≃ₜ ↑c.symm.source := h.subtype hi
+j : ↑c.symm.source → Z := c.symm.source.domRestrict ↑c.symm
+⊢ IsCompact (c.symm.source ∩ K)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:89:40: error: Application type mismatch: The argument
+  p
+has type
+  ℝ × Z
+of sort `Type u_1` but is expected to have type
+  ContinuousAt Prod.snd p
+of sort `Prop` in the application
+  ContinuousAt.comp (OpenPartialHomeomorph.continuousAt c hx) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:119:4: error: Type mismatch
+  ContinuousAt.comp (OpenPartialHomeomorph.continuousAt a.symm (OpenPartialHomeomorph.map_source a hxi)) ?m.229 ?m.241
+has type
+  ?m.230 ∈ Filter.map (↑a.symm ∘ ↑a) (𝓝 x)
+but is expected to have type
+  ContinuousAt (fun p => ↑a.symm p.2) (t, ↑a x)
+
+exit=1 killed=None peak_rss_kb=4066048 secs=11 run=054-GPLPasteProbe

@@ -1,0 +1,7 @@
+import GPLGlobalStatements
+import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for (n,_) in (← getEnv).constants.toList do
+  if n.toString.endsWith "exists_homeomorph_extension_of_isOpenEmbedding" then logInfo m!"{n}"

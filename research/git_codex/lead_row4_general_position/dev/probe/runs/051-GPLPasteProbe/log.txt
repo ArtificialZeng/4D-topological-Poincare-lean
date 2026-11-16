@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:37:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H (c.symm.source.domRestrict ↑c.symm ?y)
+in the target expression
+  j p = H (j (e.symm p))
+
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+c : OpenPartialHomeomorph Z E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ c.target
+h : E ≃ₜ E
+hfix : ∀ x ∉ K, h x = x
+hi : ∀ (x : E), x ∈ c.target ↔ h x ∈ c.target
+e : ↑c.target ≃ₜ ↑c.target := h.subtype hi
+j : ↑c.target → Z := c.symm.source.domRestrict ↑c.symm
+hsub : IsCompact (Subtype.val ⁻¹' K)
+H : Z ≃ₜ Z
+hm : ∀ (y : ↑c.symm.source), H (c.symm.source.domRestrict (↑c.symm) y) = c.symm.source.domRestrict (↑c.symm) (e y)
+hf : ∀ x ∉ c.symm.source.domRestrict ↑c.symm '' Subtype.val ⁻¹' K, H x = x
+right✝ :
+  ∀ (s : Set ↑c.symm.source),
+    ⇑H '' c.symm.source.domRestrict ↑c.symm '' s = c.symm.source.domRestrict ↑c.symm '' ⇑e '' s
+hsupport : j '' Subtype.val ⁻¹' K = ↑c.symm '' K
+p : ↑c.target
+⊢ j p = H (j (e.symm p))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:41:56: error(lean.unknownIdentifier): Unknown constant `Homeomorph.subtype_apply`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:41:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq Z (H x) (↑c.symm ↑((h.subtype hi) ⟨↑c x, ⋯⟩))
+but is expected to have type
+  @Eq Z (H x) (↑c.symm (h (↑c x)))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:44:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  H.symm (c.symm.source.domRestrict ↑c.symm ⟨↑c x, ⋯⟩) =
+    c.symm.source.domRestrict (↑c.symm) ((h.subtype hi).symm ⟨↑c x, ⋯⟩)
+but is expected to have type
+  H.symm x = ↑c.symm (h.symm (↑c x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:46:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  j '' Subtype.val ⁻¹' K
+in the target expression
+  x ∉ c.symm.source.domRestrict ↑c.symm '' Subtype.val ⁻¹' K
+
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+c : OpenPartialHomeomorph Z E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ c.target
+h : E ≃ₜ E
+hfix : ∀ x ∉ K, h x = x
+hi : ∀ (x : E), x ∈ c.target ↔ h x ∈ c.target
+e : ↑c.target ≃ₜ ↑c.target := h.subtype hi
+j : ↑c.target → Z := c.symm.source.domRestrict ↑c.symm
+hsub : IsCompact (Subtype.val ⁻¹' K)
+H : Z ≃ₜ Z
+hm : ∀ (y : ↑c.symm.source), H (c.symm.source.domRestrict (↑c.symm) y) = c.symm.source.domRestrict (↑c.symm) (e y)
+hf : ∀ x ∉ c.symm.source.domRestrict ↑c.symm '' Subtype.val ⁻¹' K, H x = x
+right✝ :
+  ∀ (s : Set ↑c.symm.source),
+    ⇑H '' c.symm.source.domRestrict ↑c.symm '' s = c.symm.source.domRestrict ↑c.symm '' ⇑e '' s
+hsupport : j '' Subtype.val ⁻¹' K = ↑c.symm '' K
+hinv : ∀ (p : ↑c.target), H.symm (j p) = j (e.symm p)
+x : Z
+hx : x ∉ ↑c.symm '' K
+⊢ x ∉ c.symm.source.domRestrict ↑c.symm '' Subtype.val ⁻¹' K
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Subtype.val ⁻¹' K
+  has type
+    Set ↑c.target
+  but is expected to have type
+    Set ↑c.symm.source
+  in the application
+    c.symm.source.domRestrict ↑c.symm '' Subtype.val ⁻¹' K
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLPasteProbe.lean:59:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(C.chart i).symm (↑(C.chart i) x)
+in the target expression
+  ↑(C.chart i) x ∈ ↑(C.chart i).symm ⁻¹' (C.chart j).source
+
+Z : Type u_1
+inst✝ : TopologicalSpace Z
+C : OrientedCharts E Z
+i j x : Z
+hi : x ∈ (C.chart i).source
+hj : x ∈ (C.chart j).source
+ho : IsOpen ((C.chart i).target ∩ ↑(C.chart i).symm ⁻¹' (C.chart j).source)
+⊢ ↑(C.chart i) x ∈ ↑(C.chart i).symm ⁻¹' (C.chart j).source
+
+exit=1 killed=None peak_rss_kb=3987168 secs=12 run=051-GPLPasteProbe
