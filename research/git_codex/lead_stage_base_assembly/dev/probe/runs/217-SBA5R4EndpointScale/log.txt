@@ -1,0 +1,113 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:67:15: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_two`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:72:24: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+hsign : sign k = true
+δ : ℝ := ExplicitFiniteGeneratorTubes.radius sign k
+W : ℝ := Real.pi + 2 * gap
+c : ℝ := gap / (2 * W)
+hδ : 0 < δ
+hW : 0 < W
+hc : 0 < c
+hn : ¬P.η₀ ≤ gap / (2 * (Real.pi + 2 * gap))
+he : c < P.η₀
+τ : ℝ := (c + P.η₀) / 2
+hτc : c < τ
+hτη : τ < P.η₀
+hτ : 0 < τ
+hτcap : τ < 1 / 32
+t : ℝ := (AffineMap.lineMap (leftParameter true) (rightParameter true)) (2 * τ)
+ht : Real.pi / 2 < t
+htcap : t < Real.pi
+q : ℝ → Ambient := fun s => (↑τ, -↑s)
+B : ℝ → ℝ := fun s => (collarCoordR (sign k) P.lam (toCollar (q s))).2.1
+d : ℝ → ℝ := fun s => regDepth P.lam 0 (-↑s)
+hlamzero : P.lam δ = 0
+⊢ √(P.lam |δ| ^ 2) = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:75:4: error: 'change' tactic failed, pattern
+  (collarBase (sign k) (d δ) (t, -δ)).1 < 0
+is not definitionally equal to target
+  B δ < 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:86:69: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:90:24: error(lean.invalidField): Invalid field `and`: The environment does not contain `Exists.and`, so it is not possible to project the field `and` from an expression
+  self_mem_nhdsWithin
+of type
+  ∃ a ∈ 𝓝 ?m.1171, ∃ b ∈ 𝓟 ?m.1172, ?m.1172 = a ∩ b
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:107:6: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+hsign : sign k = true
+δ : ℝ := ExplicitFiniteGeneratorTubes.radius sign k
+W : ℝ := Real.pi + 2 * gap
+c : ℝ := gap / (2 * W)
+hδ : 0 < δ
+hW : 0 < W
+hc : 0 < c
+hn✝ : ¬P.η₀ ≤ gap / (2 * (Real.pi + 2 * gap))
+he : c < P.η₀
+τ : ℝ := (c + P.η₀) / 2
+hτc : c < τ
+hτη : τ < P.η₀
+hτ : 0 < τ
+hτcap : τ < 1 / 32
+t : ℝ := (AffineMap.lineMap (leftParameter true) (rightParameter true)) (2 * τ)
+ht : Real.pi / 2 < t
+htcap : t < Real.pi
+q : ℝ → Ambient := fun s => (↑τ, -↑s)
+B : ℝ → ℝ := fun s => (collarCoordR (sign k) P.lam (toCollar (q s))).2.1
+d : ℝ → ℝ := fun s => regDepth P.lam 0 (-↑s)
+hlamzero : P.lam δ = 0
+hdδ : d δ = 0
+hBδ : B δ < 0
+hdc : Continuous d
+hBc : Continuous B
+hn : ∀ᶠ (s : ℝ) in 𝓝 δ, B s < 0 ∧ d s < 2 * τ ∧ s < δ + P.ε
+hnear : ∀ᶠ (s : ℝ) in 𝓝[>] δ, δ < s ∧ B s < 0 ∧ d s < 2 * τ ∧ s < δ + P.ε
+s : ℝ
+hs : δ < s
+hbs : B s < 0
+hds : d s < 2 * τ
+hss : s < δ + P.ε
+hspos : 0 < s
+hnorm : ‖-↑s‖ = s
+hq : q s ∈ parentPiece δ P.ε
+hdpos : 0 < d s
+a✝ : (2 * if false = true then -1 else 1) * (τ - if false = true then 1 / 2 else 0) < regDepth P.lam 0 (-↑s)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:72:62: warning: This simp argument is unused:
+  Real.norm_of_nonneg hδ.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, regDepth, Complex.norm_real, hlamzero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:72:88: warning: This simp argument is unused:
+  hlamzero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, regDepth, Complex.norm_real, Real.norm_of_nonneg hδ.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:106:75: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jSide, jTau, q, Complex.ofReal_re, Complex.ofReal_im, neg_zero, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointScale.lean:106:84: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jSide, jTau, q, Complex.ofReal_re, Complex.ofReal_im, neg_zero, sub_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4173104 secs=21 run=217-SBA5R4EndpointScale

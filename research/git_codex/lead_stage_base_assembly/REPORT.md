@@ -1,68 +1,50 @@
-Continuation 10 is partial: the cone case and outside case are proved, and the strict local case is proved. Only the two local endpoint common-chart conclusions remain. No endpoint counterexample has been established.
+Continuation 11 is complete. The frozen LocalEndpointTargetR4 is proved, parent compatibility is proved, and the smooth-stage terminal has only certified A2 as a hypothesis. No endpoint counterexample or extra interface hypothesis is needed.
 
-The strongest terminal is:
+The exact terminal type is:
 ```lean
-Poincare4D.SBA5.R4.smoothStage_of_A2certified_of_endpoints :
+Poincare4D.SBA5.R4.smoothStage_of_A2certified :
   Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2 →
-  Poincare4D.SBA5.R4.LocalEndpointTargetR4 →
   Poincare4D.SmoothStageLead.smoothStageTarget
 ```
-These are exactly its two hypotheses. The requested one-input `smoothStage_of_A2certified`, unconditional parent compatibility and full local-case inhabitant remain unproved.
+Its hypothesis list contains exactly one proposition: Poincare4D.ParentCollarLead.pcollA2CertifiedTargetR2. This is a conditional smooth-stage theorem. It is not a proof of certified A2 itself or of the original poincare_4d_topological theorem, which remains incomplete.
 
-`boundaryConeCaseTargetR4_holds` is proved in SBA5R4ConeComplete. The FullPortCoordinates record is constructed from the physical jDisk/jPolarR2 map, its local inverse, and cone_neighborhood_fullPort. ConeRadii proves positive polar radii at depth zero from the profile/cutoff bounds and cReg. DiskInverse supplies the point-centered angular inverse without assuming jPolarOK. PhysicalInverse composes invertible derivatives and applies the inverse function theorem at admitted overlap points. The resulting `boundaryOutsideCaseTargetR4_holds` has no remaining case hypothesis.
+SBA5R4Close3 also proves, without additional global hypotheses:
+```lean
+localEndpointTargetR4_holds : LocalEndpointTargetR4
+boundaryLocalCaseTargetR4_holds : BoundaryLocalCaseTargetR4
+parentCompatibilityTargetR4_holds : ParentCompatibilityTargetR4
+```
+The formerly frozen endpoint residual is discharged by a proof in a new module. Its statement file and all earlier freezes remain unchanged.
 
-`common_strict_local` proves the common-chart conclusion whenever eta0 < re < 1/2-eta0. LocalInverseBridge proves the local coordinate differential invertible through depth zero. LocalBounds obtains the strict sigma window from the pinned closed-cross bounds and an open-slice argument; it avoids separate positive/negative smoothGraph estimates. LocalTransition proves both transition identities and both smoothness directions. LocalStrict constructs a plumbing window stable on an open parent neighbourhood and applies plumbing_compat_shape.
+SBA5R4OpenModel proves fullPort_record_of_open_smooth_model, the previously suggested calculus bridge. Continuity of fderiv on the open smooth model and openness of invertibility give eventual nonsingularity; the accepted pointwise record factory constructs the FullPortCoordinates record.
 
-EndpointWeight proves jWeightR = 0 on an ambient neighbourhood of each endpoint and hence jPolarR2 = jLocalR2 there. EndpointFlat proves that jCut and its differential vanish at the edge; it proves smoothness and equality of the redesign/local differentials under explicitly displayed local/regDepth smoothness premises. This does not establish those local polar premises or the physical parent pinning at the endpoint. In particular, no endpoint common-chart construction is claimed.
+The endpoint corner issue is resolved from the frozen collar fields. For the negative sign, EndpointScale proves eta0 <= gap/(2*(pi+2*gap)). If the scale were larger, a fixed left-cone phase and annulus points approaching the tube radius would have negative local sigma while the frozen cone formula requires cReg. GraphStrict proves strict inequalities for smoothGraph at positive regularised depth. EndpointSigma combines these facts with the positive-sign explicit formula to prove the correctly signed, nonzero local sigma at both endpoint phases. The scale restriction is a proved consequence, not an extra assumption.
 
-LocalEndpointTargetR4 is exactly the original local case restricted to re = eta0 or re = 1/2-eta0. Close2 proves BoundaryLocalCaseTargetR4 iff LocalEndpointTargetR4 using the strict construction. The new statement is officially compiled and frozen in ENDPOINT_FREEZE_R4f.sha256. Its source SHA-256 is d8e5922df58f8455e757edb590a92b37cdbfc47826089cc5bcbfd6530d619a27. No older frozen statement was edited.
+LocalPolarCoords gives explicit algebraic read/write maps between corner coordinates and the local port-polar point. Their smoothness away from sigma=0 and the proved local-coordinate differential invertibility imply local_polar_derivative_invertible. EndpointData uses the accepted zero cutoff jet to transfer nonsingularity to jLocalR2 at the endpoint, composes with the physical jDisk derivative, and proves ambient smoothness on a neighbourhood. The nonzero radii and angular inverse requirements are supplied by the proved point-centered disk inverse and boundary radii bounds.
 
-PCTSEdgeCompat was tested by probe 183 and is not importable on this scope's prepared path. No path or environment changes were made. Generic polar-inverse and flat-cutoff arguments were reproduced locally with attribution to the read-only PCTS sources. PreparedTube negative-depth results have not been applied to arbitrary certified boundary collars.
+LocalPortPin proves the actual patchCoord/jLocalR algebra and full-port representation of the pinned local formula using port coherence. EndpointPin merges that representation with the cone formula on the other side, using endpoint_polar_single_formula and the cutoff's vanishing outside the box. This gives the physical model on a two-sided neighbourhood, including depth-zero points. Endpoint constructs its full-port record through OpenModel, then a common boundary chart compatible with every arbitrary A1Shape through the accepted shape comparison family. Close3 plugs the resulting endpoint proof into the accepted assembly.
 
-All new modules below have one official receipt, build/<Module>-001.json, exit 0, following a byte-identical passing probe. Every module is at most 300 lines. New official failed builds: 0.
+PCTSEdgeCompat remains unavailable on this prepared Lean path (probe 214). Read-only generic coordinate identities were adapted locally with attribution and proved in Lean. An attempted optional Mathlib.Analysis.Real.Pi.Bounds import also lacked an object (probe 222); the import was removed and the already available Real.two_le_pi was used. No environment or toolchain changes were made. These failed probes are not official strikes.
+
+All new modules below have one official receipt, build/<Module>-001.json, exit 0, after a byte-identical passing probe. Every source module has at most 300 lines. New official failed builds: 0.
 
 | Module | Official exit |
 | --- | --- |
-| SBA5R4PortRecordBridge | 0 |
-| SBA5R4DiskInverse | 0 |
-| SBA5R4PhysicalInverse | 0 |
-| SBA5R4ConeRadii | 0 |
-| SBA5R4ConeComplete | 0 |
-| SBA5R4LocalInverseBridge | 0 |
-| SBA5R4OpenBound | 0 |
-| SBA5R4TransitionExtensions | 0 |
-| SBA5R4LocalBounds | 0 |
-| SBA5R4LocalTransition | 0 |
-| SBA5R4LocalStrict | 0 |
-| SBA5R4EndpointFlat | 0 |
-| SBA5R4EndpointWeight | 0 |
-| SBA5R4EndpointGap | 0 |
-| SBA5R4Close2 | 0 |
-| SBA5AuditR4f | 0 |
+| SBA5R4OpenModel | 0 |
+| SBA5R4GraphStrict | 0 |
+| SBA5R4EndpointScale | 0 |
+| SBA5R4EndpointSigma | 0 |
+| SBA5R4LocalPolarCoords | 0 |
+| SBA5R4LocalPolarDeriv | 0 |
+| SBA5R4LocalPortPin | 0 |
+| SBA5R4EndpointData | 0 |
+| SBA5R4EndpointPin | 0 |
+| SBA5R4Endpoint | 0 |
+| SBA5R4Close3 | 0 |
+| SBA5AuditR4g | 0 |
 
-SBA5AuditR4f-001 passes: 620 owned declarations, 474 theorems, cumulative constant closure 83,816; only propext, Quot.sound and Classical.choice. The explicit walk throws on unknown constants. It checks owned safety/axioms/implemented_by and rejects old weak-base/residual dependencies for the post-R4c new-root closure (83,592 constants). The excluded SBA5R4ParentCompat is not imported, and its evidence source is unchanged. Exact cone/outside case and two-input terminal types are checked. The unproved endpoint/full-local/parent/one-input claims are explicitly absent.
+SBA5AuditR4g-001 passes: 673 owned declarations, 524 theorems, cumulative constant closure 83,878; only propext, Quot.sound and Classical.choice. The explicit closure walk throws on unknown constants. Owned declarations are checked for new axioms, unsafe/partial declarations and implemented_by. The post-R4c new-root closure (83,653 constants) rejects the old weak-base/residual dependencies. The excluded SBA5R4ParentCompat module is not imported, and its evidence source remains unchanged. Exact endpoint/local/parent target inhabitants and the single-input terminal type are checked.
 
-SBA5VerifyR4f.py passes; VERIFICATION_R4f.json records the 16 new receipt/source/snapshot/object/log/environment hashes, preceding probes, resources, conclusions and hypotheses. All 22 manifests pass. New freezes are SOURCE_R4f_FREEZE.sha256, INPUTS_R4f_FREEZE.sha256 and ENDPOINT_FREEZE_R4f.sha256. Prior delivery and per-module checkpoints are preserved in REPORT_R4e_WITH_R4f_CHECKPOINTS_20261116.md and HANDOFF_R4f_CHECKPOINT_HISTORY.md.
+SBA5VerifyR4g.py passes. VERIFICATION_R4g.json records all 12 new receipt/source/snapshot/object/log/environment hashes, preceding passing probes, Lean 4.35.0 compiler paths, resources, line bounds, and the exact terminal hypothesis. All 24 manifests pass. New source/input freezes are SOURCE_R4g_FREEZE.sha256 and INPUTS_R4g_FREEZE.sha256. No new gap statement was introduced. Earlier frozen files were preserved.
 
-A candidate 40–70-line Mathlib-level task for a weaker prover is the following open-model version of the proved pointwise record bridge. This statement is NOT currently a Lean theorem in this delivery:
-```lean
-theorem fullPort_record_of_open_smooth_model
-    {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {N : ℕ}
-    (P : ParentCollarR2 sign k N) (q : Ambient)
-    (hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε)
-    (a : FiniteKinkPorts.Label n) (F : Ambient → Ambient)
-    (V : Set Ambient) (hV : IsOpen V) (hqV : q ∈ V)
-    (hF : ContDiffOn ℝ ∞ F V)
-    (hi : (fderiv ℝ F q).IsInvertible)
-    (hrep : ∀ r ∈ V,
-      r ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε →
-      SBase.FullPortRep sign a (F r) (P.G r)) :
-    ∃ U : Set (SBase.Block sign), ∃ hU : IsOpen U, P.G q ∈ U ∧
-      Nonempty (SBase.FullPortCoordinates sign a
-        ((rawParentChart P q.1.re).restr U))
-```
-Use ContDiffOn.continuousOn_fderiv_of_isOpen and ContinuousLinearMap.isOpen_setOfPred_isInvertible to obtain eventual derivative invertibility, then apply fullPort_record_of_local_diffeomorphism. This removes the need to prove nonsingularity separately at every nearby admitted point. It is only calculus glue; the endpoint's physical pinning and local polar smoothness/nonsingularity still need geometry.
-
-The endpoint analysis must also address the possible local corner sigma = 0. Smoothness of localParentCoordinates alone does not directly imply smoothness of the physical port-polar radii there. Either exclude that configuration from the frozen collar data or work in plumbing coordinates through the corner. No exclusion is assumed in this delivery.
-
-An initial symbol-search call produced oversized truncated output; subsequent calls were reduced. This output-control deviation is recorded in HANDOFF.md. The original poincare_4d_topological remains incomplete; the terminal proved here is conditional.
+PLAN11.md records the checked route. Per-module checkpoints and the preceding accepted report/handoff are preserved in REPORT_R4f_WITH_R4g_CHECKPOINTS_20261116.md and HANDOFF_R4g_CHECKPOINT_HISTORY.md. Inspections in this continuation were bounded; no output-control deviation was observed. No network, subagents, installs, state-changing Git, writes outside scope or environment edits were used.

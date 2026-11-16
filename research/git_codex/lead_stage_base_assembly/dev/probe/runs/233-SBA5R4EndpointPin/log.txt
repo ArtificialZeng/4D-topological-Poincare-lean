@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointPin.lean:69:23: error: Application type mismatch: The argument
+  le_abs_self ?m.495
+has type
+  ?m.495 ≤ |?m.495|
+but is expected to have type
+  1 * (r.1.re - 0) ≤ |r.1.re - 0|
+in the application
+  LE.le.trans hc (le_abs_self ?m.495)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointPin.lean:70:23: error: Application type mismatch: The argument
+  neg_le_abs ?m.505
+has type
+  -?m.505 ≤ |?m.505|
+but is expected to have type
+  -1 * (r.1.re - 1 / 2) ≤ |r.1.re - 1 / 2|
+in the application
+  LE.le.trans hc (neg_le_abs ?m.505)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointPin.lean:90:4: error: linarith failed to find a contradiction
+case false
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hx : jSide false * (q.1.re - jTau false) = P.η₀
+hs :
+  if false = true then (collarCoordR (sign k) P.lam (toCollar q)).2.1 < 0
+  else 0 < (collarCoordR (sign k) P.lam (toCollar q)).2.1
+he : jLocalR2 (sign k) false P.lam P.η₀ q = jLocalR (sign k) false P.lam q
+a✝ :
+  normalRadius + ((collarCoordR (sign k) P.lam (toCollar q)).2.1 + (collarCoordR (sign k) P.lam (toCollar q)).2.1) / 2 ≤
+    normalRadius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointPin.lean:94:4: error: linarith failed to find a contradiction
+case true
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : q ∈ parentPiece (ExplicitFiniteGeneratorTubes.radius sign k) P.ε
+hz : q.1.im = 0
+hx : jSide true * (q.1.re - jTau true) = P.η₀
+hs :
+  if true = true then (collarCoordR (sign k) P.lam (toCollar q)).2.1 < 0
+  else 0 < (collarCoordR (sign k) P.lam (toCollar q)).2.1
+he : jLocalR2 (sign k) true P.lam P.η₀ q = jLocalR (sign k) true P.lam q
+a✝ :
+  normalRadius +
+      (-(collarCoordR (sign k) P.lam (toCollar q)).2.1 + -(collarCoordR (sign k) P.lam (toCollar q)).2.1) / 2 ≤
+    normalRadius
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4095904 secs=11 run=233-SBA5R4EndpointPin

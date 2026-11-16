@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointData.lean:24:45: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+N : ℕ
+P : ParentCollarR2 sign k N
+q : Ambient
+hq : ExplicitFiniteGeneratorTubes.radius sign k < ‖q.2‖
+hqpos : 0 < ‖q.2‖
+hn : ContDiffAt ℝ ∞ (fun r => ‖r.2‖) q
+hl : ContDiffAt ℝ ∞ (P.lam ∘ fun r => ‖r.2‖) q
+hp : 0 < P.lam ‖q.2‖
+hi : ContDiffAt ℝ ∞ (fun r => -r.1.im) q
+a✝ : (-q.1.im) ^ 2 + (P.lam ∘ fun r => ‖r.2‖) q ^ 2 = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_stage_base_assembly/dev/probe/SBA5R4EndpointData.lean:95:41: error: Function expected at
+  isOpen_ne
+but this term has type
+  IsOpen[?m.155] {y | y ≠ ?m.157}
+
+Note: Expected a function because this term is being applied to the argument
+  continuous_id
+
+exit=1 killed=None peak_rss_kb=4120608 secs=12 run=231-SBA5R4EndpointData
