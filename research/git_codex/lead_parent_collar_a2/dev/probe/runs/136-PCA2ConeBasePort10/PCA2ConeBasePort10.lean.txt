@@ -1,0 +1,83 @@
+import PCA2LocalBasePort10
+import PCA2GammaPort10
+
+noncomputable section
+set_option autoImplicit false
+open Set
+namespace Poincare4D.ParentCollarLead.PCA2
+open ThreeStageSmoothAtlas
+open GlobalSelfPlumbing (portRadius)
+
+theorem localR2_base_port {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ε₀ : ℝ}
+    (T : PreparedTube sign k ε₀) (j : Bool) (q : ℂ × ℂ) (hq : ParentCond T q) (hs : ConeCond T j q) :
+    (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re ≤ portRadius ∧
+    (0 < jSide j*(q.1.re-jTau j) → (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re < portRadius) := by
+  let X := jSide j*(q.1.re-jTau j)
+  let g := regDepth T.coordinates.lam (-q.1.im) q.2-(-q.1.im)
+  have hb := localR_base_upper T j q hq hs
+  have hg := parent_regDepth_gap T.coordinates q hq
+  have hx : |q.1.re-jTau j| = X := by
+    cases j <;> simp only [X,jSide,jTau,Bool.false_eq_true,↓reduceIte,one_mul,neg_one_mul] at hs ⊢
+    · exact abs_of_nonneg hs.1
+    · simpa only [neg_sub] using (abs_of_nonpos (by linarith [hs.1] : q.1.re-1/2 ≤ 0))
+  change (jLocalR (sign k) j T.coordinates.lam q).1.re-jCut T.coordinates.η (q.1.re-jTau j)*g ≤ portRadius ∧ _
+  change (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius-X/2+g/2 at hb
+  change 0 ≤ g ∧ g ≤ T.coordinates.ε/4 at hg
+  by_cases hi : X ≤ T.coordinates.η/2
+  · have hc := jCut_inner T.coordinates.η_pos (show |q.1.re-jTau j| ≤ T.coordinates.η/2 by rw [hx]; exact hi)
+    rw [hc]
+    constructor
+    · linarith [hs.1]
+    · intro hp; change 0 < X at hp; linarith
+  · have hc : 0 ≤ jCut T.coordinates.η (q.1.re-jTau j) := Real.smoothTransition.nonneg _
+    have hm := mul_nonneg hc hg.1
+    have he : T.coordinates.ε ≤ T.coordinates.η/16 := T.small.epsilon_bound
+    have h : (jLocalR (sign k) j T.coordinates.lam q).1.re-jCut T.coordinates.η (q.1.re-jTau j)*g < portRadius := by
+      linarith [T.coordinates.η_pos]
+    exact ⟨h.le,fun _ => h⟩
+
+theorem jOut_local_base_port {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ε₀ : ℝ}
+    (T : PreparedTube sign k ε₀) (j : Bool) (q : ℂ × ℂ) (hq : ParentCond T q) (hs : ConeCond T j q) :
+    (jOut (sign k) j q).1.re ≤ portRadius ∧
+      (0 < jSide j*(q.1.re-jTau j) → (jOut (sign k) j q).1.re < portRadius) := by
+  let X := jSide j*(q.1.re-jTau j)
+  have hX : 0 ≤ X := hs.1
+  have hX' : X < T.coordinates.η := hs.2
+  have hη : T.coordinates.η ≤ 1/128 := T.small.eta_cap
+  have hu : |q.2.re| ≤ 1/16 := (Complex.abs_re_le_norm _).trans (hq.1.2.1.le.trans T.coordinates.small)
+  have hg := gamma_local_port (show 0 ≤ 2*X by linarith) (show 2*X ≤ 1/64 by linarith) hu
+  have he : (jOut (sign k) j q).1.re = ‖BoundaryPeriodicOutside.gamma (-(2*X)) q.2.re-1‖ := by
+    cases j with
+    | false => simp [jOut,jOutT,jShift,X,jSide,jTau]
+    | true =>
+      have ht : 2-2*q.1.re = 1-(-(2*X)) := by dsimp [X,jSide,jTau]; ring
+      simp only [jOut,jOutT,ite_true,jShift]
+      rw [ht,BoundaryPeriodicOutside.gamma_reflect]
+      have hh : -star (BoundaryPeriodicOutside.gamma (-(2*X)) q.2.re)-(-1) =
+          -star (BoundaryPeriodicOutside.gamma (-(2*X)) q.2.re-1) := by simp; ring
+      rw [hh,norm_neg,norm_star]
+  rw [he]
+  exact ⟨hg.1,fun hp => hg.2 (by change 0 < X at hp; linarith)⟩
+
+theorem cone_base_port {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ε₀ : ℝ}
+    (T : PreparedTube sign k ε₀) (j : Bool) (q : ℂ × ℂ) (hq : ParentCond T q) (hs : ConeCond T j q) :
+    (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re ≤ portRadius ∧
+    (0 < jSide j*(q.1.re-jTau j) → (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re < portRadius) := by
+  obtain ⟨hl,hl'⟩ := localR2_base_port T j q hq hs
+  obtain ⟨ho,ho'⟩ := jOut_local_base_port T j q hq hs
+  obtain ⟨hw0,hw1⟩ := jWeightR_bounds j T.coordinates.lam q
+  have hmL := mul_nonneg (sub_nonneg.mpr hw1) (sub_nonneg.mpr hl)
+  have hmO := mul_nonneg hw0 (sub_nonneg.mpr ho)
+  have he : (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re =
+      (1-jWeightR j T.coordinates.lam q)*(jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re+
+        jWeightR j T.coordinates.lam q*(jOut (sign k) j q).1.re := by simp [jPolarR2]; ring
+  rw [he]
+  constructor
+  · nlinarith only [hmL,hmO]
+  · intro hx
+    by_cases hw : jWeightR j T.coordinates.lam q = 1
+    · rw [hw]; simpa using ho' hx
+    · have hp := mul_pos (show 0 < 1-jWeightR j T.coordinates.lam q by linarith) (sub_pos.mpr (hl' hx))
+      nlinarith only [hp,hmO]
+
+end Poincare4D.ParentCollarLead.PCA2

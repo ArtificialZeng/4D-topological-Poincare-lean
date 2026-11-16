@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:21:26: error: Application type mismatch: The argument
+  hs.left
+has type
+  0 ≤ jSide false * (q.1.re - jTau false)
+but is expected to have type
+  0 ≤ q.1.re - 0
+in the application
+  abs_of_nonneg hs.left
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:22:52: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hq : ParentCond T q
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hg :
+  0 ≤ regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im ∧
+    regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im ≤ T.coordinates.ε / 4
+hs : ConeCond T true q
+X : ℝ := jSide true * (q.1.re - jTau true)
+hb :
+  (jLocalR (sign k) true T.coordinates.lam q).1.re ≤
+    portRadius - jSide true * (q.1.re - jTau true) / 2 + (regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im) / 2
+a✝ : 0 < q.1.re - 1 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:30:6: error: linarith failed to find a contradiction
+case pos.left
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : X ≤ T.coordinates.η / 2
+hc : jCut T.coordinates.η (q.1.re - jTau j) = 1
+a✝ : portRadius < (jLocalR (sign k) j T.coordinates.lam q).1.re - 1 * g
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:31:36: error: linarith failed to find a contradiction
+case pos.right
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : X ≤ T.coordinates.η / 2
+hc : jCut T.coordinates.η (q.1.re - jTau j) = 1
+hp : 0 < X
+a✝ : portRadius ≤ (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:36:6: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : ¬X ≤ T.coordinates.η / 2
+hc : 0 ≤ jCut T.coordinates.η (q.1.re - jTau j)
+hm : 0 ≤ jCut T.coordinates.η (q.1.re - jTau j) * g
+he : T.coordinates.ε ≤ T.coordinates.η / 16
+a✝ : portRadius ≤ (jLocalR (sign k) j T.coordinates.lam q).1.re - jCut T.coordinates.η (q.1.re - jTau j) * g
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:80:71: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+hl : (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re ≤ portRadius
+hl' : 0 < jSide j * (q.1.re - jTau j) → (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re < portRadius
+ho : (jOut (sign k) j q).1.re ≤ portRadius
+ho' : 0 < jSide j * (q.1.re - jTau j) → (jOut (sign k) j q).1.re < portRadius
+hw0 : 0 ≤ jWeightR j T.coordinates.lam q
+hw1 : jWeightR j T.coordinates.lam q ≤ 1
+hmL :
+  0 ≤
+    (1 - jWeightR j T.coordinates.lam q) * (portRadius - (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re)
+hmO : 0 ≤ jWeightR j T.coordinates.lam q * (portRadius - (jOut (sign k) j q).1.re)
+he :
+  (jPolarR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re =
+    (1 - jWeightR j T.coordinates.lam q) * (jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re +
+      jWeightR j T.coordinates.lam q * (jOut (sign k) j q).1.re
+hx : 0 < jSide j * (q.1.re - jTau j)
+hw : ¬jWeightR j T.coordinates.lam q = 1
+a✝ : 1 - jWeightR j T.coordinates.lam q ≤ 0
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4130592 secs=17 run=136-PCA2ConeBasePort10

@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:24:54: error: 'change' tactic failed, pattern
+  0 ≤ -(q.1.re - 1 / 2)
+is not definitionally equal to target
+  0 ≤ jSide true * (q.1.re - jTau true)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:34:6: error: linarith failed to find a contradiction
+case pos.left
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hX0 : 0 ≤ X
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : X ≤ T.coordinates.η / 2
+hc : jCut T.coordinates.η (q.1.re - jTau j) = 1
+a✝ : portRadius < (jLocalR (sign k) j T.coordinates.lam q).1.re - 1 * g
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:35:16: error: linarith failed to find a contradiction
+case pos.right
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hX0 : 0 ≤ X
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : X ≤ T.coordinates.η / 2
+hc : jCut T.coordinates.η (q.1.re - jTau j) = 1
+hp : 0 < X
+a✝ : portRadius ≤ (jLocalR (sign k) j T.coordinates.lam q).1.re - 1 * g
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/dev/probe/PCA2ConeBasePort10.lean:42:6: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : ParentCond T q
+hs : ConeCond T j q
+X : ℝ := jSide j * (q.1.re - jTau j)
+g : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2 - -q.1.im
+hX0 : 0 ≤ X
+hx : |q.1.re - jTau j| = X
+hb : (jLocalR (sign k) j T.coordinates.lam q).1.re ≤ portRadius - X / 2 + g / 2
+hg : 0 ≤ g ∧ g ≤ T.coordinates.ε / 4
+hi : ¬X ≤ T.coordinates.η / 2
+hc : 0 ≤ jCut T.coordinates.η (q.1.re - jTau j)
+hm : 0 ≤ jCut T.coordinates.η (q.1.re - jTau j) * g
+he : T.coordinates.ε ≤ T.coordinates.η / 16
+hxgt : T.coordinates.η / 2 < X
+hη : 0 < T.coordinates.η
+a✝ : portRadius ≤ (jLocalR (sign k) j T.coordinates.lam q).1.re - jCut T.coordinates.η (q.1.re - jTau j) * g
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4087552 secs=10 run=138-PCA2ConeBasePort10

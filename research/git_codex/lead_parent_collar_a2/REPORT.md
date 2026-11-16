@@ -1,77 +1,63 @@
-# LEAD-CX-PCOLL-A2 continuation 8 report
+# Continuation 9 report — 2026-11-16
 
-2026-11-16. PARTIAL. This run worked only on fundamental injectivity. The requested theorem fundamentalInjectivityProduced_holds from hJ alone is NOT proved. New common-box cone/outside and full core/local cases are proved. PCA2InjFinal compiles the full finite case assembly with exactly four still-open families supplied as explicit inputs. No collision counterexample to the target was found. Original poincare_4d_topological is INCOMPLETE.
+Partial result. `cone_far` is proved, in the stronger form excluding every strict outside phase. `core_other` is reduced to one precise zero-depth annulus subcase. The requested injectivity theorem from exactly the two outsourced statements has NOT been proved. No new ParentCollarR2 existence theorem is claimed; `poincare_4d_topological` remains incomplete.
 
-## Official receipts
+## Case status
 
-| Module | Exit-0 probe | Official receipt | Exit |
-|---|---:|---|---:|
-| PCA2OutsideCase9 | 119 | build/PCA2OutsideCase9-001.json | 0 |
-| PCA2CoreCase9 | 120 | build/PCA2CoreCase9-001.json | 0 |
-| PCA2OutsideBox9 | 121 | build/PCA2OutsideBox9-001.json | 0 |
-| PCA2RadialCase9 | 123 | build/PCA2RadialCase9-001.json | 0 |
-| PCA2NearOutside9 | 124 | build/PCA2NearOutside9-001.json | 0 |
-| PCA2CasesRemaining9 | 125 | build/PCA2CasesRemaining9-001.json | 0 |
-| PCA2InjFinal | 127 | build/PCA2InjFinal-001.json | 0 |
-| PCA2Audit9 | 128 | build/PCA2Audit9-001.json | 0 |
+| Case family | Result and supplier |
+|---|---|
+| cone versus strict outside, including cone_far | Proved for both signs and all actual PreparedTube outputs: PCA2ConeFar10.cone_ne_strict_outside and coneFarOutsideCase_holds. Neither outsourced input is needed. |
+| core versus negative depth | Accepted zero_ne_negative / coreOther_of_zero_annulus. |
+| core versus local annulus | Accepted core_ne_local. |
+| core versus outside annulus | Proved, conditional on OutsideGammaInjective: PCA2CoreOutside10.core_ne_outside_piece. Outside inclusion is injective on the full extended disk. |
+| core versus cone endpoints | Proved under OutsideGammaInjective: PCA2CoreReduce10.core_ne_endpoint. |
+| outside-half core versus strict cone | Proved: PCA2CoreReduce10.core_outside_ne_strict_cone. |
+| local-interior core versus strict cone annulus at depth zero | OPEN: CoreConeInteriorCase / CoreConeInteriorProduced. |
+| all noncore versus noncore pairs | Proved under the two outsourced statements: PCA2Noncore10.noncore_fundamental_inj. |
 
-Each module passed a probe before its sole official build. No new official failures or watchdog kills. All eight current source hashes match both hashes in their official receipts; all modules are <=300 lines. No accepted/frozen module was edited or rebuilt. PROVENANCE9.json records hashes, sizes and audit counts. The inspection probe of all six cited facts completed at run 115 exit 0.
+The cone proof bounds the polar base radius by portRadius=1/4, strictly below it for positive local-side cone phase. The outside base is strictly farther than portRadius from every port at strict outside phases. Inside the port disk use cdisk_in_ne_lower; on its boundary use outsideInclusion injectivity. The bound combines the local radial estimate, actual depth-excess bound, cutoff, and a new both-junction gamma estimate on local-side times [-1/64,0]. This does not prove the outsourced OutsideGammaInjective on [0,1].
 
-## Ordered case table
+## Exact final theorem
 
-K=closed core, F=left cone, L=local middle, T=right cone, O=outside. D=proved. Z=negative depth excluded; zero-depth extended annulus remains. M=positive zero-weight regime proved; negative/active regime remains. B=common junction box proved; far case remains. G=outside coordinate recovery and same-inverse-domain injection proved; global outside diagonal remains. Every reversed ordered pair follows by symmetry.
-
-| source/target | K | F | L | T | O |
-|---|---|---|---|---|---|
-| K | D | Z | D | Z | Z |
-| F | Z | D | M | D | B |
-| L | D | M | D | M | D |
-| T | Z | D | M | D | B |
-| O | Z | B | D | B | G |
-
-D suppliers: K/K core_inj; F/F and T/T same_cone_inj; L/L actual_local_inj; F/T different_cones_ne; L/O pieceMap_local_ne_outside; new K/L core_ne_local. New B supplier: cone_outside_near_ne, with the exact left-port phase shift. The positive zero-weight part of M uses positive_zero_weight_cone_ne_local. New zero_ne_negative and coreOther_of_zero_annulus discharge the negative-depth part of Z.
-
-## Exact scope of new case proofs
-
-PCA2OutsideCase9: outside_collision_coordinates uses injectivity of outsideInclusion on the entire Outside type and reads off parentCoord and outsideF equality. This works on the extended disk. It does not infer source equality solely from equality of gamma base and normal angle. outside_piece_inj_of_gamma supplies the diagonal under OutsideGammaInjective, a stated sufficient planar strip-injection hypothesis which is NOT proved or assumed as an axiom.
-
-PCA2OutsideBox9: the actual produced eta and compact control give outside base radii near portRadius on BOTH phase sides. gammaY positivity on the outside time interval and the existing normal-angle estimates prove admissible unwrapped angles. outside_box_disk_mem proves the full closed port membership, including depth zero.
-
-PCA2NearOutside9: outside_piece_cdisk identifies the actual outside branch at r+jLift j with cdisk(jDisk(jOut r)). It uses the original Outside membership to choose the outside side of the port chart. common_box_cone_outside_eq then converts a collision to equal polar values and applies the two-sided junction InjOn certificate. cone_outside_near_ne excludes the pair on fundamental phases; allowed shared endpoints are treated exactly before the strict fundamental phase exclusions.
-
-PCA2CoreCase9: core_local_formula and core_outside_formula read the original attaching trace in the corresponding chart on the WHOLE closed normal disk. core_ne_local uses the global corrected local left inverse on the local core half, and strict local/outside exclusion on the outside core half. It handles both signs and every zero-depth annular local point. zero_ne_negative packages the boundary exclusion for all actual pieces.
-
-PCA2RadialCase9: radial_midpoint_ne proves the true-depth radial row is nonaffine at every positive sigma, arbitrarily close to depth zero. The exact instance sigma=1/8, depths 0,1/4096,1/2048 refutes the affinity premise in the suggested depth-replacement shortcut. This is not a pair of equal G values and not a counterexample to an injection case.
-
-FACT_CHECKS9.md records all six fact checks, their valid consequences and the remaining steps. The full source table and proof plan were written in PLAN9.md before new Lean work, then updated with the final case statuses.
-
-## Exact compiled final statement: conditional
+In `Poincare4D.ParentCollarLead.PCA2`, source/PCA2InjFinal2.lean:
 
 ```lean
-Poincare4D.ParentCollarLead.PCA2.fundamentalInjectivityProduced_of_remaining_cases
+theorem fundamentalInjectivityProduced_of_gamma_coneLocal_coreInterior
     (hJ : junctionSmallTarget)
-    (hR : PCA2.RemainingInjectionCases hJ) : PCA2.FundamentalInjectivityProduced hJ
+    (hγ : OutsideGammaInjective)
+    (hL : ∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (N : ℕ)
+      (ε₀ : ℝ) (hε₀ : 0 < ε₀),
+      ConeLocalRemainingCase (chosenTube hJ sign k ε₀ hε₀) N)
+    (hC : CoreConeInteriorProduced hJ) : FundamentalInjectivityProduced hJ
 ```
 
-RemainingInjectionCases hJ has exactly four fields, each instantiated ONLY at chosenTube(hJ,sign,k,epsilon0,hpositive):
+`CoreConeInteriorProduced hJ` quantifies only over those same actual chosenTube outputs. Its pointwise statement is: core q with 0<q.re<1/2, cone r with r.im=0, δ<norm r.normal, and 0<jSide*(r.re-jTau)<η have distinct images. All points must belong to this preparation's parentSide. It does not quantify over arbitrary preparations or arbitrary profiles.
 
-- core_other: core versus a nonlocal noncore point. coreOther_of_zero_annulus reduces this input to the zero-depth extended annulus; boundary supplies negative depth.
-- cone_local: cone/local pairs only when sign is negative or the blend weight is nonzero. The positive zero-weight part is supplied internally.
-- cone_far: cone/outside pairs with the outside lifted phase outside the common junction box. The near part is supplied internally.
-- outside: the full outside diagonal on the extended disk. outsideDiagonal_of_gamma supplies this field if planar strip injection is proved.
+Also proved, under hJ, hγ and hL only:
+`FundamentalInjectivityProduced hJ ↔ CoreConeInteriorProduced hJ`.
+This identifies the precise remaining gap, not its proof. A generic topological route is formalized in core_ne_open_annular_image: noncore injection plus an open annular image and core approximation excludes a collision. Its two map-specific topological premises remain unproved. The ambient inverse alone was not substituted for a relative block inverse.
 
-These fields are definitions of unproved propositions, not new axioms or producer theorems. Their truth is NOT asserted. They quantify over actual produced preparations, not every arbitrary preparation. The conditional theorem performs every core/phase split and every reversed case; it is not an hJ-only injection result.
+## Validation
 
-## Remaining mathematics
+| Module | Passing probe | Official run | Exit |
+|---|---|---|---|
+| PCA2GammaPort10 | 132 | 001 | 0 |
+| PCA2LocalBasePort10 | 135 | 001 | 0 |
+| PCA2ConeBasePort10 | 139 | 001 | 0 |
+| PCA2CoreOutside10 | 141 | 001 | 0 |
+| PCA2ConeFar10 | 143 | 001 | 0 |
+| PCA2CoreReduce10 | 146 | 001 | 0 |
+| PCA2CoreBarrier10 | 147 | 001 | 0 |
+| PCA2Noncore10 | 155 | 001 | 0 |
+| PCA2InjFinal2 | 157 | 001 | 0 |
+| PCA2Audit10 | 158 | 001 | 0 |
 
-Global outside strip injection is still needed after exact coordinate recovery. The older parentCoord_injOn has transverse radius delta and cannot directly handle delta+epsilon. The common inverse-domain lemma and the cited inclusion embedding do not themselves prove the full diagonal.
+All ten modules passed probes before their first official build. No new official failures or watchdog kills. Every new module has at most 182 lines. PCA2Audit10 throws on unknown closure constants or disallowed axioms: 59 modules, 572 owned declarations, 413 theorems, 43,962 closure constants; only propext, Quot.sound, Classical.choice. Frozen input checks passed. PROVENANCE10.json records receipts, source/object hashes and line counts. All latest exit-0 source receipts match current sources. The older 001 receipts for Main and Separation predate their accepted 002 receipts; neither source was changed this run.
 
-Negative-sign and active-blend cone/local pairs need the remaining monotone/image-order argument. The radial row is nonlinear in true depth, and changing only that depth would also affect the retained normal row. The accepted positive zero-weight proof is preserved and called by the assembly.
+FROZEN_INPUTS10.sha256 freezes the nine new proof modules; Audit10 itself has its official source/object hashes. Accepted sources and objects, including the frozen junction statements and outsourced statements, were not edited or rebuilt. Prior report/handoff are preserved in continuation_history/before_continuation9_*.
 
-Far cone/outside pairs and core versus nonlocal zero-depth annulus need their actual image tests. The common-box certificate applies to the open phase/disk box intersected with the closed parent depth half, and excludes the closed core itself. It cannot directly supply these remaining cases. No embedding task or off-tubes/smoothness task was undertaken.
+## Numerical diagnostics (not proofs)
 
-## Throwing audit and provenance
+The full port corridor is not contained in the junction box: at outside phase 0.98, lifted phase -0.02, transverse real coordinate 0, port base radius is 0.27895653843564955, while eta<=1/128. This is not a collision. The cone_far proof therefore does not assume corridor containment.
 
-PCA2Audit9 official 001 exit 0: 50 modules, 542 declarations, 386 theorem declarations including generated ones, closure 43921. Exactly propext, Quot.sound, Classical.choice occur as axioms. The audit throws on unknown constants, disallowed owned declarations, unsafe/partial closure declarations, and all other axioms. It rejects superseded UniformAssemblyAvailable from closure. Both statement freezes, earlier input manifests and FROZEN_INPUTS9.sha256 verify. The typed consumer checks the exact new conditional statement.
-
-All writes stayed inside scope. No network, subagents, Git mutation, installs, environment/toolchain/configuration edits or dependency rebuilds. All failed probes and earlier WIP are preserved. HANDOFF.md is the lead takeover point, with the case table and exact remaining fields. No hJ-only producer, collision counterexample, or completed original Poincare theorem is claimed.
+The additional core diagnostic uses a nonsmooth Lipschitz upper-envelope profile solely to search for collisions. Of 6048 samples, 5976 Newton solves converged; reconstructed core-extension radial excess/input excess was >=0.999737103210272. 72 negative/right-junction solves did not meet tolerance (maximum residual about 3.24e-7). They remain numerically unresolved. These results prove neither the residual case nor a counterexample; no genuine collision is claimed. See PLAN10.md and dev/num/.
