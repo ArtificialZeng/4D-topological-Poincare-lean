@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:20:24: error: linarith failed to find a contradiction
+case a.h1
+z w : ℂ
+hne : z ≠ w
+h : radialBadPolynomial z w = 0
+h1 :
+  (C z.re ^ 2).coeff 1 + (C z.im ^ 2).coeff 1 - (C w.re ^ 2).coeff 1 - (C w.im ^ 2).coeff 1 - 2 * (z.re - w.re) -
+      (C 2 * (C z.im - C w.im) * X ^ 2).coeff 1 =
+    0
+h2 :
+  (C z.re ^ 2).coeff 2 + (C z.im ^ 2).coeff 2 - (C w.re ^ 2).coeff 2 - (C w.im ^ 2).coeff 2 -
+      (C 2 * (C z.im - C w.im) * X ^ 2).coeff 2 =
+    0
+a✝ : z.re < w.re
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:20:24: error: linarith failed to find a contradiction
+case a.h1
+z w : ℂ
+hne : z ≠ w
+h : radialBadPolynomial z w = 0
+h1 :
+  (C z.re ^ 2).coeff 1 + (C z.im ^ 2).coeff 1 - (C w.re ^ 2).coeff 1 - (C w.im ^ 2).coeff 1 - 2 * (z.re - w.re) -
+      (C 2 * (C z.im - C w.im) * X ^ 2).coeff 1 =
+    0
+h2 :
+  (C z.re ^ 2).coeff 2 + (C z.im ^ 2).coeff 2 - (C w.re ^ 2).coeff 2 - (C w.im ^ 2).coeff 2 -
+      (C 2 * (C z.im - C w.im) * X ^ 2).coeff 2 =
+    0
+a✝ : z.im < w.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:36:73: error: `fun_prop` was unable to prove `Continuous fun t => { re := t, im := t ^ 2 }`
+
+Issues:
+  No theorems found for `Complex.mk` in order to prove `Continuous fun t0t1 => { re := t0t1.1, im := t0t1.2 }`
+  No theorems found for `Complex.mk` in order to prove `Continuous fun t => { re := t, im := t ^ 2 }`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:39:28: error: Type mismatch: After simplification, term
+  hε
+ has type
+  0 < ε
+but is expected to have type
+  ‖{ re := 0, im := 0 }‖ < ε
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:41:46: error(lean.invalidField): Invalid field `exists_not_mem_finite`: The environment does not contain `Function.exists_not_mem_finite`, so it is not possible to project the field `exists_not_mem_finite` from an expression
+  Ioo_infinite hδ
+of type `(Ioo 0 δ).Finite → False`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_b2_spike/dev/probe/B2SDiskCentersProbe.lean:41:9: error: Tactic `rcases` failed: `x✝ : ?m.273` is not an inductive datatype
+
+exit=1 killed=None peak_rss_kb=4277264 secs=4 run=066-B2SDiskCentersProbe

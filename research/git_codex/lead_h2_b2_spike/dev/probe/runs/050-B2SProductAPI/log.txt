@@ -1,0 +1,72 @@
+@EuclideanSpace.real_norm_sq_eq : ∀ {n : Type u_1} [inst : Fintype n] (x : EuclideanSpace ℝ n),
+  ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+@EuclideanSpace.proj : {ι : Type u_1} → {𝕜 : Type u_2} → [inst : RCLike 𝕜] → ι → StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+WithLp.toLp : (p : ENNReal) → {V : Type u_1} → V → WithLp p V
+InnerProductSpace.toDual : (𝕜 : Type u_1) →
+  (E : Type u_2) →
+    [inst : RCLike 𝕜] →
+      [inst_1 : NormedAddCommGroup E] → [inst_2 : InnerProductSpace 𝕜 E] → [CompleteSpace E] → E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+innerSL : (𝕜 : Type u_1) →
+  {E : Type u_2} →
+    [inst : RCLike 𝕜] → [inst_1 : SeminormedAddCommGroup E] → [inst_2 : InnerProductSpace 𝕜 E] → E →L⋆[𝕜] E →L[𝕜] 𝕜
+@ContinuousLinearMap.prod : {R : Type u_1} →
+  [inst : Semiring R] →
+    {M₁ : Type u_2} →
+      [inst_1 : TopologicalSpace M₁] →
+        [inst_2 : AddCommMonoid M₁] →
+          [inst_3 : Module R M₁] →
+            {M₂ : Type u_3} →
+              [inst_4 : TopologicalSpace M₂] →
+                [inst_5 : AddCommMonoid M₂] →
+                  [inst_6 : Module R M₂] →
+                    {M₃ : Type u_4} →
+                      [inst_7 : TopologicalSpace M₃] →
+                        [inst_8 : AddCommMonoid M₃] →
+                          [inst_9 : Module R M₃] → (M₁ →L[R] M₂) → (M₁ →L[R] M₃) → M₁ →L[R] M₂ × M₃
+@HasFDerivAt.fst : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {G : Type u_4}
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {x : E} {f₂ : E → F × G} {f₂' : E →L[𝕜] F × G},
+  HasFDerivAt f₂ f₂' x → HasFDerivAt (fun x => (f₂ x).1) (ContinuousLinearMap.fst 𝕜 F G ∘SL f₂') x
+@HasFDerivAt.snd : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {G : Type u_4}
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {x : E} {f₂ : E → F × G} {f₂' : E →L[𝕜] F × G},
+  HasFDerivAt f₂ f₂' x → HasFDerivAt (fun x => (f₂ x).2) (ContinuousLinearMap.snd 𝕜 F G ∘SL f₂') x
+@ContinuousLinearEquiv.ofBijective : {𝕜 : Type u_1} →
+  {𝕜' : Type u_2} →
+    [inst : NontriviallyNormedField 𝕜] →
+      [inst_1 : NontriviallyNormedField 𝕜'] →
+        {σ : 𝕜 →+* 𝕜'} →
+          {E : Type u_3} →
+            [inst_2 : NormedAddCommGroup E] →
+              [inst_3 : NormedSpace 𝕜 E] →
+                {F : Type u_4} →
+                  [inst_4 : NormedAddCommGroup F] →
+                    [inst_5 : NormedSpace 𝕜' F] →
+                      {σ' : 𝕜' →+* 𝕜} →
+                        [inst_6 : RingHomInvPair σ σ'] →
+                          [RingHomIsometric σ] →
+                            [RingHomIsometric σ'] →
+                              [CompleteSpace F] →
+                                [CompleteSpace E] →
+                                  [inst_11 : RingHomInvPair σ' σ] →
+                                    (f : E →SL[σ] F) → (↑f).ker = ⊥ → (↑f).range = ⊤ → E ≃SL[σ] F
+@ContDiffAt.to_localInverse : ∀ {𝕂 : Type u_1} [inst : RCLike 𝕂] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕂 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕂 F]
+  [inst_5 : CompleteSpace E] {f : E → F} {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕂 n f a)
+  (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0), ContDiffAt 𝕂 n (hf.localInverse hf' hn) (f a)
+@HasStrictFDerivAt.toOpenPartialHomeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                (f : E → F) →
+                  {f' : E ≃L[𝕜] F} →
+                    {a : E} → [CompleteSpace E] → HasStrictFDerivAt f (↑f') a → OpenPartialHomeomorph E F
+@ContDiffAt.hasStrictFDerivAt : ∀ {n : WithTop ℕ∞} {𝕂 : Type u_1} [inst : RCLike 𝕂] {E' : Type u_2}
+  [inst_1 : NormedAddCommGroup E'] [inst_2 : NormedSpace 𝕂 E'] {F' : Type u_3} [inst_3 : NormedAddCommGroup F']
+  [inst_4 : NormedSpace 𝕂 F'] {f : E' → F'} {x : E'}, ContDiffAt 𝕂 n f x → n ≠ 0 → HasStrictFDerivAt f (fderiv 𝕂 f x) x
+
+exit=0 killed=None peak_rss_kb=4088208 secs=3 run=050-B2SProductAPI

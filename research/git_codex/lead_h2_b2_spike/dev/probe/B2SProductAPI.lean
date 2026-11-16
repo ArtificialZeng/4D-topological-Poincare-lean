@@ -1,0 +1,13 @@
+import B2SBirthPatch
+#check @EuclideanSpace.real_norm_sq_eq
+#check @EuclideanSpace.proj
+#check @WithLp.toLp
+#check @InnerProductSpace.toDual
+#check @innerSL
+#check @ContinuousLinearMap.prod
+#check @HasFDerivAt.fst
+#check @HasFDerivAt.snd
+#check @ContinuousLinearEquiv.ofBijective
+#check @ContDiffAt.to_localInverse
+#check @HasStrictFDerivAt.toOpenPartialHomeomorph
+#check @ContDiffAt.hasStrictFDerivAt

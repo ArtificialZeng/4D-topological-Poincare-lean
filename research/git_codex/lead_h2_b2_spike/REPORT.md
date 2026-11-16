@@ -1,141 +1,149 @@
-# B2S continuation 2 — funded programme checkpoint
+# B2S continuation 3 — product transition control and radius separation
 
-Lead: Claude. Original four-dimensional topological Poincaré theorem INCOMPLETE.
-The earlier NO-GO concerned existing libraries and is superseded by the lead's
-funding decision. No funded producer B2S1–B2S8 is proved in this packet yet.
-There are compiled statement interfaces, a conditional reduction, sanity results,
-and substantive local polynomial and radial-circle core lemmas.
+Lead: Claude. Original theorem INCOMPLETE.
 
-## Item 0 — complete, no environment repair
+**Full frozen B2S4 is NOT proved.** The proposed product model's transition
+control and exact critical set are proved, along with its local regular baseline
+chart. The raw chart does not meet the accepted literal LocalBirth normalization;
+a compiled obstruction makes that missing step precise. The product-cutoff
+factory and the full normalized geometric package also remain open.
 
-ENV_NOTE.md records the breadth-first shortest chain of eight edges from the
-one affected inventory root, the relative cancellation assembly theorem, to
-`Poincare4D.ActualMarkedTubeRadiusTransport.radialTransportLaws`.
-`RebasePackage.olean` and `Radius.olean` on the frozen path mention the name.
-The defining marked-tube `RadiusTarget.lean:63` and its object EXIST, but the
-frozen path resolves RadiusTarget to the unrelated corner-radius scope.
-This is an observed module-name collision. The other nine inventory roots do
-not reach that name. No environment/source/object repair was attempted.
-All new successful declarations avoid the affected root and dangling name;
-the final throwing audit checks this transitively.
+The Euclidean radius argument is proved under two named, still-open suppliers:
+a normal relative filling and a supported planar source shift. This is not an
+unconditional B2S5Disk proof. The exact imported/re-proved GP statements needed
+are documented in B2S_GP_NEEDS.md.
 
-## Item 1 — statements frozen, precise reduction boundary
+## Preserved boundaries
 
-STATEMENT_FREEZE.sha256 pins:
+The acceptance recorded by the lead (`AcceptH2B2Programme`, `4c37135ae0`) is kept:
+all pre-existing packet sources and the accepted freeze match their previous
+hashes. The five active B2SWorkerTargets were neither proved nor changed, and no
+new result depends on their statements or on their proof objects. Their future
+availability is not assumed to resolve the chart-normalization gap.
 
-- source/B2SData.lean: actual RelTriad/native cylinder data, smooth prescribed
-  face/side collar and reference field, MorseState, joint support, native strip
-  pair, pi1/component inputs, RelativeMorse23 and literal consumer/bridge.
-- source/B2SLocalStatements.lean: B2S4 local compact birth with the explicit cubic
-  blend, exact critical points/indices/trajectory; B2S5Disk and B2S5Extend, with
-  the lead's disk/radius route and a concrete countable smooth-curve obstacle cover.
-- source/B2SStatements.lean: B2S1/2/3/6/7/8; OneCrossing has actual native flow,
-  unique orbit, regular-level stable/unstable pieces and tangent complement.
-  B2S8Reverse and B2S8Eliminate are separate producers.
+B2SBirthAnnulus and B2SInventoryAudit are never imported or rebuilt. The affected
+relative cancellation assembly theorem and dangling radius law are excluded from
+all new proof closures. No object was copied from another environment family.
 
-A preliminary freeze was strengthened before delivery to control the field as
-well as the function outside one support. The old hash list is preserved as
-B2S-STATEMENT_FREEZE-pre-support.sha256; the CURRENT freeze matches Data-003,
-LocalStatements-002 and Statements-001 source hashes. No theorem was accepted
-against a silently weakened support condition.
+## Numerical check first
 
-The 42-line B2SReduce.lean proves `b2_of_leaves` to RelativeMorse23 from the
-funded leaves plus Pi1Data. `consumer_of_leaves` reaches the literal frozen
-ChunkMorse consumer with the additional PresentationBridge premise.
-**No reduction from these eight leaves ALONE to the literal consumer is proved.**
-That consumer already contains B3's handle presentation/OneTriad51 and its own
-height. This is a semantic missing producer, not a line-budget overflow.
+`dev/num/B2S_product_check.py` was run before the formal slope work, then repeated
+with the final denominator-16 parameter choice. Initial script/results are
+archived beside the current files. The deterministic test samples 100,000 points
+(seed 35116). The cutoff is a C2 quintic diagnostic, NOT a C∞ construction or
+proof certificate; no Lean theorem depends on the numerical results.
 
-Two further input adapters remain explicit and unproved: A3 actual smooth chunk
-and collars -> BoundaryData (including reference height/field), and B1 -> Pi1Data
-(including component-to-face paths). Consequently the statement packet is a
-library interface freeze, not a complete decomposition of actual B2 from the
-original frozen A3/B1 inputs. Their production must not be silently assumed.
-PROOF_DAG.md records these gaps and all eight producer dependencies.
+Current diagnostic: a=0.1, R=0.01, c=2, s0=s1=0.00003125. The certified algebraic
+expressions evaluate numerically to axial lower bound 0.02971875 and transverse
+lower bound 0.0175. Sampled minima are about 0.02996972 and 0.02000030; gradients
+vanish at the two model points. Exact data are in dev/num/B2S_product_results.json.
 
-B2SSanity.lean checks identity transitions including field support, zero-critical
-outputs for ordering/elimination, and absence of cancellation pairs when the
-critical set is empty. It constructs an ambient identity extension when the
-boundary circle is already standard. These zero-critical tests take an existing
-MorseState as input; no concrete actual A3 chunk/zero-critical state is built.
-Local birth has no zero-critical output instance, since it creates two points.
-B2SDiskCore additionally proves the standard coordinate disk's rings injective.
-Probe 042 rejects the false variant that positive-radius birth points coincide;
-BirthCore's compiled `birth_points_distinct` supplies the mathematical refutation.
+## What is actually proved for the product model
 
-## Item 2 — actual results and exact stops
+- B2SBirthSlopeX: axial lower bound and positivity from the stated smallness
+  inequality; explicit common positive parameter
+  `min(a²/(16(1+2c)), R²/(16ac))`.
+- B2SBirthSlopeT: transverse error norm, lower bound, strict positivity and the
+  second smallness inequality for those parameters.
+- B2SBirthProduct: the fixed transverse quadratic Q, its actual derivative and
+  exact dual norm `2*norm(y)`; explicit smooth cutoff data, not its existence.
+- B2SBirthProductDeriv: actual Frechet derivative of F, its criticality iff the
+  two derivative components vanish, C∞ smoothness, core identity and compact
+  exterior equality with the positive baseline.
+- B2SBirthNoCrit: the ACTUAL critical set is exactly `(r,0),(-r,0)` when s1=3r²,
+  with all transition regions ruled out by the two slope bounds.
+- B2SBirth: chooses the explicit parameters and r=sqrt(s1/3), proves r<a and
+  constructs the supported smooth height with that exact critical set,
+  conditional on supplied ProductCutoffs.
+- B2SBirthChart: the baseline is a local C∞ coordinate with a smooth inverse at
+  every point. It also proves the exact frozen-normalization obstruction below.
 
-B2S4 first:
+This is a model on `BirthSpace = ℝ × EuclideanSpace ℝ (Fin 4)`. Compact support
+means the actual box `[-2a,2a] × closedBall(0,2R)`, outside which F equals its
+positive baseline. It is not asserted to equal the original coordinate x0 there.
+No new theorem claims `B2S4`, `Nonempty (LocalBirth V)` or the global H2 consumer.
 
-- B2SBirthCore: explicit model stationary vector zeros, critical values, distinct
-  points and their strict height ordering.
-- B2SBirthDerivative: actual Fréchet derivative and exact critical set of the
-  unblended cubic suspension, plus smoothness.
-- B2SBirthHessian: second derivative and exact weighted-squares Hessian.
-- B2SBirthIndex: actual project `morseIndex` equals 2 at +r and 3 at -r, r>0.
-- B2SBirthPatch: derivative of the blended height, core/exterior identities and
-  the exact directional derivative certificate sufficient for noncriticality.
+## Exact obstruction and stop for the frozen producer
 
-All five modules compile officially, each on its first official attempt.
-**Full B2S4/LocalBirth remains open.** Its compact-gluing module B2SBirthAnnulus
-used exactly three official attempts, all exit 1; no object exists. Attempt 1
-stopped at local constancy and critical-set control; attempt 2 introduced a flat
-core but retained a continuity elaboration problem and the critical-set goal;
-attempt 3 corrected incidental errors and isolated one unsolved slope inequality
-on the cutoff annulus. The final goal and qualifications are in PROOF_DAG.md and
-build/B2SBirthAnnulus-003.log. This is a sufficient scalar certificate, not a
-proved property of an arbitrary bump, and not asserted necessary for noncriticality.
-The module is not imported by successful code. Nondegeneracy, global unique
-model orbit, and gluing their geometry into the full LocalBirth record also remain.
+My accepted freeze fixes the literal formula
+`h=x0+bump*(birth(3r²)-x0)` and bump=1 near the WHOLE connecting segment.
+`LocalBirth.positive_value` therefore proves `h(axis r)=-2r³`.
 
-Then Euclidean B2S5 core:
+The proposed chart `(h0(x),x')` sends the product model's positive critical point
+to coordinate `z=r³+s0*r` while retaining critical value -2r³. For r>0, s0>0 and
+r²+s0<1, z<r. `frozen_birth_chart_obstruction` proves that a LocalBirth having a
+critical point at axis(z) with that value is impossible: its exact critical-locus
+and positive-value fields force incompatible radii/cubes.
 
-B2SDiskCore proves that excluding equal-radius double points makes every positive
-concentric circle injective. It allows double points at different radii, and
-proves the standard planar disk sanity case. **It does not produce a generic
-immersed disk** or prove B2S5Disk/ambient extension. Probe 047 confirms GPLRegular
-is unavailable on the frozen path; filesystem resolution also omits GPLSupported.
-Their author objects were not copied or appended. This prevents direct reuse of
-the requested chart GP modules under current boundaries; it does not imply that
-making the imports available will itself prove the generic-disk theorem.
+This does NOT disprove B2S4 or exclude all further coordinate changes. It proves
+that a raw pullback by this particular baseline chart cannot silently discharge
+the accepted normalization. A further compatible normalization/gluing must keep
+the literal cubic on a neighbourhood of the whole segment, give the coordinate
+height outside compact support, and supply a single smooth [0,1]-valued bump in
+the frozen formula. That theorem is OPEN. The new producer is explicitly only
+the product-relative result. No freeze was changed to make it count as B2S4.
 
-## Item 3 — DAG, worker targets and throwing audit
+Also open: construction of ProductCutoffs from explicit smooth profiles (new
+helper targets), and the normalized nondegeneracy/index/unique-orbit package.
+The old five worker results are not replaced by locally asserted proofs.
+Birth work stops at this recorded semantic interface gap; no compiler-strike
+failure or hidden axiom was used to cross it.
 
-PROOF_DAG.md gives leaf sizes, dependencies, exact output, existing ancestor
-names/paths and the B3/input gaps. B2SWorkerTargets.lean compiles five explicit
-Prop-valued bounded helper targets (no proof claims): flat core cutoff,
-nondegeneracy, explicit connecting orbit existence, finite radial-gap stability,
-and joint-support composition. Exact statements and hints are in the DAG;
-40–70-line budgets are estimates, not measured proofs. No worker is dispatched.
+## Euclidean disk core
 
-B2SAudit-001 exits 0: **12 modules, all 380 owned/private/generated declarations,
-41,972 constants in their closure, only propext/Classical.choice/Quot.sound**.
-It throws on unknown constants, owned axioms/replacement implementations,
-unsafe/partial declarations, nonstandard axioms, wrong Prop-valued producer
-kinds, missing modules, and the affected assembly/dangling name in any closure.
-It excludes the failed Annulus and old failing InventoryAudit modules; neither
-is represented as newly verified. No new axiom or forbidden proof shortcut was used.
+`exists_small_separating_center` proves arbitrary small-center separation of
+finitely many unequal complex pairs. Equal distances to c(t)=t+i*t² give a
+nonzero degree-at-most-two real polynomial; the finite union of its root sets
+cannot exhaust a small interval. This CREATES different radii, and is distinct
+from the active worker's finite-gap stability target.
 
-## Official exits, resources, provenance
+`B2SDiskReparam` constructs the actual frozen RadialDisk from a supplied normal
+filling and a source diffeomorphism separating its double-pair radii. It proves
+immersion by the actual manifold derivative chain rule and preserves boundary
+values and the disk image. `B2SDiskAssembly` obtains the reparametrization from
+an explicit supported planar source-shift supplier: only interior-interior pairs
+need the center choice; boundary pairs are handled using boundary injectivity.
+`euclidean_radial_of_suppliers` completes the Euclidean output under BOTH named
+supplier hypotheses.
 
-Twenty official builds: **17 exit 0, three exit 1**, no watchdog kill.
-All source modules are <=125 lines; proof modules are <=72 lines, the failed
-Annulus attempt 87 lines, audit 67 lines. Every official build had a prior probe.
-The wrappers enforce 240 seconds / 8 GiB per Lean process. No dependency rebuild,
-network, agent, Git state change, installation, environment edit or foreign write.
+Those hypotheses are `EuclideanNormalFillingInput` and `FiniteSourceShiftInput`.
+Neither is proved or declared as an axiom. B2S_GP_NEEDS.md gives full source
+signatures for the three requested GPL statements and explains why already
+immersed/normal inputs and target-space isotopies do not themselves create the
+required normal filling. No source family or object was copied or imported.
 
-- B2SData: 001/002/003 -> 0/0/0 (cap reached; no further build in this run).
-- B2SLocalStatements: 001/002 -> 0/0.
-- B2SStatements, B2SReduce: 001 -> 0 each.
-- B2SSanity: 001/002 -> 0/0.
-- B2SBirthCore/Derivative/Hessian/Index/Patch: 001 -> 0 each.
-- B2SBirthAnnulus: 001/002/003 -> 1/1/1 (stop limit reached).
-- B2SDiskCore, B2SWorkerTargets, B2SAudit: 001 -> 0 each.
+## New helper candidates and audit
 
-B2SReduce's receipt contains one unused-section-variable warning, with no proof
-warning or kernel error. The final audit and the other latest successful builds
-are clean. B2S-CONTINUATION2-VERIFICATION.json records receipt/source/freeze checks;
-all latest source hashes match receipts, all freeze hashes match, the forbidden
-declaration scan is empty and the failed module has no object. FILES.sha256 pins
-the authored packet. Historical continuation-1 report and handoff/progress text
-are retained under B2S-prefixed archive filenames.
+B2SWorkerTargets2.lean compiles SIX new exact Prop targets: smooth-transition
+derivative control, axial/transverse profiles, small product support, global
+baseline bijectivity and a uniform diagonal gap. No helper theorem is claimed.
+The four analytic/inverse candidates have estimated 40–70-line proofs; the
+compactness plumbing targets may be shorter. Exact Props, dependencies and hints
+are in PROOF_DAG.md. B2S_WORKER2_FREEZE.sha256 pins the new statement file.
+No worker is dispatched and no old assigned target is duplicated.
+
+B2SAudit2-001 exits 0: 11 mathematical modules, ALL 215 owned/private/generated
+declarations, closure of 38,067 constants, only propext/Quot.sound/Classical.choice.
+It throws on unknowns, disallowed owned declarations, unsafe/partial dependencies,
+nonstandard axioms, missing modules, wrong Prop-valued target kinds, excluded
+imports, the affected radius/assembly constants, or active-worker target constants
+in a new closure. Thus the new results need neither the excluded module nor any
+unstaged worker proof. The audit itself adds no mathematical result.
+
+## Receipts and disposition
+
+TWELVE new official builds, all first attempts, all exit 0:
+B2SBirthSlopeX, B2SBirthSlopeT, B2SBirthProduct, B2SBirthProductDeriv,
+B2SBirthNoCrit, B2SBirthChart, B2SBirth, B2SDiskCenters, B2SDiskReparam,
+B2SDiskAssembly, B2SWorkerTargets2, B2SAudit2.
+Every official build followed a successful probe of its current source. No
+watchdog kill; the 240-second / 8-GiB wrapper caps were retained. All new modules
+are at most 101 lines, below the 300-line limit. Older per-module caps were not
+used or reset.
+
+B2S-CONTINUATION3-VERIFICATION.json records receipts, source/snapshot matches,
+unchanged accepted sources/freeze, no forbidden declaration hits and the unchanged
+environment hash. FILES.sha256 pins the current packet and evidence. All writes
+are inside this scope; no network, agents, installs, Git state change, environment
+edit or foreign write. The opening combined read used a token cap rather than
+a byte cap; later outputs were shortened. Historical reports/DAG are retained.
