@@ -1,0 +1,111 @@
+
+research/git_codex/native_high_pair_cancel
+{
+  "task": "CX-CODEX1-DUAL-HIGH-PAIR-CANCELLATION",
+  "status": "ALL_THREE_EXACT_SELECTED_HIGH_PAIR_TARGETS_PROVED; BOTH_CHECKPOINTS_AND_ALL_OWNED_STD3_SAFETY_PASS",
+  "theorems": {
+    "window": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairCancel.nativeHighPairCancelTarget_holds",
+    "survivors": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairSurvivorTarget_holds",
+    "original_morse": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairOriginalMorseTarget_holds",
+    "expanded_consumer": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairConsumers.expanded_original_mo
+NativeHighPairPreservation.lean:30 theorem off_closed_germ (hg : Continuous g) (H : WindowResult g h a b)
+NativeHighPairPreservation.lean:38 theorem no_critical_closed (H : WindowResult g h a b)
+NativeHighPairPreservation.lean:56 theorem old_critical_off_closed (hM : MorseStrip fiveModel g a b)
+NativeHighPairPreservation.lean:71 theorem sublevel_containment (H : WindowResult g h a b) (c : ℝ) :
+NativeHighPairPreservation.lean:81 theorem survivorResult_of_window (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+NativeHighPairPreservation.lean:106 theorem nativeHighPairSurvivorTarget_holds :
+NativeHighPairPreservation.lean:114 theorem proper_of_compact_sublevels {X : Type*} [TopologicalSpace X]
+NativeHighPairPreservation.lean:125 def originalData_of_window (D₀ : OriginalMorseData U g f₀ f₁)
+NativeHighPairPreservation.lean:148 theorem nativeHighPairOriginalMorseTarget_holds :
+NativeHighPairTarget.lean:28 structure WindowResult (g h : CappedCylinder (U:Set P)→ℝ) (a b : ℝ) : Prop where
+NativeHighPairTarget.lean:37 structure SurvivorResult (g h : CappedCylinder (U:Set P)→ℝ) (a b : ℝ) : Prop where
+NativeHighPairTarget.lean:49 def nativeHighPairCancelTarget [_instT2 : T2Space P] : Prop :=
+NativeHighPairTarget.lean:63 def nativeHighPairSurvivorTarget [_instT2 : T2Space P] : Prop :=
+NativeHighPairTarget.lean:78 def nativeHighPairOriginalMorseTarget [_instT2 : T2Space P] : Prop :=
+NativeHighPairCancel.lean:38 def dualRawCancelPair : RawCancelPair (U:=U) (fun x=>-g x) (-b) (-a) where
+NativeHighPairCancel.lean:53 theorem dualRawCancelPair_indices
+NativeHighPairCancel.lean:65 theorem nativeHighPairCancelTarget_holds :
+NativeHighPairWindowConsumers.lean:27 theorem exact_raw_window_target :
+NativeHighPairWindowConsumers.lean:33 theorem expanded_original_window_consumer
+NativeHighPairConsumers.lean:28 theorem exact_raw_survivor_target :
+NativeHighPairConsumers.lean:33 theorem exact_raw_original_morse_target :
+NativeHighPairConsumers.lean:40 theorem expanded_original_morse_consumer
+
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data
+# CLI4: full OriginalMorseData preservation after selected countable cancellation
+
+Task: `CX-CODEX4-CANCEL-ORIGINAL-MORSE-DATA`. **AUTHOR_VERIFIED**.
+New exclusive scope only: `research/git_codex/cancel_original_morse_data/`.
+Ready for root host-commit; no Git command was used.
+
+Import `CancelOriginalMorseFinal`.
+Final declaration:
+`Poincare4D.NativeRelativeCriticalSwap.CancelOriginalMorse.cancelOriginalMorseTarget_holds`.
+
+OriginalMorseData + original RawCancelPair family + disjoint closed windows +
+local finiteness -> actual countable assembly with BatchConclusion, properness,
+compact sublevels, exact surviving critical locus/germs/Morse/fi
+CancelOriginalMorseFinal.lean:20 theorem root_supplies_singlePairOpenEnd : singlePairOpenEndTarget (U:=U) (g:=g) :=
+  NativeOpenEndPair.nativeOpenEndPairTarget_holds
+
+/-- Actual OriginalMorseData preservation for an already selected countable
+family. No open-neighbourhood, successful-modification or new-data input. -/
+theorem cancelOriginalMorseTarget_holds :
+    cancelOriginalMorseTarget (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) :=
+  cancelOriginalMorseCoreTarget_holds root_supplies_singlePairOpenEnd
+
+end Poincare4D.NativeRelativeCriticalSwap.CancelOriginalMorse
+CancelOriginalMorseFinal.lean:25 theorem cancelOriginalMorseTarget_holds :
+    cancelOriginalMorseTarget (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) :=
+  cancelOriginalMorseCoreTarget_holds root_supplies_singlePairOpenEnd
+
+end Poincare4D.NativeRelativeCriticalSwap.CancelOriginalMorse
+
+#check @Poincare4D.NativeRelativeCriticalSwap.CancelOriginalMorse.cancelOriginalMorseTarget_holds
+#print axioms Poincare4D.NativeRelativeCriticalSwap.CancelOriginalMorse.cancelOriginalMorseTarget_holds
+CancelOriginalMorseFinalTarget.lean:20 def cancelOriginalMorseTarget : Prop :=
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (a b : ℕ→ℝ)
+    (data : ∀ i, RawCancelPair (U:=U) g (a i) (b i))
+    (hd : Pairwise (fun i j => Disjoint (Icc (a i) (b i)) (Icc (a j) (b j))))
+    (hlf : LocallyFinite (fun i => Icc (a i) (b i))),
+    ∃ f : ℕ→CappedCylinder (U:Set P)→ℝ,
+      LocalOutputs g a b f ∧ BatchConclusion (g:=g) a b (assemble g f) ∧
+      AmbientPreserved g (assemble g f) a b ∧
+      Nonempty (OriginalMorseData U (assemble g f) f₀ f₁) ∧
+      ∃ O : Set (CappedCylinder (U:Set P)), IsOpen O ∧
+CancelOriginalMorseTarget.lean:25 def LocalOutputs (g : CappedCylinder (U:Set P)→ℝ) (a b : ℕ→ℝ)
+CancelOriginalMorseTarget.lean:32 structure AmbientPreserved (g h : CappedCylinder (U:Set P)→ℝ) (a b : ℕ→ℝ) : Prop where
+CancelOriginalMorseTarget.lean:45 def singlePairOpenEndTarget : Prop :=
+CancelOriginalMorseTarget.lean:55 def cancelSublevelsTarget : Prop :=
+CancelOriginalMorseTarget.lean:65 def cancelAmbientTarget : Prop :=
+CancelOriginalMorseTarget.lean:76 def cancelOriginalMorseCoreTarget : Prop :=
+CancelOriginalAmbient.lean:24 theorem critical_five_iff_native (h : CappedCylinder (U:Set P)→ℝ)
+CancelOriginalAmbient.lean:31 theorem original_endpoint_regular (data : ∀ i, RawCancelPair (U:=U) g (a i) (b i))
+CancelOriginalAmbient.lean:52 theorem assembled_germ_off_closed (hg : Continuous g)
+CancelOriginalAmbient.lean:64 theorem assembled_not_critical_closed (hg : Continuous g)
+CancelOriginalAmbient.lean:84 theorem old_critical_off_closed (data : ∀ i, RawCancelPair (U:=U) g (a i) (b i))
+CancelOriginalAmbient.lean:101 theorem assembled_critical_data (hg : Continuous g)
+CancelOriginalAmbient.lean:124 theorem ambient_of_local_outputs (D₀ : OriginalMorseData U g f₀ f₁)
+CancelOriginalAmbient.lean:140 theorem remaining_index_eq (D₀ : OriginalMorseData U g f₀ f₁)
+CancelOriginalAmbient.lean:149 theorem cancelAmbientTarget_holds : cancelAmbientTarget (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) := by
+CancelOriginalOpenEndsCore.lean:24 theorem assembled_open_fixed {a b : ℕ→ℝ} {f : ℕ→CappedCylinder (U:Set P)→ℝ}
+CancelOriginalOpenEndsCore.lean:50 def originalMorseData_of_ambient_open {a b : ℕ→ℝ} {h : CappedCylinder (U:Set P)→ℝ}
+CancelOriginalOpenEndsCore.lean:88 theorem cancelOriginalMorseCoreTarget_holds :
+CancelOriginalSublevels.lean:12 theorem lower_bound_of_compact_sublevels {X : Type*} [TopologicalSpace X]
+CancelOriginalSublevels.lean:26 theorem compact_sublevels_of_window_control {X : Type*} [TopologicalSpace X]
+CancelOriginalSublevels.lean:76 theorem smooth_five {h : CappedCylinder (U:Set P)→ℝ}
+CancelOriginalSublevels.lean:81 theorem smooth_native {h : CappedCylinder (U:Set P)→ℝ}
+CancelOriginalSublevels.lean:87 theorem exists_local_outputs (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    (a b : ℕ→ℝ) (data : ∀ i, RawCancelPair (U:=U) g (a i) (b i)) :
+    ∃ f, LocalOutputs g a b f := by
+  have single : ∀ i, ∃ h : CappedCylinder (U:Set P)→ℝ,
+      ModifiedWithin g (a i) (b i) h ∧ MorseStrip fiveModel h (a i) (b i) ∧
+      ∀ x, h x∈Ioo (a i) (b i) → ¬IsCriticalPointAt fiveModel h x := by
+    intro i
+    obtain ⟨h,hm,hs,_,_,hno⟩ := NativeCancelPairStripFinal.nativeCancelPairStripTarget_holds
+      (data i).D (data i).F hg (data i).hp (data i).hq (data i).hε
+      (data i).good (data i).chart (data i).gap
+CancelOriginalSublevels.lean:101 theorem assembled_sublevels (D₀ : OriginalMorseData U g f₀ f₁)
+CancelOriginalSublevels.lean:110 theorem cancelSublevelsTarget_holds : cancelSublevelsTarget (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) := by
+CancelOriginalMorseConsumer.lean:19 theorem exactRawFinalConsumer :
+CancelOriginalMorseConsumer.lean:25 theorem actualCountableInputsConsumer (D₀ : OriginalMorseData U g f₀ f₁)

@@ -1,0 +1,239 @@
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/source/OneChunkTarget.lean
+19: namespace Poincare4D.Section10H6
+28: def FaceIncidence (A B : RelTriad U) : Prop :=
+32: def sideCoordinate (A : RelTriad U) (x : A.side) : W U × unitInterval :=
+36: def productCoordinate {A : RelTriad U} (p : TriadProduct A) (x : A.carrier) :
+41: structure SharedSeams {n : ℕ} (Z : Fin n → RelTriad U) : Prop where
+49: structure ChunkSystem (U : Opens P) where
+57: def affineTime (a b t : unitInterval) : unitInterval :=
+66: def ChunkSystem.mark (S : ChunkSystem U) (base : ∀ i, C((S.Z i).lower, P))
+82: structure Itinerary (S : ChunkSystem U) where
+107: def Itinerary.mark {S : ChunkSystem U} (L : Itinerary S) (i : ℕ) (x : (S.Z i).carrier) :
+115: def chunkTrajectoryBridgeTarget : Prop :=
+137: def movedDescending (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ)
+143: def movedAscending (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ) (a : AIndex T i) :
+160: structure ExchangedChunk (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ) where
+180: def oneChunkExchangeTarget (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ) : Prop :=
+187: def oneChunkProductTarget (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ) : Prop :=
+191: def oneChunkTarget (I : WhitneyActionR3 (N.toLegacy X) H M) (i : ℕ) : Prop :=
+197: def finiteChunksTarget (I : WhitneyActionR3 (N.toLegacy X) H M) : Prop :=
+206: structure CertifiedChunks (I : WhitneyActionR3 (N.toLegacy X) H M) where
+213: def CertifiedChunks.system {I : WhitneyActionR3 (N.toLegacy X) H M} (Cc : CertifiedChunks I) :
+222: def CertifiedChunks.toCancelledChunksR3 {I : WhitneyActionR3 (N.toLegacy X) H M}
+232: def h6ToH7Target (I : WhitneyActionR3 (N.toLegacy X) H M) : Prop :=
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/source/TopChunkTarget.lean
+16: namespace Poincare4D.Section10H6
+24: abbrev Half5 := ModelProd (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 1)
+26: abbrev Euclid3 := EuclideanSpace ℝ (Fin 3)
+28: abbrev S2 := CompactTriadInterface.Sphere2
+32: def exchangedCarrier (pre removed added : Set (W U)) : Set (W U) :=
+36: def edgeLower (Z : RelTriad U) (y : Z.edge) : Z.lower :=
+44: structure FaceCollar (Z : RelTriad U) (F : Set (W U)) where
+52: structure TopCertificate (Z : RelTriad U) where
+75: def openFoot (k : ℕ) : Set (Handle k) := {q | ‖q.1.val‖ = 1 ∧ ‖q.2.val‖ < 1}
+82: structure CancellingPresentation (Z : RelTriad U) where
+128: def CancellingPresentation.attachingSphere {Z : RelTriad U} (D : CancellingPresentation Z)
+133: def CancellingPresentation.beltSphere {Z : RelTriad U} (D : CancellingPresentation Z)
+138: def CancellingPresentation.keptPoint {Z : RelTriad U} (D : CancellingPresentation Z)
+145: def cancellationProductTarget : Prop :=
+
+research/git_codex/lead_h6_cancellation/source/H6CAssemble.lean
+6: namespace Poincare4D.Section10H6
+11: theorem pairAttachingRegion_closed (k : Fin D.three) : IsClosed (pairAttachingRegion D k) :=
+15: theorem pairAttachingRegion_disjoint :
+22: theorem pairAttachingRegion_off_side (k : Fin D.three) (x : pairAttachingRegion D k) :
+27: def modelOnPair (k : Fin D.three) : pairCarrier D k ≃ₜ PairLens D k (M k).height :=
+34: def pairCoordinates (k : Fin D.three) (p : pairCarrier D k) : Z.lower × ℝ :=
+38: theorem pairCoordinates_continuous (k : Fin D.three) : Continuous (pairCoordinates D M k) := by
+44: theorem pairCoordinates_rel (k : Fin D.three) (x : pairAttachingRegion D k) :
+50: theorem pairCoordinates_injective (k : Fin D.three) : Injective (pairCoordinates D M k) := by
+60: theorem pairCoordinates_ge_one (k : Fin D.three) (p : pairCarrier D k) :
+66: theorem pairCoordinates_mem (k : Fin D.three) (p : pairCarrier D k) :
+70: theorem pairCoordinates_at_one (k : Fin D.three) (p : pairCarrier D k)
+80: abbrev PairAtlas := (Z.lower × unitInterval) ⊕ (Σ k : Fin D.three, pairCarrier D k)
+82: def pairAtlasMap : PairAtlas D → Z.carrier
+90: theorem pairAtlasMap_continuous : Continuous (pairAtlasMap D) := by
+98: theorem pairAtlasMap_surjective : Surjective (pairAtlasMap D) := by
+108: theorem pairAtlasMap_isQuotientMap : IsQuotientMap (pairAtlasMap D) := by
+115: def compactDescend {A B C : Type*} (a : A → B) (c : A → C) (ha : Surjective a) : B → C :=
+118: theorem compactDescend_comp {A B C : Type*} (a : A → B) (c : A → C) (ha : Surjective a)
+122: def gluedHomeomorph {A B C : Type*} [TopologicalSpace A] [TopologicalSpace B]
+144: theorem base_pair_kernel (k : Fin D.three) (b : Z.lower × unitInterval)
+171: theorem pair_pair_kernel (k l : Fin D.three) (p : pairCarrier D k) (q : pairCarrier D l) :
+190: def atlasCoordinates : PairAtlas D → Z.lower × ℝ
+194: def atlasLensCoordinates : PairAtlas D → lensesUnion (pairAttachingRegion D) (fun k => (M k).height) :=
+207: theorem atlasLensCoordinates_continuous : Continuous (atlasLensCoordinates D M) := by
+216: theorem atlas_kernel (a b : PairAtlas D) :
+241: theorem atlasLensCoordinates_surjective : Surjective (atlasLensCoordinates D M) := by
+255: def carrierLensHomeomorph :
+262: theorem carrierLensHomeomorph_atlas (a : PairAtlas D) :
+267: def modelProductHomeomorph : Z.carrier ≃ₜ Z.lower × unitInterval :=
+273: theorem modelProductHomeomorph_atlas (a : PairAtlas D) :
+280: theorem base_upper_time (b : Z.lower × unitInterval) (hb : D.baseMap b ∈ Z.upper) : b.2 = 1 := by
+290: theorem base_top_upper_outside (x : Z.lower) (hx : ∀ k, x ∉ pairAttachingRegion D k) :
+300: theorem modelOnPair_top (k : Fin D.three) (p : pairCarrier D k) :
+305: theorem base_upper_iff (b : Z.lower × unitInterval) :
+332: theorem modelProductHomeomorph_upper (z : Z.carrier) :
+361: theorem modelProductHomeomorph_lower (x : Z.lower) :
+368: theorem modelProductHomeomorph_side (x : Z.side) :
+393: def triadProductOfPairModels : TriadProduct Z where
+400: theorem cancellationProduct_of_pairModel : PairModelStatement → cancellationProductTarget := by
+
+research/git_codex/lead_h6_cancellation/source/H6CModelFinish.lean
+5: namespace Poincare4D.Section10H6
+8: theorem referenceBase_interior (z : Base) : z ∈ interior ReferenceBase ↔ ‖z.1‖ < 2 ∧ ‖z.2‖ < 2 := by
+14: theorem referenceHeight_zero_iff (z : ReferenceBase) : φstd z.val = 0 ↔ z.val ∉ interior ReferenceBase := by
+30: def referenceCoordinate (x : Z.lower) : Base := by
+34: theorem referenceCoordinate_on (x : pairAttachingRegion D k) :
+39: theorem referenceCoordinate_continuousOn : ContinuousOn (referenceCoordinate D k) (pairAttachingRegion D k) := by
+46: theorem referenceCoordinate_injOn : InjOn (referenceCoordinate D k) (pairAttachingRegion D k) := by
+51: def referenceAttach (x₀ : Z.lower) (z : Base) : Z.lower := by
+55: theorem referenceAttach_on (x₀ : Z.lower) (z : ReferenceBase) :
+60: theorem referenceAttach_continuousOn (x₀ : Z.lower) :
+67: theorem referenceAttach_injOn (x₀ : Z.lower) : InjOn (referenceAttach D k x₀) ReferenceBase := by
+72: def baseEuclidean : Euclidean4 ≃ₜ Base :=
+77: theorem attaching_interior_of_reference (c : TopCertificate Z) (x : pairAttachingRegion D k)
+108: theorem reference_interior_of_attaching (c : TopCertificate Z) (x : pairAttachingRegion D k)
+137: theorem actualLensHeight_zero_iff (c : TopCertificate Z) (x : pairAttachingRegion D k) :
+147: def referenceRoof (y : Pt) : Prop := ‖y.1.1‖+y.2 = 2 ∨ ‖y.1.2‖ = 2-y.2/2
+149: theorem model2_formula (p : Handle 2) :
+152: theorem model2_sum (p : Handle 2) : ‖(model2 D k p).val.1.1‖ + (model2 D k p).val.2 =
+160: theorem model2_side_norm (p : Handle 2) : ‖(model2 D k p).val.1.2‖ =
+168: theorem model3_side_norm (q : Handle 3) : ‖(model3 D k q).val.1.2‖ =
+176: theorem model2_free_iff (p : Handle 2) : p ∈ FreeFace 2 ↔
+193: theorem model2_roof_iff (p : Handle 2) : referenceRoof (model2 D k p).val ↔
+208: theorem model3_roof_iff (q : Handle 3) : referenceRoof (model3 D k q).val ↔ q ∈ FreeFace 3 := by
+221: theorem model2_open3 (p : Handle 2) (hs : (model2Cylinder D k p).val.1 = 0)
+248: theorem model2_base_open (p : Handle 2) (hp : p ∈ Foot 2)
+267: theorem pair_cell2_index (j : Fin D.two) (p : Handle 2)
+273: theorem pair_cell3_index (l : Fin D.three) (p : Handle 3)
+278: theorem referencePair_of_cell2 (q : Quotient (pairSetoid D k)) (p : Handle 2)
+284: theorem referencePair_of_cell3 (q : Quotient (pairSetoid D k)) (p : Handle 3)
+290: theorem reference_base_roof (q : Quotient (pairSetoid D k))
+311: theorem reference_upper_roof (q : Quotient (pairSetoid D k))
+337: theorem model2_roof_upper (p : Handle 2) (hr : referenceRoof (model2 D k p).val) :
+352: theorem reference_roof_upper (q : Quotient (pairSetoid D k))
+363: theorem reference_graph_roof (p : ReferenceBody) : p.val.2 = φstd p.val.1 ↔ referenceRoof p.val := by
+380: theorem actualPairLensHomeomorph_top (q : Quotient (pairSetoid D k)) :
+392: def actualPairLensModel (c : TopCertificate Z) : PairLensModel D k where
+400: theorem pairModelStatement_holds : PairModelStatement := by
+404: theorem cancellationProductTarget_holds : cancellationProductTarget :=
+
+research/git_codex/lead_h6_cancellation/source/H6CModelPair.lean
+7: namespace Poincare4D.Section10H6.RefGeometry
+8: def slab (B : Type) : Set (B × ℝ) := {p | -1 ≤ p.2 ∧ p.2 ≤ 0}
+9: def domeRegion {B : Type} (φ : B → ℝ) : Set (B × ℝ) := {p | -1 ≤ p.2 ∧ p.2 ≤ φ p.1}
+10: abbrev Base := E2 × E2
+12: abbrev Pt := Base × ℝ
+15: def H2 : Set Pt :=
+19: def H3 : Set Pt :=
+23: def φstd (z : Base) : ℝ := max 0 (min (2-‖z.1‖) (4-2*‖z.2‖))
+26: def handle2Dom : Set (E2 × (ℝ × E2)) :=
+30: def handle2Attach : Set (E2 × (ℝ × E2)) := {x | x ∈ handle2Dom ∧ ‖x.1‖ = 1}
+33: def handle2Belt : Set (E2 × (ℝ × E2)) :=
+37: def chart2 (x : E2 × (ℝ × E2)) : Pt :=
+40: def handle3Dom : Set ((E2 × ℝ) × E2) := {x | x.1 ∈ cone3 ∧ ‖x.2‖ ≤ 1}
+43: def handle3Attach : Set ((E2 × ℝ) × E2) := {x | x ∈ handle3Dom ∧ x.1 ∈ cone3Boundary}
+46: def handle3AttachSphere : Set ((E2 × ℝ) × E2) := {x | x.1 ∈ cone3Boundary ∧ x.2 = 0}
+49: def chart3 (x : (E2 × ℝ) × E2) : Pt := ((x.1.1, (2-x.1.2/2) • x.2), x.1.2)
+51: theorem continuous_φstd : Continuous φstd := by
+55: theorem φstd_nonneg (z : Base) : 0 ≤ φstd z := le_max_left _ _
+57: theorem φstd_support (z : Base) (h : φstd z ≠ 0) : ‖z.1‖ < 2 ∧ ‖z.2‖ < 2 := by
+65: theorem union_eq : slab Base ∪ H2 ∪ H3 = domeRegion φstd := by
+91: def inv2 (p : Pt) : E2 × (ℝ × E2) :=
+94: theorem chart2_mem {x : E2 × (ℝ × E2)} (hx : x ∈ handle2Dom) : chart2 x ∈ H2 := by
+111: theorem inv2_mem {p : Pt} (hp : p ∈ H2) : inv2 p ∈ handle2Dom := by
+127: theorem chart2_sum {x : E2 × (ℝ × E2)} (hx : x ∈ handle2Dom) :
+132: theorem inv2_chart2 {x : E2 × (ℝ × E2)} (hx : x ∈ handle2Dom) : inv2 (chart2 x) = x := by
+148: theorem chart2_inv2 {p : Pt} (hp : p ∈ H2) : chart2 (inv2 p) = p := by
+166: theorem continuous_chart2 : Continuous chart2 := by
+170: theorem continuous_inv2_on : Continuous fun p : H2 => inv2 (p : Pt) := by
+185: def e2 : handle2Dom ≃ₜ H2 where
+193: theorem attach2 : H2 ∩ slab Base = chart2 '' handle2Attach := by
+213: def inv3 (p : Pt) : (E2 × ℝ) × E2 := ((p.1.1, p.2), (2-p.2/2)⁻¹ • p.1.2)
+215: theorem chart3_mem {x : (E2 × ℝ) × E2} (hx : x ∈ handle3Dom) : chart3 x ∈ H3 := by
+223: theorem inv3_mem {p : Pt} (hp : p ∈ H3) : inv3 p ∈ handle3Dom := by
+231: theorem inv3_chart3 {x : (E2 × ℝ) × E2} (hx : x ∈ handle3Dom) : inv3 (chart3 x) = x := by
+237: theorem chart3_inv3 {p : Pt} (hp : p ∈ H3) : chart3 (inv3 p) = p := by
+243: theorem continuous_chart3 : Continuous chart3 := by
+247: theorem continuous_inv3_on : Continuous fun p : H3 => inv3 (p : Pt) := by
+258: def e3 : handle3Dom ≃ₜ H3 where
+266: theorem attach3 : H3 ∩ (slab Base ∪ H2) = chart3 '' handle3Attach := by
+290: def ψ2 : StandardHandle 2 3 ≃ₜ handle2Dom where
+309: def ψ3 : StandardHandle 3 2 ≃ₜ handle3Dom where
+332: def diskCell (n : ℕ) : Disk n ≃ₜ ClosedCell n :=
+334: def reference2 : CompactTriadInterface.Handle 2 ≃ₜ H2 :=
+336: def reference3 : CompactTriadInterface.Handle 3 ≃ₜ H3 :=
+338: theorem reference2_cross (c a : Disk 2) :
+345: theorem reference3_cross (c a : Disk 2) :
+352: theorem reference_cross (c a : Disk 2) :
+
+research/git_codex/lead_h6_cancellation/source/H6CPair.lean
+6: namespace Poincare4D.Section10H6
+13: def pairCarrier {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) : Set (W U) :=
+18: def pairRelation {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+28: def pairMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+32: theorem pairRelation_iff {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three)
+60: def pairSetoid {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+68: def pairInto {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+74: theorem pairInto_continuous {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+81: def pairQuotientMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+85: theorem pairQuotientMap_bijective {Z : RelTriad U} (D : CancellingPresentation Z)
+100: def pairHomeomorph [T2Space P] {Z : RelTriad U} (D : CancellingPresentation Z)
+112: theorem pairCarrier_disjoint {Z : RelTriad U} (D : CancellingPresentation Z)
+122: def threeExposedFoot {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+126: theorem three_mem_base_iff {Z : RelTriad U} (D : CancellingPresentation Z)
+151: def pairFeet {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) : Set (W U) :=
+155: theorem pairCarrier_inter_base {Z : RelTriad U} (D : CancellingPresentation Z)
+167: theorem pair_base_top_off_side {Z : RelTriad U} (D : CancellingPresentation Z)
+174: theorem pairCarrier_isCompact {Z : RelTriad U} (D : CancellingPresentation Z)
+
+research/git_codex/lead_row4_general_position/source/GPLAvoidance.lean
+7: namespace Poincare4D.GPL
+9: theorem disjoint_unions {ι κ X : Type*} (A : ι → Set X) (B : κ → Set X)
+18: theorem translationAvoidanceTarget_holds : translationAvoidanceTarget := by
+28: theorem freeLoopAvoidanceTarget_holds : freeLoopAvoidanceTarget := by
+
+research/git_codex/lead_row4_general_position/source/GPLRegular.lean
+10: namespace Poincare4D.GPL
+12: abbrev chartHaar : Measure E := (Module.finBasis ℝ E).addHaar
+14: def difference (f g : ℂ → E) (p : E) : E := g p.2 - f p.1
+16: def criticalValues (Φ : E → E) : Set E :=
+19: def RegularValue (Φ : E → E) (v : E) : Prop :=
+22: theorem criticalValues_null {Φ : E → E} (hΦ : Differentiable ℝ Φ) :
+29: theorem exists_small_common_regular {ι : Type*} [Countable ι]
+47: theorem difference_differentiable {f g : ℂ → E}
+52: theorem difference_derivative {f g : ℂ → E}
+62: theorem derivative_injective_of_det_ne {L : E →L[ℝ] E} (h : L.det ≠ 0) :
+70: theorem sheetTransverse_of_regular {f g : ℂ → E}
+90: theorem exists_small_transverse_translations {ι κ : Type*} [Countable ι] [Countable κ]
+106: theorem r34_transverseAt_of_sheet {X A B : Type*} [TopologicalSpace X]
+124: theorem finite_regular_fiber {Φ : E → E} (hΦ : ContDiff ℝ 1 Φ)
+156: theorem exists_small_finite_transverse {ι κ : Type*} [Countable ι] [Countable κ]
+
+research/git_codex/lead_row4_general_position/source/GPLStatements.lean
+9: namespace Poincare4D.GPL
+11: abbrev E := ℂ × ℂ
+12: abbrev disk : Set ℂ := closedBall 0 1
+15: structure SmallIsotopy (H : ℝ → E ≃ₜ E) (K : Set E) (ε : ℝ) : Prop where
+24: def FixesNear (H : ℝ → E ≃ₜ E) (F : Set E) : Prop :=
+29: def translationAvoidanceTarget : Prop :=
+42: def freeLoopAvoidanceTarget : Prop :=
+56: def supportedAvoidanceTarget : Prop :=
+70: def loopAvoidanceTarget : Prop :=
+86: def SheetTransverse (f g : ℂ → E) (z w : ℂ) : Prop :=
+89: def NormalOnDisk (g : ℂ → E) : Prop :=
+99: def diskTransversalityTarget : Prop :=
+
+research/git_codex/lead_row4_general_position/source/GPLSupported.lean
+10: namespace Poincare4D.GPL
+15: theorem inverse_family_smooth (h : ℝ → E ≃ₜ E) (g : ℝ × E → E)
+55: theorem native_supported_isotopy {ρ : E → ℝ} {K W : Set E}
+117: theorem fixed_off_bump {ρ : E → ℝ} {v : E} {H : ℝ → E ≃ₜ E}
+133: theorem terminal_translation_of_near_one {ρ : E → ℝ} {v : E}
+143: theorem terminal_translation_near {ρ : E → ℝ} {K W : Set E} {v : E}
+154: theorem exists_neighbourhood_cutoff (c : E) (r R : ℝ) (hr : 0 < r) (hR : r < R) :
+171: theorem supportedAvoidanceTarget_holds : supportedAvoidanceTarget := by
+213: theorem loopAvoidanceTarget_holds : loopAvoidanceTarget := by

@@ -1,0 +1,145 @@
+
+research/git_codex/actual_countable_morse_supplier/ActualMorseDecomposition.lean
+9: namespace Poincare4D.CountableMorseSupplier
+10: open ProperCobordism NativeComparisonTransport CountableBufferedAttachments
+11: 
+12: variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+13:   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+14: attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+15:   TopologicalSpace.Opens.instChartedSpace
+16: variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ}
+17: 
+23: theorem exists_actual_countable_decomposition_from_original_morse_data
+24:     (D : OriginalMorseData U g f₀ f₁)
+25:     (hbottom : ∀x : P, g (bottom (U:Set P) x)=f₀ x)
+26:     (htop : ∀x : U, g (top (U:Set P) x)=f₁ x)
+27:     (H J : C(unitInterval × CappedCylinder (U:Set P),CappedCylinder (U:Set P)))
+28:     (K : CompactExhaustion (CappedCylinder (U:Set P)))
+29:     (hK : ∀n, ProperEndExhaustion.StepControl (bottom (U:Set P)) (top (U:Set P))
+30:       H J (K n) (K (n+1))) :
+31:     ∃A : MorseInputs U g f₀ f₁, A.neighborhood=D.neighborhood ∧
+
+research/git_codex/actual_countable_morse_supplier/ActualMorseInputs.lean
+9: namespace Poincare4D.CountableMorseSupplier
+10: open ProperCobordism ProperJointHandles ControlledMorseLevels
+11: open DifferentialGeometry.Topology.Morse HCAllStrataCriticalValueContract
+12: open NativeComparisonTransport CountableBufferedAttachments
+13: 
+14: variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+15:   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+16: attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+17:   TopologicalSpace.Opens.instChartedSpace
+22: structure OriginalMorseData (U : Opens P) (g : CappedCylinder (U:Set P)→ℝ)
+23:     (f₀ : P→ℝ) (f₁ : U→ℝ) where
+24:   smooth : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g
+25:   proper : IsProperMap g
+26:   sublevels : ∀a : ℝ, IsCompact {x : CappedCylinder (U:Set P) | g x≤a}
+27:   morse : ∀x, IsCriticalPointAt nativeModel g x → IsNondegenerateCriticalPointAt nativeModel g x
+28:   finite : ∀K : Set (CappedCylinder (U:Set P)), IsCompact K →
+29:     {x | x∈K ∧ IsCriticalPointAt nativeModel g x}.Finite
+30:   bottom_smooth : ContMDiff 𝓘(ℝ,Euclidean4) 𝓘(ℝ,ℝ) ∞ f₀
+52: def RegularAt (t : ℝ) : Prop :=
+53:   (∀x, g x=t → ¬IsCriticalPointAt nativeModel g x) ∧
+54:   (∀x, f₀ x=t → ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₀ x) ∧
+55:   (∀x, f₁ x=t → ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₁ x)
+56: 
+57: omit [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] in
+58: theorem regularAt_iff_not_bad (t : ℝ) :
+59:     RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) t ↔ t∉badValues U g f₀ f₁ := by
+60:   constructor
+58: theorem regularAt_iff_not_bad (t : ℝ) :
+59:     RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) t ↔ t∉badValues U g f₀ f₁ := by
+60:   constructor
+61:   · rintro ⟨hG,hB,hT⟩ h
+62:     rcases h with (⟨x,hx,hxt⟩|⟨x,hx,hxt⟩)|⟨x,hx,hxt⟩
+63:     · exact hG x hxt hx
+64:     · exact hB x hxt hx
+65:     · exact hT x hxt hx
+66:   · intro h
+78: theorem exists_regular_buffer (D : OriginalMorseData U g f₀ f₁)
+79:     {a b : ℝ} (hab : a<b) (ha : RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) a) :
+80:     ∃s : ℝ, a<s ∧ s<b ∧ ∀t∈Icc a s, RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) t := by
+81:   have hfin := badValues_locally_finite U g f₀ f₁ D.proper D.finite
+82:     D.bottom_smooth D.bottom_proper D.bottom_morse D.top_smooth D.top_proper D.top_morse a b
+83:   obtain ⟨s,has,hsb,hdis⟩ := FiniteCriticalValueBuffer.exists_right_buffer hab hfin
+84:     ((regularAt_iff_not_bad a).mp ha)
+85:   refine ⟨s,has,hsb,?_⟩
+86:   intro t ht
+93: theorem exists_morse_inputs_of_levels (D : OriginalMorseData U g f₀ f₁)
+94:     (ℓ : ℕ→ℝ) (hmono : StrictMono ℓ) (hcofinal : ∀c : ℝ, ∃n, c<ℓ n)
+95:     (hregular : ∀n, RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) (ℓ n)) :
+96:     ∃A : MorseInputs U g f₀ f₁, A.level=ℓ ∧ A.neighborhood=D.neighborhood := by
+97:   classical
+98:   have hbuffer (n : ℕ) := exists_regular_buffer D (hmono (Nat.lt_succ_self n)) (hregular n)
+99:   let s : ℕ→ℝ := fun n => (hbuffer n).choose
+100:   have hs (n : ℕ) : ℓ n<s n ∧ s n<ℓ (n+1) ∧
+101:       ∀t∈Icc (ℓ n) (s n), RegularAt (g:=g) (f₀:=f₀) (f₁:=f₁) t := (hbuffer n).choose_spec
+131: theorem exists_actual_morse_inputs (D : OriginalMorseData U g f₀ f₁)
+132:     (H J : C(unitInterval × CappedCylinder (U:Set P),CappedCylinder (U:Set P)))
+133:     (K : CompactExhaustion (CappedCylinder (U:Set P)))
+134:     (hK : ∀n, ProperEndExhaustion.StepControl (bottom (U:Set P)) (top (U:Set P))
+135:       H J (K n) (K (n+1))) :
+136:     ∃A : MorseInputs U g f₀ f₁,
+137:       A.neighborhood=D.neighborhood ∧
+138:       ∃Q : CompactExhaustion (CappedCylinder (U:Set P)),
+139:         (∀n, Q n={x | g x≤A.level n}) ∧ (∀n, K n⊆interior (Q n)) ∧
+
+research/git_codex/actual_global_distinct_morse_peer/DistinctOriginalMorseRealization.lean
+10: namespace Poincare4D.OriginalSmoothBufferTransport
+11: open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+12: open ProperCobordism NativeComparisonTransport CountableMorseSupplier
+13: open OriginalCountableMorseDecomposition CountableBufferedAttachments
+14: open ActualNativeCriticalValueShift ActualLocallyFiniteMorsePerturbation MorseHeightTranslation
+15: 
+16: variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+17:   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+18: attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+25: theorem exists_actual_distinct_original_realization (R : OriginalRealization U) :
+26:     ∃R' : OriginalRealization U,
+27:       Set.InjOn R'.function {x | IsCriticalPointAt nativeModel R'.function x} ∧
+28:       R'.bottom_retraction=R.bottom_retraction ∧
+29:       R'.top_retraction=R.top_retraction ∧
+30:       R'.original_exhaustion=R.original_exhaustion ∧
+31:       R'.bottom_function=(fun x=>R.bottom_function x+(-2-slabLevel R 0)) ∧
+32:       R'.top_function=(fun x=>R.top_function x+(-2-slabLevel R 0)) ∧
+33:       (∀x,IsCriticalPointAt nativeModel R'.function x ↔
+
+research/git_codex/actual_locally_finite_morse_perturbation/ActualOriginalGlobalPerturbation.lean
+11: namespace Poincare4D.ActualLocallyFiniteMorsePerturbation
+12: open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+13: open ProperCobordism NativeComparisonTransport CountableMorseSupplier
+14: open OriginalCountableMorseDecomposition OriginalSmoothBufferTransport
+15: open ActualFiniteCriticalValueSeparation
+16: 
+17: variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+18:   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+19: attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+28: theorem exists_original_global_morse_perturbation (R : OriginalRealization U) :
+29:     ∃ (g' : CappedCylinder (U:Set P)→ℝ)
+30:       (D' : OriginalMorseData U g' R.bottom_function R.top_function)
+31:       (K : ℕ→Set (CappedCylinder (U:Set P))),
+32:       (∀n,IsCompact (K n)) ∧
+33:       (∀n,K n⊆R.function ⁻¹' Ioo (slabLevel R n) (slabLevel R (n+1))) ∧
+34:       (∀n x,x∈K n → nativeModel.IsInteriorPoint x) ∧ LocallyFinite K ∧
+35:       IsClosed (⋃n,K n) ∧ EqOn g' R.function (⋃n,K n)ᶜ ∧
+36:       (∀x,IsCriticalPointAt nativeModel g' x ↔ IsCriticalPointAt nativeModel R.function x) ∧
+
+research/git_codex/native_relative_critical_swap/OriginalNativeRelativeSwap.lean
+7: namespace Poincare4D.NativeRelativeCriticalSwap
+8: open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+9: open DifferentialGeometry.Topology.Morse.CellAttachment
+10: open DifferentialGeometry.Topology.GradientLikeStrip
+11: open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+12: variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+13:   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+14: attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+15:   TopologicalSpace.Opens.instChartedSpace
+28: theorem exists_original_native_relative_swap
+29:     (D₀:OriginalMorseData U g f₀ f₁)
+30:     (hinj:InjOn g {x|g x∈Ioo a b∧IsCriticalPointAt nativeModel g x})
+31:     (hB:∀x:P,f₀ x∈Icc a b→¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₀ x)
+32:     (hT:∀x:U,f₁ x∈Icc a b→¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₁ x)
+33:     {p q:CappedCylinder (U:Set P)} (hp:g p∈Ioo a b) (hq:g q∈Ioo a b)
+34:     (hcp:IsCriticalPointAt nativeModel g p) (hcq:IsCriticalPointAt nativeModel g q)
+35:     (hlt:g p<g q)
+36:     (hadj:∀x,g x∈Ioo a b→IsCriticalPointAt nativeModel g x→g x∉Ioo (g p) (g q))

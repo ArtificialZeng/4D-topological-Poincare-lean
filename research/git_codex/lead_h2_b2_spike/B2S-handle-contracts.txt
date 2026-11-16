@@ -1,0 +1,267 @@
+
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_section10_skeleton/source/Section10Geometry.lean
+85:   top_relative_pi1 : ∀ n, 0 < n → RelativePi1Zero
+86:     (tail n ∩ range (top (U : Set P))) (tail n) inter_subset_left
+87:   alternating_h2 : ∀ n, 0 < n → Subsingleton (integralRelativeHomology 2
+88:     {x : tail n | x.val ∈ frontier (tail n) ∪
+89:       (tail n ∩ (if n % 2 = 1 then range (top (U : Set P))
+90:                               else range (bottom (U : Set P))))})
+91:   frontier_pi1 : ∀ n, 0 < n → ∀ x : frontier (tail n),
+92:     Subsingleton (FundamentalGroup (frontier (tail n)) x)
+93:   control : ∀ n, ProperEndExhaustion.StepControl (bottom (U : Set P)) (top (U : Set P))
+94:     R.bottom_deformation.toHomotopy.toContinuousMap R.top_deformation.toHomotopy.toContinuousMap
+95:     (closure (tail n)ᶜ) (closure (tail (n+1))ᶜ)
+96: 
+97: /-- Marked carrier and faces, including the prescribed side collar.
+98: Intrinsic boundary/neat corners and the Morse-relative bridge remain DESIGN-OPEN. -/
+99: structure RelTriad (U : Opens P) where
+100:   carrier : Set (W U)
+101:   lower : Set (W U)
+102:   upper : Set (W U)
+103:   side : Set (W U)
+104:   edge : Set (W U)
+105:   boundary : Set (W U)
+106:   compact : IsCompact carrier
+107:   lower_compact : IsCompact lower
+108:   upper_compact : IsCompact upper
+109:   side_compact : IsCompact side
+110:   lower_in : lower ⊆ carrier
+111:   upper_in : upper ⊆ carrier
+112:   side_in : side ⊆ carrier
+113:   boundary_eq : boundary = lower ∪ side ∪ upper
+114:   edge_eq : edge = side ∩ lower
+115:   side_chart : side ≃ₜ edge × unitInterval
+116:   side_lower : ∀ x : side, x.val ∈ lower ↔ (side_chart x).2 = 0
+117:   side_upper : ∀ x : side, x.val ∈ upper ↔ (side_chart x).2 = 1
+118: 
+119: abbrev Sphere2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+120: 
+121: /-- Actual spheres, normal neighborhoods and chain boundary in one compact middle.
+122: A relative handle filtration and comparison to R.data are not inferred from this record. -/
+123: structure Relative23 {U : Opens P} (Z : RelTriad U) where
+124:   two : ℕ
+125:   three : ℕ
+126:   middle : Set (W U)
+127:   middle_in : middle ⊆ Z.carrier
+128:   middle_compact : IsCompact middle
+129:   smooth : SmoothFourPiece U middle
+130:   ascending : Fin two → C(Sphere2,middle)
+131:   descending : Fin three → C(Sphere2,middle)
+132:   ascending_emb : ∀ j, IsClosedEmbedding (ascending j)
+133:   descending_emb : ∀ k, IsClosedEmbedding (descending k)
+134:   ascending_tube : Fin two → C(Sphere2 × Disk 2,middle)
+135:   descending_tube : Fin three → C(Sphere2 × Disk 2,middle)
+136:   ascending_tube_emb : ∀ j, IsClosedEmbedding (ascending_tube j)
+137:   descending_tube_emb : ∀ k, IsClosedEmbedding (descending_tube k)
+138:   ascending_core : ∀ j s (a : Disk 2), a.val = 0 → ascending_tube j (s,a) = ascending j s
+139:   descending_core : ∀ k s (a : Disk 2), a.val = 0 → descending_tube k (s,a) = descending k s
+140:   boundary : (Fin three → ℤ) →ₗ[ℤ] (Fin two → ℤ)
+141: 
+142: /-- Seven arrows, EIGHT spaces, with the literal source/target and inclusion maps. -/
+143: structure SevenDeath {U : Opens P} (A B : Set (W U)) where
+144:   stage : Fin 8 → Set (W U)
+145:   first : stage 0 = A
+146:   last : stage 7 = B
+147:   compact : ∀ j, IsCompact (stage j)
+148:   smooth : ∀ j, SmoothFourPiece U (stage j)
+149:   inclusion : ∀ j : Fin 7, stage j.castSucc ⊆ stage j.succ
+150:   death : ∀ j : Fin 7, Pi1Zero (stage j.castSucc) (stage j.succ) (inclusion j)
+151: 
+152: /-- Concrete carriers for Spec0--5. Diagram incidence, slab attachment, the native
+153: relative handle realization and the geometric meaning of the homology basis are
+154: named separately in MissingDefinitions, rather than supplied as arbitrary proofs. -/
+155: structure Blueprint {U : Opens P} (R : OriginalRealization U) (E : ImprovedEnds R) where
+156:   z : ℕ → RelTriad U
+157:   B : ℕ → RelTriad U
+158:   X : ℕ → RelTriad U
+159:   slabCount : ℕ
+160:   slabs : ℕ → Fin slabCount → RelTriad U
+161:   Bhandles : ∀ i, Relative23 (B i)
+162:   Xhandles : ∀ i, Relative23 (X i)
+163:   B_in : ∀ i, (B i).carrier ⊆ (z i).carrier
+164:   X_closed_carving : ∀ i, (X i).carrier = closure ((z i).carrier \ (B i).carrier)
+165:   B_boundary_zero : ∀ i, (Bhandles i).boundary = 0
+166:   B_pi1_lower : ∀ i, Pi1Iso (B i).lower (B i).carrier (B i).lower_in
+167:   B_pi1_upper : ∀ i, Pi1Iso (B i).upper (B i).carrier (B i).upper_in
+168:   X_pi1_lower : ∀ i, Pi1Iso (X i).lower (X i).carrier (X i).lower_in
+169:   X_pi1_upper : ∀ i, Pi1Iso (X i).upper (X i).carrier (X i).upper_in
+170:   tailIndex : ℕ → ℕ
+
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/lead_h6_one_chunk/source/TopChunkTarget.lean
+75: def openFoot (k : ℕ) : Set (Handle k) := {q | ‖q.1.val‖ = 1 ∧ ‖q.2.val‖ < 1}
+76: 
+77: /-- A TOPOLOGICAL 2/3-handle presentation of `Z` on a marked collar of its lower face,
+78: in cancelling position at tube level. All maps are topological embeddings into the
+79: SAME `W U`. `crossing` says that the attaching tube of the three-handle `k` runs once
+80: over the two-handle `matching k`, as (core disk) × (patch of the belt sphere), and
+81: `crossing_only` says that this is the only contact between three- and two-handles. -/
+82: structure CancellingPresentation (Z : RelTriad U) where
+83:   baseMap : C(Z.lower × unitInterval, W U)
+84:   base_embedding : IsEmbedding baseMap
+85:   base_lower : ∀ x : Z.lower, baseMap (x,0) = x.val
+86:   base_side : ∀ x : Z.side, baseMap (edgeLower Z (Z.side_chart x).1, (Z.side_chart x).2) = x.val
+87:   base_side_iff : ∀ q, baseMap q ∈ Z.side ↔ q.1.val ∈ Z.side
+88:   two : ℕ
+89:   three : ℕ
+90:   matching : Fin three ≃ Fin two
+91:   cell2 : C(Fin two × Handle 2, W U)
+92:   cell3 : C(Fin three × Handle 3, W U)
+93:   cell2_embedding : IsEmbedding cell2
+94:   cell3_embedding : IsEmbedding cell3
+95:   carrier_eq : Z.carrier = range baseMap ∪ range cell2 ∪ range cell3
+96:   cell2_base : ∀ q b, cell2 q = baseMap b → q.2 ∈ Foot 2 ∧ b.2 = 1 ∧ b.1.val ∉ Z.side
+97:   foot2 : ∀ q, q.2 ∈ Foot 2 → cell2 q ∈ range baseMap
+98:   cell3_base : ∀ q b, cell3 q = baseMap b → q.2 ∈ Foot 3 ∧ b.2 = 1 ∧ b.1.val ∉ Z.side
+99:   foot3 : ∀ q, q.2 ∈ Foot 3 → cell3 q ∈ range baseMap ∪ range cell2
+100:   across : Fin three → C(Disk 2, S2)
+101:   along : Fin three → C(Disk 2, S2)
+102:   across_embedding : ∀ k, IsEmbedding (across k)
+103:   along_embedding : ∀ k, IsEmbedding (along k)
+104:   /-- Explicit tameness: each patch has a complementary disk, glued along the identity of
+105:   the boundary circle, so that no Schoenflies theorem is needed to standardize a pair. -/
+106:   acrossCo : Fin three → C(Disk 2, S2)
+107:   alongCo : Fin three → C(Disk 2, S2)
+108:   acrossCo_embedding : ∀ k, IsEmbedding (acrossCo k)
+109:   alongCo_embedding : ∀ k, IsEmbedding (alongCo k)
+110:   across_cover : ∀ k, range (across k) ∪ range (acrossCo k) = univ
+111:   along_cover : ∀ k, range (along k) ∪ range (alongCo k) = univ
+112:   across_seam : ∀ k (c : Disk 2), ‖c.val‖ = 1 → across k c = acrossCo k c
+113:   along_seam : ∀ k (c : Disk 2), ‖c.val‖ = 1 → along k c = alongCo k c
+114:   across_glue : ∀ k (c c' : Disk 2), across k c = acrossCo k c' → ‖c.val‖ = 1 ∧ c' = c
+115:   along_glue : ∀ k (c c' : Disk 2), along k c = alongCo k c' → ‖c.val‖ = 1 ∧ c' = c
+116:   crossing : ∀ k (c a : Disk 2),
+117:     cell3 (k, (sphereDisk (across k c), a)) = cell2 (matching k, (c, sphereDisk (along k a)))
+118:   crossing_only : ∀ k (q : Handle 3) j (q' : Handle 2), cell3 (k,q) = cell2 (j,q') →
+119:     j = matching k ∧ ∃ c a : Disk 2, q = (sphereDisk (across k c), a) ∧
+120:       q' = (c, sphereDisk (along k a))
+121:   upper_eq : Z.upper =
+122:     (baseMap '' {b | b.2 = 1} \
+123:         (cell2 '' {q | q.2 ∈ openFoot 2} ∪ cell3 '' {q | q.2 ∈ openFoot 3})) ∪
+124:       (cell2 '' {q | q.2 ∈ FreeFace 2} \ cell3 '' {q | q.2 ∈ openFoot 3}) ∪
+125:       cell3 '' {q | q.2 ∈ FreeFace 3}
+126: 
+127: /-- Attaching sphere of the three-handle `k` (centre of its attaching tube). -/
+128: def CancellingPresentation.attachingSphere {Z : RelTriad U} (D : CancellingPresentation Z)
+129:     (k : Fin D.three) : Set (W U) :=
+130:   range (fun s : S2 => D.cell3 (k, (sphereDisk s, zeroDisk 2)))
+131: 
+132: /-- Belt sphere of the two-handle `j` (centre of its free face). -/
+133: def CancellingPresentation.beltSphere {Z : RelTriad U} (D : CancellingPresentation Z)
+134:     (j : Fin D.two) : Set (W U) :=
+135:   range (fun s : S2 => D.cell2 (j, (zeroDisk 2, sphereDisk s)))
+136: 
+137: /-- The single transverse point of the matched pair `k`, read in tube coordinates. -/
+138: def CancellingPresentation.keptPoint {Z : RelTriad U} (D : CancellingPresentation Z)
+139:     (k : Fin D.three) : W U :=
+140:   D.cell3 (k, (sphereDisk (D.across k (zeroDisk 2)), zeroDisk 2))
+141: 
+142: /-- FROZEN (open): topological cancellation of a certified presentation gives the
+143: marked product of R1/R3 (`TriadProduct`): identity on the lower face, upper face at
+144: time one, and the prescribed side coordinates. Freedman p.451, lines 3894-3901. -/
+145: def cancellationProductTarget : Prop :=
+146:   ∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P] {U : Opens P}
+147:     (Z : RelTriad U), TopCertificate Z → CancellingPresentation Z → Nonempty (TriadProduct Z)
+148: 
+149: end Poincare4D.Section10H6
+
+research/git_codex/lead_h6_cancellation/source/H6CPair.lean
+1: import TopChunkTarget
+2: import Mathlib.Topology.Homeomorph.Lemmas
+3: noncomputable section
+4: set_option autoImplicit false
+5: open Set Function Topology TopologicalSpace
+6: namespace Poincare4D.Section10H6
+7: open Section10Skeleton ProperCobordism
+8: open DifferentialGeometry.Topology (Disk)
+9: open CompactTriadInterface (Handle Foot FreeFace sphereDisk)
+10: variable {P : Type} [TopologicalSpace P] {U : Opens P}
+11: 
+12: /-- The actual carrier of one matched pair. -/
+13: def pairCarrier {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) : Set (W U) :=
+14:   range (fun q : Handle 2 => D.cell2 (D.matching k,q)) ∪
+15:     range (fun q : Handle 3 => D.cell3 (k,q))
+16: 
+17: /-- The explicit crossing relation, including its diagonal and reverse. -/
+18: def pairRelation {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+19:     Handle 2 ⊕ Handle 3 → Handle 2 ⊕ Handle 3 → Prop
+20:   | .inl p, .inl q => p = q
+21:   | .inr p, .inr q => p = q
+22:   | .inl p, .inr q => ∃ c a : Disk 2,
+23:       p = (c,sphereDisk (D.along k a)) ∧ q = (sphereDisk (D.across k c),a)
+24:   | .inr q, .inl p => ∃ c a : Disk 2,
+25:       p = (c,sphereDisk (D.along k a)) ∧ q = (sphereDisk (D.across k c),a)
+26: 
+27: /-- Each summand maps by its own frozen characteristic map. -/
+28: def pairMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+29:     Handle 2 ⊕ Handle 3 → W U :=
+30:   Sum.elim (fun q => D.cell2 (D.matching k,q)) (fun q => D.cell3 (k,q))
+31: 
+32: theorem pairRelation_iff {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three)
+33:     (x y : Handle 2 ⊕ Handle 3) : pairRelation D k x y ↔ pairMap D k x = pairMap D k y := by
+34:   cases x with
+35:   | inl p =>
+36:     cases y with
+37:     | inl q =>
+38:       change p = q ↔ D.cell2 (D.matching k,p) = D.cell2 (D.matching k,q)
+39:       exact ⟨fun h => h ▸ rfl, fun h => (Prod.mk.inj (D.cell2_embedding.injective h)).2⟩
+40:     | inr q =>
+41:       constructor
+42:       · rintro ⟨c,a,rfl,rfl⟩
+43:         exact (D.crossing k c a).symm
+44:       · intro h
+45:         obtain ⟨_,c,a,hq,hp⟩ := D.crossing_only k q (D.matching k) p h.symm
+46:         exact ⟨c,a,hp,hq⟩
+47:   | inr q =>
+48:     cases y with
+49:     | inl p =>
+50:       constructor
+51:       · rintro ⟨c,a,rfl,rfl⟩
+52:         exact D.crossing k c a
+53:       · intro h
+54:         obtain ⟨_,c,a,hq,hp⟩ := D.crossing_only k q (D.matching k) p h
+55:         exact ⟨c,a,hp,hq⟩
+56:     | inr p =>
+57:       change q = p ↔ D.cell3 (k,q) = D.cell3 (k,p)
+58:       exact ⟨fun h => h ▸ rfl, fun h => (Prod.mk.inj (D.cell3_embedding.injective h)).2⟩
+59: 
+60: def pairSetoid {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+61:     Setoid (Handle 2 ⊕ Handle 3) where
+62:   r := pairRelation D k
+63:   iseqv := ⟨fun x => (pairRelation_iff D k x x).2 rfl,
+64:     fun {x y} h => (pairRelation_iff D k y x).2 ((pairRelation_iff D k x y).1 h).symm,
+65:     fun {x y z} h h' => (pairRelation_iff D k x z).2
+66:       (((pairRelation_iff D k x y).1 h).trans ((pairRelation_iff D k y z).1 h'))⟩
+67: 
+68: def pairInto {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+69:     Handle 2 ⊕ Handle 3 → pairCarrier D k := fun x => ⟨pairMap D k x, by
+70:   cases x with
+71:   | inl p => exact Or.inl ⟨p,rfl⟩
+72:   | inr q => exact Or.inr ⟨q,rfl⟩⟩
+73: 
+74: theorem pairInto_continuous {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+75:     Continuous (pairInto D k) := by
+76:   apply Continuous.subtype_mk
+77:   apply continuous_sum_dom.2
+78:   exact ⟨D.cell2.continuous.comp (continuous_const.prodMk continuous_id),
+79:     D.cell3.continuous.comp (continuous_const.prodMk continuous_id)⟩
+80: 
+81: def pairQuotientMap {Z : RelTriad U} (D : CancellingPresentation Z) (k : Fin D.three) :
+82:     Quotient (pairSetoid D k) → pairCarrier D k :=
+83:   Quotient.lift (pairInto D k) (fun x y h => Subtype.ext ((pairRelation_iff D k x y).1 h))
+84: 
+85: theorem pairQuotientMap_bijective {Z : RelTriad U} (D : CancellingPresentation Z)
+86:     (k : Fin D.three) : Bijective (pairQuotientMap D k) := by
+87:   constructor
+88:   · intro x y
+89:     induction x using Quotient.inductionOn with | h x =>
+90:       induction y using Quotient.inductionOn with | h y =>
+91:         intro h
+92:         apply Quotient.sound
+93:         exact (pairRelation_iff D k x y).2 (congrArg Subtype.val h)
+94:   · rintro ⟨x,hx⟩
+95:     rcases hx with ⟨p,rfl⟩ | ⟨q,rfl⟩
+96:     · exact ⟨Quotient.mk _ (.inl p),rfl⟩
+97:     · exact ⟨Quotient.mk _ (.inr q),rfl⟩
+98: 
+99: /-- The point-set quotient homeomorphism; no pair-model geometry is assumed. -/
+100: def pairHomeomorph [T2Space P] {Z : RelTriad U} (D : CancellingPresentation Z)
