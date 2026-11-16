@@ -1,0 +1,364 @@
+# FINAL — continuation 4, 2026-11-16
+
+Status: exact frozen disk goal AUTHOR-PROVED; ready for Claude's gate.
+Claude leads. Original theorem INCOMPLETE; no native row-4 leaf closed.
+
+## Exact result
+GPLDisk.diskTransversalityTarget_holds : diskTransversalityTarget
+Namespace Poincare4D.GPL. No added hypothesis, axiom or frozen-source change.
+All FIVE frozen GPL targets now have closed proofs.
+
+## Proof route and outputs
+PLAN4.md explains the direct normalized-difference route replacing the proposed
+quantitative stability estimate. GPLBump constructs nonnegative smooth ψ=1 on
+f(disk)\U with compact support disjoint F. Localized Sard for
+Q(z,w)=ψ(f(z))⁻¹•(g(w)−f(z)) handles every nonzero cutoff value.
+At cutoff zeros, Fermat gives zero derivative and the original prepared U
+hypothesis gives transversality. No C¹ stability-margin premise is hidden.
+Accepted native_supported_isotopy supplies literal SmallIsotopy with
+norm(v)<min ε (1/(L+1)), K=tsupport ψ, K disjoint F and fixed open Kᶜ⊇F.
+Accepted finite_regular_fiber gives finiteness of ALL incidences on disk×disk.
+NormalOnDisk, boundary and all original hypotheses remain in the exact type;
+no corrected hypothesis was needed.
+
+## Official receipts (first attempts, no warnings/kills)
+- GPLBump-001: exit 0, after probe 026.
+- GPLDiskRegular-001: exit 0, after probe 030.
+- GPLDisk-001: exit 0, after probe 032.
+- GPLAudit3-001: exit 0, after probe 033.
+Audit: 101 owned declarations, 49981 closure constants, std3 only.
+All five exact frozen targets are kernel-checked; no forbidden GP-b import.
+New source lines: 28/162/78/84 respectively (352 including the audit).
+
+## Preservation and delivery
+Every earlier exit-0 source/object in VERIFICATION.json and VERIFICATION2.json
+is unchanged; no accepted source was edited. GPLStatements and its freeze,
+environment and wrappers are unchanged. VERIFICATION3.json verifies all new
+receipts/source snapshots/objects/logs. No network, agents, Git mutations,
+installs, environment edits, dependency rebuilds, object copies or external
+writes. No work remains running. No independent review is claimed by Codex.
+
+PROOF_DAG.md maps all GPL inputs to A9.4/B4a/B4b/B8c/B9/B10 and the residual
+native geometry. REPORT.md explains the proof and gives an exact 40–70-line
+weaker-prover enumeration bridge with hints; no new task allocation was made.
+Previous report/DAG retained as REPORT.continuation3.md and
+PROOF_DAG.continuation3.md (earlier initial copies also retained).
+
+## Remaining original obligations
+No frozen GPL target remains open. Native chart-piece producers, continuous-
+to-immersed disk construction, chart globalization, R34 incidence enumeration,
+Whitney boundary/framing data, cap signs/group labels, Norman moves,
+negligibility and original row-4 assembly remain outside this resolved goal.
+These are not new hypotheses of diskTransversalityTarget_holds.
+
+---
+
+## Preserved historical ledger
+
+# Continuation 4 — throwing audit probe passed
+
+GPLAudit3 probe 033 exit 0: 101 owned declarations, 49981 closure constants,
+only propext/Quot.sound/Classical.choice. All five exact frozen GPL targets
+are kernel-checked; no forbidden GP-b module is imported.
+GPLAudit3-001 official build launched. Current DAG and SPEC correction written.
+Remaining: official audit receipt, final REPORT and immutable-source verification.
+
+---
+
+# Continuation 4 — exact frozen target officially proved
+
+GPLDisk-001: official exit 0, after successful probe 032.
+Theorem diskTransversalityTarget_holds has the exact closed frozen type;
+no additional premise, axiom, or frozen-source edit.
+GPLBump-001 and GPLDiskRegular-001 also exit 0 on first official attempts.
+GPLAudit3 probe is running, including all earlier owned modules and all three
+new proof modules. All five frozen GPL targets are kernel-checked in that gate.
+Remaining: audit official receipt and final evidence/report/DAG.
+
+---
+
+# Continuation 4 — exact disk target probe passed
+
+GPLDisk probe 032 exit 0. Official GPLDisk-001 launched.
+Goal proved at the exact frozen closed type in the successful probe.
+All incidences on disk×disk are transverse, hence isolated and finite;
+the same compact support is disjoint F and its open complement fixes F
+at all real times, in both directions. SmallIsotopy is supplied literally.
+Remaining: official disk receipt, GPLAudit3 and current report/DAG/evidence.
+
+---
+
+# Continuation 4 — normalized transversality official result
+
+GPLBump-001 and GPLDiskRegular-001: official exit 0, no warnings.
+GPLDiskRegular provides localized Sard, the exact normalized-difference
+derivative identity, cutoff-zero Fermat lemma, and existence of arbitrarily
+small cutoff-transverse perturbations on arbitrary specified parameter sets.
+No C¹-closeness assumption or quantitative-margin hypothesis was added.
+The first GPLDisk probe found only missing explicit compact-disk arguments;
+second assembly probe is being checked. No official failed attempts.
+
+---
+
+# Continuation 4 — localized Sard deliverable
+
+GPLBump-001 official exit 0. GPLDiskRegular probe 030 exit 0;
+GPLDiskRegular-001 official build launched after eliminating a deprecated name.
+Normalized-difference derivative and existence of small cutoff-transverse
+perturbations now proved in probes, with no C¹ stability premise.
+Zero-cutoff points use Fermat and the prepared U hypothesis, not a new assumption.
+Exact GPLDisk assembly written; its first probe follows.
+
+---
+
+# Continuation 4 — relative bump deliverable
+
+GPLBump probe 026 exit 0; GPLBump-001 official build launched.
+Constructs a compactly supported nonnegative smooth cutoff equal to one on any
+compact A disjoint from closed F, with tsupport disjoint F. Uses only native
+Mathlib smooth Urysohn and compact/open separation. No accepted file edited.
+PLAN4.md records localized normalized-difference route, eliminating the need
+for a C¹ stability constant while treating all nonzero transition values by Sard.
+Remaining: normalized derivative algebra, exact target assembly, audit/report.
+
+---
+
+# Continuation 4 ACTIVE — 2026-11-16
+
+Goal: exact frozen diskTransversalityTarget_holds. Accepted exit-0 modules remain read-only.
+Checking cutoff-normalized difference as an alternative local regular-value proof of the transition-region step.
+PLAN4.md was absent on restart; the user's route and frozen definitions are available in the conversation.
+No new official builds attempted. No environment changes, GP-b imports, object copies, network, agents or Git mutations.
+
+---
+
+# FINAL — continuation 3, 2026-11-16
+
+Status: local continuation items 2–3 COMPLETE; ready for Claude's review.
+Claude leads. Original theorem INCOMPLETE. No complete row-4 consumer leaf closed.
+
+## Proved as frozen
+- supportedAvoidanceTarget_holds : supportedAvoidanceTarget
+- loopAvoidanceTarget_holds : loopAvoidanceTarget
+Both are exact closed original target types, with no added hypotheses.
+
+## Supported construction
+GPLSupported constructs H(t,x)=x+ψ(x)•(smoothTransition(t)•v).
+Explicit bound: norm(v)<1/(L+1), with a proved global Lipschitz constant L for ψ.
+Forward and inverse are jointly smooth; all-time displacement ≤norm(v); initial
+identity and terminal stationarity; both directions fix the literal bump-support
+complement. The compact bump is one on neighbourhoods of the entire core ball,
+so H(1) is translation near the compact piece. No successful diffeomorphism input.
+The exact targets add finite-family terminal avoidance, arbitrary ε smallness,
+a fixed open neighbourhood of F, and an all-time fixed loop base point.
+
+## Official receipts
+- GPLSupported-001: exit 0, after probe 021 exit 0.
+- GPLSupportedSanity-001: exit 0, after probe 022 exit 0.
+- GPLAudit2-001: exit 0, after probe 023 exit 0.
+All passed their first official attempt, no warnings or watchdog kills.
+Sanity begins with an actual loop/surface-disk intersection at the origin,
+base point (0,2) outside the support ball; the exact producer moves it off.
+Throwing audit: all 85 owned declarations, closure 48818, std3 only; four exact
+proved frozen targets checked; forbidden GP-b imports rejected by header gate.
+
+## Preserved and delivered
+GPLRegular is unchanged as accepted by AcceptGPLRegular; it was not rebuilt.
+GPLStatements and STATEMENT_FREEZE.sha256 are unchanged. No environment edits,
+object copies, dependency rebuilds, network, agents, Git mutations or writes
+outside this scope. All evidence hashes match in VERIFICATION2.json.
+Source sizes: GPLSupported 225, GPLSupportedSanity 68, GPLAudit2 82 lines.
+PROOF_DAG.md maps inputs to A9.4/B4a/B4b/B8c/B9/B10 and their exact remaining
+application obligations. REPORT.md records proofs, provenance and verification.
+Initial report/DAG retained as REPORT.initial.md and PROOF_DAG.initial.md.
+
+## Explicit remaining work
+Frozen diskTransversalityTarget remains OPEN, as do selective relative disk
+perturbations, relative smoothing/immersion, native stage chart-piece producers,
+finite-cover assembly, Whitney boundary-normal/framing inputs, paired cap/sign/
+group-label construction, Norman operations and original consumer assembly.
+The based-loop result removes the LOCAL chart GP input for B4b; it is not yet
+a global π₁-surjectivity or negligibility theorem. No new allocation is made.
+No independent review is claimed by Codex. No work remains running.
+
+---
+
+## Preserved historical work ledger
+
+# Continuation 3 — audit deliverable
+
+GPLSupported-001 and GPLSupportedSanity-001: exit 0, first official attempts.
+GPLAudit2 probe 023: exit 0; official GPLAudit2-001 launched.
+Throwing probe covers all 85 owned declarations (including private/generated),
+constant closure 48818, only propext/Quot.sound/Classical.choice.
+Kernel checks all four exact proved frozen targets; disk target stays OPEN.
+The module-header gate verifies no forbidden GP-b import.
+REPORT.md rewritten with current results; initial report/DAG preserved locally.
+Remaining: audit receipt and final hash/freeze/environment verification.
+
+---
+
+# Continuation 3 — supported official result
+
+GPLSupported-001 exit 0 (first official attempt), current source after successful probe 021.
+Both exact frozen targets are now proved with no extra hypotheses:
+- supportedAvoidanceTarget_holds
+- loopAvoidanceTarget_holds (all-time fixed base point and protected neighbourhood).
+
+GPLSupportedSanity probe 022 exit 0; official GPLSupportedSanity-001 launched.
+This example touches the nonempty flat 2-disk at the origin initially; its base
+point (0,2) lies outside the support ball. The actual producer supplies an
+avoiding terminal loop while fixing a neighbourhood of the base point.
+
+PROOF_DAG.md now maps every proved local statement to A9.4/B4a/B4b/B8c/B9/B10
+and lists native-chart/finite-cover/framing/disk obligations remaining.
+No complete row-4 leaf is claimed. Frozen diskTransversalityTarget remains OPEN.
+Remaining: audit2 probe/build and final report/evidence.
+
+---
+
+# Continuation 3 — supported proof deliverable
+
+GPLSupported probe 021 exit 0; official GPLSupported-001 launched.
+Proves the exact frozen supportedAvoidanceTarget and based-relative loopAvoidanceTarget.
+Native isotopy has explicit threshold norm(v)<1/(L+1), jointly smooth forward/inverse maps, initial identity, terminal stationarity, all-time displacement bounds.
+Additional lemmas give literal bump-support control and a cutoff equal to one on neighbourhoods of the entire closed core ball.
+GPLRegular source/object and GPLStatements freeze remain unchanged.
+Remaining: concrete intersecting-loop sanity, GPLAudit2, current DAG/report and final evidence.
+
+---
+
+# Continuation 3 ACTIVE — 2026-11-16
+
+Restart authorized by Claude. Continuation 2 was interrupted, not failed.
+GPLRegular accepted by AcceptGPLRegular; source and object are read-only to this run.
+GPLSupported has no official receipt; probe first. No GP-b imports, object copies, environment edits, network, agents or Git mutations.
+Frozen targets will be proved as written. Remaining disk/general-manifold work stays explicit.
+PROMPT2.md is absent locally; continuation-2 instructions are available in the conversation and current continuation 3 restates items 2–3.
+
+---
+
+# Continuation 2 — regular deliverable
+
+GPLRegular probe 017 exit 0; official GPLRegular-001 launched.
+Equal-dimension Sard proved for countably many maps and one arbitrarily small regular value.
+Regular differences imply sheet spanning; native R34.TransverseAt bridge supplied with explicit same-chart derivative identifications.
+Compact regular fibers finite by inverse function theorem and compact discrete subtype.
+Combined theorem gives finite transverse incidences on every pair of compact pieces.
+Prior statement freeze untouched; all supported work uses native Mathlib and compatible GP-a/shell suppliers, no GP-b.
+
+---
+
+# Continuation 2 ACTIVE — 2026-11-14
+
+Claude leads; same boundaries and frozen statements. Previous delivery preserved below.
+Lead correction: equal-dimension Sard IS available in Mathlib.MeasureTheory.Function.Jacobian.
+GP-b is permanently excluded in this environment family (incompatible DifferentialGeometry objects); no retry or copies.
+Plan: regular translations and compact transverse fibers, native supported perturbations, exact target proofs where bounded, GPLAudit2 and receipts.
+No new official attempts yet.
+
+---
+
+# FINAL HANDOFF — LEAD-CX-GP-DESIGN
+
+Status: PARTIAL DELIVERY; STOPPED AT EXPLICIT BLOCKERS, 2026-11-14.
+Claude leads. No questions, new dispatch, or priority changes.
+Original theorem INCOMPLETE; no row-4 consumer leaf closed.
+
+## Deliverables
+1. SPEC.md: written for A9.4, B4a, B4b, B8c, B9 and B10/B10′.
+2. PARTIAL freeze: GPLStatements-001 exit 0, STATEMENT_FREEZE.sha256 fixed;
+   GPLSanity-001 exit 0. Coordinate targets only; full manifold layer OPEN.
+3. PARTIAL bounded proof: GPLAvoidance-001 exit 0.
+   translationAvoidanceTarget_holds and freeLoopAvoidanceTarget_holds proved.
+   This is free loop avoidance: the base point moves; no compact ambient
+   support or relative result is claimed by these two proofs.
+4. PROOF_DAG.md, REPORT.md, VERIFICATION.json and GPLAudit delivered.
+   GPLAudit-001 exit 0: all 44 owned declarations, closure 40395, std3 only.
+   Source files: statements 113 lines, avoidance 49, sanity 69, audit 75.
+   Every official module passed its first attempt, after successful probes.
+
+## Stop reasons and exact remaining obligations
+- Supplier-load blocker: probe 003 importing CutoffIsotopyMain fails because
+  DifferentialGeometry.Topology.Diffeomorph.Perturbation.olean is missing
+  under codex-desk/research/git_codex/actual_original_signed_corner_coordinates/
+  supplier_overlay/. Full absolute error is in dev/probe/runs/003-GPLStatementsProbe/log.txt.
+  No environment edit, supplier rebuild or dependency object copy was attempted.
+- Mathematical blocker: dimension estimate 2+2=4 does not yield regular values.
+  A relative Sard/regular-value theorem is missing; no justified ≤400-line
+  proof plan was found from supplied machinery. Relative smoothing/immersion
+  of null homotopies and finite-chart globalization/native producers also OPEN.
+- Frozen supportedAvoidanceTarget, loopAvoidanceTarget (based/relative),
+  diskTransversalityTarget are DEFINITIONS, not axioms or proved theorems.
+  Disk interface currently has finite transverse incidences; singular-value
+  avoidance and construction of R2 native records are additional open bridges.
+- Paired caps/labels, Whitney boundary data, framing, Norman moves, and full
+  original consumer targets remain OPEN; no frozen statement elsewhere changed.
+
+## Evidence and continuation under the lead
+All four official receipts/snapshots/logs/objects match current source hashes;
+freeze and environment hashes checked in VERIFICATION.json. No banned proof
+primitives or new axioms. No network, agents, Git mutations, installs or writes
+outside this directory. No independent peer review is claimed.
+The lead may repair the read-only supplier environment separately and resume
+the bounded GP-b extraction; that repair alone does not close the disk route.
+No further work is running. The historical ledger below is preserved.
+
+---
+
+# LEAD-CX-GP-DESIGN handoff
+
+Status: ACTIVE, 2026-11-14. Claude leads; Codex authors only this scoped directory.
+Original theorem INCOMPLETE. No consumer leaf is closed by this work yet.
+
+## Work ledger
+- Initial handoff created before deliverables.
+- Reading frozen row-4 design, GP-a / GP-b receipts, and local build contract.
+- No Lean builds attempted. No frozen statement changed.
+
+## Remaining
+1. Exact consumer specification and limitations of translation avoidance.
+2. Explicit-domain GPL statements, probes, official freeze and sanity.
+3. Bounded avoidance proof, throwing audit, proof DAG and report.
+
+Only allowed build/probe wrappers will be used. No network, agents, Git mutations, or external writes.
+
+## Deliverable 1 — SPEC.md
+Written: per-consumer dimensions, smoothness, boundary/support and residual inputs.
+Important obstruction: GP-a cannot prove disk transversality at 2+2=4;
+ambient isotopy cannot make an arbitrary map immersed. Relative Sard,
+relative smoothing/immersion, and native finite-cover producers remain OPEN.
+Proceeding only with independently bounded avoidance and honest OPEN definitions.
+No consumer leaf discharged.
+
+## Deliverable 2a — statement freeze
+GPLStatements official 001 exit 0; SHA recorded in STATEMENT_FREEZE.sha256.
+translationAvoidanceTarget and freeLoopAvoidanceTarget are bounded proof targets.
+supportedAvoidanceTarget, loopAvoidanceTarget (based/relative) and
+diskTransversalityTarget are OPEN definitions, not assumed facts.
+Probe 003 discovered missing Perturbation.olean through CutoffIsotopyMain.
+No environment change or dependency rebuild was performed. Probe 004 exit 0
+uses only available GP-a/R34 imports. GPLSanity still pending.
+
+## Deliverable 3 — bounded analytic proof
+GPLAvoidance official 001 exit 0 after successful probe 005.
+Proved translationAvoidanceTarget_holds (all countable families, dimH bound,
+one vector avoiding the unions) and freeLoopAvoidanceTarget_holds (explicit
+continuous FREE loop homotopy, endpoint equality and all-time ε bound on [0,1]).
+This does not fix the base point and has no compact ambient support.
+Supported/based-relative and disk targets remain OPEN.
+GPLSanity probe 006 found routine elaboration issues; no official sanity strike.
+
+## Deliverable 2b — sanity
+GPLSanity probe 007 exit 0; GPLSanity-001 official build launched.
+Checks an actual compact-support identity isotopy, nonempty constant loop
+versus flat 2-plane, instantiation of the proved producer, and rejection of
+2+3>4 avoidance for every translation (explicit complementary planes).
+No new mathematical blocker found by sanity.
+
+## Sanity receipt and deliverable 4 in progress
+GPLSanity-001 exit 0, no official failed attempts in any module.
+PROOF_DAG.md written: all original consumer requirements remain OPEN.
+GPLAudit probe 008 rejected its overly broad ban on generated Prop-structure
+projection theorems; the gate now permits those projections and still walks
+their complete constant closures. Official audit not attempted before success.
