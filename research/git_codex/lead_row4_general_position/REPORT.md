@@ -1,114 +1,168 @@
-# GPL author report — partial delivery, stopped at explicit blockers
+# GPL continuation 3 report — 2026-11-16
 
-2026-11-14. Claude leads. No row-4 consumer target is proved by this scope.
-The original Freedman/Poincaré theorem remains INCOMPLETE.
+Claude leads. This run resumes the interrupted 2026-11-14 work; it does not
+replace accepted GPLRegular or change any frozen statement. The original
+theorem is INCOMPLETE. No complete row-4 consumer leaf is closed.
 
-## Deliverable status
+## Completed supported layer
 
-1. **SPEC written.** All six consumer groups are mapped to exact dimensions,
-   smoothness/immersion requirements, fixed boundary neighbourhoods and ambient
-   support. Native input producers and consumer-specific geometry are explicit.
-2. **PARTIAL freeze.** `GPLStatements.lean` and `STATEMENT_FREEZE.sha256` freeze
-   five closed Prop-valued definitions on explicit coordinate domains. Both
-   statement and sanity modules compile. The full requested manifold existence
-   layer is NOT frozen as a bounded provable layer: the coordinate disk target
-   is OPEN, the based/relative and supported targets are OPEN, and native chart
-   globalization is still missing. The coordinate disk target asserts finite
-   transverse sheet-pair incidence; it does not assert avoidance of obstacle
-   double-point values or construct native R2 records. No frozen scope outside
-   this directory was changed.
-3. **PARTIAL proof.** The independently bounded analytic part of loop avoidance
-   is proved. The compact-support/based-relative part is not proved here.
-4. **Local DAG and throwing audit delivered.** The audit is a self-audit of
-   kernel declarations, not an independent mathematical review or acceptance.
+Module GPLSupported, namespace Poincare4D.GPL:
 
-## Exact results
+- `native_supported_isotopy`: for a genuine smooth compact cutoff ψ with
+  values in [0,1], and ANY proved global Lipschitz constant L≥0 for ψ, the
+  explicit size bound is `‖v‖ < 1 / (L + 1)`. It implies `L*‖v‖ < 1`.
+  The resulting homeomorphism family has the literal formula
+  `H(t,x) = x + ψ(x) • (smoothTransition(t) • v)`. Both the forward family
+  and its inverse are jointly C∞. Thus each H(t) is an actual smooth
+  diffeomorphism, represented here as a homeomorphism plus the two smoothness
+  proofs. It is identity for every t≤0, stationary for every t≥1, and has
+  forward AND inverse displacement at most ‖v‖ for every real t.
+- `fixed_off_bump`: both H(t) and its inverse fix the complement of the
+  LITERAL `tsupport ψ`; the closure of the forward moved set lies inside it.
+  `Cutoff` supplies compactness of that same support and containment in the
+  chart ball. No successful ambient move is assumed.
+- `exists_neighbourhood_cutoff`: given 0<r<R, constructs ψ with compact
+  support in ball(c,R) and ψ=1 on a neighbourhood of EVERY point of
+  closedBall(c,r), including its boundary. It uses the larger translation
+  core of radius (r+R)/2 to leave a positive collar. It also supplies L.
+- `terminal_translation_of_near_one`: H(1) agrees with translation by v
+  on a neighbourhood of any point where ψ is locally one. Together these
+  results supply the requested one-chart supported translation near any
+  compact piece contained in the closed core ball.
+- `terminal_translation_near`: the corresponding direct interior-core form.
 
-Module `GPLAvoidance`, namespace `Poincare4D.GPL`:
+The proof of the native supported isotopy uses Mathlib's homeomorphism for
+a globally small Lipschitz perturbation of the identity. The inverse
+smoothness proof uses Mathlib's parameterized implicit function theorem
+and proves the partial derivative invertible from its operator-norm bound.
+No inverse smoothness or successful diffeomorphism is an input hypothesis.
 
-* `translationAvoidanceTarget_holds`: for countable families of differentiable
-  arc and two-dimensional parameter pieces in `ℂ×ℂ`, the entire bad difference
-  union has `dimH ≤ 3`; for every ε>0 one vector of norm less than ε moves the
-  union of all arc pieces off the union of all obstacle pieces. No compactness
-  or convexity is required, and all domain endpoints are included.
-* `freeLoopAvoidanceTarget_holds`: for a differentiable loop on the literal
-  interval `[0,1]`, with equal endpoints, the explicit homotopy
-  `a(s)+t•v` is jointly continuous on `[0,1]²`, consists of closed loops,
-  displaces every point by less than ε for every t in `[0,1]`, and its terminal
-  loop avoids the countable obstacle union. The base point moves. This is a
-  separately named weaker result, not a proof of the frozen based loop target.
+## Exact frozen targets discharged
 
-The decisive existing mathematics is GP-a's `family` from
-`ArcAnnulusBadDifference`, author proof `110cc9b61`. The source read was in
-Claude-Q's scope, SHA256
-`3a558a13c502f95140de886e1e7ce6070e6bd7c8cc0499d255c582c4131ae4f3`.
-The first existing `ArcAnnulusBadDifference.olean` in the configured search path
-is in that same scope. Its object hash is recorded in `VERIFICATION.json`.
-No supplier was rebuilt.
+`GPLSupported-001` (exit 0) proves, without extra hypotheses:
 
-`GPLSanity` checks a literal compact-support identity isotopy, a stationary
-loop `(0,1)` disjoint from the full flat two-plane, and an instance of the
-proved producer with nonempty domains. The false `2+3>4` avoidance variant is
-rejected for EVERY translation of two complementary explicit linear planes:
-the common image point is `(0,v.2)`, with source parameters `-v.1` and `(0,v.2)`.
-The two plane maps are formally smooth.
+1. `supportedAvoidanceTarget_holds : supportedAvoidanceTarget`. For the
+   original finite compact differentiable arc/surface parameter pieces,
+   localization of all original intersections in ball(c,r) produces a common
+   supported smooth ambient isotopy. The terminal moved arc union avoids
+   the entire obstacle union. Compactness supplies a positive shell margin δ;
+   GP-a supplies ONE translation with
+   `‖v‖ < min (1/(L+1)) (min δ ε)`. The cutoff transition region cannot create
+   an intersection because its displacement is smaller than δ. The same
+   closedBall(c,R) is a compact common support bound at all real times.
+   A protected set F disjoint from this ball has the fixed open neighbourhood
+   `closedBall(c,R)ᶜ`. All-time forward/inverse displacement is strictly <ε.
+2. `loopAvoidanceTarget_holds : loopAvoidanceTarget`. This specializes the
+   preceding construction to the literal closed interval [0,1]. The original
+   base point outside closedBall(c,R) is fixed for EVERY real time, the endpoints
+   agree at all times, and the family is jointly continuous on ℝ×[0,1].
+   A neighbourhood of F is fixed, and the terminal loop avoids the obstacle
+   union. Intermediate loops are allowed to meet the obstacles, as stated
+   in the unchanged frozen target.
 
-## Mathematical blocker
+The statement freeze SHA is unchanged. Translation/free-loop targets from the
+first delivery remain proved. The only remaining OPEN frozen GPL target is
+`diskTransversalityTarget`; this run assumes no such target.
 
-GP-a uses `1+2=3<4`. Disk-versus-surface transversality has `2+2=4`.
-`DifferentiableOn.dimH_image_le` only supplies `dimH ≤ 4` in that case;
-it cannot supply regular values. A relative Sard/regular-value theorem and
-controlled chart globalization are missing. An ambient diffeomorphism also
-preserves the rank and self-coincidence relation of the input map, so arbitrary
-continuous null homotopies require separate relative smoothing and immersion
-production. A ≤400-line proof plan for those steps is not justified by the
-available machinery. The design does not hide them in an input certificate.
+## Nonvacuous sanity
 
-## Environment blocker and permitted stopping point
+`GPLSupportedSanity-001` (exit 0) uses the smooth loop
+`a(s)=(0,2−8s(1−s))` in ℂ×ℂ and the nonempty flat surface disk
+`(u,v) ↦ (u+iv,0)` on the closed unit parameter disk.
+The loop has endpoints (0,2), outside the unit support ball, and it meets
+the obstacle at the origin when s=1/2. All original intersections are in
+the radius-1/2 ball, verified directly. The exact frozen producer gives a
+terminal avoiding loop with an all-time fixed base point and a fixed OPEN
+neighbourhood of that base point. This tests actual collision removal,
+not merely an initially disjoint or empty-domain example.
 
-Probe `003-GPLStatementsProbe` tried importing `CutoffIsotopyMain` to reuse GP-b.
-Lean failed before elaboration because
-`DifferentialGeometry.Topology.Diffeomorph.Perturbation.olean` resolves to the
-missing file under
-`codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/`.
-The complete absolute error is preserved in that probe log. This is a genuine
-supplier-load failure, not a timeout or a failed mathematical proof. The user's
-no-environment-edits/read-only boundaries prevent repairing it. The successful
-freeze omits that import; no substitute unproved axiom was introduced.
-The independently available GP-a work above was completed. Work now stops with
-the supported and disk obligations open, without a question or new dispatch.
+## Reuse, provenance and boundaries
+
+GPLRegular and its official object remain exactly as accepted by the lead's
+`AcceptGPLRegular` gate. It supplies countable equal-dimension regular values,
+finite transverse compact incidences, and the R34.TransverseAt bridge with
+explicit SAME-chart derivative identifications. Its results are imported and
+audited here, not reauthored or rebuilt.
+
+Compatible earlier suppliers reused by GPLSupported are `ArcAnnulusBadDifference`,
+`SupportedTranslationCore.push_approximates`,
+`ActualCompactSupportedAvoidance.compactShellTarget_holds` and
+`exists_normed_ball_cutoff`, through `CompactAvoidanceMain`. Their already
+compiled objects are used in place. There is NO import of `CutoffIsotopyMain`,
+`CutoffIsotopyRaw` or `CutoffIsotopyTarget`; the audit rejects any of those
+module names in the complete imported-module header. No dependency objects
+were copied or rebuilt and no DifferentialGeometry environment was repaired.
+
+The inverse-family argument is adapted, with attribution, from the read-only
+source at
+`codex-desk/research/git_codex/actual_supported_cutoff_isotopy/vendor/`
+`DifferentialGeometry/Topology/Diffeomorph/Perturbation.lean`,
+`contDiff_addLipschitz_symm`. It is restated against native Mathlib homeomorphisms
+and the implicit function theorem in `inverse_family_smooth`; no vendor or
+GP-b module is imported. This is reuse of known mathematics, not a novelty claim.
+
+All writes stayed inside the authorized scope. All Lean execution used only
+the supplied probe and official build wrappers, with 240-second/8-GiB caps.
+No network, agents, Git mutations, installs or environment edits were used.
+PROMPT2.md was absent locally; the current continuation request and its earlier
+conversation text supplied items 2–3. No clarification was needed.
+
+## Remaining original obligations
+
+The current PROOF_DAG.md maps the supported statements to each consumer
+A9.4, B4a, B4b, B8c, B9 and B10/B10′. In particular the local supported
+arc-clearing and based-loop-avoidance steps now have proofs. Their original
+stage applications still need actual native chart pieces, support balls
+disjoint from fixed attaching collars, and finite-cover assembly preserving
+previously established avoidance. There is no new global complement π₁ result.
+
+The fully relative frozen disk target is still OPEN: translating an entire
+compact sheet inside one core does not prove a perturbation relative to an
+arbitrary protected closed set meeting that sheet. A selective relative
+construction must preserve already transverse incidences near that set.
+Relative smoothing/immersion of null homotopies, Whitney boundary-normal data,
+paired caps/signs/group labels, framing/Euler classes, Norman moves and the
+original row-4 assembly are not supplied by this coordinate result.
+
+The initial report and DAG are preserved in REPORT.initial.md and
+PROOF_DAG.initial.md. Historical claims there that regular values or supported
+proofs were unavailable are superseded by the lead's correction, accepted
+GPLRegular, and this run.
 
 ## Verification
 
-All Lean was run only via the supplied `dev/probe/run.py` and
-`environment/build.py` wrappers, with the configured official Lean 4.35.0,
-240-second and 8-GiB caps. Probe logs and official source snapshots are retained.
-
-| Official module | Receipt | Exit | Failed official attempts |
+| Module | Official receipt | Exit | New failed official attempts |
 |---|---|---|---|
-| GPLStatements | `build/GPLStatements-001.json` | 0 | 0 |
-| GPLAvoidance | `build/GPLAvoidance-001.json` | 0 | 0 |
-| GPLSanity | `build/GPLSanity-001.json` | 0 | 0 |
-| GPLAudit | `build/GPLAudit-001.json` | 0 | 0 |
+| GPLRegular (accepted, unchanged; not rebuilt) | build/GPLRegular-001.json | 0 | — |
+| GPLSupported | build/GPLSupported-001.json | 0 | 0 |
+| GPLSupportedSanity | build/GPLSupportedSanity-001.json | 0 | 0 |
+| GPLAudit2 | build/GPLAudit2-001.json | 0 | 0 |
 
-Every official build had a successful probe first. Statement probe 003 failed
-on the supplier import; probe 004 passed after removing that unavailable
-import. Avoidance probe 005 passed. Sanity probe 006 found elaboration errors;
-007 passed after correction. Audit probe 008 rejected generated Prop-structure
-projections under an overly broad statement gate; 009 passed after allowing
-those generated projections while still auditing their closures. No official
-strike was spent debugging these issues.
+Successful probes preceded every new official build: 021 (supported),
+022 (sanity) and 023 (audit). Probe 019 found a missing argument to
+isClosed_tsupport in the new support-closure lemma; 020 passed after correction.
+Probe 021 also checks the added neighbourhood-translation helper. No official
+strike was used for debugging. No warnings or watchdog kills occurred.
 
-`GPLAudit` kernel-checks the two exact closed proved targets; requires the five
-frozen targets to be Prop-valued definitions; rejects owned axioms, forbidden
-safety modes and implementation overrides; and walks every owned declaration's
-type/value, constructors and recursor rules, including private/generated names.
-The throwing closure gate covers **44 owned declarations**, **40395 constants**,
-and only `[propext, Quot.sound, Classical.choice]`. It also prevents silently
-reporting a proof of one of the three OPEN targets. This is not an audit of
-unused imported declarations, the full original theorem, or native geometry.
+GPLAudit2 checks all four exact proved frozen targets without added hypotheses.
+It includes GPLStatements, GPLAvoidance, GPLSanity, accepted GPLRegular,
+GPLSupported and GPLSupportedSanity, covering all private/generated names as
+well as public declarations. It rejects owned axioms, forbidden safety modes
+and implementation overrides; it follows types, opaque proof values, inductive
+constructors and recursor rules transitively and throws on a forbidden axiom.
+The gate passed for **85 owned declarations**, **48,818 closure constants**,
+with only **propext, Quot.sound, Classical.choice**. It additionally throws
+if any forbidden GP-b module is present in the complete import header, and
+marks the fully relative disk target OPEN. This is a kernel/constant-closure
+self-audit, not an independent mathematical acceptance gate.
 
-`VERIFICATION.json` records source/receipt/object hashes, source snapshot
-consistency, frozen-source matching, the dependency object and wrapper hashes.
-No network, sub-agents, Git mutations, installs, or writes outside this scope
-were used. No publication or original-theorem completion is claimed.
+Current hashes, receipts, source snapshots, objects and logs agree, as recorded
+in VERIFICATION2.json. The original statement freeze, accepted GPLRegular source
+and object, environment file and both wrapper scripts are unchanged.
+GPLSupported is 225 lines, its nonvacuous sanity is 68, and GPLAudit2 is 82;
+this run adds 375 source lines. The proof/construction module fits the original
+bounded-proof budget. No source in another scope was edited.
+
+All requested continuation-3 local deliverables are complete and ready for the
+lead's review. No further work is running. The explicit remaining original
+mathematical obligations listed above are not claimed solved.

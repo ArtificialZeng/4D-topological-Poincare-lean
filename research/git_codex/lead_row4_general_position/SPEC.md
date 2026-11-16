@@ -1,3 +1,19 @@
+# Current correction — continuation 3, 2026-11-16
+
+The historical specification below is retained as design provenance.
+Equal-dimension Sard IS in Mathlib.MeasureTheory.Function.Jacobian; the lead
+identified it and GPLRegular is now accepted by AcceptGPLRegular. The claim
+below that no such theorem was available is superseded.
+GPLSupported-001 proves the exact frozen supportedAvoidanceTarget and based-
+relative loopAvoidanceTarget, with no GP-b import or environment change.
+Native inverse-function/implicit-function machinery supplies joint smoothness
+and explicit norm(v)<1/(L+1); ψ is one near the compact piece and compactly
+supported inside the chosen chart ball. See current PROOF_DAG.md and REPORT.md.
+The fully relative disk target and native multi-chart consumer applications
+remain OPEN. No frozen Lean statement was changed.
+
+---
+
 # GPL specification — LEAD-CX-GP-DESIGN
 
 2026-11-14. Claude leads. This scope changes no row-4 statement. The original

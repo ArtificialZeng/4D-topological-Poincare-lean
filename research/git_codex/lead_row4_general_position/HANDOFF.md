@@ -1,3 +1,109 @@
+# FINAL — continuation 3, 2026-11-16
+
+Status: local continuation items 2–3 COMPLETE; ready for Claude's review.
+Claude leads. Original theorem INCOMPLETE. No complete row-4 consumer leaf closed.
+
+## Proved as frozen
+- supportedAvoidanceTarget_holds : supportedAvoidanceTarget
+- loopAvoidanceTarget_holds : loopAvoidanceTarget
+Both are exact closed original target types, with no added hypotheses.
+
+## Supported construction
+GPLSupported constructs H(t,x)=x+ψ(x)•(smoothTransition(t)•v).
+Explicit bound: norm(v)<1/(L+1), with a proved global Lipschitz constant L for ψ.
+Forward and inverse are jointly smooth; all-time displacement ≤norm(v); initial
+identity and terminal stationarity; both directions fix the literal bump-support
+complement. The compact bump is one on neighbourhoods of the entire core ball,
+so H(1) is translation near the compact piece. No successful diffeomorphism input.
+The exact targets add finite-family terminal avoidance, arbitrary ε smallness,
+a fixed open neighbourhood of F, and an all-time fixed loop base point.
+
+## Official receipts
+- GPLSupported-001: exit 0, after probe 021 exit 0.
+- GPLSupportedSanity-001: exit 0, after probe 022 exit 0.
+- GPLAudit2-001: exit 0, after probe 023 exit 0.
+All passed their first official attempt, no warnings or watchdog kills.
+Sanity begins with an actual loop/surface-disk intersection at the origin,
+base point (0,2) outside the support ball; the exact producer moves it off.
+Throwing audit: all 85 owned declarations, closure 48818, std3 only; four exact
+proved frozen targets checked; forbidden GP-b imports rejected by header gate.
+
+## Preserved and delivered
+GPLRegular is unchanged as accepted by AcceptGPLRegular; it was not rebuilt.
+GPLStatements and STATEMENT_FREEZE.sha256 are unchanged. No environment edits,
+object copies, dependency rebuilds, network, agents, Git mutations or writes
+outside this scope. All evidence hashes match in VERIFICATION2.json.
+Source sizes: GPLSupported 225, GPLSupportedSanity 68, GPLAudit2 82 lines.
+PROOF_DAG.md maps inputs to A9.4/B4a/B4b/B8c/B9/B10 and their exact remaining
+application obligations. REPORT.md records proofs, provenance and verification.
+Initial report/DAG retained as REPORT.initial.md and PROOF_DAG.initial.md.
+
+## Explicit remaining work
+Frozen diskTransversalityTarget remains OPEN, as do selective relative disk
+perturbations, relative smoothing/immersion, native stage chart-piece producers,
+finite-cover assembly, Whitney boundary-normal/framing inputs, paired cap/sign/
+group-label construction, Norman operations and original consumer assembly.
+The based-loop result removes the LOCAL chart GP input for B4b; it is not yet
+a global π₁-surjectivity or negligibility theorem. No new allocation is made.
+No independent review is claimed by Codex. No work remains running.
+
+---
+
+## Preserved historical work ledger
+
+# Continuation 3 — audit deliverable
+
+GPLSupported-001 and GPLSupportedSanity-001: exit 0, first official attempts.
+GPLAudit2 probe 023: exit 0; official GPLAudit2-001 launched.
+Throwing probe covers all 85 owned declarations (including private/generated),
+constant closure 48818, only propext/Quot.sound/Classical.choice.
+Kernel checks all four exact proved frozen targets; disk target stays OPEN.
+The module-header gate verifies no forbidden GP-b import.
+REPORT.md rewritten with current results; initial report/DAG preserved locally.
+Remaining: audit receipt and final hash/freeze/environment verification.
+
+---
+
+# Continuation 3 — supported official result
+
+GPLSupported-001 exit 0 (first official attempt), current source after successful probe 021.
+Both exact frozen targets are now proved with no extra hypotheses:
+- supportedAvoidanceTarget_holds
+- loopAvoidanceTarget_holds (all-time fixed base point and protected neighbourhood).
+
+GPLSupportedSanity probe 022 exit 0; official GPLSupportedSanity-001 launched.
+This example touches the nonempty flat 2-disk at the origin initially; its base
+point (0,2) lies outside the support ball. The actual producer supplies an
+avoiding terminal loop while fixing a neighbourhood of the base point.
+
+PROOF_DAG.md now maps every proved local statement to A9.4/B4a/B4b/B8c/B9/B10
+and lists native-chart/finite-cover/framing/disk obligations remaining.
+No complete row-4 leaf is claimed. Frozen diskTransversalityTarget remains OPEN.
+Remaining: audit2 probe/build and final report/evidence.
+
+---
+
+# Continuation 3 — supported proof deliverable
+
+GPLSupported probe 021 exit 0; official GPLSupported-001 launched.
+Proves the exact frozen supportedAvoidanceTarget and based-relative loopAvoidanceTarget.
+Native isotopy has explicit threshold norm(v)<1/(L+1), jointly smooth forward/inverse maps, initial identity, terminal stationarity, all-time displacement bounds.
+Additional lemmas give literal bump-support control and a cutoff equal to one on neighbourhoods of the entire closed core ball.
+GPLRegular source/object and GPLStatements freeze remain unchanged.
+Remaining: concrete intersecting-loop sanity, GPLAudit2, current DAG/report and final evidence.
+
+---
+
+# Continuation 3 ACTIVE — 2026-11-16
+
+Restart authorized by Claude. Continuation 2 was interrupted, not failed.
+GPLRegular accepted by AcceptGPLRegular; source and object are read-only to this run.
+GPLSupported has no official receipt; probe first. No GP-b imports, object copies, environment edits, network, agents or Git mutations.
+Frozen targets will be proved as written. Remaining disk/general-manifold work stays explicit.
+PROMPT2.md is absent locally; continuation-2 instructions are available in the conversation and current continuation 3 restates items 2–3.
+
+---
+
 # Continuation 2 — regular deliverable
 
 GPLRegular probe 017 exit 0; official GPLRegular-001 launched.

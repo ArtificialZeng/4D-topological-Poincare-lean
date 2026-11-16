@@ -1,52 +1,74 @@
-# GPL proof DAG — local author results, original theorem INCOMPLETE
+# GPL proof DAG — continuation 3, 2026-11-16
 
-Frozen names: `Poincare4D.GPL.*` in `GPLStatements`. No row-4 leaf is closed.
-Sizes below count anticipated NEW Lean proof lines, not total imported work.
+Claude leads. Original theorem INCOMPLETE. No complete row-4 leaf is closed.
+GPLRegular is accepted by AcceptGPLRegular and was not changed in this run.
+GPLSupported-001 exit 0 proves the two exact original frozen targets below.
+Names are in Poincare4D.GPL; freeze is source/GPLStatements.lean.
 
 ```text
-GP-a difference-map differentiability / dimH image bound (existing)
-    └─ family: dimH bad union ≤3, one arbitrarily small good vector (existing)
-         └─ translationAvoidanceTarget_holds (PROVED here)
-              └─ freeLoopAvoidanceTarget_holds (PROVED here)
+Existing GP-a: dimH bad difference union ≤3, one small good vector
+    └─ translationAvoidanceTarget_holds [previous compiled delivery]
+         └─ freeLoopAvoidanceTarget_holds [previous compiled delivery]
 
-GP-a + compact shell separation + smooth cutoff isotopy (existing supplier)
-    └─ supportedAvoidanceTarget (OPEN HERE: supplier import blocked)
-         └─ loopAvoidanceTarget (OPEN: based, protected-neighbourhood version)
-              └─ native chart subdivision and finite-cover induction (OPEN)
-                   └─ loop part of B4b / B8c / B9 / B10 (OPEN)
+Mathlib equal-dimension Sard (Jacobian)
+    └─ GPLRegular [ACCEPTED]
+         ├─ exists_small_transverse_translations
+         ├─ r34_transverseAt_of_sheet (same-chart derivative identifications)
+         └─ IFT + compactness → finite_regular_fiber
+              └─ exists_small_finite_transverse
 
-relative smoothing of null homotopies (OPEN)
-    └─ relative immersion / finite self-crossings production (OPEN)
-relative Sard for a 4-dimensional difference map (OPEN)
-    └─ diskTransversalityTarget (OPEN coordinate interface)
-         └─ avoid singular values + R2 chart/finite-ledger bridge (OPEN)
-              └─ disk parts A9.4 / B4a / B4b / B8c / B9 / B10 (OPEN)
+Mathlib approximates-identity homeomorphism + implicit smooth inverse
+    └─ native_supported_isotopy [COMPILED]
+         ├─ explicit norm(v)<1/(L+1), L a proved Lipschitz constant of ψ
+         ├─ joint smoothness BOTH ways, initial identity, terminal stationarity
+         ├─ fixed_off_bump, terminal_translation_of_near_one
+         └─ exists_neighbourhood_cutoff [COMPILED]
+              (ψ=1 on neighbourhoods of the entire closed core ball)
+
+Existing finite compact shell-separation + GP-a + native_supported_isotopy
+    └─ supportedAvoidanceTarget_holds [COMPILED, EXACT FROZEN TARGET]
+         └─ loopAvoidanceTarget_holds [COMPILED, EXACT FROZEN TARGET]
+              ├─ all-time fixed base point and fixed open neighbourhood of F
+              └─ terminal loop avoids finite smooth parameter-piece union
+
+Native stage chart/subdivision producers and overlap control [OPEN]
+    └─ original-loop complement-surjectivity application [OPEN]
+Relative disk smoothing/immersion, boundary-normal data [OPEN]
+Selective relative disk transversality near a protected set [OPEN]
+    └─ frozen diskTransversalityTarget [OPEN]
 ```
 
-## Leaves and suitable proof budgets
+## What each row-4 consumer can now use
 
-| Node | Status | Size | Weaker prover suitability |
-|---|---|---|---|
-| union disjointness from pairwise disjointness | PROVED | 8 lines | Yes, set membership only |
-| countable translation avoidance of unions, uniform dimH bound | PROVED | 9 lines | Yes, once GP-a is available |
-| continuous free loop homotopy, closed ends and displacement | PROVED | 25 lines | Yes, topology and norm estimates |
-| extract all-time compact support / fixed-neighbourhood control from GP-b | OPEN; missing transitive olean | 80–160 estimated | Yes after the supplier is loadable; no original geometry |
-| based loop specialization | OPEN | 40–80 estimated | Yes after preceding node |
-| scalar cutoff/point vs disk avoidance | Existing techniques; not implemented here | 100–250 estimated | Suitable with frozen explicit parameter data |
-| explicit chart-coordinate/R2 ledger bridge | OPEN | 150–350 given geometric inputs | Experienced Lean prover; ensure same oriented chart and regular loci |
-| native continuous loops → finite smooth chart pieces | OPEN | No bounded plan yet | No; needs exact stage geometry and approximation interface |
-| finite chart COVER induction | OPEN | No bounded plan yet | No; preserve earlier avoidance and fixed collars quantitatively |
-| relative Sard/critical values, dimension 4→4 | OPEN | No credible ≤400-line plan from supplied library | No; strict dimH avoidance is insufficient |
-| relative immersed disk production from null homotopy | OPEN | No bounded plan | No; cannot be achieved by ambient isotopy of an arbitrary map |
-| cap pairing / Whitney boundary normal data / framing / Norman trick | OPEN, outside this scope | Unbounded here | No; these remain consumer-specific geometry |
+| Consumer | Proved input now available | Exact remaining application obligations |
+|---|---|---|
+| A9.4 a9Target | Accepted finite transverse chart incidences; supported perturbations equal translation near a compact piece, away from protected surgery data; arc/surface avoidance | Actual cap/seam chart pieces; place the moved compact piece inside the translation core and protect the attaching circles; preserve the paired-cap/sign/group-label construction. The arbitrary relative disk target is not yet proved. |
+| B4a lemma31MovesTarget | Compactly supported arc clearing with fixed protected neighbourhood; based loop avoidance; chart-level finite transverse intersections | A smooth immersed Whitney disk with prescribed normal boundary collar; its actual chart onto the move model; framing, clearing moves and diagonal duals. |
+| B4b geometricDualNegligibleTarget | Exact based-relative loop avoidance for finite compact differentiable pieces in one 4-chart; this removes the local GP step for complement surjectivity | Native loop/spine chart parametrizations, continuous-loop smoothing/subdivision and multi-chart assembly; injectivity still needs relative disks, meridian generation and tubing into duals. No global π₁ assertion is proved here. |
+| B8c collarCorrectionTarget | The same local supported perturbations and based loop avoidance while fixing neighbourhoods of all pieces outside the support ball | Choose support balls and piece producers inside the SAME original collars, disjoint from BOTH end collars/previous protected geometry; retain diagonal dual incidences. |
+| B9 triangularStageTarget | Supported Norman-arc avoidance in a chart and accepted disk-sheet finite transversality, with a genuine all-time isotopy | Gluing/smoothing the actual disks, admissible charts and null-homotopy inputs; framing/Euler class, word cancellations, Norman operation and neighbourhood assembly remain open. |
+| B10 addendumFiveTarget, B10′ addendumSevenTarget | Reusable local relative arc/loop avoidance and supported coordinate perturbations in the specified exterior | Native Theorem 3.2/Addendum induction, support localization inside V−C₁ or T₆−nbd(C₁₋₂), finite-chart assembly and negligibility transfer. |
 
-## Exact stopping reason
+“Available” means the local theorem is proved for its stated input data. It does
+not mean original stage geometry has been supplied or a consumer is closed.
 
-The only attempted GP-b import failed in probe 003 because the read-only
-environment resolves a transitive `Perturbation` module to a missing object.
-No environment repair was authorized. Restoring a compatible supplier object
-is the lead's environment task; it is not a mathematical assumption.
-Even after that repair the disk route still lacks a relative regular-value
-theorem and relative smoothing/immersion. The coordinate disk target does not
-pretend to be the full manifold or native row-4 target. Proofs here use no open
-target as an assumption. No new dispatch or priority decision is made.
+## Sizes and bounded-prover suitability
+
+GPLSupported uses native Mathlib and already compatible GP-a/compact-shell
+suppliers. Its largest proof is the supported family construction. These are
+bounded Mathlib tasks, now proved: constructing the homeomorphism from an
+approximation to the identity; smoothness of the parameterized inverse via the
+implicit function theorem; support/smallness extraction; based-loop restriction.
+All are under 400 lines as individual proofs. Exact source line counts and hashes
+are in VERIFICATION2.json. No GP-b module, object copy or environment repair was
+used. Source provenance for the adapted inverse argument is in REPORT.md.
+
+Good bounded successors, if assigned by the lead: use terminal equality near a
+compact piece to transfer accepted chart transversality to the supported image;
+construct the actual finite chart-piece inputs for a single native loop/spine.
+Finite-cover globalization must retain quantitative margins and the protected
+collars. Arbitrary continuous-to-immersed disk production and the frozen fully
+relative disk target remain separate, open tasks.
+
+Historical initial DAG is preserved as PROOF_DAG.initial.md. Its claim that a
+regular-value theorem was missing was corrected by the lead and GPLRegular.
