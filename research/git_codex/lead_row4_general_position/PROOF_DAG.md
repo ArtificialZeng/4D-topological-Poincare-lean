@@ -1,74 +1,68 @@
-# GPL proof DAG — continuation 3, 2026-11-16
+# GPL proof DAG — continuation 4, 2026-11-16
 
-Claude leads. Original theorem INCOMPLETE. No complete row-4 leaf is closed.
-GPLRegular is accepted by AcceptGPLRegular and was not changed in this run.
-GPLSupported-001 exit 0 proves the two exact original frozen targets below.
-Names are in Poincare4D.GPL; freeze is source/GPLStatements.lean.
+Claude leads. All FIVE frozen GPL targets are now author-proved at their exact
+closed types. Original theorem INCOMPLETE; no complete native row-4 leaf closed.
+GPLRegular and GPLSupported remain unchanged as accepted by the lead.
 
 ```text
-Existing GP-a: dimH bad difference union ≤3, one small good vector
-    └─ translationAvoidanceTarget_holds [previous compiled delivery]
-         └─ freeLoopAvoidanceTarget_holds [previous compiled delivery]
+accepted GP-a / GPLAvoidance → translationAvoidanceTarget_holds
+                          └→ freeLoopAvoidanceTarget_holds
+accepted GPLSupported → supportedAvoidanceTarget_holds
+                     └→ loopAvoidanceTarget_holds
 
-Mathlib equal-dimension Sard (Jacobian)
-    └─ GPLRegular [ACCEPTED]
-         ├─ exists_small_transverse_translations
-         ├─ r34_transverseAt_of_sheet (same-chart derivative identifications)
-         └─ IFT + compactness → finite_regular_fiber
-              └─ exists_small_finite_transverse
+Mathlib compact/open separation + smooth Urysohn
+    └─ GPLBump.exists_relative_cutoff [COMPILED]
+         ψ=1 on compact bad image, 0≤ψ≤1, compact support disjoint F
 
-Mathlib approximates-identity homeomorphism + implicit smooth inverse
-    └─ native_supported_isotopy [COMPILED]
-         ├─ explicit norm(v)<1/(L+1), L a proved Lipschitz constant of ψ
-         ├─ joint smoothness BOTH ways, initial identity, terminal stationarity
-         ├─ fixed_off_bump, terminal_translation_of_near_one
-         └─ exists_neighbourhood_cutoff [COMPILED]
-              (ψ=1 on neighbourhoods of the entire closed core ball)
+Mathlib equal-dimension Sard (Jacobian) restricted to differentiability locus
+    └─ GPLDiskRegular.exists_small_regular_on [COMPILED]
+         Q(z,w) = β(z)⁻¹ • (g(w)−f(z)), Ω={β≠0}
+         └─ cutoff_difference_derivative at an incidence [COMPILED]
+              D(g−f_v) = β • DQ
+Fermat at a zero of nonnegative β → movedSheet_derivative_at_zero [COMPILED]
+    └─ exists_small_cutoff_transverse [COMPILED]
+         one arbitrarily small v; handles ALL cutoff transitions
 
-Existing finite compact shell-separation + GP-a + native_supported_isotopy
-    └─ supportedAvoidanceTarget_holds [COMPILED, EXACT FROZEN TARGET]
-         └─ loopAvoidanceTarget_holds [COMPILED, EXACT FROZEN TARGET]
-              ├─ all-time fixed base point and fixed open neighbourhood of F
-              └─ terminal loop avoids finite smooth parameter-piece union
-
-Native stage chart/subdivision producers and overlap control [OPEN]
-    └─ original-loop complement-surjectivity application [OPEN]
-Relative disk smoothing/immersion, boundary-normal data [OPEN]
-Selective relative disk transversality near a protected set [OPEN]
-    └─ frozen diskTransversalityTarget [OPEN]
+relative cutoff + accepted native_supported_isotopy
+    └─ SmallIsotopy H (tsupport ψ) ε + Disjoint (tsupport ψ) F + FixesNear H F
+cutoff transversality + sheetTransverse_iff_difference_det
+    └─ accepted finite_regular_fiber on compact disk×disk
+         └─ GPLDisk.diskTransversalityTarget_holds [COMPILED, EXACT FROZEN TYPE]
+              └─ GPLAudit3: all five exact frozen targets [see receipt]
 ```
 
-## What each row-4 consumer can now use
+## Route and scope
 
-| Consumer | Proved input now available | Exact remaining application obligations |
+PLAN4.md records why the quantitative C¹-stability module GPLStable is not
+needed. Localized Sard treats every nonzero cutoff value directly; Fermat
+treats zeros. There is no assumed positive minimum, determinant modulus or
+C¹-perturbation bound. This replaces the proposed transition-region estimate
+without changing the target. The sole smallness threshold needed for the
+ambient family is the accepted norm(v)<1/(L+1), together with norm(v)<ε.
+No new definition of transverse incidence or immersion replaces R34.
+
+## Original consumers: which local obstacle is removed
+
+| Leaf | Proved GPL input now available | What remains for the native leaf |
 |---|---|---|
-| A9.4 a9Target | Accepted finite transverse chart incidences; supported perturbations equal translation near a compact piece, away from protected surgery data; arc/surface avoidance | Actual cap/seam chart pieces; place the moved compact piece inside the translation core and protect the attaching circles; preserve the paired-cap/sign/group-label construction. The arbitrary relative disk target is not yet proved. |
-| B4a lemma31MovesTarget | Compactly supported arc clearing with fixed protected neighbourhood; based loop avoidance; chart-level finite transverse intersections | A smooth immersed Whitney disk with prescribed normal boundary collar; its actual chart onto the move model; framing, clearing moves and diagonal duals. |
-| B4b geometricDualNegligibleTarget | Exact based-relative loop avoidance for finite compact differentiable pieces in one 4-chart; this removes the local GP step for complement surjectivity | Native loop/spine chart parametrizations, continuous-loop smoothing/subdivision and multi-chart assembly; injectivity still needs relative disks, meridian generation and tubing into duals. No global π₁ assertion is proved here. |
-| B8c collarCorrectionTarget | The same local supported perturbations and based loop avoidance while fixing neighbourhoods of all pieces outside the support ball | Choose support balls and piece producers inside the SAME original collars, disjoint from BOTH end collars/previous protected geometry; retain diagonal dual incidences. |
-| B9 triangularStageTarget | Supported Norman-arc avoidance in a chart and accepted disk-sheet finite transversality, with a genuine all-time isotopy | Gluing/smoothing the actual disks, admissible charts and null-homotopy inputs; framing/Euler class, word cancellations, Norman operation and neighbourhood assembly remain open. |
-| B10 addendumFiveTarget, B10′ addendumSevenTarget | Reusable local relative arc/loop avoidance and supported coordinate perturbations in the specified exterior | Native Theorem 3.2/Addendum induction, support localization inside V−C₁ or T₆−nbd(C₁₋₂), finite-chart assembly and negligibility transfer. |
+| A9.4 a9Target | Relative disk/surface finite transversality, fixing a neighbourhood of the protected surgery circles; supported arc avoidance | Smooth actual cap/seam maps and common chart inputs; paired cap incidences with opposite signs and prescribed group labels. Coordinate finite incidence must be packaged in native R34 records. |
+| B4a lemma31MovesTarget | Relative immersed-disk perturbation can preserve a prepared Whitney boundary collar and be transverse to the obstacle; supported clearing arcs | Produce the immersed Whitney filling with prescribed normal/framing data; actual move-model charts, Casson/Whitney moves, and diagonal duals. |
+| B4b geometricDualNegligibleTarget | Based-relative local loop avoidance for surjectivity, and relative disk general position with finite incidence for the kernel argument | Smooth/immerse the original continuous null homotopy relative its boundary, produce native chart pieces, globalize, generate the kernel by meridians, and tube into geometric duals. No global π₁ theorem is proved here. |
+| B8c collarCorrectionTarget | Same relative disk and loop/arc statements, now with all prepared protected sets allowed in a chart | Native collar maps and support localization; compatibility with BOTH end circles, prior annuli and duals; sequential geometric construction and diagonalization. |
+| B9 triangularStageTarget | Relative disk general position, finite sheet-pair incidence, and supported Norman-arc avoidance | Gluing and smoothing actual disks, chart/normal data, Norman operations, word cancellations, framing/Euler classes and neighbourhood assembly. |
+| B10/B10′ addendum targets | Reusable relative disk/loop/arc chart statements in the chosen exterior | Native Theorem 3.2/Addendum induction, chart pieces, finite-cover control and transfer of negligibility to the original carrier. |
 
-“Available” means the local theorem is proved for its stated input data. It does
-not mean original stage geometry has been supplied or a consumer is closed.
+The shared coordinate existence obstacle is removed. General multi-chart
+consumer application, continuous-to-immersed disk production and the original
+row-4 geometry remain explicit obligations. No new dispatch or priority change.
 
-## Sizes and bounded-prover suitability
+## Bounded successor suitable for a weaker prover
 
-GPLSupported uses native Mathlib and already compatible GP-a/compact-shell
-suppliers. Its largest proof is the supported family construction. These are
-bounded Mathlib tasks, now proved: constructing the homeomorphism from an
-approximation to the identity; smoothness of the parameterized inverse via the
-implicit function theorem; support/smallness extraction; based-loop restriction.
-All are under 400 lines as individual proofs. Exact source line counts and hashes
-are in VERIFICATION2.json. No GP-b module, object copy or environment repair was
-used. Source provenance for the adapted inverse argument is in REPORT.md.
+REPORT.md gives an exact self-contained statement constructing
+R34.FiniteIntersections from a finite set of actual incidence pairs and
+pointwise R34.TransverseAt data, with enumeration hints (estimated 40–70 lines).
+It is an available bounded bridge, not a new assumption or a proof claim.
+All new source sizes and official receipts are in VERIFICATION3.json.
 
-Good bounded successors, if assigned by the lead: use terminal equality near a
-compact piece to transfer accepted chart transversality to the supported image;
-construct the actual finite chart-piece inputs for a single native loop/spine.
-Finite-cover globalization must retain quantitative margins and the protected
-collars. Arbitrary continuous-to-immersed disk production and the frozen fully
-relative disk target remain separate, open tasks.
-
-Historical initial DAG is preserved as PROOF_DAG.initial.md. Its claim that a
-regular-value theorem was missing was corrected by the lead and GPLRegular.
+Historical DAGs are preserved as PROOF_DAG.initial.md and
+PROOF_DAG.continuation3.md. Their earlier OPEN disk status is superseded here.

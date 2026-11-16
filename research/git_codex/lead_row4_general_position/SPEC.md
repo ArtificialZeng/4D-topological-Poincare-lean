@@ -1,3 +1,17 @@
+# Current correction — continuation 4, 2026-11-16
+
+GPLDisk-001 proves the exact frozen diskTransversalityTarget. Together with
+the accepted earlier modules, all five frozen GPL targets now have proofs.
+The proof treats the transition region by localized Sard for the cutoff-
+normalized difference map; no C¹ stability margin or new hypothesis is used.
+Compact support is disjoint F and fixes an open neighbourhood of F in both
+directions at every time. Finite ALL-incidence sets follow from the accepted
+inverse-function/compactness lemma. See PLAN4.md and the current REPORT/DAG.
+The original native row-4 geometry and original theorem remain INCOMPLETE.
+All older status paragraphs below are historical; no frozen Lean file changed.
+
+---
+
 # Current correction — continuation 3, 2026-11-16
 
 The historical specification below is retained as design provenance.

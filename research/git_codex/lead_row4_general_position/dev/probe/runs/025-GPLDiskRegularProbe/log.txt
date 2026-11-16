@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:68:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv (HasFDerivAt.smul (DifferentiableAt.hasFDerivAt (hq p)) (DifferentiableAt.hasFDerivAt hQ))
+ has type
+  @Eq (E →L[ℝ] E) (fderiv ℝ (q • Q) p) (q p • fderiv ℝ Q p + (fderiv ℝ q p).smulRight v)
+but is expected to have type
+  @Eq (E →L[ℝ] E) (fderiv ℝ (fun x => q x • Q x) p) (q p • fderiv ℝ Q p + (fderiv ℝ q p).smulRight v)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:74:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (difference f g - fun y => q y • v) p
+in the target expression
+  fderiv ℝ (fun x => difference f g x - q x • v) p = β p.1 • fderiv ℝ (cutoffDifference f g β) p
+
+f g : ℂ → E
+β : ℂ → ℝ
+hf : Differentiable ℝ f
+hg : Differentiable ℝ g
+hβ : Differentiable ℝ β
+p : E
+hp : β p.1 ≠ 0
+v : E
+hi : movedSheet f β v p.1 = g p.2
+q : E → ℝ := fun x => β x.1
+Q : E → E := cutoffDifference f g β
+hd : Differentiable ℝ (difference f g)
+hq : Differentiable ℝ q
+hQ : DifferentiableAt ℝ Q p
+hval : Q p = v
+heq : (fun x => q x • Q x) =ᶠ[𝓝 p] difference f g
+hprod : fderiv ℝ (difference f g) p = q p • fderiv ℝ Q p + (fderiv ℝ q p).smulRight v
+hfun : difference (movedSheet f β v) g = fun x => difference f g x - q x • v
+⊢ fderiv ℝ (fun x => difference f g x - q x • v) p = β p.1 • fderiv ℝ (cutoffDifference f g β) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:96:50: error: Type mismatch: After simplification, term
+  hab
+ has type
+  (fderiv ℝ (difference f g) (z, w)) a = (fderiv ℝ (difference f g) (z, w)) b
+but is expected to have type
+  S (-a.1, a.2) = S (-b.1, b.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:98:76: error: Application type mismatch: The argument
+  h
+has type
+  (-a.1, a.2) = (-b.1, b.2)
+but is expected to have type
+  a = b
+in the application
+  congrArg Prod.snd h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:104:76: error: Application type mismatch: The argument
+  h
+has type
+  (-a.1, a.2) = (-b.1, b.2)
+but is expected to have type
+  a = b
+in the application
+  congrArg Prod.snd h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLDiskRegularProbe.lean:114:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (f + fun y => β y • v) z
+in the target expression
+  fderiv ℝ (fun x => f x + β x • v) z = fderiv ℝ f z
+
+f : ℂ → E
+β : ℂ → ℝ
+hf : Differentiable ℝ f
+hβ : Differentiable ℝ β
+hn : ∀ (x : ℂ), 0 ≤ β x
+z : ℂ
+hz : β z = 0
+v : E
+hm : IsLocalMin β z
+hd : fderiv ℝ β z = 0
+⊢ fderiv ℝ (fun x => f x + β x • v) z = fderiv ℝ f z
+
+exit=1 killed=None peak_rss_kb=4043808 secs=11 run=025-GPLDiskRegularProbe

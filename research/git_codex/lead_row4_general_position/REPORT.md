@@ -1,168 +1,187 @@
-# GPL continuation 3 report — 2026-11-16
+# GPL continuation 4 report — 2026-11-16
 
-Claude leads. This run resumes the interrupted 2026-11-14 work; it does not
-replace accepted GPLRegular or change any frozen statement. The original
-theorem is INCOMPLETE. No complete row-4 consumer leaf is closed.
+Claude leads. The exact frozen goal is now author-proved:
 
-## Completed supported layer
+`diskTransversalityTarget_holds : diskTransversalityTarget`
 
-Module GPLSupported, namespace Poincare4D.GPL:
+GPLDisk-001 exit 0. No extra hypothesis, frozen statement change, new axiom,
+or edit of an earlier exit-0 module was made. All five frozen GPL targets
+now have proofs. Original native row-4 consumers and the original theorem
+remain INCOMPLETE; this report does not claim a new lead acceptance gate.
 
-- `native_supported_isotopy`: for a genuine smooth compact cutoff ψ with
-  values in [0,1], and ANY proved global Lipschitz constant L≥0 for ψ, the
-  explicit size bound is `‖v‖ < 1 / (L + 1)`. It implies `L*‖v‖ < 1`.
-  The resulting homeomorphism family has the literal formula
-  `H(t,x) = x + ψ(x) • (smoothTransition(t) • v)`. Both the forward family
-  and its inverse are jointly C∞. Thus each H(t) is an actual smooth
-  diffeomorphism, represented here as a homeomorphism plus the two smoothness
-  proofs. It is identity for every t≤0, stationary for every t≥1, and has
-  forward AND inverse displacement at most ‖v‖ for every real t.
-- `fixed_off_bump`: both H(t) and its inverse fix the complement of the
-  LITERAL `tsupport ψ`; the closure of the forward moved set lies inside it.
-  `Cutoff` supplies compactness of that same support and containment in the
-  chart ball. No successful ambient move is assumed.
-- `exists_neighbourhood_cutoff`: given 0<r<R, constructs ψ with compact
-  support in ball(c,R) and ψ=1 on a neighbourhood of EVERY point of
-  closedBall(c,r), including its boundary. It uses the larger translation
-  core of radius (r+R)/2 to leave a positive collar. It also supplies L.
-- `terminal_translation_of_near_one`: H(1) agrees with translation by v
-  on a neighbourhood of any point where ψ is locally one. Together these
-  results supply the requested one-chart supported translation near any
-  compact piece contained in the closed core ball.
-- `terminal_translation_near`: the corresponding direct interior-core form.
+## Checked definitions and route
 
-The proof of the native supported isotopy uses Mathlib's homeomorphism for
-a globally small Lipschitz perturbation of the identity. The inverse
-smoothness proof uses Mathlib's parameterized implicit function theorem
-and proves the partial derivative invertible from its operator-norm bound.
-No inverse smoothness or successful diffeomorphism is an input hypothesis.
+The construction supplies SmallIsotopy literally: one compact K, both jointly
+smooth families, identity for every t≤0, stationarity for t≥1, fixation outside
+K in both directions, and strict all-time forward/inverse ε displacement.
+K is disjoint from F. Its open complement is the fixed neighbourhood required
+by FixesNear. SheetTransverse is the unchanged nonzero real determinant of
+the SAME derivative coprod; no replacement notion of transversality is used.
+NormalOnDisk and all the original smoothness, immersion, boundary and prepared
+neighbourhood hypotheses stay verbatim in the target. The extra rank/normal
+hypotheses are not needed by the perturbation argument; they were not removed
+from its exact frozen type. Fixing a neighbourhood of F automatically fixes
+the required disk-boundary image contained in F.
 
-## Exact frozen targets discharged
+PLAN4.md was absent locally on restart. It now records the checked proof route.
+The proposed C¹-stability/positive-minimum step can be bypassed by applying
+localized equal-dimension Sard directly to the cutoff-normalized difference.
+Thus no GPLStable module or quantitative stability constant is assumed,
+claimed proved, or left as an obligation of this proof. No clause of the
+frozen target was found false or in need of correction.
 
-`GPLSupported-001` (exit 0) proves, without extra hypotheses:
+## 1. Relative bump — GPLBump
 
-1. `supportedAvoidanceTarget_holds : supportedAvoidanceTarget`. For the
-   original finite compact differentiable arc/surface parameter pieces,
-   localization of all original intersections in ball(c,r) produces a common
-   supported smooth ambient isotopy. The terminal moved arc union avoids
-   the entire obstacle union. Compactness supplies a positive shell margin δ;
-   GP-a supplies ONE translation with
-   `‖v‖ < min (1/(L+1)) (min δ ε)`. The cutoff transition region cannot create
-   an intersection because its displacement is smaller than δ. The same
-   closedBall(c,R) is a compact common support bound at all real times.
-   A protected set F disjoint from this ball has the fixed open neighbourhood
-   `closedBall(c,R)ᶜ`. All-time forward/inverse displacement is strictly <ε.
-2. `loopAvoidanceTarget_holds : loopAvoidanceTarget`. This specializes the
-   preceding construction to the literal closed interval [0,1]. The original
-   base point outside closedBall(c,R) is fixed for EVERY real time, the endpoints
-   agree at all times, and the family is jointly continuous on ℝ×[0,1].
-   A neighbourhood of F is fixed, and the terminal loop avoids the obstacle
-   union. Intermediate loops are allowed to meet the obstacles, as stated
-   in the unchanged frozen target.
+Set A=(f '' disk)\U, where U is the given prepared open neighbourhood of F.
+A is compact and disjoint from closed F. Native Mathlib compact/open separation
+gives an open V with A⊆V, compact closure(V)⊆Fᶜ. Smooth Urysohn gives a smooth
+0≤ψ≤1, equal to 1 on A, with support exactly V. Hence tsupport ψ=closure(V)
+is compact and disjoint F. This is `exists_relative_cutoff`. It supplies
+`ActualSupportedTranslation.Cutoff ψ A Fᶜ` and the literal support-disjointness.
+The proof needs ψ=1 on A, not equality on a larger neighbourhood of A. It does
+fix a whole neighbourhood of F since its closed support is disjoint F.
 
-The statement freeze SHA is unchanged. Translation/free-loop targets from the
-first delivery remain proved. The only remaining OPEN frozen GPL target is
-`diskTransversalityTarget`; this run assumes no such target.
+## 2. Transition values — GPLDiskRegular
 
-## Nonvacuous sanity
+Put β(z)=ψ(f(z)), f_v(z)=f(z)+β(z)•v, and
 
-`GPLSupportedSanity-001` (exit 0) uses the smooth loop
-`a(s)=(0,2−8s(1−s))` in ℂ×ℂ and the nonempty flat surface disk
-`(u,v) ↦ (u+iv,0)` on the closed unit parameter disk.
-The loop has endpoints (0,2), outside the unit support ball, and it meets
-the obstacle at the origin when s=1/2. All original intersections are in
-the radius-1/2 ball, verified directly. The exact frozen producer gives a
-terminal avoiding loop with an all-time fixed base point and a fixed OPEN
-neighbourhood of that base point. This tests actual collision removal,
-not merely an initially disjoint or empty-domain example.
+`Q(z,w) = β(z)⁻¹ • (g(w)−f(z))`.
 
-## Reuse, provenance and boundaries
+`exists_small_regular_on` applies Mathlib's equal-dimension Jacobian/Sard
+theorem to the critical set INSIDE the differentiability locus Ω={β≠0}.
+It gives an arbitrarily small v which is regular at every preimage in Ω.
+Q is not assumed smooth across β=0; no such extension is required or used.
+The critical image is Haar-null, while every positive-radius ball has positive
+Haar measure. The canonical basis Haar measure is the same chartHaar used in
+accepted GPLRegular.
 
-GPLRegular and its official object remain exactly as accepted by the lead's
-`AcceptGPLRegular` gate. It supplies countable equal-dimension regular values,
-finite transverse compact incidences, and the R34.TransverseAt bridge with
-explicit SAME-chart derivative identifications. Its results are imported and
-audited here, not reauthored or rebuilt.
+At an incidence f_v(z)=g(w) with β(z)≠0, Q(z,w)=v. Differentiating
+β•Q=g−f gives the exact operator identity
 
-Compatible earlier suppliers reused by GPLSupported are `ArcAnnulusBadDifference`,
-`SupportedTranslationCore.push_approximates`,
-`ActualCompactSupportedAvoidance.compactShellTarget_holds` and
-`exists_normed_ball_cutoff`, through `CompactAvoidanceMain`. Their already
-compiled objects are used in place. There is NO import of `CutoffIsotopyMain`,
-`CutoffIsotopyRaw` or `CutoffIsotopyTarget`; the audit rejects any of those
-module names in the complete imported-module header. No dependency objects
-were copied or rebuilt and no DifferentialGeometry environment was repaired.
+`D(g−f_v) = β(z) • DQ`.
 
-The inverse-family argument is adapted, with attribution, from the read-only
-source at
-`codex-desk/research/git_codex/actual_supported_cutoff_isotopy/vendor/`
-`DifferentialGeometry/Topology/Diffeomorph/Perturbation.lean`,
-`contDiff_addLipschitz_symm`. It is restated against native Mathlib homeomorphisms
-and the implicit function theorem in `inverse_family_smooth`; no vendor or
-GP-b module is imported. This is reuse of known mathematics, not a novelty claim.
+The complete identity is proved in `cutoff_difference_derivative`. Since
+β(z)≠0 and DQ is invertible, D(g−f_v) is injective. The change of variables
+(u,w)↦(−u,w) relates this derivative to the sheet-derivative coprod, giving
+`SheetTransverse f_v g z w`. The sign change affects no rank assertion.
+The equivalence is `sheetTransverse_iff_difference_det`.
 
-All writes stayed inside the authorized scope. All Lean execution used only
-the supplied probe and official build wrappers, with 240-second/8-GiB caps.
-No network, agents, Git mutations, installs or environment edits were used.
-PROMPT2.md was absent locally; the current continuation request and its earlier
-conversation text supplied items 2–3. No clarification was needed.
+At β(z)=0, nonnegativity implies Dβ(z)=0 by Fermat's theorem at a local minimum.
+Thus f_v(z)=f(z) and Df_v(z)=Df(z), formally
+`movedSheet_derivative_at_zero`. Since ψ=1 on A, β(z)=0 implies f(z)∈U for
+z∈disk. The ORIGINAL prepared-neighbourhood hypothesis supplies the required
+transversality there. No quantitative C¹-closeness estimate is needed.
 
-## Remaining original obligations
+`exists_small_cutoff_transverse` combines these two cases on arbitrary
+specified parameter sets. It has no assumed successful perturbation or
+positive stability margin, and treats every transition value 0<β<1 by Sard.
 
-The current PROOF_DAG.md maps the supported statements to each consumer
-A9.4, B4a, B4b, B8c, B9 and B10/B10′. In particular the local supported
-arc-clearing and based-loop-avoidance steps now have proofs. Their original
-stage applications still need actual native chart pieces, support balls
-disjoint from fixed attaching collars, and finite-cover assembly preserving
-previously established avoidance. There is no new global complement π₁ result.
+## 3. Ambient isotopy and finiteness — GPLDisk
 
-The fully relative frozen disk target is still OPEN: translating an entire
-compact sheet inside one core does not prove a perturbation relative to an
-arbitrary protected closed set meeting that sheet. A selective relative
-construction must preserve already transverse incidences near that set.
-Relative smoothing/immersion of null homotopies, Whitney boundary-normal data,
-paired caps/signs/group labels, framing/Euler classes, Norman moves and the
-original row-4 assembly are not supplied by this coordinate result.
+Accepted GPLSupported supplies the genuine ambient family
+`H(t,x)=x+ψ(x)•(smoothTransition(t)•v)`. A global Lipschitz constant L for ψ
+is supplied by smoothness and compact support. Choose the regular vector with
+`norm(v)<min ε (1/(L+1))`; this meets the accepted explicit invertibility bound.
+The terminal composition H(1)∘f is IDENTICALLY f_v on the whole parameter plane.
 
-The initial report and DAG are preserved in REPORT.initial.md and
-PROOF_DAG.initial.md. Historical claims there that regular values or supported
-proofs were unavailable are superseded by the lead's correction, accepted
-GPLRegular, and this run.
+Take K=tsupport ψ. Accepted `fixed_off_bump` and native_supported_isotopy give
+the literal SmallIsotopy H K ε. K∩F=∅ and F⊆Kᶜ; Kᶜ is the open neighbourhood
+fixed at every real time, in both directions.
+
+The difference g(w)−f_v(z) is globally C¹. Every zero on disk×disk has nonzero
+derivative determinant, by the proven sheet/difference equivalence.
+Accepted `finite_regular_fiber` applies on this compact parameter product.
+Its proof isolates fiber points by the inverse function theorem and uses
+compactness plus discreteness. The resulting finite set contains ALL
+parameter pairs from the exact target, including boundary pairs. No finite
+incidence enumeration or intersection count was assumed.
+
+## Original consumers and residual work
+
+The coordinate relative disk existence layer is now available alongside the
+accepted supported arc/based-loop results. PROOF_DAG.md maps them to A9.4, B4a,
+B4b, B8c, B9 and B10/B10′. No whole native row-4 leaf is claimed closed.
+Original chart-piece producers, continuous-to-smooth/immersed filling disks,
+finite-cover compatibility, actual R34 records, Whitney boundary-normal and
+framing inputs, paired cap/sign/group labels, Norman moves, negligibility and
+the original row-4 assembly remain separate original obligations.
+
+## Self-contained weaker-prover bridge (40–70 lines estimated)
+
+This is an exact suggested bounded lemma, NOT an additional assumption of
+GPLDisk and NOT claimed proved here. It would turn native finite incidence
+data into the original R34 enumeration record:
+
+```lean
+open Poincare4D.Thm51Rows34.R2
+
+theorem finiteIntersections_of_finite_incidence
+    {X A B : Type*} [TopologicalSpace X]
+    [TopologicalSpace A] [TopologicalSpace B]
+    {M : IntersectionAmbient X} {f : C(A, X)} {g : C(B, X)}
+    (F : ImmersedSurface M f) (G : ImmersedSurface M g)
+    (hfin : {p : A × B | f p.1 = g p.2}.Finite)
+    (htr : ∀ a b, f a = g b → TransverseAt F G a b) :
+    Nonempty (FiniteIntersections F G)
+```
+
+Hints: let S be the subtype of the finite incidence set; give S its Fintype
+from hfin, and use an equivalence S≃Fin(Fintype.card S). The inverse enumerates
+the first/second coordinates. Apply htr to each subtype property. For complete,
+map (a,b) with its incidence proof into Fin; uniqueness is injectivity of the
+equivalence plus subtype extensionality. Empty incidence sets need no separate
+assumption. This is finite-type/enumeration work, with no new geometry.
+No weaker prover or agent was launched and no new allocation was made.
+
+## Boundaries and provenance
+
+All new Lean is in GPLBump, GPLDiskRegular, GPLDisk and GPLAudit3.
+All earlier exit-0 Lean sources and their objects are unchanged. The original
+GPLStatements and STATEMENT_FREEZE.sha256 are unchanged. No GP-b imports,
+object copies, environment edits, dependency rebuilds, network, agents, Git
+mutations or writes outside the authorized directory. All Lean execution used
+the supplied probe/build wrappers under the original 240-second/8-GiB caps.
+The native cutoff, Jacobian, Fermat, inverse/implicit-function and compact-fiber
+results are reused with their explicit hypotheses. This is proof engineering
+over known Mathlib/project mathematics, not a mathematical novelty claim.
+
+REPORT.initial.md and REPORT.continuation3.md preserve the earlier reports.
+The earlier OPEN status for the frozen disk statement is superseded here.
 
 ## Verification
 
-| Module | Official receipt | Exit | New failed official attempts |
+| New module | Official receipt | Exit | Failed official attempts |
 |---|---|---|---|
-| GPLRegular (accepted, unchanged; not rebuilt) | build/GPLRegular-001.json | 0 | — |
-| GPLSupported | build/GPLSupported-001.json | 0 | 0 |
-| GPLSupportedSanity | build/GPLSupportedSanity-001.json | 0 | 0 |
-| GPLAudit2 | build/GPLAudit2-001.json | 0 | 0 |
+| GPLBump | build/GPLBump-001.json | 0 | 0 |
+| GPLDiskRegular | build/GPLDiskRegular-001.json | 0 | 0 |
+| GPLDisk | build/GPLDisk-001.json | 0 | 0 |
+| GPLAudit3 | build/GPLAudit3-001.json | 0 | 0 |
 
-Successful probes preceded every new official build: 021 (supported),
-022 (sanity) and 023 (audit). Probe 019 found a missing argument to
-isClosed_tsupport in the new support-closure lemma; 020 passed after correction.
-Probe 021 also checks the added neighbourhood-translation helper. No official
-strike was used for debugging. No warnings or watchdog kills occurred.
+Successful probes preceded the official builds: 026 (bump), 030 (normalized
+regularity), 032 (exact target) and 033 (audit). Earlier probe failures were
+Lean API/elaboration fixes and spent no official strikes; a deprecated name
+was removed before the official regularity build. All official logs are
+warning-free, with no watchdog kills. All new modules are now immutable.
 
-GPLAudit2 checks all four exact proved frozen targets without added hypotheses.
-It includes GPLStatements, GPLAvoidance, GPLSanity, accepted GPLRegular,
-GPLSupported and GPLSupportedSanity, covering all private/generated names as
-well as public declarations. It rejects owned axioms, forbidden safety modes
-and implementation overrides; it follows types, opaque proof values, inductive
-constructors and recursor rules transitively and throws on a forbidden axiom.
-The gate passed for **85 owned declarations**, **48,818 closure constants**,
-with only **propext, Quot.sound, Classical.choice**. It additionally throws
-if any forbidden GP-b module is present in the complete import header, and
-marks the fully relative disk target OPEN. This is a kernel/constant-closure
-self-audit, not an independent mathematical acceptance gate.
+GPLAudit3 kernel-checks ALL FIVE exact frozen target types. It follows every
+owned declaration in GPLStatements, GPLAvoidance, GPLSanity, accepted
+GPLRegular, accepted GPLSupported, GPLSupportedSanity, GPLBump, GPLDiskRegular
+and GPLDisk, including generated/private names. It traverses types, opaque
+proof values, constructors and recursor rules; rejects owned axioms, forbidden
+safety modes and implementation overrides; throws on a nonstandard axiom or
+unknown closure constant; and rejects forbidden GP-b modules in the full
+import header. Result: **101 owned declarations**, **49,981 closure constants**,
+only **propext, Quot.sound, Classical.choice**. This is an author kernel/closure
+audit, not independent semantic acceptance by the lead.
 
-Current hashes, receipts, source snapshots, objects and logs agree, as recorded
-in VERIFICATION2.json. The original statement freeze, accepted GPLRegular source
-and object, environment file and both wrapper scripts are unchanged.
-GPLSupported is 225 lines, its nonvacuous sanity is 68, and GPLAudit2 is 82;
-this run adds 375 source lines. The proof/construction module fits the original
-bounded-proof budget. No source in another scope was edited.
+VERIFICATION3.json checks current source, snapshots, receipts, log hashes and
+object hashes for all four new modules. It verifies every earlier exit-0
+source/object recorded by both preceding manifests unchanged, including the
+lead-accepted modules. Statement freeze, environment and wrappers match the
+original hashes. New source sizes: GPLBump 28, GPLDiskRegular 162, GPLDisk 78,
+GPLAudit3 84 lines; total 352 including the audit, 268 in proof modules.
+The exact target proof itself is a single 78-line module.
 
-All requested continuation-3 local deliverables are complete and ready for the
-lead's review. No further work is running. The explicit remaining original
-mathematical obligations listed above are not claimed solved.
+Continuation-4 goal and local deliverables are complete, ready for the lead's
+review. No work remains running. The native original row-4 applications and
+the original theorem remain incomplete as detailed above.
