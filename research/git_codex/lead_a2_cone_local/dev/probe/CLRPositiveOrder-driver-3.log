@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRPositiveOrder.lean:47:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < T.coordinates.η
+hd : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hn : sign k = false
+hw : ¬jWeightR j T.coordinates.lam q = 0
+hthin : jSide j * (q.1.re - jTau j) < 5 * T.coordinates.η / 128
+hη : 0 < T.coordinates.η
+hηcap : T.coordinates.η ≤ 1 / 128
+hz : |q.2.re| ≤ 1 / 16
+hrad : portRadius - 4 * (jSide j * (q.1.re - jTau j)) ≤ (jOut false j q).1.re
+a✝ : T.coordinates.η ≤ 2 * (portRadius - (jOut false j q).1.re + q.1.im)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4416112 secs=14 run=008-CLRPositiveOrder
+

@@ -1,0 +1,59 @@
+import PCEMain
+import PCEInterpolation
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology Filter
+namespace Poincare4D.ParentCollarLead.PCE
+open PCA2 ThreeStageSmoothAtlas
+open GlobalSelfPlumbing (normalRadius portRadius)
+open BoundaryPeriodicLocal (leftParameter rightParameter epsilon phaseConstant)
+
+@[local fun_prop] theorem continuous_graph_comp {X : Type*} [TopologicalSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => smoothGraph (f x) (g x)) := continuous_graph.comp (hf.prodMk hg)
+
+@[local fun_prop] theorem continuous_weight_comp {X : Type*} [TopologicalSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => smoothWeight (f x) (g x)) := continuous_weight.comp (hf.prodMk hg)
+
+@[local fun_prop] theorem continuous_complex_comp {X : Type*} [TopologicalSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => (⟨f x, g x⟩ : ℂ)) := continuous_mk.comp (hf.prodMk hg)
+
+@[local fun_prop] theorem continuous_base_comp {X : Type*} [TopologicalSpace X]
+    (negative : Bool) {f : X → ℝ} {g : X → ℝ × ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => collarBase negative (f x) (g x)) := by
+  cases negative <;> simp only [collarBase, Bool.false_eq_true, ↓reduceIte] <;> fun_prop
+
+@[local fun_prop] theorem continuous_radius1_comp {X : Type*} [TopologicalSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => collarRadius1 (f x) (g x)) := by unfold collarRadius1; fun_prop
+
+@[local fun_prop] theorem continuous_radius2_comp {X : Type*} [TopologicalSpace X]
+    {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    Continuous (fun x => collarRadius2 (f x) (g x)) := by unfold collarRadius2; fun_prop
+
+@[local fun_prop] theorem continuous_regDepth_comp {X : Type*} [TopologicalSpace X]
+    {lam : ℝ → ℝ} (hlam : Continuous lam) {D : X → ℝ} {z : X → ℂ}
+    (hD : Continuous D) (hz : Continuous z) :
+    Continuous (fun x => regDepth lam (D x) (z x)) := by unfold regDepth; fun_prop
+
+/-- Both corrected local polar branches extend continuously across zero depth. -/
+theorem continuous_jLocalR2 (negative j : Bool) (lam : ℝ → ℝ) (hlam : Continuous lam) (η : ℝ) :
+    Continuous (jLocalR2 negative j lam η) := by
+  unfold jLocalR2 jLocalR jCut
+  cases j <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> fun_prop
+
+/-- The unchanged outside polar formula is continuous. -/
+theorem continuous_jOut (negative j : Bool) : Continuous (jOut negative j) := by
+  unfold jOut jOutT
+  cases j <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> fun_prop
+
+/-- The corrected local collar is continuous also at its closed core. -/
+theorem continuous_collarRealR (negative : Bool) (lam : ℝ → ℝ) (hlam : Continuous lam) :
+    Continuous (collarRealR negative lam) := by
+  unfold collarRealR collarCoordR collarAngle
+  fun_prop
+
+end Poincare4D.ParentCollarLead.PCE

@@ -1,0 +1,8 @@
+import PCA2MainS4
+import PCA2EmbWindow
+import DifferentialGeometry.Topology.HalfSpaceInvarianceOfDomain
+import SBaseBlockChartsFamily
+open DifferentialGeometry.Topology
+#check isOpen_image_halfSpace_of_continuousOn_injOn_boundary_iff
+#check Poincare4D.SBase.baseChart_covers
+#check Poincare4D.SBase.baseChart_good

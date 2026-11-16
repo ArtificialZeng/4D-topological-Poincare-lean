@@ -1,0 +1,109 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:96:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  regDepth lam (-q.1.im) q.2
+in the target expression
+  (have D := -q.1.im;
+    have d := regDepth lam D q.2;
+    have b :=
+      collarBase negative d
+        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re);
+    if j = true then
+      ({ re := collarRadius2 D b.1, im := collarRadius1 D b.1 },
+        {
+          re :=
+            -b.2 + epsilon negative * phaseConstant negative + epsilon negative * (1 - smoothWeight d b.1) * q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({ re := collarRadius1 D b.1, im := collarRadius2 D b.1 },
+        { re := b.2 + epsilon negative * smoothWeight d b.1 * q.2.im, im := q.2.im })) =
+    have d := -q.1.im;
+    have b :=
+      collarBase negative d
+        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re);
+    if j = true then
+      ({ re := collarRadius2 d b.1, im := collarRadius1 d b.1 },
+        {
+          re :=
+            -b.2 + epsilon negative * phaseConstant negative + epsilon negative * (1 - smoothWeight d b.1) * q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({ re := collarRadius1 d b.1, im := collarRadius2 d b.1 },
+        { re := b.2 + epsilon negative * smoothWeight d b.1 * q.2.im, im := q.2.im })
+
+negative j : Bool
+lam : ℝ → ℝ
+δ L κ : ℝ
+hp : IsProfile lam δ L κ
+η : ℝ
+q : ℂ × ℂ
+him : q.1.im = 0
+hz : ‖q.2‖ ≤ δ
+hu : |q.2.re| < 1 / 16
+hX : 0 ≤ jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 = 0
+hcL : ContinuousAt (jLocalR2 negative j lam η) q
+hzero : 0 = jSide j * (q.1.re - jTau j)
+hre : q.1.re - jTau j = 0
+hslice : q = (↑(jTau j), q.2)
+hcB : ContinuousAt (jOut negative j) q
+hr : regDepth lam (-q.1.im) q.2 = -q.1.im
+⊢ (have D := -q.1.im;
+    have d := regDepth lam D q.2;
+    have b :=
+      collarBase negative d
+        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re);
+    if j = true then
+      ({ re := collarRadius2 D b.1, im := collarRadius1 D b.1 },
+        {
+          re :=
+            -b.2 + epsilon negative * phaseConstant negative + epsilon negative * (1 - smoothWeight d b.1) * q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({ re := collarRadius1 D b.1, im := collarRadius2 D b.1 },
+        { re := b.2 + epsilon negative * smoothWeight d b.1 * q.2.im, im := q.2.im })) =
+    have d := -q.1.im;
+    have b :=
+      collarBase negative d
+        ((AffineMap.lineMap (leftParameter negative) (rightParameter negative)) (2 * q.1.re), q.2.re);
+    if j = true then
+      ({ re := collarRadius2 d b.1, im := collarRadius1 d b.1 },
+        {
+          re :=
+            -b.2 + epsilon negative * phaseConstant negative + epsilon negative * (1 - smoothWeight d b.1) * q.2.im +
+              if negative = true then 2 * Real.pi else 0,
+          im := q.2.im })
+    else
+      ({ re := collarRadius1 d b.1, im := collarRadius2 d b.1 },
+        { re := b.2 + epsilon negative * smoothWeight d b.1 * q.2.im, im := q.2.im })
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:98:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - 0
+in the target expression
+  (have c := jLocalR negative j lam q;
+    ({ re := c.1.re - 0, im := c.1.im }, c.2)) =
+    jLocal negative j q
+
+negative j : Bool
+lam : ℝ → ℝ
+δ L κ : ℝ
+hp : IsProfile lam δ L κ
+η : ℝ
+q : ℂ × ℂ
+him : q.1.im = 0
+hz : ‖q.2‖ ≤ δ
+hu : |q.2.re| < 1 / 16
+hX : 0 ≤ jSide j * (q.1.re - jTau j)
+hd : regDepth lam (-q.1.im) q.2 = 0
+hcL : ContinuousAt (jLocalR2 negative j lam η) q
+hzero : 0 = jSide j * (q.1.re - jTau j)
+hre : q.1.re - jTau j = 0
+hslice : q = (↑(jTau j), q.2)
+hcB : ContinuousAt (jOut negative j) q
+hr : regDepth lam (-q.1.im) q.2 = -q.1.im
+he : jLocalR negative j lam q = jLocal negative j q
+⊢ (have c := jLocalR negative j lam q;
+    ({ re := c.1.re - 0, im := c.1.im }, c.2)) =
+    jLocal negative j q
+
+exit=1 killed=None peak_rss_kb=4130576 secs=12 run=031-Pieces2

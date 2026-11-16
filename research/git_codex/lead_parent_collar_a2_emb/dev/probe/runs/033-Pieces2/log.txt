@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:148:28: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hD : 0 ≤ -q.1.im
+hDε : -q.1.im ≤ T.coordinates.ε
+hf : T.coordinates.ε + T.coordinates.κ ≤ T.coordinates.η
+hd : regDepth T.coordinates.lam (-q.1.im) q.2 ≤ T.coordinates.η
+hq : q ∈ closedCone T.coordinates false
+hlt : ¬jSide false * (q.1.re - jTau false) < T.coordinates.η
+he : q.1.re - jTau false = T.coordinates.η
+a✝ : q.1.re - jTau false < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:149:28: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+q : ℂ × ℂ
+hD : 0 ≤ -q.1.im
+hDε : -q.1.im ≤ T.coordinates.ε
+hf : T.coordinates.ε + T.coordinates.κ ≤ T.coordinates.η
+hd : regDepth T.coordinates.lam (-q.1.im) q.2 ≤ T.coordinates.η
+hq : q ∈ closedCone T.coordinates true
+hlt : ¬jSide true * (q.1.re - jTau true) < T.coordinates.η
+he : jTau true - q.1.re = T.coordinates.η
+a✝ : 0 < q.1.re - jTau true
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:157:20: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ closedCone T.coordinates j
+hlt : ¬jSide j * (q.1.re - jTau j) < T.coordinates.η
+he : jSide j * (q.1.re - jTau j) = T.coordinates.η
+hD : 0 ≤ -q.1.im
+hDε : -q.1.im ≤ T.coordinates.ε
+hf : T.coordinates.ε + T.coordinates.κ ≤ T.coordinates.η
+hd : regDepth T.coordinates.lam (-q.1.im) q.2 ≤ T.coordinates.η
+hx : |q.1.re - jTau j| = T.coordinates.η
+hlam0 : 0 ≤ T.coordinates.lam ‖q.2‖
+hlam1 : T.coordinates.lam ‖q.2‖ ≤ T.coordinates.κ
+hn : ‖(-q.1.im, T.coordinates.lam ‖q.2‖, q.1.re - jTau j)‖ ≤ T.coordinates.η
+hc : T.small.data.η ≤ controlRadius (sign k) / 2
+a✝ : controlRadius (sign k) ≤ T.coordinates.η
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/Pieces2.lean:167:60: error: Application type mismatch: The argument
+  hnormal
+has type
+  normalRadius - -q.1.im ≤ (jLocalR (sign k) j T.coordinates.lam q).1.im ∧
+    (jLocalR (sign k) j T.coordinates.lam q).1.im ≤ normalRadius - -q.1.im / 2
+but is expected to have type
+  -normalRadius ≤ (jLocalR (sign k) j T.coordinates.lam q).1.im ∧
+    (jLocalR (sign k) j T.coordinates.lam q).1.im ≤ normalRadius
+in the application
+  abs_le.mpr hnormal
+
+exit=1 killed=None peak_rss_kb=4177728 secs=11 run=033-Pieces2

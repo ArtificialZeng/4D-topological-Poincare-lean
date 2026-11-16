@@ -1,0 +1,19 @@
+import H1I2Status
+import Mathlib.Topology.Connected.LocallyConnected
+open Set Topology TopologicalSpace
+#check IsClosed.isClosedEmbedding_subtypeVal
+#check Topology.IsClosedEmbedding.isClosedMap
+#check frontier_preimage_subset
+#check Continuous.frontier_preimage_subset
+#check Topology.IsClosedEmbedding.isClosed_iff_image_isClosed
+#check IsClosed.closure_subset_iff
+#check isClosed_closure
+#check isClosed_connectedComponent
+#check IsClopen.eq_univ
+#check isPreconnected_univ
+#check IsPreconnected.image
+#check Continuous.surjective.preconnectedSpace
+#check Function.Surjective.preconnectedSpace
+#check connectedComponentIn_mem_nhds
+#check IsPreconnected.subset_connectedComponentIn
+#check ContinuousOn.image_connectedComponentIn_subset

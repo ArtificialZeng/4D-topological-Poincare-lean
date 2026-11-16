@@ -1,0 +1,18 @@
+PCA2.fundamentalInjectivityProduced_of_remaining_cases : ∀ (hJ : junctionSmallTarget),
+  PCA2.RemainingInjectionCases hJ → PCA2.FundamentalInjectivityProduced hJ
+PCA2.outsideDiagonal_of_gamma : PCA2.OutsideGammaInjective →
+  ∀ {n : ℕ} {sign : Fin n → Bool} {k : Fin n} {ε₀ : ℝ} (T : PCA2.PreparedTube sign k ε₀) (N : ℕ),
+    PCA2.OutsideDiagonalCase T N
+@PCA2.RemainingInjectionCases.mk : ∀ {hJ : junctionSmallTarget},
+  (∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (N : ℕ) (ε₀ : ℝ) (hε₀ : 0 < ε₀),
+      PCA2.CoreOtherCase (PCA2.chosenTube hJ sign k ε₀ hε₀) N) →
+    (∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (N : ℕ) (ε₀ : ℝ) (hε₀ : 0 < ε₀),
+        PCA2.ConeLocalRemainingCase (PCA2.chosenTube hJ sign k ε₀ hε₀) N) →
+      (∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (N : ℕ) (ε₀ : ℝ) (hε₀ : 0 < ε₀),
+          PCA2.ConeFarOutsideCase (PCA2.chosenTube hJ sign k ε₀ hε₀) N) →
+        (∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (N : ℕ) (ε₀ : ℝ) (hε₀ : 0 < ε₀),
+            PCA2.OutsideDiagonalCase (PCA2.chosenTube hJ sign k ε₀ hε₀) N) →
+          PCA2.RemainingInjectionCases hJ
+PCE.embProduced_of_inj : ∀ (hJ : junctionSmallTarget), PCA2.FundamentalInjectivityProduced hJ → PCA2.EmbProduced hJ
+
+exit=0 killed=None peak_rss_kb=4232752 secs=14 run=078-PCTSFinalInspect

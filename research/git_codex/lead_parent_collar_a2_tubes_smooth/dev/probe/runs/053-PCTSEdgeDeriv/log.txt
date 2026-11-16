@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeDeriv.lean:59:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv hh
+ has type
+  @Eq (ℂ × ℂ →L[ℝ] ℂ × ℂ)
+    (fderiv ℝ
+      (jLocalR negative j lam - fun x => (↑(jCut η (x.1.re - jTau j) * (regDepth lam (-x.1.im) x.2 + x.1.im)), 0)) q)
+    (fderiv ℝ (jLocalR negative j lam) q)
+but is expected to have type
+  @Eq (ℂ × ℂ →L[ℝ] ℂ × ℂ)
+    (fderiv ℝ
+      (fun x => jLocalR negative j lam x - (↑(jCut η (x.1.re - jTau j) * (regDepth lam (-x.1.im) x.2 + x.1.im)), 0)) q)
+    (fderiv ℝ (jLocalR negative j lam) q)
+
+exit=1 killed=None peak_rss_kb=4150048 secs=56 run=053-PCTSEdgeDeriv

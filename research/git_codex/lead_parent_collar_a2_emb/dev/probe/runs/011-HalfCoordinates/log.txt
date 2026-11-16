@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/HalfCoordinates.lean:11:56: error: Type mismatch: After simplification, term
+  p.2.property
+ has type
+  True
+but is expected to have type
+  0 ≤ ↑p.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/HalfCoordinates.lean:25:86: error: Application type mismatch: The argument
+  p.2.property
+has type
+  ↑p.2 ∈ Ici 0
+but is expected to have type
+  0 ≤ ?m.88
+in the application
+  neg_nonpos.mpr p.2.property
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/HalfCoordinates.lean:32:25: error: `fun_prop` was unable to prove `Continuous fun q => (((↑q).1.re, (↑q).2.re, (↑q).2.im), ⟨-(↑q).1.im, ⋯⟩)`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ↑ParentHalf), -(↑x).1.im ∈ Ici 0` when applying theorem `Continuous.subtype_mk`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/HalfCoordinates.lean:33:26: error: `fun_prop` was unable to prove `Continuous fun p => ⟨({ re := p.1.1, im := -↑p.2 }, { re := p.1.2.1, im := p.1.2.2 }), ⋯⟩`
+
+Issues:
+  No theorems found for `Complex.mk` in order to prove `Continuous fun x0x1 => { re := x0x1.1, im := x0x1.2 }`
+  No theorems found for `Complex.mk` in order to prove `Continuous fun x => { re := x.1.1, im := -↑x.2 }`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_emb/dev/probe/HalfCoordinates.lean:24:68: error: Application type mismatch: The argument
+  neg_nonneg.mpr ?m.43
+has type
+  0 ≤ -?m.38
+but is expected to have type
+  -(↑q).1.im ∈ Ici 0
+in the application
+  ⟨-(↑q).1.im, ⋯⟩
+
+exit=1 killed=None peak_rss_kb=4141824 secs=10 run=011-HalfCoordinates

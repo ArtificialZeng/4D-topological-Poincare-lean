@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeMembership.lean:17:73: error: unsolved goals
+case h
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : Ambient
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hx : |q.1.re - jTau j| < 2 * T.coordinates.η
+hD : 0 ≤ -q.1.im
+hDε : -q.1.im < T.coordinates.ε
+⊢ ?m.100
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+j : Bool
+q : Ambient
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hx : |q.1.re - jTau j| < 2 * T.coordinates.η
+hD : 0 ≤ -q.1.im
+hDε : -q.1.im < T.coordinates.ε
+h : ?m.100
+⊢ |(jLocalR (sign k) j T.coordinates.lam q).1.re - portRadius| < 1 / 32
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeMembership.lean:20:8: error: unexpected token 'λ'; expected command
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeMembership.lean:92:4: error: Type mismatch: After simplification, term
+  hyhi
+ has type
+  y.1.re < 1 / 2
+but is expected to have type
+  |(jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.re| < 1 / 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSEdgeMembership.lean:95:4: error: Type mismatch: After simplification, term
+  hnlt
+ has type
+  c.1.im < normalRadius
+but is expected to have type
+  |(jLocalR2 (sign k) j T.coordinates.lam T.coordinates.η q).1.im| < normalRadius
+
+exit=1 killed=None peak_rss_kb=4149456 secs=14 run=056-PCTSEdgeMembership

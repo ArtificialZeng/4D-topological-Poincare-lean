@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:22:14: error: unexpected token '|*'; expected '|' or '|ₘ'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:21:4: error: Unexpected syntax
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:13:34: error: unsolved goals
+t u : ℝ
+ht : -(1 / 64) ≤ t
+ht0 : t ≤ 0
+hu : |u| ≤ 1 / 16
+hs : |Real.sin (u / 2)| ≤ 1
+hc : |Real.cos (u / 2)| ≤ 1
+hta : |t| ≤ 1 / 64
+h3 : |3 - 2 * t| ≤ 4
+h6 : |6 - 5 * t| ≤ 7
+h1 : |1 - t| ≤ 2
+hb1 : |2 * t * (3 - 2 * t) * Real.sin (u / 2)| ≤ 1 / 8
+⊢ outwardCoefficient t u ≤ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:53:57: error: unsolved goals
+t u : ℝ
+⊢ -(starRingEnd GlobalSelfPlumbing.Plane) (gamma t u) + 1 = 1 - (starRingEnd GlobalSelfPlumbing.Plane) (gamma t u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:51:80: error: unsolved goals
+t u : ℝ
+he : -star (gamma t u) + 1 = -star (gamma t u - 1)
+⊢ ‖1 - (starRingEnd GlobalSelfPlumbing.Plane) (gamma t u)‖ = ‖gamma t u - 1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:66:13: error: Type mismatch: After simplification, term
+  hh
+ has type
+  4⁻¹ ≤ ‖gamma (-(2 * q.1.re)) q.2.re - 1‖ + 2 * (2 * q.1.re)
+but is expected to have type
+  4⁻¹ ≤ ‖gamma (-(2 * q.1.re)) q.2.re - 1‖ + 4 * q.1.re
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRRadius.lean:68:4: error: 'change' tactic failed, pattern
+  portRadius - 4 * X ≤ ‖gamma (2 - 2 * q.1.re) q.2.re + 1‖
+is not definitionally equal to target
+  portRadius - 4 * (jSide true * (q.1.re - jTau true)) ≤ (jOut negative true q).1.re
+
+exit=1 killed=None peak_rss_kb=4427584 secs=12 run=004-CLRRadius
+

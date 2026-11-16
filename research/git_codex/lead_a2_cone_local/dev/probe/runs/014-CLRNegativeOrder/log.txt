@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRNegativeOrder.lean:82:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PCA2.PreparedTube sign k ε₀
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) T.coordinates.ε
+hlo : 0 ≤ jSide j * (q.1.re - jTau j)
+hhi : jSide j * (q.1.re - jTau j) < T.coordinates.η
+hd : 0 < regDepth T.coordinates.lam (-q.1.im) q.2
+hw : jWeightR j T.coordinates.lam q ≠ 0
+hn : sign k = true
+X : ℝ := jSide j * (q.1.re - jTau j)
+W : ℝ := regDepth T.coordinates.lam (-q.1.im) q.2
+a : ℝ := 2 * (rightParameter true - leftParameter true)
+hthin : X < 5 * T.coordinates.η / 128
+hη : 0 < T.coordinates.η
+he : T.coordinates.ε ≤ T.coordinates.η / 16
+hW : W ≤ 5 * T.coordinates.η / 64
+hA : PCA2.cutGap T.coordinates j q ≤ T.coordinates.η / 16
+ha : a ≤ 9
+haX : a * X ≤ 9 * X
+hreg : gap - a * X - W / 2 ≤ jSide j * (PCA2.regBase true T.coordinates.lam q).1
+hL :
+  gap - T.coordinates.η / 2 <
+    (jLocalR2 true j T.coordinates.lam T.coordinates.η q).1.re -
+      (jLocalR2 true j T.coordinates.lam T.coordinates.η q).1.im
+hηcap : T.coordinates.η ≤ 1 / 128
+hz : |q.2.re| ≤ 1 / 16
+hrad : portRadius - 4 * (jSide j * (q.1.re - jTau j)) ≤ (jOut true j q).1.re
+hi : q.1.im ≤ 0
+heq : (jOut true j q).1.im = normalRadius + q.1.im
+hg : gap = portRadius - normalRadius
+a✝ : (jOut true j q).1.re - (normalRadius + q.1.im) ≤ portRadius - normalRadius - T.coordinates.η / 2
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4456064 secs=13 run=014-CLRNegativeOrder

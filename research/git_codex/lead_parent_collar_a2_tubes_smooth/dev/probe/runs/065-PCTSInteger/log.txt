@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSInteger.lean:23:66: error: unsolved goals
+δ ε τ s : ℝ
+q : Ambient
+he : q.1.re + s - (τ + s) = q.1.re - τ
+⊢ |q.1.im| < ε ∧ ‖q.2‖ < δ + ε ∧ |q.1.re - τ| < 1 / 4 ∧ q.1.im < 0 ↔
+    q ∈ {q | |q.1.im| < ε ∧ ‖q.2‖ < δ + ε ∧ |q.1.re - τ| < 1 / 4 ∧ q.1.im < 0}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_parent_collar_a2_tubes_smooth/dev/probe/PCTSInteger.lean:41:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if h : _a ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε then rawPoint C N _a h ⋯
+      else (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) (coreTorus sign k N (0, 0) ⋯)) =
+      if h : phaseReduce q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε then
+        rawPoint C N (phaseReduce q) h ⋯
+      else (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) (coreTorus sign k N (0, 0) ⋯)
+Error: Application type mismatch: The argument
+  pieceMap._proof_1 (phaseShift (↑z) q)
+has type
+  0 ≤ (phaseReduce (phaseShift (↑z) q)).1.re ∧ (phaseReduce (phaseShift (↑z) q)).1.re < 1
+but is expected to have type
+  0 ≤ _a.1.re ∧ _a.1.re < 1
+in the application
+  rawPoint C N _a h ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PieceParameters sign k
+N : ℕ
+z : ℤ
+q : Ambient
+⊢ (if h : phaseReduce (phaseShift (↑z) q) ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε then
+      rawPoint C N (phaseReduce (phaseShift (↑z) q)) h ⋯
+    else (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) (coreTorus sign k N (0, 0) ⋯)) =
+    if h : phaseReduce q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε then
+      rawPoint C N (phaseReduce q) h ⋯
+    else (CoreFramedTubeBridge.explicitAttachMap sign (fun x => N) k) (coreTorus sign k N (0, 0) ⋯)
+
+exit=1 killed=None peak_rss_kb=4140400 secs=10 run=065-PCTSInteger

@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRPolarInverse.lean:79:4: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+C : PCA2.PieceParameters sign k
+j : Bool
+q : ℂ × ℂ
+hq : q ∈ parentSide (ExplicitFiniteGeneratorTubes.radius sign k) C.ε
+hs : sign k = true
+hD : 0 ≤ -q.1.im
+hh : -q.1.im < C.ε
+a✝ : 1 / 8 ≤ -q.1.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRPolarInverse.lean:88:22: error: Application type mismatch: The argument
+  ht
+has type
+  |(collarBase true (regDepth C.lam (-q.1.im) q.2)
+              ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true)
+                    (BoundaryPeriodicLocal.rightParameter true))
+                  (2 * q.1.re),
+                q.2.re)).2 +
+          (1 -
+              smoothWeight (regDepth C.lam (-q.1.im) q.2)
+                (collarBase true (regDepth C.lam (-q.1.im) q.2)
+                    ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true)
+                          (BoundaryPeriodicLocal.rightParameter true))
+                        (2 * q.1.re),
+                      q.2.re)).1) *
+            q.2.im -
+        Real.pi| <
+    Real.pi
+but is expected to have type
+  |q.2.im -
+          (smoothWeight (regDepth C.lam (-q.1.im) q.2)
+                (collarBase true (regDepth C.lam (-q.1.im) q.2)
+                    ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true)
+                          (BoundaryPeriodicLocal.rightParameter true))
+                        (2 * q.1.re),
+                      q.2.re)).1 *
+              q.2.im +
+            -(collarBase true (regDepth C.lam (-q.1.im) q.2)
+                  ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true)
+                        (BoundaryPeriodicLocal.rightParameter true))
+                      (2 * q.1.re),
+                    q.2.re)).2) -
+        Real.pi| <
+    Real.pi
+in the application
+  ⟨ha, ht⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRPolarInverse.lean:86:35: warning: This simp argument is unused:
+  PCA2.regBase
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jLocalR, jTheta, PCA2.localArgCenter, collarCoordR, toCollar, collarAngle, epsilon, phaseConstant,
+    σ] at ha ht ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRPolarInverse.lean:87:38: warning: This simp argument is unused:
+  σ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jLocalR, jTheta, PCA2.regBase, PCA2.localArgCenter, collarCoordR, toCollar, collarAngle, epsilon,
+    phaseConstant] at ha ht ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4397808 secs=15 run=018-CLRPolarInverse

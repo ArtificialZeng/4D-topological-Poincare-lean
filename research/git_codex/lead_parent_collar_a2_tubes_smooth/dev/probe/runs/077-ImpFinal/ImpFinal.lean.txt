@@ -1,0 +1,10 @@
+import PCTSMain4
+import PCEGlue
+import PCJJunctionSmall4
+import PCA2Certified
+import OGIMain
+open Poincare4D.ParentCollarLead
+#check @junctionSmallTarget_holds
+#check @PCE.embProduced_of_inj
+#check @pcollA2CertifiedTargetR2_of_junctionSmall
+#check @PCA2.outsideGammaInjective_holds

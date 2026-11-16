@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRLowering.lean:82:17: error(lean.unknownIdentifier): Unknown identifier `abs_add`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRLowering.lean:86:6: error: Application type mismatch: The argument
+  add_le_add_left
+    (mul_le_mul_of_nonneg_left ht
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)) (Eq.refl true)))
+    |W - W'|
+has type
+  3 * |β - s - (β' - s')| + |W - W'| ≤ 3 * (|β - β'| + |s - s'|) + |W - W'|
+but is expected to have type
+  |W - W'| + 3 * |β - s - (β' - s')| ≤ ?m.1056
+in the application
+  LE.le.trans (graph_joint_lip hW0 hW0' (β - s) (β' - s'))
+    (add_le_add_left
+      (mul_le_mul_of_nonneg_left ht
+        (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)) (Eq.refl true)))
+      |W - W'|)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_a2_cone_local/dev/probe/CLRLowering.lean:62:84: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jLocalR2, jLocalR, Bool.false_eq_true, ite_false, ite_true, BoundaryPeriodicLocal.epsilon,
+    BoundaryPeriodicLocal.phaseConstant, neg_one_mul, mul_zero, add_zero] at hα
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4441856 secs=18 run=025-CLRLowering
+
