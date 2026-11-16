@@ -1,0 +1,12 @@
+@ARC.embeddedArcTarget_holds : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [CompleteSpace E] [Nontrivial E] [FiniteDimensional ℝ E], ARC.embeddedArcTarget E
+Module.nontrivial_of_finrank_pos.{u, v} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
+  [Nontrivial R] (h : 0 < Module.finrank R M) : Nontrivial M
+Module.finrank_pos_iff.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M]
+  [StrongRankCondition R] [Module.Finite R M] [IsDomain R] [Module.IsTorsionFree R M] :
+  0 < Module.finrank R M ↔ Nontrivial M
+FiniteDimensional.complete.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  [AddCommGroup E] [UniformSpace E] [T2Space E] [IsUniformAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E]
+  [FiniteDimensional 𝕜 E] : CompleteSpace E
+
+exit=0 killed=None peak_rss_kb=2683424 secs=3 run=025-ARCAPI3

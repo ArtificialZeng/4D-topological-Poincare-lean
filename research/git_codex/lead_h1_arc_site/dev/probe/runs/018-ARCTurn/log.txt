@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCTurn.lean:36:57: error: unsolved goals
+case e'_11
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : CompleteSpace E
+inst✝¹ : Nontrivial E
+inst✝ : FiniteDimensional ℝ E
+O : Set E
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+p q w : E
+hq : q ∈ O
+hqp : q ≠ p
+hw : w ≠ 0
+hopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (O \ {p})
+R : ℝ
+hR : R > 0
+hsub : ball q R ⊆ O \ {p}
+hr : 0 < R / 2
+ψ : ContDiffBump q := { rIn := R / 4, rOut := R / 2, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+ℓ : E →L[ℝ] ℝ := (‖w‖ ^ 2)⁻¹ • (innerSL ℝ) w
+hℓ : ℓ w = 1
+F : E → ℝ := fun z => ↑ψ z * ℓ (z - q)
+hFs : ContDiff ℝ ∞ F
+hFc : HasCompactSupport F
+L : NNReal
+hL : LipschitzWith L F
+hLp : 0 < ↑L + 1
+hFq : F q = 0
+hFnear : F =ᶠ[𝓝 q] fun z => ℓ (z - q)
+hlin : HasFDerivAt (⇑ℓ ∘ fun x => id x - q) (ℓ ∘SL ContinuousLinearMap.id ℝ E) q
+⊢ (fun z => ℓ (z - q)) = ⇑ℓ ∘ fun x => id x - q
+
+case e'_12
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : CompleteSpace E
+inst✝¹ : Nontrivial E
+inst✝ : FiniteDimensional ℝ E
+O : Set E
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+p q w : E
+hq : q ∈ O
+hqp : q ≠ p
+hw : w ≠ 0
+hopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (O \ {p})
+R : ℝ
+hR : R > 0
+hsub : ball q R ⊆ O \ {p}
+hr : 0 < R / 2
+ψ : ContDiffBump q := ⋯
+ℓ : E →L[ℝ] ℝ := ⋯
+hℓ : ℓ w = 1
+F : E → ℝ := ⋯
+hFs : ContDiff ℝ ∞ F
+hFc : HasCompactSupport F
+L : NNReal
+hL : LipschitzWith L F
+hLp : 0 < ↑L + 1
+hFq : F q = 0
+hFnear : F =ᶠ[𝓝 q] fun z => ℓ (z - q)
+hlin : HasFDerivAt (⇑ℓ ∘ fun x => id x - q) (ℓ ∘SL ContinuousLinearMap.id ℝ E) q
+e_8✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+he✝ : Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+⊢ ℓ = ℓ ∘SL ContinuousLinearMap.id ℝ E
+
+exit=1 killed=None peak_rss_kb=2715888 secs=3 run=018-ARCTurn
