@@ -1,68 +1,67 @@
-# GPL proof DAG — continuation 4, 2026-11-16
+# Continuation 5 DAG -- global existence remains OPEN
 
-Claude leads. All FIVE frozen GPL targets are now author-proved at their exact
-closed types. Original theorem INCOMPLETE; no complete native row-4 leaf closed.
-GPLRegular and GPLSupported remain unchanged as accepted by the lead.
+Claude leads. All five accepted chart-level GPL targets are unchanged.
+GPLGlobalStatements-001 freezes a NEW global target, not a proof of it.
 
-```text
-accepted GP-a / GPLAvoidance → translationAvoidanceTarget_holds
-                          └→ freeLoopAvoidanceTarget_holds
-accepted GPLSupported → supportedAvoidanceTarget_holds
-                     └→ loopAvoidanceTarget_holds
+```
+accepted GPLDisk/GPLSupported/GPLRegular
+  |
+  +-- GPLStable [PROVED, COMPILED]
+  |    compact_incidence_margin -> determinant_modulus
+  |    -> compact_operator_stability -> c1_sheet_stability
+  |    (all pairs; NEW incidences protected)
+  |
+  +-- GPLGlobalLift [PROVED, COMPILED]
+  |    support in range(into) -> range invariance -> native homeomorphism of X
+  |    (one move, not yet a jointly smooth global family)
+  |
+  +-- GPLGlobalStatements [FROZEN, COMPILED]
+  |    finite oriented atlas, compatible proper metric
+  |    compact incidence windows, finite actual source chart pieces
+  |    explicit off-window separation and prepared protected set
+  |
+  +-- G1 general chart pasting / joint smoothness [OPEN]
+       -> G2 native ImmersedSurface transport, same source [OPEN]
+       -> G3 updated coordinate extensions and C1 budgets [OPEN]
+       -> G4 finite induction and composed smallness [OPEN]
+       -> G5 native finite ledger [bridge assigned by lead to DeepSeek]
+       -> globalDiskTransversalityTarget [OPEN]
 
-Mathlib compact/open separation + smooth Urysohn
-    └─ GPLBump.exists_relative_cutoff [COMPILED]
-         ψ=1 on compact bad image, 0≤ψ≤1, compact support disjoint F
-
-Mathlib equal-dimension Sard (Jacobian) restricted to differentiability locus
-    └─ GPLDiskRegular.exists_small_regular_on [COMPILED]
-         Q(z,w) = β(z)⁻¹ • (g(w)−f(z)), Ω={β≠0}
-         └─ cutoff_difference_derivative at an incidence [COMPILED]
-              D(g−f_v) = β • DQ
-Fermat at a zero of nonnegative β → movedSheet_derivative_at_zero [COMPILED]
-    └─ exists_small_cutoff_transverse [COMPILED]
-         one arbitrarily small v; handles ALL cutoff transitions
-
-relative cutoff + accepted native_supported_isotopy
-    └─ SmallIsotopy H (tsupport ψ) ε + Disjoint (tsupport ψ) F + FixesNear H F
-cutoff transversality + sheetTransverse_iff_difference_det
-    └─ accepted finite_regular_fiber on compact disk×disk
-         └─ GPLDisk.diskTransversalityTarget_holds [COMPILED, EXACT FROZEN TYPE]
-              └─ GPLAudit3: all five exact frozen targets [see receipt]
+GPLGlobalSanity [COMPILED]: full Problem + full Result for coordinate planes,
+plus a rejected unprepared relative variant. This is not the global theorem.
 ```
 
-## Route and scope
+## Sizes and bounded-prover suitability
 
-PLAN4.md records why the quantitative C¹-stability module GPLStable is not
-needed. Localized Sard treats every nonzero cutoff value directly; Fermat
-treats zeros. There is no assumed positive minimum, determinant modulus or
-C¹-perturbation bound. This replaces the proposed transition-region estimate
-without changing the target. The sole smallness threshold needed for the
-ambient family is the accepted norm(v)<1/(L+1), together with norm(v)<ε.
-No new definition of transverse incidence or immersion replaces R34.
-
-## Original consumers: which local obstacle is removed
-
-| Leaf | Proved GPL input now available | What remains for the native leaf |
+| Node | Status | Size / suitability |
 |---|---|---|
-| A9.4 a9Target | Relative disk/surface finite transversality, fixing a neighbourhood of the protected surgery circles; supported arc avoidance | Smooth actual cap/seam maps and common chart inputs; paired cap incidences with opposite signs and prescribed group labels. Coordinate finite incidence must be packaged in native R34 records. |
-| B4a lemma31MovesTarget | Relative immersed-disk perturbation can preserve a prepared Whitney boundary collar and be transverse to the obstacle; supported clearing arcs | Produce the immersed Whitney filling with prescribed normal/framing data; actual move-model charts, Casson/Whitney moves, and diagonal duals. |
-| B4b geometricDualNegligibleTarget | Based-relative local loop avoidance for surjectivity, and relative disk general position with finite incidence for the kernel argument | Smooth/immerse the original continuous null homotopy relative its boundary, produce native chart pieces, globalize, generate the kernel by meridians, and tube into geometric duals. No global π₁ theorem is proved here. |
-| B8c collarCorrectionTarget | Same relative disk and loop/arc statements, now with all prepared protected sets allowed in a chart | Native collar maps and support localization; compatibility with BOTH end circles, prior annuli and duals; sequential geometric construction and diagonalization. |
-| B9 triangularStageTarget | Relative disk general position, finite sheet-pair incidence, and supported Norman-arc avoidance | Gluing and smoothing actual disks, chart/normal data, Norman operations, word cancellations, framing/Euler classes and neighbourhood assembly. |
-| B10/B10′ addendum targets | Reusable relative disk/loop/arc chart statements in the chosen exterior | Native Theorem 3.2/Addendum induction, chart pieces, finite-cover control and transfer of negligibility to the original carrier. |
+| Positive all-pair score margin and half-margin test | proved in GPLStable | Mathlib level |
+| Determinant modulus on explicit radius R+1 operator ball | proved | Mathlib level; quantified modulus, not a claimed polynomial formula |
+| Actual C1 sheet adapter with fixed second sheet | proved | full reference derivative bound required |
+| Support/range invariance and one native lift | proved in GPLGlobalLift | topology level |
+| G1 chart-family pasting | OPEN | multiple bounded modules; both joint smooth directions and compact support |
+| G2 native immersion transport | OPEN | 100-250 lines estimated AFTER coordinate inverse identities; rank helper in REPORT |
+| G3 compact pair refinement, extensions and C1 bounds | OPEN | no defensible single-module estimate; geometric integration |
+| G4 finite induction/composition | OPEN | 150-300 lines estimated AFTER real G1-G3 suppliers |
+| G5 finiteIntersections_of_finite_incidence | assigned by lead | untouched; no duplicate generic proof |
 
-The shared coordinate existence obstacle is removed. General multi-chart
-consumer application, continuous-to-immersed disk production and the original
-row-4 geometry remain explicit obligations. No new dispatch or priority change.
+## Exact row-4 consumers
 
-## Bounded successor suitable for a weaker prover
+| Leaf | Intended global input | Current proved input and remaining geometry |
+|---|---|---|
+| A9.4 a9Target / Row3WhitneyDual.intersections | compact surgery sphere in SAME complement, same source charts and native ledger | coordinate GP and stability proved; G1-G4 and atlas/window/buffer producers OPEN; paired signs and group labels separate |
+| B4a lemma31MovesTarget | relative filling/dual GP with track in X and proper cores | one-move native lift proved; whole cores are noncompact; shared Whitney boundary arcs require regular-interior/collar windows or a relative ledger; not MovedCores or diagonalization |
+| B8c collarCorrectionTarget | native annular/dual GP fixing BOTH end collars and earlier geometry | input/output contract now explicit; native collars, G1-G4 and sequential dual construction OPEN |
 
-REPORT.md gives an exact self-contained statement constructing
-R34.FiniteIntersections from a finite set of actual incidence pairs and
-pointwise R34.TransverseAt data, with enumeration hints (estimated 40–70 lines).
-It is an available bounded bridge, not a new assumption or a proof claim.
-All new source sizes and official receipts are in VERIFICATION3.json.
+No complete row-4 leaf is closed. Compact-source callers can use window=univ;
+noncompact callers must supply compact windows and their positive buffer.
+Properness or original geometry is not silently assumed from the word finite.
 
-Historical DAGs are preserved as PROOF_DAG.initial.md and
-PROOF_DAG.continuation3.md. Their earlier OPEN disk status is superseded here.
+Two important route cautions:
+
+1. Freezing previous IMAGE pieces is invalid if another source branch at the
+same image is still tangent. Use branchwise C1 stability while allowing movement.
+2. IntersectionAmbient.into is only an embedding. Support must stay in a regular
+open subset of its range, and the move must be lifted to the original X.
+
+The previous DAG is preserved as PROOF_DAG.continuation4.md.

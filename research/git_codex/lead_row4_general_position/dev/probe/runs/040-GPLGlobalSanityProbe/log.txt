@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:34:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ambient.Space 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ambient.Space
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:35:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace ambient.Space
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:43:35: error: Application type mismatch: The argument
+  hasFDerivAt_const z 0
+has type
+  HasFDerivAt (fun x => z) 0 0
+but is expected to have type
+  HasFDerivAt (fun x => 0) 0 z
+in the application
+  HasFDerivAt.prodMk (hasFDerivAt_id z) (hasFDerivAt_const z 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:46:46: error: Application type mismatch: The argument
+  hasFDerivAt_id z
+has type
+  HasFDerivAt id (ContinuousLinearMap.id ?m.48 ℂ) z
+but is expected to have type
+  HasFDerivAt ?m.46 ?m.47 0
+in the application
+  HasFDerivAt.prodMk (hasFDerivAt_const z 0) (hasFDerivAt_id z)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:86:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin geo.atlas.count) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin geo.atlas.count
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:112:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin geo.atlas.count) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin geo.atlas.count
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:140:12: error: Type mismatch
+  Fin.elim0
+has type
+  Fin 0 → ?m.25
+but is expected to have type
+  ∀ (i j : Fin 0), rightMap i.elim0 = rightMap j.elim0 → i = j
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:157:4: error: 'change' tactic failed, pattern
+  1 / 2 ≤ @dist (ℂ × ℂ) (@PseudoMetricSpace.toDist (ℂ × ℂ) Prod.pseudoMetricSpaceMax) (a, 0) (0, b)
+is not definitionally equal to target
+  1 / 2 ≤
+    @dist ambient.Space (@PseudoMetricSpace.toDist ambient.Space geo.metric.toPseudoMetricSpace)
+      (ambient.into (leftMap a)) (ambient.into (rightMap b))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:173:4: error: Tactic `rfl` failed: The left-hand side
+  (ContinuousLinearMap.inl ℝ ℂ ℂ) p.1 + (ContinuousLinearMap.inr ℝ ℂ ℂ) p.2
+is not definitionally equal to the right-hand side
+  p
+
+p : FourSpace
+⊢ (ContinuousLinearMap.inl ℝ ℂ ℂ) p.1 + (ContinuousLinearMap.inr ℝ ℂ ℂ) p.2 = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:213:23: error(lean.unknownIdentifier): Unknown identifier `disjoint_empty_left`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_row4_general_position/dev/probe/GPLGlobalSanityProbe.lean:216:25: error: 'change' tactic failed, pattern
+  0 < min 1 (1 / 2 / 2) ∧ 0 < min 1 (1 / 2 / 2)
+is not definitionally equal to target
+  dist ((Homeomorph.refl E) x) x < min 1 (problem.buffer / 2) ∧
+    dist ((Homeomorph.refl E).symm x) x < min 1 (problem.buffer / 2)
+
+exit=1 killed=None peak_rss_kb=4136160 secs=10 run=040-GPLGlobalSanityProbe

@@ -1,187 +1,194 @@
-# GPL continuation 4 report — 2026-11-16
+# Continuation 5 report -- PARTIAL; global induction OPEN
 
-Claude leads. The exact frozen goal is now author-proved:
+2026-11-16. Claude leads. AcceptGPLDisk (94d59bdb6f, supplied by the lead)
+accepted the exact chart disk theorem. Every previous exit-0 source/object and
+freeze is preserved. No native row-4 leaf or original theorem is closed.
 
-`diskTransversalityTarget_holds : diskTransversalityTarget`
+## Delivered and not delivered
 
-GPLDisk-001 exit 0. No extra hypothesis, frozen statement change, new axiom,
-or edit of an earlier exit-0 module was made. All five frozen GPL targets
-now have proofs. Original native row-4 consumers and the original theorem
-remain INCOMPLETE; this report does not claim a new lead acceptance gate.
+1. PLAN5.md and GPLGlobalStatements.lean freeze the native global requirement;
+   official GPLGlobalStatements-001 exit 0 and STATEMENT_FREEZE_GLOBAL.sha256.
+   A full coordinate-plane Problem AND Result are compiled in GPLGlobalSanity.
+2. GPLStable proves compact C1 stability, including NEW incidences.
+   GPLGlobalLift derives a native X-homeomorphism lift from a supported ambient
+   homeomorphism. General chart pasting, native immersion transport, updated
+   chart extensions and the finite-cover induction were NOT completed.
+3. GPLAudit4, this report, the DAG and handoff distinguish the proved components
+   from the OPEN globalDiskTransversalityTarget. No desired one-step producer
+   or successful terminal immersion was added as an input assumption.
 
-## Checked definitions and route
+## Framework findings and frozen contract
 
-The construction supplies SmallIsotopy literally: one compact K, both jointly
-smooth families, identity for every t≤0, stationarity for t≥1, fixation outside
-K in both directions, and strict all-time forward/inverse ε displacement.
-K is disjoint from F. Its open complement is the fixed neighbourhood required
-by FixesNear. SheetTransverse is the unchanged nonzero real determinant of
-the SAME derivative coprod; no replacement notion of transversality is used.
-NormalOnDisk and all the original smoothness, immersion, boundary and prepared
-neighbourhood hypotheses stay verbatim in the target. The extra rank/normal
-hypotheses are not needed by the perturbation argument; they were not removed
-from its exact frozen type. Fixing a neighbourhood of F automatically fixes
-the required disk-boundary image contained in F.
+IntersectionAmbient.into is an embedding, not a surjection or an open map.
+ImmersedSurface is smooth/rank-two only on source.regular. FiniteIntersections
+counts ALL parameter pairs and requires both parameters regular. MovedCores
+also needs proper NONCOMPACT cores and compact SOURCE support, while A9 needs
+native sphere/core ledgers and then Whitney-paired signs and labels.
 
-PLAN4.md was absent locally on restart. It now records the checked proof route.
-The proposed C¹-stability/positive-minimum step can be bypassed by applying
-localized equal-dimension Sard directly to the cutoff-normalized difference.
-Thus no GPLStable module or quantitative stability constant is assumed,
-claimed proved, or left as an obligation of this proof. No clause of the
-frozen target was found false or in need of correction.
+A closed Whitney disk sharing boundary arcs with an obstacle has infinitely
+many boundary incidence pairs. A whole-source FiniteIntersections conclusion
+is false there. Use its regular interior with a compact incidence window and
+prepared normal collar, or an explicit relative ledger. This global contract
+does not silently supply either from a continuous null homotopy.
 
-## 1. Relative bump — GPLBump
+The new global target keeps the original M,f,g and native S,T. Ordinary inputs:
 
-Set A=(f '' disk)\U, where U is the given prepared open neighbourhood of F.
-A is compact and disjoint from closed F. Native Mathlib compact/open separation
-gives an open V with A⊆V, compact closure(V)⊆Fᶜ. Smooth Urysohn gives a smooth
-0≤ψ≤1, equal to 1 on A, with support exactly V. Hence tsupport ψ=closure(V)
-is compact and disjoint F. This is `exists_relative_cutoff`. It supplies
-`ActualSupportedTranslation.Cutoff ψ A Fᶜ` and the literal support-disjointness.
-The proof needs ψ=1 on A, not equality on a larger neighbourhood of A. It does
-fix a whole neighbourhood of F since its closed support is disjoint F.
+- finite anchors cover the original regular ambient atlas;
+- a proper metric has EXACTLY M.topology;
+- each surface has a compact regular incidence window, finitely many compact
+  source-chart pieces whose interiors cover it, and global smooth coordinate
+  extensions agreeing on specified open parameter neighbourhoods inside the
+  original source and ambient charts;
+- a positive buffer separates every pair outside either window;
+- the fixed native surface has normal crossings;
+- a closed protected set has a prepared native TransverseAt neighbourhood;
+- an open movable region is inside the regular locus AND range M.into, and
+  every unprotected f image lies in that region.
 
-## 2. Transition values — GPLDiskRegular
+A compact source can take its window to be univ. For a noncompact source, the
+buffer/window producer is explicit; properness alone is not substituted for
+it without proof. This is a SUFFICIENT geometric package, not a claim of
+logical minimality or that original row-4 towers already supply the inputs.
 
-Put β(z)=ψ(f(z)), f_v(z)=f(z)+β(z)•v, and
+Outputs include actual ambient homeomorphisms, both joint continuity and joint
+smoothness in EVERY original chart pair, initial identity and terminal
+stationarity; a compact common support in the movable region disjoint from F;
+a fixed open neighbourhood of F; and forward/inverse ambient displacement
+<min(epsilon,buffer/2) at every real time. Chart smallness means every moved
+point has a finite-atlas chart containing BOTH endpoints with coordinate
+displacement <epsilon. Stationary points have zero displacement. No metric
+across a chart edge is used. An actual jointly continuous native lift family,
+terminal ImmersedSurface with SAME source charts, and native FiniteIntersections
+are OUTPUTS, never input certificates.
 
-`Q(z,w) = β(z)⁻¹ • (g(w)−f(z))`.
+## Proved C1 stability
 
-`exists_small_regular_on` applies Mathlib's equal-dimension Jacobian/Sard
-theorem to the critical set INSIDE the differentiability locus Ω={β≠0}.
-It gives an arbitrarily small v which is regular at every preimage in Ω.
-Q is not assumed smooth across β=0; no such extension is required or used.
-The critical image is Haar-null, while every positive-radius ball has positive
-Haar measure. The canonical basis Haar measure is the same chartHaar used in
-accepted GPLRegular.
+compact_incidence_margin obtains m>0 with
 
-At an incidence f_v(z)=g(w) with β(z)≠0, Q(z,w)=v. Differentiating
-β•Q=g−f gives the exact operator identity
+    m <= max(norm(d(p)), abs(det(L(p))))
 
-`D(g−f_v) = β(z) • DQ`.
+on a compact set C of ALL reference pairs. A new incidence is nondegenerate
+if value error <m/2 and determinant error <m/2. stable_new_incidence proves this
+without restricting C to the old zero set, so NEW pairs are controlled.
 
-The complete identity is proved in `cutoff_difference_derivative`. Since
-β(z)≠0 and DQ is invertible, D(g−f_v) is injective. The change of variables
-(u,w)↦(−u,w) relates this derivative to the sheet-derivative coprod, giving
-`SheetTransverse f_v g z w`. The sign change affects no rank assertion.
-The equivalence is `sheetTransverse_iff_difference_det`.
+The full reference operator family has a bound R>0. determinant_modulus gives
+delta>0, delta<=1, so norm(L)<=R and norm(L'-L)<delta imply determinant error
+<m/2. It uses uniform continuity on the explicit operator ball of radius R+1.
+This is a quantified compact modulus, not a claimed closed-form polynomial
+Lipschitz estimate. compact_operator_stability assembles the estimate.
 
-At β(z)=0, nonnegativity implies Dβ(z)=0 by Fermat's theorem at a local minimum.
-Thus f_v(z)=f(z) and Df_v(z)=Df(z), formally
-`movedSheet_derivative_at_zero`. Since ψ=1 on A, β(z)=0 implies f(z)∈U for
-z∈disk. The ORIGINAL prepared-neighbourhood hypothesis supplies the required
-transversality there. No quantitative C¹-closeness estimate is needed.
+coprod_variation_le bounds the change of a coprod with fixed second sheet by
+the change of Df. c1_sheet_stability therefore gives the actual sheet statement:
+uniform value error <m/2 and derivative error <delta preserve transversality
+for every new incidence in C. It returns m,R,delta and all reference bounds.
 
-`exists_small_cutoff_transverse` combines these two cases on arbitrary
-specified parameter sets. It has no assumed successful perturbation or
-positive stability margin, and treats every transition value 0<β<1 by Sard.
+The bound must include Df, not just Dg. At the origin take f columns
+M*e1,(1/M)*e2 and fixed g columns e3,e4. The determinant is 1 and norm(Dg)=1.
+Rotating the small second column to (1/M)*e3 changes Df by at most 2/M, keeps
+f immersed and destroys transversality. Thus a tolerance depending only on
+m=1 and the Dg bound cannot be uniform as M grows. The proved theorem uses R.
 
-## 3. Ambient isotopy and finiteness — GPLDisk
+## Native lift and nonvacuous sanity
 
-Accepted GPLSupported supplies the genuine ambient family
-`H(t,x)=x+ψ(x)•(smoothTransition(t)•v)`. A global Lipschitz constant L for ψ
-is supplied by smoothness and compact support. Choose the regular vector with
-`norm(v)<min ε (1/(L+1))`; this meets the accepted explicit invertibility bound.
-The terminal composition H(1)∘f is IDENTICALLY f_v on the whole parameter plane.
+invariant_of_fixed_compl proves that a homeomorphism fixing K's complement
+preserves every V containing K. exists_native_lift applies this to range M.into
+and uses M.embedding.toHomeomorph to produce an actual X-homeomorphism and
+commuting marking. This is one move; it is not the full joint smooth family.
 
-Take K=tsupport ψ. Accepted `fixed_off_bump` and native_supported_isotopy give
-the literal SmallIsotopy H K ε. K∩F=∅ and F⊆Kᶜ; Kᶜ is the open neighbourhood
-fixed at every real time, in both directions.
+GPLGlobalSanity constructs the original flat R34 atlas on C x C, its compatible
+proper metric, coordinate-plane maps z -> (z,0) and w -> (0,w), native
+immersions, zero normal self-crossings, compact unit incidence windows with
+radius-2 chart pieces, buffer 1/2 and empty protected set. It supplies a full
+Result using the identity family and an explicit ONE-pair native ledger at the
+origin. This witnesses the full frozen input/output data, not just an empty
+source. It does not prove the quantified global target. The ledger is concrete;
+the generic bridge assigned to DeepSeek was neither proved nor duplicated.
 
-The difference g(w)−f_v(z) is globally C¹. Every zero on disk×disk has nonzero
-derivative determinant, by the proven sheet/difference equivalence.
-Accepted `finite_regular_fiber` applies on this compact parameter product.
-Its proof isolates fiber points by the inverse function theorem and uses
-compactness plus discreteness. The resulting finite set contains ALL
-parameter pairs from the exact target, including boundary pairs. No finite
-incidence enumeration or intersection count was assumed.
+The compiled false-variant lemmas show coincident planes are not transverse
+and a family fixing every ambient point cannot repair them. This rejects an
+unprepared relative claim. A full compact-window obstruction can also be
+argued using f(z)=(z,z^2), g(w)=(w,0), F=the entire ambient. There is one tangent
+incidence at zero, and radius-2 parameter windows admit buffer 1: if |z|>=1,
+the second coordinate gives distance >=1; if |z|<1 and |w|>2, the first gives
+distance >1. Support disjoint from the whole ambient is empty, so the move is
+identity. The prepared-neighbourhood premise is precisely what fails. The
+actual frozen target RETAINS it. Dropping a smallness requirement is not
+claimed to make existence false.
 
-## Original consumers and residual work
+## Exact unresolved global proof and stopping point
 
-The coordinate relative disk existence layer is now available alongside the
-accepted supported arc/based-loop results. PROOF_DAG.md maps them to A9.4, B4a,
-B4b, B8c, B9 and B10/B10′. No whole native row-4 leaf is claimed closed.
-Original chart-piece producers, continuous-to-smooth/immersed filling disks,
-finite-cover compatibility, actual R34 records, Whitney boundary-normal and
-framing inputs, paired cap/sign/group labels, Norman moves, negligibility and
-the original row-4 assembly remain separate original obligations.
+The finite induction remains OPEN. A step still needs a general ambient-chart
+extension of a local compactly supported family, jointly smooth in both
+directions across chart boundaries, its joint native lift, and native
+ImmersedSurface transport. It must refine compact pair covers, update actual
+coordinate extensions after earlier moves, and bound the pasted coordinate
+C1 error below every previous delta. Finally it must compose the moves with
+all-time metric/chart/time budgets. The separate native enumeration bridge
+is assigned by the lead. No current imported theorem supplies this entire
+package for arbitrary IntersectionAmbient; the old kinky-handle chart
+extension is for a particular quotient.
 
-## Self-contained weaker-prover bridge (40–70 lines estimated)
+This is uncompleted mathematical/proof-engineering work, not a missing import
+or an impossibility theorem. No global existence proof is claimed. The run
+stops with a concrete frozen endpoint and proved stability/lift components.
+Protecting whole previous IMAGE pieces would not replace this work: at a
+self-intersection another source branch at that image may still be tangent,
+so the chart theorem's prepared-set hypothesis would fail. Allow small moves
+and apply branchwise C1 stability instead.
 
-This is an exact suggested bounded lemma, NOT an additional assumption of
-GPLDisk and NOT claimed proved here. It would turn native finite incidence
-data into the original R34 enumeration record:
+## A self-contained weaker-prover helper (40-70 lines estimated)
+
+Exact proposed rank-transport statement, not assumed or proved here:
 
 ```lean
-open Poincare4D.Thm51Rows34.R2
-
-theorem finiteIntersections_of_finite_incidence
-    {X A B : Type*} [TopologicalSpace X]
-    [TopologicalSpace A] [TopologicalSpace B]
-    {M : IntersectionAmbient X} {f : C(A, X)} {g : C(B, X)}
-    (F : ImmersedSurface M f) (G : ImmersedSurface M g)
-    (hfin : {p : A × B | f p.1 = g p.2}.Finite)
-    (htr : ∀ a b, f a = g b → TransverseAt F G a b) :
-    Nonempty (FiniteIntersections F G)
+theorem injective_fderiv_comp_of_local_left_inverse
+    {f : Complex -> Poincare4D.GPL.E}
+    {h k : Poincare4D.GPL.E -> Poincare4D.GPL.E} {z : Complex}
+    (hf : DifferentiableAt Real f z)
+    (hh : DifferentiableAt Real h (f z))
+    (hk : DifferentiableAt Real k (h (f z)))
+    (hinv : Filter.EventuallyEq (nhds (f z)) (fun y => k (h y)) id)
+    (hrank : Function.Injective (fderiv Real f z)) :
+    Function.Injective (fderiv Real (fun x => h (f x)) z)
 ```
 
-Hints: let S be the subtype of the finite incidence set; give S its Fintype
-from hfin, and use an equivalence S≃Fin(Fintype.card S). The inverse enumerates
-the first/second coordinates. Apply htr to each subtype property. For complete,
-map (a,b) with its incidence proof into Fin; uniqueness is injectivity of the
-equivalence plus subtype extensionality. Empty incidence sets need no separate
-assumption. This is finite-type/enumeration work, with no new geometry.
-No weaker prover or agent was launched and no new allocation was made.
-
-## Boundaries and provenance
-
-All new Lean is in GPLBump, GPLDiskRegular, GPLDisk and GPLAudit3.
-All earlier exit-0 Lean sources and their objects are unchanged. The original
-GPLStatements and STATEMENT_FREEZE.sha256 are unchanged. No GP-b imports,
-object copies, environment edits, dependency rebuilds, network, agents, Git
-mutations or writes outside the authorized directory. All Lean execution used
-the supplied probe/build wrappers under the original 240-second/8-GiB caps.
-The native cutoff, Jacobian, Fermat, inverse/implicit-function and compact-fiber
-results are reused with their explicit hypotheses. This is proof engineering
-over known Mathlib/project mathematics, not a mathematical novelty claim.
-
-REPORT.initial.md and REPORT.continuation3.md preserve the earlier reports.
-The earlier OPEN status for the frozen disk statement is superseded here.
+Hints: EventuallyEq.fderiv_eq and chain rules give Dk o Dh = id at f(z).
+Dh is injective, hence its composition with Df is injective. Rewrite function
+composition lambdas before applying derivative equalities. This helps native
+immersion transport; it is NOT the DeepSeek enumeration bridge. No dispatch
+or sub-agent was started.
 
 ## Verification
 
 | New module | Official receipt | Exit | Failed official attempts |
 |---|---|---|---|
-| GPLBump | build/GPLBump-001.json | 0 | 0 |
-| GPLDiskRegular | build/GPLDiskRegular-001.json | 0 | 0 |
-| GPLDisk | build/GPLDisk-001.json | 0 | 0 |
-| GPLAudit3 | build/GPLAudit3-001.json | 0 | 0 |
+| GPLGlobalStatements | build/GPLGlobalStatements-001.json | 0 | 0 |
+| GPLStable | build/GPLStable-001.json | 0 | 0 |
+| GPLGlobalLift | build/GPLGlobalLift-001.json | 0 | 0 |
+| GPLGlobalSanity | build/GPLGlobalSanity-001.json | 0 | 0 |
+| GPLAudit4 | build/GPLAudit4-001.json | 0 | 0 |
 
-Successful probes preceded the official builds: 026 (bump), 030 (normalized
-regularity), 032 (exact target) and 033 (audit). Earlier probe failures were
-Lean API/elaboration fixes and spent no official strikes; a deprecated name
-was removed before the official regularity build. All official logs are
-warning-free, with no watchdog kills. All new modules are now immutable.
+Each official build followed a successful probe: 037/039/043/044/045
+respectively. Probe failures were source API/elaboration debugging and spent
+no official strikes. All official builds have no warnings or watchdog kills.
+Every module is <=300 lines: 142/137/39/246/95 respectively.
 
-GPLAudit3 kernel-checks ALL FIVE exact frozen target types. It follows every
-owned declaration in GPLStatements, GPLAvoidance, GPLSanity, accepted
-GPLRegular, accepted GPLSupported, GPLSupportedSanity, GPLBump, GPLDiskRegular
-and GPLDisk, including generated/private names. It traverses types, opaque
-proof values, constructors and recursor rules; rejects owned axioms, forbidden
-safety modes and implementation overrides; throws on a nonstandard axiom or
-unknown closure constant; and rejects forbidden GP-b modules in the full
-import header. Result: **101 owned declarations**, **49,981 closure constants**,
-only **propext, Quot.sound, Classical.choice**. This is an author kernel/closure
-audit, not independent semantic acceptance by the lead.
+The throwing GPLAudit4 covers all previous proof modules plus the new global
+statement, stability, lift and sanity modules, including private/generated
+constants. It walks types, opaque values, constructors and recursor rules;
+rejects owned axioms, forbidden safety modes and implementation overrides;
+and throws on a nonstandard axiom or forbidden GP-b import. All five chart
+targets are kernel-checked, the concrete native sanity Result is checked,
+and the general global target is explicitly marked OPEN. Result: 365 owned
+declarations, 50,853 closure constants, only Classical.choice/propext/Quot.sound.
+This is an author kernel/closure audit, not independent lead acceptance.
 
-VERIFICATION3.json checks current source, snapshots, receipts, log hashes and
-object hashes for all four new modules. It verifies every earlier exit-0
-source/object recorded by both preceding manifests unchanged, including the
-lead-accepted modules. Statement freeze, environment and wrappers match the
-original hashes. New source sizes: GPLBump 28, GPLDiskRegular 162, GPLDisk 78,
-GPLAudit3 84 lines; total 352 including the audit, 268 in proof modules.
-The exact target proof itself is a single 78-line module.
+VERIFICATION4.json verifies prior exit-0 sources/objects unchanged, both
+statement freezes, current sources/snapshots/logs/objects/receipts, original
+environment and wrapper hashes. No network, agents, Git mutations, installs,
+object copies, dependency rebuilds, environment edits or writes outside this
+scope. Previous report and DAG are preserved with continuation4 suffixes.
 
-Continuation-4 goal and local deliverables are complete, ready for the lead's
-review. No work remains running. The native original row-4 applications and
-the original theorem remain incomplete as detailed above.
+The run stops with the global induction incomplete and its exact remaining
+suppliers identified above. No further work is running. The generic incidence
+bridge assigned to DeepSeek was not proved or duplicated.

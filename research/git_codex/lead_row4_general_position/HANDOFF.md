@@ -1,3 +1,118 @@
+# FINAL -- continuation 5, 2026-11-16
+
+Status: PARTIAL DELIVERY; global finite-cover existence remains OPEN.
+Claude leads. Original theorem INCOMPLETE; no native row-4 leaf closed.
+
+## Delivered
+1. PLAN5.md and exact global R34 specification in GPLGlobalStatements.
+   GPLGlobalStatements-001 exit 0; STATEMENT_FREEZE_GLOBAL.sha256 fixed.
+   Native moved immersion and finite ledger are OUTPUTS, not hypotheses.
+2. GPLStable-001 exit 0: compact all-pair margin, determinant modulus and
+   actual C1 sheet stability controlling NEW incidences.
+3. GPLGlobalLift-001 exit 0: support in range(into) gives range invariance and
+   an actual native homeomorphism of the SAME X for one ambient move.
+4. GPLGlobalSanity-001 exit 0: full Problem and Result for coordinate planes,
+   explicit one-pair native ledger, plus rejected unprepared relative variant.
+5. GPLAudit4-001 exit 0: 365 owned declarations, 50853 closure constants, std3.
+   All five chart targets checked; global target explicitly marked OPEN.
+All five new modules passed their first official attempt after successful
+probes, with no warnings/kills. Sizes: 142/137/39/246/95 lines, all <=300.
+
+## Precise incomplete step
+No proof of globalDiskTransversalityTarget was produced. Still required:
+G1 general ambient-chart family pasting with joint smoothness both ways;
+G2 native ImmersedSurface transport and same-source proof;
+G3 updated coordinate extensions/pair refinements and actual C1-error bounds;
+G4 finite induction/composed metric, chart and time budgets.
+The native finite-incidence enumeration bridge is assigned to DeepSeek and
+was neither proved nor duplicated. No successful local producer was assumed.
+This is unfinished mathematics/proof engineering, not a false-target claim
+or an environment-import failure. No further work remains running.
+
+## Framework and consumer cautions
+IntersectionAmbient.into is only an embedding. The frozen contract adds an
+open regular movable region inside its range and an OUTPUT native lift.
+Compact incidence windows, finite actual chart pieces and a positive
+separation buffer are explicit sufficient data. A compact source may use
+window=univ; noncompact cores need a real window/buffer producer.
+FiniteIntersections counts ALL pairs. A Whitney disk sharing boundary arcs
+cannot have a whole-source ledger; use regular-interior/collar data.
+Do not freeze previous ambient images just because one branch is transverse:
+another branch at a self-intersection can be tangent. Use C1 stability.
+The stability radius R must bound the full derivative coprod, not only Dg.
+
+## Evidence and preservation
+VERIFICATION4.json checks every earlier exit-0 source/object unchanged;
+original and global freezes, environment and wrappers match their hashes.
+No GP-b import, source/object copy, dependency rebuild, environment edit,
+network, agent, install, Git mutation or external write.
+All new exit-0 modules are now read-only. No independent acceptance claimed.
+REPORT.md lists a precise 40-70-line local rank-transport helper with hints;
+no new dispatch was made. PROOF_DAG.md maps the partial suppliers to
+A9.4/B4a/B8c and lists native obligations. Prior docs are preserved separately.
+
+---
+
+## Preserved historical ledger
+
+# Continuation 5 -- audit probe passed, partial delivery
+
+GPLGlobalSanity-001 official exit 0. GPLAudit4 probe 045 exit 0:
+365 owned declarations, closure 50853, standard three axioms only.
+GPLAudit4-001 launched. The gate explicitly marks the global target OPEN.
+The global statement, true/false sanity, C1 stability and one-move native lift
+are compiled; finite-cover existence remains unproved. No successful producer
+was assumed. Finishing report/DAG and hash verification before stopping.
+
+---
+
+# Continuation 5 — sanity probe and lift official complete
+
+GPLGlobalLift-001 exit 0. GPLGlobalSanity probe 044 exit 0; official
+GPLGlobalSanity-001 launched. The sanity supplies full ordinary Problem data
+and a full Result for two coordinate planes, not merely a vacuous target.
+It also rejects the relative variant fixing every ambient point while trying
+to repair coincident tangent planes. The generic DeepSeek bridge is untouched.
+Global existence remains OPEN; preparing explicit partial-delivery audit/report.
+
+---
+
+# Continuation 5 — stability officially proved, lift probe passed
+
+GPLStable-001 official exit 0 after probe 039. Includes actual C¹ sheet
+stability, uniform determinant modulus, and exclusion of NEW degenerate pairs.
+GPLGlobalLift probe 043 exit 0; GPLGlobalLift-001 launched. Derives range
+invariance and an actual native homeomorphism lift for one supported move.
+Global statement frozen at GPLGlobalStatements-001 exit 0.
+The coordinate-plane full Result sanity and false relative variant are in
+probe debugging; no official sanity attempt yet.
+Global finite-cover existence theorem remains OPEN: chart-pasting, updated
+coordinate extensions, native immersion transport and quantitative finite
+induction have not been proved. The DeepSeek enumeration bridge is untouched.
+
+---
+
+# Continuation 5 — global statement frozen
+
+GPLGlobalStatements-001 official exit 0 after probe 037.
+STATEMENT_FREEZE_GLOBAL.sha256 records the exact source; it is now read-only.
+The global target is OPEN. Its ordinary additional input data and exact chart
+smallness/native lift outputs are specified in PLAN5.md. No final immersion,
+successful local move or stability certificate is an input.
+Initial abstract margin/modulus stability probe passed; the actual C¹-sheet
+adapter is being checked before an official build. No official failed attempts.
+
+---
+
+# Continuation 5 ACTIVE — 2026-11-16
+
+Claude leads. AcceptGPLDisk (94d59bdb6f) accepted the chart disk theorem.
+All exit-0 modules and freezes remain read-only. No proof of the finiteIntersections_of_finite_incidence bridge: assigned to DeepSeek by the lead.
+Current task: specify global native R34 statement, attack stability including new incidences first, then bounded globalization where possible.
+No new builds yet; no network/agents/environment edits/object copies/Git mutations.
+
+---
+
 # FINAL — continuation 4, 2026-11-16
 
 Status: exact frozen disk goal AUTHOR-PROVED; ready for Claude's gate.
