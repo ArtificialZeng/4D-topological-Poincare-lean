@@ -1,0 +1,24 @@
+@H1.Handle.i3GeometryW : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → OriginalRealization U → Prop
+@H1.band : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → OriginalRealization U → ℕ → ℕ → Set ↑(W U)
+@H1.level_strictMono : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : OriginalRealization U), StrictMono R.inputs.level
+@OriginalRealization.control : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] [inst_3 : T2Space P] {U : TopologicalSpace.Opens P}
+  (self : OriginalRealization U) (n : ℕ),
+  ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U)
+    self.bottom_deformation.toContinuousMap self.top_deformation.toContinuousMap (self.exhaustion n)
+    (self.exhaustion (n + 1))
+@Path.Homotopy : {X : Type u_1} → [inst : TopologicalSpace X] → {x₀ x₁ : X} → Path x₀ x₁ → Path x₀ x₁ → Type u_1
+
+exit=0 killed=None peak_rss_kb=4227184 secs=5 run=001-I3FiniteDeformationImports
