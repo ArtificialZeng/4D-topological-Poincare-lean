@@ -1,0 +1,22 @@
+Path.subpath.{u_1} {X : Type u_1} [TopologicalSpace X] {a b : X} (γ : Path a b) (t₀ t₁ : ↑I) : Path (γ t₀) (γ t₁)
+Path.range_subpath.{u_1} {X : Type u_1} [TopologicalSpace X] {a b : X} (γ : Path a b) (t₀ t₁ : ↑I) :
+  range ⇑(γ.subpath t₀ t₁) = ⇑γ '' uIcc t₀ t₁
+Path.symm_apply.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} (γ : Path x y) (a✝ : ↑I) : γ.symm a✝ = (⇑γ ∘ σ) a✝
+unitInterval.symm : ↑I → ↑I
+unitInterval.continuous_symm : Continuous σ
+JoinedIn.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {F : Set X}
+  (h : JoinedIn F x y) {f : X → Y} (hf : ContinuousOn f F) : JoinedIn (f '' F) (f x) (f y)
+IsPathConnected.joinedIn.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} (h : IsPathConnected F) (x : X) :
+  x ∈ F → ∀ y ∈ F, JoinedIn F x y
+Convex.isPathConnected.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (hconv : Convex ℝ s) (hne : s.Nonempty) : IsPathConnected s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_joined_tips/dev/probe/ARCJoinedTipsImports.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Convex.preimage`
+LinearMap.snd.{u, v, w} (R : Type u) (M : Type v) (M₂ : Type w) [Semiring R] [AddCommMonoid M] [AddCommMonoid M₂]
+  [Module R M] [Module R M₂] : M × M₂ →ₗ[R] M₂
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_joined_tips/dev/probe/ARCJoinedTipsImports.lean:15:7: error(lean.unknownIdentifier): Unknown constant `PiLp.continuous_single`
+Metric.nhds_basis_closedBall.{u} {α : Type u} [PseudoMetricSpace α] {x : α} :
+  (𝓝 x).HasBasis (fun ε => 0 < ε) (Metric.closedBall x)
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+
+exit=1 killed=None peak_rss_kb=0 secs=10 run=001-ARCJoinedTipsImports
