@@ -1,0 +1,16 @@
+actualUpperAccess : actualUpperAccessTarget
+rootBlock_mem_spine_iff
+  I : ∀ (v : Vertex Q 0) (z : FiniteKinkPlumbing.Space (Q.sign 0 v)),
+  (blockIn Q 3 0 ⋯ v) z ∈ lowerSpine I.G.spines 0 ↔ z ∈ FiniteKinkRetraction.coreSet (Q.sign 0 v)
+sharedWhisker I a : Nonempty (Path ⟨rootBase Q, ⋯⟩ ⟨joint Q a, ⋯⟩)
+Witness.whisker_eq W a : W.newAccess.whisker a = (W.oldAccess.whisker a).cast ⋯ ⋯
+Witness.comparison_component W : ∀ (x : ↑(newUpper I)), W.old.component (W.comparison x) = W.new.component x
+Witness.loopClass_eq W
+  a : ∀ (γ : Path (W.new.anchor a) (W.new.anchor a)),
+  W.newAccess.loopClass a γ = W.oldAccess.loopClass a (W.oldLoop a γ)
+B7_ACTUAL_UPPER_ACCESS_AUDIT_PASS owned=162 closure=86104 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7UpperAccess.actualUpperAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7UpperAccess.actualWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7UpperAccess.Witness.loopClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=0 secs=36 run=011-AuditB7ActualUpperAccess
