@@ -1,0 +1,38 @@
+rootComplementRoof : rootComplementRoofTarget
+rootBlock_mem_spine_iff G
+  pin : ∀ (p : FiniteKinkPlumbing.Space (sign Q)),
+  (rootBlock Q) p ∈ lowerSpine G.spines 0 ↔ p ∈ FiniteKinkRetraction.coreSet (sign Q)
+R.off : roof Q ⊆ (lowerSpine G.spines 0)ᶜ
+R.motion : C(↑I × X G, X G)
+R.zero : ∀ (x : X G), R.motion (0, x) = x
+R.one_mem : ∀ (x : X G), ↑(R.motion (1, x)) ∈ roof Q
+R.fixed : ∀ (t : ↑I) (x : X G), ↑x ∈ roof Q → R.motion (t, x) = x
+R.root_step : ∀ (t : ↑I) (q : ↑(coreCompl (sign Q))) (x : X G),
+  ↑x = (rootBlock Q) ↑q → ↑(R.motion (t, x)) = (rootBlock Q) ↑(blockPush (sign Q) t q)
+R.roofRead : (b : X G) → FundamentalGroup (X G) b ≃* FundamentalGroup (↑(roof Q)) (R.retract b)
+fun b p =>
+  have this := Deformation.loop_tracks R p;
+  this : ∀ (b : SpineComplement G.spines 0) (p : Path b b),
+  p.Homotopic ((R.track b).trans (((p.map ⋯).map ⋯).trans (R.track b).symm))
+actualRoofLoopClass_eq J a : ∀ (p : Path (W.new.anchor a) (W.new.anchor a)),
+  have «R» := actualDeformation J.G ⋯;
+  let «W» := W;
+  («R».accessOnRoof «W».newAccess).loopClass a p = («R».accessOnRoof «W».oldAccess).loopClass a («W».oldLoop a p)
+Deformation.roofWhisker_eq (actualDeformation J.G J.pin) W
+  a : ((actualDeformation J.G ⋯).accessOnRoof W.newAccess).whisker a =
+  (((actualDeformation J.G ⋯).accessOnRoof W.oldAccess).whisker a).cast ⋯ ⋯
+Deformation.pushedMeridian_eq
+  (actualDeformation J.G
+    J.pin) : ∀ (z : ↑S1),
+  ↑((actualDeformation J.G ⋯).pushedMeridian z) = (rootBlock Q) ↑(blockPush (sign Q) 1 (meridianCorePoint Q z))
+actualRoofRead_meridian J : have «R» := actualDeformation J.G ⋯;
+have «W» := W;
+(«R».roofRead «W».base) (FundamentalGroup.fromPath ⟦meridianLoop «W»⟧) =
+  FundamentalGroup.fromPath ⟦«R».pushedMeridianLoop «W»⟧
+B7_ACTUAL_ROOF_READ_AUDIT_PASS owned=106 closure=86291 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7Roof.rootComplementRoof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Roof.Deformation.roofRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Roof.actualRoofLoopClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Roof.actualRoofRead_meridian' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=0 secs=48 run=016-AuditB7ActualRoofRead
