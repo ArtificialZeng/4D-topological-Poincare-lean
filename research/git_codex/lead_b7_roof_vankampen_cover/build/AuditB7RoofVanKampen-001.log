@@ -1,0 +1,47 @@
+actualRoofCover : actualRoofCoverTarget
+principal_rel_open D : IsOpen (relative (principal D))
+child_rel_open D a : IsOpen (relative (childOpen D a))
+exact_overlap D a : principal D ∩ childOpen D a = patch D a ∪ childStrip D a
+face_branch_overlap D a : positiveFace Q ∩ branchSet Q 2 a = torus Q a
+joint_mem_torus D a : B7UpperAccess.joint Q a ∈ torus Q a
+depthMotion_coords D
+  a : ∀ (u : ↑I) (t : ℝ) (v : Height (D.h a)) (z : ↑(NormalDisk (↑(seam Q a)).delta)),
+  (depthMotion D a) (u, (stripCoordinates D a) (↑t, v, z)) = (J.collar a).Γ ({ re := t, im := (1 - ↑u) * ↑v }, ↑z)
+radialMotion_coords D
+  a : ∀ (u : ↑I) (t : ℝ) (z : ↑(NormalDisk (D.R a))),
+  (radialMotion D a) (u, (patchStageCoordinates D a) (↑t, z)) =
+    zeroRead (J.collar a) (t, clampNormal (↑(seam Q a)).delta u ↑z)
+markedTorus_parent
+  a : ∀ (p : FiniteKinkPorts.OuterTorus (↑(seam Q a)).count),
+  ↑((markedTorus a) p) = (parentIn ↑(seam Q a)) (attach (↑(seam Q a)) p)
+joined_empty D : joinedPart D ∅ = principal D
+joined_univ D : joinedPart D univ = roof Q
+portPushout
+  D : ∀ (F : Set (PortIndex Q 0)),
+  ∀ a ∉ F, basedGroupSquareIsPushoutStatement (stepLeft D F a) (stepRight D F a) (stepAnchor D F a) ⋯
+torus_legs D
+  a : ((principalRetraction D).retract.comp (subsetMap ⋯)).comp (overlapRetraction D a).inclusion = subsetMap ⋯ ∧
+  ((childRetraction D a).retract.comp (subsetMap ⋯)).comp (overlapRetraction D a).inclusion = subsetMap ⋯
+leftTorusPi1 D a : ∀ (p : Path (markedAnchor D a) (markedAnchor D a)),
+  let b := markedAnchor D a;
+  let g := leftTorusLeg D a;
+  let k := subsetMap ⋯;
+  have e := ⋯;
+  ((principalRetraction D).pi1Equiv (g b)) ((FundamentalGroup.map g b) (FundamentalGroup.fromPath ⟦p⟧)) =
+    FundamentalGroup.fromPath ⟦(p.map ⋯).cast e e⟧
+rightTorusPi1 D a : ∀ (p : Path (markedAnchor D a) (markedAnchor D a)),
+  let b := markedAnchor D a;
+  let g := rightTorusLeg D a;
+  let k := subsetMap ⋯;
+  have e := ⋯;
+  ((childRetraction D a).pi1Equiv (g b)) ((FundamentalGroup.map g b) (FundamentalGroup.fromPath ⟦p⟧)) =
+    FundamentalGroup.fromPath ⟦(p.map ⋯).cast e e⟧
+Poincare4D.B7RoofCover.ambientToJointPi1 {Q : LevelTree} (K : B7UpperAccess.Input Q) (E : Radii (fromUpperInput K))
+  (F : Set (PortIndex Q 0)) (a : PortIndex Q 0) :
+  FundamentalGroup (B7Roof.X K.G) (B7UpperAccess.actualWitness K).base ≃*
+    FundamentalGroup (↑(roof Q)) ((subsetMap ⋯) (stepAnchor E F a))
+B7_ROOF_VANKAMPEN_AUDIT_PASS owned=351 closure=87318 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7RoofCover.actualRoofCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.portPushout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.torus_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.ambientToJointPi1' depends on axioms: [propext, Classical.choice, Quot.sound]
