@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatCoordinates.lean:167:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑i.symm (↑i.toPartialEquiv (j.symm z))
+in the target expression
+  ↑i.symm.toPartialEquiv (↑i.toPartialEquiv (j.symm z)) = j.symm z
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+A : ArcRequest X
+hp : A.placement = Placement.half Side.top
+x : St A
+b : ↥U → ↑(W U) := fun p => (top ↑U) p
+hbe : IsEmbedding b
+hbS : range b = arcStratum U A.placement
+j : ↥U ≃ₜ St A := hbe.toHomeomorph.trans (Homeomorph.setCongr hbS)
+hj : ∀ (p : ↥U), ↑(j p) = b p
+hji : ∀ (z : St A), ↑(j.symm z) = haPi U ↑z
+i : PartialDiffeomorph 𝓘(ℝ, Euclidean4) 𝓘(ℝ, Euclidean4) (↥U) P ∞ := openSubtypePartialDiffeomorph 𝓘(ℝ, Euclidean4) U ⋯
+hsrc : ∀ (z : St A), j.symm z ∈ i.source
+himage : ∀ (z : St A), ↑i.toPartialEquiv (j.symm z) = haPi U ↑z
+z : St A
+⊢ ↑i.symm.toPartialEquiv (↑i.toPartialEquiv (j.symm z)) = j.symm z
+
+exit=1 killed=None peak_rss_kb=0 secs=8 run=003-ARCNeatCoordinates
