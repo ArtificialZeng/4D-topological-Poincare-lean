@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_endpoint_preparation/dev/probe/ARCEndpointTraces.lean:64:55: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+A : ArcRequest X
+N : NeatFrontier U X
+B : Seed N A
+htrace : realAmbient (seedTrace B) = ambient B.core ∘ ⇑seedLine
+hs : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Disk 1) ∞ ⇑seedLine
+hi : Injective ⇑(mfderiv% ⇑seedLine 1)
+hr : seedLine 1 = right
+hj : Injective ⇑(mfderiv% (ambient B.core) (seedLine 1))
+hz : mfderiv% (ambient B.core) (seedLine 1) ∘SL mfderiv% ⇑seedLine 1 = 0
+hinj : Injective ⇑0
+hne : 0 ≠ 1
+⊢ 0 0 = 0 1
+
+exit=1 killed=None peak_rss_kb=0 secs=10 run=004-ARCEndpointTraces
