@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/I3DiskAPI.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Complex.continuous_mk`
+Complex.equivRealProdCLM : ℂ ≃L[ℝ] ℝ × ℝ
+Complex.ext {z w : ℂ} : z.re = w.re → z.im = w.im → z = w
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z
+Complex.normSq_apply (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+Real.sqrt_eq_zero' {x : ℝ} : √x = 0 ↔ x ≤ 0
+sq_le_sq.{u_1} {α : Type u_1} [Ring α] [LinearOrder α] [IsStrictOrderedRing α] {a b : α} : a ^ 2 ≤ b ^ 2 ↔ |a| ≤ |b|
+sq_le_sq₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀} [MulPosMono M₀]
+  (ha : 0 ≤ a) (hb : 0 ≤ b) : a ^ 2 ≤ b ^ 2 ↔ a ≤ b
+le_of_sq_le_sq.{u_1} {α : Type u_1} [Ring α] [LinearOrder α] [IsStrictOrderedRing α] {a b : α} (h : a ^ 2 ≤ b ^ 2)
+  (hb : 0 ≤ b) : a ≤ b
+abs_le.{u_1} {G : Type u_1} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] {a b : G} : |a| ≤ b ↔ -b ≤ a ∧ a ≤ b
+div_le_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  b / c ≤ a ↔ b ≤ a * c
+le_div_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  a ≤ b / c ↔ a * c ≤ b
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+Continuous.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) : IsClosedMap f
+IsClosedMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
+  (hcl : IsClosedMap f) (hcont : Continuous f) (hsurj : Surjective f) : IsQuotientMap f
+Topology.IsQuotientMap.continuous_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y}
+  {g : Y → Z} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : IsQuotientMap f) :
+  Continuous g ↔ Continuous (g ∘ f)
+Function.rightInverse_surjInv.{u, v} {α : Sort u} {β : Sort v} {f : α → β} (hf : Surjective f) :
+  RightInverse (surjInv hf) f
+ContinuousMap.comp.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] (f : C(β, γ)) (g : C(α, β)) : C(α, γ)
+Metric.mem_closedBall.{u} {α : Type u} [PseudoMetricSpace α] {x y : α} {ε : ℝ} :
+  y ∈ Metric.closedBall x ε ↔ dist y x ≤ ε
+Metric.mem_sphere.{u} {α : Type u} [PseudoMetricSpace α] {x y : α} {ε : ℝ} : y ∈ Metric.sphere x ε ↔ dist y x = ε
+dist_zero_right.{u_4} {E : Type u_4} [SeminormedAddGroup E] (a : E) : dist a 0 = ‖a‖
+@Path.Homotopy.source : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x₀ x₁ : X} {p₀ p₁ : Path x₀ x₁}
+  (F : p₀.Homotopy p₁) (t : ↑I), F (t, 0) = x₀
+@Path.Homotopy.target : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x₀ x₁ : X} {p₀ p₁ : Path x₀ x₁}
+  (F : p₀.Homotopy p₁) (t : ↑I), F (t, 1) = x₁
+@ContinuousMap.HomotopyWith.apply_zero : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {P : C(X, Y) → Prop} (F : f₀.HomotopyWith f₁ P) (x : X),
+  F (0, x) = f₀ x
+@ContinuousMap.HomotopyWith.apply_one : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {P : C(X, Y) → Prop} (F : f₀.HomotopyWith f₁ P) (x : X),
+  F (1, x) = f₁ x
+
+exit=1 killed=None peak_rss_kb=0 secs=7 run=003-I3DiskAPI
