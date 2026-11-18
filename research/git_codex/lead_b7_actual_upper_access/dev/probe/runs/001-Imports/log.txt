@@ -1,0 +1,83 @@
+Poincare4D.Thm51Rows34.R2.ComponentAccess {A X : Type} [TopologicalSpace A] [TopologicalSpace X] (f : C(A, X))
+  (base : X) : Type 1
+Poincare4D.Thm51Rows34.R2.ComponentAccess.loopClass {A X : Type} [TopologicalSpace A] [TopologicalSpace X] {f : C(A, X)}
+  {base : X} (W : R2.ComponentAccess f base) (c : W.Components) (γ : Path (W.anchor c) (W.anchor c)) :
+  FundamentalGroup X base
+Poincare4D.Thm51Rows34.R2.basedUpperImage {A X : Type} [TopologicalSpace A] [TopologicalSpace X] {f : C(A, X)}
+  {base : X} (W : R2.ComponentAccess f base) : Subgroup (FundamentalGroup X base)
+Poincare4D.B7A.into_rootMark_eq (Q : LevelTree) (a : PortIndex Q 0) (m : ℕ) (x : RootTorus (B7A.tree Q a)) :
+  (B7A.into Q a m) ((rootMark (B7A.tree Q a) m) x) =
+    (blockIn Q (m + 1) 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (castTorus ⋯ x))
+Poincare4D.B7A.branchRootKinks_eq (Q : LevelTree) (a : PortIndex Q 0) :
+  CoreCassonTarget.rootKinks (B7A.tree Q a) = childCount Q 0 a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `B7A.blockIn_injective`
+Poincare4D.B7A.node_above_mem (Q : LevelTree) (d : ℕ) (v : Vertex Q (d + 1))
+  (x : CassonDesignRealization.ArbitraryTree.NodeHandle Q (d + 1) v) :
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding Q (d + 1) v) x ∈
+    CassonDesignRealization.ArbitraryTree.region Q 1 ((Q.children 0).symm (Row4Design.rootPortOf Q d v))
+Poincare4D.B7A.root_core_not_region (Q : LevelTree) (w : Vertex Q 1)
+  (p : ↑(PlacementContract.ActualCore (Q.sign 0 ((Q.children 0) w).fst))) :
+  (CassonDesignRealization.ArbitraryTree.nodeBlock Q 0 ((Q.children 0) w).fst) ↑p ∉
+    CassonDesignRealization.ArbitraryTree.region Q 1 w
+Poincare4D.B7A.lowerSpine_model {T : LevelTree} {m : ℕ} (D : Spines T m)
+  (hp : ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)), D.block d v = BlockSpineInstances.blockSpine (T.sign (↑d) v))
+  (j : Fin (m + 1)) : lowerSpine D j = B7A.modelSpine T m j
+Poincare4D.B7A.coreRange (T : LevelTree) (m d : ℕ) (hd : d ≤ m) (v : Vertex T d) : Set ↑(PlacementContractR3.Stage T m)
+Poincare4D.Thm51Rows34.R2.BlockPin {T : LevelTree} {m : ℕ} (G : GeometricTower T m) : Prop
+Poincare4D.Row4Design.castTorus_trans {a b c : ℕ} (h : a = b) (h' : b = c) (x : FiniteKinkPorts.OuterTorus a) :
+  castTorus h' (castTorus h x) = castTorus ⋯ x
+Poincare4D.FiniteOuterCoordinates.circleCoordinate (n : ℕ) :
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+Poincare4D.ThreeStageMeridian.meridianOutside (n : ℕ) (z : ↑(Metric.sphere 0 1)) : FiniteKinkPorts.Outside n
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `ThreeStageMeridian.meridianOutside_off_core`
+Poincare4D.FiniteKinkRetraction.range_coreDisk {n : ℕ} (sign : Fin n → Bool) :
+  range ⇑(FiniteKinkCore.coreDisk sign) = FiniteKinkRetraction.coreSet sign
+Poincare4D.ActualLowSpinePi1Proof.block_path_pushoff {n : ℕ} (sign : Fin n → Bool) {a b : FiniteKinkPlumbing.Space sign}
+  (ha : a ∉ FiniteKinkRetraction.coreSet sign) (hb : b ∉ FiniteKinkRetraction.coreSet sign) (δ : Path a b) :
+  ∃ δ', (∀ (t : ↑unitInterval), δ' t ∉ FiniteKinkRetraction.coreSet sign) ∧ δ.Homotopic δ'
+Poincare4D.ActualLowSpinePi1Proof.outside_core_iff {n : ℕ} (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside n) :
+  FiniteKinkPlumbing.outsideInclusion sign o ∈ FiniteKinkRetraction.coreSet sign ↔ ↑o.2 = 0
+Poincare4D.CassonDesignRealization.ArbitraryTree.node_trace (T : LevelTree) (d : ℕ) (v : Vertex T (d + 1))
+  (a : FiniteKinkPorts.OuterTorus (T.kinkCount (d + 1) v)) :
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding T (d + 1) v) (⟨↑a.1, ⋯⟩, a.2) =
+    (CassonDesignRealization.ArbitraryTree.nodeBlock T d ((T.children d) v).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign d ((T.children d) v).fst) (fun x => T.kinkCount (d + 1) v)
+          ((T.children d) v).snd)
+        a)
+PathConnectedSpace.somePath.{u_1} {X : Type u_1} [TopologicalSpace X] [PathConnectedSpace X] (x y : X) : Path x y
+Joined.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {f : X → Y}
+  (h : Joined x y) (hf : Continuous f) : Joined (f x) (f y)
+JoinedIn.somePath.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} {F : Set X} (h : JoinedIn F x y) : Path x y
+JoinedIn.joined_subtype.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} {F : Set X} (h : JoinedIn F x y) :
+  Joined ⟨x, ⋯⟩ ⟨y, ⋯⟩
+isPathConnected_iff_pathConnectedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} :
+  IsPathConnected F ↔ PathConnectedSpace ↑F
+IsPathConnected.union.{u_1} {X : Type u_1} [TopologicalSpace X] {U V : Set X} (hU : IsPathConnected U)
+  (hV : IsPathConnected V) (hUV : (U ∩ V).Nonempty) : IsPathConnected (U ∪ V)
+IsPathConnected.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {F : Set X}
+  (hF : IsPathConnected F) {f : X → Y} (hf : Continuous f) : IsPathConnected (f '' F)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:35:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.subset_or_disjoint`
+IsPreconnected.subset_left_of_subset_union.{u} {α : Type u} [TopologicalSpace α] {s u v : Set α} (hu : IsOpen u)
+  (hv : IsOpen v) (huv : Disjoint u v) (hsuv : s ⊆ u ∪ v) (hsu : (s ∩ u).Nonempty) (hs : IsPreconnected s) : s ⊆ u
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:37:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.iUnion`
+isClosed_iUnion_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsClosed (s i)) : IsClosed (⋃ i, s i)
+Path.map_map.{u_1, u_2, u_4} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X}
+  (γ : Path x y) {Z : Type u_4} [TopologicalSpace Z] {f : X → Y} (hf : Continuous f) {g : Y → Z} (hg : Continuous g) :
+  (γ.map hf).map hg = γ.map ⋯
+Path.cast.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} (γ : Path x y) {x' y' : X} (hx : x' = x) (hy : y' = y) :
+  Path x' y'
+Path.ext.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} {γ₁ γ₂ : Path x y} : ⇑γ₁ = ⇑γ₂ → γ₁ = γ₂
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:42:7: error(lean.unknownIdentifier): Unknown constant `Path.subtype`
+ContinuousMap.comp_apply.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] (f : C(β, γ)) (g : C(α, β)) (a : α) : (f.comp g) a = f (g a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:45:21: error: Ambiguous term
+  Stage
+Possible interpretations:
+  ↑(PlacementContractR3.Stage ?m.1 2) : Type
+  
+  FiniteBranchingPlumbingTower.Stage ?m.1 2 : Type
+
+exit=1 killed=None peak_rss_kb=0 secs=34 run=001-Imports

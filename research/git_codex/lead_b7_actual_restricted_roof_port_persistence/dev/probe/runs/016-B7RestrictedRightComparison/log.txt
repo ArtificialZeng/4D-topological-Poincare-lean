@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7RestrictedRightComparison.lean:78:99: error: unsolved goals
+Q : LevelTree
+h41 : theorem41Strong
+G : GeometricTower Q 3
+pin : BlockPin G
+F : Set (PortIndex Q 0)
+a : PortIndex Q 0
+x : ↑A := childExteriorAnchor h41 G pin a
+n : ↑A ≃ₕ ↑(stepRight h41 G pin F a) := newChildIntoRight h41 G pin F a
+o : ↑B ≃ₕ ↑(B7RoofCover.stepRight D F a) := oldChildIntoRight h41 G pin F a
+k : C(↑A, ↑B) := childExteriorInBranch h41 G pin a
+f : C(↑(stepRight h41 G pin F a), ↑(B7RoofCover.stepRight D F a)) := toOldRight h41 G pin F a
+e : FundamentalGroup (↑(B7RoofCover.stepRight D F a))
+    ((toOldRight h41 G pin F a) (rightBasepoint (stepRight h41 G pin F a) b ⋯)) ≃*
+  FundamentalGroup (↑(B7RoofCover.stepRight D F a))
+    (rightBasepoint (B7RoofCover.stepRight D F a) (B7RoofCover.stepAnchor D F a) ⋯) :=
+  FundamentalGroup.fundamentalGroupMulEquivOfPath (rightSlide h41 G pin F a)
+hmap :
+  (FundamentalGroup.map f (rightBasepoint (stepRight h41 G pin F a) b ⋯)).comp (FundamentalGroup.map n.toFun x) =
+    (FundamentalGroup.map o.toFun (k x)).comp (FundamentalGroup.map k x)
+h0 :
+  Function.Bijective (⇑e ∘ ⇑(FundamentalGroup.map f (rightBasepoint (stepRight h41 G pin F a) b ⋯))) ↔
+    Function.Bijective ⇑(FundamentalGroup.map f (rightBasepoint (stepRight h41 G pin F a) b ⋯))
+hn :
+  Function.Bijective
+      (⇑(FundamentalGroup.map f (rightBasepoint (stepRight h41 G pin F a) b ⋯)) ∘ ⇑(FundamentalGroup.map n.toFun x)) ↔
+    Function.Bijective ⇑(FundamentalGroup.map f (rightBasepoint (stepRight h41 G pin F a) b ⋯))
+ho :
+  Function.Bijective (⇑(FundamentalGroup.map o.toFun (k x)) ∘ ⇑(FundamentalGroup.map k x)) ↔
+    Function.Bijective ⇑(FundamentalGroup.map k x)
+⊢ Function.Bijective ⇑((FundamentalGroup.map o.toFun (k x)).comp (FundamentalGroup.map k x)) ↔
+    Function.Bijective ⇑((FundamentalGroup.map o.toFun (k x)).comp (FundamentalGroup.map k x))
+
+exit=1 killed=None peak_rss_kb=4507728 secs=51 run=016-B7RestrictedRightComparison

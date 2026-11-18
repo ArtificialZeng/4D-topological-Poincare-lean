@@ -1,0 +1,42 @@
+COMPACT_TILE_MODULE GPLCompactTileStatements OWNED 51
+COMPACT_TILE_MODULE GPLCompactIncidenceCores OWNED 7
+COMPACT_TILE_MODULE GPLPreparedTileProduct OWNED 11
+COMPACT_TILE_MODULE GPLPlannedCoreTiles OWNED 2
+COMPACT_TILE_MODULE GPLProtectedCoreTiles OWNED 3
+COMPACT_TILE_MODULE GPLCoreTileTransport OWNED 6
+COMPACT_TILE_EXACT_TYPE Poincare4D.GPL.Global.originalIncidenceCores_holds Poincare4D.GPL.Global.originalIncidenceCoresTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+COMPACT_TILE_EXACT_TYPE Poincare4D.GPL.Global.plannedCoreTiles_holds Poincare4D.GPL.Global.plannedCoreTilesTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+COMPACT_TILE_EXACT_TYPE Poincare4D.GPL.Global.protectedCoreTiles_holds Poincare4D.GPL.Global.protectedCoreTilesTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+COMPACT_TILE_USES Poincare4D.GPL.Global.originalIncidenceCores_holds [Poincare4D.GPL.Global.OriginalIncidenceCover.covers_near,
+ Poincare4D.GPL.Global.compact_cores_subcover,
+ Poincare4D.GPL.Global.Geometry.compact_balls,
+ Poincare4D.GPL.Global.original_open_gap,
+ Poincare4D.GPL.Global.Problem.separated]
+COMPACT_TILE_USES Poincare4D.GPL.Global.plannedCoreTiles_holds [Poincare4D.GPL.Global.PlannedSardStep.native_inner,
+ Poincare4D.GPL.Global.PlannedSardStep.cumulative_small,
+ Poincare4D.GPL.Global.fixedWindowRefresh_holds,
+ Poincare4D.GPL.Global.WindowCapture.covers,
+ Poincare4D.GPL.Global.preparedTileProduct]
+COMPACT_TILE_USES Poincare4D.GPL.Global.protectedCoreTiles_holds [Poincare4D.GPL.Global.OriginalIncidenceCover.prepared,
+ Poincare4D.GPL.Global.Window.cover,
+ Poincare4D.GPL.Global.rechart_compact_piece,
+ Poincare4D.GPL.Global.compact_cores_subcover,
+ Poincare4D.GPL.Global.preparedTileProduct]
+COMPACT_TILE_USES Poincare4D.GPL.Global.preparedTileProduct [Poincare4D.GPL.Global.Piece.coordinates,
+ Poincare4D.GPL.Global.Piece.parameter_cover,
+ Poincare4D.Thm51Rows34.R2.OrientedCharts.smooth_transition]
+COMPACT_TILE_USES Poincare4D.GPL.Global.PreparedCoreFamily.after_step [Poincare4D.GPL.Global.PlannedSardStep.tiles,
+ Poincare4D.GPL.Global.PlannedSardStep.tiles_same,
+ Poincare4D.GPL.Global.RefreshedProblem.same_source,
+ Poincare4D.GPL.Global.PreparedCoreFamily.covers]
+COMPACT_TILE_USES Poincare4D.GPL.Global.PreparedCoreFamily.transverse_after_step [Poincare4D.GPL.Global.PreparedTile.native_of_preserves,
+ Poincare4D.GPL.Global.PlannedSardStep.stability,
+ Poincare4D.GPL.Global.PreparedCoreFamily.covers,
+ Poincare4D.GPL.Global.MarkedWindowRefresh.point]
+GPL_COMPACT_TILE_PASS OWNED 80 CLOSURE 48608 AXIOMS [propext, Quot.sound, Classical.choice]

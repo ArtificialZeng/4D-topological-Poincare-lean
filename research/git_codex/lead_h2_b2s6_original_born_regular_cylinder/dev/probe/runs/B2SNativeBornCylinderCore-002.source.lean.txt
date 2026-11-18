@@ -1,0 +1,174 @@
+import B2SNativeBornAttachingCircle
+import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Filter Function Topology TopologicalSpace Manifold Bundle
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+
+namespace Poincare4D.B2S
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open NativeRelativeCriticalSwap
+attribute [local instance] finrank_real_complex_fact'
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+local notation "IR" => 𝓘(ℝ,ℝ)
+local notation "IE" => 𝓘(ℝ,E5)
+local notation "IS" => (𝓡 1)
+local notation "IC" => ((𝓘(ℝ,ℝ)).prod (𝓡 1))
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+private local instance : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {e : PartialDiffeomorph IE nativeModel E5 (W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set (W U)}
+
+def bornUnitField (F : NativeBirthField B O) (x : W U) : TangentSpace fiveModel x :=
+  (-dfV fiveModel B.f F.V x)⁻¹ • F.V x
+
+def bornCylinder (F : NativeBirthField B O) (ε : ℝ) (q : ℝ × Circle) : W U :=
+  bornAttachingCircle F (ε + q.1) q.2
+
+local notation "p" => e (axis B.localBirth.r)
+
+theorem bornCylinder_zero (F : NativeBirthField B O) (ε : ℝ) (z : Circle) :
+    bornCylinder F ε (0,z) = bornAttachingCircle F ε z := by
+  simp [bornCylinder]
+
+theorem bornUnitField_rate (F : NativeBirthField B O) {x : W U}
+    (hx : dfV fiveModel B.f F.V x < 0) :
+    dfV fiveModel B.f (bornUnitField F) x = -1 := by
+  rw [← dfL_apply]
+  simp only [bornUnitField, map_smul, dfL_apply, smul_eq_mul]
+  field_simp [ne_of_lt hx]
+
+theorem bornUnitField_germ_off (F : NativeBirthField B O) {x : W U} (hx : x ∉ F.K) :
+    (fun z => (⟨z, bornUnitField F z⟩ : TangentBundle fiveModel (W U))) =ᶠ[𝓝 x]
+      (fun z => (⟨z, (-dfV fiveModel S.f S.V z)⁻¹ • S.V z⟩ :
+        TangentBundle fiveModel (W U))) := by
+  have hopen := F.compact.isClosed.isOpen_compl
+  filter_upwards [hopen.mem_nhds hx] with z hz
+  have hf := (B.germ_off z (fun h => hz (F.contains_height_support h))).mfderiv_eq
+    (I := fiveModel) (I' := IR)
+  have he := congrArg (fun L : TangentSpace fiveModel z →L[ℝ] ℝ => L (S.V z)) hf
+  have hrate : dfV fiveModel B.f F.V z = dfV fiveModel S.f S.V z := by
+    unfold dfV
+    rw [F.eq_off z hz]
+    exact he
+  simp only [bornUnitField, hrate, F.eq_off z hz]
+
+theorem bornCylinder_integral (F : NativeBirthField B O) (ε t : ℝ) (z : Circle)
+    (ht : 0 < ε + t) (hr : √(2 * (ε + t)) < F.low.r₀) :
+    HasMFDerivAt IR fiveModel (fun s => bornCylinder F ε (s,z)) t
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (bornUnitField F (bornCylinder F ε (t,z)))) := by
+  have h := bornAttachingCircle_heightParameter_derivative F ht hr z
+  have ha : HasDerivAt (fun s : ℝ => ε + s) 1 t := by
+    simpa using (hasDerivAt_id t).const_add ε
+  have ha' : HasMFDerivAt IR IR (fun s : ℝ => ε+s) t (1 : ℝ →L[ℝ] ℝ) := by
+    apply ha.hasFDerivAt.hasMFDerivAt.congr_mfderiv
+    apply ContinuousLinearMap.ext_ring
+    simp
+  have hd := h.comp t ha'
+  simpa only [ContinuousLinearMap.comp_id, bornCylinder, bornUnitField,
+    bornAttachingCircle_descent F ht hr z, neg_neg, ContinuousLinearMap.one_def] using hd
+
+theorem bornCylinder_level (F : NativeBirthField B O) (ε : ℝ) (q : ℝ × Circle)
+    (ht : 0 < ε+q.1) (hr : √(2*(ε+q.1)) < F.low.r₀) :
+    B.f (bornCylinder F ε q) = (B.f p - ε) - q.1 := by
+  unfold bornCylinder
+  rw [bornAttachingCircle_level F ht hr]
+  ring
+
+theorem bornCylinder_ball (F : NativeBirthField B O) (ε : ℝ) (q : ℝ × Circle)
+    (ht : 0 < ε+q.1) (hr : √(2*(ε+q.1)) < F.low.r₀) :
+    bornAttachingCoordinates F (ε+q.1) q.2.val ∈ ball (0:E5) F.low.R' := by
+  have hm := F.low.leftModelSphere_subset (ε+q.1) (bornAttachingCoordinates_mem F _ ht.le q.2)
+  have hR : F.low.r₀ < F.low.R := by linarith [F.low.hr₀, F.low.hr₀R]
+  exact mem_ball_of_morseNorm_lt (hm.trans_lt (hr.trans (hR.trans F.low.hRR')))
+
+theorem bornCylinder_coord_smoothAt (F : NativeBirthField B O) (ε : ℝ) (q : ℝ × Circle)
+    (ht : 0 < ε+q.1) :
+    ContMDiffAt IC IE ∞ (fun v : ℝ × Circle =>
+      bornAttachingCoordinates F (ε+v.1) v.2.val) q := by
+  have hscalar : ContDiffAt ℝ ∞ (fun t : ℝ => √(2*(ε+t))) q.1 :=
+    (contDiffAt_const.mul (contDiffAt_const.add contDiffAt_id)).sqrt
+      (mul_ne_zero two_ne_zero ht.ne')
+  have hs : ContMDiffAt IC IR ∞ (fun v : ℝ × Circle => √(2*(ε+v.1))) q :=
+    hscalar.contMDiffAt.comp q contMDiffAt_fst
+  have hc : ContMDiff IC 𝓘(ℝ,ℂ) ∞ (fun v : ℝ × Circle => v.2.val) :=
+    (contMDiff_coe_sphere : ContMDiff IS 𝓘(ℝ,ℂ) ∞ (Subtype.val : Circle → ℂ)).comp
+      contMDiff_snd
+  have ha := ((bornNegativeCoordinates F.low.k F.low_index).contDiff.contMDiff.comp hc) q
+  have hd := ((ModelField.recombineL F.low.hk).contDiff.contMDiff _).comp q
+    ((hs.smul ha).prodMk (contMDiffAt_const (c := (0 : EuclideanSpace ℝ (Fin (5-F.low.k))))))
+  convert hd using 1
+  funext v
+  exact bornAttachingCoordinates_apply F (ε+v.1) v.2.val
+
+theorem bornCylinder_smoothAt (F : NativeBirthField B O) (ε : ℝ) (q : ℝ × Circle)
+    (ht : 0 < ε+q.1) (hr : √(2*(ε+q.1)) < F.low.r₀) :
+    ContMDiffAt IC nativeModel ∞ (bornCylinder F ε) q :=
+  ((modelChange U).symm.contMDiff _).comp q
+    ((F.low.contMDiffAt_chart (bornCylinder_ball F ε q ht hr)).comp q
+      (bornCylinder_coord_smoothAt F ε q ht))
+
+/-- The physical normalized chart maps its actual ball into the interior of the native manifold. -/
+theorem bornLow_isInterior (F : NativeBirthField B O) {y : E5}
+    (hy : y ∈ ball (0:E5) F.low.R') : nativeModel.IsInteriorPoint (F.low.χ y) := by
+  let χ := F.low.χ.restr (ball (0:E5) F.low.R')
+  have hs : χ.source = ball (0:E5) F.low.R' := by
+    rw [OpenPartialHomeomorph.restr_source' _ _ isOpen_ball, inter_eq_right.mpr F.low.hball]
+  have ht : χ.target = F.low.χ '' ball (0:E5) F.low.R' := by
+    rw [← χ.image_source_eq_target, hs]
+    rfl
+  let d : PartialDiffeomorph IE fiveModel E5 (W U) ∞ :=
+    { toPartialEquiv := χ.toPartialEquiv
+      open_source := χ.open_source
+      open_target := χ.open_target
+      contMDiffOn_toFun := hs ▸ F.low.hχ
+      contMDiffOn_invFun := ht ▸ F.low.hχsymm }
+  have hi : fiveModel.IsInteriorPoint (F.low.χ y) :=
+    DifferentialGeometry.Manifold.isInteriorPoint_of_model_partialDiffeomorph fiveModel d (by simp)
+      (hs.symm ▸ hy)
+  exact (((modelChange U).symm.isLocalDiffeomorph (F.low.χ y)).isInteriorPoint_iff (by simp)).mp hi
+
+/-- A uniform compact time window in the literal original regular band. -/
+theorem exists_bornCylinder_window (F : NativeBirthField B O) {ε : ℝ}
+    (hε : 0 < ε) (hr : √(2*ε) < F.low.r₀) (hb : B.f p - ε ∈ Ioo a b)
+    (hreg : ∀ x ∈ Z.carrier, B.f x = B.f p - ε → ¬ IsCriticalPointAt nativeModel B.f x) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Icc (-δ) δ, 0 < ε+t ∧ √(2*(ε+t)) < F.low.r₀ ∧
+      (B.f p - ε)-t ∈ Ioo a b ∧
+      (∀ x ∈ Z.carrier, B.f x = (B.f p - ε)-t → ¬ IsCriticalPointAt nativeModel B.f x) := by
+  let C := {x | x ∈ Z.carrier ∧ IsCriticalPointAt nativeModel B.f x}
+  have hc : C.Finite := by
+    change {x | x ∈ Z.carrier ∧ IsCriticalPointAt nativeModel B.f x}.Finite
+    rw [B.critical_exact]
+    exact S.critical.union ((finite_singleton _).insert _)
+  have hopen : IsOpen ((B.f '' C)ᶜ) := (hc.image B.f).isClosed.isOpen_compl
+  have hcenter : B.f p - ε ∈ (B.f '' C)ᶜ := by
+    rintro ⟨x, ⟨hx,hxc⟩, he⟩
+    exact hreg x hx he hxc
+  have hplus : Continuous (fun t : ℝ => ε+t) := continuous_const.add continuous_id
+  have hminus : Continuous (fun t : ℝ => (B.f p-ε)-t) := continuous_const.sub continuous_id
+  let V : Set ℝ := {t | 0 < ε+t ∧ √(2*(ε+t)) < F.low.r₀ ∧
+    (B.f p-ε)-t ∈ Ioo a b ∧ (B.f p-ε)-t ∈ (B.f '' C)ᶜ}
+  have hv : IsOpen V :=
+    (isOpen_lt continuous_const hplus).inter
+      ((isOpen_lt (Real.continuous_sqrt.comp (continuous_const.mul hplus)) continuous_const).inter
+        ((isOpen_Ioo.preimage hminus).inter (hopen.preimage hminus)))
+  have h0 : (0:ℝ) ∈ V := by simpa only [V, mem_setOf_eq, add_zero, sub_zero] using ⟨hε, hr, hb, hcenter⟩
+  obtain ⟨r,hr0,hrV⟩ := Metric.mem_nhds_iff.mp (hv.mem_nhds h0)
+  refine ⟨r/2, by positivity, fun t ht => ?_⟩
+  have htV := hrV (show t ∈ ball (0:ℝ) r from by
+    rw [mem_ball, dist_zero_right, Real.norm_eq_abs, abs_lt]
+    exact ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+  exact ⟨htV.1, htV.2.1, htV.2.2.1, fun x hx hf hxc =>
+    htV.2.2.2 ⟨x, ⟨hx,hxc⟩, hf⟩⟩
+
+end Poincare4D.B2S

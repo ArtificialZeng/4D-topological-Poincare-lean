@@ -1,0 +1,74 @@
+import ActualUpperParentTree
+import ActualUpperFirstModel
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualMitosis
+open Set Topology ContinuousMap unitInterval
+open DifferentialGeometry.Topology MappingCylinderHomotopy DoubleCylinderHomotopyEquiv
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open FiniteKinkParentReplacement (inclusion projection)
+open FiniteChildrenCollarAbsorption (outerMap)
+open FiniteChildTraceHomotopy (componentConstants)
+open PlacementContractR3 (rootMark RootTorus)
+
+variable (T : LevelTree) (v : Vertex T 6)
+
+def firstEmbeddedNormalizedMap : C(FirstSuccessorComplex T v,FirstNormalizedSpan T v) :=
+  (firstNormalizedEquiv T v).toFun.comp (firstSuccessorComplexMap T v)
+
+def firstSuccessorParentCell (p : FirstParentTree T v) : FirstSuccessorComplex T v :=
+  adjunctionCell (firstParentTreeLeaf T v) (firstChildComplexTip T v) p
+
+def firstSuccessorChildCell (x : FirstChildComplex T v) : FirstSuccessorComplex T v :=
+  adjunctionLower (i := firstParentTreeLeaf T v) (firstChildComplexTip T v) x
+
+def firstSuccessorGraphCell (z : FirstGraphFamily T v) : FirstSuccessorComplex T v :=
+  firstSuccessorChildCell T v (adjunctionLower (i := collarArcFoot T v) (innerGraphTip T v) z)
+
+def firstSuccessorCollarCell (w : BranchVertex T v 1) (t : I) : FirstSuccessorComplex T v :=
+  firstSuccessorChildCell T v (adjunctionCell (collarArcFoot T v) (innerGraphTip T v) (w,t))
+
+theorem firstEmbeddedNormalizedMap_parent (p : FirstParentTree T v) :
+    firstEmbeddedNormalizedMap T v (firstSuccessorParentCell T v p) =
+      lower (componentConstants (FirstSign T v)) (firstGraphMark T v)
+        (projection (T.sign 6 v) (firstParentTreeMap T v p)) :=
+  firstNormalizedEquiv_parent T v _
+
+theorem firstEmbeddedNormalizedMap_graph (z : FirstGraphFamily T v) :
+    firstEmbeddedNormalizedMap T v (firstSuccessorGraphCell T v z) =
+      cell (componentConstants (FirstSign T v)) (firstGraphMark T v)
+        (mappingCylinderOriginal (componentConstants (FirstSign T v))
+          ⟨z.1,inclusion (FirstSign T v z.1) z.2⟩) :=
+  firstNormalizedEquiv_child T v _
+
+theorem firstGraphSpanEquiv_product (a : FirstTrace T v) (t : I) :
+    firstGraphSpanEquiv T v (cell (outerMap (FirstSign T v))
+      ((inclusion (T.sign 6 v)).comp (firstGraphMark T v))
+      (mappingCylinderProduct (outerMap (FirstSign T v)) (a,t))) =
+      cell (outerMap (FirstSign T v)) (firstGraphMark T v)
+        (mappingCylinderProduct (outerMap (FirstSign T v)) (a,t)) := by
+  -- The pinched parent replacement acts identically on the cylinder even
+  -- when its parent marking is transported to the literal graph marking.
+  unfold firstGraphSpanEquiv
+  generalize hg : firstGraphMark T v = g
+  generalize hh : firstGraphSpanOfEq T v g _ = E
+  revert E
+  -- Rewrite the marking only in the transported target.
+  have h (g' : C(FirstTrace T v,FiniteKinkCoreGraph.PinchedInterval (T.kinkCount 6 v)))
+      (he : FiniteKinkParentReplacement.pinchedMark (T.sign 6 v)
+          ((inclusion (T.sign 6 v)).comp g) = g') :
+      firstGraphSpanOfEq T v g' he (cell (outerMap (FirstSign T v))
+        ((inclusion (T.sign 6 v)).comp g) (mappingCylinderProduct (outerMap (FirstSign T v)) (a,t))) =
+      cell (outerMap (FirstSign T v)) g' (mappingCylinderProduct (outerMap (FirstSign T v)) (a,t)) := by
+    cases he
+    rfl
+  intro E hE
+  rw [← hE]
+  exact h _ _
+
+end Poincare4D.ActualMitosis

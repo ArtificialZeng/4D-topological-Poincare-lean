@@ -1,0 +1,4 @@
+import ActualMeridianDetector
+import StageNegativeCorner
+#check @Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_meridianMap
+#check @Poincare4D.ActualStageNegativeCornerProof.block_rim_iff

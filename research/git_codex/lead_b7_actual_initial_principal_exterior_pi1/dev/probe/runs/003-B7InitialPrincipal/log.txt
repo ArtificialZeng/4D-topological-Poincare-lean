@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7InitialPrincipal.lean:54:42: error: Application type mismatch: The argument
+  principal_track h41 G pin 1 x
+has type
+  (principalInclusion h41 G pin) (R.track (1, x)) = O.motion (1, (principalInclusion h41 G pin) x)
+but is expected to have type
+  ((faceInclusion Q).comp R.retraction) x = (O.retract.comp (principalInclusion h41 G pin)) x
+in the application
+  congrArg Subtype.val (principal_track h41 G pin 1 x)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7InitialPrincipal.lean:62:36: error: Application type mismatch: The argument
+  R.fixed ((restrictedFaceIn h41 G pin) x) x.property 1
+has type
+  R.track (1, (restrictedFaceIn h41 G pin) x) = (restrictedFaceIn h41 G pin) x
+but is expected to have type
+  R.retraction ((restrictedFaceIn h41 G pin) x) = x
+in the application
+  congrArg Subtype.val (R.fixed ((restrictedFaceIn h41 G pin) x) x.property 1)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7InitialPrincipal.lean:124:63: error(lean.unknownIdentifier): Unknown identifier `z`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7InitialPrincipal.lean:125:24: error: Application type mismatch: The argument
+  hp
+has type
+  ↑(outsideRoofPoint Q p) ∈ outside h41 G pin
+of sort `Prop` but is expected to have type
+  FundamentalGroup (↑(B7RoofCover.principal D)) ((oldFaceIn h41 G pin) (sharedPoint Q p))
+of sort `Type` in the application
+  (oldRead h41 G pin p) hp
+
+exit=1 killed=None peak_rss_kb=0 secs=46 run=003-B7InitialPrincipal

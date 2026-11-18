@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:43:8: warning: automatically included section variable(s) unused in theorem `Poincare4D.B7Based.TwoPoints.weight_false`:
+  [Groupoid C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Groupoid C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:48:8: warning: automatically included section variable(s) unused in theorem `Poincare4D.B7Based.TwoPoints.weight_true`:
+  [Groupoid C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Groupoid C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:59:2: error: 'change' tactic failed, pattern
+  a x ≫ 𝟙 x ≫ inv (a x) = 𝟙 o
+is not definitionally equal to target
+  normalized a (𝟙 x) = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:64:2: error: 'change' tactic failed, pattern
+  a x ≫ (f ≫ g) ≫ inv (a z) = (a x ≫ f ≫ inv (a y)) ≫ a y ≫ g ≫ inv (a z)
+is not definitionally equal to target
+  normalized a (f ≫ g) = normalized a g * normalized a f
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:69:2: error: 'change' tactic failed, pattern
+  a o ≫ f.asHom ≫ inv (a o) = f.asHom
+is not definitionally equal to target
+  normalized a f.asHom = f
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:73:2: error: 'change' tactic failed, pattern
+  a o ≫ a x ≫ inv (a x) = 𝟙 o
+is not definitionally equal to target
+  normalized a (a x) = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ Groupoid.inv ?f
+in the target expression
+  readHom F (f ≫ inv f) = readHom F (inv f) * readHom F f
+
+C : Type
+inst✝¹ : Groupoid C
+G : Type
+inst✝ : Group G
+F : C ⥤ SingleObj G
+x y : C
+f : x ⟶ y
+h : readHom F (f ≫ inv f) = readHom F (inv f) * readHom F f
+⊢ readHom F (inv f) = (readHom F f)⁻¹
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:122:90: error: unsolved goals
+C : Type
+inst✝¹ : Groupoid C
+o : C
+a : (x : C) → o ⟶ x
+G : Type
+inst✝ : Group G
+F : C ⥤ SingleObj G
+x y : C
+f : x ⟶ y
+⊢ readHom F f = readHom F f * (readHom F (a x) * (readHom F (a x))⁻¹)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:125:69: warning: This simp argument is unused:
+  mul_inv_cancel_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [readHom_comp, readHom_inv, mul_assoc, mul_inv_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:129:30: error: Type mismatch
+  Subsingleton.elim ?m.32 ?m.33
+has type
+  ?m.32 = ?m.33
+but is expected to have type
+  ∀ (β : Type ?u.39) (f : x✝ → β) (x : ?m.24 x✝), f <$> x = f <$> x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7TwoPointGroupoids.lean:129:2: error: Tactic `apply` failed: could not unify the type of `Functor.ext fun x => sorry`
+  ?m.25 = ?m.26
+with the goal
+  F = H
+
+C : Type
+inst✝¹ : Groupoid C
+G : Type
+inst✝ : Group G
+F H : C ⥤ SingleObj G
+h : ∀ {x y : C} (f : x ⟶ y), readHom F f = readHom H f
+⊢ F = H
+
+exit=1 killed=None peak_rss_kb=0 secs=7 run=002-B7TwoPointGroupoids

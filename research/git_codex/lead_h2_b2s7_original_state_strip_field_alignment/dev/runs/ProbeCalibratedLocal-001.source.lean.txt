@@ -1,0 +1,91 @@
+import B2SOriginalStripAlignment
+
+noncomputable section
+set_option maxHeartbeats 600000
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+
+namespace Poincare4D.B2S
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip NativeRelativeCriticalSwap
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C}
+
+/-- The actual old compact chart regions needed to retain the original normal
+form and its normalized field at a specified collection of surviving points. -/
+def originalStateChartFootprint (S : MorseState D) (Q : Set (W U)) : Set (W U) :=
+  ⋃ p : Q ∩ Crit S,
+    (S.chart p.1 p.2.2.1 p.2.2.2).χ '' Metric.closedBall 0 (S.chart p.1 p.2.2.1 p.2.2.2).R
+
+omit [T2Space P] in
+theorem originalStateChartFootprint_compact (S : MorseState D) (Q : Set (W U)) :
+    IsCompact (originalStateChartFootprint S Q) := by
+  letI : Finite (Q ∩ Crit S) := (S.critical.subset (inter_subset_right : Q ∩ Crit S ⊆ Crit S)).to_subtype
+  apply isCompact_iUnion
+  intro p
+  let d := S.chart p.1 p.2.2.1 p.2.2.2
+  exact (isCompact_closedBall (0 : Fin 5 → ℝ) d.R).image_of_continuousOn
+    (d.χ.continuousOn.mono ((Metric.closedBall_subset_ball d.hRR').trans d.hball))
+
+omit [T2Space P] in
+theorem mem_originalStateChartFootprint {Q : Set (W U)} {x : W U}
+    (hx : x ∈ Q) (hc : x ∈ Crit S) {y : Fin 5 → ℝ}
+    (hy : ‖y‖ ≤ (S.chart x hc.1 hc.2).R) :
+    (S.chart x hc.1 hc.2).χ y ∈ originalStateChartFootprint S Q := by
+  apply mem_iUnion.mpr
+  exact ⟨⟨x,hx,hc⟩, y, by simpa only [Metric.mem_closedBall,dist_zero_right] using hy, rfl⟩
+
+theorem calibratedSplice_negative {E O : Set (W U)}
+    (J : OriginalFieldSplice U E O) (T : MorseState D) (hE : IsClosed E)
+    (hf : EqOn T.f S.f Eᶜ) {x : W U}
+    (hx : x ∈ Z.carrier) (hc : ¬ IsCriticalPointAt nativeModel T.f x) :
+    dfV fiveModel T.f (J.field S.V T.V) x < 0 := by
+  by_cases he : x ∈ E
+  · have hV := J.field_inner S.V T.V (J.inner_in he)
+    delta dfV
+    erw [hV]
+    exact T.negative x hx hc
+  · have hg := eventuallyEq_of_mem (hE.isOpen_compl.mem_nhds he) hf
+    have hn : ¬ IsCriticalPointAt nativeModel S.f x := fun hs =>
+      hc ((MonotoneShift.isCriticalPointAt_congr_nhds hg).2 hs)
+    have hneg : dfV fiveModel T.f S.V x < 0 := by
+      delta dfV
+      rw [hg.mfderiv_eq, hg.eq_of_nhds]
+      exact S.negative x hx hn
+    exact J.rate_negative S.V T.V hneg (T.negative x hx hc)
+
+private def retainedStateChart {E : Set (W U)} {T : MorseState D}
+    (hE : IsClosed E) (hf : EqOn T.f S.f Eᶜ)
+    {x : W U} (hc : x ∈ Crit S)
+    (hχ : ∀ y, ‖y‖ ≤ (S.chart x hc.1 hc.2).R → (S.chart x hc.1 hc.2).χ y ∉ E) :
+    MorseNormalChart fiveModel T.f x := by
+  let d := S.chart x hc.1 hc.2
+  have hx : x ∉ E := by
+    have ht := hχ 0 (by simpa only [norm_zero] using d.R_pos.le)
+    rwa [d.hχ0] at ht
+  have hg := eventuallyEq_of_mem (hE.isOpen_compl.mem_nhds hx) hf
+  exact {
+    k := d.k, hk := d.hk
+    hkidx := (MonotoneShift.morseIndex_congr_nhds (I := fiveModel) hg).trans d.hkidx
+    χ := d.χ, R := d.R, R' := d.R', r₀ := d.r₀
+    hr₀ := d.hr₀, hr₀R := d.hr₀R, hRR' := d.hRR', hχ0 := d.hχ0
+    hball := d.hball, hsrc := d.hsrc
+    hnorm := fun y hy => (hf (hχ y ((morseNorm_piNorm_le y).trans hy))).trans
+      ((d.hnorm y hy).trans (congrArg (fun a => morseNormalForm d.hk a y) (hf hx).symm))
+    hχ := d.hχ, hχsymm := d.hχsymm }
+
+
+end Poincare4D.B2S

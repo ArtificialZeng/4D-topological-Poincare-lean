@@ -1,0 +1,117 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:54:15: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:81:4: error: Type mismatch
+  Injective.of_comp h
+has type
+  Injective fun x => x
+but is expected to have type
+  Injective ⇑(mfderiv% c z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:89:62: error: unsolved goals
+L : Type
+inst✝¹ : TopologicalSpace L
+inst✝ : ChartedSpace E4 L
+D : DiskInput L
+R : RadialDisk D
+r : ℝ
+hr0 : 0 < r
+hr1 : r ≤ 1
+t : ℝ
+z : ↑Circle
+s : ℝ := radialMovieRadius r t
+hs0 : 0 < s
+hs1 : s ≤ 1
+S : ℂ →L[ℝ] ℂ := s • ContinuousLinearMap.id ℝ ℂ
+hS : Injective ⇑S
+c : ↑Circle → ℂ := Subtype.val
+hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ Subtype.val
+hcInj : Injective ⇑(mfderiv% c z)
+hScale : mfderiv% ⇑S (c z) = S
+hSc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (⇑S ∘ Subtype.val)
+⊢ ¬?m.536 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:67:78: error: unsolved goals
+L : Type
+inst✝¹ : TopologicalSpace L
+inst✝ : ChartedSpace E4 L
+D : DiskInput L
+R : RadialDisk D
+r : ℝ
+hr0 : 0 < r
+hr1 : r ≤ 1
+t : ℝ
+z : ↑Circle
+s : ℝ := ⋯
+hs0 : 0 < s
+hs1 : s ≤ 1
+S : ℂ →L[ℝ] ℂ := ⋯
+hS : Injective ⇑S
+c : ↑Circle → ℂ := ⋯
+hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ Subtype.val
+hcInj : Injective ⇑(mfderiv% c z)
+hScale : mfderiv% ⇑S (c z) = S
+hSc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (⇑S ∘ Subtype.val)
+⊢ ℕ∞ω
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:97:5: error(lean.unknownIdentifier): Unknown identifier `radialMovie_smooth`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:101:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:107:15: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:107:28: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:108:24: error(lean.unknownIdentifier): Unknown identifier `radialMovie_smooth`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:112:24: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:112:37: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:113:15: error(lean.unknownIdentifier): Unknown identifier `radialMovie_smooth`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:112:78: error: unsolved goals
+L : Type
+inst✝¹ : TopologicalSpace L
+inst✝ : ChartedSpace E4 L
+D : DiskInput L
+R : RadialDisk D
+r : ℝ
+hr0 : 0 < r
+hr1 : r ≤ 1
+p : ℝ × ↑Circle
+⊢ Injective ⇑(mfderiv% (radialMovieGraph R r) p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:132:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:133:40: error(lean.unknownIdentifier): Unknown identifier `radialMovieGraph_smooth`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:138:23: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:138:36: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:139:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:140:13: error(lean.unknownIdentifier): Unknown identifier `radialMovieGraph_smooth`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:138:76: error: unsolved goals
+L : Type
+inst✝³ : TopologicalSpace L
+inst✝² : ChartedSpace E4 L
+D : DiskInput L
+inst✝¹ : IsManifold 𝓘(ℝ, E4) ∞ L
+inst✝ : T2Space L
+R : RadialDisk D
+r : ℝ
+hr0 : 0 < r
+hr1 : r ≤ 1
+this : CompactSpace ↑Circle := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+⊢ IsProperMap (radialMovieGraph R r) ∧ IsSmoothEmbedding sorry sorry ∞ (radialMovieGraph R r)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:182:17: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:185:25: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:185:38: error(lean.unknownIdentifier): Unknown identifier `«Iₜ».prod`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:192:22: error(lean.unknownIdentifier): Unknown identifier `radialMovieGraph_proper_smoothEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:192:9: error: Tactic `rcases` failed: `x✝ : ?m.456` is not an inductive datatype
+
+exit=1 killed=None peak_rss_kb=4312752 secs=15 run=003-B2SRadialTimeGraph

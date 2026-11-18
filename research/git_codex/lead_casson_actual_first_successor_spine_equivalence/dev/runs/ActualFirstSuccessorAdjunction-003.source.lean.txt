@@ -1,0 +1,179 @@
+import ActualFirstSuccessorFilledCore
+import ActualFirstSuccessorTreeCollapse
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualMitosis
+open Set Topology ContinuousMap unitInterval
+open DifferentialGeometry.Topology MappingCylinderHomotopy DoubleCylinderHomotopyEquiv
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open FiniteChildTraceHomotopy (componentConstants)
+
+section Glue
+variable {A B X Y : Type*} [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
+  (i : A → B) (f : A → X)
+
+private def adjCell : C(B,AdjunctionSpace i f) :=
+  ⟨adjunctionCell i f,continuous_adjunctionCell i f⟩
+
+private def adjLower : C(X,AdjunctionSpace i f) :=
+  ⟨adjunctionLower (i := i) f,continuous_adjunctionLower i f⟩
+
+private def adjDesc (g : C(B,Y)) (h : C(X,Y)) (coh : ∀ a, g (i a) = h (f a)) :
+    C(AdjunctionSpace i f,Y) :=
+  ⟨Quot.lift (Sum.elim g h) (by
+      rintro _ _ ⟨a,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩
+      · exact coh a
+      · exact (coh a).symm),
+    continuous_adjunction_lift _ _ _ (g.continuous.sumElim h.continuous)⟩
+
+end Glue
+
+variable (T : LevelTree) (v : Vertex T 6)
+
+/-- Regroup the original physical tree and collar arcs before adjoining the child graphs. -/
+abbrev FirstGraphAdjunction :=
+  AdjunctionSpace (innerGraphTip T v) (firstConnectingTreeTip T v)
+
+def firstGraphAdjunctionGraph : C(FirstGraphFamily T v,FirstGraphAdjunction T v) :=
+  adjCell (innerGraphTip T v) (firstConnectingTreeTip T v)
+
+def firstGraphAdjunctionTree : C(FirstConnectingTree T v,FirstGraphAdjunction T v) :=
+  adjLower (innerGraphTip T v) (firstConnectingTreeTip T v)
+
+private def firstTreeArcCell : C(BranchVertex T v 1 × I,FirstConnectingTree T v) :=
+  adjCell (fun w : BranchVertex T v 1 => (w,(1:I))) (firstTreeLeaves T v)
+
+private def firstRegroupChild : C(FirstChildComplex T v,FirstGraphAdjunction T v) :=
+  adjDesc (collarArcFoot T v) (innerGraphTip T v)
+    ((firstGraphAdjunctionTree T v).comp (firstTreeArcCell T v)) (firstGraphAdjunctionGraph T v)
+    (fun w => (adjunction_coherence (innerGraphTip T v) (firstConnectingTreeTip T v) w).symm)
+
+def firstGraphRegroup : C(FirstSuccessorComplex T v,FirstGraphAdjunction T v) :=
+  adjDesc (firstParentTreeLeaf T v) (firstChildComplexTip T v)
+    ((firstGraphAdjunctionTree T v).comp (intervalAttachmentIn (firstTreeLeaves T v)))
+    (firstRegroupChild T v) (fun w => congrArg (firstGraphAdjunctionTree T v)
+      (adjunction_coherence (fun w : BranchVertex T v 1 => (w,(1:I))) (firstTreeLeaves T v) w).symm)
+
+private def firstRegroupTreeBack : C(FirstConnectingTree T v,FirstSuccessorComplex T v) :=
+  adjDesc (fun w : BranchVertex T v 1 => (w,(1:I))) (firstTreeLeaves T v)
+    ((adjLower (firstParentTreeLeaf T v) (firstChildComplexTip T v)).comp
+      (adjCell (collarArcFoot T v) (innerGraphTip T v)))
+    (adjCell (firstParentTreeLeaf T v) (firstChildComplexTip T v))
+    (firstSuccessorCollarCell_one T v)
+
+def firstGraphRegroupBack : C(FirstGraphAdjunction T v,FirstSuccessorComplex T v) :=
+  adjDesc (innerGraphTip T v) (firstConnectingTreeTip T v)
+    ((adjLower (firstParentTreeLeaf T v) (firstChildComplexTip T v)).comp
+      (adjLower (collarArcFoot T v) (innerGraphTip T v))) (firstRegroupTreeBack T v)
+    (fun w => (firstSuccessorCollarCell_zero T v w).symm)
+
+def firstGraphRegroupHomeomorph : FirstSuccessorComplex T v ≃ₜ FirstGraphAdjunction T v where
+  toFun := firstGraphRegroup T v
+  invFun := firstGraphRegroupBack T v
+  left_inv p := by
+    induction p using Quot.ind with
+    | mk p =>
+      rcases p with p | p
+      · rfl
+      · induction p using Quot.ind with
+        | mk p => rcases p with p | p <;> rfl
+  right_inv p := by
+    induction p using Quot.ind with
+    | mk p =>
+      rcases p with p | p
+      · rfl
+      · induction p using Quot.ind with
+        | mk p => rcases p with p | p <;> rfl
+  continuous_toFun := (firstGraphRegroup T v).continuous
+  continuous_invFun := (firstGraphRegroupBack T v).continuous
+
+theorem firstGraphRegroup_graph (x : FirstGraphFamily T v) :
+    firstGraphRegroupHomeomorph T v (firstSuccessorGraphCell T v x) =
+      firstGraphAdjunctionGraph T v x := rfl
+
+theorem firstGraphRegroup_collar (w : BranchVertex T v 1) (t : I) :
+    firstGraphRegroupHomeomorph T v (firstSuccessorCollarCell T v w t) =
+      firstGraphAdjunctionTree T v (firstTreeArcCell T v (w,t)) := rfl
+
+/-- The normalized space consists of the filled parent and the original child
+bodies with precisely the child centers identified. -/
+abbrev FirstFilledAdjunction :=
+  AdjunctionSpace (firstChildCenters T v) (firstFilledParentCore T v)
+
+def firstFilledAdjunctionChild : C(FirstChildren T v,FirstFilledAdjunction T v) :=
+  adjCell (firstChildCenters T v) (firstFilledParentCore T v)
+
+def firstFilledAdjunctionCore : C(FirstFilledParent T v,FirstFilledAdjunction T v) :=
+  adjLower (firstChildCenters T v) (firstFilledParentCore T v)
+
+def firstNormalizedRegroupBack : C(FirstFilledAdjunction T v,FirstNormalizedSpan T v) :=
+  adjDesc (firstChildCenters T v) (firstFilledParentCore T v)
+    ((cell (componentConstants (FirstSign T v)) (firstGraphMark T v)).comp
+      (mappingCylinderOriginal (componentConstants (FirstSign T v))))
+    (firstFilledParentMap T v) (fun _ => rfl)
+
+private def firstNormalizedRegroupCylinder :
+    C(MappingCylinder (componentConstants (FirstSign T v)),FirstFilledAdjunction T v) :=
+  let j := firstTraceIndex T v
+  let f := firstGraphMark T v
+  mappingCylinderDesc (componentConstants (FirstSign T v))
+    ((firstFilledAdjunctionCore T v).comp ((cell j f).comp (mappingCylinderProduct j)))
+    (firstFilledAdjunctionChild T v) (fun a => by
+      change firstFilledAdjunctionCore T v (cell j f (mappingCylinderProduct j (a,0))) =
+        firstFilledAdjunctionChild T v (firstChildCenters T v a.1)
+      rw [mappingCylinder_seam]
+      exact (adjunction_coherence (firstChildCenters T v) (firstFilledParentCore T v) a.1).symm)
+
+def firstNormalizedRegroup : C(FirstNormalizedSpan T v,FirstFilledAdjunction T v) :=
+  adjDesc (freeEnd (componentConstants (FirstSign T v))) (firstGraphMark T v)
+    (firstNormalizedRegroupCylinder T v)
+    ((firstFilledAdjunctionCore T v).comp (lower (firstTraceIndex T v) (firstGraphMark T v)))
+    (fun a => congrArg (firstFilledAdjunctionCore T v)
+      (seam (firstTraceIndex T v) (firstGraphMark T v) a))
+
+def firstNormalizedRegroupHomeomorph : FirstNormalizedSpan T v ≃ₜ FirstFilledAdjunction T v where
+  toFun := firstNormalizedRegroup T v
+  invFun := firstNormalizedRegroupBack T v
+  left_inv p := by
+    induction p using Quot.ind with
+    | mk p =>
+      rcases p with p | p
+      · induction p using Quot.ind with
+        | mk p => rcases p with p | p <;> rfl
+      · rfl
+  right_inv p := by
+    induction p using Quot.ind with
+    | mk p =>
+      rcases p with p | p
+      · rfl
+      · induction p using Quot.ind with
+        | mk p =>
+          rcases p with p | p
+          · induction p using Quot.ind with
+            | mk p =>
+              rcases p with p | w
+              · rfl
+              · exact adjunction_coherence (firstChildCenters T v) (firstFilledParentCore T v) w
+          · rfl
+  continuous_toFun := (firstNormalizedRegroup T v).continuous
+  continuous_invFun := (firstNormalizedRegroupBack T v).continuous
+
+theorem firstNormalizedRegroup_child (b : FirstChildren T v) :
+    firstNormalizedRegroupHomeomorph T v
+      (cell (componentConstants (FirstSign T v)) (firstGraphMark T v)
+        (mappingCylinderOriginal (componentConstants (FirstSign T v)) b)) =
+      firstFilledAdjunctionChild T v b := rfl
+
+theorem firstNormalizedRegroup_core (p : FirstFilledParent T v) :
+    firstNormalizedRegroupHomeomorph T v (firstFilledParentMap T v p) =
+      firstFilledAdjunctionCore T v p := by
+  change firstNormalizedRegroupHomeomorph T v
+      ((firstNormalizedRegroupHomeomorph T v).symm (firstFilledAdjunctionCore T v p)) = _
+  exact (firstNormalizedRegroupHomeomorph T v).apply_symm_apply _
+
+end Poincare4D.ActualMitosis

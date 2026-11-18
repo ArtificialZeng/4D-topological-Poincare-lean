@@ -1,0 +1,218 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:55:2: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:59:2: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:71:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨↑x, hk⟩
+in the target expression
+  compressionMap C hh hhε hpos hlt ⟨↑x, hk⟩ = ↑x
+
+case pos
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+x : ↑R
+hx : ↑x ∉ collarBelow C h
+hk : ↑x ∈ closedStripImage C h
+q : ℂ × ℂ
+he : C.Γ q = ↑x
+ht : q.1.im = h
+hn : ‖q.2‖ ≤ s.delta
+hq : q ∈ strip s.delta h
+he' : ⟨↑x, hk⟩ = ⟨C.Γ q, ⋯⟩
+⊢ compressionMap C hh hhε hpos hlt ⟨↑x, hk⟩ = ↑x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hk
+  has type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (closedStripImage C h) ↑x
+  but is expected to have type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (C.Γ '' strip s.delta h) ↑x
+  in the application
+    ⟨↑x, hk⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:112:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨↑x, hy⟩
+in the target expression
+  compressionMap C hh hhε hpos hlt ⟨↑x, hy⟩ ∈ collarBelow C h ↔ ↑x ∈ collarBelow C h
+
+case pos
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+x : ↑R
+q : ℂ × ℂ
+hq : q ∈ strip s.delta h
+he : C.Γ q = ↑x
+hy : ↑x ∈ closedStripImage C h
+he' : ⟨↑x, hy⟩ = ⟨C.Γ q, ⋯⟩
+⊢ compressionMap C hh hhε hpos hlt ⟨↑x, hy⟩ ∈ collarBelow C h ↔ ↑x ∈ collarBelow C h
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hy
+  has type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (closedStripImage C h) ↑x
+  but is expected to have type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (C.Γ '' strip s.delta h) ↑x
+  in the application
+    ⟨↑x, hy⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:131:31: error: Application type mismatch: The argument
+  (isEmbedding_compressionMap C hh hhε hpos hlt).injective he
+has type
+  ⟨↑x, ⋯⟩ = ⟨↑y, ⋯⟩
+but is expected to have type
+  x = y
+in the application
+  congrArg Subtype.val ((isEmbedding_compressionMap C hh hhε hpos hlt).injective he)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:141:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:143:70: error(lean.invalidField): Invalid field `isEmbedding`: The environment does not contain `Function.isEmbedding`, so it is not possible to project the field `isEmbedding` from an expression
+  Continuous.isClosedEmbedding (ContinuousMap.continuous (pasted C hh hhε hpos hlt hs))
+of type
+  Function.Injective ⇑(pasted C hh hhε hpos hlt hs) → IsClosedEmbedding ⇑(pasted C hh hhε hpos hlt hs)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:144:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:167:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((pasted C hh hhε hpos hlt hs) x)
+in the target expression
+  (fun x => ↑((pasted C hh hhε hpos hlt hs) x)) x ∈ C.Γ '' compressedStrip s.delta h lam
+
+case pos
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+hs : s.d = 0
+x : ↑R
+hx : ↑x ∈ closedStripImage C h
+⊢ (fun x => ↑((pasted C hh hhε hpos hlt hs) x)) x ∈ C.Γ '' compressedStrip s.delta h lam
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:170:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (pasted C hh hhε hpos hlt hs) x
+in the target expression
+  (fun x => ↑((pasted C hh hhε hpos hlt hs) x)) x ∈ R \ closedStripImage C h
+
+case neg
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+hs : s.d = 0
+x : ↑R
+hx : ↑x ∉ closedStripImage C h
+⊢ (fun x => ↑((pasted C hh hhε hpos hlt hs) x)) x ∈ R \ closedStripImage C h
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:203:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨↑x, hk⟩
+in the target expression
+  compressionMap C hh hhε hpos hlt ⟨↑x, hk⟩ ∉ physicalBoundary Q (m + 1)
+
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+hs : s.d = 0
+x : ↑R
+hx : ↑x ∈ collarBelow C h
+q : ℂ × ℂ
+he : C.Γ q = ↑x
+h₀ : 0 ≤ q.1.im
+ht : q.1.im < h
+hn : ‖q.2‖ ≤ s.delta
+hq : q ∈ strip s.delta h
+hk : ↑x ∈ closedStripImage C h
+he' : ⟨↑x, hk⟩ = ⟨C.Γ q, ⋯⟩
+⊢ compressionMap C hh hhε hpos hlt ⟨↑x, hk⟩ ∉ physicalBoundary Q (m + 1)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hk
+  has type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (closedStripImage C h) ↑x
+  but is expected to have type
+    @Membership.mem (↑(Stage Q (m + 1))) (Set ↑(Stage Q (m + 1))) instMembership (C.Γ '' strip s.delta h) ↑x
+  in the application
+    ⟨↑x, hk⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:264:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑x ∈ _a
+Error: Application type mismatch: The argument
+  x
+has type
+  ↑R
+but is expected to have type
+  { x // x ∈ _a }
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case h₂
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hpos : 0 < lam
+hlt : lam < 1
+hs : s.d = 0
+x : ↑R
+hx : ↑x ∈ R
+⊢ (fun x => ↑((pasted C hh hhε hpos hlt hs) x)) x ∈ range ⇑(canonical C hh hhε hpos hlt hs)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_pasted_branch_compression/source/B7BPastedBranch.lean:314:14: error: Application type mismatch: The argument
+  havoid
+has type
+  r.childMark (compressMark lam hpos hlt p) ∉ physicalBoundary Q (m + 1)
+but is expected to have type
+  (canonical C hh hhε hpos hlt hs) ((rootMark (B7A.tree Q (seamPort s)) m) p) ∉ physicalBoundary Q (m + 1)
+in the application
+  ⟨rfl, havoid⟩
+
+exit=1 killed=None peak_rss_kb=4150240 secs=23 run=006-B7BPastedBranch

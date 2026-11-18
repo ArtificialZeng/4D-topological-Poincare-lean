@@ -1,0 +1,7 @@
+import GPLRow3ResidentChart
+import GPLRow3FaceRim
+open Poincare4D.Thm51Rows34
+#print axioms row3ResidentChart
+#print axioms row3Resident_uniform_width
+#print axioms row3Rim_no_open_chart_of_resident
+#print axioms row3Rim_exists_misses_attach

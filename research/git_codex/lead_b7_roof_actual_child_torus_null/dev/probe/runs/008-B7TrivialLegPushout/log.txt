@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7TrivialLegPushout.lean:91:32: error: don't know how to synthesize placeholder for argument `HN`
+context:
+A L R Z C : Type
+inst✝⁴ : Group A
+inst✝³ : Group L
+inst✝² : Group R
+inst✝¹ : Group Z
+inst✝ : Group C
+f : A →* L
+g : A →* R
+i : L →* Z
+j : R →* Z
+S : IsPushout (GrpCat.ofHom f) (GrpCat.ofHom g) (GrpCat.ofHom i) (GrpCat.ofHom j)
+hg : ∀ (x : A), g x = 1
+e : R ≃* C
+x : ↑↧L
+⊢ Subgroup.normalClosure (Set.range ⇑f) ≤ i.ker
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7TrivialLegPushout.lean:85:24: error: unsolved goals
+A L R Z C : Type
+inst✝⁴ : Group A
+inst✝³ : Group L
+inst✝² : Group R
+inst✝¹ : Group Z
+inst✝ : Group C
+f : A →* L
+g : A →* R
+i : L →* Z
+j : R →* Z
+S : IsPushout (GrpCat.ofHom f) (GrpCat.ofHom g) (GrpCat.ofHom i) (GrpCat.ofHom j)
+hg : ∀ (x : A), g x = 1
+e : R ≃* C
+x : ↑↧L
+⊢ (quotientFactorsWrite f g i j S hg e false) ↑x = i x
+
+exit=1 killed=None peak_rss_kb=0 secs=9 run=008-B7TrivialLegPushout

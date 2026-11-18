@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Supply RSS for the existing builders' exact ps query on sandboxed macOS."""
+import ctypes
+import sys
+
+
+if len(sys.argv) != 5 or sys.argv[1:4] != ["-o", "rss=", "-p"]:
+    raise SystemExit("Expected ps -o rss= -p PID")
+
+# Darwin's PROC_PIDTASKINFO starts with uint64 virtual_size and resident_size.
+libproc = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+libproc.proc_pidinfo.argtypes = [
+    ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int
+]
+task_info = (ctypes.c_uint64 * 12)()
+size = libproc.proc_pidinfo(
+    int(sys.argv[4]), 4, 0, ctypes.byref(task_info), ctypes.sizeof(task_info)
+)
+if size != ctypes.sizeof(task_info):
+    raise SystemExit(1)
+print(task_info[1] // 1024)

@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:42:38: error: failed to synthesize
+  IsIso ((lX Q k).map (uArrow Q k))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:95:2: error: Type mismatch
+  IsPushout.hom_ext (roofMarkedPushout Q k) ?m.54 ?m.64
+has type
+  ?m.43 = ?m.44
+but is expected to have type
+  F = descend Q k f g t h
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:109:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  TwoPoints.track ?m ?v (TwoPoints.point ?m true)
+in the target expression
+  readHom (singleExtend (leftTrack Q k) f fun x => 1) (leftTrack Q k (pL Q k true)) = 1
+
+Q : LevelTree
+k : Fin (Q.kinkCount 0 (rootVertex Q))
+G : Type
+inst✝ : Group G
+f : A Q k →* G
+h : readHom (singleExtend (leftTrack Q k) f fun x => 1) (leftTrack Q k (pL Q k true)) = 1
+⊢ readHom (leftCocone Q k f) (uArrow Q k) = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  TwoPoints.track ?m ?v (TwoPoints.point ?m true)
+in the target expression
+  readHom (singleExtend (rightTrack Q k) g ((pointsR Q k).weight t)) (rightTrack Q k (pR Q k true)) =
+    (pointsR Q k).weight t (pR Q k true)
+
+Q : LevelTree
+k : Fin (Q.kinkCount 0 (rootVertex Q))
+G : Type
+inst✝ : Group G
+g : B Q k →* G
+t : G
+h :
+  readHom (singleExtend (rightTrack Q k) g ((pointsR Q k).weight t)) (rightTrack Q k (pR Q k true)) =
+    (pointsR Q k).weight t (pR Q k true)
+⊢ readHom (rightCocone Q k g t) (vArrow Q k) = t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:134:68: error: failed to synthesize
+  IsIso ((lX Q k).map (uArrow Q k))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:158:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  TwoPoints.track ?m ?v (TwoPoints.point ?m true)
+in the target expression
+  readHom (singleExtend (ambientTrack Q k) f fun x => 1) (ambientTrack Q k (pX Q k true)) = 1
+
+case hv
+Q : LevelTree
+k : Fin (Q.kinkCount 0 (rootVertex Q))
+G : Type
+inst✝ : Group G
+f : P Q k →* G
+hh : readHom (singleExtend (ambientTrack Q k) f fun x => 1) (ambientTrack Q k (pX Q k true)) = 1
+⊢ readHom (baseFunctor Q k f) ((lX Q k).map (uArrow Q k)) = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:173:6: error: failed to synthesize
+  IsIso (ambientTrack Q k (pX Q k true))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:188:8: error: 'change' tactic failed, pattern
+  lX Q k ⋙ baseFunctor Q k f = lX Q k ⋙ baseFunctor Q k g
+is not definitionally equal to target
+  DifferentialGeometry.Topology.VanKampen.selectedLeftToAmbient (roofMarks Q k) (roofU Q k) ≫ ?m.54 =
+    DifferentialGeometry.Topology.VanKampen.selectedLeftToAmbient (roofMarks Q k) (roofU Q k) ≫ ?m.55
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofCocone.lean:190:8: error: 'change' tactic failed, pattern
+  rX Q k ⋙ baseFunctor Q k f = rX Q k ⋙ baseFunctor Q k g
+is not definitionally equal to target
+  DifferentialGeometry.Topology.VanKampen.selectedRightToAmbient (roofMarks Q k) (roofV Q k) ≫ ?m.54 =
+    DifferentialGeometry.Topology.VanKampen.selectedRightToAmbient (roofMarks Q k) (roofV Q k) ≫ ?m.55
+
+exit=1 killed=None peak_rss_kb=0 secs=50 run=012-B7BasedRoofCocone

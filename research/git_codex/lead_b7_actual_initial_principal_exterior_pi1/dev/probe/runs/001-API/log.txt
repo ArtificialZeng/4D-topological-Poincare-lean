@@ -1,0 +1,59 @@
+Poincare4D.B7RestrictedRoof.principalRetraction {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) :
+  B7Exterior.RetractionTrack (B7RestrictedRoof.principalOpen h41 G pin) (B7WholeExterior.positiveExterior Q)
+Poincare4D.B7RoofCover.principalRetraction {Q : FiniteBranchingPlumbingTower.LevelTree} {J : B7RoofCover.Input Q}
+  (D : B7RoofCover.Radii J) : B7RoofCover.Retraction (B7RoofCover.principal D) (B7Roof.positiveFace Q)
+Poincare4D.B7RestrictedPort.compareLeft {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (F : Set (FiniteBranchingPlumbingTower.PortIndex Q 0)) (a : FiniteBranchingPlumbingTower.PortIndex Q 0) :
+  FundamentalGroup (↑(B7RestrictedPort.stepLeft h41 G pin F a))
+      (DifferentialGeometry.Topology.VanKampen.leftBasepoint (B7RestrictedPort.stepLeft h41 G pin F a)
+        (B7RestrictedPort.stepAnchor h41 G pin F a) ⋯) →*
+    FundamentalGroup (↑(B7RoofCover.stepLeft (B7RestrictedRoof.radii h41 G pin) F a))
+      (DifferentialGeometry.Topology.VanKampen.leftBasepoint
+        (B7RoofCover.stepLeft (B7RestrictedRoof.radii h41 G pin) F a)
+        (B7RoofCover.stepAnchor (B7RestrictedRoof.radii h41 G pin) F a) ⋯)
+Poincare4D.B7RestrictedPort.compareOverlap_longitude {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (F : Set (FiniteBranchingPlumbingTower.PortIndex Q 0)) (a : FiniteBranchingPlumbingTower.PortIndex Q 0)
+  (v : FundamentalGroup DifferentialGeometry.Topology.loopCircle 0) :
+  (B7RestrictedPort.compareOverlap h41 G pin F a)
+      ((FundamentalGroup.mapOfEq (B7RestrictedPort.overlapLongitudeSection h41 G pin F a) ⋯) v) =
+    (FundamentalGroup.mapOfEq (B7RoofCover.stepLongitudeSection (B7RestrictedRoof.radii h41 G pin) F a) ⋯) v
+Poincare4D.B7Shared.sharedPoint_eq_oldOutside {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (p : B7Shared.OutsidePoint Q) : B7Shared.sharedPoint Q p = B7AnnularAccess.outsideRoofPoint Q p
+Poincare4D.B7Shared.old_annular_longitude_word {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (k : B7Shared.Kinks Q) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin) :
+  have l := B7Shared.annularLongitudeLoop h41 G pin a;
+  have e := ⋯;
+  have d := (B7Shared.commonPresentation Q k p) (B7Shared.annularDifference k h41 G pin p hp a);
+  (B7Shared.commonPresentation Q k p)
+      ((B7Shared.pull (B7Shared.oldExteriorLeg h41 G pin p hp a)) (B7Shared.loopClass (l.map ⋯))) =
+    d⁻¹ *
+        (B7Based.roofBasedPresentation Q k)
+          ((B7Shared.pull (B7Shared.falseMarkToJoint k h41 G pin a))
+            (B7Shared.loopClass
+              ((B7RoofCover.rootMarkedLongitudeLoop (B7RestrictedRoof.radii h41 G pin) a).cast e e))) *
+      d
+DifferentialGeometry.Topology.VanKampen.fundamentalGroup_isPushout.{u} {X : Type u} [TopologicalSpace X] (U V : Set X)
+  (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace ↑U]
+  [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)] :
+  DifferentialGeometry.Topology.VanKampen.basedGroupSquareIsPushoutStatement U V x₀ hx₀
+Poincare4D.B7Exterior.pi1_map_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+  (f : C(X, Y)) (g : C(Y, Z)) (x : X) :
+  FundamentalGroup.map (g.comp f) x = (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x)
+Poincare4D.B7RoofCover.fundamentalGroup_mapOfEq_comp {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {Z : Type}
+  [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) {x : X} {y : Y} {z : Z} (hf : f x = y) (hg : g y = z) :
+  FundamentalGroup.mapOfEq (g.comp f) ⋯ = (FundamentalGroup.mapOfEq g hg).comp (FundamentalGroup.mapOfEq f hf)
+Poincare4D.B7RoofCover.markedTorusHomeo {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) :
+  FiniteKinkPorts.OuterTorus (↑(B7RoofCover.seam Q a)).count ≃ₜ ↑(B7RoofCover.torus Q a)
+Path.Homotopy.refl.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ : X} (p : Path x₀ x₁) : p.Homotopy p
+Path.Homotopic.map.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {x₀ x₁ : X}
+  {p q : Path x₀ x₁} (h : p.Homotopic q) (f : C(X, Y)) : (p.map ⋯).Homotopic (q.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/API.lean:17:7: error(lean.unknownIdentifier): Unknown constant `SimplyConnectedSpace.of_contractible`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/API.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `simplyConnectedSpace_iff_paths_homotopic`
+
+exit=1 killed=None peak_rss_kb=0 secs=39 run=001-API

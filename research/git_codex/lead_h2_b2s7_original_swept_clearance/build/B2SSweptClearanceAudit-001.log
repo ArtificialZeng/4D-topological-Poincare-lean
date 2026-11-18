@@ -1,0 +1,112 @@
+crossing_flow_image_closure
+  X : ∀ (t : ℝ),
+  C.flow.flow t '' closure[instTopologicalSpaceSubtype] (range X.gamma) =
+    closure[instTopologicalSpaceSubtype] (range X.gamma)
+crossing_flow_fixed_endpoints C : ∀ (t : ℝ), C.flow.flow t C.p = C.p ∧ C.flow.flow t C.q = C.q
+fun {L} =>
+  originalSweptRoom_iff_clearance
+    X : ∀ {L : ℝ},
+  0 ≤ L →
+    (Nonempty (OriginalSweptRoom X L) ↔
+      closure[instTopologicalSpaceSubtype] (range X.gamma) ⊆ originalCancellationRoom D)
+fun {L} =>
+  exists_original_compact_swept_support
+    X : ∀ {L : ℝ},
+  0 ≤ L →
+    closure[instTopologicalSpaceSubtype] (range X.gamma) ⊆
+        interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N →
+      ∃ O K,
+        IsOpen[instTopologicalSpaceSubtype] O ∧
+          closure[instTopologicalSpaceSubtype] (range X.gamma) ⊆ O ∧
+            IsCompact (closure[instTopologicalSpaceSubtype] O) ∧
+              K = originalSweep C L (closure[instTopologicalSpaceSubtype] O) ∧
+                IsCompact K ∧
+                  K ⊆ interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N ∧
+                    ∀ x ∈ K, nativeModel.IsInteriorPoint x
+pairRemoval_endpoints_clear : PairRemoval C → Disjoint {C.p, C.q} (closure[instTopologicalSpaceSubtype] D.N)
+sweptCalibration_of_badSet_subset k tr hfield R hB : OriginalSweptCalibration R k tr
+@canonical_sweptCalibration : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  (R : OriginalSweptRoom X (C.b - C.a)) (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ S.f) {ε : ℝ} (hε : 0 < ε)
+  (hchart : ∀ (r : ↑(W U)) (hr : r ∈ {C.p, C.q}), (C.strip.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < C.strip.rm r hr ^ 2)
+  (hlt : S.f C.p + 2 * ε < S.f C.q) (B : CancelBufferCone.CanonicalBufferCone C.strip C.flow hp hq ε)
+  (N : NativeFullCancelConstsTargets.NativeFullCancelConsts B.data B.σ ε)
+  (G : GoodCancelConsts.NativeGood B N hg hε hchart hlt) (Φ : Flow ℝ ↑(W U)),
+  have k := GoodCancelConsts.parameters B N hg hε hchart hlt;
+  (∀ (x : ↑(W U)), IsMIntegralCurve (fun t => Φ.toFun t x) k.field) →
+    NativeCancelInteriorBadSet.badSet k ⊆ R.O →
+      ∃ c tr, tr.cancellationField = k.field ∧ tr.cancellationFlow = Φ ∧ OriginalSweptCalibration R k tr
+@changes_of_originalSweptCalibration : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {k : NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq} {c : SourceData fiveModel S.f C.a C.b}
+  {tr : Transit c} {R : OriginalSweptRoom X (C.b - C.a)},
+  OriginalSweptCalibration R k tr →
+    ∀ (T : MorseState D),
+      T.f = NativeRelativeCancelTransit.calibrated tr →
+        T.V = k.field →
+          (∀ x ∉ originalSweep C (C.b - C.a) (NativeCancelInteriorBadSet.badSet k), C.strip.V x = S.V x) → Changes S T
+Poincare4D.B2S.OriginalSweptRoom.mk._flat_ctor: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.mk.sizeOf_spec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.open_O: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.mk.injEq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalCancellationRoom: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom._sizeOf_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.rec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptCalibration._proof_1: [propext]
+Poincare4D.B2S.OriginalSweptRoom.orbit_in: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.casesOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.compact_closure: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.sweep_in: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.O: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.ctorIdx: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom._sizeOf_inst: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.noConfusionType: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.sweep_interior: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.mk: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalSweep: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.L_nonneg: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptCalibration: [propext, Classical.choice, Quot.sound]
+_private.B2SSweptClearanceTarget.0.Poincare4D.B2S.fiveIsManifold: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.mk.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.mk.inj: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.OriginalSweptRoom.recOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalFlow_joint_continuous: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalSweptRoom_iff_clearance: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_flow_fixed_endpoints: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.exists_originalSweptRoom: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalSweptRoom_support_compact: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_physical_interior._simp_1_1: [propext]
+Poincare4D.B2S.exists_stripWidth_sweptRoom: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalSweep_mono: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.pairRemoval_endpoints_clear._simp_1_1: [propext]
+Poincare4D.B2S.pairRemoval_endpoints_clear: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.originalSweep_compact: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_physical_interior._simp_1_2: [propext]
+_private.B2SSweptClearance.0.Poincare4D.B2S.fiveIsManifold: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_physical_interior: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.subset_originalSweep: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.pairRemoval_endpoints_clear._simp_1_2: [propext]
+Poincare4D.B2S.originalSweptRoom_closure_in: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_flow_image_closure: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.sweptCalibration_of_badSet_subset: [propext, Classical.choice, Quot.sound]
+_private.B2SSweptCalibration.0.Poincare4D.B2S.fiveIsManifold: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.cancellationFlow_eq_original_off_sweep: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.original_badSet_subset_iff._simp_1_1: [propext]
+Poincare4D.B2S.original_badSet_subset_iff: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.mem_originalSweep_iff: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.original_badSet_subset_iff._simp_1_2: [propext]
+Poincare4D.B2S.changes_of_originalSweptCalibration: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.canonical_sweptCalibration: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room._proof_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room._proof_3: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.exists_original_compact_swept_support: [propext, Classical.choice, Quot.sound]
+_private.B2SSweptCalibrationConsumer.0.Poincare4D.B2S.fiveIsManifold: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room._proof_4: [propext]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.stripWidthRoom_of_bounded_room._proof_5: [propext, Classical.choice, Quot.sound]
+B2S_SWEPT_CLEARANCE_AUDIT_PASS owned=62 closure=66259 axioms=[Quot.sound, Classical.choice, propext]

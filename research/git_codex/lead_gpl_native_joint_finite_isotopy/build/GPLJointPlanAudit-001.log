@@ -1,0 +1,61 @@
+GPL_JOINT_MODULE GPLJointPlanStatements OWNED 27
+GPL_JOINT_MODULE GPLScheduledFrames OWNED 9
+GPL_JOINT_MODULE GPLScheduledSmooth OWNED 4
+GPL_JOINT_MODULE GPLJointCoveredPlan OWNED 1
+GPL_JOINT_MODULE GPLCompositeChartSmall OWNED 1
+GPL_JOINT_MODULE GPLFiniteNativeHits OWNED 2
+GPL_JOINT_MODULE GPLGlobalResult OWNED 2
+GPL_JOINT_EXACT Poincare4D.GPL.Global.globalDiskTransversality_holds Poincare4D.GPL.Global.globalDiskTransversalityTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+GPL_JOINT_EXACT Poincare4D.GPL.Global.jointCoveredPlan_holds Poincare4D.GPL.Global.JointCoveredPlan AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+GPL_JOINT_EXACT Poincare4D.GPL.Global.finiteNativeHits_holds Poincare4D.GPL.Global.finiteNativeHitsTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+GPL_JOINT_USES Poincare4D.GPL.Global.globalDiskTransversality_holds [Poincare4D.GPL.Global.originalIncidenceCover_holds,
+ Poincare4D.GPL.Global.originalIncidenceCores_holds,
+ Poincare4D.GPL.Global.finiteCoveredPlan_holds,
+ Poincare4D.GPL.Global.FiniteCoveredPlanOutcome.literal_terminal,
+ Poincare4D.GPL.Global.FiniteCoveredPlanOutcome.hits_in_original_windows,
+ Poincare4D.GPL.Global.FiniteCoveredPlanOutcome.transverse,
+ Poincare4D.GPL.Global.compactCompositeChartMargin,
+ Poincare4D.GPL.Global.jointCoveredPlan_holds,
+ Poincare4D.GPL.Global.finiteNativeHits_holds,
+ Poincare4D.GPL.Global.Problem.separated,
+ Poincare4D.GPL.finiteIncidence_native]
+GPL_JOINT_USES Poincare4D.GPL.Global.jointCoveredPlan_holds [Poincare4D.GPL.Global.CoveredPlanTrace.frames,
+ Poincare4D.GPL.Global.CoveredPlanTrace.frames_length,
+ Poincare4D.GPL.Global.CoveredPlanTrace.frames_ambient,
+ Poincare4D.GPL.Global.CoveredPlanTrace.frames_native,
+ Poincare4D.GPL.Global.CoveredPlanFrame.marking,
+ Poincare4D.GPL.Global.CoveredPlanFrame.joint,
+ Poincare4D.GPL.Global.CoveredPlanFrame.joint_inverse,
+ Poincare4D.GPL.Global.CoveredPlanFrame.lift_joint,
+ Poincare4D.GPL.Global.CoveredPlanFrame.lift_joint_inverse,
+ Poincare4D.GPL.Global.CoveredPlanFrame.smooth,
+ Poincare4D.GPL.Global.CoveredPlanFrame.smooth_inverse,
+ Poincare4D.GPL.Global.CoveredPlanFrame.fixed,
+ Poincare4D.GPL.Global.CoveredPlanFrame.initial,
+ Poincare4D.GPL.Global.CoveredPlanFrame.terminal,
+ Poincare4D.GPL.Global.CoveredPlanFrame.small,
+ Poincare4D.GPL.Global.CoveredPlanBudget.prefix_lt,
+ Poincare4D.GPL.Global.scheduledFrames,
+ Poincare4D.GPL.Global.scheduledFrames_before,
+ Poincare4D.GPL.Global.scheduledFrames_after,
+ Poincare4D.GPL.Global.frameTime,
+ Poincare4D.GPL.Global.transition_smooth_at,
+ Poincare4D.GPL.Global.invariant_of_fixed_compl]
+GPL_JOINT_USES Poincare4D.GPL.Global.finiteNativeHits_holds [Poincare4D.GPL.Global.isolateNativeHit,
+ Poincare4D.GPL.Global.Problem.first,
+ Poincare4D.GPL.Global.Problem.second,
+ Poincare4D.GPL.Global.Window.compact,
+ Poincare4D.Thm51Rows34.R2.TransverseAt.determinant_ne,
+ Poincare4D.Thm51Rows34.R2.ImmersedSurface.smooth,
+ ContDiffAt.toOpenPartialHomeomorph,
+ Poincare4D.GPL.derivative_injective_of_det_ne,
+ Poincare4D.GPL.det_ne_of_injective,
+ OpenPartialHomeomorph.injOn,
+ finite_of_compact_of_discrete]
+GPL_JOINT_PLAN_PASS OWNED 46 CLOSURE 50715 AXIOMS [propext, Quot.sound, Classical.choice]

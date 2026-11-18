@@ -1,0 +1,13 @@
+import ActualFirstSuccessorSpineTerminal
+import Poincare4D.JointRetracing
+open ContinuousMap
+#check ContinuousMap.curry
+#check ContinuousMap.uncurry
+#check ContinuousMap.continuous_eval
+#check ContinuousMap.eval
+#check ContinuousMap.Homotopy.cast
+#check ContinuousMap.HomotopyRel.eq_fst
+#check Poincare4D.JointRetracing.cancellation
+#check DifferentialGeometry.Topology.Homotopy.StrongDeformationRetract.mk
+#check DifferentialGeometry.Topology.Homotopy.StrongDeformationRetract.restrict
+#check IsEmbedding.toHomeomorph

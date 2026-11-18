@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelStraightening.lean:42:36: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+n : ℕ
+hn : Module.finrank ℝ E = n + 1
+g : E → ℝ
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+hg : ContDiffOn ℝ ∞ g S
+a : ℝ → E
+J : Set ℝ
+hJ : IsOpen J
+h0J : 0 ∈ J
+ha : ContDiffOn ℝ ∞ a J
+haS : MapsTo a J S
+hga : ∀ t ∈ J, g (a t) = t
+this✝ : Nontrivial E :=
+  Module.nontrivial_of_finrank_pos
+    (Decidable.byContradiction fun a => level_product_chart_via_straightening._proof_1_1 n hn a)
+this : CompleteSpace E := FiniteDimensional.complete ℝ E
+ha0 : ContDiffAt ℝ ∞ a 0
+hg0 : ContDiffAt ℝ ∞ g (a 0)
+v : E := deriv a 0
+d : E →L[ℝ] ℝ := fderiv ℝ g (a 0)
+hav : HasDerivAt a v 0
+hgd : HasFDerivAt g d (a 0)
+hga' : g ∘ a =ᶠ[𝓝 0] id
+hv : d v = 1
+b : ℝ → E
+hbs : ContDiff ℝ ∞ b
+hba : b =ᶠ[𝓝 0] a
+γ : ℝ → E := fun t => b (t - 1)
+hγs : ContDiff ℝ ∞ γ
+hγ1 : γ 1 = a 0
+hb0 : HasDerivAt b v 0
+hb1 : HasDerivAt b v (1 - 1)
+hshift : HasDerivAt (fun t => t - 1) 1 1
+hh : HasDerivAt (b ∘ fun t => t - 1) v 1
+⊢ γ = b ∘ fun t => t - 1
+
+exit=1 killed=None peak_rss_kb=0 secs=9 run=078-ARCLevelStraightening

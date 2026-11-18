@@ -1,0 +1,129 @@
+sharedWhiskerU Q k p : Path ((outsideInU Q k) p) (uMark Q k false)
+sharedWhisker Q k p : Path (sharedPoint Q p) (roofObject Q k false)
+commonPresentation Q k p : FundamentalGroup (spaceX Q) (sharedPoint Q p) ≃* ActualWords Q k
+betweenPorts Q k p j : Path (roofObject Q k false) (roofObject Q j false)
+crossPortWords Q k p j : ActualWords Q j ≃* ActualWords Q k
+crossPortWords_common Q k p
+  j : ∀ (g : FundamentalGroup (spaceX Q) (sharedPoint Q p)),
+  (crossPortWords Q k p j) ((commonPresentation Q j p) g) = (commonPresentation Q k p) g
+shared_stable_word Q k
+  p : (commonPresentation Q k p) (loopClass (sharedReturnPath Q k p)) =
+  stableWord (leftEndMap Q k true) (rightRelator Q k)
+coreProjectedLoop_word Q k p e
+  l : (commonPresentation Q k p) (loopClass (coreProjectedLoop Q k p e l)) = phaseLeftWord Q k e l
+shared_true_right_conjugacy Q k p
+  r : (commonPresentation Q k p) (loopClass (sharedRightLoop Q k p true r)) =
+  (stableWord (leftEndMap Q k true) (rightRelator Q k))⁻¹ * phaseLeftWord Q k true r *
+    stableWord (leftEndMap Q k true) (rightRelator Q k)
+shared_true_right_word Q k p
+  r : (commonPresentation Q k p) (loopClass (sharedRightLoop Q k p true r)) =
+  (leftWord (leftEndMap Q k true) (rightRelator Q k)) ((rightRelator Q k) (overlapLoopClass Q k true r))
+outsideLegU_value : ∀ (Q : LevelTree) (k : Kinks Q) (p : OutsidePoint Q) (t : ↑I),
+  ↑((outsideLegU Q k p) t) = sharedPoint Q ((outsideProductPath Q k p) t)
+falseTrackU_coordinates : ∀ (Q : LevelTree) (k : Kinks Q) (u : ↑I),
+  ↑((falseTrackU Q k) u) =
+    (H Q) (atCylinder (B7Roof.sign Q) k (markPhase Q k false, blend u (endTime false) (objectTime false)))
+otherStable_is_leftWord : ∀ (Q : LevelTree) (j k : Kinks Q) (p : OutsidePoint Q) (hne : j ≠ k),
+  (crossPortWords Q k p j) (stableWord (leftEndMap Q j true) (rightRelator Q j)) =
+    (leftWord (leftEndMap Q k true) (rightRelator Q k)) (loopCoefficient Q k p (sharedReturnPath Q j p) ⋯)
+otherPhase_is_leftWord : ∀ (Q : LevelTree) (j k : Kinks Q) (p : OutsidePoint Q) (hne : j ≠ k) (e : Bool)
+  (l : PhaseLoop Q j e),
+  (crossPortWords Q k p j) (phaseLeftWord Q j e l) =
+    (leftWord (leftEndMap Q k true) (rightRelator Q k)) (loopCoefficient Q k p (sharedPhaseLoop Q j p e l) ⋯)
+native_track_difference : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q),
+  whiskerDifference (rightWhisker Q k base true) (endWhisker Q k base true) = loopClass (sharedReturnPath Q k base)
+retracted_phaseLoopU : ∀ (Q : LevelTree) (k : Kinks Q) (e : Bool) (p : PhaseLoop Q k e) (t : ↑I),
+  ↑↑((leftRetract Q k) ((phaseLoopU Q k e p) t)) =
+    (B7Roof.rootBlock Q)
+      (FiniteKinkPlumbing.outsideInclusion (B7Roof.sign Q)
+        (FiniteKinkPorts.outsidePort ⟨(k, e), rimPortToTorus (verticalEndPort (B7Roof.sign Q k) e (p t))⟩))
+both_phase_turn_words : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q) (e : Bool),
+  (commonPresentation Q k base) (loopClass (sharedPhaseLoop Q k base e (firstPhaseTurn Q k e))) =
+      phaseLeftWord Q k e (firstPhaseTurn Q k e) ∧
+    (commonPresentation Q k base) (loopClass (sharedPhaseLoop Q k base e (secondPhaseTurn Q k e))) =
+      phaseLeftWord Q k e (secondPhaseTurn Q k e)
+both_true_turn_conjugacies : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q),
+  have t := stableWord (leftEndMap Q k true) (rightRelator Q k);
+  (commonPresentation Q k base) (loopClass (sharedRightLoop Q k base true (firstPhaseTurn Q k true))) =
+      t⁻¹ * phaseLeftWord Q k true (firstPhaseTurn Q k true) * t ∧
+    (commonPresentation Q k base) (loopClass (sharedRightLoop Q k base true (secondPhaseTurn Q k true))) =
+      t⁻¹ * phaseLeftWord Q k true (secondPhaseTurn Q k true) * t
+crossPort_phase_word : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q) (j : Kinks Q) (e : Bool)
+  (p : PhaseLoop Q j e),
+  (commonPresentation Q k base) (loopClass (sharedPhaseLoop Q j base e p)) =
+    (crossPortWords Q k base j) (phaseLeftWord Q j e p)
+crossPort_right_phase_word : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q) (j : Kinks Q)
+  (p : PhaseLoop Q j true),
+  (commonPresentation Q k base) (loopClass (sharedRightLoop Q j base true p)) =
+    (crossPortWords Q k base j)
+      ((stableWord (leftEndMap Q j true) (rightRelator Q j))⁻¹ * phaseLeftWord Q j true p *
+        stableWord (leftEndMap Q j true) (rightRelator Q j))
+crossPort_stable_word : ∀ (Q : LevelTree) (k : Kinks Q) (p : OutsidePoint Q) (j : Kinks Q),
+  (commonPresentation Q k p) (loopClass (sharedReturnPath Q j p)) =
+    (crossPortWords Q k p j) (stableWord (leftEndMap Q j true) (rightRelator Q j))
+crossPortWords_cocycle : ∀ (Q : LevelTree) (k : Kinks Q) (base : OutsidePoint Q) (j l : Kinks Q) (w : ActualWords Q l),
+  (crossPortWords Q k base j) ((crossPortWords Q j base l) w) = (crossPortWords Q k base l) w
+@oldExteriorLeg_mem : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (p : OutsidePoint Q) (hp : ↑(outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin) (a : PortIndex Q 0) (u : ↑I),
+  ↑((oldExteriorLeg h41 G pin p hp a) u) ∈ B7WholeExterior.positiveExterior Q
+@radialFaceTrack_coords : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (a : PortIndex Q 0) (u : ↑I) (r : ℝ) (z : ↑(B7Parent.NormalDisk ((radii h41 G pin).R a)))
+  (hz : ↑((B7RoofCover.patchStageCoordinates (radii h41 G pin) a) (↑r, z)) ∈ annulus h41 G pin a),
+  ↑((radialFaceTrack h41 G pin a) (u, ⟨↑((B7RoofCover.patchStageCoordinates (radii h41 G pin) a) (↑r, z)), hz⟩)) =
+    B7Parent.zeroRead ((coverInput G pin).collar a) (r, (1 - ↑u) • ↑z)
+@radialFaceSlide_coords : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (a : PortIndex Q 0) (u : ↑I),
+  ↑((radialFaceSlide h41 G pin a) u) =
+    B7Parent.zeroRead ((coverInput G pin).collar a) (0, (1 - ↑u) • ↑(3 / 4 * (↑(B7RoofCover.seam Q a)).delta))
+@annularEndpoint_joint : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (a : PortIndex Q 0),
+  (includeFace Q) ((annularEndpoint h41 G pin a) (annularAnchor h41 G pin a)) = oldJointRoof G pin h41 a
+@oldFaceWhisker_is_old : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (p : OutsidePoint Q) (hp : ↑(outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin) (a : PortIndex Q 0),
+  ((oldFaceWhisker h41 G pin p hp a).map ⋯).cast ⋯ ⋯ =
+    oldRootWhiskerViaAnnulus h41 G pin (survivingOutsideFace h41 G pin p hp) a
+@old_annular_word_at_original_port : ∀ {Q : LevelTree} (k : Kinks Q) (h41 : theorem41Strong) (G : GeometricTower Q 3)
+  (pin : BlockPin G) (p : OutsidePoint Q) (hp : ↑(outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin)
+  (l : Path (annularAnchor h41 G pin (B7Thinning.rootPort Q k)) (annularAnchor h41 G pin (B7Thinning.rootPort Q k))),
+  let a := B7Thinning.rootPort Q k;
+  have d := (commonPresentation Q k p) (annularDifference k h41 G pin p hp a);
+  (commonPresentation Q k p) ((pull (oldExteriorLeg h41 G pin p hp a)) (loopClass (l.map ⋯))) =
+    d⁻¹ * (roofBasedPresentation Q k) ((pull (falseMarkToJoint k h41 G pin a)) (loopClass (l.map ⋯))) * d
+@annularLongitude_after_slide : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (a : PortIndex Q 0) (θ : DifferentialGeometry.Topology.loopCircle),
+  (annularEndpoint h41 G pin a) ((annularLongitude h41 G pin a) θ) =
+    (B7RoofCover.rootMarkedLongitude (radii h41 G pin) a) θ
+@annularLongitudeLoop_after_slide : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3)
+  (pin : BlockPin G) (a : PortIndex Q 0),
+  (annularLongitudeLoop h41 G pin a).map ⋯ = (rootMarkedLongitudeLoop (radii h41 G pin) a).cast ⋯ ⋯
+@old_annular_longitude_word : ∀ {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+  (a : PortIndex Q 0) (k : Kinks Q) (p : OutsidePoint Q)
+  (hp : ↑(outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  have l := annularLongitudeLoop h41 G pin a;
+  have e := ⋯;
+  have d := (commonPresentation Q k p) (annularDifference k h41 G pin p hp a);
+  (commonPresentation Q k p) ((pull (oldExteriorLeg h41 G pin p hp a)) (loopClass (l.map ⋯))) =
+    d⁻¹ *
+        (roofBasedPresentation Q k)
+          ((pull (falseMarkToJoint k h41 G pin a))
+            (loopClass ((rootMarkedLongitudeLoop (radii h41 G pin) a).cast e e))) *
+      d
+@legacyBaseFace_eq : ∀ {Q : LevelTree} (K : B7UpperAccess.Input Q), (includeFace Q) (legacyBaseFace Q) = legacyBase K
+@legacyWhisker_conjugacy : ∀ {Q : LevelTree} (k : Kinks Q) (K : B7UpperAccess.Input Q) (p : OutsidePoint Q)
+  (h41 : theorem41Strong) (E : Radii (fromUpperInput K)) (F : Set (PortIndex Q 0)) (a : PortIndex Q 0)
+  (g : FundamentalGroup (↑(B7Roof.roof Q)) (oldJointRoof K.G ⋯ h41 a)),
+  (pull (legacyWhiskerAtJoint K h41 E F a)) g =
+    (legacyDifference k K p h41 E F a)⁻¹ * (pull (legacyBaseBridge k K p)) ((pull (newWhiskerAtJoint k K p h41 a)) g) *
+      legacyDifference k K p h41 E F a
+B7_SHARED_WHISKERS_AUDIT_PASS owned=214 closure=89115 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7Shared.commonPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.shared_stable_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.crossPortWords_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.both_true_turn_conjugacies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.coreProjectedLoop_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.oldFaceWhisker_is_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.old_annular_word_at_original_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.old_annular_longitude_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Shared.legacyWhisker_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=0 secs=63 run=023-AuditB7SharedWhiskers

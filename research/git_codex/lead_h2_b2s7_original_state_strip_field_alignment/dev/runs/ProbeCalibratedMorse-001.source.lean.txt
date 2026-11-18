@@ -1,0 +1,138 @@
+import B2SOriginalStripAlignment
+
+noncomputable section
+set_option maxHeartbeats 650000
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+
+namespace Poincare4D.B2S
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip NativeRelativeCriticalSwap
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C}
+
+/-- The actual old compact chart regions needed to retain the original normal
+form and its normalized field at a specified collection of surviving points. -/
+def originalStateChartFootprint (S : MorseState D) (Q : Set (W U)) : Set (W U) :=
+  ⋃ p : {x : W U // x ∈ Q ∩ Crit S},
+    (S.chart p.1 p.2.2.1 p.2.2.2).χ '' Metric.closedBall 0 (S.chart p.1 p.2.2.1 p.2.2.2).R
+
+omit [T2Space P] in
+theorem originalStateChartFootprint_compact (S : MorseState D) (Q : Set (W U)) :
+    IsCompact (originalStateChartFootprint S Q) := by
+  let : Finite {x : W U // x ∈ Q ∩ Crit S} :=
+    (S.critical.subset (inter_subset_right : Q ∩ Crit S ⊆ Crit S)).to_subtype
+  apply isCompact_iUnion
+  intro p
+  let d := S.chart p.1 p.2.2.1 p.2.2.2
+  exact (isCompact_closedBall (0 : Fin 5 → ℝ) d.R).image_of_continuousOn
+    (d.χ.continuousOn.mono ((Metric.closedBall_subset_ball d.hRR').trans d.hball))
+
+omit [T2Space P] in
+theorem mem_originalStateChartFootprint {Q : Set (W U)} {x : W U}
+    (hx : x ∈ Q) (hc : x ∈ Crit S) {y : Fin 5 → ℝ}
+    (hy : ‖y‖ ≤ (S.chart x hc.1 hc.2).R) :
+    (S.chart x hc.1 hc.2).χ y ∈ originalStateChartFootprint S Q := by
+  apply mem_iUnion.mpr
+  exact ⟨⟨x,hx,hc⟩, y, by simpa only [Metric.mem_closedBall,dist_zero_right] using hy, rfl⟩
+
+theorem calibratedSplice_negative {E O : Set (W U)}
+    (J : OriginalFieldSplice U E O) (T : MorseState D) (hE : IsClosed E)
+    (hf : EqOn T.f S.f Eᶜ) {x : W U}
+    (hx : x ∈ Z.carrier) (hc : ¬ IsCriticalPointAt nativeModel T.f x) :
+    dfV fiveModel T.f (J.field S.V T.V) x < 0 := by
+  by_cases he : x ∈ E
+  · have hV := J.field_inner S.V T.V (J.inner_in he)
+    delta dfV
+    erw [hV]
+    exact T.negative x hx hc
+  · have hg := eventuallyEq_of_mem (hE.isOpen_compl.mem_nhds he) hf
+    have hn : ¬ IsCriticalPointAt nativeModel S.f x := fun hs =>
+      hc ((MonotoneShift.isCriticalPointAt_congr_nhds hg).2 hs)
+    have hneg : dfV fiveModel T.f S.V x < 0 := by
+      delta dfV
+      rw [hg.mfderiv_eq, hg.eq_of_nhds]
+      exact S.negative x hx hn
+    exact J.rate_negative S.V T.V hneg (T.negative x hx hc)
+
+private def retainedStateChart {E : Set (W U)} {T : MorseState D}
+    (hE : IsClosed E) (hf : EqOn T.f S.f Eᶜ)
+    {x : W U} (hc : x ∈ Crit S)
+    (hχ : ∀ y, ‖y‖ ≤ (S.chart x hc.1 hc.2).R → (S.chart x hc.1 hc.2).χ y ∉ E) :
+    MorseNormalChart fiveModel T.f x := by
+  let d := S.chart x hc.1 hc.2
+  have hx : x ∉ E := by
+    have ht := hχ 0 (by simpa only [norm_zero] using d.R_pos.le)
+    rwa [d.hχ0] at ht
+  have hg := eventuallyEq_of_mem (hE.isOpen_compl.mem_nhds hx) hf
+  exact {
+    k := d.k, hk := d.hk
+    hkidx := (MonotoneShift.morseIndex_congr_nhds (I := fiveModel) hg).trans d.hkidx
+    χ := d.χ, R := d.R, R' := d.R', r₀ := d.r₀
+    hr₀ := d.hr₀, hr₀R := d.hr₀R, hRR' := d.hRR', hχ0 := d.hχ0
+    hball := d.hball, hsrc := d.hsrc
+    hnorm := fun y hy => (hf (hχ y ((morseNorm_piNorm_le y).trans hy))).trans
+      ((d.hnorm y hy).trans (congrArg (fun a => morseNormalForm d.hk a y) (hf hx).symm))
+    hχ := d.hχ, hχsymm := d.hχsymm }
+
+/-- Keeping the old normal charts at all surviving critical points, make an
+actual original state with the calibrated height and the spliced field. -/
+def originalCalibratedStateSplice {E O : Set (W U)}
+    (J : OriginalFieldSplice U E O) (T : MorseState D) (hE : IsClosed E)
+    (hf : EqOn T.f S.f Eᶜ) (hsafe : O ⊆ originalCancellationRoom D)
+    (hsurv : Crit T ⊆ Crit S)
+    (hfoot : Disjoint J.changeSupport (originalStateChartFootprint S (Crit T))) :
+    MorseState D := by
+  have hs : InteriorSupport Z D J.changeSupport := J.relative_support hsafe
+  have hmodel (x : W U) (hx : x ∈ Crit T) (y : Fin 5 → ℝ)
+      (hy : ‖y‖ ≤ (S.chart x (hsurv hx).1 (hsurv hx).2).R) :
+      (S.chart x (hsurv hx).1 (hsurv hx).2).χ y ∉ J.changeSupport :=
+    fun hk => Set.disjoint_left.mp hfoot hk (mem_originalStateChartFootprint hx (hsurv hx) hy)
+  have hcore : E ⊆ J.changeSupport := by
+    intro x hx
+    apply subset_tsupport
+    have h := J.plateau_one (J.inner_in hx)
+    simpa only [Function.mem_support,Pi.one_apply,h] using (one_ne_zero : (1 : ℝ) ≠ 0)
+  refine { T with
+    V := J.field S.V T.V
+    V_smooth := J.field_smooth S.V T.V S.V_smooth T.V_smooth
+    V_fixed := fun _ hx => J.collar_value T.V hsafe hx
+    negative := fun _ hx hc => calibratedSplice_negative J T hE hf hx hc
+    chart := fun x hx hc => retainedStateChart hE hf (hsurv ⟨hx,hc⟩)
+      (fun y hy he => hmodel x ⟨hx,hc⟩ y hy (hcore he))
+    model := ?_
+    joint_support := ?_ }
+  · intro x hx hc y hy
+    let hp : x ∈ Crit S := hsurv ⟨hx,hc⟩
+    let d := S.chart x hp.1 hp.2
+    change ‖y‖ < d.r₀ at hy
+    have hr : ‖y‖ ≤ d.R := le_of_lt (hy.trans (by linarith [d.hr₀R,d.hr₀]))
+    change mfderiv fiveModel 𝓘(ℝ,Fin 5 → ℝ) d.χ.symm (d.χ y)
+      (J.field S.V T.V (d.χ y)) = ModelField.modelField d.k d.r₀ y
+    erw [J.field_outer S.V T.V (hmodel x ⟨hx,hc⟩ y hr)]
+    exact S.model x hp.1 hp.2 y hy
+  · obtain ⟨Kₜ,hKT,hTf,_⟩ := T.joint_support
+    obtain ⟨Kₛ,hKS,_,hSV⟩ := S.joint_support
+    refine ⟨Kₜ ∪ Kₛ ∪ J.changeSupport, ⟨(hKT.1.union hKS.1).union hs.1,
+      union_subset (union_subset hKT.2 hKS.2) hs.2⟩, ?_, ?_⟩
+    · intro x hx
+      exact hTf (fun h => hx (Or.inl (Or.inl h)))
+    · intro x hx
+      exact (J.field_outer S.V T.V (fun h => hx (Or.inr h))).trans
+        (hSV x (fun h => hx (Or.inl (Or.inr h))))
+
+
+end Poincare4D.B2S

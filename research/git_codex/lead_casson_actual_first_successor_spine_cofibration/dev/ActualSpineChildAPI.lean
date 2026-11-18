@@ -1,0 +1,13 @@
+import ActualSpineChildChart
+open Poincare4D DifferentialGeometry.Topology MappingCylinderHomotopy DoubleCylinderHomotopyEquiv
+#check injective_adjunctionLower
+#check adjunction_lower_injective
+#check Manifold.Attachment.injective_adjunctionLower
+#check Manifold.Attachment.adjunctionLower_injective
+#check Manifold.Attachment.adjunctionCell_eq_lower_iff
+#check adjunction_cell_eq_lower_iff
+#check FiniteKinkCoreGraph.intervalSetoid
+#check GlobalPlumbingInteriorCharts.isOpen_localSource
+#check isOpenMap_sigmaMk
+#check IsOpenEmbedding.isOpenMap
+#check FiniteKinkPlumbing.locals_eq_outside_iff

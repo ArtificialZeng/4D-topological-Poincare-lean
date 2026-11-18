@@ -1,0 +1,47 @@
+exists_originalWholeLyapunov L hΓ : Nonempty (OriginalWholeLyapunov X)
+lower_overlap_meets_orbit J hr : commonCenter B J.m ∈ J.room ∩ middle L r
+OriginalLowerLyapunovPiece.central_blend_eq J B.pAxial
+  B.qCalibrated : EqOn (J.blend B.pAxial B.qCalibrated) (A.blend B.pAxial B.qCalibrated) L.room
+OriginalLowerLyapunovPiece.central_blend_eq J (B.pQuadratic η)
+  (B.qQuadratic η) : EqOn (J.blend (B.pQuadratic η) (B.qQuadratic η)) (A.blend (B.pQuadratic η) (B.qQuadratic η)) L.room
+upper_overlap_meets_orbit J Q E hr : commonCenter B Q.start ∈ left J Q r ∩ right E
+agrees_on_upper_overlap J Q E
+  η : EqOn J.axial E.axial (E.O ∩ Q.overlap) ∧ EqOn (J.quadratic η) (E.quadratic η) (E.O ∩ Q.overlap)
+G.covers : closure[instTopologicalSpaceSubtype] (range X.gamma) ⊆ interior G.K
+G.safe : G.K ⊆ originalCancellationRoom D
+G.physical : ∀ x ∈ G.K, nativeModel.IsInteriorPoint x
+G.supplier O hO
+  hsub : ∃ F,
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ F ∧
+    HasCompactSupport F ∧
+      tsupport F ⊆ originalCancellationRoom D ∧
+        originalLyapunovBad C G.K F ⊆ O ∧ ∀ x ∈ originalLyapunovBad C G.K F, mfderiv% F x ≠ 0
+OriginalWholeLyapunov.rate_outside
+  G : originalLyapunovBad C G.K ?m.201 ⊆ ?m.200 →
+  ∀ {x : ↑(W U)}, x ∈ G.K \ ?m.200 → 0 < dfV fiveModel ?m.201 C.strip.V x
+OriginalWholeLyapunov.modified_flow_passage
+  G : ∃ O L A Φ,
+  IsOpen[instTopologicalSpaceSubtype] O ∧
+    closure[instTopologicalSpaceSubtype] (range X.gamma) ⊆ O ∧
+      OriginalNoReturn C G.K O ∧
+        (∀ (x : ↑(W U)), Φ x 0 = x) ∧
+          (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) ∧
+            (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+              (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => Φ q.2 q.1) ∧
+                (∀ (x : ↑(W U)) (t : ℝ),
+                    (Φ x t ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                      (Φ x t ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                  (∃ η,
+                      0 < η ∧
+                        2 * η < C.b - C.a ∧
+                          ∀ (x : ↑(W U)),
+                            S.f x ∈ Icc C.a (C.a + η) ∪ Icc (C.b - η) C.b →
+                              x ∉ A.changeSupport ∧ dfV fiveModel S.f A.field x = -1) ∧
+                    ∃ B,
+                      0 < B ∧
+                        ∀ (x : ↑(W U)),
+                          S.f x ∈ Icc C.a C.b →
+                            ∃ t ∈ Icc 0 B,
+                              S.f (Φ x t) = C.a ∧
+                                (∀ u ∈ Icc 0 t, S.f (Φ x u) ∈ Icc C.a C.b) ∧ ∀ u ∈ Ico 0 t, C.a < S.f (Φ x u)
+B2S_WHOLE_LYAPUNOV_AUDIT_PASS owned=101 closure=66317 axioms=[Quot.sound, Classical.choice, propext]

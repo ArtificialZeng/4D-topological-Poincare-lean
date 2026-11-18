@@ -1,0 +1,40 @@
+def DifferentialGeometry.Topology.VanKampen.basedGroupSquareIsPushoutStatement.{u} : {X : Type u} →
+  [TopologicalSpace X] → (U V : Set X) → (x₀ : X) → x₀ ∈ U ∩ V → Prop :=
+fun {X} [TopologicalSpace X] U V x₀ hx₀ =>
+  IsPushout (fundamentalGroupInterToLeft U V x₀ hx₀) (fundamentalGroupInterToRight U V x₀ hx₀)
+    (fundamentalGroupLeftToAmbient U x₀ ⋯) (fundamentalGroupRightToAmbient V x₀ ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_pushout/dev/probe/API.lean:7:7: error(lean.unknownIdentifier): Unknown constant `basedGroupSquare`
+DifferentialGeometry.Topology.VanKampen.fundamentalGroup_isPushout.{u} {X : Type u} [TopologicalSpace X] (U V : Set X)
+  (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace ↑U]
+  [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)] : basedGroupSquareIsPushoutStatement U V x₀ hx₀
+@[implicit_reducible] def CategoryTheory.Iso.conj.{v_1, u_1} : {C : Type u_1} →
+  [inst : Category.{v_1, u_1} C] → {X Y : C} → (X ≅ Y) → End X ≃* End Y :=
+fun {C} [Category.{v_1, u_1} C] {X Y} α =>
+  let __Equiv := End.homEquiv.trans ((α.homCongr α).trans End.homEquiv.symm);
+  { toEquiv := __Equiv, map_mul' := ⋯ }
+CategoryTheory.Functor.mapEnd.{v, v', u, u'} {C : Type u} [Category.{v, u} C] (X : C) {D : Type u'}
+  [Category.{v', u'} D] (f : C ⥤ D) : End X →* End (f.obj X)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_pushout/dev/probe/API.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Path.Homotopic.Quotient.map_mk`
+Path.Homotopic.Quotient.mk_trans.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ x₂ : X} (P₀ : Path x₀ x₁)
+  (P₁ : Path x₁ x₂) :
+  Path.Homotopic.Quotient.mk (P₀.trans P₁) = (Path.Homotopic.Quotient.mk P₀).trans (Path.Homotopic.Quotient.mk P₁)
+Path.Homotopic.Quotient.mk_symm.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ : X} (P : Path x₀ x₁) :
+  Path.Homotopic.Quotient.mk P.symm = (Path.Homotopic.Quotient.mk P).symm
+FundamentalGroupoid.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) : FundamentalGroupoid X ⥤ FundamentalGroupoid Y
+FundamentalGroupoid.map_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {Z : Type u_3} [TopologicalSpace Z] (g : C(Y, Z)) (f : C(X, Y)) :
+  FundamentalGroupoid.map (g.comp f) = FundamentalGroupoid.map f ⋙ FundamentalGroupoid.map g
+FundamentalGroupoid.map_map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) {X✝ Y✝ : FundamentalGroupoid X} (p : X✝ ⟶ Y✝) :
+  (FundamentalGroupoid.map f).map p = Path.Homotopic.Quotient.map p f
+FundamentalGroupoid.comp_eq.{u_1} {X : Type u_1} [TopologicalSpace X] (x y z : FundamentalGroupoid X) (p : x ⟶ y)
+  (q : y ⟶ z) : p ≫ q = Path.Homotopic.Quotient.trans p q
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_pushout/dev/probe/API.lean:18:7: error(lean.unknownIdentifier): Unknown constant `FundamentalGroupoid.inv_eq`
+Poincare4D.B7Exterior.RetractionTrack.isPathConnected_of_pathConnected {X : Type} [TopologicalSpace X] {A E : Set X}
+  (H : B7Exterior.RetractionTrack A E) [PathConnectedSpace ↑E] : IsPathConnected A
+Complex.rank_real_complex : Module.rank ℝ ℂ = 2
+convex_Ioc.{u_1, u_4} {𝕜 : Type u_1} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid β] [PartialOrder β]
+  [IsOrderedCancelAddMonoid β] [Module 𝕜 β] [PosSMulStrictMono 𝕜 β] (r s : β) : Convex 𝕜 (Ioc r s)
+
+exit=1 killed=None peak_rss_kb=4462784 secs=48 run=001-API

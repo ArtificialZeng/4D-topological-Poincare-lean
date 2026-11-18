@@ -1,0 +1,36 @@
+exists_originalSupportedAscentField
+  C : IsCompact K →
+  IsOpen[instTopologicalSpaceSubtype] O →
+    O ⊆ originalCancellationRoom D ∩ S.f ⁻¹' Ioo C.a C.b →
+      ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L →
+        originalLyapunovBad C K L ⊆ O →
+          (∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) → Nonempty (OriginalSupportedAscentField C K O L)
+OriginalSupportedAscentField.exists_complete_native_solution
+  A : (∀ x ∈ O, nativeModel.IsInteriorPoint x) → HasNativeCompleteSolutionFamily U (toNativeField A.field)
+OriginalSupportedAscentField.exists_complete_smooth_native_flow
+  A : (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+  ∃ Φ,
+    (∀ (x : ↑(W U)), Φ x 0 = x) ∧
+      (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) ∧
+        (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+          (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => Φ q.2 q.1) ∧
+            (∀ (x : ↑(W U)) (t : ℝ),
+                (Φ x t ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                  (Φ x t ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U)) ∧
+                    (Φ x t ∈ tsupport (toNativeField A.field) ↔ x ∈ tsupport (toNativeField A.field))) ∧
+              ∀ x ∉ tsupport (toNativeField A.field), ∀ (t : ℝ), Φ x t = x
+OWNED_MODULE B2SOriginalLocalAscent declarations=3
+OWNED_MODULE B2SOriginalCompactAscent declarations=2
+OWNED_MODULE B2SOriginalSupportedAscentField declarations=30
+OWNED_MODULE B2SOriginalSupportedAscentFlow declarations=4
+SUPPLIER_PASS B2SSweptClearanceTarget Poincare4D.B2S.originalCancellationRoom
+SUPPLIER_PASS B2SData Poincare4D.B2S.InteriorSupport
+SUPPLIER_PASS B2SData Poincare4D.B2S.NativePair.strip
+SUPPLIER_PASS NativeRelativeGradientFlow Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.ends
+SUPPLIER_PASS B2SOriginalRecenterDerivative Poincare4D.B2S.original_native_time_derivative_zero
+SUPPLIER_PASS CappedNativeCompleteness Poincare4D.NativeBoundaryFlow.exists_capped_complete_solution_family
+SUPPLIER_PASS NativeSmoothRegularFlow Poincare4D.RegularLevelSmoothTransport.exists_smooth_native_complete_family
+SUPPLIER_PASS NativeFieldModelTransport Poincare4D.NativeRelativeCriticalSwap.toNativeField_smooth
+SUPPLIER_PASS Mathlib.Geometry.Manifold.BumpFunction SmoothBumpFunction.nhds_basis_tsupport
+SUPPLIER_PASS Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection ContMDiffOn.smul_section_of_tsupport
+B2S_ORIGINAL_SUPPORTED_ASCENT_PASS owned=39 closure=52813 axioms=[Quot.sound, Classical.choice, propext]

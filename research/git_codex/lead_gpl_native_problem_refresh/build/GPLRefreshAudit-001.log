@@ -1,0 +1,35 @@
+REFRESH_MODULE GPLRefreshStatements OWNED 30
+REFRESH_MODULE GPLRefreshPieces OWNED 2
+REFRESH_MODULE GPLProblemRefresh OWNED 4
+REFRESH_MODULE GPLPreparedTileStability OWNED 54
+REFRESH_EXACT_TYPE Poincare4D.GPL.Global.firstChartMargin_holds Poincare4D.GPL.Global.firstChartMarginTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+REFRESH_EXACT_TYPE Poincare4D.GPL.Global.supportedProblemRefresh_holds Poincare4D.GPL.Global.supportedProblemRefreshTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+REFRESH_EXACT_TYPE Poincare4D.GPL.Global.nativeProblemRefresh_holds Poincare4D.GPL.Global.nativeProblemRefreshTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+REFRESH_USES Poincare4D.GPL.Global.firstChartMargin_holds [Poincare4D.GPL.Global.Geometry.compatible,
+ Poincare4D.GPL.Global.Piece.image_in_chart,
+ Poincare4D.GPL.Global.Piece.parameter_cover]
+REFRESH_USES Poincare4D.GPL.Global.refresh_firstPiece [Poincare4D.GPL.Global.smooth_chart_slice,
+ Poincare4D.GPL.Global.extend_near_compact,
+ Poincare4D.GPL.Global.Piece.coordinates,
+ Poincare4D.GPL.Global.Piece.image_in_chart]
+REFRESH_USES Poincare4D.GPL.Global.supportedProblemRefresh_holds [Poincare4D.GPL.Global.refresh_firstPiece,
+ Poincare4D.GPL.Global.Window.cover,
+ Poincare4D.GPL.Global.Problem.separated,
+ Poincare4D.GPL.Global.Problem.prepared,
+ Poincare4D.GPL.Global.invariant_of_fixed_compl]
+REFRESH_USES Poincare4D.GPL.Global.nativeProblemRefresh_holds [Poincare4D.GPL.Global.firstChartMargin_holds,
+ Poincare4D.GPL.Global.OneCommonMove.refresh,
+ Poincare4D.GPL.Global.OneCommonMove.same_source,
+ Poincare4D.GPL.Global.supportedProblemRefresh_holds,
+ Poincare4D.GPL.Global.oneCommonNative_holds]
+REFRESH_USES Poincare4D.GPL.Global.finite_prepared_tiles_c1 [Poincare4D.GPL.Global.uniform_c1_local,
+ Poincare4D.GPL.c1_sheet_stability,
+ Poincare4D.GPL.Global.SupportedVariation.marking,
+ Poincare4D.GPL.Global.Piece.coordinates]
+GPL_NATIVE_REFRESH_PASS OWNED 90 CLOSURE 50388 AXIOMS [propext, Quot.sound, Classical.choice]

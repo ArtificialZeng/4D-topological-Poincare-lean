@@ -1,0 +1,97 @@
+import GPLOriginalInwardTorusStrip
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 400000
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.Thm51Rows34
+open Set Metric Topology
+open R2 PlacementContractR3
+open FiniteBranchingPlumbingTower (LevelTree PortIndex Vertex)
+open GlobalSelfPlumbing (normalRadius portRadius)
+open ThreeStageMeridian (faceRadius)
+open CassonDesignRealization.ArbitraryTree (nodeBlock isClosedEmbedding_nodeBlock)
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected (Index BlockSum Edge Generated
+  blockPoint evaluation evaluation_eq_iff_generated)
+
+private theorem resident_mono {A B : Type*} [TopologicalSpace B] {f : A → B}
+    {x : B} (C : Set B) (hC : IsClosed C) (hx : x ∉ C) (hcover : Cᶜ ⊆ range f) :
+    x ∈ interior (range f) :=
+  mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (hC.isOpen_compl.mem_nhds hx) hcover)
+
+private theorem generated_isolated {A : Type*} {r : A → A → Prop} {x y p : A}
+    (h : Relation.EqvGen r x y)
+    (h₁ : ∀ v, ¬r p v) (h₂ : ∀ v, ¬r v p) : x = p ↔ y = p := by
+  induction h with
+  | rel x y h => exact iff_of_false (fun e => h₁ y (e ▸ h)) (fun e => h₂ x (e ▸ h))
+  | refl => rfl
+  | symm _ _ _ ih => exact ih.symm
+  | trans _ _ _ _ _ ih ij => exact ih.trans ij
+
+private theorem nodeBlock_index_of_no_seam {Q : LevelTree} {v : Vertex Q 1}
+    (p : Block (Q.sign 1 v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign 1 v)))
+    (hout : ∀ (count : Fin (Q.kinkCount 1 v) → ℕ) (j : Fin (Q.kinkCount 1 v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 v) count j))
+    {e : ℕ} (w : Vertex Q e) (q : Block (Q.sign e w))
+    (he : nodeBlock Q 1 v p = nodeBlock Q e w q) :
+    (⟨e,w⟩ : Index Q) = ⟨1,v⟩ := by
+  let m := blockPoint Q 1 v p
+  have hs : ∀ t, ¬ Edge Q m t := by
+    suffices h : ∀ t t', Edge Q t t' → t ≠ m by
+      intro t h'; exact h _ _ h' rfl
+    rintro _ _ ⟨d,w',b⟩ h
+    have hidx := congrArg (fun x : BlockSum Q => x.1) h
+    have hd : d = 1 := congrArg Sigma.fst hidx
+    subst d
+    have hv : (Q.children 1 w').1 = v := eq_of_heq (Sigma.mk.inj hidx).2
+    subst v
+    have hp := eq_of_heq (Sigma.mk.inj h).2
+    exact hout _ _ ⟨b,hp⟩
+  have ht : ∀ t, ¬ Edge Q t m := by
+    suffices h : ∀ t t', Edge Q t t' → t' ≠ m by
+      intro t h'; exact h _ _ h' rfl
+    rintro _ _ ⟨d,w',b⟩ h
+    have hidx := congrArg (fun x : BlockSum Q => x.1) h
+    have hd : d + 1 = 1 := congrArg Sigma.fst hidx
+    have hd0 : d = 0 := by omega
+    subst d
+    have hv : w' = v := eq_of_heq (Sigma.mk.inj hidx).2
+    subst v
+    have hp := eq_of_heq (Sigma.mk.inj h).2
+    exact hin ⟨b,hp⟩
+  have hg := (evaluation_eq_iff_generated Q m (blockPoint Q e w q)).mp (Subtype.ext he)
+  exact congrArg Sigma.fst ((generated_isolated hg hs ht).mp rfl)
+
+theorem row3Block_resident {Q : LevelTree} {v : Vertex Q 1} (p : Block (Q.sign 1 v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign 1 v)))
+    (hout : ∀ (count : Fin (Q.kinkCount 1 v) → ℕ) (j : Fin (Q.kinkCount 1 v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 v) count j)) :
+    blockIn Q 2 1 one_le_two v p ∈ interior (range (blockIn Q 2 1 one_le_two v)) := by
+  let C : Set (Handle Q) := ⋃ e : Fin 3, ⋃ w : Vertex Q e.val,
+    ⋃ _ : (⟨e.val,w⟩ : Index Q) ≠ ⟨1,v⟩, range (nodeBlock Q e.val w)
+  refine resident_mono (f := blockIn Q 2 1 one_le_two v) (Subtype.val ⁻¹' C) ((isClosed_iUnion_of_finite fun e =>
+    isClosed_iUnion_of_finite fun w => isClosed_iUnion_of_finite fun _ =>
+      (isClosedEmbedding_nodeBlock Q e.val w).isClosed_range).preimage continuous_subtype_val) ?_ ?_
+  · intro h
+    change nodeBlock Q 1 v p ∈ C at h
+    obtain ⟨d,hd⟩ := mem_iUnion.mp h
+    obtain ⟨w,hw⟩ := mem_iUnion.mp hd
+    obtain ⟨hn,q,hq⟩ := mem_iUnion.mp hw
+    exact hn (nodeBlock_index_of_no_seam p hin hout w q hq.symm)
+  · rintro ⟨x,hx⟩ hxC
+    obtain ⟨d,hd⟩ := mem_iUnion.mp hx
+    obtain ⟨w,q,hq⟩ := mem_iUnion.mp hd
+    by_cases hidx : (⟨d.val,w⟩ : Index Q) = ⟨1,v⟩
+    · have hd := congrArg (fun i : Index Q => i.1) hidx
+      have hv := eq_of_heq (Sigma.mk.inj hidx).2
+      rcases d with ⟨d,hd'⟩
+      change d = 1 at hd
+      subst d
+      subst w
+      exact ⟨q,Subtype.ext hq⟩
+    · exact (hxC (mem_iUnion.mpr ⟨d, mem_iUnion.mpr ⟨w, mem_iUnion.mpr ⟨hidx,q,hq⟩⟩⟩)).elim
+
+end Poincare4D.Thm51Rows34

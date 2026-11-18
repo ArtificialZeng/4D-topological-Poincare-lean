@@ -1,0 +1,411 @@
+structure Poincare4D.B2S.NativePair {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} (S : MorseState D) : Type
+number of parameters: 8
+fields:
+  Poincare4D.B2S.NativePair.p : ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.NativePair.q : ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.NativePair.distinct : self.p ≠ self.q
+  Poincare4D.B2S.NativePair.pcrit : self.p ∈ Crit S
+  Poincare4D.B2S.NativePair.qcrit : self.q ∈ Crit S
+  Poincare4D.B2S.NativePair.adjacent : Index S self.q = Index S self.p + 1
+  Poincare4D.B2S.NativePair.a : ℝ
+  Poincare4D.B2S.NativePair.b : ℝ
+  Poincare4D.B2S.NativePair.window : 0 < self.a ∧
+      self.a < S.f self.p ∧ S.f self.p < S.f self.q ∧ S.f self.q < self.b ∧ self.b < 1
+  Poincare4D.B2S.NativePair.strip : DifferentialGeometry.Topology.GradientLikeStrip
+      Poincare4D.ProperMorseHandleCharts.fiveModel S.f self.a self.b {self.p, self.q}
+  Poincare4D.B2S.NativePair.flow : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow self.strip
+  Poincare4D.B2S.NativePair.tube : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.NativePair.tube_compact : IsCompact self.tube
+  Poincare4D.B2S.NativePair.tube_in : self.tube ⊆ interior Z.carrier \ D.N
+constructor:
+  Poincare4D.B2S.NativePair.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+    (p q : ↑(Poincare4D.Section10Skeleton.W U)) (distinct : p ≠ q) (pcrit : p ∈ Crit S) (qcrit : q ∈ Crit S)
+    (adjacent : Index S q = Index S p + 1) (a b : ℝ) (window : 0 < a ∧ a < S.f p ∧ S.f p < S.f q ∧ S.f q < b ∧ b < 1)
+    (strip :
+      DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel S.f a b {p, q})
+    (flow : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow strip)
+    (tube : Set ↑(Poincare4D.Section10Skeleton.W U)) (tube_compact : IsCompact tube)
+    (tube_in : tube ⊆ interior Z.carrier \ D.N) : NativePair S
+def Poincare4D.B2S.Changes : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} → {D : BoundaryData Z} → MorseState D → MorseState D → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} S T =>
+  ∃ K, InteriorSupport Z D K ∧ Set.EqOn T.f S.f Kᶜ ∧ ∀ x ∉ K, T.V x = S.V x
+def Poincare4D.B2S.OriginalSweptCalibration : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    OriginalSweptRoom X (C.b - C.a) →
+                      {hp : C.p ∈ {C.p, C.q}} →
+                        {hq : C.q ∈ {C.p, C.q}} →
+                          Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp
+                              hq →
+                            {c :
+                                Poincare4D.NativeCancelTimeCalculus.SourceData
+                                  Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b} →
+                              Poincare4D.NativeCancelTimeCalculus.Transit c → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} R {hp} {hq} k {c} tr =>
+  ∃ K,
+    K = originalSweep C (C.b - C.a) (Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k) ∧
+      K ⊆ originalSweep C (C.b - C.a) (closure R.O) ∧
+        InteriorSupport Z D K ∧
+          K ⊆ originalCancellationRoom D ∧
+            (∀ x ∈ K, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+              Set.EqOn (Poincare4D.NativeRelativeCancelTransit.calibrated tr) S.f Kᶜ ∧
+                (∀ x ∉ K, k.field x = C.strip.V x) ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      closure D.N ⊆ O ∧ ∀ x ∈ O, Poincare4D.NativeRelativeCancelTransit.calibrated tr =ᶠ[nhds x] S.f
+Poincare4D.B2S.changes_of_originalSweptCalibration {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} {R : OriginalSweptRoom X (C.b - C.a)}
+  (H : OriginalSweptCalibration R k tr) (T : MorseState D)
+  (hf : T.f = Poincare4D.NativeRelativeCancelTransit.calibrated tr) (hV : T.V = k.field)
+  (hmatch :
+    ∀ x ∉ originalSweep C (C.b - C.a) (Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k),
+      C.strip.V x = S.V x) :
+  Changes S T
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_state_V {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (hV : ∀ x ∈ J.K, S.V x = C.strip.V x) {η : ℝ} (hη : 0 < η) : J.LowerLyapunovOn S.V J.K η
+Poincare4D.B2S.exists_originalCrossingStripAlignment {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} (R : OriginalSweptRoom X L) :
+  Nonempty (OriginalStripAlignment R (closure (Set.range X.gamma)))
+Poincare4D.B2S.exists_originalStripAlignment {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {L : ℝ} (R : OriginalSweptRoom X L) {E : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (hE : IsCompact E) (hEO : E ⊆ originalStripAlignmentRoom R) : Nonempty (OriginalStripAlignment R E)
+Poincare4D.B2S.OriginalStripAlignment.support_admitted {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E) :
+  InteriorSupport Z D (OriginalFieldSplice.changeSupport J) ∧
+    OriginalFieldSplice.changeSupport J ⊆ originalSweep C L (closure R.O) ∧
+      ∀ x ∈ OriginalFieldSplice.changeSupport J, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x
+Poincare4D.B2S.OriginalStripAlignment.smooth_field {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E) : originalFieldSmooth J.alignedField
+Poincare4D.B2S.OriginalStripAlignment.state_germ {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L} {E : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (J : OriginalStripAlignment R E) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∉ originalSweep C L (closure R.O)) :
+  ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, J.alignedField y = S.V y
+Poincare4D.B2S.OriginalStripAlignment.strip_germ {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L} {E : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (J : OriginalStripAlignment R E) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ E) :
+  ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, J.alignedField y = C.strip.V y
+Poincare4D.B2S.OriginalStripAlignment.protected_germ {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ closure D.N ∪ (interior Z.carrier)ᶜ) :
+  ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, J.alignedField y = S.V y
+Poincare4D.B2S.OriginalStripAlignment.side_germ {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L} {E : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (J : OriginalStripAlignment R E) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ Z.side) :
+  ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, J.alignedField y = S.V y
+Poincare4D.B2S.OriginalStripAlignment.side_tangent {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ Z.side \ (Z.lower ∪ Z.upper)) :
+  ∃ c,
+    ContMDiff (modelWithCornersSelf ℝ ℝ) Poincare4D.ProperMorseHandleCharts.fiveModel (↑⊤) c ∧
+      c 0 = x ∧ (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → c t ∈ Z.side) ∧ (mfderiv% c 0) 1 = J.alignedField x
+Poincare4D.B2S.OriginalStripAlignment.old_height_negative {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ Z.carrier)
+  (hc : ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel S.f x) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel S.f J.alignedField x < 0
+Poincare4D.B2S.OriginalStripAlignment.endpoint_model {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {L : ℝ} {R : OriginalSweptRoom X L}
+  {E : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalStripAlignment R E)
+  {p : ↑(Poincare4D.Section10Skeleton.W U)} (hp : p ∈ {C.p, C.q}) (y : Fin 5 → ℝ)
+  (hy : DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < C.strip.rm p hp)
+  (hE : ↑(C.strip.chart p hp).χ y ∈ J.plateau) :
+  (mfderiv% ↑(C.strip.chart p hp).χ.symm (↑(C.strip.chart p hp).χ y)) (J.alignedField (↑(C.strip.chart p hp).χ y)) =
+    DifferentialGeometry.Topology.ModelField.modelField (C.strip.chart p hp).k (C.strip.chart p hp).r₀ y
+Poincare4D.B2S.OriginalStripAlignment.endpoint_model_neighborhood {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {ℓ : ℝ} {Q : OriginalSweptRoom X ℓ}
+  (F : OriginalStripAlignment Q (closure (Set.range X.gamma))) (p : ↑(Poincare4D.Section10Skeleton.W U))
+  (hp : p ∈ {C.p, C.q}) :
+  ∃ δ,
+    0 < δ ∧
+      δ ≤ C.strip.rm p hp ∧
+        ∀ (y : Fin 5 → ℝ),
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < δ →
+            (mfderiv% ↑(C.strip.chart p hp).χ.symm (↑(C.strip.chart p hp).χ y))
+                (F.alignedField (↑(C.strip.chart p hp).χ y)) =
+              DifferentialGeometry.Topology.ModelField.modelField (C.strip.chart p hp).k (C.strip.chart p hp).r₀ y
+Poincare4D.B2S.originalModelFieldRatio_smooth {rState rStrip : ℝ} (hs : 0 < rState) (hc : 0 < rStrip) :
+  ContDiff ℝ (↑⊤) (originalModelFieldRatio rState rStrip)
+Poincare4D.B2S.originalModelFieldRatio_pos {rState rStrip : ℝ} (hs : 0 < rState) (hc : 0 < rStrip) (y : Fin 5 → ℝ) :
+  0 < originalModelFieldRatio rState rStrip y
+Poincare4D.B2S.state_eq_pos_smul_strip_at_shared_endpoint_chart {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {p : ↑(Poincare4D.Section10Skeleton.W U)} (hp : p ∈ {C.p, C.q}) (hs : p ∈ Crit S)
+  (hχ : (S.chart p ⋯ ⋯).χ = (C.strip.chart p hp).χ) (y : Fin 5 → ℝ) (hyS : ‖y‖ < (S.chart p ⋯ ⋯).r₀)
+  (hyC : DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < C.strip.rm p hp) :
+  S.V (↑(C.strip.chart p hp).χ y) =
+    originalModelFieldRatio (S.chart p ⋯ ⋯).r₀ (C.strip.chart p hp).r₀ y • C.strip.V (↑(C.strip.chart p hp).χ y)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_positive_smul {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {K : Set ↑(Poincare4D.Section10Skeleton.W U)} (hK : IsCompact K) (hKR : K ⊆ J.room) {V : OriginalNativeField U}
+  (hV : ∀ x ∈ K, ∃ a, 0 < a ∧ V x = a • C.strip.V x) {η : ℝ} (hη : 0 < η) : J.LowerLyapunovOn V K η
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_stripAlignment {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) {ℓ : ℝ}
+  {Q : OriginalSweptRoom X ℓ} {E K : Set ↑(Poincare4D.Section10Skeleton.W U)} (F : OriginalStripAlignment Q E)
+  (hK : IsCompact K) (hKr : K ⊆ J.room) (hKF : K ⊆ F.plateau) {η : ℝ} (hη : 0 < η) :
+  J.LowerLyapunovOn F.alignedField K η
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_crossingStripAlignment {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) {ℓ : ℝ}
+  {Q : OriginalSweptRoom X ℓ} (F : OriginalStripAlignment Q (closure (Set.range X.gamma))) {η : ℝ} (hη : 0 < η) :
+  ∃ K, lowerClosedOrbitPart X J.m ⊆ interior K ∧ K ⊆ J.K ∧ J.LowerLyapunovOn F.alignedField K η
+def Poincare4D.B2S.originalStateChartFootprint : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              MorseState D → Set ↑(Poincare4D.Section10Skeleton.W U) → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} S Q =>
+  ⋃ p, ↑(S.chart ↑p ⋯ ⋯).χ '' Metric.closedBall 0 (S.chart ↑p ⋯ ⋯).R
+Poincare4D.B2S.originalCalibratedStateSplice {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {E O : Set ↑(Poincare4D.Section10Skeleton.W U)} (J : OriginalFieldSplice U E O)
+  {g : ↑(Poincare4D.Section10Skeleton.W U) → ℝ} {V : OriginalNativeField U} (hE : IsClosed E) (hf : Set.EqOn g S.f Eᶜ)
+  (hsafe : O ⊆ originalCancellationRoom D)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hgr : ∀ x ∈ Z.carrier, g x ∈ Set.Icc 0 1) (hv : originalFieldSmooth V)
+  (hneg : ∀ x ∈ O, DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel g V x < 0)
+  (hsurv : originalHeightCrit g ⊆ Crit S)
+  (hfoot : Disjoint J.changeSupport (originalStateChartFootprint S (originalHeightCrit g))) : MorseState D
+Poincare4D.B2S.original_calibrated_transit_negative {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  (tr : Poincare4D.NativeCancelTimeCalculus.Transit c) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : S.f x ∈ Set.Ioo C.a C.b) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel
+      (Poincare4D.NativeRelativeCancelTransit.calibrated tr) tr.cancellationField x <
+    0
+Poincare4D.B2S.original_calibrated_critical_set {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  (tr : Poincare4D.NativeCancelTimeCalculus.Transit c) (X : OneCrossing C) :
+  {x |
+      x ∈ Z.carrier ∧
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+          (Poincare4D.NativeRelativeCancelTransit.calibrated tr) x} =
+    Crit S \ {C.p, C.q}
+def Poincare4D.B2S.originalCalibrationCore : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {hp : C.p ∈ {C.p, C.q}} →
+                    {hq : C.q ∈ {C.p, C.q}} →
+                      Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq →
+                        Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f
+                            C.a C.b →
+                          Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {hp} {hq} k c =>
+  originalSweep C (C.b - C.a) (Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k) ∩
+    S.f ⁻¹' Set.Icc (C.a + c.η₀ / 2) (C.b - c.η₀ / 2)
+structure Poincare4D.B2S.OriginalAlignedCancellation {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  (R : OriginalSweptRoom X (C.b - C.a))
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq)
+  (tr : Poincare4D.NativeCancelTimeCalculus.Transit c) : Type
+number of parameters: 16
+fields:
+  Poincare4D.B2S.OriginalAlignedCancellation.state : MorseState D
+  Poincare4D.B2S.OriginalAlignedCancellation.K : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.OriginalAlignedCancellation.support : InteriorSupport Z D self.K
+  Poincare4D.B2S.OriginalAlignedCancellation.in_sweep : self.K ⊆ originalSweep C (C.b - C.a) (closure R.O)
+  Poincare4D.B2S.OriginalAlignedCancellation.physically_interior : ∀ x ∈ self.K,
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x
+  Poincare4D.B2S.OriginalAlignedCancellation.height : self.state.f =
+      Poincare4D.NativeRelativeCancelTransit.calibrated tr
+  Poincare4D.B2S.OriginalAlignedCancellation.crit : Crit self.state = Crit S \ {C.p, C.q}
+  Poincare4D.B2S.OriginalAlignedCancellation.index : ∀ x ∈ Crit self.state, Index self.state x = Index S x
+  Poincare4D.B2S.OriginalAlignedCancellation.exterior_germs : ∀ x ∉ self.K,
+      self.state.f =ᶠ[nhds x] S.f ∧ ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, self.state.V y = S.V y
+  Poincare4D.B2S.OriginalAlignedCancellation.transit_germ : ∀ x ∈ originalCalibrationCore k c,
+      ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, self.state.V y = k.field y
+constructor:
+  Poincare4D.B2S.OriginalAlignedCancellation.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+    {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+    {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+    {R : OriginalSweptRoom X (C.b - C.a)}
+    {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+    {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} (state : MorseState D)
+    (K : Set ↑(Poincare4D.Section10Skeleton.W U)) (support : InteriorSupport Z D K)
+    (in_sweep : K ⊆ originalSweep C (C.b - C.a) (closure R.O))
+    (physically_interior : ∀ x ∈ K, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x)
+    (height : state.f = Poincare4D.NativeRelativeCancelTransit.calibrated tr) (crit : Crit state = Crit S \ {C.p, C.q})
+    (index : ∀ x ∈ Crit state, Index state x = Index S x)
+    (exterior_germs :
+      ∀ x ∉ K, state.f =ᶠ[nhds x] S.f ∧ ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, state.V y = S.V y)
+    (transit_germ :
+      ∀ x ∈ originalCalibrationCore k c,
+        ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, state.V y = k.field y) :
+    OriginalAlignedCancellation R k tr
+Poincare4D.B2S.OriginalAlignedCancellation.protected_collar {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  {R : OriginalSweptRoom X (C.b - C.a)}
+  {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+  {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} (J : OriginalAlignedCancellation R k tr)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ closure D.N) :
+  J.state.f =ᶠ[nhds x] S.f ∧ ∀ᶠ (y : ↑(Poincare4D.Section10Skeleton.W U)) in nhds x, J.state.V y = S.V y
+Poincare4D.B2S.exists_originalAlignedCancellation {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+  {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} {R : OriginalSweptRoom X (C.b - C.a)}
+  (H : OriginalSweptCalibration R k tr)
+  (hbad : Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k ⊆ R.O)
+  (hfield : tr.cancellationField = k.field)
+  (hfoot : Disjoint (originalCalibrationCore k c) (originalStateChartFootprint S (Crit S \ {C.p, C.q}))) :
+  Nonempty (OriginalAlignedCancellation R k tr)
+Poincare4D.B2S.original_state_of_chosen_swept_transit {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+  {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} (R : OriginalSweptRoom X (C.b - C.a))
+  (hbad : Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k ⊆ R.O)
+  (hfield : tr.cancellationField = k.field)
+  (hfoot : Disjoint (originalCalibrationCore k c) (originalStateChartFootprint S (Crit S \ {C.p, C.q}))) :
+  Nonempty (OriginalAlignedCancellation R k tr)
+Poincare4D.B2S.changes_of_originalSweptCalibration_spliced {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {hp : C.p ∈ {C.p, C.q}} {hq : C.q ∈ {C.p, C.q}}
+  {c : Poincare4D.NativeCancelTimeCalculus.SourceData Poincare4D.ProperMorseHandleCharts.fiveModel S.f C.a C.b}
+  {k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters C.strip C.flow hp hq}
+  {tr : Poincare4D.NativeCancelTimeCalculus.Transit c} {R : OriginalSweptRoom X (C.b - C.a)}
+  (H : OriginalSweptCalibration R k tr)
+  (hbad : Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet k ⊆ R.O)
+  (hfield : tr.cancellationField = k.field)
+  (hfoot : Disjoint (originalCalibrationCore k c) (originalStateChartFootprint S (Crit S \ {C.p, C.q}))) :
+  ∃ T,
+    Changes S T ∧
+      Crit T = Crit S \ {C.p, C.q} ∧
+        (∀ x ∈ Crit T, Index T x = Index S x) ∧ T.f = Poincare4D.NativeRelativeCancelTransit.calibrated tr
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.NativePair B2SData
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.MorseState B2SData
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.Changes B2SData
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OneCrossing B2SStatements
+STATE_STRIP_ALIGNMENT_IMPORT _private.B2SCommonRegularCutoff.0.Poincare4D.B2S.exists_commonSpatialCutoff B2SCommonRegularCutoff
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.originalSweep B2SSweptClearanceTarget
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OriginalSweptRoom B2SSweptClearanceTarget
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OriginalSweptCalibration B2SSweptClearanceTarget
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.NativeRelativeCancelTransit.calibrated NativeRelativeCancelTransit
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.NativeRelativeCancelScalar.inverse_deriv_pos NativeRelativeCancelScalar
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.NativeCancelTimeCalculus.Transit.hasDerivAt_g_cancellationFlow NativeCancelTimeCalculus
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.contMDiff_field NativeCancelFieldAssembly
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet NativeCancelInteriorBadSet
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.sweptCalibration_of_badSet_subset B2SSweptCalibration
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.changes_of_originalSweptCalibration B2SSweptCalibrationConsumer
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_state_V B2SLowerLyapunovConsumer
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_field B2SLowerLyapunovConsumer
+STATE_STRIP_ALIGNMENT_IMPORT Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_combined_nonzero B2SLowerLyapunovPiece
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.exists_originalFieldSplice 1
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.exists_originalCrossingStripAlignment 2
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalStripAlignment.old_height_negative 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalStripAlignment.endpoint_model 1
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalStripAlignment.endpoint_model_neighborhood 2
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.state_eq_pos_smul_strip_at_shared_endpoint_chart 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_positive_smul 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_stripAlignment 1
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_crossingStripAlignment 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.originalCalibratedStateSplice 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.original_calibrated_transit_negative 3
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.original_calibrated_critical_set 2
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.exists_originalAlignedCancellation 5
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.original_state_of_chosen_swept_transit 2
+STATE_STRIP_ALIGNMENT_DEPENDENCIES Poincare4D.B2S.changes_of_originalSweptCalibration_spliced 3
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalFieldSplice 44
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalStripAlignment 22
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalAlignmentRates 9
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalCalibratedStateSplice 52
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalTransitDescent 9
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalAlignedCancellation 34
+STATE_STRIP_ALIGNMENT_OWNED B2SOriginalEndpointFieldGerm 6
+STATE_STRIP_ALIGNMENT_EXACT_TYPES_AND_BINDINGS_PASS
+STATE_STRIP_ALIGNMENT_AUDIT_PASS owned=176 closure=62691 axioms=[Quot.sound, Classical.choice, propext]

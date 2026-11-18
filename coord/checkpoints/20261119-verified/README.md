@@ -1,0 +1,15 @@
+# Freedman 4D Lean integration checkpoint · 2026-11-19
+
+The source was pinned at integration [e95a5f7100](https://github.com/ArtificialZeng/4D-topological-Poincare-lean/tree/codex/verified-checkpoint-20261119). The preceding published snapshot is `cec10bbbef59cd9fa7ca58a08f784e9bc411cdef`. The local integration range `45bfc863c0170a92dbb94b14c5ab607d3a44f6a0..e95a5f7100e56a3db89e36a062045a25c4d78c06` contains 249 commits. This branch records a tree snapshot with the preceding published snapshot as its parent. The original commits and author worktrees remain in the local repository.
+
+- [Integrated proof inventory](../20261118-return/CURRENT.md) and [SmoothStage milestone](../20261118-return/A2-MILESTONE.md).
+- [Original signed Whitehead crossing boxes](../../../research/git_codex/lead_casson_actual_whitehead_crossing_neighborhoods/REPORT.md) and [finite marked van Kampen expansion](../../../research/git_codex/lead_casson_actual_antichain_expansion_pushout/REPORT-20261119.md).
+- [Contraction in the actual parent and small saturated end neighborhoods](../../../research/git_codex/lead_casson_actual_branch_neighborhood_contraction/REPORT-20261119.md).
+- [Original Morse pair removal and surviving chart localization](../../../research/git_codex/lead_h2_b2s7_original_survivor_chart_localization/REPORT.md).
+- [Marked attaching circle normal field](../../../research/git_codex/lead_h1_i3_original_relative_annular_normal_field/REPORT-20261119.md).
+
+The scoped proof packets retain their Lean source, build receipts, and stated assumptions. The snapshot excludes two generated frozen-type dumps over the GitHub object limit and the local CLI run records. The local originals also retain the unintegrated author work.
+
+The full original theorem remains incomplete. The main outstanding obligations are global controlled shrinking and infinite Casson standardness, the prescribed Whitney framing and embedded disk with the original marking, and actual marked handle cancellation followed by a proper product on the same cobordism.
+
+The user requested a pause after filing this PR. Resume proof work only on a new explicit instruction.

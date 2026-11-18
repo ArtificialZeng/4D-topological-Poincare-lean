@@ -1,0 +1,28 @@
+Poincare4D.B7A.into_block : ∀ (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) (m d : ℕ) (hd : d ≤ m)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex (Poincare4D.B7A.tree Q a) d)
+  (p : Poincare4D.PlacementContractR3.Block ((Poincare4D.B7A.tree Q a).sign d v)),
+  (Poincare4D.B7A.into Q a m) ((Poincare4D.PlacementContractR3.blockIn (Poincare4D.B7A.tree Q a) m d hd v) p) =
+    (Poincare4D.PlacementContractR3.blockIn Q (m + 1) (d + 1) ⋯ (Poincare4D.B7A.vertex Q a d v)) p
+@Poincare4D.PlacementContractR3.SmoothStage.block_charts : ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {m : ℕ} (self : Poincare4D.PlacementContractR3.SmoothStage T m) (d : ℕ) (hd : d ≤ m) (v : Fin (T.width d))
+  (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount d v))),
+  ∃ φ,
+    φ.source = Poincare4D.ThreeStageSmoothAtlas.blockSrc i ∧
+      ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+        ↑φ.toPartialEquiv p =
+          (Poincare4D.PlacementContractR3.blockIn T m d hd v)
+            ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign d v) i ⟨p, hp⟩)
+@Poincare4D.B7A.SubTowerSmoothInput : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    Poincare4D.PlacementContractR3.GeometricTower Q (m + 1) →
+      Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0 → Type
+@PartialDiffeomorph.contMDiffOn : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {H₁ : Type u_4} [inst_5 : TopologicalSpace H₁] {H₂ : Type u_5}
+  [inst_6 : TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H₁ M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace H₂ N] {n : WithTop ℕ∞} (Φ : PartialDiffeomorph I J M N n),
+  ContMDiffOn I J n (↑Φ.toPartialEquiv) Φ.source
+
+exit=0 killed=None peak_rss_kb=4092992 secs=18 run=001-B7ANov18Import

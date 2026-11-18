@@ -1,0 +1,18 @@
+# Original Whitehead outer compression
+
+Base `16f684fd05c86248ab345ce6daf9c6602d7e13c6`. Author candidate in the assigned exclusive scope for both `Bool` signs. The result applies to `prototypeExterior b` from the original signed tube and the exact radius-two parent mark from `a21897a3c5`.
+
+- [Native exterior geometry](source/WhiteheadBoundaryGeometry.lean) identifies the actual outer component of the two boundary faces. [Native charts](source/WhiteheadExteriorCollars.lean) give the exterior half of the original open tube chart, the radius-`(1,2]` parent collar with the original phase at radius two, and the open ambient complement away from both faces.
+- [Boundary triangulation contract](source/WhiteheadBoundaryPL.lean) asks for a finite oriented combinatorial 3-manifold with boundary, homeomorphic to the literal exterior, carrying its full combinatorial boundary onto those two faces. The exact marked outer component and its phase homeomorphism follow from this input.
+- [Boundary Loop Theorem consumption](source/WhiteheadOuterCompression.lean) proves that noninjectivity gives a closed-disk embedding in the same parent, disjoint from the entire closed signed child. Only the disk boundary meets the exterior boundary, and the contact lies on the marked outer torus. The image in the supplied triangulation is a PL 2-ball. Its trace is a simple essential curve with zero original longitude winding and nonzero original meridian winding.
+- [Original mark and shell](source/WhiteheadCompressionAtMark.lean) computes the trace class as `innerMeridianClass ^ k` after transport along any path to `innerPeripheralPhaseBase`, with `k ≠ 0` and `actualOuterMeridian b ^ k = 1`. It also carries the disk and the essential trace to the physical unary shell using the precise common mark of `368c213648`.
+
+The application still takes `BoundaryLoop252` and `WhiteheadExteriorTriangulation b`. The former matches the boundary statement of Moise 25.2 after inlining `IsNullHomotopic` in the pinned source. The producer has no resolved 4.35 object in the checked environment. Its bounded build stops at the missing `ExtendedLoopTheoremOrientable.olean`. The interior compression module stops at the missing `TorusCut/Sides.olean`. Source and failure receipts are recorded in [the source bindings](environment/source-bindings.json). This proof uses the boundary contract on the exterior itself, which supplies side control by the disk's containment and its incidence with the full boundary.
+
+The unconditional geometric inputs still needed are a compatible oriented triangulation for each sign and an audited executable supplier of the boundary Loop Theorem. The absolute value of the trace exponent and the meridional disk cutting argument remain open here. The infinite-order criterion remains open.
+
+The managed sandbox denied creation of the shared Git index lock, so the handoff is in the worktree files. Claude retains acceptance and integration.
+
+All six owned Lean modules compiled with the official 4.35.0 binary under the 240 s, 8 GiB and 8,000,000-heartbeat guards. The exact-type and transitive audit checked eight types and 153 owned declarations, with a closure of 88,047 constants. Its axioms are `propext`, `Classical.choice` and `Quot.sound`. [Audit](build/WhiteheadCompressionAudit-002.log)
+
+To rebuild in the recorded environment, use `sh environment/rebuild_reference.sh` to prepare the read-only reference overlay. The local build order is `WhiteheadBoundaryGeometry`, `WhiteheadExteriorCollars`, `WhiteheadBoundaryPL`, `WhiteheadOuterCompression`, `WhiteheadCompressionAtMark`, and `WhiteheadCompressionAudit`. The final official receipts and source bindings are under `build/` and `environment/`.

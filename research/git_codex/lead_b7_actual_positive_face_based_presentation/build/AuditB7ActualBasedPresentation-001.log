@@ -1,0 +1,61 @@
+noCross Q k false true : false ≠ true → ∀ (f : pW Q k false ⟶ pW Q k true), False
+compatible_iff Q k f g t : wL Q k ⋙ leftCocone Q k f = wR Q k ⋙ rightCocone Q k g t ↔ EndRelations Q k f g t
+based_universal Q k f g
+  t : EndRelations Q k f g t →
+  ∃! d, d.comp (ambientLeft Q k) = f ∧ d.comp (ambientRight Q k) = g ∧ d (stableLoop Q k) = t
+rightFalseEquiv Q k : End (pW Q k false) ≃* B Q k
+motion_middle_phase Q
+  k : ∀ (u : ↑I) (z : spaceV Q k), ((roofVRead Q k).symm ((roofVMotion Q k) (u, z))).1 = ((roofVRead Q k).symm z).1
+cutVertical_original Q
+  k : ∀ (q : TorusPhases) (u : ↑I),
+  ↑((cutVerticalPath Q k q) u) = (positiveBoundaryRoofHomeo Q) ((actualVerticalEndPath (sign Q) k q) ↑(cutTime u))
+originalVertical_naturality Q
+  k : ∀ (p : Path ?m.7 ?m.7),
+  markedPathClass (verticalEndLoop (sign Q) k false p) ≫ markedPathClass (actualVerticalEndPath (sign Q) k ?m.7) =
+    markedPathClass (actualVerticalEndPath (sign Q) k ?m.7) ≫ markedPathClass (verticalEndLoop (sign Q) k true p)
+cutVertical_naturality Q
+  k : ∀ (p : Path ?m.7 ?m.7),
+  markedPathClass (p.map ⋯) ≫ markedPathClass (cutVerticalPath Q k ?m.7) =
+    markedPathClass (cutVerticalPath Q k ?m.7) ≫ markedPathClass (p.map ⋯)
+signed_endpoint_ports Q k : ∀ (q : TorusPhases),
+  have b := sign Q k;
+  have R := GlobalSelfPlumbing.portRadius;
+  have r := GlobalSelfPlumbing.normalRadius;
+  have z := verticalEndPort b false q;
+  have w := verticalEndPort b true q;
+  (↑z.1, ↑z.2) = (R • ↑q.1, r • ↑q.2) ∧
+    (↑w.1, ↑w.2) = (R • (KinkyPlumbing.planeTwist b) ↑q.2, r • (KinkyPlumbing.planeTwist b) ↑q.1)
+leftRetract_signed_loop Q
+  k : ∀ (e : Bool) {q : TorusPhases} (p : Path q q) (t : ↑I),
+  ↑↑((p.map ⋯) t) =
+    (rootBlock Q)
+      (FiniteKinkPlumbing.outsideInclusion (sign Q)
+        (FiniteKinkPorts.outsidePort ⟨(k, e), rimPortToTorus (verticalEndPort (sign Q k) e (p t))⟩))
+leftRetract_native_end Q
+  k : ∀ (e : Bool),
+  ↑↑((leftRetract Q k) (uMark Q k e)) =
+    (rootBlock Q)
+      (FiniteKinkPlumbing.outsideInclusion (sign Q)
+        (FiniteKinkPorts.outsidePort ⟨(k, e), rimPortToTorus nativeRimPort⟩))
+leftCoreGroup_read Q k : (leftCoreGroup Q k).toMonoidHom = FundamentalGroup.mapOfEq (leftRetract Q k) ⋯
+actualWordUniversal Q k f
+  t : WordRelations (leftEndMap Q k true) (rightRelator Q k) f t →
+  ∃! d, d.comp (ambientLeft Q k) = f ∧ d (stableLoop Q k) = t
+roofBasedPresentation Q k : FundamentalGroup (spaceX Q) (roofObject Q k false) ≃* ActualWords Q k
+roofBasedPresentation_return Q
+  k : (roofBasedPresentation Q k) (FundamentalGroup.fromPath ⟦roofReturnPath Q k⟧) =
+  stableWord (leftEndMap Q k true) (rightRelator Q k)
+leftVertexCore Q k : A Q k ≃* FundamentalGroup (↑(roofUCore Q k)) (leftCoreBase Q k)
+wordsRead_left Q k : (wordsRead Q k).comp (ambientLeft Q k) = leftWord (leftEndMap Q k true) (rightRelator Q k)
+wordsRead_stable Q k : (wordsRead Q k) (stableLoop Q k) = stableWord (leftEndMap Q k true) (rightRelator Q k)
+wordsIn_left Q k : (wordsIn Q k).comp (leftWord (leftEndMap Q k true) (rightRelator Q k)) = ambientLeft Q k
+wordsIn_stable Q k : (wordsIn Q k) (stableWord (leftEndMap Q k true) (rightRelator Q k)) = stableLoop Q k
+wordsRead_wordsIn Q k : (wordsRead Q k).comp (wordsIn Q k) = MonoidHom.id (ActualWords Q k)
+wordsIn_wordsRead Q k : (wordsIn Q k).comp (wordsRead Q k) = MonoidHom.id (P Q k)
+B7_ACTUAL_BASED_PRESENTATION_AUDIT_PASS owned=267 closure=82807 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7Based.based_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Based.originalVertical_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Based.rightFalseEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Based.leftRetract_signed_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Based.actualWordUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7Based.roofBasedPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]

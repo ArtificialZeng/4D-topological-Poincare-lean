@@ -1,0 +1,27 @@
+WINDOW_MODULE GPLCompactWindowSupply OWNED 4
+WINDOW_MODULE GPLRow4CompressionWindows OWNED 2
+WINDOW_USES Poincare4D.GPL.Global.compactWindow_holds [Poincare4D.GPL.Global.literalPieceRead_smooth,
+ Poincare4D.GPL.Global.pieceAtRegular,
+ Poincare4D.GPL.Global.FiniteAtlas.cover,
+ Poincare4D.GPL.Global.extend_near_compact,
+ Poincare4D.GPL.Global.transition_smooth_at,
+ Poincare4D.Thm51Rows34.R2.OrientedCharts.smooth_transition,
+ Poincare4D.Thm51Rows34.R2.ImmersedSurface.smooth,
+ OpenPartialHomeomorph.left_inv,
+ OpenPartialHomeomorph.right_inv,
+ IsCompact.elim_finite_subcover,
+ Fintype.equivFin]
+WINDOW_USES Poincare4D.Row4Design.compressionCoreWindows_holds [Poincare4D.GPL.Global.compactWindow_holds,
+ Poincare4D.Thm51Rows34.CylS_compactSpace,
+ Poincare4D.Thm51Rows34.R2.Row3Geometry.core_proper,
+ IsProperMap.isCompact_preimage]
+WINDOW_USES Poincare4D.Row4Design.timeOneCompressionWindow_holds [Poincare4D.GPL.Global.compactWindow_holds,
+ Poincare4D.GPL.Global.globalDiskTransversality_holds,
+ Poincare4D.GPL.Global.Result.immersion,
+ Poincare4D.GPL.Global.Result.same_source,
+ Poincare4D.GPL.Global.Result.lift_joint,
+ Poincare4D.GPL.Global.Result.lift_initial]
+WINDOW_STD3 Poincare4D.GPL.Global.compactWindow_holds [propext, Classical.choice, Quot.sound]
+WINDOW_STD3 Poincare4D.Row4Design.compressionCoreWindows_holds [propext, Classical.choice, Quot.sound]
+WINDOW_STD3 Poincare4D.Row4Design.timeOneCompressionWindow_holds [propext, Classical.choice, Quot.sound]
+GPL_COMPACT_WINDOW_PASS OWNED 6 CLOSURE 86812 AXIOMS [propext, Quot.sound, Classical.choice]

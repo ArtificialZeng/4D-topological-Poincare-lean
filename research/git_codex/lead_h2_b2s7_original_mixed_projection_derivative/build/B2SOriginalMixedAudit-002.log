@@ -1,0 +1,26 @@
+X.transverse : (↑(mfderiv% X.u 0)).range ⊔ (↑(mfderiv% X.v 0)).range = (↑(mfderiv% S.f (X.gamma 0))).ker
+OriginalCommonRegularTube.mixed_kernel_eq B hx hγ : OriginalMixedKernelEquality B x
+OriginalCommonRegularTube.mixed_deriv_on_oldHeightKernel B hx hγ v
+  hv : (mixedDifferential B x) v =
+  (lowerMixedScale B x • ((transportedMixedDifferential B x) v).1,
+    upperMixedScale B x • ((transportedMixedDifferential B x) v).2)
+OriginalCommonRegularTube.mixed_blocks_surj_on_oldHeightKernel B hx
+  hγ : (∀ (a : LowerMixed C), ∃ v ∈ oldHeightKernel S x, ((mixedDifferential B x) v).1 = a) ∧
+  ∀ (b : UpperMixed C), ∃ v ∈ oldHeightKernel S x, ((mixedDifferential B x) v).2 = b
+OriginalCommonRegularTube.oldHeightKernel_finrank B hx : Module.finrank ℝ ↥(oldHeightKernel S x) = 4
+OriginalCommonRegularTube.mixed_injective_of_transported_kernel_span
+  B : ?m.139 ∈ B.domain →
+  ?m.139 ∈ range X.gamma →
+    (∀ v ∈ oldHeightKernel S ?m.139,
+        ∃ l ∈ oldHeightKernel S ?m.139,
+          ∃ r ∈ oldHeightKernel S ?m.139,
+            ((transportedMixedDifferential B ?m.139) l).1 = 0 ∧
+              ((transportedMixedDifferential B ?m.139) r).2 = 0 ∧ l + r = v) →
+      InjOn ⇑(mixedDifferential B ?m.139) ↑(oldHeightKernel S ?m.139)
+Poincare4D.B2S.qHeightCoordinate_eq_lowerArc {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X) {x : ↑(W U)}
+  (hq : x ∈ upperModelDomain C T.cq T.ρ) (hp : x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ)
+  (hcross : x ∈ range X.gamma) :
+  qHeightCoordinate T x = lowerArc X B.tail.T (lowerExtendedModelChart C B.sectionData.cp x)
+B2S_ORIGINAL_MIXED_AUDIT_PASS owned=44 closure=60647 axioms=[Quot.sound, Classical.choice, propext]

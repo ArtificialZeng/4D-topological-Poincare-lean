@@ -1,0 +1,471 @@
+Poincare4D.B2S.exists_originalLowerLyapunovPiece {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} (L : OriginalCentralLyapunovPatch R)
+  (hclear : closure (Set.range X.gamma) ⊆ originalCancellationRoom D) : Nonempty (OriginalLowerLyapunovPiece L)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.exists_originalLowerLyapunovCoverage {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} (L : OriginalCentralLyapunovPatch R)
+  (hclear : closure (Set.range X.gamma) ⊆ originalCancellationRoom D) :
+  ∃ J,
+    lowerClosedOrbitPart X J.m ⊆ interior J.K ∧
+      lowerClosedOrbitPart X A.hi ⊆ interior J.K ∪ L.room ∧ ∀ (η : ℝ), 0 < η → J.LowerLyapunovOn C.strip.V J.K η
+Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_axis_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {d : ℝ} (hd : d ∈ Set.Icc B.cp B.cq)
+  (hn : OriginalCommonCalibratedPatch.ascentCenter B d ∈ lowerNativeModelBall C)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ B.lowerPieceDomain d) :
+  B.pTransverseZero x ∧ 0 ≤ B.pAxial x ↔ x ∈ Set.range X.gamma ∪ {C.p}
+Poincare4D.B2S.OriginalCommonRegularTube.lower_endpoint_values {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ B.lowerExtendedRoom) (hγ : x ∈ Set.range X.gamma ∪ {C.p}) (η : ℝ) :
+  B.pAxial x = √(2 * (S.f x - S.f C.p)) ∧ B.pQuadratic η x = 0
+Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_quadratic_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ B.lowerExtendedRoom) (η : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x =
+    DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) *
+      (2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ (B.pRead x)‖ ^ 2 +
+        2 * η * ‖lowerPerp X B.lower.tail.T (B.pRead x)‖ ^ 2)
+Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_axial_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ B.lowerExtendedRoom) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.pAxial C.strip.V x =
+    -(DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) * B.pAxial x)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_piece_index_one_values {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (hindex : Index S C.p = 1) (η : ℝ) :
+  J.quadratic η x = B.lowerNegativeCoord hindex x ^ 2 - η * ‖lowerPerp X B.lower.tail.T (B.pRead x)‖ ^ 2
+Poincare4D.B2S.OriginalLowerLyapunovPiece.pure_weights {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) : J.weightP x = 1 ∧ J.weightQ x = 0
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_blend_eq {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (p q : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) : Set.EqOn (J.blend p q) p J.room
+Poincare4D.B2S.OriginalLowerLyapunovPiece.central_blend_eq {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (p q : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) : Set.EqOn (J.blend p q) (A.blend p q) L.room
+Poincare4D.B2S.OriginalLowerLyapunovPiece.smooth_on_union {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (η : ℝ) :
+  ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) J.axial (J.room ∪ L.room) ∧
+    ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) (J.quadratic η)
+      (J.room ∪ L.room)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.blend_zero_off_support {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (p q : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∉ tsupport J.χ ∪ tsupport A.χ) : J.blend p q x = 0
+Poincare4D.B2S.OriginalLowerLyapunovPiece.regular_orbit_piece_in_positiveRoom {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) {u : ℝ}
+  (hu : S.f C.p < u) : lowerClosedOrbitPart X J.m ∩ S.f ⁻¹' Set.Ici u ⊆ J.positiveRoom
+Poincare4D.B2S.OriginalLowerLyapunovPiece.rate_signs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) {η : ℝ} (hη : 0 < η) :
+  0 ≤ DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x ∧
+    (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x = 0 ↔
+        B.pTransverseZero x) ∧
+      (0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x ↔
+          ¬B.pTransverseZero x) ∧
+        (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x < 0 ↔
+            0 < B.pAxial x) ∧
+          (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x = 0 ↔
+              B.pAxial x = 0) ∧
+            (0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x ↔
+              B.pAxial x < 0)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_regular_crossing_contracts {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (hΓ : x ∈ Set.range X.gamma) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x < 0
+Poincare4D.B2S.OriginalLowerLyapunovPiece.off_orbit_rates {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (hΓ : x ∉ closure (Set.range X.gamma)) {η : ℝ}
+  (hη : 0 < η) :
+  0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x ∨
+    DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x = 0 ∧
+      0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x
+Poincare4D.B2S.OriginalLowerLyapunovPiece.crossing_values {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (hΓ : x ∈ closure (Set.range X.gamma)) (η : ℝ) :
+  J.axial x = √(2 * (S.f x - S.f C.p)) ∧ J.quadratic η x = 0
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_combined_derivative {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (η μ : ℝ) :
+  ∃ v, (mfderiv% B.pRead x) v = lowerAxialVector B.lower ∧ ((mfderiv% fun y => J.quadratic η y + μ * J.axial y) x) v = μ
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_combined_nonzero {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (η : ℝ) {μ : ℝ} (hμ : 0 < μ) :
+  (mfderiv% fun y => J.quadratic η y + μ * J.axial y) x ≠ 0
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) {η : ℝ}
+  (hη : 0 < η) : J.LowerLyapunovOn C.strip.V J.K η
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_of_field {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {K : Set ↑(Poincare4D.Section10Skeleton.W U)} (hK : IsCompact K) (hKR : K ⊆ J.room)
+  {V : (x : ↑(Poincare4D.Section10Skeleton.W U)) → TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x}
+  (hV : ∀ x ∈ K, V x = C.strip.V x) {η : ℝ} (hη : 0 < η) : J.LowerLyapunovOn V K η
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_state_V {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (hV : ∀ x ∈ J.K, S.V x = C.strip.V x) {η : ℝ} (hη : 0 < η) : J.LowerLyapunovOn S.V J.K η
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_rates_under_state_V {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.room) (hV : S.V x = C.strip.V x) (η : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) S.V x =
+      DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) *
+        (2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ (B.pRead x)‖ ^ 2 +
+          2 * η * ‖lowerPerp X B.lower.tail.T (B.pRead x)‖ ^ 2) ∧
+    DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial S.V x =
+      -(DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) * B.pAxial x)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_central_cover {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) :
+  lowerClosedOrbitPart X A.hi ⊆ interior J.K ∪ L.room
+Poincare4D.B2S.OriginalLowerLyapunovPiece.central_combined_deriv_on_kernel {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ L.room) (η μ : ℝ)
+  (v : TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x) (hv : v ∈ oldHeightKernel S x) :
+  (have this := ((mfderiv% fun y => J.quadratic η y + μ * J.axial y) x) v;
+    this) =
+    (A.weightP x *
+        have this := (mfderiv% (B.pBranch η μ) x) v;
+        this) +
+      A.weightQ x *
+        have this := (mfderiv% (B.qBranch η μ) x) v;
+        this
+Poincare4D.B2S.OriginalLowerLyapunovPiece.central_ascent_on_switch {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L) :
+  ∃ η₀,
+    0 < η₀ ∧
+      ∀ η ∈ Set.Ioc 0 η₀,
+        ∃ r μ₀,
+          0 < r ∧
+            0 < μ₀ ∧
+              ∀ μ ∈ Set.Ioc 0 μ₀,
+                ∀ x ∈ L.room,
+                  S.f x ∈ Set.Icc A.lo A.hi →
+                    ‖B.pRead x - B.pRead (OriginalCommonCalibratedPatch.ascentCenter B (S.f x))‖ ≤ r →
+                      x ∉ Set.range X.gamma →
+                        ∃ v ∈ oldHeightKernel S x,
+                          (mixedDifferential B x) v = (lowerMixedRead B x, -upperMixedRead B x) ∧
+                            0 <
+                              have this := ((mfderiv% fun y => J.quadratic η y + μ * J.axial y) x) v;
+                              this
+Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_oldLevel_ascent {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ J.positiveRoom) (hΓ : x ∉ closure (Set.range X.gamma)) {η μ : ℝ}
+  (hη : 0 < η) (hμ : 0 ≤ μ) :
+  ∃ v ∈ oldHeightKernel S x,
+    0 <
+      have this := ((mfderiv% fun y => J.quadratic η y + μ * J.axial y) x) v;
+      this
+Poincare4D.B2S.OriginalLowerLyapunovPiece.central_rate_signs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ L.room) {η : ℝ} (hη : η ∈ Set.Ioc 0 L.η₀) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial C.strip.V x < 0 ∧
+    (0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x ↔
+        x ∉ Set.range X.gamma) ∧
+      (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) C.strip.V x = 0 ↔
+        x ∈ Set.range X.gamma)
+Poincare4D.B2S.OriginalLowerLyapunovPiece.blend_compact_safe {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (J : OriginalLowerLyapunovPiece L)
+  (p q : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) :
+  HasCompactSupport (J.blend p q) ∧ tsupport (J.blend p q) ⊆ originalCancellationRoom D
+Poincare4D.B2S.frozen_blend_zero_below_lower_cut {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (g h : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : S.f x ≤ B.cp) :
+  A.blend g h x = 0
+Poincare4D.B2S.frozen_blend_zero_germ_at_p {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (g h : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) : A.blend g h =ᶠ[nhds C.p] 0
+structure Poincare4D.B2S.OriginalLowerLyapunovPiece {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  {R : OriginalCommonCalibratedPatch A} (L : OriginalCentralLyapunovPatch R) : Type
+number of parameters: 14
+fields:
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.d : ℝ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.d_order : self.d ∈ Set.Ioo B.cp L.l
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.d_native : OriginalCommonCalibratedPatch.ascentCenter B self.d ∈
+      lowerNativeModelBall C
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.m : ℝ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.t₁ : ℝ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.t₂ : ℝ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.order : L.l < self.m ∧ self.m < self.t₁ ∧ self.t₁ < self.t₂ ∧ self.t₂ < A.lo
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.N : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.open_N : IsOpen self.N
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.N_safe : self.N ⊆ lowerCutoffRoom A self.d
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ_smooth : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.χ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ_compact : HasCompactSupport self.χ
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ_support : tsupport self.χ ⊆ lowerCutoffRoom A self.d
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ_one : Set.EqOn self.χ 1 self.N
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.χ_range : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+      self.χ x ∈ Set.Icc 0 1
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.central_low_in_N : ∀ x ∈ L.room, S.f x ≤ self.t₂ → x ∈ self.N
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.K : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.compact_K : IsCompact self.K
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.K_in_room : self.K ⊆ self.N ∩ S.f ⁻¹' Set.Iio self.t₁
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.orbit_in_interior : lowerClosedOrbitPart X self.m ⊆ interior self.K
+constructor:
+  Poincare4D.B2S.OriginalLowerLyapunovPiece.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+    {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+    {R : OriginalCommonCalibratedPatch A} {L : OriginalCentralLyapunovPatch R} (d : ℝ) (d_order : d ∈ Set.Ioo B.cp L.l)
+    (d_native : OriginalCommonCalibratedPatch.ascentCenter B d ∈ lowerNativeModelBall C) (m t₁ t₂ : ℝ)
+    (order : L.l < m ∧ m < t₁ ∧ t₁ < t₂ ∧ t₂ < A.lo) (N : Set ↑(Poincare4D.Section10Skeleton.W U)) (open_N : IsOpen N)
+    (N_safe : N ⊆ lowerCutoffRoom A d) (χ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ)
+    (χ_smooth : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) χ)
+    (χ_compact : HasCompactSupport χ) (χ_support : tsupport χ ⊆ lowerCutoffRoom A d) (χ_one : Set.EqOn χ 1 N)
+    (χ_range : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)), χ x ∈ Set.Icc 0 1)
+    (central_low_in_N : ∀ x ∈ L.room, S.f x ≤ t₂ → x ∈ N) (K : Set ↑(Poincare4D.Section10Skeleton.W U))
+    (compact_K : IsCompact K) (K_in_room : K ⊆ N ∩ S.f ⁻¹' Set.Iio t₁)
+    (orbit_in_interior : lowerClosedOrbitPart X m ⊆ interior K) : OriginalLowerLyapunovPiece L
+def Poincare4D.B2S.OriginalLowerLyapunovPiece.LowerLyapunovOn : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      {A : OriginalCommonBlendCutoffs B} →
+                        {R : OriginalCommonCalibratedPatch A} →
+                          {L : OriginalCentralLyapunovPatch R} →
+                            OriginalLowerLyapunovPiece L →
+                              ((x : ↑(Poincare4D.Section10Skeleton.W U)) →
+                                  TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x) →
+                                Set ↑(Poincare4D.Section10Skeleton.W U) → ℝ → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} {A} {R} {L} J V K
+    η =>
+  IsCompact K ∧
+    K ⊆ S.f ⁻¹' Set.Ioo C.a C.b ∧
+      (∃ O,
+          IsOpen O ∧
+            K ⊆ O ∧
+              ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) (J.quadratic η)
+                  O ∧
+                ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) J.axial O) ∧
+        (∀ x ∈ K,
+            0 ≤ DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) V x) ∧
+          (∀ x ∈ K,
+              x ∉ closure (Set.range X.gamma) →
+                0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) V x ∨
+                  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (J.quadratic η) V x =
+                      0 ∧
+                    0 < DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel J.axial V x) ∧
+            ∃ μ₀,
+              0 < μ₀ ∧
+                ∀ (μ : ℝ),
+                  0 < μ →
+                    μ ≤ μ₀ →
+                      ∀ x ∈ K,
+                        DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel
+                              (fun y => J.quadratic η y + μ * J.axial y) V x ≤
+                            0 →
+                          (mfderiv% fun y => J.quadratic η y + μ * J.axial y) x ≠ 0
+def Poincare4D.B2S.OriginalLowerLyapunovPiece.weightP : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      {A : OriginalCommonBlendCutoffs B} →
+                        {R : OriginalCommonCalibratedPatch A} →
+                          {L : OriginalCentralLyapunovPatch R} →
+                            OriginalLowerLyapunovPiece L → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} {A} {R} {L} J x =>
+  (1 - J.cutoff x) * J.χ x + J.cutoff x * A.weightP x
+def Poincare4D.B2S.OriginalLowerLyapunovPiece.weightQ : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      {A : OriginalCommonBlendCutoffs B} →
+                        {R : OriginalCommonCalibratedPatch A} →
+                          {L : OriginalCentralLyapunovPatch R} →
+                            OriginalLowerLyapunovPiece L → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} {A} {R} {L} J x =>
+  J.cutoff x * A.weightQ x
+def Poincare4D.B2S.OriginalLowerLyapunovPiece.cutoff : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      {A : OriginalCommonBlendCutoffs B} →
+                        {R : OriginalCommonCalibratedPatch A} →
+                          {L : OriginalCentralLyapunovPatch R} →
+                            OriginalLowerLyapunovPiece L → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} {A} {R} {L} J x =>
+  commonHeightWeight J.t₁ J.t₂ (S.f x)
+def Poincare4D.B2S.lowerClosedOrbitPart : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} → {C : NativePair S} → OneCrossing C → ℝ → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} X m =>
+  closure (Set.range X.gamma) ∩ S.f ⁻¹' Set.Iic m
+def Poincare4D.B2S.OriginalCommonRegularTube.lowerPieceDomain : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ℝ → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B d =>
+  lowerNativeModelBall C ∩ S.f ⁻¹' Set.Iio d ∪ lowerModelDomain C B.cp B.lower.sectionData.ρ
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.NativePair B2SData
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OneCrossing B2SStatements
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCentralLyapunovPatch B2SCentralLyapunovTarget
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCentralLyapunovPatch.room_eq_swept B2SCentralLyapunov
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs B2SCommonRegularCutoff
+LOWER_LYAPUNOV_IMPORT _private.B2SCommonRegularCutoff.0.Poincare4D.B2S.exists_commonSpatialCutoff B2SCommonRegularCutoff
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs.blend B2SCommonRegularBlend
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCommonRegularTube B2SCommonRegularTarget
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerNativeModelBall B2SOriginalLowerModelOverlap
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerChart_flow_stays B2SOriginalLowerModelOverlap
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerExtendedModelChart B2SOriginalLowerModelTube
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalLowerModelTube.potential_rate B2SOriginalLowerModelTube
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerTubeArc_rate B2SOriginalLowerAxialRate
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerTube_axial_iff_crossing B2SOriginalLowerAxialLocus
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerTube_potential_add_arc_axis B2SOriginalLowerAxialDirection
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerChart_index B2SLowerPotentialConsumer
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.lowerExtended_coord_on_crossing B2SProfileLowerAxis
+LOWER_LYAPUNOV_IMPORT Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent B2SOriginalCommonHeightAscent
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.lower_orbit_mem_piece_domain 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_axis_iff 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_quadratic_rate 1
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_axial_rate 1
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.lower_piece_axial_direction 1
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.exists_originalLowerLyapunovPiece 3
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.central_blend_eq 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.off_orbit_rates 1
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_lyapunovOn_state_V 1
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_central_cover 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.central_ascent_on_switch 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.exists_originalLowerLyapunovCoverage 2
+LOWER_LYAPUNOV_DEPENDENCIES Poincare4D.B2S.OriginalLowerLyapunovPiece.lower_oldLevel_ascent 2
+LOWER_LYAPUNOV_OWNED B2SLowerPieceOrbit 20
+LOWER_LYAPUNOV_OWNED B2SLowerPieceRates 14
+LOWER_LYAPUNOV_OWNED B2SLowerPieceCutoff 47
+LOWER_LYAPUNOV_OWNED B2SLowerLyapunovPiece 35
+LOWER_LYAPUNOV_OWNED B2SLowerLyapunovConsumer 15
+LOWER_LYAPUNOV_OWNED B2SLowerCentralAscent 4
+LOWER_LYAPUNOV_OWNED B2SLowerRegularAscent 5
+LOWER_LYAPUNOV_EXACT_TYPES_AND_BINDINGS_PASS
+LOWER_LYAPUNOV_AUDIT_PASS owned=140 closure=62958 axioms=[Quot.sound, Classical.choice, propext]

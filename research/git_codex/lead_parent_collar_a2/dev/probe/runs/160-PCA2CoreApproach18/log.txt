@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/source/PCA2CoreApproach18.lean:77:24: error: Application type mismatch: The argument
+  hp.right
+has type
+  p ∈ {q | q.1.im ≤ 0}
+but is expected to have type
+  ?m.228 ≤ ?m.229
+in the application
+  lt_or_eq_of_le hp.right
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/source/PCA2CoreApproach18.lean:120:6: error: 'change' tactic failed, pattern
+  t ≤ b
+is not definitionally equal to target
+  t ∈ Icc 0 b
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/source/PCA2CoreApproach18.lean:126:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/source/PCA2CoreApproach18.lean:133:30: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_parent_collar_a2/source/PCA2CoreApproach18.lean:137:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Icc 0 b).restrict fun t => pieceMap T.coordinates N (depthColumn q t)
+in the target expression
+  Continuous ((Icc 0 b).domRestrict fun t => pieceMap T.coordinates N (depthColumn q t))
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+ε₀ : ℝ
+T : PreparedTube sign k ε₀
+N : ℕ
+q : ℂ × ℂ
+hq : ParentCond T q
+hc : CoreCond sign k q
+ht : q.1.re ∈ Ioo 0 (1 / 2)
+b : ℝ := min T.coordinates.ε (min q.1.re (1 / 2 - q.1.re)) / 2
+hb : 0 < b
+hb₁ : b ≤ T.coordinates.ε / 2
+hb₂ : b ≤ q.1.re / 2
+hb₃ : b ≤ (1 / 2 - q.1.re) / 2
+hpar : ∀ t ∈ Icc 0 b, ParentCond T (depthColumn q t)
+hform :
+  ∀ t ∈ Icc 0 b,
+    ∃ (hm : crossParent (sign k) (depthColumn q t) ∈ KinkyPlumbing.closedCrossSet normalRadius portRadius),
+      pieceMap T.coordinates N (depthColumn q t) =
+        FiniteKinkPlumbing.localInclusion sign k ((homeo sign k).symm ⟨crossParent (sign k) (depthColumn q t), hm⟩)
+z : ↑(Icc 0 b) → ↑(KinkyPlumbing.closedCrossSet normalRadius portRadius) :=
+  fun t => ⟨crossParent (sign k) (depthColumn q ↑t), ⋯⟩
+hz : Continuous z
+he :
+  ((Icc 0 b).restrict fun t => pieceMap T.coordinates N (depthColumn q t)) = fun t =>
+    FiniteKinkPlumbing.localInclusion sign k ((homeo sign k).symm (z t))
+⊢ Continuous ((Icc 0 b).domRestrict fun t => pieceMap T.coordinates N (depthColumn q t))
+
+exit=1 killed=None peak_rss_kb=0 secs=20 run=160-PCA2CoreApproach18

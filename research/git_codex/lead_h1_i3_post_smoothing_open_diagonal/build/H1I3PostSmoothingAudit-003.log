@@ -1,0 +1,32 @@
+SUPPLIER_PASS H1I3PostSmoothingOpenDiagonal Poincare4D.H1.Handle.I3SmoothMiddle.open_diagonal_for_read
+SUPPLIER_PASS H1I3PostSmoothingOpenDiagonal Poincare4D.H1.Handle.I3SmoothMiddle.embedded_slice_read_in_open_middle_window
+SUPPLIER_PASS H1I3PostSmoothingAuxiliarySlice Poincare4D.H1.Handle.I3SmoothMiddle.embedded_five_dimensional_loop_read_in_open_middle_window
+SUPPLIER_PASS H1I3MiddleHomotopy Poincare4D.H1.Handle.I3Middle.MiddleWindows
+SUPPLIER_PASS H1I3MiddleControl Poincare4D.H1.Handle.I3Middle.PathControl.domain
+SUPPLIER_PASS ReferenceEmbeddedSlices DifferentialGeometry.Topology.IndexOnePartner.exists_embedded_slices
+SUPPLIER_PASS H1I3AuxiliaryModel Poincare4D.H1.Handle.I3AuxiliaryModel.productModel
+SUPPLIER_PASS H1I3AuxiliaryModel Poincare4D.H1.Handle.I3AuxiliaryModel.snd_not_isCriticalPointAt
+SUPPLIER_PASS H1I3AuxiliaryModel Poincare4D.H1.Handle.I3AuxiliaryModel.lift_immersion
+SUPPLIER_PASS H1I3AuxiliaryModel Poincare4D.H1.Handle.I3AuxiliaryModel.descent_immersion
+DIRECT_USES_PASS Poincare4D.H1.Handle.I3SmoothMiddle.open_diagonal_for_read
+DIRECT_USES_PASS Poincare4D.H1.Handle.I3SmoothMiddle.embedded_slice_read_in_open_middle_window
+DIRECT_USES_PASS Poincare4D.H1.Handle.I3SmoothMiddle.embedded_five_dimensional_loop_read_in_open_middle_window
+EXACT_TYPE_PASS Poincare4D.H1.Handle.I3SmoothMiddle.open_diagonal_for_read
+EXACT_TYPE_PASS Poincare4D.H1.Handle.I3SmoothMiddle.embedded_slice_read_in_open_middle_window
+EXACT_TYPE_PASS Poincare4D.H1.Handle.I3SmoothMiddle.embedded_five_dimensional_loop_read_in_open_middle_window
+OWNED_MODULE H1I3PostSmoothingOpenDiagonal declarations=2
+OWNED_MODULE H1I3PostSmoothingAuxiliarySlice declarations=1
+INIT_RUNTIME_OVERRIDE_PASS [(Lean.Name.num, Lean.Name.num._override),
+ (Lean.Name.str, Lean.Name.str._override),
+ (Lean.Name.anonymous, Lean.Name.anonymous._override),
+ (Nat.repr, Nat.reprFast),
+ (List.attachWith, _private.Init.Data.List.Attach.0.List.attachWithImpl),
+ (Array.foldlM, Array.foldlMUnsafe)]
+AUDIT PASS owned=3 closure=48960 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.H1.Handle.I3SmoothMiddle.open_diagonal_for_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I3SmoothMiddle.embedded_slice_read_in_open_middle_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I3SmoothMiddle.embedded_five_dimensional_loop_read_in_open_middle_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

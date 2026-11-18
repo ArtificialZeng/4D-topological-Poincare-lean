@@ -1,0 +1,152 @@
+@exists_native_born_core_exit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {ε : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      ∃ G,
+        tsupport G.field ⊆ F.K ∧
+          ∀ (z : ↑Circle),
+            0 < bornFaceExitTime F ε z ∧
+              bornFaceExitTime F ε z ≤ 5 * F.low.r₀ ^ 2 / 2 - ε ∧
+                (∀ t ∈ Icc 0 (bornFaceExitTime F ε z),
+                    bornFlowCylinder G ε (t, z) ∈ bornExitChamberImage F ε ∧
+                      B.f (bornFlowCylinder G ε (t, z)) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - t ∧
+                        ↑F.low.χ.symm (bornFlowCylinder G ε (t, z)) = √(2 * (ε + t)) • bornExitDirection F z) ∧
+                  (∀ t ∈ Ico 0 (bornFaceExitTime F ε z), ‖↑F.low.χ.symm (bornFlowCylinder G ε (t, z))‖ < F.low.r₀) ∧
+                    ‖↑F.low.χ.symm (bornFlowCylinder G ε (bornFaceExitTime F ε z, z))‖ = F.low.r₀
+@bornExitFlow_crosses_face : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {ε : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      ∀ (G : NativeBornTubeFlow F (bornExitChamberImage F ε)) (z : ↑Circle),
+        ∀ᶠ (t : ℝ) in 𝓝[>] bornFaceExitTime F ε z,
+          bornFlowCylinder G ε (t, z) ∈ G.region ∧
+            F.low.r₀ < ‖↑F.low.χ.symm (bornFlowCylinder G ε (t, z))‖ ∧
+              bornFlowCylinder G ε (t, z) ∉ bornExitChamberImage F ε
+@bornExitFlow_original_chart_overlap : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {ε : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      ∀ (G : NativeBornTubeFlow F (bornExitChamberImage F ε)),
+        O ⊆ ↑e.toPartialEquiv '' ball 0 B.δ →
+          ∀ (z : ↑Circle),
+            have x := bornFlowCylinder G ε (bornFaceExitTime F ε z, z);
+            x ∈ F.K ∧
+              ↑e.symm.toPartialEquiv x ∈ ball 0 B.δ ∧
+                ↑e.toPartialEquiv (↑e.symm.toPartialEquiv x) = x ∧
+                  B.f x = h₀ + B.localBirth.h (↑e.symm.toPartialEquiv x)
+@exists_native_born_old_box_exit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {lo hi width : ℝ},
+  NativeBornOldChamber F lo hi width →
+    ∀ {ε : ℝ},
+      0 < ε →
+        √(2 * ε) < F.low.r₀ →
+          ∃ G,
+            0 < bornOldExitTime B ε lo ∧
+              (∀ t ∈ Icc 0 (bornOldExitTime B ε lo),
+                  ∀ (z : ↑Circle), bornFlowCylinder G ε (t, z) ∈ bornOldTube B ε lo hi width) ∧
+                ∀ (z : ↑Circle),
+                  bornFlowCylinder G ε (bornOldExitTime B ε lo, z) ∈ ↑e.toPartialEquiv '' bornOldFace lo hi width \ F.K
+@exists_native_born_old_marked_exit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {lo hi width : ℝ},
+  NativeBornOldChamber F lo hi width →
+    ∀ {ε : ℝ},
+      0 < ε →
+        √(2 * ε) < F.low.r₀ →
+          ∃ G,
+            have L := bornOldExitTime B ε lo;
+            0 < L ∧
+              (∀ (z : ↑Circle), bornFlowCylinder G ε (0, z) = bornAttachingCircle F ε z) ∧
+                (∀ t ∈ Icc 0 L, ∀ (z : ↑Circle), bornFlowCylinder G ε (t, z) ∈ bornOldTube B ε lo hi width) ∧
+                  (∀ t ∈ Icc 0 L,
+                      ∀ (z : ↑Circle),
+                        B.f (bornFlowCylinder G ε (t, z)) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - t) ∧
+                    (IsEmbedding fun q => bornFlowCylinder G ε ↑q) ∧
+                      (ContMDiff (𝓡 1) 𝓘(ℝ, E5) ∞ fun z => ↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) ∧
+                        ∀ (z : ↑Circle),
+                          bornFlowCylinder G ε (L, z) ∉ F.K ∧
+                            ↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) ∈ bornOldFace lo hi width ∧
+                              ↑e.toPartialEquiv (↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) =
+                                  bornFlowCylinder G ε (L, z) ∧
+                                S.f (bornFlowCylinder G ε (L, z)) = h₀ + lo ∧
+                                  bornFlowCylinder G ε (L, z) ∈ interior Z.carrier \ closure D.N ∧
+                                    (fun x => ⟨x, G.field x⟩) =ᶠ[𝓝 (bornFlowCylinder G ε (L, z))] fun x =>
+                                      ⟨x, (-dfV fiveModel S.f S.V x)⁻¹ • S.V x⟩
+@bornFlowCylinder_to_old_slice : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {T : Set ↑(W U)}
+  (G : NativeBornTubeFlow F T) {ε L c : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      0 < L →
+        B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - L = c →
+          (∀ t ∈ Icc 0 L, ∀ (z : ↑Circle), bornFlowCylinder G ε (t, z) ∈ T) →
+            ∀ (ψ : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞),
+              (∀ y ∈ ψ.source, S.f (↑ψ.toPartialEquiv y) = c + y 0) →
+                ∀ {M : Set E5},
+                  M ⊆ ψ.source →
+                    (∀ (z : ↑Circle), bornFlowCylinder G ε (L, z) ∈ ↑ψ.toPartialEquiv '' M \ F.K) →
+                      (∀ t ∈ Icc 0 L,
+                          ∀ (z : ↑Circle),
+                            B.f (bornFlowCylinder G ε (t, z)) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - t) ∧
+                        (IsEmbedding fun q => bornFlowCylinder G ε ↑q) ∧
+                          (ContMDiff (𝓡 1) 𝓘(ℝ, E5) ∞ fun z => ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) ∧
+                            ∀ (z : ↑Circle),
+                              ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) ∈ M ∧
+                                ↑ψ.toPartialEquiv (↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) =
+                                    bornFlowCylinder G ε (L, z) ∧
+                                  S.f (bornFlowCylinder G ε (L, z)) = c ∧
+                                    ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) 0 = 0
+@NativeBornTubeFlow.germ_old : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {T : Set ↑(W U)}
+  (G : NativeBornTubeFlow F T) {x : ↑(W U)},
+  x ∈ G.region → x ∉ F.K → (fun z => ⟨z, G.field z⟩) =ᶠ[𝓝 x] fun z => ⟨z, (-dfV fiveModel S.f S.V z)⁻¹ • S.V z⟩
+'Poincare4D.B2S.exists_native_born_core_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.bornExitFlow_crosses_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.bornExitFlow_original_chart_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_born_old_box_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_born_old_marked_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=23
+DIRECT_USE_PASS Poincare4D.B2S.bornAttaching_integral_of_sup_lt [Poincare4D.B2S.bornNegativePlane_model_descent]
+DIRECT_USE_PASS Poincare4D.B2S.bornExitFlow_eq [isMIntegralCurveOn_Ioo_eqOn_of_contMDiff,
+ Poincare4D.B2S.bornCylinder_integral_of_sup_lt]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_born_core_exit [Poincare4D.B2S.exists_nativeBornTubeFlow_in,
+ Poincare4D.B2S.bornExitFlow_eq]
+DIRECT_USE_PASS Poincare4D.B2S.bornExitFlow_crosses_face [Poincare4D.B2S.bornExitFlow_eq,
+ Poincare4D.B2S.bornExitFace_coordinate]
+DIRECT_USE_PASS Poincare4D.B2S.bornExitFlow_original_chart_overlap [Poincare4D.B2S.NativeBirthHeight.on_chart]
+DIRECT_USE_PASS Poincare4D.B2S.bornOldVertical_curve [Poincare4D.B2S.NativeBornTubeFlow.germ_old,
+ Poincare4D.B2S.NativeBornOldChamber.old_vertical]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_born_old_box_exit [Poincare4D.B2S.exists_nativeBornTubeFlow,
+ Poincare4D.B2S.NativeBornTubeFlow.level_of_stays,
+ Poincare4D.B2S.bornOldTube_regular,
+ Poincare4D.B2S.bornAttachingCircle_support]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_born_old_marked_exit [Poincare4D.B2S.exists_native_born_old_box_exit,
+ Poincare4D.B2S.bornFlowCylinder_to_old_slice,
+ Poincare4D.B2S.NativeBornTubeFlow.germ_old]
+OWNED_PASS B2SBornExitCoordinates count=27
+OWNED_PASS B2SBornCoreExit count=20
+OWNED_PASS B2SBornFaceRead count=10
+OWNED_PASS B2SBornOldChamber count=38
+OWNED_PASS B2SBornOldExit count=11
+OWNED_PASS B2SBornOldOutlet count=13
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+BORN_EXIT_TRAP_CLOSURE_PASS owned=119 constants=54168 axioms=[Quot.sound, Classical.choice, propext]

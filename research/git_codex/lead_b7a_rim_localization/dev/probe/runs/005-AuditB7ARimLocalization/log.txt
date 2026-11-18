@@ -1,0 +1,31 @@
+fun {T} => B7A.seamRootPort : {T : LevelTree} → SeamIndex T 1 → PortIndex T 0
+fun {T} {B} {s} =>
+  B7A.rim_mem_branchSet_iff : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1} (C : SeamCollar B s),
+  ∀ q ∈ seamModel s.delta C.ε, C.Γ q ∈ Row4Design.branchSet T 0 (B7A.seamRootPort s) ↔ 0 ≤ q.1.im ∧ ‖q.2‖ ≤ s.delta
+fun {T} {B} {s} =>
+  B7A.rim_mem_into_range_iff : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1} (C : SeamCollar B s),
+  ∀ q ∈ seamModel s.delta C.ε, C.Γ q ∈ range ⇑(B7A.into T (B7A.seamRootPort s) 0) ↔ 0 ≤ q.1.im ∧ ‖q.2‖ ≤ s.delta
+fun {T} {B} {s} =>
+  B7A.rimChart_branch_bounds : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1} (C : SeamCollar B s) (τ θ : ℝ),
+  ∀ q ∈ rimSrc C τ θ,
+    C.Γ q ∈ Row4Design.branchSet T 0 (B7A.seamRootPort s) →
+      0 ≤ (↑(↑(rimChart C τ θ) (C.Γ q))).ofLp 0 ∧ (↑(↑(rimChart C τ θ) (C.Γ q))).ofLp 2 ≤ 0
+fun {T} {B} {s} =>
+  B7A.rimChart_real_rim : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1} (C : SeamCollar B s),
+  have q₀ := (0, ↑s.delta);
+  q₀ ∈ rimSrc C 0 0 ∧
+    C.Γ q₀ ∈ Row4Design.branchSet T 0 (B7A.seamRootPort s) ∧
+      (↑(↑(rimChart C 0 0) (C.Γ q₀))).ofLp 0 = 0 ∧ (↑(↑(rimChart C 0 0) (C.Γ q₀))).ofLp 2 = 0
+@B7A.SubTowerSmoothInput.smooth : ∀ {Q : LevelTree} {m : ℕ} {G : PlacementContractR3.GeometricTower Q (m + 1)}
+  {a : PortIndex Q 0} (self : B7A.SubTowerSmoothInput G a), PlacementContractR3.SmoothEmbedding4 ⇑(B7A.into Q a m)
+Poincare4D.B7A.rimChart_real_rim: [propext, Classical.choice, Quot.sound]
+_private.B7ARimLocalization.0.Poincare4D.B7A.branchSet_eq_child_range._proof_1_1: [propext, Quot.sound]
+Poincare4D.SSRimCharts.rotateNormal.eq_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.rim_mem_branchSet_iff: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.rim_mem_into_range_iff: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.rimChart_branch_bounds: [propext, Classical.choice, Quot.sound]
+_private.B7ARimLocalization.0.Poincare4D.B7A.branchSet_eq_child_range: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.seamRootPort: [Quot.sound]
+B7A_RIM_LOCALIZATION_AUDIT_PASS owned=8 targets=4
+
+exit=0 killed=None peak_rss_kb=4414384 secs=24 run=005-AuditB7ARimLocalization

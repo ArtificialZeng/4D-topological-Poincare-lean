@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_interior_rank/dev/probe/B2SInteriorRank.lean:89:6: error: Tactic `subst` failed: did not find equation for eliminating 'y'
+
+case pos
+g : ℂ → E4
+hg : ContDiff ℝ ∞ g
+hinj : InjOn g (sphere 0 1)
+himm : ∀ z ∈ sphere 0 1, Injective ⇑(fderiv ℝ g z)
+V : ↑Circle → Set ℂ
+hV : ∀ (z : ↑Circle), IsOpen (V z)
+hzV : ∀ (z : ↑Circle), ↑z ∈ V z
+hVin : ∀ (z : ↑Circle), InjOn g (V z)
+Q : Set (ℂ × ℂ) := {p | g p.1 ≠ g p.2} ∪ ⋃ z, V z ×ˢ V z
+hsep : IsOpen {p | g p.1 ≠ g p.2}
+hQ : IsOpen Q
+x y : ℂ
+hx : (x, y).1 ∈ sphere 0 1
+hy : (x, y).2 ∈ sphere 0 1
+he : g x = g y
+hxy : (x, y).1 = (x, y).2
+⊢ (x, y) ∈ Q
+
+exit=1 killed=None peak_rss_kb=4308112 secs=8 run=002-B2SInteriorRank

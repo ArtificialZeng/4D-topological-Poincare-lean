@@ -1,0 +1,68 @@
+@exists_native_born_attaching_circle : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) (η : ℝ),
+  0 < η →
+    ∃ ε,
+      0 < ε ∧
+        ε < η ∧
+          √(2 * ε) < F.low.r₀ ∧
+            B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε ∈ Ioo a b ∧
+              (∀ x ∈ Z.carrier,
+                  B.f x = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε → ¬IsCriticalPointAt nativeModel B.f x) ∧
+                ContMDiff (𝓡 1) nativeModel ∞ (bornAttachingCircle F ε) ∧
+                  IsEmbedding (bornAttachingCircle F ε) ∧
+                    (∀ (z : ↑Circle), Injective ⇑(mfderiv% (bornAttachingCircle F ε) z)) ∧
+                      range (bornAttachingCircle F ε) = ↑F.low.χ '' F.low.leftModelSphere ε ∧
+                        range (bornAttachingCircle F ε) ⊆ F.K ∧
+                          IsCompact F.K ∧
+                            F.K ⊆ interior Z.carrier \ closure D.N ∧
+                              ∀ (z : ↑Circle),
+                                B.f (bornAttachingCircle F ε z) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε ∧
+                                  ¬IsCriticalPointAt nativeModel B.f (bornAttachingCircle F ε z) ∧
+                                    dfV fiveModel B.f F.V (bornAttachingCircle F ε z) =
+                                      -(ModelField.theta F.low.r₀ ((bornAttachingCoordinates F ε) ↑z) * (2 * ε))
+@bornAttachingCircle_heightParameter_derivative : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U}
+  {D : BoundaryData Z} {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {ε : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      ∀ (z : ↑Circle),
+        HasMFDerivAt% (fun s => bornAttachingCircle F s z) ε
+          ((ContinuousLinearMap.id ℝ ℝ).smulRight
+            ((ModelField.theta F.low.r₀ ((bornAttachingCoordinates F ε) ↑z) * (2 * ε))⁻¹ •
+              F.V (bornAttachingCircle F ε z)))
+'Poincare4D.B2S.exists_native_born_attaching_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.bornAttachingCircle_heightParameter_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.B2S.bornAttachingCircle_levelEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=13
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCoordinates_mem [DifferentialGeometry.Topology.MorseNormalChart.sphereParam_mem_leftModelSphere]
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCircle_level [DifferentialGeometry.Topology.MorseNormalChart.f_chart_of_mem_leftModelSphere]
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCircle_support [Poincare4D.B2S.NativeBirthField.low_in]
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCircle_rank [injective_mvfderiv_subtypeVal_sphere,
+ Poincare4D.B2S.bornAttachingCircle_chart_inverse]
+DIRECT_USE_PASS Poincare4D.B2S.bornNegativePlane_model_descent [Poincare4D.B2S.NativeBirthField.low_model,
+ DifferentialGeometry.Topology.ModelField.posPart_modelDesc]
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCircle_descent [DifferentialGeometry.Topology.MorseNormalChart.df_push_chart_nf,
+ DifferentialGeometry.Topology.ModelField.fderiv_nf_modelField]
+DIRECT_USE_PASS Poincare4D.B2S.bornAttachingCircle_heightParameter_derivative [Poincare4D.B2S.bornNegativePlane_model_descent,
+ DifferentialGeometry.Topology.MorseNormalChart.push_apply_chart]
+DIRECT_USE_PASS Poincare4D.B2S.exists_bornAttachingCircle_radius [Poincare4D.B2S.NativeBirthHeight.critical_exact,
+ Poincare4D.B2S.MorseState.critical]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_born_attaching_circle [Poincare4D.B2S.exists_bornAttachingCircle_radius,
+ Poincare4D.B2S.range_bornAttachingCircle,
+ Poincare4D.B2S.bornAttachingCircle_rank,
+ Poincare4D.B2S.bornAttachingCircle_regular,
+ Poincare4D.B2S.bornAttachingCircle_descent]
+OWNED_PASS B2SNativeBornAttachingCircle count=45
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+BORN_ATTACHING_CIRCLE_CLOSURE_PASS owned=45 constants=38764 axioms=[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatPatch.lean:47:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatPatch.lean:60:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatPatch.lean:73:40: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.continuousAt e hx
+has type
+  ContinuousAt.{u_1, u_2} (↑e) x
+but is expected to have type
+  ContinuousAt.{u_2, u_2} (fun x => x) (↑e x)
+in the application
+  ContinuousAt.comp (Continuous.continuousAt (Homeomorph.continuous v)) (OpenPartialHomeomorph.continuousAt e hx)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatPatch.lean:74:6: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousAt.congr h`
+  ContinuousAt.{u_2, u_1} ?m.509 (↑e x)
+with the goal
+  ContinuousAt.{u_1, u_1} (F v) x
+
+Note: The full type of `ContinuousAt.congr h` is
+  ↑e.symm ∘ ⇑v =ᶠ[𝓝 (↑e x)] ?m.509 → ContinuousAt ?m.509 (↑e x)
+
+case pos
+M : Type u_1
+E : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : T2Space M
+inst✝ : TopologicalSpace E
+e : OpenPartialHomeomorph M E
+g : E ≃ₜ E
+K : Set E
+hK : IsCompact K
+hKt : K ⊆ e.target
+hg : ∀ x ∉ K, g x = x
+L : Set M := ↑e.symm '' K
+hL : IsCompact L
+hLs : L ⊆ e.source
+hgi : ∀ x ∉ K, g.symm x = x
+htarget : ∀ (v : E ≃ₜ E), (∀ x ∉ K, v x = x) → MapsTo (⇑v) e.target e.target
+F : E ≃ₜ E → M → M := fun v x => if x ∈ e.source then ↑e.symm (v (↑e x)) else x
+hconj : ∀ (v : E ≃ₜ E), ∀ x ∈ e.source, F v x = ↑e.symm (v (↑e x))
+hsrc : ∀ (v : E ≃ₜ E), (∀ x ∉ K, v x = x) → MapsTo (F v) e.source e.source
+hfix : ∀ (v : E ≃ₜ E), (∀ x ∉ K, v x = x) → ∀ x ∉ L, F v x = x
+hinv : ∀ (v : E ≃ₜ E), (∀ x ∉ K, v x = x) → LeftInverse (F v.symm) (F v)
+v : E ≃ₜ E
+hv : ∀ x ∉ K, v x = x
+x : M
+hx : x ∈ e.source
+h : ContinuousAt (↑e.symm ∘ ⇑v) (↑e x)
+⊢ ContinuousAt (F v) x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_neat_moves/dev/probe/ARCNeatPatch.lean:80:6: error: Type mismatch
+  hfix v hv z hz
+has type
+  F v z = z
+but is expected to have type
+  id z = F v z
+
+exit=1 killed=None peak_rss_kb=0 secs=23 run=002-ARCNeatPatch
