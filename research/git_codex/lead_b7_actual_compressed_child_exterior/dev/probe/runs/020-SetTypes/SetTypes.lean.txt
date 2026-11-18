@@ -1,0 +1,27 @@
+import B7ExteriorShell
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 50000
+open Set Topology
+namespace Poincare4D.B7Exterior
+open FiniteBranchingPlumbingTower (LevelTree)
+open PlacementContractR3 (Stage physicalBoundary rootMark)
+open SmoothStageLead B7BBranch SeamCompression
+
+variable {Q : LevelTree} {m : ℕ} {B : StageBase Q (m+1)} {s : SeamIndex Q (m+1)} {h lam : ℝ}
+local notation "T" => B7A.tree Q (seamPort s)
+local notation "Old" => ↑(Stage T m)
+local notation "Host" => ↑(Stage Q (m+1))
+variable (C : SeamCollar B s) (hh : 0 < h) (hhε : h < C.ε) (hp : 0 < lam) (hl : lam < 1) (hs : s.d = 0)
+variable (D : Set Old)
+#check D
+#check (physicalBoundary T m : Set Old)
+#check (⇑(B7A.into Q (seamPort s) m) : Old → Host)
+#check (⇑(canonical C hh hhε hp hl hs) : Old → Host)
+#check (D ∩ physicalBoundary T m : Set Old)
+#check (D ∩ physicalBoundary T m = range (rootMark T m))
+def tmp0 : Set Host := @Set.image Old Host (⇑(B7A.into Q (seamPort s) m)) D
+def tmp1 : Set Host := @Set.image Old Host (⇑(canonical C hh hhε hp hl hs)) D
+
+end Poincare4D.B7Exterior

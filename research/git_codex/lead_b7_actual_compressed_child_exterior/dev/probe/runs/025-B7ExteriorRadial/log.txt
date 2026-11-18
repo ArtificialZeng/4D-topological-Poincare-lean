@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/source/B7ExteriorRadial.lean:57:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/source/B7ExteriorRadial.lean:63:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/source/B7ExteriorRadial.lean:93:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/source/B7ExteriorRadial.lean:93:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if p.2 ∈ C.Γ '' strip s.delta h then ?m.269 else ?m.270
+in the target expression
+  (if p.2 ∈ closedStripImage C h then descend C (strip s.delta h) (clampRead C h lam) p else p.2) =
+    descend C (strip s.delta h) (clampRead C h lam) p
+
+Q : LevelTree
+m : ℕ
+B : StageBase Q (m + 1)
+s : SeamIndex Q (m + 1)
+h lam : ℝ
+C : SeamCollar B s
+hh : 0 < h
+hhε : h < C.ε
+hp : 0 < lam
+hl : lam < 1
+hs : s.d = 0
+K : Set (↑unitInterval × ↑(Stage Q (m + 1))) := univ ×ˢ closedStripImage C h
+V : Set (↑unitInterval × ↑(Stage Q (m + 1))) := univ ×ˢ (collarBelow C h)ᶜ
+hK : IsClosed K
+hV : IsClosed V
+hinv : ∀ ⦃p q : ℂ × ℂ⦄, p ∈ strip s.delta h → q.2 = p.2 → q.1.im = p.1.im → q ∈ strip s.delta h
+hc : ContinuousOn (clampRead C h lam) (univ ×ˢ strip s.delta h)
+p : ↑unitInterval × ↑(Stage Q (m + 1))
+hq : p ∈ univ ×ˢ (C.Γ '' strip s.delta h)
+⊢ (if p.2 ∈ closedStripImage C h then descend C (strip s.delta h) (clampRead C h lam) p else p.2) =
+    descend C (strip s.delta h) (clampRead C h lam) p
+
+exit=1 killed=None peak_rss_kb=4473904 secs=58 run=025-B7ExteriorRadial
