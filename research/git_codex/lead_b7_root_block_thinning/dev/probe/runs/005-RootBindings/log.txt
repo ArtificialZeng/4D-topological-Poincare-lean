@@ -1,0 +1,15 @@
+Poincare4D.B7BBranch.theorem42RootSeam (Q : FiniteBranchingPlumbingTower.LevelTree)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) : SmoothStageLead.SeamIndex Q 3
+Poincare4D.B7Parent.radialIsotopy {Q : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  {B : SmoothStageLead.StageBase Q m} {s : SmoothStageLead.SeamIndex Q m} {R lam : ℝ}
+  (C : SmoothStageLead.SeamCollar B s) (hR : s.delta < R) (hr : R < s.delta + C.ε) (hpos : 0 < lam) (hlt : lam < 1) :
+  ↑unitInterval × ↑(B7Parent.ParentBoundary s) ≃ₜ ↑unitInterval × ↑(B7Parent.ParentBoundary s)
+NormalSpace.{u} (X : Type u) [TopologicalSpace X] : Prop
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+Homeomorph.prodComm.{u, v} (X : Type u) (Y : Type v) [TopologicalSpace X] [TopologicalSpace Y] : X × Y ≃ₜ Y × X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_root_block_thinning/dev/probe/RootBindings.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Set.Disjoint.preimage`
+Finset.nodup_toList.{u_1} {α : Type u_1} (s : Finset α) : s.toList.Nodup
+
+exit=1 killed=None peak_rss_kb=4428336 secs=29 run=005-RootBindings
