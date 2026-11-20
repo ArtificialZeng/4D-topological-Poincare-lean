@@ -63,3 +63,76 @@ The carved pieces and the push remain open A2b obligations.
   The axiom set was `propext`, `Classical.choice`, and `Quot.sound`.
 
 Both targets are complete. No frozen statement requires a repair for A2a.
+
+# Continuation 2 — A2b and A2
+
+## Exact outputs and non-vacuity
+
+- T1. The continuation addendum to `LANE_STATUS.md` records
+  `SlabPushR2`, `A2TargetR2`, and their suppliers.
+- T2. `Poincare4D.A2X.actualSlabPush h L i` in `A2XLayout` supplies a
+  frozen `SlabPushR2` on the accepted `boundaryCollar U` at each
+  selected index. The two inclusions and the compactness proofs use
+  the literal anchored H1 tails. The map straightens the normal cylinder
+  height while preserving the horizontal coordinate.
+- T3. `Poincare4D.A2X.actualA2_holds` in `A2XActual` proves the frozen
+  `A2TargetR2` on all indices of an E1 choice. The public entry point
+  `Poincare4D.A2X.actualA2_at` packages the actual window choice with the
+  same collar, slabs, and push family:
+
+```lean
+(O : AnchoredOutput seed) →
+  ∃ w : Windows O, E1SelectionR2 w ∧ H6ConsecutiveWindows w ∧
+    ∃ (L : Layout w) (S : SlabLayout L) (E : ∀ i, SlabPushR2 S i),
+      S.collar = boundaryCollar U ∧ A2TargetR2 L S E
+```
+
+The entry point obtains `w` from `e1R2_arithmetic_exists O`.
+`side_meets_open_shell` uses the anchored outside point, a resident of
+the deeper cut on the specified physical side, the side retraction, and
+strict nesting. The actual producers `windowPatches_nonempty` and
+`fittedPatches_nonempty` produce compact bases with nonempty interiors.
+The construction uses `tail_shell_compact` directly and has no A1
+atlas hypothesis. The `AnchoredOutput` input remains the common R2
+output supplied by H1 modulo its upstream geometry.
+
+## Geometry and marks used in this proof
+
+Each upper base is a separate compact chart patch in a rectangle inside
+raw Q. The Y-away base uses a compact patch over a resident in raw Y and,
+at positive first cuts, adds a compact patch outside the first cut.
+Consequently index 1 supplies the required nonempty Y-away extension.
+The three upper slabs lie in raw Q at the fitted depth. Their entire
+inner faces meet pushed Q by `FittedPatches.upper_joins_Q`.
+`FittedPatches.yAway_joins_Y` supplies an actual contact point with
+pushed Y. The proofs use literal products and genuine vertical sides.
+
+Each slab's inward depth in the cylinder level equals the squeeze
+displacement at its physical end. The squeeze stays fixed outside the
+accepted joint collar. The proof of avoidance uses the open middle
+band and allows equality at its joining levels.
+`FittedPatches.Z_carrier_eq_Yplus_union_Qplus` checks the full carrier
+union, in addition to the frozen three formulas.
+
+The standalone `RelTriad` markings of Yplus, Qplus, and Z are the
+product endpoint and side marks of the fitted slab unions. A3 still needs
+intrinsic rounded marks compatible with its boundary data. B1 still needs
+the marked incidence and fundamental-group conditions. In the
+standalone A2 witness, the B and X slots unused by A2 hold existing
+carved pieces. `layoutOf` accepts replacement B/X data.
+`actualA2_of_carriers` supplies the same frozen A2 proof for any such
+re-marked layout with the same three carrier families. Compatibility with
+the later leaves can also require new slab footprint choices.
+
+## Receipts
+
+The official receipts in `build/` are `A2XPush-001.json`,
+`A2XSlabs-001.json`, `A2XSide-001.json`, `A2XPatches-001.json`,
+`A2XWindowPatches-001.json`, `A2XBand-001.json`, `A2XFitted-001.json`,
+`A2XLayout-001.json`, `A2XActual-001.json`, and `A2XAudit2-001.json`.
+
+All ten official builds exited 0. `A2XAudit2` checked the exact frozen
+types of T2 and T3, origin of their frozen dependencies, and the identity of
+the accepted collar. Its closure walk checked 244 owned declarations and
+58,842 dependencies. The only axioms were `propext`, `Classical.choice`,
+and `Quot.sound`. Both proof targets are complete.
