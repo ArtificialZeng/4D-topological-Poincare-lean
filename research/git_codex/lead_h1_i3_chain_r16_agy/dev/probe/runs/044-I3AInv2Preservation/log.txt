@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:56:49: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:55:56: error: unsolved goals
+x : Disk 2
+hx : x ∈ sphere 0 1
+hnorm : ‖x‖ = 1
+hsq : x.ofLp 0 ^ 2 + x.ofLp 1 ^ 2 = 1
+hy_abs : |x.ofLp 1| ≤ 1
+hy_lo : -1 ≤ x.ofLp 1
+hy_hi : x.ofLp 1 ≤ 1
+hsqrt : √(1 - x.ofLp 1 ^ 2) = |x.ofLp 0|
+hx0 : x.ofLp 0 < 0
+hfc : 0 ≤ fc x
+this : 0 ≤ x.ofLp 0
+⊢ Real.pi - Real.arcsin (x.ofLp 1) ∈ Icc (-(Real.pi / 2)) (Real.pi / 2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:130:53: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖x‖
+in the target expression
+  max ‖((fun x => (id x, 0)) x).1‖ ‖((fun x => (id x, 0)) x).2‖ = 1
+
+e0 : Disk 2 := disk2Unit 0
+he0 : ‖e0‖ = 1
+hbase : (e0, 0) ∈ sphere 0 1
+q : CD 2
+hq : q ∈ sphere 0 1
+hqnorm : max ‖q.1‖ ‖q.2‖ = 1
+hq1 : ‖q.1‖ ≤ 1
+hq2 : ‖q.2‖ ≤ 1
+hsph2 : IsPathConnected (attachArc Placement.interior 2)
+hjoin_vert : ∀ (x : Disk 2), ‖x‖ = 1 → ∀ (r : ℝ), ‖r‖ ≤ 1 → JoinedIn (sphere 0 1) (x, 0) (x, r)
+h1 : max ‖q.1‖ ‖q.2‖ = ‖q.1‖
+hx1 : ‖q.1‖ = 1
+hsph : JoinedIn (sphere 0 1) e0 q.1
+x : Disk 2
+hx : x ∈ sphere 0 1
+⊢ max ‖((fun x => (id x, 0)) x).1‖ ‖((fun x => (id x, 0)) x).2‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:168:34: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.132
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:169:34: error: invalid `▸` notation, expected result type of cast is 
+  haHeight U w = 1
+however, the equality 
+  ha_range_top
+of type 
+  range ⇑(top ↑?m.144) = {w | haHeight ?m.144 w = 1}
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:170:34: error: invalid `▸` notation, expected result type of cast is 
+  haHeight U w = 1
+however, the equality 
+  ha_range_top
+of type 
+  range ⇑(top ↑?m.156) = {w | haHeight ?m.156 w = 1}
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:171:34: error: invalid `▸` notation, expected result type of cast is 
+  haHeight U w = 0
+however, the equality 
+  ha_range_bottom
+of type 
+  range ⇑(bottom ↑?m.166) = {w | haHeight ?m.166 w = 0}
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Preservation.lean:247:26: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4362880 secs=21 run=044-I3AInv2Preservation

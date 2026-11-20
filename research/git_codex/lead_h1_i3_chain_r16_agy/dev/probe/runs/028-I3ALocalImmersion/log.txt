@@ -1,0 +1,283 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:48:80: error: Application type mismatch: The argument
+  mapsTo_univ ?m.596 ?m.597
+has type
+  MapsTo ?m.596 ?m.597 univ
+but is expected to have type
+  Q ⊆ ↑eM.symm ⁻¹' ?m.592
+in the application
+  ContMDiffOn.comp (ContMDiff.contMDiffOn hf) h1 (mapsTo_univ ?m.596 ?m.597)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:63:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ∘SL ContinuousLinearMap.id ?m.1103 ?m.1108
+in the target expression
+  mfderiv[range ↑I] ↑(extChartAt I x₀).symm (↑(extChartAt I x₀) x₀) ∘SL ContinuousLinearMap.id ℝ (TangentSpace I x₀) =
+    ContinuousLinearMap.id ℝ (TangentSpace I x₀)
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+F : Type u_4
+G : Type u_5
+N : Type u_6
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : FiniteDimensional ℝ E
+inst✝¹² : TopologicalSpace H
+inst✝¹¹ : TopologicalSpace M
+inst✝¹⁰ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+inst✝⁹ : I.Boundaryless
+inst✝⁸ : IsManifold I ∞ M
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : FiniteDimensional ℝ F
+inst✝⁴ : TopologicalSpace G
+inst✝³ : TopologicalSpace N
+inst✝² : ChartedSpace G N
+J : ModelWithCorners ℝ F G
+inst✝¹ : J.Boundaryless
+inst✝ : IsManifold J ∞ N
+f : M → N
+hf : ContMDiff I J ∞ f
+x₀ : M
+hinj : Injective ⇑(mfderiv% f x₀)
+eM : PartialEquiv M E := extChartAt I x₀
+eN : PartialEquiv N F := extChartAt J (f x₀)
+g : E → F := ↑eN ∘ f ∘ ↑eM.symm
+a : E := ↑eM x₀
+hQopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source)
+Q : Set E := eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source
+haQ : a ∈ Q
+heM_on : ContMDiffOn I 𝓘(ℝ, E) ∞ (↑eM) eM.source
+heN_on : ContMDiffOn J 𝓘(ℝ, F) ∞ (↑eN) eN.source
+hg_sm : ContDiffOn ℝ ∞ g Q
+hae : ↑eM.symm a = x₀
+hsym_d : MDiffAt ↑eM.symm a
+heN_d : MDiffAt ↑eN (f (↑eM.symm a))
+h1 : mfderiv% (↑eN ∘ f ∘ ↑eM.symm) a = mfderiv% ↑eN ((f ∘ ↑eM.symm) a) ∘SL mfderiv% (f ∘ ↑eM.symm) a
+h2 : mfderiv% (f ∘ ↑eM.symm) a = mfderiv% f (↑eM.symm a) ∘SL mfderiv% ↑eM.symm a
+hsym :
+  mfderiv[range ↑I] ↑(extChartAt I x₀).symm (↑(extChartAt I x₀) x₀) ∘SL ContinuousLinearMap.id ℝ (TangentSpace I x₀) =
+    ContinuousLinearMap.id ℝ (TangentSpace I x₀)
+⊢ mfderiv% ↑eM.symm a = ContinuousLinearMap.id ℝ E
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ (TangentSpace I x₀)
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace I x₀) (instTopologicalSpaceTangentSpace I x₀) (instAddCommGroupTangentSpace I x₀).toAddCommMonoid
+      (TangentSpace I x₀) (instTopologicalSpaceTangentSpace I x₀) (instAddCommGroupTangentSpace I x₀).toAddCommMonoid
+      (instModuleTangentSpace I x₀) (instModuleTangentSpace I x₀)
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace I x₀) (instTopologicalSpaceTangentSpace I x₀) (instAddCommGroupTangentSpace I x₀).toAddCommMonoid
+      (TangentSpace 𝓘(ℝ, E) (↑(extChartAt I x₀) x₀)) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E) (↑(extChartAt I x₀) x₀))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E) (↑(extChartAt I x₀) x₀)).toAddCommMonoid (instModuleTangentSpace I x₀)
+      (instModuleTangentSpace 𝓘(ℝ, E) (↑(extChartAt I x₀) x₀))
+  in the application
+    mfderiv[range ↑I] ↑(extChartAt I x₀).symm (↑(extChartAt I x₀) x₀) ∘SL ContinuousLinearMap.id ℝ (TangentSpace I x₀)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.1125 ?m.1126)).symm ∘SL
+    fderiv ?m.1117 ?m.1125 ?m.1126 ∘SL ↑(NormedSpace.fromTangentSpace ?m.1126)
+in the target expression
+  fderiv ℝ g a = mfderiv% f x₀
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+F : Type u_4
+G : Type u_5
+N : Type u_6
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : FiniteDimensional ℝ E
+inst✝¹² : TopologicalSpace H
+inst✝¹¹ : TopologicalSpace M
+inst✝¹⁰ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+inst✝⁹ : I.Boundaryless
+inst✝⁸ : IsManifold I ∞ M
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : FiniteDimensional ℝ F
+inst✝⁴ : TopologicalSpace G
+inst✝³ : TopologicalSpace N
+inst✝² : ChartedSpace G N
+J : ModelWithCorners ℝ F G
+inst✝¹ : J.Boundaryless
+inst✝ : IsManifold J ∞ N
+f : M → N
+hf : ContMDiff I J ∞ f
+x₀ : M
+hinj : Injective ⇑(mfderiv% f x₀)
+eM : PartialEquiv M E := extChartAt I x₀
+eN : PartialEquiv N F := extChartAt J (f x₀)
+g : E → F := ↑eN ∘ f ∘ ↑eM.symm
+a : E := ↑eM x₀
+hQopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source)
+Q : Set E := eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source
+haQ : a ∈ Q
+heM_on : ContMDiffOn I 𝓘(ℝ, E) ∞ (↑eM) eM.source
+heN_on : ContMDiffOn J 𝓘(ℝ, F) ∞ (↑eN) eN.source
+hg_sm : ContDiffOn ℝ ∞ g Q
+hae : ↑eM.symm a = x₀
+hsym_d : MDiffAt ↑eM.symm a
+heN_d : MDiffAt ↑eN (f (↑eM.symm a))
+h1 : mfderiv% (↑eN ∘ f ∘ ↑eM.symm) a = mfderiv% ↑eN ((f ∘ ↑eM.symm) a) ∘SL mfderiv% (f ∘ ↑eM.symm) a
+h2 : mfderiv% (f ∘ ↑eM.symm) a = mfderiv% f (↑eM.symm a) ∘SL mfderiv% ↑eM.symm a
+h4 : mfderiv% ↑eM.symm a = ContinuousLinearMap.id ℝ E
+⊢ fderiv ℝ g a = mfderiv% f x₀
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% f x₀
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace I x₀) (instTopologicalSpaceTangentSpace I x₀) (instAddCommGroupTangentSpace I x₀).toAddCommMonoid
+      (TangentSpace J (f x₀)) (instTopologicalSpaceTangentSpace J (f x₀))
+      (instAddCommGroupTangentSpace J (f x₀)).toAddCommMonoid (instModuleTangentSpace I x₀)
+      (instModuleTangentSpace J (f x₀))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) E
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace inst✝¹⁵.toAddCommMonoid F
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace inst✝⁷.toAddCommMonoid inst✝¹⁴.toModule inst✝⁶.toModule
+  in the application
+    fderiv ℝ g a = mfderiv% f x₀
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsTopologicalAddGroup (TangentSpace I x₀)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousSMul ℝ (TangentSpace I x₀)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsTopologicalAddGroup (TangentSpace J (f x₀))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousSMul ℝ (TangentSpace J (f x₀))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  T2Space (TangentSpace J (f x₀))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:70:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℝ (TangentSpace J (f x₀))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:71:28: error: Function expected at
+  L
+but this term has type
+  TangentSpace J (f x₀) →L[ℝ] TangentSpace I x₀
+
+Note: Expected a function because this term is being applied to the argument
+  (g v)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:72:37: error: Type mismatch
+  ContDiff.comp_contDiffOn (ContinuousLinearMap.contDiff L) hg_sm
+has type
+  ContDiffOn ℝ ∞ (⇑L ∘ g) Q
+but is expected to have type
+  ContDiffOn ℝ ∞ h Q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:79:16: error: Type mismatch
+  hcomp
+has type
+  HasFDerivAt (⇑L ∘ g) (L ∘SL fderiv ℝ g a) a
+but is expected to have type
+  HasFDerivAt h (L ∘SL fderiv ℝ g a) a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:97:38: error: Type mismatch
+  congrArg ?m.1685 (Eq.trans hgx (Eq.trans (congrArg (↑eN) hxy) (Eq.symm hgy)))
+has type
+  ?m.1685 (g (↑eM x)) = ?m.1685 (g (↑eM y))
+but is expected to have type
+  ↑e (↑eM x) = ↑e (↑eM y)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:104:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ h (↑eM x)
+in the target expression
+  L ∘SL fderiv ℝ g (↑eM x) = ↑D
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+F : Type u_4
+G : Type u_5
+N : Type u_6
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : FiniteDimensional ℝ E
+inst✝¹² : TopologicalSpace H
+inst✝¹¹ : TopologicalSpace M
+inst✝¹⁰ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+inst✝⁹ : I.Boundaryless
+inst✝⁸ : IsManifold I ∞ M
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : FiniteDimensional ℝ F
+inst✝⁴ : TopologicalSpace G
+inst✝³ : TopologicalSpace N
+inst✝² : ChartedSpace G N
+J : ModelWithCorners ℝ F G
+inst✝¹ : J.Boundaryless
+inst✝ : IsManifold J ∞ N
+f : M → N
+hf : ContMDiff I J ∞ f
+x₀ : M
+hinj : Injective ⇑(mfderiv% f x₀)
+eM : PartialEquiv M E := extChartAt I x₀
+eN : PartialEquiv N F := extChartAt J (f x₀)
+g : E → F := ↑eN ∘ f ∘ ↑eM.symm
+a : E := ↑eM x₀
+hQopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source)
+Q : Set E := eM.target ∩ ↑eM.symm ⁻¹' f ⁻¹' eN.source
+haQ : a ∈ Q
+heM_on : ContMDiffOn I 𝓘(ℝ, E) ∞ (↑eM) eM.source
+heN_on : ContMDiffOn J 𝓘(ℝ, F) ∞ (↑eN) eN.source
+hg_sm : ContDiffOn ℝ ∞ g Q
+hfg : fderiv ℝ g a = mfderiv% f x₀
+L : TangentSpace J (f x₀) →L[ℝ] TangentSpace I x₀
+hL : LeftInverse ⇑L ⇑(fderiv ℝ g a)
+h : E → E := fun v => sorry
+hh_sm : ContDiffOn ℝ ∞ h Q
+hha : ContDiffAt ℝ ∞ h a
+hhd : HasFDerivAt h (↑(ContinuousLinearEquiv.refl ℝ E)) a
+e : OpenPartialHomeomorph E E := ContDiffAt.toOpenPartialHomeomorph h hha hhd ⋯
+hae : a ∈ e.source
+hDh : ContinuousOn (fderiv ℝ h) Q
+A : Set E := e.source ∩ (Q ∩ {v | (fderiv ℝ h v).IsInvertible})
+hAopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] A
+haA : a ∈ A
+O : Set M := eM.source ∩ ↑eM ⁻¹' A
+hOopen : IsOpen[inst✝¹¹] O
+x : M
+hx : x ∈ O
+D : E ≃L[ℝ] E
+hD : ↑D = fderiv ℝ h (↑eM x)
+hgx_d : DifferentiableAt ℝ g (↑eM x)
+⊢ L ∘SL fderiv ℝ g (↑eM x) = ↑D
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The last
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+  argument has type
+    TopologicalSpace E
+  but is expected to have type
+    TopologicalSpace (TangentSpace I x₀)
+  in the application
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) E
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace inst✝¹⁵.toAddCommMonoid (TangentSpace I x₀)
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3ALocalImmersion.lean:108:35: error: Application type mismatch: The argument
+  L
+has type
+  TangentSpace J (f x₀) →L[ℝ] TangentSpace I x₀
+but is expected to have type
+  F → ?m.1895
+in the application
+  congrArg L
+
+exit=1 killed=None peak_rss_kb=4323792 secs=39 run=028-I3ALocalImmersion

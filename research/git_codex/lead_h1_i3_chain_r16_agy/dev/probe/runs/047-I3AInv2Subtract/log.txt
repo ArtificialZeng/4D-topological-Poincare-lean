@@ -1,0 +1,467 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:39:61: error(lean.unknownIdentifier): Unknown identifier `hpm`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:39:56: error(lean.unknownIdentifier): Unknown identifier `hpi`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:75:4: error: Type mismatch: After simplification, term
+  hr
+ has type
+  StratRetract U (X \ interior Res.tail) (frontier Res.tail ∪ ⋃ i, (Res.cocore i).set)
+but is expected to have type
+  StratRetract U (X \ interior Res.tail) (frontier Res.tail ∪ D)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:137:45: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+s : Side
+hEndX : EndComponents (sideSet U s) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s)
+y : ↑Y
+x : ↑{w | ↑w ∈ sideSet U s}
+hx : Joined ↑x ⟨↑y, ⋯⟩
+hfxS : f ↑x ∈ sideSet U s
+hD' : f ↑x ∈ D
+hpi : S.placement = Placement.interior
+hcs : CocoreStratum S.placement C0.map
+⊢ f ↑x ∈ interiorStratum U
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:140:45: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+s : Side
+hEndX : EndComponents (sideSet U s) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s)
+y : ↑Y
+x : ↑{w | ↑w ∈ sideSet U s}
+hx : Joined ↑x ⟨↑y, ⋯⟩
+hfxS : f ↑x ∈ sideSet U s
+hD' : f ↑x ∈ D
+s₀ : Side
+hpm : S.placement = Placement.mixed s₀
+hcs : CocoreStratum S.placement C0.map
+⊢ s₀ = s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:145:45: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+y : ↑Y
+s₀ : Side
+hpm : S.placement = Placement.mixed s₀
+hEndX : EndComponents (sideSet U s₀) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s₀)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s₀)
+x : ↑{w | ↑w ∈ sideSet U s₀}
+hx : Joined ↑x ⟨↑y, ⋯⟩
+hfxS : f ↑x ∈ sideSet U s₀
+hD' : f ↑x ∈ D
+hcs : CocoreStratum S.placement C0.map
+⊢ a₀ ∈ sideSet U s₀
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:163:44: error: Application type mismatch: The argument
+  Path.source γ
+has type
+  γ 0 = ↑x
+but is expected to have type
+  { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯ }.toFun 0 = ⟨↑↑x, ⋯⟩
+in the application
+  congrArg Subtype.val (Path.source γ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:164:44: error: Application type mismatch: The argument
+  Path.target γ
+has type
+  γ 1 = ↑y
+but is expected to have type
+  { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯ }.toFun 1 = ⟨↑↑y, ⋯⟩
+in the application
+  congrArg Subtype.val (Path.target γ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:170:66: error: Application type mismatch: The argument
+  hfx
+has type
+  f ⟨↑↑x, ⋯⟩ = ↑↑x
+but is expected to have type
+  ↑↑x = (f ∘ Subtype.val) ⟨⟨↑↑x, ⋯⟩, ⋯⟩
+in the application
+  (γ.map ⋯).cast hfx
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:186:43: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case pos.inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+s : Side
+hEndX : EndComponents (sideSet U s) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s)
+x y : ↑{w | ↑w ∈ sideSet U s}
+hxy : Joined ↑x ↑y
+hxyX : Joined ⟨↑↑x, ⋯⟩ ⟨↑↑y, ⋯⟩
+hxyXS : Joined ⟨⟨↑↑x, ⋯⟩, ⋯⟩ ⟨⟨↑↑y, ⋯⟩, ⋯⟩
+hxyCS : JoinedIn (Y ∩ sideSet U s ∪ D ∩ sideSet U s) ↑↑x ↑↑y
+hDsideClosed : IsClosed[instTopologicalSpaceSubtype] (D ∩ sideSet U s)
+hpi : S.placement = Placement.interior
+w : ↑(W U)
+right✝ : w ∈ Y ∩ sideSet U s
+hwD : w ∈ D
+hwS : w ∈ sideSet U s
+hcs : CocoreStratum S.placement C0.map
+⊢ ∃ a, ∀ w ∈ D ∩ sideSet U s ∩ (Y ∩ sideSet U s), JoinedIn (Y ∩ sideSet U s) (↑a) w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:190:45: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+s : Side
+hEndX : EndComponents (sideSet U s) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s)
+x y : ↑{w | ↑w ∈ sideSet U s}
+hxy : Joined ↑x ↑y
+hxyX : Joined ⟨↑↑x, ⋯⟩ ⟨↑↑y, ⋯⟩
+hxyXS : Joined ⟨⟨↑↑x, ⋯⟩, ⋯⟩ ⟨⟨↑↑y, ⋯⟩, ⋯⟩
+hxyCS : JoinedIn (Y ∩ sideSet U s ∪ D ∩ sideSet U s) ↑↑x ↑↑y
+hDsideClosed : IsClosed[instTopologicalSpaceSubtype] (D ∩ sideSet U s)
+s₀ : Side
+hpm : S.placement = Placement.mixed s₀
+w : ↑(W U)
+right✝ : w ∈ Y ∩ sideSet U s
+hwD : w ∈ D
+hwS : w ∈ sideSet U s
+hcs : CocoreStratum S.placement C0.map
+⊢ s₀ = s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AInv2Subtract.lean:193:43: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a C0.map
+Error: Application type mismatch: The argument
+  C0
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a S.k
+in the application
+  C0.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case pos.inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : HandleSiteR2 X N Mode.subtract
+h2 : IsI3TwoHandle S
+O : Set ↑(W U)
+hOcomp : IsCompact (closure[instTopologicalSpaceSubtype] O)
+Res : HandleResultR2 X N Mode.subtract (fun x => S) O
+hInv : InvUpTo 2 n X
+hInv1 : Inv1 X
+hInv2 : Inv2 X
+Y : Set ↑(W U) := Res.tail
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+hYX : Y ⊆ X
+C0 : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O S.placement S.k := Res.cocore 0
+D : Set ↑(W U) := C0.set
+hk : S.k = 2
+hdom : cocoreDom S.placement S.k = closedBall 0 1
+hDcomp : IsCompact D
+hD_pc : IsPathConnected D
+hsph_pc : IsPathConnected (C0.map '' sphere 0 1)
+hDY : D ∩ Y = C0.map '' sphere 0 1
+a₀ : ↑(W U)
+ha₀_sph : a₀ ∈ C0.map '' sphere 0 1
+ha₀Y : a₀ ∈ Y
+hUeq : ⋃ i, (Res.cocore i).set = D
+hret_eq : StratRetract U (X \ interior Y) (frontier Y ∪ D)
+f : ↑X → ↑(W U)
+hfcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] f
+hfmem : ∀ (y : ↑X), f y ∈ Y ∪ D
+hffix : ∀ (y : ↑X), ↑y ∈ Y → f y = ↑y
+hfside : ∀ (s : Side) (y : ↑X), ↑y ∈ sideSet U s → f y ∈ sideSet U s
+this✝ : LocallyPathConnectedSpace ↑Y
+hmeetY : ∃ a, ∀ w ∈ D ∩ Y, JoinedIn Y (↑a) w
+hInv1Y : Inv1 Y
+s₀ : Side
+hpm : S.placement = Placement.mixed s₀
+w : ↑(W U)
+hwD : w ∈ D
+hEndX : EndComponents (sideSet U s₀) X
+this : LocallyPathConnectedSpace ↑(Y ∩ sideSet U s₀)
+hYsideClosed : IsClosed[instTopologicalSpaceSubtype] (Y ∩ sideSet U s₀)
+x y : ↑{w | ↑w ∈ sideSet U s₀}
+hxy : Joined ↑x ↑y
+hxyX : Joined ⟨↑↑x, ⋯⟩ ⟨↑↑y, ⋯⟩
+hxyXS : Joined ⟨⟨↑↑x, ⋯⟩, ⋯⟩ ⟨⟨↑↑y, ⋯⟩, ⋯⟩
+hxyCS : JoinedIn (Y ∩ sideSet U s₀ ∪ D ∩ sideSet U s₀) ↑↑x ↑↑y
+hDsideClosed : IsClosed[instTopologicalSpaceSubtype] (D ∩ sideSet U s₀)
+right✝ : w ∈ Y ∩ sideSet U s₀
+hwS : w ∈ sideSet U s₀
+hcs : CocoreStratum S.placement C0.map
+⊢ ∃ a, ∀ w ∈ D ∩ sideSet U s₀ ∩ (Y ∩ sideSet U s₀), JoinedIn (Y ∩ sideSet U s₀) (↑a) w
+
+exit=1 killed=None peak_rss_kb=4338864 secs=19 run=047-I3AInv2Subtract
