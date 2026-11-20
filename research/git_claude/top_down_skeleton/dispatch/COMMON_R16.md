@@ -38,3 +38,10 @@ Time and reporting (the human wants prompt replies and compares models by time a
 - Final message (≤ 20 lines, plain text): (1) each target of the brief: DONE (theorem name, module, official exit 0) / REDUCED (to
   which named open statements) / NOT DONE (why, in one line); (2) your own completion estimate in percent of the brief's targets;
   (3) what the lead must decide, if anything; (4) the path of `HANDOFF.md`.
+
+Non-vacuity rule (added 2026-11-20T21:10Z after four findings of this kind in one day: `Graft`, `subTowerTarget`, the universal
+B2 leaves, `Row3Geometry`): a frozen structure or hypothesis used as an INPUT may be empty or far too general. Before proving a
+leaf of the form `∀ (E : S …), …`, find or prove the inhabitance of `S` by the ACTUAL object of this proof (name the producer
+theorem), or prove `IsEmpty`. A leaf proved over an empty input is reported as VACUOUS, not as progress. A new frozen statement
+must come with a compiled non-vacuity fact (an inhabitant, or the actual producer) and a check that no degenerate input makes it
+false.

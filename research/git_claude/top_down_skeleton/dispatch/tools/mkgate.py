@@ -30,6 +30,7 @@ b = json.loads(base.read_text()); e = json.loads((scope / 'environment/environme
 e['lean'] = b['lean']
 e['LEAN_PATH'] = ':'.join([str(scope / 'objects'), str(worker / 'objects')] + [p for p in b['LEAN_PATH'].split(':') if p != str(worker / 'objects')])  # worker objects FIRST: a same-named module elsewhere must not shadow the worker's
 e['worker_scope'] = str(worker)
+e['max_seconds'] = 900  # lead gates only: the machine runs a dozen workers; worker builds keep their 240 s cap
 (scope / 'environment/environment.json').write_text(json.dumps(e, indent=1) + '\n')
 excl = {rest[i + 1] for i in range(len(rest) - 1) if rest[i] == '--exclude'}
 mods = sorted(p.stem for p in (worker / 'source').glob('*.lean') if p.stem not in excl)

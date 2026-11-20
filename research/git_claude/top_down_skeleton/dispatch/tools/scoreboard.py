@@ -34,5 +34,34 @@ lines = ['# Model scoreboard (lead: Claude; started 2026-11-21 on the human\'s i
 for name, a in agg.items():
     lines.append(f"| {name} | {a['n']} | {a['done']} | {('%.0f' % (a['mins']/a['done'])) if a['done'] else ''} | {a['scored']} | {('%.0f%%' % (a['pct']/a['scored'])) if a['scored'] else ''} |")
 lines += ['', '## Per run', '', '| Task / brief | Model | Start (UTC) | End (UTC) | Minutes | Exit | Completion | Verdict | Note |', '|---|---|---|---|---:|---:|---:|---|---|'] + rows
+# paired runs: the same brief given to both CLIs (task names differ by -AGY / -CX)
+pairs = collections.OrderedDict()
+for (task, stem), r in runs.items():
+    key = (task.replace('-AGY', '').replace('-CX', ''), stem)
+    pairs.setdefault(key, {})[r.get('cli')] = (task, r, outs.get((task, stem)))
+prow, dpct, dmin = [], [], []
+def cell(x):
+    if not x: return ['', '', '']
+    task, r, o = x
+    dur = (T(r['end']) - T(r['start'])).total_seconds() / 60 if 'end' in r and 'start' in r else None
+    return [('%.0f' % dur) if dur is not None else 'running', ('%.0f%%' % o['percent']) if o else '', (o['verdict'] if o else '')]
+for (key, stem), d in pairs.items():
+    if 'codex' in d and 'agy' in d:
+        c, a = cell(d['codex']), cell(d['agy'])
+        prow.append(f"| {key} / {stem} | {c[0]} | {c[1]} | {c[2]} | {a[0]} | {a[1]} | {a[2]} |")
+        oc, oa = d['codex'][2], d['agy'][2]
+        if oc and oa:
+            dpct.append((oc['percent'], oa['percent']))
+            if c[0] not in ('', 'running') and a[0] not in ('', 'running'): dmin.append((float(c[0]), float(a[0])))
+lines += ['', '## Paired runs (identical brief, separate scopes)', '',
+ 'Rubric: completion % as above, judged by the lead on the same checklist for both models; a claim that fails the gate scores as not delivered;',
+ 'violations of the binding rules (frozen statement changed, forbidden token, writing outside the scope) are noted in the verdict.', '',
+ '| Brief | Codex min | Codex % | Codex verdict | agy min | agy % | agy verdict |', '|---|---:|---:|---|---:|---:|---|'] + prow
+if dpct:
+    n = len(dpct); mc = sum(x for x, _ in dpct) / n; ma = sum(y for _, y in dpct) / n
+    lines += ['', f'Scored pairs: {n}. Mean completion: Codex {mc:.0f}%, agy {ma:.0f}% (difference {ma - mc:+.0f} points; agy/Codex = {(ma / mc if mc else float("nan")):.2f}).']
+    if dmin:
+        tc = sum(x for x, _ in dmin) / len(dmin); ta = sum(y for _, y in dmin) / len(dmin)
+        lines += [f'Mean minutes on those pairs: Codex {tc:.0f}, agy {ta:.0f}.']
 pathlib.Path('/Users/zeng/Lean4D-worktrees/integration/coord/lead/MODEL_SCOREBOARD.md').write_text('\n'.join(lines) + '\n')
 print('scoreboard written:', len(rows), 'runs')
