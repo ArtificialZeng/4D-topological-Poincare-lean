@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(↑p.2)⁻¹ * ↑p.1‖ = r / ↑p.2
+
+r : ℝ
+hr : 0 < r
+p : ↑(sphere 0 r) × ↑unitInterval
+hp : 0 < ↑p.2
+x : ℂ := (↑p.2)⁻¹ • ↑p.1
+⊢ ‖↑(↑p.2)⁻¹ * ↑p.1‖ = r / ↑p.2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:130:32: error(lean.invalidField): Invalid field `codRestrict`: The environment does not contain `ContinuousMap.codRestrict`, so it is not possible to project the field `codRestrict` from an expression
+  corePlaneMapStage hr D C hb
+of type `C(ℂ, X)`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:137:39: error: Application type mismatch: The argument
+  hr
+has type
+  0 < r
+of sort `Prop` but is expected to have type
+  ℂ
+of sort `Type` in the application
+  corePlaneMap hr
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:138:2: error: No applicable extensionality theorem found for type
+  Set X
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:156:30: error: Application type mismatch: The argument
+  hr
+has type
+  0 < r
+of sort `Prop` but is expected to have type
+  ℂ
+of sort `Type` in the application
+  corePlaneMap hr
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:157:24: error(lean.unknownIdentifier): Unknown identifier `hr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:156:50: error: unsolved goals
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+r : ℝ
+C : C(↑(sphere 0 r) × ↑unitInterval, X)
+A : Set X
+inst✝ : T2Space X
+h₀ : ∀ (z : ↑(sphere 0 r)), C (z, 0) ∈ A
+⊢ IsProperMap sorry
+
+exit=1 killed=None peak_rss_kb=4462176 secs=8 run=014-A9XCoreParam3

@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ
+    (fun x =>
+      ((x.re * normalRadius) • Complex.I,
+        ((fun y => y.re * normalRadius) + (fun x => 2 - x.re) * fun x => x.im) x • Complex.I))
+    p
+in the target expression
+  (fderiv ℝ positiveCoreModel p) v = ((v.re / 8) • Complex.I, (v.re / 20 + 5 / 4 * v.im) • Complex.I)
+
+v : ℂ
+p : ℂ := pinnedCoreMeetParameter
+A : ℂ →L[ℝ] ℝ := Complex.reCLM
+B : ℂ →L[ℝ] ℝ := Complex.imCLM
+hA : HasFDerivAt (fun x => x.re) A p
+hB : HasFDerivAt (fun x => x.im) B p
+h₁ : HasFDerivAt (fun y => y.re * normalRadius) (normalRadius • A) p
+h₂ : HasFDerivAt ((fun x => 2 - x.re) * fun x => x.im) ((2 - p.re) • B + p.im • -A) p
+hD :
+  HasFDerivAt
+    (fun x =>
+      ((x.re * normalRadius) • Complex.I,
+        ((fun y => y.re * normalRadius) + (fun x => 2 - x.re) * fun x => x.im) x • Complex.I))
+    (((normalRadius • A).smulRight Complex.I).prod
+      ((normalRadius • A + ((2 - p.re) • B + p.im • -A)).smulRight Complex.I))
+    p
+⊢ (fderiv ℝ positiveCoreModel p) v = ((v.re / 8) • Complex.I, (v.re / 20 + 5 / 4 * v.im) • Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:72:4: error: Type mismatch: After simplification, term
+  HasDerivAt.comp_ofReal
+    (HasDerivAt.comp 0 (Complex.hasDerivAt_exp (0 * Complex.I)) (HasDerivAt.mul_const (hasDerivAt_id 0) Complex.I))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => Complex.exp (↑y * Complex.I))
+    (Complex.exp (0 * Complex.I) * Complex.I) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => Complex.exp (↑y * Complex.I)) (Complex.exp (↑0 * Complex.I) * Complex.I) 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:109:34: error: linarith failed to find a contradiction
+case h1
+z w : ℂ
+h : (↑(-(3 / 32) * z.re), ↑(-(3 / 16) * z.im)) + ((w.re / 8) • Complex.I, (w.re / 20 + 5 / 4 * w.im) • Complex.I) = 0
+e₁ : z.re = 0
+e₂ : z.im = 0
+e₃ : w.re = 0
+e₄ : w.re / 20 + 5 / 4 * w.im = 0
+a✝ : (z, w).1.re < 0.1.re
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:109:48: error: linarith failed to find a contradiction
+case h1
+z w : ℂ
+h : (↑(-(3 / 32) * z.re), ↑(-(3 / 16) * z.im)) + ((w.re / 8) • Complex.I, (w.re / 20 + 5 / 4 * w.im) • Complex.I) = 0
+e₁ : z.re = 0
+e₂ : z.im = 0
+e₃ : w.re = 0
+e₄ : w.re / 20 + 5 / 4 * w.im = 0
+a✝ : (z, w).1.im < 0.1.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:109:76: error: linarith failed to find a contradiction
+case h1
+z w : ℂ
+h : (↑(-(3 / 32) * z.re), ↑(-(3 / 16) * z.im)) + ((w.re / 8) • Complex.I, (w.re / 20 + 5 / 4 * w.im) • Complex.I) = 0
+e₁ : z.re = 0
+e₂ : z.im = 0
+e₃ : w.re = 0
+e₄ : w.re / 20 + 5 / 4 * w.im = 0
+a✝ : (z, w).2.re < 0.2.re
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:109:90: error: linarith failed to find a contradiction
+case h1
+z w : ℂ
+h : (↑(-(3 / 32) * z.re), ↑(-(3 / 16) * z.im)) + ((w.re / 8) • Complex.I, (w.re / 20 + 5 / 4 * w.im) • Complex.I) = 0
+e₁ : z.re = 0
+e₂ : z.im = 0
+e₃ : w.re = 0
+e₄ : w.re / 20 + 5 / 4 * w.im = 0
+a✝ : (z, w).2.im < 0.2.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:108:38: warning: This simp argument is unused:
+  Complex.smul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_re, Complex.add_im, Complex.smul_im, smul_eq_mul] at e₁ e₂ e₃ e₄
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:108:54: warning: This simp argument is unused:
+  Complex.smul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_re, Complex.add_im, Complex.smul_re, smul_eq_mul] at e₁ e₂ e₃ e₄
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPositiveJets3.lean:108:70: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im] at e₁ e₂ e₃ e₄
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4288416 secs=10 run=061-A9XPositiveJets3

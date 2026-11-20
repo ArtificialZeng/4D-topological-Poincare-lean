@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPushedCap3.lean:140:89: error: unsolved goals
+β : ↑S1
+b : Bool
+r : ℝ
+p : ↑unitInterval × UnfoldedCollarCircle
+he : ↑(Circle.exp (↑p.2.1).arg) = ↑p.2.1
+⊢ (pushRadius r p.1 • A9A.unfoldR1 (1 + inwardPositive (1 / 7) ↑p.2.2)⁻¹ • ↑p.2.1,
+      A9A.unfoldR2 (1 + inwardPositive (1 / 7) ↑p.2.2)⁻¹ •
+        ↑(compressionPhase β (roundingAngle b (↑p.2.2) (inwardPositive (1 / 7) ↑p.2.2)))) =
+    (pushRadius r p.1 • A9A.unfoldR1 (1 + inwardPositive (1 / 7) (↑(collarAngleLift p.2)).2)⁻¹ • ↑p.2.1,
+      ↑(ContinuousLinearMap.snd ℝ ℂ ℂ) (A9A.unfoldedRoundingRead β (1 / 7) b ↑(collarAngleLift p.2)))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPushedCap3.lean:183:48: error: don't know how to synthesize placeholder for argument `hp`
+context:
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+a : PortIndex Q 1
+b : Bool
+r : ℝ
+hr : 0 < r ∧ r < 1
+β : ↑S1 := ⋯
+hs : Continuous fun p => ↑p.2.2
+v : ↑unitInterval × UnfoldedCollarCircle → ℝ := ⋯
+hv : Continuous v
+hρ : Continuous fun p => (1 + v p)⁻¹
+hA : Continuous fun p => roundingAngle b (↑p.2.2) (v p)
+hR : Continuous fun p => pushRadius r p.1
+hw : Continuous fun p => ↑(compressionPhase β (roundingAngle b (↑p.2.2) (v p)))
+hF : Continuous (collarCircleRead β b r)
+⊢ ∀ (x : ↑unitInterval × UnfoldedCollarCircle), collarCircleRead β b r x ∈ row3InwardStrip
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPushedCap3.lean:153:59: error: unsolved goals
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+a : PortIndex Q 1
+b : Bool
+r : ℝ
+hr : 0 < r ∧ r < 1
+β : ↑S1 := (R.compression a.fst a.snd).phase
+hs : Continuous fun p => ↑p.2.2
+v : ↑unitInterval × UnfoldedCollarCircle → ℝ := fun p => inwardPositive (1 / 7) ↑p.2.2
+hv : Continuous v
+hρ : Continuous fun p => (1 + v p)⁻¹
+hA : Continuous fun p => roundingAngle b (↑p.2.2) (v p)
+hR : Continuous fun p => pushRadius r p.1
+hw : Continuous fun p => ↑(compressionPhase β (roundingAngle b (↑p.2.2) (v p)))
+hF : Continuous (collarCircleRead β b r)
+⊢ C(↑unitInterval × UnfoldedCollarCircle, R2.Complement Q)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XPushedCap3.lean:192:4: error: Tactic `apply` failed: could not unify the conclusion of `congrArg ⇑(row3InwardStripMap Q a)`
+  (row3InwardStripMap Q a) ?m.48 = (row3InwardStripMap Q a) ?m.49
+with the goal
+  (unfoldedCircleCollarPush R a b r hr) (0, p) = (unfoldedCollarPush R a b r hr) (0, collarAngleLift p)
+
+Note: The full type of `congrArg ⇑(row3InwardStripMap Q a)` is
+  ?m.48 = ?m.49 → (row3InwardStripMap Q a) ?m.48 = (row3InwardStripMap Q a) ?m.49
+
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+a : PortIndex Q 1
+b : Bool
+r : ℝ
+hr : 0 < r ∧ r < 1
+p : UnfoldedCollarCircle
+⊢ (unfoldedCircleCollarPush R a b r hr) (0, p) = (unfoldedCollarPush R a b r hr) (0, collarAngleLift p)
+
+exit=1 killed=None peak_rss_kb=4525744 secs=8 run=067-A9XPushedCap3

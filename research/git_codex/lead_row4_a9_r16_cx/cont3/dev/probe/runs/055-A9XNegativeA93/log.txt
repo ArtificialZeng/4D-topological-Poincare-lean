@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeA93.lean:66:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G p
+in the target expression
+  (Subtype.val ∘ G) p ∈ j.target
+
+Q : LevelTree
+S : SmoothStage Q 2
+a : PortIndex Q 1
+hs : Q.sign 1 a.fst a.snd = true
+E : Row34R3.Row3Geometry Q
+hcompat : RootChartsCompatible S E.charts
+y : R2.Complement Q
+x : ↑strictStrip
+V : Set ↑(Stage Q 2)
+hy : ↑y = strictStageRead a x
+hVo : IsOpen V
+hyV : ↑y ∈ V
+h₁ : (coreRawRead a ↑y).1.re = 0
+h₂ : (coreRawRead a ↑y).2.re = 0
+h₃ : (coreRawRead a ↑y).1.im - (coreRawRead a ↑y).2.im = 0
+hV :
+  ∀ z ∈ extendedCoreSet Q a,
+    z ∈ V →
+      (coreRawRead a z).1.re ≤ 0 ∧ (coreRawRead a z).2.re ≤ 0 ∧ 0 ≤ (coreRawRead a z).1.im - (coreRawRead a z).2.im
+z : Plane
+hz : ↑((E.core a) z) = ↑y
+hz' : (E.core a) z = y
+Srf : ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 E.charts) (E.core a) :=
+  E.core_immersion a
+hzreg : z ∈ Srf.source.regular
+s : OpenPartialHomeomorph Plane Plane := Srf.source.chart z
+hzsrc : z ∈ s.source
+p : Plane := ↑s z
+hptgt : p ∈ s.target
+G : Plane → ↑(Stage Q 2) := fun q => ↑((E.core a) (↑s.symm q))
+hGp : G p = ↑y
+hGc : ContinuousAt G p
+j : OpenPartialHomeomorph FourSpace (Handle Q) := strictNativeChart a
+hjx : ↑j ↑x = ↑↑y
+hxsrc : ↑x ∈ j.source
+hjy : ↑↑y ∈ j.target
+N : Plane → FourSpace := ↑j.symm ∘ Subtype.val ∘ G
+hNp : N p = ↑x
+hNc : ContinuousAt N p
+H : FourSpace → FourSpace := ↑(E.charts.chart (strictNative a x)) ∘ ↑j
+A : Plane → FourSpace := sheetCoordinates (Row34R3.coreAmbient E) Srf.source (E.core a) z ((E.core a) z)
+hxreg : strictNative a x ∈ E.charts.regular
+hH :
+  have g := ↑(E.charts.chart (strictNative a x)) ∘ ↑(strictNativeChart a);
+  DifferentiableAt ℝ g ↑x ∧ Function.Bijective ⇑(fderiv ℝ g ↑x)
+L : FourSpace ≃L[ℝ] FourSpace := (LinearEquiv.ofBijective ↑(fderiv ℝ H ↑x) ⋯).toContinuousLinearEquiv
+hHL : HasFDerivAt H (↑L) (N p)
+hA :
+  DifferentiableAt ℝ
+    (sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 E.charts) Srf.source (E.core a) z
+      ((E.core a) z))
+    (↑(Srf.source.chart z) z)
+⊢ (Subtype.val ∘ G) p ∈ j.target
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeA93.lean:75:78: error: Application type mismatch: The argument
+  ContinuousLinearEquiv.symm_apply_apply L
+has type
+  ∀ (b : FourSpace), L.symm (L b) = b
+but is expected to have type
+  Function.LeftInverse ⇑?m.821 ⇑↑L
+in the application
+  HasFDerivAt.of_comp_of_leftInverse hNc hHL (DifferentiableAt.hasFDerivAt hA) hcomp
+    (ContinuousLinearEquiv.symm_apply_apply L)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeA93.lean:18:71: error: unsolved goals
+Q : LevelTree
+S : SmoothStage Q 2
+a : PortIndex Q 1
+hs : Q.sign 1 a.fst a.snd = true
+E : Row34R3.Row3Geometry Q
+hcompat : RootChartsCompatible S E.charts
+y : R2.Complement Q
+x : ↑strictStrip
+V : Set ↑(Stage Q 2)
+hy : ↑y = strictStageRead a x
+hVo : IsOpen V
+hyV : ↑y ∈ V
+h₁ : (coreRawRead a ↑y).1.re = 0
+h₂ : (coreRawRead a ↑y).2.re = 0
+h₃ : (coreRawRead a ↑y).1.im - (coreRawRead a ↑y).2.im = 0
+hV :
+  ∀ z ∈ extendedCoreSet Q a,
+    z ∈ V →
+      (coreRawRead a z).1.re ≤ 0 ∧ (coreRawRead a z).2.re ≤ 0 ∧ 0 ≤ (coreRawRead a z).1.im - (coreRawRead a z).2.im
+z : Plane
+hz : ↑((E.core a) z) = ↑y
+hz' : (E.core a) z = y
+Srf : ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 E.charts) (E.core a) :=
+  E.core_immersion a
+hzreg : z ∈ Srf.source.regular
+s : OpenPartialHomeomorph Plane Plane := Srf.source.chart z
+hzsrc : z ∈ s.source
+p : Plane := ↑s z
+hptgt : p ∈ s.target
+G : Plane → ↑(Stage Q 2) := fun q => ↑((E.core a) (↑s.symm q))
+hGp : G p = ↑y
+hGc : ContinuousAt G p
+j : OpenPartialHomeomorph FourSpace (Handle Q) := strictNativeChart a
+hjx : ↑j ↑x = ↑↑y
+hxsrc : ↑x ∈ j.source
+hjy : ↑↑y ∈ j.target
+N : Plane → FourSpace := ↑j.symm ∘ Subtype.val ∘ G
+hNp : N p = ↑x
+hNc : ContinuousAt N p
+H : FourSpace → FourSpace := ↑(E.charts.chart (strictNative a x)) ∘ ↑j
+A : Plane → FourSpace := sheetCoordinates (Row34R3.coreAmbient E) Srf.source (E.core a) z ((E.core a) z)
+hxreg : strictNative a x ∈ E.charts.regular
+hH :
+  have g := ↑(E.charts.chart (strictNative a x)) ∘ ↑(strictNativeChart a);
+  DifferentiableAt ℝ g ↑x ∧ Function.Bijective ⇑(fderiv ℝ g ↑x)
+L : FourSpace ≃L[ℝ] FourSpace := (LinearEquiv.ofBijective ↑(fderiv ℝ H ↑x) ⋯).toContinuousLinearEquiv
+hHL : HasFDerivAt H (↑L) (N p)
+hA :
+  DifferentiableAt ℝ
+    (sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 E.charts) Srf.source (E.core a) z
+      ((E.core a) z))
+    (↑(Srf.source.chart z) z)
+hcomp : H ∘ N =ᶠ[𝓝 p] A
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4477424 secs=7 run=055-A9XNegativeA93

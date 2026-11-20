@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeModel3.lean:24:17: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeModel3.lean:26:69: error: unsolved goals
+θ : ℝ
+⊢ (Complex.cos ↑θ).re = Real.cos θ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XNegativeModel3.lean:62:6: error: Tactic `assumption` failed
+
+case inl.refine_1
+l : ℝ
+hl : l ∈ negativeAngleBand
+u : ↑unitInterval
+hu : u ∈ negativeTimeBand
+hN : 0 < normalRadius
+hb : ↑u * normalRadius < normalRadius
+hR : normalRadius < portRadius
+hpos : 0 < ↑u * normalRadius
+hmem : l ∈ Icc (leftParameter true) (rightParameter true)
+hh : l ≤ Real.pi / 2
+hn :
+  0 < ↑u * normalRadius + (2 - ↑u) * (Real.pi / 2 - l) ∧ ↑u * normalRadius + (2 - ↑u) * (Real.pi / 2 - l) < normalRadius
+⊢ ↑u * normalRadius + (2 - ↑u) * (Real.pi / 2 - l) < normalRadius
+
+exit=1 killed=None peak_rss_kb=4463488 secs=6 run=043-A9XNegativeModel3
