@@ -1,0 +1,22 @@
+# HANDOFF — LEAD-R16-AGY-CRITICAL (2026-11-21)
+
+Scope: `/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_critical_path_20261121_agy`
+Baseline audited: `integration` commit `32ca0c1273` (250 Codex-led continuation commits, 213 changed scopes, 170 CLI task directories in `integration/coord/resumptions/20261118-return/`, plus 7 unintegrated exit-0 author packets from `19:46Z–20:23Z`), compared against `20261116-checkpoint/CHECKPOINT.md` and the 2026-11-16 obligation register. Plain files only; zero Lean builds; zero writes outside scope; sibling `lead_critical_path_20261121` was never read.
+
+## Deliverables
+
+1. `CRITICAL_PATH.md` (254 lines) — Complete top-down tree from `poincare_4d_topological` / `terminal_of_ownProduct` down to today's open frontier with exact Lean names, files/line numbers, `PROVED`/`CONDITIONAL`/`OPEN`/`OBSTRUCTED` tags, and 2026-11-18 lanes or `NO LANE`.
+2. `LANES.md` (63 lines) — All 170 tasks and 213 scopes grouped into 31 non-overlapping lanes with served statement, critical-path consumer, delivery, exact residual, calibrated line estimate (compared to measured finished packets), verdict (`ESSENTIAL` / `USEFUL` / `DETOUR` / `BLOCKED BY DESIGN`), plus a dedicated Loop-Theorem/Moise analysis.
+3. `DEFECTS.md` (101 lines) — All 9 frozen-statement, interface, and replacement-design defects found since 2026-11-16, each with exact Lean evidence theorems, dependents, and ONE minimal consumer-preserving repair flagged for lead decision.
+4. `WAVE2.md` (42 lines, strictly ≤ 60) — Ten ordered 90-minute worker briefs to harvest near-closed milestones, apply the highest-leverage interface repairs, and open untouched critical-path bottlenecks.
+5. `PROGRESS.md` — UTC timestamped completion log.
+
+## Headline Findings for the Lead
+
+1. **Five genuine critical-path milestones closed unconditionally since 2026-11-16:** `SmoothStage` (`smoothStageTarget_holds_nov18`), **H1 I2** (`arcSiteLeaf_holds`, `i2GeometryW_holds`, `i2GeometryR2_holds` — *already closed before R16 Wave 1 dispatched `LEAD-R16-H1-I2-CLOSE`!*), **H2 B2S4** (`literal_b2s4`), **H2 B2S5** (`b2s5_holds`), **GPL global general position** (`globalDiskTransversality_holds`), and **`SBDefiningData`** (`actualSBDefiningData`). Plus H1 frontier was solved on an anchored realization on the same `U` (`exists_anchoredOriginalRealization`).
+2. **Stop the 36,000-line Casson Whitehead / Loop-Theorem / Moise detour immediately (DEFECT #7):** Lanes 23–29 (~36k L + 514 rebuilt `Moise252Producer` modules, still broken at `DoubleCoverProjection` and missing `WhiteheadExteriorTriangulation b`) serve **only ONE unconsumed field**: `PlacementContractR3.RetainedGeometry.regular_eq`. Zero downstream files ever read `.regular`, `.regularCharts`, or `.smooth_regular`. Replacing `regular_eq` with `offLimit` (already proved smooth in `lead_casson_actual_off_limit_smooth_atlas`) closes `RetainedGeometry` in ~300–600 L and makes the entire Whitehead/Loop/Moise line obsolete. Even if Whitehead outer-meridian infinite order were wanted, Lane 29 (2-crossing Wirtinger diagram + $\mathrm{GL}_2(\mathbb{Z}[i])$ / Alexander module) is ~5× cheaper than Moise/Loop.
+3. **Stop two refuted B7 replacement designs (~36.4k L burned, DEFECT #8):**
+   - Factor-by-factor `compareRight` bijectivity is refuted for **every finite signed kink count** (`B7ArbitraryRootMeridian.lean:150`, unintegrated `201026Z`); B7c needs global meridian cancellation in the amalgamated roof pushout.
+   - Piecewise/constant-scale smooth rim splicing (`B7IdentityScale.rootMap`) hit 6 obstructions ending at a realized equal-radius tie (`B7ParentTieConsumer.lean:51`, unintegrated `200826Z`); B7 smoothness needs a smooth ambient collar isotopy.
+4. **Seven lead decisions required before Wave 2:** ratify the minimal consumer-preserving repairs in `DEFECTS.md` for (1) `Row4Design.SubTower` → `TopologicalSubTower`, (2) `Row4Design.Graft.upper_eq` → compressed-collar placement, (3) H1 anchored `R'` wiring, (4) retiring raw fixed-boundary I3b disk, (5) `B2S7` `closure D.N` clearance, (6) Row 3 one-sided inward rounding, (7) `RetainedGeometry.regular_eq` → `offLimit` + R3→R2/R1 adapters (DEFECT #9).
+5. **Massive `NO LANE` blind spots:** `H1 I4/I5`, `H2 B2S1–S3/B3/C1–E3/JointExportR4`, `H3` non-Whitney, `H4`, `H5`, `H6`, `Row 8 B4–B10`, `Row 10 Beta`, and `Row 11 DET` framing/embedding all had zero active lanes on 2026-11-18.
