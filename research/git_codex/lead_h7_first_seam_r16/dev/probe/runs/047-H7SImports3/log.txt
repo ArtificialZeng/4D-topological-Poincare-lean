@@ -1,0 +1,34 @@
+Poincare4D.H1.Handle.H1F.anchoredOriginalRealization {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U
+Poincare4D.TopChainTerminal.terminal_of_ownBlockCharts.{u}
+  (charts : Poincare4D.TopChainTerminal.OwnRealizationBlockCharts) (M : Type u) [TopologicalSpace M] [T2Space M]
+  [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) :
+  Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product.{u} {M : Type u} [TopologicalSpace M]
+  [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M)
+  (product :
+    ∀ (U : TopologicalSpace.Opens ↑{p}ᶜ) (c : ChartedSpace Poincare4D.Euclidean4 ↑{p}ᶜ),
+      IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ →
+        IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↥U →
+          IsManifold ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+            SecondCountableTopology ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+              SimplyConnectedSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                Poincare4D.SimplyConnectedAtInfinity ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                  Poincare4D.ActualProductConsumer.CappedEndEquivalences U →
+                    ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) →
+                      Disjoint (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+                          (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                        ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) \
+                              (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) =
+                            ∅ →
+                          Module.finrank ℝ (Poincare4D.Euclidean4 × EuclideanSpace ℝ (Fin 1)) = 5 →
+                            Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)) :
+  Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+
+exit=0 killed=None peak_rss_kb=4125504 secs=15 run=047-H7SImports3

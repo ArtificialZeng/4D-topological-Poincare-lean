@@ -1,5 +1,90 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 4, the H6–H7 frame
+
+`H7SLeaves.lean` freezes `H67Leaves` in `LEAVES_FREEZE.sha256`. Its actual
+specialization uses one `AnchoredH56 seed`. The H2 ends and all downstream
+objects are on `anchoredOriginalRealization seed` and its original U.
+`anchoredH56_of_live` builds this input from the same H2 R2.1 core and H456
+`toPortR4` using `LiveWholeMotionLeaf` for the accepted port's support,
+boundary and level conditions.
+
+### What the frame proves and leaves open
+
+- With the actual indexed `ExchangedChunkR4` family, `ExchangeIncidenceLeaf`
+  supplies off-side post-exchange ownership on that family.
+  `AmbientCoverLeaf` and `LocalFinitenessLeaf` apply to precisely those
+  carriers. Together with the H6 cancellation theorem they give
+  `LiveCertifiedIncidenceLeaf`. H6 must still produce the actual family
+  and its incidence. H2's `E2TargetR2` contributes the Diagram 10.6 slabs.
+- `ambientCover_of_preExchangeCover` proves the exchanged cover once H2
+  supplies `PreExchangeCoverLeaf` on the pushed legacy chunks. H2F's
+  `raw_cover_of_consecutiveR2` covers the unpushed windows under
+  `H6ConsecutiveWindows`. The passage to the pushed cover remains open.
+- `localFiniteness_of_preExchange` reduces the exchanged local finiteness
+  to `PreExchangeLocallyFiniteLeaf` and `TraceInPreChunkLeaf` using the
+  actual isotopy supports. `traceInPreChunk_of_live` supplies the trace
+  containment from the bound H2 core. Local finiteness of the full pushed
+  legacy family is still open.
+- `LocalProductsLeaf` follows from the accepted
+  `cancellationProductTarget_holds`. `ProductTrajectoryLeaf` selects
+  one product family simultaneously compatible with its
+  `SeamPastingLeaf` and `ItineraryRemainderLeaf`. The proof
+  `productTrajectory_iff` checks that the local-product antecedent is
+  available. This lets the trajectory producer choose its products.
+- `h7Target_of_leaves` calls the all-seam adapter, then `itineraryOfSeams`
+  and `liveH7_of_orientedItinerary`. The unchanged trajectory bridge
+  consumes the R2 even-flipped system. The actual pasting and remainder,
+  including side-clock agreement and global injectivity, remain open.
+- `h67Leaves_three_chunks` inhabits the exact frozen contract on the
+  three certified exchanged chunks. `h67Leaves_populated_seams` checks
+  both directed seams and the thick transfer. `threeChunk_blockCharts_of_leaves`
+  uses the frame and the unchanged bridge to construct compact block charts
+  on the model. `noEmptyFamily_with_cover` and `noSameParityOffSide` check
+  the empty-carrier and degenerate-overlap cases. The model has empty sides
+  and model transfer provenance.
+
+### Upper terminal and its two quantifications
+
+At one puncture and U, `H7TargetR3 (anchoredOriginalRealization seed)`
+supplies `ActualCompactBlockCharts p U` by `blockChartsAt_of_h7`.
+`productAt_of_h7` uses the existing H7-to-H8 theorem on the same W.
+
+The own-realization chain has these exact named propositions and maps.
+
+- `OwnAnchoredH67Leaves` → `OwnAnchoredH7` by `ownH7_of_anchoredLeaves`.
+  The outer binders are Type-0 N, the homotopy sphere equivalence, p, the
+  puncture atlas and manifold evidence, U, and its actual seed.
+- `OwnAnchoredH7` → `TopChainTerminal.OwnRealizationBlockCharts`
+  (R13.BLOCKS) by `ownBlockCharts_of_ownH7`.
+- `TopChainTerminal.OwnRealizationBlockCharts` →
+  `TopChainTerminal.OwnRealizationProduct` (R13.PRODUCT) by the existing
+  `TopChainTerminal.ownProduct_of_blockCharts`.
+- `TopChainTerminal.OwnRealizationProduct` →
+  `Section10Skeleton.H9Target` by `TopChainTerminal.terminal_of_ownProduct`.
+  This is the original universal conclusion. `poincare_of_anchoredLeaves`
+  composes the chain and remains conditional on the open universal
+  `OwnAnchoredH67Leaves`.
+
+The original literal endpoint R01.END has the exact all-eligible-U binder
+`BareProductAt p` in `H7SUpper.lean`. `poincare_of_namedBareProduct`
+calls `poincare_of_actual_bare_proper_product` on that binder, in every
+universe. `bareProduct_of_ownProduct_and_binding` gives a sufficient
+Type-0 passage from R13.PRODUCT under `BareRealizationBindingAt p).
+That named binding would supply `OriginalRealization U` at every bare
+eligible U, including its cap chart and disk, proper end data and actual
+Morse decomposition. It has no producer. The own-realization terminal
+uses the chosen U and R and reaches H9 directly.
+
+### Verification
+
+The official receipts `H7SLeaves-001`, `H7SFrame-001`, `H7SLeavesModel-002`,
+`H7SCarrierLeaves-001`, `H7SUpper-001` and `H7SAudit3-001` all exited 0
+and match the current sources. The audit checked 132 owned constants and
+93,833 kernel declarations. The separate ownership probe included the audit
+module and found no generated recursion companions or prohibited flags.
+`WAVE.md` records the upstream owners and open leaves in dependency order.
+
 ## Continuation 3, adopted all-seam contract
 
 - `firstExchangeOwnership_iff_directed` and `lower_lower_refutes_ownership_and_faces`
