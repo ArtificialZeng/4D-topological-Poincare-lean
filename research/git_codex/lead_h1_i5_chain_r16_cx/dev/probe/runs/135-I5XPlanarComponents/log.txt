@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPlanarComponents.lean:82:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponent z₁
+in the target expression
+  Subtype.val '' connectedComponent ⟨x, hx⟩ = Subtype.val '' connectedComponent ⟨y, hy⟩
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+D : I5C.TransverseInteriorDisk X N B
+C C' : ↑(I5C.interiorMeetComps X D)
+hne : C ≠ C'
+x : Disk 2
+hx : x ∈ I5C.interiorMeet X D
+hc : ↑C = connectedComponentIn (I5C.interiorMeet X D) x
+y : Disk 2
+hy : y ∈ I5C.interiorMeet X D
+hc' : ↑C' = connectedComponentIn (I5C.interiorMeet X D) y
+z : Disk 2
+z₁ : { x // x ∈ I5C.interiorMeet X D }
+hz₁ : z₁ ∈ connectedComponent ⟨x, hx⟩
+he₁ : ↑z₁ = z
+hz₂ : z₁ ∈ connectedComponent ⟨y, hy⟩
+he₂ : ↑z₁ = z
+⊢ Subtype.val '' connectedComponent ⟨x, hx⟩ = Subtype.val '' connectedComponent ⟨y, hy⟩
+
+exit=1 killed=None peak_rss_kb=4266496 secs=7 run=135-I5XPlanarComponents

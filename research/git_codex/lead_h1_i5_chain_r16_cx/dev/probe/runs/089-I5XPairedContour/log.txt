@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedContour.lean:61:32: error: Application type mismatch: The argument
+  hem z hz
+has type
+  e z ∈ closedBall 0 1
+but is expected to have type
+  (A.core ∘ e) z ∈ A.core '' closedBall 0 1
+in the application
+  A.in_band_interior (hem z hz)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedContour.lean:70:44: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+hSelect : I5C.InnermostSubdiskLeaf U
+B X : Set ↑(W U)
+N : NeatFrontier U X
+D : DiskFamily B X N
+i : Fin D.count
+hi : (innerLevel N (D.disk i).core).Nonempty
+A : FrontierDisk B X N := D.disk i
+A₀ : I5C.TransverseInteriorDisk X N B := A.toPaired
+h₀ : (I5C.interiorMeet X A₀).Nonempty
+mode : Mode
+e : Disk 2 → Disk 2
+V : Set (Disk 2)
+he : ContMDiff 𝓘(ℝ, Disk 2) 𝓘(ℝ, Disk 2) ∞ e
+hei : InjOn e (closedBall 0 1)
+hed : ∀ z ∈ closedBall 0 1, Injective ⇑(fderiv ℝ e z)
+hel : e '' closedBall 0 1 ⊆ ball 0 1
+hV : IsOpen V
+hVb : V ⊆ ball 0 1
+heV : e '' closedBall 0 1 ⊆ V
+heb : e '' sphere 0 1 ⊆ I5C.interiorMeet X A₀
+hinner : A₀.map '' e '' ball 0 1 ⊆ coreSide X mode
+htrans : ∀ z ∈ sphere 0 1, Transverse mode (N.ρ ∘ A₀.map ∘ e) z
+houter : A₀.map '' (V \ e '' closedBall 0 1) ⊆ I5C.oppositeSide X mode
+F : Set (Disk 2) := e '' closedBall 0 1
+hball : F ⊆ ball 0 1
+hF : F ⊆ closedBall 0 1
+hem : ∀ z ∈ closedBall 0 1, e z ∈ closedBall 0 1
+C : InteriorTwoCore X N mode :=
+  { core := A.core ∘ e, smooth := ⋯, injOn := ⋯, immersion := ⋯, in_stratum := ⋯, attaching := ⋯, side := ⋯,
+    transverse := htrans }
+⊢ A.core ∘ e '' closedBall 0 1 = (fun x => A.core (e x)) '' closedBall 0 1
+
+exit=1 killed=None peak_rss_kb=4183312 secs=18 run=089-I5XPairedContour

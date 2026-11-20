@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:37:49: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+h1 : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | ‖x‖ ≤ 1}
+h2 : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | 1 ≤ ‖x‖}
+x : E
+hx : x ∈ {x | ‖x‖ ≤ 1}
+⊢ 1 < ‖x‖ → ‖x‖⁻¹ • x = x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:46:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖x‖
+in the target expression
+  x = (fun x => ‖x‖⁻¹ • x) x
+
+case pos
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+h1 : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | ‖x‖ ≤ 1}
+h2 : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | 1 ≤ ‖x‖}
+hc1 : ContinuousOn retractBall {x | ‖x‖ ≤ 1}
+hc : ContinuousOn (fun x => ‖x‖⁻¹ • x) {x | 1 ≤ ‖x‖}
+x : E
+hx : x ∈ {x | 1 ≤ ‖x‖}
+hle : ‖x‖ ≤ 1
+h1' : ‖x‖ = 1
+⊢ x = (fun x => ‖x‖⁻¹ • x) x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:37:71: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [retractBall]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:108:56: error: unexpected token '='; expected ':=', 'where' or '|'
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:130:21: error(lean.unknownIdentifier): Unknown identifier `actualDiskAttachment_apply_of_mem`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:131:43: error(lean.unknownIdentifier): Unknown identifier `actualDiskAttachment_apply_of_mem`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:146:61: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `A ≃ₜ B`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:147:13: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `A ≃ₜ B`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:146:83: error: unsolved goals
+A B : Type
+inst✝¹ : TopologicalSpace A
+inst✝ : TopologicalSpace B
+e : A ≃ₜ B
+x : A
+⊢ Bijective ⇑(FundamentalGroup.map sorry x)
+
+exit=1 killed=None peak_rss_kb=4197120 secs=5 run=084-I5XActualAdjunction

@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPi1Names.lean:3:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.HomotopyEquiv.pathConnectedSpace`
+Homeomorph.pathConnectedSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [PathConnectedSpace X] (h : X ≃ₜ Y) : PathConnectedSpace Y
+isPathConnected_sphere.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (h : 1 < Module.rank ℝ E) (x : E)
+  {r : ℝ} (hr : 0 ≤ r) : IsPathConnected (Metric.sphere x r)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPi1Names.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `isPathConnected_sphere_of_one_lt_rank`
+Subgroup.normalClosure_le_normal.{u_1} {G : Type u_1} [Group G] {s : Set G} {N : Subgroup G} [N.Normal] (h : s ⊆ ↑N) :
+  Subgroup.normalClosure s ≤ N
+Subgroup.Normal.comap.{u_1, u_4} {G : Type u_1} [Group G] {N : Type u_4} [Group N] {H : Subgroup N} (hH : H.Normal)
+  (f : G →* N) : (Subgroup.comap f H).Normal
+MonoidHom.mem_ker.{u_1, u_6} {G : Type u_1} [Group G] {M : Type u_6} [MulOneClass M] {f : G →* M} {x : G} :
+  x ∈ f.ker ↔ f x = 1
+FundamentalGroup.mapOfEq_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) {x : X} {y : Y} (h : f x = y) (p : FundamentalGroup X x) :
+  (FundamentalGroup.mapOfEq f h) p = { asHom := (Path.Homotopic.Quotient.map p.asHom f).cast ⋯ ⋯ }
+Path.Homotopic.Quotient.cast_rfl_rfl.{u} {X : Type u} [TopologicalSpace X] {x y : X} (γ : Path.Homotopic.Quotient x y) :
+  γ.cast ⋯ ⋯ = γ
+CategoryTheory.Iso.conj_apply.{v_1, u_1} {C : Type u_1} [CategoryTheory.Category.{v_1, u_1} C] {X Y : C} (α : X ≅ Y)
+  (a✝ : CategoryTheory.End X) :
+  (α.conj a✝).asHom = CategoryTheory.CategoryStruct.comp α.inv (CategoryTheory.CategoryStruct.comp a✝.asHom α.hom)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPi1Names.lean:13:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Iso.symm_conj`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPi1Names.lean:14:7: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.map_id`
+
+exit=1 killed=None peak_rss_kb=4226432 secs=5 run=098-I5XPi1Names

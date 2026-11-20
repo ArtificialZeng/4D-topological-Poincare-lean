@@ -86,3 +86,57 @@
 20:43:03 UTC final I5XAudit probe (exit 0)
 20:43:42 UTC final I5XAudit official (exit 0)
 20:44:01 UTC final receipt and deliverable verification (exit 0)
+21:44:24 UTC continuation 2 start (exit 0)
+21:45:57 UTC continuation 2 T1 PREMISES.md written (exit 0)
+21:46:07 UTC I5XDiskSurvivor probe (exit 0)
+21:46:15 UTC I5XDiskSurvivor official (exit 0)
+21:46:22 UTC I5XUncutFamily probe (exit 0)
+21:46:31 UTC I5XUncutFamily official (exit 0)
+21:47:19 UTC paired accepted object import probe (exit 0)
+21:47:54 UTC I5XIsolatedContourData probe (exit 1)
+21:47:59 UTC I5XIsolatedContour probe (exit 1)
+21:48:05 UTC I5XActualInputs probe (exit 0)
+21:48:12 UTC I5XActualInputs official (exit 0)
+21:50:21 UTC I5XIsolatedContourData probe (exit 0)
+21:50:27 UTC I5XIsolatedContourData official (exit 0)
+21:50:33 UTC I5XIsolatedContour probe (exit 0)
+21:50:39 UTC I5XIsolatedContour official (exit 0)
+21:50:43 UTC I5XPairedDisk probe (exit 1)
+21:50:44 UTC I5XPairedContour probe (exit 1)
+21:51:57 UTC I5XPairedDisk probe (exit 1)
+21:51:57 UTC I5XPairedContour probe (exit 1)
+21:52:02 UTC I5XPairedCocore probe (exit 1)
+21:54:14 UTC I5XPairedDisk probe (exit 0)
+21:54:18 UTC I5XPairedDisk official (exit 0)
+21:54:24 UTC I5XPairedContour probe (exit 1)
+21:54:30 UTC I5XActualAdjunction probe (exit 1)
+21:54:35 UTC I5XPairedCocore probe (exit 0)
+21:54:47 UTC I5XPairedCocore official (exit 0)
+
+- 21:59:23 UTC — T2 split rank completed and canonical rank reduced by `rankCostAtLeastTwo_of_paired_subdisk` (I5XPairedContour-001) to the paired `I5C.InnermostSubdiskLeaf U`. The contour packet has a compiled producer.
+- 21:59:23 UTC — T3 closed `threeDiskAdjunctionTarget_holds` (I5XThreeDiskAdjunction-001), porting the paired based van Kampen proof and instantiating it on the actual disk union. The exact radial endpoint for the two-disk calculation compiles (I5XRadialEndpoint-001).
+
+- 22:06:47 UTC — T3 closed `twoDiskAdjunctionTarget_holds` (I5XTwoDiskAdjunction-001). Actual union inclusion and the full transported attaching-circle normal-closure kernel, including basepoints outside the attaching component.
+
+- 22:07:43 UTC — T3 compiled `interiorInitialDiskFamilyTarget_of_marked_circles` (I5XMarkedDisks-001). It leaves marked embedded circles, smooth disk fillings, and disjoint interior transversality open. `actual_marked_frontier_input` supplies the real original bands and loops.
+- 22:13:44 UTC — T3 closed `relativeTripleVanishingTarget_holds` (I5XRelativeTriple-001). The accepted I4 triple is transported along a homeomorphism of actual nested pairs.
+- 22:13:44 UTC — T3 compiled `tradeExcision_of_compact_frontiers` and `compact_frontier_after_trade` (I5XCompactExcision-001). The universal premise still lacks compactness.
+
+- 22:24:21 UTC — T3 closed `tradeTraceLowHomologyTarget_holds` (I5XTraceLowHomology-001), both actual parity trace pairs via the handle retractions and open-cover excision.
+- 22:24:21 UTC — T4 compiled exact `i5GeometryW_of_initial_disks_and_innermost_subdisk` and `i5GeometryW_of_marked_continuation_leaves` (I5XCompactProgram-001). The realized program uses the compact I4 excision at each stage.
+- 22:24:21 UTC — T2/3 compiled smooth parametrizations `planar_component_smooth_circle` of every actual inner contour component (I5XPlanarComponents-001).
+
+- 22:24:21 UTC — T2/3 `planar_innermost_topological_disk` (I5XInnermostTopology-001) selects a clean actual disk and contour.
+- 22:25 UTC — T4 `i5GeometryW_of_paired_disk_leaves` (I5XPairedProgram-001) accepts the paired generating disk family, preserving the exact geometry target.
+- 22:26 UTC — T4 first audit exit 0 (I5XAudit2-001), 554 roots and 73,184 constants, three standard axioms.
+- 22:34 UTC — T3 `disjointInteriorTransversalityLeaf_of_single` (I5XSeparateDisks-001) reduces disjoint transversality to its paired single-disk form.
+- 22:37 UTC — T2/3 `rankCostAtLeastTwo_of_smoothPlaneSchoenflies` (I5XPlanarSmoothing-001) further reduces rank to the boundary-image conclusion of smooth planar Schoenflies. Actual innermost contour, signed collar and transversality compiled.
+- 22:37 UTC — T3 `not_smoothEmbeddedDisksLeaf_of_singular_boundary_arc` (I5XBoundaryFillObstruction-001) checks the paired pointwise boundary-fill obstruction.
+
+- 22:37 UTC — T4 final-continuation audit exit 0 (I5XAudit2-002), 581 roots and 79,918 constants, three standard axioms.
+
+- 22:45:37 UTC — T3 `not_smoothEmbeddedDisksLeaf_on_standard_cylinder` exit 0 (I5XBoundaryWitness-001); the literal paired universally quantified boundary-fill premise has a checked counterexample.
+
+- 22:47:46 UTC — T3 `boundary_disk_scalar_regularization` exit 0 (I5XRelativeScalarSard-001), arbitrary small cutoff regularization with boundary first jet fixed. Lift to actual disk embedding remains open.
+
+- 22:49:49 UTC — T4 final `I5XAudit2-003` exit 0, 654 roots and 81,273 closure constants. Exact types, boundary witness, relative scalar proof and both program routes are included. Source and object hashes match successful receipts for all current lane modules.

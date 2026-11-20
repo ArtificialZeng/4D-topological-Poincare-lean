@@ -1,0 +1,319 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:62:85: error: Application type mismatch: The argument
+  Continuous.comp (Homeomorph.continuous A.closedBallHomeo.symm)
+    (Continuous.subtype_mk (Continuous.comp continuous_subtype_val continuous_subtype_val) fun z =>
+      image_mono ball_subset_closedBall z.property)
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype]
+    (⇑A.closedBallHomeo.symm ∘ fun x => ⟨(Subtype.val ∘ Subtype.val) x, ⋯⟩)
+but is expected to have type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun z => ⟨↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩), ⋯⟩
+in the application
+  Continuous.comp continuous_subtype_val
+    (Continuous.comp (Homeomorph.continuous A.closedBallHomeo.symm)
+      (Continuous.subtype_mk (Continuous.comp continuous_subtype_val continuous_subtype_val) fun z =>
+        image_mono ball_subset_closedBall z.property))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:66:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:68:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:69:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:84:85: error: Application type mismatch: The argument
+  Continuous.comp (Homeomorph.continuous A.closedBallHomeo.symm)
+    (Continuous.subtype_mk (Continuous.comp continuous_subtype_val continuous_subtype_val) fun z =>
+      image_mono ball_subset_closedBall z.property.right)
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype]
+    (⇑A.closedBallHomeo.symm ∘ fun x => ⟨(Subtype.val ∘ Subtype.val) x, ⋯⟩)
+but is expected to have type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun z => ⟨↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩), ⋯⟩
+in the application
+  Continuous.comp continuous_subtype_val
+    (Continuous.comp (Homeomorph.continuous A.closedBallHomeo.symm)
+      (Continuous.subtype_mk (Continuous.comp continuous_subtype_val continuous_subtype_val) fun z =>
+        image_mono ball_subset_closedBall z.property.right))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:79:58: error: unsolved goals
+E : Type u_1
+Z : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : ProperSpace E
+inst✝² : TopologicalSpace Z
+inst✝¹ : T2Space Z
+M : Set Z
+A : DiskAttachment E Z M
+inst✝ : SimplyConnectedSpace ↑(sphere 0 1)
+x : ↑M
+g : FundamentalGroup (↑M) x
+hg : (FundamentalGroup.map { toFun := Subtype.val, continuous_toFun := ⋯ } x) g = 1
+H : C(↑unitInterval × ↑{A.f 0}ᶜ, ↑{A.f 0}ᶜ)
+hH0 : ∀ (z : ↑{A.f 0}ᶜ), H (0, z) = z
+hH1 : ∀ (z : ↑{A.f 0}ᶜ), ↑(H (1, z)) ∈ M
+hHfix : ∀ (t : ↑unitInterval) (z : ↑{A.f 0}ᶜ), ↑z ∈ M → H (t, z) = z
+r : C(↑{A.f 0}ᶜ, ↑M) := { toFun := fun z => ⟨↑(H (1, z)), ⋯⟩, continuous_toFun := ⋯ }
+hr_left : ∀ (m : ↑M), r ⟨↑m, ⋯⟩ = m
+hj : Joined (↑x) (A.f 0)
+C : Set Z := pathComponent (A.f 0)
+hxC : ↑x ∈ C
+U₁' : Set ↑C := Subtype.val ⁻¹' {A.f 0}ᶜ
+U₂' : Set ↑C := Subtype.val ⁻¹' A.f '' ball 0 1
+hU₁' : IsOpen[instTopologicalSpaceSubtype] U₁'
+hU₂' : IsOpen[instTopologicalSpaceSubtype] U₂'
+hcov' : U₁' ∪ U₂' = univ
+hball_C : ∀ v ∈ ball 0 1, A.f v ∈ C
+eU₂ : ↑(ball 0 1) ≃ₜ ↑U₂' :=
+  { toFun := fun v => ⟨⟨A.f ↑v, ⋯⟩, ⋯⟩, invFun := fun z => ⟨↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩), ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+this✝¹ : ContractibleSpace ↑(ball 0 1) :=
+  Convex.contractibleSpace (convex_ball 0 1) (Exists.intro 0 (mem_ball_self zero_lt_one))
+this✝ : SimplyConnectedSpace ↑(ball 0 1) := SimplyConnectedSpace.ofContractible ↑(ball 0 1)
+this : SimplyConnectedSpace ↑U₂' := ContinuousMap.HomotopyEquiv.simplyConnectedSpace eU₂.symm.toHomotopyEquiv
+z : ↑(U₁' ∩ U₂')
+v : E
+hv : v ∈ ball 0 1
+hvz : A.f v = ↑↑z
+heq : ↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩) = v
+h0 : v ∈ {0}
+⊢ A.f 0 ∈ {A.f 0}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:89:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:94:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:120:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:136:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:138:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:144:12: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:162:8: error: 'change' tactic failed, pattern
+  Path.Homotopic.Quotient.mk (((β.trans pU₁').trans β.symm).map ⋯) =
+    Path.Homotopic.Quotient.mk (((β.map ⋯).trans (pU₁'.map ⋯)).trans (β.map ⋯).symm)
+is not definitionally equal to target
+  ((GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯))
+        ((fundamentalGroupChangeBasepoint β) { asHom := ⟦pU₁'⟧ })).asHom =
+    ((fundamentalGroupChangeBasepoint (β.map ⋯)) ((FundamentalGroup.map i_U₁C xU₁') { asHom := ⟦pU₁'⟧ })).asHom
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:168:62: error: unsolved goals
+E : Type u_1
+Z : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : ProperSpace E
+inst✝² : TopologicalSpace Z
+inst✝¹ : T2Space Z
+M : Set Z
+A : DiskAttachment E Z M
+inst✝ : SimplyConnectedSpace ↑(sphere 0 1)
+x : ↑M
+H : C(↑unitInterval × ↑{A.f 0}ᶜ, ↑{A.f 0}ᶜ)
+hH0 : ∀ (z : ↑{A.f 0}ᶜ), H (0, z) = z
+hH1 : ∀ (z : ↑{A.f 0}ᶜ), ↑(H (1, z)) ∈ M
+hHfix : ∀ (t : ↑unitInterval) (z : ↑{A.f 0}ᶜ), ↑z ∈ M → H (t, z) = z
+r : C(↑{A.f 0}ᶜ, ↑M) := { toFun := fun z => ⟨↑(H (1, z)), ⋯⟩, continuous_toFun := ⋯ }
+hr_left : ∀ (m : ↑M), r ⟨↑m, ⋯⟩ = m
+hj : Joined (↑x) (A.f 0)
+C : Set Z := pathComponent (A.f 0)
+hxC : ↑x ∈ C
+U₁' : Set ↑C := Subtype.val ⁻¹' {A.f 0}ᶜ
+U₂' : Set ↑C := Subtype.val ⁻¹' A.f '' ball 0 1
+hU₁' : IsOpen[instTopologicalSpaceSubtype] U₁'
+hU₂' : IsOpen[instTopologicalSpaceSubtype] U₂'
+hcov' : U₁' ∪ U₂' = univ
+hball_C : ∀ v ∈ ball 0 1, A.f v ∈ C
+eU₂ : ↑(ball 0 1) ≃ₜ ↑U₂' :=
+  { toFun := fun v => ⟨⟨A.f ↑v, ⋯⟩, ⋯⟩, invFun := fun z => ⟨↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩), ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+this✝³ : ContractibleSpace ↑(ball 0 1) :=
+  Convex.contractibleSpace (convex_ball 0 1) (Exists.intro 0 (mem_ball_self zero_lt_one))
+this✝² : SimplyConnectedSpace ↑(ball 0 1) := SimplyConnectedSpace.ofContractible ↑(ball 0 1)
+this✝¹ : SimplyConnectedSpace ↑U₂' := ContinuousMap.HomotopyEquiv.simplyConnectedSpace eU₂.symm.toHomotopyEquiv
+eInter : ↑(ball 0 1 \ {0}) ≃ₜ ↑(U₁' ∩ U₂') :=
+  { toFun := fun v => ⟨⟨A.f ↑v, ⋯⟩, ⋯⟩, invFun := fun z => ⟨↑(A.closedBallHomeo.symm ⟨↑↑z, ⋯⟩), ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+heq_sp : ↑(ball 0 1 \ {0}) ≃ₕ ↑(sphere 0 1)
+this✝ : SimplyConnectedSpace ↑(U₁' ∩ U₂') :=
+  ContinuousMap.HomotopyEquiv.simplyConnectedSpace (eInter.symm.toHomotopyEquiv.trans heq_sp)
+c₀_sub : ↑(U₁' ∩ U₂') := Classical.choice ⋯
+c₀ : ↑C := ↑c₀_sub
+hc₀ : c₀ ∈ U₁' ∩ U₂'
+this : PathConnectedSpace ↑U₁' :=
+  { nonempty := Nonempty.intro ⟨c₀, hc₀.left⟩,
+    joined := fun a b =>
+      Nonempty.casesOn (Joined.trans (Joined.symm (↑a).property) (↑b).property) fun γ =>
+        Exists.casesOn (path_homotopic_off_center A a.property b.property γ) fun σ h =>
+          And.casesOn h fun hσ right =>
+            Nonempty.intro
+              {
+                toFun := fun t =>
+                  ⟨⟨σ t,
+                      Joined.trans (↑a).property
+                        (Nonempty.intro
+                          {
+                            toFun := fun s =>
+                              σ
+                                ⟨↑s * ↑t,
+                                  ⟨mul_nonneg s.property.left t.property.left,
+                                    LE.le.trans (mul_le_of_le_one_left t.property.left s.property.right)
+                                      t.property.right⟩⟩,
+                            continuous_toFun :=
+                              Continuous.comp (Path.continuous σ)
+                                (Continuous.subtype_mk (Continuous.mul continuous_subtype_val continuous_const) fun s =>
+                                  ⟨mul_nonneg s.property.left t.property.left,
+                                    LE.le.trans (mul_le_of_le_one_left t.property.left s.property.right)
+                                      t.property.right⟩),
+                            source' :=
+                              of_eq_true
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (congrArg (⇑σ)
+                                          (Subtype.mk.congr_simp (↑0 * ↑t) 0 (zero_mul ↑t)
+                                            ⟨mul_nonneg (Subtype.property 0).left t.property.left,
+                                              LE.le.trans
+                                                (mul_le_of_le_one_left t.property.left (Subtype.property 0).right)
+                                                t.property.right⟩))
+                                        (Path.source σ)))
+                                    ↑↑a)
+                                  (eq_self ↑↑a)),
+                            target' :=
+                              of_eq_true
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (congrArg (⇑σ)
+                                        (Eq.trans
+                                          (Subtype.mk.congr_simp (↑1 * ↑t) (↑t) (one_mul ↑t)
+                                            ⟨mul_nonneg (Subtype.property 1).left t.property.left,
+                                              LE.le.trans
+                                                (mul_le_of_le_one_left t.property.left (Subtype.property 1).right)
+                                                t.property.right⟩)
+                                          (Subtype.coe_eta t
+                                            (one_mul ↑t ▸
+                                              ⟨mul_nonneg (Subtype.property 1).left t.property.left,
+                                                LE.le.trans
+                                                  (mul_le_of_le_one_left t.property.left (Subtype.property 1).right)
+                                                  t.property.right⟩)))))
+                                    (σ t))
+                                  (eq_self (σ t))) })⟩,
+                    hσ t⟩,
+                continuous_toFun :=
+                  Continuous.subtype_mk
+                    (Continuous.subtype_mk (Path.continuous σ) fun t =>
+                      Joined.trans (↑a).property
+                        (Nonempty.intro
+                          {
+                            toFun := fun s =>
+                              σ
+                                ⟨↑s * ↑t,
+                                  ⟨mul_nonneg s.property.left t.property.left,
+                                    LE.le.trans (mul_le_of_le_one_left t.property.left s.property.right)
+                                      t.property.right⟩⟩,
+                            continuous_toFun :=
+                              Continuous.comp (Path.continuous σ)
+                                (Continuous.subtype_mk (Continuous.mul continuous_subtype_val continuous_const) fun s =>
+                                  ⟨mul_nonneg s.property.left t.property.left,
+                                    LE.le.trans (mul_le_of_le_one_left t.property.left s.property.right)
+                                      t.property.right⟩),
+                            source' :=
+                              of_eq_true
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (congrArg (⇑σ)
+                                          (Subtype.mk.congr_simp (↑0 * ↑t) 0 (zero_mul ↑t)
+                                            ⟨mul_nonneg (Subtype.property 0).left t.property.left,
+                                              LE.le.trans
+                                                (mul_le_of_le_one_left t.property.left (Subtype.property 0).right)
+                                                t.property.right⟩))
+                                        (Path.source σ)))
+                                    ↑↑a)
+                                  (eq_self ↑↑a)),
+                            target' :=
+                              of_eq_true
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (congrArg (⇑σ)
+                                        (Eq.trans
+                                          (Subtype.mk.congr_simp (↑1 * ↑t) (↑t) (one_mul ↑t)
+                                            ⟨mul_nonneg (Subtype.property 1).left t.property.left,
+                                              LE.le.trans
+                                                (mul_le_of_le_one_left t.property.left (Subtype.property 1).right)
+                                                t.property.right⟩)
+                                          (Subtype.coe_eta t
+                                            (one_mul ↑t ▸
+                                              ⟨mul_nonneg (Subtype.property 1).left t.property.left,
+                                                LE.le.trans
+                                                  (mul_le_of_le_one_left t.property.left (Subtype.property 1).right)
+                                                  t.property.right⟩)))))
+                                    (σ t))
+                                  (eq_self (σ t))) }))
+                    hσ,
+                source' := Subtype.ext (Subtype.ext (Path.source σ)),
+                target' := Subtype.ext (Subtype.ext (Path.target σ)) } }
+hinj_vk : Function.Injective ⇑(GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯))
+hxU₁' : ⟨↑x, hxC⟩ ∈ U₁'
+xU₁' : ↑U₁' := ⟨⟨↑x, hxC⟩, hxU₁'⟩
+i_U₁C : C(↑U₁', ↑C) := { toFun := Subtype.val, continuous_toFun := ⋯ }
+p : Path { as := x }.as { as := x }.as
+hg :
+  (FundamentalGroup.map { toFun := Subtype.val, continuous_toFun := ⋯ } x) { asHom := Path.Homotopic.Quotient.mk p } = 1
+hp_C : ∀ (t : ↑unitInterval), ↑(p t) ∈ C
+hp_U₁' : ∀ (t : ↑unitInterval), ⟨↑(p t), ⋯⟩ ∈ U₁'
+pU₁' : Path xU₁' xU₁' := { toFun := fun t => ⟨⟨↑(p t), ⋯⟩, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hnull_C : (FundamentalGroup.map i_U₁C xU₁') { asHom := ⟦pU₁'⟧ } = 1
+β : Path (VanKampen.leftBasepoint U₁' c₀ ⋯) xU₁' := PathConnectedSpace.somePath (VanKampen.leftBasepoint U₁' c₀ ⋯) xU₁'
+hconj_null :
+  (GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯))
+      ((fundamentalGroupChangeBasepoint β) { asHom := ⟦pU₁'⟧ }) =
+    1
+⊢ 1 = (GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯)) 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:197:12: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:199:12: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedCocore.lean:205:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=1 killed=None peak_rss_kb=4275488 secs=18 run=080-I5XPairedCocore

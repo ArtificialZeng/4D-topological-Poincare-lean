@@ -76,3 +76,7 @@ tails for every result.
 The analytic selection needed for a disk with interior contours has four parts. Show an empty collar of inner level intersections along the outer sphere by the nonzero radial derivative and compactness. Identify each remaining compact regular level component as a smooth embedded circle in the parameter plane. Choose a component with no smaller bounded region inside it and parametrize its closed bounded disk smoothly. Enlarge that disk by an open collar lying on the protected old side, away from the other contours and the outer attaching circle. The collar and the parametrized disk supply the hypotheses of `exists_tradeMove_clearing_isolated_region`. The unchanged boundary circle maps and the surviving regular level germs then supply the continued disk family.
 
 The tree contains polygonal Jordan and Schoenflies material in `DifferentialGeometry/External/ClassificationOfSurfaces/Moise/`. The needed smooth regular-level parametrization with the stated collar and control is NONE found. This remains separate from the full relative general-position leaf that produces the first embedded family of marked disks.
+
+## Continuation 2
+
+See [PREMISES.md](PREMISES.md) for the seven-premise audit and [HANDOFF.md](HANDOFF.md) for the current exact reduction. The accepted run 1 statements above retain their original types.

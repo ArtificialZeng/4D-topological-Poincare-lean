@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:61:43: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [footprint, witnessCoord, v₁, v₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:80:27: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [circleArc, u₀, u₁, Real.norm_eq_abs, sq_abs, Real.sin_sq_add_cos_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:113:8: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:123:8: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:105:51: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [p, footprint, circleArc, xcoord, u₀, u₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:150:24: error: unsolved goals
+C : I5C.EmbeddedFrontierCircle witnessTail univ := singularBoundaryCircle
+γ : Path ↑C.base ↑C.base := C.loop.map ⋯
+p : ↑unitInterval → Euclidean4 := fun t => (↑(γ t)).1
+a : Euclidean4 := (↑↑C.base).1
+hp : Continuous p
+hmid : ∀ (t : ↑unitInterval), (↑(γ t)).2 = mid
+hmid₀ : (↑↑C.base).2 = mid
+mix : ↑unitInterval × ↑unitInterval → Euclidean4 := fun r => (1 - ↑r.1) • p r.2 + ↑r.1 • a
+hm : Continuous mix
+t : ↑unitInterval
+⊢ (↑(witnessPoint ((↑(γ t)).1, mid))).1 = (↑(γ t)).1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XBoundaryWitness.lean:154:24: error: unsolved goals
+C : I5C.EmbeddedFrontierCircle witnessTail univ := singularBoundaryCircle
+γ : Path ↑C.base ↑C.base := C.loop.map ⋯
+p : ↑unitInterval → Euclidean4 := fun t => (↑(γ t)).1
+a : Euclidean4 := (↑↑C.base).1
+hp : Continuous p
+hmid : ∀ (t : ↑unitInterval), (↑(γ t)).2 = mid
+hmid₀ : (↑↑C.base).2 = mid
+mix : ↑unitInterval × ↑unitInterval → Euclidean4 := fun r => (1 - ↑r.1) • p r.2 + ↑r.1 • a
+hm : Continuous mix
+t : ↑unitInterval
+⊢ (↑(witnessPoint ((↑↑C.base).1, mid))).1 = (↑↑C.base).1
+
+exit=1 killed=None peak_rss_kb=4129856 secs=6 run=159-I5XBoundaryWitness

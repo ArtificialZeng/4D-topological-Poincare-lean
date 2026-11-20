@@ -1,5 +1,15 @@
 # LEAD-R16-CX-H1-I5
 
+## Continuation 2
+
+- The full exact geometry currently reduces to `I5C.TransverseDiskApproximationLeaf U` and `I5X.smoothPlaneSchoenfliesLeaf` in [I5XPlanarSmoothing](source/I5XPlanarSmoothing.lean).
+- Four canonical premises are closed. Compact-frontier excision is used at every actual trade. The canonical universal excision premise remains open.
+- The split rank modules, clean topological contour selection, circle parametrization, and signed planar reduction all compile. The old 240-second rank bottleneck is resolved.
+- The paired pointwise fill premise omits boundary immersion. [PREMISES.md](PREMISES.md) records the obstruction and the separate global disk-approximation input.
+- [I5XAudit2-003](build/I5XAudit2-003.json) is the continuation closure audit. [HANDOFF.md](HANDOFF.md) records the exact remaining inputs.
+
+## Run 1
+
 - T1 recorded in [CHAIN.md](CHAIN.md). The root is the literal frozen `i5GeometryW R`, consumed by `improveTargets_of_geometry`.
 - T2 official exit 0 for `I5XStatements-001` and `I5XReduction-001`. `i5GeometryW_of_leaves` uses a uniform one-level margin and a single fixed upper band throughout the adaptive program.
 - T3 official exit 0 for compact-frontier finite generation, finite interior loop collection, ambient end control, uncut disk signed site construction, rank-one trade, transport of `Inv1–3`, the frontier and tail π₁ reductions, interior continuous filling, and the parity-`H₂` reduction. See [CHAIN.md](CHAIN.md) for the exact discharged and remaining propositions.
