@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:52:55: error: unsolved goals
+f b : ℂ → ℝ
+z : ℂ
+hf : DifferentiableAt ℝ f z
+hb : DifferentiableAt ℝ b z
+hn : b z ≠ 0
+p : ScalarParameter
+h0 : scalarPerturb f b p z = 0
+hD : fderiv ℝ (scalarPerturb f b p) z = 0
+g : ℂ → ℝ := fun w => -f w / b w
+hg : DifferentiableAt ℝ g z
+ha : HasFDerivAt (affineParameter p) (p.2.1 • Complex.reCLM + p.2.2 • Complex.imCLM) z
+hp : DifferentiableAt ℝ (f + b * affineParameter p) z
+hdp : HasFDerivAt (scalarPerturb f b p) 0 z
+hRel : (fun w => g w - affineParameter p w) =ᶠ[𝓝 z] fun w => -scalarPerturb f b p w / b w
+hZero : HasFDerivAt (fun w => -scalarPerturb f b p w / b w) 0 z
+hEq : fderiv ℝ g z - (p.2.1 • Complex.reCLM + p.2.2 • Complex.imCLM) = 0
+hL : fderiv ℝ g z = p.2.1 • Complex.reCLM + p.2.2 • Complex.imCLM
+hVal : g z = affineParameter p z
+⊢ (p.1 + z.re * p.2.1 + z.im * p.2.2 - z.re * p.2.1 - z.im * p.2.2, p.2) = p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:86:24: warning: This simp argument is unused:
+  add_sub_cancel_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [affineParameter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4055616 secs=16 run=106-I3CScalarRegular

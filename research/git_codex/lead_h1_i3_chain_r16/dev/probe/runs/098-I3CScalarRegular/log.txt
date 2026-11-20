@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:37:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.add
+    (HasFDerivAt.add (hasFDerivAt_const p.1 z)
+      (HasFDerivAt.const_smul (ContinuousLinearMap.hasFDerivAt Complex.reCLM) p.2.1))
+    (HasFDerivAt.const_smul (ContinuousLinearMap.hasFDerivAt Complex.imCLM) p.2.2)
+ has type
+  HasFDerivAt ((fun x => p.1) + p.2.1 • ⇑Complex.reCLM + p.2.2 • ⇑Complex.imCLM)
+    (p.2.1 • Complex.reCLM + p.2.2 • Complex.imCLM) z
+but is expected to have type
+  HasFDerivAt (affineParameter p) (p.2.1 • Complex.reCLM + p.2.2 • Complex.imCLM) z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:47:33: error(lean.invalidField): Invalid field `div`: The environment does not contain `HasFDerivAtFilter.div`, so it is not possible to project the field `div` from an expression
+  DifferentiableAt.hasFDerivAt (DifferentiableAt.neg hf)
+of type
+  HasFDerivAtFilter (-f) (fderiv ℝ (-f) z) (𝓝 z ×ˢ pure z)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:45:55: error: unsolved goals
+f b : ℂ → ℝ
+z : ℂ
+hf : DifferentiableAt ℝ f z
+hb : DifferentiableAt ℝ b z
+hn : b z ≠ 0
+p : ScalarParameter
+h0 : scalarPerturb f b p z = 0
+hD : fderiv ℝ (scalarPerturb f b p) z = 0
+g : ℂ → ℝ := fun w => -f w / b w
+⊢ criticalParameter (fun w => -f w / b w) z = p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:109:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (f + b * affineParameter p) z
+in the target expression
+  fderiv ℝ (fun w => f w + b w * affineParameter p w) z = 0
+
+case pos
+f b : ℂ → ℝ
+Ω : Set ℂ
+hΩ : IsOpen Ω
+hf : ContDiffOn ℝ 2 f Ω
+hb : ContDiff ℝ 2 b
+hb₀ : ∀ (z : ℂ), 0 ≤ b z
+ε : ℝ
+hε : 0 < ε
+hFixed : ∀ z ∈ Ω, b z = 0 → f z = 0 → fderiv ℝ f z ≠ 0
+A : Set ℂ := Ω ∩ {z | b z ≠ 0}
+g : ℂ → ℝ := fun z => -f z / b z
+hA : IsOpen A
+hg : ContDiffOn ℝ 2 g A
+μ : Measure ScalarParameter := (Module.finBasis ℝ ScalarParameter).addHaar
+hnull : μ (criticalParameter g '' A) = 0
+p : ScalarParameter
+hp : p ∈ ball 0 ε
+hpBad : p ∉ criticalParameter g '' A
+z : ℂ
+hz : z ∈ Ω
+h0 : scalarPerturb f b p z = 0
+hdf : DifferentiableAt ℝ f z
+hdb : DifferentiableAt ℝ b z
+h : b z = 0
+hMin : IsLocalMin b z
+hDeriv : fderiv ℝ b z = 0
+ha : DifferentiableAt ℝ (affineParameter p) z
+hD : fderiv ℝ (fun w => f w + b w * affineParameter p w) z = 0
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4081920 secs=13 run=098-I3CScalarRegular

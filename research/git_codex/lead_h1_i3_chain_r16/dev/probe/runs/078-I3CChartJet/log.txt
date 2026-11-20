@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartJet.lean:25:2: error: Type mismatch
+  DFunLike.congr_fun h v
+has type
+  (fderiv ℝ (b * ⇑Complex.reCLM) x) v = (b x • Complex.reCLM + Complex.reCLM x • fderiv ℝ b x) v
+but is expected to have type
+  (fderiv ℝ (xCoeff b) x) v = b x * v.re + (fderiv ℝ b x) v * x.re
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartJet.lean:31:2: error: Type mismatch
+  DFunLike.congr_fun h v
+has type
+  (fderiv ℝ (b * ⇑Complex.imCLM) x) v = (b x • Complex.imCLM + Complex.imCLM x • fderiv ℝ b x) v
+but is expected to have type
+  (fderiv ℝ (yCoeff b) x) v = b x * v.im + (fderiv ℝ b x) v * x.im
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartJet.lean:136:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chartPerturb f b p x
+in the target expression
+  F x - F y + (f y - f x) = f y - f x
+
+f : ℂ → FiveSpace
+b : ℂ → ℝ
+hf : ContDiff ℝ ∞ f
+hb : ContDiff ℝ ∞ b
+hb₀ : ∀ (x : ℂ), 0 ≤ b x
+D : Set ℂ
+hInj : InjOn f (D ∩ {x | b x = 0})
+hRank : ∀ x ∈ D ∩ {x | b x = 0}, Injective ⇑(fderiv ℝ f x)
+ε : ℝ
+hε : 0 < ε
+coeff : (ℂ → ℝ) → Bool → ℂ × ℂ → ℝ := fun g j x => if j = true then (fderiv ℝ g x.1) x.2 else g x.1 - g x.2
+rhs : Bool → ℂ × ℂ → FiveSpace := fun j x => if j = true then -(fderiv ℝ f x.1) x.2 else f x.2 - f x.1
+hCoeff : ∀ (g : ℂ → ℝ), ContDiff ℝ ∞ g → ∀ (j : Bool), ContDiff ℝ 1 (coeff g j)
+hRhs : ∀ (j : Bool), ContDiff ℝ 1 (rhs j)
+hDim : Module.finrank ℝ (ℂ × ℂ) < 5
+p : TripleParameter
+hp : ‖p‖ < ε
+hGood :
+  ∀ (i : Bool) (x : ℂ × ℂ),
+    coeff b i x ≠ 0 ∨ coeff (xCoeff b) i x ≠ 0 ∨ coeff (yCoeff b) i x ≠ 0 →
+      coeff b i x • p.1 + coeff (xCoeff b) i x • p.2.1 + coeff (yCoeff b) i x • p.2.2 ≠ rhs i x
+F : ℂ → FiveSpace := chartPerturb f b p
+x : ℂ
+hx : x ∈ D
+y : ℂ
+hy : y ∈ D
+he : chartPerturb f b p x = chartPerturb f b p y
+hne : ¬x = y
+hAct : b x ≠ 0 ∨ b y ≠ 0
+hNZ : b x - b y ≠ 0 ∨ xCoeff b x - xCoeff b y ≠ 0 ∨ yCoeff b x - yCoeff b y ≠ 0
+⊢ F x - F y + (f y - f x) = f y - f x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartJet.lean:151:50: error: Type mismatch
+  hv
+has type
+  (fderiv ℝ (chartPerturb f b p) x) v = 0
+but is expected to have type
+  (fderiv ℝ (chartPerturb f b p) x) v = (fderiv ℝ f x) 0
+
+exit=1 killed=None peak_rss_kb=4086880 secs=15 run=078-I3CChartJet

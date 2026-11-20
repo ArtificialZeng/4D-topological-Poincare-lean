@@ -1,4 +1,37 @@
-# LEAD-R16-H1-I3 handoff
+# LEAD-R16-H1-I3 continuation 2 handoff
+
+The canonical target remains `i3GeometryW R = improvementGeometry R 2 (seqProg (stepW i3Allowed))`. [I3CContinuation.lean](source/I3CContinuation.lean) proves `i3GeometryW_of_remaining_three_leaves`. Its exact remaining premises are `MarkedRelativeGeneralPosition U`, `AdmittedInteriorGeneralPosition U`, and `AdmittedExchangeRoutingLeaf R`. The unconditional target is open.
+
+## T1. Relative general position
+
+- The original homotopies produce the actual paired continuous collar packets. `actual_collaredDiskFamily` constructs those packets from `OriginalDisks`, and `actual_collaredDisk_interior_read` gives a continuous disk off both physical sides on its open disk with the exact marked shell and the original band. [I3CActualDiskPreparation](source/I3CActualDiskPreparation.lean)
+- The paired split has a false embedding supplier on every actual positive packet. `paired_interiorEmbedding_refuted_by_originalDisks` checks the actual input, and `paired_smoothDiskFamily_isEmpty` and `paired_transverseDiskFamily_isEmpty` show why the subsequent interface is empty there. At a physical cap the height of a globally smooth read has an extremum, so every two-sided derivative is tangent. The canonical one-sided `MarkedSurface` remains the interface. [I3CPairedObstruction](source/I3CPairedObstruction.lean)
+- `admitted_interiorSite_of_native_chart` gives all frozen R2 site fields, including the signed radial derivative and exact smaller shell, for the actual `InteriorDiskRequest` when its closed disk is contained in one native interior chart. `actual_interiorDisk_chart_point` produces those coordinates locally at each point. The proof uses relative smoothing and dimension drop of the bad double-point and rank parameters, then transfers through the native partial diffeomorphism and the isometric `Disk 2` parametrization. [I3CInteriorSiteChart](source/I3CInteriorSiteChart.lean)
+- `exists_small_scalar_regularPerturb` removes critical zeros by choosing a small affine first-jet perturbation with a nonnegative cutoff. `levelMotion_near_disk_frontier` supplies the exact native defining-function translation on a uniform window around the compact set of actual frontier hits. `frontier_regular_read_of_regular_shell` builds the cutoff from the compact set of inner level hits and applies the update to a smooth disk with already regular shell. It gives frontier regularity on the entire closed disk with the exact thinner shell, band and physical-side memberships. Preservation of immersion and injectivity through that update is open. [I3CFrontierRegularRead](source/I3CFrontierRegularRead.lean)
+- `finite_native_disk_charts` produces finite controlled native chart reads with open balls covering the compact source and each closed ball still in its designated chart. Remaining work includes relative approximation and perturbation across this atlas, with double-point avoidance across chart boundaries and preservation of the attained rank and embedding. The marked disk also needs an actual admitted crossing collar and a proof that the available small frontier-regular update preserves rank and global injectivity. The accepted `GPL.Global.globalDiskTransversality_holds` verifies transversality for two already immersed sheets in a four-dimensional carrier. Its source and hypotheses do not supply either native five-dimensional disk construction.
+
+## T2. Finite loop presentation
+
+`finiteLoopPresentationLeaf_holds` proves the exact leaf unconditionally with height margin `d = 1`. Compactness of the frontier itself is also proved by `compact_frontier_of_high_tail`. For the loop construction, properness and closedness make the tail portion at or below level `h + 2` compact. A finite double refinement supplies path-connected patches and a homotopy comparison for paths in overlapping pairs. Any patch touching the outer open region lies in the larger region where the original bottom or top deformation is controlled. The proof uses pair marks and one base mark per patch per side, divides paths into finite segments, and uses `Inv2` to move the base point along its physical side. Paths lying entirely outside the patches use the original deformation with both endpoints fixed. The reduction gives `FinitePresentationLeaf R` with the same finite family. [I3CFiniteLoopAssembly](source/I3CFiniteLoopAssembly.lean) [Official receipt](build/I3CFiniteLoopAssembly-001.json)
+
+## T3. Exchange routing
+
+- The proved paired subtraction argument is ported on the canonical interior placement. `half_subtract_preserves_invUpTo_two` handles either allowable index of half subtraction using the curved cocore boundary and its equator. `half_two_attach_preserves_invUpTo_two` proves the half index-two attachment effect. `half_attach_preserves_invUpTo_two_of_same_component` also permits a half index-one attachment when all old attaching points are already in one old ambient component. [I3CPaired](source/I3CPaired.lean) [I3CHalfTwoSubtract](source/I3CHalfTwoSubtract.lean) [I3CHalfTwoAttach](source/I3CHalfTwoAttach.lean)
+- `markedRelations_of_retained_originalDisks` reads the exact homotopies as marked relations when the prescribed disks are retained. The zero-preliminary-step branch is compiled when those relations hold in the old tail. [I3CRetainedDisks](source/I3CRetainedDisks.lean)
+- `AdmittedExchangeRoutingLeaf R` remains open. The remaining geometry must produce the cut interiors and side cores, parameterize them as allowable sites, and prove a finite progression under every result in one bounded band. For a half index-one attachment that merges different old components, preservation requires a check on the opposite side or a later repair before the terminal state. The route must establish `MarkedRelations` for its terminal presentation in the literal core union.
+
+## Lead decisions and scope
+
+This is the canonical I3 chain. Boundary-touching exchanges use interior and half sites under the lead decision. The new I4 consumer is `I4C.improveTargets_of_geometry_R22`; it consumes the same `i3GeometryW R` and uses `i4GeometryWR22 R` for the next improvement. No new interface decision is required for the compiled reductions. The continuation used the current R16 builder and non-vacuity checks, with all writes in this scope. See the five chart target type checks and the global target check in [I3CAudit2](source/I3CAudit2.lean).
+
+## Continuation audit
+
+[I3CAudit2-003](build/I3CAudit2-003.json) exited 0. It type-checks the five library chart targets and the global target, the unchanged I3 definition, the exact three-premise reduction, and the proved finite loop leaf. It checks declaration ownership and the principal proof dependencies, then walks 730 owned declarations and 64,736 declarations in their closure. The only axioms are `propext`, `Classical.choice`, and `Quot.sound`. All 55 local Lean sources match current exit-0 receipts, source snapshots, and build objects.
+
+Continuation completion estimate is 60%. One of the four mathematical leaves is closed, both general-position leaves have compiled geometric subcases, and the routing work proves individual effects without the finite route.
+
+## Run 1 handoff retained for provenance
+
 
 Scope `research/git_codex/lead_h1_i3_chain_r16`. The frozen `i3GeometryW R` remains conditional. The exact dependency list, size classes, and library π₁ review are in [CHAIN.md](CHAIN.md), with official source snapshots and receipts in [build](build).
 

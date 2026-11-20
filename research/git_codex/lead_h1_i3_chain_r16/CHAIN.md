@@ -1,6 +1,6 @@
 # Chain to the frozen improvement 3 geometry
 
-The target is `Poincare4D.H1.Handle.i3GeometryW R` from `H1HandleTargetR2`. Its official consumer is `H1I2.improveTargets_of_geometry`. The height margin, positivity and parity index of the tail, one final open band, and the universal quantifier over every actual result are retained. `handleNeatTargetR2_holds .attach` supplies non-vacuity, and the existing complement argument supplies subtraction. This lane freezes leaf statements as definitions of propositions.
+The target is `Poincare4D.H1.Handle.i3GeometryW R` from `H1HandleTargetR2`. Run 1 checked `H1I2.improveTargets_of_geometry`. The canonical I4 revision uses `I4C.improveTargets_of_geometry_R22` with the same I3 premise. The height margin, positivity and parity index of the tail, one final open band, and the universal quantifier over every actual result are retained. `handleNeatTargetR2_holds .attach` supplies non-vacuity, and the existing complement argument supplies subtraction. This lane freezes leaf statements as definitions of propositions.
 
 ## Missing links and consumers
 
@@ -22,7 +22,7 @@ Size classes are small for a local interface proof, medium for a multi-module li
 
 `finite_original_side_homotopies_in_band` and `finite_original_side_disks_in_band` provide the same original deformation and the literal boundary values in a common band. The continuous disk alone can have self-intersections or repeated boundary points. The marked preparation uses the existing strict lower representative, signed tip pair, embedded lower and upper courses, and their relative path homotopies. The marked normal field on `diskBoundaryRead E K` is proved. The predecessor WIP contains source-bound builds of `original_marked_ambient_extension` and `original_marked_product_extension`. The ported extension and product flow now give that strip by `markedStripLeaf_holds`, and `markedAnnulusLeaf_holds` gives its annulus. The consumer `OriginalMarkedAnnulus.fill_original_marked_disk` already glues an admitted annulus to the continuous original disk.
 
-The frozen mixed placement has an exact incompatibility. At a face point, `HandleSiteR2.in_stratum` puts `S.core` in a physical boundary. `HandleSiteR2.smooth` has full Euclidean source. The physical height composed with the core takes its global minimum 0 there or its global maximum 1 there, so its differential is zero. The chain rule and `ha_bottom_range`/`ha_top_range` put every core derivative in the tangent image of the physical side. The flat face contains 0, so `face_transverse` requires a vector outside that image at 0. A one-sided `mfderivWithin` on a half-disk has different behavior and is appropriate for the marked surface. The frozen site is unchanged. A routing proof must handle side crossings through allowed interior/half moves, or the lead must authorize a separately revised interface. This incompatibility by itself establishes no refutation of `i3GeometryW`.
+The frozen mixed placement has an exact incompatibility. At a face point, `HandleSiteR2.in_stratum` puts `S.core` in a physical boundary. `HandleSiteR2.smooth` has full Euclidean source. The physical height composed with the core takes its global minimum 0 there or its global maximum 1 there, so its differential is zero. The chain rule and `ha_bottom_range`/`ha_top_range` put every core derivative in the tangent image of the physical side. The flat face contains 0, so `face_transverse` requires a vector outside that image at 0. A one-sided `mfderivWithin` on a half-disk has different behavior and is appropriate for the marked surface. The frozen site is unchanged. Under the lead decision, routing handles side crossings through allowed interior and half moves. This incompatibility by itself establishes no refutation of `i3GeometryW`.
 
 ## π₁ effect of the terminal batch
 
@@ -237,3 +237,14 @@ def InteriorCorePathLiftLeaf : Prop :=
       (inc X (coreUnion S) subset_union_left q)),
       ∃ δ : Path p q, γ.Homotopic (δ.map (inc X (coreUnion S) subset_union_left).continuous)
 ```
+
+
+## Canonical continuation
+
+| Remaining statement | Compiled inputs and reductions | Still needed |
+|---|---|---|
+| `MarkedRelativeGeneralPosition U` | Actual one-sided marked collar, `actual_collaredDisk_interior_read`, local dimension-drop embedding, `finite_native_disk_charts`, and `frontier_regular_read_of_regular_shell` | Multi-chart relative smooth embedding with exact shell and an actual admitted crossing collar, plus rank and injectivity stability under the frontier-regular update |
+| `AdmittedInteriorGeneralPosition U` | `relative_disk_of_partialDiffeomorph` and the exact one-chart site constructor `admitted_interiorSite_of_native_chart` | Extend relative smoothing and double-point and rank avoidance across the supplied finite native atlas, with the safe open side constraint |
+| `AdmittedExchangeRoutingLeaf R` | `actual_collaredDiskFamily`, index-two in-band subtraction, half-site component comparisons, `markedRelations_of_retained_originalDisks` | Construct the interior and half sites from the frontier cuts and prove finite progression, final component constraints, and terminal relations for every result |
+
+`FiniteLoopPresentationLeaf R` is discharged by `finiteLoopPresentationLeaf_holds`. The π₁ argument continues to use the earlier verified terminal attachment path surjectivity. The current top reduction is `i3GeometryW_of_remaining_three_leaves` with exactly the three statements in this table.

@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CCompactPathCover.lean:95:4: error: Type mismatch
+  PathsAgreeIn.mono (fun {a b} => hAgree ↑k)
+    (union_subset (LE.le.trans hak (LE.le.trans subset_closure (hclV ↑k)))
+      (Eq.mp
+        (congrArg (LE.le (W b))
+          ((fun x_0 x_1 x_2 x_3 => (fun x_0 x_1 x_2 x_3 => ite_eq_left hbU) x_0 x_1 x_2 x_3)
+            (Classical.propDecidable (↑b ∈ U ↑k)) (Set A) (U ↑k) (closure[inst✝²] (V ↑k))ᶜ))
+        (hWT b k)))
+has type
+  ∀ (p q : Path ?m.828 ?m.829), range ⇑p ⊆ W a ∪ W b → range ⇑q ⊆ W a ∪ W b → p.Homotopic q
+but is expected to have type
+  PathsAgreeIn (sets i ∪ sets j)
+
+exit=1 killed=None peak_rss_kb=4186112 secs=20 run=087-I3CCompactPathCover

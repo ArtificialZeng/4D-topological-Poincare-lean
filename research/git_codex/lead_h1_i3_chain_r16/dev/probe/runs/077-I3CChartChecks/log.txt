@@ -1,0 +1,42 @@
+Real.smoothTransition.pos_of_pos {x : ℝ} (h : 0 < x) : 0 < x.smoothTransition
+Real.smoothTransition.nonneg (x : ℝ) : 0 ≤ x.smoothTransition
+Real.smoothTransition.le_one (x : ℝ) : x.smoothTransition ≤ 1
+Real.smoothTransition.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) Real.smoothTransition
+Complex.normSq_eq_norm_sq (z : ℂ) : Complex.normSq z = ‖z‖ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartChecks.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Complex.contDiff_normSq`
+Complex.reCLM : ℂ →L[ℝ] ℝ
+Complex.imCLM : ℂ →L[ℝ] ℝ
+ContDiff.fderiv.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {m n : ℕ∞ω} {f : E → F → G} {g : E → F}
+  (hf : ContDiff 𝕜 m (Function.uncurry f)) (hg : ContDiff 𝕜 n g) (hnm : n + 1 ≤ m) :
+  ContDiff 𝕜 n fun x => fderiv 𝕜 (f x) (g x)
+ContDiff.clm_apply.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {n : ℕ∞ω} {f : E → F →L[𝕜] G} {g : E → F} (hf : ContDiff 𝕜 n f)
+  (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => (f x) (g x)
+HasFDerivAt.smul.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F} {x : E}
+  {𝕜' : Type u_4} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
+  {c : E → 𝕜'} {c' : E →L[𝕜] 𝕜'} (hc : HasFDerivAt c c' x) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (c • f) (c x • f' + c'.smulRight (f x)) x
+HasFDerivAt.mul.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {𝔸' : Type u_5} [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸'] {c d : E → 𝔸'} {c' d' : E →L[𝕜] 𝔸'}
+  (hc : HasFDerivAt c c' x) (hd : HasFDerivAt d d' x) : HasFDerivAt (c * d) (c x • d' + d x • c') x
+HasFDerivAt.congr_fderiv.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {f' g' : E →L[𝕜] F} {x : E} (h : HasFDerivAt f f' x) (h' : f' = g') : HasFDerivAt f g' x
+Complex.abs_re_le_norm (z : ℂ) : |z.re| ≤ ‖z‖
+Complex.abs_im_le_norm (z : ℂ) : |z.im| ≤ ‖z‖
+Continuous.exists_contDiff_approx_and_eqOn.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {ε : E → ℝ} (n : ℕ∞)
+  (f_cont : Continuous f) (ε_cont : Continuous ε) (ε_pos : ∀ (x : E), 0 < ε x) {S U : Set E} (hS : IsClosed S)
+  (hU : U ∈ nhdsSet S) (hfU : ContDiffOn ℝ (↑n) f U) :
+  ∃ g, ContDiff ℝ (↑n) g ∧ (∀ (x : E), dist (g x) (f x) < ε x) ∧ EqOn g f S ∧ Function.support g ⊆ Function.support f
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartChecks.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `Metric.norm_le_of_norm_le`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartChecks.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Prod.norm_fst_le`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CChartChecks.lean:26:7: error(lean.unknownIdentifier): Unknown constant `Prod.norm_snd_le`
+IsLocalMin.fderiv_eq_zero.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {a : E}
+  (h : IsLocalMin f a) : fderiv ℝ f a = 0
+
+exit=1 killed=None peak_rss_kb=4079504 secs=16 run=077-I3CChartChecks

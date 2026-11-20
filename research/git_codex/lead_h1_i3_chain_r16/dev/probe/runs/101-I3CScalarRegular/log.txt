@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:44:2: error: 'change' tactic failed, pattern
+  p.1 + p.2.1 * w.re + p.2.2 * w.im = affineParameter p w
+is not definitionally equal to target
+  affineParameter p w = ((fun x => p.1) + p.2.1 • ⇑Complex.reCLM + p.2.2 • ⇑Complex.imCLM) w
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:54:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAlgebra ℂ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CScalarRegular.lean:54:49: error: Application type mismatch: The argument
+  hb
+has type
+  DifferentiableAt ℝ b z
+but is expected to have type
+  DifferentiableAt ℂ b z
+in the application
+  DifferentiableAt.div ?m.82 hb
+
+exit=1 killed=None peak_rss_kb=4136096 secs=12 run=101-I3CScalarRegular

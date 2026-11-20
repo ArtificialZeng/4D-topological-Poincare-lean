@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:31:29: error: Application type mismatch: The argument
+  center_mem D i
+has type
+  D.center i ∈ D.patch i
+of sort `Prop` but is expected to have type
+  ↑X
+of sort `Type` in the application
+  IsPathConnected.joinedIn (D.path_patch i) (center_mem D i)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:36:35: error: Application type mismatch: The argument
+  center_mem D i
+has type
+  D.center i ∈ D.patch i
+of sort `Prop` but is expected to have type
+  ↑X
+of sort `Type` in the application
+  IsPathConnected.joinedIn (D.path_patch i) (center_mem D i)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:92:40: error(lean.invalidField): Invalid field `mono`: The environment does not contain `Function.mono`, so it is not possible to project the field `mono` from an expression
+  D.pair_agrees i i hi
+of type
+  ∀ (p q : Path ?m.131 ?m.132), range ⇑p ⊆ D.patch i ∪ D.patch i → range ⇑q ⊆ D.patch i ∪ D.patch i → p.Homotopic q
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:90:97: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+s : Side
+B E : Set ↑X
+D : CompactRelativeCover (↑X) Eᶜ B E
+H : HighSideMotion s B
+n : ℕ
+A : Fin n → MarkedPath X
+hInv : Inv2 X
+x y : ↑X
+i : Fin D.count
+γ : Path x y
+hx : x ∈ D.patch i
+hy : y ∈ D.patch i
+hγ : range ⇑γ ⊆ D.patch i
+hi : (D.patch i ∩ D.patch i).Nonempty
+⊢ RelativeWord A s (anchoredPath (D.patchAnchor H hInv i hx) (D.patchAnchor H hInv i hy) γ)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:112:2: error: Tactic `apply` failed: could not unify the conclusion of `RelativeWord.hom hw`
+  RelativeWord A s ?m.232
+with the goal
+  RelativeWord A s
+    (anchoredPath
+      { foot := (D.centerAnchor H hInv i).foot, walk := (D.centerAnchor H hInv i).walk.trans (D.localRead i hx) }
+      (H.anchor ⟨x, ⋯⟩) (Path.refl x))
+
+Note: The full type of `RelativeWord.hom hw` is
+  (anchoredPath (H.anchor ⟨D.center i, ⋯⟩) (H.anchor ⟨x, ⋯⟩) (D.localRead i hx)).Homotopic ?m.232 →
+    RelativeWord A s ?m.232
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+s : Side
+B E : Set ↑X
+D : CompactRelativeCover (↑X) Eᶜ B E
+H : HighSideMotion s B
+n : ℕ
+A : Fin n → MarkedPath X
+hInv : Inv2 X
+x : ↑X
+i : Fin D.count
+hx : x ∈ D.patch i
+hxe : x ∈ E
+h : D.patch i ⊆ B := D.high_overlap i (Exists.intro x ⟨hx, hxe⟩)
+hw : RelativeWord A s (anchoredPath (H.anchor ⟨D.center i, ⋯⟩) (H.anchor ⟨x, ⋯⟩) (D.localRead i hx))
+he : D.centerAnchor H hInv i = H.anchor ⟨D.center i, ⋯⟩
+⊢ RelativeWord A s
+    (anchoredPath
+      { foot := (D.centerAnchor H hInv i).foot, walk := (D.centerAnchor H hInv i).walk.trans (D.localRead i hx) }
+      (H.anchor ⟨x, ⋯⟩) (Path.refl x))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CPatchWords.lean:111:25: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchAnchor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4265424 secs=25 run=092-I3CPatchWords
