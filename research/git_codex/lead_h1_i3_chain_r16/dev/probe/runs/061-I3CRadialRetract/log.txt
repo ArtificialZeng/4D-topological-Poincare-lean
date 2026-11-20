@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRadialRetract.lean:32:65: error(lean.invalidField): Invalid field `isClosed_preimage`: The environment does not contain `Continuous.isClosed_preimage`, so it is not possible to project the field `isClosed_preimage` from an expression
+  continuousOn_iff_continuous_domRestrict.mp (hf i)
+of type
+  Continuous[instTopologicalSpaceSubtype, inst✝¹] ((K i).domRestrict f)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRadialRetract.lean:18:55: error: unsolved goals
+A : Type u_3
+B : Type u_4
+J : Type u_5
+inst✝² : TopologicalSpace A
+inst✝¹ : TopologicalSpace B
+inst✝ : Finite J
+K : J → Set A
+f : A → B
+hc : ∀ (i : J), IsClosed[inst✝²] (K i)
+hcov : ⋃ i, K i = univ
+hf : ∀ (i : J), ContinuousOn f (K i)
+a : Set B
+ha : IsClosed[inst✝¹] a
+he : f ⁻¹' a = ⋃ i, K i ∩ f ⁻¹' a
+i : J
+⊢ IsClosed[inst✝²] (K i ∩ f ⁻¹' a)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRadialRetract.lean:48:25: warning: This simp argument is unused:
+  abs_of_pos (inv_pos.mpr hn)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRadialRetract.lean:62:27: warning: This simp argument is unused:
+  abs_of_pos (inv_pos.mpr hn)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [expand, norm_smul, hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRadialRetract.lean:163:20: error: Application type mismatch: The argument
+  hx
+has type
+  ↑↑x ∈ X
+but is expected to have type
+  ↑↑?m.855.2 ∈ X
+in the application
+  hOld ?m.855 hx
+
+exit=1 killed=None peak_rss_kb=2654800 secs=21 run=061-I3CRadialRetract

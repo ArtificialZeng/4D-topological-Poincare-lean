@@ -1,0 +1,19 @@
+import H1I3OriginalMarkedAmbientField
+import H1I2CoreTransfer
+import H1I2Status
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+#check IsLocalMin.fderiv_eq_zero
+#check IsLocalMin.hasFDerivAt_eq_zero
+#check Path.Homotopic.hcomp
+#check Path.Homotopic.map
+#check Path.Homotopic.symm
+#check Path.Homotopic.symm₂
+#check Path.Homotopic.refl
+#check Path.map_trans
+#check Path.map_symm
+#check Path.Homotopy.cast
+#check FundamentalGroup.map
+#check Poincare4D.H1.Handle.H1I2.improveTargets_of_geometry
+#check mfderiv_comp
+#check mfderiv_eq_fderiv
