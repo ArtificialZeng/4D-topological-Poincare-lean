@@ -10,15 +10,19 @@ STEM=${PROMPT:r}
 [ -f "$D/$PROMPT" ] || { echo "missing prompt $D/$PROMPT"; exit 2; }
 [ -d "$WT" ] || { echo "missing worktree $WT"; exit 2; }
 date -u +%Y-%m-%dT%H:%M:%SZ > "$D/started-$STEM.txt"
+RUNLOG=/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch/model_runs.jsonl
+echo "{\"event\":\"start\",\"task\":\"$1\",\"stem\":\"$STEM\",\"cli\":\"codex\",\"model\":\"gpt-6.2-sol\",\"effort\":\"ultra\",\"worktree\":\"$WT\",\"at\":\"$(cat $D/started-$STEM.txt)\"}" >> $RUNLOG
 (
   cd "$WT"
   if [ -n "$THREAD" ]; then
-    codex exec resume --dangerously-bypass-approvals-and-sandbox -m gpt-6.1-sol -c 'model_reasoning_effort="ultra"' \
+    codex exec resume --dangerously-bypass-approvals-and-sandbox -m gpt-6.2-sol -c 'model_reasoning_effort="ultra"' \
       --json -o "$D/last_message-$STEM.txt" "$THREAD" - < "$D/$PROMPT" > "$D/events-$STEM.jsonl" 2> "$D/stderr-$STEM.txt"
   else
-    codex exec --dangerously-bypass-approvals-and-sandbox -C "$WT" -m gpt-6.1-sol -c 'model_reasoning_effort="ultra"' \
+    codex exec --dangerously-bypass-approvals-and-sandbox -C "$WT" -m gpt-6.2-sol -c 'model_reasoning_effort="ultra"' \
       --json -o "$D/last_message-$STEM.txt" - < "$D/$PROMPT" > "$D/events-$STEM.jsonl" 2> "$D/stderr-$STEM.txt"
   fi
-  echo "exit=$? finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$D/run-$STEM.txt"
+  RC=$?; FIN=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  echo "exit=$RC finished=$FIN" > "$D/run-$STEM.txt"
+  echo "{\"event\":\"end\",\"task\":\"$1\",\"stem\":\"$STEM\",\"cli\":\"codex\",\"exit\":$RC,\"at\":\"$FIN\"}" >> $RUNLOG
 ) > /dev/null 2>&1 &!
 echo "launched $1 ($STEM) in $WT thread=${THREAD:-new} pid=$!"
