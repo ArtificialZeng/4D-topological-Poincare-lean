@@ -1,0 +1,6 @@
+import B4XRelative
+import GPLRow3OutwardTube
+#check Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach
+#check Poincare4D.Thm51Rows34.row3Rim_resident_of_misses_seams
+#check Poincare4D.Thm51Rows34.row3Rim_no_open_chart_of_resident
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.region_layer_cover
