@@ -1,0 +1,10 @@
+import H3TargetR4
+import H2FData
+open Set TopologicalSpace CategoryTheory Poincare4D
+open DifferentialGeometry.Topology DifferentialGeometry.Homology
+open Poincare4D.Section10Skeleton Poincare4D.OriginalCountableMorseDecomposition
+#print integralSingularCoefficients
+#print H3.relativeComplexR4
+#check ModuleCat.ofHom
+#check AlgebraicTopology.singularChainComplexFunctor
+#check ModuleCat.isoOfLinearEquiv

@@ -1,0 +1,23 @@
+def DifferentialGeometry.Topology.integralRelativeChains.{u} : {X : Type u} →
+  [TopologicalSpace X] → Set X → ChainComplex (ModuleCat ℤ) ℕ :=
+fun {X} [TopologicalSpace X] A => Limits.cokernel (integralSingularChainMap (singularSubspaceInclusion A))
+DifferentialGeometry.Topology.integralRelativeChainMap.{u} {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : Set.MapsTo (⇑f) A B) : integralRelativeChains A ⟶ integralRelativeChains B
+HomologicalComplex.iCycles.{v_1, u_1, u_2} {C : Type u_1} [Category.{v_1, u_1} C] [Limits.HasZeroMorphisms C]
+  {ι : Type u_2} {c : ComplexShape ι} (K : HomologicalComplex C c) (i : ι) [K.HasHomology i] : K.cycles i ⟶ K.X i
+HomologicalComplex.homologyπ.{v_1, u_1, u_2} {C : Type u_1} [Category.{v_1, u_1} C] [Limits.HasZeroMorphisms C]
+  {ι : Type u_2} {c : ComplexShape ι} (K : HomologicalComplex C c) (i : ι) [K.HasHomology i] : K.cycles i ⟶ K.homology i
+HomologicalComplex.cyclesMap.{v_1, u_1, u_2} {C : Type u_1} [Category.{v_1, u_1} C] [Limits.HasZeroMorphisms C]
+  {ι : Type u_2} {c : ComplexShape ι} {K L : HomologicalComplex C c} (φ : K ⟶ L) (i : ι) [K.HasHomology i]
+  [L.HasHomology i] : K.cycles i ⟶ L.cycles i
+HomologicalComplex.homologyπ_naturality.{v_1, u_1, u_2} {C : Type u_1} [Category.{v_1, u_1} C]
+  [Limits.HasZeroMorphisms C] {ι : Type u_2} {c : ComplexShape ι} {K L : HomologicalComplex C c} (φ : K ⟶ L) (i : ι)
+  [K.HasHomology i] [L.HasHomology i] :
+  K.homologyπ i ≫ HomologicalComplex.homologyMap φ i = HomologicalComplex.cyclesMap φ i ≫ L.homologyπ i
+ModuleCat.Hom.hom.{v, u} {R : Type u} [Ring R] {A B : ModuleCat R} (f : A.Hom B) : ↑A →ₗ[R] ↑B
+Finsupp.single.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] (a : α) (b : M) : α →₀ M
+Finsupp.single_apply.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (Finsupp.single a b) a' = if a = a' then b else 0
+ContinuousMap.id.{u_1} (α : Type u_1) [TopologicalSpace α] : C(α, α)
+
+exit=0 killed=None peak_rss_kb=4692768 secs=58 run=011-H2FChainDetails

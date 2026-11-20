@@ -1,0 +1,31 @@
+def DifferentialGeometry.Homology.relativeInclusion.{u} : (X : TopCat) →
+  (s : Set ↑X) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).obj ↧↑s ⟶
+            ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).obj X :=
+fun X s {k} [Ring k] R =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map
+    (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ })
+@[reducible] def DifferentialGeometry.Topology.integralSingularChainMap.{u} : {X Y : Type u} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] → C(X, Y) → (integralSingularChains X ⟶ integralSingularChains Y) :=
+fun {X Y} [TopologicalSpace X] [TopologicalSpace Y] f =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj integralSingularCoefficients).map (TopCat.ofHom f)
+def DifferentialGeometry.Topology.singularSubspaceInclusion.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (A : Set X) → C(↑A, X) :=
+fun {X} [TopologicalSpace X] A => { toFun := Subtype.val, continuous_toFun := ⋯ }
+@[reducible] def DifferentialGeometry.Topology.integralSingularChains.{u} : (X : Type u) →
+  [TopologicalSpace X] → ChainComplex (ModuleCat ℤ) ℕ :=
+fun X [TopologicalSpace X] =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj integralSingularCoefficients).obj ↧X
+CategoryTheory.Limits.cokernel.mapIso.{v, u} {C : Type u} [Category.{v, u} C] [Limits.HasZeroMorphisms C] {X Y : C}
+  (f : X ⟶ Y) [Limits.HasCokernel f] {X' Y' : C} (f' : X' ⟶ Y') [Limits.HasCokernel f'] (p : X ≅ X') (q : Y ≅ Y')
+  (w : f ≫ q.hom = p.hom ≫ f') : Limits.cokernel f ≅ Limits.cokernel f'
+CategoryTheory.Limits.cokernel.congr.{v, u} {C : Type u} [Category.{v, u} C] [Limits.HasZeroMorphisms C] {X Y : C}
+  {f g : X ⟶ Y} [Limits.HasCokernel f] [Limits.HasCokernel g] (h : f = g) : Limits.cokernel f ≅ Limits.cokernel g
+HomologicalComplex.eval.{v, u, u_1} {ι : Type u_1} (V : Type u) [Category.{v, u} V] [Limits.HasZeroMorphisms V]
+  (c : ComplexShape ι) (i : ι) : HomologicalComplex V c ⥤ V
+
+exit=0 killed=None peak_rss_kb=4681600 secs=44 run=014-H2FComplexBridgeAPI

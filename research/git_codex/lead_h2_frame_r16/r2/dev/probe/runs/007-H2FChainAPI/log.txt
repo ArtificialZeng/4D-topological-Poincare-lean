@@ -1,0 +1,26 @@
+def DifferentialGeometry.Homology.relativeChainComplex.{u} : (X : TopCat) →
+  Set ↑X → {k : Type u} → [inst : Ring k] → ModuleCat k → ChainComplex (ModuleCat k) ℕ :=
+fun X s {k} [Ring k] R => Limits.cokernel (relativeInclusion X s R)
+@[reducible] def DifferentialGeometry.Topology.integralRelativeHomology.{u} : {X : Type u} →
+  [TopologicalSpace X] → ℕ → Set X → ModuleCat ℤ :=
+fun {X} [TopologicalSpace X] n A => HomologicalComplex.homology (integralRelativeChains A) n
+def DifferentialGeometry.Topology.integralRelativeHomologyMap.{u} : {X Y : Type u} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      (n : ℕ) →
+        (f : C(X, Y)) →
+          {A : Set X} →
+            {B : Set Y} → Set.MapsTo (⇑f) A B → ↑(integralRelativeHomology n A) →ₗ[ℤ] ↑(integralRelativeHomology n B) :=
+fun {X Y} [TopologicalSpace X] [TopologicalSpace Y] n f {A} {B} hf =>
+  ModuleCat.Hom.hom (HomologicalComplex.homologyMap (integralRelativeChainMap f hf) n)
+def DifferentialGeometry.Topology.integralAbsoluteToRelative.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (n : ℕ) → (A : Set X) → ↑(integralSingularHomology n X) →ₗ[ℤ] ↑(integralRelativeHomology n A) :=
+fun {X} [TopologicalSpace X] n A =>
+  ModuleCat.Hom.hom (HomologicalComplex.homologyMap (integralRelativeChainSequence A).g n)
+AlgebraicTopology.singularChainComplexFunctor.{w, v, u} (C : Type u) [Category.{v, u} C] [Limits.HasCoproducts C]
+  [Preadditive C] : C ⥤ TopCat ⥤ ChainComplex C ℕ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r2/dev/probe/H2FChainAPI.lean:9:7: error(lean.unknownIdentifier): Unknown constant `HomologicalComplex.cyclesι`
+TopCat.ofHom.{u} {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)) : ↧X ⟶ ↧Y
+
+exit=1 killed=None peak_rss_kb=4688848 secs=20 run=007-H2FChainAPI
