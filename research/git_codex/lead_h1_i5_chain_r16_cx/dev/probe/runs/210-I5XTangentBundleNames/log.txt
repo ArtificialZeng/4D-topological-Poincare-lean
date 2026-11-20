@@ -1,0 +1,22 @@
+contMDiff_equivTangentBundleProd_symm.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M] [IsManifold I' 1 M'] :
+  ContMDiff (I.tangent.prod I'.tangent) (I.prod I').tangent n ⇑(equivTangentBundleProd I M I' M').symm
+contMDiff_equivTangentBundleProd.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M] [IsManifold I' 1 M'] :
+  ContMDiff (I.prod I').tangent (I.tangent.prod I'.tangent) n ⇑(equivTangentBundleProd I M I' M')
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTangentBundleNames.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_tangentBundle_modelSpace`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTangentBundleNames.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_tangentBundle_modelSpace_iff`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTangentBundleNames.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_tangentBundle_mk`
+contMDiff_snd_tangentBundle_modelSpace.{u_1, u_2, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] (H : Type u_4) [TopologicalSpace H]
+  (I : ModelWithCorners 𝕜 E H) : ContMDiff I.tangent 𝓘(𝕜, E) n fun p => p.snd
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTangentBundleNames.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_tangentBundle`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTangentBundleNames.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_totalSpace`
+
+exit=1 killed=None peak_rss_kb=4228496 secs=7 run=210-I5XTangentBundleNames

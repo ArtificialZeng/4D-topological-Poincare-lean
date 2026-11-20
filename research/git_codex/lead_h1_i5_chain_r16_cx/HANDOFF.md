@@ -1,3 +1,26 @@
+# LEAD-R16-CX-H1-I5 continuation 3 handoff
+
+## Verified results
+
+- T1 is complete. [PLANAR.md](PLANAR.md) accounts for each use of smooth Schoenflies and the full-rank clauses of the frozen handle interface. [I5XContourLeaf](source/I5XContourLeaf.lean) freezes `innermostContourLeaf`. [I5XContourReduction-001](build/I5XContourReduction-001.json) checks the exact reductions to `I5C.InnermostSubdiskLeaf U`, rank, and `i5GeometryW R`, exit 0.
+- T2 is complete. The Casson, stopped Moise, paired I5, Mathlib, and DifferentialGeometry providers are in [PLANAR.md](PLANAR.md). The accepted Jordan and polygonal Schoenflies modules imported independently. The stopped Moise scope's own numbered receipts attest to its separate PL spanning-disk, complement and Schoenflies builds. The canonical imports of `SmoothSchoenflies`, `SublevelSmoothDisk`, and the complex `Onto` module failed at missing objects.
+- T3 reduces to the exact open `I5X.regularSublevelDiskCarrierLeaf` in [I5XSublevelCarrier](source/I5XSublevelCarrier.lean). A smooth regular contour gives a selected topological disk, a normalized compact scalar sublevel, a smooth surface with regular boundary, and a compact upper band with a positive smooth field. The carrier conclusion only asks for a map smooth near the closed unit disk, injective and immersive on it, that takes its sphere to level zero and its interior into the strict sublevel. The local smooth extension is proved. [I5XCarrierRecognition-001](build/I5XCarrierRecognition-001.json) verifies the equivalence of the carrier statement with `innermostContourLeaf`, exit 0.
+- T4 remains conditional. `I5X.i5GeometryW_of_disk_approximation_and_regularSublevelDiskCarrier R` takes exactly `I5C.TransverseDiskApproximationLeaf U` and `I5X.regularSublevelDiskCarrierLeaf`. [I5XSublevelCarrier-001](build/I5XSublevelCarrier-001.json) checks it, exit 0.
+
+## Scalar provider interface
+
+The actual input is `g z = N.ρ (D.map z) - N.c`, supplied by `paired_contour_input`. The normalization `scalar_contour_as_regular_sublevel` carries the selected region into the hypothesis of the residual. `regular_sublevel_closedCell_input` constructs all further data needed by the alternate, exact `I5X.regularSublevelClosedCellLeaf` interface.
+
+[I5XSublevelClosedCell](source/I5XSublevelClosedCell.lean) turns a smooth embedding of the standard closed cell onto the selected sublevel into the ambient carrier. The extension proof uses the accepted Borel extension and a smooth partition of unity, and checks the derivative at every closed-cell point. [I5XSublevelProvider-001](build/I5XSublevelProvider-001.json) checks the adapter from the Euclidean specialization of `exists_smooth_disk_of_sublevel` and `i5GeometryW_of_disk_approximation_and_regularSublevelClosedCell`, exit 0. The import bridge [I5XSublevelSF6Staged](dev/wip/I5XSublevelSF6Staged.lean) awaits the library object of `SublevelSmoothDisk`.
+
+The lead can stage the smooth planar provider or assign the compact regular sublevel recognition step directly. The current source proof of `exists_smooth_disk_of_sublevel` uses smooth Schoenflies via `Topology.Handle.SphereDisk`. The source import walk counted 70 absent modules for the smooth planar provider and 273 for the general sublevel recognition provider. The former is the smaller staging option; the latter has the scalar-shaped interface. Both counts refer to the canonical I5 environment.
+
+## Audit
+
+[I5XAudit3-001](build/I5XAudit3-001.json) exited 0. The audit checks exact propositions and consumer types, including the actual input producers. It visits 77 I5X modules, 747 roots and 81,786 closure constants. The resulting axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+---
+
 # LEAD-R16-CX-H1-I5 continuation 2 handoff
 
 The exact frozen target is still open. The strongest compiled continuation is

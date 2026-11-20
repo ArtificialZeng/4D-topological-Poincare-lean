@@ -1,5 +1,13 @@
 # LEAD-R16-CX-H1-I5
 
+## Continuation 3
+
+- The strongest checked scalar reduction uses `I5C.TransverseDiskApproximationLeaf U` and `I5X.regularSublevelDiskCarrierLeaf`. [I5XSublevelCarrier](source/I5XSublevelCarrier.lean)
+- The contour leaf and normalized carrier are equivalent. The actual normalized sublevel is a compact smooth surface with boundary and a topological disk identification. A compact upper band and a positive smooth field are produced from its scalar.
+- A smooth closed-cell embedding is the remaining recognition step. The ambient extension and the provider adapter compile. [I5XSublevelProvider](source/I5XSublevelProvider.lean)
+- The canonical environment lacks the relevant smooth provider objects. [PLANAR.md](PLANAR.md) records the independent provider checks and [HANDOFF.md](HANDOFF.md) gives the exact open interface.
+- [I5XAudit3-001](build/I5XAudit3-001.json) exits 0 with the three standard axioms.
+
 ## Continuation 2
 
 - The full exact geometry currently reduces to `I5C.TransverseDiskApproximationLeaf U` and `I5X.smoothPlaneSchoenfliesLeaf` in [I5XPlanarSmoothing](source/I5XPlanarSmoothing.lean).

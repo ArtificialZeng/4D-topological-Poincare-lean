@@ -1,0 +1,16 @@
+Schoenflies.jordan_curve_theorem {C : Set Schoenflies.Plane} (hC : Schoenflies.IsJordanCurve C) :
+  Schoenflies.IsSeparating C
+Schoenflies.squareExtension : Schoenflies.SquareExtension
+DifferentialGeometry.Topology.PlanarJordan.exists_innermost_circle_disk.{u_1} {ι : Type u_1} (s : Finset ι)
+  (hs : s.Nonempty) (e : ι → ↑(Metric.sphere 0 1) → Schoenflies.Plane) (he : ∀ i ∈ s, Topology.IsEmbedding (e i))
+  (hdisjoint : (↑s).Pairwise fun i j => Disjoint (Set.range (e i)) (Set.range (e j))) :
+  ∃ i ∈ s,
+    ∃ F,
+      (∀ (z : ↑(Metric.sphere 0 1)), F ↑z = e i z) ∧
+        ⇑F '' Metric.ball 0 1 = Schoenflies.inside (Set.range (e i)) ∧
+          ⇑F '' Metric.closedBall 0 1 = closure (Schoenflies.inside (Set.range (e i))) ∧
+            ∃ δ,
+              0 < δ ∧ ∀ j ∈ s, j ≠ i → Disjoint (Metric.cthickening δ (⇑F '' Metric.closedBall 0 1)) (Set.range (e j))
+
+exit=0 killed=None peak_rss_kb=2430448 secs=3 run=172-I5XJordanProvider
+
