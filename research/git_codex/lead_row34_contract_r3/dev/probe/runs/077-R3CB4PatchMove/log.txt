@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:39:60: error: unsolved goals
+X : Type u_1
+inst✝ : TopologicalSpace X
+f : C(Plane, X)
+P : B4PatchTrack f
+F : ↑unitInterval × Plane → X := fun p => if hp : p.2 ∈ P.domain then P.localTrack (p.1, ⟨p.2, hp⟩) else f p.2
+read : ↑(Prod.snd ⁻¹' P.domain) → ↑unitInterval × ↑P.domain := fun x => ((↑x).1, ⟨(↑x).2, ⋯⟩)
+hr : Continuous read
+x : ↑(Prod.snd ⁻¹' P.domain)
+⊢ (↑x).2 ∉ P.domain → P.localTrack ((↑x).1, ⟨(↑x).2, ⋯⟩) = f (↑x).2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:45:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:40:21: warning: This simp argument is unused:
+  x.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:65:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:73:10: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PatchMove.lean:93:51: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=1 killed=None peak_rss_kb=4331968 secs=7 run=077-R3CB4PatchMove

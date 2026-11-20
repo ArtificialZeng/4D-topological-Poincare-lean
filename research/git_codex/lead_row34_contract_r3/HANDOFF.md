@@ -23,3 +23,16 @@ The R3 contract is frozen for independent review. The official Lean 4.35.0 recei
 Review the arbitrary branch reparametrizations and whether B7c should carry the root-thinning read or specialize to the actual paste. Review the domain of the A9 auxiliary cap targets before dispatching universal regularization, since the inherited types allow arbitrary regular chart loci. Ratify the R3 sixth conjunct for the later Theorem 5.1 consumer.
 
 Start UTC 21:49:19. Official build and audit status recorded in `PROGRESS.md`.
+
+## Continuation 2 — B4 and B5
+
+The continuation keeps the accepted R3 freeze. `STATEMENT_FREEZE_B4_B5.sha256` binds the two new files containing the open B4a and B5 types. `R3CAudit2-001.json` has official exit 0. The audit traversed 372 owned declarations and 87,937 closure constants with `Quot.sound`, `Classical.choice`, and `propext`. It counts the Lean-generated `sheetCoordinates.eq_1` once, in its first owning module.
+
+- T1 DONE as a Lean theorem. `R3CB4b` proves all three chart targets and `geometricDualNegligibleTarget_holds` via the previously ported B4A reduction. ACTUAL POSITIVE-PORT MOVEDCORES INPUT STILL UNINHABITED BY A COMPILED PRODUCER. The current actual application is VACUOUS PENDING INPUT. The typed zero-port model runs the push-off proof, and separate occupied-sheet and compact-sphere models exercise its local inputs. See `LANE_STATUS_B4B.md`.
+- T2 REDUCED. `R3CB4Moves` proves `lemma31MovesTarget_of_descent` from `B4InitialConfigurationTarget` and `B4WeakWhitneyStepTarget`. The equal-label pair has a proved null loop. Local tracks glue in the actual complement, properness holds at all times, and compact supports compose. The actual controlled Whitney disk, clean arcs and weak passage still need construction. See `LANE_STATUS_B4A.md`.
+- T3 REDUCED. `R3CB5CrossPatch` proves the local signed compact crossing patch, and `R3CB5CrossingTree` checks the signed tree and its pinned atlas model. `R3CB5Neighbourhood` proves the exact exterior comparison and B5 reduction. OPEN `B5MarkedNeighbourhoodTarget`, `B5NeighbourhoodSmoothTarget F` and `B5ExteriorCollarTarget F` for the same chosen family. See `LANE_STATUS_B5.md`.
+- `R3CB4B5Pipeline.theorem41Strong_of_B4B5` assembles the exact Theorem 4.1 conclusion under those leaves and `a9Target`. It is independent of the A9 cap auxiliary domains and B7 root thinning.
+
+The reviewer should check whether the actual moved family supplies positive crossing counts at every port. The literal B5 signed tree is nonterminal exactly under that condition. Review the initial off-boundary and separation geometry before choosing a Whitney step. The present reductions leave these checks explicit.
+
+Continuation started at UTC 22:29:41. Build and audit exit codes are in `PROGRESS.md`.

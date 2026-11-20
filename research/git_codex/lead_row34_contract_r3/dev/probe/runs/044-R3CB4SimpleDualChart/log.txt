@@ -1,0 +1,325 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:73:70: error: unsolved goals
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+z₀ : Plane
+hz₀ : z₀ ∉ doublePoints M a
+U : Set (Complement Q)
+hU : IsOpen U
+hxU : (M.core a) z₀ ∈ U
+x₀ : Complement Q := (M.core a) z₀
+φs : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₀
+w₀ : Plane := ↑φs z₀
+hzreg : z₀ ∈ (M.immersion a).source.regular
+hzs : z₀ ∈ φs.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₀ x₀
+hcd_g : ContDiffAt ℝ ∞ g w₀
+N : Plane →L[ℝ] FourSpace
+eL : FourSpace ≃L[ℝ] FourSpace
+heL : ↑eL = (fderiv ℝ g w₀).coprod N
+F : FourSpace → FourSpace := fun p => g (w₀ + p.1) + N (0 + p.2) - 0
+hcd_N : ContDiffAt ℝ ∞ (fun v => N v) 0
+hF_df :
+  ContDiffAt ℝ ∞ (fun p => g (w₀ + p.1) + N (0 + p.2) - 0) (0, 0) ∧
+    HasFDerivAt (fun p => g (w₀ + p.1) + N (0 + p.2) - 0) ((fderiv ℝ g w₀).coprod (fderiv ℝ (fun v => N v) 0)) (0, 0)
+hf_F : HasFDerivAt F ↑eL (0, 0)
+hF0 : F (0, 0) = ↑c ↑↑x₀
+r : ℝ
+hr : 0 < r
+Φ₀ : ↑(ball 0 r ×ˢ ball 0 r) → Complement Q
+hΦ₀_emb : IsOpenEmbedding Φ₀
+hΦ₀_U : range Φ₀ ⊆ U ∩ (otherCores M a)ᶜ
+hΦ₀_val : ∀ (k : ↑(ball 0 r ×ˢ ball 0 r)), ↑↑(Φ₀ k) = ↑(E.charts.chart ↑↑x₀).symm (F ↑k)
+hsrc_open : IsOpen (φs.target ∩ ↑φs.symm ⁻¹' ((doublePoints M a)ᶜ ∩ (fun z => ↑↑((M.core a) z)) ⁻¹' c.source))
+r_s : ℝ
+hr_s : r_s > 0
+hball_s : ball w₀ r_s ⊆ φs.target ∩ ↑φs.symm ⁻¹' ((doublePoints M a)ᶜ ∩ (fun z => ↑↑((M.core a) z)) ⁻¹' c.source)
+r₀ : ℝ := min r r_s
+hr₀ : 0 < r₀
+hV_open : IsOpen (↑φs.symm '' ball w₀ r₀)
+hK_cl : IsClosed (⇑(M.core a) '' (↑φs.symm '' ball w₀ r₀)ᶜ)
+hx_notK : x₀ ∉ ⇑(M.core a) '' (↑φs.symm '' ball w₀ r₀)ᶜ
+u : Plane
+hu : u ∈ ball 0 r₀
+hwu : w₀ + u ∈ ball w₀ r₀
+⊢ ↑((coreAmbient E).charts.chart ((coreAmbient E).into x₀))
+      ((coreAmbient E).into ((M.core a) (↑((M.immersion a).source.chart z₀).symm (w₀ + u)))) =
+    ↑c ↑↑((M.core a) (↑φs.symm (w₀ + u)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:149:5: error(lean.unknownIdentifier): Unknown identifier `intersectionDerivative`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:157:6: error: 'change' tactic failed, pattern
+  (fderiv ℝ g_c w_c) ↑u + (fderiv ℝ g_d w_d) ↑v = e_dc (↑v, ↑u)
+is not definitionally equal to target
+  (((fderiv ℝ g_c w_c).coprod (fderiv ℝ g_d w_d) ∘SL ContinuousLinearMap.inl ℝ Plane Plane) { re := u, im := v }).1 =
+    ((↑eL ∘SL ContinuousLinearMap.inl ℝ Plane Plane) { re := u, im := v }).1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:179:77: error: invalid `▸` notation, expected result type of cast is 
+  x_d ∈ (Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a) ⁻¹' c.source
+however, the equality 
+  hinc
+of type 
+  (M.dual a) x_d = x₀
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:198:71: error: unsolved goals
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+x_d : CylinderSphere := (M.geometric a).first
+z₀ : Plane := (M.geometric a).second
+x₀ : Complement Q := (M.core a) z₀
+hinc : (M.dual a) x_d = x₀
+hreg_d : x_d ∈ (M.dual_immersion a).source.regular
+hreg_c : z₀ ∈ (M.immersion a).source.regular
+φ_d : OpenPartialHomeomorph CylinderSphere Plane := (M.dual_immersion a).source.chart x_d
+φ_c : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₀
+w_d : Plane := ↑φ_d x_d
+w_c : Plane := ↑φ_c z₀
+hxds : x_d ∈ φ_d.source
+hzcs : z₀ ∈ φ_c.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g_d : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.dual_immersion a).source (M.dual a) x_d ((M.dual a) x_d)
+g_c : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₀ ((M.dual a) x_d)
+hcd_d : ContDiffAt ℝ ∞ g_d w_d
+hcd_c : ContDiffAt ℝ ∞ g_c w_c
+e_dc : FourSpace ≃L[ℝ] FourSpace
+he_dc : ↑e_dc = sorry
+eL : FourSpace ≃L[ℝ] FourSpace := (ContinuousLinearEquiv.prodComm ℝ Plane Plane).trans e_dc
+F : FourSpace → FourSpace := fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀
+hF_df :
+  ContDiffAt ℝ ∞ (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) (0, 0) ∧
+    HasFDerivAt (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) ((fderiv ℝ g_c w_c).coprod (fderiv ℝ g_d w_d))
+      (0, 0)
+hf_F : HasFDerivAt F ↑eL (0, 0)
+hgd_0 : g_d w_d = ↑c ↑↑x₀
+hgc_0 : g_c w_c = ↑c ↑↑x₀
+hF0 : F (0, 0) = ↑c ↑↑x₀
+r : ℝ
+hr : 0 < r
+Φ₀ : ↑(ball 0 r ×ˢ ball 0 r) → Complement Q
+hΦ₀_emb : IsOpenEmbedding Φ₀
+hΦ₀_U : range Φ₀ ⊆ (otherCores M a)ᶜ
+hΦ₀_val : ∀ (k : ↑(ball 0 r ×ˢ ball 0 r)), ↑↑(Φ₀ k) = ↑(E.charts.chart ↑↑x₀).symm (F ↑k)
+rc : ℝ
+hrc : rc > 0
+hbc : ball w_c rc ⊆ φ_c.symm.source ∩ ↑φ_c.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a) ⁻¹' c.source
+rd : ℝ
+hrd : rd > 0
+hbd : ball w_d rd ⊆ φ_d.symm.source ∩ ↑φ_d.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a) ⁻¹' c.source
+r₀ : ℝ := min r (min rc rd)
+hr₀ : 0 < r₀
+hr₀_r : r₀ ≤ r
+hr₀_c : r₀ ≤ rc
+hr₀_d : r₀ ≤ rd
+hVc_open : IsOpen (↑φ_c.symm '' ball w_c r₀)
+hK_cl : IsClosed (⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ)
+hx_notK : x₀ ∉ ⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ
+u : Plane
+hu : u ∈ ball 0 r₀
+hwu : w_c + u ∈ ball w_c rc
+⊢ ↑((coreAmbient E).charts.chart ((coreAmbient E).into x₀))
+      ((coreAmbient E).into ((M.core a) (↑((M.immersion a).source.chart z₀).symm (w_c + u)))) =
+    ↑c ↑↑((M.core a) (↑φ_c.symm (w_c + u)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:199:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.symm (↑c (((Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a)) (↑φ_c.symm (w_c + u))))
+in the target expression
+  ↑(E.charts.chart ↑↑x₀).symm (↑c ↑↑((M.core a) (↑φ_c.symm (w_c + u)))) = ↑↑((M.core a) (↑φ_c.symm (w_c + u)))
+
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+x_d : CylinderSphere := (M.geometric a).first
+z₀ : Plane := (M.geometric a).second
+x₀ : Complement Q := (M.core a) z₀
+hinc : (M.dual a) x_d = x₀
+hreg_d : x_d ∈ (M.dual_immersion a).source.regular
+hreg_c : z₀ ∈ (M.immersion a).source.regular
+φ_d : OpenPartialHomeomorph CylinderSphere Plane := (M.dual_immersion a).source.chart x_d
+φ_c : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₀
+w_d : Plane := ↑φ_d x_d
+w_c : Plane := ↑φ_c z₀
+hxds : x_d ∈ φ_d.source
+hzcs : z₀ ∈ φ_c.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g_d : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.dual_immersion a).source (M.dual a) x_d ((M.dual a) x_d)
+g_c : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₀ ((M.dual a) x_d)
+hcd_d : ContDiffAt ℝ ∞ g_d w_d
+hcd_c : ContDiffAt ℝ ∞ g_c w_c
+e_dc : FourSpace ≃L[ℝ] FourSpace
+he_dc : ↑e_dc = sorry
+eL : FourSpace ≃L[ℝ] FourSpace := (ContinuousLinearEquiv.prodComm ℝ Plane Plane).trans e_dc
+F : FourSpace → FourSpace := fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀
+hF_df :
+  ContDiffAt ℝ ∞ (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) (0, 0) ∧
+    HasFDerivAt (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) ((fderiv ℝ g_c w_c).coprod (fderiv ℝ g_d w_d))
+      (0, 0)
+hf_F : HasFDerivAt F ↑eL (0, 0)
+hgd_0 : g_d w_d = ↑c ↑↑x₀
+hgc_0 : g_c w_c = ↑c ↑↑x₀
+hF0 : F (0, 0) = ↑c ↑↑x₀
+r : ℝ
+hr : 0 < r
+Φ₀ : ↑(ball 0 r ×ˢ ball 0 r) → Complement Q
+hΦ₀_emb : IsOpenEmbedding Φ₀
+hΦ₀_U : range Φ₀ ⊆ (otherCores M a)ᶜ
+hΦ₀_val : ∀ (k : ↑(ball 0 r ×ˢ ball 0 r)), ↑↑(Φ₀ k) = ↑(E.charts.chart ↑↑x₀).symm (F ↑k)
+rc : ℝ
+hrc : rc > 0
+hbc : ball w_c rc ⊆ φ_c.symm.source ∩ ↑φ_c.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a) ⁻¹' c.source
+rd : ℝ
+hrd : rd > 0
+hbd : ball w_d rd ⊆ φ_d.symm.source ∩ ↑φ_d.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a) ⁻¹' c.source
+r₀ : ℝ := min r (min rc rd)
+hr₀ : 0 < r₀
+hr₀_r : r₀ ≤ r
+hr₀_c : r₀ ≤ rc
+hr₀_d : r₀ ≤ rd
+hVc_open : IsOpen (↑φ_c.symm '' ball w_c r₀)
+hK_cl : IsClosed (⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ)
+hx_notK : x₀ ∉ ⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ
+u : Plane
+hu : u ∈ ball 0 r₀
+hwu : w_c + u ∈ ball w_c rc
+hFu : F (u, 0) = ↑c ↑↑((M.core a) (↑φ_c.symm (w_c + u)))
+⊢ ↑(E.charts.chart ↑↑x₀).symm (↑c ↑↑((M.core a) (↑φ_c.symm (w_c + u)))) = ↑↑((M.core a) (↑φ_c.symm (w_c + u)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:204:71: error: unsolved goals
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+x_d : CylinderSphere := (M.geometric a).first
+z₀ : Plane := (M.geometric a).second
+x₀ : Complement Q := (M.core a) z₀
+hinc : (M.dual a) x_d = x₀
+hreg_d : x_d ∈ (M.dual_immersion a).source.regular
+hreg_c : z₀ ∈ (M.immersion a).source.regular
+φ_d : OpenPartialHomeomorph CylinderSphere Plane := (M.dual_immersion a).source.chart x_d
+φ_c : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₀
+w_d : Plane := ↑φ_d x_d
+w_c : Plane := ↑φ_c z₀
+hxds : x_d ∈ φ_d.source
+hzcs : z₀ ∈ φ_c.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g_d : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.dual_immersion a).source (M.dual a) x_d ((M.dual a) x_d)
+g_c : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₀ ((M.dual a) x_d)
+hcd_d : ContDiffAt ℝ ∞ g_d w_d
+hcd_c : ContDiffAt ℝ ∞ g_c w_c
+e_dc : FourSpace ≃L[ℝ] FourSpace
+he_dc : ↑e_dc = sorry
+eL : FourSpace ≃L[ℝ] FourSpace := (ContinuousLinearEquiv.prodComm ℝ Plane Plane).trans e_dc
+F : FourSpace → FourSpace := fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀
+hF_df :
+  ContDiffAt ℝ ∞ (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) (0, 0) ∧
+    HasFDerivAt (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) ((fderiv ℝ g_c w_c).coprod (fderiv ℝ g_d w_d))
+      (0, 0)
+hf_F : HasFDerivAt F ↑eL (0, 0)
+hgd_0 : g_d w_d = ↑c ↑↑x₀
+hgc_0 : g_c w_c = ↑c ↑↑x₀
+hF0 : F (0, 0) = ↑c ↑↑x₀
+r : ℝ
+hr : 0 < r
+Φ₀ : ↑(ball 0 r ×ˢ ball 0 r) → Complement Q
+hΦ₀_emb : IsOpenEmbedding Φ₀
+hΦ₀_U : range Φ₀ ⊆ (otherCores M a)ᶜ
+hΦ₀_val : ∀ (k : ↑(ball 0 r ×ˢ ball 0 r)), ↑↑(Φ₀ k) = ↑(E.charts.chart ↑↑x₀).symm (F ↑k)
+rc : ℝ
+hrc : rc > 0
+hbc : ball w_c rc ⊆ φ_c.symm.source ∩ ↑φ_c.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a) ⁻¹' c.source
+rd : ℝ
+hrd : rd > 0
+hbd : ball w_d rd ⊆ φ_d.symm.source ∩ ↑φ_d.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a) ⁻¹' c.source
+r₀ : ℝ := min r (min rc rd)
+hr₀ : 0 < r₀
+hr₀_r : r₀ ≤ r
+hr₀_c : r₀ ≤ rc
+hr₀_d : r₀ ≤ rd
+hVc_open : IsOpen (↑φ_c.symm '' ball w_c r₀)
+hK_cl : IsClosed (⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ)
+hx_notK : x₀ ∉ ⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ
+hΦ₀_u0 : ∀ (u : Plane) (hu : u ∈ ball 0 r₀), Φ₀ ⟨(u, 0), ⋯⟩ = (M.core a) (↑φ_c.symm (w_c + u))
+v : Plane
+hv : v ∈ ball 0 r₀
+hwv : w_d + v ∈ ball w_d rd
+⊢ ↑((coreAmbient E).charts.chart ((coreAmbient E).into x₀))
+      ((coreAmbient E).into ((M.dual a) (↑((M.dual_immersion a).source.chart x_d).symm (w_d + v)))) =
+    ↑c ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:205:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.symm (↑c (((Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a)) (↑φ_d.symm (w_d + v))))
+in the target expression
+  ↑(E.charts.chart ↑↑x₀).symm (↑c ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))) = ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))
+
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+x_d : CylinderSphere := (M.geometric a).first
+z₀ : Plane := (M.geometric a).second
+x₀ : Complement Q := (M.core a) z₀
+hinc : (M.dual a) x_d = x₀
+hreg_d : x_d ∈ (M.dual_immersion a).source.regular
+hreg_c : z₀ ∈ (M.immersion a).source.regular
+φ_d : OpenPartialHomeomorph CylinderSphere Plane := (M.dual_immersion a).source.chart x_d
+φ_c : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₀
+w_d : Plane := ↑φ_d x_d
+w_c : Plane := ↑φ_c z₀
+hxds : x_d ∈ φ_d.source
+hzcs : z₀ ∈ φ_c.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g_d : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.dual_immersion a).source (M.dual a) x_d ((M.dual a) x_d)
+g_c : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₀ ((M.dual a) x_d)
+hcd_d : ContDiffAt ℝ ∞ g_d w_d
+hcd_c : ContDiffAt ℝ ∞ g_c w_c
+e_dc : FourSpace ≃L[ℝ] FourSpace
+he_dc : ↑e_dc = sorry
+eL : FourSpace ≃L[ℝ] FourSpace := (ContinuousLinearEquiv.prodComm ℝ Plane Plane).trans e_dc
+F : FourSpace → FourSpace := fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀
+hF_df :
+  ContDiffAt ℝ ∞ (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) (0, 0) ∧
+    HasFDerivAt (fun p => g_c (w_c + p.1) + g_d (w_d + p.2) - ↑c ↑↑x₀) ((fderiv ℝ g_c w_c).coprod (fderiv ℝ g_d w_d))
+      (0, 0)
+hf_F : HasFDerivAt F ↑eL (0, 0)
+hgd_0 : g_d w_d = ↑c ↑↑x₀
+hgc_0 : g_c w_c = ↑c ↑↑x₀
+hF0 : F (0, 0) = ↑c ↑↑x₀
+r : ℝ
+hr : 0 < r
+Φ₀ : ↑(ball 0 r ×ˢ ball 0 r) → Complement Q
+hΦ₀_emb : IsOpenEmbedding Φ₀
+hΦ₀_U : range Φ₀ ⊆ (otherCores M a)ᶜ
+hΦ₀_val : ∀ (k : ↑(ball 0 r ×ˢ ball 0 r)), ↑↑(Φ₀ k) = ↑(E.charts.chart ↑↑x₀).symm (F ↑k)
+rc : ℝ
+hrc : rc > 0
+hbc : ball w_c rc ⊆ φ_c.symm.source ∩ ↑φ_c.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a) ⁻¹' c.source
+rd : ℝ
+hrd : rd > 0
+hbd : ball w_d rd ⊆ φ_d.symm.source ∩ ↑φ_d.symm ⁻¹' (Subtype.val ∘ Subtype.val) ∘ ⇑(M.dual a) ⁻¹' c.source
+r₀ : ℝ := min r (min rc rd)
+hr₀ : 0 < r₀
+hr₀_r : r₀ ≤ r
+hr₀_c : r₀ ≤ rc
+hr₀_d : r₀ ≤ rd
+hVc_open : IsOpen (↑φ_c.symm '' ball w_c r₀)
+hK_cl : IsClosed (⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ)
+hx_notK : x₀ ∉ ⇑(M.core a) '' (↑φ_c.symm '' ball w_c r₀)ᶜ
+hΦ₀_u0 : ∀ (u : Plane) (hu : u ∈ ball 0 r₀), Φ₀ ⟨(u, 0), ⋯⟩ = (M.core a) (↑φ_c.symm (w_c + u))
+v : Plane
+hv : v ∈ ball 0 r₀
+hwv : w_d + v ∈ ball w_d rd
+hFv : F (0, v) = ↑c ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))
+⊢ ↑(E.charts.chart ↑↑x₀).symm (↑c ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))) = ↑↑((M.dual a) (↑φ_d.symm (w_d + v)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4SimpleDualChart.lean:250:50: error: Application type mismatch: The argument
+  h
+has type
+  (↑k).2 ∈ {0}
+but is expected to have type
+  (↑?m.2362).2 = (↑?m.2362).2
+in the application
+  Prod.ext rfl h
+
+exit=1 killed=None peak_rss_kb=4152704 secs=9 run=044-R3CB4SimpleDualChart

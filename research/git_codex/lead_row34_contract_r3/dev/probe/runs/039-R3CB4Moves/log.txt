@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:85:11: error: Tactic `unfold` failed to unfold `intersectionSign` in
+  (if a = b then 1 else 0) < Fintype.card (Fin (S.intersections a b).count)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:90:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  (if a = b then 1 else 0) < (S.intersections a b).count
+but is expected to have type
+  intersectionSign (S.dual_immersion a) (S.immersion b) ((S.intersections a b).first x✝)
+        ((S.intersections a b).second x✝) =
+      1 ∨
+    intersectionSign (S.dual_immersion a) (S.immersion b) ((S.intersections a b).first x✝)
+        ((S.intersections a b).second x✝) =
+      -1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:95:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:104:60: error: Type mismatch: After simplification, term
+  hgt
+ has type
+  1 < (S.intersections a a).count
+but is expected to have type
+  (if ?m.77 hgt = ?m.78 hgt then 1 else 0) < (S.intersections (?m.77 hgt) (?m.78 hgt)).count
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:108:60: error: Type mismatch: After simplification, term
+  hgt
+ has type
+  0 < (S.intersections a b).count
+but is expected to have type
+  (if ?m.116 hgt = ?m.117 hgt then 1 else 0) < (S.intersections (?m.116 hgt) (?m.117 hgt)).count
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:114:32: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:119:70: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 0
+  b - c ≥ 1
+where
+ b := ↑P.count
+ c := ↑↑i
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4Moves.lean:148:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑i < _a
+Error: Application type mismatch: The argument
+  i
+has type
+  Fin (S.intersections a b).count
+but is expected to have type
+  Fin _a
+in the application
+  ↑i
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Q : LevelTree
+E : Row3Geometry Q
+S : B4Configuration E
+h : ¬S.HasExcessPair
+H : (a : PortIndex Q 1) → SupportedCoreHomotopy (E.core a) (S.core a)
+a b : PortIndex Q 1
+hab : a ≠ b
+x : CylinderSphere
+y : Plane
+hy : (S.core b) y = (S.dual a) x
+i : Fin (S.intersections a b).count
+left✝ : (S.intersections a b).first i = x ∧ (S.intersections a b).second i = y
+right✝ :
+  ∀ (y_1 : Fin (S.intersections a b).count),
+    (fun i => (S.intersections a b).first i = x ∧ (S.intersections a b).second i = y) y_1 → y_1 = i
+hi : ↑i < (S.intersections a b).count
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4417760 secs=16 run=039-R3CB4Moves

@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PairSelection.lean:16:52: error: unsolved goals
+ι : Type u_1
+G : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq G
+label : ι → G
+sign : ι → ℤ
+g : G
+⊢ (∑ x, if g = label x then sign x else 0) = ∑ c, (Finsupp.single (label c) (sign c)) g
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PairSelection.lean:27:86: error: unsolved goals
+ι : Type u_1
+G : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq G
+label : ι → G
+sign : ι → ℤ
+hsgn : ∀ (i : ι), sign i = 1 ∨ sign i = -1
+g₀ : G
+k : ℕ
+h : ∑ i, MonoidAlgebra.single (label i) (sign i) = MonoidAlgebra.single g₀ ↑k
+hn : k < Fintype.card ι
+g : G
+⊢ (if g₀ = g then ↑k else 0) = (Finsupp.single g₀ ↑k) g
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PairSelection.lean:61:89: error: unsolved goals
+ι : Type u_1
+G : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq G
+label : ι → G
+sign : ι → ℤ
+hsgn : ∀ (i : ι), sign i = 1 ∨ sign i = -1
+g₀ : G
+k : ℕ
+h : ∑ i, MonoidAlgebra.single (label i) (sign i) = MonoidAlgebra.single g₀ ↑k
+hn : k < Fintype.card ι
+hc : ∀ (g : G), (∑ i, if label i = g then sign i else 0) = if g₀ = g then ↑k else 0
+hpair : ¬HasCancellingPair label sign
+hpos : ∀ (i : ι), sign i = 1
+i : ι
+hne : ¬label i = g₀
+hnonneg : ∀ (j : ι), 0 ≤ if label j = label i then sign j else 0
+hsle : (∑ i_1 ∈ {i}, if label i_1 = label i then sign i_1 else 0) ≤ ∑ i_1, if label i_1 = label i then sign i_1 else 0
+⊢ {x ∈ {i} | label x = label i}.card = 1
+
+exit=1 killed=None peak_rss_kb=4049840 secs=8 run=034-R3CB4PairSelection
