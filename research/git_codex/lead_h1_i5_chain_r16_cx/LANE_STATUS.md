@@ -1,0 +1,8 @@
+# LEAD-R16-CX-H1-I5
+
+- T1 recorded in [CHAIN.md](CHAIN.md). The root is the literal frozen `i5GeometryW R`, consumed by `improveTargets_of_geometry`.
+- T2 official exit 0 for `I5XStatements-001` and `I5XReduction-001`. `i5GeometryW_of_leaves` uses a uniform one-level margin and a single fixed upper band throughout the adaptive program.
+- T3 official exit 0 for compact-frontier finite generation, finite interior loop collection, ambient end control, uncut disk signed site construction, rank-one trade, transport of `Inv1–3`, the frontier and tail π₁ reductions, interior continuous filling, and the parity-`H₂` reduction. See [CHAIN.md](CHAIN.md) for the exact discharged and remaining propositions.
+- Strongest audited reduction is `i5GeometryW_of_disk_trade_leaves` in `I5XAssembly-002`. `I5XAudit-003` validates the exact types and standard-axiom closure.
+- `I5XRegularGerms-001` verifies surviving transversality for the actual new defining function. The larger rank integration drafts are in [dev/wip](dev/wip). The latest uncut-family probe reached the 240-second watchdog.
+- The frozen theorem `i5GeometryW R` remains open. In particular, the cost-at-least-two trade still needs a replacement family following every allowed result, and global relative general position still needs an embedded transverse marked disk family from the continuous fillings.

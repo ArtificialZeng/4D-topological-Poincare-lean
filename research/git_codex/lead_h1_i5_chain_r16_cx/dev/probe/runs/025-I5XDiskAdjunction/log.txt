@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskAdjunction.lean:54:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    FundamentalGroup.map _a x =
+      (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+Error: Application type mismatch: The argument
+  (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+has type
+  FundamentalGroup (↑A) x →* FundamentalGroup (↑T) ((inc C T hCT) ((inc A C hAC) x))
+but is expected to have type
+  FundamentalGroup (↑A) x →* FundamentalGroup (↑T) (_a x)
+in the application
+  FundamentalGroup.map _a x =
+    (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Z : Type
+inst✝ : TopologicalSpace Z
+A C T : Set Z
+hAC : A ⊆ C
+hCT : C ⊆ T
+x : ↑A
+he : inc A T ⋯ = (inc C T hCT).comp (inc A C hAC)
+⊢ FundamentalGroup.map (inc A T ⋯) x =
+    (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+  has type
+    @MonoidHom (FundamentalGroup (↑A) x) (FundamentalGroup (↑T) ((inc C T hCT) ((inc A C hAC) x)))
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  but is expected to have type
+    @MonoidHom (FundamentalGroup (↑A) x) (FundamentalGroup (↑T) ((inc A T ⋯) x))
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  in the application
+    FundamentalGroup.map (inc A T ⋯) x =
+      (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskAdjunction.lean:76:34: error: unsolved goals
+case hAC
+Z : Type
+inst✝ : TopologicalSpace Z
+A C T : Set Z
+hAC : A ⊆ C
+hCT : C ⊆ T
+hA : Pi1Iso A C hAC
+hC : Pi1Iso C T hCT
+hs : pi1Surj A C hAC
+ht : pi1Surj A T ⋯
+x : ↑A
+⊢ A ⊆ C
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskAdjunction.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FundamentalGroup.map (inc A C hAC) x) q
+in the target expression
+  q ∈ ((FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)).ker
+
+case mpr
+Z : Type
+inst✝ : TopologicalSpace Z
+A C T : Set Z
+hAC : A ⊆ C
+hCT : C ⊆ T
+hC : Pi1Iso C T hCT
+x : ↑A
+q : FundamentalGroup (↑A) x
+h : (FundamentalGroup.map (inc A C hAC) x) q = 1
+⊢ q ∈ ((FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)).ker
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)
+  has type
+    @MonoidHom (FundamentalGroup (↑A) x) (FundamentalGroup (↑T) ((inc C T hCT) ((inc A C hAC) x)))
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  but is expected to have type
+    @MonoidHom (FundamentalGroup (↑A) x) (FundamentalGroup (↑T) ((inc A T ⋯) x))
+      (CategoryTheory.End.group { as := x }).toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  in the application
+    ((FundamentalGroup.map (inc C T hCT) ((inc A C hAC) x)).comp (FundamentalGroup.map (inc A C hAC) x)).ker
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskAdjunction.lean:89:32: warning: This simp argument is unused:
+  MonoidHom.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [MonoidHom.mem_ker]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskAdjunction.lean:116:64: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+h2 : twoDiskAdjunctionTarget
+h3 : threeDiskAdjunctionTarget
+B X : Set ↑(W U)
+N : NeatFrontier U X
+mode : Mode
+M : TradeMove B X N mode
+Res : M.Result
+T : Set ↑(W U) := trace mode X Res.tail
+f : Disk 2 → ↑(W U) := M.core.core
+g : CocoreR2 Res.tail T M.support Placement.interior 2 := Res.cocore 0
+K₂ : Set ↑(W U) := frontier X ∪ f '' closedBall 0 1
+K₃ : Set ↑(W U) := frontier Res.tail ∪ g.map '' closedBall 0 1
+⊢ ⋃ i, M.core.core '' closedBall 0 1 = (fun a => M.core.core a) '' closedBall 0 1
+
+exit=1 killed=None peak_rss_kb=4279008 secs=44 run=025-I5XDiskAdjunction

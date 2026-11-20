@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTailAdjunction.lean:24:19: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTailAdjunction.lean:25:81: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTailAdjunction.lean:61:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (0, y)
+in the target expression
+  { toFun := F, continuous_toFun := hFc } (0, y) = y
+
+case neg
+Z : Type
+inst✝ : TopologicalSpace Z
+A Y D : Set Z
+hA : IsClosed[inst✝] A
+hY : IsClosed[inst✝] Y
+hAY : A ⊆ Y
+T : Set Z := Y \ interior A
+hD : frontier A ∪ D ⊆ Y \ interior A
+H : C(↑unitInterval × ↑(Y \ interior A), ↑(Y \ interior A))
+hzero : ∀ (x : ↑(Y \ interior A)), H (0, x) = x
+hone : ∀ (x : ↑(Y \ interior A)), ↑(H (1, x)) ∈ frontier A ∪ D
+hfix : ∀ (t : ↑unitInterval) (x : ↑(Y \ interior A)), ↑x ∈ frontier A ∪ D → H (t, x) = x
+j : C(↑T, ↑Y) := inc T Y ⋯
+hstay : A ∪ D ⊆ Y
+Zl : Set (↑unitInterval × ↑Y) := {z | ↑z.2 ∈ A}
+Zr : Set (↑unitInterval × ↑Y) := {z | ↑z.2 ∈ T}
+hl : IsClosed[instTopologicalSpaceProd] Zl
+hr : IsClosed[instTopologicalSpaceProd] Zr
+hcover : Zl ∪ Zr = univ
+F : ↑unitInterval × ↑Y → ↑Y := fun z => if h : ↑z.2 ∈ A then z.2 else j (H (z.1, ⟨↑z.2, ⋯⟩))
+hFl : ∀ (z : ↑unitInterval × ↑Y), ↑z.2 ∈ A → F z = z.2
+hFr : ∀ (z : ↑unitInterval × ↑Y) (hz : ↑z.2 ∈ T), F z = j (H (z.1, ⟨↑z.2, hz⟩))
+hFlc : ContinuousOn F Zl
+hFrc : ContinuousOn F Zr
+hFc : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] F
+y : ↑Y
+ha : ↑y ∉ A
+ht : ↑y ∈ T
+⊢ { toFun := F, continuous_toFun := hFc } (0, y) = y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTailAdjunction.lean:103:6: error: Type mismatch: After simplification, term
+  Res.retract_core
+ has type
+  @StratRetract P inst✝³ U (trace Mode.attach X Res.tail) (frontier X ∪ ⋃ i, (M.sites i).disk)
+but is expected to have type
+  @StratRetract P inst✝³ U (Res.tail \ interior X) (frontier X ∪ ⋃ i, (M.sites i).disk)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XTailAdjunction.lean:129:6: error: Type mismatch: After simplification, term
+  Res.retract_cocore
+ has type
+  @StratRetract P inst✝³ U (trace Mode.subtract X Res.tail) (frontier Res.tail ∪ ⋃ i, (Res.cocore i).set)
+but is expected to have type
+  @StratRetract P inst✝³ U (X \ interior Res.tail) (frontier Res.tail ∪ ⋃ i, (Res.cocore i).set)
+
+exit=1 killed=None peak_rss_kb=4280480 secs=41 run=031-I5XTailAdjunction
