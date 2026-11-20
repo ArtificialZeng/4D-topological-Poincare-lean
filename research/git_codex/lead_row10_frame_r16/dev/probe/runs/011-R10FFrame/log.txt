@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FFrame.lean:71:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.nu ↑?u
+in the target expression
+  C.nu.toEquiv ↑u ∈ IdealHandleModel.protectedCollar
+
+case refine_2
+N : Type
+inst✝¹ : TopologicalSpace N
+Q T : LevelTree
+F : FramedTower N Q
+D : SBDefiningData T
+O : OrderedAssociation T
+Y : Type
+inst✝ : MetricSpace Y
+M : MeetingR4 O D Y
+P : OpenCassonPlacement F ↑D.Retained
+C : FullCollarBinding M P
+h :
+  IsProperMap ⇑M.qA ∧
+    IdealWholeModel.MajorantNearHomeomorphismRel (⇑M.qA) IdealHandleModel.protectedCollar ∧
+      ∀ (C : Type) (i : C → IdealHandleModel.Handle),
+        range i ⊆ IdealHandleModel.protectedCollar → ∃ a, ∀ (c : C), a (i c) = M.qA (i c)
+η : OpenHandle Q → ℝ
+hη : Continuous η
+hpos : ∀ (z : OpenHandle Q), 0 < η z
+a : IdealHandleModel.Handle ≃ₜ Y
+hclose : ∀ (x : IdealHandleModel.Handle), dist (M.qA x) (a x) < (η ∘ ⇑C.nu.symm) x
+hfix : ∀ x ∈ IdealHandleModel.protectedCollar, a x = M.qA x
+u : { x // x ∈ OpenCollar Q F.cut }
+⊢ C.nu.toEquiv ↑u ∈ IdealHandleModel.protectedCollar
+
+exit=1 killed=None peak_rss_kb=4558832 secs=24 run=011-R10FFrame

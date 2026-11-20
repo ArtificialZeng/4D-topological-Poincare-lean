@@ -1,0 +1,61 @@
+Poincare4D.Consumers.TowerIn.self (T : LevelTree) (m : ℕ) : Consumers.TowerIn (Stage T m) T m
+Topology.IsEmbedding.of_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : Continuous f) (hg : Continuous g)
+  (hgf : IsEmbedding (g ∘ f)) : IsEmbedding f
+Topology.IsEmbedding.of_comp_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) :
+  IsEmbedding (g ∘ f) ↔ IsEmbedding f
+Topology.IsEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsEmbedding f) (hg : IsEmbedding g) : IsEmbedding (Prod.map f g)
+Topology.IsEmbedding.subtypeVal.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : IsEmbedding Subtype.val
+Topology.IsEmbedding.homeomorphImage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : IsEmbedding f) (s : Set X) : ↑s ≃ₜ ↑(f '' s)
+Topology.IsEmbedding.continuous_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) :
+  Continuous f ↔ Continuous (g ∘ f)
+Topology.IsEmbedding.metrizableSpace.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  [MetrizableSpace Y] {f : X → Y} (hf : IsEmbedding f) : MetrizableSpace X
+Topology.IsClosedEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsClosedEmbedding f) (hg : IsClosedEmbedding g) : IsClosedEmbedding (Prod.map f g)
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : IsClosedEmbedding f
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `isClosedEmbedding_const`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `isClosedEmbedding_prodMk_left`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:19:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.of_leftInverse_continuous`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Continuous.isEmbedding`
+Poincare4D.ThreadingContract.rootOpenIn (Q : LevelTree) : C(CoreCassonTarget.OpenAttachingRegion Q, Stage Q 5)
+Poincare4D.FiniteBranchingPlumbingTower.instT2SpaceStage (T : LevelTree) (d : ℕ) : T2Space (Stage T d)
+Poincare4D.FiniteBranchingPlumbingTower.step (T : LevelTree) (d : ℕ) : C(Stage T d, Stage T (d + 1))
+Poincare4D.FiniteKinkPorts.outerRadius_pos (n : ℕ) : 0 < FiniteKinkPorts.outerRadius n
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:25:7: error(lean.unknownIdentifier): Unknown identifier `GlobalSelfPlumbing.normalRadius_pos`
+Complex.norm_real (r : ℝ) : ‖↑r‖ = ‖r‖
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:27:7: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_sphere_zero_iff_norm`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FNames.lean:28:7: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_closedBall_zero_iff`
+Poincare4D.IdealDesign.idealDiskFamily_holds : IdealDesign.idealDiskFamilyTarget
+Poincare4D.H1.Handle.H1F.anchoredOriginalRealization {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) :
+  OriginalCountableMorseDecomposition.OriginalRealization U
+Poincare4D.H2R5PortBridge.PlacementInput {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : Opens P}
+  {R : OriginalCountableMorseDecomposition.OriginalRealization U} {S₀ S₁ : Set ↑(Section10Skeleton.W U)} {Q : LevelTree}
+  (J : H2R5Port.ThreadingRequestR3 R S₀ S₁ Q) : Type
+Poincare4D.BetaCappedLayers.stereo_band_layer (F : C(↑DiagramSphere, ↑DiagramSphere)) (hs : Function.Surjective ⇑F)
+  (hn : ∀ (δ : ℝ), 0 < δ → (LargeFiberValues (⇑F) δ).Finite) (hND : IsNowhereDense (SingularValues ⇑F))
+  (C : Set ↑DiagramSphere) (hC : IsClosed C) (hreg : Disjoint C (SingularValues ⇑F)) (p : ↑DiagramSphere) (hp : p ∈ C)
+  (a b : ℝ) (hab : a < b) (hb : 0 ≤ b)
+  (hwall : ∀ y ∈ SingularValues ⇑F, ‖↑(BetaCappedLayers.stereo p) y‖ ≠ a ∧ ‖↑(BetaCappedLayers.stereo p) y‖ ≠ b) :
+  Nonempty
+    (BetaLocalization.CappedLayer F (BetaCappedLayers.piece p (BetaCappedLayers.closedShell a b)) ∅
+      (⇑F ⁻¹' (C ∪ BetaCappedLayers.walls p a b)))
+Poincare4D.IdealHandleModel.IsHandleAlphaQuotient (P : List Bool → Set (List IdealDesign.Step))
+  (θ : List Bool → List IdealDesign.Step → ℝ × ℝ → ℝ) {Y : Type} [TopologicalSpace Y]
+  (q : IdealHandleModel.Handle → Y) : Prop
+Poincare4D.PlacementContractR4.retainedGeometryR4_explicit {T : LevelTree}
+  (hT : CoreCassonTarget.NoTerminalVertices T) :
+  Nonempty (PlacementContractR4.RetainedGeometryR4 (ActualStableStage.definingData T hT))
+
+exit=1 killed=None peak_rss_kb=4765792 secs=13 run=005-R10FNames
+
