@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XNativeStage.lean:61:73: error(lean.invalidField): Invalid field `injective`: The environment does not contain `Function.injective`, so it is not possible to project the field `injective` from an expression
+  ThreeStageSmoothAtlas.portMap_portMap (Q.sign 1 a.fst) (rightPort a)
+of type
+  ∀ (x : GlobalSelfPlumbing.Ambient),
+    (ThreeStageSmoothAtlas.portMap (Q.sign 1 a.fst) (rightPort a))
+        ((ThreeStageSmoothAtlas.portMap (Q.sign 1 a.fst) (rightPort a)) x) =
+      x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XNativeStage.lean:73:47: error: Application type mismatch: The argument
+  hb.left
+has type
+  ‖(stripScaling ↑x).1‖ < normalRadius
+but is expected to have type
+  ‖(↑(KinkyPlumbing.signedSwap (Q.sign 1 a.fst a.snd)) (stripScaling ↑x)).2‖ < normalRadius
+in the application
+  ⟨?m.57, hb.left⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XNativeStage.lean:73:21: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 1
+x : ↑strictStrip
+hb : ‖(stripScaling ↑x).1‖ < normalRadius ∧ ‖(stripScaling ↑x).2‖ < portRadius
+⊢ 1 / 4 < ?m.55
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XNativeStage.lean:70:53: warning: This simp argument is unused:
+  KinkyPlumbing.signedSwap_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nativeStageCoord, nativeStageLinear, ContinuousLinearMap.comp_apply, ThreeStageSmoothAtlas.portMap,
+    rightPort, ite_true, Prod.fst_add, Prod.snd_add, add_zero, dist_eq_norm, add_sub_cancel_right,
+    KinkyPlumbing.norm_planeTwist]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XNativeStage.lean:72:4: warning: This simp argument is unused:
+  KinkyPlumbing.norm_planeTwist
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nativeStageCoord, nativeStageLinear, ContinuousLinearMap.comp_apply, ThreeStageSmoothAtlas.portMap,
+    rightPort, ite_true, KinkyPlumbing.signedSwap_apply, Prod.fst_add, Prod.snd_add, add_zero, dist_eq_norm,
+    add_sub_cancel_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4149808 secs=193 run=024-A9XNativeStage

@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFiniteMatching.lean:10:8: warning: automatically included section variable(s) unused in theorem `_private.A9XFiniteMatching.0.Poincare4D.A9X.signs_card`:
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFiniteMatching.lean:63:11: error: Tactic `subst` failed: 'g' occurs at
+  label ↑i
+
+I : Type u_1
+L : Type u_2
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq L
+s : I → ℤ
+label : I → L
+K : Finset I
+hs✝ : ∀ (i : I), s i = 1 ∨ s i = -1
+hK : ∀ (g : L), ∑ i ∈ K with label i = g, s i = 0
+P : L → Finset I := fun g => {i ∈ {i ∈ K | label i = g} | s i = 1}
+N : L → Finset I := fun g => {i ∈ {i ∈ K | label i = g} | s i = -1}
+e : (g : L) → ↥(P g) ≃ ↥(N g) := fun g => Finset.equivOfCardEq ⋯
+hp : ∀ (g : L) (i : I), i ∈ P g ↔ i ∈ K ∧ label i = g ∧ s i = 1
+hn : ∀ (g : L) (i : I), i ∈ N g ↔ i ∈ K ∧ label i = g ∧ s i = -1
+partner : I → I :=
+  fun i => if hi : i ∈ K then if h : s i = 1 then ↑((e (label i)) ⟨i, ⋯⟩) else ↑((e (label i)).symm ⟨i, ⋯⟩) else i
+g : L
+i : ↥(P g)
+hi : ↑i ∈ K
+hg : label ↑i = g
+hs : s ↑i = 1
+x✝ : g = label ↑i
+⊢ partner ↑i = ↑((e g) i)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFiniteMatching.lean:68:11: error: Tactic `subst` failed: 'g' occurs at
+  label ↑i
+
+I : Type u_1
+L : Type u_2
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq L
+s : I → ℤ
+label : I → L
+K : Finset I
+hs✝ : ∀ (i : I), s i = 1 ∨ s i = -1
+hK : ∀ (g : L), ∑ i ∈ K with label i = g, s i = 0
+P : L → Finset I := fun g => {i ∈ {i ∈ K | label i = g} | s i = 1}
+N : L → Finset I := fun g => {i ∈ {i ∈ K | label i = g} | s i = -1}
+e : (g : L) → ↥(P g) ≃ ↥(N g) := fun g => Finset.equivOfCardEq ⋯
+hp : ∀ (g : L) (i : I), i ∈ P g ↔ i ∈ K ∧ label i = g ∧ s i = 1
+hn : ∀ (g : L) (i : I), i ∈ N g ↔ i ∈ K ∧ label i = g ∧ s i = -1
+partner : I → I :=
+  fun i => if hi : i ∈ K then if h : s i = 1 then ↑((e (label i)) ⟨i, ⋯⟩) else ↑((e (label i)).symm ⟨i, ⋯⟩) else i
+p_eval : ∀ (g : L) (i : ↥(P g)), partner ↑i = ↑((e g) i)
+g : L
+i : ↥(N g)
+hi : ↑i ∈ K
+hg : label ↑i = g
+hs : s ↑i = -1
+hne : s ↑i ≠ 1
+x✝ : g = label ↑i
+⊢ partner ↑i = ↑((e g).symm i)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFiniteMatching.lean:89:53: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=4139232 secs=141 run=015-A9XFiniteMatching

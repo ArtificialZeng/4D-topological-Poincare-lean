@@ -1,0 +1,111 @@
+import GPLCompressionSource
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+namespace Poincare4D.A9X
+open Thm51Rows34
+
+def capDisk : Set ℂ := ball 0 1
+
+def capHeight (b : Bool) : unitInterval := if b then 1 else 0
+
+def capPoint (b : Bool) (z : capDisk) : CylinderSphere :=
+  ⟨(⟨z.val, ball_subset_closedBall z.property⟩,capHeight b),
+    Or.inr (by cases b <;> simp [capHeight])⟩
+
+private theorem capPoint_embedding (b : Bool) : IsEmbedding (capPoint b) := by
+  let h : UnitDisk × unitInterval → ℂ × unitInterval :=
+    Prod.map Subtype.val id
+  have he : IsEmbedding h := IsEmbedding.subtypeVal.prodMap IsEmbedding.id
+  apply IsEmbedding.of_comp
+  · exact (((continuous_subtype_val.subtype_mk _).prodMk continuous_const).subtype_mk _)
+  · exact he.continuous.comp continuous_subtype_val
+  · exact (isEmbedding_prodMkLeft (capHeight b)).comp IsEmbedding.subtypeVal
+
+private theorem capPoint_open (b : Bool) : IsOpen (range (capPoint b)) := by
+  let R : CylinderSphere → ℝ := fun p => ‖(p.val.1 : ℂ)‖
+  let H : CylinderSphere → ℝ := fun p => (p.val.2 : ℝ)
+  let J : Set ℝ := if b then Ioi 0 else Iio 1
+  have hR : Continuous R := (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).norm
+  have hH : Continuous H := continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
+  have hJ : IsOpen J := by cases b <;> simp [J]
+  suffices range (capPoint b) = R ⁻¹' Iio 1 ∩ H ⁻¹' J by
+    rw [this]
+    exact (isOpen_Iio.preimage hR).inter (hJ.preimage hH)
+  ext p
+  constructor
+  · rintro ⟨z,rfl⟩
+    refine ⟨mem_ball_zero_iff.mp z.property,?_⟩
+    change (capHeight b : ℝ) ∈ J
+    cases b <;> norm_num [capHeight,J]
+  · rintro ⟨hr,hh⟩
+    have hr' : ‖(p.val.1 : ℂ)‖ < 1 := hr
+    have hp := p.property.resolve_left hr'.ne
+    have hz : (p.val.1 : ℂ) ∈ capDisk := mem_ball_zero_iff.mpr hr'
+    refine ⟨⟨_,hz⟩,Subtype.ext (Prod.ext (Subtype.ext rfl) ?_)⟩
+    change capHeight b = p.val.2
+    change (p.val.2 : ℝ) ∈ J at hh
+    cases b
+    · rcases hp with hp | hp
+      · exact hp.symm
+      · simp [J,hp] at hh
+    · rcases hp with hp | hp
+      · simp [J,hp] at hh
+      · exact hp.symm
+
+private def diskOrigin : capDisk := ⟨0,mem_ball_self one_pos⟩
+
+def capCartesian (b : Bool) : OpenPartialHomeomorph ℂ CylinderSphere := by
+  let U : TopologicalSpace.Opens ℂ := ⟨capDisk,isOpen_ball⟩
+  letI : Nonempty U := ⟨diskOrigin⟩
+  let em : IsOpenEmbedding (capPoint b) := ⟨capPoint_embedding b,capPoint_open b⟩
+  exact (U.openPartialHomeomorphSubtypeCoe inferInstance).symm.trans
+    (em.toOpenPartialHomeomorph (capPoint b))
+
+theorem capCartesian_source (b : Bool) : (capCartesian b).source = capDisk := by
+  ext z
+  simp [capCartesian,OpenPartialHomeomorph.trans_source]
+
+theorem capCartesian_apply (b : Bool) (z : capDisk) : capCartesian b z.val = capPoint b z := by
+  let U : TopologicalSpace.Opens ℂ := ⟨capDisk,isOpen_ball⟩
+  have hleft := (U.openPartialHomeomorphSubtypeCoe ⟨diskOrigin⟩).left_inv
+    (show (z : U) ∈ (U.openPartialHomeomorphSubtypeCoe ⟨diskOrigin⟩).source by simp)
+  change (U.openPartialHomeomorphSubtypeCoe ⟨diskOrigin⟩).symm z.val = z at hleft
+  change capPoint b ((U.openPartialHomeomorphSubtypeCoe ⟨diskOrigin⟩).symm z.val) = _
+  rw [hleft]
+
+/-- Angle and radius are coordinates on an open piece of an original cap. -/
+def capPolar (b : Bool) : OpenPartialHomeomorph (ℝ × ℝ) CylinderSphere :=
+  ((Homeomorph.prodComm ℝ ℝ).transOpenPartialHomeomorph Complex.polarCoord.symm).trans (capCartesian b)
+
+theorem capPolar_source_of {q : ℝ × ℝ}
+    (ha : q.1 ∈ Ioo (-Real.pi) Real.pi) (hr : q.2 ∈ Ioo (0 : ℝ) 1) (b : Bool) :
+    q ∈ (capPolar b).source := by
+  have hp : (q.2,q.1) ∈ Complex.polarCoord.target := by
+    rw [Complex.polarCoord_target]
+    exact ⟨hr.1,ha⟩
+  have hz : Complex.polarCoord.symm (q.2,q.1) ∈ (capCartesian b).source := by
+    rw [capCartesian_source]
+    apply mem_ball_zero_iff.mpr
+    rw [Complex.norm_polarCoord_symm,abs_of_pos hr.1]
+    exact hr.2
+  simpa only [capPolar,OpenPartialHomeomorph.trans_source,Homeomorph.transOpenPartialHomeomorph_eq_trans,
+    Homeomorph.toOpenPartialHomeomorph_source, OpenPartialHomeomorph.symm_source, preimage_inter,
+    univ_inter] using And.intro hp hz
+
+theorem capPolar_val {q : ℝ × ℝ} (hr : q.2 ∈ Ioo (0 : ℝ) 1) (b : Bool) :
+    ((capPolar b q).val.1 : ℂ) = q.2 • (Circle.exp q.1 : ℂ) := by
+  have hz : Complex.polarCoord.symm (q.2,q.1) ∈ capDisk := by
+    apply mem_ball_zero_iff.mpr
+    rw [Complex.norm_polarCoord_symm,abs_of_pos hr.1]
+    exact hr.2
+  change ((capCartesian b (Complex.polarCoord.symm (q.2,q.1))).val.1 : ℂ) = _
+  rw [capCartesian_apply b ⟨_,hz⟩]
+  change Complex.polarCoord.symm (q.2,q.1) = _
+  rw [Complex.polarCoord_symm_apply,Circle.coe_exp,Complex.exp_mul_I,Complex.real_smul]
+  congr 1
+  ring
+
+end Poincare4D.A9X
