@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:58:19: error(lean.unknownIdentifier): Unknown identifier `disjoint_empty_left`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:113:2: error: Type mismatch: After simplification, term
+  mem_band_carrier continuous_inl Sum.inl_injective zero_half x
+ has type
+  Iff (x ∈ (band ⋯ ⋯ zero_half).carrier) ((∃ a, ∃ (h : ‖a‖ = 1), Sum.inl ⟨a, ⋯⟩ = (↑x).1) ∧ (↑x).2 ≤ half)
+but is expected to have type
+  Iff (x ∈ (rawTriad 0).carrier) ((∃ a, ∃ (h : ‖a‖ = 1), left ⟨a, ⋯⟩ = (↑x).1) ∧ (↑x).2 ≤ half)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:118:2: error: Type mismatch: After simplification, term
+  mem_band_carrier continuous_id Function.injective_id half_one x
+ has type
+  Iff (x ∈ (band ⋯ ⋯ half_one).carrier) (half ≤ (↑x).2)
+but is expected to have type
+  Iff (x ∈ (rawTriad 1).carrier) (half ≤ (↑x).2)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:123:2: error: Type mismatch: After simplification, term
+  mem_band_carrier continuous_inr Sum.inr_injective zero_half x
+ has type
+  Iff (x ∈ (band ⋯ ⋯ zero_half).carrier) ((∃ a, ∃ (h : ‖a‖ = 1), Sum.inr ⟨a, ⋯⟩ = (↑x).1) ∧ (↑x).2 ≤ half)
+but is expected to have type
+  Iff (x ∈ (rawTriad 2).carrier) ((∃ a, ∃ (h : ‖a‖ = 1), right ⟨a, ⋯⟩ = (↑x).1) ∧ (↑x).2 ≤ half)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:131:2: error: Type mismatch: After simplification, term
+  mem_band_lower continuous_id Function.injective_id half_one x
+ has type
+  Iff (x ∈ (band ⋯ ⋯ half_one).lower) ((↑x).2 = half)
+but is expected to have type
+  Iff (x ∈ (rawTriad 1).lower) ((↑x).2 = half)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelChain.lean:143:2: error: Type mismatch: After simplification, term
+  mem_band_upper continuous_id Function.injective_id half_one x
+ has type
+  Iff (x ∈ (band ⋯ ⋯ half_one).upper) ((↑x).2 = 1)
+but is expected to have type
+  Iff (x ∈ (rawTriad 1).upper) ((↑x).2 = 1)
+
+exit=1 killed=None peak_rss_kb=4354784 secs=31 run=032-H7SModelChain

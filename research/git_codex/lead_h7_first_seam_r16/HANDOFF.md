@@ -1,5 +1,75 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 3, adopted all-seam contract
+
+- `firstExchangeOwnership_iff_directed` and `lower_lower_refutes_ownership_and_faces`
+  verify the review on the original records. An off-side handle-lower/lower
+  overlap contradicts the R1 ownership and unflipped faces. Existence of that
+  overlap on the actual H1–H5 output still needs a geometric producer.
+- `H7SStatementsR2.lean` freezes `ExchangedSeamIncidence` and the oriented
+  projection at the same carriers and sides. `flipCertificate` reverses the
+  end collars and transports the edge atlas. `flipProduct` reverses time
+  while reading the original upper endpoint as its new lower coordinate.
+- `flip_follows_h3_dir`, `tailLower_even` and `tailLower_odd` verify the
+  parity. The H2 relative tail boundary uses the physical bottom for even n
+  and top for odd n. The H3 handle flow is reversed for even chunks, so
+  `flipEven = true` gives bottom-to-top products and directed crossings 0→1
+  and 2→1. The text introducing Diagram 10.6 names the physical bottom V′
+  and the top V (pp. 443–444, lines 3568–3613). In the Lean API use the
+  physical bottom and top labels. The tail boundary identifies the physical
+  layer, while the handle-lower face is a local product endpoint.
+- `allSeamsAdapter_holds` pastes each odd lower face over the locally finite
+  incoming pieces and the closed complementary piece, using one family of
+  lower maps for the entire system. `pastedOffSideContinuation` gives both
+  continuation equations at a directed off-side crossing. At shared-side
+  corners `NormalizedSideAgreement` supplies normalized mark equality.
+  `consecutiveSeamMarks` covers both orders for each adjacent pair.
+- `itineraryOfSeams` consumes those reads and `ItineraryRemainder`. Both
+  `h7_of_orientedItinerary` and `liveH7_of_orientedItinerary` pass that
+  oriented system and itinerary to the unchanged
+  `Section10H6.chunkTrajectoryBridgeTarget_holds`.
+
+### Compiled model
+
+`exchangedChain_nonvacuous` certifies three nonempty chunks on the full
+cylinder over two copies of S⁴. The two even chunks cover the lower halves,
+and the odd chunk covers the upper half of both components. A closed model
+transfer with nonempty interior moves the first boundary from 1/4 to 1/2.
+`modelExchange` verifies the closure and successor-transfer equations for
+every index. `both_flow_seams` exhibits the two oriented crossings.
+`modelItinerary` assembles every itinerary field from the same adapter and
+the concrete pasting data. Its normalized mark is the actual ambient pair.
+The model has empty sides. Its transfer tests the exchange equations in
+dimension five. Canonical H1–H5 handle provenance remains a requirement on
+the actual supplier.
+
+### Actual supplier
+
+H2F's `A1Target` and `A2Target` supply the shells and relative collar
+placements. `E2Target` and `E2Incidence` are the Diagram 10.6 slab leaf.
+The exact original Spec 0 face owners still need a statement in that H2
+lane. The post-exchange owner is the H6 family geometry on the action from
+`H456.Gate.live_h45_to_h6`. Its open output is a
+`Cc : H456.PortH6.CertifiedChunksR4 F` carrying
+`ExchangedSeamIncidence (fun i => (Cc.chunk i).triad)`, of the kind required
+by `RemainingGeometryR3.exchange_geometry`.
+The H456 successor transfer equation identifies the moved sets. The
+collared post-exchange face identification, cover and local finiteness
+still need proofs on those sets. Once present, `SeamPastingInput` and
+`ItineraryRemainder` are the remaining itinerary inputs. See `NEXT.md`.
+
+### Verification
+
+The source-bound receipts for `H7SReviewCheck-002`, `H7SStatementsR2-001`,
+`H7SAllSeams-002`, `H7SItineraryR2-002`, `H7SModelExchange-001`,
+`H7SModelItinerary-001` and `H7SAuditR2-001` all record exit 0.
+`STATEMENT_FREEZE_R2.sha256` matches the current R2 statement file.
+The throwing audit followed 37,189 kernel declarations from 371 owned
+constants. The separate probe checked all eleven modules for the generated
+recursion companions and prohibited ownership flags.
+
+## R1 record
+
 The first pair is z₀ → z₁ on the single anchored realization. The original
 `ExchangedChunk` triads and the two products from `CertifiedChunks.system` are
 used throughout. `H7SStatements.lean` is frozen in `STATEMENT_FREEZE.sha256`.

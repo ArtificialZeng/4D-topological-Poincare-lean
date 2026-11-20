@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:24:7: error(lean.invalidField): Invalid field `isEmbedding`: The environment does not contain `Function.isEmbedding`, so it is not possible to project the field `isEmbedding` from an expression
+  Continuous.isClosedEmbedding (Continuous.comp (continuous_pt P) (Continuous.prodMk h₁ h₂))
+of type
+  Function.Injective ((fun q => pt P q.1 q.2) ∘ fun x => (g (↑x).1, affineTime a b (↑x).2)) →
+    IsClosedEmbedding ((fun q => pt P q.1 q.2) ∘ fun x => (g (↑x).1, affineTime a b (↑x).2))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:25:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:48:2: error: don't know how to synthesize implicit argument `hs`
+  @pushCertificate P Q inst✝⁵ inst✝⁴ ⊤ ⊤ (bandMap g a b) ⋯ ⋯ (Sanity.triad Q) ⋯ (Sanity.certificate Q)
+context:
+P Q : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : TopologicalSpace Q
+inst✝³ : CompactSpace Q
+inst✝² : T2Space P
+inst✝¹ : T2Space Q
+inst✝ : ChartedSpace Euclidean4 Q
+g : Q → P
+hg : Continuous[inst✝⁴, inst✝⁵] g
+ig : Function.Injective g
+a b : ↑unitInterval
+ab : a < b
+⊢ (Sanity.triad Q).side = ∅
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:52:2: error: don't know how to synthesize implicit argument `hs`
+  @pushProduct P Q inst✝³ inst✝² ⊤ ⊤ (bandMap g a b) ⋯ (Sanity.triad Q) ⋯ (Sanity.product Q)
+context:
+P Q : Type
+inst✝³ : TopologicalSpace P
+inst✝² : TopologicalSpace Q
+inst✝¹ : CompactSpace Q
+inst✝ : T2Space P
+g : Q → P
+hg : Continuous[inst✝², inst✝³] g
+ig : Function.Injective g
+a b : ↑unitInterval
+ab : a < b
+⊢ (Sanity.triad Q).side = ∅
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:119:55: error: Application type mismatch: The argument
+  h
+has type
+  bandMap g a b ↑y = ↑x
+but is expected to have type
+  ↑((bandProd hg ig ab).e x).1 = ↑x
+in the application
+  congrArg (fun w => (↑w).1) h
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelBands.lean:122:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H7S.Model.flipProd_reads`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+exit=1 killed=None peak_rss_kb=4345424 secs=55 run=029-H7SModelBands

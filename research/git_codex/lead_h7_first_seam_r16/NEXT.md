@@ -1,33 +1,25 @@
-# Remaining H6–H7 inputs on the anchored realization
+# Remaining H6–H7 inputs in the adopted parity
 
-**Initial 0 → 1 ownership.** Supply `FirstExchangeOwnership` on the accepted moved traces.
-Use the post-exchange common frontier of Diagram 10.6 and the inherited side collars to identify the two face owners.
-Feed `firstExchangeIncidence_holds` and resolve mixed corner points with `first_seam_on_original_sides`.
+**H2 pre-exchange seams.** Extend `H2F.E2Target` and `E2Incidence` with the exact Spec 0 owners for the original slabs.
+Use `lead_h2_frame_r16/source/H2FStatements.lean:175–189` for the Diagram 10.6 slabs, with the shells and collar placements from `A1Target` and `A2Target`.
+Give the H6 geometric supplier the literal pre-exchange overlaps and side marks for every pair of original chunks.
 
-**Later oriented seams.** Identify the first and last legs on each actual adjoining pair, including the reversed index direction.
-Track the retained pieces, moved traces and corner sides. Classify nonconsecutive overlaps and rule out interior overlaps.
-Feed `Itinerary.faces` and the same-point premises of `Itinerary.continuation` in both orientations.
+**H5/H6 incidence producer.** On the live H456 action, construct `PortH6.CertifiedChunksR4 F` with `ExchangedSeamIncidence`.
+Use `live_h45_to_h6`, `ActionR4.added_eq_successor`, and the local collared exchanges preserving the handle-oriented lower/lower incidences.
+Put the family-level carrier and face equations in H6 exchange geometry (`RemainingGeometryR3.exchange_geometry`). `oneChunkExchangeTargetR4` supplies individual chunks.
 
-**Last lower faces.** Cover each by its closed incoming pieces and any physical-bottom portion.
-Transport the first bases and clocks with `incomingMark` and prove equality on the joins with the supplied complementary reads.
-Feed `continuationPasting_holds` and prove `rooted`, `start_zero`, strict windows and `two_legs`.
+**Certified chunks and products.** Supply the actual indexed `ExchangedChunkR4` family, including TOP face collars and the cancelling presentation.
+Obtain the products from `cancellationProductTarget_holds` and show ambient cover and local finiteness of the exchanged carriers.
+Pass the same family to `CertifiedChunksR4.orientedSystem flipEven`. Every carrier and its side is preserved by this projection.
 
-**Physical ends and reachability.** Identify the lower owner of each physical bottom point.
-Read a successor at the actual product endpoint whenever stop < 1, and a predecessor whenever start > 0.
-Feed `bottom_cover`, `forward` and `backward`. Use the donating retained closure to verify any donating carrier read.
+**Initial and later crossings.** H2 tailLower uses bottom for even and top for odd. H3.dir is negative on even chunks.
+With bottom-to-top flow, flip even charts. The off-side directions at adjacent indices are 0 → 1, 2 → 1, 2 → 3, and so on.
+The text introducing Diagram 10.6 uses V′ on the physical even/bottom end and V on the odd/top end. Read these as the physical bottom and top in Lean.
 
-**Side and global mark agreement.** Use preserved raw side charts and normalized windows on each shared side.
-Read upper/lower corners at local times (1,0). Prove agreement after normalization and distinguish different trajectories.
-Feed `side_agree` and `unique`. The local injectivity of rooted incoming bases covers a single incoming piece.
+**Pasted lower marks.** Supply `SeamPastingInput` on the oriented chunks with first-layer marks, stop clocks and closed complementary reads.
+Check coverage of each odd lower face and equality on every overlapping pair of pieces. Incoming reads use the first product at local time 1.
+`allSeamsAdapter_holds` pastes the entire family at once. Shared-side corners use `NormalizedSideAgreement`.
 
-**CertifiedChunks.chunk.** Supply every `oneChunkExchangeTarget I i` from the actual H1–H5 data.
-Produce TOP faces and collars, inherited side and chart, the exact indexed cancelling presentation and retained crossing.
-Use the H456 final belt data and R4-to-old port. The accepted cancellation then supplies `CertifiedChunks.product`.
-
-**CertifiedChunks.cover.** Start from a cover of W by the original chunks of the same realization.
-For each removed point use the successor-transfer equation in the receiving predecessor and the initial empty removal law.
-Check the retained closure and every endpoint in `exchangedCarrier` and feed the resulting ambient cover to `system`.
-
-**CertifiedChunks.locallyFinite.** Bound retained carriers and transferred traces in locally finite actual bands.
-Use compactness and the improved-frontier exhaustion with support control for the actual B isotopies.
-Feed local finiteness of the changed carriers to `system` and finish with `h6ToH7Target_holds` after the itinerary is assembled.
+**Full itinerary on the actual chunks.** Supply `ItineraryRemainder` for the pasted marks, including strict windows and physical roots.
+Prove first starts, last stops, bottom coverage, forward and backward ownership, normalized side agreement and global mark injectivity.
+Use `itineraryOfSeams` and `liveH7_of_orientedItinerary`. The original trajectory bridge consumes the resulting itinerary unchanged.

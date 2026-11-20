@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:13:76: error: unsolved goals
+case inr
+i : ℕ
+h : i % 2 = 1
+⊢ ¬1 = -1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:22:19: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.71
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:101:66: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:105:58: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:117:29: error: Application type mismatch: The argument
+  Eq.symm hm
+has type
+  ((baseOf marks j) ⟨x, hj⟩, (startOf marks j) ⟨x, hj⟩) =
+    ((baseOf marks i) ((S.product i).e ⟨x, ⋯⟩).1, (D.stop i) ((S.product i).e ⟨x, ⋯⟩).1)
+but is expected to have type
+  (marks j) ⟨x, hj⟩ = (marks i) (((flowSystem raw).product i).e ⟨x, ⋯⟩).1
+in the application
+  congrArg Prod.fst (Eq.symm hm)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SAllSeams.lean:124:29: error: Application type mismatch: The argument
+  h
+has type
+  (marks j) ⟨x, hj⟩ = (((marks i) y).1, (D.stop i) y)
+but is expected to have type
+  (marks j) ⟨x, hj⟩ = (marks i) (((flowSystem raw).product i).e ⟨x, ⋯⟩).1
+in the application
+  congrArg Prod.fst h
+
+exit=1 killed=None peak_rss_kb=4338064 secs=35 run=025-H7SAllSeams
