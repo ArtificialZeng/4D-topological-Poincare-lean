@@ -1,0 +1,284 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:82:35: error: Application type mismatch: The argument
+  P
+has type
+  Type
+but is expected to have type
+  (?m.68 ⊕ ?m.69) × ?m.70
+in the application
+  Homeomorph.sumProdDistrib P
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:87:43: error: Function expected at
+  Homeomorph.sumProdDistrib ?m.169
+but this term has type
+  ?m.162 × ?m.164 ⊕ ?m.163 × ?m.164
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:120:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  collarTop U w δ₁ h₁ z'
+in the target expression
+  ↑(↑(collarBottom U w δ₀ h₀ z)).2 < 1 / 2
+
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : P × ↑(Icc 0 w)
+z' : ↥U × ↑(Icc 0 w)
+h : collarTop U w δ₁ h₁ z' = collarBottom U w δ₀ h₀ z
+hlt : ↑(↑(collarBottom U w δ₀ h₀ z)).2 < 1 / 2
+hgt : 1 / 2 < ↑(↑(collarTop U w δ₁ h₁ z')).2
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:182:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inr u, a)
+in the target expression
+  1 / 2 < ↑(↑(collarTop U w δ₁ h₁ (u, a))).2
+
+case inr
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+ht : ↑(↑↑z).2 < 1 / 2
+a : ↑(Icc 0 w)
+u : ↥U
+hm : collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inr u, a) = ↑z
+hgt : 1 / 2 < ↑(↑(collarTop U w δ₁ h₁ (u, a))).2
+⊢ ↑(↑↑z).2 / δ₀ (↑↑z).1 ∈ Icc 0 w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:192:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inl p, a)
+in the target expression
+  ↑(↑(collarBottom U w δ₀ h₀ (p, a))).2 < 1 / 2
+
+case inl
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+ht : ¬↑(↑↑z).2 < 1 / 2
+hu : (↑↑z).1 ∈ U := collarFun_range_mem_U_of_half_lt U z.property ht
+u : ↥U := ⟨(↑↑z).1, hu⟩
+a : ↑(Icc 0 w)
+p : P
+hm : collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inl p, a) = ↑z
+hlt : ↑(↑(collarBottom U w δ₀ h₀ (p, a))).2 < 1 / 2
+⊢ (1 - ↑(↑↑z).2) / δ₁ u ∈ Icc 0 w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:209:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:216:37: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:217:11: error: stuck at solving universe constraint
+  ?u.122 + 1 =?= max 1 ?u.125
+while trying to unify
+  Eq.{?u.122 + 1} ?m.192 ?m.192 : Prop
+with
+  Eq.{max 1 ?u.125} ?m.192 ?m.192 : Prop
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:205:77: error: stuck at solving universe constraint
+  ?u.122 + 1 =?= max 1 ?u.125
+while trying to unify
+  Eq.{?u.122 + 1} ?m.192 ?m.192 : Prop
+with
+  Eq.{max 1 ?u.125} ?m.192 ?m.192 : Prop
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:205:74: error: stuck at solving universe constraint
+  ?u.122 + 1 =?= max 1 ?u.125
+while trying to unify
+  Eq.{?u.122 + 1} ?m.192 ?m.192 : Prop
+with
+  Eq.{max 1 ?u.125} ?m.192 ?m.192 : Prop
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:209:15: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:209:37: warning: This simp argument is unused:
+  dif_pos hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [collarInv, collarFun]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:216:37: warning: This simp argument is unused:
+  dif_neg hnot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [collarInv, collarFun]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:261:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:243:2: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+hδ₀ : Continuous[inst✝, _] δ₀
+hδ₁ : Continuous[instTopologicalSpaceSubtype, _] δ₁
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+hemb : IsInducing fun q => (q.1, ↑q.2)
+ht : ↑(↑↑z).2 < 1 / 2
+V₀ : Set ↑(range (collarFun U w δ₀ δ₁ h₀ h₁)) := {y | ↑(↑↑y).2 < 1 / 2}
+hV₀ : IsOpen[instTopologicalSpaceSubtype] V₀
+h1 : Continuous[instTopologicalSpaceSubtype, inst✝] fun y => (↑↑y).1
+h2 : Continuous[instTopologicalSpaceSubtype, _] fun y => ↑(↑↑y).2
+hcont : ContinuousAt (fun y => (Sum.inl (↑↑y).1, ↑(↑↑y).2 / δ₀ (↑↑y).1)) z
+y : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+hy : y ∈ V₀
+⊢ Sum.inl (↑↑y).1 =
+      (if h : ↑(↑↑y).2 < 2⁻¹ then (Sum.inl (↑↑y).1, ⟨↑(↑↑y).2 / δ₀ (↑↑y).1, ⋯⟩)
+        else (Sum.inr ⟨(↑↑y).1, ⋯⟩, ⟨(1 - ↑(↑↑y).2) / δ₁ ⟨(↑↑y).1, ⋯⟩, ⋯⟩)).1 ∧
+    ↑(↑↑y).2 / δ₀ (↑↑y).1 =
+      ↑(if h : ↑(↑↑y).2 < 2⁻¹ then (Sum.inl (↑↑y).1, ⟨↑(↑↑y).2 / δ₀ (↑↑y).1, ⋯⟩)
+          else (Sum.inr ⟨(↑↑y).1, ⋯⟩, ⟨(1 - ↑(↑↑y).2) / δ₁ ⟨(↑↑y).1, ⋯⟩, ⋯⟩)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:270:14: error: invalid `▸` notation, expected result type of cast is 
+  z ∈ V₁
+however, the equality 
+  hm
+of type 
+  collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inr u, a) = ↑z
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:272:60: error: linarith failed to find a contradiction
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+hδ₀ : Continuous[inst✝, _] δ₀
+hδ₁ : Continuous[instTopologicalSpaceSubtype, _] δ₁
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+hemb : IsInducing fun q => (q.1, ↑q.2)
+ht : ¬↑(↑↑z).2 < 1 / 2
+V₁ : Set ↑(range (collarFun U w δ₀ δ₁ h₀ h₁)) := {y | 1 / 2 < ↑(↑↑y).2}
+hV₁ : IsOpen[instTopologicalSpaceSubtype] V₁
+hzV₁ : z ∈ V₁
+y : ↑V₁
+a✝ : ↑(↑↑↑y).2 < 1 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:290:56: error: linarith failed to find a contradiction
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+hδ₀ : Continuous[inst✝, _] δ₀
+hδ₁ : Continuous[instTopologicalSpaceSubtype, _] δ₁
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+hemb : IsInducing fun q => (q.1, ↑q.2)
+ht : ¬↑(↑↑z).2 < 1 / 2
+V₁ : Set ↑(range (collarFun U w δ₀ δ₁ h₀ h₁)) := {y | 1 / 2 < ↑(↑↑y).2}
+hV₁ : IsOpen[instTopologicalSpaceSubtype] V₁
+hzV₁ : z ∈ V₁
+hmemU : ∀ (y : ↑V₁), (↑↑↑y).1 ∈ U
+gU : ↑V₁ → ↥U := fun y => ⟨(↑↑↑y).1, ⋯⟩
+hgU : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] gU
+hgt : Continuous[instTopologicalSpaceSubtype, _] fun y => ↑(↑↑↑y).2
+g₁ : ↑V₁ → (P ⊕ ↥U) × ℝ := fun y => (Sum.inr (gU y), (1 - ↑(↑↑↑y).2) / δ₁ (gU y))
+hg₁ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] g₁
+hopen : IsOpenEmbedding Subtype.val
+y : ↑V₁
+a✝ : ↑(↑↑↑y).2 < 1 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:291:29: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:262:2: error: unsolved goals
+case neg
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+hδ₀ : Continuous[inst✝, _] δ₀
+hδ₁ : Continuous[instTopologicalSpaceSubtype, _] δ₁
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+hemb : IsInducing fun q => (q.1, ↑q.2)
+ht : ¬↑(↑↑z).2 < 1 / 2
+V₁ : Set ↑(range (collarFun U w δ₀ δ₁ h₀ h₁)) := {y | 1 / 2 < ↑(↑↑y).2}
+hV₁ : IsOpen[instTopologicalSpaceSubtype] V₁
+hzV₁ : z ∈ V₁
+hmemU : ∀ (y : ↑V₁), (↑↑↑y).1 ∈ U
+gU : ↑V₁ → ↥U := fun y => ⟨(↑↑↑y).1, ⋯⟩
+hgU : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] gU
+hgt : Continuous[instTopologicalSpaceSubtype, _] fun y => ↑(↑↑↑y).2
+g₁ : ↑V₁ → (P ⊕ ↥U) × ℝ := fun y => (Sum.inr (gU y), (1 - ↑(↑↑↑y).2) / δ₁ (gU y))
+hg₁ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] g₁
+hopen : IsOpenEmbedding Subtype.val
+y : ↑V₁
+hnot : ¬↑(↑↑↑y).2 < 1 / 2
+⊢ Sum.inr ⟨(↑↑↑y).1, ⋯⟩ =
+      (if h : ↑(↑↑↑y).2 < 2⁻¹ then (Sum.inl (↑↑↑y).1, ⟨↑(↑↑↑y).2 / δ₀ (↑↑↑y).1, ⋯⟩)
+        else (Sum.inr ⟨(↑↑↑y).1, ⋯⟩, ⟨(1 - ↑(↑↑↑y).2) / δ₁ ⟨(↑↑↑y).1, ⋯⟩, ⋯⟩)).1 ∧
+    (1 - ↑(↑↑↑y).2) / δ₁ ⟨(↑↑↑y).1, ⋯⟩ =
+      ↑(if h : ↑(↑↑↑y).2 < 2⁻¹ then (Sum.inl (↑↑↑y).1, ⟨↑(↑↑↑y).2 / δ₀ (↑↑↑y).1, ⋯⟩)
+          else (Sum.inr ⟨(↑↑↑y).1, ⋯⟩, ⟨(1 - ↑(↑↑↑y).2) / δ₁ ⟨(↑↑↑y).1, ⋯⟩, ⋯⟩)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:261:10: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:261:21: warning: This simp argument is unused:
+  dif_pos hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [collarInv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:291:29: warning: This simp argument is unused:
+  dif_neg hnot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g₁, gU, collarInv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:321:15: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+x✝ : P
+⊢ 0 < ?m.12
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:321:28: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+x✝ : P
+⊢ 2 * ?m.12 < 1 / 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:322:15: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+x✝ : ↥U
+⊢ 0 < ?m.17
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:322:28: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+x✝ : ↥U
+⊢ 2 * ?m.17 < 1 / 2
+
+exit=1 killed=None peak_rss_kb=4293328 secs=56 run=006-A2GSimpleCollar

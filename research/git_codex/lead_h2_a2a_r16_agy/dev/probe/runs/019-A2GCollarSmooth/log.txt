@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GCollarSmooth.lean:47:2: error: Type mismatch
+  ContMDiff.mul (ContMDiff.comp contMDiff_subtypeVal_Icc contMDiff_snd) (ContMDiff.comp hδ₀ contMDiff_fst)
+has type
+  ContMDiff (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ ((fun z => ↑z) ∘ Prod.snd * δ₀ ∘ Prod.fst)
+but is expected to have type
+  (Continuous[instTopologicalSpaceProd, _] fun x => ⟨↑x.2 * δ₀ x.1, ⋯⟩) ∧
+    ContMDiff (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ ((fun z => ↑z) ∘ fun x => ⟨↑x.2 * δ₀ x.1, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GCollarSmooth.lean:57:2: error: Type mismatch
+  ContMDiff.sub contMDiff_const
+    (ContMDiff.mul (ContMDiff.comp contMDiff_subtypeVal_Icc contMDiff_snd) (ContMDiff.comp hδ₁ contMDiff_fst))
+has type
+  ContMDiff (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ fun x => ?m.239 - ((fun z => ↑z) ∘ Prod.snd * δ₁ ∘ Prod.fst) x
+but is expected to have type
+  (Continuous[instTopologicalSpaceProd, _] fun x => ⟨1 - ↑x.2 * δ₁ x.1, ⋯⟩) ∧
+    ContMDiff (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ ((fun z => ↑z) ∘ fun x => ⟨1 - ↑x.2 * δ₁ x.1, ⋯⟩)
+
+exit=1 killed=None peak_rss_kb=4122320 secs=22 run=019-A2GCollarSmooth

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GCollarTopology.lean:72:61: error: linarith failed to find a contradiction
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+hw : 0 < w
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+hδ₀ : Continuous[inst✝, _] δ₀
+hδ₁ : Continuous[instTopologicalSpaceSubtype, _] δ₁
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+f : (P ⊕ ↥U) × ↑(Icc 0 w) → ↑(W U) := collarFun U w δ₀ δ₁ h₀ h₁
+A : Set ↑(W U) := f '' univ ×ˢ {a | ↑a < w}
+O₀ : Set ↑(W U) := {z | ↑(↑z).2 < w * δ₀ (↑z).1}
+hO₀ : IsOpen[instTopologicalSpaceSubtype] O₀
+O₁_sub : Set (↥U × ↑unitInterval) := {q | 1 - w * δ₁ q.1 < ↑q.2}
+hO₁_sub : IsOpen[instTopologicalSpaceProd] O₁_sub
+hinc_open : IsOpenEmbedding fun q => (↑q.1, q.2)
+O₁ : Set ↑(W U) := Subtype.val ⁻¹' (fun q => (↑q.1, q.2)) '' O₁_sub
+hO₁ : IsOpen[instTopologicalSpaceSubtype] O₁
+z : ↑(W U)
+u : ↥U
+t : ↑unitInterval
+ht : (u, t) ∈ O₁_sub
+hzeq : (fun q => (↑q.1, q.2)) (u, t) = ↑z
+a : ℝ := (1 - ↑t) / δ₁ u
+ha0 : 0 ≤ a
+a✝ : w * δ₁ u ≤ 1 - ↑t
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4270304 secs=21 run=011-A2GCollarTopology

@@ -1,0 +1,68 @@
+Real.smoothTransition : ℝ → ℝ
+@Real.smoothTransition.contDiff : ∀ {n : ℕ∞}, ContDiff ℝ (↑n) Real.smoothTransition
+@Real.smoothTransition.zero_of_nonpos : ∀ {x : ℝ}, x ≤ 0 → x.smoothTransition = 0
+@Real.smoothTransition.one_of_one_le : ∀ {x : ℝ}, 1 ≤ x → x.smoothTransition = 1
+Real.smoothTransition.nonneg : ∀ (x : ℝ), 0 ≤ x.smoothTransition
+Real.smoothTransition.le_one : ∀ (x : ℝ), x.smoothTransition ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GLibCheck.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `instChartedSpaceIcc`
+instIsManifoldIcc : ∀ (x y : ℝ) [inst : Fact (x < y)] {n : WithTop ℕ∞},
+  IsManifold (modelWithCornersEuclideanHalfSpace 1) n ↑(Set.Icc x y)
+IccLeftChart : (x y : ℝ) → [h : Fact (x < y)] → OpenPartialHomeomorph (↑(Set.Icc x y)) (EuclideanHalfSpace 1)
+IccRightChart : (x y : ℝ) → [h : Fact (x < y)] → OpenPartialHomeomorph (↑(Set.Icc x y)) (EuclideanHalfSpace 1)
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+Poincare4D.Sphere4 : Set (EuclideanSpace ℝ (Fin 5))
+@Topology.IsClosedEmbedding : {X : Type u_1} →
+  {Y : Type u_2} → [tX : TopologicalSpace X] → [tY : TopologicalSpace Y] → (X → Y) → Prop
+@generalized_tube_lemma : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set X},
+  IsCompact s →
+    ∀ {t : Set Y},
+      IsCompact t → ∀ {n : Set (X × Y)}, IsOpen n → s ×ˢ t ⊆ n → ∃ u v, IsOpen u ∧ IsOpen v ∧ s ⊆ u ∧ t ⊆ v ∧ u ×ˢ v ⊆ n
+@ContMDiff.prodMk : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5} [inst_6 : NormedAddCommGroup E']
+  [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M'] {F' : Type u_8}
+  [inst_11 : NormedAddCommGroup F'] [inst_12 : NormedSpace 𝕜 F'] {G' : Type u_9} [inst_13 : TopologicalSpace G']
+  {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_10} [inst_14 : TopologicalSpace N'] [inst_15 : ChartedSpace G' N']
+  {n : WithTop ℕ∞} {f : M → M'} {g : M → N'},
+  ContMDiff I I' n f → ContMDiff I J' n g → ContMDiff I (I'.prod J') n fun x => (f x, g x)
+@ContMDiff.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] {E' : Type u_5} [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E']
+  {H' : Type u_6} [inst_7 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [inst_8 : TopologicalSpace M'] {E'' : Type u_8} [inst_9 : NormedAddCommGroup E''] [inst_10 : NormedSpace 𝕜 E'']
+  {H'' : Type u_9} [inst_11 : TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [inst_12 : TopologicalSpace M''] [inst_13 : ChartedSpace H M] [inst_14 : ChartedSpace H' M']
+  [inst_15 : ChartedSpace H'' M''] {f : M → M'} {n : WithTop ℕ∞} {g : M' → M''},
+  ContMDiff I' I'' n g → ContMDiff I I' n f → ContMDiff I I'' n (g ∘ f)
+@mfderiv_comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5} [inst_6 : NormedAddCommGroup E']
+  [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M'] {E'' : Type u_8}
+  [inst_11 : NormedAddCommGroup E''] [inst_12 : NormedSpace 𝕜 E''] {H'' : Type u_9} [inst_13 : TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [inst_14 : TopologicalSpace M''] [inst_15 : ChartedSpace H'' M'']
+  {f : M → M'} (x : M) {g : M' → M''},
+  MDiffAt g (f x) → MDiffAt f x → mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+@mfderiv_prodMk : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5} [inst_6 : NormedAddCommGroup E']
+  [inst_7 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_8 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M'] {E'' : Type u_8}
+  [inst_11 : NormedAddCommGroup E''] [inst_12 : NormedSpace 𝕜 E''] {H'' : Type u_9} [inst_13 : TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [inst_14 : TopologicalSpace M''] [inst_15 : ChartedSpace H'' M'']
+  {x : M} {f : M → M'} {g : M → M''},
+  MDiffAt f x → MDiffAt g x → (mfderiv% fun x => (f x, g x)) x = (mfderiv% f x).prod (mfderiv% g x)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GLibCheck.lean:24:8: error(lean.unknownIdentifier): Unknown constant `TopologicalSpace.Opens.isOpenEmbedding_coe`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GLibCheck.lean:25:8: error(lean.unknownIdentifier): Unknown constant `IsOpen.contMDiff_subtype_val`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GLibCheck.lean:26:8: error(lean.unknownIdentifier): Unknown constant `ContMDiff.codRestrict`
+
+exit=1 killed=None peak_rss_kb=4255840 secs=32 run=003-A2GLibCheck

@@ -1,0 +1,26 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Basic
+import Mathlib.Geometry.Manifold.Instances.Real
+import H2R5TargetR21
+import OriginalCountableMorseDecomposition
+
+#check @Real.smoothTransition
+#check @Real.smoothTransition.contDiff
+#check @Real.smoothTransition.zero_of_nonpos
+#check @Real.smoothTransition.one_of_one_le
+#check @Real.smoothTransition.nonneg
+#check @Real.smoothTransition.le_one
+#check @instChartedSpaceIcc
+#check @instIsManifoldIcc
+#check @IccLeftChart
+#check @IccRightChart
+#check @Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition
+#check @Poincare4D.Sphere4
+#check @Topology.IsClosedEmbedding
+#check @generalized_tube_lemma
+#check @ContMDiff.prodMk
+#check @ContMDiff.comp
+#check @mfderiv_comp
+#check @mfderiv_prodMk
+#check @TopologicalSpace.Opens.isOpenEmbedding_coe
+#check @IsOpen.contMDiff_subtype_val
+#check @ContMDiff.codRestrict
