@@ -136,3 +136,101 @@ types of T2 and T3, origin of their frozen dependencies, and the identity of
 the accepted collar. Its closure walk checked 244 owned declarations and
 58,842 dependencies. The only axioms were `propext`, `Classical.choice`,
 and `Quot.sound`. Both proof targets are complete.
+
+# Continuation 3 — B1 on the accepted A2 carving
+
+## Obstruction on the exact marks
+
+`Poincare4D.B1X.exposed_Y_frontier h i` in `B1XMarks` produces a point
+of `frontier ((a2Layout h).Yplus i).carrier` outside its marked boundary
+for every selected index. To get it, choose a resident on the actual
+physical upper side of `interior T_first \ T_middle` and apply the
+actual time-one push. The point lies at an endpoint of the swept band.
+It misses the away slab because that slab is on the opposite physical
+side. It misses the toward slab because its physical foot is outside
+raw Q, whereas each toward base foot is in raw Q. Compactness makes the
+slab union closed, so the band endpoint is exposed at this point.
+All standalone marks lie in that closed slab union.
+`actualA2_no_A3` refutes the frozen A3 frontier clause on this very
+layout for any proposed rounded data. This uses no rounded inputs to
+produce the exposed point.
+
+The lead must choose genuine boundary marks or a different carving if
+the intended route passes through A3. The accepted
+`A2X.actualA2_of_carriers` handles new markings on the same three carrier
+families. Its ability to preserve A2 does not supply the new A3 or B1
+certificates. This is an incompatibility of the exact standalone
+marks with A3. The bare B1 proposition remains open on them.
+
+## T2 — what has been constructed and the exact residual
+
+`OnActualSlabs.lower` and `OnActualSlabs.upper` in `B1XCorner` are
+actual `CornerRetractionR2` values for the two frozen Yplus faces, with
+region the slab union inside the enlarged carrier. Their deformations
+are the affine normal interpolation in the accepted collar and their
+retractions fix the actual target marks. `B1XGroups` proves the raw face
+inclusions and the landed pushed Y map without a full face-map input.
+
+`B1XFaceDomains.actual_upper_escapes_slab_region` proves that the full
+pushed upper raw face is outside the domain of this slab-only
+deformation at some point of every selected window. For any index, the
+two exact open conditions are:
+
+```lean
+(∃ R : CornerRetractionR2 ((a2Layout h).Yplus i) ((a2Layout h).Yplus i).lower
+  ((a2Layout h).Yplus i).lower_in, R.region = actualLowerRegion h i)
+(∃ R : CornerRetractionR2 ((a2Layout h).Yplus i) ((a2Layout h).Yplus i).upper
+  ((a2Layout h).Yplus i).upper_in, R.region = actualUpperRegion h i)
+```
+
+The regions are the literal unions of the marked target face and the
+pushed corresponding raw face in Yplus. `actual_minimal_regions_nonempty`
+produces residents of both actual domains. `actual_face_maps_iff_minimal`
+proves that these two conditions are equivalent to inhabitance of the
+frozen `SlabFaceMapsR2` on the accepted push. The retractions on the
+full regions remain open.
+
+## T3 — raw fundamental groups and exact remaining comparisons
+
+`B1XRawGroups.raw_Y_groups` proves the first clause of frozen B1 at
+every index, including zero. `raw_Q_groups` gives the analogous fact
+for raw Q. `B1XLevel` builds a compact-level chart by the accepted H1
+normalized field, using the two guaranteed staying times, the level
+law, and the inverse flow. `B1XCutBands` produces two disjoint signed
+open bands around the actual cuts, using an empty band at zero.
+`B1XThicken` retracts the open thickening onto the raw closed shell.
+Its overlap with the exterior is the disjoint union of the outward
+products. Their path quotients are subsingleton by H1's
+`frontier_pi1` (improvement 5), including each separate component.
+The componentwise marked van Kampen injection then compares with the
+simply connected anchored W. `B1XVanKampen` ports the thin-overlap
+injection from the local differential-geometry source because its
+specific object is absent from the pinned environment. The port uses
+the compiled full-groupoid van Kampen extension and its two literal
+maps. Improvement 3's relative path deformation on the physical
+tail traces was inspected and is available to the eventual enlarged
+face comparison. It is unnecessary for the raw shell calculation.
+
+`B1XGroups.three_zero_maps` proves the three frozen zero maps from the
+raw Y result, the exact corner deformations and injectivity of the
+Yplus marked maps. It compares moving basepoints using the natural
+isomorphism on fundamental groupoids. There is no separate pending
+zero-map hypothesis.
+
+`B1XResidual.actual_B1_exists_iff` is the exact T3 reduction on the
+same selected carving. Its remaining conditions are the two full
+face-map inhabitants of T2 at each index, and the two frozen
+`Pi1Data ((a2Layout h).Yplus i)` and
+`Pi1Data ((a2Layout h).Qplus i)` comparisons at each index. Both
+`Pi1Data` families are open. The hypotheses and the obstruction are
+at the same `a2Layout h` returned by `A2X.actualA2_at`.
+
+## T4 — throwing audit
+
+`B1XAudit-001.json` exited 0. The audit checked exact types for the raw
+Y group clause, the exposed frontier and coverage obstruction, the
+minimal-domain equivalence, and the actual frozen B1 reduction. It
+checked the frozen declaration origins and traversed 215 owned
+declarations and 59,965 dependencies. The only axioms were `propext`,
+`Classical.choice`, and `Quot.sound`. All twelve B1X official receipts
+in `build/` are source bound and exited 0.

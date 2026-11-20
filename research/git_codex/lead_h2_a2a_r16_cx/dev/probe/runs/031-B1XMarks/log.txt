@@ -1,0 +1,113 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XMarks.lean:80:4: error: Tactic `subst` failed: did not find equation for eliminating 'n'
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O
+h : E1SelectionR2 w
+i : ℕ
+D : FittedPatches w i := fittedAt h i
+hfm : w.first i < w.middle i := (h.left.right.right.left i).left
+hmf : w.middle i < w.finish i := (h.left.right.right.left i).right.left
+m : P ⊕ ↥U
+hm : m ∈ endBases U (upperSide w i)
+hx : A2X.foot U m ∈ interior (O.ends.raw.tail (w.first i)) \ O.ends.raw.tail (w.middle i)
+hY : A2X.foot U m ∈ w.Y i
+hQ : A2X.foot U m ∉ w.Q i
+p : ↑(W U) := (boundaryCollar U).map (m, D.depth)
+hpR : p ∈ range ⇑(D.Yimage ⋯)
+n : P ⊕ ↥U
+a : ↑(Icc 0 2)
+he : (boundaryCollar U).map (n, a) = p
+hn : (n, a).1 ∈ D.yToward
+right✝ : (n, a).2 ∈ Icc collarZero D.depth
+he' : (n, a).1 = (m, D.depth).1
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XMarks.lean:85:4: error: Tactic `subst` failed: did not find equation for eliminating 'n'
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O
+h : E1SelectionR2 w
+i : ℕ
+D : FittedPatches w i := fittedAt h i
+hfm : w.first i < w.middle i := (h.left.right.right.left i).left
+hmf : w.middle i < w.finish i := (h.left.right.right.left i).right.left
+m : P ⊕ ↥U
+hm : m ∈ endBases U (upperSide w i)
+hx : A2X.foot U m ∈ interior (O.ends.raw.tail (w.first i)) \ O.ends.raw.tail (w.middle i)
+hY : A2X.foot U m ∈ w.Y i
+hQ : A2X.foot U m ∉ w.Q i
+p : ↑(W U) := (boundaryCollar U).map (m, D.depth)
+hpR : p ∈ range ⇑(D.Yimage ⋯)
+hpToward : p ∉ D.Yslabs.toward.carrier
+n : P ⊕ ↥U
+a : ↑(Icc 0 2)
+he : (boundaryCollar U).map (n, a) = p
+hn : (n, a).1 ∈ D.yAway
+right✝ : (n, a).2 ∈ Icc collarZero D.depth
+he' : (n, a).1 = (m, D.depth).1
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XMarks.lean:118:6: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Side),
+    (match x, hm with
+        | Side.bottom, hm => D.b / 2
+        | Side.top, hm => 1 - D.b / 2) =
+        D.b / 2 ∨
+      (match x, hm with
+        | Side.bottom, hm => D.b / 2
+        | Side.top, hm => 1 - D.b / 2) =
+        1 - D.b / 2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O
+h : E1SelectionR2 w
+i : ℕ
+D : FittedPatches w i := fittedAt h i
+hfm : w.first i < w.middle i := (h.left.right.right.left i).left
+hmf : w.middle i < w.finish i := (h.left.right.right.left i).right.left
+m : P ⊕ ↥U
+hm : m ∈ endBases U (upperSide w i)
+hx : A2X.foot U m ∈ interior (O.ends.raw.tail (w.first i)) \ O.ends.raw.tail (w.middle i)
+hY : A2X.foot U m ∈ w.Y i
+hQ : A2X.foot U m ∉ w.Q i
+p : ↑(W U) := (boundaryCollar U).map (m, D.depth)
+hpR : p ∈ range ⇑(D.Yimage ⋯)
+hpToward : p ∉ D.Yslabs.toward.carrier
+hpAway : p ∉ D.Yslabs.away.carrier
+hpS : p ∉ D.Yslabs.carrier
+hc : IsClosed[instTopologicalSpaceSubtype] D.Yslabs.carrier
+hpC : p ∈ (D.Yplus ⋯).carrier
+hI : p ∈ interior (D.Yplus ⋯).carrier
+V : Set ↑(W U) := interior (D.Yplus ⋯).carrier \ D.Yslabs.carrier
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hVR : V ⊆ range ⇑(D.Yimage ⋯)
+hR : range ⇑(D.Yimage ⋯) ⊆ level U ⁻¹' Icc (D.b / 2) (1 - D.b / 2)
+⊢ (match upperSide w i, hm with
+      | Side.bottom, hm => D.b / 2
+      | Side.top, hm => 1 - D.b / 2) =
+      D.b / 2 ∨
+    (match upperSide w i, hm with
+      | Side.bottom, hm => D.b / 2
+      | Side.top, hm => 1 - D.b / 2) =
+      1 - D.b / 2
+
+exit=1 killed=None peak_rss_kb=4739776 secs=13 run=031-B1XMarks

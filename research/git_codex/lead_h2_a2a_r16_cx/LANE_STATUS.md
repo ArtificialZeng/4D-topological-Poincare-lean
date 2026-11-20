@@ -111,3 +111,55 @@ windows. The construction uses compactness of the literal windows from
 topological push and carving. `A2XAudit2` officially exited 0.
 See the continuation section of `HANDOFF.md` for the chosen slab marks
 and the separate obligations of the rounding and incidence consumers.
+
+## Continuation 3 — frozen B1 contract
+
+`H2F.B1TargetR2 L I` takes `S : SlabLayout L`,
+`E : ∀ i, SlabPushR2 S i`, and `I : ∀ i, SlabFaceMapsR2 (E i)`.
+It asks at every index for
+`(∀ y : w.Y i, Subsingleton (FundamentalGroup (w.Y i) y))`,
+`Pi1ZeroMapR2 (I i).carrier ∧ Pi1ZeroMapR2 (I i).lower ∧
+Pi1ZeroMapR2 (I i).upper`, and
+`Pi1Data (L.Yplus i) ∧ Pi1Data (L.Qplus i)`.
+`Pi1ZeroMapR2` is the zero assertion on every actual basepoint group.
+`Pi1Data` asks for both literal face inclusions to compare components
+in both directions and induce isomorphisms of all based fundamental
+groups. It also records a path from each carrier point to each face.
+
+`A2X.actualA2_at O` supplies the selected windows and the exact
+`a2Layout h`, `actualSlabLayout h (a2Layout h)`, and
+`actualSlabPush h (a2Layout h)`, with audited producers for the fitted
+patches. These are the objects of the B1 test. `e1a_a1_of_selection h`
+supplies A1 on these same windows. The H1 input is `AnchoredOutput
+seed = H1Output (anchoredOriginalRealization seed)`. The raw output has
+`bottom_relative_pi1` and `top_relative_pi1` (relative endpoint path
+deformation at positive cuts) and `frontier_pi1` (based groups of each
+frontier component), as well as the neat defining functions. The
+standalone A2 marks are precisely its slab product endpoint/side marks.
+The A3 worker has no current global `RoundedInput` producer on these
+exact marks.
+
+The uninhabited-or-open input to investigate first is
+`SlabFaceMapsR2 (actualSlabPush h (a2Layout h) i)`. Its two
+`CornerRetractionR2` witnesses require each chosen region to contain
+the entire target face and the push of the corresponding raw face, a
+continuous retraction fixing that target face, and a homotopy in the
+actual Yplus carrier from the retracted map back to the inclusion.
+R2 uses those maps because the R1 literal marks gave overlapping
+images at the raw corners. Before applying marked van Kampen, check
+whether the standalone A2 marks can support these retractions and
+whether they meet the A3 frontier condition. A component or homotopy
+obstruction on these fixed marks must be reported on the actual
+objects. Any residual will name the precise missing topology.
+
+### Continuation 3 result
+
+`B1XMarks.exposed_Y_frontier` and `actualA2_no_A3` refute A3's boundary
+coverage on the standalone A2 marks. `B1XCorner` constructs both
+retractions on the slab union and `B1XFaceDomains` proves the pushed
+upper domain escapes that region. `B1XResidual.actual_face_maps_iff_minimal`
+names the two remaining retractions on inhabited minimal regions.
+`B1XRawGroups` proves the raw Y and Q based groups trivial by
+componentwise marked van Kampen. `actual_B1_exists_iff` reduces B1 to
+the full face maps and both frozen `Pi1Data` families on the same
+actual enlarged carriers. See the continuation 3 handoff for details.

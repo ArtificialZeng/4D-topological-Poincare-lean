@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:72:15: error: invalid `▸` notation, expected result type of cast is 
+  a ∈ C
+however, the equality 
+  pathComponentIn_congr hzC
+of type 
+  pathComponentIn U z = pathComponentIn U ↑x
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:91:6: error: Tactic `apply` failed: could not unify the conclusion of `isClosed_compl_iff.mpr`
+  IsClosed[?m.282] ?m.283ᶜ
+with the goal
+  IsClosed[instTopologicalSpaceSubtype] S
+
+Note: The full type of `isClosed_compl_iff.mpr` is
+  IsOpen[?m.282] ?m.283 → IsClosed[?m.282] ?m.283ᶜ
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : LocallyPathConnectedSpace X
+U V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝¹] V
+hcover : U ∪ V = univ
+hthin : ∀ (x y : ↑(U ∩ V)), Subsingleton (Path.Homotopic.Quotient x y)
+hX : ∀ (x : X), Subsingleton (FundamentalGroup X x)
+x : ↑U
+C : Set X := pathComponentIn U ↑x
+hCU : C ⊆ U
+hC : IsOpen[inst✝¹] C
+hCx : ↑x ∈ C
+hUC : IsOpen[inst✝¹] (U \ C)
+V' : Set X := V ∪ U \ C
+hV' : IsOpen[inst✝¹] V'
+hcover' : C ∪ V' = univ
+j : C(↑(C ∩ V'), ↑(U ∩ V)) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+a b : ↑(C ∩ V')
+S : Set ↑(U ∩ V) := Subtype.val ⁻¹' C
+ho : IsOpen[instTopologicalSpaceSubtype] S
+⊢ IsClosed[instTopologicalSpaceSubtype] S
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:101:8: error: 'change' tactic failed, pattern
+  Continuous[instTopologicalSpaceSubtype, inst✝¹] (S.piecewise Subtype.val fun x => ↑a)
+is not definitionally equal to target
+  Continuous[instTopologicalSpaceSubtype, inst✝¹] (Subtype.val ∘ fun z => if hz : ↑z ∈ C then ⟨↑z, ⋯⟩ else a)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:106:55: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:106:54: error: Application type mismatch: The argument
+  dif_pos z.property.left
+has type
+  dite (↑z ∈ C) ?m.364 ?m.365 = ?m.364 ⋯
+but is expected to have type
+  ↑(r (j z)) = ↑z
+in the application
+  Subtype.ext (dif_pos z.property.left)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:108:77: error(lean.invalidField): Invalid field `pathConnectedSpace`: The environment does not contain `Exists.pathConnectedSpace`, so it is not possible to project the field `pathConnectedSpace` from an expression
+  isPathConnected_pathComponentIn x.property
+of type
+  ∃ x_1 ∈ pathComponentIn U ↑x, ∀ ⦃y : X⦄, y ∈ pathComponentIn U ↑x → JoinedIn (pathComponentIn U ↑x) x_1 y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:122:51: error: Application type mismatch: The argument
+  Path.source p
+has type
+  p 0 = { as := x }.as
+but is expected to have type
+  ⟨↑(p 0), ⋯⟩ = z
+in the application
+  congrArg Subtype.val (Path.source p)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:123:51: error: Application type mismatch: The argument
+  Path.target p
+has type
+  p 1 = { as := x }.as
+but is expected to have type
+  ⟨↑(p 1), ⋯⟩ = z
+in the application
+  congrArg Subtype.val (Path.target p)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XCoverComponents.lean:126:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a.toArrow
+in the target expression
+  End.homEquiv ((FundamentalGroup.map incl z) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q))) =
+    End.homEquiv a
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : LocallyPathConnectedSpace X
+U V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝¹] V
+hcover : U ∪ V = univ
+hthin : ∀ (x y : ↑(U ∩ V)), Subsingleton (Path.Homotopic.Quotient x y)
+hX : ∀ (x : X), Subsingleton (FundamentalGroup X x)
+x : ↑U
+C : Set X := ⋯
+hCU : C ⊆ U
+hC : IsOpen[inst✝¹] C
+hCx : ↑x ∈ C
+hUC : IsOpen[inst✝¹] (U \ C)
+V' : Set X := ⋯
+hV' : IsOpen[inst✝¹] V'
+hcover' : C ∪ V' = univ
+j : C(↑(C ∩ V'), ↑(U ∩ V)) := ⋯
+hthin' : ∀ (a b : ↑(C ∩ V')), Subsingleton (Path.Homotopic.Quotient a b)
+this : PathConnectedSpace ↑C := ⋯
+z : ↑C := ⋯
+hCπ : Subsingleton (FundamentalGroup (↑C) z)
+incl : C(↑C, ↑U) := ⋯
+a : FundamentalGroup (↑U) x
+p : Path { as := x }.as { as := x }.as
+hp : Path.Homotopic.Quotient.mk p = a.toArrow
+q : Path z z := ⋯
+⊢ End.homEquiv ((FundamentalGroup.map incl z) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q))) =
+    End.homEquiv a
+
+exit=1 killed=None peak_rss_kb=4764048 secs=14 run=046-B1XCoverComponents
