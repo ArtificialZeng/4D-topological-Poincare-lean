@@ -1,0 +1,195 @@
+structure Poincare4D.Row4Design.TopologicalSubTower {Q : LevelTree} {m : ℕ} (G : GeometricTower Q (m + 1))
+  (a : PortIndex Q 0) : Type
+number of parameters: 4
+fields:
+  Poincare4D.Row4Design.TopologicalSubTower.tree : LevelTree
+  Poincare4D.Row4Design.TopologicalSubTower.tower : GeometricTower self.tree m
+  Poincare4D.Row4Design.TopologicalSubTower.pin : BlockPin self.tower
+  Poincare4D.Row4Design.TopologicalSubTower.into : C(↑(Poincare4D.PlacementContractR3.Stage self.tree m),
+      ↑(Poincare4D.PlacementContractR3.Stage Q (m + 1)))
+  Poincare4D.Row4Design.TopologicalSubTower.embedding : IsEmbedding ⇑self.into
+  Poincare4D.Row4Design.TopologicalSubTower.range_eq : range ⇑self.into = branchSet Q m a
+  Poincare4D.Row4Design.TopologicalSubTower.spine_eq : ∀ (j : Fin (m + 1)),
+      ⇑self.into '' lowerSpine self.tower.spines j = range ⇑self.into ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩
+  Poincare4D.Row4Design.TopologicalSubTower.root_eq : ⇑self.into '' range ⇑(rootMark self.tree m) =
+      range
+        ⇑((blockIn Q (m + 1) 0 ⋯ a.fst).comp
+            (Poincare4D.CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩)
+              a.snd))
+constructor:
+  Poincare4D.Row4Design.TopologicalSubTower.mk {Q : LevelTree} {m : ℕ} {G : GeometricTower Q (m + 1)}
+    {a : PortIndex Q 0} (tree : LevelTree) (tower : GeometricTower tree m) (pin : BlockPin tower)
+    (into : C(↑(Poincare4D.PlacementContractR3.Stage tree m), ↑(Poincare4D.PlacementContractR3.Stage Q (m + 1))))
+    (embedding : IsEmbedding ⇑into) (range_eq : range ⇑into = branchSet Q m a)
+    (spine_eq : ∀ (j : Fin (m + 1)), ⇑into '' lowerSpine tower.spines j = range ⇑into ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩)
+    (root_eq :
+      ⇑into '' range ⇑(rootMark tree m) =
+        range
+          ⇑((blockIn Q (m + 1) 0 ⋯ a.fst).comp
+              (Poincare4D.CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩)
+                a.snd))) :
+    Poincare4D.Row4Design.TopologicalSubTower G a
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:49:8: error: Application type mismatch: The argument
+  ContinuousOn.isOpen_inter_preimage (OpenPartialHomeomorph.continuousOn_symm ((A.chart x).restrOpen U hU))
+    ((A.chart x).restrOpen U hU).open_target ((A.chart y).restrOpen U hU).open_source
+has type
+  IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+    (((A.chart x).restrOpen U hU).target ∩ ↑((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source)
+but is expected to have type
+  IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+    (↑((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source)
+in the application
+  IsOpen.inter ((A.chart x).restrOpen U hU).open_target
+    (ContinuousOn.isOpen_inter_preimage (OpenPartialHomeomorph.continuousOn_symm ((A.chart x).restrOpen U hU))
+      ((A.chart x).restrOpen U hU).open_target ((A.chart y).restrOpen U hU).open_source)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:69:25: error: Ambiguous term
+  Row3Geometry
+Possible interpretations:
+  R2.Row3Geometry T : Type
+  
+  Poincare4D.Row34R3.Row3Geometry T : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:74:40: error(lean.unknownIdentifier): Unknown identifier `SpinesR3Assembly.finiteSpines`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:94:46: error: Ambiguous term
+  Row3Geometry
+Possible interpretations:
+  R2.Row3Geometry Q : Type
+  
+  Poincare4D.Row34R3.Row3Geometry Q : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:98:4: error: Ambiguous term
+  Row3Geometry
+Possible interpretations:
+  R2.Row3Geometry Q : Type
+  
+  Poincare4D.Row34R3.Row3Geometry Q : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:126:21: error(lean.unknownIdentifier): Unknown identifier `SpinesR3Assembly.finiteSpines`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:127:9: error: Ambiguous term
+  Row3Geometry
+Possible interpretations:
+  R2.Row3Geometry Q : Type
+  
+  Poincare4D.Row34R3.Row3Geometry Q : Type
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:135:12: error(lean.unknownIdentifier): Unknown identifier `restrictRow3Geometry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:133:36: error: unsolved goals
+Q : LevelTree
+R : Row3Output sorry
+E : sorry
+a : PortIndex Q 1
+U : Set (Handle Q)
+hU : IsOpen U
+hsub : U ⊆ sorry
+hcore : ∀ (b : ?m.55 R E a U hU hsub) (z : ?m.56 R E a U hU hsub b), sorry ∈ U
+htorus : ∀ (b : ?m.58 R E a U hU hsub hcore) (p : ?m.60 R E a U hU hsub hcore b), sorry ∈ U
+hasph : ∀ (g : C(CylinderSphere, R2.Complement Q)), (∀ (s : CylinderSphere), ↑↑(g s) ∈ U) → g.Nullhomotopic
+hess : ¬(R.compression a.fst a.snd).sphere.Nullhomotopic
+hcap : CapInteriorSmoothingTarget
+⊢ False
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:164:21: error(lean.invalidField): Invalid field `eventuallyEq_of_mem`: The environment does not contain `Function.eventuallyEq_of_mem`, so it is not possible to project the field `eventuallyEq_of_mem` from an expression
+  OpenPartialHomeomorph.leftInvOn φ
+of type
+  ?m.223 ∈ φ.source → ↑φ.symm (↑φ ?m.223) = ?m.223
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:172:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NontriviallyNormedField ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:172:53: error: Type mismatch: After simplification, term
+  hlin
+ has type
+  HasDerivAt (fun t => t • e) e 0
+but is expected to have type
+  HasDerivAt ?m.383 ?m.384 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:172:21: error: Application type mismatch: The argument
+  hInvDeriv
+has type
+  HasFDerivAt (↑φ.symm) (↑L.symm) 0
+but is expected to have type
+  HasFDerivAt ?m.387 ?m.388 (?m.383 0)
+in the application
+  HasFDerivAt.comp_hasDerivAt 0 hInvDeriv
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:176:34: error: unsolved goals
+φ : OpenPartialHomeomorph (Fin 4 → ℝ) (Fin 4 → ℝ)
+L : (Fin 4 → ℝ) ≃L[ℝ] Fin 4 → ℝ
+h0src : 0 ∈ φ.source
+hφ0 : ↑φ 0 = 0
+hderiv : HasFDerivAt (↑φ) (↑L) 0
+himage : ∀ y ∈ φ.source, ↑φ y ∈ vCreaseSet ↔ 0 ≤ y 0
+h0tgt : 0 ∈ φ.target
+hInvDeriv : HasFDerivAt (↑φ.symm) (↑L.symm) 0
+e : Fin 4 → ℝ
+he : ∀ (t : ℝ), 0 ≤ t → t • e ∈ vCreaseSet
+hray : HasDerivAt (fun t => ↑φ.symm (t • e) 0) (L.symm e 0) 0
+⊢ 0 = ↑φ 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:188:73: error(lean.invalidField): Invalid field `tendsto_slope_zero_right`: The environment does not contain `HasFDerivAtFilter.tendsto_slope_zero_right`, so it is not possible to project the field `tendsto_slope_zero_right` from an expression
+  HasDerivAt.hasDerivWithinAt hray
+of type
+  HasFDerivAtFilter (fun t => ↑φ.symm (t • e) 0) (ContinuousLinearMap.toSpanSingleton ℝ (L.symm e 0))
+    (𝓝[Ioi 0] 0 ×ˢ pure 0)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:192:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑φ.symm (0 • e) 0
+in the target expression
+  0 ≤ (t - 0)⁻¹ * (↑φ.symm (t • e) 0 - ↑φ.symm (0 • e) 0)
+
+φ : OpenPartialHomeomorph (Fin 4 → ℝ) (Fin 4 → ℝ)
+L : (Fin 4 → ℝ) ≃L[ℝ] Fin 4 → ℝ
+h0src : 0 ∈ φ.source
+hφ0 : ↑φ 0 = 0
+hderiv : HasFDerivAt (↑φ) (↑L) 0
+himage : ∀ y ∈ φ.source, ↑φ y ∈ vCreaseSet ↔ 0 ≤ y 0
+h0tgt : 0 ∈ φ.target
+hInvDeriv : HasFDerivAt (↑φ.symm) (↑L.symm) 0
+e : Fin 4 → ℝ
+he : ∀ (t : ℝ), 0 ≤ t → t • e ∈ vCreaseSet
+hray : HasDerivAt (fun t => ↑φ.symm (t • e) 0) (L.symm e 0) 0
+h0symm : ↑φ.symm 0 = 0
+hge : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 ≤ ↑φ.symm (t • e) 0
+hlim : Filter.Tendsto (fun t => (t - 0)⁻¹ * (↑φ.symm (t • e) 0 - ↑φ.symm (0 • e) 0)) (𝓝[>] 0) (𝓝 (L.symm e 0))
+t : ℝ
+ht : 0 ≤ ↑φ.symm (t • e) 0
+htpos : t ∈ Ioi 0
+hz : ↑φ.symm (0 • e) 0 = 0
+⊢ 0 ≤ (t - 0)⁻¹ * (↑φ.symm (t • e) 0 - ↑φ.symm (0 • e) 0)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:216:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NontriviallyNormedField ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:216:45: error: Type mismatch: After simplification, term
+  hlin
+ has type
+  HasDerivAt (fun t => t • v) v 0
+but is expected to have type
+  HasDerivAt ?m.1723 ?m.1724 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:216:16: error: Application type mismatch: The argument
+  hderiv
+has type
+  HasFDerivAt (↑φ) (↑L) 0
+but is expected to have type
+  HasFDerivAt ?m.1727 ?m.1728 (?m.1723 0)
+in the application
+  HasFDerivAt.comp_hasDerivAt 0 hderiv
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:219:4: error: Type mismatch: After simplification, term
+  hproj
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (⇑(ContinuousLinearMap.proj 3) ∘ fun t => ↑φ (t • v)) 2 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => ↑φ (t • v) 3) 2 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:222:4: error: Type mismatch: After simplification, term
+  hproj
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (⇑(ContinuousLinearMap.proj 0) ∘ fun t => ↑φ (t • v)) 0 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => ↑φ (t • v) 0) 0 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:224:78: error(lean.invalidField): Invalid field `tendsto_slope_zero_right`: The environment does not contain `HasFDerivAtFilter.tendsto_slope_zero_right`, so it is not possible to project the field `tendsto_slope_zero_right` from an expression
+  HasDerivAt.hasDerivWithinAt hcomp3
+of type
+  HasFDerivAtFilter (fun t => ↑φ (t • v) 3) (ContinuousLinearMap.toSpanSingleton ℝ 2) (𝓝[Ioi 0] 0 ×ˢ pure 0)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/probe_row34/dev/probe/ReviewRow34Counter.lean:226:53: error(lean.invalidField): Invalid field `tendsto_slope_zero_right`: The environment does not contain `HasFDerivAtFilter.tendsto_slope_zero_right`, so it is not possible to project the field `tendsto_slope_zero_right` from an expression
+  HasDerivAt.hasDerivWithinAt hcomp0
+of type
+  HasFDerivAtFilter (fun t => ↑φ (t • v) 0) (ContinuousLinearMap.toSpanSingleton ℝ 0) (𝓝[Ioi 0] 0 ×ˢ pure 0)
+
+exit=1 killed=None peak_rss_kb=4861248 secs=127 run=001-ReviewRow34Counter

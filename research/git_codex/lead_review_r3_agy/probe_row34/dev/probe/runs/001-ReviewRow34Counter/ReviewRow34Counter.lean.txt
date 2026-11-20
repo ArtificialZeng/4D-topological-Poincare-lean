@@ -1,0 +1,242 @@
+import R3CStatements
+import R3CInhabit
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+open Set Metric Topology
+open scoped ContinuousMap Manifold ContDiff
+
+namespace ReviewRow34Counter
+open Poincare4D.Row34R3
+open Poincare4D.Thm51Rows34
+open Poincare4D.Thm51Rows34.R2
+open Poincare4D.PlacementContractR3
+open Poincare4D.FiniteBranchingPlumbingTower
+
+#print Poincare4D.Row4Design.TopologicalSubTower
+
+/-- Restrict an `OrientedCharts` system to any open subset `U ⊆ A.regular`. -/
+def restrictOrientedCharts {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X]
+    (A : OrientedCharts E X) (U : Set X) (hU : IsOpen U) (hsub : U ⊆ A.regular) :
+    OrientedCharts E X where
+  regular := U
+  open_regular := hU
+  chart x := (A.chart x).restrOpen U hU
+  source_subset x := by
+    intro y hy
+    exact hy.2
+  mem_source x hx := ⟨A.mem_source x (hsub hx), hx⟩
+  smooth_transition x y := by
+    have hEq : EqOn (((A.chart y).restrOpen U hU) ∘ ((A.chart x).restrOpen U hU).symm)
+        ((A.chart y) ∘ (A.chart x).symm)
+        (((A.chart x).restrOpen U hU).target ∩ ((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source) := by
+      intro z _
+      rfl
+    have hSub : ((A.chart x).restrOpen U hU).target ∩
+        ((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source ⊆
+        (A.chart x).target ∩ (A.chart x).symm ⁻¹' (A.chart y).source := by
+      rintro z ⟨hz1, hz2⟩
+      exact ⟨hz1.1, hz2.1⟩
+    exact (A.smooth_transition x y).mono hSub |>.congr hEq
+  positive_transition x y z hzx hzy := by
+    have hOpen : IsOpen (((A.chart x).restrOpen U hU).target ∩
+        ((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source) :=
+      ((A.chart x).restrOpen U hU).open_target.inter
+        (((A.chart x).restrOpen U hU).continuousOn_symm.isOpen_inter_preimage
+          ((A.chart x).restrOpen U hU).open_target ((A.chart y).restrOpen U hU).open_source)
+    have hz_mem : (A.chart x) z ∈ ((A.chart x).restrOpen U hU).target ∩
+        ((A.chart x).restrOpen U hU).symm ⁻¹' ((A.chart y).restrOpen U hU).source := by
+      refine ⟨((A.chart x).restrOpen U hU).map_source hzx, ?_⟩
+      change ((A.chart x).symm ((A.chart x) z)) ∈ (A.chart y).source ∩ U
+      rw [(A.chart x).left_inv hzx.1]
+      exact hzy
+    have hEv : (((A.chart y).restrOpen U hU) ∘ ((A.chart x).restrOpen U hU).symm) =ᶠ[𝓝 ((A.chart x) z)]
+        ((A.chart y) ∘ (A.chart x).symm) :=
+      Filter.eventuallyEq_of_mem (hOpen.mem_nhds hz_mem) (fun _ _ => rfl)
+    have hfd : fderiv ℝ (((A.chart y).restrOpen U hU) ∘ ((A.chart x).restrOpen U hU).symm)
+        (((A.chart x).restrOpen U hU) z) =
+        fderiv ℝ ((A.chart y) ∘ (A.chart x).symm) ((A.chart x) z) := hEv.fderiv_eq
+    rw [hfd]
+    exact A.positive_transition x y z hzx.1 hzy.1
+
+/-- Any `ImmersedSurface` into `complementAmbient` stays an `ImmersedSurface` after shrinking
+`charts.regular` to an open `U` that still covers the image of the regular locus. -/
+def restrictImmersed {Q A : Type*} [TopologicalSpace A]
+    {T : LevelTree} (E : Row3Geometry T) (U : Set (Handle T)) (hU : IsOpen U)
+    (hsub : U ⊆ E.charts.regular)
+    {f : C(A, Complement T)}
+    (S : ImmersedSurface (coreAmbient E) f)
+    (himg : ∀ a ∈ S.source.regular, (f a).val.val ∈ U) :
+    ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines T 2) 1
+      (restrictOrientedCharts E.charts U hU hsub)) f where
+  source := S.source
+  image_regular := himg
+  smooth a ha := by
+    have hEv : sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines T 2) 1
+        (restrictOrientedCharts E.charts U hU hsub)) S.source f a (f a) =ᶠ[𝓝 (S.source.chart a a)]
+        sheetCoordinates (coreAmbient E) S.source f a (f a) :=
+      Filter.EventuallyEq.of_eq rfl
+    exact (S.smooth a ha).congr_of_eventuallyEq hEv
+  rank_two a ha := by
+    have hEv : sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines T 2) 1
+        (restrictOrientedCharts E.charts U hU hsub)) S.source f a (f a) =ᶠ[𝓝 (S.source.chart a a)]
+        sheetCoordinates (coreAmbient E) S.source f a (f a) :=
+      Filter.EventuallyEq.of_eq rfl
+    rw [hEv.fderiv_eq]
+    exact S.rank_two a ha
+
+/-- Restricting `E.charts.regular` to ANY open subset `U ⊆ E.charts.regular` covering the cores
+and inward tori produces a valid `Row3Geometry Q` with `E'.charts.regular = U`. -/
+def restrictRow3Geometry {Q : LevelTree} (E : Row3Geometry Q)
+    (U : Set (Handle Q)) (hU : IsOpen U) (hsub : U ⊆ E.charts.regular)
+    (hcore : ∀ a z, (E.core a z).val.val ∈ U)
+    (htorus : ∀ a p, (E.torus a p).val.val ∈ U) :
+    Row3Geometry Q where
+  charts := restrictOrientedCharts E.charts U hU hsub
+  base := E.base
+  core := E.core
+  core_proper := E.core_proper
+  core_image := E.core_image
+  core_immersion a := restrictImmersed E U hU hsub (E.core_immersion a) (fun z _ => hcore a z)
+  core_regular := E.core_regular
+  core_based := E.core_based
+  torus_radius := E.torus_radius
+  torus_radius_mem := E.torus_radius_mem
+  torus := E.torus
+  torus_eq := E.torus_eq
+  torus_immersion a := restrictImmersed E U hU hsub (E.torus_immersion a) (fun p _ => htorus a p)
+  torus_regular := E.torus_regular
+  single a := by
+    refine ⟨(E.single a).first, (E.single a).second, ?_, (E.single a).unique⟩
+    refine ⟨(E.single a).transverse.first_regular, (E.single a).transverse.second_regular,
+      (E.single a).transverse.incidence, ?_⟩
+    exact (E.single a).transverse.determinant_ne
+  other_core := E.other_core
+
+/-- Consequence: whenever `E : Row3Geometry Q` admits an open `U ⊆ E.charts.regular` covering
+`E.core ∪ E.torus` in which every sphere is nullhomotopic in `Complement Q` (e.g. a small regular
+neighborhood of `⋃ a (range (E.core a) ∪ range (E.torus a))`, whose components are `≃ T² ∨ ⋁ S¹`,
+hence aspherical), while `(R.compression a.1 a.2).sphere` is essential in `Complement Q`,
+BOTH `CapInteriorSmoothingTarget` and `torusCompressionBridgeTarget` are FALSE. -/
+theorem not_capInteriorSmoothing_of_aspherical_nbhd {Q : LevelTree}
+    (R : Row3Output (SpinesR3Assembly.finiteSpines Q 2))
+    (E : Row3Geometry Q) (a : PortIndex Q 1)
+    (U : Set (Handle Q)) (hU : IsOpen U) (hsub : U ⊆ E.charts.regular)
+    (hcore : ∀ b z, (E.core b z).val.val ∈ U)
+    (htorus : ∀ b p, (E.torus b p).val.val ∈ U)
+    (hasph : ∀ g : C(CylinderSphere, Complement Q), (∀ s, (g s).val.val ∈ U) → g.Nullhomotopic)
+    (hess : ¬ ((R.compression a.1 a.2).sphere).Nullhomotopic) :
+    ¬ CapInteriorSmoothingTarget := by
+  intro hcap
+  let E' := restrictRow3Geometry E U hU hsub hcore htorus
+  obtain ⟨f, S, hreg, hhom⟩ := hcap Q R E' a
+  have hfU : ∀ s : CylinderSphere, (f s).val.val ∈ U := fun s =>
+    S.image_regular s (hreg.symm ▸ mem_univ s)
+  have hfNull : f.Nullhomotopic := hasph f hfU
+  have hcomp : ((R.compression a.1 a.2).sphere).Homotopic f :=
+    (row3UnfoldedRounded_from_compression R a (by norm_num : (0 : ℝ) < 1 / 7) le_rfl).trans hhom
+  obtain ⟨c, hc⟩ := hfNull
+  exact hess ⟨c, hcomp.trans hc⟩
+
+/-- Elementary 4D V-crease obstruction: the image of the closed half-space `{x 3 ≤ 0}` under the
+global homeomorphism `h(x) = (x 0, x 1, x 2, x 3 + |x 0|)` is `S = {x | x 3 ≤ |x 0|}`.
+No `C¹` local diffeomorphism `φ` can map `{y | 0 ≤ y 0}` onto `S` near `0`, because the tangent
+cone of `S` at `0` is non-convex (`(1,0,0,1)` and `(-1,0,0,1)` lie in it, while `(0,0,0,2)` enters
+the open exterior `Sᶜ`). This directly refutes universal `graftTarget` over purely topological
+`SubTower`s (`TopologicalSubTower`). -/
+def vCreaseSet : Set (Fin 4 → ℝ) := {x | x 3 ≤ |x 0|}
+
+theorem vCrease_not_C1_halfSpace
+    (φ : OpenPartialHomeomorph (Fin 4 → ℝ) (Fin 4 → ℝ))
+    (L : (Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ))
+    (h0src : (0 : Fin 4 → ℝ) ∈ φ.source)
+    (hφ0 : φ 0 = 0)
+    (hderiv : HasFDerivAt φ (L : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) 0)
+    (himage : ∀ y ∈ φ.source, φ y ∈ vCreaseSet ↔ 0 ≤ y 0) : False := by
+  have h0tgt : (0 : Fin 4 → ℝ) ∈ φ.target := hφ0 ▸ φ.map_source h0src
+  have hInvDeriv : HasFDerivAt φ.symm (L.symm : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) 0 := by
+    have h1 : HasFDerivAt φ.symm (L.symm : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) (φ 0) :=
+      hderiv.of_local_left_inverse (φ.continuousAt_symm h0tgt)
+        (φ.leftInvOn.eventuallyEq_of_mem (φ.open_source.mem_nhds h0src))
+        |>.congr_of_eventuallyEq (by rfl)
+    simpa [hφ0] using h1
+  have hv_nonneg : ∀ (e : Fin 4 → ℝ), (∀ t : ℝ, 0 ≤ t → t • e ∈ vCreaseSet) → 0 ≤ (L.symm e) 0 := by
+    intro e he
+    have hray : HasDerivAt (fun t : ℝ => φ.symm (t • e) 0) ((L.symm e) 0) 0 := by
+      have hlin : HasDerivAt (fun t : ℝ => t • e) e 0 := by
+        simpa using (hasDerivAt_id (0 : ℝ)).smul_const e
+      have hcomp := (hInvDeriv.comp_hasDerivAt 0 (by simpa using hlin))
+      have hproj : HasFDerivAt (fun y : Fin 4 → ℝ => y 0) (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 4)) (φ.symm 0) :=
+        (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 4)).hasFDerivAt
+      simpa using hproj.comp_hasDerivAt 0 hcomp
+    have h0symm : φ.symm 0 = 0 := by rw [← hφ0, φ.left_inv h0src]
+    have hge : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 ≤ φ.symm (t • e) 0 := by
+      have hmem : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), t • e ∈ φ.target :=
+        ((continuous_id.smul continuous_const).continuousAt.preimage_mem_nhds
+          (by simpa using φ.open_target.mem_nhds h0tgt))
+      filter_upwards [nhdsWithin_le_nhds hmem, self_mem_nhdsWithin] with t ht htpos
+      have hys : φ.symm (t • e) ∈ φ.source := φ.map_target ht
+      have hmemS : φ (φ.symm (t • e)) ∈ vCreaseSet := by
+        rw [φ.right_inv ht]; exact he t (le_of_lt htpos)
+      exact (himage _ hys).mp hmemS
+    have hlim : Filter.Tendsto (fun t : ℝ => (t - 0)⁻¹ * (φ.symm (t • e) 0 - φ.symm (0 • e) 0))
+        (𝓝[>] 0) (𝓝 ((L.symm e) 0)) := by
+      simpa [slope_def_field] using (hray.hasDerivWithinAt (s := Ioi 0)).tendsto_slope_zero_right
+    have hnonneg : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 ≤ (t - 0)⁻¹ * (φ.symm (t • e) 0 - φ.symm (0 • e) 0) := by
+      filter_upwards [hge, self_mem_nhdsWithin] with t ht htpos
+      have hz : φ.symm ((0 : ℝ) • e) 0 = 0 := by simp [h0symm]
+      rw [hz, sub_zero, sub_zero]
+      exact mul_nonneg (inv_nonneg.mpr (le_of_lt htpos)) ht
+    exact ge_of_tendsto hlim hnonneg
+  let e1 : Fin 4 → ℝ := ![1, 0, 0, 1]
+  let e2 : Fin 4 → ℝ := ![-1, 0, 0, 1]
+  have he1 : ∀ t : ℝ, 0 ≤ t → t • e1 ∈ vCreaseSet := by
+    intro t ht
+    change t * 1 ≤ |t * 1|
+    rw [mul_one, abs_of_nonneg ht]
+  have he2 : ∀ t : ℝ, 0 ≤ t → t • e2 ∈ vCreaseSet := by
+    intro t ht
+    change t * 1 ≤ |t * (-1)|
+    rw [mul_one, mul_neg_one, abs_neg, abs_of_nonneg ht]
+  have hv1 : 0 ≤ (L.symm e1) 0 := hv_nonneg e1 he1
+  have hv2 : 0 ≤ (L.symm e2) 0 := hv_nonneg e2 he2
+  let v : Fin 4 → ℝ := L.symm e1 + L.symm e2
+  have hv0 : 0 ≤ v 0 := add_nonneg hv1 hv2
+  have hLv : L v = ![0, 0, 0, 2] := by
+    change L (L.symm e1 + L.symm e2) = _
+    rw [map_add, L.apply_symm_apply, L.apply_symm_apply]
+    ext i; fin_cases i <;> norm_num [e1, e2]
+  have hray3 : HasDerivAt (fun t : ℝ => φ (t • v)) (L v) 0 := by
+    have hlin : HasDerivAt (fun t : ℝ => t • v) v 0 := by
+      simpa using (hasDerivAt_id (0 : ℝ)).smul_const v
+    simpa using hderiv.comp_hasDerivAt 0 (by simpa using hlin)
+  have hcomp3 : HasDerivAt (fun t : ℝ => φ (t • v) 3) 2 0 := by
+    have hproj := (ContinuousLinearMap.proj (R := ℝ) (3 : Fin 4)).hasFDerivAt.comp_hasDerivAt 0 hray3
+    simpa [hLv] using hproj
+  have hcomp0 : HasDerivAt (fun t : ℝ => φ (t • v) 0) 0 0 := by
+    have hproj := (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 4)).hasFDerivAt.comp_hasDerivAt 0 hray3
+    simpa [hLv] using hproj
+  have hlim3 : Filter.Tendsto (fun t : ℝ => t⁻¹ * φ (t • v) 3) (𝓝[>] 0) (𝓝 2) := by
+    simpa [slope_def_field, hφ0] using (hcomp3.hasDerivWithinAt (s := Ioi 0)).tendsto_slope_zero_right
+  have hlim0 : Filter.Tendsto (fun t : ℝ => |t⁻¹ * φ (t • v) 0|) (𝓝[>] 0) (𝓝 0) := by
+    have h := (hcomp0.hasDerivWithinAt (s := Ioi 0)).tendsto_slope_zero_right
+    simpa [slope_def_field, hφ0] using h.abs
+  have hle_ev : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), t⁻¹ * φ (t • v) 3 ≤ |t⁻¹ * φ (t • v) 0| := by
+    have hmem : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), t • v ∈ φ.source :=
+      ((continuous_id.smul continuous_const).continuousAt.preimage_mem_nhds
+        (by simpa using φ.open_source.mem_nhds h0src))
+    filter_upwards [nhdsWithin_le_nhds hmem, self_mem_nhdsWithin] with t ht htpos
+    have htv0 : 0 ≤ (t • v) 0 := mul_nonneg (le_of_lt htpos) hv0
+    have hS : φ (t • v) ∈ vCreaseSet := (himage _ ht).mpr htv0
+    have hS' : φ (t • v) 3 ≤ |φ (t • v) 0| := hS
+    have hinv : 0 ≤ t⁻¹ := inv_nonneg.mpr (le_of_lt htpos)
+    calc t⁻¹ * φ (t • v) 3 ≤ t⁻¹ * |φ (t • v) 0| := mul_le_mul_of_nonneg_left hS' hinv
+      _ = |t⁻¹ * φ (t • v) 0| := by rw [abs_mul, abs_of_nonneg hinv]
+  have h2le0 : (2 : ℝ) ≤ 0 := le_of_tendsto_of_tendsto hlim3 hlim0 hle_ev
+  linarith
+
+end ReviewRow34Counter
