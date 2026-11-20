@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:130:4: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+h : ℕ
+X_init : Set ↑(W U)
+hdeep : {x | R.inputs.level h ≤ R.function x} ⊆ X_init
+Φ : ProductChartInTail U X_init
+hK : IsCompact (Φ.toFun '' closedBall 0 5 ×ˢ univ)
+hcov : Φ.toFun '' closedBall 0 5 ×ˢ univ ⊆ ⋃ n, interior (R.exhaustion n)
+s : Finset ℕ
+hs : Φ.toFun '' closedBall 0 5 ×ˢ univ ⊆ ⋃ i ∈ s, interior (R.exhaustion i)
+k : ℕ := s.sup id
+hk : Φ.toFun '' closedBall 0 5 ×ˢ univ ⊆ R.exhaustion k
+hmono : StrictMono R.inputs.level
+w : ↑(CappedCylinder ↑U)
+hw : w ∈ {x | R.inputs.level (max h (k + 1)) ≤ R.function x}
+hwX : w ∈ X_init
+hmem : w ∈ Φ.toFun '' closedBall 0 5 ×ˢ univ
+hle : R.function w ≤ R.inputs.level k
+hlt : R.inputs.level k < R.inputs.level (max h (k + 1))
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4319472 secs=44 run=056-I4CWitnessGeom

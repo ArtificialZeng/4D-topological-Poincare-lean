@@ -41,5 +41,6 @@ $$\Psi(X, C) : H_2(X, \partial^-_n X; \mathbb{Z}) \xrightarrow{\;\partial\;} H_1
     - `i4FiniteGenH2_of_compactH1FG`: `I4CompactH1FG U → I4FiniteGenH2 R` (all of I4a reduced to 1 open leaf).
     - `i4GeometryWR21_of_remaining_leaves`: reduces frozen `i4GeometryWR21 R` to the 4 remaining open leaves `I4CompactH1FG U`, `I4TraceH1Zero U`, `I4GeneratorBatch R` (**obstructed as frozen**), and `I4PreservesInv123 R`.
     - `i4GeometryR21_of_remaining_leaves` and `improveTarget_three_of_remaining_leaves`.
-- **Audit** (`I4CAudit.lean`): **DONE** (`I4CAudit-001.json`, official exit 0; `EXACT_TYPES PASS`, `FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS`, 12 owned modules / 239 declarations / 68,399 transitive closure constants / std-3 axioms `[Quot.sound, Classical.choice, propext]`).
-- **Handoff** (`HANDOFF.md`): **DONE**.
+- **Audit** (`I4CAudit.lean`): **DONE** (`I4CAudit-002.json`, official exit 0; `EXACT_TYPES PASS` on 16 theorems, `FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS`, 17 owned modules / 404 declarations / 69,689 transitive closure constants / std-3 axioms `[Quot.sound, Classical.choice, propext]`).
+- **Continuation 2 Adjudication** (`VERDICT.md`, `I4CWitnessModel`, `I4CWitnessGeom`, `I4CWitness`, `I4CAdjudicateCX`, `I4CRepairR22`): **DONE** (verdict: **FALSE AS STATED**; T1 witness refutation `not_i4GeometryWR21_of_witness`; T2 paired-run refutations `not_cxConnectingDiskImageLeaf_of_witness` & `not_cxDiskGenerationLeaf_of_witness`; T3 unique minimal repair `i4AllowedR22`/`i4GeometryWR22` with re-proved consumer `improveTargets_of_geometry_R22` and 2-step reduction `i4GeometryWR22_of_two_stage_leaves`).
+- **Handoff** (`HANDOFF.md`, `VERDICT.md`): **DONE**.

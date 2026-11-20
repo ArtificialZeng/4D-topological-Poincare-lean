@@ -26,9 +26,15 @@ All receipts live under `/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex
 | `I4CAttachArc` | `I4CAttachArc-001.json` | 233 | `isConnected_attachArc_two`, `clopen_in_minusBoundary`, `placement_eq_interior_of_attach_in_interiorStratum`, `emptyHandleResultR2` |
 | `I4CObstruction` | `I4CObstruction-001.json` | 281 | **Compiled obstruction to frozen `i4GeometryWR21`**: `clopen_obstruction_step`, `not_iterProg_i4Allowed_of_clopen_obstruction`, `not_seqProg_i4Allowed_of_clopen_obstruction` |
 | `I4CAssembly` | `I4CAssembly-001.json` | 71 | Plugs all 5 proved leaves into the chain: `i4FiniteGenH2_of_compactH1FG`, `i4GeometryWR21_of_remaining_leaves`, `i4GeometryR21_of_remaining_leaves`, `improveTarget_three_of_remaining_leaves` |
-| `I4CAudit` | `I4CAudit-001.json` | 215 | Throwing audit: `EXACT_TYPES PASS` (10 theorems), `FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS`, 12 modules / 239 declarations / 68,399 transitive closure constants / std-3 axioms `[Quot.sound, Classical.choice, propext]` |
+| `I4CAdjudicateCX` | `I4CAdjudicateCX-001.json` | 296 | **Cont. 2 T2 + annulus engine**: `clopenObstructionMap_ne_zero_of_annulus_retract`, `clopenObstructionMap_eq_zero_of_mem_span_cxDiskClasses`, `not_cxConnectingDiskImage_of_clopen_obstruction`, `not_cxDiskGeneration_of_clopen_obstruction` |
+| `I4CWitnessModel` | `I4CWitnessModel-001.json` | 256 | **Cont. 2 T1**: explicit polynomial surgery sets `witnessD1`, `witnessN2`, radial-blend retraction `witnessRetVec : ℝ⁴ → S¹`, meridian `meridian4` |
+| `I4CWitnessGeom` | `I4CWitnessGeom-001.json` | 279 | **Cont. 2 T1**: `ProductChartInTail`, `witnessTail`, `witnessC0_props`, `isClosed_witnessTail`, `exists_deep_witnessTail`, global retraction `witnessRetMap` |
+| `I4CWitness` | `I4CWitness-001.json` | 201 | **Cont. 2 T1 & T2**: unconditional `witnessTail_clopenObstruction_ne_zero`, `not_i4GeometryWR21_of_witness`, `not_cxConnectingDiskImageLeaf_of_witness`, `not_cxDiskGenerationLeaf_of_witness` |
+| `I4CRepairR22` | `I4CRepairR22-001.json` | 200 | **Cont. 2 T3**: minimal repair `i4AllowedR22`/`i4GeometryWR22`, `improveTarget_three_of_WR22`, `improveTargets_of_geometry_R22` (unchanged `stagesMeetFrontier R`), `clopenObstructionMap_eq_zero_of_frontierComponentsMeetSide`, `i4GeometryWR22_of_two_stage_leaves` |
+| `I4CAudit` | `I4CAudit-002.json` | 241 | Throwing audit (Run 1 + Cont. 2): `EXACT_TYPES PASS` (16 theorems), `FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS`, 17 modules / 404 declarations / 69,689 transitive closure constants / std-3 axioms `[Quot.sound, Classical.choice, propext]` |
 
 Non-code deliverables in the same scope:
+- `VERDICT.md` (Cont. 2 T3, 19 lines: verdict **FALSE AS STATED**, evidence theorems, adjudication of paired run, single recommended repair `i4AllowedR22`)
 - `LANE_STATUS.md` (T1 status, inputs, obstruction summary, final target tracker)
 - `CHAIN.md` (T1 complete 9-leaf chain, verified homology library inventory — correcting the outdated `lead_h1_exchanges/PROOF_DAG.md:52` note — and mathematical analysis of the frozen obstruction)
 - `PROGRESS.md` (UTC timeline)
@@ -72,10 +78,11 @@ Inside any product chart `B^4 × [0, 1]` of a tail `X_init` satisfying `InvUpTo 
 3. The annulus `γ' × [1/2 + ε, 1]` between `C_0` and `V_s` represents a class `g ∈ H_2(X_bad, ∂⁻_n X_bad; ℤ)` with `Ψ(X_bad, C_0)(g) = ±[γ] ≠ 0`.
 4. By `not_seqProg_i4Allowed_of_clopen_obstruction`, **no** finite sequence of subtracted 2-handle batches can reach `InvUpTo 4 n` from `X_bad`.
 
-### Minimal repair options for the lead
-- **Option A (recommended, smallest downstream impact)**: Strengthen `i4GeometryWR21 R` (and `stagesMeetFrontier R` / `improveTarget_three_of_WR21`) by adding the converse frontier condition `FrontierComponentsMeetSide U (minusSide n) X` (every component of `frontier X` meets `X ∩ V_s`, i.e., `π_0(X ∩ V_s) → π_0(∂⁻_n X)` is surjective), which is already true of the stage tails produced by I2/I3 (or ensured by connecting isolated interior frontier components in I2).
-- **Option B**: Widen `i4Allowed` from `m = .subtract ∧ k = 2` to `m = .subtract ∧ (k = 1 ∨ k = 2)` so subtracted 1-handles can tunnel isolated interior frontier components to `V_s` before subtracting 2-handles (matching Freedman's p. 442 remark that `π_1`-surjectivity / connectivity of the relative boundary is needed before representing `H_2(X, ∂⁻)` by disks).
-- **Secondary design note**: Check whether the consumer `H1HandleReduce` / `H1I2Status` needs any adjustment if Option A or B is adopted, and verify whether `HandleSiteR2` (`Placement.mixed`) suffices for 2-handles meeting `V_s` along multiple arcs or if every relative 2-disk generator can be isotoped to a single boundary arc (`.mixed`), interior (`.interior`), or boundary (`.half`).
+### Recommended minimal repair (adjudicated in Continuation 2 — Option B ONLY)
+- **Recommended repair (Option B, formally verified in `I4CRepairR22.lean`)**: Widen `i4Allowed` from `m = .subtract ∧ k = 2` to `i4AllowedR22 m _ k := m = .subtract ∧ (k = 1 ∨ k = 2)`, defining `i4GeometryWR22 R` via `seqProg (stepW i4AllowedR22)`.
+  - **Why Option A (`FrontierComponentsMeetSide`) is REJECTED**: `improveTarget R 3` quantifies over arbitrary `ProtectedTails R` with `Cumulative 3` (which can include `witnessTail Φ`), so `stagesMeetFrontier R` CANNOT discharge `FrontierComponentsMeetSide` — Option A would break `improveTargets_of_geometry`.
+  - **Why Option B succeeds cleanly**: `improveTarget_three_of_WR22` and `improveTargets_of_geometry_R22` (`I4CRepairR22-001.json`) go through with the **exact same** `stagesMeetFrontier R` and `handleNeatTargetR2_holds .attach` (zero new hypotheses on I2, I3, I5, or Q4). Step 1 (`k = 1` subtracted handles) tunnels isolated interior frontier components to `V_s` (codimension 4, preserving `Inv1–3` and establishing `FrontierComponentsMeetSide`, where `clopenObstructionMap_eq_zero_of_frontierComponentsMeetSide` proves the obstruction vanishes identically); Step 2 (`k = 2`) kills `H_2` via relative Hurewicz (`i4GeometryWR22_of_two_stage_leaves`).
+- **Paired run adjudication (`codex-3/.../lead_h1_i4_chain_r16_cx`)**: The paired run did NOT escape the obstruction — its reduction relies on the open leaf `ConnectingDiskImageLeaf R` (`I4XDiskGeneration.lean:21`, already flagged by `codex-3` in `HANDOFF.md:31`). `I4CAdjudicateCX` and `I4CWitness` formally refute both `ConnectingDiskImageLeaf R` and `DiskGenerationLeaf R` on the exact same `witnessTail Φ`.
 
 ---
 
