@@ -1,0 +1,36 @@
+ContinuousOn.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s t : Set α} [(a : α) → Decidable (a ∈ t)] (ht : ∀ a ∈ s ∩ frontier t, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure t)) (hg : ContinuousOn g (s ∩ closure tᶜ)) : ContinuousOn (t.piecewise f g) s
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SNames.lean:7:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.piecewise`
+continuous_piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} [(a : α) → Decidable (a ∈ s)] (hs : ∀ a ∈ frontier s, f a = g a) (hf : ContinuousOn f (closure s))
+  (hg : ContinuousOn g (closure sᶜ)) : Continuous (s.piecewise f g)
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SNames.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.union`
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : EqOn g f s) : ContinuousOn g s
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SNames.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Dense.diff`
+dense_compl_singleton.{u} {X : Type u} [TopologicalSpace X] (x : X) [(𝓝[≠] x).NeBot] : Dense {x}ᶜ
+Set.disjoint_left.{u} {α : Type u} {s t : Set α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SNames.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `not_one_le_zero`
+ContinuousMap.fst.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] : C(α × β, α)
+ContinuousMap.snd.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] : C(α × β, β)
+ContinuousMap.prodMk.{u_1, u_7, u_8} {α : Type u_1} [TopologicalSpace α] {β₁ : Type u_7} {β₂ : Type u_8}
+  [TopologicalSpace β₁] [TopologicalSpace β₂] (f : C(α, β₁)) (g : C(α, β₂)) : C(α, β₁ × β₂)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SNames.lean:20:7: error(lean.unknownIdentifier): Unknown constant `unitInterval.zero_lt_one`
+Poincare4D.H456.LegacyH6.ActionR4.removed_zero {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} {B : Poincare4D.Section10SkeletonR3.BlueprintR3 E}
+  {T : Poincare4D.Section10RequestBridge.RawMiddle B} {N : Poincare4D.Section10RequestBridge.PassNormalization T}
+  {C : Poincare4D.Section10RequestBridge.PostPassConfiguration N}
+  {X : Poincare4D.Section10RequestBridge.PostPassTowers N C} {J : Poincare4D.Section10RequestBridge.RequestFamily N C X}
+  {H : Poincare4D.Section10SkeletonR3.ReturnedFamilyR3 J.toLegacy}
+  {M : Poincare4D.Section10SkeletonR3.PrescribedMotionR3 H}
+  {I : Poincare4D.Section10SkeletonR3.WhitneyActionR3 (N.toLegacy X) H M} (F : Poincare4D.H456.LegacyH6.ActionR4 I) :
+  F.removed 0 = ∅
+Poincare4D.Section10H6.cancellationProductTarget_holds : Poincare4D.Section10H6.cancellationProductTarget
+
+exit=1 killed=None peak_rss_kb=4301392 secs=28 run=001-H7SNames
