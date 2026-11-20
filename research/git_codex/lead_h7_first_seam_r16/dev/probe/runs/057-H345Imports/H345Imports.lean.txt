@@ -1,0 +1,17 @@
+import H7SUpper
+import H7SCarrierLeaves
+import H2FFrameR2
+import I4CRepairR22
+import RGXStatements
+import RGCNonVacuity
+import H456Gate
+import H3SanityR4
+import H45Sanity
+#check Poincare4D.H2F.FrameDataR2
+#check Poincare4D.H3.H3aTargetR4
+#check Poincare4D.H1.Handle.H1I2.R16.i2GeometryW_holds
+#check Poincare4D.H1.Handle.H1F.anchoredOriginalRealization_stagesMeetFrontier
+#check Poincare4D.H1.Handle.I4C.improveTargets_of_geometry_R22
+#check Poincare4D.PlacementContractR4.sourceTheorem51TargetR4
+#check Poincare4D.PlacementContract.rootInCollar
+#check Poincare4D.H45.TowerTube.returned

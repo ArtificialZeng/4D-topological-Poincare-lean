@@ -1,5 +1,74 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 5, the anchored H3–H5 frame
+
+The compiled conditional root is `Poincare4D.H345.poincare_of_all_named_leaves`
+in `source/H345Leaves.lean`. Its inputs are the four named own-realization
+contracts and the common `Diagram106Labels` parameter. H9 has the benchmark
+type, and the benchmark proof still needs the universal leaf suppliers.
+
+- **T1.** `LANE_STATUS_H345.md` contains the frozen H3, H4, H5 and H456
+  inventory and actual-input dispositions. The inventory was recorded at
+  22:26:39 UTC, inside the first 30 minutes. Later compiled checks are in the
+  same file. UNKNOWN existence is kept separate from compiled emptiness.
+- **T2.** `H345Leaves.lean` build 003 exited 0. The frame takes one checked
+  H2 R2 blueprint with the selected H1 output and R22 I4. The JOINT export
+  gets INIT from the first whole-bottom pair and PAIRS from SUPPORT. It
+  requires the H2 oriented characteristic normalization on the same maps.
+  `CHANGES_H345.md` names the old and new interfaces.
+- **T3.** `anchoredH56_of_leaves` constructs the actual unchanged H6 port
+  with the native R4 H4 returns and `H345.LiveWholeMotionLeaf`. The H67
+  continuation can choose a compatible certificate for that same H1 output
+  and supplies `H67Leaves` on its exact action. Both theorem roots compile.
+  `H345Sanity` compiles the real sphere anchor, unary corrected stage,
+  raw framed tower and retained atlas, and the nondegenerate parity example
+  and degeneration tests. A complete concrete `H345Leaves` inhabitant
+  remains OPEN. Its target on the standard-sphere seed is
+  `∃ (O : AnchoredOutput seed) (C : H2Read O labels), H345Leaves C`.
+  The first missing typed witness is a verified H2 frame on a selected H1
+  output. All subsequent fields must use that same blueprint.
+- **T4.** `MASTER.md` gives 3 H1, 20 H2, 20 H345 and 6 H67 open work
+  items at the displayed splits. `WAVE_H345.md` records the leaf handoffs.
+  The bare terminal has its separately named `BareRealizationBindingAt`
+  obligation and the own-realization path directly supplies H9.
+
+### Additional compiled reductions and exact ledger inputs
+
+- `H345.initLeaf_of_h2_checks` uses `first_zero_of_e1R2`, the actual
+  bottom deformation, and the chosen `homology_basis` at index zero.
+- `H345.pairsLeaf_of_support` supplies the frozen `PairCompatibilityR4`
+  via finite extension by zero and restriction. It leaves SUPPORT open.
+- Row 8 enters at `sourceTheorem51TargetR4`, specialized as
+  `Source51Leaf`, with the marked bridge, cut/frame and `CollarLiftR4` of
+  the adopted R4 H4 placement. Those actual producers remain open.
+- Row 10 enters at `R10F.row10Target` and `RelativeOpenStandard`.
+  `threadingLeaf_of_row10Leaves` applies the accepted `row10Target_of_leaves`
+  on the original request with `FullCollarBinding`. It consumes the
+  officially compiled `R10FH4Port` from the lead's Row 10 continuation.
+- Row 11 enters through the H3 signed sheets and tower data and the H5
+  `OneMoveActionR4`, X-side delta and final-belt pairing. No overall DET
+  theorem or the parked `pairPreparation_of_label` is a premise.
+- `falseWhitney_refutes_legacy` checks the arbitrary old interpretation.
+  The new coordinate equations are literal. `initial_casson_stationary`
+  exhibits the consequence of the unchanged K⁺-only support at B₀; any
+  actual motion there, or elsewhere outside the plus tubes, requires a
+  port decision. No such actual point was produced.
+
+### Reproduction
+
+The final scoped environment uses the accepted H67, H2 R2, H1/I4 R22 and
+retained R4 objects, and the Row 10 packet. `environment/H345DependencyOverlay`
+merges the pinned DifferentialGeometry object links, including the
+`NegDual` and H2 compact-support-flow dependencies missing from the
+older unified object directory. Build receipts in `build/` bind the
+exact scoped source and environment. `H345_FREEZE.sha256` freezes the
+new proof modules. The previous continuation freezes are retained.
+`build/H345Audit-001.json` exited 0. Its throwing audit reaches 124,767
+dependencies across 340 owned declarations, and 114,253 at the H9 root.
+The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The port input for lead review is the verified `R10FH4Port-001.json`
+object in `codex-4/research/git_codex/lead_row10_frame_r16`.
+
 ## Continuation 4, the H6–H7 frame
 
 `H7SLeaves.lean` freezes `H67Leaves` in `LEAVES_FREEZE.sha256`. Its actual
