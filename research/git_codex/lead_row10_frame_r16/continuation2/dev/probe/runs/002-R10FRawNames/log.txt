@@ -1,0 +1,43 @@
+Nat.leRec.{u_1} {n : ℕ} {motive : (m : ℕ) → n ≤ m → Sort u_1} (refl : motive n ⋯)
+  (le_succ_of_le : ⦃k : ℕ⦄ → (h : n ≤ k) → motive k h → motive (k + 1) ⋯) {m : ℕ} (h : n ≤ m) : motive m h
+Nat.leRec_succ.{u_1} {m n : ℕ} {motive : (m : ℕ) → n ≤ m → Sort u_1} (refl : motive n ⋯)
+  (le_succ_of_le : ⦃k : ℕ⦄ → (h : n ≤ k) → motive k h → motive (k + 1) ⋯) (h1 : n ≤ m) {h2 : n ≤ m + 1} :
+  Nat.leRec refl le_succ_of_le h2 = le_succ_of_le h1 (Nat.leRec refl le_succ_of_le h1)
+Nat.leRec_self.{u_1} {n : ℕ} {motive : (m : ℕ) → n ≤ m → Sort u_1} (refl : motive n ⋯)
+  (le_succ_of_le : ⦃k : ℕ⦄ → (h : n ≤ k) → motive k h → motive (k + 1) ⋯) : Nat.leRec refl le_succ_of_le ⋯ = refl
+Nat.le_induction {m : ℕ} {P : (n : ℕ) → m ≤ n → Prop} (base : P m ⋯)
+  (succ : ∀ (n : ℕ) (hmn : m ≤ n), P n hmn → P (n + 1) ⋯) (n : ℕ) (hmn : m ≤ n) : P n hmn
+Homeomorph.sumCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {X' : Type u_5}
+  {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') : X ⊕ Y ≃ₜ X' ⊕ Y'
+DifferentialGeometry.Topology.adjunctionRel.{u, v, w} {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) :
+  B ⊕ X → B ⊕ X → Prop
+DifferentialGeometry.Topology.adjunctionMk.{u, v, w} {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) :
+  B ⊕ X → AdjunctionSpace i φ
+DifferentialGeometry.Topology.continuous_adjunction_lift.{u, v, w, t} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) {Y : Type t} [TopologicalSpace Y] {f : B ⊕ X → Y}
+  (hr : ∀ (a b : B ⊕ X), adjunctionRel i φ a b → f a = f b) (hf : Continuous f) : Continuous (Quot.lift f hr)
+DifferentialGeometry.Topology.continuous_adjunctionMk.{u, v, w} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) : Continuous (adjunctionMk i φ)
+Poincare4D.FiniteBranchingPlumbingTower.isClosedEmbedding_step (T : FiniteBranchingPlumbingTower.LevelTree) (d : ℕ) :
+  Topology.IsClosedEmbedding ⇑(FiniteBranchingPlumbingTower.step T d)
+Poincare4D.FiniteBranchingPlumbingTower.attaching_coherence (T : FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (a : FiniteBranchingPlumbingTower.PortIndex T d)
+  (z : FiniteKinkPorts.OuterTorus (FiniteBranchingPlumbingTower.childCount T d a)) :
+  (FiniteBranchingPlumbingTower.frontierInclusion T (d + 1))
+      ((FiniteBranchingPlumbingTower.childFrontierHomeomorph T d)
+        ⟨a, FiniteKinkPlumbing.outerMark (FiniteBranchingPlumbingTower.childSign T d a) z⟩) =
+    (FiniteBranchingPlumbingTower.step T d) ((FiniteBranchingPlumbingTower.attachingMap T d a) z)
+Poincare4D.FiniteKinkMarkedAttachment.childMark.{u} {ι : Type u} {count : ι → ℕ}
+  (sign : (i : ι) → Fin (count i) → Bool) :
+  FiniteKinkMarkedAttachment.Trace count → FiniteKinkMarkedAttachment.Children sign
+Poincare4D.FiniteKinkActualChildren.attachMap {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n) :
+  C(FiniteKinkPorts.OuterTorus (count k), FiniteKinkActualChildren.Parent parentSign)
+Poincare4D.FiniteCorrectedOuterMark.markingTwist {n : ℕ} (sign : Fin n → Bool) :
+  FiniteKinkPorts.OuterTorus n ≃ₜ FiniteKinkPorts.OuterTorus n
+Poincare4D.ActualCorrectedFrontier.reparamAttach (T : FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (w : FiniteBranchingPlumbingTower.Vertex T (d + 1)) :
+  C(FiniteKinkPorts.OuterTorus (ActualCorrectedFrontier.childCount T d w), ↑(PlacementContractR3.Stage T d))
+Topology.IsEmbedding.toHomeomorphOfSurjective.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) (hsurj : Function.Surjective f) : X ≃ₜ Y
+
+exit=0 killed=None peak_rss_kb=4418064 secs=7 run=002-R10FRawNames
