@@ -1,0 +1,24 @@
+import R4DStatements
+import R4DAssembly
+import R34CylinderSphere
+import CollarInj
+import Row3LowNonterminal
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Topology.Maps.Proper.Basic
+
+#check @ContDiffAt.toOpenPartialHomeomorph
+#check @HasStrictFDerivAt.toOpenPartialHomeomorph
+#check @IsProperMap.isClosedMap
+#check @Poincare4D.ActualLowSpinePi1Proof.gridPushoffTarget_holds
+#check @Poincare4D.ActualLowSpinePi1Proof.path_pushoff_of_flat
+#check @Poincare4D.ActualLowSpinePi1Proof.loopDead_of_productChart
+#check @Poincare4D.ActualLowSpinePi1Proof.nullhomotopic_punctured
+#check @Poincare4D.ActualLowSpinePi1Proof.PathRigid.prod
+#check @Poincare4D.Thm51Rows34.row3CollarFreeGoodBasis
+#check @Poincare4D.Thm51Rows34.cylinderSphereHomeomorph
+#check @Poincare4D.CoreReembedding.GeometricDualMeridian.normalMeridian_free_nullhomotopic
+#check @Poincare4D.ActualLowSpinePi1Proof.block_path_pushoff
+#check @Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.exists_block_of_not_mem_level
+#check @Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.isClosed_levelSet
+#check @Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.block_not_mem_two_levels
+#check @Poincare4D.CircleGeneratorIndex.standardLoop_not_nullhomotopic

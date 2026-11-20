@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:28:33: error(lean.unknownIdentifier): Unknown constant `Poincare4D.CoreReembedding.GeometricDualMeridian`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:81:9: error: unexpected token 'σ'; expected '_' or identifier
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:128:6: error: Application type mismatch: The argument
+  Continuous.subtype_mk
+    (Continuous.comp (IsOpenEmbedding.continuous C.emb)
+      (Continuous.subtype_mk
+        (Continuous.prodMk continuous_const (Continuous.smul continuous_const continuous_subtype_val)) ?m.137))
+    ?m.144
+has type
+  Continuous fun x => ⟨(C.Φ ∘ fun x => ⟨(?m.104, ((fun x => ?m.117) • Subtype.val) x), ⋯⟩) x, ⋯⟩
+but is expected to have type
+  autoParam (Continuous fun s => ⟨C.Φ ⟨(u₀, r • ↑s), ⋯⟩, ⋯⟩) ContinuousMap.continuous_toFun._autoParam
+in the application
+  { toFun := fun s => ⟨C.Φ ⟨(u₀, r • ↑s), ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:194:30: error: unexpected token 'σ'; expected rcasesPat
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:263:8: error(lean.unknownIdentifier): Unknown identifier `nullhomotopic_of_circle_null`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:264:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:307:82: error: unsolved goals
+hsimp : SimplePointChartsTarget
+hdual : DualPointChartsTarget
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+hoff : MovedCoresOffBoundary M
+a : PortIndex Q 1
+z : Plane
+hz : z ∉ doublePoints M a
+hrank : 1 < Module.rank ℝ Plane
+hpc : IsPathConnected (doublePoints M a)ᶜ
+this : PathConnectedSpace ↑(doublePoints M a)ᶜ
+S : Set ↑(doublePoints M a)ᶜ := {w | NullNbhd M ((M.core a) ↑w)}
+hSne : S.Nonempty
+hSopen : IsOpen S
+w : ↑(doublePoints M a)ᶜ
+hw : w ∈ Sᶜ
+C : ProductChart M
+hZ1 : C.Z₁ = ∅
+hZ2 : C.Z₂ = {0}
+h0 : C.Φ ⟨(0, 0), ⋯⟩ = (M.core a) ↑w
+hpre : IsOpen (⇑(M.core a) ∘ Subtype.val ⁻¹' range C.Φ)
+w' : ↑(doublePoints M a)ᶜ
+k : ↑(ball 0 C.r₁ ×ˢ ball 0 C.r₂)
+hk : C.Φ k = (⇑(M.core a) ∘ Subtype.val) w'
+hw'S : w' ∈ S
+hk2 : (↑k).2 = 0
+⊢ (⇑(M.core a) ∘ Subtype.val) w' = (M.core a) ↑w'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AMeridian.lean:311:8: error: invalid `▸` notation, expected result type of cast is 
+  NullNbhd M ((M.core a) z)
+however, the equality 
+  Eq.symm (IsClopen.eq_univ ⟨hScl, hSopen⟩ hSne)
+of type 
+  univ = S
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4157888 secs=130 run=025-B4AMeridian

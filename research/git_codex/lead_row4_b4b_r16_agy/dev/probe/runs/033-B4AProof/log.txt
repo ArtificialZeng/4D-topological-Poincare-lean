@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:150:6: error: Type mismatch
+  slice_pathRigid_of_nullNbhd C.hr₁ g
+    (fun u =>
+      Iff.trans (hcore ⟨(↑u, ↑v'), ⟨u.property, v'.property.left⟩⟩)
+        { mp := fun h => Or.elim h id fun h2 => False.elim (v'.property.right h2), mpr := Or.inl })
+    (have hn := Eq.symm hzeq ▸ simplePoint_nullNbhd (fun {Q} {E} => hsimp) (fun {Q} {E} => hdual) M hoff a hz_s;
+    hn)
+has type
+  ∀ (γ δ : Path ?m.685 ?m.686), (γ.map ⋯).Homotopic (δ.map ⋯)
+but is expected to have type
+  PathRigid
+    ((productMap (ContinuousMap.id ↑(movedUnion M)ᶜ) C.Φ ⋯ hcore).comp
+      { toFun := fun z => (z, v'), continuous_toFun := ⋯ })
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:162:6: error: Type mismatch
+  slice_pathRigid_of_nullNbhd C.hr₂ g
+    (fun v =>
+      Iff.trans (hcore ⟨(↑u', ↑v), ⟨u'.property.left, v.property⟩⟩)
+        { mp := fun h => Or.elim h (fun h1 => False.elim (u'.property.right h1)) id, mpr := Or.inr })
+    (have hn := Eq.symm hzeq ▸ simplePoint_nullNbhd (fun {Q} {E} => hsimp) (fun {Q} {E} => hdual) M hoff a hz_s;
+    hn)
+has type
+  ∀ (γ δ : Path ?m.872 ?m.873), (γ.map ⋯).Homotopic (δ.map ⋯)
+but is expected to have type
+  PathRigid
+    ((productMap (ContinuousMap.id ↑(movedUnion M)ᶜ) C.Φ ⋯ hcore).comp
+      { toFun := fun w => (u', w), continuous_toFun := ⋯ })
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:189:6: error: Type mismatch
+  slice_pathRigid_of_nullNbhd C.hr₂ g
+    (fun v =>
+      Iff.trans (hcore ⟨(↑u', ↑v), ⟨u'.property.left, v.property⟩⟩)
+        { mp := fun h => Or.elim h False.elim id, mpr := Or.inr })
+    (have hn := Eq.symm hzeq ▸ simplePoint_nullNbhd (fun {Q} {E} => hsimp) (fun {Q} {E} => hdual) M hoff a hz_s;
+    hn)
+has type
+  ∀ (γ δ : Path ?m.1355 ?m.1356), (γ.map ⋯).Homotopic (δ.map ⋯)
+but is expected to have type
+  PathRigid
+    ((productMap (ContinuousMap.id ↑(movedUnion M)ᶜ) C.Φ ⋯ hcore).comp
+      { toFun := fun w => (u', w), continuous_toFun := ⋯ })
+
+exit=1 killed=None peak_rss_kb=4174112 secs=108 run=033-B4AProof

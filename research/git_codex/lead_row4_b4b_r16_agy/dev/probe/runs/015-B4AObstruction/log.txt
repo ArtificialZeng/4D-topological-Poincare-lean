@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AObstruction.lean:274:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ((Homeomorph.symm ?h) ?y)
+in the target expression
+  FiniteOuterTorusTwist.phaseCoordinate (FiniteOuterTorusTwist.phaseCoordinate.symm ⟨F (γ t) / ↑‖F (γ t)‖, ⋯⟩) =
+    FiniteOuterTorusTwist.phaseCoordinate (standardCircleLoop t)
+
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+D : BoundaryDomeData M
+left✝ : PathConnectedSpace ↑M.spineᶜ
+hbij : ∀ (x : ↑M.spineᶜ), Function.Bijective ⇑(FundamentalGroup.map (complInclusion ⋯) x)
+toComp : C(↑M.spineᶜ, R2.Complement Q) := complInclusion ⋯
+A : Set ↑M.spineᶜ := ⇑toComp ⁻¹' range ⇑D.chart
+innerBox : Set ↑halfBox := {p | ‖(↑p).1.1‖ < 2 ∧ |(↑p).1.2| < 1 ∧ (↑p).2 < 1}
+B : Set ↑M.spineᶜ := ⇑toComp ⁻¹' (⇑D.chart '' innerBox)ᶜ
+hcomp_hb : IsCompact halfBox
+this✝ : CompactSpace ↑halfBox
+hAcl : IsClosed A
+hBcl : IsClosed B
+hcov : A ∪ B = univ
+e : ↑halfBox ≃ₜ ↑(range ⇑D.chart) := ⋯.toHomeomorph
+fA : C(↑A, ℂ) := { toFun := fun x => boxDetector ↑(e.symm ⟨toComp ↑x, ⋯⟩), continuous_toFun := ⋯ }
+hAB : ∀ (x : ↑M.spineᶜ) (hA : x ∈ A), x ∈ B → fA ⟨x, hA⟩ = 1
+Ffun : ↑M.spineᶜ → ℂ := fun x => if h : x ∈ A then fA ⟨x, h⟩ else 1
+hF_A : ∀ (x : ↑M.spineᶜ) (p : ↑halfBox), toComp x = D.chart p → Ffun x = boxDetector ↑p
+hF_B : ∀ x ∈ B, Ffun x = 1
+hF_cont : Continuous Ffun
+F : C(↑M.spineᶜ, ℂ) := { toFun := Ffun, continuous_toFun := hF_cont }
+hF_ne : ∀ (x : ↑M.spineᶜ), F x ≠ 0
+det : C(↑M.spineᶜ, loopCircle) :=
+  { toFun := ⇑FiniteOuterTorusTwist.phaseCoordinate.symm, continuous_toFun := ⋯ }.comp
+    { toFun := fun x => ⟨F x / ↑‖F x‖, ⋯⟩, continuous_toFun := ⋯ }
+h₀ : ℝ := Real.exp (-1)
+ρ : ℝ := 1 / 10
+hρ_eq : ρ = 1 / 10
+hh₀_eq : h₀ = Real.exp (-1)
+h0_eq : domeHeight 0 = h₀
+hbox_pt : ∀ (t : ↑I), ((0, ρ * Real.sin (2 * Real.pi * ↑t)), h₀ + ρ * Real.cos (2 * Real.pi * ↑t)) ∈ halfBox
+γ_box : C(↑I, ↑halfBox) :=
+  { toFun := fun t => ⟨((0, ρ * Real.sin (2 * Real.pi * ↑t)), h₀ + ρ * Real.cos (2 * Real.pi * ↑t)), ⋯⟩,
+    continuous_toFun := ⋯ }
+hγ_off : ∀ (t : ↑I), ↑(D.chart (γ_box t)) ∉ M.spine
+hγ_end : γ_box 1 = γ_box 0
+x₀ : ↑M.spineᶜ := ⟨↑(D.chart (γ_box 0)), ⋯⟩
+γ : Path x₀ x₀ := { toFun := fun t => ⟨↑(D.chart (γ_box t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hconv : Convex ℝ halfBox
+this : ContractibleSpace ↑halfBox
+γ_b : Path (γ_box 0) (γ_box 0) := { toContinuousMap := γ_box, source' := ⋯, target' := hγ_end }
+hnull_comp : (γ.map ⋯).Homotopic (Path.refl (toComp x₀))
+hγ_null : γ.Homotopic (Path.refl x₀)
+t : ↑I
+hF : F (γ t) = ↑ρ * ↑(Circle.exp (2 * Real.pi * ↑t))
+hnorm : ‖F (γ t)‖ = ρ
+⊢ FiniteOuterTorusTwist.phaseCoordinate (FiniteOuterTorusTwist.phaseCoordinate.symm ⟨F (γ t) / ↑‖F (γ t)‖, ⋯⟩) =
+    FiniteOuterTorusTwist.phaseCoordinate (standardCircleLoop t)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mem_sphere_zero_iff_norm.mpr
+      (Eq.mpr (id (congrArg (fun _a => _a = 1) (norm_div (F (γ t)) ↑‖F (γ t)‖)))
+        (Eq.mpr (id (congrArg (fun _a => ‖F (γ t)‖ / _a = 1) (Complex.norm_real ‖F (γ t)‖)))
+          (Eq.mpr (id (congrArg (fun _a => ‖F (γ t)‖ / _a = 1) (Real.norm_of_nonneg (norm_nonneg (F (γ t))))))
+            (Eq.mpr (id (congrArg (fun _a => _a = 1) (div_self (norm_ne_zero_iff.mpr (hF_ne (γ t)))))) (Eq.refl 1)))))
+  has type
+    F (γ t) / ↑‖F (γ t)‖ ∈ sphere 0 1
+  but is expected to have type
+    F (γ t) / ↑‖F (γ t)‖ ∈ Submonoid.unitSphere ℂ
+  in the application
+    ⟨F (γ t) / ↑‖F (γ t)‖, ⋯⟩
+
+exit=1 killed=None peak_rss_kb=4226400 secs=99 run=015-B4AObstruction

@@ -1,0 +1,99 @@
+@ContDiffAt.toOpenPartialHomeomorph : {𝕂 : Type u_1} →
+  [inst : RCLike 𝕂] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕂 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕂 F] →
+                [CompleteSpace E] →
+                  (f : E → F) →
+                    {f' : E ≃L[𝕂] F} →
+                      {a : E} →
+                        {n : WithTop ℕ∞} →
+                          ContDiffAt 𝕂 n f a → HasFDerivAt f (↑f') a → n ≠ 0 → OpenPartialHomeomorph E F
+@HasStrictFDerivAt.toOpenPartialHomeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                (f : E → F) →
+                  {f' : E ≃L[𝕜] F} →
+                    {a : E} → [CompleteSpace E] → HasStrictFDerivAt f (↑f') a → OpenPartialHomeomorph E F
+@IsProperMap.isClosedMap : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {f : X → Y}, IsProperMap f → IsClosedMap f
+Poincare4D.ActualLowSpinePi1Proof.gridPushoffTarget_holds : Poincare4D.ActualLowSpinePi1Proof.gridPushoffTarget
+@Poincare4D.ActualLowSpinePi1Proof.path_pushoff_of_flat : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] {C : Set B},
+  IsClosed C →
+    (∀ x ∈ C, ∃ F, x ∈ Set.range F.Φ) →
+      ∀ {a b : B}, a ∉ C → b ∉ C → ∀ (δ : Path a b), ∃ δ', (∀ (t : ↑unitInterval), δ' t ∉ C) ∧ δ.Homotopic δ'
+@Poincare4D.ActualLowSpinePi1Proof.loopDead_of_productChart : ∀ {B : Type u_1} {Z : Type u_2}
+  [inst : TopologicalSpace B] [inst_1 : TopologicalSpace Z] {C : Set B}
+  {B₁ B₂ Z₁ Z₂ : Set Poincare4D.GlobalSelfPlumbing.Plane} (ι : C(↑Cᶜ, Z)) (Φ : ↑(B₁ ×ˢ B₂) → B)
+  (hΦ : Topology.IsEmbedding Φ) (hcore : ∀ (k : ↑(B₁ ×ˢ B₂)), Φ k ∈ C ↔ (↑k).1 ∈ Z₁ ∨ (↑k).2 ∈ Z₂),
+  Poincare4D.ActualLowSpinePi1Proof.PathRigid (Poincare4D.ActualLowSpinePi1Proof.productMap ι Φ ⋯ hcore) →
+    Poincare4D.ActualLowSpinePi1Proof.LoopDead C ι (Set.range Φ)
+@Poincare4D.ActualLowSpinePi1Proof.nullhomotopic_punctured : ∀ {Z : Type u_1} [inst : TopologicalSpace Z]
+  {S : Set Poincare4D.GlobalSelfPlumbing.Plane} {ρ r : ℝ},
+  0 < r →
+    r < ρ →
+      (∀ w ∈ S, w ≠ 0 ∧ ‖w‖ < ρ) →
+        (∀ (w : Poincare4D.GlobalSelfPlumbing.Plane), w ≠ 0 → ‖w‖ < ρ → w ∈ S) →
+          ∀ (h : C(↑S, Z)) (m : C(↑(Metric.sphere 0 1), Z)),
+            m.Nullhomotopic → (∀ (u : ↑(Metric.sphere 0 1)) (hu : r • ↑u ∈ S), h ⟨r • ↑u, hu⟩ = m u) → h.Nullhomotopic
+@Poincare4D.ActualLowSpinePi1Proof.PathRigid.prod : ∀ {A : Type u_1} {A' : Type u_2} {Z : Type u_3}
+  [inst : TopologicalSpace A] [inst_1 : TopologicalSpace A'] [inst_2 : TopologicalSpace Z] (g : C(A × A', Z)),
+  (∀ (w : A'),
+      Poincare4D.ActualLowSpinePi1Proof.PathRigid (g.comp { toFun := fun z => (z, w), continuous_toFun := ⋯ })) →
+    (∀ (z : A),
+        Poincare4D.ActualLowSpinePi1Proof.PathRigid (g.comp { toFun := fun w => (z, w), continuous_toFun := ⋯ })) →
+      Poincare4D.ActualLowSpinePi1Proof.PathRigid g
+Poincare4D.Thm51Rows34.row3CollarFreeGoodBasis : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  ∀ x ∈ Poincare4D.ActualLowSpinePi1Proof.collarFreeSpine T,
+    ∀ (U : Set (Poincare4D.ActualLowSpinePi1Proof.CollarFree T)),
+      IsOpen U →
+        x ∈ U →
+          ∃ F,
+            x ∈ Set.range F.Φ ∧
+              Set.range F.Φ ⊆ U ∧
+                Poincare4D.ActualLowSpinePi1Proof.LoopDead (Poincare4D.ActualLowSpinePi1Proof.collarFreeSpine T)
+                  (Poincare4D.ActualLowSpinePi1Proof.collarFreeInclusion T) (Set.range F.Φ)
+Poincare4D.Thm51Rows34.cylinderSphereHomeomorph : Poincare4D.Thm51Rows34.CylinderSphere ≃ₜ
+  ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere
+@Poincare4D.CoreReembedding.GeometricDualMeridian.normalMeridian_free_nullhomotopic : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] {r : ℝ} (hr : 0 < r) (S : Set M)
+  (f : C(↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere, M))
+  (σ :
+    C(↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r),
+      ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere))
+  (hσ : Function.Injective ⇑σ)
+  (h :
+    ∀ (x : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+      f x ∈ S ↔ x = σ (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter hr)),
+  (Poincare4D.CoreReembedding.GeometricDualMeridian.normalMeridian hr S f σ hσ h).Nullhomotopic
+@Poincare4D.ActualLowSpinePi1Proof.block_path_pushoff : ∀ {n : ℕ} (sign : Fin n → Bool)
+  {a b : Poincare4D.FiniteKinkPlumbing.Space sign},
+  a ∉ Poincare4D.FiniteKinkRetraction.coreSet sign →
+    b ∉ Poincare4D.FiniteKinkRetraction.coreSet sign →
+      ∀ (δ : Path a b),
+        ∃ δ', (∀ (t : ↑unitInterval), δ' t ∉ Poincare4D.FiniteKinkRetraction.coreSet sign) ∧ δ.Homotopic δ'
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.exists_block_of_not_mem_level : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  {x : Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T} (n : ℕ),
+  x ∉ Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.levelSet T n →
+    ∃ d v p, (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p = x
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.isClosed_levelSet : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ),
+  IsClosed (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.levelSet T d)
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.block_not_mem_two_levels : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p ∉
+    Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.levelSet T (d + 2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/P0_check.lean:24:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.CircleGeneratorIndex.standardLoop_not_nullhomotopic`
+
+exit=1 killed=None peak_rss_kb=4111168 secs=125 run=001-P0_check
