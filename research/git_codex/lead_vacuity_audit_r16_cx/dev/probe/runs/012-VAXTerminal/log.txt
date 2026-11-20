@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:25:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((distinguishedTorus Q 2 1 ⋯ a.fst a.snd) p)
+in the target expression
+  (CassonDesignRealization.ArbitraryTree.nodeBlock Q 1 a.fst)
+      (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd ((torusPatch (Q.sign 1 a.fst a.snd)) p)) ∈
+    c.symm.target
+
+Q : LevelTree
+E : Row3Geometry Q
+a : PortIndex Q 1
+p : ↑S1 × ↑S1
+hp :
+  ∀ (c : OpenPartialHomeomorph (ℂ × ℂ) (Handle Q)),
+    (CassonDesignRealization.ArbitraryTree.nodeBlock Q 1 a.fst)
+        (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd ((torusPatch (Q.sign 1 a.fst a.snd)) p)) ∉
+      c.target
+hreg : ↑↑((E.torus a) p) ∈ E.charts.regular
+x : Handle Q := ↑↑((E.torus a) p)
+c : OpenPartialHomeomorph (Handle Q) FourSpace := E.charts.chart x
+hx : x ∈ c.source
+heq : x = ↑((distinguishedTorus Q 2 1 ⋯ a.fst a.snd) p)
+⊢ (CassonDesignRealization.ArbitraryTree.nodeBlock Q 1 a.fst)
+      (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd ((torusPatch (Q.sign 1 a.fst a.snd)) p)) ∈
+    c.symm.target
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:35:24: warning: This simp argument is unused:
+  LeftInvOn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:36:25: warning: This simp argument is unused:
+  RightInvOn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LeftInvOn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:36:36: warning: This simp argument is unused:
+  LeftInvOn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RightInvOn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:80:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_vacuity_audit_r16_cx/dev/probe/VAXTerminal.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=4112672 secs=27 run=012-VAXTerminal
