@@ -1,0 +1,13 @@
+import H1HandleTargetR21
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+
+open Poincare4D.H1 Poincare4D.H1.Handle DifferentialGeometry.Topology
+open Poincare4D.OriginalCountableMorseDecomposition Poincare4D.Section10Skeleton
+
+#print OriginalRealization
+#print RelativePi1Zero
+#check @i4GeometryWR21
+#check @integralRelativeOpenExcisionIso
+#check @integralRelativeHomologyHomeomorphIso
+#check @integralRelativeChainSequence_shortExact

@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/dev/probe/P01_check.lean:11:5: error: unknown namespace `Section10Skeleton`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/dev/probe/P01_check.lean:13:7: error(lean.unknownIdentifier): Unknown constant `OriginalRealization`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/dev/probe/P01_check.lean:14:7: error(lean.unknownIdentifier): Unknown constant `RelativePi1Zero`
+@i4GeometryWR21 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@H1I2.improveTargets_of_geometry : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  i2GeometryW R → i3GeometryW R → i4GeometryWR21 R → i5GeometryW R → stagesMeetFrontier R → ∀ k < 5, improveTarget R k
+@hcCompactLevelCollarsTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, hcCompactLevelCollarsTarget U
+@handleNeatTargetR2_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (mode : Mode), handleNeatTargetR2 U mode
+@integralRelativeOpenExcisionIso : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (n : ℕ) →
+      (A B : Set X) →
+        IsOpen A →
+          IsOpen B →
+            A ∪ B = Set.univ → (integralRelativeHomology n (subspaceIntersection A B) ≅ integralRelativeHomology n A)
+@integralRelativeChainSequence_shortExact : ∀ {X : Type u_1} [inst : TopologicalSpace X] (A : Set X),
+  (integralRelativeChainSequence A).ShortExact
+@H1F.componentsMeetFrontier_of_side : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (s : Side)
+  {X : Set ↑(Poincare4D.Section10Skeleton.W U)}, IsClosed X → ¬sideSet U s ⊆ X → ComponentsMeetFrontier U s X
+
+exit=1 killed=None peak_rss_kb=4264832 secs=101 run=001-P01_check
