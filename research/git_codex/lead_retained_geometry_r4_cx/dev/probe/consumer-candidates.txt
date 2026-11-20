@@ -1,0 +1,218 @@
+git_codex/lead_review_placement_r2/dev/probe/ReplaySanity.lean:27:  S.retained_interior ⟨_,S.retainedGeometry.openAttaching_mem a⟩
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:67:    S.retainedGeometry.openAttaching_mem _⟩ : S.defining.Retained)
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:71:  have he : S.defining.q S.retainedGeometry.endPoint.val = S.defining.openAttaching a :=
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:73:  have hp : S.defining.q S.retainedGeometry.endPoint.val ∈ S.defining.positiveFrontier :=
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:74:    ⟨S.retainedGeometry.endPoint.val,Or.inr S.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:75:  exact S.retainedGeometry.openAttaching_mem a (he ▸ hp)
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:80:  have hp : S.defining.q S.retainedGeometry.endPoint.val ∈ S.defining.positiveFrontier :=
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:81:    ⟨S.retainedGeometry.endPoint.val,Or.inr S.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_r2/dev/probe/ReviewChecks.lean:82:  have hf : S.intoTower (S.defining.q S.retainedGeometry.endPoint.val) ∈
+git_codex/lead_review_placement_r2/dev/probe/ReplayProjection.lean:42:  let _ := S.retainedGeometry.hausdorff
+git_codex/lead_review_placement_r2/dev/probe/ReplayProjection.lean:46:    hc.isClosed.closure_eq.symm.trans S.retainedGeometry.retained_dense.closure_range
+git_codex/lead_review_placement_r2/dev/probe/ReplayProjection.lean:47:  have hm : S.defining.q S.retainedGeometry.endPoint.val ∈
+git_codex/lead_review_placement_r2/dev/probe/ReplayProjection.lean:50:  exact (hz ▸ z.property) ⟨S.retainedGeometry.endPoint.val,
+git_codex/lead_review_placement_r2/dev/probe/ReplayProjection.lean:51:    Or.inr S.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:50:  isEmptyElim (⟨S.defining.openAttaching (openRootPoint S.tree),S.geometry.attaching_mem _⟩ : S.defining.Retained)
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:55:  have he : S.defining.q S.geometry.endPoint.val = S.defining.openAttaching a := Subsingleton.elim _ _
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:56:  have hp : S.defining.q S.geometry.endPoint.val ∈ S.defining.positiveFrontier :=
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:57:    ⟨S.geometry.endPoint.val,Or.inr S.geometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:58:  exact S.geometry.attaching_mem a (he ▸ hp)
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:98:theorem chart_provenance {T : LevelTree} {D : SBDefiningData T} (R : RetainedGeometry D)
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:100:    ∃ n c, r = (R.finiteCharts n c).symm := R.chart_has_finite_origin r hr
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:101: theorem chart_value {T : LevelTree} {D : SBDefiningData T} (R : RetainedGeometry D)
+git_codex/lead_review_placement_r3/dev/probe/ReviewWitnesses.lean:104:    (R.finiteCharts n c p).val = D.finitePoint n (c.val.symm p) := R.finite_chart_agrees n c p hp hm
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:66:    P.toPlacement.attaching a = P.retainedGeometry.model
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:70:    (P.retainedGeometry.model_root (P.root.openMap a)).symm
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:78:  let _ := P.retainedGeometry.hausdorff
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:82:    P.retainedGeometry.retained_dense.closure_range
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:85:  have hm : P.defining.q P.retainedGeometry.endPoint.val ∈
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:88:  have hp : P.defining.q P.retainedGeometry.endPoint.val ∈ P.defining.positiveFrontier :=
+git_codex/lead_placement_contract/dev/probe/PlacementProjection.lean:89:    ⟨P.retainedGeometry.endPoint.val,Or.inr P.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacementSafety.lean:65:      (`ControlledSBPlacement.retained_not_compact, `SBRetainedGeometry.retained_dense),
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:66:    P.toPlacement.attaching a = P.retainedGeometry.model
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:70:    (P.retainedGeometry.model_root (P.root.openMap a)).symm
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:78:  let _ := P.retainedGeometry.hausdorff
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:82:    P.retainedGeometry.retained_dense.closure_range
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:85:  have hm : P.defining.q P.retainedGeometry.endPoint.val ∈
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:88:  have hp : P.defining.q P.retainedGeometry.endPoint.val ∈ P.defining.positiveFrontier :=
+git_codex/lead_review_placement_collar/dev/probe/ReplayPlacement.lean:89:    ⟨P.retainedGeometry.endPoint.val,Or.inr P.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:74:  have hp : P.defining.q P.retainedGeometry.endPoint.val ∈ P.defining.positiveFrontier :=
+git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:75:    ⟨P.retainedGeometry.endPoint.val,Or.inr P.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_review_placement_collar/dev/probe/ReviewChecks.lean:76:  have he : P.defining.q P.retainedGeometry.endPoint.val = z.val := Subsingleton.elim _ _
+git_codex/lead_placement_contract/dev/probe/ControlledSBPlacementTarget.lean:70:  smooth_regular : letI := retainedGeometry.regularCharts;
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:191:  retained_dense : DenseRange (Subtype.val : D.Retained → D.K)
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:204:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:205:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:206:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:207:  retained_inclusion_smooth : letI := retainedCharts; letI := regularCharts;
+git_codex/lead_placement_contract/dev/probe/PlacementGeometry.lean:208:    ContMDiff (𝓡∂ 4) (𝓡∂ 4) ∞ (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract/dev/probe/AuditPlacementContract.lean:65:      (`ControlledSBPlacement.retained_not_compact, `SBRetainedGeometry.retained_dense),
+git_codex/lead_placement_contract/source/PlacementProjection.lean:66:    P.toPlacement.attaching a = P.retainedGeometry.model
+git_codex/lead_placement_contract/source/PlacementProjection.lean:70:    (P.retainedGeometry.model_root (P.root.openMap a)).symm
+git_codex/lead_placement_contract/source/PlacementProjection.lean:78:  let _ := P.retainedGeometry.hausdorff
+git_codex/lead_placement_contract/source/PlacementProjection.lean:82:    P.retainedGeometry.retained_dense.closure_range
+git_codex/lead_placement_contract/source/PlacementProjection.lean:85:  have hm : P.defining.q P.retainedGeometry.endPoint.val ∈
+git_codex/lead_placement_contract/source/PlacementProjection.lean:88:  have hp : P.defining.q P.retainedGeometry.endPoint.val ∈ P.defining.positiveFrontier :=
+git_codex/lead_placement_contract/source/PlacementProjection.lean:89:    ⟨P.retainedGeometry.endPoint.val,Or.inr P.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract/source/ControlledSBPlacementTarget.lean:70:  smooth_regular : letI := retainedGeometry.regularCharts;
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:191:  retained_dense : DenseRange (Subtype.val : D.Retained → D.K)
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:204:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:205:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:206:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:207:  retained_inclusion_smooth : letI := retainedCharts; letI := regularCharts;
+git_codex/lead_placement_contract/source/PlacementGeometry.lean:208:    ContMDiff (𝓡∂ 4) (𝓡∂ 4) ∞ (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract/source/AuditPlacementContract.lean:65:      (`ControlledSBPlacement.retained_not_compact, `SBRetainedGeometry.retained_dense),
+git_codex/lead_casson_actual_retained_chart_family/dev/ActualRetainedRegularInclusion.lean:16:/-- The topological regular locus at the exact type used by RetainedGeometry. -/
+git_codex/lead_casson_actual_retained_chart_family/source/ActualRetainedRegularInclusion.lean:16:/-- The topological regular locus at the exact type used by RetainedGeometry. -/
+git_codex/lead_casson_actual_off_limit_smooth_atlas/dev/ActualOffLimitStageCompat.lean:33:  rw [ActualExplicitSeam.atlas_eq] at he hf
+git_codex/lead_casson_actual_off_limit_smooth_atlas/source/ActualOffLimitStageCompat.lean:33:  rw [ActualExplicitSeam.atlas_eq] at he hf
+git_codex/lead_casson_actual_stable_stage_compat/dev/ActualStableChartTransport.lean:91:/-- Orientation of the actual RetainedGeometry.finiteCharts field. -/
+git_codex/lead_casson_actual_stable_stage_compat/source/ActualStableChartTransport.lean:91:/-- Orientation of the actual RetainedGeometry.finiteCharts field. -/
+git_codex/lead_casson_actual_stable_stage_compat/dev/ActualStableStageCompat.lean:32:  rw [ActualExplicitSeam.atlas_eq] at he hf
+git_codex/lead_casson_actual_stable_stage_compat/source/ActualStableStageCompat.lean:32:  rw [ActualExplicitSeam.atlas_eq] at he hf
+git_codex/lead_casson_actual_explicit_seam_atlas/dev/ActualExplicitSeamAtlas.lean:56:theorem atlas_eq (T : LevelTree) (n : ℕ) :
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r2/source/ControlledSBPlacementTargetR2.lean:15:  retainedGeometry : RetainedGeometry defining
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r2/source/ControlledSBPlacementTargetR2.lean:27:  smooth_regular : letI := retainedGeometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_casson_actual_explicit_seam_atlas/dev/ActualExplicitSeamAudit.lean:42:  check ``atlas_eq `ActualExplicitSeamAtlas (← `(
+git_codex/lead_casson_actual_explicit_seam_atlas/source/ActualExplicitSeamAtlas.lean:56:theorem atlas_eq (T : LevelTree) (n : ℕ) :
+git_codex/lead_casson_actual_explicit_seam_atlas/source/ActualExplicitSeamAudit.lean:42:  check ``atlas_eq `ActualExplicitSeamAtlas (← `(
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:95:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:99:  attaching_mem : ∀ a, D.openAttaching a ∈ D.positiveFrontierᶜ
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:100:  finiteCharts : ∀ n, D.FiniteChart n → OpenPartialHomeomorph (EuclideanHalfSpace 4) D.Retained
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:101:  source_eq : ∀ n c, (finiteCharts n c).source = {p | p ∈ c.val.target ∧ D.stableFinitePoint n (c.val.symm p)}
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:102:  value_eq : ∀ n c p, p ∈ (finiteCharts n c).source →
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:103:    (finiteCharts n c p).val = D.finitePoint n (c.val.symm p)
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:105:  atlas_eq : charts.atlas = ⋃ n, range (fun c => (finiteCharts n c).symm)
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:109:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:110:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:111:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:112:  regular_chart_eq : ∀ n c, ∃ r ∈ regularCharts.atlas,
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:113:    (finiteCharts n c).source ⊆ r.target ∧
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:114:    ∀ p, p ∈ (finiteCharts n c).source → (r.symm p).val = (finiteCharts n c p).val
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:115:  retained_smooth : letI := charts; letI := regularCharts;
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:116:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:14:  geometry : RetainedGeometry defining
+git_codex/lead_obligation_register/leaf_evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:25:  smooth_regular : letI := geometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:95:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:99:  attaching_mem : ∀ a, D.openAttaching a ∈ D.positiveFrontierᶜ
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:100:  finiteCharts : ∀ n, D.FiniteChart n → OpenPartialHomeomorph (EuclideanHalfSpace 4) D.Retained
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:101:  source_eq : ∀ n c, (finiteCharts n c).source = {p | p ∈ c.val.target ∧ D.stableFinitePoint n (c.val.symm p)}
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:102:  value_eq : ∀ n c p, p ∈ (finiteCharts n c).source →
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:103:    (finiteCharts n c p).val = D.finitePoint n (c.val.symm p)
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:105:  atlas_eq : charts.atlas = ⋃ n, range (fun c => (finiteCharts n c).symm)
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:109:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:110:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:111:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:112:  regular_chart_eq : ∀ n c, ∃ r ∈ regularCharts.atlas,
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:113:    (finiteCharts n c).source ⊆ r.target ∧
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:114:    ∀ p, p ∈ (finiteCharts n c).source → (r.symm p).val = (finiteCharts n c p).val
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:115:  retained_smooth : letI := charts; letI := regularCharts;
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:116:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:14:  geometry : RetainedGeometry defining
+git_codex/lead_obligation_register/evidence_snapshots/codex-3/research/git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:25:  smooth_regular : letI := geometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_placement_contract_r3/dev/probe/ControlledSBPlacementTargetR3.lean:14:  geometry : RetainedGeometry defining
+git_codex/lead_placement_contract_r3/dev/probe/ControlledSBPlacementTargetR3.lean:25:  smooth_regular : letI := geometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_placement_contract_r3/dev/probe/AuditPlacementContractR3.lean:65:    ns ++ `SBDefiningData.mk, ns ++ `RetainedGeometry.mk, ns ++ `correctedCalibration]
+git_codex/lead_placement_contract_r3/dev/probe/AuditPlacementContractR3.lean:81:  for field in #[`RetainedGeometry.source_eq, `RetainedGeometry.value_eq,
+git_codex/lead_placement_contract_r3/dev/probe/AuditPlacementContractR3.lean:82:      `RetainedGeometry.atlas_eq, `RetainedGeometry.regular_chart_eq,
+git_codex/lead_placement_contract_r3/dev/probe/AuditPlacementContractR3.lean:86:      (`RetainedGeometry.mk, #[`SBDefiningData.stableFinitePoint, `SBDefiningData.finitePoint]),
+git_codex/lead_placement_contract_r3/source/AuditPlacementContractR3.lean:65:    ns ++ `SBDefiningData.mk, ns ++ `RetainedGeometry.mk, ns ++ `correctedCalibration]
+git_codex/lead_placement_contract_r3/source/AuditPlacementContractR3.lean:81:  for field in #[`RetainedGeometry.source_eq, `RetainedGeometry.value_eq,
+git_codex/lead_placement_contract_r3/source/AuditPlacementContractR3.lean:82:      `RetainedGeometry.atlas_eq, `RetainedGeometry.regular_chart_eq,
+git_codex/lead_placement_contract_r3/source/AuditPlacementContractR3.lean:86:      (`RetainedGeometry.mk, #[`SBDefiningData.stableFinitePoint, `SBDefiningData.finitePoint]),
+git_codex/lead_placement_contract_r3/dev/probe/PlacementProjectionR3.lean:18:  let _ := S.geometry.hausdorff
+git_codex/lead_placement_contract_r3/dev/probe/PlacementProjectionR3.lean:21:    hc.isClosed.closure_eq.symm.trans S.geometry.dense.closure_range
+git_codex/lead_placement_contract_r3/dev/probe/PlacementProjectionR3.lean:22:  have hm : S.defining.q S.geometry.endPoint.val ∈ range (Subtype.val : S.defining.Retained → S.defining.K) := by
+git_codex/lead_placement_contract_r3/dev/probe/PlacementProjectionR3.lean:25:  exact (hx ▸ x.property) ⟨S.geometry.endPoint.val,Or.inr S.geometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:95:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:99:  attaching_mem : ∀ a, D.openAttaching a ∈ D.positiveFrontierᶜ
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:100:  finiteCharts : ∀ n, D.FiniteChart n → OpenPartialHomeomorph (EuclideanHalfSpace 4) D.Retained
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:101:  source_eq : ∀ n c, (finiteCharts n c).source = {p | p ∈ c.val.target ∧ D.stableFinitePoint n (c.val.symm p)}
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:102:  value_eq : ∀ n c p, p ∈ (finiteCharts n c).source →
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:103:    (finiteCharts n c p).val = D.finitePoint n (c.val.symm p)
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:105:  atlas_eq : charts.atlas = ⋃ n, range (fun c => (finiteCharts n c).symm)
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:109:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:110:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:111:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:112:  regular_chart_eq : ∀ n c, ∃ r ∈ regularCharts.atlas,
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:113:    (finiteCharts n c).source ⊆ r.target ∧
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:114:    ∀ p, p ∈ (finiteCharts n c).source → (r.symm p).val = (finiteCharts n c p).val
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:115:  retained_smooth : letI := charts; letI := regularCharts;
+git_codex/lead_placement_contract_r3/dev/probe/PlacementGeometryR3.lean:116:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:95:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:99:  attaching_mem : ∀ a, D.openAttaching a ∈ D.positiveFrontierᶜ
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:100:  finiteCharts : ∀ n, D.FiniteChart n → OpenPartialHomeomorph (EuclideanHalfSpace 4) D.Retained
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:101:  source_eq : ∀ n c, (finiteCharts n c).source = {p | p ∈ c.val.target ∧ D.stableFinitePoint n (c.val.symm p)}
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:102:  value_eq : ∀ n c p, p ∈ (finiteCharts n c).source →
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:103:    (finiteCharts n c p).val = D.finitePoint n (c.val.symm p)
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:105:  atlas_eq : charts.atlas = ⋃ n, range (fun c => (finiteCharts n c).symm)
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:109:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:110:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:111:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:112:  regular_chart_eq : ∀ n c, ∃ r ∈ regularCharts.atlas,
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:113:    (finiteCharts n c).source ⊆ r.target ∧
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:114:    ∀ p, p ∈ (finiteCharts n c).source → (r.symm p).val = (finiteCharts n c p).val
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:115:  retained_smooth : letI := charts; letI := regularCharts;
+git_codex/lead_placement_contract_r3/source/PlacementGeometryR3.lean:116:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:26:  exact hf.2 (S.retained_interior ⟨_,S.geometry.attaching_mem a⟩)
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:34:  have hp : S.defining.q S.geometry.endPoint.val ∈ S.defining.positiveFrontier :=
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:35:    ⟨S.geometry.endPoint.val,Or.inr S.geometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:36:  have hf : S.intoTower (S.defining.q S.geometry.endPoint.val) ∈ frontier (range S.intoTower) := by
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:65:theorem RetainedGeometry.chart_has_finite_origin {T : LevelTree} {D : SBDefiningData T}
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:66:    (R : RetainedGeometry D) (r : OpenPartialHomeomorph D.Retained (EuclideanHalfSpace 4))
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:67:    (hr : r ∈ R.charts.atlas) : ∃ n c, r = (R.finiteCharts n c).symm := by
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:68:  rw [R.atlas_eq] at hr
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:72:theorem RetainedGeometry.finite_chart_agrees {T : LevelTree} {D : SBDefiningData T}
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:73:    (R : RetainedGeometry D) (n : ℕ) (c : D.FiniteChart n) (p : EuclideanHalfSpace 4)
+git_codex/lead_placement_contract_r3/dev/probe/PlacementSanityR3.lean:75:    (R.finiteCharts n c p).val = D.finitePoint n (c.val.symm p) :=
+git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:14:  geometry : RetainedGeometry defining
+git_codex/lead_placement_contract_r3/source/ControlledSBPlacementTargetR3.lean:25:  smooth_regular : letI := geometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_placement_contract_r3/source/PlacementProjectionR3.lean:18:  let _ := S.geometry.hausdorff
+git_codex/lead_placement_contract_r3/source/PlacementProjectionR3.lean:21:    hc.isClosed.closure_eq.symm.trans S.geometry.dense.closure_range
+git_codex/lead_placement_contract_r3/source/PlacementProjectionR3.lean:22:  have hm : S.defining.q S.geometry.endPoint.val ∈ range (Subtype.val : S.defining.Retained → S.defining.K) := by
+git_codex/lead_placement_contract_r3/source/PlacementProjectionR3.lean:25:  exact (hx ▸ x.property) ⟨S.geometry.endPoint.val,Or.inr S.geometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r2/dev/probe/Theorem51DecompositionR2.lean:26:  Nonempty (RetainedGeometry D)
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:101:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:103:  retained_dense : DenseRange (Subtype.val : D.Retained → D.K)
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:105:  openAttaching_mem : ∀ a, D.openAttaching a ∈ (D.positiveFrontier)ᶜ
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:110:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:111:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:112:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:113:  retained_inclusion_smooth : letI := retainedCharts; letI := regularCharts;
+git_codex/lead_placement_contract_r2/dev/probe/PlacementGeometryR2.lean:114:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract_r2/dev/probe/PlacementSanityR2.lean:27:  S.retained_interior ⟨_,S.retainedGeometry.openAttaching_mem a⟩
+git_codex/lead_placement_contract_r2/dev/probe/ControlledSBPlacementTargetR2.lean:15:  retainedGeometry : RetainedGeometry defining
+git_codex/lead_placement_contract_r2/dev/probe/ControlledSBPlacementTargetR2.lean:27:  smooth_regular : letI := retainedGeometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_placement_contract_r2/dev/probe/PlacementProjectionR2.lean:42:  let _ := S.retainedGeometry.hausdorff
+git_codex/lead_placement_contract_r2/dev/probe/PlacementProjectionR2.lean:46:    hc.isClosed.closure_eq.symm.trans S.retainedGeometry.retained_dense.closure_range
+git_codex/lead_placement_contract_r2/dev/probe/PlacementProjectionR2.lean:47:  have hm : S.defining.q S.retainedGeometry.endPoint.val ∈
+git_codex/lead_placement_contract_r2/dev/probe/PlacementProjectionR2.lean:50:  exact (hz ▸ z.property) ⟨S.retainedGeometry.endPoint.val,
+git_codex/lead_placement_contract_r2/dev/probe/PlacementProjectionR2.lean:51:    Or.inr S.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r2/source/Theorem51DecompositionR2.lean:26:  Nonempty (RetainedGeometry D)
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:101:structure RetainedGeometry {T : LevelTree} (D : SBDefiningData T) where
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:103:  retained_dense : DenseRange (Subtype.val : D.Retained → D.K)
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:105:  openAttaching_mem : ∀ a, D.openAttaching a ∈ (D.positiveFrontier)ᶜ
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:110:  retained_regular : ∀ x : D.Retained, x.val ∈ regular
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:111:  regularCharts : ChartedSpace (EuclideanHalfSpace 4) regular
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:112:  regularManifold : letI := regularCharts; IsManifold (𝓡∂ 4) ∞ regular
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:113:  retained_inclusion_smooth : letI := retainedCharts; letI := regularCharts;
+git_codex/lead_placement_contract_r2/source/PlacementGeometryR2.lean:114:    SmoothEmbedding4 (fun x : D.Retained => (⟨x.val,retained_regular x⟩ : regular))
+git_codex/lead_placement_contract_r2/source/PlacementSanityR2.lean:27:  S.retained_interior ⟨_,S.retainedGeometry.openAttaching_mem a⟩
+git_codex/lead_placement_contract_r2/source/ControlledSBPlacementTargetR2.lean:15:  retainedGeometry : RetainedGeometry defining
+git_codex/lead_placement_contract_r2/source/ControlledSBPlacementTargetR2.lean:27:  smooth_regular : letI := retainedGeometry.regularCharts; letI := G.smoothStage.charts;
+git_codex/lead_placement_contract_r2/source/PlacementProjectionR2.lean:42:  let _ := S.retainedGeometry.hausdorff
+git_codex/lead_placement_contract_r2/source/PlacementProjectionR2.lean:46:    hc.isClosed.closure_eq.symm.trans S.retainedGeometry.retained_dense.closure_range
+git_codex/lead_placement_contract_r2/source/PlacementProjectionR2.lean:47:  have hm : S.defining.q S.retainedGeometry.endPoint.val ∈
+git_codex/lead_placement_contract_r2/source/PlacementProjectionR2.lean:50:  exact (hz ▸ z.property) ⟨S.retainedGeometry.endPoint.val,
+git_codex/lead_placement_contract_r2/source/PlacementProjectionR2.lean:51:    Or.inr S.retainedGeometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:26:  exact hf.2 (S.retained_interior ⟨_,S.geometry.attaching_mem a⟩)
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:34:  have hp : S.defining.q S.geometry.endPoint.val ∈ S.defining.positiveFrontier :=
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:35:    ⟨S.geometry.endPoint.val,Or.inr S.geometry.endPoint.property,rfl⟩
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:36:  have hf : S.intoTower (S.defining.q S.geometry.endPoint.val) ∈ frontier (range S.intoTower) := by
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:65:theorem RetainedGeometry.chart_has_finite_origin {T : LevelTree} {D : SBDefiningData T}
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:66:    (R : RetainedGeometry D) (r : OpenPartialHomeomorph D.Retained (EuclideanHalfSpace 4))
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:67:    (hr : r ∈ R.charts.atlas) : ∃ n c, r = (R.finiteCharts n c).symm := by
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:68:  rw [R.atlas_eq] at hr
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:72:theorem RetainedGeometry.finite_chart_agrees {T : LevelTree} {D : SBDefiningData T}
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:73:    (R : RetainedGeometry D) (n : ℕ) (c : D.FiniteChart n) (p : EuclideanHalfSpace 4)
+git_codex/lead_placement_contract_r3/source/PlacementSanityR3.lean:75:    (R.finiteCharts n c p).val = D.finitePoint n (c.val.symm p) :=

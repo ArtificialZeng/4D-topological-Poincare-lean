@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:199:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(actualSBDefiningData T hT).Retained
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:216:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(actualSBDefiningData T hT).Retained
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:219:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(actualSBDefiningData T hT).Retained
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:206:72: error: unsolved goals
+T : LevelTree
+hT : NoTerminalVertices T
+h : CertifiedOffLimitCompatibility hT
+x : ↑(actualSBDefiningData T hT).Retained
+this✝² : ChartedSpace H4 ↑(definingData T hT).Retained := certifiedRetainedAtlas hT
+this✝¹ : ChartedSpace H4 ↑(offLimit hT) := certifiedOffLimitAtlas hT
+this✝ : IsManifold (𝓡∂ 4) ∞ ↑(definingData T hT).Retained := sorry
+this : IsManifold (𝓡∂ 4) ∞ ↑(offLimit hT) := certifiedOffLimit_manifold hT h
+i : CertifiedIndex hT
+hx : x ∈ (certifiedRetainedChart hT i).source
+e₀ : OpenPartialHomeomorph (↑(actualSBDefiningData T hT).Retained) H4 := certifiedRetainedChart hT i
+e₁ : OpenPartialHomeomorph (↑(offLimit hT)) H4 := certifiedOffLimitChart hT i.fst i.snd
+hm₀ : e₀ ∈ ChartedSpace.atlas
+hm₁ : e₁ ∈ ChartedSpace.atlas
+ha₀ : e₀ ∈ sorry
+ha₁ : e₁ ∈ maximalAtlas (𝓡∂ 4) ∞ ↑(offLimit hT)
+φ : sorry :=
+  let __spread.0 := e₀;
+  sorry
+ψ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) (↑(offLimit hT)) H4 ∞ :=
+  let __spread.0 := e₁;
+  { toPartialEquiv := __spread.0.toPartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+⊢ IsLocalDiffeomorphAt (𝓡∂ 4) (𝓡∂ 4) ∞ (retainedIntoOffLimit hT) x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:238:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_retained_geometry_r4_cx/source/RGXActual.lean:251:8: warning: declaration uses `sorry`
+
+exit=1 killed=None peak_rss_kb=4441264 secs=35 run=008-RGXActual
