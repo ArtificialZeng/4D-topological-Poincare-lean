@@ -1,5 +1,11 @@
 # LEAD-R16-CX-H1-I5
 
+## Continuation 4
+
+- All 70 missing smooth planar modules are staged in the verified scope-local union. [STAGING.md](STAGING.md)
+- `regularSublevelDiskCarrierLeaf_holds` closes the planar carrier. The final `i5GeometryW_of_disk_approximation` export takes the single shared disk-approximation input. [I5XPlanarClosure](source/I5XPlanarClosure.lean)
+- The round sublevel exercises the proved carrier, and the throwing audit passes through the staged proof. [I5XCarrierRound-001](build/I5XCarrierRound-001.json) [I5XAudit4-001](build/I5XAudit4-001.json)
+
 ## Continuation 3
 
 - The strongest checked scalar reduction uses `I5C.TransverseDiskApproximationLeaf U` and `I5X.regularSublevelDiskCarrierLeaf`. [I5XSublevelCarrier](source/I5XSublevelCarrier.lean)

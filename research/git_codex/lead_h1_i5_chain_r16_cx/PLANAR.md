@@ -1,5 +1,11 @@
 # Planar input for the canonical I5 trade
 
+## Continuation 4 result
+
+The staged `smooth_schoenflies` theorem now supplies `regularSublevelDiskCarrierLeaf_holds`. The local smooth extension from the scalar reduction is in the closure of `i5GeometryW_of_disk_approximation`, whose sole extra input is `I5C.TransverseDiskApproximationLeaf U`. [I5XPlanarClosure](source/I5XPlanarClosure.lean) [I5XAudit4-001](build/I5XAudit4-001.json)
+
+The analysis sections below record the route before staging. [STAGING.md](STAGING.md) records the current provider receipts.
+
 The work concerns the rank-decreasing move on an original disk that meets the interior frontier. The actual scalar function on its parameter plane is `g = N.ρ ∘ D.map - N.c`. Write `L = ball 0 1 ∩ g ⁻¹' {0}`. The old boundary sphere is separate from `L`.
 
 ## What the former Schoenflies input supplies

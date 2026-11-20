@@ -162,3 +162,157 @@
 - 23:39 UTC — T4 audit passed (I5XAudit3-001, exit 0). The closure has 77 I5X modules, 747 roots, 81,786 constants and only the three allowed axioms. Geometry from disk approximation alone remains open pending smooth planar recognition.
 
 - 23:41 UTC — final receipt check exited 0. All 80 current I5X sources and objects match successful official receipts and satisfy the module-size and three-build limits. Updated PLANAR.md, LANE_STATUS.md and HANDOFF.md.
+
+## Continuation 4
+
+- 23:44:29 UTC — began the smooth planar staging continuation. Source audit precedes every build.
+
+- 23:46:07 UTC — T1 source audit passed. Confirmed 70 absent modules (28,376 lines), no unresolved import and zero forbidden matches in two scans.
+
+- 23:47:27 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.CompactIsotopyComposition exit 0, 14.9 s, 2300 MiB.
+
+- 23:47:28 UTC — T2 DifferentialGeometry.Analysis.Calculus.ProportionalTransport exit 0, 15.5 s, 2473 MiB.
+
+- 23:47:32 UTC — T2 DifferentialGeometry.Analysis.Calculus.LevelPreservation exit 0, 3.6 s, 2229 MiB.
+
+- 23:47:32 UTC — T2 DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign exit 0, 4.5 s, 2603 MiB.
+
+- 23:47:36 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.DisjointSupport exit 0, 4.0 s, 2371 MiB.
+
+- 23:47:36 UTC — T2 DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport exit 0, 4.5 s, 2620 MiB.
+
+- 23:47:39 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothTransition exit 0, 3.0 s, 2657 MiB.
+
+- 23:47:40 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.LevelTransport exit 0, 3.1 s, 2725 MiB.
+
+- 23:47:41 UTC — T2 DifferentialGeometry.Topology.FiberwiseHomeomorph exit 0, 1.8 s, 1522 MiB.
+
+- 23:47:43 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothMax exit 0, 4.0 s, 2665 MiB.
+
+- 23:47:47 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.Perturbation exit 0, 4.5 s, 2529 MiB.
+
+- 23:47:47 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.Fiberwise exit 0, 6.1 s, 2500 MiB.
+
+- 23:47:50 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothCorner exit 0, 3.2 s, 2629 MiB.
+
+- 23:47:51 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph exit 0, 3.4 s, 2754 MiB.
+
+- 23:47:52 UTC — T2 DifferentialGeometry.Topology.FiniteSubdivision exit 0, 1.6 s, 1379 MiB.
+
+- 23:47:55 UTC — T2 DifferentialGeometry.Analysis.Calculus.CurveSubdivision exit 0, 2.9 s, 2473 MiB.
+
+- 23:47:55 UTC — T2 DifferentialGeometry.Topology.Planar.CornerRounding exit 0, 4.5 s, 2880 MiB.
+
+- 23:47:58 UTC — T2 DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut exit 0, 3.0 s, 2436 MiB.
+
+- 23:47:59 UTC — T2 DifferentialGeometry.Analysis.Calculus.PolygonalRounding exit 0, 4.1 s, 2664 MiB.
+
+- 23:48:01 UTC — T2 DifferentialGeometry.Analysis.Convex.SegmentGerm exit 0, 2.4 s, 1753 MiB.
+
+- 23:48:02 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonVertexCharts exit 0, 3.2 s, 2533 MiB.
+
+- 23:48:03 UTC — T2 DifferentialGeometry.Topology.Compactness.FiniteReplacement exit 0, 1.8 s, 1402 MiB.
+
+- 23:48:06 UTC — T2 DifferentialGeometry.Topology.Planar.VertexRoundingProfile exit 0, 4.1 s, 2652 MiB.
+
+- 23:48:07 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonCorners exit 0, 3.9 s, 2459 MiB.
+
+- 23:48:11 UTC — T2 DifferentialGeometry.Topology.Planar.CornerNormalization exit 0, 5.2 s, 2691 MiB.
+
+- 23:48:11 UTC — T2 DifferentialGeometry.Analysis.Calculus.RegularRegion exit 0, 4.1 s, 2115 MiB.
+
+- 23:48:14 UTC — T2 DifferentialGeometry.Analysis.Convex.AffineBasis exit 0, 3.1 s, 1691 MiB.
+
+- 23:48:16 UTC — T2 DifferentialGeometry.Topology.Planar.CornerReanchoring exit 0, 4.8 s, 2735 MiB.
+
+- 23:48:19 UTC — T2 DifferentialGeometry.Analysis.Convex.TriangleComplement exit 0, 5.1 s, 2337 MiB.
+
+- 23:48:22 UTC — T2 DifferentialGeometry.Topology.Planar.VertexReplacement exit 0, 6.0 s, 2624 MiB.
+
+- 23:48:22 UTC — T2 DifferentialGeometry.Analysis.Convex.SegmentSigns exit 0, 2.4 s, 1631 MiB.
+
+- 23:48:28 UTC — T2 DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion exit 0, 6.0 s, 2512 MiB.
+
+- 23:48:28 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.Graph exit 0, 6.2 s, 2448 MiB.
+
+- 23:48:35 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.Radial exit 0, 7.1 s, 2618 MiB.
+
+- 23:48:41 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonGraphCharts exit 0, 13.3 s, 2910 MiB.
+
+- 23:48:42 UTC — T2 DifferentialGeometry.Topology.Diffeomorph.Convex exit 0, 7.2 s, 2301 MiB.
+
+- 23:48:47 UTC — T2 DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonTriangulation exit 0, 4.7 s, 2546 MiB.
+
+- 23:48:49 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonIsotopy exit 0, 7.9 s, 2792 MiB.
+
+- 23:48:55 UTC — T2 DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshGeometricFree exit 0, 8.6 s, 2530 MiB.
+
+- 23:49:08 UTC — T2 DifferentialGeometry.Topology.Embedding.PeriodicCurve exit 0, 12.8 s, 2262 MiB.
+
+- 23:49:18 UTC — T2 DifferentialGeometry.Topology.Planar.InscribedPolygon exit 0, 9.6 s, 2397 MiB.
+
+- 23:49:25 UTC — T2 DifferentialGeometry.Topology.Planar.CurveRounding exit 0, 6.8 s, 2516 MiB.
+
+- 23:49:30 UTC — T2 DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding exit 0, 5.4 s, 2552 MiB.
+
+- 23:49:37 UTC — T2 DifferentialGeometry.Topology.Embedding.Diffeomorph exit 0, 6.9 s, 2453 MiB.
+
+- 23:49:40 UTC — T2 DifferentialGeometry.Topology.Embedding.FiniteDimension exit 0, 3.5 s, 2439 MiB.
+
+- 23:49:42 UTC — T2 DifferentialGeometry.Topology.Embedding.ParametricGraph exit 0, 1.7 s, 1469 MiB.
+
+- 23:49:45 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace exit 0, 3.2 s, 2634 MiB.
+
+- 23:49:49 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed exit 0, 3.5 s, 2616 MiB.
+
+- 23:49:53 UTC — T2 DifferentialGeometry.Topology.Embedding.Extension exit 0, 4.3 s, 2667 MiB.
+
+- 23:49:56 UTC — T2 DifferentialGeometry.Topology.Embedding.LocalDiffeomorph exit 0, 2.6 s, 2486 MiB.
+
+- 23:50:03 UTC — T2 DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit exit 0, 7.8 s, 2434 MiB.
+
+- 23:50:08 UTC — T2 DifferentialGeometry.Topology.Embedding.SmoothParametricGraph exit 0, 4.7 s, 2733 MiB.
+
+- 23:50:15 UTC — T2 DifferentialGeometry.Topology.Embedding.ParametricVelocity exit 0, 6.8 s, 2492 MiB.
+
+- 23:50:19 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen exit 0, 3.5 s, 2688 MiB.
+
+- 23:50:21 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonRounding exit 0, 91.6 s, 2808 MiB.
+
+- 23:50:23 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric exit 0, 4.6 s, 2272 MiB.
+
+- 23:50:27 UTC — T2 DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant exit 0, 3.8 s, 2680 MiB.
+
+- 23:50:28 UTC — T2 DifferentialGeometry.Topology.Planar.TriangleRounding exit 0, 7.3 s, 2943 MiB.
+
+- 23:50:31 UTC — T2 DifferentialGeometry.Topology.Manifold.IntervalExtension exit 0, 4.3 s, 2727 MiB.
+
+- 23:50:35 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonDisk exit 0, 6.7 s, 2629 MiB.
+
+- 23:50:37 UTC — T2 DifferentialGeometry.Analysis.Calculus.LipschitzFamily exit 0, 5.4 s, 2224 MiB.
+
+- 23:50:38 UTC — T2 DifferentialGeometry.Topology.Planar.PolygonVertexArcs exit 0, 3.2 s, 2521 MiB.
+
+- 23:50:41 UTC — T2 DifferentialGeometry.Topology.Embedding.Stability exit 0, 4.3 s, 2627 MiB.
+
+- 23:50:43 UTC — T2 DifferentialGeometry.Topology.Planar.VertexRoundingFrontier exit 0, 5.2 s, 2684 MiB.
+
+- 23:50:47 UTC — T2 DifferentialGeometry.Topology.Embedding.IntervalExtension exit 0, 6.0 s, 2699 MiB.
+
+- 23:50:51 UTC — T2 DifferentialGeometry.Topology.Embedding.AmbientIsotopy exit 0, 4.0 s, 2763 MiB.
+
+- 23:50:56 UTC — T2 DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy exit 0, 5.5 s, 2751 MiB.
+
+- 23:51:00 UTC — T2 DifferentialGeometry.Topology.Planar.RoundingIsotopy exit 0, 4.0 s, 2727 MiB.
+
+- 23:51:05 UTC — T2 DifferentialGeometry.Topology.Planar.CanonicalRounding exit 0, 5.0 s, 2809 MiB.
+
+- 23:51:11 UTC — T2 DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies exit 0, 5.3 s, 2830 MiB.
+
+- 23:51:21 UTC — T2 verified 70/70 staged objects and receipts, 448.4 summed seconds, 238.2 elapsed seconds. Activated the union with the lead scope tool.
+
+- 23:52:21 UTC — T3 closed the carrier and exported geometry from disk approximation (I5XPlanarClosure-001, exit 0).
+
+- 23:52:38 UTC — T3 exercised the proved carrier on f x = ‖x‖² − 1 (I5XCarrierRound-001, exit 0).
+
+- 23:54:27 UTC — T3 throwing audit and final verification exited 0. Matched 70 staged and three official I5X object hashes. The export and full staged closure use only the three allowed axioms. T4 was inapplicable after T1 and T2 passed.

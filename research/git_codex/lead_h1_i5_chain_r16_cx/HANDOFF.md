@@ -1,3 +1,14 @@
+# LEAD-R16-CX-H1-I5 continuation 4 handoff
+
+- T1 passed before compilation. The 70 source files at the pinned DifferentialGeometry revision contain 28,376 lines and zero forbidden tokens. [STAGING.md](STAGING.md)
+- T2 staged 70/70 modules on their first attempt. The builds took 448.4 summed seconds and 238.2 seconds elapsed, with peak RSS 2,943 MiB. All staged sources are byte-identical to the audited library sources. The union is inside this scope and is active in [environment.json](environment/environment.json). [STAGING.md](STAGING.md)
+- T3 closes `I5X.regularSublevelDiskCarrierLeaf` at `regularSublevelDiskCarrierLeaf_holds` and proves `innermostContourLeaf_holds` and `i5GeometryW_of_disk_approximation (R) (hDisks : I5C.TransverseDiskApproximationLeaf U) : i5GeometryW R`. The official build exited 0. [I5XPlanarClosure-001](build/I5XPlanarClosure-001.json)
+- The carrier is exercised on the literal `f x = ‖x‖² − 1` with identity topological coordinates in `regularSublevelDiskCarrier_round`. Its proof supplies compactness, both sublevel identities, and nonzero differential on the zero set before applying the carrier theorem. [I5XCarrierRound-001](build/I5XCarrierRound-001.json)
+- The throwing audit verifies exact types and follows the I5 export through the staged `smooth_schoenflies` declaration and `extendSmoothNearClosedDisk`. That export reaches 63 of the 70 staged modules. The second walk covers all 70 modules, 1,304 staged declaration roots, and 81,889 closure constants. It rejects unknown constants and finds only `propext`, `Classical.choice`, and `Quot.sound`. [I5XAudit4-001](build/I5XAudit4-001.json)
+- The open input for the I5 geometry export is the shared `I5C.TransverseDiskApproximationLeaf U`. It belongs to the common I3/I5 disk-approximation task.
+
+---
+
 # LEAD-R16-CX-H1-I5 continuation 3 handoff
 
 ## Verified results
