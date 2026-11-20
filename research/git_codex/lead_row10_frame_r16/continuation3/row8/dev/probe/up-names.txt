@@ -1,0 +1,31 @@
+Poincare4D.ActualMitosis.placedUpperSix_killsPi1 {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (S : PlacementContractR3.Spines Q 5) (D : PlacementContractR3.Spines T 12)
+  (hA : I.Agreement S D 3 ⋯ ⋯) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  AdjunctionGroupGeneration.KillsPi1 (ActualMitosis.placedUpperSixInclusion I S D hA v)
+Poincare4D.ActualMitosis.isCompact_placedUpperSix {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  IsCompact (ActualMitosis.placedUpperSix I v)
+Poincare4D.ActualMitosis.placedUpperSix_avoids_protected_spines {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (S : PlacementContractR3.Spines Q 5) (D : PlacementContractR3.Spines T 12)
+  (hA : I.Agreement S D 3 ⋯ ⋯) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  Disjoint (ActualMitosis.placedUpperSix I v) (PlacementContractR3.lowerSpine S ⟨3, ⋯⟩)
+Poincare4D.ActualMitosis.placedUpperSix_avoids_boundary {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  Disjoint (ActualMitosis.placedUpperSix I v) (PlacementContractR3.physicalBoundary Q 5)
+Poincare4D.ActualMitosis.isPathConnected_placedUpperSix {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  IsPathConnected (ActualMitosis.placedUpperSix I v)
+Poincare4D.ActualAlphaDesign.vertices_nonempty (T : FiniteBranchingPlumbingTower.LevelTree)
+  (hT : ActualAlphaDesign.NoTerminalVertices T) (d : ℕ) : Nonempty (FiniteBranchingPlumbingTower.Vertex T d)
+Poincare4D.Thm51Rows34.InternalTower.IsSmooth {Q T : FiniteBranchingPlumbingTower.LevelTree} {m n : ℕ}
+  (I : Thm51Rows34.InternalTower Q m T n) (S : PlacementContractR3.SmoothStage Q m)
+  (S' : PlacementContractR3.SmoothStage T n) : Prop
+Poincare4D.ActualMitosis.placedUpperSixInclusion {Q T : FiniteBranchingPlumbingTower.LevelTree}
+  (I : Thm51Rows34.InternalTower Q 5 T 12) (S : PlacementContractR3.Spines Q 5) (D : PlacementContractR3.Spines T 12)
+  (hA : I.Agreement S D 3 ⋯ ⋯) (v : FiniteBranchingPlumbingTower.Vertex T 6) :
+  C(↑(ActualMitosis.placedUpperSix I v), ActualMitosis.ProtectedHost S)
+Poincare4D.ActualMitosis.ProtectedHost {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (S : PlacementContractR3.Spines Q 5) : Type
+
+exit=0 killed=None peak_rss_kb=4769744 secs=14 run=002-R10FUpperNames
+
