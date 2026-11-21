@@ -1,0 +1,40 @@
+IsOpen.connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {F : Set α} {x : α}
+  (hF : IsOpen F) : IsOpen (connectedComponentIn F x)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_connectedComponentIn`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:7:7: error(lean.unknownIdentifier): Unknown constant `IsClopen.connectedComponentIn`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `isClosed_connectedComponentIn`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `closure_connectedComponentIn`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `closure_subset_iff`
+IsPreconnected.subset_connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] {s : Set α} {x : α} {F : Set α}
+  (hs : IsPreconnected s) (hxs : x ∈ s) (hsF : s ⊆ F) : s ⊆ connectedComponentIn F x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:12:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.subset_or_subset_of_disjoint`
+IsClopen.compl.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsClopen s) : IsClopen sᶜ
+IsOpen.isOpenEmbedding_subtypeVal.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsOpen s) :
+  IsOpenEmbedding Subtype.val
+Topology.IsOpenEmbedding.locallyConnectedSpace.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α]
+  [LocallyConnectedSpace α] [TopologicalSpace β] {f : β → α} (h : IsOpenEmbedding f) : LocallyConnectedSpace β
+Homeomorph.locallyConnectedSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [i : LocallyConnectedSpace Y] (h : X ≃ₜ Y) : LocallyConnectedSpace X
+dist_pos.{w} {γ : Type w} [MetricSpace γ] {x y : γ} : 0 < dist x y ↔ x ≠ y
+Metric.dist_le_diam_of_mem.{u} {α : Type u} {s : Set α} {x y : α} [PseudoMetricSpace α] (h : Bornology.IsBounded s)
+  (hx : x ∈ s) (hy : y ∈ s) : dist x y ≤ diam s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `Metric.isBounded_of_finite`
+Set.Finite.isCompact_biUnion.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set ι} {f : ι → Set X}
+  (hs : s.Finite) (hf : ∀ i ∈ s, IsCompact (f i)) : IsCompact (⋃ i ∈ s, f i)
+Set.Finite.isCompact_biUnion.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set ι} {f : ι → Set X}
+  (hs : s.Finite) (hf : ∀ i ∈ s, IsCompact (f i)) : IsCompact (⋃ i ∈ s, f i)
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:23:7: error(lean.unknownIdentifier): Unknown constant `LocallyPathConnectedSpace.toLocallyConnectedSpace`
+Poincare4D.CorrectedPresentation.actualRetainedHomeomorph {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (D : Poincare4D.PlacementContractR3.SBDefiningData T)
+  (hregion : D.region = Poincare4D.CorrectedPresentation.definingRegion T) :
+  ↑(Poincare4D.CorrectedPresentation.rawRetained D) ≃ₜ ↑D.Retained
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FProperApi6.lean:25:0: error: failed to synthesize
+  LocallyConnectedSpace (↑(closedBall 0 1) × ↑(ball 0 1))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+exit=1 killed=None peak_rss_kb=4820144 secs=117 run=001-R10FProperApi6
+

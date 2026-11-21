@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FSmoothChartApi6.lean:7:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.toDiffeomorph`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FSmoothChartApi6.lean:8:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.toDiffeomorphSourceTarget`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FSmoothChartApi6.lean:9:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.restr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FSmoothChartApi6.lean:10:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.restr_source`
+PartialDiffeomorph.contMDiffOn.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁}
+  {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M] {N : Type u_9}
+  [TopologicalSpace N] [ChartedSpace H₂ N] {n : ℕ∞ω} (Φ : PartialDiffeomorph I J M N n) :
+  ContMDiffOn I J n (↑Φ.toPartialEquiv) Φ.source
+ContMDiff.subtypeVal_comp_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] [ChartedSpace H M] [ChartedSpace H' M'] (U : TopologicalSpace.Opens M') (f : M → ↥U) :
+  ContMDiff I I' ∞ (Subtype.val ∘ f) ↔ ContMDiff I I' ∞ f
+ContMDiffOn.comp_contMDiff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {n : ℕ∞ω} {t : Set M'} {g : M' → M''}
+  (hg : ContMDiffOn I' I'' n g t) (hf : ContMDiff I I' n f) (ht : ∀ (x : M), f x ∈ t) : ContMDiff I I'' n (g ∘ f)
+contMDiffOn_extChartAt_symm.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M] (x : M) :
+  ContMDiffOn 𝓘(𝕜, E) I n (↑(extChartAt I x).symm) (extChartAt I x).target
+contMDiffOn_extChartAt.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {x : M} [IsManifold I n M] :
+  ContMDiffOn I 𝓘(𝕜, E) n (↑(extChartAt I x)) (chartAt H x).source
+contMDiff_subtype_val.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {U : TopologicalSpace.Opens M} :
+  ContMDiff I I n Subtype.val
+ContDiffOn.sqrt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ∞ω} {s : Set E}
+  (hf : ContDiffOn ℝ n f s) (hs : ∀ x ∈ s, f x ≠ 0) : ContDiffOn ℝ n (fun y => √(f y)) s
+ContDiffOn.inv.{uE, u_1, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {s : Set E} {n : ℕ∞ω} {𝕜' : Type u_4} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {f : E → 𝕜'}
+  (hf : ContDiffOn 𝕜 n f s) (h : ∀ x ∈ s, f x ≠ 0) : ContDiffOn 𝕜 n f⁻¹ s
+contDiff_inner.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {n : ℕ∞ω} : ContDiff ℝ n fun p => inner 𝕜 p.1 p.2
+ContinuousLinearEquiv.toDiffeomorph.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] (e : E ≃L[𝕜] E') :
+  E ≃ₘ[𝕜] E'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation6/dev/probe/R10FSmoothChartApi6.lean:21:7: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.source_interior`
+ModelWithCorners.isInteriorPoint_iff.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {x : M} :
+  I.IsInteriorPoint x ↔ ↑(extChartAt I x) x ∈ interior (extChartAt I x).target
+ModelWithCorners.boundary.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  (M : Type u_4) [TopologicalSpace M] [ChartedSpace H M] : Set M
+Poincare4D.ParentCollarLead.PCE.halfCoordinates : Poincare4D.SmoothStageLead.H4 ≃ₜ Poincare4D.ParentCollarLead.PCE.Half3
+
+exit=1 killed=None peak_rss_kb=4629056 secs=15 run=016-R10FSmoothChartApi6
