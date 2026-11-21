@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarPolar.lean:27:69: error: unsolved goals
+case «0»
+t : ↑unitInterval
+h : (AddCircle.homeomorphCircle ⋯) (collarTurn t) = Circle.exp (2 * Real.pi * ↑t)
+⊢ (Complex.cos ↑(2 * Real.pi * ↑t)).re = Real.cos (2 * Real.pi * ↑t)
+
+case «1»
+t : ↑unitInterval
+h : (AddCircle.homeomorphCircle ⋯) (collarTurn t) = Circle.exp (2 * Real.pi * ↑t)
+⊢ (Complex.sin ↑(2 * Real.pi * ↑t)).re = Real.sin (2 * Real.pi * ↑t)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarPolar.lean:40:55: warning: This simp argument is unused:
+  ← Complex.ofReal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [I5C.circlePoint, Circle.exp, Complex.exp_mul_I]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4364960 secs=11 run=239-I5XCollarPolar

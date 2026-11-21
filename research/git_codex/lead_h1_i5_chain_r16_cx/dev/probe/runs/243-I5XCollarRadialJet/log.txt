@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:48:13: error(lean.unknownIdentifier): Unknown constant `Real.differentiableAt_sqrt`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:49:6: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun w => ‖w‖⁻¹) • id) z
+in the target expression
+  (fderiv ℝ (fun w => ‖w‖⁻¹ • w) z) v = v
+
+z v : Disk 2
+hz : z ∈ sphere 0 1
+hv : (fderiv ℝ (fun w => ‖w‖ ^ 2) z) v = 0
+hz₁ : ‖z‖ = 1
+hz₀ : z ≠ 0
+hsq : ContDiff ℝ ∞ fun w => ‖w‖ ^ 2
+hnorm : ContDiffAt ℝ ∞ (fun w => ‖w‖) z
+hn : ‖z‖ ≠ 0
+hinv : DifferentiableAt ℝ (fun w => ‖w‖⁻¹) z
+hInv : (fderiv ℝ (fun w => ‖w‖⁻¹) z) v = 0
+⊢ (fderiv ℝ (fun w => ‖w‖⁻¹ • w) z) v = v
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:52:14: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s, Real.sqrt_sq, norm_nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:108:89: error: Application type mismatch: The argument
+  he
+has type
+  HasFDerivAt (fun x => ‖x‖ ^ 2) (2 • (innerSL ℝ) z) z
+but is expected to have type
+  HasFDerivAt (fun z => (‖z‖ ^ 2 - 1) / (‖z‖ ^ 2 + 1)) (2 • (innerSL ℝ) z) z
+in the application
+  HasDerivAt.comp_hasFDerivAt z ?m.610 he
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarRadialJet.lean:108:10: error: Application type mismatch: The argument
+  have this :=
+    Eq.mpr
+      (id
+        (HasDerivAt.congr_simp f f (Eq.refl f) (d / 2) (d / 2) (Eq.refl (d / 2)) (‖z‖ ^ 2) 1
+          (Eq.trans (congrFun' (congrArg HPow.hPow hz₁) 2) (one_pow 2))))
+      hf;
+  this
+has type
+  HasDerivAt f (d / 2) (‖z‖ ^ 2)
+but is expected to have type
+  HasDerivAt (HMul.hMul d) (d / 2) ((‖z‖ ^ 2 - 1) / (‖z‖ ^ 2 + 1))
+in the application
+  HasDerivAt.comp_hasFDerivAt z
+    (have this :=
+      Eq.mpr
+        (id
+          (HasDerivAt.congr_simp f f (Eq.refl f) (d / 2) (d / 2) (Eq.refl (d / 2)) (‖z‖ ^ 2) 1
+            (Eq.trans (congrFun' (congrArg HPow.hPow hz₁) 2) (one_pow 2))))
+        hf;
+    this)
+
+exit=1 killed=None peak_rss_kb=4392992 secs=9 run=243-I5XCollarRadialJet

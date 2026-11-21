@@ -1,3 +1,114 @@
+# LEAD-R16-CX-H1-I5 continuation 5 handoff
+
+## T1. Frozen statement
+
+The tested edge cases give no counterexample to the original
+`DGP.I5GeneratorCollarLeaf U`. Its geometric proof uses simultaneous circle
+approximation in the interior frontier. That general-position step remains open
+in Lean. The frozen I3 statement and consumer are unchanged.
+[COLLAR_NOTE.md](COLLAR_NOTE.md)
+
+## T2. Collar construction and non-vacuity
+
+- `i5GeneratorCollarLeaf_of_interiorMarkedCircleApproximation` verifies the
+  reduction from `I5X.I5InteriorMarkedCircleApproximationLeaf U` to the frozen
+  collar. The new proof moves the compact family into the interior within the
+  original band, tracks basepoint conjugation, reuses the given null-homotopies,
+  fills the circle continuously, and makes smooth, full-rank, radially
+  transverse disjoint shells. [I5XCollarAssembly-001](build/I5XCollarAssembly-001.json)
+- NON-VACUOUS actual input. `anchored_i5_collar_actual_input` and
+  `anchored_i5_interiorCircle_actual_input` verify all antecedents of the two
+  statements on `frontier (originalTail (H1F.anchoredOriginalRealization R) 4)`
+  with the original open band `band (H1F.anchoredOriginalRealization R) 0 b`.
+  The finite generating family is padded by one constant loop to ensure
+  positive count. [I5XCollarActual-001](build/I5XCollarActual-001.json)
+  [I5XCollarExports-001](build/I5XCollarExports-001.json)
+- NON-VACUOUS full geometric output. `i5CollaredGenerators_round_by_assembly`
+  runs the new construction with a literal one-generator neat cylinder, a
+  regular marked trace, and its explicit interior contraction.
+  [I5XCollarRoundWitness-002](build/I5XCollarRoundWitness-002.json)
+- NON-VACUOUS edge cases. The side and thin-band inputs have one generator,
+  and a based contraction visiting both strict sides is explicit.
+  `i5CollaredGenerators_zero` is VACUOUS as a positive-generator witness and
+  closes the empty-index branch as stated.
+  [I5XCollarSideInputs-001](build/I5XCollarSideInputs-001.json)
+  [I5XCollarDegenerate-001](build/I5XCollarDegenerate-001.json)
+- The boundaryless five-coordinate interior model and actual four-dimensional
+  level charts are compiled. [I5XCollarInteriorAtlas-001](build/I5XCollarInteriorAtlas-001.json)
+
+- NON-VACUOUS actual geometry. `anchored_i5_radial_disk_witness` constructs
+  one actual marked circle and its admitted disk in the first positive
+  anchored frontier and its genuine open band. The full rank, exterior
+  smoothness, boundary match, and radial inequality are checked.
+  [I5XCollarAnchoredDisk-001](build/I5XCollarAnchoredDisk-001.json)
+- NON-VACUOUS native embedding adapter. `anchored_i5_embedded_periodic_slice`
+  applies the regular-level embedding engine to a constant loop at an actual
+  interior level point and produces a smooth embedded periodic loop in
+  the same band. [I5XCollarPeriodicSlice-001](build/I5XCollarPeriodicSlice-001.json)
+
+## T3. Exports and open inputs
+
+`transverseDiskApproximationLeaf_of_diskGeneralPosition'` and
+`i5GeometryW_of_diskGeneralPosition` each take precisely
+`DGP.DiskGeneralPosition U` and `I5X.I5InteriorMarkedCircleApproximationLeaf U`.
+The second concludes the literal `i5GeometryW R`. The shared disk general
+position assumption remains with I3. The circle assumption asks for a
+simultaneously embedded disjoint family of regular marked circles and free
+homotopies in the original frontier band.
+[I5XCollarExports-001](build/I5XCollarExports-001.json)
+
+The throwing audit checks exact propositions and theorem types, including the
+actual and model witnesses. Its constant walk starts from 186 declarations
+in 16 newly used collar modules and reaches 83,030 declarations, including
+the original DGPI5 consumer, the radial seed construction, the anchored
+producer, and staged smooth Schoenflies. It rejects absent declarations and
+finds only `propext`, `Classical.choice`, and `Quot.sound`.
+[I5XAudit5-001](build/I5XAudit5-001.json)
+
+
+The smallest checked interface is
+`I5X.I5InteriorCircleGermApproximationLeaf U` in
+[I5XCollarGermApproximation](source/I5XCollarGermApproximation.lean).
+Its inputs are the same actual normalized inputs described in T2.
+The result is the regular, pairwise-disjoint family and free tracks, with
+smoothness requested on the punctured radial reads. The ambient extension
+is now compiled from the reused contractions and finite-chart smoothing.
+`i5InteriorCircleGermApproximation_iff_marked` verifies the equivalence.
+`i5GeometryW_of_diskGeneralPosition_and_circleGerms` is the corresponding
+export using precisely this open leaf and the shared `DGP.DiskGeneralPosition U`.
+[Reduction receipt](build/I5XCollarGermApproximation-001.json)
+[Equivalence receipt](build/I5XCollarGermEquivalent-001.json)
+
+`I5XAudit5Germ` checks the exact germ interface, I5 target, and actual radial
+disk witness. Its 83,321-constant walk crosses DGPI5, finite-chart disk
+smoothing, and staged smooth Schoenflies. The walk fails on an unknown
+constant or an axiom outside the three allowed ones.
+[I5XAudit5Germ-002](build/I5XAudit5Germ-002.json)
+
+A separate chart theorem gives arbitrarily small translations of a smooth
+segment away from finitely many compact smooth segments. It is exercised
+with two coincident nonempty obstacle segments. Together with the periodic
+slice and native chart, this verifies local avoidance and the individual
+embedding step. Simultaneous approximation of the original continuous
+family, with controlled free homotopies and pairwise disjointness across
+the charts, remains open.
+[Local avoidance receipt](build/I5XCollarLocalAvoidance-001.json)
+
+`smooth_periodic_neat_level_in_band` starts from a continuous periodic
+read, allows any open diagonal control, and produces a smooth read at the
+original level in the original band. The proof smooths in the boundaryless
+native interior and retracts to the level by the compact smooth scalar
+collar. `anchored_i5_controlled_periodic_read` exercises this construction on
+a literal constant read at an actual anchored frontier point. Controlled
+free homotopies and simultaneous disjointness are the remaining global
+clauses. [Controlled smoothing receipt](build/I5XCollarPeriodicSmoothing-002.json)
+
+The final verification matched the current sources and objects to their
+numbered official receipts for all 30 continuation modules. No lead decision
+is required to state the remaining premise.
+
+---
+
 # LEAD-R16-CX-H1-I5 continuation 4 handoff
 
 - T1 passed before compilation. The 70 source files at the pinned DifferentialGeometry revision contain 28,376 lines and zero forbidden tokens. [STAGING.md](STAGING.md)

@@ -1,5 +1,26 @@
 # LEAD-R16-CX-H1-I5
 
+## Continuation 5
+
+- No tested degenerate input refutes the frozen I5 collar. The zero-generator
+  branch, physical-face inputs, arbitrarily thin bands around a face point,
+  and a two-sided ambient contraction compile. [COLLAR_NOTE.md](COLLAR_NOTE.md)
+- The shell and assembly proof reduces the I5 collar to
+  `I5InteriorMarkedCircleApproximationLeaf U`.
+  [I5XCollarAssembly](source/I5XCollarAssembly.lean)
+- The actual anchored input has positive generator count. The same assembly
+  proof produces the full output on a concrete one-generator cylinder.
+  [I5XCollarExports](source/I5XCollarExports.lean)
+  [I5XCollarRoundWitness](source/I5XCollarRoundWitness.lean)
+- The strongest audited export takes shared disk general position and the open
+  circle germ approximation premise. Germs extend globally using the input
+  contractions and finite-chart smoothing. [I5XCollarGermApproximation](source/I5XCollarGermApproximation.lean)
+  [I5XAudit5Germ-002](build/I5XAudit5Germ-002.json)
+- The general radial disk proof is exercised at a real anchored frontier
+  point. The one-loop embedding engine is also instantiated there.
+  [I5XCollarAnchoredDisk](source/I5XCollarAnchoredDisk.lean)
+  [I5XCollarPeriodicSlice](source/I5XCollarPeriodicSlice.lean)
+
 ## Continuation 4
 
 - All 70 missing smooth planar modules are staged in the verified scope-local union. [STAGING.md](STAGING.md)

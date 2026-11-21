@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:39:77: error(lean.invalidField): Invalid field `transContinuousLinearEquiv`: The environment does not contain `IsManifold.transContinuousLinearEquiv`, so it is not possible to project the field `transContinuousLinearEquiv` from an expression
+  inferInstance
+of type
+  IsManifold 𝓘(ℝ, DGP.nativeCoords) ∞ ↥(I5CollarInterior U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:47:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.I5X.i5CollarInterior_val_smooth`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:79:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 ∘SL ?f
+in the target expression
+  mfderiv% f x = 0 ∘SL mfderiv% ⇑e x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+x : ↥(I5CollarInterior U)
+hx : N.ρ ↑x = N.c
+f : ↥(I5CollarInterior U) → ℝ := fun y => N.ρ ↑y
+hgold : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ f
+hg : ContMDiff 𝓘(ℝ, DGP.nativeCoords) 𝓘(ℝ, ℝ) ∞ f
+hi :
+  have x_1 := interiorChartedSpace nativeModel ∞;
+  (have this := mfderiv% f x;
+    this) =
+    have this := mfderiv% f x;
+    this
+hu :
+  (have this := (mfderiv% fun y => N.ρ ↑y) x;
+    this) =
+    have this := mfderiv% N.ρ ↑x;
+    this
+h0 : mfderiv% f x = 0
+e : ↥(I5CollarInterior U) ≃ₘ⟮𝓘(ℝ, DGP.nativeCoords), i5CollarInteriorModel⟯ ↥(I5CollarInterior U) :=
+  ContinuousLinearEquiv.toTransContinuousLinearEquiv 𝓘(ℝ, DGP.nativeCoords) (↥(I5CollarInterior U)) interiorCoords
+hcomp : mfderiv% f x = 0 ∘SL mfderiv% ⇑e x
+⊢ False
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% ⇑e x
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, DGP.nativeCoords) x) (instTopologicalSpaceTangentSpace 𝓘(ℝ, DGP.nativeCoords) x)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, DGP.nativeCoords) x).toAddCommMonoid (TangentSpace i5CollarInteriorModel (e x))
+      (instTopologicalSpaceTangentSpace i5CollarInteriorModel (e x))
+      (instAddCommGroupTangentSpace i5CollarInteriorModel (e x)).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, DGP.nativeCoords) x) (instModuleTangentSpace i5CollarInteriorModel (e x))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, DGP.nativeCoords) x) (instTopologicalSpaceTangentSpace 𝓘(ℝ, DGP.nativeCoords) x)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, DGP.nativeCoords) x).toAddCommMonoid (TangentSpace i5CollarInteriorModel x)
+      (instTopologicalSpaceTangentSpace i5CollarInteriorModel x)
+      (instAddCommGroupTangentSpace i5CollarInteriorModel x).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, DGP.nativeCoords) x) (instModuleTangentSpace i5CollarInteriorModel x)
+  in the application
+    0 ∘SL mfderiv% ⇑e x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:87:35: error(lean.unknownIdentifier): Unknown identifier `ball`
+
+Note: It is not possible to treat `ball` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:91:35: error: Type mismatch: After simplification, term
+  hx
+ has type
+  ↑x ∈ {x | N.ρ x = N.c}
+but is expected to have type
+  N.ρ ↑x = N.c
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarInteriorAtlas.lean:96:75: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.ρ ↑x
+in the target expression
+  (N.ρ ∘ Subtype.val) x + y i = N.c + y i
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+x : ↥(I5CollarInterior U)
+hx : ↑x ∈ frontier X
+heq : N.ρ ↑x = N.c
+ψ : OpenPartialHomeomorph (Fin 5 → ℝ) ↥(I5CollarInterior U)
+i : Fin 5
+r : ℝ
+hr : 0 < r
+hball : Metric.ball 0 r ⊆ ψ.source
+hx0 : ↑ψ 0 = x
+hψ : ContMDiffOn 𝓘(ℝ, Fin 5 → ℝ) i5CollarInteriorModel ∞ (↑ψ) ψ.source
+hinv : ContMDiffOn i5CollarInteriorModel 𝓘(ℝ, Fin 5 → ℝ) ∞ (↑ψ.symm) ψ.target
+hread : ∀ y ∈ ψ.source, (N.ρ ∘ Subtype.val) (↑ψ y) = (N.ρ ∘ Subtype.val) x + y i
+y : Fin 5 → ℝ
+hy : y ∈ ψ.source
+⊢ (N.ρ ∘ Subtype.val) x + y i = N.c + y i
+
+exit=1 killed=None peak_rss_kb=4395344 secs=70 run=269-I5XCollarInteriorAtlas

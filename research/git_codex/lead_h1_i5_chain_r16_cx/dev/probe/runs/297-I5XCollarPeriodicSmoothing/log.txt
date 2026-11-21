@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarPeriodicSmoothing.lean:71:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (f t, 0)
+in the target expression
+  (↑(γ t), F (↑(γ t), 0)) ∈ A
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(W U)
+N : NeatFrontier U X
+hB : IsOpen[instTopologicalSpaceSubtype] B
+γ : ℝ → ↥(I5CollarInterior U)
+hγ : Continuous[_, instTopologicalSpaceSubtype] γ
+hp : Periodic γ 1
+hLev : ∀ (t : ℝ), N.ρ ↑(γ t) = N.c
+hBand : ∀ (t : ℝ), ↑(γ t) ∈ B
+A : Set (↑(W U) × ↑(W U))
+hA : IsOpen[instTopologicalSpaceProd] A
+hDiag : ∀ (w : ↑(W U)), (w, w) ∈ A
+f : ℝ → ↑(W U) := Subtype.val ∘ γ
+K : Set ↑(W U) := range f
+hK : IsCompact K
+hKV : K ⊆ B ∩ interiorStratum U
+O : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hKO : K ⊆ O
+hε : 0 < ε
+hF : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (O ×ˢ Ioo (-ε) ε)
+hFZero : ∀ w ∈ O, F (w, 0) = w
+hFLev : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, N.ρ (F (w, t)) = N.ρ w + t
+hFIn : MapsTo F (O ×ˢ Ioo (-ε) ε) (B ∩ interiorStratum U)
+d : ↑(W U) → ℝ := fun w => N.c - N.ρ w
+T : Set ↑(W U) := O ∩ d ⁻¹' Ioo (-ε) ε
+hds : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d
+hT : IsOpen[instTopologicalSpaceSubtype] T
+hKT : ∀ (t : ℝ), f t ∈ T
+V : Set ↥(I5CollarInterior U) := Subtype.val ⁻¹' T
+L : Set ↥(I5CollarInterior U) := range γ
+hL : IsCompact L
+hV : IsOpen[instTopologicalSpaceSubtype] V
+rr : ↑(W U) → ↑(W U) := fun w => F (w, d w)
+hrr : ContMDiffOn nativeModel nativeModel ∞ rr T
+j : ↥(I5CollarInterior U) × ↥(I5CollarInterior U) → ↑(W U) × ↑(W U) := fun z => (↑z.1, rr ↑z.2)
+hj : ContinuousOn j (univ ×ˢ V)
+D : Set (↥(I5CollarInterior U) × ↥(I5CollarInterior U)) := univ ×ˢ V ∩ j ⁻¹' A ∪ Lᶜ ×ˢ univ
+hD : IsOpen[instTopologicalSpaceProd] D
+t : ℝ
+⊢ (↑(γ t), F (↑(γ t), 0)) ∈ A
+
+exit=1 killed=None peak_rss_kb=4373312 secs=13 run=297-I5XCollarPeriodicSmoothing

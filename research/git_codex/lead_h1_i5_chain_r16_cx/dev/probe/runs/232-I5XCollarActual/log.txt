@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:20:76: error: Application type mismatch: The argument
+  A
+has type
+  Type u_1
+of sort `Type (u_1 + 1)` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  @LoopFamily A
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:21:15: error: Application type mismatch: The argument
+  A
+has type
+  Type u_1
+of sort `Type (u_1 + 1)` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  @LoopFamily A
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:42:85: error: Application type mismatch: The argument
+  A
+has type
+  Type u_1
+of sort `Type (u_1 + 1)` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  @LoopFamily A
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:58:21: error(lean.invalidField): Invalid field `image_univ`: The environment does not contain `Function.image_univ`, so it is not possible to project the field `image_univ` from an expression
+  Homeomorph.surjective e
+of type
+  ∀ (b : Euclidean4), ∃ a, e a = b
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:70:24: error: Application type mismatch: The argument
+  hu
+has type
+  (top ↑U) u ∉ {x | S.function x ≤ S.inputs.level 4}
+but is expected to have type
+  ¬?m.244 ≤ ?m.243
+in the application
+  lt_of_not_ge hu
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:91:66: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Function.continuous`, so it is not possible to project the field `continuous` from an expression
+  S.function
+of type `↑(CappedCylinder ↑U) → ℝ`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:97:12: error: Invalid field notation: Function `LoopFamily.addConstant` does not have a usable parameter of type `LoopFamily ...` for which to substitute `G`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarActual.lean:87:35: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+S : OriginalRealization U := H1F.anchoredOriginalRealization R
+X : Set ↑(W U) := originalTail S 4
+N : NeatFrontier U (originalTail S 4) := originalNeat S 4
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hK : IsCompact (frontier X)
+hdeep : X ⊆ {w | S.inputs.level (0 + 1) < S.function w}
+a : ↑(W U)
+ha : a ∈ frontier (originalTail (H1F.anchoredOriginalRealization R) 4)
+G : LoopFamily ↑(frontier X)
+h✝ : ∀ (i : Fin G.count) (t : ↑unitInterval), (G.ambient i) t ∈ interiorStratum U
+⊢ let S := H1F.anchoredOriginalRealization R;
+  let X := originalTail S 4;
+  ∃ b,
+    4 ≤ b ∧
+      IsClosed[instTopologicalSpaceSubtype] X ∧
+        IsOpen[instTopologicalSpaceSubtype] (band S 0 b) ∧
+          ∃ G,
+            0 < G.count ∧
+              I5C.GeneratesPi1Normal G.base G.loop ∧
+                ∀ (i : Fin G.count), ∃ F, ∀ (z : ↑unitInterval × ↑unitInterval), F z ∈ band S 0 b
+
+exit=1 killed=None peak_rss_kb=4364848 secs=17 run=232-I5XCollarActual

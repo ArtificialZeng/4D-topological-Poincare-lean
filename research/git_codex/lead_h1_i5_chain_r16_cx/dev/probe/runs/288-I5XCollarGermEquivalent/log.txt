@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarGermEquivalent.lean:50:6: error: Invalid dotted identifier notation: The name `contMDiffAt.mdifferentiableAt` must be atomic
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XCollarGermEquivalent.lean:45:13: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(W U)
+C : I5MarkedRegularCircle X B
+z : Disk 2
+hz : z ∈ sphere 0 1
+v : Disk 2
+hv : (fderiv ℝ (fun w => ‖w‖ ^ 2) z) v = 0
+hv0 : (mfderiv% (C.circle.map ∘ collarDirection) z) v = 0
+hzNe : z ∈ {0}ᶜ
+hOpen : IsOpen {0}ᶜ
+hD : ∃ u ∈ 𝓝[insert z univ] z, ∃ p, HasFTaylorSeriesUpToOn (↑sorry) collarDirection p u
+⊢ v = 0
+
+exit=1 killed=None peak_rss_kb=4370576 secs=9 run=288-I5XCollarGermEquivalent

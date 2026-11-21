@@ -316,3 +316,71 @@
 - 23:52:38 UTC — T3 exercised the proved carrier on f x = ‖x‖² − 1 (I5XCarrierRound-001, exit 0).
 
 - 23:54:27 UTC — T3 throwing audit and final verification exited 0. Matched 70 staged and three official I5X object hashes. The export and full staged closure use only the three allowed axioms. T4 was inapplicable after T1 and T2 passed.
+
+## Continuation 5
+
+- 23:56:14 UTC — began I5 collar continuation. I3 progress shows the completed DGPI5 consumer and ongoing disk general position. Its earlier collar obstruction is checked below for applicability.
+
+- 00:00:21 UTC — T1 verified the zero-generator branch and disjoint physical faces (I5XCollarDegenerate-001, exit 0).
+
+- 00:02:49 UTC — T1 verified one-generator thin-band inputs, physical face basepoints, and a two-sided contraction (I5XCollarSideInputs-001, exit 0).
+
+- 00:06:09 UTC — T1/T2 moved compact marked data off the physical faces in the original open band (I5XCollarInteriorPush-001, exit 0).
+
+- 00:07:08 UTC — T2 factored jointly continuous periodic path families through the circle quotient (I5XCollarCircleRead-001, exit 0).
+
+- 00:14 UTC — T1 completed within the first 20 minutes. The frozen statement has no counter-instance in the tested cases. The positive cylinder collar checks every output field (I5XCollarRoundWitness-001, exit 0). The zero-count result has the stated no-generators branch, and the side/null/round witnesses exercise positive count. See COLLAR_NOTE.md.
+
+- 00:16:41 UTC — T2/T3 verified free-homotopy conjugacy, normal generation and based null transfer (I5XCollarFreeHomotopy-001, exit 0).
+
+- 00:23:15 UTC — T2/T3 verified based contractions can follow the replacement and move into the physical interior (I5XCollarNullTransfer-001, exit 0).
+
+- 00:24:28 UTC — T2/T3 verified positive count and all original input fields on the first anchored positive-stage frontier (I5XCollarActual-001, exit 0).
+
+- 00:25:21 UTC — T2/T3 verified the polar circle read and cone filling for a nullhomotopy (I5XCollarPolar-001, exit 0).
+
+- 00:30:18 UTC — T2/T3 verified the radial clock jet and the identity of the normalization derivative on tangents (I5XCollarRadialJet-001, exit 0).
+
+- 00:35:48 UTC — T2/T3 pasted a continuous cone filling into the annular seed and preserved the exterior read (I5XCollarSeedPaste-001, exit 0).
+
+- 00:37:49 UTC — T2/T3 verified rank and injectivity on a positive-width shell from their boundary properties (I5XCollarShellStability-001, exit 0).
+
+- 00:38:27 UTC — T2/T3 verified a smooth regular radial annular map in a prescribed open neighborhood (I5XCollarAnnularMap-001, exit 0).
+
+- 00:44:03 UTC — T2/T3 built an admitted disk with the prescribed regular boundary and exterior smoothness (I5XCollarSeedFinish-001, exit 0).
+
+- 00:45:46 UTC — T2/T3 assembled pairwise-disjoint shells and reduced the frozen I5 collar leaf to interior marked-circle approximation (I5XCollarAssembly-001, exit 0).
+
+- 00:47:37 UTC — T2/T3 compiled the two conditional DGP exports and the actual anchored positive-count input to the residual clause (I5XCollarExports-001, exit 0).
+
+- 00:51:13 UTC — T2 ran the general collar assembly on a genuine one-generator round model (I5XCollarRoundWitness-002, exit 0).
+
+- 00:57:42 UTC — T2 transported the original scalar to the boundaryless five-coordinate model and produced regular level charts (I5XCollarInteriorAtlas-001, exit 0).
+
+- 00:59:35 UTC — T3 verified exact types and a throwing closure of 83,030 constants through DGPI5 and staged Schoenflies (I5XAudit5-001, exit 0).
+
+- 00:59:35 UTC — T2 smoothed a continuous interior filling relative to its exterior germ (I5XCollarExtendRead-001, exit 0).
+
+- 01:00:37 UTC — T2 exercised the regular interior chart in the actual anchored band and frontier (I5XCollarAnchoredChart-001, exit 0).
+
+- 01:01:19 UTC — T2 extended the genuine punctured smooth read of a null-homotopic circle globally without moving the boundary germ (I5XCollarGermFill-001, exit 0).
+
+- 01:04:38 UTC — T2 checked the native interior inclusion has injective differential (I5XCollarInteriorRank-001, exit 0).
+
+- 01:05:05 UTC — T2/T3 reduced the frozen collar and geometry to the punctured-circle germ approximation premise (I5XCollarGermApproximation-001, exit 0).
+
+- 01:05:37 UTC — T2 constructed bounded smooth coordinate planes in every regular level slice (I5XCollarChartPlane-001, exit 0).
+
+- 01:06:29 UTC — T3 audited the exact germ reduction and actual germ premise input (I5XAudit5Germ-001, exit 0).
+
+- 01:06:56 UTC — T2 ran the radial construction on an actual first positive anchored frontier and band (I5XCollarAnchoredDisk-001, exit 0).
+
+- 01:08:15 UTC — T2 verified equivalence of the germ and global marked-circle statements (I5XCollarGermEquivalent-001, exit 0).
+
+- 01:11:44 UTC — T2 applied the one-slice embedding engine to a positive actual anchored input (I5XCollarPeriodicSlice-001, exit 0).
+
+- 01:12:03 UTC — T2 established simultaneous small translation avoidance for finitely many compact smooth segments in a four-dimensional chart (I5XCollarLocalAvoidance-001, exit 0).
+
+- 01:12:37 UTC — T3 audited the germ export and actual radial witness with an 83,321-constant throwing walk (I5XAudit5Germ-002, exit 0).
+
+- 01:15:58 UTC — T2 controlled the smoothing of a continuous periodic level read in the original band and exercised it on an actual anchored point (I5XCollarPeriodicSmoothing-002, exit 0).
