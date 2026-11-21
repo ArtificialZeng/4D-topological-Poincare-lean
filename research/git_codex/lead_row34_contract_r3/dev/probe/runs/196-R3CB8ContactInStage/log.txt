@@ -1,0 +1,99 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ContactInStage.lean:67:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  BlockSpineConstruction.localCylinder ?u (topGeneratorCoordinates ?b (rightArmTime ?b ?x ?hx))
+in the target expression
+  BlockSpineConstruction.localCylinder u (topGeneratorCoordinates b (rightArmTime b x ⋯)) =
+    ((normalRadius * (1 - ε * ↑τ)) • ↑p, ThreeStageMeridian.faceRadius • ↑p)
+
+Q : LevelTree
+a : PortIndex Q 3
+ε : ℝ
+he : 0 < ε
+he' : ε < 1
+τ : ↑unitInterval
+hτ : 0 < ↑τ
+s : Fin (Q.kinkCount 3 a.fst) → Bool := Q.sign 3 a.fst
+n : ℕ := childCount Q 3 a
+b : Bool := s a.snd
+hτe : 0 < ε * ↑τ
+hτle : ε * ↑τ ≤ ε
+u : ↑unitInterval := ⟨1 - ε * ↑τ, ⋯⟩
+hu : 0 < ↑u
+hlt : ↑u < 1
+x : ℝ := inwardContactOffset ↑u
+hx : inwardContactOffset ↑u ∈ Ioo 0 BoundaryPeriodicLocal.gap
+t : ↑unitInterval := rightArmTime b x ⋯
+ph : loopCircle := ↑(↑t / 2)
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius n)) := (FiniteOuterCoordinates.circleCoordinate n).symm ph
+p : ↑S1 := Circle.exp (rightArmAngle b)
+l : GlobalSelfPlumbing.LocalPatch b := TwoKinkGeneratorTubes.oldLocalCore b t
+hgen : (generatorCircle Q 3 a) z = FiniteKinkPlumbing.localInclusion s a.snd l
+tl : KinkyPlumbing.closedRealization b ⋯ l = topGeneratorCoordinates b t
+hrad : ↑u * normalRadius + (2 - ↑u) * x = ThreeStageMeridian.faceRadius
+H :
+  KinkyPlumbing.closedRealization b ⋯ (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u, l)) =
+    BlockSpineConstruction.localCylinder u (KinkyPlumbing.closedRealization b ⋯ l)
+⊢ BlockSpineConstruction.localCylinder u (topGeneratorCoordinates b (rightArmTime b x ⋯)) =
+    ((normalRadius * (1 - ε * ↑τ)) • ↑p, ThreeStageMeridian.faceRadius • ↑p)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hx
+  has type
+    inwardContactOffset ↑u ∈ Ioo 0 BoundaryPeriodicLocal.gap
+  but is expected to have type
+    0 < inwardContactOffset ↑u ∧ inwardContactOffset ↑u < BoundaryPeriodicLocal.gap
+  in the application
+    hx.left
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ContactInStage.lean:74:66: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 3
+ε : ℝ
+he : 0 < ε
+he' : ε < 1
+τ : ↑unitInterval
+hτ : 0 < ↑τ
+s : Fin (Q.kinkCount 3 a.fst) → Bool := Q.sign 3 a.fst
+n : ℕ := childCount Q 3 a
+b : Bool := s a.snd
+hτe : 0 < ε * ↑τ
+hτle : ε * ↑τ ≤ ε
+u : ↑unitInterval := ⟨1 - ε * ↑τ, ⋯⟩
+hu : 0 < ↑u
+hlt : ↑u < 1
+x : ℝ := inwardContactOffset ↑u
+hx : inwardContactOffset ↑u ∈ Ioo 0 BoundaryPeriodicLocal.gap
+t : ↑unitInterval := rightArmTime b x ⋯
+ph : loopCircle := ↑(↑t / 2)
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius n)) := (FiniteOuterCoordinates.circleCoordinate n).symm ph
+p : ↑S1 := Circle.exp (rightArmAngle b)
+l : GlobalSelfPlumbing.LocalPatch b := TwoKinkGeneratorTubes.oldLocalCore b t
+hgen : (generatorCircle Q 3 a) z = FiniteKinkPlumbing.localInclusion s a.snd l
+tl : KinkyPlumbing.closedRealization b ⋯ l = topGeneratorCoordinates b t
+hrad : ↑u * normalRadius + (2 - ↑u) * x = ThreeStageMeridian.faceRadius
+hxy :
+  KinkyPlumbing.closedRealization b ⋯ (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u, l)) =
+    ((normalRadius * (1 - ε * ↑τ)) • ↑p, ThreeStageMeridian.faceRadius • ↑p)
+e : KinkyPlumbing.ClosedPlumbing b ⋯ ≃ₜ ↑(KinkyPlumbing.closedCrossSet normalRadius portRadius) :=
+  KinkyPlumbing.closedPlumbingHomeomorph b ⋯
+⊢ ↑(KinkyPlumbing.closedCrossSet normalRadius portRadius)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ContactInStage.lean:88:22: error: Application type mismatch: The argument
+  hxy
+has type
+  KinkyPlumbing.closedRealization b ⋯ (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u, l)) =
+    ((normalRadius * (1 - ε * ↑τ)) • ↑p, ThreeStageMeridian.faceRadius • ↑p)
+but is expected to have type
+  ↑(e (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u, l))) = ↑M
+in the application
+  Subtype.ext hxy
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ContactInStage.lean:91:2: error: 'change' tactic failed, pattern
+  (blockIn Q 3 3 ⋯ a.fst)
+      (FiniteKinkPlumbing.localInclusion s a.snd (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u, l))) =
+    (blockIn Q 3 3 ⋯ a.fst) (FiniteKinkPlumbing.localInclusion s a.snd (e.symm M))
+is not definitionally equal to target
+  (blockIn Q 3 3 ⋯ a.fst)
+      (FiniteKinkPlumbing.localInclusion (Q.sign 3 a.fst) a.snd
+        (GlobalPlumbingRetraction.localHomotopy (Q.sign 3 a.fst a.snd) (unitInterval.symm (z, u).2, l))) =
+    (radialTorusTrack Q 3 3 ⋯ a he he') (τ, p, p)
+
+exit=1 killed=None peak_rss_kb=4514304 secs=59 run=196-R3CB8ContactInStage

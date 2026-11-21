@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ShadowRays.lean:31:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ShadowRays.lean:35:8: error: (kernel) unknown constant 'Poincare4D.Row34R31.shadowRay_top'
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ShadowRays.lean:62:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (connecting (carriedSpines Q 4) d3 a) p
+in the target expression
+  (connecting (carriedSpines Q 4) d3 a) p ∉ FiniteKinkBoundary.boundarySet (Q.sign 3 a.fst)
+
+Q : LevelTree
+a : PortIndex Q 3
+p : ↑(AnnulusCircle Q a) × ↑unitInterval
+ht : ↑p.2 < 1
+s : Fin (Q.kinkCount 3 a.fst) → Bool := Q.sign 3 a.fst
+c : ℕ := childCount Q 3 a
+mark : FiniteKinkPorts.OuterTorus c := (p.1, GlobalPlumbingCore.normalZero)
+x : FiniteKinkPlumbing.Space s := (CoreFramedTubeBridge.explicitAttachMap s (fun x => c) a.snd) mark
+hb : x ∈ FiniteKinkBoundary.boundarySet s
+hn : ∀ (b : FiniteKinkPorts.OuterTorus (Q.kinkCount 3 a.fst)), x ≠ FiniteKinkPlumbing.outerMark s b
+htrack : (connecting (carriedSpines Q 4) d3 a) p = FiniteKinkRetraction.homotopyFun s (unitInterval.symm p.2, x)
+⊢ (connecting (carriedSpines Q 4) d3 a) p ∉ FiniteKinkBoundary.boundarySet (Q.sign 3 a.fst)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ShadowRays.lean:79:62: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8ShadowRays.lean:101:36: error: Application type mismatch: The argument
+  he
+has type
+  { toFun := fun z => (z, GlobalPlumbingCore.normalZero), continuous_toFun := ⋯ } p.1 =
+    { toFun := fun z => (z, GlobalPlumbingCore.normalZero), continuous_toFun := ⋯ } q.1
+but is expected to have type
+  p = q
+in the application
+  congrArg Prod.fst he
+
+exit=1 killed=None peak_rss_kb=4534480 secs=61 run=159-R3CB8ShadowRays

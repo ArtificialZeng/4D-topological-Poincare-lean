@@ -97,3 +97,22 @@
 00:46:20 R3CAudit3-002 official exit 0, 308 owned declarations and 93450 closure constants.
 00:46:58 NON-VACUOUS two-port exact separation, R3CB4TwoPortRead-001 official exit 0.
 00:53:51 R3CAudit3-003 official exit 0, 318 owned, 93460 closure constants. Both freezes and all 22 receipt-bound modules verified.
+00:58:44 UTC — continuation 4 started (exit 0)
+01:16:25 UTC — T1 revised sub-tower, exact graft and Theorems 4.2/4.4 assembly official exit 0.
+01:16:25 UTC — T1 canonical unary branch, marked thinned root and actual B7c roof/word reductions official exit 0.
+01:16:25 UTC — T1 review crease, explicit shear and off-strip paste read official exit 0; R3.1 statement digest recorded.
+01:32:56 UTC — T2 literal closed local contact uniqueness for both signs and full periodic attaching-circle block incidence official exit 0.
+01:32:57 UTC — T2 compact last contact and continuous-cut criterion, R3CB8LastHit official exit 0.
+01:37:18 UTC — T2 actual internal frontier is contained in the inner physical boundary image, R3CB8InnerFrontier official exit 0.
+01:46:05 UTC — T2 unary pinned top contact and actual shadow-to-Theorem-4.2 assembly have official exit 0; exact shadow producer is open.
+01:46:05 UTC — T2 literal terminal-ray exterior shell and off-boundary read, R3CB8ShadowRays official exit 0.
+02:00:51 UTC — T2 relative shadow assembly from exact cuts, R3CB8ShadowCut official exit 0.
+02:00:51 UTC — T3 exact closed-strip extension, literal signed right-face flow and correction reductions, official exit 0.
+02:00:51 UTC — T4 unique marked lower-boundary lift, chain append, and actual placement-to-Theorem-4.3 reduction, official exit 0.
+02:08:58 UTC — B9 cumulative agreement, carried-spine containment and triangular neighbourhood reduction official exit 0.
+02:08:58 UTC — T2 actual inner-cut access reduced to the two native ray tests, R3CB8ActualCut official exit 0.
+02:13:49 UTC — T3 pointwise inward contact in the actual terminal stage for both signs, R3CB8ContactInStage official exit 0.
+02:15:17 UTC — T3 actual signed right-face derivatives are complementary, R3CB8RightFaceJets official exit 0.
+02:20:37 UTC — R3CAudit4 final probe exit 0, 509 owned declarations and 88323 closure constants. Official build started.
+02:22:50 UTC — R3CAudit4-001 official exit 0 with 24 modules, 509 owned declarations and 88323 closure constants. All source, snapshot, object, log and environment digests verified.
+02:26:06 UTC — R3CB8AnnulusPi1-002 official exit 0 and separate throwing audit passed. Continuation 4 handoff complete.

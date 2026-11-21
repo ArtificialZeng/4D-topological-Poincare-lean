@@ -1,6 +1,6 @@
-# R3 leaf ledger
+# R3.1 leaf ledger
 
-Names are in `Poincare4D.Row34R3` unless qualified. OPEN sizes are local, finite-family, or deep geometric. A reduction leaves its named hypotheses open.
+Original names are in `Poincare4D.Row34R3`. Revised names are in `Poincare4D.Row34R31`. OPEN sizes are local, finite-family, or deep geometric. Exact R3.1 types are linked in `CHANGES_R31.md`.
 
 | Leaf | Status and reuse |
 |---|---|
@@ -22,19 +22,22 @@ Names are in `Poincare4D.Row34R3` unless qualified. OPEN sizes are local, finite
 | B4b support `SimplePointChartsTarget`, `DualPointChartsTarget`, `DoublePointChartsTarget` | PROVED, `simplePointChartsTarget_holds`, `dualPointChartsTarget_holds`, `doublePointChartsTarget_holds`, `R3CB4b`. ACTUAL POSITIVE-PORT MOVEDCORES INPUT MISSING. |
 | B5 `B5MarkedNeighbourhoodTarget` | OPEN, deep geometric. `R3CB5LowerGerm`, `R3CB5SimultaneousPatches`, and `R3CB5StagePaste` supply the retained germ, signed patch family, and conditional exact paste. |
 | B5 `towerNeighbourhoodTarget` | OPEN, deep geometric. `towerNeighbourhoodTarget_of_collar` requires placement, smoothness and exterior collar. MOVEDCORES ACTUAL INPUT MISSING. |
-| B7a `subTowerTarget` | PROVED, `subTowerTarget_holds`, `R3CGraftInhabit.lean`, from `B7A.topologicalSubTower`. |
-| B7b `graftTarget` | OPEN, deep geometric. `actualUpper` is exact and spine-protected on `B7Theorem42Actual.actualPlacement`. ACTUAL CHILD REEMBEDDINGS NEED `theorem41Strong`, FULL GRAFT NEEDS `actualPlacementSmooth`. |
-| B7c `graftPi1Target` | OPEN, deep geometric. Reuse `B7ExteriorComparison.compressedChild_localNegligible` and `B7WholeExteriorRoof` on the actual root. GRAFT ACTUAL INPUT MISSING. Universal root-thinning compatibility needs review. |
+| B7a `Row34R31.subTowerTarget` | PROVED, `subTowerTarget_holds`, `R3CStatementsR31`. NON-VACUOUS, `unarySubTower` in `R3CB7R31Witness`. |
+| B7b `Row34R31.graftTarget` | OPEN, deep geometric. Uses `actualPlacement` and the exact certified thinned root. ACTUAL CHILD REEMBEDDINGS NEED `theorem41Strong`. SMOOTH GRAFT NEEDS `actualPlacementSmooth`. |
+| B7c `Row34R31.graftPi1Target` | OPEN, deep geometric. `graftPi1Target_of_actual` in `R3CB7ActualPi1` uses `actualRoofComparisonTarget` and `Nonempty ActualRootWords` on the same paste. ACTUAL WHOLE GRAFT NEEDS THEOREM 4.1. |
 | B8a `restrictTowerTarget` | PROVED, `restrictTowerTarget_holds`, `R3CInhabit.lean`, using `smoothStageTarget_holds_nov18`. |
-| B8s `embeddedShadowStrong` | OPEN, deep geometric. Reuse actual placement and the unchanged `CleanAnnulus` and `CleanCollar` read. EMBEDDED SHADOW ACTUAL INPUT MISSING FOR B8c. |
-| B8c `collarCorrectionTarget` | OPEN, deep geometric. `actualCollarTorusPush` supplies the torus in every such collar. CORRECTEDANNULUS AND IMMERSEDCLEANCOLLAR ACTUAL WITNESSES MISSING. |
-| B8 step `collarChainStepTarget` | OPEN, finite-family. `PortCollar.ofFirst` and `collarChain_zero` use the first corrected collar. ACTUAL COLLARCHAIN NEEDS B8s/B8c AND A MATCHED SUCCESSOR FOR EACH STEP. |
-| B9 `triangularStageTarget` | OPEN, deep geometric. Reuse the actual restriction and `collarChainTarget_of`. ACTUAL COLLARCHAIN INPUT MISSING. |
+| B8s `embeddedShadowStrong` | OPEN, deep geometric. `embeddedShadowStrong_of_actual` uses `actualShadowTarget` and the smooth and π₁ reads. `actualShadowCutsTarget_of_rayAccess` isolates `actualShadowRayAccessTarget`. NON-VACUOUS upper contact and ray separation. ACTUAL INNER CUT AND FULL EMBEDDED SHADOW MISSING. |
+| B8c `collarCorrectionTarget` | OPEN, deep geometric. `collarCorrectionTarget_of_actual_tori` uses `actualTorusCorrectionTarget`. The selected chain uses `actualSelectedCollarTarget`. NON-VACUOUS signed right-face flow, actual-stage incidence and complementary local jets. Finite deletion composition is proved in `R3CB8AnnulusPi1`. ACTUAL SHADOW INPUT, CORRECTED ANNULI AND DUAL-SPHERE FAMILY MISSING. |
+| B8 step `collarChainStepTarget` | OPEN, finite-family. `matchedSuccessorTarget_of_actual` uses `actualMatchedPortTarget` on the next selected graft. `lastBottom` and `MatchedSuccessor.append` check the exact boundary match and retain earlier entries. ACTUAL PORTCOLLAR AND COLLARCHAIN WITNESSES MISSING. |
+| B9 `triangularStageTarget` | OPEN, deep geometric. `triangularStageTarget_of_neighbourhood` uses `triangularNeighbourhoodTarget` in `R3CB9LastTower`. The three spine agreements and carried spine inclusions are proved. ACTUAL COLLARCHAIN INPUT MISSING. |
 | B10 `addendumFiveTarget` | OPEN, deep geometric. Reuse `theorem43Strong_of`'s literal carrier and nullity route. TRIANGULARSTAGE ACTUAL INPUT MISSING, PRODUCER `triangularStageTarget`. |
-| B10′ `addendumSevenTarget` | OPEN, deep geometric. Reuse the protected upper image and old Addendum interface. ACTUAL DEPTH-FIVE GRAFT INPUT MISSING, PRODUCER `graftTarget`. |
+| B7b higher `graftSevenTarget` | OPEN, deep geometric. Fixed canonical branches and agreement through spine depth three. ACTUAL HIGHER WHOLE GRAFT MISSING. |
+| B10′ `Row34R31.addendumSevenTarget` | OPEN, deep geometric. Reuses `sevenBranches`, exact compressed upper image and preserved spines. ACTUAL DEPTH-FIVE GRAFT INPUT MISSING, PRODUCER `graftSevenTarget`. |
 | `visibleInfiniteBridgeTarget` | OPEN, finite-family. Reuse `R3v2Transfer` on the pinned finite spine. |
 | `terminalReductionTarget`, `terminalRow4Reduction` | OPEN, deep geometric. Reuse the verified visible-positive results and `Row4Design.toTerminal` on pinned towers. TERMINAL REEMBEDDING AND INWARD DUAL OUTPUTS MISSING. |
 | `rootNormalizationTarget`, `connectedExteriorNormalizationTarget` | OPEN, finite-family. Reuse the marked `B7Theorem42Actual.actualPlacement` for the selected 4.2 topological model. General candidate case remains open. |
 | `basedContainmentNoLinkingTarget` | OPEN, finite-family. Reuse `R34Row4R2.CommonWordSystem` and the B7 actual based presentation. ACTUAL COMMON WORD SYSTEM WITH THE REQUIRED MARKS MISSING. |
 
-The positive-port geometry, moved cores, smooth graft and corrected collar remain open. Theorem 4.1–4.4 strong forms, `lemma31Target`, `cleanCollarStrong`, `cleanCollarTarget` and `collarChainTarget` are compiled reductions with the producer hypotheses listed here.
+OPEN rows before R3.1 **19**. OPEN rows after R3.1 **20**. The higher graft now has its own row. Reduction hypotheses within a row do not count again. R3.2 retains its separate A9/B4/B5 ownership.
+
+The R3.1 assembly of Theorems 4.2–4.4 remains conditional. The B8 and B9 reductions whose input is a clean, corrected or matched collar are VACUOUS PENDING ACTUAL INPUT. The pinned branch and top-mark calculations are exercised on a positive port.

@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB7R31Witness.lean:33:10: error: Application type mismatch: The argument
+  hp
+has type
+  IsEmbedding ⇑(B7Thinning.RootThinning.into (half Q) ⋯ ⋯ H)
+but is expected to have type
+  IsEmbedding ⇑R
+in the application
+  And.intro hp
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB7R31Witness.lean:33:13: error: Application type mismatch: The argument
+  hm
+has type
+  range ⇑(B7Thinning.RootThinning.into (half Q) ⋯ ⋯ H) ∩ physicalBoundary Q 3 = range ⇑(rootMark Q 3)
+but is expected to have type
+  range ⇑R ∩ physicalBoundary Q 3 = range ⇑(rootMark Q 3)
+in the application
+  And.intro hm
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB7R31Witness.lean:37:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |FiniteKinkPorts.outerRadius ?m.71|
+in the target expression
+  ‖FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks Q)‖ =
+    FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks Q)
+
+Q : LevelTree
+G : GeometricTower Q 3
+K : Collars Q := certifiedCollars Q
+R : C(B7GraftPaste.RootBlock Q, ↑(Stage Q 3)) := rootMap G K
+H : B7Thinning.RootThinning (half Q) ⋯ ⋯ G
+hp : IsEmbedding ⇑(B7Thinning.RootThinning.into (half Q) ⋯ ⋯ H)
+hm : range ⇑(B7Thinning.RootThinning.into (half Q) ⋯ ⋯ H) ∩ physicalBoundary Q 3 = range ⇑(rootMark Q 3)
+⊢ ‖FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks Q)‖ =
+    FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB7R31Witness.lean:38:24: error: Type mismatch
+  (Eq.symm hm ▸ mem_range_self p).left
+has type
+  (rootMark Q 3) p ∈ range ⇑(B7Thinning.RootThinning.into (half Q) ⋯ ⋯ H)
+but is expected to have type
+  (rootMark Q 3) p ∈ range ⇑R
+
+exit=1 killed=None peak_rss_kb=4474176 secs=18 run=153-R3CB7R31Witness
