@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XJoinStageRank5.lean:73:101: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 1
+j : Bool
+u : ↑unitInterval
+hu₁ : ↑u < 1
+s : OrdinaryJoinParameter (Q.sign 1 a.fst a.snd)
+p : ↑(closedPortSource (ordinaryPort a j)) := ordinaryMotionPoint a j 1 u s
+h : ‖(↑(ordinaryMotionPoint a j 1 u s)).2‖ < normalRadius
+he :
+  ordinaryTerminalRaw (ordinaryPort a j) (Q.sign 1 a.fst a.snd) (↑u, ↑s) ∈
+    ThreeStageSmoothAtlas.blockSrc (some (ordinaryPort a j))
+⊢ (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (ordinaryPort a j)) ⟨↑p, ⋯⟩) =
+    (blockIn Q 2 1 portBlockRead._proof_2 a.fst)
+      ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (ordinaryPort a j))
+          ⟨ordinaryTerminalRaw (ordinaryPort a j) (Q.sign 1 a.fst a.snd) (↑u, ↑s), he⟩)
+
+exit=1 killed=None peak_rss_kb=4517216 secs=61 run=027-A9XJoinStageRank5

@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:117:6: error: Application type mismatch: The argument
+  rightArmCoreNativeSheet_germ a
+has type
+  rightArmCoreNativeSheet a =ᶠ[𝓝 rightArmCorePlaneParam] fun u => rightArmRaw (Q.sign 1 a.fst a.snd) (u.re, u.im)
+but is expected to have type
+  G =ᶠ[𝓝 y] ?m.369 ∘ ⇑A
+in the application
+  DifferentiableAt.congr_of_eventuallyEq (DifferentiableAt.comp y ?m.370 (ContinuousLinearMap.differentiableAt A))
+    (rightArmCoreNativeSheet_germ a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:140:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.696 (Function.const ?m.698 ?c)
+in the target expression
+  fderiv ℝ (fun x => (r * normalRadius, ThreeStageMeridian.faceRadius)) x = 0
+
+Q : LevelTree
+a : PortIndex Q 1
+F : Plane → FourSpace := rightArmTorusNativeSheet a
+G : Plane → FourSpace := rightArmCoreNativeSheet a
+H : FourSpace → ℝ × ℝ := fun v => (‖v.1‖, ‖v.2‖)
+p : ↑S1 × ↑S1 := rightArmTorusParam a
+x : ℂ := ↑(inwardTorusSource.chart p) p
+y : Plane := rightArmCorePlaneParam
+r : ℝ := Row34R3.witnessedRadius
+hr : 0 < Row34R3.witnessedRadius ∧ Row34R3.witnessedRadius < 1 := Row34R3.witnessedRadius_bounds
+T : C(↑S1 × ↑S1, R2.Complement Q) := joinedTorus a
+A : Plane →L[ℝ] ℝ × ℝ := Complex.reCLM.prod Complex.imCLM
+hA : Function.Injective ⇑A
+hp : ↑(inwardTorusSource.chart p).symm (↑(inwardTorusSource.chart p) p) = p
+hx : F x = coreRawRead a ↑(T p)
+h₀ : F x = G y
+hF :
+  DifferentiableAt ℝ (rightArmTorusNativeSheet a)
+    (↑(inwardTorusSource.chart (rightArmTorusParam a)) (rightArmTorusParam a))
+hT :
+  Function.Injective
+    ⇑(fderiv ℝ (rightArmTorusNativeSheet a) (↑(inwardTorusSource.chart (rightArmTorusParam a)) (rightArmTorusParam a)))
+hq : rightArmContactParam.1 < 1
+hraw : ContDiffAt ℝ ∞ (rightArmRaw (Q.sign 1 a.fst a.snd)) rightArmContactParam
+hG : DifferentiableAt ℝ G y
+hn : 0 < normalRadius
+hf : 0 < ThreeStageMeridian.faceRadius
+hx' : F x = ((r * normalRadius) • ↑p.1, ThreeStageMeridian.faceRadius • ↑p.2)
+h1 : (F x).1 ≠ 0
+h2 : (F x).2 ≠ 0
+hH : DifferentiableAt ℝ H (F x)
+hFconst : H ∘ F = fun x => (r * normalRadius, ThreeStageMeridian.faceRadius)
+⊢ fderiv ℝ (fun x => (r * normalRadius, ThreeStageMeridian.faceRadius)) x = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:142:41: error: Application type mismatch: The argument
+  joinedRightArm_radii_germ a
+has type
+  (fun q =>
+      have v := coreRawRead a ↑((joinedCore a) (rightArmSource a q));
+      (‖v.1‖, ‖v.2‖)) =ᶠ[𝓝 rightArmContactParam]
+    coreContactRadii
+but is expected to have type
+  ∀ᶠ (y : ℝ × ℝ) in 𝓝 (A ?m.737), ?m.743 y
+in the application
+  Filter.Tendsto.eventually (Continuous.continuousAt (ContinuousLinearMap.continuous A)) (joinedRightArm_radii_germ a)
+
+exit=1 killed=None peak_rss_kb=4535632 secs=29 run=087-A9XContactNativeDet5

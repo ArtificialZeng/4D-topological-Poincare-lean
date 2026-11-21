@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorTransitions5.lean:45:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.A9X.extended_chart_stage_compatible`:
+  [IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorTransitions5.lean:69:56: error: Application type mismatch: The argument
+  hφ
+has type
+  Nonempty ↑φ.target
+but is expected to have type
+  Nonempty ↑(OpenPartialHomeomorph.toPartialHomeomorph ?m.277).target
+in the application
+  extendStageChart_target ?m.277 hφ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorTransitions5.lean:73:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (extendStageChart ?e ?hn).source
+in the target expression
+  ↑x.symm u ∈ y.source
+
+Q : LevelTree
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2)
+inst✝ : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2)
+φ ψ : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, FourSpace) (↑(Stage Q 2)) FourSpace ∞
+hφ : Nonempty ↑φ.target
+hψ : Nonempty ↑ψ.target
+x : OpenPartialHomeomorph (Handle Q) FourSpace := extendStageChart φ.toOpenPartialHomeomorph hφ
+y : OpenPartialHomeomorph (Handle Q) FourSpace := extendStageChart ψ.toOpenPartialHomeomorph hψ
+u : FourSpace
+hu : u ∈ x.target ∩ ↑x.symm ⁻¹' y.source
+huφ : u ∈ φ.target
+h : ↑x.symm u ∈ y.source
+⊢ ↑φ.symm.toPartialEquiv u ∈ ψ.source
+
+exit=1 killed=None peak_rss_kb=4525040 secs=57 run=050-A9XInteriorTransitions5

@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XJoinSource5.lean:40:64: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XJoinSource5.lean:40:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XJoinSource5.lean:128:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  polarCoreSource (FiniteKinkPorts.outerRadius (childCount Q 1 a)) (ordinarySourceOffset j) (ordinarySourceSlope j)
+    (↑t', ↑x')
+in the target expression
+  ↑((joinedCore a) (Φ (↑t', ↑x'))) = G (↑t', ↑x')
+
+case hread
+Q : LevelTree
+S : SmoothStage Q 2
+a : PortIndex Q 1
+j : Bool
+u : ↑unitInterval
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+s : OrdinaryJoinParameter (Q.sign 1 a.fst a.snd)
+hs : |↑s| < joinBandWidth (Q.sign 1 a.fst a.snd)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+r : ℝ := FiniteKinkPorts.outerRadius (childCount Q 1 a)
+f : Plane → ↑(Stage Q 2) := fun z => ↑((joinedCore a) z)
+Φ : ℝ × ℝ → Plane := polarCoreSource r (ordinarySourceOffset j) (ordinarySourceSlope j)
+G : ℝ × ℝ → ↑(Stage Q 2) := portBlockRead a j (ordinaryTerminalRaw (ordinaryPort a j) (Q.sign 1 a.fst a.snd))
+he : bendSourcePoint ((ordinaryJoinMark a j) s) u = Φ (↑u, ↑s)
+hΦ : ContDiffAt ℝ ∞ (polarCoreSource r (ordinarySourceOffset j) (ordinarySourceSlope j)) (↑u, ↑s)
+hD : Function.Bijective ⇑(fderiv ℝ (polarCoreSource r (ordinarySourceOffset j) (ordinarySourceSlope j)) (↑u, ↑s))
+hband : (↑u, ↑s) ∈ Ioo 0 1 ×ˢ ordinaryOpenBand (Q.sign 1 a.fst a.snd)
+t x : ℝ
+h : (t, x) ∈ Ioo 0 1 ×ˢ Ioo (-joinBandWidth (Q.sign 1 a.fst a.snd)) (joinBandWidth (Q.sign 1 a.fst a.snd))
+t' : ↑unitInterval := ⟨t, ⋯⟩
+x' : OrdinaryJoinParameter (Q.sign 1 a.fst a.snd) := ⟨x, ⋯⟩
+⊢ ↑((joinedCore a) (Φ (↑t', ↑x'))) = G (↑t', ↑x')
+
+exit=1 killed=None peak_rss_kb=4535568 secs=27 run=039-A9XJoinSource5

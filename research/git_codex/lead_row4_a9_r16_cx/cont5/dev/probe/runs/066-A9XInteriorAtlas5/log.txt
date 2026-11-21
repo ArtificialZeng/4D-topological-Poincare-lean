@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:44:0: warning: Definition `Poincare4D.A9X.adjustedStageTargetWitness` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:44:0: warning: Definition `adjustedStageTargetWitness` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:123:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (x ∈ stageInteriorInHandle Q) ?m.82 ?m.83
+in the target expression
+  ContDiffOn ℝ ∞
+    (↑(if h : y ∈ stageInteriorInHandle Q then adjustedRootChart S flip (Exists.choose h) ⋯ else emptyRootChart y) ∘
+      ↑(interiorHandleChart S flip x).symm)
+    ((interiorHandleChart S flip x).target ∩
+      ↑(interiorHandleChart S flip x).symm ⁻¹'
+        (if h : y ∈ stageInteriorInHandle Q then adjustedRootChart S flip (Exists.choose h) ⋯
+          else emptyRootChart y).source)
+
+case pos
+Q : LevelTree
+S : SmoothStage Q 2
+flip : Handle Q → Bool
+x y : Handle Q
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2) := S.manifold
+hx : x ∈ stageInteriorInHandle Q
+hy : y ∈ stageInteriorInHandle Q
+⊢ ContDiffOn ℝ ∞
+    (↑(if h : y ∈ stageInteriorInHandle Q then adjustedRootChart S flip (Exists.choose h) ⋯ else emptyRootChart y) ∘
+      ↑(interiorHandleChart S flip x).symm)
+    ((interiorHandleChart S flip x).target ∩
+      ↑(interiorHandleChart S flip x).symm ⁻¹'
+        (if h : y ∈ stageInteriorInHandle Q then adjustedRootChart S flip (Exists.choose h) ⋯
+          else emptyRootChart y).source)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    h
+  has type
+    y ∈ stageInteriorInHandle Q
+  but is expected to have type
+    ∃ a ∈ (physicalBoundary Q 2)ᶜ, ↑a = y
+  in the application
+    Exists.choose h
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:128:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `interiorHandleChart S flip
+  y` is a value of type
+  OpenPartialHomeomorph (Handle Q) FourSpace
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:131:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `interiorHandleChart S flip
+  x` is a value of type
+  OpenPartialHomeomorph (Handle Q) FourSpace
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XInteriorAtlas5.lean:164:2: error: Type mismatch
+  extended_chart_stage_compatible (adjustedStageDiffeo S (Exists.choose h) x)
+    (adjustedStageTargetWitness S (Exists.choose h) x hz) x (adjustedStageChart_mem S (Exists.choose h) x hz)
+has type
+  have f := fun y => ↑(extendStageChart (adjustedStageDiffeo S (Exists.choose h) x).toOpenPartialHomeomorph ⋯) ↑y;
+  ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, FourSpace) ∞ f x ∧ Function.Bijective ⇑(mfderiv% f x)
+but is expected to have type
+  ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, FourSpace) ∞ (fun y => ↑(adjustedRootChart S (Exists.choose h) x hz) ↑y) x ∧
+    Function.Bijective ⇑((mfderiv% fun y => ↑((interiorOrientedChartsOfSigns S h).chart ↑x) ↑y) x)
+
+exit=1 killed=None peak_rss_kb=4528880 secs=54 run=066-A9XInteriorAtlas5
