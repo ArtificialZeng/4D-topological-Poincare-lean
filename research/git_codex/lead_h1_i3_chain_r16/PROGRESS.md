@@ -135,3 +135,85 @@
 22:53:13 UTC — I3CAudit2 official build — exit 0
 22:53:38 UTC — continuation 2 final scope source, snapshot, receipt and axiom audit verification — exit 0
 22:55:44 UTC — continuation 3 starts, current R16 common rules read — exit 0
+22:59:30 UTC — DGPStatements official build — exit 0
+23:01:08 UTC — DGPBasic probe — exit 1
+23:02:32 UTC — DGPBasic probe — exit 1
+23:03:14 UTC — DGPBasic probe — exit 1
+23:05:57 UTC — DGPBasic official build — exit 0
+23:06:13 UTC — DGPInterior probe — exit 1
+23:06:30 UTC — DGPMarked probe — exit 1
+23:07:01 UTC — DGPInterior probe — exit 1
+23:07:42 UTC — DGPI5 official build — exit 0
+23:07:44 UTC — DGPMarked probe — exit 1
+23:08:31 UTC — DGPWitness probe — exit 1
+23:09:15 UTC — DGPInterior official build — exit 0
+23:09:52 UTC — DGPMarked official build — exit 0
+23:27:20 UTC — DGPWitness official build — exit 0
+23:28:20 UTC — I3CSharedDGP official build — exit 0
+23:28:36 UTC — DGPChartSmoothing probe — exit 1
+23:29:32 UTC — DGPChartSmoothing probe — exit 1
+23:30:11 UTC — DGPMotion official build — exit 0
+23:31:39 UTC — DGPChartSmoothing official build — exit 0
+23:32:11 UTC — DGPAtlasSmoothing probe — exit 1
+23:33:08 UTC — DGPAtlasSmoothing official build — exit 0
+23:34:05 UTC — DGPJetStability probe — exit 1
+23:34:39 UTC — DGPCompactCompare probe — exit 1
+23:35:16 UTC — DGPJetStability probe — exit 1
+23:36:49 UTC — DGPJetStability official build — exit 0
+23:37:35 UTC — DGPCompactCompare official build — exit 0
+23:37:58 UTC — DGPNativeStability probe — exit 1
+23:39:35 UTC — DGPNativeStability official build — exit 0
+23:40:12 UTC — DGPNullAvoidance probe — exit 1
+23:40:12 UTC — DGPEmbeddedStability probe — exit 1
+23:41:01 UTC — DGPChartFamily probe — exit 1
+23:42:32 UTC — DGPNullAvoidance probe — exit 1
+23:43:12 UTC — DGPEmbeddedStability official build — exit 0
+23:43:34 UTC — DGPBadParameters probe — exit 1
+23:43:38 UTC — DGPChartFamily probe — exit 1
+23:45:02 UTC — DGPBadParameters probe — exit 1
+23:45:03 UTC — DGPChartAvoidance probe — exit 1
+23:45:52 UTC — DGPNullAvoidance official build — exit 0
+23:46:00 UTC — DGPBadParameters official build — exit 0
+23:46:29 UTC — DGPChartAvoidance probe — exit 1
+23:46:29 UTC — DGPChartFamily probe — exit 1
+23:46:54 UTC — DGPFamilyUse official build — exit 0
+23:48:38 UTC — DGPChartAvoidance probe — exit 1
+23:49:56 UTC — DGPChartFamily official build — exit 0
+23:49:57 UTC — DGPNativeAvoidance probe — exit 1
+23:50:18 UTC — DGPChartAvoidance probe — exit 1
+23:52:24 UTC — DGPChartAvoidance official build — exit 0
+23:52:56 UTC — DGPNativeAvoidance probe — exit 1
+23:53:27 UTC — DGPLevelWindow official build — exit 0
+23:53:57 UTC — DGPLevelFamily probe — exit 1
+23:54:57 UTC — DGPNativeAvoidance probe — exit 1
+23:55:47 UTC — DGPLevelFamily official build — exit 0
+23:57:07 UTC — DGPRegularizeDisk official build — exit 0
+23:59:22 UTC — DGPNativeAvoidance official build — exit 0
+23:59:58 UTC — DGPShellJets probe — exit 1
+23:59:58 UTC — DGPFamilyRegular official build — exit 0
+00:00:13 UTC — DGPAtlasEmbedding official build — exit 0
+00:01:10 UTC — DGPShellJets probe — exit 1
+00:01:11 UTC — DGPFamilyEmbedding official build — exit 0
+00:02:05 UTC — DGPReparametrize probe — exit 1
+00:02:26 UTC — DGPShellJets probe — exit 1
+00:04:15 UTC — DGPShellJets official build — exit 0
+00:04:15 UTC — DGPReparametrize official build — exit 0
+00:05:10 UTC — DGPComplex official build — exit 0
+00:06:25 UTC — DGPConclusion official build — exit 0
+00:07:06 UTC — I3CDiskGeneralPosition official build — exit 0
+00:08:09 UTC — DGPI5Witness probe — exit 1
+00:08:13 UTC — I3CAudit3 official build — exit 0
+00:09:01 UTC — DGPI5Witness probe — exit 1
+00:10:00 UTC — DGPI5Witness probe — exit 1
+00:11:02 UTC — DGPAttachFill probe — exit 1
+00:12:46 UTC — DGPAttachFill probe — exit 1
+00:13:21 UTC — DGPI5Witness official build — exit 0
+00:15:40 UTC — DGPAttachFill official build — exit 0
+00:16:26 UTC — DGPI5CollarAssembly official build — exit 0
+00:16:37 UTC — DGPHalfFaceObstruction probe — exit 1
+00:17:57 UTC — DGPI5BoundaryWitness official build — exit 0
+00:18:24 UTC — DGPHalfFaceObstruction probe — exit 1
+00:19:36 UTC — DGPHalfFaceObstruction probe — exit 1
+00:21:53 UTC — DGPHalfFaceObstruction official build — exit 0
+00:23:24 UTC — I3CAudit3 official build — exit 0
+00:23:40 UTC — continuation 3 final source, snapshot, log, object and handoff-link verification for 92 modules — exit 0

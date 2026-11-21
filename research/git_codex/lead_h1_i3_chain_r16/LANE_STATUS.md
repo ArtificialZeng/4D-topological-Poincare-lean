@@ -20,3 +20,10 @@ The path presentation tests finitely many marked paths on each physical side. Th
 Current receipts and proof boundaries are in [HANDOFF.md](HANDOFF.md).
 
 [I3CAudit2-003](build/I3CAudit2-003.json) is the continuation audit, official exit 0.
+
+## Continuation 3
+
+- T1. `DGP.DiskGeneralPosition U` and the three exact consumer reductions compiled. The unrestricted four-dimensional face family assertion is false by `coordinate_disks_must_intersect`. [Official receipt](build/DGPHalfFaceObstruction-001.json)
+- T2 and T3 done. `DGP.diskGeneralPosition_holds` proves native five-dimensional finite-family smoothing, embedding, and frontier regularization with the exact fixed shell and support. [Official receipt](build/DGPConclusion-001.json)
+- T4. Both I3 disk leaves are unconditional. `i3GeometryW_of_exchangeRouting` leaves only `AdmittedExchangeRoutingLeaf R`. The I5 transverse leaf still needs its generator and collar producer. [Official receipt](build/I3CDiskGeneralPosition-001.json)
+- [I3CAudit3-002](build/I3CAudit3-002.json) passed the ownership, non-vacuity witness, proof-dependency, and standard-axiom checks.

@@ -248,3 +248,14 @@ def InteriorCorePathLiftLeaf : Prop :=
 | `AdmittedExchangeRoutingLeaf R` | `actual_collaredDiskFamily`, index-two in-band subtraction, half-site component comparisons, `markedRelations_of_retained_originalDisks` | Construct the interior and half sites from the frontier cuts and prove finite progression, final component constraints, and terminal relations for every result |
 
 `FiniteLoopPresentationLeaf R` is discharged by `finiteLoopPresentationLeaf_holds`. The π₁ argument continues to use the earlier verified terminal attachment path surjectivity. The current top reduction is `i3GeometryW_of_remaining_three_leaves` with exactly the three statements in this table.
+
+## Continuation 3 closure
+
+`DGP.diskGeneralPosition_holds` supplies exact embedded and frontier-regular disks, with compactly supported changes rel the thin shell, in the native five-dimensional carrier. `I3C.markedRelativeGeneralPosition_holds` and `I3C.admittedInteriorGeneralPosition_holds` discharge the two frozen general-position propositions. The exact canonical reduction is now
+
+```lean
+theorem i3GeometryW_of_exchangeRouting (R : OriginalRealization U)
+    (hRoute : AdmittedExchangeRoutingLeaf R) : i3GeometryW R
+```
+
+The remaining route supplies actual admitted crossing collars and signed interior requests at the required cuts. It still needs valid half sites for boundary events and the terminal marked relations and uniform band. Its type is unchanged in `I3CAdmitted`. The 4D coordinate-disk obstruction in [DGP_PLAN.md](DGP_PLAN.md) concerns arbitrary face-contained disks and does not change the frozen half-handle route.

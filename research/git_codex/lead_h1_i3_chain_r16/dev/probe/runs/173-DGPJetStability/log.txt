@@ -1,0 +1,161 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:32:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (ℂ → F) (ℂ →L[ℝ] F) ?m.229
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:54:58: error: Application type mismatch: The argument
+  F
+has type
+  A × ℂ → F✝
+of sort `Type` but is expected to have type
+  Type ?u.22
+of sort `Type (?u.22 + 1)` in the application
+  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ℂ ?m.10 ?m.11 F
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:58:5: warning: Variable name `hG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:62:2: warning: Unused tactic linter: `exact (hG.hasFDerivAt.comp z hi).fderiv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:67:74: error(lean.invalidField): Invalid field `clm_comp_const`: The environment does not contain `Function.clm_comp_const`, so it is not possible to project the field `clm_comp_const` from an expression
+  ContDiffOn.continuousOn (ContDiffOn.fderiv_of_isOpen hG hΩ ?m.46)
+of type
+  ∀ x ∈ Ω, ContinuousWithinAt (fderiv ℝ G) Ω x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:71:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:72:5: warning: Variable name `hΩ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΩ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:72:21: warning: Variable name `hG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:72:63: warning: Variable name `hΩx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΩx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:73:5: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:79:2: warning: Unused tactic linter: `have hL : Injective L := by
+  rwa [sliceDerivative_eq ((hG _ hΩx).contDiffAt (hΩ.mem_nhds hΩx) |>.differentiableAt (by norm_num))] at
+    hi` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:81:2: warning: Unused tactic linter: `obtain ⟨δ, hδ, hδinj⟩ := convex_injOn_of_derivative_tube L hL` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:82:2: warning: Unused tactic linter: `let Q := ball L δ ∩ {D : ℂ →L[ℝ] F | Injective D}` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:83:2: warning: Unused tactic linter: `have hQ : IsOpen Q := isOpen_ball.inter ContinuousLinearMap.isOpen_injective` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:84:2: warning: Unused tactic linter: `let T := Ω ∩ D ⁻¹' Q` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:85:2: warning: Unused tactic linter: `have hT : IsOpen T :=
+  (sliceDerivative_continuousOn hΩ hG).isOpen_inter_preimage hΩ hQ` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:86:2: warning: Unused tactic linter: `have hpT : (p, x) ∈ T := ⟨hΩx, mem_ball_self hδ, hL⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:87:2: warning: Unused tactic linter: `obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.mp hT (p, x) hpT` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:88:2: warning: Unused tactic linter: `have hSub : ball p ε ×ˢ ball x ε ⊆ T := by
+  simpa only [← ball_prod_same] using hεsub` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:90:2: warning: Unused tactic linter: `refine
+  ⟨ball p ε, ε, isOpen_ball, mem_ball_self hε, hε, hSub.trans inter_subset_left, ?_⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:91:2: warning: Unused tactic linter: `intro p' hp'` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:92:2: warning: Unused tactic linter: `have hT' (z : ℂ) (hz : z ∈ ball x ε) : (p', z) ∈ T := hSub ⟨hp', hz⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:93:2: warning: Unused tactic linter: `have hd (z : ℂ) (hz : z ∈ ball x ε) : DifferentiableAt ℝ G (p', z) :=
+  ((hG _ (hT' z hz).1).contDiffAt (hΩ.mem_nhds (hT' z hz).1)).differentiableAt (by norm_num)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:95:2: warning: Unused tactic linter: `refine
+  ⟨hδinj (convex_ball _ _) (fun z hz => (hd z hz).comp z (by fun_prop)) ?_, ?_⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:96:2: warning: Unused tactic linter: `·
+  intro z hz
+  rw [sliceDerivative_eq (hd z hz)]
+  exact (mem_ball.mp ((hT' z hz).2.1))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:99:2: warning: Unused tactic linter: `·
+  intro z hz
+  rw [sliceDerivative_eq (hd z hz)]
+  exact (hT' z hz).2.2` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:80:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:81:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:82:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:83:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:84:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:85:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:86:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:87:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:88:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:90:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:91:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:92:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:93:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:95:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:96:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPJetStability.lean:99:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+exit=1 killed=None peak_rss_kb=4303840 secs=22 run=173-DGPJetStability

@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPHalfFaceObstruction.lean:60:4: error: linarith failed to find a contradiction
+f g : ℂ → ℂ × ℂ
+hf : ContinuousOn f D
+hg : ContinuousOn g D
+hfb : ∀ z ∈ sphere 0 1, f z = (z, 0)
+hgb : ∀ z ∈ sphere 0 1, g z = (0, z)
+hfo : MapsTo f (ball 0 1) (ball 0 1 ×ˢ ball 0 1)
+hgo : MapsTo g (ball 0 1) (ball 0 1 ×ˢ ball 0 1)
+C : ℂ → ↑D := fun z => ⟨clamp z, ⋯⟩
+hC : Continuous C
+a : ℂ × ℂ → ℂ × ℂ := fun p => f ↑(C p.1)
+b : ℂ × ℂ → ℂ × ℂ := fun p => g ↑(C p.2)
+ha : Continuous a
+hb : Continuous b
+T : ℂ × ℂ → ℂ × ℂ := fun p => (clamp (p.1 - (a p).1 + (b p).1), clamp (p.2 + (a p).2 - (b p).2))
+hT : Continuous T
+p : ℂ × ℂ
+a✝ : 2 ^ 2 < ‖(WithLp.toLp 2 (T p)).fst‖ ^ 2 + ‖(WithLp.toLp 2 (T p)).snd‖ ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPHalfFaceObstruction.lean:64:27: error(lean.unknownIdentifier): Unknown constant `WithLp.continuous_toLp.comp`
+
+exit=1 killed=None peak_rss_kb=4292896 secs=26 run=230-DGPHalfFaceObstruction

@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPPasteQueries.lean:3:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.continuousOn_piecewise`
+ContinuousOn.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s t : Set α} [(a : α) → Decidable (a ∈ t)] (ht : ∀ a ∈ s ∩ frontier t, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure t)) (hg : ContinuousOn g (s ∩ closure tᶜ)) : ContinuousOn (t.piecewise f g) s
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPPasteQueries.lean:5:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.union`
+Set.piecewise_eq_of_mem.{u_1, u_6} {α : Type u_1} {δ : α → Sort u_6} (s : Set α) (f g : (i : α) → δ i)
+  [(j : α) → Decidable (j ∈ s)] {i : α} (hi : i ∈ s) : s.piecewise f g i = f i
+Set.piecewise_eq_of_notMem.{u_1, u_6} {α : Type u_1} {δ : α → Sort u_6} (s : Set α) (f g : (i : α) → δ i)
+  [(j : α) → Decidable (j ∈ s)] {i : α} (hi : i ∉ s) : s.piecewise f g i = g i
+continuousOn_const.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  {c : β} : ContinuousOn (fun x => c) s
+ContinuousOn.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  [ContinuousMul G₀] {f g : α → G₀} [TopologicalSpace α] {s : Set α} (hf : ContinuousOn f s) (hg : ContinuousOn g s)
+  (h₀ : ∀ x ∈ s, g x ≠ 0) : ContinuousOn (f / g) s
+Set.EqOn.mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s₁ s₂ : Set α} {f₁ f₂ : α → β} (hs : s₁ ⊆ s₂)
+  (hf : EqOn f₁ f₂ s₂) : EqOn f₁ f₂ s₁
+
+exit=1 killed=None peak_rss_kb=3937920 secs=34 run=222-DGPPasteQueries

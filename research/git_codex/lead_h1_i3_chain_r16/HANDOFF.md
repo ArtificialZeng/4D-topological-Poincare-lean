@@ -1,3 +1,28 @@
+# LEAD-R16-H1-I3 continuation 3 handoff
+
+The shared five-dimensional relative disk theorem is proved in [DGPConclusion](source/DGPConclusion.lean). Both I3 general-position leaves are closed. The exact target now follows from the single open premise `AdmittedExchangeRoutingLeaf R` through `i3GeometryW_of_exchangeRouting`. [Official receipt](build/I3CDiskGeneralPosition-001.json)
+
+| Target | Status | Verified result |
+|---|---|---|
+| T1 | Five-dimensional statement and all three exact adapters compiled | `DGPStatements`, `DGPInterior`, `DGPMarked`, `DGPI5`. See [DGP_PLAN.md](DGP_PLAN.md). The first four official receipts are from the first 25 minutes. |
+| T2 | DONE, NON-VACUOUS | `smooth_disk_by_finite_charts`, `embed_compact_region_by_finite_charts`, `embed_smooth_complex_disk_family`, `diskGeneralPosition_holds`. |
+| T3 | DONE, NON-VACUOUS | `regularize_embedded_complex_disk` and `regularize_embedded_complex_family` keep the whole embedding, the literal thinner shell, the support window, and family disjointness. |
+| T4 | Both frozen I3 leaves compiled. I5 REDUCED | `markedRelativeGeneralPosition_holds`, `admittedInteriorGeneralPosition_holds`, `i3GeometryW_of_exchangeRouting`, and `transverseDiskApproximationLeaf_of_boundaryPackets`. |
+
+The embedding update uses a cutoff and three five-dimensional parameters. Each unwanted equality with at least one moving point is solved for one of the parameter vectors. The other two vectors and the source data have dimension at most fourteen, making the forbidden parameter set null. The update preserves all attained ranks and separated pairs. In the final frontier pass, actual compact native level flow and scalar regularization are used together with compact embedding stability. The continuous homotopy in the frozen result remains in the prescribed open band, keeps the open disk in its moving region, and fixes the thinner shell throughout.
+
+The four-dimensional face family assertion is false for relative data. Take the two coordinate disks of the unit polydisk of `ℂ²`. Their prescribed outer shells are disjoint. For any permitted relative homotopy, the difference on the boundary of the product of the two source disks stays nonzero. At time zero the difference is `(z,w) ↦ (z,-w)`, of degree one at zero. The two final disks intersect. `coordinate_disks_must_intersect` verifies the endpoint obstruction directly using Brouwer fixed point, and `coordinate_disk_annuli_disjoint` verifies the positive input. [Official receipt](build/DGPHalfFaceObstruction-001.json) [Exact argument](DGP_PLAN.md)
+
+The I5 frozen input consists of arbitrary continuous generator loops with band contractions. It has no regular embedded circle or radial germ. The strongest compiled adapter reduces it to the open `I5GeneratorBoundaryPacketLeaf U`. The packet contains regular generator annuli and independent continuous fills. `attach_shell_to_filling` and `collaredGenerators_of_boundaryPacket` glue these and preserve their exact boundary and radial derivative. Choosing regular representatives in the actual interior frontier, transporting their classes and contractions, and obtaining the disjoint radial germs are still part of the producer. The paired exact-filling theorem for every `EmbeddedFrontierCircle` has a compiled singular-boundary counterexample, so the regularity of the replacement circle must be proved. The frozen I5 target and original I3 target are unchanged.
+
+[DGPWitness](source/DGPWitness.lean) supplies a genuine positive disk in the accepted native standard cylinder, with a regular crossing on its fixed shell. [DGPI5Witness](source/DGPI5Witness.lean) and [DGPI5BoundaryWitness](source/DGPI5BoundaryWitness.lean) supply a genuine count-one regular generator, signed radial germ and independent continuous fill, and apply the compiled constructions to that packet. The shared geometric theorems and exact I5 packet assembly are NON-VACUOUS. The marked I3 adapter uses the actual original annular filling once `AdmittedCollar M` holds. No proof in this run establishes that extra regularity for the actual marked annulus from arbitrary original input. Producing it, and the actual cut `InteriorDiskRequest` data, is in the remaining routing obligation. The formal I3 adapters are unconditional inhabitants of their frozen leaf propositions.
+
+[I3CAudit3-002](build/I3CAudit3-002.json) exited 0. The kernel walk checked 465 owned declarations and 70,062 declarations in their transitive closure. The axioms are `propext`, `Classical.choice`, and `Quot.sound`. The audit checks ownership, exact final interfaces, and the dependencies from the I3 and I5 adapters through the chart and frontier steps.
+
+The lead must decide whether a separate half-face statement is needed with weaker intersection requirements or restricted to already embedded input. The exact full I3 theorem awaits exchange routing. Completion estimate for this continuation is 90 percent.
+
+## Continuation 2 handoff retained for provenance
+
 # LEAD-R16-H1-I3 continuation 2 handoff
 
 The canonical target remains `i3GeometryW R = improvementGeometry R 2 (seqProg (stepW i3Allowed))`. [I3CContinuation.lean](source/I3CContinuation.lean) proves `i3GeometryW_of_remaining_three_leaves`. Its exact remaining premises are `MarkedRelativeGeneralPosition U`, `AdmittedInteriorGeneralPosition U`, and `AdmittedExchangeRoutingLeaf R`. The unconditional target is open.

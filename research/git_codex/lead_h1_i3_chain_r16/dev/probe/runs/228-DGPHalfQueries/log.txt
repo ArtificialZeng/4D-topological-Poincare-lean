@@ -1,0 +1,27 @@
+WithLp.prodContinuousLinearEquiv.{u_1, u_2, u_3} (p : ENNReal) (𝕜 : Type u_1) (α : Type u_2) (β : Type u_3)
+  [TopologicalSpace α] [TopologicalSpace β] [Semiring 𝕜] [AddCommGroup α] [AddCommGroup β] [Module 𝕜 α] [Module 𝕜 β] :
+  WithLp p (α × β) ≃L[𝕜] α × β
+WithLp.prodContinuousLinearEquiv_symm_apply.{u_1, u_2, u_3} (p : ENNReal) (𝕜 : Type u_1) (α : Type u_2) (β : Type u_3)
+  [TopologicalSpace α] [TopologicalSpace β] [Semiring 𝕜] [AddCommGroup α] [AddCommGroup β] [Module 𝕜 α] [Module 𝕜 β]
+  (x : α × β) : (WithLp.prodContinuousLinearEquiv p 𝕜 α β).symm x = WithLp.toLp p x
+WithLp.prod_norm_eq_of_L2.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SeminormedAddCommGroup α] [SeminormedAddCommGroup β]
+  (x : WithLp 2 (α × β)) : ‖x‖ = √(‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2)
+WithLp.prod_norm_sq_eq_of_L2.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SeminormedAddCommGroup α]
+  [SeminormedAddCommGroup β] (x : WithLp 2 (α × β)) : ‖x‖ ^ 2 = ‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPHalfQueries.lean:8:7: error(lean.unknownIdentifier): Unknown constant `WithLp.continuous_toLp`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPHalfQueries.lean:9:7: error(lean.unknownIdentifier): Unknown constant `WithLp.continuous_ofLp`
+WithLp.ofLp_toLp.{u_4} (p : ENNReal) {V : Type u_4} (x : V) : (WithLp.toLp p x).ofLp = x
+WithLp.toLp_ofLp.{u_4} (p : ENNReal) {V : Type u_4} (x : WithLp p V) : WithLp.toLp p x.ofLp = x
+ContinuousLinearEquiv.toHomeomorph.{u_1, u_2, u_4, u_5} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_5} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₁ M₁]
+  [Module R₂ M₂] (e : M₁ ≃SL[σ₁₂] M₂) : M₁ ≃ₜ M₂
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPHalfQueries.lean:13:7: error(lean.unknownIdentifier): Unknown constant `NormedSpace.sphereHomeomorphUnitSphere`
+Real.sqrt_le_iff {x y : ℝ} : √x ≤ y ↔ 0 ≤ y ∧ x ≤ y ^ 2
+DifferentialGeometry.Topology.FixedPoint.exists_fixedPoint_closedBall_of_continuous.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (f : ↑(closedBall 0 1) → ↑(closedBall 0 1))
+  (hf : Continuous f) : ∃ x, f x = x
+WithLp.instProdInnerProductSpace
+WithLp.instModuleFinite 2 ℝ (ℂ × ℂ)
+
+exit=1 killed=None peak_rss_kb=4322320 secs=43 run=228-DGPHalfQueries

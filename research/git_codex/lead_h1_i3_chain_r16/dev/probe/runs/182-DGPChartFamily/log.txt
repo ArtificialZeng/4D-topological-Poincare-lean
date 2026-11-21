@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartFamily.lean:40:34: error: unexpected token ')'; expected term
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartFamily.lean:40:31: error: Application type mismatch: The argument
+  A
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Set ℝ
+of sort `Type` in the application
+  Complex.reProdIm A
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartFamily.lean:34:63: error: unsolved goals
+case hNext
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : T2Space P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A : Type
+inst✝¹ : NormedAddCommGroup A
+inst✝ : NormedSpace ℝ A
+d : NativeChart U
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+K O : Set ℂ
+hK : IsCompact K
+hO : IsOpen O
+hKO : K ⊆ O
+hDisk : O ⊆ ball 0 1
+hChart : MapsTo f O d.source
+Q : Set (ℂ × ↑(W U))
+hQ : IsOpen[instTopologicalSpaceProd] Q
+hQf : ∀ z ∈ ball 0 1, (z, f z) ∈ Q
+u : A × ℂ → nativeCoords
+hu : ContDiff ℝ ∞ u
+hZero : ∀ (z : ℂ), u (0, z) = 0
+hSupp : ∀ (p : A), ∀ z ∉ K, u (p, z) = 0
+c : ℂ → nativeCoords := ↑d.toPartialEquiv ∘ f
+hc : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, nativeCoords) ∞ c O
+next : A × ℂ → nativeCoords := fun q => c q.2 + u q
+⊢ sorry
+
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : T2Space P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A : Type
+inst✝¹ : NormedAddCommGroup A
+inst✝ : NormedSpace ℝ A
+d : NativeChart U
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+K O : Set ℂ
+hK : IsCompact K
+hO : IsOpen O
+hKO : K ⊆ O
+hDisk : O ⊆ ball 0 1
+hChart : MapsTo f O d.source
+Q : Set (ℂ × ↑(W U))
+hQ : IsOpen[instTopologicalSpaceProd] Q
+hQf : ∀ z ∈ ball 0 1, (z, f z) ∈ Q
+u : A × ℂ → nativeCoords
+hu : ContDiff ℝ ∞ u
+hZero : ∀ (z : ℂ), u (0, z) = 0
+hSupp : ∀ (p : A), ∀ z ∉ K, u (p, z) = 0
+c : ℂ → nativeCoords := ↑d.toPartialEquiv ∘ f
+hc : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, nativeCoords) ∞ c O
+next : A × ℂ → nativeCoords := fun q => c q.2 + u q
+hNext : sorry
+⊢ ∃ ε F,
+    0 < ε ∧
+      ContinuousOn F (ball 0 ε ×ˢ closedBall 0 1) ∧
+        ContMDiffOn 𝓘(ℝ, A × ℂ) nativeModel ∞ F (ball 0 ε ×ˢ ball 0 1) ∧
+          (∀ (z : ℂ), F (0, z) = f z) ∧
+            (∀ (p : A), ∀ z ∉ K, F (p, z) = f z) ∧
+              (∀ p ∈ ball 0 ε,
+                  ∀ z ∈ O,
+                    F (p, z) = ↑(PartialDiffeomorph.symm d).toPartialEquiv (↑d.toPartialEquiv (f z) + u (p, z)) ∧
+                      ↑d.toPartialEquiv (F (p, z)) = ↑d.toPartialEquiv (f z) + u (p, z)) ∧
+                ∀ p ∈ ball 0 ε, ∀ z ∈ ball 0 1, (z, F (p, z)) ∈ Q
+
+exit=1 killed=None peak_rss_kb=4330656 secs=25 run=182-DGPChartFamily

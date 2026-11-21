@@ -1,0 +1,20 @@
+contDiff_norm_sq.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {n : WithTop ℕ∞} : ContDiff ℝ n fun x => ‖x‖ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPQueries.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `hasFDerivAt_norm_sq`
+real_inner_self_eq_norm_sq.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x : F) :
+  inner ℝ x x = ‖x‖ ^ 2
+innerSL_apply_apply.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (v w : E) : ((innerSL 𝕜) v) w = inner 𝕜 v w
+ContinuousLinearMap.smul_apply.{u_1, u_2, u_3, u_4} {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)}
+  {β : outParam (Type u_4)} {inst✝ : FunLike F α β} {inst✝¹ : SMul M β} {inst✝² : SMul M F} [self : IsSMulApply M F α β]
+  (f : F) (n : M) (x : α) : (n • f) x = n • f x
+mem_sphere_zero_iff_norm.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ sphere 0 r ↔ ‖a‖ = r
+Set.disjoint_left.{u} {α : Type u} {s t : Set α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPQueries.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `uniqueDiffOn_closedBall`
+Poincare4D.H1.Handle.I5X.witnessFrontier_simplyConnected :
+  SimplyConnectedSpace ↑(frontier Poincare4D.H1.Handle.I5X.witnessTail)
+Poincare4D.H1.Handle.I5X.witnessPoint_smooth :
+  ContMDiff Poincare4D.H1.Handle.I5X.witnessCylinderModel Poincare4D.H1.Handle.I5X.witnessCylinderModel (↑⊤)
+    Poincare4D.H1.Handle.I5X.witnessPoint
+
+exit=1 killed=None peak_rss_kb=4269488 secs=22 run=218-DGPQueries
