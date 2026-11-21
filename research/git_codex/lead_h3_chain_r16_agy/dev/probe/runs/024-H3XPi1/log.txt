@@ -1,0 +1,22 @@
+def FundamentalGroup.map.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x) :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] f x =>
+  CategoryTheory.Functor.mapEnd { as := x } (FundamentalGroupoid.map f)
+@[reducible] def FundamentalGroup.toPath.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {x : X} → FundamentalGroup X x → Path.Homotopic.Quotient x x :=
+fun {X} [TopologicalSpace X] {x} p => p.toArrow
+def FundamentalGroupoid.map.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        C(X, Y) → CategoryTheory.Functor (FundamentalGroupoid X) (FundamentalGroupoid Y) :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] f =>
+  { obj := fun x => { as := f x.as }, map := fun {X_1 Y_1} p => Path.Homotopic.Quotient.map p f, map_id := ⋯,
+    map_comp := ⋯ }
+@FundamentalGroup.fundamentalGroupMulEquivOfPathConnected : {X : Type u_1} →
+  [inst : TopologicalSpace X] → (x₀ x₁ : X) → [PathConnectedSpace X] → FundamentalGroup X x₀ ≃* FundamentalGroup X x₁
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:7:8: error(lean.unknownIdentifier): Unknown constant `Homeomorph.fundamentalGroupMulEquiv`
+
+exit=1 killed=None peak_rss_kb=1922448 secs=3 run=024-H3XPi1

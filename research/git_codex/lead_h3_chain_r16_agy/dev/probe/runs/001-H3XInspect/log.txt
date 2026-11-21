@@ -1,0 +1,108 @@
+structure Poincare4D.ThreadingContract.ActualFramedTower {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) (S : Set ↑(RealW U))
+  (Q : FiniteBranchingPlumbingTower.LevelTree) : Type
+number of parameters: 9
+fields:
+  Poincare4D.ThreadingContract.ActualFramedTower.charts : ChartedSpace (EuclideanHalfSpace 4) ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.inclusion_smooth : ContMDiff (modelWithCornersEuclideanHalfSpace 4)
+      NativeComparisonTransport.nativeModel (↑⊤) Subtype.val
+  Poincare4D.ThreadingContract.ActualFramedTower.framed : FramedTower (↑S) Q
+  Poincare4D.ThreadingContract.ActualFramedTower.frameExtension : OpenPartialHomeomorph (ℂ × ℂ) ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_source : ∀ (x : ↑(OpenCollar Q self.framed.cut)),
+      (↑(↑x).1, ↑(↑x).2) ∈ self.frameExtension.source
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_agree : ∀ (x : ↑(OpenCollar Q self.framed.cut)),
+      ↑self.frameExtension (↑(↑x).1, ↑(↑x).2) = self.framed.frame x
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_smooth : ContMDiffOn (modelWithCornersSelf ℝ (ℂ × ℂ))
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑self.frameExtension) self.frameExtension.source
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_inverse_smooth : ContMDiffOn
+      (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersSelf ℝ (ℂ × ℂ)) (↑⊤) (↑self.frameExtension.symm)
+      self.frameExtension.target
+constructor:
+  Poincare4D.ThreadingContract.ActualFramedTower.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {R : OriginalCountableMorseDecomposition.OriginalRealization U} {S : Set ↑(RealW U)}
+    {Q : FiniteBranchingPlumbingTower.LevelTree} (charts : ChartedSpace (EuclideanHalfSpace 4) ↑S)
+    (manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S)
+    (inclusion_smooth :
+      ContMDiff (modelWithCornersEuclideanHalfSpace 4) NativeComparisonTransport.nativeModel (↑⊤) Subtype.val)
+    (framed : FramedTower (↑S) Q) (frameExtension : OpenPartialHomeomorph (ℂ × ℂ) ↑S)
+    (frame_source : ∀ (x : ↑(OpenCollar Q framed.cut)), (↑(↑x).1, ↑(↑x).2) ∈ frameExtension.source)
+    (frame_agree : ∀ (x : ↑(OpenCollar Q framed.cut)), ↑frameExtension (↑(↑x).1, ↑(↑x).2) = framed.frame x)
+    (frame_smooth :
+      ContMDiffOn (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑frameExtension)
+        frameExtension.source)
+    (frame_inverse_smooth :
+      ContMDiffOn (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersSelf ℝ (ℂ × ℂ)) (↑⊤) (↑frameExtension.symm)
+        frameExtension.target) :
+    ActualFramedTower R S Q
+structure Poincare4D.ThreadingContract.FramedTower.{u} (N : Type u) [TopologicalSpace N]
+  (Q : FiniteBranchingPlumbingTower.LevelTree) : Type u
+number of parameters: 3
+fields:
+  Poincare4D.ThreadingContract.FramedTower.tower : TowerIn N Q 5
+  Poincare4D.ThreadingContract.FramedTower.cut : ℝ
+  Poincare4D.ThreadingContract.FramedTower.cut_pos : 0 < self.cut
+  Poincare4D.ThreadingContract.FramedTower.cut_lt : self.cut < FiniteKinkPorts.outerRadius (rootKinks Q)
+  Poincare4D.ThreadingContract.FramedTower.frame : C(↑(OpenCollar Q self.cut), N)
+  Poincare4D.ThreadingContract.FramedTower.frame_embedding : Topology.IsEmbedding ⇑self.frame
+  Poincare4D.ThreadingContract.FramedTower.frame_root : ∀ (a : CoreCassonTarget.OpenAttachingRegion Q)
+      (x : ↑(OpenCollar Q self.cut)),
+      ↑x = (CoreCassonTarget.standardAttachingMap Q) a → self.frame x = self.tower.e ((rootOpenIn Q) a)
+constructor:
+  Poincare4D.ThreadingContract.FramedTower.mk.{u} {N : Type u} [TopologicalSpace N]
+    {Q : FiniteBranchingPlumbingTower.LevelTree} (tower : TowerIn N Q 5) (cut : ℝ) (cut_pos : 0 < cut)
+    (cut_lt : cut < FiniteKinkPorts.outerRadius (rootKinks Q)) (frame : C(↑(OpenCollar Q cut), N))
+    (frame_embedding : Topology.IsEmbedding ⇑frame)
+    (frame_root :
+      ∀ (a : CoreCassonTarget.OpenAttachingRegion Q) (x : ↑(OpenCollar Q cut)),
+        ↑x = (CoreCassonTarget.standardAttachingMap Q) a → frame x = tower.e ((rootOpenIn Q) a)) :
+    FramedTower N Q
+structure Poincare4D.Consumers.TowerIn.{u} (N : Type u) [TopologicalSpace N]
+  (T : FiniteBranchingPlumbingTower.LevelTree) (m : ℕ) : Type u
+number of parameters: 4
+fields:
+  Poincare4D.Consumers.TowerIn.e : FiniteBranchingPlumbingTower.Stage T m → N
+  Poincare4D.Consumers.TowerIn.isClosedEmbedding : Topology.IsClosedEmbedding self.e
+constructor:
+  Poincare4D.Consumers.TowerIn.mk.{u} {N : Type u} [TopologicalSpace N] {T : FiniteBranchingPlumbingTower.LevelTree}
+    {m : ℕ} (e : FiniteBranchingPlumbingTower.Stage T m → N) (isClosedEmbedding : Topology.IsClosedEmbedding e) :
+    TowerIn N T m
+structure Poincare4D.ThreadingContract.LocalMorseFlow {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ThreadingContract.LocalMorseFlow.height : ↑(RealW U) → ℝ
+  Poincare4D.ThreadingContract.LocalMorseFlow.field : (w : ↑(RealW U)) →
+      TangentSpace NativeComparisonTransport.nativeModel w
+  Poincare4D.ThreadingContract.LocalMorseFlow.map : ℝ → ↑(RealW U) → ↑(RealW U)
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain : Set (ℝ × ↑(RealW U))
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain_open : IsOpen self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.continuous : ContinuousOn (fun tw => self.map tw.1 tw.2) self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.zero : ∀ (w : ↑(RealW U)), (0, w) ∈ self.domain → self.map 0 w = w
+  Poincare4D.ThreadingContract.LocalMorseFlow.add : ∀ (s t : ℝ) (w : ↑(RealW U)),
+      (t, w) ∈ self.domain →
+        (s, self.map t w) ∈ self.domain → (s + t, w) ∈ self.domain → self.map (s + t) w = self.map s (self.map t w)
+  Poincare4D.ThreadingContract.LocalMorseFlow.integral : ∀ (w : ↑(RealW U)),
+      IsMIntegralCurveOn (fun t => self.map t w) self.field {t | (t, w) ∈ self.domain}
+constructor:
+  Poincare4D.ThreadingContract.LocalMorseFlow.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {R : OriginalCountableMorseDecomposition.OriginalRealization U} (height : ↑(RealW U) → ℝ)
+    (field : (w : ↑(RealW U)) → TangentSpace NativeComparisonTransport.nativeModel w)
+    (map : ℝ → ↑(RealW U) → ↑(RealW U)) (domain : Set (ℝ × ↑(RealW U))) (domain_open : IsOpen domain)
+    (continuous : ContinuousOn (fun tw => map tw.1 tw.2) domain)
+    (zero : ∀ (w : ↑(RealW U)), (0, w) ∈ domain → map 0 w = w)
+    (add :
+      ∀ (s t : ℝ) (w : ↑(RealW U)),
+        (t, w) ∈ domain → (s, map t w) ∈ domain → (s + t, w) ∈ domain → map (s + t) w = map s (map t w))
+    (integral : ∀ (w : ↑(RealW U)), IsMIntegralCurveOn (fun t => map t w) field {t | (t, w) ∈ domain}) :
+    LocalMorseFlow R
+@[reducible] def Poincare4D.CoreCassonTarget.OpenAttachingRegion : CoreCassonTarget.Tree → Type :=
+fun T =>
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks T))) ×
+    ↑(Metric.ball 0 GlobalSelfPlumbing.normalRadius)
+
+exit=0 killed=None peak_rss_kb=5060256 secs=26 run=001-H3XInspect

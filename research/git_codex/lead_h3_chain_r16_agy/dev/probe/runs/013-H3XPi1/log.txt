@@ -1,0 +1,18 @@
+def FundamentalGroup.map.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x) :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] f x =>
+  CategoryTheory.Functor.mapEnd { as := x } (FundamentalGroupoid.map f)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:17:13: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.fundamentalGroupMulEquivOfHomeomorph`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:8:53: error: unsolved goals
+X : Type
+inst✝ : TopologicalSpace X
+x : ↑∅ᶜ
+f : C(↑∅ᶜ, ↑univ) := { toFun := fun z => ⟨↑z, trivial⟩, continuous_toFun := ⋯ }
+e : ↑∅ᶜ ≃ₜ ↑univ :=
+  { toFun := fun z => ⟨↑z, trivial⟩, invFun := fun z => ⟨↑z, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+⊢ Function.Bijective ⇑(FundamentalGroup.map f x)
+
+exit=1 killed=None peak_rss_kb=1930080 secs=27 run=013-H3XPi1

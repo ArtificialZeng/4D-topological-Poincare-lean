@@ -1,0 +1,20 @@
+structure CategoryTheory.End.{v, u} {C : Type u} [CategoryTheory.CategoryStruct.{v, u} C] (X : C) : Type v
+number of parameters: 3
+fields:
+  CategoryTheory.End.asHom : X ⟶ X
+constructor:
+  CategoryTheory.End.of.{v, u} {C : Type u} [CategoryTheory.CategoryStruct.{v, u} C] {X : C} (asHom : X ⟶ X) :
+    CategoryTheory.End X
+@[reducible] def FundamentalGroup.fromPath.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {x : X} → Path.Homotopic.Quotient x x → FundamentalGroup X x :=
+fun {X} [TopologicalSpace X] {x} p => FundamentalGroup.fromArrow p
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:5:8: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.toPath_fromPath`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:6:8: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.fromPath_toPath`
+@CategoryTheory.End.ext : ∀ {C : Type u_2} {inst : CategoryTheory.CategoryStruct.{u_1, u_2} C} {X : C}
+  {x y : CategoryTheory.End X}, x.asHom = y.asHom → x = y
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h3_chain_r16_agy/dev/probe/H3XPi1.lean:8:8: error(lean.unknownIdentifier): Unknown constant `Path.Homotopic.Quotient.map_id`
+@Path.Homotopic.Quotient.map_comp : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {x₀ x₁ : X} {Z : Type u_3} [inst_2 : TopologicalSpace Z]
+  {p : Path.Homotopic.Quotient x₀ x₁} {f : C(X, Y)} {g : C(Y, Z)}, p.map (g.comp f) = (p.map f).map g
+
+exit=1 killed=None peak_rss_kb=1631424 secs=2 run=025-H3XPi1

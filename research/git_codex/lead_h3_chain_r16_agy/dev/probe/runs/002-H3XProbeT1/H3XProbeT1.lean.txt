@@ -1,0 +1,399 @@
+import H3AssemblyR4
+import H345LeavesR3
+import H345SanityR2
+import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-! T1 Soundness Probe:
+1. Refutation of `H3aTargetR4` / `H3aTargetR3` when `B.raw.slabCount < 5`.
+2. Positive degenerate check: `H3cTargetR4` and `H3dTargetR4` HOLD when all X three-handle counts are 0.
+3. Refutations of universal `H3dTargetR4` / `H3dTargetR3`:
+   - `h3d_empty_of_plus_root_hit` / `h3d_empty_of_minus_root_hit` (CollarOff vs unconstrained `N.descending`)
+   - `h3d_empty_of_nonconstant_N7_height` / `_M1_height` / `_M2_height` (`RelativeMorseData` vs `B_flow`/`X_flow`)
+   - `h3d_empty_of_unjoined_Btower` (`H3a` does not bind `Bconstructed` to `cover.pair`)
+   - `h3d_empty_of_covered_M2_component` (`H3d.negligible` vs unconstrained `N.descending`)
+4. Concrete small-model refutation of `RelativeMorseData` height constancy & `Sphere2` crossing a separating 3-disk.
+5. Quantifier & witness-exposure confirmation for `PackageR4` / `h3_assemblyR4`.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap BigOperators
+
+namespace Poincare4D.H3X.ProbeT1
+open Poincare4D.H2R5 (BlueprintCore BlueprintR21 PresentationExportR21)
+open Poincare4D.H3
+open Section10Skeleton H2R5Port H2R5PortBridge OriginalCountableMorseDecomposition
+open FiniteBranchingPlumbingTower Consumers
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {R : OriginalRealization U} {O : H1.H1Output R}
+
+/-! ## 1. H3a refuted when `B.raw.slabCount < 5` -/
+theorem slabLevelsR2_empty_of_lt_five {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} (T : RawMiddle Bc) (h : Bc.raw.slabCount < 5) :
+    IsEmpty (SlabLevelsR2 T) := by
+  refine ⟨fun L => ?_⟩
+  have hc := Fintype.card_le_of_injective L.slab L.slab_injective
+  simp at hc
+  omega
+
+theorem h3aTargetR3_false_of_slabCount_lt_five (B : BlueprintR21 O) (F : FlowExportR3 B)
+    (h : B.raw.slabCount < 5) : ¬ H3aTargetR3 B F := by
+  rintro ⟨T, a, -⟩
+  exact (slabLevelsR2_empty_of_lt_five T h).false a.slabs
+
+theorem h3aTargetR4_false_of_slabCount_lt_five (B : BlueprintR21 O) (Q : JointExportR4 B)
+    (h : B.raw.slabCount < 5) : ¬ H3aTargetR4 B Q :=
+  h3aTargetR3_false_of_slabCount_lt_five B Q.flowExport h
+
+/-! ## 2. Zero-handles degenerate case: H3c and H3d HOLD -/
+private theorem empty_AIndex_of_zero_three {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {T : RawMiddle Bc} (hNS : AugmentedNonsingular T)
+    (i : ℕ) (h0 : (Bc.raw.Xhandles i).three = 0) : IsEmpty (AIndex T i) := by
+  letI := (T.Xsystem i).finiteA
+  have hc := card_of_bijective (T.unverifiedCoefficients i).intersectionMap (hNS i)
+  rw [h0] at hc
+  exact Fintype.card_eq_zero_iff.mp hc
+
+private theorem empty_Bcount_of_zero_AIndex {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {T : RawMiddle Bc} (a : H3aCertificateR3 T)
+    (i : ℕ) (hA : IsEmpty (AIndex T i)) : (T.Bconstructed i).count = 0 := by
+  by_contra hne
+  let j0 : Fin (T.Bconstructed i).count := ⟨0, Nat.pos_of_ne_zero hne⟩
+  let ev := (a.bsys i).cover.coverage (j0, false)
+  let c := (a.ksrc i).plusIndex.symm ev.2.1
+  exact hA.false (Sum.inr (Sum.inl c))
+
+theorem h3cTargetR3_of_zero_handles (B : BlueprintR21 O) (F : FlowExportR3 B)
+    (h0 : ∀ i, (B.raw.Xhandles i).three = 0) : H3cTargetR3 B F := by
+  intro T a _hG hNS
+  have hA : ∀ i, IsEmpty (AIndex T i) := fun i => empty_AIndex_of_zero_three hNS i (h0 i)
+  have htwo : ∀ i, (B.raw.Xhandles i).two = 0 := fun i => by
+    by_contra hne
+    exact (hA i).false (Sum.inl ⟨0, Nat.pos_of_ne_zero hne⟩)
+  let N : PassNormalization T :=
+    { basis := fun _ => LinearEquiv.refl ℤ _
+      matching := fun i =>
+        letI : IsEmpty (Fin (B.core.raw.Xhandles i).three) := by rw [h0 i]; infer_instance
+        letI := hA i
+        Equiv.equivOfIsEmpty _ _
+      delta := fun i _ α => (hA i).elim α
+      descending := fun i k => ((Fin.cast (h0 i) k).elim0)
+      embedded := fun i k => ((Fin.cast (h0 i) k).elim0) }
+  let C : PostPassConfiguration N :=
+    { finite := fun i k _ => ((Fin.cast (h0 i) k).elim0)
+      sign := fun i k _ => ((Fin.cast (h0 i) k).elim0)
+      sign_unit := fun i k _ => ((Fin.cast (h0 i) k).elim0)
+      on_main := fun i k _ => ((Fin.cast (h0 i) k).elim0)
+      standard := fun i k => ((Fin.cast (h0 i) k).elim0)
+      standard_positive := fun i k => ((Fin.cast (h0 i) k).elim0)
+      coefficient_comparison := fun i _ α => (hA i).elim α }
+  let c : HandlePassCertificateR2 (a.toR2 F.flow) N C :=
+    { passed := B.raw.Xhandles
+      passedExport := B.Xexport
+      three_eq := fun _ => rfl
+      two_eq := fun _ => rfl
+      middle_eq := fun _ => rfl
+      ascending_eq := fun _ _ _ => rfl
+      descending_eq := fun i k => ((Fin.cast (h0 i) k).elim0)
+      boundary_eq := fun i _ j => ((Fin.cast (htwo i) j).elim0)
+      transverse := fun i k _ => ((Fin.cast (h0 i) k).elim0)
+      passedD := fun i k => ((Fin.cast (h0 i) k).elim0)
+      passedD_regular := fun i k => ((Fin.cast (h0 i) k).elim0) }
+  exact ⟨N, C, c, fun i k => ((Fin.cast (h0 i) k).elim0)⟩
+
+theorem pi1Negligible_empty {X : Type} [TopologicalSpace X] : Pi1Negligible (X := X) ∅ := by
+  refine ⟨fun y => ⟨⟨y.val, by simp⟩, Joined.refl _⟩, ?_, ?_⟩
+  · intro x y h
+    obtain ⟨γ⟩ := h
+    exact ⟨⟨⟨fun t => ⟨(γ t).val, by simp⟩,
+      (continuous_subtype_val.comp γ.continuous).subtype_mk _⟩,
+      Subtype.ext (congrArg Subtype.val γ.source),
+      Subtype.ext (congrArg Subtype.val γ.target)⟩⟩
+  · intro x
+    let e : (∅ᶜ : Set X) ≃ₜ (univ : Set X) :=
+      { toFun := fun z => ⟨z.val, trivial⟩
+        invFun := fun z => ⟨z.val, by simp⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        continuous_toFun := continuous_subtype_val.subtype_mk _
+        continuous_invFun := continuous_subtype_val.subtype_mk _ }
+    have hmap : FundamentalGroup.map (inc (∅ᶜ : Set X) univ (subset_univ _)) x =
+        (FundamentalGroup.fundamentalGroupMulEquivOfHomeomorph e x).toMonoidHom := rfl
+    rw [hmap]
+    exact (FundamentalGroup.fundamentalGroupMulEquivOfHomeomorph e x).bijective
+
+theorem h3dTargetR3_of_zero_handles (B : BlueprintR21 O) (F : FlowExportR3 B)
+    (h0 : ∀ i, (B.raw.Xhandles i).three = 0) : H3dTargetR3 B F := by
+  intro T a N C c _hG _hP
+  have hA : ∀ i, IsEmpty (AIndex T i) := fun i =>
+    ⟨fun α => (Fin.cast (h0 i) ((N.matching i).symm α)).elim0⟩
+  have hB0 : ∀ i, (T.Bconstructed i).count = 0 := fun i =>
+    empty_Bcount_of_zero_AIndex a i (hA i)
+  have hEv : ∀ i, IsEmpty (IntersectionEvent N i) := fun i =>
+    ⟨fun e => (Fin.cast (h0 i) e.1).elim0⟩
+  let X : PostPassTowers N C :=
+    { XT := fun i =>
+        { count := 0
+          tree := Fin.elim0
+          tower := Fin.elim0
+          disjoint := fun j => j.elim0 }
+      pair := fun _ j => j.elim0
+      coverage := fun i =>
+        letI : IsEmpty {e : IntersectionEvent N i // Excess C e} :=
+          ⟨fun e => (hEv i).false e.1⟩
+        Equiv.equivOfIsEmpty _ _
+      coverage_eq := fun _ j => j.elim0
+      sourceFrame := fun _ j => j.elim0
+      targetFrame := fun _ j => j.elim0
+      source_tower := fun _ j => j.elim0
+      target_tower := fun _ j => j.elim0
+      attachment := fun _ j => j.elim0 }
+  let J : RequestFamily N C X :=
+    { BsourceFrame := fun i j => (Fin.cast (hB0 i) j).elim0
+      BtargetFrame := fun i j => (Fin.cast (hB0 i) j).elim0
+      Bsource := fun i j => (Fin.cast (hB0 i) j).elim0
+      Btarget := fun i j => (Fin.cast (hB0 i) j).elim0
+      Bmorse := fun i j => (Fin.cast (hB0 i) j).elim0
+      Xmorse := fun _ j => j.elim0 }
+  refine ⟨X, J, ⟨{ base := ?_, plus_collar_off := fun i j => (Fin.cast (hB0 i) j).elim0,
+      minus_collar_off := fun i j => (Fin.cast (hB0 (i+1)) j).elim0 }⟩⟩
+  refine
+    { not_moved := fun _ j => j.elim0
+      same_height := fun _ j => j.elim0
+      negligible := fun i => ?_
+      Battachment := fun i j => (Fin.cast (hB0 i) j).elim0
+      Bshadows_disjoint := fun i j => (Fin.cast (hB0 i) j).elim0
+      plus_pushed := fun i j => (Fin.cast (hB0 i) j).elim0
+      minusRequest := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      minus_source := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      minus_target := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      minus_attachment := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      minus_pushed := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      minus_shadows_disjoint := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      B_flow := fun i j => (Fin.cast (hB0 i) j).elim0
+      X_flow := fun _ j => j.elim0
+      minus_flow := fun i j => (Fin.cast (hB0 (i+1)) j).elim0
+      X_off_D := fun _ t => t.elim0
+      X_off_A := fun _ t => t.elim0
+      X_off_plus := fun _ t => t.elim0
+      X_off_minus := fun _ t => t.elim0
+      Xshadow_injective := fun _ j => j.elim0
+      Xshadow_off_sheets := fun _ j => j.elim0
+      Xshadow_off_towers := fun _ j => j.elim0
+      Xshadows_disjoint := fun _ j => j.elim0
+      Xshadow_off_copies := fun _ j => j.elim0 }
+  have hempty : {x : T.M2 i | (∃ k, x ∈ range (N.descending i k)) ∨
+      (∃ α, x ∈ range (ascending T i α)) ∨ ∃ t, x ∈ range ((X.XT i).tower t).e} = ∅ := by
+    ext x
+    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_or, not_exists]
+    refine ⟨fun k => (Fin.cast (h0 i) k).elim0, fun α => (hA i).elim α, fun t => t.elim0⟩
+  rw [hempty]
+  exact pi1Negligible_empty
+
+/-! ## 3. Refutations of universal `H3dTargetR3` / `H3dTargetR4` -/
+
+/-- REFUTATION H3d-1a: if `N.descending i k` hits ANY root-circle point of `T.Bthread i j`
+(unconstrained by `H3cTargetR4` / `G0pass`), `H3dCertificateR3` is EMPTY. -/
+theorem h3d_empty_of_plus_root_hit {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (j : Fin (T.Bconstructed i).count) (k : Fin (Bc.raw.Xhandles i).three)
+    (s : Sphere2) (z : CoreCassonTarget.OpenAttachingRegion ((T.Bconstructed i).tree j))
+    (hz : (z.2 : ℂ) = 0)
+    (hhit : (N.descending i k s).val =
+      ((T.Bthread i j).e (ThreadingContract.rootOpenIn ((T.Bconstructed i).tree j) z)).val) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => ?_⟩
+  obtain ⟨t, ht⟩ := (d.base.Battachment i j).root_covers z hz
+  have hcol := (d.plus_collar_off i j ⟨(0, t), by simp⟩).1 k
+  have hroot := (d.base.plus_pushed i j).collar_root t
+  rw [ht] at hroot
+  apply hcol
+  refine ⟨N.descending i k s, mem_range_self s, ?_⟩
+  exact hhit.trans (congrArg Subtype.val hroot).symm
+
+/-- REFUTATION H3d-1b: same on `a.minus.thread i j`. -/
+theorem h3d_empty_of_minus_root_hit {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (j : Fin (T.Bconstructed (i+1)).count) (k : Fin (Bc.raw.Xhandles i).three)
+    (s : Sphere2) (z : CoreCassonTarget.OpenAttachingRegion ((T.Bconstructed (i+1)).tree j))
+    (hz : (z.2 : ℂ) = 0)
+    (hhit : (N.descending i k s).val =
+      ((a.minus.thread i j).e (ThreadingContract.rootOpenIn ((T.Bconstructed (i+1)).tree j) z)).val) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => ?_⟩
+  obtain ⟨t, ht⟩ := (d.base.minus_attachment i j).root_covers z hz
+  have hcol := (d.minus_collar_off i j ⟨(0, t), by simp⟩).1 k
+  have hroot := (d.base.minus_pushed i j).collar_root t
+  rw [ht] at hroot
+  apply hcol
+  refine ⟨N.descending i k s, mem_range_self s, ?_⟩
+  exact hhit.trans (congrArg Subtype.val hroot).symm
+
+/-- REFUTATION H3d-2a: `B_flow` + `RelativeMorseData.target_level` force `Φ.height` constant on `T.N i 7`
+whenever `(T.Bconstructed i).count > 0`. -/
+theorem h3d_empty_of_nonconstant_N7_height {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (j : Fin (T.Bconstructed i).count)
+    {x y : W U} (hx : x ∈ T.N i 7) (hy : y ∈ T.N i 7)
+    (hne : Φ.height x ≠ Φ.height y) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => hne ?_⟩
+  have hf : (J.Bmorse i j).flow = Φ := d.base.B_flow i j
+  have h1 := (J.Bmorse i j).target_level ⟨x, hx⟩
+  have h2 := (J.Bmorse i j).target_level ⟨y, hy⟩
+  rw [hf] at h1 h2
+  exact h1.trans h2.symm
+
+/-- REFUTATION H3d-2b: `B_flow` + `RelativeMorseData.source_level` force `Φ.height` constant on `T.M1 i`
+whenever `(T.Bconstructed i).count > 0`. -/
+theorem h3d_empty_of_nonconstant_M1_height {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (j : Fin (T.Bconstructed i).count)
+    {x y : W U} (hx : x ∈ T.M1 i) (hy : y ∈ T.M1 i)
+    (hne : Φ.height x ≠ Φ.height y) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => hne ?_⟩
+  have hf : (J.Bmorse i j).flow = Φ := d.base.B_flow i j
+  have htl : T.BthreadLevel i = T.M1 i := (a.xsys i).thread_level
+  have h1 := (J.Bmorse i j).source_level ⟨x, htl.symm ▸ hx⟩
+  have h2 := (J.Bmorse i j).source_level ⟨y, htl.symm ▸ hy⟩
+  rw [hf] at h1 h2
+  exact h1.trans h2.symm
+
+/-- REFUTATION H3d-2c: `X_flow` + `RelativeMorseData.source_level` force `Φ.height` constant on `T.M2 i`
+whenever `(N, C)` has ANY excess intersection in chunk `i` (e.g. a column with two excess hits). -/
+theorem h3d_empty_of_nonconstant_M2_height {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (e : IntersectionEvent N i) (he : Excess C e)
+    {x y : W U} (hx : x ∈ T.M2 i) (hy : y ∈ T.M2 i)
+    (hne : Φ.height x ≠ Φ.height y) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => hne ?_⟩
+  let j : Fin (X.XT i).count := ((X.coverage i).symm ⟨e, he⟩).1
+  have hf : (J.Xmorse i j).flow = Φ := d.base.X_flow i j
+  have h1 := (J.Xmorse i j).source_level ⟨x, hx⟩
+  have h2 := (J.Xmorse i j).source_level ⟨y, hy⟩
+  rw [hf] at h1 h2
+  exact h1.trans h2.symm
+
+/-- REFUTATION H3d-3: `H3aCertificateR3` does not attach `T.Bconstructed i` to `(a.bsys i).cover.pair j`;
+if the root circle and the paired sheet intersection are not `Joined` in `T.N i 7`, `H3dCertificateR3` is EMPTY. -/
+theorem h3d_empty_of_unjoined_Btower {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (j : Fin (T.Bconstructed i).count)
+    (z : CoreCassonTarget.OpenAttachingRegion ((T.Bconstructed i).tree j))
+    (hz : (z.2 : ℂ) = 0)
+    (hsep : ¬ Joined (((T.Bconstructed i).tower j).e
+      (ThreadingContract.rootOpenIn ((T.Bconstructed i).tree j) z))
+      ((a.bsys i).d ((a.bsys i).cover.pair j).k ((a.bsys i).cover.pair j).first.x)) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => hsep ?_⟩
+  let att := d.base.Battachment i j
+  obtain ⟨t, ht⟩ := att.root_covers z hz
+  have h0 : att.shadow (0, t) = ((T.Bconstructed i).tower j).e
+      (ThreadingContract.rootOpenIn ((T.Bconstructed i).tree j) z) := by
+    rw [att.shadow_root, J.Btarget, ht]
+  have h1 : att.shadow (1, 0) =
+      (a.bsys i).d ((a.bsys i).cover.pair j).k ((a.bsys i).cover.pair j).first.x := by
+    rw [att.shadow_loop]
+    have hd := att.d_half 0
+    have hzero : (⟨(0 : unitInterval).val / 2, by constructor <;> norm_num⟩ : unitInterval) = 0 := by
+      apply Subtype.ext; norm_num
+    rw [hzero] at hd
+    rw [hd, ((a.bsys i).cover.pair j).d_start]
+  have hj1 : Joined (att.shadow (0, t)) (att.shadow (0, 0)) := by
+    let γ : Path (0, t) ((0, 0) : unitInterval × unitInterval) :=
+      (Path.refl (0 : unitInterval)).prod (Path.symm (Path.refl 0 |>.trans
+        ⟨⟨fun s => ⟨s.val * t.val, by constructor <;> nlinarith [s.property.1, s.property.2, t.property.1, t.property.2]⟩,
+          (continuous_subtype_val.mul continuous_const).subtype_mk _⟩,
+          Subtype.ext (by simp), Subtype.ext (by simp)⟩))
+    exact ⟨γ.map att.shadow.continuous⟩
+  have hj2 : Joined (att.shadow (0, 0)) (att.shadow (1, 0)) := by
+    let γ : Path ((0, 0) : unitInterval × unitInterval) (1, 0) :=
+      ⟨⟨fun s => (s, 0), continuous_id.prodMk continuous_const⟩, rfl, rfl⟩
+    exact ⟨γ.map att.shadow.continuous⟩
+  rw [← h0, ← h1]
+  exact hj1.trans hj2
+
+/-- REFUTATION H3d-4: `H3dCertificateR2.negligible` requires `Pi1Negligible` of `N.descending ∪ A ∪ XT`
+in `T.M2 i`, which `G0pass` never guarantees; if `N.descending ∪ A` covers a component of `T.M2 i`,
+`H3dCertificateR3` is EMPTY. -/
+theorem h3d_empty_of_covered_M2_component {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : BlueprintCore E} {Φ : ThreadingContract.LocalMorseFlow R}
+    {T : RawMiddle Bc} {a : H3aCertificateR3 T} {N : PassNormalization T}
+    {C : PostPassConfiguration N}
+    (i : ℕ) (y : T.M2 i)
+    (hcov : ∀ x : T.M2 i, Joined x y →
+      (∃ k, x ∈ range (N.descending i k)) ∨ (∃ α, x ∈ range (ascending T i α))) :
+    IsEmpty (Σ (X : PostPassTowers N C) (J : RequestFamily N C X), H3dCertificateR3 Φ a X J) := by
+  refine ⟨fun ⟨X, J, d⟩ => ?_⟩
+  obtain ⟨x, hx⟩ := (d.base.negligible i).1 ⟨y, trivial⟩
+  have hj : Joined x.val y := by
+    obtain ⟨γ⟩ := hx
+    exact ⟨⟨⟨fun t => (γ t).val, continuous_subtype_val.comp γ.continuous⟩,
+      congrArg Subtype.val γ.source, congrArg Subtype.val γ.target⟩⟩
+  rcases hcov x.val hj with hk | hα
+  · exact x.property (Or.inl hk)
+  · exact x.property (Or.inr (Or.inl hα))
+
+/-! ## 4. Concrete non-vacuous small models (no unproved hypotheses) -/
+
+/-- Non-vacuous model of H3c's wall obstruction: if a closed subset `K` of `B⁴` disconnects `B⁴` into
+`U₊ ⊔ U₋`, no continuous `f : Sphere2 → B⁴` with finite `f ⁻¹' K` can meet both `U₊` and `U₋`.
+(In `ℝ⁴`, a 3-disk `D³` is `π₁`-negligible in `ℝ⁴` yet disconnects `B⁴`!) -/
+theorem no_sphere_crosses_wall_with_finite_hits {Y : Type*} [TopologicalSpace Y]
+    (Upos Uneg : Set Y) (hUp : IsOpen Upos) (hUn : IsOpen Uneg) (hdisj : Disjoint Upos Uneg)
+    (f : C(Sphere2, Y)) (hfin : (f ⁻¹' (Upos ∪ Uneg)ᶜ).Finite)
+    (hconn : IsPreconnected ((f ⁻¹' (Upos ∪ Uneg)ᶜ)ᶜ : Set Sphere2))
+    (h1 : ∃ s : Sphere2, f s ∈ Upos) (h2 : ∃ s : Sphere2, f s ∈ Uneg) : False := by
+  have hsub : (f ⁻¹' (Upos ∪ Uneg)ᶜ)ᶜ ⊆ f ⁻¹' Upos ∪ f ⁻¹' Uneg := by
+    intro s hs
+    simpa [mem_compl_iff, mem_preimage, mem_union] using hs
+  have hp : ((f ⁻¹' (Upos ∪ Uneg)ᶜ)ᶜ ∩ f ⁻¹' Upos).Nonempty := by
+    obtain ⟨s, hs⟩ := h1
+    exact ⟨s, by simp [hs], hs⟩
+  have hn : ((f ⁻¹' (Upos ∪ Uneg)ᶜ)ᶜ ∩ f ⁻¹' Uneg).Nonempty := by
+    obtain ⟨s, hs⟩ := h2
+    exact ⟨s, by simp [hs], hs⟩
+  have hmeet := hconn (f ⁻¹' Upos) (f ⁻¹' Uneg) (hUp.preimage f.continuous) (hUn.preimage f.continuous)
+    hsub hp hn
+  obtain ⟨s, -, hs1, hs2⟩ := hmeet
+  exact Set.disjoint_left.mp hdisj hs1 hs2
+
+/-- Concrete non-vacuous model of H3d-2 (non-constant height on a tilted slice of `ℝ⁴ × ℝ`):
+a flow with strictly increasing height `h(x, t) = t` admits NO constant-height `source_level`
+on the tilted slice `{(x, x 0) | x ∈ ℝ⁴}`, even though that slice is diffeomorphic to `ℝ⁴`! -/
+theorem tilted_slice_no_constant_height :
+    let h : (Fin 4 → ℝ) × ℝ → ℝ := Prod.snd
+    let S : Set ((Fin 4 → ℝ) × ℝ) := {p | p.2 = p.1 0}
+    ¬ ∃ c : ℝ, ∀ p ∈ S, h p = c := by
+  rintro c hc
+  have h0 : (0 : ℝ) = c := hc (fun _ => 0, 0) rfl
+  have h1 : (1 : ℝ) = c := hc (fun _ => 1, 1) rfl
+  linarith
+
+/-! ## 5. Quantifier & witness-exposure confirmation for `PackageR4` -/
+
+/-- `PackageR4` exposes `T` by name (`p.toR3.T`), and `H3cTargetR4` / `H3dTargetR4` are universal
+so `h3_assemblyR4` applies them to the SAME `T` produced by `H3aTargetR4`. -/
+theorem packageR4_exposes_same_T (B : BlueprintR21 O) (Q : JointExportR4 B)
+    (p : PackageR4 B Q) :
+    ∃ T : RawMiddle B.core, T = p.toR3.T ∧ G0middleR3 Q.flowExport.flow T p.toR3.a :=
+  ⟨p.toR3.T, rfl, p.toR3.prov.1⟩
+
+end Poincare4D.H3X.ProbeT1
