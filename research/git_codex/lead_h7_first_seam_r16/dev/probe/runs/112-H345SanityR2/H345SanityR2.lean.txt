@@ -1,0 +1,62 @@
+import H345LeavesR2
+import H345CompareR2
+import H7SLeavesModel
+import R11FModelLift
+
+/-! A joint-model test on one anchored H1 output, one checked layout,
+one active middle and one literally indexed exchanged family. -/
+noncomputable section
+set_option autoImplicit false
+open Set Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H345.R2
+
+open OriginalCountableMorseDecomposition Section10Skeleton Section10H6
+open H1.Handle.H1F H2F H2R5 H3 H7S
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {seed : OriginalRealization U} {labels : Diagram106Labels}
+  {O : AnchoredOutput seed} {C : H2Read O labels}
+
+theorem certificate_has_no_handles (I : H345CertificateR2 C) :
+    IsEmpty (H3.Handle C.blueprint.core) :=
+  joint_compare_has_no_handles _ I.compare
+
+/-- The coverage of a B tower supplies a literal raw three-handle via its
+two-sheet pair. Its presence already contradicts the revised middle contract. -/
+theorem certificate_no_active_b (I : H345CertificateR2 C) (i : ℕ) :
+    IsEmpty (Fin (I.h3.toR3.T.Bconstructed i).count) :=
+  ⟨fun j => (certificate_has_no_handles I).false
+    (hB3 C.blueprint.core i ((I.h3.toR3.a.bsys i).cover.coverage ⟨j, false⟩).1)⟩
+
+structure JointActiveModel (seed : OriginalRealization U) (labels : Diagram106Labels) where
+  h1 : H1LeavesR22 seed
+  h2 : H2LeavesR2 seed labels
+  h345 : H345LeafContractR2 seed labels
+  h67 : H67LeafContractR2 seed labels
+  output : AnchoredOutput seed
+  layout : H2Read output labels
+  middle : H345CertificateR2 layout
+  active : ∃ i, Nonempty (Fin (middle.h3.toR3.T.Bconstructed i).count)
+  chunks : ExchangeFamily middle.live.source
+  incidence : ExchangeIncidenceLeaf chunks
+  cover : AmbientCoverLeaf chunks
+  finite : LocalFinitenessLeaf chunks
+  trajectory : ProductTrajectoryLeaf chunks incidence cover finite
+  occupied : ∀ i : Fin 3, Nonempty ((chunks i.val).triad.carrier)
+
+theorem jointActiveModel_empty (seed : OriginalRealization U) (labels : Diagram106Labels) :
+    IsEmpty (JointActiveModel seed labels) :=
+  ⟨fun M => M.active.elim fun i hi => hi.elim (certificate_no_active_b M.middle i).false⟩
+
+/-- The Row 11 active ambient move and the accepted populated H67 model are
+positive component tests. The two constructions have separate indices. -/
+theorem active_row11_operand : Nonempty R11F.ActiveAmbientModel :=
+  R11F.activeAmbientModel_nonempty
+
+theorem populated_h67_operand : H67Leaves H7S.Model.threeChunkSource ∧
+    ∀ i < 3, (H7S.exchangedTriads H7S.Model.threeChunkFamily i).carrier.Nonempty :=
+  ⟨H7S.Model.h67Leaves_populated_seams.1, H7S.Model.h67Leaves_populated_seams.2.1⟩
+
+end Poincare4D.H345.R2

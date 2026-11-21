@@ -1,5 +1,57 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 6, master frame R2
+
+**The H5 migration compiles. The full active-frame model is provably empty
+because of a separate H2 export conflict.** The original theorem is still
+open. All earlier source freezes are preserved.
+
+- **T1.** `H345ReviewR2` reproduces the three independent refutations.
+  `H345LeavesR2` uses the corrected Row 10 requests, fixation-free Row 11
+  belts, literal Whitney chart equations and the reindexed
+  `BsupportR2` formula. `H345H6R2` ports the real exchanged carrier,
+  marked side and presentation on the repaired action. Boundary and level
+  are derived through the two phases. The exact new open H3 input is
+  `CassonExtensionLeaf`, since the existing Casson laws are only on
+  `N i 1` and the Whitney laws are on `N i 7`. `cassonExtension_of_whole`
+  proves necessity, and `cassonExtension_of_confinement` gives a geometric
+  sufficient condition. See `CHANGES_MASTER_R2.md`.
+- **T2.** `Poincare4D.H345.poincare_of_all_named_leaves_R2` has
+  `Section10Skeleton.H9Target` as its conclusion. It uses the literal R2
+  H6 source, cancellation, the existing all-seam itinerary and the
+  own-realization terminal. The theorem compiles as an implication.
+- **T3.** `Poincare4D.H345.R2.jointActiveModel_empty` refutes the precise
+  model with four contracts, one anchor, one selected layout and exchange,
+  three populated chunks and an active B tower. This follows from
+  `joint_compare_has_no_handles`. Global acyclicity and the global chain
+  comparison make each degree-two comparison column a boundary. Its
+  further relative quotient cannot satisfy the survival demanded by
+  `CompareTargetR2`. With no degree-two labels, acyclicity's uniqueness
+  rules out degree-three labels. H3 tower coverage produces a raw
+  B three-handle, so even one active B tower gives a contradiction.
+- **T4.** `MASTER_R2.md` records the 3 H1, 20 H2, 17 live middle groups
+  plus one COMPARE conflict, and 6 H67 work items. The canonical witnesses
+  to fix before assigning geometry are listed there. The non-vacuity
+  dispositions are grouped by theorem in `CHANGES_MASTER_R2.md`.
+
+**Lead decision.** The new H5 interface resolves the old fixed-sheet and
+plus-only support obstructions. Active certification must wait for a
+replacement for COMPARE's global-quotient survival clause. A filtered
+relative pair before the killing three-cell is one candidate. This
+packet retains the existing COMPARE statement and proves its conflict.
+
+**Verification.** See the scoped `build/*R2-001.json` receipts,
+`H345_FREEZE_R2.sha256`, and `PROGRESS.md`. The Row 10 corrected types
+come from the official `R10FCorrectedReturn` build. The Row 11 local
+active operand comes from `R11FModelLift`. Both dependencies are
+listed in the merged scoped environment. `H345AuditR2` exited 0 with
+341 owned declarations and only the standard three axioms. The H9
+closure has 96,783 declarations and the active-model refutation
+closure has 65,995. The legacy action, fixation and raw stage-bridge
+dependencies are absent from both the master proof and the audited
+R2 constructors. Their component witnesses
+have different indices from the accepted three-chunk H67 model.
+
 ## Continuation 5, the anchored H3–H5 frame
 
 The compiled conditional root is `Poincare4D.H345.poincare_of_all_named_leaves`

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H345PhaseR2.lean:48:28: error: Application type mismatch: The argument
+  casson_small_subset Pk i
+has type
+  Pk.T.N i 1 ⊆ Pk.T.N i 7
+but is expected to have type
+  x ∈ Pk.T.N i 1 → x ∈ Pk.T.N i 7
+in the application
+  Or.elim h (casson_small_subset Pk i)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H345PhaseR2.lean:74:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑((Pk.a.bsys ?i).casson.map ?t) '' Pk.T.N ?i 7
+in the target expression
+  ⇑((b.whitney i).map s) ∘ ⇑((Pk.a.bsys i).casson.map 1) '' (fun x => x) '' Pk.T.N i 7 = Pk.T.N i 7
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+F : FlowExportR3 B
+Pk : PackageR3 B F
+H : H4Read Pk
+b : BSide Pk H
+c : CassonExtensionLeaf Pk
+i : ℕ
+s : ↑unitInterval
+⊢ ⇑((b.whitney i).map s) ∘ ⇑((Pk.a.bsys i).casson.map 1) '' (fun x => x) '' Pk.T.N i 7 = Pk.T.N i 7
+
+exit=1 killed=None peak_rss_kb=4539184 secs=23 run=103-H345PhaseR2
