@@ -1,0 +1,99 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredCollars.lean:54:2: error(lean.unknownIdentifier): Unknown identifier `DGP.admittedDisk_of_marked_read`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredCollars.lean:74:13: error: don't know how to synthesize implicit argument `α`
+  @Nonempty.some (I3A.CollaredDisk R m b X (?m.261 i) (A.mark i).side ((fun i => (A.mark i).path.map ⋯) i) (δ i) (Δ i))
+    ⋯
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+δ : (i : Fin A.count) → Path ↑(A.mark i).left ↑(A.mark i).right
+Δ : (i : Fin A.count) → ((fun i => (A.mark i).path.map ⋯) i).Homotopy (δ i)
+D : Fin A.count → C(ClosedDisk, ↑(W U))
+hδ : ∀ (i : Fin A.count) (t : ↑unitInterval), (δ i) t ∈ sideSet U (A.mark i).side
+hD : ∀ (i : Fin A.count) (z : ClosedDisk), (D i) z ∈ band R m b
+hRead : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (D i) (diskQuotient z) = (Δ i) z
+left✝ :
+  ∀ (i : Fin A.count) (z : ↑unitInterval × ↑unitInterval),
+    (Δ i) z =
+      match (A.mark i).side with
+      | Side.bottom => R.bottom_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+      | Side.top => R.top_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+hLower : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (lowerSemicircle t) = ((fun i => (A.mark i).path.map ⋯) i) t
+hUpper : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (upperSemicircle t) = (δ i) t
+hΔ : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (Δ i) z ∈ band R m b := ⋯
+i : Fin A.count
+⊢ Type 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredCollars.lean:74:14: error: don't know how to synthesize implicit argument `N`
+  @collaredDisk_of_controlled_side_homotopy P inst✝³ inst✝² inst✝¹ inst✝ U R m b X (?m.261 i) (A.mark i).side
+    (↑(A.mark i).left) (↑(A.mark i).right) ((fun i => (A.mark i).path.map OriginalDisks._proof_1) i) (δ i) (Δ i)
+    (fun t => ⟨((A.mark i).path t).property, hLower i t ▸ hD i (lowerSemicircle t)⟩)
+    (fun t => ⟨hδ i t, hUpper i t ▸ hD i (upperSemicircle t)⟩) (hΔ i)
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+δ : (i : Fin A.count) → Path ↑(A.mark i).left ↑(A.mark i).right
+Δ : (i : Fin A.count) → ((fun i => (A.mark i).path.map ⋯) i).Homotopy (δ i)
+D : Fin A.count → C(ClosedDisk, ↑(W U))
+hδ : ∀ (i : Fin A.count) (t : ↑unitInterval), (δ i) t ∈ sideSet U (A.mark i).side
+hD : ∀ (i : Fin A.count) (z : ClosedDisk), (D i) z ∈ band R m b
+hRead : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (D i) (diskQuotient z) = (Δ i) z
+left✝ :
+  ∀ (i : Fin A.count) (z : ↑unitInterval × ↑unitInterval),
+    (Δ i) z =
+      match (A.mark i).side with
+      | Side.bottom => R.bottom_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+      | Side.top => R.top_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+hLower : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (lowerSemicircle t) = ((fun i => (A.mark i).path.map ⋯) i) t
+hUpper : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (upperSemicircle t) = (δ i) t
+hΔ : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (Δ i) z ∈ band R m b := ⋯
+i : Fin A.count
+⊢ NeatFrontier U X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredCollars.lean:74:6: error: failed to infer `let` declaration type
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredCollars.lean:71:56: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+δ : (i : Fin A.count) → Path ↑(A.mark i).left ↑(A.mark i).right
+Δ : (i : Fin A.count) → ((fun i => (A.mark i).path.map ⋯) i).Homotopy (δ i)
+D : Fin A.count → C(ClosedDisk, ↑(W U))
+hδ : ∀ (i : Fin A.count) (t : ↑unitInterval), (δ i) t ∈ sideSet U (A.mark i).side
+hD : ∀ (i : Fin A.count) (z : ClosedDisk), (D i) z ∈ band R m b
+hRead : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (D i) (diskQuotient z) = (Δ i) z
+left✝ :
+  ∀ (i : Fin A.count) (z : ↑unitInterval × ↑unitInterval),
+    (Δ i) z =
+      match (A.mark i).side with
+      | Side.bottom => R.bottom_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+      | Side.top => R.top_deformation (z.1, ((fun i => (A.mark i).path.map ⋯) i) z.2)
+hLower : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (lowerSemicircle t) = ((fun i => (A.mark i).path.map ⋯) i) t
+hUpper : ∀ (i : Fin A.count) (t : ↑unitInterval), (D i) (upperSemicircle t) = (δ i) t
+hΔ : ∀ (i : Fin A.count) (z : I3DiskSource.Square), (Δ i) z ∈ band R m b := fun i z => hRead i z ▸ hD i (diskQuotient z)
+⊢ let γ := fun i => (A.mark i).path.map ⋯;
+  ∃ δ Δ C, Nonempty ((i : Fin A.count) → ActualAdmittedCollar (C i))
+
+exit=1 killed=None peak_rss_kb=4330688 secs=7 run=279-I3CAnchoredCollars

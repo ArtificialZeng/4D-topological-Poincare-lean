@@ -1,3 +1,50 @@
+# LEAD-R16-H1-I3 continuation 5 handoff
+
+## One environment
+
+All 124 starting source modules were rebuilt in dependency order under the same `environment/environment.json`. Its digest is `ba7ef14e649b59eecd557dac2a129b8ad0d7a98d2108dd6735ba3acb0e7f9d3f`. The planar namespace overlay and unified Mathlib retain their first positions for those namespaces. The original broad path supplies `GPLGlobalResult` and its closure. The initial all-import probe and the post-rebuild probe both passed. `I3CAudit4` was rebuilt after every other module with official exit 0. [Audit receipt](build/I3CAudit4-003.json) [Per-module official seconds](environment/r16-run5-official-seconds.csv)
+
+The 20-minute check had 49 official receipts and the completed gate took 33 minutes and 3 seconds. Machine load increased again during the rebuild, and probes and official builds ran as separate stages to shorten the dependency chain. The checker matched source and object hashes and verified the direct-import ordering for the new receipts. The median official time was 37.2 seconds and the longest was 112.1 seconds. [Final import probe](dev/probe/runs/442-I3CAllScope/log.txt) [Progress](PROGRESS.md)
+
+The final import probe passed for all 142 source modules, including the 18 additions. Each source snapshot and object matches its official receipt under the same environment digest. The eight new anchor theorems checked in the final probe use only `propext`, `Classical.choice`, and `Quot.sound`. [All 142 official timings](environment/r16-run5-all-official-seconds.csv) [Final import and axiom probe](dev/probe/runs/479-I3CAllScopeFinal/log.txt)
+
+## Boundary separation
+
+A compiled lemma proves that each actual collar boundary meets the interior of the old tail. Its lower arc lives in the native interior away from its feet, and its upper arc stays on the specified physical side. Separation of the two finite families of arcs is equivalent to separation of the actual boundaries. The I5 frontier-circle supplier cannot take these boundaries. Its official four-dimensional translation theorem is imported for the constant-cutoff case, and `small_supported_translation_avoids_finite_arcs` proves the supported step in dimensions four and five. The original controlled disks give admitted batches with globally distinct tagged feet. The remaining step is to choose the new anchored entry while avoiding the earlier boundary arcs. The finite induction reducing the frozen leaf to `AnchoredBoundaryExtensionLeaf` compiled. [Boundary image](source/I3CBoundaryImages.lean) [Actual distinct feet](source/I3CAnchoredFeetBatch.lean) [One-entry reduction](source/I3CAnchoredBoundaryExtension.lean)
+
+
+## Contour local charts
+
+**DONE, NON-VACUOUS.** `anchoredContourLocalChartsLeaf_holds` proves T2 and `anchoredContourFinitenessLeaf_holds` supplies finite actual contour components. The proof uses the actual transversality of the disk in the open disk and the actual upper-arc derivative at every boundary hit. In the upper radial product coordinates the scalar read extends smoothly with literal equality on the half rectangle. A coordinate change that preserves the radial coordinate maps the level onto a half interval. `original_single_mark_disks_have_finite_contours` supplies the actual DGP input and finite contours together. The current reduction leaves four open statements. [Official reduction receipt](build/I3CContourClosure-001.json) [Axiom check](build/I3CContourClosure-001.log) [Exact leaves](LEAVES_I3.md)
+
+
+## Exchange selection and certified support
+
+The mixed circle selector now handles a disk carrying both internal circles and boundary-touching contours. Any internal component supplies a genuine innermost circle. The remaining branch needs the boundary-arc decomposition and its innermost half-disk selection.
+
+The signed interior request is realized by an isolated support with exact frontier deletion for every allowed result. On the selected unchanged disk the actual isolated cut removes a nonempty relatively clopen part of the level and strictly lowers its component count. The proof applies to every result of the supported move. For a supplied boundary cut the half index-one support can be chosen with closure disjoint from every other disk, and their frontier preimages remain identical. These proofs handle the supports and unchanged observations. Both update leaves still need the new marked presentation and its comparison data, and the active half disk still needs the same-mode interior cut. [Exact leaf status](LEAVES_I3.md)
+
+---
+
+# LEAD-R16-H1-I3 continuation 4 handoff
+
+| Target | Status | Compiled result |
+|---|---|---|
+| T1 | DONE, NON-VACUOUS for actual producer inputs | `actual_admitted_collared_disk`, `original_disks_produce_anchored_collars`, `retained_anchored_batch_gives_relations`, `interior_request_of_actual_circle_cut` and `interior_exchange_of_actual_circle_cut`. |
+| T2 | REDUCED | `DGPExchangeRoutingLeaf R` consumes the simultaneous disk theorem. `schedule_decreasing_exchanges` verifies a worst-case bound of twice the initial contour count. `BoundaryCut.supplies_half_index_one` and `half_then_interior_step` implement the half index-one and interior index-two split. The interior-only selector and the isolated interior support compile. Boundary-encounter selection and both transfer obligations remain open. |
+| T3 | REDUCED, official exit 0 | `i3GeometryW_of_boundary_selection_and_cut_updates`. The throwing audit `I3CAudit4` compiled. |
+| T4 | DONE | [Exact leaf types and inhabitants](LEAVES_I3.md). |
+
+For T1 the new upper arc is related to the original side path by a controlled homotopy fixing the tips. The lower embedding, original mark, endpoints, left and right whiskers, and original controlled contraction stay fixed. The new fill and the final embedding agree on a retained shell of the newly regularized annulus. For the selected interior cut, the entire core image and its attaching image are literal images under the old disk read. The site is globally smooth, has full rank and lies on the required side.
+
+The reusable route proof makes each intermediate invariant explicit. It uses a genuine half index-one site on the selected flat interval and an interior index-two site in the same mode after each first result. The certified handle model gives existence of results. The route quantifies over all permitted results. Once the contour count is zero, the strict lower edge and connectedness make every marked read retained, hence the actual marked relations yield terminal sites. If relations already hold, the settled branch allows padding inside the fixed uniform bound.
+
+The remaining work is geometric. The five open leaves are `DisjointAnchoredBoundariesLeaf R`, `AnchoredContourLocalChartsLeaf R`, `BoundaryEncounterSelectionLeaf R`, `InteriorCutUpdateLeaf R` and `HalfCutUpdateLeaf R`. For the update obligations, recover the presentation and regular disk data after every result. The interior support and exact frontier deletion on the unchanged family are proved. In the half case this includes an actual new interior circle in the same mode. The fixed-bound program issues no mixed sites. All writes stayed within the I3 scope. [Official reduction receipt](build/I3CExchangeCloseBoundary-001.json) [Official interior support receipt](build/I3CActualInteriorWindow-001.json)
+
+The build used the lead scope helper with the existing unified planar supplier because the previous broad path exceeded the time cap under load. The older environment records are preserved. The audit checks exact typing and ownership, throws on unknown constants, checks dependency edges, and closes over proof and type expressions using only `propext`, `Classical.choice` and `Quot.sound`. The final audit checked 490 declarations and 76,346 transitive constants. [Audit receipt](build/I3CAudit4-002.json) [Progress and strikes](PROGRESS.md)
+
+---
+
 # LEAD-R16-H1-I3 continuation 3 handoff
 
 The shared five-dimensional relative disk theorem is proved in [DGPConclusion](source/DGPConclusion.lean). Both I3 general-position leaves are closed. The exact target now follows from the single open premise `AdmittedExchangeRoutingLeaf R` through `i3GeometryW_of_exchangeRouting`. [Official receipt](build/I3CDiskGeneralPosition-001.json)

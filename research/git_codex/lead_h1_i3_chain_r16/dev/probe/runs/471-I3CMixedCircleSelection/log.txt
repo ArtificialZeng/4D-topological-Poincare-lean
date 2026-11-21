@@ -1,0 +1,79 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMixedCircleSelection.lean:146:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Schoenflies.inside ↑↑i ⊆ _a
+Error: Application type mismatch: The argument
+  i
+has type
+  J
+but is expected to have type
+  { C // ↑C ⊆ _a }
+in the application
+  ↑i
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+B V : Set ↑(W U)
+Q : DGP.AdmittedDisk N B V (Disk 2)
+G : DGP.RelativeDiskResult Q
+inst✝ : Finite (contourComponents N G.read)
+L : Set (Disk 2) := diskFrontierPreimage N G.read
+J₀ : Type := contourComponents N G.read
+J : Type := { C // ↑C ⊆ cutBall }
+this : Fintype J := Fintype.ofFinite J
+j₀ : contourComponents N G.read
+hj₀ : ↑j₀ ⊆ cutBall
+hFin : Finset.univ.Nonempty
+g : J → AddCircle 1 → Disk 2
+hg : ∀ (j : J), Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, Disk 2) ∞ (g j)
+hr : ∀ (j : J), range (g j) = ↑↑j
+r : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) := Complex.orthonormalBasisOneI.repr
+a : Circle ≃ₜ ↑(sphere 0 1) := r.toHomeomorph.subtype ⋯
+q : ↑(sphere 0 1) ≃ₜ AddCircle 1 := a.symm.trans (AddCircle.homeomorphCircle ⋯).symm
+f : J → ↑cutCircle → Disk 2 := fun i => g i ∘ ⇑q
+hf : ∀ i ∈ Finset.univ, IsEmbedding (f i)
+hRange : ∀ (i : J), range (f i) = ↑↑i
+hd : (↑Finset.univ).Pairwise fun i j => Disjoint (range (f i)) (range (f j))
+i : J
+F : Schoenflies.Plane ≃ₜ Schoenflies.Plane
+hF : ∀ (z : ↑(sphere 0 1)), F ↑z = f i z
+hball : ⇑F '' ball 0 1 = Schoenflies.inside (range (f i))
+hclosed : ⇑F '' closedBall 0 1 = closure (Schoenflies.inside (range (f i)))
+δ : ℝ
+hδ : 0 < δ
+hclear : ∀ j ∈ Finset.univ, j ≠ i → Disjoint (cthickening δ (⇑F '' closedBall 0 1)) (range (f j))
+hbdry : ⇑F '' cutCircle = ↑↑i
+hiL : ↑↑i ⊆ L
+hCtop : Schoenflies.IsJordanCurve ↑↑i
+id : Disk 2 ≃ₜ Disk 2 := Homeomorph.refl (Disk 2)
+hSphere : Schoenflies.IsJordanCurve cutCircle
+hInsideSphere : Schoenflies.inside cutCircle = cutBall
+⊢ Schoenflies.inside ↑↑i ⊆ cutBall
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    C
+  has type
+    J₀
+  but is expected to have type
+    { C // ∃ z ∈ diskFrontierPreimage N G.read, C = connectedComponentIn (diskFrontierPreimage N G.read) z }
+  in the application
+    ↑C
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMixedCircleSelection.lean:204:14: error: invalid `▸` notation, expected result type of cast is 
+  w ∈ Z
+however, the equality 
+  hj
+of type 
+  j = ↑i
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4393520 secs=94 run=471-I3CMixedCircleSelection

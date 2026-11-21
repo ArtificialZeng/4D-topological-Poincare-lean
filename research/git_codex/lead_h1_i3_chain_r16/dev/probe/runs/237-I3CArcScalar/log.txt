@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcScalar.lean:19:2: error: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const t p.1) (HasDerivAt.const_mul p.2 (hasDerivAt_id t))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x => p.1) + fun y => p.2 * y) p.2 t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (arcAffine p) p.2 t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcScalar.lean:29:16: error(lean.unknownIdentifier): Unknown identifier `fderiv_deriv`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcScalar.lean:29:4: error: Type mismatch: After simplification, term
+  ContDiffOn.clm_apply h contDiffOn_const
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    1 (fun x => (fderiv ℝ g x) 1) V
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    1 (deriv g) V
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcScalar.lean:48:4: error: Type mismatch: After simplification, term
+  HasDerivAt.div (HasDerivAt.neg hZ) (DifferentiableAt.hasDerivAt hχ) hn
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (-arcPerturb f χ p / χ) 0 t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun w => -arcPerturb f χ p w / χ w) 0 t
+
+exit=1 killed=None peak_rss_kb=4079392 secs=14 run=237-I3CArcScalar

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:30:44: error(lean.unknownIdentifier): Unknown identifier `circleParam`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:33:24: error: Type mismatch
+  Eq.trans (congrArg (⇑markedCircleParam) hRep) (Diffeomorph.apply_symm_apply markedCircleParam z)
+has type
+  markedCircleParam (I3NativePeriodic.circleParam ↑θ) = z
+but is expected to have type
+  j ↑θ = z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:35:72: error(lean.unknownIdentifier): Unknown identifier `circleParam`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:44:60: error: invalid `▸` notation, the equality
+  h
+has type 
+  angularRead E.improved.lower K.upper ↑θ = E.improved.lower t
+but neither side of the equality is mentioned in the type
+  N.ρ (actualAngular E K ↑θ) = N.c
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:44:20: error: Application type mismatch: The argument
+  (EmbeddedLowerMiddle.lower_in_strict_band E.improved t).left
+has type
+  E.improved.lower t ∈ {w | N.c < N.ρ w}
+but is expected to have type
+  ?m.668 < ?m.667
+in the application
+  ne_of_gt (EmbeddedLowerMiddle.lower_in_strict_band E.improved t).left
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CMarkedBoundaryRegular.lean:66:44: error: Application type mismatch: The argument
+  hAgree
+has type
+  (N.ρ ∘ K.real_read) ∘ a =ᶠ[𝓝 ↑θ] (N.ρ ∘ diskBoundaryRead E K) ∘ j
+but is expected to have type
+  ?m.1378 =ᶠ[𝓝 ↑θ] (N.ρ ∘ K.real_read) ∘ a
+in the application
+  HasDerivAt.congr_of_eventuallyEq hComp hAgree
+
+exit=1 killed=None peak_rss_kb=4350128 secs=7 run=273-I3CMarkedBoundaryRegular

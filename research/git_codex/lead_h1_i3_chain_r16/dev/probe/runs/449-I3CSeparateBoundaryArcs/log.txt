@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CSeparateBoundaryArcs.lean:45:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (F.admitted i).diskTwo.seed '' sphere 0 1
+in the target expression
+  (fun i j => Disjoint ((F.admitted i).diskTwo.seed '' sphere 0 1) ((F.admitted j).diskTwo.seed '' sphere 0 1)) i j
+
+case mp.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+F : AnchoredCollarBatch R m b N A
+h : F.disjointBoundaries
+i j : Fin A.count
+hij : i ≠ j
+hh : (fun i j => Disjoint ((F.admitted i).diskTwo.seed '' sphere 0 1) ((F.admitted j).diskTwo.seed '' sphere 0 1)) i j
+⊢ Disjoint (F.lowerArc i) (F.lowerArc j)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CSeparateBoundaryArcs.lean:49:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (F.admitted i).diskTwo.seed '' sphere 0 1
+in the target expression
+  (fun i j => Disjoint ((F.admitted i).diskTwo.seed '' sphere 0 1) ((F.admitted j).diskTwo.seed '' sphere 0 1)) i j
+
+case mp.right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+F : AnchoredCollarBatch R m b N A
+h : F.disjointBoundaries
+i j : Fin A.count
+hij : i ≠ j
+hh : (fun i j => Disjoint ((F.admitted i).diskTwo.seed '' sphere 0 1) ((F.admitted j).diskTwo.seed '' sphere 0 1)) i j
+⊢ Disjoint (F.upperArc i) (F.upperArc j)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CSeparateBoundaryArcs.lean:58:14: error: invalid `▸` notation, expected result type of cast is 
+  (F.raw i).E.improved.lower t ∈ sideSet U (A.mark j).side
+however, the equality 
+  hw
+of type 
+  (fun t => (F.admitted j).upper.upper t) w = (fun t => (F.raw i).E.improved.lower t) t
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CSeparateBoundaryArcs.lean:69:30: error(lean.unknownIdentifier): Unknown identifier `interiorStratum_disjoint_side`
+
+exit=1 killed=None peak_rss_kb=4356544 secs=24 run=449-I3CSeparateBoundaryArcs
