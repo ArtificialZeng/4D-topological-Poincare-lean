@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:69:4: error: Dependent elimination failed: Failed to solve equation
+  B.7 = T.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:76:4: error: Dependent elimination failed: Failed to solve equation
+  B.7 = T.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:85:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:86:6: error: Type mismatch
+  lowModel y hy
+has type
+  (mfderiv% ↑low.χ.symm (↑low.χ y)) (T.V (↑low.χ y)) = ModelField.modelField low.k low.r₀ y
+but is expected to have type
+  (mfderiv% ↑(if hp : p = p then low else ⋯ ▸ high).χ.symm (↑(if hp : p = p then low else ⋯ ▸ high).χ y))
+      (T.V (↑(if hp : p = p then low else ⋯ ▸ high).χ y)) =
+    ModelField.modelField low.k low.r₀ y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:88:23: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:89:24: error: Application type mismatch: The argument
+  hy
+has type
+  ‖y‖ < (if h : q = p then ⋯ ▸ low else high).r₀
+but is expected to have type
+  ‖y‖ < high.r₀
+in the application
+  highModel y hy
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:94:4: error: Dependent elimination failed: Failed to solve equation
+  B.7 = T.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:98:4: error: Dependent elimination failed: Failed to solve equation
+  B.7 = T.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:110:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:113:23: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:114:46: error: Application type mismatch: The argument
+  hz
+has type
+  x ∈
+    (fun a => ↑(if h : q = p then ⋯ ▸ low else high).χ a) ''
+        {y | morseNorm 5 y ≤ (if h : q = p then ⋯ ▸ low else high).R} ∪
+      (fun a => ↑(if h : q = p then ⋯ ▸ low else high).χ a) '' closedBall 0 (if h : q = p then ⋯ ▸ low else high).r₀
+but is expected to have type
+  x ∈ ↑high.χ '' {y | morseNorm 5 y ≤ high.R} ∪ ↑high.χ '' closedBall 0 high.r₀
+in the application
+  chart_regions_in_ball high hz
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:88:23: warning: This simp argument is unused:
+  dif_neg B.distinct.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chart] at hy ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:113:23: warning: This simp argument is unused:
+  dif_neg B.distinct.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chart] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4307968 secs=7 run=001-H2FBirthLocalityR3

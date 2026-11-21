@@ -1,0 +1,65 @@
+structure DifferentialGeometry.Topology.MorseNormalChart.{u_1, u_2} {n : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (p : M) :
+  Type u_2
+number of parameters: 9
+fields:
+  DifferentialGeometry.Topology.MorseNormalChart.k : ℕ
+  DifferentialGeometry.Topology.MorseNormalChart.hk : self.k ≤ n
+  DifferentialGeometry.Topology.MorseNormalChart.hkidx : morseIndex I f p = self.k
+  DifferentialGeometry.Topology.MorseNormalChart.χ : OpenPartialHomeomorph (Fin n → ℝ) M
+  DifferentialGeometry.Topology.MorseNormalChart.R : ℝ
+  DifferentialGeometry.Topology.MorseNormalChart.R' : ℝ
+  DifferentialGeometry.Topology.MorseNormalChart.r₀ : ℝ
+  DifferentialGeometry.Topology.MorseNormalChart.hr₀ : 0 < self.r₀
+  DifferentialGeometry.Topology.MorseNormalChart.hr₀R : 4 * self.r₀ < self.R
+  DifferentialGeometry.Topology.MorseNormalChart.hRR' : self.R < self.R'
+  DifferentialGeometry.Topology.MorseNormalChart.hχ0 : ↑self.χ 0 = p
+  DifferentialGeometry.Topology.MorseNormalChart.hball : ball 0 self.R' ⊆ self.χ.source
+  DifferentialGeometry.Topology.MorseNormalChart.hsrc : ∀ (y : MorseModel n),
+      CellAttachment.morseNorm n y ≤ self.R → y ∈ self.χ.source
+  DifferentialGeometry.Topology.MorseNormalChart.hnorm : ∀ (y : MorseModel n),
+      CellAttachment.morseNorm n y ≤ self.R → f (↑self.χ y) = CellAttachment.morseNormalForm ⋯ (f p) y
+  DifferentialGeometry.Topology.MorseNormalChart.hχ : ContMDiffOn (modelWithCornersSelf ℝ (Fin n → ℝ)) I (↑⊤) (↑self.χ)
+      (ball 0 self.R')
+  DifferentialGeometry.Topology.MorseNormalChart.hχsymm : ContMDiffOn I (modelWithCornersSelf ℝ (Fin n → ℝ)) (↑⊤)
+      (↑self.χ.symm) (↑self.χ '' ball 0 self.R')
+constructor:
+  DifferentialGeometry.Topology.MorseNormalChart.mk.{u_1, u_2} {n : ℕ} {H : Type u_1} [TopologicalSpace H]
+    {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+    (k : ℕ) (hk : k ≤ n) (hkidx : morseIndex I f p = k) (χ : OpenPartialHomeomorph (Fin n → ℝ) M) (R R' r₀ : ℝ)
+    (hr₀ : 0 < r₀) (hr₀R : 4 * r₀ < R) (hRR' : R < R') (hχ0 : ↑χ 0 = p) (hball : ball 0 R' ⊆ χ.source)
+    (hsrc : ∀ (y : MorseModel n), CellAttachment.morseNorm n y ≤ R → y ∈ χ.source)
+    (hnorm :
+      ∀ (y : MorseModel n), CellAttachment.morseNorm n y ≤ R → f (↑χ y) = CellAttachment.morseNormalForm hk (f p) y)
+    (hχ : ContMDiffOn (modelWithCornersSelf ℝ (Fin n → ℝ)) I (↑⊤) (↑χ) (ball 0 R'))
+    (hχsymm : ContMDiffOn I (modelWithCornersSelf ℝ (Fin n → ℝ)) (↑⊤) (↑χ.symm) (↑χ '' ball 0 R')) :
+    MorseNormalChart I f p
+Homeomorph.sumPiEquivProdPi.{u_5, u_6, u_7} (S : Type u_5) (T : Type u_6) (A : S ⊕ T → Type u_7)
+  [(st : S ⊕ T) → TopologicalSpace (A st)] :
+  ((st : S ⊕ T) → A st) ≃ₜ ((s : S) → A (Sum.inl s)) × ((t : T) → A (Sum.inr t))
+Homeomorph.piCongrLeft.{u_5, u_6, u_7} {ι : Type u_5} {ι' : Type u_6} {Y : ι' → Type u_7}
+  [(j : ι') → TopologicalSpace (Y j)] (e : ι ≃ ι') : ((i : ι) → Y (e i)) ≃ₜ ((j : ι') → Y j)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:8:7: error(lean.unknownIdentifier): Unknown constant `WithLp.homeomorph`
+finSumFinEquiv {m n : ℕ} : Fin m ⊕ Fin n ≃ Fin (m + n)
+finCongr {n m : ℕ} (eq : n = m) : Fin n ≃ Fin m
+isCompact_univ.{u} {X : Type u} [TopologicalSpace X] [h : CompactSpace X] : IsCompact univ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `Metric.isBounded_iff_forall_norm_le`
+IsCompact.isBounded.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} (h : IsCompact s) : Bornology.IsBounded s
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : IsClosedEmbedding f
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+Metric.ball_mem_nhds.{u} {α : Type u} [PseudoMetricSpace α] (x : α) {ε : ℝ} (ε0 : 0 < ε) : ball x ε ∈ 𝓝 x
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, ball x ε ⊆ s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:18:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.injOn`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:19:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.continuousOn`
+Prod.map_injective.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [Nonempty α]
+  [Nonempty β] {f : α → γ} {g : β → δ} : Function.Injective (Prod.map f g) ↔ Function.Injective f ∧ Function.Injective g
+Continuous.subtype_val.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → Subtype p} (hf : Continuous f) : Continuous fun x => ↑(f x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `subtype_val_injective`
+continuous_subtype_val.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : Continuous Subtype.val
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeAPI_R3.lean:24:7: error(lean.unknownIdentifier): Unknown constant `PiLp.continuous_equiv`
+
+exit=1 killed=None peak_rss_kb=4258640 secs=30 run=007-H2FNativeAPI_R3

@@ -1,0 +1,177 @@
+import H2FBirthLocalityR3
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Filter TopologicalSpace
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+
+namespace Poincare4D.H2F
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open NativeRelativeCriticalSwap B2S
+
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private abbrev ProdW := W productCapR2
+
+private theorem product_field_has_room {x : ProdW}
+    (hx : productHeightR2 x ∈ Ioo (1/8 : ℝ) (7/8)) :
+    x ∈ interior productTriadR2.carrier \ closure productBoundaryR2.N := by
+  have hclosed : IsClosed (productHeightR2 ⁻¹' (Iic (1/8 : ℝ) ∪ Ici (7/8 : ℝ))) :=
+    (isClosed_Iic.union isClosed_Ici).preimage productBoundaryR2.smooth.continuous
+  have hsub : closure productBoundaryR2.N ⊆
+      productHeightR2 ⁻¹' (Iic (1/8 : ℝ) ∪ Ici (7/8 : ℝ)) := by
+    apply closure_minimal _ hclosed
+    intro y hy
+    change productHeightR2 y < 1/8 ∨ 7/8 < productHeightR2 y at hy
+    exact hy.imp le_of_lt le_of_lt
+  refine ⟨?_,?_⟩
+  · change x ∈ interior (univ : Set ProdW)
+    rw [interior_univ]
+    exact mem_univ _
+  · intro hc
+    rcases hsub hc with h | h
+    · exact hx.1.not_ge h
+    · exact hx.2.not_ge h
+
+private theorem product_native_interior {x : ProdW}
+    (hx : productHeightR2 x ∈ Ioo (0 : ℝ) 1) : nativeModel.IsInteriorPoint x := by
+  change x ∈ nativeModel.interior ProdW
+  rw [← ModelWithCorners.compl_boundary]
+  change x ∉ ((𝓘(ℝ,Euclidean4)).prod (𝓡∂ 1)).boundary ProdW
+  rw [CappedBoundary.boundary_eq_ends productCapR2]
+  rintro (⟨y,rfl⟩ | ⟨y,rfl⟩)
+  · exact lt_irrefl 0 hx.1
+  · exact lt_irrefl 1 hx.2
+
+private theorem birth_low_mem_band {S : MorseState productBoundaryR2}
+    {e : PartialDiffeomorph 𝓘(ℝ,E5) nativeModel E5 ProdW ∞} {a h₀ b : ℝ}
+    (B : NativeBirthHeight S e a h₀ b) :
+    B.f (e (axis B.localBirth.r)) ∈ Ioo a b := by
+  obtain ⟨y,hy,he⟩ := B.low_in_support
+  rw [← he]
+  exact B.new_band y (B.localBirth.inside hy)
+
+private theorem birth_high_mem_band {S : MorseState productBoundaryR2}
+    {e : PartialDiffeomorph 𝓘(ℝ,E5) nativeModel E5 ProdW ∞} {a h₀ b : ℝ}
+    (B : NativeBirthHeight S e a h₀ b) :
+    B.f (e (axis (-B.localBirth.r))) ∈ Ioo a b := by
+  obtain ⟨y,hy,he⟩ := B.high_in_support
+  rw [← he]
+  exact B.new_band y (B.localBirth.inside hy)
+
+private theorem birth_low_critical {S T : MorseState productBoundaryR2}
+    {e : PartialDiffeomorph 𝓘(ℝ,E5) nativeModel E5 ProdW ∞} {a h₀ b : ℝ}
+    (B : NativeBirthHeight S e a h₀ b) (hf : T.f = B.f) :
+    e (axis B.localBirth.r) ∈ Crit T := by
+  change e (axis B.localBirth.r) ∈ {x | x ∈ productTriadR2.carrier ∧
+    IsCriticalPointAt nativeModel T.f x}
+  rw [hf, B.critical_exact]
+  exact Or.inr (Or.inl rfl)
+
+private theorem birth_high_critical {S T : MorseState productBoundaryR2}
+    {e : PartialDiffeomorph 𝓘(ℝ,E5) nativeModel E5 ProdW ∞} {a h₀ b : ℝ}
+    (B : NativeBirthHeight S e a h₀ b) (hf : T.f = B.f) :
+    e (axis (-B.localBirth.r)) ∈ Crit T := by
+  change e (axis (-B.localBirth.r)) ∈ {x | x ∈ productTriadR2.carrier ∧
+    IsCriticalPointAt nativeModel T.f x}
+  rw [hf, B.critical_exact]
+  exact Or.inr (Or.inr rfl)
+
+/-- NON-VACUOUS Morse-state input of the B3 test: two actual native births
+in disjoint height bands of the same compact cylinder. This supplies the
+strict intermediate critical value and exact 2/3 indices. The sided R5.1
+adjunction and the collared canonical cells are additional requirements. -/
+theorem native_state_with_intermediate_critical_R3 :
+    ∃ (T : MorseState productBoundaryR2) (p r q : Crit T),
+      Index T p = 2 ∧ Index T q = 3 ∧ T.f p < T.f r ∧ T.f r < T.f q := by
+  obtain ⟨x⟩ := (inferInstance : Nonempty Sphere4)
+  let x₁ : ProdW := productLiftR2 (x,⟨5/16, by constructor <;> norm_num⟩)
+  let x₂ : ProdW := productLiftR2 (x,⟨11/16, by constructor <;> norm_num⟩)
+  have h₁ : productHeightR2 x₁ = (5/16 : ℝ) := rfl
+  have h₂ : productHeightR2 x₂ = (11/16 : ℝ) := rfl
+  have i₁ := product_native_interior (x := x₁) (by rw [h₁]; constructor <;> norm_num)
+  have i₂ := product_native_interior (x := x₂) (by rw [h₂]; constructor <;> norm_num)
+  have where₁ := product_field_has_room (x := x₁) (by rw [h₁]; constructor <;> norm_num)
+  have where₂ := product_field_has_room (x := x₂) (by rw [h₂]; constructor <;> norm_num)
+  have reg₁ : ¬ IsCriticalPointAt nativeModel productSeedR2.f x₁ := by
+    intro hc
+    have he : x₁ ∈ Crit productSeedR2 := ⟨mem_univ _,hc⟩
+    rw [productCrit_emptyR2] at he
+    exact he
+  obtain ⟨e₁,_,⟨B₁⟩⟩ := exists_native_birth_at_regular_point productSeedR2 x₁ i₁ where₁ reg₁
+    (a := 1/4) (b := 3/8) (by norm_num)
+    (by change productHeightR2 x₁ ∈ _; rw [h₁]; constructor <;> norm_num) (by norm_num)
+  obtain ⟨T₁,hf₁,hcharts⟩ := native_birth_localized_of_crit_empty_R3 productCrit_emptyR2 B₁
+  have outsideSupport₁ : x₂ ∉ e₁ '' B₁.localBirth.K := by
+    rintro ⟨y,hy,rfl⟩
+    have hb := B₁.old_band y (B₁.localBirth.inside hy)
+    change productHeightR2 (e₁ y) ∈ _ at hb
+    rw [show productHeightR2 (e₁ y) = 11/16 from h₂] at hb
+    norm_num at hb
+  have hx₂ : T₁.f x₂ = (11/16 : ℝ) := by
+    rw [hf₁, (B₁.germ_off x₂ outsideSupport₁).eq_of_nhds]
+    exact h₂
+  have hclear : x₂ ∉ oldMorseChartRegions T₁ := by
+    intro hc
+    have hb := hcharts hc
+    change productHeightR2 x₂ ∈ _ at hb
+    rw [h₂] at hb
+    norm_num at hb
+  have reg₂ : ¬ IsCriticalPointAt nativeModel T₁.f x₂ := by
+    intro hc
+    have hm : x₂ ∈ Crit T₁ := ⟨mem_univ _,hc⟩
+    change x₂ ∈ {z | z ∈ productTriadR2.carrier ∧ IsCriticalPointAt nativeModel T₁.f z} at hm
+    rw [hf₁, B₁.critical_exact, productCrit_emptyR2, empty_union] at hm
+    rcases hm with h | h
+    · have hb := birth_low_mem_band B₁
+      rw [mem_singleton_iff] at h
+      have hv := congrArg T₁.f h
+      rw [hx₂,hf₁] at hv
+      rw [← hv] at hb
+      norm_num at hb
+    · rw [mem_singleton_iff] at h
+      have hb := birth_high_mem_band B₁
+      have hv := congrArg T₁.f h
+      rw [hx₂,hf₁] at hv
+      rw [← hv] at hb
+      norm_num at hb
+  obtain ⟨e₂,_,B₂,_,T₂,hf₂,_,_⟩ := exists_native_birth_state_at_clear_point T₁ x₂
+    i₂ where₂ reg₂ hclear (a := 5/8) (b := 3/4) (by norm_num)
+    (by rw [hx₂]; constructor <;> norm_num) (by norm_num)
+  let p := e₁ (axis B₁.localBirth.r)
+  have hp₁ : p ∈ Crit T₁ := birth_low_critical B₁ hf₁
+  have hp₂ : p ∈ Crit T₂ := by
+    change p ∈ {x | x ∈ productTriadR2.carrier ∧ IsCriticalPointAt nativeModel T₂.f x}
+    rw [hf₂,B₂.critical_exact]
+    exact Or.inl hp₁
+  let r := e₂ (axis B₂.localBirth.r)
+  let q := e₂ (axis (-B₂.localBirth.r))
+  have hr : r ∈ Crit T₂ := birth_low_critical B₂ hf₂
+  have hq : q ∈ Crit T₂ := birth_high_critical B₂ hf₂
+  refine ⟨T₂,⟨p,hp₂⟩,⟨r,hr⟩,⟨q,hq⟩,?_,?_,?_,?_⟩
+  · change morseIndex nativeModel T₂.f p = 2
+    rw [hf₂, B₂.old_index p hp₁]
+    change morseIndex nativeModel T₁.f p = 2
+    rw [hf₁]
+    exact B₁.low_index
+  · change morseIndex nativeModel T₂.f q = 3
+    rw [hf₂]
+    exact B₂.high_index
+  · have hb₁ : T₁.f p ∈ Ioo (1/4 : ℝ) (3/8) := hf₁.symm ▸ birth_low_mem_band B₁
+    have hoff : p ∉ e₂ '' B₂.localBirth.K := by
+      rintro ⟨y,hy,he⟩
+      have hb := B₂.old_band y (B₂.localBirth.inside hy)
+      rw [he] at hb
+      linarith [hb.1,hb₁.2]
+    change T₂.f p < T₂.f r
+    rw [hf₂,(B₂.germ_off p hoff).eq_of_nhds]
+    linarith [(birth_low_mem_band B₂).1,hb₁.2]
+  · change T₂.f r < T₂.f q
+    rw [hf₂,B₂.low_value,B₂.high_value]
+    have hr₀ : 0 < B₂.localBirth.r ^ 3 := pow_pos B₂.localBirth.r_pos _
+    linarith
+
+end Poincare4D.H2F
