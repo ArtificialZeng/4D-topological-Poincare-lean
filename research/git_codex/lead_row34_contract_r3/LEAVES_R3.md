@@ -9,16 +9,19 @@ Names are in `Poincare4D.Row34R3` unless qualified. OPEN sizes are local, finite
 | `torusOffTarget` | PROVED, `R2.r2_torusOffTarget_holds`, `R3v2Transfer.lean` |
 | `row3OutputTarget` | PROVED, `R2.r2_row3OutputTarget_holds`, `R3v2Transfer.lean` |
 | `torusTransverseOnceTarget` | OPEN, finite-family native extended-core incidences. `inwardTorus_in_nativeChart` and `actual_inwardTorus_homotopic` check the torus part. ACTUAL ROW3GEOMETRY WITNESS MISSING. |
-| `torusCompressionBridgeTarget` | OPEN, finite-family. `torusCompressionBridgeTarget_of_parts` uses cap smoothing and Whitney pairing below. ROW3GEOMETRY ACTUAL INPUT MISSING. |
+| `torusCompressionBridgeTarget` | REFUTED at the universal R3 chart scope by independent review. The selected compatible-geometry bridge needs the scoped cap and pairing inputs. |
 | `row3AlgebraicDualTarget` | OPEN, finite-family. `row3AlgebraicDualTarget_of` requires `torusTransverseOnceTarget` and `torusCompressionBridgeTarget`. |
-| `CompatibleInwardGeometryTarget` | OPEN, finite-family. `pinnedTower_nonempty` and the inward torus are actual, compatible regular extended cores with crossings remain missing. |
-| `CapInteriorSmoothingTarget` | OPEN, finite-family. Reuse `A9A.nativeChart_unfolded_smooth_and_rank_two`, `A9A.row3UnfoldedRounded_from_compression` and `A9X.collarWindow_native_regular`. ROW3GEOMETRY ACTUAL INPUT MISSING. |
+| `CompatibleInwardGeometryTarget` | REFUTED, `A9X.not_compatibleInwardGeometryTarget`, gate AcceptRow4A9NegativeCorner. The actual positive pinned geometry still needs a global compatible immersion. |
+| `CapInteriorSmoothingTarget` | REFUTED at the universal R3 chart scope by independent review. Scoped smoothing is OPEN. Reuse `A9A.nativeChart_unfolded_smooth_and_rank_two`, `A9A.row3UnfoldedRounded_from_compression`, and `A9X.collarWindow_native_regular`. |
 | `ParallelCapWhitneyPairingTarget` | OPEN, deep geometric. Reuse `A9A.a9_transverse_step_from_unfolded` and `Row3WhitneyDualInward.toOutput`. ROW3GEOMETRY AND FULL REGULAR CAP FAMILY MISSING. |
-| A9 `a9Target` | OPEN, deep geometric. `a9Target_of_parts` uses the three A9 targets above. ROW3WHITNEYDUAL AND ROW3ALGEBRAICDUALOUTPUT ACTUAL WITNESSES MISSING. |
-| B4a `lemma31MovesTarget` | OPEN, deep geometric. Reuse `R2.r2_row3OutputTarget_holds` and the A9 dual conversion. ACTUAL ROW3GEOMETRY AND ALGEBRAIC DUALS MISSING. |
-| B4b `geometricDualNegligibleTarget` | OPEN, finite-family. `geometricDualNegligibleTarget_of_localCharts` ports the B4A push-off proof. MOVEDCORES ACTUAL INPUT MISSING, PRODUCER `lemma31MovesTarget`. |
-| B4b support `SimplePointChartsTarget`, `DualPointChartsTarget`, `DoublePointChartsTarget` | OPEN, local. Reuse `B4AMeridian` and `B4AProof` on R3 via `R3CB4Charts` and `R3CB4Reduction`. MOVEDCORES ACTUAL INPUT MISSING. |
-| B5 `towerNeighbourhoodTarget` | OPEN, deep geometric. Reuse B4's specified spine and `Nov18SmoothStageClosed`. MOVEDCORES ACTUAL INPUT MISSING. |
+| A9 `a9Target` | REFUTED, `A9X.not_r3_a9Target`, gate AcceptRow4A9NegativeCorner. The lead assigned canonical R3.2 geometry to A9. ROW3WHITNEYDUAL AND ROW3ALGEBRAICDUALOUTPUT ACTUAL WITNESSES MISSING. |
+| B4a `B4InitialConfigurationTarget` | PROVED, `b4InitialConfigurationTarget_holds`, `R3CB4Initial`. NON-VACUOUS carrier reads. VACUOUS PENDING ACTUAL A9 INPUT for the initializer. |
+| B4a `B4WeakWhitneyStepTarget` | OPEN, deep geometric. `R3CB4ClearedStep` runs the prepared passage and compact gluing. The protected disk, actual clearing and global regular endpoint are missing. |
+| B4a `lemma31MovesTarget` | OPEN, deep geometric. `lemma31MovesTarget_of_weakStep`, `R3CB4PositiveDescent`, reduces to the weak step. ACTUAL ROW3GEOMETRY AND ALGEBRAIC DUALS MISSING. |
+| B4b `geometricDualNegligibleTarget` | PROVED, `geometricDualNegligibleTarget_holds`, `R3CB4b`. VACUOUS PENDING ACTUAL POSITIVE-PORT MOVEDCORES, PRODUCER `lemma31MovesTarget`. |
+| B4b support `SimplePointChartsTarget`, `DualPointChartsTarget`, `DoublePointChartsTarget` | PROVED, `simplePointChartsTarget_holds`, `dualPointChartsTarget_holds`, `doublePointChartsTarget_holds`, `R3CB4b`. ACTUAL POSITIVE-PORT MOVEDCORES INPUT MISSING. |
+| B5 `B5MarkedNeighbourhoodTarget` | OPEN, deep geometric. `R3CB5LowerGerm`, `R3CB5SimultaneousPatches`, and `R3CB5StagePaste` supply the retained germ, signed patch family, and conditional exact paste. |
+| B5 `towerNeighbourhoodTarget` | OPEN, deep geometric. `towerNeighbourhoodTarget_of_collar` requires placement, smoothness and exterior collar. MOVEDCORES ACTUAL INPUT MISSING. |
 | B7a `subTowerTarget` | PROVED, `subTowerTarget_holds`, `R3CGraftInhabit.lean`, from `B7A.topologicalSubTower`. |
 | B7b `graftTarget` | OPEN, deep geometric. `actualUpper` is exact and spine-protected on `B7Theorem42Actual.actualPlacement`. ACTUAL CHILD REEMBEDDINGS NEED `theorem41Strong`, FULL GRAFT NEEDS `actualPlacementSmooth`. |
 | B7c `graftPi1Target` | OPEN, deep geometric. Reuse `B7ExteriorComparison.compressedChild_localNegligible` and `B7WholeExteriorRoof` on the actual root. GRAFT ACTUAL INPUT MISSING. Universal root-thinning compatibility needs review. |

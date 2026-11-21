@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PlanarArc.lean:29:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PlanarArc.lean:32:4: error: `fun_prop` was unable to prove `Continuous fun t => x + { re := t, im := c * t * (1 - t) } * (y - x)`
+
+Issues:
+  No theorems found for `Complex.mk` in order to prove `Continuous fun x0x1 => { re := x0x1.1, im := x0x1.2 }`
+  No theorems found for `Complex.mk` in order to prove `Continuous fun x => { re := x, im := c * x * (1 - x) }`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PlanarArc.lean:48:37: error: linarith failed to find a contradiction
+case h1
+x y : Plane
+hxy : x ≠ y
+F : Set Plane
+hF : F.Finite
+hx : x ∉ F
+hy : y ∉ F
+read : Plane → Plane := fun z => (z - x) / (y - x)
+bad : Plane → ℝ := fun z => (read z).im / ((read z).re * (1 - (read z).re))
+c : ℝ
+hc : c ∉ bad '' F
+h₀ : parabola x y c 0 = x
+h₁ : parabola x y c 1 = y
+hcont : Continuous (parabola x y c)
+p : Path x y := { toFun := fun t => parabola x y c ↑t, continuous_toFun := ⋯, source' := h₀, target' := h₁ }
+hcoord : ∀ (t : ↑unitInterval), read (p t) = { re := ↑t, im := c * ↑t * (1 - ↑t) }
+t : ↑unitInterval
+ht : p t ∈ F
+ht₀ : t ≠ 0
+ht₁ : t ≠ 1
+h : 1 - ↑t = 0
+a✝ : ↑t < ↑1
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4325232 secs=10 run=091-R3CB4PlanarArc

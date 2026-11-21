@@ -1,0 +1,85 @@
+import R3CB4WhitneyPassage
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology
+namespace Poincare4D.Row34R3.B4PassageModel
+open Thm51Rows34.R2 (FourSpace)
+open ReferenceWhitneyIsotopy
+open CoreReembedding.BoundaryWhitneyMove
+open CoreReembedding.SingularWhitneyMove (Patch Domain Space)
+open CoreReembedding.FiniteWhitneyCancellation (BoundaryData)
+
+def width : ℝ := 1/8
+
+theorem width_pos : 0 < width := by norm_num [width]
+
+def stationarySheet : Set FourSpace := {x | Complex.normSq x.1 = 1 ∧ x.2.re = 0}
+
+def movingSheet : C(↥(Patch width),FourSpace) :=
+  ⟨fun y => ((basePoint width_pos ⟨y.val,y.property.2⟩).val,
+      (normalPoint width_pos ⟨y.val,y.property.2⟩).val),
+    (continuous_subtype_val.comp ((continuous_basePoint width_pos).comp
+      (continuous_subtype_val.subtype_mk _))).prodMk
+    (continuous_subtype_val.comp ((continuous_normalPoint width_pos).comp
+      (continuous_subtype_val.subtype_mk _)))⟩
+
+/-- The reference Whitney data have a real moving sheet and stationary
+sheet, with both crossings in the open source patch. -/
+def boundaryData : BoundaryData stationarySheet movingSheet where
+  η := width
+  positive := width_pos
+  U := univ
+  open_U := isOpen_univ
+  contains_boundary := subset_univ _
+  disk := ⟨fun p => (p.val,0),continuous_subtype_val.prodMk continuous_const⟩
+  collar := ⟨fun p => (p.1.val.val,p.2.val),
+    (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)).prodMk
+      (continuous_subtype_val.comp continuous_snd)⟩
+  zero _ := rfl
+  stationary _ _ := Iff.rfl
+  interior _ h := (h (mem_univ _)).elim
+  patch := id
+  open_patch := (Homeomorph.refl _).isOpenEmbedding
+  moving _ := rfl
+
+def sourceCrossing (b : Bool) : ↥(Patch width) :=
+  ⟨whitneyPt 4 (if b then 1 else -1),by
+    constructor
+    · constructor
+      · simp [coordN,whitneyPt]
+      · intro j hj
+        dsimp [coordN]
+        split
+        · have hn : j ≠ 0 := by omega
+          simp [whitneyPt,hn]
+        · rfl
+    · refine ⟨?_,?_,?_⟩
+      · cases b <;> norm_num [coordN,whitneyPt,width]
+      · norm_num [coordN,whitneyPt,width]
+      · intro j hj
+        have hn : j ≠ 0 := by omega
+        simp only [coordN]
+        split <;> norm_num [whitneyPt,width,hn]⟩
+
+theorem crossing_ne : sourceCrossing false ≠ sourceCrossing true := by
+  intro h
+  have he := congrArg (fun x : ↥(Patch width) => x.val (0 : Fin 4)) h
+  norm_num [sourceCrossing,whitneyPt] at he
+
+theorem crossing_incidence (b : Bool) : movingSheet (sourceCrossing b) ∈ stationarySheet := by
+  cases b <;> norm_num [movingSheet,sourceCrossing,stationarySheet,whitneyPt,basePoint,
+    normalPoint,Complex.normSq_mk]
+
+/-- Exercise the exact passage on its two actual, distinct source crossings. -/
+theorem actual_two_crossing_passage :
+    ∃ (g : C(↥(Patch width),FourSpace)) (H : movingSheet.Homotopy g) (C : Set ↥(Patch width)),
+      IsCompact C ∧ (∀ t z, z ∉ C → H (t,z) = movingSheet z) ∧
+      (∀ b, movingSheet (sourceCrossing b) ∈ stationarySheet) ∧
+      ∀ z, g z ∉ stationarySheet := by
+  obtain ⟨g,H,C,hC,_,hfix,hread⟩ := weak_passage_exact_incidence boundaryData
+  refine ⟨g,H,C,hC,hfix,crossing_incidence,fun z hz => ?_⟩
+  have h := (hread z (g z) hz).mp rfl
+  exact h.1 ⟨z,rfl⟩
+
+end Poincare4D.Row34R3.B4PassageModel

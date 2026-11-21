@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:42:42: error: Application type mismatch: The argument
+  GlobalPlumbingCore.injective_localAxis (s k) b h₂
+has type
+  inClosed u = inClosed v
+but is expected to have type
+  u = v
+in the application
+  congrArg Subtype.val (GlobalPlumbingCore.injective_localAxis (s k) b h₂)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:81:39: error: unsolved goals
+g : C(↑KinkOpenDisk, Plane)
+hg : Injective ⇑g
+f : Plane → Plane := fun z => if hz : z ∈ KinkOpenDisk then g ⟨z, hz⟩ else 0
+z : ↑KinkOpenDisk
+⊢ 4⁻¹ ≤ ‖↑z‖ → g z = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:84:39: error: Type mismatch: After simplification, term
+  he
+ has type
+  (if h : ‖x‖ < 4⁻¹ then g ⟨x, ⋯⟩ else 0) = if h : ‖y‖ < 4⁻¹ then g ⟨y, ⋯⟩ else 0
+but is expected to have type
+  g ?m.78 = g ?m.79
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:88:20: error: unsolved goals
+g : C(↑KinkOpenDisk, Plane)
+hg : Injective ⇑g
+f : Plane → Plane := fun z => if hz : z ∈ KinkOpenDisk then g ⟨z, hz⟩ else 0
+hcont : ContinuousOn f KinkOpenDisk
+hinj : InjOn f KinkOpenDisk
+z : Plane
+hz : z ∈ KinkOpenDisk
+⊢ 4⁻¹ ≤ ‖z‖ → g ⟨z, hz⟩ = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:90:30: error: unsolved goals
+g : C(↑KinkOpenDisk, Plane)
+hg : Injective ⇑g
+f : Plane → Plane := fun z => if hz : z ∈ KinkOpenDisk then g ⟨z, hz⟩ else 0
+hcont : ContinuousOn f KinkOpenDisk
+hinj : InjOn f KinkOpenDisk
+z : ↑KinkOpenDisk
+⊢ 4⁻¹ ≤ ‖↑z‖ → 0 = g z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:81:50: warning: This simp argument is unused:
+  z.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:88:31: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:90:41: warning: This simp argument is unused:
+  z.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:106:64: error(lean.unknownIdentifier): Unknown constant `Set.range_comp.symm`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4InitialCrossings.lean:105:48: error: unsolved goals
+Q : LevelTree
+E : Row3Geometry Q
+a : PortIndex Q 1
+k : Fin (childCount Q 1 a)
+hinj : Injective ⇑(E.core a)
+f : Plane → ↑(Stage Q 2) := Subtype.val ∘ ⇑(E.core a)
+he : IsEmbedding f
+h : Plane ≃ₜ ↑(range f) := he.toHomeomorph
+b : Bool
+z : ↑KinkOpenDisk
+⊢ (initialKinkDisk Q a k b) z ∈ range f
+
+exit=1 killed=None peak_rss_kb=4475360 secs=15 run=108-R3CB4InitialCrossings

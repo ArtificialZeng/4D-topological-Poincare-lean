@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4CoreBoundary.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoreFramedTubeBridge.explicitAttachMap (Q.sign d ((Q.children d) w).fst) (fun x => Q.kinkCount (d + 1) w)
+      ((Q.children d) w).snd)
+    z
+in the target expression
+  p ∈ FiniteKinkBoundary.boundarySet (Q.sign d ((Q.children d) w).fst)
+
+case left
+Q : LevelTree
+d : ℕ
+w : Vertex Q (d + 1)
+q : Block (Q.sign (d + 1) w)
+p : Block (Q.sign d ((Q.children d) w).fst)
+h : (nodeBlock Q d ((Q.children d) w).fst) p = (nodeBlock Q (d + 1) w) q
+z : FiniteKinkPorts.OuterTorus (Q.kinkCount (d + 1) w)
+hp :
+  p =
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign d ((Q.children d) w).fst) (fun x => Q.kinkCount (d + 1) w)
+        ((Q.children d) w).snd)
+      z
+hq : q = FiniteCorrectedOuterMark.correctedMark (Q.sign (d + 1) w) z
+⊢ p ∈ FiniteKinkBoundary.boundarySet (Q.sign d ((Q.children d) w).fst)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4CoreBoundary.lean:85:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteCorrectedOuterMark.correctedMark (Q.sign (d + 1) w) z
+in the target expression
+  q ∈ FiniteKinkBoundary.boundarySet (Q.sign (d + 1) w)
+
+case right
+Q : LevelTree
+d : ℕ
+w : Vertex Q (d + 1)
+q : Block (Q.sign (d + 1) w)
+p : Block (Q.sign d ((Q.children d) w).fst)
+h : (nodeBlock Q d ((Q.children d) w).fst) p = (nodeBlock Q (d + 1) w) q
+z : FiniteKinkPorts.OuterTorus (Q.kinkCount (d + 1) w)
+hp :
+  p =
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign d ((Q.children d) w).fst) (fun x => Q.kinkCount (d + 1) w)
+        ((Q.children d) w).snd)
+      z
+hq : q = FiniteCorrectedOuterMark.correctedMark (Q.sign (d + 1) w) z
+⊢ q ∈ FiniteKinkBoundary.boundarySet (Q.sign (d + 1) w)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4CoreBoundary.lean:115:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 2
+  b - f ≤ 1
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≥ 0
+  a - f ≥ 0
+where
+ a := ↑m
+ b := ↑d
+ c := ↑e
+ f := ↑↑⟨e, he✝⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4CoreBoundary.lean:116:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -2
+  b - f ≥ -1
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≥ 0
+  a - f ≥ 0
+where
+ a := ↑m
+ b := ↑d
+ c := ↑e
+ f := ↑↑⟨e, he✝⟩
+
+exit=1 killed=None peak_rss_kb=4406496 secs=8 run=083-R3CB4CoreBoundary

@@ -83,3 +83,17 @@
 23:09:04 UTC — R3CAudit2 (exit 1)
 23:24:54 UTC — R3CAudit2 (exit 0)
 23:25:27 UTC — continuation 2 handoff and source-bound receipt check (exit 0)
+23:27:55 UTC — continuation 3 started; COMMON_R16 checked (exit 0)
+23:31:48 UTC — R3CB4CoreBoundary (exit 1)
+23:33:26 UTC — R3CB4CoreBoundary (exit 0)
+23:39:39 CORE-READ/T1 R3CB4CoreBoundary, R3CB4ExtendedCore, R3CB4Initial official exit 0.
+23:41:53 T2: R3CB4WhitneyDisk exact marked continuous disk, official exit 0.
+23:53:53 T2: R3CB4PlanarArc, R3CB4SourceArcs and R3CB4WhitneyPassage official exit 0.
+00:12:14 T2: exact controlled passage, Euclidean regularization, and occupied two-crossing model official exit 0.
+00:12:14 T3: actual kink axes, positive original counts, birth-only descent and pinned conditional B4b application official exit 0.
+00:29:31 T4: R3CB5LowerGerm, R3CB5SimultaneousPatches, R3CB5MarkedRead, R3CB5StagePaste official exit 0; coincident-point model official exit 0.
+00:36:17 R3.2 support windows R3CB4SmoothingWindows official exit 0.
+00:39:15 R3CB4WholeTrack and R3CB5RootContact official exit 0.
+00:46:20 R3CAudit3-002 official exit 0, 308 owned declarations and 93450 closure constants.
+00:46:58 NON-VACUOUS two-port exact separation, R3CB4TwoPortRead-001 official exit 0.
+00:53:51 R3CAudit3-003 official exit 0, 318 owned, 93460 closure constants. Both freezes and all 22 receipt-bound modules verified.
