@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CReflectedRegularLevel.lean:100:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.I3C.choose_reflected_disk_center`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CReflectedRegularLevel.lean:121:16: error(lean.invalidField): Invalid field `preimage_mem_nhds`: The environment does not contain `Function.preimage_mem_nhds`, so it is not possible to project the field `preimage_mem_nhds` from an expression
+  hT
+of type
+  ?m.209 ∈ 𝓝 ((f ∘ recenterDisk a) 0) → ?m.209 ∈ map (f ∘ recenterDisk a) (𝓝[closedBall 0 1] 0)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CReflectedRegularLevel.lean:111:49: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+f : E → ℝ
+c : ℝ
+hf : ContinuousOn f (closedBall 0 1)
+a : E
+ha : ‖a‖ < 1 / 2
+hOut : f a ≠ c
+hF : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] (f ∘ reflectedDisk a)
+hCl : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {z | f (reflectedDisk a z) = c}
+hT : ContinuousWithinAt (f ∘ recenterDisk a) (closedBall 0 1) 0
+hAt : (f ∘ recenterDisk a) 0 ∈ {c}ᶜ
+⊢ IsCompact {z | f (reflectedDisk a z) = c}
+
+exit=1 killed=None peak_rss_kb=4391312 secs=16 run=034-I3CReflectedRegularLevel

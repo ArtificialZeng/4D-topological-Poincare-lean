@@ -1,0 +1,164 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CActualContourArcs.lean:43:36: error: Application type mismatch: The argument
+  actual_contour_tangential_derivative M hf
+has type
+  ‖?m.470‖ = 1 →
+    (N.ρ ∘ G.read) ?m.470 = N.c → ∃ v, inner ℝ ?m.470 v = 0 ∧ (fderivWithin ℝ (N.ρ ∘ G.read) cutDisk ?m.470) v ≠ 0
+but is expected to have type
+  ∀ (x : Disk 2), ‖x‖ = 1 → f x = N.c → ∃ v, inner ℝ x v = 0 ∧ (fderivWithin ℝ f (closedBall 0 1) x) v ≠ 0
+in the application
+  @reflected_level_regular (Disk 2) (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.innerProductSpace fun x => ℝ) ?m.457 f
+    N.c hf hInt (actual_contour_tangential_derivative M hf)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CActualContourArcs.lean:77:38: error: invalid `▸` notation, expected result type of cast is 
+  f (φ w) = N.c
+however, the equality 
+  Eq.symm he
+of type 
+  z = reflectedDisk a w
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CActualContourArcs.lean:94:49: error(lean.invalidField): Invalid field `image_univ`: The environment does not contain `Function.image_univ`, so it is not possible to project the field `image_univ` from an expression
+  Homeomorph.surjective kH
+of type `∀ (b : ↑Z), ∃ a, kH a = b`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CActualContourArcs.lean:110:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reflectedDisk a (β 0)
+in the target expression
+  φ (β 0) ∈ cutCircle
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+B V : Set ↑(W U)
+Q : DGP.AdmittedDisk N B V (Disk 2)
+G : DGP.RelativeDiskResult Q
+M : ExchangeBoundaryMark N s G.read
+p : Disk 2
+hp : p ∈ diskFrontierPreimage N G.read
+hSphere : p ∈ cutCircle
+f : Disk 2 → ℝ := N.ρ ∘ G.read
+hf : ContDiffOn ℝ ∞ f cutDisk
+hInt : ∀ z ∈ cutBall, f z = N.c → fderiv ℝ f z ≠ 0
+a : Disk 2
+ha : ‖a‖ < 1 / 2
+hCenter : f a ≠ N.c
+φ : Disk 2 → Disk 2 := reflectedDisk a
+g : Disk 2 → ℝ := f ∘ φ
+hg : ContDiff ℝ ∞ g
+hReg : ∀ (z : Disk 2), g z = N.c → fderiv ℝ g z ≠ 0
+hRad : ∀ (z : Disk 2), ‖z‖ = 1 → g z = N.c → (fderiv ℝ g z) z = 0
+F : Set (Disk 2) := {z | g z = N.c}
+hF : IsCompact F
+Z : Set (Disk 2) := diskFrontierPreimage N G.read
+Y : Set (Disk 2) := F ∩ cutDisk
+hPD : φ p = p
+hpF : p ∈ F
+hpY : p ∈ Y
+γ : ℝ → Disk 2
+hγ : ContDiff ℝ ∞ γ
+hPer : Periodic γ 1
+hInj : ∀ (a : ℝ), InjOn γ (Ico a (a + 1))
+hRange : range γ = connectedComponentIn {x | g x = N.c} p
+hTrans : ∀ (t : ℝ), ‖γ t‖ = 1 → deriv (fun s => ‖γ s‖ ^ 2) t ≠ 0
+hpR : p ∈ range γ
+β : ↑unitInterval → Disk 2
+hβ : IsEmbedding β
+hβR : range β = connectedComponentIn (range γ ∩ cutDisk) p
+hβ0 : β 0 ∈ cutCircle
+hβ1 : β 1 ∈ cutCircle
+hβin : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → β t ∈ cutBall
+hComp : connectedComponentIn (range γ ∩ cutDisk) p = connectedComponentIn Y p
+hYMap : MapsTo φ Y Z
+hBij : BijOn φ Y Z
+k : ↑Y → ↑Z := fun z => ⟨φ ↑z, ⋯⟩
+hK : Continuous k
+hKi : Injective k
+hKs : Surjective k
+x✝ : CompactSpace ↑Y := isCompact_iff_compactSpace.mp (IsCompact.inter_right hF isClosed_closedBall)
+kE : ↑Y ≃ ↑Z := Equiv.ofBijective k ⋯
+kH : ↑Y ≃ₜ ↑Z := ⋯.homeoOfEquivCompactToT2
+pY : ↑Y := ⟨p, hpY⟩
+hKp : kH pY = ⟨p, hp⟩
+hC : φ '' connectedComponentIn Y p = connectedComponentIn Z p
+α : ↑unitInterval → Disk 2 := φ ∘ β
+hαC : range α = connectedComponentIn Z p
+hβD : ∀ (t : ↑unitInterval), β t ∈ cutDisk
+hαi : Injective α
+⊢ φ (β 0) ∈ cutCircle
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CActualContourArcs.lean:113:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reflectedDisk a (β 1)
+in the target expression
+  φ (β 1) ∈ cutCircle
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+B V : Set ↑(W U)
+Q : DGP.AdmittedDisk N B V (Disk 2)
+G : DGP.RelativeDiskResult Q
+M : ExchangeBoundaryMark N s G.read
+p : Disk 2
+hp : p ∈ diskFrontierPreimage N G.read
+hSphere : p ∈ cutCircle
+f : Disk 2 → ℝ := N.ρ ∘ G.read
+hf : ContDiffOn ℝ ∞ f cutDisk
+hInt : ∀ z ∈ cutBall, f z = N.c → fderiv ℝ f z ≠ 0
+a : Disk 2
+ha : ‖a‖ < 1 / 2
+hCenter : f a ≠ N.c
+φ : Disk 2 → Disk 2 := reflectedDisk a
+g : Disk 2 → ℝ := f ∘ φ
+hg : ContDiff ℝ ∞ g
+hReg : ∀ (z : Disk 2), g z = N.c → fderiv ℝ g z ≠ 0
+hRad : ∀ (z : Disk 2), ‖z‖ = 1 → g z = N.c → (fderiv ℝ g z) z = 0
+F : Set (Disk 2) := {z | g z = N.c}
+hF : IsCompact F
+Z : Set (Disk 2) := diskFrontierPreimage N G.read
+Y : Set (Disk 2) := F ∩ cutDisk
+hPD : φ p = p
+hpF : p ∈ F
+hpY : p ∈ Y
+γ : ℝ → Disk 2
+hγ : ContDiff ℝ ∞ γ
+hPer : Periodic γ 1
+hInj : ∀ (a : ℝ), InjOn γ (Ico a (a + 1))
+hRange : range γ = connectedComponentIn {x | g x = N.c} p
+hTrans : ∀ (t : ℝ), ‖γ t‖ = 1 → deriv (fun s => ‖γ s‖ ^ 2) t ≠ 0
+hpR : p ∈ range γ
+β : ↑unitInterval → Disk 2
+hβ : IsEmbedding β
+hβR : range β = connectedComponentIn (range γ ∩ cutDisk) p
+hβ0 : β 0 ∈ cutCircle
+hβ1 : β 1 ∈ cutCircle
+hβin : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → β t ∈ cutBall
+hComp : connectedComponentIn (range γ ∩ cutDisk) p = connectedComponentIn Y p
+hYMap : MapsTo φ Y Z
+hBij : BijOn φ Y Z
+k : ↑Y → ↑Z := fun z => ⟨φ ↑z, ⋯⟩
+hK : Continuous k
+hKi : Injective k
+hKs : Surjective k
+x✝ : CompactSpace ↑Y := isCompact_iff_compactSpace.mp (IsCompact.inter_right hF isClosed_closedBall)
+kE : ↑Y ≃ ↑Z := Equiv.ofBijective k ⋯
+kH : ↑Y ≃ₜ ↑Z := ⋯.homeoOfEquivCompactToT2
+pY : ↑Y := ⟨p, hpY⟩
+hKp : kH pY = ⟨p, hp⟩
+hC : φ '' connectedComponentIn Y p = connectedComponentIn Z p
+α : ↑unitInterval → Disk 2 := φ ∘ β
+hαC : range α = connectedComponentIn Z p
+hβD : ∀ (t : ↑unitInterval), β t ∈ cutDisk
+hαi : Injective α
+⊢ φ (β 1) ∈ cutCircle
+
+exit=1 killed=None peak_rss_kb=4380768 secs=9 run=043-I3CActualContourArcs

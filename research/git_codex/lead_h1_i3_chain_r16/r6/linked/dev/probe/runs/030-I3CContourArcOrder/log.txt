@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CContourArcOrder.lean:35:32: error(lean.unknownIdentifier): Unknown constant `unitInterval.symm_symm.injective`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CContourArcOrder.lean:37:33: error(lean.unknownIdentifier): Unknown constant `unitInterval.symm_symm.surjective`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CContourArcOrder.lean:86:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (N.ρ ∘ (E.disk i).read) (actualUpperEdge u)
+in the target expression
+  actualUpperEdge u ∈ N.ρ ∘ (E.disk i).read ⁻¹' {N.c}
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+B : Set ↑(W U)
+E : ExchangeGeometry B N
+i : Fin E.presentation.count
+k : ℕ
+hk : 0 < k
+C : Fin k → UpperCutArc actualUpperEdge
+hSep : Pairwise fun j l => Disjoint (range ⇑(C j).curve) (range ⇑(C l).curve)
+hCover : ⋃ j, range ⇑(C j).curve = diskFrontierPreimage N (E.disk i).read
+j : Fin k
+R : Set (Disk 2)
+hR : IsCompact R
+hRD : R ⊆ cutDisk
+hFr : frontier R = range ⇑(C j).curve ∪ (C j).wall
+hIn : Disjoint (interior R) (⋃ j, range ⇑(C j).curve)
+hWall : ∀ t ∈ Ioo (C j).left (C j).right, actualUpperEdge t ∉ ⋃ j, range ⇑(C j).curve
+M : ExchangeBoundaryMark N (E.presentation.mark i).side (E.disk i).read := E.boundary i
+D : UpperCutArc actualUpperEdge := C j
+hsub : Icc ↑D.left ↑D.right ⊆ Icc 0 1
+edge : ↑(Icc ↑D.left ↑D.right) → Disk 2 := fun t => actualUpperEdge ⟨↑t, ⋯⟩
+he0 : edge ⟨↑D.left, ⋯⟩ = actualUpperEdge D.left
+he1 : edge ⟨↑D.right, ⋯⟩ = actualUpperEdge D.right
+hRange : range edge = D.wall
+hCurveLevel : ∀ (t : ↑unitInterval), D.curve t ∈ diskFrontierPreimage N (E.disk i).read
+haLevel : N.ρ (M.upper ↑D.left) = N.c
+hdLevel : N.ρ (M.upper ↑D.right) = N.c
+t : ℝ
+ht : t ∈ Ioo ↑D.left ↑D.right
+he : N.ρ ((E.boundary i).upper t) = N.c
+u : ↑unitInterval := ⟨t, ⋯⟩
+⊢ actualUpperEdge u ∈ N.ρ ∘ (E.disk i).read ⁻¹' {N.c}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/linked/dev/probe/I3CContourArcOrder.lean:91:44: error: Application type mismatch: The argument
+  actualUpperEdge_embedded.injective h
+has type
+  ⟨↑x, ⋯⟩ = ⟨↑y, ⋯⟩
+but is expected to have type
+  x = y
+in the application
+  congrArg Subtype.val (actualUpperEdge_embedded.injective h)
+
+exit=1 killed=None peak_rss_kb=4367552 secs=39 run=030-I3CContourArcOrder
