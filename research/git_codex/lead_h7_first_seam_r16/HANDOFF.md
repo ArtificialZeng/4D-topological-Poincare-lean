@@ -1,5 +1,65 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 8, exchange and the six H6–H7 leaves
+
+**Open universal H6–H7 leaves 6 → 6.** The exact residuals and
+non-vacuity statuses are in `LEAVES_H67.md`. The named conditional
+assembly is `Poincare4D.H67.R3.h67At_of_exchange_leaves`. Active
+transfer on an exact Master R3 certificate is vacuous.
+
+- **T1.** `live_active_empty` applies the accepted reflected-middle
+  IDENT argument directly to `H345CertificateR3` and
+  `H345.R3.h3b_of_export`. Every B three-handle index and B tower
+  is empty, so `live_carrier_eq_preChunk` forces identity of carriers.
+  `exchangeFamily_of_h56` chooses to retain the entire marked triad.
+  With that choice, `marked_exchangeFamily_iff` pinpoints the exact
+  open topological certificate and handle chart read. The generic
+  `exchangeChunk_of_collar_and_charts` builds the genuine closed
+  subtraction and successor addition and preserves the literal side
+  chart when `SideRetentionLeaf` holds. The crossing chart and the
+  live delta determine the matching, kept point and transversality.
+  `movedXThree_ne_removed` separates the surviving honest X rows from
+  the transferred B traces.
+- **T2.** `raw_inter_of_adjacent` identifies the common raw frontier.
+  On the constructed family `exchangeIncidence_iff_window_marks`
+  leaves `SharedCutUpperLeaf` and `MovingPieceIncidenceLeaf` once
+  the windows are consecutive. The full-dimensional transfer
+  counterexample with a duplicated even chart proves that the
+  carrier equations, products, cover and local finiteness alone
+  permit illegal off-side overlap.
+- **T3.** `exchangeCover_iff_collar` and
+  `exchangeLocallyFinite_iff_moving` use the existing R2
+  cover and local-finiteness reductions. The H2 R3 readouts on its
+  verified layout are `preExchangeCover_iff_H2R3` and
+  `preExchangeLocallyFinite_iff_H2R3`. The H2 consecutive windows
+  cover before the push. Raw tails and canonical cores escape
+  locally. The named residuals are the collar fill and the escape of
+  moved collar points and placed slabs.
+- **T4.** `rootedPasting` and `rootedRemainder` produce physical
+  roots, bottom cover and backward ownership from the exact endpoint
+  inputs. Same even-chart uniqueness is proved.
+  `seamPasting_of_physical` uses the cylinder height at even
+  endpoints for the incoming clocks. `endpoint_owners_of_frontier`
+  supplies off-side continuations where the endpoints have the
+  specified ambient frontier read. The narrowed construction is
+  inhabited on the certified three-chunk component model. It has
+  both populated seams and no shared sides.
+
+Carry the generic compact transfer constructor to R4 with the
+accepted selected IDENT and post-B belt data. The six residual
+geometry obligations stay with the same anchor and chosen charts.
+This packet uses the accepted R2 H5 read.
+
+
+**Verification.** All 23 H67 source modules have official exit-0
+receipts, with matching source, snapshot, object and environment
+hashes. `H67AuditR3` checked 341 owned declarations and a closure of
+73,803 declarations. Its live assembly closure has 73,022 declarations.
+The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The source freeze is `H67_FREEZE_R3.sha256`. The independent
+ownership probe checked all 341 declarations including the audit
+module and found no prohibited declaration flags.
+
 ## Continuation 7, master frame R3
 
 **The exact H9 reduction compiles on the new contracts. The shared
