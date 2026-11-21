@@ -1,5 +1,67 @@
 # LEAD-R16-H7-SEAM handoff
 
+## Continuation 7, master frame R3
+
+**The exact H9 reduction compiles on the new contracts. The shared
+active-frame witness remains open. The original plus-belt source
+still has the trapped-orbit obstruction on the R2 H5 type.**
+
+- **T1.** The consumer walk has no COMPARE read at the H9 root or in
+  H3b. The former requirement was in the old middle constructor. The
+  R3 certificate and export drop it. The H2-side local survival note
+  uses one named filtration and `(previous ∪ range e, previous)`.
+  See `CHANGES_MASTER_R3.md` and `STATEMENT_FREEZE_MASTER_R3.sha256`.
+  The old even-flip refutation compiles in `H7SReviewR3`. The new
+  `H7SStatementsR3` flips odd charts and reads upper/upper on raw
+  off-side overlaps. Both model seams and block charts compile.
+  `even_preChunk_side_lower_subset_bottom` reads the revised condition
+  through the preserved side chart of the actual R2 live port.
+- **T1, remaining hunt items.** Plus-only support is gone. Raw B hits
+  and unmatched minus hits read the plus, minus and Casson support
+  union. The compiled ambient move uses its minus region outside a
+  nonempty plus region. The plus source itself is still unmoved.
+  `h5Read_empty_of_forward_trapped_plus` and its backward and odd-B
+  variants compile on `H345.R2.H5Read`. The root takes
+  `LabelsAdmissible labels` as an abstract input pending the accepted
+  `Poincare4D.H2F.LabelsAdmissible`.
+- **T2.** The root is `Poincare4D.H345.poincare_of_all_named_leaves_R3`
+  in `H345LeavesR3`. It consumes the four named anchored contracts
+  and the labels premise and concludes `Section10Skeleton.H9Target`
+  via cancellation, the R3 orientation consumer and the own product.
+- **T3.** `H345SanityR3` fixes one seed, chosen output, actual layout,
+  active Whitney-pair family, and one exchange family with three
+  occupied chunks. `jointActiveModel_trapped_plus_empty` proves
+  emptiness on the branch with `ForwardTrappedPlus`. This trigger
+  requires a complete orbit of one original plus source, height
+  continuity at its limiting point, and separation of that limiting
+  height from the target level. Active post-Casson intersections
+  do not supply those assertions as fields. The three-chunk H67
+  example has a compact cap, so `threeChunk_component_has_no_seed`
+  rules out using it as the entire active model. The generic
+  `no_cover_of_eventually_empty` rules out finite populated support
+  on any anchor, and `jointActiveModel_populated_unbounded` states the
+  resulting necessary condition for the full shared witness.
+- **T4.** `MASTER_R3.md` gives the 3/20/17/6 open work groups, the
+  pending labels premise, and the concrete witnesses to pin before
+  splitting geometry across workers. `H345AuditR3` checks the R3
+  root and constructors and the actual dependencies of the refutations.
+
+**Lead decision.** The trapped plus point still comes from the unmoved
+ascending sphere and the original flow. Choose a post-B source and
+compatible transport for that belt, or obtain a producer excluding
+the trap on the selected source. The shared model also needs a
+canonical `H2Read` on a compatible seed with an active B tower.
+
+
+**Verification.** All 12 latest R3 build receipts have exit 0 and
+matching source and object hashes. The throwing audit checked 238
+owned proof declarations, a closure of 118,704 declarations, and an
+H9 closure of 96,628. The only axioms are `propext`,
+`Classical.choice` and `Quot.sound`. The complete source freeze is
+`H345_FREEZE_R3.sha256`. The independent environment probe checked all
+12 modules and found no owned unsafe, partial, implemented-by or
+`_unsafe_rec` declarations.
+
 ## Continuation 6, master frame R2
 
 **The H5 migration compiles. The full active-frame model is provably empty
