@@ -1,0 +1,16 @@
+Poincare4D.H1.Handle.I4C.exists_anchored_r23_realization {M : Type} [TopologicalSpace M] [T2Space M]
+  [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M) :
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        Poincare4D.H1.Handle.H1F.InitialExhaustionMeetsSides R ∧
+          Poincare4D.H1.Handle.stagesMeetFrontier R ∧
+            (Poincare4D.H1.Handle.i3GeometryW R →
+              Poincare4D.H1.Handle.I4C.I4Stage1ArchFree R →
+                Poincare4D.H1.Handle.I4C.I4BandRelPi1Leaf R →
+                  Poincare4D.H1.Handle.I4C.I4Stage2ArchFreeR23 R →
+                    Poincare4D.H1.Handle.i5GeometryW R → Poincare4D.H1.H1Target R)
+
+exit=0 killed=None peak_rss_kb=4370816 secs=20 run=001-I4SImport

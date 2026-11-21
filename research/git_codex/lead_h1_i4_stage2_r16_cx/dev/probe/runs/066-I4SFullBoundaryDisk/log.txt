@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SFullBoundaryDisk.lean:89:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (y : ↑(minusBoundary n X)),
+    (turn.map ⋯).cast he he = γ → integralLoopHomologyClass (turn.map ⋯) = integralLoopHomologyClass γ
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+inst✝ : PathConnectedSpace ↑(minusBoundary n X)
+hInv : InvUpTo 3 n X
+p : ↑(tailMinusSide n X)
+a : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ((sideInMinus n X) p) ((sideInMinus n X) p)
+hγ : integralLoopHomologyClass γ = (integralRelativeConnecting 1 (minusBoundary n X)) a
+H : (γ.map ⋯).Homotopy (Path.refl ↑p)
+A : Set ↑X := minusBoundary n X
+i : C(↑A, ↑X) := singularSubspaceInclusion A
+g : C(CollarCircle, ↑(minusBoundary n X))
+hg : ∀ (t : ↑I), g (collarTurn t) = γ t
+J :
+  (i.comp g).Homotopy
+    (ContinuousMap.const CollarCircle ((singularSubspaceInclusion (minusBoundary n X)) ((sideInMinus n X) p)))
+h✝ : ∀ (s t : ↑I), J (s, collarTurn t) = H (s, t)
+E : C(CollarCircle, ↑CollarSphere) := { toFun := ⇑collarCircleToSphere, continuous_toFun := ⋯ }
+E' : C(↑CollarSphere, CollarCircle) := { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ }
+gS : C(↑CollarSphere, ↑(minusBoundary n X)) := g.comp E'
+f : C(DGP.DiskDomain (Disk 2), ↑X)
+hfS : ∀ (q : ↑CollarSphere), f ⟨↑q, ⋯⟩ = ((i.comp g).comp E') q
+hf : MapsTo (⇑f) unitDiskBoundary A :=
+  fun z hz =>
+    have h := hfS ⟨↑z, hz⟩;
+    id (fun h => Eq.mpr (id (congrArg (fun _a => _a ∈ A) h)) (gS ⟨↑z, hz⟩).property) h
+b : C(↑CollarSphere, ↑unitDiskBoundary) := { toFun := fun z => ⟨sphereIntoDisk z, ⋯⟩, continuous_toFun := ⋯ }
+turn : Path (E (collarTurn 0)) (E (collarTurn 0)) := collarTurnLoop.map ⋯
+c : ↑(integralRelativeHomology 2 cxDiskTwoBoundary)
+hc :
+  (integralRelativeConnecting 1 cxDiskTwoBoundary) c =
+    (integralSingularHomologyMap 1 { toFun := fun z => ⟨⟨↑z, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ })
+      (integralLoopHomologyClass turn)
+hc' :
+  (integralRelativeConnecting 1 unitDiskBoundary) c = (integralSingularHomologyMap 1 b) (integralLoopHomologyClass turn)
+hRes : (singularPairRestriction f hf).comp b = gS
+hcon :
+  (integralSingularHomologyMap 1 (singularPairRestriction f hf))
+      ((integralSingularHomologyMap 1 b) (integralLoopHomologyClass turn)) =
+    (integralRelativeConnecting 1 A) ((integralRelativeHomologyMap 2 f hf) c)
+h1 :
+  integralLoopHomologyClass (turn.map ⋯) =
+    (integralSingularHomologyMap 1 (singularPairRestriction f hf))
+      ((integralSingularHomologyMap 1 b) (integralLoopHomologyClass turn))
+hloop : (turn.map ⋯).cast ⋯ ⋯ = γ
+x : ↑(minusBoundary n X) := gS (E (collarTurn 0))
+he : (sideInMinus n X) p = x
+⊢ (turn.map ⋯).cast he he = γ → integralLoopHomologyClass (turn.map ⋯) = integralLoopHomologyClass γ
+
+exit=1 killed=None peak_rss_kb=4394736 secs=69 run=066-I4SFullBoundaryDisk

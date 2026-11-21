@@ -1,0 +1,64 @@
+ng F']
+  [NormedAlgebra 𝕜 F'] {p q : M → F'} {p' q' : TangentSpace I z →L[𝕜] F'} (hp : HasMFDerivAt% p z p')
+  (hq : HasMFDerivAt% q z q') : HasMFDerivAt% (p * q) z (p z • q' + q z • p')
+mfderiv_const.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {x : M} {c : M'} : (mfderiv% fun x => c) x = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `mfderivWithin_mul`
+LocallyPathConnectedSpace.{u_4} (X : Type u_4) [TopologicalSpace X] : Prop
+connectedComponent_eq_iff_joined.{u_1} {X : Type u_1} [TopologicalSpace X] [LocallyPathConnectedSpace X] (x y : X) :
+  connectedComponent x = connectedComponent y ↔ Joined x y
+IsClopen.preimage.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set Y}
+  (h : IsClopen s) {f : X → Y} (hf : Continuous f) : IsClopen (f ⁻¹' s)
+CompactExhaustion.mem_find.{u_1} {X : Type u_1} [TopologicalSpace X] (K : CompactExhaustion X) (x : X) :
+  x ∈ K (K.find x)
+Poincare4D.H1.Handle.improveTarget_two_of_W {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) (h : handleNeatTargetR2 U Mode.attach)
+  (hG : i3GeometryW R) : improveTarget R 2
+Poincare4D.H1.Handle.H1I2.neat_locallyPathConnected {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  {X : Set ↑(Section10Skeleton.W U)} (N : NeatFrontier U X) : LocallyPathConnectedSpace ↑X
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `H1I2.neat_minus_side_locallyPathConnected`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `H1I2.neatSide_locallyPathConnected`
+Poincare4D.H1.Handle.I3C.actual_compactRelativeCover {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) (h : ℕ) {X : Set ↑(Section10Skeleton.W U)}
+  (N : NeatFrontier U X) :
+  Nonempty (I3C.CompactRelativeCover (↑X) (I3C.deepOpen R h X)ᶜ (I3C.highOpen R h X) (I3C.deepOpen R h X))
+Poincare4D.H1.originalNeat {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U) (k : ℕ) : NeatFrontier U (originalTail R k)
+Set.Finite.to_subtype.{u} {α : Type u} {s : Set α} (h : s.Finite) : Finite ↑s
+isClopen_connectedComponent.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {x : α} :
+  IsClopen (connectedComponent x)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:28:7: error(lean.unknownIdentifier): Unknown constant `ConnectedComponents.isOpen_singleton`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:29:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.finite_connectedComponents`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/dev/probe/I4SApi.lean:30:7: error(lean.unknownIdentifier): Unknown constant `Finite.of_compact_of_discrete`
+Path.Homotopic.map.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {x₀ x₁ : X}
+  {p q : Path x₀ x₁} (h : p.Homotopic q) (f : C(X, Y)) : (p.map ⋯).Homotopic (q.map ⋯)
+ContinuousMap.Homotopy.compContinuousMap.{u, v, w} {X : Type u} {Y : Type v} {Z : Type w} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] {g₀ g₁ : C(Y, Z)} (G : g₀.Homotopy g₁) (f : C(X, Y)) :
+  (g₀.comp f).Homotopy (g₁.comp f)
+ContinuousMap.Homotopy.comp.{u, v, w} {X : Type u} {Y : Type v} {Z : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f₀ f₁ : C(X, Y)} {g₀ g₁ : C(Y, Z)} (G : g₀.Homotopy g₁) (F : f₀.Homotopy f₁) :
+  (g₀.comp f₀).Homotopy (g₁.comp f₁)
+ContinuousMap.Homotopy.cast.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {f₀ f₁ g₀ g₁ : C(X, Y)} (F : f₀.Homotopy f₁) (h₀ : f₀ = g₀) (h₁ : f₁ = g₁) : g₀.Homotopy g₁
+ContinuousMap.HomotopyRel.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y))
+  (S : Set X) : Type (max u v)
+Subgroup.closure_induction.{u_1} {G : Type u_1} [Group G] {k : Set G} {p : (g : G) → g ∈ Subgroup.closure k → Prop}
+  (mem : ∀ (x : G) (hx : x ∈ k), p x ⋯) (one : p 1 ⋯)
+  (mul : ∀ (x y : G) (hx : x ∈ Subgroup.closure k) (hy : y ∈ Subgroup.closure k), p x hx → p y hy → p (x * y) ⋯)
+  (inv : ∀ (x : G) (hx : x ∈ Subgroup.closure k), p x hx → p x⁻¹ ⋯) {x : G} (hx : x ∈ Subgroup.closure k) : p x hx
+Subgroup.closure_induction_left.{u_2} {G : Type u_2} [Group G] {s : Set G} {p : (x : G) → x ∈ Subgroup.closure s → Prop}
+  (one : p 1 ⋯) (mul_left : ∀ (x : G) (hx : x ∈ s) (y : G) (hy : y ∈ Subgroup.closure s), p y hy → p (x * y) ⋯)
+  (inv_mul_cancel : ∀ (x : G) (hx : x ∈ s) (y : G) (hy : y ∈ Subgroup.closure s), p y hy → p (x⁻¹ * y) ⋯) {x : G}
+  (h : x ∈ Subgroup.closure s) : p x h
+Relator.LiftFun.{u₁, u₂, v₁, v₂} {α : Sort u₁} {β : Sort u₂} {γ : Sort v₁} {δ : Sort v₂} (R : α → β → Prop)
+  (S : γ → δ → Prop) (f : α → γ) (g : β → δ) : Prop
+
+exit=1 killed=None peak_rss_kb=4311248 secs=171 run=012-I4SApi
+
