@@ -1,0 +1,44 @@
+import R10FFiniteBallControl
+import R10FSourceFromPlacements
+import R10FLiftR41
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+open Topology
+
+namespace Poincare4D.R10F.R41
+
+open FiniteBranchingPlumbingTower (LevelTree)
+open R10F.Corrected (FramedTower ClosedFrame)
+
+variable {Q : LevelTree} {hQ : CoreCassonTarget.NoTerminalVertices Q}
+    {P : PlacementFamilyLeaf} {E : RelativeEngulfingLeaf P}
+
+def FiniteBallIterationLeaf.selected (J : FiniteBallIterationLeaf P E Q hQ) :
+    IterationData P E Q hQ :=
+  J.choose
+
+theorem FiniteBallIterationLeaf.selected_control (J : FiniteBallIterationLeaf P E Q hQ) :
+    IterationControl J.selected :=
+  FiniteBallControl.toIterationControl J.selected J.choose_spec
+
+def sourceOfLeaves (J : FiniteBallIterationLeaf P E Q hQ)
+    (F : FrontierControlLeaf J.selected) (H : RegularChartLeaf J.selected) :
+    SourceChoice Q hQ :=
+  sourceFromSelectedPlacements J.selected J.selected_control F H
+
+def MarkedLiftLeaf {N : Type} [TopologicalSpace N] (F : FramedTower N Q)
+    (S : SourceChoice Q hQ) : Prop :=
+  ∃ A : ClosedFrame F, LiftConditions A S.source
+
+def MarkedLiftLeaf.mark {N : Type} [TopologicalSpace N] {F : FramedTower N Q}
+    (S : SourceChoice Q hQ) (L : MarkedLiftLeaf F S) : Corrected.MarkedStageChoice F :=
+  have hc : LiftConditions L.choose S.source := L.choose_spec
+  markedStage L.choose S.source hc.closed_range
+
+def MarkedLiftLeaf.lift {N : Type} [TopologicalSpace N] {F : FramedTower N Q}
+    (S : SourceChoice Q hQ) (L : MarkedLiftLeaf F S) : CollarLift (MarkedLiftLeaf.mark S L).collar S.source :=
+  collarLiftOfConditions L.choose S.source L.choose_spec
+
+end Poincare4D.R10F.R41

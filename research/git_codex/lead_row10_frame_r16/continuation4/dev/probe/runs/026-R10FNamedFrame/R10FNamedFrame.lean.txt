@@ -1,0 +1,90 @@
+import R10FSourceFromPlacements
+import R10FAssociationAssembly
+import R10FThreadingR41
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option backward.isDefEq.respectTransparency false
+open Set Topology
+open scoped ContinuousMap
+
+namespace Poincare4D.R10F.R41
+
+open JointAssociation (OrderedAssociation)
+open FiniteBranchingPlumbingTower (LevelTree)
+
+variable {Q : LevelTree} {hQ : CoreCassonTarget.NoTerminalVertices Q}
+open JointAssociationR4 ActualBetaDesignR4
+open R10F (MeetingChoice SphereChoice)
+open R10F.Corrected (FramedTower ClosedFrame)
+
+def CoherentIterationLeaf.selected {P : PlacementFamilyLeaf} {E : RelativeEngulfingLeaf P}
+    (J : CoherentIterationLeaf P E Q hQ) : IterationData P E Q hQ :=
+  J.choose
+
+theorem CoherentIterationLeaf.selected_control {P : PlacementFamilyLeaf} {E : RelativeEngulfingLeaf P}
+    (J : CoherentIterationLeaf P E Q hQ) : IterationControl J.selected :=
+  J.choose_spec
+
+def sourceOfLeaves {P : PlacementFamilyLeaf} {E : RelativeEngulfingLeaf P}
+    (J : CoherentIterationLeaf P E Q hQ)
+    (F : FrontierControlLeaf J.selected) (H : RegularChartLeaf J.selected) :
+    SourceChoice Q hQ :=
+  sourceFromSelectedPlacements J.selected J.selected_control F H
+
+def MarkedLiftLeaf {N : Type} [TopologicalSpace N] (F : FramedTower N Q)
+    (S : SourceChoice Q hQ) : Prop :=
+  ∃ A : ClosedFrame F, LiftConditions A S.source
+
+def MarkedLiftLeaf.mark {N : Type} [TopologicalSpace N] {F : FramedTower N Q}
+    {S : SourceChoice Q hQ} (L : MarkedLiftLeaf F S) :
+    Corrected.MarkedStageChoice F :=
+  markedStage L.choose S.source L.choose_spec.closed_range
+
+def MarkedLiftLeaf.lift {N : Type} [TopologicalSpace N] {F : FramedTower N Q}
+    {S : SourceChoice Q hQ} (L : MarkedLiftLeaf F S) :
+    CollarLift L.mark.collar S.source :=
+  collarLiftOfConditions L.choose S.source L.choose_spec
+
+section NamedFrame
+
+variable {N : Type} [TopologicalSpace N] (F : FramedTower N Q)
+    (P : PlacementFamilyLeaf) (E : RelativeEngulfingLeaf P)
+    (J : CoherentIterationLeaf P E Q hQ)
+    (Bdry : FrontierControlLeaf J.selected) (Charts : RegularChartLeaf J.selected)
+
+local notation "S₅₁" => sourceOfLeaves J Bdry Charts
+
+/-- The remaining leaves for the actual corrected-stage request. All
+choices after the source refer to its selected defining data. -/
+theorem row10Target_of_named_leaves
+    (L : MarkedLiftLeaf F S₅₁)
+    (O : OrderedAssociation S₅₁.source.tree)
+    (S : MarkedSiblingFamily O)
+    (B : BranchChartFamily O S₅₁.source.defining)
+    (Fork : ForkExtensionFamily S B)
+    (M : MeetingChoice O S₅₁.source.defining)
+    (Frontier : letI := M.metric;
+      BranchBinding (geometry_of_siblings_and_forks Fork) M.meeting)
+    (Diagonal : letI := M.metric; M.meeting.upperDiagonalControlTarget)
+    (Bind : letI := M.metric; FullCollarBinding M.meeting (placementOf L.mark S₅₁.source L.lift))
+    (Sep : letI := M.metric; betaCollarSeparationTargetR4 M.meeting.B)
+    (Proper : letI := M.metric; IsProperMap M.meeting.B.q)
+    (Sphere : letI := M.metric; SphereChoice M.meeting.B) :
+    row10Target F hQ :=
+  row10Target_of_leaves
+    { source := S₅₁
+      markedStage := L.mark
+      lift := L.lift
+      association := associationChoice_of_siblings_and_forks S₅₁.source O S B Fork
+      design := M
+      branchFrontier := Frontier
+      upperDiagonal := Diagonal
+      fullCollar := Bind
+      betaSeparation := Sep
+      betaProper := Proper
+      sphere := Sphere }
+
+end NamedFrame
+end Poincare4D.R10F.R41
