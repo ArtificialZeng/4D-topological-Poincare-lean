@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileInvariantR31.lean:29:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun x => ‖N x‖ ^ 2) * fun x => ‖P x‖ ^ 2) y
+in the target expression
+  (fderiv ℝ (fun x => ‖N x‖ ^ 2 * ‖P x‖ ^ 2) y) (speed • ModelField.modelField k r y) = 0
+
+n k : ℕ
+hk : k ≤ n
+r : ℝ
+y : Fin n → ℝ
+speed : ℝ
+N : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin k) := ModelField.negPartL hk
+P : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - k)) := ModelField.posPartL hk
+hN : HasFDerivAt (fun x => ‖N x‖ ^ 2) (2 • (innerSL ℝ) (N y) ∘SL N) y
+hP : HasFDerivAt (fun x => ‖P x‖ ^ 2) (2 • (innerSL ℝ) (P y) ∘SL P) y
+hf :
+  fderiv ℝ ((fun x => ‖N x‖ ^ 2) * fun x => ‖P x‖ ^ 2) y =
+    ‖N y‖ ^ 2 • 2 • (innerSL ℝ) (P y) ∘SL P + ‖P y‖ ^ 2 • 2 • (innerSL ℝ) (N y) ∘SL N
+⊢ (fderiv ℝ (fun x => ‖N x‖ ^ 2 * ‖P x‖ ^ 2) y) (speed • ModelField.modelField k r y) = 0
+
+exit=1 killed=None peak_rss_kb=4828816 secs=83 run=023-H2FMorseTileInvariantR31

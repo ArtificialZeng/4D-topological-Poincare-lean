@@ -1,0 +1,130 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:15:8: warning: automatically included section variable(s) unused in theorem `_private.H2FMorseTileBandR31.0.Poincare4D.H2F.base_product_pos`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:17:8: warning: automatically included section variable(s) unused in theorem `_private.H2FMorseTileBandR31.0.Poincare4D.H2F.band_product_pos`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:28:42: error: don't know how to synthesize placeholder for argument `hp`
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : BandSource E F → E × F := ⋯
+hf : Continuous[instTopologicalSpaceProd, instTopologicalSpaceProd] f
+⊢ ∀ (x : BandSource E F), f x ∈ regularTileBandR31
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:25:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : BandSource E F → E × F := fun q => tileRetimeR31 ↑q.1 ↑q.2
+hf : Continuous[instTopologicalSpaceProd, instTopologicalSpaceProd] f
+⊢ C(BandSource E F, ↑regularTileBandR31)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:24:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : BandSource E F → E × F := fun q => tileRetimeR31 ↑q.1 ↑q.2
+⊢ C(BandSource E F, ↑regularTileBandR31)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:41:89: error: don't know how to synthesize placeholder for argument `hp`
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : ↑regularTileBandR31 → E × F := ⋯
+hf : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] f
+h : ↑regularTileBandR31 → ℝ := ⋯
+hh : Continuous[instTopologicalSpaceSubtype, _] h
+⊢ ∀ (x : ↑regularTileBandR31), f x ∈ regularTileBaseR31
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:40:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : ↑regularTileBandR31 → E × F := fun x => tileRetimeR31 (-1) ↑x
+hf : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] f
+h : ↑regularTileBandR31 → ℝ := fun x => tileHeightR31 ↑x
+hh : Continuous[instTopologicalSpaceSubtype, _] h
+⊢ C(↑regularTileBandR31, BandSource E F)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:39:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : ↑regularTileBandR31 → E × F := fun x => tileRetimeR31 (-1) ↑x
+hf : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] f
+h : ↑regularTileBandR31 → ℝ := fun x => tileHeightR31 ↑x
+⊢ C(↑regularTileBandR31, BandSource E F)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:37:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : ↑regularTileBandR31 → E × F := fun x => tileRetimeR31 (-1) ↑x
+hf : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] f
+⊢ C(↑regularTileBandR31, BandSource E F)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:36:2: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+f : ↑regularTileBandR31 → E × F := fun x => tileRetimeR31 (-1) ↑x
+⊢ C(↑regularTileBandR31, BandSource E F)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:55:24: error: Application type mismatch: The argument
+  tileRetime_height_R31 ?m.84 h
+has type
+  tileHeightR31 (tileRetimeR31 ?m.84 ↑q.2) = ?m.84
+but is expected to have type
+  ↑(bandBackward (bandForward q)).1 = ↑q.1
+in the application
+  Subtype.ext (tileRetime_height_R31 ?m.84 h)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:57:6: error: 'change' tactic failed, pattern
+  tileRetimeR31 (-1) (tileRetimeR31 ↑q.1 ↑q.2) = ↑q.2
+is not definitionally equal to target
+  ↑(bandBackward (bandForward q)).2 = ↑q.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:63:4: error: 'change' tactic failed, pattern
+  tileRetimeR31 (tileHeightR31 ↑x) (tileRetimeR31 (-1) ↑x) = ↑x
+is not definitionally equal to target
+  ↑(bandForward (bandBackward x)) = ↑x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileBandR31.lean:68:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H2F.native_model_seam_exact_R31`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+exit=1 killed=None peak_rss_kb=4840016 secs=46 run=043-H2FMorseTileBandR31
