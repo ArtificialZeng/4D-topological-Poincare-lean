@@ -1,0 +1,25 @@
+@Poincare4D.H1.Handle.I3C.interior_request_of_actual_circle_cut : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)} {N : Poincare4D.H1.NeatFrontier U X}
+  {B V : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  {Q : Poincare4D.H1.Handle.DGP.AdmittedDisk N B V (Poincare4D.H1.Handle.Disk 2)}
+  (G : Poincare4D.H1.Handle.DGP.RelativeDiskResult Q),
+  IsOpen B →
+    V ⊆ Poincare4D.H1.Handle.interiorStratum U →
+      ∀ (C : Poincare4D.H1.Handle.I3C.InteriorCutCircle N G.read),
+        ∃ mode Q',
+          Q'.seed '' Poincare4D.H1.Handle.I3C.cutDisk = G.read '' C.closedCut ∧
+            Q'.seed '' Poincare4D.H1.Handle.I3C.cutCircle = G.read '' {z | z ∈ C.window ∧ N.ρ (G.read z) = N.c}
+@Poincare4D.H1.Handle.I3C.isolated_exchange_of_actual_interior_cut : ∀ {P : Type} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {B X : Set ↑(Poincare4D.Section10Skeleton.W U)} {N : Poincare4D.H1.NeatFrontier U X}
+  (E : Poincare4D.H1.Handle.I3C.ExchangeGeometry B N),
+  IsOpen B →
+    ∀ (i : Fin E.presentation.count) (C : Poincare4D.H1.Handle.I3C.InteriorCutCircle N (E.disk i).read),
+      ∃ M,
+        M.site.disk = (E.disk i).read '' C.closedCut ∧
+          E.observed ∩ closure M.window ⊆ M.site.disk ∪ Poincare4D.H1.Handle.I3C.exchangeSafe M.mode X ∧
+            ∀ (r : M.Result), E.observed ∩ frontier r.tail = E.observed ∩ (frontier X \ M.site.disk)
+
+exit=0 killed=None peak_rss_kb=4360480 secs=78 run=001-I3UImports

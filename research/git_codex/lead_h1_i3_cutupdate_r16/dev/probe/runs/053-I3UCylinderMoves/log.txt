@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UCylinderMoves.lean:30:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Mode),
+    match x with
+    | Mode.attach => ∃ (h : witnessTail ⊆ r.tail), pi1Surj witnessTail r.tail h
+    | Mode.subtract => ∃ (h : r.tail ⊆ witnessTail), Pi1Iso r.tail witnessTail h
+
+M : InteriorExchange univ boundaryWitnessNeat
+hSite : M.site.disk = cutWitnessResult.read '' cutWitnessCircle.closedCut
+r : M.Result
+⊢ match M.mode with
+  | Mode.attach => ∃ (h : witnessTail ⊆ r.tail), pi1Surj witnessTail r.tail h
+  | Mode.subtract => ∃ (h : r.tail ⊆ witnessTail), Pi1Iso r.tail witnessTail h
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UCylinderMoves.lean:66:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UCylinderMoves.lean:102:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% halfArc t) 1
+in the target expression
+  (mfderiv% (readAxis ∘ halfArc) t) 1 = (mfderiv% readAxis (halfArc t) ∘SL mfderiv% halfArc t) 1
+
+hInj : Injective halfArc
+t : ℝ
+h : (mfderiv% halfArc t) 1 = 0
+hh : mfderiv% (readAxis ∘ halfArc) t = mfderiv% readAxis (halfArc t) ∘SL mfderiv% halfArc t
+h1 : (mfderiv% (readAxis ∘ halfArc) t) 1 = (mfderiv% readAxis (halfArc t) ∘SL mfderiv% halfArc t) 1
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4403312 secs=131 run=053-I3UCylinderMoves

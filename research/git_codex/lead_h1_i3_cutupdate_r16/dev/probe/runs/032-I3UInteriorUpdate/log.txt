@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorUpdate.lean:50:13: error(lean.unknownIdentifier): Unknown identifier `H1.isOpen_band`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorUpdate.lean:48:96: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+hTransport : InteriorMarkedPresentationTransportLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+i : Fin S.geometry.presentation.count
+C : InteriorCutCircle N (S.geometry.disk i).read
+mode : Mode
+Q : InteriorDiskRequest (band R m b) X N mode
+hQ : Q.seed '' cutDisk = (S.geometry.disk i).read '' C.closedCut
+⊢ ∃ M,
+    M.mode = mode ∧
+      M.site.disk = Q.seed '' cutDisk ∧
+        ∀ (r : M.Result),
+          InvUpTo 2 n r.tail → ∃ S', S'.complexity < S.complexity ∧ ExchangeGeometry.MarkedReads S'.geometry
+
+exit=1 killed=None peak_rss_kb=4360080 secs=27 run=032-I3UInteriorUpdate

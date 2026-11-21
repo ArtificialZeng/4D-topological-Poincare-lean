@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorRebase.lean:48:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Mode), Nonempty (RebasedDiskPresentation E r.tail)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+hLink : ExchangeGeometry.MarkedReads E
+M : InteriorExchange B N
+r : M.Result
+hPhys : closure[instTopologicalSpaceSubtype] M.window ⊆ interiorStratum U
+hBoundary : Disjoint (observedDiskBoundaries E) (closure[instTopologicalSpaceSubtype] M.window)
+hSide : SameSideSlices X r.tail
+C : (i : Fin E.presentation.count) → DiskMarkComparison E.presentation i (E.disk i).read := fun i => Classical.choice ⋯
+A : Presentation X := lowerEdgePresentation E.presentation C
+⊢ Nonempty (RebasedDiskPresentation E r.tail)
+
+exit=1 killed=None peak_rss_kb=4383520 secs=97 run=060-I3UInteriorRebase

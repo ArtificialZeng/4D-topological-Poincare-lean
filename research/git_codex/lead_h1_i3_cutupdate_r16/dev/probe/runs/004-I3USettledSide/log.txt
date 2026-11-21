@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3USettledSide.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Path.map ?γ ?h).symm
+in the target expression
+  γ✝.symm.Homotopic (δ.symm.map ⋯)
+
+case reverse
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Y : Set ↑(W U)
+k : ℕ
+A : Fin k → MarkedPath Y
+hA : ∀ (i : Fin k), ∃ δ, (A i).path.Homotopic (δ.map ⋯)
+s : Side
+p q : SidePart s Y
+γ : Path ((intoTail s Y) p) ((intoTail s Y) q)
+s✝ : Side
+p✝ q✝ : SidePart s✝ Y
+γ✝ : Path ((intoTail s✝ Y) p✝) ((intoTail s✝ Y) q✝)
+a✝ : RelativeWord A s✝ γ✝
+δ : Path p✝ q✝
+hδ : γ✝.Homotopic (δ.map ⋯)
+⊢ γ✝.symm.Homotopic (δ.symm.map ⋯)
+
+exit=1 killed=None peak_rss_kb=4371408 secs=79 run=004-I3USettledSide

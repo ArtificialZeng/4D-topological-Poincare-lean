@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorPi1.lean:78:36: error: Application type mismatch: The argument
+  I5X.pi1Iso_of_setRetract hS
+has type
+  Pi1Iso (r.tail ∪ ⋃ i, (fun a => (r.cocore i).map a) '' closedBall 0 1) X ⋯
+but is expected to have type
+  Pi1Iso (r.tail ∪ Z.map '' closedBall 0 1) X ?m.572
+in the application
+  I5X.pi1Iso_comp (I5X.threeDiskAdjunctionTarget._proof_1 r.tail Z.map) ?m.572 hAdjoin (I5X.pi1Iso_of_setRetract hS)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorPi1.lean:51:66: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hB : O ⊆ B
+hk₁ : 1 ≤ 2
+hk₂ : 2 ≤ 2
+f : Disk 2 → ↑(W U)
+hf : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ f
+hi : InjOn f (coreDom Placement.interior 2)
+hRank : ∀ x ∈ coreDom Placement.interior 2, Injective ⇑(mfderiv% f x)
+hStr : CoreStratum Placement.interior f
+hb : f '' attachArc Placement.interior 2 ⊆ frontier X
+hFace : FaceTransverse Placement.interior f
+hd : f '' (coreDom Placement.interior 2 \ attachArc Placement.interior 2) ⊆ coreSide X Mode.subtract
+hTr : ∀ x ∈ attachArc Placement.interior 2, Transverse Mode.subtract (N.ρ ∘ f) x
+hD :
+  { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+        immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+        face_transverse := hFace }.disk ⊆
+    O
+r :
+  { mode := Mode.subtract,
+      site :=
+        { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+          immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+          face_transverse := hFace },
+      index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB }.Result
+Z : CocoreR2 r.tail
+  (trace
+    { mode := Mode.subtract,
+        site :=
+          { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+            immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+            face_transverse := hFace },
+        index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB }.mode
+    X r.tail)
+  { mode := Mode.subtract,
+      site :=
+        { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+          immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+          face_transverse := hFace },
+      index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB }.window
+  { mode := Mode.subtract,
+        site :=
+          { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+            immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+            face_transverse := hFace },
+        index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB }.site.placement
+  { mode := Mode.subtract,
+        site :=
+          { k := 2, one_le := hk₁, le_two := hk₂, placement := Placement.interior, core := f, smooth := hf, injOn := hi,
+            immersion := hRank, in_stratum := hStr, attaching := hb, side := hd, transverse := hTr,
+            face_transverse := hFace },
+        index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB }.site.k :=
+  r.cocore 0
+hYX : r.tail ⊆ X
+hS : I5X.SetRetract X (r.tail ∪ ⋃ i, (fun a => (r.cocore i).map a) '' closedBall 0 1)
+hBound : Z.map '' sphere 0 1 ⊆ r.tail
+hInt : Z.map '' ball 0 1 ⊆ r.tailᶜ
+hAdjoin : Pi1Iso r.tail (r.tail ∪ Z.map '' closedBall 0 1) ⋯
+⊢ Pi1Iso r.tail X ⋯
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UInteriorPi1.lean:62:15: warning: This simp argument is unused:
+  Subsingleton.elim (α := Fin 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4369584 secs=98 run=047-I3UInteriorPi1
