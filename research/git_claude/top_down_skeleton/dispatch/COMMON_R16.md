@@ -45,3 +45,12 @@ leaf of the form `∀ (E : S …), …`, find or prove the inhabitance of `S` by
 theorem), or prove `IsEmpty`. A leaf proved over an empty input is reported as VACUOUS, not as progress. A new frozen statement
 must come with a compiled non-vacuity fact (an inhabitant, or the actual producer) and a check that no degenerate input makes it
 false.
+
+## Two gate rules added 2026-11-21T02:00Z (two packets were sent back for these)
+- ONE environment per scope. Every source module of a scope (and of its sub-scopes, each with its own environment) must build
+  under the scope's CURRENT `environment/environment.json`; the lead's gate imports them all together. Never switch a scope to
+  another environment to get under a time cap — if an official build times out because the machine is loaded, wait and retry
+  it once unchanged, and say so. If the environment must change, rebuild every module of the scope under the new one.
+- No `partial`, `unsafe`, `implemented_by`, and no well-founded recursion (`termination_by`, or anything that leaves an
+  `_unsafe_rec` constant) in ANY owned module — audit and meta helpers included. Use structural recursion or explicit fuel.
+  The gate rejects the whole packet for one such constant.
