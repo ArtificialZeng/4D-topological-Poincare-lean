@@ -1,0 +1,25 @@
+import A9XStatementsR32
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+open Set Topology
+#check HasDerivWithinAt.derivWithin
+#check HasDerivWithinAt.congr
+#check hasDerivWithinAt_const
+#check uniqueDiffOn_Ioc
+#check uniqueDiffOn_Ico
+#check Filter.EventuallyEq.deriv_eq
+#check ContDiffAt.derivWithin
+#check ContDiffAt.toOpenPartialHomeomorph
+#check ContDiffAt.toOpenPartialHomeomorph_symm
+#check ContDiffAt.localInverse
+#check ContDiffAt.contDiffAt_localInverse
+#check PartialDiffeomorph.toOpenPartialHomeomorph
+#check ContMDiffAt.congr_of_eventuallyEq
+#check ContinuousLinearEquiv.ofBijective
+#check LinearEquiv.toContinuousLinearEquiv
+#check ContDiffAt.comp_of_eq
+#check HasDerivAt.congr_deriv
+#check HasDerivAt.pow
+#check HasDerivWithinAt.congr_of_eventuallyEq
+#check IsLocalMin.fderiv_eq_zero
+#check ContDiffAt.continuousAt

@@ -1,0 +1,107 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XNegativeImageChange4.lean:56:41: error: linarith failed to find a contradiction
+Q : LevelTree
+a : PortIndex Q 1
+hb : Q.sign 1 a.fst a.snd = true
+u : ↑unitInterval := ⟨1 / 2, ⋯⟩
+s : LeftBendParameter := ⟨0, ⋯⟩
+hs : ↑s = 0
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+U : Set (↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount Q 1 a))) × ↑unitInterval) :=
+  leftBendOpenMark a ×ˢ negativeTimeBand
+hU : IsOpen U
+hp : ((leftBendMark a) s, u) ∈ U
+V : Set ↑(Stage Q 2)
+hV : IsOpen V
+hVo : (extendedCoreCylinderStage Q a) ((leftBendMark a) s, u) ∈ V
+hLoc : ∀ y ∈ extendedCoreSet Q a, y ∈ V → ∃ q ∈ U, (extendedCoreCylinderStage Q a) q = y
+hpV : strictRawCoreRead a leftTerminalRaw (1 / 2, 0) ∈ V
+z : ↑(Stage Q 2)
+hz : z ∈ extendedCoreSet Q a
+hzV : z ∈ V
+t : ↑unitInterval
+x : ℝ
+hx : x ∈ leftBendOpenInterval
+ht : t ∈ negativeTimeBand
+x' : LeftBendParameter := ⟨x, ⋯⟩
+hq : ((leftBendMark a) x', t) ∈ U
+hzq : (extendedCoreCylinderStage Q a) ((leftBendMark a) x', t) = z
+l : ℝ := Real.pi / 2 + x
+a✝ : l ≤ Real.pi / 2 - 1 / 64
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XNegativeImageChange4.lean:56:60: error: linarith failed to find a contradiction
+Q : LevelTree
+a : PortIndex Q 1
+hb : Q.sign 1 a.fst a.snd = true
+u : ↑unitInterval := ⟨1 / 2, ⋯⟩
+s : LeftBendParameter := ⟨0, ⋯⟩
+hs : ↑s = 0
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+U : Set (↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount Q 1 a))) × ↑unitInterval) :=
+  leftBendOpenMark a ×ˢ negativeTimeBand
+hU : IsOpen U
+hp : ((leftBendMark a) s, u) ∈ U
+V : Set ↑(Stage Q 2)
+hV : IsOpen V
+hVo : (extendedCoreCylinderStage Q a) ((leftBendMark a) s, u) ∈ V
+hLoc : ∀ y ∈ extendedCoreSet Q a, y ∈ V → ∃ q ∈ U, (extendedCoreCylinderStage Q a) q = y
+hpV : strictRawCoreRead a leftTerminalRaw (1 / 2, 0) ∈ V
+z : ↑(Stage Q 2)
+hz : z ∈ extendedCoreSet Q a
+hzV : z ∈ V
+t : ↑unitInterval
+x : ℝ
+hx : x ∈ leftBendOpenInterval
+ht : t ∈ negativeTimeBand
+x' : LeftBendParameter := ⟨x, ⋯⟩
+hq : ((leftBendMark a) x', t) ∈ U
+hzq : (extendedCoreCylinderStage Q a) ((leftBendMark a) x', t) = z
+l : ℝ := Real.pi / 2 + x
+a✝ : Real.pi / 2 + 1 / 64 ≤ l
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XNegativeImageChange4.lean:66:11: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  F = leftBendRaw 0 (↑t) x
+
+Q : LevelTree
+a : PortIndex Q 1
+hb : Q.sign 1 a.fst a.snd = true
+u : ↑unitInterval := ⟨1 / 2, ⋯⟩
+s : LeftBendParameter := ⟨0, ⋯⟩
+hs : ↑s = 0
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+U : Set (↑(sphere 0 (FiniteKinkPorts.outerRadius (FiniteBranchingPlumbingTower.childCount Q 1 a))) × ↑unitInterval) :=
+  leftBendOpenMark a ×ˢ negativeTimeBand
+hU : IsOpen U
+hp : ((leftBendMark a) s, u) ∈ U
+V : Set ↑(Stage Q 2)
+hV : IsOpen V
+hVo : (extendedCoreCylinderStage Q a) ((leftBendMark a) s, u) ∈ V
+hLoc : ∀ y ∈ extendedCoreSet Q a, y ∈ V → ∃ q ∈ U, (extendedCoreCylinderStage Q a) q = y
+hpV : strictRawCoreRead a leftTerminalRaw (1 / 2, 0) ∈ V
+z : ↑(Stage Q 2)
+hz : z ∈ extendedCoreSet Q a
+hzV : z ∈ V
+t : ↑unitInterval
+x : ℝ
+hx : x ∈ leftBendOpenInterval
+ht : t ∈ negativeTimeBand
+x' : LeftBendParameter := ⟨x, ⋯⟩
+hq : ((leftBendMark a) x', t) ∈ U
+hzq : (extendedCoreCylinderStage Q a) ((leftBendMark a) x', t) = z
+l : ℝ := Real.pi / 2 + x
+hl : l ∈ negativeAngleBand
+F : FourSpace := generatorLocalFlowCoords true (generatorTimeAt true l ⋯) t
+hF :
+  have v := generatorLocalFlowCoords true (generatorTimeAt true l ⋯) t;
+  ‖v.1‖ < GlobalSelfPlumbing.normalRadius ∧
+    ‖v.2‖ < GlobalSelfPlumbing.portRadius ∧ v.1 ≠ 0 ∧ v.2 ≠ 0 ∧ v.1.re ≤ 0 ∧ v.2.re ≤ 0 ∧ 0 ≤ v.1.im - v.2.im
+w : ↑strictStrip := ⟨unscaleGenerator F, ⋯⟩
+he : leftBendRaw 0 (↑t) x = F
+h✝ : F = leftBendRaw 0 (↑t) x
+⊢ (rawCoreStage a) ⟨leftBendRaw 0 (↑t) x, ⋯⟩ = strictStageRead a w
+
+exit=1 killed=None peak_rss_kb=4527024 secs=97 run=051-A9XNegativeImageChange4

@@ -1,0 +1,26 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XSeamCurvature4.lean:12:49: error: unsolved goals
+case e'_8
+x : ℝ
+h :
+  HasDerivAt ((fun y => 6 * (id ^ 2) y) - fun y => 4 * (id ^ 3) y)
+    (6 * (↑2 * id x ^ (2 - 1) * 1) - 4 * (↑3 * id x ^ (3 - 1) * 1)) x
+⊢ (fun x => x ^ 2 * 6 - x ^ 3 * 4) = (fun y => y ^ 2 * 6) - fun y => y ^ 3 * 4
+
+case e'_9
+x : ℝ
+h :
+  HasDerivAt ((fun y => 6 * (id ^ 2) y) - fun y => 4 * (id ^ 3) y)
+    (6 * (↑2 * id x ^ (2 - 1) * 1) - 4 * (↑3 * id x ^ (3 - 1) * 1)) x
+⊢ 12 * x - 12 * x ^ 2 = 6 * (↑2 * id x ^ (2 - 1) * 1) - 4 * (↑3 * id x ^ (3 - 1) * 1)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XSeamCurvature4.lean:21:50: error: unsolved goals
+case e'_8
+h : HasDerivAt ((fun y => 12 * id y) - fun y => 12 * (id ^ 2) y) (12 * 1 - 12 * (↑2 * id 0 ^ (2 - 1) * 1)) 0
+⊢ (fun x => 12 * x - 12 * x ^ 2) = (fun y => 12 * y) - fun y => 12 * y ^ 2
+
+exit=1 killed=None peak_rss_kb=4483072 secs=9 run=010-A9XSeamCurvature4

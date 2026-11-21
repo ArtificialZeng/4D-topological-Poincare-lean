@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:12:77: error: unsolved goals
+θ : ℝ
+⊢ (Complex.sin ↑θ).re = Real.sin θ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:22:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (0 < bendWidth ↑u) ?m.67 ?m.68
+in the target expression
+  (if 0 < bendWidth ↑u then s * ((s + bendWidth ↑u) / (2 * bendWidth ↑u)).smoothTransition else max s 0) < s
+
+u : ↑unitInterval
+s : ℝ
+hs₀ : 0 < s
+hs₁ : s < bendWidth ↑u
+hw : 0 < bendWidth ↑u
+θ : ℝ := Real.pi / 2 + bendPositive (bendWidth ↑u) s
+⊢ (if 0 < bendWidth ↑u then s * ((s + bendWidth ↑u) / (2 * bendWidth ↑u)).smoothTransition else max s 0) < s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:27:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (0 < bendWidth ↑u) ?m.84 ?m.85
+in the target expression
+  0 ≤ if 0 < bendWidth ↑u then s * ((s + bendWidth ↑u) / (2 * bendWidth ↑u)).smoothTransition else max s 0
+
+u : ↑unitInterval
+s : ℝ
+hs₀ : 0 < s
+hs₁ : s < bendWidth ↑u
+hw : 0 < bendWidth ↑u
+θ : ℝ := Real.pi / 2 + bendPositive (bendWidth ↑u) s
+hP : bendPositive (bendWidth ↑u) s < s
+⊢ 0 ≤ if 0 < bendWidth ↑u then s * ((s + bendWidth ↑u) / (2 * bendWidth ↑u)).smoothTransition else max s 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:38:91: error(lean.unknownIdentifier): Unknown identifier `one_sub`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:38:116: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [leftTerminalRaw, leftBendRaw, leftBendAngle, leftBendRadius, movingBendPositive, one_sub, zero_mul,
+    one_mul, Complex.real_smul, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, circleExp_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:56:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XCornerDisarmed4.lean:75:41: error: Type mismatch: After simplification, term
+  hs₂
+ has type
+  s < d
+but is expected to have type
+  |↑x| < d
+
+exit=1 killed=None peak_rss_kb=4474320 secs=5 run=036-A9XCornerDisarmed4

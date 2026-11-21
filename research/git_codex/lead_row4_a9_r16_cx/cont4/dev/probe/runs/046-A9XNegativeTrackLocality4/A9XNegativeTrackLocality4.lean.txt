@@ -1,0 +1,178 @@
+import A9XNegativeProperTrack4
+import A9XNegativeCorner3
+import R3CRadialTrack
+import R3CB4ExtendedCore
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.style.haveILetI false
+open Set Topology Metric
+namespace Poincare4D.A9X
+open PlacementContractR3 Thm51Rows34 Thm51Rows34.R2
+open GlobalSelfPlumbing (normalRadius)
+open FiniteBranchingPlumbingTower (LevelTree PortIndex childCount)
+
+private theorem leftBend_snd_lt (m u : unitInterval) (hu : u.val < 1) (s : ℝ) :
+    ‖(leftBendRaw m.val u.val s).2‖ < normalRadius := by
+  change ‖(u.val*normalRadius) • (Circle.exp (leftBendAngle m.val u.val s) : ℂ)‖ < normalRadius
+  rw [norm_smul,Circle.norm_coe,mul_one,Real.norm_of_nonneg (by positivity)]
+  exact mul_lt_of_lt_one_left (by norm_num [normalRadius]) hu
+
+private theorem rightBend_snd_lt (m u : unitInterval) (hu₀ : 0 < u.val) (hu₁ : u.val < 1)
+    {s : ℝ} (hs : |s| ≤ bendWidth u.val) :
+    ‖(rightBendRaw m.val u.val s).2‖ < normalRadius := by
+  have h := (leftBendRaw_strict m u hu₀ hu₁ hs).1
+  change ‖(8 : ℝ) • (leftBendRaw m.val u.val s).1‖ < 1 at h
+  rw [norm_smul,show ‖(8 : ℝ)‖ = 8 by norm_num] at h
+  change ‖KinkyPlumbing.planeTwist true (leftBendRaw m.val u.val s).1‖ < normalRadius
+  rw [KinkyPlumbing.norm_planeTwist]
+  norm_num [normalRadius]
+  linarith
+
+/-- Every change takes place in the strict chart, with the original and
+rounded points both on the inner side of the torus's second radius. -/
+theorem negativeBendCylinderTrack_fixed_or_inner {Q : LevelTree} (a : PortIndex Q 1)
+    (hs : Q.sign 1 a.1 a.2 = true) (m : unitInterval) (p : coreCylinderDomain Q a)
+    (hp : 0 < p.2.val) :
+    negativeBendCylinderTrack a hs (m,p) = extendedCoreCylinderStage Q a p ∨
+    ∃ (x y : strictStrip), negativeBendCylinderTrack a hs (m,p) = strictStageRead a x ∧
+      extendedCoreCylinderStage Q a p = strictStageRead a y ∧
+      ‖(stripScaling x.val).2‖ < normalRadius ∧ ‖(stripScaling y.val).2‖ < normalRadius := by
+  rcases lt_or_ge p.2.val 1 with hlt | hge
+  · by_cases hR : p.1 ∈ rightBendOpenMark a
+    · have hmark := rightBendOpenMark_subset a hR
+      rw [rightBendClosedMark_eq_range] at hmark
+      obtain ⟨s,he⟩ := hmark
+      rcases p with ⟨z,u⟩
+      change rightBendMark a s = z at he
+      subst z
+      rw [negativeBendCylinderTrack_right a hs,← rightBendLocalMotion_literal a hs]
+      rcases le_total (bendWidth u.val) |s.val| with h | h
+      · exact Or.inl (rightBendLocalMotion_fixed a m u s h)
+      · right
+        let x : strictStrip := ⟨unscaleGenerator (rightBendRaw m.val u.val s.val),
+          rightBendRaw_strict m u hp hlt h⟩
+        let y : strictStrip := ⟨unscaleGenerator (rightBendRaw 0 u.val s.val),
+          rightBendRaw_strict 0 u hp hlt h⟩
+        refine ⟨x,y,rawCoreStage_strict a _ x.property,rawCoreStage_strict a _ y.property,?_,?_⟩
+        · change ‖(stripScaling (unscaleGenerator (rightBendRaw m.val u.val s.val))).2‖ < normalRadius
+          rw [stripScaling_unscaleGenerator]
+          exact rightBend_snd_lt m u hp hlt h
+        · change ‖(stripScaling (unscaleGenerator (rightBendRaw 0 u.val s.val))).2‖ < normalRadius
+          rw [stripScaling_unscaleGenerator]
+          exact rightBend_snd_lt 0 u hp hlt h
+    · by_cases hL : p.1 ∈ leftBendOpenMark a
+      · obtain ⟨s,he⟩ := leftBendOpenMark_subset a hL
+        rcases p with ⟨z,u⟩
+        change leftBendMark a s = z at he
+        subst z
+        rw [negativeBendCylinderTrack_left a hs,← leftBendLocalMotion_literal a hs]
+        rcases le_total (bendWidth u.val) |s.val| with h | h
+        · exact Or.inl (leftBendLocalMotion_fixed a m u s h)
+        · right
+          let x : strictStrip := ⟨unscaleGenerator (leftBendRaw m.val u.val s.val),
+            leftBendRaw_strict m u hp hlt h⟩
+          let y : strictStrip := ⟨unscaleGenerator (leftBendRaw 0 u.val s.val),
+            leftBendRaw_strict 0 u hp hlt h⟩
+          refine ⟨x,y,rawCoreStage_strict a _ x.property,rawCoreStage_strict a _ y.property,?_,?_⟩
+          · change ‖(stripScaling (unscaleGenerator (leftBendRaw m.val u.val s.val))).2‖ < normalRadius
+            rw [stripScaling_unscaleGenerator]
+            exact leftBend_snd_lt m u hlt s.val
+          · change ‖(stripScaling (unscaleGenerator (leftBendRaw 0 u.val s.val))).2‖ < normalRadius
+            rw [stripScaling_unscaleGenerator]
+            exact leftBend_snd_lt 0 u hlt s.val
+      · left
+        rw [negativeBendCylinderTrack_off_right a hs m p hR,leftBendCylinderTrack_off_open a hs m p hL]
+  · left
+    apply negativeBendCylinderTrack_edge_fixed a hs m p
+    rw [le_antisymm p.2.property.2 hge]
+    norm_num [bendWidth]
+
+theorem negativeCoreTrack_fixed_or_inner {Q : LevelTree} (a : PortIndex Q 1)
+    (hs : Q.sign 1 a.1 a.2 = true) (m : unitInterval) (z : Plane) :
+    negativeCoreTrack a hs (m,z) = actualExtendedCore Q a z ∨
+    ∃ (x y : strictStrip), (negativeCoreTrack a hs (m,z)).val = strictStageRead a x ∧
+      (actualExtendedCore Q a z).val = strictStageRead a y ∧
+      ‖(stripScaling x.val).2‖ < normalRadius ∧ ‖(stripScaling y.val).2‖ < normalRadius := by
+  let hr := FiniteKinkPorts.outerRadius_pos (childCount Q 1 a)
+  rcases le_total ‖z‖ (FiniteKinkPorts.outerRadius (childCount Q 1 a)) with hz | hz
+  · left
+    apply Subtype.ext
+    let q := (⟨z,mem_closedBall_zero_iff.mpr hz⟩ :
+      closedBall (0 : ℂ) (FiniteKinkPorts.outerRadius (childCount Q 1 a)))
+    have hl := negativeCoreTrack_disk a hs m q
+    have hr' := corePlaneMapStage_disk hr (extendedCoreDiskStage Q a)
+      (extendedCoreCylinderStage Q a) (extendedCore_boundary_agrees Q a) q
+    exact hl.trans hr'.symm
+  · let q := (⟨z,hz⟩ : coreExterior (FiniteKinkPorts.outerRadius (childCount Q 1 a)))
+    have hl := negativeCoreTrack_cylinder a hs m q
+    have hr' : (actualExtendedCore Q a z).val =
+        extendedCoreCylinderStage Q a (coreExteriorCoordinates hr q) :=
+      corePlaneMapStage_cylinder hr _ _ _ q
+    obtain h | ⟨x,y,hx,hy,hxN,hyN⟩ := negativeBendCylinderTrack_fixed_or_inner a hs m
+      (coreExteriorCoordinates hr q) (coreExteriorCoordinates_pos hr q)
+    · exact Or.inl (Subtype.ext (hl.trans (h.trans hr'.symm)))
+    · exact Or.inr ⟨x,y,hl.trans hx,hr'.trans hy,hxN,hyN⟩
+
+theorem strictStageRead_off_physicalBoundary {Q : LevelTree} (S : SmoothStage Q 2)
+    (a : PortIndex Q 1) (x : strictStrip) :
+    strictStageRead a x ∉ physicalBoundary Q 2 := by
+  letI := S.charts
+  letI := S.manifold
+  obtain ⟨φ,hsrc,hφ⟩ := S.block_charts 1 one_le_two a.1 (some (rightPort a))
+  have hq := nativeStageCoord_mem a x
+  have h := φ.map_source (hsrc.symm ▸ hq)
+  rw [hφ _ hq,← strictStageRead_blockChart a x] at h
+  exact Row34R3.not_physicalBoundary_of_euclideanChart S φ.toOpenPartialHomeomorph h
+
+theorem negativeCoreTrack_off_physicalBoundary {Q : LevelTree} (S : SmoothStage Q 2)
+    (a : PortIndex Q 1) (hs : Q.sign 1 a.1 a.2 = true) (m : unitInterval) (z : Plane) :
+    (negativeCoreTrack a hs (m,z)).val ∉ physicalBoundary Q 2 := by
+  obtain h | ⟨x,_,hx,_,_,_⟩ := negativeCoreTrack_fixed_or_inner a hs m z
+  · rw [h]
+    apply Disjoint.notMem_of_mem_left (Row34R3.extendedCoreSet_off_physicalBoundary Q a)
+    rw [← actualExtendedCore_image Q a]
+    exact ⟨actualExtendedCore Q a z,mem_range_self z,rfl⟩
+  · rw [hx]
+    exact strictStageRead_off_physicalBoundary S a x
+
+theorem inwardTorus_raw_snd_norm {Q : LevelTree} (a : PortIndex Q 1)
+    (r : ℝ) (hr : 0 < r ∧ r < 1) (p : S1 × S1) :
+    ‖(coreRawRead a (A9A.inwardTorus Q r hr a p).val).2‖ = ThreeStageMeridian.faceRadius := by
+  let x : strictStrip := ⟨(r • (p.1 : ℂ),(p.2 : ℂ)),by
+    have h₁ := mem_sphere_zero_iff_norm.mp p.1.property
+    have h₂ := mem_sphere_zero_iff_norm.mp p.2.property
+    change ‖r • (p.1 : ℂ)‖ < 1 ∧ ‖(p.2 : ℂ)‖ < 4/3 ∧
+      r • (p.1 : ℂ) ≠ 0 ∧ (p.2 : ℂ) ≠ 0
+    rw [norm_smul,Real.norm_of_nonneg hr.1.le,h₁,mul_one,h₂]
+    exact ⟨hr.2,by norm_num,smul_ne_zero hr.1.ne' (Circle.coe_ne_zero p.1),
+      Circle.coe_ne_zero p.2⟩⟩
+  change ‖(coreRawRead a (strictStageRead a x)).2‖ = _
+  rw [coreRawRead_native]
+  change ‖ThreeStageMeridian.faceRadius • (p.2 : ℂ)‖ = _
+  rw [norm_smul,Circle.norm_coe,mul_one,Real.norm_of_nonneg]
+  norm_num [ThreeStageMeridian.faceRadius,BoundaryPeriodicLocal.gap,normalRadius,GlobalSelfPlumbing.portRadius]
+
+/-- The entire proper motion preserves every original parameter-level
+incidence with the inward torus of this port. -/
+theorem negativeCoreTrack_torus_incidence_iff {Q : LevelTree} (a : PortIndex Q 1)
+    (hs : Q.sign 1 a.1 a.2 = true) (r : ℝ) (hr : 0 < r ∧ r < 1)
+    (m : unitInterval) (z : Plane) (p : S1 × S1) :
+    negativeCoreTrack a hs (m,z) = A9A.inwardTorus Q r hr a p ↔
+      actualExtendedCore Q a z = A9A.inwardTorus Q r hr a p := by
+  obtain h | ⟨x,y,hx,hy,hxN,hyN⟩ := negativeCoreTrack_fixed_or_inner a hs m z
+  · rw [h]
+  · have htor := inwardTorus_raw_snd_norm a r hr p
+    have hN : normalRadius < ThreeStageMeridian.faceRadius := by
+      norm_num [ThreeStageMeridian.faceRadius,BoundaryPeriodicLocal.gap,normalRadius,GlobalSelfPlumbing.portRadius]
+    constructor
+    · intro h
+      have he : (A9A.inwardTorus Q r hr a p).val = strictStageRead a x := h ▸ hx
+      rw [he,coreRawRead_native] at htor
+      exact (hN.not_ge (htor ▸ hxN.le)).elim
+    · intro h
+      have he : (A9A.inwardTorus Q r hr a p).val = strictStageRead a y := h ▸ hy
+      rw [he,coreRawRead_native] at htor
+      exact (hN.not_ge (htor ▸ hyN.le)).elim
+
+end Poincare4D.A9X

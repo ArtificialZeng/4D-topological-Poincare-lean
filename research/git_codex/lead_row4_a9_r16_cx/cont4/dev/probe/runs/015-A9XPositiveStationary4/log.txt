@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPositiveStationary4.lean:59:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N p
+in the target expression
+  (↑φ.symm.toPartialEquiv ↑(f (↑(I.source.chart z).symm (↑(I.source.chart z) z)))).1.im = GlobalSelfPlumbing.portRadius
+
+Q : LevelTree
+S : SmoothStage Q 2
+a : PortIndex Q 1
+hs : Q.sign 1 a.fst a.snd = false
+C : OrientedCharts FourSpace (Handle Q)
+hc : RootChartsCompatible S C
+f : C(Plane, R2.Complement Q)
+himg : Subtype.val '' range ⇑f = extendedCoreSet Q a
+I : ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 C) f
+hreg : I.source.regular = univ
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2) := S.manifold
+y : R2.Complement Q
+w : ↑(ThreeStageSmoothAtlas.blockSrc (some (rightPort a)))
+V : Set ↑(Stage Q 2)
+hy : ↑y = (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a)) w)
+hVo : IsOpen V
+hyV : ↑y ∈ V
+h₀ : (↑w).1.im = GlobalSelfPlumbing.portRadius
+hV :
+  ∀ z ∈ extendedCoreSet Q a,
+    z ∈ V →
+      ∃ w,
+        z = (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a)) w) ∧
+          positiveRightShape a ↑w
+z : Plane
+hyz : ↑(f z) = ↑y
+hz : z ∈ I.source.regular
+φ : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(Stage Q 2) ∞
+hsrc : φ.source = ThreeStageSmoothAtlas.blockSrc (some (rightPort a))
+hφ :
+  ∀ (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ ThreeStageSmoothAtlas.blockSrc (some (rightPort a))),
+    ↑φ.toPartialEquiv p =
+      (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a)) ⟨p, hp⟩)
+hw : ↑w ∈ φ.source
+he : ↑φ.toPartialEquiv ↑w = ↑(f z)
+hN : ContDiffAt ℝ ∞ (fun x => ↑φ.symm.toPartialEquiv ↑(f (↑(I.source.chart z).symm x))) (↑(I.source.chart z) z)
+hiN :
+  Function.Injective
+    ⇑(fderiv ℝ (fun x => ↑φ.symm.toPartialEquiv ↑(f (↑(I.source.chart z).symm x))) (↑(I.source.chart z) z))
+s : OpenPartialHomeomorph Plane Plane := I.source.chart z
+p : Plane := ↑s z
+G : Plane → ↑(Stage Q 2) := fun q => ↑(f (↑s.symm q))
+N : Plane → FourSpace := fun q => ↑φ.symm.toPartialEquiv (G q)
+hzs : z ∈ s.source
+hG : G p = ↑y
+hGc : ContinuousAt G p
+j : OpenPartialHomeomorph GlobalSelfPlumbing.Ambient ↑(Stage Q 2) := φ.toOpenPartialHomeomorph
+hNp : N p = ↑w
+hshape : ∀ᶠ (q : Plane) in 𝓝 p, positiveRightShape a (N q)
+⊢ (↑φ.symm.toPartialEquiv ↑(f (↑(I.source.chart z).symm (↑(I.source.chart z) z)))).1.im = GlobalSelfPlumbing.portRadius
+
+exit=1 killed=None peak_rss_kb=4300624 secs=6 run=015-A9XPositiveStationary4

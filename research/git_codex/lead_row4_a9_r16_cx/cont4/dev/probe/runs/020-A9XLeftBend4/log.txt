@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:23:84: warning: This simp argument is unused:
+  movingBend_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [leftBendRaw, leftBendRadius, leftBendAngle, movingBend_stationary _ _ _ h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:79:4: error(lean.unknownIdentifier): Unknown identifier `unscaleGenerator`
+
+Note: It is not possible to treat `unscaleGenerator` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:96:4: error: linarith failed to find a contradiction
+m u : ↑unitInterval
+s : ℝ
+hs : |s| ≤ bendWidth ↑u
+he : (2 - ↑u) * (movingBendPositive (↑m) (↑u) s - s) ≤ (2 - ↑u) * (2 * bendWidth ↑u)
+hw : 0 ≤ bendWidth ↑u ∧ bendWidth ↑u ≤ ↑u / 128 ∧ bendWidth ↑u ≤ (1 - ↑u) / 128
+hx : (2 - ↑u) * (2 * bendWidth ↑u) ≤ 2 * (2 * bendWidth ↑u)
+hf : ↑u ≤ 2
+hη : movingBendPositive (↑m) (↑u) s ≤ 2 * bendWidth ↑u + s
+hδ : movingBendPositive (↑m) (↑u) s ≤ bendWidth ↑u + max s 0
+hm : 0 ≤ bendWidth ↑u ∧ 0 ≤ bendWidth ↑u + s
+hu₁ : u < 1
+hu₀ : 0 < u
+a✝ : 1 / 8 ≤ ↑u * (1 / 8) + (2 - ↑u) * (movingBendPositive (↑m) (↑u) s - s)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:100:8: error(lean.unknownIdentifier): Unknown identifier `unscaleGenerator_strict`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:101:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XLeftBend4.lean:110:4: error: Tactic `apply` failed: could not unify the conclusion of `Continuous.comp bendPositive_continuous`
+  Continuous[?m.34, _] ((fun z => bendPositive z.1 z.2) ∘ ?m.37)
+with the goal
+  Continuous fun q => bendPositive (bendWidth q.2.1) q.2.2
+
+Note: The full type of `Continuous.comp bendPositive_continuous` is
+  Continuous[?m.34, _] ?m.37 → Continuous[?m.34, _] ((fun z => bendPositive z.1 z.2) ∘ ?m.37)
+
+⊢ Continuous fun q => bendPositive (bendWidth q.2.1) q.2.2
+
+exit=1 killed=None peak_rss_kb=4529888 secs=14 run=020-A9XLeftBend4

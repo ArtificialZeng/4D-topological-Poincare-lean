@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XNegativeSeamGerm4.lean:64:16: error(lean.unknownIdentifier): Unknown constant `Real.pi_lt_four`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XNegativeSeamGerm4.lean:258:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (coreExteriorCoordinates ⋯) ⟨bendSourcePoint ?m.598 p.2, ⋯⟩
+in the target expression
+  (corePlaneMapStage ⋯ (extendedCoreDiskStage Q a) (extendedCoreCylinderStage Q a) ⋯) ↑z =
+    (extendedCoreCylinderStage Q a) ((coreExteriorCoordinates ⋯) z)
+
+case refine_1
+Q : LevelTree
+a : PortIndex Q 1
+ha : Q.sign 1 a.fst a.snd = true
+u : ↑unitInterval := negativeJoinTime
+hs : 1 / 2 ∈ phaseBand
+hu : u ∈ timeBand
+p : coreCylinderDomain Q a := seamParameter a (1 / 2) u
+hp₀ : 0 < ↑p.2
+hp₁ : ↑p.2 < 1
+y : R2.Complement Q := ⟨(extendedCoreCylinderStage Q a) p, ⋯⟩
+V : Set ↑(Stage Q 2)
+hVo : IsOpen V
+hVp : (extendedCoreCylinderStage Q a) p ∈ V
+hV : ∀ y ∈ extendedCoreSet Q a, y ∈ V → ∃ q ∈ seamParameterSet a, (extendedCoreCylinderStage Q a) q = y
+l : ℝ := rightParameter true
+hg : l ∈ Icc (leftParameter true) (rightParameter true)
+hl : 3 * Real.pi / 2 ≤ l
+hℓ : l - 3 * Real.pi / 2 = gap
+w : FourSpace := rightPortLocalRaw a (l - 3 * Real.pi / 2) u
+hw : w ∈ ThreeStageSmoothAtlas.blockSrc (some (rightPort a))
+hphase : generatorLocalPhase (generatorTimeAt true l hg) = ↑(1 / 2)
+hwEq :
+  (extendedCoreCylinderStage Q a) ((FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)).symm ↑(1 / 2), u) =
+    (blockIn Q 2 1 ⋯ a.fst)
+      ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a))
+          ⟨rightPortLocalRaw a (l - 3 * Real.pi / 2) u, hw⟩)
+z : ↑(coreExterior (FiniteKinkPorts.outerRadius (childCount Q 1 a))) := ⟨negativeJoinSource a, ⋯⟩
+he :
+  (corePlaneMapStage ⋯ (extendedCoreDiskStage Q a) (extendedCoreCylinderStage Q a) ⋯) ↑z =
+    (extendedCoreCylinderStage Q a) ((coreExteriorCoordinates ⋯) z)
+⊢ ↑((actualExtendedCore Q a) (negativeJoinSource a)) = ↑y
+
+exit=1 killed=None peak_rss_kb=4570608 secs=90 run=066-A9XNegativeSeamGerm4
