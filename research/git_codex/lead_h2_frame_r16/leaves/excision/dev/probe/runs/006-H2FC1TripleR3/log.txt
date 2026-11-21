@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1TripleR3.lean:49:41: error: Type mismatch
+  Injective.of_comp (wall_composite_bijective hV wall d).left
+has type
+  Injective fun x => x
+but is expected to have type
+  Injective ⇑(l d)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1TripleR3.lean:50:43: error: Type mismatch
+  Surjective.of_comp (wall_composite_bijective hV wall d).right
+has type
+  Surjective
+    ⇑(integralSingularHomologyMap d (singularSubspaceInclusion B) ∘ₗ
+        integralSingularHomologyMap d (singularSubspaceInclusion (Subtype.val ⁻¹' V)))
+but is expected to have type
+  Surjective ⇑(j d)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1TripleR3.lean:144:32: error: don't know how to synthesize placeholder for argument `R`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+n : ℕ
+hn : 0 < n
+X : Set ↑(W U) := ⋯
+V : Set ↑(W U) := ⋯
+B : Set ↑(W U) := ⋯
+h :
+  MapsTo (⇑(singularSubspaceInclusion (O.ends.raw.tail n))) (tailLower O.ends.raw n) (ambientBase n (O.ends.raw.tail n))
+hexc : Bijective ⇑(integralRelativeHomologyMap 3 (singularSubspaceInclusion (O.ends.raw.tail n)) h)
+outer : ↑(integralRelativeHomology 3 (tailLower O.ends.raw n)) ≃ₗ[ℤ]
+  ↑(integralRelativeHomology 3 (ambientBase n (O.ends.raw.tail n))) := ⋯
+tripleMap : ↑(integralRelativeHomology (2 + 1) B) →ₗ[ℤ] ↑(integralRelativeHomology 2 (Subtype.val ⁻¹' V)) := ⋯
+⊢ OriginalRealization U
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1TripleR3.lean:134:92: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+n : ℕ
+hn : 0 < n
+X : Set ↑(W U) := O.ends.raw.tail n
+V : Set ↑(W U) := sideSet U (minusSide n)
+B : Set ↑(W U) := ambientBase n X
+h :
+  MapsTo (⇑(singularSubspaceInclusion (O.ends.raw.tail n))) (tailLower O.ends.raw n) (ambientBase n (O.ends.raw.tail n))
+hexc : Bijective ⇑(integralRelativeHomologyMap 3 (singularSubspaceInclusion (O.ends.raw.tail n)) h)
+outer : ↑(integralRelativeHomology 3 (tailLower O.ends.raw n)) ≃ₗ[ℤ]
+  ↑(integralRelativeHomology 3 (ambientBase n (O.ends.raw.tail n))) :=
+  LinearEquiv.ofBijective (integralRelativeHomologyMap 3 (singularSubspaceInclusion X) h) hexc
+tripleMap : ↑(integralRelativeHomology (2 + 1) B) →ₗ[ℤ] ↑(integralRelativeHomology 2 (Subtype.val ⁻¹' V)) :=
+  integralAbsoluteToRelative 2 (Subtype.val ⁻¹' V) ∘ₗ integralRelativeConnecting 2 B
+⊢ Nonempty
+    (↑(integralRelativeHomology 3 (tailLower O.ends.raw n)) ≃ₗ[ℤ]
+      ↑(integralRelativeHomology 2 {x | ↑x ∈ sideSet U (minusSide n)}))
+
+exit=1 killed=None peak_rss_kb=4825056 secs=101 run=006-H2FC1TripleR3
