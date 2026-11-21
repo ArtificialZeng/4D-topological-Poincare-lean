@@ -1,0 +1,169 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:50:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f 0
+in the target expression
+  (integralRelativeHomologyMap 2 (singularSubspaceInclusion Y) ⋯)
+      ((integralRelativeHomologyMap 2 (ContinuousMap.id ↑Y) ⋯) a) =
+    (integralRelativeHomologyMap 2 (singularSubspaceInclusion Y) ⋯) (0 a)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+s : Side := ⋯
+incY : C(↑Y, ↑(W U)) := ⋯
+hm1 : MapsTo (⇑incY) (tailMinusSide n Y) (sideSet U s)
+hm2 : MapsTo (⇑(ContinuousMap.id ↑(W U))) (sideSet U s) (complMinus n Y)
+hsub : Subsingleton ↑(integralRelativeHomology 2 (sideSet U s))
+hbij : Bijective ⇑(integralRelativeHomologyMap 2 (singularSubspaceInclusion Y) ⋯)
+a : ↑(integralRelativeHomology 2 (tailMinusSide n Y))
+⊢ (integralRelativeHomologyMap 2 (singularSubspaceInclusion Y) ⋯)
+      ((integralRelativeHomologyMap 2 (ContinuousMap.id ↑Y) ⋯) a) =
+    (integralRelativeHomologyMap 2 (singularSubspaceInclusion Y) ⋯) (0 a)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    fun y hy => Or.inr ⟨y.property, hy⟩
+  has type
+    ∀ y ∈ tailMinusSide n Y, ↑y ∈ frontier Y ∨ ↑y ∈ Y ∩ sideSet U (minusSide n)
+  but is expected to have type
+    tailMinusSide n Y ⊆ minusBoundary n Y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:69:16: error: Function expected at
+  DirectSum.ext ?m.94
+but this term has type
+  ?m.92 = ?m.93
+
+Note: Expected a function because this term is being applied to the argument
+  fun i => isEmptyElim i
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:85:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralRelativeHomologyMap 0 (singularSubspaceInclusion C) ⋯ ∘ₗ
+    integralAbsoluteToRelative 0 (subspaceIntersection Cᶜ C)
+in the target expression
+  Bijective ⇑(integralAbsoluteToRelative 0 Cᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion C))
+
+A : Type
+inst✝ : TopologicalSpace A
+C : Set A
+hC : IsClopen[inst✝] C
+hexc : Bijective ⇑(integralRelativeHomologyMap 0 (singularSubspaceInclusion C) ⋯)
+hinter : subspaceIntersection Cᶜ C = ∅
+hempty : Bijective ⇑(integralAbsoluteToRelative 0 (subspaceIntersection Cᶜ C))
+hnat :
+  integralAbsoluteToRelative 0 Cᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion C) =
+    integralRelativeHomologyMap 0 (singularSubspaceInclusion C) ⋯ ∘ₗ
+      integralAbsoluteToRelative 0 (subspaceIntersection Cᶜ C)
+⊢ Bijective ⇑(integralAbsoluteToRelative 0 Cᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion C))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:101:61: error: Application type mismatch: The argument
+  Or.resolve_right h0 (not_infinite_iff_finite.mpr hfin)
+has type
+  IsEmpty (ConnectedComponents A)
+but is expected to have type
+  IsEmpty ↑?m.89
+in the application
+  isEmpty_coe_sort.mp (Or.resolve_right h0 (not_infinite_iff_finite.mpr hfin))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:118:70: error: Application type mismatch: The argument
+  hfa
+has type
+  f a ∈ D₁
+but is expected to have type
+  f a₀ ∈ connectedComponent (f a)
+in the application
+  connectedComponent_eq hfa
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:119:16: error: invalid `▸` notation, expected result type of cast is 
+  a ∈ C₁
+however, the equality 
+  Eq.symm (ConnectedComponents.coe_eq_coe.mp (hinj heq))
+of type 
+  connectedComponent a₀ = connectedComponent a
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:137:49: error: Application type mismatch: The argument
+  Eq.symm
+    (connectedComponent_eq
+      (pathComponent_subset_component x
+        (Nonempty.intro
+          { toFun := fun t => ⟨p t, hp t⟩, continuous_toFun := Continuous.subtype_mk (Path.continuous p) hp,
+            source' := Subtype.ext (Path.source p), target' := Subtype.ext (Path.target p) })))
+has type
+  connectedComponent y = connectedComponent x
+but is expected to have type
+  connectedComponent x = connectedComponent y
+in the application
+  ConnectedComponents.coe_eq_coe.mpr
+    (Eq.symm
+      (connectedComponent_eq
+        (pathComponent_subset_component x
+          (Nonempty.intro
+            { toFun := fun t => ⟨p t, hp t⟩, continuous_toFun := Continuous.subtype_mk (Path.continuous p) hp,
+              source' := Subtype.ext (Path.source p), target' := Subtype.ext (Path.target p) }))))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:147:26: error: invalid `▸` notation, expected result type of cast is 
+  ↑x ∈ C₁
+however, the equality 
+  ConnectedComponents.coe_eq_coe.mp hc
+of type 
+  connectedComponent ((singularSubspaceInclusion C₁ᶜ) x) = connectedComponent a₀
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH0Injective.lean:169:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ∘ₛₗ ?g ∘ₛₗ ?f
+in the target expression
+  (integralAbsoluteToRelative 0 D₁ᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion D₁))
+      ((integralSingularHomologyMap 0 f₁) u) =
+    (integralAbsoluteToRelative 0 D₁ᶜ ∘ₗ integralSingularHomologyMap 0 (f.comp (singularSubspaceInclusion C₁))) u
+
+k : ℕ
+ih :
+  ∀ {A B : Type} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B] [LocallyPathConnectedSpace A]
+    [LocallyPathConnectedSpace B] [Finite (ConnectedComponents A)],
+    Nat.card (ConnectedComponents A) ≤ k →
+      ∀ (f : C(A, B)), Function.Injective (ccMap f) → Function.Injective ⇑(integralSingularHomologyMap 0 f)
+A B : Type
+inst✝³ : TopologicalSpace A
+inst✝² : TopologicalSpace B
+inst✝¹ : LocallyPathConnectedSpace A
+inst✝ : LocallyPathConnectedSpace B
+hfin : Finite (ConnectedComponents A)
+hle : Nat.card (ConnectedComponents A) ≤ k + 1
+f : C(A, B)
+hinj : Function.Injective (ccMap f)
+a₀ : A
+C₁ : Set A := connectedComponent a₀
+D₁ : Set B := connectedComponent (f a₀)
+hC₁ : IsClopen[inst✝³] C₁
+hD₁ : IsClopen[inst✝²] D₁
+hCD : ∀ (a : A), a ∈ C₁ ↔ f a ∈ D₁
+f₁ : C(↑C₁, ↑D₁) := { toFun := fun a => ⟨f ↑a, ⋯⟩, continuous_toFun := ⋯ }
+f₂ : C(↑C₁ᶜ, ↑D₁ᶜ) := { toFun := fun a => ⟨f ↑a, ⋯⟩, continuous_toFun := ⋯ }
+this✝⁷ : LocallyPathConnectedSpace ↑C₁ := IsOpen.locallyPathConnectedSpace (IsClopen.isOpen hC₁)
+this✝⁶ : ConnectedSpace ↑C₁ := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
+this✝⁵ : PathConnectedSpace ↑C₁ := PathConnectedSpace.of_locallyPathConnectedSpace
+this✝⁴ : LocallyPathConnectedSpace ↑D₁ := IsOpen.locallyPathConnectedSpace (IsClopen.isOpen hD₁)
+this✝³ : ConnectedSpace ↑D₁ := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
+this✝² : PathConnectedSpace ↑D₁ := PathConnectedSpace.of_locallyPathConnectedSpace
+hf₁_inj : Function.Injective ⇑(integralSingularHomologyMap 0 f₁)
+this✝¹ : LocallyPathConnectedSpace ↑C₁ᶜ := IsOpen.locallyPathConnectedSpace IsClosed.isOpen_compl
+this✝ : LocallyPathConnectedSpace ↑D₁ᶜ := IsOpen.locallyPathConnectedSpace IsClosed.isOpen_compl
+hinc2_inj : Function.Injective (ccMap (singularSubspaceInclusion C₁ᶜ))
+this : Finite (ConnectedComponents ↑C₁ᶜ)
+hcard_lt : Nat.card (ConnectedComponents ↑C₁ᶜ) < Nat.card (ConnectedComponents A)
+hf₂_cc_inj : Function.Injective (ccMap f₂)
+hf₂_inj : Function.Injective ⇑(integralSingularHomologyMap 0 f₂)
+x : ↑(integralSingularHomology 0 A)
+hx : (integralSingularHomologyMap 0 f) x = 0
+hmapC1c : MapsTo (⇑f) C₁ᶜ D₁ᶜ
+hC1_bij : Bijective ⇑(integralAbsoluteToRelative 0 C₁ᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion C₁))
+hD1_bij : Bijective ⇑(integralAbsoluteToRelative 0 D₁ᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion D₁))
+u : ↑(integralSingularHomology 0 ↑C₁)
+hu :
+  (integralAbsoluteToRelative 0 C₁ᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion C₁)) u =
+    (integralAbsoluteToRelative 0 C₁ᶜ) x
+⊢ (integralAbsoluteToRelative 0 D₁ᶜ ∘ₗ integralSingularHomologyMap 0 (singularSubspaceInclusion D₁))
+      ((integralSingularHomologyMap 0 f₁) u) =
+    (integralAbsoluteToRelative 0 D₁ᶜ ∘ₗ integralSingularHomologyMap 0 (f.comp (singularSubspaceInclusion C₁))) u
+
+exit=1 killed=None peak_rss_kb=4351104 secs=51 run=026-I4CH0Injective

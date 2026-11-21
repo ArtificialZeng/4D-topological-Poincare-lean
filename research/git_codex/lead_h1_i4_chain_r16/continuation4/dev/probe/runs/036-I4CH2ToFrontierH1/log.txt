@@ -1,0 +1,139 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:64:6: error: Type mismatch
+  interior_maximal ?m.364
+    (IsOpen.preimage (Continuous.comp continuous_subtype_val continuous_subtype_val) isOpen_interior) hzi
+has type
+  z ∈ interior {w | ↑↑w ∈ interior Y}
+but is expected to have type
+  z ∈ interior U2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:84:4: error: Type mismatch
+  homotopyEquiv_of_global_homotopy (subset_univ FU1) HU1
+    (fun z => Subtype.ext (Subtype.ext (Subtype.ext (B.H_zero ↑↑↑(0, z).2)))) (fun t z hfr => ?m.727)
+    (fun x x_1 x_2 => trivial) fun z x => B.H_one_tail_buf ↑↑↑(1, z).2 ⟨(↑↑z).property, z.property⟩
+has type
+  ∃ (e : ↑FU1 ≃ₕ ↑univ), e.toFun = { toFun := fun a => ⟨↑a, ⋯⟩, continuous_toFun := ⋯ }
+but is expected to have type
+  ∃ (e : ↑FU1 ≃ₕ ↑U1), e.toFun = singularSubspaceInclusion FU1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:86:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B.H (t, ?m.755)
+in the target expression
+  HU1 (t, z) ∈ FU1
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+inst✝ : PathConnectedSpace ↑Y
+hInv : InvUpTo 3 n Y
+s : Side := minusSide n
+hsub : tailMinusSide n Y ⊆ minusBoundary n Y
+hzero : integralRelativeHomologyMap 2 (ContinuousMap.id ↑Y) ⋯ = 0
+h1sub : Subsingleton ↑(integralRelativeHomology 1 (tailMinusSide n Y))
+sc : (integralTripleShortComplex (tailMinusSide n Y) (minusBoundary n Y) hsub).ShortExact :=
+  integralTripleShortComplex_shortExact (tailMinusSide n Y) (minusBoundary n Y) hsub
+hδ_bij : Bijective ⇑(integralTripleConnecting (tailMinusSide n Y) (minusBoundary n Y) hsub 1)
+eTriple : ↑(integralRelativeHomology (1 + 1) (minusBoundary n Y)) ≃ₗ[ℤ]
+  ↑(integralRelativeHomology 1 (subOfSubset (tailMinusSide n Y) (minusBoundary n Y))) :=
+  LinearEquiv.ofBijective (integralTripleConnecting (tailMinusSide n Y) (minusBoundary n Y) hsub 1) hδ_bij
+B : FrontierCollarBuffer Y
+MB : Set ↑Y := minusBoundary n Y
+U1 : Set ↑MB := {z | ↑↑z ∈ B.U_buf}
+U2 : Set ↑MB := subOfSubset (tailMinusSide n Y) (minusBoundary n Y)
+hcov : interior U1 ∪ interior U2 = univ
+hexc : Bijective ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion U1) ⋯)
+hH_MB : ∀ (t : ↑I) (z : ↑U1), B.H (t, ↑↑↑z) ∈ frontier Y ∪ Y ∩ sideSet U s
+HU1 : C(↑I × ↑U1, ↑U1) := { toFun := fun p => ⟨⟨⟨B.H (p.1, ↑↑↑p.2), ⋯⟩, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+FU1 : Set ↑U1 := {z | ↑↑↑z ∈ frontier Y}
+t : ↑I
+z : ↑U1
+hfr : z ∈ FU1
+⊢ HU1 (t, z) ∈ FU1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:90:85: error: Invalid projection: Type of
+  hz
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:93:15: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:95:21: error: Type mismatch
+  (B.H_strata t (?m.852 z) s).mpr hs
+has type
+  B.H (t, ?m.852 z) ∈ sideSet U s
+but is expected to have type
+  HU1 (t, z) ∈ fun z => sideSet U s (?m.852 z)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:96:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:91:50: error: Invalid projection: Type of
+  hz
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:120:52: error(lean.unknownIdentifier): Unknown identifier `I3A.sideSet_locallyPathConnected`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:133:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.ρ ↑↑a
+in the target expression
+  ↑↑a ∈ {w | |N.ρ w - N.c| < ε}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+this : LocallyPathConnectedSpace ↑(sideSet U s)
+A : Set ↑(sideSet U s) := {w | ↑w ∈ frontier X}
+a : ↑A
+ha_eq : N.ρ ↑↑a = N.c
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+haR : {↑↑a} ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+O_W : Set ↑(W U) := R_c ∩ {w | |N.ρ w - N.c| < ε}
+hO_W : IsOpen[instTopologicalSpaceSubtype] O_W
+O' : Set ↑(sideSet U s) := Subtype.val ⁻¹' O_W
+hO' : IsOpen[instTopologicalSpaceSubtype] O'
+⊢ ↑↑a ∈ {w | |N.ρ w - N.c| < ε}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:171:55: error: Application type mismatch: The argument
+  Eq.symm (connectedComponent_eq hxy)
+has type
+  connectedComponent x = connectedComponent y
+but is expected to have type
+  connectedComponent ↑⟨y, hy⟩ = connectedComponent x
+in the application
+  ConnectedComponents.coe_eq_coe.mpr (Eq.symm (connectedComponent_eq hxy))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:193:82: error(lean.unknownIdentifier): Unknown constant `ConnectedComponents.congr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CH2ToFrontierH1.lean:179:22: error: unsolved goals
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+inst✝ : PathConnectedSpace ↑Y
+hInv : InvUpTo 3 n Y
+hAF : I4ArchFree (minusSide n) Y
+s : Side := minusSide n
+eH2 :
+  ↑(integralRelativeHomology 2 (minusBoundary n Y)) ≃ₗ[ℤ]
+    ↑(integralRelativeHomology 1 (frontierSideSub (minusSide n) Y))
+this✝² : LocallyPathConnectedSpace ↑(frontier Y) := frontier_locallyPathConnected NY
+this✝¹ : LocallyPathConnectedSpace ↑(frontierSide s Y) := frontierSide_lpc NY s
+this✝ : Finite (ConnectedComponents ↑(frontierSide s Y))
+eFS : ↑(frontierSideSub s Y) ≃ₜ ↑(frontierSide s Y) :=
+  { toFun := fun x => ⟨↑↑x, ⋯⟩, invFun := fun x => ⟨⟨↑x, ⋯⟩, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+this : LocallyPathConnectedSpace ↑(frontierSideSub s Y) :=
+  IsQuotientMap.locallyPathConnectedSpace (Homeomorph.isQuotientMap eFS.symm)
+⊢ ∃ Φ, Surjective ⇑Φ
+
+exit=1 killed=None peak_rss_kb=4349072 secs=8 run=036-I4CH2ToFrontierH1

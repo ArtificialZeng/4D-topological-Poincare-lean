@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CPunctBall1.lean:42:6: error: linarith failed to find a contradiction
+B : Set (Disk 1) := ball 0 1
+A : Set ↑B := {z | ↑z ≠ 0}
+this✝ : ContractibleSpace ↑B := Convex.contractibleSpace (convex_ball 0 1) (Exists.intro 0 (mem_ball_self zero_lt_one))
+hB1 : Subsingleton ↑(integralSingularHomology 1 ↑B)
+hδ_inj : Function.Injective ⇑(integralRelativeConnecting 0 A)
+hsign : ∀ (a : ↑A), (↑↑a).ofLp 0 ≠ 0
+sgn : ↑A → Bool := fun a => decide (0 < (↑↑a).ofLp 0)
+posPt : ↑A := ⟨⟨PiLp.single 2 0 (1 / 2), ⋯⟩, ⋯⟩
+negPt : ↑A := ⟨⟨PiLp.single 2 0 (-(1 / 2)), ⋯⟩, ⋯⟩
+a : ↑A
+ha : 0 < (↑↑a).ofLp 0
+seg : ↑I → Disk 1 := fun t => (1 - ↑t) • ↑↑a + ↑t • ↑↑posPt
+hsegB : ∀ (t : ↑I), seg t ∈ B
+t : ↑I
+h0 : seg t = 0
+hval : (seg t).ofLp 0 = WithLp.ofLp 0 0
+hpos : 0 < (1 - ↑t) * (↑↑a).ofLp 0 + ↑t * (1 / 2)
+this : (seg t).ofLp 0 = (1 - ↑t) * (↑↑a).ofLp 0 + ↑t * (1 / 2)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CPunctBall1.lean:58:6: error: linarith failed to find a contradiction
+B : Set (Disk 1) := ball 0 1
+A : Set ↑B := {z | ↑z ≠ 0}
+this✝ : ContractibleSpace ↑B := Convex.contractibleSpace (convex_ball 0 1) (Exists.intro 0 (mem_ball_self zero_lt_one))
+hB1 : Subsingleton ↑(integralSingularHomology 1 ↑B)
+hδ_inj : Function.Injective ⇑(integralRelativeConnecting 0 A)
+hsign : ∀ (a : ↑A), (↑↑a).ofLp 0 ≠ 0
+sgn : ↑A → Bool := fun a => decide (0 < (↑↑a).ofLp 0)
+posPt : ↑A := ⟨⟨PiLp.single 2 0 (1 / 2), ⋯⟩, ⋯⟩
+negPt : ↑A := ⟨⟨PiLp.single 2 0 (-(1 / 2)), ⋯⟩, ⋯⟩
+hjoin_pos : ∀ (a : ↑A), 0 < (↑↑a).ofLp 0 → Joined a posPt
+a : ↑A
+ha : (↑↑a).ofLp 0 < 0
+seg : ↑I → Disk 1 := fun t => (1 - ↑t) • ↑↑a + ↑t • ↑↑negPt
+hsegB : ∀ (t : ↑I), seg t ∈ B
+t : ↑I
+h0 : seg t = 0
+hval : (seg t).ofLp 0 = WithLp.ofLp 0 0
+hneg : (1 - ↑t) * (↑↑a).ofLp 0 + ↑t * -(1 / 2) < 0
+this : (seg t).ofLp 0 = (1 - ↑t) * (↑↑a).ofLp 0 + ↑t * -(1 / 2)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CPunctBall1.lean:65:24: error: Application type mismatch: The argument
+  le_of_lt
+has type
+  ?m.1217 < ?m.1218 → ?m.1217 ≤ ?m.1218
+but is expected to have type
+  a ∈ {a | 0 < (↑↑a).ofLp 0} → a ∈ {a | 0 ≤ (↑↑a).ofLp 0}
+in the application
+  Iff.intro le_of_lt
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CPunctBall1.lean:72:17: error(lean.unknownIdentifier): Unknown identifier `clopen_continuous_mem`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CPunctBall1.lean:74:17: error(lean.unknownIdentifier): Unknown identifier `clopen_continuous_mem`
+
+exit=1 killed=None peak_rss_kb=4295600 secs=23 run=033-I4CPunctBall1
