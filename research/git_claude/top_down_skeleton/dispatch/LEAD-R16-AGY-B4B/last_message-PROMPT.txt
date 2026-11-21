@@ -1,0 +1,36 @@
+Waiting for the running probes (`B4AStageInterior_diag` and `B4AObstruction`) to finish.
+Waiting for the running probes (`B4AStageInterior` and `B4AObstruction`) to finish.
+Waiting for `B4AObstruction` and profiled `B4AStageInterior` probes to complete.
+Waiting for `B4AStageInterior` (profiled) and `B4AObstruction` probes to finish.
+Waiting for official build `B4AObstruction` and probe `B4AStageInterior` to complete.
+Waiting for `B4AStageInterior` and `B4AConn` probes to finish.
+Waiting for `B4AStageInterior` and `B4AConn` probes to complete.
+Waiting for `B4AStageInterior` probe to finish.
+Waiting for `B4AMeridian` probe to finish.
+Waiting for `B4AMeridian` probe to finish.
+Waiting for `B4AMeridian` probe to finish.
+Waiting for `B4AMeridian` probe to finish.
+Waiting for `B4AMeridian` probe to finish.
+Waiting for official build `B4AMeridian` and probe `B4AProof` to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for `B4AProof` probe to finish.
+Waiting for official build `B4AProof` and probe `B4AAudit` to finish.
+Waiting for `B4AAudit` probe and official build to complete.
+T1: DONE (`LANE_STATUS.md`). Frozen `geometricDualNegligibleTarget` is FALSE AS WRITTEN: `MovedCores` omits off-boundary avoidance (`MovedCoresOffBoundary`), allowing a smooth boundary dome on `physicalBoundary Q 2 ∩ interior (Handle Q)` whose meridian is null in `Complement Q` but nontrivial in `π₁(M.spineᶜ)`.
+T2 (obstruction, repair, consumer step, reduction): DONE/REDUCED, all official exit 0:
+- Obstruction: `not_negligible_of_boundaryDome` (`B4AObstruction`, `build/B4AObstruction-001.json`, exit 0).
+- Frozen repair: `MovedCoresOffBoundary`, `geometricDualNegligibleTargetR2`, `lemma31MovesTargetR2` (`B4AStatements`, `build/B4AStatements-001.json`, exit 0).
+- Consumer step (exact frozen `lemma31Target` unchanged): `lemma31_of_partsR2` (`B4AProof`, `build/B4AProof-001.json`, exit 0).
+- Unconditional sub-theorems proved: `complement_pathConnected` (`B4AConn`, `build/B4AConn-001.json`, exit 0), `isClosed_movedUnion` (`B4AProof`, exit 0), plus meridian nullity & clopen propagation `nullhomotopic_of_circle_null`, `dual_kills_base`, `simplePoint_nullNbhd` (`B4AMeridian`, `build/B4AMeridian-001.json`, exit 0).
+- Compiled reduction: `geometricDualNegligibleTargetR2_of_localCharts` (`B4AProof`, exit 0) reduces `geometricDualNegligibleTargetR2` (path-connectedness, π₁ surjectivity, π₁ injectivity) to 3 frozen local IFT product-chart leaves in `B4AMeridian`: `SimplePointChartsTarget`, `DualPointChartsTarget`, `DoublePointChartsTarget` (open; unbuilt drafts preserved in `dev/drafts/`).
+T3: DONE. Throwing audit `B4AAudit` (`build/B4AAudit-001.json`, exit 0) verified exact types and transitive closure of all 138 owned constants across all 5 modules (83,853 closure constants; axioms only `propext`, `Classical.choice`, `Quot.sound`).
+
+Completion estimate: 85% of brief targets (T1 100%, obstruction + repair + consumer step + meridian nullity + path-connectedness + surjectivity + injectivity reduction 100%, T3 audit 100%; 3 local IFT chart leaves remain open with drafts in `dev/drafts/`).
+
+Lead decision needed: adopt `MovedCoresOffBoundary` into B4a (`lemma31MovesTargetR2`) and B4b (`geometricDualNegligibleTargetR2`) so `lemma31_of_partsR2` preserves frozen `lemma31Target` and `row4_of_leaves` unchanged, and dispatch a short follow-up to compile the 3 local IFT chart leaves from `dev/drafts/`.
+
+HANDOFF.md: `/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/HANDOFF.md`

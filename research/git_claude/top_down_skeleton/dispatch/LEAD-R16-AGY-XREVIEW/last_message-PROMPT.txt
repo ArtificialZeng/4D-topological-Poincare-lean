@@ -1,0 +1,14 @@
+1. Targets:
+- REVIEW_ROW4.md: DONE (R4XStatements.lean verdict: ACCEPT WITH CHANGES — upper_subset `⊆` falsifies graftPi1Target and ChildCollar lacks spine protection; canonical = R4X + 2 mandatory edits, porting R4AInhabit theorems; root-block thinning flagged).
+- REVIEW_RETAINED.md: DONE (RGXStatements.lean verdict: ACCEPT; canonical = RGX as-is; CertifiedOffLimitCompatibility and ActualCertifiedStageCompat proved logically equivalent; RGXLocalCollar verified; RGA ports listed).
+- REVIEW_B2R2.md: DONE (B2CStatementsR2.lean / AdmissibleInput verified against A2/A3; exists_admissible_not_b2s2_R2 verified; PROMPT3 collar-saturation audited: connecting orbits of S.V avoid closure D.N across all 3 faces incl. Z.side iff closure D.N itself is saturated, but 4 concrete counterexamples/gaps break PROMPT3 as stated, incl. failure of hOld and B2CMarkedTrajectoryCutoffSupply on an ideal product collar when critical heights enter [0, delta]).
+- MERGE.md: DONE (20 lines, <= 30 lines; canonical Row 4 = R4X + 2 fixes, canonical Retained = RGX as-is, with exact port lists).
+
+2. Completion estimate: 100%.
+
+3. Decisions for the lead:
+- Row 4: apply the 2 mandatory edits to R4XStatements.lean (`⊆` -> `=` at :69, spine protection on ChildCollar at :38-49) and decide whether universal graftPi1Target needs root-block thinning or specialization to the actual thinned-root placement.
+- Retained Geometry: adopt RGX as canonical; switch downstream consumers from opaque ActualSBDefining.actualSBDefiningData to ActualStableStage.definingData and migrate Row 10 consumers forward to R4.
+- H2 B2 / PROMPT3: amend PROMPT3 R1-R2 before freezing R3 to require saturation inside closure D.N + frontier Z.carrier ⊆ D.N, band separation S.f '' Crit S ⊆ (delta, 1 - delta) (and strip windows in (delta, 1 - delta)), and EqOn C.strip.V S.V D.N.
+
+4. Handoff: /Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_xreview_r16_agy/HANDOFF.md

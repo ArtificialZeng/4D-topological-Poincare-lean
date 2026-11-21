@@ -1,0 +1,19 @@
+Waiting for the sequential probe run (`R4AStatements`, `R4AAssembly`, `R4AInhabit`, `R4AAudit`) to complete before running the official builds and freeze.
+Waiting for the probes of `R4AInhabit` and `R4AAudit` to complete.
+Waiting for `R4AAudit` probe, statement freeze, and the four sequential official builds (`R4AStatements`, `R4AAssembly`, `R4AInhabit`, `R4AAudit`) to complete.
+Waiting for the warning-free `R4AAudit` probe, official build `R4AAudit-002`, and freeze/receipt verification to finish.
+Waiting for the optimized warning-free `R4AAudit` probe, official build `R4AAudit-002`, and receipt/freeze verification to finish.
+(1) Target status (all official builds exit 0; throwing audit R4AAudit-001 exit 0, 157 owned declarations, 88,617 closure constants, axioms [propext, Quot.sound, Classical.choice]):
+- T1: DONE (Poincare4D.Row4Design.R2.{SubTower, subTowerTarget, Graft, graftTarget, graftPi1Target, addendumSevenTarget} + 22 verbatim rfl-verified unchanged leaves; R4AStatements, official build R4AStatements-001 exit 0, frozen SHA-256 0f394c3ae37a6595055fc59dc2631b2b1d9a099f7318f12333bcfb0015e66f3d in STATEMENT_FREEZE.sha256; CHANGES.md written).
+- T2: DONE (Poincare4D.Row4Design.R2.{theorem42Strong_of, theorem42Target_of, theorem44Strong_of, theorem44Target_of, row4_of_leaves} preserving the exact original Row4Design.theorem42Strong, Row4Design.theorem44Strong, and six Thm51Rows34.R2 conclusions; R4AAssembly, official build R4AAssembly-001 exit 0).
+- T3: DONE for B7a and non-vacuity / REDUCED for B7b Graft inhabitation (subTowerTarget_holds, actualSubTower_block_interior_smooth, refutation1_resolved, row4_of_remaining_leaves proved unconditionally; actualGraftOfCollars, actualGraft, actualGraft_agrees, refutation2_resolved inhabit R2.Graft on actual P, J, C and concrete pinned unaryTower3 reduced to two named open hypotheses: Poincare4D.Row4Design.theorem41Strong and Poincare4D.Row4Design.R2.actualPlacementSmoothHypothesis; R4AInhabit, official build R4AInhabit-001 exit 0).
+- T4: DONE (LEAVES_AFTER.md 27 lines, REVIEW_NOTE.md 28 lines; both <= 40 lines).
+- Audit: DONE (R4AAudit, official build R4AAudit-001 exit 0).
+
+(2) Completion estimate: 100% of the brief's targets (T1-T4 + throwing audit R4AAudit, with the two remaining open hypotheses for smooth actual-placement grafting explicitly named).
+
+(3) Lead decisions needed:
+- Confirm whether R2.Graft stays purely geometric (current freeze) or should add an exterior-pi1 field on collar (already available via B7ExteriorVanKampen.imageExterior_pi1) and/or root-thinning fields before dispatching graftPi1Target universally.
+- Ratify the smooth ambient collar isotopy route for the open actualPlacementSmoothHypothesis (DEFECT #8b).
+
+(4) Handoff path: /Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_refreeze_r16_agy/HANDOFF.md

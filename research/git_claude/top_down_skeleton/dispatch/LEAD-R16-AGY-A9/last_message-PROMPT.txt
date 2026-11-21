@@ -1,0 +1,31 @@
+T1 (`LANE_STATUS.md`) is complete and all 9 scoped Lean modules (`A9AHandleBoundary`, `A9ARefute`, `A9AUnfoldProfile`, `A9AUnfoldRead`, `A9AUnfoldCap`, `A9AUnfoldSphere`, `A9AUnfoldChartRank`, `A9AGlobalWindows`, `A9AAudit`, all ≤ 287 lines) have been written. Waiting for the active probes of `A9AHandleBoundary` and `A9AUnfoldProfile` to finish.
+Probing and officially building `A9AUnfoldProfile` and `A9AHandleBoundary` after applying the single-line fixes. Waiting for both tasks to finish.
+`A9AUnfoldProfile` compiled officially (`exit_code=0`, `A9AUnfoldProfile-002.json`). Now waiting for `A9AHandleBoundary` and `A9AUnfoldRead` to finish probing and building.
+Probing and officially building `A9AUnfoldRead` and `A9ARefute` after applying the targeted fixes. Waiting for completion.
+Applied the one-line fix to `inwardPushLinear_injective` in `A9AUnfoldRead` and launched its probe/build. Waiting for `A9ARefute` and `A9AUnfoldRead` to finish.
+Fixed the final line in `A9ARefute` (`row3Torus_mem_handleBoundary`) and started its probe/build. Waiting for `A9AUnfoldRead` and `A9ARefute` to complete.
+`A9ARefute` passed its probe (`exit=0`) and is running its official build; `A9AUnfoldRead` is running its probe/build after fixing the four syntax issues. Waiting for both tasks to finish.
+`A9ARefute` compiled officially (`exit_code=0`, `A9ARefute-001.json`). Waiting for `A9AUnfoldRead` to finish.
+Pre-cleaned `A9AUnfoldCap`, `A9AUnfoldSphere`, and `A9AUnfoldChartRank` (all 9 modules ≤ 298 lines). Waiting for `A9AUnfoldRead` to finish building.
+Waiting for the sequential probe-and-build pipeline (`A9AUnfoldCap` → `A9AUnfoldSphere` → `A9AUnfoldChartRank` → `A9AGlobalWindows` → `A9AAudit`) to report back.
+Waiting for `task-364` (sequential probe and official build pipeline for `A9AUnfoldCap` through `A9AAudit`) to finish.
+Waiting for the resumable 5-module probe-and-build pipeline (`task-372`) to report back.
+Waiting for `task-384` (probe and official build pipeline for `A9AUnfoldSphere` through `A9AAudit`) to report back.
+Waiting for `task-424` (`A9AUnfoldChartRank`) and `task-425` (`A9AGlobalWindows`) to finish probing and building.
+Waiting for `task-435` (`A9AGlobalWindows` probe + official build) to finish; `A9AUnfoldChartRank` officially built (`exit_code=0`).
+Waiting for `task-441` (`A9AAudit` probe + official build) to finish.
+LEAD-R16-AGY-A9 COMPLETE (scope: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy).
+
+T1: DONE. LANE_STATUS.md written; frozen Row3Geometry, torusTransverseOnceTarget, and a9Target are provably REFUTED under D6 in A9AHandleBoundary (exit 0) and A9ARefute (exit 0): row3Geometry_isEmpty_of_port, not_torusTransverseOnceTarget, not_a9_of_tower, not_a9Target_of_exists_tower (frozen torusCompressionBridgeTarget is vacuous).
+T2: DONE. Radius-7/8 cap fold removed with verified rank 2 across both s=0 and s=1/7 in native atlas chart compressionChartAt and composed relative homotopy preserving original marks; all officially built (exit 0): A9AUnfoldProfile (unfoldR12_deriv_ne_zero), A9AUnfoldRead (unfoldedRoundingRead_rank_two, pushedRoundingRead_rank_two), A9AUnfoldCap (row3UnfoldedCollared, row3UnfoldedCapHomotopy), A9AUnfoldSphere (row3UnfoldedRounded, row3UnfoldedRoundedFromOriginal, row3UnfoldedRoundedFromInward, row3UnfoldedRounded_from_compression, row3UnfoldedRounded_meridian), A9AUnfoldChartRank (chartUnfoldedRead, nativeChart_unfolded_smooth_and_rank_two, nativeChart_cutoff_rank_two).
+T3: REDUCED. A9AGlobalWindows officially built (exit 0): inwardTorus, inwardTorus_homotopic_torus, Row3GeometryInward, a9_finite_windows_of_unfolded, a9_transverse_step_from_unfolded, Row3WhitneyDualInward.toOutput, torusCompressionBridgeTargetInward_of_parts, a9TargetInward_of_parts — reducing repaired targets to 3 named open statements (CompatibleInwardGeometryTarget, CapInteriorSmoothingTarget, ParallelCapWhitneyPairingTarget).
+Audit: DONE. Throwing A9AAudit officially built (A9AAudit-001.json, exit 0): A9A_AUDIT_PASS OWNED 325 CLOSURE 88833 AXIOMS [propext, Quot.sound, Classical.choice], zero sorry/unsafe/partial/CompressionNormalTube deps; all 9 modules <= 300 lines, <= 2 official attempts.
+
+Honest completion: brief done criteria 100% met (T1 DONE, T2 DONE, T3 REDUCED, A9AAudit PASS); unconditional repaired a9Target ~45% (cap unfolding + native rank-2 + homotopy + GPL window step + algebraic pairing done; compatible interior charts/extended-core parametrization, cap-interior smoothing on rho <= 3/4, and parallel-cap Whitney pairing remain open).
+
+Lead decisions needed:
+(a) Ratify repairing Row3Geometry.torus_eq (R34Row3R2.lean:67) to inwardTorus at r0 in Ioo (2/3) 1 (Row3GeometryInward; preserves all Row 4 consumers unchanged).
+(b) Audit ImmersedCleanCollar.torus_immersion (R34Row4R2.lean:182) and PortCollar.torus_immersion (R4DStatements.lean:300), which hit the same boundary-of-Handle obstruction at depth 3.
+(c) Dispatch the 3 named open obligations (CompatibleInwardGeometryTarget, CapInteriorSmoothingTarget, ParallelCapWhitneyPairingTarget) under Row3GeometryInward.
+
+HANDOFF: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/HANDOFF.md

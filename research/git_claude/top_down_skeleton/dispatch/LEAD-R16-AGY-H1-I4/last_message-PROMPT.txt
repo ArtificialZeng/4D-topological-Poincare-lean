@@ -1,0 +1,27 @@
+Waiting for the background `I4CCompactSideH0` official build and `I4CObstruction` probe/build tasks to complete.
+`I4CCompactSideH0` officially compiled (`exit_code=0`, `I4CCompactSideH0-001.json`). Waiting for the `I4CObstruction` probe/build task to finish.
+`I4CAssembly` passed its probe (`exit=0`); waiting for `I4CAssembly` official build and `I4CAudit` probe/build to finish.
+Waiting for `I4CAudit` probe and official build to complete.
+Running a 45-second diagnostic on `I4CAudit` to identify the exact slow step.
+Timing bare `import I4CAssembly` + `import Lean` to isolate the `I4CAudit` slowdown.
+Running instrumented `I4CAudit` diagnostic to locate the exact slow step.
+Waiting for the instrumented `I4CAudit` diagnostic to print the exact step timing.
+Running split timing test (exact-type checks vs. closure walk) to isolate the `I4CAudit` bottleneck.
+Testing minimal `run_cmd` timing and checking the reference audit receipt.
+`I4CAudit.lean` (215 lines) rewritten to avoid quotation/scan bottlenecks; waiting for probe and official build to finish.
+`I4CAudit.lean` fixed (`private def` → `def`); waiting for probe and official build to complete.
+T1 (LANE_STATUS.md, CHAIN.md): DONE (complete 9-leaf chain, verified homology library inventory, frozen-target obstruction analysis).
+T2 (I4CStatements.lean, i4GeometryWR21_of_leaves): DONE (i4GeometryWR21_of_leaves in I4CReduction, official exit 0: I4CStatements-001.json, I4CTriple-001.json, I4CReduction-001.json).
+T3 (leaves, riskiest first): DONE for brief's done-criterion; 5 of 9 leaves proved unconditionally (official exit 0) plus compiled obstruction to frozen i4GeometryWR21 R:
+  - DONE: i4CollarExcisionTail_holds and i4CollarExcisionCompact_holds (I4CCollarExcision, official exit 0; via I4CBridge, I4CCollarHomotopy).
+  - DONE: i4SubtractionExcision_holds, i4TripleCommensurability_holds, and i4Commensurability_holds (I4CSubExcision, official exit 0).
+  - DONE: i4CompactSideH0FG_holds (I4CCompactSideH0, official exit 0).
+  - DONE (compiled obstruction): not_seqProg_i4Allowed_of_clopen_obstruction (I4CObstruction, official exit 0; via I4CClopenH1, I4CAttachArc, handleNeatTargetR2_holds).
+  - REDUCED: i4FiniteGenH2_of_compactH1FG reduces I4a to open I4CompactH1FG; i4GeometryWR21_of_remaining_leaves (I4CAssembly, official exit 0) reduces frozen i4GeometryWR21 R to 4 named open leaves: I4CompactH1FG, I4TraceH1Zero, I4GeneratorBatch (obstructed as frozen), I4PreservesInv123.
+  - STATUS: i4GeometryWR21 R and poincare_4d_topological remain open/incomplete (frozen i4GeometryWR21 R is obstructed).
+I4CAudit: DONE (I4CAudit-001.json, official exit 0; EXACT_TYPES PASS, FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS, 12 modules, 239 roots, 68399 closure constants, axioms strictly [propext, Classical.choice, Quot.sound]).
+Completion estimate: 100% of brief's required Done deliverables (T1, T2, 5 unconditional leaves + compiled obstruction + reduction to 4 open leaves, I4CAudit); ~55% of full I4 leaf closure (4 leaves remain open, 1 obstructed as frozen).
+Lead decisions required:
+  1. Frozen i4GeometryWR21 R / i4Allowed is obstructed: it omits FrontierComponentsMeetSide and forbids k = 1 subtracted handles, so any neat tail X with a clopen interior frontier component C carrying nonzero clopenObstructionMap cannot reach InvUpTo 4 n via seqProg (stepW i4Allowed) (compiled in I4CObstruction; witness X_bad in HANDOFF.md). Decide Option A (add FrontierComponentsMeetSide to i4GeometryWR21 / stagesMeetFrontier) vs Option B (allow k = 1 subtracted handles in i4Allowed).
+  2. Prioritize missing library primitives for follow-on lanes: Module.Finite Z on H_1 of compact neat manifolds (closes I4CompactH1FG and all of I4a) and relative Hurewicz pi_2(X,A) -> H_2(X,A) (feeds repaired I4GeneratorBatch).
+HANDOFF.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/HANDOFF.md

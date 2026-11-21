@@ -1,0 +1,23 @@
+Waiting for `print_defs.lean` to output the exact Lean definitions of `RelativePi1Zero`, `OriginalRealization`, `W`, `bottom`, and `top`.
+Waiting for `print_defs2.lean` to show `CappedCylinder`, `bottom`, `top`, `OriginalMorseData`, and `MorseInputs`.
+Probing and building `I4CRepairR22`, `I4CAdjudicateCX`, and `I4CWitnessModel` in parallel.
+Probing and building `I4CWitnessModel`, `I4CRepairR22`, and `I4CAdjudicateCX` in parallel.
+Probing and building `I4CWitnessModel` (251 lines) and `I4CAdjudicateCX` (295 lines); `I4CWitness.lean` is written and ready next.
+Probing and building `I4CWitnessModel`, `I4CAdjudicateCX`, `I4CWitnessGeom`, and `I4CWitness` sequentially.
+`I4CWitnessModel` officially compiled (`exit_code=0`). Fixed the one remaining line in `I4CAdjudicateCX` and running probe/build for `I4CAdjudicateCX`, `I4CWitnessGeom`, and `I4CWitness`.
+`I4CAdjudicateCX` officially compiled (`exit_code=0`). Fixed `I4CWitnessGeom` and running probe/build for `I4CWitnessGeom` and `I4CWitness`.
+Fixed the single line in `I4CWitnessGeom` and running probe/build for `I4CWitnessGeom` and `I4CWitness`.
+`I4CWitnessGeom` officially compiled (`exit_code=0`). Fixed `I4CWitness` (201 lines) and waiting for probe/build to finish.
+Updated `I4CAudit.lean` (241 lines, covering all 17 owned modules and 16 key theorems) and wrote `VERDICT.md` (19 lines). Waiting for `I4CAudit` probe and official build to complete.
+Verdict: frozen i4GeometryWR21 R is FALSE AS STATED.
+T1 (formal witness): REDUCED to the explicit named geometric bundle WitnessRegularityAndInv3 R (not_i4GeometryWR21_of_witness in I4CWitness, official exit 0: I4CWitnessModel-001.json, I4CWitnessGeom-001.json, I4CWitness-001.json); closedness, band/depth bounds (exists_deep_witnessTail), clopen interior frontier witnessC0 (witnessC0_props), global S^1 retraction witnessRetMap, and nonzero obstruction class (witnessTail_clopenObstruction_ne_zero) are proved unconditionally with zero hypotheses.
+T2 (paired run adjudication): DONE — the paired run's ConnectingDiskImageLeaf (I4XDiskGeneration.lean:21) and DiskGenerationLeaf (I4XStatements.lean:76) are FALSE on our witness (clopenObstructionMap_eq_zero_of_mem_span_cxDiskClasses, not_cxConnectingDiskImage_of_clopen_obstruction in I4CAdjudicateCX-001.json; not_cxConnectingDiskImageLeaf_of_witness, not_cxDiskGenerationLeaf_of_witness in I4CWitness-001.json, all official exit 0).
+T3 (VERDICT.md + repair): DONE — VERDICT.md (19 lines <= 40) plus compiled minimal repair i4AllowedR22/i4GeometryWR22 in I4CRepairR22-001.json (official exit 0: improveTarget_three_of_WR22 and improveTargets_of_geometry_R22 with unchanged stagesMeetFrontier R, clopenObstructionMap_eq_zero_of_frontierComponentsMeetSide, and 2-step reduction i4GeometryWR22_of_two_stage_leaves reusing all 5 unconditionally proved I4 leaves).
+Audit: DONE (I4CAudit-002.json, official exit 0; EXACT_TYPES PASS on 16 theorems, FROZEN_DEFINITIONS_AND_OPEN_STATUS PASS, 17 owned modules, 404 roots, 69689 closure constants, axioms strictly [propext, Classical.choice, Quot.sound]).
+Completion estimate of Continuation 2 targets: 92% (T2, T3 with re-proved repair reduction, and full audit 100% done; T1 proves the explicit polynomial witness, clopen interior frontier, and nonzero obstruction class unconditionally and reduces ¬ i4GeometryWR21 R to WitnessRegularityAndInv3 R; original i4GeometryWR21 R and poincare_4d_topological remain open/incomplete).
+Lead decision required: adopt the single recommended repair i4AllowedR22 (m = .subtract ∧ (k = 1 ∨ k = 2)) in H1HandleTargetR21 (rejecting FrontierComponentsMeetSide as an input hypothesis because stagesMeetFrontier R cannot discharge it on arbitrary InvUpTo 3 ProtectedTails), and allocate follow-on leaves for I4TunnelIsolatedFrontier, compact H_1 FG, and relative Hurewicz on connected-frontier tails.
+VERDICT.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/VERDICT.md
+HANDOFF.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/HANDOFF.md
+Final verification complete: all 19 official build receipts exited 0 (kill=None), all 18 Lean modules are <= 300 lines, VERDICT.md is 19 lines, and no files outside lead_h1_i4_chain_r16 were modified.
+VERDICT.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/VERDICT.md
+HANDOFF.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/HANDOFF.md

@@ -1,0 +1,23 @@
+`I5CReduction` (T2) and `I5CPi1Disk` are officially built (`exit_code=0`). Waiting for the sequential build of the L5 (`I5CPi1*`), L6 (`I5CInv123*`), and L1 (`I5CFrontier*`) modules to finish.
+`I5CPi1DiskSubdiv` is officially built (`exit_code=0`). Fixed `I5CPi1Sphere` and resumed the sequential build of the remaining L5, L6, and L1 modules.
+Fixed `I5CPi1Sphere` continuity proofs and resumed the sequential build of the L5, L6, and L1 chains.
+`I5CPi1Sphere` is officially built (`exit_code=0`). Fixed `I5CPi1Cocore` and resumed the sequential build of the L5, L6, and L1 chains.
+Fixed the two subtype-inference lines in `I5CPi1Cocore` and resumed the sequential build of the L5, L6, and L1 chains.
+Added the subtype annotations in `I5CPi1Cocore` and resumed the sequential build of the L5, L6, and L1 chains.
+Fixed `I5CPi1Cocore` and `I5CPi1Transport`, and started the sequential build for the remaining L5 modules (`I5CPi1Cocore`, `I5CPi1Transport`, `I5CPi1Transfer`).
+Fixed the `Continuous` type annotation in `I5CPi1Cocore` and resumed the L5 build (`I5CPi1Cocore`, `I5CPi1Transport`, `I5CPi1Transfer`).
+Moved unbuilt WIP drafts cleanly to `dev/wip/` and started probing and officially building `I5CStatus` and `I5CAudit`.
+Rewrote `I5CAudit` to scan owned module headers and use `Lean.collectAxioms`, updated `LANE_STATUS.md` and `PROGRESS.md`, and launched the `I5CAudit` probe and official build.
+LEAD-R16-AGY-H1-I5 final report (scope: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16)
+T1: DONE — LANE_STATUS.md and CHAIN.md (full DAG, clauses fed, size classes, Mathlib/tree pi1 & homology audit).
+T2: DONE — I5CStatements (I5CStatements-001.json, exit 0), I5COuterSite, I5CNeatTransverse, I5CPeelStep, I5CReduction (I5CReduction-001.json, exit 0): i5GeometryW_of_leaves and i5GeometryR2_of_leaves.
+T3 (L2 FiniteFrontierNullHomotopyLeaf): DONE (0 hypotheses) — finiteFrontierNullHomotopyLeaf_holds in I5CNullHomotopy (I5CNullHomotopy-001.json, exit 0).
+T3 (L3 TransverseDiskApproximationLeaf, Risk #1 XL): REDUCED — transverseDiskApproximationLeaf_of_subleaves in I5CDiskApproxReduce (I5CDiskApproxReduce-001.json, exit 0) to FrontierEmbeddedGeneratorsLeaf, SmoothEmbeddedDisksLeaf, DisjointInteriorTransversalityLeaf.
+T3 (L4 InnermostDiskPeelingLeaf, Risk #2 L): REDUCED (finiteness proved unconditionally) — interiorMeetComps_finite and innermostDiskPeelingLeaf_of_subdisk in I5CPeelFinite (I5CPeelFinite-001.json, exit 0) to InnermostSubdiskLeaf.
+T3 (L5 InteriorTwoHandlePi1Leaf foundation): PARTIAL — DiskAttachment.pi1_surjective (I5CPi1Disk-002.json, I5CPi1DiskSubdiv-001.json, exit 0), simplyConnectedSpace_cd2Sphere and vanKampen_left_injective (I5CPi1Sphere-001.json, exit 0); full L5/L6/L1 drafts saved in dev/wip/ (0 official strikes used).
+T3 (L1, L5, L6, L7): NOT DONE — remain open hypotheses in I5CStatus.i5GeometryW_of_open_leaves and improveTargets_of_i5_open_leaves (I5CStatus-001.json, exit 0).
+Audit: DONE — I5CAudit (I5CAudit-001.json, exit 0): exact Meta.isDefEq types PASS, 12 owned modules, 357 roots, zero sorry/axiom/unsafe/partial/implemented_by, std3 closure axioms only #[Quot.sound, Classical.choice, propext].
+Completion estimate: ~35% of full i5GeometryW R (100% of T1, T2, Audit, and L2; Risk #1 and Risk #2 compiled reductions + L4 finiteness; L5 disk/sphere/van-Kampen base).
+Honest status: i5GeometryW R and poincare_4d_topological remain OPEN conditional on the 8 open leaves/sub-leaves in I5CStatus.i5GeometryW_of_open_leaves.
+Lead decisions: none blocking; recommend next round first compiles dev/wip/ (L5, L6, L1) and L7 (union_r2 homology), then focuses dedicated lanes on 2D Schoenflies (InnermostSubdiskLeaf) and 5D/4D general position (L3a–L3c).
+HANDOFF: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/HANDOFF.md

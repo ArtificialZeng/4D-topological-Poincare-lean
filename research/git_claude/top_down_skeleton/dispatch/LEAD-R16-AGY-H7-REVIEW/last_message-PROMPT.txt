@@ -1,0 +1,13 @@
+1. Targets:
+- REVIEW.md (<= 80 lines, Q1-Q4): DONE (/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h7_seam_review_r16_agy/REVIEW.md, 53 lines).
+- Compiled verification probe: DONE (RevH7SCheck, run=002-RevH7SCheck, exit 0, standard 3 axioms only: counter_already_fails_empty_transfer, disjoint_pre_chunks_flip_breaks_faces, firstExchangeOwnership_iff_directed, lower_lower_refutes_ownership_and_faces, flipProduct, oriented_faceIncidence_all).
+- Summary verdict: ADOPT A DIFFERENT FIELD — reject FirstExchangeOwnership (false on handle-oriented ExchangedChunks where consecutive seams meet in lower ∩ lower, equivalent to directed (0,1) incidence, no H1-H5 producer, covers 0->1 only); adopt ExchangedSeamIncidence (i != j -> off-side overlap -> i % 2 != j % 2 /\ lower_i /\ lower_j) paired with a parity-flipped CertifiedChunks.orientedSystem projection into the unchanged chunkTrajectoryBridgeTarget_holds.
+
+2. Completion estimate: 100% of the brief's targets.
+
+3. Lead decisions required:
+- Reject FirstExchangeOwnership and adopt ExchangedSeamIncidence together with the parity-flipped CertifiedChunks.orientedSystem (flipEven : Bool) projection (no change to ChunkTrajectoryBridge.lean or cancellationProductTarget_holds).
+- Fix one consistent V/V' parity convention across H2 (H2R5Target.tailLower puts bottom on even n, top on odd n -> flipEven = false, seam 1->0), H3 (EvenConvention, relativeComplexR4), and H6-H7 (Diagram 10.6 V' = bottom -> flipEven = true, seam 0->1).
+
+4. HANDOFF.md path:
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_h7_seam_review_r16_agy/HANDOFF.md

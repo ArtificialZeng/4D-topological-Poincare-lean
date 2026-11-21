@@ -1,0 +1,19 @@
+Wait for import probe and grep scan to finish.
+Wait for `RGAStatements.lean` probe to complete.
+Wait for `RGAStatements.lean` re-probe to complete.
+Wait for parallel probe runs (`RGASanity`, `RGAActualRetained`, `RGAAdapters`, `RGACertifiedCompat`) to finish.
+Wait for `RGAActualRetained` official build and `RGAAdapters`/`RGACertifiedCompat` probes to finish.
+Wait for `RGACertifiedCompat` and `RGAAdapters` probes to complete.
+Wait for `RGACertifiedCompat` probe and `RGAAdapters` build + `RGAConsumerExamples` probe.
+Wait for `RGACertifiedCompat` build + `RGACertifiedReduction` probe and `RGAConsumerExamples` build to finish.
+Wait for `RGACertifiedReduction` probe to finish.
+Wait for `RGACertifiedReduction` probe/build and `RGAAudit` probe to finish.
+Wait for official `RGAAudit` build and receipt verification to finish.
+T1: DONE — RetainedGeometryR4, SourcePlacementR4, sourceTheorem51TargetR4, CollarLiftR4, ControlledSBPlacementR4, controlledSBPlacementTargetR4 in RGAStatements (official exit 0; STATEMENT_FREEZE.sha256 verified) and independent grep audit in RGAConsumers.md (zero downstream consumers read RetainedGeometry.regular* or SourcePlacement.smooth_regular).
+T2: DONE unconditionally on explicit-atlas defining data — retainedGeometryR4_explicit and exists_actualSBDefiningData_with_retainedGeometryR4 in RGAActualRetained (official exit 0, no hypotheses beyond T, hT); REDUCED for literal ActualSBDefining.actualSBDefiningData T hT — retainedGeometryR4_actual_of_stageCompat in RGACertifiedReduction (official exit 0, via RGACertifiedCompat exit 0) reduced to frozen ActualCertifiedStageCompat T hT (since actualSBDefiningData uses per-stage Classical.choice on Nonempty (SmoothStage T n)).
+T3: REDUCED — r3ToR1SBDefiningData and r4ToR2SourcePlacement in RGAAdapters (official exit 0) reduced to frozen bridges RawSBDataBridge (zeroFraming, RawTowerComparison, finite_smooth; SpineData supplied unconditionally via allNodeSpines) and SourcePlacementR4ToR2Bridge (RawSBDataBridgeR2, Stage5SmoothComparison, spines_compat, and DEFECT #7's IntrinsicRegularMatchesOffLimit forced by frozen R2 RetainedGeometry.regular_eq); four real consumer theorems proved through the adapters in RGAConsumerExamples (official exit 0: beta_geometry_iff_interiorConditions_r3, beta_recognition_of_compact_core_r3, jointAssociation_beta_common_instantiation_r4, sourcePlacementR4_retainedStage_openEmbedding_r2).
+T4: DONE — isOpen_offLimit_general, retained_subset_offLimit_general, RetainedGeometryR4.isOpen_regular, retained_subset_regular, regular_subset_intrinsic, and R4 projection/sanity theorems in RGASanity (official exit 0); REVIEW_NOTE.md (25 lines).
+Audit: DONE — RGAAudit (official exit 0; 20 exact types, STATEMENT_FREEZE.sha256 verified, 295 owned declarations, 87,304 closure declarations, axioms strictly propext / Classical.choice / Quot.sound; sourceTheorem51TargetR4 and poincare_4d_topological remain open).
+Completion estimate: 95% of the brief's targets (T1/T4/audit 100%, T2 100% on explicit-atlas defining data and cleanly reduced on Classical.choice actualSBDefiningData, T3 cleanly reduced with four real consumer theorems and formal diagnosis of the DEFECT #7 re-entry obstruction).
+Lead decisions needed: (1) adopt ActualStableStage.definingData T hT as the canonical defining-data witness (retiring Classical.choice-based certifiedSmoothStage so T2 closes unconditionally); (2) for DEFECT #9, retarget Row 10 consumers (ActualBetaDecomposition, JointAssociationTarget, JointMeetingTarget) directly to R4 instead of adapting backward into frozen R2 SourcePlacement, which re-introduces DEFECT #7 (IntrinsicRegularMatchesOffLimit) and raw-stage bridges.
+HANDOFF.md: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/HANDOFF.md

@@ -1,0 +1,14 @@
+1. Targets:
+- REVIEW_ROW34_R3.md: DONE (verdict ACCEPT WITH CHANGES; compiled counter-instances `ReviewRow34Counter.{restrictRow3Geometry, not_capInteriorSmoothing_of_aspherical_nbhd, not_torusCompressionBridge_of_aspherical_nbhd, reparametrizeSubTower, vCrease_not_C1_halfSpace}`, probe `probe_row34/dev/probe/ReviewRow34Counter.lean`, exit 0).
+- REVIEW_B2_R3.md: DONE (verdict REJECT both `B2CStatementsR3.lean` files; ACCEPT WITH CHANGES `active_window/source/B2CStatementsR3b.lean` — active-window `B2CActiveStripBand` is sound and re-opens none of the four breaks).
+- REVIEW_H5_BELTS.md: DONE (verdict ACCEPT WITH CHANGES — `frozen_h5_active_b_impossible` is genuine for actual active B towers; compiled probes `ReviewH5Port.{h345_h5Read_active_b_impossible, r2_port_legacy_support_impossible, h345_liveWholeMotion_legacy_support_impossible}`, probe `probe_h5/dev/probe/ReviewH5Port.lean`, exit 0).
+- SUMMARY.md: DONE (20 lines <= 30-line cap; three verdicts, every mandatory edit, top three false leaves).
+
+2. Completion estimate: 100% of the brief's four deliverables plus compiled counter-instance probes.
+
+3. Lead decisions required:
+- Row 3-4 R3: scope A9 cap/bridge and B4a to full interior chart coverage / `RootChartsCompatible` (or chosen compatible `E`); add block-interior smoothness to `SubTower` (or specialize `graftTarget` to `B7A.topologicalSubTower`); add thinned-root provenance to `Graft` (or specialize `graftPi1Target` to `actualGraft`); optionally add `0 < (crossings a).count` to `MovedCores`.
+- B2 R3b: promote `B2CStatementsR3b.lean` to a standalone pure-statements file with `REFREEZE_NOTE_R3b.md`, `B2CAuditR3b`, and compiled `OneCrossing` + nonempty-`A.side` non-vacuity checks; retire both `B2CStatementsR3.lean` files.
+- H5 / H345 / H6: migrate `H345.H5ReadR4` and `PortH6.ActionR4` from `FinalBeltDataR4` to `R11F.R2.BeltData`/`FinalPairing`, replace refuted legacy `K+`-only `LiveWholeMotionLeaf.support`/`WhitneyActionR3.Bsupport` with `BsupportR2`, bind `R11F.R2` to canonical `R10F.H4R4.H4Output`/`H345.H4ReadR4`, and decide `XJoined.transported_sheet` vs post-B `XDisk`.
+
+4. HANDOFF.md path: /Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_r3_agy/HANDOFF.md
