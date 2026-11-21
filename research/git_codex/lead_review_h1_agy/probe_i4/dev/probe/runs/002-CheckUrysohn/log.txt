@@ -1,0 +1,8 @@
+exists_continuous_zero_one_of_isClosed.{u_1} {X : Type u_1} [TopologicalSpace X] [NormalSpace X] {s t : Set X}
+  (hs : IsClosed s) (ht : IsClosed t) (hd : Disjoint s t) :
+  ∃ f, Set.EqOn (⇑f) 0 s ∧ Set.EqOn (⇑f) 1 t ∧ ∀ (x : X), f x ∈ Set.Icc 0 1
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_h1_agy/probe_i4/dev/probe/CheckUrysohn.lean:6:7: error(lean.unknownIdentifier): Unknown constant `OnePoint.instNormalSpace`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_h1_agy/probe_i4/dev/probe/CheckUrysohn.lean:7:7: error(lean.unknownIdentifier): Unknown constant `OnePoint.isClosed_coe_iff`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_review_h1_agy/probe_i4/dev/probe/CheckUrysohn.lean:8:7: error(lean.unknownIdentifier): Unknown constant `OnePoint.isClosed_image_coe_of_isCompact`
+
+exit=1 killed=None peak_rss_kb=4190816 secs=11 run=002-CheckUrysohn
