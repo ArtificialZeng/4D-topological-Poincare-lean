@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildCrossingRead6.lean:66:4: error: unsolved goals
+case true
+Q : LevelTree
+a : PortIndex Q 1
+k : Fin (childCount Q 1 a)
+z : Plane
+w : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+sign : Fin (Q.kinkCount 2 w) → Bool := Q.sign 2 w
+hz : dist z (FiniteKinkPorts.center (k, true)) < normalRadius
+j : Label (childCount Q 1 a) := (k, true)
+hSrc : (z, 0) ∈ diskSource j
+d : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨z, ⋯⟩
+e : ↑(FiniteKinkCore.holePiece j) := ⟨d, ⋯⟩
+q : GlobalSelfPlumbing.LocalPatch (sign k) :=
+  GlobalPlumbingCore.localAxis (sign k) true (FiniteKinkCore.holeCoordinate j e)
+hh :
+  ↑((ThreeStageSmoothAtlas.homeo sign k) q) =
+    if true = true then (KinkyPlumbing.signedSwap (sign k)) (z - FiniteKinkPorts.center j, 0)
+    else (z - FiniteKinkPorts.center j, 0)
+⊢ FiniteKinkPorts.center (k, false) = FiniteKinkPorts.center (k, false) ∧
+    (KinkyPlumbing.planeTwist (sign k)) z - (KinkyPlumbing.planeTwist (sign k)) (FiniteKinkPorts.center (k, true)) =
+      (KinkyPlumbing.planeTwist (Q.sign 2 ((Q.children 1).symm a) k)) z -
+        (KinkyPlumbing.planeTwist (Q.sign 2 ((Q.children 1).symm a) k)) (FiniteKinkPorts.center (k, true))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildCrossingRead6.lean:70:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨diskPoint sign (k, false) q, hp⟩
+in the target expression
+  diskChart sign (k, false) ⟨diskPoint sign (k, false) q, hp⟩ = FiniteKinkPlumbing.localInclusion sign (k, false).1 q
+
+Q : LevelTree
+a : PortIndex Q 1
+k : Fin (childCount Q 1 a)
+b : Bool
+z : Plane
+hz : dist z (FiniteKinkPorts.center (k, b)) < normalRadius
+w : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+sign : Fin (Q.kinkCount 2 w) → Bool := Q.sign 2 w
+j : Label (childCount Q 1 a) := (k, b)
+hSrc : (z, 0) ∈ diskSource j
+d : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨z, ⋯⟩
+e : ↑(FiniteKinkCore.holePiece j) := ⟨d, ⋯⟩
+q : GlobalSelfPlumbing.LocalPatch (sign k) :=
+  GlobalPlumbingCore.localAxis (sign k) b (FiniteKinkCore.holeCoordinate j e)
+he : diskPoint sign (k, false) q = depthTwoCrossingRead a k b z
+hp : diskPoint sign (k, false) q ∈ diskSource (k, false)
+hq : diskChart sign (k, false) ⟨diskPoint sign (k, false) q, hp⟩ = FiniteKinkPlumbing.localInclusion sign (k, false).1 q
+⊢ let w := (Q.children 1).symm a;
+  let p := depthTwoCrossingRead a k b z;
+  ↑((joinedCore a) z) = (blockIn Q 2 2 ⋯ w) ↑(blockMap (Q.sign 2 w) (some (k, false)) ⟨p, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildCrossingRead6.lean:89:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ↑(blockMap (Q.sign 2 ((Q.children 1).symm a)) (some (k, false)) ⟨_a, ⋯⟩) =
+      ↑(blockMap (Q.sign 2 ((Q.children 1).symm a)) (some (k, false))
+          ⟨depthTwoCrossingRead a k true (FiniteKinkPorts.center (k, true)), ⋯⟩)
+Error: Application type mismatch: The argument
+  depthTwoCrossingRead_mem a k false (FiniteKinkPorts.center (k, false))
+    (Eq.mpr (id (congrFun' (congrArg LT.lt (dist_self (FiniteKinkPorts.center (k, false)))) normalRadius)) hn)
+has type
+  depthTwoCrossingRead a k false (FiniteKinkPorts.center (k, false)) ∈ diskSource (k, false)
+but is expected to have type
+  _a ∈ blockSrc (some (k, false))
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case e_6
+Q : LevelTree
+a : PortIndex Q 1
+k : Fin (childCount Q 1 a)
+hn : 0 < normalRadius
+⊢ ↑(blockMap (Q.sign 2 ((Q.children 1).symm a)) (some (k, false))
+        ⟨depthTwoCrossingRead a k false (FiniteKinkPorts.center (k, false)), ⋯⟩) =
+    ↑(blockMap (Q.sign 2 ((Q.children 1).symm a)) (some (k, false))
+        ⟨depthTwoCrossingRead a k true (FiniteKinkPorts.center (k, true)), ⋯⟩)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    k
+  has type
+    Fin (childCount Q 1 a)
+  but is expected to have type
+    Fin (Q.kinkCount 2 ((Q.children 1).symm a))
+  in the application
+    Prod.mk k
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildCrossingRead6.lean:92:50: error: Type mismatch
+  this
+has type
+  (k, false) ≠ (k, true)
+of sort `Prop` but is expected to have type
+  Label ?m.10
+of sort `Type`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildCrossingRead6.lean:91:91: error: unsolved goals
+n : ℕ
+k : Fin n
+⊢ FiniteKinkPorts.center (k, false) ≠ FiniteKinkPorts.center (k, true)
+
+exit=1 killed=None peak_rss_kb=4520384 secs=53 run=034-A9XChildCrossingRead6
