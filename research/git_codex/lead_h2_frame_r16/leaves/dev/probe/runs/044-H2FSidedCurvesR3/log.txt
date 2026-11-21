@@ -1,0 +1,111 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:38:20: error: linarith failed to find a contradiction
+case left
+t : ↑unitInterval
+ht : ↑t ∈ Ioo 0 1
+e : ℝ := min (↑t) (1 - ↑t) / 2
+he : 0 < min (↑t) (1 - ↑t) / 2
+he₀ : min (↑t) (1 - ↑t) ≤ ↑t
+he₁ : min (↑t) (1 - ↑t) ≤ 1 - ↑t
+g : ℝ → ℝ := fun s => ↑t - e * Real.sin (s / e)
+hgc : ContDiff ℝ ∞ g
+s : ℝ
+hlo : min (↑t) (1 - ↑t) / 2 * -1 ≤ min (↑t) (1 - ↑t) / 2 * Real.sin (s / (min (↑t) (1 - ↑t) / 2))
+hhi : min (↑t) (1 - ↑t) / 2 * Real.sin (s / (min (↑t) (1 - ↑t) / 2)) ≤ min (↑t) (1 - ↑t) / 2 * 1
+a✝ : ↑t - e * Real.sin (s / e) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:38:20: error: linarith failed to find a contradiction
+case right
+t : ↑unitInterval
+ht : ↑t ∈ Ioo 0 1
+e : ℝ := min (↑t) (1 - ↑t) / 2
+he : 0 < min (↑t) (1 - ↑t) / 2
+he₀ : min (↑t) (1 - ↑t) ≤ ↑t
+he₁ : min (↑t) (1 - ↑t) ≤ 1 - ↑t
+g : ℝ → ℝ := fun s => ↑t - e * Real.sin (s / e)
+hgc : ContDiff ℝ ∞ g
+s : ℝ
+hlo : min (↑t) (1 - ↑t) / 2 * -1 ≤ min (↑t) (1 - ↑t) / 2 * Real.sin (s / (min (↑t) (1 - ↑t) / 2))
+hhi : min (↑t) (1 - ↑t) / 2 * Real.sin (s / (min (↑t) (1 - ↑t) / 2)) ≤ min (↑t) (1 - ↑t) / 2 * 1
+a✝ : 1 ≤ ↑t - e * Real.sin (s / e)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:46:40: error: unsolved goals
+case e'_8
+t : ↑unitInterval
+ht : ↑t ∈ Ioo 0 1
+e : ℝ := min (↑t) (1 - ↑t) / 2
+he : 0 < e
+he₀ : min (↑t) (1 - ↑t) ≤ ↑t
+he₁ : min (↑t) (1 - ↑t) ≤ 1 - ↑t
+g : ℝ → ℝ := fun s => ↑t - e * Real.sin (s / e)
+hgc : ContDiff ℝ ∞ g
+hg : ∀ (s : ℝ), g s ∈ Ioo 0 1
+hg0 : g 0 = ↑t
+v : ℝ → ↑(Icc 0 1) := projIcc 0 1 ⋯ ∘ g
+hproj : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc 0 1 ⋯) (Icc 0 1)
+hu : HasDerivAt (fun s => s / e) (1 / e) 0
+hsin : HasDerivAt (Real.sin ∘ fun s => s / e) (Real.cos (0 / e) * (1 / e)) 0
+⊢ g = (fun x => ↑t) - fun y => e * Real.sin (y / e)
+
+case e'_9
+t : ↑unitInterval
+ht : ↑t ∈ Ioo 0 1
+e : ℝ := min (↑t) (1 - ↑t) / 2
+he : 0 < e
+he₀ : min (↑t) (1 - ↑t) ≤ ↑t
+he₁ : min (↑t) (1 - ↑t) ≤ 1 - ↑t
+g : ℝ → ℝ := fun s => ↑t - e * Real.sin (s / e)
+hgc : ContDiff ℝ ∞ g
+hg : ∀ (s : ℝ), g s ∈ Ioo 0 1
+hg0 : g 0 = ↑t
+v : ℝ → ↑(Icc 0 1) := projIcc 0 1 ⋯ ∘ g
+hproj : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc 0 1 ⋯) (Icc 0 1)
+hu : HasDerivAt (fun s => s / e) (1 / e) 0
+hsin : HasDerivAt (Real.sin ∘ fun s => s / e) (Real.cos (0 / e) * (1 / e)) 0
+⊢ -1 = 0 - e * (Real.cos (0 / e) * (1 / e))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:55:39: error: unsolved goals
+t : ↑unitInterval
+ht : ↑t ∈ Ioo 0 1
+e : ℝ := min (↑t) (1 - ↑t) / 2
+he : 0 < e
+he₀ : min (↑t) (1 - ↑t) ≤ ↑t
+he₁ : min (↑t) (1 - ↑t) ≤ 1 - ↑t
+g : ℝ → ℝ := fun s => ↑t - e * Real.sin (s / e)
+hgc : ContDiff ℝ ∞ g
+hg : ∀ (s : ℝ), g s ∈ Ioo 0 1
+hg0 : g 0 = ↑t
+v : ℝ → ↑(Icc 0 1) := projIcc 0 1 ⋯ ∘ g
+hproj : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc 0 1 ⋯) (Icc 0 1)
+hgder : HasDerivAt g (-1) 0
+hp0 : ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc 0 1 ⋯) (g 0)
+⊢ (NormedSpace.fromTangentSpace (g 0)).symm ((NormedSpace.fromTangentSpace 0) 1) = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:51:12: warning: This simp argument is unused:
+  he.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:82:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (EuclideanSpace ℝ (Fin 1)) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  EuclideanSpace ℝ (Fin 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:83:19: error: Type mismatch
+  (fun x => (↑(sidedFinal y)).1, fun t => v t)
+has type
+  (ℝ → Ambient) × (ℝ → ↑unitInterval)
+but is expected to have type
+  ℝ → Ambient × ↑unitInterval
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCurvesR3.lean:86:11: error: Type mismatch
+  (mfderiv% (⇑(modelChange fullCap) ∘ fullLift ∘ q) 0) 1 = ?m.575
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1`
+
+exit=1 killed=None peak_rss_kb=4871488 secs=94 run=044-H2FSidedCurvesR3

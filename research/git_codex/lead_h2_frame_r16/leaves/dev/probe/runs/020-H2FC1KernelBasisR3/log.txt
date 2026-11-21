@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:14:63: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  A
+of type `Fin n → Fin m → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:27:44: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  A
+of type `Fin n → Fin m → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:28:7: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  M
+of type `Fin m → Fin m → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:14:78: error: unsolved goals
+n m : ℕ
+A : Matrix (Fin n) (Fin m) ℤ
+L : List (ColOp m)
+r : ℕ
+hr : r ≤ m
+hK : ∀ (v : Fin m → ℤ), A *ᵥ v = 0 ↔ ∃ w, (∀ (j : Fin m), r ≤ ↑j → w j = 0) ∧ v = colOpsMatrix L *ᵥ w
+V : Matrix (Fin m) (Fin m) ℤ
+left✝ : colOpsMatrix L * V = 1
+hV : V * colOpsMatrix L = 1
+g : (Fin r → ℤ) →ₗ[ℤ] Fin m → ℤ :=
+  { toFun := fun u j => if h : ↑j < r then u ⟨↑j, h⟩ else 0, map_add' := ⋯, map_smul' := ⋯ }
+M : Matrix (Fin m) (Fin m) ℤ := colOpsMatrix L
+⊢ ∃ r, Nonempty (Module.Basis (Fin r) ℤ ↥sorry.ker)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:68:61: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  0
+of type `Fin 1 → Fin 1 → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:70:54: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  0
+of type `Fin 1 → Fin 1 → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:72:57: error(lean.invalidField): Invalid field `mulVecLin`: The environment does not contain `Function.mulVecLin`, so it is not possible to project the field `mulVecLin` from an expression
+  0
+of type `Fin 1 → Fin 1 → ℤ`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:73:18: error: unsolved goals
+⊢ ((sorry ()) fun x => 1) = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FC1KernelBasisR3.lean:78:10: error(lean.unknownIdentifier): Unknown identifier `finite_matrix_kernel_basis_R3`
+
+exit=1 killed=None peak_rss_kb=1907184 secs=34 run=020-H2FC1KernelBasisR3

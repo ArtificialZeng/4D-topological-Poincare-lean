@@ -1,0 +1,70 @@
+Homeomorph.chartedSpace.{u, u_2, u_3} {H : Type u} {M : Type u_2} {M' : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M'] [TopologicalSpace H] [ChartedSpace H M] (f : M ≃ₜ M') : ChartedSpace H M'
+ChartedSpace.comp.{u_4, u_5, u_6} (H : Type u_4) [TopologicalSpace H] (H' : Type u_5) [TopologicalSpace H']
+  (M : Type u_6) [TopologicalSpace M] [ChartedSpace H H'] [ChartedSpace H' M] : ChartedSpace H M
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ChartedSpace.ofHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:9:7: error(lean.unknownIdentifier): Unknown constant `IsManifold.of_contMDiff`
+Diffeomorph.mk.{u_1, u_2, u_3, u_5, u_6, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H : Type u_5}
+  [TopologicalSpace H] {H' : Type u_6} [TopologicalSpace H'] {I : ModelWithCorners 𝕜 E H}
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_9} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_10}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {n : ℕ∞ω} (toEquiv : M ≃ M') (contMDiff_toFun : ContMDiff I I' n ⇑toEquiv)
+  (contMDiff_invFun : ContMDiff I' I n ⇑toEquiv.symm) : M ≃ₘ^n⟮I, I'⟯ M'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Diffeomorph.mfderiv`
+Diffeomorph.mfderivToContinuousLinearEquiv.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂]
+  {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M]
+  {N : Type u_9} [TopologicalSpace N] [ChartedSpace H₂ N] {n : ℕ∞ω} (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M) :
+  TangentSpace I x ≃L[𝕜] TangentSpace J (Φ x)
+ContinuousLinearEquiv.toTransContinuousLinearEquiv.{u_1, u_2, u_4, u_5, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H : Type u_5} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (M : Type u_9) [TopologicalSpace M]
+  [ChartedSpace H M] {n : ℕ∞ω} (e : E ≃L[𝕜] F) : M ≃ₘ^n⟮I, I.transContinuousLinearEquiv e⟯ M
+ContinuousLinearEquiv.piUnique.{u_1, u_2, u_3} (R : Type u_1) [Semiring R] {α : Type u_2} [Unique α] (f : α → Type u_3)
+  [(x : α) → AddCommMonoid (f x)] [(x : α) → Module R (f x)] [(x : α) → TopologicalSpace (f x)] :
+  ((t : α) → f t) ≃L[R] f default
+ContMDiff.prodMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F : Type u_8}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_9} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
+  {N : Type u_10} [TopologicalSpace N] [ChartedSpace G N] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {f : M → M'} {n : ℕ∞ω} {g : N → N'} (hf : ContMDiff I I' n f) (hg : ContMDiff J J' n g) :
+  ContMDiff (I.prod J) (I'.prod J') n (Prod.map f g)
+contMDiff_subtype_val.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {U : TopologicalSpace.Opens M} :
+  ContMDiff I I n Subtype.val
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_coe`
+ContMDiff.prodMk.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_11, u_12, u_13} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {n : ℕ∞ω} {f : M → M'} {g : M → N'} (hf : ContMDiff I I' n f) (hg : ContMDiff I J' n g) :
+  ContMDiff I (I'.prod J') n fun x => (f x, g x)
+Diffeomorph.prodCongr.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_5}
+  [TopologicalSpace H] {H' : Type u_6} [TopologicalSpace H'] {G : Type u_7} [TopologicalSpace G] {G' : Type u_8}
+  [TopologicalSpace G'] {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'} {J : ModelWithCorners 𝕜 F G}
+  {J' : ModelWithCorners 𝕜 F G'} {M : Type u_9} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_10}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_11} [TopologicalSpace N] [ChartedSpace G N] {N' : Type u_12}
+  [TopologicalSpace N'] [ChartedSpace G' N'] {n : ℕ∞ω} (h₁ : M ≃ₘ^n⟮I, I'⟯ M') (h₂ : N ≃ₘ^n⟮J, J'⟯ N') :
+  (M × N) ≃ₘ^n⟮I.prod J, I'.prod J'⟯ M' × N'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsClosedEmbedding.toHomeomorph`
+OpenPartialHomeomorph.trans.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  OpenPartialHomeomorph X Z
+OpenPartialHomeomorph.continuousAt.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) {x : X} (h : x ∈ e.source) : ContinuousAt (↑e) x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedAPI.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.TriadContractR5.Cylinder.changeModel_id_smooth`
+Poincare4D.TriadContractR5.ProductTopology.height_submersion {P : Type} [TopologicalSpace P] [CompactSpace P]
+  [T2Space P] [ChartedSpace (EuclideanHalfSpace 4) P] [IsManifold (𝓡∂ 4) ∞ P] (x : P × ↑unitInterval) :
+  Surjective ⇑(mfderiv% ⇑Poincare4D.TriadContractR5.ProductTopology.height x)
+
+exit=1 killed=None peak_rss_kb=4816144 secs=69 run=018-H2FSidedAPI
