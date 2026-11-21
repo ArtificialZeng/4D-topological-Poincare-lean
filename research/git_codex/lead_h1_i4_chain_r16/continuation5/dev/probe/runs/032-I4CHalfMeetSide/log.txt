@@ -1,0 +1,164 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation5/source/I4CHalfMeetSide.lean:89:106: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation5/source/I4CHalfMeetSide.lean:89:23: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.half s
+hk : (S 0).k = 1
+O : Set ↑(W U)
+Res : HandleResultR2 X N Mode.subtract S O
+hF : FrontierComponentsMeetSide U s X
+T : Set ↑(W U) := trace Mode.subtract X Res.tail
+A : Set ↑(W U) := frontier X ∪ (S 0).disk
+B : Set ↑(W U) := frontier Res.tail ∪ (Res.cocore 0).set
+huS : ⋃ i, (S i).disk = (S 0).disk
+huC : ⋃ i, (Res.cocore i).set = (Res.cocore 0).set
+f : Disk 3 × ℝ → ↑(W U)
+hf : Continuous[_, instTopologicalSpaceSubtype] f
+hinj : InjOn f (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hset : (Res.cocore 0).set = f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hbF : f '' (sphere 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ frontier Res.tail
+hdY : f '' (ball 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ Res.tailᶜ
+hsideRead : ∀ q ∈ closedBall 0 1 ∩ {q | 0 ≤ q.2}, ∀ (t : Side), f q ∈ sideSet U t → s = t ∧ q.2 = 0
+hflatSide : ∀ v ∈ closedBall 0 1, f (v, 0) ∈ sideSet U s
+hB_eq : B = frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+Hsc :
+  C(↑I × ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})),
+    ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})))
+left✝ : ∀ (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), Hsc (0, z) = z
+hHsc1 : ∀ (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), ↑(Hsc (1, z)) ∈ frontier Res.tail
+hHscfix :
+  ∀ (t : ↑I) (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), ↑z ∈ frontier Res.tail → Hsc (t, z) = z
+eB : ↑B ≃ₜ ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})) := Homeomorph.setCongr hB_eq
+hAT : A ⊆ T
+HA : C(↑I × ↑T, ↑(W U))
+hA0 : ∀ (x : ↑T), HA (0, x) = ↑x
+hAT' : ∀ (t : ↑I) (x : ↑T), HA (t, x) ∈ T
+hA1 : ∀ (x : ↑T), HA (1, x) ∈ A
+hAfix : ∀ (t : ↑I) (x : ↑T), ↑x ∈ A → HA (t, x) = ↑x
+hAbot : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(bottom ↑U) → HA (t, x) ∈ range ⇑(bottom ↑U)
+hAtop : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(top ↑U) → HA (t, x) ∈ range ⇑(top ↑U)
+hBT : B ⊆ T
+HB : C(↑I × ↑T, ↑(W U))
+hB0 : ∀ (x : ↑T), HB (0, x) = ↑x
+hBT' : ∀ (t : ↑I) (x : ↑T), HB (t, x) ∈ T
+hB1 : ∀ (x : ↑T), HB (1, x) ∈ B
+hBfix : ∀ (t : ↑I) (x : ↑T), ↑x ∈ B → HB (t, x) = ↑x
+hBbot : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(bottom ↑U) → HB (t, x) ∈ range ⇑(bottom ↑U)
+hBtop : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(top ↑U) → HB (t, x) ∈ range ⇑(top ↑U)
+x : ↑(W U)
+hx : x ∈ frontier Res.tail
+xT : ↑T := ⟨x, ⋯⟩
+hxA_j : JoinedIn T x (HA (1, xT))
+w : ↑T
+hxw : JoinedIn T x ↑w
+hws : ↑w ∈ sideSet U s
+hwB_s : HB (1, w) ∈ sideSet U s
+pT : Path x (HB (1, w))
+hpT : ∀ (t : ↑I), pT t ∈ T
+pB : Path ⟨x, ⋯⟩ ⟨HB (1, w), ⋯⟩ :=
+  { toFun := fun u => ⟨HB (1, ⟨pT u, ⋯⟩), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hcoc : HB (1, w) ∈ (Res.cocore 0).set
+q : Disk 3 × ℝ
+hq : q ∈ closedBall 0 1 ∩ {q | 0 ≤ q.2}
+hfq : f q = HB (1, w)
+e0 : Disk 3 := PiLp.single 2 ⟨0, ⋯⟩ 1
+he0S : e0 ∈ sphere 0 1
+he0_sph : (e0, 0) ∈ sphere 0 1
+hrim_fr : f (e0, 0) ∈ frontier Res.tail
+hrim_s : f (e0, 0) ∈ sideSet U s
+hconv : Convex ℝ (closedBall 0 1 ∩ {z | 0 ≤ z.2})
+seg : ↑I → Disk 3 × ℝ := fun t => (1 - ↑t) • q + ↑t • (e0, 0)
+hseg : ∀ (t : ↑I), seg t ∈ closedBall 0 1 ∩ {z | 0 ≤ z.2}
+h0 : seg 0 = q
+⊢ f (seg 0) = HB (1, w)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation5/source/I4CHalfMeetSide.lean:90:112: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation5/source/I4CHalfMeetSide.lean:90:23: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.half s
+hk : (S 0).k = 1
+O : Set ↑(W U)
+Res : HandleResultR2 X N Mode.subtract S O
+hF : FrontierComponentsMeetSide U s X
+T : Set ↑(W U) := trace Mode.subtract X Res.tail
+A : Set ↑(W U) := frontier X ∪ (S 0).disk
+B : Set ↑(W U) := frontier Res.tail ∪ (Res.cocore 0).set
+huS : ⋃ i, (S i).disk = (S 0).disk
+huC : ⋃ i, (Res.cocore i).set = (Res.cocore 0).set
+f : Disk 3 × ℝ → ↑(W U)
+hf : Continuous[_, instTopologicalSpaceSubtype] f
+hinj : InjOn f (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hset : (Res.cocore 0).set = f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hbF : f '' (sphere 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ frontier Res.tail
+hdY : f '' (ball 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ Res.tailᶜ
+hsideRead : ∀ q ∈ closedBall 0 1 ∩ {q | 0 ≤ q.2}, ∀ (t : Side), f q ∈ sideSet U t → s = t ∧ q.2 = 0
+hflatSide : ∀ v ∈ closedBall 0 1, f (v, 0) ∈ sideSet U s
+hB_eq : B = frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+Hsc :
+  C(↑I × ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})),
+    ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})))
+left✝ : ∀ (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), Hsc (0, z) = z
+hHsc1 : ∀ (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), ↑(Hsc (1, z)) ∈ frontier Res.tail
+hHscfix :
+  ∀ (t : ↑I) (z : ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), ↑z ∈ frontier Res.tail → Hsc (t, z) = z
+eB : ↑B ≃ₜ ↑(frontier Res.tail ∪ f '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})) := Homeomorph.setCongr hB_eq
+hAT : A ⊆ T
+HA : C(↑I × ↑T, ↑(W U))
+hA0 : ∀ (x : ↑T), HA (0, x) = ↑x
+hAT' : ∀ (t : ↑I) (x : ↑T), HA (t, x) ∈ T
+hA1 : ∀ (x : ↑T), HA (1, x) ∈ A
+hAfix : ∀ (t : ↑I) (x : ↑T), ↑x ∈ A → HA (t, x) = ↑x
+hAbot : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(bottom ↑U) → HA (t, x) ∈ range ⇑(bottom ↑U)
+hAtop : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(top ↑U) → HA (t, x) ∈ range ⇑(top ↑U)
+hBT : B ⊆ T
+HB : C(↑I × ↑T, ↑(W U))
+hB0 : ∀ (x : ↑T), HB (0, x) = ↑x
+hBT' : ∀ (t : ↑I) (x : ↑T), HB (t, x) ∈ T
+hB1 : ∀ (x : ↑T), HB (1, x) ∈ B
+hBfix : ∀ (t : ↑I) (x : ↑T), ↑x ∈ B → HB (t, x) = ↑x
+hBbot : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(bottom ↑U) → HB (t, x) ∈ range ⇑(bottom ↑U)
+hBtop : ∀ (t : ↑I) (x : ↑T), ↑x ∈ range ⇑(top ↑U) → HB (t, x) ∈ range ⇑(top ↑U)
+x : ↑(W U)
+hx : x ∈ frontier Res.tail
+xT : ↑T := ⟨x, ⋯⟩
+hxA_j : JoinedIn T x (HA (1, xT))
+w : ↑T
+hxw : JoinedIn T x ↑w
+hws : ↑w ∈ sideSet U s
+hwB_s : HB (1, w) ∈ sideSet U s
+pT : Path x (HB (1, w))
+hpT : ∀ (t : ↑I), pT t ∈ T
+pB : Path ⟨x, ⋯⟩ ⟨HB (1, w), ⋯⟩ :=
+  { toFun := fun u => ⟨HB (1, ⟨pT u, ⋯⟩), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hcoc : HB (1, w) ∈ (Res.cocore 0).set
+q : Disk 3 × ℝ
+hq : q ∈ closedBall 0 1 ∩ {q | 0 ≤ q.2}
+hfq : f q = HB (1, w)
+e0 : Disk 3 := PiLp.single 2 ⟨0, ⋯⟩ 1
+he0S : e0 ∈ sphere 0 1
+he0_sph : (e0, 0) ∈ sphere 0 1
+hrim_fr : f (e0, 0) ∈ frontier Res.tail
+hrim_s : f (e0, 0) ∈ sideSet U s
+hconv : Convex ℝ (closedBall 0 1 ∩ {z | 0 ≤ z.2})
+seg : ↑I → Disk 3 × ℝ := fun t => (1 - ↑t) • q + ↑t • (e0, 0)
+hseg : ∀ (t : ↑I), seg t ∈ closedBall 0 1 ∩ {z | 0 ≤ z.2}
+h1 : seg 1 = (e0, 0)
+⊢ f (seg 1) = f (e0, 0)
+
+exit=1 killed=None peak_rss_kb=4354640 secs=22 run=032-I4CHalfMeetSide
