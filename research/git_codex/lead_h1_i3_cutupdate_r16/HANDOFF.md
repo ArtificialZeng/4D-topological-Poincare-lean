@@ -1,4 +1,64 @@
-# I3 cut updates
+# Continuation 8 handoff
+
+## The half bridge
+
+`HalfToInteriorBridgeLeaf R` is false for linked states. A bottom
+attachment along the selected flat arc in a one-contour state can leave
+an old bottom relative obstruction and create a new top obstruction.
+Any linked intermediate state then needs at least two contours.
+`half_bridge_conflicts_with_opposite_side_obstruction` has official
+exit 0 in `I3UHalfBridgeObstruction-001`. It uses every possible handle
+result and the exact prescribed flat arc. The premise data are
+constructed geometrically in [HALF_BRIDGE_TRUTH.md](HALF_BRIDGE_TRUTH.md).
+A complete Lean term for the coordinate model remains outstanding.
+
+## Canonical scheduler
+
+`i3GeometryW_of_linked_leaves` has official exit 0 in
+`I3ULinkedLeaves-001`. The scheduler threads the link from the actual
+initial state through the proved interior update and any direct half
+update. It consumes the existing `LinkedHalfCutUpdateLeaf R`, whose
+strict decrease is measured after the pair. The half bridge's
+intermediate bound cannot serve as its proof.
+
+The three open leaves and ownership are in
+[LEAVES_I3_LINKED.md](LEAVES_I3_LINKED.md). Boundary extension keeps
+its original type. A proof of the unlinked encounter leaf can be
+reused through `linked_boundary_encounter_of_unlinked`. Lean checks
+that changing presentation paths while fixing the reads and upper
+parametrizations leaves every hypothesis and the conclusion of the
+unlinked selection assertion unchanged. The unrelated-mark examples
+supply their own geometric cut, so they do not refute selection.
+
+## Initial state
+
+`anchoredBatchLinkedState` uses the exact actual batch geometry.
+`original_singleton_produces_initial_linked_state` goes from the
+original disks to the state with the same one-mark presentation and
+`MarkedReads`, using the actual collar and disk general-position
+providers. The code also gives the full family construction from the
+boundary extension premise. See `I3UActualLinkedInitial-001`, exit 0.
+
+## Audit
+
+`I3UAudit8-001` finished with official exit 0 at 04:11:36 UTC. It checked
+exact types and walked 344 proof roots and 78,298 constants from 48
+owned imported modules. It reached the I3 disk general-position
+theorem, the staged smooth Schoenflies theorem, the obstruction, and
+the linked scheduler. The closure axioms were `Quot.sound`,
+`Classical.choice`, and `propext`. Each of the 49 current source
+modules, including the audit, matches a successful official receipt
+in the same environment.
+
+## Lead decision
+
+Use the direct two-move half leaf as the remaining half premise.
+The linked presentation is already threaded through the other
+branches. Completion estimate for this brief is 90%.
+
+---
+
+# Continuation 7 archive
 
 ## The frozen interfaces
 

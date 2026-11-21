@@ -79,3 +79,33 @@
 - 03:22:34 UTC — I3UHalfCount-001 official receipt, exit 0, peak 4371376 KiB.
 
 - 03:24:48 UTC — I3UAudit-002 official receipt, exit 0, peak 5161392 KiB.
+
+## Continuation 8
+
+- 03:42:28 UTC — started the linked I3 half bridge.
+
+- 03:49:20 UTC — I3USideContourLowerBound-001 official receipt, exit 0, peak 4394320 KiB.
+
+- 03:51:13 UTC — I3UClosedUnionMap-001 official receipt, exit 0, peak 4293008 KiB.
+
+- 03:51:43 UTC — I3UHalfTraceRetraction-001 official receipt, exit 0, peak 4354640 KiB.
+
+- 03:55:12 UTC — I3USideLoopDetector-001 official receipt, exit 0, peak 4385760 KiB.
+
+- 03:57:49 UTC — I3UHalfArcTopology-001 official receipt, exit 0, peak 4380176 KiB.
+
+- 04:01:38 UTC — I3UArcSideObstructions-001 official receipt, exit 0, peak 4385264 KiB.
+
+- 04:02:38 UTC — I3UHalfBridgeObstruction-001 official receipt, exit 0, peak 4380720 KiB.
+
+- 04:04:39 UTC — I3ULinkedBoundarySelection-001 official receipt, exit 0, peak 4363504 KiB.
+
+- 04:06:03 UTC — I3ULinkedLeaves-001 official receipt, exit 0, peak 4378944 KiB.
+
+- 04:07:08 UTC — I3USelectionMarkInvariance-001 official receipt, exit 0, peak 4372992 KiB.
+
+- 04:08:40 UTC — I3UActualLinkedInitial-001 official receipt, exit 0, peak 4371088 KiB.
+
+- 04:08:40 UTC — I3UEncounterInvariant-001 official receipt, exit 0, peak 4366560 KiB.
+
+- 04:11:36 UTC — I3UAudit8-001 official receipt, exit 0, peak 5218352 KiB.
