@@ -384,3 +384,43 @@
 - 01:12:37 UTC — T3 audited the germ export and actual radial witness with an 83,321-constant throwing walk (I5XAudit5Germ-002, exit 0).
 
 - 01:15:58 UTC — T2 controlled the smoothing of a continuous periodic level read in the original band and exercised it on an actual anchored point (I5XCollarPeriodicSmoothing-002, exit 0).
+
+## Continuation 6
+
+- 01:18:00 UTC — started the circle approximation continuation.
+
+- 01:20 UTC — sub-scope import probe accepts the DGP conclusion, staged I5 chain, and periodic smoothing (I5XRun6Import, exit 0).
+
+- 01:21:55 UTC — T1 lifted the earlier convex coordinate windows to a compact circle source (I5XCircleWindows-001, exit 0).
+
+- 01:23:49 UTC — T1 ported the fixed-graph chart connector to the circle source (I5XCircleControl-001, exit 0).
+
+- 01:27:02 UTC — T1 obtained an open comparison relation giving actual controlled homotopies (I5XCircleNearHomotopy-001, exit 0).
+
+- 01:27:42 UTC — T1 descended periodic reads and regular derivatives to the exact circle quotient (I5XPeriodicDescent-001, exit 0).
+
+- 01:28:50 UTC — T1 retracted the finite-chart homotopies to the original frontier inside the band (I5XLevelNearHomotopy-001, exit 0).
+
+- 01:29:52 UTC — T1 proved the four-coordinate bad translation set has dimension at most two (I5XLevelTranslation-001, exit 0).
+
+- 01:35:28 UTC — T1 verified angular normalization and tangential rank on the literal unit sphere (I5XCircleRadialPhase-001, exit 0).
+
+- 01:37:16 UTC — T1 checked the supported chart update and reused the compact comparison for existing separated pairs (I5XLevelCrossStep-001, exit 0).
+
+- 01:39:43 UTC — T1 constructed regular radial germs from embedded periodic reads with exact equality of the images (I5XPeriodicGerm-001, exit 0).
+
+- 01:41:26 UTC — T1 covered the periodic source by finitely many cells and secured avoidance of every fixed compact obstacle (I5XLevelCrossAtlas-001, exit 0).
+
+- 01:42:06 UTC — T1 constructed the free homotopy accompanying continuous-to-smooth periodic approximation and checked the controlled embedding adapter (I5XSmoothCircleTrack-001, exit 0).
+
+- 01:47:39 UTC — T1 assembled one continuous-to-embedded replacement, finite obstacle avoidance, and the band-constrained free homotopy (I5XCircleAvoidTrack-001, exit 0).
+
+- 01:54:38 UTC — T1 closed the exact circle-germ leaf, including the empty family (I5XCircleFamily-001, exit 0).
+
+- 01:55:54 UTC — T2 proved the frozen I5 geometry with no additional hypothesis, and exported the unconditional collar and disk leaves (I5XCircleClosure-001, exit 0).
+
+- 01:56:41 UTC — T3 checked the actual positive-count collars and transverse disks and two coincident constant inputs (I5XCircleActual6-001, exit 0).
+
+- 01:58:21 UTC — T2/T3 passed the exact-type and throwing 83,885-constant closure audit through I3 and staged Schoenflies (I5XAudit6-001, exit 0).
+
+- 01:58:21 UTC — final verification matched the source and object hashes for all 16 modules and the requested import precedence.

@@ -1,3 +1,73 @@
+# Continuation 6 handoff
+
+The original scope environment and its 142-module gate are preserved. The
+boundary extension uses the single environment in [r6](r6/environment/environment.json)
+with the accepted I5 continuation objects. The linked routing and encounter
+proofs use the single environment in [r6/linked](r6/linked/environment/environment.json)
+with the cut-update worker's accepted objects.
+
+## Actual boundary extension
+
+**DONE, NON-VACUOUS.** The original marked disks produce anchored batches
+via original_disks_produce_anchored_collars. For each requested entry, choose
+distinct strict feet away from the compact projections of the old boundary
+arcs. The strict physical-side whiskers stay in the original band. The I5
+finite chart induction acts on the moving regions of the periodic base reads,
+preserving the tip boxes and the comparison diagrams. The lower and upper
+embeddings are assembled through the original band homotopies. Frontier
+regularization stays in the open complement of the projected obstacles.
+The original contraction is then glued to the admitted marked annulus.
+[Producer and exact leaf](r6/source/I3CAnchoredExtension.lean)
+[Official receipt](r6/build/I3CAnchoredExtension-001.json)
+
+## State linkage
+
+The compiled comparison accepts the complexity-one interior cut and half cut
+data used in the two cut-update counter-instances. The interior disk's entire
+contour is internal, so it fails the boundary-encounter premise. The half state
+supplies the selector's boundary-cut alternative from its existing witness.
+[Counter-instance comparison](r6/linked/source/I3CSelectionTruth.lean)
+
+
+## Encounter selection and the linked reduction
+
+**DONE, NON-VACUOUS.** The regular frontier preimage on the disk uses
+the actual upper derivative at each sphere hit. Move a non-level point
+to the center and pull the scalar back to the plane by the smooth fold
+of the two hemispheres. The compact regular level components are
+embedded circles. At the unit circle the level covector annihilates
+the radial direction and has nonzero angular derivative. Each
+boundary-touching component in the closed disk therefore pulls back
+to a nondegenerate compact interval in one whole regular circle.
+The fold is bijective on the first closed disk, so the interval maps
+to the actual contour component. The compact sides of the corresponding
+crosscut show that a distinct contour in the cap would have a smaller
+upper interval. An internal component instead gives the existing
+innermost circle.
+[Actual arc theorem](r6/linked/source/I3CActualContourArcs.lean)
+[Innermost cap](r6/linked/source/I3CInnermostArcCap.lean)
+[Selection leaf](r6/linked/source/I3CBoundaryEncounter.lean)
+
+**REDUCED** i3GeometryW to I3U.LinkedHalfCutUpdateLeaf R.
+Both assigned leaves have actual producers. The half update is the
+remaining delegated hypothesis of the canonical linked reduction.
+[Linked conclusion](r6/linked/source/I3CConclusion6.lean)
+[Exact remaining contract](LEAVES_I3.md)
+
+
+## Verification
+
+All 142 existing root source and object receipts match the unchanged
+root environment. The 16 boundary-extension modules and the 19 linked
+modules have successful official receipts under their respective
+fixed environments. I3CAudit6 imports the full source set together,
+checks the exact theorem types, and checks 34 proof modules and 12
+selected proof dependency roots. The throwing audit exited 0.
+[Audit receipt](r6/linked/build/I3CAudit6-001.json)
+[Per-module timings](PROGRESS.md)
+
+---
+
 # LEAD-R16-H1-I3 continuation 5 handoff
 
 ## One environment

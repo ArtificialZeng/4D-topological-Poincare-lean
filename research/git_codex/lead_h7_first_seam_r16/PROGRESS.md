@@ -81,3 +81,21 @@
 02:00:39 UTC — H67PhysicalClockModelR3-001 official build completed (exit 0)
 02:04:20 UTC — H67AuditR3-001 official build completed (exit 0)
 02:06:36 UTC — 23 build receipts and source freeze verified, ownership probe 193 passed (exit 0)
+02:33:10 UTC — continuation 9 started (exit 0)
+02:39Z R4 sub-scope import probe closed on the accepted Row 11 dependencies, exit 0.
+02:40Z H345MotionR4 official exit 0.
+02:47Z H345H6R4 official exit 0.
+02:50Z H345FramingR4 official exit 0.
+02:52Z H345SelectedR4 official exit 0.
+02:53Z H67CarrierR4 official exit 0.
+02:54Z H67ExchangeR4 official exit 0.
+03:07Z H345CompatibleR4 probe exit 0, after one load timeout and unchanged retry.
+03:10Z H345CompatibleR4 official exit 0.
+03:12Z H345LeavesR4 probe exit 0, source is now the selected compatible H5 contract.
+03:14Z Final H3 R5 phase-substitution probe exit 0. Its projection agrees with the H3 owner toAccepted by rfl.
+03:15Z H345LeavesR4 official exit 0. Both prior parent environment and R4 environment remain fixed.
+03:20Z H345MasterR4 and H67AssemblyR4 official exit 0.
+03:21Z H345SanityR4 probe identified an existential binder and ambiguous Sphere2 alias, fixed for reprobe.
+03:41Z H345SanityR4 official exit 0. Selected IDENT and inverse-plus references, exact conditional conflicts, and unbounded cover checked.
+03:46Z H345AuditR4 official exit 0. Owned 413, core closure 119087, sanity closure 99733, standard three axioms.
+03:48Z Audit self-probe exit 0. Verified all 12 official receipts against the current source and checked the freeze hashes.

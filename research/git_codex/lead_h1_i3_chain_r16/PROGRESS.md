@@ -569,3 +569,42 @@
 03:17:12 UTC — I3CActualInteriorCount probe — exit 1
 03:20:30 UTC — I3CActualInteriorCount official build — exit 0
 03:22:14 UTC — final all-scope import and axiom probe — exit 0, 142 exact official receipts (99s)
+
+## Continuation 6
+03:24:58 UTC — continuation 6 started
+2026-11-21 03:46:32 UTC — continuation 6 resumed. The lead assigned a new 100-minute box and asked for a compiled comparison with the linked-state counterexamples before the encounter leaf.
+2026-11-21T03:51:17+00:00 — r6 I3CClearTipWindows official exit 0 (62.2 s).
+2026-11-21T03:53:35+00:00 — r6 I3CFreshProjectedFeet official exit 0 (54.4 s).
+2026-11-21T03:45:23+00:00 — r6 I3CPreparedClearTips official exit 0 (89.6 s).
+2026-11-21T03:45:23+00:00 — r6 I3CProjectedBoundaries official exit 0 (89.0 s).
+2026-11-21T03:51:15+00:00 — r6 I3CProjectionMotion official exit 0 (59.4 s).
+2026-11-21T03:34:10+00:00 — r6 I3CRelativeArcAtlas official exit 0 (22.0 s).
+2026-11-21T03:36:31+00:00 — r6 I3CRelativeArcBuffer official exit 0 (20.8 s).
+2026-11-21T03:32:18+00:00 — r6 I3CRelativeArcCell official exit 0 (21.6 s).
+2026-11-21T03:39:59+00:00 — r6 I3CRelativeArcNative official exit 0 (35.5 s).
+2026-11-21T04:03:46+00:00 — r6 I3CAnchoredExtension official exit 0 (38.3 s).
+2026-11-21T04:01:43+00:00 — r6 I3CClearLowerEmbedding official exit 0 (51.0 s).
+2026-11-21T04:00:37+00:00 — r6 I3CClearLowerRead official exit 0 (78.7 s).
+2026-11-21T04:00:34+00:00 — r6 I3CClearUpperEmbedding official exit 0 (75.4 s).
+2026-11-21T03:58:04+00:00 — r6 I3CClearUpperRead official exit 0 (55.4 s).
+2026-11-21T03:59:08+00:00 — r6 I3CClearUpperRegular official exit 0 (47.1 s).
+2026-11-21T03:58:01+00:00 — r6 I3CPhysicalRebase official exit 0 (52.1 s).
+2026-11-21T04:34:15+00:00 — r6/linked I3CCircleSlice official exit 0 (41.7 s).
+2026-11-21T04:34:58+00:00 — r6/linked I3CContourArcOrder official exit 0 (32.3 s).
+2026-11-21T04:22:21+00:00 — r6/linked I3CDiskCenter official exit 0 (19.1 s).
+2026-11-21T04:34:59+00:00 — r6/linked I3CFoldDisk official exit 0 (34.0 s).
+2026-11-21T04:28:11+00:00 — r6/linked I3CInnermostArcCap official exit 0 (47.2 s).
+2026-11-21T04:33:10+00:00 — r6/linked I3CLinkedReduction6 official exit 0 (38.8 s).
+2026-11-21T04:33:13+00:00 — r6/linked I3CMarkedContourScalar official exit 0 (42.2 s).
+2026-11-21T04:22:20+00:00 — r6/linked I3CPlanarArcCap official exit 0 (17.4 s).
+2026-11-21T04:28:11+00:00 — r6/linked I3CRegularCircleParameter official exit 0 (48.0 s).
+2026-11-21T04:06:01+00:00 — r6/linked I3CSelectionTruth official exit 0 (26.1 s).
+2026-11-21T04:32:07+00:00 — r6/linked I3CSublevelInterval official exit 0 (32.6 s).
+2026-11-21T04:14:24+00:00 — r6/linked I3CUpperLevelExtension official exit 0 (57.8 s).
+2026-11-21T04:44:21+00:00 — r6/linked I3CActualContourArcs official exit 0 (8.7 s).
+2026-11-21T04:46:49+00:00 — r6/linked I3CAudit6 official exit 0 (7.7 s).
+2026-11-21T04:45:36+00:00 — r6/linked I3CBoundaryEncounter official exit 0 (9.7 s).
+2026-11-21T04:46:04+00:00 — r6/linked I3CConclusion6 official exit 0 (10.8 s).
+2026-11-21T04:41:40+00:00 — r6/linked I3CContourArcSelection official exit 0 (25.1 s).
+2026-11-21T04:43:24+00:00 — r6/linked I3CReflectedCircleRead official exit 0 (8.7 s).
+2026-11-21T04:41:41+00:00 — r6/linked I3CReflectedRegularLevel official exit 0 (25.6 s).

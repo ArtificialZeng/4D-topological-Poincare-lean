@@ -1,5 +1,20 @@
 # LEAD-R16-CX-H1-I5
 
+## Continuation 6
+
+I5 closed. The verified circle germ leaf and the accepted I3 disk theorem
+give `i5GeometryW_holds R` without a remaining hypothesis.
+[I5XCircleFamily-001](r6/build/I5XCircleFamily-001.json)
+[I5XCircleClosure-001](r6/build/I5XCircleClosure-001.json)
+
+The actual positive-count anchored collar and transverse disk families
+compile, together with two coincident constant loops replaced by disjoint
+regular germs. [I5XCircleActual6-001](r6/build/I5XCircleActual6-001.json)
+
+The throwing exact-type and closure audit passes through the I3 and staged
+library objects with only the three standard axioms.
+[I5XAudit6-001](r6/build/I5XAudit6-001.json) [HANDOFF.md](HANDOFF.md)
+
 ## Continuation 5
 
 - No tested degenerate input refutes the frozen I5 collar. The zero-generator

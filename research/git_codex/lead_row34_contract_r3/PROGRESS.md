@@ -116,3 +116,7 @@
 02:20:37 UTC — R3CAudit4 final probe exit 0, 509 owned declarations and 88323 closure constants. Official build started.
 02:22:50 UTC — R3CAudit4-001 official exit 0 with 24 modules, 509 owned declarations and 88323 closure constants. All source, snapshot, object, log and environment digests verified.
 02:26:06 UTC — R3CB8AnnulusPi1-002 official exit 0 and separate throwing audit passed. Continuation 4 handoff complete.
+02:30:32 UTC — continuation 5 started. COMMON_R16 rules including the 02:00Z gates checked (exit 0).
+02:40:23 UTC — T1 exact terminal-ray separation from the entire preceding stage and protected spine, official exit 0.
+02:40:23 UTC — T1 compact smooth-ball counter-instance to the last-access inference, official exit 0.
+02:51:37 UTC — T1 third test, exact terminal membership in the selected paste, official exit 0. T1 OPEN after three attacks; obstruction recorded.

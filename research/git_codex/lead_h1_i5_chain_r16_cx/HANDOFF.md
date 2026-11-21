@@ -1,3 +1,70 @@
+# LEAD-R16-CX-H1-I5 continuation 6
+
+## T1. Circle approximation
+
+`I5X.i5InteriorCircleGermApproximationLeaf_holds` proves the exact circle
+germ leaf. The finite-family theorem takes the continuous circles, the neat
+frontier and the open band. Its conclusion supplies pairwise disjoint regular
+germs and the actual free homotopies in the original frontier and band.
+[I5XCircleFamily](r6/source/I5XCircleFamily.lean)
+
+The general-position construction uses the four free coordinates of the
+regular-level flow-box charts. The initial ambient smoothing is followed by
+the regular scalar retraction. Compact convex chart connectors convert the
+pointwise approximation control into free homotopies in the level and band.
+The supported perturbation family retains the scalar coordinate. The
+Hausdorff dimension of the bad translations is at most two, and
+`DGP.compact_pairs_stay_disjoint` preserves the pairs already separated by the
+earlier cells. The one-loop embedding supplier then operates with open control
+in the complement of the previously chosen circles. Normalizing to the unit
+sphere and descending the periodic parameter gives the exact radial germ and
+its tangential rank.
+[Chart step](r6/source/I5XLevelCrossStep.lean)
+[Finite chart induction](r6/source/I5XLevelCrossAtlas.lean)
+[Band tracks](r6/source/I5XCircleAvoidTrack.lean)
+[Periodic germ](r6/source/I5XPeriodicGerm.lean)
+
+The chart induction reuses the accepted level-chart cover and supported
+families, together with the compact comparison from I3. The marked-germ
+reduction reuses the relative finite-chart disk smoothing. The closed disk
+theorem itself comes from the I3 built objects.
+
+## T2. Unconditional I5
+
+`I5X.i5GeometryW_holds (R : OriginalRealization U) : i5GeometryW R`
+follows from the proved circle leaf and `DGP.diskGeneralPosition_holds`.
+The same module exports unconditional collar and transverse disk leaves.
+[I5XCircleClosure](r6/source/I5XCircleClosure.lean)
+
+## T3. Actual non-vacuity
+
+| Result | Checked input and output |
+| --- | --- |
+| Circle controls, regular-level translation, finite avoidance, embedding, and radial germs | NON-VACUOUS. `anchored_i5_two_constant_circle_germs` starts with two copies of the same constant loop on the actual first positive anchored frontier and returns disjoint germs with their tracks in the actual band. |
+| Full I5 generator collars | NON-VACUOUS. `anchored_i5_collared_generator_family` uses the actual positive-count normal-generating family. |
+| Transverse disk family and the I5 disk input | NON-VACUOUS. `anchored_i5_transverse_disk_family` produces the actual pairwise disjoint transverse disks with positive count and normal generation. |
+| Empty family branch | VACUOUS as evidence of a positive-count input. The finite induction supplies the literal empty tuple by `Fin.elim0`. |
+
+[Actual witness module](r6/source/I5XCircleActual6.lean)
+
+## Official audit and replay
+
+[I5XCircleFamily-001](r6/build/I5XCircleFamily-001.json),
+[I5XCircleClosure-001](r6/build/I5XCircleClosure-001.json), and
+[I5XCircleActual6-001](r6/build/I5XCircleActual6-001.json) each exited 0.
+[I5XAudit6-001](r6/build/I5XAudit6-001.json) exited 0 with both throwing
+checks enabled. The constant walk checks 185 roots and 83,885 constants.
+It verifies actual reach into the accepted I3 disk theorem, disk smoothing
+and embedding, and staged `smooth_schoenflies`. The three axioms reached
+are `propext`, `Classical.choice`, and `Quot.sound`.
+
+The scope-local environment [r6](r6/environment/environment.json) is based
+on the I3 environment and places the staged union before the other library
+objects. All 16 current source and object hashes match their numbered official
+receipts. Completion is 100 percent. No lead decision is required.
+
+---
+
 # LEAD-R16-CX-H1-I5 continuation 5 handoff
 
 ## T1. Frozen statement

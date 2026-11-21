@@ -1,4 +1,79 @@
-# I3 leaves after continuation 4
+# I3 leaves after continuation 6
+
+**Assigned leaves open before and after this run · 2 → 0.** The linked
+reduction has one open hypothesis, the delegated half-cut update.
+The accepted linked interior update and contour finiteness supply the
+other scheduler inputs.
+
+## Closed here
+
+- **NON-VACUOUS** anchoredBoundaryExtensionLeaf_holds supplies a fresh
+  actual anchored entry for every request. The original controlled disks
+  supply the batch through original_disks_produce_anchored_collars.
+  The new reads avoid all projections of the old boundary images, which
+  suffices for the prescribed subset of older marks.
+  [Official receipt](r6/build/I3CAnchoredExtension-001.json)
+- **NON-VACUOUS** boundaryEncounterSelectionLeaf_holds selects from the
+  actual finite contour family. The doubled disk gives each
+  boundary-touching component an embedded arc with both endpoints on
+  the unit circle. Among the upper intervals the shortest gives a
+  crosscut cap whose interior is contour-free. The existing circle
+  theorem gives the alternative whenever an internal component exists.
+  The linked state has an actual producer through
+  I3U.linked_initial_of_anchored_collars_and_finite_contours.
+  [Official receipt](r6/linked/build/I3CBoundaryEncounter-001.json)
+- **NON-VACUOUS comparison** for the two cut-update counter-instances.
+  In the complexity-one interior case the cut data force the entire
+  active disk contour to be interior. In the half case the supplied
+  BoundaryCut gives the selector's boundary-cut branch. This establishes
+  why that counterexample does not refute encounter selection.
+  [Compiled comparison](r6/linked/source/I3CSelectionTruth.lean)
+
+## Current reduction
+
+```lean
+i3GeometryW_of_linked_half_cut_update (R : OriginalRealization U) :
+  I3U.LinkedHalfCutUpdateLeaf R → i3GeometryW R
+```
+
+The proof applies the linked selector derived from the stronger geometric
+selector on arbitrary ExchangeState values. The reduction has an open
+hypothesis and leaves the unconditional target open.
+[Linked reduction](r6/linked/source/I3CConclusion6.lean)
+[Throwing audit receipt](r6/linked/build/I3CAudit6-001.json)
+
+## Remaining delegated leaf
+
+I3U.LinkedHalfCutUpdateLeaf R is **OPEN**. Its linked input states are
+supplied by the canonical linked initializer. Its result must preserve
+marked reads while reducing complexity after the pair of moves.
+[Worker's current contract](../lead_h1_i3_cutupdate_r16/source/I3UHalfUpdate.lean)
+
+```lean
+def LinkedHalfCutUpdateLeaf (R : OriginalRealization U) : Prop :=
+  ∀ (m b n : ℕ) (X : Set (W U)) (N : NeatFrontier U X)
+    (S : ExchangeState (H1.band R m b) n N), ExchangeGeometry.MarkedReads S.geometry →
+    ∀ C : BoundaryCut S.geometry,
+      ∃ M : HalfExchange (H1.band R m b) N,
+        M.side = (S.geometry.presentation.mark C.i).side ∧
+        M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d ∧
+        ∀ r : M.Result, InvUpTo 2 n r.tail →
+          ∃ (E' : ExchangeGeometry (H1.band R m b) r.neat) (i : Fin E'.presentation.count)
+            (D : InteriorCutCircle r.neat (E'.disk i).read)
+            (M' : InteriorExchange (H1.band R m b) r.neat),
+            M'.mode = M.mode ∧ M'.site.disk = (E'.disk i).read '' D.closedCut ∧
+            ∀ r' : M'.Result, InvUpTo 2 n r'.tail →
+              ∃ S' : ExchangeState (H1.band R m b) n r'.neat, S'.complexity < S.complexity ∧
+                ExchangeGeometry.MarkedReads S'.geometry
+```
+
+---
+
+## Historical continuation 5 ledger
+
+The ledger below describes the earlier unlinked reduction.
+The current dispositions and linked contract are above.
+
 
 ## Continuation 5 result
 
