@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CTunnelBand.lean:144:51: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CTunnelBand.lean:142:91: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(W U)
+N : NeatFrontier U X
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hfrX : frontier X ⊆ B
+hJ : ∀ (a b : ↑(frontier X)), JoinedIn (X ∩ B) ↑a ↑b
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.interior
+O : Set ↑(W U)
+hO_cl : closure[instTopologicalSpaceSubtype] O ⊆ B
+Res : HandleResultR2 X N Mode.subtract S O
+T : Set ↑(W U) := trace Mode.subtract X Res.tail
+hT_sub : T ⊆ B
+hfrY : frontier Res.tail ⊆ B
+a b : ↑(frontier Res.tail)
+hto_fr : ∀ (w : ↑(frontier Res.tail)), ∃ x, JoinedIn (X ∩ B) ↑w ↑x
+xa : ↑(frontier X)
+hxa : JoinedIn (X ∩ B) ↑a ↑xa
+xb : ↑(frontier X)
+hxb : JoinedIn (X ∩ B) ↑b ↑xb
+γXB : Path ↑a ↑b
+hγXB : ∀ (t : ↑I), γXB t ∈ X ∩ B
+huC : ⋃ i, (Res.cocore i).set = (Res.cocore 0).set
+hsubC : frontier Res.tail ∪ (Res.cocore 0).set ⊆ trace Mode.subtract X Res.tail
+Hc : C(↑I × ↑(trace Mode.subtract X Res.tail), ↑(W U))
+hTc : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), Hc (t, x) ∈ trace Mode.subtract X Res.tail
+hc1 : ∀ (x : ↑(trace Mode.subtract X Res.tail)), Hc (1, x) ∈ frontier Res.tail ∪ (Res.cocore 0).set
+hcfix : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ frontier Res.tail ∪ (Res.cocore 0).set → Hc (t, x) = ↑x
+rC : ↑(X ∩ B) → ↑(W U) := fun w => if hw : ↑w ∈ T then Hc (1, ⟨↑w, hw⟩) else ↑w
+hrC_Y : ∀ (w : ↑(X ∩ B)), ↑w ∈ Res.tail → rC w = ↑w
+E1 : Set ↑(X ∩ B) := {w | ↑w ∈ T}
+E2 : Set ↑(X ∩ B) := {w | ↑w ∈ Res.tail}
+hE1 : IsClosed[instTopologicalSpaceSubtype] E1
+hE2 : IsClosed[instTopologicalSpaceSubtype] E2
+hcov : E1 ∪ E2 = univ
+w : { x // x ∈ E1 }
+ht : ↑↑w ∉ T
+⊢ Hc (1, ⟨↑↑w, ⋯⟩) = ↑↑w
+
+exit=1 killed=None peak_rss_kb=4355632 secs=72 run=067-I4CTunnelBand

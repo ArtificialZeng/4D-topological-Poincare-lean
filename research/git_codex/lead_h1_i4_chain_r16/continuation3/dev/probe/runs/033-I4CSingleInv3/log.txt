@@ -1,0 +1,350 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:57:38: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => CocoreStratum _a c.map
+Error: Application type mismatch: The argument
+  c
+has type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S 0).placement (S 0).k
+but is expected to have type
+  CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O _a (S 0).k
+in the application
+  c.map
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m n b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.interior
+O : Set ↑(W U)
+hOB : O ⊆ band R m b
+Res : HandleResultR2 X N Mode.subtract S O
+hInv : InvUpTo 3 n X
+C : Set ↑(W U) := singleCocoreSkeleton Res
+Y : Set ↑(W U) := Res.tail
+hC_inv : InvUpTo 3 n C
+c : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S 0).placement (S 0).k := Res.cocore 0
+hdom : cocoreDom (S 0).placement (S 0).k = closedBall 0 1
+hC_eq : C = Y ∪ c.map '' closedBall 0 1
+hb : c.map '' sphere 0 1 ⊆ Y
+hd : c.map '' ball 0 1 ⊆ Yᶜ
+this✝ : LocallyPathConnectedSpace ↑Y := H1I2.neat_locallyPathConnected Res.neat
+this : SimplyConnectedSpace ↑(sphere 0 1)
+left✝ :
+  ∀ (z : ↑(Res.tail ∪ c.map '' closedBall 0 1)), ∃ y, Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) z
+hrefj :
+  ∀ (x y : ↑Res.tail),
+    Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } x)
+        ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) →
+      Joined x y
+hrefh : ∀ (x y : ↑Res.tail) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+s : Side
+w : ↑(W U)
+hws : w ∈ sideSet U s
+hwD : w ∈ (Res.cocore 0).set
+hst : CocoreStratum (S 0).placement c.map
+⊢ c.set ⊆ interiorStratum U
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:65:30: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  eK
+of type
+  ↑C ≃ₜ ↑(Y ∪ c.map '' closedBall 0 1)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:86:20: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:86:45: error: Tactic `rcases` failed: `x✝ : ?m.1117` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:91:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (↑C) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ↑C
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:102:12: error: Application type mismatch: The argument
+  isOpen_compl_iff.mp ?m.1346
+has type
+  IsClosed[?m.1343] ?m.1342
+but is expected to have type
+  IsOpen[instTopologicalSpaceSubtype] K'
+in the application
+  ⟨IsClosed.preimage continuous_subtype_val
+      (IsClosed.union (IsCompact.isClosed hcompD)
+        (IsClosed.isClosedMap_subtype_val Res.closed (connectedComponent y) isClosed_connectedComponent)),
+    isOpen_compl_iff.mp ?m.1346⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:102:33: error: Type mismatch
+  Eq.symm hK'_compl ▸ hSc_closed
+has type
+  IsClosed[instTopologicalSpaceSubtype] K'ᶜ
+but is expected to have type
+  IsOpen[?m.1343] ?m.1342ᶜ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:104:41: error(lean.invalidField): Invalid field `subset_isClopen`: The environment does not contain `And.subset_isClopen`, so it is not possible to project the field `subset_isClopen` from an expression
+  isConnected_connectedComponent
+of type
+  (connectedComponent ?m.1356).Nonempty ∧ IsPreconnected (connectedComponent ?m.1356)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:105:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponentIn (Or (↑y ∈ Y)) ?m.1364
+in the target expression
+  connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m n b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S✝ : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S✝ 0).placement = Placement.interior
+O : Set ↑(W U)
+hOB : O ⊆ band R m b
+Res : HandleResultR2 X N Mode.subtract S✝ O
+hInv : InvUpTo 3 n X
+C : Set ↑(W U) := singleCocoreSkeleton Res
+Y : Set ↑(W U) := Res.tail
+hC_inv : InvUpTo 3 n C
+c : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S✝ 0).placement (S✝ 0).k := Res.cocore 0
+hdom : cocoreDom (S✝ 0).placement (S✝ 0).k = closedBall 0 1
+hC_eq : C = Y ∪ c.map '' closedBall 0 1
+hb : c.map '' sphere 0 1 ⊆ Y
+hd : c.map '' ball 0 1 ⊆ Yᶜ
+this✝ : LocallyPathConnectedSpace ↑Y := H1I2.neat_locallyPathConnected Res.neat
+this : SimplyConnectedSpace ↑(sphere 0 1)
+left✝ :
+  ∀ (z : ↑(Res.tail ∪ c.map '' closedBall 0 1)), ∃ y, Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) z
+hrefj :
+  ∀ (x y : ↑Res.tail),
+    Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } x)
+        ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) →
+      Joined x y
+hrefh : ∀ (x y : ↑Res.tail) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+hC_side : ∀ (s : Side), Y ∩ sideSet U s = C ∩ sideSet U s
+jYC : C(↑Y, ↑C) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+eK : ↑C ≃ₜ ↑(Y ∪ c.map '' closedBall 0 1) := Homeomorph.setCongr hC_eq
+hrefj' : ∀ (x y : ↑Y), Joined (jYC x) (jYC y) → Joined x y
+hrefh' : ∀ (x y : ↑Y) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+y : ↑Y
+hy : IsCompact (connectedComponent y)
+hcompD : IsCompact (c.map '' closedBall 0 1)
+hcompY : IsCompact (Subtype.val '' connectedComponent y)
+hC_closed : IsClosed[instTopologicalSpaceSubtype] C
+S : Set ↑C := {z | ↑z ∈ Subtype.val '' connectedComponent y}
+Sc : Set ↑C := {z | ↑z ∈ Subtype.val '' (connectedComponent y)ᶜ}
+hSc_closed : IsClosed[instTopologicalSpaceSubtype] Sc
+hS_closed : IsClosed[instTopologicalSpaceSubtype] S
+u : { x // x ∈ Y }
+hu : u ∈ connectedComponent y
+v : CD (S✝ 0).k
+hv : v ∈ sphere 0 1
+hvw : c.map v = ↑u
+K' : Set ↑C := {z | ↑z ∈ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y}
+hK'_compl : K'ᶜ = Sc
+hK'_clopen : IsClopen[instTopologicalSpaceSubtype] K'
+hcomp_sub : connectedComponent (jYC y) ⊆ K'
+⊢ connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:110:20: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:110:45: error: Tactic `rcases` failed: `x✝ : ?m.1418` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:119:22: error: Application type mismatch: The argument
+  isOpen_compl_iff.mp ?m.1582
+has type
+  IsClosed[?m.1579] ?m.1578
+but is expected to have type
+  IsOpen[instTopologicalSpaceSubtype] S
+in the application
+  ⟨hS_closed, isOpen_compl_iff.mp ?m.1582⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:119:43: error: invalid `▸` notation, the equality
+  hS_compl
+has type 
+  Sᶜ = {z | ↑z ∈ c.map '' closedBall 0 1 ∪ Subtype.val '' (connectedComponent y)ᶜ}
+but neither side of the equality is mentioned in the type
+  IsClosed[instTopologicalSpaceSubtype]
+    (Subtype.val ⁻¹' (c.map '' closedBall 0 1 ∪ Subtype.val '' (connectedComponent ?m.1610)ᶜ))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:122:41: error(lean.invalidField): Invalid field `subset_isClopen`: The environment does not contain `And.subset_isClopen`, so it is not possible to project the field `subset_isClopen` from an expression
+  isConnected_connectedComponent
+of type
+  (connectedComponent ?m.1630).Nonempty ∧ IsPreconnected (connectedComponent ?m.1630)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:123:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponentIn (Or (↑y ∈ Y)) ?m.1638
+in the target expression
+  connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m n b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S✝ : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S✝ 0).placement = Placement.interior
+O : Set ↑(W U)
+hOB : O ⊆ band R m b
+Res : HandleResultR2 X N Mode.subtract S✝ O
+hInv : InvUpTo 3 n X
+C : Set ↑(W U) := singleCocoreSkeleton Res
+Y : Set ↑(W U) := Res.tail
+hC_inv : InvUpTo 3 n C
+c : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S✝ 0).placement (S✝ 0).k := Res.cocore 0
+hdom : cocoreDom (S✝ 0).placement (S✝ 0).k = closedBall 0 1
+hC_eq : C = Y ∪ c.map '' closedBall 0 1
+hb : c.map '' sphere 0 1 ⊆ Y
+hd : c.map '' ball 0 1 ⊆ Yᶜ
+this✝ : LocallyPathConnectedSpace ↑Y := H1I2.neat_locallyPathConnected Res.neat
+this : SimplyConnectedSpace ↑(sphere 0 1)
+left✝ :
+  ∀ (z : ↑(Res.tail ∪ c.map '' closedBall 0 1)), ∃ y, Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) z
+hrefj :
+  ∀ (x y : ↑Res.tail),
+    Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } x)
+        ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) →
+      Joined x y
+hrefh : ∀ (x y : ↑Res.tail) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+hC_side : ∀ (s : Side), Y ∩ sideSet U s = C ∩ sideSet U s
+jYC : C(↑Y, ↑C) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+eK : ↑C ≃ₜ ↑(Y ∪ c.map '' closedBall 0 1) := Homeomorph.setCongr hC_eq
+hrefj' : ∀ (x y : ↑Y), Joined (jYC x) (jYC y) → Joined x y
+hrefh' : ∀ (x y : ↑Y) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+y : ↑Y
+hy : IsCompact (connectedComponent y)
+hcompD : IsCompact (c.map '' closedBall 0 1)
+hcompY : IsCompact (Subtype.val '' connectedComponent y)
+hC_closed : IsClosed[instTopologicalSpaceSubtype] C
+S : Set ↑C := {z | ↑z ∈ Subtype.val '' connectedComponent y}
+Sc : Set ↑C := {z | ↑z ∈ Subtype.val '' (connectedComponent y)ᶜ}
+hSc_closed : IsClosed[instTopologicalSpaceSubtype] Sc
+hS_closed : IsClosed[instTopologicalSpaceSubtype] S
+hmeet : ¬(Subtype.val '' connectedComponent y ∩ c.map '' sphere 0 1).Nonempty
+hS_compl : Sᶜ = {z | ↑z ∈ c.map '' closedBall 0 1 ∪ Subtype.val '' (connectedComponent y)ᶜ}
+hS_clopen : IsClopen[instTopologicalSpaceSubtype] S
+hcomp_sub : connectedComponent (jYC y) ⊆ S
+⊢ connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:126:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponentIn (Or (↑y ∈ Y)) ?m.1655
+in the target expression
+  IsClosed[instTopologicalSpaceSubtype] (connectedComponentIn C ↑y)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m n b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.interior
+O : Set ↑(W U)
+hOB : O ⊆ band R m b
+Res : HandleResultR2 X N Mode.subtract S O
+hInv : InvUpTo 3 n X
+C : Set ↑(W U) := singleCocoreSkeleton Res
+Y : Set ↑(W U) := Res.tail
+hC_inv : InvUpTo 3 n C
+c : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S 0).placement (S 0).k := Res.cocore 0
+hdom : cocoreDom (S 0).placement (S 0).k = closedBall 0 1
+hC_eq : C = Y ∪ c.map '' closedBall 0 1
+hb : c.map '' sphere 0 1 ⊆ Y
+hd : c.map '' ball 0 1 ⊆ Yᶜ
+this✝ : LocallyPathConnectedSpace ↑Y := H1I2.neat_locallyPathConnected Res.neat
+this : SimplyConnectedSpace ↑(sphere 0 1)
+left✝ :
+  ∀ (z : ↑(Res.tail ∪ c.map '' closedBall 0 1)), ∃ y, Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) z
+hrefj :
+  ∀ (x y : ↑Res.tail),
+    Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } x)
+        ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) →
+      Joined x y
+hrefh : ∀ (x y : ↑Res.tail) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+hC_side : ∀ (s : Side), Y ∩ sideSet U s = C ∩ sideSet U s
+jYC : C(↑Y, ↑C) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+eK : ↑C ≃ₜ ↑(Y ∪ c.map '' closedBall 0 1) := Homeomorph.setCongr hC_eq
+hrefj' : ∀ (x y : ↑Y), Joined (jYC x) (jYC y) → Joined x y
+hrefh' : ∀ (x y : ↑Y) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+y : ↑Y
+hy : IsCompact (connectedComponent y)
+hcompD : IsCompact (c.map '' closedBall 0 1)
+hcompY : IsCompact (Subtype.val '' connectedComponent y)
+hC_closed : IsClosed[instTopologicalSpaceSubtype] C
+hsub : connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+⊢ IsClosed[instTopologicalSpaceSubtype] (connectedComponentIn C ↑y)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:129:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponentIn (Or (↑y ∈ Y)) ?m.1674
+in the target expression
+  IsCompact (connectedComponentIn C ↑y)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m n b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.interior
+O : Set ↑(W U)
+hOB : O ⊆ band R m b
+Res : HandleResultR2 X N Mode.subtract S O
+hInv : InvUpTo 3 n X
+C : Set ↑(W U) := singleCocoreSkeleton Res
+Y : Set ↑(W U) := Res.tail
+hC_inv : InvUpTo 3 n C
+c : CocoreR2 Res.tail (trace Mode.subtract X Res.tail) O (S 0).placement (S 0).k := Res.cocore 0
+hdom : cocoreDom (S 0).placement (S 0).k = closedBall 0 1
+hC_eq : C = Y ∪ c.map '' closedBall 0 1
+hb : c.map '' sphere 0 1 ⊆ Y
+hd : c.map '' ball 0 1 ⊆ Yᶜ
+this✝ : LocallyPathConnectedSpace ↑Y := H1I2.neat_locallyPathConnected Res.neat
+this : SimplyConnectedSpace ↑(sphere 0 1)
+left✝ :
+  ∀ (z : ↑(Res.tail ∪ c.map '' closedBall 0 1)), ∃ y, Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) z
+hrefj :
+  ∀ (x y : ↑Res.tail),
+    Joined ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } x)
+        ({ toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ } y) →
+      Joined x y
+hrefh : ∀ (x y : ↑Res.tail) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+hC_side : ∀ (s : Side), Y ∩ sideSet U s = C ∩ sideSet U s
+jYC : C(↑Y, ↑C) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+eK : ↑C ≃ₜ ↑(Y ∪ c.map '' closedBall 0 1) := Homeomorph.setCongr hC_eq
+hrefj' : ∀ (x y : ↑Y), Joined (jYC x) (jYC y) → Joined x y
+hrefh' : ∀ (x y : ↑Y) (p q : Path x y), (p.map ⋯).Homotopic (q.map ⋯) → p.Homotopic q
+y : ↑Y
+hy : IsCompact (connectedComponent y)
+hcompD : IsCompact (c.map '' closedBall 0 1)
+hcompY : IsCompact (Subtype.val '' connectedComponent y)
+hC_closed : IsClosed[instTopologicalSpaceSubtype] C
+hsub : connectedComponentIn C ↑y ⊆ c.map '' closedBall 0 1 ∪ Subtype.val '' connectedComponent y
+hclosed : IsClosed[instTopologicalSpaceSubtype] (connectedComponentIn C ↑y)
+hyC : IsCompact (connectedComponentIn C ↑y)
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CSingleInv3.lean:155:32: error: Type mismatch
+  rfl
+has type
+  ?m.2068 = ?m.2068
+but is expected to have type
+  (δY.map ?m.2034) x✝ = ?m.2053 x✝
+
+exit=1 killed=None peak_rss_kb=4256624 secs=10 run=033-I4CSingleInv3
