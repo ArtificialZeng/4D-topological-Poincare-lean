@@ -1,0 +1,161 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:109:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:159:76: error: Application type mismatch: The argument
+  hab
+has type
+  inc a = inc b
+but is expected to have type
+  smoothUnitBall.toEquiv a = smoothUnitBall.toEquiv b
+in the application
+  congrArg Subtype.val hab
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:180:4: error: Application type mismatch: The argument
+  Diffeomorph.apply_symm_apply smoothUnitBall ⟨↑z, mem_ball_zero_iff.mpr hz⟩
+has type
+  smoothUnitBall (smoothUnitBall.symm ⟨↑z, ⋯⟩) = ⟨↑z, ⋯⟩
+but is expected to have type
+  inc u = z
+in the application
+  congrArg Subtype.val (Diffeomorph.apply_symm_apply smoothUnitBall ⟨↑z, mem_ball_zero_iff.mpr hz⟩)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:208:60: error: Application type mismatch: The argument
+  v
+has type
+  Vertex T 6
+but is expected to have type
+  Vertex T (1 + 4)
+in the application
+  Nat.rec (motive := fun k => Vertex T (1 + k) → Vertex T 1) id (fun k prev w => prev ((T.children (1 + k)) w).fst) 4 v
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:209:61: error: Application type mismatch: The argument
+  w
+has type
+  Vertex T (1 + k)
+but is expected to have type
+  Vertex T (1 + k + 1)
+in the application
+  D.region (1 + k) w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:210:10: error: Application type mismatch: The argument
+  Nat.rec (motive := fun j => Vertex T (1 + j) → Vertex T 1) id (fun j prev u => prev ((T.children (1 + j)) u).fst) k w
+has type
+  Vertex T 1
+but is expected to have type
+  Vertex T (1 + 1)
+in the application
+  D.region 1
+    (Nat.rec (motive := fun j => Vertex T (1 + j) → Vertex T 1) id (fun j prev u => prev ((T.children (1 + j)) u).fst) k
+      w)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:217:34: error: Application type mismatch: The argument
+  w
+has type
+  Vertex T (1 + (k + 1))
+but is expected to have type
+  Vertex T (1 + k + 1 + 1)
+in the application
+  D.nested (1 + k) w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:218:17: error: Application type mismatch: The argument
+  v
+has type
+  Vertex T 6
+but is expected to have type
+  Vertex T (1 + 4)
+in the application
+  ha 4 v
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:221:4: error: Type mismatch
+  isPreconnected_iff_preconnectedSpace.mp
+    (IsPreconnected.prod (Convex.isPreconnected (convex_closedBall 0 ?m.226))
+      (Convex.isPreconnected (convex_closedBall 0 ?m.245)))
+has type
+  PreconnectedSpace ↑(closedBall 0 ?m.226 ×ˢ closedBall 0 ?m.245)
+but is expected to have type
+  PreconnectedSpace (FullHandle T)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:220:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:227:36: warning: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_eq_empty
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:228:12: error(lean.unknownIdentifier): Unknown identifier `isOpen_iff_interior_eq.mpr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:238:18: error: invalid `▸` notation, expected result type of cast is 
+  p ∈ interior R
+however, the equality 
+  hwv
+of type 
+  w = v
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:254:7: error(lean.invalidField): Invalid field `congr`: The environment does not contain `TopologicalSpace.GenerateOpen.congr`, so it is not possible to project the field `congr` from an expression
+  IsClosed.isOpen_compl
+of type
+  GenerateOpen
+    (OrderDual.ofDual
+      ((fun t => OrderDual.toDual {s | IsOpen s}) (induced Prod.fst instTopologicalSpaceSubtype) ⊓
+        (fun t => OrderDual.toDual {s | IsOpen s}) (induced Prod.snd instTopologicalSpaceSubtype)))
+    (⋃ i ∈ {x | x ≠ v}, D.region 5 i)ᶜ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:265:17: error: invalid `▸` notation, expected result type of cast is 
+  z ∈ R
+however, the equality 
+  hwv
+of type 
+  w = v
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:288:17: error: invalid `▸` notation, expected result type of cast is 
+  z ∈ R
+however, the equality 
+  hwv
+of type 
+  w = v
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:305:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ActualStableStage.definingData I.tree ⋯).finitePoint 11 ((stageMap I.tree ?m.122) x)
+in the target expression
+  (finiteInKR4 I.defining 11) y ∈ I.cell 0 v
+
+P : PlacementFamilyLeaf
+E : RelativeEngulfingLeaf P
+hS : StrictUpperInterior E
+Q : LevelTree
+hQ : NoTerminalVertices Q
+J : FiniteBallIterationLeaf P E Q hQ
+I : IterationData P E Q hQ := J.selected
+B : FiniteBallControl J.selected := J.control
+v : Vertex I.tree 6 := nonterminalVertex I.tree ⋯ 6
+x : ↑(Stage I.tree 5)
+hx :
+  (finiteInKR4 (ActualStableStage.definingData I.tree ⋯) 5) x ∈
+    ⇑(ActualStableStage.definingData I.tree ⋯).q '' (ActualStableStage.definingData I.tree ⋯).region 5 v
+hesc :
+  ∀ (W : Set ↑(Stage I.tree 5)),
+    IsOpen W →
+      x ∈ W →
+        ∃ x' ∈ W,
+          (finiteInKR4 (ActualStableStage.definingData I.tree ⋯) 5) x' ∉
+            ⇑(ActualStableStage.definingData I.tree ⋯).q '' (ActualStableStage.definingData I.tree ⋯).region 5 v
+y : ↑(Stage I.tree 11) := (stageMap I.tree ⋯) x
+⊢ (finiteInKR4 I.defining 11) y ∈ I.cell 0 v
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:314:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FAttackR44.lean:344:57: error: Application type mismatch: The argument
+  S
+has type
+  SourceChoice Q hQ
+but is expected to have type
+  R41.SourceChoice Q ?m.9
+in the application
+  MarkedLiftLeaf F S
+
+exit=1 killed=None peak_rss_kb=4921376 secs=67 run=001-R10FAttackR44
