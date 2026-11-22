@@ -1,0 +1,20 @@
+B7A.into_range : ∀ (Q : FiniteBranchingPlumbingTower.LevelTree) (a : FiniteBranchingPlumbingTower.PortIndex Q 0)
+  (m : ℕ), Set.range ⇑(B7A.into Q a m) = Row4Design.branchSet Q m a
+B7A.into_block : ∀ (Q : FiniteBranchingPlumbingTower.LevelTree) (a : FiniteBranchingPlumbingTower.PortIndex Q 0)
+  (m d : ℕ) (hd : d ≤ m) (v : FiniteBranchingPlumbingTower.Vertex (B7A.tree Q a) d)
+  (p : PlacementContractR3.Block ((B7A.tree Q a).sign d v)),
+  (B7A.into Q a m) ((PlacementContractR3.blockIn (B7A.tree Q a) m d hd v) p) =
+    (PlacementContractR3.blockIn Q (m + 1) (d + 1) ⋯ (B7A.vertex Q a d v)) p
+@SSRimCharts.rimChart_apply : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ} {B : StageBase T m}
+  {s : SeamIndex T m} (C : SeamCollar B s) (τ θ : ℝ) (q : ↑(SSRimCharts.rimSrc C τ θ)),
+  ↑(SSRimCharts.rimChart C τ θ) (C.Γ ↑q) = SSRimCharts.rimValue C τ θ q
+@SSRimCharts.rimChart_apply_val : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ} {B : StageBase T m}
+  {s : SeamIndex T m} (C : SeamCollar B s) (τ θ : ℝ) {q : GlobalSelfPlumbing.Ambient},
+  q ∈ SSRimCharts.rimSrc C τ θ →
+    ↑(↑(SSRimCharts.rimChart C τ θ) (C.Γ q)) =
+      !₂[(SSLeafPow.pow23 (SSRimCharts.forwardNormal s.delta q)).re, q.1.re,
+        (SSLeafPow.pow23 (SSRimCharts.forwardNormal s.delta q)).im, argNear θ q.2]
+@SeamCollar.off_seams : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m}
+  (self : SeamCollar B s), ∀ q ∈ seamModel s.delta self.ε, self.Γ q ∈ seamLocus T m → q ∈ seamModelCore s.delta
+
+exit=0 killed=None peak_rss_kb=4088736 secs=25 run=002-B7ARimImports

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCStratumSeedCharts.lean:50:50: error: Application type mismatch: The argument
+  hOpen
+has type
+  IsOpen[instTopologicalSpaceSubtype] (arcStratum U A.placement)
+but is expected to have type
+  Nonempty ↥?m.217
+in the application
+  d.toOpenPartialHomeomorph.subtypeRestr hOpen
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCStratumSeedCharts.lean:37:76: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+A : ArcRequest X
+hp : A.placement = Placement.interior
+x : St A
+hs : arcStratum U A.placement = ModelWithCorners.interior ↑(W U)
+hx : nativeModel.IsInteriorPoint ↑x
+hOpen : IsOpen[instTopologicalSpaceSubtype] (arcStratum U A.placement)
+d :
+  PartialDiffeomorph nativeModel 𝓘(ℝ, Euclidean4 × EuclideanSpace ℝ (Fin 1)) (↑(W U))
+    (Euclidean4 × EuclideanSpace ℝ (Fin 1)) ∞
+hd : ↑x ∈ d.source
+hdInt : d.source ⊆ ModelWithCorners.interior ↑(W U)
+left✝ : ↑d.toPartialEquiv = ↑(extChartAt nativeModel ↑x)
+right✝ : ↑d.symm.toPartialEquiv = ↑(extChartAt nativeModel ↑x).symm
+⊢ ∃ d, x ∈ d.chart.source
+
+exit=1 killed=None peak_rss_kb=0 secs=7 run=069-ARCStratumSeedCharts

@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCGlobalSeed.lean:57:48: error: unsolved goals
+case this
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+R : Set ↑(W U)
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hends : {A.source, A.target} ⊆ R
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R ε
+hw : A.source ∈ R
+γ : ℝ → ↑(W U)
+hγ0 : γ 0 = A.source
+hγs : ContMDiffOn 𝓘(ℝ, ℝ) nativeModel ∞ γ (Ioo (-ε) ε)
+hγlevel : ∀ t ∈ Ioo (-ε) ε, N.ρ (γ t) = N.c - t
+hγinj : InjOn γ (Ioo (-ε) ε)
+hγout : ∀ t ∈ Ioo 0 ε, γ t ∉ X
+hγside : ∀ t ∈ Ioo (-ε) ε, ∀ (s : Side), γ t ∈ sideSet U s ↔ A.source ∈ sideSet U s
+h0 : 0 ∈ Ioo (-ε) ε
+hsourceSt : A.source ∈ arcStratum U A.placement
+hsourceSup : A.source ∈ A.support
+hγst : ∀ t ∈ Ioo (-ε) ε, γ t ∈ arcStratum U A.placement
+hI : Ioo (-ε) ε ∈ 𝓝 0
+hγc : ContinuousAt γ 0
+hsup : γ ⁻¹' A.support ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδmap : ball 0 δ ⊆ Ioo (-ε) ε ∩ γ ⁻¹' A.support
+⊢ ?m.535
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+R : Set ↑(W U)
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hends : {A.source, A.target} ⊆ R
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R ε
+hw : A.source ∈ R
+γ : ℝ → ↑(W U)
+hγ0 : γ 0 = A.source
+hγs : ContMDiffOn 𝓘(ℝ, ℝ) nativeModel ∞ γ (Ioo (-ε) ε)
+hγlevel : ∀ t ∈ Ioo (-ε) ε, N.ρ (γ t) = N.c - t
+hγinj : InjOn γ (Ioo (-ε) ε)
+hγout : ∀ t ∈ Ioo 0 ε, γ t ∉ X
+hγside : ∀ t ∈ Ioo (-ε) ε, ∀ (s : Side), γ t ∈ sideSet U s ↔ A.source ∈ sideSet U s
+h0 : 0 ∈ Ioo (-ε) ε
+hsourceSt : A.source ∈ arcStratum U A.placement
+hsourceSup : A.source ∈ A.support
+hγst : ∀ t ∈ Ioo (-ε) ε, γ t ∈ arcStratum U A.placement
+hI : Ioo (-ε) ε ∈ 𝓝 0
+hγc : ContinuousAt γ 0
+hsup : γ ⁻¹' A.support ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hδmap : ball 0 δ ⊆ Ioo (-ε) ε ∩ γ ⁻¹' A.support
+this : ?m.535 := ?this
+⊢ Nonempty (Seed N A)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCGlobalSeed.lean:85:6: error: unexpected token 'λ'; expected command
+
+exit=1 killed=None peak_rss_kb=0 secs=8 run=061-ARCGlobalSeed

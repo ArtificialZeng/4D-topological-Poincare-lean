@@ -1,0 +1,24 @@
+import B7SectorPaste
+open Set Topology
+#check isCompact_iff_isClosed_bounded
+#check isCompact_iff_isClosed_bounded'
+#check Metric.isBounded_iff_subset_closedBall
+#check Bornology.IsBounded.subset
+#check IsCompact.of_isClosed_subset
+#check IsCompact.isEmbedding_of_injective
+#check Continuous.isEmbedding_of_injective
+#check IsCompact.isClosedMap
+#check IsCompact.isClosedEmbedding
+#check isEmbedding_iff_continuous_injective_isClosedMap
+#check IsCompact.image_of_continuousOn
+#check Set.Icc
+#check Int.sub_floor_nonneg
+#check Int.sub_floor_lt
+#check Int.floor_le
+#check Int.lt_floor_add_one
+#check IsEmbedding.comp
+#check Topology.IsEmbedding.of_comp
+#check IsEmbedding.of_comp_iff
+#check Metric.mem_closedBall
+#check Prod.norm_def
+#check Complex.norm_le_abs_re_add_abs_im

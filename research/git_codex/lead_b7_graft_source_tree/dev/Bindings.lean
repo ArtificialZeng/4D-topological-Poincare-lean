@@ -1,0 +1,25 @@
+import B7TopologicalSubTower
+
+open Poincare4D
+open Poincare4D.FiniteBranchingPlumbingTower
+open Poincare4D.CassonDesignRealization.ArbitraryTree
+#check Equiv.sigmaAssoc
+#check Equiv.sigmaCongr
+#check Equiv.sigmaCongrRight
+#check Fintype.equivFin
+#check Equiv.sigmaCongrLeft
+#check Equiv.sigmaCongrRight_apply
+#check CoreCassonTarget.rootKinks
+#check PlacementContractR3.rootMark
+#check PlacementContractR3.Block
+#check nodeEmbedding
+#check node_trace
+#check node_overlap
+#check PlacementContractR3.blockIn
+#check PlacementContractR3.stageMap
+#check rootVertex_unique
+#check B7A.into_rootMark_eq
+#check B7A.node_above_mem
+#check Row4Design.rootPortOf
+#check ParentCollarLead.smoothStageTarget_holds_nov18
+#check Thm51Rows34.R2.BlockPin
