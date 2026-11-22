@@ -1,0 +1,11 @@
+Waiting for the constant-level audit across all 13 `I4U` modules to report any defects.
+Waiting for the constant-level audit across all 13 `I4U` modules to complete.
+Waiting for the dependency-ordered probe/rebuild of `I4UDisk1Straighten`, `I4UFrontierRelPi1Half`, `I4UHalfPrepR2`, `I4UHomotopicHalfArc`, and both full audits (`AuditConstants`, `AuditI4U`) to complete.
+FIXED
+Rewrote `scanU1` (and its helper lemmas) in `source/I4UDisk1Straighten.lean` via explicit `Nat.rec` / `induction d` (zero `_unsafe_rec`; constant-level audit `dev/probe/runs/055-AuditConstants/log.txt` confirmed it was the sole violation across all 13 modules).
+Modules probed and officially rebuilt in dependency order:
+- `I4UDisk1Straighten` -> `build/I4UDisk1Straighten-002.json` (exit 0, probe `056-ProbeDisk1Straighten`)
+- `I4UFrontierRelPi1Half` -> `build/I4UFrontierRelPi1Half-002.json` (exit 0, probe `057-ProbeFrontierRelPi1Half`)
+- `I4UHalfPrepR2` -> `build/I4UHalfPrepR2-002.json` (exit 0, probe `058-ProbeHalfPrepR2`)
+- `I4UHomotopicHalfArc` -> `build/I4UHomotopicHalfArc-002.json` (exit 0, probe `059-ProbeHomotopicHalfArc`)
+Post-rebuild audit: `dev/probe/runs/060-AuditConstants/log.txt` (13 modules, 141 constants, 0 violations for `_unsafe_rec`/`isUnsafe`/`partial`/`opaque`/`axiom`/`implemented_by`/nonstandard axioms) and `dev/probe/runs/061-AuditI4U/log.txt` (exit 0; gate roots unchanged); `PROGRESS.md` and `HANDOFF.md` updated.
