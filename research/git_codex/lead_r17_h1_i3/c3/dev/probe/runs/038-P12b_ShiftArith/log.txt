@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:22:71: error: unsolved goals
+a : ℝ
+ha : 0 < a
+⊢ √(a ^ 2) = a
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:23:68: warning: This simp argument is unused:
+  abs_of_pos ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftCenter, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:41:64: warning: Variable name `hy0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:193:8: error: linarith failed to find a contradiction
+a y₀ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha4 : a ≤ 1 / 16
+t : ↑unitInterval
+q : D2
+hq : q ∈ sphere 0 1
+p : D2 := (1 - ↑t) • (shiftCenter a + shiftRadius a y₀ • q) + ↑t • q
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hqN : ‖q‖ = 1
+hqSq : q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2 = 1
+hRsq : shiftRadius a y₀ ^ 2 = 1 + a ^ 2 + 2 * a * y₀
+hqy : q.ofLp 1 < 2 * y₀
+htlt : ↑t < 1
+h1mt : 0 < 1 - ↑t
+u : ℝ := (1 - ↑t) * shiftRadius a y₀ + ↑t
+hu : u = 1 - (1 - ↑t) * (1 - shiftRadius a y₀)
+hCross : (1 - ↑t) * (shiftRadius a y₀ * q.ofLp 0) + ↑t * q.ofLp 0 = u * q.ofLp 0
+hCross1 : -((1 - ↑t) * a) + (1 - ↑t) * (shiftRadius a y₀ * q.ofLp 1) + ↑t * q.ofLp 1 = u * q.ofLp 1 - (1 - ↑t) * a
+hExp :
+  (u * q.ofLp 0) ^ 2 + (u * q.ofLp 1 - (1 - ↑t) * a) ^ 2 = u ^ 2 - 2 * u * (1 - ↑t) * a * q.ofLp 1 + ((1 - ↑t) * a) ^ 2
+h1mR : 1 - shiftRadius a y₀ < -(8 / 7) * a * y₀
+huGe : 3 / 4 < u
+huLe : u ≤ 1
+h1mu : 1 - u < (1 - ↑t) * (-(8 / 7) * a * y₀)
+huSq : 1 - u ^ 2 < 2 * (1 - ↑t) * (-(8 / 7) * a * y₀)
+a✝ : -2 * u * (1 - ↑t) * a * q.ofLp 1 ≤ 2 * (3 / 4) * (1 - ↑t) * a * (-2 * y₀)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=2722576 secs=63 run=038-P12b_ShiftArith

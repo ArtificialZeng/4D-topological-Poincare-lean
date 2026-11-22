@@ -1,0 +1,166 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:22:71: error: unsolved goals
+a : ℝ
+ha : 0 < a
+⊢ √(a ^ 2) = a
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:23:68: warning: This simp argument is unused:
+  abs_of_pos ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shiftCenter, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:29:59: warning: Variable name `hyNeg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hyNeg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:47:69: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:56:6: error: linarith failed to find a contradiction
+case pos
+δ₁ y₀ : ℝ
+hδ₁ : 0 < δ₁
+hy0 : -1 / 8 ≤ y₀
+h2y : -2 * y₀ ≤ δ₁ / 2
+w : D2
+hwS : w ∈ sphere 0 1
+hwy : 2 * y₀ ≤ w.ofLp 1
+hNeg : ¬0 ≤ w.ofLp 1
+u : D2 := WithLp.toLp 2 fun i => if i = 0 then if 0 ≤ w.ofLp 0 then 1 else -1 else 0
+huS : u ∈ sphere 0 1
+hsq : w.ofLp 0 ^ 2 + w.ofLp 1 ^ 2 = 1
+hx : 0 ≤ w.ofLp 0
+this : 1 - w.ofLp 0 ≤ 1 - w.ofLp 0 ^ 2
+a✝ : δ₁ ^ 2 ≤ dist (w.ofLp 0) 1 ^ 2 + w.ofLp 1 ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:58:6: error: linarith failed to find a contradiction
+case neg
+δ₁ y₀ : ℝ
+hδ₁ : 0 < δ₁
+hy0 : -1 / 8 ≤ y₀
+h2y : -2 * y₀ ≤ δ₁ / 2
+w : D2
+hwS : w ∈ sphere 0 1
+hwy : 2 * y₀ ≤ w.ofLp 1
+hNeg : ¬0 ≤ w.ofLp 1
+u : D2 := WithLp.toLp 2 fun i => if i = 0 then if 0 ≤ w.ofLp 0 then 1 else -1 else 0
+huS : u ∈ sphere 0 1
+hsq : w.ofLp 0 ^ 2 + w.ofLp 1 ^ 2 = 1
+hx : ¬0 ≤ w.ofLp 0
+this : 1 + w.ofLp 0 ≤ 1 - w.ofLp 0 ^ 2
+a✝ : δ₁ ^ 2 ≤ dist (w.ofLp 0) (-1) ^ 2 + w.ofLp 1 ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:78:25: error: linarith failed to find a contradiction
+a y₀ η₂ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha2 : a ≤ η₂ / 8
+ha4 : a ≤ 1 / 16
+w : D2
+hwD : w ∈ closedBall 0 1
+hwc : shiftRadius a y₀ ≤ ‖w - shiftCenter a‖
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hwLe : ‖w‖ ≤ 1
+hsq : 1 + a ^ 2 + 2 * a * y₀ ≤ ‖w‖ ^ 2 + 2 * a * w.ofLp 1 + a ^ 2
+this : w.ofLp 1 ^ 2 ≤ ‖w‖ ^ 2
+a✝ : w.ofLp 1 < -1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:78:39: error: linarith failed to find a contradiction
+a y₀ η₂ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha2 : a ≤ η₂ / 8
+ha4 : a ≤ 1 / 16
+w : D2
+hwD : w ∈ closedBall 0 1
+hwc : shiftRadius a y₀ ≤ ‖w - shiftCenter a‖
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hwLe : ‖w‖ ≤ 1
+hsq : 1 + a ^ 2 + 2 * a * y₀ ≤ ‖w‖ ^ 2 + 2 * a * w.ofLp 1 + a ^ 2
+this : w.ofLp 1 ^ 2 ≤ ‖w‖ ^ 2
+a✝ : 1 < w.ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:159:10: error: linarith failed to find a contradiction
+case pos
+a y₀ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha4 : a ≤ 1 / 16
+t : ↑unitInterval
+q : D2
+hq : q ∈ sphere 0 1
+p : D2 := (1 - ↑t) • (shiftCenter a + shiftRadius a y₀ • q) + ↑t • q
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hqN : ‖q‖ = 1
+hqSq : q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2 = 1
+hRsq : shiftRadius a y₀ ^ 2 = 1 + a ^ 2 + 2 * a * y₀
+hqy2 : y₀ / 2 ≤ q.ofLp 1
+h1 : shiftRadius a y₀ ^ 2 * (q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2) = shiftRadius a y₀ ^ 2
+hRpos : 3 / 4 < shiftRadius a y₀
+h0 : 0 ≤ q.ofLp 1
+this : 0 ≤ 2 * a * shiftRadius a y₀ * q.ofLp 1
+a✝ : -a * y₀ < -2 * a * shiftRadius a y₀ * q.ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:160:10: error: linarith failed to find a contradiction
+case neg
+a y₀ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha4 : a ≤ 1 / 16
+t : ↑unitInterval
+q : D2
+hq : q ∈ sphere 0 1
+p : D2 := (1 - ↑t) • (shiftCenter a + shiftRadius a y₀ • q) + ↑t • q
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hqN : ‖q‖ = 1
+hqSq : q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2 = 1
+hRsq : shiftRadius a y₀ ^ 2 = 1 + a ^ 2 + 2 * a * y₀
+hqy2 : y₀ / 2 ≤ q.ofLp 1
+h1 : shiftRadius a y₀ ^ 2 * (q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2) = shiftRadius a y₀ ^ 2
+hRpos : 3 / 4 < shiftRadius a y₀
+h0 : ¬0 ≤ q.ofLp 1
+a✝ : -a * y₀ < -2 * a * shiftRadius a y₀ * q.ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12b_ShiftArith.lean:173:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - ↑t) * (-a + shiftRadius a y₀ * q.ofLp 1) + ↑t * q.ofLp 1
+in the target expression
+  1 < (u * q.ofLp 0) ^ 2 + (-((1 - ↑t) * a) + (1 - ↑t) * (shiftRadius a y₀ * q.ofLp 1) + ↑t * q.ofLp 1) ^ 2
+
+a y₀ : ℝ
+hy0 : -1 / 8 ≤ y₀
+hyNeg : y₀ < 0
+ha0 : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha4 : a ≤ 1 / 16
+t : ↑unitInterval
+q : D2
+hq : q ∈ sphere 0 1
+p : D2 := (1 - ↑t) • (shiftCenter a + shiftRadius a y₀ • q) + ↑t • q
+hB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hqN : ‖q‖ = 1
+hqSq : q.ofLp 0 ^ 2 + q.ofLp 1 ^ 2 = 1
+hRsq : shiftRadius a y₀ ^ 2 = 1 + a ^ 2 + 2 * a * y₀
+hqy : q.ofLp 1 < 2 * y₀
+htlt : ↑t < 1
+h1mt : 0 < 1 - ↑t
+u : ℝ := (1 - ↑t) * shiftRadius a y₀ + ↑t
+hu : u = 1 - (1 - ↑t) * (1 - shiftRadius a y₀)
+hCross : (1 - ↑t) * (shiftRadius a y₀ * q.ofLp 0) + ↑t * q.ofLp 0 = u * q.ofLp 0
+hCross1 : (1 - ↑t) * (-a + shiftRadius a y₀ * q.ofLp 1) + ↑t * q.ofLp 1 = u * q.ofLp 1 - (1 - ↑t) * a
+⊢ 1 < (u * q.ofLp 0) ^ 2 + (-((1 - ↑t) * a) + (1 - ↑t) * (shiftRadius a y₀ * q.ofLp 1) + ↑t * q.ofLp 1) ^ 2
+
+exit=1 killed=None peak_rss_kb=2647600 secs=24 run=037-P12b_ShiftArith

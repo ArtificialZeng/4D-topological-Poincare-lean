@@ -1,0 +1,47 @@
+import I3WCocoreRetract
+import I3WTraceRetract
+import I3WAttackPatch
+import I3WAttackR2
+import I3WReductionR3
+import I3WCarrierCap
+import I3WIsolatedHalf
+import I3WContourObstacles
+import I3WOuterSideAux
+import I3WOuterSide
+import I3WSharpMove1
+import I3WShiftArith
+import I3WCoreRetract
+
+open Poincare4D.H1.Handle.I3W
+
+#check @halfCocore_frontier_setRetract
+#check @trace_subset_band_of_frontier
+#check @half_trace_setRetract_to_frontier
+#check @half_attach_compl_setRetract
+#check @attachHalfPatch_isEmpty
+#check @halfPatchCircleLeaf_conflicts_with_outward_cut
+#check @linkedHalfCutUpdateLeafR2_conflicts_with_missing_opposite_band
+#check @LinkedHalfCutUpdateLeafR3
+#check @i3GeometryW_of_linked_half_cut_updateR3
+#check @actual_initial_singleton_supplies_cutR3
+#check @linked_half_updateR3_yields_state
+#check @boundaryCutR2_schoenflies
+#check @boundaryCutR2_curved_is_component
+#check @boundaryCutR2_carrier_side
+#check @isolated_half_exchange_R3
+#check @cover_surviving_contours_in_compact_interior
+#check @boundaryCutR2_outer_opposite_side
+#check @isolated_half_exchange_R3_sharp
+#check @half_result_boundary_mark
+#check @half_coreSideClosed_retract
+
+#print axioms half_trace_setRetract_to_frontier
+#print axioms half_attach_compl_setRetract
+#print axioms attachHalfPatch_isEmpty
+#print axioms halfPatchCircleLeaf_conflicts_with_outward_cut
+#print axioms linkedHalfCutUpdateLeafR2_conflicts_with_missing_opposite_band
+#print axioms i3GeometryW_of_linked_half_cut_updateR3
+#print axioms actual_initial_singleton_supplies_cutR3
+#print axioms linked_half_updateR3_yields_state
+#print axioms isolated_half_exchange_R3_sharp
+#print axioms half_coreSideClosed_retract

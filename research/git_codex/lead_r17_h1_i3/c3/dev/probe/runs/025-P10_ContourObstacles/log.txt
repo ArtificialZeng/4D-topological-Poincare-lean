@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P10_ContourObstacles.lean:216:4: error: Dependent elimination failed: Failed to solve equation
+  ⟨c, u⟩ = (Fintype.equivFin idx).2 (e.symm ⟨c, u⟩)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P10_ContourObstacles.lean:217:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  α (e (e.symm ⟨c, u⟩)).fst (e (e.symm ⟨c, u⟩)).snd
+in the target expression
+  x ∈ Subtype.val '' range ((fun r => α (e r).fst (e r).snd) (e.symm ⟨c, u⟩))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+C : BoundaryCutR2 S.geometry
+K : Set ↑(W U)
+hK : IsCompact K
+hKI : K ⊆ interiorStratum U
+this : Finite S.geometry.Components
+x✝¹ : Fintype S.geometry.Components := Fintype.ofFinite S.geometry.Components
+m : S.geometry.Components → ℕ
+α : (c : S.geometry.Components) → Fin (m c) → ℝ → ↥(I5CollarInterior U)
+hαS : ∀ (c : S.geometry.Components) (r : Fin (m c)), ContMDiff 𝓘(ℝ, ℝ) i5CollarInteriorModel ∞ (α c r)
+hαP : ∀ (c : S.geometry.Components) (r : Fin (m c)), Periodic (α c r) 1
+hαCov : ∀ (c : S.geometry.Components), (S.geometry.disk c.fst).read '' ↑c.snd ∩ K ⊆ ⋃ r, Subtype.val '' range (α c r)
+idx : Type := (c : S.geometry.Components) × Fin (m c)
+x✝ : Fintype idx := inferInstance
+e : Fin (Fintype.card idx) ≃ idx := (Fintype.equivFin idx).symm
+x : ↑(W U)
+hObs :
+  x ∈
+    (⋃ j, (S.geometry.disk ↑j).read '' diskFrontierPreimage N (S.geometry.disk ↑j).read) ∪
+      (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+hxK : x ∈ K
+c : S.geometry.Components
+hxc : x ∈ (S.geometry.disk c.fst).read '' ↑c.snd
+u : Fin (m c)
+hu : x ∈ Subtype.val '' range (α c u)
+hEq : α (e (e.symm ⟨c, u⟩)).fst (e (e.symm ⟨c, u⟩)).snd = α c u
+⊢ x ∈ Subtype.val '' range ((fun r => α (e r).fst (e r).snd) (e.symm ⟨c, u⟩))
+
+exit=1 killed=None peak_rss_kb=4434496 secs=11 run=025-P10_ContourObstacles
