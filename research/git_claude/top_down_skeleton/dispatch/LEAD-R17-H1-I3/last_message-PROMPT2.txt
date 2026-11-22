@@ -1,0 +1,25 @@
+I am waiting for the `I3VDetector.lean` probe to complete before building it officially and proceeding with the Case B and main refutation modules.
+Waiting for the `I3VDetector.lean` probe (task-165) to finish.
+Waiting for the `I3VRefute.lean` and `I3VBoundaryCutR2.lean` probes (task-238) to finish.
+Waiting for the `I3VRefute.lean` and `I3VReductionR2.lean` probes (task-252) to complete.
+Waiting for the official builds of `I3VRefute` and `I3VReductionR2` (task-256) to complete.
+Waiting for the `I3VHalfSubtractTail.lean` probe (task-295) to finish.
+Waiting for the `I3VHalfSubtractSide` official build and `I3VHalfSubtractRebase` probe (task-321) to complete.
+Waiting for the `I3VTwoMoveAttachHelper.lean` probe (task-379) to finish.
+REFUTED — open leaves: 1 → 1 (frozen I3U.LinkedHalfCutUpdateLeaf refuted; replacement I3V.LinkedHalfCutUpdateLeafR2 READY FOR ADOPTION, further reduced to I3V.HalfPatchCircleLeaf)
+
+Brief targets by class:
+- T1 (attack I3U.LinkedHalfCutUpdateLeaf): REFUTED in TRUTH.md ("Continuation 2"), superseding Session 1's SURVIVES verdict.
+- T2a (I3V.linkedHalfCutUpdateLeaf_holds, I3V.i3GeometryW_holds): NOT BUILT (frozen leaf is false; i3GeometryW remains conditional).
+- T2b.1 (compiled refutation): PROVED Poincare4D.H1.Handle.I3V.linked_half_cut_update_conflicts_with_split_tail_obstruction (I3VRefute-002; supporting modules I3VDegenerateCut-001, I3VSplitTail-001, I3VDetector-001, I3VRefuteCaseB-001). Exploits BoundaryCut's vacuous degenerate carrier (interior_degenerate_carrier_empty) on a complexity-2 split tail X = X₁ ⊔ X₂.
+- T2b.2 (repaired leaf + non-vacuity): PROVED I3V.BoundaryCutR2, I3V.LinkedHalfCutUpdateLeafR2, BoundaryCutR2.carrier_ne_degenerate, BoundaryCutR2.no_contour_inside, actual_initial_singleton_supplies_cutR2, linked_half_updateR2_yields_state (I3VBoundaryCutR2-001, I3VReductionR2-001) — READY FOR ADOPTION.
+- T2b.3 (consuming reduction re-proved): PROVED / REDUCED Poincare4D.H1.Handle.I3V.i3GeometryW_of_linked_half_cut_updateR2 (I3VReductionR2-001; reduces frozen i3GeometryW R to I3V.LinkedHalfCutUpdateLeafR2 R, no extra hypotheses).
+- T2b.4 (progress on R2 leaf): PROVED full π₁/presentation transport in both modes (half_subtract_pull_presentation in I3VHalfSubtractTail/Side/Rebase-001; two_move_attach_push_presentation in I3VTwoMoveAttachHelper/Slide/Pi1/Rebase-001) and REDUCED both LinkedHalfCutUpdateLeafR2 R and i3GeometryW R to pure geometric disk patching I3V.HalfPatchCircleLeaf R (linkedHalfCutUpdateLeafR2_of_halfPatchCircleLeaf, i3GeometryW_of_halfPatchCircleLeaf in I3VHalfPatchLeaf-001, I3VHalfUpdateReduce-001). Proof or attack of HalfPatchCircleLeaf is NOT BUILT.
+
+Gate audit: all 18 source/*.lean modules (Session 1's I3VAttack, I3VRestrict untouched + 16 Continuation 2 modules) are ≤ 261 lines, latest official receipts exit 0 matching current source and olean SHA-256, zero forbidden tokens, AuditAll (run 081) exit 0 with only [propext, Classical.choice, Quot.sound], AuditUnsafe (run 082) exit 0 with 242 I3V constants and 0 unsafe/_unsafe_rec.
+
+Lead decisions needed:
+1. Adopt I3V.LinkedHalfCutUpdateLeafR2 (with I3V.BoundaryCutR2 and I3V.i3GeometryW_of_linked_half_cut_updateR2) to replace the refuted frozen leaf I3U.LinkedHalfCutUpdateLeaf.
+2. Before proving I3V.HalfPatchCircleLeaf (or LinkedHalfCutUpdateLeafR2), attack whether opaque HandleResultR2 admits wild neat modifications inside M.window obstructing disk patching, or strengthen HandleResultR2 (R3) to expose a local handle-model chart on M.window (rule 3.4).
+
+HANDOFF: /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/HANDOFF.md
