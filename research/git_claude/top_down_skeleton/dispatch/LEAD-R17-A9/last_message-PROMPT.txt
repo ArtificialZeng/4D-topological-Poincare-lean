@@ -1,0 +1,38 @@
+I'm running the probe for `A9YSeamRead` and `smoothStageWithSeamRead` and waiting for it to finish before starting the official builds.
+Running the probe and sequential official builds for `A9YSeamRead` and `A9YSupplierR2`. Waiting for completion.
+Probing `A9YPinsR2.lean` and `A9YCurvatureObstruction.lean` sequentially before their official builds. Waiting for completion.
+Fixed the missing import in `A9YPinsR2.lean`; running the probes and sequential official builds for `A9YPinsR2` and `A9YCurvatureObstruction`. Waiting for completion.
+Updated `A9YCurvatureObstruction.lean` to use `Real.two_le_pi` and `Real.pi_le_four` with no extra Pi-bounds import; running probe and build now. Waiting for completion.
+Running the probe and official build for `A9YCurvatureObstruction.lean` after fixing the four minor errors. Waiting for completion.
+Re-running the probe and official build for `A9YCurvatureObstruction.lean` with all fixes applied. Waiting for completion.
+Running the probe and build for `A9YCurvatureObstruction.lean`. I also noticed it's at 331 lines, so I'll trim/split it to ≤ 300 lines once the probe returns. Waiting for completion.
+Trimmed `A9YCurvatureObstruction.lean` to 255 lines and created `A9YNegativeMiddleRead.lean` (234 lines); running probes and official builds sequentially. Waiting for completion.
+Building `A9YNegativeMiddleRead` and probing `A9YNegativeObstructionR2` (which I will split into two ≤ 300-line modules before official build). Waiting for completion.
+Running probes and builds for `A9YNegativeMiddleRead`, `A9YNegativeSeamReadR2`, and `A9YNegativeObstructionR2`. Waiting for completion.
+Split the shared seam/core helpers into `A9YSeamCoreHelpers.lean` (153 lines) and trimmed `A9YNegativeSeamReadR2.lean` (220 lines); running sequential probes and official builds for `A9YSeamCoreHelpers`, `A9YNegativeSeamReadR2`, and `A9YNegativeObstructionR2`. Waiting for completion.
+`A9YSeamCoreHelpers` probed cleanly; continuing through the sequential official builds for `A9YSeamCoreHelpers`, `A9YNegativeSeamReadR2`, and `A9YNegativeObstructionR2`. Waiting for completion.
+Running the probes and official builds for `A9YNegativeSeamReadR2` and `A9YNegativeObstructionR2`. Waiting for completion.
+Fixed the two rewrite lines in `A9YNegativeSeamReadR2.lean`; running the probes and official builds for `A9YNegativeSeamReadR2` and `A9YNegativeObstructionR2`. Waiting for completion.
+Building `A9YPositiveJunctionSeamR2`, `A9YPositiveJoinedCoreObstructionR2`, and `A9YPositiveOffSupportFlatR2` in the background; waiting for completion.
+Building `A9YPositiveJunctionSeamR2`, `A9YPositiveJoinedCoreObstructionR2`, and `A9YPositiveOffSupportFlatR2`; waiting for completion.
+Building `A9YPositiveJunctionSeamR2`, `A9YPositiveJoinedCoreObstructionR2`, and `A9YPositiveOffSupportFlatR2`; waiting for completion.
+Building `A9YPositiveJunctionSeamR2`, `A9YPositiveJoinedCoreObstructionR2`, and `A9YPositiveOffSupportFlatR2`; waiting for completion.
+Building `A9YPositiveJunctionSeamR2`, `A9YPositiveJoinedCoreObstructionR2`, and `A9YPositiveOffSupportFlatR2`; waiting for completion.
+`A9YPositiveJoinedCoreObstructionR2` passed probe (exit 0); waiting for official build and `A9YPositiveOffSupportFlatR2`.
+Waiting for `A9YPositiveOffSupportFlatR2` build to finish before building `A9YPositiveGaugeTransition`.
+Building `A9YPositiveGaugeTransition`; waiting for completion.
+Building `A9YPositiveGaugeTransition`; waiting for completion.
+Building `A9YPositiveGaugeTransition`; waiting for completion.
+Building `A9YPositiveGaugeTransition`; waiting for completion.
+`A9YAudit` passed probe (exit 0) with standard axioms only; waiting for official build receipt.
+Waiting for read-only `git status` check to finish before sending the final report.
+REDUCED | open leaves: 3 -> 1 | R2 supplier: PROVED
+T1 (certificate): PROVED Poincare4D.A9Y.SeamRead (A9YSeamRead-001.json; DESIGN.md).
+T2 (R2 supplier): PROVED Poincare4D.A9Y.smoothStageWithSeamRead (A9YSupplierR2-001.json, READY FOR ADOPTION; non-vacuity fact on all LevelTree and m, both signs, all ports; R2 pins and cont4-cont6 consumer theorems re-proved in A9YPinsR2-001.json).
+T3 (negative R2 pin): inhabitant: no — REFUTED by Poincare4D.A9Y.negativePinnedR2_geometry_empty : IsEmpty (Row3GeometryR32 negativeUnaryTower negativePinnedR2.smoothStage joinSupport) and Poincare4D.A9Y.negativePinnedR2_not_joinedCoreAttachingRegular (A9YNegativeObstructionR2-001.json; general form Poincare4D.A9Y.negativePort_attaching_obstruction). Offending clause: negativeMiddleAttachingSource (l = 3pi/4) lies off joinSupport while collarReal true has a quadratic curvature jump l - smoothGraph D l = Theta(-D^2) across ||z|| = r. Stopped T3 per brief.
+T4 (positive R2 pin): inhabitant: no — cont6 fixed-joinedCore route REFUTED by Poincare4D.A9Y.positivePinnedR2_joinedCore_immersion_empty : IsEmpty {I : JoinedCoreImmersions positivePinnedAtlasR2 // forall a, (I a).source.regular = univ} (A9YPositiveJoinedCoreObstructionR2-001.json; general form Poincare4D.A9Y.positiveJoinedCore_no_recharted_immersion, quadratic deviation q.2.re >= 40 P^2 at tau = 1/2, ||z|| = r).
+Positive frozen record Row3GeometryR32 unaryTower positivePinnedR2.smoothStage joinSupport itself SURVIVES off joinSupport: PROVED Poincare4D.A9Y.positiveCenterAttaching_flat_read (A9YPositiveOffSupportFlatR2-001.json, flat {q.2 = 0} read at tau = 1/4) and Poincare4D.A9Y.seamToSwappedGauge_smoothAt / seamToSwappedGauge_det_pos (A9YPositiveGaugeTransition-001.json, C^infty positive-det transition to positiveSourceGauge).
+Positive remaining open statements: (1) a revised proper positive core track posTrackR2 fixed off joinSupport following Gamma(tau - D*I, 0) near ||z|| = r inside interior (joinSupport unaryPort) and blending to ordinaryJoinRaw away from ||z|| = r; (2) full oriented recharted source atlas (standard + crossing seam + swapped positiveGaugeChart) with CoreSourceStandardAt at the two child centres and rightArmContactParam; (3) exterior injectivity for posCoreR2 and assembly of Row3GeometryR32 unaryTower positivePinnedR2.smoothStage joinSupport.
+Audit: all 15 modules in source/ <= 298 lines, exit 0, matching source hashes, zero forbidden tokens, axiom closure [propext, Classical.choice, Quot.sound] only (A9YAudit-001.json).
+Lead decisions required: (1) adopt A9Y.SeamRead / A9Y.smoothStageWithSeamRead / A9YPinsR2 as canonical R2 pins; (2) revise negative joinSupport (e.g. joinSupportR2 covering the negative middle attaching collar, recommended) or smooth-stage collarBase true to unblock the negative inhabitant; (3) authorize replacing cont5's joinedCore inside interior (joinSupport unaryPort) to close the positive inhabitant.
+Handoff: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/HANDOFF.md (TRUTH.md and DESIGN.md in same scope).
