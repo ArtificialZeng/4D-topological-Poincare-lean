@@ -34,9 +34,14 @@ were found false or vacuous; restarted on 2026-11-22. The restart document is
 ## 2. Formal rules
 
 - No `sorry`, `admit`, `sorryAx`, `unsafe`, `partial`, `implemented_by`, `native_decide`; no new axioms; only `propext`,
-  `Classical.choice`, `Quot.sound`. No well-founded recursion (`termination_by`, anything leaving an `_unsafe_rec` constant)
-  in ANY owned module, audit and meta helpers included — use structural recursion or explicit fuel. The lead's gate walks
-  the whole constant closure and rejects the packet for one such constant.
+  `Classical.choice`, `Quot.sound`. No constant whose name ends in `_unsafe_rec` in ANY owned module, audit and meta helpers
+  included. Lean leaves such a constant for well-founded recursion (`termination_by`) AND for every recursive `def`
+  written with pattern-matching equations (`| 0 => … | d + 1 => …`), structural or not, even inside a
+  `noncomputable section`. So: never use well-founded recursion, and define a recursive function through the recursor
+  or an iterator explicitly (`Nat.rec`, `Nat.iterate`, `Nat.fold`, `List.rec`, `List.foldl`), as a `noncomputable def`;
+  recursive PROOFS by `induction` are fine. The lead's gate walks the constants of all your modules and rejects the whole
+  packet for one such constant; a token search does not see it — your own audit must walk the constants too (names
+  ending in `_unsafe_rec`, `isUnsafe`, `isPartial`, `implemented_by`).
 - NEVER weaken or edit a frozen statement. If you believe one is false or unsatisfiable, prove that (a compiled refutation
   naming the offending clause) and report it; see 3.5 for repairs.
 - A conditional reduction is NOT the target. Name every remaining hypothesis exactly and say that it is open.

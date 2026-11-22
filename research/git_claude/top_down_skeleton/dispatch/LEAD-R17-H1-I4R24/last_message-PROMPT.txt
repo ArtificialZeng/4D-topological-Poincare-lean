@@ -1,0 +1,44 @@
+Waiting for the `ProbeStage1R24.lean` probe to finish before running the official build of `I4UStage1R24`.
+Waiting for `ProbeR24Attack.lean` to complete.
+Waiting for `ProbeHalfCorePreserve.lean` to finish.
+Waiting for the official build of `I4UHalfCorePreserve` and the probe of `ProbeBandReflect.lean` to complete.
+Waiting for `I4UBandReflect` official build and `ProbePairedSquareClass.lean` probe to complete.
+Waiting for `ProbePairedSquareClass` / `I4UPairedSquareClass` to complete, then trimming to ≤ 300 lines.
+Waiting for `I4UPairedSquareClass` probe and official build to complete.
+Waiting for `I4UPairedSquareClass` probe and official build to complete.
+Waiting for `I4UPairedSquareClass` probe and official build to complete.
+Waiting for `I4UInteriorDiskPush` probe and official build to complete.
+Waiting for `I4UInteriorDiskPush` probe and official build to complete.
+Waiting for `I4UInteriorDiskPush` build and `ProbeHalfPrepRetract` probe to complete.
+Waiting for `I4UInteriorDiskPush` official build and `ProbeHalfPrepRetract` probe to complete.
+Waiting for `I4UHalfPrepRetract` probe and official build to complete.
+Waiting for `I4UHalfPrepRetract` probe and official build to complete.
+Waiting for `I4UPathSubdiv` official build and `ProbeDisk2Lift` probe to complete.
+Waiting for the chained build and full audit (`I4UFrontierRelPi1Half`, `I4UHalfPrepR2`, `I4UHomotopicHalfArc`, `AuditI4U`) to complete.
+Waiting for `I4UHalfPrepR2`, `I4UHomotopicHalfArc`, and `AuditI4U` to finish building.
+Waiting for `I4UHomotopicHalfArc` build and full `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` build and `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` official build and full `AuditI4U` check to complete.
+Waiting for `I4UHomotopicHalfArc` build and full `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` build and full `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` official build and full `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` official build and full `AuditI4U` verification to complete.
+Waiting for `I4UHomotopicHalfArc` official build and full `AuditI4U` verification to complete.
+REDUCED — I4 open leaves under R24: 1 (2 -> 1; frozen leaf: I4T.I4Stage2ConnectedHalfPrepLeaf; Rule 3.5 minimal leaf: I4U.I4HomotopicHalfArcLeaf).
+
+Gate roots (arbitrary R : OriginalRealization U, standard axioms [propext, Classical.choice, Quot.sound]):
+- T2 PROVED: Poincare4D.H1.Handle.I4U.i4Stage1ConnectedR24_holds (source/I4UStage1R24.lean, receipt build/I4UStage1R24-001.json, exit 0). Non-vacuity: I4U.stage1ConnectedR24_removes_arch_on_archTail, I4U.exists_anchored_r24_stage1_discharged.
+- T3 REDUCED: Poincare4D.H1.Handle.I4U.i4GeometryWR22_of_half_prep_leaf (source/I4UStage1R24.lean, receipt build/I4UStage1R24-001.json, exit 0), reducing frozen I4C.i4GeometryWR22 R to I4T.I4Stage2ConnectedHalfPrepLeaf R.
+
+T1 attack verdicts (TRUTH.md, all evidence compiled):
+- I4T.I4Stage1ConnectedR24: SURVIVES (PROVED unconditionally in T2 from I4C.i4Stage1ArchFree_connectedFrontierSide).
+- I4T.I4Stage2ConnectedR24: SURVIVES (connected frontier removes I4T.exists_coprime_cyclic_rank_one via I4UPairedSquareClass; open doubts named: r >= 2 inductive invariant in fixed band and homotopic smooth half-arc approximation).
+- I4T.I4Stage2ConnectedHalfPrepLeaf: SURVIVES WITH COMPILED STRUCTURAL OBSTRUCTION (g = 0, halfSubtractH2Equiv, and forall-Res core/arch-free preservation pass in I4UHalfCorePreserve; near the top of band R m b2, b1_eq_b2_of_core_above_prev + b1_eq_b2_of_disk_above_prev + I4UBandReflect.bandRelPi1From_self_of_single_half_one force BandRelPi1From B2 B2 X, which Stage2BandState does not supply when b10 < b2).
+
+Rule 3.5 repair and T4 reduction (9 additional exit-0 modules):
+- Fixed-band invariant I4U.FrontierRelPi1InBand (I4UFrontierRelPi1, I4UFrontierRelPi1Half; backed by unconditional I4UPathSubdiv, I4UDisk2Lift, I4UDisk1Straighten) is preserved by both Step 1 (.half k=1) and Step 2 (.interior k=2), eliminating the b1 = b2 trap.
+- I4UHalfPrepR2 (build/I4UHalfPrepR2-001.json): I4U.i4Stage2ConnectedR24_of_half_prep_leaf_R2 & I4U.i4GeometryWR22_of_half_prep_leaf_R2 recover exact frozen I4T.I4Stage2ConnectedR24 R and I4C.i4GeometryWR22 R from I4U.I4Stage2ConnectedHalfPrepLeafR2 R (non-vacuity: I4U.exists_anchored_r24_half_prep_R2).
+- I4UInteriorDiskPush, I4UHalfPrepRetract, and I4UHomotopicHalfArc (build/I4UHomotopicHalfArc-001.json) discharge interior-stratum disk pushing, soup-can disk retraction preserving halfSubtractH2Equiv, and full Step-1 assembly, reducing frozen I4C.i4GeometryWR22 R to ONE 4-manifold smooth-arc leaf: I4U.I4HomotopicHalfArcLeaf R.
+
+NOT BUILT: I4T.I4Stage2ConnectedHalfPrepLeaf R, I4U.I4Stage2ConnectedHalfPrepLeafR2 R, I4U.I4HomotopicHalfArcLeaf R, unconditional I4C.i4GeometryWR22 R.
+Audit: 13/13 source/I4U*.lean modules <= 298 lines, 13/13 matching SHA-256 exit-0 receipts (-001.json), zero forbidden tokens, all 22 headline theorems verified on standard axioms only (run 053-AuditI4U, exit 0). See TRUTH.md and HANDOFF.md.
