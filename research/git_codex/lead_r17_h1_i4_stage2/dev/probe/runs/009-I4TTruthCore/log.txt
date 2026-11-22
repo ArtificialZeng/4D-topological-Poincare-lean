@@ -1,0 +1,150 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:115:83: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:88:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier X
+in the target expression
+  x ∈ F
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.interior
+O : Set ↑(W U)
+hO_cl : closure[instTopologicalSpaceSubtype] O ⊆ interiorStratum U
+Res : HandleResultR2 X N Mode.subtract S O
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+hkill : (integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯) g = 0
+hX : IsClosed[instTopologicalSpaceSubtype] X
+s : Side := minusSide n
+T : Set ↑(W U) := trace Mode.subtract X Res.tail
+B : Set ↑(W U) := X ∩ sideSet U s
+D : Set ↑(W U) := (S 0).disk
+F : Set ↑(W U) := frontier X
+M : Set ↑(W U) := F ∪ B
+K : Set ↑(W U) := F ∪ D ∪ B
+hT_cl : IsClosed[instTopologicalSpaceSubtype] T
+hB_cl : IsClosed[instTopologicalSpaceSubtype] B
+hD_cl : IsClosed[instTopologicalSpaceSubtype] D
+hD_int : D ⊆ interiorStratum U
+hDB : Disjoint D B
+x : ↑(W U)
+x✝ : x ∈ T ∩ B
+hxT : x ∈ T
+hxX : x ∈ X
+hxs : x ∈ sideSet U s
+⊢ x ∈ F
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:98:59: error: invalid `▸` notation, expected result type of cast is 
+  w ∈ D
+however, the equality 
+  Subsingleton.elim i 0
+of type 
+  i = 0
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:191:8: error: (kernel) unknown constant 'Poincare4D.H1.Handle.I4T.interior_kill_mem_range_frontier'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:268:37: error: Application type mismatch: The argument
+  fun w hw => interior_subset ?m.745
+has type
+  ∀ (w : ?m.743), ?m.737 ∈ interior X → w ∈ ?m.744
+but is expected to have type
+  (fun w => interior X ?m.737) ⊆ ?m.744
+in the application
+  interior_maximal fun w hw => interior_subset ?m.745
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:268:89: error: Application type mismatch: The argument
+  hw
+has type
+  ↑w ∈ interior X
+but is expected to have type
+  w ∈ interior XV
+in the application
+  interior_subset hw
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:224:81: error: unsolved goals
+case h
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+s : Side := minusSide n
+XV : Set ↑(sideSet U s) := {v | ↑v ∈ X}
+CV : Set ↑XV := {v | ↑↑v ∈ frontier X}
+V : Set ↑(W U) := sideSet U s
+KV : Set ↑V := {v | ↑v ∈ closure[instTopologicalSpaceSubtype] Xᶜ}
+hm : MapsTo (⇑(singularSubspaceInclusion XV)) CV KV
+B : FrontierCollarBuffer X
+Vbuf : Set ↑V := {v | ↑v ∈ B.U_buf}
+A₁ : Set ↑XV := {x | ↑↑x ∈ B.U_buf}
+hm₁ : MapsTo (⇑(ContinuousMap.id ↑XV)) CV A₁
+hm₂ : MapsTo (⇑(singularSubspaceInclusion XV)) A₁ Vbuf
+hm₃ : MapsTo (⇑(ContinuousMap.id ↑V)) KV Vbuf
+hsq :
+  ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑V) hm₃) ∘
+      ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm) =
+    ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm₂) ∘
+      ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑XV) hm₁)
+HV : C(↑I × ↑V, ↑V) := { toFun := fun q => ⟨B.H (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+HXV : C(↑I × ↑XV, ↑XV) := { toFun := fun q => ⟨HV (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+h1 : Bijective ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑XV) hm₁)
+h2 : Bijective ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm₂)
+h3 : Bijective ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑V) hm₃)
+hExc : Bijective ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm)
+eV : ↑(sideSet U s) ≃ₕ ↑(W U)
+this : ContractibleSpace ↑(W U) := R.contractible
+hH1W : Subsingleton ↑(integralSingularHomology 1 ↑(W U))
+hH1V : Subsingleton ↑(integralSingularHomology 1 ↑V)
+⊢ ?m.975
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+s : Side := minusSide n
+XV : Set ↑(sideSet U s) := {v | ↑v ∈ X}
+CV : Set ↑XV := {v | ↑↑v ∈ frontier X}
+V : Set ↑(W U) := sideSet U s
+KV : Set ↑V := {v | ↑v ∈ closure[instTopologicalSpaceSubtype] Xᶜ}
+hm : MapsTo (⇑(singularSubspaceInclusion XV)) CV KV
+B : FrontierCollarBuffer X
+Vbuf : Set ↑V := {v | ↑v ∈ B.U_buf}
+A₁ : Set ↑XV := {x | ↑↑x ∈ B.U_buf}
+hm₁ : MapsTo (⇑(ContinuousMap.id ↑XV)) CV A₁
+hm₂ : MapsTo (⇑(singularSubspaceInclusion XV)) A₁ Vbuf
+hm₃ : MapsTo (⇑(ContinuousMap.id ↑V)) KV Vbuf
+hsq :
+  ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑V) hm₃) ∘
+      ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm) =
+    ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm₂) ∘
+      ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑XV) hm₁)
+HV : C(↑I × ↑V, ↑V) := { toFun := fun q => ⟨B.H (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+HXV : C(↑I × ↑XV, ↑XV) := { toFun := fun q => ⟨HV (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+h1 : Bijective ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑XV) hm₁)
+h2 : Bijective ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm₂)
+h3 : Bijective ⇑(integralRelativeHomologyMap 1 (ContinuousMap.id ↑V) hm₃)
+hExc : Bijective ⇑(integralRelativeHomologyMap 1 (singularSubspaceInclusion XV) hm)
+eV : ↑(sideSet U s) ≃ₕ ↑(W U)
+this : ContractibleSpace ↑(W U) := R.contractible
+hH1W : Subsingleton ↑(integralSingularHomology 1 ↑(W U))
+hH1V : Subsingleton ↑(integralSingularHomology 1 ↑V)
+h : ?m.975
+⊢ Surjective ⇑(integralSingularHomologyMap 1 (singularSubspaceInclusion CV))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TTruthCore.lean:289:8: error: unexpected token '∂'; expected command
+
+exit=1 killed=None peak_rss_kb=4431152 secs=26 run=009-I4TTruthCore

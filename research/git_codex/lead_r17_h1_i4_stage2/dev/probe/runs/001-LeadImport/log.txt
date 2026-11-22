@@ -1,0 +1,14 @@
+@Poincare4D.H1.Handle.I4S.I4Stage2ControlledGeneratorStep : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.I4S.i4GeometryWR22_of_stage1_and_controlled_generator_step : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H1.Handle.I4S.I4Stage2ControlledGeneratorStep R →
+    Poincare4D.H1.Handle.I4C.I4Stage1ArchFree R → Poincare4D.H1.Handle.I4C.i4GeometryWR22 R
+
+exit=0 killed=None peak_rss_kb=4369664 secs=9 run=001-LeadImport

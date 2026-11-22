@@ -1,0 +1,383 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:115:69: error: Function expected at
+  ?m.197
+but this term has type
+  ?m.196
+
+Note: Expected a function because this term is being applied to the argument
+  i
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:141:33: error(lean.invalidField): Invalid field `isClosed_biUnion`: The environment does not contain `Finset.isClosed_biUnion`, so it is not possible to project the field `isClosed_biUnion` from an expression
+  t
+of type `Finset (Fin j)`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:146:17: error: Tactic `tauto` failed
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.subtract
+hdisj : Pairwise fun i i' => Disjoint (S i).disk (S i').disk
+i : Fin j
+t : Finset (Fin j)
+hi : i ∉ t
+ih :
+  (∀ i ∈ t, (S i).placement ≠ Placement.half (minusSide n)) →
+    let A := frontier X ∪ ⋃ i ∈ t, (S i).disk;
+    have hAX := ⋯;
+    let jAX := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ };
+    let FA := {z | ↑z ∈ frontier X};
+    let hmA := ⋯;
+    ∀ (v : ↑(integralRelativeHomology 2 FA)), (integralRelativeHomologyMap 2 jAX hmA) v ∈ NullFrontierSubmodule n X
+ht : ∀ i_1 ∈ insert i t, (S i_1).placement ≠ Placement.half (minusSide n)
+A : Set ↑(W U) := frontier X ∪ ⋃ i_1 ∈ insert i t, (S i_1).disk
+hAX : A ⊆ X :=
+  union_subset (IsClosed.frontier_subset (neat_isClosed N))
+    (iUnion₂_subset fun i_1 hi =>
+      (site_non_half_disk_props (S i_1) (?m.200 n N hdisj (insert i t) A i_1 hi)).right.right.right.right)
+jAX : C(↑A, ↑X) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+FA : Set ↑A := {z | ↑z ∈ frontier X}
+hmA : MapsTo (⇑jAX) FA (minusBoundary n X) := fun x hz => Or.inl hz
+v : ↑(integralRelativeHomology 2 FA)
+ht' : ∀ l ∈ t, (S l).placement ≠ Placement.half (minusSide n)
+hi_ne : (S i).placement ≠ Placement.half (minusSide n)
+hdom : coreDom (S i).placement (S i).k = closedBall 0 1
+harc : attachArc (S i).placement (S i).k = sphere 0 1
+hDiX : (S i).disk ⊆ X
+A₀ : Set ↑(W U) := frontier X ∪ ⋃ l ∈ t, (S l).disk
+hA₀_cl : IsClosed[instTopologicalSpaceSubtype] A₀
+w : ↑(W U)
+hD : (S i).disk = (S i).core '' closedBall 0 1
+⊢ (w ∈ frontier X ∨ ∃ i_1, ∃ (_ : i_1 = i ∨ i_1 ∈ t), w ∈ (S i_1).disk) ↔
+    (w ∈ frontier X ∨ ∃ i, ∃ (_ : i ∈ t), w ∈ (S i).disk) ∨ w ∈ (S i).disk
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:192:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralRelativeHomologyMap 2 fDkA ?m.1758
+in the target expression
+  (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) v =
+    (integralRelativeHomologyMap 2 ((ContinuousMap.id ↑A).comp fDkA) ⋯) c
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.subtract
+hdisj : Pairwise fun i i' => Disjoint (S i).disk (S i').disk
+i : Fin j
+t : Finset (Fin j)
+hi : i ∉ t
+ih :
+  (∀ i ∈ t, (S i).placement ≠ Placement.half (minusSide n)) →
+    let A := frontier X ∪ ⋃ i ∈ t, (S i).disk;
+    have hAX := ⋯;
+    let jAX := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ };
+    let FA := {z | ↑z ∈ frontier X};
+    let hmA := ⋯;
+    ∀ (v : ↑(integralRelativeHomology 2 FA)), (integralRelativeHomologyMap 2 jAX hmA) v ∈ NullFrontierSubmodule n X
+ht : ∀ i_1 ∈ insert i t, (S i_1).placement ≠ Placement.half (minusSide n)
+A : Set ↑(W U) := frontier X ∪ ⋃ i_1 ∈ insert i t, (S i_1).disk
+hAX : A ⊆ X :=
+  union_subset (IsClosed.frontier_subset (neat_isClosed N))
+    (iUnion₂_subset fun i_1 hi =>
+      (site_non_half_disk_props (S i_1) (?m.200 n N hdisj (insert i t) A i_1 hi)).right.right.right.right)
+jAX : C(↑A, ↑X) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+FA : Set ↑A := {z | ↑z ∈ frontier X}
+hmA : MapsTo (⇑jAX) FA (minusBoundary n X) := fun x hz => Or.inl hz
+v : ↑(integralRelativeHomology 2 FA)
+ht' : ∀ l ∈ t, (S l).placement ≠ Placement.half (minusSide n)
+hi_ne : (S i).placement ≠ Placement.half (minusSide n)
+hdom : coreDom (S i).placement (S i).k = closedBall 0 1
+harc : attachArc (S i).placement (S i).k = sphere 0 1
+hDiX : (S i).disk ⊆ X
+A₀ : Set ↑(W U) := frontier X ∪ ⋃ l ∈ t, (S l).disk
+hA₀_cl : IsClosed[instTopologicalSpaceSubtype] A₀
+hA_eq : A = A₀ ∪ (S i).core '' closedBall 0 1
+hb : (S i).core '' sphere 0 1 ⊆ A₀
+hd : (S i).core '' ball 0 1 ⊆ A₀ᶜ
+eA : ↑(A₀ ∪ (S i).core '' closedBall 0 1) ≃ₜ ↑A := Homeomorph.setCongr ⋯
+A₀A : Set ↑A := {z | ↑z ∈ A₀}
+hFA_sub : FA ⊆ A₀A
+Dk : Set (Disk (S i).k) := closedBall 0 1
+Sk : Set ↑Dk := {x | ↑x ∈ sphere 0 1}
+fDkA : C(↑Dk, ↑A) := { toFun := fun x => ⟨(S i).core ↑x, ⋯⟩, continuous_toFun := ⋯ }
+hfDkA_F : MapsTo (⇑fDkA) Sk FA := fun x hx => (S i).attaching (Eq.symm harc ▸ Exists.intro ↑x ⟨hx, rfl⟩)
+hfDkA_A₀ : MapsTo (⇑fDkA) Sk A₀A := MapsTo.mono_right hfDkA_F hFA_sub
+hDk_bij : Bijective ⇑(integralRelativeHomologyMap 2 fDkA hfDkA_A₀)
+hm_id : MapsTo (⇑(ContinuousMap.id ↑A)) FA A₀A := hFA_sub
+c : ↑(integralRelativeHomology 2 Sk)
+hc : (integralRelativeHomologyMap 2 fDkA hfDkA_A₀) c = (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) v
+v₀ : ↑(integralRelativeHomology 2 FA) := (integralRelativeHomologyMap 2 fDkA hfDkA_F) c
+⊢ (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) v =
+    (integralRelativeHomologyMap 2 ((ContinuousMap.id ↑A).comp fDkA) ⋯) c
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:204:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?g ?x)
+in the target expression
+  (integralRelativeHomologyMap 2 jAX hmA)
+      ((ConcreteCategory.hom
+          { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+              X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+              X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+              f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+              g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+        u) ∈
+    NullFrontierSubmodule n X
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.subtract
+hdisj : Pairwise fun i i' => Disjoint (S i).disk (S i').disk
+i : Fin j
+t : Finset (Fin j)
+hi : i ∉ t
+ih :
+  (∀ i ∈ t, (S i).placement ≠ Placement.half (minusSide n)) →
+    let A := frontier X ∪ ⋃ i ∈ t, (S i).disk;
+    have hAX := ⋯;
+    let jAX := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ };
+    let FA := {z | ↑z ∈ frontier X};
+    let hmA := ⋯;
+    ∀ (v : ↑(integralRelativeHomology 2 FA)), (integralRelativeHomologyMap 2 jAX hmA) v ∈ NullFrontierSubmodule n X
+ht : ∀ i_1 ∈ insert i t, (S i_1).placement ≠ Placement.half (minusSide n)
+A : Set ↑(W U) := frontier X ∪ ⋃ i_1 ∈ insert i t, (S i_1).disk
+hAX : A ⊆ X :=
+  union_subset (IsClosed.frontier_subset (neat_isClosed N))
+    (iUnion₂_subset fun i_1 hi =>
+      (site_non_half_disk_props (S i_1) (?m.200 n N hdisj (insert i t) A i_1 hi)).right.right.right.right)
+jAX : C(↑A, ↑X) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+FA : Set ↑A := {z | ↑z ∈ frontier X}
+hmA : MapsTo (⇑jAX) FA (minusBoundary n X) := fun x hz => Or.inl hz
+v : ↑(integralRelativeHomology 2 FA)
+ht' : ∀ l ∈ t, (S l).placement ≠ Placement.half (minusSide n)
+hi_ne : (S i).placement ≠ Placement.half (minusSide n)
+hdom : coreDom (S i).placement (S i).k = closedBall 0 1
+harc : attachArc (S i).placement (S i).k = sphere 0 1
+hDiX : (S i).disk ⊆ X
+A₀ : Set ↑(W U) := frontier X ∪ ⋃ l ∈ t, (S l).disk
+hA₀_cl : IsClosed[instTopologicalSpaceSubtype] A₀
+hA_eq : A = A₀ ∪ (S i).core '' closedBall 0 1
+hb : (S i).core '' sphere 0 1 ⊆ A₀
+hd : (S i).core '' ball 0 1 ⊆ A₀ᶜ
+eA : ↑(A₀ ∪ (S i).core '' closedBall 0 1) ≃ₜ ↑A := Homeomorph.setCongr ⋯
+A₀A : Set ↑A := {z | ↑z ∈ A₀}
+hFA_sub : FA ⊆ A₀A
+Dk : Set (Disk (S i).k) := closedBall 0 1
+Sk : Set ↑Dk := {x | ↑x ∈ sphere 0 1}
+fDkA : C(↑Dk, ↑A) := { toFun := fun x => ⟨(S i).core ↑x, ⋯⟩, continuous_toFun := ⋯ }
+hfDkA_F : MapsTo (⇑fDkA) Sk FA := fun x hx => (S i).attaching (Eq.symm harc ▸ Exists.intro ↑x ⟨hx, rfl⟩)
+hfDkA_A₀ : MapsTo (⇑fDkA) Sk A₀A := MapsTo.mono_right hfDkA_F hFA_sub
+hDk_bij : Bijective ⇑(integralRelativeHomologyMap 2 fDkA hfDkA_A₀)
+hm_id : MapsTo (⇑(ContinuousMap.id ↑A)) FA A₀A := hFA_sub
+c : ↑(integralRelativeHomology 2 Sk)
+hc : (integralRelativeHomologyMap 2 fDkA hfDkA_A₀) c = (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) v
+v₀ : ↑(integralRelativeHomology 2 FA) := (integralRelativeHomologyMap 2 fDkA hfDkA_F) c
+hdiff0 : (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) (v - v₀) = 0
+hex :
+  Exact
+    ⇑(ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+    ⇑(ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.g)
+u :
+  ↑{ X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+        X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+        X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+        f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+        g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.X₁
+hu :
+  (ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+      u =
+    v - v₀
+eA₀ : ↑A₀A ≃ₜ ↑A₀ :=
+  { toFun := fun z => ⟨↑↑z, ⋯⟩, invFun := fun z => ⟨⟨↑z, ⋯⟩, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+fA₀ : C(↑A₀A, ↑A₀) := { toFun := ⇑eA₀, continuous_toFun := ⋯ }
+hmFA₀ : MapsTo (⇑fA₀) (subOfSubset FA A₀A) {z | ↑z ∈ frontier X} := fun x hz => hz
+⊢ (integralRelativeHomologyMap 2 jAX hmA)
+      ((ConcreteCategory.hom
+          { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+              X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+              X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+              f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+              g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+        u) ∈
+    NullFrontierSubmodule n X
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+      u
+  has type
+    @ModuleCat.carrier ℤ Int.instRing
+      { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+          X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+          X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+          f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+          g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.X₂
+  but is expected to have type
+    @ModuleCat.carrier ℤ Int.instRing (integralRelativeHomology 2 FA)
+  in the application
+    (integralRelativeHomologyMap 2 jAX hmA)
+      ((ConcreteCategory.hom
+          { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+              X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+              X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+              f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+              g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+        u)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TFiniteDiskSpan.lean:232:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?g ?x)
+in the target expression
+  (integralRelativeHomologyMap 2 f2 ⋯) ((integralRelativeHomologyMap 2 e2ic ⋯) c) =
+    (integralRelativeHomologyMap 2 jAX hmA ∘ₗ integralRelativeHomologyMap 2 fDkA hfDkA_F) c
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+j : ℕ
+S : Fin j → HandleSiteR2 X N Mode.subtract
+hdisj : Pairwise fun i i' => Disjoint (S i).disk (S i').disk
+i : Fin j
+t : Finset (Fin j)
+hi : i ∉ t
+ih :
+  (∀ i ∈ t, (S i).placement ≠ Placement.half (minusSide n)) →
+    let A := frontier X ∪ ⋃ i ∈ t, (S i).disk;
+    have hAX := ⋯;
+    let jAX := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ };
+    let FA := {z | ↑z ∈ frontier X};
+    let hmA := ⋯;
+    ∀ (v : ↑(integralRelativeHomology 2 FA)), (integralRelativeHomologyMap 2 jAX hmA) v ∈ NullFrontierSubmodule n X
+ht : ∀ i_1 ∈ insert i t, (S i_1).placement ≠ Placement.half (minusSide n)
+A : Set ↑(W U) := frontier X ∪ ⋃ i_1 ∈ insert i t, (S i_1).disk
+hAX : A ⊆ X :=
+  union_subset (IsClosed.frontier_subset (neat_isClosed N))
+    (iUnion₂_subset fun i_1 hi =>
+      (site_non_half_disk_props (S i_1) (?m.200 n N hdisj (insert i t) A i_1 hi)).right.right.right.right)
+jAX : C(↑A, ↑X) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+FA : Set ↑A := {z | ↑z ∈ frontier X}
+hmA : MapsTo (⇑jAX) FA (minusBoundary n X) := fun x hz => Or.inl hz
+v : ↑(integralRelativeHomology 2 FA)
+ht' : ∀ l ∈ t, (S l).placement ≠ Placement.half (minusSide n)
+hi_ne : (S i).placement ≠ Placement.half (minusSide n)
+hdom : coreDom (S i).placement (S i).k = closedBall 0 1
+harc : attachArc (S i).placement (S i).k = sphere 0 1
+hDiX : (S i).disk ⊆ X
+A₀ : Set ↑(W U) := frontier X ∪ ⋃ l ∈ t, (S l).disk
+hA₀_cl : IsClosed[instTopologicalSpaceSubtype] A₀
+hA_eq : A = A₀ ∪ (S i).core '' closedBall 0 1
+hb : (S i).core '' sphere 0 1 ⊆ A₀
+hd : (S i).core '' ball 0 1 ⊆ A₀ᶜ
+eA : ↑(A₀ ∪ (S i).core '' closedBall 0 1) ≃ₜ ↑A := Homeomorph.setCongr ⋯
+A₀A : Set ↑A := {z | ↑z ∈ A₀}
+hFA_sub : FA ⊆ A₀A
+Dk : Set (Disk (S i).k) := closedBall 0 1
+Sk : Set ↑Dk := {x | ↑x ∈ sphere 0 1}
+fDkA : C(↑Dk, ↑A) := { toFun := fun x => ⟨(S i).core ↑x, ⋯⟩, continuous_toFun := ⋯ }
+hfDkA_F : MapsTo (⇑fDkA) Sk FA := fun x hx => (S i).attaching (Eq.symm harc ▸ Exists.intro ↑x ⟨hx, rfl⟩)
+hfDkA_A₀ : MapsTo (⇑fDkA) Sk A₀A := MapsTo.mono_right hfDkA_F hFA_sub
+hDk_bij : Bijective ⇑(integralRelativeHomologyMap 2 fDkA hfDkA_A₀)
+hm_id : MapsTo (⇑(ContinuousMap.id ↑A)) FA A₀A := hFA_sub
+c : ↑(integralRelativeHomology 2 Sk)
+hc : (integralRelativeHomologyMap 2 fDkA hfDkA_A₀) c = (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) v
+v₀ : ↑(integralRelativeHomology 2 FA) := (integralRelativeHomologyMap 2 fDkA hfDkA_F) c
+hdiff0 : (integralRelativeHomologyMap 2 (ContinuousMap.id ↑A) hm_id) (v - v₀) = 0
+hex :
+  Exact
+    ⇑(ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+    ⇑(ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.g)
+u :
+  ↑{ X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+        X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+        X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+        f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+        g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.X₁
+hu :
+  (ConcreteCategory.hom
+        { X₁ := (integralTripleShortComplex FA A₀A hFA_sub).X₁.homology 2,
+            X₂ := (integralTripleShortComplex FA A₀A hFA_sub).X₂.homology 2,
+            X₃ := (integralTripleShortComplex FA A₀A hFA_sub).X₃.homology 2,
+            f := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).f 2,
+            g := HomologicalComplex.homologyMap (integralTripleShortComplex FA A₀A hFA_sub).g 2, zero := ⋯ }.f)
+      u =
+    v - v₀
+eA₀ : ↑A₀A ≃ₜ ↑A₀ :=
+  { toFun := fun z => ⟨↑↑z, ⋯⟩, invFun := fun z => ⟨⟨↑z, ⋯⟩, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+fA₀ : C(↑A₀A, ↑A₀) := { toFun := ⇑eA₀, continuous_toFun := ⋯ }
+hmFA₀ : MapsTo (⇑fA₀) (subOfSubset FA A₀A) {z | ↑z ∈ frontier X} := fun x hz => hz
+hrem : (integralRelativeHomologyMap 2 jAX hmA) (v - v₀) ∈ NullFrontierSubmodule n X
+hk2 : (S i).k = 2
+e2 : ↑(closedBall 0 1) ≃ₜ ↑(closedBall 0 1) := diskCastHomeo ⋯
+e2c : C(↑UnitDisk, ↑Dk) := { toFun := ⇑e2, continuous_toFun := ⋯ }
+e2ic : C(↑Dk, ↑UnitDisk) := { toFun := ⇑(diskCastHomeo hk2), continuous_toFun := ⋯ }
+f2 : C(↑UnitDisk, ↑X) := jAX.comp (fDkA.comp e2c)
+hf2 : MapsTo (⇑f2) unitDiskBoundary (frontierIn X)
+c2 : ↑(integralRelativeHomology 2 {x | ↑x ∈ sphere 0 1}) := (integralRelativeHomologyMap 2 e2ic ⋯) c
+⊢ (integralRelativeHomologyMap 2 f2 ⋯) ((integralRelativeHomologyMap 2 e2ic ⋯) c) =
+    (integralRelativeHomologyMap 2 jAX hmA ∘ₗ integralRelativeHomologyMap 2 fDkA hfDkA_F) c
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (integralRelativeHomologyMap 2 e2ic ⋯) c
+  has type
+    @ModuleCat.carrier ℤ Int.instRing (integralRelativeHomology 2 {x | ↑x ∈ sphere 0 1})
+  but is expected to have type
+    @ModuleCat.carrier ℤ Int.instRing (integralRelativeHomology 2 unitDiskBoundary)
+  in the application
+    (integralRelativeHomologyMap 2 f2 ⋯) ((integralRelativeHomologyMap 2 e2ic ⋯) c)
+
+exit=1 killed=None peak_rss_kb=4437664 secs=12 run=027-I4TFiniteDiskSpan

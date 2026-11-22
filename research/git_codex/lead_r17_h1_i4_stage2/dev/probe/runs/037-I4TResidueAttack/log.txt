@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TResidueAttack.lean:60:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier X ∪ ⋃ i, i.elim0.set
+in the target expression
+  StratRetract U (frontier X) (frontier X ∪ ⋃ i, i.elim0.set)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+mode : Mode
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : Fin 0 → HandleSiteR2 X N mode
+O : Set ↑(W U)
+hX : IsClosed[instTopologicalSpaceSubtype] X
+htr : trace mode X X = frontier X
+hret : StratRetract U (trace mode X X) (frontier X ∪ ⋃ i, (S i).disk)
+heq : frontier X ∪ ⋃ i, i.elim0.set = frontier X
+⊢ StratRetract U (frontier X) (frontier X ∪ ⋃ i, i.elim0.set)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TResidueAttack.lean:77:6: error: Application type mismatch: The argument
+  (hRes (trivialHandleResultR2 mode N S O)).right.right.right.right.right.right
+has type
+  H2GenBound n 0 (trivialHandleResultR2 mode N S O).tail
+but is expected to have type
+  H2GenBound n 0 X
+in the application
+  (h2GenBound_zero_iff n X).mp (hRes (trivialHandleResultR2 mode N S O)).right.right.right.right.right.right
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TResidueAttack.lean:162:29: error: Application type mismatch: The argument
+  hfr
+has type
+  LT.lt.{0} 1 (Module.finrank ℝ (Disk 2))
+but is expected to have type
+  LT.lt.{?u.80 + 1} 1 (Module.rank ℝ ?m.92)
+in the application
+  isConnected_sphere hfr
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/dev/probe/I4TResidueAttack.lean:220:26: error(lean.unknownIdentifier): Unknown constant `Fin.not_lt_last`
+
+exit=1 killed=None peak_rss_kb=4444160 secs=7 run=037-I4TResidueAttack
