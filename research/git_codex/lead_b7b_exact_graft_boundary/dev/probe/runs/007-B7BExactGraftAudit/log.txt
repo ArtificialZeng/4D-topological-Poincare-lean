@@ -1,0 +1,9 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_exact_graft_boundary/dev/probe/B7BExactGraftAudit.lean:13:0: error: Exact type mismatch for Poincare4D.Row4Design.branch_root_boundary_subset:
+actual: ∀ {Q : LevelTree} {m : ℕ} {G : GeometricTower Q (m + 1)} {P : (a : PortIndex Q 0) → SubTower G a}
+  {J : (a : PortIndex Q 0) → Reembedding (P a).tower m} (W : Graft G P J) (a : PortIndex Q 0),
+  ⇑(P a).into '' range ⇑(rootMark (P a).tree m) ∩ physicalBoundary Q (m + 1) ⊆ range ⇑(rootMark Q (m + 1))
+expected: ∀ {Q : LevelTree} {m : ℕ} {G : GeometricTower Q (m + 1)} {P : (a : PortIndex Q 0) → SubTower G a}
+  {J : (a : PortIndex Q 0) → Reembedding (P a).tower m} (W : Graft G P J) (a : PortIndex Q 0),
+  ⇑(P a).into '' range ⇑(rootMark (P a).tree m) ∩ physicalBoundary Q (m + 1) ⊆ range ⇑(rootMark Q (m + 1))
+
+exit=1 killed=None peak_rss_kb=4417216 secs=24 run=007-B7BExactGraftAudit

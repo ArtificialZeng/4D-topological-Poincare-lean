@@ -1,0 +1,51 @@
+@OriginalRealization.original_exhaustion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            OriginalRealization U → CompactExhaustion ↑(ProperCobordism.CappedCylinder ↑U)
+@H1.Handle.H1F.InitialExhaustionMeetsSides : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → OriginalRealization U → Prop
+@H1.Handle.H1F.stagesMeetFrontier_of_sideSublevelAnchors : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : OriginalRealization U),
+  H1.Handle.H1F.SideSublevelAnchors R → H1.Handle.stagesMeetFrontier R
+@CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] [inst_3 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (hbottom : ∀ (x : P), g ((ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((ProperCobordism.top ↑U) x) = f₁ x)
+  (H J : C(↑unitInterval × ↑(ProperCobordism.CappedCylinder ↑U), ↑(ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    ∃ A,
+      A.neighborhood = D.neighborhood ∧
+        ∃ Q,
+          (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+            (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+              (∀ (n : ℕ),
+                  ProperEndExhaustion.StepControl (ProperCobordism.bottom ↑U) (ProperCobordism.top ↑U) H J (Q n)
+                    (Q (n + 1))) ∧
+                ∃ E,
+                  E = CountableBufferedAttachments.actualCountableHomeomorph A ⋯ ⋯ hbottom htop ∧
+                    (∀ (n : ℕ) (x : (CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).carrier),
+                        E (CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n x) =
+                          ↑((CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).homeo x)) ∧
+                      (∀ (z : CountableBufferedAttachments.actualColimit A ⋯ ⋯ hbottom htop),
+                          (E z ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔
+                              z ∈ CountableBufferedAttachments.colimitBottomTrace A ⋯ ⋯ hbottom htop) ∧
+                            (E z ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔
+                              z ∈ CountableBufferedAttachments.colimitTopTrace A ⋯ ⋯ hbottom htop)) ∧
+                        ∀ (n : ℕ),
+                          Topology.IsClosedEmbedding
+                            (CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n)
+
+exit=0 killed=None peak_rss_kb=4269808 secs=7 run=001-H1FAnchoredImports

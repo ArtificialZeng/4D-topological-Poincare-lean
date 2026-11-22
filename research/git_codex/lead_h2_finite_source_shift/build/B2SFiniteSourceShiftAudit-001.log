@@ -1,0 +1,42 @@
+def Poincare4D.B2S.FiniteSourceShiftInput : Prop :=
+∀ (n : ℕ) (p q : Fin n → ℂ),
+  (∀ (i : Fin n), ‖p i‖ < 1) →
+    (∀ (i : Fin n), ‖q i‖ < 1) →
+      ∃ δ,
+        0 < δ ∧
+          ∀ (b : ℂ),
+            ‖b‖ < δ →
+              ∃ ψ K,
+                IsCompact K ∧
+                  K ⊆ Metric.ball 0 1 ∧
+                    (∀ z ∉ K, ψ z = z) ∧
+                      (∀ (z : ℂ), ‖ψ z‖ ≤ 1 ↔ ‖z‖ ≤ 1) ∧
+                        (∀ (z : ↑Circle), ψ ↑z = ↑z) ∧ ∀ (i : Fin n), ψ (p i) = p i - b ∧ ψ (q i) = q i - b
+def Poincare4D.B2S.EuclideanNormalFillingInput : Prop :=
+∀ (D : DiskInput E4), Nonempty (EuclideanNormalDisk D)
+structure Poincare4D.B2S.EuclideanNormalDisk (D : DiskInput E4) : Type
+number of parameters: 1
+fields:
+  Poincare4D.B2S.EuclideanNormalDisk.F : ℂ → E4
+  Poincare4D.B2S.EuclideanNormalDisk.smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ self.F
+  Poincare4D.B2S.EuclideanNormalDisk.boundary : ∀ (z : ↑Circle), self.F ↑z = D.F ↑z
+  Poincare4D.B2S.EuclideanNormalDisk.image_in : self.F '' Metric.closedBall 0 1 ⊆ D.V \ D.A
+  Poincare4D.B2S.EuclideanNormalDisk.immersion : ∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% self.F z)
+  Poincare4D.B2S.EuclideanNormalDisk.doubles : {zw |
+        ‖zw.1‖ ≤ 1 ∧ ‖zw.2‖ ≤ 1 ∧ zw.1 ≠ zw.2 ∧ self.F zw.1 = self.F zw.2}.Finite
+constructor:
+  Poincare4D.B2S.EuclideanNormalDisk.mk {D : DiskInput E4} (F : ℂ → E4) (smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ F)
+    (boundary : ∀ (z : ↑Circle), F ↑z = D.F ↑z) (image_in : F '' Metric.closedBall 0 1 ⊆ D.V \ D.A)
+    (immersion : ∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% F z))
+    (doubles : {zw | ‖zw.1‖ ≤ 1 ∧ ‖zw.2‖ ≤ 1 ∧ zw.1 ≠ zw.2 ∧ F zw.1 = F zw.2}.Finite) : EuclideanNormalDisk D
+theorem Poincare4D.B2S.radiusReparam_of_finite_sources : ∀ {D : DiskInput E4} (N : EuclideanNormalDisk D),
+  Nonempty (RadiusReparam N) :=
+fun {D} N => radiusReparam_of_source_shifts finite_source_shift N
+theorem Poincare4D.B2S.euclidean_radial_of_normal_filling : EuclideanNormalFillingInput →
+  ∀ (D : DiskInput E4), Nonempty (RadialDisk D) :=
+fun H D => euclidean_radial_of_suppliers H finite_source_shift D
+'Poincare4D.B2S.finite_source_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.radiusReparam_of_finite_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.euclidean_radial_of_normal_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE_SHIFT_ORIGINAL_BINDINGS_AND_DIRECT_CONSUMERS_PASS
+SOURCE_SHIFT_ALL_OWNED_PASS OWNED 6 CLOSURE 47682 AXIOMS [propext, Quot.sound, Classical.choice]

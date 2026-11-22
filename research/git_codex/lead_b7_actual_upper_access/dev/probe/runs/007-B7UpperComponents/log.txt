@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/B7UpperComponents.lean:119:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/B7UpperComponents.lean:122:43: error(lean.invalidField): Invalid field `isPreconnected`: The environment does not contain `Exists.isPreconnected`, so it is not possible to project the field `isPreconnected` from an expression
+  isPathConnected_range (Path.continuous p)
+of type
+  ∃ x_1 ∈ range ⇑p, ∀ ⦃y_1 : ↑A⦄, y_1 ∈ range ⇑p → JoinedIn (range ⇑p) x_1 y_1
+
+exit=1 killed=None peak_rss_kb=0 secs=31 run=007-B7UpperComponents

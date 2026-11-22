@@ -1,0 +1,58 @@
+Poincare4D.B2S.b2s5_holds : B2S5
+@B2S6 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : TopologicalSpace.Opens P} → {Z : Section10Skeleton.RelTriad U} → BoundaryData Z → Prop
+@b2s6_apply : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P} {Z : Section10Skeleton.RelTriad U}
+  (D : BoundaryData Z),
+  B2S6 D →
+    B2S7 D →
+      Pi1Data Z →
+        ∀ (S : MorseState D),
+          Ordered S →
+            Allowed S {k | 1 ≤ k} →
+              ∃ T,
+                Changes S T ∧
+                  Allowed T {k | 2 ≤ k} ∧
+                    countIndex T 3 = countIndex S 3 + countIndex S 1 ∧
+                      ∀ (k : ℕ), k ≠ 0 → k ≠ 1 → k ≠ 3 → countIndex T k = countIndex S k
+'Poincare4D.B2S.b2s5_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.b2s6_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+LOADED_OBJECT B2SLocalStatements /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/B2SLocalStatements.olean
+LOADED_OBJECT B2SManifoldRankTarget /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/B2SManifoldRankTarget.olean
+LOADED_OBJECT B2SInteriorManifoldRankTarget /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/B2SInteriorManifoldRankTarget.olean
+LOADED_OBJECT B2S5OriginalDisk /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/B2S5OriginalDisk.olean
+LOADED_OBJECT B2SAmbientFlowExtension /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/B2SAmbientFlowExtension.olean
+LOADED_OBJECT DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/DifferentialGeometry/Analysis/ODE/TimeDependentFlow/FiniteOrder/Suspension.olean
+LOADED_OBJECT DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_b2s5_literal_assembly/objects/imports/DifferentialGeometry/Analysis/ODE/TimeDependentFlow/FiniteOrder/CompactSupportFlow.olean
+FROZEN_TYPES_AND_MODULE_OWNERS_PASS
+DIRECT_USES_PASS Poincare4D.B2S.b2s5_holds [Poincare4D.B2S.literal_b2s5_disk, Poincare4D.B2S.b2s5Extend_holds]
+DIRECT_USES_PASS Poincare4D.B2S.b2s6_apply [Poincare4D.B2S.literal_b2s4, Poincare4D.B2S.b2s5_holds]
+DIRECT_USES_PASS Poincare4D.B2S.literal_b2s5_disk [Poincare4D.B2S.radial_disk_of_manifold_rank_repair,
+ Poincare4D.B2S.exists_manifold_disk_avoiding_with_boundary_rank]
+DIRECT_USES_PASS Poincare4D.B2S.b2s5Extend_holds [DifferentialGeometry.Analysis.ODE.contMDiff_finiteOrderFlow,
+ Poincare4D.B2S.exists_small_physical_radial_ambient_velocity,
+ Poincare4D.B2S.radialMovieVelocity_eq_time_derivative,
+ DifferentialGeometry.Analysis.ODE.finiteOrderFlow,
+ DifferentialGeometry.Analysis.ODE.finiteOrderFlow_self,
+ DifferentialGeometry.Analysis.ODE.finiteOrderFlow_trans,
+ DifferentialGeometry.Analysis.ODE.finiteOrderFlow_eq_self_of_forall_eq_zero,
+ DifferentialGeometry.Analysis.ODE.eq_finiteOrderFlow_of_hasMFDerivAt]
+OWNED_PASS Poincare4D.B2S.b2s6_apply axioms=[propext, Classical.choice, Quot.sound]
+OWNED_PASS Poincare4D.B2S.b2s5_holds axioms=[propext, Classical.choice, Quot.sound]
+INHERITED_RUNTIME_OVERRIDES B2S5 [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM]
+CLOSURE_PASS B2S5 roots=1 constants=57013 axioms=[Quot.sound, Classical.choice, propext]
+INHERITED_RUNTIME_OVERRIDES assembly [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM]
+CLOSURE_PASS assembly roots=2 constants=58366 axioms=[Quot.sound, Classical.choice, propext]

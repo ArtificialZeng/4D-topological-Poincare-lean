@@ -1,0 +1,66 @@
+EXACT_TYPE_PASS Poincare4D.B2S.exists_radial_ambient_velocity
+EXACT_TYPE_PASS Poincare4D.B2S.exists_small_physical_radial_ambient_velocity
+OWNED_PASS Poincare4D.B2S.exists_supported_graph_tangent_extension private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SGraphTangentExtension.0.Poincare4D.B2S.exists_local_graph_tangent_extension private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.«termIᴺ» private=true axioms=[]
+OWNED_PASS Poincare4D.B2S.exists_radial_ambient_velocity private=false axioms=[propext, Classical.choice, Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff._proof_1 private=true axioms=[propext]
+OWNED_PASS Poincare4D.B2S.exists_small_physical_radial_ambient_velocity private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.termIₜ private=true axioms=[]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff.eq_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff_one private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff_zero private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_radial_ambient_velocity._simp_1_2 private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S._aux_B2SRadialAmbientVelocity___macroRules__private_B2SRadialAmbientVelocity_0_Poincare4D_B2S_termI₄_1 private=true axioms=[]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff._proof_2 private=true axioms=[propext]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.velocityTimeCutoff_contDiff private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.«_aux_B2SRadialAmbientVelocity___macroRules__private_B2SRadialAmbientVelocity_0_Poincare4D_B2S_termIᴺ_1» private=true axioms=[]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S._aux_B2SRadialAmbientVelocity___macroRules__private_B2SRadialAmbientVelocity_0_Poincare4D_B2S_termIₜ_1 private=true axioms=[]
+OWNED_PASS _private.B2SRadialAmbientVelocity.0.Poincare4D.B2S.termI₄ private=true axioms=[]
+OWNED_PASS Poincare4D.B2S.exists_radial_ambient_velocity._simp_1_1 private=false axioms=[propext]
+OWNED_PASS Poincare4D.B2S.exists_radial_ambient_velocity._simp_1_3 private=false axioms=[propext]
+SUPPLIER_PASS B2SLocalStatements proofDependency=true [Poincare4D.B2S.DiskInput, Poincare4D.B2S.RadialDisk]
+SUPPLIER_PASS B2SLocalStatements proofDependency=false [Poincare4D.B2S.AmbientCircle, Poincare4D.B2S.B2S5Extend]
+SUPPLIER_PASS B2SRadialTimeGraph proofDependency=true [Poincare4D.B2S.exists_small_physical_radial_time_graph,
+ Poincare4D.B2S.radialMovieGraph_proper_smoothEmbedding,
+ Poincare4D.B2S.radialMovieGraph_image_control,
+ Poincare4D.B2S.radialMovieGraph]
+SUPPLIER_PASS B2SRadialVelocity proofDependency=true [Poincare4D.B2S.radialGraphVelocity,
+ Poincare4D.B2S.radialGraphVelocity_smooth,
+ Poincare4D.B2S.radialMovieVelocity_zero_of_plateau]
+SUPPLIER_PASS DifferentialGeometry.Topology.Embedding.Retraction proofDependency=true [Manifold.IsSmoothEmbedding.exists_contMDiff_local_retraction]
+SUPPLIER_PASS DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph proofDependency=true [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.PartitionOfUnity proofDependency=true [exists_contMDiffSection_forall_mem_convex_of_local,
+ exists_contMDiffMap_zero_one_of_isClosed]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.VectorBundle.Basic proofDependency=true [Bundle.Trivialization.contMDiffOn_iff]
+SUPPLIER_PASS Mathlib.Topology.Separation.Regular proofDependency=true [exists_compact_closed_between]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions proofDependency=true [tangentMap_prodSnd]
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Lean.Name.casesOn,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM]
+CLOSURE_PASS owned=20 constants=50328 axioms=[Quot.sound, Classical.choice, propext]
+
+exit=0 killed=None peak_rss_kb=4751360 secs=11 run=010-B2SRadialAmbientVelocityAudit
