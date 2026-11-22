@@ -1,0 +1,188 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:37:43: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:92:62: error: Application type mismatch: The argument
+  Path.source seg
+has type
+  seg 0 = γ (gridPt N k)
+but is expected to have type
+  ↑(Hrad (1, ⟨seg 0, ⋯⟩)) = ↑(Hrad (1, ⟨γ (gridPt N k), h0U⟩))
+in the application
+  Subtype.ext (Path.source seg)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:95:62: error: Application type mismatch: The argument
+  Path.target seg
+has type
+  seg 1 = γ (gridPt N (k + 1))
+but is expected to have type
+  ↑(Hrad (1, ⟨seg 1, ⋯⟩)) = ↑(Hrad (1, ⟨γ (gridPt N (k + 1)), h1U⟩))
+in the application
+  Subtype.ext (Path.target seg)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:106:60: error: Application type mismatch: The argument
+  Path.target seg
+has type
+  seg 1 = γ (gridPt N (k + 1))
+but is expected to have type
+  ↑(Hrad (1, ⟨seg 1, ⋯⟩)) = ↑(Hrad (1, ⟨γ (gridPt N (k + 1)), h1U⟩))
+in the application
+  Subtype.ext (Path.target seg)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:107:37: error: Application type mismatch: The argument
+  h11
+has type
+  Hsq (1, 1) = DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} incF (qF (γ (gridPt N (k + 1))))
+but is expected to have type
+  ?m.1629 = DFunLike.coe.{u_1 + 1, 1, u_1 + 1} Hsq (1, 1)
+in the application
+  Path.Homotopic.pathCast hsq ?m.1632 h11
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:157:54: error: unsolved goals
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+F : Set Z
+hF : IsClosed[inst✝¹] F
+f : Disk 2 → Z
+hf : Continuous[_, inst✝¹] f
+hinj : InjOn f (closedBall 0 1)
+hb : f '' sphere 0 1 ⊆ F
+hd : f '' ball 0 1 ⊆ Fᶜ
+K : Set Z := F ∪ f '' closedBall 0 1
+incF : C(↑F, ↑K) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+x y : ↑F
+γ : Path (incF x) (incF y)
+U₁ : Set ↑K := {z | ↑z ≠ f 0}
+U₂ : Set ↑K := {z | ↑z ∈ f '' ball 0 1}
+hU₁ : IsOpen[instTopologicalSpaceSubtype] U₁
+hU₂ : IsOpen[instTopologicalSpaceSubtype] U₂
+hcov : U₁ ∪ U₂ = univ
+Hrad : C(↑I × ↑{z | ↑z ≠ f 0}, ↑{z | ↑z ≠ f 0})
+hH0 : ∀ (z : ↑{z | ↑z ≠ f 0}), Hrad (0, z) = z
+hH1 : ∀ (z : ↑{z | ↑z ≠ f 0}), ↑↑(Hrad (1, z)) ∈ F
+hHfix : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ F → Hrad (t, z) = z
+hHD : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ f '' closedBall 0 1 → ↑↑(Hrad (t, z)) ∈ f '' closedBall 0 1
+N : ℕ
+hN0 : 0 < N
+hsub :
+  ∀ k < N,
+    (∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₁) ∨
+      ∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₂
+hS1_conn : PathConnectedSpace ↑(sphere 0 1)
+e0 : Disk 2 := PiLp.single 2 ⟨0, ⋯⟩ 1
+he0S : e0 ∈ sphere 0 1
+qF : ↑K → ↑F
+radP : (z : ↑K) → Path z (incF (qF z))
+hradF : ∀ (z : ↑K), ↑z ∈ F → ↑(qF z) = ↑z ∧ ∀ (t : ↑I), (radP z) t = z
+hradD : ∀ (z : ↑K), ↑z ∈ f '' closedBall 0 1 → ∀ (t : ↑I), ↑((radP z) t) ∈ f '' closedBall 0 1
+hradU1 : ∀ (z : ↑K) (hz : z ∈ U₁), ↑(qF z) = ↑↑(Hrad (1, ⟨z, hz⟩)) ∧ ∀ (t : ↑I), (radP z) t = ↑(Hrad (t, ⟨z, hz⟩))
+eD : ↑(closedBall 0 1) ≃ₜ ↑(f '' closedBall 0 1) := ⋯.homeoOfEquivCompactToT2
+k : ℕ
+hk : k < N
+seg : Path (γ (gridPt N k)) (γ (gridPt N (k + 1))) := segPath γ (gridPt N k) (gridPt N (k + 1))
+h2 : ∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₂
+h0D : ↑(γ (gridPt N k)) ∈ f '' closedBall 0 1
+h1D : ↑(γ (gridPt N (k + 1))) ∈ f '' closedBall 0 1
+hq0D : ↑(qF (γ (gridPt N k))) ∈ f '' closedBall 0 1
+hq1D : ↑(qF (γ (gridPt N (k + 1)))) ∈ f '' closedBall 0 1
+memS : ∀ (q : ↑F) (hqD : ↑q ∈ f '' closedBall 0 1), ↑(eD.symm ⟨↑q, hqD⟩) ∈ sphere 0 1
+pS : Path ⟨↑(eD.symm ⟨↑(qF (γ (gridPt N k))), hq0D⟩), ⋯⟩ ⟨↑(eD.symm ⟨↑(qF (γ (gridPt N (k + 1)))), hq1D⟩), ⋯⟩
+τ : Path (qF (γ (gridPt N k))) (qF (γ (gridPt N (k + 1)))) :=
+  { toFun := fun t => ⟨f ↑(pS t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+L : Path (γ (gridPt N k)) (incF (qF (γ (gridPt N (k + 1))))) := (radP (γ (gridPt N k))).trans (τ.map ⋯)
+R : Path (γ (gridPt N k)) (incF (qF (γ (gridPt N (k + 1))))) := seg.trans (radP (γ (gridPt N (k + 1))))
+hLD : ∀ (t : ↑I), ↑(L t) ∈ f '' closedBall 0 1
+hRD : ∀ (t : ↑I), ↑(R t) ∈ f '' closedBall 0 1
+vL : ↑I → Disk 2 := fun t => ↑(eD.symm ⟨↑(L t), ⋯⟩)
+vR : ↑I → Disk 2 := fun t => ↑(eD.symm ⟨↑(R t), ⋯⟩)
+hvL_c : Continuous vL
+hvR_c : Continuous vR
+hconv : ∀ (s t : ↑I), (1 - ↑s) • vL t + ↑s • vR t ∈ closedBall 0 1
+t : ↑I
+⊢ f ↑(eD.symm ⟨↑(L t), ⋯⟩) = ↑(((radP (γ (gridPt N k))).trans (τ.map ⋯)) t)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:158:53: error: unsolved goals
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+F : Set Z
+hF : IsClosed[inst✝¹] F
+f : Disk 2 → Z
+hf : Continuous[_, inst✝¹] f
+hinj : InjOn f (closedBall 0 1)
+hb : f '' sphere 0 1 ⊆ F
+hd : f '' ball 0 1 ⊆ Fᶜ
+K : Set Z := F ∪ f '' closedBall 0 1
+incF : C(↑F, ↑K) := { toFun := fun y => ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+x y : ↑F
+γ : Path (incF x) (incF y)
+U₁ : Set ↑K := {z | ↑z ≠ f 0}
+U₂ : Set ↑K := {z | ↑z ∈ f '' ball 0 1}
+hU₁ : IsOpen[instTopologicalSpaceSubtype] U₁
+hU₂ : IsOpen[instTopologicalSpaceSubtype] U₂
+hcov : U₁ ∪ U₂ = univ
+Hrad : C(↑I × ↑{z | ↑z ≠ f 0}, ↑{z | ↑z ≠ f 0})
+hH0 : ∀ (z : ↑{z | ↑z ≠ f 0}), Hrad (0, z) = z
+hH1 : ∀ (z : ↑{z | ↑z ≠ f 0}), ↑↑(Hrad (1, z)) ∈ F
+hHfix : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ F → Hrad (t, z) = z
+hHD : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ f '' closedBall 0 1 → ↑↑(Hrad (t, z)) ∈ f '' closedBall 0 1
+N : ℕ
+hN0 : 0 < N
+hsub :
+  ∀ k < N,
+    (∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₁) ∨
+      ∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₂
+hS1_conn : PathConnectedSpace ↑(sphere 0 1)
+e0 : Disk 2 := PiLp.single 2 ⟨0, ⋯⟩ 1
+he0S : e0 ∈ sphere 0 1
+qF : ↑K → ↑F
+radP : (z : ↑K) → Path z (incF (qF z))
+hradF : ∀ (z : ↑K), ↑z ∈ F → ↑(qF z) = ↑z ∧ ∀ (t : ↑I), (radP z) t = z
+hradD : ∀ (z : ↑K), ↑z ∈ f '' closedBall 0 1 → ∀ (t : ↑I), ↑((radP z) t) ∈ f '' closedBall 0 1
+hradU1 : ∀ (z : ↑K) (hz : z ∈ U₁), ↑(qF z) = ↑↑(Hrad (1, ⟨z, hz⟩)) ∧ ∀ (t : ↑I), (radP z) t = ↑(Hrad (t, ⟨z, hz⟩))
+eD : ↑(closedBall 0 1) ≃ₜ ↑(f '' closedBall 0 1) := ⋯.homeoOfEquivCompactToT2
+k : ℕ
+hk : k < N
+seg : Path (γ (gridPt N k)) (γ (gridPt N (k + 1))) := segPath γ (gridPt N k) (gridPt N (k + 1))
+h2 : ∀ (u : ↑I), (segPath γ (gridPt N k) (gridPt N (k + 1))) u ∈ U₂
+h0D : ↑(γ (gridPt N k)) ∈ f '' closedBall 0 1
+h1D : ↑(γ (gridPt N (k + 1))) ∈ f '' closedBall 0 1
+hq0D : ↑(qF (γ (gridPt N k))) ∈ f '' closedBall 0 1
+hq1D : ↑(qF (γ (gridPt N (k + 1)))) ∈ f '' closedBall 0 1
+memS : ∀ (q : ↑F) (hqD : ↑q ∈ f '' closedBall 0 1), ↑(eD.symm ⟨↑q, hqD⟩) ∈ sphere 0 1
+pS : Path ⟨↑(eD.symm ⟨↑(qF (γ (gridPt N k))), hq0D⟩), ⋯⟩ ⟨↑(eD.symm ⟨↑(qF (γ (gridPt N (k + 1)))), hq1D⟩), ⋯⟩
+τ : Path (qF (γ (gridPt N k))) (qF (γ (gridPt N (k + 1)))) :=
+  { toFun := fun t => ⟨f ↑(pS t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+L : Path (γ (gridPt N k)) (incF (qF (γ (gridPt N (k + 1))))) := (radP (γ (gridPt N k))).trans (τ.map ⋯)
+R : Path (γ (gridPt N k)) (incF (qF (γ (gridPt N (k + 1))))) := seg.trans (radP (γ (gridPt N (k + 1))))
+hLD : ∀ (t : ↑I), ↑(L t) ∈ f '' closedBall 0 1
+hRD : ∀ (t : ↑I), ↑(R t) ∈ f '' closedBall 0 1
+vL : ↑I → Disk 2 := fun t => ↑(eD.symm ⟨↑(L t), ⋯⟩)
+vR : ↑I → Disk 2 := fun t => ↑(eD.symm ⟨↑(R t), ⋯⟩)
+hvL_c : Continuous vL
+hvR_c : Continuous vR
+hconv : ∀ (s t : ↑I), (1 - ↑s) • vL t + ↑s • vR t ∈ closedBall 0 1
+t : ↑I
+⊢ f ↑(eD.symm ⟨↑(R t), ⋯⟩) = ↑(((segPath γ (gridPt N k) (gridPt N (k + 1))).trans (radP (γ (gridPt N (k + 1))))) t)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:162:134: error: Application type mismatch: The argument
+  Eq.trans (Path.source L) (Eq.symm (Path.source R))
+has type
+  L 0 = R 0
+but is expected to have type
+  ⟨↑(L 0), ⋯⟩ = ⟨↑(R 0), ⋯⟩
+in the application
+  congrArg Subtype.val (Eq.trans (Path.source L) (Eq.symm (Path.source R)))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:163:134: error: Application type mismatch: The argument
+  Eq.trans (Path.target L) (Eq.symm (Path.target R))
+has type
+  L 1 = R 1
+but is expected to have type
+  ⟨↑(L 1), ⋯⟩ = ⟨↑(R 1), ⋯⟩
+in the application
+  congrArg Subtype.val (Eq.trans (Path.target L) (Eq.symm (Path.target R)))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk2Lift.lean:194:48: error: Application type mismatch: The argument
+  hqy
+has type
+  qF (γ (gridPt N N)) = y
+but is expected to have type
+  ?m.3157 = qF (γ (gridPt N N))
+in the application
+  congrArg (⇑incF) hqy
+
+exit=1 killed=None peak_rss_kb=4431728 secs=12 run=029-ProbeDisk2Lift

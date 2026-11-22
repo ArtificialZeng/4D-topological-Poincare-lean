@@ -1,0 +1,296 @@
+structure Poincare4D.H1.NeatFrontier {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  (U : TopologicalSpace.Opens P) (A : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 5
+fields:
+  Poincare4D.H1.NeatFrontier.ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.H1.NeatFrontier.c : ℝ
+  Poincare4D.H1.NeatFrontier.smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.ρ
+  Poincare4D.H1.NeatFrontier.eq : A = {x | self.c ≤ self.ρ x}
+  Poincare4D.H1.NeatFrontier.regular : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+      self.ρ x = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.ρ x
+  Poincare4D.H1.NeatFrontier.bottom_regular : ∀ (p : P),
+      self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p
+  Poincare4D.H1.NeatFrontier.top_regular : ∀ (u : ↥U),
+      self.ρ ((Poincare4D.ProperCobordism.top ↑U) u) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u
+constructor:
+  Poincare4D.H1.NeatFrontier.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {A : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    (ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) (c : ℝ)
+    (smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) ρ)
+    (eq : A = {x | c ≤ ρ x})
+    (regular :
+      ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+        ρ x = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel ρ x)
+    (bottom_regular :
+      ∀ (p : P),
+        ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p)
+    (top_regular :
+      ∀ (u : ↥U),
+        ρ ((Poincare4D.ProperCobordism.top ↑U) u) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u) :
+    Poincare4D.H1.NeatFrontier U A
+structure Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  (U : TopologicalSpace.Opens P) : Type
+number of parameters: 6
+fields:
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_nonempty : (↑U).Nonempty
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_euclidean : Nonempty
+      (↥U ≃ₜ Poincare4D.Euclidean4)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.cap_disk : ∃ d,
+      Topology.IsClosedEmbedding d ∧
+        d '' DifferentialGeometry.Topology.diskInterior 4 = ↑U ∧
+          ∃ φ, φ.source = ↑U ∧ φ.target = Poincare4D.ProperCobordism.UnitCap Poincare4D.Euclidean4
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.contractible : ContractibleSpace
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.simply_connected : SimplyConnectedSpace
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.simply_connected_at_infinity : Poincare4D.SimplyConnectedAtInfinity
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retraction : C(↑(Poincare4D.ProperCobordism.CappedCylinder
+          ↑U),
+      P)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retraction : C(↑(Poincare4D.ProperCobordism.CappedCylinder
+          ↑U),
+      ↥U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_deformation : (ContinuousMap.id
+          ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+      ((Poincare4D.ProperCobordism.bottom ↑U).comp self.bottom_retraction)
+      (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_deformation : (ContinuousMap.id
+          ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+      ((Poincare4D.ProperCobordism.top ↑U).comp self.top_retraction) (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_exhaustion : CompactExhaustion
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retracts : self.bottom_retraction.comp
+        (Poincare4D.ProperCobordism.bottom ↑U) =
+      ContinuousMap.id P
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retracts : self.top_retraction.comp
+        (Poincare4D.ProperCobordism.top ↑U) =
+      ContinuousMap.id ↥U
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_proper : IsProperMap
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_proper : IsProperMap
+      ⇑(Poincare4D.ProperCobordism.top ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_retraction_proper : IsProperMap
+      ⇑self.bottom_retraction
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_retraction_proper : IsProperMap
+      ⇑self.top_retraction
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_deformation_proper : IsProperMap
+      ⇑self.bottom_deformation
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_deformation_proper : IsProperMap
+      ⇑self.top_deformation
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_control : ∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) self.bottom_deformation.toContinuousMap self.top_deformation.toContinuousMap
+        (self.original_exhaustion n) (self.original_exhaustion (n + 1))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.function : ↑(Poincare4D.ProperCobordism.CappedCylinder
+          ↑U) →
+      ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_function : P → ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_function : ↥U → ℝ
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.data : Poincare4D.CountableMorseSupplier.OriginalMorseData
+      U self.function self.bottom_function self.top_function
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.function_bounded_below : ∀
+      (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), -3 < self.function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.bottom_baseline : ∀ (x : P),
+      self.function ((Poincare4D.ProperCobordism.bottom ↑U) x) = self.bottom_function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.top_baseline : ∀ (x : ↑↑U),
+      self.function ((Poincare4D.ProperCobordism.top ↑U) x) = self.top_function x
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.inputs : Poincare4D.CountableBufferedAttachments.MorseInputs
+      U self.function self.bottom_function self.top_function
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.neighborhood_eq : self.inputs.neighborhood =
+      self.data.neighborhood
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion : CompactExhaustion
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.exhaustion_eq : ∀ (n : ℕ),
+      self.exhaustion n = {x | self.function x ≤ self.inputs.level n}
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.original_exhaustion_inside : ∀ (n : ℕ),
+      self.original_exhaustion n ⊆ interior (self.exhaustion n)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.control : ∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) self.bottom_deformation.toContinuousMap self.top_deformation.toContinuousMap
+        (self.exhaustion n) (self.exhaustion (n + 1))
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.realization : Poincare4D.CountableBufferedAttachments.actualColimit
+        self.inputs ⋯ ⋯ ⋯ ⋯ ≃ₜ
+      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.realization_eq : self.realization =
+      Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph self.inputs ⋯ ⋯ ⋯ ⋯
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.point : ∀ (n : ℕ)
+      (x : (Poincare4D.CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).carrier),
+      self.realization (Poincare4D.CountableBufferedAttachments.colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n x) =
+        ↑((Poincare4D.CountableBufferedAttachments.stages self.inputs ⋯ ⋯ ⋯ ⋯ n).homeo x)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.ends : ∀
+      (z : Poincare4D.CountableBufferedAttachments.actualColimit self.inputs ⋯ ⋯ ⋯ ⋯),
+      (self.realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+          z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace self.inputs ⋯ ⋯ ⋯ ⋯) ∧
+        (self.realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+          z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace self.inputs ⋯ ⋯ ⋯ ⋯)
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.closed_stages : ∀ (n : ℕ),
+      Topology.IsClosedEmbedding (Poincare4D.CountableBufferedAttachments.colimitInclusion self.inputs ⋯ ⋯ ⋯ ⋯ n)
+constructor:
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    [T2Space P] {U : TopologicalSpace.Opens P} (cap_nonempty : (↑U).Nonempty)
+    (cap_euclidean : Nonempty (↥U ≃ₜ Poincare4D.Euclidean4))
+    (cap_disk :
+      ∃ d,
+        Topology.IsClosedEmbedding d ∧
+          d '' DifferentialGeometry.Topology.diskInterior 4 = ↑U ∧
+            ∃ φ, φ.source = ↑U ∧ φ.target = Poincare4D.ProperCobordism.UnitCap Poincare4D.Euclidean4)
+    (contractible : ContractibleSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (simply_connected : SimplyConnectedSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (simply_connected_at_infinity :
+      Poincare4D.SimplyConnectedAtInfinity ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (bottom_retraction : C(↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), P))
+    (top_retraction : C(↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↥U))
+    (bottom_deformation :
+      (ContinuousMap.id ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+        ((Poincare4D.ProperCobordism.bottom ↑U).comp bottom_retraction)
+        (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)))
+    (top_deformation :
+      (ContinuousMap.id ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)).HomotopyRel
+        ((Poincare4D.ProperCobordism.top ↑U).comp top_retraction) (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)))
+    (original_exhaustion : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (bottom_retracts : bottom_retraction.comp (Poincare4D.ProperCobordism.bottom ↑U) = ContinuousMap.id P)
+    (top_retracts : top_retraction.comp (Poincare4D.ProperCobordism.top ↑U) = ContinuousMap.id ↥U)
+    (bottom_proper : IsProperMap ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+    (top_proper : IsProperMap ⇑(Poincare4D.ProperCobordism.top ↑U))
+    (bottom_retraction_proper : IsProperMap ⇑bottom_retraction) (top_retraction_proper : IsProperMap ⇑top_retraction)
+    (bottom_deformation_proper : IsProperMap ⇑bottom_deformation)
+    (top_deformation_proper : IsProperMap ⇑top_deformation)
+    (original_control :
+      ∀ (n : ℕ),
+        Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+          (Poincare4D.ProperCobordism.top ↑U) bottom_deformation.toContinuousMap top_deformation.toContinuousMap
+          (original_exhaustion n) (original_exhaustion (n + 1)))
+    (function : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (bottom_function : P → ℝ) (top_function : ↥U → ℝ)
+    (data : Poincare4D.CountableMorseSupplier.OriginalMorseData U function bottom_function top_function)
+    (function_bounded_below : ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), -3 < function x)
+    (bottom_baseline : ∀ (x : P), function ((Poincare4D.ProperCobordism.bottom ↑U) x) = bottom_function x)
+    (top_baseline : ∀ (x : ↑↑U), function ((Poincare4D.ProperCobordism.top ↑U) x) = top_function x)
+    (inputs : Poincare4D.CountableBufferedAttachments.MorseInputs U function bottom_function top_function)
+    (neighborhood_eq : inputs.neighborhood = data.neighborhood)
+    (exhaustion : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (exhaustion_eq : ∀ (n : ℕ), exhaustion n = {x | function x ≤ inputs.level n})
+    (original_exhaustion_inside : ∀ (n : ℕ), original_exhaustion n ⊆ interior (exhaustion n))
+    (control :
+      ∀ (n : ℕ),
+        Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+          (Poincare4D.ProperCobordism.top ↑U) bottom_deformation.toContinuousMap top_deformation.toContinuousMap
+          (exhaustion n) (exhaustion (n + 1)))
+    (realization :
+      Poincare4D.CountableBufferedAttachments.actualColimit inputs ⋯ ⋯ bottom_baseline top_baseline ≃ₜ
+        ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (realization_eq :
+      realization =
+        Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph inputs ⋯ ⋯ bottom_baseline top_baseline)
+    (point :
+      ∀ (n : ℕ)
+        (x : (Poincare4D.CountableBufferedAttachments.stages inputs ⋯ ⋯ bottom_baseline top_baseline n).carrier),
+        realization
+            (Poincare4D.CountableBufferedAttachments.colimitInclusion inputs ⋯ ⋯ bottom_baseline top_baseline n x) =
+          ↑((Poincare4D.CountableBufferedAttachments.stages inputs ⋯ ⋯ bottom_baseline top_baseline n).homeo x))
+    (ends :
+      ∀ (z : Poincare4D.CountableBufferedAttachments.actualColimit inputs ⋯ ⋯ bottom_baseline top_baseline),
+        (realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+            z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace inputs ⋯ ⋯ bottom_baseline top_baseline) ∧
+          (realization z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+            z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace inputs ⋯ ⋯ bottom_baseline top_baseline))
+    (closed_stages :
+      ∀ (n : ℕ),
+        Topology.IsClosedEmbedding
+          (Poincare4D.CountableBufferedAttachments.colimitInclusion inputs ⋯ ⋯ bottom_baseline top_baseline n)) :
+    Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.OriginalCountableMorseDecomposition.OriginalInputs`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ProperCobordism.CompactExhaustion`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:16:32: error: unknown namespace `Poincare4D.DifferentialGeometry.Topology`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:19:15: error: unexpected token '('; expected ']'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:20:27: error(lean.unknownIdentifier): Unknown constant `CappedBoundary.cappedChartedSpace`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:23:50: error(lean.unknownIdentifier): Unknown identifier `U`
+
+Note: It is not possible to treat `U` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:24:41: error(lean.unknownIdentifier): Unknown identifier `U`
+
+Note: It is not possible to treat `U` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:26:55: error: unsolved goals
+s : Side
+Y : Set ↑(W sorry)
+hFront : FrontierComponentsMeetSide sorry s Y
+hSubSide : Subsingleton (ConnectedComponents ↑(frontierSide s Y))
+liftSide :
+  ∀ (z : ↑(frontier Y)), ∃ w, ConnectedComponents.mk z = ccMap (inclFrontierSide s Y) (ConnectedComponents.mk w)
+x y : ↑(frontier Y)
+wx : ↑(frontierSide s Y)
+hwx : ConnectedComponents.mk x = ccMap (inclFrontierSide s Y) (ConnectedComponents.mk wx)
+wy : ↑(frontierSide s Y)
+hwy : ConnectedComponents.mk y = ccMap (inclFrontierSide s Y) (ConnectedComponents.mk wy)
+⊢ ccMap (inclFrontierSide s Y) (ConnectedComponents.mk wx) = ccMap (inclFrontierSide s Y) (ConnectedComponents.mk wy)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:45:49: error(lean.unknownIdentifier): Unknown identifier `U`
+
+Note: It is not possible to treat `U` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:45:80: error: unsolved goals
+R : OriginalRealization sorry
+m n : ℕ
+hn : 0 < n
+X : Set ↑(W sorry)
+N : NeatFrontier sorry X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hInv : InvUpTo 3 n X
+hQ4 : ComponentsMeetFrontier sorry (minusSide n) X
+habove : X ⊆ {x | R.inputs.level m < R.function x}
+h : ℕ
+hdeep : {x | R.inputs.level h ≤ R.function x} ⊆ X
+b₁ r L₁ : ℕ
+hb₁ : h ≤ b₁
+hprog :
+  iterProg (stepW i4AllowedR22) L₁ (band R m b₁) X N fun Y x =>
+    IsClosed[instTopologicalSpaceSubtype] Y ∧
+      Y ⊆ X ∧
+        frontier Y ⊆ band R m b₁ ∧
+          Y \ band R m b₁ = X \ band R m b₁ ∧
+            InvUpTo 3 n Y ∧
+              ComponentsMeetFrontier sorry (minusSide n) Y ∧
+                FrontierComponentsMeetSide sorry (minusSide n) Y ∧
+                  Subsingleton (ConnectedComponents ↑(frontierSide (minusSide n) Y)) ∧
+                    I4ArchFree (minusSide n) Y ∧
+                      H2GenBound n r Y ∧
+                        {x | R.inputs.level b₁ ≤ R.function x} ⊆ Y ∧
+                          ∀ (b₂ : ℕ),
+                            b₁ ≤ b₂ →
+                              BandRelPi1From (minusSide n) (band R m b₁) (band R m b₂) X →
+                                BandRelPi1From (minusSide n) (band R m b₁) (band R m b₂) Y
+⊢ ∃ b₁ r L₁,
+    h ≤ b₁ ∧
+      iterProg (stepW i4AllowedR22) L₁ (band R m b₁) X N fun Y x =>
+        IsClosed[instTopologicalSpaceSubtype] Y ∧
+          Y ⊆ X ∧
+            frontier Y ⊆ band R m b₁ ∧
+              Y \ band R m b₁ = X \ band R m b₁ ∧
+                InvUpTo 3 n Y ∧
+                  ComponentsMeetFrontier sorry (minusSide n) Y ∧
+                    FrontierComponentsMeetSide sorry (minusSide n) Y ∧
+                      I4ArchFree (minusSide n) Y ∧
+                        Subsingleton (ConnectedComponents ↑(frontier Y)) ∧
+                          H2GenBound n r Y ∧
+                            {x | R.inputs.level b₁ ≤ R.function x} ⊆ Y ∧
+                              ∀ (b₂ : ℕ),
+                                b₁ ≤ b₂ →
+                                  BandRelPi1From (minusSide n) (band R m b₁) (band R m b₂) X →
+                                    BandRelPi1From (minusSide n) (band R m b₁) (band R m b₂) Y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:53:41: error(lean.unknownIdentifier): Unknown identifier `U`
+
+Note: It is not possible to treat `U` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInspect.lean:55:41: error(lean.unknownIdentifier): Unknown identifier `test_stage1_r24`
+
+exit=1 killed=None peak_rss_kb=4394352 secs=11 run=004-ProbeInspect

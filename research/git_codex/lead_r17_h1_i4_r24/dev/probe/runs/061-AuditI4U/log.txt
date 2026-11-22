@@ -1,0 +1,78 @@
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} =>
+  i4Stage1ConnectedR24_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U), I4T.I4Stage1ConnectedR24 R
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} =>
+  i4GeometryWR22_of_half_prep_leaf : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U),
+  I4T.I4Stage2ConnectedHalfPrepLeaf R → I4C.i4GeometryWR22 R
+@i4Stage2ConnectedR24_of_half_prep_leaf_R2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U),
+  I4Stage2ConnectedHalfPrepLeafR2 R → I4T.I4Stage2ConnectedR24 R
+@i4GeometryWR22_of_half_prep_leaf_R2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U),
+  I4Stage2ConnectedHalfPrepLeafR2 R → I4C.i4GeometryWR22 R
+@i4Stage2ConnectedHalfPrepLeafR2_of_homotopic_half_arc : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U),
+  I4HomotopicHalfArcLeaf R → I4Stage2ConnectedHalfPrepLeafR2 R
+@i4GeometryWR22_of_homotopic_half_arc : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : TopologicalSpace.Opens P}
+  (R : OriginalCountableMorseDecomposition.OriginalRealization U), I4HomotopicHalfArcLeaf R → I4C.i4GeometryWR22 R
+'Poincare4D.H1.Handle.I4U.i4Stage1ConnectedR24_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.i4GeometryWR22_of_half_prep_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.stage1ConnectedR24_removes_arch_on_archTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.exists_anchored_r24_stage1_discharged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.connectedStage2Core_and_archFree_of_single_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.half_prep_holds_at_zero_of_interior_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.b1_eq_b2_of_core_above_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.b1_eq_b2_of_disk_above_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.bandRelPi1From_self_of_single_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.connected_frontier_class_has_band_paired_square_and_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.frontier_disk_push_into_interiorStratum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.half_retract_disk_to_interior_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.disk2_attachment_lifts_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.disk1_attachment_straightens_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.frontierRelPi1InBand_of_single_interior_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.frontierRelPi1InBand_of_single_half_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.i4Stage2ConnectedR24_of_half_prep_leaf_R2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.i4GeometryWR22_of_half_prep_leaf_R2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.exists_anchored_r24_half_prep_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4U.i4Stage2ConnectedHalfPrepLeafR2_of_homotopic_half_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.i4GeometryWR22_of_homotopic_half_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4U.exists_anchored_r24_homotopic_half_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4393952 secs=10 run=061-AuditI4U

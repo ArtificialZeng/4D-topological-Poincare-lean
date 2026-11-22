@@ -1,0 +1,336 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:86:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralLoopHomologyClass (δ.map ⋯)
+in the target expression
+  integralLoopHomologyClass (δ.map ⋯) = 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ D : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hD_side : D ⊆ sideSet U (minusSide n)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hH1D : ∀ (t : ↑I), ↑(H (1, t)) ∈ frontier X ∪ D
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+⊢ integralLoopHomologyClass (δ.map ⋯) = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralLoopHomologyClass (Path.trans ?p ?q)
+in the target expression
+  integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ D : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hD_side : D ⊆ sideSet U (minusSide n)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hH1D : ∀ (t : ↑I), ↑(H (1, t)) ∈ frontier X ∪ D
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+hδ_X : (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+δA : Path ((sideInMinus n X) p₀) ((sideInMinus n X) p₀) := δ.map ⋯
+hδA_zero : integralLoopHomologyClass δA = 0
+hδA_symm : integralLoopHomologyClass δA.symm = 0
+lam : Path baseA baseA := (γ.map ⋯).trans δA.symm
+⊢ integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:124:65: error: Tactic `rfl` failed: The left-hand side
+  toA (γAB ⟨2 * ↑t, ⋯⟩)
+is not definitionally equal to the right-hand side
+  ((γ.map ⋯).trans δA.symm) t
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ D : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hD_side : D ⊆ sideSet U (minusSide n)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hH1D : ∀ (t : ↑I), ↑(H (1, t)) ∈ frontier X ∪ D
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+hδ_X : (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+δA : Path ((sideInMinus n X) p₀) ((sideInMinus n X) p₀) := δ.map ⋯
+hδA_zero : integralLoopHomologyClass δA = 0
+hδA_symm : integralLoopHomologyClass δA.symm = 0
+lam : Path baseA baseA := (γ.map ⋯).trans δA.symm
+hlam_class : integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+xB : ↑XB := ⟨↑x₀, ⋯⟩
+hγB_mem : ∀ (t : ↑I), ↑(γ t) ∈ B₂
+γB : Path xB xB := { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δB : Path xB xB := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hγδ_B : γB.Homotopic δB
+Hnull : (γB.trans δB.symm).Homotopy (Path.refl xB)
+A_B : Set ↑XB := {w | ↑w ∈ frontier X ∪ D}
+incAB : C(↑A_B, ↑XB) := singularSubspaceInclusion A_B
+toA : C(↑A_B, ↑A) := { toFun := fun w => ⟨⟨↑↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+baseAB : ↑A_B := ⟨xB, ⋯⟩
+γAB : Path baseAB baseAB := { toFun := fun t => ⟨γB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δAB : Path baseAB baseAB := { toFun := fun t => ⟨δB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+lamAB : Path baseAB baseAB := γAB.trans δAB.symm
+t : ↑I
+h✝ : ↑t ≤ 1 / 2
+⊢ toA (γAB ⟨2 * ↑t, ⋯⟩) = ((γ.map ⋯).trans δA.symm) t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:124:65: error: Tactic `rfl` failed: The left-hand side
+  toA ((⇑δAB ∘ σ) ⟨2 * ↑t - 1, ⋯⟩)
+is not definitionally equal to the right-hand side
+  ((γ.map ⋯).trans δA.symm) t
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ D : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hD_side : D ⊆ sideSet U (minusSide n)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hH1D : ∀ (t : ↑I), ↑(H (1, t)) ∈ frontier X ∪ D
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+hδ_X : (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+δA : Path ((sideInMinus n X) p₀) ((sideInMinus n X) p₀) := δ.map ⋯
+hδA_zero : integralLoopHomologyClass δA = 0
+hδA_symm : integralLoopHomologyClass δA.symm = 0
+lam : Path baseA baseA := (γ.map ⋯).trans δA.symm
+hlam_class : integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+xB : ↑XB := ⟨↑x₀, ⋯⟩
+hγB_mem : ∀ (t : ↑I), ↑(γ t) ∈ B₂
+γB : Path xB xB := { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δB : Path xB xB := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hγδ_B : γB.Homotopic δB
+Hnull : (γB.trans δB.symm).Homotopy (Path.refl xB)
+A_B : Set ↑XB := {w | ↑w ∈ frontier X ∪ D}
+incAB : C(↑A_B, ↑XB) := singularSubspaceInclusion A_B
+toA : C(↑A_B, ↑A) := { toFun := fun w => ⟨⟨↑↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+baseAB : ↑A_B := ⟨xB, ⋯⟩
+γAB : Path baseAB baseAB := { toFun := fun t => ⟨γB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δAB : Path baseAB baseAB := { toFun := fun t => ⟨δB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+lamAB : Path baseAB baseAB := γAB.trans δAB.symm
+t : ↑I
+h✝ : ¬↑t ≤ 1 / 2
+⊢ toA ((⇑δAB ∘ σ) ⟨2 * ↑t - 1, ⋯⟩) = ((γ.map ⋯).trans δA.symm) t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:125:22: error(lean.unknownIdentifier): Unknown identifier `path_factors_through_collarTurn`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:125:9: error: Tactic `rcases` failed: `x✝ : ?m.1557` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:222:104: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+hArc : I4HomotopicHalfArcLeaf R
+m n b₂ : ℕ
+hn : 0 < n
+X : Set ↑(W U)
+N : NeatFrontier U X
+hCore : ConnectedStage2Core R m n X
+hState : Stage2FixedBandState R m n b₂ X
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+hg0 : g ≠ 0
+hK : IsCompact (compactCompl X)
+x₀ : ↑(W U)
+hx₀ : x₀ ∈ frontierSide (minusSide n) X
+γ : Path ⟨↑⟨x₀, hx₀⟩, ⋯⟩ ⟨↑⟨x₀, hx₀⟩, ⋯⟩
+hγMB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγX : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ band R m b₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑⟨x₀, hx₀⟩
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑⟨x₀, hx₀⟩
+xS : ↑(X ∩ band R m b₂ ∩ sideSet U (minusSide n)) := ⟨x₀, ⋯⟩
+δ : Path xS xS := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.half (minusSide n)
+hk : (S 0).k = 1
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hSO : (S 0).disk ⊆ O
+hOcl : closure[instTopologicalSpaceSubtype] O ⊆ band R m b₂
+δ' : Path ⟨↑⟨x₀, hx₀⟩, ⋯⟩ ⟨↑⟨x₀, hx₀⟩, ⋯⟩
+hδ'D : ∀ (t : ↑I), ↑(δ' t) ∈ frontier X ∪ (S 0).disk
+Hside : δ.Homotopy δ'
+hhalf : ∀ (i : Fin 1), (S i).placement = Placement.half (minusSide n)
+hD_side : (S 0).disk ⊆ sideSet U (minusSide n)
+Hcat_fun : ↑I × ↑I → ↑X :=
+  fun q => if hle : ↑q.1 ≤ 1 / 2 then H (⟨2 * ↑q.1, ⋯⟩, q.2) else ⟨↑(Hside (⟨2 * ↑q.1 - 1, ⋯⟩, q.2)), ⋯⟩
+A1 : Set (↑I × ↑I) := {q | ↑q.1 ≤ 1 / 2}
+A2 : Set (↑I × ↑I) := {q | 1 / 2 ≤ ↑q.1}
+h1 : Continuous fun q => ⟨2 * ↑(↑q).1, ⋯⟩
+q : ↑A1
+⊢ H (⟨2 * ↑(↑q).1, ⋯⟩, (Prod.snd ∘ Subtype.val) q) = H (⟨2 * ↑(↑q).1, ⋯⟩, (↑q).2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:236:12: error: Tactic `rfl` failed: The left-hand side
+  ⟨(Subtype.val ∘ ⇑Hside ∘ fun x => (⟨2 * ↑(↑x).1 - 1, ⋯⟩, (Prod.snd ∘ Subtype.val) x)) q, ⋯⟩
+is not definitionally equal to the right-hand side
+  ⟨↑(Hside (⟨2 * ↑(↑q).1 - 1, ⋯⟩, (↑q).2)), ⋯⟩
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+hArc : I4HomotopicHalfArcLeaf R
+m n b₂ : ℕ
+hn : 0 < n
+X : Set ↑(W U)
+N : NeatFrontier U X
+hCore : ConnectedStage2Core R m n X
+hState : Stage2FixedBandState R m n b₂ X
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+hg0 : g ≠ 0
+hK : IsCompact (compactCompl X)
+x₀ : ↑(W U)
+hx₀ : x₀ ∈ frontierSide (minusSide n) X
+γ : Path ⟨↑⟨x₀, hx₀⟩, ⋯⟩ ⟨↑⟨x₀, hx₀⟩, ⋯⟩
+hγMB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγX : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ band R m b₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑⟨x₀, hx₀⟩
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑⟨x₀, hx₀⟩
+xS : ↑(X ∩ band R m b₂ ∩ sideSet U (minusSide n)) := ⟨x₀, ⋯⟩
+δ : Path xS xS := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.half (minusSide n)
+hk : (S 0).k = 1
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hSO : (S 0).disk ⊆ O
+hOcl : closure[instTopologicalSpaceSubtype] O ⊆ band R m b₂
+δ' : Path ⟨↑⟨x₀, hx₀⟩, ⋯⟩ ⟨↑⟨x₀, hx₀⟩, ⋯⟩
+hδ'D : ∀ (t : ↑I), ↑(δ' t) ∈ frontier X ∪ (S 0).disk
+Hside : δ.Homotopy δ'
+hhalf : ∀ (i : Fin 1), (S i).placement = Placement.half (minusSide n)
+hD_side : (S 0).disk ⊆ sideSet U (minusSide n)
+Hcat_fun : ↑I × ↑I → ↑X :=
+  fun q => if hle : ↑q.1 ≤ 1 / 2 then H (⟨2 * ↑q.1, ⋯⟩, q.2) else ⟨↑(Hside (⟨2 * ↑q.1 - 1, ⋯⟩, q.2)), ⋯⟩
+A1 : Set (↑I × ↑I) := {q | ↑q.1 ≤ 1 / 2}
+A2 : Set (↑I × ↑I) := {q | 1 / 2 ≤ ↑q.1}
+h2 : Continuous fun q => ⟨2 * ↑(↑q).1 - 1, ⋯⟩
+q : ↑A2
+hle : ¬↑(↑q).1 ≤ 1 / 2
+⊢ ⟨(Subtype.val ∘ ⇑Hside ∘ fun x => (⟨2 * ↑(↑x).1 - 1, ⋯⟩, (Prod.snd ∘ Subtype.val) x)) q, ⋯⟩ =
+    ⟨↑(Hside (⟨2 * ↑(↑q).1 - 1, ⋯⟩, (↑q).2)), ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:243:89: error: Application type mismatch: The argument
+  hH0 t
+has type
+  ↑(H (0, t)) = ↑(γ t)
+but is expected to have type
+  ↑(H (⟨2 * ↑0, ⋯⟩, t)) = ↑(γ t)
+in the application
+  Eq.trans (congrArg (fun p => ↑(H p)) (Prod.ext (Subtype.ext ?m.1400) rfl)) (hH0 t)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHomotopicHalfArc.lean:252:32: error: Application type mismatch: The argument
+  HomotopyWith.apply_one Hside t
+has type
+  Hside (1, t) = δ'.toContinuousMap t
+but is expected to have type
+  Hside (⟨2 * ↑1 - 1, ⋯⟩, t) = δ' t
+in the application
+  congrArg Subtype.val (HomotopyWith.apply_one Hside t)
+
+exit=1 killed=None peak_rss_kb=4458720 secs=13 run=046-ProbeHomotopicHalfArc

@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHalfPrepRetract.lean:51:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯) ((integralAbsoluteToRelative 2 (minusBoundary n X)) a)
+in the target expression
+  (integralAbsoluteToRelative (1 + 1) (traceMinus n X Y)) a = 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X Y : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hYX : Y ⊆ X
+u : ↑(integralRelativeHomology (1 + 1) (traceMinus n X Y))
+hu : (integralRelativeConnecting 1 (traceMinus n X Y)) u = 0
+a : ↑(integralSingularHomology (1 + 1) ↑X)
+ha : (integralAbsoluteToRelative (1 + 1) (traceMinus n X Y)) a = u
+ha0 : (integralAbsoluteToRelative 2 (minusBoundary n X)) a = 0
+hnat :
+  (integralAbsoluteToRelative 2 (traceMinus n X Y)) a =
+    (integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯) ((integralAbsoluteToRelative 2 (minusBoundary n X)) a)
+⊢ (integralAbsoluteToRelative (1 + 1) (traceMinus n X Y)) a = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHalfPrepRetract.lean:209:74: error: Application type mismatch: The argument
+  hD_sub_T
+has type
+  Dset ⊆ T
+but is expected to have type
+  ↑(rC_disk ↑z) ∈ Dset → ↑⟨↑(rC_disk ↑z), ⋯⟩ ∈ X \ interior Res.tail
+in the application
+  Or.elim (hrC_bdry_FD (↑z) z.property) (fun hfr => ⟨Res.nested (IsClosed.frontier_subset Res.closed hfr), hfr.right⟩)
+    hD_sub_T
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeHalfPrepRetract.lean:215:9: error: Application type mismatch: The argument
+  Continuous.subtype_mk
+    (Continuous.comp continuous_subtype_val (Continuous.comp (ContinuousMap.continuous f₀) continuous_subtype_val))
+    ?m.2869
+has type
+  Continuous[_, instTopologicalSpaceSubtype] fun (x : Subtype ?m.2862) => ⟨(Subtype.val ∘ ⇑f₀ ∘ Subtype.val) x, ⋯⟩
+but is expected to have type
+  Continuous[_, instTopologicalSpaceSubtype] fun (p : ↑I × ↑unitDiskBoundary) => ⟨↑(f₀ ↑p.2), ⋯⟩
+in the application
+  Continuous.prodMk continuous_fst
+    (Continuous.subtype_mk
+      (Continuous.comp continuous_subtype_val (Continuous.comp (ContinuousMap.continuous f₀) continuous_subtype_val))
+      ?m.2869)
+
+exit=1 killed=None peak_rss_kb=4424560 secs=22 run=021-ProbeHalfPrepRetract

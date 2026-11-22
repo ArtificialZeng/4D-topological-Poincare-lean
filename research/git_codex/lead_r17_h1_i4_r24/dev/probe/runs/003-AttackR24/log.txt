@@ -1,0 +1,163 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.Handle.NeatFrontier`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.OriginalRealization`
+@Poincare4D.H1.Handle.I4T.I4Stage1ConnectedR24 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.I4T.I4Stage2ConnectedR24 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.I4T.I4Stage2ConnectedHalfPrepLeaf : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.I4C.i4Stage1ArchFree_connectedFrontierSide : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m n : ℕ),
+  0 < n →
+    ∀ (X : Set ↑(Poincare4D.Section10Skeleton.W U)) (N : Poincare4D.H1.NeatFrontier U X),
+      IsClosed X →
+        Poincare4D.H1.InvUpTo 3 n X →
+          Poincare4D.H1.Handle.ComponentsMeetFrontier U (Poincare4D.H1.Handle.minusSide n) X →
+            X ⊆ {x | R.inputs.level m < R.function x} →
+              ∀ (h : ℕ),
+                {x | R.inputs.level h ≤ R.function x} ⊆ X →
+                  ∃ b₁ r L₁,
+                    h ≤ b₁ ∧
+                      Poincare4D.H1.Handle.iterProg (Poincare4D.H1.Handle.stepW Poincare4D.H1.Handle.I4C.i4AllowedR22)
+                        L₁ (Poincare4D.H1.band R m b₁) X N fun Y x =>
+                        IsClosed Y ∧
+                          Y ⊆ X ∧
+                            frontier Y ⊆ Poincare4D.H1.band R m b₁ ∧
+                              Y \ Poincare4D.H1.band R m b₁ = X \ Poincare4D.H1.band R m b₁ ∧
+                                Poincare4D.H1.InvUpTo 3 n Y ∧
+                                  Poincare4D.H1.Handle.ComponentsMeetFrontier U (Poincare4D.H1.Handle.minusSide n) Y ∧
+                                    Poincare4D.H1.Handle.I4C.FrontierComponentsMeetSide U
+                                        (Poincare4D.H1.Handle.minusSide n) Y ∧
+                                      Subsingleton
+                                          (ConnectedComponents
+                                            ↑(Poincare4D.H1.Handle.I4C.frontierSide (Poincare4D.H1.Handle.minusSide n)
+                                                Y)) ∧
+                                        Poincare4D.H1.Handle.I4C.I4ArchFree (Poincare4D.H1.Handle.minusSide n) Y ∧
+                                          Poincare4D.H1.Handle.I4C.H2GenBound n r Y ∧
+                                            {x | R.inputs.level b₁ ≤ R.function x} ⊆ Y ∧
+                                              ∀ (b₂ : ℕ),
+                                                b₁ ≤ b₂ →
+                                                  Poincare4D.H1.Handle.I4C.BandRelPi1From
+                                                      (Poincare4D.H1.Handle.minusSide n) (Poincare4D.H1.band R m b₁)
+                                                      (Poincare4D.H1.band R m b₂) X →
+                                                    Poincare4D.H1.Handle.I4C.BandRelPi1From
+                                                      (Poincare4D.H1.Handle.minusSide n) (Poincare4D.H1.band R m b₁)
+                                                      (Poincare4D.H1.band R m b₂) Y
+@Poincare4D.H1.Handle.I4C.frontierSide_pi0_equiv_half_coreUnion : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {s : Poincare4D.H1.Handle.Side} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (N : Poincare4D.H1.NeatFrontier U X)
+  {S : Fin 1 → Poincare4D.H1.Handle.HandleSiteR2 X N Poincare4D.H1.Handle.Mode.subtract},
+  (S 0).placement = Poincare4D.H1.Handle.Placement.half s →
+    (S 0).k = 1 →
+      ∀ {O : Set ↑(Poincare4D.Section10Skeleton.W U)}
+        (Res : Poincare4D.H1.Handle.HandleResultR2 X N Poincare4D.H1.Handle.Mode.subtract S O),
+        Nonempty
+          (ConnectedComponents ↑(Poincare4D.H1.Handle.I4C.frontierSide s Res.tail) ≃
+            ConnectedComponents ↑(Poincare4D.H1.Handle.I4C.frontierSide s X ∪ (S 0).disk))
+@Poincare4D.H1.Handle.I4C.frontierComponentsMeetSide_of_single_half_one : ∀ {P : Type} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {s : Poincare4D.H1.Handle.Side} {X : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U X)
+  {S : Fin 1 → Poincare4D.H1.Handle.HandleSiteR2 X N Poincare4D.H1.Handle.Mode.subtract},
+  (S 0).placement = Poincare4D.H1.Handle.Placement.half s →
+    (S 0).k = 1 →
+      ∀ {O : Set ↑(Poincare4D.Section10Skeleton.W U)}
+        (Res : Poincare4D.H1.Handle.HandleResultR2 X N Poincare4D.H1.Handle.Mode.subtract S O),
+        Poincare4D.H1.Handle.I4C.FrontierComponentsMeetSide U s X →
+          Poincare4D.H1.Handle.I4C.FrontierComponentsMeetSide U s Res.tail
+@Poincare4D.H1.Handle.I4C.invUpTo_three_of_single_half_one_subtract : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {m n b : ℕ}
+  {X : Set ↑(Poincare4D.Section10Skeleton.W U)} {N : Poincare4D.H1.NeatFrontier U X},
+  IsClosed X →
+    ∀ {S : Fin 1 → Poincare4D.H1.Handle.HandleSiteR2 X N Poincare4D.H1.Handle.Mode.subtract}
+      {s₀ : Poincare4D.H1.Handle.Side},
+      (S 0).placement = Poincare4D.H1.Handle.Placement.half s₀ →
+        (S 0).k = 1 →
+          ∀ {O : Set ↑(Poincare4D.Section10Skeleton.W U)},
+            O ⊆ Poincare4D.H1.band R m b →
+              ∀ (Res : Poincare4D.H1.Handle.HandleResultR2 X N Poincare4D.H1.Handle.Mode.subtract S O),
+                Poincare4D.H1.InvUpTo 3 n X → Poincare4D.H1.InvUpTo 3 n Res.tail
+@Poincare4D.H1.Handle.I4C.bandRelPi1From_of_single_half_one : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {s : Poincare4D.H1.Handle.Side} {X B₁ B₂ : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (N : Poincare4D.H1.NeatFrontier U X),
+  IsOpen B₂ →
+    frontier X ⊆ B₁ →
+      Poincare4D.H1.Handle.I4C.BandRelPi1From s B₁ B₂ X →
+        ∀ {S : Fin 1 → Poincare4D.H1.Handle.HandleSiteR2 X N Poincare4D.H1.Handle.Mode.subtract},
+          (S 0).placement = Poincare4D.H1.Handle.Placement.half s →
+            (S 0).k = 1 →
+              ∀ {O : Set ↑(Poincare4D.Section10Skeleton.W U)},
+                closure O ⊆ B₁ →
+                  ∀ (Res : Poincare4D.H1.Handle.HandleResultR2 X N Poincare4D.H1.Handle.Mode.subtract S O),
+                    Poincare4D.H1.Handle.I4C.BandRelPi1From s B₁ B₂ Res.tail
+@Poincare4D.H1.Handle.I4C.componentsMeetFrontier_of_nonempty_frontierSide : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {n b : ℕ}
+  {Y : Set ↑(Poincare4D.Section10Skeleton.W U)} (NY : Poincare4D.H1.NeatFrontier U Y),
+  Poincare4D.H1.InvUpTo 3 n Y →
+    {x | R.inputs.level b ≤ R.function x} ⊆ Y →
+      (Poincare4D.H1.Handle.I4C.frontierSide (Poincare4D.H1.Handle.minusSide n) Y).Nonempty →
+        Poincare4D.H1.Handle.ComponentsMeetFrontier U (Poincare4D.H1.Handle.minusSide n) Y
+@Poincare4D.H1.Handle.I4S.single_interior_site_kills_filling_class : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  {X O : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U X),
+  IsClosed X →
+    IsCompact (Poincare4D.H1.Handle.I4C.compactCompl X) →
+      IsOpen O →
+        O ⊆ Poincare4D.H1.Handle.interiorStratum U →
+          ∀ (g : C(↑Poincare4D.H1.Handle.I4S.UnitDisk, ↑X)),
+            (∀ (z : ↑Poincare4D.H1.Handle.I4S.UnitDisk), ↑(g z) ∈ O) →
+              ∀ (hgF : ∀ (z : ↑Poincare4D.H1.Handle.I4S.UnitDisk), ↑z ∈ Metric.sphere 0 1 → ↑(g z) ∈ frontier X)
+                (c :
+                  ↑(DifferentialGeometry.Topology.integralRelativeHomology 2
+                      Poincare4D.H1.Handle.I4S.unitDiskBoundary)),
+                have hPair := ⋯;
+                ∃ S,
+                  (S 0).k = 2 ∧
+                    (S 0).placement = Poincare4D.H1.Handle.Placement.interior ∧
+                      ∃ V,
+                        IsOpen V ∧
+                          (S 0).disk ⊆ V ∧
+                            closure V ⊆ O ∧
+                              ∀ (Res : Poincare4D.H1.Handle.HandleResultR2 X N Poincare4D.H1.Handle.Mode.subtract S V),
+                                (DifferentialGeometry.Topology.integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯)
+                                    ((DifferentialGeometry.Topology.integralRelativeHomologyMap 2 g hPair) c) =
+                                  0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H1.Handle.I4S.relative_class_has_full_boundary_disk_of_r23_tail`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H1.Handle.I4S.frontier_loop_has_band_relative_square`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:18:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H1.Handle.I4T.frontier_to_minusBoundary_surjective_of_archFree`
+@Poincare4D.H1.Handle.I4S.minusBoundary_connecting_injective : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  {X : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U X),
+  IsCompact (Poincare4D.H1.Handle.I4C.compactCompl X) →
+    Function.Injective
+      ⇑(DifferentialGeometry.Topology.integralRelativeConnecting 1 (Poincare4D.H1.Handle.I4C.minusBoundary n X))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/AttackR24.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H1.Handle.I4S.side_h1_kernel_vanishes_in_minus`
+@Poincare4D.H1.Handle.handleNeatTargetR2_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (mode : Poincare4D.H1.Handle.Mode), Poincare4D.H1.Handle.handleNeatTargetR2 U mode
+
+exit=1 killed=None peak_rss_kb=4366224 secs=12 run=003-AttackR24
