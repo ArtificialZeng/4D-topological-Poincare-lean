@@ -1,0 +1,255 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:112:12: error: invalid `▸` notation, expected result type of cast is 
+  (y, 0) ∈ O_good
+however, the equality 
+  hgt
+of type 
+  g t = (y, 0).1
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:129:60: error: linarith failed to find a contradiction
+E V W : Type
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : FiniteDimensional ℝ E
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : TopologicalSpace W
+inst✝¹ : T2Space W
+inst✝ : ChartedSpace E W
+γ : ℝ → W
+hγ_cont : Continuous[_, inst✝²] γ
+hγ_inj : Injective γ
+C : Set W
+hC : IsClosed[inst✝²] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+a b : ℝ
+ha0 : 0 < a
+hab : a < b
+hb1 : b ≤ 1
+e : OpenPartialHomeomorph W (ℝ × V)
+he_to : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × V) ∞ (↑e) e.source
+he_inv : ContMDiffOn 𝓘(ℝ, ℝ × V) 𝓘(ℝ, E) ∞ (↑e.symm) e.target
+hsrc : γ '' Icc a b ⊆ e.source
+hslice : ↑e '' (e.source ∩ range γ) = e.target ∩ univ ×ˢ {0}
+U : Set W
+hU : IsOpen[inst✝²] U
+hUcov : γ '' Icc 0 a ⊆ U
+hγaU : γ a ∈ U
+η : ℝ
+hη : η > 0
+hηU : ball a η ⊆ γ ⁻¹' U
+s_b : ℝ := a + min (η / 2) ((b - a) / 2)
+s_a : ℝ := (a + s_b) / 2
+hmin_pos : 0 < min (η / 2) ((b - a) / 2)
+has_a : a < s_a
+hsab : s_a < s_b
+hsbb : s_b < b
+hIcc_U : γ '' Icc a s_b ⊆ U
+g : ℝ → ℝ := fun t => (↑e (γ t)).1
+hsnd : ∀ t ∈ Icc a b, (↑e (γ t)).2 = 0
+he_eq : ∀ t ∈ Icc a b, ↑e (γ t) = (g t, 0)
+hg_cont : ContinuousOn g (Icc a b)
+hg_inj : InjOn g (Icc a b)
+K_prev : Set W := γ '' Icc 0 a
+hK_prev_closed : IsClosed[inst✝²] K_prev
+G_src : Set W := e.source ∩ Cᶜ ∩ K_prevᶜ
+hG_src_open : IsOpen[inst✝²] G_src
+O_good : Set (ℝ × V) := e.target ∩ ↑e.symm ⁻¹' G_src
+hO_good_open : IsOpen[instTopologicalSpaceProd] O_good
+hgood_pt : ∀ t ∈ Icc s_a b, (g t, 0) ∈ O_good
+hsub_sa_b : Icc s_a b ⊆ Icc a b
+hsub_sa_sb : Icc s_a s_b ⊆ Icc a b
+hmono : StrictMonoOn g (Icc a b)
+u₀ : ℝ := g s_a
+u₁ : ℝ := g s_b
+v₂ : ℝ := g b
+hu₀₁ : u₀ < u₁
+hu₁₂ : u₁ < v₂
+hseg : Icc u₀ v₂ ×ˢ {0} ⊆ O_good
+ρ : ℝ
+hρ : 0 < ρ
+hthick : thickening ρ (Icc u₀ v₂ ×ˢ {0}) ⊆ O_good
+hBox : Ioo u₀ (v₂ + ρ / 2) ×ˢ ball 0 (ρ / 2) ⊆ O_good
+a✝ : ?m.1535 ≤ v₂
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:162:57: error: Application type mismatch: The argument
+  mem_singleton ?m.2094
+has type
+  ?m.2094 ∈ {?m.2094}
+but is expected to have type
+  (↑e (γ t)).2 ∈ {0}
+in the application
+  ⟨hgt_mem, mem_singleton ?m.2094⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:175:12: error: invalid `▸` notation, expected result type of cast is 
+  (y, 0) ∈ O_good
+however, the equality 
+  hgt
+of type 
+  g t = (y, 0).1
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:192:54: error: linarith failed to find a contradiction
+E V W : Type
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : FiniteDimensional ℝ E
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : TopologicalSpace W
+inst✝¹ : T2Space W
+inst✝ : ChartedSpace E W
+γ : ℝ → W
+hγ_cont : Continuous[_, inst✝²] γ
+hγ_inj : Injective γ
+C : Set W
+hC : IsClosed[inst✝²] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+a b : ℝ
+ha0 : 0 < a
+hab : a < b
+hb1 : b ≤ 1
+e : OpenPartialHomeomorph W (ℝ × V)
+he_to : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × V) ∞ (↑e) e.source
+he_inv : ContMDiffOn 𝓘(ℝ, ℝ × V) 𝓘(ℝ, E) ∞ (↑e.symm) e.target
+hsrc : γ '' Icc a b ⊆ e.source
+hslice : ↑e '' (e.source ∩ range γ) = e.target ∩ univ ×ˢ {0}
+U : Set W
+hU : IsOpen[inst✝²] U
+hUcov : γ '' Icc 0 a ⊆ U
+hγaU : γ a ∈ U
+η : ℝ
+hη : η > 0
+hηU : ball a η ⊆ γ ⁻¹' U
+s_b : ℝ := a + min (η / 2) ((b - a) / 2)
+s_a : ℝ := (a + s_b) / 2
+hmin_pos : 0 < min (η / 2) ((b - a) / 2)
+has_a : a < s_a
+hsab : s_a < s_b
+hsbb : s_b < b
+hIcc_U : γ '' Icc a s_b ⊆ U
+g : ℝ → ℝ := fun t => (↑e (γ t)).1
+hsnd : ∀ t ∈ Icc a b, (↑e (γ t)).2 = 0
+he_eq : ∀ t ∈ Icc a b, ↑e (γ t) = (g t, 0)
+hg_cont : ContinuousOn g (Icc a b)
+hg_inj : InjOn g (Icc a b)
+K_prev : Set W := γ '' Icc 0 a
+hK_prev_closed : IsClosed[inst✝²] K_prev
+G_src : Set W := e.source ∩ Cᶜ ∩ K_prevᶜ
+hG_src_open : IsOpen[inst✝²] G_src
+O_good : Set (ℝ × V) := e.target ∩ ↑e.symm ⁻¹' G_src
+hO_good_open : IsOpen[instTopologicalSpaceProd] O_good
+hgood_pt : ∀ t ∈ Icc s_a b, (g t, 0) ∈ O_good
+hsub_sa_b : Icc s_a b ⊆ Icc a b
+hsub_sa_sb : Icc s_a s_b ⊆ Icc a b
+hanti : StrictAntiOn g (Icc a b)
+u₀ : ℝ := g s_a
+u₁ : ℝ := g s_b
+v₂ : ℝ := g b
+hv₂₁ : v₂ < u₁
+hu₁₀ : u₁ < u₀
+hseg : Icc v₂ u₀ ×ˢ {0} ⊆ O_good
+ρ : ℝ
+hρ : 0 < ρ
+hthick : thickening ρ (Icc v₂ u₀ ×ˢ {0}) ⊆ O_good
+hBox : Ioo (v₂ - ρ / 2) u₀ ×ˢ ball 0 (ρ / 2) ⊆ O_good
+a✝ : v₂ ≤ ?m.2558
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:225:57: error: Application type mismatch: The argument
+  mem_singleton ?m.3120
+has type
+  ?m.3120 ∈ {?m.3120}
+but is expected to have type
+  (↑e (γ t)).2 ∈ {0}
+in the application
+  ⟨hgt_mem, mem_singleton ?m.3120⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:270:4: error: Type mismatch
+  (div_lt_iff₀ hδ).mp h1
+has type
+  1 - ε < ↑M * δ
+but is expected to have type
+  1 - ε < δ * ↑M
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:292:8: error: linarith failed to find a contradiction
+E W : Type
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : TopologicalSpace W
+inst✝² : T2Space W
+inst✝¹ : ChartedSpace E W
+inst✝ : IsManifold 𝓘(ℝ, E) ∞ W
+γ : ℝ → W
+hγ : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ
+B₀ C : Set W
+hB₀ : IsOpen[inst✝³] B₀
+hγ0 : γ 0 ∈ B₀
+hC : IsClosed[inst✝³] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+hγ_cont : Continuous[_, inst✝³] γ
+hγ_inj : Injective γ
+δ₀ : ℝ
+hδ₀ : δ₀ > 0
+hδ₀B : ball 0 δ₀ ⊆ γ ⁻¹' B₀
+ε : ℝ := min (1 / 2) (δ₀ / 2)
+hε_pos : 0 < ε
+hε_lt : ε < 1
+hε_B : γ '' Icc 0 ε ⊆ B₀
+hchart :
+  ∀ (t : ℝ),
+    ∃ Φ,
+      γ t ∈ Φ.source ∧
+        ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × ⋯.complement) ∞ (↑Φ) Φ.source ∧
+          ContMDiffOn 𝓘(ℝ, ℝ × ⋯.complement) 𝓘(ℝ, E) ∞ (↑Φ.symm) Φ.target ∧
+            ↑Φ '' (Φ.source ∩ range γ) = Φ.target ∩ range ↑𝓘(ℝ, ℝ) ×ˢ {0}
+Ucov : ℝ → Set ℝ := fun t => γ ⁻¹' ⋯.choose.source
+hUcov_open : ∀ (t : ℝ), IsOpen (Ucov t)
+hUcov_cov : Icc ε 1 ⊆ ⋃ t, Ucov t
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ Icc ε 1, ∃ i, ball x δ ⊆ Ucov i
+N : ℕ
+hN : (1 - ε) / δ < ↑N
+M : ℕ := N + 1
+hM_pos : 0 < ↑M
+hstep_pos : 0 < (1 - ε) / ↑M
+hstep_lt : (1 - ε) / ↑M < δ
+s : ℕ → ℝ := fun k => ε + ↑k * ((1 - ε) / ↑M)
+hs0 : s 0 = ε
+hsM : s M = 1
+k : ℕ
+ih : k ≤ M → ∃ Φ, EqOn (⇑Φ) id C ∧ EqOn (⇑Φ.symm) id C ∧ γ '' Icc 0 (s k) ⊆ ⇑Φ '' B₀
+hkM : k + 1 ≤ M
+Φ : W ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ W
+hΦfix : EqOn (⇑Φ) id C
+hΦsfix : EqOn (⇑Φ.symm) id C
+hΦcov : γ '' Icc 0 (s k) ⊆ ⇑Φ '' B₀
+hsk_pos : 0 < s k
+hsk_lt : s k < s (k + 1)
+hk : ↑k + 1 ≤ ↑M
+a✝ : ε + ↑M * ((1 - ε) / ↑M) < ε + ↑(k + 1) * ((1 - ε) / ↑M)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:293:58: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:306:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℝ ⋯.complement
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:305:13: error: Tactic `rcases` failed: `x✝ : ?m.1120` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:320:64: error(lean.unknownIdentifier): Unknown identifier `unitOpen`
+
+Note: It is not possible to treat `unitOpen` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:331:12: error: Application type mismatch: The argument
+  ContDiff.contMDiff hγ_cd
+has type
+  ContMDiff 𝓘(ℝ, ℝ) (𝓡 4) ∞ γ
+of sort `Prop` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Exists.intro (ContDiff.contMDiff hγ_cd)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:332:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:355:63: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:362:20: error(lean.unknownIdentifier): Unknown identifier `unitOpen`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:367:42: error(lean.unknownIdentifier): Unknown identifier `unitOpen`
+
+exit=1 killed=None peak_rss_kb=4906304 secs=14 run=044-R10FArcEngulfingR45

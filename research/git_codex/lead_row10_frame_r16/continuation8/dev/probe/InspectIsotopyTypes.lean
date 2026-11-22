@@ -1,0 +1,10 @@
+import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+import DifferentialGeometry.Topology.Diffeomorph.Extension
+import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+import DifferentialGeometry.Topology.Embedding.SliceChart
+import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
+
+#check @PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_fibers
+#check @Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve
+#check @Diffeomorph.exists_extension_of_isCompact
+#check @DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_chart_family

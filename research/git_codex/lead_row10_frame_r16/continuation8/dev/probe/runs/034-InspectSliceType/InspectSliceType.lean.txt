@@ -1,0 +1,6 @@
+import DifferentialGeometry.Topology.Embedding.SliceChart
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+#print Manifold.IsSmoothEmbedding
+#check @Manifold.IsSmoothEmbedding.exists_contMDiffOn_slice_chart
+#check @DifferentialGeometry.Manifold.interiorAtlasDiffeomorph

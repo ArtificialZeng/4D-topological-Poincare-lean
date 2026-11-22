@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FCollarLiftR45.lean:60:15: error: linarith failed to find a contradiction
+N : Type
+inst✝ : TopologicalSpace N
+Q : LevelTree
+F : RepairedFramedTower N Q
+CF : ClosedFrameLeafR45 F
+x : ↑(ThreadingContract.OpenCollar Q F.base.cut)
+hlt : ‖↑(↑x).1‖ < outerRadius (rootKinks Q)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 5) := (ActualExplicitSeam.smoothStage Q 5).charts
+R : ℝ := outerRadius (rootKinks Q)
+m : ℝ := min (min (‖↑(↑x).1‖ - F.base.cut) (R - ‖↑(↑x).1‖)) (normalRadius - ‖↑(↑x).2‖)
+δ : ℝ := 1 / 2 * m
+h1 : 0 < ‖↑(↑x).1‖ - F.base.cut
+h2 : 0 < R - ‖↑(↑x).1‖
+h3 : 0 < normalRadius - ‖↑(↑x).2‖
+hm_pos : 0 < m
+hδ : 0 < δ
+hδ1 : δ < ‖↑(↑x).1‖ - F.base.cut
+hδ2 : δ < R - ‖↑(↑x).1‖
+hm : m ≤ normalRadius - ‖↑(↑x).2‖
+a✝ : normalRadius - ‖↑(↑x).2‖ ≤ 1 / 2 * m
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FCollarLiftR45.lean:99:6: error: Type mismatch
+  Continuous.comp (ContinuousLinearEquiv.continuous Complex.equivRealProdCLM.symm) ?m.1173
+has type
+  Continuous[?m.1124, _] (⇑Complex.equivRealProdCLM.symm ∘ ?m.1127)
+but is expected to have type
+  Continuous fun v => { re := (↑v).ofLp 0, im := (↑v).ofLp 1 }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FCollarLiftR45.lean:125:4: error: unsolved goals
+case fst
+N : Type
+inst✝ : TopologicalSpace N
+Q : LevelTree
+F : RepairedFramedTower N Q
+CF : ClosedFrameLeafR45 F
+x : ↑(ThreadingContract.OpenCollar Q F.base.cut)
+hlt : ‖↑(↑x).1‖ < outerRadius (rootKinks Q)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 5) := (ActualExplicitSeam.smoothStage Q 5).charts
+R : ℝ := outerRadius (rootKinks Q)
+m : ℝ := min (min (‖↑(↑x).1‖ - F.base.cut) (R - ‖↑(↑x).1‖)) (normalRadius - ‖↑(↑x).2‖)
+δ : ℝ := 1 / 2 * m
+h1 : 0 < ‖↑(↑x).1‖ - F.base.cut
+h2 : 0 < R - ‖↑(↑x).1‖
+h3 : 0 < normalRadius - ‖↑(↑x).2‖
+hm_pos : 0 < m
+hδ : 0 < δ
+hδ1 : δ < ‖↑(↑x).1‖ - F.base.cut
+hδ2 : δ < R - ‖↑(↑x).1‖
+hδ3 : δ < normalRadius - ‖↑(↑x).2‖
+z1 : E₄ → ℂ := fun v => ↑(↑x).1 + ↑δ * { re := v.ofLp 0, im := v.ofLp 1 }
+z2 : E₄ → ℂ := fun v => ↑(↑x).2 + ↑δ * { re := v.ofLp 2, im := v.ofLp 3 }
+hnorm_pair :
+  ∀ (v : ↑FourBall), ‖{ re := (↑v).ofLp 0, im := (↑v).ofLp 1 }‖ ≤ 1 ∧ ‖{ re := (↑v).ofLp 2, im := (↑v).ofLp 3 }‖ ≤ 1
+b : ↑FourBall → ↑(ClosedCollar Q CF.closedCut) := fun v => ⟨(⟨z1 ↑v, ⋯⟩, ⟨z2 ↑v, ⋯⟩), ⋯⟩
+hb_cont : Continuous b
+hb_inj : Injective b
+z0 : ↑FourBall := ⟨0, ⋯⟩
+⊢ δ = 0 ∨ { re := 0, im := 0 } = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FCollarLiftR45.lean:126:4: error: unsolved goals
+case snd
+N : Type
+inst✝ : TopologicalSpace N
+Q : LevelTree
+F : RepairedFramedTower N Q
+CF : ClosedFrameLeafR45 F
+x : ↑(ThreadingContract.OpenCollar Q F.base.cut)
+hlt : ‖↑(↑x).1‖ < outerRadius (rootKinks Q)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 5) := (ActualExplicitSeam.smoothStage Q 5).charts
+R : ℝ := outerRadius (rootKinks Q)
+m : ℝ := min (min (‖↑(↑x).1‖ - F.base.cut) (R - ‖↑(↑x).1‖)) (normalRadius - ‖↑(↑x).2‖)
+δ : ℝ := 1 / 2 * m
+h1 : 0 < ‖↑(↑x).1‖ - F.base.cut
+h2 : 0 < R - ‖↑(↑x).1‖
+h3 : 0 < normalRadius - ‖↑(↑x).2‖
+hm_pos : 0 < m
+hδ : 0 < δ
+hδ1 : δ < ‖↑(↑x).1‖ - F.base.cut
+hδ2 : δ < R - ‖↑(↑x).1‖
+hδ3 : δ < normalRadius - ‖↑(↑x).2‖
+z1 : E₄ → ℂ := fun v => ↑(↑x).1 + ↑δ * { re := v.ofLp 0, im := v.ofLp 1 }
+z2 : E₄ → ℂ := fun v => ↑(↑x).2 + ↑δ * { re := v.ofLp 2, im := v.ofLp 3 }
+hnorm_pair :
+  ∀ (v : ↑FourBall), ‖{ re := (↑v).ofLp 0, im := (↑v).ofLp 1 }‖ ≤ 1 ∧ ‖{ re := (↑v).ofLp 2, im := (↑v).ofLp 3 }‖ ≤ 1
+b : ↑FourBall → ↑(ClosedCollar Q CF.closedCut) := fun v => ⟨(⟨z1 ↑v, ⋯⟩, ⟨z2 ↑v, ⋯⟩), ⋯⟩
+hb_cont : Continuous b
+hb_inj : Injective b
+z0 : ↑FourBall := ⟨0, ⋯⟩
+⊢ δ = 0 ∨ { re := 0, im := 0 } = 0
+
+exit=1 killed=None peak_rss_kb=4888432 secs=13 run=010-R10FCollarLiftR45

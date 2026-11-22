@@ -1,0 +1,361 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:100:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (y, 0).1
+in the target expression
+  (y, 0) ∈ O_good
+
+E V W : Type
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : FiniteDimensional ℝ E
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : TopologicalSpace W
+inst✝¹ : T2Space W
+inst✝ : ChartedSpace E W
+γ : ℝ → W
+hγ_cont : Continuous[_, inst✝²] γ
+hγ_inj : Injective γ
+C : Set W
+hC : IsClosed[inst✝²] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+a b : ℝ
+ha0 : 0 < a
+hab : a < b
+hb1 : b ≤ 1
+e : OpenPartialHomeomorph W (ℝ × V)
+he_to : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × V) ∞ (↑e) e.source
+he_inv : ContMDiffOn 𝓘(ℝ, ℝ × V) 𝓘(ℝ, E) ∞ (↑e.symm) e.target
+hsrc : γ '' Icc a b ⊆ e.source
+hslice : ↑e '' (e.source ∩ range γ) = e.target ∩ univ ×ˢ {0}
+hmono : StrictMonoOn (fun t => (↑e (γ t)).1) (Icc a b)
+U : Set W
+hU : IsOpen[inst✝²] U
+hUcov : γ '' Icc 0 a ⊆ U
+hγaU : γ a ∈ U
+η : ℝ
+hη : η > 0
+hηU : ball a η ⊆ γ ⁻¹' U
+s_b : ℝ := a + min (η / 2) ((b - a) / 2)
+s_a : ℝ := (a + s_b) / 2
+hmin_pos : 0 < min (η / 2) ((b - a) / 2)
+has_a : a < s_a
+hsab : s_a < s_b
+hsbb : s_b < b
+hIcc_U : γ '' Icc a s_b ⊆ U
+g : ℝ → ℝ := fun t => (↑e (γ t)).1
+hsnd : ∀ t ∈ Icc a b, (↑e (γ t)).2 = 0
+he_eq : ∀ t ∈ Icc a b, ↑e (γ t) = (g t, 0)
+hg_cont : ContinuousOn g (Icc a b)
+K_prev : Set W := γ '' Icc 0 a
+hK_prev_closed : IsClosed[inst✝²] K_prev
+G_src : Set W := e.source ∩ Cᶜ ∩ K_prevᶜ
+hG_src_open : IsOpen[inst✝²] G_src
+O_good : Set (ℝ × V) := e.target ∩ ↑e.symm ⁻¹' G_src
+hO_good_open : IsOpen[instTopologicalSpaceProd] O_good
+hgood_pt : ∀ t ∈ Icc s_a b, (g t, 0) ∈ O_good
+hsub_sa_b : Icc s_a b ⊆ Icc a b
+hsub_sa_sb : Icc s_a s_b ⊆ Icc a b
+u₀ : ℝ := g s_a
+u₁ : ℝ := g s_b
+v₂ : ℝ := g b
+hu₀₁ : u₀ < u₁
+hu₁₂ : u₁ < v₂
+y : ℝ
+hy : (y, 0).1 ∈ Icc u₀ v₂
+t : ℝ
+ht : t ∈ Icc s_a b
+hgt : g t = (y, 0).1
+⊢ (y, 0) ∈ O_good
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:199:31: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ↑e' y = (x, w)
+
+case mp
+E V W : Type
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : FiniteDimensional ℝ E
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : TopologicalSpace W
+inst✝¹ : T2Space W
+inst✝ : ChartedSpace E W
+γ : ℝ → W
+hγ_cont : Continuous[_, inst✝²] γ
+hγ_inj : Injective γ
+C : Set W
+hC : IsClosed[inst✝²] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+a b : ℝ
+ha0 : 0 < a
+hab : a < b
+hb1 : b ≤ 1
+e : OpenPartialHomeomorph W (ℝ × V)
+he_to : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × V) ∞ (↑e) e.source
+he_inv : ContMDiffOn 𝓘(ℝ, ℝ × V) 𝓘(ℝ, E) ∞ (↑e.symm) e.target
+hsrc : γ '' Icc a b ⊆ e.source
+hslice : ↑e '' (e.source ∩ range γ) = e.target ∩ univ ×ˢ {0}
+U : Set W
+hU : IsOpen[inst✝²] U
+hUcov : γ '' Icc 0 a ⊆ U
+g : ℝ → ℝ := fun t => (↑e (γ t)).1
+hsnd : ∀ t ∈ Icc a b, (↑e (γ t)).2 = 0
+hg_cont : ContinuousOn g (Icc a b)
+hg_inj : InjOn g (Icc a b)
+hanti : StrictAntiOn g (Icc a b)
+R : (ℝ × V) ≃ₘ[ℝ] ℝ × V := negFstDiffeo V
+e' : OpenPartialHomeomorph W (ℝ × V) := e ≫ₕ R.toHomeomorph.toOpenPartialHomeomorph
+he'_src : e'.source = e.source
+he'_to : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × V) ∞ (↑e') e'.source
+he'_inv : ContMDiffOn 𝓘(ℝ, ℝ × V) 𝓘(ℝ, E) ∞ (↑e'.symm) e'.target
+x : ℝ
+w : V
+y : W
+right✝ : ↑e' y = (x, w)
+hys : y ∈ e'.source
+hyr : y ∈ range γ
+⊢ (x, w) ∈ e'.target ∩ univ ×ˢ {0}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:206:45: error: Type mismatch: After simplification, term
+  ht
+ has type
+  @Membership.mem (ℝ × V) (Set (ℝ × V)) instMembership e.target
+    ({ toFun := fun p => (-p.1, p.2), invFun := fun p => (-p.1, p.2), left_inv := ⋯, right_inv := ⋯,
+          contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }.symm
+      (x, w))
+but is expected to have type
+  @Membership.mem (ℝ × V) (Set (ℝ × V)) instMembership e.target
+    ({ toFun := fun p => (-p.1, p.2), invFun := fun p => (-p.1, p.2), left_inv := ⋯, right_inv := ⋯,
+        contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+      (x, w))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:231:4: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.of_equiv`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:256:47: error: mod_cast has type
+  N < N.succ
+but is expected to have type
+  ↑N < ?m.824
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:292:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ∘ ?g '' ?a
+in the target expression
+  γ '' Icc 0 (s (k + 1)) ⊆ ⇑Ψ '' ⇑Φ.toHomeomorph '' B₀
+
+E W : Type
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : TopologicalSpace W
+inst✝² : T2Space W
+inst✝¹ : ChartedSpace E W
+inst✝ : IsManifold 𝓘(ℝ, E) ∞ W
+γ : ℝ → W
+hγ : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ
+B₀ C : Set W
+hB₀ : IsOpen[inst✝³] B₀
+hγ0 : γ 0 ∈ B₀
+hC : IsClosed[inst✝³] C
+hC_disj : ∀ t ∈ Ioc 0 1, γ t ∉ C
+eqv : (ℝ × ⋯.complement) ≃L[ℝ] E := ⋯.equiv
+this✝ : FiniteDimensional ℝ (ℝ × ⋯.complement)
+this : FiniteDimensional ℝ ⋯.complement
+hγ_cont : Continuous[_, inst✝³] γ
+hγ_inj : Injective γ
+δ₀ : ℝ
+hδ₀ : δ₀ > 0
+hδ₀B : ball 0 δ₀ ⊆ γ ⁻¹' B₀
+ε : ℝ := min (1 / 2) (δ₀ / 2)
+hε_pos : 0 < ε
+hε_lt : ε < 1
+hε_B : γ '' Icc 0 ε ⊆ B₀
+hchart :
+  ∀ (t : ℝ),
+    ∃ Φ,
+      γ t ∈ Φ.source ∧
+        ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × ⋯.complement) ∞ (↑Φ) Φ.source ∧
+          ContMDiffOn 𝓘(ℝ, ℝ × ⋯.complement) 𝓘(ℝ, E) ∞ (↑Φ.symm) Φ.target ∧
+            ↑Φ '' (Φ.source ∩ range γ) = Φ.target ∩ range ↑𝓘(ℝ, ℝ) ×ˢ {0}
+Ucov : ℝ → Set ℝ := fun t => γ ⁻¹' ⋯.choose.source
+hUcov_open : ∀ (t : ℝ), IsOpen (Ucov t)
+hUcov_cov : Icc ε 1 ⊆ ⋃ t, Ucov t
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ Icc ε 1, ∃ i, ball x δ ⊆ Ucov i
+N : ℕ
+hN : (1 - ε) / δ < ↑N
+M : ℕ := N + 1
+hM_pos : 0 < ↑M
+hstep_pos : 0 < (1 - ε) / ↑M
+hstep_lt : (1 - ε) / ↑M < δ
+s : ℕ → ℝ := fun k => ε + ↑k * ((1 - ε) / ↑M)
+hs0 : s 0 = ε
+hsM : s M = 1
+k : ℕ
+ih : k ≤ M → ∃ Φ, EqOn (⇑Φ) id C ∧ EqOn (⇑Φ.symm) id C ∧ γ '' Icc 0 (s k) ⊆ ⇑Φ '' B₀
+hkM : k + 1 ≤ M
+Φ : W ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ W
+hΦfix : EqOn (⇑Φ) id C
+hΦsfix : EqOn (⇑Φ.symm) id C
+hΦcov : γ '' Icc 0 (s k) ⊆ ⇑Φ '' B₀
+hsk_pos : 0 < s k
+hsk_lt : s k < s (k + 1)
+hsk1_le : s (k + 1) ≤ 1
+hsk_mem : s k ∈ Icc ε 1
+t : ℝ
+ht : ball (s k) δ ⊆ Ucov t
+hspec :
+  γ t ∈ ⋯.choose.source ∧
+    ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ × ⋯.complement) ∞ ↑⋯.choose ⋯.choose.source ∧
+      ContMDiffOn 𝓘(ℝ, ℝ × ⋯.complement) 𝓘(ℝ, E) ∞ ↑⋯.choose.symm ⋯.choose.target ∧
+        ↑⋯.choose '' (⋯.choose.source ∩ range γ) = ⋯.choose.target ∩ range ↑𝓘(ℝ, ℝ) ×ˢ {0}
+hsrc : γ '' Icc (s k) (s (k + 1)) ⊆ ⋯.choose.source
+hslice : ↑⋯.choose '' (⋯.choose.source ∩ range γ) = ⋯.choose.target ∩ univ ×ˢ {0}
+Ψ : W ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ W
+hΨfix : EqOn (⇑Ψ) id C
+hΨsfix : EqOn (⇑Ψ.symm) id C
+hΨcov : γ '' Icc 0 (s (k + 1)) ⊆ ⇑Ψ '' ⇑Φ.toHomeomorph '' B₀
+⊢ γ '' Icc 0 (s (k + 1)) ⊆ ⇑(Φ.trans Ψ) '' B₀
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:311:16: error(lean.unknownIdentifier): Unknown constant `contDiff_piLp.mpr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:312:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:319:16: error(lean.unknownIdentifier): Unknown constant `contDiff_piLp.mpr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:320:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:327:33: error: unsolved goals
+case «0»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+t : ℝ
+⊢ 3 * t =
+    ({ toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+            invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+            right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+          !₂[t, 0, 0, 0]).ofLp
+      0
+
+case «1»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+t : ℝ
+⊢ t ^ 2 =
+    ({ toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+            invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+            right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+          !₂[t, 0, 0, 0]).ofLp
+      1
+
+case «2»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+t : ℝ
+⊢ 0 =
+    ({ toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+            invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+            right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+          !₂[t, 0, 0, 0]).ofLp
+      2
+
+case «3»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+t : ℝ
+⊢ 0 =
+    ({ toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+            invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+            right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+          !₂[t, 0, 0, 0]).ofLp
+      3
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:334:31: error: unsolved goals
+case «1»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+p q : ℝ × E3
+⊢ (p.2 + q.2).ofLp 0 = p.2.ofLp 0 + q.2.ofLp 0
+
+case «2»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+p q : ℝ × E3
+⊢ (p.2 + q.2).ofLp 1 = p.2.ofLp 1 + q.2.ofLp 1
+
+case «3»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+p q : ℝ × E3
+⊢ (p.2 + q.2).ofLp 2 = p.2.ofLp 2 + q.2.ofLp 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:335:32: error: unsolved goals
+case «1»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+c : ℝ
+p : ℝ × E3
+⊢ (c • p.2).ofLp 0 = c * p.2.ofLp 0
+
+case «2»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+c : ℝ
+p : ℝ × E3
+⊢ (c • p.2).ofLp 1 = c * p.2.ofLp 1
+
+case «3»
+γ₀ : ℝ → E₄ := fun t => !₂[t, 0, 0, 0]
+shear : E₄ ≃ₘ[ℝ] E₄ :=
+  { toFun := fun x => !₂[3 * x.ofLp 0, x.ofLp 1 + x.ofLp 0 ^ 2, x.ofLp 2, x.ofLp 3],
+    invFun := fun y => !₂[y.ofLp 0 / 3, y.ofLp 1 - (y.ofLp 0 / 3) ^ 2, y.ofLp 2, y.ofLp 3], left_inv := ⋯,
+    right_inv := ⋯, contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ }
+γ : ℝ → E₄ := fun t => !₂[3 * t, t ^ 2, 0, 0]
+hγ_eq : γ = ⇑shear ∘ γ₀
+E3 : Type := EuclideanSpace ℝ (Fin 3)
+c : ℝ
+p : ℝ × E3
+⊢ (c • p.2).ofLp 2 = c * p.2.ofLp 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FArcEngulfingR45.lean:341:4: error: Type mismatch
+  Continuous.comp (ContinuousLinearEquiv.continuous eqv) (Continuous.prodMk continuous_id continuous_const)
+has type
+  Continuous (⇑eqv ∘ fun x => (id x, ?m.3808))
+but is expected to have type
+  Continuous γ₀
+
+exit=1 killed=None peak_rss_kb=4938192 secs=19 run=050-R10FArcEngulfingR45

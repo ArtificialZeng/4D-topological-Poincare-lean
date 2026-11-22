@@ -1,0 +1,30 @@
+@Poincare4D.R10F.R44.row10Target_of_protected_engulfing_leaves_R44 : ∀ {N : Type} [inst : TopologicalSpace N]
+  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {hQ : Poincare4D.CoreCassonTarget.NoTerminalVertices Q}
+  (F : Poincare4D.R10F.Corrected.FramedTower N Q) (P : Poincare4D.R10F.R41.PlacementFamilyLeaf)
+  (U : Poincare4D.R10F.R42.ProtectedUpperChartLeaf P)
+  (J : Poincare4D.R10F.R41.FiniteBallIterationLeaf P (Poincare4D.R10F.R43.protectedEngulfing U) Q hQ)
+  (Charts : Poincare4D.R10F.R42.RegularReadLeaf J.selected),
+  have Bdry := ⋯;
+  have S₅₁ := Poincare4D.R10F.R41.sourceOfLeaves J Bdry ⋯;
+  ∀ (L : Poincare4D.R10F.R41.MarkedLiftLeaf F S₅₁) (O : Poincare4D.JointAssociation.OrderedAssociation S₅₁.source.tree)
+    (S : Poincare4D.R10F.R41.MarkedSiblingFamily O) (B : Poincare4D.R10F.R41.BranchChartFamily O S₅₁.source.defining)
+    (Fork : Poincare4D.R10F.R41.ForkExtensionFamily S B) (M : Poincare4D.R10F.MeetingChoice O S₅₁.source.defining)
+    (_Frontier : Poincare4D.R10F.R41.BranchBinding (Poincare4D.R10F.R41.geometry_of_siblings_and_forks Fork) M.meeting)
+    (Bind :
+      Poincare4D.R10F.R41.FullCollarBinding M.meeting
+        (Poincare4D.R10F.R41.placementOf (Poincare4D.R10F.R41.MarkedLiftLeaf.mark S₅₁ L) S₅₁.source
+          (Poincare4D.R10F.R41.MarkedLiftLeaf.lift S₅₁ L)))
+    (SphereSource : Poincare4D.R10F.R42.SphereSourceLeaf M.meeting.B ⋯),
+    Poincare4D.R10F.R42.SphereResidualOn M.meeting.B SphereSource.chart
+        (Poincare4D.R10F.R42.targetOnPlacement S₅₁.source ⋯ (Poincare4D.R10F.R41.MarkedLiftLeaf.mark S₅₁ L)
+          (Poincare4D.R10F.R41.MarkedLiftLeaf.lift S₅₁ L) M.meeting Bind ⋯) →
+      Poincare4D.R10F.R41.row10Target F hQ
+@Poincare4D.R10F.R44.RepairedBallControl.toIterationControl : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {hQ : Poincare4D.CoreCassonTarget.NoTerminalVertices Q} {P : Poincare4D.R10F.R41.PlacementFamilyLeaf}
+  {E : Poincare4D.R10F.R41.RelativeEngulfingLeaf P} (I : Poincare4D.R10F.R41.IterationData P E Q hQ),
+  Poincare4D.R10F.R44.RepairedBallControl I → Poincare4D.R10F.R41.IterationControl I
+Poincare4D.R10F.R44.unary_repairedFramedTower_nonvacuous : Nonempty
+  (Poincare4D.R10F.R44.RepairedFramedTower (↑(Poincare4D.PlacementContractR3.Stage Poincare4D.JointAssociation.unary 5))
+    Poincare4D.JointAssociation.unary)
+
+exit=0 killed=None peak_rss_kb=4810448 secs=20 run=001-LeadImport

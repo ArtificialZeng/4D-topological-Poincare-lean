@@ -1,0 +1,58 @@
+def Manifold.IsImmersion.{u, u_1, u_2, u_7, u_9, u_11, u_13} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      {E'' : Type u} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace 𝕜 E] →
+            [inst_3 : NormedAddCommGroup E''] →
+              [inst_4 : NormedSpace 𝕜 E''] →
+                {H : Type u_7} →
+                  [inst_5 : TopologicalSpace H] →
+                    {G : Type u_9} →
+                      [inst_6 : TopologicalSpace G] →
+                        ModelWithCorners 𝕜 E H →
+                          ModelWithCorners 𝕜 E'' G →
+                            {M : Type u_11} →
+                              [inst : TopologicalSpace M] →
+                                [ChartedSpace H M] →
+                                  {N : Type u_13} →
+                                    [inst : TopologicalSpace N] → [ChartedSpace G N] → WithTop ℕ∞ → (M → N) → Prop :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} {E''} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'']
+    [NormedSpace 𝕜 E''] {H} [TopologicalSpace H] {G} [TopologicalSpace G] I J {M} [TopologicalSpace M]
+    [ChartedSpace H M] {N} [TopologicalSpace N] [ChartedSpace G N] n f =>
+  ∃ F x x_1, Manifold.IsImmersionOfComplement F I J n f
+@Manifold.IsImmersion.complement : {𝕜 : Type u_2} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_3} →
+      {E'' : Type u_1} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : NormedSpace 𝕜 E] →
+            [inst_3 : NormedAddCommGroup E''] →
+              [inst_4 : NormedSpace 𝕜 E''] →
+                {H : Type u_4} →
+                  [inst_5 : TopologicalSpace H] →
+                    {G : Type u_5} →
+                      [inst_6 : TopologicalSpace G] →
+                        {I : ModelWithCorners 𝕜 E H} →
+                          {J : ModelWithCorners 𝕜 E'' G} →
+                            {M : Type u_6} →
+                              [inst_7 : TopologicalSpace M] →
+                                [inst_8 : ChartedSpace H M] →
+                                  {N : Type u_7} →
+                                    [inst_9 : TopologicalSpace N] →
+                                      [inst_10 : ChartedSpace G N] →
+                                        {n : WithTop ℕ∞} → {f : M → N} → Manifold.IsImmersion I J n f → Type u_1
+@Manifold.IsSmoothEmbedding.exists_contMDiffOn_slice_chart : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3}
+  [inst_3 : NormedAddCommGroup E'] [inst_4 : NormedSpace 𝕜 E'] {H : Type u_4} [inst_5 : TopologicalSpace H]
+  {G : Type u_5} [inst_6 : TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' G} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace G N] {n : WithTop ℕ∞} {f : M → N} [J.Boundaryless] (h : Manifold.IsSmoothEmbedding I J n f)
+  (x : M),
+  ∃ Φ,
+    f x ∈ Φ.source ∧
+      ContMDiffOn J (modelWithCornersSelf 𝕜 (E × ⋯.complement)) n (↑Φ) Φ.source ∧
+        ContMDiffOn (modelWithCornersSelf 𝕜 (E × ⋯.complement)) J n (↑Φ.symm) Φ.target ∧
+          ↑Φ '' (Φ.source ∩ Set.range f) = Φ.target ∩ Set.range ↑I ×ˢ {0}
+
+exit=0 killed=None peak_rss_kb=2421200 secs=5 run=045-InspectImm

@@ -1,0 +1,31 @@
+import DifferentialGeometry.Topology.Engulfing.NewmanTheorem
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
+import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfing
+import DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing
+import Poincare4D.FiniteKinkCoreGraph
+import Poincare4D.FiniteKinkCoreTower
+import Poincare4D.DumbbellBall
+import Lean
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mods := #[
+    `DifferentialGeometry.Topology.Engulfing.NewmanTheorem,
+    `DifferentialGeometry.Topology.Engulfing.EngulfingSequence,
+    `DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron,
+    `DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfing,
+    `DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing,
+    `Poincare4D.FiniteKinkCoreGraph,
+    `Poincare4D.FiniteKinkCoreTower,
+    `Poincare4D.DumbbellBall]
+  for m in mods do
+    let some idx := env.getModuleIdx? m | continue
+    let some data := env.header.moduleData[idx.toNat]? | continue
+    logInfo m!"=== {m} ==="
+    for n in data.constNames do
+      let s := n.toString
+      if !s.containsSubstr "._" && !s.containsSubstr "match_" && !s.containsSubstr "proof_" then
+        if let some ci := env.find? n then
+          logInfo m!"  {n} : {ci.type}"

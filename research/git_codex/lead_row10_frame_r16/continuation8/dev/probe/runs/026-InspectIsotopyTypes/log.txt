@@ -1,0 +1,87 @@
+@PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_fibers : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  (φ : PartialDiffeomorph (modelWithCornersSelf ℝ (ℝ × E)) (modelWithCornersSelf ℝ (ℝ × E)) (ℝ × E) (ℝ × E) ↑⊤),
+  (∀ z ∈ φ.source, (↑φ.toPartialEquiv z).1 = z.1) →
+    ∀ {a b : ℝ} {K : Set E},
+      IsCompact K →
+        Set.Icc a b ×ˢ K ⊆ φ.source →
+          ∀ {O : Set E},
+            IsOpen O →
+              ↑φ.toPartialEquiv '' Set.Icc a b ×ˢ K ⊆ Set.univ ×ˢ O →
+                ∃ V,
+                  IsOpen V ∧
+                    K ⊆ V ∧
+                      Set.Icc a b ×ˢ V ⊆ φ.source ∧
+                        ∃ Φ,
+                          (ContDiff ℝ ↑⊤ fun z => (Φ z.1) z.2) ∧
+                            (ContDiff ℝ ↑⊤ fun z => (Φ z.1).symm z.2) ∧
+                              Φ a = Diffeomorph.refl (modelWithCornersSelf ℝ E) E ↑⊤ ∧
+                                (∀ t ∈ Set.Icc a b,
+                                    ∀ x ∈ V, (Φ t) (↑φ.toPartialEquiv (a, x)).2 = (↑φ.toPartialEquiv (t, x)).2) ∧
+                                  ∃ S,
+                                    IsCompact S ∧
+                                      S ⊆ O ∧ ∀ (t : ℝ), Set.EqOn (⇑(Φ t)) id Sᶜ ∧ Set.EqOn (⇑(Φ t).symm) id Sᶜ
+@Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] {O : Set V},
+  IsOpen O →
+    ∀ {U C : Set (ℝ × V)},
+      IsOpen U →
+        IsCompact C →
+          C ⊆ U ∩ Set.univ ×ˢ O →
+            ∀ {W : ℝ × V → V},
+              ContDiffOn ℝ (↑⊤) W U →
+                ∀ {P : Type u_2} {γ : P → ℝ → V} {c d : P → ℝ} (a : ℝ),
+                  (∀ (p : P), ContinuousOn (γ p) (Set.Icc (c p) (d p))) →
+                    (∀ (p : P), ∀ t ∈ Set.Ico (c p) (d p), HasDerivWithinAt (γ p) (W (t, γ p t)) (Set.Ici t) t) →
+                      (∀ (p : P), ∀ t ∈ Set.Icc (c p) (d p), (t, γ p t) ∈ C) →
+                        ∃ Φ,
+                          (ContDiff ℝ ↑⊤ fun q => (Φ q.1) q.2) ∧
+                            (ContDiff ℝ ↑⊤ fun q => (Φ q.1).symm q.2) ∧
+                              Φ a = Diffeomorph.refl (modelWithCornersSelf ℝ V) V ↑⊤ ∧
+                                (∀ (p : P), ∀ t ∈ Set.Icc (c p) (d p), (Φ t) ((Φ (c p)).symm (γ p (c p))) = γ p t) ∧
+                                  ∃ K,
+                                    IsCompact K ∧
+                                      K ⊆ O ∧ ∀ (t : ℝ), Set.EqOn (⇑(Φ t)) id Kᶜ ∧ Set.EqOn (⇑(Φ t).symm) id Kᶜ
+@Diffeomorph.exists_extension_of_isCompact : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {F : Type u_5}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F] {G : Type u_6} [inst_8 : TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {P : Type u_7} [inst_9 : TopologicalSpace P] [inst_10 : ChartedSpace G P]
+  {n : WithTop ℕ∞} {U : TopologicalSpace.Opens M} [T2Space M] (e : P → Diffeomorph I I (↥U) (↥U) n),
+  (ContMDiff (J.prod I) I n fun z => (e z.1) z.2) →
+    (ContMDiff (J.prod I) I n fun z => (e z.1).symm z.2) →
+      ∀ {K : Set ↥U},
+        IsCompact K →
+          (∀ (p : P), ∀ x ∉ K, (e p) x = x) →
+            ∃ Φ,
+              (ContMDiff (J.prod I) I n fun z => (Φ z.1) z.2) ∧
+                (ContMDiff (J.prod I) I n fun z => (Φ z.1).symm z.2) ∧
+                  (∀ (p : P) (x : ↥U), (Φ p) ↑x = ↑((e p) x)) ∧
+                    (∀ (p : P) (x : ↥U), (Φ p).symm ↑x = ↑((e p).symm x)) ∧
+                      ∀ (p : P),
+                        Set.EqOn (⇑(Φ p)) id (Subtype.val '' K)ᶜ ∧ Set.EqOn (⇑(Φ p).symm) id (Subtype.val '' K)ᶜ
+@DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_chart_family : ∀ {E : Type u_1} {F : Type u_2}
+  {P : Type u_3} {H : Type u_4} {M : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P]
+  [inst_6 : TopologicalSpace H] [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H M] {I : ModelWithCorners ℝ F H}
+  [T2Space M] (e : OpenPartialHomeomorph M E),
+  e.target = Set.univ →
+    ContMDiffOn I (modelWithCornersSelf ℝ E) (↑⊤) (↑e) e.source →
+      ContMDiffOn (modelWithCornersSelf ℝ E) I (↑⊤) (↑e.symm) e.target →
+        ∀ (D : P → Diffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) E E ↑⊤),
+          (ContDiff ℝ ↑⊤ fun q => (D q.1) q.2) →
+            (ContDiff ℝ ↑⊤ fun q => (D q.1).symm q.2) →
+              ∀ {K : Set E},
+                IsCompact K →
+                  (∀ (p : P), ∀ z ∉ K, (D p) z = z ∧ (D p).symm z = z) →
+                    ∃ J,
+                      (ContMDiff ((modelWithCornersSelf ℝ P).prod I) I ↑⊤ fun q => (J q.1) q.2) ∧
+                        (ContMDiff ((modelWithCornersSelf ℝ P).prod I) I ↑⊤ fun q => (J q.1).symm q.2) ∧
+                          (∀ (p : P) (x : M),
+                              (J p) x = DifferentialGeometry.Topology.Manifold.extendChartById e (⇑(D p)) x ∧
+                                (J p).symm x =
+                                  DifferentialGeometry.Topology.Manifold.extendChartById e (⇑(D p).symm) x) ∧
+                            IsCompact (↑e.symm '' K) ∧
+                              ↑e.symm '' K ⊆ e.source ∧ ∀ (p : P), ∀ x ∉ ↑e.symm '' K, (J p) x = x ∧ (J p).symm x = x
+
+exit=0 killed=None peak_rss_kb=2767232 secs=6 run=026-InspectIsotopyTypes

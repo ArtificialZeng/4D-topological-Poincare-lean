@@ -1,0 +1,47 @@
+structure Manifold.IsSmoothEmbedding.{u_1, u_2, u_4, u_6, u_8, u_10, u_12} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E₁ : Type u_2} {E₃ : Type u_4} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃]
+  {H : Type u_6} {G : Type u_8} [TopologicalSpace H] [TopologicalSpace G] (I : ModelWithCorners 𝕜 E₁ H)
+  (J : ModelWithCorners 𝕜 E₃ G) {M : Type u_10} {N : Type u_12} [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace G N] (n : WithTop ℕ∞) (f : M → N) : Prop
+number of parameters: 22
+fields:
+  Manifold.IsSmoothEmbedding.isImmersion : Manifold.IsImmersion I J n f
+  Manifold.IsSmoothEmbedding.isEmbedding : Topology.IsEmbedding f
+constructor:
+  Manifold.IsSmoothEmbedding.mk.{u_1, u_2, u_4, u_6, u_8, u_10, u_12} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+    {E₁ : Type u_2} {E₃ : Type u_4} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₃]
+    [NormedSpace 𝕜 E₃] {H : Type u_6} {G : Type u_8} [TopologicalSpace H] [TopologicalSpace G]
+    {I : ModelWithCorners 𝕜 E₁ H} {J : ModelWithCorners 𝕜 E₃ G} {M : Type u_10} {N : Type u_12} [TopologicalSpace M]
+    [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] {n : WithTop ℕ∞} {f : M → N}
+    (isImmersion : Manifold.IsImmersion I J n f) (isEmbedding : Topology.IsEmbedding f) :
+    Manifold.IsSmoothEmbedding I J n f
+@Manifold.IsSmoothEmbedding.exists_contMDiffOn_slice_chart : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3}
+  [inst_3 : NormedAddCommGroup E'] [inst_4 : NormedSpace 𝕜 E'] {H : Type u_4} [inst_5 : TopologicalSpace H]
+  {G : Type u_5} [inst_6 : TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' G} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace G N] {n : WithTop ℕ∞} {f : M → N} [J.Boundaryless] (h : Manifold.IsSmoothEmbedding I J n f)
+  (x : M),
+  ∃ Φ,
+    f x ∈ Φ.source ∧
+      ContMDiffOn J (modelWithCornersSelf 𝕜 (E × ⋯.complement)) n (↑Φ) Φ.source ∧
+        ContMDiffOn (modelWithCornersSelf 𝕜 (E × ⋯.complement)) J n (↑Φ.symm) Φ.target ∧
+          ↑Φ '' (Φ.source ∩ Set.range f) = Φ.target ∩ Set.range ↑I ×ˢ {0}
+@DifferentialGeometry.Manifold.interiorAtlasDiffeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            {M : Type u_4} →
+              [inst_3 : TopologicalSpace H] →
+                [inst_4 : TopologicalSpace M] →
+                  [inst_5 : ChartedSpace H M] →
+                    (I : ModelWithCorners 𝕜 E H) →
+                      (n : WithTop ℕ∞) →
+                        [inst_6 : IsManifold I n M] →
+                          [inst_7 : BoundarylessManifold I M] →
+                            have x := DifferentialGeometry.Manifold.interiorChartedSpace I n;
+                            Diffeomorph I (modelWithCornersSelf 𝕜 E) M M n
+
+exit=0 killed=None peak_rss_kb=2519168 secs=7 run=034-InspectSliceType

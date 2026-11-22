@@ -1,0 +1,75 @@
+DifferentialGeometry.Topology.Engulfing.relative_newman_at : ∀ (M : Type u_1) [inst : MetricSpace M] (n p q : ℕ),
+  DifferentialGeometry.Topology.Engulfing.relativeNewmanAt M n p q
+@DifferentialGeometry.Topology.Engulfing.exists_protected_chart_polyhedron_engulfing : ∀ {M : Type u_1}
+  [inst : MetricSpace M] {n p : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] {C U : Set M},
+  IsClosed C →
+    IsOpen U →
+      C ⊆ U →
+        p + 3 ≤ n →
+          DifferentialGeometry.Topology.Engulfing.NewmanConnectivity (↑Cᶜ) (Subtype.val ⁻¹' U) p →
+            DifferentialGeometry.Topology.Engulfing.relativeNewmanAt (↑Cᶜ) n p (p + 1) →
+              ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),
+                K.faces.Finite →
+                  (∀ s ∈ K.faces, s.card ≤ p + 1) →
+                    ∀ {j : EuclideanSpace ℝ (Fin n) → M},
+                      Topology.IsOpenEmbedding j →
+                        ∃ H, (∀ x ∈ C, H x = x) ∧ j '' K.space ⊆ ⇑H '' U ∧ IsCompact (closure {x | H x ≠ x})
+@DifferentialGeometry.Topology.Engulfing.exists_protected_engulfing_of_complement : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] {C U Y : Set M},
+  IsClosed C →
+    C ⊆ U →
+      ∀ (e : ↑Cᶜ ≃ₜ ↑Cᶜ),
+        IsCompact (closure {x | e x ≠ x}) →
+          Subtype.val ⁻¹' Y ⊆ ⇑e '' Subtype.val ⁻¹' U →
+            ∃ H, (∀ x ∈ C, H x = x) ∧ Y ⊆ ⇑H '' U ∧ IsCompact (closure {x | H x ≠ x})
+@DifferentialGeometry.Topology.Engulfing.exists_engulfing_of_finite_steps_supported : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] {U W : Set X},
+  IsOpen U →
+    ∀ (A : ℕ → Set X),
+      Monotone A →
+        A 0 ⊆ U →
+          ∀ (N : ℕ),
+            (∀ i < N,
+                ∀ (V : Set X),
+                  IsOpen V →
+                    A i ⊆ V →
+                      ∃ H,
+                        (∀ x ∉ W, H x = x) ∧
+                          (∀ x ∈ A i, H x = x) ∧ A (i + 1) ⊆ ⇑H '' V ∧ IsCompact (closure {x | H x ≠ x})) →
+              ∃ H, (∀ x ∉ W, H x = x) ∧ (∀ x ∈ A 0, H x = x) ∧ A N ⊆ ⇑H '' U ∧ IsCompact (closure {x | H x ≠ x})
+@DifferentialGeometry.Topology.Engulfing.SimplexSplit.exists_simplex_engulfing_in_partial_chart : ∀ {E : Type u_1}
+  {M : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace M] [T2Space M] {ι : Type u_3} [inst_5 : Fintype ι] [inst_6 : DecidableEq ι] [Nonempty ι]
+  (s : DifferentialGeometry.Topology.Engulfing.SimplexSplit ι) (v : ι → E),
+  AffineIndependent ℝ v →
+    ∀ (e : OpenPartialHomeomorph M E) {J : Set ↑s.base},
+      IsClosed J →
+        ∀ {U A : Set M} {W : Set E},
+          IsOpen U →
+            IsOpen W →
+              IsClosed A →
+                A ⊆ U →
+                  Bornology.IsBounded W →
+                    closure W ⊆ e.target →
+                      (convexHull ℝ) (Set.range v) ⊆ e.target →
+                        (∀ i ∈ s.right, ↑e.symm '' DifferentialGeometry.Topology.Engulfing.simplexFacet v i ⊆ U) →
+                          (∀ z ∈ J, ∀ t ∈ Set.Icc (s.lower ↑↑z) (s.upper ↑↑z), ↑e.symm (s.prismPoint v (↑z) t) ∈ U) →
+                            (∀ z ∉ J, ∀ t ∈ Set.Ioc (s.lower ↑↑z) (s.upper ↑↑z), s.prismPoint v (↑z) t ∈ W) →
+                              (∀ z ∉ J,
+                                  ∀ t ∈ Set.Ioc (s.lower ↑↑z) (s.upper ↑↑z), ↑e.symm (s.prismPoint v (↑z) t) ∉ A) →
+                                ∃ H,
+                                  (∀ x ∉ ↑e.symm '' W, H x = x) ∧
+                                    (∀ x ∈ A, H x = x) ∧
+                                      A ∪ ↑e.symm '' (convexHull ℝ) (Set.range v) ⊆ ⇑H '' U ∧
+                                        IsCompact (closure {x | H x ≠ x})
+@Poincare4D.FiniteKinkCoreGraph.strongDeformationRetractGraph : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    DifferentialGeometry.Topology.Homotopy.StrongDeformationRetract (Poincare4D.FiniteKinkCoreGraph.graphSet sign)
+@Poincare4D.FiniteKinkCoreGraph.graphSet : {n : ℕ} →
+  (sign : Fin n → Bool) → Set ↑(Poincare4D.FiniteKinkCoreGraph.CoreImage sign)
+Poincare4D.FiniteKinkCoreTower.strongDeformationRetractTerminal : (d : Poincare4D.ActualKinkLoop.CoreData) →
+  (n : ℕ) →
+    DifferentialGeometry.Topology.Homotopy.StrongDeformationRetract
+      (Set.range ⇑(Poincare4D.FiniteKinkCoreTower.stage d n).terminal)
+
+exit=0 killed=None peak_rss_kb=3251472 secs=5 run=023-InspectEngulfingTypes
