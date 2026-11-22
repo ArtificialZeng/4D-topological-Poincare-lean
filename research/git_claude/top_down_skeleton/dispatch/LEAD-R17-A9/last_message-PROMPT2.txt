@@ -1,0 +1,32 @@
+Waiting for the build of `A9ZProfilesR2`, `A9ZLocalArcMath`, `A9ZConeMath`, and `A9ZLocalArcRank` to finish.
+Waiting for `A9ZConeMath`, `A9ZLocalArcRank`, and `A9ZCollarCoreDef` builds to finish.
+Waiting for `A9ZLocalArcRank`, `A9ZCollarCoreDef`, and `A9ZCollarCyl` builds to finish.
+Waiting for `A9ZCollarCoreDef` and `A9ZCollarCyl` builds to finish.
+Waiting for `A9ZCollarCoreDef`, `A9ZCollarCyl`, and `A9ZFirstHalf` builds to finish.
+Waiting for `A9ZCollarCoreDef`, `A9ZCollarCyl`, and `A9ZFirstHalf` builds to finish.
+Waiting for `A9ZCollarCyl` and `A9ZFirstHalf` builds to finish.
+Waiting for the sequential probe and build task (`task-1075`) on `A9ZCollarTrack` through `A9ZAudit` to report back.
+Waiting for `task-1127` (sequential probe and build of `A9ZCollarFullTrack` through `A9ZAudit`) to complete.
+Waiting for `task-1135` (`A9ZCollarFullTrack` through `A9ZAudit`) to complete or report the next diagnostic.
+Waiting for `task-1142` (`A9ZCollarCore` through `A9ZAudit`) to report back.
+Waiting for `task-1154` (`A9ZCollarCore` through `A9ZAudit`) to complete or report the next diagnostic.
+Waiting for axiom check probe (`task-1161`) to finish.
+NOT DONE — open leaves: 2 → 2
+
+negative pin: inhabitant: no
+positive pin: inhabitant: no
+
+- **T0**: PROVED (`Poincare4D.A9Y.Row3GeometryR32.mono`, `A9ZSupportMono-001.json`) and DONE ([SUPPORT.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/SUPPORT.md)): nothing downstream in R3.2 (`A9XStatementsR32.lean`), R3, or R3.1 (`lead_row34_contract_r3`) constrains `B`, nor uses `core_track_fixed` or `core_track_stationary`.
+- **T1**: NOT BUILT (`Poincare4D.A9Y.negativePinnedGeometryR2`). Unified derived support `joinSupportR2` (`A9ZSupportR2-001.json`), smooth collar profiles, analytic rank/injectivity lemmas, and the full proper track and core (`collarTrack`, `collarCore`, `collarTrack_proper`, `collarCore_proper`, `collarTrack_zero`, `collarTrack_one`, `collarTrack_fixed`) are PROVED across 12 exit-0 modules (`A9ZSupportMono`..`A9ZCollarCore`, all ≤ 300 lines, axioms `[propext, Classical.choice, Quot.sound]`).
+- **T2**: NOT BUILT (`Poincare4D.A9Y.positivePinnedGeometryR2`). The same unified smooth collar construction handles both kink signs in `standardCharts Plane` without source recharting; all 10 remaining zero-sorry ≤ 300-line modules (`A9ZCollarSeam` through `A9ZAudit`) are preserved in `c2/dev/unbuilt/` while keeping `c2/source/` clean (12/12 exit 0, SHA-256 matched).
+- **T3**: NOT WRITTEN (`GENERAL.md` omitted per brief since T1 and T2 are not yet built).
+
+Remaining gate-root statements:
+- `Poincare4D.A9Y.negativePinnedGeometryR2 : Row3GeometryR32 negativeUnaryTower negativePinnedR2.smoothStage joinSupportR2`
+- `Poincare4D.A9Y.positivePinnedGeometryR2 : Row3GeometryR32 unaryTower positivePinnedR2.smoothStage joinSupportR2`
+
+Lead decisions needed:
+1. Adopt the 12 built modules (`A9ZSupportMono`..`A9ZCollarCore`) and the uniform support `joinSupportR2 = {z | outerRadius (childCount Q 1 a) ≤ ‖z‖}` (no downstream constraint on `B`).
+2. Dispatch a short continuation to copy the 10 zero-sorry tail modules from `c2/dev/unbuilt/`, fix the 5 one-line tactics logged for `A9ZCollarSeam`, build through `A9ZAudit`, and write `GENERAL.md`.
+
+Handoff: [HANDOFF.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/HANDOFF.md) (path: `/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/HANDOFF.md`)
