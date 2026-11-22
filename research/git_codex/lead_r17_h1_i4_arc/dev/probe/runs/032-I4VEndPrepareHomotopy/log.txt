@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VEndPrepareHomotopy.lean:123:6: error: Type mismatch: After simplification, term
+  hrsub htr
+ has type
+  t ∈ {x | m.homeo (seedTrace B' x) = C.axis (3 * C.ε + (1 - x))}
+but is expected to have type
+  m.homeo (seedTrace B' t) = C.axis (3 * C.ε + (1 - t))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VEndPrepareHomotopy.lean:127:30: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+B : Seed N A
+C : TargetCollar N A
+ms : List (ChartMove A)
+hTip : (composite ms) B.tip = C.axis (3 * C.ε)
+B' : Seed N A := B.afterMoves ms
+hTip' : B'.tip = C.axis (3 * C.ε)
+m : ChartMove A
+hmTip : m.homeo B'.tip = C.axis (3 * C.ε)
+hmNear : ∀ᶠ (t : ℝ) in 𝓝 1, m.homeo (seedTrace B' t) = targetEndTrace C t
+H : C(↑I × ↑(Dom N A), ↑(Dom N A))
+hH0 : ∀ (w : ↑(Dom N A)), H (0, w) = w
+hH1 : ∀ (w : ↑(Dom N A)), ↑(H (1, w)) = m.homeo ↑w
+hHsrc : ∀ (u : ↑I), H (u, requestSourceDom N A) = requestSourceDom N A
+hHtip : ∀ (u : ↑I), H (u, seedTipDom N A B') = seedTipDom N A B'
+r : ℝ
+hr : r > 0
+hrsub : ball 1 r ⊆ {x | (fun t => m.homeo (seedTrace B' t) = targetEndTrace C t) x}
+b : ℝ := min (r / 2) 1
+D : Prepared N A C :=
+  { seed := B'.afterMoves [m], tip := hmTip, b := b, d := 1, b_pos := ⋯, b_le := ⋯, d_pos := ⋯, straight := ⋯ }
+t : ↑I
+⊢ (seedPathDom N A B') t = (seedPathDom N A (B.afterMoves ms)) t
+
+exit=1 killed=None peak_rss_kb=4442688 secs=39 run=032-I4VEndPrepareHomotopy

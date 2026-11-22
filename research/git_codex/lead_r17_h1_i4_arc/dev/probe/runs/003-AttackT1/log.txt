@@ -1,0 +1,189 @@
+def Poincare4D.H1.band : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] → {U : Opens P} → OriginalRealization U → ℕ → ℕ → Set ↑(W U) :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} R a b =>
+  {x | R.inputs.level a < R.function x ∧ R.function x < R.inputs.level b}
+structure Poincare4D.H1.NeatFrontier {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] (U : Opens P)
+  (A : Set ↑(W U)) : Type
+number of parameters: 5
+fields:
+  Poincare4D.H1.NeatFrontier.ρ : ↑(W U) → ℝ
+  Poincare4D.H1.NeatFrontier.c : ℝ
+  Poincare4D.H1.NeatFrontier.smooth : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ self.ρ
+  Poincare4D.H1.NeatFrontier.eq : A = {x | self.c ≤ self.ρ x}
+  Poincare4D.H1.NeatFrontier.regular : ∀ (x : ↑(W U)), self.ρ x = self.c → ¬Morse.IsCriticalPointAt nativeModel self.ρ x
+  Poincare4D.H1.NeatFrontier.bottom_regular : ∀ (p : P),
+      self.ρ ((bottom ↑U) p) = self.c → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => self.ρ ((bottom ↑U) q)) p
+  Poincare4D.H1.NeatFrontier.top_regular : ∀ (u : ↥U),
+      self.ρ ((top ↑U) u) = self.c → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => self.ρ ((top ↑U) q)) u
+constructor:
+  Poincare4D.H1.NeatFrontier.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U : Opens P}
+    {A : Set ↑(W U)} (ρ : ↑(W U) → ℝ) (c : ℝ) (smooth : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ) (eq : A = {x | c ≤ ρ x})
+    (regular : ∀ (x : ↑(W U)), ρ x = c → ¬Morse.IsCriticalPointAt nativeModel ρ x)
+    (bottom_regular :
+      ∀ (p : P), ρ ((bottom ↑U) p) = c → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ ((bottom ↑U) q)) p)
+    (top_regular :
+      ∀ (u : ↥U), ρ ((top ↑U) u) = c → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ ((top ↑U) q)) u) :
+    NeatFrontier U A
+def Poincare4D.H1.Handle.coreSide : {P : Type} →
+  [inst : TopologicalSpace P] → {U : Opens P} → Set ↑(W U) → Mode → Set ↑(W U) :=
+fun {P} [TopologicalSpace P] {U} X x =>
+  match x with
+  | Mode.attach => Xᶜ
+  | Mode.subtract => interior X
+def Poincare4D.H1.Handle.CoreStratum : {P : Type} →
+  [inst : TopologicalSpace P] → {U : Opens P} → Placement → {k : ℕ} → (Handle.Disk k → ↑(W U)) → Prop :=
+fun {P} [TopologicalSpace P] {U} p {k} core =>
+  match p with
+  | Placement.interior => core '' coreDom p k ⊆ interiorStratum U
+  | Placement.half s => core '' coreDom p k ⊆ sideSet U s
+  | Placement.mixed s => core '' (coreDom p k \ coreFace p k) ⊆ interiorStratum U ∧ core '' coreFace p k ⊆ sideSet U s
+@handleNeatTargetR2_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (mode : Mode), handleNeatTargetR2 U mode
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:37:60: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:38:60: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:45:36: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:45:67: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:47:10: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b₂ : ℕ
+K : Set ↑(W U)
+hK : IsCompact K
+hKB : K ⊆ band R m b₂
+hne : K.Nonempty
+x_min : ↑(W U)
+hx_min : x_min ∈ K
+hmin : IsMinOn ?m.71 K x_min
+x_max : ↑(W U)
+hx_max : x_max ∈ K
+hmax : IsMaxOn ?m.96 K x_max
+hlo : R.inputs.level m < R.function x_min
+hhi : R.function x_max < R.inputs.level b₂
+a : ℝ := (R.inputs.level m + R.function x_min) / 2
+b : ℝ := (R.function x_max + R.inputs.level b₂) / 2
+O : Set ↑(W U) := {x | a < R.function x ∧ R.function x < b}
+hO : IsOpen[instTopologicalSpaceSubtype] O
+x : ↑(W U)
+hx : x ∈ K
+a✝ : R.function x ≤ a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:47:38: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b₂ : ℕ
+K : Set ↑(W U)
+hK : IsCompact K
+hKB : K ⊆ band R m b₂
+hne : K.Nonempty
+x_min : ↑(W U)
+hx_min : x_min ∈ K
+hmin : IsMinOn ?m.71 K x_min
+x_max : ↑(W U)
+hx_max : x_max ∈ K
+hmax : IsMaxOn ?m.96 K x_max
+hlo : R.inputs.level m < R.function x_min
+hhi : R.function x_max < R.inputs.level b₂
+a : ℝ := (R.inputs.level m + R.function x_min) / 2
+b : ℝ := (R.function x_max + R.inputs.level b₂) / 2
+O : Set ↑(W U) := {x | a < R.function x ∧ R.function x < b}
+hO : IsOpen[instTopologicalSpaceSubtype] O
+x : ↑(W U)
+hx : x ∈ K
+a✝ : b ≤ R.function x
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:50:41: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:50:74: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.continuous`, so it is not possible to project the field `continuous` from an expression
+  R
+of type `OriginalRealization U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:51:49: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b₂ : ℕ
+K : Set ↑(W U)
+hK : IsCompact K
+hKB : K ⊆ band R m b₂
+hne : K.Nonempty
+x_min : ↑(W U)
+hx_min : x_min ∈ K
+hmin : IsMinOn ?m.71 K x_min
+x_max : ↑(W U)
+hx_max : x_max ∈ K
+hmax : IsMaxOn ?m.96 K x_max
+hlo : R.inputs.level m < R.function x_min
+hhi : R.function x_max < R.inputs.level b₂
+a : ℝ := (R.inputs.level m + R.function x_min) / 2
+b : ℝ := (R.function x_max + R.inputs.level b₂) / 2
+O : Set ↑(W U) := {x | a < R.function x ∧ R.function x < b}
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hKO : K ⊆ O
+hcl : closure[instTopologicalSpaceSubtype] O ⊆ {x | a ≤ R.function x ∧ R.function x ≤ b}
+x : ↑(W U)
+hx : x ∈ {x | a ≤ R.function x ∧ R.function x ≤ b}
+a✝ : R.function x ≤ R.inputs.level m
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:51:74: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b₂ : ℕ
+K : Set ↑(W U)
+hK : IsCompact K
+hKB : K ⊆ band R m b₂
+hne : K.Nonempty
+x_min : ↑(W U)
+hx_min : x_min ∈ K
+hmin : IsMinOn ?m.71 K x_min
+x_max : ↑(W U)
+hx_max : x_max ∈ K
+hmax : IsMaxOn ?m.96 K x_max
+hlo : R.inputs.level m < R.function x_min
+hhi : R.function x_max < R.inputs.level b₂
+a : ℝ := (R.inputs.level m + R.function x_min) / 2
+b : ℝ := (R.function x_max + R.inputs.level b₂) / 2
+O : Set ↑(W U) := {x | a < R.function x ∧ R.function x < b}
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hKO : K ⊆ O
+hcl : closure[instTopologicalSpaceSubtype] O ⊆ {x | a ≤ R.function x ∧ R.function x ≤ b}
+x : ↑(W U)
+hx : x ∈ {x | a ≤ R.function x ∧ R.function x ≤ b}
+a✝ : R.inputs.level b₂ ≤ R.function x
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:57:8: warning: declaration uses `sorry`
+
+exit=1 killed=None peak_rss_kb=4418080 secs=9 run=003-AttackT1
