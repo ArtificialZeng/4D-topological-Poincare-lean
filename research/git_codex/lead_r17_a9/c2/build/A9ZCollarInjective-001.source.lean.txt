@@ -51,29 +51,32 @@ theorem collarCylRaw_strict_inj {u₁ u₂ τ₁ τ₂ : unitInterval}
               P.collarCylRaw_eq_outside 1 ub tb (by linarith [P.η_cone_le])] at he
             have hbo := P.conePiece_eq_outsidePiece false zero_le_one le_rfl ub.2.1 ub.2.2 ⟨by linarith [P.η_cone_le], tb.2.2⟩
               (by simp only [jTau, Bool.false_eq_true, ite_false, sub_zero]; rw [abs_lt]; constructor <;> linarith)
+            change P.conePiece false 1 ua.val ta.val _ _ _ _ _ = P.outsidePiece 1 ub.val tb.val _ _ _ _ _ at he
             rw [← hbo] at he
             obtain ⟨_, ht⟩ := P.collarCyl_cone_same false hua hub _ _ he
-            linarith [ta.2.1]
+            simp at ht; exfalso; linarith [ta.2.1, htb]
           · exfalso; apply P.collarCyl_cone_ne_away false hua hub (by simp [jSide, jTau, ta.2.1]) (by simp [jSide, jTau, haF]) ?_ he
             rcases le_or_gt tb.val (1 / 2) with h | h
             · left; exact ⟨not_lt.mp hbF, by have := not_lt.mp hbT; rw [abs_of_nonpos (by linarith)] at this; linarith⟩
             · right; exact ⟨by have := not_lt.mp hbT; rw [abs_of_pos (by linarith)] at this; linarith, not_lt.mp hbF2⟩
     · by_cases haL : ta.val ≤ 1 / 2 - P.D₀
-      · have h_to_loc : ∀ (u t : unitInterval), P.D₀ < t.val → t.val ≤ 1 / 2 - P.D₀ →
-            P.collarCylRaw 1 u t = P.localPiece 1 u.val t.val zero_le_one le_rfl u.2.1 u.2.2 ⟨t.2.1, by linarith [P.D₀_pos]⟩ := fun u t h1 h2 => by
+      · have h_to_loc : ∀ (u t : unitInterval) (_h1 : P.D₀ < t.val) (h2 : t.val ≤ 1 / 2 - P.D₀),
+            P.collarCylRaw 1 u t = P.localPiece 1 u.val t.val zero_le_one le_rfl u.2.1 u.2.2 ⟨t.2.1, by linarith [P.D₀_pos, h2]⟩ := fun u t h1 h2 => by
           rcases lt_or_ge t.val (P.η_cone / 2) with hc1 | hc1
           · rw [P.collarCylRaw_eq_cone_false 1 u t (by linarith [P.η_cone_pos])]
             exact P.conePiece_eq_localPiece false zero_le_one le_rfl u.2.1 u.2.2 ⟨t.2.1, by linarith [P.D₀_pos]⟩ _
-              (by simp [jSide, jTau]; linarith [P.D₀_pos]) (by simp [jSide, jTau]; linarith [(P.dParam_bounds zero_le_one le_rfl u.2.2).2])
+              (by simp only [jSide, jTau, Bool.false_eq_true, ite_false, one_mul, sub_zero]; linarith [P.D₀_pos, h1])
+              (by simp only [jSide, jTau, Bool.false_eq_true, ite_false, one_mul, sub_zero]; linarith [(P.dParam_bounds zero_le_one le_rfl u.2.2).2, h1])
           · rcases le_or_gt t.val (1 / 2 - P.η_cone / 2) with hc2 | hc2
             · exact P.collarCylRaw_eq_local 1 u t hc1 hc2
             · rw [P.collarCylRaw_eq_cone_true 1 u t (by linarith [P.η_cone_pos]) (by linarith [P.D₀_pos])]
               exact P.conePiece_eq_localPiece true zero_le_one le_rfl u.2.1 u.2.2 ⟨t.2.1, by linarith [P.D₀_pos]⟩ _
-                (by simp [jSide, jTau]; linarith [P.D₀_pos]) (by simp [jSide, jTau]; linarith [(P.dParam_bounds zero_le_one le_rfl u.2.2).2])
+                (by simp only [jSide, jTau, ite_true]; linarith [P.D₀_pos, h2])
+                (by simp only [jSide, jTau, ite_true]; linarith [(P.dParam_bounds zero_le_one le_rfl u.2.2).2, h2])
         have ha_loc := h_to_loc ua ta (not_le.mp haF) haL
         by_cases hbL : tb.val ≤ 1 / 2 - P.D₀
         · rw [ha_loc, h_to_loc ub tb (lt_of_lt_of_le (not_le.mp haF) hle) hbL] at he
-          exact P.collarCyl_loc_same hua hub _ _ he
+          exact P.collarCyl_loc_same hua hub (by linarith [P.D₀_pos]) (by linarith [P.D₀_pos]) he
         · by_cases hbT : tb.val ≤ 1 / 2
           · by_cases haT : 1 / 2 - P.η_cone < ta.val
             · rw [P.collarCylRaw_eq_cone_true 1 ua ta haT (by linarith [P.D₀_pos]),
@@ -102,6 +105,7 @@ theorem collarCylRaw_strict_inj {u₁ u₂ τ₁ τ₂ : unitInterval}
                 P.collarCylRaw_eq_outside 1 ub tb (by linarith [P.η_cone_le])] at he
               have hbo := P.conePiece_eq_outsidePiece false zero_le_one le_rfl ub.2.1 ub.2.2 ⟨by linarith [P.η_cone_le], tb.2.2⟩
                 (by simp only [jTau, Bool.false_eq_true, ite_false, sub_zero]; rw [abs_lt]; constructor <;> linarith)
+              change P.conePiece true 1 ua.val ta.val _ _ _ _ _ = P.outsidePiece 1 ub.val tb.val _ _ _ _ _ at he
               rw [← hbo] at he
               exact (P.collarCyl_cone_diff hub hua _ _ he.symm).elim
             · exact (P.collarCyl_cone_ne_away true hua hub (by simp [jSide, jTau]; linarith)
@@ -187,7 +191,7 @@ def collarCore_normalCrossings (C : OrientedCharts FourSpace (Handle Q))
   distinct _ := child_centres_distinct k
   transverse _ := by
     have hlt : ∀ j : Bool, ‖center (k, j)‖ < P.r := fun j => by
-      have h1 := FiniteKinkPorts.norm_center_le (k, j); unfold outerRadius; linarith
+      have h1 := FiniteKinkPorts.norm_center_le (k, j); unfold CollarPortParams.r outerRadius; linarith
     have hmeet : P.collarCore (center (k, false)) = P.collarCore (center (k, true)) := by
       rw [P.collarCore_eq_joinedCore_on_disk (hlt false).le, P.collarCore_eq_joinedCore_on_disk (hlt true).le]
       exact joinedCore_child_centres_meet a k
@@ -200,9 +204,12 @@ def collarCore_normalCrossings (C : OrientedCharts FourSpace (Handle Q))
       filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds (hlt j)] with w hw
       change C.chart (P.collarCore (center (k, false))).val.val (P.collarCore w).val.val = _
       rw [P.collarCore_eq_joinedCore_on_disk (hlt false).le, P.collarCore_eq_joinedCore_on_disk hw.le]
-    have h0 : ((standardCharts Plane).chart (center (k, false))) (center (k, false)) = center (k, false) := rfl
-    have h1 : ((standardCharts Plane).chart (center (k, true))) (center (k, true)) = center (k, true) := rfl
-    rw [h0, h1, (hsheet false).fderiv_eq, (hsheet true).fderiv_eq]
+    change LinearMap.det ((fderiv ℝ
+      (sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 C)
+        (standardCharts Plane) P.collarCore (center (k, false)) (P.collarCore (center (k, false)))) (center (k, false))).coprod
+      (fderiv ℝ (sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 C)
+        (standardCharts Plane) P.collarCore (center (k, true)) (P.collarCore (center (k, false)))) (center (k, true)))).toLinearMap ≠ 0
+    rw [(hsheet false).fderiv_eq, (hsheet true).fderiv_eq]
     exact joinedCore_child_crossing_det S C hC hcover a k
   complete x y hne := by
     constructor
@@ -219,10 +226,10 @@ def collarCore_normalCrossings (C : OrientedCharts FourSpace (Handle Q))
       · rw [hk j] at hj
         exact ⟨0, hj.imp (fun ⟨hx', hy'⟩ => ⟨hx'.symm, hy'.symm⟩) (fun ⟨hx', hy'⟩ => ⟨hy'.symm, hx'.symm⟩)⟩
     · rintro ⟨_, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
-      · have hlt : ∀ j : Bool, ‖center (k, j)‖ < P.r := fun j => by have := FiniteKinkPorts.norm_center_le (k, j); unfold outerRadius; linarith
+      · have hlt : ∀ j : Bool, ‖center (k, j)‖ < P.r := fun j => by have := FiniteKinkPorts.norm_center_le (k, j); unfold CollarPortParams.r outerRadius; linarith
         rw [P.collarCore_eq_joinedCore_on_disk (hlt false).le, P.collarCore_eq_joinedCore_on_disk (hlt true).le]
         exact joinedCore_child_centres_meet a k
-      · have hlt : ∀ j : Bool, ‖center (k, j)‖ < P.r := fun j => by have := FiniteKinkPorts.norm_center_le (k, j); unfold outerRadius; linarith
+      · have hlt : ∀ j : Bool, ‖center (k, j)‖ < P.r := fun j => by have := FiniteKinkPorts.norm_center_le (k, j); unfold CollarPortParams.r outerRadius; linarith
         rw [P.collarCore_eq_joinedCore_on_disk (hlt false).le, P.collarCore_eq_joinedCore_on_disk (hlt true).le]
         exact (joinedCore_child_centres_meet a k).symm
   simple i j _ := Subsingleton.elim i j

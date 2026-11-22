@@ -44,7 +44,7 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
   have hB_bij : Function.Bijective B :=
     ⟨fun _ _ e => Complex.ext (congrArg Prod.fst e) (congrArg Prod.snd e), fun ⟨x, y⟩ => ⟨⟨x, y⟩, rfl⟩⟩
   let yStar : Plane := ⟨uStar, τStar⟩
-  let A : Plane → Plane := fun v => polarCoreSource P.r 0 (2 * Real.pi) (B v)
+  let A : Plane → Plane := polarCoreSource P.r 0 (2 * Real.pi) ∘ B
   have hA_y : A yStar = zStar := rfl
   have hpol_reg := polarCoreSource_regular P.r 0 (2 * Real.pi) P.r_pos (by positivity) (uStar, τStar) huStar.1
   have hA_reg : DifferentiableAt ℝ A yStar ∧ Function.Surjective (fderiv ℝ A yStar) := by
@@ -62,13 +62,13 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
       unfold localArcCoreMap s1Param s2Param sParam dParam s1Prof s2Prof; simp
     refine ⟨hloc_eq ▸ P.local_cross_mem zero_le_one le_rfl hp1.1.le hp1.2.le ⟨hτI.1, by linarith [hp2.2, P.η_cone_pos]⟩, ?_⟩
     rw [P.collarCore_eq_cylRaw hrle ⟨p.2, hτI⟩ (by rw [hnorm]; exact hpeq)]
-    have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖, _⟩ : unitInterval) = ⟨p.1, hp1.1.le, hp1.2.le⟩ :=
-      Subtype.ext (by rw [hnorm]; field_simp [P.r_pos.ne', hp1.1.ne'])
+    have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖, div_nonneg P.r_pos.le (P.r_pos.trans_le hrle).le, (div_le_one (P.r_pos.trans_le hrle)).mpr hrle⟩ : unitInterval) = ⟨p.1, hp1.1.le, hp1.2.le⟩ :=
+      Subtype.ext (by dsimp only; rw [hnorm]; field_simp [P.r_pos.ne', hp1.1.ne'])
     rw [huI, P.collarCylRaw_eq_local 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2, hτI⟩ hp2.1.le hp2.2.le]
     unfold localPiece rawCoreStage
     change blockIn Q 2 1 one_le_two a.1 (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2 ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm _)) =
       blockIn Q 2 1 one_le_two a.1 (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2 ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm _))
-    congr 3; exact Subtype.ext hloc_eq
+    congr 3; exact Subtype.ext (by change localArcScaled P.b (P.s1Param 1 p.1 p.2) (P.s2Param 1 p.1 p.2) (P.dParam 1 p.1) p.2 = _; exact hloc_eq)
   have hmeet : joinedTorus a pStar = P.collarCore zStar := by
     apply Subtype.ext
     obtain ⟨v, hv, hv1, hv2⟩ := inwardTorus_raw_read a Row34R3.witnessedRadius Row34R3.witnessedRadius_bounds pStar
@@ -79,7 +79,7 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
         (by rw [hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius])
         (norm_pos_iff.mp (by rw [hv1]; norm_num [Row34R3.witnessedRadius, normalRadius]))
         (norm_pos_iff.mp (by rw [hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]))
-      rw [← hv, rawCoreStage_strict a v hstrict, coreRawRead_native, stripScaling_unscaleGenerator] at h1; exact h1
+      rw [hv, rawCoreStage_strict a v hstrict, coreRawRead_native, stripScaling_unscaleGenerator] at h1; exact h1
     obtain ⟨hcr, hcor⟩ := hloc_read (uStar, τStar) ⟨huStar.1, hu1⟩ ⟨hτlo_c, hτhi_c⟩
     rw [hv, hcor]; congr 1; apply Subtype.ext; rw [hv_eq]
     unfold localArcCoreMap localArcScaled; exact Prod.ext (by rw [← hR1s]; rfl) (by rw [← hR2s]; rfl)
@@ -115,8 +115,10 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
   have hcore_strict_germ : ∀ᶠ v in 𝓝 yStar,
       ∃ hs : unscaleGenerator (localArcCoreMap P.b P.r P.D₀ (B v)) ∈ strictStrip,
         (P.collarCore (A v)).val = strictStageRead a ⟨_, hs⟩ := by
-    have hcont : ContinuousAt (fun v : Plane => unscaleGenerator (localArcCoreMap P.b P.r P.D₀ (B v))) yStar :=
-      unscaleCLM.continuous.continuousAt.comp (hloc_cd.continuousAt.comp B.continuous.continuousAt)
+    have hcont : ContinuousAt (fun v : Plane => unscaleGenerator (localArcCoreMap P.b P.r P.D₀ (B v))) yStar := by
+      have h1 : ContinuousAt (localArcCoreMap P.b P.r P.D₀ ∘ B) yStar :=
+        hloc_cd.continuousAt.comp (f := B) B.continuous.continuousAt
+      exact unscaleCLM.continuous.continuousAt.comp (f := localArcCoreMap P.b P.r P.D₀ ∘ B) h1
     have hbox_nhds : ∀ᶠ v : Plane in 𝓝 yStar, B v ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (P.η_cone / 2) (1 / 2 - P.η_cone / 2) :=
       B.continuous.continuousAt.preimage_mem_nhds ((isOpen_Ioo.prod isOpen_Ioo).mem_nhds ⟨⟨huStar.1, hu1⟩, ⟨hτlo_c, hτhi_c⟩⟩)
     filter_upwards [hbox_nhds, hcont.preimage_mem_nhds (strictStrip_open.mem_nhds hstrict0)] with v ⟨hp1, hp2⟩ hst
@@ -142,14 +144,17 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
       let t := (inwardTorusSource.chart pStar).symm w
       change H (coreRawRead a (T t).val) = _
       rw [inwardTorus_raw_coordinates a Row34R3.witnessedRadius Row34R3.witnessedRadius_bounds t]
-      refine Prod.ext ?_ ?_
-      · rw [norm_smul, Real.norm_of_nonneg (by norm_num [Row34R3.witnessedRadius, normalRadius]), mem_sphere_zero_iff_norm.mp t.1.property, mul_one]
-      · rw [norm_smul, Real.norm_of_nonneg (by norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]), mem_sphere_zero_iff_norm.mp t.2.property, mul_one]
+      dsimp only [H]
+      rw [norm_smul, norm_smul,
+        Real.norm_of_nonneg (by norm_num [Row34R3.witnessedRadius, normalRadius]),
+        Real.norm_of_nonneg (by norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]),
+        mem_sphere_zero_iff_norm.mp t.1.property, mem_sphere_zero_iff_norm.mp t.2.property, mul_one, mul_one]
     have hF₀_zero : fderiv ℝ (H ∘ F₀) xStar = 0 := by
       rw [hFconst]; exact congrFun (fderiv_const (𝕜 := ℝ) (E := Plane) _) xStar
     have hG₀_radii : H ∘ G₀ =ᶠ[𝓝 yStar] (fun p : ℝ × ℝ => (localArcR1 P.b P.r P.D₀ p.1 p.2, localArcR2 P.b P.r P.D₀ p.1 p.2)) ∘ B := by
       have hbox_nhds : ∀ᶠ v : Plane in 𝓝 yStar, B v ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (0 : ℝ) (1 / 2) :=
-        B.continuous.continuousAt.preimage_mem_nhds ((isOpen_Ioo.prod isOpen_Ioo).mem_nhds ⟨⟨huStar.1, hu1⟩, ⟨by linarith [hτStar.1], by linarith [hτStar.2]⟩⟩)
+        B.continuous.continuousAt.preimage_mem_nhds ((isOpen_Ioo.prod isOpen_Ioo).mem_nhds
+          ⟨⟨huStar.1, hu1⟩, ⟨by change 0 < τStar; linarith [hτStar.1], by change τStar < 1 / 2; linarith [hτStar.2]⟩⟩)
       filter_upwards [hG₀_germ, hbox_nhds] with v hv ⟨hp1, hp2⟩
       change H (G₀ v) = _; rw [hv]
       have hns := localArcCoreMap_norms P.r_pos P.D₀_pos P.D₀_le_r P.D₀_le_64 (b := P.b) hp1.1.le hp1.2.le hp2.1.le hp2.2.le
@@ -162,11 +167,7 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
   refine ⟨pStar, zStar, ⟨mem_univ _, mem_univ _, hmeet, ?_⟩,
     fun q w => ⟨fun he => P.collarCore_torus_unique he hmeet, fun ⟨hq, hw⟩ => hq.symm ▸ hw.symm ▸ hmeet⟩⟩
   -- Transfer native determinant to compatible root atlas `C`
-  unfold intersectionDerivative
-  have hz_chart : (standardCharts Plane).chart zStar zStar = zStar := rfl
-  have hG_sheet : sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 C)
-      (standardCharts Plane) P.collarCore zStar (T pStar) = G := rfl
-  rw [hz_chart, hG_sheet]
+  change LinearMap.det ((fderiv ℝ F xStar).coprod (fderiv ℝ G zStar)).toLinearMap ≠ 0
   have hu_tgt : uVal.val ∈ e.target := Row34R3.inwardTorus_in_nativeChart Q a _ _ pStar
   let w : strictStrip := ⟨e.symm uVal.val, strictNativeChart_source a ▸ e.map_target hu_tgt⟩
   have hw : strictNative a w = uVal.val := (strictNativeChart_apply a w).symm.trans (e.right_inv hu_tgt)
@@ -175,11 +176,12 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
   have hW : strictNative a w ∈ C.regular := hw ▸ hcover uVal (inwardTorus_off_boundary S a _ _ pStar)
   have hH₀ : DifferentiableAt ℝ H₀ w.val ∧ Function.Bijective (fderiv ℝ H₀ w.val) := by
     simpa only [hw] using normalize_to_compatible_rank S C hC a w hW
-  have hscale : ∀ v : FourSpace, unscaleGenerator (stripScaling v) = v := fun v => stripScaling_inj5 (stripScaling_unscaleGenerator v)
+  have hscale : ∀ v : FourSpace, unscaleGenerator (stripScaling v) = v := fun v => stripScaling_inj5 (stripScaling_unscaleGenerator (stripScaling v))
   have hroot : F₀ xStar = stripScaling w.val := hF₀x
   have hc : unscaleGenerator (F₀ xStar) = w.val := hroot ▸ hscale w.val
-  have hH' : HasFDerivAt H ((fderiv ℝ H₀ w.val).comp unscaleCLM) (F₀ xStar) :=
-    (hc.symm ▸ hH₀.1.hasFDerivAt).comp _ unscaleCLM.hasFDerivAt
+  have hH' : HasFDerivAt H ((fderiv ℝ H₀ w.val).comp unscaleCLM) (F₀ xStar) := by
+    have h₁ : HasFDerivAt H₀ (fderiv ℝ H₀ w.val) (unscaleGenerator (F₀ xStar)) := hc.symm ▸ hH₀.1.hasFDerivAt
+    exact h₁.comp _ unscaleCLM.hasFDerivAt
   have hH_inj : Function.Injective (fderiv ℝ H (F₀ xStar)) := by
     rw [hH'.fderiv]; exact hH₀.2.1.comp fun v t he => by
       change unscaleGenerator v = unscaleGenerator t at he
@@ -202,7 +204,7 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
       _ = fderiv ℝ (H ∘ G₀) yStar := hG_eq.fderiv_eq
       _ = (fderiv ℝ H (F₀ xStar)).comp (fderiv ℝ G₀ yStar) := by rw [fderiv_comp yStar hdH hG₀_diff, h0_eq]
   have hN : Function.Injective ((fderiv ℝ F₀ xStar).coprod (fderiv ℝ G₀ yStar)) :=
-    LinearMap.ker_eq_bot.mp fun ht => hNative_det (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr ht)
+    LinearMap.ker_eq_bot.mp (by by_contra ht; exact hNative_det (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr ht))
   change LinearMap.det ((fderiv ℝ F xStar).coprod (fderiv ℝ G zStar)).toLinearMap ≠ 0
   intro hdet; apply LinearMap.det_eq_zero_iff_ker_ne_bot.mp hdet; apply LinearMap.ker_eq_bot.mpr
   rintro ⟨v, w₁⟩ ⟨v', w₂⟩ h
@@ -213,8 +215,10 @@ def collarCore_transverseSingle (C : OrientedCharts FourSpace (Handle Q))
   change fderiv ℝ F xStar v + fderiv ℝ G zStar w₁ = fderiv ℝ F xStar v' + fderiv ℝ G zStar w₂ at h
   rw [h1, h2, hfderiv] at h; simp only [ContinuousLinearMap.comp_apply, ← map_add] at h
   have he1 : (v, k) = (v', k') := hN (hH_inj h)
-  rw [← congrArg Prod.snd he1] at hk'
-  exact Prod.ext (congrArg Prod.fst he1) (hk.symm.trans hk')
+  have hh : k = k' := congrArg Prod.snd he1
+  rw [← hh] at hk'
+  have hv : v = v' := congrArg Prod.fst he1
+  exact Prod.ext hv (hk.symm.trans hk')
 
 end CollarPortParams
 end Poincare4D.A9Y

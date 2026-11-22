@@ -120,48 +120,46 @@ theorem regular_on_seam_annulus {z : Plane}
     exact ((Complex.ofRealCLM.contDiff.contDiffAt.comp _ contDiffAt_snd).add
       ((Complex.ofRealCLM.contDiff.contDiffAt.comp _ h1).mul contDiffAt_const)).prodMk contDiffAt_const
   have hGinj : Function.Injective (fderiv ℝ G (u₀, τ₀)) := by
-    have hd_im : HasFDerivAt (fun p : ℝ × ℝ => P.r - P.r / p.1)
+    have hd_re : HasFDerivAt (fun p : ℝ × ℝ => (G p).1.re) (ContinuousLinearMap.snd ℝ ℝ ℝ) (u₀, τ₀) :=
+      (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt
+    have hd_im : HasFDerivAt (fun p : ℝ × ℝ => (G p).1.im)
         ((P.r / u₀ ^ 2) • ContinuousLinearMap.fst ℝ ℝ ℝ) (u₀, τ₀) := by
       have hdiv : HasDerivAt (fun x : ℝ => P.r - P.r / x) (P.r / u₀ ^ 2) u₀ := by
         have h1 := ((hasDerivAt_inv hu₀.ne').const_mul P.r).const_sub P.r
-        exact h1.congr_deriv (by ring) |>.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq (funext fun x => by ring))
-      exact hdiv.comp_hasFDerivAt (u₀, τ₀) (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt
-    have hd_G : HasFDerivAt G
-        ((Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ) +
-          (Complex.I • Complex.ofRealCLM).comp ((P.r / u₀ ^ 2) • ContinuousLinearMap.fst ℝ ℝ ℝ)).prod 0) (u₀, τ₀) := by
-      have heq : G = fun p => ((p.2 : ℂ) + Complex.I * ((P.r - P.r / p.1 : ℝ) : ℂ), 0) :=
-        funext fun p => Prod.ext (Complex.ext (by simp [G]) (by simp [G])) rfl
-      rw [heq]
-      refine ((Complex.ofRealCLM.hasFDerivAt.comp _ (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt).add ?_).prodMk
-        (hasFDerivAt_const 0 (u₀, τ₀))
-      simpa [mul_comm] using (Complex.ofRealCLM.hasFDerivAt.comp _ hd_im).const_mul Complex.I
-    rw [hd_G.fderiv, injective_iff_map_eq_zero]; rintro ⟨du, dτ⟩ hv
-    have h1 := congrArg (fun x : FourSpace => x.1.re) hv
-    have h2 := congrArg (fun x : FourSpace => x.1.im) hv
-    simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.smul_apply, ContinuousLinearMap.fst_apply, ContinuousLinearMap.snd_apply,
-      Complex.ofRealCLM_apply, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
-      Complex.smul_re, Complex.smul_im, Complex.I_re, Complex.I_im, smul_eq_mul, mul_zero, mul_one,
-      zero_add, add_zero, Prod.fst_zero, Complex.zero_re, Complex.zero_im] at h1 h2
-    exact Prod.ext ((mul_eq_zero.mp h2).resolve_left (div_pos P.r_pos (sq_pos_of_pos hu₀)).ne') h1
+        exact (h1.congr_deriv (by ring)).congr_of_eventuallyEq (Filter.EventuallyEq.of_eq (funext fun x => by ring))
+      change HasFDerivAt ((fun x : ℝ => P.r - P.r / x) ∘ Prod.fst) _ (u₀, τ₀)
+      exact hdiv.comp_hasFDerivAt (u₀, τ₀) hasFDerivAt_fst
+    rw [injective_iff_map_eq_zero]; rintro ⟨du, dτ⟩ hv
+    have h1 := congrArg (fun D : ℝ × ℝ →L[ℝ] ℝ => D (du, dτ))
+      (((Complex.reCLM.comp (ContinuousLinearMap.fst ℝ ℂ ℂ)).hasFDerivAt.comp (u₀, τ₀)
+        (hGcd.differentiableAt (by simp)).hasFDerivAt).unique hd_re)
+    have h2 := congrArg (fun D : ℝ × ℝ →L[ℝ] ℝ => D (du, dτ))
+      (((Complex.imCLM.comp (ContinuousLinearMap.fst ℝ ℂ ℂ)).hasFDerivAt.comp (u₀, τ₀)
+        (hGcd.differentiableAt (by simp)).hasFDerivAt).unique hd_im)
+    simp only [ContinuousLinearMap.comp_apply, hv, map_zero, FunLike.coe_smul, Pi.smul_apply,
+      ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', smul_eq_mul] at h1 h2
+    exact Prod.ext ((mul_eq_zero.mp h2.symm).resolve_left (div_pos P.r_pos (sq_pos_of_pos hu₀)).ne') h1.symm
   have hev : ∀ᶠ p in 𝓝 (u₀, τ₀), (P.collarCore (polarCoreSource P.r 0 (2 * Real.pi) p)).val = φ (G p) := by
     have hc : ContinuousAt (fun p : ℝ × ℝ => P.r / p.1) (u₀, τ₀) := continuousAt_const.div continuousAt_fst hu₀.ne'
     have h0v : P.r / u₀ = ‖z‖ := by dsimp [u₀]; field_simp [P.r_pos.ne', hz0.ne']
     filter_upwards [(isOpen_lt continuous_const continuous_fst).mem_nhds hu₀,
       hc.eventually (Ioi_mem_nhds (h0v.symm ▸ hlo)), hc.eventually (Iio_mem_nhds (h0v.symm ▸ hhi)),
       ((continuous_snd.sub continuous_const).abs.continuousAt.eventually (Iio_mem_nhds (by norm_num : |τ₀ - τ₀| < 1 / 4)))] with p hp1 hp2 hp3 hp4
+    have hp4' : |p.2 - τ₀| < 1 / 4 := hp4
     obtain ⟨hnorm, hpol_eq⟩ := P.polar_norm_phase hp1
     have hlift : seamPhaseLift τ₀ (polarCoreSource P.r 0 (2 * Real.pi) p) = p.2 := by
       rw [hpol_eq]; unfold seamPhaseLift
       have h1 : (P.r / p.1) • eArg p.2 = SSRimCharts.polar (P.r / p.1) (2 * Real.pi * p.2) := by
         simp [SSRimCharts.polar, eArg, Complex.real_smul]
       rw [h1, SSRimCharts.polar_argNear (div_pos P.r_pos hp1)
-        (by rw [← mul_sub, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi)]; nlinarith [Real.pi_pos])]
+        (by rw [← mul_sub, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi)]; nlinarith [Real.pi_pos, hp4'])]
       field_simp [Real.pi_ne_zero]
     have hGm : G p ∈ φ.source := by
-      rw [hsrc]; refine ⟨by change |P.r - P.r / p.1| < P.ε_seam; rw [abs_lt]; constructor <;> linarith, by simpa using hδpos, hp4⟩
+      rw [hsrc]; refine ⟨by change |P.r - P.r / p.1| < P.ε_seam; rw [abs_lt]; constructor <;> linarith,
+        by simpa [G] using hδpos, hp4'⟩
     rw [P.collarCore_eq_seamGamma τ₀ (hnorm.symm ▸ hp2) (hnorm.symm ▸ hp3), hlift, hnorm, hφ (G p) hGm]
-  simpa only [hz_pol] using P.regular_and_off_via_polar hu₀ φ G hGmem hev hGcd hGinj
+  have hres := P.regular_and_off_via_polar hu₀ φ G hGmem hev hGcd hGinj
+  rwa [hz_pol] at hres
 
 /-! ### Case 2a–2b: Junction cones `|τ₀ - jTau j| < η_cone` -/
 
@@ -213,28 +211,28 @@ theorem regular_on_cone (j : Bool) {u₀ τ₀ : ℝ} (hu₀ : 0 < u₀) (hu₁ 
     have hru : P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖ = p.1 := by rw [hnorm]; field_simp [P.r_pos.ne', hp1.1.ne']
     have hcone_eq : (P.collarCore (polarCoreSource P.r 0 (2 * Real.pi) p)).val =
         P.conePiece j 1 p.1 p.2 zero_le_one le_rfl hp1.1.le hp1.2.le hp2 := by
+      have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖,
+          div_nonneg P.r_pos.le (P.r_pos.trans_le hrle).le, (div_le_one (P.r_pos.trans_le hrle)).mpr hrle⟩ : unitInterval) =
+          ⟨p.1, hp1.1.le, hp1.2.le⟩ := Subtype.ext hru
       cases j
       · simp only [jTau, Bool.false_eq_true, ite_false, sub_zero] at hp2
         rcases le_or_gt 0 p.2 with h0 | h0
         · have hτI : p.2 ∈ Icc (0 : ℝ) 1 := ⟨h0, by linarith [(abs_lt.mp hp2).2, P.η_cone_le]⟩
-          rw [P.collarCore_eq_cylRaw hrle ⟨p.2, hτI⟩ (by rw [hnorm]; exact hpeq)]
-          have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖, _⟩ : unitInterval) = ⟨p.1, hp1.1.le, hp1.2.le⟩ := Subtype.ext hru
-          rw [huI, P.collarCylRaw_eq_cone_false 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2, hτI⟩ (abs_lt.mp hp2).2]
+          rw [P.collarCore_eq_cylRaw hrle ⟨p.2, hτI⟩ (by rw [hnorm]; exact hpeq), huI,
+            P.collarCylRaw_eq_cone_false 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2, hτI⟩ (abs_lt.mp hp2).2]; rfl
         · have hτI : p.2 + 1 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [(abs_lt.mp hp2).1, P.η_cone_le], by linarith⟩
           have heArg : eArg (p.2 + 1) = eArg p.2 := by
             unfold eArg; rw [show 2 * Real.pi * (p.2 + 1) = 2 * Real.pi * p.2 + (1 : ℤ) * (2 * Real.pi) by push_cast; ring,
               Circle.exp_add, Circle.exp_int_mul_two_pi, mul_one]
-          rw [P.collarCore_eq_cylRaw hrle ⟨p.2 + 1, hτI⟩ (by rw [hnorm, heArg]; exact hpeq)]
-          have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖, _⟩ : unitInterval) = ⟨p.1, hp1.1.le, hp1.2.le⟩ := Subtype.ext hru
-          rw [huI, P.collarCylRaw_eq_outside 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2 + 1, hτI⟩ (by linarith [(abs_lt.mp hp2).1, P.η_cone_le])]
+          rw [P.collarCore_eq_cylRaw hrle ⟨p.2 + 1, hτI⟩ (by rw [hnorm, heArg]; exact hpeq), huI,
+            P.collarCylRaw_eq_outside 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2 + 1, hτI⟩ (by linarith [(abs_lt.mp hp2).1, P.η_cone_le])]
           have hco := P.conePiece_eq_outsidePiece false zero_le_one le_rfl hp1.1.le hp1.2.le
             (show p.2 + 1 ∈ Icc (1 / 2 : ℝ) 1 by constructor <;> linarith [(abs_lt.mp hp2).1, P.η_cone_le]) (by simpa [jTau] using hp2)
-          rw [← hco]; unfold conePiece; congr 3; apply Subtype.ext; dsimp only; ring_nf
+          change P.outsidePiece 1 p.1 (p.2 + 1) _ _ _ _ _ = _
+          rw [← hco]; unfold conePiece; congr 3; simp
       · simp only [jTau, ite_true] at hp2
         have hτI : p.2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [(abs_lt.mp hp2).1, P.η_cone_le], by linarith [(abs_lt.mp hp2).2, P.η_cone_le]⟩
-        rw [P.collarCore_eq_cylRaw hrle ⟨p.2, hτI⟩ (by rw [hnorm]; exact hpeq)]
-        have huI : (⟨P.r / ‖polarCoreSource P.r 0 (2 * Real.pi) p‖, _⟩ : unitInterval) = ⟨p.1, hp1.1.le, hp1.2.le⟩ := Subtype.ext hru
-        rw [huI]
+        rw [P.collarCore_eq_cylRaw hrle ⟨p.2, hτI⟩ (by rw [hnorm]; exact hpeq), huI]
         rcases le_or_gt p.2 (1 / 2) with hle | hlt
         · exact P.collarCylRaw_eq_cone_true 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2, hτI⟩ (by linarith [(abs_lt.mp hp2).1]) hle
         · rw [P.collarCylRaw_eq_outside 1 ⟨p.1, hp1.1.le, hp1.2.le⟩ ⟨p.2, hτI⟩ hlt.le]
@@ -250,7 +248,10 @@ theorem regular_on_cone (j : Bool) {u₀ τ₀ : ℝ} (hu₀ : 0 < u₀) (hu₁ 
         (scaleNorm (P.sParam 1 p.1) (jPolarC P.b j (⟨p.2, -P.dParam 1 p.1⟩, 0))) = G p := by
       dsimp [G, F]; rw [show P.sParam 1 p.1 = collarScaleProf P.r P.D₀ p.1 by unfold sParam; ring,
         show P.dParam 1 p.1 = collarDepthProf P.r P.D₀ p.1 by unfold dParam; ring, jPolarC_of_neg P.b j (by simp [hDp])]
-    rw [hφ (G p) hGpm]; congr 1; rw [cdisk_eq_diskChart _ _ _ (hGp_eq.symm ▸ hGpm)]
+    have hGpm' : jDisk P.b (center ((a.2, j) : Label (Q.kinkCount 1 a.1)))
+        (scaleNorm (P.sParam 1 p.1) (jPolarC P.b j (⟨p.2, -P.dParam 1 p.1⟩, 0))) ∈ diskSource (a.2, j) := by
+      rw [hGp_eq]; exact hGpm
+    rw [hφ (G p) hGpm]; congr 1; rw [cdisk_eq_diskChart _ _ _ hGpm']
     change ThreeStageSmoothAtlas.diskChart _ _ _ = ThreeStageSmoothAtlas.diskChart _ _ _
     congr 1; exact Subtype.ext hGp_eq
   exact P.regular_and_off_via_polar hu₀ φ G hGmem hev hGcd hGinj

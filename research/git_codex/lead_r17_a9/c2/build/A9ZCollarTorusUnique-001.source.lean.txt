@@ -56,8 +56,8 @@ theorem torus_contact_params :
         set B := Real.pi / 2 - 1 / 8 + (2 * Real.pi + 1 / 2) * (5 / 16) - 3 * Real.pi / 2
         have hA0 : 0 ≤ A := by dsimp [A]; linarith [Real.two_le_pi]
         have hB0 : B ≤ 0 := by dsimp [B]; linarith [Real.two_le_pi]
-        have hq1 : A ≤ Real.sqrt (A ^ 2 + Dmax ^ 2) := by
-          rw [← abs_of_nonneg hA0, ← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg Dmax])
+        have hq1 : A ≤ Real.sqrt (A ^ 2 + Dmax ^ 2) :=
+          Real.le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg Dmax))
         have hq2 : Real.sqrt (B ^ 2 + Dmax ^ 2) ≤ -B + Dmax := by
           rw [Real.sqrt_le_left (by linarith)]; nlinarith [sq_nonneg Dmax]
         dsimp [A, B] at hq1 hq2; linarith
@@ -79,11 +79,11 @@ theorem torus_contact_params :
         have hB0 : 0 ≤ B := by dsimp [B]; linarith [Real.pi_le_four]
         have hq1 : Real.sqrt (A ^ 2 + Dmax ^ 2) ≤ A + Dmax := by
           rw [Real.sqrt_le_left (by linarith)]; nlinarith [sq_nonneg Dmax]
-        have hq2 : B ≤ Real.sqrt (B ^ 2 + Dmax ^ 2) := by
-          rw [← abs_of_nonneg hB0, ← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg Dmax])
-        dsimp [A, B] at hq1 hq2; linarith [Real.pi_le_four]
-    have hQ : -localSigma P.b Dmax (1 / 2 - 1 / 256) ≤ Real.sqrt (localSigma P.b Dmax (1 / 2 - 1 / 256) ^ 2 + Dmax ^ 2) := by
-      rw [← Real.sqrt_sq_eq_abs]; exact (neg_le_abs _).trans (Real.sqrt_le_sqrt (by nlinarith [sq_nonneg Dmax]))
+        have hq2 : B ≤ Real.sqrt (B ^ 2 + Dmax ^ 2) :=
+          Real.le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg Dmax))
+        dsimp [A, B] at hq1 hq2 ⊢; linarith [Real.pi_le_four]
+    have hQ : -localSigma P.b Dmax (1 / 2 - 1 / 256) ≤ Real.sqrt (localSigma P.b Dmax (1 / 2 - 1 / 256) ^ 2 + Dmax ^ 2) :=
+      Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg Dmax])
     norm_num [normalRadius]; linarith
   obtain ⟨τStar, hτIcc, hfτ⟩ := intermediate_value_Icc (by norm_num : (5 / 16 : ℝ) ≤ 1 / 2 - 1 / 256)
     hf_cont.continuousOn ⟨hlo_lt.le, hhi_gt.le⟩
@@ -92,7 +92,9 @@ theorem torus_contact_params :
      lt_of_le_of_ne hτIcc.2 fun h => by rw [h] at hfτ; linarith⟩
   set r1Star := ThreeStageSmoothAtlas.collarRadius1 Dmax (localSigma P.b Dmax τStar)
   have hr1_lo : 255 / 2048 ≤ r1Star := by
-    have h1 := (collarRadii_local_bounds P.b hDpos.le (hDsmall.trans (by norm_num)) (by linarith [hτIcc.1]) (by linarith [hτIcc.2])).1
+    have hτs0 : 0 ≤ τStar := by linarith [hτIcc.1]
+    have hτsh : τStar ≤ 1 / 2 := by linarith [hτIcc.2]
+    have h1 := (collarRadii_local_bounds P.b hDpos.le (hDsmall.trans (by norm_num)) hτs0 hτsh).1
     norm_num [normalRadius] at h1; linarith
   have hr1_pos : 0 < r1Star := by linarith
   obtain ⟨h2l, h23, h31, _⟩ := profU_bounds P.r_pos P.D₀_pos P.D₀_le_r
@@ -130,7 +132,7 @@ theorem collarCore_torus_unique {p₁ p₂ : S1 × S1} {z₁ z₂ : Plane}
         (by rw [hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius])
         (norm_pos_iff.mp (by rw [hv1]; norm_num [Row34R3.witnessedRadius, normalRadius]))
         (norm_pos_iff.mp (by rw [hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]))
-      rw [← hv, rawCoreStage_strict a v hstrict, coreRawRead_native, stripScaling_unscaleGenerator] at h1; exact h1
+      rw [hv, rawCoreStage_strict a v hstrict, coreRawRead_native, stripScaling_unscaleGenerator] at h1; exact h1
     have hgt : P.r < ‖z‖ := by
       rcases lt_trichotomy ‖z‖ P.r with hlt | heq | hgt
       · exfalso
@@ -149,8 +151,10 @@ theorem collarCore_torus_unique {p₁ p₂ : S1 × S1} {z₁ z₂ : Plane}
             (hpz.symm.trans ((P.collarCore_eq_cylRaw_fract 0 heq.ge).symm.trans ((congrArg Subtype.val hmeet.symm).trans hv)))
         have hv_int : FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2 ((BlockSpineConstruction.localCoordinates P.b).symm v) ∈
             ThreeStageSmoothAtlas.blockInterior (Q.sign 1 a.1) := by
-          rw [localInclusion_interior_iff, ThreeStageSmoothAtlas.realization_symm]
-          right; rw [hv1, hv2]; norm_num [Row34R3.witnessedRadius, ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]
+          rw [localInclusion_interior_iff]
+          change ‖(KinkyPlumbing.closedRealization P.b (by norm_num : normalRadius ≤ portRadius)
+            ((KinkyPlumbing.closedPlumbingHomeomorph P.b (by norm_num : normalRadius ≤ portRadius)).symm v)).1‖ < normalRadius ∨ _
+          rw [ThreeStageSmoothAtlas.realization_symm, hv1]; left; norm_num [Row34R3.witnessedRadius, normalRadius]
         have h1 : uz.val < 1 := hpz_int.mp (hpeq.symm ▸ hv_int)
         change P.r / ‖z‖ < 1 at h1; rw [heq, div_self P.r_pos.ne'] at h1; exact lt_irrefl 1 h1
       · exact hgt
@@ -160,11 +164,15 @@ theorem collarCore_torus_unique {p₁ p₂ : S1 × S1} {z₁ z₂ : Plane}
     let uI : unitInterval := ⟨u, hu.1.le, hu.2.le⟩; let τI : unitInterval := ⟨τ, hτ0, hτ1.le⟩
     have hcyl : P.collarCylRaw 1 uI τI = rawCoreStage a v :=
       (P.collarCore_eq_cylRaw_fract 0 hgt.le).symm.trans ((congrArg Subtype.val hmeet.symm).trans hv)
+    have hv_lt1 : ‖(KinkyPlumbing.closedRealization P.b (by norm_num : normalRadius ≤ portRadius) ((BlockSpineConstruction.localCoordinates P.b).symm v)).1‖ < portRadius := by
+      change ‖(KinkyPlumbing.closedRealization P.b _ ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm v)).1‖ < portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm, hv1]; norm_num [Row34R3.witnessedRadius, normalRadius, portRadius]
+    have hv_lt2 : ‖(KinkyPlumbing.closedRealization P.b (by norm_num : normalRadius ≤ portRadius) ((BlockSpineConstruction.localCoordinates P.b).symm v)).2‖ < portRadius := by
+      change ‖(KinkyPlumbing.closedRealization P.b _ ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm v)).2‖ < portRadius
+      rw [ThreeStageSmoothAtlas.realization_symm, hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]
     have hnot_out : ¬ 1 / 2 ≤ τ := fun hge => by
       rw [P.collarCylRaw_eq_outside 1 uI τI hge] at hcyl
-      refine cell_ne_lower (Q.sign 1 a.1) a.2 _ _ _ _ (SmoothStageLead.blockIn_injective Q 2 1 one_le_two a.1 hcyl).symm ?_ ?_
-      · rw [ThreeStageSmoothAtlas.realization_symm, hv1]; norm_num [Row34R3.witnessedRadius, normalRadius, portRadius]
-      · rw [ThreeStageSmoothAtlas.realization_symm, hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]
+      exact cell_ne_lower (Q.sign 1 a.1) a.2 _ hv_lt1 hv_lt2 _ (SmoothStageLead.blockIn_injective Q 2 1 one_le_two a.1 hcyl).symm
     have hnot_cone : ∀ j : Bool, ¬ jSide j * (τ - jTau j) ≤ P.D₀ := fun j hle => by
       have h0 : 0 ≤ jSide j * (τ - jTau j) := by cases j <;> simp [jSide, jTau] <;> linarith [not_le.mp hnot_out]
       have hτc : |τ - jTau j| < P.η_cone := by
@@ -186,41 +194,44 @@ theorem collarCore_torus_unique {p₁ p₂ : S1 × S1} {z₁ z₂ : Plane}
           rw [show P.dParam 1 u = collarDepthProf P.r P.D₀ u by unfold dParam; ring, jPolarC_of_neg P.b j (by simp [hDu])]
         rw [hPeq] at hok ⊢
         have hr : 0 < (jPolar P.b j (⟨τ, -collarDepthProf P.r P.D₀ u⟩, 0)).1.re := lt_trans (by norm_num [normalRadius]) hok.1
-        change 7 / 32 ≤ dist (center ((a.2, j) : Label (Q.kinkCount 1 a.1)) + _ • expI _) (center ((a.2, j) : Label (Q.kinkCount 1 a.1)))
+        change 7 / 32 ≤ dist (center ((a.2, j) : Label (Q.kinkCount 1 a.1)) +
+          (jPolar P.b j (⟨τ, -collarDepthProf P.r P.D₀ u⟩, 0)).1.re • expI _) (center ((a.2, j) : Label (Q.kinkCount 1 a.1)))
         rw [dist_eq_norm, add_sub_cancel_left, norm_smul, ThreeStageSmoothAtlas.norm_expI, mul_one, Real.norm_of_nonneg hr.le]
         norm_num [portRadius] at hlo; linarith [P.D₀_le_small]
       rcases le_or_gt portRadius (dist (jDisk P.b (center ((a.2, j) : Label (Q.kinkCount 1 a.1)))
           (scaleNorm (P.sParam 1 u) (jPolarC P.b j (⟨τ, -P.dParam 1 u⟩, 0)))).1
           (center ((a.2, j) : Label (Q.kinkCount 1 a.1)))) with hd | hd
       · rw [cdisk_out _ _ _ hd] at h1
-        refine cell_ne_lower (Q.sign 1 a.1) a.2 _ _ _ _ h1.symm ?_ ?_
-        · rw [ThreeStageSmoothAtlas.realization_symm, hv1]; norm_num [Row34R3.witnessedRadius, normalRadius, portRadius]
-        · rw [ThreeStageSmoothAtlas.realization_symm, hv2]; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]
+        exact cell_ne_lower (Q.sign 1 a.1) a.2 _ hv_lt1 hv_lt2 _ h1.symm
       · rw [cdisk_le _ _ _ hd.le] at h1
         have hp := congrArg Subtype.val ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm.injective
           ((FiniteKinkPlumbing.isClosedEmbedding_localInclusion (Q.sign 1 a.1) a.2).injective h1))
+        dsimp only at hp
         cases j
         · have hn := congrArg (fun x : Ambient => ‖x.1‖) hp
-          simp only [ThreeStageSmoothAtlas.patchCoord, ThreeStageSmoothAtlas.portMap, Bool.false_eq_true, ite_false, ← dist_eq_norm] at hn
-          rw [hn, hv1] at hdist_ge; norm_num [Row34R3.witnessedRadius, normalRadius] at hdist_ge
+          change ‖(jDisk P.b (center ((a.2, false) : Label (Q.kinkCount 1 a.1))) (scaleNorm (P.sParam 1 u) (jPolarC P.b false (⟨τ, -P.dParam 1 u⟩, 0)))).1 - center ((a.2, false) : Label (Q.kinkCount 1 a.1))‖ = ‖v.val.1‖ at hn
+          rw [← dist_eq_norm, hv1] at hn; norm_num [Row34R3.witnessedRadius, normalRadius] at hn; linarith
         · have hn := congrArg (fun x : Ambient => ‖x.2‖) hp
-          simp only [ThreeStageSmoothAtlas.patchCoord, ThreeStageSmoothAtlas.portMap, ite_true, KinkyPlumbing.norm_planeTwist, ← dist_eq_norm] at hn
-          rw [hn, hv2] at hdist_ge; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius] at hdist_ge
+          change ‖KinkyPlumbing.planeTwist P.b ((jDisk P.b (center ((a.2, true) : Label (Q.kinkCount 1 a.1))) (scaleNorm (P.sParam 1 u) (jPolarC P.b true (⟨τ, -P.dParam 1 u⟩, 0)))).1 - center ((a.2, true) : Label (Q.kinkCount 1 a.1)))‖ = ‖v.val.2‖ at hn
+          rw [KinkyPlumbing.norm_planeTwist, ← dist_eq_norm, hv2] at hn; norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius] at hn; linarith
     have hτL : P.D₀ < τ := by have := hnot_cone false; simp [jSide, jTau] at this; exact this
     have hτR : τ < 1 / 2 - P.D₀ := by have := hnot_cone true; simp [jSide, jTau] at this; linarith
     have hloc_eq : P.collarCylRaw 1 uI τI = P.localPiece 1 u τ zero_le_one le_rfl hu.1.le hu.2.le ⟨hτ0, (not_le.mp hnot_out).le⟩ := by
       rcases lt_or_ge τ (P.η_cone / 2) with h1 | h1
       · rw [P.collarCylRaw_eq_cone_false 1 uI τI (by linarith [P.η_cone_pos])]
         exact P.conePiece_eq_localPiece false zero_le_one le_rfl hu.1.le hu.2.le ⟨hτ0, (not_le.mp hnot_out).le⟩ _
-          (by simp [jSide, jTau]; linarith [P.D₀_pos]) (by simp [jSide, jTau]; linarith [(P.dParam_bounds zero_le_one le_rfl hu.2.le).2])
+          (by simp only [jSide, jTau, Bool.false_eq_true, ite_false, one_mul, sub_zero]; linarith [P.D₀_pos])
+          (by simp only [jSide, jTau, Bool.false_eq_true, ite_false, one_mul, sub_zero]; linarith [(P.dParam_bounds zero_le_one le_rfl hu.2.le).2])
       · rcases le_or_gt τ (1 / 2 - P.η_cone / 2) with h2 | h2
         · exact P.collarCylRaw_eq_local 1 uI τI h1 h2
         · rw [P.collarCylRaw_eq_cone_true 1 uI τI (by linarith [P.η_cone_pos]) (not_le.mp hnot_out).le]
           exact P.conePiece_eq_localPiece true zero_le_one le_rfl hu.1.le hu.2.le ⟨hτ0, (not_le.mp hnot_out).le⟩ _
-            (by simp [jSide, jTau]; linarith [P.D₀_pos]) (by simp [jSide, jTau]; linarith [(P.dParam_bounds zero_le_one le_rfl hu.2.le).2])
+            (by simp only [jSide, jTau, ite_true]; linarith [P.D₀_pos])
+            (by simp only [jSide, jTau, ite_true]; linarith [(P.dParam_bounds zero_le_one le_rfl hu.2.le).2])
     rw [hloc_eq] at hcyl
-    have hloc_val := congrArg Subtype.val ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm.injective
-      ((FiniteKinkPlumbing.isClosedEmbedding_localInclusion (Q.sign 1 a.1) a.2).injective (SmoothStageLead.blockIn_injective Q 2 1 one_le_two a.1 hcyl)))
+    have hloc_val : localArcScaled P.b (P.s1Param 1 u τ) (P.s2Param 1 u τ) (P.dParam 1 u) τ = v.val :=
+      congrArg Subtype.val ((KinkyPlumbing.closedPlumbingHomeomorph P.b _).symm.injective
+        ((FiniteKinkPlumbing.isClosedEmbedding_localInclusion (Q.sign 1 a.1) a.2).injective (SmoothStageLead.blockIn_injective Q 2 1 one_le_two a.1 hcyl)))
     have hcm : localArcScaled P.b (P.s1Param 1 u τ) (P.s2Param 1 u τ) (P.dParam 1 u) τ = localArcCoreMap P.b P.r P.D₀ (u, τ) := by
       unfold localArcCoreMap s1Param s2Param sParam dParam s1Prof s2Prof; simp
     exact ⟨u, τ, hu, ⟨hτ0, (not_le.mp hnot_out).le⟩, rfl, rfl, hgt, hcm.symm.trans (hloc_val.trans hv_eq)⟩
@@ -235,10 +246,18 @@ theorem collarCore_torus_unique {p₁ p₂ : S1 × S1} {z₁ z₂ : Plane}
     · rw [norm_smul, Real.norm_of_nonneg (by norm_num [Row34R3.witnessedRadius, normalRadius]), mem_sphere_zero_iff_norm.mp p.1.property, mul_one]
     · rw [norm_smul, Real.norm_of_nonneg (by norm_num [ThreeStageMeridian.faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius]), mem_sphere_zero_iff_norm.mp p.2.property, mul_one]
   have hReq : (localArcR1 P.b P.r P.D₀ u₁ τ₁, localArcR2 P.b P.r P.D₀ u₁ τ₁) =
-      (localArcR1 P.b P.r P.D₀ u₂ τ₂, localArcR2 P.b P.r P.D₀ u₂ τ₂) :=
-    Prod.ext (by rw [← hn1.1, hcm1, (hR_val p₁).1, ← (hR_val p₂).1, ← hcm2, hn2.1])
-      (by rw [← hn1.2, hcm1, (hR_val p₁).2, ← (hR_val p₂).2, ← hcm2, hn2.2])
-  have hpair := localArcRadii_inj P.r_pos P.D₀_pos P.D₀_le_r P.D₀_le_64 (b := P.b) ⟨hu1, hτ1⟩ ⟨hu2, hτ2⟩ hReq
+      (localArcR1 P.b P.r P.D₀ u₂ τ₂, localArcR2 P.b P.r P.D₀ u₂ τ₂) := by
+    refine Prod.ext ?_ ?_
+    · calc localArcR1 P.b P.r P.D₀ u₁ τ₁ = ‖(localArcCoreMap P.b P.r P.D₀ (u₁, τ₁)).1‖ := hn1.1.symm
+        _ = Row34R3.witnessedRadius * normalRadius := by rw [hcm1]; exact (hR_val p₁).1
+        _ = ‖(localArcCoreMap P.b P.r P.D₀ (u₂, τ₂)).1‖ := by rw [hcm2]; exact (hR_val p₂).1.symm
+        _ = localArcR1 P.b P.r P.D₀ u₂ τ₂ := hn2.1
+    · calc localArcR2 P.b P.r P.D₀ u₁ τ₁ = ‖(localArcCoreMap P.b P.r P.D₀ (u₁, τ₁)).2‖ := hn1.2.symm
+        _ = ThreeStageMeridian.faceRadius := by rw [hcm1]; exact (hR_val p₁).2
+        _ = ‖(localArcCoreMap P.b P.r P.D₀ (u₂, τ₂)).2‖ := by rw [hcm2]; exact (hR_val p₂).2.symm
+        _ = localArcR2 P.b P.r P.D₀ u₂ τ₂ := hn2.2
+  have hpair := localArcRadii_inj P.r_pos P.D₀_pos P.D₀_le_r P.D₀_le_64 (b := P.b)
+    (x₁ := (u₁, τ₁)) (x₂ := (u₂, τ₂)) ⟨hu1, hτ1⟩ ⟨hu2, hτ2⟩ hReq
   have hu_eq : u₁ = u₂ := congrArg Prod.fst hpair; have hτ_eq : τ₁ = τ₂ := congrArg Prod.snd hpair
   have hz_eq : z₁ = z₂ := by
     have hnorm : ‖z₁‖ = ‖z₂‖ := by

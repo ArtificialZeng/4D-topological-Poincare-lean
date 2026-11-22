@@ -1,0 +1,15 @@
+@Row3GeometryR32.mono : {Q : LevelTree} →
+  {S : SmoothStage Q 2} →
+    {B B' : BendNeighborhoodR32 Q} →
+      Row3GeometryR32 Q S B →
+        (∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 1), B a ⊆ B' a) →
+          (∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 1), IsClosed (B' a)) → Row3GeometryR32 Q S B'
+@joinSupportR2 : {Q : LevelTree} → FiniteBranchingPlumbingTower.PortIndex Q 1 → Set Plane
+@joinSupportR2_closed : ∀ {Q : LevelTree} (a : FiniteBranchingPlumbingTower.PortIndex Q 1), IsClosed (joinSupportR2 a)
+@joinSupport_subset_R2 : ∀ {Q : LevelTree} (a : FiniteBranchingPlumbingTower.PortIndex Q 1),
+  joinSupport a ⊆ joinSupportR2 a
+negativePinnedGeometryR2 : Row3GeometryR32 negativeUnaryTower negativePinnedR2.smoothStage joinSupportR2
+positivePinnedGeometryR2 : Row3GeometryR32 unaryTower positivePinnedR2.smoothStage joinSupportR2
+'Poincare4D.A9Y.Row3GeometryR32.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9Y.negativePinnedGeometryR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9Y.positivePinnedGeometryR2' depends on axioms: [propext, Classical.choice, Quot.sound]
