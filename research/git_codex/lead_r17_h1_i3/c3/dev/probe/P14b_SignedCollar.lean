@@ -66,15 +66,13 @@ theorem signed_collar_seed {B X O_rad : Set (W U)} (N : NeatFrontier U X)
       exact (neat_interior_eq N).symm.subset hgt
   let fa : C(CollarSphere, W U) :=
     ⟨fun q => a (r_in • q.val),
-     ha.continuousOn.comp_continuous (continuous_const.smul continuous_subtype_val) (fun q =>
+     ha.continuousOn.comp_continuous (by fun_prop) (fun q =>
        smul_ne_zero hrin_pos.ne' (hSΩ q.property))⟩
   let gG : C(CollarSphere, W U) := ⟨fun q => G.germ.read q.val,
-    (G.germ.smooth.continuousOn.comp_continuous continuous_subtype_val hSΩ)⟩
+    (G.germ.smooth.continuousOn.comp_continuous continuous_subtype_val (fun q => hSΩ q.property))⟩
   let H_rad : fa.Homotopy gG :=
     { toFun := fun p => a (((1 - (p.1 : ℝ)) * r_in + (p.1 : ℝ)) • p.2.val)
-      continuous_toFun := ha.continuousOn.comp_continuous
-        ((((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul continuous_const).add
-          (continuous_subtype_val.comp continuous_fst)).smul (continuous_subtype_val.comp continuous_snd))
+      continuous_toFun := ha.continuousOn.comp_continuous (by fun_prop)
         (fun p => by
           have hrp : 0 < (1 - (p.1 : ℝ)) * r_in + (p.1 : ℝ) := by
             have h1 : (1 - (p.1 : ℝ)) * r_in ≥ 0 := mul_nonneg (sub_nonneg.mpr p.1.property.2) hrin_pos.le
@@ -93,8 +91,10 @@ theorem signed_collar_seed {B X O_rad : Set (W U)} (N : NeatFrontier U X)
   let isSub : Bool := decide (mode = .subtract)
   have hHAllSide (p : unitInterval × CollarSphere) :
       (if isSub then H_all p ∈ X else H_all p ∈ (interior X)ᶜ) ∧ H_all p ∈ B := by
-    rw [ContinuousMap.Homotopy.trans_apply]; split_ifs with ht
-    · let t : ℝ := 2 * (p.1 : ℝ)
+    rw [ContinuousMap.Homotopy.trans_apply]
+    by_cases ht : (p.1 : ℝ) ≤ 1 / 2
+    · rw [dif_pos ht]
+      let t : ℝ := 2 * (p.1 : ℝ)
       let rad : ℝ := (1 - t) * r_in + t
       have ht0 : 0 ≤ t := mul_nonneg zero_le_two p.1.property.1
       have ht1 : t ≤ 1 := by dsimp [t]; linarith
@@ -115,22 +115,31 @@ theorem signed_collar_seed {B X O_rad : Set (W U)} (N : NeatFrontier U X)
       by_cases hlt1 : rad < 1
       · have hs := haSide (rad • p.2.val) hzNZ (hzNorm.symm ▸ hlt1)
         cases hm : mode
-        · simp only [isSub, hm, reduceCtorEq, decide_false, Bool.false_eq_true, ↓reduceIte]
+        · simp only [coreSide, hm] at hs
+          simp only [isSub, hm, reduceCtorEq, decide_false, Bool.false_eq_true, ↓reduceIte]
+          change a (rad • p.2.val) ∉ interior X
           exact fun hI => hs (interior_subset hI)
-        · simp only [isSub, hm, decide_true, ↓reduceIte]; exact interior_subset hs
+        · simp only [coreSide, hm] at hs
+          simp only [isSub, hm, decide_true, ↓reduceIte]
+          change a (rad • p.2.val) ∈ X
+          exact interior_subset hs
       · have h1 : rad = 1 := le_antisymm hradLe (le_of_not_gt hlt1)
         have hFr : a (rad • p.2.val) ∈ frontier X := by
           rw [h1, one_smul, haC p.2.property]; exact G.germ.on_level p.2.property
         cases hm : mode
         · simp only [isSub, hm, reduceCtorEq, decide_false, Bool.false_eq_true, ↓reduceIte]; exact hFr.2
         · simp only [isSub, hm, decide_true, ↓reduceIte]; exact (neat_isClosed N).frontier_subset hFr
-    · cases hm : mode <;> simpa only [isSub, hm, reduceCtorEq, decide_false, decide_true, Bool.false_eq_true, ↓reduceIte] using hHCl _
+    · rw [dif_neg ht]
+      have h1 := hHCl (⟨2 * (p.1 : ℝ) - 1, unitInterval.two_mul_sub_one_mem_iff.mpr ⟨(not_le.mp ht).le, p.1.property.2⟩⟩, p.2)
+      change (if isSub then H_null _ ∈ X else H_null _ ∈ (interior X)ᶜ) ∧ H_null _ ∈ B
+      cases hm : mode <;> simpa only [isSub, hm, reduceCtorEq, decide_false, decide_true, Bool.false_eq_true, ↓reduceIte] using h1
   have hfaSide (q : CollarSphere) : if isSub then fa q ∈ interior X else fa q ∈ Xᶜ := by
     have hzNZ : r_in • q.val ≠ 0 := smul_ne_zero hrin_pos.ne' (hSΩ q.property)
     have hzNorm : ‖r_in • q.val‖ = r_in := by
       rw [norm_smul, Real.norm_of_nonneg hrin_pos.le, mem_sphere_zero_iff_norm.mp q.property, mul_one]
     have hs := haSide (r_in • q.val) hzNZ (hzNorm.symm ▸ hrin_lt)
-    cases hm : mode <;> simpa only [isSub, hm, reduceCtorEq, decide_false, decide_true, Bool.false_eq_true, ↓reduceIte] using hs
+    change if isSub then a (r_in • q.val) ∈ interior X else a (r_in • q.val) ∈ Xᶜ
+    cases hm : mode <;> simpa only [isSub, hm, coreSide, reduceCtorEq, decide_false, decide_true, Bool.false_eq_true, ↓reduceIte] using hs
   have hfaInt (q : CollarSphere) : fa q ∈ interiorStratum U :=
     (hOradSub (haO (smul_ne_zero hrin_pos.ne' (hSΩ q.property)))).2
   obtain ⟨p₁, H', hH'0, hH'1, hH'Mem⟩ :=
@@ -171,17 +180,17 @@ theorem signed_collar_seed {B X O_rad : Set (W U)} (N : NeatFrontier U X)
       let sc : S₁ → DGP.DiskDomain (Disk 2) := fun z => ⟨r_in⁻¹ • z.val, by
         rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hrin_pos.le)]
         simpa [inv_mul_cancel₀ hrin_pos.ne'] using mul_le_mul_of_nonneg_left z.property (inv_nonneg.mpr hrin_pos.le)⟩
-      have hsc : Continuous sc := (continuous_const.smul continuous_subtype_val).subtype_mk _
+      have hsc : Continuous sc := Continuous.subtype_mk (by fun_prop) _
       exact (continuous_subtype_val.comp (F_fill.continuous.comp hsc)).congr fun z => by
-        change (F_fill (sc z)).val = seed z.val; dsimp [seed]; rw [dif_pos z.property]
+        change (F_fill (sc z)).val = seed z.val; dsimp [seed]; rw [dif_pos (show ‖z.val‖ ≤ r_in from z.property)]
     have hOn2 : ContinuousOn seed S₂ :=
       (ha.continuousOn.mono fun z hz h0 => by
-        have h : r_in ≤ 0 := by simpa [mem_singleton_iff.mp h0] using hz
+        have h : r_in ≤ 0 := by simpa [S₂, mem_singleton_iff.mp h0] using hz
         linarith).congr fun z hz => by
           by_cases he : ‖z‖ = r_in
           · exact hSeedEq z he
           · exact hSeedOut z (lt_of_le_of_ne hz (Ne.symm he))
-    have hCov : S₁ ∪ S₂ = univ := eq_univ_of_forall fun z => le_total _ _
+    have hCov : S₁ ∪ S₂ = univ := eq_univ_of_forall fun z => le_total ‖z‖ r_in
     simpa only [hCov, continuousOn_univ] using
       hOn1.union_of_isClosed hOn2 (isClosed_Iic.preimage continuous_norm) (isClosed_Ici.preimage continuous_norm)
   have hOutSub : {x : Disk 2 | r_in < ‖x‖} ⊆ Ω := fun z hz h0 => by
@@ -228,12 +237,15 @@ theorem signed_collar_seed {B X O_rad : Set (W U)} (N : NeatFrontier U X)
           change N.ρ (seed w) = _; rw [hSeedOut w hw, haL w (hOutSub hw)]; ring
         have hFd : fderiv ℝ (N.ρ ∘ seed) z = fderiv ℝ (collarClock dS) z := by
           rw [hEv.fderiv_eq, (((collarClock_smooth dS).differentiable (by simp) z).hasFDerivAt.add_const N.c).fderiv]
-        cases hm : mode <;> simp only [Transverse, hFd, collarClock_radial dS hz, dS, hm, reduceCtorEq, ↓reduceIte]
-        · exact hd
-        · linarith }
+        have hRad := collarClock_radial dS hz
+        cases hm : mode
+        · change 0 < (fderiv ℝ (N.ρ ∘ seed) z) z
+          rw [hFd, hRad]; simp only [dS, hm, ↓reduceIte]; exact hd
+        · change (fderiv ℝ (N.ρ ∘ seed) z) z < 0
+          rw [hFd, hRad]; simp only [dS, hm, reduceCtorEq, ↓reduceIte]; linarith }
   refine ⟨Q, fun q => ?_, fun z hzr _ => ?_⟩
   · have h1 : r_in < ‖q.val‖ := by rw [mem_sphere_zero_iff_norm.mp q.property]; exact hrin_lt
     exact (hSeedOut q.val h1).trans (haC q.property)
-  · rw [hSeedOut z hzr]; exact haO (hOutSub hzr)
+  · change seed z ∈ O_rad; rw [hSeedOut z hzr]; exact haO (hOutSub hzr)
 
 end Poincare4D.H1.Handle.I3W

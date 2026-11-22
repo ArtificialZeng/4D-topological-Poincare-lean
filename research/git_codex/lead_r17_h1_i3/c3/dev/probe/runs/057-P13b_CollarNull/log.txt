@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:37:15: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+z : ℝ × ↑(W U)
+ht : (↑z.2).2 < 1
+a✝ : 1 ≤ ?m.53
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:53:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:54:38: warning: Unused tactic linter: `fun_prop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:54:38: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:60:4: error: Tactic `rfl` failed: The left-hand side
+  (↑(pushIn' (s, w))).1
+is not definitionally equal to the right-hand side
+  (↑w).1
+
+case fst
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : ℝ
+w : ↑(W U)
+hl : pushBuf s ≤ ↑(↑w).2
+hh : ↑(↑w).2 ≤ 1 - pushBuf s
+⊢ (↑(pushIn' (s, w))).1 = (↑w).1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:62:4: error: 'change' tactic failed, pattern
+  max (pushBuf s) (min (1 - pushBuf s) ↑(↑w).2) = ↑(↑w).2
+is not definitionally equal to target
+  ↑(↑(pushIn' (s, w))).2 = ↑(↑w).2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:72:46: error: Application type mismatch: The argument
+  le_max_left ?m.90 ?m.91
+has type
+  ?m.90 ≤ max ?m.90 ?m.91
+but is expected to have type
+  pushBuf s ≤ ↑(↑(pushIn' (s, w))).2
+in the application
+  LT.lt.trans_le hb (le_max_left ?m.90 ?m.91)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:99:4: error: Type mismatch: After simplification, term
+  (interior_iff_ht (f q)).mp (hfI q)
+ has type
+  0 < (↑(f q)).2 ∧ (↑(f q)).2 < 1
+but is expected to have type
+  (0 < (↑(f q)).2 ∨ 2⁻¹ < ↑(↑(f q)).2) ∧ (↑(f q)).2 < 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:187:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13b_CollarNull.lean:214:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=4473520 secs=23 run=057-P13b_CollarNull

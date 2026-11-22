@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:59:10: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:64:10: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:77:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:80:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:120:62: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  u = 0
+
+case inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+M : HalfExchange B N
+hFlat : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+F : Disk 2 ≃ₜ Disk 2
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+Y : Set ↑(W U)
+hXY : X ⊆ Y
+hDY : M.site.disk ⊆ Y
+Φ : C(DGP.DiskDomain (Disk 2), ↑Y)
+hΦ : ∀ (q : ↑CollarSphere), ↑(Φ ⟨↑q, ⋯⟩) = (E.disk C.i).read (F ↑q)
+f : Disk 2 → ↑(W U) := (E.disk C.i).read
+uUp : ↑unitInterval → DGP.DiskDomain (Disk 2) :=
+  fun t => ⟨WithLp.toLp 2 fun i => if i = 0 then -Real.cos (Real.pi * ↑t) else Real.sin (Real.pi * ↑t), ⋯⟩
+uLo : ↑unitInterval → DGP.DiskDomain (Disk 2) :=
+  fun t => ⟨WithLp.toLp 2 fun i => if i = 0 then -Real.cos (Real.pi * ↑t) else -Real.sin (Real.pi * ↑t), ⋯⟩
+huUpCont : Continuous uUp
+huLoCont : Continuous uLo
+huUpS : ∀ (t : ↑unitInterval), ↑(uUp t) ∈ cutCircle
+huLoS : ∀ (t : ↑unitInterval), ↑(uLo t) ∈ cutCircle
+hSinNN : ∀ (t : ↑unitInterval), 0 ≤ Real.sin (Real.pi * ↑t)
+hUpInD : ∀ (t : ↑unitInterval), ↑(Φ (uUp t)) ∈ M.site.disk
+hLoInX : ∀ (t : ↑unitInterval), ↑(Φ (uLo t)) ∈ X
+hEnd0 : uUp 0 = uLo 0
+hEnd1 : uUp 1 = uLo 1
+hNe01 : ↑(Φ (uUp 0)) ≠ ↑(Φ (uUp 1))
+hEndInX : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → ↑(Φ (uUp t)) ∈ X
+t : ↑unitInterval
+ht : t = 0 ∨ t = 1
+u : ↑unitInterval := A.chart.symm ⟨↑(Φ (uUp t)), ⋯⟩
+huEq : ↑(A.chart u) = ↑(Φ (uUp t))
+h✝ : u = 0
+⊢ ↑(Φ (uUp t)) = ↑A.left ∨ ↑(Φ (uUp t)) = ↑A.right
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15a_ArcCancel.lean:126:74: error: Type mismatch
+  Path.Homotopic.map hHomDisk ?m.2417
+has type
+  (pUp.map ⋯).Homotopic (pLo.map ⋯)
+but is expected to have type
+  (pUp.map ⋯).Homotopic (pLo.map ⋯)
+
+exit=1 killed=None peak_rss_kb=4422656 secs=24 run=068-P15a_ArcCancel

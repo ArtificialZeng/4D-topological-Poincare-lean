@@ -76,7 +76,7 @@ theorem interiorSite_avoiding_disks {B X O_rad : Set (W U)} {N : NeatFrontier U 
     exact (hA.comp z ((DGP.iso_smooth e).contMDiffAt)).contMDiffWithinAt
   obtain ⟨g₁, hg₁Smooth, ⟨M₁⟩⟩ := DGP.smooth_disk_by_finite_charts f₀ hf₀Cont
     (isCompact_closedBall (0 : ℂ) r₁) isOpen_ball (closedBall_subset_ball hr2)
-    (ball_subset_ball (hr3.trans hr3lt).le) (hf₀Nat.mono (ball_subset_ball hr3.le)) hf₀Init Q_graph hQgraphOpen hQgraphInit
+    (ball_subset_ball (hr3.trans hr3lt).le) (hf₀Nat.mono_left (ball_subset_ball hr3.le)) hf₀Init Q_graph hQgraphOpen hQgraphInit
   have hg₁Graph (z : ℂ) (hz : z ∈ ball (0 : ℂ) 1) : (z, g₁ z) ∈ Q_graph := by
     have h1 := M₁.graph 1 ⟨z, ball_subset_closedBall hz⟩ hz
     rwa [M₁.finish ⟨z, ball_subset_closedBall hz⟩] at h1
@@ -101,7 +101,7 @@ theorem interiorSite_avoiding_disks {B X O_rad : Set (W U)} {N : NeatFrontier U 
     · rfl
     · have hge : r₃ ≤ ‖e.symm z‖ := by rw [e.symm.norm_map]; linarith [not_lt.mp hlt]
       have hzC : e.symm z ∈ closedBall (0 : ℂ) 1 := by rwa [mem_closedBall_zero_iff, e.symm.norm_map, ← mem_closedBall_zero_iff]
-      exact (hg₂Fix (e.symm z) hzC hge).symm.trans (by simp [f₀])
+      exact (show Q.seed z = f₀ (e.symm z) by simp [f₀]).trans (hg₂Fix (e.symm z) hzC hge).symm
   have hfEqShell (z : Disk 2) (hz : r₃ < ‖z‖) : f_full z = Q.seed z := by
     dsimp [f_full]; split_ifs with hlt
     · have hzC : e.symm z ∈ closedBall (0 : ℂ) 1 := by rw [mem_closedBall_zero_iff, e.symm.norm_map]; exact hlt.le
@@ -186,6 +186,7 @@ theorem interiorSite_avoiding_disks {B X O_rad : Set (W U)} {N : NeatFrontier U 
       rw [DGP.model_mfderiv_eq_of_eventuallyEq hEv]
       have hN : closedBall (0 : ℂ) 1 ∈ 𝓝 (e.symm x) :=
         mem_of_superset (isOpen_ball.mem_nhds (by rwa [mem_ball_zero_iff, e.symm.norm_map, ← mem_ball_zero_iff])) ball_subset_closedBall
+      unfold DGP.DiskRank at hRank2
       rw [mfderivWithin_of_mem_nhds hN] at hRank2
       have hComp := mfderiv_comp x ((hg₂Smooth _ hxC).contMDiffAt hN |>.mdifferentiableAt (by simp))
         ((DGP.iso_smooth e.symm).mdifferentiableAt (by simp))

@@ -37,6 +37,7 @@ theorem post_move2_continuous_patch {B X : Set (W U)} {N : NeatFrontier U X} {n 
       ContinuousOn h_cont cutDisk ∧
       EqOn h_cont (S.geometry.disk C.i).read (cutDisk \ F '' ball c R) ∧
       MapsTo h_cont (F '' closedBall c R) (oppSide r'.tail M.mode ∩ (B ∩ interiorStratum U)) := by
+  classical
   let f := (S.geometry.disk C.i).read
   let V_side : Set (W U) := oppSide r'.tail M.mode ∩ (B ∩ interiorStratum U)
   have hNested' : Nested M.mode r.tail r'.tail := by simpa only [hm'] using r'.nested
@@ -57,6 +58,7 @@ theorem post_move2_continuous_patch {B X : Set (W U)} {N : NeatFrontier U X} {n 
     match M.mode with | .attach => exact Or.inl rfl | .subtract => exact Or.inr rfl
   have hgSSide (q : CollarSphere) : if isAtt then gS q ∈ interior r'.tail else gS q ∈ r'.tailᶜ := by
     have h1 := (hSphereSide ⟨_, hgsPt q, rfl⟩).1
+    change if isAtt then f (F (c + R • q.val)) ∈ interior r'.tail else f (F (c + R • q.val)) ∈ r'.tailᶜ
     rcases hMode with hm | hm <;> simpa only [isAtt, hm, oppSide, reduceCtorEq, decide_true, decide_false,
       Bool.false_eq_true, ↓reduceIte] using h1
   have hgSInt (q : CollarSphere) : gS q ∈ interiorStratum U := (hSphereSide ⟨_, hgsPt q, rfl⟩).2.2
@@ -118,7 +120,7 @@ theorem post_move2_continuous_patch {B X : Set (W U)} {N : NeatFrontier U X} {n 
         rw [← hFw, F.symm_apply_apply, mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hRpos.le)]
         have h1 : ‖w - c‖ ≤ R := by simpa [mem_closedBall, dist_eq_norm] using hw
         simpa [inv_mul_cancel₀ hRpos.ne'] using mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hRpos.le)⟩
-      have hsc : Continuous sc := (continuous_const.smul ((F.symm.continuous.comp continuous_subtype_val).sub continuous_const)).subtype_mk _
+      have hsc : Continuous sc := Continuous.subtype_mk (by fun_prop) _
       exact (continuous_subtype_val.comp (Φ.continuous.comp hsc)).congr fun z => by
         obtain ⟨w, hw, hFw⟩ := z.property.2
         change (Φ (sc z)).val = h_cont z.val; dsimp [h_cont]; rw [dif_pos (by rw [← hFw, F.symm_apply_apply]; exact hw)]

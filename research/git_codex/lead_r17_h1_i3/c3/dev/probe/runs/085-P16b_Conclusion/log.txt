@@ -1,0 +1,633 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:144:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:144:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:145:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:145:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:151:6: error: Type mismatch: After simplification, term
+  hPathEq (idx k) t
+ has type
+  @Eq (↑(W U)) (↑((A_fin.mark (Fin.cast ⋯ (idx k))).path t)) (lowerBoundaryRead S.geometry (idx k) t)
+but is expected to have type
+  @Eq (↑(W U)) (↑((A_fin.mark k).path t)) (lowerBoundaryRead S.geometry (idx k) t)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:152:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((A_fin.mark k).path t)
+in the target expression
+  (A_fin.ambientMark k) t = (entry k).snd.snd.read (Complex.orthonormalBasisOneI.repr ↑(lowerSemicircle t))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+hFX : frontier X ⊆ band R m b
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+W_car : Set (Disk 2)
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ band R m b
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+hRest :
+  Disjoint ((S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved))
+    (closure[instTopologicalSpaceSubtype] M.window)
+hWOpen : IsOpen W_car
+hCarrW : C.carrier ⊆ W_car
+hOpp : ∀ z ∈ (W_car ∩ cutDisk) \ C.carrier, (S.geometry.disk C.i).read z ∈ oppSide X M.mode
+hFar : Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ W_car)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+c : Disk 2
+R_rad : ℝ
+hRpos : 0 < R_rad
+hDSubBall : ⇑F '' closedBall c R_rad ⊆ cutBall
+hCarrOut : (S.geometry.disk C.i).read '' (C.carrier \ ⇑F '' ball c R_rad) ⊆ oppSide r.tail M.mode
+hSphereVopp : (S.geometry.disk C.i).read '' ⇑F '' sphere c R_rad ⊆ oppSide r.tail M.mode
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+H_shift : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hSh0 : ∀ (q : ↑CollarSphere), H_shift (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hSh1 : ∀ (q : ↑CollarSphere), H_shift (1, q) = (S.geometry.disk C.i).read (F ↑q)
+hShMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_shift p ∈ (oppSide r.tail M.mode ∪ frontier X) ∩ band R m b
+M' : InteriorExchange (band R m b) r.neat
+hm' : M'.mode = M.mode
+hClB' : closure[instTopologicalSpaceSubtype] M'.window ⊆ band R m b ∩ interiorStratum U
+hOther' :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M'.window)
+hSelf' :
+  Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad))
+    (closure[instTopologicalSpaceSubtype] M'.window)
+hAfter :
+  ∀ (r' : M'.Result),
+    (∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯) ∧
+      ∃ p₁ H_p,
+        (∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))) ∧
+          (∀ (q : ↑CollarSphere), H_p (1, q) = p₁) ∧
+            ∀ (p : ↑unitInterval × ↑CollarSphere),
+              (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hArcFun : ∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯
+p₁ : ↑(W U)
+H_p : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hHp0 : ∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hHp1 : ∀ (q : ↑CollarSphere), H_p (1, q) = p₁
+hHpMem :
+  ∀ (p : ↑unitInterval × ↑CollarSphere),
+    (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+V_new : Set ↑(W U)
+Q_new : DGP.AdmittedDisk r'.neat (band R m b) V_new (Disk 2)
+G_new : DGP.RelativeDiskResult Q_new
+hBdryNew : ExchangeBoundaryMark r'.neat (S.geometry.presentation.mark C.i).side G_new.read
+hVnewOpen : IsOpen[instTopologicalSpaceSubtype] V_new
+hVnewSub : V_new ⊆ band R m b ∩ interiorStratum U
+hEqCirc : EqOn G_new.read (S.geometry.disk C.i).read cutCircle
+hDisjNew :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (G_new.read '' cutDisk) ((S.geometry.disk j).read '' cutDisk)
+hPreNew : diskFrontierPreimage r'.neat G_new.read = diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hLower' : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M'.window)
+hModeDisj : M.mode = Mode.subtract ∨ M.mode = Mode.attach
+A_fin : Presentation r'.tail
+hCountEq : A_fin.count = S.geometry.presentation.count
+hSideEq :
+  ∀ (j : Fin S.geometry.presentation.count), (A_fin.mark (Fin.cast ⋯ j)).side = (S.geometry.presentation.mark j).side
+hPathEq :
+  ∀ (j : Fin S.geometry.presentation.count) (t : ↑unitInterval),
+    ↑((A_fin.mark (Fin.cast ⋯ j)).path t) = lowerBoundaryRead S.geometry j t
+hSurvOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i →
+      diskFrontierPreimage r'.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+        DiskRegularAt r'.neat (S.geometry.disk j).read
+idx : Fin A_fin.count → Fin S.geometry.presentation.count := fun k => ⟨↑k, ⋯⟩
+entry : Fin A_fin.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r'.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun k =>
+    if hk : idx k = C.i then ⟨V_new, ⟨Q_new, G_new⟩⟩
+    else
+      ⟨S.geometry.V (idx k),
+        ⟨rebuildDiskInput (S.geometry.disk (idx k)) ⋯, rebuildDiskResult (S.geometry.disk (idx k)) ⋯⟩⟩
+hReadAt :
+  ∀ (k : Fin A_fin.count), (entry k).snd.snd.read = if idx k = C.i then G_new.read else (S.geometry.disk (idx k)).read
+k : Fin A_fin.count
+t : ↑unitInterval
+hkCast : Fin.cast ⋯ (idx k) = k
+hPath : ↑((A_fin.mark k).path t) = lowerBoundaryRead S.geometry (idx k) t
+⊢ (A_fin.ambientMark k) t = (entry k).snd.snd.read (Complex.orthonormalBasisOneI.repr ↑(lowerSemicircle t))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:180:108: error: Application type mismatch: The argument
+  h
+has type
+  idx k₁ = idx k₂
+but is expected to have type
+  k₁ = k₂
+in the application
+  congrArg Fin.val h
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:183:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:183:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:184:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:184:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:185:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:185:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:190:4: error: Invalid argument name `L'` for function `contour_count_strictly_drops`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `A`: L̵'̵A̲
+  • `ι`: L̵'̵ι̲
+  • `old`: L̵'̵o̲l̲d̲
+  • `new`: L̵'̵n̲e̲w̲
+  • `hp`: L̵'̵h̲p̲
+  • `hFinite`: L̵'̵h̲F̲i̲n̲i̲t̲e̲
+  • `hi`: L̵'̵h̲i̲
+  • `hj`: L̵'̵h̲j̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:193:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:193:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.2534 = ?m.2534 then ?m.2536 else ?m.2537
+in the target expression
+  ?m.2484 C.i =
+    diskFrontierPreimage N (S.geometry.disk C.i).read \
+      connectedComponentIn (diskFrontierPreimage N (S.geometry.disk C.i).read) (C.curved 0)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+hFX : frontier X ⊆ band R m b
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+W_car : Set (Disk 2)
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ band R m b
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+hRest :
+  Disjoint ((S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved))
+    (closure[instTopologicalSpaceSubtype] M.window)
+hWOpen : IsOpen W_car
+hCarrW : C.carrier ⊆ W_car
+hOpp : ∀ z ∈ (W_car ∩ cutDisk) \ C.carrier, (S.geometry.disk C.i).read z ∈ oppSide X M.mode
+hFar : Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ W_car)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+c : Disk 2
+R_rad : ℝ
+hRpos : 0 < R_rad
+hDSubBall : ⇑F '' closedBall c R_rad ⊆ cutBall
+hCarrOut : (S.geometry.disk C.i).read '' (C.carrier \ ⇑F '' ball c R_rad) ⊆ oppSide r.tail M.mode
+hSphereVopp : (S.geometry.disk C.i).read '' ⇑F '' sphere c R_rad ⊆ oppSide r.tail M.mode
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+H_shift : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hSh0 : ∀ (q : ↑CollarSphere), H_shift (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hSh1 : ∀ (q : ↑CollarSphere), H_shift (1, q) = (S.geometry.disk C.i).read (F ↑q)
+hShMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_shift p ∈ (oppSide r.tail M.mode ∪ frontier X) ∩ band R m b
+M' : InteriorExchange (band R m b) r.neat
+hm' : M'.mode = M.mode
+hClB' : closure[instTopologicalSpaceSubtype] M'.window ⊆ band R m b ∩ interiorStratum U
+hOther' :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M'.window)
+hSelf' :
+  Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad))
+    (closure[instTopologicalSpaceSubtype] M'.window)
+hAfter :
+  ∀ (r' : M'.Result),
+    (∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯) ∧
+      ∃ p₁ H_p,
+        (∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))) ∧
+          (∀ (q : ↑CollarSphere), H_p (1, q) = p₁) ∧
+            ∀ (p : ↑unitInterval × ↑CollarSphere),
+              (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hArcFun : ∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯
+p₁ : ↑(W U)
+H_p : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hHp0 : ∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hHp1 : ∀ (q : ↑CollarSphere), H_p (1, q) = p₁
+hHpMem :
+  ∀ (p : ↑unitInterval × ↑CollarSphere),
+    (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+V_new : Set ↑(W U)
+Q_new : DGP.AdmittedDisk r'.neat (band R m b) V_new (Disk 2)
+G_new : DGP.RelativeDiskResult Q_new
+hBdryNew : ExchangeBoundaryMark r'.neat (S.geometry.presentation.mark C.i).side G_new.read
+hVnewOpen : IsOpen[instTopologicalSpaceSubtype] V_new
+hVnewSub : V_new ⊆ band R m b ∩ interiorStratum U
+hEqCirc : EqOn G_new.read (S.geometry.disk C.i).read cutCircle
+hDisjNew :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (G_new.read '' cutDisk) ((S.geometry.disk j).read '' cutDisk)
+hPreNew : diskFrontierPreimage r'.neat G_new.read = diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hLower' : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M'.window)
+hModeDisj : M.mode = Mode.subtract ∨ M.mode = Mode.attach
+A_fin : Presentation r'.tail
+hCountEq : A_fin.count = S.geometry.presentation.count
+hSideEq :
+  ∀ (j : Fin S.geometry.presentation.count), (A_fin.mark (Fin.cast ⋯ j)).side = (S.geometry.presentation.mark j).side
+hPathEq :
+  ∀ (j : Fin S.geometry.presentation.count) (t : ↑unitInterval),
+    ↑((A_fin.mark (Fin.cast ⋯ j)).path t) = lowerBoundaryRead S.geometry j t
+hSurvOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i →
+      diskFrontierPreimage r'.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+        DiskRegularAt r'.neat (S.geometry.disk j).read
+idx : Fin A_fin.count → Fin S.geometry.presentation.count := fun k => ⟨↑k, ⋯⟩
+entry : Fin A_fin.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r'.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun k =>
+    if hk : idx k = C.i then ⟨V_new, ⟨Q_new, G_new⟩⟩
+    else
+      ⟨S.geometry.V (idx k),
+        ⟨rebuildDiskInput (S.geometry.disk (idx k)) ⋯, rebuildDiskResult (S.geometry.disk (idx k)) ⋯⟩⟩
+hReadAt :
+  ∀ (k : Fin A_fin.count), (entry k).snd.snd.read = if idx k = C.i then G_new.read else (S.geometry.disk (idx k)).read
+hCompFin : ∀ (k : Fin A_fin.count), Nonempty (DiskMarkComparison A_fin k (entry k).snd.snd.read)
+D_fin : (k : Fin A_fin.count) → ExchangeBoundaryMark r'.neat (A_fin.mark k).side (entry k).snd.snd.read :=
+  fun k =>
+    have hkCast := ⋯;
+    have hS := ⋯;
+    ⋯.mpr
+      (⋯.mpr
+        (if hci : idx k = C.i then ⋯.mpr (⋯.mpr hBdryNew)
+        else
+          ⋯.mpr
+            (let hB1 := boundary_mark_off_exchange ⋯ (S.geometry.boundary (idx k)) ⋯;
+            boundary_mark_off_exchange ⋯ hB1 ⋯)))
+E_fin : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A_fin, V := fun k => (entry k).fst, openV := ⋯, inV := ⋯, input := fun k => (entry k).snd.fst,
+    disk := fun k => (entry k).snd.snd, disjoint := ⋯, boundary := D_fin, retained := ⋯ }
+⊢ ?m.2484 C.i =
+    diskFrontierPreimage N (S.geometry.disk C.i).read \
+      connectedComponentIn (diskFrontierPreimage N (S.geometry.disk C.i).read) (C.curved 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨le_rfl, LT.lt.le C.ordered⟩
+  has type
+    C.a ≤ C.a ∧ C.a ≤ C.d
+  but is expected to have type
+    C.a ∈ Icc C.a C.d
+  in the application
+    ⟨C.a, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:194:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:194:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if j = C.i then ?m.2541 else ?m.2542
+in the target expression
+  ?m.2484 j = diskFrontierPreimage N (S.geometry.disk j).read
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+hFX : frontier X ⊆ band R m b
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+W_car : Set (Disk 2)
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ band R m b
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+hRest :
+  Disjoint ((S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved))
+    (closure[instTopologicalSpaceSubtype] M.window)
+hWOpen : IsOpen W_car
+hCarrW : C.carrier ⊆ W_car
+hOpp : ∀ z ∈ (W_car ∩ cutDisk) \ C.carrier, (S.geometry.disk C.i).read z ∈ oppSide X M.mode
+hFar : Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ W_car)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+c : Disk 2
+R_rad : ℝ
+hRpos : 0 < R_rad
+hDSubBall : ⇑F '' closedBall c R_rad ⊆ cutBall
+hCarrOut : (S.geometry.disk C.i).read '' (C.carrier \ ⇑F '' ball c R_rad) ⊆ oppSide r.tail M.mode
+hSphereVopp : (S.geometry.disk C.i).read '' ⇑F '' sphere c R_rad ⊆ oppSide r.tail M.mode
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+H_shift : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hSh0 : ∀ (q : ↑CollarSphere), H_shift (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hSh1 : ∀ (q : ↑CollarSphere), H_shift (1, q) = (S.geometry.disk C.i).read (F ↑q)
+hShMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_shift p ∈ (oppSide r.tail M.mode ∪ frontier X) ∩ band R m b
+M' : InteriorExchange (band R m b) r.neat
+hm' : M'.mode = M.mode
+hClB' : closure[instTopologicalSpaceSubtype] M'.window ⊆ band R m b ∩ interiorStratum U
+hOther' :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M'.window)
+hSelf' :
+  Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad))
+    (closure[instTopologicalSpaceSubtype] M'.window)
+hAfter :
+  ∀ (r' : M'.Result),
+    (∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯) ∧
+      ∃ p₁ H_p,
+        (∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))) ∧
+          (∀ (q : ↑CollarSphere), H_p (1, q) = p₁) ∧
+            ∀ (p : ↑unitInterval × ↑CollarSphere),
+              (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hArcFun : ∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯
+p₁ : ↑(W U)
+H_p : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hHp0 : ∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hHp1 : ∀ (q : ↑CollarSphere), H_p (1, q) = p₁
+hHpMem :
+  ∀ (p : ↑unitInterval × ↑CollarSphere),
+    (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+V_new : Set ↑(W U)
+Q_new : DGP.AdmittedDisk r'.neat (band R m b) V_new (Disk 2)
+G_new : DGP.RelativeDiskResult Q_new
+hBdryNew : ExchangeBoundaryMark r'.neat (S.geometry.presentation.mark C.i).side G_new.read
+hVnewOpen : IsOpen[instTopologicalSpaceSubtype] V_new
+hVnewSub : V_new ⊆ band R m b ∩ interiorStratum U
+hEqCirc : EqOn G_new.read (S.geometry.disk C.i).read cutCircle
+hDisjNew :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (G_new.read '' cutDisk) ((S.geometry.disk j).read '' cutDisk)
+hPreNew : diskFrontierPreimage r'.neat G_new.read = diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hLower' : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M'.window)
+hModeDisj : M.mode = Mode.subtract ∨ M.mode = Mode.attach
+A_fin : Presentation r'.tail
+hCountEq : A_fin.count = S.geometry.presentation.count
+hSideEq :
+  ∀ (j : Fin S.geometry.presentation.count), (A_fin.mark (Fin.cast ⋯ j)).side = (S.geometry.presentation.mark j).side
+hPathEq :
+  ∀ (j : Fin S.geometry.presentation.count) (t : ↑unitInterval),
+    ↑((A_fin.mark (Fin.cast ⋯ j)).path t) = lowerBoundaryRead S.geometry j t
+hSurvOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i →
+      diskFrontierPreimage r'.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+        DiskRegularAt r'.neat (S.geometry.disk j).read
+idx : Fin A_fin.count → Fin S.geometry.presentation.count := fun k => ⟨↑k, ⋯⟩
+entry : Fin A_fin.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r'.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun k =>
+    if hk : idx k = C.i then ⟨V_new, ⟨Q_new, G_new⟩⟩
+    else
+      ⟨S.geometry.V (idx k),
+        ⟨rebuildDiskInput (S.geometry.disk (idx k)) ⋯, rebuildDiskResult (S.geometry.disk (idx k)) ⋯⟩⟩
+hReadAt :
+  ∀ (k : Fin A_fin.count), (entry k).snd.snd.read = if idx k = C.i then G_new.read else (S.geometry.disk (idx k)).read
+hCompFin : ∀ (k : Fin A_fin.count), Nonempty (DiskMarkComparison A_fin k (entry k).snd.snd.read)
+D_fin : (k : Fin A_fin.count) → ExchangeBoundaryMark r'.neat (A_fin.mark k).side (entry k).snd.snd.read :=
+  fun k =>
+    have hkCast := ⋯;
+    have hS := ⋯;
+    ⋯.mpr
+      (⋯.mpr
+        (if hci : idx k = C.i then ⋯.mpr (⋯.mpr hBdryNew)
+        else
+          ⋯.mpr
+            (let hB1 := boundary_mark_off_exchange ⋯ (S.geometry.boundary (idx k)) ⋯;
+            boundary_mark_off_exchange ⋯ hB1 ⋯)))
+E_fin : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A_fin, V := fun k => (entry k).fst, openV := ⋯, inV := ⋯, input := fun k => (entry k).snd.fst,
+    disk := fun k => (entry k).snd.snd, disjoint := ⋯, boundary := D_fin, retained := ⋯ }
+j : Fin S.geometry.presentation.count
+hj : j ≠ C.i
+⊢ ?m.2484 j = diskFrontierPreimage N (S.geometry.disk j).read
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P16b_Conclusion.lean:75:35: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+hFX : frontier X ⊆ band R m b
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+W_car : Set (Disk 2)
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ band R m b
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+hRest :
+  Disjoint ((S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved))
+    (closure[instTopologicalSpaceSubtype] M.window)
+hWOpen : IsOpen W_car
+hCarrW : C.carrier ⊆ W_car
+hOpp : ∀ z ∈ (W_car ∩ cutDisk) \ C.carrier, (S.geometry.disk C.i).read z ∈ oppSide X M.mode
+hFar : Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ W_car)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+c : Disk 2
+R_rad : ℝ
+hRpos : 0 < R_rad
+hDSubBall : ⇑F '' closedBall c R_rad ⊆ cutBall
+hCarrOut : (S.geometry.disk C.i).read '' (C.carrier \ ⇑F '' ball c R_rad) ⊆ oppSide r.tail M.mode
+hSphereVopp : (S.geometry.disk C.i).read '' ⇑F '' sphere c R_rad ⊆ oppSide r.tail M.mode
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+H_shift : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hSh0 : ∀ (q : ↑CollarSphere), H_shift (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hSh1 : ∀ (q : ↑CollarSphere), H_shift (1, q) = (S.geometry.disk C.i).read (F ↑q)
+hShMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_shift p ∈ (oppSide r.tail M.mode ∪ frontier X) ∩ band R m b
+M' : InteriorExchange (band R m b) r.neat
+hm' : M'.mode = M.mode
+hClB' : closure[instTopologicalSpaceSubtype] M'.window ⊆ band R m b ∩ interiorStratum U
+hOther' :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M'.window)
+hSelf' :
+  Disjoint ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R_rad))
+    (closure[instTopologicalSpaceSubtype] M'.window)
+hAfter :
+  ∀ (r' : M'.Result),
+    (∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯) ∧
+      ∃ p₁ H_p,
+        (∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))) ∧
+          (∀ (q : ↑CollarSphere), H_p (1, q) = p₁) ∧
+            ∀ (p : ↑unitInterval × ↑CollarSphere),
+              (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hArcFun : ∀ (hm : M.mode = Mode.attach) (A : HalfArcAttachment X M.site.disk M.side), ArcHomotopicIntoOld A ⋯ ⋯
+p₁ : ↑(W U)
+H_p : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hHp0 : ∀ (q : ↑CollarSphere), H_p (0, q) = (S.geometry.disk C.i).read (F (c + R_rad • ↑q))
+hHp1 : ∀ (q : ↑CollarSphere), H_p (1, q) = p₁
+hHpMem :
+  ∀ (p : ↑unitInterval × ↑CollarSphere),
+    (if M.mode = Mode.attach then H_p p ∈ r'.tail else H_p p ∈ (interior r'.tail)ᶜ) ∧ H_p p ∈ band R m b
+V_new : Set ↑(W U)
+Q_new : DGP.AdmittedDisk r'.neat (band R m b) V_new (Disk 2)
+G_new : DGP.RelativeDiskResult Q_new
+hBdryNew : ExchangeBoundaryMark r'.neat (S.geometry.presentation.mark C.i).side G_new.read
+hVnewOpen : IsOpen[instTopologicalSpaceSubtype] V_new
+hVnewSub : V_new ⊆ band R m b ∩ interiorStratum U
+hEqCirc : EqOn G_new.read (S.geometry.disk C.i).read cutCircle
+hDisjNew :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (G_new.read '' cutDisk) ((S.geometry.disk j).read '' cutDisk)
+hPreNew : diskFrontierPreimage r'.neat G_new.read = diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hLower' : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M'.window)
+hModeDisj : M.mode = Mode.subtract ∨ M.mode = Mode.attach
+A_fin : Presentation r'.tail
+hCountEq : A_fin.count = S.geometry.presentation.count
+hSideEq :
+  ∀ (j : Fin S.geometry.presentation.count), (A_fin.mark (Fin.cast ⋯ j)).side = (S.geometry.presentation.mark j).side
+hPathEq :
+  ∀ (j : Fin S.geometry.presentation.count) (t : ↑unitInterval),
+    ↑((A_fin.mark (Fin.cast ⋯ j)).path t) = lowerBoundaryRead S.geometry j t
+hSurvOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i →
+      diskFrontierPreimage r'.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+        DiskRegularAt r'.neat (S.geometry.disk j).read
+idx : Fin A_fin.count → Fin S.geometry.presentation.count := fun k => ⟨↑k, ⋯⟩
+entry : Fin A_fin.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r'.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun k =>
+    if hk : idx k = C.i then ⟨V_new, ⟨Q_new, G_new⟩⟩
+    else
+      ⟨S.geometry.V (idx k),
+        ⟨rebuildDiskInput (S.geometry.disk (idx k)) ⋯, rebuildDiskResult (S.geometry.disk (idx k)) ⋯⟩⟩
+hReadAt :
+  ∀ (k : Fin A_fin.count), (entry k).snd.snd.read = if idx k = C.i then G_new.read else (S.geometry.disk (idx k)).read
+hCompFin : ∀ (k : Fin A_fin.count), Nonempty (DiskMarkComparison A_fin k (entry k).snd.snd.read)
+D_fin : (k : Fin A_fin.count) → ExchangeBoundaryMark r'.neat (A_fin.mark k).side (entry k).snd.snd.read :=
+  fun k =>
+    have hkCast := ⋯;
+    have hS := ⋯;
+    ⋯.mpr
+      (⋯.mpr
+        (if hci : idx k = C.i then ⋯.mpr (⋯.mpr hBdryNew)
+        else
+          ⋯.mpr
+            (let hB1 := boundary_mark_off_exchange ⋯ (S.geometry.boundary (idx k)) ⋯;
+            boundary_mark_off_exchange ⋯ hB1 ⋯)))
+E_fin : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A_fin, V := fun k => (entry k).fst, openV := ⋯, inV := ⋯, input := fun k => (entry k).snd.fst,
+    disk := fun k => (entry k).snd.snd, disjoint := ⋯, boundary := D_fin, retained := ⋯ }
+⊢ ∃ S', S'.complexity < S.complexity ∧ ExchangeGeometry.MarkedReads S'.geometry
+
+exit=1 killed=None peak_rss_kb=4449872 secs=14 run=085-P16b_Conclusion

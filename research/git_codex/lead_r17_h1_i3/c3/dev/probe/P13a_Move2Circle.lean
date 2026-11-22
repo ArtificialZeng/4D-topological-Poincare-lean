@@ -67,24 +67,25 @@ theorem move2_avoiding_circle {B X : Set (W U)} {N : NeatFrontier U X} {n : ℕ}
     · have hMD : f (F q.val) ∈ M.site.disk := by
         rw [hFlat]; exact ⟨v.val, v.property, (C.edge_read v).symm.trans (congrArg f hv)⟩
       rcases hMode with hm | hm
-      · have hInR : f (F q.val) ∈ r.tail := interior_subset (by simpa only [hm, CoreDone] using r.core_done 0 hMD)
-        have hNotX : f (F q.val) ∉ interior X := hCarrInCore q.val (sphere_subset_closedBall q.property) |> by
-          simpa only [coreSideClosed, hm]
-        simpa only [trace, hm] using And.intro hInR hNotX
-      · have hInX : f (F q.val) ∈ X := hCarrInCore q.val (sphere_subset_closedBall q.property) |> by
-          simpa only [coreSideClosed, hm]
+      · have hInR : f (F q.val) ∈ r.tail :=
+          interior_subset ((by simpa only [hm, CoreDone] using r.core_done 0 : M.site.disk ⊆ interior r.tail) hMD)
+        have hNotX : f (F q.val) ∉ interior X := by
+          simpa only [coreSideClosed, hm, mem_compl_iff] using hCarrInCore q.val (sphere_subset_closedBall q.property)
+        simpa only [trace, hm, mem_diff] using And.intro hInR hNotX
+      · have hInX : f (F q.val) ∈ X := by
+          simpa only [coreSideClosed, hm] using hCarrInCore q.val (sphere_subset_closedBall q.property)
         have hNotR : f (F q.val) ∉ interior r.tail := fun hI =>
           (disjoint_left.mp (by simpa only [hm, CoreDone] using r.core_done 0) hMD) (interior_subset hI)
-        simpa only [trace, hm] using And.intro hInX hNotR
+        simpa only [trace, hm, mem_diff] using And.intro hInX hNotR
     · have hFrX : f (F q.val) ∈ frontier X := by
         rw [neat_frontier_eq N]; exact hs ▸ (C.curved_level s).2
       rcases hMode with hm | hm
       · have hInR : f (F q.val) ∈ r.tail :=
           (by simpa only [hm, Nested] using r.nested : X ⊆ r.tail) ((neat_isClosed N).frontier_subset hFrX)
-        simpa only [trace, hm] using And.intro hInR hFrX.2
+        simpa only [trace, hm, mem_diff] using And.intro hInR hFrX.2
       · have hNotR : f (F q.val) ∉ interior r.tail := fun hI =>
           hFrX.2 (interior_mono (by simpa only [hm, Nested] using r.nested) hI)
-        simpa only [trace, hm] using And.intro ((neat_isClosed N).frontier_subset hFrX) hNotR
+        simpa only [trace, hm, mem_diff] using And.intro ((neat_isClosed N).frontier_subset hFrX) hNotR
   let bCirc : C(CollarSphere, trace M.mode X r.tail) :=
     ⟨fun q => ⟨f (F q.val), hCircInTrace q⟩,
      ((S.geometry.disk C.i).smooth.continuousOn.comp_continuous (F.continuous.comp continuous_subtype_val)
@@ -121,7 +122,7 @@ theorem move2_avoiding_circle {B X : Set (W U)} {N : NeatFrontier U X} {n : ℕ}
     rw [disjoint_left]
     rintro x hxG ⟨z, hzD, rfl⟩
     have hFrR : (S.geometry.disk j).read z ∈ frontier r.tail := (hGRangeIn hxG).1
-    have hPreEq := (disk_survives_off_exchange r.outside (S.geometry.disk j) (hOther j hj)).1
+    have hPreEq := (disk_survives_off_exchange (L := r.neat) r.outside (S.geometry.disk j) (hOther j hj)).1
     have hzL : z ∈ diskFrontierPreimage N (S.geometry.disk j).read := by
       rw [← hPreEq, diskFrontierPreimage_eq]; exact ⟨hzD, hFrR⟩
     have hInObs : (S.geometry.disk j).read z ∈
@@ -153,7 +154,9 @@ theorem move2_avoiding_circle {B X : Set (W U)} {N : NeatFrontier U X} {n : ℕ}
   let gMid : C(CollarSphere, W U) := ⟨fun q => (H_tr (1, bCirc q)).val,
     continuous_subtype_val.comp (H_tr.continuous.comp (continuous_const.prodMk bCirc.continuous))⟩
   let gEnd : C(CollarSphere, W U) := ⟨fun q => G.germ.read q.val,
-    continuous_subtype_val.comp (G0.germ.frontierRead.continuous.comp collarCircleToSphere.symm.continuous)⟩
+    (continuous_subtype_val.comp (G0.germ.frontierRead.continuous.comp collarCircleToSphere.symm.continuous)).congr fun q => by
+      change G0.germ.read (collarCircleToSphere (collarCircleToSphere.symm q)).val = G.germ.read q.val
+      rw [collarCircleToSphere.apply_symm_apply]; rfl⟩
   let H1 : gTr.Homotopy gMid :=
     { toFun := fun p => (H_tr (p.1, bCirc p.2)).val
       continuous_toFun := continuous_subtype_val.comp (H_tr.continuous.comp (continuous_fst.prodMk (bCirc.continuous.comp continuous_snd)))
@@ -178,47 +181,41 @@ theorem move2_avoiding_circle {B X : Set (W U)} {N : NeatFrontier U X} {n : ℕ}
     rw [ContinuousMap.Homotopy.trans_apply]; split_ifs
     · exact ⟨(H_tr _).property, hTrB _⟩
     · exact ⟨hFrInTr (H_front _).property, hHfrontB _⟩
+  have hDisk (p : unitInterval × CollarSphere) : (1 - (p.1 : ℝ)) • p.2.val ∈ cutDisk := by
+    rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr p.1.property.2),
+      mem_sphere_zero_iff_norm.mp p.2.property, mul_one]; linarith [p.1.property.1]
   let p₀ : W U := (ρ ⟨f (F 0), hCarrInCore 0 (mem_closedBall_self zero_le_one)⟩).val
   let Hrad : gMid.Homotopy (ContinuousMap.const CollarSphere p₀) :=
-    { toFun := fun p =>
-        let z : Disk 2 := (1 - (p.1 : ℝ)) • p.2.val
-        have hz : z ∈ cutDisk := by
-          rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr p.1.property.2),
-            mem_sphere_zero_iff_norm.mp p.2.property, mul_one]; linarith [p.1.property.1]
-        (ρ ⟨f (F z), hCarrInCore z hz⟩).val
+    { toFun := fun p => (ρ ⟨f (F ((1 - (p.1 : ℝ)) • p.2.val)), hCarrInCore _ (hDisk p)⟩).val
       continuous_toFun := by
-        have hzC : Continuous (fun p : unitInterval × CollarSphere => (1 - (p.1 : ℝ)) • p.2.val) :=
-          (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-            (continuous_subtype_val.comp continuous_snd)
-        have hDisk : ∀ p : unitInterval × CollarSphere, (1 - (p.1 : ℝ)) • p.2.val ∈ cutDisk := fun p => by
-          rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr p.1.property.2),
-            mem_sphere_zero_iff_norm.mp p.2.property, mul_one]; linarith [p.1.property.1]
+        have hzC : Continuous (fun p : unitInterval × CollarSphere => (1 - (p.1 : ℝ)) • p.2.val) := by
+          fun_prop
         have hfC : Continuous (fun p : unitInterval × CollarSphere => f (F ((1 - (p.1 : ℝ)) • p.2.val))) :=
           (S.geometry.disk C.i).smooth.continuousOn.comp_continuous (F.continuous.comp hzC)
             (fun p => C.carrier_in (hFD ▸ ⟨_, hDisk p, rfl⟩))
         exact continuous_subtype_val.comp (ρ.continuous.comp (hfC.subtype_mk _))
       map_zero_left := fun q => by
-        have h1 : (1 - ((0 : unitInterval) : ℝ)) • q.val = q.val := by simp
-        dsimp only
-        have hEq : (⟨f (F ((1 - ((0 : unitInterval) : ℝ)) • q.val)), _⟩ : coreSideClosed X M.mode) =
+        have h1 : (1 - ((0 : unitInterval) : ℝ)) • q.val = q.val := by
+          change (1 - (0 : ℝ)) • q.val = q.val; rw [sub_zero, one_smul]
+        have hEq : (⟨f (F ((1 - ((0 : unitInterval) : ℝ)) • q.val)), hCarrInCore _ (hDisk (0, q))⟩ : coreSideClosed X M.mode) =
             ⟨(bCirc q).val, trace_subset_coreSideClosed r (bCirc q).property⟩ := by
-          apply Subtype.ext; change f (F ((1 - (0 : ℝ)) • q.val)) = f (F q.val); rw [h1]
+          apply Subtype.ext; change f (F ((1 - ((0 : unitInterval) : ℝ)) • q.val)) = f (F q.val); rw [h1]
+        change (ρ ⟨f (F ((1 - ((0 : unitInterval) : ℝ)) • q.val)), hCarrInCore _ (hDisk (0, q))⟩).val = _
         rw [hEq]; exact hρTr (bCirc q)
       map_one_left := fun q => by
-        dsimp only [p₀]
-        have h1 : (1 - ((1 : unitInterval) : ℝ)) • q.val = 0 := by simp
-        have hEq : (⟨f (F ((1 - ((1 : unitInterval) : ℝ)) • q.val)), _⟩ : coreSideClosed X M.mode) =
+        have h1 : (1 - ((1 : unitInterval) : ℝ)) • q.val = 0 := by
+          change (1 - (1 : ℝ)) • q.val = 0; rw [sub_self, zero_smul]
+        have hEq : (⟨f (F ((1 - ((1 : unitInterval) : ℝ)) • q.val)), hCarrInCore _ (hDisk (1, q))⟩ : coreSideClosed X M.mode) =
             ⟨f (F 0), hCarrInCore 0 (mem_closedBall_self zero_le_one)⟩ := by
-          apply Subtype.ext; change f (F ((1 - (1 : ℝ)) • q.val)) = f (F 0); rw [h1]
+          apply Subtype.ext; change f (F ((1 - ((1 : unitInterval) : ℝ)) • q.val)) = f (F 0); rw [h1]
+        change (ρ ⟨f (F ((1 - ((1 : unitInterval) : ℝ)) • q.val)), hCarrInCore _ (hDisk (1, q))⟩).val = p₀
         rw [hEq] }
   let H_null := H2.symm.trans Hrad
   have hHnullMem (p : unitInterval × CollarSphere) : H_null p ∈ coreSideClosed r.tail M.mode ∩ B := by
     rw [ContinuousMap.Homotopy.trans_apply]; split_ifs
     · exact ⟨frontier_subset_coreSideClosed r.neat M.mode (H_front _).property, hHfrontB _⟩
     · refine ⟨(ρ _).property, hρB _ ?_⟩
-      exact (S.geometry.disk C.i).band (C.carrier_in (hFD ▸ ⟨_, by
-        rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr _),
-          mem_sphere_zero_iff_norm.mp _, mul_one]; linarith [p.1.property.1], rfl⟩))
+      exact (S.geometry.disk C.i).band (C.carrier_in (hFD ▸ ⟨_, hDisk _, rfl⟩))
   exact ⟨G, hDisjOther, hDisjSelf,
     ⟨H_toG.toContinuousMap, H_toG.apply_zero, H_toG.apply_one, hHtoGMem⟩,
     ⟨p₀, H_null.toContinuousMap, H_null.apply_zero, H_null.apply_one, hHnullMem⟩⟩

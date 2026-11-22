@@ -1,3 +1,4 @@
+import Lean
 import I3WCocoreRetract
 import I3WTraceRetract
 import I3WAttackPatch
@@ -11,37 +12,76 @@ import I3WOuterSide
 import I3WSharpMove1
 import I3WShiftArith
 import I3WCoreRetract
+import I3WShiftedDisk
+import I3WMove2Circle
+import I3WCollarNull
+import I3WSignedRadial
+import I3WSignedCollar
+import I3WSignedSite
+import I3WArcCancel
+import I3WMove2Exchange
+import I3WPatchCont
+import I3WPostMove2Patch
+import I3WConclusion
 
-open Poincare4D.H1.Handle.I3W
+open scoped Manifold ContDiff
 
-#check @halfCocore_frontier_setRetract
-#check @trace_subset_band_of_frontier
-#check @half_trace_setRetract_to_frontier
-#check @half_attach_compl_setRetract
-#check @attachHalfPatch_isEmpty
-#check @halfPatchCircleLeaf_conflicts_with_outward_cut
-#check @linkedHalfCutUpdateLeafR2_conflicts_with_missing_opposite_band
-#check @LinkedHalfCutUpdateLeafR3
-#check @i3GeometryW_of_linked_half_cut_updateR3
-#check @actual_initial_singleton_supplies_cutR3
-#check @linked_half_updateR3_yields_state
-#check @boundaryCutR2_schoenflies
-#check @boundaryCutR2_curved_is_component
-#check @boundaryCutR2_carrier_side
-#check @isolated_half_exchange_R3
-#check @cover_surviving_contours_in_compact_interior
-#check @boundaryCutR2_outer_opposite_side
-#check @isolated_half_exchange_R3_sharp
-#check @half_result_boundary_mark
-#check @half_coreSideClosed_retract
+-- Exact frozen gate-root type checks (zero added hypotheses beyond R):
+example {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    {U : TopologicalSpace.Opens P}
+    (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+    Poincare4D.H1.Handle.I3W.LinkedHalfCutUpdateLeafR3 R :=
+  Poincare4D.H1.Handle.I3W.linkedHalfCutUpdateLeafR3_holds R
 
-#print axioms half_trace_setRetract_to_frontier
-#print axioms half_attach_compl_setRetract
-#print axioms attachHalfPatch_isEmpty
-#print axioms halfPatchCircleLeaf_conflicts_with_outward_cut
-#print axioms linkedHalfCutUpdateLeafR2_conflicts_with_missing_opposite_band
-#print axioms i3GeometryW_of_linked_half_cut_updateR3
-#print axioms actual_initial_singleton_supplies_cutR3
-#print axioms linked_half_updateR3_yields_state
-#print axioms isolated_half_exchange_R3_sharp
-#print axioms half_coreSideClosed_retract
+example {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    {U : TopologicalSpace.Opens P}
+    (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+    Poincare4D.H1.Handle.i3GeometryW R :=
+  Poincare4D.H1.Handle.I3W.i3GeometryW_holds R
+
+#check @Poincare4D.H1.Handle.I3W.linkedHalfCutUpdateLeafR3_holds
+#check @Poincare4D.H1.Handle.I3W.i3GeometryW_holds
+
+#print axioms Poincare4D.H1.Handle.I3W.linkedHalfCutUpdateLeafR3_holds
+#print axioms Poincare4D.H1.Handle.I3W.i3GeometryW_holds
+
+-- Walk EVERY constant owned by ANY `I3W*` module (rule 2 & §7 gate check):
+open Lean in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let mods := env.header.moduleNames
+  let mut ownedIdxs : Std.HashSet Nat := {}
+  let mut ownedNames : Array Name := #[]
+  for i in [:mods.size] do
+    let m := mods[i]!
+    if m.toString.startsWith "I3W" then
+      ownedIdxs := ownedIdxs.insert i
+      ownedNames := ownedNames.push m
+  let mut total : Nat := 0
+  let mut bad : Array String := #[]
+  for (n, ci) in env.constants.map₁.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      if ownedIdxs.contains idx.toNat then
+        total := total + 1
+        let s := n.toString
+        if s.endsWith "_unsafe_rec" then
+          bad := bad.push s!"UNSAFE_REC:{s}"
+        if ci.isUnsafe then
+          bad := bad.push s!"IS_UNSAFE:{s}"
+        if ci.isPartial then
+          bad := bad.push s!"IS_PARTIAL:{s}"
+        if (Compiler.getImplementedBy? env n).isSome then
+          bad := bad.push s!"IMPL_BY:{s}"
+  let allowed : Std.HashSet Name := ({} : Std.HashSet Name)
+    |>.insert ``propext |>.insert ``Classical.choice |>.insert ``Quot.sound
+  for root in [``Poincare4D.H1.Handle.I3W.linkedHalfCutUpdateLeafR3_holds,
+               ``Poincare4D.H1.Handle.I3W.i3GeometryW_holds] do
+    let axs ← Lean.collectAxioms root
+    for ax in axs do
+      if !allowed.contains ax then
+        bad := bad.push s!"BAD_AXIOM:{root}:{ax}"
+  IO.println s!"OWNED_MODULES={ownedNames.size} OWNED_CONSTANTS={total} BAD={bad.size}"
+  if bad.size > 0 then
+    throwError s!"AUDIT_FAILED: {bad}"

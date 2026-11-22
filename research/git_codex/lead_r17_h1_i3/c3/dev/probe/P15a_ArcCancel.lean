@@ -28,10 +28,7 @@ private theorem closedBall_paths_homotopic {a b : DGP.DiskDomain (Disk 2)} (p q 
     toFun := fun z => ⟨(1 - (z.1 : ℝ)) • (p z.2).val + (z.1 : ℝ) • (q z.2).val,
       convex_closedBall (0 : Disk 2) 1 (p z.2).property (q z.2).property
         (sub_nonneg.mpr z.1.property.2) z.1.property.1 (by ring)⟩
-    continuous_toFun := (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp (p.continuous.comp continuous_snd))).add
-      ((continuous_subtype_val.comp continuous_fst).smul
-        (continuous_subtype_val.comp (q.continuous.comp continuous_snd)))).subtype_mk _
+    continuous_toFun := Continuous.subtype_mk (by fun_prop) _
     map_zero_left := fun t => Subtype.ext (by simp)
     map_one_left := fun t => Subtype.ext (by simp)
     prop' := fun s t ht => by
@@ -40,6 +37,20 @@ private theorem closedBall_paths_homotopic {a b : DGP.DiskDomain (Disk 2)} (p q 
         rw [p.source, q.source]; module
       · apply Subtype.ext; change (1 - (s : ℝ)) • (p 1).val + (s : ℝ) • (q 1).val = (p 1).val
         rw [p.target, q.target]; module }⟩
+
+private theorem path_homotopic_map {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {a b : X} {p q : Path a b} (h : p.Homotopic q) {f : X → Y} (hf : Continuous f) :
+    (p.map hf).Homotopic (q.map hf) := by
+  obtain ⟨H⟩ := h
+  exact ⟨{
+    toFun := fun z => f (H z)
+    continuous_toFun := hf.comp H.continuous
+    map_zero_left := fun t => congrArg f (H.apply_zero t)
+    map_one_left := fun t => congrArg f (H.apply_one t)
+    prop' := fun s t ht => by
+      rcases ht with rfl | rfl
+      · exact congrArg f (H.prop' s 0 (Or.inl rfl))
+      · exact congrArg f (H.prop' s 1 (Or.inr rfl)) }⟩
 
 /-- Derive `ArcHomotopicIntoOld A` in `.attach` mode from a continuous filling of `f ∘ F|_{cutCircle}`
 inside `r'.tail`. -/
@@ -57,14 +68,10 @@ theorem arc_cancelled_of_circle_filling {B X : Set (W U)} {N : NeatFrontier U X}
   let f := (E.disk C.i).read
   let uUp (t : unitInterval) : DGP.DiskDomain (Disk 2) :=
     ⟨WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then -Real.cos (Real.pi * (t : ℝ)) else Real.sin (Real.pi * (t : ℝ))),
-     by
-      rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq]; simp [Fin.sum_univ_two]
-      rw [Real.cos_sq_add_sin_sq]; norm_num⟩
+     by rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq]; simp [Fin.sum_univ_two]⟩
   let uLo (t : unitInterval) : DGP.DiskDomain (Disk 2) :=
     ⟨WithLp.toLp 2 (fun i : Fin 2 => if i = 0 then -Real.cos (Real.pi * (t : ℝ)) else -Real.sin (Real.pi * (t : ℝ))),
-     by
-      rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq]; simp [Fin.sum_univ_two]
-      rw [Real.cos_sq_add_sin_sq]; norm_num⟩
+     by rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq]; simp [Fin.sum_univ_two]⟩
   have huUpCont : Continuous uUp := by
     refine Continuous.subtype_mk ((EuclideanSpace.equiv (Fin 2) ℝ).symm.continuous.comp ?_) _
     refine continuous_pi fun i => ?_; fin_cases i
@@ -77,10 +84,8 @@ theorem arc_cancelled_of_circle_filling {B X : Set (W U)} {N : NeatFrontier U X}
     · exact (Real.continuous_sin.comp (continuous_const.mul continuous_subtype_val)).neg
   have huUpS (t : unitInterval) : (uUp t).val ∈ cutCircle := by
     rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq]; simp [uUp, Fin.sum_univ_two]
-    rw [Real.cos_sq_add_sin_sq]; norm_num
   have huLoS (t : unitInterval) : (uLo t).val ∈ cutCircle := by
     rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq]; simp [uLo, Fin.sum_univ_two]
-    rw [Real.cos_sq_add_sin_sq]; norm_num
   have hSinNN (t : unitInterval) : 0 ≤ Real.sin (Real.pi * (t : ℝ)) :=
     Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le t.property.1)
       (mul_le_of_le_one_right Real.pi_pos.le t.property.2)
@@ -120,13 +125,11 @@ theorem arc_cancelled_of_circle_filling {B X : Set (W U)} {N : NeatFrontier U X}
       (Φ (uUp t)).val = A.left.val ∨ (Φ (uUp t)).val = A.right.val := by
     let u := A.chart.symm ⟨(Φ (uUp t)).val, hUpInD t⟩
     have huEq : (A.chart u).val = (Φ (uUp t)).val := congrArg Subtype.val (A.chart.apply_symm_apply _)
-    rcases (A.endpoints u).mp (huEq.symm ▸ hEndInX t ht) with rfl | rfl
-    · exact Or.inl huEq.symm
-    · exact Or.inr huEq.symm
+    rcases (A.endpoints u).mp (huEq.symm ▸ hEndInX t ht) with hu | hu
+    · exact Or.inl (huEq.symm.trans (by rw [hu]; rfl))
+    · exact Or.inr (huEq.symm.trans (by rw [hu]; rfl))
   let pUp : Path (uUp 0) (uUp 1) := ⟨⟨uUp, huUpCont⟩, rfl, rfl⟩
   let pLo : Path (uUp 0) (uUp 1) := ⟨⟨uLo, huLoCont⟩, hEnd0.symm, hEnd1.symm⟩
-  have hHomDisk : pUp.Homotopic pLo := closedBall_paths_homotopic pUp pLo
-  have hHomY : (pUp.map Φ.continuous).Homotopic (pLo.map Φ.continuous) := hHomDisk.map Φ.continuous
   let α : Path (inc X Y hXY A.left) (inc X Y hXY A.right) :=
     ⟨⟨fun t => ⟨(A.chart t).val, hDY (A.chart t).property⟩,
       (continuous_subtype_val.comp A.chart.continuous).subtype_mk _⟩, rfl, rfl⟩
@@ -140,34 +143,55 @@ theorem arc_cancelled_of_circle_filling {B X : Set (W U)} {N : NeatFrontier U X}
     have hArcD : qA.Homotopic qUpD := halfArc_paths_homotopic A qA qUpD
     let γ : Path A.left A.right :=
       ⟨⟨fun t => ⟨(Φ (uLo t)).val, hLoInX t⟩, (continuous_subtype_val.comp (Φ.continuous.comp huLoCont)).subtype_mk _⟩,
-        Subtype.ext (by rw [← hEnd0]; exact h0L), Subtype.ext (by rw [← hEnd1]; exact h1R)⟩
+        Subtype.ext (by change (Φ (uLo 0)).val = A.left.val; rw [← hEnd0]; exact h0L),
+        Subtype.ext (by change (Φ (uLo 1)).val = A.right.val; rw [← hEnd1]; exact h1R)⟩
     refine ⟨γ, ?_⟩
-    have hStep1 : α.Homotopic (qUpD.map (inc M.site.disk Y hDY).continuous) :=
-      (hArcD.map (inc M.site.disk Y hDY).continuous).cast (Path.ext fun _ => rfl) (Path.ext fun _ => rfl)
+    have hStep1 : α.Homotopic (qUpD.map (inc M.site.disk Y hDY).continuous) := by
+      have hM := path_homotopic_map hArcD (inc M.site.disk Y hDY).continuous
+      have hEq : qA.map (inc M.site.disk Y hDY).continuous = α := Path.ext (funext fun _ => rfl)
+      exact hEq ▸ hM
+    obtain ⟨H⟩ := closedBall_paths_homotopic pUp pLo
     have hStep2 : (qUpD.map (inc M.site.disk Y hDY).continuous).Homotopic
         (γ.map (inc X Y hXY).continuous) :=
-      hHomY.cast (Path.ext fun _ => rfl) (Path.ext fun _ => rfl)
+      ⟨{ toFun := fun z => Φ (H z)
+         continuous_toFun := Φ.continuous.comp H.continuous
+         map_zero_left := fun t => Subtype.ext (congrArg (fun x => (Φ x).val) (H.apply_zero t))
+         map_one_left := fun t => Subtype.ext (congrArg (fun x => (Φ x).val) (H.apply_one t))
+         prop' := fun s t ht => by
+           rcases ht with rfl | rfl
+           · exact Subtype.ext (congrArg (fun x => (Φ x).val) (H.prop' s 0 (Or.inl rfl)))
+           · exact Subtype.ext (congrArg (fun x => (Φ x).val) (H.prop' s 1 (Or.inr rfl))) }⟩
     exact hStep1.trans hStep2
   · have h1L : (Φ (uUp 1)).val = A.left.val :=
       (hEndMatch 1 (Or.inr rfl)).resolve_right fun h1R => hNe01 (h0R.trans h1R.symm)
     let qUpD : Path (A.chart 0) (A.chart 1) :=
       ⟨⟨fun t => ⟨(Φ (uUp (unitInterval.symm t))).val, hUpInD _⟩,
         (continuous_subtype_val.comp (Φ.continuous.comp (huUpCont.comp unitInterval.continuous_symm))).subtype_mk _⟩,
-        Subtype.ext (by simpa using h1L), Subtype.ext (by simpa using h0R)⟩
+        Subtype.ext (by change (Φ (uUp (unitInterval.symm 0))).val = A.left.val; rw [unitInterval.symm_zero]; exact h1L),
+        Subtype.ext (by change (Φ (uUp (unitInterval.symm 1))).val = A.right.val; rw [unitInterval.symm_one]; exact h0R)⟩
     let qA : Path (A.chart 0) (A.chart 1) := ⟨⟨A.chart, A.chart.continuous⟩, rfl, rfl⟩
     have hArcD : qA.Homotopic qUpD := halfArc_paths_homotopic A qA qUpD
     let γ : Path A.left A.right :=
       ⟨⟨fun t => ⟨(Φ (uLo (unitInterval.symm t))).val, hLoInX _⟩,
         (continuous_subtype_val.comp (Φ.continuous.comp (huLoCont.comp unitInterval.continuous_symm))).subtype_mk _⟩,
-        Subtype.ext (by simp [← hEnd1, h1L]), Subtype.ext (by simp [← hEnd0, h0R])⟩
+        Subtype.ext (by change (Φ (uLo (unitInterval.symm 0))).val = A.left.val; rw [unitInterval.symm_zero, ← hEnd1]; exact h1L),
+        Subtype.ext (by change (Φ (uLo (unitInterval.symm 1))).val = A.right.val; rw [unitInterval.symm_one, ← hEnd0]; exact h0R)⟩
     refine ⟨γ, ?_⟩
-    have hStep1 : α.Homotopic (qUpD.map (inc M.site.disk Y hDY).continuous) :=
-      (hArcD.map (inc M.site.disk Y hDY).continuous).cast (Path.ext fun _ => rfl) (Path.ext fun _ => rfl)
-    have hHomS : (pUp.symm.map Φ.continuous).Homotopic (pLo.symm.map Φ.continuous) :=
-      (closedBall_paths_homotopic pUp.symm pLo.symm).map Φ.continuous
+    have hStep1 : α.Homotopic (qUpD.map (inc M.site.disk Y hDY).continuous) := by
+      have hM := path_homotopic_map hArcD (inc M.site.disk Y hDY).continuous
+      have hEq : qA.map (inc M.site.disk Y hDY).continuous = α := Path.ext (funext fun _ => rfl)
+      exact hEq ▸ hM
+    obtain ⟨H⟩ := closedBall_paths_homotopic pUp.symm pLo.symm
     have hStep2 : (qUpD.map (inc M.site.disk Y hDY).continuous).Homotopic
         (γ.map (inc X Y hXY).continuous) :=
-      hHomS.cast (Path.ext fun _ => rfl) (Path.ext fun _ => rfl)
+      ⟨{ toFun := fun z => Φ (H z)
+         continuous_toFun := Φ.continuous.comp H.continuous
+         map_zero_left := fun t => Subtype.ext (congrArg (fun x => (Φ x).val) (H.apply_zero t))
+         map_one_left := fun t => Subtype.ext (congrArg (fun x => (Φ x).val) (H.apply_one t))
+         prop' := fun s t ht => by
+           rcases ht with rfl | rfl
+           · exact Subtype.ext (congrArg (fun x => (Φ x).val) (H.prop' s 0 (Or.inl rfl)))
+           · exact Subtype.ext (congrArg (fun x => (Φ x).val) (H.prop' s 1 (Or.inr rfl))) }⟩
     exact hStep1.trans hStep2
 
 end Poincare4D.H1.Handle.I3W

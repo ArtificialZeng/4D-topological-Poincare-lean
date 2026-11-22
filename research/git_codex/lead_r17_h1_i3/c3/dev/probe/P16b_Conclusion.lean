@@ -57,9 +57,9 @@ private theorem lower_marks_in_move2_subtract {B X : Set (W U)} {N : NeatFrontie
     ∀ j t, ((A'.mark j).path t).val ∈ r'.tail := by
   intro A' j t
   let x := lowerBoundaryRead E j t
-  have hInR : x ∈ r.tail := by
-    have h1 := lower_marks_in_half_result' C M r hOther hLower comp j t
-    simpa only [(comp j).read_lower t] using h1
+  have hInR : x ∈ r.tail :=
+    (show (((lowerEdgePresentation E.presentation comp).mark j).path t).val = x from (comp j).read_lower t) ▸
+      lower_marks_in_half_result' C M r hOther hLower comp j t
   have hOut' : x ∉ M'.window := fun hw => by
     by_cases hj : j = C.i
     · subst hj; exact disjoint_left.mp hLower' (mem_range_self t) (subset_closure hw)
@@ -74,7 +74,7 @@ private theorem lower_marks_in_move2_subtract {B X : Set (W U)} {N : NeatFrontie
 theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
     LinkedHalfCutUpdateLeafR3 R := by
   classical
-  intro m b n X N S hFX hLink C
+  intro m b n X N S hLink hFX C
   have hB := I5X.isOpen_band R m b
   obtain ⟨M, W_car, hSide, hFlat, hClB, hOther, hLower, hRest, hWOpen, hCarrW, hOpp, hFar⟩ :=
     isolated_half_exchange_R3_sharp S C hB
@@ -86,7 +86,7 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
     isolated_move2_exchange S hB hFX C M hFlat hClB hOther r F hFC hFD hUp hLo hSurvFr H_shift hSh0 hSh1 hShMem
   refine ⟨M', hm', hClB'.trans inter_subset_left, fun r' hInv' => ?_⟩
   obtain ⟨hArcFun, p₁, H_p, hHp0, hHp1, hHpMem⟩ := hAfter r'
-  obtain ⟨V_new, Q_new, G_new, hVnewOpen, hVnewSub, hEqCirc, hDisjNew, hBdryNew, hPreNew⟩ :=
+  obtain ⟨V_new, Q_new, G_new, ⟨hBdryNew⟩, hVnewOpen, hVnewSub, hEqCirc, hDisjNew, hPreNew⟩ :=
     post_move2_patched_disk S hB C M W_car hFlat hLower hRest hOpp hFar r F hRpos hDSubBall hSphereVopp hSurvFr
       M' hm' hSelf' r' H_p hHp0 hHp1 hHpMem
   -- Build presentation `A_final : Presentation r'.tail`.
@@ -101,11 +101,11 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
     exact ⟨z, ⟨sphere_subset_closedBall hzS, fun hzU =>
       (mem_ball_zero_iff.mp (hDSubBall (image_mono ball_subset_closedBall hzU))).ne (mem_sphere_zero_iff_norm.mp hzS)⟩, rfl⟩
   have hModeDisj : M.mode = .subtract ∨ M.mode = .attach := by cases M.mode <;> simp
-  have hPresEx : ∃ A_fin : Presentation r'.tail,
-      A_fin.count = S.geometry.presentation.count ∧
-      (∀ j : Fin S.geometry.presentation.count, (A_fin.mark (cast (by omega) j)).side = (A₀.mark j).side) ∧
+  have hPresEx : ∃ (A_fin : Presentation r'.tail) (hCountEq : A_fin.count = S.geometry.presentation.count),
+      (∀ j : Fin S.geometry.presentation.count,
+        (A_fin.mark (Fin.cast hCountEq.symm j)).side = (S.geometry.presentation.mark j).side) ∧
       (∀ j : Fin S.geometry.presentation.count, ∀ t : unitInterval,
-        ((A_fin.mark (cast (by omega) j)).path t).val = lowerBoundaryRead S.geometry j t) := by
+        ((A_fin.mark (Fin.cast hCountEq.symm j)).path t).val = lowerBoundaryRead S.geometry j t) := by
     rcases hModeDisj with hm | hm
     · let A1 := half_subtract_pull_presentation M r hm A₀
         (lower_marks_in_half_result' C.toBoundaryCut M r hOther hLower comp)
@@ -128,8 +128,8 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
   have hSurvOther (j : Fin S.geometry.presentation.count) (hj : j ≠ C.i) :
       diskFrontierPreimage r'.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
       DiskRegularAt r'.neat (S.geometry.disk j).read := by
-    have h1 := disk_survives_off_exchange r.outside (S.geometry.disk j) (hOther j hj)
-    have h2 := disk_survives_off_exchange r'.outside (rebuildDiskResult (S.geometry.disk j) h1.2) (hOther' j hj)
+    have h1 := disk_survives_off_exchange (L := r.neat) r.outside (S.geometry.disk j) (hOther j hj)
+    have h2 := disk_survives_off_exchange (L := r'.neat) r'.outside (rebuildDiskResult (S.geometry.disk j) h1.2) (hOther' j hj)
     exact ⟨h2.1.trans h1.1, h2.2⟩
   let idx (k : Fin A_fin.count) : Fin S.geometry.presentation.count := ⟨k.val, hCountEq ▸ k.isLt⟩
   let entry (k : Fin A_fin.count) :
@@ -140,13 +140,16 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
       rebuildDiskResult (S.geometry.disk (idx k)) (hSurvOther (idx k) hk).2⟩
   have hReadAt (k : Fin A_fin.count) :
       (entry k).2.2.read = if idx k = C.i then G_new.read else (S.geometry.disk (idx k)).read := by
-    dsimp only [entry]; split_ifs <;> rfl
+    dsimp only [entry]; by_cases h : idx k = C.i
+    · rw [dif_pos h, if_pos h]
+    · rw [dif_neg h, if_neg h]; rfl
   have hCompFin (k : Fin A_fin.count) : Nonempty (DiskMarkComparison A_fin k (entry k).2.2.read) := by
     apply mark_comparison_of_exact_lower
     intro t
-    have hkCast : cast (by omega) (idx k) = k := by apply Fin.ext; simp [idx]
-    have hPath : ((A_fin.mark k).path t).val = lowerBoundaryRead S.geometry (idx k) t := by
-      simpa only [hkCast] using hPathEq (idx k) t
+    have hkCast : Fin.cast hCountEq.symm (idx k) = k := Fin.ext rfl
+    have hPath : ((A_fin.mark k).path t).val = lowerBoundaryRead S.geometry (idx k) t :=
+      hkCast ▸ hPathEq (idx k) t
+    change ((A_fin.mark k).path t).val = (entry k).2.2.read (Complex.orthonormalBasisOneI.repr (lowerSemicircle t).val)
     rw [hPath, hReadAt k]
     split_ifs with hci
     · rw [hci]
@@ -155,14 +158,15 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
       exact (hEqCirc hzS).symm
     · rfl
   let D_fin (k : Fin A_fin.count) : ExchangeBoundaryMark r'.neat (A_fin.mark k).side (entry k).2.2.read := by
-    have hkCast : cast (by omega) (idx k) = k := by apply Fin.ext; simp [idx]
-    have hS : (A_fin.mark k).side = (S.geometry.presentation.mark (idx k)).side := by
-      simpa only [hkCast] using hSideEq (idx k)
+    have hkCast : Fin.cast hCountEq.symm (idx k) = k := Fin.ext rfl
+    have hS : (A_fin.mark k).side = (S.geometry.presentation.mark (idx k)).side :=
+      hkCast ▸ hSideEq (idx k)
     rw [hS, hReadAt k]
     split_ifs with hci
     · rw [hci]; exact hBdryNew
-    · have hB1 := boundary_mark_off_exchange r.outside (S.geometry.boundary (idx k))
-        ((hOther (idx k) hci).mono_left (image_mono sphere_subset_closedBall))
+    · let hB1 : ExchangeBoundaryMark r.neat (S.geometry.presentation.mark (idx k)).side (S.geometry.disk (idx k)).read :=
+        boundary_mark_off_exchange r.outside (S.geometry.boundary (idx k))
+          ((hOther (idx k) hci).mono_left (image_mono sphere_subset_closedBall))
       exact boundary_mark_off_exchange r'.outside hB1
         ((hOther' (idx k) hci).mono_left (image_mono sphere_subset_closedBall))
   let E_fin : ExchangeGeometry (H1.band R m b) r'.neat :=
@@ -174,7 +178,8 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
       disk := fun k => (entry k).2.2
       disjoint := fun k₁ k₂ hk12 => by
         dsimp only; rw [hReadAt k₁, hReadAt k₂]
-        have hIdxNe : idx k₁ ≠ idx k₂ := fun h => hk12 (Fin.ext (congrArg Fin.val h))
+        have hIdxNe : idx k₁ ≠ idx k₂ := fun h =>
+          hk12 (Fin.ext (congrArg (fun x : Fin S.geometry.presentation.count => x.val) h))
         by_cases h1 : idx k₁ = C.i <;> by_cases h2 : idx k₂ = C.i
         · exact (hIdxNe (h1.trans h2.symm)).elim
         · rw [if_pos h1, if_neg h2]; exact hDisjNew (idx k₂) h2
@@ -183,12 +188,11 @@ theorem linkedHalfCutUpdateLeafR3_holds (R : OriginalRealization U) :
       boundary := D_fin
       retained := marked_relations_of_retained_reads (A := A_fin) (fun k => (entry k).2.2.read) hCompFin D_fin
         (fun k => (entry k).2.2.smooth.continuousOn) }
-  have hDrop := contour_count_strictly_drops (i := C.i) (p := C.curved 0) (C.curved_level 0)
+  have hDrop := contour_count_strictly_drops
+    (new := fun j => diskFrontierPreimage r'.neat (if j = C.i then G_new.read else (S.geometry.disk j).read))
+    (i := C.i) (p := C.curved 0) (C.curved_level 0)
     S.finite_contours
-    (show diskFrontierPreimage r'.neat (if C.i = C.i then G_new.read else (S.geometry.disk C.i).read) =
-      diskFrontierPreimage N (S.geometry.disk C.i).read \
-        connectedComponentIn (diskFrontierPreimage N (S.geometry.disk C.i).read) (C.curved 0) by
-      rw [if_pos rfl, hPreNew, boundaryCutR2_curved_is_component C])
+    (by rw [if_pos rfl, hPreNew, boundaryCutR2_curved_is_component C])
     (fun j hj => by rw [if_neg hj]; exact (hSurvOther j hj).1)
   let eIdx : Fin A_fin.count ≃ Fin S.geometry.presentation.count :=
     { toFun := idx, invFun := fun j => ⟨j.val, hCountEq.symm ▸ j.isLt⟩,
