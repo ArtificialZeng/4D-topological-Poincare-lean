@@ -1,0 +1,123 @@
+theorem42AdjustedChildFamily : (h41 : theorem41Strong) →
+  {Q : LevelTree} →
+    (G : GeometricTower Q 3) →
+      (pin : BlockPin G) →
+        {B : StageBase Q 3} →
+          (C : (s : SeamIndex Q 3) → SeamCollar B s) →
+            (lam : PortIndex Q 0 → ℝ) →
+              (hpos : ∀ (a : PortIndex Q 0), 0 < lam a) →
+                (hlt : ∀ (a : PortIndex Q 0), lam a < 1) →
+                  Theorem42AdjustedChildFamily C (theorem42ChildReembeddings h41 G pin) lam hpos hlt
+theorem42RootSeam : (Q : LevelTree) → PortIndex Q 0 → SeamIndex Q 3
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/AuditB7AdjustedChildFamily.lean:27:3: error: Type mismatch
+  this
+has type
+  seamPort (theorem42RootSeam Q a) = a
+of sort `Prop` but is expected to have type
+  ?m.38 Q a
+of sort `Type ?u.12`
+K.map : C(↑(Stage J.tree 2), ↑(Stage Q 3))
+K.height_pos : 0 < K.height
+K.height_lt : K.height < C.ε
+K.embedding : IsEmbedding ⇑K.map
+K.range_subset : range ⇑K.map ⊆ branchSet Q 2 a
+K.avoids_boundary : Disjoint (range ⇑K.map) (physicalBoundary Q 3)
+K.root_eq : ∀ (p : RootTorus J.tree),
+  K.map ((rootMark J.tree 2) p) =
+    (blockIn Q 3 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (compressMark lam hpos hlt (castTorus ⋯ p)))
+K.original_spine_eq : ∀ (i : ℕ) (hi : i ≤ 1),
+  ⇑((theorem42Branches G pin a).reembeddingInto J) '' lowerSpine J.tower.spines ⟨i, ⋯⟩ =
+    branchSet Q 2 a ∩ lowerSpine G.spines ⟨i + 1, ⋯⟩
+K.spine_fixed : ∀ (i : ℕ) (hi : i ≤ 1),
+  ∀ x ∈ lowerSpine J.tower.spines ⟨i, ⋯⟩, K.map x = ((theorem42Branches G pin a).reembeddingInto J) x
+K.spine_eq : ∀ (i : ℕ) (hi : i ≤ 1),
+  ⇑K.map '' lowerSpine J.tower.spines ⟨i, ⋯⟩ = branchSet Q 2 a ∩ lowerSpine G.spines ⟨i + 1, ⋯⟩
+F.pairwise_disjoint : Pairwise fun a b => Disjoint (range ⇑(F.child a).map) (range ⇑(F.child b).map)
+F.original_negligible : ∀ (a : PortIndex Q 0), (D.J a).into.Negligible (theorem42Branches G pin a).tower.spines
+Poincare4D.B7BBranch.AdjustedChild._proof_1: [propext, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_2: [propext, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_3: []
+Poincare4D.B7BBranch.adjustChild._proof_19: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_1: [propext, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.ctorIdx: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild._proof_2: [propext, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_4: [propext, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild._sizeOf_inst: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_18: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild._sizeOf_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.spine_eq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.range_subset: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_17: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.height_lt: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.avoids_boundary: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.embedding: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_6: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_15: [propext, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.recOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_24: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.spine_fixed: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.root_eq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.rec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.height: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.height_pos: [propext, Classical.choice, Quot.sound]
+_private.B7AdjustedChild.0.Poincare4D.B7BBranch.castTorus_compressMark: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_11: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_14: [propext, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_16: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_21: []
+Poincare4D.B7BBranch.AdjustedChild.map: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_23: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_10: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_13: [propext, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.original_spine_eq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_20: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_5: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.noConfusionType: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk.injEq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk.sizeOf_spec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_8: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_9: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk._flat_ctor: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_7: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_22: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.casesOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk.inj: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.AdjustedChild.mk.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.adjustChild._proof_12: [propext, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.noConfusionType: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.branchSet_pairwise_disjoint: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily._proof_5: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.casesOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk.injEq: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.ctorIdx: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily._sizeOf_inst: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42RootSeam: [Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk.inj: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.child: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.recOn: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.rec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42RootSeam._proof_1: []
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily._sizeOf_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.pairwise_disjoint: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk._flat_ctor: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily._proof_1: [Quot.sound]
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily._proof_4: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.mk.sizeOf_spec: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily._proof_2: []
+Poincare4D.B7BBranch.theorem42AdjustedChildFamily._proof_3: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.noConfusion: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7BBranch.seamPort_theorem42RootSeam: [Quot.sound]
+Poincare4D.B7BBranch.Theorem42AdjustedChildFamily.original_negligible: [propext, Classical.choice, Quot.sound]
+B7_ADJUSTED_CHILD_FAMILY_AUDIT_PASS owned=82 closure=85583 axioms=3
+
+exit=1 killed=None peak_rss_kb=0 secs=39 run=005-AuditB7AdjustedChildFamily

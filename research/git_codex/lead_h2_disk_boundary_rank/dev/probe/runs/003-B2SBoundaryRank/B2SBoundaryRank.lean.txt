@@ -1,0 +1,178 @@
+import B2SDiskReparam
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+noncomputable section
+set_option autoImplicit false
+
+open Set Metric MeasureTheory Function
+open scoped ContDiff Manifold
+
+namespace Poincare4D.B2S
+
+/-- A perturbation supported in value off the unit circle. -/
+def boundaryRankPerturbation (D : DiskInput E4) (v : E4) (z : ℂ) : E4 :=
+  D.F z + (Complex.normSq z - 1) • v
+
+private theorem perturbation_contDiff (D : DiskInput E4) (v : E4) :
+    ContDiff ℝ ∞ (boundaryRankPerturbation D v) := by
+  have hF := D.smooth.contDiff
+  have hsq : ContDiff ℝ ∞ (fun z : ℂ => Complex.normSq z) := by
+    simp only [Complex.normSq_apply]
+    fun_prop
+  exact hF.add ((hsq.sub contDiff_const).smul contDiff_const)
+
+private theorem perturbation_fderiv (D : DiskInput E4) (v : E4) (z w : ℂ) :
+    fderiv ℝ (boundaryRankPerturbation D v) z w =
+      fderiv ℝ D.F z w + (2 * (star z * w).re) • v := by
+  have hF := (D.smooth.contDiff.differentiable (by simp) z).hasFDerivAt
+  have hr := Complex.reCLM.hasFDerivAt (x := z)
+  have hi := Complex.imCLM.hasFDerivAt (x := z)
+  have hd := (hr.mul hr).add (hi.mul hi)
+  have h := hF.add ((hd.sub_const (1 : ℝ)).smul_const v)
+  simp only [Complex.normSq_apply, boundaryRankPerturbation]
+  rw [h.fderiv]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, Complex.reCLM_apply, Complex.imCLM_apply,
+    smul_eq_mul, Complex.mul_re, Complex.star_def, Complex.conj_re, Complex.conj_im]
+  congr 2
+  ring
+
+private theorem radial_tangent_decomposition (z w : ℂ) (hz : ‖z‖ = 1) :
+    (star z * w).re • z + (star z * w).im • (Complex.I * z) = w := by
+  have hz' : star z * z = 1 := by
+    rw [Complex.star_def, Complex.conj_mul', hz]
+    norm_num
+  calc
+    _ = ((↑(star z * w).re : ℂ) + ↑(star z * w).im * Complex.I) * z := by
+      simp only [Complex.real_smul]
+      ring
+    _ = w := by
+      rw [Complex.re_add_im]
+      calc
+        (star z * w) * z = (star z * z) * w := by ring
+        _ = w := by rw [hz', one_mul]
+
+private theorem tangent_re_zero (z : ℂ) (hz : ‖z‖ = 1) :
+    (star z * (Complex.I * z)).re = 0 := by
+  have he : star z * (Complex.I * z) = (star z * z) * Complex.I := by ring
+  rw [he, Complex.star_def, Complex.conj_mul', hz]
+  norm_num
+
+private theorem radial_re_one (z : ℂ) (hz : ‖z‖ = 1) : (star z * z).re = 1 := by
+  rw [Complex.star_def, Complex.conj_mul', hz]
+  norm_num
+
+private theorem exists_bad_radial_coefficient (D : DiskInput E4) (v : E4)
+    (z : ℂ) (hz : ‖z‖ = 1)
+    (hbad : ¬ Injective (fderiv ℝ (boundaryRankPerturbation D v) z)) :
+    ∃ λ : ℝ, v = (2 : ℝ)⁻¹ •
+      (λ • fderiv ℝ D.F z (Complex.I * z) - fderiv ℝ D.F z z) := by
+  let L := fderiv ℝ (boundaryRankPerturbation D v) z
+  have hz0 : z ≠ 0 := by
+    intro h
+    simp [h] at hz
+  have ht : L (Complex.I * z) = fderiv ℝ D.F z (Complex.I * z) := by
+    simp [L, perturbation_fderiv, tangent_re_zero z hz]
+  have ht0 : L (Complex.I * z) ≠ 0 := by
+    rw [ht]
+    intro h
+    apply mul_ne_zero Complex.I_ne_zero hz0
+    exact D.boundary_immersion z hz (Complex.I * z) (tangent_re_zero z hz)
+      (by simpa only [mfderiv_eq_fderiv] using h)
+  have hr : L z = fderiv ℝ D.F z z + (2 : ℝ) • v := by
+    simp [L, perturbation_fderiv, radial_re_one z hz]
+  have hker : ¬ ∀ w : ℂ, L w = 0 → w = 0 := by
+    intro h
+    apply hbad
+    exact LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr h)
+  push Not at hker
+  obtain ⟨w, hw, hw0⟩ := hker
+  let a := (star z * w).re
+  let b := (star z * w).im
+  have hab : a • z + b • (Complex.I * z) = w := radial_tangent_decomposition z w hz
+  have he : a • L z + b • L (Complex.I * z) = 0 := by
+    rw [← map_smul, ← map_smul, ← map_add, hab, hw]
+  have ha : a ≠ 0 := by
+    intro ha
+    have hb : b = 0 := by
+      simpa [ha, smul_eq_zero, ht0] using he
+    exact hw0 (by simpa [ha, hb] using hab.symm)
+  have hrel : L z = (a⁻¹ * -b) • L (Complex.I * z) := by
+    calc
+      L z = a⁻¹ • (a • L z) := by rw [smul_smul, inv_mul_cancel₀ ha, one_smul]
+      _ = a⁻¹ • -(b • L (Complex.I * z)) := by rw [eq_neg_of_add_eq_zero_left he]
+      _ = _ := by rw [← neg_smul, smul_smul]
+  rw [ht, hr] at hrel
+  refine ⟨a⁻¹ * -b, ?_⟩
+  calc
+    v = (2 : ℝ)⁻¹ • ((2 : ℝ) • v) := by rw [smul_smul]; norm_num
+    _ = _ := by rw [eq_sub_of_add_eq' hrel]
+
+/-- The first complex coordinate holds the angle and coefficient.
+The second complex coordinate supplies the two unused real directions. -/
+private def badParameterMap (D : DiskInput E4) (p : E4) : E4 :=
+  let z := (_root_.Circle.exp p.1.re : ℂ)
+  (2 : ℝ)⁻¹ • (p.1.im • fderiv ℝ D.F z (Complex.I * z) - fderiv ℝ D.F z z)
+
+private theorem badParameterMap_differentiable (D : DiskInput E4) :
+    Differentiable ℝ (badParameterMap D) := by
+  have hz : ContDiff ℝ 1 (fun p : E4 => (_root_.Circle.exp p.1.re : ℂ)) := by
+    simp only [_root_.Circle.coe_exp]
+    fun_prop
+  have hd : ContDiff ℝ 1 (fderiv ℝ D.F) :=
+    D.smooth.contDiff.fderiv_right (by simp)
+  have hL := hd.comp hz
+  have ht : ContDiff ℝ 1 (fun p : E4 => Complex.I * (_root_.Circle.exp p.1.re : ℂ)) :=
+    contDiff_const.mul hz
+  have hλ : ContDiff ℝ 1 (fun p : E4 => p.1.im) := by fun_prop
+  have h : ContDiff ℝ 1 (badParameterMap D) :=
+    contDiff_const.smul ((hλ.smul (hL.clm_apply ht)).sub (hL.clm_apply hz))
+  exact h.differentiable (by norm_num)
+
+private theorem badParameterMap_det (D : DiskInput E4) (p : E4) :
+    (fderiv ℝ (badParameterMap D) p).det = 0 := by
+  let g : ℂ → E4 := fun u => badParameterMap D (u, 0)
+  have hi : Differentiable ℝ (fun u : ℂ => (u, (0 : ℂ))) :=
+    differentiable_id.prodMk differentiable_const
+  have hg : Differentiable ℝ g := (badParameterMap_differentiable D).comp hi
+  have he : badParameterMap D = g ∘ Prod.fst := rfl
+  apply LinearMap.det_eq_zero_iff_ker_ne_bot.mpr
+  intro hker
+  have hz : fderiv ℝ (badParameterMap D) p (0, 1) = 0 := by
+    rw [he, fderiv_comp p (hg p.1) differentiableAt_fst,
+      (hasFDerivAt_fst (𝕜 := ℝ) (p := p)).fderiv]
+    simp
+  have h01 := LinearMap.ker_eq_bot'.mp hker (0, 1) hz
+  simpa using congrArg Prod.snd h01
+
+private theorem exists_small_outside_bad_range (D : DiskInput E4)
+    {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ v : E4, ‖v‖ < ρ ∧ v ∉ range (badParameterMap D) := by
+  let μ : Measure E4 := (Module.finBasis ℝ E4).addHaar
+  have hnull : μ (range (badParameterMap D)) = 0 := by
+    rw [← image_univ]
+    apply addHaar_image_eq_zero_of_det_fderivWithin_eq_zero μ
+      (fun p _ => (badParameterMap_differentiable D p).hasFDerivAt.hasFDerivWithinAt)
+    exact fun p _ => badParameterMap_det D p
+  by_contra hn
+  push Not at hn
+  have hsub : ball (0 : E4) ρ ⊆ range (badParameterMap D) :=
+    fun x hx => hn x (mem_ball_zero_iff.mp hx)
+  have hz : μ (ball (0 : E4) ρ) = 0 :=
+    le_antisymm ((measure_mono hsub).trans hnull.le) bot_le
+  exact (ne_of_gt (isOpen_ball.measure_pos μ ⟨0, mem_ball_self hρ⟩)) hz
+
+private theorem injective_on_circle_of_good (D : DiskInput E4) (v : E4)
+    (hv : v ∉ range (badParameterMap D)) (z : ℂ) (hz : ‖z‖ = 1) :
+    Injective (fderiv ℝ (boundaryRankPerturbation D v) z) := by
+  by_contra hbad
+  obtain ⟨λ, he⟩ := exists_bad_radial_coefficient D v z hz hbad
+  let q : _root_.Circle := ⟨z, mem_sphere_zero_iff_norm.mpr hz⟩
+  obtain ⟨t, ht⟩ := _root_.Circle.exp_surjective q
+  have ht' : (_root_.Circle.exp t : ℂ) = z := congrArg Subtype.val ht
+  apply hv
+  refine ⟨(⟨t, λ⟩, 0), ?_⟩
+  simpa only [badParameterMap, ht'] using he.symm
+
+end Poincare4D.B2S

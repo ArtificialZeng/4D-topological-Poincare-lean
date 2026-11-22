@@ -1,0 +1,60 @@
+LinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]
+  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]
+  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V
+LinearEquiv.ofFinrankEq.{u, v, v'} {R : Type u} (M : Type v) (M' : Type v') [Semiring R] [AddCommMonoid M] [Module R M]
+  [Module.Free R M] [AddCommMonoid M'] [Module R M'] [Module.Free R M'] [StrongRankCondition R] [Module.Finite R M]
+  [Module.Finite R M'] (cond : Module.finrank R M = Module.finrank R M') : M ≃ₗ[R] M'
+LinearEquiv.toContinuousLinearEquiv.{u, v, w} {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {F : Type w}
+  [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [CompleteSpace 𝕜]
+  [T2Space E] [T2Space F] [FiniteDimensional 𝕜 E] (e : E ≃ₗ[𝕜] F) : E ≃L[𝕜] F
+LinearEquiv.ofBijective.{u_1, u_2, u_4, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_M₂ : Module R₂ M₂} {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} (f : M →ₛₗ[σ₁₂] M₂) [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (hf : Bijective ⇑f) :
+  M ≃ₛₗ[σ₁₂] M₂
+LinearMap.range_eq_top.mpr : Surjective ⇑?m.13 → LinearMap.range ?m.13 = ⊤
+LinearMap.codRestrict.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} (p : Submodule R₂ M₂)
+  (f : M →ₛₗ[σ₁₂] M₂) (h : ∀ (c : M), f c ∈ p) : M →ₛₗ[σ₁₂] ↥p
+ContinuousLinearMap.prod.{u_1, u_2, u_3, u_4} {R : Type u_1} [Semiring R] {M₁ : Type u_2} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R M₁] {M₂ : Type u_3} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂]
+  {M₃ : Type u_4} [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R M₃] (f₁ : M₁ →L[R] M₂) (f₂ : M₁ →L[R] M₃) :
+  M₁ →L[R] M₂ × M₃
+OpenPartialHomeomorph.restr.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : OpenPartialHomeomorph X Y
+OpenPartialHomeomorph.restr_source.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : (e.restr s).source = e.source ∩ interior s
+OpenPartialHomeomorph.trans_source.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  (e ≫ₕ e').source = e.source ∩ ↑e ⁻¹' e'.source
+OpenPartialHomeomorph.trans_target.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  (e ≫ₕ e').target = e'.target ∩ ↑e'.symm ⁻¹' e.target
+ContinuousLinearEquiv.nhds.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace E]
+  (e : E ≃L[𝕜] F) : range ContinuousLinearEquiv.toContinuousLinearMap ∈ 𝓝 ↑e
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCProductAPI1118.lean:17:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.contMDiffOn_chartAt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCProductAPI1118.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffOn_chartAt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCProductAPI1118.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffOn_chartAt_symm`
+Topology.IsEmbedding.toHomeomorph_symm_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} (hf : IsEmbedding f) (x : X) : hf.toHomeomorph.symm ⟨f x, ⋯⟩ = x
+ContMDiffWithinAt.subtypeVal_comp_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] [ChartedSpace H M] [ChartedSpace H' M'] (U : TopologicalSpace.Opens M') (f : M → ↥U) (s : Set M)
+  (x : M) : ContMDiffWithinAt I I' ∞ (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' ∞ f s x
+ContMDiffAt.subtypeVal_comp_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] [ChartedSpace H M] [ChartedSpace H' M'] (U : TopologicalSpace.Opens M') (f : M → ↥U) (x : M) :
+  ContMDiffAt I I' ∞ (Subtype.val ∘ f) x ↔ ContMDiffAt I I' ∞ f x
+ContMDiffAt.congr_of_eventuallyEq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} {n : ℕ∞ω}
+  (h : ContMDiffAt I I' n f x) (h₁ : f₁ =ᶠ[𝓝 x] f) : ContMDiffAt I I' n f₁ x
+
+exit=1 killed=None peak_rss_kb=0 secs=6 run=064-ARCProductAPI1118

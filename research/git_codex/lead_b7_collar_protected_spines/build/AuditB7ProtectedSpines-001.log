@@ -1,0 +1,95 @@
+fun {T} {m} {B} {s} {h} =>
+  B7A.strip_child_core_normal_zero : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m} {h : ℝ}
+  (C : SeamCollar B s),
+  h < C.ε → ∀ {q : ℂ × ℂ}, q ∈ strip s.delta h → C.Γ q ∈ B7A.coreRange T m (s.d + 1) ⋯ s.w → q.2 = 0
+fun {T} {m} {B} {s} =>
+  B7A.exists_strip_disjoint_seamChildCylinders : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m}
+  (C : SeamCollar B s), ∃ h, 0 < h ∧ h < C.ε ∧ Disjoint (C.Γ '' strip s.delta h) (B7A.seamChildCylinders s)
+fun {T} {m} {B} {s} =>
+  B7A.exists_strip_protects_branch_spines : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T (m + 1)}
+  {s : SeamIndex T (m + 1)} (G : GeometricTower T (m + 1)),
+  BlockPin G →
+    ∀ (C : SeamCollar B s),
+      s.d = 0 →
+        have a := Row4Design.rootPortOf T s.d s.w;
+        ∃ h,
+          ∃ (hh : 0 < h) (hhε : h < C.ε),
+            ∀ (j : Fin (m + 1)) (q : ℂ × ℂ) (hq : q ∈ strip s.delta h),
+              C.Γ q ∈ range ⇑(B7A.into T a m) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+                q.2 = 0 ∧
+                  ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+                    compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q
+fun {T} {m} {B} {s} =>
+  B7A.exists_strip_protects_canonical_branch_images : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T (m + 1)}
+  {s : SeamIndex T (m + 1)} (G : GeometricTower T (m + 1)),
+  BlockPin G →
+    ∀ (C : SeamCollar B s),
+      s.d = 0 →
+        have a := Row4Design.rootPortOf T s.d s.w;
+        ∃ h,
+          ∃ (hh : 0 < h) (hhε : h < C.ε),
+            ∀ (j : Fin (m + 1)) (q : ℂ × ℂ) (hq : q ∈ strip s.delta h),
+              C.Γ q ∈ ⇑(B7A.into T a m) '' lowerSpine (SpinesR3Assembly.finiteSpines (B7A.tree T a) m) j →
+                q.2 = 0 ∧
+                  ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+                    compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q
+@B7A.upper_block_eq_child_of_mem_strip : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m} {h : ℝ}
+  (C : SeamCollar B s),
+  h < C.ε →
+    ∀ {q : ℂ × ℂ},
+      q ∈ strip s.delta h →
+        ∀ {d : ℕ} (hd : d ≤ m),
+          s.d + 1 ≤ d →
+            ∀ (v : FiniteBranchingPlumbingTower.Vertex T d),
+              C.Γ q ∈ range ⇑(PlacementContractR3.blockIn T m d hd v) → ⟨d, v⟩ = ⟨s.d + 1, s.w⟩
+@B7A.exists_strip_disjoint_of_disjoint_closedSeam : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m}
+  (C : SeamCollar B s) {F : Set ↑(Stage T m)},
+  IsClosed F → Disjoint F (closedSeam T m s) → ∃ h, 0 < h ∧ h < C.ε ∧ Disjoint (C.Γ '' strip s.delta h) F
+@depthZero_read : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m} {lam : ℝ} (C : SeamCollar B s)
+  (h : ℝ),
+  0 < lam →
+    lam < 1 →
+      ∀ {q : ℂ × ℂ},
+        q.1.im = 0 →
+          ‖q.2‖ ≤ s.delta →
+            ∃ a b,
+              a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+                ↑a.2 = (GlobalSelfPlumbing.normalRadius / s.delta) • q.2 ∧
+                  b.1 = a.1 ∧
+                    ↑b.2 = lam • ↑a.2 ∧
+                      C.Γ q = s.childMark a ∧
+                        C.Γ (compressCoord h lam q) = s.childMark b ∧
+                          C.Γ (compressCoord h lam q) ∉ PlacementContractR3.physicalBoundary T m
+@compressionMap_childMark : ∀ {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m} {h lam : ℝ}
+  (C : SeamCollar B s) (hh : 0 < h) (hhε : h < C.ε) (hlam_pos : 0 < lam) (hlam_lt : lam < 1)
+  (a : FiniteKinkPorts.OuterTorus s.count),
+  have b := compressMark lam hlam_pos hlam_lt a;
+  ∃ (ha : s.childMark a ∈ C.Γ '' strip s.delta h),
+    compressionMap C hh hhε hlam_pos hlam_lt ⟨s.childMark a, ha⟩ = s.childMark b ∧
+      ‖↑b.2‖ < GlobalSelfPlumbing.normalRadius ∧ s.childMark b ∉ PlacementContractR3.physicalBoundary T m
+Poincare4D.B7A.protectedStrip_subset_model: [propext, Classical.choice, Quot.sound]
+Poincare4D.SmoothStageLead.eArg.eq_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.upper_block_eq_child_of_mem_strip._proof_1_1: [propext, Quot.sound]
+Poincare4D.B7A.strip_mem_child_block: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.strip_child_core_normal_zero: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.seamChildCylinders: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.localConnecting_not_negative: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.disjoint_seamChildCylinders_closedSeam: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.strip_child_core_normal_zero._simp_1_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.isCompact_seamChildCylinders: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.upper_block_eq_child_of_mem_strip: [propext, Classical.choice, Quot.sound]
+_private.B7StripAvoidance.0.Poincare4D.B7A.continuousOn_protected_gamma: [propext, Classical.choice, Quot.sound]
+_private.B7StripAvoidance.0.Poincare4D.B7A.gamma_fract_phase: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.exists_strip_disjoint_seamChildCylinders: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.exists_strip_disjoint_of_disjoint_closedSeam: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.exists_strip_protects_branch_spines._proof_1: [propext, Quot.sound]
+Poincare4D.B7A.exists_strip_protects_canonical_branch_images: [propext, Classical.choice, Quot.sound]
+_private.B7ProtectedSpines.0.Poincare4D.B7A.strip_top_branch_spine_normal_zero._proof_1_1: [propext, Quot.sound]
+_private.B7ProtectedSpines.0.Poincare4D.B7A.strip_top_branch_spine_normal_zero._proof_1_2: [propext, Quot.sound]
+Poincare4D.B7A.exists_strip_protects_branch_spines: [propext, Classical.choice, Quot.sound]
+_private.B7ProtectedSpines.0.Poincare4D.B7A.coreRange_eq_of_index_eq: [propext, Classical.choice, Quot.sound]
+_private.B7ProtectedSpines.0.Poincare4D.B7A.cylinderRange_subset_seamChildCylinders: [propext,
+ Classical.choice,
+ Quot.sound]
+_private.B7ProtectedSpines.0.Poincare4D.B7A.strip_top_branch_spine_normal_zero: [propext, Classical.choice, Quot.sound]
+B7_PROTECTED_SPINES_AUDIT_PASS owned=23 closure=81802 axioms=3

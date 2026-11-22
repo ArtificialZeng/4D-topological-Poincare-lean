@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:16:28: error(lean.unknownIdentifier): Unknown constant `Poincare4D.Thm51Rows34.castTorus_trans`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:39:11: error(lean.unknownIdentifier): Unknown identifier `castTorus`
+
+Note: It is not possible to treat `castTorus` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:52:4: error(lean.unknownIdentifier): Unknown identifier `castTorus`
+
+Note: It is not possible to treat `castTorus` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:52:69: error(lean.unknownIdentifier): Unknown identifier `castTorus`
+
+Note: It is not possible to treat `castTorus` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:61:83: error: unsolved goals
+case this
+Q : LevelTree
+G✝ : GeometricTower Q 3
+pin✝ : BlockPin G✝
+B : StageBase Q 3
+s : SeamIndex Q 3
+G : GeometricTower Q 3
+pin : BlockPin G
+C : SeamCollar B s
+hs : s.d = 0
+lam : ℝ
+hpos : 0 < lam
+hlt : lam < 1
+J : Reembedding (theorem42Branches G pin (seamPort s)).tower 2
+agree : J.AgreesUpTo 1 ⋯ ⋯
+a : PortIndex Q 0 := seamPort s
+P : TopologicalSubTower G a := theorem42Branches G pin a
+H : have a := rootPortOf Q s.d s.w;
+∃ h,
+  ∃ (hh : 0 < h) (hhε : h < C.ε),
+    ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ strip s.delta h),
+      C.Γ q ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+        q.2 = 0 ∧
+          ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+            compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q :=
+  B7A.exists_strip_protects_branch_spines G pin C hs
+h : ℝ := Exists.choose H
+hh : 0 < Exists.choose H := Exists.choose (Exists.choose_spec H)
+hhε : Exists.choose H < C.ε := Exists.choose (Exists.choose_spec (Exists.choose_spec H))
+⊢ ?m.102
+
+Q : LevelTree
+G✝ : GeometricTower Q 3
+pin✝ : BlockPin G✝
+B : StageBase Q 3
+s : SeamIndex Q 3
+G : GeometricTower Q 3
+pin : BlockPin G
+C : SeamCollar B s
+hs : s.d = 0
+lam : ℝ
+hpos : 0 < lam
+hlt : lam < 1
+J : Reembedding (theorem42Branches G pin (seamPort s)).tower 2
+agree : J.AgreesUpTo 1 ⋯ ⋯
+a : PortIndex Q 0 := seamPort s
+P : TopologicalSubTower G a := theorem42Branches G pin a
+H : have a := rootPortOf Q s.d s.w;
+∃ h,
+  ∃ (hh : 0 < h) (hhε : h < C.ε),
+    ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ strip s.delta h),
+      C.Γ q ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+        q.2 = 0 ∧
+          ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+            compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q :=
+  B7A.exists_strip_protects_branch_spines G pin C hs
+h : ℝ := Exists.choose H
+hh : 0 < Exists.choose H := Exists.choose (Exists.choose_spec H)
+hhε : Exists.choose H < C.ε := Exists.choose (Exists.choose_spec (Exists.choose_spec H))
+this : ?m.102
+⊢ AdjustedChild C J lam hpos hlt
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:69:16: error: unexpected token ':='; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_adjusted_child_family/dev/probe/B7AdjustedChild.lean:89:27: error: unexpected token '⟨'; expected 'lemma'
+
+exit=1 killed=None peak_rss_kb=0 secs=43 run=001-B7AdjustedChild

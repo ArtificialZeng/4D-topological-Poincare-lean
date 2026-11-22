@@ -1,0 +1,27 @@
+EXACT_TYPE_PASS Poincare4D.B2S.exists_small_physical_planar_chart
+OWNED_PASS _private.B2SSmallSliceChart.0.Poincare4D.B2S.hasFDerivAt_thickened private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_small_physical_planar_chart private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+SUPPLIER_PASS B2SLocalStatements proofDependency=true [Poincare4D.B2S.DiskInput,
+ Poincare4D.B2S.RadialDisk,
+ Poincare4D.B2S.RadialDisk.immersion,
+ Poincare4D.B2S.RadialDisk.smooth,
+ Poincare4D.B2S.RadialDisk.image_in]
+SUPPLIER_PASS B2SLocalStatements proofDependency=false [Poincare4D.B2S.AmbientCircle,
+ Poincare4D.B2S.AmbientCircle.circle_in,
+ Poincare4D.B2S.AmbientCircle.terminal,
+ Poincare4D.B2S.B2S5Extend]
+SUPPLIER_PASS ComplementaryPlaneConsumer proofDependency=true [Poincare4D.ActualComplementaryPlane.exists_ambient_complementary_plane]
+SUPPLIER_PASS DifferentialGeometry.Topology.Manifold.InverseFunction proofDependency=true [DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.ContMDiff.Atlas proofDependency=true [contMDiffOn_chart, contMDiffOn_chart_symm]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.MFDeriv.Atlas proofDependency=true [isInvertible_mfderiv_extChartAt]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.MFDeriv.NormedSpace proofDependency=true [mfderiv_eq_fderiv]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.LocalDiffeomorph proofDependency=true [PartialDiffeomorph.trans]
+SUPPLIER_PASS Mathlib.Topology.OpenPartialHomeomorph.IsImage proofDependency=true [OpenPartialHomeomorph.restrOpen]
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num, Lean.Name.str, Lean.Name.anonymous, Nat.repr, List.attachWith, Array.foldlM]
+CLOSURE_PASS owned=2 constants=35245 axioms=[Quot.sound, Classical.choice, propext]
+
+exit=0 killed=None peak_rss_kb=4682448 secs=9 run=003-B2SSmallSliceChartAudit

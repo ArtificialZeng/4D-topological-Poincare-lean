@@ -1,0 +1,16 @@
+originalLowerPotential_holds X : OriginalLowerPotential X
+exists_originalLowerTail X : Nonempty (OriginalLowerTail X)
+lowerChart_index C : (lowerChart C).k = Index S C.p
+lowerQuad_model_deriv X tail.T η
+  y : (fderiv ℝ (lowerQuad X tail.T η) y) (ModelField.modelField (lowerChart C).k (lowerChart C).r₀ y) =
+  lowerQuadRate X tail.T η y
+(lowerQuad_chart_deriv X tail.T η
+    hy).right : (NormedSpace.fromTangentSpace (lowerQuad X tail.T η y))
+    ((mfderiv% (lowerQuad X tail.T η ∘ ↑(lowerChart C).χ.symm) (↑(lowerChart C).χ y))
+      (toNativeField C.strip.V (↑(lowerChart C).χ y))) =
+  lowerQuadRate X tail.T η y
+fun {t} =>
+  lowerTail_height X
+    tail : ∀ {t : ℝ},
+  tail.T ≤ t → S.f (X.gamma t) = S.f C.p + lowerRadius X tail.T t ^ 2 / 2 ∧ S.f (X.gamma t) ∈ Ioo C.a C.b
+B2S_LOWER_POTENTIAL_AUDIT_PASS owned=80 closure=58709 axioms=[Quot.sound, Classical.choice, propext]
