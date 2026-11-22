@@ -3,13 +3,15 @@
 # (the human's instruction of 2026-11-21: `agy --dangerously-skip-permissions`, model "neon", effort "extra").
 # 2026-11-22 (human): the agy model is Claude Opus 5.5 at its top thinking level -> default claude-opus-5-5-high, --effort high;
 # AGY_MODEL=<id> overrides (the effort is the suffix of the model id).
+# 2026-11-22 14:40Z (human): "额度上限到了赶紧全部换Neon 思考 Extra high模式" — five Opus 5.5 high sessions hit the individual
+# quota after 19 minutes (reset 4.5 h); default is gemini-4-neon-xhigh again; AGY_MODEL=claude-opus-5-5-high for Opus.
 # usage: launch_agy.sh <dispatch task dir name> <worktree> <prompt file name> [<conversation id to resume>]
 # Files: events-<stem>.jsonl (stream-json), last_message-<stem>.txt, run-<stem>.txt, started-<stem>.txt.
 set -u
 D=/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch/$1
 WT=$2; PROMPT=$3; CONV=${4:-}
 STEM=${PROMPT:r}
-AGY_MODEL=${AGY_MODEL:-claude-opus-5-5-high}; AGY_EFFORT=${AGY_MODEL##*-}
+AGY_MODEL=${AGY_MODEL:-gemini-4-neon-xhigh}; AGY_EFFORT=${AGY_MODEL##*-}
 [ -f "$D/$PROMPT" ] || { echo "missing prompt $D/$PROMPT"; exit 2; }
 [ -d "$WT" ] || { echo "missing worktree $WT"; exit 2; }
 date -u +%Y-%m-%dT%H:%M:%SZ > "$D/started-$STEM.txt"
