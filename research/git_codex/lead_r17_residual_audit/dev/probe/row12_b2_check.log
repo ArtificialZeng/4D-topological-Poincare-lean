@@ -1,0 +1,23 @@
+Poincare4D.B2S.StandaloneR3b.exists_product_exercised_zero_oneR3b : ∃ S C x T,
+  Poincare4D.B2S.Pi1Data Poincare4D.B2S.productTriadR2 ∧
+    Poincare4D.B2S.Ordered ↑S ∧
+      0 < Poincare4D.B2S.countIndex (↑S) 0 ∧
+        Poincare4D.B2S.Index (↑S) C.p = 0 ∧
+          Poincare4D.B2S.Index (↑S) C.q = 1 ∧
+            Poincare4D.B2S.Crit ↑S = {C.p, C.q} ∧
+              Poincare4D.B2S.StandaloneR3b.B2CActiveStripBand Poincare4D.B2S.StandaloneR3b.compactProductInputR3b (↑S)
+                  C.strip ∧
+                Poincare4D.B2S.Changes ↑S ↑T ∧
+                  Poincare4D.B2S.Crit ↑T = Poincare4D.B2S.Crit ↑S \ {C.p, C.q} ∧
+                    Poincare4D.B2S.Crit ↑T = ∅ ∧
+                      Poincare4D.B2S.Allowed ↑T {k | 1 ≤ k} ∧
+                        ∀ (k : ℕ), 2 ≤ k → Poincare4D.B2S.countIndex (↑T) k = Poincare4D.B2S.countIndex (↑S) k
+'Poincare4D.B2S.StandaloneR3b.exists_product_exercised_zero_oneR3b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.B2S.StandaloneR3b.b2s7R3b_holds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : Poincare4D.B2S.BoundaryData Z} [T2Space P]
+  (A : Poincare4D.B2S.StandaloneR3b.AdmissibleInputR3 D), Poincare4D.B2S.StandaloneR3b.B2S7R3b A
+'Poincare4D.B2S.StandaloneR3b.b2s7R3b_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

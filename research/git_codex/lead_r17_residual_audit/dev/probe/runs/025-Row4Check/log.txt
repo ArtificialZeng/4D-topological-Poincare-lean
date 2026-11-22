@@ -1,0 +1,135 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+'Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x)
+  (H J :
+    C(↑unitInterval × ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    ∃ A,
+      A.neighborhood = D.neighborhood ∧
+        ∃ Q,
+          (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+            (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+              (∀ (n : ℕ),
+                  Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                    (Poincare4D.ProperCobordism.top ↑U) H J (Q n) (Q (n + 1))) ∧
+                ∃ E,
+                  E = Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph A ⋯ ⋯ hbottom htop ∧
+                    (∀ (n : ℕ) (x : (Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).carrier),
+                        E (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n x) =
+                          ↑((Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).homeo x)) ∧
+                      (∀ (z : Poincare4D.CountableBufferedAttachments.actualColimit A ⋯ ⋯ hbottom htop),
+                          (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace A ⋯ ⋯ hbottom htop) ∧
+                            (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace A ⋯ ⋯ hbottom htop)) ∧
+                        ∀ (n : ℕ),
+                          Topology.IsClosedEmbedding
+                            (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n)
+'Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  (A : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁) →
+                    (hg :
+                        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) →
+                      (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                          (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                            Poincare4D.CountableBufferedAttachments.actualColimit A hg hsub hbottom htop ≃ₜ
+                              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+'Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.attachingAt_original_point : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (D : Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData F a b) (i : Fin D.n)
+  (q : (D.crossing i).scales.cut.face),
+  ↑(((D.crossing i).beforeHomeo (D.before i)) (D.attachingAt i q)) = (D.crossing i).scales.cut.allCellMap ↑q
+'Poincare4D.FiniteCommonCriticalAttachments.CommonFiniteData.attachingAt_original_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_meets_both_ends : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {K : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsCompact K →
+    ∀ x ∈ (Poincare4D.FilledCompactHull.filledHull K)ᶜ,
+      (∃ p,
+          (Poincare4D.ProperCobordism.bottom ↑U) p ∈
+            connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x) ∧
+        ∃ q, (Poincare4D.ProperCobordism.top ↑U) q ∈ connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x
+'Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_meets_both_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularTailPush.original_regular_tail_push : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Nonempty (Poincare4D.ActualRegularTailPush.InstantTailPush U R.function (R.inputs.level n) (R.inputs.buffer n))
+'Poincare4D.ActualRegularTailPush.original_regular_tail_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H1.Handle.H1F.anchoredOriginalRealization : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U →
+              Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U
+'Poincare4D.H1.Handle.H1F.anchoredOriginalRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H1.Handle.H1F.exists_anchored_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R', Poincare4D.H1.Handle.H1F.InitialExhaustionMeetsSides R' ∧ Poincare4D.H1.Handle.stagesMeetFrontier R'
+'Poincare4D.H1.Handle.H1F.exists_anchored_original_countable_morse_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.H1.neatLevelTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P), Poincare4D.H1.neatLevelTarget U
+'Poincare4D.H1.neatLevelTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H1.Handle.H1I2.R16.i2GeometryW_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U), Poincare4D.H1.Handle.i2GeometryW R
+'Poincare4D.H1.Handle.H1I2.R16.i2GeometryW_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H345.h1Target_of_namedLeavesR22 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H345.H1LeavesR22 seed → Poincare4D.H1.H1Target (Poincare4D.H1.Handle.H1F.anchoredOriginalRealization seed)
+'Poincare4D.H345.h1Target_of_namedLeavesR22' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=5061072 secs=23 run=025-Row4Check

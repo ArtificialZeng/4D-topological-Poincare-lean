@@ -1,0 +1,31 @@
+@Poincare4D.R10F.R44.h4WhitneyFramingCert_of_source_towers : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {Q : Poincare4D.H3.JointExportR4 B} (Pk : Poincare4D.H3.PackageR4 B Q)
+  (Ho : Poincare4D.R10F.H4R4.H4Output Pk.toR3)
+  {gB :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        C(↑(Poincare4D.R10F.R44.disk (2 * Poincare4D.R10F.R44.rootR ((Pk.toR3.T.Bconstructed (i + 1)).tree j))),
+          ↑(Pk.toR3.T.N (i + 1) 7))}
+  {gX :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.X.XT i).count) →
+        C(↑(Poincare4D.R10F.R44.disk (2 * Poincare4D.R10F.R44.rootR ((Pk.toR3.X.XT i).tree j))), ↑(Pk.toR3.T.M2 i))}
+  (M : Poincare4D.R10F.R44.H4BoundaryPhaseReads Pk Ho gB gX),
+  (∀ (i : ℕ) (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count),
+      ∃ g₀ D₀ A₀ K₀, K₀.defect = 0 ∧ Poincare4D.R10F.R44.SameTrackFramingTransport (Ho.Hm.chosen i j) K₀ (M.b i j)) →
+    (∀ (i : ℕ) (j : Fin (Pk.toR3.X.XT i).count),
+        ∃ g₀ D₀ A₀ K₀, K₀.defect = 0 ∧ Poincare4D.R10F.R44.SameTrackFramingTransport (Ho.H.Xchosen i j) K₀ (M.x i j)) →
+      Poincare4D.R10F.R44.H4WhitneyFramingCert Pk Ho M
+'Poincare4D.R10F.R44.h4WhitneyFramingCert_of_source_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.R10F.R44.relativePhaseRead_nonvacuous_defect_zero : have ret :=
+  { toFun := fun x => (↑x.1, ↑x.2), continuous_toFun := ⋯ };
+have g := { toFun := fun z => (↑z, 0), continuous_toFun := ⋯ };
+∃ D A K,
+  K.defect Poincare4D.R10F.R44.r0_pos✝ = 0 ∧
+    Poincare4D.R10F.R44.RelativeGaugeExtension Poincare4D.R10F.R44.r0_pos✝ K.seamGauge K.outerGauge
+'Poincare4D.R10F.R44.relativePhaseRead_nonvacuous_defect_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

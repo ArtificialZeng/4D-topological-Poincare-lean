@@ -1,0 +1,5 @@
+import R10FFramingCertR44
+#check @Poincare4D.R10F.R44.h4WhitneyFramingCert_of_source_towers
+#print axioms Poincare4D.R10F.R44.h4WhitneyFramingCert_of_source_towers
+#check @Poincare4D.R10F.R44.relativePhaseRead_nonvacuous_defect_zero
+#print axioms Poincare4D.R10F.R44.relativePhaseRead_nonvacuous_defect_zero

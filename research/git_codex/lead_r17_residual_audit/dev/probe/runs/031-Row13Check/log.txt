@@ -1,0 +1,100 @@
+Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds : Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget
+'Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds : Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget
+'Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CompactBlockStage.compactBlockStageTarget_holds : Poincare4D.CompactBlockStage.compactBlockStageTarget
+'Poincare4D.CompactBlockStage.compactBlockStageTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.CompactBlockStage.actualBlockProductCore : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] (p : M)
+  (U : TopologicalSpace.Opens ↑{p}ᶜ),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U →
+    ∃ D E,
+      Poincare4D.CompactBlockStage.Realizes D E ∧
+        Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+'Poincare4D.CompactBlockStage.actualBlockProductCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.ownProduct_of_blockCharts : Poincare4D.TopChainTerminal.OwnRealizationBlockCharts →
+  Poincare4D.TopChainTerminal.OwnRealizationProduct
+'Poincare4D.TopChainTerminal.ownProduct_of_blockCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.terminal_of_ownProduct : Poincare4D.TopChainTerminal.OwnRealizationProduct →
+  ∀ (M : Type u_1) [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+    (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4), Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+'Poincare4D.TopChainTerminal.terminal_of_ownProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.H7S.ownBlockCharts_of_ownH7 : Poincare4D.H7S.OwnAnchoredH7 →
+  Poincare4D.TopChainTerminal.OwnRealizationBlockCharts
+'Poincare4D.H7S.ownBlockCharts_of_ownH7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H7S.R3.h7Target_of_sourceLeaves : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  {U : TopologicalSpace.Opens P} [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {Q : Poincare4D.H7S.H67Source U},
+  Poincare4D.H7S.R3.H67Leaves Q → Poincare4D.H2R5Port.H7TargetR3 R
+'Poincare4D.H7S.R3.h7Target_of_sourceLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H67.R4.h67At_of_exchange_leaves_R4 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {A : Poincare4D.H2F.AnchoredOutput seed}
+  {labels : Poincare4D.H2F.Diagram106Labels} {C : Poincare4D.H345.H2Read A labels}
+  {K : Poincare4D.H345.R4.H3Family seed labels} (I : Poincare4D.H345.R4.H345CertificateR4 C K)
+  (L : Poincare4D.H67.R4.ExchangeLeaves I.live) (adj : Poincare4D.H2F.H6ConsecutiveWindows C.frame.windows)
+  (cut : Poincare4D.H67.R3.SharedCutUpperLeaf C.frame.layout)
+  (moving : Poincare4D.H67.R3.MovingPieceIncidenceLeaf C.frame.carving C.frame.push)
+  (ends : Poincare4D.H67.R4.RetainedUpperLeaf I.live L) (transfer : Poincare4D.H67.R4.TransferIncidenceLeaf I.live L)
+  (cover : Poincare4D.H67.R3.PushedCollarCoverLeaf C.frame.carving)
+  (escape : Poincare4D.H67.R3.MovingPiecesEscapeLeaf C.frame.carving C.frame.push),
+  Poincare4D.H67.R3.ChosenProductGeometryLeaf (Poincare4D.H67.R4.exchangeFamily_of_h56 I.live L) ⋯ ⋯ ⋯ →
+    Poincare4D.H345.R4.H67AtR4 I
+'Poincare4D.H67.R4.h67At_of_exchange_leaves_R4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.H345.poincare_of_all_named_leaves_R4 : ∀ (LabelsAdmissible : Poincare4D.H2F.Diagram106Labels → Prop)
+  (labels : Poincare4D.H2F.Diagram106Labels),
+  LabelsAdmissible labels →
+    ∀ (K : Poincare4D.H345.R4.H3Policy labels),
+      Poincare4D.H345.OwnH1LeavesR22 →
+        Poincare4D.H345.OwnH2LeavesR2 labels →
+          (Poincare4D.H345.R4.OwnH345LeavesR4
+              fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+              K) →
+            (Poincare4D.H345.R4.OwnH67LeavesR4
+                fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+                K) →
+              Poincare4D.Section10Skeleton.H9Target
+'Poincare4D.H345.poincare_of_all_named_leaves_R4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  (∀ (U : TopologicalSpace.Opens ↑{p}ᶜ) (c : ChartedSpace Poincare4D.Euclidean4 ↑{p}ᶜ),
+      IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ →
+        IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↥U →
+          IsManifold ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+            SecondCountableTopology ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+              SimplyConnectedSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                Poincare4D.SimplyConnectedAtInfinity ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) →
+                  Poincare4D.ActualProductConsumer.CappedEndEquivalences U →
+                    ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) =
+                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) →
+                      Disjoint (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+                          (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                        ModelWithCorners.boundary ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) \
+                              (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) =
+                            ∅ →
+                          Module.finrank ℝ (Poincare4D.Euclidean4 × EuclideanSpace ℝ (Fin 1)) = 5 →
+                            Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)) →
+    Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+'Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.TopChainTerminal.OwnRealizationBlockCharts : Prop
+Poincare4D.TopChainTerminal.OwnRealizationProduct : Prop
+@Poincare4D.H345.R4.OwnH67LeavesR4 : {labels : Poincare4D.H2F.Diagram106Labels} →
+  Poincare4D.H345.R4.H3Policy labels → Prop
+Poincare4D.H7S.OwnAnchoredH7 : Prop
+@Poincare4D.H7S.R3.H67Leaves : {P : Type} →
+  [inst : TopologicalSpace P] → [T2Space P] → {U : TopologicalSpace.Opens P} → Poincare4D.H7S.H67Source U → Prop
+
+exit=0 killed=None peak_rss_kb=5068880 secs=13 run=031-Row13Check

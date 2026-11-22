@@ -1,0 +1,116 @@
+@Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_smooth_sphere_tubes : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ)
+          (q :
+            ↑{x |
+                R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    R.function x}),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes ((R.inputs.family n).interior.D q) ∧
+            Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+'Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_smooth_sphere_tubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_finite_smooth_geometry : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n ∧
+            ∀
+              (q :
+                ↑{x |
+                    R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x}),
+              Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes ((R.inputs.family n).interior.D q) ∧
+                Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+'Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_finite_smooth_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_continuous_normal_frames : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n ∧
+            ∀
+              (q :
+                ↑{x |
+                    R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x}),
+              Poincare4D.OriginalSmoothSphereTubes.HasActualFramedSphereTubes ((R.inputs.family n).interior.D q) ∧
+                Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+'Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_continuous_normal_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii : ∀ {ι : Type u_1} {X : Type u_2} [Finite ι]
+  [inst : TopologicalSpace X] [T2Space X] (E : ι → Type u_3) (S : ι → Type u_4)
+  [inst_2 : (i : ι) → NormedAddCommGroup (E i)] [inst_3 : (i : ι) → TopologicalSpace (S i)]
+  [∀ (i : ι), CompactSpace (S i)] (r : ι → ℝ) (hr : ∀ (i : ι), 0 < r i) (T : (i : ι) → { x // ‖x‖ < r i } × S i → X),
+  (∀ (i : ι), Continuous (T i)) →
+    (Pairwise fun i j => Disjoint (Set.range fun s => T i (⟨0, ⋯⟩, s)) (Set.range fun s => T j (⟨0, ⋯⟩, s))) →
+      ∀ (K : Set X),
+        IsClosed K →
+          (∀ (i : ι) (s : S i), T i (⟨0, ⋯⟩, s) ∉ K) →
+            ∃ epsilon,
+              (∀ (i : ι), 0 < epsilon i ∧ epsilon i ≤ r i) ∧
+                (∀ (i : ι) (x : { x // ‖x‖ < r i }), ‖↑x‖ ≤ epsilon i → ∀ (s : S i), T i (x, s) ∉ K) ∧
+                  ∀ (i j : ι),
+                    i ≠ j →
+                      ∀ (x : { x // ‖x‖ < r i }),
+                        ‖↑x‖ ≤ epsilon i →
+                          ∀ (y : { y // ‖y‖ < r j }), ‖↑y‖ ≤ epsilon j → ∀ (s : S i) (t : S j), T i (x, s) ≠ T j (y, t)
+'Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualSmoothNormalFrameApproximation.actualSmoothNormalFrameTarget_holds : Poincare4D.ActualSmoothNormalFrameApproximation.actualSmoothNormalFrameTarget
+'Poincare4D.ActualSmoothNormalFrameApproximation.actualSmoothNormalFrameTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget_holds : Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget
+'Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualIntegerFramingObstruction.standardTwist_null_iff : ∀ (n : ℤ),
+  (Poincare4D.ActualIntegerFramingObstruction.standardTwist n).Nullhomotopic ↔ n = 0
+'Poincare4D.ActualIntegerFramingObstruction.standardTwist_null_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.R11F.relativeGaugeExtension_iff_winding : ∀ {r : ℝ} (hr : 0 < r)
+  (φ ψ : C(↑(Poincare4D.R11F.GaugeCircle r), Circle)),
+  Poincare4D.R11F.RelativeGaugeExtension hr φ ψ ↔ Poincare4D.R11F.gaugeWinding hr φ = Poincare4D.R11F.gaugeWinding hr ψ
+'Poincare4D.R11F.relativeGaugeExtension_iff_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H345.R4.fittedProducts : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : Poincare4D.H1.H1Output R} →
+                {B : Poincare4D.H2R5.BlueprintR21 O} →
+                  {F : Poincare4D.H3.FlowExportR3 B} →
+                    {Pk : Poincare4D.H3.PackageR3 B F} →
+                      {H : Poincare4D.H345.R2.H4Read Pk} →
+                        (M : Poincare4D.H345.R4.H4BoundaryPhaseReads H) →
+                          Poincare4D.H345.R4.H4WhitneyFramingLeaf M →
+                            Poincare4D.H345.R4.CalibratedAtlasLeaf M → Poincare4D.H345.R4.FittedProducts M
+'Poincare4D.H345.R4.fittedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=5068800 secs=18 run=020-Row7Axioms

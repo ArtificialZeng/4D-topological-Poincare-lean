@@ -1,0 +1,3 @@
+import FullLevelMarkedConsumer
+#check @Poincare4D.ActualFullLevelMarkedConsumer.fullLevelMarkedTarget_holds
+#print axioms Poincare4D.ActualFullLevelMarkedConsumer.fullLevelMarkedTarget_holds

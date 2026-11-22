@@ -1,0 +1,34 @@
+import H345MasterR4
+/-! Probe (no receipt). Inventory checks in the master-frame environment. -/
+set_option pp.proofs false
+-- Row 4
+#check @Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition
+#print axioms Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition
+#check @Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph
+#print axioms Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph
+-- Rows 6-7 modules that the master environment imports
+#check @Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget_holds
+#print axioms Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget_holds
+#check @Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds
+#print axioms Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds
+#check @Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameFinal
+#print axioms Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameFinal
+#check @Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget_holds
+#check @Poincare4D.ActualIntegerFramingObstruction.exact_actual_extension_iff_integer_zero
+#check @Poincare4D.ActualIntegerFramingObstruction.standardTwist_null_iff
+#check @Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii
+#print axioms Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii
+-- Rows 12-13
+#check @Poincare4D.TopChainTerminal.terminal_of_ownProduct
+#print axioms Poincare4D.TopChainTerminal.terminal_of_ownProduct
+#check @Poincare4D.TopChainTerminal.ownProduct_of_blockCharts
+#check @Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds
+#print axioms Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds
+#check @Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds
+#check @Poincare4D.CompactBlockStage.actualBlockProductCore
+#print axioms Poincare4D.CompactBlockStage.actualBlockProductCore
+#print Poincare4D.TopChainTerminal.OwnRealizationBlockCharts
+#print Poincare4D.TopChainTerminal.OwnRealizationProduct
+-- consumers rows 5-7
+#print Poincare4D.H345.R2.CassonExtensionLeaf
+#print Poincare4D.H345.R4.H4WhitneyFramingLeaf
