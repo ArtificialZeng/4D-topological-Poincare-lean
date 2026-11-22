@@ -1632,3 +1632,22 @@ quoting slip in the lead's own loop — and was repeated).
 - **Seen and NOT published:** seven local-only branches of Codex's continuation of 11-18/19 (`codex/actual-whitehead-…`,
   `codex/whitney-sheet-pair`, `codex/b7-…`, `codex/h1-arc-assembly`, `codex/gpl-global`): same oversized files in their
   history, no earlier snapshot. Checkpoint section 10 has the full record. The project stays PAUSED.
+
+### Round 17 log, 21:05Z (2026-11-22 UTC, clock time) — PUBLICATION COMPLETE EXCEPT THE PULL REQUEST ITSELF (THE HUMAN'S CLICK)
+
+- **`integration` published:** head `b5a9f8dde0` → snapshot `e14fb36f2e` at
+  `checkpoint-history/20261122T190411Z/snapshots/integration` (pushed 21:02Z, verified; parent `cec10bbbef`; tree = the head
+  without the two oversized files, checked). A second snapshot on top of it carries this entry and goes to the same ref
+  and to `claude/latest-checkpoint-20261122`, the head of the pull request (74,988 files added, 6 modified against the base
+  `claude/latest-checkpoint-20261116`).
+- **Seven local-only branches of Codex's continuation (11-18/19) backed up as first snapshots** on `cec10bbbef`, all pushed
+  and verified at `…/snapshots/codex/…`: `actual-whitehead-meridian-disk-cut` `9e71ce7b00`, `actual-whitehead-outer-loop-theorem`
+  `e4af446669`, `whitney-sheet-pair` `cec8a4e112`, `b7-graft-tree` `e83b990c28`, `b7-smooth-collar` `f90f125ea2`,
+  `h1-arc-assembly` `090ecc2ee7`, `gpl-global` `c5416c4663`. Not reviewed or gated by the lead; backup only. This replaces
+  the "seen and NOT published" line of the previous entry.
+- **Correction of the previous entry:** "96 minutes were lost on retries" overstates it. The 96 minutes (19:12Z–20:48Z) are
+  the whole first run, the five successful pushes included; how much of it was retries was not measured.
+- **Totals for checkpoint 20261122T190411Z on the remote:** 5 heads unchanged (`branches/`), 10 snapshots (`snapshots/`),
+  1 checkpoint branch (`claude/latest-checkpoint-20261122`). No force, remote `main` untouched, no local branch rewritten.
+- **Pull request: NOT yet opened.** The lead cannot open it (no `gh`; the built-in browser is not signed in to GitHub,
+  checked again 21:01Z). Compare link and text (`PR_BODY.md`) given to the human. The project stays PAUSED.

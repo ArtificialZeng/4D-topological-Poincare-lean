@@ -197,9 +197,10 @@ removed files.
 
 - `agent/codex-3`: head `22f32b142c` → snapshot `085f0ad33b` (pushed, verified);
 - `agent/codex-desk`: head `954f090e0a` → snapshot `146a8539bc` (pushed, verified);
-- `integration`: the snapshot is taken at the commit that adds this section, so its hash cannot stand here. It goes to
-  `…/snapshots/integration` and, by the convention of the earlier checkpoints, to `refs/heads/claude/latest-checkpoint-20261122`.
-  Its hash and the verification are in the status-board entry that follows this commit locally and in the pull request.
+- `integration`: head `b5a9f8dde0` (the commit that first added this section) → snapshot `e14fb36f2e` (pushed, verified;
+  parent `cec10bbbef`, the snapshot of 2026-11-16). A second snapshot on top of it carries the commit that completed this
+  section; its hash cannot stand in its own tree — it is at `…/snapshots/integration` and, by the convention of the earlier
+  checkpoints, at `refs/heads/claude/latest-checkpoint-20261122` (`git ls-remote`), and in the local status board.
 
 **The first attempt, for the record (the lead's error).** From 19:12Z to 20:48Z `tools/push_checkpoint.py` tried to push all
 eight heads unchanged. Five were accepted; `integration`, `agent/codex-3` and `agent/codex-desk` were rejected eight times
@@ -211,17 +212,28 @@ oversized blobs first, builds the snapshot when needed, does not retry a pre-rec
 output in `push_logs/`. Use that tool at the next checkpoint: `python3 publish_checkpoint.py <timestamp> <branch>…`.
 
 **Pull request.** Head `claude/latest-checkpoint-20261122` (the integration snapshot), base
-`claude/latest-checkpoint-20261116` (the lead's previous checkpoint). It is one commit: everything integrated since the
-checkpoint of 2026-11-16 (about 75,000 files added, 6 modified — the coordination records, the accepted scopes of the rounds
-since then with their compiled objects, 120 gates). The existing draft pull request #1 (`codex/verified-checkpoint-20261119`,
+`claude/latest-checkpoint-20261116` (the lead's previous checkpoint). It is two commits (the two snapshots): everything
+integrated since the checkpoint of 2026-11-16 (74,988 files added, 6 modified — the coordination records, the accepted
+scopes of the rounds since then with their compiled objects, 120 gates). The existing draft pull request #1 (`codex/verified-checkpoint-20261119`,
 Codex's archive of 2026-11-19) has the SAME base and is two commits on it; it is NOT merged into this checkpoint — its
 author-compiled packets were not gated by the lead — and it is not changed by this one. The lead cannot open a pull
 request itself (no `gh` on this machine; the built-in browser is not signed in to GitHub): the human opens it from
 `https://github.com/ArtificialZeng/4D-topological-Poincare-lean/compare/claude/latest-checkpoint-20261116...claude/latest-checkpoint-20261122?expand=1`
 with the text of `PR_BODY.md` in this directory. Whether it has been opened is recorded on the status board.
 
-**Not published at this time:** seven branches of Codex's continuation of 2026-11-18/19 that exist only locally
-(`codex/actual-whitehead-meridian-disk-cut`, `codex/actual-whitehead-outer-loop-theorem`, `codex/whitney-sheet-pair`,
-`codex/b7-graft-tree`, `codex/b7-smooth-collar`, `codex/h1-arc-assembly`, `codex/gpl-global`; 67–238 commits each beyond
-pull request #1). Their history contains the same two oversized files and they have no earlier snapshot to build on. If
-they are published later, the status board says so.
+**Seven local-only branches of Codex's continuation of 2026-11-18/19 backed up as first snapshots** (21:01Z–21:04Z; each
+pushed and verified at `…/snapshots/<branch>`). They fork from `integration` at `bd8870c1de` (the head of the 2026-11-16
+checkpoint), so their history contains the same two oversized files; each snapshot has the tree of the branch head without
+them and, as parent, `cec10bbbef` (the published snapshot of `bd8870c1de`). These are Codex's working branches, 36–207
+commits beyond that point; the lead has NOT reviewed or gated their content — the backup only protects it.
+
+- `codex/actual-whitehead-meridian-disk-cut` `ce3a359f2f` → `9e71ce7b00`
+- `codex/actual-whitehead-outer-loop-theorem` `16f684fd05` → `e4af446669`
+- `codex/whitney-sheet-pair` `d13fbfca83` → `cec8a4e112`
+- `codex/b7-graft-tree` `d23d7f9e65` → `e83b990c28`
+- `codex/b7-smooth-collar` `e675f3bb7f` → `f90f125ea2`
+- `codex/h1-arc-assembly` `79b5378677` → `090ecc2ee7`
+- `codex/gpl-global` `2c9b5812a2` → `c5416c4663`
+
+**What the remote does not hold** after this publication: the two oversized files; the commit-by-commit history of the ten
+snapshot branches since their last published point; untracked files of the worktrees (run directories, scratch).

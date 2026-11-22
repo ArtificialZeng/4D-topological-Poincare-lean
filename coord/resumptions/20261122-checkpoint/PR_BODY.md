@@ -3,9 +3,9 @@ Title: Checkpoint 2026-11-22 (round 17): project paused — theorem INCOMPLETE; 
 **`poincare_4d_topological` is INCOMPLETE.** This pull request publishes the lead's checkpoint of 2026-11-22; the project
 is paused on the human's instruction. It is a record of the state, not a request to merge into `main`.
 
-- Head `claude/latest-checkpoint-20261122`: one snapshot commit of the `integration` branch on top of the previous
-  checkpoint `claude/latest-checkpoint-20261116` (the base). Two files over GitHub's 100 MB limit are left out; the commit
-  message names them, and they stay in the local history.
+- Head `claude/latest-checkpoint-20261122`: two snapshot commits of the `integration` branch on top of the previous
+  checkpoint `claude/latest-checkpoint-20261116` (the base); 74,988 files added, 6 modified. Two files over GitHub's
+  100 MB limit are left out; the commit messages name them, and they stay in the local history.
 - Read first: `coord/resumptions/20261122-checkpoint/CHECKPOINT.md` (status, what was proved, the lead's decisions, open
   work by lane, restart steps).
 
