@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:128:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:131:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:147:4: error: unsolved goals
+case refine_2
+L : Set (↑unitInterval × { u // ↑u ≠ 1 / 2 }) := {p | ↑↑p.2 ≤ 1 / 2}
+R : Set (↑unitInterval × { u // ↑u ≠ 1 / 2 }) := {p | 1 / 2 ≤ ↑↑p.2}
+hL : IsClosed L
+hR : IsClosed R
+p : ↑unitInterval × { u // ↑u ≠ 1 / 2 }
+hp : p ∈ L
+⊢ 2⁻¹ < ↑↑p.2 → ⟨(1 - ↑p.1) * ↑↑p.2 + ↑p.1, ⋯⟩ = ⟨(1 - ↑p.1) * ↑↑p.2, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:157:4: error: unsolved goals
+case refine_2
+L : Set (↑unitInterval × { u // ↑u ≠ 1 / 2 }) := {p | ↑↑p.2 ≤ 1 / 2}
+R : Set (↑unitInterval × { u // ↑u ≠ 1 / 2 }) := {p | 1 / 2 ≤ ↑↑p.2}
+hL : IsClosed L
+hR : IsClosed R
+hcL : ContinuousOn (fun p => halfSlide p.1 ↑p.2) L
+p : ↑unitInterval × { u // ↑u ≠ 1 / 2 }
+hp : p ∈ R
+hgt : ¬↑↑p.2 ≤ 1 / 2
+⊢ ↑↑p.2 ≤ 2⁻¹ → ⟨(1 - ↑p.1) * ↑↑p.2, ⋯⟩ = ⟨(1 - ↑p.1) * ↑↑p.2 + ↑p.1, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:160:57: error: Type mismatch
+  le_total ?m.740 ?m.741
+has type
+  ?m.740 ≤ ?m.741 ∨ ?m.741 ≤ ?m.740
+but is expected to have type
+  p ∈ L ∪ R
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:147:35: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [halfSlide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachHelper.lean:159:23: warning: This simp argument is unused:
+  hgt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [halfSlide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4430864 secs=15 run=053-I3VTwoMoveAttachHelper

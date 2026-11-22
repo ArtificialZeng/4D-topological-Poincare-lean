@@ -1,0 +1,8 @@
+import I3VAttack
+open Poincare4D.H1.Handle.I3V
+#print axioms boundaryCut_complexity_pos
+#print axioms boundaryCut_endpoints_interior
+#print axioms settled_iff_zero_linked_state
+#print axioms linked_half_update_yields_state
+#print axioms linked_update_at_one_iff
+#print axioms half_exchange_has_admissible_result

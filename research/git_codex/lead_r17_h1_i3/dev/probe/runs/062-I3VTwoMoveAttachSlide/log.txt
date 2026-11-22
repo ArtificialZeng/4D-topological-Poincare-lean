@@ -1,0 +1,1105 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:59:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:62:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:116:52: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:177:28: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:183:64: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:227:6: error: don't know how to synthesize placeholder
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+hbx : arcBasePt A x = A.left
+hby : arcBasePt A y = A.right
+δ : Path (arcBasePt A x) (arcBasePt A y) := γX.cast hbx hby
+F : compD.Homotopy (αD.cast ⋯ ⋯)
+h1 : (compD.map ⋯).Homotopic (αY.cast ⋯ ⋯)
+⊢ (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:223:17: error: don't know how to synthesize placeholder for argument `h`
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+hbx : arcBasePt A x = A.left
+hby : arcBasePt A y = A.right
+δ : Path (arcBasePt A x) (arcBasePt A y) := γX.cast hbx hby
+⊢ (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:222:6: error: don't know how to synthesize placeholder
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+hbx : arcBasePt A x = A.left
+hby : arcBasePt A y = A.right
+δ : Path (arcBasePt A x) (arcBasePt A y) := γX.cast hbx hby
+⊢ ∃ δ, (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:221:6: error: don't know how to synthesize placeholder
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+hbx : arcBasePt A x = A.left
+hby : arcBasePt A y = A.right
+⊢ ∃ δ, (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:220:6: error: don't know how to synthesize placeholder
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+hbx : arcBasePt A x = A.left
+⊢ ∃ δ, (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:211:38: error: don't know how to synthesize placeholder
+context:
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+huy : ¬↑uy ≤ 1 / 2
+⊢ ∃ δ, (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:211:4: error: don't know how to synthesize placeholder
+context:
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hux : ↑ux ≤ 1 / 2
+⊢ ∃ δ, (compD.map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:207:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+αY : Path (jX A.left) (jX A.right) :=
+  { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:206:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+αD : Path (A.chart 0) (A.chart 1) := { toFun := fun t => A.chart t, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:204:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+hBaseY : arcBasePt A y = if ↑uy ≤ 1 / 2 then A.left else A.right
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:202:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+hBaseX : arcBasePt A x = if ↑ux ≤ 1 / 2 then A.left else A.right
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:201:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+uy : ↑unitInterval := A.chart.symm yD
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:200:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+ux : ↑unitInterval := A.chart.symm xD
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:193:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+hCompEq : (((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯ = compD.map ⋯
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:191:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+compD : Path ⟨↑(arcBasePt A x), ⋯⟩ ⟨↑(arcBasePt A y), ⋯⟩ := ((connD x hx2).symm.trans pD).trans (connD y hy2)
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:186:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pD : Path xD yD := { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:181:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+connD : (w : ↑XD) → (hw : ↑w ∉ X) → Path ⟨↑w, ⋯⟩ ⟨↑(arcBasePt A w), ⋯⟩ :=
+  fun w hw => { toFun := fun s => ⟨arcSlideVal A s w, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:176:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+hEndD : ∀ (w : ↑XD), ↑w ∉ X → ↑(arcBasePt A w) ∈ D
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:175:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+yD : ↑D := ⟨↑y, ⋯⟩
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:174:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+xD : ↑D := ⟨↑x, ⋯⟩
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:173:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+hy2 : ↑y ∉ X
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:172:4: error: don't know how to synthesize placeholder
+context:
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+x y : ↑(X ∪ D)
+p : Path x y
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+γX : Path A.left A.right
+hγX : { toFun := fun t => ⟨↑(A.chart t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.Homotopic (γX.map ⋯)
+hp2 : ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+hx2 : ↑x ∉ X
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:104:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+U₁ : Set ↑XD := {w | ↑w ≠ mid}
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:103:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+mid : ↑(W U) := ↑(A.chart midU)
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:102:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+midU : ↑unitInterval := ⟨1 / 2, ⋯⟩
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:101:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+jD : C(↑D, ↑Y) := inc D Y hDY
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:100:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+jX : C(↑X, ↑Y) := inc X Y hXY
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:99:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+jXD : C(↑XD, ↑Y) := inc XD Y ⋯
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachSlide.lean:98:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X D Y : Set ↑(W U)
+s₀ : Side
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hD : IsClosed[instTopologicalSpaceSubtype] D
+A : HalfArcAttachment X D s₀
+hXY : X ⊆ Y
+hDY : D ⊆ Y
+hArc : ArcHomotopicIntoOld A hXY hDY
+x y : ↑(X ∪ D)
+p : Path x y
+hCase : (∀ (t : ↑unitInterval), ↑(p t) ≠ ↑(A.chart ⟨1 / 2, ⋯⟩)) ∨ ∀ (t : ↑unitInterval), ↑(p t) ∉ X
+XD : Set ↑(W U) := X ∪ D
+⊢ ∃ δ, ((((arcConn A x).symm.trans p).trans (arcConn A y)).map ⋯).Homotopic (δ.map ⋯)
+
+exit=1 killed=None peak_rss_kb=4430912 secs=9 run=062-I3VTwoMoveAttachSlide
