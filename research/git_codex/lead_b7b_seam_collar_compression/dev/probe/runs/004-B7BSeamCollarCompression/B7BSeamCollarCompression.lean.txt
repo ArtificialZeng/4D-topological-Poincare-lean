@@ -1,0 +1,148 @@
+import SSLeafCarrier
+
+/-! The closed child strip in the actual seam collar, with affine normal compression. -/
+
+noncomputable section
+
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+
+open Set Metric Topology
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree)
+open Poincare4D.PlacementContractR3 (Stage physicalBoundary)
+open Poincare4D.GlobalSelfPlumbing (normalRadius)
+open DifferentialGeometry.Topology (loopCircle)
+
+namespace Poincare4D.SmoothStageLead.SeamCompression
+
+/-- The affine normal scale at child depth `t`. -/
+def scale (h lam t : ℝ) : ℝ := lam + (1 - lam) * t / h
+
+/-- All real phase lifts of the closed child strip. -/
+def strip (δ h : ℝ) : Set (ℂ × ℂ) :=
+  {q | 0 ≤ q.1.im ∧ q.1.im ≤ h ∧ ‖q.2‖ ≤ δ}
+
+/-- All real phase lifts of the strip after normal compression. -/
+def compressedStrip (δ h lam : ℝ) : Set (ℂ × ℂ) :=
+  {q | 0 ≤ q.1.im ∧ q.1.im ≤ h ∧ ‖q.2‖ ≤ scale h lam q.1.im * δ}
+
+/-- Compression preserves the entire first coordinate. -/
+def compressCoord (h lam : ℝ) (q : ℂ × ℂ) : ℂ × ℂ :=
+  (q.1, scale h lam q.1.im • q.2)
+
+private def expandCoord (h lam : ℝ) (q : ℂ × ℂ) : ℂ × ℂ :=
+  (q.1, (scale h lam q.1.im)⁻¹ • q.2)
+
+variable {T : LevelTree} {m : ℕ} {B : StageBase T m} {s : SeamIndex T m}
+variable {h lam : ℝ}
+
+private theorem scale_bounds (hh : 0 < h) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {t : ℝ} (ht : 0 ≤ t) (hth : t ≤ h) :
+    0 < scale h lam t ∧ scale h lam t ≤ 1 := by
+  have hdiv : t / h ≤ 1 := (div_le_iff₀ hh).2 (by simpa using hth)
+  rw [scale, mul_div_assoc]
+  constructor
+  · exact add_pos_of_pos_of_nonneg hλ (mul_nonneg (by linarith) (div_nonneg ht hh.le))
+  · have hb := mul_le_mul_of_nonneg_left hdiv (show 0 ≤ 1 - lam by linarith)
+    linarith
+
+private theorem strip_subset_model (C : SeamCollar B s) (hhε : h < C.ε) :
+    strip s.delta h ⊆ seamModel s.delta C.ε := by
+  rintro q ⟨h₀, hhq, hz⟩
+  exact ⟨by rw [abs_of_nonneg h₀]; exact hhq.trans_lt hhε,
+    hz.trans_lt (lt_add_of_pos_right _ C.ε_pos), Or.inr hz⟩
+
+private theorem compressedStrip_subset (C : SeamCollar B s)
+    (hh : 0 < h) (hλ : 0 < lam) (hλ₁ : lam < 1) :
+    compressedStrip s.delta h lam ⊆ strip s.delta h := by
+  rintro q ⟨h₀, hq, hz⟩
+  refine ⟨h₀, hq, hz.trans ?_⟩
+  have hδ := lt_trans C.ε_pos C.ε_lt
+  simpa using mul_le_mul_of_nonneg_right (scale_bounds hh hλ hλ₁ h₀ hq).2 hδ.le
+
+private theorem compressCoord_mem (hh : 0 < h) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {δ : ℝ} {q : ℂ × ℂ} (hq : q ∈ strip δ h) :
+    compressCoord h lam q ∈ compressedStrip δ h lam := by
+  rcases hq with ⟨h₀, hq, hz⟩
+  have hp := (scale_bounds hh hλ hλ₁ h₀ hq).1
+  refine ⟨h₀, hq, ?_⟩
+  change ‖scale h lam q.1.im • q.2‖ ≤ scale h lam q.1.im * δ
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp]
+  exact mul_le_mul_of_nonneg_left hz hp.le
+
+private theorem expandCoord_mem (hh : 0 < h) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {δ : ℝ} {q : ℂ × ℂ} (hq : q ∈ compressedStrip δ h lam) :
+    expandCoord h lam q ∈ strip δ h := by
+  rcases hq with ⟨h₀, hq, hz⟩
+  have hp := (scale_bounds hh hλ hλ₁ h₀ hq).1
+  refine ⟨h₀, hq, ?_⟩
+  change ‖(scale h lam q.1.im)⁻¹ • q.2‖ ≤ δ
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp)]
+  calc
+    (scale h lam q.1.im)⁻¹ * ‖q.2‖ ≤ (scale h lam q.1.im)⁻¹ * (scale h lam q.1.im * δ) :=
+      mul_le_mul_of_nonneg_left hz (inv_nonneg.mpr hp.le)
+    _ = δ := by rw [← mul_assoc, inv_mul_cancel₀ hp.ne', one_mul]
+
+/-- The model contains the compressed coordinates for every point of the closed strip. -/
+theorem compressCoord_mem_model (C : SeamCollar B s) (hh : 0 < h) (hhε : h < C.ε)
+    (hλ : 0 < lam) (hλ₁ : lam < 1) {q : ℂ × ℂ} (hq : q ∈ strip s.delta h) :
+    compressCoord h lam q ∈ seamModel s.delta C.ε :=
+  strip_subset_model C hhε (compressedStrip_subset C hh hλ hλ₁ (compressCoord_mem hh hλ hλ₁ hq))
+
+theorem compressCoord_fst (h lam : ℝ) (q : ℂ × ℂ) :
+    (compressCoord h lam q).1 = q.1 := rfl
+
+theorem compressCoord_normal_zero (h lam : ℝ) {q : ℂ × ℂ} (hz : q.2 = 0) :
+    compressCoord h lam q = q := by
+  exact Prod.ext rfl (by simp [compressCoord, hz])
+
+theorem compressCoord_at_cutoff (hh : 0 < h) {q : ℂ × ℂ} (ht : q.1.im = h) :
+    compressCoord h lam q = q := by
+  apply Prod.ext rfl
+  change scale h lam q.1.im • q.2 = q.2
+  have hr : scale h lam h = 1 := by
+    rw [scale, mul_div_assoc, div_self hh.ne', mul_one]
+    ring
+  rw [ht, hr, one_smul]
+
+private theorem normal_lt (hδ : 0 < δ) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {z : ℂ} (hz : ‖z‖ ≤ δ) : ‖lam • z‖ < δ := by
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hλ]
+  exact (mul_le_mul_of_nonneg_left hz hλ.le).trans_lt (mul_lt_of_lt_one_left hδ hλ₁)
+
+/-- At depth zero the whole normal disk, including its rim, enters the open disk. -/
+theorem compressCoord_at_seam_lt (C : SeamCollar B s) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {q : ℂ × ℂ} (ht : q.1.im = 0) (hz : ‖q.2‖ ≤ s.delta) :
+    ‖(compressCoord h lam q).2‖ < s.delta := by
+  simpa [compressCoord, scale, ht] using normal_lt (lt_trans C.ε_pos C.ε_lt) hλ hλ₁ hz
+
+private theorem seamPoint_mem_model (C : SeamCollar B s) {q : ℂ × ℂ}
+    (ht : q.1.im = 0) (hz : ‖q.2‖ ≤ s.delta) : q ∈ seamModel s.delta C.ε :=
+  ⟨by simpa [ht] using C.ε_pos, hz.trans_lt (lt_add_of_pos_right _ C.ε_pos), Or.inr hz⟩
+
+/-- The original and compressed depth-zero points read on the original child mark.
+Both reads use the same circle parameter and the new normal is exactly `lam` times the old one. -/
+theorem depthZero_read (C : SeamCollar B s) (h : ℝ) (hλ : 0 < lam) (hλ₁ : lam < 1)
+    {q : ℂ × ℂ} (ht : q.1.im = 0) (hz : ‖q.2‖ ≤ s.delta) :
+    ∃ a b : FiniteKinkPorts.OuterTorus s.count,
+      a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm (q.1.re : loopCircle) ∧
+      (a.2 : ℂ) = (normalRadius / s.delta) • q.2 ∧
+      b.1 = a.1 ∧ (b.2 : ℂ) = lam • (a.2 : ℂ) ∧
+      C.Γ q = s.childMark a ∧ C.Γ (compressCoord h lam q) = s.childMark b ∧
+      C.Γ (compressCoord h lam q) ∉ physicalBoundary T m := by
+  let q' := compressCoord h lam q
+  have hq' : ‖q'.2‖ < s.delta := compressCoord_at_seam_lt C hλ hλ₁ ht hz
+  have hm' := seamPoint_mem_model C (q := q') ht hq'.le
+  obtain ⟨a, ha₁, ha₂, ha⟩ := C.seam q (seamPoint_mem_model C ht hz) ht hz
+  obtain ⟨b, hb₁, hb₂, hb⟩ := C.seam q' hm' ht hq'.le
+  refine ⟨a, b, ha₁, ha₂, hb₁.trans ha₁.symm, ?_, ha, hb, ?_⟩
+  · rw [ha₂, hb₂]
+    change (normalRadius / s.delta) • ((scale h lam q.1.im) • q.2) =
+      lam • ((normalRadius / s.delta) • q.2)
+    rw [ht, scale, mul_zero, zero_div, add_zero, smul_comm]
+  · intro hx
+    rcases (C.boundary q' hm').1 hx with hl | hr
+    · exact (not_le.mpr hq') hl.2
+    · exact (ne_of_lt hq') hr.2
+
+end Poincare4D.SmoothStageLead.SeamCompression

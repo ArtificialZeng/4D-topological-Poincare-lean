@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:135:43: error: unsolved goals
+δ R lam : ℝ
+hδ : 0 < δ
+hR : δ < R
+hpos : 0 < lam
+hlt : lam < 1
+u : ↑unitInterval
+L : ℝ := timeScale lam u
+hL : 0 < timeScale lam u
+hL₁ : timeScale lam u ≤ 1
+hn : ∀ (z : ℂ), ‖radialNormal δ R (timeScale lam u) z‖ = radialRadius δ R (timeScale lam u) ‖z‖
+w : ↑(NormalDisk R)
+hc : Continuous (radialRadius δ R L)
+⊢ radialCoeff δ R L = 0 ∨ 0 ≤ δ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:135:66: warning: This simp argument is unused:
+  max_eq_left hδ.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [radialRadius]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:229:21: error: Application type mismatch: The argument
+  LT.lt.le ?m.415
+has type
+  ?m.413 ≤ ?m.414
+but is expected to have type
+  q ∈ {p | ‖p.2‖ ≤ R}
+in the application
+  And.intro (LT.lt.le ?m.415)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:242:83: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => boundaryFamily C hR hr hpos hlt (u, x)) x
+in the target expression
+  boundaryFamily C hR hr hpos hlt (u, x) ∈ closedPatch C R ↔ boundaryFamily C hR hr hpos hlt (u, y) ∈ closedPatch C R
+
+Q : LevelTree
+m : ℕ
+B : StageBase Q m
+s : SeamIndex Q m
+R lam : ℝ
+C : SeamCollar B s
+hR : s.delta < R
+hr : R < s.delta + C.ε
+hpos : 0 < lam
+hlt : lam < 1
+u : ↑unitInterval
+hK : ∀ (x : ↑(ParentBoundary s)), boundaryFamily C hR hr hpos hlt (u, x) ∈ closedPatch C R ↔ x ∈ closedPatch C R
+x y : ↑(ParentBoundary s)
+he : (fun x => boundaryFamily C hR hr hpos hlt (u, x)) x = (fun x => boundaryFamily C hR hr hpos hlt (u, x)) y
+⊢ boundaryFamily C hR hr hpos hlt (u, x) ∈ closedPatch C R ↔ boundaryFamily C hR hr hpos hlt (u, y) ∈ closedPatch C R
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:251:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  boundaryFamily C hR hr hpos hlt (u, x)
+in the target expression
+  (fun x => boundaryFamily C hR hr hpos hlt (u, x)) x = (fun x => boundaryFamily C hR hr hpos hlt (u, x)) y
+
+case neg
+Q : LevelTree
+m : ℕ
+B : StageBase Q m
+s : SeamIndex Q m
+R lam : ℝ
+C : SeamCollar B s
+hR : s.delta < R
+hr : R < s.delta + C.ε
+hpos : 0 < lam
+hlt : lam < 1
+u : ↑unitInterval
+hK : ∀ (x : ↑(ParentBoundary s)), boundaryFamily C hR hr hpos hlt (u, x) ∈ closedPatch C R ↔ x ∈ closedPatch C R
+x y : ↑(ParentBoundary s)
+he : (fun x => boundaryFamily C hR hr hpos hlt (u, x)) x = (fun x => boundaryFamily C hR hr hpos hlt (u, x)) y
+hxy : x ∈ closedPatch C R ↔ y ∈ closedPatch C R
+hx : x ∉ closedPatch C R
+⊢ x = y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_parent_boundary_collars/source/B7ParentIsotopy.lean:335:21: error: Application type mismatch: The argument
+  LT.lt.le ?m.109
+has type
+  ?m.107 ≤ ?m.108
+but is expected to have type
+  p ∈ {p | ‖p.2‖ ≤ R}
+in the application
+  And.intro (LT.lt.le ?m.109)
+
+exit=1 killed=None peak_rss_kb=4178960 secs=25 run=009-B7ParentIsotopy

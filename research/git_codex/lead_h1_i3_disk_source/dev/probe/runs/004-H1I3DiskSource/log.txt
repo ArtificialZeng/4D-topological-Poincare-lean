@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/H1I3DiskSource.lean:25:8: error: Function expected at
+  one_pow 2
+but this term has type
+  1 ^ 2 = 1
+
+Note: Expected a function because this term is being applied to the argument
+  (1 : ℝ)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/H1I3DiskSource.lean:24:74: error: unsolved goals
+t : ↑unitInterval
+⊢ abscissa t ^ 2 ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/H1I3DiskSource.lean:164:2: error: Tactic `apply` failed: could not unify the conclusion of `Complex.ext rfl`
+  ?m.9 = ?m.9
+with the goal
+  ↑(lowerSemicircle t) = { re := abscissa t, im := -height t }
+
+Note: The full type of `Complex.ext rfl` is
+  Complex.im ?m.9 = Complex.im ?m.9 → ?m.9 = ?m.9
+
+t : ↑unitInterval
+⊢ ↑(lowerSemicircle t) = { re := abscissa t, im := -height t }
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/H1I3DiskSource.lean:170:2: error: Tactic `apply` failed: could not unify the conclusion of `Complex.ext rfl`
+  ?m.7 = ?m.7
+with the goal
+  ↑(upperSemicircle t) = { re := abscissa t, im := height t }
+
+Note: The full type of `Complex.ext rfl` is
+  Complex.im ?m.7 = Complex.im ?m.7 → ?m.7 = ?m.7
+
+t : ↑unitInterval
+⊢ ↑(upperSemicircle t) = { re := abscissa t, im := height t }
+
+exit=1 killed=None peak_rss_kb=0 secs=7 run=004-H1I3DiskSource

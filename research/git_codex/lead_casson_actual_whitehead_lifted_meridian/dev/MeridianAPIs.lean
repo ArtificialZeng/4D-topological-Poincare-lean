@@ -1,0 +1,11 @@
+import ActualWhiteheadPrototypeExterior
+#print Path.Homotopy
+#print ContinuousMap.HomotopyRel
+#check Real.Angle.sin_sq_add_cos_sq
+#check Real.Angle.cos_toReal
+#check Real.Angle.sin_toReal
+#check Real.Angle.continuous_sin
+#check Real.Angle.continuous_cos
+#check Complex.continuousAt_arg_coe_angle
+#check Complex.arg_real_mul
+#check Path.Homotopic.Quotient.eq

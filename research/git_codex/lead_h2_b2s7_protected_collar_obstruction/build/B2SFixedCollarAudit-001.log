@@ -1,0 +1,77 @@
+changes_germs_off_support : Changes S T →
+  ∃ K, InteriorSupport Z D K ∧ IsOpen[instTopologicalSpaceSubtype] Kᶜ ∧ D.N ⊆ Kᶜ ∧ ∀ x ∈ Kᶜ, T.f =ᶠ[𝓝 x] S.f
+fixed_tangentMap_on_closure : EqOn (tangentMap nativeModel 𝓘(ℝ, ℝ) T.f) (tangentMap nativeModel 𝓘(ℝ, ℝ) S.f)
+  (Bundle.TotalSpace.proj ⁻¹' closure[instTopologicalSpaceSubtype] D.N)
+critical_changes_compact_separated : IsCompact (Crit T \ Crit S ∪ Crit S \ Crit T) ∧
+  Disjoint (Crit T \ Crit S ∪ Crit S \ Crit T) (closure[instTopologicalSpaceSubtype] D.N)
+no_pairRemoval_of_closure
+  C : C.p ∈ closure[instTopologicalSpaceSubtype] D.N ∨ C.q ∈ closure[instTopologicalSpaceSubtype] D.N → ¬PairRemoval C
+not_b2s7_of_protected_crossing C
+  X : C.p ∈ closure[instTopologicalSpaceSubtype] D.N ∨ C.q ∈ closure[instTopologicalSpaceSubtype] D.N → ¬B2S7 D
+fun {K} =>
+  cancellationRoom_of_compact : ∀ {K : Set ↑(W U)},
+  IsCompact K →
+    K ⊆ interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N →
+      (∀ x ∈ K, nativeModel.IsInteriorPoint x) → CancellationRoom D K
+crossing_closure_range X : closure[instTopologicalSpaceSubtype] (range X.gamma) = range X.gamma ∪ {C.p, C.q}
+crossing_height_strictAnti X : StrictAnti (S.f ∘ X.gamma)
+expandedCollarCounterexample_holds X : ExpandedCollarCounterexample X
+Poincare4D.B2S.CancellationRoom: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.CancellationRoom._proof_1: [propext]
+Poincare4D.B2S.ExpandedCollarCounterexample: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.PairRemoval: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.FixedCollarObstruction: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.no_pairRemoval_of_closure: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.changes_germs_off_support: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crit_iff_on_closure: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.germs_near_closure_of_separated_support: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.fixed_tangentMap_on_closure: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.critical_changes_compact_separated: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.not_b2s7_of_protected_crossing: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.fixedCollarObstruction_holds: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.cancellationRoom_of_compact: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_gamma_ne_endpoints: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_height_strictAnti._simp_1_2: [propext, Classical.choice, Quot.sound]
+_private.B2SCollarCrossingOrbit.0.Poincare4D.B2S.gamma_eq_const_of_endpoint: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_range._simp_1_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_gamma_continuous: [propext, Classical.choice, Quot.sound]
+_private.B2SCollarCrossingOrbit.0.Poincare4D.B2S.fixedCollarFiveManifold: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_height_strictAnti: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_height_strictAnti._simp_1_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_subset_tube: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_height_strictAnti._simp_1_3: [propext]
+Poincare4D.B2S.crossing_closure_compact: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_gamma_eq_flow: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.crossing_closure_range: [propext, Classical.choice, Quot.sound]
+DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm.eq_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.lower_mem_closure_regular_off_orbit._simp_1_2: [propext]
+Poincare4D.B2S.lower_mem_closure_regular_off_orbit: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.lower_mem_closure_regular_off_orbit._simp_1_3: [propext]
+Poincare4D.B2S.expandedBoundary._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_4: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedCollarCounterexample_holds: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_10: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_7: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedProtected: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_5: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedNativePair._proof_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState._proof_5: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState._proof_4: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedNativePair: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState._proof_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedMorseState._proof_3: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedProtected_regular: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_3: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedNativePair._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_11: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.rebasedOneCrossing: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_8: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_9: [propext]
+Poincare4D.B2S.rebasedOneCrossing._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.expandedBoundary._proof_6: [propext, Classical.choice, Quot.sound]
+Poincare4D.B2S.compact_fixed_open_germ_counterexample: [propext, Classical.choice, Quot.sound]
+B2S_FIXED_COLLAR_AUDIT_PASS owned=58 closure=38069 axioms=[Quot.sound, Classical.choice, propext]

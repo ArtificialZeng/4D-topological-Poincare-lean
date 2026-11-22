@@ -1,0 +1,13 @@
+B7A.into_block_interior_smooth : ∀ (Q : LevelTree) (a : PortIndex Q 0) (m : ℕ)
+  (G : PlacementContractR3.GeometricTower Q (m + 1)) (S : PlacementContractR3.SmoothStage (B7A.tree Q a) m) (d : ℕ)
+  (hd : d ≤ m) (v : Vertex (B7A.tree Q a) d) (i : Option (FiniteKinkPorts.Label ((B7A.tree Q a).kinkCount d v)))
+  (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ ThreeStageSmoothAtlas.blockSrc i),
+  have x :=
+    (PlacementContractR3.blockIn (B7A.tree Q a) m d hd v)
+      ↑(ThreeStageSmoothAtlas.blockMap ((B7A.tree Q a).sign d v) i ⟨p, hp⟩);
+  ContMDiffAt (𝓡∂ 4) (𝓡∂ 4) ∞ (⇑(B7A.into Q a m)) x ∧ Function.Injective ⇑(mfderiv% ⇑(B7A.into Q a m) x)
+@B7A.SubTowerSmoothInput.smooth : ∀ {Q : LevelTree} {m : ℕ} {G : PlacementContractR3.GeometricTower Q (m + 1)}
+  {a : PortIndex Q 0} (self : B7A.SubTowerSmoothInput G a), PlacementContractR3.SmoothEmbedding4 ⇑(B7A.into Q a m)
+'Poincare4D.B7A.into_block_interior_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.into_block_interior_smooth: [propext, Classical.choice, Quot.sound]
+B7A_BLOCK_INCLUSION_AUDIT_PASS owned=1

@@ -1,0 +1,47 @@
+import SmoothStageTargets
+open Set Topology
+open Poincare4D Poincare4D.SmoothStageLead
+open DifferentialGeometry.Topology (loopCircle)
+#check FiniteKinkPorts.OuterTorus
+#print FiniteKinkPorts.OuterTorus
+#print loopCircle
+#check Quotient.mk_surjective
+#check AddCircle.coe_eq_coe
+#check Topology.IsOpenEmbedding.continuousAt_iff
+#check Topology.IsOpenEmbedding.map_nhds_eq
+#check Topology.IsOpenEmbedding.isInducing
+#check Topology.IsOpenEmbedding.isOpen_range
+#check Topology.IsOpenEmbedding.isOpenMap
+#check Topology.IsEmbedding.continuous_iff
+#check Topology.IsEmbedding.isInducing
+#check Topology.IsInducing.continuous_iff
+#check Topology.IsInducing.continuousOn_image_iff
+#check continuous_iff_continuousAt
+#check ContinuousAt.comp
+#check ContinuousOn.congr
+#check ContinuousWithinAt.mono_of_mem_nhdsWithin
+#check Filter.EventuallyEq.continuousWithinAt_iff
+#check IsOpen.continuousOn_iff
+#check ContinuousOn.congr
+#check ContinuousOn.comp
+#check ContinuousOn.inv₀
+#check Continuous.continuousOn
+#check ContinuousOn.smul
+#check Continuous.subtype_mk
+#check Continuous.subtype_val
+#check Homeomorph.ofContinuousOpen
+#check Equiv.ofBijective
+#check Homeomorph.toEmbedding
+#check Homeomorph.isEmbedding
+#check IsEmbedding.subtypeVal
+#check IsEmbedding.comp
+#check Function.invFunOn_eq
+#check Int.induction_on
+#check Int.inductionOn
+#check Complex.add_im
+#check Complex.ofReal_intCast
+#check Complex.ofReal_re
+#check Complex.ofReal_im
+#check Complex.mul_re
+#check Complex.norm_smul
+#check norm_smul

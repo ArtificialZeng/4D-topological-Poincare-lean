@@ -1,0 +1,32 @@
+from pathlib import Path
+upper=Path('/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2s7_original_upper_model_lift/source')
+def dual(s):
+    return (s.replace('B2SOriginalUpperModelLift','B2SOriginalLowerModelLift')
+      .replace('B2SUpperModelLift','B2SLowerModelLift').replace('UpperModel','LowerModel')
+      .replace('upperNativeChart','lowerChart').replace('upperModel','lowerModel').replace('upperHeight','lowerHeight')
+      .replace('upper chart','lower chart').replace('upper inverse','lower inverse')
+      .replace('C.q','C.p').replace('cq','cp').replace('negPart','posPart')
+      .replace('hyneg','hypos').replace('hzneg','hzpos')
+      .replace('cp < S.f C.p','S.f C.p < cp').replace('S.f x < cp','cp < S.f x')
+      .replace('z.1 < S.f C.p','S.f C.p < z.1').replace('w.1 < S.f C.p','S.f C.p < w.1')
+      .replace('S.f x < S.f C.p','S.f C.p < S.f x')
+      .replace('upperModelHeight','lowerModelHeight').replace('lowerModelHeight C z < cp','cp < lowerModelHeight C z')
+      .replace('lowerModelHeight C z < S.f C.p','S.f C.p < lowerModelHeight C z')
+      .replace('hs : s < c','hs : c < s')
+      .replace('hx.1.1.trans hcp','hcp.trans hx.1.1').replace('hz.1.1.1.trans hcp','hcp.trans hz.1.1.1')
+      .replace('isOpen_lt (lowerHeight_smooth (S := S)).continuous continuous_const',
+               'isOpen_lt continuous_const (lowerHeight_smooth (S := S)).continuous')
+      .replace('isOpen_lt continuous_fst continuous_const','isOpen_lt continuous_const continuous_fst')
+      .replace('isOpen_lt (ModelField.contDiff_nf d.hk (S.f C.p)).continuous continuous_const',
+               'isOpen_lt continuous_const (ModelField.contDiff_nf d.hk (S.f C.p)).continuous'))
+s=dual((upper/'B2SOriginalUpperModelLift.lean').read_text())
+s=s.replace('import B2SStatements\nimport B2SOriginalMorseChart','import B2SLowerPotentialConsumer').replace('import DifferentialGeometry.Topology.Morse.ModelTransport\n','')
+a=s.index('def lowerChart')
+b=s.index('/-- The open Euclidean patch',a)
+s=s[:a]+s[b:]
+a=s.index('omit [T2Space P] in\n/-- On a section avoiding')
+b=s.index('theorem lowerModelLift_mfderiv', a)
+s=s[:a]+s[b:]
+Path('source/B2SOriginalLowerModelLift.lean').write_text(s)
+s=dual((upper/'B2SOriginalUpperModelCoordinates.lean').read_text())
+Path('source/B2SOriginalLowerModelCoordinates.lean').write_text(s)

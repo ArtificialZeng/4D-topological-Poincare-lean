@@ -1,0 +1,22 @@
+exists_originalCentralLyapunovPatch R : Nonempty (OriginalCentralLyapunovPatch R)
+exists_originalCentralLyapunovBand X hclear : ∃ B A R, Nonempty (OriginalCentralLyapunovPatch R)
+OriginalCentralLyapunovPatch.open_room L : IsOpen[instTopologicalSpaceSubtype] L.room
+OriginalCentralLyapunovPatch.room_eq_swept
+  L : L.room = (fun z => commonRegularMove C B.cp z.1 z.2) '' Ioo L.l L.r ×ˢ commonRegularSection C B.cp L.V
+OriginalCentralLyapunovPatch.switch_center_in_room L : commonCenter B '' Icc A.lo A.hi ⊆ L.room
+OriginalCentralLyapunovPatch.unit_height_rate L hx : dfV fiveModel S.f C.strip.V x = -1
+OriginalCentralLyapunovPatch.axial_rate L
+  hx : dfV fiveModel A.centralAxial C.strip.V x =
+  A.weightP x * dfV fiveModel B.pAxial C.strip.V x + A.weightQ x * dfV fiveModel B.qCalibrated C.strip.V x +
+    deriv (commonHeightWeight A.lo A.hi) (S.f x) * (B.pAxial x - B.qCalibrated x)
+OriginalCentralLyapunovPatch.quadratic_rate L hx
+  η : dfV fiveModel (A.centralQuadratic η) C.strip.V x =
+  A.weightP x * dfV fiveModel (B.pQuadratic η) C.strip.V x + A.weightQ x * dfV fiveModel (B.qQuadratic η) C.strip.V x +
+    deriv (commonHeightWeight A.lo A.hi) (S.f x) * (B.pQuadratic η x - B.qQuadratic η x)
+L.axial_contraction x hx : dfV fiveModel A.centralAxial C.strip.V x ≤ -L.axialMargin
+L.quadratic_gap η hη x hx : B.qQuadratic η x ≤ B.pQuadratic η x - commonMixedNormSq B x / 2
+OriginalCentralLyapunovPatch.rate_signs L hx
+  hη : dfV fiveModel A.centralAxial C.strip.V x < 0 ∧
+  (0 < dfV fiveModel (A.centralQuadratic η) C.strip.V x ↔ x ∉ range X.gamma) ∧
+    (dfV fiveModel (A.centralQuadratic η) C.strip.V x = 0 ↔ x ∈ range X.gamma)
+B2S_CENTRAL_LYAPUNOV_AUDIT_PASS owned=68 closure=63098 axioms=[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_open_cover/source/B7RestrictedRoofRetractions.lean:98:48: error: Application type mismatch: The argument
+  patch_subset_closed D a
+has type
+  B7RoofCover.patch D a ⊆ closedImage ((coverInput G pin).collar a) (D.R a)
+but is expected to have type
+  ?m.74 → x✝ ∈ L
+in the application
+  Or.imp id (patch_subset_closed D a)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_open_cover/source/B7RestrictedRoofRetractions.lean:103:4: error: Type mismatch
+  Eq.symm (radialMotion_fixed D a u ?m.131 (closedPatch_branch_torus h41 G pin a ?m.134 ?m.135))
+has type
+  ↑?m.131 = (radialMotion D a) (u, ?m.131)
+but is expected to have type
+  idStage (u, ⟨x, hk⟩) = (radialMotion D a) (u, ⟨x, hl⟩)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_open_cover/source/B7RestrictedRoofRetractions.lean:148:48: error: Application type mismatch: The argument
+  Eq.symm (depthMotion_fixed D a u ?m.167 ?m.168)
+has type
+  ↑?m.167 = (depthMotion D a) (u, ?m.167)
+but is expected to have type
+  ↑⟨x, hk⟩ = (depthMotion D a) (u, ⟨x, hl⟩)
+in the application
+  Eq.trans (radialMotion_fixed D a u ⟨x, hk⟩ hx) (Eq.symm (depthMotion_fixed D a u ?m.167 ?m.168))
+
+exit=1 killed=None peak_rss_kb=4487536 secs=49 run=011-B7RestrictedRoofRetractions

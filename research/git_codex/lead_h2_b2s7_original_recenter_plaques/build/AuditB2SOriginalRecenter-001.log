@@ -1,0 +1,40 @@
+fun {s} =>
+  OriginalCommonRegularTube.recenter_original_plaques
+    B : ∀ {s : ℝ},
+  s ∈ Ioo B.cp B.cq →
+    ∃ r,
+      0 < r ∧
+        r ≤ 1 ∧
+          (∀ z ∈ ball 0 r,
+              B.recenterPlaque s (X.u z) ∈ B.domain ∧
+                S.f (B.recenterPlaque s (X.u z)) = s ∧
+                  Tendsto (fun t => C.flow.flow t (B.recenterPlaque s (X.u z))) atBot (𝓝 C.q)) ∧
+            ∀ z ∈ ball 0 r,
+              B.recenterPlaque s (X.v z) ∈ B.domain ∧
+                S.f (B.recenterPlaque s (X.v z)) = s ∧
+                  Tendsto (fun t => C.flow.flow t (B.recenterPlaque s (X.v z))) atTop (𝓝 C.p)
+fun {s} =>
+  OriginalCommonRegularTube.recenter_transverse
+    B : ∀ {s : ℝ},
+  s ∈ Ioo B.cp B.cq →
+    (↑(mfderiv% (B.recenterPlaque s ∘ X.u) 0)).range ⊔ (↑(mfderiv% (B.recenterPlaque s ∘ X.v) 0)).range =
+      (↑(mfderiv% S.f (X.gamma (B.plaqueTime s)))).ker
+OWNED_MODULE B2SOriginalRecenterPlaques declarations=11
+OWNED_MODULE B2SOriginalRecenterTrajectories declarations=6
+OWNED_MODULE B2SOriginalRecenterDerivative declarations=9
+OWNED_MODULE B2SOriginalRecenterKernel declarations=12
+OWNED_MODULE B2SOriginalRecenterTransverse declarations=2
+SUPPLIER_PASS B2SCommonRegularTarget Poincare4D.B2S.OriginalCommonRegularTube.center
+SUPPLIER_PASS B2SCommonRegularTarget Poincare4D.B2S.OriginalCommonRegularTube.move_height
+SUPPLIER_PASS B2SCommonRegularRead Poincare4D.B2S.OriginalCommonRegularTube.domain_safe
+SUPPLIER_PASS B2SCommonRegularRead Poincare4D.B2S.OriginalCommonRegularTube.unit_rate
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.orbit
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.transverse
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.v_limit
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.u_limit
+SUPPLIER_PASS B2SOriginalLowerModelSection Poincare4D.B2S.originalOrbit_strict_heights
+SUPPLIER_PASS B2SCollarCrossingOrbit Poincare4D.B2S.crossing_gamma_ne_endpoints
+SUPPLIER_PASS NativeRelativeGradientFlow Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.native_integral
+SUPPLIER_PASS NativeRelativeGradientFlow Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.native_smooth
+SUPPLIER_PASS NativeRegularFlowDomain Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.f_π
+B2S_ORIGINAL_RECENTER_PASS owned=40 closure=41667 axioms=[Quot.sound, Classical.choice, propext]

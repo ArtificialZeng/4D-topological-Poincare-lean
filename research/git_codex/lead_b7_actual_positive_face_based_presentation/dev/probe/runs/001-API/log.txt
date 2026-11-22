@@ -1,0 +1,62 @@
+CategoryTheory.IsPushout.desc.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  {inl : X ⟶ P} {inr : Y ⟶ P} (hP : IsPushout f g inl inr) {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) : P ⟶ W
+CategoryTheory.IsPushout.inl_desc.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  {inl : X ⟶ P} {inr : Y ⟶ P} (hP : IsPushout f g inl inr) {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) :
+  inl ≫ hP.desc h k w = h
+CategoryTheory.IsPushout.inr_desc.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  {inl : X ⟶ P} {inr : Y ⟶ P} (hP : IsPushout f g inl inr) {W : C} (h : X ⟶ W) (k : Y ⟶ W) (w : f ≫ h = g ≫ k) :
+  inr ≫ hP.desc h k w = k
+CategoryTheory.IsPushout.hom_ext.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {Z X Y P : C} {f : Z ⟶ X} {g : Z ⟶ Y}
+  {inl : X ⟶ P} {inr : Y ⟶ P} (hP : IsPushout f g inl inr) {W : C} {k l : P ⟶ W} (h₀ : inl ≫ k = inl ≫ l)
+  (h₁ : inr ≫ k = inr ≫ l) : k = l
+CategoryTheory.Grpd.of.{v, u} (C : Type u) [Groupoid C] : Grpd
+CategoryTheory.Functor.congr_obj.{v₁, v₂, u₁, u₂} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] {F G : C ⥤ D} (h : F = G) (X : C) : F.obj X = G.obj X
+CategoryTheory.Functor.congr_hom.{v₁, v₂, u₁, u₂} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] {F G : C ⥤ D} (h : F = G) {X Y : C} (f : X ⟶ Y) : F.map f = eqToHom ⋯ ≫ G.map f ≫ eqToHom ⋯
+CategoryTheory.Functor.hcongr_hom.{v₁, v₂, u₁, u₂} {C : Type u₁} [Category.{v₁, u₁} C] {D : Type u₂}
+  [Category.{v₂, u₂} D] {F G : C ⥤ D} (h : F = G) {X Y : C} (f : X ⟶ Y) : F.map f ≍ G.map f
+Functor.ext.{u_1, u_2} {F : Type u_1 → Type u_2} {F1 F2 : _root_.Functor F} [LawfulFunctor F] [LawfulFunctor F] :
+  (∀ (α β : Type u_1) (f : α → β) (x : F α), f <$> x = f <$> x) → F1 = F2
+CategoryTheory.End.mul_def.{v, u} {C : Type u} [CategoryStruct.{v, u} C] (X : C) (f g : End X) :
+  (f * g).asHom = g.asHom ≫ f.asHom
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/API.lean:16:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.End.inv_def`
+map_inv.{u_7, u_8, u_9} {G : Type u_7} {H : Type u_8} {F : Type u_9} [FunLike F G H] [Group G] [DivisionMonoid H]
+  [MonoidHomClass F G H] (f : F) (a : G) : f a⁻¹ = (f a)⁻¹
+CategoryTheory.Groupoid.inv_comp.{v, u} {obj : Type u} [self : Groupoid obj] {X Y : obj} (f : X ⟶ Y) :
+  Groupoid.inv f ≫ f = 𝟙 Y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/API.lean:19:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Groupoid.inv_comp_assoc`
+CategoryTheory.SingleObj.star.{u} (M : Type u) : SingleObj M
+CategoryTheory.SingleObj.comp_as_mul.{u} (M : Type u) [Monoid M] {x y z : SingleObj M} (f : x ⟶ y) (g : y ⟶ z) :
+  f ≫ g = g * f
+QuotientGroup.lift.{u_1, u_4} {G : Type u_1} {M : Type u_4} [Group G] [Monoid M] (N : Subgroup G) [nN : N.Normal]
+  (φ : G →* M) (HN : N ≤ φ.ker) : G ⧸ N →* M
+Subgroup.normalClosure_le_normal.{u_1} {G : Type u_1} [Group G] {s : Set G} {N : Subgroup G} [N.Normal] (h : s ⊆ ↑N) :
+  Subgroup.normalClosure s ≤ N
+Monoid.Coprod.lift.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {P : Type u_3} [MulOneClass M] [MulOneClass N]
+  [Monoid P] (f : M →* P) (g : N →* P) : Monoid.Coprod M N →* P
+Monoid.Coprod.inl.{u_1, u_2} {M : Type u_1} {N : Type u_2} [MulOneClass M] [MulOneClass N] : M →* Monoid.Coprod M N
+Monoid.Coprod.inr.{u_1, u_2} {M : Type u_1} {N : Type u_2} [MulOneClass M] [MulOneClass N] : N →* Monoid.Coprod M N
+FreeGroup.lift.{u, v} {α : Type u} {β : Type v} [Group β] : (α → β) ≃ (FreeGroup α →* β)
+Path.Homotopic.map_trans_evalAt.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f g : C(X, Y)} (F : f.Homotopy g) {x₁ x₂ : X} (p : Path x₁ x₂) :
+  ((p.map ⋯).trans (F.evalAt x₂)).Homotopic ((F.evalAt x₁).trans (p.map ⋯))
+ContinuousMap.HomotopyRel.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y))
+  (S : Set X) : Type (max u v)
+FundamentalGroupoid.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) : FundamentalGroupoid X ⥤ FundamentalGroupoid Y
+FundamentalGroupoid.map_id.{u_1} {X : Type u_1} [TopologicalSpace X] :
+  FundamentalGroupoid.map (ContinuousMap.id X) = 𝟭 (FundamentalGroupoid X)
+FundamentalGroupoid.map_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {Z : Type u_3} [TopologicalSpace Z] (g : C(Y, Z)) (f : C(X, Y)) :
+  FundamentalGroupoid.map (g.comp f) = FundamentalGroupoid.map f ⋙ FundamentalGroupoid.map g
+Poincare4D.B7PositiveRoot.cylinderEnd_verticalEndPort (b e : Bool) (q : Poincare4D.B7PositiveRoot.TorusPhases) :
+  Poincare4D.B7PositiveRoot.cylinderEnd b e (Poincare4D.B7PositiveRoot.verticalEndPort b e q) =
+    (q, Poincare4D.B7PositiveRoot.endTime e)
+Poincare4D.B7PositiveFaceCover.roofMarkedPushout (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (k : Fin (Q.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex Q))) :
+  DifferentialGeometry.Topology.VanKampen.selectedGroupoidSquareIsPushoutStatement
+    (Poincare4D.B7PositiveFaceCover.roofMarks Q k) (Poincare4D.B7PositiveFaceCover.roofU Q k)
+    (Poincare4D.B7PositiveFaceCover.roofV Q k)
+
+exit=1 killed=None peak_rss_kb=0 secs=50 run=001-API

@@ -1,0 +1,37 @@
+from pathlib import Path
+p=Path('/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2s7_original_upper_model_lift/source/B2SUpperModelLift.lean')
+s=p.read_text()
+s=s.replace('namespace Poincare4D.B2S.UpperModel','namespace Poincare4D.B2S.LowerModel')
+s=s.replace('negPart','@@BLOCK@@').replace('posPart','negPart').replace('@@BLOCK@@','posPart')
+s=s.replace('c₀ - s\'', "s' - c₀").replace('c₀ - s₀','s₀ - c₀').replace('c₀ - s','s - c₀').replace('c₀ - z.1','z.1 - c₀').replace('c₀ - t','t - c₀')
+s=s.replace('s < c₀','c₀ < s').replace("s' < c₀","c₀ < s'").replace('morseNormalForm hk c₀ y < c₀','c₀ < morseNormalForm hk c₀ y').replace('z.1 < c₀','c₀ < z.1')
+s=s.replace('B ^ 2 - A ^ 2','A ^ 2 - B ^ 2')
+# Restore recombine's actual argument order after dualizing the roles of the blocks.
+a='''    ((liftScale c₀ s (‖posPart hk y‖ ^ 2 * ‖negPart hk y‖ ^ 2) / ‖posPart hk y‖) • posPart hk y)'''
+b='''    ((‖posPart hk y‖ / liftScale c₀ s (‖posPart hk y‖ ^ 2 * ‖negPart hk y‖ ^ 2)) • negPart hk y)'''
+s=s.replace(a+'\n'+b,b+'\n'+a)
+a='''        (liftScale c₀ s (‖posPart hk z‖ ^ 2 * ‖negPart hk z‖ ^ 2) •
+          (‖posPart hk z‖⁻¹ • posPart hk z))'''
+b='''        ((liftScale c₀ s (‖posPart hk z‖ ^ 2 * ‖negPart hk z‖ ^ 2))⁻¹ •
+          (‖posPart hk z‖ • negPart hk z))'''
+s=s.replace(a+'\n'+b,b+'\n'+a)
+s=s.replace('div_eq_mul_inv, div_eq_inv_mul','div_eq_inv_mul, div_eq_mul_inv')
+s=s.replace('contDiff_const.sub contDiff_fst','contDiff_fst.sub contDiff_const')
+s=s.replace('(hA.prodMk hB)','(hB.prodMk hA)')
+s=s.replace('HasDerivAt (fun t : ℝ => t - c₀) (-1) s','HasDerivAt (fun t : ℝ => t - c₀) 1 s')
+s=s.replace('(hasDerivAt_id s).const_sub c₀','(hasDerivAt_id s).sub_const c₀')
+s=s.replace('(-D / R)','(D / R)').replace('2 * D * (-1)','2 * D * 1')
+s=s.replace('(-L / (2 * R))','(L / (2 * R))').replace('(-1 + -D / R)','(1 + D / R)').replace('=\n        -L / (2 * R)','=\n        L / (2 * R)').replace('= -L / (2 * R)','= L / (2 * R)')
+s=s.replace('((liftScale c₀ t a / w) • u, (w / liftScale c₀ t a) • v)','((w / liftScale c₀ t a) • v, (liftScale c₀ t a / w) • u)')
+s=s.replace('(((L / (2 * R)) / w) • u, (-(w * (L / (2 * R))) / L ^ 2) • v)','((-(w * (L / (2 * R))) / L ^ 2) • v, ((L / (2 * R)) / w) • u)')
+s=s.replace('(hg.smul_const u).prodMk (hh.smul_const v)','(hh.smul_const v).prodMk (hg.smul_const u)')
+s=s.replace('recombine hk ((L / w) • u) ((w / L) • v)','recombine hk ((w / L) • v) ((L / w) • u)')
+s=s.replace('abs_of_pos (div_pos hL hw),\n      abs_of_pos (div_pos hw hL)','abs_of_pos (div_pos hw hL),\n      abs_of_pos (div_pos hL hw)')
+s=s.replace('ModelField.posPart_neg, ModelField.posPart_modelField, htheta, hlift,\n      ModelField.posPart_recombine, smul_smul, ← neg_smul','ModelField.posPart_neg, ModelField.posPart_modelField, neg_neg, htheta, hlift,\n      ModelField.posPart_recombine, smul_smul')
+s=s.replace('ModelField.negPart_neg, ModelField.negPart_modelField, neg_neg, htheta, hlift,\n      ModelField.negPart_recombine, smul_smul','ModelField.negPart_neg, ModelField.negPart_modelField, htheta, hlift,\n      ModelField.negPart_recombine, smul_smul, ← neg_smul')
+s=s.replace('have hneg','have hActive').replace('have hpos','have hOther').replace('hnegs','hActives').replace('hposs','hOthers')
+import re
+s=re.sub(r'\bhneg\b','hActive',s); s=re.sub(r'\bhpos\b','hOther',s)
+s=s.replace('rw [← hActive, ← hOther,','rw [← hOther, ← hActive,')
+s=s.replace('namespace Poincare4D.B2S.LowerModel','/-! Height-reversed lift with the original positive and negative Morse blocks. -/\nnamespace Poincare4D.B2S.LowerModel',1)
+Path('source/B2SLowerModelLift.lean').write_text(s)

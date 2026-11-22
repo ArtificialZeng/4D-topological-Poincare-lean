@@ -1,0 +1,12 @@
+import H1I3ControlledMiddlePaths
+import HA3Flow
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import ReferenceSmoothLoopApproximation
+open scoped Manifold ContDiff
+#check DifferentialGeometry.Topology.IndexOnePartner.exists_smooth_loop_approx
+#check DifferentialGeometry.Topology.IndexOnePartner.exists_embedded_slices
+#check Poincare4D.H1.Handle.haIb_smooth
+#check Poincare4D.H1.Handle.haIt_smooth
+#check contMDiffOn_extChartAt_symm
+#check mfderiv_comp
+#check TopologicalSpace.Opens.instIsManifold

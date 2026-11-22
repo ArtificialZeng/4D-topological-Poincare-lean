@@ -1,0 +1,22 @@
+SEAM_MODULE GPLCompressionSource OWNED 13
+SEAM_MODULE GPLCompressionMeridian OWNED 27
+SEAM_MODULE GPLCompressionReads OWNED 14
+SEAM_MODULE GPLCompressionSmoothTrace OWNED 13
+SEAM_USES Poincare4D.Thm51Rows34.compressionMeridian_chart_smooth [Poincare4D.Thm51Rows34.cylinderSphereHomeomorph_apply,
+ Poincare4D.Thm51Rows34.compressionMeridian_height,
+ contDiffOn_stereoToFun]
+SEAM_USES Poincare4D.Thm51Rows34.row3Compression_torus_nativeRead [Poincare4D.Thm51Rows34.row3Compression_torus_eq,
+ Poincare4D.Thm51Rows34.R2.ImmersedSurface.smooth,
+ Poincare4D.Thm51Rows34.R2.ImmersedSurface.rank_two]
+SEAM_USES Poincare4D.Thm51Rows34.row3Compression_chart_conflict [Poincare4D.Thm51Rows34.literalCompression_chart_conflict,
+ Poincare4D.Thm51Rows34.compressionMeridian_derivative_conflict,
+ Poincare4D.Thm51Rows34.compressionMeridian_torus,
+ Poincare4D.Thm51Rows34.compressionMeridian_cap_same,
+ Poincare4D.Thm51Rows34.compressionPhase_one_add,
+ Poincare4D.Thm51Rows34.TorusCompression.sphere,
+ ContinuousMap.liftClosedCover_coe,
+ Poincare4D.Thm51Rows34.compressionMeridian_chart_smooth]
+SEAM_STD3 Poincare4D.Thm51Rows34.compressionMeridian_chart_smooth [propext, Classical.choice, Quot.sound]
+SEAM_STD3 Poincare4D.Thm51Rows34.row3Compression_torus_nativeRead [propext, Classical.choice, Quot.sound]
+SEAM_STD3 Poincare4D.Thm51Rows34.row3Compression_chart_conflict [propext, Classical.choice, Quot.sound]
+GPL_COMPRESSION_SEAM_PASS OWNED 67 CLOSURE 81668 AXIOMS [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,209 @@
+import B2SNativeBirthField
+import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+import Mathlib.Geometry.Manifold.Instances.Sphere
+
+noncomputable section
+set_option autoImplicit false
+
+open Set Metric Filter Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+
+namespace Poincare4D.B2S
+
+attribute [local instance] finrank_real_complex_fact'
+
+local notation "I₁" => (𝓡 1)
+local notation "Iℂ" => 𝓘(ℝ,ℂ)
+local notation "IE" => 𝓘(ℝ,E5)
+
+/-- Real coordinate first and imaginary coordinate second in the actual negative block. -/
+def bornNegativeCoordinates (k : ℕ) (hk : k = 2) :
+    ℂ ≃L[ℝ] EuclideanSpace ℝ (Fin k) := by
+  subst k
+  exact (Complex.equivRealProdCLM.trans (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm).trans
+    (EuclideanSpace.equiv (Fin 2) ℝ).symm
+
+theorem bornNegativeCoordinates_norm (k : ℕ) (hk : k = 2) (z : ℂ) :
+    ‖bornNegativeCoordinates k hk z‖ = ‖z‖ := by
+  subst k
+  have h : ‖bornNegativeCoordinates 2 rfl z‖ ^ 2 = ‖z‖ ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Complex.sq_norm, Complex.normSq_apply]
+    change ‖z.re‖ ^ 2 + ‖z.im‖ ^ 2 = z.re * z.re + z.im * z.im
+    simp [Real.norm_eq_abs, pow_two]
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) (by decide : 2 ≠ 0)).mp h
+
+section Native
+
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open NativeRelativeCriticalSwap
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+private local instance : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {e : PartialDiffeomorph IE nativeModel E5 (W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set (W U)}
+
+variable (F : NativeBirthField B O)
+
+local notation "p" => e (axis B.localBirth.r)
+
+def bornAttachingCoordinates (ε : ℝ) : ℂ →L[ℝ] E5 :=
+  (ModelFielF.low.recombineL F.low.hk).comp
+    ((Real.sqrt (2 * ε) • (bornNegativeCoordinates F.low.k F.low_index).toContinuousLinearMap).prod 0)
+
+theorem bornAttachingCoordinates_apply (ε : ℝ) (z : ℂ) :
+    bornAttachingCoordinates F ε z =
+      recombine F.low.hk (Real.sqrt (2 * ε) • bornNegativeCoordinates F.low.k F.low_index z) 0 :=
+  ModelFielF.low.recombineL_apply _ _ _
+
+def bornAttachingCircle (ε : ℝ) (z : Circle) : W U :=
+  F.low.χ (bornAttachingCoordinates F ε z.val)
+
+theorem bornAttachingCoordinates_eq_sphereParam (ε : ℝ) (z : Circle) :
+    bornAttachingCoordinates F ε z.val = F.low.sphereParam ε
+      ((EuclideanSpace.equiv (Fin F.low.k) ℝ) (bornNegativeCoordinates F.low.k F.low_index z.val)) := by
+  rw [bornAttachingCoordinates_apply, MorseNormalChart.sphereParam, MorseNormalChart.toE,
+    ContinuousLinearEquiv.symm_apply_apply, bornNegativeCoordinates_norm,
+    mem_sphere_zero_iff_norm.mp z.property, div_one]
+
+theorem bornAttachingCoordinates_mem (ε : ℝ) (hε : 0 ≤ ε) (z : Circle) :
+    bornAttachingCoordinates F ε z.val ∈ F.low.leftModelSphere ε := by
+  rw [bornAttachingCoordinates_eq_sphereParam]
+  apply F.low.sphereParam_mem_leftModelSphere hε
+  apply (EuclideanSpace.equiv (Fin F.low.k) ℝ).map_ne_zero_iff.mpr
+  apply (bornNegativeCoordinates F.low.k F.low_index).map_ne_zero_iff.mpr
+  exact norm_ne_zero_iff.mp (by rw [mem_sphere_zero_iff_norm.mp z.property]; exact one_ne_zero)
+
+theorem range_bornAttachingCoordinates {ε : ℝ} (hε : 0 < ε) :
+    range (fun z : Circle => bornAttachingCoordinates F ε z.val) = F.low.leftModelSphere ε := by
+  ext y
+  constructor
+  · rintro ⟨z, rfl⟩
+    exact bornAttachingCoordinates_mem F ε hε.le z
+  · intro hy
+    let ρ := Real.sqrt (2 * ε)
+    have hρ : 0 < ρ := Real.sqrt_pos.2 (by positivity)
+    have hnorm : ‖negPart F.low.hk y‖ = ρ := by
+      rw [show ρ = Real.sqrt (2 * ε) from rfl, ← hy.2, Real.sqrt_sq (norm_nonneg _)]
+    let A := bornNegativeCoordinates F.low.k F.low_index
+    let z := A.symm (ρ⁻¹ • negPart F.low.hk y)
+    have hz : ‖z‖ = 1 := by
+      rw [← bornNegativeCoordinates_norm F.low.k F.low_index z]
+      change ‖A (A.symm (ρ⁻¹ • negPart F.low.hk y))‖ = 1
+      rw [A.apply_symm_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρ),
+        hnorm, inv_mul_cancel₀ hρ.ne']
+    refine ⟨⟨z, mem_sphere_zero_iff_norm.mpr hz⟩, ?_⟩
+    rw [bornAttachingCoordinates_apply]
+    change recombine F.low.hk (ρ • A (A.symm (ρ⁻¹ • negPart F.low.hk y))) 0 = y
+    rw [A.apply_symm_apply, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul, ← hy.1,
+      recombine_decompose]
+
+theorem range_bornAttachingCircle {ε : ℝ} (hε : 0 < ε) :
+    range (bornAttachingCircle F ε) = F.low.χ '' F.low.leftModelSphere ε := by
+  rw [← range_bornAttachingCoordinates F hε, image_range]
+  rfl
+
+private theorem bornAttachingCoordinates_injective {ε : ℝ} (hε : 0 < ε) :
+    Injective (bornAttachingCoordinates F ε) := by
+  intro z w h
+  have hn := congrArg (negPart F.low.hk) h
+  rw [bornAttachingCoordinates_apply, bornAttachingCoordinates_apply,
+    ModelFielF.low.negPart_recombine, ModelFielF.low.negPart_recombine] at hn
+  have hρ : Real.sqrt (2 * ε) ≠ 0 := Real.sqrt_ne_zero'.2 (by positivity)
+  have hcancel := congrArg (fun y : EuclideanSpace ℝ (Fin F.low.k) => (Real.sqrt (2 * ε))⁻¹ • y) hn
+  apply (bornNegativeCoordinates F.low.k F.low_index).injective
+  simpa only [smul_smul, inv_mul_cancel₀ hρ, one_smul] using hcancel
+
+private theorem bornAttaching_core {ε : ℝ} (hsmall : Real.sqrt (2 * ε) < F.low.r₀)
+    {y : E5} (hy : y ∈ F.low.leftModelSphere ε) :
+    morseNorm 5 y < F.low.R ∧ ‖y‖ < F.low.r₀ ∧ y ∈ ball (0 : E5) F.low.R' := by
+  have hR : F.low.r₀ < F.low.R := by linarith [F.low.hr₀R, F.low.hr₀]
+  have hm := lt_of_le_of_lt (F.low.leftModelSphere_subset ε hy) hsmall
+  exact ⟨hm.trans hR, lt_of_le_of_lt (morseNorm_piNorm_le _) hm,
+    mem_ball_of_morseNorm_lt (hm.trans (hR.trans F.low.hRR'))⟩
+
+theorem bornAttachingCircle_level {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) (z : Circle) :
+    B.f (bornAttachingCircle F ε z) = B.f p - ε := by
+  have hR : F.low.r₀ < F.low.R := by linarith [F.low.hr₀R, F.low.hr₀]
+  have hs := Real.sq_sqrt (show 0 ≤ 2 * ε by positivity)
+  apply F.low.f_chart_of_mem_leftModelSphere
+  · rw [← hs]
+    exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (hsmall.trans hR).le 2
+  · exact bornAttachingCoordinates_mem F ε hε.le z
+
+theorem bornAttachingCircle_support {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) :
+    range (bornAttachingCircle F ε) ⊆ F.K :=
+  range_subset_iff.mpr fun z =>
+    F.low_in ⟨_, (bornAttaching_core F hsmall (bornAttachingCoordinates_mem F ε hε.le z)).2.2, rfl⟩
+
+theorem bornAttachingCircle_chart_inverse {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) (z : Circle) :
+    F.low.χ.symm (bornAttachingCircle F ε z) = bornAttachingCoordinates F ε z.val :=
+  F.low.χ.left_inv (F.low.hball (bornAttaching_core F hsmall
+    (bornAttachingCoordinates_mem F ε hε.le z)).2.2)
+
+theorem bornAttachingCircle_smooth {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) :
+    ContMDiff I₁ nativeModel ∞ (bornAttachingCircle F ε) := by
+  have hc : ContMDiff I₁ Iℂ ∞ (Subtype.val : Circle → ℂ) := contMDiff_coe_sphere
+  have hA := (bornAttachingCoordinates F ε).contDiff.contMDiff.comp hc
+  have hfive : ContMDiff I₁ fiveModel ∞ (bornAttachingCircle F ε) := fun z =>
+    (F.low.contMDiffAt_chart (bornAttaching_core F hsmall
+      (bornAttachingCoordinates_mem F ε hε.le z)).2.2).comp z (hA z)
+  exact (modelChange U).symm.contMDiff.comp hfive
+
+theorem bornAttachingCircle_embedding {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) :
+    IsEmbedding (bornAttachingCircle F ε) := by
+  letI : CompactSpace Circle := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : ℂ) 1)
+  refine ((bornAttachingCircle_smooth F hε hsmall).continuous.isClosedEmbedding ?_).isEmbedding
+  intro z w h
+  apply Subtype.ext
+  apply bornAttachingCoordinates_injective F hε
+  simpa only [bornAttachingCircle_chart_inverse F hε hsmall] using congrArg F.low.χ.symm h
+
+/-- The native manifold derivative has rank one at every original circle parameter. -/
+theorem bornAttachingCircle_rank {ε : ℝ} (hε : 0 < ε)
+    (hsmall : Real.sqrt (2 * ε) < F.low.r₀) (z : Circle) :
+    Injective (mfderiv I₁ nativeModel (bornAttachingCircle F ε) z) := by
+  let A := bornAttachingCoordinates F ε
+  let c : Circle → ℂ := Subtype.val
+  let γ := bornAttachingCircle F ε
+  have hc : ContMDiff I₁ Iℂ ∞ c := contMDiff_coe_sphere
+  have hcInj : Injective (mfderiv I₁ Iℂ c z) := by
+    have h := injective_mvfderiv_subtypeVal_sphere (n := 1) z
+    intro u v huv
+    apply h
+    exact congrArg (NormedSpace.fromTangentSpace (𝕜 := ℝ) (c z)) huv
+  have hA : ContMDiff Iℂ IE ∞ A := A.contDiff.contMDiff
+  have hγ := bornAttachingCircle_smooth F hε hsmall
+  have hχ : MDifferentiableAt nativeModel IE (F.low.χ.symm ∘ modelChange U) (γ z) :=
+    (F.low.mdifferentiableAt_symm (mem_image_of_mem _ (bornAttaching_core F hsmall
+      (bornAttachingCoordinates_mem F ε hε.le z)).2.2)).comp _
+      (((modelChange U).contMDiff (γ z)).mdifferentiableAt (by simp))
+  have hinv : (F.low.χ.symm ∘ modelChange U) ∘ γ = A ∘ c :=
+    funext (bornAttachingCircle_chart_inverse F hε hsmall)
+  have hcomp := mfderiv_comp z hχ ((hγ z).mdifferentiableAt (by simp))
+  rw [hinv, mfderiv_comp z ((hA (c z)).mdifferentiableAt (by simp))
+    ((hc z).mdifferentiableAt (by simp)), mfderiv_eq_fderiv, A.fderiv] at hcomp
+  intro u v huv
+  apply hcInj
+  apply bornAttachingCoordinates_injective F hε
+  have hu := DFunLike.congr_fun hcomp u
+  have hv := DFunLike.congr_fun hcomp v
+  exact hu.trans ((congrArg (mfderiv nativeModel IE (F.low.χ.symm ∘ modelChange U) (γ z))
+    huv).trans hv.symm)
+
+end Native
+
+end Poincare4D.B2S

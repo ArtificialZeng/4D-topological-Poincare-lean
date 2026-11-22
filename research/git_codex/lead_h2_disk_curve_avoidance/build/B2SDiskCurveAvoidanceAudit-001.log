@@ -1,0 +1,21 @@
+Poincare4D.B2S.exists_disk_avoiding_shift (D : DiskInput E4) (F : ℂ → E4) (χ : ℂ → ℝ) (hF : ContDiff ℝ ∞ F)
+  (hχ : ContDiff ℝ ∞ χ) (htrack : F '' Metric.closedBall 0 1 ⊆ D.V) (hrange : ∀ (z : ℂ), χ z ∈ Icc 0 1)
+  (hfixed : ∀ z ∈ Metric.closedBall 0 1, χ z = 0 → F z ∈ D.V \ D.A) {ε : ℝ} (hε : 0 < ε) :
+  ∃ v, ‖v‖ < ε ∧ (fun z => F z + χ z • v) '' Metric.closedBall 0 1 ⊆ D.V \ D.A
+Poincare4D.B2S.euclidean_disk_curve_avoidance (D : DiskInput E4) (F : ℂ → E4) (hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ F)
+  (htrack : F '' Metric.closedBall 0 1 ⊆ D.V) (hboundary : ∀ (z : ↑Circle), F ↑z = D.F ↑z) {ε : ℝ} (hε : 0 < ε) :
+  ∃ G O,
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ G ∧
+      IsOpen O ∧
+        Metric.sphere 0 1 ⊆ O ∧
+          EqOn G F O ∧
+            (∀ z ∈ O, mfderiv% G z = mfderiv% F z) ∧
+              (∃ d < ε, ∀ (z : ℂ), ‖G z - F z‖ ≤ d) ∧ G '' Metric.closedBall 0 1 ⊆ D.V \ D.A
+def Poincare4D.B2S.EuclideanNormalFillingInput : Prop :=
+∀ (D : DiskInput E4), Nonempty (EuclideanNormalDisk D)
+'Poincare4D.B2S.exists_disk_avoiding_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.euclidean_disk_curve_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+DISK_AVOIDANCE_MODULE B2SDiskCurveShift OWNED 12
+DISK_AVOIDANCE_MODULE B2SDiskCurveAvoidance OWNED 9
+DISK_AVOIDANCE_FROZEN_BINDINGS_JACOBIAN_AND_ORIGINAL_COVER_PASS
+DISK_AVOIDANCE_ALL_OWNED_PASS MODULES 2 OWNED 21 CLOSURE 43293 AXIOMS [propext, Quot.sound, Classical.choice]

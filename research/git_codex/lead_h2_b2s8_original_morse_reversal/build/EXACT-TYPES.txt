@@ -1,0 +1,49 @@
+Poincare4D.B2S.reversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) :
+  MorseState (reversedBoundaryData D)
+Poincare4D.B2S.reflectedMorseNormalChart_model {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  {I : ModelWithCorners ℝ (Fin 5 → ℝ) H} {f : M → ℝ} {p : M} (d : MorseNormalChart I f p)
+  (hindex : morseIndex I (reflectedHeight f) p = 5 - d.k) (V : (x : M) → TangentSpace I x)
+  (hV : ∀ (y : Fin 5 → ℝ), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y)
+  (y : Fin 5 → ℝ) (hy : ‖y‖ < d.r₀) :
+  have d' := reflectedMorseNormalChart d hindex;
+  (mfderiv% ↑d'.χ.symm (↑d'.χ y)) (-V (↑d'.χ y)) = ModelField.modelField d'.k d'.r₀ y
+Poincare4D.B2S.hessian_reversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D)
+  (x : ↑(W U)) : hessianAt nativeModel (reversedMorseState S).f x = -hessianAt nativeModel S.f x
+Poincare4D.B2S.crit_reversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) :
+  Crit (reversedMorseState S) = Crit S
+Poincare4D.B2S.index_reversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) (x : ↑(W U))
+  (hx : x ∈ Crit S) : Index (reversedMorseState S) x = 5 - Index S x
+Poincare4D.B2S.ordered_reversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) :
+  Ordered (reversedMorseState S) ↔ Ordered S
+Poincare4D.B2S.changeWitness_reversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S T : MorseState D)
+  (K : Set ↑(W U)) :
+  (InteriorSupport (reversedTriad Z) (reversedBoundaryData D) K ∧
+      EqOn (reversedMorseState T).f (reversedMorseState S).f Kᶜ ∧
+        ∀ x ∉ K, (reversedMorseState T).V x = (reversedMorseState S).V x) ↔
+    InteriorSupport Z D K ∧ EqOn T.f S.f Kᶜ ∧ ∀ x ∉ K, T.V x = S.V x
+Poincare4D.B2S.jointSupportWitness_reversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D)
+  (K : Set ↑(W U)) :
+  (InteriorSupport (reversedTriad Z) (reversedBoundaryData D) K ∧
+      EqOn (reversedMorseState S).f (reversedBoundaryData D).base Kᶜ ∧
+        ∀ x ∉ K, (reversedMorseState S).V x = (reversedBoundaryData D).Vref x) ↔
+    InteriorSupport Z D K ∧ EqOn S.f D.base Kᶜ ∧ ∀ x ∉ K, S.V x = D.Vref x
+Poincare4D.B2S.changes_reversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S T : MorseState D) :
+  Changes (reversedMorseState S) (reversedMorseState T) ↔ Changes S T
+'Poincare4D.B2S.reversedMorseState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.reflectedMorseNormalChart_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.ordered_reversedMorseState_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.changes_reversedMorseState_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+B2S8_MORSE_REVERSE_OWNED B2SOriginalMorseBlocks 21
+B2S8_MORSE_REVERSE_OWNED B2SOriginalMorseScalars 13
+B2S8_MORSE_REVERSE_OWNED B2SOriginalMorseChart 16
+B2S8_MORSE_REVERSE_OWNED B2SOriginalMorseReversal 36
+B2S8_MORSE_REVERSE_EXACT_TYPES_AND_BINDINGS_PASS
+B2S8_MORSE_REVERSE_AUDIT_PASS owned=86 closure=37424 axioms=[Quot.sound, Classical.choice, propext]

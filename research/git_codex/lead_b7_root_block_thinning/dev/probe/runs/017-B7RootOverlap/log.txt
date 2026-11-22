@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_root_block_thinning/source/B7RootOverlap.lean:68:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (rootIn ?Q) ↑(rootAttach ?Q ?k ?p)
+in the target expression
+  (fun p => (rootIn Q) ↑(rootAttach Q k p)) z ∈ branchSet Q 2 (rootPort Q k)
+
+case mpr
+Q : LevelTree
+k : RootPort Q
+z : FiniteKinkPorts.OuterTorus (childCount Q 0 (rootPort Q k))
+⊢ (fun p => (rootIn Q) ↑(rootAttach Q k p)) z ∈ branchSet Q 2 (rootPort Q k)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_root_block_thinning/source/B7RootOverlap.lean:194:4: error: Type mismatch: After simplification, term
+  hmark (castTorus (Eq.symm e) p)
+ has type
+  @Eq (↑(Stage Q 3)) ((F.child a).map ((rootMark (D.J a).tree 2) (castTorus ⋯ p)))
+    ((blockIn Q 3 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (compressMark (lam a) ⋯ ⋯ p)))
+but is expected to have type
+  @Eq (↑(Stage Q 3)) ((⇑(F.child (rootPort Q k)).map ∘ ⇑(rootMark (D.J (rootPort Q k)).tree 2)) (castTorus ⋯ p))
+    ((rootIn Q) ↑(rootAttach Q k (compressMark (lam (rootPort Q k)) ⋯ ⋯ p)))
+
+exit=1 killed=None peak_rss_kb=4499440 secs=40 run=017-B7RootOverlap

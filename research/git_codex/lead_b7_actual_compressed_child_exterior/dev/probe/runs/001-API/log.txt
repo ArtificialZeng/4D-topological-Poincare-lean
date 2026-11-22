@@ -1,0 +1,44 @@
+Topology.IsOpenEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g) : IsOpenEmbedding (Prod.map f g)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/dev/probe/API.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `isOpenEmbedding_id`
+Topology.IsOpenEmbedding.id.{u_1} {X : Type u_1} [TopologicalSpace X] : IsOpenEmbedding id
+ContinuousOn.prodMap.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4}
+  [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ] {f : α → γ} {g : β → δ}
+  {s : Set α} {t : Set β} (hf : ContinuousOn f s) (hg : ContinuousOn g t) : ContinuousOn (Prod.map f g) (s ×ˢ t)
+Continuous.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : Z → X} {g : W → Y} (hf : Continuous f)
+  (hg : Continuous g) : Continuous (Prod.map f g)
+isClosed_Icc.{u} {α : Type u} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α] {a b : α} :
+  IsClosed (Icc a b)
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+IsClosed.isCompact.{u} {X : Type u} [TopologicalSpace X] {s : Set X} [CompactSpace X] (h : IsClosed s) : IsCompact s
+ContinuousOn.union_of_isClosed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {s t : Set α} {f : α → β} (hfs : ContinuousOn f s) (hft : ContinuousOn f t) (hs : IsClosed s) (ht : IsClosed t) :
+  ContinuousOn f (s ∪ t)
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : EqOn g f s) : ContinuousOn g s
+IsPathConnected.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {F : Set X}
+  (hF : IsPathConnected F) {f : X → Y} (hf : Continuous f) : IsPathConnected (f '' F)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/dev/probe/API.lean:17:7: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.map_comp`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_compressed_child_exterior/dev/probe/API.lean:18:7: error(lean.unknownIdentifier): Unknown constant `FundamentalGroup.map_bijective_of_homotopyEquiv`
+HomotopyEquiv.{v, u, u_1} {ι : Type u_1} {V : Type u} [CategoryTheory.Category.{v, u} V] [CategoryTheory.Preadditive V]
+  {c : ComplexShape ι} (C D : HomologicalComplex V c) : Type (max u_1 v)
+ContinuousMap.Homotopic.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y)) :
+  Prop
+Poincare4D.B7A.into_rootMark_eq (Q : FiniteBranchingPlumbingTower.LevelTree)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (m : ℕ) (x : PlacementContractR3.RootTorus (B7A.tree Q a)) :
+  (B7A.into Q a m) ((PlacementContractR3.rootMark (B7A.tree Q a) m) x) =
+    (PlacementContractR3.blockIn Q (m + 1) 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst)
+          (fun k => FiniteBranchingPlumbingTower.childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (Thm51Rows34.castTorus ⋯ x))
+Poincare4D.B7A.into_range (Q : FiniteBranchingPlumbingTower.LevelTree) (a : FiniteBranchingPlumbingTower.PortIndex Q 0)
+  (m : ℕ) : range ⇑(B7A.into Q a m) = Row4Design.branchSet Q m a
+Poincare4D.B7A.into_embedding (Q : FiniteBranchingPlumbingTower.LevelTree)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (m : ℕ) : IsEmbedding ⇑(B7A.into Q a m)
+
+exit=1 killed=None peak_rss_kb=4436112 secs=43 run=001-API

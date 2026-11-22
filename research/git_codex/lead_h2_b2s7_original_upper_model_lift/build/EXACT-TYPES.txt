@@ -1,0 +1,172 @@
+exists_originalUpperModelTube : ∀ (X : OneCrossing C), Nonempty (OriginalUpperModelTube X)
+exists_originalUpperModelTube_regular : ∀ (X : OneCrossing C),
+  ∃ T, S.f C.p < T.cq ∧ ∀ (x : ↑(W U)), S.f x = T.cq → ¬Morse.IsCriticalPointAt nativeModel S.f x
+Poincare4D.B2S.OriginalUpperModelTube.cut_regular {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (T : OriginalUpperModelTube X) {x : ↑(W U)} (hx : S.f x = T.cq) :
+  ¬Morse.IsCriticalPointAt nativeModel S.f x
+Poincare4D.B2S.exists_originalUpperModelSection {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} (X : OneCrossing C) :
+  ∃ cq ρ τ δ,
+    cq ∈ Ioo C.a C.b ∧
+      cq < S.f C.q ∧
+        0 < ρ ∧
+          ρ ≤ (upperNativeChart C).R ∧
+            0 < δ ∧
+              S.f (X.gamma τ) = cq ∧
+                X.gamma τ ∈ C.flow.regularFlowDomain cq ∧
+                  X.gamma τ ∈ ↑(upperNativeChart C).χ '' upperModelPatch C ρ ∧
+                    ∀ t ∈ Ioo 0 δ,
+                      X.gamma (t + τ) ∈ upperModelDomain C cq ρ ∧
+                        X.gamma (t + τ) ∈ ↑(upperNativeChart C).χ '' {y | morseNorm 5 y < C.strip.rm C.q ⋯ / 2} ∧
+                          C.flow.π cq (X.gamma (t + τ)) = X.gamma τ
+Poincare4D.B2S.upperModelTubeChart {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hc : cq ∈ Icc C.a C.b) (hcq : cq < S.f C.q) :
+  OpenPartialHomeomorph (↑(W U)) (Fin 5 → ℝ)
+Poincare4D.B2S.isOpen_upperModelDomain {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) : IsOpen (upperModelDomain C cq ρ)
+Poincare4D.B2S.isOpen_upperModelTarget {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q) :
+  IsOpen (upperModelTarget C cq ρ)
+Poincare4D.B2S.contMDiffOn_upperModelLift {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q) :
+  ContMDiffOn fiveModel 𝓘(ℝ, Fin 5 → ℝ) ∞ (upperModelLift C cq) (upperModelDomain C cq ρ)
+Poincare4D.B2S.contMDiffOn_upperModelInverse {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q) :
+  ContMDiffOn 𝓘(ℝ, Fin 5 → ℝ) fiveModel ∞ (upperModelInverse C cq) (upperModelTarget C cq ρ)
+Poincare4D.B2S.upperModelProjection_height {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hc : cq ∈ Icc C.a C.b) {x : ↑(W U)}
+  (hx : x ∈ upperModelDomain C cq ρ) : morseNormalForm ⋯ (S.f C.q) (↑(upperNativeChart C).χ.symm (C.flow.π cq x)) = cq
+Poincare4D.B2S.upperModelLift_height {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q) {x : ↑(W U)}
+  (hx : x ∈ upperModelDomain C cq ρ) : morseNormalForm ⋯ (S.f C.q) (upperModelLift C cq x) = S.f x
+Poincare4D.B2S.upperModelLift_flow {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} {x : ↑(W U)} {t : ℝ}
+  (hstay : ∀ u ∈ uIcc 0 t, C.flow.flow u x ∈ upperModelDomain C cq ρ) :
+  S.f (C.flow.flow t x) = S.f x - t ∧
+    C.flow.π cq (C.flow.flow t x) = C.flow.π cq x ∧
+      upperModelLift C cq (C.flow.flow t x) =
+        modelLift ⋯ (S.f C.q) (S.f x - t) (↑(upperNativeChart C).χ.symm (C.flow.π cq x))
+Poincare4D.B2S.upperModelLift_flow_of_regularSection {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hc : cq ∈ Icc C.a C.b)
+  (hcU : ∀ (p : ↑(W U)) (hp : p ∈ {C.p, C.q}), ∀ y ∈ C.strip.smallBall p hp, S.f y ≠ cq) {x : ↑(W U)} {t : ℝ}
+  (hx : x ∈ upperModelDomain C cq ρ) (ht : C.flow.flow t x ∈ upperModelDomain C cq ρ) :
+  upperModelLift C cq (C.flow.flow t x) =
+    modelLift ⋯ (S.f C.q) (S.f (C.flow.flow t x)) (↑(upperNativeChart C).χ.symm (C.flow.π cq x))
+Poincare4D.B2S.upperModelLift_mfderiv {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q) {x : ↑(W U)}
+  (hx : x ∈ upperModelDomain C cq ρ) (hbig : (upperNativeChart C).r₀ / 2 ≤ morseNorm 5 (upperModelLift C cq x)) :
+  (mfderiv% (upperModelLift C cq) x) (C.strip.V x) =
+    ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀ (upperModelLift C cq x)
+Poincare4D.B2S.upperModelLift_eq_chart_on_core {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hc : cq ∈ Icc C.a C.b) (hcq : cq < S.f C.q)
+  {x : ↑(W U)} (hx : x ∈ upperNativeCore C) (hxt : x ∈ upperModelDomain C cq ρ) :
+  upperModelLift C cq x = ↑(upperNativeChart C).χ.symm x
+Poincare4D.B2S.upperExtendedModelChart_field {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) {cq ρ : ℝ} (hρ : ρ ≤ (upperNativeChart C).R) (hc : cq ∈ Icc C.a C.b) (hcq : cq < S.f C.q)
+  {x : ↑(W U)} (hx : x ∈ upperExtendedModelDomain C cq ρ)
+  (hbig : x ∉ upperNativeCore C → (upperNativeChart C).r₀ / 2 ≤ morseNorm 5 (upperExtendedModelChart C cq x)) :
+  (mfderiv% (upperExtendedModelChart C cq) x) (C.strip.V x) =
+    ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀ (upperExtendedModelChart C cq x)
+Poincare4D.B2S.upperNativeChart_index {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  (C : NativePair S) : (upperNativeChart C).k = Index S C.q
+Poincare4D.B2S.UpperModel.modelLift {n k : ℕ} (hk : k ≤ n) (c₀ s : ℝ) (y : Fin n → ℝ) : Fin n → ℝ
+Poincare4D.B2S.OriginalUpperModelTube.chart_forward {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (self : OriginalUpperModelTube X) : ↑self.chart = upperModelLift C self.cq
+Poincare4D.B2S.OriginalUpperModelTube.orbit {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (self : OriginalUpperModelTube X) (t : ℝ) :
+  t ∈ Ioo 0 self.δ →
+    X.gamma (t + self.τ) ∈ upperModelDomain C self.cq self.ρ ∧
+      X.gamma (t + self.τ) ∈ upperNativeCore C ∧ C.flow.π self.cq (X.gamma (t + self.τ)) = X.gamma self.τ
+Poincare4D.B2S.OriginalUpperModelTube.extension_field {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (self : OriginalUpperModelTube X) (x : ↑(W U)) :
+  x ∈ upperExtendedModelDomain C self.cq self.ρ →
+    (x ∉ upperNativeCore C → (upperNativeChart C).r₀ / 2 ≤ morseNorm 5 (upperExtendedModelChart C self.cq x)) →
+      (mfderiv% (upperExtendedModelChart C self.cq) x) (C.strip.V x) =
+        ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀ (upperExtendedModelChart C self.cq x)
+def Poincare4D.B2S.upperNativeChart : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} →
+            {D : BoundaryData Z} → {S : MorseState D} → (C : NativePair S) → MorseNormalChart fiveModel S.f C.q :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C =>
+  C.strip.chart C.q ⋯
+def Poincare4D.B2S.upperModelDomain : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → ℝ → ℝ → Set ↑(W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C cq ρ =>
+  {x | S.f x < cq} ∩ C.flow.regularFlowDomain cq ∩ C.flow.π cq ⁻¹' ↑(upperNativeChart C).χ '' upperModelPatch C ρ
+def Poincare4D.B2S.upperModelPatch : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → ℝ → Set (Fin 5 → ℝ) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C ρ =>
+  {y | morseNorm 5 y < ρ ∧ Morse.CellAttachment.negPart ⋯ y ≠ 0}
+def Poincare4D.B2S.upperModelLift : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → ℝ → ↑(W U) → Fin 5 → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C cq x =>
+  modelLift ⋯ (S.f C.q) (S.f x) (↑(upperNativeChart C).χ.symm (C.flow.π cq x))
+def Poincare4D.B2S.upperModelInverse : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → ℝ → (Fin 5 → ℝ) → ↑(W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C cq z =>
+  C.flow.flow (cq - upperModelHeight C z) (↑(upperNativeChart C).χ (upperModelSectionCoord C cq z))
+def Poincare4D.B2S.upperModelSectionCoord : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → ℝ → (Fin 5 → ℝ) → Fin 5 → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C cq =>
+  modelLift ⋯ (S.f C.q) cq
+def Poincare4D.B2S.upperModelHeight : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {Z : RelTriad U} → {D : BoundaryData Z} → {S : MorseState D} → NativePair S → (Fin 5 → ℝ) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} {D} {S} C =>
+  morseNormalForm ⋯ (S.f C.q)
+Poincare4D.B2S.OriginalUpperModelTube.core_compatibility {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (self : OriginalUpperModelTube X) :
+  EqOn (upperModelLift C self.cq) (↑(upperNativeChart C).χ.symm) (upperNativeCore C ∩ upperModelDomain C self.cq self.ρ)
+UPPER_OWNED B2SUpperModelLift 9
+UPPER_OWNED B2SOriginalUpperModelLift 23
+UPPER_OWNED B2SOriginalUpperModelSection 4
+UPPER_OWNED B2SOriginalUpperModelGlue 20
+UPPER_OWNED B2SOriginalUpperModelCoordinates 23
+UPPER_OWNED B2SOriginalUpperModelSupplier 46
+UPPER_OWNED B2SOriginalUpperModelRegularValue 4
+UPPER_EXACT_TYPES_AND_BINDINGS_PASS
+UPPER_AUDIT_PASS owned=129 closure=45707 axioms=[Quot.sound, Classical.choice, propext]

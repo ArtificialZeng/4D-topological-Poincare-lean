@@ -1,0 +1,296 @@
+Poincare4D.B2S.exists_originalCalibratedUpperProfile {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} (X : OneCrossing C) :
+  ∃ B T,
+    B.sectionData.cp < T.cq ∧
+      0 < qProfileEpsilon T ∧
+        qProfileEpsilon T < S.f C.q - S.f C.p ∧
+          qProfileEpsilon T < √(2 * (S.f C.q - T.cq)) ∧
+            IsOpen (qProfileDomain T) ∧
+              ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤)
+                  (qHeightCoordinate T) (qProfileDomain T) ∧
+                IsOpen (qProfileSectionPatch B T) ∧
+                  upperOrbitCoord X T.τ ∈ qProfileSectionPatch B T ∧
+                    Set.EqOn (qHeightCoordinate T) (lowerArc X B.tail.T ∘ lowerExtendedModelChart C B.sectionData.cp)
+                      (upperModelDomain C T.cq T.ρ ∩ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ ∩
+                        Set.range X.gamma)
+Poincare4D.B2S.originalProfile_cuts_ordered {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X) : B.sectionData.cp < T.cq
+Poincare4D.B2S.lowerExtended_coord_on_crossing {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ) (hcross : x ∈ Set.range X.gamma) :
+  lowerExtendedModelChart C B.sectionData.cp x =
+    DifferentialGeometry.Topology.Morse.CellAttachment.recombine ⋯ 0
+      (√(2 * (S.f x - S.f C.p)) • lowerDirection X B.tail.T)
+Poincare4D.B2S.lowerExtended_pArc_on_crossing {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ) (hcross : x ∈ Set.range X.gamma) :
+  lowerArc X B.tail.T (lowerExtendedModelChart C B.sectionData.cp x) = √(2 * (S.f x - S.f C.p))
+Poincare4D.B2S.qProfileEpsilon_le_gap {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : qProfileEpsilon T ≤ (S.f C.q - S.f C.p) / 8
+Poincare4D.B2S.qProfileEpsilon_lt_anchor {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : qProfileEpsilon T < √(2 * (S.f C.q - T.cq))
+Poincare4D.B2S.qProfileCutoff_lt_anchor {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : qProfileCutoff T < √(2 * (S.f C.q - T.cq))
+Poincare4D.B2S.qProfileCutoff_lt_radius {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : qProfileCutoff T < qProfileRadius C
+Poincare4D.B2S.qProfileRadius_sq_le {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} (C : NativePair S) :
+  qProfileRadius C ^ 2 ≤ qProfileSqSum C / 4
+Poincare4D.B2S.qProfileSlope_pos {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : 0 < qProfileSlope T
+Poincare4D.B2S.qHeightProfile_spec {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) {σ : ℝ} (hl : -qProfileRadius C ≤ σ)
+  (hr : σ ^ 2 < qProfileSqSum C) :
+  ContDiffAt ℝ (↑⊤) (qHeightProfile T) σ ∧
+    deriv (qHeightProfile T) σ ≤ -qProfileSlope T ∧ deriv (qHeightProfile T) σ < 0
+Poincare4D.B2S.qProfileBand_heights {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X) {s : ℝ}
+  (hs :
+    s ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T)
+        (qProfileBandCenter B T + 3 * qProfileBandWidth B T)) :
+  S.f C.p < B.sectionData.cp ∧ B.sectionData.cp < s ∧ s < T.cq ∧ T.cq < S.f C.q - qProfileEpsilon T
+Poincare4D.B2S.qProfileBand_has_unique_orbit_time {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X) {s : ℝ}
+  (hs :
+    s ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T)
+        (qProfileBandCenter B T + 3 * qProfileBandWidth B T)) :
+  ∃! t, S.f (X.gamma t) = s
+Poincare4D.B2S.qProfile_contains_native_end {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) :
+  ↑(upperNativeChart C).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < qProfileRadius C} ⊆
+    qProfileDomain T
+Poincare4D.B2S.qHeightCoordinate_at_cut {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : qHeightCoordinate T (X.gamma T.τ) = √(2 * (T.cq - S.f C.p))
+Poincare4D.B2S.qHeightCoordinate_eq_lowerArc {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hq : x ∈ upperModelDomain C T.cq T.ρ)
+  (hp : x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ) (hcross : x ∈ Set.range X.gamma) :
+  qHeightCoordinate T x = lowerArc X B.tail.T (lowerExtendedModelChart C B.sectionData.cp x)
+Poincare4D.B2S.qHeightCoordinate_field {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ qProfileDomain T)
+  (hbig :
+    x ∉ upperNativeCore C →
+      (upperNativeChart C).r₀ / 2 ≤
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (upperExtendedModelChart C T.cq x)) :
+  (mfderiv% (qHeightCoordinate T) x) (C.strip.V x) =
+    DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (upperExtendedModelChart C T.cq x) *
+      (deriv (qHeightProfile T) (UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)) *
+        UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x))
+Poincare4D.B2S.qHeightCoordinate_field_le {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ qProfileDomain T)
+  (hbig :
+    x ∉ upperNativeCore C →
+      (upperNativeChart C).r₀ / 2 ≤
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (upperExtendedModelChart C T.cq x))
+  (hσ : 0 ≤ UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (qHeightCoordinate T) C.strip.V x ≤
+    -(DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (upperExtendedModelChart C T.cq x) *
+          qProfileSlope T *
+        UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x))
+Poincare4D.B2S.qProfilePotential_field {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ qProfileDomain T)
+  (hbig :
+    x ∉ upperNativeCore C →
+      (upperNativeChart C).r₀ / 2 ≤
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (upperExtendedModelChart C T.cq x))
+  (η μ : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (qProfilePotential T η μ) C.strip.V x =
+    DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (upperExtendedModelChart C T.cq x) *
+      (2 * η * ‖UpperTransverse.qPerp ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)‖ ^ 2 +
+          2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ (upperExtendedModelChart C T.cq x)‖ ^ 2 +
+        μ *
+            deriv (qHeightProfile T)
+              (UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)) *
+          UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x))
+Poincare4D.B2S.qProfilePotential_direction_le {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ qProfileDomain T) (η : ℝ) {μ : ℝ} (hμ : 0 < μ)
+  {w : TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x}
+  (hw :
+    (mfderiv% (upperExtendedModelChart C T.cq) x) w =
+      DifferentialGeometry.Topology.Morse.CellAttachment.recombine ⋯ (upperSectionDirection T) 0) :
+  (have this := (mfderiv% (qProfilePotential T η μ) x) w;
+    this) ≤
+    -(μ * qProfileSlope T)
+Poincare4D.B2S.qProfile_band_axis_bounds {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hq : x ∈ upperModelDomain C T.cq T.ρ) (hcross : x ∈ Set.range X.gamma)
+  (hs :
+    S.f x ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T)
+        (qProfileBandCenter B T + 3 * qProfileBandWidth B T)) :
+  √(2 * (S.f C.q - (qProfileBandCenter B T + 3 * qProfileBandWidth B T))) ≤
+      UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x) ∧
+    0 < 2 * (qProfileBandCenter B T - 3 * qProfileBandWidth B T - S.f C.p) ∧
+      2 * (qProfileBandCenter B T - 3 * qProfileBandWidth B T - S.f C.p) ≤
+        qProfileSqSum C - UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x) ^ 2
+Poincare4D.B2S.qProfile_anchor_gt_small {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (T : OriginalUpperModelTube X) : (upperNativeChart C).r₀ < √(2 * (S.f C.q - T.cq))
+Poincare4D.B2S.qProfile_band_section_bounds {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ upperModelDomain C T.cq T.ρ)
+  (hs :
+    S.f x ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T) (qProfileBandCenter B T + 3 * qProfileBandWidth B T))
+  (hy : ↑(upperNativeChart C).χ.symm (C.flow.π T.cq x) ∈ qProfileSectionPatch B T) :
+  qProfileCutoff T < UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x) ∧
+    qProfileBandMargin B T <
+        qProfileSqSum C - UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x) ^ 2 ∧
+      x ∈ qProfileDomain T ∧
+        (upperNativeChart C).r₀ / 2 ≤
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (upperExtendedModelChart C T.cq x)
+Poincare4D.B2S.qHeightCoordinate_band_field_lt {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ upperModelDomain C T.cq T.ρ)
+  (hs :
+    S.f x ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T) (qProfileBandCenter B T + 3 * qProfileBandWidth B T))
+  (hy : ↑(upperNativeChart C).χ.symm (C.flow.π T.cq x) ∈ qProfileSectionPatch B T) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (qHeightCoordinate T) C.strip.V x < 0
+Poincare4D.B2S.qProfile_band_section_deriv_bounds {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} (B : OriginalLowerModelTube X) (T : OriginalUpperModelTube X)
+  {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ upperModelDomain C T.cq T.ρ)
+  (hs :
+    S.f x ∈
+      Set.Icc (qProfileBandCenter B T - 3 * qProfileBandWidth B T) (qProfileBandCenter B T + 3 * qProfileBandWidth B T))
+  (hy : ↑(upperNativeChart C).χ.symm (C.flow.π T.cq x) ∈ qProfileSectionPatch B T) :
+  -(√(qProfileSqSum C) / √(qProfileBandMargin B T)) ≤
+      deriv (qHeightProfile T) (UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)) ∧
+    deriv (qHeightProfile T) (UpperTransverse.qArc ⋯ (upperSectionDirection T) (upperExtendedModelChart C T.cq x)) ≤
+      -qProfileSlope T
+def Poincare4D.B2S.UpperProfile.cut : ℝ → ℝ → ℝ → ℝ :=
+fun lo hi t => (1 - (t - lo) / (hi - lo)).smoothTransition
+def Poincare4D.B2S.UpperProfile.profile : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun D ρ a σ => √(D - σ ^ 2) + gain D ρ * (a - σ) * cut (a / 2) a σ
+def Poincare4D.B2S.qHeightProfile : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} → {C : NativePair S} → {X : OneCrossing C} → OriginalUpperModelTube X → ℝ → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} T =>
+  profile (qProfileSqSum C) (qProfileRadius C) (qProfileCutoff T)
+def Poincare4D.B2S.qProfileEpsilon : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} → {C : NativePair S} → {X : OneCrossing C} → OriginalUpperModelTube X → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} T =>
+  min (min ((S.f C.q - S.f C.p) / 8) ((S.f C.q - T.cq) / 4)) (qProfileRadius C ^ 2 / 8)
+def Poincare4D.B2S.qProfilePotential : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalUpperModelTube X → ℝ → ℝ → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} T η μ x =>
+  upperTransversePotential T η x + μ * qHeightCoordinate T x
+def Poincare4D.B2S.qProfileDomain : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalUpperModelTube X → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} T =>
+  upperExtendedModelDomain C T.cq T.ρ ∩
+    upperExtendedModelChart C T.cq ⁻¹'
+      UpperTransverse.qArc ⋯ (upperSectionDirection T) ⁻¹' {σ | -qProfileRadius C < σ ∧ σ ^ 2 < qProfileSqSum C}
+def Poincare4D.B2S.qProfileSectionPatch : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalLowerModelTube X → OriginalUpperModelTube X → Set (Fin 5 → ℝ) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B T =>
+  upperModelPatch C T.ρ ∩
+    {y |
+      ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y‖ / 2 <
+          UpperTransverse.qArc ⋯ (upperSectionDirection T) y ∧
+        ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y‖ *
+            ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ y‖ <
+          qProfileBandMargin B T}
+CALIBRATED_UPPER_OWNED B2SUpperProfileScalar 24
+CALIBRATED_UPPER_OWNED B2SProfileUpperRay 33
+CALIBRATED_UPPER_OWNED B2SProfileUpperPotential 25
+CALIBRATED_UPPER_OWNED B2SProfileLowerAxis 9
+CALIBRATED_UPPER_OWNED B2SOriginalUpperProfile 51
+CALIBRATED_UPPER_OWNED B2SProfileCalibration 21
+CALIBRATED_UPPER_OWNED B2SProfileSectionBounds 27
+CALIBRATED_UPPER_EXACT_TYPES_AND_BINDINGS_PASS
+CALIBRATED_UPPER_AUDIT_PASS owned=190 closure=60730 axioms=[Quot.sound, Classical.choice, propext]

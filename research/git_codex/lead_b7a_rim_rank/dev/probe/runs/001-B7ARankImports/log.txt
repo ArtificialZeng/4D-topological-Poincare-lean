@@ -1,0 +1,18 @@
+@HasFDerivWithinAt.comp_hasDerivAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {E : Type u_3} [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E} {l' : F →L[𝕜] E} {t : Set F},
+  HasFDerivWithinAt l l' t (f x) → HasDerivAt f f' x → (∀ᶠ (x' : 𝕜) in nhds x, f x' ∈ t) → HasDerivAt (l ∘ f) (l' f') x
+@IsLocalMin.hasDerivAt_eq_zero : ∀ {f : ℝ → ℝ} {f' a : ℝ}, IsLocalMin f a → HasDerivAt f f' a → f' = 0
+@IsLocalMax.hasDerivAt_eq_zero : ∀ {f : ℝ → ℝ} {f' a : ℝ}, IsLocalMax f a → HasDerivAt f f' a → f' = 0
+@EuclideanSpace.proj : {ι : Type u_1} → {𝕜 : Type u_2} → [inst : RCLike 𝕜] → ι → StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+@LinearMap.surjective_of_injective : ∀ {K : Type u_1} {V : Type u_2} [inst : DivisionRing K] [inst_1 : AddCommGroup V]
+  [inst_2 : Module K V] [FiniteDimensional K V] {f : V →ₗ[K] V}, Function.Injective ⇑f → Function.Surjective ⇑f
+@B7A.rimChart_branch_bounds : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {B : StageBase T 1} {s : SeamIndex T 1}
+  (C : SeamCollar B s) (τ θ : ℝ),
+  ∀ q ∈ SSRimCharts.rimSrc C τ θ,
+    C.Γ q ∈ Row4Design.branchSet T 0 (B7A.seamRootPort s) →
+      0 ≤ (↑(↑(SSRimCharts.rimChart C τ θ) (C.Γ q))).ofLp 0 ∧ (↑(↑(SSRimCharts.rimChart C τ θ) (C.Γ q))).ofLp 2 ≤ 0
+range_modelWithCornersEuclideanHalfSpace : ∀ (n : ℕ) [inst : NeZero n],
+  Set.range ↑(modelWithCornersEuclideanHalfSpace n) = {y | 0 ≤ y.ofLp 0}
+
+exit=0 killed=None peak_rss_kb=3984624 secs=18 run=001-B7ARankImports
