@@ -1,0 +1,39 @@
+I am checking the first probe (`I4TTruthCore.lean`) which verifies that `.mixed` sites are uninhabited in `HandleSiteR2`, proves Session 1's uncompiled `hKill` premise, and establishes `H₁(Fr X ∩ V_s) ↠ H₁(X ∩ V_s)`. Waiting for the probe result.
+Re-probing `I4TTruthCore.lean` after replacing definitional `rfl` on relative homology maps with `integralRelativeHomologyMap_congr`. Waiting for the result.
+Running a heartbeat-bounded probe of `I4TTruthCore.lean` to pinpoint the slow tactic. Waiting for output.
+Probing the fixed `I4TTruthCore.lean` now. Waiting for completion.
+Probing `I4TTruthCore.lean` (297 lines). Waiting for completion.
+Probing and officially building `I4TTruthCore.lean`, and prepared `dev/probe/I4TArchConnecting.lean` to run immediately next. Waiting for the build result.
+Probing and officially building `I4TTruthCore` (300 lines). Waiting for the build receipt.
+Probing `I4TArchConnecting.lean` (287 lines), which proves `frontier_to_minusBoundary_surjective_of_archFree` and `minusConnecting_eq_zero_of_archFree`. Waiting for the probe output.
+Probing and officially building `I4TArchConnecting.lean`. Waiting for the build receipt.
+`I4TArchConnecting` probe passed (exit 0 in 9s); waiting for the official build receipt.
+Probing and building `I4TDiskAttachH2.lean` (and prepared `dev/probe/I4TBatchKernel.lean` next). Waiting for the build result. Note: will trim `I4TDiskAttachH2` to ≤ 300 lines before finalizing.
+Probing and officially building `I4TDiskAttachH2.lean` (299 lines). Waiting for the build receipt.
+Probing and officially building `I4TDiskAttachH2.lean` (299 lines). Waiting for the build receipt.
+Probing and officially building `I4TDiskAttachH2.lean` (299 lines), with `I4TFiniteDiskSpan.lean` (233 lines) and `I4TBatchKernel.lean` (240 lines) staged next. Waiting for the build receipt.
+Probing and officially building `I4TDiskAttachH2.lean`. Waiting for the build receipt.
+Probing and building `I4TDiskAttachH2.lean` (301 lines; will trim to ≤ 300 if it passes). Waiting for completion.
+Rebuilt `I4TDiskAttachH2` at 294 lines and probing `I4TFiniteDiskSpan.lean`. Waiting for completion.
+Probing and officially building `I4TFiniteDiskSpan.lean` (245 lines), followed by probing `I4TBatchKernel.lean`. Waiting for completion.
+REDUCED
+Lane: LEAD-R17-H1-I4S2 (Session 1 + Continuation 2); open leaves (frozen I4): 2 -> 2.
+Scope: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2
+
+REFUTED (Session 1's two route-deciding claims):
+- Route B via .mixed two-handles is CLOSED: no .mixed HandleSiteR2 exists (I4T.no_mixed_handleSiteR2, build/I4TTruthCore-001.json).
+- d != 0 on arch-free tails is IMPOSSIBLE: contractible sides V_s force H2(X,Fr X) ->> H2(X,d^-X) and minusConnecting = 0 unconditionally (build/I4TArchConnecting-001.json); I4TConnecting.not_controlled_step_of_connecting_ne_zero is vacuous.
+
+PROVED (universal single-step attack + obstructions, all standard 3 axioms only):
+- build/I4TTruthCore-001.json: compiles Session 1's missing hKill premise unconditionally (interiorKillable_connecting_eq_zero).
+- build/I4TDiskAttachH2-002.json, build/I4TFiniteDiskSpan-001.json, build/I4TBatchKernel-001.json: ANY disjoint subtraction batch (any j, k, placement) kills only classes in NullFrontierSubmodule n X (any_batch_kill_mem_nullFrontier).
+- build/I4TResidueAttack-001.json: Session 1's I4Stage2RankDropStep (on rank-1 tails) AND I4S.I4Stage2ControlledGeneratorStep (any rank) force NullFrontierSubmodule = top (formal verdict: SURVIVES-WITH-COMPILED-OBSTRUCTION, no smooth OriginalRealization counter-tail compiled). Also compiles disconnected-frontier obstructions (clopen_frontier_disk_mem_one_side, z2_avoids_both_axes, exists_coprime_cyclic_rank_one) and input-producer audit (rankDropStep_input_producers).
+- build/I4THalfHandleH2-001.json: every .half (minusSide n) subtraction induces an isomorphism H2(X,d^-X) ~= H2(Res.tail,d^-Res.tail) (kills only 0, preserves H2GenBound exactly).
+
+REDUCED (build/I4TTwoStepStage2-001.json, two-step .half 1-handle + .interior 2-handle route B2):
+- Exact frozen I4C.I4Stage2ArchFreeR23 R reduced (L2 = 2*r) to I4Stage2TwoStepRankDrop R (weaker than I4TRankStep, bypasses any_batch_kill_mem_nullFrontier) + conditional T3.
+- Proposed R24 connected-frontier split (I4Stage1ConnectedR24 + I4Stage2ConnectedR24; rule 3.5 assembly + non-vacuity compiled): Step 2 compiled unconditionally, leaving Step-1-only I4Stage2ConnectedHalfPrepLeaf R.
+
+NOT BUILT: I4T.i4Stage2ArchFreeR23_holds, I4T.i4GeometryWR22_of_stage1, dev/I4TClassKill.lean (moved out of source/).
+Gate audit: all 11 source/*.lean <= 300 lines, matching exit-0 receipts, zero forbidden tokens, dev/probe/AuditCont2.lean (run 046) exit=0.
+Lead decision: adopt R24 connected-frontier split and dispatch Step-1-only I4Stage2ConnectedHalfPrepLeaf (+ .half k=1 InvUpTo 3). See [TRUTH.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/TRUTH.md) and [HANDOFF.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_stage2/HANDOFF.md).
