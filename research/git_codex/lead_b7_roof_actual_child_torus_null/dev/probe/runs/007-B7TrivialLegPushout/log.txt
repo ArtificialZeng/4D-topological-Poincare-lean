@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7TrivialLegPushout.lean:91:32: error: Application type mismatch: The argument
+  x
+has type
+  ↑↧L
+of sort `Type` but is expected to have type
+  ?m.119 ≤ MonoidHom.ker ?m.121
+of sort `Prop` in the application
+  QuotientGroup.lift_mk ?m.119 x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7TrivialLegPushout.lean:117:16: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (QuotientGroup.mk' (Subgroup.normalClosure (Set.range ⇑f))) y = ↑x
+
+case false
+A L R Z C : Type
+inst✝⁴ : Group A
+inst✝³ : Group L
+inst✝² : Group R
+inst✝¹ : Group Z
+inst✝ : Group C
+f : A →* L
+g : A →* R
+i : L →* Z
+j : R →* Z
+S : IsPushout (GrpCat.ofHom f) (GrpCat.ofHom g) (GrpCat.ofHom i) (GrpCat.ofHom j)
+hg : ∀ (x : A), g x = 1
+e : R ≃* C
+x y : L
+h✝ : (QuotientGroup.mk' (Subgroup.normalClosure (Set.range ⇑f))) y = ↑x
+⊢ (((GrpCat.Hom.hom (quotientWordWrite f g i j S hg e ≫ quotientWordRead f g i j S hg e)).comp Monoid.CoprodI.of).comp
+        (QuotientGroup.mk' (Subgroup.normalClosure (Set.range ⇑f))))
+      x =
+    (((GrpCat.Hom.hom (𝟙 ↧(QuotientWords f C))).comp Monoid.CoprodI.of).comp
+        (QuotientGroup.mk' (Subgroup.normalClosure (Set.range ⇑f))))
+      x
+
+exit=1 killed=None peak_rss_kb=0 secs=8 run=007-B7TrivialLegPushout

@@ -1,0 +1,139 @@
+fun {h lam} => profile_bounds : ∀ {h lam : ℝ}, 0 < lam → lam < 1 → ∀ (t : ℝ), 0 < lam ∧ lam ≤ ρ h lam t ∧ ρ h lam t ≤ 1
+fun {h lam t} => profile_lt_one : ∀ {h lam t : ℝ}, 0 < h → lam < 1 → t < h → ρ h lam t < 1
+fun {h lam t} => profile_low : ∀ {h lam t : ℝ}, 0 < h → t ≤ h / 3 → ρ h lam t = lam
+fun {h lam t} => profile_high : ∀ {h lam t : ℝ}, 0 < h → h ≤ t → ρ h lam t = 1
+profile_smooth : ∀ (h lam : ℝ), ContDiff ℝ ∞ (ρ h lam)
+fun {h lam} =>
+  normal_rank : ∀ {h lam : ℝ}, 0 < lam → lam < 1 → ∀ (p : ℂ × ℂ), Function.Injective ⇑(fderiv ℝ (normal h lam) p)
+isEmbedding_canonical C hh hhε hp hl hs : IsEmbedding ⇑(canonical C hh hhε hp hl hs)
+range_canonical C hh hhε hp hl
+  hs : range ⇑(canonical C hh hhε hp hl hs) =
+  C.Γ '' imageStrip s.delta h lam ∪ branchSet Q m (seamPort s) \ closedStripImage C h
+canonical_rootMark C hh hhε hp hl
+  hs : ∀ (p : RootTorus T),
+  (canonical C hh hhε hp hl hs) ((rootMark T m) p) = F ((rootMark T m) (compressMark lam hp hl p)) ∧
+    (canonical C hh hhε hp hl hs) ((rootMark T m) p) ∉ physicalBoundary Q (m + 1)
+canonical_interior_smooth C hs hh hhε hp
+  hl : ∀ (G : GeometricTower Q (m + 1)) (S : SmoothStage T m),
+  ∀ q ∈ seamModel s.delta C.ε,
+    0 < q.1.im →
+      ‖q.2‖ < s.delta →
+        ∀ (x : ↑(Stage T m)),
+          F x = C.Γ q →
+            ContMDiffAt (𝓡∂ 4) (𝓡∂ 4) ∞ (⇑(canonical C hh hhε hp hl hs)) x ∧
+              Function.Injective ⇑(mfderiv% ⇑(canonical C hh hhε hp hl hs) x)
+canonical_cutoff_smooth C hs hh hhε hp
+  hl : ∀ (G : GeometricTower Q (m + 1)) (S : SmoothStage T m) (q : ℂ × ℂ),
+  q.1.im = h →
+    ‖q.2‖ < s.delta →
+      ∃ x,
+        F x = C.Γ q ∧
+          (canonical C hh hhε hp hl hs) x = C.Γ q ∧
+            ContMDiffAt (𝓡∂ 4) (𝓡∂ 4) ∞ (⇑(canonical C hh hhε hp hl hs)) x ∧
+              Function.Injective ⇑(mfderiv% ⇑(canonical C hh hhε hp hl hs) x)
+fun {G} {n} =>
+  adjusted_disjoint_boundary C hh hhε hp hl
+    hs : ∀ {G : GeometricTower T m} {n : ℕ} (J : Reembedding G n),
+  Disjoint (range ⇑(adjusted C hh hhε hp hl hs J)) (physicalBoundary Q (m + 1))
+Poincare4D.B7SmoothChild.ρ: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.profile_high: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.reciprocal_smooth: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.profile_bounds: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.ρ._proof_2: [propext]
+Poincare4D.B7SmoothChild.profile_lt_one: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.profile_smooth: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.radial_leftInverse: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.reciprocal: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.ρ.eq_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.profile_pos: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.radial_smoothAt: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.radial: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.normal: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.reciprocal_inverse: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.profile_low: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.normal_rank: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.ρ._proof_1: [propext]
+Poincare4D.B7SmoothChild.radial_rightInverse: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.normal_smooth: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.radial.eq_1: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.stripValue: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.continuousOn_stripValue: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.imageStrip: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.injOn_paste_branch: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.«termSeamGeometry%_»: []
+Poincare4D.B7SmoothChild.paste_strip: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.normal_mem_imageStrip: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.normal_mem_strip: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_off_strip: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___macroRules__private_B7SmoothBranch_0_Poincare4D_B7SmoothChild_termF_1: []
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___unexpand_Poincare4D_Row4Design_branchSet_1: []
+Poincare4D.B7SmoothChild.paste_normal_zero: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.range_canonical: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___macroRules__private_B7SmoothBranch_0_Poincare4D_B7SmoothChild_termT_1: []
+Poincare4D.B7SmoothChild.canonical_rootMark: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.continuousOn_paste_branch: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.stripValue_apply: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.paste_mem_below_iff: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_outside: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.reciprocal_mem_strip: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.paste_outside: [propext, Classical.choice, Quot.sound]
+Poincare4D.SmoothStageLead.SeamCompression.compressMark.congr_simp: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.«_aux_B7SmoothBranch___macroRules__private_B7SmoothBranch_0_Poincare4D_B7SmoothChild_termSeamGeometry%__1»: [propext]
+Poincare4D.B7SmoothChild.normal.eq_1: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___unexpand_Poincare4D_B7A_into_1: []
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.termR: []
+Poincare4D.B7SmoothChild.paste_positive_model: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.paste_below_avoids_boundary: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_boundary_pullback: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___unexpand_Poincare4D_B7A_tree_1: []
+Poincare4D.B7SmoothChild.paste_childMark: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.paste: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.termT: []
+Poincare4D.B7SmoothChild.paste_off_strip: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.isEmbedding_canonical: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.imageStrip_subset: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild._aux_B7SmoothBranch___macroRules__private_B7SmoothBranch_0_Poincare4D_B7SmoothChild_termR_1: []
+_private.B7SmoothBranch.0.Poincare4D.B7SmoothChild.termF: []
+Poincare4D.B7SmoothChild.InteriorTarget._proof_1: [propext]
+Poincare4D.B7SmoothChild.InteriorTarget: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild._aux_B7SmoothInterior___unexpand_Poincare4D_B7A_into_1: []
+Poincare4D.B7SmoothChild.childDiffeo_coord: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_cutoff_smooth: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_interior_smooth: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childScale.eq_1: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild._aux_B7SmoothInterior___unexpand_Poincare4D_B7A_tree_1: []
+Poincare4D.B7SmoothChild.childDiffeo._proof_5: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childDiffeo._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childDiffeo._proof_4: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.radius_read: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.base_radius_pos: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild._aux_B7SmoothInterior___macroRules__private_B7SmoothInterior_0_Poincare4D_B7SmoothChild_termF_1: []
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.termF: []
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.positive_model_nhds: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.delta_lt_outerRadius: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.termT: []
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.child_base_ne: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild._aux_B7SmoothInterior___macroRules__private_B7SmoothInterior_0_Poincare4D_B7SmoothChild_termT_1: []
+Poincare4D.B7SmoothChild.childDiffeo._proof_2: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childDiffeo._proof_3: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.childScale_smoothAt: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothInterior.0.Poincare4D.B7SmoothChild.normal_mem_positive_model: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childDiffeo: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.childScale: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.adjusted_disjoint_boundary: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.isEmbedding_adjusted: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild._aux_B7SmoothChildConsumer___unexpand_Poincare4D_B7A_into_1: []
+Poincare4D.B7SmoothChild.adjusted_rootMark: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.paste_support_subset_strip: [propext, Classical.choice, Quot.sound]
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild.termT: []
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild._aux_B7SmoothChildConsumer___unexpand_Poincare4D_B7A_tree_1: []
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild._aux_B7SmoothChildConsumer___macroRules__private_B7SmoothChildConsumer_0_Poincare4D_B7SmoothChild_termT_1: []
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild.termF: []
+_private.B7SmoothChildConsumer.0.Poincare4D.B7SmoothChild._aux_B7SmoothChildConsumer___macroRules__private_B7SmoothChildConsumer_0_Poincare4D_B7SmoothChild_termF_1: []
+Poincare4D.B7SmoothChild.exists_canonical_protects_branch_spines._proof_1: [propext, Quot.sound]
+Poincare4D.B7SmoothChild.exists_canonical_protects_branch_spines: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.adjusted: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7SmoothChild.canonical_fixes_protected: [propext, Classical.choice, Quot.sound]
+B7_SMOOTH_CHILD_AUDIT_PASS owned=101 closure=82685 axioms=[Quot.sound, Classical.choice, propext]

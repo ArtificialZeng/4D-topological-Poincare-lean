@@ -1,0 +1,322 @@
+import B7CylinderMotion
+import B7AdjustedChildFamily
+
+/-! The simultaneous angular motion on the actual positive root face. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+open Set Metric Topology
+open scoped ContinuousMap
+namespace Poincare4D.B7Thinning
+open FiniteBranchingPlumbingTower (LevelTree PortIndex childCount rootVertex rootVertex_unique)
+open PlacementContractR3 (Stage blockIn rootMark)
+open PlacementContract (Block negativeFace positiveFace PositiveBoundary)
+open SmoothStageLead SeamCompression B7BBranch
+
+abbrev RootSign (Q : LevelTree) := Q.sign 0 (rootVertex Q)
+abbrev RootBlock (Q : LevelTree) := Block (RootSign Q)
+abbrev RootBoundary (Q : LevelTree) := FiniteKinkBoundary.boundarySet (RootSign Q)
+abbrev RootPositive (Q : LevelTree) := PositiveBoundary (RootSign Q)
+abbrev RootPort (Q : LevelTree) := Fin (Q.kinkCount 0 (rootVertex Q))
+
+def rootPort (Q : LevelTree) (k : RootPort Q) : PortIndex Q 0 := ⟨rootVertex Q, k⟩
+
+theorem rootPort_surjective (Q : LevelTree) : Function.Surjective (rootPort Q) := by
+  rintro ⟨v,k⟩
+  have hv := rootVertex_unique Q v
+  subst v
+  exact ⟨k,rfl⟩
+
+def rootIn (Q : LevelTree) : C(RootBlock Q, Stage Q 3) :=
+  blockIn Q 3 0 (Nat.zero_le 3) (rootVertex Q)
+
+def rootBoundaryIn (Q : LevelTree) : C(RootBoundary Q, Stage Q 3) :=
+  ⟨fun x => rootIn Q x.val, (rootIn Q).continuous.comp continuous_subtype_val⟩
+
+def rootAttach (Q : LevelTree) (k : RootPort Q)
+    (p : FiniteKinkPorts.OuterTorus (childCount Q 0 (rootPort Q k))) : RootPositive Q :=
+  ⟨CoreFramedTubeBridge.explicitAttachMap (RootSign Q)
+    (fun j => childCount Q 0 (rootPort Q j)) k p,
+    B7A.explicit_positive (RootSign Q) (fun j => childCount Q 0 (rootPort Q j)) k p⟩
+
+theorem positive_subset_boundary (Q : LevelTree) :
+    positiveFace (RootSign Q) ⊆ RootBoundary Q :=
+  closure_minimal diff_subset (FiniteKinkBoundary.isClosed_boundarySet _)
+
+def positiveIn (Q : LevelTree) : C(RootPositive Q, RootBoundary Q) :=
+  ⟨fun x => ⟨x.val, positive_subset_boundary Q x.property⟩, continuous_subtype_val.subtype_mk _⟩
+
+private def portBoundaryTransport {Q : LevelTree} (a b : PortIndex Q 0) (h : a = b) :
+    (FiniteKinkBoundary.boundarySet (Q.sign 0 a.1)) ≃ₜ
+    (FiniteKinkBoundary.boundarySet (Q.sign 0 b.1)) := by
+  subst b
+  exact Homeomorph.refl _
+
+private def portAttach {Q : LevelTree} (a : PortIndex Q 0) {n : ℕ}
+    (p : FiniteKinkPorts.OuterTorus n) : FiniteKinkBoundary.boundarySet (Q.sign 0 a.1) :=
+  ⟨CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.1) (fun _ => n) a.2 p,
+    ExplicitFiniteGeneratorTubes.tube_mem_boundary (Q.sign 0 a.1) a.2 _⟩
+
+private theorem portBoundaryTransport_attach {Q : LevelTree} (a b : PortIndex Q 0) (h : a = b)
+    {n : ℕ} (p : FiniteKinkPorts.OuterTorus n) :
+    portBoundaryTransport a b h (portAttach a p) = portAttach b p := by
+  subst b
+  rfl
+
+private theorem portBoundaryTransport_stage {Q : LevelTree} (a b : PortIndex Q 0) (h : a = b)
+    (p : FiniteKinkBoundary.boundarySet (Q.sign 0 a.1)) :
+    blockIn Q 3 0 (Nat.zero_le 3) b.1 (portBoundaryTransport a b h p).val =
+      blockIn Q 3 0 (Nat.zero_le 3) a.1 p.val := by
+  subst b
+  rfl
+
+abbrev rootSeam (Q : LevelTree) (k : RootPort Q) := theorem42RootSeam Q (rootPort Q k)
+
+private def seamToRoot (Q : LevelTree) (k : RootPort Q) :
+    B7Parent.ParentBoundary (rootSeam Q k) ≃ₜ RootBoundary Q :=
+  portBoundaryTransport _ _ ((Q.children 0).apply_symm_apply (rootPort Q k))
+
+private theorem seamToRoot_attach (Q : LevelTree) (k : RootPort Q)
+    (p : FiniteKinkPorts.OuterTorus (childCount Q 0 (rootPort Q k))) :
+    seamToRoot Q k ⟨B7Parent.attach (rootSeam Q k) p, B7Parent.attach_mem_boundary _ p⟩ =
+      positiveIn Q (rootAttach Q k p) :=
+  portBoundaryTransport_attach _ _ _ p
+
+private theorem seamToRoot_stage (Q : LevelTree) (k : RootPort Q)
+    (p : B7Parent.ParentBoundary (rootSeam Q k)) :
+    rootBoundaryIn Q (seamToRoot Q k p) = B7Parent.boundaryIn (rootSeam Q k) p :=
+  portBoundaryTransport_stage _ _ _ p
+
+theorem rootAttach_stage (Q : LevelTree) (k : RootPort Q)
+    (p : FiniteKinkPorts.OuterTorus (childCount Q 0 (rootPort Q k))) :
+    rootIn Q (rootAttach Q k p).val = (rootSeam Q k).childMark p := by
+  have h := seamToRoot_stage Q k ⟨B7Parent.attach (rootSeam Q k) p, B7Parent.attach_mem_boundary _ p⟩
+  rw [seamToRoot_attach Q k p] at h
+  exact h.trans (B7Parent.parentIn_attach _ p)
+
+private theorem attach_mem_closedPatch {Q : LevelTree} {B : StageBase Q 3} {s : SeamIndex Q 3}
+    (C : SeamCollar B s) {r : ℝ} (hr : s.delta ≤ r) (p : FiniteKinkPorts.OuterTorus s.count) :
+    (⟨B7Parent.attach s p,B7Parent.attach_mem_boundary s p⟩ : B7Parent.ParentBoundary s) ∈ B7Parent.closedPatch C r := by
+  obtain ⟨t, _, hn, he⟩ := B7Parent.exists_zeroRead_mark C p
+  exact ⟨_, hn.trans hr, he.trans (B7Parent.parentIn_attach s p).symm⟩
+
+private theorem radial_fixes_attach_zero {Q : LevelTree} {B : StageBase Q 3} {s : SeamIndex Q 3}
+    (C : SeamCollar B s) {r lam : ℝ} (hr : s.delta < r) (hrε : r < s.delta + C.ε)
+    (hp : 0 < lam) (hl : lam < 1) (p : FiniteKinkPorts.OuterTorus s.count)
+    (hz : (p.2 : ℂ) = 0) (u : unitInterval) :
+    B7Parent.radialIsotopy C hr hrε hp hl (u, ⟨B7Parent.attach s p, B7Parent.attach_mem_boundary s p⟩) =
+      (u, ⟨B7Parent.attach s p, B7Parent.attach_mem_boundary s p⟩) := by
+  obtain ⟨t, _, _, he⟩ := B7Parent.exists_zeroRead_mark C p
+  rw [hz, smul_zero] at he
+  let z : B7Parent.NormalDisk r := ⟨0, mem_closedBall_self (lt_trans (lt_trans C.ε_pos C.ε_lt) hr).le⟩
+  have hb : (B7Parent.patchCoordinates C hrε ((t : DifferentialGeometry.Topology.loopCircle), z)).val =
+      ⟨B7Parent.attach s p, B7Parent.attach_mem_boundary s p⟩ := by
+    apply (B7Parent.isEmbedding_boundaryIn s).injective
+    rw [B7Parent.boundaryIn_patchCoordinates]
+    exact he.trans (B7Parent.parentIn_attach s p).symm
+  exact hb ▸ B7Parent.radialIsotopy_normal_zero C hr hrε hp hl u
+    (t : DifferentialGeometry.Topology.loopCircle)
+
+private section FiniteComposition
+variable {ι Y : Type} [TopologicalSpace Y]
+variable (F : ι → Y ≃ₜ Y) (K : ι → Set Y)
+variable (hfix : ∀ i y, y ∉ K i → F i y = y)
+
+private def composeList : List ι → Y ≃ₜ Y
+  | [] => Homeomorph.refl _
+  | i :: L => (composeList L).trans (F i)
+
+private theorem composeList_off (L : List ι) (y : Y)
+    (hy : ∀ i ∈ L, y ∉ K i) : composeList F L y = y := by
+  induction L with
+  | nil => rfl
+  | cons i L ih =>
+    change F i (composeList F L y) = y
+    rw [ih (fun j hj => hy j (List.mem_cons_of_mem _ hj))]
+    exact hfix i y (hy i (List.mem_cons_self ..))
+
+private theorem mem_iff_of_fix (i : ι) (y : Y) : F i y ∈ K i ↔ y ∈ K i := by
+  constructor
+  · intro hy
+    by_contra hn
+    rw [hfix i y hn] at hy
+    exact hn hy
+  · intro hy
+    by_contra hn
+    have he : F i y = y := (F i).injective (hfix i (F i y) hn)
+    exact hn (he.symm ▸ hy)
+
+private theorem composeList_on (hd : Pairwise (fun i j => Disjoint (K i) (K j)))
+    (L : List ι) (hN : L.Nodup) {i : ι} (hi : i ∈ L) {y : Y} (hy : y ∈ K i) :
+    composeList F L y = F i y := by
+  induction L with
+  | nil => simp at hi
+  | cons j L ih =>
+    have hn := List.nodup_cons.mp hN
+    rcases List.mem_cons.mp hi with rfl | hm
+    · change F j (composeList F L y) = F j y
+      rw [composeList_off F K hfix L y]
+      exact fun k hk hky => disjoint_left.mp (hd (fun he => hn.1 (he ▸ hk))) hy hky
+    · have hne : i ≠ j := fun he => hn.1 (he ▸ hm)
+      change F j (composeList F L y) = F i y
+      rw [ih hn.2 hm]
+      exact hfix j _ fun hj => disjoint_left.mp (hd hne) ((mem_iff_of_fix F K hfix i y).2 hy) hj
+
+end FiniteComposition
+
+private def positivePair (Q : LevelTree) : (unitInterval × RootPositive Q) ≃ₜ
+    {p : unitInterval × RootBoundary Q // p.2.val ∈ positiveFace (RootSign Q)} where
+  toFun p := ⟨(p.1, positiveIn Q p.2), p.2.property⟩
+  invFun p := (p.val.1, ⟨p.val.2.val, p.property⟩)
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := (continuous_fst.prodMk ((positiveIn Q).continuous.comp continuous_snd)).subtype_mk _
+  continuous_invFun := (continuous_fst.comp continuous_subtype_val).prodMk
+    ((continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)).subtype_mk _)
+
+/-- Joint positive-face motion with exact terminal marks and pointwise protected faces. -/
+structure RootMotion (Q : LevelTree) (lam : PortIndex Q 0 → ℝ)
+    (hp : ∀ a, 0 < lam a) (hl : ∀ a, lam a < 1) where
+  move : (unitInterval × RootPositive Q) ≃ₜ (unitInterval × RootPositive Q)
+  time : ∀ p, (move p).1 = p.1
+  zero : ∀ a, move (0, a) = (0, a)
+  negative : ∀ u a, a.val ∈ negativeFace (RootSign Q) → move (u, a) = (u, a)
+  mark : ∀ k p, move (1,rootAttach Q k p) =
+    (1,rootAttach Q k (compressMark (lam (rootPort Q k)) (hp _) (hl _) p))
+  normal_zero : ∀ u k p, (p.2 : ℂ) = 0 → move (u,rootAttach Q k p) = (u,rootAttach Q k p)
+
+/-- Assemble the actual radial motions on the finite disjoint supports, then restrict to the
+positive face of the original root block. -/
+def rootMotion {Q : LevelTree} {B : StageBase Q 3} (C : ∀ s : SeamIndex Q 3, SeamCollar B s)
+    (lam : PortIndex Q 0 → ℝ) (hp : ∀ a, 0 < lam a) (hl : ∀ a, lam a < 1) :
+    RootMotion Q lam hp hl := by
+  classical
+  let patches := B7Parent.exists_simultaneous_expanded_parentPatches
+    (fun i : B7Parent.RootSeam Q 3 => C i.val)
+  let idx (k : RootPort Q) : B7Parent.RootSeam Q 3 := ⟨rootSeam Q k,rfl⟩
+  let R (k : RootPort Q) := (rootSeam Q k).delta + patches.choose (idx k)
+  have hR (k : RootPort Q) : (rootSeam Q k).delta < R k := by
+    exact lt_add_of_pos_right _ (patches.choose_spec.1 (idx k)).1
+  have hr (k : RootPort Q) : R k < (rootSeam Q k).delta + (C (rootSeam Q k)).ε := by
+    have h := (patches.choose_spec.1 (idx k)).2.1
+    dsimp [R, idx] at h ⊢
+    linarith
+  let K (k : RootPort Q) : Set (unitInterval × RootBoundary Q) :=
+    {p | rootBoundaryIn Q p.2 ∈ B7Parent.closedImage (C (rootSeam Q k)) (R k)}
+  let S (k : RootPort Q) := Homeomorph.prodCongr (Homeomorph.refl unitInterval) (seamToRoot Q k)
+  let F (k : RootPort Q) := (S k).symm.trans
+    ((B7Parent.radialIsotopy (C (rootSeam Q k)) (hR k) (hr k) (hp _) (hl _)).trans (S k))
+  have hstage (k : RootPort Q) (u : unitInterval) (b : B7Parent.ParentBoundary (rootSeam Q k)) :
+      S k (u,b) ∈ K k ↔ b ∈ B7Parent.closedPatch (C (rootSeam Q k)) (R k) := by
+    change rootBoundaryIn Q (seamToRoot Q k b) ∈ _ ↔ B7Parent.boundaryIn _ b ∈ _
+    rw [seamToRoot_stage]
+  have hoff (k : RootPort Q) (y : unitInterval × RootBoundary Q) (hy : y ∉ K k) : F k y = y := by
+    obtain ⟨⟨u,b⟩, rfl⟩ := (S k).surjective y
+    have h : b ∉ B7Parent.openPatch (C (rootSeam Q k)) (R k) := by
+      rintro ⟨p,hn,he⟩
+      exact hy ((hstage k u b).2 ⟨p, (show ‖p.2‖ < R k from hn).le, he⟩)
+    have he : B7Parent.radialIsotopy (C (rootSeam Q k)) (hR k) (hr k) (hp _) (hl _) (u,b) =
+        (u,b) := Prod.ext rfl (B7Parent.radialIsotopy_outside _ _ _ _ _ u b h)
+    change S k (B7Parent.radialIsotopy _ _ _ _ _ ((S k).symm (S k (u,b)))) = _
+    rw [Homeomorph.symm_apply_apply, he]
+  have hdis : Pairwise (fun i j => Disjoint (K i) (K j)) := by
+    intro i j hij
+    have hin : idx i ≠ idx j := by
+      intro he
+      have he' := congrArg (fun x : B7Parent.RootSeam Q 3 => seamPort x.val) he
+      simp only [idx, seamPort_theorem42RootSeam] at he'
+      exact hij ((Sigma.mk.inj he').2)
+    exact (patches.choose_spec.2 hin).preimage (fun p => rootBoundaryIn Q p.2)
+  let L : List (RootPort Q) := Finset.univ.toList
+  let F_all := composeList F L
+  have hOn (k : RootPort Q) (p : unitInterval × RootBoundary Q) (hm : p ∈ K k) :
+      F_all p = F k p :=
+    composeList_on F K hoff hdis L (Finset.nodup_toList _) (by simp [L]) hm
+  have hOff (p : unitInterval × RootBoundary Q) (hm : ∀ k, p ∉ K k) : F_all p = p :=
+    composeList_off F K hoff L p (fun k _ => hm k)
+  have hP (k : RootPort Q) (p : unitInterval × RootBoundary Q) (hm : p ∈ K k) :
+      p.2.val ∈ positiveFace (RootSign Q) \ negativeFace (RootSign Q) := by
+    have hn : p.2.val ∉ negativeFace (RootSign Q) := by
+      rintro ⟨a,ha⟩
+      have hmark : rootBoundaryIn Q p.2 ∈ range (rootMark Q 3) :=
+        ⟨a,congrArg (rootIn Q) ha⟩
+      exact disjoint_left.mp (patches.choose_spec.1 (idx k)).2.2.1 hm hmark
+    exact ⟨subset_closure ⟨p.2.property,hn⟩,hn⟩
+  have hPres (p : unitInterval × RootBoundary Q) :
+      p.2.val ∈ positiveFace (RootSign Q) ↔ (F_all p).2.val ∈ positiveFace (RootSign Q) := by
+    by_cases hm : ∃ k, p ∈ K k
+    · obtain ⟨k,hk⟩ := hm
+      rw [hOn k p hk]
+      exact iff_of_true (hP k p hk).1 (hP k (F k p) ((mem_iff_of_fix F K hoff k p).2 hk)).1
+    · rw [hOff p (fun k hk => hm ⟨k,hk⟩)]
+  let M := (positivePair Q).trans ((F_all.subtype hPres).trans (positivePair Q).symm)
+  have hM (p : unitInterval × RootPositive Q) :
+      (positivePair Q (M p)).val = F_all (p.1, positiveIn Q p.2) :=
+    congrArg Subtype.val ((positivePair Q).apply_symm_apply _)
+  have hF_time (k : RootPort Q) (p : unitInterval × RootBoundary Q) : (F k p).1 = p.1 := rfl
+  have hF_zero (k : RootPort Q) (x : RootBoundary Q) : F k (0,x) = (0,x) := by
+    let q := (seamToRoot Q k).symm x
+    change S k (B7Parent.radialIsotopy _ _ _ _ _ (0,q)) = (0,x)
+    rw [B7Parent.radialIsotopy_at_zero]
+    exact Prod.ext rfl ((seamToRoot Q k).apply_symm_apply x)
+  refine ⟨M, ?_, ?_, ?_, ?_, ?_⟩
+  · intro p
+    have he := congrArg Prod.fst (hM p)
+    change (M p).1 = _ at he
+    rw [he]
+    by_cases hm : ∃ k, (p.1,positiveIn Q p.2) ∈ K k
+    · obtain ⟨k,hk⟩ := hm
+      rw [hOn k _ hk, hF_time]
+    · rw [hOff _ (fun k hk => hm ⟨k,hk⟩)]
+  · intro a
+    apply (positivePair Q).injective
+    apply Subtype.ext
+    rw [hM]
+    change F_all (0,positiveIn Q a) = (0,positiveIn Q a)
+    by_cases hm : ∃ k, (0,positiveIn Q a) ∈ K k
+    · obtain ⟨k,hk⟩ := hm
+      rw [hOn k _ hk, hF_zero]
+    · rw [hOff _ (fun k hk => hm ⟨k,hk⟩)]
+  · intro u a ha
+    apply (positivePair Q).injective
+    apply Subtype.ext
+    rw [hM]
+    exact hOff _ (fun k hk => (hP k _ hk).2 ha)
+  · intro k p
+    have hK : (1,positiveIn Q (rootAttach Q k p)) ∈ K k := by
+      rw [← seamToRoot_attach Q k p]
+      exact (hstage k 1 _).2 (attach_mem_closedPatch _ (hR k).le p)
+    apply (positivePair Q).injective
+    apply Subtype.ext
+    rw [hM, hOn k _ hK]
+    change F k (1,positiveIn Q (rootAttach Q k p)) = _
+    rw [← seamToRoot_attach Q k p]
+    change S k (B7Parent.radialIsotopy _ _ _ _ _
+      ((S k).symm (S k (1,⟨B7Parent.attach _ p,B7Parent.attach_mem_boundary _ p⟩)))) = _
+    rw [Homeomorph.symm_apply_apply]
+    apply Prod.ext rfl
+    change seamToRoot Q k (B7Parent.radialIsotopy _ _ _ _ _
+      (1,⟨B7Parent.attach _ p,B7Parent.attach_mem_boundary _ p⟩)).2 = _
+    have he := B7Parent.radialIsotopy_mark (C (rootSeam Q k)) (hR k) (hr k) (hp _) (hl _) p
+    rw [show (B7Parent.radialIsotopy (C (rootSeam Q k)) (hR k) (hr k) (hp _) (hl _)
+      (1,⟨B7Parent.attach _ p,B7Parent.attach_mem_boundary _ p⟩)).2 = ⟨_,B7Parent.attach_mem_boundary _ _⟩
+      from Subtype.ext he]
+    exact seamToRoot_attach Q k _
+  · intro u k p hz
+    have hK : (u,positiveIn Q (rootAttach Q k p)) ∈ K k := by
+      rw [← seamToRoot_attach Q k p]
+      exact (hstage k u _).2 (attach_mem_closedPatch _ (hR k).le p)
+    apply (positivePair Q).injective
+    apply Subtype.ext
+    rw [hM, hOn k _ hK]
+    change F k (u,positiveIn Q (rootAttach Q k p)) = (u,positiveIn Q (rootAttach Q k p))
+    rw [← seamToRoot_attach Q k p]
+    change S k (B7Parent.radialIsotopy _ _ _ _ _
+      ((S k).symm (S k (u,⟨B7Parent.attach _ p,B7Parent.attach_mem_boundary _ p⟩)))) =
+      S k (u,⟨B7Parent.attach _ p,B7Parent.attach_mem_boundary _ p⟩)
+    rw [Homeomorph.symm_apply_apply, radial_fixes_attach_zero _ _ _ _ _ p hz u]
+
+end Poincare4D.B7Thinning

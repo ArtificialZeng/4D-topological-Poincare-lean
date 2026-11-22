@@ -1,0 +1,29 @@
+originalCrossingEscape_holds X x hx
+  hout : (∃ t, 0 < t ∧ S.f (C.flow.flow t x) < C.a) ∨ ∃ t < 0, C.b < S.f (C.flow.flow t x)
+original_trapped_iff_closedOrbit X
+  x : (∀ (t : ℝ), S.f (C.flow.flow t x) ∈ Icc C.a C.b) ↔ x ∈ closure[instTopologicalSpaceSubtype] (range X.gamma)
+original_noReturn_safeRoom X
+  hclear : OriginalCrossingNoReturn X (interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N)
+@localized_original_escape_noReturn : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {C : NativePair S} (X : OneCrossing C) {O : Set ↑(W U)},
+  IsOpen O →
+    closure (range X.gamma) ⊆ O →
+      closure (range X.gamma) ⊆ interior Z.carrier \ closure D.N →
+        ∀ {bp bq : ℝ},
+          0 < bp →
+            0 < bq →
+              have hp := ⋯;
+              have hq := ⋯;
+              ∃ rp rq,
+                ∃ (hrp : 0 < rp) (hrq : 0 < rq) (hrp₀ : rp ≤ (C.strip.chart C.p hp).r₀) (hrq₀ :
+                  rq ≤ (C.strip.chart C.q hq).r₀),
+                  have E := shrink₂ ⋯ hp hq ⋯ hrp hrp₀ hrq hrq₀;
+                  ∃ F X',
+                    rp < bp ∧
+                      rq < bq ∧
+                        E.closedSmallBall C.p hp ⊆ O ∧
+                          E.closedSmallBall C.q hq ⊆ O ∧
+                            range X'.gamma = range X.gamma ∧
+                              X'.gamma 0 = X.gamma 0 ∧ OriginalCrossingEscape X' ∧ ∃ R, OriginalCrossingNoReturn X' R.O
+B2S_CROSSING_ESCAPE_AUDIT_PASS owned=24 closure=64390 axioms=[Quot.sound, Classical.choice, propext]

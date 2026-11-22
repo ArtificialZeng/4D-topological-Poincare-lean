@@ -1,0 +1,38 @@
+def Poincare4D.ProperEndExhaustion.StepControl.{u, v, w} : {W : Type u} →
+  {P : Type v} →
+    {Q : Type w} →
+      [inst : TopologicalSpace W] →
+        [inst_1 : TopologicalSpace P] →
+          [inst_2 : TopologicalSpace Q] →
+            C(P, W) → C(Q, W) → C(↑unitInterval × W, W) → C(↑unitInterval × W, W) → Set W → Set W → Prop :=
+fun {W} {P} {Q} [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q] i j H J K L =>
+  (∀ (t : ↑unitInterval), ∀ x ∉ L, H (t, x) ∉ K) ∧
+    (∀ (t : ↑unitInterval), ∀ x ∉ L, J (t, x) ∉ K) ∧
+      (∀ (x : W) (γ : Path x x),
+          (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K) ∧
+        (∀ (x : P) (γ : Path x x),
+            (∀ (t : ↑unitInterval), i (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), i (F t) ∉ K) ∧
+          ∀ (x : Q) (γ : Path x x),
+            (∀ (t : ↑unitInterval), j (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), j (F t) ∉ K
+@ContinuousMap.HomotopyRel.eq_fst : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {S : Set X} (F : f₀.HomotopyRel f₁ S) (t : ↑unitInterval) {x : X},
+  x ∈ S → F (t, x) = f₀ x
+@ContinuousMap.HomotopyWith.continuous : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {P : C(X, Y) → Prop} (F : f₀.HomotopyWith f₁ P), Continuous ⇑F
+@ContinuousMap.HomotopyWith.apply_zero : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {P : C(X, Y) → Prop} (F : f₀.HomotopyWith f₁ P) (x : X),
+  F (0, x) = f₀ x
+@ContinuousMap.HomotopyWith.apply_one : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {P : C(X, Y) → Prop} (F : f₀.HomotopyWith f₁ P) (x : X),
+  F (1, x) = f₁ x
+@Continuous.prodMk : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : Z → X} {g : Z → Y},
+  Continuous f → Continuous g → Continuous fun x => (f x, g x)
+@isCompact_iUnion : ∀ {X : Type u_1} [inst : TopologicalSpace X] {ι : Sort u_2} {f : ι → Set X} [Finite ι],
+  (∀ (i : ι), IsCompact (f i)) → IsCompact (⋃ i, f i)
+@isCompact_range : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [CompactSpace X] {f : X → Y}, Continuous f → IsCompact (range f)
+@CompactExhaustion.exists_superset_of_isCompact : ∀ {X : Type u_1} [inst : TopologicalSpace X] (K : CompactExhaustion X)
+  {s : Set X}, IsCompact s → ∃ n, s ⊆ K n
+
+exit=0 killed=None peak_rss_kb=0 secs=6 run=002-I3FiniteDeformationAPI

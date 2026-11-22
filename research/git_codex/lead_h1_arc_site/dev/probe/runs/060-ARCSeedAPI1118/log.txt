@@ -1,0 +1,47 @@
+PiLp.norm_single.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [hp : Fact (1 ≤ p)] [Fintype ι]
+  [(i : ι) → SeminormedAddCommGroup (β i)] [DecidableEq ι] (i : ι) (b : β i) : ‖PiLp.single p i b‖ = ‖b‖
+PiLp.norm_apply_le.{u_2, u_4} {p : ENNReal} {ι : Type u_2} {β : ι → Type u_4} [hp : Fact (1 ≤ p)] [Fintype ι]
+  [(i : ι) → SeminormedAddCommGroup (β i)] (x : PiLp p β) (i : ι) : ‖x.ofLp i‖ ≤ ‖x‖
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCSeedAPI1118.lean:7:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.single_apply`
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCSeedAPI1118.lean:10:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.ext`
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+Filter.EventuallyEq.fderiv_eq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f f₁ : E → F}
+  {x : E} (h : f₁ =ᶠ[𝓝 x] f) : fderiv 𝕜 f₁ x = fderiv 𝕜 f x
+ContMDiffOn.contMDiffAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {x : M} {n : ℕ∞ω} (h : ContMDiffOn I I' n f s) (hx : s ∈ 𝓝 x) :
+  ContMDiffAt I I' n f x
+ContDiffBump.zero_of_le_dist.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E] {c : E}
+  (f : ContDiffBump c) {x : E} (hx : f.rOut ≤ dist x c) : ↑f x = 0
+mem_closedBall_zero_iff.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ closedBall 0 r ↔ ‖a‖ ≤ r
+abs_le.mp : |?m.5| ≤ ?m.6 → -?m.6 ≤ ?m.5 ∧ ?m.5 ≤ ?m.6
+HasFDerivAt.const_smul.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E →L[𝕜] F} {x : E} {R : Type u_4} [Monoid R] [DistribMulAction R F] [SMulCommClass 𝕜 R F]
+  [ContinuousConstSMul R F] (h : HasFDerivAt f f' x) (c : R) : HasFDerivAt (c • f) (c • f') x
+ContMDiffOn.continuousOn.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {n : ℕ∞ω} (hf : ContMDiffOn I I' n f s) : ContinuousOn f s
+ContinuousLinearMap.smul_apply.{u_1, u_2, u_3, u_4} {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)}
+  {β : outParam (Type u_4)} {inst✝ : FunLike F α β} {inst✝¹ : SMul M β} {inst✝² : SMul M F} [self : IsSMulApply M F α β]
+  (f : F) (n : M) (x : α) : (n • f) x = n • f x
+
+exit=1 killed=None peak_rss_kb=0 secs=26 run=060-ARCSeedAPI1118

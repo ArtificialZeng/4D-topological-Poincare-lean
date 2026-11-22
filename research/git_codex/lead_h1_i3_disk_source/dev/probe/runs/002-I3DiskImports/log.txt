@@ -1,0 +1,23 @@
+@Poincare4D.H1.Handle.finite_original_side_homotopies_in_band : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m h : ℕ) {ι : Type u_1} [Finite ι]
+  (s : ι → Poincare4D.H1.Handle.Side) (p q : ι → ↑(Poincare4D.Section10Skeleton.W U)) (γ : (i : ι) → Path (p i) (q i)),
+  (∀ (i : ι), p i ∈ Poincare4D.H1.Handle.sideSet U (s i)) →
+    (∀ (i : ι), q i ∈ Poincare4D.H1.Handle.sideSet U (s i)) →
+      (∀ (i : ι) (t : ↑unitInterval), R.inputs.level (m + 1) < R.function ((γ i) t)) →
+        ∃ b,
+          h ≤ b ∧
+            ∃ δ Δ,
+              (∀ (i : ι) (t : ↑unitInterval), (δ i) t ∈ Poincare4D.H1.Handle.sideSet U (s i)) ∧
+                (∀ (i : ι) (z : ↑unitInterval × ↑unitInterval), (Δ i) z ∈ Poincare4D.H1.band R m b) ∧
+                  ∀ (i : ι) (z : ↑unitInterval × ↑unitInterval),
+                    (Δ i) z =
+                      match s i with
+                      | Poincare4D.H1.Handle.Side.bottom => R.bottom_deformation (z.1, (γ i) z.2)
+                      | Poincare4D.H1.Handle.Side.top => R.top_deformation (z.1, (γ i) z.2)
+@Path.Homotopy : {X : Type u_1} → [inst : TopologicalSpace X] → {x₀ x₁ : X} → Path x₀ x₁ → Path x₀ x₁ → Type u_1
+@Topology.IsQuotientMap : {X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop
+@Metric.closedBall : {α : Type u_1} → [PseudoMetricSpace α] → α → ℝ → Set α
+
+exit=0 killed=None peak_rss_kb=4214688 secs=6 run=002-I3DiskImports

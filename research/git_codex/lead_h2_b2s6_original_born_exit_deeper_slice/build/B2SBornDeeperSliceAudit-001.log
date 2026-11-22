@@ -1,0 +1,67 @@
+@bornDeeperSlice_of_markedExit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε : ℝ}
+  {B : NativeBirthHeight S Q.chart a (S.f p) b} {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))}
+  (G : BornDeeperIncomingFlow F),
+  BornDeeperOutlet G →
+    B.δ = R → 0 < ε → √(2 * ε) < F.low.r₀ → ∀ {c : ℝ}, c ∈ Icc (-5 * R / 8) (-R / 2) → BornDeeperSlice G c
+@bornDeeperExtension_uniform_germ : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε : ℝ}
+  {B : NativeBirthHeight S Q.chart a (S.f p) b} {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))}
+  (G : BornDeeperIncomingFlow F),
+  BornDeeperOutlet G →
+    B.δ = R →
+      0 < ε →
+        √(2 * ε) < F.low.r₀ →
+          ∃ η,
+            0 < η ∧
+              ∀ s ∈ Ioo (-η) η,
+                ∀ (z : ↑Circle),
+                  bornDeeperExtension G (s, z) = bornFlowCylinder G ε (bornOldExitTime B ε (-R / 2) + s, z)
+@bornDeeperExtension_rank : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε : ℝ} {B : NativeBirthHeight S Q.chart a (S.f p) b}
+  {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))} (G : BornDeeperIncomingFlow F),
+  BornDeeperOutlet G →
+    B.δ = R →
+      0 < ε →
+        √(2 * ε) < F.low.r₀ →
+          ∀ {q : ℝ × ↑Circle}, bornDeeperCoord G q ∈ ball 0 R → Injective ⇑(mfderiv% (bornDeeperExtension G) q)
+'Poincare4D.B2S.bornDeeperSlice_of_markedExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.bornDeeperExtension_uniform_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.bornDeeperExtension_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_born_deeper_slice_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_original_born_deeper_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=18
+DIRECT_USE_PASS Poincare4D.B2S.bornDeeperStrip_fields [Poincare4D.B2S.NativeBirthHeight.germ_off,
+ Poincare4D.B2S.NativeBirthField.eq_off,
+ Poincare4D.B2S.bornUnitField_germ_off]
+DIRECT_USE_PASS Poincare4D.B2S.bornDeeperExtension_integral [Poincare4D.B2S.OriginalOldFlowbox.line,
+ Poincare4D.B2S.OriginalOldLocalFlow.integral]
+DIRECT_USE_PASS Poincare4D.B2S.bornDeeperExtension_uniform_germ [isMIntegralCurveOn_Ioo_eqOn_of_contMDiff,
+ Poincare4D.B2S.bornDeeperExtension_integral,
+ Poincare4D.B2S.NativeBornTubeFlow.germ_old]
+DIRECT_USE_PASS Poincare4D.B2S.bornDeeperExtension_rank [Poincare4D.B2S.bornDeeperExitCoord_rank,
+ Poincare4D.B2S.bornDeeperCoord_axis]
+DIRECT_USE_PASS Poincare4D.B2S.bornDeeperSlice_of_markedExit [Poincare4D.B2S.bornDeeperCoord_clear,
+ Poincare4D.B2S.bornDeeperExtension_uniform_germ,
+ Poincare4D.B2S.originalOldUnit_rate,
+ Poincare4D.B2S.bornDeeperExtension_rank,
+ Poincare4D.B2S.bornDeeperJoined_closedEmbedding]
+DIRECT_USE_PASS Poincare4D.B2S.original_born_deeper_slice_literal [Poincare4D.B2S.bornDeeperSlice_of_markedExit]
+DIRECT_USE_PASS Poincare4D.B2S.exists_original_born_deeper_slices [Poincare4D.B2S.exists_originalOldFlowbox_birth_chamber,
+ Poincare4D.B2S.exists_native_born_old_marked_exit,
+ Poincare4D.B2S.bornDeeperSlice_of_markedExit]
+OWNED_PASS B2SBornDeeperStrip count=47
+OWNED_PASS B2SBornDeeperContinuation count=26
+OWNED_PASS B2SBornDeeperRank count=14
+OWNED_PASS B2SBornDeeperSlice count=39
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+BORN_DEEPER_SLICE_CLOSURE_PASS owned=128 constants=56020 axioms=[Quot.sound, Classical.choice, propext]

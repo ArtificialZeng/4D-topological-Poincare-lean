@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_interior_rank/dev/probe/B2SInteriorRankAudit.lean:17:23: error: Ambiguous term
+  Circle
+Possible interpretations:
+  _root_.Circle : Type
+  
+  ↑Poincare4D.B2S.Circle : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_interior_rank/dev/probe/B2SInteriorRankAudit.lean:41:15: error: Ambiguous term
+  mem_sdiff
+Possible interpretations:
+  Filter.mem_sdiff : ?m.417 ∈ ?m.415 \ ?m.416 ↔ ∀ t ∈ ?m.416, ?m.417 ⊆ t → t ∈ ?m.415
+  
+  Set.mem_sdiff : ∀ (x : ?m.414), x ∈ ?m.415 \ ?m.416 ↔ x ∈ ?m.415 ∧ x ∉ ?m.416
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_interior_rank/dev/probe/B2SInteriorRankAudit.lean:41:4: error: `simp` made no progress
+EXACT_TYPE_PASS Poincare4D.B2S.exists_euclidean_rank_disk_with_protected_annulus
+OWNED_PASS _private.B2SInteriorRank.0.Poincare4D.B2S.exists_open_injOn_of_euclidean_rank private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SInteriorRank.0.Poincare4D.B2S.exists_closed_annulus_subset._simp_1_2 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_euclidean_rank_disk_with_protected_annulus._simp_1_1 private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SInteriorRank.0.Poincare4D.B2S.exists_open_injOn_of_circle private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_euclidean_rank_disk_with_protected_annulus private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SInteriorRank.0.Poincare4D.B2S.exists_closed_annulus_subset._simp_1_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SInteriorRank.0.Poincare4D.B2S.exists_closed_annulus_subset private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+SUPPLIER_PASS B2SLocalStatements proofDependency=true [Poincare4D.B2S.DiskInput,
+ Poincare4D.B2S.DiskInput.boundary_embedding,
+ Poincare4D.B2S.DiskInput.closed,
+ Poincare4D.B2S.DiskInput.open_V]
+SUPPLIER_PASS B2SLocalStatements proofDependency=false [Poincare4D.B2S.B2S5Disk]
+SUPPLIER_PASS B2SDiskReparam proofDependency=false [Poincare4D.B2S.EuclideanNormalDisk,
+ Poincare4D.B2S.EuclideanNormalFillingInput]
+SUPPLIER_PASS CompactImmersionStability proofDependency=true [Poincare4D.ManifoldRelativeImmersion.euclidean_repair_preserving_compact]
+SUPPLIER_PASS Mathlib.Analysis.Normed.Module.ContinuousInverse proofDependency=true [ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional]
+SUPPLIER_PASS Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff proofDependency=true [ContDiffAt.toOpenPartialHomeomorph,
+ ContDiffAt.mem_toOpenPartialHomeomorph_source]
+SUPPLIER_PASS Mathlib.Topology.Compactness.Compact proofDependency=true [generalized_tube_lemma]
+SUPPLIER_PASS Mathlib.Topology.MetricSpace.Thickening proofDependency=true [IsCompact.exists_thickening_subset_open]
+SUPPLIER_PASS Mathlib.Geometry.Manifold.MFDeriv.NormedSpace proofDependency=true [mfderiv_eq_fderiv]
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num, Lean.Name.str, Lean.Name.anonymous, Nat.repr, List.attachWith, Array.foldlM]
+CLOSURE_PASS owned=7 constants=49274 axioms=[Quot.sound, Classical.choice, propext]
+
+exit=1 killed=None peak_rss_kb=4759712 secs=16 run=004-B2SInteriorRankAudit

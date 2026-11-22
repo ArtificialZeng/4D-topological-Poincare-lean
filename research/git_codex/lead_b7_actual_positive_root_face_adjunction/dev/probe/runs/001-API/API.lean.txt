@@ -1,0 +1,33 @@
+import ActualLocalCylinder
+import B7ActualSingleLongitudeQuotient
+
+open Set Metric Topology DifferentialGeometry.Topology
+open Poincare4D
+#check Continuous.homeoOfEquivCompactToT2
+#check Continuous.homeoOfBijective
+#check Homeomorph.ofContinuous
+#check Homeomorph.subtype
+#check continuous_adjunctionDesc
+#check adjunctionDesc
+#check adjunctionDesc_cell
+#check adjunctionDesc_lower
+#check continuous_adjunctionMk
+#check adjunctionMk_surjective
+#check isQuotientMap_adjunctionMk
+#check adjunction_cell_eq_lower_iff
+#check GlobalSelfPlumbing.realization_rightOuter
+#check KinkyPlumbing.closedRealization_outerSolidTorus
+#check BlockSpineConstruction.localBoundary_iff_rim
+#check BlockSpineConstruction.positive_eq_model
+#check FiniteKinkBoundary.localBoundary_iff
+#check FiniteKinkBoundary.localPorts_mem_boundary_iff
+#check FiniteKinkPlumbing.port_coherence
+#check FiniteKinkPlumbing.isClosedEmbedding_localInclusion
+#check B7Roof.rootBlock_embedding
+#check norm_smul
+#check inv_smul_smul₀
+#check smul_inv_smul₀
+#check Continuous.div
+#check Continuous.inv₀
+#check map_smul
+#check continuous_sum_dom

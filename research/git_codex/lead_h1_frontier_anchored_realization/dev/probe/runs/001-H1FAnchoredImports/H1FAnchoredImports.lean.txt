@@ -1,0 +1,6 @@
+import H1FNonContainment
+open Poincare4D Poincare4D.OriginalCountableMorseDecomposition
+#check @OriginalRealization.original_exhaustion
+#check @H1.Handle.H1F.InitialExhaustionMeetsSides
+#check @H1.Handle.H1F.stagesMeetFrontier_of_sideSublevelAnchors
+#check @CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data

@@ -1,0 +1,46 @@
+markedTorusHomeo_center D a : (markedTorusHomeo a) (centerParameter (↑(seam Q a)).count) = markedAnchor D a
+normalTorusMotion_coordinates
+  a : ∀ (u : ↑I) (p : MarkParams Q a),
+  (normalTorusMotion a) (u, (markedTorusHomeo a) p) = (markedTorusHomeo a) (p.1, shrinkNormal u p.2)
+normalTorusMotion_anchor D a : ∀ (u : ↑I), (normalTorusMotion a) (u, markedAnchor D a) = markedAnchor D a
+childCoreDisk_boundary D
+  a : ∀ (z : ↑(MarkCircle Q a)), (childCoreDisk a) ((circleInChildDisk a) z) = (zeroLongitude D a) z
+childTorusNull D
+  a : (childTorusIn D a).HomotopyRel (ContinuousMap.const (↑(torus Q a)) ((childTorusIn D a) (markedAnchor D a)))
+  {markedAnchor D a}
+rightTorusPi1_eq_one D
+  a : ∀ (p : Path (markedAnchor D a) (markedAnchor D a)),
+  ((childRetraction D a).pi1Equiv ((rightTorusLeg D a) (markedAnchor D a)))
+      ((FundamentalGroup.map (rightTorusLeg D a) (markedAnchor D a)) (FundamentalGroup.fromPath ⟦p⟧)) =
+    1
+stepRightArrow_eq_one D F a
+  ha : ∀ (g : FundamentalGroup (StepOverlap D F a) (stepOverlapBase D F a)),
+  (GrpCat.Hom.hom (stepRightArrow D F a)) g = 1
+actualStepQuotientEquiv D F a ha : StepGroup D F a ≃* StepWords D F a
+actualStepLeftProjection_left D F a
+  ha : ∀ (x : StepLeftGroup D F a),
+  (actualStepLeftProjection D F a ha) ((GrpCat.Hom.hom (stepLeftAmbient D F a)) x) =
+    (QuotientGroup.mk' (Subgroup.normalClosure (range ⇑(GrpCat.Hom.hom (stepLeftArrow D F a))))) x
+actualStepLeftProjection_right D F a
+  ha : ∀ (x : StepRightGroup D F a),
+  (actualStepLeftProjection D F a ha) ((GrpCat.Hom.hom (stepRightAmbient D F a)) x) = 1
+actualStepQuotient_left D F a
+  ha : ∀ (x : StepLeftGroup D F a),
+  (actualStepQuotientEquiv D F a ha) ((GrpCat.Hom.hom (stepLeftAmbient D F a)) x) =
+    (leftQuotientWord (GrpCat.Hom.hom (stepLeftArrow D F a))) x
+actualStepQuotient_right D F a
+  ha : ∀ (x : StepRightGroup D F a),
+  (actualStepQuotientEquiv D F a ha) ((GrpCat.Hom.hom (stepRightAmbient D F a)) x) =
+    (rightQuotientWord (GrpCat.Hom.hom (stepLeftArrow D F a)) (actualChildFactor D F a)) x
+Poincare4D.B7RoofCover.wordsToOriginal_right {Q : LevelTree} (K : B7UpperAccess.Input Q) (E : Radii (fromUpperInput K))
+  (F : Set (PortIndex Q 0)) (a : PortIndex Q 0) (ha : a ∉ F) (x : StepRightGroup E F a) :
+  (wordsToOriginal K E F a ha)
+      ((rightQuotientWord (GrpCat.Hom.hom (stepLeftArrow E F a)) (actualChildFactor E F a)) x) =
+    (ambientToJointPi1 K E F a).symm
+      ((FundamentalGroup.map (subsetMap ⋯) (stepAnchor E F a)) ((GrpCat.Hom.hom (stepRightAmbient E F a)) x))
+B7_ACTUAL_CHILD_TORUS_AUDIT_PASS owned=160 closure=87804 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7RoofCover.childTorusNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.rightTorusPi1_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.stepRightArrow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.actualStepQuotientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.wordsToOriginal_right' depends on axioms: [propext, Classical.choice, Quot.sound]

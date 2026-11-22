@@ -1,0 +1,53 @@
+preimage_U s k : quotient s ⁻¹' U s k = Sum.inl '' {c | UCell k c} ∪ range Sum.inr
+preimage_V s k : quotient s ⁻¹' V s k = Sum.inl '' {c | VCell k c}
+isOpen_U s k : IsOpen (U s k)
+isOpen_V s k : IsOpen (V s k)
+cover s k : U s k ∪ V s k = univ
+VRead s k : TorusPhases × ↑middle ≃ₜ ↑(V s k)
+overlapRead s k false : RimPort × ↑(overlapBand false) ≃ₜ ↑(overlapPiece s k false)
+overlapRead s k true : RimPort × ↑(overlapBand true) ≃ₜ ↑(overlapPiece s k true)
+B7PositiveFaceCover.overlap_pathComponent s k
+  e : ∀ (x : RimPort × ↑(overlapBand e)), pathComponent (overlapIntoW s k e x) = overlapPieceIn s k e
+nativeRimPort_original : rimPortToTorus nativeRimPort = GlobalPlumbingBoundaryLoop.markedPort
+object_ne s k : object s k false ≠ object s k true
+UMotion s k : C(↑I × ↑(U s k), ↑(U s k))
+VMotion s k : C(↑I × ↑(V s k), ↑(V s k))
+UMotion_zero s k : ∀ (x : ↑(U s k)), (UMotion s k) (0, x) = x
+VMotion_zero s k : ∀ (x : ↑(V s k)), (VMotion s k) (0, x) = x
+UMotion_one s k : ∀ (x : ↑(U s k)), ↑((UMotion s k) (1, x)) ∈ UCore s k
+VMotion_one s k : ∀ (x : ↑(V s k)), ↑((VMotion s k) (1, x)) ∈ VCore s k
+UMotion_fixed s k : ∀ (u : ↑I) (x : ↑(U s k)), ↑x ∈ UCore s k → (UMotion s k) (u, x) = x
+VMotion_fixed s k : ∀ (u : ↑I) (x : ↑(V s k)), ↑x ∈ VCore s k → (VMotion s k) (u, x) = x
+push_one_overlap s k
+  e : ∀ (p : RimPort) (t : ↑(overlapBand e)),
+  push s k 1 ↑((overlapRead s k e) (p, t)) = outside s (attachOutside ⟨(k, e), p⟩)
+nativeOutsideWhisker k : Path (outsideEnd k false nativeRimPort) (outsideEnd k true nativeRimPort)
+nativeOutsideWhisker_normal k : ∀ (t : ↑I), ((nativeOutsideWhisker k) t).2 = nativeRimPort.2
+nativeUWhisker s k : Path (objectU s k false) (objectU s k true)
+nativeVWhisker s k : Path (objectV s k false) (objectV s k true)
+markedPushout s k : selectedGroupoidSquareIsPushoutStatement (marks s k) (U s k) (V s k)
+roofFullPushout Q j : fullGroupoidSquareIsPushoutStatement (roofU Q j) (roofV Q j)
+roofMarkedPushout Q j : selectedGroupoidSquareIsPushoutStatement (roofMarks Q j) (roofU Q j) (roofV Q j)
+roofMarks_eq Q j : roofMarks Q j = range (roofObject Q j)
+roof_endMark Q j
+  e : ∀ (p : RimPort) (t : ↑(overlapBand e)),
+  ↑((H Q) (push (sign Q) j 1 ↑((overlapRead (sign Q) j e) (p, t)))) =
+    (rootBlock Q)
+      (FiniteKinkPlumbing.outsideInclusion (sign Q) (FiniteKinkPorts.outsidePort ⟨(j, e), rimPortToTorus p⟩))
+roof_preimage_U Q j : ⇑(H Q) ∘ quotient (sign Q) ⁻¹' roofU Q j = Sum.inl '' {c | UCell j c} ∪ range Sum.inr
+roof_preimage_V Q j : ⇑(H Q) ∘ quotient (sign Q) ⁻¹' roofV Q j = Sum.inl '' {c | VCell j c}
+roofOverlap_pathComponent Q
+  j : ∀ (e : Bool) (p : RimPort × ↑(overlapBand e)),
+  pathComponent ((roofWHomeo Q j) (overlapIntoW (sign Q) j e p)) = Subtype.val ⁻¹' roofOverlapPiece Q j e
+roofUMotion_one Q j : ∀ (x : ↑(roofU Q j)), ↑((roofUMotion Q j) (1, x)) ∈ roofUCore Q j
+roofVMotion_one Q j : ∀ (x : ↑(roofV Q j)), ↑((roofVMotion Q j) (1, x)) ∈ roofVCore Q j
+roofNativeUWhisker Q j : Path ((roofUHomeo Q j) (objectU (sign Q) j false)) ((roofUHomeo Q j) (objectU (sign Q) j true))
+B7_POSITIVE_FACE_COVER_AUDIT_PASS owned=291 closure=82038 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7PositiveFaceCover.overlap_pathComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveFaceCover.push_one_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveFaceCover.outsideBase_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveFaceCover.nativeUWhisker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveFaceCover.roofFullPushout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveFaceCover.roofMarkedPushout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=0 secs=42 run=019-AuditB7PositiveFaceCover

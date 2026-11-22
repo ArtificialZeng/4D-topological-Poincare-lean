@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7ActualChildTorusNull.lean:45:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FundamentalGroup.map ?f ?x) (FundamentalGroup.fromPath ⟦?γ⟧)
+in the target expression
+  (FundamentalGroup.map f b) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1
+
+Y Z : Type
+inst✝¹ : TopologicalSpace Y
+inst✝ : TopologicalSpace Z
+f : C(Y, Z)
+b : Y
+H : f.HomotopyRel (ContinuousMap.const Y (f b)) {b}
+g : FundamentalGroup Y b
+p : Path b b
+hp : Path.Homotopic.Quotient.mk p = g.toPath
+⊢ (FundamentalGroup.map f b) (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_actual_child_torus_null/dev/probe/B7ActualChildTorusNull.lean:194:4: error: Application type mismatch: The argument
+  Path.Homotopic.pathCast (basedNull_mapPath (childTorusNull D a) p) e e
+has type
+  ((p.map ⋯).cast e e).Homotopic ((Path.refl ((childTorusIn D a) (markedAnchor D a))).cast e e)
+but is expected to have type
+  ((p.map ⋯).cast ⋯ ⋯).Homotopic
+    (Path.refl (((childRetraction D a).retract.comp (rightTorusLeg D a)) (markedAnchor D a)))
+in the application
+  fromPath_eq_one_of_homotopic_refl (Path.Homotopic.pathCast (basedNull_mapPath (childTorusNull D a) p) e e)
+
+exit=1 killed=None peak_rss_kb=0 secs=29 run=003-B7ActualChildTorusNull

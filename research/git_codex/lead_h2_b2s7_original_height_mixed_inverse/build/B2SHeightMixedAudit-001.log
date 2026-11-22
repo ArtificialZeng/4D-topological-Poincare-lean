@@ -1,0 +1,63 @@
+OriginalCommonRegularTube.unit_rate B hx : dfV fiveModel S.f C.strip.V x = -1
+heightMixed_deriv_bijective B hx hγ hspan : Bijective ⇑(mfderiv% (heightMixed B) x)
+I.reads : EqOn (↑I.chart.toPartialEquiv) (heightMixed B) I.chart.source
+I.source_in_tube : I.chart.source ⊆ B.domain
+heightMixed_on_center B hs : heightMixed B (commonCenter B s) = (s, 0, 0)
+Poincare4D.B2S.exists_heightMixed_neighborhood {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(W U)} (hx : x ∈ B.domain)
+  (hγ : x ∈ range X.gamma) (hspan : transportedKernelSpan B x) :
+  ∃ I O K,
+    IsOpen O ∧
+      x ∈ O ∧
+        O ⊆ I.chart.source ∧
+          0 < K ∧
+            (∀ y ∈ O, commonCenter B (S.f y) ∈ O) ∧
+              ∀ y ∈ O, PerpControlled B K y ∧ ((heightMixed B y).2 = 0 ↔ y ∈ range X.gamma)
+Poincare4D.B2S.exists_uniform_perp_control {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {a b : ℝ} (hband : Icc a b ⊆ Ioo B.cp B.cq)
+  (hspan : ∀ s ∈ Icc a b, transportedKernelSpan B (commonCenter B s)) :
+  ∃ O K,
+    IsOpen O ∧
+      0 < K ∧
+        commonCenter B '' Icc a b ⊆ O ∧
+          O ⊆ B.domain ∧
+            (∀ y ∈ O, commonCenter B (S.f y) ∈ O) ∧
+              ∀ y ∈ O, PerpControlled B K y ∧ ((heightMixed B y).2 = 0 ↔ y ∈ range X.gamma)
+Poincare4D.B2S.exists_uniform_flow_patch {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {a b : ℝ} {O : Set ↑(W U)} (hO : IsOpen O)
+  (hcover : commonCenter B '' Icc a b ⊆ O) :
+  ∃ V,
+    IsOpen V ∧
+      X.gamma B.lower.sectionData.τ ∈ V ∧
+        IsCompact (closure V) ∧ closure V ⊆ B.V ∧ ∀ y ∈ closure V, ∀ s ∈ Icc a b, commonRegularMove C B.cp s y ∈ O
+common_potential_gap B hK hη hηK
+  hc : upperTransversePotential B.upper η x ≤
+  lowerTubePotential X B.lower.sectionData B.lower.tail η x - commonMixedNormSq B x / 2
+Poincare4D.B2S.exists_uniform_common_potential_gap {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {a b : ℝ} (hband : Icc a b ⊆ Ioo B.cp B.cq)
+  (hspan : ∀ s ∈ Icc a b, transportedKernelSpan B (commonCenter B s)) :
+  ∃ O V K η₀,
+    IsOpen O ∧
+      O ⊆ B.domain ∧
+        commonCenter B '' Icc a b ⊆ O ∧
+          IsOpen V ∧
+            X.gamma B.lower.sectionData.τ ∈ V ∧
+              IsCompact (closure V) ∧
+                closure V ⊆ B.V ∧
+                  (∀ y ∈ closure V, ∀ s ∈ Icc a b, commonRegularMove C B.cp s y ∈ O) ∧
+                    0 < K ∧
+                      0 < η₀ ∧
+                        (∀ x ∈ O, PerpControlled B K x) ∧
+                          ∀ η ∈ Ioc 0 η₀,
+                            ∀ x ∈ O,
+                              upperTransversePotential B.upper η x ≤
+                                  lowerTubePotential X B.lower.sectionData B.lower.tail η x -
+                                    commonMixedNormSq B x / 2 ∧
+                                (x ∉ range X.gamma →
+                                  upperTransversePotential B.upper η x <
+                                    lowerTubePotential X B.lower.sectionData B.lower.tail η x)
+B2S_HEIGHT_MIXED_AUDIT_PASS owned=59 closure=60990 axioms=[Quot.sound, Classical.choice, propext]

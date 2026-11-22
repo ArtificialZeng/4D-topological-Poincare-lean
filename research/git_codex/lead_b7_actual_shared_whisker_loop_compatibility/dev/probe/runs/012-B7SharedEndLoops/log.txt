@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_shared_whisker_loop_compatibility/dev/probe/B7SharedEndLoops.lean:75:2: error: Tactic `rfl` failed: The left-hand side
+  (forgetVertex (pL Q k false))
+    {
+      asHom :=
+        leftTrack Q k ((wL Q k).obj (pW Q k true)) ≫
+          (wL Q k).map f.asHom ≫ Groupoid.inv (leftTrack Q k ((wL Q k).obj (pW Q k true))) }
+is not definitionally equal to the right-hand side
+  (pull (roofNativeUWhisker Q k))
+    ((FundamentalGroup.map (interToLeft (roofU Q k) (roofV Q k)) (wMark Q k true)) ((forgetVertex (pW Q k true)) f))
+
+Q : LevelTree
+k : Kinks Q
+f : End (pW Q k true)
+h : leftTrack Q k (pL Q k true) = uArrow Q k
+⊢ (forgetVertex (pL Q k false))
+      {
+        asHom :=
+          leftTrack Q k ((wL Q k).obj (pW Q k true)) ≫
+            (wL Q k).map f.asHom ≫ Groupoid.inv (leftTrack Q k ((wL Q k).obj (pW Q k true))) } =
+    (pull (roofNativeUWhisker Q k))
+      ((FundamentalGroup.map (interToLeft (roofU Q k) (roofV Q k)) (wMark Q k true)) ((forgetVertex (pW Q k true)) f))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_shared_whisker_loop_compatibility/dev/probe/B7SharedEndLoops.lean:74:24: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalized, ← Groupoid.inv_eq_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=0 secs=62 run=012-B7SharedEndLoops

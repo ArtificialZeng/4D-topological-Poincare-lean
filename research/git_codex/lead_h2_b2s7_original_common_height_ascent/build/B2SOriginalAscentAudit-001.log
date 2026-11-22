@@ -1,0 +1,199 @@
+Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_derivatives {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) (η μ : ℝ)
+  (v : TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x) :
+  ((have this := (mfderiv% (B.pBranch η μ) x) v;
+      this) =
+      2 * inner ℝ (lowerMixedRead B x) ((mixedDifferential B x) v).1 -
+          2 * η * inner ℝ (B.pPerpRead x) ((mfderiv% B.pPerpRead x) v) +
+        μ *
+          have this := (mfderiv% B.pAxial x) v;
+          this) ∧
+    (have this := (mfderiv% (B.qBranch η μ) x) v;
+      this) =
+      2 * η * inner ℝ (B.qPerpRead x) ((mfderiv% B.qPerpRead x) v) -
+          2 * inner ℝ (upperMixedRead B x) ((mixedDifferential B x) v).2 +
+        μ *
+          have this := (mfderiv% B.qCalibrated x) v;
+          this
+Poincare4D.B2S.OriginalCommonCalibratedPatch.native_orbit_kernel {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room)
+  (hγ : x ∈ Set.range X.gamma) (v : TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x)
+  (hv : v ∈ oldHeightKernel S x) :
+  (mfderiv% B.pAxial x) v = 0 ∧
+    (mfderiv% B.qCalibrated x) v = 0 ∧
+      (((mixedDifferential B x) v).1 = 0 → (mfderiv% B.pPerpRead x) v = 0 → v = 0) ∧
+        (((mixedDifferential B x) v).2 = 0 → (mfderiv% B.qPerpRead x) v = 0 → v = 0)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent_of_mixed_injective {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A)
+  (hjoint :
+    ∀ s ∈ Set.Icc A.lo A.hi,
+      Set.InjOn ⇑(mixedDifferential B (ascentCenter B s)) ↑(oldHeightKernel S (ascentCenter B s))) :
+  R.CommonOldLevelAscent
+Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent_of_transported_kernel_span {P : Type}
+  [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A)
+  (hspan :
+    ∀ s ∈ Set.Icc A.lo A.hi,
+      ∀ w ∈ oldHeightKernel S (ascentCenter B s),
+        ∃ l ∈ oldHeightKernel S (ascentCenter B s),
+          ∃ r ∈ oldHeightKernel S (ascentCenter B s),
+            ((transportedMixedDifferential B (ascentCenter B s)) l).1 = 0 ∧
+              ((transportedMixedDifferential B (ascentCenter B s)) r).2 = 0 ∧ l + r = w) :
+  R.CommonOldLevelAscent
+Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) : R.CommonOldLevelAscent
+def Poincare4D.B2S.oldHeightKernel : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              MorseState D →
+                (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+                  Submodule ℝ (TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} S x =>
+  (↑(mfderiv% S.f x)).ker
+def Poincare4D.B2S.mixedDifferential : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    OriginalCommonRegularTube X →
+                      (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+                        TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x →L[ℝ] LowerMixed C × UpperMixed C :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B x =>
+  (mfderiv% (lowerMixedRead B) x).prod (mfderiv% (upperMixedRead B) x)
+def Poincare4D.B2S.OriginalCommonCalibratedPatch.OldLevelAscent : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    OriginalCommonRegularTube X → ↑(Poincare4D.Section10Skeleton.W U) → ℝ → ℝ → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B x η μ =>
+  ∃ v ∈ oldHeightKernel S x,
+    (mixedDifferential B x) v = (lowerMixedRead B x, -upperMixedRead B x) ∧
+      (0 <
+          have this := (mfderiv% (B.pBranch η μ) x) v;
+          this) ∧
+        0 <
+          have this := (mfderiv% (B.qBranch η μ) x) v;
+          this
+def Poincare4D.B2S.OriginalCommonCalibratedPatch.CommonOldLevelAscent : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      {A : OriginalCommonBlendCutoffs B} → OriginalCommonCalibratedPatch A → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} {A} R =>
+  ∃ η₀,
+    0 < η₀ ∧
+      ∀ η ∈ Set.Ioc 0 η₀,
+        ∃ r μ₀,
+          0 < r ∧
+            0 < μ₀ ∧
+              ∀ μ ∈ Set.Ioc 0 μ₀,
+                ∀ x ∈ R.room,
+                  S.f x ∈ Set.Icc A.lo A.hi →
+                    ‖B.pRead x - B.pRead (ascentCenter B (S.f x))‖ ≤ r → x ∉ Set.range X.gamma → OldLevelAscent B x η μ
+DifferentialGeometry.Topology.CrossField.exists_reflection_ascent.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Ea : Type u_2} {Eb : Type u_3} {F : Type u_4}
+  {G : Type u_5} [NormedAddCommGroup Ea] [InnerProductSpace ℝ Ea] [FiniteDimensional ℝ Ea] [NormedAddCommGroup Eb]
+  [InnerProductSpace ℝ Eb] [FiniteDimensional ℝ Eb] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F] [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G] {N : E → ℝ}
+  {a : E → Ea} {b : E → Eb} {g : E → F} {h : E → G} {A₁ A₂ : E → ℝ} {σ : ℝ → E} {s₁ s₂ : ℝ} {W : Set E} (hW : IsOpen W)
+  (hσc : ContinuousOn σ (Set.Icc s₁ s₂)) (hσW : ∀ s ∈ Set.Icc s₁ s₂, σ s ∈ W)
+  (hdim : Module.finrank ℝ E = 1 + Module.finrank ℝ Ea + Module.finrank ℝ Eb) (hN : ContDiffOn ℝ 2 N W)
+  (ha : ContDiffOn ℝ 2 a W) (hb : ContDiffOn ℝ 2 b W) (hg : ContDiffOn ℝ 2 g W) (hh : ContDiffOn ℝ 2 h W)
+  (hA₁ : ContDiffOn ℝ 2 A₁ W) (hA₂ : ContDiffOn ℝ 2 A₂ W)
+  (hσ : ∀ s ∈ Set.Icc s₁ s₂, N (σ s) = s ∧ a (σ s) = 0 ∧ b (σ s) = 0 ∧ g (σ s) = 0 ∧ h (σ s) = 0)
+  (hΦ :
+    ∀ s ∈ Set.Icc s₁ s₂,
+      ∀ (w : E), (fderiv ℝ N (σ s)) w = 0 → (fderiv ℝ a (σ s)) w = 0 → (fderiv ℝ b (σ s)) w = 0 → w = 0)
+  (hgi :
+    ∀ s ∈ Set.Icc s₁ s₂,
+      ∀ (w : E), (fderiv ℝ N (σ s)) w = 0 → (fderiv ℝ a (σ s)) w = 0 → (fderiv ℝ g (σ s)) w = 0 → w = 0)
+  (hhi :
+    ∀ s ∈ Set.Icc s₁ s₂,
+      ∀ (w : E), (fderiv ℝ N (σ s)) w = 0 → (fderiv ℝ b (σ s)) w = 0 → (fderiv ℝ h (σ s)) w = 0 → w = 0)
+  (hA :
+    ∀ s ∈ Set.Icc s₁ s₂, ∀ (w : E), (fderiv ℝ N (σ s)) w = 0 → (fderiv ℝ A₁ (σ s)) w = 0 ∧ (fderiv ℝ A₂ (σ s)) w = 0) :
+  ∃ η₀,
+    0 < η₀ ∧
+      ∀ η ∈ Set.Ioc 0 η₀,
+        ∃ r μ₀,
+          0 < r ∧
+            0 < μ₀ ∧
+              ∀ μ ∈ Set.Ioc 0 μ₀,
+                ∀ (y : E),
+                  N y ∈ Set.Icc s₁ s₂ →
+                    ‖y - σ (N y)‖ ≤ r →
+                      a y ≠ 0 ∨ b y ≠ 0 →
+                        ∃ w,
+                          (fderiv ℝ N y) w = 0 ∧
+                            (fderiv ℝ a y) w = a y ∧
+                              (fderiv ℝ b y) w = -b y ∧
+                                0 < (fderiv ℝ (fun z => ‖a z‖ ^ 2 - η * ‖g z‖ ^ 2 + μ * A₁ z) y) w ∧
+                                  0 < (fderiv ℝ (fun z => η * ‖h z‖ ^ 2 - ‖b z‖ ^ 2 + μ * A₂ z) y) w
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.NativePair B2SData
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OneCrossing B2SStatements
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonRegularTube B2SCommonRegularTarget
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonCalibratedPatch B2SCommonCalibratedRoom
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.pBranch B2SCommonCalibratedAxis
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.qBranch B2SCommonCalibratedAxis
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.oldHeightKernel B2SOriginalMixedTarget
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.mixedDifferential B2SOriginalMixedTarget
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.transportedMixedDifferential B2SOriginalMixedTarget
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.mixed_injective_of_transported_kernel_span B2SOriginalMixedSpan
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.actual_mixed_injective_on_heightKernel B2SOriginalMixedActualSpan
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.lowerExtended_coord_on_crossing B2SProfileLowerAxis
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.upperTube_coord_on_crossing B2SProfileUpperPotential
+ORIGINAL_ASCENT_IMPORT Poincare4D.B2S.qHeightProfile B2SOriginalUpperProfile
+ORIGINAL_ASCENT_IMPORT DifferentialGeometry.Topology.CrossField.exists_reflection_ascent B2SReferenceTransverseAscent
+ORIGINAL_ASCENT_IMPORT DifferentialGeometry.Topology.CrossField.exists_transverse_bound B2SReferenceTransverseAscent
+ORIGINAL_ASCENT_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_derivatives 3
+ORIGINAL_ASCENT_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.native_orbit_kernel 4
+ORIGINAL_ASCENT_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent_of_mixed_injective 6
+ORIGINAL_ASCENT_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent_of_transported_kernel_span 1
+ORIGINAL_ASCENT_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.common_oldLevel_ascent 2
+ORIGINAL_ASCENT_OWNED B2SReferenceTransverseAscent 21
+ORIGINAL_ASCENT_OWNED B2SOriginalAscentRates 25
+ORIGINAL_ASCENT_OWNED B2SOriginalAscentKernel 6
+ORIGINAL_ASCENT_OWNED B2SOriginalCommonHeightAscent 11
+ORIGINAL_ASCENT_EXACT_TYPES_AND_BINDINGS_PASS
+ORIGINAL_ASCENT_AUDIT_PASS owned=63 closure=61236 axioms=[Quot.sound, Classical.choice, propext]

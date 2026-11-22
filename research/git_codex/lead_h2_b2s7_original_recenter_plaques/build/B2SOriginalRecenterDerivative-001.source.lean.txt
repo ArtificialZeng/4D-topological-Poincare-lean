@@ -1,0 +1,127 @@
+import B2SOriginalRecenterTrajectories
+
+noncomputable section
+open Set Function Filter Topology TopologicalSpace Metric
+open scoped Manifold ContDiff Classical
+
+namespace Poincare4D.B2S
+
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.GradientLikeStrip
+open NativeRelativeCriticalSwap LowerModel
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+
+omit [T2Space P] in
+theorem original_native_fixed_flow_smooth (C : NativePair S) (t : ℝ) :
+    ContMDiff nativeModel nativeModel ∞ (C.flow.flow t) :=
+  C.flow.native_smooth.comp (contMDiff_const.prodMk contMDiff_id)
+
+omit [T2Space P] in
+theorem original_height_native_field (C : NativePair S) (x : W U) :
+    (mfderiv nativeModel 𝓘(ℝ,ℝ) S.f x) (toNativeField C.strip.V x) =
+      dfV fiveModel S.f C.strip.V x := by
+  have h : mfderiv fiveModel 𝓘(ℝ,ℝ) S.f x =
+      (mfderiv nativeModel 𝓘(ℝ,ℝ) S.f x).comp
+        (mfderiv fiveModel nativeModel (modelChange U).symm x) :=
+    mfderiv_comp x (S.smooth.mdifferentiableAt (by simp))
+      (((modelChange U).symm.contMDiff x).mdifferentiableAt (by simp))
+  exact (DFunLike.congr_fun h (C.strip.V x)).symm
+
+omit [T2Space P] in
+theorem original_native_fixed_flow_derivative_injective (C : NativePair S) (t : ℝ) (x : W U) :
+    Injective (mfderiv nativeModel nativeModel (C.flow.flow t) x) := by
+  have hl : C.flow.flow (-t) ∘ C.flow.flow t = id := funext fun z => C.flow.flow_neg_flow z t
+  have hd := mfderiv_comp x
+    ((original_native_fixed_flow_smooth C (-t)).mdifferentiableAt (by simp) (x := C.flow.flow t x))
+    ((original_native_fixed_flow_smooth C t).mdifferentiableAt (by simp) (x := x))
+  rw [hl, mfderiv_id] at hd
+  intro a b hab
+  have ha := DFunLike.congr_fun hd a
+  have hb := DFunLike.congr_fun hd b
+  exact ha.trans ((congrArg (mfderiv nativeModel nativeModel (C.flow.flow (-t)) (C.flow.flow t x)) hab).trans hb.symm)
+
+omit [T2Space P] in
+theorem original_native_fixed_flow_derivative_surjective (C : NativePair S) (t : ℝ) (x : W U) :
+    Surjective (mfderiv nativeModel nativeModel (C.flow.flow t) x) := by
+  have hl : C.flow.flow t ∘ C.flow.flow (-t) = id := funext fun z => C.flow.flow_flow_neg z t
+  have hd := mfderiv_comp (C.flow.flow t x)
+    ((original_native_fixed_flow_smooth C t).mdifferentiableAt (by simp)
+      (x := C.flow.flow (-t) (C.flow.flow t x)))
+    ((original_native_fixed_flow_smooth C (-t)).mdifferentiableAt (by simp) (x := C.flow.flow t x))
+  rw [hl, mfderiv_id, C.flow.flow_neg_flow] at hd
+  intro a
+  exact ⟨mfderiv nativeModel nativeModel (C.flow.flow (-t)) (C.flow.flow t x) a,
+    (DFunLike.congr_fun hd a).symm⟩
+
+omit [T2Space P] in
+theorem original_native_fixed_flow_derivative_field (C : NativePair S) (t : ℝ) (x : W U) :
+    (mfderiv nativeModel nativeModel (C.flow.flow t) x) (toNativeField C.strip.V x) =
+      toNativeField C.strip.V (C.flow.flow t x) := by
+  have hEq : C.flow.flow t ∘ (fun r => C.flow.flow r x) =
+      (fun r => C.flow.flow r (C.flow.flow t x)) := by
+    funext r
+    simp only [Function.comp_apply, C.flow.add, add_comm r t]
+  have hx := (C.flow.native_integral x 0).mfderiv
+  have hy := (C.flow.native_integral (C.flow.flow t x) 0).mfderiv
+  have hc := mfderiv_comp (0 : ℝ)
+    ((original_native_fixed_flow_smooth C t).mdifferentiableAt (by simp) (x := C.flow.flow 0 x))
+    (C.flow.native_integral x 0).mdifferentiableAt
+  rw [hEq, hx, hy, C.flow.flow_zero, C.flow.flow_zero] at hc
+  simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.one_apply, one_smul] using (DFunLike.congr_fun hc (1 : ℝ)).symm
+
+omit [T2Space P] in
+theorem original_projection_native_smooth (C : NativePair S) (s : ℝ) :
+    ContMDiff nativeModel nativeModel ∞ (C.flow.π s) :=
+  C.flow.native_smooth.comp ((S.smooth.sub contMDiff_const).prodMk contMDiff_id)
+
+omit [T2Space P] in
+theorem original_projection_native_derivative (C : NativePair S) {s : ℝ} {y : W U}
+    (hy : S.f y = s) (w : TangentSpace nativeModel y) :
+    mfderiv nativeModel nativeModel (C.flow.π s) y w =
+      w + (mfderiv nativeModel 𝓘(ℝ,ℝ) S.f y w) • toNativeField C.strip.V y := by
+  let h : W U → ℝ := fun x => S.f x - s
+  let F : ℝ × W U → W U := fun z => C.flow.flow z.1 z.2
+  have hh : MDifferentiableAt nativeModel 𝓘(ℝ,ℝ) h y :=
+    (S.smooth.sub contMDiff_const).mdifferentiableAt (by simp)
+  have hF : MDifferentiableAt (𝓘(ℝ,ℝ).prod nativeModel) nativeModel F (0, y) :=
+    C.flow.native_smooth.mdifferentiableAt (by simp)
+  have hPair : (h y, id y) = ((0 : ℝ), y) := by simp [h, hy]
+  have hDiff :
+      mfderiv nativeModel nativeModel (C.flow.π s) y =
+        (mfderiv (𝓘(ℝ,ℝ).prod nativeModel) nativeModel F (0, y)).comp
+          ((mfderiv nativeModel 𝓘(ℝ,ℝ) S.f y).prod
+            (ContinuousLinearMap.id ℝ (TangentSpace nativeModel y))) := by
+    change mfderiv nativeModel nativeModel (F ∘ fun x => (h x, id x)) y = _
+    rw [mfderiv_comp_of_eq hF (hh.prodMk mdifferentiableAt_id) hPair,
+      hh.mfderiv_prod mdifferentiableAt_id, mfderiv_id]
+    change _ = (mfderiv (𝓘(ℝ,ℝ).prod nativeModel) nativeModel F (0, y)).comp _
+    unfold h
+    rw [mfderiv_sub (S.smooth.mdifferentiableAt (by simp)) mdifferentiableAt_const, mfderiv_const, sub_zero]
+  have hf0 : (fun z : W U => F (0, z)) = id := funext C.flow.flow_zero
+  have htime := (C.flow.native_integral y 0).mfderiv
+  have hv := DFunLike.congr_fun hDiff w
+  rw [ContinuousLinearMap.comp_apply, ← hv]
+  have he := mfderiv_prod_eq_add_apply
+    (v := ((mfderiv nativeModel 𝓘(ℝ,ℝ) S.f y w), w)) hF
+  change mfderiv (𝓘(ℝ,ℝ).prod nativeModel) nativeModel F (0, y)
+      ((mfderiv nativeModel 𝓘(ℝ,ℝ) S.f y w), w) =
+      mfderiv 𝓘(ℝ,ℝ) nativeModel (fun r => C.flow.flow r y) 0
+        (mfderiv nativeModel 𝓘(ℝ,ℝ) S.f y w) +
+      mfderiv nativeModel nativeModel (fun z => F (0, z)) y w at he
+  rw [hf0, mfderiv_id, htime, C.flow.flow_zero] at he
+  simpa only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.id_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, add_comm] using he
+
+end Poincare4D.B2S

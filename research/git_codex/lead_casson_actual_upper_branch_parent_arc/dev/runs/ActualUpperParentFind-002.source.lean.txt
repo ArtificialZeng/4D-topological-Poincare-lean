@@ -1,0 +1,18 @@
+import ActualUpperFirstChildComplex
+import ActualExplicitSeamAtlas
+open Set Topology Filter
+#check t2_separation
+#check isOpen_iInter_of_finite
+#check Set.disjoint_left
+#check continuousOn_iff_continuous_restrict
+#check Metric.isOpen_iff
+#check Metric.mem_ball
+#check Subtype.dist_eq
+#check Real.dist_eq
+#check ContinuousMap.comp
+#check Set.mem_iInter
+#check Continuous.codRestrict
+example {A X : Type} [Finite A] [TopologicalSpace X] [T2Space X]
+    (f : A → X) (hf : Function.Injective f) :
+    ∃ U : A → Set X, (∀ a, U a ∈ 𝓝 (f a)) ∧ Pairwise (fun a b => Disjoint (U a) (U b)) := by
+  exact?

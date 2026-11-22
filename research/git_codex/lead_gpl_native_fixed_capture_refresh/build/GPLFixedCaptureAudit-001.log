@@ -1,0 +1,36 @@
+FIXED_CAPTURE_MODULE GPLFixedCaptureStatements OWNED 87
+FIXED_CAPTURE_MODULE GPLFixedCapturePlan OWNED 19
+FIXED_CAPTURE_MODULE GPLFixedWindowRefresh OWNED 2
+FIXED_CAPTURE_MODULE GPLFixedCaptureSard OWNED 5
+FIXED_CAPTURE_MODULE GPLPreparedTileRefresh OWNED 8
+FIXED_CAPTURE_EXACT_TYPE Poincare4D.GPL.Global.fixedChartPlan_holds Poincare4D.GPL.Global.fixedChartPlanTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+FIXED_CAPTURE_EXACT_TYPE Poincare4D.GPL.Global.fixedWindowRefresh_holds Poincare4D.GPL.Global.fixedWindowRefreshTarget AXIOMS [propext,
+ Classical.choice,
+ Quot.sound]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.fixedChartPlan_holds [Poincare4D.GPL.Global.Geometry.compatible,
+ Poincare4D.GPL.Global.Geometry.compact_balls,
+ Poincare4D.GPL.Global.CommonCapture.ball_chart]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.fixedWindowRefresh_holds [Poincare4D.GPL.Global.MarkedWindowRefresh.point,
+ Poincare4D.GPL.Global.WindowCapture.covers,
+ Poincare4D.GPL.Global.WindowCapture.restricted,
+ Poincare4D.GPL.Global.SameWindowGeometry.first_pieces,
+ Poincare4D.GPL.Global.Problem.separated,
+ Poincare4D.GPL.Global.rechart_compact_piece,
+ Poincare4D.GPL.Global.transition_smooth_at,
+ Poincare4D.GPL.Global.extend_near_compact]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.FixedWindowCapture.exists_shared_sard [Poincare4D.GPL.exists_small_shared_cutoff]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.FixedWindowCapture.active_after_lift [Poincare4D.GPL.Global.FixedChartPlan.near_middle,
+ Poincare4D.GPL.Global.FixedWindowCapture.covers_near,
+ Poincare4D.GPL.Global.FixedWindowCapture.near_pair,
+ Poincare4D.GPL.Global.Piece.coordinates,
+ Poincare4D.GPL.Global.PastedFamily.marking]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.PreparedTile.refresh_one_common [Poincare4D.GPL.Global.refresh_firstPiece,
+ Poincare4D.GPL.Global.PreparedTile.native_of_preserves,
+ Poincare4D.GPL.Global.OneCommonMove.same_source,
+ Poincare4D.Thm51Rows34.R2.OrientedCharts.smooth_transition]
+FIXED_CAPTURE_USES Poincare4D.GPL.Global.fixedWindowRefresh_afterOneCommonMove [Poincare4D.GPL.Global.fixedWindowRefresh_holds,
+ Poincare4D.GPL.Global.MarkedWindowRefresh.ofRefreshed,
+ Poincare4D.GPL.Global.OneCommonMove.small]
+GPL_FIXED_CAPTURE_PASS OWNED 121 CLOSURE 49282 AXIOMS [propext, Quot.sound, Classical.choice]

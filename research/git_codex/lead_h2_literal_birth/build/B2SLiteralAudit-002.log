@@ -1,0 +1,32 @@
+Poincare4D.B2S.literal_supported_height (V : Set E5) (hV : IsOpen V) (h0 : 0 ∈ V) : Nonempty (LiteralSupportedHeight V)
+Poincare4D.B2S.LiteralSupportedHeight.toLocalBirth {V : Set E5} (D : LiteralSupportedHeight V) : LocalBirth V
+Poincare4D.B2S.literal_b2s4 : B2S4
+def Poincare4D.B2S.B2S4 : Prop :=
+∀ (V : Set E5), IsOpen V → 0 ∈ V → Nonempty (LocalBirth V)
+def Poincare4D.B2S.B2S6 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : TopologicalSpace.Opens P} → {Z : Section10Skeleton.RelTriad U} → BoundaryData Z → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {Z} D =>
+  B2S4 →
+    B2S5 →
+      B2S7 D →
+        Pi1Data Z →
+          ∀ (S : MorseState D),
+            Ordered S →
+              Allowed S {k | 1 ≤ k} →
+                ∃ T,
+                  Changes S T ∧
+                    Allowed T {k | 2 ≤ k} ∧
+                      countIndex T 3 = countIndex S 3 + countIndex S 1 ∧
+                        ∀ (k : ℕ), k ≠ 0 → k ≠ 1 → k ≠ 3 → countIndex T k = countIndex S k
+'Poincare4D.B2S.literal_supported_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.LiteralSupportedHeight.toLocalBirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.literal_b2s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LITERAL_MODULE B2SLiteralCutoffs OWNED 25
+LITERAL_MODULE B2SLiteralProduct OWNED 21
+LITERAL_MODULE B2SLiteralHeight OWNED 57
+LITERAL_MODULE B2SLiteralOrbit OWNED 28
+LITERAL_MODULE B2SLiteralLocalBirth OWNED 16
+LITERAL_ALL_OWNED_PASS MODULES 5 OWNED 147 CLOSURE 43555 AXIOMS [propext, Quot.sound, Classical.choice]

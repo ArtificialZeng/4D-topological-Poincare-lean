@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Verify the final build against the current proof source, objects, and audit."""
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+config = root / 'environment/environment.json'
+hash_of = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+modules = [
+    'B7SmoothProfile', 'B7SmoothBranch', 'B7SmoothInteriorTarget',
+    'B7SmoothInterior', 'B7SmoothChildConsumer', 'B7SmoothChildAudit',
+]
+for module in modules:
+    source = root / 'source' / (module + '.lean')
+    receipt = max((root / 'build').glob(module + '-*.json'))
+    r = json.loads(receipt.read_text())
+    assert r['module'] == module and r['exit_code'] == 0 and r['watchdog_kill'] is None, receipt
+    assert 0 < r['peak_rss_kb'] <= 8 * 1024 * 1024, receipt
+    elapsed = (datetime.fromisoformat(r['finished_at']) - datetime.fromisoformat(r['started_at'])).total_seconds()
+    assert elapsed <= 240 and '-DmaxHeartbeats=8000000' in r['command'], receipt
+    assert r['source_sha256'] == r['source_sha256_after'] == hash_of(source), source
+    assert r['source_snapshot_sha256'] == hash_of(Path(r['source_snapshot'])) == hash_of(source), receipt
+    assert r['environment_sha256'] == hash_of(config), config
+    assert r['olean_sha256'] == hash_of(root / 'objects' / (module + '.olean')), receipt
+    log = Path(r['log_path'])
+    assert r['log_sha256'] == hash_of(log), log
+    output = log.read_text()
+    assert 'error:' not in output and 'warning:' not in output, log
+    if module == 'B7SmoothChildAudit':
+        mark = next(line for line in output.splitlines() if 'B7_SMOOTH_CHILD_AUDIT_PASS' in line)
+        print(mark.rsplit('B7_SMOOTH_CHILD_AUDIT_PASS', 1)[1].strip())
+    print(f'{receipt.stem}: {elapsed:.2f} s, {r["peak_rss_kb"]:,} KiB, {r["source_sha256"]}')
