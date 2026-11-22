@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:20:4: error: Type mismatch: After simplification, term
+  M.product_room
+ has type
+  MapsTo (⇑M.localModel.marked.param) (closedBall 0 1 ×ˢ closedBall 0 2⁻¹) (whitneyDom 4 M.η)
+but is expected to have type
+  MapsTo (⇑M.localModel.marked.param) (Poincare4D.R11F.productDomain✝ 2⁻¹ 2⁻¹) (whitneyDom 4 M.η)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:72:16: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:73:17: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:70:26: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:70:19: error: unsolved goals
+x : ?m.221
+hx : ?m.224 x
+⊢ ?m.225 x hx
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:71:26: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:71:19: error: unsolved goals
+x : ?m.227
+hx : ?m.230 x
+⊢ ?m.231 x hx
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:75:10: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:74:24: error: unsolved goals
+z : ?m.241
+hz : ?m.244 z
+⊢ ?m.245 z hz
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:78:10: error(lean.unknownIdentifier): Unknown identifier `hf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:77:24: error: unsolved goals
+z : ?m.247
+hz : ?m.250 z
+⊢ ?m.251 z hz
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:44:75: error: unsolved goals
+case reads
+M : FittedAmbientModel
+hpos : 0 < 1 / 2
+T : RelativeProductAtlas (1 / 2) (1 / 2) M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD
+  modelA (whitneyPt 4 (-1)) (whitneyPt 4 1) :=
+  centeredAtlas M
+K : RelativePhaseRead (1 / 2) (1 / 2) M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD
+  modelA :=
+  phaseReadOfAtlas T hpos hpos
+E : AnnularCalibration hpos K.seamGauge K.outerGauge :=
+  { angle := ContinuousMap.const (↑(annulus (1 / 2))) 1, seam := ⋯, rim := ⋯ }
+P : ℂ × ℂ ≃ₜ Standard := M.localModel.marked.param
+V : MarkedReferenceCoordinates (1 / 2) (1 / 2) :=
+  { param := T.param, η := T.η, positive := ⋯, domain := ⋯, in_room := ⋯, normal := ⋯, disk_read := ⋯ }
+bands : Set Standard := {x | ‖(P.symm x).1‖ < 5 / 8} ∪ {x | 7 / 8 < ‖(P.symm x).1‖}
+hbands : IsOpen bands
+e : OpenPartialHomeomorph Standard Standard := (Homeomorph.refl Standard).toOpenPartialHomeomorph.restrOpen bands hbands
+heSource : e.source = bands
+him : ∀ (x : Standard), x ∈ T.adapted.chart.source
+hT : ∀ (x : Standard), ↑T.adapted.chart x = x
+f : OpenPartialHomeomorph Standard Standard
+hf : ∀ x ∈ f.source, ↑f x = x
+⊢ MarkedPatchReads V M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD modelA
+    (whitneyPt 4 (-1)) (whitneyPt 4 1) f
+
+M : FittedAmbientModel
+hpos : 0 < 1 / 2
+T : RelativeProductAtlas (1 / 2) (1 / 2) M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD
+  modelA (whitneyPt 4 (-1)) (whitneyPt 4 1) :=
+  centeredAtlas M
+K : RelativePhaseRead (1 / 2) (1 / 2) M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD
+  modelA :=
+  phaseReadOfAtlas T hpos hpos
+E : AnnularCalibration hpos K.seamGauge K.outerGauge :=
+  { angle := ContinuousMap.const (↑(annulus (1 / 2))) 1, seam := ⋯, rim := ⋯ }
+P : ℂ × ℂ ≃ₜ Standard := M.localModel.marked.param
+V : MarkedReferenceCoordinates (1 / 2) (1 / 2) :=
+  { param := T.param, η := T.η, positive := ⋯, domain := ⋯, in_room := ⋯, normal := ⋯, disk_read := ⋯ }
+bands : Set Standard := {x | ‖(P.symm x).1‖ < 5 / 8} ∪ {x | 7 / 8 < ‖(P.symm x).1‖}
+hbands : IsOpen bands
+e : OpenPartialHomeomorph Standard Standard := (Homeomorph.refl Standard).toOpenPartialHomeomorph.restrOpen bands hbands
+heSource : e.source = bands
+him : ∀ (x : Standard), x ∈ T.adapted.chart.source
+hT : ∀ (x : Standard), ↑T.adapted.chart x = x
+reads :
+  ∀ (f : OpenPartialHomeomorph Standard Standard),
+    (∀ x ∈ f.source, ↑f x = x) →
+      MarkedPatchReads V M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD modelA
+        (whitneyPt 4 (-1)) (whitneyPt 4 1) f
+⊢ ∃ M K E U,
+    ∃ (H : MarkedShadowLink U K ⋯ E),
+      ChartReadsCalibration K ⋯ E H.atlas ∧
+        ∃ p ∈ whitneyDom 4 U.reference.η,
+          (∀ (i : ℕ), p ∉ (U.charts.patch i).source) ∧ p ∈ (referenceShadowPatch U.reference K ⋯ E).source
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:31:0: error: internal exception #3
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FShadowBridgeModel.lean:80:2: error: unexpected token 'let'; expected command
+
+exit=1 killed=None peak_rss_kb=4978704 secs=104 run=023-R11FShadowBridgeModel

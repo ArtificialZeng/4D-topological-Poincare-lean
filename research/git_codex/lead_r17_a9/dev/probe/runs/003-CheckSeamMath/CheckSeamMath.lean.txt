@@ -1,0 +1,62 @@
+import Nov18SmoothStageClosed
+import SBA5R4Assembly
+import SmoothStageReduction
+import SSRimRounding
+import A9XGeometryResidues6
+
+noncomputable section
+set_option autoImplicit false
+open Poincare4D
+
+#check @ParentCollarLead.pcollA2CertifiedTargetR2_holds_nov18
+#check @SBA5.R4.parentCompatibilityTargetR4_holds
+#check @SBA5.R4.stageBase_of_A2certified_and_parentR4
+#check @SSRimRounding.roundedSeam
+#check @SmoothStageLead.smoothStageOf
+#check @SSLeafCrossing.crossingPatch
+#check @SmoothStageLead.AmbientPatch.diffeoOf
+
+example : BoundaryPeriodicLocal.epsilon true = -1 := by rfl
+example : BoundaryPeriodicLocal.phaseConstant true = 0 := by rfl
+example : BoundaryPeriodicLocal.epsilon false = 1 := by rfl
+example : BoundaryPeriodicLocal.phaseConstant false = Real.pi := by rfl
+example : GlobalSelfPlumbing.normalRadius = 1 / 8 := by rfl
+example : GlobalSelfPlumbing.portRadius = 1 / 4 := by rfl
+
+example (ℓ u : ℝ) (hu : u < 1) :
+    let D := 2 * (1 - u) * GlobalSelfPlumbing.normalRadius
+    let uζ := ℓ - ThreeStageSmoothAtlas.smoothGraph D ℓ
+    let ℓ' := (ℓ + ThreeStageSmoothAtlas.smoothGraph D ℓ) / 2
+    let τ' := (ℓ' - BoundaryPeriodicLocal.leftParameter true) /
+      (BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true) / 2
+    ThreeStageSmoothAtlas.collarReal true ((τ', ⟨uζ, 0⟩), D) =
+      ((u * GlobalSelfPlumbing.normalRadius) • (Circle.exp ℓ : ℂ),
+       (u * GlobalSelfPlumbing.normalRadius) • (Circle.exp ℓ : ℂ)) := by
+  intro D uζ ℓ' τ'
+  have hD : 0 < D := by
+    dsimp [D, GlobalSelfPlumbing.normalRadius]
+    linarith
+  have hw : BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true ≠ 0 :=
+    (sub_pos.mpr (A9X.generatorParameter_width true)).ne'
+  have hline : AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true)
+      (BoundaryPeriodicLocal.rightParameter true) (2 * τ') = ℓ' := by
+    rw [AffineMap.lineMap_apply_ring']
+    dsimp [τ']
+    field_simp [hw]
+    ring
+  have hsum : ℓ' + uζ / 2 = ℓ := by dsimp [ℓ', uζ]; ring
+  have hsg : (ThreeStageSmoothAtlas.smoothGraph D ℓ - ℓ' + uζ / 2) / 2 = 0 := by
+    dsimp [ℓ', uζ]; ring
+  have hphi : (ThreeStageSmoothAtlas.smoothGraph D ℓ + ℓ' + 3 * uζ / 2) / 2 = ℓ := by
+    dsimp [ℓ', uζ]; ring
+  have hrad : ThreeStageSmoothAtlas.collarRadius1 D 0 = u * GlobalSelfPlumbing.normalRadius := by
+    unfold ThreeStageSmoothAtlas.collarRadius1
+    rw [zero_pow (by norm_num), zero_add, Real.sqrt_sq hD.le]
+    dsimp [D, GlobalSelfPlumbing.normalRadius]; ring
+  have hrad2 : ThreeStageSmoothAtlas.collarRadius2 D 0 = u * GlobalSelfPlumbing.normalRadius := by
+    unfold ThreeStageSmoothAtlas.collarRadius2
+    rw [neg_zero, zero_pow (by norm_num), zero_add, Real.sqrt_sq hD.le]
+    dsimp [D, GlobalSelfPlumbing.normalRadius]; ring
+  unfold ThreeStageSmoothAtlas.collarReal ThreeStageSmoothAtlas.collarBase ThreeStageSmoothAtlas.collarAngle
+  simp only [ite_true, hline, hsum, hsg, hphi, BoundaryPeriodicLocal.epsilon,
+    BoundaryPeriodicLocal.phaseConstant, mul_zero, add_zero, neg_neg, one_mul, hrad, hrad2]

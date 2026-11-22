@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPShellJets.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.699 ?m.701)).symm ∘SL
+    fderivWithin ?m.691 ?m.699 ?m.700 ?m.701 ∘SL ↑(NormedSpace.fromTangentSpace ?m.701)
+in the target expression
+  fderivWithin ℝ (N.ρ ∘ f) (closedBall 0 1) z ≠ 0
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+B V : Set ↑(W U)
+Q : AdmittedDisk N B V ℂ
+s : ℝ
+hs : Q.r ≤ s
+hs₁ : s < 1
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+he : EqOn f Q.seed (shell ℂ s)
+z : ℂ
+hz : z ∈ shell ℂ s
+hSub : shell ℂ s ⊆ shell ℂ Q.r
+hU : UniqueDiffWithinAt ℝ (shell ℂ s) z
+hUa : UniqueMDiffAt[shell ℂ s] z
+hLeft : mfderiv[shell ℂ s] f z = mfderiv[closedBall 0 1] f z
+hRight : mfderiv[shell ℂ s] Q.seed z = mfderiv[shell ℂ Q.r] Q.seed z
+heD : mfderiv[shell ℂ s] f z = ↑(tangentSpaceCast nativeModel (Q.seed z) (f z)) ∘SL mfderiv[shell ℂ s] Q.seed z
+hl : N.ρ (f z) = N.c
+hEl : EqOn (N.ρ ∘ f) (N.ρ ∘ Q.seed) (shell ℂ s)
+hD :
+  mfderiv[shell ℂ s] (N.ρ ∘ f) z =
+    ↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((N.ρ ∘ Q.seed) z) ((N.ρ ∘ f) z)) ∘SL mfderiv[shell ℂ s] (N.ρ ∘ Q.seed) z
+hρL : mfderiv[shell ℂ s] (N.ρ ∘ f) z = mfderiv[closedBall 0 1] (N.ρ ∘ f) z
+hρR : mfderiv[shell ℂ s] (N.ρ ∘ Q.seed) z = mfderiv[shell ℂ Q.r] (N.ρ ∘ Q.seed) z
+⊢ fderivWithin ℝ (N.ρ ∘ f) (closedBall 0 1) z ≠ 0
+
+exit=1 killed=None peak_rss_kb=4024272 secs=30 run=210-DGPShellJets

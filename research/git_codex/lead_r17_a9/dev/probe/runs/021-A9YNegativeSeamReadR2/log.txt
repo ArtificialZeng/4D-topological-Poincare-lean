@@ -1,0 +1,1032 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:37:81: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 1
+r : ℝ := FiniteKinkPorts.outerRadius (childCount Q 1 a)
+hr : 0 < r
+⊢ FiniteKinkPorts.outerRadius (childCount Q 1 a) = r
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:57:68: error: Application type mismatch: The argument
+  h1
+has type
+  ContinuousAt (fun z => z * ↑(Circle.exp (-middleTheta))) (negativeMiddleAttachingSource a)
+but is expected to have type
+  ContinuousAt (HMul.hMul (negativeMiddleAttachingSource a)) ↑(Circle.exp (-middleTheta))
+in the application
+  ContinuousAt.comp (Complex.continuousAt_arg (middlePhaseLift_at_source a).left) h1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:109:72: error: Application type mismatch: The argument
+  y2
+has type
+  ↑(sphere 0 (FiniteKinkPorts.outerRadius n2))
+but is expected to have type
+  ↑(sphere 0 (FiniteKinkPorts.outerRadius (if a.snd = a.snd then n2 else childCount Q 1 ⟨a.fst, a.snd⟩)))
+in the application
+  Prod.mk y2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:116:84: error: Application type mismatch: The argument
+  y1
+has type
+  ↑(sphere 0 (FiniteKinkPorts.outerRadius n1))
+but is expected to have type
+  ↑(sphere 0 (FiniteKinkPorts.outerRadius (if a.snd = a.snd then n1 else ?m.458)))
+in the application
+  Prod.mk y1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:109:110: error: unsolved goals
+Q : LevelTree
+w : Vertex Q 2
+τ : ℝ
+z : Plane
+hz : z = FiniteKinkPorts.outerRadius (Q.kinkCount 2 w) • eArg τ
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+m : FiniteKinkPorts.OuterTorus s.count
+hm1 : m.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑τ
+hm2 : ↑m.2 = 0
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+hm2' : m.2 = GlobalPlumbingCore.normalZero
+hmark : m = (m.1, GlobalPlumbingCore.normalZero)
+hz_eq : z = ↑m.1
+hr : 0 < FiniteKinkPorts.outerRadius (childCount Q 1 a)
+hnorm : ‖z‖ = FiniteKinkPorts.outerRadius (childCount Q 1 a)
+x : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 1 a))) := ⟨z, ⋯⟩
+hcyl : ↑((actualExtendedCore Q a) z) = (extendedCoreCylinderStage Q a) (x, 1)
+n1 : ℕ
+y1 : ↑(sphere 0 (FiniteKinkPorts.outerRadius n1))
+hy : ↑y1 = ↑y1
+⊢ (ExplicitFiniteGeneratorTubes.tube (Q.sign 1 a.fst) a.snd)
+      ((FiniteOuterCoordinates.torusCoordinates n1 (ExplicitFiniteGeneratorTubes.radius (Q.sign 1 a.fst) a.snd) ⋯)
+        (y1, GlobalPlumbingCore.normalZero)) =
+    (ExplicitFiniteGeneratorTubes.tube (Q.sign 1 a.fst) a.snd)
+      ((FiniteOuterCoordinates.torusCoordinates (if a.snd = a.snd then n1 else childCount Q 1 ⟨a.fst, a.snd⟩)
+          (ExplicitFiniteGeneratorTubes.radius (Q.sign 1 a.fst) a.snd) ⋯)
+        (sorry (), GlobalPlumbingCore.normalZero))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:123:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) (fun x => s.count) a.snd)
+        (m.1, GlobalPlumbingCore.normalZero) =
+      (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) _a a.snd) (x, GlobalPlumbingCore.normalZero)
+Error: Application type mismatch: The argument
+  CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) _a a.snd
+has type
+  C(FiniteKinkPorts.OuterTorus (_a a.snd), FiniteKinkPlumbing.Space (Q.sign 1 a.fst))
+but is expected to have type
+  C(FiniteKinkPorts.OuterTorus (childCount Q 1 ⟨a.fst, a.snd⟩), FiniteKinkPlumbing.Space (Q.sign 1 a.fst))
+in the application
+  ⇑(CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) _a a.snd)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case e_6
+Q : LevelTree
+w : Vertex Q 2
+τ : ℝ
+z : Plane
+hz : z = FiniteKinkPorts.outerRadius (Q.kinkCount 2 w) • eArg τ
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+m : FiniteKinkPorts.OuterTorus s.count
+hm1 : m.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑τ
+hm2 : ↑m.2 = 0
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+hm2' : m.2 = GlobalPlumbingCore.normalZero
+hmark : m = (m.1, GlobalPlumbingCore.normalZero)
+hz_eq : z = ↑m.1
+hr : 0 < FiniteKinkPorts.outerRadius (childCount Q 1 a)
+hnorm : ‖z‖ = FiniteKinkPorts.outerRadius (childCount Q 1 a)
+x : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 1 a))) := ⟨z, ⋯⟩
+hcyl : ↑((actualExtendedCore Q a) z) = (extendedCoreCylinderStage Q a) (x, 1)
+hgen :
+  ∀ (n1 n2 : ℕ),
+    n1 = n2 →
+      ∀ (y1 : ↑(sphere 0 (FiniteKinkPorts.outerRadius n1))) (y2 : ↑(sphere 0 (FiniteKinkPorts.outerRadius n2))),
+        ↑y1 = ↑y2 →
+          (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) (fun x => n1) a.snd)
+              (y1, GlobalPlumbingCore.normalZero) =
+            (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst)
+                (fun k => if k = a.snd then n2 else childCount Q 1 ⟨a.fst, k⟩) a.snd)
+              (sorry, GlobalPlumbingCore.normalZero)
+hc_fn :
+  (fun k => if k = a.snd then childCount Q 1 a else childCount Q 1 ⟨a.fst, k⟩) = fun k => childCount Q 1 ⟨a.fst, k⟩
+⊢ (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) (fun x => s.count) a.snd)
+      (m.1, GlobalPlumbingCore.normalZero) =
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.fst) (fun k => childCount Q 1 ⟨a.fst, k⟩) a.snd)
+      (x, GlobalPlumbingCore.normalZero)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:219:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  (rightParameter true - leftParameter true) * ↑(generatorTimeAt true (Real.pi * 3 / 4) ⋯) + leftParameter true =
+    Real.pi * 3 / 4
+but is expected to have type
+  leftParameter true + ↑negativeMiddleTime * (rightParameter true - leftParameter true) = Real.pi * 3 / 4
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:221:23: error(lean.unknownIdentifier): Unknown identifier `smoothMax`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:223:38: error(lean.unknownIdentifier): Unknown identifier `smoothMax`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:230:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  smoothGraph (DFun z₀) (ℓFun z₀)
+in the target expression
+  3 * Real.pi / 4 - smoothGraph (DFun z₀) (3 * Real.pi / 4) = 0
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+⊢ 3 * Real.pi / 4 - smoothGraph (DFun z₀) (3 * Real.pi / 4) = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:234:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  smoothGraph (DFun z₀) (ℓFun z₀)
+in the target expression
+  ((3 * Real.pi / 4 + smoothGraph (DFun z₀) (3 * Real.pi / 4)) / 2 - leftParameter true) /
+        (rightParameter true - leftParameter true) /
+      2 =
+    negativeMiddlePhase
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+⊢ ((3 * Real.pi / 4 + smoothGraph (DFun z₀) (3 * Real.pi / 4)) / 2 - leftParameter true) /
+        (rightParameter true - leftParameter true) /
+      2 =
+    negativeMiddlePhase
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:239:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖z₀‖
+in the target expression
+  |((fun x => FiniteKinkPorts.outerRadius s.count) - fun a => ‖a‖) z₀| < ε
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+hτ'0 : τ'Fun z₀ = negativeMiddlePhase
+hτ1 : 1 / 16 < negativeMiddlePhase
+hτ2 : negativeMiddlePhase < 1 / 4
+⊢ |((fun x => FiniteKinkPorts.outerRadius s.count) - fun a => ‖a‖) z₀| < ε
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:242:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  middlePhaseLift z₀
+in the target expression
+  |(middlePhaseLift - fun x => negativeMiddlePhase) z₀| < 1 / 4
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+hτ'0 : τ'Fun z₀ = negativeMiddlePhase
+hτ1 : 1 / 16 < negativeMiddlePhase
+hτ2 : negativeMiddlePhase < 1 / 4
+hN1 : ∀ᶠ (z : Plane) in 𝓝 z₀, |r - ‖z‖| < ε
+⊢ |(middlePhaseLift - fun x => negativeMiddlePhase) z₀| < 1 / 4
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:249:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  τ'Fun z₀
+in the target expression
+  |(τ'Fun - fun x => negativeMiddlePhase) z₀| < 1 / 4
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+hτ'0 : τ'Fun z₀ = negativeMiddlePhase
+hτ1 : 1 / 16 < negativeMiddlePhase
+hτ2 : negativeMiddlePhase < 1 / 4
+hN1 : ∀ᶠ (z : Plane) in 𝓝 z₀, |r - ‖z‖| < ε
+hN2 : ∀ᶠ (z : Plane) in 𝓝 z₀, |middlePhaseLift z - negativeMiddlePhase| < 1 / 4
+hN3 : ∀ᶠ (z : Plane) in 𝓝 z₀, |DFun z| < min ε (Real.pi / 6)
+hN4 : ∀ᶠ (z : Plane) in 𝓝 z₀, |uζFun z| < s.delta
+⊢ |(τ'Fun - fun x => negativeMiddlePhase) z₀| < 1 / 4
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:275:88: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [q] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:280:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r
+in the target expression
+  z = FiniteKinkPorts.outerRadius (Q.kinkCount 2 w) • eArg (middlePhaseLift z)
+
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+hτ'0 : τ'Fun z₀ = negativeMiddlePhase
+hτ1 : 1 / 16 < negativeMiddlePhase
+hτ2 : negativeMiddlePhase < 1 / 4
+hN1 : ∀ᶠ (z : Plane) in 𝓝 z₀, |r - ‖z‖| < ε
+hN2 : ∀ᶠ (z : Plane) in 𝓝 z₀, |middlePhaseLift z - negativeMiddlePhase| < 1 / 4
+hN3 : ∀ᶠ (z : Plane) in 𝓝 z₀, |DFun z| < min ε (Real.pi / 6)
+hN4 : ∀ᶠ (z : Plane) in 𝓝 z₀, |uζFun z| < s.delta
+hN5 : ∀ᶠ (z : Plane) in 𝓝 z₀, |τ'Fun z - negativeMiddlePhase| < 1 / 4
+hN6 : ∀ᶠ (z : Plane) in 𝓝 z₀, 1 / 32 < τ'Fun z ∧ τ'Fun z < 1 / 2 - 1 / 32
+hN7 : ∀ᶠ (z : Plane) in 𝓝 z₀, 2 * Real.pi / 3 < ℓFun z ∧ ℓFun z < 5 * Real.pi / 6
+hN8 : ∀ᶠ (z : Plane) in 𝓝 z₀, 0 < middlePhaseLift z ∧ middlePhaseLift z < 1 / 2
+z : Plane
+h1 : |r - ‖z‖| < ε
+h2 : |middlePhaseLift z - negativeMiddlePhase| < 1 / 4
+h3 : |DFun z| < min ε (Real.pi / 6)
+h4 : |uζFun z| < s.delta
+h5 : |τ'Fun z - negativeMiddlePhase| < 1 / 4
+h6 : 1 / 32 < τ'Fun z ∧ τ'Fun z < 1 / 2 - 1 / 32
+h7 : 2 * Real.pi / 3 < ℓFun z ∧ ℓFun z < 5 * Real.pi / 6
+h8 : 0 < middlePhaseLift z ∧ middlePhaseLift z < 1 / 2
+heq : ‖z‖ = r
+q : FourSpace := (↑(middlePhaseLift z), 0)
+hq_mem : q ∈ φ.source
+m : FiniteKinkPorts.OuterTorus s.count
+hm1 : m.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re
+hm2 : ↑m.2 = (normalRadius / s.delta) • q.2
+hΓ : Γ q = s.childMark m
+⊢ z = FiniteKinkPorts.outerRadius (Q.kinkCount 2 w) • eArg (middlePhaseLift z)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:326:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((FiniteOuterCoordinates.circleCoordinate ?n).symm ↑?τ)
+in the target expression
+  (FiniteKinkPorts.outerRadius (childCount Q 1 a) / ‖z‖) • z =
+    ↑((FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)).symm (generatorLocalPhase tI), uI).1
+
+case fst
+Q : LevelTree
+S : SmoothStage Q 2
+hS : SeamRead S
+w : Vertex Q 2
+hneg : Q.sign 1 ((Q.children 1) w).fst ((Q.children 1) w).snd = true
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+a : (v : Fin (Q.width 1)) × Fin (Q.kinkCount 1 v) := (Q.children 1) w
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hwa : (Q.children 1).symm a = w
+hcount : childCount Q 1 a = s.count
+ε η₀ : ℝ
+Γ : FourSpace → ↑(Stage Q 2)
+hε : 0 < ε
+hεδ : ε < s.delta
+hη0 : 0 < η₀
+hη1 : η₀ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s.delta) • q.2 ∧ Γ q = s.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = SmoothStageLead.childCoord s.count s.twist s.delta q ∧
+              Γ q = (blockIn Q 2 (s.d + 1) ⋯ s.w) (FiniteKinkPlumbing.outsideInclusion (Q.sign (s.d + 1) s.w) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = ThreeStageSmoothAtlas.parentCoord (Q.sign s.d s.parent) s.port q ∧
+                  Γ q = (blockIn Q 2 s.d ⋯ s.parent) (FiniteKinkPlumbing.outsideInclusion (Q.sign s.d s.parent) o)
+hloc :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          η₀ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - η₀ →
+              ∃ (h :
+                collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+                        ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < η₀ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s.port, j)),
+                Γ q =
+                  (blockIn Q 2 s.d ⋯ s.parent)
+                    (ThreeStageSmoothAtlas.cdisk (Q.sign s.d s.parent) (s.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (Q.sign s.d s.parent s.port) (FiniteKinkPorts.center (s.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (Q.sign s.d s.parent s.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage Q 2) ∞
+hφ_src : φ.source = crossingDomain s.delta ε negativeMiddlePhase
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius s.count
+hr : 0 < r
+hδ : 0 < s.delta
+z₀ : Plane := negativeMiddleAttachingSource a
+q₀ : FourSpace := (↑negativeMiddlePhase, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((actualExtendedCore Q a) z₀)
+uFun : Plane → ℝ := fun z => r / ‖z‖
+DFun : Plane → ℝ := fun z => 2 * (1 - uFun z) * normalRadius
+ℓFun : Plane → ℝ := fun z => leftParameter true + 2 * middlePhaseLift z * (rightParameter true - leftParameter true)
+uζFun : Plane → ℝ := fun z => ℓFun z - smoothGraph (DFun z) (ℓFun z)
+τ'Fun : Plane → ℝ :=
+  fun z =>
+    ((ℓFun z + smoothGraph (DFun z) (ℓFun z)) / 2 - leftParameter true) / (rightParameter true - leftParameter true) / 2
+hz₀_norm : ‖z₀‖ = r
+hLift0 : middlePhaseLift z₀ = negativeMiddlePhase
+hLiftC : ContinuousAt middlePhaseLift z₀
+huC : ContinuousAt uFun z₀
+hu0 : uFun z₀ = 1
+hDC : ContinuousAt DFun z₀
+hD0 : DFun z₀ = 0
+hℓC : ContinuousAt ℓFun z₀
+hℓ0 : ℓFun z₀ = 3 * Real.pi / 4
+hsgC : ContinuousAt (fun z => smoothGraph (DFun z) (ℓFun z)) z₀
+hsg0 : smoothGraph (DFun z₀) (ℓFun z₀) = 3 * Real.pi / 4
+huζC : ContinuousAt uζFun z₀
+huζ0 : uζFun z₀ = 0
+hτ'C : ContinuousAt τ'Fun z₀
+hτ'0 : τ'Fun z₀ = negativeMiddlePhase
+hτ1 : 1 / 16 < negativeMiddlePhase
+hτ2 : negativeMiddlePhase < 1 / 4
+hN1 : ∀ᶠ (z : Plane) in 𝓝 z₀, |r - ‖z‖| < ε
+hN2 : ∀ᶠ (z : Plane) in 𝓝 z₀, |middlePhaseLift z - negativeMiddlePhase| < 1 / 4
+hN3 : ∀ᶠ (z : Plane) in 𝓝 z₀, |DFun z| < min ε (Real.pi / 6)
+hN4 : ∀ᶠ (z : Plane) in 𝓝 z₀, |uζFun z| < s.delta
+hN5 : ∀ᶠ (z : Plane) in 𝓝 z₀, |τ'Fun z - negativeMiddlePhase| < 1 / 4
+hN6 : ∀ᶠ (z : Plane) in 𝓝 z₀, 1 / 32 < τ'Fun z ∧ τ'Fun z < 1 / 2 - 1 / 32
+hN7 : ∀ᶠ (z : Plane) in 𝓝 z₀, 2 * Real.pi / 3 < ℓFun z ∧ ℓFun z < 5 * Real.pi / 6
+hN8 : ∀ᶠ (z : Plane) in 𝓝 z₀, 0 < middlePhaseLift z ∧ middlePhaseLift z < 1 / 2
+z : Plane
+h1 : |r - ‖z‖| < ε
+h2 : |middlePhaseLift z - negativeMiddlePhase| < 1 / 4
+h3 : |DFun z| < min ε (Real.pi / 6)
+h4 : |uζFun z| < s.delta
+h5 : |τ'Fun z - negativeMiddlePhase| < 1 / 4
+h6 : 1 / 32 < τ'Fun z ∧ τ'Fun z < 1 / 2 - 1 / 32
+h7 : 2 * Real.pi / 3 < ℓFun z ∧ ℓFun z < 5 * Real.pi / 6
+h8 : 0 < middlePhaseLift z ∧ middlePhaseLift z < 1 / 2
+hgt : r < ‖z‖
+D : ℝ := DFun z
+u : ℝ := uFun z
+ℓ : ℝ := ℓFun z
+uζ : ℝ := uζFun z
+τ' : ℝ := τ'Fun z
+hu_pos : 0 < u
+hu_lt : u < 1
+hD_pos : 0 < D
+hD_eps : |(-D)| < ε
+hD_pi : D ≤ Real.pi / 6
+q : FourSpace := (↑τ' + ↑(-D) * Complex.I, { re := uζ, im := 0 })
+hq_im : q.1.im = -D
+hq_re : q.1.re = τ'
+hq_norm : ‖q.2‖ = |uζ|
+hq_mem : q ∈ φ.source
+hbounds : -(3 / 2) * D ^ 2 ≤ ℓFun z - smoothGraph D (ℓFun z) ∧ ℓFun z - smoothGraph D (ℓFun z) ≤ -(1 / 10) * D ^ 2
+hcr :
+  collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im) ∈
+    KinkyPlumbing.closedCrossSet normalRadius portRadius
+hΓ :
+  Γ q =
+    (blockIn Q 2 s.d ⋯ s.parent)
+      (FiniteKinkPlumbing.localInclusion (Q.sign s.d s.parent) s.port
+        ((KinkyPlumbing.closedPlumbingHomeomorph (Q.sign s.d s.parent s.port) SeamRead._proof_5).symm
+          ⟨collarReal (Q.sign s.d s.parent s.port) ((q.1.re, q.2), -q.1.im), hcr⟩))
+uI : ↑unitInterval := ⟨u, ⋯⟩
+tI : ↑unitInterval := ⟨2 * middlePhaseLift z, ⋯⟩
+hℓ_eq : longitudinal true tI = ℓ
+hℓ_mem : ℓ ∈ Icc (leftParameter true) (rightParameter true)
+ht_eq : generatorTimeAt true ℓ hℓ_mem = tI
+hcol : collarReal true ((q.1.re, q.2), -q.1.im) = generatorLocalFlowCoords true tI uI
+hz_ext : FiniteKinkPorts.outerRadius (childCount Q 1 a) ≤ ‖z‖
+hcore_cyl :
+  (corePlaneMapStage ⋯ (extendedCoreDiskStage Q a) (extendedCoreCylinderStage Q a) ⋯) ↑⟨z, hz_ext⟩ =
+    (extendedCoreCylinderStage Q a) ((coreExteriorCoordinates ⋯) ⟨z, hz_ext⟩)
+⊢ (FiniteKinkPorts.outerRadius (childCount Q 1 a) / ‖z‖) • z =
+    ↑((FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)).symm (generatorLocalPhase tI), uI).1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeSeamReadR2.lean:348:6: error: Type mismatch: After simplification, term
+  hcol
+ has type
+  collarReal true ((q.1.re, q.2), -q.1.im) = generatorLocalFlowCoords true tI uI
+but is expected to have type
+  collarReal (Q.sign 1 a.fst a.snd) ((q.1.re, q.2), -q.1.im) = generatorLocalFlowCoords (Q.sign 1 a.fst a.snd) tI uI
+
+exit=1 killed=None peak_rss_kb=4619008 secs=25 run=021-A9YNegativeSeamReadR2

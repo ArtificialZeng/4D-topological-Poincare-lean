@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:38:59: error: unsolved goals
+f : ↑T → Euclidean4 := Prod.fst ∘ ⇑product
+hopen : IsOpenMap f
+hcont : Continuous f
+x : ↑T
+⊢ 1 ≤ ‖(↑x).1‖ ↔ 1 ≤ ‖(product x).1‖
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:41:17: error(lean.invalidField): Invalid field `preimage_frontier_eq`: The environment does not contain `Function.preimage_frontier_eq`, so it is not possible to project the field `preimage_frontier_eq` from an expression
+  hopen
+of type
+  ∀ (U : Set ↑T), IsOpen U → IsOpen (f '' U)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:34:78: error: unsolved goals
+f : ↑T → Euclidean4 := Prod.fst ∘ ⇑product
+hopen : IsOpenMap f
+hcont : Continuous f
+he : exterior = f ⁻¹' (ball 0 1)ᶜ
+⊢ frontier (f ⁻¹' (ball 0 1)ᶜ) = {x | radius x = 1}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:71:70: error: Application type mismatch: The argument
+  p.2
+has type
+  ℝ
+but is expected to have type
+  ↑T
+in the application
+  radius p.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:115:30: error: invalid `▸` notation, expected result type of cast is 
+  radius x = 1
+however, the equality 
+  exterior_frontier
+of type 
+  frontier exterior = {x | radius x = 1}
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:118:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case refine_1
+x : ↑(W cap)
+hx : x ∈ frontier exterior
+hh : radius x = 1
+⊢ x ∈ {y | radius y < 2}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:122:6: error: 'change' tactic failed, pattern
+  radius x < 2
+is not definitionally equal to target
+  {y | radius y < 2} ⊆ compactSide exterior ∪ ringBand
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:143:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds (isOpen_lt continuous_const radius_continuous) h
+has type `(𝓝 x).1 {b | 1 < radius b}` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:147:54: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:147:54: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:152:9: error: linarith failed to find a contradiction
+s : ↑unitInterval
+x : ↑(W cap)
+hx : x ∈ ringBand
+a✝ : 2 < radius x - ↑s * (radius x - 1)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1ExcisionModelR3.lean:153:2: error: unsolved goals
+case refine_7
+x : ↑(W cap)
+hx : x ∈ ringBand
+⊢ radius x - radius x * ↑1 + ↑1 = 1
+
+exit=1 killed=None peak_rss_kb=4848160 secs=76 run=010-H2FC1ExcisionModelR3

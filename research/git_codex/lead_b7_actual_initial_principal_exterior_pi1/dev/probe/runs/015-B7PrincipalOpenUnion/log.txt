@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:49:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:51:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:91:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Subgroup.normalClosure (⇑e ⁻¹' ?m.780)
+in the target expression
+  Subgroup.comap e.toMonoidHom (Subgroup.normalClosure (⇑(GrpCat.Hom.hom f) '' ↑(GrpCat.Hom.hom g).ker)) =
+    Subgroup.normalClosure (⇑(inclPi1 ⋯ b) '' ↑(inclPi1 ⋯ b).ker)
+
+X : Type
+inst✝³ : TopologicalSpace X
+A B : Set X
+b : ↑(A ∩ B)
+hA : IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' A)
+hB : IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' B)
+inst✝² : PathConnectedSpace ↑A
+inst✝¹ : PathConnectedSpace ↑B
+inst✝ : PathConnectedSpace ↑(A ∩ B)
+hR : Function.Surjective ⇑(inclPi1 ⋯ b)
+U : Set ↑(A ∪ B) := Subtype.val ⁻¹' A
+V : Set ↑(A ∪ B) := Subtype.val ⁻¹' B
+x : ↑(A ∪ B) := ⟨↑b, ⋯⟩
+hx : x ∈ U ∩ V
+eU : ↑A ≃ₜ ↑U := B7Exterior.relativeHomeo ⋯
+eV : ↑B ≃ₜ ↑V := B7Exterior.relativeHomeo ⋯
+eW : ↑(A ∩ B) ≃ₜ ↑(U ∩ V) := B7Exterior.relativeHomeo ⋯
+this✝¹ : PathConnectedSpace ↑U := Homeomorph.pathConnectedSpace eU
+this✝ : PathConnectedSpace ↑V := Homeomorph.pathConnectedSpace eV
+this : PathConnectedSpace ↑(U ∩ V) := Homeomorph.pathConnectedSpace eW
+hcover : U ∪ V = univ
+P : basedGroupSquareIsPushoutStatement U V x hx := fundamentalGroup_isPushout U V hA hB hcover x hx
+f : ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) ⟶ ↧(FundamentalGroup (↑U) (leftBasepoint U x ⋯)) :=
+  fundamentalGroupInterToLeft U V x hx
+g : ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) ⟶ ↧(FundamentalGroup (↑V) (rightBasepoint V x ⋯)) :=
+  fundamentalGroupInterToRight U V x hx
+i : ↧(FundamentalGroup (↑U) (leftBasepoint U x ⋯)) ⟶ ↧(FundamentalGroup (↑(A ∪ B)) x) :=
+  fundamentalGroupLeftToAmbient U x ⋯
+hU : FundamentalGroup (↑A) ((incl ⋯) b) →* FundamentalGroup (↑U) (eU.toHomotopyEquiv.toFun ((incl ⋯) b)) :=
+  FundamentalGroup.map eU.toHomotopyEquiv.toFun ((incl ⋯) b)
+hV : FundamentalGroup (↑B) ((incl ⋯) b) →* FundamentalGroup (↑V) (eV.toHomotopyEquiv.toFun ((incl ⋯) b)) :=
+  FundamentalGroup.map eV.toHomotopyEquiv.toFun ((incl ⋯) b)
+hW : FundamentalGroup (↑(A ∩ B)) b →* FundamentalGroup (↑(U ∩ V)) (eW.toHomotopyEquiv.toFun b) :=
+  FundamentalGroup.map eW.toHomotopyEquiv.toFun b
+e₁ : (GrpCat.Hom.hom g).comp hW = hV.comp (inclPi1 ⋯ b)
+e₂ : (GrpCat.Hom.hom f).comp hW = hU.comp (inclPi1 ⋯ b)
+e₃ : (GrpCat.Hom.hom i).comp hU = inclPi1 ⋯ ((incl ⋯) b)
+hsU : Function.Bijective ⇑hU
+hsV : Function.Bijective ⇑hV
+hsW : Function.Bijective ⇑hW
+hg : Function.Surjective ⇑(GrpCat.Hom.hom g)
+hker : (GrpCat.Hom.hom i).ker = Subgroup.normalClosure (⇑(GrpCat.Hom.hom f) '' ↑(GrpCat.Hom.hom g).ker)
+e : FundamentalGroup (↑A) ((incl ⋯) b) ≃* FundamentalGroup (↑U) (eU.toHomotopyEquiv.toFun ((incl ⋯) b)) :=
+  MulEquiv.ofBijective hU hsU
+⊢ Subgroup.comap e.toMonoidHom (Subgroup.normalClosure (⇑(GrpCat.Hom.hom f) '' ↑(GrpCat.Hom.hom g).ker)) =
+    Subgroup.normalClosure (⇑(inclPi1 ⋯ b) '' ↑(inclPi1 ⋯ b).ker)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hx
+  has type
+    x ∈ U ∩ V
+  but is expected to have type
+    x ∈ U ∧ x ∈ V
+  in the application
+    hx.left
+
+exit=1 killed=None peak_rss_kb=0 secs=49 run=015-B7PrincipalOpenUnion

@@ -1,0 +1,28 @@
+@B7A.not_injective_of_halfSpace_bounds : ∀ {x : EuclideanSpace ℝ (Fin 4)},
+  x ∈ {y | 0 ≤ y.ofLp 0} →
+    ∀ {f : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4)}
+      {D : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)},
+      HasFDerivWithinAt f D {y | 0 ≤ y.ofLp 0} x →
+        (f x).ofLp 0 = 0 →
+          (f x).ofLp 2 = 0 →
+            (∀ᶠ (y : EuclideanSpace ℝ (Fin 4)) in nhdsWithin x {y | 0 ≤ y.ofLp 0},
+                0 ≤ (f y).ofLp 0 ∧ (f y).ofLp 2 ≤ 0) →
+              ¬Function.Injective ⇑D
+@smoothStageOf_atlas : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ} (B : StageBase T m)
+  (R : (s : SeamIndex T m) → RoundedSeam B s) (a : AtlasIndex B R), atlasChart B R a ∈ ChartedSpace.atlas
+SBA5.R4.stageBase_of_A2certified_and_parentR4 : ParentCollarLead.pcollA2CertifiedTargetR2 →
+  SBA5.R4.ParentCompatibilityTargetR4 → stageBaseTarget
+SBA5.R4.parentCompatibilityTargetR4_holds : SBA5.R4.ParentCompatibilityTargetR4
+ParentCollarLead.pcollA2CertifiedTargetR2_holds_nov18 : ParentCollarLead.pcollA2CertifiedTargetR2
+@Row4Design.SubTower.range_eq : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  {G : PlacementContractR3.GeometricTower Q (m + 1)} {a : FiniteBranchingPlumbingTower.PortIndex Q 0}
+  (self : Row4Design.SubTower G a), Set.range ⇑self.into = Row4Design.branchSet Q m a
+@Row4Design.SubTower.smooth : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  {G : PlacementContractR3.GeometricTower Q (m + 1)} {a : FiniteBranchingPlumbingTower.PortIndex Q 0}
+  (self : Row4Design.SubTower G a), PlacementContractR3.SmoothEmbedding4 ⇑self.into
+Row4Design.theorem42Strong_of : Row4Design.theorem41Strong →
+  Row4Design.subTowerTarget → Row4Design.graftTarget → Row4Design.graftPi1Target → Row4Design.theorem42Strong
+Row4Design.theorem44Strong_of : Row4Design.theorem43Strong →
+  Row4Design.subTowerTarget → Row4Design.graftTarget → Row4Design.addendumSevenTarget → Row4Design.theorem44Strong
+
+exit=0 killed=None peak_rss_kb=0 secs=34 run=001-B7ACanonicalImports

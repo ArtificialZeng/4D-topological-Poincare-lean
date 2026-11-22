@@ -1,0 +1,29 @@
+def Poincare4D.Thm51Rows34.capInwardCollarTrack.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (d : C(↑Poincare4D.Thm51Rows34.UnitDisk, X)) →
+      (c : C(↑Poincare4D.Thm51Rows34.capInwardAnnulus, X)) →
+        (∀ (z : ↑Poincare4D.Thm51Rows34.UnitDisk) (h : ‖↑z‖ = 1), c ⟨↑z, ⋯⟩ = d z) →
+          C(↑unitInterval × ↑Poincare4D.Thm51Rows34.UnitDisk, X) :=
+fun {X} [TopologicalSpace X] d c hrim =>
+  ContinuousMap.liftClosedCover _private.GPLOriginalCapInwardCollar.0.Poincare4D.Thm51Rows34.capCollarPatch
+    (_private.GPLOriginalCapInwardCollar.0.Poincare4D.Thm51Rows34.capCollarPatchMap d c) ⋯
+    _private.GPLOriginalCapInwardCollar.0.Poincare4D.Thm51Rows34.capCollarPatch_cover
+    _private.GPLOriginalCapInwardCollar.0.Poincare4D.Thm51Rows34.capCollarPatch_closed
+    Poincare4D.Thm51Rows34.capInwardCollarTrack._proof_2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XPrivate.lean:9:36: error(lean.invalidField): Invalid field `isInfixOf`: The environment does not contain `String.isInfixOf`, so it is not possible to project the field `isInfixOf` from an expression
+  "GPLOriginalCapInwardCollar"
+of type `String`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XPrivate.lean:14:7: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.ofIsOpenEmbedding`
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : Topology.IsOpenEmbedding f) [Nonempty X] : OpenPartialHomeomorph X Y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XPrivate.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.isOpenEmbedding_iff`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XPrivate.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `IsEmbedding.subtypeVal`
+Topology.IsEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : Topology.IsEmbedding f) (hg : Topology.IsEmbedding g) : Topology.IsEmbedding (Prod.map f g)
+DifferentialGeometry.Topology.invariance_of_domain_isOpen_image_of_finrank_eq.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] (hdim : Module.finrank ℝ E = Module.finrank ℝ F) {U : Set E} (hU : IsOpen U) {f : E → F}
+  (hf : ContinuousOn f U) (hinj : Set.InjOn f U) : IsOpen (f '' U)
+
+exit=1 killed=None peak_rss_kb=4407328 secs=137 run=004-A9XPrivate

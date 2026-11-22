@@ -1,0 +1,123 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:166:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:171:12: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:193:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:194:27: error: don't know how to synthesize placeholder for argument `p`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hFX : frontier X ⊆ B
+C : BoundaryCutR2 S.geometry
+M : HalfExchange B N
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+c : Disk 2
+R : ℝ
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+H_shift : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hShift0 : ∀ (q : ↑CollarSphere), H_shift (0, q) = (S.geometry.disk C.i).read (F (c + R • ↑q))
+hShift1 : ∀ (q : ↑CollarSphere), H_shift (1, q) = (S.geometry.disk C.i).read (F ↑q)
+hShiftMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_shift p ∈ (oppSide r.tail M.mode ∪ frontier X) ∩ B
+G : I5PeriodicEmbeddedRead r.neat B
+hGDisjO :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk j).read '' cutDisk)
+hGDisjS : Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R))
+H_toG : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hToG0 : ∀ (q : ↑CollarSphere), H_toG (0, q) = (S.geometry.disk C.i).read (F ↑q)
+hToG1 : ∀ (q : ↑CollarSphere), H_toG (1, q) = G.germ.read ↑q
+hToGMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_toG p ∈ trace M.mode X r.tail ∩ B
+p₀ : ↑(W U)
+H_null : C(↑unitInterval × ↑CollarSphere, ↑(W U))
+hNull0 : ∀ (q : ↑CollarSphere), H_null (0, q) = G.germ.read ↑q
+hNull1 : ∀ (q : ↑CollarSphere), H_null (1, q) = p₀
+hNullMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_null p ∈ coreSideClosed r.tail M.mode ∩ B
+K_avoid : Set ↑(W U) := ⋯
+hKavoidComp : IsCompact K_avoid
+hGSubOpen : G.germ.read '' sphere 0 1 ⊆ (B ∩ interiorStratum U) \ K_avoid
+O_rad : Set ↑(W U) := ⋯
+hOradOpen : IsOpen[instTopologicalSpaceSubtype] O_rad
+hMode : M.mode = Mode.attach ∨ M.mode = Mode.subtract
+hNullCl :
+  ∀ (p : ↑unitInterval × ↑CollarSphere),
+    (if M.mode = Mode.subtract then H_null p ∈ r.tail else H_null p ∈ (interior r.tail)ᶜ) ∧ H_null p ∈ B
+Q : InteriorDiskRequest B r.tail r.neat M.mode
+hQG : ∀ (q : ↑CollarSphere), Q.seed ↑q = G.germ.read ↑q
+hQOrad : ∀ (z : Disk 2), Q.r < ‖z‖ → ‖z‖ ≤ 1 → Q.seed z ∈ O_rad
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := ⋯
+other : Fin S.geometry.presentation.count → ℂ → ↑(W U) := ⋯
+hOtherSm : ∀ (j : Fin S.geometry.presentation.count), ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ (other j) (closedBall 0 1)
+f_full : Disk 2 → ↑(W U)
+S' : HandleSiteR2 r.tail r.neat M.mode
+hk : S'.k = 2
+hp : S'.placement = Placement.interior
+hDiskB : S'.disk ⊆ B
+hCoreEq : ∀ (z : Disk 2), S'.core (cast ⋯ z) = f_full z
+hBoundaryQ : ∀ (q : ↑CollarSphere), f_full ↑q = Q.seed ↑q
+r'✝ : ℝ
+left✝¹ : Q.r < r'✝
+left✝ : r'✝ < 1
+hShellO : ∀ (z : Disk 2), r'✝ ≤ ‖z‖ → ‖z‖ ≤ 1 → f_full z ∈ O_rad
+hAvoidO : ∀ (j : Fin S.geometry.presentation.count) (z : Disk 2), ‖z‖ ≤ r'✝ → ∀ y ∈ closedBall 0 1, f_full z ≠ other j y
+hfCont : Continuous[_, instTopologicalSpaceSubtype] f_full
+hDiskEq : S'.disk = f_full '' closedBall 0 1
+hDiskDisj : Disjoint S'.disk K_avoid
+hDiskComp : IsCompact S'.disk
+hDiskInOpen : S'.disk ⊆ (B ∩ interiorStratum U) \ K_avoid
+x✝¹ : LocallyCompactSpace P := ⋯
+x✝ : LocallyCompactSpace ↑(W U) := ⋯
+O' : Set ↑(W U)
+hO' : IsOpen[instTopologicalSpaceSubtype] O'
+hDO' : S'.disk ⊆ O'
+hClO' : closure[instTopologicalSpaceSubtype] O' ⊆ O_rad
+right✝ : IsCompact (closure[instTopologicalSpaceSubtype] O')
+M' : InteriorExchange B r.neat := ⋯
+r' : M'.Result
+gF : C(↑CollarSphere, ↑(W U)) := ⋯
+gG : C(↑CollarSphere, ↑(W U)) := ⋯
+H_fToG : gF.Homotopy gG := ⋯
+H_radCore : gG.Homotopy (ContinuousMap.const (↑CollarSphere) (f_full 0)) := ⋯
+hRadInDisk : ∀ (p : ↑unitInterval × ↑CollarSphere), f_full ((1 - ↑p.1) • ↑p.2) ∈ M'.site.disk
+hM'm : M'.mode = M.mode
+H_fillF : gF.Homotopy (ContinuousMap.const (↑CollarSphere) (f_full 0)) := ⋯
+gS : C(↑CollarSphere, ↑(W U)) := ⋯
+H_sh : gS.Homotopy gF := ⋯
+H_p : gS.Homotopy (ContinuousMap.const (↑CollarSphere) (f_full 0)) := ⋯
+p : ↑unitInterval × ↑CollarSphere
+ht1 : ↑p.1 ≤ 1 / 2
+⊢ ↑unitInterval × ↑CollarSphere
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:194:11: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P15b_Move2Exchange.lean:209:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=4435360 secs=9 run=075-P15b_Move2Exchange

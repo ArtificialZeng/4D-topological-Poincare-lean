@@ -1,0 +1,29 @@
+Circle.exp : C(ℝ, Circle)
+Circle.exp_surjective : Function.Surjective ⇑Circle.exp
+Circle.exp_eq_exp {x y : ℝ} : Circle.exp x = Circle.exp y ↔ ∃ m, x = y + ↑m * (2 * Real.pi)
+Circle.exp_inj {r s : ℝ} : Circle.exp r = Circle.exp s ↔ r ≡ s [PMOD 2 * Real.pi]
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FModelAPI2.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Circle.continuous_exp`
+Circle.periodic_exp : Function.Periodic (⇑Circle.exp) (2 * Real.pi)
+Circle.norm_coe (z : Circle) : ‖↑z‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FModelAPI2.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Circle.arg`
+Circle.exp_arg (z : Circle) : Circle.exp (↑z).arg = z
+Complex.arg_le_pi (x : ℂ) : x.arg ≤ Real.pi
+Complex.neg_pi_lt_arg (x : ℂ) : -Real.pi < x.arg
+Complex.exp_periodic : Function.Periodic Complex.exp (2 * ↑Real.pi * Complex.I)
+Bornology.IsBounded.exists_norm_le.{u_2} {E : Type u_2} [SeminormedAddGroup E] {s : Set E} :
+  Bornology.IsBounded s → ∃ C, ∀ x ∈ s, ‖x‖ ≤ C
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FModelAPI2.lean:19:7: error(lean.unknownIdentifier): Unknown constant `Real.continuous_piecewise`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FModelAPI2.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Set.IsCompact.prod`
+IsCompact.prod.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} {t : Set Y}
+  (hs : IsCompact s) (ht : IsCompact t) : IsCompact (s ×ˢ t)
+IsCompact.of_isClosed_subset.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t)
+  (h : t ⊆ s) : IsCompact t
+Prod.norm_def.{u_3, u_4} {E : Type u_3} {F : Type u_4} [Norm E] [Norm F] (x : E × F) : ‖x‖ = max ‖x.1‖ ‖x.2‖
+CompactIccSpace.isCompact_Icc.{u_1} {α : Type u_1} {inst✝ : TopologicalSpace α} {inst✝¹ : Preorder α}
+  [self : CompactIccSpace α] {a b : α} : IsCompact (Icc a b)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FModelAPI2.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Complex.ContinuousLinearEquiv`
+
+exit=1 killed=None peak_rss_kb=4297680 secs=9 run=004-R11FModelAPI2

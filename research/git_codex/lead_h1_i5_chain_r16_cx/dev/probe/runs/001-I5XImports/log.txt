@@ -1,0 +1,30 @@
+Poincare4D.Section10Skeleton.W {P : Type} [TopologicalSpace P] (U : Opens P) : Set (P × ↑unitInterval)
+Poincare4D.H1.Handle.Disk (k : ℕ) : Type
+Poincare4D.NativeComparisonTransport.nativeModel :
+  ModelWithCorners ℝ (Euclidean4 × EuclideanSpace ℝ (Fin 1)) (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+Path.Homotopic.Quotient.mk.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ : X} (p : Path x₀ x₁) :
+  Path.Homotopic.Quotient x₀ x₁
+FundamentalGroup.fromPath.{u_1} {X : Type u_1} [TopologicalSpace X] {x : X} (p : Path.Homotopic.Quotient x x) :
+  FundamentalGroup X x
+FundamentalGroup.fundamentalGroupMulEquivOfPath.{u_1} {X : Type u_1} [TopologicalSpace X] {x₀ x₁ : X} (p : Path x₀ x₁) :
+  FundamentalGroup X x₀ ≃* FundamentalGroup X x₁
+FundamentalGroup.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y))
+  (x : X) : FundamentalGroup X x →* FundamentalGroup Y (f x)
+Poincare4D.Section10Skeleton.inc {X : Type} [TopologicalSpace X] (A B : Set X) (h : A ⊆ B) : C(↑A, ↑B)
+Poincare4D.Section10Skeleton.Pi1Iso {X : Type} [TopologicalSpace X] (A B : Set X) (h : A ⊆ B) : Prop
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XImports.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `H1I2.level_strictMono`
+Poincare4D.H1.level_strictMono {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U) : StrictMono R.inputs.level
+Subgroup.normalClosure_le_normal.{u_1} {G : Type u_1} [Group G] {s : Set G} {N : Subgroup G} [N.Normal] (h : s ⊆ ↑N) :
+  Subgroup.normalClosure s ≤ N
+Subgroup.normalClosure_empty.{u_1} {G : Type u_1} [Group G] : Subgroup.normalClosure ∅ = ⊥
+Nat.card_pos.{u_1} {α : Type u_1} [Nonempty α] [Finite α] : 0 < Nat.card α
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XImports.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `eqOn_of_diff_eq`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XImports.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_interiorStratum`
+Poincare4D.H1.neatPieceTarget_of_level {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (h : neatLevelTarget U) : neatPieceTarget U
+DifferentialGeometry.Topology.VanKampen.fundamentalGroup_isPushout.{u} {X : Type u} [TopologicalSpace X] (U V : Set X)
+  (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace ↑U]
+  [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)] : VanKampen.basedGroupSquareIsPushoutStatement U V x₀ hx₀
+
+exit=1 killed=None peak_rss_kb=4256640 secs=11 run=001-I5XImports

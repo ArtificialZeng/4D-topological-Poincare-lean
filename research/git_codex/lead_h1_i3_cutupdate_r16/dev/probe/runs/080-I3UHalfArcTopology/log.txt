@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:74:23: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:74:13: error: Tactic `rcases` failed: `x✝ : ?m.817` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:89:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑e'.symm ⁻¹' K
+in the target expression
+  IsClosed[instTopologicalSpaceSubtype] (e'.invFun ⁻¹' K)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCut E
+hOut : ∀ t ∈ Ioo C.a C.d, (E.boundary C.i).upper t ∉ X
+M : HalfExchange B N
+hSide : M.side = (E.presentation.mark C.i).side
+hDisk : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+L : ℝ := C.d - C.a
+hL : 0 < L
+u : ↑unitInterval → ℝ := fun t => C.a + L * ↑t
+f : ↑unitInterval → ↑(W U) := (E.boundary C.i).upper ∘ u
+hu : ∀ (t : ↑unitInterval), u t ∈ Icc C.a C.d
+hf : Continuous[_, instTopologicalSpaceSubtype] f
+huI : Injective u
+hfI : Injective f
+hRange : range f = M.site.disk
+f' : ↑unitInterval → ↑M.site.disk := fun t => ⟨f t, ⋯⟩
+hf' : Continuous[_, instTopologicalSpaceSubtype] f'
+hb : Bijective f'
+e' : ↑unitInterval ≃ ↑M.site.disk := Equiv.ofBijective f' hb
+K : Set ↑unitInterval
+hK : IsClosed K
+hSet : ⇑e'.symm ⁻¹' K = f' '' K
+⊢ IsClosed[instTopologicalSpaceSubtype] (e'.invFun ⁻¹' K)
+
+exit=1 killed=None peak_rss_kb=4383728 secs=49 run=080-I3UHalfArcTopology

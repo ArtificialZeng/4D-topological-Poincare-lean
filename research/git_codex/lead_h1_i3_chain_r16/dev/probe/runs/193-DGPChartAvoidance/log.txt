@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:84:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  (fderiv ℝ (chartPerturb f b p) x) v = (fderiv ℝ f x) v
+but is expected to have type
+  ((fderiv ℝ (chartPerturb f b p) x) v).ofLp i✝ = ((fderiv ℝ f x) v).ofLp i✝
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:117:22: error(lean.invalidField): Invalid field `differentiableOn`: The environment does not contain `Exists.differentiableOn`, so it is not possible to project the field `differentiableOn` from an expression
+  ContDiff.clm_apply (ContDiff.comp (ContDiff.fderiv_right ha ?m.317) contDiff_fst) contDiff_snd
+of type
+  ∃ p, HasFTaylorSeriesUpTo (↑1) (fun x => ((fderiv ℝ a ∘ Prod.fst) x) x.2) p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:120:58: error: Application type mismatch: The argument
+  differentiable_fst
+has type
+  @Differentiable ?m.417 ?m.418 (?m.419 × ?m.422) Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd ?m.419
+    NormedAddCommGroup.toAddCommGroup NormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace Prod.fst
+but is expected to have type
+  @Differentiable ℝ DenselyNormedField.toNontriviallyNormedField ?m.428 NormedAddCommGroup.toAddCommGroup
+    NormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.415
+in the application
+  Differentiable.comp
+    (ContDiff.differentiable ha
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+    differentiable_fst
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:119:6: error: Alternative `some` has not been provided
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:99:75: error: unsolved goals
+k : ℕ
+f : ℂ → FiveSpace
+O S : Set ℂ
+hO : IsOpen O
+hfO : ContDiffOn ℝ ∞ f O
+hf : DifferentiableOn ℝ f S
+g : Fin k → ℂ → FiveSpace
+R : Fin k → Set ℂ
+hg : ∀ (i : Fin k), DifferentiableOn ℝ (g i) (R i)
+b : ℂ → ℝ
+hb : ContDiff ℝ ∞ b
+ε : ℝ
+hε : 0 < ε
+J : Type := Option (Option (Fin k))
+T : J → Set (ℂ × ℂ) :=
+  fun i =>
+    match i with
+    | none => O ×ˢ univ
+    | some none => S ×ˢ S
+    | some (some i) => S ×ˢ R i
+coeff : (ℂ → ℝ) → J → ℂ × ℂ → ℝ :=
+  fun a i z =>
+    match i with
+    | none => (fderiv ℝ a z.1) z.2
+    | some none => a z.1 - a z.2
+    | some (some val) => a z.1
+rhs : J → ℂ × ℂ → FiveSpace :=
+  fun i z =>
+    match i with
+    | none => -(fderiv ℝ f z.1) z.2
+    | some none => f z.2 - f z.1
+    | some (some i) => g i z.2 - f z.1
+hCoeff : ∀ (a : ℂ → ℝ), ContDiff ℝ ∞ a → ∀ (i : J), DifferentiableOn ℝ (coeff a i) (T i)
+⊢ ∃ p,
+    ‖p‖ < ε ∧
+      (∀ x ∈ O, b x ≠ 0 → Injective ⇑(fderiv ℝ (chartPerturb f b p) x)) ∧
+        (∀ x ∈ S, ∀ y ∈ S, x ≠ y → b x ≠ 0 ∨ b y ≠ 0 → chartPerturb f b p x ≠ chartPerturb f b p y) ∧
+          ∀ (i : Fin k), ∀ x ∈ S, ∀ y ∈ R i, b x ≠ 0 → chartPerturb f b p x ≠ g i y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:121:10: error: unexpected token '('; expected command
+
+exit=1 killed=None peak_rss_kb=3962128 secs=29 run=193-DGPChartAvoidance

@@ -1,0 +1,41 @@
+import H3XSelectedCleanPath
+import H3XC4FromSignedHits
+
+/-! C4 reads the same marked exports and physical signs as C3.
+It retains the collar clearance verified on the selected presentations. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H3X
+open OriginalCountableMorseDecomposition Section10Skeleton
+open H2F H2R5 H2R5PortBridge H3
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {seed : OriginalRealization U} {labels : Diagram106Labels}
+  {I : AnchoredH3Input seed labels} {T : RawMiddle I.read.blueprint.core}
+  {M : CanonicalMiddleR5 I T} {f : PassBasis T}
+
+def FinalNegligibleLeaf (S : FinalSignedFamily M.a f) : Prop :=
+  ∀ i, Pi1Negligible (X := T.M2 i)
+    {x | (∃ k, x ∈ range ((finalNorm S).descending i k)) ∨
+      ∃ α, x ∈ range (ascending T i α)}
+
+/-- C4 geometry on one chosen signed family. The word supplies off-collar
+certificates on these very exports. The native charts and final complement remain open. -/
+def canonicalPass_of_checked (S : FinalSignedFamily M.a f)
+    (off : ∀ i, BeltsOffPushedCollars M (S i).exported)
+    (chart : FinalTransverseChartLeaf S)
+    (negligible : FinalNegligibleLeaf S) : CanonicalPassR5 I T M where
+  toPassAtR5 := passAtR5_of_calibrated M.toMiddleAtR5 S chart
+  pass_off_plus_collar i j st k := by
+    rintro ⟨_,⟨x,rfl⟩,he⟩
+    exact off i k x (Or.inl ⟨j,st,he.symm⟩)
+  pass_off_minus_collar i j st k := by
+    rintro ⟨_,⟨x,rfl⟩,he⟩
+    exact off i k x (Or.inr ⟨j,st,he.symm⟩)
+  pass_negligible := negligible
+
+#print axioms canonicalPass_of_checked
+end Poincare4D.H3X

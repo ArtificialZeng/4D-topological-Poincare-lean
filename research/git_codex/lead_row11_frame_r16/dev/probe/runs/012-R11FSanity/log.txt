@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:33:41: warning: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+
+Hint: Replace the deprecated name:
+  S̲e̲t̲.̲s̲diff_self
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:39:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hr] at hp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:83:44: error: Application type mismatch: The argument
+  he
+has type
+  (inc (T.M1 i) (T.M2 i) ⋯) x = (inc (T.M1 i) (T.M2 i) ⋯) y
+but is expected to have type
+  x = y
+in the application
+  congrArg Subtype.val he
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:89:44: error: Application type mismatch: The argument
+  he
+has type
+  ((Pk.toR3.T.Xsystem i).ascending (Sum.inl k)) x = ((Pk.toR3.T.Xsystem i).ascending (Sum.inl k)) y
+but is expected to have type
+  ((B.core.raw.Xhandles i).ascending k) x = ((B.core.raw.Xhandles i).ascending k) y
+in the application
+  congrArg Subtype.val he
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:132:71: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |rootR T|
+in the target expression
+  ‖rootR T‖ ≤ rootR T
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+S₀ S₁ : Set ↑(W U)
+T : LevelTree
+ρ : ThreadingRequestR3 R S₀ S₁ T
+c : ReturnedChartR3 ρ
+hR : 0 < rootR T
+⊢ ‖rootR T‖ ≤ rootR T
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:134:72: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |ρ.radius|
+in the target expression
+  ‖ρ.radius‖ ≤ ρ.radius
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+S₀ S₁ : Set ↑(W U)
+T : LevelTree
+ρ : ThreadingRequestR3 R S₀ S₁ T
+c : ReturnedChartR3 ρ
+hR : 0 < rootR T
+x : ↑(closedBall 0 (rootR T)) := ⟨↑(rootR T), ⋯⟩
+⊢ ‖ρ.radius‖ ≤ ρ.radius
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FSanity.lean:138:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |rootR T|
+in the target expression
+  ρ.targetFrame.framed.cut < ‖rootR T‖
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+S₀ S₁ : Set ↑(W U)
+T : LevelTree
+ρ : ThreadingRequestR3 R S₀ S₁ T
+c : ReturnedChartR3 ρ
+hR : 0 < rootR T
+x : ↑(closedBall 0 (rootR T)) := ⟨↑(rootR T), ⋯⟩
+y : ↑(closedBall 0 ρ.radius) := ⟨↑ρ.radius, ⋯⟩
+hy : ↑y ≠ 0
+⊢ ρ.targetFrame.framed.cut < ‖rootR T‖
+
+exit=1 killed=None peak_rss_kb=4383312 secs=8 run=012-R11FSanity

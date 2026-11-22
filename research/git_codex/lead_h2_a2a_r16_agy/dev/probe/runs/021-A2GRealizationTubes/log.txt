@@ -1,0 +1,116 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:64:10: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+ε : ℝ
+p : P
+t : ↑unitInterval
+a✝ : 1 ≤ ↑t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:99:39: error: Application type mismatch: The argument
+  htv_mem
+has type
+  t ∈ v
+but is expected to have type
+  ?m.674.2 ∈ v
+in the application
+  ⟨hsu ?m.678, htv_mem⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:107:45: error: linarith failed to find a contradiction
+case left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+ε : ℝ
+u : ↥U
+s : ℝ
+a✝ : 1 - s < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:107:45: error: linarith failed to find a contradiction
+case right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+ε : ℝ
+u : ↥U
+s : ℝ
+a✝ : 1 < 1 - s
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:147:21: error: Application type mismatch: The argument
+  htv_mem
+has type
+  ⟨1 - s, ⋯⟩ ∈ vSet
+but is expected to have type
+  ?m.865.2 ∈ vSet
+in the application
+  ⟨hsu ?m.869, htv_mem⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:149:4: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:152:4: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:155:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:158:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:182:2: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+p : P
+hle : realizationBottomWidth R p ≤ bottomTubeEps R 0
+a✝ : 1 / 2 ≤ 3 * realizationBottomWidth R p
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:189:2: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+u : ↥U
+hle : realizationTopWidth R u ≤ topTubeEps R 0
+a✝ : 1 / 2 ≤ 3 * realizationTopWidth R u
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationTubes.lean:206:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |realizationTopWidth R u|
+in the target expression
+  |shrinkFn (topTubeEps R) (R.top_function u)| < η
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+η : ℝ
+hη : η > 0
+M : ℝ
+hM : ∀ n ≥ M, dist (shrinkFn (topTubeEps R) n) 0 < η
+u : ↥U
+hu : u ∉ topSublevel R M
+hge : M ≤ R.top_function u
+hdist : |shrinkFn (topTubeEps R) (R.top_function u)| < η
+⊢ realizationTopWidth R u < η
+
+exit=1 killed=None peak_rss_kb=4246672 secs=9 run=021-A2GRealizationTubes

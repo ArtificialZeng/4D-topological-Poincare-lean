@@ -1,0 +1,19 @@
+import R3CB4Initial
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open Set Metric Topology
+open Poincare4D DifferentialGeometry.Topology
+#check IsProperMap.isClosedEmbedding
+#check Topology.IsEmbedding.of_continuous_injective_isClosedMap
+#check Topology.IsEmbedding.toHomeomorph
+#check GlobalPlumbingCore.localAxis_cross_iff
+#check GlobalPlumbingCore.localAxes_iff
+#check FiniteKinkPlumbing.isClosedEmbedding_localInclusion
+#check isOpen_image_of_continuousOn_injOn
+#check invariance_of_domain_open_map
+#check HasInvarianceOfDomain
+#check IsOpen.isOpenMap_subtype_val
+#check IsOpen.openEmbedding_subtypeVal
+#check not_isOpen_singleton
+#check isOpen_singleton_iff
+#synth HasInvarianceOfDomain ℂ
+#synth NoIsolatedPoints ℂ

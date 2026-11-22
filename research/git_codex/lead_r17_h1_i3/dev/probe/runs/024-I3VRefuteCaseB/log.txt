@@ -1,0 +1,581 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:42:11: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:42:32: error: Tactic `rcases` failed: `x✝ : ?m.277` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:68:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.compare.toFun (0, ?x)
+in the target expression
+  C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0 : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+⊢ C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+              (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+        (Eq.refl true),
+      Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+              (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)))
+        (Eq.refl true)⟩
+  has type
+    0 ≤ 1 / 2 ∧ 1 / 2 ≤ 1
+  but is expected to have type
+    1 / 2 ∈ unitInterval
+  in the application
+    ⟨1 / 2, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:110:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (E.disk k).read (Complex.orthonormalBasisOneI.repr ↑(upperSemicircle t))
+in the target expression
+  f (diskIso ↑(upperSemicircle t)) ∈ sideSet U Side.bottom
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0 : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+f : Disk 2 → ↑(W U) := (E.disk k).read
+Fdisk : ClosedDisk → ↑(W U) := fun z => f (diskIso ↑z)
+hFc : Continuous[_, instTopologicalSpaceSubtype] Fdisk
+hTip : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → upperSemicircle t = lowerSemicircle t
+u : Path C.p C.q := { toFun := fun t => Fdisk (upperSemicircle t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hdisk : C.lower.Homotopy u :=
+  { toFun := Fdisk ∘ ⇑diskQuotient, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯, prop' := ⋯ }
+Tsq : ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).Homotopy u := C.compare.trans Hdisk
+hTsq : ∀ (z : ↑unitInterval × ↑unitInterval), Tsq z ∈ (interior X₂)ᶜ
+hMap : ↑unitInterval × ↑unitInterval → T := fun z => D.map ⟨Tsq z, ⋯⟩
+hMapCont : Continuous[_, inst✝] hMap
+t : ↑unitInterval
+⊢ f (diskIso ↑(upperSemicircle t)) ∈ sideSet U Side.bottom
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:115:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.compare.toFun (0, ⟨↑t / 4, ⋯⟩)
+in the target expression
+  C.compare (0, ⟨↑t / 4, ⋯⟩) ∈ Y₁
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0✝ : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+f : Disk 2 → ↑(W U) := (E.disk k).read
+Fdisk : ClosedDisk → ↑(W U) := fun z => f (diskIso ↑z)
+hFc : Continuous[_, instTopologicalSpaceSubtype] Fdisk
+hTip : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → upperSemicircle t = lowerSemicircle t
+u : Path C.p C.q := { toFun := fun t => Fdisk (upperSemicircle t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hdisk : C.lower.Homotopy u :=
+  { toFun := Fdisk ∘ ⇑diskQuotient, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯, prop' := ⋯ }
+Tsq : ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).Homotopy u := C.compare.trans Hdisk
+hTsq : ∀ (z : ↑unitInterval × ↑unitInterval), Tsq z ∈ (interior X₂)ᶜ
+hMap : ↑unitInterval × ↑unitInterval → T := fun z => D.map ⟨Tsq z, ⋯⟩
+hMapCont : Continuous[_, inst✝] hMap
+hUval : ∀ (t : ↑unitInterval), D.map ⟨u t, ⋯⟩ = D.value
+t : ↑unitInterval
+h0 :
+  C.compare.toFun (0, ⟨↑t / 4, ⋯⟩) =
+    ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).toContinuousMap ⟨↑t / 4, ⋯⟩
+hEq : C.compare (0, ⟨↑t / 4, ⋯⟩) ∈ Y₁
+⊢ C.left t ∈ Y₁
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:128:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.compare.toFun (0, ⟨1 / 2 + ↑t / 2, ⋯⟩)
+in the target expression
+  C.compare (0, ⟨1 / 2 + ↑t / 2, ⋯⟩) ∈ Y₁
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0✝ : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+f : Disk 2 → ↑(W U) := (E.disk k).read
+Fdisk : ClosedDisk → ↑(W U) := fun z => f (diskIso ↑z)
+hFc : Continuous[_, instTopologicalSpaceSubtype] Fdisk
+hTip : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → upperSemicircle t = lowerSemicircle t
+u : Path C.p C.q := { toFun := fun t => Fdisk (upperSemicircle t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hdisk : C.lower.Homotopy u :=
+  { toFun := Fdisk ∘ ⇑diskQuotient, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯, prop' := ⋯ }
+Tsq : ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).Homotopy u := C.compare.trans Hdisk
+hTsq : ∀ (z : ↑unitInterval × ↑unitInterval), Tsq z ∈ (interior X₂)ᶜ
+hMap : ↑unitInterval × ↑unitInterval → T := fun z => D.map ⟨Tsq z, ⋯⟩
+hMapCont : Continuous[_, inst✝] hMap
+hUval : ∀ (t : ↑unitInterval), D.map ⟨u t, ⋯⟩ = D.value
+hLval : ∀ (t : ↑unitInterval), D.map ⟨C.left t, ⋯⟩ = D.value
+t : ↑unitInterval
+h0 :
+  C.compare.toFun (0, ⟨1 / 2 + ↑t / 2, ⋯⟩) =
+    ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).toContinuousMap ⟨1 / 2 + ↑t / 2, ⋯⟩
+hEq : C.compare (0, ⟨1 / 2 + ↑t / 2, ⋯⟩) ∈ Y₁
+⊢ C.right t ∈ Y₁
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:154:14: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:176:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Tsq.toFun (0, 0)
+in the target expression
+  Tsq (0, 0) = C.left 0
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0 : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+f : Disk 2 → ↑(W U) := (E.disk k).read
+Fdisk : ClosedDisk → ↑(W U) := fun z => f (diskIso ↑z)
+hFc : Continuous[_, instTopologicalSpaceSubtype] Fdisk
+hTip : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → upperSemicircle t = lowerSemicircle t
+u : Path C.p C.q := { toFun := fun t => Fdisk (upperSemicircle t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hdisk : C.lower.Homotopy u :=
+  { toFun := Fdisk ∘ ⇑diskQuotient, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯, prop' := ⋯ }
+Tsq : ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).Homotopy u := C.compare.trans Hdisk
+hTsq : ∀ (z : ↑unitInterval × ↑unitInterval), Tsq z ∈ (interior X₂)ᶜ
+hMap : ↑unitInterval × ↑unitInterval → T := fun z => D.map ⟨Tsq z, ⋯⟩
+hMapCont : Continuous[_, inst✝] hMap
+hUval : ∀ (t : ↑unitInterval), D.map ⟨u t, ⋯⟩ = D.value
+hLval : ∀ (t : ↑unitInterval), D.map ⟨C.left t, ⋯⟩ = D.value
+hRval : ∀ (t : ↑unitInterval), D.map ⟨C.right t, ⋯⟩ = D.value
+γ_mark : Path D.value D.value := (M.path.map ⋯).cast ⋯ ⋯
+v : ↑unitInterval
+hp : Tsq (v, 0) = Tsq (0, 0)
+⊢ Tsq (0, 0) = C.left 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:179:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Tsq.toFun (0, 1)
+in the target expression
+  Tsq (0, 1) = C.right 1
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+k : Fin E.presentation.count
+hk : (E.presentation.mark k).side = Side.bottom
+M : MarkedPath Y := E.presentation.mark k
+h0 : ↑(M.path 0) ∈ Y₁
+hDiskSub : ∀ z ∈ cutDisk, (E.disk k).read z ∈ (interior X₂)ᶜ
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑(M.path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+f : Disk 2 → ↑(W U) := (E.disk k).read
+Fdisk : ClosedDisk → ↑(W U) := fun z => f (diskIso ↑z)
+hFc : Continuous[_, instTopologicalSpaceSubtype] Fdisk
+hTip : ∀ (t : ↑unitInterval), t = 0 ∨ t = 1 → upperSemicircle t = lowerSemicircle t
+u : Path C.p C.q := { toFun := fun t => Fdisk (upperSemicircle t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hdisk : C.lower.Homotopy u :=
+  { toFun := Fdisk ∘ ⇑diskQuotient, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯, prop' := ⋯ }
+Tsq : ((C.left.trans (S'.geometry.presentation.ambientMark k)).trans C.right).Homotopy u := C.compare.trans Hdisk
+hTsq : ∀ (z : ↑unitInterval × ↑unitInterval), Tsq z ∈ (interior X₂)ᶜ
+hMap : ↑unitInterval × ↑unitInterval → T := fun z => D.map ⟨Tsq z, ⋯⟩
+hMapCont : Continuous[_, inst✝] hMap
+hUval : ∀ (t : ↑unitInterval), D.map ⟨u t, ⋯⟩ = D.value
+hLval : ∀ (t : ↑unitInterval), D.map ⟨C.left t, ⋯⟩ = D.value
+hRval : ∀ (t : ↑unitInterval), D.map ⟨C.right t, ⋯⟩ = D.value
+γ_mark : Path D.value D.value := (M.path.map ⋯).cast ⋯ ⋯
+v : ↑unitInterval
+hp : Tsq (v, 1) = Tsq (0, 1)
+⊢ Tsq (0, 1) = C.right 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:184:43: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:199:8: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:220:63: error: unsolved goals
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+hAll :
+  ∀ (k : Fin E.presentation.count),
+    (E.presentation.mark k).side = Side.bottom →
+      ↑((E.presentation.mark k).path 0) ∈ Y₁ → ∀ z₂ ∈ cutDisk, (E.disk k).read z₂ ∉ interior X₂
+hMarks :
+  ∀ (k : Fin E.presentation.count) (hk : (E.presentation.mark k).side = Side.bottom),
+    (((E.presentation.mark k).path.map ⋯).cast ⋯ ⋯).Homotopic (Path.refl D.value)
+j₁ : C(↑X₁, ↑Y) := inc X₁ Y ⋯
+pY : SidePart Side.bottom Y := (intoSide Side.bottom ⋯) D.base
+γY : Path ((intoTail Side.bottom Y) pY) ((intoTail Side.bottom Y) pY) := D.loop.map ⋯
+hp : D.map ((inc X₁ (interior X₂)ᶜ ⋯) ((intoTail Side.bottom X₁) D.base)) = D.value
+hEq1 : ((D.loop.map ⋯).map ⋯).cast ⋯ ⋯ = (γY.map ⋯).cast ⋯ ⋯
+hEq2 : (Path.refl (D.map ((inc X₁ (interior X₂)ᶜ ⋯) ((intoTail Side.bottom X₁) D.base)))).cast ⋯ ⋯ = Path.refl D.value
+H : ((γY.map ⋯).cast ⋯ ⋯).Homotopy (Path.refl D.value)
+⊢ ((D.loop.map ⋯).cast ⋯ ⋯).cast hp hp = D.loop.map ⋯
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:220:76: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:231:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.compare.toFun (0, ?x)
+in the target expression
+  C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+k : Fin E.presentation.count
+left✝ : (E.presentation.mark k).side = Side.bottom
+hkY₁ : ↑((E.presentation.mark k).path 0) ∈ Y₁
+z₂ : Disk 2
+hz₂ : z₂ ∈ cutDisk
+hz₂Int : (E.disk k).read z₂ ∈ interior X₂
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑((E.presentation.mark k).path t) ∈ Y₁
+⊢ C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+              (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+        (Eq.refl true),
+      Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+              (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)))
+        (Eq.refl true)⟩
+  has type
+    0 ≤ 1 / 2 ∧ 1 / 2 ≤ 1
+  but is expected to have type
+    1 / 2 ∈ unitInterval
+  in the application
+    ⟨1 / 2, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRefuteCaseB.lean:30:25: error: unsolved goals
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : T2Space P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X₁ X₂ Y Y₁ : Set ↑(W U)
+L : NeatFrontier U Y
+n : ℕ
+hY : Y = Y₁ ∪ X₂
+hY₁ : IsClosed[instTopologicalSpaceSubtype] Y₁
+hX₂ : IsClosed[instTopologicalSpaceSubtype] X₂
+hDisj : Disjoint Y₁ X₂
+hX₁Y₁ : X₁ ⊆ Y₁
+hY₁Sub : Y₁ ⊆ (interior X₂)ᶜ
+T : Type
+inst✝ : TopologicalSpace T
+D : OutsideComponentDetector X₁ X₂ Side.bottom T
+S' : ExchangeState B n L
+hLink' : ExchangeGeometry.MarkedReads S'.geometry
+E : ExchangeGeometry B L := S'.geometry
+θ₁ : C(↑Y₁, T) := D.map.comp (inc Y₁ (interior X₂)ᶜ hY₁Sub)
+F : C(↑(Y₁ ∪ X₂), T)
+hFY₁ : ∀ (a : ↑Y₁), F ⟨↑a, ⋯⟩ = θ₁ a
+hFX₂ : ∀ (d : ↑X₂), F ⟨↑d, ⋯⟩ = (ContinuousMap.const (↑X₂) D.value) d
+θY : C(↑Y, T) := { toFun := fun y => F ⟨↑y, ⋯⟩, continuous_toFun := ⋯ }
+hθY₁ : ∀ (y : ↑Y) (hy : ↑y ∈ Y₁), θY y = D.map ⟨↑y, ⋯⟩
+hθX₂ : ∀ (y : ↑Y), ↑y ∈ X₂ → θY y = D.value
+hSideY : ∀ (y : ↑Y), ↑y ∈ sideSet U Side.bottom → θY y = D.value
+k : Fin E.presentation.count
+left✝ : (E.presentation.mark k).side = Side.bottom
+hkY₁ : ↑((E.presentation.mark k).path 0) ∈ Y₁
+z₂ : Disk 2
+hz₂ : z₂ ∈ cutDisk
+hz₂Int : (E.disk k).read z₂ ∈ interior X₂
+C : DiskMarkComparison S'.geometry.presentation k (S'.geometry.disk k).read
+hPathY₁ : ∀ (t : ↑unitInterval), ↑((E.presentation.mark k).path t) ∈ Y₁
+hCompHit : C.compare (0, ⟨1 / 2, ⋯⟩) ∈ Y₁
+hCompY₁ : ∀ (z : ↑unitInterval × ↑unitInterval), C.compare z ∈ Y₁
+z₁ : Disk 2 := diskIso ↑(lowerSemicircle 0)
+hz₁ : z₁ ∈ cutDisk
+hz₁Y₁ : (E.disk k).read z₁ ∈ Y₁
+x✝¹ : Finite E.Components := S'.finite_contours
+x✝ : Finite (contourComponents L (E.disk k).read) :=
+  Finite.of_injective (fun c => ⟨k, c⟩) fun a b h =>
+    Eq.casesOn (motive := fun a_1 t => (fun c => ⟨k, c⟩) b = a_1 → h ≍ t → a = b) h
+      (fun h_1 =>
+        Sigma.mk.noConfusion h_1 fun fst_eq snd_eq =>
+          Eq.ndrec (motive := fun b =>
+            ∀ (h : (fun c => ⟨k, c⟩) a = (fun c => ⟨k, c⟩) b), h ≍ Eq.refl ((fun c => ⟨k, c⟩) a) → a = b)
+            (fun h h_2 => Eq.refl a) (Eq.symm (eq_of_heq snd_eq)) h)
+      (Eq.refl ((fun c => ⟨k, c⟩) b)) (HEq.refl h)
+⊢ 2 ≤ S'.complexity
+
+exit=1 killed=None peak_rss_kb=4445296 secs=14 run=024-I3VRefuteCaseB

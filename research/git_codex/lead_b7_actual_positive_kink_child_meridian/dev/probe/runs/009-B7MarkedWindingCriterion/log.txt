@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_positive_kink_child_meridian/dev/probe/B7MarkedWindingCriterion.lean:63:34: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  oldCoreCoordinates G pin a
+of type
+  ↑(B7ChildRootCore.sourceRootCore Q a)ᶜ ≃ₜ ↑K
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_positive_kink_child_meridian/dev/probe/B7MarkedWindingCriterion.lean:83:54: error: Dependent elimination failed: Failed to solve equation
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding Q 0 ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).fst).1
+      ((CassonDesignRealization.ArbitraryTree.cap (Q.sign 0 ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).fst)
+          ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).snd
+          (Q.kinkCount (0 + 1) (B7A.vertex Q a 0 (rootVertex T))))
+        ((CassonDesignRealization.ArbitraryTree.block (Q.sign 1 (B7A.vertex Q a 0 (rootVertex T))))
+          ↑({ toFun := fun w => ⟨(markInBlock a) ↑w, ⋯⟩, continuous_toFun := ⋯ } markedNormal))) =
+    (CassonDesignRealization.ArbitraryTree.nodeEmbedding Q 0 ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).fst).1
+      ((CassonDesignRealization.ArbitraryTree.cap (Q.sign 0 ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).fst)
+          ((Q.children 0) (B7A.vertex Q a 0 (rootVertex T))).snd
+          (Q.kinkCount (0 + 1) (B7A.vertex Q a 0 (rootVertex T))))
+        ((CassonDesignRealization.ArbitraryTree.block (Q.sign 1 (B7A.vertex Q a 0 (rootVertex T))))
+          ↑({ toFun := fun w => ⟨(markInBlock a) ↑w, ⋯⟩, continuous_toFun := ⋯ } (incomingNormalCircle 0))))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_positive_kink_child_meridian/dev/probe/B7MarkedWindingCriterion.lean:101:45: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  (oldCoreCoordinates G pin a).symm
+of type
+  ↑K ≃ₜ ↑(B7ChildRootCore.sourceRootCore Q a)ᶜ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_positive_kink_child_meridian/dev/probe/B7MarkedWindingCriterion.lean:99:39: error: unsolved goals
+Q : LevelTree
+a : PortIndex Q 0
+G : GeometricTower Q 3
+pin : BlockPin G
+f : C(↑R, loopCircle)
+hf : winding (f.comp (markedCircleAtRoot a)) ≠ 0
+hw : ∀ (w : Vertex T 1), outgoingLongitudeWinding a f w = 0
+F : C(Exterior T, loopCircle)
+hF : F.comp (rootToExterior a) = f
+⊢ markedMeridianClass G pin a ≠ 1
+
+exit=1 killed=None peak_rss_kb=4507024 secs=119 run=009-B7MarkedWindingCriterion

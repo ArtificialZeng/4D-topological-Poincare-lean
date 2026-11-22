@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1CompactExcisionR3.lean:32:66: error: Application type mismatch: The argument
+  he x
+has type
+  ↑(e.toFun x) = ↑x
+but is expected to have type
+  e.toFun x = j x
+in the application
+  congrArg Subtype.val (he x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1CompactExcisionR3.lean:44:33: error: Application type mismatch: The argument
+  he (eK x)
+has type
+  ↑(e.toFun (eK x)) = ↑(eK x)
+but is expected to have type
+  ↑(eqv.toFun x) = ↑((singularPairRestriction j hj) x)
+in the application
+  congrArg Subtype.val (he (eK x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1CompactExcisionR3.lean:70:20: error: invalid `▸` notation, expected result type of cast is 
+  H (t, ↑y) ∈ compactSide X
+however, the equality 
+  Eq.symm (hfix t hy)
+of type 
+  id ↑y = (fun x => H (t, x)) ↑y
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1CompactExcisionR3.lean:78:10: error: invalid `▸` notation, expected result type of cast is 
+  (fun y => h (t, y)) y ∈ K
+however, the equality 
+  Eq.symm (hfix t hy)
+of type 
+  id ↑y = (fun x => H (t, x)) ↑y
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/excision/dev/probe/H2FC1CompactExcisionR3.lean:117:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Bijective ⇑(integralRelativeHomologyMap k _a ⋯)
+Error: invalid have declaration, term
+  fun x h => h
+has type
+  ∀ x ∈ Subtype.val ⁻¹' V, x ∈ Subtype.val ⁻¹' V
+but is expected to have type
+  MapsTo (⇑_a) (Subtype.val ⁻¹' V) V
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+k n : ℕ
+X : Set ↑(W U)
+hX : IsClosed[instTopologicalSpaceSubtype] X
+D : Set ↑(W U)
+H : C(↑unitInterval × ↑(W U), ↑(W U))
+left✝² : IsCompact D
+left✝¹ : D ⊆ X
+hroom : frontier X ⊆ interior (compactSide X ∪ D)
+h0 : ∀ (x : ↑(W U)), H (0, x) = x
+left✝ : ∀ (t : ↑unitInterval), MapsTo (fun x => H (t, x)) X X
+hfix : ∀ (t : ↑unitInterval), EqOn (fun x => H (t, x)) id (compactSide X)
+hside : ∀ (t : ↑unitInterval) (s : H1.Handle.Side), MapsTo (fun x => H (t, x)) (sideSet U s) (sideSet U s)
+hD : ∀ (t : ↑unitInterval), MapsTo (fun x => H (t, x)) D D
+hend : MapsTo (fun x => H (1, x)) D (frontier X)
+Y : Set ↑(W U) := ambientBase n X
+V0 : Set ↑(W U) := sideSet U (minusSide n)
+K0 : Set ↑(W U) := compactSide X
+V : Set ↑Y := Subtype.val ⁻¹' V0
+K : Set ↑Y := Subtype.val ⁻¹' K0
+Q : Set ↑Y := Subtype.val ⁻¹' (K0 ∪ D)
+hKQ : K ⊆ Q
+hstay : ∀ (t : ↑unitInterval) (y : ↑Y), H (t, ↑y) ∈ Y
+h : C(↑unitInterval × ↑Y, ↑Y) := { toFun := fun q => ⟨H (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+hStart : ∀ (y : ↑Y), h (0, y) = y
+hK : ∀ (t : ↑unitInterval), MapsTo (fun y => h (t, y)) K K
+hV : ∀ (t : ↑unitInterval), MapsTo (fun y => h (t, y)) V V
+hQ : ∀ (t : ↑unitInterval), MapsTo (fun y => h (t, y)) Q Q
+hQ1 : MapsTo (fun y => h (1, y)) Q K
+hb : isHomotopyEquivInclusion K Q
+hs : isHomotopyEquivInclusion (K ∩ V) (Q ∩ V)
+hcover : interior Q ∪ interior V = univ
+hcomp :
+  Bijective
+    (⇑(integralRelativeHomologyMap k (singularSubspaceInclusion Q) ⋯) ∘
+      ⇑(integralRelativeHomologyMap k (inc K Q hKQ) ⋯))
+⊢ Bijective ⇑(integralRelativeHomologyMap k (singularSubspaceInclusion K) ⋯)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    fun x h => h
+  has type
+    ∀ x ∈ Subtype.val ⁻¹' V, x ∈ Subtype.val ⁻¹' V
+  but is expected to have type
+    MapsTo (⇑(singularSubspaceInclusion K)) (Subtype.val ⁻¹' V) V
+
+exit=1 killed=None peak_rss_kb=4811776 secs=63 run=003-H2FC1CompactExcisionR3

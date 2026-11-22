@@ -1,0 +1,35 @@
+Poincare4D.B2S.exists_original_modified_flow_passage {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} (X : OneCrossing C) {K : Set ↑(W U)} (hK : IsCompact K)
+  (hKΓ : closure (range X.gamma) ⊆ interior K) (hRoom : K ⊆ originalCancellationRoom D)
+  (hLyapunov :
+    ∀ (O : Set ↑(W U)),
+      IsOpen O →
+        closure (range X.gamma) ⊆ O →
+          ∃ L,
+            ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L ∧
+              originalLyapunovBad C K L ⊆ O ∧ ∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) :
+  ∃ O L A Φ,
+    IsOpen O ∧
+      closure (range X.gamma) ⊆ O ∧
+        OriginalNoReturn C K O ∧
+          (∀ (x : ↑(W U)), Φ x 0 = x) ∧
+            (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) ∧
+              (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+                (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => Φ q.2 q.1) ∧
+                  (∀ (x : ↑(W U)) (t : ℝ),
+                      (Φ x t ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                        (Φ x t ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                    (∃ η,
+                        0 < η ∧
+                          2 * η < C.b - C.a ∧
+                            ∀ (x : ↑(W U)),
+                              S.f x ∈ Icc C.a (C.a + η) ∪ Icc (C.b - η) C.b →
+                                x ∉ A.changeSupport ∧ dfV fiveModel S.f A.field x = -1) ∧
+                      ∃ B,
+                        0 < B ∧
+                          ∀ (x : ↑(W U)),
+                            S.f x ∈ Icc C.a C.b →
+                              ∃ t ∈ Icc 0 B,
+                                S.f (Φ x t) = C.a ∧
+                                  (∀ u ∈ Icc 0 t, S.f (Φ x u) ∈ Icc C.a C.b) ∧ ∀ u ∈ Ico 0 t, C.a < S.f (Φ x u)

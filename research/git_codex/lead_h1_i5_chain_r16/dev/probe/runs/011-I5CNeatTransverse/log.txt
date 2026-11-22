@@ -1,0 +1,316 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:37:6: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add x₀ (HasDerivAt.smul_const (hasDerivAt_id 0) v)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => x₀ + id x • v) v 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => x₀ + t • v) v 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:39:41: error: Application type mismatch: The argument
+  Eq.symm h0 ▸ DifferentiableAt.hasFDerivAt hf
+has type
+  HasFDerivAt f (fderiv ℝ f (x₀ + 0 • v)) (x₀ + 0 • v)
+but is expected to have type
+  HasFDerivAt f L₁ (x₀ + 0 • v)
+in the application
+  HasFDerivAt.comp_hasDerivAt 0 (Eq.symm h0 ▸ DifferentiableAt.hasFDerivAt hf)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:130:12: error(lean.unknownIdentifier): Unknown identifier `continuousWithinAt_extChartAt_symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:131:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑φ.symm (↑φ w)
+in the target expression
+  ContinuousAt (↑φ.symm) (↑φ w)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y O : Set ↑(W U)
+N : NeatFrontier U X
+M : NeatFrontier U Y
+hout : Y \ O = X \ O
+D : Disk 2 → ↑(W U)
+hD : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ D
+z : Disk 2
+hz_int : D z ∈ interiorStratum U
+hz_fr : D z ∈ frontier X
+hz_out : D z ∉ closure[instTopologicalSpaceSubtype] O
+w : ↑(W U) := D z
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+φ : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel w
+hmem_t : ↑φ w ∈ interior (range ↑nativeModel)
+hrange : range ↑nativeModel ∈ 𝓝 (↑φ w)
+htarget_nhds : φ.target ∈ 𝓝 (↑φ w)
+hO_nhds : (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 w
+hsymm_w : ↑φ.symm (↑φ w) = w
+hcont : ContinuousAt (↑φ.symm) (↑φ w)
+⊢ ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 (↑φ w)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:141:8: error(lean.unknownIdentifier): Unknown identifier `mfderiv_eq_fderivWithin`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:143:8: error(lean.unknownIdentifier): Unknown identifier `mfderiv_eq_fderivWithin`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:154:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.c ≤ N.ρ (↑φ.symm x)
+in the target expression
+  N.c ≤ (N.ρ ∘ ↑φ.symm) x ↔ M.c ≤ (M.ρ ∘ ↑φ.symm) x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y O : Set ↑(W U)
+N : NeatFrontier U X
+M : NeatFrontier U Y
+hout : Y \ O = X \ O
+D : Disk 2 → ↑(W U)
+hD : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ D
+z : Disk 2
+hz_int : D z ∈ interiorStratum U
+hz_fr : D z ∈ frontier X
+hz_out : D z ∉ closure[instTopologicalSpaceSubtype] O
+w : ↑(W U) := D z
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+φ : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel w
+hmem_t : ↑φ w ∈ interior (range ↑nativeModel)
+hrange : range ↑nativeModel ∈ 𝓝 (↑φ w)
+htarget_nhds : φ.target ∈ 𝓝 (↑φ w)
+hO_nhds : (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 w
+hsymm_w : ↑φ.symm (↑φ w) = w
+hpre_nhds : ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 (↑φ w)
+G : Set (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+hGsub : G ⊆ φ.target ∩ ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ
+hGopen : IsOpen G
+hxG : ↑φ w ∈ G
+hN_mdiff : MDiffAt N.ρ w
+hM_mdiff : MDiffAt M.ρ w
+hN_diff : DifferentiableAt ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hM_diff : DifferentiableAt ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hmfN : mfderiv% N.ρ w = fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hmfM : mfderiv% M.ρ w = fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hNw : N.ρ w = N.c
+hMw : M.ρ w = M.c
+hNne : fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hMne : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+x : Euclidean4 × EuclideanSpace ℝ (Fin 1)
+hx : x ∈ G
+hxO : ↑φ.symm x ∉ closure[instTopologicalSpaceSubtype] O
+hxX : ↑φ.symm x ∈ X ↔ N.c ≤ N.ρ (↑φ.symm x)
+hxY : ↑φ.symm x ∈ Y ↔ M.c ≤ M.ρ (↑φ.symm x)
+⊢ N.c ≤ (N.ρ ∘ ↑φ.symm) x ↔ M.c ≤ (M.ρ ∘ ↑φ.symm) x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:166:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.1129 ?m.1130)).symm ∘SL
+    fderiv ?m.1121 ?m.1129 ?m.1130 ∘SL ↑(NormedSpace.fromTangentSpace ?m.1130)
+in the target expression
+  fderiv ℝ (N.ρ ∘ D) z = mfderiv% N.ρ w ∘SL mfderiv% D z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y O : Set ↑(W U)
+N : NeatFrontier U X
+M : NeatFrontier U Y
+hout : Y \ O = X \ O
+D : Disk 2 → ↑(W U)
+hD : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ D
+z : Disk 2
+hz_int : D z ∈ interiorStratum U
+hz_fr : D z ∈ frontier X
+hz_out : D z ∉ closure[instTopologicalSpaceSubtype] O
+w : ↑(W U) := D z
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+φ : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel w
+hmem_t : ↑φ w ∈ interior (range ↑nativeModel)
+hrange : range ↑nativeModel ∈ 𝓝 (↑φ w)
+htarget_nhds : φ.target ∈ 𝓝 (↑φ w)
+hO_nhds : (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 w
+hsymm_w : ↑φ.symm (↑φ w) = w
+hpre_nhds : ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 (↑φ w)
+G : Set (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+hGsub : G ⊆ φ.target ∩ ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ
+hGopen : IsOpen G
+hxG : ↑φ w ∈ G
+hN_mdiff : MDiffAt N.ρ w
+hM_mdiff : MDiffAt M.ρ w
+hN_diff : DifferentiableAt ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hM_diff : DifferentiableAt ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hmfN : mfderiv% N.ρ w = fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hmfM : mfderiv% M.ρ w = fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hNw : N.ρ w = N.c
+hMw : M.ρ w = M.c
+hNne : fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hMne : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hiff : ∀ x ∈ G, N.c ≤ (N.ρ ∘ ↑φ.symm) x ↔ M.c ≤ (M.ρ ∘ ↑φ.symm) x
+r : ℝ
+hrpos : 0 < r
+hr : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) = r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hD_mdiff : MDiffAt D z
+⊢ fderiv ℝ (N.ρ ∘ D) z = mfderiv% N.ρ w ∘SL mfderiv% D z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% N.ρ w ∘SL mfderiv% D z
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, Disk 2) z) (instTopologicalSpaceTangentSpace 𝓘(ℝ, Disk 2) z)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, Disk 2) z).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (N.ρ w))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (N.ρ w)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (N.ρ w)).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, Disk 2) z) (instModuleTangentSpace 𝓘(ℝ, ℝ) (N.ρ w))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (Disk 2)
+      (PiLp.topologicalSpace 2 fun x => ℝ) (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid ℝ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAddCommGroup.toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) Semiring.toModule
+  in the application
+    fderiv ℝ (N.ρ ∘ D) z = mfderiv% N.ρ w ∘SL mfderiv% D z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.1231 ?m.1232)).symm ∘SL
+    fderiv ?m.1223 ?m.1231 ?m.1232 ∘SL ↑(NormedSpace.fromTangentSpace ?m.1232)
+in the target expression
+  fderiv ℝ (M.ρ ∘ D) z = mfderiv% M.ρ w ∘SL mfderiv% D z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y O : Set ↑(W U)
+N : NeatFrontier U X
+M : NeatFrontier U Y
+hout : Y \ O = X \ O
+D : Disk 2 → ↑(W U)
+hD : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ D
+z : Disk 2
+hz_int : D z ∈ interiorStratum U
+hz_fr : D z ∈ frontier X
+hz_out : D z ∉ closure[instTopologicalSpaceSubtype] O
+w : ↑(W U) := D z
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+φ : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel w
+hmem_t : ↑φ w ∈ interior (range ↑nativeModel)
+hrange : range ↑nativeModel ∈ 𝓝 (↑φ w)
+htarget_nhds : φ.target ∈ 𝓝 (↑φ w)
+hO_nhds : (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 w
+hsymm_w : ↑φ.symm (↑φ w) = w
+hpre_nhds : ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 (↑φ w)
+G : Set (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+hGsub : G ⊆ φ.target ∩ ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ
+hGopen : IsOpen G
+hxG : ↑φ w ∈ G
+hN_mdiff : MDiffAt N.ρ w
+hM_mdiff : MDiffAt M.ρ w
+hN_diff : DifferentiableAt ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hM_diff : DifferentiableAt ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hmfN : mfderiv% N.ρ w = fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hmfM : mfderiv% M.ρ w = fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hNw : N.ρ w = N.c
+hMw : M.ρ w = M.c
+hNne : fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hMne : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hiff : ∀ x ∈ G, N.c ≤ (N.ρ ∘ ↑φ.symm) x ↔ M.c ≤ (M.ρ ∘ ↑φ.symm) x
+r : ℝ
+hrpos : 0 < r
+hr : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) = r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hD_mdiff : MDiffAt D z
+hcN : fderiv ℝ (N.ρ ∘ D) z = mfderiv% N.ρ w ∘SL mfderiv% D z
+⊢ fderiv ℝ (M.ρ ∘ D) z = mfderiv% M.ρ w ∘SL mfderiv% D z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% M.ρ w ∘SL mfderiv% D z
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, Disk 2) z) (instTopologicalSpaceTangentSpace 𝓘(ℝ, Disk 2) z)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, Disk 2) z).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (M.ρ w))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (M.ρ w)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (M.ρ w)).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, Disk 2) z) (instModuleTangentSpace 𝓘(ℝ, ℝ) (M.ρ w))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (Disk 2)
+      (PiLp.topologicalSpace 2 fun x => ℝ) (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid ℝ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAddCommGroup.toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) Semiring.toModule
+  in the application
+    fderiv ℝ (M.ρ ∘ D) z = mfderiv% M.ρ w ∘SL mfderiv% D z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CNeatTransverse.lean:170:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?c • ?h) ∘SL ?f
+in the target expression
+  (r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)) ∘SL mfderiv% D z = r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ∘SL mfderiv% D z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y O : Set ↑(W U)
+N : NeatFrontier U X
+M : NeatFrontier U Y
+hout : Y \ O = X \ O
+D : Disk 2 → ↑(W U)
+hD : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ D
+z : Disk 2
+hz_int : D z ∈ interiorStratum U
+hz_fr : D z ∈ frontier X
+hz_out : D z ∉ closure[instTopologicalSpaceSubtype] O
+w : ↑(W U) := D z
+hb : ModelWithCorners.boundary ↑(CappedCylinder ↑U) = range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hin : nativeModel.IsInteriorPoint w
+φ : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel w
+hmem_t : ↑φ w ∈ interior (range ↑nativeModel)
+hrange : range ↑nativeModel ∈ 𝓝 (↑φ w)
+htarget_nhds : φ.target ∈ 𝓝 (↑φ w)
+hO_nhds : (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 w
+hsymm_w : ↑φ.symm (↑φ w) = w
+hpre_nhds : ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ ∈ 𝓝 (↑φ w)
+G : Set (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+hGsub : G ⊆ φ.target ∩ ↑φ.symm ⁻¹' (closure[instTopologicalSpaceSubtype] O)ᶜ
+hGopen : IsOpen G
+hxG : ↑φ w ∈ G
+hN_mdiff : MDiffAt N.ρ w
+hM_mdiff : MDiffAt M.ρ w
+hN_diff : DifferentiableAt ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hM_diff : DifferentiableAt ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hmfN : mfderiv% N.ρ w = fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hmfM : mfderiv% M.ρ w = fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w)
+hNw : N.ρ w = N.c
+hMw : M.ρ w = M.c
+hNne : fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hMne : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) ≠ 0
+hiff : ∀ x ∈ G, N.c ≤ (N.ρ ∘ ↑φ.symm) x ↔ M.c ≤ (M.ρ ∘ ↑φ.symm) x
+r : ℝ
+hrpos : 0 < r
+hr : fderiv ℝ (M.ρ ∘ ↑φ.symm) (↑φ w) = r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+hD_mdiff : MDiffAt D z
+hcN : fderiv ℝ (N.ρ ∘ D) z = mfderiv% N.ρ w ∘SL mfderiv% D z
+hcM : fderiv ℝ (M.ρ ∘ D) z = mfderiv% M.ρ w ∘SL mfderiv% D z
+⊢ (r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)) ∘SL mfderiv% D z = r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w) ∘SL mfderiv% D z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (Euclidean4 × EuclideanSpace ℝ (Fin 1)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Prod.normedAddCommGroup.toAddCommMonoid ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Real.instAddCommGroup.toAddCommMonoid Prod.normedSpace.toModule Semiring.toModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel w) (instTopologicalSpaceTangentSpace nativeModel w)
+      (instAddCommGroupTangentSpace nativeModel w).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (M.ρ w))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (M.ρ w)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (M.ρ w)).toAddCommMonoid
+      (instModuleTangentSpace nativeModel w) (instModuleTangentSpace 𝓘(ℝ, ℝ) (M.ρ w))
+  in the application
+    (r • fderiv ℝ (N.ρ ∘ ↑φ.symm) (↑φ w)).comp
+
+exit=1 killed=None peak_rss_kb=3855696 secs=58 run=011-I5CNeatTransverse

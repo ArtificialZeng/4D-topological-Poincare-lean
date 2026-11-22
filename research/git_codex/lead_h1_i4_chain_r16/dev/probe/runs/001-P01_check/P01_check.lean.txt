@@ -1,0 +1,21 @@
+import H1I2Status
+import H1FStages
+import H1ASuppliers
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMayerVietoris
+import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
+import DifferentialGeometry.Topology.Homology.HurewiczTwo
+
+open Poincare4D.H1 Poincare4D.H1.Handle DifferentialGeometry.Topology
+open Section10Skeleton OriginalCountableMorseDecomposition
+
+#print OriginalRealization
+#print RelativePi1Zero
+#check @i4GeometryWR21
+#check @H1I2.improveTargets_of_geometry
+#check @hcCompactLevelCollarsTarget_holds
+#check @handleNeatTargetR2_holds
+#check @integralRelativeOpenExcisionIso
+#check @integralRelativeChainSequence_shortExact
+#check @H1F.componentsMeetFrontier_of_side

@@ -1,0 +1,100 @@
+import H345Leaves
+import RGCNonVacuity
+import H3SanityR4
+
+/-! Checks for the resolved degeneracies and the concrete R4 operands.
+The unary tower witnesses antecedents of placement. A full anchored H2–H5
+model would additionally need the placement, returns, and live motion. -/
+noncomputable section
+set_option autoImplicit false
+open Set Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H345
+
+open Section10Skeleton OriginalCountableMorseDecomposition
+open H2F H2R5 H3 H2R5Port H3.SanityR4
+open PlacementContractR3 PlacementContractR4 R4NonVacuity
+open FiniteBranchingPlumbingTower
+
+/-- A genuine nonterminal six-stage operand of the Row 8 source theorem. -/
+theorem unary_source_operand :
+    Nonempty (GeometricTower JointAssociation.unary 5) :=
+  nonempty_actualGeometricTower5 _ unary_nonterminal
+
+/-- The native retained atlas on an explicit unary defining geometry. -/
+theorem unary_retained_operand :
+    Nonempty (RetainedGeometryR4 (ActualStableStage.definingData JointAssociation.unary unary_nonterminal)) :=
+  unary_explicit_data_nonempty.1
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {R : OriginalRealization U}
+  {E : Section10SkeletonR2.ImprovedEndsR2 R} {Bc : BlueprintCore E}
+  {T : RawMiddleR3 Bc} {N : PassNormalizationR3 T} {J : RequestFamilyR3 T}
+  {H : ReturnedFamilyR3 J}
+
+/-- The legacy predicate can be selected independently of an actual action. -/
+def falseWhitney (R : OriginalRealization U) : RemainingGeometryR3 R where
+  protected_exchanges := fun _ => False
+  blueprint := fun _ _ => False
+  towers := fun _ _ _ => False
+  passes := fun _ _ _ _ => False
+  whitney_formula := fun _ _ _ _ _ _ => False
+  exchange_geometry := fun _ _ _ _ _ _ _ _ _ => False
+
+theorem falseWhitney_refutes_legacy (N : PassNormalizationR3 T) (H : ReturnedFamilyR3 J) :
+    ¬ H5TargetR3 R (falseWhitney R) N H := by
+  rintro ⟨_motion, h, _action⟩
+  exact h
+
+/-- Nonempty plus and minus carriers already suffice to separate the support
+formulas as set-theoretic implications. This checks the inference at H5/H6. -/
+theorem broad_support_insufficient :
+    ∃ (S Kplus Kminus Casson : Set (Fin 3)), Kplus.Nonempty ∧ Kminus.Nonempty ∧
+      S ⊆ Kplus ∪ Kminus ∪ Casson ∧ ¬ S ⊆ Kplus := by
+  refine ⟨{1}, {0}, {1}, {2}, ⟨0, rfl⟩, ⟨1, rfl⟩, ?_, ?_⟩
+  · exact (subset_union_right : ({1} : Set (Fin 3)) ⊆ {0} ∪ {1}).trans subset_union_left
+  · intro h
+    have he : (1 : Fin 3) = 0 := h (by simp)
+    omega
+
+section Compare
+variable {O : H1.H1Output R} {B : BlueprintR21 O}
+
+theorem no_zero_comparison_with_three (J : JointDraft B) (h : JointChecks J)
+    (σ : H3.Handle B.core) (hσ : σ.is3 1) (hz : J.compare3 = 0) :
+    ¬ CharacteristicCompareLeaf J h := by
+  intro hc
+  exact compare3_ne_zero_of_three hc σ hσ hz
+
+theorem no_zero_comparison_with_two (J : JointDraft B) (h : JointChecks J)
+    (σ : H3.Handle B.core) (hσ : ¬ σ.is3 1) (hz : J.compare2 = 0) :
+    ¬ CharacteristicCompareLeaf J h := by
+  intro hc
+  exact compare2_ne_zero_of_two hc σ hσ hz
+
+theorem identity_incidence_two_parities :
+    identityIncR4 (Sum.inr 0) (Sum.inl 0) = 1 ∧
+      identityIncR4 (Sum.inl 1) (Sum.inr 1) = 1 :=
+  ⟨even_identity_signR4, odd_identity_signR4⟩
+
+end Compare
+
+section ActualMotion
+variable {O : H1.H1Output R} {B : BlueprintR21 O} {F : FlowExportR3 B}
+  {Pk : PackageR3 B F} {Ho : H4ReadR4 Pk}
+
+theorem casson_fixed_outside_plus (I : H5ReadR4 Pk Ho) (h : WholeMotionLeaf I)
+    (i : ℕ) (t : unitInterval) (x : W U)
+    (hx : x ∉ ⋃ j, (Ho.returns.Bchosen i j).tube.box.target) :
+    (Pk.a.bsys i).casson.map t x = x := by
+  rw [← I.b.half_casson]
+  exact wholeMotion_fixed_outside I h i (firstHalf t) x hx
+
+theorem casson_motion_refutes_port_support (I : H5ReadR4 Pk Ho)
+    (i : ℕ) (t : unitInterval) (x : W U)
+    (hx : x ∉ ⋃ j, (Ho.returns.Bchosen i j).tube.box.target)
+    (hmoved : (Pk.a.bsys i).casson.map t x ≠ x) :
+    ¬ WholeMotionLeaf I := fun h => hmoved (casson_fixed_outside_plus I h i t x hx)
+
+end ActualMotion
+end Poincare4D.H345

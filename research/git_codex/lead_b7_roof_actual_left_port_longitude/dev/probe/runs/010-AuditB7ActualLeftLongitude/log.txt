@@ -1,0 +1,58 @@
+torusPhaseRead_anchor D a : (torusPhaseRead a) (markedAnchor D a) = 0
+pushToParentLongitude D
+  a : (parentTorusIn D a).HomotopyRel ((rootMarkedLongitude D a).comp (torusPhaseRead a)) {markedAnchor D a}
+rootMarkedLongitude_parent D
+  a : ∀ (θ : loopCircle),
+  ↑((rootMarkedLongitude D a) θ) = (parentIn ↑(seam Q a)) (attach (↑(seam Q a)) (parentLongitudeParameter a θ))
+rootMarkedLongitudeLoop_parent D
+  a : ∀ (t : ↑I),
+  ↑((rootMarkedLongitudeLoop D a) t) = (parentIn ↑(seam Q a)) (attach (↑(seam Q a)) (parentLongitudeParameter a ↑↑t))
+leftTorusPi1_throughLongitude D
+  a : ∀ (p : Path (markedAnchor D a) (markedAnchor D a)),
+  ((principalRetraction D).pi1Equiv ((leftTorusLeg D a) (markedAnchor D a)))
+      ((FundamentalGroup.map (leftTorusLeg D a) (markedAnchor D a)) (FundamentalGroup.fromPath ⟦p⟧)) =
+    (FundamentalGroup.mapOfEq (rootMarkedLongitude D a) ⋯)
+      ((FundamentalGroup.mapOfEq (torusPhaseRead a) ⋯) (FundamentalGroup.fromPath ⟦p⟧))
+stepRootFaceIn_anchor D F a : (stepRootFaceIn D F a) (parentLongitudeAnchor D a) = stepLeftBase D F a
+stepLongitudeLoop_parent D F
+  a : ∀ (t : ↑I),
+  ↑↑((stepLongitudeLoop D F a) t) = (parentIn ↑(seam Q a)) (attach (↑(seam Q a)) (parentLongitudeParameter a ↑↑t))
+stepLeftThroughLongitude D F a
+  ha : (stepInterLeft D F a).HomotopyRel ((stepMarkedLongitude D F a).comp (stepLongitudePhase D F a ha))
+  {stepOverlapBase D F a}
+stepLeftArrow_throughLongitude D F a
+  ha : GrpCat.Hom.hom (stepLeftArrow D F a) = (stepLongitudePi1 D F a).comp (stepPhasePi1 D F a ha)
+stepLeftArrow_range D F a
+  ha : range ⇑(GrpCat.Hom.hom (stepLeftArrow D F a)) = ↑(Subgroup.zpowers (stepLongitudeClass D F a))
+stepLeftNormalClosure_eq_longitude D F a
+  ha : Subgroup.normalClosure (range ⇑(GrpCat.Hom.hom (stepLeftArrow D F a))) =
+  Subgroup.normalClosure {stepLongitudeClass D F a}
+actualSingleLongitudeEquiv D F a ha : StepGroup D F a ≃* Monoid.CoprodI (LongitudeFactors D F a)
+stepLeftArrow_throughRootFace D F a
+  ha : GrpCat.Hom.hom (stepLeftArrow D F a) =
+  (FundamentalGroup.mapOfEq (stepRootFaceIn D F a) ⋯).comp
+    ((FundamentalGroup.mapOfEq (rootMarkedLongitude D a) ⋯).comp (stepPhasePi1 D F a ha))
+stepLongitudeClass_in_face D F
+  a : (FundamentalGroup.mapOfEq (stepRootFaceIn D F a) ⋯) (rootLongitudeClass D a) = stepLongitudeClass D F a
+actualSingleLongitude_left D F a
+  ha : ∀ (x : StepLeftGroup D F a),
+  (actualSingleLongitudeEquiv D F a ha) ((GrpCat.Hom.hom (stepLeftAmbient D F a)) x) =
+    Monoid.CoprodI.of ((QuotientGroup.mk' (Subgroup.normalClosure {stepLongitudeClass D F a})) x)
+actualSingleLongitude_right D F a
+  ha : ∀ (x : StepRightGroup D F a),
+  (actualSingleLongitudeEquiv D F a ha) ((GrpCat.Hom.hom (stepRightAmbient D F a)) x) =
+    Monoid.CoprodI.of ((actualChildFactor D F a) x)
+Poincare4D.B7RoofCover.markedLongitude_original_killed {Q : LevelTree} (K : B7UpperAccess.Input Q)
+  (E : Radii (fromUpperInput K)) (F : Set (PortIndex Q 0)) (a : PortIndex Q 0) (ha : a ∉ F) :
+  (ambientToJointPi1 K E F a).symm
+      ((FundamentalGroup.map (subsetMap ⋯) (stepAnchor E F a))
+        ((GrpCat.Hom.hom (stepLeftAmbient E F a)) (stepLongitudeClass E F a))) =
+    1
+B7_ACTUAL_LEFT_LONGITUDE_AUDIT_PASS owned=136 closure=88140 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7RoofCover.leftTorusPi1_throughLongitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.stepLeftArrow_throughLongitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.stepLeftNormalClosure_eq_longitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.actualSingleLongitudeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7RoofCover.markedLongitude_original_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=0 secs=62 run=010-AuditB7ActualLeftLongitude

@@ -1,0 +1,212 @@
+@principalInclusion : {Q : FiniteBranchingPlumbingTower.LevelTree} →
+  (h41 : Row4Design.theorem41Strong) →
+    (G : PlacementContractR3.GeometricTower Q 3) →
+      (pin : Thm51Rows34.R2.BlockPin G) →
+        C(↑(B7RestrictedRoof.principalOpen h41 G pin), ↑(B7RoofCover.principal (B7RestrictedRoof.radii h41 G pin)))
+@principal_track : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (t : ↑I)
+  (x : ↑(B7RestrictedRoof.principalOpen h41 G pin)),
+  (principalInclusion h41 G pin) ((B7RestrictedRoof.principalRetraction h41 G pin).track (t, x)) =
+    (B7RoofCover.principalRetraction (B7RestrictedRoof.radii h41 G pin)).motion (t, (principalInclusion h41 G pin) x)
+@retractions_natural : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G),
+  (faceInclusion Q).comp (B7RestrictedRoof.principalRetraction h41 G pin).retraction =
+    (B7RoofCover.principalRetraction (B7RestrictedRoof.radii h41 G pin)).retract.comp (principalInclusion h41 G pin)
+@inclusions_natural : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G),
+  (principalInclusion h41 G pin).comp (restrictedFaceIn h41 G pin) = (oldFaceIn h41 G pin).comp (faceInclusion Q)
+@principal_common : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  (principalInclusion h41 G pin) ((restrictedFaceIn h41 G pin) (B7AnnularAccess.survivingOutsideFace h41 G pin p hp)) =
+    (oldFaceIn h41 G pin) (B7Shared.sharedPoint Q p)
+@pi1_natural : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  (facePi1 h41 G pin p hp).comp (restrictedRead h41 G pin p hp) =
+    (oldRead h41 G pin p).comp (principalPi1 h41 G pin p hp)
+@restrictedRead_bijective : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Bijective ⇑(restrictedRead h41 G pin p hp)
+@oldRead_bijective : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q),
+  Function.Bijective ⇑(oldRead h41 G pin p)
+@principalPi1_injective_iff : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Injective ⇑(principalPi1 h41 G pin p hp) ↔ Function.Injective ⇑(facePi1 h41 G pin p hp)
+@principalPi1_range_read : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Subgroup.map (oldRead h41 G pin p) (principalPi1 h41 G pin p hp).range = (facePi1 h41 G pin p hp).range
+@firstLeft_inclusion : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+  (B7RestrictedPort.toOldLeft h41 G pin ∅ a).comp (principalIntoFirstLeft h41 G pin a).toHomotopyEquiv.toFun =
+    (oldPrincipalIntoFirstLeft h41 G pin a).toHomotopyEquiv.toFun.comp (principalInclusion h41 G pin)
+@firstLeft_longitude : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (v : FundamentalGroup DifferentialGeometry.Topology.loopCircle 0),
+  (B7RestrictedPort.compareLeft h41 G pin ∅ a)
+      ((GrpCat.Hom.hom
+          (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft (B7RestrictedPort.stepLeft h41 G pin ∅ a)
+            (B7RestrictedPort.stepRight h41 G pin ∅ a) (B7RestrictedPort.stepAnchor h41 G pin ∅ a) ⋯))
+        ((FundamentalGroup.mapOfEq (B7RestrictedPort.overlapLongitudeSection h41 G pin ∅ a) ⋯) v)) =
+    (GrpCat.Hom.hom
+        (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft
+          (B7RoofCover.stepLeft (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepRight (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepAnchor (B7RestrictedRoof.radii h41 G pin) ∅ a) ⋯))
+      ((FundamentalGroup.mapOfEq (B7RoofCover.stepLongitudeSection (B7RestrictedRoof.radii h41 G pin) ∅ a) ⋯) v)
+@firstLeft_overlap_image : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+  Subgroup.map (B7RestrictedPort.compareLeft h41 G pin ∅ a)
+      (GrpCat.Hom.hom
+          (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft (B7RestrictedPort.stepLeft h41 G pin ∅ a)
+            (B7RestrictedPort.stepRight h41 G pin ∅ a) (B7RestrictedPort.stepAnchor h41 G pin ∅ a) ⋯)).range =
+    (GrpCat.Hom.hom
+        (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft
+          (B7RoofCover.stepLeft (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepRight (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepAnchor (B7RestrictedRoof.radii h41 G pin) ∅ a) ⋯)).range
+@firstLeft_old_relators_in_range : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+  (GrpCat.Hom.hom
+        (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft
+          (B7RoofCover.stepLeft (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepRight (B7RestrictedRoof.radii h41 G pin) ∅ a)
+          (B7RoofCover.stepAnchor (B7RestrictedRoof.radii h41 G pin) ∅ a) ⋯)).range ≤
+    (B7RestrictedPort.compareLeft h41 G pin ∅ a).range
+@compareFirstLeft_at_root : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (x : ↑(B7WholeExterior.positiveExterior Q)) (a : FiniteBranchingPlumbingTower.PortIndex Q 0)
+  (v :
+    FundamentalGroup (↑(B7RestrictedPort.stepLeft h41 G pin ∅ a))
+      (DifferentialGeometry.Topology.VanKampen.leftBasepoint (B7RestrictedPort.stepLeft h41 G pin ∅ a)
+        (B7RestrictedPort.stepAnchor h41 G pin ∅ a) ⋯)),
+  (B7Shared.pull (firstOldLeftWhisker h41 G pin x a)) ((B7RestrictedPort.compareLeft h41 G pin ∅ a) v) =
+    (FundamentalGroup.map (B7RestrictedPort.toOldLeft h41 G pin ∅ a)
+        ((principalIntoFirstLeft h41 G pin a) ((restrictedFaceIn h41 G pin) x)))
+      ((B7Shared.pull (firstLeftWhisker h41 G pin x a)) v)
+@facePi1_longitude_word : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin) (k : B7Shared.Kinks Q),
+  have e := ⋯;
+  have d := (B7Shared.commonPresentation Q k p) (B7Shared.annularDifference k h41 G pin p hp a);
+  (B7Shared.commonPresentation Q k p)
+      ((facePi1 h41 G pin p hp) (exteriorLongitude h41 G pin (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) a)) =
+    d⁻¹ *
+        (B7Based.roofBasedPresentation Q k)
+          ((B7Shared.pull (B7Shared.falseMarkToJoint k h41 G pin a))
+            (B7Shared.loopClass
+              ((B7RoofCover.rootMarkedLongitudeLoop (B7RestrictedRoof.radii h41 G pin) a).cast e e))) *
+      d
+@tubeChart_coords : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (r : ℝ) (z : ↑(PortDisk a)),
+  ↑((tubeChart h41 G pin a) (↑r, z)) = B7Parent.zeroRead ((B7RestrictedRoof.coverInput G pin).collar a) (r, ↑z)
+@exteriorTubeChart_coords : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (r : ℝ) (z : ↑(PortAnnulus a)),
+  ↑((exteriorTubeChart h41 G pin a) (↑r, z)) = B7Parent.zeroRead ((B7RestrictedRoof.coverInput G pin).collar a) (r, ↑z)
+@tube_pi1_kernel : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (b : ↑(exteriorTube G pin a))
+  (z : FundamentalGroup (↑(exteriorTube G pin a)) b),
+  (FundamentalGroup.map (intoTube G pin a) b) z = 1 ↔ (FundamentalGroup.map (exteriorPhase h41 G pin a) b) z = 1
+@normalMeridian_coords : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (u : ↑I),
+  ↑((normalMeridian h41 G pin a) u) =
+    B7Parent.zeroRead ((B7RestrictedRoof.coverInput G pin).collar a)
+      (0, (3 / 4 * (↑(B7RoofCover.seam Q a)).delta) • ↑((B7Shared.phaseTurn 1) u))
+@normalMeridian_killed_in_tube : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+  (FundamentalGroup.map (intoTube G pin a) (tubeAnchor h41 G pin a)) (B7Shared.loopClass (normalMeridian h41 G pin a)) =
+    1
+@markedMeridian_killed_common : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  (facePi1 h41 G pin p hp) (markedMeridianAt h41 G pin a (B7AnnularAccess.survivingOutsideFace h41 G pin p hp)) = 1
+@principal_not_injective_of_markedMeridian : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  markedMeridianAt h41 G pin a (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) ≠ 1 →
+    ¬Function.Injective ⇑(principalPi1 h41 G pin p hp)
+cornerMotion_cells : ∀ (Q : FiniteBranchingPlumbingTower.LevelTree) (t : ↑I)
+  (x : B7PositiveRoot.BoundaryCells (Q.kinkCount 0 (FiniteBranchingPlumbingTower.rootVertex Q))),
+  (cornerMotion Q) (t, (B7PositiveFaceCover.H Q) (B7PositiveFaceCover.cell (B7Roof.sign Q) x)) =
+    (B7PositiveFaceCover.H Q) (B7PositiveFaceCover.cell (B7Roof.sign Q) x)
+corner_inclusion_pi1_bijective : ∀ (Q : FiniteBranchingPlumbingTower.LevelTree) (x : ↑(B7AnnularAccess.cornerFree Q)),
+  Function.Bijective ⇑(FundamentalGroup.map (cornerInclusion Q) x)
+@fill_overlap : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree},
+  Row4Design.theorem41Strong →
+    ∀ (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+      (F : Finset (FiniteBranchingPlumbingTower.PortIndex Q 0)),
+      ∀ a ∉ F, filled G pin F ∩ portTube G pin a = exteriorTube G pin a
+@fill_one : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (F : Finset (FiniteBranchingPlumbingTower.PortIndex Q 0)),
+  ∀ a ∉ F,
+    ∀ (x : ↑(B7WholeExterior.positiveExterior Q)),
+      let A := filled G pin F;
+      have B := portTube G pin a;
+      have f := inclPi1 ⋯ ((incl ⋯) x);
+      Function.Surjective ⇑f ∧
+        f.ker = Subgroup.normalClosure (⇑(basedFilled G pin F x) '' phaseZeroRelations h41 G pin x a)
+@exteriorToFace_surj_kernel : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (x : ↑(B7WholeExterior.positiveExterior Q)),
+  Function.Surjective ⇑(exteriorToFacePi1 x) ∧
+    (exteriorToFacePi1 x).ker = Subgroup.normalClosure (⋃ a, phaseZeroRelations h41 G pin x a)
+@facePi1_surj_kernel : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Surjective ⇑(facePi1 h41 G pin p hp) ∧
+    (facePi1 h41 G pin p hp).ker =
+      Subgroup.normalClosure (⋃ a, phaseZeroRelations h41 G pin (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) a)
+@principalPi1_surjective : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Surjective ⇑(principalPi1 h41 G pin p hp)
+@facePi1_bijective_iff_phaseZero : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Bijective ⇑(facePi1 h41 G pin p hp) ↔
+    ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+      phaseZeroRelations h41 G pin (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) a ⊆ {1}
+@principalPi1_kernel_read : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree} (h41 : Row4Design.theorem41Strong)
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (p : B7Shared.OutsidePoint Q)
+  (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  (principalPi1 h41 G pin p hp).ker =
+    Subgroup.comap (restrictedRead h41 G pin p hp)
+      (Subgroup.normalClosure
+        (⋃ a, phaseZeroRelations h41 G pin (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) a))
+@principalPi1_bijective_iff_phaseZero : ∀ {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (p : B7Shared.OutsidePoint Q) (hp : ↑(B7AnnularAccess.outsideRoofPoint Q p) ∈ B7RestrictedRoof.outside h41 G pin),
+  Function.Bijective ⇑(principalPi1 h41 G pin p hp) ↔
+    ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0),
+      phaseZeroRelations h41 G pin (B7AnnularAccess.survivingOutsideFace h41 G pin p hp) a ⊆ {1}
+B7_INITIAL_PRINCIPAL_AUDIT_PASS owned=337 closure=89294 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7InitialPrincipal.pi1_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.compareFirstLeft_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.facePi1_longitude_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.markedMeridian_killed_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.facePi1_surj_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.principalPi1_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.facePi1_bijective_iff_phaseZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.B7InitialPrincipal.principalPi1_kernel_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7InitialPrincipal.principalPi1_bijective_iff_phaseZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.B7InitialPrincipal.firstLeft_overlap_image' depends on axioms: [propext, Classical.choice, Quot.sound]

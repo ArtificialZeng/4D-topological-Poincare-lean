@@ -1,0 +1,266 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:45:2: error: Type mismatch
+  A.forward_eq (f y) hy
+has type
+  A.forward ↑(f y) = ↑triadModel (↑A.chart (f y))
+but is expected to have type
+  (↑(extChartAt triadModel (f m)) ∘ f) y = (A.forward ∘ fun x => ↑(f x)) y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:119:2: error: Type mismatch
+  A.forward_eq (f y) hy
+has type
+  A.forward ↑(f y) = ↑(𝓡∂ 4) (↑A.chart (f y))
+but is expected to have type
+  (↑(extChartAt (𝓡∂ 4) (f m)) ∘ f) y = (A.forward ∘ fun x => ↑(f x)) y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:139:37: error: Type mismatch: The rewritten hypothesis
+  h
+has type
+  ↑y ∈ F → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+but is expected to have type
+  0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:153:77: error: Type mismatch
+  h1.left
+has type
+  0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0
+but is expected to have type
+  (↑Φ.toPartialEquiv (↑e ↑y)).1 ∈ range ↑(𝓡∂ 4)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:162:85: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e (↑e.symm (↑Φ.symm (emb w)))
+in the target expression
+  ↑e (↑e.symm (↑Φ.symm.toPartialEquiv (emb w))) ∈ Φ.source
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+F : Set ↑(W U)
+x : ↑F
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hx : ↑(extChartAt nativeModel ↑x) ↑x ∈ Φ.source
+hsrc : Φ.source ⊆ (extChartAt nativeModel ↑x).target
+hF :
+  ∀ z ∈ Φ.source,
+    ↑(extChartAt nativeModel ↑x).symm z ∈ F ↔ 0 ≤ (↑Φ.toPartialEquiv z).1.ofLp 0 ∧ (↑Φ.toPartialEquiv z).2.ofLp 0 = 0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel ↑x
+dom : Set ↑(W U) := e.source ∩ ↑e ⁻¹' Φ.source
+hdom : IsOpen[instTopologicalSpaceSubtype] dom
+hxdom : ↑x ∈ dom
+emb : EuclideanHalfSpace 4 → ShellE := fun w => (↑(𝓡∂ 4) w, 0)
+hemb_cont : Continuous emb
+tgt : Set (EuclideanHalfSpace 4) := emb ⁻¹' Φ.target
+htgt : IsOpen tgt
+hF_dom : ∀ (y : ↑F), ↑y ∈ dom → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+hinv_mem : ∀ w ∈ tgt, ↑e.symm (↑Φ.symm.toPartialEquiv (emb w)) ∈ F
+w : EuclideanHalfSpace 4
+hw : w ∈ tgt
+h1 : ↑Φ.symm (emb w) ∈ Φ.source
+h2 : ↑Φ.symm (emb w) ∈ (extChartAt nativeModel ↑x).target
+⊢ ↑e (↑e.symm (↑Φ.symm.toPartialEquiv (emb w))) ∈ Φ.source
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:167:77: error: Type mismatch
+  h1.left
+has type
+  0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0
+but is expected to have type
+  (↑Φ.toPartialEquiv (↑e ↑y)).1 ∈ range ↑(𝓡∂ 4)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:173:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Φ.symm (↑Φ.toPartialEquiv (↑e ↑y))
+in the target expression
+  ↑e.symm (↑Φ.symm.toPartialEquiv (↑Φ.toPartialEquiv (↑e ↑y))) = ↑y
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+F : Set ↑(W U)
+x : ↑F
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hx : ↑(extChartAt nativeModel ↑x) ↑x ∈ Φ.source
+hsrc : Φ.source ⊆ (extChartAt nativeModel ↑x).target
+hF :
+  ∀ z ∈ Φ.source,
+    ↑(extChartAt nativeModel ↑x).symm z ∈ F ↔ 0 ≤ (↑Φ.toPartialEquiv z).1.ofLp 0 ∧ (↑Φ.toPartialEquiv z).2.ofLp 0 = 0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel ↑x
+dom : Set ↑(W U) := e.source ∩ ↑e ⁻¹' Φ.source
+hdom : IsOpen[instTopologicalSpaceSubtype] dom
+hxdom : ↑x ∈ dom
+emb : EuclideanHalfSpace 4 → ShellE := fun w => (↑(𝓡∂ 4) w, 0)
+hemb_cont : Continuous emb
+tgt : Set (EuclideanHalfSpace 4) := emb ⁻¹' Φ.target
+htgt : IsOpen tgt
+hF_dom : ∀ (y : ↑F), ↑y ∈ dom → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+hinv_mem : ∀ w ∈ tgt, ↑e.symm (↑Φ.symm.toPartialEquiv (emb w)) ∈ F
+y : ↑F
+hy : y ∈ Subtype.val ⁻¹' dom
+h1 : 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+h2 : emb (↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e ↑y)).1) = ↑Φ.toPartialEquiv (↑e ↑y)
+ht : ↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e ↑y)).1 ∈ tgt
+⊢ ↑e.symm (↑Φ.symm.toPartialEquiv (↑Φ.toPartialEquiv (↑e ↑y))) = ↑y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:179:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e (↑e.symm (↑Φ.symm (emb w)))
+in the target expression
+  ↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e (↑e.symm (↑Φ.symm.toPartialEquiv (emb w))))).1 = w
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+F : Set ↑(W U)
+x : ↑F
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hx : ↑(extChartAt nativeModel ↑x) ↑x ∈ Φ.source
+hsrc : Φ.source ⊆ (extChartAt nativeModel ↑x).target
+hF :
+  ∀ z ∈ Φ.source,
+    ↑(extChartAt nativeModel ↑x).symm z ∈ F ↔ 0 ≤ (↑Φ.toPartialEquiv z).1.ofLp 0 ∧ (↑Φ.toPartialEquiv z).2.ofLp 0 = 0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel ↑x
+dom : Set ↑(W U) := e.source ∩ ↑e ⁻¹' Φ.source
+hdom : IsOpen[instTopologicalSpaceSubtype] dom
+hxdom : ↑x ∈ dom
+emb : EuclideanHalfSpace 4 → ShellE := fun w => (↑(𝓡∂ 4) w, 0)
+hemb_cont : Continuous emb
+tgt : Set (EuclideanHalfSpace 4) := emb ⁻¹' Φ.target
+htgt : IsOpen tgt
+hF_dom : ∀ (y : ↑F), ↑y ∈ dom → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+hinv_mem : ∀ w ∈ tgt, ↑e.symm (↑Φ.symm.toPartialEquiv (emb w)) ∈ F
+w : EuclideanHalfSpace 4
+hw : w ∈ tgt
+h1 : ↑Φ.symm (emb w) ∈ Φ.source
+⊢ ↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e (↑e.symm (↑Φ.symm.toPartialEquiv (emb w))))).1 = w
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:184:46: error(lean.invalidField): Invalid field `continuousOn`: The environment does not contain `PartialDiffeomorph.continuousOn`, so it is not possible to project the field `continuousOn` from an expression
+  Φ
+of type
+  PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:191:60: error(lean.invalidField): Invalid field `continuousOn`: The environment does not contain `PartialDiffeomorph.continuousOn`, so it is not possible to project the field `continuousOn` from an expression
+  Φ.symm
+of type
+  PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:195:35: error: Application type mismatch: The argument
+  ContMDiffOn.comp (PartialDiffeomorph.contMDiffOn Φ) (ContMDiffOn.mono contMDiffOn_extChartAt ?m.1775) fun x hy =>
+    ?m.1778
+has type
+  ContMDiffOn nativeModel shellEuclidean ∞ (↑Φ.toPartialEquiv ∘ ↑(extChartAt nativeModel ↑x)) ?m.1773
+but is expected to have type
+  ContMDiffOn nativeModel (𝓘(ℝ, Euclidean4).prod ?m.1644) ∞ (fun p => ↑Φ.toPartialEquiv (↑e p)) dom
+in the application
+  ContMDiff.comp_contMDiffOn contMDiff_fst
+    (ContMDiffOn.comp (PartialDiffeomorph.contMDiffOn Φ) (ContMDiffOn.mono contMDiffOn_extChartAt ?m.1775) fun x hy =>
+      ?m.1778)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:197:19: error: Invalid projection: Type of
+  hy
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:196:77: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (extChartAt ?I ?x).source
+in the target expression
+  ?m.1773 ⊆ (chartAt (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑x).source
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+F : Set ↑(W U)
+x : ↑F
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hx : ↑(extChartAt nativeModel ↑x) ↑x ∈ Φ.source
+hsrc : Φ.source ⊆ (extChartAt nativeModel ↑x).target
+hF :
+  ∀ z ∈ Φ.source,
+    ↑(extChartAt nativeModel ↑x).symm z ∈ F ↔ 0 ≤ (↑Φ.toPartialEquiv z).1.ofLp 0 ∧ (↑Φ.toPartialEquiv z).2.ofLp 0 = 0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel ↑x
+dom : Set ↑(W U) := e.source ∩ ↑e ⁻¹' Φ.source
+hdom : IsOpen[instTopologicalSpaceSubtype] dom
+hxdom : ↑x ∈ dom
+emb : EuclideanHalfSpace 4 → ShellE := fun w => (↑(𝓡∂ 4) w, 0)
+hemb_cont : Continuous emb
+tgt : Set (EuclideanHalfSpace 4) := emb ⁻¹' Φ.target
+htgt : IsOpen tgt
+hF_dom : ∀ (y : ↑F), ↑y ∈ dom → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+hinv_mem : ∀ w ∈ tgt, ↑e.symm (↑Φ.symm.toPartialEquiv (emb w)) ∈ F
+c : OpenPartialHomeomorph (↑F) (EuclideanHalfSpace 4) :=
+  { toFun := fun y => ↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e ↑y)).1,
+    invFun := fun w => if h : w ∈ tgt then ⟨↑e.symm (↑Φ.symm.toPartialEquiv (emb w)), ⋯⟩ else x,
+    source := Subtype.val ⁻¹' dom, target := tgt, map_source' := ⋯, map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯,
+    continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯, open_target := htgt }
+⊢ ?m.1773 ⊆ (chartAt (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑x).source
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:128:26: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+F : Set ↑(W U)
+x : ↑F
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hx : ↑(extChartAt nativeModel ↑x) ↑x ∈ Φ.source
+hsrc : Φ.source ⊆ (extChartAt nativeModel ↑x).target
+hF :
+  ∀ z ∈ Φ.source,
+    ↑(extChartAt nativeModel ↑x).symm z ∈ F ↔ 0 ≤ (↑Φ.toPartialEquiv z).1.ofLp 0 ∧ (↑Φ.toPartialEquiv z).2.ofLp 0 = 0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel ↑x
+dom : Set ↑(W U) := e.source ∩ ↑e ⁻¹' Φ.source
+hdom : IsOpen[instTopologicalSpaceSubtype] dom
+hxdom : ↑x ∈ dom
+emb : EuclideanHalfSpace 4 → ShellE := fun w => (↑(𝓡∂ 4) w, 0)
+hemb_cont : Continuous emb
+tgt : Set (EuclideanHalfSpace 4) := emb ⁻¹' Φ.target
+htgt : IsOpen tgt
+hF_dom : ∀ (y : ↑F), ↑y ∈ dom → 0 ≤ (↑Φ.toPartialEquiv (↑e ↑y)).1.ofLp 0 ∧ (↑Φ.toPartialEquiv (↑e ↑y)).2.ofLp 0 = 0
+hinv_mem : ∀ w ∈ tgt, ↑e.symm (↑Φ.symm.toPartialEquiv (emb w)) ∈ F
+c : OpenPartialHomeomorph (↑F) (EuclideanHalfSpace 4) :=
+  { toFun := fun y => ↑(𝓡∂ 4).symm (↑Φ.toPartialEquiv (↑e ↑y)).1,
+    invFun := fun w => if h : w ∈ tgt then ⟨↑e.symm (↑Φ.symm.toPartialEquiv (emb w)), ⋯⟩ else x,
+    source := Subtype.val ⁻¹' dom, target := tgt, map_source' := ⋯, map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯,
+    continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯, open_target := htgt }
+⊢ FaceLocalChart F x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:285:48: error: Ambiguous term
+  prod_mono
+Possible interpretations:
+  TopologicalSpace.prod_mono ?m.631 Subset.rfl : instTopologicalSpaceProd ≤ instTopologicalSpaceProd
+  
+  Filter.prod_mono ?m.631 Subset.rfl : ?m.623 ×ˢ ?m.626 ≤ ?m.624 ×ˢ ?m.626
+  
+  Set.prod_mono Ioo_subset_Icc_self Subset.rfl : Ioo ?m.629 ?m.630 ×ˢ ?m.632 ⊆ Icc ?m.629 ?m.630 ×ˢ ?m.632
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:311:30: error: unexpected token ';'; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NFlowCollar.lean:302:42: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+S C F : Set ↑(W U)
+DS : (x : ↑S) → ShellLocalChart C x
+hFS : F ⊆ S
+hFn : F.Nonempty
+DF : (a : ↑F) → FaceLocalChart F a
+ρ : ↑(W U) → ℝ
+hρ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ
+V : NativeField U
+Ψ : NativeFlowFamily V
+ε : ℝ
+hε : 0 < ε
+Ucol : Set ↑(W U)
+hUcol : IsOpen[instTopologicalSpaceSubtype] Ucol
+hFU : F ⊆ Ucol
+hsm_flow : ContMDiffOn (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ Ψ.flow (Ioo (-ε) ε ×ˢ Ucol)
+hρ_nn : ∀ x ∈ S ∩ Ucol, 0 ≤ ρ x
+hρ_lt : ∀ x ∈ S ∩ Ucol, ρ x < ε
+hρ_zero : ∀ x ∈ S ∩ Ucol, x ∈ F ↔ ρ x = 0
+hback : ∀ x ∈ S ∩ Ucol, Ψ.flow (-ρ x, x) ∈ F
+hfwd : ∀ a ∈ F, ∀ t ∈ Ico 0 ε, Ψ.flow (t, a) ∈ S ∩ Ucol ∧ ρ (Ψ.flow (t, a)) = t
+this✝ : ChartedSpace Corner5 ↑S := shellChartedSpace DS
+this : IsManifold triadModel ∞ ↑S
+a0 : ↑F := ⟨Exists.choose hFn, ⋯⟩
+s0 : ↑S := ⟨↑a0, ⋯⟩
+eF : ↑F ≃ₜ ↑{x | ↑x ∈ F} :=
+  { toFun := fun a => ⟨⟨↑a, ⋯⟩, ⋯⟩, invFun := fun a => ⟨↑↑a, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+⊢ CollaredFace ↑S {x | ↑x ∈ F}
+
+exit=1 killed=None peak_rss_kb=4917376 secs=15 run=029-H2NFlowCollar

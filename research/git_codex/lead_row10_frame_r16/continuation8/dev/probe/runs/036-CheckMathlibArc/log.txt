@@ -1,0 +1,21 @@
+@lebesgue_number_lemma_of_metric : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {s : Set α} {ι : Sort u_2}
+  {c : ι → Set α}, IsCompact s → (∀ (i : ι), IsOpen (c i)) → s ⊆ ⋃ i, c i → ∃ δ > 0, ∀ x ∈ s, ∃ i, Metric.ball x δ ⊆ c i
+@IsCompact.exists_thickening_subset_open : ∀ {α : Type u_1} [inst : PseudoEMetricSpace α] {s t : Set α},
+  IsCompact s → IsOpen t → s ⊆ t → ∃ δ, 0 < δ ∧ Metric.thickening δ s ⊆ t
+@intermediate_value_Icc : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α]
+  [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ]
+  [OrderClosedTopology δ] {a b : α},
+  a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b
+@DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior : ∀ {𝕜 : Type u_1}
+  [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  {H : Type u_3} {M : Type u_4} [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  (I : ModelWithCorners 𝕜 E H) (n : WithTop ℕ∞) [inst_6 : IsManifold I n M] (hn : n ≠ 0),
+  BoundarylessManifold I ↥(DifferentialGeometry.Manifold.intrinsicInterior I n hn)
+@DifferentialGeometry.Manifold.interiorIsManifold : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} {M : Type u_4} [inst_3 : TopologicalSpace H]
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] (I : ModelWithCorners 𝕜 E H) (n : WithTop ℕ∞)
+  [inst_6 : IsManifold I n M] [inst_7 : BoundarylessManifold I M],
+  have x := DifferentialGeometry.Manifold.interiorChartedSpace I n;
+  IsManifold (modelWithCornersSelf 𝕜 E) n M
+
+exit=0 killed=None peak_rss_kb=4807568 secs=21 run=036-CheckMathlibArc

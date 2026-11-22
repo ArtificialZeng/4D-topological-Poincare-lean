@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:58:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:58:72: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:59:10: error(lean.unknownIdentifier): Unknown constant `Path.extend_extends`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:60:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:60:72: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:61:10: error(lean.unknownIdentifier): Unknown constant `Path.extend_extends`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:62:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:65:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:174:65: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:184:13: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:186:39: error: unsolved goals
+X : Type u_1
+inst✝ : TopologicalSpace X
+W₁ W₂ : Set X
+h₁ : IsOpen[inst✝] W₁
+h₂ : IsOpen[inst✝] W₂
+hS₁ : SimplyConnectedSet W₁
+hS₂ : SimplyConnectedSet W₂
+x₀ : X
+hx₀ : x₀ ∈ W₁ ∩ W₂
+hjoinI : ∀ ⦃y : X⦄, y ∈ W₁ ∩ W₂ → JoinedIn (W₁ ∩ W₂) x₀ y
+hpc : IsPathConnected (W₁ ∪ W₂)
+x : ↑(W₁ ∪ W₂)
+γ : Path x x
+base : ↑(W₁ ∪ W₂) := ⟨x₀, ⋯⟩
+α : Path base base
+c : Bool → Set ↑I := fun b => (fun t => ↑(α t)) ⁻¹' if b = true then W₂ else W₁
+hc_open : ∀ (b : Bool), IsOpen (c b)
+hc_cov : univ ⊆ ⋃ b, c b
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ c i
+n : ℕ
+hn : 1 / (↑n + 1) < δ
+N : ℕ := n + 1
+hNpos : 0 < ↑N
+hNlt : 1 / ↑N < δ
+pt : ℕ → ↑I := fun k => clamp01 (↑k / ↑N)
+hpt : ∀ {k : ℕ}, k ≤ N → ↑(pt k) = ↑k / ↑N
+b : (k : ℕ) → k < N → Bool
+hb : ∀ (k : ℕ) (a : k < N) (t : ↑I), ↑k / ↑N ≤ ↑t → ↑t ≤ ↑(k + 1) / ↑N → ↑(α t) ∈ if b k a = true then W₂ else W₁
+chP : (k : ℕ) → k ≤ N → Path base (α (pt k))
+hchP :
+  ∀ (k : ℕ) (a : k ≤ N),
+    (↑(α (pt k)) ∈ W₁ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₁) ∧ (↑(α (pt k)) ∈ W₂ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₂)
+pref : (k : ℕ) → k ≤ N → Path base (α (pt k)) :=
+  fun k hk => { toFun := fun t => α (clamp01 (↑k / ↑N * ↑t)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+k : ℕ
+ih : ∀ (hk : k ≤ N), (pref k hk).Homotopic (chP k hk)
+hk1 : k + 1 ≤ N
+hk : k < N
+r : ↑I := clamp01 (↑k / ↑(k + 1))
+hr_val : ↑r = ↑k / ↑(k + 1)
+hpre_r : (pref (k + 1) hk1) r = α (pt k)
+hsplit :
+  (pref (k + 1) hk1).Homotopic ((pathLeft (pref (k + 1) hk1) r hpre_r).trans (pathRight (pref (k + 1) hk1) r hpre_r))
+hleft_eq : pathLeft (pref (k + 1) hk1) r hpre_r = pref k ⋯
+sub : Path (α (pt k)) (α (pt (k + 1))) := pathRight (pref (k + 1) hk1) r hpre_r
+t : ↑I
+h1 : ↑(clamp01 (↑r + (1 - ↑r) * ↑t)) = ↑r + (1 - ↑r) * ↑t
+h2 : ↑(clamp01 (↑(k + 1) / ↑N * (↑r + (1 - ↑r) * ↑t))) = ↑(k + 1) / ↑N * (↑r + (1 - ↑r) * ↑t)
+hkpos : ↑(k + 1) ≠ 0
+⊢ ↑k - ↑k * ↑t + ↑(1 + k) * ↑t = ↑k + ↑t
+'Poincare4D.H3Y.Model.simplyConnected_of_union' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5150816 secs=55 run=035-H3YModelSvK

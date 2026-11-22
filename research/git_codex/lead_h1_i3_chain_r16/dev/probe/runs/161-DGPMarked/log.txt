@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:24:67: warning: This simp argument is unused:
+  I3C.complexDisk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:48:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace I ((f ∘ Subtype.val) z))
+    (mfderiv[puncturedShell r] (f ∘ Subtype.val) z) (mfderiv[shell ℂ r] f ↑z ∘SL ContinuousLinearMap.id ℝ ℂ)
+but is expected to have type
+  @Eq (ℂ →L[ℝ] E) (mfderiv[puncturedShell r] (f ∘ Subtype.val) z) (mfderiv[shell ℂ r] f ↑z)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:95:4: error: Type mismatch: After simplification, term
+  hfEq (↑e.symm.toPartialEquiv z) (hES hz)
+ has type
+  f ↑(↑e.symm.toPartialEquiv z) = M.read (↑e.symm.toPartialEquiv z)
+but is expected to have type
+  f z = (M.read ∘ ↑e.symm.toPartialEquiv) z
+
+exit=1 killed=None peak_rss_kb=4325392 secs=22 run=161-DGPMarked

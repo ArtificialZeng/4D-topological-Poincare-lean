@@ -1,0 +1,61 @@
+import H3XSurgeryConnected
+import H3XBandTopology
+
+/-! The actual lower-to-middle route, once the native circle surgeries
+have been extracted from the marked Morse filtration. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H3X
+open OriginalCountableMorseDecomposition Section10Skeleton
+open H2F H2R5 H2R5PortBridge H345
+open DifferentialGeometry.Topology (Disk)
+
+private abbrev Sphere1 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
+
+structure CircleSurgeryStep {X : Type*} [TopologicalSpace X] (L M : Set X) where
+  tube : Set L
+  tube_closed : IsClosed tube
+  frontier_model : frontier tube ≃ₜ Sphere1 × Sphere2
+  keep : C(((interior tube)ᶜ : Set L),X)
+  keep_emb : IsEmbedding keep
+  filling : Set X
+  filling_model : filling ≃ₜ Disk 2 × Sphere2
+  attached : (range keep ∩ filling).Nonempty
+  result : M = range keep ∪ filling
+
+theorem CircleSurgeryStep.connected {X : Type*} [TopologicalSpace X] {L M : Set X}
+    (step : CircleSurgeryStep L M) (hL : IsPathConnected L) : IsPathConnected M := by
+  letI := isPathConnected_iff_pathConnectedSpace.mp hL
+  letI : PathConnectedSpace Sphere1 :=
+    isPathConnected_iff_pathConnectedSpace.mp (unitSphere_pathConnected (n := 2) (by decide))
+  letI : PathConnectedSpace Sphere2 :=
+    isPathConnected_iff_pathConnectedSpace.mp (unitSphere_pathConnected (n := 3) (by decide))
+  letI : PathConnectedSpace (Disk 2) :=
+    isPathConnected_iff_pathConnectedSpace.mp
+      ((convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).isPathConnected)
+  have hfront : IsPathConnected (frontier step.tube) :=
+    isPathConnected_iff_pathConnectedSpace.mpr
+      (step.frontier_model.symm.surjective.pathConnectedSpace step.frontier_model.symm.continuous)
+  have hfill : IsPathConnected step.filling :=
+    isPathConnected_iff_pathConnectedSpace.mpr
+      (step.filling_model.symm.surjective.pathConnectedSpace step.filling_model.symm.continuous)
+  rw [step.result]
+  exact circle_surgery_glue_connected step.tube_closed hfront step.keep hfill step.attached
+
+def CircleSurgeryRel {X : Type*} [TopologicalSpace X] (L M : Set X) : Prop :=
+  Nonempty (CircleSurgeryStep L M)
+
+theorem circle_surgery_word_connected {X : Type*} [TopologicalSpace X] {L M : Set X}
+    (word : Relation.ReflTransGen CircleSurgeryRel L M) (hL : IsPathConnected L) :
+    IsPathConnected M := by
+  induction word with
+  | refl => exact hL
+  | tail _ step ih =>
+    obtain ⟨step⟩ := step
+    exact step.connected ih
+
+#print axioms CircleSurgeryStep.connected
+#print axioms circle_surgery_word_connected
+end Poincare4D.H3X

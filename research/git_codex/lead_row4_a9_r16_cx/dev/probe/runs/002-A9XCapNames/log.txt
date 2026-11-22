@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:2:4: error: unexpected token 'private'; expected 'scoped' or identifier
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:2:12: error: unexpected identifier; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:3:7: error(lean.unknownIdentifier): Unknown identifier `capOuterArg`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `_private.GPLOriginalCapInwardCollar`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:4:42: error: Invalid field notation: Identifier or numeral expected
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:4:43: error: unexpected identifier after decimal point; consider parenthesizing the number
+def Poincare4D.Thm51Rows34.capInwardCollarTrack.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (d : C(↑Poincare4D.Thm51Rows34.UnitDisk, X)) →
+      (c : C(↑Poincare4D.Thm51Rows34.capInwardAnnulus, X)) →
+        (∀ (z : ↑Poincare4D.Thm51Rows34.UnitDisk) (h : ‖↑z‖ = 1), c ⟨↑z, ⋯⟩ = d z) →
+          C(↑unitInterval × ↑Poincare4D.Thm51Rows34.UnitDisk, X) :=
+fun {X} [TopologicalSpace X] d c hrim =>
+  ContinuousMap.liftClosedCover Poincare4D.Thm51Rows34.capCollarPatch✝ (Poincare4D.Thm51Rows34.capCollarPatchMap✝ d c) ⋯
+    Poincare4D.Thm51Rows34.capCollarPatch_cover✝ Poincare4D.Thm51Rows34.capCollarPatch_closed✝
+    Poincare4D.Thm51Rows34.capInwardCollarTrack._proof_2
+ContinuousMap.liftClosedCover_coe.{u_1, u_2, u_3} {ι : Type u_1} {X : Type u_2} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] {S : ι → Set X} {φ : (i : ι) → C(↑(S i), Y)}
+  {hφ : ∀ (i j : ι) (x : X) (hxi : x ∈ S i) (hxj : x ∈ S j), (φ i) ⟨x, hxi⟩ = (φ j) ⟨x, hxj⟩}
+  {hcov : ⋃ i, S i = Set.univ} {hclosed : ∀ (i : ι), IsClosed (S i)} {hfinite : LocallyFinite S} {i : ι} (x : ↑(S i)) :
+  (ContinuousMap.liftClosedCover S φ hφ hcov hclosed hfinite) ↑x = (φ i) x
+ContinuousMap.HomotopyRel.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y))
+  (S : Set X) : Type (max u v)
+Complex.norm_exp_ofReal_mul_I (x : ℝ) : ‖Complex.exp (↑x * Complex.I)‖ = 1
+Complex.contDiff_exp.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ] {n : WithTop ℕ∞} :
+  ContDiff 𝕜 n Complex.exp
+ContDiffAt.norm.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : G → E} {x : G} {n : WithTop ℕ∞}
+  (hf : ContDiffAt ℝ n f x) (h0 : f x ≠ 0) : ContDiffAt ℝ n (fun y => ‖f y‖) x
+ContDiffAt.norm ℝ : ContDiffAt ℝ ?m.11 ?m.9 ?m.10 → ?m.9 ?m.10 ≠ 0 → ContDiffAt ℝ ?m.11 (fun y => ‖?m.9 y‖) ?m.10
+Real.smoothTransition (x : ℝ) : ℝ
+Real.smoothTransition.zero_of_nonpos {x : ℝ} (h : x ≤ 0) : x.smoothTransition = 0
+Real.smoothTransition.one_of_one_le {x : ℝ} (h : 1 ≤ x) : x.smoothTransition = 1
+Real.smoothTransition.contDiff {n : ℕ∞} : ContDiff ℝ (↑n) Real.smoothTransition
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Complex.contDiffAt_norm`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XCapNames.lean:17:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.injective`
+
+exit=1 killed=None peak_rss_kb=4136480 secs=121 run=002-A9XCapNames

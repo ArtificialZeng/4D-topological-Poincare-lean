@@ -1,0 +1,24 @@
+Poincare4D.Row4Design.a9Target : Prop
+Poincare4D.Thm51Rows34.R2.torusTransverseOnceTarget : Prop
+Poincare4D.Thm51Rows34.R2.torusCompressionBridgeTarget : Prop
+Poincare4D.Thm51Rows34.row3InwardRounded_from_compression {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (R : Poincare4D.Thm51Rows34.Row3Output (Poincare4D.SpinesR3Assembly.finiteSpines Q 2))
+  (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1) {δ : ℝ} (hδ : 0 < δ) (hwidth : δ ≤ 1 / 7) :
+  (R.compression a.fst a.snd).sphere.Homotopic (Poincare4D.Thm51Rows34.row3InwardRounded R a hδ hwidth)
+Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach {n : ℕ} (s : Fin n → Bool) (k : Fin n)
+  (w : ↑Poincare4D.Thm51Rows34.S1) :
+  ∃ u,
+    ∀ (count : Fin n → ℕ) (j : Fin n),
+      Poincare4D.FiniteKinkPlumbing.localInclusion s k ((Poincare4D.Thm51Rows34.torusPatch (s k)) (u, w)) ∉
+        Set.range ⇑(Poincare4D.CoreFramedTubeBridge.explicitAttachMap s count j)
+Poincare4D.GPL.Global.globalDiskTransversality_holds.{u_4, u_5, u_6} :
+  Poincare4D.GPL.Global.globalDiskTransversalityTarget
+Poincare4D.GPL.Global.compactWindow_holds.{u_1, u_2} {X : Type u_1} {A : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace A] {M : Poincare4D.Thm51Rows34.R2.IntersectionAmbient X} {f : C(A, X)}
+  (S : Poincare4D.Thm51Rows34.R2.ImmersedSurface M f) (D : Poincare4D.GPL.Global.Geometry M) (K : Set A)
+  (hK : IsCompact K) (hr : K ⊆ S.source.regular) : ∃ W, W.window = K
+Poincare4D.CassonDesignRealization.ArbitraryTree.cap {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (q : ℕ) :
+  C(Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle q,
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n)
+
+exit=0 killed=None peak_rss_kb=4127968 secs=140 run=001-ImportProbe

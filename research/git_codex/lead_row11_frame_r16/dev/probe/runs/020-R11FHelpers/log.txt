@@ -1,0 +1,22 @@
+Topology.IsQuotientMap.lift_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] {f : C(X, Y)} (hf : IsQuotientMap ⇑f) (g : C(X, Z))
+  (h : FactorsThrough ⇑g ⇑f) : (hf.lift g h).comp f = g
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FHelpers.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.lift_comp_eq`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FHelpers.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.lift_apply_mk`
+Topology.IsQuotientMap.homeomorph_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : C(X, Y)} (hf : IsQuotientMap ⇑f) (a✝ : Quotient (Setoid.ker ⇑f)) :
+  hf.homeomorph a✝ = Setoid.kerLift (⇑f) a✝
+Topology.IsQuotientMap.homeomorph_symm_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : C(X, Y)} (hf : IsQuotientMap ⇑f) (b : Y) :
+  hf.homeomorph.symm b = Quotient.mk'' (surjInv ⋯ b)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FHelpers.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.lift_mk`
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FHelpers.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.GlobalSelfPlumbing.normalRadius_pos`
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : EqOn g f s) : ContinuousOn g s
+ContinuousMap.restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] (s : Set α)
+  (f : C(α, β)) : C(↑s, β)
+le_iff_lt_or_eq.{u_1} {α : Type u_1} [PartialOrder α] {a b : α} : a ≤ b ↔ a < b ∨ a = b
+
+exit=1 killed=None peak_rss_kb=4063936 secs=7 run=020-R11FHelpers

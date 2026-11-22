@@ -1,0 +1,20 @@
+@AddCircle.isCoveringMap_coe : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : TopologicalSpace 𝕜]
+  [IsTopologicalAddGroup 𝕜] [DiscreteTopology ↥(AddSubgroup.zmultiples p)], IsCoveringMap QuotientAddGroup.mk
+@IsCoveringMap.liftHomotopy : {E : Type u_1} →
+  {X : Type u_2} →
+    {A : Type u_3} →
+      [inst : TopologicalSpace E] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : TopologicalSpace A] →
+            {p : E → X} →
+              IsCoveringMap p →
+                (H : C(↑unitInterval × A, X)) →
+                  (f : C(A, E)) → (∀ (a : A), H (0, a) = p (f a)) → C(↑unitInterval × A, E)
+@IsCoveringMap.liftPath : {E : Type u_1} →
+  {X : Type u_2} →
+    [inst : TopologicalSpace E] →
+      [inst_1 : TopologicalSpace X] →
+        {p : E → X} → IsCoveringMap p → (γ : C(↑unitInterval, X)) → (e : E) → γ 0 = p e → C(↑unitInterval, E)
+Circle.exp : C(ℝ, Circle)
+
+exit=0 killed=None peak_rss_kb=4340848 secs=7 run=002-P1_Circle

@@ -1,0 +1,185 @@
+import I4CCollarExcision
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+
+/-!
+# Unconditional finite generation of `H_0(K_X ∩ V_s; ℤ)` (`I4CCompactSideH0`)
+
+Proves unconditionally (zero hypotheses, standard 3 axioms):
+- `i4CompactSideH0FG_holds : I4CompactSideH0FG U`:
+  using `exists_frontierCollarBuffer` and local path-connectedness of `P` and `U`,
+  every path component of the compact side `K_X ∩ V_s` is open in `K_X ∩ V_s`, hence
+  `ZerothHomotopy (compactMinusSide n X)` is finite and `H_0` is finitely generated over `ℤ`.
+-/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open scoped Manifold ContDiff ContinuousMap Classical
+namespace Poincare4D.H1.Handle.I4C
+open Poincare4D.H1 Poincare4D.H1.Handle
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- `range (bottom U) = {w : W U | w.val.2 = 0}` is closed in `W U` (without `R`). -/
+lemma isClosed_sideSet_bottom : IsClosed (sideSet U .bottom) := by
+  have heq : sideSet U .bottom = {w : W U | w.val.2 = (0 : unitInterval)} := by
+    ext w
+    constructor
+    · rintro ⟨p, rfl⟩; rfl
+    · intro hw
+      refine ⟨w.val.1, Subtype.ext (Prod.ext rfl hw.symm)⟩
+  rw [heq]
+  exact isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+
+/-- `range (top U) = {w : W U | w.val.2 = 1}` is closed in `W U` (without `R`). -/
+lemma isClosed_sideSet_top : IsClosed (sideSet U .top) := by
+  have heq : sideSet U .top = {w : W U | w.val.2 = (1 : unitInterval)} := by
+    ext w
+    constructor
+    · rintro ⟨u, rfl⟩; rfl
+    · intro hw
+      have hu : w.val.1 ∈ (U : Set P) := by
+        rcases w.property with hlt | hmem
+        · exact absurd (hw ▸ hlt) (lt_irrefl _)
+        · exact hmem
+      refine ⟨⟨w.val.1, hu⟩, Subtype.ext (Prod.ext rfl hw.symm)⟩
+  rw [heq]
+  exact isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+
+/-- Either side `sideSet U s` is closed in `W U` unconditionally. -/
+lemma isClosed_sideSet_uncond (s : Side) : IsClosed (sideSet U s) := by
+  cases s with
+  | bottom => exact isClosed_sideSet_bottom
+  | top => exact isClosed_sideSet_top
+
+/-- `bottom U` is an embedding onto `sideSet U .bottom`, hence `sideSet U .bottom ≃ₜ P`. -/
+def sideSetBottomHomeomorph : (sideSet U .bottom : Set (W U)) ≃ₜ P where
+  toFun w := w.val.val.1
+  invFun p := ⟨bottom (U : Set P) p, ⟨p, rfl⟩⟩
+  left_inv := by
+    rintro ⟨w, p, rfl⟩
+    rfl
+  right_inv _ := rfl
+  continuous_toFun := continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)
+  continuous_invFun := (bottom (U : Set P)).continuous.subtype_mk _
+
+/-- `top U` is an embedding onto `sideSet U .top`, hence `sideSet U .top ≃ₜ U`. -/
+def sideSetTopHomeomorph : (sideSet U .top : Set (W U)) ≃ₜ U where
+  toFun w := ⟨w.val.val.1, by
+    rcases w.property with ⟨u, hu⟩
+    have : w.val.val.1 = u.val := by rw [← hu]; rfl
+    rw [this]; exact u.property⟩
+  invFun u := ⟨top (U : Set P) u, ⟨u, rfl⟩⟩
+  left_inv := by
+    rintro ⟨w, u, rfl⟩
+    rfl
+  right_inv _ := rfl
+  continuous_toFun :=
+    (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+  continuous_invFun := (top (U : Set P)).continuous.subtype_mk _
+
+/-- Each boundary stratum `sideSet U s` is locally path-connected (being homeomorphic to `P` or `U`). -/
+lemma locallyPathConnected_sideSet (s : Side) :
+    LocallyPathConnectedSpace (sideSet U s : Set (W U)) := by
+  cases s with
+  | bottom =>
+    let : LocallyPathConnectedSpace P := ChartedSpace.locallyPathConnectedSpace Euclidean4 P
+    exact sideSetBottomHomeomorph.symm.isOpenEmbedding.locallyPathConnectedSpace
+  | top =>
+    let : LocallyPathConnectedSpace U := ChartedSpace.locallyPathConnectedSpace Euclidean4 U
+    exact sideSetTopHomeomorph.symm.isOpenEmbedding.locallyPathConnectedSpace
+
+/-- If `Y` is compact and every point has an open neighborhood inside its path component,
+then `ZerothHomotopy Y` is finite. -/
+lemma finite_zerothHomotopy_of_compact_open_pathComponents {Y : Type*} [TopologicalSpace Y]
+    [CompactSpace Y] (hopen : ∀ y : Y, IsOpen (pathComponent y)) :
+    Finite (ZerothHomotopy Y) := by
+  obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => pathComponent y) hopen
+    (fun y _ => mem_iUnion.mpr ⟨y, mem_pathComponent_self y⟩)
+  have hsurj : Surjective (fun y : s => (Quotient.mk _ y.val : ZerothHomotopy Y)) := by
+    intro q
+    induction q using Quotient.inductionOn with
+    | h y =>
+      have hy : y ∈ ⋃ i ∈ s, pathComponent i := hs (mem_univ y)
+      obtain ⟨i, his, hyi⟩ := mem_iUnion₂.mp hy
+      exact ⟨⟨i, his⟩, Quotient.sound hyi⟩
+  exact Finite.of_surjective _ hsurj
+
+/-- A space with finitely many path components has finitely generated `H_0(Y; ℤ)`. -/
+lemma module_finite_h0_of_finite_zerothHomotopy {Y : Type} [TopologicalSpace Y]
+    (hfin : Finite (ZerothHomotopy Y)) :
+    Module.Finite ℤ (integralSingularHomology 0 Y) := by
+  haveI : Fintype (ZerothHomotopy Y) := Fintype.ofFinite _
+  let e1 : integralSingularHomology 0 Y ≅
+      ∐ (fun _ : ZerothHomotopy Y => integralSingularCoefficients.{0}) :=
+    TopCat.singularHomology₀Iso (TopCat.of Y) integralSingularCoefficients.{0}
+  let e2 : (∐ (fun _ : ZerothHomotopy Y => integralSingularCoefficients.{0})) ≅
+      ModuleCat.of ℤ (DirectSum (ZerothHomotopy Y) fun _ => ULift.{0} ℤ) :=
+    ModuleCat.coprodIsoDirectSum (fun _ : ZerothHomotopy Y => integralSingularCoefficients.{0})
+  let e : integralSingularHomology 0 Y ≃ₗ[ℤ]
+      DirectSum (ZerothHomotopy Y) (fun _ => ULift.{0} ℤ) :=
+    (e1 ≪≫ e2).toLinearEquiv
+  have hUL : Module.Finite ℤ (ULift.{0} ℤ) := Module.Finite.equiv ULift.moduleEquiv.symm
+  have hDS : Module.Finite ℤ (DirectSum (ZerothHomotopy Y) (fun _ => ULift.{0} ℤ)) :=
+    Module.Finite.equiv (DirectSum.linearEquivFunOnFintype ℤ (ZerothHomotopy Y) (fun _ => ULift.{0} ℤ)).symm
+  exact Module.Finite.equiv e.symm
+
+/-- UNCONDITIONAL LEAF I4a-2: `H_0(K_X ∩ V_s; ℤ)` is finitely generated over `ℤ`. -/
+theorem i4CompactSideH0FG_holds : I4CompactSideH0FG U := by
+  intro n X N hK
+  let s := minusSide n
+  obtain ⟨B⟩ := exists_frontierCollarBuffer X N (isCompact_frontier_of_compactCompl hK)
+  have hKside_compact : IsCompact (compactMinusSide n X) := by
+    haveI : CompactSpace (compactCompl X) := isCompact_iff_compactSpace.mp hK
+    have hcl : IsClosed (compactMinusSide n X) :=
+      (isClosed_sideSet_uncond s).preimage continuous_subtype_val
+    exact hcl.isCompact
+  haveI : CompactSpace (compactMinusSide n X) := isCompact_iff_compactSpace.mp hKside_compact
+  haveI : LocallyPathConnectedSpace (sideSet U s : Set (W U)) := locallyPathConnected_sideSet s
+  apply module_finite_h0_of_finite_zerothHomotopy
+  apply finite_zerothHomotopy_of_compact_open_pathComponents
+  intro y0
+  rw [isOpen_iff_mem_nhds]
+  intro y hy
+  let yS : sideSet U s := ⟨y.val.val, y.property⟩
+  let U_side : Set (sideSet U s) := {w : sideSet U s | w.val ∈ B.U_buf}
+  have hU_open : IsOpen U_side := B.isOpen_buf.preimage continuous_subtype_val
+  have hy_mem : yS ∈ U_side := B.compl_subset_buf y.val.property
+  obtain ⟨V_side, hV_sub, hV_open, hy_V, hV_pc⟩ :=
+    locallyPathConnected_iff_open_pathConnected_subsets.mp inferInstance yS U_side
+      (hU_open.mem_nhds hy_mem)
+  let V_K : Set (compactMinusSide n X) :=
+    {z : compactMinusSide n X | (⟨z.val.val, z.property⟩ : sideSet U s) ∈ V_side}
+  have hVK_open : IsOpen V_K :=
+    hV_open.preimage ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
+  have hVK_sub : V_K ⊆ pathComponent y0 := by
+    intro z hz
+    have hjoinedS : JoinedIn V_side yS ⟨z.val.val, z.property⟩ := hV_pc yS hy_V _ hz
+    obtain ⟨γ, hγ⟩ := hjoinedS
+    let γK : Path y z :=
+      { toFun := fun t =>
+          ⟨⟨B.H (1, (γ t).val), B.H_one_buf (γ t).val (hV_sub (hγ t))⟩,
+            (B.H_strata 1 (γ t).val s).mpr (γ t).property⟩
+        continuous_toFun :=
+          ((B.H.continuous.comp (continuous_const.prodMk
+            (continuous_subtype_val.comp γ.continuous))).subtype_mk _).subtype_mk _
+        source' := by
+          apply Subtype.ext; apply Subtype.ext
+          change B.H (1, (γ 0).val) = y.val.val
+          rw [γ.source]
+          exact B.H_fix_compl 1 y.val.val y.val.property
+        target' := by
+          apply Subtype.ext; apply Subtype.ext
+          change B.H (1, (γ 1).val) = z.val.val
+          rw [γ.target]
+          exact B.H_fix_compl 1 z.val.val z.val.property }
+    exact hy.trans ⟨γK⟩
+  exact Filter.mem_of_superset (hVK_open.mem_nhds hy_V) hVK_sub
+
+end Poincare4D.H1.Handle.I4C

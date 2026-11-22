@@ -1,0 +1,4 @@
+import A9XGeometryResidues6
+import A9XAttachingNeedsSeamChart6
+#check @Poincare4D.A9X.negativePinnedGeometryOfResidues
+#check @Poincare4D.A9X.joinedCore_attaching_not_blockChart

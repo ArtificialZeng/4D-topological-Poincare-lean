@@ -1,0 +1,24 @@
+import H7SAudit
+
+open Lean Elab Command
+
+#eval show CommandElabM Unit from do
+  let env := (← getEnv).setExporting false
+  let modules : Array Name := #[`H7SStatements, `H7SSeam, `H7SCounter, `H7SLive, `H7SAudit]
+  for mod in modules do
+    unless env.header.moduleNames.contains mod do
+      throwError "Owned module missing: {mod}"
+  let names := env.constants.fold (init := (#[] : Array Name)) fun names name _ =>
+    match env.getModuleIdxFor? name with
+    | some idx =>
+      if modules.contains env.header.moduleNames[idx.toNat]! then names.push name else names
+    | none => names
+  unless names.any (fun name => name.toString.endsWith ".resultHead") do
+    throwError "Private resultHead was not visible in env.constants"
+  for name in names do
+    if (name.toString.splitOn "_unsafe_rec").length > 1 then
+      throwError "Owned auxiliary: {name}"
+    let some info := env.find? name | throwError "Owned constant missing: {name}"
+    if info.isUnsafe || info.isPartial || (Lean.Compiler.getImplementedBy? env name).isSome then
+      throwError "Owned constant has a prohibited flag: {name}"
+  logInfo m!"H7S owned-declaration probe PASS ({names.size} constants across {modules.size} modules)"

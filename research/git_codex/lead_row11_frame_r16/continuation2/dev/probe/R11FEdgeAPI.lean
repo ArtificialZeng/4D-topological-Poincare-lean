@@ -1,0 +1,15 @@
+import R11FCanonical
+open Set Topology
+#check OpenPartialHomeomorph.restr_source
+#check OpenPartialHomeomorph.restr_target
+#check OpenPartialHomeomorph.restr_apply
+#check OpenPartialHomeomorph.restr_symm_apply
+#check OpenPartialHomeomorph.prod_source
+#check OpenPartialHomeomorph.isOpenEmbedding_restrict
+#check IsOpenEmbedding.toOpenPartialHomeomorph_apply
+#check IsOpenEmbedding.toOpenPartialHomeomorph_source
+#check IsOpenEmbedding.toOpenPartialHomeomorph_target
+#check Homeomorph.toOpenPartialHomeomorph_source
+#check OpenPartialHomeomorph.symm_symm
+#check mem_chart_source
+#check OpenPartialHomeomorph.injOn

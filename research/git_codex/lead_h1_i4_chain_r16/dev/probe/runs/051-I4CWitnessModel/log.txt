@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:45:75: error: Type mismatch
+  le_of_lt ?m.9
+has type
+  ?m.7 ≤ ?m.8
+but is expected to have type
+  x✝ ∈ witnessD1Cl
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:157:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:249:53: error: unsolved goals
+s : ↑(sphere 0 1)
+hs_norm : ‖↑s‖ = 1
+hs_sq : (↑s).ofLp 0 ^ 2 + (↑s).ofLp 1 ^ 2 = 1
+hs0_ab : -1 ≤ (↑s).ofLp 0 ∧ (↑s).ofLp 0 ≤ 1
+h4pos : 0 < 4 + 2 * (↑s).ofLp 0
+hsqrt_sq : √(4 + 2 * (↑s).ofLp 0) ^ 2 = 4 + 2 * (↑s).ofLp 0
+hm0 : (meridian4 s).ofLp 0 = √(4 + 2 * (↑s).ofLp 0)
+hm1 : (meridian4 s).ofLp 1 = 0
+hm2 : (meridian4 s).ofLp 2 = 0
+hm3 : (meridian4 s).ofLp 3 = 1 / 2 * (↑s).ofLp 1
+hm0_pos : 0 < (meridian4 s).ofLp 0
+hnorm_lt : ‖meridian4 s‖ < 3
+hphi : witnessPhi1 (meridian4 s) = 4
+hphiVec : witnessPhiVec (meridian4 s) = 2 • ↑s
+hphiVec_norm : ‖witnessPhiVec (meridian4 s)‖ = 2
+hb : witnessBlend (meridian4 s) = 0
+⊢ (‖2 • ↑s‖⁻¹ * 2) • ↑s = ↑s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:221:41: warning: This simp argument is unused:
+  mem_sphere_zero_iff_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:250:75: warning: This simp argument is unused:
+  hphiVec_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, hb, sub_zero, one_smul, zero_smul, add_zero, hphiVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4387840 secs=47 run=051-I4CWitnessModel

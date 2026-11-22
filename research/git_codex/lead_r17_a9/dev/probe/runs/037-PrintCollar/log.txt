@@ -1,0 +1,20 @@
+def Poincare4D.BoundaryPeriodicOutside.gammaX : ℝ → ℝ → ℝ :=
+fun t u =>
+  (1 - 2 * t) *
+    (1 + 2 * BoundaryPeriodicOutside.hump t -
+      (GlobalSelfPlumbing.portRadius + 5 * GlobalSelfPlumbing.portRadius * BoundaryPeriodicOutside.hump t) *
+        Real.sin (u / 2))
+def Poincare4D.BoundaryPeriodicOutside.gammaY : ℝ → ℝ → ℝ :=
+fun t u =>
+  (GlobalSelfPlumbing.portRadius + 3 * GlobalSelfPlumbing.portRadius * BoundaryPeriodicOutside.hump t) *
+      Real.cos (u / 2) -
+    4 * u * BoundaryPeriodicOutside.hump t ^ 2
+def Poincare4D.BoundaryPeriodicOutside.smoothstep : ℝ → ℝ :=
+fun t => 3 * t ^ 2 - 2 * t ^ 3
+Poincare4D.BoundaryPeriodicOutside.gamma_core_re (t : ℝ) :
+  (BoundaryPeriodicOutside.gamma t 0).re = 1 - 2 * BoundaryPeriodicOutside.smoothstep t
+Poincare4D.BoundaryPeriodicOutside.gamma_core_im (t : ℝ) :
+  (BoundaryPeriodicOutside.gamma t 0).im =
+    GlobalSelfPlumbing.portRadius + 3 * GlobalSelfPlumbing.portRadius * t * (1 - t)
+
+exit=0 killed=None peak_rss_kb=4099392 secs=5 run=037-PrintCollar

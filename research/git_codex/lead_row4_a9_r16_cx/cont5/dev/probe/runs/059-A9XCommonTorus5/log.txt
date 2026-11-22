@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XCommonTorus5.lean:53:4: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.map_target (strictNativeChart a) hy
+has type
+  ↑(strictNativeChart a).symm ↑y ∈ (strictNativeChart a).source
+but is expected to have type
+  ↑(strictNativeChart a).symm ↑y ∈ strictStrip
+in the application
+  ⟨↑(strictNativeChart a).symm ↑y, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XCommonTorus5.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y
+in the target expression
+  ↑((A9A.inwardTorus Q r hr a) p) ∉ physicalBoundary Q 2
+
+Q : LevelTree
+S : SmoothStage Q 2
+a : PortIndex Q 1
+r : ℝ
+hr : 0 < r ∧ r < 1
+p : ↑S1 × ↑S1
+y : ↑(Stage Q 2) := ↑((A9A.inwardTorus Q r hr a) p)
+hy : ↑y ∈ (strictNativeChart a).target
+w : ↑strictStrip := ⟨↑(strictNativeChart a).symm ↑y, ⋯⟩
+he : strictStageRead a w = y
+⊢ ↑((A9A.inwardTorus Q r hr a) p) ∉ physicalBoundary Q 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XCommonTorus5.lean:83:4: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.map_target (strictNativeChart a) hy
+has type
+  ↑(strictNativeChart a).symm ↑y ∈ (strictNativeChart a).source
+but is expected to have type
+  ↑(strictNativeChart a).symm ↑y ∈ strictStrip
+in the application
+  ⟨↑(strictNativeChart a).symm ↑y, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XCommonTorus5.lean:100:11: error: A placeholder `_` cannot be used where a function is expected
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XCommonTorus5.lean:108:6: error: Type mismatch
+  congrFun ?m.380 ↑↑(f q)
+has type
+  ?m.378 ↑↑(f q) = ?m.379 ↑↑(f q)
+but is expected to have type
+  N u = ↑(strictNativeChart a).symm ↑↑(f q)
+
+exit=1 killed=None peak_rss_kb=4518448 secs=62 run=059-A9XCommonTorus5

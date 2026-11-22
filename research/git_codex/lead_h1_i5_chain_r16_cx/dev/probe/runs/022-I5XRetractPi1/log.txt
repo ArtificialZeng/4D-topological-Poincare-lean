@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XRetractPi1.lean:80:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p 0
+in the target expression
+  { toFun := fun x_1 => H ((t, x_1).1, p (t, x_1).2), continuous_toFun := ⋯ } 0 = p.toContinuousMap 0
+
+case inl
+Z : Type
+inst✝ : TopologicalSpace Z
+T K : Set Z
+hK : K ⊆ T
+H : C(↑unitInterval × ↑T, ↑T)
+h0 : ∀ (x : ↑T), H (0, x) = x
+h1 : ∀ (x : ↑T), ↑(H (1, x)) ∈ K
+hfix : ∀ (t : ↑unitInterval) (x : ↑T), ↑x ∈ K → H (t, x) = x
+f : C(↑K, ↑T) := inc K T hK
+r : C(↑T, ↑K) := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯ }
+hr : ∀ (x : ↑K), r (f x) = x
+rpath : {a b : ↑K} → Path (f a) (f b) → Path a b := fun {a b} p => (p.map ⋯).cast ⋯ ⋯
+x : ↑K
+a : FundamentalGroup (↑T) ((inc K T ⋯) x)
+p : Path ((inc K T ⋯) x) ((inc K T ⋯) x)
+hp : ⟦p⟧ = a.toPath
+q : Path x x := rpath p
+t : ↑unitInterval
+hz : 0 ∈ {0, 1}
+⊢ { toFun := fun x_1 => H ((t, x_1).1, p (t, x_1).2), continuous_toFun := ⋯ } 0 = p.toContinuousMap 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XRetractPi1.lean:82:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p 1
+in the target expression
+  { toFun := fun x_1 => H ((t, x_1).1, p (t, x_1).2), continuous_toFun := ⋯ } 1 = p.toContinuousMap 1
+
+case inr
+Z : Type
+inst✝ : TopologicalSpace Z
+T K : Set Z
+hK : K ⊆ T
+H : C(↑unitInterval × ↑T, ↑T)
+h0 : ∀ (x : ↑T), H (0, x) = x
+h1 : ∀ (x : ↑T), ↑(H (1, x)) ∈ K
+hfix : ∀ (t : ↑unitInterval) (x : ↑T), ↑x ∈ K → H (t, x) = x
+f : C(↑K, ↑T) := inc K T hK
+r : C(↑T, ↑K) := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯ }
+hr : ∀ (x : ↑K), r (f x) = x
+rpath : {a b : ↑K} → Path (f a) (f b) → Path a b := fun {a b} p => (p.map ⋯).cast ⋯ ⋯
+x : ↑K
+a : FundamentalGroup (↑T) ((inc K T ⋯) x)
+p : Path ((inc K T ⋯) x) ((inc K T ⋯) x)
+hp : ⟦p⟧ = a.toPath
+q : Path x x := rpath p
+t : ↑unitInterval
+hz : 1 ∈ {0, 1}
+⊢ { toFun := fun x_1 => H ((t, x_1).1, p (t, x_1).2), continuous_toFun := ⋯ } 1 = p.toContinuousMap 1
+
+exit=1 killed=None peak_rss_kb=4130896 secs=83 run=022-I5XRetractPi1

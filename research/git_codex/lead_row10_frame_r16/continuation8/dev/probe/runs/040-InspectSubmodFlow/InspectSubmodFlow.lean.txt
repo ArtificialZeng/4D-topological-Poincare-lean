@@ -1,0 +1,9 @@
+import R10FSmoothPushR45
+import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+import DifferentialGeometry.Topology.Embedding.SliceChart
+import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
+#check @Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve_of_mem_submodule
+#check @Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve
+#check @DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_chart_family
+#check @DifferentialGeometry.Manifold.interiorAtlasDiffeomorph
+#check @DifferentialGeometry.Manifold.interiorAtlasDiffeomorph_apply

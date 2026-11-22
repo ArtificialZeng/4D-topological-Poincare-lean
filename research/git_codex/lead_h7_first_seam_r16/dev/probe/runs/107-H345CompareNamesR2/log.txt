@@ -1,0 +1,18 @@
+@Poincare4D.H2F.OrientedCellNormalizationR2.projects_to_cell : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {k : ℕ}
+  {e : C(Poincare4D.CompactTriadInterface.Handle k, ↑(Poincare4D.Section10Skeleton.W U))}
+  {orientation : ↑(DifferentialGeometry.Topology.integralRelativeHomology k (Poincare4D.CompactTriadInterface.Foot k))}
+  {value : ↑((Poincare4D.H3.relativeComplexR4 U).X k)}
+  (self : Poincare4D.H2F.OrientedCellNormalizationR2 k e orientation value),
+  (ModuleCat.Hom.hom
+        ((DifferentialGeometry.Topology.integralRelativeChainMap (ContinuousMap.id ↑(Poincare4D.Section10Skeleton.W U))
+              ⋯).f
+          k))
+      ((ModuleCat.Hom.hom ((_private.H2FCompareR2.0.Poincare4D.H2F.integralTopIsoR2 U).hom.f k)) value) =
+    (ModuleCat.Hom.hom ((DifferentialGeometry.Topology.integralRelativeChainMap e ⋯).f k))
+      ((ModuleCat.Hom.hom
+          (HomologicalComplex.iCycles
+            (DifferentialGeometry.Topology.integralRelativeChains (Poincare4D.CompactTriadInterface.Foot k)) k))
+        self.cycle)
+
+exit=0 killed=None peak_rss_kb=4587216 secs=10 run=107-H345CompareNamesR2

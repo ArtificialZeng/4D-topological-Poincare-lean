@@ -1,0 +1,19 @@
+Poincare4D.R10F.H4R4.H4Output {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} (Pk : Poincare4D.H3.PackageR3 B F) : Type
+Poincare4D.H1.Handle.H1F.anchoredOriginalRealization {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U
+Poincare4D.R11F.bDisk_contacts_of_return {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {O : Poincare4D.H1.H1Output R} {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B}
+  (Pk : Poincare4D.H3.PackageR3 B F) (i : ℕ) (j : Fin (Pk.T.Bconstructed (i + 1)).count)
+  (c : Poincare4D.H2R5Port.ReturnedChartR3 (Pk.d.base.minusRequest i j)) :
+  Set.range ⇑(Poincare4D.R11F.bCoreShadowOfReturn Pk i j c).glue ∩
+      Poincare4D.H3.sheetUnion (Pk.a.bsys (i + 1)).d (Pk.a.bsys (i + 1)).a =
+    Set.range ⇑(Pk.d.base.minus_attachment i j).loop
+
+exit=0 killed=None peak_rss_kb=4848928 secs=13 run=001-R11FCanonicalImport

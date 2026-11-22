@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:221:6: error: Application type mismatch: The argument
+  mem_connectedComponentIn (C.curved_level 0)
+has type
+  C.curved 0 ∈ connectedComponentIn (diskFrontierPreimage N (E.disk C.i).read) (C.curved 0)
+but is expected to have type
+  C.curved 0 ∈ range ⇑C.curved
+in the application
+  IsPreconnected.subset_connectedComponentIn (isConnected_range (Path.continuous C.curved)).right
+    (mem_connectedComponentIn (C.curved_level 0))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:223:2: error: Tactic `apply` failed: could not unify the conclusion of `Subset.antisymm hSub`
+  range ⇑C.curved = range α
+with the goal
+  range ⇑C.curved = connectedComponentIn (diskFrontierPreimage N (E.disk C.i).read) (C.curved 0)
+
+Note: The full type of `Subset.antisymm hSub` is
+  range α ⊆ range ⇑C.curved → range ⇑C.curved = range α
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+L : Set (Disk 2) := diskFrontierPreimage N (E.disk C.i).read
+h0S : C.curved 0 ∈ cutCircle
+h1S : C.curved 1 ∈ cutCircle
+α : ↑unitInterval → Disk 2
+hαEmb : IsEmbedding α
+hαR : range α = connectedComponentIn (diskFrontierPreimage N (E.disk C.i).read) (C.curved 0)
+hα0 : α 0 ∈ cutCircle
+hα1 : α 1 ∈ cutCircle
+hαIn : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → α t ∈ cutBall
+hSub : range ⇑C.curved ⊆ range α
+⊢ range ⇑C.curved = connectedComponentIn (diskFrontierPreimage N (E.disk C.i).read) (C.curved 0)
+
+exit=1 killed=None peak_rss_kb=4436528 secs=9 run=018-P8_CarrierCap

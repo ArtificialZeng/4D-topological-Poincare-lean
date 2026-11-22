@@ -1,0 +1,13 @@
+@[reducible] def Poincare4D.ThreadingContract.OpenHandle : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → Type :=
+fun Q => Poincare4D.CoreCassonTarget.StandardOpenHandle Q
+def Poincare4D.ThreadingContract.compactInOpen : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (ρ : ℝ) →
+    ρ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+      C(Poincare4D.ThreadingContract.CompactHandle Q ρ, Poincare4D.ThreadingContract.OpenHandle Q) :=
+fun Q ρ hρ => { toFun := fun z => (z.1, ⟨↑z.2, ⋯⟩), continuous_toFun := ⋯ }
+def Poincare4D.CoreCassonTarget.rootKinks : Poincare4D.CoreCassonTarget.Tree → ℕ :=
+fun T => T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)
+Poincare4D.FiniteKinkPorts.outerRadius (n : ℕ) : ℝ
+Poincare4D.H3Y.rootR (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : ℝ
+
+exit=0 killed=None peak_rss_kb=5052688 secs=13 run=023-InspectOpenHandle

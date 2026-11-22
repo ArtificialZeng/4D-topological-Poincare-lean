@@ -1,0 +1,122 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:24:2: error: failed to synthesize
+  IsClosed[instTopologicalSpaceSubtype] (range ⇑(bottom ↑U) ∪ range ⇑(top ↑U))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:51:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:60:10: warning: `IsMinOn.localize` has been deprecated: Use `IsMinOn.isLocalMinOn` instead
+
+Hint: Replace the deprecated name:
+  I̵s̵M̵i̵n̵O̵n̵.̵l̵o̵c̵a̵l̵i̵z̵e̵I̲s̲M̲i̲n̲O̲n̲.̲i̲s̲L̲o̲c̲a̲l̲M̲i̲n̲O̲n̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:62:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g y
+in the target expression
+  y ∈ {x | (fun x => g z ≤ g x) x}
+
+g : Disk 2 → ℝ
+c : ℝ
+hg : ContDiff ℝ ∞ g
+hc : ∀ y ∈ sphere 0 1, g y = c
+z : Disk 2
+hz : z ∈ sphere 0 1
+hreg : fderiv ℝ g z ≠ 0
+hzNorm : ‖z‖ = 1
+hlevel : {y | ‖y‖ ^ 2 = ‖z‖ ^ 2} = sphere 0 1
+y : Disk 2
+hy : y ∈ sphere 0 1
+⊢ y ∈ {x | (fun x => g z ≤ g x) x}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:67:29: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [innerSL_apply_apply, hzNorm, h0] at hae
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:116:20: error: typeclass instance problem is stuck
+  PseudoMetricSpace ?m.299
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `PseudoMetricSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:141:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g y
+in the target expression
+  y ∈ {x | (fun x => g x ≤ g z) x}
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+hB : IsOpen[instTopologicalSpaceSubtype] B
+D : FrontierDisk B X N
+hno : innerLevel N D.core = ∅
+g : Disk 2 → ℝ := N.ρ ∘ D.core
+hg : ContDiff ℝ ∞ g
+hc : ∀ z ∈ sphere 0 1, g z = N.c
+ht : ∀ z ∈ sphere 0 1, (fderiv ℝ g z) z ≠ 0
+hclosed : ∀ z ∈ closedBall 0 1, z ∈ ball 0 1 ∨ z ∈ sphere 0 1
+hcone : ∀ z ∈ sphere 0 1, -z ∈ posTangentConeAt (closedBall 0 1) z
+hmove :
+  ∀ (mode : Mode),
+    D.core '' (closedBall 0 1 \ sphere 0 1) ⊆ coreSide X mode →
+      (∀ z ∈ sphere 0 1, Transverse mode g z) → ∃ M, M.core.core = D.core
+hlo : ∀ z ∈ ball 0 1, N.ρ (D.core z) < N.c
+z : Disk 2
+hz : z ∈ sphere 0 1
+y : Disk 2
+hy✝ : y ∈ closedBall 0 1
+hy : y ∈ sphere 0 1
+⊢ y ∈ {x | (fun x => g x ≤ g z) x}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:142:21: warning: `IsMaxOn.localize` has been deprecated: Use `IsMaxOn.isLocalMaxOn` instead
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:143:13: error(lean.invalidField): Invalid field `differentiableAt`: The environment does not contain `Exists.differentiableAt`, so it is not possible to project the field `differentiableAt` from an expression
+  hg
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ g p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:157:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g y
+in the target expression
+  y ∈ {x | (fun x => g z ≤ g x) x}
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+hB : IsOpen[instTopologicalSpaceSubtype] B
+D : FrontierDisk B X N
+hno : innerLevel N D.core = ∅
+g : Disk 2 → ℝ := N.ρ ∘ D.core
+hg : ContDiff ℝ ∞ g
+hc : ∀ z ∈ sphere 0 1, g z = N.c
+ht : ∀ z ∈ sphere 0 1, (fderiv ℝ g z) z ≠ 0
+hclosed : ∀ z ∈ closedBall 0 1, z ∈ ball 0 1 ∨ z ∈ sphere 0 1
+hcone : ∀ z ∈ sphere 0 1, -z ∈ posTangentConeAt (closedBall 0 1) z
+hmove :
+  ∀ (mode : Mode),
+    D.core '' (closedBall 0 1 \ sphere 0 1) ⊆ coreSide X mode →
+      (∀ z ∈ sphere 0 1, Transverse mode g z) → ∃ M, M.core.core = D.core
+hhi : ∀ z ∈ ball 0 1, N.c < N.ρ (D.core z)
+z : Disk 2
+hz : z ∈ sphere 0 1
+y : Disk 2
+hy✝ : y ∈ closedBall 0 1
+hy : y ∈ sphere 0 1
+⊢ y ∈ {x | (fun x => g z ≤ g x) x}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:158:21: warning: `IsMinOn.localize` has been deprecated: Use `IsMinOn.isLocalMinOn` instead
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XDiskSites.lean:159:13: error(lean.invalidField): Invalid field `differentiableAt`: The environment does not contain `Exists.differentiableAt`, so it is not possible to project the field `differentiableAt` from an expression
+  hg
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ g p
+
+exit=1 killed=None peak_rss_kb=4300080 secs=17 run=006-I5XDiskSites

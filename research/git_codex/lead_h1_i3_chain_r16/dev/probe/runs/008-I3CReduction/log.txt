@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CReduction.lean:28:75: error: unsolved goals
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X Y : Set ↑(W U)
+h : X ⊆ Y
+A : Presentation X
+hA : MarkedRelations h A
+s : Side
+x y : SidePart s X
+γ : Path ((intoTail s X) x) ((intoTail s X) y)
+s✝ : Side
+p✝ q✝ : SidePart s✝ X
+δ : Path p✝ q✝
+t : ↑unitInterval
+⊢ ↑(↑↑(((δ.map ⋯).map ⋯) t)).2 = ↑(↑↑(((δ.map ⋯).map ⋯) t)).2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CReduction.lean:40:4: error: Type mismatch: After simplification, term
+  Path.Homotopic.symm₂ hδ
+ has type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((inc X Y h) ((intoTail s✝ X) q✝)) ((inc X Y h) ((intoTail s✝ X) p✝))
+    (γ✝.map ⋯).symm (δ.map ⋯).symm
+but is expected to have type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((inc X Y h) ((intoTail s✝ X) q✝)) ((inc X Y h) ((intoTail s✝ X) p✝))
+    (γ✝.map ⋯).symm (δ.map ⋯).symm
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CReduction.lean:44:25: error: Type mismatch: After simplification, term
+  Path.Homotopic.hcomp hα hβ
+ has type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((inc X Y h) ((intoTail s✝ X) p✝)) ((inc X Y h) ((intoTail s✝ X) r✝))
+    ((γ✝.map ⋯).trans (δ✝.map ⋯)) ((α.map ⋯).trans (β.map ⋯))
+but is expected to have type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((inc X Y h) ((intoTail s✝ X) p✝)) ((inc X Y h) ((intoTail s✝ X) r✝))
+    ((γ✝.map ⋯).trans (δ✝.map ⋯)) ((α.map ⋯).trans (β.map ⋯))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CReduction.lean:61:2: error: Type mismatch: After simplification, term
+  Path.Homotopic.hcomp (Path.Homotopic.hcomp (Path.Homotopic.refl (α.map (ContinuousMap.continuous (intoTail s Y)))) hε)
+    (Path.Homotopic.refl (β.map (ContinuousMap.continuous (intoTail s Y))))
+ has type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((intoTail s Y) p) ((intoTail s Y) q)
+    (((α.map ⋯).trans (δ.map ⋯)).trans (β.map ⋯)) (((α.map ⋯).trans (ε.map ⋯)).trans (β.map ⋯))
+but is expected to have type
+  @Path.Homotopic (↑Y) instTopologicalSpaceSubtype ((intoTail s Y) p) ((intoTail s Y) q)
+    (((α.map ⋯).trans (δ.map ⋯)).trans (β.map ⋯)) (((α.map ⋯).trans (ε.map ⋯)).trans (β.map ⋯))
+
+exit=1 killed=None peak_rss_kb=4327456 secs=25 run=008-I3CReduction

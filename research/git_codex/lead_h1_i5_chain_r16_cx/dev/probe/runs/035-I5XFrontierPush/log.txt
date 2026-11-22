@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:34:19: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (frontier X)
+R : Set ↑(W U)
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hKR : frontier X ⊆ R
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R ε
+O : Set ↑(W U) := R ∩ {w | |N.c - N.ρ w| < ε}
+hO : IsOpen[instTopologicalSpaceSubtype] O
+w : ↑(W U)
+hw : w ∈ frontier X
+⊢ |N.c - N.ρ w| < ε
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:34:28: warning: This simp argument is unused:
+  N.frontier_subset hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:34:50: warning: This simp argument is unused:
+  hε
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [N.frontier_subset hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:60:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:81:33: error: unexpected token ':='; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:80:13: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XFrontierPush.lean:80:14: error: invalid {...} notation, structure type expected
+  Nonempty ((ContinuousMap.id ↑(frontier X)).Homotopy e)
+
+exit=1 killed=None peak_rss_kb=4282032 secs=30 run=035-I5XFrontierPush

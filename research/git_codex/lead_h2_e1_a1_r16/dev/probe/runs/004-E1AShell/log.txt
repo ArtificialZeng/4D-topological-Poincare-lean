@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1AShell.lean:44:21: error: Application type mismatch: The argument
+  h
+has type
+  x ∈ {x | (O.neat n hn).c < (O.neat n hn).ρ x}
+but is expected to have type
+  ?m.297 < ?m.298
+in the application
+  le_of_lt h
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1AShell.lean:51:52: error(lean.unknownIdentifier): Unknown identifier `Side.bottom`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1AShell.lean:61:25: error: Application type mismatch: The argument
+  hzI
+has type
+  z ∈ O.ends.raw.tail n
+but is expected to have type
+  z ∈ interior (O.ends.raw.tail n)
+in the application
+  interior_subset hzI
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1AShell.lean:78:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => y ∈ _a \ interior (O.ends.raw.tail m) ↔ N.c ≤ N.ρ y
+Error: Application type mismatch: The argument
+  N
+has type
+  H1.NeatFrontier U (O.ends.raw.tail n)
+but is expected to have type
+  H1.NeatFrontier U _a
+in the application
+  N.c
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+n m : ℕ
+hnm : n < m
+x : ↑(W U)
+hx : x ∈ frontier (O.ends.raw.tail n)
+hn : 0 < n
+N : H1.NeatFrontier U (O.ends.raw.tail n) := O.neat n hn
+hxm : x ∉ O.ends.raw.tail m
+y : ↑(W U)
+hy : y ∈ (O.ends.raw.tail m)ᶜ
+⊢ y ∈ O.ends.raw.tail n \ interior (O.ends.raw.tail m) ↔ N.c ≤ N.ρ y
+
+exit=1 killed=None peak_rss_kb=4813744 secs=57 run=004-E1AShell

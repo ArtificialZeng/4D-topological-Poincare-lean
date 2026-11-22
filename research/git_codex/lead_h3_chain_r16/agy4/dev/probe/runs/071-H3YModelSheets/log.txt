@@ -1,0 +1,161 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:61:83: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:62:6: error: linarith failed to find a contradiction
+w : ℝ
+hw : |w| ≤ 1 / 2
+this : (1 / 2) ^ 2 ≤ (1 / 2) ^ 2
+a✝ : 1 / 4 < w ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:74:85: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:74:96: error: linarith failed to find a contradiction
+h1 : Continuous fun w => 1 / √(max (1 / 4) (1 - w ^ 2))
+w : ℝ
+hw : |w| ≤ 1 / 2
+this : (1 / 2) ^ 2 ≤ (1 / 2) ^ 2
+a✝ : 1 / 4 < w ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:79:14: error: `dsimp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:107:47: error: unsolved goals
+x : Standard
+h0 : |x 0| < 2
+h1 : |x 1| < 2
+h2 : |x 2| < 3 / 8
+h3 : |x 3| < 3 / 8
+⊢ x 1 = 0 → ((∀ (j : ℕ), 3 ≤ j → ∀ (h : j < 4), x ⟨j, h⟩ = 0) ↔ x 3 = 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:121:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:147:61: error: unsolved goals
+x : Standard
+h0 : |x 0| < 2
+h1 : |x 1| < 2
+h2 : |x 2| < 3 / 8
+h3 : |x 3| < 3 / 8
+⊢ x 0 ^ 2 + x 1 ^ 2 = 1 → ((∀ (j : ℕ), 2 ≤ j → j ≤ 2 → ∀ (h : j < 4), x ⟨j, h⟩ = 0) ↔ x 2 = 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:154:83: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:154:94: error: linarith failed to find a contradiction
+s : ↑Sphere2
+h0 : |aStd s 0| < 2
+h1 : |aStd s 1| < 2
+h2 : |aStd s 2| < 3 / 8
+h3 : |aStd s 3| < 3 / 8
+hmA : aStd s ∈ modelA ↔ aStd s 0 ^ 2 + aStd s 1 ^ 2 = 1 ∧ aStd s 2 = 0
+hs : (↑s).ofLp 0 ^ 2 + (↑s).ofLp 1 ^ 2 + (↑s).ofLp 2 ^ 2 = 1
+hw : |(↑s).ofLp 2| ≤ 1 / 2
+this : (1 / 2) ^ 2 ≤ (1 / 2) ^ 2
+a✝ : 1 - (↑s).ofLp 2 ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:155:70: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:165:83: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:165:94: error: linarith failed to find a contradiction
+x : Standard
+h0 : |x 0| < 2
+h1 : |x 1| < 2
+h2 : |x 2| < 3 / 8
+h3 : |x 3| < 3 / 8
+hmA : x ∈ modelA ↔ x 0 ^ 2 + x 1 ^ 2 = 1 ∧ x 2 = 0
+hcirc : x 0 ^ 2 + x 1 ^ 2 = 1
+hx2 : x 2 = 0
+hw : |x 3| ≤ 1 / 2
+this : (1 / 2) ^ 2 ≤ (1 / 2) ^ 2
+a✝ : 1 - x 3 ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:170:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:193:2: error: unsolved goals
+case «0»
+⊢ 3 * (-1 / 3) = -1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:195:4: error: Tactic `rfl` failed: The left-hand side
+  dStd dHit1 ((fun i => i) ⟨2, ⋯⟩)
+is not definitionally equal to the right-hand side
+  aStd aHit1 ((fun i => i) ⟨2, ⋯⟩)
+
+case «2»
+⊢ dStd dHit1 ((fun i => i) ⟨2, ⋯⟩) = aStd aHit1 ((fun i => i) ⟨2, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:202:4: error: Tactic `rfl` failed: The left-hand side
+  dStd dHit2 ((fun i => i) ⟨2, ⋯⟩)
+is not definitionally equal to the right-hand side
+  aStd aHit2 ((fun i => i) ⟨2, ⋯⟩)
+
+case «2»
+⊢ dStd dHit2 ((fun i => i) ⟨2, ⋯⟩) = aStd aHit2 ((fun i => i) ⟨2, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:228:25: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:237:76: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:239:87: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:239:101: error: linarith failed to find a contradiction
+s1 s2 : ↑Sphere2
+heq : dStd s1 = aStd s2
+h0 : 3 * (↑s1).ofLp 0 = rhoA ((↑s2).ofLp 2) * (↑s2).ofLp 0
+h1 : 0 = rhoA ((↑s2).ofLp 2) * (↑s2).ofLp 1
+h2 : 3 * (↑s1).ofLp 1 = 0
+h3 : max 0 (1 - 2 * (↑s1).ofLp 2) = (↑s2).ofLp 2
+hv1 : (↑s1).ofLp 1 = 0
+hv2 : (↑s2).ofLp 1 = 0
+hs1 : (↑s1).ofLp 0 ^ 2 + (↑s1).ofLp 1 ^ 2 + (↑s1).ofLp 2 ^ 2 = 1
+hs2 : (↑s2).ofLp 0 ^ 2 + (↑s2).ofLp 1 ^ 2 + (↑s2).ofLp 2 ^ 2 = 1
+hw2_nn : 0 ≤ (↑s2).ofLp 2
+hne : ¬(↑s2).ofLp 2 = 0
+hw2_pos : 0 < (↑s2).ofLp 2
+h12 : 1 - 2 * (↑s1).ofLp 2 = (↑s2).ofLp 2
+hu1_sq : (3 * (↑s1).ofLp 0) ^ 2 > 1
+hhalf : |(↑s2).ofLp 2| ≤ 1 / 2
+hrho : rhoA ((↑s2).ofLp 2) = 1 / √(1 - (↑s2).ofLp 2 ^ 2)
+this : (1 / 2) ^ 2 ≤ (1 / 2) ^ 2
+a✝ : 1 - (↑s2).ofLp 2 ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:244:57: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:261:51: error: linarith failed to find a contradiction
+case h1
+s1 s2 : ↑Sphere2
+heq : dStd s1 = aStd s2
+h0 : 3 * (↑s1).ofLp 0 = rhoA ((↑s2).ofLp 2) * (↑s2).ofLp 0
+h1 : 0 = rhoA ((↑s2).ofLp 2) * (↑s2).ofLp 1
+h2 : 3 * (↑s1).ofLp 1 = 0
+h3 : max 0 (1 - 2 * (↑s1).ofLp 2) = (↑s2).ofLp 2
+hv1 : (↑s1).ofLp 1 = 0
+hv2 : (↑s2).ofLp 1 = 0
+hs1 : (↑s1).ofLp 0 ^ 2 + (↑s1).ofLp 1 ^ 2 + (↑s1).ofLp 2 ^ 2 = 1
+hs2 : (↑s2).ofLp 0 ^ 2 + (↑s2).ofLp 1 ^ 2 + (↑s2).ofLp 2 ^ 2 = 1
+hw2_nn : 0 ≤ (↑s2).ofLp 2
+hw2_zero : (↑s2).ofLp 2 = 0
+hrho0 : rhoA ((↑s2).ofLp 2) = 1
+hw1_ge : 1 / 2 ≤ (↑s1).ofLp 2
+hu2_sq : (↑s2).ofLp 0 ^ 2 = 1
+mkEq : ∀ (a b : ↑Sphere2), (↑a).ofLp 0 = (↑b).ofLp 0 → (↑a).ofLp 1 = (↑b).ofLp 1 → (↑a).ofLp 2 = (↑b).ofLp 2 → a = b
+u2 : ℝ
+hu2 : (↑s2).ofLp 0 = u2
+hu2sq : u2 ^ 2 = 1
+hu1 : (↑s1).ofLp 0 = u2 / 3
+a✝ : (↑s1).ofLp 2 ^ 2 < wHit ^ 2
+⊢ False
+failed
+'Poincare4D.H3Y.Model.dStd_mem_U2_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.aStd_mem_U2_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.dStd_eq_aStd_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5225024 secs=64 run=071-H3YModelSheets

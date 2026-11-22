@@ -1,0 +1,131 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:152:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Φ ?k ∈ movedUnion M
+in the target expression
+  g u ∈ movedUnion M ↔ ↑u = 0
+
+hsimp : SimplePointChartsTarget
+hdual : DualPointChartsTarget
+hdbl : DoublePointChartsTarget
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+hoff : MovedCoresOffBoundary M
+U : Set (R2.Complement Q)
+hU : IsOpen U
+a : PortIndex Q 1
+z₀ : Plane
+hx : (M.core a) z₀ ∈ movedUnion M
+hxU : (M.core a) z₀ ∈ U
+hz₀ : z₀ ∈ doublePoints M a
+i : Fin (M.crossings a).count
+hi : (M.core a) ((M.crossings a).first i) = (M.core a) z₀
+C : ProductChart M
+hZ1 : C.Z₁ = {0}
+hZ2 : C.Z₂ = {0}
+h0 : C.Φ ⟨(0, 0), ⋯⟩ = (M.core a) ((M.crossings a).first i)
+hsub : range C.Φ ⊆ U
+hax1 : ∀ (u : Plane) (hu : u ∈ ball 0 C.r₁), u ≠ 0 → ∃ z ∉ doublePoints M a, C.Φ ⟨(u, 0), ⋯⟩ = (M.core a) z
+hax2 : ∀ (v : Plane) (hv : v ∈ ball 0 C.r₂), v ≠ 0 → ∃ z ∉ doublePoints M a, C.Φ ⟨(0, v), ⋯⟩ = (M.core a) z
+hcore : ∀ (k : ↑(ball 0 C.r₁ ×ˢ ball 0 C.r₂)), C.Φ k ∈ movedUnion M ↔ (↑k).1 ∈ {0} ∨ (↑k).2 ∈ {0}
+Fl : FlatPiece (movedUnion M) FourSpace :=
+  { K := ball 0 C.r₁ ×ˢ ball 0 C.r₂, convex := ⋯, P := {p | p.1 ∈ {0} ∨ p.2 ∈ {0}}, Φ := C.Φ, emb := ⋯, core := hcore,
+    conn := ⋯, dense := ⋯ }
+v' : ↑(ball 0 C.r₂ \ {0})
+z : Plane
+hz_s : z ∉ doublePoints M a
+hzeq : C.Φ ⟨(0, ↑v'), ⋯⟩ = (M.core a) z
+g : C(↑(ball 0 C.r₁), R2.Complement Q) := { toFun := fun u => C.Φ ⟨(↑u, ↑v'), ⋯⟩, continuous_toFun := ⋯ }
+u : ↑(ball 0 C.r₁)
+⊢ g u ∈ movedUnion M ↔ ↑u = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:163:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Φ ?k ∈ movedUnion M
+in the target expression
+  g v ∈ movedUnion M ↔ ↑v = 0
+
+hsimp : SimplePointChartsTarget
+hdual : DualPointChartsTarget
+hdbl : DoublePointChartsTarget
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+hoff : MovedCoresOffBoundary M
+U : Set (R2.Complement Q)
+hU : IsOpen U
+a : PortIndex Q 1
+z₀ : Plane
+hx : (M.core a) z₀ ∈ movedUnion M
+hxU : (M.core a) z₀ ∈ U
+hz₀ : z₀ ∈ doublePoints M a
+i : Fin (M.crossings a).count
+hi : (M.core a) ((M.crossings a).first i) = (M.core a) z₀
+C : ProductChart M
+hZ1 : C.Z₁ = {0}
+hZ2 : C.Z₂ = {0}
+h0 : C.Φ ⟨(0, 0), ⋯⟩ = (M.core a) ((M.crossings a).first i)
+hsub : range C.Φ ⊆ U
+hax1 : ∀ (u : Plane) (hu : u ∈ ball 0 C.r₁), u ≠ 0 → ∃ z ∉ doublePoints M a, C.Φ ⟨(u, 0), ⋯⟩ = (M.core a) z
+hax2 : ∀ (v : Plane) (hv : v ∈ ball 0 C.r₂), v ≠ 0 → ∃ z ∉ doublePoints M a, C.Φ ⟨(0, v), ⋯⟩ = (M.core a) z
+hcore : ∀ (k : ↑(ball 0 C.r₁ ×ˢ ball 0 C.r₂)), C.Φ k ∈ movedUnion M ↔ (↑k).1 ∈ {0} ∨ (↑k).2 ∈ {0}
+Fl : FlatPiece (movedUnion M) FourSpace :=
+  { K := ball 0 C.r₁ ×ˢ ball 0 C.r₂, convex := ⋯, P := {p | p.1 ∈ {0} ∨ p.2 ∈ {0}}, Φ := C.Φ, emb := ⋯, core := hcore,
+    conn := ⋯, dense := ⋯ }
+u' : ↑(ball 0 C.r₁ \ {0})
+z : Plane
+hz_s : z ∉ doublePoints M a
+hzeq : C.Φ ⟨(↑u', 0), ⋯⟩ = (M.core a) z
+g : C(↑(ball 0 C.r₂), R2.Complement Q) := { toFun := fun v => C.Φ ⟨(↑u', ↑v), ⋯⟩, continuous_toFun := ⋯ }
+v : ↑(ball 0 C.r₂)
+⊢ g v ∈ movedUnion M ↔ ↑v = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:189:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Φ ?k ∈ movedUnion M
+in the target expression
+  g v ∈ movedUnion M ↔ ↑v = 0
+
+hsimp : SimplePointChartsTarget
+hdual : DualPointChartsTarget
+hdbl : DoublePointChartsTarget
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+hoff : MovedCoresOffBoundary M
+U : Set (R2.Complement Q)
+hU : IsOpen U
+a : PortIndex Q 1
+z₀ : Plane
+hx : (M.core a) z₀ ∈ movedUnion M
+hxU : (M.core a) z₀ ∈ U
+hz₀ : z₀ ∉ doublePoints M a
+C : ProductChart M
+hZ1 : C.Z₁ = ∅
+hZ2 : C.Z₂ = {0}
+h0 : C.Φ ⟨(0, 0), ⋯⟩ = (M.core a) z₀
+hsub : range C.Φ ⊆ U
+hax1 : ∀ (u : Plane) (hu : u ∈ ball 0 C.r₁), ∃ z ∉ doublePoints M a, C.Φ ⟨(u, 0), ⋯⟩ = (M.core a) z
+hcore : ∀ (k : ↑(ball 0 C.r₁ ×ˢ ball 0 C.r₂)), C.Φ k ∈ movedUnion M ↔ (↑k).1 ∈ ∅ ∨ (↑k).2 ∈ {0}
+Fl : FlatPiece (movedUnion M) FourSpace :=
+  { K := ball 0 C.r₁ ×ˢ ball 0 C.r₂, convex := ⋯, P := {p | p.1 ∈ ∅ ∨ p.2 ∈ {0}}, Φ := C.Φ, emb := ⋯, core := hcore,
+    conn := ⋯, dense := ⋯ }
+u' : ↑(ball 0 C.r₁ \ ∅)
+z : Plane
+hz_s : z ∉ doublePoints M a
+hzeq : C.Φ ⟨(↑u', 0), ⋯⟩ = (M.core a) z
+g : C(↑(ball 0 C.r₂), R2.Complement Q) := { toFun := fun v => C.Φ ⟨(↑u', ↑v), ⋯⟩, continuous_toFun := ⋯ }
+v : ↑(ball 0 C.r₂)
+⊢ g v ∈ movedUnion M ↔ ↑v = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:240:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Path.Homotopic (↑(movedUnion M)ᶜ) instTopologicalSpaceSubtype ((ContinuousMap.id ↑(movedUnion M)ᶜ) y)
+    ((ContinuousMap.id ↑(movedUnion M)ᶜ) y) (γ.map ⋯) ((Path.refl y).map ⋯)
+but is expected to have type
+  @Path.Homotopic (↑(movedUnion M)ᶜ) instTopologicalSpaceSubtype y y γ (Path.refl y)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_b4b_r16_agy/dev/probe/B4AProof.lean:253:4: error: Type mismatch
+  Eq.symm Path.Homotopic.Quotient.map_comp
+has type
+  (Path.Homotopic.Quotient.map z.asHom e.toHomotopyEquiv.toFun).map j =
+    Path.Homotopic.Quotient.map z.asHom (j.comp e.toHomotopyEquiv.toFun)
+but is expected to have type
+  ((FundamentalGroup.map (complInclusion ⋯) x) z).asHom =
+    (((FundamentalGroup.map j (e x)).comp (FundamentalGroup.map e.toHomotopyEquiv.toFun x)) z).asHom
+
+exit=1 killed=None peak_rss_kb=4183120 secs=84 run=030-B4AProof

@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `CompactTriadInterface.Disk`
+Poincare4D.CompactTriadInterface.zeroDisk (k : ℕ) : DifferentialGeometry.Topology.Disk k
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `Metric.sphere_nonempty`
+isPathConnected_sphere.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (h : 1 < Module.rank ℝ E) (x : E)
+  {r : ℝ} (hr : 0 ≤ r) : IsPathConnected (Metric.sphere x r)
+isPathConnected_iff_pathConnectedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} :
+  IsPathConnected F ↔ PathConnectedSpace ↑F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `isPathConnected_closedBall`
+Convex.isPathConnected.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (hconv : Convex ℝ s) (hne : s.Nonempty) : IsPathConnected s
+pathConnectedSpace_iff_univ.{u_1} {X : Type u_1} [TopologicalSpace X] : PathConnectedSpace X ↔ IsPathConnected univ
+isPreconnected_iff_subset_of_disjoint.{u} {α : Type u} [TopologicalSpace α] {s : Set α} :
+  IsPreconnected s ↔ ∀ (u v : Set α), IsOpen u → IsOpen v → s ⊆ u ∪ v → s ∩ (u ∩ v) = ∅ → s ⊆ u ∨ s ⊆ v
+IsPreconnected.constant.{u, u_3} {α : Type u} [TopologicalSpace α] {Y : Type u_3} [TopologicalSpace Y]
+  [DiscreteTopology Y] {s : Set α} (hs : IsPreconnected s) {f : α → Y} (hf : ContinuousOn f s) {x y : α} (hx : x ∈ s)
+  (hy : y ∈ s) : f x = f y
+Joined.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {f : X → Y}
+  (h : Joined x y) (hf : Continuous f) : Joined (f x) (f y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Function.LeftInverse.continuous`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Continuous.eq_of_preconnected`
+IsPreconnected.image.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  (H : IsPreconnected s) (f : α → β) (hf : ContinuousOn f s) : IsPreconnected (f '' s)
+IsPreconnected.subsingleton.{u} {α : Type u} [TopologicalSpace α] [TotallyDisconnectedSpace α] {s : Set α}
+  (h : IsPreconnected s) : s.Subsingleton
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:19:7: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.isEmbedding_subtype`
+OpenPartialHomeomorph.injOn.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) : InjOn (↑e) e.source
+Matrix.transvection.{u₂, u_1} {n : Type u_1} {R : Type u₂} [DecidableEq n] [CommRing R] (i j : n) (c : R) : Matrix n n R
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Matrix.transvection_mulVec`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:24:7: error(lean.unknownIdentifier): Unknown constant `Matrix.transvection_apply`
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XBandAPIR3.lean:28:7: error(lean.unknownIdentifier): Unknown constant `CompactTriadInterface.Disk`
+
+exit=1 killed=None peak_rss_kb=5069776 secs=105 run=059-H3XBandAPIR3

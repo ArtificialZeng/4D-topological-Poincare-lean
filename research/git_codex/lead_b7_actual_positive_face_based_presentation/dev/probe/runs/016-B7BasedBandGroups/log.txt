@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedBandGroups.lean:128:12: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (wRead Q k) z = p t
+
+Q : LevelTree
+k : Fin (Q.kinkCount 0 (rootVertex Q))
+e : Bool
+p : Path (wMark Q k e) (wMark Q k e)
+t : ↑I
+this : PathConnectedSpace ↑I :=
+  isPathConnected_iff_pathConnectedSpace.mp
+    (Convex.isPathConnected (convex_Icc 0 1)
+      (Exists.intro 0
+        (of_eq_true
+          (Eq.trans mem_Icc._simp_1
+            (Eq.trans
+              (Eq.trans
+                (congr
+                  (congrArg And
+                    (eq_true
+                      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl true))))
+                  (eq_true
+                    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))))
+                (and_self True))
+              (eq_true True.intro))))))
+h : p t ∈ Subtype.val ⁻¹' roofOverlapPiece Q k e
+hc : pathComponent (wMark Q k e) = Subtype.val ⁻¹' roofOverlapPiece Q k e
+z : TorusPhases × ↑(tails ∩ middle)
+h✝ : (wRead Q k) z = p t
+⊢ ↑((wRead Q k).symm (p t)).2 ∈ overlapBand e
+
+exit=1 killed=None peak_rss_kb=0 secs=48 run=016-B7BasedBandGroups

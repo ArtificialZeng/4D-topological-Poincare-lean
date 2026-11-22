@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SArchPreserve.lean:28:35: error: Application type mismatch: The argument
+  Eq.symm (connectedComponent_eq hh)
+has type
+  connectedComponent y = connectedComponent x
+but is expected to have type
+  connectedComponent x = connectedComponent y
+in the application
+  hne (Eq.symm (connectedComponent_eq hh))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SArchPreserve.lean:140:26: error: Type mismatch
+  IsCompact.isClosed (IsCompact.image (isCompact_closedBall 0 1) (ContMDiff.continuous (S 0).smooth))
+has type
+  IsClosed[instTopologicalSpaceSubtype] ((S 0).core '' closedBall 0 1)
+but is expected to have type
+  IsClosed[instTopologicalSpaceSubtype] D
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SArchPreserve.lean:167:22: error: invalid `▸` notation, expected result type of cast is 
+  H (1, w) ∈ D
+however, the equality 
+  Subsingleton.elim i 0
+of type 
+  i = 0
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SArchPreserve.lean:192:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq (ConnectedComponents ↑(frontierSide s Y))
+    (ConnectedComponents.mk ({ toFun := ⇑eCorner.symm, continuous_toFun := ⋯ } (eCorner u)))
+    (ConnectedComponents.mk ({ toFun := ⇑eCorner.symm, continuous_toFun := ⋯ } (eCorner v)))
+but is expected to have type
+  @Eq (ConnectedComponents ↑(frontierSide s Res.tail)) (ConnectedComponents.mk u) (ConnectedComponents.mk v)
+
+exit=1 killed=None peak_rss_kb=4331616 secs=27 run=036-I4SArchPreserve

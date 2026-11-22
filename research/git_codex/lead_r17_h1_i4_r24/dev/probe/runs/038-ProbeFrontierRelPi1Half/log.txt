@@ -1,0 +1,111 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeFrontierRelPi1Half.lean:183:54: error: invalid `▸` notation, expected result type of cast is 
+  fc q ∈ (Res.cocore 0).map '' cocoreDom (S 0).placement (S 0).k
+however, the equality 
+  hset
+of type 
+  (Res.cocore 0).set = fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeFrontierRelPi1Half.lean:202:98: error(lean.unknownIdentifier): Unknown identifier `hD`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeFrontierRelPi1Half.lean:214:83: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+X B₂ : Set ↑(W U)
+N : NeatFrontier U X
+hB₂ : IsOpen[instTopologicalSpaceSubtype] B₂
+hF : FrontierRelPi1InBand s B₂ X
+S : Fin 1 → HandleSiteR2 X N Mode.subtract
+hp : (S 0).placement = Placement.half s
+hk : (S 0).k = 1
+O : Set ↑(W U)
+hO_cl : closure[instTopologicalSpaceSubtype] O ⊆ B₂
+Res : HandleResultR2 X N Mode.subtract S O
+Y : Set ↑(W U) := Res.tail
+T : Set ↑(W U) := trace Mode.subtract X Y
+hT_sub : T ⊆ B₂
+hfrY_sub : frontier Y ⊆ B₂
+x y : ↑(Res.tail ∩ B₂ ∩ sideSet U s)
+γ : Path ⟨↑x, ⋯⟩ ⟨↑y, ⋯⟩
+hγF : ∀ (t : ↑I), ↑(γ t) ∈ frontier Res.tail
+XB : Set ↑(W U) := X ∩ B₂
+XS : Set ↑XB := {z | ↑z ∈ sideSet U s}
+FX : Set ↑XB := {z | ↑z ∈ frontier X}
+huD : ⋃ i, (S i).disk = (S 0).disk
+hcore_sub : frontier X ∪ (S 0).disk ⊆ trace Mode.subtract X Res.tail
+Hcore : C(↑I × ↑(trace Mode.subtract X Res.tail), ↑(W U))
+hcore0 : ∀ (x : ↑(trace Mode.subtract X Res.tail)), Hcore (0, x) = ↑x
+hcoreT : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), Hcore (t, x) ∈ trace Mode.subtract X Res.tail
+hcore1 : ∀ (x : ↑(trace Mode.subtract X Res.tail)), Hcore (1, x) ∈ frontier X ∪ (S 0).disk
+left✝² : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ frontier X ∪ ⋃ i, (S i).disk → Hcore (t, x) = ↑x
+hcbot_c :
+  ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ range ⇑(bottom ↑U) → Hcore (t, x) ∈ range ⇑(bottom ↑U)
+hctop_c : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ range ⇑(top ↑U) → Hcore (t, x) ∈ range ⇑(top ↑U)
+hcoreSide : ∀ (u : ↑I) (z : ↑T), ↑z ∈ sideSet U s → Hcore (u, z) ∈ sideSet U s
+hγT : ∀ (t : ↑I), ↑(γ t) ∈ T
+Hsq : C(↑I × ↑I, ↑XB) := { toFun := fun q => ⟨Hcore (q.1, ⟨↑(γ q.2), ⋯⟩), ⋯⟩, continuous_toFun := ⋯ }
+hx0_s : ↑(γ 0) ∈ sideSet U s
+hy0_s : ↑(γ 1) ∈ sideSet U s
+x1 : ↑XS := ⟨Hsq (1, 0), ⋯⟩
+y1 : ↑XS := ⟨Hsq (1, 1), ⋯⟩
+γ1 : Path ↑x1 ↑y1 := { toFun := fun t => Hsq (1, t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hdom : coreDom (S 0).placement (S 0).k = closedBall 0 1
+harc : attachArc (S 0).placement (S 0).k = sphere 0 1
+hstr : (S 0).disk ⊆ sideSet U s
+e1 : Disk 1 ≃ₗᵢ[ℝ] Disk (S 0).k := diskIso hk
+fD : Disk 1 → ↑XB := fun v => ⟨(S 0).core (e1 (clampUnit v)), ⋯⟩
+hγ1_mem : ∀ (t : ↑I), γ1 t ∈ FX ∪ fD '' closedBall 0 1
+δ1 : Path x1 y1
+hδ1 : γ1.Homotopic (δ1.map ⋯)
+xX : ↑(X ∩ B₂ ∩ sideSet U s) := ⟨↑x, ⋯⟩
+yX : ↑(X ∩ B₂ ∩ sideSet U s) := ⟨↑y, ⋯⟩
+xXS : ↑XS := ⟨⟨↑x, ⋯⟩, ⋯⟩
+yXS : ↑XS := ⟨⟨↑y, ⋯⟩, ⋯⟩
+pX : Path xXS x1 := { toFun := fun u => ⟨Hsq (u, 0), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+pY : Path yXS y1 := { toFun := fun u => ⟨Hsq (u, 1), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δX : Path xX yX := ((pX.trans δ1).trans pY.symm).map ⋯
+γX : Path ⟨↑xX, ⋯⟩ ⟨↑yX, ⋯⟩ := γ.map ⋯
+h00 : ⟨↑xX, ⋯⟩ = Hsq (0, 0)
+hsq_hom : ((pX.map ⋯).trans γ1).Homotopic (γX.trans (pY.map ⋯))
+H : γX.Homotopy (δX.map ⋯)
+huC : ⋃ i, (Res.cocore i).set = (Res.cocore 0).set
+left✝¹ : frontier Res.tail ∪ ⋃ i, (Res.cocore i).set ⊆ trace Mode.subtract X Res.tail
+Hc : C(↑I × ↑(trace Mode.subtract X Res.tail), ↑(W U))
+hTc : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), Hc (t, x) ∈ trace Mode.subtract X Res.tail
+hc1 : ∀ (x : ↑(trace Mode.subtract X Res.tail)), Hc (1, x) ∈ frontier Res.tail ∪ (Res.cocore 0).set
+hcfix : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ frontier Res.tail ∪ (Res.cocore 0).set → Hc (t, x) = ↑x
+hcbot : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ range ⇑(bottom ↑U) → Hc (t, x) ∈ range ⇑(bottom ↑U)
+hctop : ∀ (t : ↑I) (x : ↑(trace Mode.subtract X Res.tail)), ↑x ∈ range ⇑(top ↑U) → Hc (t, x) ∈ range ⇑(top ↑U)
+rC : ↑XB → ↑(W U) := fun w => if hw : ↑w ∈ T then Hc (1, ⟨↑w, hw⟩) else ↑w
+hrC_Y : ∀ (w : ↑XB), ↑w ∈ Y → rC w = ↑w
+hrC_cont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] rC
+fc : Disk 3 × ℝ → ↑(W U)
+hfc : Continuous[_, instTopologicalSpaceSubtype] fc
+hinjC : InjOn fc (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hset : (Res.cocore 0).set = fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})
+hbF : fc '' (sphere 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ frontier Res.tail
+hdY : fc '' (ball 0 1 ∩ (closedBall 0 1 ∩ {q | 0 ≤ q.2})) ⊆ Res.tailᶜ
+hsideRead : ∀ q ∈ closedBall 0 1 ∩ {q | 0 ≤ q.2}, ∀ (t : Side), fc q ∈ sideSet U t → s = t ∧ q.2 = 0
+hflatSide : ∀ v ∈ closedBall 0 1, fc (v, 0) ∈ sideSet U s
+hfc_B : ∀ q ∈ closedBall 0 1 ∩ {z | 0 ≤ z.2}, fc q ∈ B₂
+Dset : Set ↑(W U) := fc '' (closedBall 0 1 ∩ {z | 0 ≤ z.2})
+hDcomp : IsCompact Dset
+Hsc :
+  C(↑I × ↑(frontier Res.tail ∪ fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})),
+    ↑(frontier Res.tail ∪ fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2})))
+left✝ : ∀ (z : ↑(frontier Res.tail ∪ fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), Hsc (0, z) = z
+hHsc1 : ∀ (z : ↑(frontier Res.tail ∪ fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))), ↑(Hsc (1, z)) ∈ frontier Res.tail
+hHscfix :
+  ∀ (t : ↑I) (z : ↑(frontier Res.tail ∪ fc '' (closedBall 0 1 ∩ {q | 0 ≤ q.2}))),
+    ↑z ∈ frontier Res.tail → Hsc (t, z) = z
+CB : Set ↑(W U) := (Y ∪ Dset) ∩ B₂
+rB_fun : ↑CB → ↑(Y ∩ B₂) := fun w => if hD : ↑w ∈ Dset then ⟨↑(Hsc (1, ⟨↑w, ⋯⟩)), ⋯⟩ else ⟨↑w, ⋯⟩
+hrB_on_Y : ∀ (w : ↑CB), ↑w ∈ Y → ↑(rB_fun w) = ↑w
+hin : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun w => ⟨↑↑w, ⋯⟩
+w : ↑{w | ↑w ∈ Dset}
+⊢ (Subtype.val ∘ ⇑Hsc ∘ fun x => (1, ⟨↑↑x, ⋯⟩)) w = ↑⟨↑(Hsc (1, ⟨↑↑w, ⋯⟩)), ⋯⟩
+
+exit=1 killed=None peak_rss_kb=4479936 secs=11 run=038-ProbeFrontierRelPi1Half

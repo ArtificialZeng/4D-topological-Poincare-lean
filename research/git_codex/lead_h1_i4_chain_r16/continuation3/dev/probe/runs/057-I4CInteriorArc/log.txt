@@ -1,0 +1,668 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:61:41: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:62:65: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:66:12: error: Function expected at
+  hfinK.right
+but this term has type
+  finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+
+Note: Expected a function because this term is being applied to the argument
+  hw
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:65:36: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+w : ↑(W U)
+hw : w ∈ K
+⊢ w ∈ R'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:69:21: error(lean.invalidField): Invalid field `fold`: The environment does not contain `Function.fold`, so it is not possible to project the field `fold` from an expression
+  finK
+of type `↑(W U) → Prop`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:77:15: error: Application type mismatch: The argument
+  finK
+has type
+  Set ↑(W U)
+but is expected to have type
+  Finset ↑(W U)
+in the application
+  this finK
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:83:15: error: Application type mismatch: The argument
+  finK
+has type
+  Set ↑(W U)
+but is expected to have type
+  Finset ↑(W U)
+in the application
+  this finK
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:89:34: error: Application type mismatch: The argument
+  finK
+has type
+  Set ↑(W U)
+but is expected to have type
+  Finset ↑(W U)
+in the application
+  @Finset.fold_min_le ↑(W U) ℝ (fun u => if hu : u ∈ K then η u hu else ε) ε finK
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:109:48: error: Application type mismatch: The argument
+  neat_frontier_eq N
+has type
+  frontier X = {x | N.ρ x = N.c}
+but is expected to have type
+  (w0 ∈ frontier X) = (N.ρ w0 = N.c)
+in the application
+  Eq.mpr (neat_frontier_eq N)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:115:8: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+S_out : Set ↑(W U) := range ⇑γ \ R'
+hS_comp : IsCompact S_out
+hSne : S_out.Nonempty
+w0 : ↑(W U)
+hw0 : w0 ∈ S_out
+hmin : IsMinOn N.ρ S_out w0
+hw0_gt : N.c < N.ρ w0
+δ : ℝ := min (ε' / 2) (min ((N.ρ p - N.c) / 2) (min ((N.ρ q - N.c) / 2) ((N.ρ w0 - N.c) / 2)))
+hδ0 : 0 < δ
+⊢ N.c + δ < N.ρ p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:116:8: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+S_out : Set ↑(W U) := range ⇑γ \ R'
+hS_comp : IsCompact S_out
+hSne : S_out.Nonempty
+w0 : ↑(W U)
+hw0 : w0 ∈ S_out
+hmin : IsMinOn N.ρ S_out w0
+hw0_gt : N.c < N.ρ w0
+δ : ℝ := min (ε' / 2) (min ((N.ρ p - N.c) / 2) (min ((N.ρ q - N.c) / 2) ((N.ρ w0 - N.c) / 2)))
+hδ0 : 0 < δ
+⊢ N.c + δ < N.ρ q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:117:20: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+S_out : Set ↑(W U) := range ⇑γ \ R'
+hS_comp : IsCompact S_out
+hSne : S_out.Nonempty
+w0 : ↑(W U)
+hw0 : w0 ∈ S_out
+hmin : IsMinOn N.ρ S_out w0
+hw0_gt : N.c < N.ρ w0
+δ : ℝ := min (ε' / 2) (min ((N.ρ p - N.c) / 2) (min ((N.ρ q - N.c) / 2) ((N.ρ w0 - N.c) / 2)))
+hδ0 : 0 < δ
+t : ↑I
+ht : N.ρ (γ t) ≤ N.c + δ
+hnt : γ t ∉ R'
+hle : γ t ∈ {x | (fun x => N.ρ w0 ≤ N.ρ x) x}
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:124:8: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+S_out : Set ↑(W U) := range ⇑γ \ R'
+hS_comp : IsCompact S_out
+hSne : ¬S_out.Nonempty
+δ : ℝ := min (ε' / 2) (min ((N.ρ p - N.c) / 2) ((N.ρ q - N.c) / 2))
+hδ0 : 0 < δ
+⊢ N.c + δ < N.ρ p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:125:8: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+S_out : Set ↑(W U) := range ⇑γ \ R'
+hS_comp : IsCompact S_out
+hSne : ¬S_out.Nonempty
+δ : ℝ := min (ε' / 2) (min ((N.ρ p - N.c) / 2) ((N.ρ q - N.c) / 2))
+hδ0 : 0 < δ
+⊢ N.c + δ < N.ρ q
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:135:61: error: Type mismatch
+  le_total ?m.2164 ?m.2165
+has type
+  ?m.2164 ≤ ?m.2165 ∨ ?m.2165 ≤ ?m.2164
+but is expected to have type
+  t ∈ F1 ∪ F2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:138:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:140:44: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+δ : ℝ
+hδ0 : δ > 0
+hδε : δ < ε'
+hdp : N.c + δ < N.ρ p
+hdq : N.c + δ < N.ρ q
+hR'_of_le : ∀ (t : ↑I), N.ρ (γ t) ≤ N.c + δ → γ t ∈ R'
+γ1_fun : ↑I → ↑(W U) := fun t => if N.ρ (γ t) ≤ N.c + δ then C.fflow (γ t, N.c + δ - N.ρ (γ t)) else γ t
+F1 : Set ↑I := {t | N.ρ (γ t) ≤ N.c + δ}
+F2 : Set ↑I := {t | N.c + δ ≤ N.ρ (γ t)}
+hF1 : IsClosed F1
+hF2 : IsClosed F2
+t : ↑I
+ht : t ∈ F1
+hge : N.c ≤ N.ρ (γ t)
+a✝ : (γ t, ((fun x => N.c + δ) - N.ρ ∘ ⇑γ) t).2 ≤ -ε
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:140:57: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+δ : ℝ
+hδ0 : δ > 0
+hδε : δ < ε'
+hdp : N.c + δ < N.ρ p
+hdq : N.c + δ < N.ρ q
+hR'_of_le : ∀ (t : ↑I), N.ρ (γ t) ≤ N.c + δ → γ t ∈ R'
+γ1_fun : ↑I → ↑(W U) := fun t => if N.ρ (γ t) ≤ N.c + δ then C.fflow (γ t, N.c + δ - N.ρ (γ t)) else γ t
+F1 : Set ↑I := {t | N.ρ (γ t) ≤ N.c + δ}
+F2 : Set ↑I := {t | N.c + δ ≤ N.ρ (γ t)}
+hF1 : IsClosed F1
+hF2 : IsClosed F2
+t : ↑I
+ht : t ∈ F1
+hge : N.c ≤ N.ρ (γ t)
+a✝ : ε ≤ (γ t, ((fun x => N.c + δ) - N.ρ ∘ ⇑γ) t).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:143:49: error: linarith failed to find a contradiction
+case h2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+δ : ℝ
+hδ0 : δ > 0
+hδε : δ < ε'
+hdp : N.c + δ < N.ρ p
+hdq : N.c + δ < N.ρ q
+hR'_of_le : ∀ (t : ↑I), N.ρ (γ t) ≤ N.c + δ → γ t ∈ R'
+γ1_fun : ↑I → ↑(W U) := fun t => if N.ρ (γ t) ≤ N.c + δ then C.fflow (γ t, N.c + δ - N.ρ (γ t)) else γ t
+F1 : Set ↑I := {t | N.ρ (γ t) ≤ N.c + δ}
+F2 : Set ↑I := {t | N.c + δ ≤ N.ρ (γ t)}
+hF1 : IsClosed F1
+hF2 : IsClosed F2
+t : ↑I
+ht : t ∈ F2
+hle : N.ρ (γ t) ≤ N.c + δ
+a✝ : 0 < N.c + δ - N.ρ (γ t)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:150:14: error: Application type mismatch: The argument
+  neat_interior_eq N
+has type
+  interior X = {x | N.c < N.ρ x}
+but is expected to have type
+  (C.fflow (γ t, N.c + δ - N.ρ (γ t)) ∈ interior X) = ?m.2456
+in the application
+  Eq.mpr (neat_interior_eq N)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:152:42: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+p q : ↑(W U)
+hp : p ∈ interior X ∧ p ∈ interiorStratum U ∧ p ∈ O
+hq : q ∈ interior X ∧ q ∈ interiorStratum U ∧ q ∈ O
+γ : Path p q
+hγ : range ⇑γ ⊆ X ∩ O
+K : Set ↑(W U) := range ⇑γ ∩ frontier X
+hK_comp : IsCompact K
+R_c : Set ↑(W U)
+hR_open : IsOpen[instTopologicalSpaceSubtype] R_c
+hKR : K ⊆ R_c
+ε : ℝ
+hε : 0 < ε
+C : HCLevelCollars N R_c ε
+hK_sub_RO : K ⊆ R_c ∩ O
+hff_cont : ContinuousOn C.fflow (R_c ×ˢ Ioo (-ε) ε)
+V : (w : ↑(W U)) → w ∈ K → Set ↑(W U)
+η : (w : ↑(W U)) → w ∈ K → ℝ
+hV : ∀ (w : ↑(W U)) (a : w ∈ K), IsOpen[instTopologicalSpaceSubtype] (V w a)
+hwV : ∀ (w : ↑(W U)) (a : w ∈ K), w ∈ V w a
+hVsub : ∀ (w : ↑(W U)) (a : w ∈ K), V w a ⊆ R_c ∩ O
+hη0 : ∀ (w : ↑(W U)) (a : w ∈ K), 0 < η w a
+hηle : ∀ (w : ↑(W U)) (a : w ∈ K), η w a ≤ ε
+hVO : ∀ (w : ↑(W U)) (a : w ∈ K), ∀ z ∈ V w a, ∀ s ∈ Ioo (-η w a) (η w a), C.fflow (z, s) ∈ O
+V' : ↑(W U) → Set ↑(W U) := fun w => if hw : w ∈ K then V w hw else ∅
+finK : Set ↑(W U)
+hfinK : finK ⊆ K ∧ finK.Finite ∧ K ⊆ ⋃ i ∈ finK, V' i
+R' : Set ↑(W U) := ⋃ w ∈ finK, if hw : w ∈ K then V w hw else ∅
+hR'_open : IsOpen[instTopologicalSpaceSubtype] R'
+hKR' : K ⊆ R'
+ε' : ℝ := sorry
+hε'_pos : 0 < ε'
+hε'_le_ε : ε' ≤ ε
+hR'_ff : ∀ z ∈ R', ∀ s ∈ Ioo (-ε') ε', C.fflow (z, s) ∈ O
+hR'_sub_R : R' ⊆ R_c
+hp_gt : N.c < N.ρ p
+hq_gt : N.c < N.ρ q
+δ : ℝ
+hδ0 : δ > 0
+hδε : δ < ε'
+hdp : N.c + δ < N.ρ p
+hdq : N.c + δ < N.ρ q
+hR'_of_le : ∀ (t : ↑I), N.ρ (γ t) ≤ N.c + δ → γ t ∈ R'
+γ1_fun : ↑I → ↑(W U) := fun t => if N.ρ (γ t) ≤ N.c + δ then C.fflow (γ t, N.c + δ - N.ρ (γ t)) else γ t
+hγ1_cont : Continuous[_, instTopologicalSpaceSubtype] γ1_fun
+t : ↑I
+hle : ¬N.ρ (γ t) ≤ N.c + δ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:152:13: error: Application type mismatch: The argument
+  neat_interior_eq N
+has type
+  interior X = {x | N.c < N.ρ x}
+but is expected to have type
+  (γ t ∈ interior X) = ?m.2491
+in the application
+  Eq.mpr (neat_interior_eq N)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:197:69: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:198:69: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:204:4: error: Application type mismatch: The argument
+  Continuous.comp hclamp_cont (Continuous.prodMk continuous_id continuous_const)
+has type
+  Continuous[_, instTopologicalSpaceSubtype] ((fun q => clamp ↑q.2 ⋯ (γ1_fun q.1)) ∘ fun x => (id x, ?m.3757))
+but is expected to have type
+  autoParam (Continuous[_, instTopologicalSpaceSubtype] fun t => clamp η0 hη0_mem (γ1_fun t))
+    ContinuousMap.continuous_toFun._autoParam
+in the application
+  { toFun := fun t => clamp η0 hη0_mem (γ1_fun t), continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation3/source/I4CInteriorArc.lean:212:60: error: Application type mismatch: The argument
+  mem_univ t
+has type
+  t ∈ univ
+but is expected to have type
+  ?m.3781.1 ∈ w✝
+in the application
+  And.intro (mem_univ t)
+
+exit=1 killed=None peak_rss_kb=4359040 secs=12 run=057-I4CInteriorArc

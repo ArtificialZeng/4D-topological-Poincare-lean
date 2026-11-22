@@ -1,0 +1,8 @@
+import H7SItineraryR2
+import H1FAnchoredRealization
+import H6CModelFinish
+import ActualProductEndpointUniverse
+import OriginalRealizationTerminal
+#check Poincare4D.H1.Handle.H1F.anchoredOriginalRealization
+#check Poincare4D.TopChainTerminal.terminal_of_ownBlockCharts
+#check Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product

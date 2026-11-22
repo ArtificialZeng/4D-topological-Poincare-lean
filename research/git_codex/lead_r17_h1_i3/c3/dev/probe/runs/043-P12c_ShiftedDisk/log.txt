@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12c_ShiftedDisk.lean:74:38: warning: `Set.compl_setOf` has been deprecated: Use `Set.compl_ofPred` instead
+
+Hint: Replace the deprecated name:
+  c̵o̵m̵p̵l̵_̵s̵e̵t̵O̵f̵c̲o̲m̲p̲l̲_̲o̲f̲P̲r̲e̲d̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12c_ShiftedDisk.lean:130:32: error: linarith failed to find a contradiction
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+M : HalfExchange B N
+W_car : Set (Disk 2)
+hFlat : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+hRest :
+  Disjoint ((E.disk C.i).read '' (diskFrontierPreimage N (E.disk C.i).read \ range ⇑C.curved))
+    (closure[instTopologicalSpaceSubtype] M.window)
+hOpp : ∀ z ∈ (W_car ∩ cutDisk) \ C.carrier, (E.disk C.i).read z ∈ oppSide X M.mode
+hFar : Disjoint ((E.disk C.i).read '' (cutDisk \ W_car)) (closure[instTopologicalSpaceSubtype] M.window)
+hWOpen : IsOpen W_car
+hCarrW : C.carrier ⊆ W_car
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+hUp : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+hLo : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+f : Disk 2 → ↑(W U) := (E.disk C.i).read
+Vopp : Set ↑(W U) := oppSide r.tail M.mode
+hVoppOpen : IsOpen[instTopologicalSpaceSubtype] Vopp
+hEdgeVopp : f '' range C.edge ⊆ Vopp
+hInsideBall : inside (range C.edge ∪ range ⇑C.curved) ⊆ cutBall
+hPreOpen : IsOpen {w | F w ∈ cutDisk → f (F w) ∈ Vopp}
+Utop : Set (Disk 2) := {w | F w ∈ cutDisk → f (F w) ∈ Vopp}
+hSUpSub : {w | w ∈ cutCircle ∧ 0 ≤ w.ofLp 1} ⊆ Utop
+hSUpComp : IsCompact {w | w ∈ cutCircle ∧ 0 ≤ w.ofLp 1}
+δ₁ : ℝ
+hδ₁pos : 0 < δ₁
+hδ₁sub : thickening δ₁ {w | w ∈ cutCircle ∧ 0 ≤ w.ofLp 1} ⊆ {w | F w ∈ cutDisk → f (F w) ∈ Vopp}
+y₀ : ℝ := -min (1 / 8) (δ₁ / 4)
+hy₀neg : y₀ < 0
+hy₀gt : -1 / 8 ≤ y₀
+h2yLe : -2 * y₀ ≤ δ₁ / 2
+hBandSub : {w | w ∈ cutCircle ∧ 2 * y₀ ≤ w.ofLp 1} ⊆ Utop
+hBandComp : IsCompact {w | w ∈ cutCircle ∧ 2 * y₀ ≤ w.ofLp 1}
+η₂ : ℝ
+hη₂pos : 0 < η₂
+hη₂sub : thickening η₂ {w | w ∈ cutCircle ∧ 2 * y₀ ≤ w.ofLp 1} ⊆ {w | F w ∈ cutDisk → f (F w) ∈ Vopp}
+Klow : Set (Disk 2) := {w | w ∈ cutDisk ∧ w.ofLp 1 ≤ y₀ / 2}
+hKlowComp : IsCompact Klow
+hKlowSub : Klow ⊆ ⇑F ⁻¹' (cutBall ∩ W_car)
+η₁ : ℝ
+hη₁pos : 0 < η₁
+hη₁sub : thickening η₁ Klow ⊆ ⇑F ⁻¹' (ball 0 1 ∩ W_car)
+η : ℝ := min η₁ η₂
+a : ℝ := min (-y₀ / 4) (min (η / 8) (1 / 16))
+hapos : 0 < a
+ha1 : a ≤ -y₀ / 4
+ha2₁ : a ≤ η₁ / 8
+ha2₂ : a ≤ η₂ / 8
+ha4 : a ≤ 1 / 16
+c : Disk 2 := shiftCenter a
+R : ℝ := shiftRadius a y₀
+hRB : 3 / 4 < shiftRadius a y₀ ∧ shiftRadius a y₀ < 1 ∧ 1 - shiftRadius a y₀ < a
+hc1 : c.ofLp 1 = -a
+w : Disk 2
+hwc : ‖w - c‖ ≤ R
+hwy : w.ofLp 1 ≤ y₀
+a✝ : y₀ / 2 < w.ofLp 1 - -a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12c_ShiftedDisk.lean:153:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P12c_ShiftedDisk.lean:195:4: error: Type mismatch
+  Continuous.add
+    (Continuous.smul (Continuous.sub continuous_const (Continuous.comp continuous_subtype_val continuous_fst))
+      (Continuous.add continuous_const
+        (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd))))
+    (Continuous.smul (Continuous.comp continuous_subtype_val continuous_fst)
+      (Continuous.comp continuous_subtype_val continuous_snd))
+has type
+  Continuous[instTopologicalSpaceProd, ?m.4212]
+    (((fun x => ?m.4094) - Subtype.val ∘ Prod.fst) •
+        ((fun x => ?m.4132) + (fun x => ?m.4145) • Subtype.val ∘ Prod.snd) +
+      Subtype.val ∘ Prod.fst • Subtype.val ∘ Prod.snd)
+but is expected to have type
+  Continuous pFun
+
+exit=1 killed=None peak_rss_kb=4520912 secs=148 run=043-P12c_ShiftedDisk

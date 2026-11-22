@@ -1,0 +1,68 @@
+fun {x} =>
+  lowerTubeArc_rate
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ →
+    dfV fiveModel (lowerTubeArc B) C.strip.V x =
+      -(ModelField.theta ld.r₀ (lowerExtendedModelChart C B.sectionData.cp x) * lowerTubeArc B x)
+fun {x} =>
+  lowerTubeArc_native_rate
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ →
+    (mfderiv% (lowerTubeArc B) x) (toNativeField C.strip.V x) =
+      -(ModelField.theta ld.r₀ (lowerExtendedModelChart C B.sectionData.cp x) * lowerTubeArc B x)
+fun {x} =>
+  lowerTube_projection_eq_cut_iff
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C B.sectionData.cp B.sectionData.ρ →
+    (C.flow.π B.sectionData.cp x = X.gamma B.sectionData.τ ↔ x ∈ range X.gamma)
+fun {x} =>
+  lowerTube_coord_on_crossing
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C B.sectionData.cp B.sectionData.ρ →
+    x ∈ range X.gamma →
+      lowerExtendedModelChart C B.sectionData.cp x =
+        recombine ⋯ 0 (√(2 * (S.f x - S.f C.p)) • lowerDirection X B.tail.T)
+fun {x} =>
+  lowerTube_axial_iff_crossing
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C B.sectionData.cp B.sectionData.ρ →
+    (CellAttachment.negPart ⋯ (lowerExtendedModelChart C B.sectionData.cp x) = 0 ∧
+        lowerPerp X B.tail.T (lowerExtendedModelChart C B.sectionData.cp x) = 0 ∧ 0 ≤ lowerTubeArc B x ↔
+      x ∈ range X.gamma)
+fun {x} =>
+  lowerTube_crossing_values
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C B.sectionData.cp B.sectionData.ρ →
+    x ∈ range X.gamma →
+      ∀ (η : ℝ),
+        lowerTubeArc B x = √(2 * (S.f x - S.f C.p)) ∧
+          lowerTubePotential X B.sectionData B.tail η x = 0 ∧ dfV fiveModel (lowerTubeArc B) C.strip.V x < 0
+fun {x} =>
+  lowerTube_potential_rate_zero_iff_crossing
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C B.sectionData.cp B.sectionData.ρ →
+    0 ≤ lowerTubeArc B x →
+      ∀ {η : ℝ},
+        0 < η → (dfV fiveModel (lowerTubePotential X B.sectionData B.tail η) C.strip.V x = 0 ↔ x ∈ range X.gamma)
+fun {x} =>
+  lowerTube_potential_add_arc_axis
+    B : ∀ {x : ↑(W U)},
+  x ∈ lowerExtendedModelDomain C B.sectionData.cp B.sectionData.ρ →
+    ∀ (η μ : ℝ) {w : TangentSpace fiveModel x},
+      (mfderiv% (lowerExtendedModelChart C B.sectionData.cp) x) w = lowerAxialVector B →
+        ((mfderiv% fun z => lowerTubePotential X B.sectionData B.tail η z + μ * lowerTubeArc B z) x) w = μ
+OWNED_MODULE B2SOriginalLowerAxialRate declarations=16
+OWNED_MODULE B2SOriginalLowerAxialLocus declarations=36
+OWNED_MODULE B2SOriginalLowerAxialDirection declarations=39
+SUPPLIER_PASS B2SOriginalLowerModelTube Poincare4D.B2S.OriginalLowerModelTube.extension_field
+SUPPLIER_PASS B2SOriginalLowerModelTube Poincare4D.B2S.OriginalLowerModelTube.potential_rate
+SUPPLIER_PASS B2SOriginalLowerModelTube Poincare4D.B2S.OriginalLowerModelTube.anchor_ray
+SUPPLIER_PASS B2SOriginalLowerModelTube Poincare4D.B2S.lowerExtendedModelChart_on_tube
+SUPPLIER_PASS B2SOriginalLowerModelCoordinates Poincare4D.B2S.lowerModelTubeChart
+SUPPLIER_PASS B2SOriginalLowerModelCoordinates Poincare4D.B2S.lowerModelInverse
+SUPPLIER_PASS B2SOriginalLowerModelLift Poincare4D.B2S.lowerModelLift
+SUPPLIER_PASS B2SLowerModelLift Poincare4D.B2S.LowerModel.modelLift
+SUPPLIER_PASS B2SCollarCrossingOrbit Poincare4D.B2S.crossing_height_strictAnti
+SUPPLIER_PASS B2SLowerPotential Poincare4D.B2S.lowerArc_model_deriv
+SUPPLIER_PASS B2SLowerPotential Poincare4D.B2S.lowerQuad_contDiff
+B2S_ORIGINAL_LOWER_AXIAL_PASS owned=91 closure=45846 axioms=[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,145 @@
+import I4CDiskH1
+import I4CCompactSideH0
+import I4CAttachArc
+import I4CTriple
+import I4CSubExcision
+import I4CStatements
+
+/-!
+# Unconditional `H₁(trace ∪ ∂⁻, ∂⁻) = 0` and surjective `H₂` quotient for single interior 2-handles (`I4CTraceH1Single`)
+
+Proves UNCONDITIONALLY (zero open hypotheses):
+- `traceH1_subsingleton_of_single_interior_two`: for ANY single (`j = 1`) interior `k = 2`
+  subtracted handle with `closure O ⊆ interiorStratum U` and ANY `Res : HandleResultR2 X N .subtract S O`,
+  `Subsingleton (integralRelativeHomology 1 (traceMinusSub n X Res.tail))`.
+- `h2_quotient_surjective_of_single_interior_two`: `H₂(X, ∂⁻_n X) → H₂(X, trace ∪ ∂⁻_n X)` is
+  SURJECTIVE, so combining with `i4SubtractionExcision_holds` gives a canonical surjection
+  `H₂(X, ∂⁻_n X) ↠ H₂(Res.tail, ∂⁻_n Res.tail)` killing every class supported in the handle trace!
+-/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H1.Handle.I4C
+open Poincare4D.H1 Poincare4D.H1.Handle
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+/-- UNCONDITIONAL `H₁(trace ∪ ∂⁻_n X, ∂⁻_n X) = 0` for any single interior 2-handle subtraction
+with `closure O ⊆ interiorStratum U`. -/
+theorem traceH1_subsingleton_of_single_interior_two (n : ℕ) {X : Set (W U)} (N : NeatFrontier U X)
+    {S : Fin 1 → HandleSiteR2 X N .subtract} (hp : (S 0).placement = .interior) (hk : (S 0).k = 2)
+    {O : Set (W U)} (hO_cl : closure O ⊆ interiorStratum U)
+    (Res : HandleResultR2 X N .subtract S O) :
+    Subsingleton (integralRelativeHomology 1 (traceMinusSub n X Res.tail)) := by
+  let T := trace .subtract X Res.tail
+  let P_side := X ∩ sideSet U (minusSide n)
+  have hT_closed : IsClosed T := (neat_isClosed N).inter isOpen_interior.isClosed_compl
+  have hP_closed : IsClosed P_side := (neat_isClosed N).inter (isClosed_sideSet_uncond (minusSide n))
+  have hTP_sub : T ∩ P_side ⊆ frontier X := fun x ⟨hxT, hxX, hxs⟩ => by
+    rw [(neat_isClosed N).frontier_eq]; refine ⟨hxX, fun hxInt => hxT.2 ?_⟩
+    have hxO : x ∈ (closure O)ᶜ := fun hcl =>
+      (sideSet_disjoint_interiorStratum (minusSide n)).le_bot ⟨hxs, hO_cl hcl⟩
+    have hV_sub : interior X ∩ (closure O)ᶜ ⊆ Res.tail := fun y ⟨hyi, hyc⟩ => by
+      have hy : y ∈ X \ O := ⟨interior_subset hyi, fun ho => hyc (subset_closure ho)⟩
+      rw [← Res.outside] at hy; exact hy.1
+    exact mem_interior.mpr ⟨interior X ∩ (closure O)ᶜ, hV_sub,
+      isOpen_interior.inter isClosed_closure.isOpen_compl, ⟨hxInt, hxO⟩⟩
+  have hUnion_eq : traceUnionMinus n X Res.tail = T ∪ P_side := by
+    ext x; simp only [traceUnionMinus, minusBoundary, mem_union]; constructor
+    · rintro (ht | (hfr | hp)); exact Or.inl ht
+      · exact Or.inl ⟨(neat_isClosed N).frontier_subset hfr, fun hi => hfr.2 (interior_mono Res.nested hi)⟩
+      · exact Or.inr hp
+    · rintro (ht | hp); exact Or.inl ht; exact Or.inr (Or.inr hp)
+  have hRet_T : SetRetract T (frontier X ∪ (S 0).disk) := by
+    obtain ⟨hsub, H, h0, hT, h1, hfix, -, -⟩ := Res.retract_core
+    have hu : (⋃ i : Fin 1, (S i).disk) = (S 0).disk := by
+      ext w; simp only [mem_iUnion]; exact ⟨fun ⟨i, hi⟩ => Subsingleton.elim i 0 ▸ hi, fun h => ⟨0, h⟩⟩
+    rw [hu] at hsub h1 hfix
+    exact ⟨hsub, ⟨fun p => ⟨H p, hT p.1 p.2⟩, H.continuous.subtype_mk _⟩,
+      fun x => Subtype.ext (h0 x), fun x => h1 x, fun t x hx => Subtype.ext (hfix t x hx)⟩
+  have hRet_union := setRetract_union_closed hT_closed hP_closed (hTP_sub.trans subset_union_left) hRet_T
+  let f2 : Disk 2 → W U := fun v => (S 0).core (hk.symm ▸ v)
+  have hf2_cont : Continuous f2 := by cases hk; exact (S 0).smooth.continuous
+  have hf2_inj : InjOn f2 (closedBall 0 1) := by
+    have hinj : InjOn (S 0).core (coreDom (S 0).placement (S 0).k) := (S 0).injOn
+    have hdom : coreDom (S 0).placement (S 0).k = closedBall 0 1 := by rw [hp]; rfl
+    rw [hdom] at hinj; cases hk; exact hinj
+  have hf2_att : f2 '' sphere 0 1 ⊆ minusBoundary n X := by
+    have hatt : (S 0).core '' attachArc (S 0).placement (S 0).k ⊆ frontier X := (S 0).attaching
+    have ha : attachArc (S 0).placement (S 0).k = sphere 0 1 := by rw [hp]; rfl
+    rw [ha] at hatt; cases hk; exact hatt.trans subset_union_left
+  have hf2_disj : f2 '' ball 0 1 ⊆ (minusBoundary n X)ᶜ := by
+    have hside := (S 0).side
+    have hdom : coreDom (S 0).placement (S 0).k = closedBall 0 1 := by rw [hp]; rfl
+    have ha : attachArc (S 0).placement (S 0).k = sphere 0 1 := by rw [hp]; rfl
+    rw [hdom, ha] at hside
+    have hst : (S 0).core '' closedBall 0 1 ⊆ interiorStratum U :=
+      (show ∀ (p : Placement) (f : Disk (S 0).k → W U), p = .interior → CoreStratum p f →
+        f '' closedBall 0 1 ⊆ interiorStratum U by rintro _ f rfl h; exact h) _ _ hp (S 0).in_stratum
+    cases hk
+    rintro w ⟨v, hv, rfl⟩ (hfr | ⟨-, hws⟩)
+    · have hvb : v ∈ closedBall (0 : Disk 2) 1 \ sphere 0 1 := by rwa [closedBall_sdiff_sphere]
+      exact hfr.2 (hside ⟨v, hvb, rfl⟩)
+    · exact (sideSet_disjoint_interiorStratum (minusSide n)).le_bot
+        ⟨hws, hst ⟨v, ball_subset_closedBall hv, rfl⟩⟩
+  have hdisk_eq : (S 0).disk = f2 '' closedBall 0 1 := by
+    dsimp only [HandleSiteR2.disk]; rw [hp]; cases hk; rfl
+  have hK_eq : (frontier X ∪ (S 0).disk) ∪ P_side = minusBoundary n X ∪ f2 '' closedBall 0 1 := by
+    rw [hdisk_eq]; ext w; simp [minusBoundary, or_assoc, or_left_comm, or_comm]
+  rw [hK_eq] at hRet_union
+  have hM_closed : IsClosed (minusBoundary n X) := isClosed_frontier.union hP_closed
+  have hRel_K := diskAttachment_relativeH1 hM_closed f2 hf2_cont hf2_inj hf2_att hf2_disj
+  have hRel_TU := relativeSubsingleton_of_setRetract hRet_union subset_union_left 1 hRel_K
+  let eTU : (traceUnionMinus n X Res.tail : Set (W U)) ≃ₜ (T ∪ P_side : Set (W U)) :=
+    Homeomorph.setCongr hUnion_eq
+  let eSub : traceMinusSub n X Res.tail ≃ₜ ({z : (T ∪ P_side : Set (W U)) | z.val ∈ minusBoundary n X} : Set (T ∪ P_side : Set (W U))) :=
+    { toFun := fun z => ⟨eTU z.val, z.property⟩, invFun := fun z => ⟨eTU.symm z.val, z.property⟩
+      left_inv := fun _ => rfl, right_inv := fun _ => rfl
+      continuous_toFun := (eTU.continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_invFun := (eTU.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+  let fTU : C((traceUnionMinus n X Res.tail : Set (W U)), (T ∪ P_side : Set (W U))) := ⟨eTU, eTU.continuous⟩
+  have : Subsingleton (integralRelativeHomology 1 ({z : (T ∪ P_side : Set (W U)) | z.val ∈ minusBoundary n X} : Set (T ∪ P_side : Set (W U)))) := hRel_TU
+  exact (integralRelativeHomologyMap_bijective_of_homotopyEquiv fTU (A := traceMinusSub n X Res.tail)
+    (B := {z : (T ∪ P_side : Set (W U)) | z.val ∈ minusBoundary n X}) (fun _ hz => hz)
+    ⟨eTU.toHomotopyEquiv, rfl⟩ ⟨eSub.toHomotopyEquiv, rfl⟩ 1).1.subsingleton
+
+/-- Surjectivity of `H₂(X, ∂⁻_n X) ↠ H₂(X, trace ∪ ∂⁻_n X)` for any single interior 2-handle subtraction. -/
+theorem h2_quotient_surjective_of_single_interior_two (n : ℕ) {X : Set (W U)} (N : NeatFrontier U X)
+    {S : Fin 1 → HandleSiteR2 X N .subtract} (hp : (S 0).placement = .interior) (hk : (S 0).k = 2)
+    {O : Set (W U)} (hO_cl : closure O ⊆ interiorStratum U)
+    (Res : HandleResultR2 X N .subtract S O) :
+    Surjective (integralRelativeHomologyMap 2 (ContinuousMap.id X)
+      (subset_minusBoundary_traceMinus n Res.nested)) := by
+  have hsub := traceH1_subsingleton_of_single_interior_two n N hp hk hO_cl Res
+  have htrSub : Subsingleton (integralRelativeHomology 1
+      (subOfSubset (minusBoundary n X) (traceUnionMinus n X Res.tail))) := by
+    let eB : (traceUnionMinus n X Res.tail : Set (W U)) ≃ₜ
+        ({x : X | x.val ∈ traceUnionMinus n X Res.tail} : Set X) :=
+      { toFun := fun z => ⟨⟨z.val, traceUnionMinus_subset_X n Res.nested z.property⟩, z.property⟩
+        invFun := fun z => ⟨z.val.val, z.property⟩
+        left_inv := fun _ => rfl, right_inv := fun _ => rfl
+        continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+    let eA : traceMinusSub n X Res.tail ≃ₜ
+        subOfSubset (minusBoundary n X) (traceUnionMinus n X Res.tail) :=
+      { toFun := fun z => ⟨eB z.val, z.property⟩, invFun := fun z => ⟨eB.symm z.val, z.property⟩
+        left_inv := fun _ => rfl, right_inv := fun _ => rfl
+        continuous_toFun := (eB.continuous.comp continuous_subtype_val).subtype_mk _
+        continuous_invFun := (eB.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+    let fB : C((traceUnionMinus n X Res.tail : Set (W U)), ({x : X | x.val ∈ traceUnionMinus n X Res.tail} : Set X)) := ⟨eB, eB.continuous⟩
+    have : Subsingleton (integralRelativeHomology 1 (traceMinusSub n X Res.tail)) := hsub
+    exact (integralRelativeHomologyMap_bijective_of_homotopyEquiv fB (A := traceMinusSub n X Res.tail)
+      (B := subOfSubset (minusBoundary n X) (traceUnionMinus n X Res.tail)) (fun _ hz => hz)
+      ⟨eB.toHomotopyEquiv, rfl⟩ ⟨eA.toHomotopyEquiv, rfl⟩ 1).2.subsingleton
+  intro y
+  exact (integralTriple_exact_right (minusBoundary n X) (traceUnionMinus n X Res.tail)
+    (subset_minusBoundary_traceMinus n Res.nested) 1 y).mp (htrSub.allEq _ 0)
+
+end Poincare4D.H1.Handle.I4C

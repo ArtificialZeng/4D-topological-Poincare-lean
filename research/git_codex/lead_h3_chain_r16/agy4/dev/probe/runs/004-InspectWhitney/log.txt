@@ -1,0 +1,14 @@
+def Poincare4D.ReferenceWhitneyIsotopy.whitneyA : (m : ℕ) → ℕ → Set (Fin m → ℝ) :=
+fun m r =>
+  {y |
+    Poincare4D.ReferenceWhitneyIsotopy.coordN y 1 = 0 ∧
+      ∀ (j : ℕ), r + 1 ≤ j → Poincare4D.ReferenceWhitneyIsotopy.coordN y j = 0}
+def Poincare4D.ReferenceWhitneyIsotopy.whitneyB : (m : ℕ) → ℕ → Set (Fin m → ℝ) :=
+fun m r =>
+  {y |
+    Poincare4D.ReferenceWhitneyIsotopy.coordN y 0 ^ 2 + Poincare4D.ReferenceWhitneyIsotopy.coordN y 1 ^ 2 = 1 ∧
+      ∀ (j : ℕ), 2 ≤ j → j ≤ r → Poincare4D.ReferenceWhitneyIsotopy.coordN y j = 0}
+def Poincare4D.ReferenceWhitneyIsotopy.coordN : {m : ℕ} → (Fin m → ℝ) → ℕ → ℝ :=
+fun {m} y j => if h : j < m then y ⟨j, h⟩ else 0
+
+exit=0 killed=None peak_rss_kb=3291872 secs=5 run=004-InspectWhitney

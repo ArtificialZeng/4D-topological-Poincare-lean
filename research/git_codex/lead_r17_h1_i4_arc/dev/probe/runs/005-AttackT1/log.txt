@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:134:6: error: 'change' tactic failed, pattern
+  ↑e1.symm (0, 0) ∈ e0.target
+is not definitionally equal to target
+  (0, 0) ∈ e1.target
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:137:24: error: Type mismatch
+  OpenPartialHomeomorph.map_source e1 he10
+has type
+  ↑e1 ((↑e0 ∘ κ) 0) ∈ e1.target
+but is expected to have type
+  ↑e1 ((↑e0 ∘ κ) 0) ∈ ↑e1.symm ⁻¹' e0.target
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:147:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - 0
+in the target expression
+  ‖(↑t • v₁, 0) - (0, 0)‖ < ρ
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+s : Side
+x₀ : ↑(frontierSide s X)
+hxO : ↑x₀ ∈ O
+q : ↑(sideSet U s) := ⟨↑x₀, ⋯⟩
+e0 : OpenPartialHomeomorph (↑(sideSet U s)) Euclidean4
+hqe0 : q ∈ e0.source
+hinv0 : ContMDiffOn 𝓘(ℝ, Euclidean4) nativeModel ∞ (fun z => ↑(↑e0.symm z)) e0.target
+hcs0 :
+  ∀ (c : ℝ → ↑(sideSet U s)) (S : Set ℝ),
+    ContMDiffOn 𝓘(ℝ, ℝ) nativeModel ∞ (fun t => ↑(c t)) S → MapsTo c S e0.source → ContDiffOn ℝ ∞ (↑e0 ∘ c) S
+hx_eq : N.ρ ↑x₀ = N.c
+R_c : Set ↑(W U)
+left✝² : IsOpen[instTopologicalSpaceSubtype] R_c
+hxR : {↑x₀} ⊆ R_c
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+C : HCLevelCollars N R_c ε₀
+hqR : ↑x₀ ∈ R_c
+γ : ℝ → ↑(W U) := fun t => C.fflow (↑x₀, t)
+J : Set ℝ := Ioo (-ε₀) ε₀
+hI0 : 0 ∈ J
+hγ0 : γ 0 = ↑x₀
+hγs : ContMDiffOn 𝓘(ℝ, ℝ) nativeModel ∞ γ J
+hγlevel : ∀ t ∈ J, N.ρ (γ t) = N.c + t
+hγside : ∀ t ∈ J, γ t ∈ sideSet U s
+κ : ℝ → ↑(sideSet U s) := fun t => if ht : t ∈ J then ⟨γ t, ⋯⟩ else q
+hκeq : ∀ t ∈ J, ↑(κ t) = γ t
+hκ0 : κ 0 = q
+hκs : ContMDiffOn 𝓘(ℝ, ℝ) nativeModel ∞ (fun t => ↑(κ t)) J
+hκc : ContinuousAt κ 0
+hJ₁ : κ ⁻¹' e0.source ∈ 𝓝 0
+hJ₂ : κ ⁻¹' Subtype.val ⁻¹' O ∈ 𝓝 0
+r : ℝ
+hr : r > 0
+hrSub : ball 0 r ⊆ Ioo (-ε₀) ε₀ ∩ (κ ⁻¹' e0.source ∩ κ ⁻¹' Subtype.val ⁻¹' O)
+S : Set Euclidean4 := e0.target ∩ (fun z => ↑(↑e0.symm z)) ⁻¹' O
+hS : IsOpen S
+g : Euclidean4 → ℝ := fun z => N.ρ ↑(↑e0.symm z) - N.c
+hg : ContDiffOn ℝ ∞ g e0.target
+ha : ContDiffOn ℝ ∞ (↑e0 ∘ κ) (ball 0 r)
+haT : MapsTo (↑e0 ∘ κ) (ball 0 r) S
+hga : ∀ t ∈ ball 0 r, g ((↑e0 ∘ κ) t) = t
+e1 : OpenPartialHomeomorph Euclidean4 (EuclideanSpace ℝ (Fin 3) × ℝ)
+he1T : e1.source ⊆ S
+he10 : (↑e0 ∘ κ) 0 ∈ e1.source
+he1center : ↑e1 ((↑e0 ∘ κ) 0) = (0, 0)
+left✝¹ : ContDiffOn ℝ ∞ (↑e1) e1.source
+left✝ : ContDiffOn ℝ ∞ (↑e1.symm) e1.target
+he1level : ∀ x ∈ e1.source, (↑e1 x).2 = g x
+right✝ : ∀ᶠ (t : ℝ) in 𝓝 0, (↑e0 ∘ κ) t ∈ e1.source ∧ ↑e1 ((↑e0 ∘ κ) t) = (0, t)
+f : OpenPartialHomeomorph (↑(sideSet U s)) (EuclideanSpace ℝ (Fin 3) × ℝ) := e0 ≫ₕ e1
+h0f : (0, 0) ∈ f.target
+hf0 : ↑f.symm (0, 0) = q
+ρ : ℝ
+hρ0 : ρ > 0
+hρsub : ball (0, 0) ρ ⊆ f.target
+v₁ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 (ρ / 2)
+hv₁_norm : ‖v₁‖ = ρ / 2
+t : ↑I
+⊢ ‖(↑t • v₁, 0) - (0, 0)‖ < ρ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/AttackT1.lean:163:54: error: invalid 'by' tactic, expected type has not been provided
+
+exit=1 killed=None peak_rss_kb=4458960 secs=40 run=005-AttackT1

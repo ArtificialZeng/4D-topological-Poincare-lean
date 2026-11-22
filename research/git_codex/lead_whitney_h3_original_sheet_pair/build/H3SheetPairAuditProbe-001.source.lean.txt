@@ -1,0 +1,18 @@
+import H3OriginalSheetPairLiteral
+import Lean
+
+#print axioms Poincare4D.H3.OriginalSheetPair.bSystemSheetPair_holds
+#print axioms Poincare4D.H3.OriginalSheetPair.originalSheetPair_literal
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  liftIO <| IO.println s!"IMPORTS {env.header.moduleNames.size}"
+  let n := `Poincare4D.H3.OriginalSheetPair.originalSheetPair_literal
+  let before ← IO.monoMsNow
+  let mut count := 0
+  for (d, _) in env.constants.toList do
+    if env.getModuleIdxFor? d == env.getModuleIdxFor? n then
+      count := count + 1
+  let after ← IO.monoMsNow
+  liftIO <| IO.println s!"LIST {count} in {after - before} ms"

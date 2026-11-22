@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FPointwiseExitR3.lean:109:11: error(lean.unknownIdentifier): Unknown identifier `closedBall`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FPointwiseExitR3.lean:103:54: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+F : FlowExportR3 B
+src : ↑Sphere2 → ↑(W U)
+sgn : ℝ
+target : Set ↑(W U)
+J : PointwiseExitBracket F src sgn target
+G : BeltWorld ↑(W U) ↑Sphere2
+flow_eq : G.flow = originalTransport F.flow
+height_eq : G.height = F.flow.height
+hsrc : Continuous[_, instTopologicalSpaceSubtype] src
+obs : Set ↑(W U)
+s : ↑Sphere2
+d : ℝ := ⋯.choose
+hd : 0 < sgn * ⋯.choose
+hdom : ∀ (t : ↑I), (↑t * ⋯.choose, src s) ∈ F.flow.domain
+hpos : 0 < sgn * (F.flow.height (F.flow.map ⋯.choose (src s)) - J.levelHeight)
+waits : ∃ ε > 0, Metric.ball s ε ⊆ {y | (∀ (t : ↑I), (↑t * d, src y) ∈ F.flow.domain) ∧ 0 < J.score d y} :=
+  Metric.mem_nhds_iff.mp (goodWindow_nhds J hsrc s d hdom hpos)
+ε : ℝ := waits.choose
+hε : waits.choose > 0
+hsmall : Metric.ball s waits.choose ⊆ {y | (∀ (t : ↑I), (↑t * d, src y) ∈ F.flow.domain) ∧ 0 < J.score d y}
+⊢ ExitPatch G src obs target sgn J.levelHeight s
+
+exit=1 killed=None peak_rss_kb=5001872 secs=94 run=011-R11FPointwiseExitR3

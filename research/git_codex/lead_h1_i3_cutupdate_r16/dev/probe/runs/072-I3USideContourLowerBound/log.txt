@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3USideContourLowerBound.lean:71:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (E.disk i).read v ∈ _a
+Error: Application type mismatch: The argument
+  N
+has type
+  NeatFrontier U X
+but is expected to have type
+  NeatFrontier U _a
+in the application
+  @DGP.RelativeDiskResult.read P inst✝³ inst✝¹ U (Disk 2) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) _a N
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+i : Fin E.presentation.count
+hNo : ¬(diskFrontierPreimage N (E.disk i).read).Nonempty
+f : Disk 2 → ↑(W U) := (E.disk i).read
+g : Disk 2 → ℝ := N.ρ ∘ f
+hc : ContinuousOn g cutDisk
+hConn : IsPreconnected (g '' cutDisk)
+hSign : g '' cutDisk ⊆ Iio N.c ∨ g '' cutDisk ⊆ Ioi N.c
+z : EuclideanSpace ℝ (Fin 2) := Complex.orthonormalBasisOneI.repr ↑(lowerSemicircle 0)
+hz : z ∈ cutDisk
+hp : g '' cutDisk ⊆ Ioi N.c
+v : Disk 2
+hv : v ∈ cutDisk
+⊢ (E.disk i).read v ∈ X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3USideContourLowerBound.lean:99:67: error: Application type mismatch: The argument
+  hNone
+has type
+  ∀ (i : Fin E.presentation.count), (E.presentation.mark i).side = s → diskFrontierPreimage N (E.disk i).read = ∅
+but is expected to have type
+  ∀ (i : Fin E.presentation.count),
+    (E.presentation.mark i).side = s → ¬(diskFrontierPreimage N (E.disk i).read).Nonempty
+in the application
+  side_representatives_if_no_side_contours E hLink s hNone
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3USideContourLowerBound.lean:111:48: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [f, Ne.symm hab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4395824 secs=54 run=072-I3USideContourLowerBound

@@ -1,0 +1,27 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+
+open Set Topology
+#check @FundamentalGroup.toPath
+#check @FundamentalGroup.fromPath
+#check @FundamentalGroup.toPath_fromPath
+#check @FundamentalGroup.fromPath_toPath
+
+theorem pi1_empty_bijective {X : Type} [TopologicalSpace X] (x : (∅ᶜ : Set X)) :
+    let f : C((∅ᶜ : Set X), (univ : Set X)) := ⟨fun z => ⟨z.val, trivial⟩, continuous_subtype_val.subtype_mk _⟩
+    Function.Bijective (FundamentalGroup.map f x) := by
+  intro f
+  let inv : C((univ : Set X), (∅ᶜ : Set X)) := ⟨fun z => ⟨z.val, by simp⟩, continuous_subtype_val.subtype_mk _⟩
+  have hGF : ∀ a : FundamentalGroup (∅ᶜ : Set X) x,
+      FundamentalGroup.map inv (f x) (FundamentalGroup.map f x a) = a := fun a => by
+    have h := (FundamentalGroup.toPath (X := (∅ᶜ : Set X)) (x := x)).symm_apply_apply a
+    rw [← h]
+    refine Quotient.inductionOn (FundamentalGroup.toPath a) fun γ => ?_
+    exact congrArg (FundamentalGroup.toPath.symm) (congrArg Path.Homotopic.Quotient.mk (Path.ext rfl))
+  have hFG : ∀ b : FundamentalGroup (univ : Set X) (f x),
+      FundamentalGroup.map f x (FundamentalGroup.map inv (f x) b) = b := fun b => by
+    have h := (FundamentalGroup.toPath (X := (univ : Set X)) (x := f x)).symm_apply_apply b
+    rw [← h]
+    refine Quotient.inductionOn (FundamentalGroup.toPath b) fun γ => ?_
+    exact congrArg (FundamentalGroup.toPath.symm) (congrArg Path.Homotopic.Quotient.mk (Path.ext rfl))
+  exact ⟨fun a b hab => by rw [← hGF a, ← hGF b, hab],
+    fun b => ⟨FundamentalGroup.map inv (f x) b, hFG b⟩⟩

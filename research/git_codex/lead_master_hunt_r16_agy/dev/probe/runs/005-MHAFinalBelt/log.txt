@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAFinalBelt.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.flow.map t₂ p
+in the target expression
+  (fun t => F.flow.height (F.flow.map t p)) t₁ < (fun t => F.flow.height (F.flow.map t p)) t₂
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+F : FlowExportR3 B
+p : ↑(W U)
+hp_noncrit : p ∉ criticalSet B
+hp_dom : ∀ (t : ℝ), (t, p) ∈ F.flow.domain
+hp_orb : ∀ (t r : ℝ), (r, F.flow.map t p) ∈ F.flow.domain
+t₁ t₂ : ℝ
+hlt : t₁ < t₂
+hadd : F.flow.map (t₂ - t₁ + t₁) p = F.flow.map (t₂ - t₁) (F.flow.map t₁ p)
+heq : F.flow.map t₂ p = F.flow.map (t₂ - t₁) (F.flow.map t₁ p)
+⊢ (fun t => F.flow.height (F.flow.map t p)) t₁ < (fun t => F.flow.height (F.flow.map t p)) t₂
+
+exit=1 killed=None peak_rss_kb=4970448 secs=17 run=005-MHAFinalBelt

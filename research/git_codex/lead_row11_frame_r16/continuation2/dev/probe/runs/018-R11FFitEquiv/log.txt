@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FFitEquiv.lean:66:31: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FFitEquiv.lean:66:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FFitEquiv.lean:103:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑(normalizeRadius ⋯ ⋯) '' closedBall 0 (2 * rootR Q)
+in the target expression
+  (fun z => ↑m.param (z, 0)) ∘ ⇑h '' (fun x => x) '' closedBall 0 (2 * rootR Q) = referenceDisk
+
+case refine_4
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+S₀ S₁ : Set ↑(W U)
+Q : LevelTree
+ρ : ThreadingRequestR3 R S₀ S₁ Q
+c : ReturnedChartR3 ρ
+a : AttachmentRead (↑S₁) Q
+D A sheets : Set ↑S₁
+p q : ↑S₁
+d : CoreShadowInput (↑S₁) (rootR Q)
+root_eq : ∀ (t : ↑I), d.root.root t = ↑(a.root t).1
+shadow_eq : d.shadow = a.shadow
+core_eq : d.core = returnedCore c
+m : MarkedDisk c a D A sheets p q
+h : ℂ ≃ₜ ℂ := normalizeRadius ⋯ ⋯
+k : OpenPartialHomeomorph (ℂ × ℂ) (ℂ × ℂ) := (h.prodCongr (Homeomorph.refl ℂ)).toOpenPartialHomeomorph
+hd : ∀ z ∈ closedBall 0 (2 * rootR Q) ×ˢ closedBall 0 ρ.radius, ↑k z ∈ closedBall 0 m.outer ×ˢ closedBall 0 ρ.radius
+⊢ (fun z => ↑m.param (z, 0)) ∘ ⇑h '' (fun x => x) '' closedBall 0 (2 * rootR Q) = referenceDisk
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FFitEquiv.lean:123:6: error: Type mismatch
+  m.shadow_read s t
+has type
+  ↑m.adapted.chart (↑m.param (shadowRadius a m.outer s t, 0)) = a.shadow (s, t)
+but is expected to have type
+  ↑m.adapted.chart (↑m.param (↑(1 + ↑s * (m.outer / rootR Q - 1)) * ↑(a.root t).1, 0)) = a.shadow (s, t)
+
+exit=1 killed=None peak_rss_kb=4830192 secs=13 run=018-R11FFitEquiv

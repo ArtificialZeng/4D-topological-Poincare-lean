@@ -1,0 +1,18 @@
+@Poincare4D.H1.Handle.I4T.I4Stage1ConnectedR24 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.I4C.i4Stage1ArchFree_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H1.Handle.I4C.I4Stage1ArchFree R
+@Poincare4D.H1.Handle.I4T.i4Stage2ConnectedR24_of_half_prep_leaf : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H1.Handle.I4T.I4Stage2ConnectedHalfPrepLeaf R → Poincare4D.H1.Handle.I4T.I4Stage2ConnectedR24 R
+
+exit=0 killed=None peak_rss_kb=4358160 secs=8 run=002-LeadImport

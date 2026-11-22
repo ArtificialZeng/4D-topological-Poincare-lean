@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:25:2: error: failed to create binder due to failure when reverting variable dependencies
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:98:5: error: invalid `▸` notation, the equality
+  hφ_eq
+has type 
+  ↑φ.toPartialEquiv q₀ = ↑((joinedCore negativeUnaryPort) z₀)
+but neither side of the equality is mentioned in the type
+  ↑φ.toOpenPartialHomeomorph q₀ ∈ φ.toOpenPartialHomeomorph.target
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:73:83: error: unsolved goals
+hReg : JoinedCoreAttachingRegular negativePinnedR2.smoothStage negativeUnaryPort
+S : SmoothStage negativeUnaryTower 2 := negativePinnedR2.smoothStage
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage negativeUnaryTower 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage negativeUnaryTower 2) := S.manifold
+w : Vertex negativeUnaryTower 2 := (negativeUnaryTower.children 1).symm negativeUnaryPort
+hw : (negativeUnaryTower.children 1) w = negativeUnaryPort
+z₀ : Plane := negativeMiddleAttachingSource negativeUnaryPort
+hz₀_sph : z₀ ∈ sphere 0 (FiniteKinkPorts.outerRadius (childCount negativeUnaryTower 1 negativeUnaryPort))
+hmd : ContMDiffAt 𝓘(ℝ, Plane) (𝓡∂ 4) ∞ (fun w => ↑((joinedCore negativeUnaryPort) w)) z₀
+hinj : Function.Injective ⇑((mfderiv% fun w => ↑((joinedCore negativeUnaryPort) w)) z₀)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage negativeUnaryTower 2) ∞
+q₀ : FourSpace
+hq₀_src : q₀ ∈ φ.source
+hq₀_im : q₀.1.im = 0
+hq₀_val :
+  ↑φ.toPartialEquiv q₀ =
+    ↑((actualExtendedCore negativeUnaryTower negativeUnaryPort) (negativeMiddleAttachingSource negativeUnaryPort))
+hread :
+  ∀ᶠ (z : Plane) in 𝓝 (negativeMiddleAttachingSource negativeUnaryPort),
+    ∃ q ∈ φ.source,
+      ↑φ.toPartialEquiv q = ↑((actualExtendedCore negativeUnaryTower negativeUnaryPort) z) ∧
+        q.2.im = 0 ∧
+          (0 ≤ q.1.im → q.2.re = 0) ∧ (q.1.im < 0 → -(3 / 2) * q.1.im ^ 2 ≤ q.2.re ∧ q.2.re ≤ -(1 / 10) * q.1.im ^ 2)
+hOff : z₀ ∉ joinSupport negativeUnaryPort
+hfix :
+  ∀ z ∉ joinSupport negativeUnaryPort,
+    (joinedCore negativeUnaryPort) z = (actualExtendedCore negativeUnaryTower negativeUnaryPort) z
+hφ_eq : ↑φ.toPartialEquiv q₀ = ↑((joinedCore negativeUnaryPort) z₀)
+N : Plane → FourSpace := fun z => ↑φ.symm.toPartialEquiv ↑((joinedCore negativeUnaryPort) z)
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4478528 secs=7 run=029-A9YNegativeObstructionR2

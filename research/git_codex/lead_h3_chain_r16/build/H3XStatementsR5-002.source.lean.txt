@@ -1,0 +1,89 @@
+import H3XProbeMaster
+
+/-! Proposed anchored H3 interface. The raw middle and the sheet orientations
+are selected before IDENT. The R4 characteristic comparison remains an upstream
+conflict. The active anchored contract is open. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H3X
+
+open OriginalCountableMorseDecomposition Section10Skeleton
+open H1 H1.Handle.H1F H2F H2R5 H2R5PortBridge H3 H345
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+
+/-- One actual H2 witness and its one joint draft. IDENT is checked on a
+selected certified middle. The plain chain equation is retained as COMPARE. -/
+structure AnchoredH3Input (seed : OriginalRealization U) (labels : Diagram106Labels) where
+  O : AnchoredOutput seed
+  read : H2Read O labels
+  draft : JointDraft read.blueprint
+  middle : MiddleLeaf read.blueprint
+  support : SupportLeaf draft
+  orbits : OrbitsLeaf draft
+  compare : CompareLeaf draft
+
+variable {seed : OriginalRealization U} {labels : Diagram106Labels}
+
+def AnchoredH3Input.cellular (I : AnchoredH3Input seed labels) :
+    CellularExportR4 I.read.blueprint.core :=
+  ⟨I.draft.cellular, initLeaf_of_h2_checks I.read.frame I.read.checked, I.support,
+    fun i => (pairsLeaf_of_support I.draft I.support i).some⟩
+
+variable (I : AnchoredH3Input seed labels) (T : RawMiddle I.read.blueprint.core)
+
+def MiddleProducerR5 : Prop :=
+  ∃ a : H3aCertificateR3 T, G0middleR3 I.draft.flow.flow T a
+
+/-- Pointwise IDENT on the physically selected signed matrix, before the handles pass. -/
+def IdentOnR5 (a : H3aCertificateR3 T) : Prop :=
+  ∀ i (v : Fin (I.read.blueprint.core.raw.Xhandles i).three → ℤ) (α : AIndex T i),
+    (T.unverifiedCoefficients i).intersectionMap v α =
+      I.draft.cellular.boundary i v (aIndexEquivR3 a i α)
+
+theorem nonsingular_of_ident_on (a : H3aCertificateR3 T) (h : IdentOnR5 I T a) :
+    AugmentedNonsingular T := fun i => by
+  have he : ((T.unverifiedCoefficients i).intersectionMap :
+        (Fin (I.read.blueprint.core.raw.Xhandles i).three → ℤ) → _) =
+      (fun (w : ExchangedTwo I.read.blueprint.core i → ℤ) (α : AIndex T i) =>
+        w (aIndexEquivR3 a i α)) ∘ I.draft.cellular.boundary i := by
+    funext v α
+    exact h i v α
+  unfold Section10SkeletonR2.SignedIntersectionsR2.Nonsingular
+  rw [he]
+  exact (bijective_precomp (aIndexEquivR3 a i)).comp (excisionR4 I.cellular i)
+
+def BRequestLevelR5 : Prop :=
+  ∀ i (_j : Fin (T.Bconstructed i).count),
+    (∀ x y : T.BthreadLevel i, I.draft.flow.flow.height x.val = I.draft.flow.flow.height y.val) ∧
+    ∀ x y : T.N i 7, I.draft.flow.flow.height x.val = I.draft.flow.flow.height y.val
+
+def XRequestLevelR5 (N : PassNormalization T) (C : PostPassConfiguration N) : Prop :=
+  ∀ i (e : IntersectionEvent N i), Excess C e →
+    ∀ x y : T.M2 i, I.draft.flow.flow.height x.val = I.draft.flow.flow.height y.val
+
+/-- Rows 10 and 11 consume this underlying PackageR3. It uses the literal
+selected flow. The equality pins the raw middle by name. -/
+def PackageOnR5 :=
+  {p : PackageR3 I.read.blueprint I.draft.flow // p.T = T}
+
+def H3TargetOnR5 : Prop := Nonempty (PackageOnR5 I T)
+
+def ActiveSuccessorB : Prop := ∃ i, 0 < (T.Bconstructed (i+1)).count
+
+def ActiveH3TargetOnR5 : Prop := ActiveSuccessorB I T ∧ H3TargetOnR5 I T
+
+theorem active_index_iff : ActiveSuccessorB I T ↔
+    Nonempty (Σ i : ℕ, Fin (T.Bconstructed (i+1)).count) := by
+  constructor
+  · rintro ⟨i, hi⟩
+    exact ⟨⟨i, ⟨0, hi⟩⟩⟩
+  · rintro ⟨⟨i, j⟩⟩
+    exact ⟨i, Nat.zero_lt_of_lt j.isLt⟩
+
+#print axioms nonsingular_of_ident_on
+#print axioms active_index_iff
+end Poincare4D.H3X

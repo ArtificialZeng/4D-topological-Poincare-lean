@@ -1,0 +1,50 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPolarSource4.lean:26:72: error: unsolved goals
+case e_a
+n : ℕ
+q : ℝ
+⊢ Circle.exp (Real.pi * q * 2) = Circle.exp (Real.pi * q * 2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPolarSource4.lean:43:2: error: 'change' tactic failed, pattern
+  2 * Real.pi * ((Real.pi / 2 + ↑s - leftParameter true) / generatorWidth / 2) =
+    leftBendAngleOffset + leftBendSlope * ↑s
+is not definitionally equal to target
+  (↑u)⁻¹ = FiniteKinkPorts.outerRadius (childCount Q 1 a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPolarSource4.lean:60:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(rightBendTime ?s)
+in the target expression
+  (↑u)⁻¹ = FiniteKinkPorts.outerRadius (childCount Q 1 a)
+
+case e_a.e_a
+Q : LevelTree
+a : PortIndex Q 1
+u : ↑unitInterval
+s : LeftBendParameter
+⊢ (↑u)⁻¹ = FiniteKinkPorts.outerRadius (childCount Q 1 a)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPolarSource4.lean:82:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Circle.exp ?t)
+in the target expression
+  ↑(r / q.1) * Complex.exp (↑(α + β * q.2) * Complex.I) =
+    Complex.exp ↑(Real.log r - Real.log q.1) * Complex.exp (↑(α + β * q.2) * Complex.I)
+
+r α β : ℝ
+hr : 0 < r
+hβ : β ≠ 0
+p : ℝ × ℝ
+hp : 0 < p.1
+w : ℝ × ℝ → ℂ := fun q => ↑(Real.log r - Real.log q.1) + ↑(α + β * q.2) * Complex.I
+F : ℝ × ℝ → ℂ := Complex.exp ∘ w
+q : ℝ × ℝ
+hq : q ∈ {b | 0 < b.1}
+⊢ ↑(r / q.1) * Complex.exp (↑(α + β * q.2) * Complex.I) =
+    Complex.exp ↑(Real.log r - Real.log q.1) * Complex.exp (↑(α + β * q.2) * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont4/dev/probe/A9XPolarSource4.lean:110:4: error: 'change' tactic failed, pattern
+  Complex.exp (w p) * (↑(-(p.1⁻¹ * v.1)) + ↑(β * v.2) * Complex.I) = 0
+is not definitionally equal to target
+  (Complex.exp (w p) • (Complex.ofRealCLM ∘SL (-(p.1⁻¹ • A)) + Complex.I • Complex.ofRealCLM ∘SL (β • B))) v = 0
+
+exit=1 killed=None peak_rss_kb=4519776 secs=33 run=052-A9XPolarSource4

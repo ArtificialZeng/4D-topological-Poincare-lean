@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CHalfArcSite.lean:91:73: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B O X : Set ↑(W U)
+N : NeatFrontier U X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hOB : O ⊆ B
+s : Side
+f : ℝ → ↑(W U)
+hf : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ f
+a b : ℝ
+hab : a < b
+hInj : InjOn f (Icc a b)
+hRank : ∀ t ∈ Icc a b, (mfderiv% f t) 1 ≠ 0
+hImage : MapsTo f (Icc a b) (O ∩ sideSet U s)
+hA : N.ρ (f a) = N.c
+hB : N.ρ (f b) = N.c
+hAr : deriv (N.ρ ∘ f) a ≠ 0
+hBr : deriv (N.ρ ∘ f) b ≠ 0
+hCore : ∀ t ∈ Ioo a b, N.ρ (f t) ≠ N.c
+hCurve : JoinedIn (frontier X) (f a) (f b)
+d : ℝ := (b - a) / 2
+hd : 0 < d
+L : Disk 1 →L[ℝ] ℝ := d • ↑lineCoord
+u : Disk 1 → ℝ := fun z => (a + b) / 2 + L z
+hu : ∀ (z : Disk 1), u z = (a + b) / 2 + d * lineCoord z
+hD : ∀ (z : Disk 1), HasFDerivAt u L z
+hUs : ContDiff ℝ ∞ u
+hLI : Injective ⇑L
+hLS : Surjective ⇑L
+hUieq : u '' closedBall 0 1 = Icc a b
+hUB : ∀ z ∈ ball 0 1, u z ∈ Ioo a b
+hUS : ∀ z ∈ sphere 0 1, u z = a ∨ u z = b
+g : Disk 1 → ↑(W U) := f ∘ u
+hg : ContMDiff 𝓘(ℝ, Disk 1) nativeModel ∞ g
+hUI : MapsTo u (closedBall 0 1) (Icc a b)
+hGInj : InjOn g (closedBall 0 1)
+z : Disk 1
+hz : z ∈ closedBall 0 1
+⊢ ↑(NormedSpace.fromTangentSpace (u z)).symm ∘SL L ∘SL ↑(NormedSpace.fromTangentSpace z) = L
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CHalfArcSite.lean:160:34: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  h1
+of type `t = a → False`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CHalfArcSite.lean:175:59: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.2862 = ?m.2862
+but is expected to have type
+  f z = x✝¹
+in the application
+  ⟨hz, rfl⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CHalfArcSite.lean:183:61: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.2950 = ?m.2950
+but is expected to have type
+  f z = x✝¹
+in the application
+  ⟨hz, rfl⟩
+
+exit=1 killed=None peak_rss_kb=4382800 secs=8 run=272-I3CHalfArcSite

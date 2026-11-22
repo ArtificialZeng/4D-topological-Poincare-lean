@@ -1,0 +1,97 @@
+import I4UHomotopicHalfArc
+import I4CHalfArc
+import I4CHalfCollar
+import ARCAssembly
+import ARCActualConnector
+
+/-! T1 Independent Attack Probe on `I4U.I4HomotopicHalfArcLeaf` -/
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace Metric ContinuousMap
+open scoped Manifold ContDiff Classical unitInterval
+
+namespace AttackT1
+open Poincare4D Poincare4D.H1 Poincare4D.H1.Handle Poincare4D.H1.Handle.I4C
+open Poincare4D.H1.Handle.I4S Poincare4D.H1.Handle.I4T Poincare4D.H1.Handle.I4U
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+-- Inspect exact definitions relevant to T1 questions 1-5:
+#print Poincare4D.H1.band
+#print Poincare4D.H1.NeatFrontier
+#print Poincare4D.H1.Handle.coreSide
+#print Poincare4D.H1.Handle.CoreStratum
+#check @Poincare4D.H1.Handle.handleNeatTargetR2_holds
+
+-- Check T1.2: band is open AND any compact subset K ⊆ band R m b₂ admits an open O with K ⊆ O ∧ closure O ⊆ band R m b₂!
+theorem t1_band_open_room (R : OriginalRealization U) {m b₂ : ℕ}
+    {K : Set (W U)} (hK : IsCompact K) (hKB : K ⊆ band R m b₂) :
+    ∃ O : Set (W U), IsOpen O ∧ K ⊆ O ∧ closure O ⊆ band R m b₂ := by
+  by_cases hne : K.Nonempty
+  · obtain ⟨x_min, hx_min, hmin⟩ := hK.exists_isMinOn hne R.continuous.continuousOn
+    obtain ⟨x_max, hx_max, hmax⟩ := hK.exists_isMaxOn hne R.continuous.continuousOn
+    have hlo : R.inputs.level m < R.function x_min := (hKB hx_min).1
+    have hhi : R.function x_max < R.inputs.level b₂ := (hKB hx_max).2
+    let a := (R.inputs.level m + R.function x_min) / 2
+    let b := (R.function x_max + R.inputs.level b₂) / 2
+    let O : Set (W U) := {x | a < R.function x ∧ R.function x < b}
+    have hO : IsOpen O :=
+      (isOpen_lt continuous_const R.continuous).inter (isOpen_lt R.continuous continuous_const)
+    have hKO : K ⊆ O := fun x hx =>
+      ⟨by linarith [hmin hx, hlo], by linarith [hmax hx, hhi]⟩
+    have hcl : closure O ⊆ {x | a ≤ R.function x ∧ R.function x ≤ b} :=
+      closure_minimal (fun x hx => ⟨hx.1.le, hx.2.le⟩)
+        ((isClosed_le continuous_const R.continuous).inter (isClosed_le R.continuous continuous_const))
+    exact ⟨O, hO, hKO, hcl.trans fun x hx => ⟨by linarith [hx.1, hlo], by linarith [hx.2, hhi]⟩⟩
+  · rw [not_nonempty_iff_eq_empty] at hne
+    exact ⟨∅, isOpen_empty, hne ▸ subset_rfl, by simp⟩
+
+-- Check T1.1: Near ANY x₀ ∈ frontierSide s X ∩ O (open O), does there exist b ≠ x₀ in frontierSide s X ∩ O
+-- joined to x₀ in X ∩ sideSet U s ∩ O (in fact in frontierSide s X ∩ O), hence a valid half 1-handle site?
+theorem t1_exists_nearby_distinct_frontierSide {X O : Set (W U)} (N : NeatFrontier U X)
+    (hO : IsOpen O) {s : Side} (x₀ : frontierSide s X) (hxO : x₀.val ∈ O) :
+    ∃ (b : frontierSide s X) (β : Path x₀.val b.val),
+      x₀.val ≠ b.val ∧ ∀ t, β t ∈ frontierSide s X ∧ β t ∈ O := by
+  have hx_eq : N.ρ x₀.val = N.c := (neat_frontier_eq N).subset x₀.property.1
+  obtain ⟨R_c, hR, hxR, ε, hε, ⟨C⟩⟩ :=
+    hcCompactLevelCollarsTarget_holds X N {x₀.val} isCompact_singleton
+      (fun w hw => by rw [mem_singleton_iff.mp hw]; exact hx_eq)
+  -- Use a target collar chart on negNeat N or directly check what chart exists for frontierSide!
+  -- Wait: let's check using `H1I2.ARCTransport.native_bottom_chart` / `native_top_chart` or `ARCTargetCollar`!
+  sorry
+
+-- Check T1.4: For any site S : HandleSiteR2 X N .subtract with placement = .half s, k = 1, S.disk ⊆ O, closure O ⊆ band,
+-- is S.disk ⊆ X ∩ band R m b₂ ∩ sideSet U s?
+theorem t1_site_disk_in_subtype (R : OriginalRealization U) {m b₂ : ℕ} {s : Side}
+    {X O : Set (W U)} (N : NeatFrontier U X)
+    (S : HandleSiteR2 X N .subtract) (hp : S.placement = .half s)
+    (hSO : S.disk ⊆ O) (hOcl : closure O ⊆ band R m b₂) :
+    S.disk ⊆ X ∩ band R m b₂ ∩ sideSet U s := by
+  intro w hw
+  have hwO : w ∈ band R m b₂ := hOcl (subset_closure (hSO hw))
+  have hwS : w ∈ sideSet U s := by
+    have h := S.in_stratum; unfold HandleSiteR2.disk at hw; rw [hp] at h hw; exact h hw
+  have hwX : w ∈ X := by
+    obtain ⟨v, hv, rfl⟩ := hw
+    by_cases ha : v ∈ attachArc S.placement S.k
+    · exact (neat_isClosed N).frontier_subset (S.attaching ⟨v, ha, rfl⟩)
+    · have hside := S.side ⟨v, ⟨hv, ha⟩, rfl⟩
+      exact interior_subset hside
+  exact ⟨⟨hwX, hwO⟩, hwS⟩
+
+-- Check T1.5: For any S : Fin 1 → HandleSiteR2 X N .subtract and open O with (S 0).disk ⊆ O,
+-- is HandleResultR2 X N .subtract S O ALWAYS nonempty (so ∀ Res in I4Stage2ConnectedHalfPrepLeafR2 is NON-VACUOUS)?
+theorem t1_handleResult_nonempty {X O : Set (W U)} (N : NeatFrontier U X)
+    (S : Fin 1 → HandleSiteR2 X N .subtract) (hO : IsOpen O) (hSO : (S 0).disk ⊆ O) :
+    Nonempty (HandleResultR2 X N .subtract S O) := by
+  exact handleNeatTargetR2_holds .subtract X N 1 S
+    (fun i j h => False.elim (h (Subsingleton.elim i j))) O hO
+    (fun i => Subsingleton.elim i 0 ▸ hSO)
+
+end AttackT1

@@ -1,0 +1,211 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:74:47: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+z : ↑cutCircle
+hz : (↑z).ofLp 1 = 0
+left✝¹ : -1 ≤ (↑z).ofLp 0
+left✝ : (↑z).ofLp 0 ≤ 1
+hsq : (↑z).ofLp 0 ^ 2 = 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:107:40: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+hAgree : ∀ (z : ↑cutCircle), (↑z).ofLp 1 = 0 → eTop z = eBot z
+heCont : Continuous e
+huEq : ∀ (z w : ↑cutCircle), u z = u w → (↑z).ofLp 0 = (↑w).ofLp 0
+z w : ↑cutCircle
+hsqZ : (↑z).ofLp 0 ^ 2 + (↑z).ofLp 1 ^ 2 = 1
+hsqW : (↑w).ofLp 0 ^ 2 + (↑w).ofLp 1 ^ 2 = 1
+hz : 0 ≤ (↑z).ofLp 1
+hw : 0 ≤ (↑w).ofLp 1
+he : eTop z = eTop w
+hx : (↑z).ofLp 0 = (↑w).ofLp 0
+a✝ : (↑z).ofLp 1 < (↑w).ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:120:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eBot w
+in the target expression
+  C.curved (u w) ∈ cutBall
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+hAgree : ∀ (z : ↑cutCircle), (↑z).ofLp 1 = 0 → eTop z = eBot z
+heCont : Continuous e
+huEq : ∀ (z w : ↑cutCircle), u z = u w → (↑z).ofLp 0 = (↑w).ofLp 0
+z w : ↑cutCircle
+hsqZ : (↑z).ofLp 0 ^ 2 + (↑z).ofLp 1 ^ 2 = 1
+hsqW : (↑w).ofLp 0 ^ 2 + (↑w).ofLp 1 ^ 2 = 1
+hz : 0 ≤ (↑z).ofLp 1
+hw : ¬0 ≤ (↑w).ofLp 1
+he : eTop z = eBot w
+hNot0 : u w ≠ 0
+hNot1 : u w ≠ 1
+hIn : C.curved (u w) ∈ cutBall
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:133:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eBot z
+in the target expression
+  C.curved (u z) ∈ cutBall
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+hAgree : ∀ (z : ↑cutCircle), (↑z).ofLp 1 = 0 → eTop z = eBot z
+heCont : Continuous e
+huEq : ∀ (z w : ↑cutCircle), u z = u w → (↑z).ofLp 0 = (↑w).ofLp 0
+z w : ↑cutCircle
+hsqZ : (↑z).ofLp 0 ^ 2 + (↑z).ofLp 1 ^ 2 = 1
+hsqW : (↑w).ofLp 0 ^ 2 + (↑w).ofLp 1 ^ 2 = 1
+hz : ¬0 ≤ (↑z).ofLp 1
+hw : 0 ≤ (↑w).ofLp 1
+he : eBot z = eTop w
+hNot0 : u z ≠ 0
+hNot1 : u z ≠ 1
+hIn : C.curved (u z) ∈ cutBall
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:136:40: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+hAgree : ∀ (z : ↑cutCircle), (↑z).ofLp 1 = 0 → eTop z = eBot z
+heCont : Continuous e
+huEq : ∀ (z w : ↑cutCircle), u z = u w → (↑z).ofLp 0 = (↑w).ofLp 0
+z w : ↑cutCircle
+hsqZ : (↑z).ofLp 0 ^ 2 + (↑z).ofLp 1 ^ 2 = 1
+hsqW : (↑w).ofLp 0 ^ 2 + (↑w).ofLp 1 ^ 2 = 1
+hz : ¬0 ≤ (↑z).ofLp 1
+hw : ¬0 ≤ (↑w).ofLp 1
+he : eBot z = eBot w
+hx : (↑z).ofLp 0 = (↑w).ofLp 0
+a✝ : (↑z).ofLp 1 < (↑w).ofLp 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P8_CarrierCap.lean:140:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if z ∈ {z | 0 ≤ (↑z).ofLp 1} then ?m.2331 else ?m.2332
+in the target expression
+  (if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z) ∈ range C.edge
+
+case mp
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+u : ↑cutCircle → ↑unitInterval := fun z => ⟨((↑z).ofLp 0 + 1) / 2, ⋯⟩
+huCont : Continuous u
+hL : 0 < C.d - C.a
+param : ↑unitInterval → ↑(Icc C.a C.d) := fun t => ⟨C.a + (C.d - C.a) * ↑t, ⋯⟩
+hParamCont : Continuous param
+hParamInj : Injective param
+hParamSurj : Surjective param
+eTop : ↑cutCircle → Disk 2 := fun z => C.edge (param (u z))
+eBot : ↑cutCircle → Disk 2 := fun z => C.curved (u z)
+e : ↑cutCircle → Disk 2 := fun z => if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z
+hAgree : ∀ (z : ↑cutCircle), (↑z).ofLp 1 = 0 → eTop z = eBot z
+heCont : Continuous e
+huEq : ∀ (z w : ↑cutCircle), u z = u w → (↑z).ofLp 0 = (↑w).ofLp 0
+heInj : Injective e
+z : ↑cutCircle
+hz : z ∈ {z | 0 ≤ (↑z).ofLp 1}
+⊢ (if 0 ≤ (↑z).ofLp 1 then eTop z else eBot z) ∈ range C.edge
+/Users/zeng/Lean4D-worktrees/code
+exit=-15 killed=TIME peak_rss_kb=4502400 secs=241 run=014-P8_CarrierCap

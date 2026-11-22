@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveOffSupportFlatR2.lean:106:4: error: linarith failed to find a contradiction
+case h1
+u ℓ : ℝ
+hu : u < 1
+d : ℝ := positiveCollarDepth u ℓ
+ℓ' : ℝ := (2 - u) * ℓ
+τ' : ℝ := (ℓ' - leftParameter false) / (rightParameter false - leftParameter false) / 2
+x₁ : ℝ := (u - 1) * normalRadius + (2 - u) * max (-ℓ) 0
+x₂ : ℝ := (u - 1) * normalRadius + (2 - u) * max ℓ 0
+hd_pos : 0 < d
+hdiff : x₂ - x₁ = ℓ'
+hrad_nn : 0 ≤ x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+R : ℝ := √(x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2)
+hR_nn : 0 ≤ R
+hR_sq : R ^ 2 = x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+hd_eq : d = 2 / 3 * (-(x₁ + x₂) + R)
+hpos_rhs : 0 ≤ 2 * d + (x₁ + x₂)
+hquad : 3 * d ^ 2 + 4 * (x₁ + x₂) * d + 4 * x₁ * x₂ = 0
+a✝ : (-ℓ') ^ 2 + d ^ 2 < (2 * d + (x₁ + x₂)) ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveOffSupportFlatR2.lean:108:41: error: linarith failed to find a contradiction
+case h1
+u ℓ : ℝ
+hu : u < 1
+d : ℝ := positiveCollarDepth u ℓ
+ℓ' : ℝ := (2 - u) * ℓ
+τ' : ℝ := (ℓ' - leftParameter false) / (rightParameter false - leftParameter false) / 2
+x₁ : ℝ := (u - 1) * normalRadius + (2 - u) * max (-ℓ) 0
+x₂ : ℝ := (u - 1) * normalRadius + (2 - u) * max ℓ 0
+hd_pos : 0 < d
+hdiff : x₂ - x₁ = ℓ'
+hrad_nn : 0 ≤ x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+R : ℝ := √(x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2)
+hR_nn : 0 ≤ R
+hR_sq : R ^ 2 = x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+hd_eq : d = 2 / 3 * (-(x₁ + x₂) + R)
+hpos_rhs : 0 ≤ 2 * d + (x₁ + x₂)
+hsqrt_eq : √((-ℓ') ^ 2 + d ^ 2) = 2 * d + (x₁ + x₂)
+a✝ : normalRadius + (-ℓ' + (2 * d + (x₁ + x₂))) / 2 - d < u * normalRadius + (2 - u) * max (-ℓ) 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveOffSupportFlatR2.lean:110:41: error: linarith failed to find a contradiction
+case h1
+u ℓ : ℝ
+hu : u < 1
+d : ℝ := positiveCollarDepth u ℓ
+ℓ' : ℝ := (2 - u) * ℓ
+τ' : ℝ := (ℓ' - leftParameter false) / (rightParameter false - leftParameter false) / 2
+x₁ : ℝ := (u - 1) * normalRadius + (2 - u) * max (-ℓ) 0
+x₂ : ℝ := (u - 1) * normalRadius + (2 - u) * max ℓ 0
+hd_pos : 0 < d
+hdiff : x₂ - x₁ = ℓ'
+hrad_nn : 0 ≤ x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+R : ℝ := √(x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2)
+hR_nn : 0 ≤ R
+hR_sq : R ^ 2 = x₁ ^ 2 - x₁ * x₂ + x₂ ^ 2
+hd_eq : d = 2 / 3 * (-(x₁ + x₂) + R)
+hpos_rhs : 0 ≤ 2 * d + (x₁ + x₂)
+hsqrt_eq : √((-ℓ') ^ 2 + d ^ 2) = 2 * d + (x₁ + x₂)
+hrad1 : collarRadius1 d (-ℓ') = u * normalRadius + (2 - u) * max (-ℓ) 0
+a✝ : normalRadius + (- -ℓ' + (2 * d + (x₁ + x₂))) / 2 - d < u * normalRadius + (2 - u) * max ℓ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveOffSupportFlatR2.lean:159:56: error: Application type mismatch: The argument
+  hm1
+has type
+  m.1 = (FiniteOuterCoordinates.circleCoordinate s.count).symm ↑q₀.1.re
+but is expected to have type
+  m.1 = (FiniteOuterCoordinates.circleCoordinate { d := 1, hd := ⋯, w := w }.count).symm ↑(1 / 4)
+in the application
+  actualCore_eq_childMark w (1 / 4) z₀ hz₀_eq m hm1
+
+exit=1 killed=None peak_rss_kb=4680352 secs=19 run=060-A9YPositiveOffSupportFlatR2

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VEndConnHomotopy.lean:36:63: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(K.core right)
+in the target expression
+  N.ρ ↑(K.core (EuclideanSpace.single 0 1)) ≤ N.c
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+C : TargetCollar N A
+D : Prepared N A C
+K : Connector D
+hs : 1 ∈ Icc (-1) 1
+hd : EuclideanSpace.single 0 1 ∈ coreDom A.placement 1
+hfin : ↑(K.core right) = A.target
+⊢ N.ρ ↑(K.core (EuclideanSpace.single 0 1)) ≤ N.c
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VEndConnHomotopy.lean:65:98: error: Application type mismatch: The argument
+  K.finish
+has type
+  ↑(K.core right) = A.target
+but is expected to have type
+  ↑(K.core (EuclideanSpace.single 0 ?m.166)) = ↑?m.150
+in the application
+  Eq.trans (congrArg Subtype.val (connectorDom_eq N A K ?m.167)) K.finish
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VEndConnHomotopy.lean:83:10: error: unexpected token 'σ'; expected '⟩'
+
+exit=1 killed=None peak_rss_kb=4376384 secs=13 run=034-I4VEndConnHomotopy

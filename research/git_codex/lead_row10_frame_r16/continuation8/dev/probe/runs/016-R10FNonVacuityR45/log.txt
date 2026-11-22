@@ -1,0 +1,162 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:114:40: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑x < _a
+Error: Application type mismatch: The argument
+  x
+has type
+  Fin (2 ^ (d + 1))
+but is expected to have type
+  Fin _a
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+d : ℕ
+x : Fin (2 ^ (d + 1))
+this : ↑x < 2 ^ (d + 1)
+⊢ ↑x / 2 < 2 ^ d
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:134:16: error: Expected type must not contain free variables
+  0 < binaryMixed.kinkCount x✝¹ x✝
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:146:31: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑x < _a
+Error: Application type mismatch: The argument
+  x
+has type
+  Fin (2 ^ (a + b))
+but is expected to have type
+  Fin _a
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b : ℕ
+x : Fin (2 ^ (a + b))
+hb : 0 < 2 ^ b
+hx : ↑x < 2 ^ (a + b)
+⊢ ↑x / 2 ^ b < 2 ^ a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:159:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 ^ b * ?x + ?y) / 2 ^ b
+in the target expression
+  (i * 2 ^ b + j) / 2 ^ b = i
+
+case fst
+a b i : ℕ
+hi : i < 2 ^ a
+j : ℕ
+hj : j < 2 ^ b
+hb : 0 < 2 ^ b
+⊢ (i * 2 ^ b + j) / 2 ^ b = i
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:178:72: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n ^ Nat.succ ?m
+in the target expression
+  ↑j < binaryMixed.width (b + 1)
+
+a : ℕ
+i : Vertex binaryMixed a
+b : ℕ
+ih :
+  ∀ (j : Vertex binaryMixed b),
+    vertexPath binaryMixed (a + b) ((binarySplit a b).symm (i, j)) =
+      vertexPath binaryMixed a i ++ vertexPath binaryMixed b j
+j : Vertex binaryMixed (b + 1)
+x : Vertex binaryMixed (a + (b + 1)) := (binarySplit a (b + 1)).symm (i, j)
+this : ↑j < binaryMixed.width (b + 1)
+⊢ ↑j / 2 < binaryMixed.width b
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:182:67: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  e - g ≤ -1
+  -1 ≤ 2*d - e ≤ 0
+  c ≥ 0
+  c + d ≥ 0
+  2*c - f ≥ 1
+where
+ c := ↑↑i * ↑(2 ^ b)
+ d := ↑↑j / 2
+ e := ↑↑j
+ f := ↑↑i * ↑(2 ^ b * 2)
+ g := ↑(binaryMixed.width (b + 1))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:188:50: error: Tactic `rfl` failed: The left-hand side
+  { n := binaryMixed.kinkCount (a + b) ((binaryMixed.children (a + b)) x).fst,
+    k := ((binaryMixed.children (a + b)) x).snd,
+    s := binaryMixed.sign (a + b) ((binaryMixed.children (a + b)) x).fst ((binaryMixed.children (a + b)) x).snd }
+is not definitionally equal to the right-hand side
+  { n := binaryMixed.kinkCount b ((binaryMixed.children b) j).fst, k := ((binaryMixed.children b) j).snd,
+    s := binaryMixed.sign b ((binaryMixed.children b) j).fst ((binaryMixed.children b) j).snd }
+
+a : ℕ
+i : Vertex binaryMixed a
+b : ℕ
+ih :
+  ∀ (j : Vertex binaryMixed b),
+    vertexPath binaryMixed (a + b) ((binarySplit a b).symm (i, j)) =
+      vertexPath binaryMixed a i ++ vertexPath binaryMixed b j
+j : Vertex binaryMixed (b + 1)
+x : Vertex binaryMixed (a + (b + 1)) := (binarySplit a (b + 1)).symm (i, j)
+j0 : Vertex binaryMixed b := ⟨↑j / 2, ⋯⟩
+k0 : Fin 2 := ⟨↑j % 2, ⋯⟩
+hchild_x : (binaryMixed.children (a + b)) x = ⟨(binarySplit a b).symm (i, j0), k0⟩
+hchild_j : (binaryMixed.children b) j = ⟨j0, k0⟩
+⊢ { n := binaryMixed.kinkCount (a + b) ((binaryMixed.children (a + b)) x).fst,
+      k := ((binaryMixed.children (a + b)) x).snd,
+      s := binaryMixed.sign (a + b) ((binaryMixed.children (a + b)) x).fst ((binaryMixed.children (a + b)) x).snd } =
+    { n := binaryMixed.kinkCount b ((binaryMixed.children b) j).fst, k := ((binaryMixed.children b) j).snd,
+      s := binaryMixed.sign b ((binaryMixed.children b) j).fst ((binaryMixed.children b) j).snd }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:190:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (binaryMixed.children (a + b)) x
+in the target expression
+  vertexPath binaryMixed (a + b) (parent binaryMixed (a + b) x) ++ [vertexStep binaryMixed (a + b) x] =
+    vertexPath binaryMixed a i ++ (vertexPath binaryMixed b (parent binaryMixed b j) ++ [vertexStep binaryMixed b j])
+
+case succ
+a : ℕ
+i : Vertex binaryMixed a
+b : ℕ
+ih :
+  ∀ (j : Vertex binaryMixed b),
+    vertexPath binaryMixed (a + b) ((binarySplit a b).symm (i, j)) =
+      vertexPath binaryMixed a i ++ vertexPath binaryMixed b j
+j : Vertex binaryMixed (b + 1)
+x : Vertex binaryMixed (a + (b + 1)) := (binarySplit a (b + 1)).symm (i, j)
+j0 : Vertex binaryMixed b := ⟨↑j / 2, ⋯⟩
+k0 : Fin 2 := ⟨↑j % 2, ⋯⟩
+hchild_x : (binaryMixed.children (a + b)) x = ⟨(binarySplit a b).symm (i, j0), k0⟩
+hchild_j : (binaryMixed.children b) j = ⟨j0, k0⟩
+hstep : vertexStep binaryMixed (a + b) x = vertexStep binaryMixed b j
+⊢ vertexPath binaryMixed (a + b) (parent binaryMixed (a + b) x) ++ [vertexStep binaryMixed (a + b) x] =
+    vertexPath binaryMixed a i ++ (vertexPath binaryMixed b (parent binaryMixed b j) ++ [vertexStep binaryMixed b j])
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:188:29: warning: This simp argument is unused:
+  hchild_x
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vertexStep, hchild_j]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:188:39: warning: This simp argument is unused:
+  hchild_j
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vertexStep, hchild_x]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:220:49: warning: This simp argument is unused:
+  Equiv.refl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_range, mem_iUnion, mem_image]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:284:35: error: unexpected token ':='; expected ':'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:288:38: error: unexpected token ':='; expected ':'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FNonVacuityR45.lean:292:41: error: unexpected token ':='; expected ':'
+
+exit=1 killed=None peak_rss_kb=4865600 secs=16 run=016-R10FNonVacuityR45

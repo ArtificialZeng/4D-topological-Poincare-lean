@@ -1,6 +1,49 @@
-# ACTIVE — Claude is lead by explicit human instruction (2026-11-10)
+# PAUSED since 2026-11-22T19:04Z — checkpoint 20261122 (Claude is lead by the human's instruction of 2026-11-10, renewed 2026-11-22)
 
-## 0. PAUSED at checkpoint 20261116T035237Z (UTC; 2026-11-16 local)
+## 0. PAUSED on 2026-11-22 — read the checkpoint first
+
+The human ordered the wind-down on 2026-11-22 about 18:30Z: "子agent所有进展回复后就收尾吧， 收尾冻结检查点，并把最新成果git pr上去" and
+"等最后所有的子agent agy完成后就全部再停止这个项目". Every running session finished its own run and was gated and recorded;
+nothing is running. **Do not launch workers until the human says to resume.** Read
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261122-checkpoint/CHECKPOINT.md`: §1 the status in percentages
+(weighted ledger 46% after the audit's re-basing of six rows; H1 98%: all four improvements closed, the assembly term is
+the first restart step), §2 what round 17 proved, §3 the lead's decisions, §4 the open work by lane with files and
+conversation ids, §7 the rules in force (among them: progress is reported in percentages; Antigravity is the main force;
+a running worker is never force-stopped), §8 suggested restart steps. The original theorem is INCOMPLETE.
+
+## 0g. Round 17, 2026-11-22T14:15Z–19:04Z (ended by the pause above) — five Antigravity sessions, Opus 5.5 high then Gemini 4 Neon xhigh
+
+The human resumed the project on 2026-11-22 about 14:00Z: "再尝试开启该项目， 你作为主控leader，主要给agy定方向，写好边界条件，开5个agy
+--dangerously-skip-permissions 帮你。agy的模型选opus 5.5 思考high最高档". The lead sets direction and boundary conditions and writes
+no Lean; the workers are five `agy --dangerously-skip-permissions --model claude-opus-5-5-high --effort high` sessions; no
+Codex session. Record of the round (direction, the lead's decisions, lanes with scopes and conversation ids, reporting rule):
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261122-round17/ROUND17.md`. Binding worker rules:
+`claude/research/git_claude/top_down_skeleton/dispatch/COMMON_R17.md`. Live log: `coord/lead/STATUS_BOARD.md` ("Round 17 log").
+Starting state: the checkpoint of 2026-11-21 below (ledger about 59%; H1 three leaves open). The original theorem is INCOMPLETE.
+
+## 0f. Pause of 2026-11-21 (checkpoint 20261121; ended by the resumption above)
+
+The human ordered a wind-down on 2026-11-21 about 03:58Z: "我对你的能力，报假警 虚报进度这个事大失所望， 所有的子agent（agy 、codex） 进度规约后
+就停止， 设置检查点方便后续有更新的模型重启任务）". Every worker finished its current run and was gated and recorded; nothing is
+running; nothing was pushed. **Do not launch workers until the human says to resume.** Read
+`/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261121-checkpoint/CHECKPOINT.md` — its §1 explains why the lead's
+earlier percentages were too high (ledger about 59%, not 71%), §3 what round 16 really proved, §4 the open leaves by lane, §5
+the 27 frozen statements found false or vacuous, §7 the open decisions, §8 the rules in force (among them: Antigravity is the
+main worker force, agy : Codex at least 7 : 3; never force-stop a running worker). The original theorem is INCOMPLETE.
+
+## 0e. Round 16, 2026-11-21 (ended by the pause above; Claude led; workers: Codex CLI gpt-6.2-sol ultra, Antigravity CLI)
+
+The human resumed the project on 2026-11-21: "继续拉取消化codex做出的最新成果，然后作为主控leader（不写一行代码） 只做leader 把控方向，定策略，
+写好边界条件，和拆分任务尽可能快速的完成全盘的lean 4d庞加莱猜想全盘形式化 … codex你用6.2 sol ultra， agy用neon extra；可以都多开几个，
+在其中你要记录好每个模型完成时间和完成百分比 … 原则上你不插手，他们实在写不会，你可以偶尔插手，仅限最难的部分".
+Between 2026-11-16 and 2026-11-19 a Codex desktop thread led a continuation on the human's instruction (250 integration commits,
+`45bfc863c0..32ca0c1273`; inventory `coord/resumptions/20261118-return/CURRENT.md`; pause note
+`coord/checkpoints/20261119-verified/README.md`; private draft PR #1). SmoothStage is unconditional since then
+(`smoothStageTarget_holds_nov18`, integrated at `d358bad36d`). Live state: `coord/lead/STATUS_BOARD.md` (round 16) and the per-model
+scoreboard `coord/lead/MODEL_SCOREBOARD.md`. Common worker rules: `claude/research/git_claude/top_down_skeleton/dispatch/COMMON_R16.md`.
+The original theorem is INCOMPLETE.
+
+## 0d. Pause of 2026-11-16 (checkpoint 20261116T035237Z; ended by the resumptions above)
 
 The human paused the project on 2026-11-16 ("如果这么艰难，就先冻结检查点， 先暂停吧， 但是等所有agent回复最新的进展后再暂停"). All eight running
 workers reported and were accepted; nothing is running; round 15 is integrated (`1cca3d4883`). Read

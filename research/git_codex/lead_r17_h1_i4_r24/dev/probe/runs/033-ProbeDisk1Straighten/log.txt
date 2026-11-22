@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeDisk1Straighten.lean:132:18: error: unsolved goals
+case succ
+Z : Type u_1
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+F S : Set Z
+hF : IsClosed[inst✝¹] F
+f : Disk 1 → Z
+hf : Continuous[_, inst✝¹] f
+hinj : InjOn f (closedBall 0 1)
+hb : f '' sphere 0 1 ⊆ F ∩ S
+hd : f '' ball 0 1 ⊆ Fᶜ
+hDS : f '' closedBall 0 1 ⊆ S
+hFstr : ∀ (x y : ↑S) (p : Path ↑x ↑y), (∀ (t : ↑I), p t ∈ F) → ∃ δ, p.Homotopic (δ.map ⋯)
+x y : ↑S
+γ : Path ↑x ↑y
+hγK : ∀ (t : ↑I), γ t ∈ F ∪ f '' closedBall 0 1
+K : Set Z := F ∪ f '' closedBall 0 1
+γK : Path ⟨↑x, ⋯⟩ ⟨↑y, ⋯⟩ := { toFun := fun t => ⟨γ t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+U₁ : Set ↑K := {z | ↑z ≠ f 0}
+U₂ : Set ↑K := {z | ↑z ∈ f '' ball 0 1}
+hU₁ : IsOpen[instTopologicalSpaceSubtype] U₁
+hU₂ : IsOpen[instTopologicalSpaceSubtype] U₂
+hcov : U₁ ∪ U₂ = univ
+Hrad : C(↑I × ↑{z | ↑z ≠ f 0}, ↑{z | ↑z ≠ f 0})
+hH0 : ∀ (z : ↑{z | ↑z ≠ f 0}), Hrad (0, z) = z
+hH1 : ∀ (z : ↑{z | ↑z ≠ f 0}), ↑↑(Hrad (1, z)) ∈ F
+hHfix : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ F → Hrad (t, z) = z
+hHD : ∀ (t : ↑I) (z : ↑{z | ↑z ≠ f 0}), ↑↑z ∈ f '' closedBall 0 1 → ↑↑(Hrad (t, z)) ∈ f '' closedBall 0 1
+N : ℕ
+hN0 : 0 < N
+hsub :
+  ∀ k < N,
+    (∀ (u : ↑I), (segPath γK (gridPt N k) (gridPt N (k + 1))) u ∈ U₁) ∨
+      ∀ (u : ↑I), (segPath γK (gridPt N k) (gridPt N (k + 1))) u ∈ U₂
+isU1 : ℕ → Prop := fun k => ∀ (u : ↑I), (segPath γK (gridPt N k) (gridPt N (k + 1))) u ∈ U₁
+hradS : ∀ (z : ↑U₁), ↑↑z ∈ S → ∀ (t : ↑I), ↑↑(Hrad (t, z)) ∈ S
+radZ : (z : ↑U₁) → Path ↑↑z ↑↑(Hrad (1, z)) :=
+  fun z => { toFun := fun t => ↑↑(Hrad (t, z)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+a c : ℕ
+hac : a ≤ c
+hcN : c ≤ N
+hall : ∀ (j : ℕ), a ≤ j → j < c → isU1 j
+haS : γ (gridPt N a) ∈ S
+hcS : γ (gridPt N c) ∈ S
+hlt : a < c
+haU : γK (gridPt N a) ∈ U₁
+hcU : γK (gridPt N c) ∈ U₁
+d : ℕ
+ih :
+  a + d ≤ c →
+    ∀ (hdU : γK (gridPt N (a + d)) ∈ U₁),
+      ∃ τ,
+        (∀ (t : ↑I), τ t ∈ F) ∧
+          ((radZ ⟨γK (gridPt N a), haU⟩).trans τ).Homotopic
+            ((segPath γ (gridPt N a) (gridPt N (a + d))).trans (radZ ⟨γK (gridPt N (a + d)), hdU⟩))
+had : a + (d + 1) ≤ c
+hdU : γK (gridPt N (a + (d + 1))) ∈ U₁
+hstepU : isU1 (a + d)
+h0U : γK (gridPt N (a + d)) ∈ U₁
+τ₁ : Path ↑↑(Hrad (1, ⟨γK (gridPt N a), haU⟩)) ↑↑(Hrad (1, ⟨γK (gridPt N (a + d)), h0U⟩))
+hτ₁F : ∀ (t : ↑I), τ₁ t ∈ F
+hτ₁ :
+  ((radZ ⟨γK (gridPt N a), haU⟩).trans τ₁).Homotopic
+    ((segPath γ (gridPt N a) (gridPt N (a + d))).trans (radZ ⟨γK (gridPt N (a + d)), h0U⟩))
+segK : Path (γK (gridPt N (a + d))) (γK (gridPt N (a + d + 1))) := segPath γK (gridPt N (a + d)) (gridPt N (a + d + 1))
+τ₂ : Path ↑↑(Hrad (1, ⟨γK (gridPt N (a + d)), h0U⟩)) ↑↑(Hrad (1, ⟨γK (gridPt N (a + d + 1)), hdU⟩)) :=
+  { toFun := fun u => ↑↑(Hrad (1, ⟨segK u, ⋯⟩)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+Hsq : C(↑I × ↑I, Z) := { toFun := fun p => ↑↑(Hrad (p.1, ⟨segK p.2, ⋯⟩)), continuous_toFun := ⋯ }
+h00 : γ (gridPt N (a + d)) = Hsq (0, 0)
+h11 : ↑↑(Hrad (1, ⟨γK (gridPt N (a + d + 1)), hdU⟩)) = Hsq (1, 1)
+hsq :
+  ((radZ ⟨γK (gridPt N (a + d)), h0U⟩).trans τ₂).Homotopic
+    ((segPath γ (gridPt N (a + d)) (gridPt N (a + d + 1))).trans (radZ ⟨γK (gridPt N (a + d + 1)), hdU⟩))
+hL :
+  ({ toFun := fun t => Hsq (t, 0), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.trans
+          { toFun := fun t => Hsq (1, t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }).cast
+      h00 h11 =
+    (radZ ⟨γK (gridPt N (a + d)), h0U⟩).trans τ₂
+hR :
+  ({ toFun := fun t => Hsq (0, t), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.trans
+          { toFun := fun t => Hsq (t, 1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }).cast
+      h00 h11 =
+    (segPath γ (gridPt N (a + d)) (gridPt N (a + d + 1))).trans (radZ ⟨γK (gridPt N (a + d + 1)), hdU⟩)
+h1 :
+  (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N a), haU⟩)).trans (Path.Homotopic.Quotient.mk τ₁) =
+    (Path.Homotopic.Quotient.mk (segPath γ (gridPt N a) (gridPt N (a + d)))).trans
+      (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N (a + d)), h0U⟩))
+h2 :
+  (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N (a + d)), h0U⟩)).trans (Path.Homotopic.Quotient.mk τ₂) =
+    (Path.Homotopic.Quotient.mk (segPath γ (gridPt N (a + d)) (gridPt N (a + d + 1)))).trans
+      (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N (a + d + 1)), hdU⟩))
+hcat :
+  (Path.Homotopic.Quotient.mk (segPath γ (gridPt N a) (gridPt N (a + d)))).trans
+      (Path.Homotopic.Quotient.mk (segPath γ (gridPt N (a + d)) (gridPt N (a + d + 1)))) =
+    Path.Homotopic.Quotient.mk (segPath γ (gridPt N a) (gridPt N (a + d + 1)))
+⊢ (Path.Homotopic.Quotient.mk (segPath γ (gridPt N a) (gridPt N (a + d + 1)))).trans
+      (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N (a + d + 1)), hdU⟩)) =
+    (Path.Homotopic.Quotient.mk (segPath γ (gridPt N a) (gridPt N (a + (d + 1))))).trans
+      (Path.Homotopic.Quotient.mk (radZ ⟨γK (gridPt N (a + (d + 1))), hdU⟩))
+
+exit=1 killed=None peak_rss_kb=4452192 secs=13 run=033-ProbeDisk1Straighten

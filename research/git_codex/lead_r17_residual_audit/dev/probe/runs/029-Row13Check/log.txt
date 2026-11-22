@@ -1,0 +1,60 @@
+Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds : Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget
+'Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds : Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget
+'Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CompactBlockStage.compactBlockStageTarget_holds : Poincare4D.CompactBlockStage.compactBlockStageTarget
+'Poincare4D.CompactBlockStage.compactBlockStageTarget_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.CompactBlockStage.actualBlockProductCore : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] (p : M)
+  (U : TopologicalSpace.Opens ↑{p}ᶜ),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U →
+    ∃ D E,
+      Poincare4D.CompactBlockStage.Realizes D E ∧
+        Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+'Poincare4D.CompactBlockStage.actualBlockProductCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.ownProduct_of_blockCharts : Poincare4D.TopChainTerminal.OwnRealizationBlockCharts →
+  Poincare4D.TopChainTerminal.OwnRealizationProduct
+'Poincare4D.TopChainTerminal.ownProduct_of_blockCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.terminal_of_ownProduct : Poincare4D.TopChainTerminal.OwnRealizationProduct →
+  ∀ (M : Type u_1) [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+    (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4), Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+'Poincare4D.TopChainTerminal.terminal_of_ownProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.H7S.ownBlockCharts_of_ownH7 : Poincare4D.H7S.OwnAnchoredH7 →
+  Poincare4D.TopChainTerminal.OwnRealizationBlockCharts
+'Poincare4D.H7S.ownBlockCharts_of_ownH7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.H7S.R3.h7Target_of_sourceLeaves : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  {U : TopologicalSpace.Opens P} [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {Q : Poincare4D.H7S.H67Source U},
+  Poincare4D.H7S.R3.H67Leaves Q → Poincare4D.H2R5Port.H7TargetR3 R
+'Poincare4D.H7S.R3.h7Target_of_sourceLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Row13Check.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H67.R4.h67At_of_exchange_leaves_R4`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Row13Check.lean:21:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H67.R4.h67At_of_exchange_leaves_R4`
+Poincare4D.H345.poincare_of_all_named_leaves_R4 : ∀ (LabelsAdmissible : Poincare4D.H2F.Diagram106Labels → Prop)
+  (labels : Poincare4D.H2F.Diagram106Labels),
+  LabelsAdmissible labels →
+    ∀ (K : Poincare4D.H345.R4.H3Policy labels),
+      Poincare4D.H345.OwnH1LeavesR22 →
+        Poincare4D.H345.OwnH2LeavesR2 labels →
+          (Poincare4D.H345.R4.OwnH345LeavesR4
+              fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+              K) →
+            (Poincare4D.H345.R4.OwnH67LeavesR4
+                fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+                K) →
+              Poincare4D.Section10Skeleton.H9Target
+'Poincare4D.H345.poincare_of_all_named_leaves_R4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.OwnRealizationBlockCharts : Prop
+Poincare4D.TopChainTerminal.OwnRealizationProduct : Prop
+@Poincare4D.H345.R4.OwnH67LeavesR4 : {labels : Poincare4D.H2F.Diagram106Labels} →
+  Poincare4D.H345.R4.H3Policy labels → Prop
+Poincare4D.H7S.OwnAnchoredH7 : Prop
+@Poincare4D.H7S.R3.H67Leaves : {P : Type} →
+  [inst : TopologicalSpace P] → [T2Space P] → {U : TopologicalSpace.Opens P} → Poincare4D.H7S.H67Source U → Prop
+
+exit=1 killed=None peak_rss_kb=5065040 secs=23 run=029-Row13Check

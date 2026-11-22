@@ -1,0 +1,66 @@
+import B2CStatementsR3
+import B2CAdmissibleOrderCounterexample
+
+noncomputable section
+set_option autoImplicit false
+open Set TopologicalSpace
+open scoped Manifold ContDiff Topology
+
+namespace Poincare4D.B2S
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open NativeRelativeCriticalSwap
+
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private abbrev PW := W productCapR2
+private abbrev bandBoundary :=
+  _private.B2CAdmissibleOrderCounterexample.«0».Poincare4D.B2S.twoBandBoundary
+
+/-- The original two-band counterexample violates saturation already at the
+level of continuous arcs in the fixed set. -/
+theorem protected_band_not_admissibleR3 (B : B2CProductBirthBands) :
+    ¬ AdmissibleInputR3 productTriadR2 (bandBoundary B) := by
+  intro hA
+  let x := productLiftR2 (Classical.choice (inferInstance : Nonempty Sphere4),
+    ⟨1/2, by constructor <;> norm_num⟩)
+  have hx : productHeightR2 x = 1/2 := rfl
+  have hxN : x ∈ (bandBoundary B).N := by
+    change x ∉ productHeightR2 ⁻¹' (Icc (1/4 : ℝ) (3/8) ∪ Icc (5/8) (3/4))
+    change ¬ (productHeightR2 x ∈ Icc _ _ ∨ productHeightR2 x ∈ Icc _ _)
+    rw [hx]
+    norm_num
+  obtain ⟨L⟩ := hA.collar_fibers x ⟨subset_closure hxN,mem_univ _⟩
+  let f : ℝ → ℝ := fun t => productHeightR2 (L.line t)
+  have hcont : ContinuousOn f (uIcc 0 L.time) :=
+    productBoundaryR2.smooth.continuous.comp_continuousOn L.product_field.continuousOn
+  have hmid : f 0 = 1/2 := by
+    change productHeightR2 (L.line 0) = 1/2
+    rw [L.start,hx]
+  have hclose : closure (bandBoundary B).N ⊆ productBirthBandsR2ᶜ := by
+    apply closure_minimal _ ((isOpen_Ioo.union isOpen_Ioo).preimage
+      productBoundaryR2.smooth.continuous).isClosed_compl
+    exact compl_subset_compl.mpr (preimage_mono (union_subset_union Ioo_subset_Icc_self Ioo_subset_Icc_self))
+  have havoids (s : ℝ) (hs : s ∈ uIcc (f 0) (f L.time))
+      (hband : s ∈ Ioo (1/4 : ℝ) (3/8) ∪ Ioo (5/8) (3/4)) : False := by
+    obtain ⟨t,ht,rfl⟩ := intermediate_value_uIcc hcont hs
+    exact hclose (L.trace ht).1 hband
+  rcases L.face with hlo | hhi
+  · have he : f L.time = 0 := productBoundaryR2.lower _ hlo
+    exact havoids (5/16) (by rw [hmid,he,uIcc_of_ge (by norm_num)]; constructor <;> norm_num)
+      (Or.inl (by constructor <;> norm_num))
+  · have he : f L.time = 1 := productBoundaryR2.upper _ hhi
+    exact havoids (11/16) (by rw [hmid,he,uIcc_of_le (by norm_num)]; constructor <;> norm_num)
+      (Or.inr (by constructor <;> norm_num))
+
+theorem old_protected_band_excludedR3 :
+    ∃ D : BoundaryData productTriadR2, AdmissibleInput productTriadR2 D ∧
+      Nonempty (MorseState D) ∧ ¬ B2S2 D ∧ ¬ AdmissibleInputR3 productTriadR2 D := by
+  obtain ⟨B⟩ := exists_product_birth_bandsR2
+  exact ⟨bandBoundary B,
+    _private.B2CAdmissibleOrderCounterexample.«0».Poincare4D.B2S.twoBand_admissible B,
+    ⟨_private.B2CAdmissibleOrderCounterexample.«0».Poincare4D.B2S.twoBandState B⟩,
+    not_b2s2_two_band B, protected_band_not_admissibleR3 B⟩
+
+end Poincare4D.B2S

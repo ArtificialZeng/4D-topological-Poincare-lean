@@ -1,0 +1,178 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VJoinedTipsHomotopy.lean:134:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Path.trans ?γ ?γ') ?t
+in the target expression
+  ↑((pSeedHi.symm.trans js) ⟨2 * ↑t, ⋯⟩) ∈ exterior A
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+B : Seed N A
+Cs : TargetCollar N (reverseRequest A)
+Ct : TargetCollar N A
+hCs : ∀ w ∈ Cs.chart.source, ↑w ∈ A.support ∧ (↑Cs.chart w).2 = N.c - N.ρ ↑w
+hCt : ∀ w ∈ Ct.chart.source, ↑w ∈ A.support ∧ (↑Ct.chart w).2 = N.c - N.ρ ↑w
+γ : Path (requestSourceDom N A) (requestTargetDom N A) := liftedRequestPathDom N A
+h0s : 0 ∈ Cs.chart.target
+rs : ℝ
+hrs0 : rs > 0
+hrs : ball 0 rs ⊆ Cs.chart.target
+Vs : Set (St A) := Cs.chart.source ∩ ↑Cs.chart ⁻¹' ball 0 rs
+hVs_open : IsOpen[instTopologicalSpaceSubtype] Vs
+hsrc_Vs : requestSource A ∈ Vs
+h0t : 0 ∈ Ct.chart.target
+rt : ℝ
+hrt0 : rt > 0
+hrt : ball 0 rt ⊆ Ct.chart.target
+Vt : Set (St A) := Ct.chart.source ∩ ↑Ct.chart ⁻¹' ball 0 rt
+hVt_open : IsOpen[instTopologicalSpaceSubtype] Vt
+htgt_Vt : requestTarget A ∈ Vt
+r1 : ℝ
+hr1 : r1 > 0
+hr1sub : ball (-1) r1 ⊆ seedTrace B ⁻¹' Vs
+s1 : ℝ := -1 + min (r1 / 2) (1 / 2)
+hs1_gt : -1 < s1
+hs1_lt : s1 < 1
+hseed_Vs : ∀ s ∈ Icc (-1) s1, seedTrace B s ∈ Vs
+r2 : ℝ
+hr2 : r2 > 0
+hr2sub : ball 0 r2 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vs
+t1 : ↑I := ⟨min (r2 / 2) (1 / 4), ⋯⟩
+ht1_pos : 0 < t1
+ht1_half : ↑t1 < 1 / 2
+hγ_Vs : ∀ t ≤ t1, ↑(γ t) ∈ Vs
+r3 : ℝ
+hr3 : r3 > 0
+hr3sub : ball 1 r3 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vt
+t2 : ↑I := ⟨1 - min (r3 / 2) (1 / 4), ⋯⟩
+ht2_half : 1 / 2 < ↑t2
+ht2_lt : t2 < 1
+hγ_Vt : ∀ (t : ↑I), t2 ≤ t → ↑(γ t) ∈ Vt
+hCtc : ContinuousAt Ct.axis 0
+r4 : ℝ
+hr4 : r4 > 0
+hr4sub : ball 0 r4 ⊆ Ct.axis ⁻¹' Vt
+q1 : ℝ := min (r4 / 2) Ct.ε
+hq1_pos : 0 < q1
+hq1_lt : q1 < 3 * Ct.ε
+haxis_Vt : ∀ q ∈ Icc 0 q1, Ct.axis q ∈ Vt
+fSeed : ℝ → ↑(Dom N A) := seedTraceDom N A B
+hfSeed_cont : ContinuousOn fSeed (Icc (-1) 1)
+fAxis : ℝ → ↑(Dom N A) := axisDom N A Ct
+hfAxis_cont : ContinuousOn fAxis (Icc 0 (3 * Ct.ε))
+hs1_I : s1 ∈ Icc (-1) 1
+hq1_I : q1 ∈ Icc 0 (3 * Ct.ε)
+pSeedLo : Path (requestSourceDom N A) (fSeed s1) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pSeedHi : Path (fSeed s1) (seedTipDom N A B) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pAxisLo : Path (requestTargetDom N A) (fAxis q1) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+pAxisHi : Path (fAxis q1) (axisTipDom N A Ct) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+js : Path (fSeed s1) (γ t1)
+hjs_ext : ∀ (t : ↑I), ↑(js t) ∈ exterior (reverseRequest A)
+hjs_Vs : ∀ (t : ↑I), ↑(js t) ∈ Cs.chart.source ∧ ↑Cs.chart ↑(js t) ∈ ball 0 rs
+jt : Path (γ t2) (fAxis q1)
+hjt_ext : ∀ (t : ↑I), ↑(jt t) ∈ exterior A
+hjt_Vt : ∀ (t : ↑I), ↑(jt t) ∈ Ct.chart.source ∧ ↑Ct.chart ↑(jt t) ∈ ball 0 rt
+η : Path (seedTipDom N A B) (axisTipDom N A Ct) :=
+  (pSeedHi.symm.trans js).trans ((segPath γ t1 t2).trans (jt.trans pAxisHi))
+t : ↑I
+h1 : ↑t ≤ 1 / 2
+⊢ ↑((pSeedHi.symm.trans js) ⟨2 * ↑t, ⋯⟩) ∈ exterior A
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    js
+  has type
+    @Path (↑(Dom N (reverseRequest A))) instTopologicalSpaceSubtype (fSeed s1) (γ t1)
+  but is expected to have type
+    @Path (↑(Dom N A)) instTopologicalSpaceSubtype (fSeed s1) (γ t1)
+  in the application
+    pSeedHi.symm.trans js
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VJoinedTipsHomotopy.lean:38:38: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+B : Seed N A
+Cs : TargetCollar N (reverseRequest A)
+Ct : TargetCollar N A
+hCs : ∀ w ∈ Cs.chart.source, ↑w ∈ A.support ∧ (↑Cs.chart w).2 = N.c - N.ρ ↑w
+hCt : ∀ w ∈ Ct.chart.source, ↑w ∈ A.support ∧ (↑Ct.chart w).2 = N.c - N.ρ ↑w
+γ : Path (requestSourceDom N A) (requestTargetDom N A) := liftedRequestPathDom N A
+h0s : 0 ∈ Cs.chart.target
+rs : ℝ
+hrs0 : rs > 0
+hrs : ball 0 rs ⊆ Cs.chart.target
+Vs : Set (St A) := Cs.chart.source ∩ ↑Cs.chart ⁻¹' ball 0 rs
+hVs_open : IsOpen[instTopologicalSpaceSubtype] Vs
+hsrc_Vs : requestSource A ∈ Vs
+h0t : 0 ∈ Ct.chart.target
+rt : ℝ
+hrt0 : rt > 0
+hrt : ball 0 rt ⊆ Ct.chart.target
+Vt : Set (St A) := Ct.chart.source ∩ ↑Ct.chart ⁻¹' ball 0 rt
+hVt_open : IsOpen[instTopologicalSpaceSubtype] Vt
+htgt_Vt : requestTarget A ∈ Vt
+r1 : ℝ
+hr1 : r1 > 0
+hr1sub : ball (-1) r1 ⊆ seedTrace B ⁻¹' Vs
+s1 : ℝ := -1 + min (r1 / 2) (1 / 2)
+hs1_gt : -1 < s1
+hs1_lt : s1 < 1
+hseed_Vs : ∀ s ∈ Icc (-1) s1, seedTrace B s ∈ Vs
+r2 : ℝ
+hr2 : r2 > 0
+hr2sub : ball 0 r2 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vs
+t1 : ↑I := ⟨min (r2 / 2) (1 / 4), ⋯⟩
+ht1_pos : 0 < t1
+ht1_half : ↑t1 < 1 / 2
+hγ_Vs : ∀ t ≤ t1, ↑(γ t) ∈ Vs
+r3 : ℝ
+hr3 : r3 > 0
+hr3sub : ball 1 r3 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vt
+t2 : ↑I := ⟨1 - min (r3 / 2) (1 / 4), ⋯⟩
+ht2_half : 1 / 2 < ↑t2
+ht2_lt : t2 < 1
+hγ_Vt : ∀ (t : ↑I), t2 ≤ t → ↑(γ t) ∈ Vt
+hCtc : ContinuousAt Ct.axis 0
+r4 : ℝ
+hr4 : r4 > 0
+hr4sub : ball 0 r4 ⊆ Ct.axis ⁻¹' Vt
+q1 : ℝ := min (r4 / 2) Ct.ε
+hq1_pos : 0 < q1
+hq1_lt : q1 < 3 * Ct.ε
+haxis_Vt : ∀ q ∈ Icc 0 q1, Ct.axis q ∈ Vt
+fSeed : ℝ → ↑(Dom N A) := seedTraceDom N A B
+hfSeed_cont : ContinuousOn fSeed (Icc (-1) 1)
+fAxis : ℝ → ↑(Dom N A) := axisDom N A Ct
+hfAxis_cont : ContinuousOn fAxis (Icc 0 (3 * Ct.ε))
+hs1_I : s1 ∈ Icc (-1) 1
+hq1_I : q1 ∈ Icc 0 (3 * Ct.ε)
+pSeedLo : Path (requestSourceDom N A) (fSeed s1) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pSeedHi : Path (fSeed s1) (seedTipDom N A B) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pAxisLo : Path (requestTargetDom N A) (fAxis q1) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+pAxisHi : Path (fAxis q1) (axisTipDom N A Ct) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+js : Path (fSeed s1) (γ t1)
+hjs_ext : ∀ (t : ↑I), ↑(js t) ∈ exterior (reverseRequest A)
+hjs_Vs : ∀ (t : ↑I), ↑(js t) ∈ Cs.chart.source ∧ ↑Cs.chart ↑(js t) ∈ ball 0 rs
+jt : Path (γ t2) (fAxis q1)
+hjt_ext : ∀ (t : ↑I), ↑(jt t) ∈ exterior A
+hjt_Vt : ∀ (t : ↑I), ↑(jt t) ∈ Ct.chart.source ∧ ↑Ct.chart ↑(jt t) ∈ ball 0 rt
+η : Path (seedTipDom N A B) (axisTipDom N A Ct) :=
+  (pSeedHi.symm.trans js).trans ((segPath γ t1 t2).trans (jt.trans pAxisHi))
+⊢ ∃ η,
+    (∀ (t : ↑I), ↑(η t) ∈ exterior A) ∧
+      (((seedPathDom N A B).trans η).trans (axisPathDom N A Ct).symm).Homotopic (liftedRequestPathDom N A)
+
+exit=1 killed=None peak_rss_kb=4476448 secs=32 run=024-I4VJoinedTipsHomotopy

@@ -1,0 +1,140 @@
+import ActualUpperFirstMark
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualMitosis
+open Set Topology ContinuousMap unitInterval
+open DifferentialGeometry.Topology MappingCylinderHomotopy DoubleCylinderHomotopyEquiv
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open FiniteKinkParentReplacement (inclusion projection)
+open FiniteKinkMarkedAttachment (childInclusion parentInclusion)
+open FiniteChildrenCollarAbsorption (outerMap absorption productCollar)
+
+variable (T : LevelTree) (v : Vertex T 6)
+
+abbrev FirstSign := branchSign T v 0
+abbrev FirstChildren := FiniteKinkMarkedAttachment.Children (FirstSign T v)
+abbrev FirstSpan := Span (outerMap (FirstSign T v)) (firstParentMark T v)
+
+/-- The physical child collars give the actual cylinder coordinates of the first branch successor. -/
+def firstSpanHomeomorph : FirstSpan T v ≃ₜ Branch T v 1 :=
+  ((SpanParentHomeomorph.homeomorph (outerMap (FirstSign T v))
+    (AdjunctionGroupGeneration.parentMap (branchReparamAttach T v 0))
+    (branchRootHomeomorph T v).symm).symm.trans
+      (FiniteChildrenCylinderComparison.comparison (FirstSign T v) (branchReparamAttach T v 0))).trans
+    (branchSuccessorHomeomorph T v 0)
+
+theorem firstSpanHomeomorph_parent (p : FiniteKinkPlumbing.Space (T.sign 6 v)) :
+    firstSpanHomeomorph T v (lower (outerMap (FirstSign T v)) (firstParentMark T v) p) =
+      branchStep T v 0 (branchRootHomeomorph T v p) := by
+  change branchSuccessorHomeomorph T v 0
+    (FiniteChildrenCylinderComparison.comparison (FirstSign T v) (branchReparamAttach T v 0)
+      ((SpanParentHomeomorph.homeomorph (outerMap (FirstSign T v))
+        (AdjunctionGroupGeneration.parentMap (branchReparamAttach T v 0))
+        (branchRootHomeomorph T v).symm).symm
+        (lower (outerMap (FirstSign T v)) (firstParentMark T v) p))) = _
+  rw [SpanParentHomeomorph.homeomorph_symm_lower, Homeomorph.symm_symm]
+  exact congrArg (branchSuccessorHomeomorph T v 0)
+    (FiniteChildrenCylinderComparison.comparison_parent (FirstSign T v) (branchReparamAttach T v 0) _) |>.trans
+    (branchSuccessorHomeomorph_parent T v 0 _)
+
+theorem firstSpanHomeomorph_cell (b : MappingCylinder (outerMap (FirstSign T v))) :
+    firstSpanHomeomorph T v (cell (outerMap (FirstSign T v)) (firstParentMark T v) b) =
+      branchBlock T v (le_refl 1) (absorption (FirstSign T v) b).1
+        (absorption (FirstSign T v) b).2 := by
+  change branchSuccessorHomeomorph T v 0
+    (FiniteChildrenCylinderComparison.comparison (FirstSign T v) (branchReparamAttach T v 0)
+      ((SpanParentHomeomorph.homeomorph (outerMap (FirstSign T v))
+        (AdjunctionGroupGeneration.parentMap (branchReparamAttach T v 0))
+        (branchRootHomeomorph T v).symm).symm
+        (cell (outerMap (FirstSign T v)) (firstParentMark T v) b))) = _
+  rw [SpanParentHomeomorph.homeomorph_symm_cell, FiniteChildrenCylinderComparison.comparison_children]
+  exact branchSuccessorHomeomorph_child T v 0 _ _
+
+/-- The original actual child body, inside its absorbed physical collar. -/
+def firstInnerChild (b : FirstChildren T v) : Branch T v 1 :=
+  firstSpanHomeomorph T v (child (outerMap (FirstSign T v)) (firstParentMark T v) b)
+
+theorem firstInnerChild_read (b : FirstChildren T v) :
+    firstInnerChild T v b =
+      branchBlock T v (le_refl 1)
+        (absorption (FirstSign T v) (mappingCylinderOriginal (outerMap (FirstSign T v)) b)).1
+        (absorption (FirstSign T v) (mappingCylinderOriginal (outerMap (FirstSign T v)) b)).2 :=
+  firstSpanHomeomorph_cell T v _
+
+/-- The set of actual points in the original closed inward child collar bands. -/
+def firstClosedCollars : Set (Branch T v 1) :=
+  range (fun p : FirstTrace T v × I =>
+    firstSpanHomeomorph T v (cell (outerMap (FirstSign T v)) (firstParentMark T v)
+      (mappingCylinderProduct (outerMap (FirstSign T v)) p)))
+
+theorem firstClosedCollars_read :
+    firstClosedCollars T v = range (fun p : FirstTrace T v × I =>
+      branchBlock T v (le_refl 1)
+        (productCollar (FirstSign T v) (p.1,FiniteChildCollarAbsorption.inwardTime p.2)).1
+        (productCollar (FirstSign T v) (p.1,FiniteChildCollarAbsorption.inwardTime p.2)).2) := by
+  apply congrArg range
+  funext p
+  rw [firstSpanHomeomorph_cell, FiniteChildrenCollarAbsorption.absorption_product]
+
+abbrev FirstMovedSpan :=
+  Span (outerMap (FirstSign T v)) ((inclusion (T.sign 6 v)).comp (firstGraphMark T v))
+
+/-- Comparison by the full-torus motion, with the original root and child bodies read exactly. -/
+def firstMarkEquiv : Branch T v 1 ≃ₕ FirstMovedSpan T v :=
+  (firstSpanHomeomorph T v).symm.toHomotopyEquiv.trans
+    (HomotopicParentAttachment.spanEquiv (outerMap (FirstSign T v)) (firstParentMotion T v))
+
+/-- The return homotopy in the physical original successor. -/
+def firstMarkReturn :
+    ((firstMarkEquiv T v).invFun.comp (firstMarkEquiv T v).toFun).Homotopy
+      (ContinuousMap.id (Branch T v 1)) := by
+  let e := firstSpanHomeomorph T v
+  let ec : C(FirstSpan T v,Branch T v 1) := e
+  let es : C(Branch T v 1,FirstSpan T v) := e.symm
+  let H := (HomotopicParentAttachment.returnHomotopy (outerMap (FirstSign T v))
+    (firstParentMotion T v)).toHomotopy
+  exact ((ContinuousMap.Homotopy.refl ec).comp (H.compContinuousMap es)).cast rfl
+    (ContinuousMap.ext fun x => e.apply_symm_apply x)
+
+theorem firstMarkReturn_parent (t : I) (p : FiniteKinkPlumbing.Space (T.sign 6 v)) :
+    firstMarkReturn T v (t,branchStep T v 0 (branchRootHomeomorph T v p)) =
+      branchStep T v 0 (branchRootHomeomorph T v p) := by
+  let e := firstSpanHomeomorph T v
+  let z := lower (outerMap (FirstSign T v)) (firstParentMark T v) p
+  rw [← firstSpanHomeomorph_parent T v p]
+  change e (HomotopicParentAttachment.returnMap (outerMap (FirstSign T v))
+    (firstParentMotion T v) (t,e.symm (e z))) = e z
+  rw [e.symm_apply_apply]
+  rfl
+
+theorem firstMarkReturn_innerChild (t : I) (b : FirstChildren T v) :
+    firstMarkReturn T v (t,firstInnerChild T v b) = firstInnerChild T v b := by
+  let e := firstSpanHomeomorph T v
+  let z := child (outerMap (FirstSign T v)) (firstParentMark T v) b
+  change e (HomotopicParentAttachment.returnMap (outerMap (FirstSign T v))
+    (firstParentMotion T v) (t,e.symm (e z))) = e z
+  rw [e.symm_apply_apply]
+  rfl
+
+theorem firstMarkReturn_fixed_off_collars (t : I) (x : Branch T v 1)
+    (hx : x ∉ firstClosedCollars T v) : firstMarkReturn T v (t,x) = x := by
+  let e := firstSpanHomeomorph T v
+  rw [← e.apply_symm_apply x] at hx ⊢
+  generalize hz : e.symm x = z at hx ⊢
+  induction z using Quot.ind with
+  | mk z =>
+    rcases z with b | p
+    · induction b using Quot.ind with
+      | mk b =>
+        rcases b with a | b
+        · exact False.elim (hx ⟨a,rfl⟩)
+        · exact firstMarkReturn_innerChild T v t b
+    · rw [firstSpanHomeomorph_parent T v p]
+      exact firstMarkReturn_parent T v t p
+
+end Poincare4D.ActualMitosis

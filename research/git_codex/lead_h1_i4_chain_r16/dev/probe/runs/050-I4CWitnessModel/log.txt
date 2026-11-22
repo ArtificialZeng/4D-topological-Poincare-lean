@@ -1,0 +1,160 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:45:75: error: Type mismatch
+  le_of_lt ?m.9
+has type
+  ?m.7 ≤ ?m.8
+but is expected to have type
+  x✝ ∈ witnessD1Cl
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:157:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:166:21: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.equiv_symm_apply`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:170:34: error: linarith failed to find a contradiction
+case h1
+p : Euclidean4
+hphi : 1 ≤ witnessPhi1 p
+hpn_pos : 0 < ‖witnessPhiVec p‖
+hle3 : 3 < ‖p‖
+hge4 : ‖p‖ < 4
+hb_eq : witnessBlend p = ‖p‖ - 3
+hb_pos : 0 < witnessBlend p
+h1b_pos : 0 < 1 - witnessBlend p
+h0 : witnessRawVec p = 0
+hc1 :
+  (1 - witnessBlend p) *
+        (‖(EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]‖⁻¹ *
+          ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]).ofLp
+            1) +
+      witnessBlend p * ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![1, 0]).ofLp 1 =
+    0
+hc0 :
+  (1 - witnessBlend p) *
+        (‖(EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]‖⁻¹ *
+          ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]).ofLp
+            0) +
+      witnessBlend p * ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![1, 0]).ofLp 0 =
+    0
+hmul : (1 - witnessBlend p) * (‖witnessPhiVec p‖⁻¹ * 4) ≠ 0
+a✝ : (1 - witnessBlend p) * (‖witnessPhiVec p‖⁻¹ * 4) * p.ofLp 3 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:176:6: error: linarith failed to find a contradiction
+case neg
+p : Euclidean4
+hphi : 1 ≤ witnessPhi1 p
+hpn_pos : 0 < ‖witnessPhiVec p‖
+hle3 : 3 < ‖p‖
+hge4 : ‖p‖ < 4
+hb_eq : witnessBlend p = ‖p‖ - 3
+hb_pos : 0 < witnessBlend p
+h1b_pos : 0 < 1 - witnessBlend p
+h0 : witnessRawVec p = 0
+hc1 :
+  (1 - witnessBlend p) *
+        (‖(EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]‖⁻¹ *
+          ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]).ofLp
+            1) +
+      witnessBlend p * ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![1, 0]).ofLp 1 =
+    0
+hc0 :
+  (1 - witnessBlend p) *
+        (‖(EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]‖⁻¹ *
+          ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4, 4 * p.ofLp 3]).ofLp
+            0) +
+      witnessBlend p * ((EuclideanSpace.equiv (Fin 2) ℝ).symm ![1, 0]).ofLp 0 =
+    0
+hp3 : p.ofLp 3 = 0
+hsq : ‖p‖ ^ 2 = p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 + p.ofLp 3 ^ 2
+hnorm9 : 9 < ‖p‖ ^ 2
+hrad : 5 < p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4
+hpos :
+  0 < (1 - witnessBlend p) * (‖witnessPhiVec p‖⁻¹ * (p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 - 4)) + witnessBlend p
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:166:54: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_zero, Matrix.head_cons, mul_zero, add_zero, mul_one] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:166:75: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_one, Matrix.head_cons, mul_zero, add_zero, mul_one] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:167:8: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_one, Matrix.cons_val_zero, mul_zero, add_zero, mul_one] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:167:26: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons, add_zero,
+    mul_one] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:167:36: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons, mul_zero,
+    mul_one] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:167:46: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, witnessPhiVec, witnessE0, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    EuclideanSpace.equiv_symm_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons, mul_zero,
+    add_zero] at hc1 hc0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:218:35: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [mem_sphere_zero_iff_norm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:246:53: error: unsolved goals
+s : ↑(sphere 0 1)
+hs_norm : ‖↑s‖ = 1
+hs_sq : (↑s).ofLp 0 ^ 2 + (↑s).ofLp 1 ^ 2 = 1
+hs0_ab : -1 ≤ (↑s).ofLp 0 ∧ (↑s).ofLp 0 ≤ 1
+h4pos : 0 < 4 + 2 * (↑s).ofLp 0
+hsqrt_sq : √(4 + 2 * (↑s).ofLp 0) ^ 2 = 4 + 2 * (↑s).ofLp 0
+hm0 : (meridian4 s).ofLp 0 = √(4 + 2 * (↑s).ofLp 0)
+hm1 : (meridian4 s).ofLp 1 = 0
+hm2 : (meridian4 s).ofLp 2 = 0
+hm3 : (meridian4 s).ofLp 3 = 1 / 2 * (↑s).ofLp 1
+hm0_pos : 0 < (meridian4 s).ofLp 0
+hnorm_lt : ‖meridian4 s‖ < 3
+hphi : witnessPhi1 (meridian4 s) = 4
+hphiVec : witnessPhiVec (meridian4 s) = 2 • ↑s
+hphiVec_norm : ‖witnessPhiVec (meridian4 s)‖ = 2
+hb : witnessBlend (meridian4 s) = 0
+⊢ (‖2 • ↑s‖⁻¹ * 2) • ↑s = ↑s
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessModel.lean:247:84: warning: This simp argument is unused:
+  hphiVec_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [witnessRawVec, hb, sub_zero, one_smul, zero_smul, add_zero, hphiVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4383536 secs=26 run=050-I4CWitnessModel

@@ -1,0 +1,33 @@
+TUBE_MODULE GPLRow3FaceRim OWNED 11
+TUBE_MODULE GPLRow3SeamIsolation OWNED 5
+TUBE_MODULE GPLRow3FaceClip OWNED 7
+TUBE_MODULE GPLRow3ResidentFace OWNED 2
+TUBE_MODULE GPLRow3ResidentChart OWNED 17
+TUBE_MODULE GPLRow3ResidentObstruction OWNED 2
+TUBE_MODULE GPLRow3OutwardTube OWNED 5
+TUBE_USES Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach [Poincare4D.CoreFramedTubeBridge.explicitAttachMap_periodic_coordinates,
+ Poincare4D.BoundaryPeriodicFamily.periodicFamily_interval,
+ Poincare4D.FiniteKinkGeneratorTubes.actualMap_local]
+TUBE_USES Poincare4D.Thm51Rows34.row3Rim_exists_resident [Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach,
+ Poincare4D.Thm51Rows34.row3Rim_not_blockOutside,
+ Poincare4D.Thm51Rows34.row3Block_resident,
+ Poincare4D.Thm51Rows34.row3FaceBand_in_strip,
+ Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.adjacent_block_equal_iff]
+TUBE_USES Poincare4D.Thm51Rows34.row3ResidentChart [Poincare4D.Thm51Rows34.row3InwardStrip_embedding,
+ Topology.IsEmbedding.toHomeomorph]
+TUBE_USES Poincare4D.Thm51Rows34.row3Torus_exists_no_open_chart [Poincare4D.Thm51Rows34.row3Rim_exists_resident,
+ Poincare4D.Thm51Rows34.row3ResidentChart,
+ Poincare4D.Thm51Rows34.row3InwardStrip_torus_read,
+ DifferentialGeometry.Topology.invariance_of_domain_isOpen_image_of_finrank_eq]
+TUBE_USES Poincare4D.Thm51Rows34.row3CollaredTube_extension_impossible [Poincare4D.Thm51Rows34.row3Rim_exists_resident,
+ Poincare4D.Thm51Rows34.row3Rim_no_extension_of_resident]
+TUBE_USES Poincare4D.Thm51Rows34.row3CollaredNormalTube_isEmpty [Poincare4D.Thm51Rows34.row3Torus_exists_no_open_chart,
+ Poincare4D.Thm51Rows34.CompressionNormalTube.in_source,
+ Poincare4D.Thm51Rows34.CompressionNormalTube.torus_read]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach [propext, Classical.choice, Quot.sound]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3Rim_exists_resident [propext, Classical.choice, Quot.sound]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3ResidentChart [propext, Classical.choice, Quot.sound]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3Torus_exists_no_open_chart [propext, Classical.choice, Quot.sound]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3CollaredTube_extension_impossible [propext, Classical.choice, Quot.sound]
+TUBE_STD3 Poincare4D.Thm51Rows34.row3CollaredNormalTube_isEmpty [propext, Classical.choice, Quot.sound]
+GPL_ROW3_OUTWARD_PASS OWNED 49 CLOSURE 81680 AXIOMS [propext, Quot.sound, Classical.choice]

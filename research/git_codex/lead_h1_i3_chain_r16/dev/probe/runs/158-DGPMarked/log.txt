@@ -1,0 +1,133 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:24:67: warning: This simp argument is unused:
+  I3C.complexDisk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:44:5: error(lean.unknownIdentifier): Unknown identifier `hasMFDerivAt_subtype_val`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:47:4: error(lean.unknownIdentifier): Unknown identifier `mfderiv_subtype_val`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:41:54: error: unsolved goals
+E H M : Type
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+f : ℂ → M
+r : ℝ
+hr : 0 < r
+hr₁ : r < 1
+z : ↥puncturedComplex
+hz : z ∈ puncturedShell r
+hf : MDiffAt[shell ℂ r] f ↑z
+hU : UniqueMDiffAt[puncturedShell r] z
+hV : MDiffAt Subtype.val z
+h : mfderiv[puncturedShell r] (f ∘ Subtype.val) z = mfderiv[shell ℂ r] f ↑z ∘SL mfderiv% Subtype.val z
+⊢ mfderiv[puncturedShell r] (f ∘ Subtype.val) z = mfderiv[shell ℂ r] f ↑z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:68:24: error: Application type mismatch: The argument
+  hP hz
+has type
+  z ∈ e.target
+but is expected to have type
+  ?m.395 ∈ puncturedComplex
+in the application
+  openSubtypePartialDiffeomorph_symm_apply 𝓘(ℝ, ℂ) puncturedComplex (Nonempty.intro ⟨1, one_ne_zero⟩) (hP hz)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:81:24: error: Application type mismatch: The argument
+  hP hz
+has type
+  z ∈ e.target
+but is expected to have type
+  ?m.693 ∈ puncturedComplex
+in the application
+  openSubtypePartialDiffeomorph_symm_apply 𝓘(ℝ, ℂ) puncturedComplex (Nonempty.intro ⟨1, one_ne_zero⟩) (hP hz)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:85:39: error: Type mismatch
+  diskTotal_val F z
+has type
+  diskTotal F ↑z = F z
+but is expected to have type
+  F z = (closedBall 0 1).domRestrict f z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:87:10: error: invalid `▸` notation, expected result type of cast is 
+  f z ∈ band R m b
+however, the equality 
+  Eq.symm (diskTotal_val F ⟨z, hz⟩)
+of type 
+  F ⟨z, hz⟩ = diskTotal F ↑⟨z, hz⟩
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:101:35: error: Application type mismatch: The argument
+  hP hx
+has type
+  x ∈ e.target
+but is expected to have type
+  x ∈ puncturedComplex
+in the application
+  ⟨x, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:109:35: error: Application type mismatch: The argument
+  hP hx
+has type
+  x ∈ e.target
+but is expected to have type
+  x ∈ puncturedComplex
+in the application
+  ⟨x, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPMarked.lean:122:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((N.ρ ∘ M.read) z) (((N.ρ ∘ f) ∘ Subtype.val) z)) ∘SL
+    mfderiv[puncturedShell M.r] (N.ρ ∘ M.read) z
+in the target expression
+  mfderiv[puncturedShell M.r] (N.ρ ∘ M.read) z = 0
+
+case refine_6
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+p q : ↑(W U)
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+E : FullLowerEmbedding D
+K : FullUpperEmbedding T
+M : OriginalMarkedAnnulus E K
+hM : I3C.AdmittedCollar M
+v : ℝ
+hv : M.r < v
+hv₁ : v < 1
+F : C(ClosedDisk, ↑(W U))
+hF : ∀ (z : ClosedDisk), F z ∈ band R m b
+hI : ∀ (z : ClosedDisk), diskRadius z < 1 → F z ∈ interiorStratum U
+hEq : ∀ (z : ClosedDisk) (hz : v ≤ diskRadius z), F z = M.collar (diskInAnnulus z ⋯)
+f : ℂ → ↑(W U) := ⋯
+hv₀ : 0 < v
+e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ↥puncturedComplex ℂ ∞ := ⋯
+hP : ∀ {z : ℂ}, z ∈ shell ℂ v → z ∈ e.target
+hES : ∀ {z : ℂ}, z ∈ shell ℂ v → ↑e.symm.toPartialEquiv z ∈ puncturedShell v
+hfEq : ∀ z ∈ puncturedShell v, f ↑z = M.read z
+hSmall :
+  ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ M.read (puncturedShell v) ∧
+    ∀ z ∈ puncturedShell v, Injective ⇑(mfderiv[puncturedShell v] M.read z)
+hfSmooth : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (shell ℂ v)
+x : ℂ
+hx : x ∈ shell ℂ v
+hρ : N.ρ (f x) = N.c
+z : ↥puncturedComplex := ⋯
+hz : z ∈ puncturedShell v
+hs : EqOn ((N.ρ ∘ f) ∘ Subtype.val) (N.ρ ∘ M.read) (puncturedShell v)
+hD :
+  ↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((N.ρ ∘ M.read) z) (((N.ρ ∘ f) ∘ Subtype.val) z)) ∘SL
+      mfderiv[puncturedShell M.r] (N.ρ ∘ M.read) z =
+    mfderiv[shell ℂ v] (N.ρ ∘ f) ↑z
+hsub : puncturedShell v ⊆ puncturedShell M.r
+hDiff : MDiffAt[puncturedShell M.r] (N.ρ ∘ M.read) z
+he : mfderiv[puncturedShell M.r] (N.ρ ∘ M.read) z ≠ 0
+h : fderivWithin ℝ (N.ρ ∘ f) (shell ℂ v) x = 0
+⊢ mfderiv[puncturedShell M.r] (N.ρ ∘ M.read) z = 0
+
+exit=1 killed=None peak_rss_kb=4335248 secs=16 run=158-DGPMarked

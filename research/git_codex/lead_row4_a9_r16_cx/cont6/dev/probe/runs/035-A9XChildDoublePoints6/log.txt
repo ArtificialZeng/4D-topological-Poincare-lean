@@ -1,0 +1,88 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:32:4: error: Type mismatch: After simplification, term
+  congrArg Prod.snd he
+ has type
+  @Eq KinkyPlumbing.Plane ((KinkyPlumbing.planeTwist s) ↑u)
+    (if false = true then (0, (KinkyPlumbing.planeTwist s) ↑v) else (↑v, 0)).2
+but is expected to have type
+  @Eq KinkyPlumbing.Plane ((KinkyPlumbing.planeTwist s) ↑u) 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:29:15: warning: This simp argument is unused:
+  Bool.true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_false, ite_true, KinkyPlumbing.signedSwap_apply, map_zero] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:29:34: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_eq_false, ite_true, KinkyPlumbing.signedSwap_apply, map_zero] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:64:2: error: unsolved goals
+case false
+n : ℕ
+sign : Fin n → Bool
+x y : ↑(FiniteKinkCore.SourceDisk n)
+a : Label n
+hx : dist (↑x) (FiniteKinkPorts.center a) < portRadius
+hy : y ∈ FiniteKinkCore.outerPiece n
+X : ↑(FiniteKinkCore.holePiece a) := ⟨x, ⋯⟩
+Y : ↑(FiniteKinkCore.outerPiece n) := ⟨y, hy⟩
+u : ↑SmallDisk := strictHole a x hx
+q : GlobalSelfPlumbing.LocalPatch (sign a.1) := GlobalPlumbingCore.localAxis (sign a.1) a.2 u
+h : ‖↑u‖ < portRadius
+hn : ‖0‖ < portRadius
+⊢ ‖↑u‖ < 4⁻¹
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:67:2: error: unsolved goals
+case true
+n : ℕ
+sign : Fin n → Bool
+x y : ↑(FiniteKinkCore.SourceDisk n)
+a : Label n
+hx : dist (↑x) (FiniteKinkPorts.center a) < portRadius
+hy : y ∈ FiniteKinkCore.outerPiece n
+X : ↑(FiniteKinkCore.holePiece a) := ⟨x, ⋯⟩
+Y : ↑(FiniteKinkCore.outerPiece n) := ⟨y, hy⟩
+u : ↑SmallDisk := strictHole a x hx
+q : GlobalSelfPlumbing.LocalPatch (sign a.1) := GlobalPlumbingCore.localAxis (sign a.1) a.2 u
+h : ‖↑u‖ < portRadius
+hn : ‖0‖ < portRadius
+⊢ ‖↑u‖ < 4⁻¹
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:66:55: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:66:57: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:69:55: warning: This simp argument is unused:
+  ThreeStageSmoothAtlas.norm_planeTwist
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, h, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:69:93: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, ThreeStageSmoothAtlas.norm_planeTwist, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XChildDoublePoints6.lean:69:95: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.signedSwap_apply, ThreeStageSmoothAtlas.norm_planeTwist, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4524224 secs=59 run=035-A9XChildDoublePoints6

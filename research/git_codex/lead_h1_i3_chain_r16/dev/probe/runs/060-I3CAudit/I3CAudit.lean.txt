@@ -1,0 +1,159 @@
+import I3CBatchRefine
+import I3COpenPath
+import I3CMixedObstruction
+import H1I2Status
+import Lean
+
+open Set Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+
+namespace Poincare4D.H1.Handle.I3C
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+
+example (R : OriginalRealization U) :
+    i3GeometryW R = improvementGeometry R 2 (seqProg (stepW i3Allowed)) := rfl
+
+example (R : OriginalRealization U) :
+    FinitePresentationLeaf R → MarkedAnnulusLeaf U → MarkedSurfaceLeaf U →
+      InteriorSiteLeaf U → ExchangeRoutingLeaf R → InteriorTwoBatchEffectLeaf U →
+      i3GeometryW R := i3GeometryW_of_leaves R
+
+example (R : OriginalRealization U) :
+    FinitePresentationLeaf R → MarkedAnnulusLeaf U → MarkedRelativeGeneralPosition U →
+      AdmittedInteriorGeneralPosition U → AdmittedExchangeRoutingLeaf R →
+      InteriorTwoBatchEffectLeaf U → i3GeometryW R := i3GeometryW_of_admitted_leaves R
+
+example (R : OriginalRealization U) :
+    FinitePresentationLeaf R → MarkedRelativeGeneralPosition U →
+      AdmittedInteriorGeneralPosition U → AdmittedExchangeRoutingLeaf R →
+      InteriorCorePathLiftLeaf U → i3GeometryW R := i3GeometryW_of_core_and_geometry_leaves R
+
+example (R : OriginalRealization U) :
+    i2GeometryW R → i3GeometryW R → i4GeometryWR21 R → i5GeometryW R →
+      stagesMeetFrontier R → ∀ k < 5, H1.improveTarget R k :=
+  H1I2.improveTargets_of_geometry R
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let owners : Array (Name × Name) := #[
+    (``i3GeometryW, `H1HandleTargetR2),
+    (``HandleSiteR2, `H1HandleTargetR2),
+    (``I3DiskSource.finite_original_side_disks_in_band, `H1I3DiskSource),
+    (``H1I2.improveTargets_of_geometry, `H1I2Status),
+    (``i3GeometryW_of_leaves, `I3CReduction),
+    (``i3GeometryW_of_admitted_leaves, `I3CAdmitted),
+    (``markedSurface_of_relativeGeneralPosition, `I3CGeometry),
+    (``admittedInteriorSite_of_generalPosition, `I3CAdmitted),
+    (``mixed_handleSiteR2_impossible, `I3CMixedObstruction),
+    (``markedStripLeaf_holds, `I3CStrip),
+    (``markedAnnulusLeaf_holds, `I3CStrip),
+    (``I3MarkedAmbient.original_marked_ambient_extension, `I3CAmbientField),
+    (``I3MarkedAmbient.original_marked_product_extension, `I3CDoubleField),
+    (``interior_two_preserves_invUpTo_two, `I3CComponents),
+    (``interiorTwoBatchEffect_of_corePathLift, `I3CCoreHomotopy),
+    (``pathLift_star_open_cover, `I3COpenPath)]
+  for (n, m) in owners do
+    let some i := env.getModuleIdxFor? n | throwError "Declaration has no owner: {n}"
+    unless env.header.moduleNames[i.toNat]! == m do
+      throwError "Unexpected owner for {n}"
+  let arcs : Array (Name × Array Name) := #[
+    (``i3GeometryW_of_leaves, #[``i3GeometryW_of_terminalRouting]),
+    (``i3GeometryW_of_terminalRouting, #[``originalDisks_in_band, ``terminal_step]),
+    (``originalDisks_in_band, #[``I3DiskSource.finite_original_side_disks_in_band]),
+    (``terminal_step, #[``coreUnion_subset_result, ``invUpTo_three_of_lift]),
+    (``markedSurface_of_relativeGeneralPosition,
+      #[``I3AttachingAnnulus.OriginalMarkedAnnulus.fill_original_marked_disk]),
+    (``admittedInteriorSite_of_generalPosition, #[``interiorSite_of_disk_data]),
+    (``mixed_handleSiteR2_impossible, #[``smooth_core_tangent_to_physical_side]),
+    (``markedStripLeaf_holds, #[``I3RelativeNormal.original_marked_normal_field,
+      ``doubleFlowRead_of_marked_field, ``DoubleFlowRead.markedStrip]),
+    (``doubleFlowRead_of_marked_field, #[``I3MarkedAmbient.original_marked_product_extension,
+      ``I3MarkedAmbient.uniform_short_height]),
+    (``interiorTwoBatchEffect_of_corePathLift, #[``interior_two_preserves_invUpTo_two,
+      ``batchPathLift_of_corePathLift])]
+  for (n, deps) in arcs do
+    let some v := (env.find? n).bind (·.value? (allowOpaque := true))
+      | throwError "Missing proof body for {n}"
+    for d in deps do
+      unless v.getUsedConstants.contains d do
+        throwError "Missing proof dependency {n} → {d}"
+
+  let mut roots : Array Name := #[]
+  for m in #[`I3CStatements, `I3CReduction, `I3CGeometry, `I3CMixedObstruction, `I3CAdmitted,
+    `I3CChartVectors, `I3CParameterIFT, `I3CLocalAmbientExtension, `I3CFieldGluing,
+    `I3CAmbientField, `I3CDoubleField, `I3CShortHeight, `I3CCapLift, `I3CDoubleFlow,
+    `I3CFlowRank, `I3CStrip, `I3CComponents, `I3CCoreHomotopy, `I3CBatchRefine, `I3COpenPath] do
+    let some i := env.getModuleIdx? m | throwError "Missing owned module {m}"
+    let some data := env.header.moduleData[i.toNat]? | throwError "Missing module data for {m}"
+    unless !data.constNames.isEmpty do throwError "Empty module {m}"
+    for n in data.constNames do
+      let some c := env.find? n | throwError "Missing owned declaration {n}"
+      unless (env.getModuleIdxFor? n).map ModuleIdx.toNat == some i.toNat do
+        throwError "Unowned declaration {n} in {m}"
+      if c.isAxiom || c.isUnsafe || c.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Rejected owned declaration {n}"
+      roots := roots.push n
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let runtime := #[
+    (`Lean.Name.anonymous,`Lean.Name.anonymous._override),
+    (`Lean.Name.str,`Lean.Name.str._override),
+    (`Lean.Name.num,`Lean.Name.num._override),
+    (`Nat.repr,`Nat.reprFast),
+    (`List.attachWith, Name.str (Name.str (Name.num `_private.Init.Data.List.Attach 0) "List") "attachWithImpl"),
+    (`Array.foldlM,`Array.foldlMUnsafe)]
+  let mut overrides : Array (Name × Name) := #[]
+  let mut seen : Std.HashSet Name := {}
+  let mut axioms : Std.HashSet Name := {}
+  let mut pending := roots
+  while !pending.isEmpty do
+    let n := pending.back!
+    pending := pending.pop
+    unless seen.contains n do
+      seen := seen.insert n
+      let some c := env.find? n | throwError "Unresolved closure declaration {n}"
+      if c.isUnsafe || c.isPartial then throwError "Rejected closure declaration {n}"
+      if let some impl := Lean.Compiler.getImplementedBy? env n then
+        let some i := env.getModuleIdxFor? n | throwError "Unowned implementation {n}"
+        unless runtime.contains (n, impl) && env.header.moduleNames[i.toNat]!.toString.startsWith "Init." do
+          throwError "Unexpected implementation override {n} → {impl}"
+        overrides := overrides.push (n, impl)
+      if c.isAxiom then
+        unless allowed.contains n do throwError "Nonstandard axiom {n}"
+        axioms := axioms.insert n
+      let values := match c with
+        | .thmInfo info => #[info.value]
+        | .defnInfo info => #[info.value]
+        | .opaqueInfo info => #[info.value]
+        | .recInfo info => info.rules.toArray.map RecursorRule.rhs
+        | _ => #[]
+      let structural := match c with
+        | .inductInfo info => info.all ++ info.ctors
+        | .ctorInfo info => [info.induct]
+        | .recInfo info => info.all ++ info.rules.map RecursorRule.ctor
+        | _ => []
+      for d in structural do
+        unless seen.contains d do pending := pending.push d
+      for e in values.push c.type do
+        for d in e.getUsedConstants do
+          unless seen.contains d do pending := pending.push d
+  for (n, impl) in overrides do
+    if seen.contains impl then throwError "Runtime override {impl} in proof closure of {n}"
+  unless allowed.all axioms.contains do throwError "Unexpected axiom set {axioms.toList}"
+  logInfo m!"I3C audit passed; owned={roots.size} closure={seen.size} axioms={axioms.toList}"
+
+#print axioms mixed_handleSiteR2_impossible
+#print axioms markedSurface_of_relativeGeneralPosition
+#print axioms admittedInteriorSite_of_generalPosition
+#print axioms i3GeometryW_of_leaves
+#print axioms i3GeometryW_of_admitted_leaves
+#print axioms markedAnnulusLeaf_holds
+#print axioms i3GeometryW_of_core_and_geometry_leaves
+
+end Poincare4D.H1.Handle.I3C

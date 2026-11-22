@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:77:35: error: Application type mismatch: The argument
+  P
+has type
+  Type
+but is expected to have type
+  (?m.68 ⊕ ?m.69) × ?m.70
+in the application
+  Homeomorph.sumProdDistrib P
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:81:43: error: Function expected at
+  Homeomorph.sumProdDistrib ?m.169
+but this term has type
+  ?m.162 × ?m.164 ⊕ ?m.163 × ?m.164
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:114:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  collarTop U w δ₁ h₁ z'
+in the target expression
+  ↑(↑(collarBottom U w δ₀ h₀ z)).2 < 1 / 2
+
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : P × ↑(Icc 0 w)
+z' : ↥U × ↑(Icc 0 w)
+h : collarTop U w δ₁ h₁ z' = collarBottom U w δ₀ h₀ z
+hlt : ↑(↑(collarBottom U w δ₀ h₀ z)).2 < 1 / 2
+hgt : 1 / 2 < ↑(↑(collarTop U w δ₁ h₁ z')).2
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:162:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inr u, a)
+in the target expression
+  1 / 2 < ↑(↑(collarTop U w δ₁ h₁ (u, a))).2
+
+case inr
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+w : ℝ
+δ₀ : P → ℝ
+δ₁ : ↥U → ℝ
+h₀ : ∀ (p : P), 0 < δ₀ p ∧ w * δ₀ p < 1 / 2
+h₁ : ∀ (u : ↥U), 0 < δ₁ u ∧ w * δ₁ u < 1 / 2
+z : ↑(range (collarFun U w δ₀ δ₁ h₀ h₁))
+ht : ↑(↑↑z).2 < 1 / 2
+a : ↑(Icc 0 w)
+u : ↥U
+hm : collarFun U w δ₀ δ₁ h₀ h₁ (Sum.inr u, a) = ↑z
+hgt : 1 / 2 < ↑(↑(collarTop U w δ₁ h₁ (u, a))).2
+⊢ ↑(↑↑z).2 / δ₀ (↑↑z).1 ∈ Icc 0 w
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:173:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GSimpleCollar.lean:201:8: warning: declaration uses `sorry`
+
+exit=1 killed=None peak_rss_kb=4260240 secs=10 run=007-A2GSimpleCollar

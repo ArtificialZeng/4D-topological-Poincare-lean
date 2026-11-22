@@ -1,0 +1,146 @@
+import I4SRelativeCounter
+import I4SDiskClass
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Metric Topology
+open scoped unitInterval
+namespace Poincare4D.H1.Handle.I4S
+open Poincare4D.H1.Handle.I4C
+open DifferentialGeometry.Topology
+
+abbrev TestCylinder := TestCircle × ℝ
+def testSide : Set TestCylinder := {w | w.2 = 0}
+def testFront : Set TestCylinder := {w | w.2 = dist w.1 archEPlus}
+def testMinusBoundary : Set TestCylinder := testFront ∪ testSide
+
+def testFrontInMinus : C(testFront,testMinusBoundary) :=
+  ⟨fun w => ⟨w.val,Or.inl w.property⟩,continuous_subtype_val.subtype_mk _⟩
+
+private def upperRead : C(TestCircle, TestCylinder) :=
+  ⟨fun x => (x,dist x archEPlus), continuous_id.prodMk (continuous_id.dist continuous_const)⟩
+
+private def upperMinus : C(TestCircle,testMinusBoundary) :=
+  ⟨fun x => ⟨upperRead x,Or.inl rfl⟩,upperRead.continuous.subtype_mk _⟩
+
+private def lowerMinus : C(TestCircle,testMinusBoundary) :=
+  ⟨fun x => ⟨zeroSlice x,Or.inr rfl⟩,zeroSlice.continuous.subtype_mk _⟩
+
+private theorem upper_homotopic_lower : upperRead.Homotopic (zeroSlice (A := TestCircle)) := by
+  refine ⟨{
+    toFun := fun z => (z.2,(1-z.1.val) * dist z.2 archEPlus)
+    continuous_toFun := continuous_snd.prodMk
+      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+        (continuous_snd.dist continuous_const))
+    map_zero_left := fun z => by simp [upperRead]
+    map_one_left := fun z => by simp [zeroSlice] }⟩
+
+/-- In the model the corner is one point. This is stronger than injectivity
+of its connected components into those of the frontier. -/
+theorem model_frontier_side_is_singleton :
+    testFront ∩ testSide = {((archEPlus : TestCircle),0)} := by
+  ext w
+  constructor
+  · rintro ⟨hF,hS⟩
+    change w.2 = dist w.1 archEPlus at hF
+    change w.2 = 0 at hS
+    apply mem_singleton_iff.mpr
+    exact Prod.ext (dist_eq_zero.mp (hF.symm.trans hS)) hS
+  · rintro hw
+    rcases mem_singleton_iff.mp hw with rfl
+    exact ⟨by simp [testFront],rfl⟩
+
+/-- Read the side circle and collapse the frontier circle in the relative
+boundary. At their unique common point the two formulas agree. -/
+private def sideRead : C(testMinusBoundary,TestCircle) := by
+  let S : Set testMinusBoundary := Subtype.val ⁻¹' testSide
+  let F : Set testMinusBoundary := Subtype.val ⁻¹' testFront
+  let f : testMinusBoundary → TestCircle := fun w => if w ∈ S then w.val.1 else archEPlus
+  have hS : IsClosed S := (isClosed_eq continuous_snd continuous_const).preimage continuous_subtype_val
+  have hF : IsClosed F := (isClosed_eq continuous_snd (continuous_fst.dist continuous_const)).preimage continuous_subtype_val
+  have hSide (w : testMinusBoundary) (hw : w ∈ S) : f w = w.val.1 := if_pos hw
+  have hFront (w : testMinusBoundary) (hw : w ∈ F) : f w = archEPlus := by
+    by_cases hs : w ∈ S
+    · rw [hSide w hs]
+      have h := (mem_singleton_iff.mp (model_frontier_side_is_singleton ▸ ⟨hw,hs⟩))
+      exact congrArg Prod.fst h
+    · exact if_neg hs
+  have hCover : S ∪ F = univ := eq_univ_of_forall fun w => w.property.symm
+  refine ⟨f,continuousOn_univ.mp ?_⟩
+  rw [← hCover]
+  exact ContinuousOn.union_of_isClosed
+    ((continuous_fst.comp continuous_subtype_val).continuousOn.congr hSide)
+    (continuousOn_const.congr hFront) hS hF
+
+private theorem sideRead_upper : sideRead.comp upperMinus = ContinuousMap.const _ archEPlus := by
+  apply ContinuousMap.ext
+  intro x
+  change (if (upperRead x).2 = 0 then (upperRead x).1 else archEPlus) = archEPlus
+  split_ifs with h
+  · exact dist_eq_zero.mp h
+  · rfl
+
+private theorem sideRead_lower : sideRead.comp lowerMinus = ContinuousMap.id _ := by
+  apply ContinuousMap.ext
+  intro x
+  exact if_pos rfl
+
+private theorem sideRead_front : sideRead.comp testFrontInMinus = ContinuousMap.const _ archEPlus := by
+  apply ContinuousMap.ext
+  intro x
+  change (if x.val.2 = 0 then x.val.1 else archEPlus) = archEPlus
+  split_ifs with h
+  · exact dist_eq_zero.mp (x.property.symm.trans h)
+  · rfl
+
+/-- A nonzero relative class whose boundary cannot come from the entire
+frontier circle. This is an obstruction to absolute frontier disks even
+with the side relative π₁ property of the cylinder. -/
+theorem model_relative_class_has_no_frontier_boundary :
+    ∃ α : integralRelativeHomology 2 testMinusBoundary, α ≠ 0 ∧
+      ∀ c : integralSingularHomology 1 testFront,
+        integralRelativeConnecting 1 testMinusBoundary α ≠
+          integralSingularHomologyMap 1 testFrontInMinus c := by
+  let i : C(testMinusBoundary,TestCylinder) := singularSubspaceInclusion testMinusBoundary
+  obtain ⟨c,hc⟩ := exists_nonzero_h1_circle
+  let z := integralSingularHomologyMap 1 upperMinus c -
+    integralSingularHomologyMap 1 lowerMinus c
+  have hz : integralSingularHomologyMap 1 i z = 0 := by
+    unfold z
+    rw [map_sub]
+    have hU := LinearMap.congr_fun (integralSingularHomologyMap_comp 1 i upperMinus) c
+    have hL := LinearMap.congr_fun (integralSingularHomologyMap_comp 1 i lowerMinus) c
+    simp only [LinearMap.comp_apply] at hU hL
+    rw [← hU,← hL]
+    change integralSingularHomologyMap 1 upperRead c -
+      integralSingularHomologyMap 1 (zeroSlice (A := TestCircle)) c = 0
+    rw [integralSingularHomologyMap_homotopic 1 upper_homotopic_lower,sub_self]
+  obtain ⟨α,hα⟩ := (integralRelative_exact_subspace 1 testMinusBoundary z).mp hz
+  let pr := integralSingularHomologyMap 1 sideRead
+  have hpr : pr z = -c := by
+    unfold z pr
+    rw [map_sub]
+    have hU := LinearMap.congr_fun (integralSingularHomologyMap_comp 1 sideRead upperMinus) c
+    have hL := LinearMap.congr_fun (integralSingularHomologyMap_comp 1 sideRead lowerMinus) c
+    simp only [LinearMap.comp_apply] at hU hL
+    rw [← hU,← hL,sideRead_upper,sideRead_lower,
+      integralSingularHomologyMap_const 1 (by decide),integralSingularHomologyMap_id]
+    simp
+  refine ⟨α,?_ ,?_⟩
+  · intro h0
+    have hz0 : z = 0 := by simpa only [h0,map_zero] using hα.symm
+    have hn : -c = 0 := by simpa only [hz0,map_zero] using hpr.symm
+    exact hc (neg_eq_zero.mp hn)
+  · intro v hv
+    have he : pr (integralSingularHomologyMap 1 testFrontInMinus v) = 0 := by
+      have hh := LinearMap.congr_fun
+        (integralSingularHomologyMap_comp 1 sideRead testFrontInMinus) v
+      simp only [LinearMap.comp_apply] at hh
+      unfold pr
+      rw [← hh, sideRead_front, integralSingularHomologyMap_const 1 (by decide)]
+      rfl
+    rw [← hα, ← hv, hα, hpr] at he
+    exact hc (neg_eq_zero.mp he)
+
+end Poincare4D.H1.Handle.I4S

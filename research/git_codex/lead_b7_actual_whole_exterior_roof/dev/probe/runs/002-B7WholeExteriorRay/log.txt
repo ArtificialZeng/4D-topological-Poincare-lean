@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/source/B7WholeExteriorRay.lean:20:33: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualPositiveRayOpenProof.PositiveTime`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/source/B7WholeExteriorRay.lean:49:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.338 = ?m.338
+with the goal
+  ((p, u).1, scaledTime d hp hl (p, u)) = (p, t)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.338.2 = ?m.338.2 → ?m.338 = ?m.338
+
+case mpr
+A X : Type
+inst✝¹ : TopologicalSpace A
+inst✝ : TopologicalSpace X
+f : C(A, X)
+d : C(A, ℝ)
+hp : ∀ (a : A), 0 < d a
+hl : ∀ (a : A), d a ≤ 1
+p : A
+t : ↑unitInterval
+ht : 0 < ↑t
+ht₀ : t ≠ 0
+h : ↑t ≤ d p
+u : ↑unitInterval := ⋯
+⊢ ((p, u).1, scaledTime d hp hl (p, u)) = (p, t)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/source/B7WholeExteriorRay.lean:104:30: error(lean.unknownIdentifier): Unknown identifier `PositiveTime`
+
+Note: It is not possible to treat `PositiveTime` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/source/B7WholeExteriorRay.lean:108:35: error(lean.unknownIdentifier): Unknown identifier `unitTime`
+
+exit=1 killed=None peak_rss_kb=4448512 secs=46 run=002-B7WholeExteriorRay

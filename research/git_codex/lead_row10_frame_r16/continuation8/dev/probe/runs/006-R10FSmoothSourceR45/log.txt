@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:175:17: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.congr_fun`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:192:6: error: 'change' tactic failed, pattern
+  ⇑A.move '' ⇑S.intoTower '' range S.defining.closedAttaching = range ⇑(rootMark Q 5)
+is not definitionally equal to target
+  ⇑(m.comp S.intoTower) '' range S.defining.closedAttaching = range ⇑(rootMark Q 5)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:201:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.move (S.intoTower x)
+in the target expression
+  (m.comp S.intoTower) x ∈ range ⇑(rootMark Q 5)
+
+case mp
+Q : LevelTree
+hQ : NoTerminalVertices Q
+P : PlacementFamilyLeaf
+E : RelativeEngulfingLeaf P
+A : CollarAlignmentR45 Q hQ
+S : R41.SourcePlacement (sourceHost Q hQ)
+this✝ : ChartedSpace H4 ↑(Stage Q 5) := (sourceHost Q hQ).smoothStage.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 5) := (sourceHost Q hQ).smoothStage.manifold
+m : C(↑(Stage Q 5), ↑(Stage Q 5)) := { toFun := ⇑A.move, continuous_toFun := ⋯ }
+hroot_bdry : range ⇑(rootMark Q 5) ⊆ physicalBoundary Q 5
+hm_bdry : ∀ (y : ↑(Stage Q 5)), A.move y ∈ physicalBoundary Q 5 ↔ y ∈ physicalBoundary Q 5
+hm_inj : ∀ (y : ↑(Stage Q 5)), Injective ⇑(mfderiv% ⇑A.move y)
+hm_sm_comp :
+  ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : ChartedSpace H4 X] {g : X → ↑(Stage Q 5)},
+    SmoothEmbedding4 g → SmoothEmbedding4 (⇑A.move ∘ g)
+x : S.defining.K
+hb : (m.comp S.intoTower) x ∈ physicalBoundary Q 5
+hxb : S.intoTower x ∈ physicalBoundary Q 5
+hxr : S.intoTower x ∈ range ⇑(rootMark Q 5)
+⊢ (m.comp S.intoTower) x ∈ range ⇑(rootMark Q 5)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:207:6: error: 'change' tactic failed, pattern
+  frontier (⇑A.move '' range ⇑S.intoTower) = ⇑A.move '' ⇑S.intoTower '' S.defining.positiveFrontier
+is not definitionally equal to target
+  frontier (range ⇑(m.comp S.intoTower)) = ⇑(m.comp S.intoTower) '' S.defining.positiveFrontier
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:210:6: error: 'change' tactic failed, pattern
+  ⇑A.move '' ⇑S.intoTower '' ?m.1448 = ?m.1450
+is not definitionally equal to target
+  ⇑(m.comp S.intoTower) ''
+      ⇑S.defining.q '' (fun x => ↑((S.defining.finiteModel 5) x)) '' lowerSpine S.defining.spines ⟨↑j, ⋯⟩ =
+    lowerSpine (sourceHost Q hQ).spines ⟨↑j, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/source/R10FSmoothSourceR45.lean:242:3: error: Application type mismatch: The argument
+  transportSourcePlacement J.align S₀
+has type
+  R41.SourcePlacement (sourceHost Q hQ)
+but is expected to have type
+  SourcePlacementR4 (R4NonVacuity.actualGeometricTower5 Q hQ)
+in the application
+  SourceChoice.mk (transportSourcePlacement J.align S₀)
+
+exit=1 killed=None peak_rss_kb=4866384 secs=10 run=006-R10FSmoothSourceR45

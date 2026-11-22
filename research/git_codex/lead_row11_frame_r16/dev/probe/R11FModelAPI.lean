@@ -1,0 +1,24 @@
+import R11FLeaves
+import MarkedDiskGeometry
+open Set Topology Metric
+#check exists_homeomorph_image_interior_closure_frontier_eq_unitBall
+#check Complex.imCLM
+#check Complex.equivRealProdCLM
+#check Complex.sq_norm
+#check Complex.normSq_apply
+#check Complex.norm_real
+#check Complex.norm_mul
+#check Complex.norm_I
+#check Homeomorph.preimage_interior
+#check interior_closedBall
+#check interior_Ici
+#check interior_prod_eq
+#check convex_halfSpace_ge
+#check convex_closedBall
+#check Homeomorph.prodCongr
+#check Homeomorph.toOpenPartialHomeomorph
+#check ContinuousLinearEquiv.unitsSMul
+#check ContinuousLinearEquiv.smulOfNeZero
+#check isOpen_lt
+#check IsOpen.mem_interior
+#check IsClosed.isCompact_of_isBounded

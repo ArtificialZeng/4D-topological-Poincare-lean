@@ -1,0 +1,92 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:104:41: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:106:75: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+a✝ : diskDelta T hT * (4 * (↑n + 2) ^ 2) < diskDelta T hT * 16
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:128:4: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+hρle : diskRad T hT n ≤ diskDelta T hT / 16
+hcle : diskDelta T hT / (↑n + 2) ≤ diskDelta T hT / 2
+hcpos : 0 < diskDelta T hT / (↑n + 2)
+hcnorm :
+  ‖diskCenter T hT n‖ = (betaCut T hT + FiniteKinkPorts.outerRadius (rootKinks T)) / 2 + diskDelta T hT / (↑n + 2)
+hlo : ‖diskCenter T hT n‖ - ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ ≤ ‖(rawChartCC T hT n v).1‖
+hhi : ‖(rawChartCC T hT n v).1‖ ≤ ‖diskCenter T hT n‖ + ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖
+hlt : diskRad T hT n * ‖(e4ToCC ↑(squashE4 v)).2‖ < diskRad T hT n * 1
+a✝ : normalRadius ≤ diskRad T hT n * ‖(e4ToCC ↑(squashE4 v)).2‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:262:91: error: don't know how to synthesize implicit argument `b`
+  @Eq.symm (definingData T hT).K (↑((actualRetainedHomeomorph (definingData T hT) (diskChartRet._proof_3 T hT)) z))
+    (↑({
+          toFun := fun x =>
+            (actualRetainedHomeomorph (definingData T hT) rfl)
+              ⟨((↑x).1, ⟨↑(↑x).2, ball_subset_closedBall (↑x).2.property⟩), fun a =>
+                Or.casesOn a (fun hrim => LT.lt.ne (mem_ball_zero_iff.mp (↑x).2.property) hrim) fun hlim =>
+                  (cut₀_spec T hT).right.right ((↑x).1, ⟨↑(↑x).2, ball_subset_closedBall (↑x).2.property⟩)
+                    (LE.le.trans (LT.lt.le (betaCut_bounds T hT).right.left) (LT.lt.le x.property)) hlim⟩,
+          continuous_toFun :=
+            Continuous.comp (Homeomorph.continuous (actualRetainedHomeomorph (definingData T hT) rfl))
+              (Continuous.subtype_mk
+                (Continuous.prodMk (Continuous.comp continuous_fst continuous_subtype_val)
+                  (Continuous.subtype_mk
+                    (Continuous.comp continuous_subtype_val (Continuous.comp continuous_snd continuous_subtype_val))
+                    fun x => ball_subset_closedBall (↑x).2.property))
+                ?m.108) }
+        x))
+    he
+context:
+T : LevelTree
+hT : NoTerminalVertices T
+x : ↑(ThreadingContract.OpenCollar T (betaCut T hT))
+z : ↑(rawRetained (definingData T hT))
+hz : z ∈ excludedOpen T hT
+he :
+  ↑((actualRetainedHomeomorph (definingData T hT) ⋯) z) =
+    ↑({ toFun := fun x => (actualRetainedHomeomorph (definingData T hT) ⋯) ⟨((↑x).1, ⟨↑(↑x).2, ⋯⟩), ⋯⟩,
+          continuous_toFun := ⋯ }
+        x)
+⊢ (definingData T hT).K
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:243:110: error: don't know how to synthesize placeholder for argument `hp`
+context:
+T : LevelTree
+hT : NoTerminalVertices T
+⊢ ∀ (x : { x // x ∈ ThreadingContract.OpenCollar T (betaCut T hT) }),
+    ((Prod.fst ∘ Subtype.val) x, ⟨(Subtype.val ∘ Prod.snd ∘ Subtype.val) x, ⋯⟩) ∈ rawRetained (definingData T hT)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:285:72: error: Function expected at
+  h
+but this term has type
+  (actualRetainedHomeomorph (definingData T hT) ⋯) zr ∈ (actualBetaPresentationR4 T hT).openDesign
+
+Note: Expected a function because this term is being applied to the argument
+  ?_
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:286:2: error: No goals to be solved
+
+exit=1 killed=None peak_rss_kb=4617568 secs=9 run=014-RGCActualBetaWitness

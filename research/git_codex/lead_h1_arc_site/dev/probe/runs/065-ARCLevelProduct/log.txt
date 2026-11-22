@@ -1,0 +1,177 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:22:14: error(lean.unknownIdentifier): Unknown constant `LinearMap.finrank_ker_add_one_of_ne_zero`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:45:32: error: Application type mismatch: The argument
+  h
+has type
+  x - d y • v = y - d y • v
+but is expected to have type
+  (fun a => ?m.517 - a) x = (fun a => ?m.517 - a) y
+in the application
+  sub_right_injective h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:80:23: error: Type mismatch
+  Eq.symm
+    (HasDerivAt.deriv
+      (HasDerivAt.congr_of_eventuallyEq (HasFDerivAt.comp_hasDerivAt 0 hgd hav) (EventuallyEq.symm hga')))
+has type
+  d v = deriv id 0
+but is expected to have type
+  d v = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:90:51: error: unsolved goals
+case e'_11.fst
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+n : ℕ
+hn : Module.finrank ℝ E = n + 1
+g : E → ℝ
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+hg : ContDiffOn ℝ ∞ g S
+a : ℝ → E
+J : Set ℝ
+hJ : IsOpen J
+h0J : 0 ∈ J
+ha : ContDiffOn ℝ ∞ a J
+haS : MapsTo a J S
+hga : ∀ t ∈ J, g (a t) = t
+ha0 : ContDiffAt ℝ ∞ a 0
+hg0 : ContDiffAt ℝ ∞ g (a 0)
+d : E →L[ℝ] ℝ := fderiv ℝ g (a 0)
+v : E := deriv a 0
+hav : HasDerivAt a v 0
+hgd : HasFDerivAt g d (a 0)
+hga' : g ∘ a =ᶠ[𝓝 0] id
+hv : d v = 1
+K : E →L[ℝ] EuclideanSpace ℝ (Fin n)
+L : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) × ℝ
+hL : ↑L = K.prod d
+hKv : K v = 0
+F : E → EuclideanSpace ℝ (Fin n) × ℝ := fun x => (K (x - a (g x)), g x)
+T : Set E := S ∩ g ⁻¹' J
+hT : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] T
+hT0 : a 0 ∈ T
+hF : ContDiffOn ℝ ∞ F T
+ha' : HasFDerivAt a (ContinuousLinearMap.toSpanSingleton ℝ v) (g (a 0))
+hf' :
+  HasFDerivAt (fun x => ((⇑K ∘ (id - a ∘ g)) x, g x))
+    ((K ∘SL (ContinuousLinearMap.id ℝ E - ContinuousLinearMap.toSpanSingleton ℝ v ∘SL d)).prod d) (a 0)
+x : E
+i✝ : Fin n
+⊢ (F x).1.ofLp i✝ = (K x).ofLp i✝ - (K (a (g x))).ofLp i✝
+
+case e'_11.snd
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+n : ℕ
+hn : Module.finrank ℝ E = n + 1
+g : E → ℝ
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+hg : ContDiffOn ℝ ∞ g S
+a : ℝ → E
+J : Set ℝ
+hJ : IsOpen J
+h0J : 0 ∈ J
+ha : ContDiffOn ℝ ∞ a J
+haS : MapsTo a J S
+hga : ∀ t ∈ J, g (a t) = t
+ha0 : ContDiffAt ℝ ∞ a 0
+hg0 : ContDiffAt ℝ ∞ g (a 0)
+d : E →L[ℝ] ℝ := fderiv ℝ g (a 0)
+v : E := deriv a 0
+hav : HasDerivAt a v 0
+hgd : HasFDerivAt g d (a 0)
+hga' : g ∘ a =ᶠ[𝓝 0] id
+hv : d v = 1
+K : E →L[ℝ] EuclideanSpace ℝ (Fin n)
+L : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) × ℝ
+hL : ↑L = K.prod d
+hKv : K v = 0
+F : E → EuclideanSpace ℝ (Fin n) × ℝ := fun x => (K (x - a (g x)), g x)
+T : Set E := S ∩ g ⁻¹' J
+hT : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] T
+hT0 : a 0 ∈ T
+hF : ContDiffOn ℝ ∞ F T
+ha' : HasFDerivAt a (ContinuousLinearMap.toSpanSingleton ℝ v) (g (a 0))
+hf' :
+  HasFDerivAt (fun x => ((⇑K ∘ (id - a ∘ g)) x, g x))
+    ((K ∘SL (ContinuousLinearMap.id ℝ E - ContinuousLinearMap.toSpanSingleton ℝ v ∘SL d)).prod d) (a 0)
+x : E
+⊢ (F x).2 = g x
+
+case e'_12
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+n : ℕ
+hn : Module.finrank ℝ E = n + 1
+g : E → ℝ
+S : Set E
+hS : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S
+hg : ContDiffOn ℝ ∞ g S
+a : ℝ → E
+J : Set ℝ
+hJ : IsOpen J
+h0J : 0 ∈ J
+ha : ContDiffOn ℝ ∞ a J
+haS : MapsTo a J S
+hga : ∀ t ∈ J, g (a t) = t
+ha0 : ContDiffAt ℝ ∞ a 0
+hg0 : ContDiffAt ℝ ∞ g (a 0)
+d : E →L[ℝ] ℝ := fderiv ℝ g (a 0)
+v : E := deriv a 0
+hav : HasDerivAt a v 0
+hgd : HasFDerivAt g d (a 0)
+hga' : g ∘ a =ᶠ[𝓝 0] id
+hv : d v = 1
+K : E →L[ℝ] EuclideanSpace ℝ (Fin n)
+L : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) × ℝ
+hL : ↑L = K.prod d
+hKv : K v = 0
+F : E → EuclideanSpace ℝ (Fin n) × ℝ := fun x => (K (x - a (g x)), g x)
+T : Set E := S ∩ g ⁻¹' J
+hT : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] T
+hT0 : a 0 ∈ T
+hF : ContDiffOn ℝ ∞ F T
+ha' : HasFDerivAt a (ContinuousLinearMap.toSpanSingleton ℝ v) (g (a 0))
+hf' :
+  HasFDerivAt (fun x => ((⇑K ∘ (id - a ∘ g)) x, g x))
+    ((K ∘SL (ContinuousLinearMap.id ℝ E - ContinuousLinearMap.toSpanSingleton ℝ v ∘SL d)).prod d) (a 0)
+⊢ K.prod d = (K ∘SL (ContinuousLinearMap.id ℝ E - ContinuousLinearMap.toSpanSingleton ℝ v ∘SL d)).prod d
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:105:29: error: Ambiguous term
+  mem_nhds_iff.mp
+Possible interpretations:
+  _root_.mem_nhds_iff.mp
+    (inter_mem (IsOpen.mem_nhds hT hT0)
+      hnear) : ∃ t ⊆ T ∩ {x | ∃ D, ↑D = fderiv ℝ F x},
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] t ∧ a 0 ∈ t
+  
+  Metric.mem_nhds_iff.mp
+    (inter_mem (IsOpen.mem_nhds hT hT0) hnear) : ∃ ε > 0, ball (a 0) ε ⊆ T ∩ {x | ∃ D, ↑D = fderiv ℝ F x}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:105:9: error: Tactic `rcases` failed: `x✝ : ?m.1013` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:98:20: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hKv, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:98:51: warning: This simp argument is unused:
+  hKv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.comp_apply, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_site/dev/probe/ARCLevelProduct.lean:98:55: warning: This simp argument is unused:
+  d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.comp_apply, hKv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=0 secs=7 run=065-ARCLevelProduct

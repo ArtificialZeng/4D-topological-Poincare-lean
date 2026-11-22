@@ -1,0 +1,6 @@
+import ActualIntegerFraming
+import IntegerFramingConsumers
+#check @Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget_holds
+#print axioms Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget_holds
+#check @Poincare4D.ActualIntegerFramingObstruction.exact_actual_extension_iff_integer_zero
+#print axioms Poincare4D.ActualIntegerFramingObstruction.exact_actual_extension_iff_integer_zero

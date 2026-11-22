@@ -1,0 +1,202 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:135:4: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O := canonicalWindows O
+n : ℕ := w.middle 0
+m : ℕ := w.finish 0
+k : ℕ := w.first 0
+f : A3TailDepth (O.ends.raw.tail n) := a3TailDepth O n
+hkn : k < n
+hnm : n < m
+D : SharpFittedPatches (canonicalWindows O) 0
+p : P
+hp : (bottom ↑U) p ∈ frontier (tail (canonicalWindows O) ((canonicalWindows O).middle 0))
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hxG : (boundaryCollar U).map (Sum.inl p, D.depth) ∈ G
+hGc : G ⊆ range ⇑(boundaryCollar U).map
+hGs : Disjoint G (D.Yslabs.carrier ∪ D.Qslabs.carrier)
+D₀ : FittedPatches (canonicalWindows O) 0 := D.toFittedPatches
+x₀ : ↑(CappedCylinder ↑U) := (bottom ↑U) p
+x₁ : ↑(W U) := (boundaryCollar U).map (Sum.inl p, D₀.depth)
+e₀ : PartialEquiv (↑(CappedCylinder ↑U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel x₀
+z : Euclidean4 × EuclideanSpace ℝ (Fin 1) := ↑e₀ x₀
+hpt : x₀ ∈ tail w n
+hfx₀ : f.value x₀ = 0
+R : Set ↑(W U) := interior (tail w k) \ tail w m
+hRo : IsOpen[instTopologicalSpaceSubtype] R
+hzR : x₀ ∈ R
+V : Opens ShellE
+hzV : ↑(extChartAt nativeModel x₀) x₀ ∈ V
+hV : ∀ z ∈ ↑V ∩ range ↑nativeModel, z ∈ (extChartAt nativeModel x₀).target ∧ ↑(extChartAt nativeModel x₀).symm z ∈ R
+A : Set ShellE
+hA : IsOpen A
+hzA : ↑(extChartAt nativeModel x₀) x₀ ∈ A
+hAt : A ∩ range ↑nativeModel ⊆ (extChartAt nativeModel x₀).target
+F : ShellE → ℝ
+hF : ContDiffOn ℝ ∞ F A
+hread : ∀ u ∈ A ∩ range ↑nativeModel, F u = f.value (↑(extChartAt nativeModel x₀).symm u)
+hW : IsOpen (A ∩ ↑V)
+hzW : z ∈ A ∩ ↑V
+hr : Surjective ⇑(fderiv ℝ (fun u => (F u, shellNormal u)) z)
+I : ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.refl ℝ ℝ
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hzΦ : z ∈ Φ.source
+hΦW : Φ.source ⊆ A ∩ ↑V
+hΦ : ∀ u ∈ Φ.source, (↑Φ.toPartialEquiv u).1.ofLp 0 = I (F u) ∧ (↑Φ.toPartialEquiv u).2.ofLp 0 = u.2.ofLp 0
+hx₀lt : level U x₀ < 1
+hx₁lev : level U x₁ = D₀.b / 2
+hx₁lt : level U x₁ < 1
+hx₁b : level U x₁ < D₀.b
+hx₁P : (↑x₁).1 = p
+hix : nativeModel.IsInteriorPoint x₁
+e₁ : PartialDiffeomorph nativeModel 𝓘(ℝ, Euclidean4 × EuclideanSpace ℝ (Fin 1)) (↑(W U))
+  (Euclidean4 × EuclideanSpace ℝ (Fin 1)) ∞ :=
+  interiorChart nativeModel ∞ x₁
+hx₁s : x₁ ∈ e₁.source
+T : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞ := (bottomAffine D₀.b).symm.toPartialDiffeomorph
+hshift : ↑T.toPartialEquiv (↑e₁.toPartialEquiv x₁) = z
+A₁ : Set ↑(W U) := G ∩ level U ⁻¹' Iio D₀.b
+E : PartialDiffeomorph nativeModel shellEuclidean (↑(W U)) ShellE ∞ :=
+  PartialDiffeomorph.restrict ((e₁.trans T).trans Φ) A₁ ⋯
+hxΦ : ↑T.toPartialEquiv (↑e₁.toPartialEquiv x₁) ∈ Φ.source
+hxEs : x₁ ∈ E.source
+hzN : z ∈ range ↑nativeModel
+hFz : F z = 0
+hz₀ : shellNormal z = 0
+y : ↑(W U)
+hy : y ∈ E.source
+q : ShellE := ↑T.toPartialEquiv (↑e₁.toPartialEquiv y)
+hy₁ : y ∈ (extChartAt nativeModel x₁).source
+hqΦ : q ∈ Φ.source
+hqW : q ∈ A ∩ ↑V
+hqT : q ∈ range ↑nativeModel → q ∈ e₀.target
+hslabs : y ∉ D.Yslabs.carrier ∪ D.Qslabs.carrier
+hn : q ∈ range ↑nativeModel ↔ 0 ≤ (↑E.toPartialEquiv y).2.ofLp 0
+hf : (↑E.toPartialEquiv y).1.ofLp 0 = F q
+he :
+  (y ∈ range fun x => D₀.track (1, ⟨↑x, ⋯⟩)) ↔
+    q ∈ range ↑nativeModel ∧ ↑(extChartAt nativeModel ((bottom ↑U) p)).symm q ∈ (canonicalWindows O).Y 0
+hqn : q ∉ range ↑nativeModel
+⊢ ∀ (x : ModelProd Euclidean4 (EuclideanHalfSpace 1)),
+    Prod.map id (↑(𝓡∂ 1)) x = q →
+      (↑(chartAt (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ((bottom ↑U) p)).symm
+            (↑((PartialEquiv.refl Euclidean4).prod (𝓡∂ 1).toPartialEquiv).symm q) ∈
+          (canonicalWindows O).Y 0 ↔
+        (↑E.toPartialEquiv y).1.ofLp 0 ≤ 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:149:4: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O := canonicalWindows O
+n : ℕ := w.middle 0
+m : ℕ := w.finish 0
+k : ℕ := w.first 0
+f : A3TailDepth (O.ends.raw.tail n) := a3TailDepth O n
+hkn : k < n
+hnm : n < m
+D : SharpFittedPatches (canonicalWindows O) 0
+p : P
+hp : (bottom ↑U) p ∈ frontier (tail (canonicalWindows O) ((canonicalWindows O).middle 0))
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hxG : (boundaryCollar U).map (Sum.inl p, D.depth) ∈ G
+hGc : G ⊆ range ⇑(boundaryCollar U).map
+hGs : Disjoint G (D.Yslabs.carrier ∪ D.Qslabs.carrier)
+D₀ : FittedPatches (canonicalWindows O) 0 := D.toFittedPatches
+x₀ : ↑(CappedCylinder ↑U) := (bottom ↑U) p
+x₁ : ↑(W U) := (boundaryCollar U).map (Sum.inl p, D₀.depth)
+e₀ : PartialEquiv (↑(CappedCylinder ↑U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel x₀
+z : Euclidean4 × EuclideanSpace ℝ (Fin 1) := ↑e₀ x₀
+hpt : x₀ ∈ tail w n
+hfx₀ : f.value x₀ = 0
+R : Set ↑(W U) := interior (tail w k) \ tail w m
+hRo : IsOpen[instTopologicalSpaceSubtype] R
+hzR : x₀ ∈ R
+V : Opens ShellE
+hzV : ↑(extChartAt nativeModel x₀) x₀ ∈ V
+hV : ∀ z ∈ ↑V ∩ range ↑nativeModel, z ∈ (extChartAt nativeModel x₀).target ∧ ↑(extChartAt nativeModel x₀).symm z ∈ R
+A : Set ShellE
+hA : IsOpen A
+hzA : ↑(extChartAt nativeModel x₀) x₀ ∈ A
+hAt : A ∩ range ↑nativeModel ⊆ (extChartAt nativeModel x₀).target
+F : ShellE → ℝ
+hF : ContDiffOn ℝ ∞ F A
+hread : ∀ u ∈ A ∩ range ↑nativeModel, F u = f.value (↑(extChartAt nativeModel x₀).symm u)
+hW : IsOpen (A ∩ ↑V)
+hzW : z ∈ A ∩ ↑V
+hr : Surjective ⇑(fderiv ℝ (fun u => (F u, shellNormal u)) z)
+I : ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.refl ℝ ℝ
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hzΦ : z ∈ Φ.source
+hΦW : Φ.source ⊆ A ∩ ↑V
+hΦ : ∀ u ∈ Φ.source, (↑Φ.toPartialEquiv u).1.ofLp 0 = I (F u) ∧ (↑Φ.toPartialEquiv u).2.ofLp 0 = u.2.ofLp 0
+hx₀lt : level U x₀ < 1
+hx₁lev : level U x₁ = D₀.b / 2
+hx₁lt : level U x₁ < 1
+hx₁b : level U x₁ < D₀.b
+hx₁P : (↑x₁).1 = p
+hix : nativeModel.IsInteriorPoint x₁
+e₁ : PartialDiffeomorph nativeModel 𝓘(ℝ, Euclidean4 × EuclideanSpace ℝ (Fin 1)) (↑(W U))
+  (Euclidean4 × EuclideanSpace ℝ (Fin 1)) ∞ :=
+  interiorChart nativeModel ∞ x₁
+hx₁s : x₁ ∈ e₁.source
+T : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞ := (bottomAffine D₀.b).symm.toPartialDiffeomorph
+hshift : ↑T.toPartialEquiv (↑e₁.toPartialEquiv x₁) = z
+A₁ : Set ↑(W U) := G ∩ level U ⁻¹' Iio D₀.b
+E : PartialDiffeomorph nativeModel shellEuclidean (↑(W U)) ShellE ∞ :=
+  PartialDiffeomorph.restrict ((e₁.trans T).trans Φ) A₁ ⋯
+hxΦ : ↑T.toPartialEquiv (↑e₁.toPartialEquiv x₁) ∈ Φ.source
+hxEs : x₁ ∈ E.source
+hzN : z ∈ range ↑nativeModel
+hFz : F z = 0
+hz₀ : shellNormal z = 0
+y : ↑(W U)
+hy : y ∈ E.source
+q : ShellE := ↑T.toPartialEquiv (↑e₁.toPartialEquiv y)
+hy₁ : y ∈ (extChartAt nativeModel x₁).source
+hqΦ : q ∈ Φ.source
+hqW : q ∈ A ∩ ↑V
+hqT : q ∈ range ↑nativeModel → q ∈ e₀.target
+hslabs : y ∉ D.Yslabs.carrier ∪ D.Qslabs.carrier
+hn : q ∈ range ↑nativeModel ↔ 0 ≤ (↑E.toPartialEquiv y).2.ofLp 0
+hf : (↑E.toPartialEquiv y).1.ofLp 0 = F q
+he :
+  (y ∈ range fun x => D₀.track (1, ⟨↑x, ⋯⟩)) ↔
+    q ∈ range ↑nativeModel ∧ ↑(extChartAt nativeModel ((bottom ↑U) p)).symm q ∈ (canonicalWindows O).Q 0
+hqn : q ∉ range ↑nativeModel
+⊢ ∀ (x : ModelProd Euclidean4 (EuclideanHalfSpace 1)),
+    Prod.map id (↑(𝓡∂ 1)) x = q →
+      (↑(chartAt (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ((bottom ↑U) p)).symm
+            (↑((PartialEquiv.refl Euclidean4).prod (𝓡∂ 1).toPartialEquiv).symm q) ∈
+          (canonicalWindows O).Q 0 ↔
+        0 ≤ (↑E.toPartialEquiv y).1.ofLp 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:136:12: warning: This simp argument is unused:
+  hqn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:150:12: warning: This simp argument is unused:
+  hqn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4747728 secs=11 run=062-H2LSharedActual

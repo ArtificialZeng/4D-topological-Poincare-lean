@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:55:54: error: Application type mismatch: The argument
+  h.map_zero_left t
+has type
+  h.toFun (0, t) = (((C i).left.trans (A.ambientMark i)).trans (C i).right).toContinuousMap t
+but is expected to have type
+  ↑⟨h (0, t), ⋯⟩ = ↑(((a.trans M.path).trans b).toContinuousMap t)
+in the application
+  Subtype.ext (h.map_zero_left t)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:57:51: error: Application type mismatch: The argument
+  h.prop' u t ht
+has type
+  { toFun := fun x => h.toFun (u, x), continuous_toFun := ⋯ } t =
+    (((C i).left.trans (A.ambientMark i)).trans (C i).right).toContinuousMap t
+but is expected to have type
+  ↑({ toFun := fun x => ⟨h (u, x), ⋯⟩, continuous_toFun := ⋯ } t) = ↑(((a.trans M.path).trans b).toContinuousMap t)
+in the application
+  Subtype.ext (h.prop' u t ht)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:62:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Path.Homotopic.Quotient.mk L.path
+in the target expression
+  Path.Homotopic.Quotient.mk ((a.symm.trans L.path).trans b.symm) = Path.Homotopic.Quotient.mk M.path
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+A : Presentation X
+f : Fin A.count → Disk 2 → ↑(W U)
+C : (i : Fin A.count) → DiskMarkComparison A i (f i)
+s : Side
+p q : SidePart s X
+γ : Path ((intoTail s X) p) ((intoTail s X) q)
+i : Fin A.count
+M : MarkedPath X := A.mark i
+L : MarkedPath X := (C i).toLowerMark
+l : Path L.left M.left := pathIn (C i).left ⋯
+r : Path M.right L.right := pathIn (C i).right ⋯
+e : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] ⇑(intoTail M.side X) :=
+  ContinuousMap.continuous (intoTail M.side X)
+a : Path ((intoTail M.side X) L.left) ((intoTail M.side X) M.left) := l.map e
+b : Path ((intoTail M.side X) M.right) ((intoTail M.side X) L.right) := r.map e
+h : (((C i).left.trans (A.ambientMark i)).trans (C i).right).Homotopy (C i).lower := (C i).compare
+hH : ((a.trans M.path).trans b).Homotopic L.path
+hQ :
+  ((Path.Homotopic.Quotient.mk a).trans (Path.Homotopic.Quotient.mk M.path)).trans (Path.Homotopic.Quotient.mk b) =
+    Path.Homotopic.Quotient.mk L.path
+⊢ Path.Homotopic.Quotient.mk ((a.symm.trans L.path).trans b.symm) = Path.Homotopic.Quotient.mk M.path
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    L.left
+  has type
+    @SidePart P inst✝³ U L.side X
+  but is expected to have type
+    @SidePart P inst✝³ U M.side X
+  in the application
+    (intoTail M.side X) L.left
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:66:39: error: Type mismatch
+  Path.map_symm
+has type
+  ∀ (γ : Path ?m.457 ?m.458) {f : ?m.453 → ?m.454} (h : Continuous[?m.455, ?m.456] f), (γ.map h).symm = γ.symm.map h
+but is expected to have type
+  a.symm = l.symm.map e
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:67:39: error: Type mismatch
+  Path.map_symm
+has type
+  ∀ (γ : Path ?m.481 ?m.482) {f : ?m.477 → ?m.478} (h : Continuous[?m.479, ?m.480] f), (γ.map h).symm = γ.symm.map h
+but is expected to have type
+  b.symm = r.symm.map e
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3ULowerPresentation.lean:61:26: warning: This simp argument is unused:
+  mk_symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mk_trans] at hQ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4380992 secs=124 run=037-I3ULowerPresentation

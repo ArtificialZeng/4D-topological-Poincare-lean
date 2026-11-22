@@ -1,0 +1,110 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CAnchoredExtension.lean:42:15: error: Ambiguous term
+  Square
+Possible interpretations:
+  I3DiskSource.Square : Type
+  
+  DifferentialGeometry.Topology.Square : Type
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CAnchoredExtension.lean:90:45: error(lean.unknownIdentifier): Unknown identifier `longitudePath_range`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CAnchoredExtension.lean:31:56: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+AP : Presentation X
+F : AnchoredCollarBatch R m b N AP
+i : Fin AP.count
+δ : (i : Fin AP.count) → Path ↑(AP.mark i).left ↑(AP.mark i).right
+Δ : (i : Fin AP.count) → ((fun i => (AP.mark i).path.map ⋯) i).Homotopy (δ i)
+D : Fin AP.count → C(ClosedDisk, ↑(W U))
+hδ : ∀ (i : Fin AP.count) (t : ↑unitInterval), (δ i) t ∈ sideSet U (AP.mark i).side
+hD : ∀ (i : Fin AP.count) (z : ClosedDisk), (D i) z ∈ band R m b
+hRead : ∀ (i : Fin AP.count) (z : I3DiskSource.Square), (D i) (diskQuotient z) = (Δ i) z
+left✝³ :
+  ∀ (i : Fin AP.count) (z : ↑unitInterval × ↑unitInterval),
+    (Δ i) z =
+      match (AP.mark i).side with
+      | Side.bottom => R.bottom_deformation (z.1, ((fun i => (AP.mark i).path.map ⋯) i) z.2)
+      | Side.top => R.top_deformation (z.1, ((fun i => (AP.mark i).path.map ⋯) i) z.2)
+hLower : ∀ (i : Fin AP.count) (t : ↑unitInterval), (D i) (lowerSemicircle t) = ((fun i => (AP.mark i).path.map ⋯) i) t
+hUpper : ∀ (i : Fin AP.count) (t : ↑unitInterval), (D i) (upperSemicircle t) = (δ i) t
+s : Side := (AP.mark i).side
+p : ↑(W U) := ↑(AP.mark i).left
+q : ↑(W U) := ↑(AP.mark i).right
+γ : Path ↑(AP.mark i).left ↑(AP.mark i).right := AP.ambientMark i
+B : Set ↑(W U) := band R m b
+hγ : ∀ (t : ↑unitInterval), γ t ∈ X ∩ B
+hδi : ∀ (t : ↑unitInterval), (δ i) t ∈ sideSet U s ∩ B
+hΔ : ∀ (z : sorry), (Δ i) sorry ∈ B
+hp : p ∈ X ∩ (B ∩ sideSet U s)
+hq : q ∈ X ∩ (B ∩ sideSet U s)
+p' q' : ↑(W U)
+hpq : p' ≠ q'
+hpZ : haPi U p' ∉ F.projectedBoundaries
+hqZ : haPi U q' ∉ F.projectedBoundaries
+hpStr : N.c < N.ρ p'
+hqStr : N.c < N.ρ q'
+left : Path p' p
+right : Path q q'
+hLeft : ∀ (t : ↑unitInterval), left t ∈ X ∩ sideSet U s ∩ band R m b
+hRight : ∀ (t : ↑unitInterval), right t ∈ X ∩ sideSet U s ∩ band R m b
+κ : Path p' q' := (left.trans γ).trans right
+τ : Path p' q' := (left.trans (δ i)).trans right
+hκ : ∀ (t : ↑unitInterval), κ t ∈ X ∩ B
+hτ : ∀ (t : ↑unitInterval), τ t ∈ sideSet U s ∩ B
+L : Unit → Path p' q'
+η : (i : Unit) → κ.Homotopy (L i)
+hη : ∀ (i : Unit) (z : ↑unitInterval × ↑unitInterval), (η i) z ∈ X ∩ band R m b
+hLStr : ∀ (i : Unit) (t : ↑unitInterval), (L i) t ∈ {w | N.c < N.ρ w} ∩ band R m b
+hLInt : ∀ (i : Unit) (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → (L i) t ∈ interiorStratum U
+Z : Set ↑(W U) := haPi U ⁻¹' F.projectedBoundaries
+hZ : IsClosed[instTopologicalSpaceSubtype] Z
+T : PreparedTipPair R m b N s (L ()) τ
+hTipL : T.leftSupport ⊆ Zᶜ
+hTipR : T.rightSupport ⊆ Zᶜ
+D₀ : EmbeddedLowerMiddle T
+E : FullLowerEmbedding D₀
+hClearL : ∀ (t : ↑unitInterval), haPi U (E.improved.lower t) ∉ F.projectedBoundaries
+K₀ : FullUpperEmbedding T
+hClearU₀ : ∀ (t : ↑unitInterval), haPi U (K₀.upper t) ∉ F.projectedBoundaries
+K : FullUpperEmbedding T
+hReg : UpperFrontierRegular K
+left✝² : EqOn (⇑K.upper) (⇑K₀.upper) (Icc T.a T.d)ᶜ
+hClearU : ∀ (t : ↑unitInterval), K.upper t ∉ Z
+M₀ M : OriginalMarkedAnnulus E K
+left✝¹ : M₀.r ≤ M.r
+left✝ : M.read = M₀.read
+had : AdmittedCollar M
+v : ℝ
+hv : M.r < v
+hv₁ : v < 1
+G : C(ClosedDisk, ↑(W U))
+hBand : ∀ (z : ClosedDisk), G z ∈ band R m b
+hShell : ∀ (z : ClosedDisk) (hz : v ≤ diskRadius z), G z = M.collar (diskInAnnulus z ⋯)
+hEmb : IsEmbedding fun z => G ↑z
+hLow : ∀ (t : ↑unitInterval), G (lowerSemicircle t) = (I3AttachingCircle.longitudePath E.improved.lower) t
+hUp : ∀ (t : ↑unitInterval), G (upperSemicircle t) = (I3AttachingCircle.longitudePath K.upper) t
+C : I3A.CollaredDisk R m b X N s γ (δ i) (Δ i) :=
+  { p' := p', q' := q', left := left, right := right, left_mem := hLeft, right_mem := hRight, L := L (), ηL := η (),
+    ηL_mem := ⋯, T := T, D := D₀, E := E, K := K, M := M, v := v, hv := hv, hv₁ := hv₁, F := G, F_band := hBand,
+    F_shell := hShell, F_shell_emb := hEmb, F_lower := hLow, F_upper := hUp }
+G' : C(ClosedDisk, ↑(W U))
+hG'B : ∀ (z : ClosedDisk), G' z ∈ band R m b
+hG'I : ∀ (z : ClosedDisk), diskRadius z < 1 → G' z ∈ interiorStratum U
+hG'S : ∀ (z : ClosedDisk) (hz : v ≤ diskRadius z), G' z = M.collar (diskInAnnulus z ⋯)
+D' : ActualAdmittedCollar C :=
+  { upper := K, upper_regular := hReg, upper_fixed := ⋯, annulus := M, admitted := had, radius := v,
+    wider_than_annulus := hv, below_one := hv₁, fill := G', in_band := hG'B, in_interior := hG'I, exact_fill := hG'S }
+w : ↑(W U)
+hw :
+  w ∈
+    range ⇑(I3AttachingCircle.longitudePath C.E.improved.lower) ∪
+      range ⇑(I3AttachingCircle.longitudePath D'.upper.upper)
+⊢ haPi U w ∈ F.projectedBoundariesᶜ
+
+exit=1 killed=None peak_rss_kb=4404864 secs=51 run=031-I3CAnchoredExtension

@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/source/H2KMarkRidgeRead.lean:46:8: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.371`) in this equality
+  ?m.371 = (?m.371 ∧ x ∈ C)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/source/H2KMarkRidgeRead.lean:68:2: error: Tactic `apply` failed: could not unify the type of `ActualRidgeBox.depth_rank J`
+  ?m.173 ∈ J.boxContainer → Surjective ⇑((mfderiv% fun y => (J.depths.cut y, ridgeDepth O i j.1 y)) ?m.173)
+with the goal
+  hx ∈ x.localBox.region → Surjective ⇑((mfderiv% fun y => (x.depths.cut y, ridgeDepth O i j.1 y)) hx)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+j : Bool × CutRole
+hn : 0 < cutIndex O i j.2
+J : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+x : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+hx : ↑(W U)
+⊢ hx ∈ x.localBox.region → Surjective ⇑((mfderiv% fun y => (x.depths.cut y, ridgeDepth O i j.1 y)) hx)
+
+exit=1 killed=None peak_rss_kb=4826480 secs=86 run=001-H2KMarkRidgeRead

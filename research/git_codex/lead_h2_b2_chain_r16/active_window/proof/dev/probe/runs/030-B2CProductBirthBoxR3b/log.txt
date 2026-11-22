@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:27:59: error: linarith failed to find a contradiction
+B : B2CProductBornStateR3b
+a✝ : B.d ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:62:31: error: linarith failed to find a contradiction
+B : B2CProductBornStateR3b
+x : E5
+hx : literalCoordinates x ∈ Icc (-2 * B.r) (2 * B.r) ×ˢ closedBall 0 B.d
+a✝ : B.R ≤ B.d
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:82:58: error: unsolved goals
+case false
+B : B2CProductBornStateR3b
+⊢ IsOpen (Ioi 0)
+
+case true
+B : B2CProductBornStateR3b
+⊢ IsOpen (Iio 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:86:60: error: Application type mismatch: The argument
+  h'.right
+has type
+  x✝ ∈ (fun y => y 0) ⁻¹' if true = true then Iio 0 else Ioi 0
+but is expected to have type
+  ?m.29 x✝ h h' < ?m.28 x✝ h h'
+in the application
+  not_lt_of_ge (LT.lt.le ?m.22) h'.right
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:110:8: error(lean.unknownIdentifier): Unknown identifier `morseIndex_native_five`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductBirthBoxR3b.lean:106:51: error: unsolved goals
+B : B2CProductBornStateR3b
+upper : Bool
+⊢ morseIndex fiveModel (↑B.T).f (↑B.e5.toPartialEquiv (axis (birthCenterR3b B.r upper))) = birthMorseIndexR3b upper
+
+exit=1 killed=None peak_rss_kb=4752992 secs=10 run=030-B2CProductBirthBoxR3b

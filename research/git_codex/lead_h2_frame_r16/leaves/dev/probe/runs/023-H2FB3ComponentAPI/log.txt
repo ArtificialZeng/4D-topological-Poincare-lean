@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3ComponentAPI.lean:4:0: error: failed to synthesize
+  PathConnectedSpace ↑unitInterval
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Convex.isPathConnected.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (hconv : Convex ℝ s) (hne : s.Nonempty) : IsPathConnected s
+isPathConnected_iff_pathConnectedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} :
+  IsPathConnected F ↔ PathConnectedSpace ↑F
+isConnected_iff_connectedSpace.{u} {α : Type u} [TopologicalSpace α] {s : Set α} : IsConnected s ↔ ConnectedSpace ↑s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3ComponentAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `IsClopen.eq_empty_or_univ`
+IsClopen.preimage.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set Y}
+  (h : IsClopen s) {f : X → Y} (hf : Continuous f) : IsClopen (f ⁻¹' s)
+Joined.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {f : X → Y}
+  (h : Joined x y) (hf : Continuous f) : Joined (f x) (f y)
+Joined.trans.{u_1} {X : Type u_1} [TopologicalSpace X] {x y z : X} (hxy : Joined x y) (hyz : Joined y z) : Joined x z
+Joined.refl.{u_1} {X : Type u_1} [TopologicalSpace X] (x : X) : Joined x x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3ComponentAPI.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `joined_of_pathConnected`
+Topology.IsClosedEmbedding.isClosed_range : Topology.IsClosedEmbedding ?m.5 → IsClosed (range ?m.5)
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+PiLp.norm_single.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [hp : Fact (1 ≤ p)] [Fintype ι]
+  [(i : ι) → SeminormedAddCommGroup (β i)] [DecidableEq ι] (i : ι) (b : β i) : ‖PiLp.single p i b‖ = ‖b‖
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3ComponentAPI.lean:17:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsEmpty (Type ?u.1 → Type (max ?u.2 ?u.1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Poincare4D.CompactTriadInterface.zeroDisk (k : ℕ) : DifferentialGeometry.Topology.Disk k
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3ComponentAPI.lean:19:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.inter_of_isClopen`
+
+exit=1 killed=None peak_rss_kb=4827248 secs=106 run=023-H2FB3ComponentAPI

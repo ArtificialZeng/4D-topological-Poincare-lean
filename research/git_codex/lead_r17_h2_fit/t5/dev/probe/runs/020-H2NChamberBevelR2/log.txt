@@ -1,0 +1,145 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:131:9: error: unsolved goals
+case true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+j : Bool × CutRole
+C : Set ↑(W U)
+B : ActualRidgeBox O i j C
+x : ↑(W U)
+hx : x ∈ B.boxContainer
+f : ↑(W U) → ℝ := B.depths.cut
+g : ↑(W U) → ℝ := ridgeDepth O i j.1
+hf : MDiffAt B.depths.cut x
+hg : MDiffAt (ridgeDepth O i j.1) x
+hc : B.cutAxis x ∈ axisRead B.depths.cut (ridgeDepth O i j.1) (1, 0) x
+he : B.endAxis x ∈ axisRead B.depths.cut (ridgeDepth O i j.1) (0, 1) x
+hcf : (d% f x) (B.cutAxis x) = 1
+hcg : (d% g x) (B.cutAxis x) = 0
+hef : (d% f x) (B.endAxis x) = 0
+heg : (d% g x) (B.endAxis x) = 1
+hS : bevelHeightSum true (B.depths.cut x, ridgeDepth O i j.1 x) ≠ 0
+s : ↑(W U) → ℝ := fun y => bevelHeightSum true (f y, g y)
+hs_eq : s = fun y => g y - f y
+hh_eq : (fun y => bevelHeight true (f y, g y)) = fun y => g y / s y
+hds : d% s x = d% g x - d% f x
+hdsV : (d% s x) (bevelVertField B true x) = 0
+hdgV : (d% g x) (bevelVertField B true x) = -s x
+hhs :
+  HasMFDerivAt% (ridgeDepth O i j.1 / (ridgeDepth O i j.1 - B.depths.cut)) x
+    ((1 / (ridgeDepth O i j.1 - B.depths.cut) x) • mfderiv% (ridgeDepth O i j.1) x -
+      (ridgeDepth O i j.1 x / (ridgeDepth O i j.1 - B.depths.cut) x ^ 2) •
+        (mfderiv% (ridgeDepth O i j.1) x - mfderiv% B.depths.cut x))
+hsub : (d% g x) (bevelVertField B true x) - (d% f x) (bevelVertField B true x) = 0
+⊢ -(s x / s x) = -1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:152:10: error: unsolved goals
+case false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+j : Bool × CutRole
+C : Set ↑(W U)
+B : ActualRidgeBox O i j C
+x : ↑(W U)
+hx : x ∈ B.boxContainer
+f : ↑(W U) → ℝ := B.depths.cut
+g : ↑(W U) → ℝ := ridgeDepth O i j.1
+hf : MDiffAt B.depths.cut x
+hg : MDiffAt (ridgeDepth O i j.1) x
+hc : B.cutAxis x ∈ axisRead B.depths.cut (ridgeDepth O i j.1) (1, 0) x
+he : B.endAxis x ∈ axisRead B.depths.cut (ridgeDepth O i j.1) (0, 1) x
+hcf : (d% f x) (B.cutAxis x) = 1
+hcg : (d% g x) (B.cutAxis x) = 0
+hef : (d% f x) (B.endAxis x) = 0
+heg : (d% g x) (B.endAxis x) = 1
+hS : bevelHeightSum false (B.depths.cut x, ridgeDepth O i j.1 x) ≠ 0
+s : ↑(W U) → ℝ := fun y => bevelHeightSum false (f y, g y)
+hs_eq : s = fun y => g y + f y
+hh_eq : (fun y => bevelHeight false (f y, g y)) = fun y => f y / s y
+hds : d% s x = d% g x + d% f x
+hdsV : (d% s x) (bevelVertField B false x) = 0
+hdfV : (d% f x) (bevelVertField B false x) = -s x
+hhs :
+  HasMFDerivAt% (B.depths.cut / (ridgeDepth O i j.1 + B.depths.cut)) x
+    ((1 / (ridgeDepth O i j.1 + B.depths.cut) x) • mfderiv% B.depths.cut x -
+      (B.depths.cut x / (ridgeDepth O i j.1 + B.depths.cut) x ^ 2) •
+        (mfderiv% (ridgeDepth O i j.1) x + mfderiv% B.depths.cut x))
+hadd : (d% g x) (bevelVertField B false x) + (d% f x) (bevelVertField B false x) = 0
+⊢ -(s x / s x) = -1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:265:6: error: Tactic `generalize` failed: result is not type correct
+  ∀ (e0 : Bool), e0 = false → (sideBandOfBox (chosenBox O 0 (e0, CutRole.middle) hn) ⋯ false ⋯).mark.side = M.mark.side
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+j : Bool × CutRole := (false, CutRole.middle)
+hn : 0 < cutIndex O 0 CutRole.middle
+J : ActualRidgeBox O 0 j (chosenClearance O 0 j) := chosenBox O 0 j hn
+hle : (!(qSpec O 0).lowerEnd) = false
+hcross : sameMark O 0 j = false
+hbe : (!(qSpec O 0).lowerEnd) = false
+hC : chosenClearance O 0 j ⊆ germRegion O 0 j := (chosenClearance_spec O 0 j).right.right
+hS : ∀ x ∈ chosenClearance O 0 j,
+  ridgeDepth O 0 j.1 x = 0 →
+    (if false = true then J.depths.cut x ≤ 0 else 0 ≤ J.depths.cut x) → x ∈ (qSpec O 0).carrier :=
+  fun x hx hg hf =>
+    (rawYQZ_read J.depths hC hx).right.left.mpr
+      ⟨Eq.ge hg, id (Eq.mp (ite_eq_right_of_eq_false (J.depths.cut x ≤ 0) (0 ≤ J.depths.cut x) Bool.false_eq_true) hf)⟩
+M : RawSideBand O 0 j false (qSpec O 0).carrier := sideBandOfBox J hC false hS
+⊢ (!!yLowerEnd O 0) = false →
+    (sideBandOfBox (chosenBox O 0 (!!yLowerEnd O 0, CutRole.middle) hn) ⋯ false ⋯).mark.side = M.mark.side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:269:6: error: Tactic `generalize` failed: result is not type correct
+  ∀ (e0 : Bool), e0 = false → (sideBandOfBox (chosenBox O 0 (e0, CutRole.middle) hn) ⋯ false ⋯).crop = M.crop
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+j : Bool × CutRole := (false, CutRole.middle)
+hn : 0 < cutIndex O 0 CutRole.middle
+J : ActualRidgeBox O 0 j (chosenClearance O 0 j) := chosenBox O 0 j hn
+hle : (!(qSpec O 0).lowerEnd) = false
+hcross : sameMark O 0 j = false
+hbe : (!(qSpec O 0).lowerEnd) = false
+hC : chosenClearance O 0 j ⊆ germRegion O 0 j := (chosenClearance_spec O 0 j).right.right
+hS : ∀ x ∈ chosenClearance O 0 j,
+  ridgeDepth O 0 j.1 x = 0 →
+    (if false = true then J.depths.cut x ≤ 0 else 0 ≤ J.depths.cut x) → x ∈ (qSpec O 0).carrier :=
+  fun x hx hg hf =>
+    (rawYQZ_read J.depths hC hx).right.left.mpr
+      ⟨Eq.ge hg, id (Eq.mp (ite_eq_right_of_eq_false (J.depths.cut x ≤ 0) (0 ≤ J.depths.cut x) Bool.false_eq_true) hf)⟩
+M : RawSideBand O 0 j false (qSpec O 0).carrier := sideBandOfBox J hC false hS
+hM_side : (qSpec O 0).highBand.mark.side = M.mark.side
+⊢ (!!yLowerEnd O 0) = false →
+    (sideBandOfBox (chosenBox O 0 (!!yLowerEnd O 0, CutRole.middle) hn) ⋯ false ⋯).crop = M.crop
+
+exit=1 killed=None peak_rss_kb=4924848 secs=16 run=020-H2NChamberBevelR2

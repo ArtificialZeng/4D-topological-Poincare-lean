@@ -1,0 +1,341 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:31:11: error(lean.unknownIdentifier): Unknown identifier `Schoenflies.mem_inside_or_outside_of_notMem`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:31:88: error: Tactic `rcases` failed: `x✝ : ?m.46` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:34:29: error: Application type mismatch: The argument
+  isOpen_inside
+has type
+  IsClosed ?m.55 → IsOpen (inside ?m.55)
+but is expected to have type
+  IsOpen[?m.51] ?m.53
+in the application
+  IsPreconnected.subset_or_subset isOpen_inside
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:34:83: error: Application type mismatch: The argument
+  hJ
+has type
+  IsCompact J
+but is expected to have type
+  IsClosed ?m.56
+in the application
+  isOpen_outside hJ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:55:32: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.Handle.I3AttachingCircle.longitude.continuous`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:84:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun u => e ↑(upperSemicircle u)) u
+in the target expression
+  (E.disk C.i).read (Complex.orthonormalBasisOneI.repr ↑(upperSemicircle u)) = (E.boundary C.i).upper t
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpRead : (E.disk C.i).read p = (E.boundary C.i).upper t
+ht01 : t ∈ Icc 0 1
+u : ↑unitInterval
+hu : u ∈ {u | ↑(longitude u) ≤ C.a}
+hEq : (fun u => e ↑(upperSemicircle u)) u = p
+⊢ (E.disk C.i).read (Complex.orthonormalBasisOneI.repr ↑(upperSemicircle u)) = (E.boundary C.i).upper t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:87:6: error: linarith failed to find a contradiction
+case inl.inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpRead : (E.disk C.i).read p = (E.boundary C.i).upper t
+ht01 : t ∈ Icc 0 1
+u : ↑unitInterval
+hu : u ∈ {u | ↑(longitude u) ≤ C.a}
+hEq : (fun u => e ↑(upperSemicircle u)) u = p
+h1 : (E.boundary C.i).upper ↑(longitude u) = (E.boundary C.i).upper t
+hEqT : ↑(longitude u) = t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:89:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun u => e ↑(upperSemicircle u)) u
+in the target expression
+  (E.disk C.i).read (Complex.orthonormalBasisOneI.repr ↑(upperSemicircle u)) = (E.boundary C.i).upper t
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpRead : (E.disk C.i).read p = (E.boundary C.i).upper t
+ht01 : t ∈ Icc 0 1
+u : ↑unitInterval
+hu : u ∈ {u | C.d ≤ ↑(longitude u)}
+hEq : (fun u => e ↑(upperSemicircle u)) u = p
+⊢ (E.disk C.i).read (Complex.orthonormalBasisOneI.repr ↑(upperSemicircle u)) = (E.boundary C.i).upper t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:92:6: error: linarith failed to find a contradiction
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpRead : (E.disk C.i).read p = (E.boundary C.i).upper t
+ht01 : t ∈ Icc 0 1
+u : ↑unitInterval
+hu : u ∈ {u | C.d ≤ ↑(longitude u)}
+hEq : (fun u => e ↑(upperSemicircle u)) u = p
+h1 : (E.boundary C.i).upper ↑(longitude u) = (E.boundary C.i).upper t
+hEqT : ↑(longitude u) = t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:99:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerSemicircle u
+in the target expression
+  (fun u => e ↑(lowerSemicircle u)) u = z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpNotK : p ∉ K_low ∪ K_a ∪ K_d
+z : Disk 2
+x✝ : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ ∩ cutCircle
+hzNot : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ
+hzS : z ∈ cutCircle
+hrad : ‖e.symm z‖ = 1
+x : ClosedDisk := ⟨e.symm z, ⋯⟩
+hx : e ↑x = z
+him : (e.symm z).im ≤ 0
+u : ↑unitInterval
+hu : lowerSemicircle u = x
+⊢ (fun u => e ↑(lowerSemicircle u)) u = z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:102:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  upperSemicircle u
+in the target expression
+  (fun u => e ↑(upperSemicircle u)) u = z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpNotK : p ∉ K_low ∪ K_a ∪ K_d
+z : Disk 2
+x✝ : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ ∩ cutCircle
+hzNot : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ
+hzS : z ∈ cutCircle
+hrad : ‖e.symm z‖ = 1
+x : ClosedDisk := ⟨e.symm z, ⋯⟩
+hx : e ↑x = z
+him : 0 ≤ (e.symm z).im
+u : ↑unitInterval
+hu : upperSemicircle u = x
+hle : ↑(longitude u) ≤ C.a
+⊢ (fun u => e ↑(upperSemicircle u)) u = z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:104:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  upperSemicircle u
+in the target expression
+  (fun u => e ↑(upperSemicircle u)) u = z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+t : ℝ
+ht : t ∈ Ioo C.a C.d
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+p : Disk 2 := C.edge ⟨t, ⋯⟩
+hEnds : 0 < C.a ∧ C.d < 1
+K_low : Set (Disk 2) := (fun u => e ↑(lowerSemicircle u)) '' univ
+K_a : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | ↑(longitude u) ≤ C.a}
+K_d : Set (Disk 2) := (fun u => e ↑(upperSemicircle u)) '' {u | C.d ≤ ↑(longitude u)}
+hUpCont : Continuous fun u => e ↑(upperSemicircle u)
+hLowCont : Continuous fun u => e ↑(lowerSemicircle u)
+hLongCont : Continuous fun u => ↑(longitude u)
+hKClosed : IsClosed (K_low ∪ K_a ∪ K_d)
+hpNotK : p ∉ K_low ∪ K_a ∪ K_d
+z : Disk 2
+x✝ : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ ∩ cutCircle
+hzNot : z ∈ (K_low ∪ K_a ∪ K_d)ᶜ
+hzS : z ∈ cutCircle
+hrad : ‖e.symm z‖ = 1
+x : ClosedDisk := ⟨e.symm z, ⋯⟩
+hx : e ↑x = z
+him : 0 ≤ (e.symm z).im
+u : ↑unitInterval
+hu : upperSemicircle u = x
+hgt : C.a < ↑(longitude u)
+hge : C.d ≤ ↑(longitude u)
+⊢ (fun u => e ↑(upperSemicircle u)) u = z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:153:35: error: Application type mismatch: The argument
+  isOpen_inside
+has type
+  IsClosed ?m.1025 → IsOpen (inside ?m.1025)
+but is expected to have type
+  IsOpen (inside J)
+in the application
+  And.intro isOpen_inside
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:157:30: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:157:15: error: Tactic `rcases` failed: `x✝ : ?m.1094` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:235:55: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:274:52: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+M : HalfExchange B N
+hDisk : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+f : Disk 2 → ↑(W U) := (E.disk C.i).read
+h : Disk 2 → ℝ := N.ρ ∘ f
+J : Set (Disk 2) := range C.edge ∪ range ⇑C.curved
+L : Set (Disk 2) := diskFrontierPreimage N f
+hCarrSide :
+  (M.mode = Mode.subtract →
+      (E.disk C.i).read '' C.carrier ⊆ X ∧ (E.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ interior X) ∧
+    (M.mode = Mode.attach →
+      (E.disk C.i).read '' C.carrier ⊆ (interior X)ᶜ ∧
+        (E.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ Xᶜ)
+hInSub : inside J ⊆ C.carrier
+hJComp : IsCompact J
+hfCont : ContDiffOn ℝ ∞ h cutDisk
+hIntReg : ∀ z ∈ cutBall, h z = N.c → fderiv ℝ h z ≠ 0
+a₀ : Disk 2
+ha₀ : ‖a₀‖ < 1 / 2
+right✝ : h a₀ ≠ N.c
+φ : Disk 2 → Disk 2 := reflectedDisk a₀
+g : Disk 2 → ℝ := h ∘ φ
+hg : ContDiff ℝ ∞ g
+hgReg : ∀ (z : Disk 2), g z = N.c → fderiv ℝ g z ≠ 0
+hgRad : ∀ (z : Disk 2), ‖z‖ = 1 → g z = N.c → (fderiv ℝ g z) z = 0
+hCurvSub : range ⇑C.curved ⊆ C.carrier
+hEdgeSub : range C.edge ⊆ C.carrier
+p : ↑C.carrier
+hpIn : ↑p ∉ inside J
+hpJ : ↑p ∈ J
+hpCurv : ↑p ∈ range ⇑C.curved
+hpBall : ↑p ∉ cutBall
+hpS : ‖↑p‖ = 1
+hpPhi : φ ↑p = ↑p
+hpL : g ↑p = N.c
+Ψ : Disk 2 → ℝ × ℝ := fun w => (g w, ‖w‖ ^ 2)
+hΨS : ContDiff ℝ ∞ Ψ
+⊢ ¬?m.4032 = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:459:55: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P11_Move1Side.lean:463:59: error: Application type mismatch: The argument
+  isOpen_inside
+has type
+  IsClosed ?m.4534 → IsOpen (inside ?m.4534)
+but is expected to have type
+  IsOpen (inside J)
+in the application
+  interior_maximal (LE.le.trans hInSub C.carrier_in) isOpen_inside
+
+exit=1 killed=None peak_rss_kb=4457040 secs=8 run=027-P11_Move1Side

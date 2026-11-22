@@ -1,0 +1,22 @@
+import H456Gate
+import H6CModelFinish
+import OneChunkReductions
+import OneChunkSanity
+open Set Topology
+#check ContinuousOn.piecewise
+#check IsClosed.piecewise
+#check continuous_piecewise
+#check continuousOn_iff_continuous_restrict
+#check ContinuousOn.union
+#check ContinuousOn.congr
+#check isCompact_iff_compactSpace
+#check Dense.diff
+#check dense_compl_singleton
+#check Set.disjoint_left
+#check not_one_le_zero
+#check ContinuousMap.fst
+#check ContinuousMap.snd
+#check ContinuousMap.prodMk
+#check unitInterval.zero_lt_one
+#check Poincare4D.H456.LegacyH6.ActionR4.removed_zero
+#check Poincare4D.Section10H6.cancellationProductTarget_holds

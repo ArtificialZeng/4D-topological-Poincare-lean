@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:22:2: error: 'change' tactic failed, pattern
+  interior (⇑e ⁻¹' univ ×ˢ Ici 0) = ?m.88
+is not definitionally equal to target
+  interior {z | 0 ≤ z.im} = {z | 0 < z.im}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:41:25: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case mpr.inl
+z : ℂ
+hball : z ∈ ball 0 1 ↔ ‖z‖ < 1
+hz : z ∈ halfDisk
+hi : z.im = 0
+⊢ z ∈ halfDisk ∧ ¬(‖z‖ < 1 ∧ 0 < z.im)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:79:8: error: Application type mismatch: The argument
+  Continuous.prodMk (continuous_apply 0) (continuous_apply 1)
+has type
+  Continuous[Pi.topologicalSpace, instTopologicalSpaceProd] fun x => (x 0, x 1)
+but is expected to have type
+  Continuous[?m.1108, _] ?m.1111
+in the application
+  Continuous.comp (ContinuousLinearEquiv.continuous Complex.equivRealProdCLM.symm)
+    (Continuous.prodMk (continuous_apply 0) (continuous_apply 1))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:81:8: error: Application type mismatch: The argument
+  Continuous.prodMk (continuous_apply 2) (continuous_apply 3)
+has type
+  Continuous[Pi.topologicalSpace, instTopologicalSpaceProd] fun x => (x 2, x 3)
+but is expected to have type
+  Continuous[?m.1169, _] ?m.1172
+in the application
+  Continuous.comp (ContinuousLinearEquiv.continuous Complex.equivRealProdCLM.symm)
+    (Continuous.prodMk (continuous_apply 2) (continuous_apply 3))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:132:10: error: invalid `▸` notation, argument
+  Homeomorph.image_eq_preimage_symm h
+has type
+  ∀ (s : Set ℂ), ⇑h '' s = ⇑h.symm ⁻¹' s
+equality expected
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModel.lean:135:10: error: invalid `▸` notation, argument
+  Homeomorph.image_eq_preimage_symm h
+has type
+  ∀ (s : Set ℂ), ⇑h '' s = ⇑h.symm ⁻¹' s
+equality expected
+
+exit=1 killed=None peak_rss_kb=4267088 secs=7 run=015-R11FModel

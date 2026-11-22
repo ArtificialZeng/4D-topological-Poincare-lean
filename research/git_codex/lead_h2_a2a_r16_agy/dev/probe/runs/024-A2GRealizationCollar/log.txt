@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h2_a2a_r16_agy/dev/probe/A2GRealizationCollar.lean:196:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑u ∈ U) ?m.137 ?m.138
+in the target expression
+  R.function (collarTop U 3 (realizationTopWidth R) ⋯ (u, a3)) =
+    (fun z => if hp : (↑z).1 ∈ U then R.top_function ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0)
+      (collarTop U 3 (realizationTopWidth R) ⋯ (u, a3))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+u : ↥U
+a : ↑(Icc 0 2)
+a3 : ↑(Icc 0 3) := ⟨↑a, ⋯⟩
+h :
+  R.function (collarTop U 3 (realizationTopWidth R) ⋯ (u, a3)) =
+    (fun z => if hp : (↑z).1 ∈ U then R.top_function ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0)
+      (collarTop U 3 (realizationTopWidth R) ⋯ (u, a3))
+⊢ R.function ((realizationBoundaryCollar R).map (Sum.inr u, a)) = R.top_function u + ↑a * realizationTopWidth R u
+
+exit=1 killed=None peak_rss_kb=4085136 secs=7 run=024-A2GRealizationCollar

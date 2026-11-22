@@ -1,0 +1,260 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:72:8: error(lean.unknownIdentifier): Unknown identifier `mem_contDiffGroupoid_iff_contMDiffOn`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:77:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (φ.toOpenPartialHomeomorph.symm ≫ₕ e).symm ≫ₕ f
+in the target expression
+  Compat (φ.toOpenPartialHomeomorph.symm ≫ₕ e) f
+
+X : Type u_1
+Y : Type u_2
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : TopologicalSpace Y
+inst✝³ : ChartedSpace H4 X
+inst✝² : IsManifold (𝓡∂ 4) ∞ X
+inst✝¹ : ChartedSpace H4 Y
+inst✝ : IsManifold (𝓡∂ 4) ∞ Y
+φ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) X Y ∞
+e : OpenPartialHomeomorph X H4
+he : e ∈ atlas H4 X
+f : OpenPartialHomeomorph Y H4
+hf : f ∈ atlas H4 Y
+eD : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) X H4 ∞ :=
+  let __spread.0 := e;
+  { toPartialEquiv := __spread.0.toPartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+fD : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) Y H4 ∞ :=
+  let __spread.0 := f;
+  { toPartialEquiv := __spread.0.toPartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+ψ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) H4 H4 ∞ := (eD.symm.trans φ).trans fD
+hmem : ψ.toOpenPartialHomeomorph ∈ contDiffGroupoid ∞ (𝓡∂ 4)
+heq : ψ.toOpenPartialHomeomorph = (φ.toOpenPartialHomeomorph.symm ≫ₕ e).symm ≫ₕ f
+⊢ Compat (φ.toOpenPartialHomeomorph.symm ≫ₕ e) f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:101:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:103:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:104:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:137:40: error: Function expected at
+  hφeq ?m.518
+but this term has type
+  (stageMap T h) ?m.515 = ↑φ.toPartialEquiv ?m.515
+
+Note: Expected a function because this term is being applied to the argument
+  hzφ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:137:45: error: Application type mismatch: The argument
+  ↑z
+has type
+  ↑(Stage T a)
+of sort `Type` but is expected to have type
+  ?m.515 ∈ φ.source
+of sort `Prop` in the application
+  hφeq ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:153:38: error: Function expected at
+  hφeq ?m.668
+but this term has type
+  (stageMap T h) ?m.665 = ↑φ.toPartialEquiv ?m.665
+
+Note: Expected a function because this term is being applied to the argument
+  hzφ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:153:43: error: Application type mismatch: The argument
+  ↑z
+has type
+  ↑(Stage T a)
+of sort `Type` but is expected to have type
+  ?m.665 ∈ φ.source
+of sort `Prop` in the application
+  hφeq ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:159:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(transport (offStageDomain hT a a) ⋯ (offLimitPoint hT a) ⋯ ↑ea).symm y
+in the target expression
+  ↑(certOffChart hT a ea).symm y ∈ U
+
+T : LevelTree
+hT : NoTerminalVertices T
+hcomp : ActualCertifiedStageCompat T hT
+n m : ℕ
+e : ↑((certD hT).FiniteChart n)
+f : ↑((certD hT).FiniteChart m)
+a b : ℕ
+h : a ≤ b
+ea : ↑((certD hT).FiniteChart a)
+eb : ↑((certD hT).FiniteChart b)
+this✝² : ChartedSpace H4 ↑(Stage T a) := (certifiedSmoothStage T a).charts
+this✝¹ : IsManifold (𝓡∂ 4) ∞ ↑(Stage T a) := (certifiedSmoothStage T a).manifold
+this✝ : ChartedSpace H4 ↑(Stage T b) := (certifiedSmoothStage T b).charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage T b) := (certifiedSmoothStage T b).manifold
+y : H4
+hy : y ∈ (certOffChart hT a ea).target ∩ ↑(certOffChart hT a ea).symm ⁻¹' (certOffChart hT b eb).source
+x : ↥(offStageDomain hT a a)
+hxe : x ∈ {p | ↑p ∈ (↑ea).source}
+hxy : offLimitPoint hT a x = ↑(transport (offStageDomain hT a a) ⋯ (offLimitPoint hT a) ⋯ ↑ea).symm y
+φ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) ↑(Stage T a) ↑(Stage T b) ∞
+hxφ : ↑x ∈ φ.source
+hφeq : EqOn (⇑(stageMap T h)) (↑φ.toPartialEquiv) φ.source
+ψ : OpenPartialHomeomorph (↑(Stage T b)) H4 := φ.toOpenPartialHomeomorph.symm ≫ₕ ↑ea
+g : OpenPartialHomeomorph (↑(offLimit hT)) H4 := transport (offStageDomain hT b b) ⋯ (offLimitPoint hT b) ⋯ ψ
+U : Set ↑(offLimit hT) := offLimitPoint hT a '' {z | ↑z ∈ φ.source ∧ ↑z ∈ (↑ea).source}
+hU_open : IsOpen U
+hcompat_gb : Compat g (certOffChart hT b eb)
+heq_ag : (certOffChart hT a ea).restr U ≈ g.restr U
+⊢ ↑(certOffChart hT a ea).symm y ∈ U
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:165:56: error: Application type mismatch: The argument
+  heq_ag
+has type
+  (certOffChart hT a ea).restr U ≈ g.restr U
+but is expected to have type
+  g.restr U ≈ (certOffChart hT a ea).restr U
+in the application
+  OpenPartialHomeomorph.EqOnSource.trans' (refl (certOffChart hT a ea).symm) heq_ag
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:172:17: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:172:9: error: Application type mismatch: The argument
+  hsrc
+has type
+  (certOffChart hT a ea).source ∩ U = g.source ∩ U
+but is expected to have type
+  ?m.823 = ?m.824
+in the application
+  hsrc.mp
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:185:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(certRetChart hT n c) (↑(certRetChart hT n c).symm p)
+in the target expression
+  ↑(transport (stableDomain hT n n) ?m.100 (stablePoint hT n) ?m.102 ↑c)
+      (↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p) =
+    p
+
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+c : ↑((certD hT).FiniteChart n)
+p : H4
+hp : p ∈ (certFinChart hT n c).source
+x : ↥(stableDomain hT n n)
+hxc : x ∈ {p | ↑p ∈ (↑c).source}
+he : stablePoint hT n x = ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+⊢ ↑(transport (stableDomain hT n n) ?m.100 (stablePoint hT n) ?m.102 ↑c)
+      (↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p) =
+    p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    stablePoint hT n
+  has type
+    ↥(stableDomain hT n n) →
+      @Elem (ActualStableStage.definingData T hT).K (ActualStableStage.definingData T hT).Retained
+  but is expected to have type
+    ↥(stableDomain hT n n) → @Elem (certD hT).K (certD hT).Retained
+  in the application
+    transport (stableDomain hT n n) ⋯ (stablePoint hT n)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:197:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(certRetChart hT n c) (↑(certRetChart hT n c).symm p)
+in the target expression
+  ↑(transport (stableDomain hT n n) ?m.254 (stablePoint hT n) ?m.256 ↑c)
+      (↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p) =
+    p
+
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+c : ↑((certD hT).FiniteChart n)
+p : H4
+hp : p ∈ (certFinChart hT n c).source
+x : ↥(stableDomain hT n n)
+hxc : x ∈ {p | ↑p ∈ (↑c).source}
+he : stablePoint hT n x = ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+⊢ ↑(transport (stableDomain hT n n) ?m.254 (stablePoint hT n) ?m.256 ↑c)
+      (↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p) =
+    p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    stablePoint hT n
+  has type
+    ↥(stableDomain hT n n) →
+      @Elem (ActualStableStage.definingData T hT).K (ActualStableStage.definingData T hT).Retained
+  but is expected to have type
+    ↥(stableDomain hT n n) → @Elem (certD hT).K (certD hT).Retained
+  in the application
+    transport (stableDomain hT n n) ⋯ (stablePoint hT n)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:205:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+in the target expression
+  ↑(offLimitPoint hT n xo) = ↑(↑(certFinChart hT n c) p)
+
+case right
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+c : ↑((certD hT).FiniteChart n)
+p : H4
+hp : p ∈ (certFinChart hT n c).source
+x : ↥(stableDomain hT n n)
+hxc : x ∈ {p | ↑p ∈ (↑c).source}
+he : stablePoint hT n x = ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+hv : ↑↑c ↑x = p
+xo : ↥(offStageDomain hT n n) := ⟨↑x, ⋯⟩
+hxo : offLimitPoint hT n xo ∈ (certOffChart hT n c).source
+hval : ↑(certOffChart hT n c) (offLimitPoint hT n xo) = p
+hlo : ↑(certOffChart hT n c).symm p = offLimitPoint hT n xo
+⊢ ↑(offLimitPoint hT n xo) = ↑(↑(certFinChart hT n c) p)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑(↑(certFinChart hT n c) p)
+  has type
+    (certD hT).K
+  but is expected to have type
+    (ActualStableStage.definingData T hT).K
+  in the application
+    ↑(offLimitPoint hT n xo) = ↑(↑(certFinChart hT n c) p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:229:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (OpenPartialHomeomorph.restr ?m.282 ((certRetChart hT n e).symm ≫ₕ certRetChart hT m f).source).source
+in the target expression
+  p ∈ ((certRetChart hT n e).symm ≫ₕ certRetChart hT m f).source
+
+case refine_2
+T : LevelTree
+hT : NoTerminalVertices T
+hcomp : ActualCertifiedStageCompat T hT
+n m : ℕ
+e : ↑((certD hT).FiniteChart n)
+f : ↑((certD hT).FiniteChart m)
+hce : Compat (certOffChart hT n e) (certOffChart hT m f)
+hopen : IsOpen ((certRetChart hT n e).symm ≫ₕ certRetChart hT m f).source
+p : EuclideanHalfSpace 4
+hp : p ∈ ((certRetChart hT n e).symm ≫ₕ certRetChart hT m f).source
+⊢ ↑((certRetChart hT n e).symm ≫ₕ certRetChart hT m f) p =
+    ↑(((certOffChart hT n e).symm ≫ₕ certOffChart hT m f).restr
+          ((certRetChart hT n e).symm ≫ₕ certRetChart hT m f).source)
+      p
+
+exit=1 killed=None peak_rss_kb=4488640 secs=49 run=009-RGACertifiedCompat

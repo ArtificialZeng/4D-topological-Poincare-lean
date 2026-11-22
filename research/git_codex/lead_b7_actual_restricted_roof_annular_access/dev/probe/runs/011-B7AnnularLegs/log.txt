@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_annular_access/source/B7AnnularLegs.lean:43:29: error: Application type mismatch: The argument
+  (principalRetraction h41 G pin).fixed ((leftAnnulusLeg h41 G pin a) x) ((annulusIntoFace h41 G pin a) x).property 1
+has type
+  (principalRetraction h41 G pin).track (1, (leftAnnulusLeg h41 G pin a) x) = (leftAnnulusLeg h41 G pin a) x
+but is expected to have type
+  ((principalRetraction h41 G pin).retraction.comp (leftAnnulusLeg h41 G pin a)) x = (annulusIntoFace h41 G pin a) x
+in the application
+  congrArg Subtype.val
+    ((principalRetraction h41 G pin).fixed ((leftAnnulusLeg h41 G pin a) x) ((annulusIntoFace h41 G pin a) x).property
+      1)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_annular_access/source/B7AnnularLegs.lean:52:29: error: Application type mismatch: The argument
+  (childRetraction h41 G pin a).fixed ((rightAnnulusLeg h41 G pin a) x) ((annulusIntoChild h41 G pin a) x).property 1
+has type
+  (childRetraction h41 G pin a).track (1, (rightAnnulusLeg h41 G pin a) x) = (rightAnnulusLeg h41 G pin a) x
+but is expected to have type
+  ((childRetraction h41 G pin a).retraction.comp (rightAnnulusLeg h41 G pin a)) x = (annulusIntoChild h41 G pin a) x
+in the application
+  congrArg Subtype.val
+    ((childRetraction h41 G pin a).fixed ((rightAnnulusLeg h41 G pin a) x) ((annulusIntoChild h41 G pin a) x).property
+      1)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_annular_access/source/B7AnnularLegs.lean:100:12: error(lean.unknownIdentifier): Unknown identifier `B7Exterior.theorem42_child_localNegligible`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_annular_access/source/B7AnnularLegs.lean:99:73: error: unsolved goals
+Q : LevelTree
+h41 : theorem41Strong
+G : GeometricTower Q 3
+pin : BlockPin G
+a : PortIndex Q 0
+x : ↑(childExterior h41 G pin a)
+⊢ Path x ((annulusIntoChild h41 G pin a) (annularAnchor h41 G pin a))
+
+exit=1 killed=None peak_rss_kb=4482640 secs=41 run=011-B7AnnularLegs

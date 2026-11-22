@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LCanonical.lean:92:87: error: don't know how to synthesize placeholder for argument `D`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+D : FittedPatches (canonicalWindows O) i := ⋯
+hm : 0 < (canonicalWindows O).middle i
+⊢ ExposedBand (canonicalFit O i).Z.carrier (upperSide (canonicalWindows O) i) (↑(canonicalFit O i).depth)
+    ((canonicalFit O i).yToward ∪ (canonicalFit O i).qAway ∪ (canonicalFit O i).qToward)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LCanonical.lean:92:43: error: don't know how to synthesize placeholder for argument `D`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+D : FittedPatches (canonicalWindows O) i := ⋯
+hm : 0 < (canonicalWindows O).middle i
+⊢ ExposedBand ((canonicalFit O i).Qplus ⋯).carrier (upperSide (canonicalWindows O) i) (↑(canonicalFit O i).depth)
+    ((canonicalFit O i).qAway ∪ (canonicalFit O i).qToward)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LCanonical.lean:91:49: error: don't know how to synthesize placeholder for argument `D`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+D : FittedPatches (canonicalWindows O) i := ⋯
+hm : 0 < (canonicalWindows O).middle i
+⊢ ExposedBand ((canonicalFit O i).Yplus ⋯).carrier (upperSide (canonicalWindows O) i) (↑(canonicalFit O i).depth)
+    (canonicalFit O i).yToward
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LCanonical.lean:88:40: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+hm : 0 < (canonicalWindows O).middle i
+⊢ (canonicalY O i).side.Nonempty ∧ (canonicalQ O i).side.Nonempty ∧ (canonicalZ O i).side.Nonempty
+
+exit=1 killed=None peak_rss_kb=4806320 secs=6 run=019-H2LCanonical

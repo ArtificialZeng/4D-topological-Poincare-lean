@@ -1,0 +1,32 @@
+OpenPartialHomeomorph.restr_source.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : (e.restr s).source = e.source ∩ interior s
+OpenPartialHomeomorph.restr_target.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : (e.restr s).target = e.target ∩ ↑e.symm ⁻¹' interior s
+OpenPartialHomeomorph.restr_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : ↑(e.restr s) = ↑e
+OpenPartialHomeomorph.restr_symm_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) (s : Set X) : ↑(e.restr s).symm = ↑e.symm
+OpenPartialHomeomorph.prod_source.{u_1, u_2, u_3, u_4} {X : Type u_1} {X' : Type u_2} {Y : Type u_3} {Y' : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
+  (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph Y Y') : (eX.prod eY).source = eX.source ×ˢ eY.source
+OpenPartialHomeomorph.isOpenEmbedding_restrict.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) : IsOpenEmbedding (e.source.domRestrict ↑e)
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph_apply.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [Nonempty X] :
+  ↑(IsOpenEmbedding.toOpenPartialHomeomorph f h) = f
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [Nonempty X] :
+  (IsOpenEmbedding.toOpenPartialHomeomorph f h).source = univ
+Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (f : X → Y) (h : IsOpenEmbedding f) [Nonempty X] :
+  (IsOpenEmbedding.toOpenPartialHomeomorph f h).target = range f
+Homeomorph.toOpenPartialHomeomorph_source.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : X ≃ₜ Y) : e.toOpenPartialHomeomorph.source = univ
+OpenPartialHomeomorph.symm_symm.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) : e.symm.symm = e
+mem_chart_source.{u_4, u_5} (H : Type u_4) {M : Type u_5} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  (x : M) : x ∈ (chartAt H x).source
+OpenPartialHomeomorph.injOn.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) : InjOn (↑e) e.source
+
+exit=0 killed=None peak_rss_kb=4366112 secs=22 run=029-R11FEdgeAPI

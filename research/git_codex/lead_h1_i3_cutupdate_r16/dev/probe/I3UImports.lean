@@ -1,0 +1,7 @@
+import I3CExchangeCloseBoundary
+import I3CActualInteriorWindow
+import I3CInteriorCutWitness
+import I3CAnchoredRetention
+import I5XCircleClosure
+#check @Poincare4D.H1.Handle.I3C.interior_request_of_actual_circle_cut
+#check @Poincare4D.H1.Handle.I3C.isolated_exchange_of_actual_interior_cut

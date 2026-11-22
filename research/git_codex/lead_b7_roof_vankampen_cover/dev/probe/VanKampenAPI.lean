@@ -1,0 +1,9 @@
+import Poincare4D.OpenCoverLoopTriviality
+open DifferentialGeometry.Topology.VanKampen
+#check fundamentalGroup_isPushout
+#check fundamentalGroupLeftToAmbient
+#check fundamentalGroupRightToAmbient
+#check fundamentalGroupIntersectionToLeft
+#check fundamentalGroupIntersectionToRight
+#check Poincare4D.AdjunctionGroupGeneration.pathConnectedSpace_preimage
+#check ContinuousMap.HomotopyEquiv

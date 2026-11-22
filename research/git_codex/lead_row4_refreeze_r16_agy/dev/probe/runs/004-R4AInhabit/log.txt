@@ -1,0 +1,106 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_refreeze_r16_agy/dev/probe/R4AInhabit.lean:160:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  range ⇑(actualP G pin a).into ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩
+in the target expression
+  (B7A.into Q a 2) x ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩
+
+Q : LevelTree
+G : GeometricTower Q 3
+pin : BlockPin G
+B : SmoothStageLead.StageBase Q 3
+s : SmoothStageLead.SeamIndex Q 3
+C : SmoothStageLead.SeamCollar B s
+hs : s.d = 0
+lam : ℝ
+hpos : 0 < lam
+hlt : lam < 1
+J : Reembedding (actualP G pin (B7BBranch.seamPort s)).tower 2
+agree : J.AgreesUpTo 1 ⋯ ⋯
+a : PortIndex Q 0 := B7BBranch.seamPort s
+H : have a := rootPortOf Q s.d s.w;
+∃ h,
+  ∃ (hh : 0 < h) (hhε : h < C.ε),
+    ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ SmoothStageLead.SeamCompression.strip s.delta h),
+      C.Γ q ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+        q.2 = 0 ∧
+          ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+            SmoothStageLead.SeamCompression.compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q :=
+  B7A.exists_strip_protects_branch_spines G pin C hs
+h : ℝ := Exists.choose H
+hh : 0 < Exists.choose H := Exists.choose (Exists.choose_spec H)
+hhε : Exists.choose H < C.ε := Exists.choose (Exists.choose_spec (Exists.choose_spec H))
+hprotect :
+  ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ SmoothStageLead.SeamCompression.strip s.delta (Exists.choose H)),
+    C.Γ q ∈ range ⇑(B7A.into Q (rootPortOf Q s.d s.w) 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+      q.2 = 0 ∧
+        ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+          SmoothStageLead.SeamCompression.compressionMap C ⋯ ⋯ hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q
+col : C(↑(Stage (B7A.tree Q (B7BBranch.seamPort s)) 2), ↑(Stage Q (2 + 1))) := B7BBranch.canonical C hh hhε hpos hlt hs
+j : Fin 3
+x : ↑(Stage (actualP G pin (B7BBranch.seamPort s)).tree 2)
+hx : x ∈ lowerSpine (actualP G pin (B7BBranch.seamPort s)).tower.spines j
+⊢ (B7A.into Q a 2) x ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x
+  has type
+    @Elem (Handle (actualP G pin (B7BBranch.seamPort s)).tree) (Stage (actualP G pin (B7BBranch.seamPort s)).tree 2)
+  but is expected to have type
+    @Elem (Handle (B7A.tree Q a)) (Stage (B7A.tree Q a) 2)
+  in the application
+    (B7A.into Q a 2) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row4_refreeze_r16_agy/dev/probe/R4AInhabit.lean:176:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑col '' range ⇑J.into.into
+in the target expression
+  Disjoint (⇑col '' range ⇑J.into.into) (physicalBoundary Q 3)
+
+case refine_3
+Q : LevelTree
+G : GeometricTower Q 3
+pin : BlockPin G
+B : SmoothStageLead.StageBase Q 3
+s : SmoothStageLead.SeamIndex Q 3
+C : SmoothStageLead.SeamCollar B s
+hs : s.d = 0
+lam : ℝ
+hpos : 0 < lam
+hlt : lam < 1
+J : Reembedding (actualP G pin (B7BBranch.seamPort s)).tower 2
+agree : J.AgreesUpTo 1 ⋯ ⋯
+a : PortIndex Q 0 := B7BBranch.seamPort s
+H : have a := rootPortOf Q s.d s.w;
+∃ h,
+  ∃ (hh : 0 < h) (hhε : h < C.ε),
+    ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ SmoothStageLead.SeamCompression.strip s.delta h),
+      C.Γ q ∈ range ⇑(B7A.into Q a 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+        q.2 = 0 ∧
+          ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+            SmoothStageLead.SeamCompression.compressionMap C hh hhε hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q :=
+  B7A.exists_strip_protects_branch_spines G pin C hs
+h : ℝ := Exists.choose H
+hh : 0 < Exists.choose H := Exists.choose (Exists.choose_spec H)
+hhε : Exists.choose H < C.ε := Exists.choose (Exists.choose_spec (Exists.choose_spec H))
+hprotect :
+  ∀ (j : Fin (2 + 1)) (q : ℂ × ℂ) (hq : q ∈ SmoothStageLead.SeamCompression.strip s.delta (Exists.choose H)),
+    C.Γ q ∈ range ⇑(B7A.into Q (rootPortOf Q s.d s.w) 2) ∩ lowerSpine G.spines ⟨↑j + 1, ⋯⟩ →
+      q.2 = 0 ∧
+        ∀ (lam : ℝ) (hlam_pos : 0 < lam) (hlam_lt : lam < 1),
+          SmoothStageLead.SeamCompression.compressionMap C ⋯ ⋯ hlam_pos hlam_lt ⟨C.Γ q, ⋯⟩ = C.Γ q
+col : C(↑(Stage (B7A.tree Q (B7BBranch.seamPort s)) 2), ↑(Stage Q (2 + 1))) := B7BBranch.canonical C hh hhε hpos hlt hs
+⊢ Disjoint (⇑col '' range ⇑J.into.into) (physicalBoundary Q 3)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    col
+  has type
+    @ContinuousMap (↑(Stage (B7A.tree Q (B7BBranch.seamPort s)) 2)) (↑(Stage Q (2 + 1))) instTopologicalSpaceSubtype
+      instTopologicalSpaceSubtype
+  but is expected to have type
+    @ContinuousMap (↑(Stage (actualP G pin (B7BBranch.seamPort s)).tree 2)) (↑(Stage Q 3)) instTopologicalSpaceSubtype
+      instTopologicalSpaceSubtype
+  in the application
+    ⇑col
+
+exit=1 killed=None peak_rss_kb=4509472 secs=227 run=004-R4AInhabit

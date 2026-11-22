@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CNativeChartDisk.lean:127:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tangentSpaceCast ?m.1839 ((fromCoord ∘ c) z) (f z)) ∘SL mfderiv% (fromCoord ∘ c) z
+in the target expression
+  mfderiv% (fromCoord ∘ c) z = mfderiv% fromCoord (c z) ∘SL mfderiv% c z
+
+E H M : Type
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+d : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞
+e : E ≃L[ℝ] FiveSpace
+f : ℂ → M
+hf : Continuous[_, inst✝²] f
+A : Set M
+hA : IsOpen[inst✝²] A
+hSafe : MapsTo f (ball 0 1) A
+hChart : MapsTo f (closedBall 0 1) d.source
+r : ℝ
+hr : 0 ≤ r
+hr₁ : r < 1
+hSmooth : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ f {z | r < ‖z‖}
+hInj : InjOn f (closedBall 0 1 ∩ {z | r < ‖z‖})
+hRank : ∀ z ∈ closedBall 0 1 ∩ {z | r < ‖z‖}, Injective ⇑(mfderiv% f z)
+δ : ℝ
+hδ : 0 < δ
+hδsub : closedBall 0 (δ + 1) ⊆ f ⁻¹' d.source
+R : ℝ := δ + 1
+hR : 1 < R
+hR₀ : 0 < R
+c : ℂ → FiveSpace := fun z => e (↑d.toPartialEquiv (f (radialRead R z)))
+V : Set FiveSpace := ⇑e.symm ⁻¹' d.target
+hV : IsOpen V
+hc : Continuous c
+hC : ∀ z ∈ closedBall 0 R, c z = e (↑d.toPartialEquiv (f z))
+hcMap : MapsTo c (closedBall 0 1) V
+hwSmooth : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, FiveSpace) ∞ (fun z => e (↑d.toPartialEquiv (f z))) ({z | r < ‖z‖} ∩ ball 0 R)
+hcSmooth : ContDiffOn ℝ ∞ c ({z | r < ‖z‖} ∩ ball 0 R)
+fromCoord : FiveSpace → M := ↑d.symm.toPartialEquiv ∘ ⇑e.symm
+toCoord : M → FiveSpace := ⇑e ∘ ↑d.toPartialEquiv
+hFrom : ContMDiffOn 𝓘(ℝ, FiveSpace) I ∞ fromCoord V
+hTo : ContMDiffOn I 𝓘(ℝ, FiveSpace) ∞ toCoord d.source
+hToFrom : ∀ {x : FiveSpace}, x ∈ V → toCoord (fromCoord x) = x
+hFromTo : ∀ {x : M}, x ∈ d.source → fromCoord (toCoord x) = x
+hLeft : ∀ {z : ℂ}, z ∈ closedBall 0 1 → fromCoord (c z) = f z
+hci : InjOn c (closedBall 0 1 ∩ {z | r < ‖z‖})
+z : ℂ
+hz : z ∈ closedBall 0 1 ∩ {z | r < ‖z‖}
+G : Set ℂ := {w | r < ‖w‖} ∩ ball 0 R
+hG : IsOpen G
+hzg : z ∈ G
+heq : f =ᶠ[𝓝 z] fromCoord ∘ c
+h1 : DifferentiableAt ℝ c z
+h2 : MDiffAt fromCoord (c z)
+hChain : mfderiv% (fromCoord ∘ c) z = mfderiv% fromCoord (c z) ∘SL mfderiv% c z
+⊢ Injective ⇑(fderiv ℝ c z)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CNativeChartDisk.lean:191:70: error(lean.invalidField): Invalid field `differentiableAt`: The environment does not contain `Exists.differentiableAt`, so it is not possible to project the field `differentiableAt` from an expression
+  hk
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ k p
+
+exit=1 killed=None peak_rss_kb=4079472 secs=19 run=120-I3CNativeChartDisk

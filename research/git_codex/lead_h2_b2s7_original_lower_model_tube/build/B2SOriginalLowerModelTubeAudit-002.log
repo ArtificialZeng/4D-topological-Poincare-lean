@@ -1,0 +1,15 @@
+exists_originalLowerModelTube X : Nonempty (OriginalLowerModelTube X)
+exists_originalLowerModelTube_safe X
+  hclear : ∃ B,
+  dfV fiveModel S.f C.strip.V (X.gamma B.sectionData.τ) = -1 ∧
+    OriginalCrossingEscape X ∧
+      OriginalCrossingNoReturn X (interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N)
+B.overlap : EqOn (lowerModelLift C B.sectionData.cp) (↑(lowerChart C).χ.symm)
+  (lowerNativeModelBall C ∩ lowerModelDomain C B.sectionData.cp B.sectionData.ρ)
+B.anchor_ray : lowerCoordinates X B.sectionData.τ = recombine ⋯ 0 (B.sectionData.r • lowerDirection X B.tail.T)
+OriginalLowerModelTube.native_field X B
+  hx : (mfderiv% (lowerExtendedModelChart C B.sectionData.cp) x) (toNativeField C.strip.V x) =
+  ModelField.modelField (lowerChart C).k (lowerChart C).r₀ (lowerExtendedModelChart C B.sectionData.cp x)
+OriginalLowerModelTube.potential_strict X B hx hη
+  hn : 0 < dfV fiveModel (lowerTubePotential X B.sectionData B.tail η) C.strip.V x
+B2S_LOWER_MODEL_TUBE_AUDIT_PASS owned=152 closure=59886 axioms=[Quot.sound, Classical.choice, propext]

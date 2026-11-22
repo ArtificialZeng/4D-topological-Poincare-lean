@@ -1,0 +1,36 @@
+exists_homeomorph_image_interior_closure_frontier_eq_unitBall.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {s : Set E} (hc : Convex ℝ s) (hne : (interior s).Nonempty) (hb : Bornology.IsBounded s) :
+  ∃ h, ⇑h '' interior s = ball 0 1 ∧ ⇑h '' closure s = closedBall 0 1 ∧ ⇑h '' frontier s = sphere 0 1
+Complex.imCLM : ℂ →L[ℝ] ℝ
+Complex.equivRealProdCLM : ℂ ≃L[ℝ] ℝ × ℝ
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z
+Complex.normSq_apply (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im
+Complex.norm_real (r : ℝ) : ‖↑r‖ = ‖r‖
+Complex.norm_mul (z w : ℂ) : ‖z * w‖ = ‖z‖ * ‖w‖
+Complex.norm_I : ‖Complex.I‖ = 1
+Homeomorph.preimage_interior.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (h : X ≃ₜ Y) (s : Set Y) : ⇑h ⁻¹' interior s = interior (⇑h ⁻¹' s)
+interior_closedBall.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (x : E) {r : ℝ} (hr : r ≠ 0) :
+  interior (closedBall x r) = ball x r
+interior_Ici.{u_1} {α : Type u_1} [TopologicalSpace α] [LinearOrder α] [OrderTopology α] [DenselyOrdered α]
+  [NoMinOrder α] {a : α} : interior (Ici a) = Ioi a
+interior_prod_eq.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (s : Set X) (t : Set Y) :
+  interior (s ×ˢ t) = interior s ×ˢ interior t
+convex_halfSpace_ge.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
+  [PosSMulMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | r ≤ f w}
+convex_closedBall.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a : E) (r : ℝ) :
+  Convex ℝ (closedBall a r)
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+Homeomorph.toOpenPartialHomeomorph.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ₜ Y) : OpenPartialHomeomorph X Y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModelAPI.lean:20:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.unitsSMul`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModelAPI.lean:21:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.smulOfNeZero`
+isOpen_lt.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsOpen {b | f b < g b}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModelAPI.lean:23:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.mem_interior`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FModelAPI.lean:24:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.isCompact_of_isBounded`
+
+exit=1 killed=None peak_rss_kb=4202352 secs=9 run=013-R11FModelAPI

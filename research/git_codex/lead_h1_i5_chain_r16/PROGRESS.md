@@ -1,0 +1,20 @@
+# PROGRESS — LEAD-R16-AGY-H1-I5
+
+- `19:16:52` START — read brief, `COMMON_R16.md`, `H1HandleTargetR2.lean`, `PROOF_DAG.md`, `freedman1982.txt` (exit 0)
+- `19:23:15` SCOPE — created `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16` via `mkscope_from.py` from `lead_h1_i2_geometry/environment/environment.json` (exit 0)
+- `19:30:11` T1 — wrote `LANE_STATUS.md` and `CHAIN.md` after import/StepControl probe `002-check_imports` (exit 0)
+- `19:36:58` T2 — officially built `I5CStatements` (`I5CStatements-001.json`, 293 lines, exit 0)
+- `19:40:37` T2 — officially built `I5COuterSite` (`I5COuterSite-001.json`, 215 lines, exit 0)
+- `19:48:45` T3 — officially built `I5CNullHomotopy` (`I5CNullHomotopy-001.json`, 54 lines, exit 0; **L2 PROVED UNCONDITIONALLY**)
+- `19:52:44` T3 — officially built `I5CDiskApproxReduce` (`I5CDiskApproxReduce-001.json`, 163 lines, exit 0; **Risk #1 XL REDUCED** to L3a/L3b/L3c)
+- `20:00:25` T2 — officially built `I5CNeatTransverse` (`I5CNeatTransverse-001.json`, 218 lines, exit 0)
+- `20:02:20` T3 — officially built `I5CPi1Disk` (`I5CPi1Disk-001.json`, 284 lines, exit 0)
+- `20:05:10` T3 — officially built `I5CPeelFinite` (`I5CPeelFinite-001.json`, 298 lines, exit 0; **Risk #2 finiteness PROVED UNCONDITIONALLY & REDUCED** to `InnermostSubdiskLeaf`)
+- `20:06:30` T2 — officially built `I5CPeelStep` (`I5CPeelStep-001.json`, 219 lines, exit 0)
+- `20:18:10` T2 — officially built `I5CReduction` (`I5CReduction-001.json`, 285 lines, exit 0; **T2 DONE**: `i5GeometryW_of_leaves` and `i5GeometryR2_of_leaves`)
+- `20:19:00` T3 — rebuilt `I5CPi1Disk` (`I5CPi1Disk-002.json`, 284 lines, exit 0; exported `path_in_U2_homotopic_to_U1_inter_U2`)
+- `20:28:15` T3 — officially built `I5CPi1DiskSubdiv` (`I5CPi1DiskSubdiv-001.json`, 286 lines, exit 0)
+- `20:33:40` T3 — officially built `I5CPi1Sphere` (`I5CPi1Sphere-001.json`, 160 lines, exit 0)
+- `20:50:15` T3 — officially built `I5CStatus` (`I5CStatus-001.json`, 75 lines, exit 0; consolidated `i5GeometryW_of_open_leaves`, `i5GeometryR2_of_open_leaves`, and consumer wiring `improveTargets_of_i5_open_leaves`)
+- `20:52:56` AUDIT — officially built `I5CAudit` (`I5CAudit-001.json`, 134 lines, exit 0; 12 owned modules, 357 roots, exact types PASS, closure axioms = `{propext, Classical.choice, Quot.sound}`)
+- `20:53:30` DONE — wrote `HANDOFF.md`, verified all 13 `source/I5C*.lean` modules ≤ 300 lines and clean std3 closure.

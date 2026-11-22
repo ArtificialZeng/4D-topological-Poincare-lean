@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:37:18: error: Type mismatch
+  hy
+has type
+  y ∈ B.box
+but is expected to have type
+  ↑B.e5.symm.toPartialEquiv
+      (↑B.e.toPartialEquiv (↑B.e5.toOpenPartialHomeomorph.symm (↑B.e5.toOpenPartialHomeomorph y))) ∈
+    B.box
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:47:18: error: Type mismatch
+  hy
+has type
+  y ∈ B.openBox
+but is expected to have type
+  ↑B.e5.symm.toPartialEquiv
+      (↑B.e.toPartialEquiv (↑B.e5.toOpenPartialHomeomorph.symm (↑B.e5.toOpenPartialHomeomorph y))) ∈
+    B.openBox
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:58:50: error(lean.invalidField): Invalid field `continuous_time`: The environment does not contain `Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.continuous_time`, so it is not possible to project the field `continuous_time` from an expression
+  C.flow
+of type `RelativeGradientFlow C.strip`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:69:93: error: unsolved goals
+B : B2CProductBornStateR3b
+C : B2CProductCubicStripR3b B
+x : ↑ProductNativeR3b
+t : ℝ
+ht : C.flow.flow t x ∈ ↑B.e.toPartialEquiv '' B.box
+hD : MDiffAt ↑B.e5.symm.toPartialEquiv (C.flow.flow t x)
+he :
+  HasMFDerivAt% (fun t => C.flow.flow t x) t
+    (ContinuousLinearMap.smulRight 1 (C.strip.V ((fun t => C.flow.flow t x) t)))
+hComp :
+  HasMFDerivAt% (↑B.e5.symm.toPartialEquiv ∘ fun t => C.flow.flow t x) t
+    (mfderiv% ↑B.e5.symm.toPartialEquiv (C.flow.flow t x) ∘SL
+      ContinuousLinearMap.smulRight 1 (C.strip.V ((fun t => C.flow.flow t x) t)))
+⊢ (mfderiv% ↑B.e5.symm.toPartialEquiv (C.flow.flow t x)) (C.strip.V (C.flow.flow t x)) =
+    (mfderiv% ↑B.e5.symm.toPartialEquiv (C.flow.flow t x)) (C.strip.V (C.flow.flow t x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:73:14: error(lean.invalidField): Invalid field `congr_fderiv`: The environment does not contain `And.congr_fderiv`, so it is not possible to project the field `congr_fderiv` from an expression
+  hComp
+of type
+  ContinuousAt (↑B.e5.symm.toPartialEquiv ∘ fun t => C.flow.flow t x) t ∧
+    HasFDerivWithinAt (writtenInExtChartAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E5) t (↑B.e5.symm.toPartialEquiv ∘ fun t => C.flow.flow t x))
+      (↑(tangentSpaceCastModel 𝓘(ℝ, E5) ((↑B.e5.symm.toPartialEquiv ∘ fun t => C.flow.flow t x) t)) ∘SL
+        (mfderiv% ↑B.e5.symm.toPartialEquiv (C.flow.flow t x) ∘SL
+            ContinuousLinearMap.smulRight 1 (C.strip.V ((fun t => C.flow.flow t x) t))) ∘SL
+          ↑(tangentSpaceCastModel 𝓘(ℝ, ℝ) t).symm)
+      (range ↑𝓘(ℝ, ℝ)) (↑(extChartAt 𝓘(ℝ, ℝ) t) t)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:74:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:85:2: error: Tactic `apply` failed: could not unify the conclusion of `@ContinuousLinearMap.ext_ring`
+  ?f = ?g
+with the goal
+  (fun u => C.read x u i) = ⇑(ContinuousLinearMap.proj i) ∘ C.read x
+
+Note: The full type of `@ContinuousLinearMap.ext_ring` is
+  ∀ {R₁ : Type ?u.46} [inst : Semiring R₁] {M₁ : Type ?u.45} [inst_1 : TopologicalSpace M₁] [inst_2 : AddCommMonoid M₁]
+    [inst_3 : Module R₁ M₁] [inst_4 : TopologicalSpace R₁] {f g : R₁ →L[R₁] M₁}, f 1 = g 1 → f = g
+
+case e'_11
+B : B2CProductBornStateR3b
+C : B2CProductCubicStripR3b B
+x : ↑ProductNativeR3b
+t : ℝ
+ht : C.flow.flow t x ∈ ↑B.e.toPartialEquiv '' B.box
+i : Fin 5
+h :
+  HasFDerivAt (⇑(ContinuousLinearMap.proj i) ∘ C.read x)
+    (ContinuousLinearMap.proj i ∘SL ContinuousLinearMap.smulRight 1 (C.fieldInChart (C.read x t))) t
+⊢ (fun u => C.read x u i) = ⇑(ContinuousLinearMap.proj i) ∘ C.read x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductStripReadR3b.lean:114:6: error: Type mismatch: After simplification, term
+  HasDerivAt.hasDerivWithinAt he
+ has type
+  @HasDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun u => C.read x u i) ∘ Neg.neg) (-C.fieldInChart (C.read x (-u)) i) (Ici u) u
+but is expected to have type
+  @HasDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun u => C.read x (-u) i) (-C.fieldInChart (C.read x (-u)) i)
+    (Ici u) u
+
+exit=1 killed=None peak_rss_kb=4735360 secs=13 run=063-B2CProductStripReadR3b

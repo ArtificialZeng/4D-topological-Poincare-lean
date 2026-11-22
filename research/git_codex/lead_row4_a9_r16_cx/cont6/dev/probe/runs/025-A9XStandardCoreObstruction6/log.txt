@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XStandardCoreObstruction6.lean:65:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑φ.toOpenPartialHomeomorph.symm (↑φ.toOpenPartialHomeomorph (nativeStageCoord a ↑(b l hl)))
+in the target expression
+  ↑φ.toOpenPartialHomeomorph.symm (↑φ.toPartialEquiv (nativeStageCoord a ↑(b l hl))) = nativeStageCoord a ↑(b l hl)
+
+Q : LevelTree
+S : SmoothStage Q 2
+C : OrientedCharts FourSpace (Handle Q)
+hc : RootChartsCompatible S C
+a : PortIndex Q 1
+hs : Q.sign 1 a.fst a.snd = false
+f : C(Plane, R2.Complement Q)
+hfix : ∀ z ∉ joinSupport a, f z = (actualExtendedCore Q a) z
+I : ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 C) f
+hstd : I.source = standardCharts Plane
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2) := S.manifold
+γ : ℝ → Plane := positiveCenterSource a
+z : Plane := γ 0
+φ : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(Stage Q 2) ∞
+hsrc : φ.source = ThreeStageSmoothAtlas.blockSrc (some (rightPort a))
+hφ :
+  ∀ (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ ThreeStageSmoothAtlas.blockSrc (some (rightPort a))),
+    ↑φ.toPartialEquiv p =
+      (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a)) ⟨p, hp⟩)
+b : (l : ℝ) → |l| < 1 / 64 → ↑strictStrip := fun l hl => ⟨unscaleGenerator (positiveCenterRaw l), ⋯⟩
+w : FourSpace := nativeStageCoord a ↑(b 0 positiveCenter_zero_small)
+hmem : ∀ (l : ℝ) (hl : |l| < 1 / 64), nativeStageCoord a ↑(b l hl) ∈ φ.source
+hlocal :
+  ∀ (l : ℝ) (hl : |l| < 1 / 64), γ l ∉ joinSupport a → ↑φ.toPartialEquiv (nativeStageCoord a ↑(b l hl)) = ↑(f (γ l))
+hw : w ∈ φ.source
+hzero : ↑φ.toPartialEquiv w = ↑(f z)
+hz : z ∈ I.source.regular
+hN₀ :
+  ContDiffAt ℝ ∞ (fun x => ↑φ.symm.toPartialEquiv ↑(f (↑((standardCharts Plane).chart z).symm x)))
+    (↑((standardCharts Plane).chart z) z)
+N : Plane → GlobalSelfPlumbing.Ambient := fun y => ↑φ.symm.toPartialEquiv ↑(f y)
+hN : ContDiffAt ℝ ∞ N z
+P : GlobalSelfPlumbing.Ambient →L[ℝ] GlobalSelfPlumbing.Ambient :=
+  ThreeStageSmoothAtlas.portMap (Q.sign 1 a.fst) (rightPort a)
+c : FourSpace := (FiniteKinkPorts.center (rightPort a), 0)
+U : FourSpace → ℝ := fun v => (P (v - c)).1.im
+hU : ContDiff ℝ ∞ U
+g : ℝ → ℝ := U ∘ N ∘ γ
+hg : DifferentiableAt ℝ g 0
+hsmall : ∀ᶠ (l : ℝ) in 𝓝 0, |l| < 1 / 64
+l : ℝ
+hl : |l| < 1 / 64
+hOff : positiveCenterSource a l ∉ joinSupport a
+⊢ ↑φ.toOpenPartialHomeomorph.symm (↑φ.toPartialEquiv (nativeStageCoord a ↑(b l hl))) = nativeStageCoord a ↑(b l hl)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont6/dev/probe/A9XStandardCoreObstruction6.lean:76:5: error(lean.unknownIdentifier): Unknown constant `differentiableAt_const.mul`
+
+exit=1 killed=None peak_rss_kb=4534048 secs=64 run=025-A9XStandardCoreObstruction6

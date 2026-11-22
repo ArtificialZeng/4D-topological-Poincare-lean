@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CStateCollarR3.lean:51:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (NormedSpace.fromTangentSpace (D.base ?x)) ((mfderiv% D.base ?x) (?V ?x))
+in the target expression
+  (NormedSpace.fromTangentSpace (S.f x)) ((mfderiv% D.base x) (toNativeField D.Vref x)) < 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+hA : AdmissibleInputR3 Z D
+S : MorseState D
+x : ↑(W U)
+hx : x ∈ closure[instTopologicalSpaceSubtype] D.N ∩ Z.carrier
+hv : dfV fiveModel S.f S.V x = dfV fiveModel S.f D.Vref x
+he : toFiveField (toNativeField D.Vref) = D.Vref
+⊢ (NormedSpace.fromTangentSpace (S.f x)) ((mfderiv% D.base x) (toNativeField D.Vref x)) < 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% D.base x
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (D.base x))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (D.base x))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (D.base x)).toAddCommMonoid (instModuleTangentSpace nativeModel x)
+      (instModuleTangentSpace 𝓘(ℝ, ℝ) (D.base x))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (S.f x))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (S.f x)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (S.f x)).toAddCommMonoid
+      (instModuleTangentSpace nativeModel x) (instModuleTangentSpace 𝓘(ℝ, ℝ) (S.f x))
+  in the application
+    ⇑(mfderiv% D.base x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CStateCollarR3.lean:69:8: warning: `ext` did not consume the patterns `r`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CStateCollarR3.lean:70:49: error(lean.unknownIdentifier): Unknown identifier `r`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CStateCollarR3.lean:71:6: error(lean.unknownIdentifier): Unknown identifier `r`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CStateCollarR3.lean:81:31: error: Application type mismatch: The argument
+  (S.range (γ u) (hZ (mem_range_self u))).left
+has type
+  0 ≤ S.f (γ u)
+but is expected to have type
+  S.f (γ t) ≤ ?m.533
+in the application
+  Eq.trans_le (Eq.symm he) (S.range (γ u) (hZ (mem_range_self u))).left
+
+exit=1 killed=None peak_rss_kb=4673776 secs=57 run=064-B2CStateCollarR3

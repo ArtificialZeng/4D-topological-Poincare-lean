@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:61:11: error: Type mismatch
+  hLink (e k)
+has type
+  Nonempty (DiskMarkComparison E.presentation (e k) (E.disk (e k)).read)
+but is expected to have type
+  Nonempty
+    (DiskMarkComparison (restrictGeometry E hLink e he hSpan).presentation k
+      ((restrictGeometry E hLink e he hSpan).disk k).read)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:83:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @HEq ?m.154 ?m.155 ?m.154 ?m.156
+in the target expression
+  @HEq (contourComponents N (E.disk (e ⟨k, c⟩.fst)).read) ⟨k, c⟩.snd (contourComponents N (E.disk (e ⟨k, c'⟩.fst)).read)
+    ⟨k, c'⟩.snd
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+hLink : ExchangeGeometry.MarkedReads E
+m : ℕ
+e : Fin m → Fin E.presentation.count
+he : Injective e
+hSpan :
+  ∀ (s : Side) (p q : SidePart s X) (γ : Path ((intoTail s X) p) ((intoTail s X) q)),
+    RelativeWord (fun k => E.presentation.mark (e k)) s γ
+k : Fin (restrictGeometry E hLink e he hSpan).presentation.count
+c c' : contourComponents N ((restrictGeometry E hLink e he hSpan).disk k).read
+h : restrictComponents E hLink e he hSpan ⟨k, c⟩ = restrictComponents E hLink e he hSpan ⟨k, c'⟩
+h1 : e k = e k
+h2 : ⟨k, c⟩.snd ≍ ⟨k, c'⟩.snd
+⊢ ⟨k, c⟩ = ⟨k, c'⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:99:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:100:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:108:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VRestrict.lean:109:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=4401488 secs=14 run=008-I3VRestrict

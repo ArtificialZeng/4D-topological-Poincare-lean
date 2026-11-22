@@ -1,0 +1,28 @@
+SUPPLIER_PASS H3OriginalLensFilling Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads
+SUPPLIER_PASS H3OriginalLensFilling Poincare4D.H3.OriginalSheetPair.originalLensFilling_holds
+SUPPLIER_PASS H3OriginalLensFillingRaw Poincare4D.H3.OriginalSheetPair.originalLensFillingTarget
+SUPPLIER_PASS H3OriginalSheetPairRaw Poincare4D.H3.OriginalSheetPair.physicalCircle
+SUPPLIER_PASS H3OriginalPhysicalCircle Poincare4D.H3.OriginalSheetPair.physicalCircle_holds
+SUPPLIER_PASS H3OriginalSheetPair Poincare4D.H3.OriginalSheetPair.original_descending_embedding
+SUPPLIER_PASS H3OriginalSheetPair Poincare4D.H3.OriginalSheetPair.original_ascending_embedding
+SUPPLIER_PASS H3OriginalCircleNullity Poincare4D.H3.OriginalSheetPair.originalCircleNullity_holds
+SUPPLIER_PASS WholeCollarTarget Poincare4D.WholeWhitneyCollar.BoundaryComparison
+SUPPLIER_PASS RetainedWhitneyLensFillingTarget Poincare4D.ActualRetainedWhitneyLensFilling.retainedWhitneyCircleRead
+SUPPLIER_PASS RetainedWhitneyLensFillingCore Poincare4D.ActualRetainedWhitneyLensFilling.retainedWhitneyLensFillingTarget_holds
+DIRECT_USES_PASS Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads
+DIRECT_USES_PASS Poincare4D.H3.OriginalSheetPair.originalLensFilling_holds
+EXACT_TYPE_PASS Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads
+EXACT_TYPE_PASS Poincare4D.H3.OriginalSheetPair.originalLensFilling_holds
+OWNED_MODULE H3OriginalLensFillingRaw declarations=3
+OWNED_MODULE H3OriginalLensFilling declarations=5
+INIT_RUNTIME_OVERRIDE_PASS [(Lean.Name.num, Lean.Name.num._override),
+ (Lean.Name.str, Lean.Name.str._override),
+ (Lean.Name.anonymous, Lean.Name.anonymous._override),
+ (Nat.repr, Nat.reprFast),
+ (List.attachWith, _private.Init.Data.List.Attach.0.List.attachWithImpl),
+ (Array.foldlM, Array.foldlMUnsafe)]
+AUDIT PASS owned=8 closure=61601 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3.OriginalSheetPair.originalLensFilling_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

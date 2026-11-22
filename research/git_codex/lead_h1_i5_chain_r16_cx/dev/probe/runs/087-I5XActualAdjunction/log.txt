@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XActualAdjunction.lean:160:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟦p⟧
+in the target expression
+  (Path.Homotopic.Quotient.mk p).map f = (Path.Homotopic.Quotient.mk q).map f
+
+A B : Type
+inst✝¹ : TopologicalSpace A
+inst✝ : TopologicalSpace B
+e : A ≃ₜ B
+x : A
+f : C(A, B) := { toFun := ⇑e, continuous_toFun := ⋯ }
+g : C(B, A) := { toFun := ⇑e.symm, continuous_toFun := ⋯ }
+hpoint : ∀ (a : A), g (f a) = a
+hpoint' : ∀ (b : B), f (g b) = b
+a b : FundamentalGroup A x
+hab :
+  (FundamentalGroup.map { toFun := ⇑e, continuous_toFun := ⋯ } x) a =
+    (FundamentalGroup.map { toFun := ⇑e, continuous_toFun := ⋯ } x) b
+p : Path x x
+hp : ⟦p⟧ = a.toPath
+q : Path x x
+hq : ⟦q⟧ = b.toPath
+⊢ (Path.Homotopic.Quotient.mk p).map f = (Path.Homotopic.Quotient.mk q).map f
+
+exit=1 killed=None peak_rss_kb=4182656 secs=5 run=087-I5XActualAdjunction

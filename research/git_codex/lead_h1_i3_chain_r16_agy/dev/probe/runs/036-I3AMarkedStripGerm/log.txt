@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AMarkedStripGerm.lean:122:83: error(lean.invalidField): Invalid field `congr`: The environment does not contain `And.congr`, so it is not possible to project the field `congr` from an expression
+  HasMFDerivAt.hasMFDerivWithinAt
+    (MDifferentiableAt.hasMFDerivAt (ContMDiff.mdifferentiableAt (ProductFlowStrip.flow_smooth F) ?m.743))
+of type
+  ContinuousWithinAt F.flow ?m.788 ?m.787 ∧
+    HasFDerivWithinAt (writtenInExtChartAt radialModel productModel ?m.787 F.flow)
+      (↑(tangentSpaceCastModel productModel (F.flow ?m.787)) ∘SL
+        mfderiv% F.flow ?m.787 ∘SL ↑(tangentSpaceCastModel radialModel ?m.787).symm)
+      (↑(extChartAt radialModel ?m.787).symm ⁻¹' ?m.788 ∩ range ↑radialModel) (↑(extChartAt radialModel ?m.787) ?m.787)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AMarkedStripGerm.lean:142:97: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+p q : ↑(W U)
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+E : FullLowerEmbedding D
+K : FullUpperEmbedding T
+S : OriginalMarkedNormalField E K
+F : ProductFlowStrip S
+hU : UniqueMDiff[radialDomain F.w₀]
+hcomp_deriv :
+  ∀ u ∈ radialDomain F.w₀, mfderiv% capInProduct (F.lift u) ∘SL mfderiv[radialDomain F.w₀] F.lift u = mfderiv% F.flow u
+z : Circle
+hz0 : (z, 0) ∈ radialDomain F.w₀
+hcast : ∀ (w₁ w₂ : ↑(W U)), w₁ = w₂ → ∀ (v : NativeVector), (mfderiv% capInProduct w₁) v = (mfderiv% capInProduct w₂) v
+x : TangentSpace (𝓡 1) z
+hc :
+  (mfderiv% capInProduct (F.lift (z, 0))) (↑(mfderiv[radialDomain F.w₀] F.lift (z, 0)) (x, 0)) =
+    (mfderiv% F.flow (z, 0)) (x, 0)
+ι : Circle → Circle × ℝ := fun w => (w, 0)
+hι : ContMDiff (𝓡 1) radialModel ∞ ι
+hpm : (mfderiv% fun x => (id x, 0)) z = (mfderiv% id z).prod ((mfderiv% fun x => 0) z)
+⊢ (x, 0) = (x, 0)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AMarkedStripGerm.lean:168:96: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+p q : ↑(W U)
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+E : FullLowerEmbedding D
+K : FullUpperEmbedding T
+S : OriginalMarkedNormalField E K
+F : ProductFlowStrip S
+hU : UniqueMDiff[radialDomain F.w₀]
+hcomp_deriv :
+  ∀ u ∈ radialDomain F.w₀, mfderiv% capInProduct (F.lift u) ∘SL mfderiv[radialDomain F.w₀] F.lift u = mfderiv% F.flow u
+z : Circle
+hz0 : (z, 0) ∈ radialDomain F.w₀
+hcast : ∀ (w₁ w₂ : ↑(W U)), w₁ = w₂ → ∀ (v : NativeVector), (mfderiv% capInProduct w₁) v = (mfderiv% capInProduct w₂) v
+hcol1 :
+  ∀ (x : TangentSpace (𝓡 1) z),
+    (mfderiv[radialDomain F.w₀] F.lift (z, 0)) (x, 0) = (mfderiv% (diskBoundaryRead E K) z) x
+hc :
+  (mfderiv% capInProduct (F.lift (z, 0))) (↑(mfderiv[radialDomain F.w₀] F.lift (z, 0)) (0, 1)) =
+    (mfderiv% F.flow (z, 0)) (0, 1)
+ι : ℝ → Circle × ℝ := fun t => (z, t)
+hι : ContMDiff 𝓘(ℝ, ℝ) radialModel ∞ ι
+hpm : (mfderiv% fun x => (z, id x)) 0 = ((mfderiv% fun x => z) 0).prod (mfderiv% id 0)
+⊢ (0, 1) = (0, 1)
+
+exit=1 killed=None peak_rss_kb=4393088 secs=70 run=036-I3AMarkedStripGerm

@@ -1,0 +1,736 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:147:10: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+hn : (K₁ \ V).Nonempty
+p : ↑(W U)
+hp : p ∈ K₁ \ V
+hmin : IsMinOn NY.ρ (K₁ \ V) p
+hpρ : NY.c < NY.ρ p
+δ : ℝ := min (ε / 2) ((NY.ρ p - NY.c) / 2)
+w : ↑(W U)
+hw : w ∈ K₁
+hwρ : NY.ρ w ≤ NY.c + δ
+hwV : w ∉ V
+h1 : w ∈ {x | (fun x => NY.ρ p ≤ NY.ρ x) x}
+h2 : δ ≤ (NY.ρ p - NY.c) / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:167:61: error: Type mismatch
+  le_total ?m.1421 ?m.1422
+has type
+  ?m.1421 ≤ ?m.1422 ∨ ?m.1422 ≤ ?m.1421
+but is expected to have type
+  z ∈ D1 ∪ D2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:175:46: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+D1 : Set ↑UnitDisk := {z | NY.ρ ↑(f₁ z) ≤ NY.c + margin z}
+D2 : Set ↑UnitDisk := {z | NY.c + margin z ≤ NY.ρ ↑(f₁ z)}
+hρc : Continuous fun z => NY.ρ ↑(f₁ z)
+z : DGP.DiskDomain (Disk 2)
+hz : z ∈ D1
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + δ
+a✝ : ((Subtype.val ∘ ⇑f₁) z, ((fun x => NY.c) + margin - fun z => NY.ρ ↑(f₁ z)) z).2 ≤ -ε
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:176:11: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+D1 : Set ↑UnitDisk := {z | NY.ρ ↑(f₁ z) ≤ NY.c + margin z}
+D2 : Set ↑UnitDisk := {z | NY.c + margin z ≤ NY.ρ ↑(f₁ z)}
+hρc : Continuous fun z => NY.ρ ↑(f₁ z)
+z : DGP.DiskDomain (Disk 2)
+hz : z ∈ D1
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + δ
+a✝ : ε ≤ ((Subtype.val ∘ ⇑f₁) z, ((fun x => NY.c) + margin - fun z => NY.ρ ↑(f₁ z)) z).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:193:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NY.ρ (F (↑(f₁ z), ?m.1891))
+in the target expression
+  F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) ∈ {x | NY.c ≤ NY.ρ x}
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+z : ↑UnitDisk
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+⊢ F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) ∈ {x | NY.c ≤ NY.ρ x}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:193:26: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+z : ↑UnitDisk
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+a✝ : ?m.1891 ≤ -ε
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:193:68: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+z : ↑UnitDisk
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+a✝ : ε ≤ ?m.1891
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:202:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:212:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NY.ρ (F (↑(f₁ z), ?m.2140))
+in the target expression
+  F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) ∈ {x | NY.c < NY.ρ x}
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+hf₂_Y : ∀ (z : ↑UnitDisk), f₂_fun z ∈ Y
+hf₂_bdry : ∀ (q : ↑CollarSphere), f₂_fun (sphereIntoDisk q) = ↑(gBdry q)
+z : ↑UnitDisk
+hz : ↑z ∉ sphere 0 1
+hlt : ‖↑z‖ < 1
+hm_pos : 0 < margin z
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+⊢ F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) ∈ {x | NY.c < NY.ρ x}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:212:26: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+hf₂_Y : ∀ (z : ↑UnitDisk), f₂_fun z ∈ Y
+hf₂_bdry : ∀ (q : ↑CollarSphere), f₂_fun (sphereIntoDisk q) = ↑(gBdry q)
+z : ↑UnitDisk
+hz : ↑z ∉ sphere 0 1
+hlt : ‖↑z‖ < 1
+hm_pos : 0 < margin z
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+a✝ : ?m.2140 ≤ -ε
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:212:68: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+hf₂_Y : ∀ (z : ↑UnitDisk), f₂_fun z ∈ Y
+hf₂_bdry : ∀ (q : ↑CollarSphere), f₂_fun (sphereIntoDisk q) = ↑(gBdry q)
+z : ↑UnitDisk
+hz : ↑z ∉ sphere 0 1
+hlt : ‖↑z‖ < 1
+hm_pos : 0 < margin z
+hle : NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+hge : NY.c ≤ NY.ρ ↑(f₁ z)
+hV' : ↑(f₁ z) ∈ V
+a✝ : ε ≤ ?m.2140
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:214:6: error: linarith failed to find a contradiction
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+Y B : Set ↑(W U)
+NY : NeatFrontier U Y
+hK : IsCompact (compactCompl Y)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : C(↑UnitDisk, ↑Y)
+hfB : ∀ (z : ↑UnitDisk), ↑(f z) ∈ B
+hfF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(f z) ∈ frontier Y
+c : ↑(integralRelativeHomology 2 unitDiskBoundary)
+hY : IsClosed[instTopologicalSpaceSubtype] Y
+fBdry : C(↑CollarSphere, ↑(frontier Y)) := collarDiskBoundary f hfF
+gBdry : C(↑CollarSphere, ↑(frontier Y))
+Hbdry : fBdry.Homotopy gBdry
+hHB : ∀ (p : ↑I × ↑CollarSphere), ↑(Hbdry p) ∈ B
+hgI : ∀ (a : ↑CollarSphere), ↑(gBdry a) ∈ interiorStratum U
+hgB : ∀ (q : ↑CollarSphere), ↑(gBdry q) ∈ B
+YB : Set ↑(W U) := Y ∩ B
+f₀ : C(↑UnitDisk, ↑YB) := { toFun := fun z => ⟨↑(f z), ⋯⟩, continuous_toFun := ⋯ }
+g₀ : C(↑CollarSphere, ↑YB) := { toFun := fun q => ⟨↑(gBdry q), ⋯⟩, continuous_toFun := ⋯ }
+H₀ : (f₀.comp sphereIntoDisk).Homotopy g₀ :=
+  { toFun := fun p => ⟨↑(Hbdry p), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := collarCircleToSphere (collarTurn 0)
+f₁ : C(DGP.DiskDomain (Disk 2), ↑YB)
+hf₁S : ∀ (q : ↑CollarSphere), f₁ ⟨↑q, ⋯⟩ = g₀ q
+K₁ : Set ↑(W U) := range fun z => ↑(f₁ z)
+hK₁_comp : IsCompact K₁
+L : Set ↑(W U) := K₁ ∩ {w | NY.ρ w = NY.c}
+hL_comp : IsCompact L
+hK₁_B : K₁ ⊆ B
+hK₁_Y : K₁ ⊆ Y
+V : Set ↑(W U)
+ε : ℝ
+F : ↑(W U) × ℝ → ↑(W U)
+hV : IsOpen[instTopologicalSpaceSubtype] V
+hLV : L ⊆ V
+hε : 0 < ε
+hFs : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ F (V ×ˢ Ioo (-ε) ε)
+hF0 : ∀ w ∈ V, F (w, 0) = w
+hFρ : ∀ w ∈ V, ∀ t ∈ Ioo (-ε) ε, NY.ρ (F (w, t)) = NY.ρ w + t
+hFO : MapsTo F (V ×ˢ Ioo (-ε) ε) B
+hK₁ρ : ∀ w ∈ K₁, NY.c ≤ NY.ρ w
+δ : ℝ
+hδ0 : 0 < δ
+hδε : δ < ε
+hWV : ∀ w ∈ K₁, NY.ρ w ≤ NY.c + δ → w ∈ V
+margin : ↑UnitDisk → ℝ := fun z => δ * (1 - ‖↑z‖)
+hmargin_cont : Continuous margin
+hmargin_nn : ∀ (z : ↑UnitDisk), 0 ≤ margin z
+hmargin_le : ∀ (z : ↑UnitDisk), margin z ≤ δ
+f₂_fun : ↑UnitDisk → ↑(W U) :=
+  fun z => if NY.ρ ↑(f₁ z) ≤ NY.c + margin z then F (↑(f₁ z), NY.c + margin z - NY.ρ ↑(f₁ z)) else ↑(f₁ z)
+hf₂_cont : Continuous[_, instTopologicalSpaceSubtype] f₂_fun
+hf₂_B : ∀ (z : ↑UnitDisk), f₂_fun z ∈ B
+hf₂_Y : ∀ (z : ↑UnitDisk), f₂_fun z ∈ Y
+hf₂_bdry : ∀ (q : ↑CollarSphere), f₂_fun (sphereIntoDisk q) = ↑(gBdry q)
+z : ↑UnitDisk
+hz : ↑z ∉ sphere 0 1
+hlt : ‖↑z‖ < 1
+hm_pos : 0 < margin z
+hle : ¬NY.ρ ↑(f₁ z) ≤ NY.c + margin z
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:247:4: error: Type mismatch: After simplification, term
+  (height_mem_interiorStratum_iff ↑(gBdry q)).mp (hgI q)
+ has type
+  0 < (↑↑(gBdry q)).2 ∧ (↑↑(gBdry q)).2 < 1
+but is expected to have type
+  (0, q) ∈ Ω₂
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:256:21: error: Application type mismatch: The argument
+  hs₀_mem.left
+has type
+  s₀ ∈ D₁
+but is expected to have type
+  ?m.3084.1 ∈ D₁
+in the application
+  And.intro hs₀_mem.left
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:266:46: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbeInteriorDiskPush.lean:266:21: error: Application type mismatch: The argument
+  hs₀_mem.right
+has type
+  s₀ ∈ D₂
+but is expected to have type
+  ?m.3176.1 ∈ D₂
+in the application
+  And.intro hs₀_mem.right
+
+exit=1 killed=None peak_rss_kb=4480192 secs=14 run=017-ProbeInteriorDiskPush

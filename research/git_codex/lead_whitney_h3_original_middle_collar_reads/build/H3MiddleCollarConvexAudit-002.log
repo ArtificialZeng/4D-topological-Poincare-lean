@@ -1,0 +1,28 @@
+SUPPLIER_PASS H3MiddleCollarConvexCore Poincare4D.H3.OriginalMiddleEdge.convex_physical_seam
+SUPPLIER_PASS H3OriginalMiddleCollarReads Poincare4D.H3.OriginalMiddleEdge.original_middle_convex_strips
+SUPPLIER_PASS H3MiddleCollarConvexRaw Poincare4D.H3.OriginalMiddleEdge.PhysicalStripOverlap
+SUPPLIER_PASS H3MiddleCollarConvexRaw Poincare4D.H3.OriginalMiddleEdge.convexPhysicalStripResult
+SUPPLIER_PASS NativeWhitneyPhysicalSeamCore Poincare4D.ActualNativeWhitneyPhysicalSeam.nativeWhitneyPhysicalSeamTarget_holds
+SUPPLIER_PASS NativeWhitneyMiddleArcDataTarget Poincare4D.ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty
+SUPPLIER_PASS H3OriginalMiddleTubes Poincare4D.H3.OriginalMiddleEdge.TubePair.d_read
+SUPPLIER_PASS H3OriginalMiddleTubes Poincare4D.H3.OriginalMiddleEdge.TubePair.a_read
+SUPPLIER_PASS H3OriginalInteriorLensFillingRaw Poincare4D.H3.OriginalSheetPair.ChosenOriginalLensFilling
+SUPPLIER_PASS H3OriginalLensFilling Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads
+DIRECT_USES_PASS Poincare4D.H3.OriginalMiddleEdge.convex_physical_seam
+DIRECT_USES_PASS Poincare4D.H3.OriginalMiddleEdge.original_middle_convex_strips
+EXACT_TYPE_PASS Poincare4D.H3.OriginalMiddleEdge.convex_physical_seam
+EXACT_TYPE_PASS Poincare4D.H3.OriginalMiddleEdge.original_middle_convex_strips
+OWNED_MODULE H3MiddleCollarConvexRaw declarations=27
+OWNED_MODULE H3MiddleCollarConvexCore declarations=6
+OWNED_MODULE H3OriginalMiddleCollarReads declarations=1
+INIT_RUNTIME_OVERRIDE_PASS [(Lean.Name.num, Lean.Name.num._override),
+ (Lean.Name.str, Lean.Name.str._override),
+ (Lean.Name.anonymous, Lean.Name.anonymous._override),
+ (Nat.repr, Nat.reprFast),
+ (List.attachWith, _private.Init.Data.List.Attach.0.List.attachWithImpl),
+ (Array.foldlM, Array.foldlMUnsafe)]
+AUDIT PASS owned=34 closure=61947 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.H3.OriginalMiddleEdge.convex_physical_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3.OriginalMiddleEdge.original_middle_convex_strips' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

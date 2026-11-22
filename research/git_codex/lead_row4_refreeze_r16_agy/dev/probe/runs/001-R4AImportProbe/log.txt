@@ -1,0 +1,44 @@
+Poincare4D.Row4Design.theorem42Strong_of : Poincare4D.Row4Design.theorem41Strong →
+  Poincare4D.Row4Design.subTowerTarget →
+    Poincare4D.Row4Design.graftTarget → Poincare4D.Row4Design.graftPi1Target → Poincare4D.Row4Design.theorem42Strong
+Poincare4D.B7A.topologicalSubTower : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (m : ℕ) →
+    (G : Poincare4D.PlacementContractR3.GeometricTower Q (m + 1)) →
+      Poincare4D.Thm51Rows34.R2.BlockPin G →
+        (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) → Poincare4D.Row4Design.TopologicalSubTower G a
+@Poincare4D.B7Theorem42Actual.actualPlacement : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (h41 : Poincare4D.Row4Design.theorem41Strong) →
+    (G : Poincare4D.PlacementContractR3.GeometricTower Q 3) →
+      (pin : Poincare4D.Thm51Rows34.R2.BlockPin G) →
+        Poincare4D.B7Theorem42Actual.Placement h41 G pin (Poincare4D.B7Theorem42Actual.certifiedCollars Q)
+Poincare4D.B7Exterior.theorem42_child_localNegligible : ∀ (h41 : Poincare4D.Row4Design.theorem41Strong)
+  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (G : Poincare4D.PlacementContractR3.GeometricTower Q 3)
+  (pin : Poincare4D.Thm51Rows34.R2.BlockPin G) (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0),
+  Poincare4D.B7Exterior.LocalNegligible
+    (Poincare4D.Row4Design.branchSet Q 2 a \
+      Set.range ⇑(Poincare4D.B7Theorem42Actual.childMap h41 G pin (Poincare4D.B7Theorem42Actual.certifiedCollars Q) a))
+    (Poincare4D.Row4Design.branchSet Q 2 a \
+      ⇑(Poincare4D.B7A.into Q a 2) ''
+        Poincare4D.PlacementContractR3.lowerSpine (Poincare4D.Row4Design.theorem42Branches G pin a).tower.spines 0)
+Poincare4D.B7A.not_subTowerTarget : ¬Poincare4D.Row4Design.subTowerTarget
+@Poincare4D.Row4Design.not_nonempty_graft_of_root_seam : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {m : ℕ} {G : Poincare4D.PlacementContractR3.GeometricTower Q (m + 1)}
+  (P : (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) → Poincare4D.Row4Design.SubTower G a)
+  (J : (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) → Poincare4D.Row4Design.Reembedding (P a).tower m)
+  {B : Poincare4D.SmoothStageLead.StageBase Q (m + 1)} {s : Poincare4D.SmoothStageLead.SeamIndex Q (m + 1)}
+  (C : Poincare4D.SmoothStageLead.SeamCollar B s), s.d = 0 → ¬Nonempty (Poincare4D.Row4Design.Graft G P J)
+Poincare4D.B7A.into_block_interior_smooth : ∀ (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) (m : ℕ)
+  (G : Poincare4D.PlacementContractR3.GeometricTower Q (m + 1))
+  (S : Poincare4D.PlacementContractR3.SmoothStage (Poincare4D.B7A.tree Q a) m) (d : ℕ) (hd : d ≤ m)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex (Poincare4D.B7A.tree Q a) d)
+  (i : Option (Poincare4D.FiniteKinkPorts.Label ((Poincare4D.B7A.tree Q a).kinkCount d v)))
+  (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+  have x :=
+    (Poincare4D.PlacementContractR3.blockIn (Poincare4D.B7A.tree Q a) m d hd v)
+      ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap ((Poincare4D.B7A.tree Q a).sign d v) i ⟨p, hp⟩);
+  ContMDiffAt (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) (↑⊤)
+      (⇑(Poincare4D.B7A.into Q a m)) x ∧
+    Function.Injective ⇑(mfderiv% ⇑(Poincare4D.B7A.into Q a m) x)
+
+exit=0 killed=None peak_rss_kb=4427952 secs=165 run=001-R4AImportProbe

@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeValuesR3.lean:109:17: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ↑e₁.toPartialEquiv y = x₂
+
+x : ↑Sphere4
+x₁ : ↑ProdW := productLiftR2 (x, ⟨5 / 16, ⋯⟩)
+x₂ : ↑ProdW := productLiftR2 (x, ⟨11 / 16, ⋯⟩)
+h₁ : productHeightR2 x₁ = 5 / 16
+h₂ : productHeightR2 x₂ = 11 / 16
+i₁ : nativeModel.IsInteriorPoint x₁
+i₂ : nativeModel.IsInteriorPoint x₂
+where₁ : x₁ ∈ interior productTriadR2.carrier \ closure productBoundaryR2.N
+where₂ : x₂ ∈ interior productTriadR2.carrier \ closure productBoundaryR2.N
+reg₁ : ¬IsCriticalPointAt nativeModel productSeedR2.f x₁
+e₁ : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W productCapR2) ∞
+left✝ : ↑e₁.toPartialEquiv 0 = x₁
+B₁ : NativeBirthHeight productSeedR2 e₁ (1 / 4) (productSeedR2.f x₁) (3 / 8)
+T₁ : MorseState productBoundaryR2
+hf₁ : T₁.f = B₁.f
+hcharts : oldMorseChartRegions T₁ ⊆ productSeedR2.f ⁻¹' Ioo (1 / 4) (3 / 8)
+y : E5
+hy : y ∈ B₁.localBirth.K
+right✝ : ↑e₁.toPartialEquiv y = x₂
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeValuesR3.lean:120:4: error: 'change' tactic failed, pattern
+  productHeightR2 x₂ ∈ ?m.432
+is not definitionally equal to target
+  x₂ ∈ productSeedR2.f ⁻¹' Ioo (1 / 4) (3 / 8)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeValuesR3.lean:130:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.550 ∈ {?m.551}
+in the target expression
+  x₂ = ↑e₁.toPartialEquiv (axis B₁.localBirth.r)
+
+case inl
+x : ↑Sphere4
+x₁ : ↑ProdW := productLiftR2 (x, ⟨5 / 16, ⋯⟩)
+x₂ : ↑ProdW := productLiftR2 (x, ⟨11 / 16, ⋯⟩)
+h₁ : productHeightR2 x₁ = 5 / 16
+h₂ : productHeightR2 x₂ = 11 / 16
+i₁ : nativeModel.IsInteriorPoint x₁
+i₂ : nativeModel.IsInteriorPoint x₂
+where₁ : x₁ ∈ interior productTriadR2.carrier \ closure productBoundaryR2.N
+where₂ : x₂ ∈ interior productTriadR2.carrier \ closure productBoundaryR2.N
+reg₁ : ¬IsCriticalPointAt nativeModel productSeedR2.f x₁
+e₁ : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W productCapR2) ∞
+left✝ : ↑e₁.toPartialEquiv 0 = x₁
+B₁ : NativeBirthHeight productSeedR2 e₁ (1 / 4) (productSeedR2.f x₁) (3 / 8)
+T₁ : MorseState productBoundaryR2
+hf₁ : T₁.f = B₁.f
+hcharts : oldMorseChartRegions T₁ ⊆ productSeedR2.f ⁻¹' Ioo (1 / 4) (3 / 8)
+outsideSupport₁ : x₂ ∉ ↑e₁.toPartialEquiv '' B₁.localBirth.K
+hx₂ : T₁.f x₂ = 11 / 16
+hclear : x₂ ∉ oldMorseChartRegions T₁
+hc : IsCriticalPointAt nativeModel T₁.f x₂
+h : x₂ = ↑e₁.toPartialEquiv (axis B₁.localBirth.r)
+hb : B₁.f (↑e₁.toPartialEquiv (axis B₁.localBirth.r)) ∈ Ioo (1 / 4) (3 / 8)
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FNativeValuesR3.lean:174:64: error(lean.invalidField): Invalid field `r_pos`: The environment does not contain `Poincare4D.B2S.LocalBirth.r_pos`, so it is not possible to project the field `r_pos` from an expression
+  B₂.localBirth
+of type `LocalBirth (ball 0 B₂.δ)`
+
+exit=1 killed=None peak_rss_kb=4326352 secs=9 run=005-H2FNativeValuesR3

@@ -1,0 +1,5 @@
+import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
+import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+#check Schoenflies.jordan_curve_theorem
+#check Schoenflies.squareExtension
+#check DifferentialGeometry.Topology.PlanarJordan.exists_innermost_circle_disk

@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XWhitneyNormalization.lean:38:48: error: unsolved goals
+I : Type u_1
+L : Type u_2
+inst✝⁴ : Fintype I
+inst✝³ : DecidableEq I
+inst✝² : One L
+inst✝¹ : DecidableEq L
+s : I → ℤ
+label : I → L
+d : Prop
+inst✝ : Decidable d
+hs : ∀ (i : I), s i = 1 ∨ s i = -1
+h : ∀ (g : L), ∑ i with label i = g, s i = if d ∧ g = 1 then 1 else 0
+hd : d
+hsum : ∑ i with label i = 1, s i = 1
+p : I
+hpL : label p = 1
+hpS : s p = 1
+g : L
+W : Finset I := {i | label i = g}
+i : I
+⊢ some i ≠ some p ∧ label i = g ↔ i ≠ p ∧ label i = g
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XWhitneyNormalization.lean:40:81: warning: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [W, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=3988480 secs=223 run=023-A9XWhitneyNormalization

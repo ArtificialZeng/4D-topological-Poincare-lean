@@ -1,0 +1,46 @@
+@DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_compactSupport : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E]
+  [CompleteSpace E] [I.Boundaryless] [inst_8 : IsManifold I (↑⊤) M] [T2Space M] (v : (x : M) → TangentSpace I x),
+  (ContMDiff I (I.prod (modelWithCornersSelf ℝ E)) ↑⊤ fun x => ⟨x, v x⟩) →
+    IsCompact (tsupport v) → ∀ (x : M), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v
+@DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_compactSupport : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H}
+  [inst_5 : FiniteDimensional ℝ E] [inst_6 : CompleteSpace E] [inst_7 : I.Boundaryless] [inst_8 : IsManifold I (↑⊤) M]
+  [inst_9 : T2Space M] (v : (x : M) → TangentSpace I x)
+  (hv : ContMDiff I (I.prod (modelWithCornersSelf ℝ E)) ↑⊤ fun x => ⟨x, v x⟩) (hsupp : IsCompact (tsupport v)),
+  ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) I ↑⊤ fun p => DifferentialGeometry.Analysis.ODE.curveAt v ⋯ p.2 p.1
+@DifferentialGeometry.Analysis.ODE.curveAt_add : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_6 : IsManifold I (↑⊤) M] [T2Space M]
+  (v : (x : M) → TangentSpace I x),
+  (ContMDiff I I.tangent 1 fun x => ⟨x, v x⟩) →
+    ∀ (hcomplete : ∀ (x : M), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v) (x : M) (s t : ℝ),
+      DifferentialGeometry.Analysis.ODE.curveAt v hcomplete x (s + t) =
+        DifferentialGeometry.Analysis.ODE.curveAt v hcomplete
+          (DifferentialGeometry.Analysis.ODE.curveAt v hcomplete x s) t
+@DifferentialGeometry.Analysis.ODE.curveAt_injective : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_6 : IsManifold I (↑⊤) M] [T2Space M]
+  (v : (x : M) → TangentSpace I x),
+  (ContMDiff I (I.prod (modelWithCornersSelf ℝ E)) 1 fun x => ⟨x, v x⟩) →
+    ∀ (hcomplete : ∀ (x : M), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v) (t : ℝ),
+      Function.Injective fun x => DifferentialGeometry.Analysis.ODE.curveAt v hcomplete x t
+@DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_eq_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [inst_5 : IsManifold I 1 M] [BoundarylessManifold I M]
+  [T2Space M] (v : (x : M) → TangentSpace I x),
+  (ContMDiff I I.tangent 1 fun x => ⟨x, v x⟩) →
+    ∀ (hcomplete : ∀ (x : M), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v) {x : M},
+      v x = 0 → ∀ (t : ℝ), DifferentialGeometry.Analysis.ODE.curveAt v hcomplete x t = x
+@DifferentialGeometry.Analysis.ODE.contMDiff_curveAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [I.Boundaryless]
+  [inst_7 : IsManifold I (↑⊤) M] [T2Space M] (v : (x : M) → TangentSpace I x),
+  (ContMDiff I I.tangent ↑⊤ fun x => ⟨x, v x⟩) →
+    ∀ (hcomplete : ∀ (x : M), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ v),
+      ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) I ↑⊤ fun p =>
+        DifferentialGeometry.Analysis.ODE.curveAt v hcomplete p.2 p.1
+
+exit=0 killed=None peak_rss_kb=4265424 secs=11 run=003-CheckFlow

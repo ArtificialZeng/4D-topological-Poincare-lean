@@ -1,0 +1,21 @@
+import I4TTwoStepStage2
+import I4DStage15Assembly
+
+#print Poincare4D.H1.Handle.NeatFrontier
+#print Poincare4D.H1.OriginalRealization
+#check @Poincare4D.H1.Handle.I4T.I4Stage1ConnectedR24
+#check @Poincare4D.H1.Handle.I4T.I4Stage2ConnectedR24
+#check @Poincare4D.H1.Handle.I4T.I4Stage2ConnectedHalfPrepLeaf
+#check @Poincare4D.H1.Handle.I4C.i4Stage1ArchFree_connectedFrontierSide
+#check @Poincare4D.H1.Handle.I4C.frontierSide_pi0_equiv_half_coreUnion
+#check @Poincare4D.H1.Handle.I4C.frontierComponentsMeetSide_of_single_half_one
+#check @Poincare4D.H1.Handle.I4C.invUpTo_three_of_single_half_one_subtract
+#check @Poincare4D.H1.Handle.I4C.bandRelPi1From_of_single_half_one
+#check @Poincare4D.H1.Handle.I4C.componentsMeetFrontier_of_nonempty_frontierSide
+#check @Poincare4D.H1.Handle.I4S.single_interior_site_kills_filling_class
+#check @Poincare4D.H1.Handle.I4S.relative_class_has_full_boundary_disk_of_r23_tail
+#check @Poincare4D.H1.Handle.I4S.frontier_loop_has_band_relative_square
+#check @Poincare4D.H1.Handle.I4T.frontier_to_minusBoundary_surjective_of_archFree
+#check @Poincare4D.H1.Handle.I4S.minusBoundary_connecting_injective
+#check @Poincare4D.H1.Handle.I4S.side_h1_kernel_vanishes_in_minus
+#check @Poincare4D.H1.Handle.handleNeatTargetR2_holds

@@ -1,0 +1,19 @@
+import H1HandleReduceR2
+import H1I2Status
+import H1I2CoreTransfer
+import H1I3OriginalMarkedNormalField
+import H1I3OriginalMarkedAnnulusFilling
+import DifferentialGeometry.Topology.VanKampen.Based
+import DifferentialGeometry.Topology.VanKampen.RetractPushout
+import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+#check @Poincare4D.H1.Handle.i3GeometryW
+#check @Poincare4D.H1.Handle.H1I2.improveTargets_of_geometry
+#check @Poincare4D.H1.Handle.H1I2.invUpTo_two_core_to_tail
+#check @Poincare4D.H1.Handle.I3RelativeNormal.original_marked_normal_field
+#check @Poincare4D.H1.Handle.I3AttachingAnnulus.OriginalMarkedAnnulus.fill_original_marked_disk
+#check @DifferentialGeometry.Topology.VanKampen.fundamentalGroup_isPushout
+#check @DifferentialGeometry.Topology.VanKampen.fundamentalGroupLeftToAmbient
+#check @DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToRight
+#check @DifferentialGeometry.Analysis.ODE.Flow.CompactSupport.completeFlow

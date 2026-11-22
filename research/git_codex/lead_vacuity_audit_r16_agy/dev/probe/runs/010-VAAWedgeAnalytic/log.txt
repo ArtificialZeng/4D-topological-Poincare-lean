@@ -1,0 +1,206 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:32:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:43:16: error(lean.unknownIdentifier): Unknown constant `Complex.arg_of_re_pos`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:53:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u.re * (√2 / 2) + u.im * (√2 / 2)
+in the target expression
+  0 ≤ u.re * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).im + u.im * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).re
+
+u : ℂ
+hu : u ≠ 0
+hadd : 0 ≤ u.re + u.im
+hi : u.im < 0
+hre : 0 < u.re
+r : ℂ := ↑(Circle.exp (Real.pi / 4))
+hr : r.arg = Real.pi / 4
+hr0 : r ≠ 0
+ha : (u * r).arg = u.arg + Real.pi / 4
+this : u.re * (√2 / 2) + u.im * (√2 / 2) = (u.re + u.im) * (√2 / 2)
+⊢ 0 ≤ u.re * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).im + u.im * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).re
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:33: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero, zero_mul,
+    zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:52: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im, mul_zero, add_zero, zero_mul,
+    zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:71: warning: This simp argument is unused:
+  Complex.I_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_im, mul_zero, add_zero, zero_mul,
+    zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:85: warning: This simp argument is unused:
+  Complex.I_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, mul_zero, add_zero, zero_mul,
+    zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:8: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, add_zero,
+    zero_mul, zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:18: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    zero_mul, zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:28: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    add_zero, zero_add, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:38: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    add_zero, zero_mul, mul_one, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:48: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    add_zero, zero_mul, zero_add, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:67:2: error: unsolved goals
+case pos
+δ : ℝ
+q : GlobalSelfPlumbing.Ambient
+hs : forwardNormal δ q ∈ SSLeafPow.sector
+him : q.1.im ≤ 0
+u : ℂ := forwardNormal δ q
+w : ℂ := SSLeafPow.pow23 u
+hu : u = 0
+⊢ 0 ≤ (forwardNormal δ q ^ (2 / 3)).re + √3 * (forwardNormal δ q ^ (2 / 3)).im
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:75:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(‖q.2‖ - δ + q.1.im) * (√2 / 2) + (‖q.2‖ - δ - q.1.im) * (√2 / 2)
+in the target expression
+  0 ≤ -(‖q.2‖ - δ + (↑q.1.im * Complex.I).im) * (√2 / 2) + (‖q.2‖ - δ - (↑q.1.im * Complex.I).im) * (√2 / 2)
+
+δ : ℝ
+q : GlobalSelfPlumbing.Ambient
+hs : forwardNormal δ q ∈ SSLeafPow.sector
+him : q.1.im ≤ 0
+u : ℂ := forwardNormal δ q
+w : ℂ := SSLeafPow.pow23 u
+hu : ¬u = 0
+this : -(‖q.2‖ - δ + q.1.im) * (√2 / 2) + (‖q.2‖ - δ - q.1.im) * (√2 / 2) = -2 * q.1.im * (√2 / 2)
+⊢ 0 ≤ -(‖q.2‖ - δ + (↑q.1.im * Complex.I).im) * (√2 / 2) + (‖q.2‖ - δ - (↑q.1.im * Complex.I).im) * (√2 / 2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:79:21: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  forwardNormal δ q = 0
+
+case inl
+δ : ℝ
+q : GlobalSelfPlumbing.Ambient
+him : q.1.im ≤ 0
+u : ℂ := forwardNormal δ q
+w : ℂ := SSLeafPow.pow23 u
+hu : ¬u = 0
+hadd : 0 ≤ u.re + u.im
+hu_lo : -(Real.pi / 4) ≤ u.arg
+h✝ : forwardNormal δ q = 0
+⊢ u.arg ≤ 3 * Real.pi / 4
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:86:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:88:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:67:10: warning: This simp argument is unused:
+  w
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hu, SSLeafPow.pow23]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:67:13: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, SSLeafPow.pow23]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:109:60: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:110:61: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:109:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:110:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:114:62: error: Application type mismatch: The argument
+  h
+has type
+  wedgeShear a = wedgeShear b
+but is expected to have type
+  a.ofLp = b.ofLp
+in the application
+  congrFun h
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:115:62: error: Application type mismatch: The argument
+  h
+has type
+  wedgeShear a = wedgeShear b
+but is expected to have type
+  a.ofLp = b.ofLp
+in the application
+  congrFun h
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:117:38: error: Application type mismatch: The argument
+  h
+has type
+  wedgeShear a = wedgeShear b
+but is expected to have type
+  ?m.100 = ?m.101
+in the application
+  congrFun h
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:118:62: error: Application type mismatch: The argument
+  h
+has type
+  wedgeShear a = wedgeShear b
+but is expected to have type
+  a.ofLp = b.ofLp
+in the application
+  congrFun h
+
+exit=1 killed=None peak_rss_kb=3618784 secs=32 run=010-VAAWedgeAnalytic

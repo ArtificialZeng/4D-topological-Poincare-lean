@@ -1,0 +1,14 @@
+import H2NWallChartsR2
+import A3RProtectedBands
+import H2JNativeFlow
+
+#print Poincare4D.ProperMorseHandleCharts.fiveModel
+#print Poincare4D.ProperMorseHandleCharts.fiveCoordinates
+#print DifferentialGeometry.Topology.dfV
+#print DifferentialGeometry.Topology.IsMIntegralCurveOn
+#print DifferentialGeometry.Topology.IsMIntegralCurve
+#check Poincare4D.CompactTriadInterface.collarZero
+#check @Poincare4D.H2J.NativeFlowFamily.smooth_near_zero
+#check @Poincare4D.H2J.nativeFlowFamily_exists
+#check @exists_contMDiffMap_forall_mem_convex_of_local
+#check @exists_contMDiffSection_forall_mem_convex_of_local

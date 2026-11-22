@@ -1,0 +1,579 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:90:41: error: Application type mismatch: The argument
+  (m.support_inside hs).left
+has type
+  w ∈ m.chart.source
+but is expected to have type
+  w ∈ e.source
+in the application
+  hws (m.support_inside hs).left
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:161:80: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w :=
+  fun t => local_convex_ball_moves N A (↑(η t)) (hη t)
+V : ↑I → Set (St A) := fun t => ⋯.choose
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := M0 + 1
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+a✝ : 0 ≤ M
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a (η 0)
+⊢ ↑p = ↑((compositeDom N A []) p)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:161:111: error: unsolved goals
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w := ⋯
+V : ↑I → Set (St A) := ⋯
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := ⋯
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+a✝ : 0 ≤ M
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a (η 0)
+t : ↑I
+⊢ ↑(↑↑↑(((α.map ⋯).cast ⋯ ⋯) t)).2 = ↑(↑↑↑(α t)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:163:43: error: Type mismatch
+  Path.refl (η 0)
+has type
+  Path (η 0) (η 0)
+but is expected to have type
+  Path (η 0) (η (gridPt M 0))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:225:62: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w := ⋯
+V : ↑I → Set (St A) := ⋯
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := ⋯
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+k : ℕ
+ih :
+  k ≤ M →
+    ∃ ms,
+      ∃ (hk : (composite ms) ↑(η 0) = ↑(η (gridPt M k))),
+        ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+          ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+hkM : k + 1 ≤ M
+ms : List (ChartMove A)
+hms_end : (composite ms) ↑(η 0) = ↑(η (gridPt M k))
+hms_hom :
+  ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+    ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+t0 : ↑I
+ht0_seg : ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+n : ℕ
+e : OpenPartialHomeomorph (St A) (EuclideanSpace ℝ (Fin n))
+c : EuclideanSpace ℝ (Fin n)
+r : ℝ
+left✝³ : IsOpen[instTopologicalSpaceSubtype] ⋯.choose
+hxV : ↑(η t0) ∈ ⋯.choose
+left✝² : 0 < r
+hKt : closedBall c r ⊆ e.target
+hKO : ∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A
+hVL : ⋯.choose ⊆ ↑e.symm '' closedBall c r
+hmoves :
+  ∀ y ∈ ⋯.choose,
+    ∃ m v,
+      m.homeo ↑(η t0) = y ∧
+        (∀ z ∉ closedBall c r, v z = z) ∧
+          (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧ ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w
+z : ↑(Dom N A) := ⋯
+xk : ↑(Dom N A) := ⋯
+xk1 : ↑(Dom N A) := ⋯
+hxkV : ↑xk ∈ V t0
+hxk1V : ↑xk1 ∈ V t0
+m1 : ChartMove A
+v1 : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)
+hm1 : m1.homeo ↑(η t0) = ↑xk
+hv1off : ∀ z ∉ closedBall c r, v1 z = z
+hm1conj : ∀ w ∈ e.source, m1.homeo w = ↑e.symm (v1 (↑e w))
+hm1out : ∀ w ∉ ↑e.symm '' closedBall c r, m1.homeo w = w
+m2 : ChartMove A
+v2 : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)
+hm2 : m2.homeo ↑(η t0) = ↑xk1
+hv2off : ∀ z ∉ closedBall c r, v2 z = z
+hm2conj : ∀ w ∈ e.source, m2.homeo w = ↑e.symm (v2 (↑e w))
+hm2out : ∀ w ∉ ↑e.symm '' closedBall c r, m2.homeo w = w
+hm1s_conj : ∀ w ∈ e.source, m1.symm.homeo w = ↑e.symm (v1.symm (↑e w))
+hm1s_out : ∀ w ∉ ↑e.symm '' closedBall c r, m1.symm.homeo w = w
+H1 : C(↑I × ↑(Dom N A), ↑(Dom N A))
+hH10 : ∀ (w : ↑(Dom N A)), H1 (0, w) = w
+hH11 : ∀ (w : ↑(Dom N A)), ↑(H1 (1, w)) = m1.symm.homeo ↑w
+hH1off : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∉ ↑e.symm '' closedBall c r → H1 (u, w) = w
+left✝¹ : ∀ (u : ↑I) (w : ↑(Dom N A)), m1.symm.homeo ↑w = ↑w → H1 (u, w) = w
+hH1in : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∈ ↑e.symm '' closedBall c r → ↑(H1 (u, w)) ∈ ↑e.symm '' closedBall c r
+H2 : C(↑I × ↑(Dom N A), ↑(Dom N A))
+hH20 : ∀ (w : ↑(Dom N A)), H2 (0, w) = w
+hH21 : ∀ (w : ↑(Dom N A)), ↑(H2 (1, w)) = m2.homeo ↑w
+hH2off : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∉ ↑e.symm '' closedBall c r → H2 (u, w) = w
+left✝ : ∀ (u : ↑I) (w : ↑(Dom N A)), m2.homeo ↑w = ↑w → H2 (u, w) = w
+hH2in : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∈ ↑e.symm '' closedBall c r → ↑(H2 (u, w)) ∈ ↑e.symm '' closedBall c r
+hL_ext : ↑e.symm '' closedBall c r ⊆ exterior A
+hm1s_eq : m1.symm.homeo ↑xk = ↑z
+hnew_end : (composite (ms ++ [m1.symm, m2])) ↑(η 0) = ↑xk1
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a (η 0)
+α1 : Path a xk := ⋯
+hτ1_in :
+  ∀ (u : ↑I),
+    ↑({ toFun := fun u => H1 (u, xk), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ } u) ∈ ↑e.symm '' closedBall c r
+hhom1 :
+  ((α1.map ⋯).cast ⋯ ⋯).Homotopic
+    (α1.trans { toFun := fun u => H1 (u, xk), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ })
+p1 : ↑(Dom N A) := ⋯
+hp1z : p1 = z
+α2 : Path a p1 := ⋯
+hτ2_in :
+  ∀ (u : ↑I),
+    ↑({ toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ } u) ∈ ↑e.symm '' closedBall c r
+hhom2 :
+  ((α2.map ⋯).cast ⋯ ⋯).Homotopic
+    (α2.trans { toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ })
+q2 : ↑(Dom N A) := ⋯
+hq2 : q2 = xk1
+τ1 : Path xk p1 := ⋯
+τ2 : Path p1 q2 := ⋯
+τ12 : Path xk xk1 := ⋯
+hτ_seg : τ12.Homotopic (segPath η (gridPt M k) (gridPt M (k + 1)))
+hLHS_eq : (α.map ⋯).cast ⋯ ⋯ = ((α2.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯
+h2' :
+  (((α2.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯).Homotopic
+    ((α2.trans { toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }).cast ⋯ ⋯)
+t : ↑I
+⊢ ↑(↑↑↑(((α2.trans τ2).cast ⋯ ⋯) t)).2 = ↑(↑↑↑((α2.trans (τ2.cast ⋯ ⋯)) t)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:228:67: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w := ⋯
+V : ↑I → Set (St A) := ⋯
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := ⋯
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+k : ℕ
+ih :
+  k ≤ M →
+    ∃ ms,
+      ∃ (hk : (composite ms) ↑(η 0) = ↑(η (gridPt M k))),
+        ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+          ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+hkM : k + 1 ≤ M
+ms : List (ChartMove A)
+hms_end : (composite ms) ↑(η 0) = ↑(η (gridPt M k))
+hms_hom :
+  ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+    ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+t0 : ↑I
+ht0_seg : ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+n : ℕ
+e : OpenPartialHomeomorph (St A) (EuclideanSpace ℝ (Fin n))
+c : EuclideanSpace ℝ (Fin n)
+r : ℝ
+left✝³ : IsOpen[instTopologicalSpaceSubtype] ⋯.choose
+hxV : ↑(η t0) ∈ ⋯.choose
+left✝² : 0 < r
+hKt : closedBall c r ⊆ e.target
+hKO : ∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A
+hVL : ⋯.choose ⊆ ↑e.symm '' closedBall c r
+hmoves :
+  ∀ y ∈ ⋯.choose,
+    ∃ m v,
+      m.homeo ↑(η t0) = y ∧
+        (∀ z ∉ closedBall c r, v z = z) ∧
+          (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧ ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w
+z : ↑(Dom N A) := ⋯
+xk : ↑(Dom N A) := ⋯
+xk1 : ↑(Dom N A) := ⋯
+hxkV : ↑xk ∈ V t0
+hxk1V : ↑xk1 ∈ V t0
+m1 : ChartMove A
+v1 : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)
+hm1 : m1.homeo ↑(η t0) = ↑xk
+hv1off : ∀ z ∉ closedBall c r, v1 z = z
+hm1conj : ∀ w ∈ e.source, m1.homeo w = ↑e.symm (v1 (↑e w))
+hm1out : ∀ w ∉ ↑e.symm '' closedBall c r, m1.homeo w = w
+m2 : ChartMove A
+v2 : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)
+hm2 : m2.homeo ↑(η t0) = ↑xk1
+hv2off : ∀ z ∉ closedBall c r, v2 z = z
+hm2conj : ∀ w ∈ e.source, m2.homeo w = ↑e.symm (v2 (↑e w))
+hm2out : ∀ w ∉ ↑e.symm '' closedBall c r, m2.homeo w = w
+hm1s_conj : ∀ w ∈ e.source, m1.symm.homeo w = ↑e.symm (v1.symm (↑e w))
+hm1s_out : ∀ w ∉ ↑e.symm '' closedBall c r, m1.symm.homeo w = w
+H1 : C(↑I × ↑(Dom N A), ↑(Dom N A))
+hH10 : ∀ (w : ↑(Dom N A)), H1 (0, w) = w
+hH11 : ∀ (w : ↑(Dom N A)), ↑(H1 (1, w)) = m1.symm.homeo ↑w
+hH1off : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∉ ↑e.symm '' closedBall c r → H1 (u, w) = w
+left✝¹ : ∀ (u : ↑I) (w : ↑(Dom N A)), m1.symm.homeo ↑w = ↑w → H1 (u, w) = w
+hH1in : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∈ ↑e.symm '' closedBall c r → ↑(H1 (u, w)) ∈ ↑e.symm '' closedBall c r
+H2 : C(↑I × ↑(Dom N A), ↑(Dom N A))
+hH20 : ∀ (w : ↑(Dom N A)), H2 (0, w) = w
+hH21 : ∀ (w : ↑(Dom N A)), ↑(H2 (1, w)) = m2.homeo ↑w
+hH2off : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∉ ↑e.symm '' closedBall c r → H2 (u, w) = w
+left✝ : ∀ (u : ↑I) (w : ↑(Dom N A)), m2.homeo ↑w = ↑w → H2 (u, w) = w
+hH2in : ∀ (u : ↑I) (w : ↑(Dom N A)), ↑w ∈ ↑e.symm '' closedBall c r → ↑(H2 (u, w)) ∈ ↑e.symm '' closedBall c r
+hL_ext : ↑e.symm '' closedBall c r ⊆ exterior A
+hm1s_eq : m1.symm.homeo ↑xk = ↑z
+hnew_end : (composite (ms ++ [m1.symm, m2])) ↑(η 0) = ↑xk1
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a (η 0)
+α1 : Path a xk := ⋯
+hτ1_in :
+  ∀ (u : ↑I),
+    ↑({ toFun := fun u => H1 (u, xk), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ } u) ∈ ↑e.symm '' closedBall c r
+hhom1 :
+  ((α1.map ⋯).cast ⋯ ⋯).Homotopic
+    (α1.trans { toFun := fun u => H1 (u, xk), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ })
+p1 : ↑(Dom N A) := ⋯
+hp1z : p1 = z
+α2 : Path a p1 := ⋯
+hτ2_in :
+  ∀ (u : ↑I),
+    ↑({ toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ } u) ∈ ↑e.symm '' closedBall c r
+hhom2 :
+  ((α2.map ⋯).cast ⋯ ⋯).Homotopic
+    (α2.trans { toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ })
+q2 : ↑(Dom N A) := ⋯
+hq2 : q2 = xk1
+τ1 : Path xk p1 := ⋯
+τ2 : Path p1 q2 := ⋯
+τ12 : Path xk xk1 := ⋯
+hτ_seg : τ12.Homotopic (segPath η (gridPt M k) (gridPt M (k + 1)))
+hLHS_eq : (α.map ⋯).cast ⋯ ⋯ = ((α2.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯
+h2' :
+  (((α2.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯).Homotopic
+    ((α2.trans { toFun := fun u => H2 (u, p1), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }).cast ⋯ ⋯)
+hc : (α2.trans τ2).cast ⋯ ⋯ = α2.trans (τ2.cast ⋯ ⋯)
+t : ↑I
+⊢ ↑(↑↑↑((α1.trans τ12) t)).2 = ↑(↑↑↑((α1.trans (τ1.trans (τ2.cast ⋯ ⋯))) t)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:249:92: error: unsolved goals
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w := ⋯
+V : ↑I → Set (St A) := ⋯
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := ⋯
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+hind :
+  ∀ k ≤ M,
+    ∃ ms,
+      ∃ (hk : (composite ms) ↑(η 0) = ↑(η (gridPt M k))),
+        ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+          ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+ms : List (ChartMove A)
+hmsM : (composite ms) ↑(η 0) = ↑(η (gridPt M M))
+hhomM :
+  ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+    ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M M)))
+hη0 : η 0 = p
+hη1 : η (gridPt M M) = q
+hq_eq : (composite ms) ↑p = ↑q
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a p
+α0 : Path a (η 0) := ⋯
+hh : (((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯).Homotopic ((α0.trans (segPath η 0 (gridPt M M))).cast ⋯ ⋯)
+t : ↑I
+⊢ ↑(↑↑↑((((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯) t)).2 = ↑(↑↑↑(((α.map ⋯).cast ⋯ ⋯) t)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:253:63: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gridPt M M
+in the target expression
+  ↑?m.3148 = ↑?m.3149
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w :=
+  fun t => local_convex_ball_moves N A (↑(η t)) (hη t)
+V : ↑I → Set (St A) := fun t => ⋯.choose
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := M0 + 1
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+hind :
+  ∀ k ≤ M,
+    ∃ ms,
+      ∃ (hk : (composite ms) ↑(η 0) = ↑(η (gridPt M k))),
+        ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+          ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+ms : List (ChartMove A)
+hmsM : (composite ms) ↑(η 0) = ↑(η (gridPt M M))
+hhomM :
+  ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+    ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M M)))
+hη0 : η 0 = p
+hη1 : η (gridPt M M) = q
+hq_eq : (composite ms) ↑p = ↑q
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a p
+α0 : Path a (η 0) := α.cast ⋯ hη0
+hh : (((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯).Homotopic ((α0.trans (segPath η 0 (gridPt M M))).cast ⋯ ⋯)
+hL : ((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯ = (α.map ⋯).cast ⋯ ⋯
+t : ↑I
+h✝ : ¬↑t ≤ 1 / 2
+⊢ ↑?m.3148 = ↑?m.3149
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:250:83: error: unsolved goals
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+p q : ↑(Dom N A)
+η : Path p q
+hη : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+cover : ∀ (t : ↑I),
+  ∃ V n e c r,
+    IsOpen[instTopologicalSpaceSubtype] V ∧
+      ↑(η t) ∈ V ∧
+        0 < r ∧
+          closedBall c r ⊆ e.target ∧
+            (∀ z ∈ closedBall c r, ↑e.symm z ∈ exterior A) ∧
+              V ⊆ ↑e.symm '' closedBall c r ∧
+                ∀ y ∈ V,
+                  ∃ m v,
+                    m.homeo ↑(η t) = y ∧
+                      (∀ z ∉ closedBall c r, v z = z) ∧
+                        (∀ w ∈ e.source, m.homeo w = ↑e.symm (v (↑e w))) ∧
+                          ∀ w ∉ ↑e.symm '' closedBall c r, m.homeo w = w := ⋯
+V : ↑I → Set (St A) := ⋯
+hV_open : ∀ (t : ↑I), IsOpen[instTopologicalSpaceSubtype] (V t)
+hV_mem : ∀ (t : ↑I), ↑(η t) ∈ V t
+δ : ℝ
+hδ0 : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ Subtype.val ∘ ⇑η ⁻¹' V i
+M0 : ℕ
+hM0 : 1 / (↑M0 + 1) < δ
+M : ℕ := ⋯
+hMpos : 0 < M
+hMreal : 0 < ↑M
+hstep_in : ∀ k < M, ∃ t0, ∀ (u : ↑I), ↑((segPath η (gridPt M k) (gridPt M (k + 1))) u) ∈ V t0
+hind :
+  ∀ k ≤ M,
+    ∃ ms,
+      ∃ (hk : (composite ms) ↑(η 0) = ↑(η (gridPt M k))),
+        ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+          ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M k)))
+ms : List (ChartMove A)
+hmsM : (composite ms) ↑(η 0) = ↑(η (gridPt M M))
+hhomM :
+  ∀ (a : ↑(Dom N A)) (ha : ↑a ∉ exterior A) (α : Path a (η 0)),
+    ((α.map ⋯).cast ⋯ ⋯).Homotopic (α.trans (segPath η 0 (gridPt M M)))
+hη0 : η 0 = p
+hη1 : η (gridPt M M) = q
+hq_eq : (composite ms) ↑p = ↑q
+a : ↑(Dom N A)
+ha : ↑a ∉ exterior A
+α : Path a p
+α0 : Path a (η 0) := ⋯
+hh : (((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯).Homotopic ((α0.trans (segPath η 0 (gridPt M M))).cast ⋯ ⋯)
+hL : ((α0.map ⋯).cast ⋯ ⋯).cast ⋯ ⋯ = (α.map ⋯).cast ⋯ ⋯
+t : ↑I
+⊢ ↑(↑↑↑(((α0.trans (segPath η 0 (gridPt M M))).cast ⋯ ⋯) t)).2 = ↑(↑↑↑((α.trans η) t)).2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VPathTransport.lean:161:89: warning: This simp argument is unused:
+  gridPt_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4482112 secs=54 run=016-I4VPathTransport

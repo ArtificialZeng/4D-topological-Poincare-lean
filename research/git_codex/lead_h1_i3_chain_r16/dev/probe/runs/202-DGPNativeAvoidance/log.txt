@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:37:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv[closedBall 0 1] ?m.478 x
+in the target expression
+  Injective ⇑(↑e ∘SL fderiv ℝ (↑d.toPartialEquiv ∘ f) x) ↔ DiskRank f x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+d : NativeChart U
+e : nativeCoords ≃L[ℝ] FiveSpace
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+x : ℂ
+hx : x ∈ ball 0 1
+hChart : f x ∈ d.source
+hN : closedBall 0 1 ∈ 𝓝 x
+hc : ContMDiffAt 𝓘(ℝ, ℂ) nativeModel ∞ f x
+hd : ContMDiffAt nativeModel 𝓘(ℝ, nativeCoords) ∞ (↑d.toPartialEquiv) (f x)
+hcD : DifferentiableAt ℝ (↑d.toPartialEquiv ∘ f) x
+he : fderiv ℝ (⇑e ∘ ↑d.toPartialEquiv ∘ f) x = ↑e ∘SL fderiv ℝ (↑d.toPartialEquiv ∘ f) x
+⊢ Injective ⇑(↑e ∘SL fderiv ℝ (↑d.toPartialEquiv ∘ f) x) ↔ DiskRank f x
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:89:4: error: Tactic `apply` failed: could not unify the type of `ContDiff.comp (ContinuousLinearMap.contDiff ↑e.symm)
+  (have this := ?m.880;
+  this)`
+  ContDiff ℝ ∞ (⇑↑e.symm ∘ fun q => χ q.2 • q.1.1 + (χ q.2 * q.2.re) • q.1.2.1 + (χ q.2 * q.2.im) • q.1.2.2)
+with the goal
+  ContDiff ℝ ∞ u
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+d : NativeChart U
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+K O : Set ℂ
+hK : IsCompact K
+hO : IsOpen O
+hKO : K ⊆ O
+hDisk : O ⊆ ball 0 1
+hChart : MapsTo f O d.source
+Q : Set (ℂ × ↑(W U))
+hQ : IsOpen[instTopologicalSpaceProd] Q
+hQf : ∀ z ∈ ball 0 1, (z, f z) ∈ Q
+k : ℕ
+other : Fin k → ℂ → ↑(W U)
+hOther : ∀ (i : Fin k), ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ (other i) (closedBall 0 1)
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (x : ℂ), χ x ∈ Icc 0 1
+hχC : IsCompact (tsupport χ)
+hχO : tsupport χ ⊆ O
+hχK : K ⊆ interior {x | χ x = 1}
+hχ₁ : ∀ x ∈ K, χ x = 1
+K' : Set ℂ := tsupport χ
+e : nativeCoords ≃L[ℝ] FiveSpace := ContinuousLinearEquiv.ofFinrankEq ⋯
+c : ℂ → FiveSpace := ⇑e ∘ ↑d.toPartialEquiv ∘ f
+cOther : Fin k → ℂ → FiveSpace := fun i => ⇑e ∘ ↑d.toPartialEquiv ∘ other i
+S : Set ℂ := closedBall 0 1 ∩ f ⁻¹' d.source
+T : Fin k → Set ℂ := fun i => closedBall 0 1 ∩ other i ⁻¹' d.source
+he : ContMDiff 𝓘(ℝ, nativeCoords) 𝓘(ℝ, FiveSpace) ∞ ⇑e
+hCoord :
+  ∀ (a : ℂ → ↑(W U)),
+    ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ a (closedBall 0 1) →
+      ContDiffOn ℝ ∞ (⇑e ∘ ↑d.toPartialEquiv ∘ a) (closedBall 0 1 ∩ a ⁻¹' d.source)
+hfO : ContDiffOn ℝ ∞ c O
+u : TripleParameter × ℂ → nativeCoords := fun q => e.symm (chartPerturb (fun x => 0) χ q.1 q.2)
+⊢ ContDiff ℝ ∞ u
+
+exit=1 killed=None peak_rss_kb=4377024 secs=24 run=202-DGPNativeAvoidance

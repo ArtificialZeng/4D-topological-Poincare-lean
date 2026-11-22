@@ -1,0 +1,94 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CClearTipWindows.lean:38:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  unitInterval.symm (unitInterval.symm ?x)
+in the target expression
+  (⇑D.lower ∘ unitInterval.symm) (unitInterval.symm t) =
+    tipGerm T.rightBox T.rightTangent false (insertedTipTime false true T.ε (unitInterval.symm t))
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X Z : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+p q : ↑(W U)
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+hL : T.leftSupport ⊆ Zᶜ
+hR : T.rightSupport ⊆ Zᶜ
+t : ↑I
+ht : t ∈ {t | 1 - 3 * T.ε / 4 - 0 ≤ ↑t}
+h : ↑(unitInterval.symm t) ≤ 3 * T.ε / 4
+e :
+  (⇑D.lower ∘ unitInterval.symm) (unitInterval.symm t) =
+    tipGerm T.rightBox T.rightTangent false (insertedTipTime false true T.ε (unitInterval.symm t))
+⊢ D.lower t ∉ Z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CClearTipWindows.lean:95:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B.doubledCurve v
+in the target expression
+  ↑(B.doubledCurve θ) ∉ Z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X Z : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+p q : ↑(W U)
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+B : FullLowerWindows D
+hClear : ∀ t ∈ enlargedTipParameters T B.β, D.lower t ∉ Z
+θ : ℝ
+hθ : θ ∈ B.envelope
+v : ℝ
+hv : v ∈ B.wideBase
+he : circleParam v = circleParam θ
+t : ↑I
+left✝ : ↑t = T.forwardTime v
+ht : t ∈ enlargedTipParameters T B.β
+hr : ↑(B.doubledCurve v) = D.lower t
+⊢ ↑(B.doubledCurve θ) ∉ Z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/r6/dev/probe/I3CClearTipWindows.lean:104:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  upperCurve T v
+in the target expression
+  sideIn U s (upperCurve T θ) ∉ Z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X Z : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+p q : ↑(W U)
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+hL : T.leftSupport ⊆ Zᶜ
+hR : T.rightSupport ⊆ Zᶜ
+θ : ℝ
+hθ : θ ∈ upperEnvelope T
+v : ℝ
+hv : v ∈ upperWideBase T
+he : circleParam v = circleParam θ
+ht : T.forwardTime v ∈ leftRealWindow T ∪ rightRealWindow T
+hr : sideIn U s (upperCurve T v) = upperExt T (T.forwardTime v)
+⊢ sideIn U s (upperCurve T θ) ∉ Z
+
+exit=1 killed=None peak_rss_kb=4321568 secs=73 run=014-I3CClearTipWindows

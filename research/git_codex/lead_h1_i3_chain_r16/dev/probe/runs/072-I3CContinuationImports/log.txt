@@ -1,0 +1,25 @@
+Poincare4D.H1.Handle.I3A.collaredDisk_unconditional {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m b : ℕ}
+  {X : Set ↑(Poincare4D.Section10Skeleton.W U)} {N : Poincare4D.H1.NeatFrontier U X} (s : Side)
+  {p q : ↑(Poincare4D.Section10Skeleton.W U)} (γ δ : Path p q) (Δ : γ.Homotopy δ)
+  (hγ : ∀ (t : ↑unitInterval), γ t ∈ X ∩ Poincare4D.H1.band R m b)
+  (hδ : ∀ (t : ↑unitInterval), δ t ∈ sideSet U s ∩ Poincare4D.H1.band R m b)
+  (hΔ : ∀ (z : ↑unitInterval × ↑unitInterval), Δ z ∈ Poincare4D.H1.band R m b) :
+  Nonempty (I3A.CollaredDisk R m b X N s γ δ Δ)
+Poincare4D.H1.Handle.I3A.inv2_subtract_twoHandle {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {n : ℕ} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  {N : Poincare4D.H1.NeatFrontier U X} (hX : IsClosed X) (S : HandleSiteR2 X N Mode.subtract) (h2 : I3A.IsI3TwoHandle S)
+  (O : Set ↑(Poincare4D.Section10Skeleton.W U)) (hOcomp : IsCompact (closure O))
+  (Res : HandleResultR2 X N Mode.subtract (fun x => S) O) (hInv : Poincare4D.H1.InvUpTo 2 n X) :
+  Poincare4D.H1.InvUpTo 2 n Res.tail
+Poincare4D.GPL.Global.globalDiskTransversality_holds.{u_4, u_5, u_6} :
+  Poincare4D.GPL.Global.globalDiskTransversalityTarget
+Poincare4D.H1.Handle.I5X.compactFrontierFGTarget_holds {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} : I5X.compactFrontierFGTarget U
+Poincare4D.H1.Handle.I3DiskSource.range_upperSemicircle :
+  Set.range ⇑I3DiskSource.upperSemicircle = {w | ‖↑w‖ = 1 ∧ 0 ≤ (↑w).im}
+
+exit=0 killed=None peak_rss_kb=4274016 secs=37 run=072-I3CContinuationImports

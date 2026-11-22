@@ -1,0 +1,133 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (⇑↑e ∘ ↑d.toPartialEquiv ∘ f) x
+in the target expression
+  Injective ⇑(fderiv ℝ (⇑e ∘ ↑d.toPartialEquiv ∘ f) x) ↔ DiskRank f x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+d : NativeChart U
+e : nativeCoords ≃L[ℝ] FiveSpace
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+x : ℂ
+hx : x ∈ ball 0 1
+hChart : f x ∈ d.source
+hN : closedBall 0 1 ∈ 𝓝 x
+hc : ContMDiffAt 𝓘(ℝ, ℂ) nativeModel ∞ f x
+hd : ContMDiffAt nativeModel 𝓘(ℝ, nativeCoords) ∞ (↑d.toPartialEquiv) (f x)
+hcD : DifferentiableAt ℝ (↑d.toPartialEquiv ∘ f) x
+he : fderiv ℝ (⇑↑e ∘ ↑d.toPartialEquiv ∘ f) x = ↑e ∘SL fderiv ℝ (↑d.toPartialEquiv ∘ f) x
+⊢ Injective ⇑(fderiv ℝ (⇑e ∘ ↑d.toPartialEquiv ∘ f) x) ↔ DiskRank f x
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:90:4: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q =>
+  (fun x => 0) q.2 + χ q.2 • q.1.1 + Poincare4D.H1.Handle.I3C.xCoeff✝ χ q.2 • q.1.2.1 +
+    Poincare4D.H1.Handle.I3C.yCoeff✝ χ q.2 • q.1.2.2`
+
+Issues:
+  No theorems found for `_private.I3CChartJet.0.Poincare4D.H1.Handle.I3C.xCoeff` in order to prove `ContDiff ℝ ∞ fun x1 => Poincare4D.H1.Handle.I3C.xCoeff✝ χ x1`
+  No theorems found for `_private.I3CChartJet.0.Poincare4D.H1.Handle.I3C.xCoeff` in order to prove `ContDiff ℝ ∞ fun x => Poincare4D.H1.Handle.I3C.xCoeff✝ χ x.2`
+  No theorems found for `_private.I3CChartJet.0.Poincare4D.H1.Handle.I3C.xCoeff` in order to prove `ContDiff ℝ ∞ fun i1 => Poincare4D.H1.Handle.I3C.xCoeff✝ χ i1`
+  No theorems found for `_private.I3CChartJet.0.Poincare4D.H1.Handle.I3C.xCoeff` in order to prove `ContDiff ℝ ∞ fun i => Poincare4D.H1.Handle.I3C.xCoeff✝ χ i.2`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:130:62: error: Application type mismatch: The argument
+  Eq.symm (chartPerturb_of_zero he)
+has type
+  ?m.2217 z = chartPerturb ?m.2217 χ ?m.2219 z
+but is expected to have type
+  e (↑d.toPartialEquiv (f z)) = chartPerturb c χ p z
+in the application
+  Eq.trans (congrArg (fun w => e (↑d.toPartialEquiv w)) (hStill z he)) (Eq.symm (chartPerturb_of_zero he))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPNativeAvoidance.lean:151:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv[closedBall 0 1] g x
+in the target expression
+  DiskRank g x
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+d : NativeChart U
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (closedBall 0 1)
+K O : Set ℂ
+hK : IsCompact K
+hO : IsOpen O
+hKO : K ⊆ O
+hDisk : O ⊆ ball 0 1
+hChart : MapsTo f O d.source
+Q : Set (ℂ × ↑(W U))
+hQ : IsOpen[instTopologicalSpaceProd] Q
+hQf : ∀ z ∈ ball 0 1, (z, f z) ∈ Q
+k : ℕ
+other : Fin k → ℂ → ↑(W U)
+hOther : ∀ (i : Fin k), ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ (other i) (closedBall 0 1)
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (x : ℂ), χ x ∈ Icc 0 1
+hχC : IsCompact (tsupport χ)
+hχO : tsupport χ ⊆ O
+hχK : K ⊆ interior {x | χ x = 1}
+hχ₁ : ∀ x ∈ K, χ x = 1
+K' : Set ℂ := tsupport χ
+e : nativeCoords ≃L[ℝ] FiveSpace := ContinuousLinearEquiv.ofFinrankEq ⋯
+c : ℂ → FiveSpace := ⇑e ∘ ↑d.toPartialEquiv ∘ f
+cOther : Fin k → ℂ → FiveSpace := fun i => ⇑e ∘ ↑d.toPartialEquiv ∘ other i
+S : Set ℂ := closedBall 0 1 ∩ f ⁻¹' d.source
+T : Fin k → Set ℂ := fun i => closedBall 0 1 ∩ other i ⁻¹' d.source
+he : ContMDiff 𝓘(ℝ, nativeCoords) 𝓘(ℝ, FiveSpace) ∞ ⇑e
+hCoord :
+  ∀ (a : ℂ → ↑(W U)),
+    ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ a (closedBall 0 1) →
+      ContDiffOn ℝ ∞ (⇑e ∘ ↑d.toPartialEquiv ∘ a) (closedBall 0 1 ∩ a ⁻¹' d.source)
+hfO : ContDiffOn ℝ ∞ c O
+u : TripleParameter × ℂ → nativeCoords := fun q => e.symm (chartPerturb (fun x => 0) χ q.1 q.2)
+hu : ContDiff ℝ ∞ u
+hu0 : ∀ (z : ℂ), u (0, z) = 0
+huf : ∀ (p : TripleParameter), ∀ z ∉ K', u (p, z) = 0
+Q' : Set (ℂ × ↑(W U)) := Q ∩ (K'ᶜ ×ˢ univ ∪ univ ×ˢ d.source)
+hQ' : IsOpen[instTopologicalSpaceProd] Q'
+hQ'f : ∀ z ∈ ball 0 1, (z, f z) ∈ Q'
+ε : ℝ
+F : TripleParameter × ℂ → ↑(W U)
+hε : 0 < ε
+hFC : ContinuousOn F (ball 0 ε ×ˢ closedBall 0 1)
+hFS : ContMDiffOn 𝓘(ℝ, TripleParameter × ℂ) nativeModel ∞ F (ball 0 ε ×ˢ ball 0 1)
+hF0 : ∀ (z : ℂ), F (0, z) = f z
+hFix : ∀ (p : TripleParameter), ∀ z ∉ tsupport χ, F (p, z) = f z
+hRead :
+  ∀ p ∈ ball 0 ε,
+    ∀ z ∈ O,
+      F (p, z) = ↑(PartialDiffeomorph.symm d).toPartialEquiv (↑d.toPartialEquiv (f z) + u (p, z)) ∧
+        ↑d.toPartialEquiv (F (p, z)) = ↑d.toPartialEquiv (f z) + u (p, z)
+hFQ : ∀ p ∈ ball 0 ε, ∀ z ∈ ball 0 1, (z, F (p, z)) ∈ Q'
+p : TripleParameter
+hp : ‖p‖ < ε
+hRank : ∀ x ∈ O, χ x ≠ 0 → Injective ⇑(fderiv ℝ (chartPerturb c χ p) x)
+hSelf :
+  ∀ x ∈ closedBall 0 1 ∩ f ⁻¹' d.source,
+    ∀ y ∈ closedBall 0 1 ∩ f ⁻¹' d.source, x ≠ y → χ x ≠ 0 ∨ χ y ≠ 0 → chartPerturb c χ p x ≠ chartPerturb c χ p y
+hCross : ∀ (i : Fin k), ∀ x ∈ closedBall 0 1 ∩ f ⁻¹' d.source, ∀ y ∈ T i, χ x ≠ 0 → chartPerturb c χ p x ≠ cOther i y
+g : ℂ → ↑(W U) := fun z => F (p, z)
+hp' : p ∈ ball 0 ε
+hg : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ (fun z => F (p, z)) (closedBall 0 1)
+hStill : ∀ (z : ℂ), χ z = 0 → g z = f z
+hActive : ∀ (z : ℂ), χ z ≠ 0 → z ∈ K'
+hNew : ∀ z ∈ O, g z ∈ d.source
+hCoordG : ∀ (z : ℂ), e (↑d.toPartialEquiv (g z)) = chartPerturb c χ p z
+H : DiskMotion Q' K'ᶜ f fun z => F (p, z) := diskMotion_of_parameter_segment hp hFC hF0 hFix hFQ
+x : ℂ
+hx : x ∈ closedBall 0 1
+h : x ∈ K ∨ DiskRank f x
+hxO : x ∉ O
+hh : DiskRank f x
+hEq : g =ᶠ[𝓝 x] f
+⊢ DiskRank g x
+
+exit=1 killed=None peak_rss_kb=4258448 secs=31 run=199-DGPNativeAvoidance

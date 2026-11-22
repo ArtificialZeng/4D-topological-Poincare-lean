@@ -1,0 +1,62 @@
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/DGPChartAvoidance.lean:179:31: error: unsolved goals
+k : ℕ
+f : ℂ → FiveSpace
+O S : Set ℂ
+hO : IsOpen O
+hfO : ContDiffOn ℝ ∞ f O
+hf : DifferentiableOn ℝ f S
+g : Fin k → ℂ → FiveSpace
+R : Fin k → Set ℂ
+hg : ∀ (i : Fin k), DifferentiableOn ℝ (g i) (R i)
+b : ℂ → ℝ
+hb : ContDiff ℝ ∞ b
+ε : ℝ
+hε : 0 < ε
+J : Type := Option (Option (Fin k))
+T : J → Set (ℂ × ℂ) :=
+  fun i =>
+    match i with
+    | none => O ×ˢ univ
+    | some none => S ×ˢ S
+    | some (some i) => S ×ˢ R i
+coeff : (ℂ → ℝ) → J → ℂ × ℂ → ℝ :=
+  fun a i z =>
+    match i with
+    | none => (fderiv ℝ a z.1) z.2
+    | some none => a z.1 - a z.2
+    | some (some val) => a z.1
+rhs : J → ℂ × ℂ → FiveSpace :=
+  fun i z =>
+    match i with
+    | none => -(fderiv ℝ f z.1) z.2
+    | some none => f z.2 - f z.1
+    | some (some i) => g i z.2 - f z.1
+hCoeff : ∀ (a : ℂ → ℝ), ContDiff ℝ ∞ a → ∀ (i : J), DifferentiableOn ℝ (coeff a i) (T i)
+hRhs : ∀ (i : J), DifferentiableOn ℝ (rhs i) (T i)
+p : TripleParameter
+hp : ‖p‖ < ε
+hgood :
+  ∀ (i : J),
+    ∀ x ∈ T i,
+      coeff b i x ≠ 0 ∨ coeff (xCoeff b) i x ≠ 0 ∨ coeff (yCoeff b) i x ≠ 0 →
+        coeff b i x • p.1 + coeff (xCoeff b) i x • p.2.1 + coeff (yCoeff b) i x • p.2.2 ≠ rhs i x
+G : ℂ → FiveSpace := chartPerturb f b p
+x : ℂ
+hx : x ∈ S
+y : ℂ
+hy : y ∈ S
+hxy : x ≠ y
+hbxy : b x ≠ 0 ∨ b y ≠ 0
+he : G x = G y
+⊢ b x • p.1 +
+      (-1 • b y • p.1 +
+        (xCoeff b x • p.2.1 + (-1 • xCoeff b y • p.2.1 + (yCoeff b x • p.2.2 + -1 • yCoeff b y • p.2.2)))) =
+    b x • p.1 +
+      (-1 • b y • p.1 +
+        (Poincare4D.H1.Handle.I3C.xCoeff✝ b x • p.2.1 +
+          (Poincare4D.H1.Handle.I3C.yCoeff✝ b x • p.2.2 +
+            (-1 • Poincare4D.H1.Handle.I3C.xCoeff✝ b y • p.2.1 + -1 • Poincare4D.H1.Handle.I3C.yCoeff✝ b y • p.2.2))))
+
+exit=1 killed=None peak_rss_kb=4122368 secs=24 run=196-DGPChartAvoidance

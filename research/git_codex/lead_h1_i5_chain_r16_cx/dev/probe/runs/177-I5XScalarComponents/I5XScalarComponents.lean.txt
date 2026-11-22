@@ -1,0 +1,136 @@
+import I5XContourLeaf
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+
+noncomputable section
+set_option autoImplicit false
+
+open Set Function Topology TopologicalSpace Metric
+open scoped ContDiff Manifold
+
+namespace Poincare4D.H1.Handle.I5X
+
+open DifferentialGeometry.Topology.PlanarJordan
+
+/-- Nonzero real-valued planar differentials are onto. -/
+theorem planar_scalar_surj {g : Disk 2 → ℝ} {x : Disk 2}
+    (h : fderiv ℝ g x ≠ 0) : Surjective (fderiv ℝ g x) :=
+  LinearMap.surjective_of_nonzero_of_finrank_eq_one (K := ℝ) (by simp)
+    (fun h0 => h (ContinuousLinearMap.ext fun v => DFunLike.congr_fun h0 v))
+
+/-- The interior zero set is locally connected because it is the actual
+regular fiber in the open ball. -/
+theorem contourLevel_locallyConnected {g : Disk 2 → ℝ} (hg : ContDiff ℝ ∞ g)
+    (hr : ∀ z ∈ contourLevel g, fderiv ℝ g z ≠ 0) :
+    LocallyConnectedSpace (contourLevel g) := by
+  let O : Opens (Disk 2) := ⟨ball 0 1, isOpen_ball⟩
+  let q (z : O) := g z.val
+  have hsub : ContMDiff 𝓘(ℝ, Disk 2) 𝓘(ℝ, Disk 2) ∞ (Subtype.val : O → Disk 2) :=
+    contMDiff_subtype_val
+  have hq : ContMDiff 𝓘(ℝ, Disk 2) 𝓘(ℝ) ∞ q := hg.contMDiff.comp hsub
+  have hs (z : O) (hz : q z = 0) : Surjective (mfderiv 𝓘(ℝ, Disk 2) 𝓘(ℝ) q z) := by
+    have hf := (hg.contMDiff.mdifferentiableAt (by simp) :
+      MDifferentiableAt 𝓘(ℝ, Disk 2) 𝓘(ℝ) g z.val)
+    have hd := (hf.hasMFDerivAt.comp z
+      (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, Disk 2)) O z)).mfderiv
+    change Surjective (mfderiv 𝓘(ℝ, Disk 2) 𝓘(ℝ) (g ∘ Subtype.val) z)
+    rw [hd, mfderiv_eq_fderiv]
+    have hg' := planar_scalar_surj (hr z.val ⟨z.property, hz⟩)
+    exact (NormedSpace.fromTangentSpace (g z.val)).symm.surjective.comp
+      (hg'.comp (NormedSpace.fromTangentSpace z.val).surjective)
+  let S := {z : O // q z = 0}
+  let M := Fin (Module.finrank ℝ (Disk 2) - Module.finrank ℝ ℝ) → ℝ
+  let : ChartedSpace M S := DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace q 0 hq hs
+  let : LocallyConnectedSpace S := ChartedSpace.locallyConnectedSpace M S
+  let E : (contourLevel g : Set (Disk 2)) ≃ₜ S :=
+    { toFun := fun z => ⟨⟨z.val, z.property.1⟩, z.property.2⟩
+      invFun := fun z => ⟨z.val.val, z.val.property, z.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+  exact E.isOpenEmbedding.locallyConnectedSpace
+
+def contourComponents (g : Disk 2 → ℝ) : Set (Set (Disk 2)) :=
+  {C | ∃ z ∈ contourLevel g, C = connectedComponentIn (contourLevel g) z}
+
+theorem contour_component_subset {g : Disk 2 → ℝ} (C : contourComponents g) :
+    C.val ⊆ contourLevel g := by
+  obtain ⟨z, hz, hc⟩ := C.property
+  rw [hc]
+  exact connectedComponentIn_subset _ _
+
+theorem contourComponents_finite {g : Disk 2 → ℝ} (hg : ContDiff ℝ ∞ g)
+    (hcompact : IsCompact (contourLevel g))
+    (hr : ∀ z ∈ contourLevel g, fderiv ℝ g z ≠ 0) :
+    (contourComponents g).Finite := by
+  let : LocallyConnectedSpace (contourLevel g) := contourLevel_locallyConnected hg hr
+  let : CompactSpace (contourLevel g) := isCompact_iff_compactSpace.mp hcompact
+  obtain ⟨s, hs⟩ := finite_components_meeting_compact (isCompact_univ : IsCompact (univ : Set (contourLevel g)))
+  refine (s.finite_toSet.image (fun y : contourLevel g =>
+    connectedComponentIn (contourLevel g) y.val)).subset ?_
+  rintro C ⟨z, hz, rfl⟩
+  obtain ⟨y, hys, hzy⟩ := hs ⟨z, hz⟩ (mem_univ _)
+  refine ⟨y, hys, ?_⟩
+  change connectedComponentIn (contourLevel g) y.val = connectedComponentIn (contourLevel g) z
+  rw [connectedComponentIn_eq_image y.property, connectedComponentIn_eq_image hz,
+    connectedComponent_eq hzy]
+
+/-- Each actual connected component of a regular compact interior level is a
+smoothly embedded circle. Its isolating open set comes from the regular fiber. -/
+theorem contour_component_smooth_circle {g : Disk 2 → ℝ} (hg : ContDiff ℝ ∞ g)
+    (hcompact : IsCompact (contourLevel g))
+    (hr : ∀ z ∈ contourLevel g, fderiv ℝ g z ≠ 0) (C : contourComponents g) :
+    ∃ γ : AddCircle (1 : ℝ) → Disk 2,
+      Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, Disk 2) ∞ γ ∧ range γ = C.val := by
+  let L := contourLevel g
+  obtain ⟨z, hz, hC⟩ := C.property
+  let z₀ : L := ⟨z,hz⟩
+  let : LocallyConnectedSpace L := contourLevel_locallyConnected hg hr
+  let : CompactSpace L := isCompact_iff_compactSpace.mp hcompact
+  have hcc : C.val = Subtype.val '' connectedComponent z₀ :=
+    hC.trans (connectedComponentIn_eq_image hz)
+  have hcomp : IsCompact C.val := by
+    rw [hcc]
+    exact (isClosed_connectedComponent (x := z₀)).isCompact.image continuous_subtype_val
+  have hconn : IsConnected C.val := by
+    rw [hcc]
+    exact isConnected_connectedComponent.image _ continuous_subtype_val.continuousOn
+  have hop : IsOpen (connectedComponent z₀) := isOpen_connectedComponent
+  obtain ⟨V, hV, hv⟩ := (isOpen_induced_iff (f := (Subtype.val : L → Disk 2))).mp hop
+  let O := V ∩ ball (0 : Disk 2) 1
+  have hO : IsOpen O := hV.inter isOpen_ball
+  have heq : {w | w ∈ O ∧ g w = 0} = C.val := by
+    rw [hcc]
+    ext w
+    constructor
+    · rintro ⟨⟨hwV, hwb⟩, hwg⟩
+      have hL : w ∈ L := ⟨hwb, hwg⟩
+      exact ⟨⟨w,hL⟩, hv ▸ hwV, rfl⟩
+    · rintro ⟨v, hvC, rfl⟩
+      have hvV : v.val ∈ V := show v ∈ Subtype.val ⁻¹' V from hv.symm ▸ hvC
+      exact ⟨⟨hvV, v.property.1⟩, v.property.2⟩
+  have hreg (w : Disk 2) (hw : w ∈ O) (h : g w = 0) : fderiv ℝ g w ≠ 0 :=
+    hr w ⟨hw.2,h⟩
+  obtain ⟨γ, hγ, hrange⟩ := exists_circle_embedding_of_isCompact_isConnected_regular_level
+    (by simp [Disk]) hO hg.contDiffOn (heq.symm ▸ hcomp) (heq.symm ▸ hconn) hreg
+  exact ⟨γ, hγ, hrange.trans heq⟩
+
+theorem contour_components_disjoint (g : Disk 2 → ℝ) :
+    Pairwise (fun C C' : contourComponents g => Disjoint C.val C'.val) := by
+  intro C C' hne
+  obtain ⟨x, hx, hc⟩ := C.property
+  obtain ⟨y, hy, hc'⟩ := C'.property
+  apply disjoint_left.mpr
+  intro z hz hz'
+  rw [hc, connectedComponentIn_eq_image hx] at hz
+  rw [hc', connectedComponentIn_eq_image hy] at hz'
+  obtain ⟨z₁, hz₁, he₁⟩ := hz
+  obtain ⟨z₂, hz₂, he₂⟩ := hz'
+  have hzz : z₁ = z₂ := Subtype.ext (he₁.trans he₂.symm)
+  subst z₂
+  apply hne
+  apply Subtype.ext
+  rw [hc, connectedComponentIn_eq_image hx, hc', connectedComponentIn_eq_image hy]
+  exact congrArg (Set.image Subtype.val) ((connectedComponent_eq hz₁).trans (connectedComponent_eq hz₂).symm)
+
+end Poincare4D.H1.Handle.I5X

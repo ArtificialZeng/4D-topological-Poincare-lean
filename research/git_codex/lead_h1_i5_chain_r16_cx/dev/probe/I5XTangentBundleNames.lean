@@ -1,0 +1,10 @@
+import I5XSublevelClosedCell
+open scoped Manifold ContDiff
+#check contMDiff_equivTangentBundleProd_symm
+#check contMDiff_equivTangentBundleProd
+#check contMDiff_tangentBundle_modelSpace
+#check contMDiff_tangentBundle_modelSpace_iff
+#check contMDiff_tangentBundle_mk
+#check contMDiff_snd_tangentBundle_modelSpace
+#check contMDiff_tangentBundle
+#check contMDiff_totalSpace

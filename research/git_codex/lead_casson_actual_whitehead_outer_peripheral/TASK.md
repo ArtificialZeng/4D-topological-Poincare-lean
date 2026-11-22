@@ -1,0 +1,3 @@
+# Actual signed Whitehead outer boundary and meridian disks
+
+Exclusive root writer, starting from `fbd6dbadc0` and `2710e0ed2a`. The consumer is the outer-boundary injection required for the actual unary shell Van Kampen step. Work in the original signed prototype exterior, with the exact original marked phase torus on the outside. Show that the outside kernel is precisely the set of meridian powers that vanish in the original exterior. Independently show that every actual meridional disk which is an ambient homeomorphic image of a phase-graph disk meets the original signed core. Do not assume every compressing disk is of that form, or infer outer injection from geometric essentiality alone.

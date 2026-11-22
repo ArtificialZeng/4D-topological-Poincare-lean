@@ -1,0 +1,125 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:54:98: error: Application type mismatch: The argument
+  t
+has type
+  ↑unitInterval
+but is expected to have type
+  FullLowerEmbedding ?m.432
+in the application
+  OriginalMarkedAnnulus.lower_read t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:56:98: error: Application type mismatch: The argument
+  t
+has type
+  ↑unitInterval
+but is expected to have type
+  FullLowerEmbedding ?m.537
+in the application
+  OriginalMarkedAnnulus.upper_read t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:66:16: error: Ambiguous term
+  Square
+Possible interpretations:
+  I3DiskSource.Square : Type
+  
+  DifferentialGeometry.Topology.Square : Type
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:109:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H.toFun (1, t)
+in the target expression
+  H (1, t) ∈ X
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+F : AnchoredEmbeddedBatch R m b N A
+hRet : ∀ (i : Fin A.count), MapsTo (F.disk i).read (closedBall 0 1) X
+i : Fin A.count
+M : MarkedPath X := A.mark i
+C : I3A.CollaredDisk R m b X N (A.mark i).side (A.ambientMark i) (F.collars.δ i) (F.collars.Δ i) := F.collars.raw i
+D : ActualAdmittedCollar (F.collars.raw i) := F.collars.admitted i
+H :
+  (((F.collars.raw i).left.trans (A.ambientMark i)).trans (F.collars.raw i).right).Homotopy
+    (longitudePath D.upper.upper)
+hH : ∀ (z : ↑unitInterval × ↑unitInterval), H z ∈ X
+hp : C.p' ∈ X ∩ sideSet U M.side
+hq : C.q' ∈ X ∩ sideSet U M.side
+p' : SidePart M.side X := ⟨C.p', hp⟩
+q' : SidePart M.side X := ⟨C.q', hq⟩
+l : Path p' M.left := { toFun := fun t => ⟨C.left t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+r : Path M.right q' := { toFun := fun t => ⟨C.right t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+u : Path (F.collars.raw i).p' (F.collars.raw i).q' := longitudePath D.upper.upper
+t : ↑unitInterval
+h : H (1, t) ∈ X
+⊢ u t ∈ X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:125:51: error: Application type mismatch: The argument
+  hH
+has type
+  ∀ (z : ↑unitInterval × ↑unitInterval), H z ∈ X
+but is expected to have type
+  ∀ (z : ↑unitInterval × ↑unitInterval), (⋯ ▸ ⋯ ▸ H) z ∈ X
+in the application
+  homotopy_subtype (Eq.symm hStart ▸ Eq.symm hEnd ▸ H) hH
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:128:30: error: Application type mismatch: The argument
+  hHom
+has type
+  ((ls.trans M.path).trans rs).Homotopic us
+but is expected to have type
+  ?m.1056 ≈ ?m.1057
+in the application
+  Quotient.sound hHom
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:143:25: error: Tactic `apply` failed: could not unify the conclusion of `@Path.ext`
+  ?γ₁ = ?γ₂
+with the goal
+  ((A.mark i).path.map ⋯).Homotopic ((out.map ⋯).map ⋯) ↔ M.path.Homotopic (out.map e)
+
+Note: The full type of `@Path.ext` is
+  ∀ {X : Type ?u.203} [inst : TopologicalSpace X] {x y : X} {γ₁ γ₂ : Path x y}, ⇑γ₁ = ⇑γ₂ → γ₁ = γ₂
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+F : AnchoredEmbeddedBatch R m b N A
+hRet : ∀ (i : Fin A.count), MapsTo (F.disk i).read (closedBall 0 1) X
+i : Fin A.count
+M : MarkedPath X := ⋯
+C : I3A.CollaredDisk R m b X N (A.mark i).side (A.ambientMark i) (F.collars.δ i) (F.collars.Δ i) := ⋯
+D : ActualAdmittedCollar (F.collars.raw i) := ⋯
+H :
+  (((F.collars.raw i).left.trans (A.ambientMark i)).trans (F.collars.raw i).right).Homotopy
+    (longitudePath D.upper.upper)
+hH : ∀ (z : ↑unitInterval × ↑unitInterval), H z ∈ X
+hp : C.p' ∈ X ∩ sideSet U M.side
+hq : C.q' ∈ X ∩ sideSet U M.side
+p' : SidePart M.side X := ⋯
+q' : SidePart M.side X := ⋯
+l : Path p' M.left := ⋯
+r : Path M.right q' := ⋯
+u : Path (F.collars.raw i).p' (F.collars.raw i).q' := ⋯
+huX : ∀ (t : ↑unitInterval), u t ∈ X
+huSide : ∀ (t : ↑unitInterval), u t ∈ sideSet U M.side
+up : Path p' q' := ⋯
+e : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] ⇑(intoTail M.side X) := ⋯
+ls : Path ((intoTail M.side X) p') ((intoTail M.side X) M.left) := ⋯
+rs : Path ((intoTail M.side X) M.right) ((intoTail M.side X) q') := ⋯
+us : Path ((intoTail M.side X) p') ((intoTail M.side X) q') := ⋯
+hStart : ((ls.trans M.path).trans rs).map ⋯ = (C.left.trans (A.ambientMark i)).trans C.right
+hEnd : us.map ⋯ = u
+hHom : ((ls.trans M.path).trans rs).Homotopic us
+out : Path M.left M.right := ⋯
+hC : M.path.Homotopic (out.map e)
+⊢ ((A.mark i).path.map ⋯).Homotopic ((out.map ⋯).map ⋯) ↔ M.path.Homotopic (out.map e)
+
+exit=1 killed=None peak_rss_kb=4384016 secs=11 run=288-I3CAnchoredRetention

@@ -1,0 +1,49 @@
+structure Poincare4D.Consumers.TowerIn.{u} (N : Type u) [TopologicalSpace N]
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (m : ℕ) : Type u
+number of parameters: 4
+fields:
+  Poincare4D.Consumers.TowerIn.e : Poincare4D.FiniteBranchingPlumbingTower.Stage T m → N
+  Poincare4D.Consumers.TowerIn.isClosedEmbedding : Topology.IsClosedEmbedding self.e
+constructor:
+  Poincare4D.Consumers.TowerIn.mk.{u} {N : Type u} [TopologicalSpace N]
+    {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+    (e : Poincare4D.FiniteBranchingPlumbingTower.Stage T m → N) (isClosedEmbedding : Topology.IsClosedEmbedding e) :
+    Poincare4D.Consumers.TowerIn N T m
+structure Poincare4D.Section10Skeleton.TowerFamily {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (S : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 4
+fields:
+  Poincare4D.Section10Skeleton.TowerFamily.count : ℕ
+  Poincare4D.Section10Skeleton.TowerFamily.tree : Fin self.count → Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+  Poincare4D.Section10Skeleton.TowerFamily.tower : (j : Fin self.count) →
+      Poincare4D.Consumers.TowerIn (↑S) (self.tree j) 5
+  Poincare4D.Section10Skeleton.TowerFamily.disjoint : Pairwise fun i j =>
+      Disjoint (Set.range (self.tower i).e) (Set.range (self.tower j).e)
+constructor:
+  Poincare4D.Section10Skeleton.TowerFamily.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    {S : Set ↑(Poincare4D.Section10Skeleton.W U)} (count : ℕ)
+    (tree : Fin count → Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+    (tower : (j : Fin count) → Poincare4D.Consumers.TowerIn (↑S) (tree j) 5)
+    (disjoint : Pairwise fun i j => Disjoint (Set.range (tower i).e) (Set.range (tower j).e)) :
+    Poincare4D.Section10Skeleton.TowerFamily S
+@[reducible] def Poincare4D.ThreadingContract.OpenCollar : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ℝ → Set (Poincare4D.ThreadingContract.OpenHandle Q) :=
+fun Q a => {z | a < ‖↑z.1‖}
+@[reducible] def Poincare4D.ThreadingContract.OpenHandle : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → Type :=
+fun Q => Poincare4D.CoreCassonTarget.StandardOpenHandle Q
+@[reducible] def Poincare4D.CoreCassonTarget.OpenAttachingRegion : Poincare4D.CoreCassonTarget.Tree → Type :=
+fun T =>
+  ↑(Metric.sphere 0 (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.CoreCassonTarget.rootKinks T))) ×
+    ↑(Metric.ball 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+def Poincare4D.CoreCassonTarget.standardAttachingMap : (T : Poincare4D.CoreCassonTarget.Tree) →
+  C(Poincare4D.CoreCassonTarget.OpenAttachingRegion T, Poincare4D.CoreCassonTarget.StandardOpenHandle T) :=
+fun T => { toFun := fun a => (⟨↑a.1, ⋯⟩, a.2), continuous_toFun := ⋯ }
+def Poincare4D.ThreadingContract.rootOpenIn : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  C(Poincare4D.CoreCassonTarget.OpenAttachingRegion Q, Poincare4D.FiniteBranchingPlumbingTower.Stage Q 5) :=
+fun Q => (Poincare4D.Consumers.rootAttaching Q 5).comp { toFun := fun a => (a.1, ⟨↑a.2, ⋯⟩), continuous_toFun := ⋯ }
+@[reducible] def Poincare4D.CompactTriadInterface.Sphere2 : Set (EuclideanSpace ℝ (Fin 3)) :=
+Metric.sphere 0 1
+Poincare4D.JointAssociation.unary : Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+Poincare4D.FiniteBranchingPlumbingTower.Stage : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → ℕ → Type
+
+exit=0 killed=None peak_rss_kb=5068576 secs=32 run=003-InspectTower

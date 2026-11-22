@@ -1,0 +1,99 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation5/dev/probe/R11FMovedCrossingGerms.lean:21:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.R11F.R3.sameAscendingNear_refl`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation5/dev/probe/R11FMovedCrossingGerms.lean:27:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.R11F.R3.transverse_of_sameAscendingNear`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation5/dev/probe/R11FMovedCrossingGerms.lean:70:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  movedD C.h3.toR3 x.Xmove i k ∩ movedA C.h3.toR3 b.Bmove i (Sum.inr a)
+in the target expression
+  y ∈ (canonicalR3World C).movedD x i k ∩ (canonicalR3World C).movedA b i (Sum.inr a)
+
+case pos.refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+b : CanonicalBAction C
+x : CanonicalXSide C b
+L : BeltWindowsR3 (canonicalR3World C) b
+h : CanonicalMovedCrossingChecks x L
+i : ℕ
+k : (canonicalR3World C).Row i
+a : (canonicalR3World C).P i ⊕ (canonicalR3World C).M i
+hm : (canonicalR3World C).matching i k = Sum.inr a
+q : ↑(W U)
+hq : movedD C.h3.toR3 x.Xmove i k ∩ movedA C.h3.toR3 b.Bmove i (Sum.inr a) = {q}
+t :
+  StandardTransversePointR2 (C.h3.toR3.T.M2 i) (movedA C.h3.toR3 b.Bmove i (Sum.inr a)) (movedD C.h3.toR3 x.Xmove i k) q
+hp :
+  SameAscendingNear ((canonicalR3World C).level i) ((canonicalR3World C).movedA b i (Sum.inr a))
+    (range ⇑(L.belts.belt i (Sum.inr a))) q
+hhit : q ∈ (canonicalR3World C).movedD x i k ∩ (canonicalR3World C).movedA b i (Sum.inr a)
+hbelt : q ∈ range ⇑(L.belts.belt i (Sum.inr a))
+y : ↑(W U)
+hy : y ∈ (canonicalR3World C).movedD x i k ∩ (canonicalR3World C).movedA b i (Sum.inr a)
+⊢ y ∈ (canonicalR3World C).movedD x i k ∩ range ⇑(L.belts.belt i (Sum.inr a))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    b
+  has type
+    CanonicalBAction C
+  but is expected to have type
+    (canonicalR3World C).BAction
+  in the application
+    @BeltWorld.movedD (↑(W U)) (↑Sphere2) instTopologicalSpaceSubtype instTopologicalSpaceSubtype (canonicalR3World C) b
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation5/dev/probe/R11FMovedCrossingGerms.lean:76:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  movedD C.h3.toR3 x.Xmove i k ∩ movedA C.h3.toR3 b.Bmove i (Sum.inr a)
+in the target expression
+  (canonicalR3World C).movedD x i k ∩ (canonicalR3World C).movedA b i (Sum.inr a) ⊆
+    (canonicalR3World C).movedD x i k ∩ range ⇑(L.belts.belt i (Sum.inr a))
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+b : CanonicalBAction C
+x : CanonicalXSide C b
+L : BeltWindowsR3 (canonicalR3World C) b
+h : CanonicalMovedCrossingChecks x L
+i : ℕ
+k : (canonicalR3World C).Row i
+a : (canonicalR3World C).P i ⊕ (canonicalR3World C).M i
+hm : ¬(canonicalR3World C).matching i k = Sum.inr a
+⊢ (canonicalR3World C).movedD x i k ∩ (canonicalR3World C).movedA b i (Sum.inr a) ⊆
+    (canonicalR3World C).movedD x i k ∩ range ⇑(L.belts.belt i (Sum.inr a))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    b
+  has type
+    CanonicalBAction C
+  but is expected to have type
+    (canonicalR3World C).BAction
+  in the application
+    @BeltWorld.movedD (↑(W U)) (↑Sphere2) instTopologicalSpaceSubtype instTopologicalSpaceSubtype (canonicalR3World C) b
+
+exit=1 killed=None peak_rss_kb=4987504 secs=137 run=025-R11FMovedCrossingGerms

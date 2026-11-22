@@ -1,0 +1,80 @@
+import I3UMarkedPresentation
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+open Path.Homotopic.Quotient (mk_trans mk_symm trans_assoc symm_trans trans_symm refl_trans trans_refl)
+
+namespace Poincare4D.H1.Handle.I3U
+
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport I3C
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private def pathIn {Z : Type} [TopologicalSpace Z] {A : Set Z} {a b : A}
+    (γ : Path a.val b.val) (hγ : ∀ t, γ t ∈ A) : Path a b :=
+  ⟨⟨fun t => ⟨γ t,hγ t⟩,γ.continuous.subtype_mk _⟩,Subtype.ext γ.source,Subtype.ext γ.target⟩
+
+def DiskMarkComparison.toLowerMark {X : Set (W U)} {A : Presentation X} {i : Fin A.count}
+    {f : Disk 2 → W U} (C : DiskMarkComparison A i f) : MarkedPath X :=
+  let M := A.mark i
+  let l : SidePart M.side X := ⟨C.p,C.left.source ▸ C.left_mem 0⟩
+  let r : SidePart M.side X := ⟨C.q,C.right.target ▸ C.right_mem 1⟩
+  { side := M.side, left := l, right := r,
+    path := pathIn C.lower (fun t => (C.compare.map_one_left t) ▸ C.compare_mem (1,t)) }
+
+private theorem word_using_lower_marks {X : Set (W U)} {A : Presentation X}
+    {f : Fin A.count → Disk 2 → W U} (C : ∀ i, DiskMarkComparison A i (f i))
+    {s : Side} {p q : SidePart s X} {γ : Path (intoTail s X p) (intoTail s X q)}
+    (hγ : RelativeWord A.mark s γ) : RelativeWord (fun i => (C i).toLowerMark) s γ := by
+  induction hγ with
+  | ofSide δ => exact .ofSide δ
+  | hom _ h ih => exact .hom ih h
+  | reverse _ ih => exact .reverse ih
+  | concat _ _ ih₁ ih₂ => exact .concat ih₁ ih₂
+  | ofMark i =>
+    let M := A.mark i
+    let L := (C i).toLowerMark
+    let l : Path L.left M.left := pathIn (C i).left (C i).left_mem
+    let r : Path M.right L.right := pathIn (C i).right (C i).right_mem
+    let e := (intoTail M.side X).continuous
+    let a := l.map e
+    let b := r.map e
+    let h := (C i).compare
+    have hH : ((a.trans M.path).trans b).Homotopic L.path := by
+      refine ⟨{ toFun := fun z => ⟨h z,(C i).compare_mem z⟩
+                continuous_toFun := h.continuous.subtype_mk _
+                map_zero_left := fun t => Subtype.ext (h.map_zero_left t)
+                map_one_left := fun t => Subtype.ext (h.map_one_left t)
+                prop' := fun u t ht => Subtype.ext (h.prop' u t ht) }⟩
+    have hRev : ((a.symm.trans L.path).trans b.symm).Homotopic M.path := by
+      apply Path.Homotopic.Quotient.eq.mp
+      have hQ := Path.Homotopic.Quotient.eq.mpr hH
+      simp only [mk_trans,mk_symm] at hQ ⊢
+      rw [← hQ]
+      rw [← trans_assoc (Path.Homotopic.Quotient.mk a).symm,
+        ← trans_assoc (Path.Homotopic.Quotient.mk a).symm,symm_trans,refl_trans,
+        trans_assoc,trans_symm,trans_refl]
+    have hl : a.symm = l.symm.map e := Path.map_symm
+    have hr : b.symm = r.symm.map e := Path.map_symm
+    apply RelativeWord.hom ?_ hRev
+    rw [hl,hr]
+    exact .concat (.concat (.ofSide l.symm) (.ofMark i)) (.ofSide r.symm)
+
+/-- The original markings can be replaced by their literal, side-to-side
+lower edges, using the actual whiskered comparison in the current tail. -/
+def lowerEdgePresentation {X : Set (W U)} (A : Presentation X)
+    {f : Fin A.count → Disk 2 → W U} (C : ∀ i, DiskMarkComparison A i (f i)) : Presentation X where
+  count := A.count
+  mark := fun i => (C i).toLowerMark
+  spans := fun s p q γ => word_using_lower_marks C (A.spans s p q γ)
+
+end Poincare4D.H1.Handle.I3U

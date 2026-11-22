@@ -1,0 +1,29 @@
+import R10FCapped
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+open Set Metric Topology Filter
+open scoped OnePoint
+open Poincare4D
+#check BetaLocalization.DiagramSphere
+#check DiagramSphere
+#check Homeomorph.image_compl
+#check Set.image_compl_eq
+#check Set.image_compl
+#check IsProperMap.tendsto_cocompact
+#check IsProperMap.tendsto_coclosedCompact
+#check IsProperMap.tendsto
+#check IsProperMap.iff_continuous_tendsto_coclosedCompact
+#check cocompact_eq_coclosedCompact
+#check OpenPartialHomeomorph.univBall_source
+#check OpenPartialHomeomorph.univBall_target
+#check Homeomorph.Set.univ
+#check Homeomorph.prodCongr
+#check Continuous.isClosedMap
+#check IsQuotientMap.isClosed_preimage
+#check continuous_quotient_lift
+#check Quotient.lift
+#check Continuous.homeomorphOfCompactToT2
+#check Equiv.toHomeomorphOfContinuousClosed
+#check OnePoint.map_coe
+#check OnePoint.map_infty
+#check Complex.finrank_real_complex
+#check Module.finrank_prod

@@ -1,0 +1,101 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:271:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (0 < cutIndex O 0 CutRole.middle) ?m.1393 ?m.1394
+in the target expression
+  (if hn : 0 < cutIndex O 0 (qSpec O 0).lowerCut then
+          sideBandOfBox (chosenBox O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) hn) ⋯ false ⋯
+        else emptySideBand O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) false (qSpec O 0).carrier).mark.side =
+    M.mark.side
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+j : Bool × CutRole := (false, CutRole.middle)
+hn : 0 < cutIndex O 0 CutRole.middle
+J : ActualRidgeBox O 0 j (chosenClearance O 0 j) := chosenBox O 0 j hn
+hle : (!(qSpec O 0).lowerEnd) = false
+hcross : sameMark O 0 j = false
+hbe : (!(qSpec O 0).lowerEnd) = false
+hC : chosenClearance O 0 j ⊆ germRegion O 0 j := (chosenClearance_spec O 0 j).right.right
+hS : ∀ x ∈ chosenClearance O 0 j,
+  ridgeDepth O 0 j.1 x = 0 →
+    (if false = true then J.depths.cut x ≤ 0 else 0 ≤ J.depths.cut x) → x ∈ (qSpec O 0).carrier :=
+  fun x hx hg hf =>
+    (rawYQZ_read J.depths hC hx).right.left.mpr
+      ⟨Eq.ge hg, id (Eq.mp (ite_eq_right_of_eq_false (J.depths.cut x ≤ 0) (0 ≤ J.depths.cut x) Bool.false_eq_true) hf)⟩
+M : RawSideBand O 0 j false (qSpec O 0).carrier := sideBandOfBox J hC false hS
+aux :
+  ∀ (b : Bool),
+    b = false →
+      ∀
+        (hS' :
+          ∀ x ∈ chosenClearance O 0 (b, CutRole.middle),
+            ridgeDepth O 0 b x = 0 →
+              (if false = true then (chosenBox O 0 (b, CutRole.middle) hn).depths.cut x ≤ 0
+                else 0 ≤ (chosenBox O 0 (b, CutRole.middle) hn).depths.cut x) →
+                x ∈ (qSpec O 0).carrier),
+        (sideBandOfBox (chosenBox O 0 (b, CutRole.middle) hn) ⋯ false hS').mark.side = M.mark.side
+⊢ (if hn : 0 < cutIndex O 0 (qSpec O 0).lowerCut then
+          sideBandOfBox (chosenBox O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) hn) ⋯ false ⋯
+        else emptySideBand O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) false (qSpec O 0).carrier).mark.side =
+    M.mark.side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberBevelR2.lean:280:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (0 < cutIndex O 0 CutRole.middle) ?m.1649 ?m.1650
+in the target expression
+  (if hn : 0 < cutIndex O 0 (qSpec O 0).lowerCut then
+        sideBandOfBox (chosenBox O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) hn) ⋯ false ⋯
+      else emptySideBand O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) false (qSpec O 0).carrier).crop =
+    M.crop
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+j : Bool × CutRole := (false, CutRole.middle)
+hn : 0 < cutIndex O 0 CutRole.middle
+J : ActualRidgeBox O 0 j (chosenClearance O 0 j) := chosenBox O 0 j hn
+hle : (!(qSpec O 0).lowerEnd) = false
+hcross : sameMark O 0 j = false
+hbe : (!(qSpec O 0).lowerEnd) = false
+hC : chosenClearance O 0 j ⊆ germRegion O 0 j := (chosenClearance_spec O 0 j).right.right
+hS : ∀ x ∈ chosenClearance O 0 j,
+  ridgeDepth O 0 j.1 x = 0 →
+    (if false = true then J.depths.cut x ≤ 0 else 0 ≤ J.depths.cut x) → x ∈ (qSpec O 0).carrier :=
+  fun x hx hg hf =>
+    (rawYQZ_read J.depths hC hx).right.left.mpr
+      ⟨Eq.ge hg, id (Eq.mp (ite_eq_right_of_eq_false (J.depths.cut x ≤ 0) (0 ≤ J.depths.cut x) Bool.false_eq_true) hf)⟩
+M : RawSideBand O 0 j false (qSpec O 0).carrier := sideBandOfBox J hC false hS
+hM_side : (qSpec O 0).highBand.mark.side = M.mark.side
+aux :
+  ∀ (b : Bool),
+    b = false →
+      ∀
+        (hS' :
+          ∀ x ∈ chosenClearance O 0 (b, CutRole.middle),
+            ridgeDepth O 0 b x = 0 →
+              (if false = true then (chosenBox O 0 (b, CutRole.middle) hn).depths.cut x ≤ 0
+                else 0 ≤ (chosenBox O 0 (b, CutRole.middle) hn).depths.cut x) →
+                x ∈ (qSpec O 0).carrier),
+        (sideBandOfBox (chosenBox O 0 (b, CutRole.middle) hn) ⋯ false hS').crop = M.crop
+⊢ (if hn : 0 < cutIndex O 0 (qSpec O 0).lowerCut then
+        sideBandOfBox (chosenBox O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) hn) ⋯ false ⋯
+      else emptySideBand O 0 (!(qSpec O 0).lowerEnd, (qSpec O 0).lowerCut) false (qSpec O 0).carrier).crop =
+    M.crop
+
+exit=1 killed=None peak_rss_kb=4933040 secs=20 run=021-H2NChamberBevelR2

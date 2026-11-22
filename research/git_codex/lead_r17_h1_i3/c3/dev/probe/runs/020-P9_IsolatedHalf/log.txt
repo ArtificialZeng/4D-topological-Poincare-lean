@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:34:4: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:38:31: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.470 = ?m.470
+but is expected to have type
+  ↑?m.468 = x
+in the application
+  ⟨h, rfl⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:92:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (E.disk C.i).read z ∈ _a
+Error: Application type mismatch: The argument
+  N
+has type
+  NeatFrontier U X
+but is expected to have type
+  NeatFrontier U _a
+in the application
+  @DGP.RelativeDiskResult.read P inst✝³ inst✝¹ U (Disk 2) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) _a N
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case left.refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCutR2 E
+M : HalfExchange B N
+hDisk : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+f : Disk 2 → ↑(W U) := (E.disk C.i).read
+J : Set (Disk 2) := range C.edge ∪ range ⇑C.curved
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFB : ⇑F '' cutBall = inside (range C.edge ∪ range ⇑C.curved)
+hFD : ⇑F '' cutDisk = C.carrier
+left✝ : ⇑F '' {z | z ∈ cutCircle ∧ 0 ≤ z.ofLp 1} = range C.edge
+right✝ : ⇑F '' {z | z ∈ cutCircle ∧ z.ofLp 1 ≤ 0} = range ⇑C.curved
+hInsideConn : IsPreconnected (inside J)
+hgCont : ContinuousOn (N.ρ ∘ f) C.carrier
+hInSub : inside J ⊆ C.carrier
+hSign : N.ρ ∘ f '' inside J ⊆ Iio N.c ∨ N.ρ ∘ f '' inside J ⊆ Ioi N.c
+t₀ : ℝ := (C.a + C.d) / 2
+ht₀ : t₀ ∈ Ioo C.a C.d
+z₀ : Disk 2 := C.edge ⟨t₀, ⋯⟩
+hz₀C : z₀ ∈ C.carrier
+hfz₀_eq : f z₀ = (E.boundary C.i).upper t₀
+hfz₀_core : f z₀ ∈ coreSide X M.mode
+hm : M.mode = Mode.subtract
+hgt : N.c < N.ρ (f z₀)
+hPos : N.ρ ∘ f '' inside J ⊆ Ioi N.c
+z : Disk 2
+hz : z ∈ C.carrier
+⊢ (E.disk C.i).read z ∈ X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:98:28: error: invalid 'by' tactic, expected type has not been provided
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:107:8: error: Application type mismatch: The argument
+  Eq.subset (neat_interior_eq N) hInt
+has type
+  (E.disk C.i).read z ∈ {x | N.c < N.ρ x}
+but is expected to have type
+  ?m.1447 < ?m.1446
+in the application
+  not_lt_of_ge ?m.1477 (Eq.subset (neat_interior_eq N) hInt)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:109:57: error: Application type mismatch: The argument
+  hNeg (Exists.intro z ⟨hz, rfl⟩)
+has type
+  (N.ρ ∘ f) z ∈ Iio N.c
+but is expected to have type
+  ?m.1521 < ?m.1520
+in the application
+  not_lt_of_ge ?m.1535 (hNeg (Exists.intro z ⟨hz, rfl⟩))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:131:7: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:165:34: error: Type mismatch
+  boundaryCutR2_curved_is_component C ▸ hzCurv
+has type
+  z ∈ connectedComponentIn (diskFrontierPreimage N (S.geometry.disk C.i).read) (C.curved 0)
+but is expected to have type
+  C.curved 0 ∈ connectedComponentIn (diskFrontierPreimage N f) ?m.1141
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P9_IsolatedHalf.lean:170:85: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+
+exit=1 killed=None peak_rss_kb=4436304 secs=9 run=020-P9_IsolatedHalf

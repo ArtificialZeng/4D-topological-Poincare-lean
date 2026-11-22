@@ -1,0 +1,289 @@
+import H2NBallModel
+import TriadR5ModelTransfer
+
+/-! T4(b), short-slab model: all three `CollaredFace`s (`lower`, `upper`, `side`) on
+`BallCyl = Ball4 × unitInterval`, plus reusable `collaredFace_tangent_of_collar`. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace WithLp
+open scoped Manifold ContDiff
+
+namespace Poincare4D.H2N
+open DifferentialGeometry.Topology TriadContractR5
+open CompactTriadInterface (Corner5 triadModel CollaredFace)
+
+theorem collaredFace_tangent_of_collar {X : Type} [TopologicalSpace X] [ChartedSpace Corner5 X]
+    [IsManifold triadModel ∞ X] {A : Set X} [ChartedSpace (EuclideanHalfSpace 4) A]
+    [IsManifold (𝓡∂ 4) ∞ A] (hsm : ContMDiff (𝓡∂ 4) triadModel ∞ (Subtype.val : A → X))
+    (col : OpenPartialHomeomorph X (A × EuclideanHalfSpace 1))
+    (hz_in : ∀ a : A, (a,CompactTriadInterface.collarZero) ∈ col.target)
+    (hz_eq : ∀ a : A, col.symm (a,CompactTriadInterface.collarZero) = a.val)
+    (hfwd : ContMDiffOn triadModel triadModel ∞ col col.source) (a : A) :
+    Injective (mfderiv (𝓡∂ 4) triadModel (Subtype.val : A → X) a) := by
+  have ht := hz_in a
+  have hs : a.val ∈ col.source := by rw [← hz_eq a]; exact col.map_target ht
+  have hc := (hfwd a.val hs).contMDiffAt (col.open_source.mem_nhds hs)
+  have he (b : A) : (col b.val).1 = b := by rw [← hz_eq b,col.right_inv (hz_in b)]
+  have hm := mfderiv_comp a ((contMDiffAt_fst.comp a.val hc).mdifferentiableAt (by simp))
+    ((hsm a).mdifferentiableAt (by simp))
+  change mfderiv (𝓡∂ 4) (𝓡∂ 4) (fun b : A => (col b.val).1) a = _ at hm
+  rw [show (fun b : A => (col b.val).1) = id from funext he,mfderiv_id] at hm
+  intro u v huv
+  have h := congrArg (mfderiv triadModel (𝓡∂ 4) (fun x => (col x).1) a.val) huv
+  exact (congrArg (fun f => f u) hm).trans (h.trans (congrArg (fun f => f v) hm).symm)
+
+private def endFaceHomeo (t0 : unitInterval) : Ball4 ≃ₜ {x : BallCyl | x.2 = t0} where
+  toFun u := ⟨(u,t0),rfl⟩
+  invFun x := x.val.1
+  left_inv _ := rfl
+  right_inv x := Subtype.ext (Prod.ext rfl x.property.symm)
+  continuous_toFun := (continuous_id.prodMk continuous_const).subtype_mk _
+  continuous_invFun := continuous_fst.comp continuous_subtype_val
+
+private def ballCyl_endCollar (t0 : unitInterval)
+    (c0 : OpenPartialHomeomorph BallCyl (Ball4 × EuclideanHalfSpace 1))
+    (hc_fwd : ContMDiffOn triadModel triadModel ∞ c0 c0.source)
+    (hc_inv : ContMDiffOn triadModel triadModel ∞ c0.symm c0.target)
+    (hz_in : ∀ u : Ball4, (u,CompactTriadInterface.collarZero) ∈ c0.target)
+    (hz_eq : ∀ u : Ball4, c0.symm (u,CompactTriadInterface.collarZero) = (u,t0))
+    (hf_iff : ∀ x ∈ c0.source, x.2 = t0 ↔ (c0 x).2.val 0 = 0) :
+    CollaredFace BallCyl {x : BallCyl | x.2 = t0} := by
+  let e := endFaceHomeo t0
+  letI : ChartedSpace (EuclideanHalfSpace 4) {x : BallCyl | x.2 = t0} :=
+    carrierCharts (H := EuclideanHalfSpace 4) e
+  haveI hM : IsManifold (𝓡∂ 4) ∞ {x : BallCyl | x.2 = t0} := carrier_manifold (𝓡∂ 4) e
+  let hD := carrierDiffeomorph (𝓡∂ 4) e
+  have hsm : ContMDiff (𝓡∂ 4) triadModel ∞ (Subtype.val : {x : BallCyl | x.2 = t0} → BallCyl) := by
+    have hv : (Subtype.val : {x : BallCyl | x.2 = t0} → BallCyl) = (fun u => (u,t0)) ∘ hD.symm := by
+      funext x; obtain ⟨u,rfl⟩ := e.surjective x
+      change (u,t0) = (e.symm (e u),t0); rw [e.symm_apply_apply]
+    rw [hv]; exact (contMDiff_id.prodMk contMDiff_const).comp hD.symm.contMDiff
+  let col := c0.trans (e.prodCongr (Homeomorph.refl _)).toOpenPartialHomeomorph
+  have hfwd : ContMDiffOn triadModel triadModel ∞ col col.source :=
+    (hD.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).contMDiff.comp_contMDiffOn
+      (hc_fwd.mono fun _ hx => hx.1)
+  have hinv : ContMDiffOn triadModel triadModel ∞ col.symm col.target :=
+    hc_inv.comp (hD.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).symm.contMDiff.contMDiffOn
+      fun _ hx => hx.2
+  have hzi : ∀ a : {x : BallCyl | x.2 = t0}, (a,CompactTriadInterface.collarZero) ∈ col.target := by
+    intro a; exact ⟨trivial,hz_in (e.symm a)⟩
+  have hze : ∀ a : {x : BallCyl | x.2 = t0}, col.symm (a,CompactTriadInterface.collarZero) = a.val := by
+    intro a; obtain ⟨u,rfl⟩ := e.surjective a
+    change c0.symm (e.symm (e u),CompactTriadInterface.collarZero) = (u,t0)
+    rw [e.symm_apply_apply,hz_eq]
+  have hfi : ∀ x ∈ col.source, x.2 = t0 ↔ (col x).2.val 0 = 0 := fun x hx => hf_iff x hx.1
+  exact ⟨inferInstance,hM,hsm,collaredFace_tangent_of_collar hsm col hzi hze hfwd,
+    col,hzi,hze,hfi,hfwd,hinv⟩
+
+def ballCyl_lowerCollar : CollaredFace BallCyl {x : BallCyl | x.2 = 0} :=
+  ballCyl_endCollar 0 (ProductTopology.lowerCollar (P := Ball4))
+    (ProductTopology.lowerCollar_smooth (P := Ball4))
+    (ProductTopology.lowerCollar_inverse_smooth (P := Ball4))
+    (ProductTopology.bottomCollar (P := Ball4)).zero_target
+    (ProductTopology.bottomCollar (P := Ball4)).zero_eq
+    (ProductTopology.bottomCollar (P := Ball4)).face_iff
+
+def ballCyl_upperCollar : CollaredFace BallCyl {x : BallCyl | x.2 = 1} :=
+  ballCyl_endCollar 1 (ProductTopology.upperCollar (P := Ball4))
+    (ProductTopology.upperCollar_smooth (P := Ball4))
+    (ProductTopology.upperCollar_inverse_smooth (P := Ball4))
+    (ProductTopology.topCollar (P := Ball4)).zero_target
+    (ProductTopology.topCollar (P := Ball4)).zero_eq
+    (ProductTopology.topCollar (P := Ball4)).face_iff
+
+private def sideFaceHomeo : Cylinder.P ≃ₜ {x : BallCyl | ‖x.1.val‖ = 1} where
+  toFun q := ⟨(⟨q.2.val,by simpa [Metric.mem_closedBall] using (norm_eq_of_mem_sphere q.2).le⟩,q.1),
+    norm_eq_of_mem_sphere q.2⟩
+  invFun x := (x.val.2,⟨x.val.1.val,by simpa [Metric.mem_sphere] using x.property⟩)
+  left_inv q := by apply Prod.ext <;> [rfl; exact Subtype.ext rfl]
+  right_inv x := Subtype.ext (Prod.ext (Subtype.ext rfl) rfl)
+  continuous_toFun := (((continuous_subtype_val.comp continuous_snd).subtype_mk _).prodMk
+    continuous_fst).subtype_mk _
+  continuous_invFun := (continuous_snd.comp continuous_subtype_val).prodMk
+    ((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).subtype_mk _)
+
+private theorem contMDiffAt_halfSpace1 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {f : M → EuclideanHalfSpace 1} {m : M} (hc : ContinuousAt f m)
+    (hf : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun x => (f x).val 0) m) :
+    ContMDiffAt I (𝓡∂ 1) ∞ f m := by
+  rw [contMDiffAt_iff_target]
+  refine ⟨hc,?_⟩
+  let L : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
+    ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (toLp 2 fun _ => (1 : ℝ))
+  have hL : ∀ x, L ((f x).val 0) = (𝓡∂ 1) (f x) := fun x => by ext i; fin_cases i; simp [L]
+  simpa only [hL] using L.contDiff.contMDiff.contMDiffAt.comp m hf
+
+def ballCyl_sideCollar : CollaredFace BallCyl {x : BallCyl | ‖x.1.val‖ = 1} := by
+  let e := sideFaceHomeo
+  letI : ChartedSpace (EuclideanHalfSpace 4) {x : BallCyl | ‖x.1.val‖ = 1} :=
+    carrierCharts (H := EuclideanHalfSpace 4) e
+  haveI hM : IsManifold (𝓡∂ 4) ∞ {x : BallCyl | ‖x.1.val‖ = 1} := carrier_manifold (𝓡∂ 4) e
+  let hD := carrierDiffeomorph (𝓡∂ 4) e
+  let s0 : Cylinder.Sphere3 := Cylinder.spherePoint
+  let normHalf (r : ℝ) (hr : r ≤ 1) : EuclideanHalfSpace 1 := ⟨toLp 2 (fun _ => 1 - r),by simp [hr]⟩
+  let col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+    { toFun := fun x =>
+        if h : 1/2 < ‖x.1.val‖ then
+          ((x.2,⟨‖x.1.val‖⁻¹ • x.1.val,by
+              simp [Metric.mem_sphere,norm_smul,inv_mul_cancel₀ (by linarith : ‖x.1.val‖ ≠ 0)]⟩),
+            normHalf ‖x.1.val‖ (by simpa [Metric.mem_closedBall] using x.1.property))
+        else ((0,s0),CompactTriadInterface.collarZero)
+      invFun := fun q =>
+        if h : q.2.val 0 < 1/2 then
+          (⟨(1 - q.2.val 0) • q.1.2.val,by
+              have h0 : 0 ≤ q.2.val 0 := q.2.property
+              simp [Metric.mem_closedBall,norm_smul,abs_of_nonneg (by linarith : 0 ≤ 1 - q.2.val 0),
+                norm_eq_of_mem_sphere q.1.2]; linarith⟩,q.1.1)
+        else (⟨0,by simp⟩,0)
+      source := {x : BallCyl | 1/2 < ‖x.1.val‖}
+      target := {q : Cylinder.P × EuclideanHalfSpace 1 | q.2.val 0 < 1/2}
+      map_source' := fun x hx => by simp [hx,normHalf]; linarith
+      map_target' := fun q hq => by
+        have h0 : 0 ≤ q.2.val 0 := q.2.property
+        simp [hq,norm_smul,abs_of_nonneg (by linarith : 0 ≤ 1 - q.2.val 0),norm_eq_of_mem_sphere q.1.2]; linarith
+      left_inv' := fun x hx => by
+        have h1 : ‖x.1.val‖ ≤ 1 := by simpa [Metric.mem_closedBall] using x.1.property
+        have hlt : 1 - ‖x.1.val‖ < 1/2 := by linarith
+        apply Prod.ext
+        · apply Subtype.ext
+          simp only [hx,dite_true,normHalf,hlt,WithLp.ofLp_toLp]
+          rw [sub_sub_cancel,smul_smul,mul_inv_cancel₀ (by linarith),one_smul]
+        · simp [hx,normHalf,hlt]
+      right_inv' := fun q hq => by
+        have h0 : 0 ≤ q.2.val 0 := q.2.property
+        have hn : ‖(1 - q.2.val 0) • q.1.2.val‖ = 1 - q.2.val 0 := by
+          rw [norm_smul,Real.norm_of_nonneg (by linarith),norm_eq_of_mem_sphere q.1.2,mul_one]
+        have hgt : 1/2 < ‖(1 - q.2.val 0) • q.1.2.val‖ := by rw [hn]; linarith
+        apply Prod.ext
+        · apply Prod.ext
+          · simp [hq,hgt]
+          · apply Subtype.ext; simp only [hq,dite_true,hgt,hn]
+            rw [smul_smul,inv_mul_cancel₀ (by linarith),one_smul]
+        · apply Subtype.ext; ext i; fin_cases i; simp [hq,hgt,normHalf,hn]
+      open_source := isOpen_lt continuous_const (continuous_subtype_val.comp continuous_fst).norm
+      open_target := isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
+        (continuous_subtype_val.comp continuous_snd)) continuous_const
+      continuousOn_toFun := by
+        have h1 : ContinuousOn (fun x : BallCyl => x.2) {x | 1/2 < ‖x.1.val‖} := continuous_snd.continuousOn
+        have h2 : ContinuousOn (fun x : BallCyl => ‖x.1.val‖⁻¹ • x.1.val) {x | 1/2 < ‖x.1.val‖} :=
+          ((continuous_subtype_val.comp continuous_fst).norm.continuousOn.inv₀ fun x hx => by linarith).smul
+            (continuous_subtype_val.comp continuous_fst).continuousOn
+        have h3 : ContinuousOn (fun x : BallCyl => (toLp 2 fun _ : Fin 1 => 1 - ‖x.1.val‖ : EuclideanSpace ℝ (Fin 1)))
+            {x | 1/2 < ‖x.1.val‖} :=
+          ((PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
+            (continuous_pi fun _ => continuous_const.sub (continuous_subtype_val.comp continuous_fst).norm)).continuousOn
+        refine ContinuousOn.prodMk (ContinuousOn.prodMk ?_ ?_) ?_
+        · exact h1.congr fun x hx => by simp [hx]
+        · exact IsInducing.subtypeVal.continuousOn_iff.2 (h2.congr fun x hx => by simp [hx])
+        · exact IsInducing.subtypeVal.continuousOn_iff.2 (h3.congr fun x hx => by simp [hx,normHalf])
+      continuousOn_invFun := by
+        have h1 : ContinuousOn (fun q : Cylinder.P × EuclideanHalfSpace 1 =>
+            (1 - q.2.val 0) • q.1.2.val) {q | q.2.val 0 < 1/2} :=
+          ((continuous_const.sub ((EuclideanSpace.proj 0).continuous.comp
+            (continuous_subtype_val.comp continuous_snd))).smul
+            (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))).continuousOn
+        refine ContinuousOn.prodMk ?_ ?_
+        · exact IsInducing.subtypeVal.continuousOn_iff.2 (h1.congr fun q hq => by simp [hq])
+        · exact (continuous_fst.comp continuous_fst).continuousOn.congr fun q hq => by simp [hq] }
+  have hsm : ContMDiff (𝓡∂ 4) triadModel ∞ (Subtype.val : {x : BallCyl | ‖x.1.val‖ = 1} → BallCyl) := by
+    have hv : (Subtype.val : {x : BallCyl | ‖x.1.val‖ = 1} → BallCyl) =
+        (fun q : Cylinder.P => (⟨q.2.val,by simpa [Metric.mem_closedBall] using (norm_eq_of_mem_sphere q.2).le⟩,q.1)) ∘
+        hD.symm := by
+      funext x; obtain ⟨q,rfl⟩ := e.surjective x
+      apply Prod.ext
+      · apply Subtype.ext; change q.2.val = ((e.symm (e q)).2).val; rw [e.symm_apply_apply]
+      · change q.1 = (e.symm (e q)).1; rw [e.symm_apply_apply]
+    rw [hv]
+    refine (ContMDiff.comp (I' := Cylinder.I0) ?_ Cylinder.modelDiffeomorph.symm.contMDiff).comp hD.symm.contMDiff
+    intro q
+    refine ContMDiffAt.prodMk ?_ contMDiffAt_fst
+    refine ball_contMDiffAt_of_ambient ((continuous_subtype_val.comp continuous_snd).subtype_mk _).continuousAt ?_
+    haveI : Fact (Module.finrank ℝ Euclidean4 = 3 + 1) := ⟨finrank_euclideanSpace_fin⟩
+    exact (contMDiff_coe_sphere (n := 3) (E := Euclidean4) (m := ∞)).contMDiffAt.comp q contMDiffAt_snd
+  haveI : Fact (Module.finrank ℝ Euclidean4 = 3 + 1) := ⟨finrank_euclideanSpace_fin⟩
+  let Uopen : Opens Ball4 := ⟨{u : Ball4 | 1/2 < ‖u.val‖},isOpen_lt continuous_const continuous_subtype_val.norm⟩
+  have hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞
+      (fun u : Uopen => (⟨‖u.val.val‖⁻¹ • u.val.val,by
+        simp [Metric.mem_sphere,norm_smul,inv_mul_cancel₀ (by linarith [u.property] : ‖u.val.val‖ ≠ 0)]⟩ : Cylinder.Sphere3)) := by
+    refine ContMDiff.codRestrict_sphere (n := 3) (E := Euclidean4) ?_ _
+    intro u
+    have hu0 : u.val.val ≠ 0 := norm_ne_zero_iff.1 (by linarith [u.property])
+    have hval : ContMDiffAt (𝓡∂ 4) 𝓘(ℝ,Euclidean4) ∞ (fun v : Uopen => v.val.val) u :=
+      (ballVal_smooth u.val).comp u (contMDiff_coe_open.contMDiffAt)
+    have hnorm : ContMDiffAt (𝓡∂ 4) 𝓘(ℝ,ℝ) ∞ (fun v : Uopen => ‖v.val.val‖) u :=
+      (contDiffAt_norm ℝ hu0).contMDiffAt.comp u hval
+    exact (hnorm.inv (by linarith [u.property])).smul hval
+  have hc0_fwd : ContMDiffOn triadModel triadModel ∞ col0 col0.source := by
+    intro x hx
+    have hx0 : x.1.val ≠ 0 := norm_ne_zero_iff.1 (by linarith [hx])
+    have hval : ContMDiffAt triadModel 𝓘(ℝ,Euclidean4) ∞ (fun y : BallCyl => y.1.val) x :=
+      (ballVal_smooth x.1).comp x contMDiffAt_fst
+    have hnorm : ContMDiffAt triadModel 𝓘(ℝ,ℝ) ∞ (fun y : BallCyl => ‖y.1.val‖) x :=
+      (contDiffAt_norm ℝ hx0).contMDiffAt.comp x hval
+    have h1 : ContMDiffAt triadModel (𝓡∂ 4) ∞ (fun y : BallCyl => (col0 y).1) x := by
+      let g : BallCyl → Cylinder.P := fun y =>
+        (y.2,if h : 1/2 < ‖y.1.val‖ then ⟨‖y.1.val‖⁻¹ • y.1.val,by
+          simp [Metric.mem_sphere,norm_smul,inv_mul_cancel₀ (by linarith : ‖y.1.val‖ ≠ 0)]⟩ else s0)
+      have hg : ContMDiffAt triadModel Cylinder.I0 ∞ g x := by
+        refine ContMDiffAt.prodMk contMDiffAt_snd ?_
+        have hopen : ContMDiffAt (𝓡∂ 4) (𝓡 3) ∞
+            (fun u : Ball4 => if h : 1/2 < ‖u.val‖ then (⟨‖u.val‖⁻¹ • u.val,by
+              simp [Metric.mem_sphere,norm_smul,inv_mul_cancel₀ (by linarith : ‖u.val‖ ≠ 0)]⟩ : Cylinder.Sphere3) else s0) x.1 := by
+          have hcomp := (hrad_sm ⟨x.1,hx⟩).comp x.1 (contMDiffAt_of_open_embedding_symm Uopen.isOpenEmbedding hx)
+          exact hcomp.congr_of_eventuallyEq (Filter.mem_of_superset (Uopen.isOpen.mem_nhds hx) fun u hu => by simp [hu])
+        exact hopen.comp x contMDiffAt_fst
+      exact (Cylinder.modelDiffeomorph.contMDiff.contMDiffAt.comp x hg).congr_of_eventuallyEq
+        (Filter.mem_of_superset (col0.open_source.mem_nhds hx) fun y hy => by simp [col0,g,hy])
+    have h2 : ContMDiffAt triadModel (𝓡∂ 1) ∞ (fun y : BallCyl => (col0 y).2) x := by
+      refine contMDiffAt_halfSpace1
+        ((col0.continuousOn.continuousAt (col0.open_source.mem_nhds hx)).snd) ?_
+      exact (contMDiffAt_const.sub hnorm).congr_of_eventuallyEq
+        (Filter.mem_of_superset (col0.open_source.mem_nhds hx) fun y hy => by simp [col0,normHalf,hy])
+    exact (h1.prodMk h2).contMDiffWithinAt
+  have hc0_inv : ContMDiffOn triadModel triadModel ∞ col0.symm col0.target := by
+    intro q hq
+    have hq1 : ContMDiffAt triadModel Cylinder.I0 ∞ (fun p : Cylinder.P × EuclideanHalfSpace 1 => p.1) q :=
+      Cylinder.modelDiffeomorph.symm.contMDiff.contMDiffAt.comp q contMDiffAt_fst
+    have hq2 : ContMDiffAt triadModel 𝓘(ℝ,ℝ) ∞ (fun p : Cylinder.P × EuclideanHalfSpace 1 => p.2.val 0) q :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).contDiff.contMDiff.contMDiffAt.comp q
+        ((𝓡∂ 1).contMDiff.contMDiffAt.comp q contMDiffAt_snd)
+    have hsph : ContMDiffAt triadModel 𝓘(ℝ,Euclidean4) ∞ (fun p : Cylinder.P × EuclideanHalfSpace 1 => p.1.2.val) q :=
+      (contMDiff_coe_sphere (n := 3) (E := Euclidean4) (m := ∞)).contMDiffAt.comp q
+        (contMDiffAt_snd.comp q hq1)
+    have hball : ContMDiffAt triadModel (𝓡∂ 4) ∞ (fun p : Cylinder.P × EuclideanHalfSpace 1 => (col0.symm p).1) q := by
+      refine ball_contMDiffAt_of_ambient ((col0.continuousOn_symm.continuousAt (col0.open_target.mem_nhds hq)).fst) ?_
+      exact ((contMDiffAt_const.sub hq2).smul hsph).congr_of_eventuallyEq
+        (Filter.mem_of_superset (col0.open_target.mem_nhds hq) fun p hp => by simp [col0,hp])
+    have ht : ContMDiffAt triadModel (𝓡∂ 1) ∞ (fun p : Cylinder.P × EuclideanHalfSpace 1 => (col0.symm p).2) q :=
+      (contMDiffAt_fst.comp q hq1).congr_of_eventuallyEq
+        (Filter.mem_of_superset (col0.open_target.mem_nhds hq) fun p hp => by simp [col0,hp])
+    exact (hball.prodMk ht).contMDiffWithinAt
+  let col := col0.trans (e.prodCongr (Homeomorph.refl _)).toOpenPartialHomeomorph
+  have hfwd : ContMDiffOn triadModel triadModel ∞ col col.source :=
+    (hD.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).contMDiff.comp_contMDiffOn
+      (hc0_fwd.mono fun _ hx => hx.1)
+  have hinv : ContMDiffOn triadModel triadModel ∞ col.symm col.target :=
+    hc0_inv.comp (hD.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).symm.contMDiff.contMDiffOn
+      fun _ hx => hx.2
+  have hzi : ∀ a : {x : BallCyl | ‖x.1.val‖ = 1}, (a,CompactTriadInterface.collarZero) ∈ col.target := by
+    intro a; exact ⟨trivial,by change (0 : ℝ) < 1/2; norm_num⟩
+  have hze : ∀ a : {x : BallCyl | ‖x.1.val‖ = 1}, col.symm (a,CompactTriadInterface.collarZero) = a.val := by
+    intro a; obtain ⟨q,rfl⟩ := e.surjective a
+    change col0.symm (e.symm (e q),CompactTriadInterface.collarZero) = _
+    rw [e.symm_apply_apply]; apply Prod.ext
+    · apply Subtype.ext; simp [col0,CompactTriadInterface.collarZero,e,sideFaceHomeo]
+    · simp [col0,CompactTriadInterface.collarZero,e,sideFaceHomeo]
+  have hfi : ∀ x ∈ col.source, ‖x.1.val‖ = 1 ↔ (col x).2.val 0 = 0 := by
+    intro x hx
+    have hx' : 1/2 < ‖x.1.val‖ := hx.1
+    change ‖x.1.val‖ = 1 ↔ (col0 x).2.val 0 = 0
+    simp only [col0,hx',dite_true,normHalf,WithLp.ofLp_toLp]
+    constructor <;> intro h <;> linarith
+  exact ⟨inferInstance,hM,hsm,collaredFace_tangent_of_collar hsm col hzi hze hfwd,
+    col,hzi,hze,hfi,hfwd,hinv⟩
+
+end Poincare4D.H2N

@@ -1,0 +1,30 @@
+import H2FStatementsR3
+open Set Function Topology
+open scoped Manifold ContDiff
+#check Real.contMDiff_exp
+#check Real.contDiff_exp
+#check Real.contDiffAt_log
+#check Real.hasDerivAt_exp
+#check Real.exp_lt_exp
+#check Real.exp_pos
+#check Real.exp_log
+#check Real.log_exp
+#check OpenPartialHomeomorph.prod
+#check OpenPartialHomeomorph.trans_source
+#check OpenPartialHomeomorph.trans_target
+#check OpenPartialHomeomorph.refl
+#check OpenPartialHomeomorph.refl_source
+#check ContMDiffOn.comp
+#check ContMDiffOn.prodMk
+#check ContDiff.contMDiff
+#check ContDiffAt.contMDiffAt
+#check ContMDiffAt.comp
+#check mfderiv_comp
+#check mfderiv_eq_fderiv
+#check HasDerivAt.fderiv
+#check HasDerivAt.hasFDerivAt
+#check Homeomorph.setCongr
+#check StrictMono.le_iff_le
+#check StrictMono.injective
+#check Real.exp_add
+#check isOpen_Ioi

@@ -1,0 +1,141 @@
+import I4XTubeReduction
+import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+namespace Poincare4D.H1.Handle.I4X
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+section Normal
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+def OpenNormalBall (E : Type) [NormedAddCommGroup E] := {x : E | ‖x‖ < 1}
+
+def OpenNormalShell (E : Type) [NormedAddCommGroup E] (a : ℝ) :=
+  {x : E | a < ‖x‖ ∧ ‖x‖ < 1}
+
+private theorem norm_radialClamp (r : ℝ) (x : E) (hx : 0 < ‖x‖) :
+    ‖(max r ‖x‖ / ‖x‖) • x‖ = max r ‖x‖ := by
+  have hn : 0 ≤ max r ‖x‖ := hx.le.trans (le_max_right _ _)
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg hn hx.le)]
+  exact div_mul_cancel₀ _ hx.ne'
+
+/-- The explicit radial retraction from the open annulus to the retained
+half-closed annulus at the radius of the drilled cavity. -/
+def radialClamp (a r : ℝ) (ha : 0 ≤ a) (hr : r < 1) :
+    C(OpenNormalShell E a, OpenNormalBall E) := by
+  let f (x : OpenNormalShell E a) := (max r ‖x.val‖ / ‖x.val‖) • x.val
+  have hp (x : OpenNormalShell E a) : 0 < ‖x.val‖ := ha.trans_lt x.property.1
+  have hf : Continuous f := by
+    dsimp [f]
+    have hn : Continuous (fun x : OpenNormalShell E a => ‖x.val‖) :=
+      continuous_norm.comp continuous_subtype_val
+    exact (((continuous_const.max hn).div hn (fun x => (hp x).ne')).smul continuous_subtype_val)
+  refine ⟨fun x => ⟨f x, ?_⟩, hf.subtype_mk _⟩
+  show ‖f x‖ < 1
+  rw [show ‖f x‖ = max r ‖x.val‖ from norm_radialClamp r x.val (hp x)]
+  exact max_lt_iff.mpr ⟨hr, x.property.2⟩
+
+theorem radialClamp_norm (a r : ℝ) (ha : 0 ≤ a) (hr : r < 1)
+    (x : OpenNormalShell E a) :
+    ‖(radialClamp a r ha hr x).val‖ = max r ‖x.val‖ :=
+  norm_radialClamp r x.val (ha.trans_lt x.property.1)
+
+theorem radialClamp_fixed (a r : ℝ) (ha : 0 ≤ a) (hr : r < 1)
+    (x : OpenNormalShell E a) (hx : r ≤ ‖x.val‖) :
+    (radialClamp a r ha hr x : E) = x.val := by
+  change (max r ‖x.val‖ / ‖x.val‖) • x.val = _
+  rw [max_eq_right hx, div_self (ha.trans_lt x.property.1).ne', one_smul]
+
+/-- A ball and its annular normal overlap supply the two simply connected
+normal pieces in the obstruction construction. -/
+theorem normalBall_simplyConnected : SimplyConnectedSpace (OpenNormalBall E) := by
+  have he : OpenNormalBall E = Metric.ball (0 : E) 1 := by
+    ext x
+    exact (Metric.mem_ball_zero_iff).symm
+  rw [he]
+  let : ContractibleSpace (Metric.ball (0 : E) 1) :=
+    (convex_ball _ _).contractibleSpace ⟨0, Metric.mem_ball_self zero_lt_one⟩
+  infer_instance
+
+theorem normalShell_simplyConnected (a : ℝ) (ha : 0 ≤ a) (ha' : a < 1)
+    [SimplyConnectedSpace (Metric.sphere (0 : E) 1)] :
+    SimplyConnectedSpace (OpenNormalShell E a) :=
+  simplyConnectedSpace_annulus ha ha'
+
+end Normal
+
+section TubeCover
+variable {E L Z : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+  [TopologicalSpace Z] [T2Space Z] [TopologicalSpace L] [CompactSpace L]
+
+private def tubeClosedPart {B : Set Z} (e : B ≃ₜ OpenNormalBall E × L) (r : ℝ) : Set Z :=
+  Subtype.val '' {b : B | ‖(e b).1.val‖ ≤ r}
+
+private theorem mem_tubeClosedPart {B : Set Z} (e : B ≃ₜ OpenNormalBall E × L)
+    (r : ℝ) (b : B) : b.val ∈ tubeClosedPart e r ↔ ‖(e b).1.val‖ ≤ r := by
+  constructor
+  · rintro ⟨y, hy, he⟩
+    exact Subtype.ext he ▸ hy
+  · intro hb
+    exact ⟨b, hb, rfl⟩
+
+private theorem tubeClosedPart_compact {B : Set Z} (e : B ≃ₜ OpenNormalBall E × L)
+    {r : ℝ} (hr : r < 1) : IsCompact (tubeClosedPart e r) := by
+  let C : Set E := {x | ‖x‖ ≤ r}
+  have hC : IsCompact C := by
+    have he : C = Metric.closedBall (0 : E) r := by ext x; exact Metric.mem_closedBall_zero_iff.symm
+    rw [he]
+    exact Metric.isCompact_closedBall _ _
+  let : CompactSpace C := isCompact_iff_compactSpace.mp hC
+  let f (p : C × L) := (e.symm (⟨p.1.val, p.1.property.trans_lt hr⟩, p.2)).val
+  have hf : Continuous f :=
+    continuous_subtype_val.comp (e.symm.continuous.comp
+      ((continuous_subtype_val.comp continuous_fst).subtype_mk _ |>.prodMk continuous_snd))
+  convert isCompact_range hf using 1
+  ext z
+  constructor
+  · rintro ⟨b, hb, rfl⟩
+    exact ⟨(⟨(e b).1.val, hb⟩, (e b).2), congrArg Subtype.val (e.symm_apply_apply b)⟩
+  · rintro ⟨b, rfl⟩
+    exact ⟨e.symm (⟨b.1.val, b.1.property.trans_lt hr⟩, b.2),
+      by change ‖(e (e.symm _)).1.val‖ ≤ r; rw [e.apply_symm_apply]; exact b.1.property, rfl⟩
+
+/-- The closed smaller tube splits the overlap into a normal shell and the
+unchanged longitudinal coordinate. -/
+def tubeOverlapChart {B : Set Z} (e : B ≃ₜ OpenNormalBall E × L)
+    (a : ℝ) : (↑((tubeClosedPart e a)ᶜ ∩ B)) ≃ₜ OpenNormalShell E a × L where
+  toFun x := by
+    let b : B := ⟨x.val, x.property.2⟩
+    exact (⟨(e b).1.val, lt_of_not_ge fun h =>
+      x.property.1 ((mem_tubeClosedPart e a b).mpr h), (e b).1.property⟩, (e b).2)
+  invFun p := by
+    let b := e.symm (⟨p.1.val, p.1.property.2⟩, p.2)
+    refine ⟨b.val, ?_, b.property⟩
+    intro hm
+    have hle := (mem_tubeClosedPart e a b).mp hm
+    change ‖(e (e.symm _)).1.val‖ ≤ a at hle
+    rw [e.apply_symm_apply] at hle
+    exact (not_le_of_gt p.1.property.1) hle
+  left_inv x := by
+    apply Subtype.ext
+    exact congrArg Subtype.val (e.symm_apply_apply ⟨x.val, x.property.2⟩)
+  right_inv p := by
+    have he := e.apply_symm_apply (⟨p.1.val, p.1.property.2⟩, p.2)
+    exact Prod.ext (Subtype.ext (congrArg (fun x => x.1.val) he)) (congrArg Prod.snd he)
+  continuous_toFun := by
+    let i : (↑((tubeClosedPart e a)ᶜ ∩ B)) → B := fun x => ⟨x.val, x.property.2⟩
+    have hi : Continuous i := continuous_subtype_val.subtype_mk _
+    have he := e.continuous.comp hi
+    exact ((continuous_subtype_val.comp (continuous_fst.comp he)).subtype_mk _).prodMk
+      (continuous_snd.comp he)
+  continuous_invFun := by
+    exact (continuous_subtype_val.comp (e.symm.continuous.comp
+      (((continuous_subtype_val.comp continuous_fst).subtype_mk _).prodMk continuous_snd))).subtype_mk _
+
+end TubeCover
+
+end Poincare4D.H1.Handle.I4X

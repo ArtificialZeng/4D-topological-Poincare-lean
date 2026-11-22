@@ -1,0 +1,93 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:49:2: error: unsolved goals
+case first
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+c g : ℝ
+w : Windows O := canonicalWindows O
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+hx : x ∈ cutZone O i CutRole.first
+hc : c = (a3TailDepth O (cutIndex O i CutRole.first)).value x
+D : A3TailDepth (O.ends.raw.tail (cutIndex O i CutRole.first)) := a3TailDepth O (cutIndex O i CutRole.first)
+hI : x ∉ interior (tail w (cutIndex O i CutRole.first)) ↔ c ≤ 0
+hn : x ∉ tail w (w.middle i)
+hm : x ∉ interior (tail w (w.middle i))
+he : x ∉ interior (tail w (w.finish i))
+ht : x ∈ tail w (w.first i) ↔ 0 ≤ c
+⊢ (0 ≤ g ∧ 0 ≤ c ∧ ¬False ↔ 0 ≤ g ∧ 0 ≤ c) ∧ (0 ≤ g ∧ False ∧ ¬False ↔ False) ∧ (0 ≤ g ∧ 0 ≤ c ∧ ¬False ↔ 0 ≤ g ∧ 0 ≤ c)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:59:2: error: unsolved goals
+case middle
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+c g : ℝ
+w : Windows O := canonicalWindows O
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+hx : x ∈ cutZone O i CutRole.middle
+hc : c = (a3TailDepth O (cutIndex O i CutRole.middle)).value x
+D : A3TailDepth (O.ends.raw.tail (cutIndex O i CutRole.middle)) := a3TailDepth O (cutIndex O i CutRole.middle)
+hm : x ∈ tail w (w.first i)
+he : x ∉ interior (tail w (w.finish i))
+ht : x ∈ tail w (w.middle i) ↔ 0 ≤ c
+hI : x ∉ interior (tail w (w.middle i)) ↔ c ≤ 0
+⊢ (0 ≤ g ∧ 0 ≤ c ∧ ¬False ↔ 0 ≤ g ∧ 0 ≤ c) ∧ (0 ≤ g ∧ ¬False ↔ 0 ≤ g)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:58:27: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hn, and_false, iff_self, and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:58:36: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hn, and_true, iff_self, and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:58:46: warning: This simp argument is unused:
+  iff_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hn, and_true, and_false, and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:58:55: warning: This simp argument is unused:
+  and_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hn, and_true, and_false, iff_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:68:27: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hI, true_and, iff_self, and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KCutModels.lean:68:54: warning: This simp argument is unused:
+  and_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ht, hm, he, hI, and_true, true_and, iff_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4832992 secs=93 run=048-H2KCutModels

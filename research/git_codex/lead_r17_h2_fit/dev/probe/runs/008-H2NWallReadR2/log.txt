@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/dev/probe/H2NWallReadR2.lean:152:13: error(lean.unknownIdentifier): Unknown identifier `mark_footprint_source`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/dev/probe/H2NWallReadR2.lean:150:49: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+D : FitFamily O
+i : ℕ
+j : SlabRole
+h0 : j = SlabRole.yAway → i = 0 → (D i).bottomExtra = none
+p : P ⊕ ↥U
+hp : p ∈ frontier (baseOf D i j)
+B : CoordinateFootprint (P ⊕ ↥U)
+hB : p ∈ frontier B.carrier
+hg : ∀ᶠ (q : P ⊕ ↥U) in 𝓝 p, q ∈ baseOf D i j ↔ q ∈ B.carrier
+⊢ ∃ f,
+    f p = 0 ∧
+      d% f p ≠ 0 ∧
+        (∀ᶠ (q : P ⊕ ↥U) in 𝓝 p, ContMDiffAt 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f q) ∧
+          ∀ᶠ (q : P ⊕ ↥U) in 𝓝 p, q ∈ baseOf D i j ↔ 0 ≤ f q
+
+exit=1 killed=None peak_rss_kb=4864544 secs=30 run=008-H2NWallReadR2

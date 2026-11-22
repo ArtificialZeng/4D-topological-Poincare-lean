@@ -1,0 +1,27 @@
+# TRUTH.md — Compiled Attack & Survival Record for H3 R5F (`Poincare4D.H3Y`)
+
+Scope: `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4`.
+Honesty status: `poincare_4d_topological` is **INCOMPLETE**; the actual anchored `CanonicalPackageR5F I T` has **NO producer** (H2 and Rows 3–4 remain open). Furthermore, the full T2 B-active **MODEL** package `bActiveModelPackageR5F` (`H3YModelNegHelper`..`H3YModelPackageR5F`) is **NOT BUILT** (zero-sorry drafts written, hit time box during compilation); T2 MODEL foundations `H3YModelContract`..`H3YModelTower` ARE officially built (SvK theorem `simplyConnected_of_union`, gauge homeomorphism `psi`, exact two-hit spheres `dStd_eq_aStd_iff`, embedded collar `modelTargetFrame_isEmbedding`, and zero-defect framing `modelFramingRead_defect_zero`).
+
+## 1. Refuted / Blocked Obstructions (Compiled Evidence)
+
+| Obstruction attacked | Verdict | Compiled theorem (module) |
+|---|---|---|
+| Nonconstant canonical height on fixed H2 B-characteristic marks (`H345.R4.live_empty_at_nonconstant_characteristic`) | **REFUTED / BLOCKED** by Point 1 (`N7_height_eq` + `H2CharacteristicHeightNorm.B_char_norm`) | `r5f_implies_h2CharacteristicHeightNorm`, `sceneR5F_blocks_nonconstant_characteristic_B` (`H3YChecksR5F`) |
+| Nonconstant canonical height on fixed H2 X-characteristic marks (NEW X-side twin discovered in this lane) | **REFUTED / BLOCKED** by Point 1 (`M_height_eq` + `H2CharacteristicHeightNorm.X_char_norm`) | `active_B_Xcharacteristic_height_constant`, `r5f_implies_h2CharacteristicHeightNorm`, `sceneR5F_blocks_nonconstant_characteristic_X` (`H3YChecksR5F`) |
+| Audit H3d-2: nonconstant `N7`, `M1`, or `M2` height | **BLOCKED** by `N7_level`, unified `M_height`, `M2_level`, derived `M1_level` | `r5f_blocks_nonconstant_heights`, `sceneR5F_blocks_nonconstant_heights` (`H3YChecksR5F`) |
+| Audit H3d-1a / H3d-1b: passed `D` hits B-plus or B-minus tower root | **BLOCKED** by `pass_off_{plus,minus}_collar` + `root_covers` + `collar_root` | `r5f_blocks_{plus,minus}_root_hit`, `sceneR5F_blocks_{plus,minus}_root_hit` (`H3YChecksR5F`) |
+| Audit H3d-3: unjoined B-tower root and paired B hit | **BLOCKED** by `Battachment.shadow` (`shadow_root`, `shadow_loop`, `d_half`) | `r5f_blocks_unjoined_Btower`, `sceneR5F_blocks_unjoined_Btower` (`H3YChecksR5F`) |
+| Audit H3d-4: `M2` component covered by passed `D ∪ A` | **BLOCKED** by `pass_negligible` | `r5f_blocks_covered_M2_component`, `sceneR5F_blocks_covered_M2_component` (`H3YChecksR5F`) |
+| Audit slab-count case: `slabCount < 5` | **REFUTED / EMPTY** (`IsEmpty (CanonicalMiddleR5F I T)`) | `r5f_slabCount_ge_five`, `r5f_short_slab_empty`, `sceneR5F_slabCount_ge_five` (`H3YChecksR5F`) |
+| Previous worker IDENT sign obstruction: universal `ExportChecks.identified` contradicts active B | **REFUTED / BLOCKED** (R5F uses selected `IdentOnR5` only) | `r5f_old_universal_ident_impossible`, `sceneR5F_nonsingular_of_ident` (`H3YChecksR5F`) |
+| Row 11 Point 2: unconstrained Whitney framing winding (`fullTwistGauge` has winding `1 ≠ 0`) | **REFUTED / BLOCKED** by Point 2 `defect = 0` (`minusSourceFraming`, `minusTargetFraming`, `Xframing`) | `full_twist_gauge_nonzero` (`H3YGaugeR5F`), `defect_zero_iff_extension` (`H3YFramingR5F`), `r5f_framing_gauge_extension`, `sceneR5F_framing_gauge_extension` (`H3YChecksR5F`) |
+| Row 10 `FOR_MASTER.md` §3: off-tower attaching collar frame (`offTower_framedTower_no_markedLift`) | **BLOCKED** by `TowerCollarInvariants.frame_in_tower` & `closedCut`/`closed_in_tower` | `r5f_source_frames_in_tower`, `sceneR5F_blocks_offTower_frames` (`H3YChecksR5F`) |
+| Positive regular flow segment inside `N7` / trapped kept `a`-point | **BLOCKED** by `N7_level` + `flow.strict` / `provenance` + `M2_level` | `r5f_excludes_positive_N7_segment`, `r5f_excludes_trapped_kept_a`, `sceneR5F_excludes_positive_N7_segment` (`H3YChecksR5F`) |
+
+## 2. Surviving Statements & Non-Vacuity Accounting
+
+- **Unified parametric contract `PackageR5F` / `ActivePackageR5F` (`H3YSceneR5F`)**: **SURVIVES** all compiled `sceneR5F_*` obstruction checks (`H3YChecksR5F`). **MODEL INHABITANCE NOT YET COMPLETE (NOT BUILT)**: MODEL geometry foundations `H3YModelContract`..`H3YModelTower` are officially built (proving SvK `simplyConnected_of_union`, star homeomorphism `psi`, exact global two-hit spheres `dStd_eq_aStd_iff` matching `modelD`/`modelA` on `U2`, clean embedded arcs `dArc`/`aArc`, boundary loop `loopC`, embedded collar `modelTargetFrame_isEmbedding`, and zero-defect framing `modelFramingRead_defect_zero`), while the final 10-module `Pi1Negligible` + package assembly (`H3YModelNegHelper`..`H3YModelPackageR5F`) remains **NOT BUILT** (zero-sorry drafts; time-boxed). Thus R5F is **NOT FINAL** until `bActiveModelPackageR5F` is officially built.
+- **Anchored contract `CanonicalPackageR5F I T` (`H3YStatementsR5F`)**: **SURVIVES** all compiled attacks; **OPEN / CONDITIONAL** on the actual anchor (no anchored H2 or Rows 3–4 producer exists yet).
+- **T3 Reduction `h3Target_of_named_leaves_R5F` (`H3YPortR5F`)**: **PROVED (REDUCED)** — builds `CanonicalPackageR5F I T` and exact frozen `(p.toR3 I T).T = T` + `H345.R2.CassonExtensionLeaf (p.toR3 I T)` + `H2CharacteristicHeightNorm` + `RelativeGaugeExtension` + `frame_in_tower` from the 12 named open H3 groups + selected `IdentOnR5` on ONE `(I, T)`.
+- **Master R4 switchover (`FOR_MASTER.md`)**: **NOT BUILT** in Master R4 (frozen, untouched per boundary conditions); exact module list and field map supplied for the lead.

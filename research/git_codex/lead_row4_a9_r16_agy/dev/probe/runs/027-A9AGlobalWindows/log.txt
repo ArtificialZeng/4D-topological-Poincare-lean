@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:41:6: error: Application type mismatch: The argument
+  Continuous.subtype_mk
+    (Continuous.prodMk (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_fst))
+      (Continuous.comp continuous_subtype_val continuous_snd))
+    ?m.97
+has type
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun x =>
+    ⟨(((fun x => ?m.42) • Subtype.val ∘ Prod.fst) x, (Subtype.val ∘ Prod.snd) x), ⋯⟩
+but is expected to have type
+  autoParam (Continuous fun p => ⟨(r₀ • ↑p.1, ↑p.2), ⋯⟩) ContinuousMap.continuous_toFun._autoParam
+in the application
+  { toFun := fun p => ⟨(r₀ • ↑p.1, ↑p.2), ⋯⟩, continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:68:6: error: Tactic `apply` failed: could not unify the conclusion of `congrArg ⇑(row3InwardStripMap Q a)`
+  (row3InwardStripMap Q a) ?m.387 = (row3InwardStripMap Q a) ?m.388
+with the goal
+  ((row3InwardStripMap Q a).comp track).toFun (0, p) = (inwardTorus Q r₀ hr₀ a) p
+
+Note: The full type of `congrArg ⇑(row3InwardStripMap Q a)` is
+  ?m.387 = ?m.388 → (row3InwardStripMap Q a) ?m.387 = (row3InwardStripMap Q a) ?m.388
+
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+r₀ : ℝ
+hr₀ : 0 < r₀ ∧ r₀ < 1
+a : PortIndex Q 1
+rad : ↑unitInterval → ℝ := fun t => (1 - ↑t) * r₀ + ↑t
+hrad_pos : ∀ (t : ↑unitInterval), 0 < rad t
+hrad_le : ∀ (t : ↑unitInterval), rad t ≤ 1
+track : C(↑unitInterval × ↑S1 × ↑S1, ↑row3InwardStrip) :=
+  { toFun := fun q => ⟨(rad q.1 • ↑q.2.1, ↑q.2.2), ⋯⟩, continuous_toFun := ⋯ }
+p : ↑S1 × ↑S1
+⊢ ((row3InwardStripMap Q a).comp track).toFun (0, p) = (inwardTorus Q r₀ hr₀ a) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:139:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:139:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:140:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AGlobalWindows.lean:140:61: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=4183856 secs=20 run=027-A9AGlobalWindows

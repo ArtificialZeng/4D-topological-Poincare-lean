@@ -1,0 +1,561 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:27:0: warning: Definition `mkPathHomotopy` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:43:2: error: Type mismatch
+  Path.Homotopic.map hpq ?m.51
+has type
+  (p.map ⋯).Homotopic (q.map ⋯)
+but is expected to have type
+  (mapPath h p).Homotopic (mapPath h q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:43:10: error: Application type mismatch: The argument
+  Continuous.subtype_mk continuous_subtype_val fun z => h z.property
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun x => ⟨↑x, ⋯⟩
+of sort `Prop` but is expected to have type
+  C(↑A, ?m.30)
+of sort `Type (max u_1 ?u.26)` in the application
+  Path.Homotopic.map hpq (Continuous.subtype_mk continuous_subtype_val fun z => h z.property)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:59:40: error: Application type mismatch: The argument
+  Path.source p
+has type
+  p 0 = x
+but is expected to have type
+  { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯ }.toFun 0 = xA
+in the application
+  congrArg Subtype.val (Path.source p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:59:85: error: Application type mismatch: The argument
+  Path.target p
+has type
+  p 1 = y
+but is expected to have type
+  { toFun := fun t => ⟨↑(p t), ⋯⟩, continuous_toFun := ⋯ }.toFun 1 = yA
+in the application
+  congrArg Subtype.val (Path.target p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:62:40: error: Application type mismatch: The argument
+  Path.source q
+has type
+  q 0 = x
+but is expected to have type
+  { toFun := fun t => ⟨↑(q t), ⋯⟩, continuous_toFun := ⋯ }.toFun 0 = xA
+in the application
+  congrArg Subtype.val (Path.source q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:62:85: error: Application type mismatch: The argument
+  Path.target q
+has type
+  q 1 = y
+but is expected to have type
+  { toFun := fun t => ⟨↑(q t), ⋯⟩, continuous_toFun := ⋯ }.toFun 1 = yA
+in the application
+  congrArg Subtype.val (Path.target q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:83:10: error: Type mismatch: After simplification, term
+  h0 x
+ has type
+  H (0, x) = x
+but is expected to have type
+  H (clamp01 0, x) = x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:85:10: error: Type mismatch: After simplification, term
+  h0 x
+ has type
+  H (0, x) = x
+but is expected to have type
+  H (clamp01 0, x) = x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:118:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Subtype.val ∘ Prod.snd) st
+in the target expression
+  (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 1
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+f : ↑I × ↑I → ↑W :=
+  fun st =>
+    if ↑st.2 ≤ ↑st.1 / 3 then H (clamp01 (3 * ↑st.2), x)
+    else
+      if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+      else H (clamp01 (3 * (1 - ↑st.2)), x)
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+st : ↑I × ↑I
+hst : (Subtype.val ∘ Prod.snd) st = ((fun x => 1) - fun x => (Subtype.val ∘ Prod.fst) x / 3) st
+⊢ (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:121:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Subtype.val ∘ Prod.snd) st
+in the target expression
+  ↑(clamp01 (3 * (1 - ↑st.2))) = ↑st.1
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x := ⋯
+f : ↑I × ↑I → ↑W := ⋯
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+st : ↑I × ↑I
+hst : (Subtype.val ∘ Prod.snd) st = ((fun x => 1) - fun x => (Subtype.val ∘ Prod.fst) x / 3) st
+hq : (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 1
+hc1 : clamp01 1 = 1
+⊢ ↑(clamp01 (3 * (1 - ↑st.2))) = ↑st.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:127:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:127:23: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+f : ↑I × ↑I → ↑W :=
+  fun st =>
+    if ↑st.2 ≤ ↑st.1 / 3 then H (clamp01 (3 * ↑st.2), x)
+    else
+      if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+      else H (clamp01 (3 * (1 - ↑st.2)), x)
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+st : ↑I × ↑I
+hst : (Subtype.val ∘ Prod.snd) st = (Subtype.val ∘ Prod.fst) st / 3
+a✝ : 1 - ↑st.1 / 3 < ↑st.2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:128:83: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Subtype.val ∘ Prod.snd) st
+in the target expression
+  (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 0
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+f : ↑I × ↑I → ↑W :=
+  fun st =>
+    if ↑st.2 ≤ ↑st.1 / 3 then H (clamp01 (3 * ↑st.2), x)
+    else
+      if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+      else H (clamp01 (3 * (1 - ↑st.2)), x)
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+st : ↑I × ↑I
+hst : (Subtype.val ∘ Prod.snd) st = (Subtype.val ∘ Prod.fst) st / 3
+⊢ (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:131:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Subtype.val ∘ Prod.snd) st
+in the target expression
+  ↑(clamp01 (3 * ↑st.2)) = ↑st.1
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x := ⋯
+f : ↑I × ↑I → ↑W := ⋯
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+st : ↑I × ↑I
+hst : (Subtype.val ∘ Prod.snd) st = (Subtype.val ∘ Prod.fst) st / 3
+hq : (↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3) = 0
+hc0 : clamp01 0 = 0
+⊢ ↑(clamp01 (3 * ↑st.2)) = ↑st.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:136:58: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+f : ↑I × ↑I → ↑W :=
+  fun st =>
+    if ↑st.2 ≤ ↑st.1 / 3 then H (clamp01 (3 * ↑st.2), x)
+    else
+      if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+      else H (clamp01 (3 * (1 - ↑st.2)), x)
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_f : Continuous[_, instTopologicalSpaceSubtype] f
+t : ↑I
+ht0 : ↑t ≤ 0 / 3
+a✝ : ↑0 < ↑t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:137:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:139:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  clamp01 (3 * 0)
+in the target expression
+  H (clamp01 (3 * ↑0), x) = γ 0
+
+case pos
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+f : ↑I × ↑I → ↑W :=
+  fun st =>
+    if ↑st.2 ≤ ↑st.1 / 3 then H (clamp01 (3 * ↑st.2), x)
+    else
+      if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+      else H (clamp01 (3 * (1 - ↑st.2)), x)
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_f : Continuous[_, instTopologicalSpaceSubtype] f
+ht0 : ↑0 ≤ 0 / 3
+this : clamp01 (3 * 0) = 0
+⊢ H (clamp01 (3 * ↑0), x) = γ 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:140:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:140:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:146:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:146:53: error: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`
+  ?a1 = ?a2
+with the goal
+  (clamp01 (3 * ↑t), x) = (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x)
+
+Note: The full type of `@Subtype.ext` is
+  ∀ {α : Sort ?u.870} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2
+
+case pos.e_6
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x := ⋯
+f : ↑I × ↑I → ↑W := ⋯
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_f : Continuous[_, instTopologicalSpaceSubtype] f
+t : ↑I
+h13 : ↑t ≤ 1 / 3
+⊢ (clamp01 (3 * ↑t), x) = (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:148:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:150:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:156:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:156:58: error: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`
+  ?a1 = ?a2
+with the goal
+  (clamp01 (3 * (1 - ↑t)), x) = (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x)
+
+Note: The full type of `@Subtype.ext` is
+  ∀ {α : Sort ?u.957} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2
+
+case neg.e_6
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x := ⋯
+f : ↑I × ↑I → ↑W := ⋯
+hden : ∀ (st : ↑I × ↑I), 1 - 2 * ↑st.1 / 3 ≠ 0
+hcont_m :
+  Continuous[_, instTopologicalSpaceSubtype] fun st => H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+hcont_r : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_l : Continuous[_, instTopologicalSpaceSubtype] fun st => H (clamp01 (3 * ↑st.2), x)
+hcont_mr :
+  Continuous[_, instTopologicalSpaceSubtype] fun st =>
+    if ↑st.2 ≤ 1 - ↑st.1 / 3 then H (st.1, γ (clamp01 ((↑st.2 - ↑st.1 / 3) / (1 - 2 * ↑st.1 / 3))))
+    else H (clamp01 (3 * (1 - ↑st.2)), x)
+hcont_f : Continuous[_, instTopologicalSpaceSubtype] f
+t : ↑I
+h13 : ¬↑t ≤ 1 / 3
+h23 : ¬↑t ≤ 2 / 3
+⊢ (clamp01 (3 * (1 - ↑t)), x) = (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:159:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:162:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:164:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:169:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:184:40: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+t : ↑I
+a✝ : min (3 * ↑t) (min 0 (3 * (1 - ↑t))) < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:184:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min ?m.2449 ?m.2450
+in the target expression
+  max 0 1 = ↑0
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+t : ↑I
+⊢ max 0 1 = ↑0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:184:83: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+t : ↑I
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:188:48: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+s : ↑I
+a✝ : 0 < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:188:74: error: unsolved goals
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+s : ↑I
+⊢ ↑s ≤ 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:186:82: error: unsolved goals
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+s : ↑I
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:192:51: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+W : Set X
+p : ↑W
+H : C(↑I × ↑W, ↑W)
+h0 : ∀ (x : ↑W), H (0, x) = x
+h1 : ∀ (x : ↑W), H (1, x) = p
+x : ↑W
+γ : Path x x
+mid : Path x x :=
+  { toFun := fun t => H (clamp01 (min (3 * ↑t) (min 1 (3 * (1 - ↑t)))), x), continuous_toFun := ⋯, source' := ⋯,
+    target' := ⋯ }
+hF1 : γ.Homotopic mid
+g : ↑I × ↑I → ↑W := fun st => H (clamp01 (min (3 * ↑st.2) (min (1 - ↑st.1) (3 * (1 - ↑st.2)))), x)
+hcg : Continuous[_, instTopologicalSpaceSubtype] g
+s : ↑I
+a✝ : 1 < min (3 * 1) (min (1 - ↑s) 0)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:210:6: error: Type mismatch: After simplification, term
+  congrArg FundamentalGroup.fromPath hq
+ has type
+  a.toPath = b.toPath
+but is expected to have type
+  a = b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelContract.lean:215:6: error: Type mismatch: After simplification, term
+  congrArg FundamentalGroup.fromPath hq
+ has type
+  a.toPath = b.toPath
+but is expected to have type
+  a = b
+'Poincare4D.H3Y.Model.simplyConnected_of_contractible' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3Y.Model.pi1Negligible_of_simplyConnected' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5130512 secs=16 run=027-H3YModelContract

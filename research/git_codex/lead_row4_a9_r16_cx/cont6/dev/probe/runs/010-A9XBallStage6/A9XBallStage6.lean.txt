@@ -1,0 +1,42 @@
+import A9XBallCharts6
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 600000
+set_option linter.style.haveILetI false
+open Set Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.A9X
+open PlacementContractR3 Thm51Rows34 Thm51Rows34.R2
+open FiniteBranchingPlumbingTower (LevelTree)
+
+theorem interiorBallChart_stage_compatible {Q : LevelTree} (S : SmoothStage Q 2)
+    (x : Stage Q 2) (hx : x ∉ physicalBoundary Q 2) :
+    letI := S.charts
+    let h : x.val ∈ stageInteriorInHandle Q := ⟨x,hx,rfl⟩
+    let e := interiorBallChart S x.val h
+    let f := fun y : Stage Q 2 => e y.val
+    ContMDiffAt (𝓡∂ 4) 𝓘(ℝ,FourSpace) ∞ f x ∧
+      Function.Bijective (mfderiv (𝓡∂ 4) 𝓘(ℝ,FourSpace) f x) := by
+  letI := S.charts
+  letI := S.manifold
+  let h : x.val ∈ stageInteriorInHandle Q := ⟨x,hx,rfl⟩
+  let E := adjustedRootChart S (fun _ => false) x hx
+  let f := fun y : Stage Q 2 => interiorBallChart S x.val h y.val
+  let g := fun y : Stage Q 2 => E y.val
+  have he : f = g := by
+    have he₀ : (interiorBallChart S x.val h : Handle Q → FourSpace) =
+        interiorHandleChart S (fun _ => false) x.val := interiorBallChart_coe S x.val h
+    have he₁ : interiorHandleChart S (fun _ => false) x.val = E :=
+      interiorHandleChart_at_stage S (fun _ => false) x hx
+    funext y
+    change interiorBallChart S x.val h y.val = E y.val
+    exact (congrFun he₀ y.val).trans
+      (congrArg (fun c : OpenPartialHomeomorph (Handle Q) FourSpace => c y.val) he₁)
+  change ContMDiffAt (𝓡∂ 4) 𝓘(ℝ,FourSpace) ∞ f x ∧
+    Function.Bijective (mfderiv (𝓡∂ 4) 𝓘(ℝ,FourSpace) f x)
+  refine he.symm ▸ ?_
+  exact extended_chart_stage_compatible (adjustedStageDiffeo S (fun _ => false) x)
+    (adjustedStageTargetWitness S (fun _ => false) x hx) x (adjustedStageChart_mem S _ x hx)
+
+end Poincare4D.A9X

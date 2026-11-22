@@ -1,0 +1,10 @@
+import R10FCorrectedModel
+import R3CInhabit
+import ActualRelativeUpperSixNullity
+open Poincare4D
+#check Row34R3.subTowerTarget_holds
+#check Row34R3.restrictTowerTarget_holds
+#check Thm51Rows34.R2.pinnedTower_pin
+#check Row34R3.actualUpper_disjoint_boundary
+#check Row34R3.theorem44Strong_of
+#check ActualMitosis.placedUpperSix_killsPi1

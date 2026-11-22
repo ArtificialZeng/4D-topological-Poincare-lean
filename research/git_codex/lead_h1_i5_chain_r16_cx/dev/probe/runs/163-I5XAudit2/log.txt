@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XAudit2.lean:18:0: error: Exact type mismatch: Poincare4D.H1.Handle.I5X.tradeExcision_of_compact_frontiers
+Actual: ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (n : ℕ) {B X : Set ↑(W U)} {N : NeatFrontier U X} {mode : Mode}
+  (M : TradeMove B X N mode) (Res : M.Result),
+  IsCompact (frontier X) →
+    ∀ (hY : IsCompact (frontier Res.tail)),
+      have S := paritySection n X;
+      have T := trace mode X Res.tail;
+      match mode, M, Res, hY with
+      | Mode.attach, M, Res, hY => Nonempty (relH 2 X (frontier X ∪ S) ≅ relH 2 Res.tail (T ∪ S))
+      | Mode.subtract, M, Res, hY => Nonempty (relH 2 Res.tail (frontier Res.tail ∪ S) ≅ relH 2 X (T ∪ S))
+Expected: ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (n : ℕ) {B X : Set ↑(W U)} {N : NeatFrontier U X} {mode : Mode}
+  (M : TradeMove B X N mode) (Res : M.Result),
+  IsCompact (frontier X) →
+    IsCompact (frontier Res.tail) →
+      let S := paritySection n X;
+      let T := trace mode X Res.tail;
+      match mode, M, Res with
+      | Mode.attach, M, Res => Nonempty (relH 2 X (frontier X ∪ S) ≅ relH 2 Res.tail (T ∪ S))
+      | Mode.subtract, M, Res => Nonempty (relH 2 Res.tail (frontier Res.tail ∪ S) ≅ relH 2 X (T ∪ S))
+
+exit=1 killed=None peak_rss_kb=4536992 secs=9 run=163-I5XAudit2

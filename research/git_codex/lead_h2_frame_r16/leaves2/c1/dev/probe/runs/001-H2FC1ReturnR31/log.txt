@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/c1/dev/probe/H2FC1ReturnR31.lean:47:6: error: Tactic `apply` failed: could not unify the conclusion of `interior_maximal
+  (have this := preimage_mono interior_subset;
+  ?m.250)
+  (IsOpen.preimage continuous_subtype_val isOpen_interior)`
+  ?a ∈ interior (Subtype.val ⁻¹' interior Y)
+with the goal
+  x ∈ interior YB
+
+Note: The full type of `interior_maximal
+  (have this := preimage_mono interior_subset;
+  ?m.250)
+  (IsOpen.preimage continuous_subtype_val isOpen_interior)` is
+  Subtype.val ⁻¹' interior ?m.254 ⊆ interior (Subtype.val ⁻¹' interior Y)
+
+case pos
+X : Type
+inst✝ : TopologicalSpace X
+A K Y : Set X
+hK : IsClosed[inst✝] K
+hKY : K ⊆ interior Y
+d : ℕ
+f : C(X, X)
+hhom : f.Homotopic (ContinuousMap.id X)
+hfix : EqOn (⇑f) id A
+hsupp : ∀ (x : X), f x ∈ K ∪ A
+hf : MapsTo (⇑f) A A
+hbij : Bijective ⇑(integralRelativeHomologyMap d f hf)
+B : Set X := ⋯
+AB : Set ↑B := ⋯
+YB : Set ↑B := ⋯
+AYB : Set ↑YB := ⋯
+fb : C(X, ↑B) := ⋯
+hfb : MapsTo (⇑fb) A AB := ⋯
+x : ↑B
+hk : ↑x ∈ K
+⊢ x ∈ interior YB
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/c1/dev/probe/H2FC1ReturnR31.lean:52:6: error: Tactic `apply` failed: could not unify the conclusion of `interior_maximal ?m.278
+  (IsOpen.preimage continuous_subtype_val IsClosed.isOpen_compl)`
+  ?a ∈ interior (Subtype.val ⁻¹' Kᶜ)
+with the goal
+  x ∈ interior AB
+
+Note: The full type of `interior_maximal ?m.278 (IsOpen.preimage continuous_subtype_val IsClosed.isOpen_compl)` is
+  Subtype.val ⁻¹' Kᶜ ⊆ interior (Subtype.val ⁻¹' Kᶜ)
+
+case neg
+X : Type
+inst✝ : TopologicalSpace X
+A K Y : Set X
+hK : IsClosed[inst✝] K
+hKY : K ⊆ interior Y
+d : ℕ
+f : C(X, X)
+hhom : f.Homotopic (ContinuousMap.id X)
+hfix : EqOn (⇑f) id A
+hsupp : ∀ (x : X), f x ∈ K ∪ A
+hf : MapsTo (⇑f) A A
+hbij : Bijective ⇑(integralRelativeHomologyMap d f hf)
+B : Set X := ⋯
+AB : Set ↑B := ⋯
+YB : Set ↑B := ⋯
+AYB : Set ↑YB := ⋯
+fb : C(X, ↑B) := ⋯
+hfb : MapsTo (⇑fb) A AB := ⋯
+x : ↑B
+hk : ↑x ∉ K
+⊢ x ∈ interior AB
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/c1/dev/probe/H2FC1ReturnR31.lean:48:9: error: Type mismatch
+  this
+has type
+  Subtype.val ⁻¹' interior Y ⊆ YB
+but is expected to have type
+  Subtype.val ⁻¹' interior ?m.254 ⊆ Subtype.val ⁻¹' interior Y
+
+exit=1 killed=None peak_rss_kb=4796448 secs=105 run=001-H2FC1ReturnR31

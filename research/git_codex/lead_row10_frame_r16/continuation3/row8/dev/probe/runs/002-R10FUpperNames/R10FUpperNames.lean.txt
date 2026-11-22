@@ -1,0 +1,12 @@
+import R10FUnarySource
+import ActualRelativeUpperSixNullity
+open Poincare4D
+#check ActualMitosis.placedUpperSix_killsPi1
+#check ActualMitosis.isCompact_placedUpperSix
+#check ActualMitosis.placedUpperSix_avoids_protected_spines
+#check ActualMitosis.placedUpperSix_avoids_boundary
+#check ActualMitosis.isPathConnected_placedUpperSix
+#check ActualAlphaDesign.vertices_nonempty
+#check Thm51Rows34.InternalTower.IsSmooth
+#check ActualMitosis.placedUpperSixInclusion
+#check ActualMitosis.ProtectedHost

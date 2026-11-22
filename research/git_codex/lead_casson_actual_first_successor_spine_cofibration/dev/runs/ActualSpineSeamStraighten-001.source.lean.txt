@@ -1,0 +1,145 @@
+import ActualSpineSeamIsolation
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualMitosis
+open Set Metric Topology ContinuousMap unitInterval
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open GlobalSelfPlumbing (Ambient)
+open SmoothStageLead SSLeafCrossing
+open ActualExplicitSeam (collar)
+
+def seamStraightening (ε : ℝ) : Ambient ≃ₜ Ambient where
+  toFun q := (q.1 - Complex.ofReal (min q.1.im 0 / (4*ε)),q.2)
+  invFun q := (q.1 + Complex.ofReal (min q.1.im 0 / (4*ε)),q.2)
+  left_inv q := by
+    apply Prod.ext
+    · change q.1 - _ + Complex.ofReal (min (q.1 - Complex.ofReal (min q.1.im 0 / (4*ε))).im 0 / (4*ε)) = _
+      simp
+    · rfl
+  right_inv q := by
+    apply Prod.ext
+    · change q.1 + _ - Complex.ofReal (min (q.1 + Complex.ofReal (min q.1.im 0 / (4*ε))).im 0 / (4*ε)) = _
+      simp
+    · rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+def seamAxis : Set Ambient := {q | q.1.re = 0 ∧ q.2 = 0}
+
+theorem seamStraightening_zero (ε : ℝ) : seamStraightening ε (0:Ambient) = 0 := by
+  apply Prod.ext
+  · change 0 - Complex.ofReal (min (0:ℂ).im 0 / (4*ε)) = 0
+    simp
+  · rfl
+
+variable (T : LevelTree) (v : Vertex T 6) (w : BranchVertex T v 1)
+local notation "ε" => (collar (firstSeam T v w)).ε
+
+theorem firstEntryCoord_straight (t : I) :
+    seamStraightening ε (firstEntryCoord T v w t) ∈ seamAxis := by
+  have him := firstEntryCoord_im_nonpos T v w t
+  change (firstEntryCoord T v w t).1.re - min (firstEntryCoord T v w t).1.im 0 / (4*ε) = 0 ∧
+    (firstEntryCoord T v w t).2 = 0
+  rw [min_eq_left him]
+  constructor
+  · change -(t:ℝ)/8 - (-ε/2*(t:ℝ))/(4*ε) = 0
+    field_simp [(collar (firstSeam T v w)).ε_pos.ne']
+    <;> ring
+  · rfl
+
+theorem firstSpineChildCoord_straight (t : I) :
+    seamStraightening ε (firstSpineChildCoord t) ∈ seamAxis := by
+  have h : 0 ≤ firstSpineChildDepth t := (FiniteChildCollarAbsorption.inwardTime t).property.1
+  have hi : 0 ≤ (firstSpineChildCoord t).1.im := by simpa [firstSpineChildCoord] using h
+  change (firstSpineChildCoord t).1.re - min (firstSpineChildCoord t).1.im 0 / (4*ε) = 0 ∧
+    (firstSpineChildCoord t).2 = 0
+  rw [min_eq_right hi]
+  simp [firstSpineChildCoord]
+
+private theorem straightening_parent_inverse {p : Ambient} (hp : p ∈ seamAxis)
+    (hi : p.1.im ≤ 0) (hb : -(ε / 2 * firstEntryLength T v w) ≤ p.1.im) :
+    ∃ t : I, (seamStraightening ε).symm p = firstEntryCoord T v w (firstEntryTime T v w t) := by
+  have he : 0 < ε := (collar (firstSeam T v w)).ε_pos
+  have ha := firstEntryLength_pos T v w
+  let d := ε / 2 * firstEntryLength T v w
+  have hd : 0 < d := mul_pos (half_pos he) ha
+  let t : I := ⟨-p.1.im/d,div_nonneg (neg_nonneg.mpr hi) hd.le,
+    (div_le_one hd).mpr (by linarith)⟩
+  refine ⟨t,?_⟩
+  apply Prod.ext
+  · apply Complex.ext
+    · change p.1.re + min p.1.im 0 / (4*ε) =
+        -(firstEntryLength T v w * (-p.1.im / d)) / 8
+      rw [hp.1,min_eq_left hi,zero_add]
+      dsimp [d]
+      field_simp [he.ne',ha.ne']
+      <;> ring
+    · change p.1.im + (Complex.ofReal (min p.1.im 0 / (4*ε))).im =
+        -ε/2 * (firstEntryLength T v w * (-p.1.im / d))
+      rw [Complex.ofReal_im,add_zero]
+      rw [show -ε/2 * (firstEntryLength T v w * (-p.1.im / d)) = d * (p.1.im / d) by
+        dsimp [d]
+        ring]
+      exact (mul_div_cancel_left₀ _ hd.ne').symm
+  · exact hp.2
+
+private theorem straightening_child_inverse {p : Ambient} (hp : p ∈ seamAxis)
+    (hi : 0 ≤ p.1.im) (hb : p.1.im ≤ 1/4) :
+    ∃ t : I, firstSpineChildDepth t = p.1.im ∧
+      (seamStraightening ε).symm p = firstSpineChildCoord t := by
+  let t : I := ⟨1-4*p.1.im,by linarith,by linarith⟩
+  have ht : firstSpineChildDepth t = p.1.im := by
+    change (1/4:ℝ)*(1-(1-4*p.1.im)) = p.1.im
+    ring
+  refine ⟨t,ht,?_⟩
+  apply Prod.ext
+  · apply Complex.ext
+    · change p.1.re + min p.1.im 0 / (4*ε) =
+        (Complex.ofReal (firstSpineChildDepth t) * Complex.I).re
+      simp [hp.1,min_eq_right hi]
+    · change p.1.im + (Complex.ofReal (min p.1.im 0 / (4*ε))).im =
+        (Complex.ofReal (firstSpineChildDepth t) * Complex.I).im
+      simp [ht]
+  · exact hp.2
+
+def firstStraightCrossingSource : Set Ambient :=
+  (seamStraightening ε).symm ⁻¹' FirstSpineCrossingSource T v w
+
+def firstStraightCrossing : C(firstStraightCrossingSource T v w,Branch T v 1) :=
+  (firstSpineCrossing T v w).comp
+    ⟨fun p => ⟨(seamStraightening ε).symm p.val,p.property⟩,
+      ((seamStraightening ε).symm.continuous.comp continuous_subtype_val).subtype_mk _⟩
+
+theorem firstStraightCrossingSource_open : IsOpen (firstStraightCrossingSource T v w) :=
+  (isOpen_crossingSrc _ _).preimage (seamStraightening ε).symm.continuous
+
+theorem firstStraightCrossing_openEmbedding : IsOpenEmbedding (firstStraightCrossing T v w) := by
+  let e : firstStraightCrossingSource T v w ≃ₜ FirstSpineCrossingSource T v w :=
+    (seamStraightening ε).symm.preimageHom (FirstSpineCrossingSource T v w)
+  exact (firstSpineCrossing_isOpenEmbedding T v w).comp e.isOpenEmbedding
+
+theorem firstStraightCrossing_pointwise
+    (p : firstStraightCrossingSource T v w) (hp : (p.val : Ambient) ∈ seamAxis)
+    (hL : -(ε/2 * firstEntryLength T v w) ≤ p.val.1.im)
+    (hR : p.val.1.im ≤ 1/4) :
+    firstStraightCrossing T v w p ∈ range (firstSuccessorComplexMap T v) := by
+  by_cases hn : p.val.1.im ≤ 0
+  · obtain ⟨t,ht⟩ := straightening_parent_inverse T v w hp hn hL
+    refine ⟨firstSeamParentPoint T v w t,?_⟩
+    rw [firstSeamParentPoint_val,firstParentArc_in_crossing]
+    exact congrArg (firstSpineCrossing T v w) (Subtype.ext ht.symm)
+  · obtain ⟨t,ht,he⟩ := straightening_child_inverse T v w hp (le_of_not_ge hn) hR
+    have hε : firstSpineChildDepth t < ε := by
+      have hd := p.property.1
+      change |(p.val.1 + Complex.ofReal (min p.val.1.im 0/(4*ε))).im| < ε at hd
+      simpa [ht,abs_of_nonneg (le_of_not_ge hn)] using hd
+    refine ⟨firstSuccessorCollarCell T v w t,?_⟩
+    rw [firstSeamChildPoint_val,firstCollarArc_in_crossing T v w t hε]
+    exact congrArg (firstSpineCrossing T v w) (Subtype.ext he.symm)
+
+end Poincare4D.ActualMitosis

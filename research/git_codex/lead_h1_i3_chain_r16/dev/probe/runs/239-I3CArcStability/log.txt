@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:132:28: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:134:35: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:135:63: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:136:30: error(lean.unknownIdentifier): Unknown identifier `productModel`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:137:86: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+d : PartialDiffeomorph sorry 𝓘(ℝ, ProductCoords) (P × ℝ) ProductCoords ∞
+f : ℝ → P × ℝ
+z : ℝ
+hf : MDiffAt f z
+hz : f z ∈ d.source
+⊢ ¬?m.235 = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:165:49: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:167:36: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:170:50: error(lean.unknownIdentifier): Unknown identifier `productModel`
+
+Note: It is not possible to treat `productModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:171:40: error(lean.unknownIdentifier): Unknown identifier `productModel`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcStability.lean:170:88: error: unsolved goals
+P A : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : T2Space P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝¹ : NormedAddCommGroup A
+inst✝ : NormedSpace ℝ A
+F : A × ℝ → P × ℝ
+Ω : Set (A × ℝ)
+hΩ : IsOpen[instTopologicalSpaceProd] Ω
+hF : ContMDiffOn 𝓘(ℝ, A × ℝ) sorry ∞ F Ω
+p : A
+x : ℝ
+hx : (p, x) ∈ Ω
+hr : Injective ⇑((mfderiv% fun z => F (p, z)) x)
+⊢ ∃ V r,
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] V ∧
+      p ∈ V ∧
+        0 < r ∧
+          V ×ˢ ball x r ⊆ Ω ∧
+            ∀ q ∈ V, InjOn (fun z => F (q, z)) (ball x r) ∧ ∀ z ∈ ball x r, Injective ⇑((mfderiv% fun w => F (q, w)) z)
+
+exit=1 killed=None peak_rss_kb=4363200 secs=36 run=239-I3CArcStability

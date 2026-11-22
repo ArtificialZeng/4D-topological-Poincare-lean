@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreSupport3.lean:61:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (generatorCircle Q 1 a) z
+in the target expression
+  FiniteKinkRetraction.homotopyFun (Q.sign (↑1) a.fst) (unitInterval.symm t, (generatorCircle Q (↑1) a) z) ∉
+    FiniteKinkRetraction.coreSet (Q.sign 1 a.fst)
+
+Q : LevelTree
+a : PortIndex Q 1
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 1 a)))
+t : ↑unitInterval
+ht : 0 < ↑t
+s : Fin (Q.kinkCount 1 a.fst) → Bool := Q.sign 1 a.fst
+c : ℕ := childCount Q 1 a
+m : FiniteKinkPorts.OuterTorus c := (z, GlobalPlumbingCore.normalZero)
+he : (generatorCircle Q 1 a) z = (CoreFramedTubeBridge.explicitAttachMap s (fun x => c) a.snd) m
+⊢ FiniteKinkRetraction.homotopyFun (Q.sign (↑1) a.fst) (unitInterval.symm t, (generatorCircle Q (↑1) a) z) ∉
+    FiniteKinkRetraction.coreSet (Q.sign 1 a.fst)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreSupport3.lean:113:41: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+exit=1 killed=None peak_rss_kb=4468496 secs=25 run=016-A9XCoreSupport3

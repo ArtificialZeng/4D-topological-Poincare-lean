@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_vankampen_cover/dev/probe/B7RoofOpenCover.lean:37:50: error: invalid `▸` notation, the equality
+  Eq.symm (hV i)
+has type 
+  V i ∩ P i = U ∩ P i
+but neither side of the equality is mentioned in the type
+  ↑x ∈ V i ∧ ↑x ∈ P i
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_vankampen_cover/dev/probe/B7RoofOpenCover.lean:40:17: error: invalid `▸` notation, the equality
+  hV i
+has type 
+  U ∩ P i = V i ∩ P i
+but neither side of the equality is mentioned in the type
+  ↑x ∈ U ∧ ↑x ∈ P i
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_vankampen_cover/dev/probe/B7RoofOpenCover.lean:58:6: error: invalid `▸` notation, expected result type of cast is 
+  b ∈ ⇑(boundaryIn ↑(seam Q a)) ⁻¹' patch D a
+however, the equality 
+  he
+of type 
+  ⇑(boundaryIn ↑(seam Q a)) ⁻¹' V = B7Parent.openPatch (J.collar a) (D.R a)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_roof_vankampen_cover/dev/probe/B7RoofOpenCover.lean:105:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (positiveFace Q ∪ ?m.56) ∩ patch D a
+in the target expression
+  childStrip D a ∪ principal D ∩ patch D a = patch D a ∪ childStrip D a
+
+Q : LevelTree
+J : Input Q
+D : Radii J
+a : PortIndex Q 0
+⊢ childStrip D a ∪ principal D ∩ patch D a = patch D a ∪ childStrip D a
+
+exit=1 killed=None peak_rss_kb=0 secs=31 run=004-B7RoofOpenCover

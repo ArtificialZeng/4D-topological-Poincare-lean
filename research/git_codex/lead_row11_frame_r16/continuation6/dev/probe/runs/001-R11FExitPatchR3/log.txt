@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:74:33: error: Application type mismatch: The argument
+  hdur
+has type
+  0 < sgn * B.band.duration y
+but is expected to have type
+  0 < 0
+in the application
+  le_of_mul_le_mul_right ?m.388 hdur
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:73:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q * (sgn * B.band.duration y)
+in the target expression
+  0 ≤ q * 0
+
+W V : Type
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace V
+inst✝ : T2Space V
+G : BeltWorld W V
+start : V → W
+obs level : Set W
+sgn height : ℝ
+s s' : V
+A : ExitPatch G start obs level sgn height s
+B : ExitPatch G start obs level sgn height s'
+clear : ∀ (v : V), start v ∉ obs
+v : V
+ha : v ∈ A.carrier
+hb : v ∈ B.carrier
+h : sgn * (A.time clear) ⟨v, ha⟩ ≤ sgn * (B.time clear) ⟨v, hb⟩
+x : ↑A.carrier := ⟨v, ha⟩
+y : ↑B.carrier := ⟨v, hb⟩
+q : ℝ := (A.time clear) x / B.band.duration y
+hdur : 0 < sgn * B.band.duration y
+hnz : B.band.duration y ≠ 0
+hprod : q * B.band.duration y = (A.time clear) x
+hor : q * (sgn * B.band.duration y) = sgn * (A.time clear) x
+⊢ 0 ≤ q * 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:76:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q * (sgn * B.band.duration y)
+in the target expression
+  sgn * B.band.duration y ≤ sgn * B.band.duration y
+
+W V : Type
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace V
+inst✝ : T2Space V
+G : BeltWorld W V
+start : V → W
+obs level : Set W
+sgn height : ℝ
+s s' : V
+A : ExitPatch G start obs level sgn height s
+B : ExitPatch G start obs level sgn height s'
+clear : ∀ (v : V), start v ∉ obs
+v : V
+ha : v ∈ A.carrier
+hb : v ∈ B.carrier
+h : sgn * (A.time clear) ⟨v, ha⟩ ≤ sgn * (B.time clear) ⟨v, hb⟩
+x : ↑A.carrier := ⟨v, ha⟩
+y : ↑B.carrier := ⟨v, hb⟩
+q : ℝ := (A.time clear) x / B.band.duration y
+hdur : 0 < sgn * B.band.duration y
+hnz : B.band.duration y ≠ 0
+hprod : q * B.band.duration y = (A.time clear) x
+hor : q * (sgn * B.band.duration y) = sgn * (A.time clear) x
+hq0 : 0 ≤ q
+⊢ sgn * B.band.duration y ≤ sgn * B.band.duration y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:116:4: error: Type mismatch
+  clockFn_onPatch A clear patch x
+has type
+  clockFn clear patch ↑x = (A.time clear) x
+but is expected to have type
+  (A.time clear) x = A.carrier.domRestrict (clockFn clear patch) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:132:4: error: 'change' tactic failed, pattern
+  G.flow.map ((gluedExitClock clear patch) ↑x) (start ↑x) = ?m.146
+is not definitionally equal to target
+  (A.band.exit ⋯) x = A.carrier.domRestrict f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FExitPatchR3.lean:153:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G.flow.map ((A.band.exit_transport ⋯).time x) (start ↑x)
+in the target expression
+  G.flow.map ((A.time clear) x) (start s) ∈ level
+
+W V : Type
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace V
+inst✝ : T2Space V
+G : BeltWorld W V
+start : V → W
+obs level : Set W
+sgn height : ℝ
+clear : ∀ (v : V), start v ∉ obs
+patch : (s : V) → ExitPatch G start obs level sgn height s
+s : V
+A : ExitPatch G start obs level sgn height s := patch s
+x : ↑A.carrier := ⟨s, ⋯⟩
+⊢ G.flow.map ((A.time clear) x) (start s) ∈ level
+
+exit=1 killed=None peak_rss_kb=4989248 secs=21 run=001-R11FExitPatchR3

@@ -1,0 +1,16 @@
+import H2FC1CompactExcisionR3
+open Set Metric Topology Filter
+#check IsOpenMap.preimage_frontier_eq
+#check IsOpenMap.frontier_preimage_eq
+#check IsOpenMap.preimage_closure_eq_closure_preimage
+#check IsOpenMap.preimage_interior_eq_interior_preimage
+#check IsOpenMap.interior_preimage_eq
+#check frontier_ball
+#check frontier_closedBall
+#check frontier_compl
+#check isOpenMap_fst
+#check Homeomorph.isOpenMap
+#check isCompact_closedBall
+#check mem_closure_of_tendsto
+#check tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+#check nhdsWithin_Iio_neBot

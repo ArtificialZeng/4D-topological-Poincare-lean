@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:124:4: error: Type mismatch
+  h
+has type
+  (((ContinuousLinearMap.fst ℝ (TangentSpace 𝓘(ℝ, ℝ) p.1) (TangentSpace (𝓡 1) p.2)).prod (mfderiv% (radialMovie R r) p))
+        u).1 =
+    ((mfderiv% (radialMovieGraph R r) p) v).1
+but is expected to have type
+  u.1 = v.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:126:2: error: 'change' tactic failed, pattern
+  (mfderiv% (radialMovie R r) p) u = (mfderiv% (radialMovie R r) p) v
+is not definitionally equal to target
+  (((mfderiv% Prod.fst p).prod (mfderiv% (radialMovie R r) p)) u).2 = ((mfderiv% (radialMovieGraph R r) p) v).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:152:13: error(lean.unknownIdentifier): Unknown identifier `isClosedEmbedding_iff_continuous_injective_isClosedMap.mpr`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_time_graph/dev/probe/B2SRadialTimeGraph.lean:141:80: error: unsolved goals
+L : Type
+inst✝³ : TopologicalSpace L
+inst✝² : ChartedSpace E4 L
+D : DiskInput L
+inst✝¹ : IsManifold 𝓘(ℝ, E4) ∞ L
+inst✝ : T2Space L
+R : RadialDisk D
+r : ℝ
+hr0 : 0 < r
+hr1 : r ≤ 1
+this : CompactSpace ↑Circle := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+hg : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 1)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E4)) ∞ (radialMovieGraph R r)
+hp : IsProperMap (radialMovieGraph R r)
+hi : Injective (radialMovieGraph R r)
+⊢ IsProperMap (radialMovieGraph R r) ∧
+    IsSmoothEmbedding (𝓘(ℝ, ℝ).prod (𝓡 1)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E4)) ∞ (radialMovieGraph R r)
+
+exit=1 killed=None peak_rss_kb=4328912 secs=12 run=004-B2SRadialTimeGraph

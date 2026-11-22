@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:36:57: error: Application type mismatch: The argument
+  Ne.symm (LT.lt.ne h)
+has type
+  hi ≠ lo
+but is expected to have type
+  ↑hi ≠ ↑lo
+in the application
+  sub_ne_zero.mpr (Ne.symm (LT.lt.ne h))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:95:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompactIccSpace ↑(Icc 0 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:98:22: error(lean.invalidField): Invalid field `frontier`: The environment does not contain `Function.frontier`, so it is not possible to project the field `frontier` from an expression
+  hB
+of type
+  ?m.293 ≤ Filter.principal B → ∃ x ∈ B, ClusterPt x ?m.293
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:110:24: error: Type mismatch
+  this
+has type
+  lo ∈ Icc lo hi
+but is expected to have type
+  x.2 ∈ Icc x.2 hi
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:140:4: error: 'change' tactic failed, pattern
+  K.map (m, a) ∈ ⇑K.map '' frontier B ×ˢ Icc lo hi
+is not definitionally equal to target
+  K.map (m, a) ∈ (footprintTriad K B hB lo hi h).side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSlabs.lean:137:26: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.34 = ?m.34
+but is expected to have type
+  (footprintTriad K B hB lo hi h).upper = ⇑K.map '' B ×ˢ {hi}
+in the application
+  ⟨?m.32, rfl⟩
+
+exit=1 killed=None peak_rss_kb=4712288 secs=19 run=014-A2XSlabs

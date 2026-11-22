@@ -1,0 +1,110 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:66:30: error: Application type mismatch: The argument
+  hcomp
+has type
+  Bijective.{u_1 + 1, u_4 + 1} (f₃ ∘ f)
+but is expected to have type
+  Bijective.{?u.46, u_2 + 1} (f ∘ ?m.32)
+in the application
+  (Bijective.of_comp_iff f ?m.33).mp hcomp
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:66:9: error: Application type mismatch: The argument
+  h3
+has type
+  Bijective.{u_2 + 1, u_4 + 1} f₃
+but is expected to have type
+  Bijective.{?u.46, u_1 + 1} ?m.32
+in the application
+  Bijective.of_comp_iff f h3
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:208:6: error: 'change' tactic failed, pattern
+  ↑↑(eKU.toFun (eK x)) = ↑x
+is not definitionally equal to target
+  (↑↑↑(eTot.toFun x)).1 = (↑↑↑(f₁ x)).1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:238:6: error: 'change' tactic failed, pattern
+  ↑↑(eSU.toFun (eKS x)) = ↑↑x
+is not definitionally equal to target
+  (↑↑↑↑(eSub.toFun x)).1 = (↑↑↑↑((singularPairRestriction f₁ hm₁) x)).1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:258:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralRelativeHomologyMap k (inclSub hKZ_sub) ⋯
+in the target expression
+  Bijective ⇑(integralRelativeHomologyMap k (inclSub ⋯) ⋯)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n k : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+B : FrontierCollarBuffer X
+s : Side := minusSide n
+Z : Set ↑(W U) := complMinus n X
+UZ : Set ↑Z := {z | ↑z ∈ B.U_buf}
+VZ : Set ↑Z := complMinusSide n X
+hKZ_sub : compactCompl X ⊆ Z
+f₁ : C(↑(compactCompl X), ↑UZ) := { toFun := fun x => ⟨⟨↑x, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+hm₁ : MapsTo (⇑f₁) (compactMinusSide n X) {u | ↑u ∈ VZ}
+hm₂ : MapsTo ⇑(singularSubspaceInclusion UZ) {u | ↑u ∈ VZ} VZ
+hcomp_eq :
+  integralRelativeHomologyMap k (inclSub hKZ_sub) ⋯ =
+    integralRelativeHomologyMap k (singularSubspaceInclusion UZ) hm₂ ∘ₗ integralRelativeHomologyMap k f₁ hm₁
+hH_pres_Z : ∀ (t : ↑unitInterval), ∀ w ∈ Z, B.H (t, w) ∈ Z
+HZ : C(↑unitInterval × ↑Z, ↑Z) := { toFun := fun q => ⟨B.H (q.1, ↑q.2), ⋯⟩, continuous_toFun := ⋯ }
+KZ : Set ↑Z := {z | ↑z ∈ compactCompl X}
+h1 : Bijective ⇑(integralRelativeHomologyMap k f₁ hm₁)
+h2 : Bijective ⇑(integralRelativeHomologyMap k (singularSubspaceInclusion UZ) hm₂)
+⊢ Bijective ⇑(integralRelativeHomologyMap k (inclSub ⋯) ⋯)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    complMinusSide n X
+  has type
+    Set ↑(complMinus n X)
+  but is expected to have type
+    Set ↑(compactCompl X ∪ sideSet U (minusSide n))
+  in the application
+    integralRelativeHomology k (complMinusSide n X)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:273:6: error: 'change' tactic failed, pattern
+  (bottom ↑U) (R.bottom_retraction ((bottom ↑U) p)) = (bottom ↑U) p
+is not definitionally equal to target
+  (↑↑((g.comp f) ⟨(bottom ↑U) p, ⋯⟩)).1 = (↑↑((ContinuousMap.id ↑(sideSet U Side.bottom)) ⟨(bottom ↑U) p, ⋯⟩)).1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:287:6: error: 'change' tactic failed, pattern
+  (top ↑U) (R.top_retraction ((top ↑U) u)) = (top ↑U) u
+is not definitionally equal to target
+  (↑↑((g.comp f) ⟨(top ↑U) u, ⋯⟩)).1 = (↑↑((ContinuousMap.id ↑(sideSet U Side.top)) ⟨(top ↑U) u, ⋯⟩)).1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:304:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:305:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:381:29: error: Type mismatch
+  Continuous.subtype_mk
+    (Continuous.comp (Continuous.comp continuous_subtype_val continuous_subtype_val) continuous_subtype_val) ?m.1018
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun x =>
+    ⟨((Subtype.val ∘ Subtype.val) ∘ Subtype.val) x, ⋯⟩
+but is expected to have type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun y => ⟨⟨↑↑↑y, ⋯⟩, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarExcision.lean:398:8: error: Application type mismatch: The argument
+  IsOpen.preimage continuous_subtype_val isOpen_interior
+has type
+  IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' interior ?m.1091)
+but is expected to have type
+  IsOpen[?m.1077] (interior ?m.1087)
+in the application
+  interior_maximal (fun x hx' => interior_subset hx') (IsOpen.preimage continuous_subtype_val isOpen_interior)
+
+exit=1 killed=None peak_rss_kb=4178176 secs=93 run=023-I4CCollarExcision

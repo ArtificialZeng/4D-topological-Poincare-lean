@@ -1,0 +1,105 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedKernel.lean:132:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedKernel.lean:148:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedKernel.lean:150:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedKernel.lean:156:12: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XPairedKernel.lean:234:6: error: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`
+  ?a1 = ?a2
+with the goal
+  ↑((rC.comp j) w) = ↑((A.sphereMap.comp rad) w)
+
+Note: The full type of `@Subtype.ext` is
+  ∀ {α : Sort ?u.1327} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2
+
+E Z : Type
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : ProperSpace E
+inst✝² : TopologicalSpace Z
+inst✝¹ : T2Space Z
+M : Set Z
+A : DiskAttachment E Z M
+inst✝ : PathConnectedSpace ↑(sphere 0 1)
+x : ↑M
+H : C(↑unitInterval × ↑{A.f 0}ᶜ, ↑{A.f 0}ᶜ)
+left✝¹ : ∀ (z : ↑{A.f 0}ᶜ), H (0, z) = z
+hH1 : ∀ (z : ↑{A.f 0}ᶜ), ↑(H (1, z)) ∈ M
+hHfix : ∀ (t : ↑unitInterval) (z : ↑{A.f 0}ᶜ), ↑z ∈ M → H (t, z) = z
+hRad : ∀ (x : E) (hx : x ∈ closedBall 0 1) (hx₀ : x ≠ 0), ↑(H (1, ⟨A.f x, ⋯⟩)) = A.f (‖x‖⁻¹ • x)
+r : C(↑{A.f 0}ᶜ, ↑M) := ⋯
+hr_left : ∀ (m : ↑M), r ⟨↑m, ⋯⟩ = m
+hj✝ : Joined (↑x) (A.f 0)
+C : Set Z := ⋯
+hxC : ↑x ∈ C
+U₁' : Set ↑C := ⋯
+U₂' : Set ↑C := ⋯
+hU₁' : IsOpen[instTopologicalSpaceSubtype] U₁'
+hU₂' : IsOpen[instTopologicalSpaceSubtype] U₂'
+hcov' : U₁' ∪ U₂' = univ
+hball_C : ∀ v ∈ ball 0 1, A.f v ∈ C
+eU₂ : ↑(ball 0 1) ≃ₜ ↑U₂' := ⋯
+this✝³ : ContractibleSpace ↑(ball 0 1) := ⋯
+this✝² : SimplyConnectedSpace ↑(ball 0 1) := ⋯
+this✝¹ : SimplyConnectedSpace ↑U₂' := ⋯
+eInter : ↑(ball 0 1 \ {0}) ≃ₜ ↑(U₁' ∩ U₂') := ⋯
+heq_sp : ↑(ball 0 1 \ {0}) ≃ₕ ↑(sphere 0 1)
+this✝ : PathConnectedSpace ↑(U₁' ∩ U₂') := ⋯
+c₀_sub : ↑(U₁' ∩ U₂') := ⋯
+c₀ : ↑C := ⋯
+hc₀ : c₀ ∈ U₁' ∩ U₂'
+this : PathConnectedSpace ↑U₁' := ⋯
+hxU₁' : ⟨↑x, hxC⟩ ∈ U₁'
+xU₁' : ↑U₁' := ⋯
+i_U₁C : C(↑U₁', ↑C) := ⋯
+p : Path { as := x }.as { as := x }.as
+hg :
+  (FundamentalGroup.map { toFun := Subtype.val, continuous_toFun := ⋯ } x) { asHom := Path.Homotopic.Quotient.mk p } = 1
+hp_C : ∀ (t : ↑unitInterval), ↑(p t) ∈ C
+hp_U₁' : ∀ (t : ↑unitInterval), ⟨↑(p t), ⋯⟩ ∈ U₁'
+pU₁' : Path xU₁' xU₁' := ⋯
+hnull_C : (FundamentalGroup.map i_U₁C xU₁') { asHom := ⟦pU₁'⟧ } = 1
+β : Path (VanKampen.leftBasepoint U₁' c₀ ⋯) xU₁' := ⋯
+p₀ : FundamentalGroup (↑U₁') xU₁' := ⋯
+p₁ : FundamentalGroup (↑U₁') (VanKampen.leftBasepoint U₁' c₀ ⋯) := ⋯
+hconj_null : (GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯)) p₁ = 1
+rC : C(↑U₁', ↑M) := ⋯
+hrx : rC xU₁' = x
+F : FundamentalGroup (↑U₁') (VanKampen.leftBasepoint U₁' c₀ ⋯) →* FundamentalGroup (↑M) x := ⋯
+hFp : F p₁ = { asHom := ⟦p⟧ }
+N : Subgroup (FundamentalGroup (↑M) x) := ⋯
+vk : ↧(FundamentalGroup (↑(U₁' ∩ U₂')) (VanKampen.overlapBasepoint U₁' U₂' c₀ hc₀)) ⟶
+  ↧(FundamentalGroup (↑U₂') (VanKampen.rightBasepoint U₂' c₀ ⋯)) := ⋯
+hSurj : Surjective ⇑(ConcreteCategory.hom vk)
+hKer :
+  (GrpCat.Hom.hom (VanKampen.fundamentalGroupLeftToAmbient U₁' c₀ ⋯)).ker =
+    Subgroup.normalClosure
+      (⇑(ConcreteCategory.hom (VanKampen.fundamentalGroupInterToLeft U₁' U₂' c₀ hc₀)) ''
+        ↑(GrpCat.Hom.hom (VanKampen.fundamentalGroupInterToRight U₁' U₂' c₀ hc₀)).ker)
+hpKer :
+  p₁ ∈
+    Subgroup.normalClosure
+      (⇑(ConcreteCategory.hom (VanKampen.fundamentalGroupInterToLeft U₁' U₂' c₀ hc₀)) ''
+        ↑(GrpCat.Hom.hom (VanKampen.fundamentalGroupInterToRight U₁' U₂' c₀ hc₀)).ker)
+a : ↑↧(FundamentalGroup (↑(U₁' ∩ U₂')) (VanKampen.overlapBasepoint U₁' U₂' c₀ hc₀))
+left✝ : a ∈ ↑(GrpCat.Hom.hom (VanKampen.fundamentalGroupInterToRight U₁' U₂' c₀ hc₀)).ker
+j : C(↑(U₁' ∩ U₂'), ↑U₁') := ⋯
+jFG : ↧(FundamentalGroup (↑(U₁' ∩ U₂')) (VanKampen.overlapBasepoint U₁' U₂' c₀ hc₀)) ⟶
+  ↧(FundamentalGroup (↑U₁') (VanKampen.leftBasepoint U₁' c₀ ⋯)) := ⋯
+hj : (ConcreteCategory.hom jFG) a = (FundamentalGroup.map j c₀_sub) a
+z : ↑(U₁' ∩ U₂') → E := ⋯
+hz : Continuous[instTopologicalSpaceSubtype, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] z
+hz₀ : ∀ (w : ↑(U₁' ∩ U₂')), z w ≠ 0
+rad : C(↑(U₁' ∩ U₂'), ↑(sphere 0 1)) := ⋯
+w : ↑(U₁' ∩ U₂')
+⊢ ↑((rC.comp j) w) = ↑((A.sphereMap.comp rad) w)
+
+exit=1 killed=None peak_rss_kb=4219552 secs=8 run=103-I5XPairedKernel

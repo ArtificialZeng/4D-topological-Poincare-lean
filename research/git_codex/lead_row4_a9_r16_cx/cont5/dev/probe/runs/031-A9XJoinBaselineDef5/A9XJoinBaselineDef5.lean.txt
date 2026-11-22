@@ -1,0 +1,18 @@
+import A9XAngularJoinPaste5
+import A9XJoinDisjoint5
+import A9XNegativeCylinderTrack4
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 150000
+open Set Topology
+namespace Poincare4D.A9X
+open PlacementContractR3 Thm51Rows34 Thm51Rows34.R2
+open FiniteBranchingPlumbingTower (LevelTree PortIndex)
+
+def bendCylinderBaseline {Q : LevelTree} (a : PortIndex Q 1) :
+    C(JoinCylinderDomain a,Stage Q 2) :=
+  if h : Q.sign 1 a.1 a.2 = true then negativeBendCylinderTrack a h
+  else (extendedCoreCylinderStage Q a).comp ⟨Prod.snd,continuous_snd⟩
+
+end Poincare4D.A9X

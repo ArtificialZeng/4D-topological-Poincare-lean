@@ -1,0 +1,370 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:22:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H3X.Relative23.parallelSphere_embedding`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:35:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H3X.clean_parallel_segment`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:63:64: error: don't know how to synthesize placeholder for argument `hp`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := ⋯
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := ⋯
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := ⋯
+hv : ‖v‖ = r
+hv0 : v ≠ 0
+z : Disk 2 := ⋯
+hn : ∀ (t : ↑unitInterval), ‖↑t • v‖ ≤ r
+⊢ ∀ (x : { x // x ∈ unitInterval }), (Subtype.val • fun x => r • u) x ∈ Metric.closedBall 0 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:57:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := r • u
+hv : ‖v‖ = r
+hv0 : v ≠ 0
+z : Disk 2 := ⟨v, ⋯⟩
+hn : ∀ (t : ↑unitInterval), ‖↑t • v‖ ≤ r
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:56:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := r • u
+hv : ‖v‖ = r
+hv0 : v ≠ 0
+z : Disk 2 := ⟨v, ⋯⟩
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:52:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := r • u
+hv : ‖v‖ = r
+hv0 : v ≠ 0
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:51:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := r • u
+hv : ‖v‖ = r
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:50:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+v : EuclideanSpace ℝ (Fin 2) := r • u
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:49:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+hr1 : r ≤ 1
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:48:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+hrε : r < ε
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:47:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+hr : 0 < r
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:46:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+r : ℝ := min (ε / 2) (1 / 2)
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:45:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+ε : ℝ
+hε : ε > 0
+room : Metric.ball (zeroDisk 2) ε ⊆ ⇑f ⁻¹' G
+u : EuclideanSpace ℝ (Fin 2)
+hu : u ∈ Metric.sphere 0 1
+hunit : ‖u‖ = 1
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:40:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+h0 : zeroDisk 2 ∈ ⇑f ⁻¹' G
+⊢ Nonempty (CleanParallelSegment Q k x G)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNormalTubeRoute.lean:38:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+Q : Relative23 Z
+k : Fin Q.three
+x : ↑Sphere2
+G : Set ↑Q.middle
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hx : (Q.descending k) x ∈ G
+f : C(Disk 2, ↑Q.middle) := (Q.descending_tube k).comp { toFun := fun z => (x, z), continuous_toFun := ⋯ }
+⊢ Nonempty (CleanParallelSegment Q k x G)
+'Poincare4D.H3X.Relative23.parallelSphere_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.clean_parallel_segment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5116960 secs=125 run=128-H3XNormalTubeRoute

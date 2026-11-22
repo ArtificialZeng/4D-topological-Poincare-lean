@@ -1,0 +1,14 @@
+import GPLRow3InwardRoundingRead
+import GPLRow3OutwardTube
+import GPLRow4CompressionWindows
+import R4DAssembly
+import Poincare4D.Freedman.Casson.TreeRealization.ActualTreeRegions
+
+#check Poincare4D.Row4Design.a9Target
+#check Poincare4D.Thm51Rows34.R2.torusTransverseOnceTarget
+#check Poincare4D.Thm51Rows34.R2.torusCompressionBridgeTarget
+#check Poincare4D.Thm51Rows34.row3InwardRounded_from_compression
+#check Poincare4D.Thm51Rows34.row3Rim_exists_misses_attach
+#check Poincare4D.GPL.Global.globalDiskTransversality_holds
+#check Poincare4D.GPL.Global.compactWindow_holds
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.cap

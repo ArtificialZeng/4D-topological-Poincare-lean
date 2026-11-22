@@ -1,0 +1,79 @@
+@exists_native_born_regular_cylinder : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {ε : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε ∈ Ioo a b →
+        (∀ x ∈ Z.carrier,
+            B.f x = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε → ¬IsCriticalPointAt nativeModel B.f x) →
+          Nonempty (NativeBornRegularCylinder F ε)
+@exists_nativeBornTubeFlow_in : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} (F : NativeBirthField B O) {T Ω : Set ↑(W U)},
+  IsCompact T → IsOpen Ω → T ⊆ Ω → Ω ⊆ bornRegularRegion F → ∃ G, tsupport G.field ⊆ Ω
+@bornFlowCylinder_to_old_slice : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {T : Set ↑(W U)}
+  (G : NativeBornTubeFlow F T) {ε L c : ℝ},
+  0 < ε →
+    √(2 * ε) < F.low.r₀ →
+      0 < L →
+        B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - L = c →
+          (∀ t ∈ Icc 0 L, ∀ (z : ↑Circle), bornFlowCylinder G ε (t, z) ∈ T) →
+            ∀ (ψ : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞),
+              (∀ y ∈ ψ.source, S.f (↑ψ.toPartialEquiv y) = c + y 0) →
+                ∀ {M : Set E5},
+                  M ⊆ ψ.source →
+                    (∀ (z : ↑Circle), bornFlowCylinder G ε (L, z) ∈ ↑ψ.toPartialEquiv '' M \ F.K) →
+                      (∀ t ∈ Icc 0 L,
+                          ∀ (z : ↑Circle),
+                            B.f (bornFlowCylinder G ε (t, z)) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - t) ∧
+                        (IsEmbedding fun q => bornFlowCylinder G ε ↑q) ∧
+                          (ContMDiff (𝓡 1) 𝓘(ℝ, E5) ∞ fun z => ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) ∧
+                            ∀ (z : ↑Circle),
+                              ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) ∈ M ∧
+                                ↑ψ.toPartialEquiv (↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) =
+                                    bornFlowCylinder G ε (L, z) ∧
+                                  S.f (bornFlowCylinder G ε (L, z)) = c ∧
+                                    ↑ψ.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) 0 = 0
+'Poincare4D.B2S.exists_native_born_regular_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.NativeBornRegularCylinder.native_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.NativeBornRegularCylinder.open_smoothEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.B2S.bornFlowCylinder_to_old_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=16
+DIRECT_USE_PASS Poincare4D.B2S.bornCylinder_integral [Poincare4D.B2S.bornAttachingCircle_heightParameter_derivative,
+ Poincare4D.B2S.bornAttachingCircle_descent]
+DIRECT_USE_PASS Poincare4D.B2S.bornUnitField_germ_off [Poincare4D.B2S.NativeBirthHeight.germ_off,
+ Poincare4D.B2S.NativeBirthField.eq_off]
+DIRECT_USE_PASS Poincare4D.B2S.exists_bornCylinder_window [Poincare4D.B2S.NativeBirthHeight.critical_exact,
+ Poincare4D.B2S.MorseState.critical]
+DIRECT_USE_PASS Poincare4D.B2S.exists_nativeBornTubeFlow_in [Poincare4D.NativeBoundaryFlow.exists_capped_complete_solution_family,
+ Poincare4D.RegularLevelSmoothTransport.exists_smooth_native_complete_family,
+ Poincare4D.NativeRelativeCriticalSwap.integralCurve_five_of_native]
+DIRECT_USE_PASS Poincare4D.B2S.NativeBornTubeFlow.eq_core [isMIntegralCurveOn_Ioo_eqOn_of_contMDiff,
+ Poincare4D.B2S.bornCylinder_integral]
+DIRECT_USE_PASS Poincare4D.B2S.NativeBornRegularCylinder.open_smoothEmbedding [DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF,
+ Poincare4D.B2S.NativeBornRegularCylinder.rank]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_born_regular_cylinder [Poincare4D.B2S.exists_bornCylinder_core,
+ Poincare4D.B2S.exists_nativeBornTubeFlow_in,
+ Poincare4D.B2S.NativeBornTubeFlow.eq_core]
+DIRECT_USE_PASS Poincare4D.B2S.bornFlowCylinder_to_old_slice [Poincare4D.B2S.NativeBornTubeFlow.level_of_stays,
+ Poincare4D.B2S.NativeBirthHeight.germ_off]
+OWNED_PASS B2SNativeBornCylinderCore count=40
+OWNED_PASS B2SNativeBornRegularFlow count=49
+OWNED_PASS B2SNativeBornRegularCylinder count=49
+OWNED_PASS B2SNativeBornRegularCylinderEmbedding count=10
+OWNED_PASS DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget count=22
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+BORN_REGULAR_CYLINDER_CLOSURE_PASS owned=170 constants=54501 axioms=[Quot.sound, Classical.choice, propext]

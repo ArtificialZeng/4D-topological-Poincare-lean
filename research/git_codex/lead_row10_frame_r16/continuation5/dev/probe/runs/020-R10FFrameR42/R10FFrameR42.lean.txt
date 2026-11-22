@@ -1,0 +1,68 @@
+import R10FStatementsR42
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1800000
+open Set Topology
+open scoped ContinuousMap
+
+namespace Poincare4D.R10F.R42
+
+open FiniteBranchingPlumbingTower (LevelTree)
+open JointAssociation (OrderedAssociation)
+open JointAssociationR4 ActualBetaDesignR4
+open R41
+open R10F (MeetingChoice SphereChoice SphereControlOn)
+open R10F.Corrected (FramedTower)
+
+/-- The remaining leaves for the actual corrected-stage request. Every
+subsequent selection uses the same compact source and prescribed cut. -/
+theorem row10Target_of_named_leaves {N : Type} [TopologicalSpace N]
+    {Q : LevelTree} {hQ : CoreCassonTarget.NoTerminalVertices Q} (F : FramedTower N Q)
+    (P : PlacementFamilyLeaf) (E : RelativeEngulfingLeaf P)
+    (J : FiniteBallIterationLeaf P E Q hQ)
+    (Bdry : FrontierControlLeaf J.selected) (Charts : RegularChartLeaf J.selected) :
+    let S₅₁ : R41.SourceChoice Q hQ := R41.sourceOfLeaves J Bdry Charts
+    ∀ (L : R41.MarkedLiftLeaf F S₅₁)
+      (O : OrderedAssociation S₅₁.source.tree)
+      (S : R41.MarkedSiblingFamily O)
+      (B : R41.BranchChartFamily O S₅₁.source.defining)
+      (Fork : R41.ForkExtensionFamily S B)
+      (M : MeetingChoice O S₅₁.source.defining)
+      (_Frontier : letI := M.metric;
+        R41.BranchBinding (R41.geometry_of_siblings_and_forks Fork) M.meeting)
+      (_Diagonal : letI := M.metric; M.meeting.upperDiagonalControlTarget)
+      (Bind : letI := M.metric;
+        R41.FullCollarBinding M.meeting (R41.placementOf (R41.MarkedLiftLeaf.mark S₅₁ L) S₅₁.source
+          (R41.MarkedLiftLeaf.lift S₅₁ L)))
+      (Sep : letI := M.metric; betaCollarSeparationTargetR4 M.meeting.B)
+      (Proper : letI := M.metric; IsProperMap M.meeting.B.q)
+      (SphereSource : letI := M.metric; SphereSourceLeaf M.meeting.B S₅₁.defining_actual)
+      (_B8 : letI := M.metric; SphereControlOn M.meeting.B SphereSource.chart
+        (targetOnPlacement S₅₁.source S₅₁.defining_actual (R41.MarkedLiftLeaf.mark S₅₁ L)
+          (R41.MarkedLiftLeaf.lift S₅₁ L) M.meeting Bind (geometryOfProperSep M.meeting.B Proper Sep))),
+      R41.row10Target F hQ := by
+  intro S₅₁ L O S B Fork M Frontier Diagonal Bind Sep Proper SphereSource B8
+  let A := R41.MarkedLiftLeaf.mark S₅₁ L
+  let K := R41.MarkedLiftLeaf.lift S₅₁ L
+  let G := R41.associationChoice_of_siblings_and_forks S₅₁.source O S B Fork
+  have W : R41.Leaves F hQ := {
+    source := S₅₁
+    markedStage := A
+    lift := K
+    association := G
+    design := M
+    branchFrontier := Frontier
+    upperDiagonal := Diagonal
+    fullCollar := Bind
+    betaSeparation := Sep
+    betaProper := Proper
+    sphere := {
+      source := SphereSource.chart
+      target := targetOnPlacement S₅₁.source S₅₁.defining_actual A K M.meeting Bind
+        (geometryOfProperSep M.meeting.B Proper Sep)
+      control := B8 } }
+  exact R41.row10Target_of_leaves W
+
+end Poincare4D.R10F.R42

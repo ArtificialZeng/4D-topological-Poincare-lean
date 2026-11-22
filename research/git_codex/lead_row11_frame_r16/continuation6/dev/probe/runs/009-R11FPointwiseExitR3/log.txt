@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FPointwiseExitR3.lean:82:15: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case mpr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+F : FlowExportR3 B
+src : ↑Sphere2 → ↑(W U)
+hsrc : Continuous[_, instTopologicalSpaceSubtype] src
+d : ℝ
+f : ↑I × ↑Sphere2 → ℝ × ↑(W U) := fun p => (↑p.1 * d, src p.2)
+hf : Continuous[_, instTopologicalSpaceProd] f
+bad : Set (↑I × ↑Sphere2) := f ⁻¹' F.flow.domainᶜ
+hb : IsClosed bad
+hproj : IsClosed (Prod.snd '' bad)
+x : ↑Sphere2
+hx : x ∈ (Prod.snd '' bad)ᶜ
+t : ↑I
+⊢ (↑t * d, src x) ∈ F.flow.domain
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FPointwiseExitR3.lean:103:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+F : FlowExportR3 B
+src : ↑Sphere2 → ↑(W U)
+sgn : ℝ
+target : Set ↑(W U)
+J : PointwiseExitBracket F src sgn target
+G : BeltWorld ↑(W U) ↑Sphere2
+flow_eq : G.flow = originalTransport F.flow
+height_eq : G.height = F.flow.height
+hsrc : Continuous[_, instTopologicalSpaceSubtype] src
+obs : Set ↑(W U)
+s : ↑Sphere2
+x✝ :
+  ∃ d,
+    0 < sgn * d ∧
+      (∀ (t : ↑I), (↑t * d, src s) ∈ F.flow.domain) ∧ 0 < sgn * (F.flow.height (F.flow.map d (src s)) - J.levelHeight)
+⊢ ExitPatch G src obs target sgn J.levelHeight s
+
+exit=1 killed=None peak_rss_kb=5001456 secs=93 run=009-R11FPointwiseExitR3

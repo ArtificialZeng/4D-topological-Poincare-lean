@@ -1,0 +1,347 @@
+import H2NBallCollars
+import H2NWallReadR2
+import A2XSmooth
+
+/-! T4(b), short slabs (geometry & collars): explicit diffeomorphism from `BallCyl`
+to any single coordinate-ball slab `ballSlab`, transporting `CorneredPiece` and
+all three `CollaredFace`s (`lower`, `upper`, `side`). -/
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace WithLp
+open scoped Manifold ContDiff
+
+namespace Poincare4D.H2N
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open H2F H2L H2J A2X NativeComparisonTransport H2K DifferentialGeometry.Topology TriadContractR5
+open Poincare4D.H2K.CoordinateFootprint
+open CompactTriadInterface (Corner5 triadModel CollaredFace)
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} {seed : OriginalRealization U}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+local instance : Fact ((0 : ℝ) < 2) := ⟨by norm_num⟩
+
+/-- Single coordinate-ball short slab at index `i`. -/
+def ballSlab (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) : RelTriad U :=
+  footprintTriad (boundaryCollar U) B.carrier B.compact collarZero (shortDepth O i) (shortDepth_pos O i)
+
+/-- Explicit smooth parameterization `Ball4 → B.carrier`. -/
+def ballToBase (B : H2L.CoordinateFootprint (P ⊕ U)) (u : Ball4) : P ⊕ U :=
+  (chartAt Euclidean4 B.centre).symm (chartAt Euclidean4 B.centre B.centre + B.radius • u.val)
+
+theorem ballToBase_mem (B : H2L.CoordinateFootprint (P ⊕ U)) (u : Ball4) :
+    ballToBase B u ∈ B.carrier := by
+  let e := chartAt Euclidean4 B.centre
+  refine ⟨e B.centre + B.radius • u.val,?_,rfl⟩
+  rw [Metric.mem_closedBall,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg B.positive.le]
+  have hu : ‖u.val‖ ≤ 1 := mem_closedBall_zero_iff.1 u.property
+  nlinarith [B.positive]
+
+theorem ballToBase_mem_target (B : H2L.CoordinateFootprint (P ⊕ U)) (u : Ball4) :
+    chartAt Euclidean4 B.centre B.centre + B.radius • u.val ∈ (chartAt Euclidean4 B.centre).target := by
+  apply B.target
+  rw [Metric.mem_closedBall,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_of_nonneg B.positive.le]
+  nlinarith [mem_closedBall_zero_iff.1 u.property,B.positive]
+
+def ballToBaseHomeo (B : H2L.CoordinateFootprint (P ⊕ U)) : Ball4 ≃ₜ B.carrier where
+  toFun u := ⟨ballToBase B u,ballToBase_mem B u⟩
+  invFun p :=
+    ⟨B.radius⁻¹ • (chartAt Euclidean4 B.centre p.val - chartAt Euclidean4 B.centre B.centre),by
+      rw [mem_closedBall_zero_iff,norm_smul,Real.norm_of_nonneg (inv_nonneg.2 B.positive.le)]
+      have hsrc := mark_footprint_source B p.property
+      have hd := (markFootprintDepth_read B hsrc).1 p.property
+      have hn : ‖chartAt Euclidean4 B.centre p.val - chartAt Euclidean4 B.centre B.centre‖ ≤ B.radius := by
+        nlinarith [norm_nonneg (chartAt Euclidean4 B.centre p.val - chartAt Euclidean4 B.centre B.centre),B.positive]
+      calc B.radius⁻¹ * ‖chartAt Euclidean4 B.centre p.val - chartAt Euclidean4 B.centre B.centre‖
+          ≤ B.radius⁻¹ * B.radius := mul_le_mul_of_nonneg_left hn (inv_nonneg.2 B.positive.le)
+        _ = 1 := inv_mul_cancel₀ B.positive.ne'⟩
+  left_inv u := by
+    apply Subtype.ext; dsimp only [ballToBase]
+    rw [(chartAt Euclidean4 B.centre).right_inv (ballToBase_mem_target B u),add_sub_cancel_left,
+      smul_smul,inv_mul_cancel₀ B.positive.ne',one_smul]
+  right_inv p := by
+    apply Subtype.ext; dsimp only [ballToBase]
+    rw [smul_smul,mul_inv_cancel₀ B.positive.ne',one_smul,add_sub_cancel,
+      (chartAt Euclidean4 B.centre).left_inv (mark_footprint_source B p.property)]
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine (chartAt Euclidean4 B.centre).continuousOn_symm.comp_continuous
+      (continuous_const.add (continuous_const.smul continuous_subtype_val)) (ballToBase_mem_target B)
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine continuous_const.smul (((chartAt Euclidean4 B.centre).continuousOn.comp_continuous
+      continuous_subtype_val (fun p => mark_footprint_source B p.property)).sub continuous_const)
+
+theorem ballToBase_frontier_iff (B : H2L.CoordinateFootprint (P ⊕ U)) (u : Ball4) :
+    ballToBase B u ∈ frontier B.carrier ↔ ‖u.val‖ = 1 := by
+  let e := chartAt Euclidean4 B.centre
+  have hmem := ballToBase_mem B u
+  have hsrc := mark_footprint_source B hmem
+  have hdiff : e (ballToBase B u) - e B.centre = B.radius • u.val := by
+    dsimp only [ballToBase]; rw [e.right_inv (ballToBase_mem_target B u),add_sub_cancel_left]
+  have hdepth : markFootprintDepth B (ballToBase B u) = B.radius ^ 2 * (1 - ‖u.val‖ ^ 2) := by
+    unfold markFootprintDepth; rw [hdiff,norm_smul,Real.norm_of_nonneg B.positive.le]; ring
+  constructor
+  · intro hf
+    have hz := markFootprintDepth_zero B hf
+    rw [hdepth] at hz
+    have h1 : 1 - ‖u.val‖ ^ 2 = 0 := (mul_eq_zero.1 hz).resolve_left (pow_ne_zero 2 B.positive.ne')
+    nlinarith [norm_nonneg u.val]
+  · intro hu
+    refine ⟨subset_closure hmem,?_⟩
+    intro hint
+    obtain ⟨V,hV,hVB,huV⟩ := mem_interior.1 hint
+    have heV : IsOpen (e '' (V ∩ e.source)) := e.isOpen_image_of_subset_source (hV.inter e.open_source) inter_subset_right
+    have hz0 : e B.centre + B.radius • u.val ∈ e '' (V ∩ e.source) :=
+      ⟨ballToBase B u,⟨huV,hsrc⟩,e.right_inv (ballToBase_mem_target B u)⟩
+    obtain ⟨ε,hε,hball⟩ := Metric.isOpen_iff.1 heV _ hz0
+    let w : Euclidean4 := e B.centre + (B.radius + ε / 2) • u.val
+    have hw : w ∈ e '' (V ∩ e.source) := hball (by
+      rw [Metric.mem_ball,dist_eq_norm]
+      have : w - (e B.centre + B.radius • u.val) = (ε / 2) • u.val := by simp [w,add_smul]; abel
+      rw [this,norm_smul,hu,mul_one,Real.norm_of_nonneg (by linarith)]; linarith)
+    obtain ⟨q,⟨hqV,hqS⟩,hqE⟩ := hw
+    have hqD := (markFootprintDepth_read B hqS).1 (hVB hqV)
+    unfold markFootprintDepth at hqD
+    rw [hqE,add_sub_cancel_left,norm_smul,hu,mul_one,Real.norm_of_nonneg (by linarith [B.positive])] at hqD
+    nlinarith [B.positive]
+
+def unitToWidth (d : WidthTwo) (hd : 0 < (d : ℝ)) (t : unitInterval) : WidthTwo :=
+  ⟨(d : ℝ) * (t : ℝ),⟨mul_nonneg hd.le t.property.1,
+    (mul_le_of_le_one_right hd.le t.property.2).trans d.property.2⟩⟩
+
+def unitToWidthHomeo (d : WidthTwo) (hd : 0 < (d : ℝ)) : unitInterval ≃ₜ Icc collarZero d where
+  toFun t := ⟨unitToWidth d hd t,⟨mul_nonneg hd.le t.property.1,mul_le_of_le_one_right hd.le t.property.2⟩⟩
+  invFun a := ⟨(a.val : ℝ) / (d : ℝ),⟨div_nonneg a.property.1 hd.le,(div_le_one hd).2 a.property.2⟩⟩
+  left_inv t := Subtype.ext (mul_div_cancel_left₀ (t : ℝ) hd.ne')
+  right_inv a := Subtype.ext (Subtype.ext (mul_div_cancel₀ (a.val : ℝ) hd.ne'))
+  continuous_toFun := ((continuous_const.mul continuous_subtype_val).subtype_mk _).subtype_mk _
+  continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).div_const _).subtype_mk _
+
+def ballSlabHomeo (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    BallCyl ≃ₜ (ballSlab O i B).carrier :=
+  ((ballToBaseHomeo B).prodCongr (unitToWidthHomeo (shortDepth O i) (shortDepth_pos O i))).trans
+    ((Homeomorph.Set.prod B.carrier (Icc collarZero (shortDepth O i))).trans
+      ((boundaryCollar U).embedding.homeomorphImage (B.carrier ×ˢ Icc collarZero (shortDepth O i))))
+
+theorem ballSlabHomeo_val (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U))
+    (x : BallCyl) : (ballSlabHomeo O i B x).val =
+      (boundaryCollar U).map (ballToBase B x.1,unitToWidth (shortDepth O i) (shortDepth_pos O i) x.2) := rfl
+
+private theorem ballToBase_smooth (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    ContMDiff (𝓡∂ 4) 𝓘(ℝ,Euclidean4) ∞ (ballToBase B) := by
+  intro u
+  have h1 : ContMDiffAt (𝓡∂ 4) 𝓘(ℝ,Euclidean4) ∞
+      (fun v : Ball4 => chartAt Euclidean4 B.centre B.centre + B.radius • v.val) u :=
+    contMDiffAt_const.add (contMDiffAt_const.smul (ballVal_smooth u))
+  exact ((contMDiffOn_chart_symm (I := 𝓘(ℝ,Euclidean4)) (x := B.centre)).contMDiffAt
+    ((chartAt Euclidean4 B.centre).open_target.mem_nhds (ballToBase_mem_target B u))).comp u h1
+
+private theorem unitToWidth_smooth (d : WidthTwo) (hd : 0 < (d : ℝ)) :
+    ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ (unitToWidth d hd) := by
+  apply contMDiff_iff_comp_subtypeVal_Icc.2
+  refine ⟨(continuous_const.mul continuous_subtype_val).subtype_mk _,?_⟩
+  exact contMDiff_const.mul contMDiff_subtypeVal_Icc
+
+private theorem ballSlab_val_tangent (O : AnchoredOutput seed) (i : ℕ)
+    (B : H2L.CoordinateFootprint (P ⊕ U)) (x : BallCyl) :
+    Injective (mfderiv triadModel nativeModel (fun y : BallCyl => (ballSlabHomeo O i B y).val) x) := by
+  let e := chartAt Euclidean4 B.centre
+  let d := shortDepth O i; let hd := shortDepth_pos O i
+  have hB : Injective (mfderiv (𝓡∂ 4) 𝓘(ℝ,Euclidean4) (ballToBase B) x.1) := by
+    have hcomp := mfderiv_comp (I := 𝓡∂ 4) (I' := 𝓘(ℝ,Euclidean4)) (I'' := 𝓘(ℝ,Euclidean4)) x.1
+      ((contMDiffOn_chart (I := 𝓘(ℝ,Euclidean4)) (x := B.centre)).contMDiffAt
+        (e.open_source.mem_nhds (mark_footprint_source B (ballToBase_mem B x.1))) |>.mdifferentiableAt (by simp))
+      ((ballToBase_smooth B x.1).mdifferentiableAt (by simp))
+    have heq : (e ∘ ballToBase B) = fun v : Ball4 => e B.centre + B.radius • v.val :=
+      funext fun v => e.right_inv (ballToBase_mem_target B v)
+    rw [heq] at hcomp
+    have hlin : mfderiv (𝓡∂ 4) 𝓘(ℝ,Euclidean4) (fun v : Ball4 => e B.centre + B.radius • v.val) x.1 =
+        B.radius • mfderiv (𝓡∂ 4) 𝓘(ℝ,Euclidean4) (Subtype.val : Ball4 → Euclidean4) x.1 := by
+      have hL : HasFDerivAt (fun w : Euclidean4 => e B.centre + B.radius • w)
+          (B.radius • ContinuousLinearMap.id ℝ Euclidean4) x.1.val :=
+        (hasFDerivAt_const _ _).add ((hasFDerivAt_id x.1.val).const_smul B.radius)
+      have hc := mfderiv_comp (I := 𝓡∂ 4) (I' := 𝓘(ℝ,Euclidean4)) (I'' := 𝓘(ℝ,Euclidean4)) x.1
+        hL.differentiableAt.mdifferentiableAt ((ballVal_smooth x.1).mdifferentiableAt (by simp))
+      rw [mfderiv_eq_fderiv,hL.fderiv] at hc; exact hc
+    intro u v huv
+    have h1 := congrArg (fun L => L u) (hcomp.symm.trans hlin)
+    have h2 := congrArg (fun L => L v) (hcomp.symm.trans hlin)
+    have h3 : B.radius • mfderiv (𝓡∂ 4) 𝓘(ℝ,Euclidean4) Subtype.val x.1 u =
+        B.radius • mfderiv (𝓡∂ 4) 𝓘(ℝ,Euclidean4) Subtype.val x.1 v :=
+      h1.symm.trans ((congrArg (mfderiv _ _ e (ballToBase B x.1)) huv).trans h2)
+    exact ballVal_tangent x.1 (smul_right_injective _ B.positive.ne' h3)
+  have hW : Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) (unitToWidth d hd) x.2) := by
+    have h1 := mfderiv_comp (I := 𝓡∂ 1) (I' := 𝓡∂ 1) (I'' := 𝓘(ℝ)) x.2
+      ((contMDiff_subtypeVal_Icc (n := ∞) (unitToWidth d hd x.2)).mdifferentiableAt (by simp))
+      ((unitToWidth_smooth d hd x.2).mdifferentiableAt (by simp))
+    have h2 := mfderiv_comp (I := 𝓡∂ 1) (I' := 𝓘(ℝ)) (I'' := 𝓘(ℝ)) x.2
+      ((hasDerivAt_id ((x.2 : ℝ))).const_mul (d : ℝ) |>.differentiableAt.mdifferentiableAt)
+      ((contMDiff_subtypeVal_Icc (n := ∞) x.2).mdifferentiableAt (by simp))
+    have hinj_sub : Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : unitInterval → ℝ) x.2) := by
+      have hi := (isImmersionOfComplement_subtypeVal_Icc (n := ∞)).isDiffImmersionAt (by simp) x.2
+      obtain ⟨L,hL⟩ := hi.hasLeftInverse
+      exact Function.LeftInverse.injective (fun v => congrArg (fun f => f v) hL)
+    intro u v huv
+    have hu := congrArg (fun f => f u) (h1.symm.trans h2)
+    have hv := congrArg (fun f => f v) (h1.symm.trans h2)
+    have hsc : mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun r : ℝ => (d : ℝ) * r) (x.2 : ℝ) = (d : ℝ) • ContinuousLinearMap.id ℝ ℝ := by
+      rw [mfderiv_eq_fderiv]; ext; simp [((hasDerivAt_id _).const_mul (d : ℝ)).hasFDerivAt.fderiv]
+    rw [hsc] at hu hv
+    exact hinj_sub (smul_right_injective _ hd.ne' (hu.symm.trans ((congrArg (mfderiv _ _ Subtype.val _) huv).trans hv)))
+  have hcol : Injective (mfderiv nativeModel nativeModel (boundaryCollar U).map
+      (ballToBase B x.1,unitToWidth d hd x.2)) := by
+    cases hp : ballToBase B x.1 with
+    | inl p =>
+      have hi := bottomStrip_split U (p,unitToWidth d hd x.2)
+      obtain ⟨L,hL⟩ := hi.hasLeftInverse
+      have hcomp := mfderiv_comp (I := nativeModel) (I' := nativeModel) (I'' := nativeModel) (p,unitToWidth d hd x.2)
+        ((boundaryCollar_smooth U (Sum.inl p,unitToWidth d hd x.2)).mdifferentiableAt (by simp))
+        (((ContMDiff.inl.prodMap contMDiff_id) (p,unitToWidth d hd x.2)).mdifferentiableAt (by simp))
+      rw [mfderiv_prodMap (hasMFDerivAt_inl.mdifferentiableAt) mdifferentiableAt_id,
+        hasMFDerivAt_inl.mfderiv,mfderiv_id] at hcomp
+      exact Function.LeftInverse.injective (fun v => by
+        have hv : ((boundaryCollar U).map ∘ Prod.map Sum.inl id) = bottomStrip U := rfl
+        rw [hv] at hcomp; change L _ = _; rw [← hcomp]; exact congrArg (fun f => f v) hL)
+    | inr u =>
+      have hi := topStrip_split U (u,unitToWidth d hd x.2)
+      obtain ⟨L,hL⟩ := hi.hasLeftInverse
+      have hcomp := mfderiv_comp (I := nativeModel) (I' := nativeModel) (I'' := nativeModel) (u,unitToWidth d hd x.2)
+        ((boundaryCollar_smooth U (Sum.inr u,unitToWidth d hd x.2)).mdifferentiableAt (by simp))
+        (((ContMDiff.inr.prodMap contMDiff_id) (u,unitToWidth d hd x.2)).mdifferentiableAt (by simp))
+      rw [mfderiv_prodMap (hasMFDerivAt_inr.mdifferentiableAt) mdifferentiableAt_id,
+        hasMFDerivAt_inr.mfderiv,mfderiv_id] at hcomp
+      exact Function.LeftInverse.injective (fun v => by
+        have hv : ((boundaryCollar U).map ∘ Prod.map Sum.inr id) = topStrip U := rfl
+        rw [hv] at hcomp; change L _ = _; rw [← hcomp]; exact congrArg (fun f => f v) hL)
+  have hm := mfderiv_comp (I := triadModel) (I' := nativeModel) (I'' := nativeModel) x
+    ((boundaryCollar_smooth U _).mdifferentiableAt (by simp))
+    (((ballToBase_smooth B).prodMap (unitToWidth_smooth d hd) x).mdifferentiableAt (by simp))
+  rw [mfderiv_prodMap ((ballToBase_smooth B x.1).mdifferentiableAt (by simp))
+    ((unitToWidth_smooth d hd x.2).mdifferentiableAt (by simp))] at hm
+  change Injective (mfderiv triadModel nativeModel ((boundaryCollar U).map ∘
+    Prod.map (ballToBase B) (unitToWidth d hd)) x)
+  rw [hm]
+  exact hcol.comp fun ⟨a₁,a₂⟩ ⟨b₁,b₂⟩ h => Prod.ext (hB (congrArg Prod.fst h)) (hW (congrArg Prod.snd h))
+
+def ballSlab_piece (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    CorneredPiece (ballSlab O i B).carrier := by
+  let e := ballSlabHomeo O i B
+  letI : ChartedSpace Corner5 (ballSlab O i B).carrier := carrierCharts (H := Corner5) e
+  haveI hM : IsManifold triadModel ∞ (ballSlab O i B).carrier := carrier_manifold triadModel e
+  let hD := carrierDiffeomorph triadModel e
+  have hval : (Subtype.val : (ballSlab O i B).carrier → W U) =
+      (fun y : BallCyl => (e y).val) ∘ hD.symm := funext fun x => by
+    obtain ⟨y,rfl⟩ := e.surjective x; change (e y).val = (e (e.symm (e y))).val; rw [e.symm_apply_apply]
+  have hf_sm : ContMDiff triadModel nativeModel ∞ (fun y : BallCyl => (e y).val) :=
+    (boundaryCollar_smooth U).comp ((ballToBase_smooth B).prodMap (unitToWidth_smooth _ (shortDepth_pos O i)))
+  refine ⟨inferInstance,hM,by rw [hval]; exact hf_sm.comp hD.symm.contMDiff,?_⟩
+  intro x u v huv
+  have h1 := mfderiv_comp (I := triadModel) (I' := triadModel) (I'' := nativeModel) x
+    ((hf_sm (hD.symm x)).mdifferentiableAt (by simp)) ((hD.symm.contMDiff x).mdifferentiableAt (by simp))
+  rw [← hval] at h1
+  have hmid := ballSlab_val_tangent O i B (hD.symm x)
+    ((congrArg (fun L => L u) h1).symm.trans (huv.trans (congrArg (fun L => L v) h1)))
+  have hinv := mfderiv_comp (I := triadModel) (I' := triadModel) (I'' := triadModel) x
+    ((hD.contMDiff (hD.symm x)).mdifferentiableAt (by simp)) ((hD.symm.contMDiff x).mdifferentiableAt (by simp))
+  rw [show (hD ∘ hD.symm) = id from funext hD.apply_symm_apply,mfderiv_id] at hinv
+  exact (congrArg (fun L => L u) hinv).trans
+    ((congrArg (mfderiv triadModel triadModel hD (hD.symm x)) hmid).trans (congrArg (fun L => L v) hinv).symm)
+
+def transportCollaredFace {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [ChartedSpace Corner5 X] [IsManifold triadModel ∞ X] (e : X ≃ₜ Y) {A : Set X} {FA : Set Y}
+    (hFA : ∀ x : X, e x ∈ FA ↔ x ∈ A) (C : CollaredFace X A) :
+    letI := carrierCharts (H := Corner5) e; CollaredFace Y FA := by
+  letI := carrierCharts (H := Corner5) e
+  haveI : IsManifold triadModel ∞ Y := carrier_manifold triadModel e
+  let hD := carrierDiffeomorph triadModel e
+  letI := C.charts; haveI : IsManifold (𝓡∂ 4) ∞ A := C.manifold
+  let eF : A ≃ₜ FA :=
+    { toFun := fun a => ⟨e a.val,(hFA a.val).2 a.property⟩
+      invFun := fun b => ⟨e.symm b.val,(hFA (e.symm b.val)).1 (by rw [e.apply_symm_apply]; exact b.property)⟩
+      left_inv := fun a => Subtype.ext (e.symm_apply_apply a.val)
+      right_inv := fun b => Subtype.ext (e.apply_symm_apply b.val)
+      continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+  letI : ChartedSpace (EuclideanHalfSpace 4) FA := carrierCharts (H := EuclideanHalfSpace 4) eF
+  haveI hMF : IsManifold (𝓡∂ 4) ∞ FA := carrier_manifold (𝓡∂ 4) eF
+  let hDF := carrierDiffeomorph (𝓡∂ 4) eF
+  have hsm : ContMDiff (𝓡∂ 4) triadModel ∞ (Subtype.val : FA → Y) := by
+    have hv : (Subtype.val : FA → Y) = hD ∘ Subtype.val ∘ hDF.symm := funext fun b => by
+      obtain ⟨a,rfl⟩ := eF.surjective b; change e a.val = e (eF.symm (eF a)).val; rw [eF.symm_apply_apply]
+    rw [hv]; exact hD.contMDiff.comp (C.smooth.comp hDF.symm.contMDiff)
+  let col : OpenPartialHomeomorph Y (FA × EuclideanHalfSpace 1) :=
+    (e.symm.toOpenPartialHomeomorph.trans C.collar).trans
+      (eF.prodCongr (Homeomorph.refl _)).toOpenPartialHomeomorph
+  have hfwd : ContMDiffOn triadModel triadModel ∞ col col.source :=
+    (hDF.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).contMDiff.comp_contMDiffOn
+      (C.forward_smooth.comp hD.symm.contMDiff.contMDiffOn fun _ hx => hx.1.2)
+  have hinv : ContMDiffOn triadModel triadModel ∞ col.symm col.target :=
+    hD.contMDiff.comp_contMDiffOn (C.inverse_smooth.comp
+      (hDF.prodCongr (Diffeomorph.refl (𝓡∂ 1) _ ∞)).symm.contMDiff.contMDiffOn fun _ hx => hx.2.1)
+  have hzi : ∀ b : FA, (b,CompactTriadInterface.collarZero) ∈ col.target := fun b =>
+    ⟨trivial,C.zero_in (eF.symm b),trivial⟩
+  have hze : ∀ b : FA, col.symm (b,CompactTriadInterface.collarZero) = b.val := fun b => by
+    obtain ⟨a,rfl⟩ := eF.surjective b
+    change e (C.collar.symm (eF.symm (eF a),CompactTriadInterface.collarZero)) = e a.val
+    rw [eF.symm_apply_apply,C.zero_eq]
+  have hfi : ∀ y ∈ col.source, y ∈ FA ↔ (col y).2.val 0 = 0 := fun y hy => by
+    obtain ⟨x,rfl⟩ := e.surjective y
+    have hx : x ∈ C.collar.source := by simpa [col,e] using hy.1.2
+    have hc : (col (e x)).2 = (C.collar x).2 := by
+      change (C.collar (e.symm (e x))).2 = (C.collar x).2; rw [e.symm_apply_apply]
+    rw [hc]; exact (hFA x).trans (C.face_iff x hx)
+  exact ⟨inferInstance,hMF,hsm,collaredFace_tangent_of_collar hsm col hzi hze hfwd,
+    col,hzi,hze,hfi,hfwd,hinv⟩
+
+def ballSlab_lowerCollar (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    letI := (ballSlab_piece O i B).charts
+    CollaredFace (ballSlab O i B).carrier {x | x.val ∈ (ballSlab O i B).lower} :=
+  transportCollaredFace (ballSlabHomeo O i B) (fun x => by
+    change (boundaryCollar U).map (ballToBase B x.1,unitToWidth _ _ x.2) ∈
+      (boundaryCollar U).map '' (B.carrier ×ˢ {collarZero}) ↔ x.2 = 0
+    constructor
+    · rintro ⟨⟨p,a⟩,⟨_,rfl⟩,he⟩
+      have ha : unitToWidth (shortDepth O i) (shortDepth_pos O i) x.2 = collarZero :=
+        congrArg Prod.snd ((boundaryCollar U).embedding.injective he).symm
+      have h0 : (shortDepth O i : ℝ) * (x.2 : ℝ) = 0 := congrArg Subtype.val ha
+      exact Subtype.ext ((mul_eq_zero.1 h0).resolve_left (shortDepth_pos O i).ne')
+    · intro h; refine ⟨(ballToBase B x.1,collarZero),⟨ballToBase_mem B x.1,rfl⟩,?_⟩
+      congr 1; apply Prod.ext rfl; apply Subtype.ext; simp [unitToWidth,h,collarZero]) ballCyl_lowerCollar
+
+def ballSlab_upperCollar (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    letI := (ballSlab_piece O i B).charts
+    CollaredFace (ballSlab O i B).carrier {x | x.val ∈ (ballSlab O i B).upper} :=
+  transportCollaredFace (ballSlabHomeo O i B) (fun x => by
+    change (boundaryCollar U).map (ballToBase B x.1,unitToWidth _ _ x.2) ∈
+      (boundaryCollar U).map '' (B.carrier ×ˢ {shortDepth O i}) ↔ x.2 = 1
+    constructor
+    · rintro ⟨⟨p,a⟩,⟨_,rfl⟩,he⟩
+      have ha : unitToWidth (shortDepth O i) (shortDepth_pos O i) x.2 = shortDepth O i :=
+        congrArg Prod.snd ((boundaryCollar U).embedding.injective he).symm
+      have h1 : (shortDepth O i : ℝ) * (x.2 : ℝ) = (shortDepth O i : ℝ) * 1 := by
+        simpa [unitToWidth] using congrArg Subtype.val ha
+      exact Subtype.ext (mul_left_cancel₀ (shortDepth_pos O i).ne' h1)
+    · intro h; refine ⟨(ballToBase B x.1,shortDepth O i),⟨ballToBase_mem B x.1,rfl⟩,?_⟩
+      congr 1; apply Prod.ext rfl; apply Subtype.ext; simp [unitToWidth,h]) ballCyl_upperCollar
+
+def ballSlab_sideCollar (O : AnchoredOutput seed) (i : ℕ) (B : H2L.CoordinateFootprint (P ⊕ U)) :
+    letI := (ballSlab_piece O i B).charts
+    CollaredFace (ballSlab O i B).carrier {x | x.val ∈ (ballSlab O i B).side} :=
+  transportCollaredFace (ballSlabHomeo O i B) (fun x => by
+    change (boundaryCollar U).map (ballToBase B x.1,unitToWidth _ _ x.2) ∈
+      (boundaryCollar U).map '' (frontier B.carrier ×ˢ Icc collarZero (shortDepth O i)) ↔ ‖x.1.val‖ = 1
+    rw [← ballToBase_frontier_iff B x.1]
+    constructor
+    · rintro ⟨⟨p,a⟩,⟨hp,_⟩,he⟩
+      exact (congrArg Prod.fst ((boundaryCollar U).embedding.injective he)) ▸ hp
+    · intro hf
+      exact ⟨(ballToBase B x.1,unitToWidth (shortDepth O i) (shortDepth_pos O i) x.2),
+        ⟨hf,mul_nonneg (shortDepth_pos O i).le x.2.property.1,
+          mul_le_of_le_one_right (shortDepth_pos O i).le x.2.property.2⟩,rfl⟩) ballCyl_sideCollar
+
+end Poincare4D.H2N

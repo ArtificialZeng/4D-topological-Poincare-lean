@@ -1,0 +1,485 @@
+Poincare4D.B2S.exists_originalCommonCalibratedPatch {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} (A : OriginalCommonBlendCutoffs B) :
+  Nonempty (OriginalCommonCalibratedPatch A)
+Poincare4D.B2S.exists_originalCommonCalibratedBand {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} (X : OneCrossing C) (hclear : closure (Set.range X.gamma) ⊆ originalCancellationRoom D) :
+  ∃ B A, Nonempty (OriginalCommonCalibratedPatch A)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.open_room {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) : IsOpen R.room
+Poincare4D.B2S.OriginalCommonCalibratedPatch.room_eq_swept {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) :
+  R.room = (fun z => commonRegularMove C B.cp z.1 z.2) '' Set.Ioo R.l R.r ×ˢ commonRegularSection C B.cp R.V
+Poincare4D.B2S.OriginalCommonCalibratedPatch.shorter_center_in_room {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) :
+  (fun s => commonRegularMove C B.cp s (X.gamma B.lower.sectionData.τ)) '' Set.Icc A.lo A.hi ⊆ R.room
+Poincare4D.B2S.OriginalCommonCalibratedPatch.section_coordinates {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  ↑(upperNativeChart C).χ.symm (C.flow.π B.cq x) ∈ qProfileSectionPatch B.lower B.upper
+Poincare4D.B2S.OriginalCommonCalibratedPatch.p_positive {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) : 0 < B.pAxial x
+Poincare4D.B2S.OriginalCommonCalibratedPatch.q_above_cutoff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  qProfileCutoff B.upper < B.qAxial x
+Poincare4D.B2S.lower_axis_iff_crossing {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+  {X : OneCrossing C} {B : OriginalCommonRegularTube X} {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ B.domain)
+  (ha : 0 < B.pAxial x) : B.pTransverseZero x ↔ x ∈ Set.range X.gamma
+Poincare4D.B2S.OriginalCommonCalibratedPatch.p_zero_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.pTransverseZero x ↔ x ∈ Set.range X.gamma
+Poincare4D.B2S.OriginalCommonCalibratedPatch.q_zero_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.qTransverseZero x ↔ x ∈ Set.range X.gamma
+Poincare4D.B2S.OriginalCommonCalibratedPatch.coincidence_on_crossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room)
+  (hΓ : x ∈ Set.range X.gamma) (η μ : ℝ) :
+  B.pQuadratic η x = 0 ∧ B.qQuadratic η x = 0 ∧ B.qCalibrated x = B.pAxial x ∧ B.pBranch η μ x = B.qBranch η μ x
+Poincare4D.B2S.OriginalCommonCalibratedPatch.weights_exact {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  A.weightP x = 1 - commonHeightWeight A.lo A.hi (S.f x) ∧ A.weightQ x = commonHeightWeight A.lo A.hi (S.f x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.weights_pos_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  (0 < A.weightP x ↔ S.f x < A.hi) ∧ (0 < A.weightQ x ↔ A.lo < S.f x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.pAxial_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.pAxial C.strip.V x =
+    -(DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) * B.pAxial x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.qCalibrated_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.qCalibrated C.strip.V x =
+    DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (B.qRead x) *
+      (deriv (qHeightProfile B.upper) (B.qAxial x) * B.qAxial x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.weighted_axial_contractions {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  0 ≤
+      A.weightP x *
+        -DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.pAxial C.strip.V x ∧
+    0 ≤
+        A.weightQ x *
+          -DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.qCalibrated C.strip.V x ∧
+      (0 <
+            A.weightP x *
+              -DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.pAxial C.strip.V x ↔
+          S.f x < A.hi) ∧
+        (0 <
+            A.weightQ x *
+              -DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.qCalibrated C.strip.V
+                  x ↔
+          A.lo < S.f x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.pQuadratic_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) (η : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x =
+    lowerQuadRate X B.lower.tail.T η (B.pRead x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.qQuadratic_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) (η : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x =
+    DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (B.qRead x) *
+      (2 * η * ‖UpperTransverse.qPerp ⋯ (upperSectionDirection B.upper) (B.qRead x)‖ ^ 2 +
+        2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ (B.qRead x)‖ ^ 2)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.quadratic_rates_zero_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) {η : ℝ}
+  (hη : 0 < η) :
+  (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x = 0 ↔
+      x ∈ Set.range X.gamma) ∧
+    (DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x = 0 ↔
+      x ∈ Set.range X.gamma)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.weighted_quadratic_rates {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) {η : ℝ}
+  (hη : 0 < η) :
+  0 ≤
+      A.weightP x *
+        DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x ∧
+    0 ≤
+        A.weightQ x *
+          DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x ∧
+      (0 <
+            A.weightP x *
+              DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V
+                x ↔
+          S.f x < A.hi ∧ x ∉ Set.range X.gamma) ∧
+        (0 <
+            A.weightQ x *
+              DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V
+                x ↔
+          A.lo < S.f x ∧ x ∉ Set.range X.gamma)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.weighted_quadratic_sum_pos_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) {η : ℝ}
+  (hη : 0 < η) :
+  0 <
+      A.weightP x *
+          DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x +
+        A.weightQ x *
+          DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x ↔
+    x ∉ Set.range X.gamma
+Poincare4D.B2S.OriginalCommonCalibratedPatch.quadratic_blend_rate {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) (η : ℝ) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel
+      (A.blend (B.pQuadratic η) (B.qQuadratic η)) C.strip.V x =
+    A.weightP x *
+          DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x +
+        A.weightQ x *
+          DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x +
+      deriv (commonHeightWeight A.lo A.hi) (S.f x) * (B.pQuadratic η x - B.qQuadratic η x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.quadratic_blend_zero_on_crossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room)
+  (hΓ : x ∈ Set.range X.gamma) {η : ℝ} (hη : 0 < η) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel
+      (A.blend (B.pQuadratic η) (B.qQuadratic η)) C.strip.V x =
+    0
+Poincare4D.B2S.OriginalCommonCalibratedPatch.axial_blend_rate_on_crossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room)
+  (hΓ : x ∈ Set.range X.gamma) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (A.blend B.pAxial B.qCalibrated)
+      C.strip.V x =
+    A.weightP x * DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.pAxial C.strip.V x +
+      A.weightQ x *
+        DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel B.qCalibrated C.strip.V x
+Poincare4D.B2S.OriginalCommonCalibratedPatch.axial_blend_neg_on_crossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room)
+  (hΓ : x ∈ Set.range X.gamma) :
+  DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (A.blend B.pAxial B.qCalibrated)
+      C.strip.V x <
+    0
+Poincare4D.B2S.OriginalCommonRegularTube.transition_reads {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ B.domain) :
+  B.pRead x ∈ B.pqTransition.source ∧
+    ↑B.pqTransition (B.pRead x) = B.qRead x ∧
+      B.qRead x ∈ B.pqTransition.target ∧ ↑B.pqTransition.symm (B.qRead x) = B.pRead x
+Poincare4D.B2S.OriginalCommonRegularTube.transition_preserves_height {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} (B : OriginalCommonRegularTube X) {x : ↑(Poincare4D.Section10Skeleton.W U)}
+  (hx : x ∈ B.domain) :
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (S.f C.q) (↑B.pqTransition (B.pRead x)) =
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (S.f C.p) (B.pRead x)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.pAxial_sq {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.pAxial x ^ 2 =
+    2 * (S.f x - S.f C.p) + ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ (B.pRead x)‖ ^ 2 -
+      ‖lowerPerp X B.lower.tail.T (B.pRead x)‖ ^ 2
+Poincare4D.B2S.OriginalCommonCalibratedPatch.qCalibrated_sq {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.qCalibrated x ^ 2 =
+    2 * (S.f x - S.f C.p) + ‖UpperTransverse.qPerp ⋯ (upperSectionDirection B.upper) (B.qRead x)‖ ^ 2 -
+      ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ (B.qRead x)‖ ^ 2
+Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_value_rate_bounds {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) {η : ℝ}
+  (hη : 0 < η) :
+  2 * DifferentialGeometry.Topology.ModelField.theta (lowerChart C).r₀ (B.pRead x) * |B.pQuadratic η x| ≤
+      DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.pQuadratic η) C.strip.V x ∧
+    2 * DifferentialGeometry.Topology.ModelField.theta (upperNativeChart C).r₀ (B.qRead x) * |B.qQuadratic η x| ≤
+      DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel (B.qQuadratic η) C.strip.V x
+Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_one_values {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.pQuadratic 1 x = B.pAxial x ^ 2 - 2 * (S.f x - S.f C.p) ∧
+    B.qQuadratic 1 x = B.qCalibrated x ^ 2 - 2 * (S.f x - S.f C.p)
+Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_one_compare_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  B.pQuadratic 1 x ≤ B.qQuadratic 1 x ↔ B.pAxial x ≤ B.qCalibrated x
+Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_one_axial_error_bounds {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B}
+  (R : OriginalCommonCalibratedPatch A) {x : ↑(Poincare4D.Section10Skeleton.W U)} (hx : x ∈ R.room) :
+  |B.pAxial x - √(2 * (S.f x - S.f C.p))| ≤ |B.pQuadratic 1 x| / √(2 * (B.cp - S.f C.p)) ∧
+    |B.qCalibrated x - √(2 * (S.f x - S.f C.p))| ≤ |B.qQuadratic 1 x| / √(2 * (B.cp - S.f C.p))
+def Poincare4D.B2S.commonCalibratedGood : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    {B : OriginalCommonRegularTube X} →
+                      OriginalCommonBlendCutoffs B → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} {B} A =>
+  A.O ∩
+    (B.domain ∩
+      (qProfileDomain B.upper ∩
+        (C.flow.π B.cq ⁻¹' ↑(upperNativeChart C).χ '' qProfileSectionPatch B.lower B.upper ∩
+          (B.pAxial ⁻¹' Set.Ioi 0 ∩ B.qAxial ⁻¹' Set.Ioi (qProfileCutoff B.upper)))))
+def Poincare4D.B2S.calibratedSubTube : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} →
+                    OriginalCommonRegularTube X →
+                      ℝ → ℝ → Set ↑(Poincare4D.Section10Skeleton.W U) → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B l r V =>
+  B.domain ∩ (S.f ⁻¹' Set.Ioo l r ∩ C.flow.π B.cp ⁻¹' V)
+structure Poincare4D.B2S.OriginalCommonCalibratedPatch {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C} {B : OriginalCommonRegularTube X} (A : OriginalCommonBlendCutoffs B) : Type
+number of parameters: 12
+fields:
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.l : ℝ
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.r : ℝ
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.order : B.cp ≤ self.l ∧ self.l < A.lo ∧ A.hi < self.r ∧ self.r ≤ B.cq
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.V : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.open_V : IsOpen self.V
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.V_subset : self.V ⊆ B.V
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.anchor_mem : X.gamma B.lower.sectionData.τ ∈ self.V
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.compact_V : IsCompact (closure self.V)
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.admitted : calibratedSubTube B self.l self.r self.V ⊆
+      commonCalibratedGood A
+constructor:
+  Poincare4D.B2S.OriginalCommonCalibratedPatch.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S}
+    {X : OneCrossing C} {B : OriginalCommonRegularTube X} {A : OriginalCommonBlendCutoffs B} (l r : ℝ)
+    (order : B.cp ≤ l ∧ l < A.lo ∧ A.hi < r ∧ r ≤ B.cq) (V : Set ↑(Poincare4D.Section10Skeleton.W U))
+    (open_V : IsOpen V) (V_subset : V ⊆ B.V) (anchor_mem : X.gamma B.lower.sectionData.τ ∈ V)
+    (compact_V : IsCompact (closure V)) (admitted : calibratedSubTube B l r V ⊆ commonCalibratedGood A) :
+    OriginalCommonCalibratedPatch A
+def Poincare4D.B2S.OriginalCommonRegularTube.pAxial : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B =>
+  lowerArc X B.lower.tail.T ∘ B.pRead
+def Poincare4D.B2S.OriginalCommonRegularTube.qAxial : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B =>
+  UpperTransverse.qArc ⋯ (upperSectionDirection B.upper) ∘ B.qRead
+@[reducible] def Poincare4D.B2S.OriginalCommonRegularTube.qCalibrated : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B =>
+  qHeightCoordinate B.upper
+@[reducible] def Poincare4D.B2S.OriginalCommonRegularTube.pQuadratic : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ℝ → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B η =>
+  lowerTubePotential X B.lower.sectionData B.lower.tail η
+@[reducible] def Poincare4D.B2S.OriginalCommonRegularTube.qQuadratic : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ℝ → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B η =>
+  upperTransversePotential B.upper η
+def Poincare4D.B2S.OriginalCommonRegularTube.pBranch : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ℝ → ℝ → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B η μ x =>
+  B.pQuadratic η x + μ * B.pAxial x
+def Poincare4D.B2S.OriginalCommonRegularTube.qBranch : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → ℝ → ℝ → ↑(Poincare4D.Section10Skeleton.W U) → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B η μ x =>
+  qProfilePotential B.upper η μ x
+def Poincare4D.B2S.OriginalCommonRegularTube.pqTransition : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {Z : Poincare4D.Section10Skeleton.RelTriad U} →
+            {D : BoundaryData Z} →
+              {S : MorseState D} →
+                {C : NativePair S} →
+                  {X : OneCrossing C} → OriginalCommonRegularTube X → OpenPartialHomeomorph (Fin 5 → ℝ) (Fin 5 → ℝ) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {Z} {D} {S} {C} {X} B =>
+  B.lower.chart.symm.trans B.upper.chart
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.NativePair B2SData
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OneCrossing B2SStatements
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonRegularTube B2SCommonRegularTarget
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.commonRegularMove B2SCommonRegularTarget
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.project_move B2SCommonRegularTarget
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.projection_smooth B2SCommonRegularRead
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonRegularTube.both_reads_field B2SCommonRegularField
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs B2SCommonRegularCutoff
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs.weightP B2SCommonRegularCutoff
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs.weightQ B2SCommonRegularCutoff
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.OriginalCommonBlendCutoffs.blend_rate B2SCommonRegularBlend
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.exists_originalCommonRegularBand B2SCommonRegularBlend
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.qProfileSectionPatch B2SProfileSectionBounds
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.upperCut_in_qProfileSectionPatch B2SProfileSectionBounds
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.qHeightCoordinate_eq_lowerArc B2SProfileCalibration
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.qProfile_tube_axis B2SProfileCalibration
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.qHeightCoordinate_field B2SOriginalUpperProfile
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.lowerExtended_pArc_on_crossing B2SProfileLowerAxis
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.lowerArc_model_deriv B2SLowerPotential
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.lowerQuad_rate_pos B2SLowerPotential
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.upperTube_axial_iff_crossing B2SProfileUpperPotential
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.upperTube_potential_field_zero_iff_crossing B2SProfileUpperPotential
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.upperNativeChart B2SOriginalUpperModelLift
+COMMON_CALIBRATED_IMPORT Poincare4D.B2S.lowerChart B2SLowerPotentialTarget
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.exists_originalCommonCalibratedPatch 5
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.exists_originalCommonCalibratedBand 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.section_coordinates 1
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.lower_axis_iff_crossing 3
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.coincidence_on_crossing 1
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.pAxial_rate 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.qCalibrated_rate 1
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.quadratic_rates_zero_iff 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.weighted_quadratic_sum_pos_iff 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.quadratic_blend_rate 1
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.axial_blend_rate_on_crossing 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonRegularTube.transition_reads 3
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_value_rate_bounds 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_one_compare_iff 2
+COMMON_CALIBRATED_DEPENDENCIES Poincare4D.B2S.OriginalCommonCalibratedPatch.branch_one_axial_error_bounds 3
+COMMON_CALIBRATED_OWNED B2SCommonCalibratedRoom 51
+COMMON_CALIBRATED_OWNED B2SCommonCalibratedAxis 18
+COMMON_CALIBRATED_OWNED B2SCommonCalibratedRates 23
+COMMON_CALIBRATED_OWNED B2SCommonCalibratedComparison 15
+COMMON_CALIBRATED_EXACT_TYPES_AND_BINDINGS_PASS
+COMMON_CALIBRATED_AUDIT_PASS owned=107 closure=62062 axioms=[Quot.sound, Classical.choice, propext]

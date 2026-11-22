@@ -1,0 +1,68 @@
+fun {T U} {B} {s} =>
+  B7A.eventually_rimChart_branch_bounds_of_range_subset : ∀ {T U : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1}
+  (C : SeamCollar B s) (f : C(↑(Stage U 0), ↑(Stage T 1))),
+  range ⇑f ⊆ Row4Design.branchSet T 0 (B7A.seamRootPort s) →
+    ∀ (x : ↑(Stage U 0)),
+      f x = C.Γ (0, ↑s.delta) →
+        ∀ᶠ (y : ↑(Stage U 0)) in 𝓝 x,
+          f y ∈ (rimChart C 0 0).source ∧
+            0 ≤ (↑(↑(rimChart C 0 0) (f y))).ofLp 0 ∧ (↑(↑(rimChart C 0 0) (f y))).ofLp 2 ≤ 0
+fun {T U} {B} {s} =>
+  B7A.not_injective_mfderiv_at_real_rim_of_range_subset : ∀ {T U : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1}
+  (C : SeamCollar B s) (S : SmoothStage U 0) (P : SmoothStage T 1),
+  rimChart C 0 0 ∈ ChartedSpace.atlas →
+    ∀ (f : C(↑(Stage U 0), ↑(Stage T 1))),
+      range ⇑f ⊆ Row4Design.branchSet T 0 (B7A.seamRootPort s) →
+        ∀ (x : ↑(Stage U 0)),
+          f x = C.Γ (0, ↑s.delta) → ContMDiffAt (𝓡∂ 4) (𝓡∂ 4) ∞ (⇑f) x → ¬Function.Injective ⇑(mfderiv% ⇑f x)
+fun {T U} {B} {s} =>
+  B7A.not_smoothEmbedding4_of_exact_branch_range : ∀ {T U : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1}
+  (C : SeamCollar B s) (S : SmoothStage U 0) (P : SmoothStage T 1),
+  rimChart C 0 0 ∈ ChartedSpace.atlas →
+    ∀ (f : C(↑(Stage U 0), ↑(Stage T 1))),
+      range ⇑f = Row4Design.branchSet T 0 (B7A.seamRootPort s) → ¬SmoothEmbedding4 ⇑f
+fun {T} {B} =>
+  B7A.rimChart_mem_canonical_stage_atlas : ∀ {T : LevelTree} {B : StageBase T 1}
+  (C : (t : SeamIndex T 1) → SeamCollar B t) (s : SeamIndex T 1), rimChart (C s) 0 0 ∈ ChartedSpace.atlas
+fun {T} {B} =>
+  B7A.not_nonempty_subTower_of_canonical_stage : ∀ {T : LevelTree} {B : StageBase T 1}
+  (C : (t : SeamIndex T 1) → SeamCollar B t) (s : SeamIndex T 1) (G : GeometricTower T 1),
+  (G.smoothStage = smoothStageOf B fun t => SSRimRounding.roundedSeam (C t)) →
+    ¬Nonempty (Row4Design.SubTower G (B7A.seamRootPort s))
+B7A.unaryCanonicalStage : SmoothStage unaryTree 1
+fun {U} =>
+  B7A.unary_not_smoothEmbedding4_of_exact_branch_range : ∀ {U : LevelTree} (S : SmoothStage U 0)
+  (f : C(↑(Stage U 0), ↑(Stage unaryTree 1))),
+  range ⇑f = Row4Design.branchSet unaryTree 0 (B7A.seamRootPort unarySeam) → ¬SmoothEmbedding4 ⇑f
+B7A.unary_into_not_smoothEmbedding4 : have S := ⋯.some;
+¬SmoothEmbedding4 ⇑(B7A.into unaryTree (B7A.seamRootPort unarySeam) 0)
+@Row4Design.SubTower.range_eq : ∀ {Q : LevelTree} {m : ℕ} {G : GeometricTower Q (m + 1)}
+  {a : FiniteBranchingPlumbingTower.PortIndex Q 0} (self : Row4Design.SubTower G a),
+  range ⇑self.into = Row4Design.branchSet Q m a
+@Row4Design.SubTower.smooth : ∀ {Q : LevelTree} {m : ℕ} {G : GeometricTower Q (m + 1)}
+  {a : FiniteBranchingPlumbingTower.PortIndex Q 0} (self : Row4Design.SubTower G a), SmoothEmbedding4 ⇑self.into
+Row4Design.theorem42Strong_of : Row4Design.theorem41Strong →
+  Row4Design.subTowerTarget → Row4Design.graftTarget → Row4Design.graftPi1Target → Row4Design.theorem42Strong
+Row4Design.theorem44Strong_of : Row4Design.theorem43Strong →
+  Row4Design.subTowerTarget → Row4Design.graftTarget → Row4Design.addendumSevenTarget → Row4Design.theorem44Strong
+_private.B7ACanonicalRange.0.Poincare4D.B7A._aux_B7ACanonicalRange___macroRules__private_B7ACanonicalRange_0_Poincare4D_B7A_termE_1: []
+Poincare4D.B7A.rimChart_mem_canonical_stage_atlas: [propext, Classical.choice, Quot.sound]
+_private.B7ACanonicalRange.0.Poincare4D.B7A.termE: []
+_private.B7ACanonicalRange.0.Poincare4D.B7A._aux_B7ACanonicalRange___unexpand_EuclideanSpace_1: []
+_private.B7ACanonicalRange.0.Poincare4D.B7A._aux_B7ACanonicalRange___unexpand_Set_ofPred_1: []
+Poincare4D.B7A.eventually_rimChart_branch_bounds_of_range_subset: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.not_smoothEmbedding4_of_exact_branch_range: [propext, Classical.choice, Quot.sound]
+_private.B7ACanonicalRange.0.Poincare4D.B7A.termH: []
+Poincare4D.B7A.not_nonempty_subTower_of_canonical_stage: [propext, Classical.choice, Quot.sound]
+_private.B7ACanonicalRange.0.Poincare4D.B7A._aux_B7ACanonicalRange___macroRules__private_B7ACanonicalRange_0_Poincare4D_B7A_termH_1: []
+Poincare4D.B7A.not_injective_mfderiv_at_real_rim_of_range_subset: [propext, Classical.choice, Quot.sound]
+_private.B7ACanonicalUnary.0.Poincare4D.B7A.unaryStageBaseWithCollars: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unary_not_smoothEmbedding4_of_exact_branch_range: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unaryCanonicalStage: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unary_into_not_smoothEmbedding4: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unaryCanonicalStage._proof_1: [propext, Classical.choice, Quot.sound]
+Poincare4D.Row4Design.theorem42Strong_of: direct tower and pin projections, no direct SubTower.smooth projection
+Poincare4D.Row4Design.theorem44Strong_of: direct tower and pin projections, no direct SubTower.smooth projection
+B7A_CANONICAL_RANGE_AUDIT_PASS owned=16 targets=7
+
+exit=0 killed=None peak_rss_kb=0 secs=33 run=006-AuditB7ACanonicalRange

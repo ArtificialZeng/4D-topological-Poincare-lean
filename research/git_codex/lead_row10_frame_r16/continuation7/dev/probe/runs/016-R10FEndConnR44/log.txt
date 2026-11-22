@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:80:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+m0 : ℝ := max r₁ ‖↑(γ 0).2‖
+hm0 : m0 < normalRadius
+target : ℝ := (m0 + normalRadius) / 2
+hr1_le : r₁ ≤ m0
+a✝ : (m0 + normalRadius) / 2 ≤ r₁
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:83:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+m0 : ℝ := max r₁ ‖↑(γ 0).2‖
+hm0 : m0 < normalRadius
+target : ℝ := (m0 + normalRadius) / 2
+ht_gt_r1 : r₁ < target
+h0_le : ‖↑(γ 0).2‖ ≤ m0
+a✝ : (m0 + normalRadius) / 2 < ‖↑(γ 0).2‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:85:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+m0 : ℝ := max r₁ ‖↑(γ 0).2‖
+hm0 : m0 < normalRadius
+target : ℝ := (m0 + normalRadius) / 2
+ht_gt_r1 : r₁ < target
+ht_ge_0 : ‖↑(γ 0).2‖ ≤ target
+a✝ : normalRadius ≤ (m0 + normalRadius) / 2
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4875696 secs=13 run=016-R10FEndConnR44

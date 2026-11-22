@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:155:21: error: invalid `▸` notation, expected result type of cast is 
+  C p ∈ A
+however, the equality 
+  hz
+of type 
+  p.2 = 0
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:163:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompactlyCoherentSpace ↑Aᶜ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:173:36: error: invalid `▸` notation, expected result type of cast is 
+  C p ∈ A
+however, the equality 
+  hz
+of type 
+  p.2 = 0
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont3/dev/probe/A9XCoreParam3.lean:161:50: error: unsolved goals
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+r : ℝ
+hr : 0 < r
+D : C(↑(closedBall 0 r), X)
+C : C(↑(sphere 0 r) × ↑unitInterval, X)
+hb : ∀ (z : ↑(sphere 0 r)), D ⟨↑z, ⋯⟩ = C (z, 1)
+A : Set X
+hD : ∀ (z : ↑(closedBall 0 r)), D z ∉ A
+hC : ∀ (p : ↑(sphere 0 r) × ↑unitInterval), 0 < ↑p.2 → C p ∉ A
+inst✝ : T2Space X
+h₀ : ∀ (z : ↑(sphere 0 r)), C (z, 0) ∈ A
+F : C(ℂ, ↑Aᶜ) := ⋯
+⊢ CompactlyCoherentSpace ↑Aᶜ
+
+exit=1 killed=None peak_rss_kb=4391456 secs=5 run=020-A9XCoreParam3

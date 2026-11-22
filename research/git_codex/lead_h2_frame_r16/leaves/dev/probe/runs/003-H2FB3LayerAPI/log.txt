@@ -1,0 +1,19 @@
+IsClosedMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
+  (hcl : IsClosedMap f) (hcont : Continuous f) (hsurj : Surjective f) : IsQuotientMap f
+Continuous.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) : IsClosedMap f
+Set.image_injective.{u, v} {α : Type u} {β : Type v} {f : α → β} : Injective (image f) ↔ Injective f
+Set.Subset.antisymm.{u} {α : Type u} {a b : Set α} (h₁ : a ⊆ b) (h₂ : b ⊆ a) : a = b
+Set.image_subset_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {t : Set β} {f : α → β} :
+  f '' s ⊆ t ↔ s ⊆ f ⁻¹' t
+Continuous.sumElim.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Z} {g : Y → Z} (hf : Continuous f) (hg : Continuous g) : Continuous (Sum.elim f g)
+Topology.IsEmbedding.toHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : IsEmbedding f) : X ≃ₜ ↑(range f)
+DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers.{uA, uL, uR, uT} {A : Type uA} {L : Type uL} {R : Type uR}
+  {T : Type uT} [TopologicalSpace L] [TopologicalSpace R] [TopologicalSpace T] (l : A → L) (r : A → R) (F : L ⊕ R → T)
+  (hF : IsQuotientMap F) (hleft : Injective fun x => F (Sum.inl x)) (hright : Injective fun y => F (Sum.inr y))
+  (hcross : ∀ (x : L) (y : R), F (Sum.inl x) = F (Sum.inr y) ↔ ∃ z, l z = x ∧ r z = y) : AdjunctionSpace l r ≃ₜ T
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FB3LayerAPI.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.H2F.HuntR3.layer_cell_intersects_old_only_at_foot`
+
+exit=1 killed=None peak_rss_kb=4777072 secs=20 run=003-H2FB3LayerAPI

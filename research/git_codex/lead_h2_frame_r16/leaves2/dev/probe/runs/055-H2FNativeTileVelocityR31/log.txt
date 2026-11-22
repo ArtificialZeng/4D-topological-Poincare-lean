@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FNativeTileVelocityR31.lean:53:78: error: Application type mismatch: The argument
+  ContinuousLinearMap.contDiff N
+has type
+  ContDiff ℝ ?m.530 ⇑N
+of sort `Prop` but is expected to have type
+  Type ?u.207
+of sort `Type (?u.207 + 1)` in the application
+  @ContDiff.norm_sq (ContinuousLinearMap.contDiff N)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FNativeTileVelocityR31.lean:54:78: error: Application type mismatch: The argument
+  ContinuousLinearMap.contDiff P
+has type
+  ContDiff ℝ ?m.584 ⇑P
+of sort `Prop` but is expected to have type
+  Type ?u.235
+of sort `Type (?u.235 + 1)` in the application
+  @ContDiff.norm_sq (ContinuousLinearMap.contDiff P)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FNativeTileVelocityR31.lean:35:93: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+p : ↑(Crit S)
+y : Fin 5 → ℝ
+speed : ℝ
+c : MorseNormalChart fiveModel S.f ↑p := S.chart ↑p ⋯ ⋯
+hy : y ∈ (S.chart ↑p ⋯ ⋯).χ.source
+hr : ‖y‖ < (S.chart ↑p ⋯ ⋯).r₀
+hb : y ∈ Metric.ball 0 c.R'
+hy' : ↑c.χ y ∈ ↑c.χ '' Metric.ball 0 c.R'
+hχ0 : ContMDiffAt fiveModel 𝓘(ℝ, Fin 5 → ℝ) ∞ (↑c.χ.symm) (↑c.χ y)
+hχ : MDiffAt ↑c.χ.symm (↑c.χ y)
+hF : ContDiff ℝ ∞ (nativeProductRadiusSqR31 ⋯)
+⊢ (mfderiv% (nativeTileInvariantR31 p) (↑(S.chart ↑p ⋯ ⋯).χ y)) (speed • S.V (↑(S.chart ↑p ⋯ ⋯).χ y)) = 0
+
+exit=1 killed=None peak_rss_kb=4855440 secs=71 run=055-H2FNativeTileVelocityR31

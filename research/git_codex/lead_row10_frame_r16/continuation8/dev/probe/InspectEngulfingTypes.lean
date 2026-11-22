@@ -1,0 +1,17 @@
+import DifferentialGeometry.Topology.Engulfing.NewmanTheorem
+import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing
+import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+import Poincare4D.FiniteKinkCoreGraph
+import Poincare4D.FiniteKinkCoreTower
+
+#check @DifferentialGeometry.Topology.Engulfing.relative_newman_at
+#check @DifferentialGeometry.Topology.Engulfing.exists_protected_chart_polyhedron_engulfing
+#check @DifferentialGeometry.Topology.Engulfing.exists_protected_engulfing_of_complement
+#check @DifferentialGeometry.Topology.Engulfing.exists_engulfing_of_finite_steps_supported
+#check @DifferentialGeometry.Topology.Engulfing.SimplexSplit.exists_simplex_engulfing_in_partial_chart
+#check @Poincare4D.FiniteKinkCoreGraph.strongDeformationRetractGraph
+#check @Poincare4D.FiniteKinkCoreGraph.graphSet
+#check @Poincare4D.FiniteKinkCoreTower.strongDeformationRetractTerminal

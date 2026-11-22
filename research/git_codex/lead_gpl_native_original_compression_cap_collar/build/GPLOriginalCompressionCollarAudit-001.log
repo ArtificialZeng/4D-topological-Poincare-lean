@@ -1,0 +1,31 @@
+COLLAR_MODULE GPLOriginalInwardTorusStrip OWNED 26
+COLLAR_MODULE GPLOriginalCapInwardCollar OWNED 37
+COLLAR_MODULE GPLOriginalCollaredCompression OWNED 26
+COLLAR_MODULE GPLCollaredTubeExtension OWNED 6
+COLLAR_USES Poincare4D.Thm51Rows34.row3InwardStrip_embedding [Poincare4D.Thm51Rows34.row3InwardStripMap,
+ Poincare4D.Thm51Rows34.spine_pullback,
+ Poincare4D.Thm51Rows34.R2.r2_spines_eq,
+ Poincare4D.ThreeStageMeridian.local_not_core,
+ Poincare4D.KinkyPlumbing.closedPlumbingHomeomorph]
+COLLAR_USES Poincare4D.Thm51Rows34.row3CollaredCompressionHomotopy [Poincare4D.Thm51Rows34.row3CollaredCompression,
+ Poincare4D.Thm51Rows34.row3CapCollarTrack,
+ Poincare4D.Thm51Rows34.capInwardCollar_fixed_rim,
+ Poincare4D.Thm51Rows34.row3InwardCapRead_boundary,
+ Poincare4D.Thm51Rows34.row3InwardStrip_torus_read,
+ Poincare4D.Thm51Rows34.TorusCompression.cap_boundary,
+ Poincare4D.Thm51Rows34.compressionSphere_side,
+ Poincare4D.Thm51Rows34.compressionSphere_cap,
+ ContinuousMap.liftClosedCover]
+COLLAR_USES Poincare4D.Thm51Rows34.row3CollaredRounded_from_compression [Poincare4D.Thm51Rows34.row3Collared_from_compression,
+ Poincare4D.Thm51Rows34.row3CollaredCompressionHomotopy,
+ Poincare4D.Thm51Rows34.compressionRoundedHomotopy,
+ ContinuousMap.Homotopic.trans]
+COLLAR_USES Poincare4D.Thm51Rows34.row3CollaredNormalTube_of_extension [Poincare4D.Thm51Rows34.row3Tube_offset_source,
+ Poincare4D.Thm51Rows34.row3CollaredCompression_rounding_read,
+ Poincare4D.Thm51Rows34.capInwardCollar_terminal_read,
+ Poincare4D.Thm51Rows34.row3InwardStrip_torus_read]
+COLLAR_STD3 Poincare4D.Thm51Rows34.row3InwardStrip_embedding [propext, Classical.choice, Quot.sound]
+COLLAR_STD3 Poincare4D.Thm51Rows34.row3CollaredCompressionHomotopy [propext, Classical.choice, Quot.sound]
+COLLAR_STD3 Poincare4D.Thm51Rows34.row3CollaredRounded_from_compression [propext, Classical.choice, Quot.sound]
+COLLAR_STD3 Poincare4D.Thm51Rows34.row3CollaredNormalTube_of_extension [propext, Classical.choice, Quot.sound]
+GPL_ORIGINAL_COMPRESSION_COLLAR_PASS OWNED 95 CLOSURE 81859 AXIOMS [propext, Quot.sound, Classical.choice]

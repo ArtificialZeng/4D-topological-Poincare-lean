@@ -1,0 +1,85 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P14b_SignedSite.lean:79:44: error: Application type mismatch: The argument
+  MapsTo.mono hf₀Nat (ball_subset_ball (LT.lt.le hr3))
+has type
+  interiorStratum U ⊆ ?m.1237 → MapsTo f₀ (ball 0 r₂) ?m.1237
+but is expected to have type
+  MapsTo f₀ (ball 0 r₂) (interiorStratum U)
+in the application
+  DGP.smooth_disk_by_finite_charts f₀ hf₀Cont (isCompact_closedBall 0 r₁) isOpen_ball (closedBall_subset_ball hr2)
+    (ball_subset_ball (LT.lt.le (LT.lt.trans hr3 hr3lt))) (MapsTo.mono hf₀Nat (ball_subset_ball (LT.lt.le hr3)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P14b_SignedSite.lean:104:55: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P14b_SignedSite.lean:189:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv[closedBall 0 1] ?m.4430 (e.symm x)
+in the target expression
+  DGP.DiskRank g₂ (e.symm x)
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X O_rad : Set ↑(W U)
+N : NeatFrontier U X
+mode : Mode
+Q : InteriorDiskRequest B X N mode
+hOradOpen : IsOpen[instTopologicalSpaceSubtype] O_rad
+hShellOrad : ∀ (z : Disk 2), Q.r < ‖z‖ → ‖z‖ ≤ 1 → Q.seed z ∈ O_rad
+m : ℕ
+other : Fin m → ℂ → ↑(W U)
+hOther : ∀ (j : Fin m), ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ (other j) (closedBall 0 1)
+e : ℂ ≃ₗᵢ[ℝ] Disk 2 := Complex.orthonormalBasisOneI.repr
+f₀ : ℂ → ↑(W U) := Q.seed ∘ ⇑e
+r₁ : ℝ := (Q.r + 1) / 2
+r₂ : ℝ := (r₁ + 1) / 2
+r₃ : ℝ := (r₂ + 1) / 2
+hr1 : Q.r < r₁
+hr2 : r₁ < r₂
+hr3 : r₂ < r₃
+hr3lt : r₃ < 1
+V_core : Set ↑(W U) := B ∩ interiorStratum U ∩ coreSide X mode
+hVcoreOpen : IsOpen[instTopologicalSpaceSubtype] V_core
+Q_graph : Set (ℂ × ↑(W U)) := univ ×ˢ V_core ∩ ((closedBall 0 r₁)ᶜ ×ˢ O_rad ∪ ball 0 r₂ ×ˢ univ)
+hQgraphOpen : IsOpen[instTopologicalSpaceProd] Q_graph
+hQgraphInit : ∀ z ∈ ball 0 1, (z, f₀ z) ∈ Q_graph
+hf₀Cont : ContinuousOn f₀ (closedBall 0 1)
+hf₀Nat : MapsTo f₀ (ball 0 r₃) (interiorStratum U)
+hf₀Init : ∀ z ∈ closedBall 0 1, z ∉ closedBall 0 r₁ → DGP.SmoothAtDisk f₀ z
+g₁ : ℂ → ↑(W U)
+hg₁Smooth : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ g₁ (closedBall 0 1)
+M₁ : DGP.DiskMotion Q_graph (ball 0 r₂)ᶜ f₀ g₁
+hg₁Graph : ∀ z ∈ ball 0 1, (z, g₁ z) ∈ Q_graph
+hg₁Fix : EqOn g₁ f₀ (closedBall 0 1 ∩ (ball 0 r₂)ᶜ)
+hg₁Nat : MapsTo g₁ (ball 0 r₃) (interiorStratum U)
+g₂ : ℂ → ↑(W U)
+hg₂Smooth : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ g₂ (closedBall 0 1)
+M₂ : DGP.DiskMotion Q_graph (ball 0 r₃)ᶜ g₁ g₂
+hg₂Rank : ∀ x ∈ closedBall 0 1, x ∈ closedBall 0 r₂ ∨ DGP.DiskRank g₁ x → DGP.DiskRank g₂ x
+hg₂Inj :
+  ∀ x ∈ closedBall 0 1,
+    ∀ y ∈ closedBall 0 1, x ≠ y → g₁ x ≠ g₁ y ∨ x ∈ closedBall 0 r₂ ∨ y ∈ closedBall 0 r₂ → g₂ x ≠ g₂ y
+hg₂Other :
+  ∀ (i : Fin m), ∀ x ∈ closedBall 0 1, ∀ y ∈ closedBall 0 1, g₁ x ≠ other i y ∨ x ∈ closedBall 0 r₂ → g₂ x ≠ other i y
+hg₂Graph : ∀ z ∈ ball 0 1, (z, g₂ z) ∈ Q_graph
+hg₂Fix : ∀ z ∈ closedBall 0 1, r₃ ≤ ‖z‖ → g₂ z = f₀ z
+f_full : Disk 2 → ↑(W U) := fun z => if ‖z‖ < 1 then g₂ (e.symm z) else Q.seed z
+hfEqIn : ∀ z ∈ closedBall 0 1, f_full z = g₂ (e.symm z)
+hfEqShell : ∀ (z : Disk 2), r₃ < ‖z‖ → f_full z = Q.seed z
+hfSmooth : ContMDiff 𝓘(ℝ, Disk 2) nativeModel ∞ f_full
+hfInj : InjOn f_full (closedBall 0 1)
+x : Disk 2
+hx : x ∈ closedBall 0 1
+hx3 : ¬r₃ < ‖x‖
+hxB : x ∈ ball 0 1
+hxC : e.symm x ∈ closedBall 0 1
+hRank2 : DGP.DiskRank g₂ (e.symm x)
+hEv : f_full =ᶠ[𝓝 x] g₂ ∘ ⇑e.symm
+hN : closedBall 0 1 ∈ 𝓝 (e.symm x)
+⊢ Injective ⇑(mfderiv% (g₂ ∘ ⇑e.symm) x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P14b_SignedSite.lean:206:42: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵d̵i̵f̵f̵S̲e̲t̲.̲m̲e̲m̲_̲s̲d̲i̲f̲f̲
+
+exit=1 killed=None peak_rss_kb=4449360 secs=21 run=065-P14b_SignedSite

@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i3_chain_r16_agy/dev/probe/I3AMarkedStripGerm.lean:114:53: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+s : Side
+p q : ↑(W U)
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+L A : Path p q
+T : PreparedTipPair R m b N s L A
+D : EmbeddedLowerMiddle T
+E : FullLowerEmbedding D
+K : FullUpperEmbedding T
+S : OriginalMarkedNormalField E K
+F : ProductFlowStrip S
+hU : UniqueMDiff[radialDomain F.w₀]
+u : Circle × ℝ
+hu : u ∈ radialDomain F.w₀
+h1 :
+  mfderiv[radialDomain F.w₀] (capInProduct ∘ F.lift) u =
+    mfderiv% capInProduct (F.lift u) ∘SL mfderiv[radialDomain F.w₀] F.lift u
+he : EqOn (capInProduct ∘ F.lift) F.flow (radialDomain F.w₀)
+⊢ ↑(tangentSpaceCast productModel (F.flow u) ((capInProduct ∘ F.lift) u)) ∘SL mfderiv% F.flow u = mfderiv% F.flow u
+
+exit=1 killed=None peak_rss_kb=4383776 secs=61 run=038-I3AMarkedStripGerm

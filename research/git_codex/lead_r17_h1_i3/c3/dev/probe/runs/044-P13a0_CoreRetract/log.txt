@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:44:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Mode), trace x X r.tail ⊆ coreSideClosed X x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+⊢ trace M.mode X r.tail ⊆ coreSideClosed X M.mode
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:64:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Mode), IsClosed[instTopologicalSpaceSubtype] (trace x X r.tail)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hFX : frontier X ⊆ B
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+left✝ : frontier r.tail ⊆ trace M.mode X r.tail
+H : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hH0 : ∀ (x : ↑(trace M.mode X r.tail)), H (0, x) = x
+hH1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H (1, x)) ∈ frontier r.tail
+hFix : ∀ (t : ↑unitInterval) (x : ↑(trace M.mode X r.tail)), ↑x ∈ frontier r.tail → H (t, x) = x
+hBand : trace M.mode X r.tail ⊆ B ∧ frontier r.tail ⊆ B
+⊢ IsClosed[instTopologicalSpaceSubtype] (trace M.mode X r.tail)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:69:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Mode), coreSideClosed X x = coreSideClosed r.tail x ∪ trace x X r.tail
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hFX : frontier X ⊆ B
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+left✝ : frontier r.tail ⊆ trace M.mode X r.tail
+H : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hH0 : ∀ (x : ↑(trace M.mode X r.tail)), H (0, x) = x
+hH1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H (1, x)) ∈ frontier r.tail
+hFix : ∀ (t : ↑unitInterval) (x : ↑(trace M.mode X r.tail)), ↑x ∈ frontier r.tail → H (t, x) = x
+hBand : trace M.mode X r.tail ⊆ B ∧ frontier r.tail ⊆ B
+hTCl : IsClosed[instTopologicalSpaceSubtype] (trace M.mode X r.tail)
+hCCl : IsClosed[instTopologicalSpaceSubtype] (coreSideClosed r.tail M.mode)
+⊢ coreSideClosed X M.mode = coreSideClosed r.tail M.mode ∪ trace M.mode X r.tail
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:94:6: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x_1 : Mode), x ∈ frontier r.tail
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hFX : frontier X ⊆ B
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+left✝ : frontier r.tail ⊆ trace M.mode X r.tail
+H : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hH0 : ∀ (x : ↑(trace M.mode X r.tail)), H (0, x) = x
+hH1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H (1, x)) ∈ frontier r.tail
+hFix : ∀ (t : ↑unitInterval) (x : ↑(trace M.mode X r.tail)), ↑x ∈ frontier r.tail → H (t, x) = x
+hBand : trace M.mode X r.tail ⊆ B ∧ frontier r.tail ⊆ B
+hTCl : IsClosed[instTopologicalSpaceSubtype] (trace M.mode X r.tail)
+hCCl : IsClosed[instTopologicalSpaceSubtype] (coreSideClosed r.tail M.mode)
+hUnion : coreSideClosed X M.mode = coreSideClosed r.tail M.mode ∪ trace M.mode X r.tail
+f1 : C(↑(coreSideClosed r.tail M.mode), ↑(coreSideClosed r.tail M.mode)) :=
+  ContinuousMap.id ↑(coreSideClosed r.tail M.mode)
+f2 : C(↑(trace M.mode X r.tail), ↑(coreSideClosed r.tail M.mode)) :=
+  { toFun := fun x => ⟨↑(H (1, x)), ⋯⟩, continuous_toFun := ⋯ }
+x : ↑(W U)
+h1 : x ∈ coreSideClosed r.tail M.mode
+h2 : x ∈ trace M.mode X r.tail
+⊢ x ∈ frontier r.tail
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:100:17: error: Application type mismatch: The argument
+  x
+has type
+  ↑(W U)
+but is expected to have type
+  ℝ
+in the application
+  Subtype.mk x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:104:81: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  eU
+of type
+  ↑(coreSideClosed X M.mode) ≃ₜ ↑(coreSideClosed r.tail M.mode ∪ trace M.mode X r.tail)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:106:13: error: Type mismatch
+  congrArg Subtype.val (hρ2 x)
+has type
+  ↑(ρ0 ⟨↑x, ⋯⟩) = ↑(f2 x)
+but is expected to have type
+  ↑(ρ ⟨↑x, ⋯⟩) = ↑(H (1, x))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:111:82: error: Type mismatch
+  rfl
+has type
+  ?m.962 = ?m.962
+but is expected to have type
+  ↑(ρ x) = ↑(ρ0 ⟨↑x, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a0_CoreRetract.lean:113:82: error: Type mismatch
+  rfl
+has type
+  ?m.999 = ?m.999
+but is expected to have type
+  ↑(ρ x) = ↑(ρ0 ⟨↑x, ⋯⟩)
+
+exit=1 killed=None peak_rss_kb=4407520 secs=29 run=044-P13a0_CoreRetract

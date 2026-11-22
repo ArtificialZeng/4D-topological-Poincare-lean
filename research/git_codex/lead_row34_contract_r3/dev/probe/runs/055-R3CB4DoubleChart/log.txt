@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4DoubleChart.lean:44:5: error: unsolved goals
+Q : LevelTree
+E : Row3Geometry Q
+M : MovedCores E
+a : PortIndex Q 1
+i : Fin (M.crossings a).count
+U : Set (Complement Q)
+hU : IsOpen U
+hxU : (M.core a) ((M.crossings a).first i) ∈ U
+z₁ : Plane := (M.crossings a).first i
+z₂ : Plane := (M.crossings a).second i
+x₀ : Complement Q := (M.core a) z₁
+hinc : (M.core a) z₁ = (M.core a) z₂
+hreg1 : z₁ ∈ (M.immersion a).source.regular
+hreg2 : z₂ ∈ (M.immersion a).source.regular
+φ₁ : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₁
+φ₂ : OpenPartialHomeomorph Plane Plane := (M.immersion a).source.chart z₂
+w₁ : Plane := ↑φ₁ z₁
+w₂ : Plane := ↑φ₂ z₂
+hz1s : z₁ ∈ φ₁.source
+hz2s : z₂ ∈ φ₂.source
+c : OpenPartialHomeomorph (PlacementContractR3.Handle Q) FourSpace := E.charts.chart ↑↑x₀
+hxs : ↑↑x₀ ∈ c.source
+g₁ : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₁ x₀
+g₂ : Plane → FourSpace := sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₂ x₀
+hcd1 : ContDiffAt ℝ ∞ g₁ w₁
+⊢ sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₂ ((M.core a) z₂) =
+    sheetCoordinates (coreAmbient E) (M.immersion a).source (M.core a) z₂ x₀
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4DoubleChart.lean:67:34: warning: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4DoubleChart.lean:72:34: warning: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4DoubleChart.lean:74:93: error: invalid `▸` notation, expected result type of cast is 
+  z₂ ∈ (Subtype.val ∘ Subtype.val) ∘ ⇑(M.core a) ⁻¹' c.source
+however, the equality 
+  hinc
+of type 
+  (M.core a) z₁ = (M.core a) z₂
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4DoubleChart.lean:45:16: warning: This simp argument is unused:
+  hinc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4152176 secs=8 run=055-R3CB4DoubleChart

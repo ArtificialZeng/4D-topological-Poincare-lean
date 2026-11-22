@@ -1,0 +1,108 @@
+import H456H4H5
+import RGXStatements
+
+/-! Native R4 placement at an actual H3 request. The finite raw tower is
+still the one in the request. The R4 retained set is used directly. -/
+noncomputable section
+open Set Topology TopologicalSpace
+open scoped ContDiff Manifold ContinuousMap
+namespace Poincare4D.H345
+
+open OriginalCountableMorseDecomposition ProperCobordism H2R5Port H2R5PortBridge
+open H3 H45 ThreadingContract FiniteBranchingPlumbingTower
+open PlacementContractR4
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {R : OriginalRealization U}
+  {S₀ S₁ : Set (W U)} {Q : LevelTree}
+
+structure RequestGeometryR4 (ρ : ThreadingRequestR3 R S₀ S₁ Q) where
+  raw : letI := ρ.sourceFrame.charts; PlacementContractR2.SixStageGeometry ρ.sourceFrame.framed
+  corrected : PlacementContractR3.GeometricTower Q 5
+  toRaw : letI := corrected.smoothStage.charts; letI := raw.geometric.smoothStage.charts
+    Diffeomorph (𝓡∂ 4) (𝓡∂ 4) (PlacementContractR3.Stage Q 5) (Stage Q 5) ∞
+  root_eq : ∀ a, toRaw (PlacementContractR3.rootMark Q 5 a) = Consumers.rootAttaching Q 5 a
+  boundary_eq : toRaw '' PlacementContractR3.physicalBoundary Q 5 = physicalBoundary Q 5
+  collar : PlacementContractR3.AdmissibleCollar Q ρ.sourceFrame.framed.cut
+  frame_eq : ∀ x, ρ.sourceFrame.framed.tower.e
+    (toRaw (collar.closedFrame
+      (PlacementContractR3.collarRestriction Q collar.closedCut ρ.sourceFrame.framed.cut
+        collar.closedCut_lt x))) = ρ.sourceFrame.framed.frame x
+
+variable {ρ : ThreadingRequestR3 R S₀ S₁ Q}
+
+def Source51Leaf (g : RequestGeometryR4 ρ) : Prop := Nonempty (SourcePlacementR4 g.corrected)
+
+theorem source51Leaf_of_frozen (h : sourceTheorem51TargetR4) (g : RequestGeometryR4 ρ) :
+    Source51Leaf g := h Q g.corrected
+
+structure RequestPlacementR4 (g : RequestGeometryR4 ρ) where
+  source : SourcePlacementR4 g.corrected
+  lift : CollarLiftR4 g.collar source
+
+def RequestPlacementR4.asPlacement {g : RequestGeometryR4 ρ} (C : RequestPlacementR4 g) :
+    OpenCassonPlacement ρ.sourceFrame.framed C.source.defining.Retained where
+  intoTower := ⟨fun x => g.toRaw (C.source.intoTower x.val),
+    g.toRaw.continuous.comp (C.source.intoTower.continuous.comp continuous_subtype_val)⟩
+  embedding := g.toRaw.toHomeomorph.isEmbedding.comp (C.source.embedding.comp IsEmbedding.subtypeVal)
+  attaching := C.lift.collar.comp (PlacementContract.rootInCollar ρ.sourceFrame.framed)
+  attaching_embedding := C.lift.embedding.comp (PlacementContract.rootInCollar_embedding ρ.sourceFrame.framed)
+  collar := C.lift.collar
+  collar_embedding := C.lift.embedding
+  collar_root := by
+    intro a x hx
+    have h : x = PlacementContract.rootInCollar ρ.sourceFrame.framed a := Subtype.ext hx
+    exact congrArg C.lift.collar h
+  frame_eq := by
+    intro x
+    change ρ.sourceFrame.framed.tower.e (g.toRaw (C.source.intoTower (C.lift.collar x).val)) =
+      ρ.sourceFrame.framed.frame x
+    rw [C.lift.restrict_eq, C.lift.closed_eq]
+    exact g.frame_eq x
+
+/-- The row-10 conclusion is relative to precisely the supplied R4 placement. -/
+def RelativeRecognitionLeaf {g : RequestGeometryR4 ρ} (C : RequestPlacementR4 g) : Prop :=
+  Nonempty (RelativeOpenStandard C.asPlacement)
+
+structure ThreadedR4 (ρ : ThreadingRequestR3 R S₀ S₁ Q) where
+  geometry : RequestGeometryR4 ρ
+  placement : RequestPlacementR4 geometry
+  standard : RelativeOpenStandard placement.asPlacement
+
+def ThreadedR4.chosen (θ : ThreadedR4 ρ) :
+    ChosenHandle ρ.sourceFrame.framed ρ.radius ρ.radius_ok :=
+  chosenHandleOfRelative θ.placement.asPlacement θ.standard ρ.radius ρ.radius_ok
+
+def ThreadingLeafR4 (ρ : ThreadingRequestR3 R S₀ S₁ Q) : Prop := Nonempty (ThreadedR4 ρ)
+
+structure ReturnedRequestR4 (ρ : ThreadingRequestR3 R S₀ S₁ Q) (Z : Set S₀) where
+  threaded : ThreadedR4 ρ
+  tube : TowerTube ρ
+  extra : Z ⊆ tube.tube.source
+
+def ReturnedRequestR4.chart {Z : Set S₀} (C : ReturnedRequestR4 ρ Z) : ReturnedChartR3 ρ :=
+  ⟨C.threaded.chosen, C.tube.tube, C.tube.returned C.threaded.chosen⟩
+
+section Families
+open H2R5
+variable {O : H1.H1Output R} {B : BlueprintR21 O} {F : FlowExportR3 B}
+
+/-- The H4 witnesses retain the source placements as well as the chosen returned
+charts. The minus branch is indexed by the same H3 source towers. -/
+structure H4ReadR4 (Pk : PackageR3 B F) where
+  plus : ∀ i j, ReturnedRequestR4 (Pk.J.Brequest i j) (range (Pk.d.base.plus_pushed i j).collar)
+  x : ∀ i j, ReturnedRequestR4 (Pk.J.Xrequest i j) (range (Pk.X.attachment i j).shadow)
+  minus : ∀ i j, ReturnedRequestR4 (Pk.d.base.minusRequest i j) (range (Pk.d.base.minus_pushed i j).collar)
+
+def H4LeafR4 (Pk : PackageR3 B F) : Prop := Nonempty (H4ReadR4 Pk)
+
+def H4ReadR4.returns {Pk : PackageR3 B F} (H : H4ReadR4 Pk) :
+    H2R5Port.ReturnedFamilyR3 Pk.J.toLegacy :=
+  ⟨fun i j => (H.plus i j).chart, fun i j => (H.x i j).chart⟩
+
+def H4ReadR4.minusReturns {Pk : PackageR3 B F} (H : H4ReadR4 Pk) :
+    MinusReturned Pk.d.base :=
+  ⟨fun i j => (H.minus i j).chart⟩
+
+end Families
+end Poincare4D.H345

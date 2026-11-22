@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:256:4: error: Type mismatch
+  congrArg (⇑(integralSingularHomologyMap 1 toA))
+    (Eq.trans
+      (Eq.symm
+        (loop_class_cast'
+          (have this :=
+            Eq.symm
+              (Eq.trans (congrArg (⇑gC) (Homeomorph.symm_apply_apply collarCircleToSphere (collarTurn 0)))
+                (Eq.trans (hgC 0) (Path.source lamAB)));
+          this)
+          (turn.map (ContinuousMap.continuous gS))))
+      (congrArg integralLoopHomologyClass hloop))
+has type
+  (integralSingularHomologyMap 1 toA) (integralLoopHomologyClass (turn.map ⋯)) =
+    (integralSingularHomologyMap 1 toA) (integralLoopHomologyClass lamAB)
+but is expected to have type
+  (integralSingularHomologyMap 1 toA) ((integralSingularHomologyMap 1 gS) (integralLoopHomologyClass turn)) =
+    integralLoopHomologyClass (lamAB.map ⋯)
+
+exit=1 killed=None peak_rss_kb=4446320 secs=15 run=014-ProbePairedSquareClass

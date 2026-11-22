@@ -1,0 +1,106 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcRegularize.lean:74:45: error: Application type mismatch: The argument
+  hχ₁ hk
+has type
+  t ∈ interior {x | χ x = 1}
+but is expected to have type
+  1 ∈ interior (Eq (χ t))
+in the application
+  interior_subset (hχ₁ hk)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcRegularize.lean:112:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.ρ (g t)
+in the target expression
+  (fun t => N.ρ (g t) - N.c) t = 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+B : Set ↑(W U)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+f : ℝ → ↑(W U)
+hf : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ f
+hInj : InjOn f (Icc 0 1)
+hRank : ∀ (t : ℝ), (mfderiv% f t) 1 ≠ 0
+hBf : MapsTo f (Icc 0 1) (B ∩ sideSet U s)
+J : Set ℝ
+hJ : IsOpen J
+hJSub : J ⊆ Icc 0 1
+hHits : ∀ t ∈ Icc 0 1, N.ρ (f t) = N.c → t ∈ J
+D : Set ℝ := Icc 0 1
+K : Set ℝ := D ∩ N.ρ ∘ f ⁻¹' {N.c}
+hK : IsCompact K
+hFK : IsCompact (f '' K)
+O : Set ↑(W U)
+h : ℝ
+hFlow : ↑(W U) × ℝ → ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hK₀ : f '' K ⊆ O
+hh : 0 < h
+hSmooth : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ hFlow (O ×ˢ Ioo (-h) h)
+hZero : ∀ w ∈ O, hFlow (w, 0) = w
+hLevel : ∀ w ∈ O, ∀ t ∈ Ioo (-h) h, N.ρ (hFlow (w, t)) = N.ρ w + t
+hStay : MapsTo hFlow (O ×ˢ Ioo (-h) h) B
+hSide : ∀ w ∈ O, ∀ t ∈ Ioo (-h) h, ∀ (s : Side), hFlow (w, t) ∈ sideSet U s ↔ w ∈ sideSet U s
+hJO : IsOpen (J ∩ f ⁻¹' O)
+χ : ℝ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχC : IsCompact (tsupport χ)
+hχS : tsupport χ ⊆ J ∩ f ⁻¹' O
+hχ₁ : K ⊆ interior {x | χ x = 1}
+F : ArcParameter × ℝ → ↑(W U)
+hFs : ContMDiffOn 𝓘(ℝ, ArcParameter × ℝ) nativeModel ∞ F (ball 0 (h / 2) ×ˢ univ)
+hF₀ : ∀ (t : ℝ), F (0, t) = f t
+hFfix : ∀ (p : ArcParameter), ∀ t ∉ tsupport χ, F (p, t) = f t
+hFB : ∀ p ∈ ball 0 (h / 2), MapsTo (fun t => F (p, t)) (Icc 0 1) (B ∩ sideSet U s)
+hFρ : ∀ p ∈ ball 0 (h / 2), ∀ (t : ℝ), N.ρ (F (p, t)) - N.c = arcPerturb (fun t => N.ρ (f t) - N.c) χ p t
+V : Set ArcParameter := ball 0 (h / 2)
+Fc : ArcParameter × ℝ → P × ℝ := capInProduct ∘ F
+hFcs : ContMDiffOn 𝓘(ℝ, ArcParameter × ℝ) productModel ∞ Fc (V ×ˢ univ)
+hFc₀ : (fun t => Fc (0, t)) = capInProduct ∘ f
+hFcRank : ∀ (t : ℝ), Injective ⇑((mfderiv% fun w => Fc (0, w)) t)
+hStab :
+  ∀ᶠ (q : ArcParameter) in 𝓝 0,
+    q ∈ ball 0 (h / 2) ∧
+      InjOn (fun z => Fc (q, z)) (Icc 0 1) ∧ ∀ z ∈ Icc 0 1, Injective ⇑((mfderiv% fun w => Fc (q, w)) z)
+ε : ℝ
+hε : ε > 0
+hεGood :
+  ball 0 ε ⊆
+    {x |
+      (fun q =>
+          q ∈ ball 0 (h / 2) ∧
+            InjOn (fun z => Fc (q, z)) (Icc 0 1) ∧ ∀ z ∈ Icc 0 1, Injective ⇑((mfderiv% fun w => Fc (q, w)) z))
+        x}
+δ : ℝ := min ε (h / 2)
+hδ : 0 < δ
+u : ℝ → ℝ := fun t => N.ρ (f t) - N.c
+hu : ContDiff ℝ 2 u
+a : ArcParameter
+ha : ‖a‖ < δ
+hRegular : ∀ t ∈ D, arcPerturb u χ a t = 0 → deriv (arcPerturb u χ a) t ≠ 0
+haV : a ∈ V
+left✝ : a ∈ ball 0 (h / 2)
+hAInj : InjOn (fun z => Fc (a, z)) (Icc 0 1)
+hARank : ∀ z ∈ Icc 0 1, Injective ⇑((mfderiv% fun w => Fc (a, w)) z)
+g : ℝ → ↑(W U) := fun t => F (a, t)
+hg : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ g
+hgi : InjOn g D
+hrg : ∀ (t : ℝ), (mfderiv% g t) 1 ≠ 0
+hρ : (fun t => N.ρ (g t) - N.c) = arcPerturb u χ a
+hReal : ContDiff ℝ ∞ (N.ρ ∘ g)
+hD : ∀ (t : ℝ), deriv (arcPerturb u χ a) t = deriv (N.ρ ∘ g) t
+hTime : ∀ (q : ↑unitInterval × ↑unitInterval), (↑q.1 • a, ↑q.2) ∈ V ×ˢ univ
+H : C(↑unitInterval × ↑unitInterval, ↑(W U)) := { toFun := fun q => F (↑q.1 • a, ↑q.2), continuous_toFun := ⋯ }
+t : ℝ
+ht : t ∈ Icc 0 1
+hq : N.ρ (g t) = N.c
+⊢ (fun t => N.ρ (g t) - N.c) t = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcRegularize.lean:116:19: error: No goals to be solved
+
+exit=1 killed=None peak_rss_kb=4379792 secs=85 run=258-I3CArcRegularize

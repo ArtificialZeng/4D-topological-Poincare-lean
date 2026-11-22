@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P6_CheckTools.lean:4:8: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Topology.Schoenflies.schoenflies_theorem`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P6_CheckTools.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Topology.Schoenflies.jordan_curve_theorem`
+@DifferentialGeometry.Topology.PlanarJordan.smooth_schoenflies : ∀ {f : AddCircle 1 → Schoenflies.Plane},
+  Manifold.IsSmoothEmbedding (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Schoenflies.Plane) (↑⊤) f →
+    ∃ Φ,
+      ⇑Φ '' Metric.sphere 0 1 = Set.range f ∧
+        ⇑Φ '' Metric.ball 0 1 = Schoenflies.inside (Set.range f) ∧
+          ⇑Φ '' Metric.closedBall 0 1 = closure (Schoenflies.inside (Set.range f))
+@Poincare4D.H1.Handle.I5X.i5_radial_candidate : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {X B V : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U X)
+  (C : Poincare4D.H1.Handle.I5X.I5MarkedRegularCircle X B),
+  IsOpen V →
+    C.circle.map '' Metric.sphere 0 1 ⊆ V →
+      ∃ d a,
+        0 < d ∧
+          ContMDiffOn (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk 2))
+              Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) a Poincare4D.H1.Handle.I5X.puncturedDiskPlane✝ ∧
+            Set.MapsTo a Poincare4D.H1.Handle.I5X.puncturedDiskPlane✝ V ∧
+              Set.EqOn a C.circle.map (Metric.sphere 0 1) ∧
+                (∀ (z : Poincare4D.H1.Handle.Disk 2),
+                    z ≠ 0 → N.ρ (a z) = N.c + Poincare4D.H1.Handle.I5X.collarClock d z) ∧
+                  ∀ z ∈ Metric.sphere 0 1, Function.Injective ⇑(mfderiv% a z)
+@Poincare4D.H1.Handle.I5X.embedded_circle_avoiding_with_track : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {X B : Set ↑(Poincare4D.Section10Skeleton.W U)} (N : Poincare4D.H1.NeatFrontier U X),
+  IsOpen B →
+    ∀ (f : C(Poincare4D.H1.Handle.I5X.CollarCircle, ↑(frontier X))),
+      (∀ (q : Poincare4D.H1.Handle.I5X.CollarCircle), ↑(f q) ∈ B ∩ Poincare4D.H1.Handle.interiorStratum U) →
+        ∀ {k : ℕ} (others : Fin k → ℝ → ↥(Poincare4D.H1.Handle.I5X.I5CollarInterior U)),
+          (∀ (j : Fin k),
+              ContMDiff (modelWithCornersSelf ℝ ℝ) Poincare4D.H1.Handle.I5X.i5CollarInteriorModel (↑⊤) (others j)) →
+            (∀ (j : Fin k), Function.Periodic (others j) 1) →
+              ∃ G,
+                (∀ (j : Fin k), Disjoint (Set.range G.read) (Set.range (others j))) ∧
+                  ∃ H, ∀ (z : ↑unitInterval × Poincare4D.H1.Handle.I5X.CollarCircle), ↑(H z) ∈ B
+
+exit=1 killed=None peak_rss_kb=4371072 secs=17 run=012-P6_CheckTools

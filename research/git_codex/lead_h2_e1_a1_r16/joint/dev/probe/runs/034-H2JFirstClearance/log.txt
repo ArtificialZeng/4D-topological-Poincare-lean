@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JFirstClearance.lean:125:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.710 ∨ x ∈ fittedSlabs O i
+in the target expression
+  x ∈ range ⇑D.wholeImage ∨ x ∈ D.Yslabs.carrier ∪ D.Qslabs.carrier ↔
+    0 ≤ f x ∧ 0 ≤ pushedInwardDepth O i H1.Handle.Side.bottom x
+
+case right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+f : ↑(W U) → ℝ
+hf :
+  EqOn f ((a3TailDepth O ((canonicalWindows O).first i)).value ∘ bottomPreimage (canonicalFit O i).b)
+    (bottomReadBand (canonicalFit O i).b)
+x : ↑(W U)
+hx : x ∈ firstBottomNeighbourhood O i
+w : Windows O := canonicalWindows O
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+g : ↑(W U) → ℝ := pushedInwardDepth O i H1.Handle.Side.bottom
+hmf : (canonicalWindows O).middle i ≤ (canonicalWindows O).finish i
+hxSl : x ∉ fittedSlabs O i
+hxR : bottomPreimage D.b x ∉ tail w (w.middle i)
+hxHi : level U x < 3 * D.b / 4
+hdatum :
+  ∀ {S : Set ↑(W U)} (hS : S ⊆ w.whole i),
+    (bottomPreimage D.b x ∈ S ↔ bottomPreimage D.b x ∈ tail w (w.first i)) →
+      ((x ∈ range fun y => D.track (1, ⟨↑y, ⋯⟩)) ↔ 0 ≤ f x ∧ 0 ≤ g x)
+⊢ x ∈ range ⇑D.wholeImage ∨ x ∈ D.Yslabs.carrier ∪ D.Qslabs.carrier ↔
+    0 ≤ f x ∧ 0 ≤ pushedInwardDepth O i H1.Handle.Side.bottom x
+
+exit=1 killed=None peak_rss_kb=4848912 secs=33 run=034-H2JFirstClearance

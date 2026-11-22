@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XInteriorFill.lean:126:20: error: Application type mismatch: The argument
+  hs'.right
+has type
+  s ∈ D₂
+but is expected to have type
+  ?m.571.1 ∈ D₂
+in the application
+  And.intro hs'.right
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XInteriorFill.lean:137:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?t, 0)
+in the target expression
+  { toFun := fun x_1 => pushIn (s, F (t, x_1)), continuous_toFun := ⋯ } 0 = γ.toContinuousMap 0
+
+case inl
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+B : Set ↑(W U)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+x : ↑(W U)
+γ : Path x x
+hγ : ∀ (t : ↑unitInterval), γ t ∈ interiorStratum U
+F : γ.Homotopy (Path.refl x)
+hF : ∀ (z : ↑unitInterval × ↑unitInterval), F z ∈ B
+O₁ : Set (ℝ × ↑unitInterval × ↑unitInterval) := {z | pushIn (z.1, F z.2) ∈ B}
+hO₁ : IsOpen O₁
+hzero₁ : {0} ×ˢ univ ⊆ O₁
+O₂ : Set (ℝ × ↑unitInterval) := {z | buffer z.1 < ↑(↑(γ z.2)).2 ∧ ↑(↑(γ z.2)).2 < 1 - buffer z.1}
+hc₁ : Continuous (buffer ∘ Prod.fst)
+hc₂ : Continuous fun z => ↑(↑(γ z.2)).2
+hO₂ : IsOpen O₂
+hzero₂ : {0} ×ˢ univ ⊆ O₂
+D₁ : Set ℝ
+ho₁ : IsOpen D₁
+h₁ : 0 ∈ D₁
+hD₁ : D₁ ×ˢ univ ⊆ O₁
+D₂ : Set ℝ
+ho₂ : IsOpen D₂
+h₂ : 0 ∈ D₂
+hD₂ : D₂ ×ˢ univ ⊆ O₂
+ε : ℝ
+hε : ε > 0
+hsmall : ball 0 ε ⊆ D₁ ∩ D₂
+s : ℝ := ε / 2
+hs : 0 < s
+hs' : s ∈ D₁ ∩ D₂
+hfix : ∀ (t : ↑unitInterval), pushIn (s, γ t) = γ t
+hx : pushIn (s, x) = x
+t : ↑unitInterval
+hu : 0 ∈ {0, 1}
+⊢ { toFun := fun x_1 => pushIn (s, F (t, x_1)), continuous_toFun := ⋯ } 0 = γ.toContinuousMap 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XInteriorFill.lean:138:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?t, 1)
+in the target expression
+  { toFun := fun x_1 => pushIn (s, F (t, x_1)), continuous_toFun := ⋯ } 1 = γ.toContinuousMap 1
+
+case inr
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+B : Set ↑(W U)
+hB : IsOpen[instTopologicalSpaceSubtype] B
+x : ↑(W U)
+γ : Path x x
+hγ : ∀ (t : ↑unitInterval), γ t ∈ interiorStratum U
+F : γ.Homotopy (Path.refl x)
+hF : ∀ (z : ↑unitInterval × ↑unitInterval), F z ∈ B
+O₁ : Set (ℝ × ↑unitInterval × ↑unitInterval) := {z | pushIn (z.1, F z.2) ∈ B}
+hO₁ : IsOpen O₁
+hzero₁ : {0} ×ˢ univ ⊆ O₁
+O₂ : Set (ℝ × ↑unitInterval) := {z | buffer z.1 < ↑(↑(γ z.2)).2 ∧ ↑(↑(γ z.2)).2 < 1 - buffer z.1}
+hc₁ : Continuous (buffer ∘ Prod.fst)
+hc₂ : Continuous fun z => ↑(↑(γ z.2)).2
+hO₂ : IsOpen O₂
+hzero₂ : {0} ×ˢ univ ⊆ O₂
+D₁ : Set ℝ
+ho₁ : IsOpen D₁
+h₁ : 0 ∈ D₁
+hD₁ : D₁ ×ˢ univ ⊆ O₁
+D₂ : Set ℝ
+ho₂ : IsOpen D₂
+h₂ : 0 ∈ D₂
+hD₂ : D₂ ×ˢ univ ⊆ O₂
+ε : ℝ
+hε : ε > 0
+hsmall : ball 0 ε ⊆ D₁ ∩ D₂
+s : ℝ := ε / 2
+hs : 0 < s
+hs' : s ∈ D₁ ∩ D₂
+hfix : ∀ (t : ↑unitInterval), pushIn (s, γ t) = γ t
+hx : pushIn (s, x) = x
+t : ↑unitInterval
+hu : 1 ∈ {0, 1}
+⊢ { toFun := fun x_1 => pushIn (s, F (t, x_1)), continuous_toFun := ⋯ } 1 = γ.toContinuousMap 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XInteriorFill.lean:139:23: error: Application type mismatch: The argument
+  hD₁ ⟨?m.745, mem_univ z⟩
+has type
+  ?m.740 ∈ O₁
+but is expected to have type
+  F' z ∈ B
+in the application
+  And.intro (hD₁ ⟨?m.745, mem_univ z⟩)
+
+exit=1 killed=None peak_rss_kb=4298240 secs=33 run=026-I5XInteriorFill

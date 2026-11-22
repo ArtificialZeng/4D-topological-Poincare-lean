@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorLevelChart.lean:54:38: error: unsolved goals
+E : Type
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : CompleteSpace E
+g : E → ℝ
+p : E
+c : ℝ
+V : Set E
+hV : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] V
+hpV : p ∈ V
+hg : ContDiffOn ℝ ∞ g V
+hp : g p = c
+hReg : fderiv ℝ g p ≠ 0
+hSurj : Surjective ⇑(fderiv ℝ g p)
+Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, ℝ × ↥(↑(fderiv ℝ g p)).ker) E (ℝ × ↥(↑(fderiv ℝ g p)).ker) ∞
+hpΦ : p ∈ Φ.source
+hΦV : Φ.source ⊆ V
+hFirst : ∀ (y : E), (↑Φ.toPartialEquiv y).1 = g y
+hSecond : (↑Φ.toPartialEquiv p).2 = 0
+K : Submodule ℝ E := (↑(fderiv ℝ g p)).ker
+hCenter : ↑Φ.toPartialEquiv p = (c, 0)
+ε : ℝ
+hε : ε > 0
+hB : ball (↑Φ.toPartialEquiv p) ε ⊆ Φ.target
+box : Set (ℝ × ↥K) := Ioo (c - ε) (c + ε) ×ˢ ball 0 ε
+hBT : box ⊆ Φ.target
+O : Set E := ↑Φ.symm.toPartialEquiv '' box
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hpO : p ∈ O
+seg : Set (ℝ × ↥K) := {c} ×ˢ ball 0 ε
+hSeg : seg ⊆ box
+z : ℝ × ↥(↑(fderiv ℝ g p)).ker
+hz : z ∈ box
+hw : ↑Φ.symm.toPartialEquiv z ∈ {x | g x = c}
+⊢ g (↑Φ.symm z) = g (↑Φ.symm.toPartialEquiv (↑Φ.toPartialEquiv (↑Φ.symm z)))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorLevelChart.lean:60:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Φ.toPartialEquiv (↑Φ.symm z)
+in the target expression
+  (↑Φ.toPartialEquiv (↑Φ.symm.toPartialEquiv z)).1 = z.1
+
+E : Type
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : CompleteSpace E
+g : E → ℝ
+p : E
+c : ℝ
+V : Set E
+hV : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] V
+hpV : p ∈ V
+hg : ContDiffOn ℝ ∞ g V
+hp : g p = c
+hReg : fderiv ℝ g p ≠ 0
+hSurj : Surjective ⇑(fderiv ℝ g p)
+Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, ℝ × ↥(↑(fderiv ℝ g p)).ker) E (ℝ × ↥(↑(fderiv ℝ g p)).ker) ∞
+hpΦ : p ∈ Φ.source
+hΦV : Φ.source ⊆ V
+hFirst : ∀ (y : E), (↑Φ.toPartialEquiv y).1 = g y
+hSecond : (↑Φ.toPartialEquiv p).2 = 0
+K : Submodule ℝ E := (↑(fderiv ℝ g p)).ker
+hCenter : ↑Φ.toPartialEquiv p = (c, 0)
+ε : ℝ
+hε : ε > 0
+hB : ball (↑Φ.toPartialEquiv p) ε ⊆ Φ.target
+box : Set (ℝ × ↥K) := Ioo (c - ε) (c + ε) ×ˢ ball 0 ε
+hBT : box ⊆ Φ.target
+O : Set E := ↑Φ.symm.toPartialEquiv '' box
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hpO : p ∈ O
+seg : Set (ℝ × ↥K) := {c} ×ˢ ball 0 ε
+hSeg : seg ⊆ box
+z : ℝ × ↥(↑(fderiv ℝ g p)).ker
+hz : z ∈ seg
+hb : z ∈ box
+⊢ (↑Φ.toPartialEquiv (↑Φ.symm.toPartialEquiv z)).1 = z.1
+
+exit=1 killed=None peak_rss_kb=4388400 secs=104 run=456-I3CInteriorLevelChart

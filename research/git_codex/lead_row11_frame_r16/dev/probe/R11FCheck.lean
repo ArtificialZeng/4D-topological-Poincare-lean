@@ -1,0 +1,12 @@
+import H456Gate
+import CompactChartTopMain
+import WhitneyIsotopyDiffeomorph
+import StandardIntersection
+#check Poincare4D.ActualCompactChartTopExtension.compactChartTopExtensionTarget_holds
+#check Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.exists_whitney_diffeomorph
+#check Poincare4D.ActualAdaptedWhitneyMove.standard_intersection
+#check Set.BijOn
+#check Topology.IsEmbedding.subtypeVal
+#check Topology.IsEmbedding.comp
+#check Continuous.isClosedEmbedding
+#check Homeomorph.setCongr

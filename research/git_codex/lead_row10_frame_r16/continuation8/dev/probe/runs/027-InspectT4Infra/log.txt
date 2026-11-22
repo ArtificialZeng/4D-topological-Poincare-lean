@@ -1,0 +1,113 @@
+structure Poincare4D.PlacementContractR3.SmoothStage (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (m : ℕ) :
+  Type
+number of parameters: 2
+fields:
+  Poincare4D.PlacementContractR3.SmoothStage.charts : ChartedSpace (EuclideanHalfSpace 4)
+      ↑(Poincare4D.PlacementContractR3.Stage T m)
+  Poincare4D.PlacementContractR3.SmoothStage.manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤
+      ↑(Poincare4D.PlacementContractR3.Stage T m)
+  Poincare4D.PlacementContractR3.SmoothStage.boundary_eq : ModelWithCorners.boundary
+        ↑(Poincare4D.PlacementContractR3.Stage T m) =
+      Poincare4D.PlacementContractR3.physicalBoundary T m
+  Poincare4D.PlacementContractR3.SmoothStage.block_charts : ∀ (d : ℕ) (hd : d ≤ m) (v : Fin (T.width d))
+      (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount d v))),
+      ∃ φ,
+        φ.source = Poincare4D.ThreeStageSmoothAtlas.blockSrc i ∧
+          ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+            ↑φ.toPartialEquiv p =
+              (Poincare4D.PlacementContractR3.blockIn T m d hd v)
+                ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign d v) i ⟨p, hp⟩)
+constructor:
+  Poincare4D.PlacementContractR3.SmoothStage.mk {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+    (charts : ChartedSpace (EuclideanHalfSpace 4) ↑(Poincare4D.PlacementContractR3.Stage T m))
+    (manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.PlacementContractR3.Stage T m))
+    (boundary_eq :
+      ModelWithCorners.boundary ↑(Poincare4D.PlacementContractR3.Stage T m) =
+        Poincare4D.PlacementContractR3.physicalBoundary T m)
+    (block_charts :
+      ∀ (d : ℕ) (hd : d ≤ m) (v : Fin (T.width d)) (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount d v))),
+        ∃ φ,
+          φ.source = Poincare4D.ThreeStageSmoothAtlas.blockSrc i ∧
+            ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+              ↑φ.toPartialEquiv p =
+                (Poincare4D.PlacementContractR3.blockIn T m d hd v)
+                  ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign d v) i ⟨p, hp⟩)) :
+    Poincare4D.PlacementContractR3.SmoothStage T m
+structure Poincare4D.PlacementContractR3.GeometricTower (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (m : ℕ) : Type
+number of parameters: 2
+fields:
+  Poincare4D.PlacementContractR3.GeometricTower.nonterminal : ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)),
+      0 < T.kinkCount (↑d) v
+  Poincare4D.PlacementContractR3.GeometricTower.calibration : Poincare4D.PlacementContractR3.CorrectedCalibration
+  Poincare4D.PlacementContractR3.GeometricTower.spines : Poincare4D.PlacementContractR3.Spines T m
+  Poincare4D.PlacementContractR3.GeometricTower.smoothStage : Poincare4D.PlacementContractR3.SmoothStage T m
+constructor:
+  Poincare4D.PlacementContractR3.GeometricTower.mk {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+    (nonterminal : ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)), 0 < T.kinkCount (↑d) v)
+    (calibration : Poincare4D.PlacementContractR3.CorrectedCalibration)
+    (spines : Poincare4D.PlacementContractR3.Spines T m)
+    (smoothStage : Poincare4D.PlacementContractR3.SmoothStage T m) : Poincare4D.PlacementContractR3.GeometricTower T m
+def Poincare4D.Thm51Rows34.InternalTower.IsSmooth : {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m n : ℕ} →
+    Poincare4D.Thm51Rows34.InternalTower Q m T n →
+      Poincare4D.PlacementContractR3.SmoothStage Q m → Poincare4D.PlacementContractR3.SmoothStage T n → Prop :=
+fun {Q T} {m n} I S S' => Poincare4D.PlacementContractR3.SmoothEmbedding4 ⇑I.into
+@DifferentialGeometry.Manifold.exists_small_chart_perturbation_transverse_on_pair_region : ∀ {E : Type u_1}
+  {F : Type u_2} {EP : Type u_3} {EQ : Type u_4} {H : Type u_5} {HP : Type u_6} {HQ : Type u_7} {M : Type u_8}
+  {P : Type u_9} {Q : Type u_10} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_5 : NormedAddCommGroup EP]
+  [inst_6 : NormedSpace ℝ EP] [inst_7 : NormedAddCommGroup EQ] [inst_8 : NormedSpace ℝ EQ] [FiniteDimensional ℝ EQ]
+  [inst_10 : TopologicalSpace H] [inst_11 : TopologicalSpace HP] [inst_12 : TopologicalSpace HQ]
+  {I : ModelWithCorners ℝ E H} {IP : ModelWithCorners ℝ EP HP} {IQ : ModelWithCorners ℝ EQ HQ}
+  [inst_13 : TopologicalSpace M] [inst_14 : ChartedSpace H M] [inst_15 : TopologicalSpace P]
+  [inst_16 : ChartedSpace HP P] [inst_17 : TopologicalSpace Q] [inst_18 : ChartedSpace HQ Q]
+  (e : PartialDiffeomorph I (modelWithCornersSelf ℝ F) M F ↑⊤)
+  (a : PartialDiffeomorph IQ (modelWithCornersSelf ℝ EQ) Q EQ ↑⊤) {f : P → M} {ρ : P → ℝ} {S : Set P},
+  ContMDiffOn IP I (↑⊤) f S →
+    ContMDiffOn IP (modelWithCornersSelf ℝ ℝ) (↑⊤) ρ S →
+      IsCompact (S ∩ tsupport ρ) →
+        S ∩ tsupport ρ ⊆ f ⁻¹' e.source →
+          (∀ (x : P), ‖ρ x‖ ≤ 1) →
+            ∀ {U : Set Q},
+              IsOpen U →
+                ∀ {l r : Q → P},
+                  ContMDiffOn IQ IP (↑⊤) l U →
+                    ContMDiffOn IQ IP (↑⊤) r U →
+                      Set.MapsTo l U (S ∩ f ⁻¹' ⋯) →
+                        Set.MapsTo r U (S ∩ ⋯) → (∀ q ∈ U, ρ (l q) = 1) → (∀ q ∈ U, ρ (r q) = 0) → ⋯
+@DifferentialGeometry.Manifold.exists_small_curve_chart_perturbation_transverse_on_disjoint_arcs : ∀ {E : Type u_1}
+  {F : Type u_2} {H : Type u_3} {M : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_5 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [inst_6 : TopologicalSpace M] [inst_7 : ChartedSpace H M]
+  (e : PartialDiffeomorph I (modelWithCornersSelf ℝ F) M F ↑⊤) {γ : ℝ × ℝ → M} {S : Set (ℝ × ℝ)},
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) γ S →
+    ∀ {p₀ : ℝ × ℝ} (φ : ContDiffBump p₀),
+      Metric.closedBall p₀ φ.rOut ⊆ S ∩ γ ⁻¹' e.source →
+        ∀ {U : Set (ℝ × ℝ × ℝ)},
+          IsOpen U →
+            (∀ q ∈ U, (q.1, q.2.1) ∈ S ∩ γ ⁻¹' e.source ∧ (q.1, q.2.2) ∈ S ∩ γ ⁻¹' e.source) →
+              (∀ q ∈ U, (q.1, q.2.1) ∈ Metric.closedBall p₀ φ.rIn) →
+                (∀ q ∈ U, φ.rOut ≤ dist (q.1, q.2.2) p₀) →
+                  ∀ {ε : ℝ},
+                    0 < ε →
+                      ∃ v β,
+                        ‖v‖ < ε ∧
+                          (β = e.patchMap γ fun p => ↑e.toPartialEquiv (γ p) - ↑φ p • v) ∧
+                            ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) ((modelWithCornersSelf ℝ ℝ).prod I) (↑⊤)
+                                (fun p => (p.1, β p)) S ∧
+                              (∀ (p : ℝ × ℝ), φ.rOut ≤ dist p p₀ → β p = γ p) ∧
+                                (∀ (p : ℝ × ℝ),
+                                    γ p ∈ e.source →
+                                      β p ∈ e.source ∧
+                                        ↑e.toPartialEquiv (β p) = ↑e.toPartialEquiv (γ p) - ↑φ p • v ∧
+                                          ‖↑e.toPartialEquiv (β p) - ↑e.toPartialEquiv (γ p)‖ < ε) ∧
+                                  ∀ q ∈ U,
+                                    β (q.1, q.2.1) = β (q.1, q.2.2) →
+                                      Function.Surjective
+                                        ⇑(fderiv ℝ
+                                            (fun r =>
+                                              ↑e.toPartialEquiv (β (r.1, r.2.1)) - ↑e.toPartialEquiv (β (r.1, r.2.2)))
+                                            q)
+
+exit=0 killed=None peak_rss_kb=4785952 secs=11 run=027-InspectT4Infra

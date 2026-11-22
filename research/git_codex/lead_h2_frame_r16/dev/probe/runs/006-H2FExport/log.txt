@@ -1,0 +1,161 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:29:8: warning: automatically included section variable(s) unused in theorem `_private.H2FExport.0.Poincare4D.H2F.CoreData.markedTube_embedding`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:55:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:52:8: warning: automatically included section variable(s) unused in theorem `_private.H2FExport.0.Poincare4D.H2F.CoreData.middle_compact`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:110:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H2F.kernelChange_exists`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:124:34: error: Type mismatch
+  Pi.single_eq_of_ne ?m.250
+has type
+  ∀ (x : ?m.245 ?m.248), Pi.single ?m.248 x ?m.249 = 0
+but is expected to have type
+  Pi.single a 1 j = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:125:43: error: invalid `▸` notation, expected result type of cast is 
+  ↑j < K.change.rank
+however, the equality 
+  eq
+of type 
+  ?m.249 = ?m.248
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:132:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incidenceMatrix K.core.canonical ?j ?k
+in the target expression
+  incidenceMatrix K.core.canonical j k = 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Y B : RelTriad U
+C : CanonicalPresentationR5 U
+K : SlidBody Y B C
+left✝⁸ : K.stages 0 = C
+left✝⁷ : K.stages (Fin.last K.change.ops.length) = K.slid.canonical
+left✝⁶ :
+  ∀ (j : Fin (K.change.ops.length + 1)),
+    (K.stages j).carrier = C.carrier ∧
+      (K.stages j).lower = C.lower ∧ (K.stages j).upper = C.upper ∧ (K.stages j).side = C.side
+left✝⁵ :
+  ∀ (j : Fin K.change.ops.length),
+    have M := fun s a b => incidenceMatrix (K.stages s) ((K.stageTwo s).symm a) ((K.stageThree s).symm b);
+    M j.succ = M j.castSucc * (K.change.ops.get j).toMatrix
+hslid :
+  ∀ (j : Fin K.slid.canonical.triad.filtration.two) (k : Fin K.slid.canonical.triad.filtration.three),
+    incidenceMatrix K.slid.canonical j k =
+      (incidenceMatrix C * H2.C2Algebra.colOpsMatrix K.change.ops) (K.slidTwo j) (K.slidThree k)
+left✝⁴ : B.carrier ⊆ Y.carrier
+left✝³ : B.lower = Y.lower
+left✝² :
+  ∀ (j : Fin K.core.canonical.triad.filtration.two), K.core.canonical.twoTrace j = K.slid.canonical.twoTrace (K.two j)
+left✝¹ :
+  ∀ (k : Fin K.core.canonical.triad.filtration.three),
+    K.core.canonical.threeTrace k = K.slid.canonical.threeTrace (K.retained k)
+hB :
+  ∀ (j : Fin K.core.canonical.triad.filtration.two) (k : Fin K.core.canonical.triad.filtration.three),
+    incidenceMatrix K.core.canonical j k = incidenceMatrix K.slid.canonical (K.two j) (K.retained k)
+left✝ : Pi1Iso B.lower B.carrier ⋯
+right✝ : Pi1Iso B.upper B.carrier ⋯
+A : Matrix (Fin C.triad.filtration.two) (Fin C.triad.filtration.three) ℤ := incidenceMatrix C
+V : Matrix (Fin C.triad.filtration.three) (Fin C.triad.filtration.three) ℤ := H2.C2Algebra.colOpsMatrix K.change.ops
+hcolumn : ∀ (a : Fin C.triad.filtration.three), ↑a < K.change.rank → ∀ (j : Fin C.triad.filtration.two), (A * V) j a = 0
+k : Fin K.core.relative23.three
+j : Fin K.core.relative23.two
+⊢ incidenceMatrix K.core.canonical j k = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    incidenceMatrix K.core.canonical j
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:117:38: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Y B : RelTriad U
+C : CanonicalPresentationR5 U
+K : SlidBody Y B C
+left✝⁸ : K.stages 0 = C
+left✝⁷ : K.stages (Fin.last K.change.ops.length) = K.slid.canonical
+left✝⁶ :
+  ∀ (j : Fin (K.change.ops.length + 1)),
+    (K.stages j).carrier = C.carrier ∧
+      (K.stages j).lower = C.lower ∧ (K.stages j).upper = C.upper ∧ (K.stages j).side = C.side
+left✝⁵ :
+  ∀ (j : Fin K.change.ops.length),
+    have M := fun s a b => incidenceMatrix (K.stages s) ((K.stageTwo s).symm a) ((K.stageThree s).symm b);
+    M j.succ = M j.castSucc * (K.change.ops.get j).toMatrix
+hslid :
+  ∀ (j : Fin K.slid.canonical.triad.filtration.two) (k : Fin K.slid.canonical.triad.filtration.three),
+    incidenceMatrix K.slid.canonical j k =
+      (incidenceMatrix C * H2.C2Algebra.colOpsMatrix K.change.ops) (K.slidTwo j) (K.slidThree k)
+left✝⁴ : B.carrier ⊆ Y.carrier
+left✝³ : B.lower = Y.lower
+left✝² :
+  ∀ (j : Fin K.core.canonical.triad.filtration.two), K.core.canonical.twoTrace j = K.slid.canonical.twoTrace (K.two j)
+left✝¹ :
+  ∀ (k : Fin K.core.canonical.triad.filtration.three),
+    K.core.canonical.threeTrace k = K.slid.canonical.threeTrace (K.retained k)
+hB :
+  ∀ (j : Fin K.core.canonical.triad.filtration.two) (k : Fin K.core.canonical.triad.filtration.three),
+    incidenceMatrix K.core.canonical j k = incidenceMatrix K.slid.canonical (K.two j) (K.retained k)
+left✝ : Pi1Iso B.lower B.carrier ⋯
+right✝ : Pi1Iso B.upper B.carrier ⋯
+A : Matrix (Fin C.triad.filtration.two) (Fin C.triad.filtration.three) ℤ := incidenceMatrix C
+V : Matrix (Fin C.triad.filtration.three) (Fin C.triad.filtration.three) ℤ := H2.C2Algebra.colOpsMatrix K.change.ops
+hcolumn : ∀ (a : Fin C.triad.filtration.three), ↑a < K.change.rank → ∀ (j : Fin C.triad.filtration.two), (A * V) j a = 0
+hsingle : ∀ (k : Fin K.core.relative23.three), K.core.relative23.boundary (Pi.single k 1) = 0
+z : Fin K.core.relative23.three → ℤ
+hz : z = ∑ k, z k • Pi.single k 1
+⊢ ∑ x, K.core.relative23.boundary (↑(z x) * Pi.single x 1) = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:139:45: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/dev/probe/H2FExport.lean:141:8: warning: This simp argument is unused:
+  hsingle
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4674656 secs=38 run=006-H2FExport

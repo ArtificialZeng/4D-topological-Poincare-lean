@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:31:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:32:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:43:20: error: Application type mismatch: The argument
+  hmem w hw
+has type
+  g w ∈ φ.source
+but is expected to have type
+  g w ∈ ThreeStageSmoothAtlas.blockSrc (some (rightPort a))
+in the application
+  hφ (g w) (hmem w hw)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:58:36: error: Application type mismatch: The argument
+  hmem z hz
+has type
+  g z ∈ φ.source
+of sort `Prop` but is expected to have type
+  ModelWithCorners ?m.485 ?m.487 ?m.493
+of sort `Type (max ?u.218 ?u.216)` in the application
+  PartialDiffeomorph.isLocalDiffeomorphAt (hmem z hz)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:30:76: error: unsolved goals
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+a : PortIndex Q 1
+S : SmoothStage Q 2
+b : Bool
+z : ℂ
+hz : z ∈ foldWindow
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2) := S.manifold
+u : ℂ → ℂ × ℂ := capModel (R.compression a.fst a.snd).phase
+g : ℂ → FourSpace := nativeStageCoord a ∘ u
+φ : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(Stage Q 2) ∞
+hsrc : φ.source = ThreeStageSmoothAtlas.blockSrc (some (rightPort a))
+hφ :
+  ∀ (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ ThreeStageSmoothAtlas.blockSrc (some (rightPort a))),
+    ↑φ.toPartialEquiv p =
+      (blockIn Q 2 1 ⋯ a.fst) ↑(ThreeStageSmoothAtlas.blockMap (Q.sign 1 a.fst) (some (rightPort a)) ⟨p, hp⟩)
+hmem : ∀ w ∈ foldWindow, g w ∈ φ.source
+he : foldStageRead R a b =ᶠ[𝓝 z] ↑φ.toPartialEquiv ∘ g
+hnorm : z ≠ 0
+hu : ContDiffAt ℝ ∞ u z
+hg : ContDiffAt ℝ ∞ g z
+hdg : Function.Injective ⇑(fderiv ℝ g z)
+hg' : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, FourSpace) ∞ g z
+hin : Function.Injective ⇑(mfderiv% g z)
+⊢ ContMDiffAt 𝓘(ℝ, ℂ) (𝓡∂ 4) ∞ (foldStageRead R a b) z ∧ Function.Injective ⇑(mfderiv% (foldStageRead R a b) z)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:71:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:72:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XStageWindow.lean:80:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.202 ?m.203)).symm ∘SL
+    fderiv ?m.194 ?m.202 ?m.203 ∘SL ↑(NormedSpace.fromTangentSpace ?m.203)
+in the target expression
+  Function.Injective ⇑(fderiv ℝ (f ∘ g) z)
+
+case right
+Q : LevelTree
+R : Row3Output (SpinesR3Assembly.finiteSpines Q 2)
+a : PortIndex Q 1
+S : SmoothStage Q 2
+C : OrientedCharts FourSpace (Handle Q)
+hC : RootChartsCompatible S C
+b : Bool
+z : ℂ
+hz : z ∈ foldWindow
+hreg : ↑(foldStageRead R a b z) ∈ C.regular
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2) := ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage Q 2) := ⋯
+g : ℂ → ↑(Stage Q 2) := ⋯
+f : { x // x ∈ Stage Q 2 } → FourSpace := ⋯
+hs : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡∂ 4) ∞ (foldStageRead R a b) z ∧ Function.Injective ⇑(mfderiv% (foldStageRead R a b) z)
+hf :
+  ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, FourSpace) ∞ (fun y => ↑(C.chart ↑(g z)) ↑y) (g z) ∧
+    Function.Bijective ⇑((mfderiv% fun y => ↑(C.chart ↑(g z)) ↑y) (g z))
+⊢ Function.Injective ⇑(fderiv ℝ (f ∘ g) z)
+
+exit=1 killed=None peak_rss_kb=4163248 secs=16 run=035-A9XStageWindow

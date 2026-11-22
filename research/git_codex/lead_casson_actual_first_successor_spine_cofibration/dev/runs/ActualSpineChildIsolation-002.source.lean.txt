@@ -1,0 +1,209 @@
+import ActualSpineChildChart
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualMitosis
+open Set Metric Topology ContinuousMap Function unitInterval
+open DifferentialGeometry.Topology
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open GlobalSelfPlumbing (Ambient portRadius normalRadius)
+open GlobalPlumbingInteriorCharts (localSource)
+open FiniteKinkCoreGraph (AxisInterval centerParameter centerParameter_value intervalSetoid)
+open FiniteKinkFundamentalGroup (quotientMap isQuotientMap_quotientMap)
+
+private def aroundPinch {n : ℕ} (k : Fin n) : Set (AxisInterval n) :=
+  {a | ∃ b : Bool, |(a:ℝ) - (centerParameter (k,b):ℝ)| < normalRadius}
+
+private theorem aroundPinch_open {n : ℕ} (k : Fin n) : IsOpen (aroundPinch k) := by
+  have he : aroundPinch k = ⋃ b : Bool, {a : AxisInterval n |
+    |(a:ℝ) - (centerParameter (k,b):ℝ)| < normalRadius} := by ext; simp [aroundPinch]
+  rw [he]
+  exact isOpen_iUnion fun b =>
+    isOpen_lt (continuous_subtype_val.sub continuous_const).abs continuous_const
+
+private theorem center_mem_aroundPinch {n : ℕ} (k j : Fin n) (b : Bool) :
+    centerParameter (j,b) ∈ aroundPinch k ↔ j = k := by
+  constructor
+  · rintro ⟨d,hd⟩
+    by_contra h
+    have hd' := FiniteKinkPorts.center_separation (j,b) (k,d)
+      (fun e => h (congrArg Prod.fst e))
+    rw [FiniteKinkPorts.center,FiniteKinkPorts.center,dist_eq_norm,← Complex.ofReal_sub,
+      Complex.norm_real,← centerParameter_value,← centerParameter_value] at hd'
+    exact (not_le_of_gt (hd.trans (by norm_num))) hd'
+  · rintro rfl
+    exact ⟨b,by norm_num [normalRadius]⟩
+
+private theorem pinch_saturated {n : ℕ} (k : Fin n) :
+    (quotientMap n) ⁻¹' ((quotientMap n) '' aroundPinch k) = aroundPinch k := by
+  ext a
+  constructor
+  · rintro ⟨b,hb,h⟩
+    have hr := Quotient.exact (s := intervalSetoid n) h
+    rcases hr with rfl | ⟨j,d,hd,ha⟩
+    · exact hb
+    · rw [ha,center_mem_aroundPinch]
+      rwa [hd,center_mem_aroundPinch] at hb
+  · exact fun ha => ⟨a,ha,rfl⟩
+
+private theorem aroundPinch_image_open {n : ℕ} (k : Fin n) :
+    IsOpen ((quotientMap n) '' aroundPinch k) := by
+  apply (isQuotientMap_quotientMap n).isCoinducing.isOpen_preimage.mp
+  rw [pinch_saturated]
+  exact aroundPinch_open k
+
+private def radiusEnd (n : ℕ) : AxisInterval n :=
+  ⟨FiniteKinkPorts.outerRadius n,neg_le_self (FiniteKinkPorts.outerRadius_pos n).le,le_rfl⟩
+
+private theorem axisGraphEndpoint_parameter {n : ℕ} (g : Fin n → Bool) :
+    axisGraphEndpoint g = quotientMap n (radiusEnd n) := by
+  apply (FiniteKinkCoreGraph.intervalQuotientHomeomorph g).injective
+  exact (Homeomorph.apply_symm_apply _ _).trans
+    (FiniteKinkCoreGraph.intervalQuotientHomeomorph_apply g (radiusEnd n)).symm
+
+private theorem radiusEnd_not_aroundPinch {n : ℕ} (k : Fin n) :
+    radiusEnd n ∉ aroundPinch k := by
+  rintro ⟨b,hb⟩
+  have h := FiniteKinkPorts.norm_center_le (k,b)
+  rw [FiniteKinkPorts.center,Complex.norm_real,← centerParameter_value] at h
+  have h' := le_abs_self (centerParameter (k,b):ℝ)
+  have hl := le_abs_self ((radiusEnd n:ℝ) - (centerParameter (k,b):ℝ))
+  change |FiniteKinkPorts.outerRadius n - (centerParameter (k,b):ℝ)| < normalRadius at hb
+  change FiniteKinkPorts.outerRadius n - (centerParameter (k,b):ℝ) ≤
+    |FiniteKinkPorts.outerRadius n - (centerParameter (k,b):ℝ)| at hl
+  change |(centerParameter (k,b):ℝ)| ≤ _ at h
+  unfold FiniteKinkPorts.outerRadius normalRadius at *
+  linarith
+
+variable (T : LevelTree) (v : Vertex T 6)
+local notation "W" => BranchVertex T v 1
+variable (w : W) (k : Fin (FirstCount T v w))
+
+private def pinchFamily : Set (FirstGraphFamily T v) :=
+  (fun z => (⟨w,z⟩ : FirstGraphFamily T v)) '' ((quotientMap (FirstCount T v w)) '' aroundPinch k)
+
+private theorem pinchFamily_open : IsOpen (pinchFamily T v w k) :=
+  isOpenMap_sigmaMk _ (aroundPinch_image_open k)
+
+private theorem pinchFamily_off_tip {p : FirstGraphFamily T v}
+    (hp : p ∈ pinchFamily T v w k) : p ∉ range (innerGraphTip T v) := by
+  obtain ⟨z,hz,rfl⟩ := hp
+  rintro ⟨u,hu⟩
+  have he : u = w := congrArg Sigma.fst hu
+  subst u
+  have he : axisGraphEndpoint (FirstSign T v w) = z := eq_of_heq (Sigma.mk.inj hu).2
+  subst z
+  rw [axisGraphEndpoint_parameter] at hz
+  apply radiusEnd_not_aroundPinch k
+  rw [← pinch_saturated k]
+  exact hz
+
+private def graphPart : C(FirstGraphFamily T v,FirstChildComplex T v) :=
+  ⟨adjunctionLower (i := collarArcFoot T v) (innerGraphTip T v),
+    continuous_adjunctionLower _ _⟩
+
+private theorem graphPart_pinches_open :
+    IsOpen (graphPart T v '' pinchFamily T v w k) := by
+  let U : Set (AdjunctionOffTrace.ParentAway (innerGraphTip T v)) :=
+    Subtype.val ⁻¹' pinchFamily T v w k
+  have hU : IsOpen U := (pinchFamily_open T v w k).preimage continuous_subtype_val
+  let J := (firstChildComplexMap T v).comp (graphPart T v)
+  have hJ : Injective J := (isClosedEmbedding_firstChildComplexMap T v).injective.comp
+    (Manifold.Attachment.adjunctionLower_injective (collarArcFoot T v) (innerGraphTip T v)
+      (fun _ _ h => congrArg Prod.fst h))
+  have hclosed : IsClosed (range (innerGraphTip T v)) := by
+    rw [← preimage_image_eq _ hJ]
+    have hf : (J '' range (innerGraphTip T v)).Finite := (Set.finite_range _).image _
+    exact hf.isClosed.preimage J.continuous
+  have he := AdjunctionOffTrace.isOpenEmbedding_parentAwayMap (collarArcFoot T v) (innerGraphTip T v)
+    (fun _ _ h => congrArg Prod.fst h) hclosed
+  have hEq : (AdjunctionOffTrace.parentAwayMap (collarArcFoot T v) (innerGraphTip T v)) '' U =
+      graphPart T v '' pinchFamily T v w k := by
+    ext x
+    constructor
+    · rintro ⟨p,hp,rfl⟩
+      exact ⟨p.val,hp,rfl⟩
+    · rintro ⟨p,hp,rfl⟩
+      exact ⟨⟨p,pinchFamily_off_tip T v w k hp⟩,hp,rfl⟩
+  rw [← hEq]
+  exact he.isOpenMap _ hU
+
+private theorem graphPart_pinches_off_tip {p : FirstChildComplex T v}
+    (hp : p ∈ graphPart T v '' pinchFamily T v w k) :
+    p ∉ range (firstChildComplexTip T v) := by
+  obtain ⟨z,hz,rfl⟩ := hp
+  rintro ⟨u,hu⟩
+  change adjunctionCell (collarArcFoot T v) (innerGraphTip T v) (u,1) =
+    adjunctionLower (i := collarArcFoot T v) (innerGraphTip T v) z at hu
+  obtain ⟨a,ha,_⟩ := (Manifold.Attachment.adjunctionCell_eq_lower_iff (collarArcFoot T v) (innerGraphTip T v)
+    (fun _ _ h => congrArg Prod.fst h) (u,1) z).mp hu
+  exact entryOne_ne_zero (congrArg Prod.snd ha).symm
+
+private theorem firstLeaf_injective : Injective (firstParentTreeLeaf T v) := by
+  intro a b h
+  have h' := congrArg (firstParentTreeMap T v) h
+  change firstParentEntryFamily T v (a,0) = firstParentEntryFamily T v (b,0) at h'
+  exact congrArg Prod.fst (firstParentEntryFamily_injective T v h')
+
+private theorem firstSuccessor_pinches_open :
+    IsOpen (firstSuccessorChildCell T v '' (graphPart T v '' pinchFamily T v w k)) := by
+  let U : Set (AdjunctionOffTrace.ParentAway (firstChildComplexTip T v)) :=
+    Subtype.val ⁻¹' (graphPart T v '' pinchFamily T v w k)
+  have hU : IsOpen U := (graphPart_pinches_open T v w k).preimage continuous_subtype_val
+  let J := firstChildComplexMap T v
+  have hclosed : IsClosed (range (firstChildComplexTip T v)) := by
+    rw [← preimage_image_eq _ (isClosedEmbedding_firstChildComplexMap T v).injective]
+    have hf : (J '' range (firstChildComplexTip T v)).Finite := (Set.finite_range _).image _
+    exact hf.isClosed.preimage J.continuous
+  have he := AdjunctionOffTrace.isOpenEmbedding_parentAwayMap (firstParentTreeLeaf T v)
+    (firstChildComplexTip T v) (firstLeaf_injective T v) hclosed
+  have hEq : (AdjunctionOffTrace.parentAwayMap (firstParentTreeLeaf T v) (firstChildComplexTip T v)) '' U =
+      firstSuccessorChildCell T v '' (graphPart T v '' pinchFamily T v w k) := by
+    ext x
+    constructor
+    · rintro ⟨p,hp,rfl⟩
+      exact ⟨p.val,hp,rfl⟩
+    · rintro ⟨p,hp,rfl⟩
+      exact ⟨⟨p,graphPart_pinches_off_tip T v w k hp⟩,hp,rfl⟩
+  rw [← hEq]
+  exact he.isOpenMap _ hU
+
+/-- The full physical graph near a child pinch has only the two original
+branches, in the transported native plumbing chart. -/
+theorem firstChildPinch_graph_neighborhood :
+    ∃ U : Set (Branch T v 1), IsOpen U ∧
+      (∀ q : localSource, q.val = 0 → firstChildPinchChart T v w k q ∈ U) ∧
+      U ⊆ range (firstChildPinchChart T v w k) ∧
+      (∀ q : localSource, firstChildPinchChart T v w k q ∈ U →
+        firstChildPinchChart T v w k q ∈ range (firstSuccessorComplexMap T v) →
+          ∃ (b : Bool) (u : ℝ), q.val = firstChildPinchCoord T v w k b u) := by
+  let V := firstSuccessorChildCell T v '' (graphPart T v '' pinchFamily T v w k)
+  obtain ⟨U,hU,hpre⟩ :=
+    (isClosedEmbedding_firstSuccessorComplexMap T v).isEmbedding.isInducing.isOpen_iff.mp
+      (firstSuccessor_pinches_open T v w k)
+  let O := U ∩ range (firstChildPinchChart T v w k)
+  refine ⟨O,hU.inter (firstChildPinchChart_openEmbedding T v w k).isOpen_range,?_,
+    inter_subset_right,?_⟩
+  · intro q hq
+    let a := centerParameter (k,false)
+    have ha : |(a:ℝ) - (centerParameter (k,false):ℝ)| < normalRadius := by
+      norm_num [a,normalRadius]
+    have hx := firstChildGraph_pinch_read T v w k false a ha
+    have hh : (firstChildPinchCoord T v w k false ((a:ℝ)-(centerParameter (k,false):ℝ))) = q.val := by
+      rw [hq, firstChildPinchCoord_real]
+      simp [a]
+    rw [← (congrArg (firstChildPinchChart T v w k) (Subtype.ext hh)),← hx]
+    have hG : firstSuccessorGraphCell T v ⟨w,quotientMap _ a⟩ ∈ V := by
+      exact ⟨_,⟨_,⟨_,⟨a,⟨false,ha⟩,rfl⟩,rfl⟩,rfl⟩,rfl⟩
+    exact ⟨(Set.ext_iff.mp hpre _).mpr hG,⟨_,rfl⟩⟩
+  · rintro q hq ⟨x,hx⟩
+    have hG : x ∈ V := (Set.ext_iff.mp hpre x).mp (hx ▸ hq.1)
+    obtain ⟨_,⟨_,⟨_,⟨a,⟨b,ha⟩,rfl⟩,rfl⟩,rfl⟩,rfl⟩ := hG
+    have he := (firstChildGraph_pinch_read T v w k b a ha).symm.trans hx
+    exact ⟨b,_,(congrArg Subtype.val ((firstChildPinchChart_openEmbedding T v w k).injective he)).symm⟩
+
+end Poincare4D.ActualMitosis

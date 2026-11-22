@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcLevel.lean:157:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (p, z)
+in the target expression
+  (fun t => F (p, t)) z ∈ V ∩ sideSet U s
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+f : ℝ → ↑(W U)
+hf : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ f
+V O : Set ↑(W U)
+hVf : MapsTo f (Icc 0 1) (V ∩ sideSet U s)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+ε : ℝ
+hε : 0 < ε
+flow : ↑(W U) × ℝ → ↑(W U)
+hFlow : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ flow (O ×ˢ Ioo (-ε) ε)
+hZero : ∀ w ∈ O, flow (w, 0) = w
+hLevel : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, N.ρ (flow (w, t)) = N.ρ w + t
+hStay : MapsTo flow (O ×ˢ Ioo (-ε) ε) V
+hSide : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, flow (w, t) ∈ sideSet U s ↔ w ∈ sideSet U s
+χ : ℝ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (z : ℝ), χ z ∈ Icc 0 1
+hSupp : tsupport χ ⊆ Icc 0 1 ∩ f ⁻¹' O
+S : Set ℝ := f ⁻¹' O
+hS : IsOpen S
+a : ArcParameter × ℝ → ℝ := fun q => χ q.2 * arcAffine q.1 q.2
+ha : ContDiff ℝ ∞ a
+haSmall : ∀ p ∈ ball 0 (ε / 2), ∀ (t : ℝ), a (p, t) ∈ Ioo (-ε) ε
+F : ArcParameter × ℝ → ↑(W U) := fun q => if q.2 ∈ S then flow (f q.2, a q) else f q.2
+hFix : ∀ (p : ArcParameter) (t : ℝ), χ t = 0 → F (p, t) = f t
+hF0 : ∀ (t : ℝ), F (0, t) = f t
+P₀ : Set ArcParameter := ball 0 (ε / 2)
+hsnd : ContMDiff 𝓘(ℝ, ArcParameter × ℝ) 𝓘(ℝ, ℝ) ∞ Prod.snd
+hOn : ContMDiffOn 𝓘(ℝ, ArcParameter × ℝ) nativeModel ∞ F (P₀ ×ˢ S)
+hGerm : ∀ (q : ArcParameter × ℝ), q.2 ∉ S → F =ᶠ[𝓝 q] f ∘ Prod.snd
+p : ArcParameter
+hp : p ∈ ball 0 (ε / 2)
+z : ℝ
+hz : z ∈ Icc 0 1
+h : z ∈ S
+⊢ (fun t => F (p, t)) z ∈ V ∩ sideSet U s
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CArcLevel.lean:159:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (p, z)
+in the target expression
+  (fun t => F (p, t)) z ∈ V ∩ sideSet U s
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+f : ℝ → ↑(W U)
+hf : ContMDiff 𝓘(ℝ, ℝ) nativeModel ∞ f
+V O : Set ↑(W U)
+hVf : MapsTo f (Icc 0 1) (V ∩ sideSet U s)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+ε : ℝ
+hε : 0 < ε
+flow : ↑(W U) × ℝ → ↑(W U)
+hFlow : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ flow (O ×ˢ Ioo (-ε) ε)
+hZero : ∀ w ∈ O, flow (w, 0) = w
+hLevel : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, N.ρ (flow (w, t)) = N.ρ w + t
+hStay : MapsTo flow (O ×ˢ Ioo (-ε) ε) V
+hSide : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, flow (w, t) ∈ sideSet U s ↔ w ∈ sideSet U s
+χ : ℝ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (z : ℝ), χ z ∈ Icc 0 1
+hSupp : tsupport χ ⊆ Icc 0 1 ∩ f ⁻¹' O
+S : Set ℝ := f ⁻¹' O
+hS : IsOpen S
+a : ArcParameter × ℝ → ℝ := fun q => χ q.2 * arcAffine q.1 q.2
+ha : ContDiff ℝ ∞ a
+haSmall : ∀ p ∈ ball 0 (ε / 2), ∀ (t : ℝ), a (p, t) ∈ Ioo (-ε) ε
+F : ArcParameter × ℝ → ↑(W U) := fun q => if q.2 ∈ S then flow (f q.2, a q) else f q.2
+hFix : ∀ (p : ArcParameter) (t : ℝ), χ t = 0 → F (p, t) = f t
+hF0 : ∀ (t : ℝ), F (0, t) = f t
+P₀ : Set ArcParameter := ball 0 (ε / 2)
+hsnd : ContMDiff 𝓘(ℝ, ArcParameter × ℝ) 𝓘(ℝ, ℝ) ∞ Prod.snd
+hOn : ContMDiffOn 𝓘(ℝ, ArcParameter × ℝ) nativeModel ∞ F (P₀ ×ˢ S)
+hGerm : ∀ (q : ArcParameter × ℝ), q.2 ∉ S → F =ᶠ[𝓝 q] f ∘ Prod.snd
+p : ArcParameter
+hp : p ∈ ball 0 (ε / 2)
+z : ℝ
+hz : z ∈ Icc 0 1
+h : z ∉ S
+⊢ (fun t => F (p, t)) z ∈ V ∩ sideSet U s
+
+exit=1 killed=None peak_rss_kb=4379600 secs=188 run=241-I3CArcLevel

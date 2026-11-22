@@ -1,0 +1,161 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:78:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+target : ℝ := (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2
+this : max r₁ ‖↑(γ 0).2‖ < normalRadius
+a✝ : (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2 ≤ r₁
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:81:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+target : ℝ := (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2
+ht_gt_r1 : r₁ < target
+this : max r₁ ‖↑(γ 0).2‖ < normalRadius
+a✝ : (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2 < ‖↑(γ 0).2‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:84:20: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+r₁ : ℝ
+hr₁ : r₁ < normalRadius
+D : SBDefiningData T := ActualStableStage.definingData T hT
+q : ℕ := T.kinkCount (N + 1) v
+c₀ : ℝ
+hc₀nn : 0 ≤ c₀
+hc₀_lt : c₀ < outerRadius (T.kinkCount (N + 1) v)
+hc₀_bound : ∀ (z : NodeHandle T (N + 1) v), c₀ < ‖↑z.1‖ → (nodeEmbedding T (N + 1) v) z ∉ ⋃ u, region T (N + 1 + 1) u
+b0r : ℝ := (c₀ + outerRadius q) / 2
+hb0_gt : c₀ < b0r
+hb0_lt : b0r < outerRadius q
+hb0_pos : 0 < b0r
+hb0_norm : ‖↑b0r‖ = b0r
+b0 : ↑(closedBall 0 (outerRadius q)) := ⟨↑b0r, ⋯⟩
+hnr_pos : 0 < normalRadius
+pt : ℝ → NodeHandle T (N + 1) v := fun t => (b0, ⟨↑(max 0 (min t normalRadius)), ⋯⟩)
+γ : ℝ → FullHandle T := fun t => (nodeEmbedding T (N + 1) v) (pt t)
+hγ_cont : Continuous γ
+hγ_off : ∀ (t : ℝ), γ t ∉ D.limitSet
+hγ0_lt : ‖↑(γ 0).2‖ < normalRadius
+hγ1_eq : ‖↑(γ normalRadius).2‖ = normalRadius
+target : ℝ := (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2
+ht_gt_r1 : r₁ < target
+ht_ge_0 : ‖↑(γ 0).2‖ ≤ target
+this : max r₁ ‖↑(γ 0).2‖ < normalRadius
+a✝ : normalRadius ≤ (max r₁ ‖↑(γ 0).2‖ + normalRadius) / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:90:33: error: invalid `▸` notation, expected result type of cast is 
+  ‖↑(γ t).2‖ < normalRadius
+however, the equality 
+  Eq.symm ht
+of type 
+  target = (fun t => ‖↑(γ t).2‖) t
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:91:4: error: invalid `▸` notation, expected result type of cast is 
+  r₁ < ‖↑(γ t).2‖
+however, the equality 
+  Eq.symm ht
+of type 
+  target = (fun t => ‖↑(γ t).2‖) t
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:91:24: error: invalid `▸` notation, expected result type of cast is 
+  ‖↑(γ t).2‖ < normalRadius
+however, the equality 
+  Eq.symm ht
+of type 
+  target = (fun t => ‖↑(γ t).2‖) t
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:108:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?x ∉ ?s
+in the target expression
+  x ∉ stageSet T n
+
+T : LevelTree
+hT : NoTerminalVertices T
+N : ℕ
+v : Vertex T (N + 1)
+D : SBDefiningData T := ActualStableStage.definingData T hT
+x : FullHandle T
+hxr : x ∈ region T (N + 1) v
+hxnr : ‖↑x.2‖ < normalRadius
+hxlim : x ∉ (ActualStableStage.definingData T hT).limitSet
+n : ℕ
+hn : x ∉ ⋃ w, D.region n w
+hnot : x ∉ stageSet T n
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:157:40: error: Application type mismatch: The argument
+  fun K => isPreconnected_subStage_sdiff_rim T hT N v K
+has type
+  ∀ (K : ℕ), IsPreconnected (subStage T (N + 1) v K \ normalRim T)
+but is expected to have type
+  (⋂ i, ?m.665 i).Nonempty
+in the application
+  isPreconnected_iUnion fun K => isPreconnected_subStage_sdiff_rim T hT N v K
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:157:30: error: Invalid argument name `x` for function `isPreconnected_iUnion`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: x̵α̲
+  • `ι`: x̵ι̲
+  • `s`: x̵s̲
+  • `h₁`: x̵h̲₁̲
+  • `h₂`: x̵h̲₂̲
+  • `u`: x̵u̲
+  • `v`: x̵v̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation7/dev/probe/R10FEndConnR44.lean:214:8: error: Type mismatch: After simplification, term
+  hxl
+ has type
+  @Membership.mem (FullHandle T) (Set (FullHandle T)) instMembership (actualRegions T).limitSet x
+but is expected to have type
+  @Membership.mem (FullHandle T) (Set (RootHandle T)) instMembership (actualRegions T).limitSet x
+
+exit=1 killed=None peak_rss_kb=4871360 secs=23 run=015-R10FEndConnR44

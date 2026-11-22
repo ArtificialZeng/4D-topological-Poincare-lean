@@ -1,0 +1,46 @@
+def Poincare4D.PlacementContractR3.SBDefiningData.positiveFrontier : {T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (D : Poincare4D.PlacementContractR3.SBDefiningData T) → Set D.K :=
+fun {T} D => ⇑D.q '' ({x | ‖↑x.2‖ = Poincare4D.GlobalSelfPlumbing.normalRadius} ∪ D.limitSet)
+def Poincare4D.PlacementContractR3.SBDefiningData.limitSet : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  Poincare4D.PlacementContractR3.SBDefiningData T → Set (Poincare4D.PlacementContractR3.FullHandle T) :=
+fun {T} D => ⋂ n, ⋃ v, D.region n v
+def Poincare4D.ActualAlphaDesign.designWhGen : (S : Poincare4D.ActualAlphaDesign.CantorTreeCode) →
+  ↑(Poincare4D.ActualAlphaDesign.designCarrier S) → ↑(Poincare4D.ActualAlphaDesign.designCarrier S) → Prop :=
+fun S a b =>
+  ∃ X Y,
+    (∀ (n : ℕ), Poincare4D.IdealDesign.SameStagePiece (Poincare4D.ActualAlphaDesign.pathDesignOf S) n ↑X ↑Y) ∧
+      ↑a = Poincare4D.ActualAlphaDesign.designChart X ∧ ↑b = Poincare4D.ActualAlphaDesign.designChart Y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect4.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualAlphaDesign.frontierSlice`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect4.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualAlphaDesign.cantorRadius`
+def Poincare4D.ActualBetaDesignR4.BetaPresentationR4.sphereQ : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {D : Poincare4D.PlacementContractR3.SBDefiningData T} →
+    (B : Poincare4D.ActualBetaDesignR4.BetaPresentationR4 D) → C(OnePoint ↑B.Interior, B.SphereQuotient) :=
+fun {T} {D} B => { toFun := Quotient.mk B.sphereBetaSetoid, continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect4.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2R5.SevenDeath`
+structure Poincare4D.Section10Skeleton.SevenDeath {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} (A B : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 6
+fields:
+  Poincare4D.Section10Skeleton.SevenDeath.stage : Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.Section10Skeleton.SevenDeath.first : self.stage 0 = A
+  Poincare4D.Section10Skeleton.SevenDeath.last : self.stage 7 = B
+  Poincare4D.Section10Skeleton.SevenDeath.compact : ∀ (j : Fin 8), IsCompact (self.stage j)
+  Poincare4D.Section10Skeleton.SevenDeath.smooth : (j : Fin 8) →
+      Poincare4D.Section10Skeleton.SmoothFourPiece U (self.stage j)
+  Poincare4D.Section10Skeleton.SevenDeath.inclusion : ∀ (j : Fin 7), self.stage j.castSucc ⊆ self.stage j.succ
+  Poincare4D.Section10Skeleton.SevenDeath.death : ∀ (j : Fin 7),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.stage j.castSucc) (self.stage j.succ) ⋯
+constructor:
+  Poincare4D.Section10Skeleton.SevenDeath.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {A B : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    (stage : Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)) (first : stage 0 = A) (last : stage 7 = B)
+    (compact : ∀ (j : Fin 8), IsCompact (stage j))
+    (smooth : (j : Fin 8) → Poincare4D.Section10Skeleton.SmoothFourPiece U (stage j))
+    (inclusion : ∀ (j : Fin 7), stage j.castSucc ⊆ stage j.succ)
+    (death : ∀ (j : Fin 7), Poincare4D.Section10Skeleton.Pi1Zero (stage j.castSucc) (stage j.succ) ⋯) :
+    Poincare4D.Section10Skeleton.SevenDeath A B
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect4.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2F.Pi1Data`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect4.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2.C2Algebra.colOpsMatrix`
+
+exit=1 killed=None peak_rss_kb=4679008 secs=15 run=004-inspect4

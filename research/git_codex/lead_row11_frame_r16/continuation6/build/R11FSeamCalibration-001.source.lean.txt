@@ -1,0 +1,184 @@
+import R11FAnnularOpenPatch
+
+noncomputable section
+
+namespace Poincare4D.R11F
+
+open Set Metric Topology TopologicalSpace ReferenceWhitneyIsotopy
+open scoped ContinuousMap
+
+variable {S : Type} [TopologicalSpace S] {r n : ℝ}
+  {ret : C(disk r × disk n,S)} {g : C(disk (2*r),S)} {D A : Set S} {p q : S}
+  (K : RelativePhaseRead r n ret g D A) (hr : 0 < r)
+
+/-- The calibrated chart must read the literal H4 marking at every point of
+the seam fiber. Normalized phase measurements enforce only a direction. -/
+theorem calibrated_seam_product_exact
+    (E : AnnularCalibration hr K.seamGauge K.outerGauge)
+    (T : RelativeProductAtlas r n ret g D A p q) (h : ChartReadsCalibration K hr E T)
+    (z : GaugeCircle r) (w : disk n) :
+    ret (innerPoint z,w) ∈ K.tube.target ∧
+      K.tube.symm (ret (innerPoint z,w)) = (z.val,(K.seamGauge z : ℂ)*w.val) := by
+  have h' := h (seamOnAnnulus hr z) w
+  change T.adapted.chart (T.param ((innerPoint z).val,w.val)) ∈ K.tube.target ∧
+    K.tube.symm (T.adapted.chart (T.param ((innerPoint z).val,w.val))) =
+      (z.val,(E.angle (seamOnAnnulus hr z) : ℂ)*w.val) at h'
+  rw [T.handle_eq hr.le (innerPoint z,w),E.seam] at h'
+  exact h'
+
+theorem calibrated_seam_probe_radius
+    (E : AnnularCalibration hr K.seamGauge K.outerGauge)
+    (T : RelativeProductAtlas r n ret g D A p q) (h : ChartReadsCalibration K hr E T)
+    (z : GaugeCircle r) :
+    ‖(K.tube.symm (seamProbe ret K.radius_pos z)).2‖ = n/2 := by
+  have he := (calibrated_seam_product_exact K hr E T h z
+    (seamProbeParam K.radius_pos z).2).2
+  change K.tube.symm (seamProbe ret K.radius_pos z) =
+    (z.val,(K.seamGauge z : ℂ)*normalProbe n) at he
+  rw [he,norm_mul,Circle.norm_coe,one_mul,normalProbe,Complex.norm_real,
+    Real.norm_of_nonneg (by linarith [K.radius_pos])]
+
+private def halfNormal : (ℂ × ℂ) ≃ₜ (ℂ × ℂ) where
+  toFun p := (p.1,p.2/2)
+  invFun p := (p.1,2*p.2)
+  left_inv := by intro p; exact Prod.ext rfl (by ring)
+  right_inv := by intro p; exact Prod.ext rfl (by ring)
+  continuous_toFun := continuous_fst.prodMk (continuous_snd.div_const _)
+  continuous_invFun := continuous_fst.prodMk (continuous_const.mul continuous_snd)
+
+private def halfTube : OpenPartialHomeomorph (ℂ × ℂ) S :=
+  halfNormal.toOpenPartialHomeomorph.trans K.tube
+
+private theorem halfTube_source (x : ℂ × ℂ) :
+    x ∈ (halfTube K).source ↔ (x.1,x.2/2) ∈ K.tube.source := by
+  rw [halfTube,OpenPartialHomeomorph.trans_source]
+  exact ⟨fun h => h.2,fun h => ⟨mem_univ _,h⟩⟩
+
+private theorem halfTube_target :
+    (halfTube K).target = K.tube.target := by
+  simp [halfTube]
+
+private theorem halfTube_inverse (x : S) :
+    (halfTube K).symm x = ((K.tube.symm x).1,2*(K.tube.symm x).2) := rfl
+
+/-- A rescaling in the comparison tube changes the sample radius, while
+keeping the same gluing, marked return and prescribed outer Whitney ray. -/
+private def halfNormalRead : RelativePhaseRead r n ret g D A where
+  radius_pos := K.radius_pos
+  outer := K.outer
+  tube := halfTube K
+  center_read z := by
+    have h := K.center_read z
+    refine ⟨(halfTube_source K _).mpr (by simpa using h.1),?_⟩
+    change K.tube (z.val,(0 : ℂ)/2) = _
+    simpa using h.2
+  seam_in z := by rw [halfTube_target]; exact K.seam_in z
+  outer_in z := by rw [halfTube_target]; exact K.outer_in z
+  seam_base z := K.seam_base z
+  outer_base z := K.outer_base z
+  seam_nonzero z := mul_ne_zero (by norm_num) (K.seam_nonzero z)
+  outer_nonzero z := mul_ne_zero (by norm_num) (K.outer_nonzero z)
+
+private theorem halfNormalRead_full (h : FullAnnularTube K) :
+    FullAnnularTube (halfNormalRead K) := by
+  intro z w
+  change (z.val,w.val) ∈ (halfTube K).source
+  apply (halfTube_source K _).mpr
+  let v : disk n := ⟨w.val/2,mem_closedBall_zero_iff.mpr (by
+    have hw := mem_closedBall_zero_iff.mp w.property
+    rw [norm_div,Complex.norm_ofNat]
+    linarith [K.radius_pos])⟩
+  exact h z v
+
+private theorem standard_tube_full (T : RelativeProductAtlas r n ret g D A p q) (hn : 0 < n) :
+    FullAnnularTube (phaseReadOfAtlas T hr hn) := by
+  intro z w
+  change (z.val,w.val) ∈ (T.param.trans T.adapted.chart).source
+  rw [OpenPartialHomeomorph.trans_source]
+  have hin : (z.val,w.val) ∈ disk (2*r) ×ˢ disk n :=
+    ⟨(annulusInDisk z).property,w.property⟩
+  exact ⟨T.domain hin,T.adapted.room (T.in_room hin)⟩
+
+private theorem standard_seam_raw (T : RelativeProductAtlas r n ret g D A p q)
+    (hn : 0 < n) (z : GaugeCircle r) :
+    (phaseReadOfAtlas T hr hn).tube.symm (seamProbe ret hn z) = (z.val,normalProbe n) := by
+  let T' := T.param.trans T.adapted.chart
+  have he : T' (z.val,normalProbe n) = seamProbe ret hn z :=
+    T.handle_eq hr.le (seamProbeParam hn z)
+  rw [← he]
+  apply T'.left_inv
+  exact standard_tube_full hr T hn (seamOnAnnulus hr z) (seamProbeParam hn z).2
+
+private theorem standard_outer_raw (T : RelativeProductAtlas r n ret g D A p q)
+    (hn : 0 < n) (z : GaugeCircle r) :
+    (phaseReadOfAtlas T hr hn).tube.symm ((phaseReadOfAtlas T hr hn).outer.sample z) =
+      (2*z.val,normalProbe n) := by
+  change (T.param.trans T.adapted.chart).symm
+    ((T.param.trans T.adapted.chart) (2*z.val,normalProbe n)) = _
+  apply (T.param.trans T.adapted.chart).left_inv
+  exact standard_tube_full hr T hn (rimOnAnnulus hr z) (seamProbeParam hn z).2
+
+private theorem doubled_probe (n : ℝ) : (2 : ℂ)*normalProbe n = (n : ℂ) := by
+  unfold normalProbe
+  push_cast
+  ring
+
+private theorem halfNormalRead_seam (T : RelativeProductAtlas r n ret g D A p q)
+    (hn : 0 < n) (z : GaugeCircle r) :
+    (halfNormalRead (phaseReadOfAtlas T hr hn)).seamGauge z = 1 := by
+  apply Subtype.ext
+  let v := ((halfNormalRead (phaseReadOfAtlas T hr hn)).tube.symm (seamProbe ret hn z)).2
+  change v / ((‖v‖ : ℝ) : ℂ) = 1
+  have hv : v = (n : ℂ) := by
+    dsimp only [v,halfNormalRead,halfTube_inverse]
+    rw [standard_seam_raw hr T hn z,doubled_probe]
+  rw [hv,Complex.norm_real,Real.norm_of_nonneg hn.le,div_self]
+  exact_mod_cast hn.ne'
+
+private theorem halfNormalRead_outer (T : RelativeProductAtlas r n ret g D A p q)
+    (hn : 0 < n) (z : GaugeCircle r) :
+    (halfNormalRead (phaseReadOfAtlas T hr hn)).outerGauge z = 1 := by
+  apply Subtype.ext
+  let K₀ := phaseReadOfAtlas T hr hn
+  let v := ((halfNormalRead K₀).tube.symm (K₀.outer.sample z)).2
+  change v / ((‖v‖ : ℝ) : ℂ) = 1
+  have hv : v = (n : ℂ) := by
+    dsimp only [v,halfNormalRead,halfTube_inverse,K₀]
+    rw [standard_outer_raw hr T hn z,doubled_probe]
+  rw [hv,Complex.norm_real,Real.norm_of_nonneg hn.le,div_self]
+  exact_mod_cast hn.ne'
+
+/-- An existing adapted atlas, a measured full annular tube and a winding
+certificate can coexist with a failure of exact seam calibration. -/
+theorem full_annular_tube_zero_winding_without_calibrated_atlas :
+    ∃ M : FittedAmbientModel, ∃ K : RelativePhaseRead (1/2 : ℝ) (1/2 : ℝ)
+      M.localModel.marked.returnedProduct M.localModel.marked.coreShadow.glue modelD modelA,
+      FullAnnularTube K ∧ K.defect (by norm_num) = 0 ∧
+      Nonempty (AnnularCalibration (by norm_num) K.seamGauge K.outerGauge) ∧
+      ¬ CalibratedAtlasInput K (by norm_num) (whitneyPt 4 (-1)) (whitneyPt 4 1) := by
+  obtain ⟨M,⟨T⟩⟩ := referenceRelativeAtlas_nonempty
+  have hpos : (0 : ℝ) < 1/2 := by norm_num
+  let K₀ := phaseReadOfAtlas T hpos hpos
+  let K := halfNormalRead K₀
+  have hs := halfNormalRead_seam hpos T hpos
+  have ho := halfNormalRead_outer hpos T hpos
+  let E : AnnularCalibration hpos K.seamGauge K.outerGauge :=
+    ⟨ContinuousMap.const _ 1,fun z => (hs z).symm,fun z => (ho z).symm⟩
+  have hz : K.defect hpos = 0 := by
+    unfold RelativePhaseRead.defect
+    rw [show K.outerGauge = K.seamGauge from ContinuousMap.ext (fun z => (ho z).trans (hs z).symm),
+      sub_self]
+  refine ⟨M,K,halfNormalRead_full K₀ (standard_tube_full hpos T hpos),hz,⟨E⟩,?_⟩
+  intro h
+  obtain ⟨E',T',ht⟩ := h ⟨E⟩
+  let z : GaugeCircle (1/2 : ℝ) :=
+    ⟨(1/2 : ℝ),mem_sphere_zero_iff_norm.mpr (by rw [Complex.norm_real]; norm_num)⟩
+  have hh := calibrated_seam_probe_radius K hpos E' T' ht z
+  have he : (K.tube.symm (seamProbe M.localModel.marked.returnedProduct K.radius_pos z)).2 =
+      ((1/2 : ℝ) : ℂ) := by
+    change 2*(K₀.tube.symm (seamProbe M.localModel.marked.returnedProduct hpos z)).2 = _
+    rw [standard_seam_raw hpos T hpos z,doubled_probe]
+  rw [he,Complex.norm_real] at hh
+  norm_num at hh
+
+end Poincare4D.R11F

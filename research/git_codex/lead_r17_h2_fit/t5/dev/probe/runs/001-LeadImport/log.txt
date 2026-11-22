@@ -1,0 +1,15 @@
+@Poincare4D.H2N.joint_y_pieceR2_nonempty : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U) (i : ℕ),
+  Nonempty (Poincare4D.H2F.CorneredPiece ((Poincare4D.H2N.jointLayoutR2 O B X).Yplus i).carrier)
+@Poincare4D.H2N.a2_on_jointR2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U),
+  Poincare4D.H2F.A2TargetR2 (Poincare4D.H2N.jointLayoutR2 O B X) (Poincare4D.H2N.jointSlabsR2 O B X)
+    (Poincare4D.H2N.jointPushR2 O B X)
+
+exit=0 killed=None peak_rss_kb=4801808 secs=25 run=001-LeadImport

@@ -1,0 +1,86 @@
+originalStripUnitDefect_subset_balls C : originalStripUnitDefect C ⊆ C.strip.closedSmallBalls
+OriginalSupportedAscentField.defectCalibrationSweep_subset A : A.defectCalibrationSweep ⊆ A.calibrationSweep
+OriginalSupportedAscentField.chosen_times_off_defectCalibrationSweep A
+  T : T.cancellationField = A.field →
+  ∀ {x : ↑(W U)}, x ∉ A.defectCalibrationSweep → T.τ₀ x = S.f x - C.a ∧ T.τ₁ x = C.b - S.f x
+OriginalSupportedAscentField.calibrated_germs_on_physical_ends A
+  T : T.cancellationField = A.field →
+  (∀ x ∈ A.changeSupport, nativeModel.IsInteriorPoint x) →
+    ∀ {x : ↑(W U)},
+      x ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U) →
+        NativeRelativeCancelTransit.calibrated T =ᶠ[𝓝 x] S.f ∧
+          ∀ᶠ (y : ↑(W U)) in 𝓝 x, T.cancellationField y = C.strip.V y
+OriginalSupportedAscentField.calibrated_germs_on_original_endfaces A
+  T : T.cancellationField = A.field →
+  ∀ {x : ↑(W U)},
+    x ∈ Z.lower ∪ Z.upper →
+      NativeRelativeCancelTransit.calibrated T =ᶠ[𝓝 x] S.f ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, T.cancellationField y = C.strip.V y
+fun {N} =>
+  original_defectSweep_clear_of_marked_unit : ∀ {N : Set ↑(W U)},
+  IsOpen[instTopologicalSpaceSubtype] N →
+    closure[instTopologicalSpaceSubtype] D.N ⊆ N →
+      (∀ x ∈ N,
+          ∀ t ∈ Icc (-(C.b - C.a)) (C.b - C.a),
+            S.f (C.flow.flow t x) ∈ Icc C.a C.b → dfV fiveModel S.f C.strip.V (C.flow.flow t x) = -1) →
+        Disjoint (originalSweep C (C.b - C.a) (originalStripUnitDefect C)) (closure[instTopologicalSpaceSubtype] D.N)
+OriginalSupportedAscentField.marked_calibration_of_oldDefect_clear A
+  T : T.cancellationField = A.field →
+  originalSweep C (C.b - C.a) A.changeSupport ⊆ originalCancellationRoom D →
+    Disjoint (originalSweep C (C.b - C.a) (originalStripUnitDefect C)) (closure[instTopologicalSpaceSubtype] D.N) →
+      EqOn (NativeRelativeCancelTransit.calibrated T) D.base D.N ∧
+        ∃ M,
+          IsOpen[instTopologicalSpaceSubtype] M ∧
+            closure[instTopologicalSpaceSubtype] D.N ⊆ M ∧
+              ∀ x ∈ M,
+                NativeRelativeCancelTransit.calibrated T =ᶠ[𝓝 x] S.f ∧
+                  ∀ᶠ (y : ↑(W U)) in 𝓝 x, T.cancellationField y = C.strip.V y
+@exists_original_transit_with_cleared_changeSweep : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S} {K : Set ↑(W U)} (X : OneCrossing C),
+  IsCompact K →
+    closure (range X.gamma) ⊆ interior K →
+      K ⊆ originalCancellationRoom D →
+        (∀ (O : Set ↑(W U)),
+            IsOpen O →
+              closure (range X.gamma) ⊆ O →
+                ∃ L,
+                  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L ∧
+                    originalLyapunovBad C K L ⊆ O ∧ ∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) →
+          ∃ M R O L A c T,
+            M = K ∩ closure R.O ∧
+              IsCompact M ∧
+                closure (range X.gamma) ⊆ interior M ∧
+                  IsOpen O ∧
+                    closure (range X.gamma) ⊆ O ∧
+                      O ⊆ M ∧
+                        O ⊆ originalCancellationRoom D ∩ S.f ⁻¹' Ioo C.a C.b ∧
+                          OriginalNoReturn C M O ∧
+                            T.cancellationField = A.field ∧
+                              (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q =>
+                                  T.cancellationFlow.toFun q.1 q.2) ∧
+                                (∀ (x : ↑(W U)) (t : ℝ),
+                                    (T.cancellationFlow.toFun t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                                      (T.cancellationFlow.toFun t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                                  originalSweep C (C.b - C.a) A.changeSupport ⊆ originalCancellationRoom D ∧
+                                    (∀ x ∈ A.changeSupport, nativeModel.IsInteriorPoint x) ∧
+                                      EqOn (NativeRelativeCancelTransit.calibrated T) S.f A.defectCalibrationSweepᶜ
+OWNED_MODULE B2SOriginalStripUnitDefect declarations=9
+OWNED_MODULE B2SOriginalDefectCalibration declarations=11
+OWNED_MODULE B2SOriginalMarkedDefectClearance declarations=5
+SUPPLIER_PASS B2SOriginalModifiedTransitProducer Poincare4D.B2S.exists_original_modified_native_transit
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.agreement
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.protected_agreement
+SUPPLIER_PASS B2SOriginalModifiedSweep Poincare4D.B2S.OriginalSupportedAscentField.calibrationSweep
+SUPPLIER_PASS B2SSweptClearanceTarget Poincare4D.B2S.originalSweep
+SUPPLIER_PASS B2SSweptClearanceTarget Poincare4D.B2S.OriginalSweptRoom.sweep_in
+SUPPLIER_PASS B2SSweptClearance Poincare4D.B2S.exists_stripWidth_sweptRoom
+SUPPLIER_PASS B2SSweptClearance Poincare4D.B2S.originalSweep_compact
+SUPPLIER_PASS B2SSweptCalibration Poincare4D.B2S.mem_originalSweep_iff
+SUPPLIER_PASS NativeNormalChartInterior Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.morseNormalChart_ball_interior
+SUPPLIER_PASS NativeGradientFlowLaws Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.flow_interior_iff
+SUPPLIER_PASS NativeCancelDynamicsTools Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_of_agree
+SUPPLIER_PASS NativeCancelDynamicsTools Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_neg_of_agree
+SUPPLIER_PASS NativeAvoidingTransit Poincare4D.NativeAvoidingTransit.chosen_times_of_finite_avoidance
+SUPPLIER_PASS NativeRelativeCancelTransit Poincare4D.NativeRelativeCancelTransit.calibrated_eq_of_times
+SUPPLIER_PASS B2SData Poincare4D.B2S.MorseState.fixed
+B2S_ORIGINAL_MARKED_SWEEP_CLEARANCE_PASS owned=25 closure=64552 axioms=[Quot.sound, Classical.choice, propext]

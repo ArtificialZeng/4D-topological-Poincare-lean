@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XFiniteWallTest.lean:18:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XFiniteWallTest.lean:27:6: error: Tactic `decide` failed to reduce
+  @decide (1 < ↑2) (LinearOrder.toDecidableLT 1 ↑2)
+to `true` or `false`.
+
+After unfolding the instances `decidableLTOfDecidableLE`, `decidable_of_decidable_of_iff`, `decidable_of_iff`, `instDecidableAnd`, `Classical.decRel`, `Classical.propDecidable`, and `LinearOrder.toDecidableLT`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XFiniteWallTest.lean:49:49: error: Application type mismatch: The argument
+  unitSphere_pathConnected ?m.334
+has type
+  IsPathConnected (Metric.sphere 0 1)
+but is expected to have type
+  IsPathConnected univ
+in the application
+  isPathConnected_iff_pathConnectedSpace.mp (unitSphere_pathConnected ?m.334)
+'Poincare4D.H3X.sphere2_complement_finite_connected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.no_sphere_crosses_with_finite_wall_preimage' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5076096 secs=120 run=153-H3XFiniteWallTest

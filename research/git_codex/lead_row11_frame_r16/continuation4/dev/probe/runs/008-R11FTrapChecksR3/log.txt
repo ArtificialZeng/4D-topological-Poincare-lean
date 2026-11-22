@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation4/dev/probe/R11FTrapChecksR3.lean:31:8: error: invalid `▸` notation, expected result type of cast is 
+  (fun t => F.flow.height (F.flow.map t p)) a < (fun t => F.flow.height (F.flow.map t p)) b
+however, the equality 
+  he
+of type 
+  F.flow.map b p = F.flow.map (b - a) (F.flow.map a p)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation4/dev/probe/R11FTrapChecksR3.lean:52:53: error: Application type mismatch: The argument
+  hlt
+has type
+  (fun t => F.flow.height (F.flow.map t p)) t < (fun t => F.flow.height (F.flow.map t p)) (t + 1)
+but is expected to have type
+  ?m.236 < F.flow.height w
+in the application
+  not_lt_of_ge (LE.le.trans (h.separates (F.flow.map t p) ht) ?m.237) hlt
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation4/dev/probe/R11FTrapChecksR3.lean:61:47: error: Application type mismatch: The argument
+  ht
+has type
+  F.flow.map t p ∈ S
+but is expected to have type
+  F.flow.map (t - 1) p ∈ S
+in the application
+  h.separates (F.flow.map (t - 1) p) ht
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation4/dev/probe/R11FTrapChecksR3.lean:77:18: error: invalid `▸` notation, expected result type of cast is 
+  Q.flowExport.flow.map (T.time s) (selectedPlusStart Pk Ho b i c s) ∈ Pk.toR3.T.M2 i
+however, the equality 
+  T.arrive s
+of type 
+  (v.band.exit clear) s = (selectedR3World Pk Ho).flow.map (T.time s) (plusSource (selectedR3World Pk Ho) b i c s)
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4988192 secs=93 run=008-R11FTrapChecksR3

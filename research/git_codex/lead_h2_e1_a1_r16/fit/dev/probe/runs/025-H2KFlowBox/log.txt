@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KFlowBox.lean:89:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(J.prodChartTo (flowWord J.F J.H (↑q.1, q.2))).1
+in the target expression
+  ↑(J.prodChartTo (J.prodChartInv q)).1 = ↑q.1
+
+case fst
+A : Type
+inst✝ : TopologicalSpace A
+d : A → ℝ × ℝ
+K C : Set A
+a : ℝ
+J : ProductFlowData d K C a
+q : ↑K × ℝ × ℝ
+hq : q ∈ Prod.snd ⁻¹' depthBox a
+h₁ : flowWord J.F J.H (↑q.1, q.2) ∈ J.region
+h₂ : d (flowWord J.F J.H (↑q.1, q.2)) = q.2
+⊢ ↑(J.prodChartTo (J.prodChartInv q)).1 = ↑q.1
+
+exit=1 killed=None peak_rss_kb=4822576 secs=77 run=025-H2KFlowBox

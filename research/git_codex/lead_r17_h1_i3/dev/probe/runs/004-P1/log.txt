@@ -1,0 +1,13 @@
+@HandleResultR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        (X : Set ↑(Section10Skeleton.W U)) →
+          (N : NeatFrontier U X) →
+            (mode : Mode) → {j : ℕ} → (Fin j → HandleSiteR2 X N mode) → Set ↑(Section10Skeleton.W U) → Type
+@HandleSiteR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} → (X : Set ↑(Section10Skeleton.W U)) → NeatFrontier U X → Mode → Type
+
+exit=0 killed=None peak_rss_kb=4371120 secs=27 run=004-P1

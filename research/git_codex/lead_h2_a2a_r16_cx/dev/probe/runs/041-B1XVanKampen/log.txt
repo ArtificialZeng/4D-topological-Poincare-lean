@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XVanKampen.lean:65:17: error: Type mismatch
+  q x ≫ f ≫ Groupoid.inv (q y)
+has type
+  Quiver.Hom.{?u.4, u_1} b b
+but is expected to have type
+  Quiver.Hom.{?u.4, 0} (SingleObj.star (End b)) (SingleObj.star (End b))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XVanKampen.lean:92:4: error: Type mismatch
+  q { as := ⟨↑y.as, hy⟩ } ≫ Groupoid.inv (k ⟨↑y.as, ⋯⟩)
+has type
+  { as := x₀ } ⟶ { as := x₀ }
+but is expected to have type
+  FundamentalGroup (↑U) x₀
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XVanKampen.lean:115:8: error: Type mismatch
+  (overlapRetractionWeight x₀ q k ((FundamentalGroupoid.map (interToRight U V)).obj y))⁻¹ *
+    overlapRetractionWeight x₀ q k ((FundamentalGroupoid.map (interToRight U V)).obj x)
+has type
+  FundamentalGroup (↑U) x₀
+but is expected to have type
+  { as := x₀ } ⟶ { as := x₀ }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XVanKampen.lean:144:8: error: Type mismatch
+  q { as := x₀ } ≫ ?m.102 ≫ Groupoid.inv (q { as := x₀ })
+has type
+  Quiver.Hom.{u_1, u_1} { as := x₀ } { as := x₀ }
+but is expected to have type
+  Quiver.Hom.{u_1, 0} (L.obj ((FundamentalGroupoid.map (subsetToAmbient U)).obj ?m.88))
+    (L.obj ((FundamentalGroupoid.map (subsetToAmbient U)).obj ?m.89))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XVanKampen.lean:146:71: error: Application type mismatch: The argument
+  p
+has type
+  FundamentalGroup (↑U) x₀
+but is expected to have type
+  ?m.123 ⟶ ?m.124
+in the application
+  Functor.hcongr_hom (LocalFunctorData.extension_comp_left F hU hV hcover) p
+
+exit=1 killed=None peak_rss_kb=1964656 secs=4 run=041-B1XVanKampen

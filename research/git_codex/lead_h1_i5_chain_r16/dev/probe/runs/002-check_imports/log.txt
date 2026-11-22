@@ -1,0 +1,77 @@
+@Poincare4D.H1.Handle.i5GeometryW : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop
+@Poincare4D.H1.Handle.H1I2.improveTargets_of_geometry : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.H1.Handle.i2GeometryW R →
+    Poincare4D.H1.Handle.i3GeometryW R →
+      Poincare4D.H1.Handle.i4GeometryWR21 R →
+        Poincare4D.H1.Handle.i5GeometryW R →
+          Poincare4D.H1.Handle.stagesMeetFrontier R → ∀ k < 5, Poincare4D.H1.improveTarget R k
+@Poincare4D.H1.Handle.handleNeatTargetR2_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (mode : Poincare4D.H1.Handle.Mode), Poincare4D.H1.Handle.handleNeatTargetR2 U mode
+@Poincare4D.H1.neatPieceTarget_of_level : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, Poincare4D.H1.neatLevelTarget U → Poincare4D.H1.neatPieceTarget U
+@Poincare4D.H1.neatLevelTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P), Poincare4D.H1.neatLevelTarget U
+def Poincare4D.ProperEndExhaustion.StepControl.{u, v, w} : {W : Type u} →
+  {P : Type v} →
+    {Q : Type w} →
+      [inst : TopologicalSpace W] →
+        [inst_1 : TopologicalSpace P] →
+          [inst_2 : TopologicalSpace Q] →
+            C(P, W) → C(Q, W) → C(↑unitInterval × W, W) → C(↑unitInterval × W, W) → Set W → Set W → Prop :=
+fun {W} {P} {Q} [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q] i j H J K L =>
+  (∀ (t : ↑unitInterval), ∀ x ∉ L, H (t, x) ∉ K) ∧
+    (∀ (t : ↑unitInterval), ∀ x ∉ L, J (t, x) ∉ K) ∧
+      (∀ (x : W) (γ : Path x x),
+          (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K) ∧
+        (∀ (x : P) (γ : Path x x),
+            (∀ (t : ↑unitInterval), i (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), i (F t) ∉ K) ∧
+          ∀ (x : Q) (γ : Path x x),
+            (∀ (t : ↑unitInterval), j (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), j (F t) ∉ K
+@DifferentialGeometry.Topology.VanKampen.fundamentalGroup_isPushout : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace ↑U] [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)],
+          DifferentialGeometry.Topology.VanKampen.basedGroupSquareIsPushoutStatement U V x₀ hx₀
+@DifferentialGeometry.Topology.VanKampen.fundamentalGroupEquivAmalgamatedProduct : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (U V : Set X) →
+      IsOpen U →
+        IsOpen V →
+          U ∪ V = Set.univ →
+            (x₀ : X) →
+              (hx₀ : x₀ ∈ U ∩ V) →
+                [PathConnectedSpace ↑U] →
+                  [PathConnectedSpace ↑V] →
+                    [PathConnectedSpace ↑(U ∩ V)] →
+                      DifferentialGeometry.Topology.VanKampen.fundamentalGroupAmalgamatedProduct U V x₀ hx₀ ≃*
+                        FundamentalGroup X x₀
+@DifferentialGeometry.Topology.integralRelativeOpenExcisionIso : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (n : ℕ) →
+      (A B : Set X) →
+        IsOpen A →
+          IsOpen B →
+            A ∪ B = Set.univ →
+              (DifferentialGeometry.Topology.integralRelativeHomology n
+                  (DifferentialGeometry.Topology.subspaceIntersection A B) ≅
+                DifferentialGeometry.Topology.integralRelativeHomology n A)
+@DifferentialGeometry.Topology.integralRelative_exact_relative : ∀ {X : Type u_1} [inst : TopologicalSpace X] (n : ℕ)
+  (A : Set X),
+  Function.Exact ⇑(DifferentialGeometry.Topology.integralAbsoluteToRelative (n + 1) A)
+    ⇑(DifferentialGeometry.Topology.integralRelativeConnecting n A)
+@DifferentialGeometry.Topology.simplyConnectedSpace_sphere_of_two_le : ∀ {k : ℕ},
+  2 ≤ k → SimplyConnectedSpace ↑(Metric.sphere 0 1)
+
+exit=0 killed=None peak_rss_kb=4261760 secs=61 run=002-check_imports

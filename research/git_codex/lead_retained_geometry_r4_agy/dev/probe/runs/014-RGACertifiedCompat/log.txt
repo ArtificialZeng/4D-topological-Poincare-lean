@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:145:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑φ.symm (↑φ.toPartialEquiv ↑z)
+in the target expression
+  ↑φ.symm.toPartialEquiv (↑φ.toPartialEquiv ↑z) ∈ (↑ea).source
+
+case left.mp
+T : LevelTree
+hT : NoTerminalVertices T
+hcomp : ActualCertifiedStageCompat T hT
+n m : ℕ
+e : ↑((certD hT).FiniteChart n)
+f : ↑((certD hT).FiniteChart m)
+a b : ℕ
+h : a ≤ b
+ea : ↑((certD hT).FiniteChart a)
+eb : ↑((certD hT).FiniteChart b)
+this✝² : ChartedSpace H4 ↑(Stage T a) := (certifiedSmoothStage T a).charts
+this✝¹ : IsManifold (𝓡∂ 4) ∞ ↑(Stage T a) := (certifiedSmoothStage T a).manifold
+this✝ : ChartedSpace H4 ↑(Stage T b) := (certifiedSmoothStage T b).charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage T b) := (certifiedSmoothStage T b).manifold
+y : H4
+hy : y ∈ (certOffChart hT a ea).target ∩ ↑(certOffChart hT a ea).symm ⁻¹' (certOffChart hT b eb).source
+x : ↥(offStageDomain hT a a)
+hxe : x ∈ {p | ↑p ∈ (↑ea).source}
+hxy : offLimitPoint hT a x = ↑(transport (offStageDomain hT a a) ⋯ (offLimitPoint hT a) ⋯ ↑ea).symm y
+φ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) ↑(Stage T a) ↑(Stage T b) ∞
+hxφ : ↑x ∈ φ.source
+hφeq : EqOn (⇑(stageMap T h)) (↑φ.toPartialEquiv) φ.source
+ψ : OpenPartialHomeomorph (↑(Stage T b)) H4 := φ.toOpenPartialHomeomorph.symm ≫ₕ ↑ea
+g : OpenPartialHomeomorph (↑(offLimit hT)) H4 := transport (offStageDomain hT b b) ⋯ (offLimitPoint hT b) ⋯ ψ
+U : Set ↑(offLimit hT) := offLimitPoint hT a '' {z | ↑z ∈ φ.source ∧ ↑z ∈ (↑ea).source}
+hU_open : IsOpen U
+hcompat_gb : Compat g (certOffChart hT b eb)
+z : ↥(offStageDomain hT a a)
+hzφ : ↑z ∈ φ.source
+hze : ↑z ∈ (↑ea).source
+left✝ : offLimitPoint hT a z ∈ (certOffChart hT a ea).source
+zb : ↥(offStageDomain hT b b) := ⟨(stageMap T h) ↑z, ⋯⟩
+hfz : ↑φ.toPartialEquiv ↑z = ↑zb
+⊢ ↑φ.symm.toPartialEquiv (↑φ.toPartialEquiv ↑z) ∈ (↑ea).source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:162:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑φ.symm (↑φ.toPartialEquiv ↑z)
+in the target expression
+  ↑↑ea ↑z = ↑↑ea (↑φ.symm.toPartialEquiv (↑φ.toPartialEquiv ↑z))
+
+case right
+T : LevelTree
+hT : NoTerminalVertices T
+hcomp : ActualCertifiedStageCompat T hT
+n m : ℕ
+e : ↑((certD hT).FiniteChart n)
+f : ↑((certD hT).FiniteChart m)
+a b : ℕ
+h : a ≤ b
+ea : ↑((certD hT).FiniteChart a)
+eb : ↑((certD hT).FiniteChart b)
+this✝² : ChartedSpace H4 ↑(Stage T a) := (certifiedSmoothStage T a).charts
+this✝¹ : IsManifold (𝓡∂ 4) ∞ ↑(Stage T a) := (certifiedSmoothStage T a).manifold
+this✝ : ChartedSpace H4 ↑(Stage T b) := (certifiedSmoothStage T b).charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage T b) := (certifiedSmoothStage T b).manifold
+y : H4
+hy : y ∈ (certOffChart hT a ea).target ∩ ↑(certOffChart hT a ea).symm ⁻¹' (certOffChart hT b eb).source
+x : ↥(offStageDomain hT a a)
+hxe : x ∈ {p | ↑p ∈ (↑ea).source}
+hxy : offLimitPoint hT a x = ↑(transport (offStageDomain hT a a) ⋯ (offLimitPoint hT a) ⋯ ↑ea).symm y
+φ : PartialDiffeomorph (𝓡∂ 4) (𝓡∂ 4) ↑(Stage T a) ↑(Stage T b) ∞
+hxφ : ↑x ∈ φ.source
+hφeq : EqOn (⇑(stageMap T h)) (↑φ.toPartialEquiv) φ.source
+ψ : OpenPartialHomeomorph (↑(Stage T b)) H4 := φ.toOpenPartialHomeomorph.symm ≫ₕ ↑ea
+g : OpenPartialHomeomorph (↑(offLimit hT)) H4 := transport (offStageDomain hT b b) ⋯ (offLimitPoint hT b) ⋯ ψ
+U : Set ↑(offLimit hT) := offLimitPoint hT a '' {z | ↑z ∈ φ.source ∧ ↑z ∈ (↑ea).source}
+hU_open : IsOpen U
+hcompat_gb : Compat g (certOffChart hT b eb)
+z : ↥(offStageDomain hT a a)
+hzφ : ↑z ∈ φ.source
+right✝ : ↑z ∈ (↑ea).source
+hw : offLimitPoint hT a z ∈ (certOffChart hT a ea).source ∩ U
+zb : ↥(offStageDomain hT b b) := ⟨(stageMap T h) ↑z, ⋯⟩
+hfz : ↑φ.toPartialEquiv ↑z = ↑zb
+⊢ ↑↑ea ↑z = ↑↑ea (↑φ.symm.toPartialEquiv (↑φ.toPartialEquiv ↑z))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:172:56: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.EqOnSource.symm' heq_ag
+has type
+  ((certOffChart hT a ea).restr U).symm ≈ (g.restr U).symm
+but is expected to have type
+  g.restr U ≈ (certOffChart hT a ea).restr U
+in the application
+  OpenPartialHomeomorph.EqOnSource.trans' (refl (certOffChart hT a ea).symm)
+    (OpenPartialHomeomorph.EqOnSource.symm' heq_ag)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_agy/dev/probe/RGACertifiedCompat.lean:219:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+in the target expression
+  ↑(offLimitPoint hT n xo) = ↑(↑(certRetChart hT n c).symm p)
+
+case right
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+c : ↑((certD hT).FiniteChart n)
+p : H4
+hp : p ∈ (certFinChart hT n c).source
+x : ↥(stableDomain hT n n)
+hxc : x ∈ {p | ↑p ∈ (↑c).source}
+he : stablePoint hT n x = ↑(transport (stableDomain hT n n) ⋯ (stablePoint hT n) ⋯ ↑c).symm p
+hv : ↑↑c ↑x = p
+xo : ↥(offStageDomain hT n n) := ⟨↑x, ⋯⟩
+hxo : offLimitPoint hT n xo ∈ (certOffChart hT n c).source
+hval : ↑(certOffChart hT n c) (offLimitPoint hT n xo) = p
+hlo : ↑(certOffChart hT n c).symm p = offLimitPoint hT n xo
+⊢ ↑(offLimitPoint hT n xo) = ↑(↑(certRetChart hT n c).symm p)
+
+exit=1 killed=None peak_rss_kb=4490080 secs=40 run=014-RGACertifiedCompat

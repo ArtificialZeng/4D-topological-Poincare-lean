@@ -1,0 +1,144 @@
+def Manifold.IsImmersionAtOfComplement.{u, u_1, u_2, u_5, u_7, u_9, u_11, u_13} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      {E'' : Type u} →
+        (F : Type u_5) →
+          [inst_1 : NormedAddCommGroup E] →
+            [inst_2 : NormedSpace 𝕜 E] →
+              [inst_3 : NormedAddCommGroup E''] →
+                [inst_4 : NormedSpace 𝕜 E''] →
+                  [inst_5 : NormedAddCommGroup F] →
+                    [NormedSpace 𝕜 F] →
+                      {H : Type u_7} →
+                        [inst_7 : TopologicalSpace H] →
+                          {G : Type u_9} →
+                            [inst_8 : TopologicalSpace G] →
+                              ModelWithCorners 𝕜 E H →
+                                ModelWithCorners 𝕜 E'' G →
+                                  {M : Type u_11} →
+                                    [inst : TopologicalSpace M] →
+                                      [ChartedSpace H M] →
+                                        {N : Type u_13} →
+                                          [inst : TopologicalSpace N] →
+                                            [ChartedSpace G N] → WithTop ℕ∞ → (M → N) → M → Prop :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} {E''} F [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'']
+    [NormedSpace 𝕜 E''] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H} [TopologicalSpace H] {G} [TopologicalSpace G] I J
+    {M} [TopologicalSpace M] [ChartedSpace H M] {N} [TopologicalSpace N] [ChartedSpace G N] n f x =>
+  Manifold.LiftSourceTargetPropertyAt I J n f x (Manifold.ImmersionAtProp F I J M N)
+Manifold.IsSmoothEmbedding.isEmbedding
+Manifold.IsImmersionOfComplement.sumInl
+Manifold.IsImmersionAtOfComplement.mk_of_charts
+Manifold.IsImmersionAt.isImmersionAtOfComplement_complement
+Manifold.IsImmersionAt.continuousAt
+Manifold.IsImmersion.isImmersionOfComplement_complement
+Manifold.IsImmersionAt.equiv
+Manifold.IsSmoothEmbedding.exists_contMDiffOn_slice_chart
+Manifold.IsImmersionAt.mem_domChart_source
+Manifold.IsImmersionAtOfComplement.mfderiv_injective
+Manifold.IsImmersionAt.map_target_subset_target
+Manifold.IsImmersion.prodMap
+Manifold.IsImmersion.isDiffImmersionAt
+Manifold.IsImmersionAtOfComplement.instNormedAddCommGroupSmallComplement
+Manifold.IsImmersionOfComplement.prodMap
+Manifold.IsImmersionAtOfComplement.codChart
+Manifold.IsImmersionAtOfComplement.smallEquiv
+Manifold.IsImmersionAtOfComplement.property
+Manifold.IsImmersionAt.isDiffImmersionAt
+Manifold.IsImmersionAt
+Manifold.IsSmoothEmbedding.rec
+Manifold.IsImmersionAtOfComplement.equiv_symm_extend_codChart_apply
+Manifold.IsImmersionAtOfComplement.continuousAt
+Manifold.IsImmersionAt.codChart
+Manifold.IsImmersionAt.mk_of_charts
+Manifold.IsImmersionAtOfComplement.equiv
+Manifold.IsImmersionAtOfComplement.domChart_mem_maximalAtlas
+Manifold.IsImmersionAt.of_opens
+Manifold.IsImmersion.id
+Manifold.IsImmersionAtOfComplement.target_subset_preimage_target
+Manifold.IsSmoothEmbedding
+Manifold.IsImmersionAtOfComplement.trans_F
+Manifold.IsImmersionOfComplement.comp_diffeomorph
+Manifold.IsImmersionAtOfComplement.congr_of_eventuallyEq
+Manifold.IsSmoothEmbedding.prodMap
+Manifold.IsImmersionAtOfComplement.source_subset_preimage_source
+Manifold.IsImmersion.of_opens
+Manifold.IsImmersionAt.comp_diffeomorph
+Manifold.IsSmoothEmbedding.contMDiff
+Manifold.IsImmersionAtOfComplement.isImmersionAt
+Manifold.IsImmersionAt.domChart
+Manifold.IsImmersionAtOfComplement.continuousOn
+Manifold.IsImmersionAtOfComplement.small
+Manifold.IsImmersionAtOfComplement.domChart
+Manifold.IsSmoothEmbedding.sumInr
+Manifold.IsImmersion.congr
+Manifold.IsImmersionAt.mk_of_continuousAt
+Manifold.IsImmersionAtOfComplement.congr_iff_of_eventuallyEq
+Manifold.IsImmersionAtOfComplement.contMDiffAt
+Manifold.IsImmersionAtOfComplement.instNormedSpaceSmallComplement
+Manifold.IsImmersionAtOfComplement.exists_contMDiffOn_slice_chart
+Manifold.IsImmersionAt.complement
+Manifold.IsImmersionAt.instNormedSpaceComplement
+Manifold.IsImmersionAtOfComplement.writtenInCharts
+Manifold.IsImmersionAt.property
+Manifold.IsImmersionOfComplement
+Manifold.IsImmersionOfComplement.isImmersionAt
+Manifold.IsImmersionAtOfComplement.isDiffImmersionAt
+Manifold.IsSmoothEmbedding.recOn
+Manifold.IsSmoothEmbedding.isImmersion
+Manifold.IsImmersionAt.congr_iff
+Manifold.IsImmersionOfComplement.mfderiv_injective
+Manifold.IsImmersionAtOfComplement
+Manifold.IsImmersionOfComplement.trans_F
+Manifold.IsImmersionAt.contMDiffOn
+Manifold.IsImmersionAtOfComplement.prodMap
+Manifold.IsImmersionAt.continuousOn
+Manifold.IsImmersionAtOfComplement.comp_diffeomorph
+Manifold.IsImmersion.instNormedSpaceComplement
+Manifold.IsImmersionOfComplement.isDiffImmersionAt
+Manifold.IsImmersionAtOfComplement.contMDiffOn_equiv_symm_extend_codChart
+Manifold.IsImmersionAtOfComplement.of_opens
+Manifold.IsImmersionAtOfComplement.codChart_mem_maximalAtlas
+Manifold.IsSmoothEmbedding.sumInl
+Manifold.IsImmersionOfComplement.isImmersion
+Manifold.IsImmersionAt.contMDiffAt
+Manifold.IsImmersionAtOfComplement.mk_of_continuousAt
+Manifold.IsImmersionAtOfComplement.mapsto_domChart_source_codChart_source
+Manifold.IsImmersion.mfderiv_injective
+Manifold.IsImmersionAtOfComplement.codChart.congr_simp
+Manifold.IsImmersion.comp_diffeomorph
+Manifold.IsImmersionAt.writtenInCharts
+Manifold.IsImmersionOfComplement.congr_F
+Manifold.IsImmersionAtOfComplement.domChart.congr_simp
+Manifold.IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt
+Manifold.IsImmersionAt.prodMap
+Manifold.IsImmersionAt.mem_codChart_source
+Manifold.IsImmersionAt.congr_of_eventuallyEq
+Manifold.IsImmersionAtOfComplement.mem_codChart_source
+Manifold.IsImmersion.instNormedAddCommGroupComplement
+Manifold.IsSmoothEmbedding.casesOn
+Manifold.IsImmersionAtOfComplement.map_target_subset_target
+Manifold.IsImmersionOfComplement.congr
+Manifold.IsImmersionAt.instNormedAddCommGroupComplement
+Manifold.IsSmoothEmbedding.of_opens
+Manifold.IsImmersionAt.source_subset_preimage_source
+Manifold.IsImmersion.contMDiff
+Manifold.IsImmersionOfComplement.sumInr
+Manifold.IsImmersionAt.target_subset_preimage_target
+Manifold.IsImmersionAtOfComplement.equiv.congr_simp
+Manifold.IsSmoothEmbedding.id
+Manifold.IsImmersionAtOfComplement.mem_domChart_source
+Manifold.IsImmersionOfComplement.id
+Manifold.IsImmersionOfComplement.contMDiff
+Manifold.IsImmersionAt.domChart_mem_maximalAtlas
+Manifold.IsImmersion
+Manifold.IsImmersionAtOfComplement.smallComplement
+Manifold.IsImmersionAtOfComplement.congr_F
+Manifold.IsImmersion.isImmersionAt
+Manifold.IsImmersionAt.codChart_mem_maximalAtlas
+Manifold.IsSmoothEmbedding.mk
+Manifold.IsImmersion.complement
+Manifold.IsImmersionAtOfComplement.contMDiffOn
+Manifold.IsImmersionAt.mfderiv_injective
+Manifold.IsImmersionOfComplement.of_opens
+
+exit=0 killed=None peak_rss_kb=2820384 secs=8 run=048-InspectImm2

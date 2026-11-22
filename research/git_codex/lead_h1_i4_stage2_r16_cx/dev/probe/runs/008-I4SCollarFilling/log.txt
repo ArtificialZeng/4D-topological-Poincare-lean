@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SCollarFilling.lean:120:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F ⟨↑?q, ⋯⟩
+in the target expression
+  ↑(F (sphereIntoDisk q₀)) = ↑(A.frontierRead (collarTurn 0))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hOi : O ⊆ interiorStratum U
+g : C(↑UnitDisk, ↑X)
+hgO : ∀ (z : ↑UnitDisk), ↑(g z) ∈ O
+hgF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(g z) ∈ frontier X
+e : C(CollarCircle, ↑CollarSphere) := { toFun := ⇑collarCircleToSphere, continuous_toFun := ⋯ }
+e' : C(↑CollarSphere, CollarCircle) := { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ }
+f : C(↑CollarSphere, ↑(frontier X)) := collarDiskBoundary g hgF
+f₀ : C(CollarCircle, ↑(frontier X)) := f.comp e
+G : Fin 1 → I5PeriodicEmbeddedRead N O
+left✝ : Pairwise fun i j => Disjoint (range (G i).read) (range (G j).read)
+hTrack : ∀ (i : Fin 1), ∃ H, ∀ (z : ↑I × CollarCircle), ↑(H z) ∈ O
+A : I5RegularCircleGerm X O := (G 0).germ
+H : f₀.Homotopy (G 0).germ.frontierRead
+hHO : ∀ (z : ↑I × CollarCircle), ↑(H z) ∈ O
+F₀ : C(↑UnitDisk, ↑(O ∩ X)) := { toFun := fun z => ⟨↑(g z), ⋯⟩, continuous_toFun := ⋯ }
+A₀ : C(↑CollarSphere, ↑(O ∩ X)) := { toFun := fun z => ⟨↑(A.frontierRead (e' z)), ⋯⟩, continuous_toFun := ⋯ }
+he : ∀ (z : ↑CollarSphere), e (e' z) = z
+H₀ : (F₀.comp sphereIntoDisk).Homotopy A₀ :=
+  { toFun := fun z => ⟨↑(H (z.1, e' z.2)), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := e (collarTurn 0)
+F : C(DGP.DiskDomain (Disk 2), ↑(O ∩ X))
+hF : ∀ (q : ↑CollarSphere), F ⟨↑q, ⋯⟩ = A₀ q
+hEq : F.comp sphereIntoDisk = A₀
+HC : A₀.Homotopy (ContinuousMap.const (↑CollarSphere) (F (sphereIntoDisk q₀))) := hEq ▸ diskBoundaryContraction F q₀
+t : ↑I
+⊢ ↑(F (sphereIntoDisk q₀)) = ↑(A.frontierRead (collarTurn 0))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SCollarFilling.lean:133:6: error: 'change' tactic failed, pattern
+  ↑((diskBoundaryContraction F q₀) (v, q₀)) = ?m.921
+is not definitionally equal to target
+  ↑(HC (v, q₀)) = ↑(A.frontierRead (collarTurn 0))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SCollarFilling.lean:147:10: error: invalid `▸` notation, expected result type of cast is 
+  (collarDiskBoundary g hgF).Homotopic
+    (A.frontierRead.comp { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ })
+however, the equality 
+  hleft
+of type 
+  f₀.comp e' = f
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_stage2_r16_cx/source/I4SCollarFilling.lean:149:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F ⟨↑?q, ⋯⟩
+in the target expression
+  ↑(F (sphereIntoDisk q)) = M.circle.map ↑q
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X O : Set ↑(W U)
+N : NeatFrontier U X
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hOi : O ⊆ interiorStratum U
+g : C(↑UnitDisk, ↑X)
+hgO : ∀ (z : ↑UnitDisk), ↑(g z) ∈ O
+hgF : ∀ (z : ↑UnitDisk), ↑z ∈ sphere 0 1 → ↑(g z) ∈ frontier X
+e : C(CollarCircle, ↑CollarSphere) := { toFun := ⇑collarCircleToSphere, continuous_toFun := ⋯ }
+e' : C(↑CollarSphere, CollarCircle) := { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ }
+f : C(↑CollarSphere, ↑(frontier X)) := collarDiskBoundary g hgF
+f₀ : C(CollarCircle, ↑(frontier X)) := f.comp e
+G : Fin 1 → I5PeriodicEmbeddedRead N O
+left✝ : Pairwise fun i j => Disjoint (range (G i).read) (range (G j).read)
+hTrack : ∀ (i : Fin 1), ∃ H, ∀ (z : ↑I × CollarCircle), ↑(H z) ∈ O
+A : I5RegularCircleGerm X O := (G 0).germ
+H : f₀.Homotopy (G 0).germ.frontierRead
+hHO : ∀ (z : ↑I × CollarCircle), ↑(H z) ∈ O
+F₀ : C(↑UnitDisk, ↑(O ∩ X)) := { toFun := fun z => ⟨↑(g z), ⋯⟩, continuous_toFun := ⋯ }
+A₀ : C(↑CollarSphere, ↑(O ∩ X)) := { toFun := fun z => ⟨↑(A.frontierRead (e' z)), ⋯⟩, continuous_toFun := ⋯ }
+he : ∀ (z : ↑CollarSphere), e (e' z) = z
+H₀ : (F₀.comp sphereIntoDisk).Homotopy A₀ :=
+  { toFun := fun z => ⟨↑(H (z.1, e' z.2)), ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+q₀ : ↑CollarSphere := e (collarTurn 0)
+F : C(DGP.DiskDomain (Disk 2), ↑(O ∩ X))
+hF : ∀ (q : ↑CollarSphere), F ⟨↑q, ⋯⟩ = A₀ q
+hEq : F.comp sphereIntoDisk = A₀
+HC : A₀.Homotopy (ContinuousMap.const (↑CollarSphere) (F (sphereIntoDisk q₀))) := hEq ▸ diskBoundaryContraction F q₀
+J : (ambientCollarLoop A.frontierRead).Homotopy (Path.refl ↑(A.frontierRead (collarTurn 0))) :=
+  { toFun := fun z => ↑(HC (z.1, e (collarTurn z.2))), continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯,
+    prop' := ⋯ }
+M : I5MarkedRegularCircle X O
+hMA : EqOn M.circle.map A.read (sphere 0 1)
+hRead : M.frontierRead = A.frontierRead
+q : ↑CollarSphere
+⊢ ↑(F (sphereIntoDisk q)) = M.circle.map ↑q
+
+exit=1 killed=None peak_rss_kb=4402304 secs=139 run=008-I4SCollarFilling

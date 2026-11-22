@@ -1,0 +1,22 @@
+import RGCConsumerTheorems
+open Set Metric Topology
+#check isConnected_connectedComponentIn_iff
+#check isConnected_connectedComponentIn
+#check isPreconnected_connectedComponentIn
+#check connectedComponentIn_eq_image
+#check IsPreconnected.subset_connectedComponent
+#check IsPreconnected.subset_connectedComponentIn
+#check ConnectedComponents.mk_eq_mk_iff
+#check ConnectedComponents.mk_eq_mk
+#check ConnectedComponents.eq
+#check connectedComponent_eq
+#check isPreconnected_range
+#check isPreconnected_iff_preconnectedSpace
+#check IsOpen.isOpenEmbedding_subtypeVal
+#check isOpenMap_subtype_val
+#check Metric.mem_closure_iff
+#check IsQuotientMap.isOpen_preimage
+#check exists_compact_between
+#check isProperMap_iff_isClosedMap_and_compact_fibers
+#check isOpen_singleton_iff
+#check isPreconnected_iff_subset_of_disjoint

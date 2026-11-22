@@ -1,0 +1,18 @@
+import PlacementSanityR3
+import PlacementSanityR2
+import ActualOffLimitRetainedSmooth
+import ActualRetainedDensity
+import FiniteSpinesInstances
+import BetaIntFieldsTarget
+import BetaRecognitionAdapter
+import JointMeetingChecks
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+#check @Poincare4D.PlacementContractR3.RetainedGeometry
+#check @Poincare4D.ActualOffLimitStage.offLimitManifold
+#check @Poincare4D.ActualSBDefining.actualSBDefiningData
+#check @Poincare4D.ActualStableStage.definingData
+#check @Poincare4D.FiniteSpinesAssembly.allNodeSpines
+#check @Poincare4D.BetaInterior.geometry_iff_interiorConditions
+#check @Poincare4D.BetaSphereBridge.beta_recognition_of_compact_core
+#check @Poincare4D.JointAssociation.Meeting.ConsumerBinding.beta_common_instantiation

@@ -1,0 +1,25 @@
+import R11FSanity
+import R11FAnnulus
+import R11FGlue
+open Set Topology
+#check Circle.exp
+#check Circle.exp_surjective
+#check Circle.exp_eq_exp
+#check Circle.exp_inj
+#check Circle.continuous_exp
+#check Circle.periodic_exp
+#check Circle.norm_coe
+#check Circle.arg
+#check Circle.exp_arg
+#check Complex.arg_le_pi
+#check Complex.neg_pi_lt_arg
+#check Complex.exp_periodic
+#check Bornology.IsBounded.exists_norm_le
+#check Homeomorph.prodCongr
+#check Real.continuous_piecewise
+#check Set.IsCompact.prod
+#check IsCompact.prod
+#check IsCompact.of_isClosed_subset
+#check Prod.norm_def
+#check isCompact_Icc
+#check Complex.ContinuousLinearEquiv

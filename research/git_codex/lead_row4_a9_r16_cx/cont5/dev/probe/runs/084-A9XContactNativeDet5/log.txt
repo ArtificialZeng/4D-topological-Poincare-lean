@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:70:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ
+    (⇑stripScaling ∘
+      sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 (nativePortAtlas a)) I.source
+        (A9A.inwardTorus Q r hr a) p ((A9A.inwardTorus Q r hr a) p))
+    x
+in the target expression
+  Function.Injective
+    ⇑(fderiv ℝ (⇑stripScaling ∘ Z) (↑(inwardTorusSource.chart (rightArmTorusParam a)) (rightArmTorusParam a)))
+
+Q : LevelTree
+a : PortIndex Q 1
+p : ↑S1 × ↑S1 := rightArmTorusParam a
+T : C(↑S1 × ↑S1, R2.Complement Q) := joinedTorus a
+r : ℝ := Row34R3.witnessedRadius
+hr : 0 < Row34R3.witnessedRadius ∧ Row34R3.witnessedRadius < 1 := Row34R3.witnessedRadius_bounds
+x : ℂ := ↑(inwardTorusSource.chart p) p
+A₀ : IntersectionAmbient (SpineComplement (SpinesR3Assembly.finiteSpines Q 2) 1) :=
+  complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 (nativePortAtlas a)
+Z : Plane → FourSpace := sheetCoordinates A₀ inwardTorusSource T p (T p)
+I : ImmersedSurface (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 (nativePortAtlas a))
+  (A9A.inwardTorus Q r hr a) :=
+  actualInwardTorusImmersion Q a a r hr
+h : ↑↑((Row34R3.inwardTorus Q r hr a) p) ∈ (strictNativeChart a).target
+he : rightArmTorusNativeSheet a = ⇑stripScaling ∘ Z
+hd :
+  DifferentiableAt ℝ
+    (sheetCoordinates (complementAmbient (SpinesR3Assembly.finiteSpines Q 2) 1 (nativePortAtlas a)) I.source
+      (A9A.inwardTorus Q r hr a) p ((A9A.inwardTorus Q r hr a) p))
+    (↑(I.source.chart p) p)
+⊢ Function.Injective
+    ⇑(fderiv ℝ (⇑stripScaling ∘ Z) (↑(inwardTorusSource.chart (rightArmTorusParam a)) (rightArmTorusParam a)))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:116:6: error: Application type mismatch: The argument
+  Filter.EventuallyEq.symm (rightArmCoreNativeSheet_germ a)
+has type
+  (fun u => rightArmRaw (Q.sign 1 a.fst a.snd) (u.re, u.im)) =ᶠ[𝓝 rightArmCorePlaneParam] rightArmCoreNativeSheet a
+but is expected to have type
+  G =ᶠ[𝓝 y] ?m.369 ∘ ⇑A
+in the application
+  DifferentiableAt.congr_of_eventuallyEq (DifferentiableAt.comp y ?m.370 (ContinuousLinearMap.differentiableAt A))
+    (Filter.EventuallyEq.symm (rightArmCoreNativeSheet_germ a))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/cont5/dev/probe/A9XContactNativeDet5.lean:126:31: error: Application type mismatch: The argument
+  h1
+has type
+  (F x).1 ≠ 0
+of sort `Prop` but is expected to have type
+  Type ?u.224
+of sort `Type (?u.224 + 1)` in the application
+  @DifferentiableAt.norm h1
+
+exit=1 killed=None peak_rss_kb=4534608 secs=9 run=084-A9XContactNativeDet5

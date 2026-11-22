@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:36:34: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right_false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:37:15: error: linarith failed to find a contradiction
+a r : ℝ
+hr : 0 < r
+ha : r < a
+t : ↑unitInterval
+h₀ : 0 ≤ ↑t
+h₁ : ↑t ≤ 1
+a✝ : r * (↑t - if False then 1 else 0) ≤ -a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:37:28: error: linarith failed to find a contradiction
+a r : ℝ
+hr : 0 < r
+ha : r < a
+t : ↑unitInterval
+h₀ : 0 ≤ ↑t
+h₁ : ↑t ≤ 1
+a✝ : a ≤ r * (↑t - if False then 1 else 0)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:38:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:52:18: error(lean.invalidField): Invalid field `resolved_left`: The environment does not contain `Iff.resolved_left`, so it is not possible to project the field `resolved_left` from an expression
+  mul_eq_zero
+of type
+  ?m.67 * ?m.68 = 0 ↔ ?m.67 = 0 ∨ ?m.68 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:50:72: error: unsolved goals
+capLower : Bool
+r : ℝ
+hr : 0 < r
+t : ↑unitInterval
+⊢ r * (↑t - if capLower = true then 1 else 0) = 0 ↔ t = if capLower = true then 1 else 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |((bevelLine false r) t).1|
+in the target expression
+  ¬|r * (↑t - 0)| < r ↔ t = 1
+
+case false
+r : ℝ
+hr : 0 < r
+t : ↑unitInterval
+h₀ : 0 ≤ ↑t
+h₁ : ↑t ≤ 1
+hs : if false = true then ((bevelLine false r) t).1 ≤ 0 else 0 ≤ ((bevelLine false r) t).1
+⊢ ¬|r * (↑t - 0)| < r ↔ t = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KBevelMarks.lean:67:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |((bevelLine true r) t).1|
+in the target expression
+  ¬|r * (↑t - 1)| < r ↔ t = 0
+
+case true
+r : ℝ
+hr : 0 < r
+t : ↑unitInterval
+h₀ : 0 ≤ ↑t
+h₁ : ↑t ≤ 1
+hs : if true = true then ((bevelLine true r) t).1 ≤ 0 else 0 ≤ ((bevelLine true r) t).1
+⊢ ¬|r * (↑t - 1)| < r ↔ t = 0
+
+exit=1 killed=None peak_rss_kb=4859680 secs=69 run=061-H2KBevelMarks

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:95:10: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.isClosedEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:96:4: error: Type mismatch
+  IsEmbedding.comp IsEmbedding.subtypeVal
+    (IsEmbedding.comp (Homeomorph.isEmbedding e.toHomeomorph)
+      (IsEmbedding.comp (Homeomorph.isEmbedding (Homeomorph.smulOfNeZero s (LT.lt.ne' hs))) IsEmbedding.subtypeVal))
+has type
+  IsEmbedding (Subtype.val ∘ ⇑e.toHomeomorph ∘ ⇑(Homeomorph.smulOfNeZero s ⋯) ∘ Subtype.val)
+but is expected to have type
+  Continuous fun x => s • ↑x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:92:51: error: Application type mismatch: The argument
+  Continuous.smul continuous_const continuous_subtype_val
+has type
+  Continuous[instTopologicalSpaceSubtype, ?m.127] ((fun x => ?m.115) • Subtype.val)
+but is expected to have type
+  Continuous fun x => s • ↑x
+in the application
+  Continuous.comp (Diffeomorph.continuous e) (Continuous.smul continuous_const continuous_subtype_val)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:100:21: error: Application type mismatch: The argument
+  U
+has type
+  Opens Y
+but is expected to have type
+  ℝ
+in the application
+  chartBall U
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:101:2: error: No applicable extensionality theorem found for type
+  Set Y
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:126:30: error(lean.unknownIdentifier): Unknown identifier `e`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation5/dev/probe/R10FAmbientShrinkR42.lean:127:57: error(lean.unknownIdentifier): Unknown identifier `e.toHomeomorph.isEmbedding`
+
+exit=1 killed=None peak_rss_kb=4847888 secs=13 run=034-R10FAmbientShrinkR42

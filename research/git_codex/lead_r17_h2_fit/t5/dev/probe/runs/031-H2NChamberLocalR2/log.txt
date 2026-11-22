@@ -1,0 +1,768 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:56:55: error: Type mismatch
+  congrArg Prod.fst hrd
+has type
+  (B.depths.cut y, ridgeDepth O i j.1 y).1 = (l (k, t).2).1
+but is expected to have type
+  B.depths.cut y = B.radius * ↑t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:63:8: error: 'change' tactic failed, pattern
+  B.depths.cut y = B.radius * (B.depths.cut y / B.radius)
+is not definitionally equal to target
+  (↑E y).2.1 = ((↑E y).1, l t).2.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:141:17: warning: Variable name `hnL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:220:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% f y ∘SL mfderiv% ↑e.symm (↑e y)) v0
+in the target expression
+  (mfderiv% f y) ((mfderiv% ↑e.symm (↑e y)) v0) ≠ 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S F U0 : Set ↑(W U)
+f : ↑(W U) → ℝ
+x : ↑(W U)
+hS : IsClosed[instTopologicalSpaceSubtype] S
+hU0 : IsOpen[instTopologicalSpaceSubtype] U0
+hxU0 : x ∈ U0
+hfree : U0 ⊆ freeBand O i
+hF_fr : F ⊆ frontier S
+hfr_cov : ∀ y ∈ U0, y ∈ frontier S → y ∈ F
+hf : ∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y
+hsurj : Surjective ⇑(mfderiv% f x)
+hcar : ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ S ↔ 0 ≤ f y
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel x
+hnb : x ∉ cylinderBoundary U
+V : Opens ShellE
+hV : ↑(extChartAt nativeModel x) x ∈ V
+hread :
+  ∀ z ∈ V,
+    z ∈ (extChartAt nativeModel x).target ∧
+      ↑(extChartAt nativeModel x).symm z ∈
+        U0 ∩ ({x | (fun y => ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) x} ∩ {x | (fun y => y ∈ S ↔ 0 ≤ f y) x})
+hF : ContDiffOn ℝ ∞ (f ∘ ↑e.symm) ↑V
+hrf : Surjective ⇑(fderiv ℝ (f ∘ ↑e.symm) (↑e x))
+v0 : Euclidean4 × EuclideanSpace ℝ (Fin 1)
+hv0 : (fderiv ℝ (f ∘ ↑e.symm) (↑e x)) v0 = 1
+hcont_fd : ContinuousOn (fun z => (fderiv ℝ (f ∘ ↑e.symm) z) v0) ↑V
+V' : Set ShellE := ↑V ∩ (fun z => (fderiv ℝ (f ∘ ↑e.symm) z) v0) ⁻¹' {0}ᶜ
+hV'_open : IsOpen V'
+hxV' : ↑e x ∈ V'
+U' : Set ↑(W U) := e.source ∩ ↑e ⁻¹' V'
+hU'_open : IsOpen[instTopologicalSpaceSubtype] U'
+hxU' : x ∈ U'
+hU'_sub : ∀ y ∈ U', y ∈ U0 ∧ ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y ∧ (y ∈ S ↔ 0 ≤ f y)
+y : ↑(W U)
+hy : y ∈ U'
+hsm_e : ContMDiffAt shellEuclidean nativeModel ∞ (↑e.symm) (↑e y)
+hfy : ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f (↑e.symm (↑e y))
+hcomp : mfderiv% (f ∘ ↑e.symm) (↑e y) = mfderiv% f y ∘SL mfderiv% ↑e.symm (↑e y)
+hfd : mfderiv% (f ∘ ↑e.symm) (↑e y) = fderiv ℝ (f ∘ ↑e.symm) (↑e y)
+h1 : (fderiv ℝ (f ∘ ↑e.symm) (↑e y)) v0 = (mfderiv% f y ∘SL mfderiv% ↑e.symm (↑e y)) v0
+⊢ (mfderiv% f y) ((mfderiv% ↑e.symm (↑e y)) v0) ≠ 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v0
+  has type
+    Euclidean4 × EuclideanSpace ℝ (Fin 1)
+  but is expected to have type
+    TangentSpace shellEuclidean (↑e y)
+  in the application
+    (mfderiv% ↑e.symm (↑e y)) v0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:222:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv (TangentSpace 𝓘(ℝ, ℝ) (f y)) (TangentSpace 𝓘(ℝ, ℝ) (f y)) ?m.1218
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:230:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:321:44: error: Dependent elimination failed: Failed to solve equation
+  false = Bool.rec true false (decide (endSide (true, (qSpec O i).lowerCut).1 = lowerSide (canonicalWindows O) i))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:321:44: error: Dependent elimination failed: Failed to solve equation
+  false = Bool.rec true false (decide (endSide (false, (qSpec O i).lowerCut).1 = lowerSide (canonicalWindows O) i))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:327:42: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ (qChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius true)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius true)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:329:31: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ (qChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markSlit ⋯ true)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markSlit ⋯ true)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:331:51: error: unsolved goals
+case false.true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if false = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if false = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if false = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if false = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if false = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.finish).2
+hxB : x ∈ (chosenBox O i (b, CutRole.finish) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.finish) (chosenClearance O i (b, CutRole.finish)) :=
+  chosenBox O i (b, CutRole.finish) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.finish).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if false = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if false = true then markYModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+hdx :
+  d x ∈
+    if false = true then markYModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = false
+hl1 : (qSpec O i).lowerEnd = true
+h1 : sameMark O i (true, (qSpec O i).upperCut) = false
+hsm : sameMark O i (false, CutRole.finish) = false
+⊢ False
+
+case true.false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if false = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if false = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if false = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if false = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if false = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.finish).2
+hxB : x ∈ (chosenBox O i (b, CutRole.finish) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.finish) (chosenClearance O i (b, CutRole.finish)) :=
+  chosenBox O i (b, CutRole.finish) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.finish).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if false = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if false = true then markYModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+hdx :
+  d x ∈
+    if false = true then markYModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.finish)) (b, CutRole.finish).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = true
+hl1 : (qSpec O i).lowerEnd = false
+h1 : sameMark O i (false, (qSpec O i).upperCut) = false
+hsm : sameMark O i (true, CutRole.finish) = false
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:338:54: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if false = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if false = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if false = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if false = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if false = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+hn : 0 < cutIndex O i ((qSpec O i).lowerEnd, CutRole.finish).2
+hxB : x ∈ (chosenBox O i ((qSpec O i).lowerEnd, CutRole.finish) hn).localBox.region
+J : ActualRidgeBox O i ((qSpec O i).lowerEnd, CutRole.finish)
+  (chosenClearance O i ((qSpec O i).lowerEnd, CutRole.finish)) :=
+  chosenBox O i ((qSpec O i).lowerEnd, CutRole.finish) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i ((qSpec O i).lowerEnd, CutRole.finish).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if false = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if false = true then
+          markYModel ⋯ (sameMark O i ((qSpec O i).lowerEnd, CutRole.finish)) ((qSpec O i).lowerEnd, CutRole.finish).2
+        else markQModel ⋯ (sameMark O i ((qSpec O i).lowerEnd, CutRole.finish)) ((qSpec O i).lowerEnd, CutRole.finish).2
+hdx :
+  d x ∈
+    if false = true then
+      markYModel ⋯ (sameMark O i ((qSpec O i).lowerEnd, CutRole.finish)) ((qSpec O i).lowerEnd, CutRole.finish).2
+    else markQModel ⋯ (sameMark O i ((qSpec O i).lowerEnd, CutRole.finish)) ((qSpec O i).lowerEnd, CutRole.finish).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hsm : sameMark O i ((qSpec O i).lowerEnd, CutRole.finish) = false
+hfaces :
+  (x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).carrier ↔
+      0 ≤ ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x ∧
+        (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x ≤ 0 ∧
+          (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).radius ≤
+            ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x -
+              (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x) ∧
+    (x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).side ↔
+        x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).carrier ∧
+          ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x -
+              (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x =
+            (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).radius) ∧
+      (x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).lower ↔
+          x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).carrier ∧
+            ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x = 0) ∧
+        (x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).upper ↔
+            x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).carrier ∧
+              (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x = 0) ∧
+          ∀ (hx : x ∈ (markImage (rawMotionAt O i) (qSpec O i).rawMarking).side),
+            bevelHeight true
+                ((chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x,
+                  ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x) =
+              ↑((markImage (rawMotionAt O i) (qSpec O i).rawMarking).side_chart ⟨x, hx⟩).2
+heq : ridgeDepth O i (qSpec O i).lowerEnd x + -J.depths.cut x = J.radius
+a✝ :
+  ridgeDepth O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut).1 x -
+      (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).depths.cut x <
+    (chosenBox O i ((qSpec O i).lowerEnd, (qSpec O i).upperCut) hn).radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:339:43: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ (qChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius false)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius false)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:340:31: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ (qChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markChamfer J.radius false)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markChamfer J.radius false)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:344:52: error: unsolved goals
+case false.false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if true = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if true = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if true = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if true = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if true = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.first).2
+hxB : x ∈ (chosenBox O i (b, CutRole.first) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.first) (chosenClearance O i (b, CutRole.first)) :=
+  chosenBox O i (b, CutRole.first) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.first).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if true = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if true = true then markYModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+hdx :
+  d x ∈
+    if true = true then markYModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = false
+hl1 : (ySpec O i).lowerEnd = false
+h1 : sameMark O i (true, (ySpec O i).lowerCut) = false
+hsm : sameMark O i (false, CutRole.first) = false
+⊢ False
+
+case true.true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if true = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if true = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if true = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if true = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if true = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.first).2
+hxB : x ∈ (chosenBox O i (b, CutRole.first) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.first) (chosenClearance O i (b, CutRole.first)) :=
+  chosenBox O i (b, CutRole.first) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.first).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if true = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if true = true then markYModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+hdx :
+  d x ∈
+    if true = true then markYModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.first)) (b, CutRole.first).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = true
+hl1 : (ySpec O i).lowerEnd = true
+h1 : sameMark O i (false, (ySpec O i).lowerCut) = false
+hsm : sameMark O i (true, CutRole.first) = false
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:352:42: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ (yChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius true)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius true)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:353:31: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ (yChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markChamfer J.radius true)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markChamfer J.radius true)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:355:51: error: unsolved goals
+case false.true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if true = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if true = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if true = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if true = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if true = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.middle).2
+hxB : x ∈ (chosenBox O i (b, CutRole.middle) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.middle) (chosenClearance O i (b, CutRole.middle)) :=
+  chosenBox O i (b, CutRole.middle) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.middle).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if true = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if true = true then markYModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+hdx :
+  d x ∈
+    if true = true then markYModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = false
+hl1 : (ySpec O i).lowerEnd = true
+h1 : sameMark O i (true, (ySpec O i).upperCut) = false
+hsm : sameMark O i (false, CutRole.middle) = false
+⊢ False
+
+case true.false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if true = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if true = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if true = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if true = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if true = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+b : Bool
+hn : 0 < cutIndex O i (b, CutRole.middle).2
+hxB : x ∈ (chosenBox O i (b, CutRole.middle) hn).localBox.region
+J : ActualRidgeBox O i (b, CutRole.middle) (chosenClearance O i (b, CutRole.middle)) :=
+  chosenBox O i (b, CutRole.middle) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i (b, CutRole.middle).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if true = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if true = true then markYModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+        else markQModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+hdx :
+  d x ∈
+    if true = true then markYModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+    else markQModel ⋯ (sameMark O i (b, CutRole.middle)) (b, CutRole.middle).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hb1 : b = true
+hl1 : (ySpec O i).lowerEnd = false
+h1 : sameMark O i (false, (ySpec O i).upperCut) = false
+hsm : sameMark O i (true, CutRole.middle) = false
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:362:54: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(W U)
+B0 : ℕ → RelTriad U := fun x => emptyMarking
+hx_car : x ∈ (if true = true then yChamber O i else qChamber O i).carrier
+hx_fr : x ∈ frontier (if true = true then yChamber O i else qChamber O i).carrier
+hx_ns : x ∉ (if true = true then yChamber O i else qChamber O i).side
+M : RelTriad U := if true = true then yChamber O i else qChamber O i
+hM_free : M.carrier ⊆ freeBand O i
+hM_eq_joint :
+  ∀ y ∈ freeBand O i,
+    y ∈ M.carrier ↔ y ∈ (if true = true then (jointLayout O B0 B0).Yplus i else (jointLayout O B0 B0).Qplus i).carrier
+hn : 0 < cutIndex O i ((ySpec O i).lowerEnd, CutRole.middle).2
+hxB : x ∈ (chosenBox O i ((ySpec O i).lowerEnd, CutRole.middle) hn).localBox.region
+J : ActualRidgeBox O i ((ySpec O i).lowerEnd, CutRole.middle)
+  (chosenClearance O i ((ySpec O i).lowerEnd, CutRole.middle)) :=
+  chosenBox O i ((ySpec O i).lowerEnd, CutRole.middle) hn
+d : ↑(W U) → ℝ × ℝ := fun y => (J.depths.cut y, ridgeDepth O i ((ySpec O i).lowerEnd, CutRole.middle).1 y)
+hd : ContMDiff nativeModel 𝓘(ℝ, MarkPlane) ∞ d
+hR : Surjective ⇑(mfderiv% d x)
+hbox_free : J.localBox.region ⊆ freeBand O i
+hmod :
+  ∀ y ∈ J.localBox.region,
+    y ∈ (if true = true then yChamber O i else qChamber O i).carrier ↔
+      d y ∈
+        if true = true then
+          markYModel ⋯ (sameMark O i ((ySpec O i).lowerEnd, CutRole.middle)) ((ySpec O i).lowerEnd, CutRole.middle).2
+        else markQModel ⋯ (sameMark O i ((ySpec O i).lowerEnd, CutRole.middle)) ((ySpec O i).lowerEnd, CutRole.middle).2
+hdx :
+  d x ∈
+    if true = true then
+      markYModel ⋯ (sameMark O i ((ySpec O i).lowerEnd, CutRole.middle)) ((ySpec O i).lowerEnd, CutRole.middle).2
+    else markQModel ⋯ (sameMark O i ((ySpec O i).lowerEnd, CutRole.middle)) ((ySpec O i).lowerEnd, CutRole.middle).2
+fromPlanar :
+  ∀ {T : Set MarkPlane},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ T) →
+      ∀ (D : MarkPlanarFace T (d x)),
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+fromBevel :
+  ∀ {s : Bool},
+    (∀ y ∈ J.localBox.region, y ∈ M.carrier ↔ d y ∈ markBevel J.radius s) →
+      (d x).2 + markCutInward s (d x) ≠ J.radius →
+        ∃ f,
+          (∀ᶠ (y : ↑(W U)) in 𝓝 x, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f y) ∧
+            Surjective ⇑(mfderiv% f x) ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ f y
+hsm : sameMark O i ((ySpec O i).lowerEnd, CutRole.middle) = false
+hfaces :
+  (x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).carrier ↔
+      0 ≤ ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x ∧
+        (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x ≤ 0 ∧
+          (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).radius ≤
+            ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x -
+              (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x) ∧
+    (x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).side ↔
+        x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).carrier ∧
+          ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x -
+              (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x =
+            (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).radius) ∧
+      (x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).lower ↔
+          x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).carrier ∧
+            ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x = 0) ∧
+        (x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).upper ↔
+            x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).carrier ∧
+              (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x = 0) ∧
+          ∀ (hx : x ∈ (markImage (rawMotionAt O i) (ySpec O i).rawMarking).side),
+            bevelHeight true
+                ((chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x,
+                  ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x) =
+              ↑((markImage (rawMotionAt O i) (ySpec O i).rawMarking).side_chart ⟨x, hx⟩).2
+heq : ridgeDepth O i (ySpec O i).lowerEnd x + -J.depths.cut x = J.radius
+a✝ :
+  ridgeDepth O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut).1 x -
+      (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).depths.cut x <
+    (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hn).radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:363:43: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ (yChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius false)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b⟩ ∈ markBevel J.radius false)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:365:31: error: Type mismatch: After simplification, term
+  hmod
+ has type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ (yChamber O i).carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markSlit ⋯ false)
+but is expected to have type
+  ∀ (a : P) (a_1 : ℝ) (hp : 0 ≤ a_1) (hq : a_1 ≤ 1) (b_1 : (a, ⟨a_1, ⋯⟩) ∈ W U),
+    ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ J.localBox.region →
+      Iff (⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ M.carrier) (d ⟨(a, ⟨a_1, ⋯⟩), b_1⟩ ∈ markSlit ⋯ false)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:388:15: error: invalid `▸` notation, expected result type of cast is 
+  p ∈ ⇑(bottom ↑U) ⁻¹' frontier (O.ends.raw.tail (cutIndex O i (false, l).2))
+however, the equality 
+  hZ
+of type 
+  ↑z = (bottom ↑U) p
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:400:15: error: invalid `▸` notation, expected result type of cast is 
+  p ∈ ⇑(top ↑U) ⁻¹' frontier (O.ends.raw.tail (cutIndex O i (true, l).2))
+however, the equality 
+  hZ
+of type 
+  ↑z = (top ↑U) p
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:420:26: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:448:106: error: Application type mismatch: The argument
+  hdis
+has type
+  cutIndex O i (ySpec O i).lowerCut < cutIndex O i (ySpec O i).upperCut →
+    Disjoint (markImage (rawMotionAt O i) (ySpec O i).rawMarking).lower
+      (markImage (rawMotionAt O i) (ySpec O i).rawMarking).upper
+but is expected to have type
+  Disjoint ?m.376 ?m.377
+in the application
+  disjoint_left.mp hdis
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:459:106: error: Application type mismatch: The argument
+  hdis
+has type
+  cutIndex O i (ySpec O i).lowerCut < cutIndex O i (ySpec O i).upperCut →
+    Disjoint (markImage (rawMotionAt O i) (ySpec O i).rawMarking).lower
+      (markImage (rawMotionAt O i) (ySpec O i).rawMarking).upper
+but is expected to have type
+  Disjoint ?m.651 ?m.652
+in the application
+  disjoint_left.mp hdis
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:477:106: error: Application type mismatch: The argument
+  hdis
+has type
+  cutIndex O i (qSpec O i).lowerCut < cutIndex O i (qSpec O i).upperCut →
+    Disjoint (markImage (rawMotionAt O i) (qSpec O i).rawMarking).lower
+      (markImage (rawMotionAt O i) (qSpec O i).rawMarking).upper
+but is expected to have type
+  Disjoint ?m.376 ?m.377
+in the application
+  disjoint_left.mp hdis
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberLocalR2.lean:488:106: error: Application type mismatch: The argument
+  hdis
+has type
+  cutIndex O i (qSpec O i).lowerCut < cutIndex O i (qSpec O i).upperCut →
+    Disjoint (markImage (rawMotionAt O i) (qSpec O i).rawMarking).lower
+      (markImage (rawMotionAt O i) (qSpec O i).rawMarking).upper
+but is expected to have type
+  Disjoint ?m.651 ?m.652
+in the application
+  disjoint_left.mp hdis
+
+exit=1 killed=None peak_rss_kb=4986592 secs=22 run=031-H2NChamberLocalR2

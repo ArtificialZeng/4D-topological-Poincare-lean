@@ -1,0 +1,23 @@
+import R11FLeaves
+open Set Function Topology Metric
+#check Continuous.isQuotientMap
+#check IsQuotientMap.continuous_iff
+#check Continuous.isClosedMap
+#check IsClosedMap.isQuotientMap
+#check IsQuotientMap.lift
+#check IsQuotientMap.continuous_lift
+#check continuous_piecewise
+#check ContinuousOn.piecewise
+#check IsClosed.continuous_piecewise
+#check ContinuousOn.mono
+#check continuousOn_compl_iff
+#check ContinuousOn.union_of_isClosed
+#check IsClosed.closure_subset_iff
+#check ContinuousOn.comp_continuous
+#check Set.MapsTo.restrict
+#check ContinuousOn.piecewise_of_isClosed
+#check continuous_subtype_rng
+#check Set.mem_sphere_zero_iff_norm
+#check mem_sphere_zero_iff_norm
+#check Metric.mem_sphere
+#check Poincare4D.CoreCassonTarget.standardAttachingMap

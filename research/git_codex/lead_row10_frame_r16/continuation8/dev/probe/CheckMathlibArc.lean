@@ -1,0 +1,9 @@
+import R10FSmoothPushR45
+import DifferentialGeometry.Topology.Embedding.SliceChart
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+#check @lebesgue_number_lemma_of_metric
+#check @IsCompact.exists_thickening_subset_open
+#check @intermediate_value_Icc
+#check @DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior
+#check @DifferentialGeometry.Manifold.interiorIsManifold

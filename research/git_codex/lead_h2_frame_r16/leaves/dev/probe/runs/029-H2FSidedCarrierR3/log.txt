@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCarrierR3.lean:113:4: error: unsolved goals
+case fst.fst
+x : X
+⊢ ↑⟨↑x.1.1, ⋯⟩ = ↑(id x).1.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCarrierR3.lean:122:58: error: Application type mismatch: The argument
+  contMDiff_subtype_val
+has type
+  @ContMDiff ?m.179 ?m.180 ?m.181 ?m.182 ?m.183 ?m.184 ?m.185 ?m.186 (↥?m.191) instTopologicalSpaceSubtype
+    (Opens.instChartedSpace ?m.191) ?m.181 ?m.182 ?m.183 ?m.184 ?m.185 ?m.186 ?m.187 ?m.188 ?m.189 ?m.190 Subtype.val
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+    Prod.normedAddCommGroup Prod.normedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1)) nativeModel
+    (@Elem (Ambient × ↑unitInterval) (W fullCap)) instTopologicalSpaceSubtype
+    (CappedBoundary.cappedChartedSpace fullCap) (Euclidean4 × ?m.137) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd Euclidean4 ?m.140) (instTopologicalSpaceModelProd Euclidean4 ?m.140) (𝓘(ℝ, Euclidean4).prod ?m.142)
+    (Ambient × ↑unitInterval) instTopologicalSpaceProd (prodChartedSpace Euclidean4 Ambient ?m.140 ↑unitInterval) ∞
+    Subtype.val
+in the application
+  ContMDiff.comp contMDiff_fst contMDiff_subtype_val
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves/dev/probe/H2FSidedCarrierR3.lean:147:49: error: Application type mismatch: The argument
+  uniqueMDiffWithinAt_univ
+has type
+  ∀ (I : ModelWithCorners ?m.149 ?m.151 ?m.154) {M : Type ?u.60} [inst : TopologicalSpace M]
+    [inst_1 : ChartedSpace ?m.154 M] {x : M}, UniqueMDiffAt[univ] x
+but is expected to have type
+  UniqueMDiffAt[univ] x
+in the application
+  mfderivWithin_comp x hg hf hing uniqueMDiffWithinAt_univ
+
+exit=1 killed=None peak_rss_kb=4872416 secs=17 run=029-H2FSidedCarrierR3

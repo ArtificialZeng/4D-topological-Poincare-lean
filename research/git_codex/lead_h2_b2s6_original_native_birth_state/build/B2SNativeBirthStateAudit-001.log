@@ -1,0 +1,62 @@
+@exists_native_birth_field_in : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  (B : NativeBirthHeight S e a h₀ b) (O : Set ↑(W U)),
+  IsOpen O →
+    ↑e.toPartialEquiv '' B.localBirth.K ⊆ O → O ⊆ ↑e.toPartialEquiv '' ball 0 B.δ → Nonempty (NativeBirthField B O)
+@exists_native_birth_state : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  (B : NativeBirthHeight S e a h₀ b),
+  Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S) → ∃ F T, T.f = B.f ∧ T.V = F.V ∧ Changes S T
+@exists_native_birth_field_at_regular_point : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) (p : ↑(W U)),
+  nativeModel.IsInteriorPoint p →
+    p ∈ interior Z.carrier \ closure D.N →
+      ¬IsCriticalPointAt nativeModel S.f p →
+        ∀ {a b : ℝ},
+          0 ≤ a →
+            S.f p ∈ Ioo a b →
+              b ≤ 1 →
+                ∃ e, ↑e.toPartialEquiv 0 = p ∧ ∃ B, Nonempty (NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ))
+@exists_native_birth_state_at_clear_point : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) (p : ↑(W U)),
+  nativeModel.IsInteriorPoint p →
+    p ∈ interior Z.carrier \ closure D.N →
+      ¬IsCriticalPointAt nativeModel S.f p →
+        p ∉ oldMorseChartRegions S →
+          ∀ {a b : ℝ},
+            0 ≤ a →
+              S.f p ∈ Ioo a b → b ≤ 1 → ∃ e, ↑e.toPartialEquiv 0 = p ∧ ∃ B F T, T.f = B.f ∧ T.V = F.V ∧ Changes S T
+'Poincare4D.B2S.exists_native_birth_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_birth_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_birth_field_at_regular_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_birth_state_at_clear_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+DIRECT_USE_PASS Poincare4D.B2S.exists_birth_normal_chart [Poincare4D.ProperMorseHandleCharts.exists_morse_chart_in,
+ Poincare4D.NativeRelativeCriticalSwap.exists_normal_chart_of_handle_chart]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_field_in [Poincare4D.B2S.exists_birth_normal_chart,
+ Poincare4D.B2S.birthNegativeGradient_descends,
+ exists_contMDiffMap_zero_one_of_isClosed,
+ Poincare4D.B2S.nativeBirthChart_critical_data,
+ DifferentialGeometry.Topology.MorseNormalChart.pullback_push_modelY]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_state [Poincare4D.B2S.exists_native_birth_field_in,
+ Poincare4D.B2S.isCompact_oldMorseChartRegions,
+ Poincare4D.B2S.MorseState.mk]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_field_at_regular_point [Poincare4D.B2S.exists_native_birth_at_regular_point,
+ Poincare4D.B2S.exists_native_birth_field]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_state_at_clear_point [Poincare4D.B2S.exists_native_regular_height_chart,
+ Poincare4D.B2S.exists_native_birth_height,
+ Poincare4D.B2S.exists_native_birth_state]
+OWNED_PASS B2SBirthLocalField count=11
+OWNED_PASS B2SNativeBirthField count=42
+OWNED_PASS B2SNativeBirthState count=9
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+NATIVE_BIRTH_STATE_CLOSURE_PASS owned=62 constants=53354 axioms=[Quot.sound, Classical.choice, propext]

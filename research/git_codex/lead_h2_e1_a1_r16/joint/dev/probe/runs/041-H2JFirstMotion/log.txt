@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JFirstMotion.lean:51:65: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+hs : upperSide (canonicalWindows O) i = H1.Handle.Side.bottom
+n : ℕ := (canonicalWindows O).first i
+r : Set ↑(W U) := pushedBottomRidge O i n
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+g : ↑(W U) → ℝ := pushedInwardDepth O i H1.Handle.Side.bottom
+hn : 0 < (canonicalWindows O).first i
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+C : Set ↑(W U)
+hC : IsCompact C
+hrC : pushedBottomRidge O i n ⊆ interior C
+hCG : C ⊆ firstBottomNeighbourhood O i
+f : ↑(W U) → ℝ
+V : NativeField U
+K R : Set ↑(W U)
+hfs : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ f
+hfr : EqOn f ((a3TailDepth O n).value ∘ bottomPreimage (canonicalFit O i).b) (bottomReadBand (canonicalFit O i).b)
+hVs : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V x⟩
+hVC : tsupport V ⊆ C
+hVcmp : IsCompact (tsupport V)
+hK : IsCompact K
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hKR : K ⊆ R
+hRC : R ⊆ interior C
+hrK : pushedBottomRidge O i n ⊆ interior K
+hzero : ∀ (x : ↑(W U)), (f x, pushedInwardDepth O i H1.Handle.Side.bottom x) = (0, 0) ↔ x ∈ pushedBottomRidge O i n
+hv : ∀ x ∈ R, V x ∈ inwardDirections f (pushedInwardDepth O i H1.Handle.Side.bottom) x
+hslabs : Disjoint C (fittedSlabs O i)
+hcollar : C ⊆ range ⇑(boundaryCollar U).map
+x : ↑(W U)
+hx : x ∈ tsupport V
+hb : x ∈ cylinderBoundary U
+hl : level U x ∈ Ioo 0 (3 * D.b / 4)
+a✝ : 1 ≤ ↑(↑x).2
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4845488 secs=38 run=041-H2JFirstMotion

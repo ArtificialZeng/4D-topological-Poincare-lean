@@ -1,0 +1,34 @@
+import RGCNonVacuity
+import BetaCutCappedLayersProof
+import H1FAnchoredRealization
+import H45Assembly
+open Poincare4D Topology TopologicalSpace Set
+open FiniteBranchingPlumbingTower ThreadingContract
+#check Consumers.TowerIn.self
+#check IsEmbedding.of_comp
+#check IsEmbedding.of_comp_iff
+#check IsEmbedding.prodMap
+#check IsEmbedding.subtypeVal
+#check IsEmbedding.homeomorphImage
+#check IsEmbedding.continuous_iff
+#check IsEmbedding.metrizableSpace
+#check Topology.IsClosedEmbedding.prodMap
+#check Continuous.isClosedEmbedding
+#check isClosedEmbedding_const
+#check isClosedEmbedding_prodMk_left
+#check Topology.IsEmbedding.of_leftInverse_continuous
+#check Continuous.isEmbedding
+#check ThreadingContract.rootOpenIn
+#check FiniteBranchingPlumbingTower.instT2SpaceStage
+#check FiniteBranchingPlumbingTower.step
+#check FiniteKinkPorts.outerRadius_pos
+#check GlobalSelfPlumbing.normalRadius_pos
+#check Complex.norm_real
+#check Metric.mem_sphere_zero_iff_norm
+#check Metric.mem_closedBall_zero_iff
+#check IdealDesign.idealDiskFamily_holds
+#check Poincare4D.H1.Handle.H1F.anchoredOriginalRealization
+#check Poincare4D.H2R5PortBridge.PlacementInput
+#check Poincare4D.BetaCappedLayers.stereo_band_layer
+#check Poincare4D.IdealHandleModel.IsHandleAlphaQuotient
+#check Poincare4D.PlacementContractR4.retainedGeometryR4_explicit

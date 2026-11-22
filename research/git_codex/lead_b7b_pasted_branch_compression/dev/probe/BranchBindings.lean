@@ -1,0 +1,31 @@
+import B7ASpines
+import B7BSeamCollarCompression
+import SBA5OpenSeamsR2
+open Set Topology Metric Filter
+open Poincare4D Poincare4D.SmoothStageLead Poincare4D.Row4Design
+open Poincare4D.CassonDesignRealization.ArbitraryTree
+#check node_overlap
+#check SSLeafCarrier.childMark_eq_parentMark
+#check B7A.into_mem_region
+#check B7A.into_block
+#check SeamCompression.compressionMap_childMark
+#check SBA5.R2.openSeams_iff
+#check PlacementContractR3.InternalTower.boundary_meet
+#check PlacementContractR3.InternalTower.into
+#check isCompact_iff_compactSpace
+#check IsCompact.isClosed
+#check Continuous.isClosedEmbedding
+#check ContinuousOn.union
+#check IsClosed.isOpen_compl
+#check Topology.IsEmbedding.of_comp
+#check IsOpenMap
+#check Topology.IsOpenEmbedding.isOpenMap
+#check IsCompact.image_of_continuousOn
+#check IsCompact.prod
+#check Complex.continuous_ofReal
+#check Int.fract_nonneg
+#check Int.fract_lt_one
+#check Function.Periodic.sub_int_mul_eq
+#check B7A.root_vertex
+#check Thm51Rows34.castTorus
+#check PlacementContractR3.rootMark

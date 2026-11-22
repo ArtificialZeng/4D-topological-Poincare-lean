@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H67SideModelR3.lean:30:28: error: Type mismatch
+  chart'
+has type
+  ↑∅ ≃ₜ ↑(∅ ∩ l) × ↑unitInterval
+but is expected to have type
+  ↑∅ ≃ₜ ↑e × ↑unitInterval
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H67SideModelR3.lean:30:63: error(lean.invalidField): Invalid field notation: Type of
+  x
+is not known; cannot resolve field `property`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Pregroupoid.property`
+  • `Subtype.property`
+  • `List.Cursor.property`
+  • `Manifold.IsImmersionAt.property`
+  • `Manifold.IsImmersionAtOfComplement.property`
+  • `Manifold.LiftSourceTargetPropertyAt.property`
+  • `Manifold.LocalPresentationAt.property`
+  • `CategoryTheory.ObjectProperty.FullSubcategory.property`
+  • `Lean.Lsp.CompletionItemKind.property`
+  • `Lean.Lsp.SemanticTokenType.property`
+  • `Lean.Lsp.SymbolKind.property`
+  • `Std.DTreeMap.Internal.Cell.property`
+  • `Std.Sat.AIG.RelabelNat.State.Inv1.property`
+  • `Std.Sat.AIG.RelabelNat.State.Inv2.property`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H67SideModelR3.lean:31:6: error: Tactic `subst` failed: did not find equation for eliminating 'chart''
+
+case mk.mk
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+c l u e b : Set ↑(W U)
+cc : IsCompact c
+lc : IsCompact l
+uc : IsCompact u
+li : l ⊆ c
+ui : u ⊆ c
+cc' : IsCompact c
+lc' : IsCompact l
+li' : l ⊆ c
+uc' : IsCompact u
+ui' : u ⊆ c
+sc : IsCompact ∅
+si : ∅ ⊆ c
+be : b = l ∪ ∅ ∪ u
+ee : e = ∅ ∩ l
+chart : ↑∅ ≃ₜ ↑e × ↑unitInterval
+sl : ∀ (x : ↑∅), ↑x ∈ l ↔ (chart x).2 = 0
+su : ∀ (x : ↑∅), ↑x ∈ u ↔ (chart x).2 = 1
+sc' : IsCompact ∅
+si' : ∅ ⊆ c
+chart' : ↑∅ ≃ₜ ↑(∅ ∩ l) × ↑unitInterval
+sl' : ∀ (x : ↑∅), ↑x ∈ l ↔ (chart' x).2 = 0
+su' : ∀ (x : ↑∅), ↑x ∈ u ↔ (chart' x).2 = 1
+he : e = ∅ ∩ l
+hb : b = l ∪ ∅ ∪ u
+hchart : sorry
+⊢ { carrier := c, lower := l, upper := u, side := ∅, edge := e, boundary := b, compact := cc, lower_compact := lc,
+      upper_compact := uc, side_compact := sc, lower_in := li, upper_in := ui, side_in := si, boundary_eq := be,
+      edge_eq := ee, side_chart := chart, side_lower := sl, side_upper := su } =
+    { carrier := c, lower := l, upper := u, side := ∅, edge := ∅ ∩ l, boundary := l ∪ ∅ ∪ u, compact := cc',
+      lower_compact := lc', upper_compact := uc', side_compact := sc', lower_in := li', upper_in := ui', side_in := si',
+      boundary_eq := ⋯, edge_eq := ⋯, side_chart := chart', side_lower := sl', side_upper := su' }
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H67SideModelR3.lean:108:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [exchangedCarrier] at hmem
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+exit=1 killed=None peak_rss_kb=5090192 secs=117 run=173-H67SideModelR3

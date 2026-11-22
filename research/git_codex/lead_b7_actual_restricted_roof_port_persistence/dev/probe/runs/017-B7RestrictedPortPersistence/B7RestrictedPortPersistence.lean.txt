@@ -1,0 +1,77 @@
+import B7RestrictedPushoutPersistence
+import B7AnnularLongitudeLift
+import B7RestrictedPortWhisker
+
+/-! Persistence of the literal based ambient comparison at one original finite port step. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+open Set Topology CategoryTheory
+open scoped ContinuousMap
+namespace Poincare4D.B7RestrictedPort
+
+open FiniteBranchingPlumbingTower (LevelTree PortIndex)
+open PlacementContractR3 (GeometricTower)
+open Thm51Rows34.R2 (BlockPin)
+open Row4Design (theorem41Strong)
+open B7RestrictedRoof (radii)
+open DifferentialGeometry.Topology.VanKampen
+
+variable {Q : LevelTree} (h41 : theorem41Strong) (G : GeometricTower Q 3) (pin : BlockPin G)
+variable (F : Set (PortIndex Q 0)) (a : PortIndex Q 0)
+local notation "D" => radii h41 G pin
+local notation "b" => stepAnchor h41 G pin F a
+local notation "b₀" => B7RoofCover.stepAnchor D F a
+
+theorem compareStep_bijective (ha : a ∉ F)
+    (hleft : Function.Bijective (compareLeft h41 G pin F a))
+    (hright : Function.Bijective (compareRight h41 G pin F a)) :
+    Function.Bijective (compareStep h41 G pin F a) := by
+  refine pushout_compare_bijective (portPushout h41 G pin F a ha)
+    (old_portPushout h41 G pin F a ha) (GrpCat.ofHom (compareOverlap h41 G pin F a))
+    (GrpCat.ofHom (compareLeft h41 G pin F a)) (GrpCat.ofHom (compareRight h41 G pin F a))
+    (GrpCat.ofHom (compareStep h41 G pin F a)) ?_ ?_ ?_ ?_
+    (compareOverlap_surjective h41 G pin F a ha) hleft hright
+  · apply GrpCat.hom_ext
+    exact compare_inter_left h41 G pin F a
+  · apply GrpCat.hom_ext
+    exact compare_inter_right h41 G pin F a
+  · apply GrpCat.hom_ext
+    exact compare_left_ambient h41 G pin F a
+  · apply GrpCat.hom_ext
+    exact compare_right_ambient h41 G pin F a
+
+/-- The multiplicative equivalence has the previously established ambient map
+as its forward homomorphism, at the same annular and original joints. -/
+def portPersistenceEquiv (ha : a ∉ F)
+    (hleft : Function.Bijective (compareLeft h41 G pin F a))
+    (hright : Function.Bijective (compareRight h41 G pin F a)) :
+    FundamentalGroup ↥(stepSpace h41 G pin F a) b ≃*
+      FundamentalGroup ↥(B7RoofCover.stepSpace D F a) b₀ :=
+  MulEquiv.ofBijective (compareStep h41 G pin F a)
+    (compareStep_bijective h41 G pin F a ha hleft hright)
+
+theorem portPersistenceEquiv_toMonoidHom (ha : a ∉ F)
+    (hleft : Function.Bijective (compareLeft h41 G pin F a))
+    (hright : Function.Bijective (compareRight h41 G pin F a)) :
+    (portPersistenceEquiv h41 G pin F a ha hleft hright).toMonoidHom =
+      compareStep h41 G pin F a :=
+  rfl
+
+theorem toOldStep_pi1_bijective (ha : a ∉ F)
+    (hleft : Function.Bijective (compareLeft h41 G pin F a))
+    (hright : Function.Bijective (compareRight h41 G pin F a)) :
+    Function.Bijective (FundamentalGroup.map (toOldStep h41 G pin F a) b) := by
+  let e := FundamentalGroup.fundamentalGroupMulEquivOfPath (stepSlide h41 G pin F a)
+  have h := e.symm.bijective.comp (compareStep_bijective h41 G pin F a ha hleft hright)
+  have he : (e.symm ∘ (compareStep h41 G pin F a)) =
+      (FundamentalGroup.map (toOldStep h41 G pin F a) b : _ → _) :=
+    funext fun u => e.symm_apply_apply (FundamentalGroup.map (toOldStep h41 G pin F a) b u)
+  rw [← he]
+  exact h
+
+end Poincare4D.B7RestrictedPort

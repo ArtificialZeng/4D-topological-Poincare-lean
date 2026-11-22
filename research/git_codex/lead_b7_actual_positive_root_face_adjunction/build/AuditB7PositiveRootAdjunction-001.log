@@ -1,0 +1,40 @@
+signedLocalCylinder b : TorusCylinder ≃ₜ SignedBoundary b
+signedLocalCylinder_coordinates
+  b : ∀ (x : TorusCylinder),
+  KinkyPlumbing.closedRealization b ⋯ ↑((signedLocalCylinder b) x) =
+    (firstRadius x.2 • ↑x.1.1, secondRadius x.2 • ↑x.1.2)
+signedLocalCylinder_end b e
+  p : ↑((signedLocalCylinder b) (cylinderEnd b e p)) = GlobalSelfPlumbing.localPorts b (e, rimPortToTorus p)
+cylinderEnd_false b
+  p : (↑(cylinderEnd b false p).1.1, ↑(cylinderEnd b false p).1.2, (cylinderEnd b false p).2) =
+  (portRadius⁻¹ • ↑p.1, normalRadius⁻¹ • ↑p.2, 0)
+cylinderEnd_true b
+  p : ((↑(cylinderEnd b true p).1.1, ↑(cylinderEnd b true p).1.2), (cylinderEnd b true p).2) =
+  ((KinkyPlumbing.signedSwap b) (portRadius⁻¹ • ↑p.1, normalRadius⁻¹ • ↑p.2), 1)
+range_cylinderEnd b e : range (cylinderEnd b e) = {x | x.2 = endTime e}
+cell_eq_outside_iff
+  s : ∀ (c : BoundaryCells n) (p : OutsideRim n),
+  cellToPositive s c = outsideToPositive s p ↔ ∃ a, attachCell s a = c ∧ attachOutside a = p
+positiveBoundaryAdjunction s : PositiveAdjunction s ≃ₜ ↑(PlacementContract.PositiveBoundary s)
+positiveBoundaryAdjunction_end s k e
+  p : ↑((positiveBoundaryAdjunction s) (adjunctionCell (attachCell s) attachOutside ⟨k, cylinderEnd (s k) e p⟩)) =
+  FiniteKinkPlumbing.outsideInclusion s (FiniteKinkPorts.outsidePort ⟨(k, e), rimPortToTorus p⟩)
+positiveBoundaryZero : (s : Fin 0 → Bool) → OutsideRim 0 ≃ₜ ↑(PlacementContract.PositiveBoundary s)
+cylinderOverlapHomeo s k : Bool × RimPort ≃ₜ ↑(cylinderOverlap s k)
+overlap_pathComponent s k e
+  p : pathComponent ((cylinderOverlapHomeo s k) (e, p)) = range fun q => (cylinderOverlapHomeo s k) (e, q)
+roofPositiveFaceAdjunction Q : PositiveAdjunction (sign Q) ≃ₜ ↑(B7Roof.positiveFace Q)
+roofPositiveFaceAdjunction_apply
+  Q : ∀ (x : PositiveAdjunction (sign Q)),
+  ↑((roofPositiveFaceAdjunction Q) x) = (rootBlock Q) ↑((positiveBoundaryAdjunction (sign Q)) x)
+longitudeInAdjunction_marked D
+  a : ∀ (θ : loopCircle),
+  ↑((roofPositiveFaceAdjunction Q) ((longitudeInAdjunction D a) θ)) =
+    (parentIn ↑(seam Q a)) (attach (↑(seam Q a)) (parentLongitudeParameter a θ))
+B7_POSITIVE_ROOT_ADJUNCTION_AUDIT_PASS owned=142 closure=81761 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.B7PositiveRoot.signedLocalCylinder_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveRoot.positiveBoundaryAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveRoot.positiveBoundaryZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveRoot.overlap_pathComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveRoot.roofPositiveFaceAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B7PositiveRoot.longitudeInAdjunction_marked' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,267 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionSeamR2.lean:246:84: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionSeamR2.lean:246:34: error: unsolved goals
+S : SmoothStage unaryTower 2
+hS : SeamRead S
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage unaryTower 2) := S.charts
+w : Vertex unaryTower 2 := (unaryTower.children 1).symm unaryPort
+hw : (unaryTower.children 1) w = unaryPort
+s_idx : SeamIndex unaryTower 2 := { d := 1, hd := ⋯, w := w }
+ε w✝ : ℝ
+Γ : FourSpace → ↑(Stage unaryTower 2)
+hε : 0 < ε
+hεδ : ε < s_idx.delta
+left✝³ : 0 < w✝
+left✝² : w✝ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s_idx.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s_idx.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s_idx.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s_idx.delta) • q.2 ∧ Γ q = s_idx.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = childCoord s_idx.count s_idx.twist s_idx.delta q ∧
+              Γ q =
+                (blockIn unaryTower 2 (s_idx.d + 1) ⋯ s_idx.w)
+                  (FiniteKinkPlumbing.outsideInclusion (unaryTower.sign (s_idx.d + 1) s_idx.w) o)
+hout :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = parentCoord (unaryTower.sign s_idx.d s_idx.parent) s_idx.port q ∧
+                  Γ q =
+                    (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                      (FiniteKinkPlumbing.outsideInclusion (unaryTower.sign s_idx.d s_idx.parent) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          w✝ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - w✝ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.collarReal (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                    ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                    (FiniteKinkPlumbing.localInclusion (unaryTower.sign s_idx.d s_idx.parent) s_idx.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                            SeamRead._proof_5).symm
+                        ⟨ThreeStageSmoothAtlas.collarReal (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                            ((q.1.re, q.2), -q.1.im),
+                          h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < w✝ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                    (FiniteKinkPorts.center (s_idx.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (unaryTower.sign s_idx.d s_idx.parent s_idx.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s_idx.port, j)),
+                Γ q =
+                  (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                    (ThreeStageSmoothAtlas.cdisk (unaryTower.sign s_idx.d s_idx.parent) (s_idx.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                          (FiniteKinkPorts.center (s_idx.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (unaryTower.sign s_idx.d s_idx.parent s_idx.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage unaryTower 2) ∞
+hφ_src : φ.source = crossingDomain s_idx.delta ε (1 / 2)
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius (childCount unaryTower 1 unaryPort)
+hr : 0 < r
+hδ : 0 < s_idx.delta
+s₀ : OrdinaryJoinParameter (unaryTower.sign 1 unaryPort.fst unaryPort.snd) := positiveJunctionParamZero
+m₀ : ↑(BendMarkSphere unaryPort) := (ordinaryJoinMark unaryPort true) s₀
+z₀ : Plane := positiveJunctionAttachingSource
+hz₀_eq : z₀ = r • eArg (1 / 2)
+hz₀_norm : ‖z₀‖ = r
+q₀ : FourSpace := (1 / 2, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((joinedCore unaryPort) z₀)
+c₀ : ℝ := joinHingeUnit 0
+hc₀ : 0 < c₀
+δ₀ : ℝ := min (1 / 8) (min (ε / 2) (s_idx.delta / 2))
+hδ₀ : 0 < δ₀
+δseq : ℕ → ℝ := fun n => δ₀ / (↑n + 2)
+hδ_pos : ∀ (n : ℕ), 0 < δseq n
+hδ_lt : ∀ (n : ℕ), δseq n < δ₀
+useq : ℕ → ↑unitInterval := fun n => ⟨1 - δseq n, ⋯⟩
+zseq : ℕ → Plane := fun n => bendSourcePoint m₀ (useq n)
+c : ℝ := 40 * (c₀ / 640) ^ 2
+n : ℕ
+δ : ℝ := δseq n
+hδk0 : 0 < δ
+hδk1 : δ ≤ 1 / 8
+hδk_ε : δ < ε / 2
+hδk_d : δ < s_idx.delta / 2
+hne : zseq n ≠ z₀
+σ u v : ℝ
+hv_le : |v| ≤ u
+hpar :
+  parentCoord (unaryTower.sign 1 unaryPort.fst) unaryPort.snd
+      (↑(1 / 2 + σ / 2) - (δ * normalRadius) • Complex.I, { re := u, im := v }) =
+    ordinaryJoinRaw (ordinaryPort unaryPort true) false 1 (1 - δ) 0
+P : ℝ := joinHinge (joinTaperWidth false (1 - δ)) 0
+hσlo : P ≤ σ
+hσhi : σ ≤ 3 / 2 * P
+hulo : 40 * P ^ 2 ≤ u
+huhi : u ≤ 800 * P ^ 2
+hw_eq : joinTaperWidth false (1 - δ) = (1 - δ) * δ / 320
+hP_eq : P = (1 - δ) * δ / 320 * c₀
+hc₀_le : c₀ ≤ 1
+hP_lo : c₀ / 640 * δ ≤ P
+h1 : (1 - δ) * δ ≤ δ
+⊢ P ≤ δ / 320
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionSeamR2.lean:247:69: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionSeamR2.lean:247:26: error: unsolved goals
+S : SmoothStage unaryTower 2
+hS : SeamRead S
+x✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage unaryTower 2) := S.charts
+w : Vertex unaryTower 2 := (unaryTower.children 1).symm unaryPort
+hw : (unaryTower.children 1) w = unaryPort
+s_idx : SeamIndex unaryTower 2 := { d := 1, hd := ⋯, w := w }
+ε w✝ : ℝ
+Γ : FourSpace → ↑(Stage unaryTower 2)
+hε : 0 < ε
+hεδ : ε < s_idx.delta
+left✝³ : 0 < w✝
+left✝² : w✝ ≤ 1 / 32
+left✝¹ : ∀ (q : FourSpace), |q.1.im| < ε → ‖q.2‖ < s_idx.delta → Γ (q.1 + 1, q.2) = Γ q
+hφAll : ∀ (τ : ℝ), ∃ φ, φ.source = crossingDomain s_idx.delta ε τ ∧ ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+hseam :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im = 0 →
+          ∃ a,
+            a.1 = (FiniteOuterCoordinates.circleCoordinate s_idx.count).symm ↑q.1.re ∧
+              ↑a.2 = (normalRadius / s_idx.delta) • q.2 ∧ Γ q = s_idx.childMark a
+hchild :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        0 < q.1.im →
+          ∃ o,
+            (↑o.1, ↑o.2) = childCoord s_idx.count s_idx.twist s_idx.delta q ∧
+              Γ q =
+                (blockIn unaryTower 2 (s_idx.d + 1) ⋯ s_idx.w)
+                  (FiniteKinkPlumbing.outsideInclusion (unaryTower.sign (s_idx.d + 1) s_idx.w) o)
+hout :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          1 / 2 ≤ q.1.re →
+            q.1.re ≤ 1 →
+              ∃ o,
+                (↑o.1, ↑o.2) = parentCoord (unaryTower.sign s_idx.d s_idx.parent) s_idx.port q ∧
+                  Γ q =
+                    (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                      (FiniteKinkPlumbing.outsideInclusion (unaryTower.sign s_idx.d s_idx.parent) o)
+left✝ :
+  ∀ (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          w✝ ≤ q.1.re →
+            q.1.re ≤ 1 / 2 - w✝ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.collarReal (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                    ((q.1.re, q.2), -q.1.im) ∈
+                  KinkyPlumbing.closedCrossSet normalRadius portRadius),
+                Γ q =
+                  (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                    (FiniteKinkPlumbing.localInclusion (unaryTower.sign s_idx.d s_idx.parent) s_idx.port
+                      ((KinkyPlumbing.closedPlumbingHomeomorph (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                            SeamRead._proof_5).symm
+                        ⟨ThreeStageSmoothAtlas.collarReal (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                            ((q.1.re, q.2), -q.1.im),
+                          h⟩))
+right✝ :
+  ∀ (j : Bool) (q : FourSpace),
+    |q.1.im| < ε →
+      ‖q.2‖ < s_idx.delta →
+        q.1.im < 0 →
+          0 ≤ ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) →
+            ThreeStageSmoothAtlas.jSide j * (q.1.re - ThreeStageSmoothAtlas.jTau j) < w✝ →
+              ∃ (h :
+                ThreeStageSmoothAtlas.jDisk (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                    (FiniteKinkPorts.center (s_idx.port, j))
+                    (ThreeStageSmoothAtlas.jPolar (unaryTower.sign s_idx.d s_idx.parent s_idx.port) j q) ∈
+                  ThreeStageSmoothAtlas.cReg (s_idx.port, j)),
+                Γ q =
+                  (blockIn unaryTower 2 s_idx.d ⋯ s_idx.parent)
+                    (ThreeStageSmoothAtlas.cdisk (unaryTower.sign s_idx.d s_idx.parent) (s_idx.port, j)
+                      ⟨ThreeStageSmoothAtlas.jDisk (unaryTower.sign s_idx.d s_idx.parent s_idx.port)
+                          (FiniteKinkPorts.center (s_idx.port, j))
+                          (ThreeStageSmoothAtlas.jPolar (unaryTower.sign s_idx.d s_idx.parent s_idx.port) j q),
+                        h⟩)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage unaryTower 2) ∞
+hφ_src : φ.source = crossingDomain s_idx.delta ε (1 / 2)
+hφ_eq : ∀ q ∈ φ.source, ↑φ.toPartialEquiv q = Γ q
+r : ℝ := FiniteKinkPorts.outerRadius (childCount unaryTower 1 unaryPort)
+hr : 0 < r
+hδ : 0 < s_idx.delta
+s₀ : OrdinaryJoinParameter (unaryTower.sign 1 unaryPort.fst unaryPort.snd) := positiveJunctionParamZero
+m₀ : ↑(BendMarkSphere unaryPort) := (ordinaryJoinMark unaryPort true) s₀
+z₀ : Plane := positiveJunctionAttachingSource
+hz₀_eq : z₀ = r • eArg (1 / 2)
+hz₀_norm : ‖z₀‖ = r
+q₀ : FourSpace := (1 / 2, 0)
+hq₀_mem : q₀ ∈ φ.source
+hq₀_val : ↑φ.toPartialEquiv q₀ = ↑((joinedCore unaryPort) z₀)
+c₀ : ℝ := joinHingeUnit 0
+hc₀ : 0 < c₀
+δ₀ : ℝ := min (1 / 8) (min (ε / 2) (s_idx.delta / 2))
+hδ₀ : 0 < δ₀
+δseq : ℕ → ℝ := fun n => δ₀ / (↑n + 2)
+hδ_pos : ∀ (n : ℕ), 0 < δseq n
+hδ_lt : ∀ (n : ℕ), δseq n < δ₀
+useq : ℕ → ↑unitInterval := fun n => ⟨1 - δseq n, ⋯⟩
+zseq : ℕ → Plane := fun n => bendSourcePoint m₀ (useq n)
+c : ℝ := 40 * (c₀ / 640) ^ 2
+n : ℕ
+δ : ℝ := δseq n
+hδk0 : 0 < δ
+hδk1 : δ ≤ 1 / 8
+hδk_ε : δ < ε / 2
+hδk_d : δ < s_idx.delta / 2
+hne : zseq n ≠ z₀
+σ u v : ℝ
+hv_le : |v| ≤ u
+hpar :
+  parentCoord (unaryTower.sign 1 unaryPort.fst) unaryPort.snd
+      (↑(1 / 2 + σ / 2) - (δ * normalRadius) • Complex.I, { re := u, im := v }) =
+    ordinaryJoinRaw (ordinaryPort unaryPort true) false 1 (1 - δ) 0
+P : ℝ := joinHinge (joinTaperWidth false (1 - δ)) 0
+hσlo : P ≤ σ
+hσhi : σ ≤ 3 / 2 * P
+hulo : 40 * P ^ 2 ≤ u
+huhi : u ≤ 800 * P ^ 2
+hw_eq : joinTaperWidth false (1 - δ) = (1 - δ) * δ / 320
+hP_eq : P = (1 - δ) * δ / 320 * c₀
+hc₀_le : c₀ ≤ 1
+hP_lo : c₀ / 640 * δ ≤ P
+hP_hi : P ≤ δ / 320
+h1 : 0 < 1 - δ
+⊢ 0 < P
+
+exit=1 killed=None peak_rss_kb=4691648 secs=29 run=056-A9YPositiveJunctionSeamR2

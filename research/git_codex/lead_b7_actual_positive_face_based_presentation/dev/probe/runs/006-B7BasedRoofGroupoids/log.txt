@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7BasedRoofGroupoids.lean:36:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (↑x).as ∈ _a
+Error: Application type mismatch: The argument
+  x
+has type
+  ↑(FundamentalGroupoidOn Y A)
+but is expected to have type
+  { x // x ∈ FundamentalGroupoidOn Y _a }
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Y : Type
+inst✝ : TopologicalSpace Y
+A : Set Y
+p : Bool → Y
+h : A = range p
+hi : Function.Injective p
+x : ↑(FundamentalGroupoidOn Y A)
+hx : (↑x).as ∈ A
+⊢ ∃ a, (fun e => markedObject (p e) ⋯) a = x
+
+exit=1 killed=None peak_rss_kb=0 secs=51 run=006-B7BasedRoofGroupoids

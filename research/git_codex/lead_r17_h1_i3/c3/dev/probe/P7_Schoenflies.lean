@@ -1,0 +1,9 @@
+import I3WReductionR3
+import I5XCircleClosure
+import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+
+#check @DifferentialGeometry.Topology.PlanarJordan.exists_homeomorph_extending_circle_embedding_image_ball
+#check @Poincare4D.H1.Handle.I3C.actual_contour_component_arc
+#check @DifferentialGeometry.Topology.PlanarJordan.exists_circle_embedding_of_isCompact_isConnected_regular_level
+#check @Poincare4D.H1.Handle.I5X.I5PeriodicEmbeddedRead
+#check @Poincare4D.H1.Handle.I5X.I5MarkedRegularCircle

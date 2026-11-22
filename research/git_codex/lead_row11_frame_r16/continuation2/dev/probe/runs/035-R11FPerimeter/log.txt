@@ -1,0 +1,138 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FPerimeter.lean:58:4: error: Type mismatch
+  (C.h3.toR3.d.base.minus_attachment i j).a_half 0
+has type
+  (C.h3.toR3.d.base.minus_attachment i j).loop ⟨(↑0 + 1) / 2, ⋯⟩ =
+    (((C.h3.toR3.a.toR2 C.joint.flowExport.flow).bsys (i + 1)).a
+        (((C.h3.toR3.a.toR2 C.joint.flowExport.flow).bsys (i + 1)).cover.pair j).j)
+      ((((C.h3.toR3.a.toR2 C.joint.flowExport.flow).bsys (i + 1)).cover.pair j).aArc 0)
+but is expected to have type
+  (C.bRead i j).loop (secondHalf 0) = (C.bA i j) (p.aArc 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FPerimeter.lean:73:53: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ∈ g₀.chart.target
+Error: Application type mismatch: The argument
+  g₀
+has type
+  ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bFirst i j) false
+but is expected to have type
+  ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) _a false
+in the application
+  g₀.chart
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+i : ℕ
+j : C.BIndex i
+g₀ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bFirst i j) false
+g₁ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bSecond i j) true
+⊢ C.bFirst i j ∈ g₀.chart.target
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FPerimeter.lean:74:54: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ∈ g₁.chart.target
+Error: Application type mismatch: The argument
+  g₁
+has type
+  ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bSecond i j) true
+but is expected to have type
+  ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) _a true
+in the application
+  g₁.chart
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+i : ℕ
+j : C.BIndex i
+g₀ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bFirst i j) false
+g₁ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bSecond i j) true
+h₀ : C.bFirst i j ∈ g₀.chart.target
+⊢ C.bSecond i j ∈ g₁.chart.target
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FPerimeter.lean:85:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ∈ G.chart.target
+Error: Application type mismatch: The argument
+  G
+has type
+  SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) ((C.bRead i j).loop (firstHalf u))
+but is expected to have type
+  SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) _a
+in the application
+  G.chart
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+i : ℕ
+j : C.BIndex i
+g₀ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bFirst i j) false
+g₁ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bSecond i j) true
+h₀ : C.bFirst i j ∈ g₀.chart.target
+h₁ : C.bSecond i j ∈ g₁.chart.target
+u : ↑I
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+G : SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) ((C.bRead i j).loop (firstHalf u))
+off : Disjoint G.chart.target (⋃ k, range ⇑((C.bSystem i).a k))
+⊢ (C.bRead i j).loop (firstHalf u) ∈ G.chart.target
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FPerimeter.lean:95:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ∈ G.chart.target
+Error: Application type mismatch: The argument
+  G
+has type
+  SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bA i j)) ((C.bRead i j).loop (secondHalf u))
+but is expected to have type
+  SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bA i j)) _a
+in the application
+  G.chart
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+C : CanonicalReturns seed
+i : ℕ
+j : C.BIndex i
+g₀ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bFirst i j) false
+g₁ : ReferenceCornerGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bD i j)) (range ⇑(C.bA i j)) (C.bSecond i j) true
+h₀ : C.bFirst i j ∈ g₀.chart.target
+h₁ : C.bSecond i j ∈ g₁.chart.target
+u : ↑I
+hu₀ : 0 < ↑u
+hu₁ : ↑u < 1
+G : SingleSheetGerm (↑(C.h3.toR3.T.N (i + 1) 7)) (range ⇑(C.bA i j)) ((C.bRead i j).loop (secondHalf u))
+off : Disjoint G.chart.target (⋃ k, range ⇑((C.bSystem i).d k))
+⊢ (C.bRead i j).loop (secondHalf u) ∈ G.chart.target
+
+exit=1 killed=None peak_rss_kb=4994432 secs=18 run=035-R11FPerimeter

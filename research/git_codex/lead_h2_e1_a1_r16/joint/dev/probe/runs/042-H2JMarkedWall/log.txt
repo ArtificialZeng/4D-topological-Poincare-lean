@@ -1,0 +1,95 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JMarkedWall.lean:94:43: error: Function expected at
+  hu ?m.180
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  (h₁ t ht)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JMarkedWall.lean:93:51: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+C : Set ↑(W U)
+r : ℝ
+s : Side
+B : Set (P ⊕ ↥U)
+hC : IsCompact C
+hB : IsCompact B
+hr : 0 < r
+D : ExposedBand C s r B
+m : P ⊕ ↥U
+hm : m ∈ frontier B
+F hF hu hs edge✝ boundary✝ : Set ↑(W U)
+compact✝ : IsCompact F
+lower_compact✝ : IsCompact hF
+upper_compact✝ : IsCompact hu
+side_compact✝ : IsCompact hs
+lower_in✝ : hF ⊆ F
+upper_in✝ : hu ⊆ F
+side_in✝ : hs ⊆ F
+boundary_eq✝ : boundary✝ = hF ∪ hs ∪ hu
+edge_eq✝ : edge✝ = hs ∩ hF
+side_chart✝ : ↑hs ≃ₜ ↑edge✝ × ↑unitInterval
+side_lower✝ : ∀ (x : ↑hs), ↑x ∈ hF ↔ (side_chart✝ x).2 = 0
+side_upper✝ : ∀ (x : ↑hs), ↑x ∈ hu ↔ (side_chart✝ x).2 = 1
+h₁ : ∀ t ∈ Icc (r / 6) (r / 3), wallPoint U m t ∈ (markExposedCarrier hC hB hr D).upper
+h₂ :
+  ∀ t ∈ Icc (r / 3) (r / 2),
+    ∃ (h : wallPoint U m t ∈ (markExposedCarrier hC hB hr D).side),
+      ↑((markExposedCarrier hC hB hr D).side_chart ⟨wallPoint U m t, h⟩).2 = 1 + -(1 / (r / 3)) * (t - r / 3)
+hk : -(1 / (r / 3)) ≠ 0
+a✝ : ?m.171 ≤ r
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JMarkedWall.lean:93:65: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+C : Set ↑(W U)
+r : ℝ
+s : Side
+B : Set (P ⊕ ↥U)
+hC : IsCompact C
+hB : IsCompact B
+hr : 0 < r
+D : ExposedBand C s r B
+m : P ⊕ ↥U
+hm : m ∈ frontier B
+F hF hu hs edge✝ boundary✝ : Set ↑(W U)
+compact✝ : IsCompact F
+lower_compact✝ : IsCompact hF
+upper_compact✝ : IsCompact hu
+side_compact✝ : IsCompact hs
+lower_in✝ : hF ⊆ F
+upper_in✝ : hu ⊆ F
+side_in✝ : hs ⊆ F
+boundary_eq✝ : boundary✝ = hF ∪ hs ∪ hu
+edge_eq✝ : edge✝ = hs ∩ hF
+side_chart✝ : ↑hs ≃ₜ ↑edge✝ × ↑unitInterval
+side_lower✝ : ∀ (x : ↑hs), ↑x ∈ hF ↔ (side_chart✝ x).2 = 0
+side_upper✝ : ∀ (x : ↑hs), ↑x ∈ hu ↔ (side_chart✝ x).2 = 1
+h₁ : ∀ t ∈ Icc (r / 6) (r / 3), wallPoint U m t ∈ (markExposedCarrier hC hB hr D).upper
+h₂ :
+  ∀ t ∈ Icc (r / 3) (r / 2),
+    ∃ (h : wallPoint U m t ∈ (markExposedCarrier hC hB hr D).side),
+      ↑((markExposedCarrier hC hB hr D).side_chart ⟨wallPoint U m t, h⟩).2 = 1 + -(1 / (r / 3)) * (t - r / 3)
+hk : -(1 / (r / 3)) ≠ 0
+a✝ : ?m.172 ≤ ?m.171
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JMarkedWall.lean:95:42: error: Application type mismatch: The argument
+  ht
+has type
+  t ∈ Icc ?m.171 r
+but is expected to have type
+  t ∈ Icc (r / 3) (r / 2)
+in the application
+  h₂ t ht
+
+exit=1 killed=None peak_rss_kb=4843040 secs=43 run=042-H2JMarkedWall

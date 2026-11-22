@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PosNames.lean:5:7: error(lean.unknownIdentifier): Unknown constant `IsProperMap.isClosedEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PosNames.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.of_continuous_injective_isClosedMap`
+Topology.IsEmbedding.toHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : IsEmbedding f) : X ≃ₜ ↑(range f)
+Poincare4D.GlobalPlumbingCore.localAxis_cross_iff (negative : Bool) (z w : ↑GlobalPlumbingCore.SmallDisk) :
+  GlobalPlumbingCore.localAxis negative false z = GlobalPlumbingCore.localAxis negative true w ↔ ↑z = 0 ∧ ↑w = 0
+Poincare4D.GlobalPlumbingCore.localAxes_iff (negative : Bool) (p : GlobalSelfPlumbing.LocalPatch negative) :
+  p ∈ GlobalPlumbingCore.localAxes negative ↔ ∃ b z, GlobalPlumbingCore.localAxis negative b z = p
+Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_localInclusion {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  IsClosedEmbedding (FiniteKinkPlumbing.localInclusion sign k)
+DifferentialGeometry.Topology.isOpen_image_of_continuousOn_injOn.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M₁ : Type u_2} {M₂ : Type u_3} [TopologicalSpace M₁]
+  [ChartedSpace E M₁] [TopologicalSpace M₂] [ChartedSpace E M₂] {U : Set M₁} (hU : IsOpen U) {f : M₁ → M₂}
+  (hf : ContinuousOn f U) (hinj : InjOn f U) : IsOpen (f '' U)
+DifferentialGeometry.Topology.invariance_of_domain_open_map.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BrouwerFixedPoint E] (f : E → E) (U : Set E) (hU : IsOpen U)
+  (hf_cont : ContinuousOn f U) (hf_inj : InjOn f U) : IsOpen (f '' U)
+DifferentialGeometry.Topology.HasInvarianceOfDomain.{u_2} (X : Type u_2) [TopologicalSpace X] : Prop
+IsOpen.isOpenMap_subtype_val.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsOpen s) : IsOpenMap Subtype.val
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PosNames.lean:15:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.openEmbedding_subtypeVal`
+not_isOpen_singleton.{u} {X : Type u} [TopologicalSpace X] (x : X) [(𝓝[≠] x).NeBot] : ¬IsOpen {x}
+Metric.isOpen_singleton_iff.{u_3} {α : Type u_3} [PseudoMetricSpace α] {x : α} :
+  IsOpen {x} ↔ ∃ ε > 0, ∀ (y : α), dist y x < ε → y = x
+instHasInvarianceOfDomainOfBrouwerFixedPoint
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4PosNames.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `NoIsolatedPoints`
+
+exit=1 killed=None peak_rss_kb=4048576 secs=17 run=107-R3CB4PosNames

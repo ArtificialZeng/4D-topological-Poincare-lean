@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8TopCoordinates.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?z‖
+in the target expression
+  LocalPlumbingBoundary.secondRadius normalRadius x.1 * 1 = ThreeStageMeridian.faceRadius * ‖↑p.2‖
+
+case mp
+b : Bool
+t : ↑unitInterval
+p : ↑S1 × ↑S1
+x : BoundaryPeriodicLocal.Coordinates := (localCoordinates b) (longitudinal b t, 0, 0)
+H : x.1 = -gap / 2 → topGeneratorCoordinates b t = torusAmbient (Circle.exp x.2.1, Circle.exp x.2.2)
+h : topGeneratorCoordinates b t = torusAmbient p
+hsnd : LocalPlumbingBoundary.secondRadius normalRadius x.1 * 1 = ThreeStageMeridian.faceRadius * ‖↑p.2‖
+hr : 0 ≤ LocalPlumbingBoundary.secondRadius normalRadius x.1
+hf : 0 ≤ ThreeStageMeridian.faceRadius
+⊢ t = topContactTime b ∧ p = topContactAngle b
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB8TopCoordinates.lean:119:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+
+case mpr
+b : Bool
+x : BoundaryPeriodicLocal.Coordinates := (localCoordinates b) (longitudinal b (topContactTime b), 0, 0)
+H : x.1 = -gap / 2 → topGeneratorCoordinates b (topContactTime b) = torusAmbient (Circle.exp x.2.1, Circle.exp x.2.2)
+hx : ((localCoordinates b) (longitudinal b (topContactTime b), 0, 0)).1 = -gap / 2
+⊢ polarMap ((localCoordinates b) (longitudinal b (topContactTime b), 0, 0)) = torusAmbient (topContactAngle b)
+
+exit=1 killed=None peak_rss_kb=4525920 secs=43 run=160-R3CB8TopCoordinates

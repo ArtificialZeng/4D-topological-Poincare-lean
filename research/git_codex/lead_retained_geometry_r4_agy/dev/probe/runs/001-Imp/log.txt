@@ -1,0 +1,46 @@
+@Poincare4D.PlacementContractR3.RetainedGeometry : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  Poincare4D.PlacementContractR3.SBDefiningData T → Type
+@Poincare4D.ActualOffLimitStage.offLimitManifold : ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T),
+  IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ActualOffLimitStage.offLimit hT)
+Poincare4D.ActualSBDefining.actualSBDefiningData : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T → Poincare4D.PlacementContractR3.SBDefiningData T
+Poincare4D.ActualStableStage.definingData : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T → Poincare4D.PlacementContractR3.SBDefiningData T
+Poincare4D.FiniteSpinesAssembly.allNodeSpines : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.PlacementContract.SpineData T
+@Poincare4D.BetaInterior.geometry_iff_interiorConditions : ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [inst : MetricSpace Y] [inst_1 : MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    (Poincare4D.BetaInterior.BetaInteriorGeometry B ↔
+      Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior))
+@Poincare4D.BetaSphereBridge.beta_recognition_of_compact_core : ∀
+  {L : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData L}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y : Type u_2} [inst : MetricSpace Y] (r : B.Space ≃ₜ Y)
+  (X : Type u_1) [inst_1 : MetricSpace X] (m : X ≃ₜ ↑D.Retained) (q : C(X, Y)),
+  (∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) →
+    ∀ (U : Set X),
+      IsProperMap ⇑q →
+        Function.Surjective ⇑q →
+          IsOpen U →
+            IsOpen (⇑q '' U) →
+              ⇑q ⁻¹' ⇑q '' U = U →
+                (∀ x ∉ U, ∀ (z : X), q z = q x → z = x) →
+                  ∀ (S : Type u_3) (T : Type u_4) [inst_2 : MetricSpace S] [inst_3 : CompactSpace S]
+                    [inst_4 : MetricSpace T] [inst_5 : CompactSpace T]
+                    (d : Poincare4D.BetaSphereBridge.CompactCoreData q U (⇑m ⁻¹' Set.range ⇑B.collar) S T),
+                    Poincare4D.BetaSphereBridge.UniformRelative d.f d.C →
+                      Poincare4D.ActualBetaDesign.actualBetaRecognitionTarget B r
+@Poincare4D.JointAssociation.Meeting.ConsumerBinding.beta_common_instantiation : ∀
+  {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {O : Poincare4D.JointAssociation.OrderedAssociation T}
+  {D : Poincare4D.PlacementContractR2.SBDefiningData T} {Y : Type} [inst : MetricSpace Y]
+  (M : Poincare4D.JointAssociation.Meeting O D Y) {N X : Type} [inst_1 : TopologicalSpace N]
+  [inst_2 : TopologicalSpace X] {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {F : Poincare4D.ThreadingContract.FramedTower N Q} {P : Poincare4D.ThreadingContract.OpenCassonPlacement F X}
+  {model : X ≃ₜ ↑D.Retained} (C : M.ConsumerBinding P model),
+  M.recognitionTarget →
+    Poincare4D.ActualBetaDesign.actualBetaToCommonQuotientTarget M.B P model
+      (Poincare4D.JointAssociation.Meeting.ConsumerBinding.qAlpha M C)
+
+exit=0 killed=None peak_rss_kb=4560560 secs=28 run=001-Imp

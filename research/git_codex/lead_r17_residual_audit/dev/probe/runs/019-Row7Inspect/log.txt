@@ -1,0 +1,1297 @@
+=== MOD ActualOriginalSmoothSphereTubes (15 consts) ===
+  thm Poincare4D.OriginalSmoothSphereTubes.refined_original_actual_smooth_tubes : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (q :
+    ↑{p |
+        (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function p ∈
+            Set.Icc ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.buffer n)
+              ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.level (n + 1)) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+            (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function p}),
+  Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes
+    (((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.family n).interior.D q)
+  thm Poincare4D.OriginalSmoothSphereTubes.beltTube_openEmbedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  Topology.IsOpenEmbedding (Poincare4D.ActualMorseLevelSpheres.beltTubeMap D)
+  thm Poincare4D.OriginalSmoothSphereTubes.actual_smooth_sphere_tubes_of_regular : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {k : ℕ}
+  {hk : k ≤ 5} (A : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  Poincare4D.CountableMorseSupplier.RegularAt (c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2) →
+    Poincare4D.CountableMorseSupplier.RegularAt (c - Poincare4D.ProperMorseHandleAttachment.handleHeight D) →
+      Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes D
+  thm Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_smooth_sphere_tubes : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ)
+          (q :
+            ↑{x |
+                R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    R.function x}),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes ((R.inputs.family n).interior.D q) ∧
+            Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+  thm Poincare4D.OriginalSmoothSphereTubes.attachingTube_openEmbedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+      Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  Topology.IsOpenEmbedding (Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D)
+=== MOD ActualOriginalFiniteTubeGeometry (3 consts) ===
+  thm Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_finite_smooth_geometry : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n ∧
+            ∀
+              (q :
+                ↑{x |
+                    R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x}),
+              Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes ((R.inputs.family n).interior.D q) ∧
+                Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+  thm Poincare4D.OriginalSmoothSphereTubes.actual_stage_separation : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n
+=== MOD ActualOriginalNormalFrameGeometry (29 consts) ===
+  thm Poincare4D.OriginalSmoothSphereTubes.actual_framed_sphere_tubes_of_regular : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {k : ℕ}
+  {hk : k ≤ 5} (A : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  Poincare4D.CountableMorseSupplier.RegularAt (c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2) →
+    Poincare4D.CountableMorseSupplier.RegularAt (c - Poincare4D.ProperMorseHandleAttachment.handleHeight D) →
+      Poincare4D.OriginalSmoothSphereTubes.HasActualFramedSphereTubes D
+  thm Poincare4D.OriginalSmoothSphereTubes.refined_original_actual_framed_tubes : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (q :
+    ↑{p |
+        (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function p ∈
+            Set.Icc ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.buffer n)
+              ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.level (n + 1)) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+            (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function p}),
+  Poincare4D.OriginalSmoothSphereTubes.HasActualFramedSphereTubes
+    (((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.family n).interior.D q)
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.injective_derivative : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X}
+  (self : Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame e)
+  (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u)
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.basis_eq : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X}
+  (self : Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame e)
+  (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2),
+  (self.basis u) i = Submodule.Quotient.mk (self.vector u i)
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.mk.injEq : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X}
+  (injective_derivative : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u))
+  (vector :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Fin 2 → TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u))
+  (continuous_vector : ∀ (i : Fin 2), Continuous fun u => ⟨e u, vector u i⟩)
+  (basis :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Module.Basis (Fin 2) ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u) ⧸ (↑(mfderiv% e u)).range))
+  (basis_eq :
+    ∀ (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2), (basis u) i = Submodule.Quotient.mk (vector u i))
+  (injective_derivative_1 : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u))
+  (vector_1 :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Fin 2 → TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u))
+  (continuous_vector_1 : ∀ (i : Fin 2), Continuous fun u => ⟨e u, vector_1 u i⟩)
+  (basis_1 :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Module.Basis (Fin 2) ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u) ⧸ (↑(mfderiv% e u)).range))
+  (basis_eq_1 :
+    ∀ (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2),
+      (basis_1 u) i = Submodule.Quotient.mk (vector_1 u i)),
+  ({ injective_derivative := injective_derivative, vector := vector, continuous_vector := continuous_vector,
+        basis := basis, basis_eq := basis_eq } =
+      { injective_derivative := injective_derivative_1, vector := vector_1, continuous_vector := continuous_vector_1,
+        basis := basis_1, basis_eq := basis_eq_1 }) =
+    (vector = vector_1 ∧ basis = basis_1)
+  thm Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_continuous_normal_frames : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n ∧
+            ∀
+              (q :
+                ↑{x |
+                    R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x}),
+              Poincare4D.OriginalSmoothSphereTubes.HasActualFramedSphereTubes ((R.inputs.family n).interior.D q) ∧
+                Nonempty (Poincare4D.RefinedHandleCollars.ActualHandleCollars ((R.inputs.family n).interior.D q))
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.mk.inj : ∀ {X : Type} {inst : TopologicalSpace X}
+  {inst_1 : ChartedSpace (EuclideanHalfSpace 4) X} {inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X}
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X}
+  {injective_derivative : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u)}
+  {vector :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Fin 2 → TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u)}
+  {continuous_vector : ∀ (i : Fin 2), Continuous fun u => ⟨e u, vector u i⟩}
+  {basis :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Module.Basis (Fin 2) ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u) ⧸ (↑(mfderiv% e u)).range)}
+  {basis_eq :
+    ∀ (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2), (basis u) i = Submodule.Quotient.mk (vector u i)}
+  {injective_derivative_1 : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u)}
+  {vector_1 :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Fin 2 → TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u)}
+  {continuous_vector_1 : ∀ (i : Fin 2), Continuous fun u => ⟨e u, vector_1 u i⟩}
+  {basis_1 :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Module.Basis (Fin 2) ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u) ⧸ (↑(mfderiv% e u)).range)}
+  {basis_eq_1 :
+    ∀ (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2),
+      (basis_1 u) i = Submodule.Quotient.mk (vector_1 u i)},
+  { injective_derivative := injective_derivative, vector := vector, continuous_vector := continuous_vector,
+        basis := basis, basis_eq := basis_eq } =
+      { injective_derivative := injective_derivative_1, vector := vector_1, continuous_vector := continuous_vector_1,
+        basis := basis_1, basis_eq := basis_eq_1 } →
+    vector = vector_1 ∧ basis = basis_1
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.continuous_vector : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X}
+  (self : Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame e) (i : Fin 2),
+  Continuous fun u => ⟨e u, self.vector u i⟩
+  thm Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame.mk.sizeOf_spec : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {e : DifferentialGeometry.Topology.CellBoundary 3 → X} [inst_3 : SizeOf X]
+  (injective_derivative : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Function.Injective ⇑(mfderiv% e u))
+  (vector :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Fin 2 → TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u))
+  (continuous_vector : ∀ (i : Fin 2), Continuous fun u => ⟨e u, vector u i⟩)
+  (basis :
+    (u : DifferentialGeometry.Topology.CellBoundary 3) →
+      Module.Basis (Fin 2) ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) (e u) ⧸ (↑(mfderiv% e u)).range))
+  (basis_eq :
+    ∀ (u : DifferentialGeometry.Topology.CellBoundary 3) (i : Fin 2), (basis u) i = Submodule.Quotient.mk (vector u i)),
+  sizeOf
+      { injective_derivative := injective_derivative, vector := vector, continuous_vector := continuous_vector,
+        basis := basis, basis_eq := basis_eq } =
+    1
+=== MOD ActualContinuousNormalFrames (3 consts) ===
+  thm Poincare4D.ActualMorseSphereNormalFraming.actualAttachingNormalVectors_continuous : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) {c : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+      Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hrI :
+    ∀
+      (w :
+        Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+          (c - Poincare4D.ProperMorseHandleAttachment.handleHeight D)),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c - Poincare4D.ProperMorseHandleAttachment.handleHeight D →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c - Poincare4D.ProperMorseHandleAttachment.handleHeight D →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (i : Fin 2),
+  let x :=
+    Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg
+      (c - Poincare4D.ProperMorseHandleAttachment.handleHeight D) hrI hrB hrT;
+  have x_1 := ⋯;
+  Continuous fun u =>
+    ⟨Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D u,
+      Poincare4D.ActualMorseSphereNormalFraming.actualAttachingNormalVector U g hg D hrI hrB hrT u i⟩
+  thm Poincare4D.ActualMorseSphereNormalFraming.equalSphereNormalVectors_continuous : ∀ {E : Type u_1} {H : Type u_2}
+  {X : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H]
+  {J : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace X] [inst_4 : ChartedSpace H X] [inst_5 : IsManifold J 1 X]
+  {e f : DifferentialGeometry.Topology.CellBoundary 3 → X} (h : e = f)
+  (v : (u : DifferentialGeometry.Topology.CellBoundary 3) → TangentSpace J (e u)),
+  (Continuous fun u => ⟨e u, v u⟩) →
+    Continuous fun u => ⟨f u, Poincare4D.ActualMorseSphereNormalFraming.equalSphereNormalVector h u (v u)⟩
+  thm Poincare4D.ActualMorseSphereNormalFraming.actualBeltNormalVectors_continuous : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) {c : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hrI :
+    ∀
+      (w :
+        Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+          (c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2)),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2 →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2 →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (i : Fin 2),
+  let x :=
+    Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg
+      (c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2) hrI hrB hrT;
+  have x_1 := ⋯;
+  Continuous fun u =>
+    ⟨Poincare4D.ActualMorseLevelSpheres.beltSphereAt D u,
+      Poincare4D.ActualMorseSphereNormalFraming.actualBeltNormalVector U g hg D hrI hrB hrT u i⟩
+=== MOD SmoothNormalFrameFinal (1 consts) ===
+  thm Poincare4D.ActualSmoothNormalFrameApproximation.actualSmoothNormalFrameTarget_holds : Poincare4D.ActualSmoothNormalFrameApproximation.actualSmoothNormalFrameTarget
+=== MOD SmoothNormalFrameConsumer (1 consts) ===
+  thm Poincare4D.ActualSmoothNormalFrameApproximation.original_smooth_native_frame_consumer : ∀ (X : Type)
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X),
+  ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d →
+    ∀ (S : Set ℂ),
+      IsCompact S →
+        ∀ [ContractibleSpace ↑S],
+          (∀ z ∈ S, Function.Injective ⇑(mfderiv% d z)) →
+            (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) →
+              ∃ Ω,
+                IsOpen Ω ∧
+                  S ⊆ Ω ∧
+                    (∀ z ∈ Ω, Function.Injective ⇑(mfderiv% d z)) ∧
+                      (∀ z ∈ Ω, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) ∧
+                        ∃ v,
+                          (∀ (i : Fin 2),
+                              ContMDiffOn Poincare4D.ManifoldRelativeImmersion.IPlane
+                                (Poincare4D.ManifoldRelativeImmersion.JFour.prod
+                                  (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 4))))
+                                (↑⊤) (fun z => ⟨d z, v i z⟩) Ω) ∧
+                            ∀ z ∈ Ω, ∃ b, ∀ (i : Fin 2), b i = Submodule.Quotient.mk (v i z)
+=== MOD OriginalBoundaryOrientationMain (2 consts) ===
+  thm Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget_holds : Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget
+  thm Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientation_exact_consumer : (∀ (m : ℕ)
+    (negative : Bool) (r : ℝ),
+    HasDerivAt (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative)
+        (↑(Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundarySpeed negative) * Complex.I *
+          Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+        r ∧
+      Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+            (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+            (deriv (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative) r) =
+          Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundarySpeed negative *
+            Poincare4D.FiniteKinkPorts.outerRadius m ^ 2 ∧
+        0 <
+          Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+            (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+            (deriv (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative) r)) ∧
+  ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+    (r : ℝ),
+    have z :=
+      Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w)
+        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) r;
+    Poincare4D.ActualThirdCoreTrack.thirdCoreTrack T w 0 z =
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+        ((Poincare4D.FiniteKinkCore.coreDisk (T.sign 2 w)) ⟨↑z, ⋯⟩)
+=== MOD IntegerFramingTarget (55 consts) ===
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.disk_linear : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (self : Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData d hd S E sigma),
+  Bundle.Trivialization.IsLinear ℝ self.diskCoordinates
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.mk.sizeOf_spec : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)} (argument : C(↑unitInterval, ℝ)) (value : ℤ)
+  (lift_phase :
+    ∀ (t : ↑unitInterval),
+      Complex.exp (↑(argument t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t)))
+  (basepoint_phase :
+    Complex.exp (↑(argument 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1))
+  (endpoint : argument 1 - argument 0 = 2 * Real.pi * ↑value)
+  (constant_independent : ∀ (a : ℝ), argument 1 + a - (argument 0 + a) = 2 * Real.pi * ↑value)
+  (lift_independent :
+    ∀ (f : C(↑unitInterval, ℝ)),
+      (∀ (t : ↑unitInterval),
+          Complex.exp (↑(f t) * Complex.I) =
+            Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+              (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+        f 1 - f 0 = argument 1 - argument 0)
+  (null_iff : c.Nullhomotopic ↔ value = 0),
+  sizeOf
+      { argument := argument, value := value, lift_phase := lift_phase, basepoint_phase := basepoint_phase,
+        endpoint := endpoint, constant_independent := constant_independent, lift_independent := lift_independent,
+        null_iff := null_iff } =
+    1 + sizeOf argument + sizeOf value + sizeOf basepoint_phase + sizeOf endpoint + sizeOf null_iff
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.constant_independent : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c) (a : ℝ),
+  self.argument 1 + a - (self.argument 0 + a) = 2 * Real.pi * ↑self.value
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.loop_value : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (self : Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData d hd S E sigma) (u : Circle),
+  ↑(self.loop u) = (↑self.diskCoordinates ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.disk_baseSet : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (self : Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData d hd S E sigma),
+  self.diskCoordinates.baseSet = Set.univ
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.lift_independent : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c) (f : C(↑unitInterval, ℝ)),
+  (∀ (t : ↑unitInterval),
+      Complex.exp (↑(f t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+    f 1 - f 0 = self.argument 1 - self.argument 0
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.mk.sizeOf_spec : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E} [inst_4 : SizeOf X]
+  [inst_5 : (a : ℂ) → SizeOf (S a)]
+  (coordinates : Poincare4D.ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd S)
+  (diskCoordinates : Bundle.Trivialization ℂ Bundle.TotalSpace.proj) (disk_baseSet : diskCoordinates.baseSet = Set.univ)
+  (disk_linear : Bundle.Trivialization.IsLinear ℝ diskCoordinates)
+  (coordinate_restrict :
+    ∀ (z : ↑S) (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+      (↑diskCoordinates ⟨z, q⟩).2 =
+        (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization coordinates) ⟨⟨↑z, ⋯⟩, q⟩).2)
+  (loop : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured))
+  (loop_value :
+    ∀ (u : Circle),
+      ↑(loop u) = (↑diskCoordinates ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2)
+  (winding : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData loop)
+  (extension_iff : Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ winding.value = 0),
+  sizeOf
+      { coordinates := coordinates, diskCoordinates := diskCoordinates, disk_baseSet := disk_baseSet,
+        disk_linear := disk_linear, coordinate_restrict := coordinate_restrict, loop := loop, loop_value := loop_value,
+        winding := winding, extension_iff := extension_iff } =
+    1 + sizeOf coordinates + sizeOf diskCoordinates + sizeOf disk_baseSet + sizeOf disk_linear + sizeOf loop +
+        sizeOf winding +
+      sizeOf extension_iff
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.lift_phase : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c) (t : ↑unitInterval),
+  Complex.exp (↑(self.argument t) * Complex.I) =
+    Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+      (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.endpoint : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c),
+  self.argument 1 - self.argument 0 = 2 * Real.pi * ↑self.value
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.mk.injEq : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)} (argument : C(↑unitInterval, ℝ)) (value : ℤ)
+  (lift_phase :
+    ∀ (t : ↑unitInterval),
+      Complex.exp (↑(argument t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t)))
+  (basepoint_phase :
+    Complex.exp (↑(argument 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1))
+  (endpoint : argument 1 - argument 0 = 2 * Real.pi * ↑value)
+  (constant_independent : ∀ (a : ℝ), argument 1 + a - (argument 0 + a) = 2 * Real.pi * ↑value)
+  (lift_independent :
+    ∀ (f : C(↑unitInterval, ℝ)),
+      (∀ (t : ↑unitInterval),
+          Complex.exp (↑(f t) * Complex.I) =
+            Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+              (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+        f 1 - f 0 = argument 1 - argument 0)
+  (null_iff : c.Nullhomotopic ↔ value = 0) (argument_1 : C(↑unitInterval, ℝ)) (value_1 : ℤ)
+  (lift_phase_1 :
+    ∀ (t : ↑unitInterval),
+      Complex.exp (↑(argument_1 t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t)))
+  (basepoint_phase_1 :
+    Complex.exp (↑(argument_1 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1))
+  (endpoint_1 : argument_1 1 - argument_1 0 = 2 * Real.pi * ↑value_1)
+  (constant_independent_1 : ∀ (a : ℝ), argument_1 1 + a - (argument_1 0 + a) = 2 * Real.pi * ↑value_1)
+  (lift_independent_1 :
+    ∀ (f : C(↑unitInterval, ℝ)),
+      (∀ (t : ↑unitInterval),
+          Complex.exp (↑(f t) * Complex.I) =
+            Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+              (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+        f 1 - f 0 = argument_1 1 - argument_1 0)
+  (null_iff_1 : c.Nullhomotopic ↔ value_1 = 0),
+  ({ argument := argument, value := value, lift_phase := lift_phase, basepoint_phase := basepoint_phase,
+        endpoint := endpoint, constant_independent := constant_independent, lift_independent := lift_independent,
+        null_iff := null_iff } =
+      { argument := argument_1, value := value_1, lift_phase := lift_phase_1, basepoint_phase := basepoint_phase_1,
+        endpoint := endpoint_1, constant_independent := constant_independent_1, lift_independent := lift_independent_1,
+        null_iff := null_iff_1 }) =
+    (argument = argument_1 ∧ value = value_1)
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.extension_iff : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (self : Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData d hd S E sigma),
+  Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ self.winding.value = 0
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.null_iff : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c), c.Nullhomotopic ↔ self.value = 0
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.mk.inj : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)} {argument : C(↑unitInterval, ℝ)} {value : ℤ}
+  {lift_phase :
+    ∀ (t : ↑unitInterval),
+      Complex.exp (↑(argument t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))}
+  {basepoint_phase :
+    Complex.exp (↑(argument 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1)}
+  {endpoint : argument 1 - argument 0 = 2 * Real.pi * ↑value}
+  {constant_independent : ∀ (a : ℝ), argument 1 + a - (argument 0 + a) = 2 * Real.pi * ↑value}
+  {lift_independent :
+    ∀ (f : C(↑unitInterval, ℝ)),
+      (∀ (t : ↑unitInterval),
+          Complex.exp (↑(f t) * Complex.I) =
+            Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+              (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+        f 1 - f 0 = argument 1 - argument 0}
+  {null_iff : c.Nullhomotopic ↔ value = 0} {argument_1 : C(↑unitInterval, ℝ)} {value_1 : ℤ}
+  {lift_phase_1 :
+    ∀ (t : ↑unitInterval),
+      Complex.exp (↑(argument_1 t) * Complex.I) =
+        Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+          (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))}
+  {basepoint_phase_1 :
+    Complex.exp (↑(argument_1 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1)}
+  {endpoint_1 : argument_1 1 - argument_1 0 = 2 * Real.pi * ↑value_1}
+  {constant_independent_1 : ∀ (a : ℝ), argument_1 1 + a - (argument_1 0 + a) = 2 * Real.pi * ↑value_1}
+  {lift_independent_1 :
+    ∀ (f : C(↑unitInterval, ℝ)),
+      (∀ (t : ↑unitInterval),
+          Complex.exp (↑(f t) * Complex.I) =
+            Poincare4D.ActualIntegerFramingObstruction.normalizedValue
+              (c (Poincare4D.ActualIntegerFramingObstruction.circleParameter ↑↑t))) →
+        f 1 - f 0 = argument_1 1 - argument_1 0}
+  {null_iff_1 : c.Nullhomotopic ↔ value_1 = 0},
+  { argument := argument, value := value, lift_phase := lift_phase, basepoint_phase := basepoint_phase,
+        endpoint := endpoint, constant_independent := constant_independent, lift_independent := lift_independent,
+        null_iff := null_iff } =
+      { argument := argument_1, value := value_1, lift_phase := lift_phase_1, basepoint_phase := basepoint_phase_1,
+        endpoint := endpoint_1, constant_independent := constant_independent_1, lift_independent := lift_independent_1,
+        null_iff := null_iff_1 } →
+    argument = argument_1 ∧ value = value_1
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.mk.inj : ∀ {X : Type}
+  {inst : TopologicalSpace X} {inst_1 : T2Space X} {inst_2 : ChartedSpace (EuclideanHalfSpace 4) X}
+  {inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X} {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  {coordinates : Poincare4D.ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd S}
+  {diskCoordinates : Bundle.Trivialization ℂ Bundle.TotalSpace.proj} {disk_baseSet : diskCoordinates.baseSet = Set.univ}
+  {disk_linear : Bundle.Trivialization.IsLinear ℝ diskCoordinates}
+  {coordinate_restrict :
+    ∀ (z : ↑S) (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+      (↑diskCoordinates ⟨z, q⟩).2 =
+        (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization coordinates) ⟨⟨↑z, ⋯⟩, q⟩).2}
+  {loop : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  {loop_value :
+    ∀ (u : Circle),
+      ↑(loop u) = (↑diskCoordinates ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2}
+  {winding : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData loop}
+  {extension_iff : Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ winding.value = 0}
+  {coordinates_1 : Poincare4D.ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd S}
+  {diskCoordinates_1 : Bundle.Trivialization ℂ Bundle.TotalSpace.proj}
+  {disk_baseSet_1 : diskCoordinates_1.baseSet = Set.univ}
+  {disk_linear_1 : Bundle.Trivialization.IsLinear ℝ diskCoordinates_1}
+  {coordinate_restrict_1 :
+    ∀ (z : ↑S) (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+      (↑diskCoordinates_1 ⟨z, q⟩).2 =
+        (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization coordinates_1) ⟨⟨↑z, ⋯⟩, q⟩).2}
+  {loop_1 : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  {loop_value_1 :
+    ∀ (u : Circle),
+      ↑(loop_1 u) = (↑diskCoordinates_1 ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2}
+  {winding_1 : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData loop_1}
+  {extension_iff_1 : Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ winding_1.value = 0},
+  { coordinates := coordinates, diskCoordinates := diskCoordinates, disk_baseSet := disk_baseSet,
+        disk_linear := disk_linear, coordinate_restrict := coordinate_restrict, loop := loop, loop_value := loop_value,
+        winding := winding, extension_iff := extension_iff } =
+      { coordinates := coordinates_1, diskCoordinates := diskCoordinates_1, disk_baseSet := disk_baseSet_1,
+        disk_linear := disk_linear_1, coordinate_restrict := coordinate_restrict_1, loop := loop_1,
+        loop_value := loop_value_1, winding := winding_1, extension_iff := extension_iff_1 } →
+    coordinates = coordinates_1 ∧ diskCoordinates = diskCoordinates_1 ∧ loop = loop_1 ∧ winding ≍ winding_1
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.coordinate_restrict : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (self : Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData d hd S E sigma) (z : ↑S)
+  (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+  (↑self.diskCoordinates ⟨z, q⟩).2 =
+    (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization self.coordinates) ⟨⟨↑z, ⋯⟩, q⟩).2
+  thm Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData.basepoint_phase : ∀
+  {c : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)}
+  (self : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData c),
+  Complex.exp (↑(self.argument 0) * Complex.I) = Poincare4D.ActualIntegerFramingObstruction.normalizedValue (c 1)
+  thm Poincare4D.ActualIntegerFramingObstruction.ActualIntegerFramingData.mk.injEq : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d}
+  {S : Set ℂ} {E : ↑S ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk}
+  {sigma : Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection d S E}
+  (coordinates : Poincare4D.ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd S)
+  (diskCoordinates : Bundle.Trivialization ℂ Bundle.TotalSpace.proj) (disk_baseSet : diskCoordinates.baseSet = Set.univ)
+  (disk_linear : Bundle.Trivialization.IsLinear ℝ diskCoordinates)
+  (coordinate_restrict :
+    ∀ (z : ↑S) (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+      (↑diskCoordinates ⟨z, q⟩).2 =
+        (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization coordinates) ⟨⟨↑z, ⋯⟩, q⟩).2)
+  (loop : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured))
+  (loop_value :
+    ∀ (u : Circle),
+      ↑(loop u) = (↑diskCoordinates ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2)
+  (winding : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData loop)
+  (extension_iff : Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ winding.value = 0)
+  (coordinates_1 : Poincare4D.ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd S)
+  (diskCoordinates_1 : Bundle.Trivialization ℂ Bundle.TotalSpace.proj)
+  (disk_baseSet_1 : diskCoordinates_1.baseSet = Set.univ)
+  (disk_linear_1 : Bundle.Trivialization.IsLinear ℝ diskCoordinates_1)
+  (coordinate_restrict_1 :
+    ∀ (z : ↑S) (q : Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+      (↑diskCoordinates_1 ⟨z, q⟩).2 =
+        (↑(Poincare4D.ActualSmoothNormalTrivialization.globalTrivialization coordinates_1) ⟨⟨↑z, ⋯⟩, q⟩).2)
+  (loop_1 : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured))
+  (loop_value_1 :
+    ∀ (u : Circle),
+      ↑(loop_1 u) = (↑diskCoordinates_1 ⟨Poincare4D.ActualWhitneyBoundaryFraming.boundaryBase E u, sigma.value u⟩).2)
+  (winding_1 : Poincare4D.ActualIntegerFramingObstruction.IntegerLoopData loop_1)
+  (extension_iff_1 : Poincare4D.ActualWhitneyBoundaryFraming.HasNonzeroExtension sigma ↔ winding_1.value = 0),
+  ({ coordinates := coordinates, diskCoordinates := diskCoordinates, disk_baseSet := disk_baseSet,
+        disk_linear := disk_linear, coordinate_restrict := coordinate_restrict, loop := loop, loop_value := loop_value,
+        winding := winding, extension_iff := extension_iff } =
+      { coordinates := coordinates_1, diskCoordinates := diskCoordinates_1, disk_baseSet := disk_baseSet_1,
+        disk_linear := disk_linear_1, coordinate_restrict := coordinate_restrict_1, loop := loop_1,
+        loop_value := loop_value_1, winding := winding_1, extension_iff := extension_iff_1 }) =
+    (coordinates = coordinates_1 ∧ diskCoordinates = diskCoordinates_1 ∧ loop = loop_1 ∧ winding ≍ winding_1)
+  def Poincare4D.ActualIntegerFramingObstruction.integerLoopTarget : Prop
+  def Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget : Prop
+=== MOD WindingTwists (10 consts) ===
+  thm Poincare4D.ActualIntegerFramingObstruction.phaseTurns_standardTwist : ∀ (n : ℤ)
+  (θ : Poincare4D.ActualIntegerFramingObstruction.Turns),
+  (Poincare4D.ActualIntegerFramingObstruction.phaseTurns (Poincare4D.ActualIntegerFramingObstruction.standardTwist n))
+      θ =
+    n • θ
+  thm Poincare4D.ActualIntegerFramingObstruction.integerWinding_standardTwist : ∀ (n : ℤ),
+  Poincare4D.ActualIntegerFramingObstruction.integerWinding
+      (Poincare4D.ActualIntegerFramingObstruction.standardTwist n) =
+    n
+  thm Poincare4D.ActualIntegerFramingObstruction.negative_standard_twist : Poincare4D.ActualIntegerFramingObstruction.integerWinding
+    (Poincare4D.ActualIntegerFramingObstruction.standardTwist (-1)) =
+  -1
+  thm Poincare4D.ActualIntegerFramingObstruction.turnWinding_homotopy : ∀
+  {g h : C(Poincare4D.ActualIntegerFramingObstruction.Turns, Poincare4D.ActualIntegerFramingObstruction.Turns)},
+  g.Homotopic h →
+    Poincare4D.ActualIntegerFramingObstruction.turnWinding g = Poincare4D.ActualIntegerFramingObstruction.turnWinding h
+  thm Poincare4D.ActualIntegerFramingObstruction.positive_standard_twist : Poincare4D.ActualIntegerFramingObstruction.integerWinding
+    (Poincare4D.ActualIntegerFramingObstruction.standardTwist 1) =
+  1
+  thm Poincare4D.ActualIntegerFramingObstruction.standardTwist_null_iff : ∀ (n : ℤ),
+  (Poincare4D.ActualIntegerFramingObstruction.standardTwist n).Nullhomotopic ↔ n = 0
+  thm Poincare4D.ActualIntegerFramingObstruction.integerWinding_homotopy : ∀
+  {c c' : C(Circle, Poincare4D.ActualIntegerFramingObstruction.Punctured)},
+  c.Homotopic c' →
+    Poincare4D.ActualIntegerFramingObstruction.integerWinding c =
+      Poincare4D.ActualIntegerFramingObstruction.integerWinding c'
+  thm Poincare4D.ActualIntegerFramingObstruction.instFactLtRealOfNat_windingTwists : Fact (0 < 1)
+=== MOD BoundaryTwistStripTarget (12 consts) ===
+  def Poincare4D.ActualBoundaryTwistStrip.stripRawTarget : Prop
+  def Poincare4D.ActualBoundaryTwistStrip.sheetNormalWindingTarget : Prop
+=== MOD ActualBoundaryPsiOrient (60 consts) ===
+  thm Poincare4D.PlanarOrient.parity_refl₀ : DifferentialGeometry.LocalDegree.embeddingOrientationParity ⋯ ⋯ ⋯ ⟨0, ⋯⟩ =
+  1
+  thm Poincare4D.PlanarOrient.polarRead_round : ∀ (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ μ : ℝ),
+  (∀ (v : Schoenflies.Plane), L (L v) = v) →
+    ∀ (a s : ℝ),
+      Poincare4D.PlanarOrient.polarRead L φ₀ (a • L (Poincare4D.PlanarOrient.circlePath φ₀ μ s)) =
+        ↑a * Complex.exp (↑(μ * s) * Complex.I)
+  thm DifferentialGeometry.LocalDegree.embeddingOrientationParity.congr_simp : ∀ {d : ℕ}
+  {U : Set (EuclideanSpace ℝ (Fin (d + 1)))} (hU : IsOpen U)
+  {f f_1 : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))} (e_f : f = f_1) (hf : ContinuousOn f U)
+  (hinj : Set.InjOn f U) (x x_1 : ↑U),
+  x = x_1 →
+    DifferentialGeometry.LocalDegree.embeddingOrientationParity hU hf hinj x =
+      DifferentialGeometry.LocalDegree.embeddingOrientationParity hU ⋯ ⋯ x_1
+  thm Poincare4D.PlanarOrient.reflAt_zero : ∀ (a : ℝ),
+  Poincare4D.PlanarOrient.reflAt a 0 = Poincare4D.PlanarOrient.mk 0 a
+  thm Poincare4D.PlanarOrient.injOn_polar : ∀ (r : ℝ) (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ μ : ℝ),
+  0 < r → μ ≠ 0 → Set.InjOn (Poincare4D.PlanarOrient.polar r L φ₀ μ) (Poincare4D.PlanarOrient.polarDomain L φ₀)
+  thm Poincare4D.PlanarOrient.mk_add : ∀ (s h s' h' : ℝ),
+  Poincare4D.PlanarOrient.mk s h + Poincare4D.PlanarOrient.mk s' h' = Poincare4D.PlanarOrient.mk (s + s') (h + h')
+  thm Poincare4D.PlanarOrient.reflections_ne : ∀ (r φ₀ μ : ℝ) (G : Schoenflies.Plane ≃ₜ Schoenflies.Plane)
+  {K : Set Schoenflies.Plane},
+  IsCompact K →
+    Set.EqOn (⇑G) id Kᶜ →
+      ∀ (cA cB : Schoenflies.Plane),
+        0 < r →
+          μ ≠ 0 →
+            ∀ (LA LB : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane),
+              (∀ (v : Schoenflies.Plane), LA (LA v) = v) →
+                (∀ (v : Schoenflies.Plane), LB (LB v) = v) →
+                  ∀ (κB : Schoenflies.Plane → Schoenflies.Plane) {W : Set Schoenflies.Plane},
+                    IsOpen W →
+                      IsPreconnected W →
+                        ∀ (a : ℝ),
+                          0 ∈ W →
+                            Poincare4D.PlanarOrient.mk 0 a ∈ W →
+                              ContinuousOn κB W →
+                                Set.InjOn κB W →
+                                  ∀ {UA UB : Set Schoenflies.Plane},
+                                    IsOpen UA →
+                                      0 ∈ UA →
+                                        IsOpen UB →
+                                          0 ∈ UB →
+                                            UB ⊆ W →
+                                              Set.MapsTo (Poincare4D.PlanarOrient.reflAt a) UA W →
+                                                (∀ y ∈ UA,
+                                                    Poincare4D.PlanarOrient.hC y = 0 →
+                                                      G (κB (Poincare4D.PlanarOrient.reflAt a y)) =
+                                                        cA +
+                                                          r •
+                                                            LA
+                                                              (Poincare4D.PlanarOrient.circlePath φ₀ μ
+                                                                (Poincare4D.PlanarOrient.sC y))) →
+                                                  (∀ y ∈ UA,
+                                                      0 < Poincare4D.PlanarOrient.hC y →
+                                                        r < ‖G (κB (Poincare4D.PlanarOrient.reflAt a y)) - cA‖) →
+                                                    (∀ y ∈ UA,
+                                                        Poincare4D.PlanarOrient.hC y < 0 →
+                                                          ‖G (κB (Poincare4D.PlanarOrient.reflAt a y)) - cA‖ < r) →
+                                                      (∀ y ∈ UB,
+                                                          Poincare4D.PlanarOrient.hC y = 0 →
+                                                            G (κB y) =
+                                                              cB +
+                                                                r •
+                                                                  LB
+                                                                    (Poincare4D.PlanarOrient.circlePath φ₀ μ
+                                                                      (Poincare4D.PlanarOrient.sC y))) →
+                                                        (∀ y ∈ UB,
+                                                            0 < Poincare4D.PlanarOrient.hC y → r < ‖G (κB y) - cB‖) →
+                                                          (∀ y ∈ UB,
+                                                              Poincare4D.PlanarOrient.hC y < 0 → ‖G (κB y) - cB‖ < r) →
+                                                            LA ≠ LB
+  thm Poincare4D.PlanarOrient.parity_chart_eq_parity_polar : ∀ (r : ℝ) (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane)
+  (φ₀ μ : ℝ) (G : Schoenflies.Plane ≃ₜ Schoenflies.Plane) {K : Set Schoenflies.Plane},
+  IsCompact K →
+    Set.EqOn (⇑G) id Kᶜ →
+      ∀ (c : Schoenflies.Plane) (hr : 0 < r) (hμ : μ ≠ 0) (hL : ∀ (v : Schoenflies.Plane), L (L v) = v)
+        (κ : Schoenflies.Plane → Schoenflies.Plane) {U : Set Schoenflies.Plane} (hU : IsOpen U) (h0U : 0 ∈ U)
+        (hκ : ContinuousOn κ U) (hκi : Set.InjOn κ U),
+        (∀ y ∈ U,
+            Poincare4D.PlanarOrient.hC y = 0 →
+              G (κ y) = c + r • L (Poincare4D.PlanarOrient.circlePath φ₀ μ (Poincare4D.PlanarOrient.sC y))) →
+          (∀ y ∈ U, 0 < Poincare4D.PlanarOrient.hC y → r < ‖G (κ y) - c‖) →
+            (∀ y ∈ U, Poincare4D.PlanarOrient.hC y < 0 → ‖G (κ y) - c‖ < r) →
+              DifferentialGeometry.LocalDegree.embeddingOrientationParity hU hκ hκi ⟨0, h0U⟩ =
+                DifferentialGeometry.LocalDegree.embeddingOrientationParity ⋯ ⋯ ⋯
+                  ⟨r • L (Poincare4D.PlanarOrient.circlePath φ₀ μ 0), ⋯⟩
+  thm Poincare4D.PlanarOrient.round_mem_polarDomain : ∀ (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ μ : ℝ),
+  (∀ (v : Schoenflies.Plane), L (L v) = v) →
+    ∀ {a : ℝ},
+      0 < a →
+        ∀ {s : ℝ},
+          |μ * s| < Real.pi →
+            a • L (Poincare4D.PlanarOrient.circlePath φ₀ μ s) ∈ Poincare4D.PlanarOrient.polarDomain L φ₀
+  thm Poincare4D.PlanarOrient.continuous_reflAt : ∀ (a : ℝ), Continuous (Poincare4D.PlanarOrient.reflAt a)
+  thm Poincare4D.PlanarOrient.hC_mk : ∀ (s h : ℝ), Poincare4D.PlanarOrient.hC (Poincare4D.PlanarOrient.mk s h) = h
+  thm Poincare4D.PlanarOrient.chart_fst : ∀ (y : Schoenflies.Plane),
+  (Poincare4D.PlanarOrient.chart y).1 = EuclideanSpace.single 0 (Poincare4D.PlanarOrient.sC y)
+  thm Poincare4D.PlanarOrient.single_apply_zero : ∀ (v : EuclideanSpace ℝ (Fin 1)),
+  EuclideanSpace.single 0 (v.ofLp 0) = v
+  thm Poincare4D.PlanarOrient.chart_zero : Poincare4D.PlanarOrient.chart 0 = 0
+  thm Poincare4D.PlanarOrient.continuous_sC : Continuous Poincare4D.PlanarOrient.sC
+  thm Poincare4D.PlanarOrient.polar_round : ∀ (r : ℝ) (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ μ : ℝ),
+  0 < r →
+    μ ≠ 0 →
+      (∀ (v : Schoenflies.Plane), L (L v) = v) →
+        ∀ (s h : ℝ),
+          |μ * s| < Real.pi →
+            -1 < h →
+              Poincare4D.PlanarOrient.polar r L φ₀ μ ((r * (1 + h)) • L (Poincare4D.PlanarOrient.circlePath φ₀ μ s)) =
+                Poincare4D.PlanarOrient.mk s h
+  thm Poincare4D.PlanarOrient.toIocMod_self_of_abs_lt : ∀ {x : ℝ},
+  |x| < Real.pi → toIocMod Real.two_pi_pos (-Real.pi) x = x
+  thm Poincare4D.PlanarOrient.isolatingRadius_refl₀ : DifferentialGeometry.LocalDegree.IsolatingRadius
+  Poincare4D.PlanarOrient.refl₀ 0 1
+  thm Poincare4D.PlanarOrient.norm_polarRead : ∀ (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ : ℝ)
+  (w : Schoenflies.Plane), ‖Poincare4D.PlanarOrient.polarRead L φ₀ w‖ = ‖w‖
+  thm Poincare4D.PlanarOrient.hC_zero : Poincare4D.PlanarOrient.hC 0 = 0
+  thm Poincare4D.PlanarOrient.chart_mk : ∀ (s h : ℝ),
+  Poincare4D.PlanarOrient.chart (Poincare4D.PlanarOrient.mk s h) = (EuclideanSpace.single 0 s, h)
+  thm Poincare4D.PlanarOrient.single_eq_smul : ∀ (s : ℝ), EuclideanSpace.single 0 s = s • EuclideanSpace.single 0 1
+  thm Poincare4D.PlanarOrient.refl₀_refl₀ : ∀ (y : Schoenflies.Plane),
+  Poincare4D.PlanarOrient.refl₀ (Poincare4D.PlanarOrient.refl₀ y) = y
+  thm Poincare4D.PlanarOrient.continuous_mk : Continuous fun p => Poincare4D.PlanarOrient.mk p.1 p.2
+  thm Poincare4D.PlanarOrient.sC_zero : Poincare4D.PlanarOrient.sC 0 = 0
+  thm Poincare4D.PlanarOrient.isolatingRadius_id₁ : DifferentialGeometry.LocalDegree.IsolatingRadius id 0 1
+  thm Poincare4D.PlanarOrient.isOpen_polarDomain : ∀ (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ : ℝ),
+  IsOpen (Poincare4D.PlanarOrient.polarDomain L φ₀)
+  thm Poincare4D.PlanarOrient.sC_mk : ∀ (s h : ℝ), Poincare4D.PlanarOrient.sC (Poincare4D.PlanarOrient.mk s h) = s
+  thm Poincare4D.PlanarOrient.continuous_refl₀ : Continuous Poincare4D.PlanarOrient.refl₀
+  thm Poincare4D.PlanarOrient.parity_reflAt : ∀ (a : ℝ) {U : Set Schoenflies.Plane} (hU : IsOpen U) (h0U : 0 ∈ U),
+  DifferentialGeometry.LocalDegree.embeddingOrientationParity hU ⋯ ⋯ ⟨0, h0U⟩ = 1
+  thm Poincare4D.PlanarOrient.continuous_hC : Continuous Poincare4D.PlanarOrient.hC
+  thm Poincare4D.PlanarOrient.zmod2_eq_of_add_eq_zero : ∀ {a b : ZMod 2}, a + b = 0 → a = b
+  thm Poincare4D.PlanarOrient.refl₀_zero : Poincare4D.PlanarOrient.refl₀ 0 = 0
+  thm Poincare4D.PlanarOrient.reflAt_eq : ∀ (a : ℝ) (y : Schoenflies.Plane),
+  Poincare4D.PlanarOrient.reflAt a y = Poincare4D.PlanarOrient.refl₀ y - Poincare4D.PlanarOrient.mk 0 (-a)
+  thm Poincare4D.PlanarOrient.injective_refl₀ : Function.Injective Poincare4D.PlanarOrient.refl₀
+  def Poincare4D.PlanarOrient.polarRead : (Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) → ℝ → Schoenflies.Plane → ℂ
+  thm Poincare4D.PlanarOrient.mk_sC_hC : ∀ (y : Schoenflies.Plane),
+  Poincare4D.PlanarOrient.mk (Poincare4D.PlanarOrient.sC y) (Poincare4D.PlanarOrient.hC y) = y
+  thm Poincare4D.PlanarOrient.continuous_polarRead : ∀ (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane) (φ₀ : ℝ),
+  Continuous (Poincare4D.PlanarOrient.polarRead L φ₀)
+  thm Poincare4D.PlanarOrient.continuousOn_polar : ∀ (r : ℝ) (L : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane)
+  (φ₀ μ : ℝ), ContinuousOn (Poincare4D.PlanarOrient.polar r L φ₀ μ) (Poincare4D.PlanarOrient.polarDomain L φ₀)
+  thm Poincare4D.PlanarOrient.parity_homeo_zero : ∀ (G : Schoenflies.Plane ≃ₜ Schoenflies.Plane)
+  {K : Set Schoenflies.Plane},
+  IsCompact K →
+    Set.EqOn (⇑G) id Kᶜ →
+      ∀ (x : Schoenflies.Plane), DifferentialGeometry.LocalDegree.embeddingOrientationParity ⋯ ⋯ ⋯ ⟨x, ⋯⟩ = 0
+  thm Poincare4D.PlanarOrient.injective_reflAt : ∀ (a : ℝ), Function.Injective (Poincare4D.PlanarOrient.reflAt a)
+=== MOD ActualBoundaryPsiTwistTorus (30 consts) ===
+  thm Poincare4D.ActualBoundaryPsi.twTor_apply : ∀ (s : Bool) (e : AddCircle 1 ≃ₜ Circle)
+  (p : Poincare4D.ActualBoundaryPsi.TorusCore.Tor),
+  (Poincare4D.ActualBoundaryPsi.twTor s e) p = (e.symm (Poincare4D.ActualBoundaryPsi.ahat s p.2 * e p.1), p.2)
+  thm Poincare4D.ActualBoundaryPsi.mem_Kfull_row : ∀ {X Y : ℝ},
+  -1 / 4 ≤ X → X ≤ 3 / 4 → 0 ≤ Y → Y ≤ 1 / 2 → { re := X, im := Y } ∈ Poincare4D.ActualBoundaryPsi.Kfull
+  thm Poincare4D.ActualBoundaryPsi.sigY_le : ∀ (s : Bool) {Y : ℝ},
+  Poincare4D.ActualBoundaryPsi.Yhi s ≤ Y →
+    ↑(Poincare4D.ActualBoundaryPsi.sigY s Y) ≤ Poincare4D.ActualBoundaryPsi.sig1 s
+  thm Poincare4D.ActualBoundaryPsi.ahat_coe : ∀ (s : Bool) {Y : ℝ},
+  0 ≤ Y → Y < 1 → Poincare4D.ActualBoundaryPsi.ahat s ↑Y = Poincare4D.ActualBoundaryPsi.ahatR s Y
+  thm Poincare4D.ActualBoundaryPsi.sigY_ge : ∀ (s : Bool) {Y : ℝ},
+  0 ≤ Y →
+    Y ≤ Poincare4D.ActualBoundaryPsi.Ylo s →
+      Poincare4D.ActualBoundaryPsi.sig2 s ≤ ↑(Poincare4D.ActualBoundaryPsi.sigY s Y)
+  thm Poincare4D.ActualBoundaryPsi.Yhi_lt_one : ∀ (s : Bool), Poincare4D.ActualBoundaryPsi.Yhi s < 1
+  thm Poincare4D.ActualBoundaryPsi.twistBy_chart : ∀ (s : Bool)
+  (x : ↑(Poincare4D.ActualBoundaryPsi.TorusCore.π '' Poincare4D.ActualBoundaryPsi.Kfull)),
+  Poincare4D.ActualBoundaryPsi.twistBy s (Poincare4D.ActualBoundaryPsi.aTw s)
+      ((Poincare4D.ActualBoundaryPsi.AfullHomeo s (Poincare4D.ActualBoundaryPsi.hRegion s)) x) =
+    (Poincare4D.ActualBoundaryPsi.AfullHomeo s (Poincare4D.ActualBoundaryPsi.hRegion s))
+      ⟨(Poincare4D.ActualBoundaryPsi.twTor s (Poincare4D.ActualBoundaryPsi.eHom s)) ↑x, ⋯⟩
+  thm Poincare4D.ActualBoundaryPsi.Yhi_lt_half : ∀ (s : Bool), Poincare4D.ActualBoundaryPsi.Yhi s < 1 / 2
+  thm Poincare4D.ActualBoundaryPsi.twSurf_one_apply : ∀ (s : Bool) (kW : ℤ)
+  (y : ↑Poincare4D.ActualBoundaryPsi.TorusCore.torSurf),
+  ↑(((Poincare4D.ActualBoundaryPsi.twSurf s kW (Poincare4D.ActualBoundaryPsi.hRegion s)).H 1) y) =
+    (Poincare4D.ActualBoundaryPsi.Wsh s kW)
+      ((Poincare4D.ActualBoundaryPsi.twTor s (Poincare4D.ActualBoundaryPsi.eHom s))
+        ((Poincare4D.ActualBoundaryPsi.Wsh s kW).symm ↑y))
+  thm Poincare4D.ActualBoundaryPsi.twW_apply : ∀ (s : Bool) (kW : ℤ) (x : Poincare4D.ActualBoundaryPsi.TorusCore.Tor),
+  (Poincare4D.ActualBoundaryPsi.twW s kW) x =
+    (Poincare4D.ActualBoundaryPsi.Wsh s kW)
+      ((Poincare4D.ActualBoundaryPsi.twTor s (Poincare4D.ActualBoundaryPsi.eHom s))
+        ((Poincare4D.ActualBoundaryPsi.Wsh s kW).symm x))
+  thm Poincare4D.ActualBoundaryPsi.exists_coe_Ico : ∀ (u : AddCircle 1) (a : ℝ), ∃ X, a ≤ X ∧ X < a + 1 ∧ ↑X = u
+  thm Poincare4D.ActualBoundaryPsi.ahatR_band : ∀ (s : Bool) {Y : ℝ},
+  Poincare4D.ActualBoundaryPsi.Ylo s ≤ Y →
+    Y ≤ Poincare4D.ActualBoundaryPsi.Yhi s →
+      Poincare4D.ActualBoundaryPsi.ahatR s Y =
+        Circle.exp (Poincare4D.ActualBoundaryPsi.aTw s (Poincare4D.ActualBoundaryPsi.sigA s (2 * Y)))
+  thm Poincare4D.ActualBoundaryPsi.twSurf_one_eq : ∀ (s : Bool) (kW : ℤ),
+  Poincare4D.ActualBoundaryPsi.extS
+      ((Poincare4D.ActualBoundaryPsi.twSurf s kW (Poincare4D.ActualBoundaryPsi.hRegion s)).H 1) ⋯ =
+    Poincare4D.ActualBoundaryPsi.twW s kW
+  thm Poincare4D.ActualBoundaryPsi.continuous_ahatR : ∀ (s : Bool), Continuous (Poincare4D.ActualBoundaryPsi.ahatR s)
+  thm Poincare4D.ActualBoundaryPsi.aTw_trivial : ∀ (s : Bool) {σ : ℝ},
+  σ ≤ Poincare4D.ActualBoundaryPsi.sig1 s ∨ Poincare4D.ActualBoundaryPsi.sig2 s ≤ σ →
+    Circle.exp (Poincare4D.ActualBoundaryPsi.aTw s σ) = 1
+  thm Poincare4D.ActualBoundaryPsi.ahatR_off : ∀ (s : Bool) {Y : ℝ},
+  0 ≤ Y →
+    Y ≤ Poincare4D.ActualBoundaryPsi.Ylo s ∨ Poincare4D.ActualBoundaryPsi.Yhi s ≤ Y →
+      Poincare4D.ActualBoundaryPsi.ahatR s Y = 1
+  thm Poincare4D.ActualBoundaryPsi.continuous_ahat : ∀ (s : Bool), Continuous (Poincare4D.ActualBoundaryPsi.ahat s)
+  thm Poincare4D.ActualBoundaryPsi.twTor_off : ∀ (s : Bool) (e : AddCircle 1 ≃ₜ Circle) {u : AddCircle 1} {Y : ℝ},
+  0 ≤ Y →
+    Y < 1 →
+      Y ≤ Poincare4D.ActualBoundaryPsi.Ylo s ∨ Poincare4D.ActualBoundaryPsi.Yhi s ≤ Y →
+        (Poincare4D.ActualBoundaryPsi.twTor s e) (u, ↑Y) = (u, ↑Y)
+  thm Poincare4D.ActualBoundaryPsi.twTor_c0 : ∀ (s : Bool) (e : AddCircle 1 ≃ₜ Circle) {v : ℂ},
+  v ∈ Metric.ball Poincare4D.ActualBoundaryPsi.OutsideCells.Target.c0 (1 / 40) →
+    (Poincare4D.ActualBoundaryPsi.twTor s e) (Poincare4D.ActualBoundaryPsi.TorusCore.π v) =
+      Poincare4D.ActualBoundaryPsi.TorusCore.π v
+  thm Poincare4D.ActualBoundaryPsi.mem_Kfull_of_row : ∀ (u : AddCircle 1) {Y : ℝ},
+  0 ≤ Y → Y ≤ 1 / 2 → (u, ↑Y) ∈ Poincare4D.ActualBoundaryPsi.TorusCore.π '' Poincare4D.ActualBoundaryPsi.Kfull
+  thm Poincare4D.ActualBoundaryPsi.twTor_mem : ∀ (s : Bool) (e : AddCircle 1 ≃ₜ Circle)
+  {x : Poincare4D.ActualBoundaryPsi.TorusCore.Tor},
+  x ∈ Poincare4D.ActualBoundaryPsi.TorusCore.π '' Poincare4D.ActualBoundaryPsi.Kfull →
+    (Poincare4D.ActualBoundaryPsi.twTor s e) x ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.π '' Poincare4D.ActualBoundaryPsi.Kfull
+=== MOD TwistedFramingTarget (6 consts) ===
+  def Poincare4D.ActualTwistedLongitudeFraming.relativeDegreeTwoTarget : Prop
+  def Poincare4D.ActualTwistedLongitudeFraming.noCollarRotationTarget : Prop
+  def Poincare4D.ActualTwistedLongitudeFraming.twistedLongitude_frameTarget : Prop
+=== MOD OriginalResidualNormalTubeTarget (10 consts) ===
+  def Poincare4D.ActualOriginalResidualNormalTubes.originalResidualTubesPairTarget : Prop
+  def Poincare4D.ActualOriginalResidualNormalTubes.originalResidualTubesFromWitnessTarget : Prop
+=== MOD R11FWindingGauge (27 consts) ===
+  thm Poincare4D.R11F.reference_full_twist_incompatible : ¬Poincare4D.R11F.RelativeGaugeExtension ⋯
+    (ContinuousMap.const (↑(Poincare4D.R11F.GaugeCircle 1)) 1) ↑(Poincare4D.R11F.unitGaugeCircle ⋯)
+  thm Poincare4D.R11F.relativeGaugeExtension_iff_winding : ∀ {r : ℝ} (hr : 0 < r)
+  (φ ψ : C(↑(Poincare4D.R11F.GaugeCircle r), Circle)),
+  Poincare4D.R11F.RelativeGaugeExtension hr φ ψ ↔ Poincare4D.R11F.gaugeWinding hr φ = Poincare4D.R11F.gaugeWinding hr ψ
+  thm AddCircle.windingNumberIso.congr_simp : ∀ {p : ℝ} [hp : Fact (0 < p)] (x : AddCircle p),
+  x.windingNumberIso = x.windingNumberIso
+=== MOD R11FH4FramingLeaf (26 consts) ===
+  def Poincare4D.R11F.H4WhitneyFramingLeaf : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : Poincare4D.H1.H1Output R} →
+                {B : Poincare4D.H2R5.BlueprintR21 O} →
+                  {Q : Poincare4D.H3.JointExportR4 B} →
+                    (Pk : Poincare4D.H3.PackageR4 B Q) →
+                      (Ho : Poincare4D.R10F.H4R4.H4Output Pk.toR3) → Poincare4D.R11F.H4BoundaryPhaseReads Pk Ho → Prop
+  thm Poincare4D.R11F.returned_seam_probe_native : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q₀ : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q₀} (c : Poincare4D.H2R5Port.ReturnedChartR3 ρ)
+  (z : ↑(Poincare4D.R11F.GaugeCircle (Poincare4D.R11F.rootR Q₀))),
+  (Poincare4D.R11F.seamProbe c.returned.chart ⋯) z =
+    ↑ρ.targetFrame.frameExtension (↑z, Poincare4D.R11F.normalProbe ρ.radius)
+  thm Poincare4D.R11F.canonicalX_fit_of_h4_framing : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (C : Poincare4D.R11F.CanonicalReturns seed) (M : Poincare4D.R11F.H4BoundaryPhaseReads C.h3 C.h4),
+  Poincare4D.R11F.H4WhitneyFramingLeaf C.h3 C.h4 M →
+    ∀ (i : ℕ) (j : C.XIndex i),
+      Poincare4D.R11F.CalibratedAtlasInput (M.x i j) ⋯ (C.xFirst i j) (C.xSecond i j) →
+        Poincare4D.R11F.canonicalXProductFitLeaf C i j
+  thm Poincare4D.R11F.canonicalB_fit_of_h4_framing : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (C : Poincare4D.R11F.CanonicalReturns seed) (M : Poincare4D.R11F.H4BoundaryPhaseReads C.h3 C.h4),
+  Poincare4D.R11F.H4WhitneyFramingLeaf C.h3 C.h4 M →
+    ∀ (i : ℕ) (j : C.BIndex i),
+      Poincare4D.R11F.CalibratedAtlasInput (M.b i j) ⋯ (C.bFirst i j) (C.bSecond i j) →
+        Poincare4D.R11F.canonicalBProductFitLeaf C i j
+  thm Poincare4D.R11F.H4BoundaryPhaseReads.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {Q : Poincare4D.H3.JointExportR4 B} {Pk : Poincare4D.H3.PackageR4 B Q}
+  {Ho : Poincare4D.R10F.H4R4.H4Output Pk.toR3} [inst_4 : SizeOf P]
+  (b :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks ((Pk.toR3.T.Bconstructed (i + 1)).tree j)))
+          (Pk.toR3.d.base.minusRequest i j).radius (Ho.Hm.chosen i j).returned.chart
+          (Poincare4D.R11F.bCoreShadowOfReturn Pk.toR3 i j (Ho.Hm.chosen i j)).glue
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).d (Poincare4D.R11F.bPair Pk i j).k))
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).a (Poincare4D.R11F.bPair Pk i j).j)))
+  (x :
+    (i : ℕ) →
+      (j : Fin ((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks (((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).tree j)))
+          (Pk.toR3.J.toLegacy.Xrequest i j).radius (Ho.H.Xchosen i j).returned.chart
+          (Poincare4D.R11F.xCoreShadowOfReturn Pk.toR3 i j (Ho.H.Xchosen i j)).glue
+          (Set.range ⇑(Pk.toR3.N.descending i (Poincare4D.R11F.xPair Pk i j).k))
+          (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.toR3.T i (Poincare4D.R11F.xPair Pk i j).a))),
+  sizeOf { b := b, x := x } = 1
+  thm Poincare4D.R11F.H4BoundaryPhaseReads.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : T2Space P}
+  {inst_2 : ChartedSpace Poincare4D.Euclidean4 P}
+  {inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P} {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {Q : Poincare4D.H3.JointExportR4 B} {Pk : Poincare4D.H3.PackageR4 B Q}
+  {Ho : Poincare4D.R10F.H4R4.H4Output Pk.toR3}
+  {b :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks ((Pk.toR3.T.Bconstructed (i + 1)).tree j)))
+          (Pk.toR3.d.base.minusRequest i j).radius (Ho.Hm.chosen i j).returned.chart
+          (Poincare4D.R11F.bCoreShadowOfReturn Pk.toR3 i j (Ho.Hm.chosen i j)).glue
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).d (Poincare4D.R11F.bPair Pk i j).k))
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).a (Poincare4D.R11F.bPair Pk i j).j))}
+  {x :
+    (i : ℕ) →
+      (j : Fin ((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks (((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).tree j)))
+          (Pk.toR3.J.toLegacy.Xrequest i j).radius (Ho.H.Xchosen i j).returned.chart
+          (Poincare4D.R11F.xCoreShadowOfReturn Pk.toR3 i j (Ho.H.Xchosen i j)).glue
+          (Set.range ⇑(Pk.toR3.N.descending i (Poincare4D.R11F.xPair Pk i j).k))
+          (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.toR3.T i (Poincare4D.R11F.xPair Pk i j).a))}
+  {b_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks ((Pk.toR3.T.Bconstructed (i + 1)).tree j)))
+          (Pk.toR3.d.base.minusRequest i j).radius (Ho.Hm.chosen i j).returned.chart
+          (Poincare4D.R11F.bCoreShadowOfReturn Pk.toR3 i j (Ho.Hm.chosen i j)).glue
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).d (Poincare4D.R11F.bPair Pk i j).k))
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).a (Poincare4D.R11F.bPair Pk i j).j))}
+  {x_1 :
+    (i : ℕ) →
+      (j : Fin ((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks (((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).tree j)))
+          (Pk.toR3.J.toLegacy.Xrequest i j).radius (Ho.H.Xchosen i j).returned.chart
+          (Poincare4D.R11F.xCoreShadowOfReturn Pk.toR3 i j (Ho.H.Xchosen i j)).glue
+          (Set.range ⇑(Pk.toR3.N.descending i (Poincare4D.R11F.xPair Pk i j).k))
+          (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.toR3.T i (Poincare4D.R11F.xPair Pk i j).a))},
+  { b := b, x := x } = { b := b_1, x := x_1 } → b = b_1 ∧ x = x_1
+  thm Poincare4D.R11F.H4BoundaryPhaseReads.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {Q : Poincare4D.H3.JointExportR4 B} {Pk : Poincare4D.H3.PackageR4 B Q}
+  {Ho : Poincare4D.R10F.H4R4.H4Output Pk.toR3}
+  (b :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks ((Pk.toR3.T.Bconstructed (i + 1)).tree j)))
+          (Pk.toR3.d.base.minusRequest i j).radius (Ho.Hm.chosen i j).returned.chart
+          (Poincare4D.R11F.bCoreShadowOfReturn Pk.toR3 i j (Ho.Hm.chosen i j)).glue
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).d (Poincare4D.R11F.bPair Pk i j).k))
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).a (Poincare4D.R11F.bPair Pk i j).j)))
+  (x :
+    (i : ℕ) →
+      (j : Fin ((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks (((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).tree j)))
+          (Pk.toR3.J.toLegacy.Xrequest i j).radius (Ho.H.Xchosen i j).returned.chart
+          (Poincare4D.R11F.xCoreShadowOfReturn Pk.toR3 i j (Ho.H.Xchosen i j)).glue
+          (Set.range ⇑(Pk.toR3.N.descending i (Poincare4D.R11F.xPair Pk i j).k))
+          (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.toR3.T i (Poincare4D.R11F.xPair Pk i j).a)))
+  (b_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks ((Pk.toR3.T.Bconstructed (i + 1)).tree j)))
+          (Pk.toR3.d.base.minusRequest i j).radius (Ho.Hm.chosen i j).returned.chart
+          (Poincare4D.R11F.bCoreShadowOfReturn Pk.toR3 i j (Ho.Hm.chosen i j)).glue
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).d (Poincare4D.R11F.bPair Pk i j).k))
+          (Set.range ⇑((Pk.toR3.a.bsys (i + 1)).a (Poincare4D.R11F.bPair Pk i j).j)))
+  (x_1 :
+    (i : ℕ) →
+      (j : Fin ((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).count) →
+        Poincare4D.R11F.RelativePhaseRead
+          (Poincare4D.FiniteKinkPorts.outerRadius
+            (Poincare4D.Consumers.rootKinks (((Pk.toR3.T.withPostPass Pk.toR3.X).XT i).tree j)))
+          (Pk.toR3.J.toLegacy.Xrequest i j).radius (Ho.H.Xchosen i j).returned.chart
+          (Poincare4D.R11F.xCoreShadowOfReturn Pk.toR3 i j (Ho.H.Xchosen i j)).glue
+          (Set.range ⇑(Pk.toR3.N.descending i (Poincare4D.R11F.xPair Pk i j).k))
+          (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.toR3.T i (Poincare4D.R11F.xPair Pk i j).a))),
+  ({ b := b, x := x } = { b := b_1, x := x_1 }) = (b = b_1 ∧ x = x_1)
+=== MOD H345FramingR4 (72 consts) ===
+  thm Poincare4D.H345.R4.CorrectedPhaseRead.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q} {Z : Set ↑S₀} {H : Poincare4D.H345.R2.CorrectedReturnRead ρ Z}
+  {shadow : C(↑unitInterval × ↑unitInterval, ↑S₁)} {D A : Set ↑S₁}
+  (disk : Poincare4D.R11F.CoreShadowInput (↑S₁) (Poincare4D.R11F.rootR Q))
+  (core_eq :
+    ∀ (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+      disk.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯))
+  (shadow_eq : disk.shadow = shadow)
+  (phase :
+    Poincare4D.R11F.RelativePhaseRead (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+      H.request.corrected.radius H.witness.chart.returned.chart disk.glue D A)
+  (disk_1 : Poincare4D.R11F.CoreShadowInput (↑S₁) (Poincare4D.R11F.rootR Q))
+  (core_eq_1 :
+    ∀ (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+      disk_1.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯))
+  (shadow_eq_1 : disk_1.shadow = shadow)
+  (phase_1 :
+    Poincare4D.R11F.RelativePhaseRead (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+      H.request.corrected.radius H.witness.chart.returned.chart disk_1.glue D A),
+  ({ disk := disk, core_eq := core_eq, shadow_eq := shadow_eq, phase := phase } =
+      { disk := disk_1, core_eq := core_eq_1, shadow_eq := shadow_eq_1, phase := phase_1 }) =
+    (disk = disk_1 ∧ phase ≍ phase_1)
+  thm Poincare4D.H345.R4.H4BoundaryPhaseReads.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} [inst_4 : SizeOf P]
+  (b :
+    (i : ℕ) →
+      (j : Fin (Pk.T.Bconstructed (i + 1)).count) →
+        let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.minus i j) (Pk.d.base.minus_attachment i j).shadow
+          (Set.range ⇑((Pk.a.bsys (i + 1)).d pair.k)) (Set.range ⇑((Pk.a.bsys (i + 1)).a pair.j)))
+  (x :
+    (i : ℕ) →
+      (j : Fin (Pk.X.XT i).count) →
+        let pair := Pk.X.pair i j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.x i j) (Pk.X.attachment i j).shadow
+          (Set.range ⇑(Pk.N.descending i pair.k)) (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.T i pair.a))),
+  sizeOf { b := b, x := x } = 1
+  def Poincare4D.H345.R4.H4WhitneyFramingLeaf : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : Poincare4D.H1.H1Output R} →
+                {B : Poincare4D.H2R5.BlueprintR21 O} →
+                  {F : Poincare4D.H3.FlowExportR3 B} →
+                    {Pk : Poincare4D.H3.PackageR3 B F} →
+                      {H : Poincare4D.H345.R2.H4Read Pk} → Poincare4D.H345.R4.H4BoundaryPhaseReads H → Prop
+  thm Poincare4D.H345.R4.CorrectedPhaseRead.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q} {Z : Set ↑S₀} {H : Poincare4D.H345.R2.CorrectedReturnRead ρ Z}
+  {shadow : C(↑unitInterval × ↑unitInterval, ↑S₁)} {D A : Set ↑S₁} [inst_4 : SizeOf P]
+  [inst_5 : (a : ↑(Poincare4D.Section10Skeleton.W U)) → SizeOf (S₀ a)]
+  [inst_6 : (a : ↑(Poincare4D.Section10Skeleton.W U)) → SizeOf (S₁ a)] [inst_7 : (a : ↑S₀) → SizeOf (Z a)]
+  [inst_8 : (a : ↑S₁) → SizeOf (D a)] [inst_9 : (a : ↑S₁) → SizeOf (A a)]
+  (disk : Poincare4D.R11F.CoreShadowInput (↑S₁) (Poincare4D.R11F.rootR Q))
+  (core_eq :
+    ∀ (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+      disk.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯))
+  (shadow_eq : disk.shadow = shadow)
+  (phase :
+    Poincare4D.R11F.RelativePhaseRead (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+      H.request.corrected.radius H.witness.chart.returned.chart disk.glue D A),
+  sizeOf { disk := disk, core_eq := core_eq, shadow_eq := shadow_eq, phase := phase } =
+    1 + sizeOf disk + sizeOf shadow_eq + sizeOf phase
+  thm Poincare4D.H345.R4.CalibratedAtlasLeaf.x : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} {M : Poincare4D.H345.R4.H4BoundaryPhaseReads H},
+  Poincare4D.H345.R4.CalibratedAtlasLeaf M →
+    ∀ (i : ℕ) (j : Fin (Pk.X.XT i).count),
+      let pair := Pk.X.pair i j;
+      Poincare4D.R11F.CalibratedAtlasInput (M.x i j).phase ⋯ ((Pk.N.descending i pair.k) pair.first.d)
+        ((Pk.N.descending i pair.k) pair.second.d)
+  thm Poincare4D.H345.R4.CalibratedAtlasLeaf.b : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} {M : Poincare4D.H345.R4.H4BoundaryPhaseReads H},
+  Poincare4D.H345.R4.CalibratedAtlasLeaf M →
+    ∀ (i : ℕ) (j : Fin (Pk.T.Bconstructed (i + 1)).count),
+      let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+      Poincare4D.R11F.CalibratedAtlasInput (M.b i j).phase ⋯ (((Pk.a.bsys (i + 1)).d pair.k) pair.first.x)
+        (((Pk.a.bsys (i + 1)).d pair.k) pair.second.x)
+  thm Poincare4D.H345.R4.FittedProducts.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : T2Space P}
+  {inst_2 : ChartedSpace Poincare4D.Euclidean4 P}
+  {inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P} {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} {M : Poincare4D.H345.R4.H4BoundaryPhaseReads H}
+  {b : (i : ℕ) → (j : Fin (Pk.T.Bconstructed (i + 1)).count) → Poincare4D.H345.R4.BAtlasAt M i j}
+  {x : (i : ℕ) → (j : Fin (Pk.X.XT i).count) → Poincare4D.H345.R4.XAtlasAt M i j}
+  {b_1 : (i : ℕ) → (j : Fin (Pk.T.Bconstructed (i + 1)).count) → Poincare4D.H345.R4.BAtlasAt M i j}
+  {x_1 : (i : ℕ) → (j : Fin (Pk.X.XT i).count) → Poincare4D.H345.R4.XAtlasAt M i j},
+  { b := b, x := x } = { b := b_1, x := x_1 } → b = b_1 ∧ x = x_1
+  thm Poincare4D.H345.R4.CorrectedPhaseRead.shadow_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q} {Z : Set ↑S₀} {H : Poincare4D.H345.R2.CorrectedReturnRead ρ Z}
+  {shadow : C(↑unitInterval × ↑unitInterval, ↑S₁)} {D A : Set ↑S₁}
+  (self : Poincare4D.H345.R4.CorrectedPhaseRead H shadow D A), self.disk.shadow = shadow
+  thm Poincare4D.H345.R4.FittedProducts.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} {M : Poincare4D.H345.R4.H4BoundaryPhaseReads H} [inst_4 : SizeOf P]
+  (b : (i : ℕ) → (j : Fin (Pk.T.Bconstructed (i + 1)).count) → Poincare4D.H345.R4.BAtlasAt M i j)
+  (x : (i : ℕ) → (j : Fin (Pk.X.XT i).count) → Poincare4D.H345.R4.XAtlasAt M i j), sizeOf { b := b, x := x } = 1
+  thm Poincare4D.H345.R4.FittedProducts.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk} {M : Poincare4D.H345.R4.H4BoundaryPhaseReads H}
+  (b : (i : ℕ) → (j : Fin (Pk.T.Bconstructed (i + 1)).count) → Poincare4D.H345.R4.BAtlasAt M i j)
+  (x : (i : ℕ) → (j : Fin (Pk.X.XT i).count) → Poincare4D.H345.R4.XAtlasAt M i j)
+  (b_1 : (i : ℕ) → (j : Fin (Pk.T.Bconstructed (i + 1)).count) → Poincare4D.H345.R4.BAtlasAt M i j)
+  (x_1 : (i : ℕ) → (j : Fin (Pk.X.XT i).count) → Poincare4D.H345.R4.XAtlasAt M i j),
+  ({ b := b, x := x } = { b := b_1, x := x_1 }) = (b = b_1 ∧ x = x_1)
+  thm Poincare4D.H345.R4.H4BoundaryPhaseReads.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : T2Space P}
+  {inst_2 : ChartedSpace Poincare4D.Euclidean4 P}
+  {inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P} {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk}
+  {b :
+    (i : ℕ) →
+      (j : Fin (Pk.T.Bconstructed (i + 1)).count) →
+        let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.minus i j) (Pk.d.base.minus_attachment i j).shadow
+          (Set.range ⇑((Pk.a.bsys (i + 1)).d pair.k)) (Set.range ⇑((Pk.a.bsys (i + 1)).a pair.j))}
+  {x :
+    (i : ℕ) →
+      (j : Fin (Pk.X.XT i).count) →
+        let pair := Pk.X.pair i j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.x i j) (Pk.X.attachment i j).shadow
+          (Set.range ⇑(Pk.N.descending i pair.k)) (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.T i pair.a))}
+  {b_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.T.Bconstructed (i + 1)).count) →
+        let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.minus i j) (Pk.d.base.minus_attachment i j).shadow
+          (Set.range ⇑((Pk.a.bsys (i + 1)).d pair.k)) (Set.range ⇑((Pk.a.bsys (i + 1)).a pair.j))}
+  {x_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.X.XT i).count) →
+        let pair := Pk.X.pair i j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.x i j) (Pk.X.attachment i j).shadow
+          (Set.range ⇑(Pk.N.descending i pair.k)) (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.T i pair.a))},
+  { b := b, x := x } = { b := b_1, x := x_1 } → b = b_1 ∧ x = x_1
+  thm Poincare4D.H345.R4.CorrectedPhaseRead.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : T2Space P}
+  {inst_2 : ChartedSpace Poincare4D.Euclidean4 P}
+  {inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P} {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q} {Z : Set ↑S₀} {H : Poincare4D.H345.R2.CorrectedReturnRead ρ Z}
+  {shadow : C(↑unitInterval × ↑unitInterval, ↑S₁)} {D A : Set ↑S₁}
+  {disk : Poincare4D.R11F.CoreShadowInput (↑S₁) (Poincare4D.R11F.rootR Q)}
+  {core_eq :
+    ∀ (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+      disk.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯)}
+  {shadow_eq : disk.shadow = shadow}
+  {phase :
+    Poincare4D.R11F.RelativePhaseRead (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+      H.request.corrected.radius H.witness.chart.returned.chart disk.glue D A}
+  {disk_1 : Poincare4D.R11F.CoreShadowInput (↑S₁) (Poincare4D.R11F.rootR Q)}
+  {core_eq_1 :
+    ∀ (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+      disk_1.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯)}
+  {shadow_eq_1 : disk_1.shadow = shadow}
+  {phase_1 :
+    Poincare4D.R11F.RelativePhaseRead (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+      H.request.corrected.radius H.witness.chart.returned.chart disk_1.glue D A},
+  { disk := disk, core_eq := core_eq, shadow_eq := shadow_eq, phase := phase } =
+      { disk := disk_1, core_eq := core_eq_1, shadow_eq := shadow_eq_1, phase := phase_1 } →
+    disk = disk_1 ∧ phase ≍ phase_1
+  thm Poincare4D.H345.R4.CorrectedPhaseRead.core_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {ρ : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q} {Z : Set ↑S₀} {H : Poincare4D.H345.R2.CorrectedReturnRead ρ Z}
+  {shadow : C(↑unitInterval × ↑unitInterval, ↑S₁)} {D A : Set ↑S₁}
+  (self : Poincare4D.H345.R4.CorrectedPhaseRead H shadow D A) (z : ↑(Poincare4D.R11F.disk (Poincare4D.R11F.rootR Q))),
+  self.disk.core z = H.witness.chart.returned.chart (z, Poincare4D.R11F.zeroNormal H.request.corrected.radius ⋯)
+  thm Poincare4D.H345.R4.H4BoundaryPhaseReads.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H1.H1Output R}
+  {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B} {Pk : Poincare4D.H3.PackageR3 B F}
+  {H : Poincare4D.H345.R2.H4Read Pk}
+  (b :
+    (i : ℕ) →
+      (j : Fin (Pk.T.Bconstructed (i + 1)).count) →
+        let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.minus i j) (Pk.d.base.minus_attachment i j).shadow
+          (Set.range ⇑((Pk.a.bsys (i + 1)).d pair.k)) (Set.range ⇑((Pk.a.bsys (i + 1)).a pair.j)))
+  (x :
+    (i : ℕ) →
+      (j : Fin (Pk.X.XT i).count) →
+        let pair := Pk.X.pair i j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.x i j) (Pk.X.attachment i j).shadow
+          (Set.range ⇑(Pk.N.descending i pair.k)) (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.T i pair.a)))
+  (b_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.T.Bconstructed (i + 1)).count) →
+        let pair := (Pk.a.bsys (i + 1)).cover.pair j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.minus i j) (Pk.d.base.minus_attachment i j).shadow
+          (Set.range ⇑((Pk.a.bsys (i + 1)).d pair.k)) (Set.range ⇑((Pk.a.bsys (i + 1)).a pair.j)))
+  (x_1 :
+    (i : ℕ) →
+      (j : Fin (Pk.X.XT i).count) →
+        let pair := Pk.X.pair i j;
+        Poincare4D.H345.R4.CorrectedPhaseRead (H.x i j) (Pk.X.attachment i j).shadow
+          (Set.range ⇑(Pk.N.descending i pair.k)) (Set.range ⇑(Poincare4D.H2R5PortBridge.ascending Pk.T i pair.a))),
+  ({ b := b, x := x } = { b := b_1, x := x_1 }) = (b = b_1 ∧ x = x_1)
+
+exit=0 killed=None peak_rss_kb=5096176 secs=14 run=019-Row7Inspect

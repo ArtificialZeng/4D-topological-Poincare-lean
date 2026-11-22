@@ -1,0 +1,498 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:39:25: error(lean.unknownIdentifier): Unknown identifier `continuous_iff_isOpen`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:70:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero 1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:111:17: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.637
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:229:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (B.motion hC).move (1, w✝)
+in the target expression
+  ((chosenBox O i j hn).motion ⋯).finish w✝ = x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+right✝ : x ∈ chosenClearance O i j
+w✝ : ↑(W U)
+he : ((chosenBox O i j hn).motion ⋯).finish w✝ = x
+hy : (fun x => (rawMotionAt O i).move (1, x)) w✝ = x
+hnc : w✝ ∉ chosenClearance O i j
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:234:57: error: invalid `▸` notation, expected result type of cast is 
+  B.chartMotion.pasteFun (1, y) ∈ B.localBox.prodChart.source
+however, the equality 
+  Eq.symm hpx
+of type 
+  x = (B.motion hC).finish y
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:245:4: error: Type mismatch: After simplification, term
+  h1
+ has type
+  (B.depths.cut
+        ((profileLift B.localBox ⋯ ⋯
+              (if sameMark O i j = true then
+                match j.2 with
+                | CutRole.first => diagonalProfile ⋯
+                | CutRole.middle =>
+                  {
+                    change :=
+                      { toFun := fun q => ((supportedSlitProfile ⋯).change (q.1, q.2.swap)).swap,
+                        continuous_toFun := ⋯ },
+                    start := ⋯, injective := ⋯, fixed := ⋯ }
+                | CutRole.finish => flipProfile (diagonalProfile ⋯)
+              else
+                { change := { toFun := fun q => (pairedBevel B.radius (q.1, q.2.swap)).swap, continuous_toFun := ⋯ },
+                  start := ⋯, injective := ⋯, fixed := ⋯ })).paste
+          (1, y)),
+      ridgeDepth O i j.1
+        ((profileLift B.localBox ⋯ ⋯
+              (if sameMark O i j = true then
+                match j.2 with
+                | CutRole.first => diagonalProfile ⋯
+                | CutRole.middle =>
+                  {
+                    change :=
+                      { toFun := fun q => ((supportedSlitProfile ⋯).change (q.1, q.2.swap)).swap,
+                        continuous_toFun := ⋯ },
+                    start := ⋯, injective := ⋯, fixed := ⋯ }
+                | CutRole.finish => flipProfile (diagonalProfile ⋯)
+              else
+                { change := { toFun := fun q => (pairedBevel B.radius (q.1, q.2.swap)).swap, continuous_toFun := ⋯ },
+                  start := ⋯, injective := ⋯, fixed := ⋯ })).paste
+          (1, y))) =
+    (if sameMark O i j = true then
+          match j.2 with
+          | CutRole.first => diagonalProfile ⋯
+          | CutRole.middle =>
+            {
+              change :=
+                { toFun := fun q => ((supportedSlitProfile ⋯).change (q.1, q.2.swap)).swap, continuous_toFun := ⋯ },
+              start := ⋯, injective := ⋯, fixed := ⋯ }
+          | CutRole.finish => flipProfile (diagonalProfile ⋯)
+        else
+          { change := { toFun := fun q => (pairedBevel B.radius (q.1, q.2.swap)).swap, continuous_toFun := ⋯ },
+            start := ⋯, injective := ⋯, fixed := ⋯ }).change
+      (1, B.depths.cut y, ridgeDepth O i j.1 y)
+but is expected to have type
+  (B.depths.cut ((B.motion hC).finish y), ridgeDepth O i j.1 ((B.motion hC).finish y)) =
+    (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:254:43: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:257:45: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:276:53: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+K : Set ↑(W U) := ridgeAt O i j
+this : CompactSpace ↑K := isCompact_iff_compactSpace.mp (ridgeAt_compact O i j)
+l : C(↑unitInterval, ℝ × ℝ) := bevelLine true B.radius
+a✝ : ?m.2221 ≤ B.radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:305:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S.lowerEnd
+in the target expression
+  y ∈ ridgeRegion O i j.1
+
+case false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hh : y ∈ S.highBand.mark.side
+hc1 : y ∈ capAt O i (!S.lowerEnd, S.lowerCut).1 S.carrier
+hdis : Disjoint (capAt O i S.lowerEnd S.carrier) (capAt O i (!S.lowerEnd) S.carrier)
+hrg : y ∈ ridgeRegion O i j.1
+hb : squeezeScale O i ≤ 1 / 8
+hs : S.lowerEnd = false
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:307:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S.lowerEnd
+in the target expression
+  y ∈ ridgeRegion O i j.1
+
+case true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hh : y ∈ S.highBand.mark.side
+hc1 : y ∈ capAt O i (!S.lowerEnd, S.lowerCut).1 S.carrier
+hdis : Disjoint (capAt O i S.lowerEnd S.carrier) (capAt O i (!S.lowerEnd) S.carrier)
+hrg : y ∈ ridgeRegion O i j.1
+hb : squeezeScale O i ≤ 1 / 8
+hs : S.lowerEnd = true
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:340:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |B.depths.cut x|
+in the target expression
+  ridgeDepth O i j.1 x = max 0 (B.radius - |B.depths.cut y|)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hnot_high : y ∉ S.highBand.mark.side
+hside : x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius
+h1 : x ∈ M.lower ↔ y ∈ S.lowerFace
+hncut : y ∉ rawCut O i S.lowerCut
+hg0 : ridgeDepth O i j.1 x = 0
+left✝ : 0 ≤ ridgeDepth O i j.1 x
+hf : B.depths.cut x ≤ 0
+hs : B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hf' : B.depths.cut x ≤ -B.radius
+⊢ ridgeDepth O i j.1 x = max 0 (B.radius - |B.depths.cut y|)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:347:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S.lowerEnd
+in the target expression
+  y ∈ ridgeRegion O i j.1
+
+case false
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hnot_high : y ∉ S.highBand.mark.side
+hside : x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius
+hlow : x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0
+h1 : x ∈ M.upper ↔ y ∈ S.upperFace
+hc1 : y ∈ capAt O i (!S.lowerEnd) S.carrier
+hrg : y ∈ ridgeRegion O i j.1
+hb : squeezeScale O i ≤ 1 / 8
+hs : S.lowerEnd = false
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:349:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S.lowerEnd
+in the target expression
+  y ∈ ridgeRegion O i j.1
+
+case true
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hnot_high : y ∉ S.highBand.mark.side
+hside : x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius
+hlow : x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0
+h1 : x ∈ M.upper ↔ y ∈ S.upperFace
+hc1 : y ∈ capAt O i (!S.lowerEnd) S.carrier
+hrg : y ∈ ridgeRegion O i j.1
+hb : squeezeScale O i ≤ 1 / 8
+hs : S.lowerEnd = true
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:359:25: error: Application type mismatch: The argument
+  hf0
+has type
+  B.depths.cut x = 0
+but is expected to have type
+  0 = 0
+in the application
+  ⟨?m.3903, hf0⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:376:93: error: Tactic `rfl` failed: The left-hand side
+  ↑(((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+        (Homeomorph.sumProdDistrib.symm
+          ((S.lowBand.mark.side_chart.sumCongr S.highBand.mark.side_chart)
+            ((unionHomeo ⋯ ⋯ ⋯).symm (u (Sum.inl ⟨y, hyS⟩)))))).2
+is not definitionally equal to the right-hand side
+  ↑(S.lowBand.mark.side_chart ⟨y, hyS⟩).2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hn : 0 < cutIndex O i S.upperCut
+hcross : sameMark O i (S.lowerEnd, S.upperCut) = false
+hraw :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hn).depths.cut y ≤ 0
+j : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B : ActualRidgeBox O i j (chosenClearance O i j) := chosenBox O i j hn
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+hC : chosenClearance O i j ⊆ germRegion O i j := (chosenClearance_spec O i j).right.right
+x : ↑(W U)
+hx : x ∈ (chosenBox O i (S.lowerEnd, S.upperCut) hn).localBox.region
+y : ↑(W U)
+hy : y ∈ B.localBox.region
+hxy : (rawMotionAt O i).finish y = x
+hpx : (B.motion hC).finish y = x
+hread : (B.depths.cut x, ridgeDepth O i j.1 x) = (pairedBevel B.radius (1, ridgeDepth O i j.1 y, B.depths.cut y)).swap
+hfx : B.depths.cut x = B.depths.cut y
+hgx :
+  ridgeDepth O i j.1 x =
+    ridgeDepth O i j.1 y + bevelRise B.radius (B.depths.cut y) * rimGate B.radius (ridgeDepth O i j.1 y)
+hzero : ∀ (f : ℝ), (pairedBevel B.radius (1, 0, f)).1 = bevelRise B.radius f
+hg_iff : 0 ≤ ridgeDepth O i j.1 y ↔ bevelRise B.radius (B.depths.cut y) ≤ ridgeDepth O i j.1 x
+hg0_iff : ridgeDepth O i j.1 y = 0 ↔ ridgeDepth O i j.1 x = bevelRise B.radius (B.depths.cut y)
+hcar : x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x
+hlow_band : S.lowBand = sideBandOfBox B hC true ⋯
+hlow_side_iff : y ∈ S.lowBand.mark.side ↔ ridgeDepth O i j.1 y = 0 ∧ -B.radius ≤ B.depths.cut y ∧ B.depths.cut y ≤ 0
+hnot_high : y ∉ S.highBand.mark.side
+hside : x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius
+hlow : x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0
+hupp : x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0
+hxS : x ∈ (markImage (rawMotionAt O i) S.rawMarking).side
+hyS : y ∈ S.lowBand.mark.side
+hmb :
+  let B_1 := chosenBox O i j hn;
+  have x := x;
+  x ∈ B_1.localBox.region ∧
+    bevelHeightSum true (B_1.depths.cut x, ridgeDepth O i j.1 x) = B_1.radius ∧
+      bevelHeight true (B_1.depths.cut x, ridgeDepth O i j.1 x) =
+        ↑((sideBandOfBox B_1 ⋯ true ⋯).mark.side_chart ⟨y, ⋯⟩).2
+hxS' : (rawMotionAt O i).finish ↑⟨y, ⋯⟩ ∈ (markImage (rawMotionAt O i) S.rawMarking).side
+hch1' :
+  ↑((markImage (rawMotionAt O i) S.rawMarking).side_chart ⟨(rawMotionAt O i).finish ↑⟨y, ⋯⟩, hxS'⟩).2 =
+    ↑(S.rawMarking.side_chart ⟨y, ⋯⟩).2
+u : ↑S.lowBand.mark.side ⊕ ↑S.highBand.mark.side ≃ₜ ↑(S.lowBand.mark.side ∪ S.highBand.mark.side) := unionHomeo ⋯ ⋯ ⋯
+hu : ⟨y, ⋯⟩ = u (Sum.inl ⟨y, hyS⟩)
+⊢ ↑(((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+          (Homeomorph.sumProdDistrib.symm
+            ((S.lowBand.mark.side_chart.sumCongr S.highBand.mark.side_chart)
+              ((unionHomeo ⋯ ⋯ ⋯).symm (u (Sum.inl ⟨y, hyS⟩)))))).2 =
+    ↑(S.lowBand.mark.side_chart ⟨y, hyS⟩).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:380:32: error: Dependent elimination failed: Failed to solve equation
+  { mark := productMarking (stripParam B.localBox (bevelLine true B.radius) ⋯) ⋯,
+      crop := B.localBox.region ∩ B.depths.cut ⁻¹' Ioo (-B.radius) B.radius, crop_open := ⋯, side_eq := ⋯,
+      carrier_in := ⋯, carrier_zone := ⋯, cut_end := ⋯, cap_end := ⋯ } =
+    Bool.rec (motive := fun x =>
+      x.Reflects (0 < cutIndex O i S.upperCut) → RawSideBand O i (S.lowerEnd, S.upperCut) true S.carrier)
+      (fun hn => emptySideBand O i (S.lowerEnd, S.upperCut) true S.carrier)
+      (fun hn => sideBandOfBox (chosenBox O i (S.lowerEnd, S.upperCut) hn) ⋯ true ⋯)
+      (decide (0 < cutIndex O i S.upperCut)) ⋯
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:382:29: error: Application type mismatch: The argument
+  Eq.symm hxy
+has type
+  x = (rawMotionAt O i).finish y
+but is expected to have type
+  ↑?m.4519 = ↑?m.4520
+in the application
+  Subtype.ext (Eq.symm hxy)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFacesR2.lean:376:63: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.trans_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4914176 secs=18 run=023-H2NChamberFacesR2

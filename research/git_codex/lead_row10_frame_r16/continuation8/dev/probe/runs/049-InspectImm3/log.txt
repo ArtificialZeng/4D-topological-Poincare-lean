@@ -1,0 +1,60 @@
+@Manifold.IsImmersion.isImmersionAt : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {E : Type u_3}
+  {E'' : Type u_1} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup E'']
+  [inst_4 : NormedSpace 𝕜 E''] {H : Type u_4} [inst_5 : TopologicalSpace H] {G : Type u_5} [inst_6 : TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {M : Type u_6} [inst_7 : TopologicalSpace M]
+  [inst_8 : ChartedSpace H M] {N : Type u_7} [inst_9 : TopologicalSpace N] [inst_10 : ChartedSpace G N] {n : WithTop ℕ∞}
+  {f : M → N}, Manifold.IsImmersion I J n f → ∀ (x : M), Manifold.IsImmersionAt I J n f x
+@Manifold.IsImmersionAtOfComplement.equiv : {𝕜 : Type u_2} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_3} →
+      {E'' : Type u_1} →
+        {F : Type u_4} →
+          [inst_1 : NormedAddCommGroup E] →
+            [inst_2 : NormedSpace 𝕜 E] →
+              [inst_3 : NormedAddCommGroup E''] →
+                [inst_4 : NormedSpace 𝕜 E''] →
+                  [inst_5 : NormedAddCommGroup F] →
+                    [inst_6 : NormedSpace 𝕜 F] →
+                      {H : Type u_5} →
+                        [inst_7 : TopologicalSpace H] →
+                          {G : Type u_6} →
+                            [inst_8 : TopologicalSpace G] →
+                              {I : ModelWithCorners 𝕜 E H} →
+                                {J : ModelWithCorners 𝕜 E'' G} →
+                                  {M : Type u_7} →
+                                    [inst_9 : TopologicalSpace M] →
+                                      [inst_10 : ChartedSpace H M] →
+                                        {N : Type u_8} →
+                                          [inst_11 : TopologicalSpace N] →
+                                            [inst_12 : ChartedSpace G N] →
+                                              {n : WithTop ℕ∞} →
+                                                {f : M → N} →
+                                                  {x : M} →
+                                                    Manifold.IsImmersionAtOfComplement F I J n f x → (E × F) ≃L[𝕜] E''
+@Manifold.IsImmersion.comp_diffeomorph : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {E : Type u_3}
+  {E'' : Type u_1} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup E'']
+  [inst_4 : NormedSpace 𝕜 E''] {H : Type u_4} [inst_5 : TopologicalSpace H] {G : Type u_5} [inst_6 : TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {M : Type u_6} [inst_7 : TopologicalSpace M]
+  [inst_8 : ChartedSpace H M] {N : Type u_7} [inst_9 : TopologicalSpace N] [inst_10 : ChartedSpace G N] {n : WithTop ℕ∞}
+  {f : M → N} {N' : Type u_8} [inst_11 : TopologicalSpace N'] [inst_12 : ChartedSpace G N'] [IsManifold J n N'],
+  Manifold.IsImmersion I J n f → ∀ (Φ : Diffeomorph J J N N' n), Manifold.IsImmersion I J n (⇑Φ ∘ f)
+@Manifold.IsImmersionOfComplement.isImmersion : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜] {E : Type u_3}
+  {E'' : Type u_1} {F : Type u_4} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : NormedAddCommGroup E''] [inst_4 : NormedSpace 𝕜 E''] [inst_5 : NormedAddCommGroup F]
+  [inst_6 : NormedSpace 𝕜 F] {H : Type u_5} [inst_7 : TopologicalSpace H] {G : Type u_6} [inst_8 : TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {M : Type u_7} [inst_9 : TopologicalSpace M]
+  [inst_10 : ChartedSpace H M] {N : Type u_8} [inst_11 : TopologicalSpace N] [inst_12 : ChartedSpace G N]
+  {n : WithTop ℕ∞} {f : M → N}, Manifold.IsImmersionOfComplement F I J n f → Manifold.IsImmersion I J n f
+@Manifold.IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt : ∀ {𝕜 : Type u_2}
+  [inst : NontriviallyNormedField 𝕜] {E : Type u_3} {E'' : Type u_1} {F : Type u_4} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup E''] [inst_4 : NormedSpace 𝕜 E'']
+  [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace 𝕜 F] {H : Type u_5} [inst_7 : TopologicalSpace H] {G : Type u_6}
+  [inst_8 : TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} {M : Type u_7}
+  [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace H M] {N : Type u_8} [inst_11 : TopologicalSpace N]
+  [inst_12 : ChartedSpace G N] {n : WithTop ℕ∞} [IsManifold I n M] [IsManifold J n N] {f : M → N} {x : M},
+  ContinuousAt f x →
+    ∀ (equiv : (E × F) ≃L[𝕜] E''),
+      Set.EqOn (↑(extChartAt J (f x)) ∘ f ∘ ↑(extChartAt I x).symm) (⇑equiv ∘ fun x => (x, 0)) (extChartAt I x).target →
+        Manifold.IsImmersionAtOfComplement F I J n f x
+
+exit=0 killed=None peak_rss_kb=2495440 secs=7 run=049-InspectImm3

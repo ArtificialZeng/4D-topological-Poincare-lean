@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/B1XThicken.lean:65:31: error: Application type mismatch: The argument
+  Homeomorph.apply_symm_apply B.chart ⟨↑x, x.property.left⟩
+has type
+  B.chart (B.chart.symm ⟨↑x, ⋯⟩) = ⟨↑x, ⋯⟩
+but is expected to have type
+  (fun q =>
+        let p := (q.1, ⟨↑q.2, ⋯⟩);
+        ⟨↑(B.chart p), ⋯⟩)
+      ((fun x =>
+          let p := B.chart.symm ⟨↑x, ⋯⟩;
+          (p.1, ⟨↑p.2, ⋯⟩))
+        x) =
+    x
+in the application
+  congrArg Subtype.val (Homeomorph.apply_symm_apply B.chart ⟨↑x, x.property.left⟩)
+
+exit=1 killed=None peak_rss_kb=4715936 secs=11 run=051-B1XThicken

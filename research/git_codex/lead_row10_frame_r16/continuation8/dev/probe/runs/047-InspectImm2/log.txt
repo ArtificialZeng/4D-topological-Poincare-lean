@@ -1,0 +1,32 @@
+def Manifold.IsImmersionOfComplement.{u, u_1, u_2, u_5, u_7, u_9, u_11, u_13} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      {E'' : Type u} →
+        (F : Type u_5) →
+          [inst_1 : NormedAddCommGroup E] →
+            [inst_2 : NormedSpace 𝕜 E] →
+              [inst_3 : NormedAddCommGroup E''] →
+                [inst_4 : NormedSpace 𝕜 E''] →
+                  [inst_5 : NormedAddCommGroup F] →
+                    [NormedSpace 𝕜 F] →
+                      {H : Type u_7} →
+                        [inst_7 : TopologicalSpace H] →
+                          {G : Type u_9} →
+                            [inst_8 : TopologicalSpace G] →
+                              ModelWithCorners 𝕜 E H →
+                                ModelWithCorners 𝕜 E'' G →
+                                  {M : Type u_11} →
+                                    [inst : TopologicalSpace M] →
+                                      [ChartedSpace H M] →
+                                        {N : Type u_13} →
+                                          [inst : TopologicalSpace N] →
+                                            [ChartedSpace G N] → WithTop ℕ∞ → (M → N) → Prop :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} {E''} F [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'']
+    [NormedSpace 𝕜 E''] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H} [TopologicalSpace H] {G} [TopologicalSpace G] I J
+    {M} [TopologicalSpace M] [ChartedSpace H M] {N} [TopologicalSpace N] [ChartedSpace G N] n f =>
+  ∀ (x : M), Manifold.IsImmersionAtOfComplement F I J n f x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/continuation8/dev/probe/InspectImm2.lean:10:57: error(lean.invalidField): Invalid field `containsSubstr`: The environment does not contain `String.containsSubstr`, so it is not possible to project the field `containsSubstr` from an expression
+  s
+of type `String`
+
+exit=1 killed=None peak_rss_kb=2705968 secs=5 run=047-InspectImm2

@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkTouchingContact.lean:25:2: error: Tactic `constructor` failed: no applicable constructor found
+
+D : Type
+inst✝² : TopologicalSpace D
+inst✝¹ : T2Space D
+inst✝ : ChartedSpace Euclidean4 D
+B : CoordinateFootprint D
+e : OpenPartialHomeomorph D Euclidean4 := chartAt Euclidean4 B.centre
+c : Euclidean4 := ↑e B.centre
+hI : ↑e.symm '' Metric.ball c B.radius ⊆ interior B.carrier
+⊢ B.carrier \ interior B.carrier =
+    ↑(chartAt Euclidean4 B.centre).symm '' Metric.sphere (↑(chartAt Euclidean4 B.centre) B.centre) B.radius
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkTouchingContact.lean:66:11: error: Invalid projection: Projections cannot be used on functions, and
+  mem_union
+has function type
+  ∀ (x : ?m.169) (a b : Set ?m.169), x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkTouchingContact.lean:76:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=4819072 secs=55 run=034-H2KMarkTouchingContact

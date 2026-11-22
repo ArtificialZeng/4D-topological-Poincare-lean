@@ -1,0 +1,331 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:113:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (integralSingularHomologyMap 1 ?f) (integralLoopHomologyClass ?p)
+in the target expression
+  integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hAF : I4ArchFree (minusSide n) X
+hConn : Subsingleton (ConnectedComponents ↑(frontier X))
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+xF : ↑(frontier X) := ⟨↑x₀, ⋯⟩
+iFMB : C(↑(frontier X), ↑(minusBoundary n X)) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+b : ↑(integralRelativeHomology 2 (frontierIn X))
+hb : (integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯) b = g
+eFF : ↑(frontier X) ≃ₜ ↑(frontierIn X) :=
+  { toFun := fun x => ⟨⟨↑x, ⋯⟩, ⋯⟩, invFun := fun x => ⟨↑↑x, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+zIn : ↑(integralSingularHomology 1 ↑(frontierIn X)) := (integralRelativeConnecting 1 (frontierIn X)) b
+z : ↑(integralSingularHomology 1 ↑(frontier X)) :=
+  (integralSingularHomologyMap 1 { toFun := ⇑eFF.symm, continuous_toFun := ⋯ }) zIn
+hz_MB : (integralSingularHomologyMap 1 iFMB) z = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hz_X : (integralSingularHomologyMap 1 iFX) z = 0
+this✝ : LocallyPathConnectedSpace ↑(frontier X) := frontier_locallyPathConnected N
+this : PathConnectedSpace ↑(frontier X) :=
+  { nonempty := Nonempty.intro xF,
+    joined := fun u v =>
+      (connectedComponent_eq_iff_joined u v).mp
+        (ConnectedComponents.coe_eq_coe.mp (Subsingleton.allEq (ConnectedComponents.mk u) (ConnectedComponents.mk v))) }
+α : FundamentalGroup (↑(frontier X)) xF
+hα : (hurewiczOne xF) α = Multiplicative.ofAdd z
+γ : Path xF xF
+hγ : ⟦γ⟧ = α.toPath
+hγ_class : integralLoopHomologyClass γ = z
+⊢ integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (integralSingularHomologyMap 1 ?f) (integralLoopHomologyClass ?p)
+in the target expression
+  integralLoopHomologyClass (γ.map ⋯) = 0
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+hAF : I4ArchFree (minusSide n) X
+hConn : Subsingleton (ConnectedComponents ↑(frontier X))
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+xF : ↑(frontier X) := ⟨↑x₀, ⋯⟩
+iFMB : C(↑(frontier X), ↑(minusBoundary n X)) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+b : ↑(integralRelativeHomology 2 (frontierIn X))
+hb : (integralRelativeHomologyMap 2 (ContinuousMap.id ↑X) ⋯) b = g
+eFF : ↑(frontier X) ≃ₜ ↑(frontierIn X) :=
+  { toFun := fun x => ⟨⟨↑x, ⋯⟩, ⋯⟩, invFun := fun x => ⟨↑↑x, ⋯⟩, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+zIn : ↑(integralSingularHomology 1 ↑(frontierIn X)) := (integralRelativeConnecting 1 (frontierIn X)) b
+z : ↑(integralSingularHomology 1 ↑(frontier X)) :=
+  (integralSingularHomologyMap 1 { toFun := ⇑eFF.symm, continuous_toFun := ⋯ }) zIn
+hz_MB : (integralSingularHomologyMap 1 iFMB) z = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hz_X : (integralSingularHomologyMap 1 iFX) z = 0
+this✝ : LocallyPathConnectedSpace ↑(frontier X) := frontier_locallyPathConnected N
+this : PathConnectedSpace ↑(frontier X) :=
+  { nonempty := Nonempty.intro xF,
+    joined := fun u v =>
+      (connectedComponent_eq_iff_joined u v).mp
+        (ConnectedComponents.coe_eq_coe.mp (Subsingleton.allEq (ConnectedComponents.mk u) (ConnectedComponents.mk v))) }
+α : FundamentalGroup (↑(frontier X)) xF
+hα : (hurewiczOne xF) α = Multiplicative.ofAdd z
+γ : Path xF xF
+hγ : ⟦γ⟧ = α.toPath
+hγ_class : integralLoopHomologyClass γ = z
+⊢ integralLoopHomologyClass (γ.map ⋯) = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:166:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralLoopHomologyClass (Path.map ?p ⋯)
+in the target expression
+  (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+⊢ (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:188:40: error: Application type mismatch: The argument
+  Path.source γ
+has type
+  γ 0 = ⟨↑x₀, ⋯⟩
+but is expected to have type
+  { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯ }.toFun 0 = xB
+in the application
+  congrArg Subtype.val (Path.source γ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:188:85: error: Application type mismatch: The argument
+  Path.target γ
+has type
+  γ 1 = ⟨↑x₀, ⋯⟩
+but is expected to have type
+  { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯ }.toFun 1 = xB
+in the application
+  congrArg Subtype.val (Path.target γ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:226:14: error: Type mismatch
+  congrArg (⇑incAB) (hgC t)
+has type
+  incAB (gC (collarTurn t)) = incAB (lamAB t)
+but is expected to have type
+  (incAB.comp gC) (collarTurn t) = ?m.1595 t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:246:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fB ⟨↑z, ⋯⟩
+in the target expression
+  ↑(fB (sphereIntoDisk z)) = ↑↑(gS z)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+hδ_X : (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+δA : Path ((sideInMinus n X) p₀) ((sideInMinus n X) p₀) := δ.map ⋯
+hδA_zero : integralLoopHomologyClass δA = 0
+hδA_symm : integralLoopHomologyClass δA.symm = 0
+γA : Path baseA baseA := γ.map ⋯
+lam : Path baseA baseA := γA.trans δA.symm
+hlam_class : integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+xB : ↑XB := ⟨↑x₀, ⋯⟩
+hγB_mem : ∀ (t : ↑I), ↑(γ t) ∈ B₂
+γB : Path xB xB := { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δB : Path xB xB := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hγδ_B : γB.Homotopic δB
+Hnull : (γB.trans δB.symm).Homotopy (Path.refl xB)
+A_B : Set ↑XB := {w | ↑w ∈ frontier X ∪ X ∩ sideSet U (minusSide n)}
+incAB : C(↑A_B, ↑XB) := singularSubspaceInclusion A_B
+toA : C(↑A_B, ↑A) := { toFun := fun w => ⟨⟨↑↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+baseAB : ↑A_B := ⟨xB, ⋯⟩
+γAB : Path baseAB baseAB := { toFun := fun t => ⟨γB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δAB : Path baseAB baseAB := { toFun := fun t => ⟨δB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+lamAB : Path baseAB baseAB := γAB.trans δAB.symm
+hlam_eq : lamAB.map ⋯ = lam
+gC : C(CollarCircle, ↑A_B)
+hgC : ∀ (t : ↑I), gC (collarTurn t) = lamAB t
+hmap_eq : lamAB.map ⋯ = γB.trans δB.symm
+J : (incAB.comp gC).Homotopy (ContinuousMap.const CollarCircle xB)
+h✝ : ∀ (s t : ↑I), J (s, collarTurn t) = (⋯ ▸ Hnull) (s, t)
+E : C(CollarCircle, ↑CollarSphere) := { toFun := ⇑collarCircleToSphere, continuous_toFun := ⋯ }
+E' : C(↑CollarSphere, CollarCircle) := { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ }
+gS : C(↑CollarSphere, ↑A_B) := gC.comp E'
+fB : C(DGP.DiskDomain (Disk 2), ↑XB)
+hfBS : ∀ (q : ↑CollarSphere), fB ⟨↑q, ⋯⟩ = ((incAB.comp gC).comp E') q
+iBX : C(↑XB, ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+f : C(↑UnitDisk, ↑X) := iBX.comp fB
+hf : MapsTo (⇑f) unitDiskBoundary A
+bS : C(↑CollarSphere, ↑unitDiskBoundary) := { toFun := fun z => ⟨sphereIntoDisk z, ⋯⟩, continuous_toFun := ⋯ }
+turn : Path (E (collarTurn 0)) (E (collarTurn 0)) := collarTurnLoop.map ⋯
+c : ↑(integralRelativeHomology 2 cxDiskTwoBoundary)
+hc :
+  (integralRelativeConnecting 1 cxDiskTwoBoundary) c =
+    (integralSingularHomologyMap 1 { toFun := fun z => ⟨⟨↑z, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ })
+      (integralLoopHomologyClass turn)
+z : ↑CollarSphere
+⊢ ↑(fB (sphereIntoDisk z)) = ↑↑(gS z)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_r24/dev/probe/ProbePairedSquareClass.lean:252:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (integralRelativeConnecting 1 cxDiskTwoBoundary) c
+in the target expression
+  (integralSingularHomologyMap 1 (singularPairRestriction f hf)) ((integralRelativeConnecting 1 unitDiskBoundary) c) =
+    (integralRelativeConnecting 1 A) ((integralRelativeHomologyMap 2 f hf) c)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+X B₂ : Set ↑(W U)
+N : NeatFrontier U X
+hK : IsCompact (compactCompl X)
+x₀ : ↑(frontierSide (minusSide n) X)
+g : ↑(integralRelativeHomology 2 (minusBoundary n X))
+γ : Path ⟨↑x₀, ⋯⟩ ⟨↑x₀, ⋯⟩
+hγ_MB : integralLoopHomologyClass (γ.map ⋯) = (integralRelativeConnecting 1 (minusBoundary n X)) g
+hγ_X : integralLoopHomologyClass (γ.map ⋯) = 0
+H : C(↑I × ↑I, ↑X)
+hHB : ∀ (z : ↑I × ↑I), ↑(H z) ∈ B₂
+hH0 : ∀ (t : ↑I), ↑(H (0, t)) = ↑(γ t)
+hH1 : ∀ (t : ↑I), ↑(H (1, t)) ∈ sideSet U (minusSide n)
+hHt0 : ∀ (t : ↑I), ↑(H (t, 0)) = ↑x₀
+hHt1 : ∀ (t : ↑I), ↑(H (t, 1)) = ↑x₀
+A : Set ↑X := minusBoundary n X
+S : Set ↑X := tailMinusSide n X
+XB : Set ↑(W U) := X ∩ B₂
+p₀ : ↑S := ⟨⟨↑x₀, ⋯⟩, ⋯⟩
+baseA : ↑A := (sideInMinus n X) p₀
+iFMB : C(↑(frontier X), ↑A) := { toFun := fun w => ⟨⟨↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+iFX : C(↑(frontier X), ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+δ : Path p₀ p₀ := { toFun := fun t => ⟨H (1, t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+jS : C(↑S, ↑X) := singularSubspaceInclusion S
+hγδ_X : (γ.map ⋯).Homotopic (δ.map ⋯)
+hδ_X : (integralSingularHomologyMap 1 jS) (integralLoopHomologyClass δ) = 0
+δA : Path ((sideInMinus n X) p₀) ((sideInMinus n X) p₀) := δ.map ⋯
+hδA_zero : integralLoopHomologyClass δA = 0
+hδA_symm : integralLoopHomologyClass δA.symm = 0
+γA : Path baseA baseA := γ.map ⋯
+lam : Path baseA baseA := γA.trans δA.symm
+hlam_class : integralLoopHomologyClass lam = (integralRelativeConnecting 1 A) g
+xB : ↑XB := ⟨↑x₀, ⋯⟩
+hγB_mem : ∀ (t : ↑I), ↑(γ t) ∈ B₂
+γB : Path xB xB := { toFun := fun t => ⟨↑(γ t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δB : Path xB xB := { toFun := fun t => ⟨↑(H (1, t)), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hγδ_B : γB.Homotopic δB
+Hnull : (γB.trans δB.symm).Homotopy (Path.refl xB)
+A_B : Set ↑XB := {w | ↑w ∈ frontier X ∪ X ∩ sideSet U (minusSide n)}
+incAB : C(↑A_B, ↑XB) := singularSubspaceInclusion A_B
+toA : C(↑A_B, ↑A) := { toFun := fun w => ⟨⟨↑↑w, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ }
+baseAB : ↑A_B := ⟨xB, ⋯⟩
+γAB : Path baseAB baseAB := { toFun := fun t => ⟨γB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+δAB : Path baseAB baseAB := { toFun := fun t => ⟨δB t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+lamAB : Path baseAB baseAB := γAB.trans δAB.symm
+hlam_eq : lamAB.map ⋯ = lam
+gC : C(CollarCircle, ↑A_B)
+hgC : ∀ (t : ↑I), gC (collarTurn t) = lamAB t
+hmap_eq : lamAB.map ⋯ = γB.trans δB.symm
+J : (incAB.comp gC).Homotopy (ContinuousMap.const CollarCircle xB)
+h✝ : ∀ (s t : ↑I), J (s, collarTurn t) = (⋯ ▸ Hnull) (s, t)
+E : C(CollarCircle, ↑CollarSphere) := { toFun := ⇑collarCircleToSphere, continuous_toFun := ⋯ }
+E' : C(↑CollarSphere, CollarCircle) := { toFun := ⇑collarCircleToSphere.symm, continuous_toFun := ⋯ }
+gS : C(↑CollarSphere, ↑A_B) := gC.comp E'
+fB : C(DGP.DiskDomain (Disk 2), ↑XB)
+hfBS : ∀ (q : ↑CollarSphere), fB ⟨↑q, ⋯⟩ = ((incAB.comp gC).comp E') q
+iBX : C(↑XB, ↑X) := { toFun := fun w => ⟨↑w, ⋯⟩, continuous_toFun := ⋯ }
+f : C(↑UnitDisk, ↑X) := iBX.comp fB
+hf : MapsTo (⇑f) unitDiskBoundary A
+bS : C(↑CollarSphere, ↑unitDiskBoundary) := { toFun := fun z => ⟨sphereIntoDisk z, ⋯⟩, continuous_toFun := ⋯ }
+turn : Path (E (collarTurn 0)) (E (collarTurn 0)) := collarTurnLoop.map ⋯
+c : ↑(integralRelativeHomology 2 cxDiskTwoBoundary)
+hc :
+  (integralRelativeConnecting 1 cxDiskTwoBoundary) c =
+    (integralSingularHomologyMap 1 { toFun := fun z => ⟨⟨↑z, ⋯⟩, ⋯⟩, continuous_toFun := ⋯ })
+      (integralLoopHomologyClass turn)
+hRes : (singularPairRestriction f hf).comp bS = toA.comp gS
+hcon :
+  (integralSingularHomologyMap 1 (singularPairRestriction f hf)) ((integralRelativeConnecting 1 unitDiskBoundary) c) =
+    (integralRelativeConnecting 1 A) ((integralRelativeHomologyMap 2 f hf) c)
+⊢ ∃ f,
+    ∃ (hf : MapsTo (⇑f) unitDiskBoundary (minusBoundary n X)),
+      ∃ c, (∀ (z : ↑UnitDisk), ↑(f z) ∈ B₂) ∧ (integralRelativeHomologyMap 2 f hf) c = g
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    c
+  has type
+    @ModuleCat.carrier ℤ Int.instRing (integralRelativeHomology 2 cxDiskTwoBoundary)
+  but is expected to have type
+    @ModuleCat.carrier ℤ Int.instRing (integralRelativeHomology (1 + 1) unitDiskBoundary)
+  in the application
+    (integralRelativeConnecting 1 unitDiskBoundary) c
+
+exit=1 killed=None peak_rss_kb=4430640 secs=13 run=011-ProbePairedSquareClass

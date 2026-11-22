@@ -1,0 +1,8 @@
+import R10FPlacementFamily
+import DifferentialGeometry.Topology.Manifold.TransversePerturbation
+
+#print Poincare4D.PlacementContractR3.SmoothStage
+#print Poincare4D.PlacementContractR3.GeometricTower
+#print Poincare4D.Thm51Rows34.InternalTower.IsSmooth
+#check @DifferentialGeometry.Manifold.exists_small_chart_perturbation_transverse_on_pair_region
+#check @DifferentialGeometry.Manifold.exists_small_curve_chart_perturbation_transverse_on_disjoint_arcs

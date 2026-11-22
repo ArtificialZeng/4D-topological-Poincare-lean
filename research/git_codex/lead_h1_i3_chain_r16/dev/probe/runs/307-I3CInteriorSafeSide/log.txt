@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorSafeSide.lean:35:35: error(lean.unknownIdentifier): Unknown identifier `mem_of_superset`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorSafeSide.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {x | x ∈ C.window ∧ g x = N.c}
+in the target expression
+  Schoenflies.IsJordanCurve L
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+B V : Set ↑(W U)
+Q : DGP.AdmittedDisk N B V (Disk 2)
+G : DGP.RelativeDiskResult Q
+C : InteriorCutCircle N G.read
+mode : Mode
+hSide : MapsTo G.read (Schoenflies.inside {z | z ∈ C.window ∧ N.ρ (G.read z) = N.c}) (coreSide X mode)
+L : Set (Disk 2) := {z | z ∈ C.window ∧ N.ρ (G.read z) = N.c}
+g : Disk 2 → ℝ := N.ρ ∘ G.read
+j : Disk 2 → ℝ := fun z => g z - N.c
+hDiff : ContDiffOn ℝ ∞ g C.window
+hj : ContDiffOn ℝ ∞ j C.window
+hReg : ∀ z ∈ C.window, g z = N.c → fderiv ℝ g z ≠ 0
+a : AddCircle 1 → Disk 2
+ha : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, Disk 2) ∞ a
+hR : range a = {x | x ∈ C.window ∧ g x = N.c}
+e : Schoenflies.Plane ≃ₘ[ℝ] Schoenflies.Plane
+he : ⇑e '' sphere 0 1 = range a
+left✝ : ⇑e '' ball 0 1 = Schoenflies.inside (range a)
+right✝ : ⇑e '' closedBall 0 1 = closure (Schoenflies.inside (range a))
+⊢ Schoenflies.IsJordanCurve L
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorSafeSide.lean:55:41: error(lean.unknownIdentifier): Unknown identifier `mem_of_superset`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorSafeSide.lean:65:42: error(lean.unknownIdentifier): Unknown identifier `mem_of_superset`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CInteriorSafeSide.lean:66:10: error: No goals to be solved
+
+exit=1 killed=None peak_rss_kb=4374608 secs=63 run=307-I3CInteriorSafeSide

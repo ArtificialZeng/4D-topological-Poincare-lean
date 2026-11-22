@@ -1,0 +1,10 @@
+import H3TargetR4
+import H2FData
+open DifferentialGeometry.Topology DifferentialGeometry.Homology CategoryTheory
+#print relativeChainComplex
+#print integralRelativeHomology
+#print integralRelativeHomologyMap
+#print integralAbsoluteToRelative
+#check AlgebraicTopology.singularChainComplexFunctor
+#check HomologicalComplex.cyclesι
+#check TopCat.ofHom

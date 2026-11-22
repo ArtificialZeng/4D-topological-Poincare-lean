@@ -1,0 +1,22 @@
+import ActualWholeChildFiniteModel
+import CorrectedCarrier
+open Set Topology Poincare4D Poincare4D.CassonDesignRealization
+#check isQuotientMap_quot_mk
+#check Topology.IsQuotientMap.isOpen_preimage
+#check IsClosedMap.of_continuous
+#check Continuous.isClosedMap
+#check IsOpenMap.restrict
+#check IsOpenMap.isOpen_range
+#check isOpen_induced_iff
+#check Homeomorph.ofBijective
+#check Homeomorph.homeomorphOfContinuousOpen
+#check Topology.IsEmbedding.of_continuous_injective_isOpenMap
+#check IsClosed.isCompact
+#check isClosed_iUnion_of_finite
+#check IsOpen.mem_interior
+#check ArbitraryTree.InfiniteCorrected.isClosed_levelSet
+#check ArbitraryTree.actualRegions
+#check CorrectedPresentation.definingDataQuotientComparison_q
+#check CorrectedPresentation.definingData_limitSet_eq
+#print PlacementContractR3.SBDefiningData.retainedFiniteImage
+#print PlacementContractR3.SBDefiningData.stableFinitePoint

@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation5/source/I4CDiskLift.lean:122:83: error: Application type mismatch: The argument
+  Continuous.comp (Homeomorph.continuous eD.symm)
+    (Continuous.subtype_mk
+      (Continuous.comp continuous_subtype_val (Continuous.comp continuous_subtype_val continuous_subtype_val)) fun z =>
+      image_mono ball_subset_closedBall ?m.1546)
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype]
+    (⇑eD.symm ∘ fun x => ⟨(Subtype.val ∘ Subtype.val ∘ Subtype.val) x, ⋯⟩)
+but is expected to have type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun z => ⟨↑(eD.symm ⟨↑↑↑z, ⋯⟩), ⋯⟩
+in the application
+  Continuous.comp continuous_subtype_val
+    (Continuous.comp (Homeomorph.continuous eD.symm)
+      (Continuous.subtype_mk
+        (Continuous.comp continuous_subtype_val (Continuous.comp continuous_subtype_val continuous_subtype_val))
+        fun z => image_mono ball_subset_closedBall ?m.1546))
+
+exit=1 killed=None peak_rss_kb=4296448 secs=132 run=004-I4CDiskLift

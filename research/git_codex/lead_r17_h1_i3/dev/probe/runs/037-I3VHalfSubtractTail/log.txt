@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfSubtractTail.lean:224:61: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+s : Side
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hB : O ⊆ B
+hk1 : 1 ≤ 1
+hk2 : 1 ≤ 2
+core : Disk 1 → ↑(W U)
+hs : ContMDiff 𝓘(ℝ, Disk 1) nativeModel ∞ core
+hi : InjOn core (coreDom (Placement.half s) 1)
+hr : ∀ x ∈ coreDom (Placement.half s) 1, Injective ⇑(mfderiv% core x)
+hst : CoreStratum (Placement.half s) core
+ha : core '' attachArc (Placement.half s) 1 ⊆ frontier X
+hft : FaceTransverse (Placement.half s) core
+hsd : core '' (coreDom (Placement.half s) 1 \ attachArc (Placement.half s) 1) ⊆ coreSide X Mode.subtract
+htr : ∀ x ∈ attachArc (Placement.half s) 1, Transverse Mode.subtract (N.ρ ∘ core) x
+hD :
+  { k := 1, one_le := hk1, le_two := hk2, placement := Placement.half s, core := core, smooth := hs, injOn := hi,
+        immersion := hr, in_stratum := hst, attaching := ha, side := hsd, transverse := htr,
+        face_transverse := hft }.disk ⊆
+    O
+feet✝ :
+  Mode.subtract = Mode.attach →
+    ∃ a,
+      ↑a ∈
+          { k := 1, one_le := hk1, le_two := hk2, placement := Placement.half s, core := core, smooth := hs,
+              injOn := hi, immersion := hr, in_stratum := hst, attaching := ha, side := hsd, transverse := htr,
+              face_transverse := hft }.disk ∧
+        ∀
+          w ∈
+            { k := 1, one_le := hk1, le_two := hk2, placement := Placement.half s, core := core, smooth := hs,
+                  injOn := hi, immersion := hr, in_stratum := hst, attaching := ha, side := hsd, transverse := htr,
+                  face_transverse := hft }.disk ∩
+              X,
+          JoinedIn X (↑a) w
+r :
+  { mode := Mode.subtract, side := s,
+      site :=
+        { k := 1, one_le := hk1, le_two := hk2, placement := Placement.half s, core := core, smooth := hs, injOn := hi,
+          immersion := hr, in_stratum := hst, attaching := ha, side := hsd, transverse := htr, face_transverse := hft },
+      index := ⋯, placement := ⋯, window := O, open_window := hO, disk_in := hD, band_in := hB, feet := feet✝ }.Result
+Z : CocoreR2 r.tail (X \ interior r.tail) O (Placement.half s) 1 := r.cocore 0
+hYX : r.tail ⊆ X
+x : ↑(W U)
+⊢ x ∈ (r.cocore 0).set ↔ x ∈ (r.cocore 0).set
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfSubtractTail.lean:225:6: error: Type mismatch: After simplification, term
+  r.retract_cocore
+ has type
+  StratRetract U (X \ interior r.tail) (frontier r.tail ∪ ⋃ i, (r.cocore i).set)
+but is expected to have type
+  StratRetract U (X \ interior r.tail) (frontier r.tail ∪ Z.set)
+
+exit=1 killed=None peak_rss_kb=4446000 secs=13 run=037-I3VHalfSubtractTail

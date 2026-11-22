@@ -1,0 +1,7 @@
+import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+
+#check @Diffeomorph.timeDependentFlow
+#check @Diffeomorph.timeDependentFlow_apply_eq_of_isIntegralCurve
+#check @Diffeomorph.timeDependentFlow_apply_eq_self_of_forall_eq_zero
+#check @Diffeomorph.timeDependentFlow_sub_mem_of_mem_submodule
+#check @Diffeomorph.timeDependentFlow_eqOn_compl_image_tsupport

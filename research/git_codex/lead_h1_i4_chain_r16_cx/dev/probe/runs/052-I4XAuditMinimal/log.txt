@@ -1,0 +1,24 @@
+Poincare4D.H1.Handle.I4X.i4GeometryWR21_of_leaves {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (hcollar : CollarExcisionLeaf R) (hcompact : CompactSideExcisionLeaf R) (hfg : CompactPairFiniteLeaf R)
+  (hdisks : DiskGenerationLeaf R) (hbatch : BatchRealizationLeaf R) (hh1 : CorePairH1Leaf R) (hpush : TracePushLeaf R)
+  (hexc : SurgeryExcisionLeaf R) (hpreserve : PreserveLeaf R) : Poincare4D.H1.Handle.i4GeometryWR21 R
+Poincare4D.H1.Handle.I4X.i4GeometryWR21_of_remaining_leaves {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (hcompact : CompactSideBufferLeaf R) (hfg : CompactSideAbsoluteFiniteLeaf R) (habs : AbsoluteDiskImageLeaf R)
+  (hboundary : ConnectingDiskImageLeaf R) (hbatch : BatchRealizationLeaf R) (hh1 : CorePairH1Leaf R)
+  (hpreserve : CocoreRemovalPreserveLeaf R) : Poincare4D.H1.Handle.i4GeometryWR21 R
+'Poincare4D.H1.Handle.I4X.i4GeometryWR21_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4X.i4GeometryWR21_of_remaining_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4X.collarExcisionLeaf_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4X.controlledTracePushLeaf_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1.Handle.I4X.controlledSurgeryExcisionLeaf_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H1.Handle.I4X.subtractCoreMap_preimage_minusBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4263216 secs=39 run=052-I4XAuditMinimal

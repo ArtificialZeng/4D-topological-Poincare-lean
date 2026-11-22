@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:105:32: error: Function expected at
+  h3 3 le_rfl
+but this term has type
+  (if h : 3 < 4 then x ⟨3, h⟩ else 0) = 0
+
+Note: Expected a function because this term is being applied to the argument
+  (by omega)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:106:32: error: Application type mismatch: The argument
+  fun j hj1 hj2 => ?m.52
+has type
+  (j : ℕ) → (hj1 : 2 + 1 ≤ j) → (hj2 : ?m.53 j hj1) → ?m.54 j hj1 hj2
+but is expected to have type
+  ∀ (j : ℕ), 2 + 1 ≤ j → (if h : j < 4 then x ⟨j, h⟩ else 0) = 0
+in the application
+  ⟨h1, fun j hj1 hj2 => ?m.52⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:106:78: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:106:49: error: unsolved goals
+x : Standard
+h1 : x 1 = 0
+h3 : x 3 = 0
+j : ℕ
+hj1 : 2 + 1 ≤ j
+hj2 this : j = 3
+⊢ ?m.54 j hj1 hj2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:110:32: error: Function expected at
+  h2 2 le_rfl le_rfl
+but this term has type
+  (if h : 2 < 4 then x ⟨2, h⟩ else 0) = 0
+
+Note: Expected a function because this term is being applied to the argument
+  (by omega)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:111:32: error: Application type mismatch: The argument
+  fun j hj1 hj2 hj3 => ?m.84
+has type
+  (j : ℕ) → (hj1 : 2 ≤ j) → (hj2 : j ≤ 2) → (hj3 : ?m.85 j hj1 hj2) → ?m.86 j hj1 hj2 hj3
+but is expected to have type
+  ∀ (j : ℕ), 2 ≤ j → j ≤ 2 → (if h : j < 4 then x ⟨j, h⟩ else 0) = 0
+in the application
+  ⟨h1, fun j hj1 hj2 hj3 => ?m.84⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:111:82: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:111:53: error: unsolved goals
+x : Standard
+h1 : x 0 ^ 2 + x 1 ^ 2 = 1
+h2 : x 2 = 0
+j : ℕ
+hj1 : 2 ≤ j
+hj2 : j ≤ 2
+hj3 this : j = 2
+⊢ ?m.86 j hj1 hj2 hj3
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:128:21: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:160:70: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:175:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:233:25: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:242:76: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSheets.lean:249:57: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Poincare4D.H3Y.Model.dStd_mem_U2_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.aStd_mem_U2_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.dStd_eq_aStd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5229664 secs=65 run=072-H3YModelSheets

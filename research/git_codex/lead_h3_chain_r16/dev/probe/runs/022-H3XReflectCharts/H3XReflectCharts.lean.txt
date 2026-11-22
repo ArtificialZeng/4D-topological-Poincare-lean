@@ -1,0 +1,153 @@
+import R34IntersectionDefs
+import Mathlib.Analysis.Complex.OperatorNorm
+
+/-! A reflection of one sheet reverses its local signs and retains its regular locus. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function
+namespace Poincare4D.H3X
+
+open Thm51Rows34.R2
+
+private abbrev reflection : Plane ≃L[ℝ] Plane := Complex.conjCLE
+
+private theorem reflection_det :
+    (reflection : Plane →L[ℝ] Plane).toLinearMap.det = -1 :=
+  Complex.det_conjLIE
+
+private theorem reflection_inv_det :
+    (reflection.symm : Plane →L[ℝ] Plane).toLinearMap.det = -1 := by
+  have h : (reflection : Plane →L[ℝ] Plane).toLinearMap.comp
+      (reflection.symm : Plane →L[ℝ] Plane).toLinearMap = LinearMap.id := by
+    ext x
+    exact reflection.apply_symm_apply x
+  have hh := congrArg LinearMap.det h
+  rw [LinearMap.det_comp, LinearMap.det_id, reflection_det] at hh
+  linarith
+
+variable {X : Type} [TopologicalSpace X]
+
+private def oppositeChart (e : OpenPartialHomeomorph X Plane) : OpenPartialHomeomorph X Plane :=
+  e.transHomeomorph reflection.toHomeomorph
+
+private theorem oppositeTransition (e f : OpenPartialHomeomorph X Plane) :
+    (oppositeChart f : X → Plane) ∘ (oppositeChart e).symm =
+      reflection ∘ ((f : X → Plane) ∘ e.symm) ∘ reflection.symm := rfl
+
+def oppositeCharts (S : OrientedCharts Plane X) : OrientedCharts Plane X where
+  regular := S.regular
+  open_regular := S.open_regular
+  chart x := oppositeChart (S.chart x)
+  source_subset := S.source_subset
+  mem_source := S.mem_source
+  smooth_transition x y := by
+    rw [oppositeTransition]
+    have hinner : ContDiffOn ℝ ∞ (((S.chart y : X → Plane) ∘ (S.chart x).symm) ∘ reflection.symm)
+        ((oppositeChart (S.chart x)).target ∩
+          (oppositeChart (S.chart x)).symm ⁻¹' (oppositeChart (S.chart y)).source) :=
+      (S.smooth_transition x y).comp
+        (reflection.symm : Plane →L[ℝ] Plane).contDiff.contDiffOn (fun _ hz => hz)
+    exact (reflection : Plane →L[ℝ] Plane).contDiff.comp_contDiffOn hinner
+  positive_transition x y z hx hy := by
+    rw [oppositeTransition]
+    let e := S.chart x
+    let f := S.chart y
+    have hz : e z ∈ e.target ∩ e.symm ⁻¹' f.source :=
+      ⟨e.map_source hx, by change e.symm (e z) ∈ f.source; simpa [e.left_inv hx] using hy⟩
+    have hOpen : IsOpen (e.target ∩ e.symm ⁻¹' f.source) :=
+      e.open_target.inter_preimage e.symm.continuousOn f.open_source
+    have hc : ContDiffAt ℝ ∞ ((f : X → Plane) ∘ e.symm) (e z) :=
+      (S.smooth_transition x y).contDiffAt (hOpen.mem_nhds hz)
+    have hd : DifferentiableAt ℝ ((f : X → Plane) ∘ e.symm) (e z) :=
+      hc.differentiableAt (by simp)
+    change 0 < (fderiv ℝ (reflection ∘ ((f : X → Plane) ∘ e.symm) ∘ reflection.symm)
+      (reflection (e z))).toLinearMap.det
+    have h₁ := (reflection.symm : Plane →L[ℝ] Plane).hasFDerivAt (x := reflection (e z))
+    have h₂ := hd.hasFDerivAt
+    rw [← reflection.symm_apply_apply (e z)] at h₂
+    have h₃ := (reflection : Plane →L[ℝ] Plane).hasFDerivAt
+      (x := ((f : X → Plane) ∘ e.symm ∘ reflection.symm) (reflection (e z)))
+    rw [(h₃.comp _ (h₂.comp _ h₁)).fderiv, ContinuousLinearMap.toLinearMap_comp,
+      ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, LinearMap.det_comp,
+      reflection_det, reflection_inv_det]
+    simpa using S.positive_transition x y z hx hy
+
+variable {A : Type} [TopologicalSpace A]
+
+private theorem sheetCoordinates_opposite (M : IntersectionAmbient X) (S : OrientedCharts Plane A)
+    (g : C(A,X)) (a : A) (x : X) :
+    sheetCoordinates M (oppositeCharts S) g a x =
+      sheetCoordinates M S g a x ∘ reflection.symm := rfl
+
+def ImmersedSurface.opposite {M : IntersectionAmbient X} {g : C(A,X)}
+    (G : ImmersedSurface M g) : ImmersedSurface M g where
+  source := oppositeCharts G.source
+  image_regular := G.image_regular
+  smooth a ha := by
+    rw [sheetCoordinates_opposite]
+    change ContDiffAt ℝ ∞ (sheetCoordinates M G.source g a (g a) ∘ reflection.symm)
+      (reflection (G.source.chart a a))
+    apply ContDiffAt.comp _ _ (reflection.symm : Plane →L[ℝ] Plane).contDiff.contDiffAt
+    simpa using G.smooth a ha
+  rank_two a ha := by
+    rw [sheetCoordinates_opposite]
+    change Injective (fderiv ℝ (sheetCoordinates M G.source g a (g a) ∘ reflection.symm)
+      (reflection (G.source.chart a a)))
+    have hd := ((G.smooth a ha).differentiableAt (by simp)).hasFDerivAt
+    have hh : HasFDerivAt (sheetCoordinates M G.source g a (g a))
+        (fderiv ℝ (sheetCoordinates M G.source g a (g a)) (G.source.chart a a))
+        (reflection.symm (reflection (G.source.chart a a))) := by simpa using hd
+    rw [(hh.comp _ (reflection.symm : Plane →L[ℝ] Plane).hasFDerivAt).fderiv]
+    exact (G.rank_two a ha).comp reflection.symm.injective
+
+theorem opposite_second_det {B : Type} [TopologicalSpace B] {M : IntersectionAmbient X}
+    {f : C(A,X)} {g : C(B,X)}
+    {F : ImmersedSurface M f} {G : ImmersedSurface M g} {a : A} {b : B}
+    (h : TransverseAt F G a b) :
+    (intersectionDerivative F (ImmersedSurface.opposite G) a b).toLinearMap.det =
+      -(intersectionDerivative F G a b).toLinearMap.det := by
+  have hd := ((G.smooth b h.second_regular).differentiableAt (by simp)).hasFDerivAt
+  rw [← h.incidence] at hd
+  have hderiv :
+      fderiv ℝ (sheetCoordinates M (oppositeCharts G.source) g b (f a))
+        ((oppositeCharts G.source).chart b b) =
+      (fderiv ℝ (sheetCoordinates M G.source g b (f a)) (G.source.chart b b)).comp
+        (reflection.symm : Plane →L[ℝ] Plane) := by
+    rw [sheetCoordinates_opposite]
+    change fderiv ℝ (sheetCoordinates M G.source g b (f a) ∘ reflection.symm)
+      (reflection (G.source.chart b b)) = _
+    have hh : HasFDerivAt (sheetCoordinates M G.source g b (f a)) _
+        (reflection.symm (reflection (G.source.chart b b))) := by simpa using hd
+    exact (hh.comp _ (reflection.symm : Plane →L[ℝ] Plane).hasFDerivAt).fderiv
+  change (intersectionDerivative F (ImmersedSurface.opposite G) a b).toLinearMap.det = _
+  have hmap : (intersectionDerivative F (ImmersedSurface.opposite G) a b).toLinearMap =
+      (intersectionDerivative F G a b).toLinearMap.comp
+        (LinearMap.id.prodMap (reflection.symm : Plane →L[ℝ] Plane).toLinearMap) := by
+    unfold intersectionDerivative ImmersedSurface.opposite
+    simp only [hderiv]
+    ext x <;> rfl
+  rw [hmap, LinearMap.det_comp, LinearMap.det_prodMap, LinearMap.det_id, reflection_inv_det]
+  ring
+
+theorem opposite_second_transverse {B : Type} [TopologicalSpace B] {M : IntersectionAmbient X}
+    {f : C(A,X)} {g : C(B,X)}
+    {F : ImmersedSurface M f} {G : ImmersedSurface M g} {a : A} {b : B}
+    (h : TransverseAt F G a b) :
+    TransverseAt F (ImmersedSurface.opposite G) a b :=
+  ⟨h.first_regular, h.second_regular, h.incidence, by
+    rw [opposite_second_det h]
+    exact neg_ne_zero.mpr h.determinant_ne⟩
+
+theorem opposite_second_sign {B : Type} [TopologicalSpace B] {M : IntersectionAmbient X}
+    {f : C(A,X)} {g : C(B,X)}
+    {F : ImmersedSurface M f} {G : ImmersedSurface M g} {a : A} {b : B}
+    (h : TransverseAt F G a b) :
+    intersectionSign F (ImmersedSurface.opposite G) a b = -intersectionSign F G a b := by
+  unfold intersectionSign
+  rw [opposite_second_det h]
+  rcases lt_or_gt_of_ne h.determinant_ne with hn | hp
+  · simp [hn, not_lt.mpr hn.le, neg_pos.mpr hn]
+  · simp [hp, not_lt.mpr (neg_nonpos.mpr hp.le)]
+
+#print axioms opposite_second_sign
+end Poincare4D.H3X

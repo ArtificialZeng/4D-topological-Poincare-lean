@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CReductionR23.lean:94:19: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+n : ℕ
+X_init : Set ↑(W U)
+hX : IsClosed[instTopologicalSpaceSubtype] X_init
+Φ : ProductChartInTail U X_init
+hAF : I4ArchFree (minusSide n) (archTail n Φ)
+D : C(↑CXDiskTwo, ↑(archTail n Φ))
+hD_plus : ↑(D ⟨↑archEPlus, ⋯⟩) ∈ {w | archUFun Φ w = 0}
+hD_minus : ↑(D ⟨↑archEMinus, ⋯⟩) ∈ {w | archUFun Φ w = 1}
+hD_up : ∀ (z : ↑ArchS1), 0 ≤ (↑z).ofLp 1 → ↑(D ⟨↑z, ⋯⟩) ∈ archTail n Φ ∩ sideSet U (minusSide n)
+hD_down : ∀ (z : ↑ArchS1), (↑z).ofLp 1 ≤ 0 → ↑(D ⟨↑z, ⋯⟩) ∈ frontier (archTail n Φ)
+pPlusW : ↑(W U) := ↑(D ⟨↑archEPlus, ⋯⟩)
+pMinusW : ↑(W U) := ↑(D ⟨↑archEMinus, ⋯⟩)
+hpP_fr : pPlusW ∈ frontier (archTail n Φ)
+hpM_fr : pMinusW ∈ frontier (archTail n Φ)
+hpP_s : pPlusW ∈ sideSet U (minusSide n)
+hpM_s : pMinusW ∈ sideSet U (minusSide n)
+xP : ↑(frontierSide (minusSide n) (archTail n Φ)) := ⟨pPlusW, ⋯⟩
+xM : ↑(frontierSide (minusSide n) (archTail n Φ)) := ⟨pMinusW, ⋯⟩
+arc : ↑unitInterval → ↑ArchS1 := fun t => archCirclePt (-(Real.pi * ↑t))
+harc_cont : Continuous arc
+harc_down : ∀ (t : ↑unitInterval), (↑(arc t)).ofLp 1 ≤ 0
+⊢ ↑(D ⟨↑(archCirclePt 0), ⋯⟩) = ↑(D ⟨↑archEPlus, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CReductionR23.lean:108:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CReductionR23.lean:117:46: error: Type mismatch
+  hcc_side ▸ mem_connectedComponent
+has type
+  xP ∈ connectedComponent xM
+but is expected to have type
+  ?m.699 ∈ connectedComponent xP
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/continuation4/source/I4CReductionR23.lean:94:33: warning: This simp argument is unused:
+  archCirclePt_neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [arc, pPlusW, xP, inclFrontierSide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4338208 secs=44 run=018-I4CReductionR23

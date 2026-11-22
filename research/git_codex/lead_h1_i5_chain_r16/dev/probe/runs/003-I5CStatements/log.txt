@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:34:25: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [circlePoint, Fin.sum_univ_two, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Real.norm_eq_abs, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:39:8: warning: This simp argument is unused:
+  mem_sphere_zero_iff_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [circlePoint_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:42:10: error(lean.unknownIdentifier): Unknown constant `WithLp.continuous_toLp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:43:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:60:4: error: unsolved goals
+case «0»
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+⊢ 1 = (↑circleBase).ofLp 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:61:4: error: unsolved goals
+case «1»
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+⊢ 0 = (↑circleBase).ofLp 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:73:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H1.Handle.I5C.frontier_eq_off_closure`:
+  [T2Space P]
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:117:47: error: Application type mismatch: The argument
+  Path.source (loop i)
+has type
+  (loop i) 0 = base i
+but is expected to have type
+  ⟨↑((loop i) 0), ⋯⟩ = liftUntouchedBase hout hdisj i
+in the application
+  congrArg Subtype.val (Path.source (loop i))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:118:47: error: Application type mismatch: The argument
+  Path.target (loop i)
+has type
+  (loop i) 1 = base i
+but is expected to have type
+  ⟨↑((loop i) 1), ⋯⟩ = liftUntouchedBase hout hdisj i
+in the application
+  congrArg Subtype.val (Path.target (loop i))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:126:4: error: Dependent elimination failed: Failed to solve equation
+  2 = S.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:135:4: error: Dependent elimination failed: Failed to solve equation
+  2 = S.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:137:4: error: Dependent elimination failed: Failed to solve equation
+  2 = S.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:142:4: error: Dependent elimination failed: Failed to solve equation
+  2 = S.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CStatements.lean:198:21: warning: Variable name `N` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=1 killed=None peak_rss_kb=4315728 secs=26 run=003-I5CStatements

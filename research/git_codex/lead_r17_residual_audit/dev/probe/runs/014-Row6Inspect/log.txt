@@ -1,0 +1,167 @@
+=== MOD FiniteSelfTransversalityFinal (1 consts) ===
+  thm Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget_holds : Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget
+=== MOD FiniteSelfTransversalityConsumer (1 consts) ===
+  thm Poincare4D.ActualFiniteSelfTransversality.exact_original_expanded_consumer : ∀ (X : Type)
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X),
+  ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d →
+    ∀ (S U : Set ℂ),
+      IsCompact S →
+        IsOpen U →
+          (∀ z ∈ S, Function.Injective ⇑(mfderiv% d z)) →
+            (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) →
+              Set.InjOn d (S \ U) →
+                ∃ β,
+                  ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤)
+                      β ∧
+                    (∀ z ∈ S, Function.Injective ⇑(mfderiv% β z)) ∧
+                      (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)) ∧
+                        Poincare4D.ManifoldRelativeImmersion.RelativeReplacement d β U ∧
+                          Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse β S ∧
+                            (Poincare4D.ActualImmersionSelfPairs.selfPairs β S).Finite ∧
+                              Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution β S ∧
+                                (Poincare4D.ActualImmersionSelfPairs.doublePointImages β S).Finite
+=== MOD ContinuousSelfTransversality (1 consts) ===
+  thm Poincare4D.ActualFiniteSelfTransversality.continuousSelfTransversalityTarget_holds : Poincare4D.ActualFiniteSelfTransversality.continuousSelfTransversalityTarget
+=== MOD ContinuousSelfTransversalityConsumer (1 consts) ===
+  thm Poincare4D.ActualFiniteSelfTransversality.exact_original_continuous_expanded_consumer : ∀ (X : Type)
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (δ : ℂ → X),
+  Continuous δ →
+    ∀ (S N U : Set ℂ),
+      IsCompact S →
+        IsCompact N →
+          IsOpen U →
+            N ⊆ U →
+              U ⊆ S →
+                (∀ z ∉ N,
+                    ContMDiffAt Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour
+                      (↑⊤) δ z) →
+                  (∀ z ∈ S, z ∉ U → Function.Injective ⇑(mfderiv% δ z)) →
+                    (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (δ z)) →
+                      Set.InjOn δ (S \ U) →
+                        ∃ β,
+                          ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane
+                              Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) β ∧
+                            (∀ z ∈ S, Function.Injective ⇑(mfderiv% β z)) ∧
+                              (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)) ∧
+                                Poincare4D.ManifoldRelativeImmersion.RelativeReplacement δ β U ∧
+                                  Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse β S ∧
+                                    (Poincare4D.ActualImmersionSelfPairs.selfPairs β S).Finite ∧
+                                      Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution β S ∧
+                                        (Poincare4D.ActualImmersionSelfPairs.doublePointImages β S).Finite
+=== MOD FiniteTripleExclusionFinal (1 consts) ===
+  thm Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds : Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget
+=== MOD ControlledTripleCore (1 consts) ===
+  thm Poincare4D.ActualControlledTripleExclusion.controlledTripleExclusionTarget_holds : Poincare4D.ActualControlledTripleExclusion.controlledTripleExclusionTarget
+=== MOD ProtectedCrossingTripleCore (1 consts) ===
+  thm Poincare4D.ActualOriginalOpposingTripleExclusion.protectedCrossingTripleTarget_holds : Poincare4D.ActualOriginalOpposingTripleExclusion.protectedCrossingTripleTarget
+=== MOD OriginalImmersionCapPairMain (2 consts) ===
+  thm Poincare4D.ActualOriginalImmersionCapPair.originalImmersionCapPair_exact : Poincare4D.ActualOriginalImmersionCapPair.originalImmersionCapPairTarget
+  thm Poincare4D.ActualOriginalImmersionCapPair.originalImmersionCapPairTarget_holds : Poincare4D.ActualOriginalImmersionCapPair.originalImmersionCapPairTarget
+=== MOD OriginalTransverseCapMain (2 consts) ===
+  thm Poincare4D.ActualOriginalMixedTransversality.originalTransverseCapPairTarget_holds : Poincare4D.ActualOriginalMixedTransversality.originalTransverseCapPairTarget
+  thm Poincare4D.ActualOriginalMixedTransversality.originalTransverseCapPair_exact : Poincare4D.ActualOriginalMixedTransversality.originalTransverseCapPairTarget
+=== MOD OriginalMixedTripleCapMain (2 consts) ===
+  thm Poincare4D.ActualOriginalFixedSphereMixedTriples.originalMixedTripleCapPair_exact : Poincare4D.ActualOriginalFixedSphereMixedTriples.originalMixedTripleCapPairTarget
+  thm Poincare4D.ActualOriginalFixedSphereMixedTriples.originalMixedTripleCapPairTarget_holds : Poincare4D.ActualOriginalFixedSphereMixedTriples.originalMixedTripleCapPairTarget
+=== MOD OriginalOpposingTripleMain (1 consts) ===
+  thm Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleTarget_holds : Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleTarget
+=== MOD OriginalOpposingTripleCapMain (2 consts) ===
+  thm Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleCapPairTarget_holds : Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleCapPairTarget
+  thm Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleCapPair_exact : Poincare4D.ActualOriginalOpposingTripleExclusion.originalOpposingTripleCapPairTarget
+=== MOD CapPairingIncidence (14 consts) ===
+  thm Poincare4D.ActualCompressionCapPairing.original_cap_incidence_pairing : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)) (β : Circle) (δ : ℝ),
+  0 < δ →
+    δ < Real.pi →
+      ∃ d ε a b θ ell,
+        0 < ε ∧
+          0 < a ∧
+            a < b ∧
+              b < 1 / 2 ∧
+                ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                    Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤)
+                    (Poincare4D.ActualIncomingJointCollar.roundedCompressionMap
+                      (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j) d ε β θ ell) ∧
+                  (∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+                      Function.Injective
+                        ⇑(mfderiv%
+                              (Poincare4D.ActualIncomingJointCollar.roundedCompressionMap
+                                (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j) d ε β θ ell)
+                            p)) ∧
+                    ¬Function.Injective
+                          (Poincare4D.ActualIncomingJointCollar.roundedCompressionMap
+                            (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j) d ε β θ ell) ∧
+                      ∀ (Y : Type) [inst : TopologicalSpace Y]
+                        (f : Y → ↑(Poincare4D.ThreeStageSmoothAtlas.Incoming.ieSet T v)),
+                        Nonempty
+                          (↑(Poincare4D.ActualCompressionCapPairing.capIncidences
+                                (Poincare4D.ActualCompressionCapPairing.lowerCore ε)
+                                (Poincare4D.ActualIncomingJointCollar.roundedCompressionMap
+                                  (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j) d ε β θ ell)
+                                f) ≃ₜ
+                            ↑(Poincare4D.ActualCompressionCapPairing.capIncidences
+                                (Poincare4D.ActualCompressionCapPairing.upperCore ε)
+                                (Poincare4D.ActualIncomingJointCollar.roundedCompressionMap
+                                  (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j) d ε β θ ell)
+                                f))
+  thm Poincare4D.ActualCompressionCapPairing.capIncidenceHomeomorph_parameters : ∀ {X Y : Type}
+  [inst : TopologicalSpace Y] {ε : ℝ} (S : DifferentialGeometry.Topology.CellBoundary 3 → X) (f : Y → X)
+  (hS :
+    ∀ p ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+      S (Poincare4D.ActualCompressionCapPairing.capReflect p) = S p)
+  (p :
+    ↑(Poincare4D.ActualCompressionCapPairing.capIncidences (Poincare4D.ActualCompressionCapPairing.lowerCore ε) S f)),
+  ↑((Poincare4D.ActualCompressionCapPairing.capIncidenceHomeomorph S f hS) p) =
+      (Poincare4D.ActualCompressionCapPairing.capReflect (↑p).1, (↑p).2) ∧
+    S (↑((Poincare4D.ActualCompressionCapPairing.capIncidenceHomeomorph S f hS) p)).1 = S (↑p).1
+=== MOD CapPairingCore (18 consts) ===
+  thm Poincare4D.ActualCompressionCapPairing.reflect_capCoord : ∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+  Poincare4D.CompressionSphere.capCoord (Poincare4D.ActualCompressionCapPairing.capReflect p) =
+    Poincare4D.CompressionSphere.capCoord p
+  thm Poincare4D.ActualCompressionCapPairing.reflect_ne_of_mem : ∀ {ε : ℝ}
+  {p : DifferentialGeometry.Topology.CellBoundary 3},
+  p ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε →
+    Poincare4D.ActualCompressionCapPairing.capReflect p ≠ p
+  thm Poincare4D.ActualCompressionCapPairing.capReflect.eq_1 : ∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+  Poincare4D.ActualCompressionCapPairing.capReflect p = ⟨!₂[(↑p).ofLp 0, (↑p).ofLp 1, -(↑p).ofLp 2], ⋯⟩
+  thm Poincare4D.ActualCompressionCapPairing.reflect_mem_union : ∀ {ε : ℝ}
+  {p : DifferentialGeometry.Topology.CellBoundary 3},
+  p ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε →
+    Poincare4D.ActualCompressionCapPairing.capReflect p ∈
+      Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε
+  thm Poincare4D.ActualCompressionCapPairing.upperCore.eq_1 : ∀ (ε : ℝ),
+  Poincare4D.ActualCompressionCapPairing.upperCore ε =
+    {p | 1 / 2 ≤ Poincare4D.CompressionSphere.sh p ∧ ‖Poincare4D.CompressionSphere.capCoord p‖ ≤ 1 - ε / 2}
+  thm Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart.congr_simp : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T) (k k_1 : Fin (T.kinkCount 1 v)),
+  k = k_1 →
+    Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT k =
+      Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT k_1
+  thm Poincare4D.ActualCompressionCapPairing.reflect_height : ∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+  Poincare4D.CompressionSphere.sh (Poincare4D.ActualCompressionCapPairing.capReflect p) =
+    -Poincare4D.CompressionSphere.sh p
+  thm Poincare4D.ActualCompressionCapPairing.exact_consumer : Poincare4D.ActualCompressionCapPairing.actualCapPairingTarget
+  thm Poincare4D.ActualCompressionCapPairing.continuous_reflect : Continuous
+  Poincare4D.ActualCompressionCapPairing.capReflect
+  thm Poincare4D.ActualCompressionCapPairing.actualCapPairingTarget_holds : Poincare4D.ActualCompressionCapPairing.actualCapPairingTarget
+  thm Poincare4D.ActualCompressionCapPairing.reflect_involutive : Function.Involutive
+  Poincare4D.ActualCompressionCapPairing.capReflect
+  thm Poincare4D.ActualCompressionCapPairing.lowerCore.eq_1 : ∀ (ε : ℝ),
+  Poincare4D.ActualCompressionCapPairing.lowerCore ε =
+    {p | Poincare4D.CompressionSphere.sh p ≤ -1 / 2 ∧ ‖Poincare4D.CompressionSphere.capCoord p‖ ≤ 1 - ε / 2}
+  thm Poincare4D.ActualCompressionCapPairing.reflect_lower_iff : ∀ (ε : ℝ)
+  (p : DifferentialGeometry.Topology.CellBoundary 3),
+  p ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ↔
+    Poincare4D.ActualCompressionCapPairing.capReflect p ∈ Poincare4D.ActualCompressionCapPairing.upperCore ε
+  thm Poincare4D.ActualCompressionCapPairing.cores_nonempty : ∀ {ε : ℝ},
+  ε ≤ 2 →
+    (Poincare4D.ActualCompressionCapPairing.lowerCore ε).Nonempty ∧
+      (Poincare4D.ActualCompressionCapPairing.upperCore ε).Nonempty
+  thm Poincare4D.ActualCompressionCapPairing.lowerPole.eq_1 : Poincare4D.ActualCompressionCapPairing.lowerPole =
+  ⟨!₂[0, 0, -1], Poincare4D.ActualCompressionCapPairing.lowerPole._proof_2⟩
+
+exit=0 killed=None peak_rss_kb=5078080 secs=9 run=014-Row6Inspect

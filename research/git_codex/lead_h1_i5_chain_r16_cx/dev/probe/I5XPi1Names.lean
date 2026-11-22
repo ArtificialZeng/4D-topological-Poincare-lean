@@ -1,0 +1,14 @@
+import I5XThreeDiskAdjunction
+import VanKampenKernel
+#check ContinuousMap.HomotopyEquiv.pathConnectedSpace
+#check Homeomorph.pathConnectedSpace
+#check isPathConnected_sphere
+#check isPathConnected_sphere_of_one_lt_rank
+#check Subgroup.normalClosure_le_normal
+#check Subgroup.Normal.comap
+#check MonoidHom.mem_ker
+#check FundamentalGroup.mapOfEq_apply
+#check Path.Homotopic.Quotient.cast_rfl_rfl
+#check CategoryTheory.Iso.conj_apply
+#check CategoryTheory.Iso.symm_conj
+#check FundamentalGroup.map_id

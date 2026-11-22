@@ -1,0 +1,64 @@
+exists_originalUpperSupportedLyapunovPiece L hclear : ∃ Q, Nonempty (OriginalUpperSupportedProfiles Q)
+upper_negative_rank_two idx : (upperNativeChart C).k = 2
+upperEndSection_compact B Q.compact_V : IsCompact (upperEndSection B Q.V)
+OriginalUpperLyapunovPiece.upper_section_anchor Q : X.gamma B.upper.τ ∈ upperEndSection B Q.V
+fun {y} =>
+  OriginalUpperLyapunovPiece.upper_section_height_and_transport
+    Q : ∀ {y : ↑(W U)},
+  y ∈ upperEndSection B Q.V →
+    ∀ {s : ℝ},
+      s ∈ Icc Q.lower Q.upper →
+        have x := commonRegularMove C B.cq s y;
+        S.f y = B.cq ∧
+          S.f x = s ∧
+            C.flow.π B.cq x = y ∧
+              x ∈ upperModelDomain C B.cq B.upper.ρ ∧
+                B.qRead x = UpperModel.modelLift ⋯ (S.f C.q) s (↑(upperNativeChart C).χ.symm y)
+Q.sweep_good : upperEndSweep B Q.lower Q.upper Q.V ⊆ upperLyapunovRoom B A ∩ {x | qProfileCutoff B.upper < B.qAxial x}
+Q.joins : ∃ s ∈ Ioo Q.start Q.upper, commonCenter B s ∈ Q.cap ∩ interior (upperEndSweep B Q.lower Q.upper Q.V)
+OriginalUpperLyapunovPiece.covers_from_switch
+  Q : closure[instTopologicalSpaceSubtype] (range X.gamma) ∩ S.f ⁻¹' Ici A.hi ⊆ L.room ∪ interior Q.carrier
+Q.cover : closure[instTopologicalSpaceSubtype] (range X.gamma) ∩ S.f ⁻¹' Ici Q.start ⊆
+  interior (upperEndSweep B Q.lower Q.upper Q.V ∪ closure[instTopologicalSpaceSubtype] Q.cap)
+OriginalUpperLyapunovPiece.carrier_clearance
+  Q : Q.carrier ⊆ interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N
+OriginalUpperLyapunovPiece.cap_read_eq_old
+  Q : EqOn B.qRead (↑(upperNativeChart C).χ.symm) (closure[instTopologicalSpaceSubtype] Q.cap)
+OriginalUpperLyapunovPiece.endpoint_mem Q : C.q ∈ Q.cap
+upper_room_physical_interior B (E.room hx) : nativeModel.IsInteriorPoint x
+OriginalUpperSupportedProfiles.equality_on_old_pure_q_overlap E
+  η : EqOn E.axial A.centralAxial (E.O ∩ Q.overlap) ∧ EqOn (E.quadratic η) (A.centralQuadratic η) (E.O ∩ Q.overlap)
+OriginalUpperSupportedProfiles.overlap_contains_start E : commonCenter B Q.start ∈ E.O ∩ Q.overlap
+OriginalUpperSupportedProfiles.support_safe E
+  η : HasCompactSupport E.axial ∧
+  HasCompactSupport (E.quadratic η) ∧
+    tsupport E.axial ∪ tsupport (E.quadratic η) ⊆ interior Z.carrier \ closure[instTopologicalSpaceSubtype] D.N
+OriginalUpperSupportedProfiles.zero_on_protected_collar E
+  η : EqOn E.axial 0 (closure[instTopologicalSpaceSubtype] D.N) ∧
+  EqOn (E.quadratic η) 0 (closure[instTopologicalSpaceSubtype] D.N)
+OriginalUpperSupportedProfiles.smooth E
+  η : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ E.axial ∧ ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ (E.quadratic η)
+upperLyapunov_rates B (E.room hx)
+  η : dfV fiveModel (B.qQuadratic η) C.strip.V x =
+    ModelField.theta (upperNativeChart C).r₀ (B.qRead x) *
+      (2 * η * ‖qPerp ⋯ (upperSectionDirection B.upper) (B.qRead x)‖ ^ 2 +
+        2 * ‖CellAttachment.posPart ⋯ (B.qRead x)‖ ^ 2) ∧
+  dfV fiveModel B.qCalibrated C.strip.V x =
+    ModelField.theta (upperNativeChart C).r₀ (B.qRead x) * (deriv (qHeightProfile B.upper) (B.qAxial x) * B.qAxial x)
+OriginalUpperSupportedProfiles.plateau_rates E hx
+  η : dfV fiveModel E.axial C.strip.V x = dfV fiveModel B.qCalibrated C.strip.V x ∧
+  dfV fiveModel (E.quadratic η) C.strip.V x = dfV fiveModel (B.qQuadratic η) C.strip.V x
+OriginalUpperSupportedProfiles.rate_signs E hx
+  hη : 0 ≤ dfV fiveModel (E.quadratic η) C.strip.V x ∧
+  (x ∉ closure[instTopologicalSpaceSubtype] (range X.gamma) →
+      0 < dfV fiveModel (E.quadratic η) C.strip.V x ∨
+        dfV fiveModel (E.quadratic η) C.strip.V x = 0 ∧ 0 < dfV fiveModel E.axial C.strip.V x) ∧
+    (x ∈ closure[instTopologicalSpaceSubtype] (range X.gamma) →
+      dfV fiveModel (E.quadratic η) C.strip.V x = 0 ∧ (x ≠ C.q → dfV fiveModel E.axial C.strip.V x < 0))
+OriginalUpperSupportedProfiles.endpoint_rates E
+  η : dfV fiveModel (E.quadratic η) C.strip.V C.q = 0 ∧ dfV fiveModel E.axial C.strip.V C.q = 0
+OriginalUpperSupportedProfiles.mixed_profile_noncritical E hx η
+  hμ : (mfderiv% fun y => E.quadratic η y + μ * E.axial y) x ≠ 0
+upperProfile_mfderiv_ne_zero B (E.room hx) η hμ : mfderiv% (qProfilePotential B.upper η μ) x ≠ 0
+centralAxial_ne_upper_at_endpoint B : A.centralAxial C.q ≠ B.qCalibrated C.q
+B2S_UPPER_LYAPUNOV_AUDIT_PASS owned=146 closure=62247 axioms=[Quot.sound, Classical.choice, propext]

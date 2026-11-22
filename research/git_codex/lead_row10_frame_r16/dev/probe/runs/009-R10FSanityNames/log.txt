@@ -1,0 +1,51 @@
+mem_sphere_zero_iff_norm.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ sphere 0 r ↔ ‖a‖ = r
+mem_closedBall_zero_iff.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ closedBall 0 r ↔ ‖a‖ ≤ r
+mem_ball_zero_iff.{u_4} {E : Type u_4} [SeminormedAddGroup E] {a : E} {r : ℝ} : a ∈ ball 0 r ↔ ‖a‖ < r
+Poincare4D.FiniteBranchingPlumbingTower.isClosedEmbedding_step (T : LevelTree) (d : ℕ) : IsClosedEmbedding ⇑(step T d)
+Poincare4D.FiniteBranchingPlumbingTower.isClosedEmbedding_frontierInclusion (T : LevelTree) (d : ℕ) :
+  IsClosedEmbedding ⇑(frontierInclusion T d)
+continuous_sigmaMk.{u_2, u_4} {ι : Type u_2} {σ : ι → Type u_4} [(i : ι) → TopologicalSpace (σ i)] {i : ι} :
+  Continuous (Sigma.mk i)
+Sigma.mk.inj_iff.{u_1, u_4} {α : Type u_1} {β : α → Type u_4} {a₁ a₂ : α} {b₁ : β a₁} {b₂ : β a₂} :
+  ⟨a₁, b₁⟩ = ⟨a₂, b₂⟩ ↔ a₁ = a₂ ∧ b₁ ≍ b₂
+Topology.IsClosedEmbedding.id.{u_1} {X : Type u_1} [TopologicalSpace X] : IsClosedEmbedding id
+Homeomorph.mulLeft₀.{u_1} {α : Type u_1} [TopologicalSpace α] [GroupWithZero α] [SeparatelyContinuousMul α] (c : α)
+  (hc : c ≠ 0) : α ≃ₜ α
+Homeomorph.mulLeft.{u_1} {G : Type u_1} [TopologicalSpace G] [Group G] [SeparatelyContinuousMul G] (a : G) : G ≃ₜ G
+Homeomorph.smul.{u_2, u_4} {α : Type u_2} {G : Type u_4} [TopologicalSpace α] [Group G] [MulAction G α]
+  [ContinuousConstSMul G α] (γ : G) : α ≃ₜ α
+Homeomorph.Set.prod.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (s : Set X)
+  (t : Set Y) : ↑(s ×ˢ t) ≃ₜ ↑s × ↑t
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FSanityNames.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.Set.prodComm`
+Homeomorph.Set.prod.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (s : Set X)
+  (t : Set Y) : ↑(s ×ˢ t) ≃ₜ ↑s × ↑t
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+Set.prod.{u, v} {α : Type u} {β : Type v} (s : Set α) (t : Set β) : Set (α × β)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FSanityNames.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.prodSubtypeProd`
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+Poincare4D.AdmissibleDiagram.initial (f : ↑DiagramSphere → ↑DiagramSphere) (hf : Continuous f)
+  (hfsurj : Function.Surjective f) (hflat : HasFlatCellNeighborhoods (SingularValues f))
+  (hN : IsNowhereDense (SingularValues f)) : AdmissibleDiagram ↑DiagramSphere ↑DiagramSphere ↑DiagramSphere
+Poincare4D.HasFlatCellNeighborhoods.{u_1} {X : Type u_1} [TopologicalSpace X] (A : Set X) : Prop
+Poincare4D.SingularValues.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (f : X → Y) : Set Y
+Poincare4D.IdealDesign.idealDiskFamilyTarget : Prop
+Poincare4D.IdealDesign.exists_isDiskFamily_sep {P : List Bool → Set (List IdealDesign.Step)}
+  (hP : IdealDesign.IsPathDesign P) {ρ : List Bool → ℝ} (hρ : ∀ (e : List Bool), 0 < ρ e) :
+  ∃ ε κ W θ,
+    IdealDesign.IsDiskFamily P ρ ε κ W θ ∧
+      ∀ (e : List Bool),
+        ∀ p ∈ P e, IdealDesign.IsDiskSep e (IdealDesign.lastSign p) (IdealDesign.relBelow P e p) (θ e p)
+Poincare4D.IdealHandleModel.AdmissibleDesign (P : List Bool → Set (List IdealDesign.Step))
+  (θ : List Bool → List IdealDesign.Step → ℝ × ℝ → ℝ) : Prop
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row10_frame_r16/dev/probe/R10FSanityNames.lean:31:7: error(lean.unknownIdentifier): Unknown identifier `IdealDesign.AdmissibleDesign`
+Poincare4D.JointAssociation.unaryOrdered : JointAssociation.OrderedAssociation JointAssociation.unary
+Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+exit=1 killed=None peak_rss_kb=4374016 secs=13 run=009-R10FSanityNames

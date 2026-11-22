@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:32:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:43:16: error(lean.unknownIdentifier): Unknown constant `Complex.arg_of_re_pos`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:53:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u.re * (√2 / 2) + u.im * (√2 / 2)
+in the target expression
+  0 ≤ u.re * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).im + u.im * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).re
+
+u : ℂ
+hu : u ≠ 0
+hadd : 0 ≤ u.re + u.im
+hi : u.im < 0
+hre : 0 < u.re
+r : ℂ := ↑(Circle.exp (Real.pi / 4))
+hr : r.arg = Real.pi / 4
+hr0 : r ≠ 0
+ha : (u * r).arg = u.arg + Real.pi / 4
+this : u.re * (√2 / 2) + u.im * (√2 / 2) = (u.re + u.im) * (√2 / 2)
+⊢ 0 ≤ u.re * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).im + u.im * (↑(√2 / 2) + ↑(√2 / 2) * Complex.I).re
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:33: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero, zero_mul,
+    Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:52: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im, mul_zero, add_zero, zero_mul,
+    Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:71: warning: This simp argument is unused:
+  Complex.I_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_im, mul_zero, add_zero, zero_mul,
+    Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:49:85: warning: This simp argument is unused:
+  Complex.I_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, mul_zero, add_zero, zero_mul,
+    Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:8: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, add_zero,
+    zero_mul, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:18: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    zero_mul, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_vacuity_audit_r16_agy/dev/probe/VAAWedgeAnalytic.lean:50:28: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
+    add_zero, Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4126960 secs=24 run=013-VAAWedgeAnalytic

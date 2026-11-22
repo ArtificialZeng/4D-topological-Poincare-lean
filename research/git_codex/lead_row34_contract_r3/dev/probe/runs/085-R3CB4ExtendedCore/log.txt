@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CB4ExtendedCore.lean:115:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FiniteKinkCore.coreDisk (Q.sign 2 w)) z
+in the target expression
+  (blockIn Q 2 2 ⋯ w)
+      (FiniteCorrectedOuterMark.correctedMark (Q.sign (s.d + 1) s.w) (x, GlobalPlumbingCore.normalZero)) =
+    (blockIn Q 2 2 ⋯ w) p
+
+Q : LevelTree
+a : PortIndex Q 1
+z : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a))
+w : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+p : FiniteKinkPlumbing.Space (Q.sign 2 w) := (FiniteKinkCore.coreDisk (Q.sign 2 w)) z
+hp : p ∈ FiniteKinkBoundary.boundarySet (Q.sign 2 w)
+x : ↑(sphere 0 (FiniteKinkPorts.outerRadius (Q.kinkCount 2 w)))
+hx :
+  (FiniteKinkCore.coreDisk (Q.sign 2 w)) z =
+    FiniteCorrectedOuterMark.correctedMark (Q.sign 2 w) (x, GlobalPlumbingCore.normalZero)
+s : SeamIndex Q 2 := { d := 1, hd := ⋯, w := w }
+hb : (extDisk Q a) z ∈ physicalBoundary Q 2
+⊢ (blockIn Q 2 2 ⋯ w)
+      (FiniteCorrectedOuterMark.correctedMark (Q.sign (s.d + 1) s.w) (x, GlobalPlumbingCore.normalZero)) =
+    (blockIn Q 2 2 ⋯ w) p
+
+exit=1 killed=None peak_rss_kb=4413248 secs=9 run=085-R3CB4ExtendedCore

@@ -1,0 +1,123 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_ambient_velocity/dev/probe/B2SGraphTangentExtension.lean:129:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  χ q
+in the target expression
+  (fun q => χ q • Y q) q = 0
+
+case refine_1
+E : Type u_1
+F : Type u_2
+H : Type u_3
+G : Type u_4
+M : Type u_5
+N : Type u_6
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : NormedAddCommGroup F
+inst✝¹² : NormedSpace ℝ F
+inst✝¹¹ : TopologicalSpace H
+inst✝¹⁰ : TopologicalSpace G
+inst✝⁹ : TopologicalSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : TopologicalSpace N
+inst✝⁶ : ChartedSpace G N
+I : ModelWithCorners ℝ E H
+J : ModelWithCorners ℝ F G
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : J.Boundaryless
+inst✝³ : IsManifold J ∞ N
+inst✝² : FiniteDimensional ℝ F
+inst✝¹ : T2Space N
+inst✝ : SigmaCompactSpace N
+g : M → N
+hg : IsSmoothEmbedding I J ∞ g
+w : (p : M) → TangentSpace J (g p)
+hw : ContMDiff I J.tangent ∞ fun p => ⟨g p, w p⟩
+S : Set M
+hS : IsCompact S
+O : Set N
+hO : IsOpen[inst✝⁷] O
+hSO : g '' S ⊆ O
+C : (q : N) → Set (TangentSpace J q) := fun q => {v | ∀ p ∈ S, g p = q → ⟨q, v⟩ = ⟨g p, w p⟩}
+hC : ∀ (q : N), Convex ℝ (C q)
+hSg : IsCompact (g '' S)
+hloc : ∀ (q : N), ∃ U ∈ 𝓝 q, ∃ s, ContMDiffOn J J.tangent ∞ (fun y => ⟨y, s y⟩) U ∧ ∀ y ∈ U, s y ∈ C y
+Y : Cₛ^∞⟮J; F, TangentSpace J⟯
+hY : ∀ (x : N), Y x ∈ C x
+this✝ : LocallyCompactSpace G := ModelWithCorners.locallyCompactSpace J
+this : LocallyCompactSpace N := ChartedSpace.locallyCompactSpace G N
+K : Set N
+hK : IsCompact K
+left✝ : IsClosed[inst✝⁷] K
+htrace : g '' S ⊆ interior K
+hKO : K ⊆ O
+χ : C^∞⟮J, N; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : EqOn (⇑χ) 0 (interior K)ᶜ
+hχ1 : EqOn (⇑χ) 1 (g '' S)
+right✝ : ∀ (x : N), χ x ∈ Icc 0 1
+q : N
+hq : q ∉ K
+hz : χ q = 0
+⊢ (fun q => χ q • Y q) q = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_radial_ambient_velocity/dev/probe/B2SGraphTangentExtension.lean:133:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  χ (g p)
+in the target expression
+  (fun q => χ q • Y q) (g p) = w p
+
+case refine_2
+E : Type u_1
+F : Type u_2
+H : Type u_3
+G : Type u_4
+M : Type u_5
+N : Type u_6
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : NormedAddCommGroup F
+inst✝¹² : NormedSpace ℝ F
+inst✝¹¹ : TopologicalSpace H
+inst✝¹⁰ : TopologicalSpace G
+inst✝⁹ : TopologicalSpace M
+inst✝⁸ : ChartedSpace H M
+inst✝⁷ : TopologicalSpace N
+inst✝⁶ : ChartedSpace G N
+I : ModelWithCorners ℝ E H
+J : ModelWithCorners ℝ F G
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : J.Boundaryless
+inst✝³ : IsManifold J ∞ N
+inst✝² : FiniteDimensional ℝ F
+inst✝¹ : T2Space N
+inst✝ : SigmaCompactSpace N
+g : M → N
+hg : IsSmoothEmbedding I J ∞ g
+w : (p : M) → TangentSpace J (g p)
+hw : ContMDiff I J.tangent ∞ fun p => ⟨g p, w p⟩
+S : Set M
+hS : IsCompact S
+O : Set N
+hO : IsOpen[inst✝⁷] O
+hSO : g '' S ⊆ O
+C : (q : N) → Set (TangentSpace J q) := fun q => {v | ∀ p ∈ S, g p = q → ⟨q, v⟩ = ⟨g p, w p⟩}
+hC : ∀ (q : N), Convex ℝ (C q)
+hSg : IsCompact (g '' S)
+hloc : ∀ (q : N), ∃ U ∈ 𝓝 q, ∃ s, ContMDiffOn J J.tangent ∞ (fun y => ⟨y, s y⟩) U ∧ ∀ y ∈ U, s y ∈ C y
+Y : Cₛ^∞⟮J; F, TangentSpace J⟯
+hY : ∀ (x : N), Y x ∈ C x
+this✝ : LocallyCompactSpace G := ModelWithCorners.locallyCompactSpace J
+this : LocallyCompactSpace N := ChartedSpace.locallyCompactSpace G N
+K : Set N
+hK : IsCompact K
+left✝ : IsClosed[inst✝⁷] K
+htrace : g '' S ⊆ interior K
+hKO : K ⊆ O
+χ : C^∞⟮J, N; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : EqOn (⇑χ) 0 (interior K)ᶜ
+hχ1 : EqOn (⇑χ) 1 (g '' S)
+right✝ : ∀ (x : N), χ x ∈ Icc 0 1
+p : M
+hp : p ∈ S
+hy : Y (g p) = w p
+hχ : χ (g p) = 1
+⊢ (fun q => χ q • Y q) (g p) = w p
+
+exit=1 killed=None peak_rss_kb=2753664 secs=4 run=003-B2SGraphTangentExtension

@@ -1,0 +1,64 @@
+Poincare4D.B7Thinning.rootThinning {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (lam : FiniteBranchingPlumbingTower.PortIndex Q 0 → ℝ)
+  (hp : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), 0 < lam a)
+  (hl : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), lam a < 1) (G : PlacementContractR3.GeometricTower Q 3)
+  {B : SmoothStageLead.StageBase Q 3} (C : (i : B7Parent.RootSeam Q 3) → SmoothStageLead.SeamCollar B ↑i) :
+  B7Thinning.RootThinning lam hp hl G
+Poincare4D.B7Thinning.rootScale (Q : FiniteBranchingPlumbingTower.LevelTree) (K : Set ↑(B7Thinning.RootPositive Q))
+  (hK : IsCompact K) : B7Thinning.RootScale Q K
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/dev/probe/API.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `B7CylinderMotion.product_eq_of_nonzero`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/dev/probe/API.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `B7CylinderMotion.verticalCylinder_product`
+Poincare4D.B7Roof.actualDeformation {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) : B7Roof.Deformation G
+Poincare4D.ActualKinkyBlockMappingCylinder.blockRay {n : ℕ} (sign : Fin n → Bool) :
+  C(↑(ActualReembeddingContract.PositiveBoundary sign) × ↑unitInterval, ActualReembeddingContract.Block sign)
+Poincare4D.ActualLowSpinePi1Proof.rayHomeo_val {n : ℕ} (sign : Fin n → Bool)
+  (p : ↑(ActualReembeddingContract.PositiveBoundary sign) × ↑ActualPlumbingMappingCylinder.PositiveTime) :
+  ↑((ActualLowSpinePi1Proof.rayHomeo sign) p) = ActualKinkyBlockMappingCylinder.positiveRay sign p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_whole_exterior_roof/dev/probe/API.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `ActualPositiveRayOpenProof.PositiveTime`
+Poincare4D.BlockSpineConstruction.cylinderProductCandidate {n : ℕ} (s : Fin n → Bool) :
+  C(↑(PlacementContract.PositiveBoundary s) × ↑unitInterval, PlacementContract.Block s)
+Poincare4D.B7Thinning.RootThinning.boundary_overlap {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (lam : FiniteBranchingPlumbingTower.PortIndex Q 0 → ℝ)
+  (hp : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), 0 < lam a)
+  (hl : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), lam a < 1) {G : PlacementContractR3.GeometricTower Q 3}
+  (T : B7Thinning.RootThinning lam hp hl G) :
+  range ⇑(B7Thinning.RootThinning.into lam hp hl T) ∩ PlacementContractR3.physicalBoundary Q 3 =
+    range ⇑(PlacementContractR3.rootMark Q 3)
+Poincare4D.B7Thinning.RootThinning.adjusted_overlap {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (lam : FiniteBranchingPlumbingTower.PortIndex Q 0 → ℝ)
+  (hp : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), 0 < lam a)
+  (hl : ∀ (a : FiniteBranchingPlumbingTower.PortIndex Q 0), lam a < 1) {G : PlacementContractR3.GeometricTower Q 3}
+  (T : B7Thinning.RootThinning lam hp hl G) (pin : Thm51Rows34.R2.BlockPin G) {B : SmoothStageLead.StageBase Q 3}
+  (C : (s : SmoothStageLead.SeamIndex Q 3) → SmoothStageLead.SeamCollar B s)
+  (D : Row4Design.Theorem42ChildReembeddings (Row4Design.theorem42Branches G pin))
+  (F : B7BBranch.Theorem42AdjustedChildFamily C D lam hp hl) (k : B7Thinning.RootPort Q) :
+  range ⇑(B7Thinning.RootThinning.into lam hp hl T) ∩ range ⇑(F.child (B7Thinning.rootPort Q k)).map =
+    B7Thinning.newAttach Q lam hp hl k
+Poincare4D.B7Theorem42Actual.adjustedFamily {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (K : B7Theorem42Actual.Collars Q) :
+  B7BBranch.Theorem42AdjustedChildFamily K.seam (Row4Design.theorem42ChildReembeddings h41 G pin)
+    (B7Theorem42Actual.half Q) ⋯ ⋯
+Poincare4D.B7Parent.exists_zeroRead_mark {Q : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  {B : SmoothStageLead.StageBase Q m} {s : SmoothStageLead.SeamIndex Q m} (C : SmoothStageLead.SeamCollar B s)
+  (a : FiniteKinkPorts.OuterTorus s.count) :
+  ∃ t,
+    ↑t = (FiniteOuterCoordinates.circleCoordinate s.count) a.1 ∧
+      ‖(s.delta / GlobalSelfPlumbing.normalRadius) • ↑a.2‖ ≤ s.delta ∧
+        B7Parent.zeroRead C (t, (s.delta / GlobalSelfPlumbing.normalRadius) • ↑a.2) = s.childMark a
+Poincare4D.B7Exterior.gamma_mem_canonical_range_iff {Q : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  {B : SmoothStageLead.StageBase Q (m + 1)} {s : SmoothStageLead.SeamIndex Q (m + 1)} {h lam : ℝ}
+  (C : SmoothStageLead.SeamCollar B s) (hh : 0 < h) (hhε : h < C.ε) (hp : 0 < lam) (hl : lam < 1) (hs : s.d = 0)
+  {q : ℂ × ℂ} (hq : q ∈ SmoothStageLead.SeamCompression.strip s.delta h) :
+  C.Γ q ∈ range ⇑(B7BBranch.canonical C hh hhε hp hl hs) ↔
+    ‖q.2‖ ≤ SmoothStageLead.SeamCompression.scale h lam q.1.im * s.delta
+Poincare4D.B7Exterior.RetractionTrack {X : Type} [TopologicalSpace X] (A E : Set X) : Type
+Poincare4D.Thm51Rows34.InternalTower.outsideInclusion {Q T : FiniteBranchingPlumbingTower.LevelTree} {m n : ℕ}
+  (I : Thm51Rows34.InternalTower Q m T n) (D : PlacementContractR3.Spines Q m)
+  (h : PlacementContractR3.lowerSpine D 0 ⊆ range ⇑I.into) : C(I.Outside, Thm51Rows34.SpineComplement D 0)
+Poincare4D.Thm51Rows34.InternalTower.Agreement {Q T : FiniteBranchingPlumbingTower.LevelTree} {m n : ℕ}
+  (I : Thm51Rows34.InternalTower Q m T n) (D : PlacementContractR3.Spines Q m) (D' : PlacementContractR3.Spines T n)
+  (j : ℕ) (hm : j ≤ m) (hn : j ≤ n) : Prop
+
+exit=1 killed=None peak_rss_kb=4444912 secs=33 run=001-API

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:68:10: error(lean.unknownIdentifier): Unknown identifier `mul_div_cancel₀'`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:70:15: error(lean.invalidField): Invalid field `isEmbedding_of_injective_compact`: The environment does not contain `Continuous.isEmbedding_of_injective_compact`, so it is not possible to project the field `isEmbedding_of_injective_compact` from an expression
+  hf
+of type
+  Continuous[_, instTopologicalSpaceSubtype] f
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_cutupdate_r16/dev/probe/I3UHalfArcTopology.lean:39:76: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+E : ExchangeGeometry B N
+C : BoundaryCut E
+hOut : ∀ t ∈ Ioo C.a C.d, (E.boundary C.i).upper t ∉ X
+M : HalfExchange B N
+hSide : M.side = (E.presentation.mark C.i).side
+hDisk : M.site.disk = (E.boundary C.i).upper '' Icc C.a C.d
+L : ℝ := C.d - C.a
+hL : 0 < L
+u : ↑unitInterval → ℝ := fun t => C.a + L * ↑t
+f : ↑unitInterval → ↑(W U) := (E.boundary C.i).upper ∘ u
+hu : ∀ (t : ↑unitInterval), u t ∈ Icc C.a C.d
+hf : Continuous[_, instTopologicalSpaceSubtype] f
+huI : Injective u
+hfI : Injective f
+hRange : range f = M.site.disk
+⊢ M.mode = Mode.attach ∧ Nonempty (HalfArcAttachment X M.site.disk M.side)
+
+exit=1 killed=None peak_rss_kb=4365632 secs=53 run=077-I3UHalfArcTopology

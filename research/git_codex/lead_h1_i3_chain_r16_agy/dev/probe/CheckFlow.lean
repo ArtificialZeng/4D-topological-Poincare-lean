@@ -1,0 +1,9 @@
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import H1I3OriginalMarkedNormalField
+
+#check @DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_compactSupport
+#check @DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_compactSupport
+#check @DifferentialGeometry.Analysis.ODE.curveAt_add
+#check @DifferentialGeometry.Analysis.ODE.curveAt_injective
+#check @DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_eq_zero
+#check @DifferentialGeometry.Analysis.ODE.contMDiff_curveAt

@@ -1,0 +1,35 @@
+import H1I3DiskSource
+open Set Function Metric
+open scoped ContinuousMap
+open Poincare4D.H1.Handle.I3DiskSource
+#check ContinuousOn.union_of_isClosed
+#check ContinuousOn.congr
+#check continuousOn_iff_continuous_restrict
+#check ContinuousOn.codRestrict
+#check ContinuousOn.subtype_mk
+#check continuous_subtype_val
+#check isClosed_le
+#check ContinuousOn.div
+#check ContinuousOn.smul
+#check ContinuousOn.mono
+#check Path.mk
+#check Path.cast
+#check Path.Homotopy.mk
+#check Path.Homotopy.hcomp
+#check Path.Homotopy.trans
+#check Path.Homotopy.trans_apply
+#check Path.Homotopy.hcomp_apply
+#check Path.Homotopy.map
+#check Path.Homotopic.hcomp
+#check Path.Homotopic.Quotient.eq
+#check Path.Homotopic.Quotient.trans
+#check Path.Homotopic.Quotient.symm
+#check Path.Homotopic.Quotient.transAssoc
+#check Path.Homotopic.Quotient.trans_assoc
+#check Path.Homotopic.Quotient.symm_trans
+#check Path.Homotopic.transAssoc
+#check Path.Homotopy.transAssoc
+#check Path.trans_apply
+#check Path.extend_apply
+#check diskQuotient_eq_iff
+#check Poincare4D.Section10Skeleton.inc

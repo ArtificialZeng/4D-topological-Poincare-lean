@@ -1,0 +1,19 @@
+Poincare4D.H1.Handle.H1F.exists_anchored_original_countable_morse_decomposition {M : Type} [TopologicalSpace M]
+  [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M) :
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R', Poincare4D.H1.Handle.H1F.InitialExhaustionMeetsSides R' ∧ Poincare4D.H1.Handle.stagesMeetFrontier R'
+Poincare4D.H1.Handle.H1I2.i2GeometryW_holds {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  Poincare4D.H1.Handle.i2GeometryW R
+Poincare4D.H1.h1Target_of_leaves {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (h : ∀ k < 5, Poincare4D.H1.improveTarget R k) (hN : Poincare4D.H1.neatLevelTarget U) : Poincare4D.H1.H1Target R
+Poincare4D.H1.neatLevelTarget_holds {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  (U : TopologicalSpace.Opens P) : Poincare4D.H1.neatLevelTarget U
+
+exit=0 killed=None peak_rss_kb=4269120 secs=57 run=001-H1FCImports

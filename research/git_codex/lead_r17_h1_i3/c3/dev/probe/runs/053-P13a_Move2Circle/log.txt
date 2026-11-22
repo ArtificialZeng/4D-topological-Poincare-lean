@@ -1,0 +1,464 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:70:96: error: Function expected at
+  r.core_done 0
+but this term has type
+  CoreDone M.mode M.site.disk r.tail
+
+Note: Expected a function because this term is being applied to the argument
+  hMD
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:71:108: error: invalid 'by' tactic, expected type has not been provided
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:73:8: error: Type mismatch: After simplification, term
+  ⟨hInR, hNotX⟩
+ has type
+  f (F ↑q) ∈ r.tail ∧ f (F ↑q) ∉ interior X
+but is expected to have type
+  f (F ↑q) ∈ r.tail \ interior X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:74:98: error: invalid 'by' tactic, expected type has not been provided
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:78:8: error: Type mismatch: After simplification, term
+  ⟨hInX, hNotR⟩
+ has type
+  f (F ↑q) ∈ X ∧ f (F ↑q) ∉ interior r.tail
+but is expected to have type
+  f (F ↑q) ∈ X \ interior r.tail
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:84:8: error: Type mismatch: After simplification, term
+  ⟨hInR, hFrX.right⟩
+ has type
+  f (F ↑q) ∈ r.tail ∧ f (F ↑q) ∉ interior X
+but is expected to have type
+  f (F ↑q) ∈ r.tail \ interior X
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:87:8: error: Type mismatch: After simplification, term
+  ⟨IsClosed.frontier_subset (neat_isClosed N) hFrX, hNotR⟩
+ has type
+  f (F ↑q) ∈ X ∧ f (F ↑q) ∉ interior r.tail
+but is expected to have type
+  f (F ↑q) ∈ X \ interior r.tail
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:156:32: error: Application type mismatch: The argument
+  Continuous.comp (ContinuousMap.continuous G0.germ.frontierRead) (Homeomorph.continuous collarCircleToSphere.symm)
+has type
+  Continuous[_, instTopologicalSpaceSubtype] (⇑G0.germ.frontierRead ∘ ⇑collarCircleToSphere.symm)
+but is expected to have type
+  Continuous[_, instTopologicalSpaceSubtype] fun q => G.read ↑((AddCircle.equivIco 1 0) (circleRadialPhase ↑q))
+in the application
+  Continuous.comp continuous_subtype_val
+    (Continuous.comp (ContinuousMap.continuous G0.germ.frontierRead) (Homeomorph.continuous collarCircleToSphere.symm))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:199:32: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hFX : frontier X ⊆ B
+C : BoundaryCutR2 S.geometry
+M : HalfExchange B N
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFD : ⇑F '' cutDisk = C.carrier
+c : Disk 2
+R : ℝ
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+f : Disk 2 → ↑(W U) := (S.geometry.disk C.i).read
+ρ : C(↑(coreSideClosed X M.mode), ↑(coreSideClosed r.tail M.mode))
+H_tr : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hTr0 : ∀ (x : ↑(trace M.mode X r.tail)), H_tr (0, x) = x
+hTr1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H_tr (1, x)) ∈ frontier r.tail
+hρTr : ∀ (x : ↑(trace M.mode X r.tail)), ↑(ρ ⟨↑x, ⋯⟩) = ↑(H_tr (1, x))
+hρB : ∀ (x : ↑(coreSideClosed X M.mode)), ↑x ∈ B → ↑(ρ x) ∈ B
+hTrB : ∀ (p : ↑unitInterval × ↑(trace M.mode X r.tail)), ↑(H_tr p) ∈ B
+hCarrSide :
+  (M.mode = Mode.subtract →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ X ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ interior X) ∧
+    (M.mode = Mode.attach →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ (interior X)ᶜ ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ Xᶜ)
+hMode : M.mode = Mode.attach ∨ M.mode = Mode.subtract
+hCarrInCore : ∀ z ∈ cutDisk, f (F z) ∈ coreSideClosed X M.mode
+hCircInTrace : ∀ (q : ↑CollarSphere), f (F ↑q) ∈ trace M.mode X r.tail
+bCirc : C(↑CollarSphere, ↑(trace M.mode X r.tail)) := { toFun := fun q => ⟨f (F ↑q), ⋯⟩, continuous_toFun := ⋯ }
+γ₀ : C(CollarCircle, ↑(frontier r.tail)) :=
+  { toFun := fun q => ⟨↑(H_tr (1, bCirc (collarCircleToSphere q))), ⋯⟩, continuous_toFun := ⋯ }
+γ₁ : C(CollarCircle, ↑(frontier r.tail))
+H_push : γ₀.Homotopy γ₁
+hPushB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_push p) ∈ B
+hγ₁Int : ∀ (a : CollarCircle), ↑(γ₁ a) ∈ interiorStratum U
+hγ₁Comp : IsCompact (range fun q => ↑(γ₁ q))
+hγ₁Sub : (range fun q => ↑(γ₁ q)) ⊆ B ∩ interiorStratum U
+x✝¹ : LocallyCompactSpace P := ChartedSpace.locallyCompactSpace Euclidean4 P
+x✝ : LocallyCompactSpace ↑(W U) := IsOpen.locallyCompactSpace (Opens.isOpen (CappedBoundary.cappedOpen U))
+O_box : Set ↑(W U)
+hOBox : IsOpen[instTopologicalSpaceSubtype] O_box
+hγ₁O : (range fun q => ↑(γ₁ q)) ⊆ O_box
+hClBoxSub : closure[instTopologicalSpaceSubtype] O_box ⊆ B ∩ interiorStratum U
+hClBoxComp : IsCompact (closure[instTopologicalSpaceSubtype] O_box)
+k : ℕ
+others : Fin k → ℝ → ↥(I5CollarInterior U)
+hOthersS : ∀ (r : Fin k), ContMDiff 𝓘(ℝ, ℝ) i5CollarInteriorModel ∞ (others r)
+hOthersP : ∀ (r : Fin k), Periodic (others r) 1
+hOthersCov :
+  ((⋃ j, (S.geometry.disk ↑j).read '' diskFrontierPreimage N (S.geometry.disk ↑j).read) ∪
+        (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)) ∩
+      closure[instTopologicalSpaceSubtype] O_box ⊆
+    ⋃ r, Subtype.val '' range (others r)
+G0 : I5PeriodicEmbeddedRead r.neat O_box
+hG0Disj : ∀ (j : Fin k), Disjoint (range G0.read) (range (others j))
+H_sm : γ₁.Homotopy G0.germ.frontierRead
+hSmO : ∀ (z : ↑unitInterval × CollarCircle), ↑(H_sm z) ∈ O_box
+G : I5PeriodicEmbeddedRead r.neat B :=
+  { read := G0.read, smooth := ⋯, period := ⋯, level := ⋯, band := ⋯, embedded := ⋯ }
+hGRangeIn : range (Subtype.val ∘ G.read) ⊆ frontier r.tail ∩ closure[instTopologicalSpaceSubtype] O_box
+hGMissObs : ∀ x ∈ range (Subtype.val ∘ G.read), x ∉ ⋃ r, Subtype.val '' range (others r)
+hDisjOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk j).read '' cutDisk)
+hDisjSelf : Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R))
+H_front : γ₀.Homotopy G0.germ.frontierRead := H_push.trans H_sm
+hHfrontB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_front p) ∈ B
+hFrInTr : frontier r.tail ⊆ trace M.mode X r.tail
+gTr : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => f (F ↑q), continuous_toFun := ⋯ }
+gMid : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => ↑(H_tr (1, bCirc q)), continuous_toFun := ⋯ }
+gEnd : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => G.germ.read ↑q, continuous_toFun := ⋯ }
+H1 : gTr.Homotopy gMid :=
+  { toFun := fun p => ↑(H_tr (p.1, bCirc p.2)), continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H2 : gMid.Homotopy gEnd :=
+  { toFun := fun p => ↑(H_front (p.1, collarCircleToSphere.symm p.2)), continuous_toFun := ⋯, map_zero_left := ⋯,
+    map_one_left := ⋯ }
+H_toG : gTr.Homotopy gEnd := H1.trans H2
+hHtoGMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_toG p ∈ trace M.mode X r.tail ∩ B
+p₀ : ↑(W U) := ↑(ρ ⟨f (F 0), ⋯⟩)
+q : ↑CollarSphere
+h1 : (1 - ↑0) • ↑q = ↑q
+⊢ ↑(ρ ⟨f (F ((1 - ↑0) • ↑q)), ⋯⟩) = gMid q
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:206:31: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hFX : frontier X ⊆ B
+C : BoundaryCutR2 S.geometry
+M : HalfExchange B N
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFD : ⇑F '' cutDisk = C.carrier
+c : Disk 2
+R : ℝ
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+f : Disk 2 → ↑(W U) := (S.geometry.disk C.i).read
+ρ : C(↑(coreSideClosed X M.mode), ↑(coreSideClosed r.tail M.mode))
+H_tr : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hTr0 : ∀ (x : ↑(trace M.mode X r.tail)), H_tr (0, x) = x
+hTr1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H_tr (1, x)) ∈ frontier r.tail
+hρTr : ∀ (x : ↑(trace M.mode X r.tail)), ↑(ρ ⟨↑x, ⋯⟩) = ↑(H_tr (1, x))
+hρB : ∀ (x : ↑(coreSideClosed X M.mode)), ↑x ∈ B → ↑(ρ x) ∈ B
+hTrB : ∀ (p : ↑unitInterval × ↑(trace M.mode X r.tail)), ↑(H_tr p) ∈ B
+hCarrSide :
+  (M.mode = Mode.subtract →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ X ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ interior X) ∧
+    (M.mode = Mode.attach →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ (interior X)ᶜ ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ Xᶜ)
+hMode : M.mode = Mode.attach ∨ M.mode = Mode.subtract
+hCarrInCore : ∀ z ∈ cutDisk, f (F z) ∈ coreSideClosed X M.mode
+hCircInTrace : ∀ (q : ↑CollarSphere), f (F ↑q) ∈ trace M.mode X r.tail
+bCirc : C(↑CollarSphere, ↑(trace M.mode X r.tail)) := { toFun := fun q => ⟨f (F ↑q), ⋯⟩, continuous_toFun := ⋯ }
+γ₀ : C(CollarCircle, ↑(frontier r.tail)) :=
+  { toFun := fun q => ⟨↑(H_tr (1, bCirc (collarCircleToSphere q))), ⋯⟩, continuous_toFun := ⋯ }
+γ₁ : C(CollarCircle, ↑(frontier r.tail))
+H_push : γ₀.Homotopy γ₁
+hPushB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_push p) ∈ B
+hγ₁Int : ∀ (a : CollarCircle), ↑(γ₁ a) ∈ interiorStratum U
+hγ₁Comp : IsCompact (range fun q => ↑(γ₁ q))
+hγ₁Sub : (range fun q => ↑(γ₁ q)) ⊆ B ∩ interiorStratum U
+x✝¹ : LocallyCompactSpace P := ChartedSpace.locallyCompactSpace Euclidean4 P
+x✝ : LocallyCompactSpace ↑(W U) := IsOpen.locallyCompactSpace (Opens.isOpen (CappedBoundary.cappedOpen U))
+O_box : Set ↑(W U)
+hOBox : IsOpen[instTopologicalSpaceSubtype] O_box
+hγ₁O : (range fun q => ↑(γ₁ q)) ⊆ O_box
+hClBoxSub : closure[instTopologicalSpaceSubtype] O_box ⊆ B ∩ interiorStratum U
+hClBoxComp : IsCompact (closure[instTopologicalSpaceSubtype] O_box)
+k : ℕ
+others : Fin k → ℝ → ↥(I5CollarInterior U)
+hOthersS : ∀ (r : Fin k), ContMDiff 𝓘(ℝ, ℝ) i5CollarInteriorModel ∞ (others r)
+hOthersP : ∀ (r : Fin k), Periodic (others r) 1
+hOthersCov :
+  ((⋃ j, (S.geometry.disk ↑j).read '' diskFrontierPreimage N (S.geometry.disk ↑j).read) ∪
+        (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)) ∩
+      closure[instTopologicalSpaceSubtype] O_box ⊆
+    ⋃ r, Subtype.val '' range (others r)
+G0 : I5PeriodicEmbeddedRead r.neat O_box
+hG0Disj : ∀ (j : Fin k), Disjoint (range G0.read) (range (others j))
+H_sm : γ₁.Homotopy G0.germ.frontierRead
+hSmO : ∀ (z : ↑unitInterval × CollarCircle), ↑(H_sm z) ∈ O_box
+G : I5PeriodicEmbeddedRead r.neat B :=
+  { read := G0.read, smooth := ⋯, period := ⋯, level := ⋯, band := ⋯, embedded := ⋯ }
+hGRangeIn : range (Subtype.val ∘ G.read) ⊆ frontier r.tail ∩ closure[instTopologicalSpaceSubtype] O_box
+hGMissObs : ∀ x ∈ range (Subtype.val ∘ G.read), x ∉ ⋃ r, Subtype.val '' range (others r)
+hDisjOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk j).read '' cutDisk)
+hDisjSelf : Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R))
+H_front : γ₀.Homotopy G0.germ.frontierRead := H_push.trans H_sm
+hHfrontB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_front p) ∈ B
+hFrInTr : frontier r.tail ⊆ trace M.mode X r.tail
+gTr : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => f (F ↑q), continuous_toFun := ⋯ }
+gMid : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => ↑(H_tr (1, bCirc q)), continuous_toFun := ⋯ }
+gEnd : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => G.germ.read ↑q, continuous_toFun := ⋯ }
+H1 : gTr.Homotopy gMid :=
+  { toFun := fun p => ↑(H_tr (p.1, bCirc p.2)), continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H2 : gMid.Homotopy gEnd :=
+  { toFun := fun p => ↑(H_front (p.1, collarCircleToSphere.symm p.2)), continuous_toFun := ⋯, map_zero_left := ⋯,
+    map_one_left := ⋯ }
+H_toG : gTr.Homotopy gEnd := H1.trans H2
+hHtoGMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_toG p ∈ trace M.mode X r.tail ∩ B
+p₀ : ↑(W U) := ↑(ρ ⟨f (F 0), ⋯⟩)
+q : ↑CollarSphere
+h1 : (1 - ↑1) • ↑q = 0
+⊢ ↑(ρ ⟨f (F ((1 - ↑1) • ↑q)), ⋯⟩) = (ContinuousMap.const ↑CollarSphere ↑(ρ ⟨f (F 0), ⋯⟩)) q
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/dev/probe/P13a_Move2Circle.lean:218:64: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hFX : frontier X ⊆ B
+C : BoundaryCutR2 S.geometry
+M : HalfExchange B N
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFD : ⇑F '' cutDisk = C.carrier
+c : Disk 2
+R : ℝ
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+f : Disk 2 → ↑(W U) := (S.geometry.disk C.i).read
+ρ : C(↑(coreSideClosed X M.mode), ↑(coreSideClosed r.tail M.mode))
+H_tr : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hTr0 : ∀ (x : ↑(trace M.mode X r.tail)), H_tr (0, x) = x
+hTr1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H_tr (1, x)) ∈ frontier r.tail
+hρTr : ∀ (x : ↑(trace M.mode X r.tail)), ↑(ρ ⟨↑x, ⋯⟩) = ↑(H_tr (1, x))
+hρB : ∀ (x : ↑(coreSideClosed X M.mode)), ↑x ∈ B → ↑(ρ x) ∈ B
+hTrB : ∀ (p : ↑unitInterval × ↑(trace M.mode X r.tail)), ↑(H_tr p) ∈ B
+hCarrSide :
+  (M.mode = Mode.subtract →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ X ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ interior X) ∧
+    (M.mode = Mode.attach →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ (interior X)ᶜ ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ Xᶜ)
+hMode : M.mode = Mode.attach ∨ M.mode = Mode.subtract
+hCarrInCore : ∀ z ∈ cutDisk, f (F z) ∈ coreSideClosed X M.mode
+hCircInTrace : ∀ (q : ↑CollarSphere), f (F ↑q) ∈ trace M.mode X r.tail
+bCirc : C(↑CollarSphere, ↑(trace M.mode X r.tail)) := { toFun := fun q => ⟨f (F ↑q), ⋯⟩, continuous_toFun := ⋯ }
+γ₀ : C(CollarCircle, ↑(frontier r.tail)) :=
+  { toFun := fun q => ⟨↑(H_tr (1, bCirc (collarCircleToSphere q))), ⋯⟩, continuous_toFun := ⋯ }
+γ₁ : C(CollarCircle, ↑(frontier r.tail))
+H_push : γ₀.Homotopy γ₁
+hPushB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_push p) ∈ B
+hγ₁Int : ∀ (a : CollarCircle), ↑(γ₁ a) ∈ interiorStratum U
+hγ₁Comp : IsCompact (range fun q => ↑(γ₁ q))
+hγ₁Sub : (range fun q => ↑(γ₁ q)) ⊆ B ∩ interiorStratum U
+x✝¹ : LocallyCompactSpace P := ChartedSpace.locallyCompactSpace Euclidean4 P
+x✝ : LocallyCompactSpace ↑(W U) := IsOpen.locallyCompactSpace (Opens.isOpen (CappedBoundary.cappedOpen U))
+O_box : Set ↑(W U)
+hOBox : IsOpen[instTopologicalSpaceSubtype] O_box
+hγ₁O : (range fun q => ↑(γ₁ q)) ⊆ O_box
+hClBoxSub : closure[instTopologicalSpaceSubtype] O_box ⊆ B ∩ interiorStratum U
+hClBoxComp : IsCompact (closure[instTopologicalSpaceSubtype] O_box)
+k : ℕ
+others : Fin k → ℝ → ↥(I5CollarInterior U)
+hOthersS : ∀ (r : Fin k), ContMDiff 𝓘(ℝ, ℝ) i5CollarInteriorModel ∞ (others r)
+hOthersP : ∀ (r : Fin k), Periodic (others r) 1
+hOthersCov :
+  ((⋃ j, (S.geometry.disk ↑j).read '' diskFrontierPreimage N (S.geometry.disk ↑j).read) ∪
+        (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)) ∩
+      closure[instTopologicalSpaceSubtype] O_box ⊆
+    ⋃ r, Subtype.val '' range (others r)
+G0 : I5PeriodicEmbeddedRead r.neat O_box
+hG0Disj : ∀ (j : Fin k), Disjoint (range G0.read) (range (others j))
+H_sm : γ₁.Homotopy G0.germ.frontierRead
+hSmO : ∀ (z : ↑unitInterval × CollarCircle), ↑(H_sm z) ∈ O_box
+G : I5PeriodicEmbeddedRead r.neat B :=
+  { read := G0.read, smooth := ⋯, period := ⋯, level := ⋯, band := ⋯, embedded := ⋯ }
+hGRangeIn : range (Subtype.val ∘ G.read) ⊆ frontier r.tail ∩ closure[instTopologicalSpaceSubtype] O_box
+hGMissObs : ∀ x ∈ range (Subtype.val ∘ G.read), x ∉ ⋃ r, Subtype.val '' range (others r)
+hDisjOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk j).read '' cutDisk)
+hDisjSelf : Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R))
+H_front : γ₀.Homotopy G0.germ.frontierRead := H_push.trans H_sm
+hHfrontB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_front p) ∈ B
+hFrInTr : frontier r.tail ⊆ trace M.mode X r.tail
+gTr : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => f (F ↑q), continuous_toFun := ⋯ }
+gMid : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => ↑(H_tr (1, bCirc q)), continuous_toFun := ⋯ }
+gEnd : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => G.germ.read ↑q, continuous_toFun := ⋯ }
+H1 : gTr.Homotopy gMid :=
+  { toFun := fun p => ↑(H_tr (p.1, bCirc p.2)), continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H2 : gMid.Homotopy gEnd :=
+  { toFun := fun p => ↑(H_front (p.1, collarCircleToSphere.symm p.2)), continuous_toFun := ⋯, map_zero_left := ⋯,
+    map_one_left := ⋯ }
+H_toG : gTr.Homotopy gEnd := H1.trans H2
+hHtoGMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_toG p ∈ trace M.mode X r.tail ∩ B
+p₀ : ↑(W U) := ↑(ρ ⟨f (F 0), ⋯⟩)
+Hrad : gMid.Homotopy (ContinuousMap.const (↑CollarSphere) p₀) :=
+  {
+    toFun := fun p =>
+      let z := (1 - ↑p.1) • ↑p.2;
+      have hz := ⋯;
+      ↑(ρ ⟨f (F z), ⋯⟩),
+    continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H_null : gEnd.Homotopy (ContinuousMap.const (↑CollarSphere) p₀) := H2.symm.trans Hrad
+p : ↑unitInterval × ↑CollarSphere
+h✝ : ¬↑p.1 ≤ 1 / 2
+⊢ ↑(⟨2 * ↑p.1 - 1, ⋯⟩, p.2).2 ∈ sphere 0 1
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+n : ℕ
+S : ExchangeState B n N
+hB : IsOpen[instTopologicalSpaceSubtype] B
+hFX : frontier X ⊆ B
+C : BoundaryCutR2 S.geometry
+M : HalfExchange B N
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hClB : closure[instTopologicalSpaceSubtype] M.window ⊆ B
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+F : Disk 2 ≃ₜ Disk 2
+hFC : ⇑F '' cutCircle = range C.edge ∪ range ⇑C.curved
+hFD : ⇑F '' cutDisk = C.carrier
+c : Disk 2
+R : ℝ
+hSurvFr :
+  (S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R) ∩ frontier r.tail =
+    (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)
+f : Disk 2 → ↑(W U) := (S.geometry.disk C.i).read
+ρ : C(↑(coreSideClosed X M.mode), ↑(coreSideClosed r.tail M.mode))
+H_tr : C(↑unitInterval × ↑(trace M.mode X r.tail), ↑(trace M.mode X r.tail))
+hTr0 : ∀ (x : ↑(trace M.mode X r.tail)), H_tr (0, x) = x
+hTr1 : ∀ (x : ↑(trace M.mode X r.tail)), ↑(H_tr (1, x)) ∈ frontier r.tail
+hρTr : ∀ (x : ↑(trace M.mode X r.tail)), ↑(ρ ⟨↑x, ⋯⟩) = ↑(H_tr (1, x))
+hρB : ∀ (x : ↑(coreSideClosed X M.mode)), ↑x ∈ B → ↑(ρ x) ∈ B
+hTrB : ∀ (p : ↑unitInterval × ↑(trace M.mode X r.tail)), ↑(H_tr p) ∈ B
+hCarrSide :
+  (M.mode = Mode.subtract →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ X ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ interior X) ∧
+    (M.mode = Mode.attach →
+      (S.geometry.disk C.i).read '' C.carrier ⊆ (interior X)ᶜ ∧
+        (S.geometry.disk C.i).read '' inside (range C.edge ∪ range ⇑C.curved) ⊆ Xᶜ)
+hMode : M.mode = Mode.attach ∨ M.mode = Mode.subtract
+hCarrInCore : ∀ z ∈ cutDisk, f (F z) ∈ coreSideClosed X M.mode
+hCircInTrace : ∀ (q : ↑CollarSphere), f (F ↑q) ∈ trace M.mode X r.tail
+bCirc : C(↑CollarSphere, ↑(trace M.mode X r.tail)) := { toFun := fun q => ⟨f (F ↑q), ⋯⟩, continuous_toFun := ⋯ }
+γ₀ : C(CollarCircle, ↑(frontier r.tail)) :=
+  { toFun := fun q => ⟨↑(H_tr (1, bCirc (collarCircleToSphere q))), ⋯⟩, continuous_toFun := ⋯ }
+γ₁ : C(CollarCircle, ↑(frontier r.tail))
+H_push : γ₀.Homotopy γ₁
+hPushB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_push p) ∈ B
+hγ₁Int : ∀ (a : CollarCircle), ↑(γ₁ a) ∈ interiorStratum U
+hγ₁Comp : IsCompact (range fun q => ↑(γ₁ q))
+hγ₁Sub : (range fun q => ↑(γ₁ q)) ⊆ B ∩ interiorStratum U
+x✝¹ : LocallyCompactSpace P := ChartedSpace.locallyCompactSpace Euclidean4 P
+x✝ : LocallyCompactSpace ↑(W U) := IsOpen.locallyCompactSpace (Opens.isOpen (CappedBoundary.cappedOpen U))
+O_box : Set ↑(W U)
+hOBox : IsOpen[instTopologicalSpaceSubtype] O_box
+hγ₁O : (range fun q => ↑(γ₁ q)) ⊆ O_box
+hClBoxSub : closure[instTopologicalSpaceSubtype] O_box ⊆ B ∩ interiorStratum U
+hClBoxComp : IsCompact (closure[instTopologicalSpaceSubtype] O_box)
+k : ℕ
+others : Fin k → ℝ → ↥(I5CollarInterior U)
+hOthersS : ∀ (r : Fin k), ContMDiff 𝓘(ℝ, ℝ) i5CollarInteriorModel ∞ (others r)
+hOthersP : ∀ (r : Fin k), Periodic (others r) 1
+hOthersCov :
+  ((⋃ j, (S.geometry.disk ↑j).read '' diskFrontierPreimage N (S.geometry.disk ↑j).read) ∪
+        (S.geometry.disk C.i).read '' (diskFrontierPreimage N (S.geometry.disk C.i).read \ range ⇑C.curved)) ∩
+      closure[instTopologicalSpaceSubtype] O_box ⊆
+    ⋃ r, Subtype.val '' range (others r)
+G0 : I5PeriodicEmbeddedRead r.neat O_box
+hG0Disj : ∀ (j : Fin k), Disjoint (range G0.read) (range (others j))
+H_sm : γ₁.Homotopy G0.germ.frontierRead
+hSmO : ∀ (z : ↑unitInterval × CollarCircle), ↑(H_sm z) ∈ O_box
+G : I5PeriodicEmbeddedRead r.neat B :=
+  { read := G0.read, smooth := ⋯, period := ⋯, level := ⋯, band := ⋯, embedded := ⋯ }
+hGRangeIn : range (Subtype.val ∘ G.read) ⊆ frontier r.tail ∩ closure[instTopologicalSpaceSubtype] O_box
+hGMissObs : ∀ x ∈ range (Subtype.val ∘ G.read), x ∉ ⋃ r, Subtype.val '' range (others r)
+hDisjOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk j).read '' cutDisk)
+hDisjSelf : Disjoint (range (Subtype.val ∘ G.read)) ((S.geometry.disk C.i).read '' (cutDisk \ ⇑F '' ball c R))
+H_front : γ₀.Homotopy G0.germ.frontierRead := H_push.trans H_sm
+hHfrontB : ∀ (p : ↑unitInterval × CollarCircle), ↑(H_front p) ∈ B
+hFrInTr : frontier r.tail ⊆ trace M.mode X r.tail
+gTr : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => f (F ↑q), continuous_toFun := ⋯ }
+gMid : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => ↑(H_tr (1, bCirc q)), continuous_toFun := ⋯ }
+gEnd : C(↑CollarSphere, ↑(W U)) := { toFun := fun q => G.germ.read ↑q, continuous_toFun := ⋯ }
+H1 : gTr.Homotopy gMid :=
+  { toFun := fun p => ↑(H_tr (p.1, bCirc p.2)), continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H2 : gMid.Homotopy gEnd :=
+  { toFun := fun p => ↑(H_front (p.1, collarCircleToSphere.symm p.2)), continuous_toFun := ⋯, map_zero_left := ⋯,
+    map_one_left := ⋯ }
+H_toG : gTr.Homotopy gEnd := H1.trans H2
+hHtoGMem : ∀ (p : ↑unitInterval × ↑CollarSphere), H_toG p ∈ trace M.mode X r.tail ∩ B
+p₀ : ↑(W U) := ↑(ρ ⟨f (F 0), ⋯⟩)
+Hrad : gMid.Homotopy (ContinuousMap.const (↑CollarSphere) p₀) :=
+  {
+    toFun := fun p =>
+      let z := (1 - ↑p.1) • ↑p.2;
+      have hz := ⋯;
+      ↑(ρ ⟨f (F z), ⋯⟩),
+    continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+H_null : gEnd.Homotopy (ContinuousMap.const (↑CollarSphere) p₀) := H2.symm.trans Hrad
+p : ↑unitInterval × ↑CollarSphere
+h✝ : ¬↑p.1 ≤ 1 / 2
+⊢ ↑(⟨2 * ↑p.1 - 1, ⋯⟩, p.2).1 ≤ 1
+
+exit=1 killed=None peak_rss_kb=4455904 secs=30 run=053-P13a_Move2Circle

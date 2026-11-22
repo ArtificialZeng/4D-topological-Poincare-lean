@@ -1,0 +1,578 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:90:4: error: unsolved goals
+case inl.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : p ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f p
+hy : ‖y‖ < low.r₀
+⊢ p ∈ Z.carrier
+
+case inl.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : p ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f p
+hy : ‖y‖ < low.r₀
+⊢ IsCriticalPointAt nativeModel T.f p
+
+case inl.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : p ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f p
+hy : ‖y‖ < (chart p hx hc).r₀
+⊢ p ∈ Z.carrier
+
+case inl.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : p ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f p
+hy : ‖y‖ < (chart p hx hc).r₀
+⊢ IsCriticalPointAt nativeModel T.f p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:94:4: error: unsolved goals
+case inr.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : q ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f q
+hy : ‖y‖ < high.r₀
+⊢ q ∈ Z.carrier
+
+case inr.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : q ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f q
+hy : ‖y‖ < high.r₀
+⊢ IsCriticalPointAt nativeModel T.f q
+
+case inr.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : q ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f q
+hy : ‖y‖ < (chart q hx hc).r₀
+⊢ q ∈ Z.carrier
+
+case inr.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+y : E5
+hx : q ∈ Z.carrier
+hc : IsCriticalPointAt nativeModel T.f q
+hy : ‖y‖ < (chart q hx hc).r₀
+⊢ IsCriticalPointAt nativeModel T.f q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:108:4: error: unsolved goals
+case inl.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+hModel :
+  ∀ (x : ↑(W U)) (hx : x ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f x) (y : E5),
+    ‖y‖ < (chart x hx hc).r₀ →
+      (mfderiv% ↑(chart x hx hc).χ.symm (↑(chart x hx hc).χ y)) (T.V (↑(chart x hx hc).χ y)) =
+        ModelField.modelField (chart x hx hc).k (chart x hx hc).r₀ y
+T' : MorseState D :=
+  { f := T.f, smooth := ⋯, fixed := ⋯, range := ⋯, critical := ⋯, nondegenerate := ⋯, critical_interior := ⋯,
+    support := ⋯, V := T.V, V_smooth := ⋯, V_fixed := ⋯, negative := ⋯, chart := chart, model := hModel,
+    joint_support := ⋯ }
+x : ↑(W U)
+hx : x ∈ oldMorseChartRegions T'
+hz' : p ∈ Crit T
+hz : x ∈ ↑(chart p ⋯ ⋯).χ '' {y | morseNorm 5 y ≤ (chart p ⋯ ⋯).R} ∪ ↑(chart p ⋯ ⋯).χ '' closedBall 0 (chart p ⋯ ⋯).r₀
+⊢ p ∈ Z.carrier
+
+case inl.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+hModel :
+  ∀ (x : ↑(W U)) (hx : x ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f x) (y : E5),
+    ‖y‖ < (chart x hx hc).r₀ →
+      (mfderiv% ↑(chart x hx hc).χ.symm (↑(chart x hx hc).χ y)) (T.V (↑(chart x hx hc).χ y)) =
+        ModelField.modelField (chart x hx hc).k (chart x hx hc).r₀ y
+T' : MorseState D :=
+  { f := T.f, smooth := ⋯, fixed := ⋯, range := ⋯, critical := ⋯, nondegenerate := ⋯, critical_interior := ⋯,
+    support := ⋯, V := T.V, V_smooth := ⋯, V_fixed := ⋯, negative := ⋯, chart := chart, model := hModel,
+    joint_support := ⋯ }
+x : ↑(W U)
+hx : x ∈ oldMorseChartRegions T'
+hz' : p ∈ Crit T
+hz : x ∈ ↑(chart p ⋯ ⋯).χ '' {y | morseNorm 5 y ≤ (chart p ⋯ ⋯).R} ∪ ↑(chart p ⋯ ⋯).χ '' closedBall 0 (chart p ⋯ ⋯).r₀
+⊢ IsCriticalPointAt nativeModel T.f p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/r3/native/dev/probe/H2FBirthLocalityR3.lean:111:4: error: unsolved goals
+case inr.hx
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+hModel :
+  ∀ (x : ↑(W U)) (hx : x ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f x) (y : E5),
+    ‖y‖ < (chart x hx hc).r₀ →
+      (mfderiv% ↑(chart x hx hc).χ.symm (↑(chart x hx hc).χ y)) (T.V (↑(chart x hx hc).χ y)) =
+        ModelField.modelField (chart x hx hc).k (chart x hx hc).r₀ y
+T' : MorseState D :=
+  { f := T.f, smooth := ⋯, fixed := ⋯, range := ⋯, critical := ⋯, nondegenerate := ⋯, critical_interior := ⋯,
+    support := ⋯, V := T.V, V_smooth := ⋯, V_fixed := ⋯, negative := ⋯, chart := chart, model := hModel,
+    joint_support := ⋯ }
+x : ↑(W U)
+hx : x ∈ oldMorseChartRegions T'
+hz' : q ∈ Crit T
+hz : x ∈ ↑(chart q ⋯ ⋯).χ '' {y | morseNorm 5 y ≤ (chart q ⋯ ⋯).R} ∪ ↑(chart q ⋯ ⋯).χ '' closedBall 0 (chart q ⋯ ⋯).r₀
+⊢ q ∈ Z.carrier
+
+case inr.hc
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞
+a h₀ b : ℝ
+hEmpty : Crit S = ∅
+B : NativeBirthHeight S e a h₀ b
+hclear : Disjoint (↑e.toPartialEquiv '' B.localBirth.K) (oldMorseChartRegions S)
+F : NativeBirthField B (↑e.toPartialEquiv '' ball 0 B.δ \ oldMorseChartRegions S)
+T : MorseState D
+hf : T.f = B.f
+hV : T.V = F.V
+right✝ : Changes S T
+p : ↑(W U) := ↑e.toPartialEquiv (axis B.localBirth.r)
+q : ↑(W U) := ↑e.toPartialEquiv (axis (-B.localBirth.r))
+hcrit : Crit T = {p, q}
+hcases : ∀ x ∈ Z.carrier, IsCriticalPointAt nativeModel T.f x → x = p ∨ x = q
+low : MorseNormalChart fiveModel T.f p := ⋯ ▸ F.low
+high : MorseNormalChart fiveModel T.f q := ⋯ ▸ F.high
+chart : (x : ↑(W U)) → x ∈ Z.carrier → IsCriticalPointAt nativeModel T.f x → MorseNormalChart fiveModel T.f x :=
+  fun x hx hc => if hp : x = p then ⋯ ▸ low else ⋯ ▸ high
+hlow :
+  have d := ⋯ ▸ F.low;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hhigh :
+  have d := ⋯ ▸ F.high;
+  (∀ (y : E5), ‖y‖ < d.r₀ → (mfderiv% ↑d.χ.symm (↑d.χ y)) (F.V (↑d.χ y)) = ModelField.modelField d.k d.r₀ y) ∧
+    ↑d.χ '' ball 0 d.R' ⊆ F.K
+hqp : q ≠ p
+chart_low : ∀ (hx : p ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f p), chart p hx hc = low
+chart_high : ∀ (hx : q ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f q), chart q hx hc = high
+hModel :
+  ∀ (x : ↑(W U)) (hx : x ∈ Z.carrier) (hc : IsCriticalPointAt nativeModel T.f x) (y : E5),
+    ‖y‖ < (chart x hx hc).r₀ →
+      (mfderiv% ↑(chart x hx hc).χ.symm (↑(chart x hx hc).χ y)) (T.V (↑(chart x hx hc).χ y)) =
+        ModelField.modelField (chart x hx hc).k (chart x hx hc).r₀ y
+T' : MorseState D :=
+  { f := T.f, smooth := ⋯, fixed := ⋯, range := ⋯, critical := ⋯, nondegenerate := ⋯, critical_interior := ⋯,
+    support := ⋯, V := T.V, V_smooth := ⋯, V_fixed := ⋯, negative := ⋯, chart := chart, model := hModel,
+    joint_support := ⋯ }
+x : ↑(W U)
+hx : x ∈ oldMorseChartRegions T'
+hz' : q ∈ Crit T
+hz : x ∈ ↑(chart q ⋯ ⋯).χ '' {y | morseNorm 5 y ≤ (chart q ⋯ ⋯).R} ∪ ↑(chart q ⋯ ⋯).χ '' closedBall 0 (chart q ⋯ ⋯).r₀
+⊢ IsCriticalPointAt nativeModel T.f q
+
+exit=1 killed=None peak_rss_kb=4312240 secs=14 run=002-H2FBirthLocalityR3

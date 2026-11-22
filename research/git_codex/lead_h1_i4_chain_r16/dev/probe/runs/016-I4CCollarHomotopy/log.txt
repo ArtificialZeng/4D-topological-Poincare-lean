@@ -1,0 +1,475 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:96:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:216:26: error: Application type mismatch: The argument
+  hw
+has type
+  w ∈ {w | N.ρ w ≤ N.c}
+but is expected to have type
+  ?m.1971 ≤ ?m.1972
+in the application
+  lt_or_eq_of_le hw
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:228:44: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+t : ↑unitInterval
+w : ↑(W U)
+hw : w ∈ {w | N.ρ w ≤ N.c}
+hs : w ∈ Scol
+a✝ : 0 < N.ρ w - N.c
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:249:8: error: linarith failed to find a contradiction
+case pos.inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+t : ↑unitInterval
+w : ↑(W U)
+hs : w ∈ Scol
+hnp : ↑t * collarShift δ (N.ρ w - N.c) ≤ 0
+hlt : w ∈ {w | N.ρ w < N.c + δ / 2}
+a✝ : N.c + δ / 2 ≤ N.ρ w + ↑t * collarShift δ (N.ρ w - N.c)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:256:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:263:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:264:68: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+w : ↑(W U)
+hwG : w ∈ G
+hlt : w ∈ {w | N.ρ w < N.c + δ / 2}
+hle : N.c < N.ρ w
+a✝ : N.c + δ < N.ρ w
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:265:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:267:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.ρ (C.fflow (w, ↑1 * collarShift δ (N.ρ w - N.c)))
+in the target expression
+  N.ρ (C.fflow (w, 1 * collarShift δ (N.ρ w - N.c))) ≤ N.c
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+w : ↑(W U)
+hwG : w ∈ G
+hlt : w ∈ {w | N.ρ w < N.c + δ / 2}
+hle : N.c < N.ρ w
+hs : w ∈ Scol
+⊢ N.ρ (C.fflow (w, 1 * collarShift δ (N.ρ w - N.c))) ≤ N.c
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:275:38: error: Application type mismatch: The argument
+  hlt
+has type
+  w ∈ {w | N.ρ w < N.c}
+but is expected to have type
+  ?m.2553 < ?m.2552
+in the application
+  not_lt_of_ge ?m.2554 hlt
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:276:57: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+w : ↑(W U)
+hwX : w ∈ {x | N.c ≤ N.ρ x}
+hwG : w ∈ G
+hlt : w ∈ {w | N.ρ w < N.c + δ / 2}
+a✝ : N.c + δ < N.ρ w
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:277:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CCollarHomotopy.lean:279:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  N.ρ (C.fflow (w, ↑1 * collarShift δ (N.ρ w - N.c)))
+in the target expression
+  N.ρ (C.fflow (w, 1 * collarShift δ (N.ρ w - N.c))) = N.c
+
+case refine_7.inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+hfr : IsCompact (frontier X)
+hfr_eq : frontier X = {w | N.ρ w = N.c}
+hcl_eq : closure[instTopologicalSpaceSubtype] Xᶜ = {w | N.ρ w ≤ N.c}
+R₀ : Set ↑(W U)
+hR₀_open : IsOpen[instTopologicalSpaceSubtype] R₀
+hfr_R₀ : frontier X ⊆ R₀
+η : ℝ
+hη : 0 < η
+C : HCLevelCollars N R₀ η
+this : LocallyCompactSpace ↑(W U)
+G : Set ↑(W U)
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+hfr_G : frontier X ⊆ G
+hclG_R₀ : closure[instTopologicalSpaceSubtype] G ⊆ R₀
+hclG_comp : IsCompact (closure[instTopologicalSpaceSubtype] G)
+hdom_open : IsOpen[instTopologicalSpaceProd] (R₀ ×ˢ Ioo (-η) η)
+hcont_fflow : ContinuousOn C.fflow (R₀ ×ˢ Ioo (-η) η)
+U_pre : Set (↑(W U) × ℝ) := R₀ ×ˢ Ioo (-η) η ∩ C.fflow ⁻¹' G
+hUpre_open : IsOpen[instTopologicalSpaceProd] U_pre
+htube_sub : frontier X ×ˢ {0} ⊆ U_pre
+R₁' : Set ↑(W U)
+J : Set ℝ
+hR₁'_open : IsOpen[instTopologicalSpaceSubtype] R₁'
+hJ_open : IsOpen J
+hfr_R₁' : frontier X ⊆ R₁'
+h0_J : {0} ⊆ J
+hRJ_sub : R₁' ×ˢ J ⊆ U_pre
+R₁ : Set ↑(W U) := R₁' ∩ G
+hR₁_open : IsOpen[instTopologicalSpaceSubtype] R₁
+hfr_R₁ : frontier X ⊆ R₁
+δ₀ : ℝ
+hδ₀_pos : δ₀ > 0
+hball_J : ball 0 δ₀ ⊆ J ∩ Ioo (-η) η
+hband_level : closure[instTopologicalSpaceSubtype] G ∩ {w | N.ρ w = N.c} ⊆ R₁
+ε : ℝ
+hε_pos : 0 < ε
+hband : ∀ w ∈ closure[instTopologicalSpaceSubtype] G, |N.ρ w - N.c| < ε → w ∈ R₁
+δ : ℝ := min (δ₀ / 2) (ε / 2)
+hδ_pos : 0 < δ
+hδ_lt_δ₀ : δ < δ₀
+hδ_lt_ε : δ < ε
+Scol : Set ↑(W U) := closure[instTopologicalSpaceSubtype] G ∩ {w | N.c ≤ N.ρ w ∧ N.ρ w ≤ N.c + δ}
+hScol_closed : IsClosed[instTopologicalSpaceSubtype] Scol
+hScol_R₁ : Scol ⊆ R₁
+hScol_G : Scol ⊆ G
+hScol_R₀ : Scol ⊆ R₀
+hs_mem_J : ∀ (t : ↑unitInterval) (w : ↑(W U)), ↑t * collarShift δ (N.ρ w - N.c) ∈ J ∩ Ioo (-η) η
+hfflow_mem_G : ∀ (t : ↑unitInterval), ∀ w ∈ Scol, C.fflow (w, ↑t * collarShift δ (N.ρ w - N.c)) ∈ G
+hbdry_zero : ∀ w ∈ Scol, w ∉ interior Scol → collarShift δ (N.ρ w - N.c) = 0
+Hfun : ↑unitInterval × ↑(W U) → ↑(W U) :=
+  fun q => if q.2 ∈ Scol then C.fflow (q.2, ↑q.1 * collarShift δ (N.ρ q.2 - N.c)) else q.2
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hfun
+U_buf : Set ↑(W U) := {w | N.ρ w < N.c} ∪ G ∩ {w | N.ρ w < N.c + δ / 2}
+hUbuf_open : IsOpen[instTopologicalSpaceSubtype] U_buf
+w : ↑(W U)
+hwX : w ∈ {x | N.c ≤ N.ρ x}
+hwG : w ∈ G
+hlt : w ∈ {w | N.ρ w < N.c + δ / 2}
+hs : w ∈ Scol
+⊢ N.ρ (C.fflow (w, 1 * collarShift δ (N.ρ w - N.c))) = N.c
+
+exit=1 killed=None peak_rss_kb=3947312 secs=43 run=016-I4CCollarHomotopy

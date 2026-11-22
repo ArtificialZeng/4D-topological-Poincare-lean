@@ -1,0 +1,37 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileInvariantR31.lean:22:90: error: unsolved goals
+n k : ℕ
+hk : k ≤ n
+r : ℝ
+y : Fin n → ℝ
+speed : ℝ
+N : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin k) := ModelField.negPartL hk
+P : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - k)) := ModelField.posPartL hk
+hN :
+  HasFDerivAt (fun x => ‖CellAttachment.negPart hk x‖ ^ 2)
+    (2 • (innerSL ℝ) (CellAttachment.negPart hk y) ∘SL ModelField.negPartL hk) y
+hP :
+  HasFDerivAt (fun x => ‖CellAttachment.posPart hk x‖ ^ 2)
+    (2 • (innerSL ℝ) (CellAttachment.posPart hk y) ∘SL ModelField.posPartL hk) y
+hf :
+  fderiv ℝ ((fun x => ‖CellAttachment.negPart hk x‖ ^ 2) * fun x => ‖CellAttachment.posPart hk x‖ ^ 2) y =
+    ‖CellAttachment.negPart hk y‖ ^ 2 • 2 • (innerSL ℝ) (CellAttachment.posPart hk y) ∘SL ModelField.posPartL hk +
+      ‖CellAttachment.posPart hk y‖ ^ 2 • 2 • (innerSL ℝ) (CellAttachment.negPart hk y) ∘SL ModelField.negPartL hk
+hd : CellAttachment.negPart hk (ModelField.modelField k r y) = ModelField.theta r y • CellAttachment.negPart hk y
+hu : CellAttachment.posPart hk (ModelField.modelField k r y) = -(ModelField.theta r y • CellAttachment.posPart hk y)
+⊢ speed = 0 ∨ True
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileInvariantR31.lean:34:52: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hd, hu, ModelField.negPartL_apply, ModelField.posPartL_apply, ContinuousLinearMap.comp_apply,
+    inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4845600 secs=93 run=025-H2FMorseTileInvariantR31

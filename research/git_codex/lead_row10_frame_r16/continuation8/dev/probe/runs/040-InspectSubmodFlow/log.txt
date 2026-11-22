@@ -1,0 +1,97 @@
+@Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve_of_mem_submodule : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] {O : Set V},
+  IsOpen O →
+    ∀ {U C : Set (ℝ × V)},
+      IsOpen U →
+        IsCompact C →
+          C ⊆ U ∩ Set.univ ×ˢ O →
+            ∀ {W : ℝ × V → V},
+              ContDiffOn ℝ (↑⊤) W U →
+                ∀ {S : Set V},
+                  (∀ z ∈ U, z.2 ∈ S → W z = 0) →
+                    ∀ (L : Submodule ℝ V),
+                      (∀ z ∈ U, W z ∈ L) →
+                        ∀ {P : Type u_2} {γ : P → ℝ → V} {c d : P → ℝ} (a : ℝ),
+                          (∀ (p : P), ContinuousOn (γ p) (Set.Icc (c p) (d p))) →
+                            (∀ (p : P),
+                                ∀ t ∈ Set.Ico (c p) (d p), HasDerivWithinAt (γ p) (W (t, γ p t)) (Set.Ici t) t) →
+                              (∀ (p : P), ∀ t ∈ Set.Icc (c p) (d p), (t, γ p t) ∈ C) →
+                                ∃ Φ,
+                                  (ContDiff ℝ ↑⊤ fun q => (Φ q.1) q.2) ∧
+                                    (ContDiff ℝ ↑⊤ fun q => (Φ q.1).symm q.2) ∧
+                                      Φ a = Diffeomorph.refl (modelWithCornersSelf ℝ V) V ↑⊤ ∧
+                                        (∀ (p : P),
+                                            ∀ t ∈ Set.Icc (c p) (d p), (Φ t) ((Φ (c p)).symm (γ p (c p))) = γ p t) ∧
+                                          (∀ (t : ℝ), Set.EqOn (⇑(Φ t)) id S ∧ Set.EqOn (⇑(Φ t).symm) id S) ∧
+                                            (∀ (t : ℝ) (x : V), (Φ t) x - x ∈ L) ∧
+                                              ∃ K,
+                                                IsCompact K ∧
+                                                  K ⊆ O ∧
+                                                    ∀ (t : ℝ), Set.EqOn (⇑(Φ t)) id Kᶜ ∧ Set.EqOn (⇑(Φ t).symm) id Kᶜ
+@Diffeomorph.exists_contDiff_compact_isotopy_eqOn_integralCurve : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] {O : Set V},
+  IsOpen O →
+    ∀ {U C : Set (ℝ × V)},
+      IsOpen U →
+        IsCompact C →
+          C ⊆ U ∩ Set.univ ×ˢ O →
+            ∀ {W : ℝ × V → V},
+              ContDiffOn ℝ (↑⊤) W U →
+                ∀ {P : Type u_2} {γ : P → ℝ → V} {c d : P → ℝ} (a : ℝ),
+                  (∀ (p : P), ContinuousOn (γ p) (Set.Icc (c p) (d p))) →
+                    (∀ (p : P), ∀ t ∈ Set.Ico (c p) (d p), HasDerivWithinAt (γ p) (W (t, γ p t)) (Set.Ici t) t) →
+                      (∀ (p : P), ∀ t ∈ Set.Icc (c p) (d p), (t, γ p t) ∈ C) →
+                        ∃ Φ,
+                          (ContDiff ℝ ↑⊤ fun q => (Φ q.1) q.2) ∧
+                            (ContDiff ℝ ↑⊤ fun q => (Φ q.1).symm q.2) ∧
+                              Φ a = Diffeomorph.refl (modelWithCornersSelf ℝ V) V ↑⊤ ∧
+                                (∀ (p : P), ∀ t ∈ Set.Icc (c p) (d p), (Φ t) ((Φ (c p)).symm (γ p (c p))) = γ p t) ∧
+                                  ∃ K,
+                                    IsCompact K ∧
+                                      K ⊆ O ∧ ∀ (t : ℝ), Set.EqOn (⇑(Φ t)) id Kᶜ ∧ Set.EqOn (⇑(Φ t).symm) id Kᶜ
+@DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_chart_family : ∀ {E : Type u_1} {F : Type u_2}
+  {P : Type u_3} {H : Type u_4} {M : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] [inst_4 : NormedAddCommGroup P] [inst_5 : NormedSpace ℝ P]
+  [inst_6 : TopologicalSpace H] [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H M] {I : ModelWithCorners ℝ F H}
+  [T2Space M] (e : OpenPartialHomeomorph M E),
+  e.target = Set.univ →
+    ContMDiffOn I (modelWithCornersSelf ℝ E) (↑⊤) (↑e) e.source →
+      ContMDiffOn (modelWithCornersSelf ℝ E) I (↑⊤) (↑e.symm) e.target →
+        ∀ (D : P → Diffeomorph (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) E E ↑⊤),
+          (ContDiff ℝ ↑⊤ fun q => (D q.1) q.2) →
+            (ContDiff ℝ ↑⊤ fun q => (D q.1).symm q.2) →
+              ∀ {K : Set E},
+                IsCompact K →
+                  (∀ (p : P), ∀ z ∉ K, (D p) z = z ∧ (D p).symm z = z) →
+                    ∃ J,
+                      (ContMDiff ((modelWithCornersSelf ℝ P).prod I) I ↑⊤ fun q => (J q.1) q.2) ∧
+                        (ContMDiff ((modelWithCornersSelf ℝ P).prod I) I ↑⊤ fun q => (J q.1).symm q.2) ∧
+                          (∀ (p : P) (x : M),
+                              (J p) x = DifferentialGeometry.Topology.Manifold.extendChartById e (⇑(D p)) x ∧
+                                (J p).symm x =
+                                  DifferentialGeometry.Topology.Manifold.extendChartById e (⇑(D p).symm) x) ∧
+                            IsCompact (↑e.symm '' K) ∧
+                              ↑e.symm '' K ⊆ e.source ∧ ∀ (p : P), ∀ x ∉ ↑e.symm '' K, (J p) x = x ∧ (J p).symm x = x
+@DifferentialGeometry.Manifold.interiorAtlasDiffeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            {M : Type u_4} →
+              [inst_3 : TopologicalSpace H] →
+                [inst_4 : TopologicalSpace M] →
+                  [inst_5 : ChartedSpace H M] →
+                    (I : ModelWithCorners 𝕜 E H) →
+                      (n : WithTop ℕ∞) →
+                        [inst_6 : IsManifold I n M] →
+                          [inst_7 : BoundarylessManifold I M] →
+                            have x := DifferentialGeometry.Manifold.interiorChartedSpace I n;
+                            Diffeomorph I (modelWithCornersSelf 𝕜 E) M M n
+@DifferentialGeometry.Manifold.interiorAtlasDiffeomorph_apply : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} {M : Type u_4}
+  [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] (I : ModelWithCorners 𝕜 E H)
+  (n : WithTop ℕ∞) [inst_6 : IsManifold I n M] [inst_7 : BoundarylessManifold I M] (x : M),
+  (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I n) x = x
+
+exit=0 killed=None peak_rss_kb=4789760 secs=12 run=040-InspectSubmodFlow

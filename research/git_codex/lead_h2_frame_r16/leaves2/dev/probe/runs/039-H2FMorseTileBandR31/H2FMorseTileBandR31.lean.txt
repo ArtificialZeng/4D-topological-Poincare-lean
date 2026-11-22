@@ -1,0 +1,66 @@
+import H2FMorseTileRetimeR31
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology
+
+namespace Poincare4D.H2F
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def regularTileBaseR31 : Set (E×F) := {x | tileHeightR31 x = -1 ∧ tileProductR31 x ∈ Icc 1 2}
+def regularTileBandR31 : Set (E×F) := {x | tileHeightR31 x ∈ Icc (-1) 1 ∧ tileProductR31 x ∈ Icc 1 2}
+
+private theorem base_product_pos (x : regularTileBaseR31 (E := E) (F := F)) :
+    0 < tileProductR31 x.val := zero_lt_one.trans_le x.property.2.1
+private theorem band_product_pos (x : regularTileBandR31 (E := E) (F := F)) :
+    0 < tileProductR31 x.val := zero_lt_one.trans_le x.property.2.1
+
+/-- The entire closed regular sector is a literal product of the lower
+sector and the height interval. Its inner radius meets the saddle tile
+only at the specified foot. -/
+def regularTileCollarR31 : (Icc (-1 : ℝ) 1 × (regularTileBaseR31 : Set (E×F))) ≃ₜ
+    (regularTileBandR31 : Set (E×F)) where
+  toFun q := ⟨tileRetimeR31 q.1.val q.2.val,by
+    have h := base_product_pos q.2
+    exact ⟨tileRetime_height_R31 _ h ▸ q.1.property,
+      tileRetime_product_R31 _ h ▸ q.2.property.2⟩⟩
+  invFun x := ⟨⟨tileHeightR31 x.val,x.property.1⟩,⟨tileRetimeR31 (-1) x.val,by
+    have h := band_product_pos x
+    exact ⟨tileRetime_height_R31 _ h,tileRetime_product_R31 _ h ▸ x.property.2⟩⟩⟩
+  left_inv q := by
+    have h := base_product_pos q.2
+    apply Prod.ext
+    · exact Subtype.ext (tileRetime_height_R31 _ h)
+    · apply Subtype.ext
+      change tileRetimeR31 (-1) (tileRetimeR31 q.1.val q.2.val) = q.2.val
+      rw [tileRetime_comp_R31 _ _ h]
+      exact (congrArg (fun t => tileRetimeR31 t q.2.val) q.2.property.1.symm).trans
+        (tileRetime_initial_R31 h)
+  right_inv x := by
+    apply Subtype.ext
+    change tileRetimeR31 (tileHeightR31 x.val) (tileRetimeR31 (-1) x.val) = x.val
+    rw [tileRetime_comp_R31 _ _ (band_product_pos x),tileRetime_initial_R31 (band_product_pos x)]
+  continuous_toFun := (tileRetime_continuousOn_R31.comp_continuous
+    ((continuous_subtype_val.comp continuous_fst).prodMk
+      (continuous_subtype_val.comp continuous_snd)) (fun q => base_product_pos q.2)).subtype_mk _
+  continuous_invFun := ((show Continuous (fun x : (regularTileBandR31 : Set (E×F)) =>
+    tileHeightR31 x.val) by unfold tileHeightR31; fun_prop).subtype_mk _).prodMk
+    ((tileRetime_continuousOn_R31.comp_continuous
+      (continuous_const.prodMk continuous_subtype_val) (fun x => band_product_pos x)).subtype_mk _)
+
+theorem native_model_seam_exact_R31 (x : E×F) (hx : x ∈ (quadraticTileR31 : Set (E×F))) :
+    (tileHeightR31 x ≤ -1 ∨ x ∈ (regularTileBandR31 : Set (E×F))) ↔
+    tileHeightR31 x = -1 ∨ tileProductR31 x = 1 := by
+  have hA : |tileHeightR31 x| ≤ 1 := (le_max_left _ _).trans hx
+  have hP : tileProductR31 x ≤ 1 := (le_max_right _ _).trans hx
+  constructor
+  · rintro (h | h)
+    · exact Or.inl (le_antisymm h (abs_le.mp hA).1)
+    · exact Or.inr (le_antisymm hP h.2.1)
+  · rintro (h | h)
+    · exact Or.inl h.le
+    · exact Or.inr ⟨abs_le.mp hA,h.symm.le,h.le.trans (by norm_num)⟩
+
+end Poincare4D.H2F

@@ -1,0 +1,225 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VJoinedTipsHomotopy.lean:228:126: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+B : Seed N A
+Cs : TargetCollar N (reverseRequest A)
+Ct : TargetCollar N A
+hCs : ∀ w ∈ Cs.chart.source, ↑w ∈ A.support ∧ (↑Cs.chart w).2 = N.c - N.ρ ↑w
+hCt : ∀ w ∈ Ct.chart.source, ↑w ∈ A.support ∧ (↑Ct.chart w).2 = N.c - N.ρ ↑w
+γ : Path (requestSourceDom N A) (requestTargetDom N A) := liftedRequestPathDom N A
+h0s : 0 ∈ Cs.chart.target
+rs : ℝ
+hrs0 : rs > 0
+hrs : ball 0 rs ⊆ Cs.chart.target
+Vs : Set (St A) := Cs.chart.source ∩ ↑Cs.chart ⁻¹' ball 0 rs
+hVs_open : IsOpen[instTopologicalSpaceSubtype] Vs
+hsrc_Vs : requestSource A ∈ Vs
+h0t : 0 ∈ Ct.chart.target
+rt : ℝ
+hrt0 : rt > 0
+hrt : ball 0 rt ⊆ Ct.chart.target
+Vt : Set (St A) := Ct.chart.source ∩ ↑Ct.chart ⁻¹' ball 0 rt
+hVt_open : IsOpen[instTopologicalSpaceSubtype] Vt
+htgt_Vt : requestTarget A ∈ Vt
+r1 : ℝ
+hr1 : r1 > 0
+hr1sub : ball (-1) r1 ⊆ seedTrace B ⁻¹' Vs
+s1 : ℝ := -1 + min (r1 / 2) (1 / 2)
+hs1_gt : -1 < s1
+hs1_lt : s1 < 1
+hseed_Vs : ∀ s ∈ Icc (-1) s1, seedTrace B s ∈ Vs
+r2 : ℝ
+hr2 : r2 > 0
+hr2sub : ball 0 r2 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vs
+t1 : ↑I := ⟨min (r2 / 2) (1 / 4), ⋯⟩
+ht1_pos : 0 < t1
+ht1_half : ↑t1 < 1 / 2
+hγ_Vs : ∀ t ≤ t1, ↑(γ t) ∈ Vs
+r3 : ℝ
+hr3 : r3 > 0
+hr3sub : ball 1 r3 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vt
+t2 : ↑I := ⟨1 - min (r3 / 2) (1 / 4), ⋯⟩
+ht2_half : 1 / 2 < ↑t2
+ht2_lt : t2 < 1
+hγ_Vt : ∀ (t : ↑I), t2 ≤ t → ↑(γ t) ∈ Vt
+hCtc : ContinuousAt Ct.axis 0
+r4 : ℝ
+hr4 : r4 > 0
+hr4sub : ball 0 r4 ⊆ Ct.axis ⁻¹' Vt
+q1 : ℝ := min (r4 / 2) Ct.ε
+hq1_pos : 0 < q1
+hq1_lt : q1 < 3 * Ct.ε
+haxis_Vt : ∀ q ∈ Icc 0 q1, Ct.axis q ∈ Vt
+fSeed : ℝ → ↑(Dom N A) := seedTraceDom N A B
+hfSeed_cont : ContinuousOn fSeed (Icc (-1) 1)
+fAxis : ℝ → ↑(Dom N A) := axisDom N A Ct
+hfAxis_cont : ContinuousOn fAxis (Icc 0 (3 * Ct.ε))
+hs1_I : s1 ∈ Icc (-1) 1
+hq1_I : q1 ∈ Icc 0 (3 * Ct.ε)
+pSeedLo : Path (requestSourceDom N A) (fSeed s1) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pSeedHi : Path (fSeed s1) (seedTipDom N A B) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pAxisLo : Path (requestTargetDom N A) (fAxis q1) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+pAxisHi : Path (fAxis q1) (axisTipDom N A Ct) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+js0 : Path (fSeed s1) (γ t1)
+hjs_ext : ∀ (t : ↑I), ↑(js0 t) ∈ exterior (reverseRequest A)
+hjs_Vs : ∀ (t : ↑I), ↑(js0 t) ∈ Cs.chart.source ∧ ↑Cs.chart ↑(js0 t) ∈ ball 0 rs
+js : Path (fSeed s1) (γ t1) := js0
+jt : Path (γ t2) (fAxis q1)
+hjt_ext : ∀ (t : ↑I), ↑(jt t) ∈ exterior A
+hjt_Vt : ∀ (t : ↑I), ↑(jt t) ∈ Ct.chart.source ∧ ↑Ct.chart ↑(jt t) ∈ ball 0 rt
+η : Path (seedTipDom N A B) (axisTipDom N A Ct) :=
+  (pSeedHi.symm.trans js).trans ((segPath γ t1 t2).trans (jt.trans pAxisHi))
+hpSeedHi_ext : ∀ (u : ↑I), ↑(pSeedHi u) ∈ exterior A
+hseg_ext : ∀ (u : ↑I), ↑((segPath γ t1 t2) u) ∈ exterior A
+hpAxisHi_ext : ∀ (u : ↑I), ↑(pAxisHi u) ∈ exterior A
+hpSeedLo_Vs : ∀ (u : ↑I), ↑(pSeedLo u) ∈ Vs
+hpAxisLo_Vt : ∀ (u : ↑I), ↑(pAxisLo u) ∈ Vt
+hη_ext : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+hpLo_js_Vs : ∀ (u : ↑I), ↑((pSeedLo.trans js) u) ∈ Vs
+hjt_pLo_Vt : ∀ (u : ↑I), ↑((jt.trans pAxisLo.symm) u) ∈ Vt
+hTriS : (pSeedLo.trans js).Homotopic ((segPath γ 0 t1).cast ⋯ ⋯)
+hTriT : (jt.trans pAxisLo.symm).Homotopic ((segPath γ t2 1).cast ⋯ ⋯)
+hSplitS : (pSeedLo.trans pSeedHi).Homotopic (seedPathDom N A B)
+hSplitT : (pAxisLo.trans pAxisHi).Homotopic (axisPathDom N A Ct)
+hSplitγ : (((segPath γ 0 t1).cast ⋯ ⋯).trans ((segPath γ t1 t2).trans ((segPath γ t2 1).cast ⋯ ⋯))).Homotopic γ
+qS :
+  (Path.Homotopic.Quotient.mk pSeedLo).trans (Path.Homotopic.Quotient.mk pSeedHi) =
+    Path.Homotopic.Quotient.mk (seedPathDom N A B)
+qTriS :
+  (Path.Homotopic.Quotient.mk pSeedLo).trans (Path.Homotopic.Quotient.mk js) =
+    Path.Homotopic.Quotient.mk ((segPath γ 0 t1).cast ⋯ ⋯)
+qγ :
+  (Path.Homotopic.Quotient.mk ((segPath γ 0 t1).cast ⋯ ⋯)).trans
+      ((Path.Homotopic.Quotient.mk (segPath γ t1 t2)).trans (Path.Homotopic.Quotient.mk ((segPath γ t2 1).cast ⋯ ⋯))) =
+    Path.Homotopic.Quotient.mk γ
+x : Path.Homotopic.Quotient (requestTargetDom N A) (fAxis q1) := Path.Homotopic.Quotient.mk pAxisLo
+qTriT : (Path.Homotopic.Quotient.mk jt).trans x.symm = Path.Homotopic.Quotient.mk ((segPath γ t2 1).cast ⋯ ⋯)
+y : Path.Homotopic.Quotient (fAxis q1) (axisTipDom N A Ct) := Path.Homotopic.Quotient.mk pAxisHi
+z : Path.Homotopic.Quotient (requestTargetDom N A) (axisTipDom N A Ct) :=
+  Path.Homotopic.Quotient.mk (axisPathDom N A Ct)
+qT : x.trans y = z
+⊢ Path.Homotopic.Quotient.refl (requestTargetDom N A) = Path.Homotopic.Quotient.mk (Path.refl (requestTargetDom N A))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/source/I4VJoinedTipsHomotopy.lean:238:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Path.Homotopic.Quotient.refl ?m.5363).trans ?γ
+in the target expression
+  (Path.Homotopic.Quotient.mk (Path.refl (axisTipDom N A Ct))).trans (y.symm.trans x.symm) = y.symm.trans x.symm
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+B : Seed N A
+Cs : TargetCollar N (reverseRequest A)
+Ct : TargetCollar N A
+hCs : ∀ w ∈ Cs.chart.source, ↑w ∈ A.support ∧ (↑Cs.chart w).2 = N.c - N.ρ ↑w
+hCt : ∀ w ∈ Ct.chart.source, ↑w ∈ A.support ∧ (↑Ct.chart w).2 = N.c - N.ρ ↑w
+γ : Path (requestSourceDom N A) (requestTargetDom N A) := liftedRequestPathDom N A
+h0s : 0 ∈ Cs.chart.target
+rs : ℝ
+hrs0 : rs > 0
+hrs : ball 0 rs ⊆ Cs.chart.target
+Vs : Set (St A) := Cs.chart.source ∩ ↑Cs.chart ⁻¹' ball 0 rs
+hVs_open : IsOpen[instTopologicalSpaceSubtype] Vs
+hsrc_Vs : requestSource A ∈ Vs
+h0t : 0 ∈ Ct.chart.target
+rt : ℝ
+hrt0 : rt > 0
+hrt : ball 0 rt ⊆ Ct.chart.target
+Vt : Set (St A) := Ct.chart.source ∩ ↑Ct.chart ⁻¹' ball 0 rt
+hVt_open : IsOpen[instTopologicalSpaceSubtype] Vt
+htgt_Vt : requestTarget A ∈ Vt
+r1 : ℝ
+hr1 : r1 > 0
+hr1sub : ball (-1) r1 ⊆ seedTrace B ⁻¹' Vs
+s1 : ℝ := -1 + min (r1 / 2) (1 / 2)
+hs1_gt : -1 < s1
+hs1_lt : s1 < 1
+hseed_Vs : ∀ s ∈ Icc (-1) s1, seedTrace B s ∈ Vs
+r2 : ℝ
+hr2 : r2 > 0
+hr2sub : ball 0 r2 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vs
+t1 : ↑I := ⟨min (r2 / 2) (1 / 4), ⋯⟩
+ht1_pos : 0 < t1
+ht1_half : ↑t1 < 1 / 2
+hγ_Vs : ∀ t ≤ t1, ↑(γ t) ∈ Vs
+r3 : ℝ
+hr3 : r3 > 0
+hr3sub : ball 1 r3 ⊆ Subtype.val ∘ ⇑γ ⁻¹' Vt
+t2 : ↑I := ⟨1 - min (r3 / 2) (1 / 4), ⋯⟩
+ht2_half : 1 / 2 < ↑t2
+ht2_lt : t2 < 1
+hγ_Vt : ∀ (t : ↑I), t2 ≤ t → ↑(γ t) ∈ Vt
+hCtc : ContinuousAt Ct.axis 0
+r4 : ℝ
+hr4 : r4 > 0
+hr4sub : ball 0 r4 ⊆ Ct.axis ⁻¹' Vt
+q1 : ℝ := min (r4 / 2) Ct.ε
+hq1_pos : 0 < q1
+hq1_lt : q1 < 3 * Ct.ε
+haxis_Vt : ∀ q ∈ Icc 0 q1, Ct.axis q ∈ Vt
+fSeed : ℝ → ↑(Dom N A) := seedTraceDom N A B
+hfSeed_cont : ContinuousOn fSeed (Icc (-1) 1)
+fAxis : ℝ → ↑(Dom N A) := axisDom N A Ct
+hfAxis_cont : ContinuousOn fAxis (Icc 0 (3 * Ct.ε))
+hs1_I : s1 ∈ Icc (-1) 1
+hq1_I : q1 ∈ Icc 0 (3 * Ct.ε)
+pSeedLo : Path (requestSourceDom N A) (fSeed s1) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pSeedHi : Path (fSeed s1) (seedTipDom N A B) := (intervalPath fSeed ⋯ ⋯).cast ⋯ ⋯
+pAxisLo : Path (requestTargetDom N A) (fAxis q1) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+pAxisHi : Path (fAxis q1) (axisTipDom N A Ct) := (intervalPath fAxis ⋯ ⋯).cast ⋯ ⋯
+js0 : Path (fSeed s1) (γ t1)
+hjs_ext : ∀ (t : ↑I), ↑(js0 t) ∈ exterior (reverseRequest A)
+hjs_Vs : ∀ (t : ↑I), ↑(js0 t) ∈ Cs.chart.source ∧ ↑Cs.chart ↑(js0 t) ∈ ball 0 rs
+js : Path (fSeed s1) (γ t1) := js0
+jt : Path (γ t2) (fAxis q1)
+hjt_ext : ∀ (t : ↑I), ↑(jt t) ∈ exterior A
+hjt_Vt : ∀ (t : ↑I), ↑(jt t) ∈ Ct.chart.source ∧ ↑Ct.chart ↑(jt t) ∈ ball 0 rt
+η : Path (seedTipDom N A B) (axisTipDom N A Ct) :=
+  (pSeedHi.symm.trans js).trans ((segPath γ t1 t2).trans (jt.trans pAxisHi))
+hpSeedHi_ext : ∀ (u : ↑I), ↑(pSeedHi u) ∈ exterior A
+hseg_ext : ∀ (u : ↑I), ↑((segPath γ t1 t2) u) ∈ exterior A
+hpAxisHi_ext : ∀ (u : ↑I), ↑(pAxisHi u) ∈ exterior A
+hpSeedLo_Vs : ∀ (u : ↑I), ↑(pSeedLo u) ∈ Vs
+hpAxisLo_Vt : ∀ (u : ↑I), ↑(pAxisLo u) ∈ Vt
+hη_ext : ∀ (t : ↑I), ↑(η t) ∈ exterior A
+hpLo_js_Vs : ∀ (u : ↑I), ↑((pSeedLo.trans js) u) ∈ Vs
+hjt_pLo_Vt : ∀ (u : ↑I), ↑((jt.trans pAxisLo.symm) u) ∈ Vt
+hTriS : (pSeedLo.trans js).Homotopic ((segPath γ 0 t1).cast ⋯ ⋯)
+hTriT : (jt.trans pAxisLo.symm).Homotopic ((segPath γ t2 1).cast ⋯ ⋯)
+hSplitS : (pSeedLo.trans pSeedHi).Homotopic (seedPathDom N A B)
+hSplitT : (pAxisLo.trans pAxisHi).Homotopic (axisPathDom N A Ct)
+hSplitγ : (((segPath γ 0 t1).cast ⋯ ⋯).trans ((segPath γ t1 t2).trans ((segPath γ t2 1).cast ⋯ ⋯))).Homotopic γ
+qS :
+  (Path.Homotopic.Quotient.mk pSeedLo).trans (Path.Homotopic.Quotient.mk pSeedHi) =
+    Path.Homotopic.Quotient.mk (seedPathDom N A B)
+qTriS :
+  (Path.Homotopic.Quotient.mk pSeedLo).trans (Path.Homotopic.Quotient.mk js) =
+    Path.Homotopic.Quotient.mk ((segPath γ 0 t1).cast ⋯ ⋯)
+qγ :
+  (Path.Homotopic.Quotient.mk ((segPath γ 0 t1).cast ⋯ ⋯)).trans
+      ((Path.Homotopic.Quotient.mk (segPath γ t1 t2)).trans (Path.Homotopic.Quotient.mk ((segPath γ t2 1).cast ⋯ ⋯))) =
+    Path.Homotopic.Quotient.mk γ
+x : Path.Homotopic.Quotient (requestTargetDom N A) (fAxis q1) := Path.Homotopic.Quotient.mk pAxisLo
+qTriT : (Path.Homotopic.Quotient.mk jt).trans x.symm = Path.Homotopic.Quotient.mk ((segPath γ t2 1).cast ⋯ ⋯)
+y : Path.Homotopic.Quotient (fAxis q1) (axisTipDom N A Ct) := Path.Homotopic.Quotient.mk pAxisHi
+z : Path.Homotopic.Quotient (requestTargetDom N A) (axisTipDom N A Ct) :=
+  Path.Homotopic.Quotient.mk (axisPathDom N A Ct)
+qT : x.trans y = z
+hcancel : (x.trans y).trans (y.symm.trans x.symm) = Path.Homotopic.Quotient.mk (Path.refl (requestTargetDom N A))
+hzR : z.symm.trans (Path.Homotopic.Quotient.mk (Path.refl (requestTargetDom N A))) = z.symm
+hzL : z.symm.trans z = Path.Homotopic.Quotient.mk (Path.refl (axisTipDom N A Ct))
+⊢ (Path.Homotopic.Quotient.mk (Path.refl (axisTipDom N A Ct))).trans (y.symm.trans x.symm) = y.symm.trans x.symm
+
+exit=1 killed=None peak_rss_kb=4504160 secs=31 run=028-I4VJoinedTipsHomotopy

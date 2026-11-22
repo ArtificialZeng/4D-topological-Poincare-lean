@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CRadialTrack.lean:188:25: warning: This simp argument is unused:
+  OpenPartialHomeomorph.trans_target
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [patchStageChart]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CRadialTrack.lean:194:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_row34_contract_r3/dev/probe/R3CRadialTrack.lean:201:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c (↑c.symm x)
+in the target expression
+  ↑c.symm x ∈ ↑c.symm.symm ⁻¹' (chartAt (EuclideanHalfSpace 4) x).source
+
+Q : LevelTree
+m : ℕ
+S : SmoothStage Q m
+c : OpenPartialHomeomorph FourSpace ↑(Stage Q m)
+x : ↑(Stage Q m)
+hx : x ∈ c.target
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q m) := S.charts
+e : OpenPartialHomeomorph FourSpace (EuclideanHalfSpace 4) := c ≫ₕ chartAt (EuclideanHalfSpace 4) x
+⊢ ↑c.symm x ∈ ↑c.symm.symm ⁻¹' (chartAt (EuclideanHalfSpace 4) x).source
+
+exit=1 killed=None peak_rss_kb=4300688 secs=21 run=015-R3CRadialTrack

@@ -1,0 +1,60 @@
+def Poincare4D.ThreeStageSmoothAtlas.jLocal : Bool → Bool → ℂ × ℂ → ℂ × ℂ :=
+fun negative j q =>
+  have d := -q.1.im;
+  have b :=
+    ThreeStageSmoothAtlas.collarBase negative d
+      ((AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative)
+            (BoundaryPeriodicLocal.rightParameter negative))
+          (2 * q.1.re),
+        q.2.re);
+  if j = true then
+    ({ re := ThreeStageSmoothAtlas.collarRadius2 d b.1, im := ThreeStageSmoothAtlas.collarRadius1 d b.1 },
+      {
+        re :=
+          -b.2 + BoundaryPeriodicLocal.epsilon negative * BoundaryPeriodicLocal.phaseConstant negative +
+              BoundaryPeriodicLocal.epsilon negative * (1 - ThreeStageSmoothAtlas.smoothWeight d b.1) * q.2.im +
+            if negative = true then 2 * Real.pi else 0,
+        im := q.2.im })
+  else
+    ({ re := ThreeStageSmoothAtlas.collarRadius1 d b.1, im := ThreeStageSmoothAtlas.collarRadius2 d b.1 },
+      { re := b.2 + BoundaryPeriodicLocal.epsilon negative * ThreeStageSmoothAtlas.smoothWeight d b.1 * q.2.im,
+        im := q.2.im })
+def Poincare4D.ThreeStageSmoothAtlas.jOut : Bool → Bool → ℂ × ℂ → ℂ × ℂ :=
+fun negative j q =>
+  ({ re := ‖BoundaryPeriodicOutside.gamma (ThreeStageSmoothAtlas.jOutT j q) q.2.re - ThreeStageSmoothAtlas.jShift j‖,
+      im := GlobalSelfPlumbing.normalRadius + q.1.im },
+    {
+      re :=
+        ThreeStageSmoothAtlas.argAt (Real.pi / 2)
+          (BoundaryPeriodicOutside.gamma (ThreeStageSmoothAtlas.jOutT j q) q.2.re - ThreeStageSmoothAtlas.jShift j),
+      im :=
+        BoundaryPeriodicFamily.normalAngle negative (ThreeStageSmoothAtlas.jOutT j q) q.2.re q.2.im +
+            BoundaryPeriodicLocal.epsilon negative *
+              ThreeStageSmoothAtlas.argAt (Real.pi / 2)
+                (BoundaryPeriodicOutside.gamma (ThreeStageSmoothAtlas.jOutT j q) q.2.re -
+                  ThreeStageSmoothAtlas.jShift j) -
+          BoundaryPeriodicLocal.phaseConstant negative })
+def Poincare4D.ThreeStageSmoothAtlas.jTau : Bool → ℝ :=
+fun j => if j = true then 1 / 2 else 0
+def Poincare4D.ThreeStageSmoothAtlas.jSide : Bool → ℝ :=
+fun j => if j = true then -1 else 1
+def Poincare4D.ThreeStageSmoothAtlas.cReg : {n : ℕ} → FiniteKinkPorts.Label n → Set GlobalSelfPlumbing.Ambient :=
+fun {n} a =>
+  {p |
+    GlobalSelfPlumbing.normalRadius < dist p.1 (FiniteKinkPorts.center a) ∧
+      dist p.1 (FiniteKinkPorts.center a) < 1 / 2 ∧ ‖p.2‖ ≤ GlobalSelfPlumbing.normalRadius}
+def Poincare4D.ThreeStageSmoothAtlas.cdisk : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (a : FiniteKinkPorts.Label n) → ↑(ThreeStageSmoothAtlas.cReg a) → FiniteKinkPlumbing.Space sign :=
+fun {n} sign a p =>
+  if h : GlobalSelfPlumbing.portRadius ≤ dist (↑p).1 (FiniteKinkPorts.center a) then
+    FiniteKinkPlumbing.outsideInclusion sign (⟨(↑p).1, ⋯⟩, ⟨(↑p).2, ⋯⟩)
+  else
+    FiniteKinkPlumbing.localInclusion sign a.1
+      ((ThreeStageSmoothAtlas.homeo sign a.1).symm ⟨ThreeStageSmoothAtlas.patchCoord sign a ↑p, ⋯⟩)
+def Poincare4D.SmoothStageLead.childCoord : ℕ → ℤ → ℝ → ℂ × ℂ → ℂ × ℂ :=
+fun nC tw δ q =>
+  ((FiniteKinkPorts.outerRadius nC - q.1.im) • SmoothStageLead.eArg q.1.re,
+    SmoothStageLead.eArg q.1.re ^ tw * (GlobalSelfPlumbing.normalRadius / δ) • q.2)
+
+exit=0 killed=None peak_rss_kb=4103168 secs=13 run=034-PrintCollar

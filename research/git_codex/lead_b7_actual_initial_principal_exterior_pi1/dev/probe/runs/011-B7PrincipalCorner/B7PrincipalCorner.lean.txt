@@ -1,0 +1,258 @@
+import B7AnnularCornerFree
+import B7SharedOutsideWhiskers
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+open Set Metric Topology unitInterval Function
+open scoped ContinuousMap
+namespace Poincare4D.B7InitialPrincipal
+
+open FiniteBranchingPlumbingTower (LevelTree)
+open FiniteKinkPorts (Base bandRadius outerRadius outer_band_mem_base)
+open GlobalSelfPlumbing (Plane)
+open B7PositiveRoot B7PositiveFaceCover
+open B7AnnularAccess (cornerFree)
+open B7Roof (positiveFace sign rootBlock)
+open B7WholeExterior (negativeCorner)
+open PlacementContract (negativeFace)
+open DifferentialGeometry.Topology
+
+variable {n : ℕ}
+
+private def clipRadius (n : ℕ) (u : I) : ℝ := outerRadius n - u.val / 2
+
+private theorem band_le_clipRadius (u : I) : bandRadius n ≤ clipRadius n u := by
+  unfold clipRadius bandRadius
+  linarith [u.property.2]
+
+private theorem clipRadius_pos (u : I) : 0 < clipRadius n u := by
+  have h : 0 < bandRadius n := by unfold bandRadius outerRadius; positivity
+  exact h.trans_le (band_le_clipRadius u)
+
+private theorem clipRadius_le (u : I) : clipRadius n u ≤ outerRadius n := by
+  unfold clipRadius
+  linarith [u.property.1]
+
+private def clipFactor (u : I) (p : Base n) : ℝ :=
+  clipRadius n u / max (clipRadius n u) ‖p.val‖
+
+private theorem clipFactor_one (u : I) (p : Base n) (h : ‖p.val‖ ≤ clipRadius n u) :
+    clipFactor u p = 1 := by
+  rw [clipFactor,max_eq_left h,div_self (clipRadius_pos u).ne']
+
+private theorem clip_scaled_norm (u : I) (p : Base n) :
+    ‖clipFactor u p • p.val‖ = min (clipRadius n u) ‖p.val‖ := by
+  by_cases h : ‖p.val‖ ≤ clipRadius n u
+  · rw [clipFactor_one u p h,one_smul,min_eq_right h]
+  · have h' := lt_of_not_ge h
+    rw [clipFactor,max_eq_right h'.le,min_eq_left h'.le,norm_smul,
+      Real.norm_of_nonneg (div_nonneg (clipRadius_pos u).le (norm_nonneg _)),
+      div_mul_cancel₀ _ (lt_trans (clipRadius_pos u) h').ne']
+
+private def clipBase (u : I) (p : Base n) : Base n := by
+  refine ⟨clipFactor u p • p.val,?_⟩
+  by_cases h : ‖p.val‖ ≤ clipRadius n u
+  · simpa [clipFactor_one u p h] using p.property
+  · rw [show ‖clipFactor u p • p.val‖ = clipRadius n u from
+      (clip_scaled_norm u p).trans (min_eq_left (le_of_not_ge h))] at *
+    exact outer_band_mem_base (by rw [clip_scaled_norm, min_eq_left (le_of_not_ge h)]; exact clipRadius_le u)
+      (by rw [clip_scaled_norm, min_eq_left (le_of_not_ge h)]; exact band_le_clipRadius u)
+
+private def clipOutside (u : I) (p : OutsideRim n) : OutsideRim n := (clipBase u p.1,p.2)
+
+private theorem clipOutside_fixed (u : I) (p : OutsideRim n) (h : ‖p.1.val‖ ≤ clipRadius n u) :
+    clipOutside u p = p := by
+  apply Prod.ext _ rfl
+  apply Subtype.ext
+  change clipFactor u p.1 • p.1.val = p.1.val
+  rw [clipFactor_one u p.1 h,one_smul]
+
+private theorem clipOutside_attachment (u : I) (v : BoundaryTrace n) :
+    clipOutside u (attachOutside v) = attachOutside v := by
+  apply clipOutside_fixed
+  apply le_trans _ (band_le_clipRadius u)
+  have h := FiniteKinkPorts.port_base_norm_le v.1 v.2.1
+  change ‖FiniteKinkPorts.center v.1 + (v.2.1 : Plane)‖ ≤ bandRadius n
+  unfold bandRadius outerRadius
+  linarith
+
+private theorem continuous_clipOutside :
+    Continuous (fun z : OutsideRim n × I => clipOutside z.2 z.1) := by
+  have cr : Continuous (fun z : OutsideRim n × I => clipRadius n z.2) := by
+    unfold clipRadius
+    exact continuous_const.sub ((continuous_subtype_val.comp continuous_snd).div_const 2)
+  have cp : Continuous (fun z : OutsideRim n × I => z.1.1.val) :=
+    continuous_subtype_val.comp (continuous_fst.comp continuous_fst)
+  have cf : Continuous (fun z : OutsideRim n × I => clipFactor z.2 z.1.1) :=
+    cr.div (cr.max cp.norm) (fun z => ((clipRadius_pos z.2).trans_le (le_max_left _ _)).ne')
+  exact (cf.smul cp).subtype_mk _ |>.prodMk (continuous_snd.comp continuous_fst)
+
+variable (s : Fin n → Bool)
+
+private def cornerPushSum (u : I) : Representatives n → X s :=
+  Sum.elim (cell s) (fun p => outside s (clipOutside u p))
+
+def cornerPush (u : I) : X s → X s := Quot.lift (cornerPushSum s u) (by
+  rintro _ _ ⟨v,⟨rfl,rfl⟩ | ⟨rfl,rfl⟩⟩
+  · change cell s (attachCell s v) = outside s (clipOutside u (attachOutside v))
+    rw [clipOutside_attachment]
+    exact adjunction_coherence _ _ v
+  · change outside s (clipOutside u (attachOutside v)) = cell s (attachCell s v)
+    rw [clipOutside_attachment]
+    exact (adjunction_coherence _ _ v).symm)
+
+theorem cornerPush_cell (u : I) (c : BoundaryCells n) : cornerPush s u (cell s c) = cell s c := rfl
+
+theorem cornerPush_outside (u : I) (p : OutsideRim n) :
+    cornerPush s u (outside s p) = outside s (clipOutside u p) := rfl
+
+theorem continuous_cornerPush : Continuous (fun z : I × X s => cornerPush s z.1 z.2) := by
+  have hc : Continuous (fun p : BoundaryCells n × I => cell s p.1) :=
+    (continuous_adjunctionCell _ _).comp continuous_fst
+  have ho : Continuous (fun p : OutsideRim n × I => outside s (clipOutside p.2 p.1)) :=
+    (continuous_adjunctionLower _ _).comp continuous_clipOutside
+  have h := continuous_sum_dom.mpr ⟨hc,ho⟩
+  have hq : Continuous (fun p : Representatives n × I => cornerPush s p.2 (quotient s p.1)) := by
+    let e : Representatives n × I ≃ₜ (BoundaryCells n × I) ⊕ (OutsideRim n × I) := Homeomorph.sumProdDistrib
+    convert h.comp e.continuous using 1
+    ext ⟨p,u⟩
+    cases p <;> rfl
+  have hu : Continuous (fun p : X s × I => cornerPush s p.2 p.1) :=
+    (isQuotientMap_adjunctionMk (attachCell s) attachOutside).continuous_lift_prod_left
+      (g := fun p : X s × I => cornerPush s p.2 p.1) hq
+  exact hu.comp continuous_swap
+
+private theorem cornerPush_zero (x : X s) : cornerPush s 0 x = x := by
+  refine Quot.induction_on x ?_
+  intro c
+  cases c with
+  | inl c => rfl
+  | inr p =>
+    change cornerPush s 0 (outside s p) = outside s p
+    rw [cornerPush_outside,clipOutside_fixed]
+    simpa [clipRadius] using mem_closedBall_zero_iff.mp p.1.property.1
+
+private theorem outside_negative_iff (p : OutsideRim n) :
+    (outsideToPositive s p).val ∈ negativeFace s ↔ ‖p.1.val‖ = outerRadius n := by
+  change FiniteKinkPlumbing.outsideInclusion s (outsideRimIn p) ∈
+    range (FiniteCorrectedOuterMark.correctedMark s) ↔ _
+  rw [FiniteCorrectedOuterMark.range_correctedMark]
+  constructor
+  · rintro ⟨q,hq⟩
+    have h := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).injective hq
+    have he := congrArg (fun x : FiniteKinkPorts.Outside n => ‖x.1.val‖) h
+    exact he.symm.trans (mem_sphere_zero_iff_norm.mp q.1.property)
+  · intro h
+    let q : FiniteKinkPorts.OuterTorus n :=
+      (⟨p.1.val,mem_sphere_zero_iff_norm.mpr h⟩,(outsideRimIn p).2)
+    exact ⟨q,rfl⟩
+
+private theorem cell_off_negative (p : BoundaryCells n) :
+    (cellToPositive s p).val ∉ negativeFace s := by
+  intro hx
+  change (cellToPositive s p).val ∈ range (FiniteCorrectedOuterMark.correctedMark s) at hx
+  rw [FiniteCorrectedOuterMark.range_correctedMark] at hx
+  obtain ⟨q,hq⟩ := hx
+  have hnormal : ‖q.2.val‖ = GlobalSelfPlumbing.normalRadius := by
+    apply (BlockSpineConstruction.positive_outside_iff s (FiniteKinkPorts.outerMark q)).1
+    rw [show FiniteKinkPlumbing.outsideInclusion s (FiniteKinkPorts.outerMark q) =
+      (cellToPositive s p).val from hq]
+    exact (cellToPositive s p).property
+  let v : OutsideRim n := ((FiniteKinkPorts.outerMark q).1,⟨q.2.val,mem_sphere_zero_iff_norm.mpr hnormal⟩)
+  have hv : cellToPositive s p = outsideToPositive s v := Subtype.ext hq.symm
+  obtain ⟨a,_,ha⟩ := (cell_eq_outside_iff s p v).1 hv
+  have hvn : ‖v.1.val‖ = outerRadius n := mem_sphere_zero_iff_norm.mp q.1.property
+  have hb := clipOutside_attachment (1 : I) a
+  have hc := congrArg (fun p : OutsideRim n => ‖p.1.val‖) hb
+  change ‖clipFactor 1 (attachOutside a).1 • (attachOutside a).1.val‖ =
+    ‖(attachOutside a).1.val‖ at hc
+  rw [clip_scaled_norm,ha,hvn] at hc
+  have hlt : clipRadius n 1 < outerRadius n := by norm_num [clipRadius]
+  rw [min_eq_left hlt.le] at hc
+  exact hlt.ne hc
+
+variable (Q : LevelTree)
+
+def cornerMotion : C(I × ↥(positiveFace Q),↥(positiveFace Q)) :=
+  ⟨fun p => H Q (cornerPush (sign Q) p.1 ((H Q).symm p.2)),
+    (H Q).continuous.comp ((continuous_cornerPush (sign Q)).comp
+      (continuous_fst.prodMk ((H Q).symm.continuous.comp continuous_snd)))⟩
+
+theorem cornerMotion_cells (t : I) (x : BoundaryCells (Q.kinkCount 0 (FiniteBranchingPlumbingTower.rootVertex Q))) :
+    cornerMotion Q (t,H Q (cell (sign Q) x)) = H Q (cell (sign Q) x) := by
+  change H Q (cornerPush (sign Q) t ((H Q).symm (H Q (cell (sign Q) x)))) = _
+  rw [Homeomorph.symm_apply_apply,cornerPush_cell]
+
+private theorem not_corner_iff (x : PlacementContract.PositiveBoundary (sign Q)) :
+    (positiveBoundaryIntoRoof Q x).val ∉ negativeCorner Q ↔ x.val ∉ negativeFace (sign Q) := by
+  constructor
+  · intro h hx
+    exact h ⟨x.val,⟨x.property,hx⟩,rfl⟩
+  · intro h hx
+    obtain ⟨y,hy,he⟩ := hx
+    exact h ((B7Roof.rootBlock_embedding Q).injective he ▸ hy.2)
+
+private theorem cornerMotion_read (t : I) (x : ↥(positiveFace Q))
+    (h : t = 1 ∨ x.val ∉ negativeCorner Q) :
+    (cornerMotion Q (t,x)).val ∈ cornerFree Q := by
+  refine ⟨(cornerMotion Q (t,x)).property,?_⟩
+  obtain ⟨y,rfl⟩ := (H Q).surjective x
+  obtain ⟨c,rfl⟩ := Quot.exists_rep y
+  cases c with
+  | inl c =>
+    change (cornerMotion Q (t,H Q (cell (sign Q) c))).val ∉ negativeCorner Q
+    rw [cornerMotion_cells]
+    exact (not_corner_iff Q _).2 (cell_off_negative (sign Q) c)
+  | inr p =>
+    change (H Q (cornerPush (sign Q) t ((H Q).symm (H Q (outside (sign Q) p))))).val ∉ negativeCorner Q
+    rw [Homeomorph.symm_apply_apply,cornerPush_outside]
+    apply (not_corner_iff Q _).2
+    rw [outside_negative_iff]
+    change ‖clipFactor t p.1 • p.1.val‖ ≠ _
+    rw [clip_scaled_norm]
+    rcases h with ht | hp
+    · subst t
+      exact ne_of_lt ((min_le_left _ _).trans_lt (by norm_num [clipRadius]))
+    · have hn : ‖p.1.val‖ ≠ outerRadius _ := fun he =>
+        hp (fun hn => ((not_corner_iff Q (outsideToPositive (sign Q) p)).1 hn)
+          ((outside_negative_iff (sign Q) p).2 he))
+      have hp' : ‖p.1.val‖ < outerRadius _ :=
+        lt_of_le_of_ne (mem_closedBall_zero_iff.mp p.1.property.1) hn
+      exact ne_of_lt ((min_le_right _ _).trans_lt hp')
+
+def cornerInclusion : C(↥(cornerFree Q),↥(positiveFace Q)) := ContinuousMap.inclusion sdiff_subset
+
+def cornerReturn : C(↥(positiveFace Q),↥(cornerFree Q)) :=
+  ⟨fun x => ⟨(cornerMotion Q (1,x)).val,cornerMotion_read Q 1 x (Or.inl rfl)⟩,
+    (continuous_subtype_val.comp ((cornerMotion Q).continuous.comp
+      (continuous_const.prodMk continuous_id))).subtype_mk _⟩
+
+theorem cornerMotion_zero (x : ↥(positiveFace Q)) : cornerMotion Q (0,x) = x := by
+  change H Q (cornerPush (sign Q) 0 ((H Q).symm x)) = x
+  rw [cornerPush_zero,Homeomorph.apply_symm_apply]
+
+def cornerEquiv : ↥(cornerFree Q) ≃ₕ ↥(positiveFace Q) where
+  toFun := cornerInclusion Q
+  invFun := cornerReturn Q
+  left_inv := ⟨(show (ContinuousMap.id _).Homotopy ((cornerReturn Q).comp (cornerInclusion Q)) from {
+    toFun := fun p => ⟨(cornerMotion Q (p.1,cornerInclusion Q p.2)).val,
+      cornerMotion_read Q p.1 (cornerInclusion Q p.2) (Or.inr p.2.property.2)⟩
+    continuous_toFun := (continuous_subtype_val.comp ((cornerMotion Q).continuous.comp
+      (continuous_fst.prodMk ((cornerInclusion Q).continuous.comp continuous_snd)))).subtype_mk _
+    map_zero_left := fun x => Subtype.ext (congrArg Subtype.val (cornerMotion_zero Q (cornerInclusion Q x)))
+    map_one_left := fun _ => rfl }).symm⟩
+  right_inv := ⟨(show (ContinuousMap.id _).Homotopy ((cornerInclusion Q).comp (cornerReturn Q)) from {
+    toFun := cornerMotion Q
+    continuous_toFun := (cornerMotion Q).continuous
+    map_zero_left := cornerMotion_zero Q
+    map_one_left := fun _ => rfl }).symm⟩
+
+theorem corner_inclusion_pi1_bijective (x : ↥(cornerFree Q)) :
+    Function.Bijective (FundamentalGroup.map (cornerInclusion Q) x) :=
+  B7Exterior.equiv_pi1 (cornerEquiv Q) x
+
+end Poincare4D.B7InitialPrincipal

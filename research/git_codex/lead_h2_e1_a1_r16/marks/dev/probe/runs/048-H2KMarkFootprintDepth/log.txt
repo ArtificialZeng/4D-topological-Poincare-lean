@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:19:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H2K.CoordinateFootprint.markFootprintDepth_smooth`:
+  [T2Space D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.H2K.CoordinateFootprint.markFootprintDepth_read`:
+  [T2Space D]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space D] [IsManifold 𝓘(ℝ, Euclidean4) ∞ D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:86:15: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:86:45: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:87:66: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:89:4: error: linarith failed to find a contradiction
+D : Type
+inst✝³ : TopologicalSpace D
+inst✝² : T2Space D
+inst✝¹ : ChartedSpace Euclidean4 D
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ D
+B : CoordinateFootprint D
+p : D
+hp : p ∈ frontier B.carrier
+I : ModelWithCorners ℝ Euclidean4 Euclidean4 := 𝓘(ℝ, Euclidean4)
+e : OpenPartialHomeomorph D Euclidean4 := chartAt Euclidean4 B.centre
+u : Euclidean4 := ↑e p
+v : Euclidean4 := u - ↑e B.centre
+F : Euclidean4 → ℝ := fun q => B.radius ^ 2 - ‖q - ↑e B.centre‖ ^ 2
+d : D → ℝ := markFootprintDepth B
+hs : p ∈ (chartAt Euclidean4 B.centre).source
+ht : u ∈ e.target
+hj : ↑e.symm u = p
+hh : d ∘ ↑e.symm =ᶠ[𝓝 u] F
+hf : HasFDerivAt F (0 - (2 • (innerSL ℝ) v) ∘SL ContinuousLinearMap.id ℝ Euclidean4) u
+hnorm : ‖v‖ = B.radius
+a✝ : 0 - 2 • B.radius ^ 2 = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.829 ?m.837 ?m.838 ∘SL ↑(NormedSpace.fromTangentSpace ?m.838)
+in the target expression
+  (fderiv ℝ F u) v = 0
+
+D : Type
+inst✝³ : TopologicalSpace D
+inst✝² : T2Space D
+inst✝¹ : ChartedSpace Euclidean4 D
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ D
+B : CoordinateFootprint D
+p : D
+hp : p ∈ frontier B.carrier
+I : ModelWithCorners ℝ Euclidean4 Euclidean4 := 𝓘(ℝ, Euclidean4)
+e : OpenPartialHomeomorph D Euclidean4 := chartAt Euclidean4 B.centre
+u : Euclidean4 := ↑e p
+v : Euclidean4 := u - ↑e B.centre
+F : Euclidean4 → ℝ := fun q => B.radius ^ 2 - ‖q - ↑e B.centre‖ ^ 2
+d : D → ℝ := markFootprintDepth B
+hs : p ∈ (chartAt Euclidean4 B.centre).source
+ht : u ∈ e.target
+hj : ↑e.symm u = p
+hh : d ∘ ↑e.symm =ᶠ[𝓝 u] F
+hf : HasFDerivAt F (0 - (2 • (innerSL ℝ) v) ∘SL ContinuousLinearMap.id ℝ Euclidean4) u
+hnorm : ‖v‖ = B.radius
+hF : (fderiv ℝ F u) v ≠ 0
+hd : MDiffAt (markFootprintDepth B) p
+hi' : ContMDiffAt I I ∞ (↑e.symm) u
+hi : MDiffAt ↑e.symm u
+hzero : d% d p = 0
+hf' : d% (d ∘ ↑e.symm) u = d% F u
+⊢ (fderiv ℝ F u) v = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkFootprintDepth.lean:88:26: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.zero_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.id_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply, real_inner_self_eq_norm_sq,
+    hnorm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4838544 secs=88 run=048-H2KMarkFootprintDepth

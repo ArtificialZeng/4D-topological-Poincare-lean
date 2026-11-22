@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XAnnulusProfile.lean:17:43: warning: This simp argument is unused:
+  hOne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [terminalRadius, unfoldRadius, one_mul, foldedRadius, max_eq_right (by linarith : r ≤ 7 / 4 - r),
+    abs_of_nonpos (by linarith : r - 7 / 8 ≤ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XAnnulusProfile.lean:20:43: warning: This simp argument is unused:
+  hOne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [terminalRadius, unfoldRadius, one_mul, foldedRadius, max_eq_left (by linarith : 7 / 4 - r ≤ r),
+    abs_of_nonneg (by linarith : 0 ≤ r - 7 / 8)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XAnnulusProfile.lean:26:34: warning: This simp argument is unused:
+  hOne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [terminalAngle, unfoldAngle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XAnnulusProfile.lean:105:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (foldBump * fun x => x - 7 / 8) 1 r
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun r => foldBump r * (r - 7 / 8)) 1 r
+
+exit=1 killed=None peak_rss_kb=4179776 secs=43 run=069-A9XAnnulusProfile

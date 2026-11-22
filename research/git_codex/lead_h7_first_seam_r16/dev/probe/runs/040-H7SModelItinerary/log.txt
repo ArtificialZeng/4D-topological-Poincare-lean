@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:33:32: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:32:90: error: unsolved goals
+i : ℕ
+x : ↑(system.Z i).carrier
+⊢ (↑↑((system.product i).e x).1).1 = (↑↑x).1 ∧
+    affineTime (modelStart i) (modelStop i) ((system.product i).e x).2 = (↑↑x).2
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:49:21: error: Application type mismatch: The argument
+  h₁
+has type
+  affineTime (modelStart i) (modelStop i) (y, t).2 = (↑↑((system.product i).e.symm (y, t))).2
+but is expected to have type
+  (↑↑(y, t).1).2 = (↑↑((system.product i).e.symm (y, t))).2
+in the application
+  Prod.ext h₀ h₁
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:101:18: error: Type mismatch
+  Eq.trans (modelIncoming_eq i j hj ⟨z, hk⟩)
+has type
+  (modelMarks j) ↑⟨z, hk⟩ = ?m.137 →
+    (incomingMark (system.product ↑i) (baseOf modelMarks ↑i) (modelStops ↑i)) ⟨z, hk⟩ = ?m.137
+but is expected to have type
+  (lowerPieceRead modelMarks modelStops j (emptyMap (↑∅) (Base × ↑unitInterval)) (some i)) ⟨z, hk⟩ =
+    (lowerPieceRead modelMarks modelStops j (emptyMap (↑∅) (Base × ↑unitInterval)) (some l)) ⟨z, hl⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:102:10: error: unexpected token '('; expected command
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:110:4: error: Type mismatch
+  Eq.trans (A.piece_eq j hj (some i) ⟨y, hi⟩) (modelIncoming_eq i j hj ⟨y, hi⟩)
+has type
+  (A.mark j) ↑⟨y, hi⟩ = (modelMarks j) ↑⟨y, hi⟩
+but is expected to have type
+  ((A.mark j) y).1 = ((modelMarks j) y).1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:145:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [modelStop, hn] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:153:40: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [modelStart, he] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelItinerary.lean:168:2: error: Type mismatch: After simplification, term
+  modelRemainder
+ has type
+  @ItineraryRemainder Base instTopologicalSpaceSum modelU system modelMarks modelStops
+but is expected to have type
+  @ItineraryRemainder Base instTopologicalSpaceSum modelU (flowSystem rawSystem) modelMarks modelPasting.stop
+
+exit=1 killed=None peak_rss_kb=4330480 secs=49 run=040-H7SModelItinerary

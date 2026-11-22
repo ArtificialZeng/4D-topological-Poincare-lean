@@ -1,0 +1,136 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:134:34: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:134:65: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:132:74: error: unsolved goals
+f : Plane → ℝ
+p₀ : Plane
+hf : ContDiffAt ℝ ∞ f p₀
+h0 : f p₀ = 0
+h1 : fderiv ℝ f p₀ = 0
+h2 : fderiv ℝ (fderiv ℝ f) p₀ = 0
+ε : ℝ
+hε : 0 < ε
+hf2 : ∀ᶠ (y : Plane) in 𝓝 p₀, ContDiffAt ℝ 2 f y
+hddf_cont : ContinuousAt (fderiv ℝ (fderiv ℝ f)) p₀
+hddf_small :
+  ∀ᶠ (y : Plane) in 𝓝 p₀,
+    |((fderiv ℝ (fderiv ℝ f) y) 1) 1| < ε / 4 ∧
+      |((fderiv ℝ (fderiv ℝ f) y) 1) Complex.I| < ε / 4 ∧
+        |((fderiv ℝ (fderiv ℝ f) y) Complex.I) 1| < ε / 4 ∧ |((fderiv ℝ (fderiv ℝ f) y) Complex.I) Complex.I| < ε / 4
+r : ℝ
+hr : r > 0
+hball :
+  ∀ y ∈ ball p₀ r,
+    ContDiffAt ℝ 2 f y ∧
+      |((fderiv ℝ (fderiv ℝ f) y) 1) 1| < ε / 4 ∧
+        |((fderiv ℝ (fderiv ℝ f) y) 1) Complex.I| < ε / 4 ∧
+          |((fderiv ℝ (fderiv ℝ f) y) Complex.I) 1| < ε / 4 ∧ |((fderiv ℝ (fderiv ℝ f) y) Complex.I) Complex.I| < ε / 4
+x : Plane
+hx : x ∈ ball p₀ r
+hxp : ¬x = p₀
+v : Plane := x - p₀
+hv_mem : ∀ t ∈ Icc 0 1, p₀ + t • v ∈ ball p₀ r
+φ : ℝ → ℝ := fun t => f (p₀ + t • v)
+ψ : ℝ → ℝ := fun t => (fderiv ℝ f (p₀ + t • v)) v
+hφ : ∀ t ∈ Icc 0 1, HasDerivAt φ (ψ t) t
+hψ : ∀ t ∈ Icc 0 1, HasDerivAt ψ (((fderiv ℝ (fderiv ℝ f) (p₀ + t • v)) v) v) t
+c₁ : ℝ
+hc₁ : c₁ ∈ Ioo 0 1
+hslope₁ : ψ c₁ = (φ 1 - φ 0) / (1 - 0)
+hφ1 : φ 1 = ψ c₁
+c₂ : ℝ
+hc₂ : c₂ ∈ Ioo 0 c₁
+hψ0 : ψ 0 = 0
+B : Plane →L[ℝ] Plane →L[ℝ] ℝ := fderiv ℝ (fderiv ℝ f) (p₀ + c₂ • v)
+hslope₂ : (B v) v * c₁ = ψ c₁
+hfx : f x = c₁ * (B v) v
+hb11 : |(B 1) 1| < ε / 4
+hb12 : |(B 1) Complex.I| < ε / 4
+hb21 : |(B Complex.I) 1| < ε / 4
+hb22 : |(B Complex.I) Complex.I| < ε / 4
+hv_decomp : v = v.re • 1 + v.im • Complex.I
+⊢ v.re * (v.re * (B 1) 1 + v.im * (B Complex.I) 1) + v.im * (v.re * (B 1) Complex.I + v.im * (B Complex.I) Complex.I) =
+    v.re * (v.re * (B 1) 1 + v.im * (B 1) Complex.I) + v.im * (v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:144:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a * ?b|
+in the target expression
+  |v.re * (v.re * (B 1) 1 + v.im * (B 1) Complex.I) +
+        v.im * (v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I)| ≤
+    |v.re| * |v.re * (B 1) 1 + v.im * (B 1) Complex.I| +
+      |v.im| * |v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I|
+
+f : Plane → ℝ
+p₀ : Plane
+hf : ContDiffAt ℝ ∞ f p₀
+h0 : f p₀ = 0
+h1 : fderiv ℝ f p₀ = 0
+h2 : fderiv ℝ (fderiv ℝ f) p₀ = 0
+ε : ℝ
+hε : 0 < ε
+hf2 : ∀ᶠ (y : Plane) in 𝓝 p₀, ContDiffAt ℝ 2 f y
+hddf_cont : ContinuousAt (fderiv ℝ (fderiv ℝ f)) p₀
+hddf_small :
+  ∀ᶠ (y : Plane) in 𝓝 p₀,
+    |((fderiv ℝ (fderiv ℝ f) y) 1) 1| < ε / 4 ∧
+      |((fderiv ℝ (fderiv ℝ f) y) 1) Complex.I| < ε / 4 ∧
+        |((fderiv ℝ (fderiv ℝ f) y) Complex.I) 1| < ε / 4 ∧ |((fderiv ℝ (fderiv ℝ f) y) Complex.I) Complex.I| < ε / 4
+r : ℝ
+hr : r > 0
+hball :
+  ∀ y ∈ ball p₀ r,
+    ContDiffAt ℝ 2 f y ∧
+      |((fderiv ℝ (fderiv ℝ f) y) 1) 1| < ε / 4 ∧
+        |((fderiv ℝ (fderiv ℝ f) y) 1) Complex.I| < ε / 4 ∧
+          |((fderiv ℝ (fderiv ℝ f) y) Complex.I) 1| < ε / 4 ∧ |((fderiv ℝ (fderiv ℝ f) y) Complex.I) Complex.I| < ε / 4
+x : Plane
+hx : x ∈ ball p₀ r
+hxp : ¬x = p₀
+v : Plane := x - p₀
+hv_mem : ∀ t ∈ Icc 0 1, p₀ + t • v ∈ ball p₀ r
+φ : ℝ → ℝ := fun t => f (p₀ + t • v)
+ψ : ℝ → ℝ := fun t => (fderiv ℝ f (p₀ + t • v)) v
+hφ : ∀ t ∈ Icc 0 1, HasDerivAt φ (ψ t) t
+hψ : ∀ t ∈ Icc 0 1, HasDerivAt ψ (((fderiv ℝ (fderiv ℝ f) (p₀ + t • v)) v) v) t
+c₁ : ℝ
+hc₁ : c₁ ∈ Ioo 0 1
+hslope₁ : ψ c₁ = (φ 1 - φ 0) / (1 - 0)
+hφ1 : φ 1 = ψ c₁
+c₂ : ℝ
+hc₂ : c₂ ∈ Ioo 0 c₁
+hψ0 : ψ 0 = 0
+B : Plane →L[ℝ] Plane →L[ℝ] ℝ := fderiv ℝ (fderiv ℝ f) (p₀ + c₂ • v)
+hslope₂ : (B v) v * c₁ = ψ c₁
+hfx : f x = c₁ * (B v) v
+hb11 : |(B 1) 1| < ε / 4
+hb12 : |(B 1) Complex.I| < ε / 4
+hb21 : |(B Complex.I) 1| < ε / 4
+hb22 : |(B Complex.I) Complex.I| < ε / 4
+hv_decomp : v = v.re • 1 + v.im • Complex.I
+hB_exp :
+  (B v) v =
+    v.re * (v.re * (B 1) 1 + v.im * (B 1) Complex.I) + v.im * (v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I)
+hre_le : |v.re| ≤ ‖v‖
+him_le : |v.im| ≤ ‖v‖
+h1' :
+  |v.re * (v.re * (B 1) 1 + v.im * (B 1) Complex.I) +
+        v.im * (v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I)| ≤
+    |v.re| * |v.re * (B 1) 1 + v.im * (B 1) Complex.I| +
+      |v.im| * |v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I|
+h2' : |v.re * (B 1) 1 + v.im * (B 1) Complex.I| ≤ |v.re| * |(B 1) 1| + |v.im| * |(B 1) Complex.I|
+h3' :
+  |v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I| ≤
+    |v.re| * |(B Complex.I) 1| + |v.im| * |(B Complex.I) Complex.I|
+⊢ |v.re * (v.re * (B 1) 1 + v.im * (B 1) Complex.I) +
+        v.im * (v.re * (B Complex.I) 1 + v.im * (B Complex.I) Complex.I)| ≤
+    ε * ‖v‖ ^ 2
+
+exit=1 killed=None peak_rss_kb=4202080 secs=8 run=046-A9YHalfPlaneTaylor

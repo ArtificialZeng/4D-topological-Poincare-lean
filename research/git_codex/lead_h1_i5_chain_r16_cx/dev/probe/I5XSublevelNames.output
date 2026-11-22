@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:4:30: error: unknown namespace `Gradient`
+ContDiff.fderiv.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {m n : ℕ∞ω} {f : E → F → G} {g : E → F} (hf : ContDiff 𝕜 m (uncurry f))
+  (hg : ContDiff 𝕜 n g) (hnm : n + 1 ≤ m) : ContDiff 𝕜 n fun x => fderiv 𝕜 (f x) (g x)
+ContDiff.continuous.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f) :
+  Continuous f
+isOpen_iff_mem_nhds.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsOpen s ↔ ∀ x ∈ s, s ∈ 𝓝 x
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, ball x ε ⊆ s
+IsCompact.of_isClosed_subset.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t)
+  (h : t ⊆ s) : IsCompact t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Continuous.isClosed_preimage`
+ContinuousLinearMap.contDiff.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} (f : E →L[𝕜] F) :
+  ContDiff 𝕜 n ⇑f
+InnerProductSpace.toDual.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:14:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.toDual_apply`
+InnerProductSpace.toDual_symm_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] {x : E} {y : StrongDual 𝕜 E} :
+  inner 𝕜 ((InnerProductSpace.toDual 𝕜 E).symm y) x = y x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `HasGradientAt.fderiv`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `gradient`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `gradient_eq`
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+mvfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  d% f x = fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+DifferentialGeometry.Topology.Morse.manifoldSublevelChartedSpace.{u_1, u_2} {m : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
+  [I.Boundaryless] [IsManifold I ∞ M] (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+  (hreg : ∀ (x : M), f x = a → ¬IsCriticalPointAt I f x) : ChartedSpace (MorseHalfSpace m) (SublevelSpace f a)
+DifferentialGeometry.Topology.Morse.manifoldSublevelIsManifold.{u_1, u_2} {m : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
+  [I.Boundaryless] [IsManifold I ∞ M] (f : M → ℝ) (a : ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+  (hreg : ∀ (x : M), f x = a → ¬IsCriticalPointAt I f x) :
+  IsManifold (morseModelWithCornersHalfSpace m) ∞ (SublevelSpace f a)
+DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {H : Type u_2} [TopologicalSpace H] {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M]
+  (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) : Prop
+Homeomorph.sets.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {t : Set Y} (h : X ≃ₜ Y) (h_eq : s = ⇑h ⁻¹' t) : ↑s ≃ₜ ↑t
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i5_chain_r16_cx/dev/probe/I5XSublevelNames.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.Set.image`
+Homeomorph.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
+  (s : Set X) : ↑s ≃ₜ ↑(⇑e '' s)
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+
+exit=1 killed=None peak_rss_kb=4048672 secs=8 run=191-I5XSublevelNames
+

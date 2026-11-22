@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:15:2: error: Application type mismatch: The argument
+  IsOpenEmbedding.sigmaMk
+has type
+  IsOpenEmbedding (Sigma.mk ?m.6)
+but is expected to have type
+  IsOpenEmbedding ?m.14
+in the application
+  @IsOpenEmbedding.toOpenPartialHomeomorph Plane (SheetFamily I) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    instTopologicalSpaceSigma ?m.14 ⋯
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:19:2: error: Type mismatch
+  OpenPartialHomeomorph.left_inv (familyIn i) ?m.16
+has type
+  ↑(familyIn i).symm (↑(familyIn i) ?m.15) = ?m.15
+but is expected to have type
+  ↑(familyIn i).symm ⟨i, x⟩ = x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:19:25: error: unsolved goals
+I : Type u_1
+i : I
+x : Plane
+⊢ ?m.15 ∈ (sorry i).source
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:19:34: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:28:6: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:25:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:29:2: warning: Unused tactic linter: `obtain ⟨x, hx⟩ := hi` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:30:2: warning: Unused tactic linter: `exact (congrArg Sigma.fst hx).symm` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:29:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:30:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:37:22: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.map_source (familyIn i) ?m.68
+has type
+  ↑(familyIn i) ?m.67 ∈ (familyIn i).target
+but is expected to have type
+  ⟨i, q⟩ ∈ (familyIn i).target
+in the application
+  and_iff_right (OpenPartialHomeomorph.map_source (familyIn i) ?m.68)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:37:48: error: unsolved goals
+I : Type u_1
+C : I → OrientedCharts Plane Plane
+i : I
+p q : Plane
+⊢ ?m.67 ∈ (sorry i).source
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:37:57: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:40:61: error: unsolved goals
+I : Type u_1
+C : I → OrientedCharts Plane Plane
+i : I
+p : Plane
+⊢ ((C i).chart p).target ⊆ ↑((C i).chart p).symm ⁻¹' (sorry i).source
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:41:20: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:48:0: error: Not a definitional equality: the left-hand side
+  ↑(familyChart C ⟨i, p⟩).symm q
+is not definitionally equal to the right-hand side
+  ⟨i, ↑((C i).chart p).symm q⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:50:65: error: Type mismatch
+  rfl
+has type
+  ?m.30 = ?m.30
+but is expected to have type
+  ↑(familyChart C ⟨i, p⟩).symm q = ⟨i, ↑((C i).chart p).symm q⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:112:69: error: Type mismatch
+  rfl
+has type
+  ?m.92 = ?m.92
+but is expected to have type
+  sheetCoordinates M (familyCharts fun i => (S i).source) (familyMap f) ⟨i, p⟩ ((f i) p) =
+    sheetCoordinates M (S i).source (f i) p ((f i) p)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:120:69: error: Type mismatch
+  rfl
+has type
+  ?m.138 = ?m.138
+but is expected to have type
+  sheetCoordinates M (familyCharts fun i => (S i).source) (familyMap f) ⟨i, p⟩ ((f i) p) =
+    sheetCoordinates M (S i).source (f i) p ((f i) p)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_row4_a9_r16_cx/dev/probe/A9XFamilyCharts.lean:135:65: error: Type mismatch
+  rfl
+has type
+  ?m.100 = ?m.100
+but is expected to have type
+  sheetCoordinates M (familyCharts fun i => (S i).source) (familyMap f) ⟨i, q⟩ (g p) =
+    sheetCoordinates M (S i).source (f i) q (g p)
+
+exit=1 killed=None peak_rss_kb=4131936 secs=14 run=039-A9XFamilyCharts

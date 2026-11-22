@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_face_based_presentation/dev/probe/B7ActualBasedPresentation.lean:111:0: error: declaration `Poincare4D.B7Based.wordsIn_wordsRead` contains universe level metavariables at the expression
+  MonoidHom.comp.{0, ?u.33, 0} (wordsIn.{?u.33} Q k) (leftWord.{?u.33} (leftEndMap Q k true) (rightRelator Q k))
+in the declaration body
+  fun Q k =>
+    have h := fun a =>
+      Eq.trans (congrArg (⇑(wordsIn Q k)) (DFunLike.congr_fun (wordsRead_left Q k) a))
+        (DFunLike.congr_fun (wordsIn_left.{?u.33} Q k) a);
+    based_hom_ext Q k ((wordsIn Q k).comp (wordsRead Q k)) (MonoidHom.id (P Q k)) (MonoidHom.ext h)
+      (MonoidHom.ext fun b =>
+        id
+          (Eq.mpr (id (congrArg (fun _a => (wordsIn Q k) ((wordsRead Q k) (_a b)) = _a b) (ambientRight_eq Q k)))
+            (h ((falseTransfer Q k) b))))
+      (Eq.trans (congrArg (⇑(wordsIn Q k)) (wordsRead_stable Q k)) (wordsIn_stable Q k))
+
+exit=1 killed=None peak_rss_kb=0 secs=77 run=021-B7ActualBasedPresentation

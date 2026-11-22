@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkChamberCharts.lean:47:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ∀ᶠ (y : ↑(W U)) in 𝓝 ↑x, y ∈ _a ↔ y ∈ rawY O i
+Error: Application type mismatch: The argument
+  x
+has type
+  ↑((jointLayout O B X).Yplus i).carrier
+but is expected to have type
+  { x // x ∈ _a }
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+x : ↑((jointLayout O B X).Yplus i).carrier
+hx : ↑x ∈ (rawMotionAt O i).finish '' rawY O i
+hh : ¬∃ j, ∃ (hn : 0 < cutIndex O i j.2), ↑x ∈ (chosenBox O i j hn).localBox.region
+hbox : ∀ (j : Bool × CutRole) (hn : 0 < cutIndex O i j.2), ↑x ∈ (chosenBox O i j hn).localBox.region → False
+hn :
+  (canonicalWindows O).first i < (canonicalWindows O).middle i ∧
+    (canonicalWindows O).middle i < (canonicalWindows O).finish i ∧
+      Odd ((canonicalWindows O).finish i - (canonicalWindows O).middle i)
+hS : (canonicalWindows O).Y i ⊆ (canonicalWindows O).whole i
+hfree : ↑x ∈ freeBand O i
+⊢ ∀ᶠ (y : ↑(W U)) in 𝓝 ↑x, y ∈ ((jointLayout O B X).Yplus i).carrier ↔ y ∈ rawY O i
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/marks/dev/probe/H2KMarkChamberCharts.lean:68:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ∀ᶠ (y : ↑(W U)) in 𝓝 ↑x, y ∈ _a ↔ y ∈ rawQ O i
+Error: Application type mismatch: The argument
+  x
+has type
+  ↑((jointLayout O B X).Qplus i).carrier
+but is expected to have type
+  { x // x ∈ _a }
+in the application
+  ↑x
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+x : ↑((jointLayout O B X).Qplus i).carrier
+hx : ↑x ∈ (rawMotionAt O i).finish '' rawQ O i
+hh : ¬∃ j, ∃ (hn : 0 < cutIndex O i j.2), ↑x ∈ (chosenBox O i j hn).localBox.region
+hbox : ∀ (j : Bool × CutRole) (hn : 0 < cutIndex O i j.2), ↑x ∈ (chosenBox O i j hn).localBox.region → False
+hn :
+  (canonicalWindows O).first i < (canonicalWindows O).middle i ∧
+    (canonicalWindows O).middle i < (canonicalWindows O).finish i ∧
+      Odd ((canonicalWindows O).finish i - (canonicalWindows O).middle i)
+hS : (canonicalWindows O).Q i ⊆ (canonicalWindows O).whole i
+hfree : ↑x ∈ freeBand O i
+⊢ ∀ᶠ (y : ↑(W U)) in 𝓝 ↑x, y ∈ ((jointLayout O B X).Qplus i).carrier ↔ y ∈ rawQ O i
+
+exit=1 killed=None peak_rss_kb=4837616 secs=49 run=037-H2KMarkChamberCharts

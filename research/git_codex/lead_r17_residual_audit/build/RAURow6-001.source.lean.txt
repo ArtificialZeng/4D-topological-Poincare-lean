@@ -1,0 +1,113 @@
+import H345MasterR4
+
+/-! Row 6 (Original disks, caps, finite general position):
+compiled T3 connection composition and exact T3 gap propositions. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+
+namespace Poincare4D.RAU
+
+open OriginalCountableMorseDecomposition Section10Skeleton
+open ManifoldRelativeImmersion ActualImmersionSelfPairs
+open ActualFiniteSelfTransversality ActualFiniteTripleExclusion
+
+/-! ## T3 CONNECTED internal composition (Row 6 self-transversality + triple exclusion) -/
+
+/-- Row 6's two accepted 4-manifold general-position theorems (`finiteSelfTransversalityTarget_holds`
+and `finiteTripleExclusionTarget_holds`) compose cleanly on any smooth 4-manifold with boundary `X`
+(e.g. a smooth level `FullLevel` or `SmoothFourPiece`), producing a self-transverse, triple-free
+relative perturbation fixing outside `U`. -/
+theorem r6_generic_immersion_of_selfTransverse_and_tripleExclusion
+    (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X]
+    [IsManifold JFour ∞ X]
+    (d : ℂ → X) (hd : ContMDiff IPlane JFour ∞ d)
+    (S U : Set ℂ) (hS : IsCompact S) (hU : IsOpen U)
+    (himm : ∀ z ∈ S, Injective (mfderiv IPlane JFour d z))
+    (hint : ∀ z ∈ S, JFour.IsInteriorPoint (d z))
+    (hprot : InjOn d (S \ U)) :
+    ∃ β : ℂ → X, ContMDiff IPlane JFour ∞ β ∧
+      (∀ z ∈ S, Injective (mfderiv IPlane JFour β z)) ∧
+      (∀ z ∈ S, JFour.IsInteriorPoint (β z)) ∧
+      RelativeReplacement d β U ∧
+      NativeSelfTransverse β S ∧
+      selfTriples β S = ∅ ∧
+      (selfPairs β S).Finite ∧
+      ActualPairInvolution β S ∧
+      (doublePointImages β S).Finite := by
+  obtain ⟨β₁, hβ₁, himm₁, hint₁, hrel₁, htrans₁, _, _, _⟩ :=
+    finiteSelfTransversalityTarget_holds X d hd S U hS hU himm hint hprot
+  have hprot₁ : InjOn β₁ (S \ U) := by
+    intro x hx y hy hxy
+    have hx' : β₁ x = d x := hrel₁.outside x hx.2
+    have hy' : β₁ y = d y := hrel₁.outside y hy.2
+    exact hprot hx hy (hx'.symm.trans (hxy.trans hy'))
+  obtain ⟨β, hβ, himm₂, hint₂, htrans₂, hrel₂, htriples, hpairs, hinv, hdbl⟩ :=
+    finiteTripleExclusionTarget_holds X β₁ hβ₁ S U hS hU himm₁ hint₁ htrans₁ hprot₁
+  refine ⟨β, hβ, himm₂, hint₂, ?_, htrans₂, htriples, hpairs, hinv, hdbl⟩
+  refine ⟨hrel₁.support ∪ hrel₂.support, hrel₁.compact.union hrel₂.compact,
+    union_subset hrel₁.subset hrel₂.subset, ?_⟩
+  intro z hz
+  have hz₁ : z ∉ hrel₁.support := fun h => hz (Or.inl h)
+  have hz₂ : z ∉ hrel₂.support := fun h => hz (Or.inr h)
+  exact (hrel₂.outside z hz₂).trans (hrel₁.outside z hz₁)
+
+/-! ## T3 GAP propositions (exact missing statements for Row 6 consumers) -/
+
+/-- GAP R6.1: Producing oriented transverse sheet immersions `H3.OrientedSheets` for a pair of
+descending/ascending 2-sphere families in an actual H3 level `T.N i 7` (required by `BSystemR2.sheets`). -/
+def R6Gap_H3OrientedSheetsOnBSystem : Prop :=
+  ∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+    {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : H2R5.BlueprintCore E} (T : H2R5PortBridge.RawMiddle Bc)
+    (L : H3.SlabLevelsR2 T) (i : ℕ), Nonempty (H3.BSystemR2 T L i)
+
+/-- GAP R6.2: Producing `H3.AugmentedOrientation` (oriented transverse immersed surfaces in `T.M2 i`)
+whose derived intersection signs agree with `T.unverifiedCoefficients i`. -/
+def R6Gap_H3AugmentedOrientation : Prop :=
+  ∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+    {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : H2R5.BlueprintCore E} (T : H2R5PortBridge.RawMiddle Bc) (i : ℕ),
+    have hM1M2 : T.M1 i ⊆ T.M2 i := by
+      have h := T.remaining_in i
+      have h82 : T.M8 i ⊆ T.M2 i := by
+        rw [← T.remaining_first i, ← T.remaining_last i]
+        exact (h 0).trans ((h 1).trans ((h 2).trans ((h 3).trans ((h 4).trans (h 5)))))
+      exact (T.firstIn i).trans h82
+    ∃ o : H3.AugmentedOrientation (T.Xsystem i) hM1M2,
+      o.Agrees (T.unverifiedCoefficients i)
+
+/-- GAP R6.3: Producing clean embedded Whitney arcs (`WhitneyPair.d_clean`, `a_clean`) and
+clean embedded shadow annuli (`H3.CleanAttachment`) on the passed sheets in `T.M2 i`. -/
+def R6Gap_H3CleanPostPassAttachments : Prop :=
+  ∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+    {R : OriginalRealization U} {E : Section10SkeletonR2.ImprovedEndsR2 R}
+    {Bc : H2R5.BlueprintCore E} (T : H2R5PortBridge.RawMiddle Bc)
+    (N : H2R5PortBridge.PassNormalization T) (C : H2R5PortBridge.PostPassConfiguration N),
+    ∃ X : H2R5PortBridge.PostPassTowers N C,
+      ∀ i j,
+        let d := N.descending i
+        let a := fun α : H2R5PortBridge.AIndex T i =>
+          (⟨fun p => H2R5PortBridge.ascending T i α p, (H2R5PortBridge.ascending T i α).continuous⟩ :
+            C((T.Xsystem i).domain α, T.M2 i))
+        Set.InjOn (X.attachment i j).shadow {st : unitInterval × unitInterval | st.2.val < 1} ∧
+        (∀ s t : unitInterval, s.val < 1 →
+          (X.attachment i j).shadow (s, t) ∉
+            ({x | (∃ k, x ∈ range (d k)) ∨ ∃ α, x ∈ range (a α)} : Set (T.M2 i))) ∧
+        (∀ s t : unitInterval, 0 < s.val → ∀ j',
+          (X.attachment i j).shadow (s, t) ∉ range ((X.XT i).tower j').e)
+
+/-- GAP R6.4 (staging gap into master frame): wiring the accepted `H1 I5` closure
+(proved using `H1.Handle.DGP.diskGeneralPosition_holds` in `lead_h1_i5_chain_r16_cx/r6`)
+into `H345MasterR4`'s `H1LeavesR22.i5` slot. -/
+def R6Gap_H1I5MasterWiring : Prop :=
+  ∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} (seed : OriginalRealization U),
+    H1.Handle.i5GeometryW (H1.Handle.H1F.anchoredOriginalRealization seed)
+
+end Poincare4D.RAU

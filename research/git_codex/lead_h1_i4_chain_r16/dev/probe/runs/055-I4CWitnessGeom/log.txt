@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:100:2: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:107:33: error(lean.invalidField): Invalid field `exists_subset`: The environment does not contain `CompactExhaustion.exists_subset`, so it is not possible to project the field `exists_subset` from an expression
+  R.exhaustion
+of type
+  CompactExhaustion ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:107:9: error: Tactic `rcases` failed: `x✝ : ?m.136` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:167:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Φ.toFun '' witnessN2
+in the target expression
+  w ∉ U2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X_init : Set ↑(W U)
+hX : IsClosed[instTopologicalSpaceSubtype] X_init
+Φ : ProductChartInTail U X_init
+U1 : Set ↑(W U) := Φ.toFun '' witnessD1
+U2 : Set ↑(W U) := Φ.toFun '' witnessN2
+hC0_cl : witnessC0 Φ ⊆ Φ.toFun '' witnessN2Cl
+hC0_int : witnessC0 Φ ⊆ interiorStratum U
+hC0_disj_D1 : Disjoint (witnessC0 Φ) (closure[instTopologicalSpaceSubtype] U1)
+hC0_sub_intX : witnessC0 Φ ⊆ interior X_init
+w : ↑(W U)
+hw : w ∈ witnessC0 Φ
+⊢ w ∉ U2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:185:30: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:185:30: error: `push Not` made no progress at `hneither`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:219:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:225:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:226:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:233:63: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:235:32: error: Ambiguous term
+  prod_mono
+Possible interpretations:
+  TopologicalSpace.prod_mono ?m.493 Subset.rfl : instTopologicalSpaceProd ≤ instTopologicalSpaceProd
+  
+  Set.prod_mono ball_subset_closedBall Subset.rfl : ball ?m.491 ?m.492 ×ˢ ?m.494 ⊆ closedBall ?m.491 ?m.492 ×ˢ ?m.494
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:242:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:245:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:248:25: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/source/I4CWitnessGeom.lean:251:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+
+exit=1 killed=None peak_rss_kb=4316480 secs=32 run=055-I4CWitnessGeom

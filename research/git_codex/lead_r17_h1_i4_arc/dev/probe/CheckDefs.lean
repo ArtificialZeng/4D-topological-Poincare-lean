@@ -1,0 +1,21 @@
+import I4UHomotopicHalfArc
+import I4CHalfArc
+import I4CHalfCollar
+import ARCAssembly
+import ARCActualConnector
+import I5XCircleClosure
+
+#print Poincare4D.H1.Handle.I4U.I4HomotopicHalfArcLeaf
+#print Poincare4D.H1.Handle.I4U.Stage2FixedBandState
+#print Poincare4D.H1.Handle.I4T.ConnectedStage2Core
+#print Poincare4D.H1.Handle.HandleSiteR2
+#print Poincare4D.H1.Handle.I4C.band
+#print Poincare4D.H1.Handle.NeatFrontier
+#print Poincare4D.H1.Handle.sideSet
+#print Poincare4D.H1.Handle.H1I2.ArcRequest
+#print Poincare4D.H1.Handle.H1I2.ARCTransport.CoreFor
+#print Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared
+#print Poincare4D.H1.Handle.H1I2.ARCTransport.Connector
+#check @Poincare4D.H1.Handle.H1I2.arcSiteLeaf_holds
+#check @Poincare4D.H1.Handle.I4C.isOpen_band
+#check @Poincare4D.H1.Handle.I4C.handleSiteFromComplement

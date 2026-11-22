@@ -1,0 +1,26 @@
+ROUNDING_MODULE GPLCompressionRoundingProfile OWNED 18
+ROUNDING_MODULE GPLCompressionRoundingBands OWNED 22
+ROUNDING_MODULE GPLCompressionNormalTube OWNED 38
+ROUNDING_MODULE GPLCompressionRoundedHomotopy OWNED 29
+ROUNDING_USES Poincare4D.Thm51Rows34.compressionRoundedHomotopy [Poincare4D.Thm51Rows34.roundedCompression,
+ Poincare4D.Thm51Rows34.roundingProfile_abs,
+ Poincare4D.Thm51Rows34.roundedPositive_eq_posPart,
+ Poincare4D.Thm51Rows34.compressionBands_disjoint,
+ Poincare4D.Thm51Rows34.CompressionNormalTube.in_source,
+ Poincare4D.Thm51Rows34.CompressionNormalTube.torus_read,
+ Poincare4D.Thm51Rows34.CompressionNormalTube.cap_read,
+ Poincare4D.Thm51Rows34.compressionSphere_side,
+ Poincare4D.Thm51Rows34.compressionSphere_cap,
+ Poincare4D.Thm51Rows34.compressionRoundingTrack_fixed_exterior,
+ Poincare4D.Thm51Rows34.compressionRoundingTrack_fixed_rims,
+ ContinuousMap.liftClosedCover]
+ROUNDING_USES Poincare4D.Thm51Rows34.compressionDepth_meridian [Poincare4D.Thm51Rows34.compressionMeridian_height,
+ Poincare4D.Thm51Rows34.compressionMeridian_side,
+ Poincare4D.Thm51Rows34.compressionDepth_side]
+ROUNDING_USES Poincare4D.Thm51Rows34.row3Rounded_from_compression [Poincare4D.Thm51Rows34.compressionRoundedHomotopy,
+ Poincare4D.Thm51Rows34.Row3Output.compression,
+ ContinuousMap.HomotopyWith.toHomotopy]
+ROUNDING_STD3 Poincare4D.Thm51Rows34.compressionRoundedHomotopy [propext, Classical.choice, Quot.sound]
+ROUNDING_STD3 Poincare4D.Thm51Rows34.compressionDepth_meridian [propext, Classical.choice, Quot.sound]
+ROUNDING_STD3 Poincare4D.Thm51Rows34.row3Rounded_from_compression [propext, Classical.choice, Quot.sound]
+GPL_COMPRESSION_ROUNDING_PASS OWNED 107 CLOSURE 81699 AXIOMS [propext, Quot.sound, Classical.choice]

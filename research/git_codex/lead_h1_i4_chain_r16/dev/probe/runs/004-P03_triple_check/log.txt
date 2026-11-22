@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_h1_i4_chain_r16/dev/probe/P03_triple_check.lean:30:29: error: Function expected at
+  tripleF A B
+but this term has type
+  integralRelativeChains (subOfSubset A B) ⟶ integralRelativeChains A
+
+Note: Expected a function because this term is being applied to the argument
+  hAB
+@tripleF_comp_tripleG : ∀ {X : Type u_1} [inst : TopologicalSpace X] (A B : Set X) (hAB : A ⊆ B),
+  sorry ≫ tripleG A B hAB = 0
+@ShortComplex.ShortExact.mk : ∀ {C : Type u_2} [inst : Category.{u_1, u_2} C] [inst_1 : HasZeroMorphisms C]
+  {S : ShortComplex C}, S.Exact → ∀ [mono_f : Mono S.f] [epi_g : Epi S.g], S.ShortExact
+@Module.Finite.of_surjective : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] {S : Type u_4} {P : Type u_3} [inst_3 : Semiring S] [inst_4 : AddCommMonoid P]
+  [inst_5 : Module S P] {σ : R →+* S} [hM : Module.Finite R M] (f : M →ₛₗ[σ] P),
+  Function.Surjective ⇑f → Module.Finite S P
+@Submodule.fg_of_fg_map_of_fg_inf_ker : ∀ {R : Type u_1} {M : Type u_2} {P : Type u_3} [inst : Ring R]
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] [inst_3 : AddCommGroup P] [inst_4 : Module R P] (f : M →ₗ[R] P)
+  {s : Submodule R M}, (Submodule.map f s).FG → (s ⊓ f.ker).FG → s.FG
+
+exit=1 killed=None peak_rss_kb=2347376 secs=4 run=004-P03_triple_check

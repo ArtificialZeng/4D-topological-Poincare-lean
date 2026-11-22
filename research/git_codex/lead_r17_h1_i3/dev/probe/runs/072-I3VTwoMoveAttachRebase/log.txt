@@ -1,0 +1,225 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:91:23: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+M' : InteriorExchange B r.neat
+r' : M'.Result
+hm' : M'.mode = Mode.attach
+hArc : ArcHomotopicIntoOld A ⋯ ⋯
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hXr' : X ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hDr' : M.site.disk ⊆ r'.tail
+hD : IsClosed[instTopologicalSpaceSubtype] M.site.disk
+hRet : I5X.SetRetract r.tail (X ∪ M.site.disk)
+hIsoXD : Pi1Iso (X ∪ M.site.disk) r.tail ⋯
+hSurjR : I5X.pi1Surj r.tail r'.tail hrr'
+hLiftToXD : ∀ {a b : ↑X} (γ : Path ((inc X r'.tail hXr') a) ((inc X r'.tail hXr') b)), ∃ δ, γ.Homotopic (δ.map ⋯)
+y : ↑r'.tail
+yR : ↑r.tail
+p1 : Path ((inc r.tail r'.tail hrr') yR) y
+yXD : ↑(X ∪ M.site.disk)
+p2 : Path ((inc (X ∪ M.site.disk) r.tail ⋯) yXD) yR
+h2 : ↑yXD ∈ M.site.disk
+u : ↑unitInterval := A.chart.symm ⟨↑yXD, h2⟩
+⊢ ↑(A.chart 0) = ↑((inc X r'.tail hXr') ⟨↑(A.chart 0), ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:92:23: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+M' : InteriorExchange B r.neat
+r' : M'.Result
+hm' : M'.mode = Mode.attach
+hArc : ArcHomotopicIntoOld A ⋯ ⋯
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hXr' : X ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hDr' : M.site.disk ⊆ r'.tail
+hD : IsClosed[instTopologicalSpaceSubtype] M.site.disk
+hRet : I5X.SetRetract r.tail (X ∪ M.site.disk)
+hIsoXD : Pi1Iso (X ∪ M.site.disk) r.tail ⋯
+hSurjR : I5X.pi1Surj r.tail r'.tail hrr'
+hLiftToXD : ∀ {a b : ↑X} (γ : Path ((inc X r'.tail hXr') a) ((inc X r'.tail hXr') b)), ∃ δ, γ.Homotopic (δ.map ⋯)
+y : ↑r'.tail
+yR : ↑r.tail
+p1 : Path ((inc r.tail r'.tail hrr') yR) y
+yXD : ↑(X ∪ M.site.disk)
+p2 : Path ((inc (X ∪ M.site.disk) r.tail ⋯) yXD) yR
+h2 : ↑yXD ∈ M.site.disk
+u : ↑unitInterval := A.chart.symm ⟨↑yXD, h2⟩
+⊢ ↑({ toFun := fun t => ⟨↑(A.chart ⟨↑t * ↑u, ⋯⟩), ⋯⟩, continuous_toFun := ⋯ }.toFun 1) =
+    ↑((inc r.tail r'.tail hrr') ((inc (X ∪ M.site.disk) r.tail ⋯) yXD))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Path.Homotopic.Quotient.mk (Path.map ?P₀ ⋯)
+in the target expression
+  (Path.Homotopic.Quotient.mk δ).map (inc X r'.tail hXr') = g.toPath
+
+case refine_3
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+M' : InteriorExchange B r.neat
+r' : M'.Result
+hm' : M'.mode = Mode.attach
+hArc : ArcHomotopicIntoOld A ⋯ ⋯
+hX : IsClosed[instTopologicalSpaceSubtype] X
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hXr' : X ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hDr' : M.site.disk ⊆ r'.tail
+hD : IsClosed[instTopologicalSpaceSubtype] M.site.disk
+hRet : I5X.SetRetract r.tail (X ∪ M.site.disk)
+hIsoXD : Pi1Iso (X ∪ M.site.disk) r.tail ⋯
+hSurjR : I5X.pi1Surj r.tail r'.tail hrr'
+hLiftToXD : ∀ {a b : ↑X} (γ : Path ((inc X r'.tail hXr') a) ((inc X r'.tail hXr') b)), ∃ δ, γ.Homotopic (δ.map ⋯)
+a : ↑X
+g : FundamentalGroup (↑r'.tail) ((inc X r'.tail ⋯) a)
+γ : Path ((inc X r'.tail ⋯) a) ((inc X r'.tail ⋯) a)
+hγ : ⟦γ⟧ = g.toPath
+δ : Path a a
+hδ : γ.Homotopic (δ.map ⋯)
+⊢ (Path.Homotopic.Quotient.mk δ).map (inc X r'.tail hXr') = g.toPath
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    congrArg
+      (fun x =>
+        match x with
+        | Mode.attach => X ⊆ r.tail
+        | Mode.subtract => r.tail ⊆ X)
+      hm
+  has type
+    @Eq Prop
+      (match M.mode with
+      | Mode.attach => X ⊆ r.tail
+      | Mode.subtract => r.tail ⊆ X)
+      (match Mode.attach with
+      | Mode.attach => X ⊆ r.tail
+      | Mode.subtract => r.tail ⊆ X)
+  but is expected to have type
+    @Eq Prop (Nested M.mode X r.tail) (X ⊆ r.tail)
+  in the application
+    Eq.mp
+      (congrArg
+        (fun x =>
+          match x with
+          | Mode.attach => X ⊆ r.tail
+          | Mode.subtract => r.tail ⊆ X)
+        hm)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:145:36: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:148:21: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+M' : InteriorExchange B r.neat
+r' : M'.Result
+hm' : M'.mode = Mode.attach
+hPhys : closure[instTopologicalSpaceSubtype] M'.window ⊆ interiorStratum U
+s : Side
+p : SidePart s r'.tail
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hSame : SameSideSlices r.tail r'.tail
+pR : SidePart s r.tail := (sideBack hSame s) p
+hRetS : I5X.SetRetract (r.tail ∩ sideSet U s) ((X ∪ M.site.disk) ∩ sideSet U s)
+q : ↑((X ∪ M.site.disk) ∩ sideSet U s)
+γR : Path ((inc ((X ∪ M.site.disk) ∩ sideSet U s) (r.tail ∩ sideSet U s) ⋯) q) pR
+jS : C(SidePart s r.tail, SidePart s r'.tail) := intoSide s hrr'
+hEnd : jS pR = p
+hqD : ↑q ∈ M.site.disk
+hEqS : M.side = s
+u : ↑unitInterval := A.chart.symm ⟨↑q, hqD⟩
+p₀ : SidePart s X := ⟨↑A.left, ⋯⟩
+⊢ ↑(A.chart 0) = ↑((intoSide s hXr) ⟨↑(A.chart 0), ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:149:21: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B X : Set ↑(W U)
+N : NeatFrontier U X
+M : HalfExchange B N
+r : M.Result
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+M' : InteriorExchange B r.neat
+r' : M'.Result
+hm' : M'.mode = Mode.attach
+hPhys : closure[instTopologicalSpaceSubtype] M'.window ⊆ interiorStratum U
+s : Side
+p : SidePart s r'.tail
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hSame : SameSideSlices r.tail r'.tail
+pR : SidePart s r.tail := (sideBack hSame s) p
+hRetS : I5X.SetRetract (r.tail ∩ sideSet U s) ((X ∪ M.site.disk) ∩ sideSet U s)
+q : ↑((X ∪ M.site.disk) ∩ sideSet U s)
+γR : Path ((inc ((X ∪ M.site.disk) ∩ sideSet U s) (r.tail ∩ sideSet U s) ⋯) q) pR
+jS : C(SidePart s r.tail, SidePart s r'.tail) := intoSide s hrr'
+hEnd : jS pR = p
+hqD : ↑q ∈ M.site.disk
+hEqS : M.side = s
+u : ↑unitInterval := A.chart.symm ⟨↑q, hqD⟩
+p₀ : SidePart s X := ⟨↑A.left, ⋯⟩
+⊢ ↑({ toFun := fun t => ⟨↑(A.chart ⟨↑t * ↑u, ⋯⟩), ⋯⟩, continuous_toFun := ⋯ }.toFun 1) =
+    ↑((inc ((X ∪ M.site.disk) ∩ sideSet U s) (r.tail ∩ sideSet U s) ⋯) q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VTwoMoveAttachRebase.lean:182:6: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    σqT.symm
+  has type
+    @Path (↑T) instTopologicalSpaceSubtype ((intoTail s T) q) ((intoTail s T) ((intoSide s h) q₀))
+  but is expected to have type
+    @Path (↑T) instTopologicalSpaceSubtype ((intoTail s T) q) ((inc A T h) ((intoTail s A) q₀))
+  in the application
+    (σpT.trans γ).trans σqT.symm
+
+exit=1 killed=None peak_rss_kb=4447872 secs=12 run=072-I3VTwoMoveAttachRebase

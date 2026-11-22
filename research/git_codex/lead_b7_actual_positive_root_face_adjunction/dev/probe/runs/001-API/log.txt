@@ -1,0 +1,60 @@
+Continuous.homeoOfEquivCompactToT2.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X ≃ Y} (hf : Continuous ⇑f) : X ≃ₜ Y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Continuous.homeoOfBijective`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofContinuous`
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `continuous_adjunctionDesc`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `adjunctionDesc`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `adjunctionDesc_cell`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `adjunctionDesc_lower`
+DifferentialGeometry.Topology.continuous_adjunctionMk.{u, v, w} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) : Continuous (adjunctionMk i φ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_positive_root_face_adjunction/dev/probe/API.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `adjunctionMk_surjective`
+DifferentialGeometry.Topology.isQuotientMap_adjunctionMk.{u, v, w} {A : Type v} {B : Type w} [TopologicalSpace B]
+  {X : Type u} [TopologicalSpace X] (i : A → B) (φ : A → X) : IsQuotientMap (adjunctionMk i φ)
+DifferentialGeometry.Topology.adjunction_cell_eq_lower_iff.{u, v, w} {A : Type v} {B : Type w} {X : Type u} (i : A → B)
+  (φ : A → X) (hφ : Function.Injective φ) (b : B) (x : X) :
+  adjunctionCell i φ b = adjunctionLower φ x ↔ ∃ a, i a = b ∧ φ a = x
+Poincare4D.GlobalSelfPlumbing.realization_rightOuter (negative : Bool) (p : GlobalSelfPlumbing.Torus) :
+  KinkyPlumbing.closedRealization negative ⋯ (GlobalSelfPlumbing.rightOuter negative p) =
+    (KinkyPlumbing.signedSwap negative) (↑p.1, ↑p.2)
+Poincare4D.KinkyPlumbing.closedRealization_outerSolidTorus {r R : ℝ} (hrR : r ≤ R) (negative : Bool)
+  (p : ↑(sphere 0 R) × ↑(closedBall 0 r)) :
+  KinkyPlumbing.closedRealization negative hrR (KinkyPlumbing.outerSolidTorus hrR negative p) = (↑p.1, ↑p.2)
+Poincare4D.BlockSpineConstruction.localBoundary_iff_rim (b : Bool) (p : GlobalSelfPlumbing.LocalPatch b) :
+  p ∈ GlobalPlumbingBoundaryDefs.localBoundary b ↔
+    ↑((BlockSpineConstruction.localCoordinates b) p) ∈ BlockSpineConstruction.localRim
+Poincare4D.BlockSpineConstruction.positive_eq_model {n : ℕ} (s : Fin n → Bool) :
+  PlacementContract.positiveFace s = BlockSpineConstruction.positiveModel s
+Poincare4D.FiniteKinkBoundary.localBoundary_iff {n : ℕ} (sign : Fin n → Bool)
+  (q : FiniteKinkPlumbing.LocalPatches sign) :
+  q ∈ FiniteKinkBoundary.localBoundary sign ↔
+    GlobalSelfPlumbing.normalRadius ≤ ‖(KinkyPlumbing.closedRealization (sign q.fst) ⋯ q.snd).1‖ ∧
+      GlobalSelfPlumbing.normalRadius ≤ ‖(KinkyPlumbing.closedRealization (sign q.fst) ⋯ q.snd).2‖
+Poincare4D.FiniteKinkBoundary.localPorts_mem_boundary_iff {n : ℕ} (sign : Fin n → Bool) (a : FiniteKinkPorts.Trace n) :
+  FiniteKinkPlumbing.localPorts sign a ∈ FiniteKinkBoundary.localBoundary sign ↔ a ∈ FiniteKinkBoundary.traceBoundary
+Poincare4D.FiniteKinkPlumbing.port_coherence {n : ℕ} (sign : Fin n → Bool) (a : FiniteKinkPorts.Trace n) :
+  FiniteKinkPlumbing.localInclusion sign a.fst.1 (GlobalSelfPlumbing.localPorts (sign a.fst.1) (a.fst.2, a.snd)) =
+    FiniteKinkPlumbing.outsideInclusion sign (FiniteKinkPorts.outsidePort a)
+Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_localInclusion {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  IsClosedEmbedding (FiniteKinkPlumbing.localInclusion sign k)
+Poincare4D.B7Roof.rootBlock_embedding (Q : FiniteBranchingPlumbingTower.LevelTree) :
+  IsClosedEmbedding ⇑(B7Roof.rootBlock Q)
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+inv_smul_smul₀.{u_4, u_5} {α : Type u_4} {β : Type u_5} [GroupWithZero α] [MulAction α β] {a : α} (ha : a ≠ 0) (x : β) :
+  a⁻¹ • a • x = x
+smul_inv_smul₀.{u_4, u_5} {α : Type u_4} {β : Type u_5} [GroupWithZero α] [MulAction α β] {a : α} (ha : a ≠ 0) (x : β) :
+  a • a⁻¹ • x = x
+Continuous.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  [ContinuousMul G₀] {f g : α → G₀} [TopologicalSpace α] (hf : Continuous f) (hg : Continuous g)
+  (h₀ : ∀ (x : α), g x ≠ 0) : Continuous (f / g)
+Continuous.inv₀.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  {f : α → G₀} [TopologicalSpace α] (hf : Continuous f) (h0 : ∀ (x : α), f x ≠ 0) : Continuous f⁻¹
+map_smul.{u_8, u_9, u_10, u_11} {F : Type u_8} {M : Type u_9} {X : Type u_10} {Y : Type u_11} [SMul M X] [SMul M Y]
+  [FunLike F X Y] [MulActionHomClass F M X Y] (f : F) (c : M) (x : X) : f (c • x) = c • f x
+continuous_sum_dom.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X ⊕ Y → Z} : Continuous f ↔ Continuous (f ∘ Sum.inl) ∧ Continuous (f ∘ Sum.inr)
+
+exit=1 killed=None peak_rss_kb=0 secs=36 run=001-API

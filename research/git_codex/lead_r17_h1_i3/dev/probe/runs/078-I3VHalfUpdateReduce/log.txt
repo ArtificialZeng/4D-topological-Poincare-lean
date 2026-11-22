@@ -1,0 +1,617 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:85:40: error: Tactic `rfl` failed: The left-hand side
+  (if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+        else
+          ⟨S.geometry.V j,
+            ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩).snd.snd.read
+is not definitionally equal to the right-hand side
+  P.disk.read
+
+case pos
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+j : Fin A'.count
+h✝ : j = C.i
+⊢ (if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+          else
+            ⟨S.geometry.V j,
+              ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩).snd.snd.read =
+    P.disk.read
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:85:40: error: Tactic `rfl` failed: The left-hand side
+  (if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+        else
+          ⟨S.geometry.V j,
+            ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩).snd.snd.read
+is not definitionally equal to the right-hand side
+  (S.geometry.disk j).read
+
+case neg
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+j : Fin A'.count
+h✝ : ¬j = C.i
+⊢ (if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+          else
+            ⟨S.geometry.V j,
+              ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩).snd.snd.read =
+    (S.geometry.disk j).read
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:97:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.864 = ?m.864 then ?m.856 else ?m.857
+in the target expression
+  ExchangeBoundaryMark r.neat (A'.mark C.i).side (if C.i = C.i then P.disk.read else (S.geometry.disk C.i).read)
+
+case pos
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+hReadAt : ∀ (j : Fin A'.count), (entry j).snd.snd.read = if j = C.i then P.disk.read else (S.geometry.disk j).read
+hComp' : ∀ (j : Fin A'.count), Nonempty (DiskMarkComparison A' j (entry j).snd.snd.read)
+⊢ ExchangeBoundaryMark r.neat (A'.mark C.i).side (if C.i = C.i then P.disk.read else (S.geometry.disk C.i).read)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    C.i
+  has type
+    Fin S.geometry.presentation.count
+  but is expected to have type
+    Fin A'.count
+  in the application
+    A'.mark C.i
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:109:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (entry j).snd.snd.read
+in the target expression
+  (fun i j => Disjoint ((entry i).snd.snd.read '' closedBall 0 1) ((entry j).snd.snd.read '' closedBall 0 1)) j k
+
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+hReadAt : ∀ (j : Fin A'.count), (entry j).snd.snd.read = if j = C.i then P.disk.read else (S.geometry.disk j).read
+hComp' : ∀ (j : Fin A'.count), Nonempty (DiskMarkComparison A' j (entry j).snd.snd.read)
+D' : (j : Fin A'.count) → ExchangeBoundaryMark r.neat (A'.mark j).side (entry j).snd.snd.read :=
+  fun j => ⋯.mpr (if hj : j = C.i then sorry else ⋯.mpr (boundary_mark_off_exchange ⋯ (S.geometry.boundary j) ⋯))
+j k : Fin A'.count
+hjk : j ≠ k
+⊢ (fun i j => Disjoint ((entry i).snd.snd.read '' closedBall 0 1) ((entry j).snd.snd.read '' closedBall 0 1)) j k
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:122:15: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  E'.Components =
+    IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then P.disk.read else (S.geometry.disk j).read)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.167} {β : α → Sort ?u.166} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+hReadAt : ∀ (j : Fin A'.count), (entry j).snd.snd.read = if j = C.i then P.disk.read else (S.geometry.disk j).read
+hComp' : ∀ (j : Fin A'.count), Nonempty (DiskMarkComparison A' j (entry j).snd.snd.read)
+D' : (j : Fin A'.count) → ExchangeBoundaryMark r.neat (A'.mark j).side (entry j).snd.snd.read :=
+  fun j => ⋯.mpr (if hj : j = C.i then sorry else ⋯.mpr (boundary_mark_off_exchange ⋯ (S.geometry.boundary j) ⋯))
+E' : ExchangeGeometry (band R m b) r.neat :=
+  { presentation := A', V := fun j => (entry j).fst, openV := ⋯, inV := ⋯, input := fun j => (entry j).snd.fst,
+    disk := fun j => (entry j).snd.snd, disjoint := ⋯, boundary := D', retained := ⋯ }
+e : contourComponents r.neat P.disk.read → contourComponents N (S.geometry.disk C.i).read
+he : Injective e
+hCount :
+  have F :=
+    IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then P.disk.read else (S.geometry.disk j).read);
+  Finite F ∧ Nat.card F ≤ S.complexity
+⊢ E'.Components =
+    IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then P.disk.read else (S.geometry.disk j).read)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:127:55: error: unsolved goals
+case neg
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.subtract
+P : SubtractHalfPatch S C M r
+hMarksIn :
+  ∀ (j : Fin (lowerEdgePresentation S.geometry.presentation comp).count) (t : ↑unitInterval),
+    ↑(((lowerEdgePresentation S.geometry.presentation comp).mark j).path t) ∈ r.tail
+A' : Presentation r.tail := half_subtract_pull_presentation M r hm A₀ hMarksIn
+hSurv :
+  (∀ (j : Fin S.geometry.presentation.count),
+      j ≠ C.i →
+        diskFrontierPreimage r.neat (S.geometry.disk j).read = diskFrontierPreimage N (S.geometry.disk j).read ∧
+          DiskRegularAt r.neat (S.geometry.disk j).read) ∧
+    ∀ (t : ↑unitInterval), r.neat.c < r.neat.ρ (lowerBoundaryRead S.geometry C.i t)
+hReg : ∀ (j : Fin S.geometry.presentation.count), j ≠ C.i → DiskRegularAt r.neat (S.geometry.disk j).read :=
+  fun j hj => (hSurv.left j hj).right
+entry : Fin A'.count →
+  (V : Set ↑(W U)) × (Q : DGP.AdmittedDisk r.neat (band R m b) V (Disk 2)) × DGP.RelativeDiskResult Q :=
+  fun j =>
+    if hj : j = C.i then ⟨P.V, ⟨P.input, P.disk⟩⟩
+    else ⟨S.geometry.V j, ⟨rebuildDiskInput (S.geometry.disk j) ⋯, rebuildDiskResult (S.geometry.disk j) ⋯⟩⟩
+hReadAt : ∀ (j : Fin A'.count), (entry j).snd.snd.read = if j = C.i then P.disk.read else (S.geometry.disk j).read
+hComp' : ∀ (j : Fin A'.count), Nonempty (DiskMarkComparison A' j (entry j).snd.snd.read)
+D' : (j : Fin A'.count) → ExchangeBoundaryMark r.neat (A'.mark j).side (entry j).snd.snd.read :=
+  fun j => ⋯.mpr (if hj : j = C.i then sorry else ⋯.mpr (boundary_mark_off_exchange ⋯ (S.geometry.boundary j) ⋯))
+E' : ExchangeGeometry (band R m b) r.neat :=
+  { presentation := A', V := fun j => (entry j).fst, openV := ⋯, inV := ⋯, input := fun j => (entry j).snd.fst,
+    disk := fun j => (entry j).snd.snd, disjoint := ⋯, boundary := D', retained := ⋯ }
+e : contourComponents r.neat P.disk.read → contourComponents N (S.geometry.disk C.i).read
+he : Injective e
+hCount :
+  have F :=
+    IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then P.disk.read else (S.geometry.disk j).read);
+  Finite F ∧ Nat.card F ≤ S.complexity
+hCompEq :
+  E'.Components =
+    IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then P.disk.read else (S.geometry.disk j).read)
+T : ExchangeState (band R m b) n r.neat := { inv := hInv, geometry := E', finite_contours := ⋯ }
+hCost : T.complexity ≤ S.complexity
+h✝ : ¬C.i = C.i
+⊢ P.disk.read = (S.geometry.disk C.i).read
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:188:6: error: unsolved goals
+case neg
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+P : AttachHalfPatch S C M r A
+M' : InteriorExchange (band R m b) r.neat
+hMode' : M'.mode = Mode.attach
+hSite' : M'.site.disk = P.request.seed '' cutDisk
+hPhys : closure[instTopologicalSpaceSubtype] M'.window ⊆ interiorStratum U
+hBoundary : Disjoint (observedDiskBoundaries P.E') (closure[instTopologicalSpaceSubtype] M'.window)
+hSafe : P.E'.observed ∩ closure[instTopologicalSpaceSubtype] M'.window ⊆ M'.site.disk ∪ exchangeSafe M'.mode r.tail
+hFront : ∀ (r_1 : M'.Result), P.E'.observed ∩ frontier r_1.tail = P.E'.observed ∩ (frontier r.tail \ M'.site.disk)
+hCore' : M'.site.disk = (P.E'.disk (P.idx C.i)).read '' P.cut.closedCut
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hQr' : P.request.seed '' cutDisk ⊆ r'.tail
+hArc' : ArcHomotopicIntoOld A ⋯ ⋯
+A'' : Presentation r'.tail := two_move_attach_push_presentation M r hm A M' r' hMode' hPhys hArc' A₀
+f : Fin A''.count → Disk 2 → ↑(W U) := fun j => (P.E'.disk (P.idx j)).read
+hReg : ∀ (j : Fin A''.count), DiskRegularAt r'.neat (f j)
+D'' : (j : Fin A''.count) → ExchangeBoundaryMark r'.neat (A''.mark j).side (f j) :=
+  fun j =>
+    have hs := ⋯;
+    ⋯.mpr (boundary_mark_off_exchange ⋯ (P.E'.boundary (P.idx j)) ⋯)
+hComp'' : ∀ (j : Fin A''.count), Nonempty (DiskMarkComparison A'' j (f j))
+F' : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A'', V := fun j => P.E'.V (P.idx j), openV := ⋯, inV := ⋯,
+    input := fun j => rebuildDiskInput (P.E'.disk (P.idx j)) ⋯,
+    disk := fun j => rebuildDiskResult (P.E'.disk (P.idx j)) ⋯, disjoint := ⋯, boundary := D'', retained := ⋯ }
+e : contourComponents r.neat (P.E'.disk (P.idx C.i)).read → contourComponents N (S.geometry.disk C.i).read
+he : Injective e
+hMid :
+  have F := IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then f C.i else (S.geometry.disk j).read);
+  Finite F ∧ Nat.card F ≤ S.complexity
+h✝ : ¬C.i = C.i
+⊢ diskFrontierPreimage r.neat (f C.i) = diskFrontierPreimage r.neat (S.geometry.disk C.i).read
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:189:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (P.E'.disk (P.idx j)).read
+in the target expression
+  diskFrontierPreimage r.neat (f j) = diskFrontierPreimage r.neat (S.geometry.disk j).read
+
+case neg
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+P : AttachHalfPatch S C M r A
+M' : InteriorExchange (band R m b) r.neat
+hMode' : M'.mode = Mode.attach
+hSite' : M'.site.disk = P.request.seed '' cutDisk
+hPhys : closure[instTopologicalSpaceSubtype] M'.window ⊆ interiorStratum U
+hBoundary : Disjoint (observedDiskBoundaries P.E') (closure[instTopologicalSpaceSubtype] M'.window)
+hSafe : P.E'.observed ∩ closure[instTopologicalSpaceSubtype] M'.window ⊆ M'.site.disk ∪ exchangeSafe M'.mode r.tail
+hFront : ∀ (r_1 : M'.Result), P.E'.observed ∩ frontier r_1.tail = P.E'.observed ∩ (frontier r.tail \ M'.site.disk)
+hCore' : M'.site.disk = (P.E'.disk (P.idx C.i)).read '' P.cut.closedCut
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hQr' : P.request.seed '' cutDisk ⊆ r'.tail
+hArc' : ArcHomotopicIntoOld A ⋯ ⋯
+A'' : Presentation r'.tail := two_move_attach_push_presentation M r hm A M' r' hMode' hPhys hArc' A₀
+f : Fin A''.count → Disk 2 → ↑(W U) := fun j => (P.E'.disk (P.idx j)).read
+hReg : ∀ (j : Fin A''.count), DiskRegularAt r'.neat (f j)
+D'' : (j : Fin A''.count) → ExchangeBoundaryMark r'.neat (A''.mark j).side (f j) :=
+  fun j =>
+    have hs := ⋯;
+    ⋯.mpr (boundary_mark_off_exchange ⋯ (P.E'.boundary (P.idx j)) ⋯)
+hComp'' : ∀ (j : Fin A''.count), Nonempty (DiskMarkComparison A'' j (f j))
+F' : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A'', V := fun j => P.E'.V (P.idx j), openV := ⋯, inV := ⋯,
+    input := fun j => rebuildDiskInput (P.E'.disk (P.idx j)) ⋯,
+    disk := fun j => rebuildDiskResult (P.E'.disk (P.idx j)) ⋯, disjoint := ⋯, boundary := D'', retained := ⋯ }
+e : contourComponents r.neat (P.E'.disk (P.idx C.i)).read → contourComponents N (S.geometry.disk C.i).read
+he : Injective e
+hMid :
+  have F := IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then f C.i else (S.geometry.disk j).read);
+  Finite F ∧ Nat.card F ≤ S.complexity
+j : Fin S.geometry.presentation.count
+hj : ¬j = C.i
+⊢ diskFrontierPreimage r.neat (f j) = diskFrontierPreimage r.neat (S.geometry.disk j).read
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin S.geometry.presentation.count
+  but is expected to have type
+    Fin A''.count
+  in the application
+    f j
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/dev/probe/I3VHalfUpdateReduce.lean:193:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun j => diskFrontierPreimage r.neat (f j)
+in the target expression
+  Nat.card (IndexedContours fun j => diskFrontierPreimage r.neat (f j)) ≤ S.complexity
+
+P✝ : Type
+inst✝³ : TopologicalSpace P✝
+inst✝² : T2Space P✝
+inst✝¹ : ChartedSpace Euclidean4 P✝
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P✝
+U : Opens P✝
+R : OriginalRealization U
+hPatch : HalfPatchCircleLeaf R
+m b n : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+S : ExchangeState (band R m b) n N
+hLink : ExchangeGeometry.MarkedReads S.geometry
+C : BoundaryCutR2 S.geometry
+hB : IsOpen[instTopologicalSpaceSubtype] (band R m b)
+M : HalfExchange (band R m b) N
+hSide : M.side = (S.geometry.presentation.mark C.i).side
+hFlat : M.site.disk = (S.geometry.boundary C.i).upper '' Icc C.a C.d
+hOther :
+  ∀ (j : Fin S.geometry.presentation.count),
+    j ≠ C.i → Disjoint ((S.geometry.disk j).read '' cutDisk) (closure[instTopologicalSpaceSubtype] M.window)
+hLower : Disjoint (range (lowerBoundaryRead S.geometry C.i)) (closure[instTopologicalSpaceSubtype] M.window)
+r : M.Result
+hInv : InvUpTo 2 n r.tail
+comp : (j : Fin S.geometry.presentation.count) →
+  DiskMarkComparison S.geometry.presentation j (S.geometry.disk j).read :=
+  fun j => Classical.choice ⋯
+A₀ : Presentation X := lowerEdgePresentation S.geometry.presentation comp
+hm : M.mode = Mode.attach
+A : HalfArcAttachment X M.site.disk M.side
+P : AttachHalfPatch S C M r A
+M' : InteriorExchange (band R m b) r.neat
+hMode' : M'.mode = Mode.attach
+hSite' : M'.site.disk = P.request.seed '' cutDisk
+hPhys : closure[instTopologicalSpaceSubtype] M'.window ⊆ interiorStratum U
+hBoundary : Disjoint (observedDiskBoundaries P.E') (closure[instTopologicalSpaceSubtype] M'.window)
+hSafe : P.E'.observed ∩ closure[instTopologicalSpaceSubtype] M'.window ⊆ M'.site.disk ∪ exchangeSafe M'.mode r.tail
+hFront : ∀ (r_1 : M'.Result), P.E'.observed ∩ frontier r_1.tail = P.E'.observed ∩ (frontier r.tail \ M'.site.disk)
+hCore' : M'.site.disk = (P.E'.disk (P.idx C.i)).read '' P.cut.closedCut
+r' : M'.Result
+hInv' : InvUpTo 2 n r'.tail
+hXr : X ⊆ r.tail
+hrr' : r.tail ⊆ r'.tail
+hDr : M.site.disk ⊆ r.tail
+hQr' : P.request.seed '' cutDisk ⊆ r'.tail
+hArc' : ArcHomotopicIntoOld A ⋯ ⋯
+A'' : Presentation r'.tail := two_move_attach_push_presentation M r hm A M' r' hMode' hPhys hArc' A₀
+f : Fin A''.count → Disk 2 → ↑(W U) := fun j => (P.E'.disk (P.idx j)).read
+hReg : ∀ (j : Fin A''.count), DiskRegularAt r'.neat (f j)
+D'' : (j : Fin A''.count) → ExchangeBoundaryMark r'.neat (A''.mark j).side (f j) :=
+  fun j =>
+    have hs := ⋯;
+    ⋯.mpr (boundary_mark_off_exchange ⋯ (P.E'.boundary (P.idx j)) ⋯)
+hComp'' : ∀ (j : Fin A''.count), Nonempty (DiskMarkComparison A'' j (f j))
+F' : ExchangeGeometry (band R m b) r'.neat :=
+  { presentation := A'', V := fun j => P.E'.V (P.idx j), openV := ⋯, inV := ⋯,
+    input := fun j => rebuildDiskInput (P.E'.disk (P.idx j)) ⋯,
+    disk := fun j => rebuildDiskResult (P.E'.disk (P.idx j)) ⋯, disjoint := ⋯, boundary := D'', retained := ⋯ }
+e : contourComponents r.neat (P.E'.disk (P.idx C.i)).read → contourComponents N (S.geometry.disk C.i).read
+he : Injective e
+hMid :
+  have F := IndexedContours fun j => diskFrontierPreimage r.neat (if j = C.i then f C.i else (S.geometry.disk j).read);
+  Finite F ∧ Nat.card F ≤ S.complexity
+hFamEq :
+  (fun j => diskFrontierPreimage r.neat (f j)) = fun j =>
+    diskFrontierPreimage r.neat (if j = C.i then f C.i else (S.geometry.disk j).read)
+hMidFin : Finite (IndexedContours fun j => diskFrontierPreimage r.neat (f j))
+⊢ Nat.card (IndexedContours fun j => diskFrontierPreimage r.neat (f j)) ≤ S.complexity
+
+exit=1 killed=None peak_rss_kb=4437344 secs=11 run=078-I3VHalfUpdateReduce

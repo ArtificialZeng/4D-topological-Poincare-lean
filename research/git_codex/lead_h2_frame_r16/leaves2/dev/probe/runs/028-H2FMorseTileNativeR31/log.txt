@@ -1,0 +1,129 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:44:23: error: Application type mismatch: The argument
+  h'
+has type
+  1 < tileRadiusR31 (tileOfHandleR31 q)
+but is expected to have type
+  0 < ?m.92
+in the application
+  mul_pos h'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:92:24: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:96:24: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:102:4: error: linarith failed to find a contradiction
+k : ℕ
+hk : k ≤ 5
+d : ℝ
+hd : 0 < d
+q : Handle k
+y : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (5 - k)) := tileOfHandleR31 q
+hb : ‖y.1‖ ≤ 2 ∧ ‖y.2‖ ≤ 2
+hh :
+  morseNorm 5 (recombine hk (d • (tileOfHandleR31 q).1) ((√2 * d) • (tileOfHandleR31 q).2)) ^ 2 =
+    (d * ‖y.1‖) ^ 2 + (√2 * d * ‖y.2‖) ^ 2
+hsq : √2 ^ 2 = 2
+hnorm : 0 ≤ morseNorm 5 (tileCoords hk d q)
+h1 : 0 ≤ ‖y.1‖
+h2 : 0 ≤ ‖y.2‖
+h1' : (d * ‖y.1‖) ^ 2 ≤ (2 * d) ^ 2
+h2' : (√2 * d * ‖y.2‖) ^ 2 ≤ 8 * d ^ 2
+her : (2 * (√2 * d)) ^ 2 = 8 * d ^ 2
+a✝ : (4 * d) ^ 2 < morseNorm 5 (tileCoords hk d q) ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:192:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(↑(handleInBall q)).2‖ = 1
+in the target expression
+  ‖↑q.2‖ = 1 ↔ S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q) = S.f ↑p + d ^ 2 / 2
+
+case refine_4
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+p : ↑(Crit S)
+V : Set ↑(W U)
+hV : V ∈ 𝓝 ↑p
+limit : ℝ
+hlimit : 0 < limit
+c : MorseNormalChart fiveModel S.f ↑p := S.chart ↑p ⋯ ⋯
+hR : 0 < c.R
+hz : 0 ∈ c.χ.source
+hV' : ↑c.χ ⁻¹' V ∈ 𝓝 0
+r : ℝ
+hr : r > 0
+hrV : ball 0 r ⊆ ↑c.χ ⁻¹' V
+d : ℝ := min (min r c.R) limit / 8
+hd : 0 < d
+hsmall : d < limit
+hsmall_r : 4 * d < r
+hsmall_R : 4 * d < c.R
+g : Handle c.k → MorseModel 5 := tileCoords ⋯ d
+hRad : ∀ (q : Handle c.k), morseNorm 5 (g q) ≤ c.R
+hg : ∀ (q : Handle c.k), g q ∈ c.χ.source
+hv : ∀ (q : Handle c.k), ↑c.χ (g q) ∈ V
+hJ : Continuous[_, instTopologicalSpaceSubtype] (↑c.χ ∘ g)
+iJ : Injective (↑c.χ ∘ g)
+J : C(Handle c.k, ↑(W U)) := { toFun := ↑c.χ ∘ g, continuous_toFun := hJ }
+height : ∀ (q : Handle c.k), S.f (J q) = S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q)
+product :
+  ∀ (q : Handle c.k),
+    ‖CellAttachment.negPart ⋯ (↑c.χ.symm (J q))‖ * ‖CellAttachment.posPart ⋯ (↑c.χ.symm (J q))‖ =
+      √2 * d ^ 2 * tileProductR31 (tileOfHandleR31 q)
+q : Handle (S.chart ↑p ⋯ ⋯).k
+⊢ ‖↑q.2‖ = 1 ↔ S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q) = S.f ↑p + d ^ 2 / 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_frame_r16/leaves2/dev/probe/H2FMorseTileNativeR31.lean:208:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(↑(handleInBall q)).1‖ = 1
+in the target expression
+  ‖↑q.1‖ = 1 ↔
+    S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q) = S.f ↑p - d ^ 2 / 2 ∨
+      √2 * d ^ 2 * tileProductR31 (tileOfHandleR31 q) = √2 * d ^ 2
+
+case refine_6
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+S : MorseState D
+p : ↑(Crit S)
+V : Set ↑(W U)
+hV : V ∈ 𝓝 ↑p
+limit : ℝ
+hlimit : 0 < limit
+c : MorseNormalChart fiveModel S.f ↑p := S.chart ↑p ⋯ ⋯
+hR : 0 < c.R
+hz : 0 ∈ c.χ.source
+hV' : ↑c.χ ⁻¹' V ∈ 𝓝 0
+r : ℝ
+hr : r > 0
+hrV : ball 0 r ⊆ ↑c.χ ⁻¹' V
+d : ℝ := min (min r c.R) limit / 8
+hd : 0 < d
+hsmall : d < limit
+hsmall_r : 4 * d < r
+hsmall_R : 4 * d < c.R
+g : Handle c.k → MorseModel 5 := tileCoords ⋯ d
+hRad : ∀ (q : Handle c.k), morseNorm 5 (g q) ≤ c.R
+hg : ∀ (q : Handle c.k), g q ∈ c.χ.source
+hv : ∀ (q : Handle c.k), ↑c.χ (g q) ∈ V
+hJ : Continuous[_, instTopologicalSpaceSubtype] (↑c.χ ∘ g)
+iJ : Injective (↑c.χ ∘ g)
+J : C(Handle c.k, ↑(W U)) := { toFun := ↑c.χ ∘ g, continuous_toFun := hJ }
+height : ∀ (q : Handle c.k), S.f (J q) = S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q)
+product :
+  ∀ (q : Handle c.k),
+    ‖CellAttachment.negPart ⋯ (↑c.χ.symm (J q))‖ * ‖CellAttachment.posPart ⋯ (↑c.χ.symm (J q))‖ =
+      √2 * d ^ 2 * tileProductR31 (tileOfHandleR31 q)
+q : Handle (S.chart ↑p ⋯ ⋯).k
+⊢ ‖↑q.1‖ = 1 ↔
+    S.f ↑p + d ^ 2 / 2 * tileHeightR31 (tileOfHandleR31 q) = S.f ↑p - d ^ 2 / 2 ∨
+      √2 * d ^ 2 * tileProductR31 (tileOfHandleR31 q) = √2 * d ^ 2
+
+exit=1 killed=None peak_rss_kb=4910416 secs=55 run=028-H2FMorseTileNativeR31

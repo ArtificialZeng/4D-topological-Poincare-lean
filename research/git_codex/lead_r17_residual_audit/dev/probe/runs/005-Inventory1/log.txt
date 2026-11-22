@@ -1,0 +1,139 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U, Nonempty (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+'Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  (A : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁) →
+                    (hg :
+                        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) →
+                      (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+                        (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                          (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                            Poincare4D.CountableBufferedAttachments.actualColimit A hg hsub hbottom htop ≃ₜ
+                              ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+'Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget_holds : Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget
+'Poincare4D.ActualFiniteSelfTransversality.finiteSelfTransversalityTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds : Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget
+'Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Inventory1.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameFinal`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Inventory1.lean:15:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameFinal`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Inventory1.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget_holds`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r17_residual_audit/dev/probe/Inventory1.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualIntegerFramingObstruction.exact_actual_extension_iff_integer_zero`
+Poincare4D.ActualIntegerFramingObstruction.standardTwist_null_iff : ∀ (n : ℤ),
+  (Poincare4D.ActualIntegerFramingObstruction.standardTwist n).Nullhomotopic ↔ n = 0
+@Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii : ∀ {ι : Type u_1} {X : Type u_2} [Finite ι]
+  [inst : TopologicalSpace X] [T2Space X] (E : ι → Type u_3) (S : ι → Type u_4)
+  [inst_2 : (i : ι) → NormedAddCommGroup (E i)] [inst_3 : (i : ι) → TopologicalSpace (S i)]
+  [∀ (i : ι), CompactSpace (S i)] (r : ι → ℝ) (hr : ∀ (i : ι), 0 < r i) (T : (i : ι) → { x // ‖x‖ < r i } × S i → X),
+  (∀ (i : ι), Continuous (T i)) →
+    (Pairwise fun i j => Disjoint (Set.range fun s => T i (⟨0, ⋯⟩, s)) (Set.range fun s => T j (⟨0, ⋯⟩, s))) →
+      ∀ (K : Set X),
+        IsClosed K →
+          (∀ (i : ι) (s : S i), T i (⟨0, ⋯⟩, s) ∉ K) →
+            ∃ epsilon,
+              (∀ (i : ι), 0 < epsilon i ∧ epsilon i ≤ r i) ∧
+                (∀ (i : ι) (x : { x // ‖x‖ < r i }), ‖↑x‖ ≤ epsilon i → ∀ (s : S i), T i (x, s) ∉ K) ∧
+                  ∀ (i j : ι),
+                    i ≠ j →
+                      ∀ (x : { x // ‖x‖ < r i }),
+                        ‖↑x‖ ≤ epsilon i →
+                          ∀ (y : { y // ‖y‖ < r j }), ‖↑y‖ ≤ epsilon j → ∀ (s : S i) (t : S j), T i (x, s) ≠ T j (y, t)
+'Poincare4D.FiniteNormalTubeSeparation.exists_finite_separated_tube_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.TopChainTerminal.terminal_of_ownProduct : Poincare4D.TopChainTerminal.OwnRealizationProduct →
+  ∀ (M : Type u_1) [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+    (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4), Nonempty (M ≃ₜ ↑Poincare4D.Sphere4)
+'Poincare4D.TopChainTerminal.terminal_of_ownProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.TopChainTerminal.ownProduct_of_blockCharts : Poincare4D.TopChainTerminal.OwnRealizationBlockCharts →
+  Poincare4D.TopChainTerminal.OwnRealizationProduct
+Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds : Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget
+'Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds : Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget
+@Poincare4D.CompactBlockStage.actualBlockProductCore : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] (p : M)
+  (U : TopologicalSpace.Opens ↑{p}ᶜ),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U →
+    ∃ D E,
+      Poincare4D.CompactBlockStage.Realizes D E ∧
+        Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+'Poincare4D.CompactBlockStage.actualBlockProductCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Poincare4D.TopChainTerminal.OwnRealizationBlockCharts : Prop :=
+∀ (N : Type) [inst : TopologicalSpace N] [inst_1 : T2Space N] [ChartedSpace Poincare4D.Euclidean4 N]
+  (_h : ContinuousMap.HomotopyEquiv N ↑Poincare4D.Sphere4) (p : N) (c : ChartedSpace Poincare4D.Euclidean4 ↑{p}ᶜ)
+  (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ) (U : TopologicalSpace.Opens ↑{p}ᶜ)
+  (a : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Poincare4D.CompactBlockStage.ActualCompactBlockCharts p U
+def Poincare4D.TopChainTerminal.OwnRealizationProduct : Prop :=
+∀ (N : Type) [inst : TopologicalSpace N] [inst_1 : T2Space N] [ChartedSpace Poincare4D.Euclidean4 N]
+  (_h : ContinuousMap.HomotopyEquiv N ↑Poincare4D.Sphere4) (p : N) (c : ChartedSpace Poincare4D.Euclidean4 ↑{p}ᶜ)
+  (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ) (U : TopologicalSpace.Opens ↑{p}ᶜ)
+  (a : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+structure Poincare4D.H345.R2.CassonExtensionLeaf {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {O : Poincare4D.H1.H1Output R} {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B}
+  (Pk : Poincare4D.H3.PackageR3 B F) : Prop
+number of parameters: 11
+fields:
+  Poincare4D.H345.R2.CassonExtensionLeaf.shell : ∀ (i : ℕ) (t : ↑unitInterval),
+      ⇑((Pk.a.bsys i).casson.map t) '' (Pk.T.N i 7 \ Pk.T.N i 1) = Pk.T.N i 7 \ Pk.T.N i 1
+  Poincare4D.H345.R2.CassonExtensionLeaf.boundary : ∀ (i : ℕ) (t : ↑unitInterval),
+      ∀ x ∈ Poincare4D.H345.R2.finalBoundary Pk i \ Poincare4D.H345.R2.cassonBoundary Pk i,
+        ((Pk.a.bsys i).casson.map t) x = x
+constructor:
+  Poincare4D.H345.R2.CassonExtensionLeaf.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {O : Poincare4D.H1.H1Output R} {B : Poincare4D.H2R5.BlueprintR21 O} {F : Poincare4D.H3.FlowExportR3 B}
+    {Pk : Poincare4D.H3.PackageR3 B F}
+    (shell :
+      ∀ (i : ℕ) (t : ↑unitInterval),
+        ⇑((Pk.a.bsys i).casson.map t) '' (Pk.T.N i 7 \ Pk.T.N i 1) = Pk.T.N i 7 \ Pk.T.N i 1)
+    (boundary :
+      ∀ (i : ℕ) (t : ↑unitInterval),
+        ∀ x ∈ Poincare4D.H345.R2.finalBoundary Pk i \ Poincare4D.H345.R2.cassonBoundary Pk i,
+          ((Pk.a.bsys i).casson.map t) x = x) :
+    Poincare4D.H345.R2.CassonExtensionLeaf Pk
+def Poincare4D.H345.R4.H4WhitneyFramingLeaf : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : Poincare4D.H1.H1Output R} →
+                {B : Poincare4D.H2R5.BlueprintR21 O} →
+                  {F : Poincare4D.H3.FlowExportR3 B} →
+                    {Pk : Poincare4D.H3.PackageR3 B F} →
+                      {H : Poincare4D.H345.R2.H4Read Pk} → Poincare4D.H345.R4.H4BoundaryPhaseReads H → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {R} {O} {B} {F} {Pk} {H} M =>
+  (∀ (i : ℕ) (j : Fin (Pk.T.Bconstructed (i + 1)).count), (M.b i j).phase.defect ⋯ = 0) ∧
+    ∀ (i : ℕ) (j : Fin (Pk.X.XT i).count), (M.x i j).phase.defect ⋯ = 0
+
+exit=1 killed=None peak_rss_kb=5084864 secs=33 run=005-Inventory1

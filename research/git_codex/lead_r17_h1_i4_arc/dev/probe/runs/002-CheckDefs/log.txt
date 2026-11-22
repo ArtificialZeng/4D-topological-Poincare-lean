@@ -1,0 +1,266 @@
+def Poincare4D.H1.Handle.I4U.I4HomotopicHalfArcLeaf : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R =>
+  ∀ (m n b₂ : ℕ),
+    0 < n →
+      ∀ (X : Set ↑(Poincare4D.Section10Skeleton.W U)) (N : Poincare4D.H1.NeatFrontier U X),
+        Poincare4D.H1.Handle.I4T.ConnectedStage2Core R m n X →
+          ∀ (hState : Poincare4D.H1.Handle.I4U.Stage2FixedBandState R m n b₂ X)
+            (x₀ : ↑(Poincare4D.H1.Handle.I4C.frontierSide (Poincare4D.H1.Handle.minusSide n) X)),
+            have xS := ⟨↑x₀, ⋯⟩;
+            ∀ (δ : Path xS xS),
+              ∃ S,
+                (S 0).placement = Poincare4D.H1.Handle.Placement.half (Poincare4D.H1.Handle.minusSide n) ∧
+                  (S 0).k = 1 ∧
+                    ∃ O,
+                      IsOpen O ∧
+                        (S 0).disk ⊆ O ∧
+                          closure O ⊆ Poincare4D.H1.band R m b₂ ∧
+                            ∃ δ', (∀ (t : ↑unitInterval), ↑(δ' t) ∈ frontier X ∪ (S 0).disk) ∧ δ.Homotopic δ'
+def Poincare4D.H1.Handle.I4U.Stage2FixedBandState : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U →
+              ℕ → ℕ → ℕ → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R m n b₂ Y =>
+  Poincare4D.H1.originalTail R b₂ ⊆ Y ∧
+    Poincare4D.H1.Handle.I4C.I4ArchFree (Poincare4D.H1.Handle.minusSide n) Y ∧
+      Poincare4D.H1.Handle.I4U.FrontierRelPi1InBand (Poincare4D.H1.Handle.minusSide n) (Poincare4D.H1.band R m b₂) Y
+def Poincare4D.H1.Handle.I4T.ConnectedStage2Core : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U →
+              ℕ → ℕ → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} R m n Y =>
+  IsClosed Y ∧
+    Y ⊆ {x | R.inputs.level m < R.function x} ∧
+      Poincare4D.H1.InvUpTo 3 n Y ∧
+        Poincare4D.H1.Handle.ComponentsMeetFrontier U (Poincare4D.H1.Handle.minusSide n) Y ∧
+          Poincare4D.H1.Handle.I4C.FrontierComponentsMeetSide U (Poincare4D.H1.Handle.minusSide n) Y ∧
+            Subsingleton (ConnectedComponents ↑(frontier Y))
+structure Poincare4D.H1.Handle.HandleSiteR2 {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} (X : Set ↑(Poincare4D.Section10Skeleton.W U)) (N : Poincare4D.H1.NeatFrontier U X)
+  (mode : Poincare4D.H1.Handle.Mode) : Type
+number of parameters: 7
+fields:
+  Poincare4D.H1.Handle.HandleSiteR2.k : ℕ
+  Poincare4D.H1.Handle.HandleSiteR2.one_le : 1 ≤ self.k
+  Poincare4D.H1.Handle.HandleSiteR2.le_two : self.k ≤ 2
+  Poincare4D.H1.Handle.HandleSiteR2.placement : Poincare4D.H1.Handle.Placement
+  Poincare4D.H1.Handle.HandleSiteR2.core : Poincare4D.H1.Handle.Disk self.k → ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H1.Handle.HandleSiteR2.smooth : ContMDiff (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk self.k))
+      Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) self.core
+  Poincare4D.H1.Handle.HandleSiteR2.injOn : Set.InjOn self.core (Poincare4D.H1.Handle.coreDom self.placement self.k)
+  Poincare4D.H1.Handle.HandleSiteR2.immersion : ∀ x ∈ Poincare4D.H1.Handle.coreDom self.placement self.k,
+      Function.Injective ⇑(mfderiv% self.core x)
+  Poincare4D.H1.Handle.HandleSiteR2.in_stratum : Poincare4D.H1.Handle.CoreStratum self.placement self.core
+  Poincare4D.H1.Handle.HandleSiteR2.attaching : self.core '' Poincare4D.H1.Handle.attachArc self.placement self.k ⊆
+      frontier X
+  Poincare4D.H1.Handle.HandleSiteR2.side : self.core ''
+        (Poincare4D.H1.Handle.coreDom self.placement self.k \ Poincare4D.H1.Handle.attachArc self.placement self.k) ⊆
+      Poincare4D.H1.Handle.coreSide X mode
+  Poincare4D.H1.Handle.HandleSiteR2.transverse : ∀ x ∈ Poincare4D.H1.Handle.attachArc self.placement self.k,
+      Poincare4D.H1.Handle.Transverse mode (N.ρ ∘ self.core) x
+  Poincare4D.H1.Handle.HandleSiteR2.face_transverse : Poincare4D.H1.Handle.FaceTransverse self.placement self.core
+constructor:
+  Poincare4D.H1.Handle.HandleSiteR2.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)} {N : Poincare4D.H1.NeatFrontier U X}
+    {mode : Poincare4D.H1.Handle.Mode} (k : ℕ) (one_le : 1 ≤ k) (le_two : k ≤ 2)
+    (placement : Poincare4D.H1.Handle.Placement)
+    (core : Poincare4D.H1.Handle.Disk k → ↑(Poincare4D.Section10Skeleton.W U))
+    (smooth :
+      ContMDiff (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk k)) Poincare4D.NativeComparisonTransport.nativeModel
+        (↑⊤) core)
+    (injOn : Set.InjOn core (Poincare4D.H1.Handle.coreDom placement k))
+    (immersion : ∀ x ∈ Poincare4D.H1.Handle.coreDom placement k, Function.Injective ⇑(mfderiv% core x))
+    (in_stratum : Poincare4D.H1.Handle.CoreStratum placement core)
+    (attaching : core '' Poincare4D.H1.Handle.attachArc placement k ⊆ frontier X)
+    (side :
+      core '' (Poincare4D.H1.Handle.coreDom placement k \ Poincare4D.H1.Handle.attachArc placement k) ⊆
+        Poincare4D.H1.Handle.coreSide X mode)
+    (transverse : ∀ x ∈ Poincare4D.H1.Handle.attachArc placement k, Poincare4D.H1.Handle.Transverse mode (N.ρ ∘ core) x)
+    (face_transverse : Poincare4D.H1.Handle.FaceTransverse placement core) : Poincare4D.H1.Handle.HandleSiteR2 X N mode
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/CheckDefs.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.Handle.I4C.band`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/dev/probe/CheckDefs.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.Handle.NeatFrontier`
+def Poincare4D.H1.Handle.sideSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    (U : TopologicalSpace.Opens P) → Poincare4D.H1.Handle.Side → Set ↑(Poincare4D.Section10Skeleton.W U) :=
+fun {P} [TopologicalSpace P] U x =>
+  match x with
+  | Poincare4D.H1.Handle.Side.bottom => Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+  | Poincare4D.H1.Handle.Side.top => Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+structure Poincare4D.H1.Handle.H1I2.ArcRequest {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (X : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 4
+fields:
+  Poincare4D.H1.Handle.H1I2.ArcRequest.placement : Poincare4D.H1.Handle.Placement
+  Poincare4D.H1.Handle.H1I2.ArcRequest.not_mixed : ∀ (s : Poincare4D.H1.Handle.Side),
+      self.placement ≠ Poincare4D.H1.Handle.Placement.mixed s
+  Poincare4D.H1.Handle.H1I2.ArcRequest.support : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H1.Handle.H1I2.ArcRequest.open_support : IsOpen self.support
+  Poincare4D.H1.Handle.H1I2.ArcRequest.source : ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H1.Handle.H1I2.ArcRequest.target : ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H1.Handle.H1I2.ArcRequest.distinct : self.source ≠ self.target
+  Poincare4D.H1.Handle.H1I2.ArcRequest.path : Path self.source self.target
+  Poincare4D.H1.Handle.H1I2.ArcRequest.in_support : Set.range ⇑self.path ⊆ self.support
+  Poincare4D.H1.Handle.H1I2.ArcRequest.in_stratum : Set.range ⇑self.path ⊆
+      Poincare4D.H1.Handle.H1I2.arcStratum U self.placement
+  Poincare4D.H1.Handle.H1I2.ArcRequest.source_frontier : self.source ∈ frontier X
+  Poincare4D.H1.Handle.H1I2.ArcRequest.target_frontier : self.target ∈ frontier X
+  Poincare4D.H1.Handle.H1I2.ArcRequest.outside : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → self.path t ∉ X
+constructor:
+  Poincare4D.H1.Handle.H1I2.ArcRequest.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    {X : Set ↑(Poincare4D.Section10Skeleton.W U)} (placement : Poincare4D.H1.Handle.Placement)
+    (not_mixed : ∀ (s : Poincare4D.H1.Handle.Side), placement ≠ Poincare4D.H1.Handle.Placement.mixed s)
+    (support : Set ↑(Poincare4D.Section10Skeleton.W U)) (open_support : IsOpen support)
+    (source target : ↑(Poincare4D.Section10Skeleton.W U)) (distinct : source ≠ target) (path : Path source target)
+    (in_support : Set.range ⇑path ⊆ support)
+    (in_stratum : Set.range ⇑path ⊆ Poincare4D.H1.Handle.H1I2.arcStratum U placement)
+    (source_frontier : source ∈ frontier X) (target_frontier : target ∈ frontier X)
+    (outside : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → path t ∉ X) : Poincare4D.H1.Handle.H1I2.ArcRequest X
+def Poincare4D.H1.Handle.H1I2.ARCTransport.CoreFor : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {X : Set ↑(Poincare4D.Section10Skeleton.W U)} →
+          Poincare4D.H1.NeatFrontier U X → Poincare4D.H1.Handle.H1I2.ArcRequest X → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {X} N A =>
+  ∃ f,
+    ContMDiff (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk 1)) Poincare4D.NativeComparisonTransport.nativeModel
+        (↑⊤) f ∧
+      Set.InjOn f (Poincare4D.H1.Handle.coreDom A.placement 1) ∧
+        (∀ x ∈ Poincare4D.H1.Handle.coreDom A.placement 1, Function.Injective ⇑(mfderiv% f x)) ∧
+          Poincare4D.H1.Handle.CoreStratum A.placement f ∧
+            f '' Poincare4D.H1.Handle.attachArc A.placement 1 = {A.source, A.target} ∧
+              f '' (Poincare4D.H1.Handle.coreDom A.placement 1 \ Poincare4D.H1.Handle.attachArc A.placement 1) ⊆ Xᶜ ∧
+                (∀ x ∈ Poincare4D.H1.Handle.attachArc A.placement 1,
+                    Poincare4D.H1.Handle.Transverse Poincare4D.H1.Handle.Mode.attach (N.ρ ∘ f) x) ∧
+                  f '' Poincare4D.H1.Handle.coreDom A.placement 1 ⊆ A.support
+structure Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  (N : Poincare4D.H1.NeatFrontier U X) (A : Poincare4D.H1.Handle.H1I2.ArcRequest X)
+  (C : Poincare4D.H1.Handle.H1I2.ARCTransport.TargetCollar N A) : Type
+number of parameters: 8
+fields:
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.seed : Poincare4D.H1.Handle.H1I2.ARCTransport.Seed N A
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.tip : self.seed.tip = C.axis (3 * C.ε)
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.b : ℝ
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.d : ℝ
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.b_pos : 0 < self.b
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.b_le : self.b ≤ 1
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.d_pos : 0 < self.d
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.straight : ∀ t ∈ Set.Icc (1 - self.b) 1,
+      self.seed.core (EuclideanSpace.single 0 t) = C.axis (3 * C.ε + self.d * (1 - t))
+constructor:
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    {N : Poincare4D.H1.NeatFrontier U X} {A : Poincare4D.H1.Handle.H1I2.ArcRequest X}
+    {C : Poincare4D.H1.Handle.H1I2.ARCTransport.TargetCollar N A}
+    (seed : Poincare4D.H1.Handle.H1I2.ARCTransport.Seed N A) (tip : seed.tip = C.axis (3 * C.ε)) (b d : ℝ)
+    (b_pos : 0 < b) (b_le : b ≤ 1) (d_pos : 0 < d)
+    (straight : ∀ t ∈ Set.Icc (1 - b) 1, seed.core (EuclideanSpace.single 0 t) = C.axis (3 * C.ε + d * (1 - t))) :
+    Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared N A C
+structure Poincare4D.H1.Handle.H1I2.ARCTransport.Connector {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+  {N : Poincare4D.H1.NeatFrontier U X} {A : Poincare4D.H1.Handle.H1I2.ArcRequest X}
+  {C : Poincare4D.H1.Handle.H1I2.ARCTransport.TargetCollar N A}
+  (D : Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared N A C) : Type
+number of parameters: 9
+fields:
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.core : Poincare4D.H1.Handle.Disk 1 →
+      Poincare4D.H1.Handle.H1I2.ARCTransport.St A
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.smooth : ContMDiff
+      (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk 1)) Poincare4D.NativeComparisonTransport.nativeModel (↑⊤)
+      (Poincare4D.H1.Handle.H1I2.ARCTransport.ambient self.core)
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.injOn : Set.InjOn self.core
+      (Poincare4D.H1.Handle.coreDom A.placement 1)
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.immersion : ∀ t ∈ Poincare4D.H1.Handle.coreDom A.placement 1,
+      Function.Injective ⇑(mfderiv% (Poincare4D.H1.Handle.H1I2.ARCTransport.ambient self.core) t)
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.start : self.core Poincare4D.H1.Handle.H1I2.ARCTransport.left =
+      D.seed.tip
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.finish : ↑(self.core Poincare4D.H1.Handle.H1I2.ARCTransport.right) =
+      A.target
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.outside : ∀ t ∈ Poincare4D.H1.Handle.coreDom A.placement 1,
+      t ≠ Poincare4D.H1.Handle.H1I2.ARCTransport.right → ↑(self.core t) ∉ X
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.support : Poincare4D.H1.Handle.H1I2.ARCTransport.ambient self.core ''
+        Poincare4D.H1.Handle.coreDom A.placement 1 ⊆
+      A.support
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.transverse : Poincare4D.H1.Handle.Transverse
+      Poincare4D.H1.Handle.Mode.attach (N.ρ ∘ Poincare4D.H1.Handle.H1I2.ARCTransport.ambient self.core)
+      Poincare4D.H1.Handle.H1I2.ARCTransport.right
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.intersection : D.seed.core ''
+          Poincare4D.H1.Handle.coreDom A.placement 1 ∩
+        self.core '' Poincare4D.H1.Handle.coreDom A.placement 1 =
+      {D.seed.tip}
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.b : ℝ
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.d : ℝ
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.b_pos : 0 < self.b
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.b_le : self.b ≤ 1
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.d_pos : 0 < self.d
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.straight : ∀ t ∈ Set.Icc (-1) (-1 + self.b),
+      self.core (EuclideanSpace.single 0 t) = C.axis (3 * C.ε - self.d * (t + 1))
+constructor:
+  Poincare4D.H1.Handle.H1I2.ARCTransport.Connector.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {X : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    {N : Poincare4D.H1.NeatFrontier U X} {A : Poincare4D.H1.Handle.H1I2.ArcRequest X}
+    {C : Poincare4D.H1.Handle.H1I2.ARCTransport.TargetCollar N A}
+    {D : Poincare4D.H1.Handle.H1I2.ARCTransport.Prepared N A C}
+    (core : Poincare4D.H1.Handle.Disk 1 → Poincare4D.H1.Handle.H1I2.ARCTransport.St A)
+    (smooth :
+      ContMDiff (modelWithCornersSelf ℝ (Poincare4D.H1.Handle.Disk 1)) Poincare4D.NativeComparisonTransport.nativeModel
+        (↑⊤) (Poincare4D.H1.Handle.H1I2.ARCTransport.ambient core))
+    (injOn : Set.InjOn core (Poincare4D.H1.Handle.coreDom A.placement 1))
+    (immersion :
+      ∀ t ∈ Poincare4D.H1.Handle.coreDom A.placement 1,
+        Function.Injective ⇑(mfderiv% (Poincare4D.H1.Handle.H1I2.ARCTransport.ambient core) t))
+    (start : core Poincare4D.H1.Handle.H1I2.ARCTransport.left = D.seed.tip)
+    (finish : ↑(core Poincare4D.H1.Handle.H1I2.ARCTransport.right) = A.target)
+    (outside :
+      ∀ t ∈ Poincare4D.H1.Handle.coreDom A.placement 1,
+        t ≠ Poincare4D.H1.Handle.H1I2.ARCTransport.right → ↑(core t) ∉ X)
+    (support :
+      Poincare4D.H1.Handle.H1I2.ARCTransport.ambient core '' Poincare4D.H1.Handle.coreDom A.placement 1 ⊆ A.support)
+    (transverse :
+      Poincare4D.H1.Handle.Transverse Poincare4D.H1.Handle.Mode.attach
+        (N.ρ ∘ Poincare4D.H1.Handle.H1I2.ARCTransport.ambient core) Poincare4D.H1.Handle.H1I2.ARCTransport.right)
+    (intersection :
+      D.seed.core '' Poincare4D.H1.Handle.coreDom A.placement 1 ∩ core '' Poincare4D.H1.Handle.coreDom A.placement 1 =
+        {D.seed.tip})
+    (b d : ℝ) (b_pos : 0 < b) (b_le : b ≤ 1) (d_pos : 0 < d)
+    (straight : ∀ t ∈ Set.Icc (-1) (-1 + b), core (EuclideanSpace.single 0 t) = C.axis (3 * C.ε - d * (t + 1))) :
+    Poincare4D.H1.Handle.H1I2.ARCTransport.Connector D
+@Poincare4D.H1.Handle.H1I2.arcSiteLeaf_holds : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}, Poincare4D.H1.Handle.H1I2.ArcSiteLeaf U
+@Poincare4D.H1.Handle.I4C.isOpen_band : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m b : ℕ),
+  IsOpen (Poincare4D.H1.band R m b)
+@Poincare4D.H1.Handle.I4C.handleSiteFromComplement : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {X : Set ↑(Poincare4D.Section10Skeleton.W U)} →
+              {N : Poincare4D.H1.NeatFrontier U X} →
+                Poincare4D.H1.Handle.HandleSiteR2 {x | N.ρ x ≤ N.c} (Poincare4D.H1.Handle.negNeat N)
+                    Poincare4D.H1.Handle.Mode.attach →
+                  Poincare4D.H1.Handle.HandleSiteR2 X N Poincare4D.H1.Handle.Mode.subtract
+
+exit=1 killed=None peak_rss_kb=4379216 secs=15 run=002-CheckDefs

@@ -1,0 +1,85 @@
+import R3CB8RadialContact
+import R3CB8ShadowRays
+import Poincare4D.FiniteTubeCoreCoordinates
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 2048
+set_option maxHeartbeats 450000
+open Set Topology
+open scoped ContinuousMap
+
+namespace Poincare4D.Row34R31
+open PlacementContractR3 Thm51Rows34
+open Thm51Rows34.R2 (AnnulusCircle)
+open FiniteBranchingPlumbingTower (LevelTree PortIndex childCount)
+open DifferentialGeometry.Topology (loopCircle)
+open GlobalSelfPlumbing (normalRadius portRadius)
+open Row34R3 (radialTorusTrack)
+
+/-- An actual terminal cylinder meets the literal pushed torus in the local
+plumbing face for either sign and every inward radial time. -/
+theorem shadowRay_meets_pushedTorus (Q : LevelTree) (a : PortIndex Q 3)
+    {ε : ℝ} (he : 0 < ε) (he' : ε < 1) :
+    ∃ (z : AnnulusCircle Q a) (u : unitInterval) (p : S1 × S1),
+      (u : ℝ) = 1-ε ∧ (0 : ℝ) < u.val ∧ u.val < 1 ∧
+      shadowRay Q a (z,u) = radialTorusTrack Q 3 3 le_rfl a he he' (1,p) := by
+  let s := Q.sign 3 a.1
+  let n := childCount Q 3 a
+  let b := s a.2
+  let u : unitInterval := ⟨1-ε,by constructor <;> linarith⟩
+  have hu : 0 < u.val := by dsimp [u]; linarith
+  have hlt : u.val < 1 := by dsimp [u]; linarith
+  let x := inwardContactOffset u.val
+  have hx := inwardContactOffset_bounds hu u.property.2
+  let t := rightArmTime b x ⟨hx.1.le,hx.2.le⟩
+  let ph : loopCircle := (((t : ℝ)/2 : ℝ) : loopCircle)
+  let z := (FiniteOuterCoordinates.circleCoordinate n).symm ph
+  let p : S1 := Circle.exp (rightArmAngle b)
+  let l := TwoKinkGeneratorTubes.oldLocalCore b t
+  have hgen : generatorCircle Q 3 a z = FiniteKinkPlumbing.localInclusion s a.2 l := by
+    change ExplicitFiniteGeneratorTubes.tube s a.2 (FiniteOuterCoordinates.torusCoordinates n
+      (ExplicitFiniteGeneratorTubes.radius s a.2) (ExplicitFiniteGeneratorTubes.radius_pos s a.2)
+      (z,GlobalPlumbingCore.normalZero)) = _
+    rw [FiniteOuterCoordinates.torusCoordinates_core]
+    change ExplicitFiniteGeneratorTubes.coreCircle s a.2 (FiniteOuterCoordinates.circleCoordinate n z) = _
+    rw [ExplicitFiniteGeneratorTubes.coreCircle_eq_original]
+    rw [show FiniteOuterCoordinates.circleCoordinate n z = ph from
+      (FiniteOuterCoordinates.circleCoordinate n).apply_symm_apply _, FiniteKinkGeneratorTubes.coreCircle_first_half]
+  have tl : KinkyPlumbing.closedRealization b (by norm_num : normalRadius ≤ portRadius) l =
+      topGeneratorCoordinates b t :=
+    congrArg Subtype.val ((KinkyPlumbing.closedPlumbingHomeomorph b _).apply_symm_apply _)
+  have hrad : u.val*normalRadius+(2-u.val)*x = ThreeStageMeridian.faceRadius :=
+    (radialContact_iff u.property.2).2 rfl
+  have hxy : KinkyPlumbing.closedRealization b (by norm_num : normalRadius ≤ portRadius)
+      (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u,l)) =
+      ((normalRadius*(1-ε)) • (p : ℂ),ThreeStageMeridian.faceRadius • (p : ℂ)) := by
+    have H := BlockSpineConstruction.localCoordinates_homotopy b l u
+    change _ = BlockSpineConstruction.localCylinder u
+      (KinkyPlumbing.closedRealization b (by norm_num : normalRadius ≤ portRadius) l) at H
+    rw [H,tl]
+    change BlockSpineConstruction.localCylinder u (topGeneratorCoordinates b (rightArmTime b x _)) = _
+    rw [rightArmFlow,hrad]
+    apply Prod.ext
+    · congr 1
+      change (1-ε)*normalRadius = normalRadius*(1-ε)
+      ring
+    · rfl
+  refine ⟨z,u,(p,p),rfl,hu,hlt,?_⟩
+  rw [shadowRay_read,hgen,FiniteKinkRetraction.homotopyFun_local]
+  let e := KinkyPlumbing.closedPlumbingHomeomorph b (by norm_num : normalRadius ≤ portRadius)
+  change blockIn Q 3 3 le_rfl a.1
+    (FiniteKinkPlumbing.localInclusion s a.2 (GlobalPlumbingRetraction.localHomotopy b (unitInterval.symm u,l))) =
+    blockIn Q 3 3 le_rfl a.1 (FiniteKinkPlumbing.localInclusion s a.2
+      (e.symm ⟨(normalRadius*(1-ε*(1:unitInterval).val) • (p : ℂ),
+        ThreeStageMeridian.faceRadius • (p : ℂ)),_⟩))
+  apply congrArg (fun y : GlobalSelfPlumbing.LocalPatch b =>
+    blockIn Q 3 3 le_rfl a.1 (FiniteKinkPlumbing.localInclusion s a.2 y))
+  apply e.injective
+  rw [e.apply_symm_apply]
+  apply Subtype.ext
+  change _ = (normalRadius*(1-ε*1) • (p : ℂ),ThreeStageMeridian.faceRadius • (p : ℂ))
+  simpa only [mul_one] using hxy
+
+end Poincare4D.Row34R31

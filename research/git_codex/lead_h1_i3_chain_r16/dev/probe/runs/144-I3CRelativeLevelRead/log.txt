@@ -1,0 +1,117 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:75:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - 0
+in the target expression
+  fderiv ℝ (N.ρ ∘ f) z - 0 z = fderiv ℝ (N.ρ ∘ f) z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (ball 0 1)
+hBand : MapsTo f (ball 0 1) (band R m b)
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+ε : ℝ
+hε : 0 < ε
+flow : ↑(W U) × ℝ → ↑(W U)
+hFlow : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ flow (O ×ˢ Ioo (-ε) ε)
+hZero : ∀ w ∈ O, flow (w, 0) = w
+hLevel : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, N.ρ (flow (w, t)) = N.ρ w + t
+hStay : MapsTo flow (O ×ˢ Ioo (-ε) ε) (band R m b)
+hSide : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, ∀ (s : Side), flow (w, t) ∈ sideSet U s ↔ w ∈ sideSet U s
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hSupp : tsupport χ ∩ ball 0 1 ⊆ f ⁻¹' O
+hFixed : ∀ z ∈ ball 0 1, χ z = 0 → N.ρ (f z) = N.c → fderiv ℝ (N.ρ ∘ f) z ≠ 0
+A : Set ℂ := ball 0 1
+V : Set ℂ := A ∩ f ⁻¹' O
+hV : IsOpen V
+u : ℂ → ℝ := N.ρ ∘ f - fun x => N.c
+hu : ContDiffOn ℝ 2 u A
+z : ℂ
+hz : z ∈ A
+h : ContDiffOn ℝ ∞ (N.ρ ∘ f) (ball 0 1)
+hzN : ball 0 1 ∈ 𝓝 z
+hd : DifferentiableAt ℝ (N.ρ ∘ f) z
+⊢ fderiv ℝ (N.ρ ∘ f) z - 0 z = fderiv ℝ (N.ρ ∘ f) z
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:97:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:117:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:119:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:123:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:125:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:128:12: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `g ?z` is a value of type
+  ↑(W U)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CRelativeLevelRead.lean:143:90: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - 0
+in the target expression
+  fderiv ℝ (N.ρ ∘ g) z - 0 z = 0
+
+case refine_3
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+f : ℂ → ↑(W U)
+hf : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ f (ball 0 1)
+hBand : MapsTo f (ball 0 1) (band R m b)
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+ε : ℝ
+hε : 0 < ε
+flow : ↑(W U) × ℝ → ↑(W U)
+hFlow : ContMDiffOn (nativeModel.prod 𝓘(ℝ, ℝ)) nativeModel ∞ flow (O ×ˢ Ioo (-ε) ε)
+hZero : ∀ w ∈ O, flow (w, 0) = w
+hLevel : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, N.ρ (flow (w, t)) = N.ρ w + t
+hStay : MapsTo flow (O ×ˢ Ioo (-ε) ε) (band R m b)
+hSide : ∀ w ∈ O, ∀ t ∈ Ioo (-ε) ε, ∀ (s : Side), flow (w, t) ∈ sideSet U s ↔ w ∈ sideSet U s
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hχI : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hSupp : tsupport χ ∩ ball 0 1 ⊆ f ⁻¹' O
+hFixed : ∀ z ∈ ball 0 1, χ z = 0 → N.ρ (f z) = N.c → fderiv ℝ (N.ρ ∘ f) z ≠ 0
+A : Set ℂ := ball 0 1
+V : Set ℂ := A ∩ f ⁻¹' O
+hV : IsOpen V
+u : ℂ → ℝ := N.ρ ∘ f - fun x => N.c
+hu : ContDiffOn ℝ 2 u A
+huD : ∀ z ∈ A, fderiv ℝ u z = fderiv ℝ (N.ρ ∘ f) z
+hFixed' : ∀ z ∈ A, χ z = 0 → u z = 0 → fderiv ℝ u z ≠ 0
+p : ScalarParameter
+hp : ‖p‖ < ε / 3
+hreg : ∀ z ∈ A, scalarPerturb u χ p z = 0 → fderiv ℝ (scalarPerturb u χ p) z ≠ 0
+a : ℂ → ℝ := fun z => χ z * affineParameter p z
+ha : ContDiff ℝ ∞ a
+haSmall : ∀ z ∈ A, a z ∈ Ioo (-ε) ε
+g : ℂ → ↑(W U) := fun z => if z ∈ V then flow (f z, a z) else f z
+hg₀ : ∀ (z : ℂ), χ z = 0 → g z = f z
+hgOn : ContMDiffOn 𝓘(ℝ, ℂ) nativeModel ∞ g A
+hVal : ∀ w ∈ A, N.ρ (g w) - N.c = scalarPerturb u χ p w
+z : ℂ
+hz : z ∈ ball 0 1
+h0 : N.ρ (g z) = N.c
+hDeriv : fderiv ℝ (N.ρ ∘ g) z = 0
+hE : (N.ρ ∘ g - fun x => N.c) =ᶠ[𝓝 z] scalarPerturb u χ p
+h : ContDiffOn ℝ ∞ (N.ρ ∘ g) A
+hd : DifferentiableAt ℝ (N.ρ ∘ g) z
+⊢ fderiv ℝ (N.ρ ∘ g) z - 0 z = 0
+
+exit=1 killed=None peak_rss_kb=4332784 secs=23 run=144-I3CRelativeLevelRead

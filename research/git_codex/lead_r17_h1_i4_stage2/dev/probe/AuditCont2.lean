@@ -1,0 +1,44 @@
+import I4TRouteEvidence
+import I4TRankStep
+import I4TConnecting
+import I4TTruthCore
+import I4TArchConnecting
+import I4TDiskAttachH2
+import I4TFiniteDiskSpan
+import I4TBatchKernel
+import I4TResidueAttack
+import I4THalfHandleH2
+import I4TTwoStepStage2
+
+open Poincare4D.H1.Handle.I4T
+
+#print axioms i4AllowedR22_mixed_two
+#print axioms controlled_step_forces_top
+#print axioms i4Stage2ArchFreeR23_of_rank_drop_step
+#print axioms range_frontier_eq_ker
+#print axioms no_mixed_handleSiteR2
+#print axioms interiorKillable_connecting_eq_zero
+#print axioms controlled_step_forces_connecting_zero_uncond
+#print axioms h1_corner_surj_side
+#print axioms frontier_to_minusBoundary_surjective_of_archFree
+#print axioms minusConnecting_eq_zero_of_stage2_state
+#print axioms disk1_relativeH2_subsingleton
+#print axioms diskAttachment_relativeH2_bijective
+#print axioms finite_disk_union_mem_nullFrontier
+#print axioms any_batch_kill_mem_nullFrontier
+#print axioms rank_drop_step_forces_nullFrontier_top_of_rank_one
+#print axioms controlled_step_forces_nullFrontier_top
+#print axioms clopen_frontier_disk_mem_one_side
+#print axioms z2_avoids_both_axes
+#print axioms exists_coprime_cyclic_rank_one
+#print axioms rankDropStep_input_producers
+#print axioms half_subtract_trace_bijective
+#print axioms half_subtract_kills_only_zero
+#print axioms h2GenBound_iff_of_half_subtract
+#print axioms two_step_rank_drop_of_rank_drop_step
+#print axioms i4Stage2ArchFreeR23_of_two_step_rank_drop
+#print axioms i4GeometryWR22_of_stage1_and_two_step_rank_drop
+#print axioms connected_frontier_of_interior_subtract
+#print axioms i4GeometryWR22_of_stage1_stage2_R24
+#print axioms exists_anchored_r24_realization
+#print axioms i4Stage2ConnectedR24_of_half_prep_leaf

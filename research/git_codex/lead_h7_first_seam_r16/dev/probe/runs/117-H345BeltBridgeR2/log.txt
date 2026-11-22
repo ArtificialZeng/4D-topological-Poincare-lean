@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H345BeltBridgeR2.lean:43:75: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+Q : JointExportR4 B
+Pk : PackageR4 B Q
+Ho : H4OutputR4 Pk
+H : H4Read Pk.toR3
+move : ℕ → Section10SkeletonR2.AmbientIsotopyR2 U
+hp : ∀ (i : ℕ) (j : Fin (Pk.toR3.T.Bconstructed i).count), (H.plus i j).track = (Ho.H.Bchosen i j).tube.box.target
+hm :
+  ∀ (i : ℕ) (j : Fin (Pk.toR3.T.Bconstructed (i + 1)).count), (H.minus i j).track = (Ho.Hm.chosen i j).tube.box.target
+⊢ ((move 0).support ⊆ (⋃ j, (Ho.H.Bchosen 0 j).tube.box.target) ∪ (Pk.toR3.a.bsys 0).casson.support ∧
+      ∀ (i : ℕ),
+        (move (i + 1)).support ⊆
+          ((⋃ j, (Ho.H.Bchosen (i + 1) j).tube.box.target) ∪ ⋃ j, (Ho.Hm.chosen i j).tube.box.target) ∪
+            (Pk.toR3.a.bsys (i + 1)).casson.support) ↔
+    (move 0).support ⊆
+        (⋃ j, (Ho.H.Bchosen 0 j).tube.box.target) ∪ ((Pk.toR3.a.toR2 Q.flowExport.flow).bsys 0).casson.support ∧
+      ∀ (i : ℕ),
+        (move (i + 1)).support ⊆
+          ((⋃ j, (Ho.H.Bchosen (i + 1) j).tube.box.target) ∪ ⋃ j, (Ho.Hm.chosen i j).tube.box.target) ∪
+            ((Pk.toR3.a.toR2 Q.flowExport.flow).bsys (i + 1)).casson.support
+
+exit=1 killed=None peak_rss_kb=5059056 secs=22 run=117-H345BeltBridgeR2

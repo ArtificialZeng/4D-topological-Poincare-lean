@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/local/dev/probe/B2CHalfBirthDeriv.lean:33:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% fun x => (x.1, (h ∘ Prod.snd) x)) x
+in the target expression
+  Surjective ⇑((mfderiv% fun z => (z.1, h z.2)) x)
+
+x : HX
+h : ↑unitInterval → ℝ := Subtype.val
+hs : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ h
+hh : MDiffAt h x.2
+hfst : MDiffAt Prod.fst x
+hsnd : MDiffAt Prod.snd x
+⊢ Surjective ⇑((mfderiv% fun z => (z.1, h z.2)) x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/local/dev/probe/B2CHalfBirthDeriv.lean:54:83: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/local/dev/probe/B2CHalfBirthDeriv.lean:77:2: error: unsolved goals
+case mpr
+h : E5 → ℝ
+hh : ContDiff ℝ ∞ h
+c : ℝ
+x : ↑HW
+hs : ContDiff ℝ ∞ fun z => h z + c
+he : fderiv ℝ h (readBirth x) = 0
+⊢ (↑(NormedSpace.fromTangentSpace (h (readBirth x) + c)).symm ∘SL 0) ∘SL mfderiv% readBirth x = 0
+
+exit=1 killed=None peak_rss_kb=4301888 secs=110 run=030-B2CHalfBirthDeriv

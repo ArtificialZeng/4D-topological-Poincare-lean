@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_chain_r16/dev/probe/I3CAnchoredRetention.lean:137:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Path.Homotopic.Quotient.mk us
+in the target expression
+  Path.Homotopic.Quotient.mk M.path = Path.Homotopic.Quotient.mk ((ls.symm.trans us).trans rs.symm)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+m b : ℕ
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : Presentation X
+F : AnchoredEmbeddedBatch R m b N A
+hRet : ∀ (i : Fin A.count), MapsTo (F.disk i).read (closedBall 0 1) X
+i : Fin A.count
+M : MarkedPath X := A.mark i
+C : I3A.CollaredDisk R m b X N (A.mark i).side (A.ambientMark i) (F.collars.δ i) (F.collars.Δ i) := F.collars.raw i
+D : ActualAdmittedCollar (F.collars.raw i) := F.collars.admitted i
+H :
+  (((F.collars.raw i).left.trans (A.ambientMark i)).trans (F.collars.raw i).right).Homotopy
+    (longitudePath D.upper.upper)
+hH : ∀ (z : ↑unitInterval × ↑unitInterval), H z ∈ X
+hp : C.p' ∈ X ∩ sideSet U M.side
+hq✝ : C.q' ∈ X ∩ sideSet U M.side
+p' : SidePart M.side X := ⟨C.p', hp⟩
+q' : SidePart M.side X := ⟨C.q', hq✝⟩
+l : Path p' M.left := { toFun := fun t => ⟨C.left t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+r : Path M.right q' := { toFun := fun t => ⟨C.right t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+u : Path (F.collars.raw i).p' (F.collars.raw i).q' := longitudePath D.upper.upper
+huX : ∀ (t : ↑unitInterval), u t ∈ X
+huSide : ∀ (t : ↑unitInterval), u t ∈ sideSet U M.side
+up : Path p' q' := { toFun := fun t => ⟨u t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+e : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] ⇑(intoTail M.side X) :=
+  ContinuousMap.continuous (intoTail M.side X)
+ls : Path ((intoTail M.side X) p') ((intoTail M.side X) M.left) := l.map e
+rs : Path ((intoTail M.side X) M.right) ((intoTail M.side X) q') := r.map e
+us : Path ((intoTail M.side X) p') ((intoTail M.side X) q') := up.map e
+hStart : ((ls.trans M.path).trans rs).map ⋯ = (C.left.trans (A.ambientMark i)).trans C.right
+hEnd : us.map ⋯ = u
+hHom : ((ls.trans M.path).trans rs).Homotopic us
+out : Path M.left M.right := (l.symm.trans up).trans r.symm
+hq : Path.Homotopic.Quotient.mk ((ls.trans M.path).trans rs) = Path.Homotopic.Quotient.mk us
+⊢ Path.Homotopic.Quotient.mk M.path = Path.Homotopic.Quotient.mk ((ls.symm.trans us).trans rs.symm)
+
+exit=1 killed=None peak_rss_kb=4347360 secs=13 run=292-I3CAnchoredRetention

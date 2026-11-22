@@ -1,0 +1,128 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:24:21: error: Application type mismatch: The argument
+  hasFDerivAt_fst
+has type
+  HasFDerivAt Prod.fst (ContinuousLinearMap.fst ?m.202 ?m.204 ?m.207) ?m.210
+but is expected to have type
+  HasFDerivAt (fun x => x) ?m.220 0
+in the application
+  HasFDerivAt.const_add a hasFDerivAt_fst
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:31:70: error: unsolved goals
+f : ℂ → ℂ × ℂ
+a : ℂ
+h : ContDiffAt ℝ ∞ f a
+inj : Injective ⇑(fderiv ℝ f a)
+A : ℂ →L[ℝ] ℂ × ℂ := fderiv ℝ f a
+L : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ := ActualComplementaryPlane.productExtension ⋯ A inj
+g : ℂ × ℂ → ℂ × ℂ := fun z => f (a + z.1) + L (0, z.2)
+hcoord : HasFDerivAt (fun z => f (a + z.1)) (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+hnormal : HasFDerivAt (fun z => L (0, z.2)) (↑L ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+z : ℂ × ℂ
+⊢ (ActualComplementaryPlane.productExtension ?m.554 A inj) z = L z
+
+f : ℂ → ℂ × ℂ
+a : ℂ
+h : ContDiffAt ℝ ∞ f a
+inj : Injective ⇑(fderiv ℝ f a)
+A : ℂ →L[ℝ] ℂ × ℂ := fderiv ℝ f a
+L : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ := ActualComplementaryPlane.productExtension ⋯ A inj
+g : ℂ × ℂ → ℂ × ℂ := fun z => f (a + z.1) + L (0, z.2)
+hcoord : HasFDerivAt (fun z => f (a + z.1)) (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+hnormal : HasFDerivAt (fun z => L (0, z.2)) (↑L ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+z : ℂ × ℂ
+⊢ Module.finrank ℝ (ℂ × ℂ) = 4
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:40:6: error: Application type mismatch: The argument
+  ContDiff.contDiffAt (ContDiff.comp (ContinuousLinearEquiv.contDiff L) (ContDiff.prodMk contDiff_const contDiff_snd))
+has type
+  ContDiffAt ℝ ?m.745 (⇑L ∘ fun x => (?m.711, x.2)) ?m.744
+but is expected to have type
+  ContDiffAt ℝ ∞ ?m.678 0
+in the application
+  ContDiffAt.add (ContDiffAt.comp 0 h' ?m.666)
+    (ContDiff.contDiffAt
+      (ContDiff.comp (ContinuousLinearEquiv.contDiff L) (ContDiff.prodMk contDiff_const contDiff_snd)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:44:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun z => f (a + z.1)) + fun z => L (0, z.2)) 0
+in the target expression
+  HasStrictFDerivAt g (fderiv ℝ g 0) 0
+
+f : ℂ → ℂ × ℂ
+a : ℂ
+h : ContDiffAt ℝ ∞ f a
+inj : Injective ⇑(fderiv ℝ f a)
+A : ℂ →L[ℝ] ℂ × ℂ := fderiv ℝ f a
+L : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ := ActualComplementaryPlane.productExtension ⋯ A inj
+g : ℂ × ℂ → ℂ × ℂ := fun z => f (a + z.1) + L (0, z.2)
+hcoord : HasFDerivAt (fun z => f (a + z.1)) (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+hnormal : HasFDerivAt (fun z => L (0, z.2)) (↑L ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+hcol : A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ + ↑L ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ = ↑L
+hg : ContDiffAt ℝ ∞ g 0
+hd :
+  fderiv ℝ ((fun z => f (a + z.1)) + fun z => L (0, z.2)) 0 =
+    A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ + ↑L ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ
+hs : HasStrictFDerivAt g (fderiv ℝ g 0) 0
+⊢ HasStrictFDerivAt g (↑L) 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:66:4: error: Type mismatch: After simplification, term
+  haxis 0
+ has type
+  @Eq (ℂ × ℂ) (↑T (0, 0)) (↑E (f a))
+but is expected to have type
+  @Eq (ℂ × ℂ) (↑T 0) (↑E (f a))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:105:4: error: Type mismatch: After simplification, term
+  hG0
+ has type
+  @Membership.mem (ℂ × ℂ) (Set (ℂ × ℂ)) Set.instMembership G.source 0
+but is expected to have type
+  @Membership.mem (ℂ × ℂ) (Set (ℂ × ℂ)) Set.instMembership G.source (0, 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:113:8: error(lean.unknownIdentifier): Unknown constant `OpenPartialHomeomorph.restrOpen_target`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:137:85: error: Tactic `rfl` failed: The left-hand side
+  (complexPlane.symm 0, complexPlane.symm 0)
+is not definitionally equal to the right-hand side
+  0
+
+S V : Type
+inst✝¹ : TopologicalSpace S
+inst✝ : TopologicalSpace V
+f : C(V, S)
+hf : IsEmbedding ⇑f
+a : V
+B : OpenPartialHomeomorph V ℂ
+E : OpenPartialHomeomorph S (ℂ × ℂ)
+ha : a ∈ B.source
+he : f a ∈ E.source
+hs : ContDiffAt ℝ ∞ (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a)
+hr : Injective ⇑(fderiv ℝ (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a))
+T : OpenPartialHomeomorph (ℂ × ℂ) (ℂ × ℂ)
+hT : 0 ∈ T.source
+haxis : ∀ (u : ℂ), ↑T (u, 0) = (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a + u)
+hTzero : ↑T 0 = ↑E (f a)
+F : OpenPartialHomeomorph (ℂ × ℂ) S := T ≫ₕ E.symm
+W : Set (ℂ × ℂ) := (fun z => ↑B a + z.1) ⁻¹' B.target ∩ (fun z => f (↑B.symm (↑B a + z.1))) ⁻¹' E.source
+hW : IsOpen W
+G : OpenPartialHomeomorph (ℂ × ℂ) S := F.restrOpen W hW
+hGsource : G.source = F.source ∩ W
+hG0 : 0 ∈ G.source
+hGcenter : ↑G 0 = f a
+hGaxis : ∀ z ∈ G.source, z.2 = 0 → ↑G z = f (↑B.symm (↑B a + z.1))
+U : Set V := B.source ∩ (fun v => (↑B v - ↑B a, 0)) ⁻¹' G.source
+hU : IsOpen[inst✝] U
+haU : a ∈ U
+O : Set S
+hO : IsOpen[inst✝¹] O
+hpre : ⇑f ⁻¹' O = U
+haO : f a ∈ O
+H : OpenPartialHomeomorph (ℂ × ℂ) S := (G.symm.restrOpen O hO).symm
+hHsource : H.source = G.source ∩ ↑G ⁻¹' O
+hH0 : 0 ∈ H.source
+hHread : ∀ z ∈ H.source, ↑H z ∈ range ⇑f ↔ z.2 = 0
+Q : OpenPartialHomeomorph (PlaneR2 × PlaneR2) (ℂ × ℂ) :=
+  (complexPlane.symm.prodCongr complexPlane.symm).toOpenPartialHomeomorph
+J : OpenPartialHomeomorph (PlaneR2 × PlaneR2) S := Q ≫ₕ H
+⊢ (complexPlane.symm 0, complexPlane.symm 0) = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:140:41: error: Type mismatch
+  rfl
+has type
+  ?m.1013 = ?m.1013
+but is expected to have type
+  complexPlane.symm 0 = 0
+
+exit=1 killed=None peak_rss_kb=4989568 secs=62 run=026-R11FRegularSheetGerm

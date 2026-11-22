@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSmooth.lean:64:32: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.427
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSmooth.lean:129:18: error: Application type mismatch: The argument
+  affine_normal_immersion 0 (1 / 8)
+    (Mathlib.Meta.NormNum.isNNRat_eq_false
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 8)))
+      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)) (Eq.refl false))
+    z.2
+has type
+  IsDiffImmersionAt (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun s => 0 + 1 / 8 * ↑s) z.2
+but is expected to have type
+  IsDiffImmersionAt ?m.391 ?m.392 ?m.408 ?m.407
+in the application
+  IsDiffImmersionAt.prodMap h
+    (affine_normal_immersion 0 (1 / 8)
+      (Mathlib.Meta.NormNum.isNNRat_eq_false
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+            (Eq.refl (Nat.mul 1 1)) (Eq.refl 8)))
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)) (Eq.refl false))
+      z.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h2_a2a_r16_cx/dev/probe/A2XSmooth.lean:145:18: error: Application type mismatch: The argument
+  affine_normal_immersion 1 (-(1 / 8))
+    (Mathlib.Meta.NormNum.isRat_eq_false
+      (Mathlib.Meta.NormNum.isRat_neg (Eq.refl Neg.neg)
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+              (Eq.refl (Nat.mul 1 1)) (Eq.refl 8))))
+        (Eq.refl (Int.negOfNat 1)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Eq.refl false))
+    z.2
+has type
+  IsDiffImmersionAt (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun s => 1 + -(1 / 8) * ↑s) z.2
+but is expected to have type
+  IsDiffImmersionAt ?m.383 ?m.384 ?m.400 ?m.399
+in the application
+  IsDiffImmersionAt.prodMap h
+    (affine_normal_immersion 1 (-(1 / 8))
+      (Mathlib.Meta.NormNum.isRat_eq_false
+        (Mathlib.Meta.NormNum.isRat_neg (Eq.refl Neg.neg)
+          (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+                (Eq.refl (Nat.mul 1 1)) (Eq.refl 8))))
+          (Eq.refl (Int.negOfNat 1)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Eq.refl false))
+      z.2)
+
+exit=1 killed=None peak_rss_kb=4838064 secs=57 run=007-A2XSmooth

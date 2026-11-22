@@ -1,0 +1,155 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:21:10: error(lean.unknownIdentifier): Unknown identifier `hf.injective`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:60:7: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  ec
+of type
+  ↑Z.carrier ≃ₜ ↑(f '' Z.carrier)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:61:13: error: Application type mismatch: The argument
+  IsEmbedding.comp (Homeomorph.isEmbedding ec) (IsEmbedding.comp c.embedding (Homeomorph.isEmbedding liftDomain))
+has type
+  IsEmbedding (⇑ec ∘ ⇑c.map ∘ ⇑liftDomain)
+but is expected to have type
+  IsEmbedding ⇑g
+in the application
+  FaceCollar.mk g ⋯
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:63:4: error: 'change' tactic failed, pattern
+  f ↑(c.map (ef.symm x, 0)) = ↑x
+is not definitionally equal to target
+  ↑(g (x, 0)) = ↑x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:66:4: error: 'change' tactic failed, pattern
+  f ↑(c.map (ef.symm q.1, q.2)) ∈ f '' F ↔ q.2 = 0
+is not definitionally equal to target
+  ↑(g q) ∈ f '' F ↔ q.2 = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:73:72: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.285 = ?m.285
+but is expected to have type
+  ec (c.map (ef.symm q.1, q.2)) = g q
+in the application
+  ⟨Exists.intro (ef.symm q.1, q.2) ⟨hq, rfl⟩, rfl⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:76:8: error: 'change' tactic failed, pattern
+  ec (c.map (ef.symm (ef q.1), q.2)) = ?m.363
+is not definitionally equal to target
+  g (ef q.1, q.2) = ec (c.map q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:85:10: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.of_isEmpty`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:86:2: error: unsolved goals
+case refine_2
+P Q : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : TopologicalSpace Q
+U : Opens P
+V : Opens Q
+f : ↑(W V) → ↑(W U)
+hf : IsEmbedding f
+Z : RelTriad U
+h : Z.side = ∅
+this✝ : IsEmpty ↑Z.side
+this : IsEmpty (↑Z.side × ↑unitInterval)
+⊢ IsOpen[instTopologicalSpaceSubtype] (⇑(emptyMap (↑Z.side × ↑unitInterval) ↑Z.carrier) '' {q | q.2 < 1})
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:95:59: error: Function expected at
+  mem_image_embed ?m.165 ?m.166
+but this term has type
+  ?m.164 ?m.166 ∈ ?m.164 '' ?m.165 ↔ ?m.166 ∈ ?m.165
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:95:75: error: Application type mismatch: The argument
+  hf
+has type
+  IsEmbedding f
+of sort `Prop` but is expected to have type
+  Set ↑(W ?m.163)
+of sort `Type` in the application
+  mem_image_embed hf
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:104:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.296 ?x ∈ ?m.296 '' ?m.297
+in the target expression
+  ↑(ec.symm y) ∈ Z.boundary ↔ f ↑((hf.homeomorphImage Z.carrier).symm y) ∈ f '' Z.boundary
+
+P Q : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : TopologicalSpace Q
+U : Opens P
+V : Opens Q
+f : ↑(W V) → ↑(W U)
+hf : IsEmbedding f
+inst✝ : T2Space P
+Z : RelTriad V
+hs : Z.side = ∅
+c : TopCertificate Z
+x : ↑(pushTriad hf Z hs).carrier
+ec : ↑Z.carrier ≃ₜ ↑(f '' Z.carrier) := hf.homeomorphImage Z.carrier
+e : OpenPartialHomeomorph (↑Z.carrier) Half5
+hx : ec.symm x ∈ e.source
+he : ∀ y ∈ e.source, (↑(↑e y).2).ofLp 0 = 0 ↔ ↑y ∈ Z.boundary
+y : ↑(pushTriad hf Z hs).carrier
+hy : y ∈ (ec.symm.toOpenPartialHomeomorph ≫ₕ e).source
+hy' : ec.symm y ∈ e.source
+⊢ ↑(ec.symm y) ∈ Z.boundary ↔ f ↑((hf.homeomorphImage Z.carrier).symm y) ∈ f '' Z.boundary
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    y
+  has type
+    @Elem (↑(W U)) (pushTriad hf Z hs).carrier
+  but is expected to have type
+    @Elem (↑(W U)) (f '' Z.carrier)
+  in the application
+    ec.symm y
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:140:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eC.symm ⟨↑x, ⋯⟩
+in the target expression
+  ((hf.homeomorphImage Z.lower) (p.e (eC.symm ⟨↑x, ⋯⟩)).1, (p.e (eC.symm ⟨↑x, ⋯⟩)).2) = (x, 0)
+
+P Q : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : TopologicalSpace Q
+U : Opens P
+V : Opens Q
+f : ↑(W V) → ↑(W U)
+hf : IsEmbedding f
+Z : RelTriad V
+hs : Z.side = ∅
+p : TriadProduct Z
+x : ↑(pushTriad hf Z hs).lower
+y : ↑Z.lower := (hf.homeomorphImage Z.lower).symm x
+eC : ↑Z.carrier ≃ₜ ↑(f '' Z.carrier) := hf.homeomorphImage Z.carrier
+h : eC.symm ⟨↑x, ⋯⟩ = ⟨↑y, ⋯⟩
+⊢ ((hf.homeomorphImage Z.lower) (p.e (eC.symm ⟨↑x, ⋯⟩)).1, (p.e (eC.symm ⟨↑x, ⋯⟩)).2) = (x, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (pushTriad hf Z hs).lower_in
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h7_first_seam_r16/dev/probe/H7SModelTransport.lean:146:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.283 ?x ∈ ?m.283 '' ?m.284
+in the target expression
+  f ↑((hf.homeomorphImage Z.carrier).symm x) ∈ f '' Z.upper ↔ (p.e y).2 = 1
+
+P Q : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : TopologicalSpace Q
+U : Opens P
+V : Opens Q
+f : ↑(W V) → ↑(W U)
+hf : IsEmbedding f
+Z : RelTriad V
+hs : Z.side = ∅
+p : TriadProduct Z
+x : ↑(pushTriad hf Z hs).carrier
+y : ↑Z.carrier := (hf.homeomorphImage Z.carrier).symm x
+⊢ f ↑((hf.homeomorphImage Z.carrier).symm x) ∈ f '' Z.upper ↔ (p.e y).2 = 1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x
+  has type
+    @Elem (↑(W U)) (pushTriad hf Z hs).carrier
+  but is expected to have type
+    @Elem (↑(W U)) (f '' Z.carrier)
+  in the application
+    (hf.homeomorphImage Z.carrier).symm x
+
+exit=1 killed=None peak_rss_kb=4339936 secs=44 run=026-H7SModelTransport
