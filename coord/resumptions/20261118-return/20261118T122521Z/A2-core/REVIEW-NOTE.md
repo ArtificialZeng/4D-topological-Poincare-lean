@@ -1,0 +1,8 @@
+# A2 backup proof route checked against source, 2026-11-18
+
+Use this if the current ambient polar inverse route fails. The current writer remains the sole writer; this note is prepared for the next handoff.
+
+* `PCE.isOpenEmbedding_halfspace_restrict` in `PCEWindowGeometry.lean` works on arbitrary relatively open subsets of the three-dimensional model with one closed depth face (the ambient dimension here is four). Copy the source-chart and target block-chart pattern of `PCEMain.lean` but restrict the source to parent points with phase in (0,1) and normal norm > δ. The strict cuts are relatively open; the closed face is built into the model. Use `PCE.continuousProduced_holds`, `PCA2.noncore_fundamental_inj` under the two accepted case suppliers, and the actual `PCA2.pieceMap_boundary`.
+* This recovers an open image of annular, noncore points. For the selected core point q, approach through (q.re - it, q.normal), 0 < t < ε. Those points are noncore, with normal norm ≤ δ. The fixed phase stays in (0,1). Whole-parent continuity and `ContinuousWithinAt.mem_closure` give the required image-closure membership; no new continuity assumption on the core trace.
+* Apply the existing `PCA2.core_ne_open_annular_image` using the disjoint normal predicates and noncore injectivity. Strict cone phase gives 0 < r.re < 1, so the candidate r is in the annular class.
+* Object suppliers are `PCEGlue` in codex-desk/.../lead_parent_collar_a2_emb, `CLRRemaining` in codex-desk/.../lead_a2_cone_local, and `OGIMain` in claude-q/.../lead_a2_outside_gamma. They are existing build objects. No independent Lean build of this proposed argument was made.

@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_joined_tips/dev/probe/ARCJoinedTipsLocal.lean:64:50: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X : Set ↑(W U)
+N : NeatFrontier U X
+A : ArcRequest X
+R : Set ↑(W U)
+hR : IsOpen[instTopologicalSpaceSubtype] R
+hRT : {A.source, A.target} ⊆ R
+ε : ℝ
+hε : 0 < ε
+F : HCLevelCollars N R ε
+⊢ (reverseRequest A).target = A.source ∨ (reverseRequest A).target = A.target
+
+exit=1 killed=None peak_rss_kb=0 secs=8 run=002-ARCJoinedTipsLocal

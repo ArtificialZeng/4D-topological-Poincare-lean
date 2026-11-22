@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamBindings.lean:5:5: error: unknown namespace `Poincare4D.DifferentialGeometry.Topology`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamBindings.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `SSLeafCarrier.blockIn_injective`
+Poincare4D.FiniteCorrectedOuterMark.isClosedEmbedding_correctedMark {n : ℕ} (sign : Fin n → Bool) :
+  IsClosedEmbedding (FiniteCorrectedOuterMark.correctedMark sign)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamBindings.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `GlobalSelfPlumbing.normalRadius_pos`
+Poincare4D.FiniteOuterCoordinates.circleCoordinate (n : ℕ) :
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+QuotientAddGroup.mk_surjective.{u_1} {α : Type u_1} [AddGroup α] {s : AddSubgroup α} :
+  Function.Surjective QuotientAddGroup.mk
+Function.invFunOn_pos.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : Function.invFunOn f s b ∈ s ∧ f (Function.invFunOn f s b) = b
+Function.invFunOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Nonempty α] (f : α → β) (s : Set α) (b : β) : α
+Function.Periodic.int_mul.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {c : α} [NonAssocRing α]
+  (h : Function.Periodic f c) (n : ℤ) : Function.Periodic f (↑n * c)
+Complex.continuous_im : Continuous Complex.im
+Complex.continuous_re : Continuous Complex.re
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamBindings.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Complex.mk_add_mk`
+Complex.eta (z : ℂ) : { re := z.re, im := z.im } = z
+Complex.add_re (z w : ℂ) : (z + w).re = z.re + w.re
+Complex.one_re : Complex.re 1 = 1
+Complex.one_im : Complex.im 1 = 0
+Complex.ext {z w : ℂ} : z.re = w.re → z.im = w.im → z = w
+ContinuousOn.prodMk.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {f : α → β} {g : α → γ} {s : Set α} (hf : ContinuousOn f s)
+  (hg : ContinuousOn g s) : ContinuousOn (fun x => (f x, g x)) s
+IsOpen.mem_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) : s ∈ 𝓝 x
+mem_nhdsWithin_of_mem_nhds.{u_1} {α : Type u_1} [TopologicalSpace α] {s t : Set α} {a : α} (h : s ∈ 𝓝 a) : s ∈ 𝓝[t] a
+Filter.map_map.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {f : Filter α} {m : α → β} {m' : β → γ} :
+  Filter.map m' (Filter.map m f) = Filter.map (m' ∘ m) f
+AddCircle.coe_eq_zero_iff.{u_1} {𝕜 : Type u_1} [AddCommGroup 𝕜] (p : 𝕜) {x : 𝕜} : ↑x = 0 ↔ ∃ n, n • p = x
+Module.End.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] : Type v
+
+exit=1 killed=None peak_rss_kb=4043136 secs=28 run=002-SeamBindings

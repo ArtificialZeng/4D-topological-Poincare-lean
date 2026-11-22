@@ -1,0 +1,18 @@
+@H1.Handle.neat_isClosed : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {A : Set ↑(Section10Skeleton.W U)} (N : H1.NeatFrontier U A), IsClosed A
+@H1.Handle.H1I2.ARCTransport.NativeStratumChart : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {X : Set ↑(Section10Skeleton.W U)} →
+          H1.Handle.H1I2.ArcRequest X → (E : Type) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Type
+@H1.Handle.H1I2.ARCTransport.ChartMove : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} → {X : Set ↑(Section10Skeleton.W U)} → H1.Handle.H1I2.ArcRequest X → Type
+@ARC.local_ambient_move : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E]
+  [Nontrivial E] [FiniteDimensional ℝ E] {O : Set E},
+  IsOpen O → ∀ (p x : E), x ∈ O → x ≠ p → ∃ δ, 0 < δ ∧ ∀ y ∈ Metric.ball x δ, ∃ f, f.homeo x = y
+
+exit=0 killed=None peak_rss_kb=4221408 secs=8 run=001-ARCNeatMoveImports

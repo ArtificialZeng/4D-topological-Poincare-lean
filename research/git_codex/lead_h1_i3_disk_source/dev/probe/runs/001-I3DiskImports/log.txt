@@ -1,0 +1,23 @@
+@Poincare4D.H1.Handle.finite_original_side_homotopies_in_band : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m h : ℕ) {ι : Type u_1} [Finite ι]
+  (s : ι → Poincare4D.H1.Handle.Side) (p q : ι → ↑(Poincare4D.Section10Skeleton.W U)) (γ : (i : ι) → Path (p i) (q i)),
+  (∀ (i : ι), p i ∈ Poincare4D.H1.Handle.sideSet U (s i)) →
+    (∀ (i : ι), q i ∈ Poincare4D.H1.Handle.sideSet U (s i)) →
+      (∀ (i : ι) (t : ↑unitInterval), R.inputs.level (m + 1) < R.function ((γ i) t)) →
+        ∃ b,
+          h ≤ b ∧
+            ∃ δ Δ,
+              (∀ (i : ι) (t : ↑unitInterval), (δ i) t ∈ Poincare4D.H1.Handle.sideSet U (s i)) ∧
+                (∀ (i : ι) (z : ↑unitInterval × ↑unitInterval), (Δ i) z ∈ Poincare4D.H1.band R m b) ∧
+                  ∀ (i : ι) (z : ↑unitInterval × ↑unitInterval),
+                    (Δ i) z =
+                      match s i with
+                      | Poincare4D.H1.Handle.Side.bottom => R.bottom_deformation (z.1, (γ i) z.2)
+                      | Poincare4D.H1.Handle.Side.top => R.top_deformation (z.1, (γ i) z.2)
+@Path.Homotopy : {X : Type u_1} → [inst : TopologicalSpace X] → {x₀ x₁ : X} → Path x₀ x₁ → Path x₀ x₁ → Type u_1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_h1_i3_disk_source/dev/probe/I3DiskImports.lean:4:8: error(lean.unknownIdentifier): Unknown identifier `IsQuotientMap`
+@Metric.closedBall : {α : Type u_1} → [PseudoMetricSpace α] → α → ℝ → Set α
+
+exit=1 killed=None peak_rss_kb=4247408 secs=6 run=001-I3DiskImports
