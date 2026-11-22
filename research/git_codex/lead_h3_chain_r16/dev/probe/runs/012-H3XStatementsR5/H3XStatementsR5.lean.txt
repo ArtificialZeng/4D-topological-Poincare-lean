@@ -1,0 +1,70 @@
+import H3XProbeMaster
+
+/-! Proposed anchored H3 interface. The positive anchored input is an open contract.
+No old statement is edited. The incompatible characteristic comparison is a separate
+H2 issue and cannot be supplied by an H3 witness. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap
+namespace Poincare4D.H3X
+
+open OriginalCountableMorseDecomposition Section10Skeleton
+open H1 H1.Handle.H1F H2F H2R5 H2R5PortBridge H3 H345
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+
+/-- The actual H2 witness and one joint draft; all later objects use its literal Q. -/
+structure AnchoredH3Input (seed : OriginalRealization U) (labels : Diagram106Labels) where
+  O : AnchoredOutput seed
+  read : H2Read O labels
+  draft : JointDraft read.blueprint
+  checks : JointGeometricChecks draft
+
+variable {seed : OriginalRealization U} {labels : Diagram106Labels}
+
+def AnchoredH3Input.Q (I : AnchoredH3Input seed labels) :
+    JointExportR4 I.read.blueprint :=
+  jointOfChecks I.draft (I.read.checkedJoint I.draft I.checks)
+
+variable (I : AnchoredH3Input seed labels) (T : RawMiddle I.read.blueprint.core)
+
+def MiddleProducerR5 : Prop :=
+  ∃ a : H3aCertificateR3 T, G0middleR3 I.Q.flowExport.flow T a
+
+def BRequestLevelR5 : Prop :=
+  ∀ i (_j : Fin (T.Bconstructed i).count),
+    (∀ x y : T.BthreadLevel i, I.Q.flowExport.flow.height x.val = I.Q.flowExport.flow.height y.val) ∧
+    ∀ x y : T.N i 7, I.Q.flowExport.flow.height x.val = I.Q.flowExport.flow.height y.val
+
+def XRequestLevelR5 (N : PassNormalization T) (C : PostPassConfiguration N) : Prop :=
+  ∀ i (e : IntersectionEvent N i), Excess C e →
+    ∀ x y : T.M2 i, I.Q.flowExport.flow.height x.val = I.Q.flowExport.flow.height y.val
+
+/-- The package retains the selected raw middle by equality for the old row-10/11 ports. -/
+def PackageOnR5 :=
+  {p : PackageR4 I.read.blueprint I.Q // p.toR3.T = T}
+
+def H3TargetOnR5 : Prop := Nonempty (PackageOnR5 I T)
+
+def ActiveSuccessorB : Prop := ∃ i, 0 < (T.Bconstructed (i+1)).count
+
+/-- The minimal positive-index input sought by rows 10–11; production is OPEN. -/
+def ActiveH3TargetOnR5 : Prop := ActiveSuccessorB T ∧ H3TargetOnR5 I T
+
+theorem active_index_iff : ActiveSuccessorB T ↔
+    Nonempty (Σ i : ℕ, Fin (T.Bconstructed (i+1)).count) := by
+  constructor
+  · rintro ⟨i, hi⟩
+    exact ⟨⟨i, ⟨0, hi⟩⟩⟩
+  · rintro ⟨⟨i, j⟩⟩
+    exact ⟨i, Nat.zero_lt_of_lt j.isLt⟩
+
+theorem active_anchored_r5_requires_compare_repair
+    (cmp : H2F.CompareTargetR2 I.Q) : ¬ ActiveH3TargetOnR5 I T := by
+  rintro ⟨⟨i, hi⟩, ⟨p, hp⟩⟩
+  exact (no_active_H3_with_compare cmp).false ⟨p, i, hp ▸ hi⟩
+
+#print axioms active_anchored_r5_requires_compare_repair
+end Poincare4D.H3X

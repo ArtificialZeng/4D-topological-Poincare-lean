@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XParallelTrackReference.lean:26:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u.1
+in the target expression
+  (fun z => (z.1, z.2, t, 0)) u = (0, 0, t, 0)
+
+t : ℝ
+u v : ℝ × ℝ
+h : (fun z => (0, 0, z.1, z.2)) v = (fun z => (z.1, z.2, t, 0)) u
+h0 : 0 = u.1
+h1 : 0 = u.2
+⊢ (fun z => (z.1, z.2, t, 0)) u = (0, 0, t, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XParallelTrackReference.lean:35:53: error: unsolved goals
+case «0»
+c : ℝ
+v : Fin 4 → ℝ
+⊢ (Matrix.diagonal ![c, 1, 1, 1] *ᵥ v) 0 = c * v 0
+
+case «1»
+c : ℝ
+v : Fin 4 → ℝ
+⊢ (Matrix.diagonal ![c, 1, 1, 1] *ᵥ v) 1 = v 1
+
+case «2»
+c : ℝ
+v : Fin 4 → ℝ
+⊢ (Matrix.diagonal ![c, 1, 1, 1] *ᵥ v) 2 = v 2
+
+case «3»
+c : ℝ
+v : Fin 4 → ℝ
+⊢ (Matrix.diagonal ![c, 1, 1, 1] *ᵥ v) 3 = v 3
+'Poincare4D.H3X.ParallelTrackReference.exact_hit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.ParallelTrackReference.normal_columns' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3X.ParallelTrackReference.parallel_track_nonvacuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3X.ParallelTrackReference.connected_wall_countertest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5095248 secs=25 run=145-H3XParallelTrackReference

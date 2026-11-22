@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:69:116: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:92:116: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:132:70: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:134:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑2 * (p - c0) + c0).re
+in the target expression
+  0 ≤ (↑2 * (p - c0) + c0).im
+
+p : ℂ
+h : mu (p - c0) ≤ 1 / 2
+h2 : mu (↑2 * (p - c0)) ≤ 1
+h1 : 0 ≤ (↑2 * (p - c0) + c0).im
+hsq : (↑2 * (p - c0) + c0).re ^ 2 + (↑2 * (p - c0) + c0).im ^ 2 ≤ 1
+hre : (↑2 * (p - c0) + c0).re = 2 * p.re
+him : (↑2 * (p - c0) + c0).im = 2 * p.im - 1 / 2
+⊢ 1 / 4 ≤ p.im ∧ p.re ^ 2 + p.im ^ 2 ≤ 9 / 16
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:194:58: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:194:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.88 = ?m.88 then ?m.90 else ?m.91
+in the target expression
+  ‖(if y = 0 then c0 else c0 + ↑(‖y‖ / (2 * r0 * mu y)) * y) - psiFun 0‖ < ε
+
+case pos
+ε : ℝ
+hε : ε > 0
+y : ℂ
+hy : ‖y‖ < ε * (4 * r0 / 3)
+⊢ ‖(if y = 0 then c0 else c0 + ↑(‖y‖ / (2 * r0 * mu y)) * y) - psiFun 0‖ < ε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:210:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  hEq
+has type
+  (𝓝 z).1 {x | (fun x => psiFun x = (fun y => c0 + ↑(‖y‖ / (2 * r0 * mu y)) * y) x) x}
+which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:220:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?a
+in the target expression
+  ‖(if q - c0 = 0 then 0 else ↑(2 * r0 * mu (q - c0) / ‖q - c0‖) * (q - c0)) - psiInv c0‖ < ε
+
+case pos
+hw : c0 - c0 = 0
+ε : ℝ
+hε : ε > 0
+q : ℂ
+hq : ‖q - c0‖ < ε / (4 * r0)
+⊢ ‖(if q - c0 = 0 then 0 else ↑(2 * r0 * mu (q - c0) / ‖q - c0‖) * (q - c0)) - psiInv c0‖ < ε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:225:102: error: unsolved goals
+p : ℂ
+hw : ¬p - c0 = 0
+q : ℂ
+hq : q ∈ (id - fun x => c0) ⁻¹' {y | y ≠ 0}
+⊢ q - c0 = 0 → (r0 = 0 ∨ mu (q - c0) = 0) ∨ q - c0 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:229:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  hEq
+has type
+  (𝓝 p).1 {x | (fun x => psiInv x = (fun q => ↑(2 * r0 * mu (q - c0) / ‖q - c0‖) * (q - c0)) x) x}
+which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelPsi.lean:227:20: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [psiInv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.H3Y.Model.psi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5164480 secs=31 run=037-H3YModelPsi

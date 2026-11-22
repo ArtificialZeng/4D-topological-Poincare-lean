@@ -1,0 +1,237 @@
+structure Poincare4D.TriadContractR3.Regular {A B X : Type} [TopologicalSpace A] [TopologicalSpace B]
+  [TopologicalSpace X] [ChartedSpace Poincare4D.TriadContractR3.H X] {FX : Poincare4D.TriadContractR3.Faces X}
+  (D : Poincare4D.TriadContractR3.Filtration FX) : Type 1
+number of parameters: 9
+fields:
+  Poincare4D.TriadContractR3.Regular.height : C(X, ℝ)
+  Poincare4D.TriadContractR3.Regular.smooth : ContMDiff Poincare4D.TriadContractR3.Model (modelWithCornersSelf ℝ ℝ) ↑⊤
+      ⇑self.height
+  Poincare4D.TriadContractR3.Regular.lower : ∀ x ∈ FX.lower, self.height x = 0
+  Poincare4D.TriadContractR3.Regular.upper : ∀ x ∈ FX.upper, self.height x = 1
+  Poincare4D.TriadContractR3.Regular.cuts : Fin 2 → ℝ
+  Poincare4D.TriadContractR3.Regular.cut_order : 0 < self.cuts 0 ∧ self.cuts 0 < self.cuts 1 ∧ self.cuts 1 < 1
+  Poincare4D.TriadContractR3.Regular.regular : ∀ (i : Fin 2) (x : X),
+      self.height x = self.cuts i → Function.Surjective ⇑(mfderiv% ⇑self.height x)
+  Poincare4D.TriadContractR3.Regular.collars : (i : Fin 2) →
+      Poincare4D.TriadContractR3.LevelCollar self.height (self.cuts i)
+  Poincare4D.TriadContractR3.Regular.initial : A ≃ₜ ↑{x | self.height x ≤ self.cuts 0}
+  Poincare4D.TriadContractR3.Regular.middle : B ≃ₜ ↑{x | self.height x ≤ self.cuts 1}
+  Poincare4D.TriadContractR3.Regular.initial_upper : ∀ (x : A),
+      x ∈ D.initialFaces.upper ↔ self.height ↑(self.initial x) = self.cuts 0
+  Poincare4D.TriadContractR3.Regular.middle_upper : ∀ (x : B),
+      x ∈ D.middleFaces.upper ↔ self.height ↑(self.middle x) = self.cuts 1
+  Poincare4D.TriadContractR3.Regular.initial_transport : C(↑unitInterval × A, X)
+  Poincare4D.TriadContractR3.Regular.middle_transport : C(↑unitInterval × B, X)
+  Poincare4D.TriadContractR3.Regular.initial_start : ∀ (x : A), self.initial_transport (0, x) = ↑(self.initial x)
+  Poincare4D.TriadContractR3.Regular.initial_end : ∀ (x : A),
+      self.initial_transport (1, x) = D.threeLayer.inclusion (D.twoLayer.inclusion x)
+  Poincare4D.TriadContractR3.Regular.middle_start : ∀ (x : B), self.middle_transport (0, x) = ↑(self.middle x)
+  Poincare4D.TriadContractR3.Regular.middle_end : ∀ (x : B), self.middle_transport (1, x) = D.threeLayer.inclusion x
+  Poincare4D.TriadContractR3.Regular.initial_fixed : ∀ (t : ↑unitInterval),
+      ∀ x ∈ D.initialFaces.lower, self.initial_transport (t, x) = ↑(self.initial x)
+  Poincare4D.TriadContractR3.Regular.middle_fixed : ∀ (t : ↑unitInterval),
+      ∀ x ∈ D.middleFaces.lower, self.middle_transport (t, x) = ↑(self.middle x)
+constructor:
+  Poincare4D.TriadContractR3.Regular.mk {A B X : Type} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
+    [ChartedSpace Poincare4D.TriadContractR3.H X] {FX : Poincare4D.TriadContractR3.Faces X}
+    {D : Poincare4D.TriadContractR3.Filtration FX} (height : C(X, ℝ))
+    (smooth : ContMDiff Poincare4D.TriadContractR3.Model (modelWithCornersSelf ℝ ℝ) ↑⊤ ⇑height)
+    (lower : ∀ x ∈ FX.lower, height x = 0) (upper : ∀ x ∈ FX.upper, height x = 1) (cuts : Fin 2 → ℝ)
+    (cut_order : 0 < cuts 0 ∧ cuts 0 < cuts 1 ∧ cuts 1 < 1)
+    (regular : ∀ (i : Fin 2) (x : X), height x = cuts i → Function.Surjective ⇑(mfderiv% ⇑height x))
+    (collars : (i : Fin 2) → Poincare4D.TriadContractR3.LevelCollar height (cuts i))
+    (initial : A ≃ₜ ↑{x | height x ≤ cuts 0}) (middle : B ≃ₜ ↑{x | height x ≤ cuts 1})
+    (initial_upper : ∀ (x : A), x ∈ D.initialFaces.upper ↔ height ↑(initial x) = cuts 0)
+    (middle_upper : ∀ (x : B), x ∈ D.middleFaces.upper ↔ height ↑(middle x) = cuts 1)
+    (initial_transport : C(↑unitInterval × A, X)) (middle_transport : C(↑unitInterval × B, X))
+    (initial_start : ∀ (x : A), initial_transport (0, x) = ↑(initial x))
+    (initial_end : ∀ (x : A), initial_transport (1, x) = D.threeLayer.inclusion (D.twoLayer.inclusion x))
+    (middle_start : ∀ (x : B), middle_transport (0, x) = ↑(middle x))
+    (middle_end : ∀ (x : B), middle_transport (1, x) = D.threeLayer.inclusion x)
+    (initial_fixed : ∀ (t : ↑unitInterval), ∀ x ∈ D.initialFaces.lower, initial_transport (t, x) = ↑(initial x))
+    (middle_fixed : ∀ (t : ↑unitInterval), ∀ x ∈ D.middleFaces.lower, middle_transport (t, x) = ↑(middle x)) :
+    Poincare4D.TriadContractR3.Regular D
+structure Poincare4D.ThreadingContract.SameTrackTube {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (Φ : Poincare4D.ThreadingContract.LocalMorseFlow R)
+  (S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)) : Type
+number of parameters: 11
+fields:
+  Poincare4D.ThreadingContract.SameTrackTube.source : Set ↑S₀
+  Poincare4D.ThreadingContract.SameTrackTube.source_open : IsOpen self.source
+  Poincare4D.ThreadingContract.SameTrackTube.target : Set ↑S₁
+  Poincare4D.ThreadingContract.SameTrackTube.target_open : IsOpen self.target
+  Poincare4D.ThreadingContract.SameTrackTube.terminal : ↑self.source ≃ₜ ↑self.target
+  Poincare4D.ThreadingContract.SameTrackTube.duration : C(↑self.source, ℝ)
+  Poincare4D.ThreadingContract.SameTrackTube.box : OpenPartialHomeomorph (ℝ × ↑self.source)
+      ↑(Poincare4D.ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.SameTrackTube.box_start : ∀ (x : ↑self.source), ↑self.box (0, x) = ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.segment_source : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      (↑t * self.duration x, x) ∈ self.box.source
+  Poincare4D.ThreadingContract.SameTrackTube.box_flow : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑self.box (s, x) = Φ.map s ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.box_end : ∀ (x : ↑self.source),
+      ↑self.box (self.duration x, x) = ↑↑(self.terminal x)
+  Poincare4D.ThreadingContract.SameTrackTube.height_smooth : ContMDiffOn
+      Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height self.box.target
+  Poincare4D.ThreadingContract.SameTrackTube.field_nonzero : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → Φ.field (↑self.box (s, x)) ≠ 0
+  Poincare4D.ThreadingContract.SameTrackTube.nonsingular : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s
+  Poincare4D.ThreadingContract.SameTrackTube.avoids : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      ↑self.box (↑t * self.duration x, x) ∉ protectedSet
+constructor:
+  Poincare4D.ThreadingContract.SameTrackTube.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R}
+    {S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)} (source : Set ↑S₀) (source_open : IsOpen source)
+    (target : Set ↑S₁) (target_open : IsOpen target) (terminal : ↑source ≃ₜ ↑target) (duration : C(↑source, ℝ))
+    (box : OpenPartialHomeomorph (ℝ × ↑source) ↑(Poincare4D.ThreadingContract.RealW U))
+    (box_start : ∀ (x : ↑source), ↑box (0, x) = ↑↑x)
+    (segment_source : ∀ (t : ↑unitInterval) (x : ↑source), (↑t * duration x, x) ∈ box.source)
+    (box_flow : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑box (s, x) = Φ.map s ↑↑x)
+    (box_end : ∀ (x : ↑source), ↑box (duration x, x) = ↑↑(terminal x))
+    (height_smooth :
+      ContMDiffOn Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height box.target)
+    (field_nonzero : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → Φ.field (↑box (s, x)) ≠ 0)
+    (nonsingular :
+      ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s)
+    (avoids : ∀ (t : ↑unitInterval) (x : ↑source), ↑box (↑t * duration x, x) ∉ protectedSet) :
+    Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ThreadingContract.FrameAgreement`
+structure Poincare4D.PlacementContractR3.RawStageComparison (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) :
+  Type
+number of parameters: 1
+fields:
+  Poincare4D.PlacementContractR3.RawStageComparison.e : ↑(Poincare4D.PlacementContractR3.Stage Q 5) ≃ₜ
+      Poincare4D.FiniteBranchingPlumbingTower.Stage Q 5
+  Poincare4D.PlacementContractR3.RawStageComparison.root_eq : ∀ (a : Poincare4D.PlacementContractR3.RootTorus Q),
+      self.e ((Poincare4D.PlacementContractR3.rootMark Q 5) a) = (Poincare4D.Consumers.rootAttaching Q 5) a
+constructor:
+  Poincare4D.PlacementContractR3.RawStageComparison.mk {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    (e : ↑(Poincare4D.PlacementContractR3.Stage Q 5) ≃ₜ Poincare4D.FiniteBranchingPlumbingTower.Stage Q 5)
+    (root_eq :
+      ∀ (a : Poincare4D.PlacementContractR3.RootTorus Q),
+        e ((Poincare4D.PlacementContractR3.rootMark Q 5) a) = (Poincare4D.Consumers.rootAttaching Q 5) a) :
+    Poincare4D.PlacementContractR3.RawStageComparison Q
+structure Poincare4D.PlacementContractR3.AdmissibleCollar (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (cut : ℝ) : Type
+number of parameters: 2
+fields:
+  Poincare4D.PlacementContractR3.AdmissibleCollar.cut_pos : 0 < cut
+  Poincare4D.PlacementContractR3.AdmissibleCollar.cut_lt : cut <
+      Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.CoreCassonTarget.rootKinks Q)
+  Poincare4D.PlacementContractR3.AdmissibleCollar.closedCut : ℝ
+  Poincare4D.PlacementContractR3.AdmissibleCollar.closedCut_pos : 0 < self.closedCut
+  Poincare4D.PlacementContractR3.AdmissibleCollar.closedCut_lt : self.closedCut < cut
+  Poincare4D.PlacementContractR3.AdmissibleCollar.closedFrame : C(↑(Poincare4D.PlacementContractR3.ClosedCollar Q
+          self.closedCut),
+      ↑(Poincare4D.PlacementContractR3.Stage Q 5))
+  Poincare4D.PlacementContractR3.AdmissibleCollar.embedding : Topology.IsEmbedding ⇑self.closedFrame
+  Poincare4D.PlacementContractR3.AdmissibleCollar.root_eq : ∀
+      (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.CoreCassonTarget.rootKinks Q))
+      (z : ↑(Poincare4D.PlacementContractR3.ClosedCollar Q self.closedCut)),
+      ↑z = Poincare4D.PlacementContractR3.standardMark (Poincare4D.CoreCassonTarget.rootKinks Q) a →
+        self.closedFrame z = (Poincare4D.PlacementContractR3.rootMark Q 5) a
+  Poincare4D.PlacementContractR3.AdmissibleCollar.boundary_contact : ∀
+      (z : ↑(Poincare4D.PlacementContractR3.ClosedCollar Q self.closedCut)),
+      self.closedFrame z ∈ Poincare4D.PlacementContractR3.physicalBoundary Q 5 →
+        self.closedFrame z ∈ Set.range ⇑(Poincare4D.PlacementContractR3.rootMark Q 5)
+constructor:
+  Poincare4D.PlacementContractR3.AdmissibleCollar.mk {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {cut : ℝ}
+    (cut_pos : 0 < cut)
+    (cut_lt : cut < Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.CoreCassonTarget.rootKinks Q)) (closedCut : ℝ)
+    (closedCut_pos : 0 < closedCut) (closedCut_lt : closedCut < cut)
+    (closedFrame :
+      C(↑(Poincare4D.PlacementContractR3.ClosedCollar Q closedCut), ↑(Poincare4D.PlacementContractR3.Stage Q 5)))
+    (embedding : Topology.IsEmbedding ⇑closedFrame)
+    (root_eq :
+      ∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.CoreCassonTarget.rootKinks Q))
+        (z : ↑(Poincare4D.PlacementContractR3.ClosedCollar Q closedCut)),
+        ↑z = Poincare4D.PlacementContractR3.standardMark (Poincare4D.CoreCassonTarget.rootKinks Q) a →
+          closedFrame z = (Poincare4D.PlacementContractR3.rootMark Q 5) a)
+    (boundary_contact :
+      ∀ (z : ↑(Poincare4D.PlacementContractR3.ClosedCollar Q closedCut)),
+        closedFrame z ∈ Poincare4D.PlacementContractR3.physicalBoundary Q 5 →
+          closedFrame z ∈ Set.range ⇑(Poincare4D.PlacementContractR3.rootMark Q 5)) :
+    Poincare4D.PlacementContractR3.AdmissibleCollar Q cut
+structure Poincare4D.Section10H6.Itinerary {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+  (S : Poincare4D.Section10H6.ChunkSystem U) : Type
+number of parameters: 4
+fields:
+  Poincare4D.Section10H6.Itinerary.base : (i : ℕ) → C(↑(S.Z i).lower, P)
+  Poincare4D.Section10H6.Itinerary.start : (i : ℕ) → C(↑(S.Z i).lower, ↑unitInterval)
+  Poincare4D.Section10H6.Itinerary.stop : (i : ℕ) → C(↑(S.Z i).lower, ↑unitInterval)
+  Poincare4D.Section10H6.Itinerary.window : ∀ (i : ℕ) (y : ↑(S.Z i).lower), (self.start i) y < (self.stop i) y
+  Poincare4D.Section10H6.Itinerary.rooted : ∀ (i : ℕ) (y : ↑(S.Z i).lower) (p : P),
+      ↑y = (Poincare4D.ProperCobordism.bottom ↑U) p → (self.base i) y = p ∧ (self.start i) y = 0
+  Poincare4D.Section10H6.Itinerary.start_zero : ∀ (i : ℕ) (y : ↑(S.Z i).lower),
+      (self.start i) y = 0 → ↑y = (Poincare4D.ProperCobordism.bottom ↑U) ((self.base i) y)
+  Poincare4D.Section10H6.Itinerary.two_legs : ∀ (i : ℕ) (y : ↑(S.Z i).lower), (self.start i) y = 0 ∨ (self.stop i) y = 1
+  Poincare4D.Section10H6.Itinerary.bottom_cover : ∀ (p : P),
+      ∃ i, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ (S.Z i).lower
+  Poincare4D.Section10H6.Itinerary.forward : ∀ (i : ℕ) (y : ↑(S.Z i).lower),
+      (self.stop i) y < 1 → ∃ j, ↑((S.product i).e.symm (y, 1)) ∈ (S.Z j).lower
+  Poincare4D.Section10H6.Itinerary.backward : ∀ (j : ℕ) (y : ↑(S.Z j).lower),
+      0 < (self.start j) y → ∃ i, ↑y ∈ (S.Z i).upper
+  Poincare4D.Section10H6.Itinerary.continuation : ∀ (i j : ℕ) (x : ↑(Poincare4D.Section10Skeleton.W U))
+      (hi : x ∈ (S.Z i).upper) (hj : x ∈ (S.Z j).lower),
+      (self.base j) ⟨x, hj⟩ = (self.base i) ((S.product i).e ⟨x, ⋯⟩).1 ∧
+        (self.start j) ⟨x, hj⟩ = (self.stop i) ((S.product i).e ⟨x, ⋯⟩).1
+  Poincare4D.Section10H6.Itinerary.faces : ∀ (i j : ℕ), i ≠ j → Poincare4D.Section10H6.FaceIncidence (S.Z i) (S.Z j)
+  Poincare4D.Section10H6.Itinerary.side_agree : ∀ (i j : ℕ) (x : ↑(Poincare4D.Section10Skeleton.W U))
+      (hi : x ∈ (S.Z i).side) (hj : x ∈ (S.Z j).side),
+      S.mark self.base self.start self.stop i ⟨x, ⋯⟩ = S.mark self.base self.start self.stop j ⟨x, ⋯⟩
+  Poincare4D.Section10H6.Itinerary.unique : ∀ (i j : ℕ) (x : ↑(S.Z i).carrier) (x' : ↑(S.Z j).carrier),
+      S.mark self.base self.start self.stop i x = S.mark self.base self.start self.stop j x' → ↑x = ↑x'
+constructor:
+  Poincare4D.Section10H6.Itinerary.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    {S : Poincare4D.Section10H6.ChunkSystem U} (base : (i : ℕ) → C(↑(S.Z i).lower, P))
+    (start stop : (i : ℕ) → C(↑(S.Z i).lower, ↑unitInterval))
+    (window : ∀ (i : ℕ) (y : ↑(S.Z i).lower), (start i) y < (stop i) y)
+    (rooted :
+      ∀ (i : ℕ) (y : ↑(S.Z i).lower) (p : P),
+        ↑y = (Poincare4D.ProperCobordism.bottom ↑U) p → (base i) y = p ∧ (start i) y = 0)
+    (start_zero :
+      ∀ (i : ℕ) (y : ↑(S.Z i).lower), (start i) y = 0 → ↑y = (Poincare4D.ProperCobordism.bottom ↑U) ((base i) y))
+    (two_legs : ∀ (i : ℕ) (y : ↑(S.Z i).lower), (start i) y = 0 ∨ (stop i) y = 1)
+    (bottom_cover : ∀ (p : P), ∃ i, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ (S.Z i).lower)
+    (forward : ∀ (i : ℕ) (y : ↑(S.Z i).lower), (stop i) y < 1 → ∃ j, ↑((S.product i).e.symm (y, 1)) ∈ (S.Z j).lower)
+    (backward : ∀ (j : ℕ) (y : ↑(S.Z j).lower), 0 < (start j) y → ∃ i, ↑y ∈ (S.Z i).upper)
+    (continuation :
+      ∀ (i j : ℕ) (x : ↑(Poincare4D.Section10Skeleton.W U)) (hi : x ∈ (S.Z i).upper) (hj : x ∈ (S.Z j).lower),
+        (base j) ⟨x, hj⟩ = (base i) ((S.product i).e ⟨x, ⋯⟩).1 ∧
+          (start j) ⟨x, hj⟩ = (stop i) ((S.product i).e ⟨x, ⋯⟩).1)
+    (faces : ∀ (i j : ℕ), i ≠ j → Poincare4D.Section10H6.FaceIncidence (S.Z i) (S.Z j))
+    (side_agree :
+      ∀ (i j : ℕ) (x : ↑(Poincare4D.Section10Skeleton.W U)) (hi : x ∈ (S.Z i).side) (hj : x ∈ (S.Z j).side),
+        S.mark base start stop i ⟨x, ⋯⟩ = S.mark base start stop j ⟨x, ⋯⟩)
+    (unique :
+      ∀ (i j : ℕ) (x : ↑(S.Z i).carrier) (x' : ↑(S.Z j).carrier),
+        S.mark base start stop i x = S.mark base start stop j x' → ↑x = ↑x') :
+    Poincare4D.Section10H6.Itinerary S
+def Poincare4D.H1.InvUpTo : {P : Type} →
+  [inst : TopologicalSpace P] →
+    {U : TopologicalSpace.Opens P} → ℕ → ℕ → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] {U} k n A =>
+  (1 ≤ k → Poincare4D.H1.Inv1 A) ∧
+    (2 ≤ k → Poincare4D.H1.Inv2 A) ∧
+      (3 ≤ k → Poincare4D.H1.Inv3 A) ∧ (4 ≤ k → Poincare4D.H1.Inv4 n A) ∧ (5 ≤ k → Poincare4D.H1.Inv5 A)
+def Poincare4D.H1.Inv1 : {P : Type} →
+  [inst : TopologicalSpace P] → {U : TopologicalSpace.Opens P} → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] {U} A => ∀ (x : ↑A), ¬IsCompact (connectedComponent x)
+def Poincare4D.H1.Inv2 : {P : Type} →
+  [inst : TopologicalSpace P] → {U : TopologicalSpace.Opens P} → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] {U} A =>
+  Poincare4D.H1.EndComponents (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) A ∧
+    Poincare4D.H1.EndComponents (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) A
+def Poincare4D.H1.Inv3 : {P : Type} →
+  [inst : TopologicalSpace P] → {U : TopologicalSpace.Opens P} → Set ↑(Poincare4D.Section10Skeleton.W U) → Prop :=
+fun {P} [TopologicalSpace P] {U} A =>
+  Poincare4D.Section10Skeleton.RelativePi1Zero (A ∩ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) A ⋯ ∧
+    Poincare4D.Section10Skeleton.RelativePi1Zero (A ∩ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) A ⋯
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H1.Handle.NeatFrontier`
+
+exit=1 killed=None peak_rss_kb=4926240 secs=16 run=001-inspect

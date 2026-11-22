@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:128:4: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+hρle : diskRad T hT n ≤ diskDelta T hT / 16
+hcle : diskDelta T hT / (↑n + 2) ≤ diskDelta T hT / 2
+hcpos : 0 < diskDelta T hT / (↑n + 2)
+hcnorm :
+  ‖diskCenter T hT n‖ = (betaCut T hT + FiniteKinkPorts.outerRadius (rootKinks T)) / 2 + diskDelta T hT / (↑n + 2)
+hlo : ‖diskCenter T hT n‖ - ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ ≤ ‖(rawChartCC T hT n v).1‖
+hhi : ‖(rawChartCC T hT n v).1‖ ≤ ‖diskCenter T hT n‖ + ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖
+hlt : diskRad T hT n * ‖(e4ToCC ↑(squashE4 v)).2‖ < diskRad T hT n
+a✝ : normalRadius ≤ diskRad T hT n * ‖(e4ToCC ↑(squashE4 v)).2‖
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4570416 secs=11 run=015-RGCActualBetaWitness

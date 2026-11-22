@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XMarkedSlideTransport.lean:23:19: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if 0 < H.det 1 then 1 else -1) = _a
+Error: Application type mismatch: The argument
+  H
+has type
+  HitDeterminantTrack s t
+but is expected to have type
+  HitDeterminantTrack _a t
+in the application
+  H.det
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+s t : ℤ
+H : HitDeterminantTrack s t
+⊢ (if 0 < H.det 1 then 1 else -1) = s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XMarkedSlideTransport.lean:68:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  range (P₀.exportData.descendingVal e.j)
+in the target expression
+  beltCarrier P₀.exportData e.j = beltCarrier S e.j \ G.cut ∪ G.parallelCap ∪ G.wallCarrier
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+i : ℕ
+M : DMatrix i
+S : PassPresentation i M
+e : TransvectionStruct (DIndex i) ℤ
+G : MarkedBeltPatch S e
+P₀ : GluedBeltExport G
+⊢ beltCarrier P₀.exportData e.j = beltCarrier S e.j \ G.cut ∪ G.parallelCap ∪ G.wallCarrier
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XMarkedSlideTransport.lean:91:35: warning: Variable name `V` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _V
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Poincare4D.H3X.HitDeterminantTrack.sign_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.MarkedSlidePhysicalRead.moved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.MarkedSlidePhysicalRead.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.certifiedBandStep_of_marked_tracks' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5109840 secs=157 run=126-H3XMarkedSlideTransport

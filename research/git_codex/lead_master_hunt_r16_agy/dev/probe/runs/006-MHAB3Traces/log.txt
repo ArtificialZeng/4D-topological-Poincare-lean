@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:43:6: warning: Unused tactic linter: `change dist z z' < ε` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:84:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:84:4: error: `push Not` made no progress at `hlt`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:94:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.MHA.nativeCut_cell_le_above`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:112:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:116:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:104:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.MHA.cut_above_lt_below_of_between`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:172:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  M.core.canonical.triad.filtration.threeLayer.cells (?q.1, ↑?q.2)
+in the target expression
+  M.core.canonical.final
+      (M.core.canonical.triad.filtration.threeLayer.cells (k, ↑(CompactTriadInterface.sphereFoot s' a'))) =
+    M.core.canonical.middleMap ↑((M.core.canonical.triad.marks.descending k) (s', a'))
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+A : RoundedInput Z
+S : MorseState A.boundaryData
+M : MorsePresentationR2 S
+ha : B3aTargetR2 M
+hb : B3bTargetR2 M
+p r q : ↑(Crit S)
+hp : Index S ↑p = 2
+hq : Index S ↑q = 3
+hpr : S.f ↑p < S.f ↑r
+hrq : S.f ↑r < S.f ↑q
+j : Fin M.core.canonical.triad.filtration.two
+k : Fin M.core.canonical.triad.filtration.three
+hj_trace : M.core.canonical.twoTrace j = range ⇑(M.cut p).cell
+hk_trace : M.core.canonical.threeTrace k = range ⇑(M.cut q).cell
+Cq : CollaredAttachedCutR2 (M.cut q)
+s : ↑CompactTriadInterface.Sphere2
+a : DifferentialGeometry.Topology.Disk 2
+s' : ↑CompactTriadInterface.Sphere2
+a' : DifferentialGeometry.Topology.Disk 2
+hy3 : M.core.canonical.descendingTube k (s', a') = M.core.canonical.ascendingTube j (s, a)
+h2 : M.core.canonical.ascendingTube j (s, a) ∈ M.core.canonical.twoTrace j
+⊢ M.core.canonical.final
+      (M.core.canonical.triad.filtration.threeLayer.cells (k, ↑(CompactTriadInterface.sphereFoot s' a'))) =
+    M.core.canonical.middleMap ↑((M.core.canonical.triad.marks.descending k) (s', a'))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAB3Traces.lean:176:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  M.core.canonical.ascendingTube j (s, a)
+in the target expression
+  M.core.canonical.descendingTube k (s', a') ∈ M.core.canonical.threeTrace k
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z : RelTriad U
+A : RoundedInput Z
+S : MorseState A.boundaryData
+M : MorsePresentationR2 S
+ha : B3aTargetR2 M
+hb : B3bTargetR2 M
+p r q : ↑(Crit S)
+hp : Index S ↑p = 2
+hq : Index S ↑q = 3
+hpr : S.f ↑p < S.f ↑r
+hrq : S.f ↑r < S.f ↑q
+j : Fin M.core.canonical.triad.filtration.two
+k : Fin M.core.canonical.triad.filtration.three
+hj_trace : M.core.canonical.twoTrace j = range ⇑(M.cut p).cell
+hk_trace : M.core.canonical.threeTrace k = range ⇑(M.cut q).cell
+Cq : CollaredAttachedCutR2 (M.cut q)
+s : ↑CompactTriadInterface.Sphere2
+a : DifferentialGeometry.Topology.Disk 2
+s' : ↑CompactTriadInterface.Sphere2
+a' : DifferentialGeometry.Topology.Disk 2
+hy3 : M.core.canonical.descendingTube k (s', a') = M.core.canonical.ascendingTube j (s, a)
+h2 : M.core.canonical.ascendingTube j (s, a) ∈ range ⇑(M.cut p).cell
+h3 : M.core.canonical.descendingTube k (s', a') ∈ M.core.canonical.threeTrace k
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4806336 secs=10 run=006-MHAB3Traces

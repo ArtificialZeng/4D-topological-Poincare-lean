@@ -1,0 +1,365 @@
+structure Poincare4D.ThreadingContract.ActualFramedTower {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (S : Set ↑(Poincare4D.ThreadingContract.RealW U)) (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type
+number of parameters: 9
+fields:
+  Poincare4D.ThreadingContract.ActualFramedTower.charts : ChartedSpace (EuclideanHalfSpace 4) ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.inclusion_smooth : ContMDiff (modelWithCornersEuclideanHalfSpace 4)
+      Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) Subtype.val
+  Poincare4D.ThreadingContract.ActualFramedTower.framed : Poincare4D.ThreadingContract.FramedTower (↑S) Q
+  Poincare4D.ThreadingContract.ActualFramedTower.frameExtension : OpenPartialHomeomorph (ℂ × ℂ) ↑S
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_source : ∀
+      (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q self.framed.cut)),
+      (↑(↑x).1, ↑(↑x).2) ∈ self.frameExtension.source
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_agree : ∀
+      (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q self.framed.cut)),
+      ↑self.frameExtension (↑(↑x).1, ↑(↑x).2) = self.framed.frame x
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_smooth : ContMDiffOn (modelWithCornersSelf ℝ (ℂ × ℂ))
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑self.frameExtension) self.frameExtension.source
+  Poincare4D.ThreadingContract.ActualFramedTower.frame_inverse_smooth : ContMDiffOn
+      (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersSelf ℝ (ℂ × ℂ)) (↑⊤) (↑self.frameExtension.symm)
+      self.frameExtension.target
+constructor:
+  Poincare4D.ThreadingContract.ActualFramedTower.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {S : Set ↑(Poincare4D.ThreadingContract.RealW U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    (charts : ChartedSpace (EuclideanHalfSpace 4) ↑S)
+    (manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S)
+    (inclusion_smooth :
+      ContMDiff (modelWithCornersEuclideanHalfSpace 4) Poincare4D.NativeComparisonTransport.nativeModel (↑⊤)
+        Subtype.val)
+    (framed : Poincare4D.ThreadingContract.FramedTower (↑S) Q) (frameExtension : OpenPartialHomeomorph (ℂ × ℂ) ↑S)
+    (frame_source :
+      ∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q framed.cut)), (↑(↑x).1, ↑(↑x).2) ∈ frameExtension.source)
+    (frame_agree :
+      ∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q framed.cut)),
+        ↑frameExtension (↑(↑x).1, ↑(↑x).2) = framed.frame x)
+    (frame_smooth :
+      ContMDiffOn (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑frameExtension)
+        frameExtension.source)
+    (frame_inverse_smooth :
+      ContMDiffOn (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersSelf ℝ (ℂ × ℂ)) (↑⊤) (↑frameExtension.symm)
+        frameExtension.target) :
+    Poincare4D.ThreadingContract.ActualFramedTower R S Q
+structure Poincare4D.ThreadingContract.FramedTower.{u} (N : Type u) [TopologicalSpace N]
+  (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type u
+number of parameters: 3
+fields:
+  Poincare4D.ThreadingContract.FramedTower.tower : Poincare4D.Consumers.TowerIn N Q 5
+  Poincare4D.ThreadingContract.FramedTower.cut : ℝ
+  Poincare4D.ThreadingContract.FramedTower.cut_pos : 0 < self.cut
+  Poincare4D.ThreadingContract.FramedTower.cut_lt : self.cut <
+      Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q)
+  Poincare4D.ThreadingContract.FramedTower.frame : C(↑(Poincare4D.ThreadingContract.OpenCollar Q self.cut), N)
+  Poincare4D.ThreadingContract.FramedTower.frame_embedding : Topology.IsEmbedding ⇑self.frame
+  Poincare4D.ThreadingContract.FramedTower.frame_root : ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q)
+      (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q self.cut)),
+      ↑x = (Poincare4D.CoreCassonTarget.standardAttachingMap Q) a →
+        self.frame x = self.tower.e ((Poincare4D.ThreadingContract.rootOpenIn Q) a)
+constructor:
+  Poincare4D.ThreadingContract.FramedTower.mk.{u} {N : Type u} [TopologicalSpace N]
+    {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (tower : Poincare4D.Consumers.TowerIn N Q 5) (cut : ℝ)
+    (cut_pos : 0 < cut) (cut_lt : cut < Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q))
+    (frame : C(↑(Poincare4D.ThreadingContract.OpenCollar Q cut), N)) (frame_embedding : Topology.IsEmbedding ⇑frame)
+    (frame_root :
+      ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q) (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q cut)),
+        ↑x = (Poincare4D.CoreCassonTarget.standardAttachingMap Q) a →
+          frame x = tower.e ((Poincare4D.ThreadingContract.rootOpenIn Q) a)) :
+    Poincare4D.ThreadingContract.FramedTower N Q
+structure Poincare4D.ThreadingContract.LocalMorseFlow {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ThreadingContract.LocalMorseFlow.height : ↑(Poincare4D.ThreadingContract.RealW U) → ℝ
+  Poincare4D.ThreadingContract.LocalMorseFlow.field : (w : ↑(Poincare4D.ThreadingContract.RealW U)) →
+      TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w
+  Poincare4D.ThreadingContract.LocalMorseFlow.map : ℝ →
+      ↑(Poincare4D.ThreadingContract.RealW U) → ↑(Poincare4D.ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain : Set (ℝ × ↑(Poincare4D.ThreadingContract.RealW U))
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain_open : IsOpen self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.continuous : ContinuousOn (fun tw => self.map tw.1 tw.2) self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.zero : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      (0, w) ∈ self.domain → self.map 0 w = w
+  Poincare4D.ThreadingContract.LocalMorseFlow.add : ∀ (s t : ℝ) (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      (t, w) ∈ self.domain →
+        (s, self.map t w) ∈ self.domain → (s + t, w) ∈ self.domain → self.map (s + t) w = self.map s (self.map t w)
+  Poincare4D.ThreadingContract.LocalMorseFlow.integral : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      IsMIntegralCurveOn (fun t => self.map t w) self.field {t | (t, w) ∈ self.domain}
+constructor:
+  Poincare4D.ThreadingContract.LocalMorseFlow.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    (height : ↑(Poincare4D.ThreadingContract.RealW U) → ℝ)
+    (field :
+      (w : ↑(Poincare4D.ThreadingContract.RealW U)) → TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w)
+    (map : ℝ → ↑(Poincare4D.ThreadingContract.RealW U) → ↑(Poincare4D.ThreadingContract.RealW U))
+    (domain : Set (ℝ × ↑(Poincare4D.ThreadingContract.RealW U))) (domain_open : IsOpen domain)
+    (continuous : ContinuousOn (fun tw => map tw.1 tw.2) domain)
+    (zero : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)), (0, w) ∈ domain → map 0 w = w)
+    (add :
+      ∀ (s t : ℝ) (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+        (t, w) ∈ domain → (s, map t w) ∈ domain → (s + t, w) ∈ domain → map (s + t) w = map s (map t w))
+    (integral :
+      ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+        IsMIntegralCurveOn (fun t => map t w) field {t | (t, w) ∈ domain}) :
+    Poincare4D.ThreadingContract.LocalMorseFlow R
+structure Poincare4D.ThreadingContract.SameTrackTube {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (Φ : Poincare4D.ThreadingContract.LocalMorseFlow R)
+  (S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)) : Type
+number of parameters: 11
+fields:
+  Poincare4D.ThreadingContract.SameTrackTube.source : Set ↑S₀
+  Poincare4D.ThreadingContract.SameTrackTube.source_open : IsOpen self.source
+  Poincare4D.ThreadingContract.SameTrackTube.target : Set ↑S₁
+  Poincare4D.ThreadingContract.SameTrackTube.target_open : IsOpen self.target
+  Poincare4D.ThreadingContract.SameTrackTube.terminal : ↑self.source ≃ₜ ↑self.target
+  Poincare4D.ThreadingContract.SameTrackTube.duration : C(↑self.source, ℝ)
+  Poincare4D.ThreadingContract.SameTrackTube.box : OpenPartialHomeomorph (ℝ × ↑self.source)
+      ↑(Poincare4D.ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.SameTrackTube.box_start : ∀ (x : ↑self.source), ↑self.box (0, x) = ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.segment_source : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      (↑t * self.duration x, x) ∈ self.box.source
+  Poincare4D.ThreadingContract.SameTrackTube.box_flow : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑self.box (s, x) = Φ.map s ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.box_end : ∀ (x : ↑self.source),
+      ↑self.box (self.duration x, x) = ↑↑(self.terminal x)
+  Poincare4D.ThreadingContract.SameTrackTube.height_smooth : ContMDiffOn
+      Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height self.box.target
+  Poincare4D.ThreadingContract.SameTrackTube.field_nonzero : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → Φ.field (↑self.box (s, x)) ≠ 0
+  Poincare4D.ThreadingContract.SameTrackTube.nonsingular : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s
+  Poincare4D.ThreadingContract.SameTrackTube.avoids : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      ↑self.box (↑t * self.duration x, x) ∉ protectedSet
+constructor:
+  Poincare4D.ThreadingContract.SameTrackTube.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R}
+    {S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)} (source : Set ↑S₀) (source_open : IsOpen source)
+    (target : Set ↑S₁) (target_open : IsOpen target) (terminal : ↑source ≃ₜ ↑target) (duration : C(↑source, ℝ))
+    (box : OpenPartialHomeomorph (ℝ × ↑source) ↑(Poincare4D.ThreadingContract.RealW U))
+    (box_start : ∀ (x : ↑source), ↑box (0, x) = ↑↑x)
+    (segment_source : ∀ (t : ↑unitInterval) (x : ↑source), (↑t * duration x, x) ∈ box.source)
+    (box_flow : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑box (s, x) = Φ.map s ↑↑x)
+    (box_end : ∀ (x : ↑source), ↑box (duration x, x) = ↑↑(terminal x))
+    (height_smooth :
+      ContMDiffOn Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height box.target)
+    (field_nonzero : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → Φ.field (↑box (s, x)) ≠ 0)
+    (nonsingular :
+      ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s)
+    (avoids : ∀ (t : ↑unitInterval) (x : ↑source), ↑box (↑t * duration x, x) ∉ protectedSet) :
+    Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet
+structure Poincare4D.ThreadingContract.ReturnedHandle {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R} {S₀ S₁ : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (F₀ : Poincare4D.ThreadingContract.ActualFramedTower R S₀ Q)
+  (F₁ : Poincare4D.ThreadingContract.ActualFramedTower R S₁ Q) {ρ : ℝ}
+  {hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+  (C : Poincare4D.ThreadingContract.ChosenHandle F₀.framed ρ hρ)
+  {protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+  (tube : Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet) : Type
+number of parameters: 18
+fields:
+  Poincare4D.ThreadingContract.ReturnedHandle.contained : Set.range ⇑C.compactChart ⊆ tube.source
+  Poincare4D.ThreadingContract.ReturnedHandle.chart : C(Poincare4D.ThreadingContract.CompactHandle Q ρ, ↑S₁)
+  Poincare4D.ThreadingContract.ReturnedHandle.embedding : Topology.IsClosedEmbedding ⇑self.chart
+  Poincare4D.ThreadingContract.ReturnedHandle.transport_eq : ∀ (z : Poincare4D.ThreadingContract.CompactHandle Q ρ),
+      self.chart z = ↑(tube.terminal ⟨C.compactChart z, ⋯⟩)
+  Poincare4D.ThreadingContract.ReturnedHandle.in_original_tower : Set.range ⇑self.chart ⊆ Set.range F₁.framed.tower.e
+  Poincare4D.ThreadingContract.ReturnedHandle.exact_return_frame : ∀
+      (z : Poincare4D.ThreadingContract.CompactHandle Q ρ) (hz : F₁.framed.cut < ‖↑z.1‖),
+      self.chart z = F₁.framed.frame ⟨(Poincare4D.ThreadingContract.compactInOpen Q ρ ⋯) z, hz⟩
+constructor:
+  Poincare4D.ThreadingContract.ReturnedHandle.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R} {S₀ S₁ : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+    {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {F₀ : Poincare4D.ThreadingContract.ActualFramedTower R S₀ Q}
+    {F₁ : Poincare4D.ThreadingContract.ActualFramedTower R S₁ Q} {ρ : ℝ}
+    {hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+    {C : Poincare4D.ThreadingContract.ChosenHandle F₀.framed ρ hρ}
+    {protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)}
+    {tube : Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet}
+    (contained : Set.range ⇑C.compactChart ⊆ tube.source)
+    (chart : C(Poincare4D.ThreadingContract.CompactHandle Q ρ, ↑S₁)) (embedding : Topology.IsClosedEmbedding ⇑chart)
+    (transport_eq :
+      ∀ (z : Poincare4D.ThreadingContract.CompactHandle Q ρ), chart z = ↑(tube.terminal ⟨C.compactChart z, ⋯⟩))
+    (in_original_tower : Set.range ⇑chart ⊆ Set.range F₁.framed.tower.e)
+    (exact_return_frame :
+      ∀ (z : Poincare4D.ThreadingContract.CompactHandle Q ρ) (hz : F₁.framed.cut < ‖↑z.1‖),
+        chart z = F₁.framed.frame ⟨(Poincare4D.ThreadingContract.compactInOpen Q ρ ⋯) z, hz⟩) :
+    Poincare4D.ThreadingContract.ReturnedHandle F₀ F₁ C tube
+structure Poincare4D.ThreadingContract.ChosenHandle.{u} {N : Type u} [TopologicalSpace N]
+  {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} (F : Poincare4D.ThreadingContract.FramedTower N Q) (ρ : ℝ)
+  (hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius) : Type u
+number of parameters: 6
+fields:
+  Poincare4D.ThreadingContract.ChosenHandle.openChart : C(Poincare4D.ThreadingContract.OpenHandle Q, N)
+  Poincare4D.ThreadingContract.ChosenHandle.open_embedding : Topology.IsEmbedding ⇑self.openChart
+  Poincare4D.ThreadingContract.ChosenHandle.in_tower : Set.range ⇑self.openChart ⊆ Set.range F.tower.e
+  Poincare4D.ThreadingContract.ChosenHandle.exact_frame : ∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q F.cut)),
+      self.openChart ↑x = F.frame x
+  Poincare4D.ThreadingContract.ChosenHandle.compactChart : C(Poincare4D.ThreadingContract.CompactHandle Q ρ, N)
+  Poincare4D.ThreadingContract.ChosenHandle.compact_embedding : Topology.IsClosedEmbedding ⇑self.compactChart
+  Poincare4D.ThreadingContract.ChosenHandle.restrict_eq : ∀ (z : Poincare4D.ThreadingContract.CompactHandle Q ρ),
+      self.compactChart z = self.openChart ((Poincare4D.ThreadingContract.compactInOpen Q ρ ⋯) z)
+constructor:
+  Poincare4D.ThreadingContract.ChosenHandle.mk.{u} {N : Type u} [TopologicalSpace N]
+    {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {F : Poincare4D.ThreadingContract.FramedTower N Q} {ρ : ℝ}
+    {hρ : 0 < ρ ∧ ρ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+    (openChart : C(Poincare4D.ThreadingContract.OpenHandle Q, N)) (open_embedding : Topology.IsEmbedding ⇑openChart)
+    (in_tower : Set.range ⇑openChart ⊆ Set.range F.tower.e)
+    (exact_frame : ∀ (x : ↑(Poincare4D.ThreadingContract.OpenCollar Q F.cut)), openChart ↑x = F.frame x)
+    (compactChart : C(Poincare4D.ThreadingContract.CompactHandle Q ρ, N))
+    (compact_embedding : Topology.IsClosedEmbedding ⇑compactChart)
+    (restrict_eq :
+      ∀ (z : Poincare4D.ThreadingContract.CompactHandle Q ρ),
+        compactChart z = openChart ((Poincare4D.ThreadingContract.compactInOpen Q ρ ⋯) z)) :
+    Poincare4D.ThreadingContract.ChosenHandle F ρ hρ
+structure Poincare4D.H2R5Port.RawMiddleR3 {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} (B : Poincare4D.H2R5.BlueprintCore E) : Type
+number of parameters: 9
+fields:
+  Poincare4D.H2R5Port.RawMiddleR3.N : ℕ → Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.Nfirst : ∀ (i : ℕ), self.N i 0 = (B.raw.Bhandles i).middle
+  Poincare4D.H2R5Port.RawMiddleR3.Nsmooth : (i : ℕ) →
+      (j : Fin 8) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.N i j)
+  Poincare4D.H2R5Port.RawMiddleR3.Nnested : ∀ (i : ℕ) (j : Fin 7), self.N i j.castSucc ⊆ self.N i j.succ
+  Poincare4D.H2R5Port.RawMiddleR3.Ndeath : ∀ (i : ℕ) (j : Fin 7),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.N i j.castSucc) (self.N i j.succ) ⋯
+  Poincare4D.H2R5Port.RawMiddleR3.Bmiddle_in : ∀ (i : ℕ), (B.raw.Bhandles i).middle ⊆ self.N i 7
+  Poincare4D.H2R5Port.RawMiddleR3.M1 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.M8 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.M2 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.M1smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M1 i)
+  Poincare4D.H2R5Port.RawMiddleR3.M8smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M8 i)
+  Poincare4D.H2R5Port.RawMiddleR3.M2smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M2 i)
+  Poincare4D.H2R5Port.RawMiddleR3.firstIn : ∀ (i : ℕ), self.M1 i ⊆ self.M8 i
+  Poincare4D.H2R5Port.RawMiddleR3.firstDeath : ∀ (i : ℕ), Poincare4D.Section10Skeleton.Pi1Zero (self.M1 i) (self.M8 i) ⋯
+  Poincare4D.H2R5Port.RawMiddleR3.remaining : ℕ → Fin 7 → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.remaining_first : ∀ (i : ℕ), self.remaining i 0 = self.M8 i
+  Poincare4D.H2R5Port.RawMiddleR3.remaining_last : ∀ (i : ℕ), self.remaining i 6 = self.M2 i
+  Poincare4D.H2R5Port.RawMiddleR3.remaining_in : ∀ (i : ℕ) (j : Fin 6),
+      self.remaining i j.castSucc ⊆ self.remaining i j.succ
+  Poincare4D.H2R5Port.RawMiddleR3.remaining_death : ∀ (i : ℕ) (j : Fin 6),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.remaining i j.castSucc) (self.remaining i j.succ) ⋯
+  Poincare4D.H2R5Port.RawMiddleR3.K : Poincare4D.Section10SkeletonR2.KFamilyR2 U
+  Poincare4D.H2R5Port.RawMiddleR3.Xsystem : (i : ℕ) →
+      Poincare4D.Section10SkeletonR2.XSystemR2 (B.raw.Xhandles i) self.K i (self.M1 i)
+  Poincare4D.H2R5Port.RawMiddleR3.unverifiedCoefficients : (i : ℕ) →
+      Poincare4D.Section10SkeletonR2.SignedIntersectionsR2 (self.Xsystem i)
+  Poincare4D.H2R5Port.RawMiddleR3.Bconstructed : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (self.N i 7)
+  Poincare4D.H2R5Port.RawMiddleR3.BthreadLevel : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5Port.RawMiddleR3.Bthread : (i : ℕ) →
+      (j : Fin (self.Bconstructed i).count) →
+        Poincare4D.Consumers.TowerIn (↑(self.BthreadLevel i)) ((self.Bconstructed i).tree j) 5
+  Poincare4D.H2R5Port.RawMiddleR3.XT : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (self.M2 i)
+constructor:
+  Poincare4D.H2R5Port.RawMiddleR3.mk {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} {B : Poincare4D.H2R5.BlueprintCore E}
+    (N : ℕ → Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)) (Nfirst : ∀ (i : ℕ), N i 0 = (B.raw.Bhandles i).middle)
+    (Nsmooth : (i : ℕ) → (j : Fin 8) → Poincare4D.Section10Skeleton.SmoothFourPiece U (N i j))
+    (Nnested : ∀ (i : ℕ) (j : Fin 7), N i j.castSucc ⊆ N i j.succ)
+    (Ndeath : ∀ (i : ℕ) (j : Fin 7), Poincare4D.Section10Skeleton.Pi1Zero (N i j.castSucc) (N i j.succ) ⋯)
+    (Bmiddle_in : ∀ (i : ℕ), (B.raw.Bhandles i).middle ⊆ N i 7) (M1 M8 M2 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (M1smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M1 i))
+    (M8smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M8 i))
+    (M2smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M2 i)) (firstIn : ∀ (i : ℕ), M1 i ⊆ M8 i)
+    (firstDeath : ∀ (i : ℕ), Poincare4D.Section10Skeleton.Pi1Zero (M1 i) (M8 i) ⋯)
+    (remaining : ℕ → Fin 7 → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (remaining_first : ∀ (i : ℕ), remaining i 0 = M8 i) (remaining_last : ∀ (i : ℕ), remaining i 6 = M2 i)
+    (remaining_in : ∀ (i : ℕ) (j : Fin 6), remaining i j.castSucc ⊆ remaining i j.succ)
+    (remaining_death :
+      ∀ (i : ℕ) (j : Fin 6), Poincare4D.Section10Skeleton.Pi1Zero (remaining i j.castSucc) (remaining i j.succ) ⋯)
+    (K : Poincare4D.Section10SkeletonR2.KFamilyR2 U)
+    (Xsystem : (i : ℕ) → Poincare4D.Section10SkeletonR2.XSystemR2 (B.raw.Xhandles i) K i (M1 i))
+    (unverifiedCoefficients : (i : ℕ) → Poincare4D.Section10SkeletonR2.SignedIntersectionsR2 (Xsystem i))
+    (Bconstructed : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (N i 7))
+    (BthreadLevel : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (Bthread :
+      (i : ℕ) →
+        (j : Fin (Bconstructed i).count) → Poincare4D.Consumers.TowerIn (↑(BthreadLevel i)) ((Bconstructed i).tree j) 5)
+    (XT : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (M2 i)) : Poincare4D.H2R5Port.RawMiddleR3 B
+structure Poincare4D.H2R5PortBridge.RawMiddle {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} (B : Poincare4D.H2R5.BlueprintCore E) : Type
+number of parameters: 9
+fields:
+  Poincare4D.H2R5PortBridge.RawMiddle.N : ℕ → Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.Nfirst : ∀ (i : ℕ), self.N i 0 = (B.raw.Bhandles i).middle
+  Poincare4D.H2R5PortBridge.RawMiddle.Nsmooth : (i : ℕ) →
+      (j : Fin 8) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.N i j)
+  Poincare4D.H2R5PortBridge.RawMiddle.Nnested : ∀ (i : ℕ) (j : Fin 7), self.N i j.castSucc ⊆ self.N i j.succ
+  Poincare4D.H2R5PortBridge.RawMiddle.Ndeath : ∀ (i : ℕ) (j : Fin 7),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.N i j.castSucc) (self.N i j.succ) ⋯
+  Poincare4D.H2R5PortBridge.RawMiddle.Bmiddle_in : ∀ (i : ℕ), (B.raw.Bhandles i).middle ⊆ self.N i 7
+  Poincare4D.H2R5PortBridge.RawMiddle.M1 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.M8 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.M2 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.M1smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M1 i)
+  Poincare4D.H2R5PortBridge.RawMiddle.M8smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M8 i)
+  Poincare4D.H2R5PortBridge.RawMiddle.M2smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (self.M2 i)
+  Poincare4D.H2R5PortBridge.RawMiddle.firstIn : ∀ (i : ℕ), self.M1 i ⊆ self.M8 i
+  Poincare4D.H2R5PortBridge.RawMiddle.firstDeath : ∀ (i : ℕ),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.M1 i) (self.M8 i) ⋯
+  Poincare4D.H2R5PortBridge.RawMiddle.remaining : ℕ → Fin 7 → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.remaining_first : ∀ (i : ℕ), self.remaining i 0 = self.M8 i
+  Poincare4D.H2R5PortBridge.RawMiddle.remaining_last : ∀ (i : ℕ), self.remaining i 6 = self.M2 i
+  Poincare4D.H2R5PortBridge.RawMiddle.remaining_in : ∀ (i : ℕ) (j : Fin 6),
+      self.remaining i j.castSucc ⊆ self.remaining i j.succ
+  Poincare4D.H2R5PortBridge.RawMiddle.remaining_death : ∀ (i : ℕ) (j : Fin 6),
+      Poincare4D.Section10Skeleton.Pi1Zero (self.remaining i j.castSucc) (self.remaining i j.succ) ⋯
+  Poincare4D.H2R5PortBridge.RawMiddle.K : Poincare4D.Section10SkeletonR2.KFamilyR2 U
+  Poincare4D.H2R5PortBridge.RawMiddle.Xsystem : (i : ℕ) →
+      Poincare4D.Section10SkeletonR2.XSystemR2 (B.raw.Xhandles i) self.K i (self.M1 i)
+  Poincare4D.H2R5PortBridge.RawMiddle.unverifiedCoefficients : (i : ℕ) →
+      Poincare4D.Section10SkeletonR2.SignedIntersectionsR2 (self.Xsystem i)
+  Poincare4D.H2R5PortBridge.RawMiddle.Bconstructed : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (self.N i 7)
+  Poincare4D.H2R5PortBridge.RawMiddle.BthreadLevel : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.H2R5PortBridge.RawMiddle.Bthread : (i : ℕ) →
+      (j : Fin (self.Bconstructed i).count) →
+        Poincare4D.Consumers.TowerIn (↑(self.BthreadLevel i)) ((self.Bconstructed i).tree j) 5
+  Poincare4D.H2R5PortBridge.RawMiddle.M1inM2 : ∀ (i : ℕ), self.M1 i ⊆ self.M2 i
+constructor:
+  Poincare4D.H2R5PortBridge.RawMiddle.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {E : Poincare4D.Section10SkeletonR2.ImprovedEndsR2 R} {B : Poincare4D.H2R5.BlueprintCore E}
+    (N : ℕ → Fin 8 → Set ↑(Poincare4D.Section10Skeleton.W U)) (Nfirst : ∀ (i : ℕ), N i 0 = (B.raw.Bhandles i).middle)
+    (Nsmooth : (i : ℕ) → (j : Fin 8) → Poincare4D.Section10Skeleton.SmoothFourPiece U (N i j))
+    (Nnested : ∀ (i : ℕ) (j : Fin 7), N i j.castSucc ⊆ N i j.succ)
+    (Ndeath : ∀ (i : ℕ) (j : Fin 7), Poincare4D.Section10Skeleton.Pi1Zero (N i j.castSucc) (N i j.succ) ⋯)
+    (Bmiddle_in : ∀ (i : ℕ), (B.raw.Bhandles i).middle ⊆ N i 7) (M1 M8 M2 : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (M1smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M1 i))
+    (M8smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M8 i))
+    (M2smooth : (i : ℕ) → Poincare4D.Section10Skeleton.SmoothFourPiece U (M2 i)) (firstIn : ∀ (i : ℕ), M1 i ⊆ M8 i)
+    (firstDeath : ∀ (i : ℕ), Poincare4D.Section10Skeleton.Pi1Zero (M1 i) (M8 i) ⋯)
+    (remaining : ℕ → Fin 7 → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (remaining_first : ∀ (i : ℕ), remaining i 0 = M8 i) (remaining_last : ∀ (i : ℕ), remaining i 6 = M2 i)
+    (remaining_in : ∀ (i : ℕ) (j : Fin 6), remaining i j.castSucc ⊆ remaining i j.succ)
+    (remaining_death :
+      ∀ (i : ℕ) (j : Fin 6), Poincare4D.Section10Skeleton.Pi1Zero (remaining i j.castSucc) (remaining i j.succ) ⋯)
+    (K : Poincare4D.Section10SkeletonR2.KFamilyR2 U)
+    (Xsystem : (i : ℕ) → Poincare4D.Section10SkeletonR2.XSystemR2 (B.raw.Xhandles i) K i (M1 i))
+    (unverifiedCoefficients : (i : ℕ) → Poincare4D.Section10SkeletonR2.SignedIntersectionsR2 (Xsystem i))
+    (Bconstructed : (i : ℕ) → Poincare4D.Section10Skeleton.TowerFamily (N i 7))
+    (BthreadLevel : ℕ → Set ↑(Poincare4D.Section10Skeleton.W U))
+    (Bthread :
+      (i : ℕ) →
+        (j : Fin (Bconstructed i).count) → Poincare4D.Consumers.TowerIn (↑(BthreadLevel i)) ((Bconstructed i).tree j) 5)
+    (M1inM2 : ∀ (i : ℕ), M1 i ⊆ M2 i) : Poincare4D.H2R5PortBridge.RawMiddle B
+
+exit=0 killed=None peak_rss_kb=5053840 secs=24 run=002-InspectDefs

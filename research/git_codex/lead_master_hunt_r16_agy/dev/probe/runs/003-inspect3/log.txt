@@ -1,0 +1,179 @@
+structure Poincare4D.ThreadingContract.LocalMorseFlow {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ThreadingContract.LocalMorseFlow.height : ↑(Poincare4D.ThreadingContract.RealW U) → ℝ
+  Poincare4D.ThreadingContract.LocalMorseFlow.field : (w : ↑(Poincare4D.ThreadingContract.RealW U)) →
+      TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w
+  Poincare4D.ThreadingContract.LocalMorseFlow.map : ℝ →
+      ↑(Poincare4D.ThreadingContract.RealW U) → ↑(Poincare4D.ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain : Set (ℝ × ↑(Poincare4D.ThreadingContract.RealW U))
+  Poincare4D.ThreadingContract.LocalMorseFlow.domain_open : IsOpen self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.continuous : ContinuousOn (fun tw => self.map tw.1 tw.2) self.domain
+  Poincare4D.ThreadingContract.LocalMorseFlow.zero : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      (0, w) ∈ self.domain → self.map 0 w = w
+  Poincare4D.ThreadingContract.LocalMorseFlow.add : ∀ (s t : ℝ) (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      (t, w) ∈ self.domain →
+        (s, self.map t w) ∈ self.domain → (s + t, w) ∈ self.domain → self.map (s + t) w = self.map s (self.map t w)
+  Poincare4D.ThreadingContract.LocalMorseFlow.integral : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+      IsMIntegralCurveOn (fun t => self.map t w) self.field {t | (t, w) ∈ self.domain}
+constructor:
+  Poincare4D.ThreadingContract.LocalMorseFlow.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    (height : ↑(Poincare4D.ThreadingContract.RealW U) → ℝ)
+    (field :
+      (w : ↑(Poincare4D.ThreadingContract.RealW U)) → TangentSpace Poincare4D.NativeComparisonTransport.nativeModel w)
+    (map : ℝ → ↑(Poincare4D.ThreadingContract.RealW U) → ↑(Poincare4D.ThreadingContract.RealW U))
+    (domain : Set (ℝ × ↑(Poincare4D.ThreadingContract.RealW U))) (domain_open : IsOpen domain)
+    (continuous : ContinuousOn (fun tw => map tw.1 tw.2) domain)
+    (zero : ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)), (0, w) ∈ domain → map 0 w = w)
+    (add :
+      ∀ (s t : ℝ) (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+        (t, w) ∈ domain → (s, map t w) ∈ domain → (s + t, w) ∈ domain → map (s + t) w = map s (map t w))
+    (integral :
+      ∀ (w : ↑(Poincare4D.ThreadingContract.RealW U)),
+        IsMIntegralCurveOn (fun t => map t w) field {t | (t, w) ∈ domain}) :
+    Poincare4D.ThreadingContract.LocalMorseFlow R
+structure Poincare4D.PlacementContractR3.SBDefiningData (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type
+number of parameters: 1
+fields:
+  Poincare4D.PlacementContractR3.SBDefiningData.infinite : Poincare4D.CoreCassonTarget.NoTerminalVertices T
+  Poincare4D.PlacementContractR3.SBDefiningData.calibration : Poincare4D.PlacementContractR3.CorrectedCalibration
+  Poincare4D.PlacementContractR3.SBDefiningData.spines : Poincare4D.PlacementContractR3.Spines T 5
+  Poincare4D.PlacementContractR3.SBDefiningData.region : (n : ℕ) →
+      Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1) → Set (Poincare4D.PlacementContractR3.FullHandle T)
+  Poincare4D.PlacementContractR3.SBDefiningData.slice : (n : ℕ) →
+      (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)) →
+        Poincare4D.PlacementContractR3.FullHandle T ≃ₜ ↑(self.region n v)
+  Poincare4D.PlacementContractR3.SBDefiningData.compact : ∀ (n : ℕ)
+      (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)), IsCompact (self.region n v)
+  Poincare4D.PlacementContractR3.SBDefiningData.nonempty : ∀ (n : ℕ)
+      (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)), (self.region n v).Nonempty
+  Poincare4D.PlacementContractR3.SBDefiningData.nested : ∀ (n : ℕ)
+      (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1 + 1)),
+      self.region (n + 1) v ⊆ interior (self.region n ((T.children (n + 1)) v).fst)
+  Poincare4D.PlacementContractR3.SBDefiningData.disjoint : ∀ (n : ℕ),
+      Pairwise fun v w => Disjoint (self.region n v) (self.region n w)
+  Poincare4D.PlacementContractR3.SBDefiningData.finiteModel : (n : ℕ) →
+      ↑(Poincare4D.PlacementContractR3.Stage T n) ≃ₜ ↑{x | x ∉ ⋃ v, interior (self.region n v)}
+  Poincare4D.PlacementContractR3.SBDefiningData.finite_coherent : ∀ (n : ℕ)
+      (x : ↑(Poincare4D.PlacementContractR3.Stage T n)),
+      ↑((self.finiteModel (n + 1)) ((Poincare4D.PlacementContractR3.stageMap T ⋯) x)) = ↑((self.finiteModel n) x)
+  Poincare4D.PlacementContractR3.SBDefiningData.finite_root : ∀ (n : ℕ)
+      (a : Poincare4D.PlacementContractR3.RootTorus T),
+      ↑((self.finiteModel n) ((Poincare4D.PlacementContractR3.rootMark T n) a)) =
+        Poincare4D.PlacementContractR3.standardMark (Poincare4D.CoreCassonTarget.rootKinks T) a
+  Poincare4D.PlacementContractR3.SBDefiningData.smoothStage : (n : ℕ) → Poincare4D.PlacementContractR3.SmoothStage T n
+  Poincare4D.PlacementContractR3.SBDefiningData.exteriorCharts : (n : ℕ) →
+      ChartedSpace (EuclideanHalfSpace 4) ↑{x | x ∉ ⋃ v, interior (self.region n v)}
+  Poincare4D.PlacementContractR3.SBDefiningData.exteriorManifold : ∀ (n : ℕ),
+      IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑{x | x ∉ ⋃ v, interior (self.region n v)}
+  Poincare4D.PlacementContractR3.SBDefiningData.finite_forward : ∀ (n : ℕ),
+      ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ⇑(self.finiteModel n)
+  Poincare4D.PlacementContractR3.SBDefiningData.finite_inverse : ∀ (n : ℕ),
+      ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) ↑⊤
+        ⇑(self.finiteModel n).symm
+constructor:
+  Poincare4D.PlacementContractR3.SBDefiningData.mk {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    (infinite : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+    (calibration : Poincare4D.PlacementContractR3.CorrectedCalibration)
+    (spines : Poincare4D.PlacementContractR3.Spines T 5)
+    (region :
+      (n : ℕ) →
+        Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1) → Set (Poincare4D.PlacementContractR3.FullHandle T))
+    (slice :
+      (n : ℕ) →
+        (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)) →
+          Poincare4D.PlacementContractR3.FullHandle T ≃ₜ ↑(region n v))
+    (compact : ∀ (n : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)), IsCompact (region n v))
+    (nonempty : ∀ (n : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1)), (region n v).Nonempty)
+    (nested :
+      ∀ (n : ℕ) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (n + 1 + 1)),
+        region (n + 1) v ⊆ interior (region n ((T.children (n + 1)) v).fst))
+    (disjoint : ∀ (n : ℕ), Pairwise fun v w => Disjoint (region n v) (region n w))
+    (finiteModel : (n : ℕ) → ↑(Poincare4D.PlacementContractR3.Stage T n) ≃ₜ ↑{x | x ∉ ⋃ v, interior (region n v)})
+    (finite_coherent :
+      ∀ (n : ℕ) (x : ↑(Poincare4D.PlacementContractR3.Stage T n)),
+        ↑((finiteModel (n + 1)) ((Poincare4D.PlacementContractR3.stageMap T ⋯) x)) = ↑((finiteModel n) x))
+    (finite_root :
+      ∀ (n : ℕ) (a : Poincare4D.PlacementContractR3.RootTorus T),
+        ↑((finiteModel n) ((Poincare4D.PlacementContractR3.rootMark T n) a)) =
+          Poincare4D.PlacementContractR3.standardMark (Poincare4D.CoreCassonTarget.rootKinks T) a)
+    (smoothStage : (n : ℕ) → Poincare4D.PlacementContractR3.SmoothStage T n)
+    (exteriorCharts : (n : ℕ) → ChartedSpace (EuclideanHalfSpace 4) ↑{x | x ∉ ⋃ v, interior (region n v)})
+    (exteriorManifold :
+      ∀ (n : ℕ), IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑{x | x ∉ ⋃ v, interior (region n v)})
+    (finite_forward :
+      ∀ (n : ℕ),
+        ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ⇑(finiteModel n))
+    (finite_inverse :
+      ∀ (n : ℕ),
+        ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) ↑⊤
+          ⇑(finiteModel n).symm) :
+    Poincare4D.PlacementContractR3.SBDefiningData T
+def Poincare4D.ActualAlphaDesign.designCarrier : Poincare4D.ActualAlphaDesign.CantorTreeCode →
+  Set Poincare4D.IdealHandleModel.Handle :=
+fun S =>
+  (interior Poincare4D.IdealHandleModel.typeIII ∪
+      ⋃ e, ⋃ p ∈ Poincare4D.ActualAlphaDesign.pathDesignOf S e, interior (Poincare4D.ActualAlphaDesign.handleHole e p))ᶜ
+@[reducible] def Poincare4D.ActualAlphaDesign.DesignSpace : Poincare4D.ActualAlphaDesign.CantorTreeCode → Type :=
+fun S => Quot (Poincare4D.ActualAlphaDesign.designWhGen S)
+structure Poincare4D.TriadContractR3.Marks {A B X : Type} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
+  {FX : Poincare4D.TriadContractR3.Faces X} (D : Poincare4D.TriadContractR3.Filtration FX) : Type
+number of parameters: 8
+fields:
+  Poincare4D.TriadContractR3.Marks.ascending : Fin D.two →
+      C(↑Poincare4D.CompactTriadInterface.Sphere2 × DifferentialGeometry.Topology.Disk 2, ↑D.middleFaces.upper)
+  Poincare4D.TriadContractR3.Marks.descending : Fin D.three →
+      C(↑Poincare4D.CompactTriadInterface.Sphere2 × DifferentialGeometry.Topology.Disk 2, ↑D.middleFaces.upper)
+  Poincare4D.TriadContractR3.Marks.ascending_embedding : ∀ (j : Fin D.two),
+      Topology.IsClosedEmbedding ⇑(self.ascending j)
+  Poincare4D.TriadContractR3.Marks.descending_embedding : ∀ (j : Fin D.three),
+      Topology.IsClosedEmbedding ⇑(self.descending j)
+  Poincare4D.TriadContractR3.Marks.belt_eq : ∀ (j : Fin D.two) (s : ↑Poincare4D.CompactTriadInterface.Sphere2)
+      (a : DifferentialGeometry.Topology.Disk 2),
+      ↑((self.ascending j) (s, a)) = D.twoLayer.cells (j, a, Poincare4D.CompactTriadInterface.sphereDisk s)
+  Poincare4D.TriadContractR3.Marks.foot_eq : ∀ (j : Fin D.three) (s : ↑Poincare4D.CompactTriadInterface.Sphere2)
+      (a : DifferentialGeometry.Topology.Disk 2),
+      ↑((self.descending j) (s, a)) = D.threeLayer.attach (j, Poincare4D.CompactTriadInterface.sphereFoot s a)
+constructor:
+  Poincare4D.TriadContractR3.Marks.mk {A B X : Type} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
+    {FX : Poincare4D.TriadContractR3.Faces X} {D : Poincare4D.TriadContractR3.Filtration FX}
+    (ascending :
+      Fin D.two →
+        C(↑Poincare4D.CompactTriadInterface.Sphere2 × DifferentialGeometry.Topology.Disk 2, ↑D.middleFaces.upper))
+    (descending :
+      Fin D.three →
+        C(↑Poincare4D.CompactTriadInterface.Sphere2 × DifferentialGeometry.Topology.Disk 2, ↑D.middleFaces.upper))
+    (ascending_embedding : ∀ (j : Fin D.two), Topology.IsClosedEmbedding ⇑(ascending j))
+    (descending_embedding : ∀ (j : Fin D.three), Topology.IsClosedEmbedding ⇑(descending j))
+    (belt_eq :
+      ∀ (j : Fin D.two) (s : ↑Poincare4D.CompactTriadInterface.Sphere2) (a : DifferentialGeometry.Topology.Disk 2),
+        ↑((ascending j) (s, a)) = D.twoLayer.cells (j, a, Poincare4D.CompactTriadInterface.sphereDisk s))
+    (foot_eq :
+      ∀ (j : Fin D.three) (s : ↑Poincare4D.CompactTriadInterface.Sphere2) (a : DifferentialGeometry.Topology.Disk 2),
+        ↑((descending j) (s, a)) = D.threeLayer.attach (j, Poincare4D.CompactTriadInterface.sphereFoot s a)) :
+    Poincare4D.TriadContractR3.Marks D
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect3.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2R5.SevenDeath`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect3.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2F.Pi1Data`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect3.lean:12:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.H2F.Pi1Iso`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect3.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ThreadingContract.FrameAgreement`
+structure Poincare4D.PlacementContractR3.RawStageComparison (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) :
+  Type
+number of parameters: 1
+fields:
+  Poincare4D.PlacementContractR3.RawStageComparison.e : ↑(Poincare4D.PlacementContractR3.Stage Q 5) ≃ₜ
+      Poincare4D.FiniteBranchingPlumbingTower.Stage Q 5
+  Poincare4D.PlacementContractR3.RawStageComparison.root_eq : ∀ (a : Poincare4D.PlacementContractR3.RootTorus Q),
+      self.e ((Poincare4D.PlacementContractR3.rootMark Q 5) a) = (Poincare4D.Consumers.rootAttaching Q 5) a
+constructor:
+  Poincare4D.PlacementContractR3.RawStageComparison.mk {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    (e : ↑(Poincare4D.PlacementContractR3.Stage Q 5) ≃ₜ Poincare4D.FiniteBranchingPlumbingTower.Stage Q 5)
+    (root_eq :
+      ∀ (a : Poincare4D.PlacementContractR3.RootTorus Q),
+        e ((Poincare4D.PlacementContractR3.rootMark Q 5) a) = (Poincare4D.Consumers.rootAttaching Q 5) a) :
+    Poincare4D.PlacementContractR3.RawStageComparison Q
+
+exit=1 killed=None peak_rss_kb=4904848 secs=17 run=003-inspect3

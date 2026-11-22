@@ -1,0 +1,148 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:104:41: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:106:75: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+a✝ : diskDelta T hT * (4 * (↑n + 2) ^ 2) < diskDelta T hT * 16
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:108:58: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+hρle : diskRad T hT n ≤ diskDelta T hT / 16
+a✝ : diskDelta T hT * (↑n + 2) < diskDelta T hT * 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:125:66: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+n : ℕ
+v : E4
+hR : betaCut T hT < FiniteKinkPorts.outerRadius (rootKinks T)
+hδp : 0 < diskDelta T hT
+hδ1 : diskDelta T hT ≤ (FiniteKinkPorts.outerRadius (rootKinks T) - betaCut T hT) / 4
+hδ2 : diskDelta T hT ≤ normalRadius / 2
+hρp : 0 < diskRad T hT n
+hsv : ‖↑(squashE4 v)‖ < 1
+hf1 : ‖(e4ToCC ↑(squashE4 v)).1‖ < 1
+hf2 : ‖(e4ToCC ↑(squashE4 v)).2‖ < 1
+hdiff : ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ < diskRad T hT n
+hn2 : 2 ≤ ↑n + 2
+hρle : diskRad T hT n ≤ diskDelta T hT / 16
+hcle : diskDelta T hT / (↑n + 2) ≤ diskDelta T hT / 2
+hcpos : 0 < diskDelta T hT / (↑n + 2)
+hcnorm :
+  ‖diskCenter T hT n‖ = (betaCut T hT + FiniteKinkPorts.outerRadius (rootKinks T)) / 2 + diskDelta T hT / (↑n + 2)
+hlo : ‖diskCenter T hT n‖ - ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖ ≤ ‖(rawChartCC T hT n v).1‖
+hhi : ‖(rawChartCC T hT n v).1‖ ≤ ‖diskCenter T hT n‖ + ‖(rawChartCC T hT n v).1 - diskCenter T hT n‖
+a✝ : normalRadius ≤ diskRad T hT n * ‖(e4ToCC ↑(squashE4 v)).2‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:167:44: error: mod_cast has type
+  a.succ ≤ b
+but is expected to have type
+  a + 3 ≤ b + 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:182:76: error: unsolved goals
+T : LevelTree
+hT : NoTerminalVertices T
+a b : ℕ
+hab : a < b
+hδ : 0 < diskDelta T hT
+ha : 0 < ↑a + 2
+hb : ↑a + 3 ≤ ↑b + 2
+hdiff : ‖diskCenter T hT a - diskCenter T hT b‖ = diskDelta T hT / (↑a + 2) - diskDelta T hT / (↑b + 2)
+h1' : diskDelta T hT / (↑b + 2) ≤ diskDelta T hT / (↑a + 3)
+h2' : diskDelta T hT / (↑a + 2) - diskDelta T hT / (↑a + 3) = diskDelta T hT / ((↑a + 2) * (↑a + 3))
+hr : diskRad T hT b ≤ diskRad T hT a
+⊢ diskDelta T hT * (16 + ↑a * 16 + ↑a ^ 2 * 4)⁻¹ * 2 = diskDelta T hT * (8 + ↑a * 8 + ↑a ^ 2 * 2)⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:213:62: error: Application type mismatch: The argument
+  congrArg (fun w => ↑(↑w).2) hsub
+has type
+  ↑(↑((actualRetainedHomeomorph (definingData T hT) ⋯).symm
+            ({
+                toFun := fun x =>
+                  (actualRetainedHomeomorph (definingData T hT) ⋯)
+                    ⟨(⟨(rawChartCC T hT m (planeEmb x)).1, ⋯⟩, ⟨(rawChartCC T hT m (planeEmb x)).2, ⋯⟩), ⋯⟩,
+                continuous_toFun := ⋯ }
+              y))).2 =
+    ↑(↑((actualRetainedHomeomorph (definingData T hT) ⋯).symm
+            ({
+                toFun := fun x =>
+                  (actualRetainedHomeomorph (definingData T hT) ⋯)
+                    ⟨(⟨(rawChartCC T hT n (planeEmb x)).1, ⋯⟩, ⟨(rawChartCC T hT n (planeEmb x)).2, ⋯⟩), ⋯⟩,
+                continuous_toFun := ⋯ }
+              x))).2
+but is expected to have type
+  (rawChartCC T hT n (planeEmb x)).2 = (rawChartCC T hT m (planeEmb y)).2
+in the application
+  Prod.ext ?m.405 (congrArg (fun w => ↑(↑w).2) hsub)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:220:60: error: Application type mismatch: The argument
+  h2
+has type
+  ‖(rawChartCC T hT m (planeEmb y)).1 - diskCenter T hT m‖ < diskRad T hT m
+but is expected to have type
+  ‖(rawChartCC T hT m (planeEmb y)).1 - diskCenter T hT m‖ < diskRad T hT n
+in the application
+  add_lt_add h2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:248:71: error: Application type mismatch: The argument
+  IsEmbedding.subtypeVal
+has type
+  IsEmbedding Subtype.val
+but is expected to have type
+  IsEmbedding fun x => ↑((fun x => ⟨((Prod.fst ∘ Subtype.val) x, ⟨(Subtype.val ∘ Prod.snd ∘ Subtype.val) x, ⋯⟩), ⋯⟩) x)
+in the application
+  IsEmbedding.comp (IsEmbedding.prodMap IsEmbedding.subtypeVal IsEmbedding.subtypeVal) IsEmbedding.subtypeVal
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:260:4: error: linarith failed to find a contradiction
+T : LevelTree
+hT : NoTerminalVertices T
+x : ↑(ThreadingContract.OpenCollar T (betaCut T hT))
+z : ↑(rawRetained (definingData T hT))
+hz : z ∈ excludedOpen T hT
+he :
+  ↑((actualRetainedHomeomorph (definingData T hT) ⋯) z) =
+    ↑({ toFun := fun x => (actualRetainedHomeomorph (definingData T hT) ⋯) ⟨((↑x).1, ⟨↑(↑x).2, ⋯⟩), ⋯⟩,
+          continuous_toFun := ⋯ }
+        x)
+hinj : ⟨((↑x).1, ⟨↑(↑x).2, ⋯⟩), ⋯⟩ = z
+hnorm : ‖↑(↑x).1‖ = ‖↑(↑z).1‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:212:31: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [diskChartRet] at hsub
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_retained_geometry_r4_canonical/dev/probe/RGCActualBetaWitness.lean:277:24: error: No goals to be solved
+
+exit=1 killed=None peak_rss_kb=4653248 secs=38 run=013-RGCActualBetaWitness

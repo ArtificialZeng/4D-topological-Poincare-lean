@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XPostPass.lean:51:44: error: Application type mismatch: The argument
+  h
+has type
+  (passDescending S i k) x = (passDescending S i k) y
+but is expected to have type
+  ((S i).passed.descending ?m.181) x = ((S i).passed.descending ?m.181) y
+in the application
+  congrArg Subtype.val h
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XPostPass.lean:47:18: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+T : RawMiddle B.core
+f : PassBasis T
+S : PresentationFamily f
+i : ℕ
+k : Fin (B.core.raw.Xhandles i).three
+x y : ↑Sphere2
+h : (passDescending S i k) x = (passDescending S i k) y
+⊢ Fin (S i).passed.three
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XPostPass.lean:106:4: error: Type mismatch: After simplification, term
+  (S i).boundary_eq v j
+ has type
+  @Eq ℤ ((S i).passed.boundary (fun k => v (Fin.cast ⋯ k)) j)
+    ((B.core.raw.Xhandles i).boundary (↑(f.basis i) v) (Fin.cast ⋯ j))
+but is expected to have type
+  @Eq ℤ ((S i).passed.boundary (fun k => v (Fin.cast ⋯ k)) j)
+    ((B.core.raw.Xhandles i).boundary (((normalizePresentation f S).basis i) v) (Fin.cast ⋯ j))
+'Poincare4D.H3X.presentationFamily_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.normalizePresentation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.passCertificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.g0pass_of_geometry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5129072 secs=21 run=020-H3XPostPass

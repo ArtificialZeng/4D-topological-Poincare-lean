@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:61:4: error: unsolved goals
+case «0»
+b : Bool
+θ s : ℝ
+hs : -1 < s
+⊢ (1 + max s 0) / Complex.normSq (1 + ↑(max s 0)) = (1 + max s 0)⁻¹ ∨ Real.cos θ = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:63:4: error: unsolved goals
+case «1»
+b : Bool
+θ s : ℝ
+hs : -1 < s
+⊢ (1 + max s 0) / Complex.normSq (1 + ↑(max s 0)) = (1 + max s 0)⁻¹ ∨ Real.sin θ = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:121:4: error: Application type mismatch: The argument
+  ContDiff.prodMk (ContinuousLinearMap.contDiff ?m.69) (ContinuousLinearMap.contDiff ?m.104)
+has type
+  ContDiff ?m.95 ?m.103 fun x => (?m.69 x, ?m.104 x)
+but is expected to have type
+  ContDiff ℝ ∞ fun v => (v.ofLp 0, v.ofLp 1)
+in the application
+  ContDiff.comp (ContinuousLinearEquiv.contDiff Complex.equivRealProdCLM.symm)
+    (ContDiff.prodMk (ContinuousLinearMap.contDiff ?m.69) (ContinuousLinearMap.contDiff ?m.104))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:146:4: error: Type mismatch
+  ContDiff.contDiffAt (ContinuousLinearMap.contDiff ?m.109)
+has type
+  ContDiffAt ?m.110 ?m.120 ⇑?m.109 ?m.119
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun x => x.ofLp 2) v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:170:95: error: unsolved goals
+p : CylinderSphere
+w : ℂ
+⊢ (‖↑((OrthonormalBasis.fromOrthogonalSpanSingleton 2 ⋯).repr.symm (Complex.orthonormalBasisOneI.repr w))‖ ^ 2 + 4)⁻¹ •
+        4 • ↑((OrthonormalBasis.fromOrthogonalSpanSingleton 2 ⋯).repr.symm (Complex.orthonormalBasisOneI.repr w)) +
+      -((‖↑((OrthonormalBasis.fromOrthogonalSpanSingleton 2 ⋯).repr.symm (Complex.orthonormalBasisOneI.repr w))‖ ^ 2 +
+              4)⁻¹ •
+          (‖↑((OrthonormalBasis.fromOrthogonalSpanSingleton 2 ⋯).repr.symm (Complex.orthonormalBasisOneI.repr w))‖ ^ 2 -
+              4) •
+            ↑(cylinderSphereHomeomorph p)) =
+    ↑(↑({ toFun := stereoToFun (-↑(cylinderSphereHomeomorph p)) ∘ Subtype.val, invFun := stereoInvFun ⋯,
+                  source := {⟨-↑(cylinderSphereHomeomorph p), ⋯⟩}ᶜ, target := univ, map_source' := ⋯, map_target' := ⋯,
+                  left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+                  open_target := ⋯ }.trans
+              (OrthonormalBasis.fromOrthogonalSpanSingleton 2 ⋯).repr.toHomeomorph.toOpenPartialHomeomorph).symm
+        (Complex.orthonormalBasisOneI.repr w))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:171:91: warning: This simp argument is unused:
+  stereoInvFun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chartToRound, compressionChartAt, compressionChart, stereographic', stereographic]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:191:80: error: unsolved goals
+case a
+β : ↑S1
+δ : ℝ
+b : Bool
+θ s : ℝ
+hs : -1 < s
+r : ℝ := ‖meridianVec b (θ, s)‖⁻¹
+hr : 0 < r
+⊢ (Complex.cos ↑θ).re = Real.cos θ ∨ r = 0
+
+case a
+β : ↑S1
+δ : ℝ
+b : Bool
+θ s : ℝ
+hs : -1 < s
+r : ℝ := ‖meridianVec b (θ, s)‖⁻¹
+hr : 0 < r
+⊢ (Complex.sin ↑θ).re = Real.sin θ ∨ r = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:230:85: error: unsolved goals
+case a
+β : ↑S1
+δ : ℝ
+hδ : 0 < δ
+hw : δ ≤ 1 / 7
+b : Bool
+θ₀ s₀ : ℝ
+hlo : -1 < s₀
+hhi : s₀ ≤ 1 / 3
+p : CylinderSphere := compressionMeridian (Circle.exp θ₀) b s₀
+w₀ : ℂ := ↑(compressionChartAt p) p
+hmem : p ∈ (compressionChartAt p).source
+hcr : chartToRound p w₀ = ↑(cylinderSphereHomeomorph p)
+r : ℝ := ‖meridianVec b (θ₀, s₀)‖⁻¹
+hr : 0 < r
+⊢ (Complex.cos ↑θ₀).re = Real.cos θ₀ ∨ r = 0
+
+case a
+β : ↑S1
+δ : ℝ
+hδ : 0 < δ
+hw : δ ≤ 1 / 7
+b : Bool
+θ₀ s₀ : ℝ
+hlo : -1 < s₀
+hhi : s₀ ≤ 1 / 3
+p : CylinderSphere := compressionMeridian (Circle.exp θ₀) b s₀
+w₀ : ℂ := ↑(compressionChartAt p) p
+hmem : p ∈ (compressionChartAt p).source
+hcr : chartToRound p w₀ = ↑(cylinderSphereHomeomorph p)
+r : ℝ := ‖meridianVec b (θ₀, s₀)‖⁻¹
+hr : 0 < r
+⊢ (Complex.sin ↑θ₀).re = Real.sin θ₀ ∨ r = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9AUnfoldChartRank.lean:246:23: error: linarith failed to find a contradiction
+β : ↑S1
+δ : ℝ
+hδ : 0 < δ
+hw : δ ≤ 1 / 7
+b : Bool
+θ₀ s₀ : ℝ
+hlo : -1 < s₀
+hhi : s₀ ≤ 1 / 3
+p : CylinderSphere := compressionMeridian (Circle.exp θ₀) b s₀
+w₀ : ℂ := ↑(compressionChartAt p) p
+hmem : p ∈ (compressionChartAt p).source
+hcr : chartToRound p w₀ = ↑(cylinderSphereHomeomorph p)
+hv_ne : horizComplex (chartToRound p w₀) ≠ 0
+hsm : ContDiffAt ℝ ∞ (chartUnfoldedRead p β δ b) w₀
+hmer_sm : ContDiffAt ℝ ∞ (meridianToChart p b) (θ₀, s₀)
+x : ℝ × ℝ
+a✝ : ((fun x => 1) + fun b => max b.2 0) x ≤ 0
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4227376 secs=147 run=025-A9AUnfoldChartRank

@@ -1,0 +1,73 @@
+Matrix.transvection_mul_apply_same.{u₂, u_1, u_4} {n : Type u_1} {R : Type u₂} [DecidableEq n] [CommRing R] (i j : n)
+  [Fintype n] {m : Type u_4} (b : m) (c : R) (M : Matrix n m R) :
+  (Matrix.transvection i j c * M) i b = M i b + c * M j b
+Matrix.transvection_mul_apply_of_ne.{u₂, u_1, u_4} {n : Type u_1} {R : Type u₂} [DecidableEq n] [CommRing R] (i j : n)
+  [Fintype n] {m : Type u_4} (a : n) (b : m) (ha : a ≠ i) (c : R) (M : Matrix n m R) :
+  (Matrix.transvection i j c * M) a b = M a b
+Matrix.mul_transvection_apply_same.{u₂, u_1, u_4} {n : Type u_1} {R : Type u₂} [DecidableEq n] [CommRing R] (i j : n)
+  [Fintype n] {m : Type u_4} (a : m) (c : R) (M : Matrix m n R) :
+  (M * Matrix.transvection i j c) a j = M a j + c * M a i
+Matrix.mul_transvection_apply_of_ne.{u₂, u_1, u_4} {n : Type u_1} {R : Type u₂} [DecidableEq n] [CommRing R] (i j : n)
+  [Fintype n] {m : Type u_4} (a : m) (b : n) (hb : b ≠ j) (c : R) (M : Matrix m n R) :
+  (M * Matrix.transvection i j c) a b = M a b
+Matrix.det_fromBlocks_zero₂₁.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (A : Matrix m m R) (B : Matrix m n R) (D : Matrix n n R) :
+  (Matrix.fromBlocks A B 0 D).det = A.det * D.det
+Matrix.det_fromBlocks_zero₁₂.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (A : Matrix m m R) (C : Matrix n m R) (D : Matrix n n R) :
+  (Matrix.fromBlocks A 0 C D).det = A.det * D.det
+Matrix.det_fin_zero.{v} {R : Type v} [CommRing R] {A : Matrix (Fin 0) (Fin 0) R} : A.det = 1
+Matrix.det_unique.{v, u_3} {R : Type v} [CommRing R] {n : Type u_3} [Unique n] [DecidableEq n] [Fintype n]
+  (A : Matrix n n R) : A.det = A default default
+Matrix.det_updateRow_add.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (M : Matrix n n R) (j : n) (u v : n → R) : (M.updateRow j (u + v)).det = (M.updateRow j u).det + (M.updateRow j v).det
+Matrix.one_apply.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] {i j : n} :
+  1 i j = if i = j then 1 else 0
+Matrix.fromBlocks_multiply.{u_1, u_2, u_3, u_4, u_5, u_6, u_11} {l : Type u_1} {m : Type u_2} {n : Type u_3}
+  {o : Type u_4} {p : Type u_5} {q : Type u_6} {α : Type u_11} [Fintype l] [Fintype m] [NonUnitalNonAssocSemiring α]
+  (A : Matrix n l α) (B : Matrix n m α) (C : Matrix o l α) (D : Matrix o m α) (A' : Matrix l p α) (B' : Matrix l q α)
+  (C' : Matrix m p α) (D' : Matrix m q α) :
+  Matrix.fromBlocks A B C D * Matrix.fromBlocks A' B' C' D' =
+    Matrix.fromBlocks (A * A' + B * C') (A * B' + B * D') (C * A' + D * C') (C * B' + D * D')
+Matrix.fromBlocks_one.{u_1, u_2, u_11} {l : Type u_1} {m : Type u_2} {α : Type u_11} [DecidableEq l] [DecidableEq m]
+  [Zero α] [One α] : Matrix.fromBlocks 1 0 0 1 = 1
+Matrix.fromBlocks_diagonal.{u_1, u_2, u_11} {l : Type u_1} {m : Type u_2} {α : Type u_11} [DecidableEq l]
+  [DecidableEq m] [Zero α] (d₁ : l → α) (d₂ : m → α) :
+  Matrix.fromBlocks (Matrix.diagonal d₁) 0 0 (Matrix.diagonal d₂) = Matrix.diagonal (Sum.elim d₁ d₂)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Matrix.fromBlocks_submatrix`
+Matrix.reindexAlgEquiv.{u_1, u_2, u_9, u_10} {m : Type u_1} {n : Type u_2} (R : Type u_9) (A : Type u_10)
+  [CommSemiring R] [Fintype n] [Fintype m] [DecidableEq m] [DecidableEq n] [Semiring A] [Algebra R A] (e : m ≃ n) :
+  Matrix m m A ≃ₐ[R] Matrix n n A
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Matrix.isUnit_iff_isUnit_det`
+Units.map.{u, v} {M : Type u} {N : Type v} [Monoid M] [Monoid N] (f : M →* N) : Mˣ →* Nˣ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mulVecLin`
+Matrix.det_mul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M N : Matrix n n R) :
+  (M * N).det = M.det * N.det
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_of_column_eq_zero`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_zero_of_column_eq_zero`
+Int.isUnit_iff {u : ℤ} : IsUnit u ↔ u = 1 ∨ u = -1
+Int.emod_lt_of_pos (a : ℤ) {b : ℤ} (H : 0 < b) : a % b < b
+Int.emod_lt (a : ℤ) {b : ℤ} (h : b ≠ 0) : a % b < ↑b.natAbs
+Int.emod_nonneg (a : ℤ) {b : ℤ} : b ≠ 0 → 0 ≤ a % b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:28:7: error(lean.unknownIdentifier): Unknown constant `Int.emod_add_ediv`
+Int.natAbs_lt_natAbs_of_nonneg_of_lt {a b : ℤ} (w₁ : 0 ≤ a) (w₂ : a < b) : a.natAbs < b.natAbs
+Int.natAbs_of_nonneg {a : ℤ} (H : 0 ≤ a) : ↑a.natAbs = a
+Nat.find_min' {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} (h : p m) : Nat.find H ≤ m
+Matrix.updateRow.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [DecidableEq m] (M : Matrix m n α) (i : m)
+  (b : n → α) : Matrix m n α
+Matrix.sum_apply.{u_2, u_3, u_8, u_9} {m : Type u_2} {n : Type u_3} {α : Type u_8} {β : Type u_9} [AddCommMonoid α]
+  (i : m) (j : n) (s : Finset β) (g : β → Matrix m n α) : (∑ c ∈ s, g c) i j = ∑ c ∈ s, g c i j
+Matrix.TransvectionStruct.sumInl.{u₂, u_1, u_2} {n : Type u_1} (p : Type u_2) {R : Type u₂}
+  (t : Matrix.TransvectionStruct n R) : Matrix.TransvectionStruct (n ⊕ p) R
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Equiv.sumCongr.{u_10, u_11, u_12, u_9} {α₁ : Type u_9} {α₂ : Type u_10} {β₁ : Type u_11} {β₂ : Type u_12} (ea : α₁ ≃ α₂)
+  (eb : β₁ ≃ β₂) : α₁ ⊕ β₁ ≃ α₂ ⊕ β₂
+finSumFinEquiv {m n : ℕ} : Fin m ⊕ Fin n ≃ Fin (m + n)
+finSumFinEquiv_apply_right {m n : ℕ} (i : Fin n) : finSumFinEquiv (Sum.inr i) = Fin.natAdd m i
+finSuccEquiv (n : ℕ) : Fin (n + 1) ≃ Option (Fin n)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAlgebraAPI.lean:40:7: error(lean.unknownIdentifier): Unknown constant `Equiv.finSuccEquiv`
+Fin.appendEquiv.{u_1} {α : Type u_1} (m n : ℕ) : (Fin m → α) × (Fin n → α) ≃ (Fin (m + n) → α)
+finCongr {n m : ℕ} (eq : n = m) : Fin n ≃ Fin m
+
+exit=1 killed=None peak_rss_kb=1901072 secs=4 run=003-H3XAlgebraAPI

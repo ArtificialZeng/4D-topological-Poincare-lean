@@ -1,0 +1,335 @@
+import R4DStatements
+import GPLRow3FaceRim
+import GPLRow3FaceClip
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import SSLeafCarrier
+
+/-!
+# VAA Collars: Emptiness of `ImmersedCleanCollar`, `PortCollar`, and `CollarChain`
+
+Proves that at ANY depth `m`, for any `a : PortIndex Q m`, there is a point `p : S1 × S1`
+such that `distinguishedTorus Q m m le_rfl a.1 a.2 p` lies in the interior of
+`range (nodeBlock Q m a.1)` inside `Handle Q` while sitting on the boundary of the closed
+plumbing cross-set `‖z‖ ≤ normalRadius`. By invariance of domain (`ℂ × ℂ`), NO
+`OrientedCharts FourSpace (Handle Q)` can have the entire image of `distinguishedTorus Q m m`
+inside `charts.regular`.
+
+Immediate consequences for frozen Row 4 collar structures (at `m = 3`):
+- `IsEmpty (R2.ImmersedCleanCollar S I)` whenever `LowNonterminal Q 3` (hence for every `GeometricTower Q 3`);
+- `IsEmpty (Row4Design.PortCollar S' I' Q p)` whenever `LowNonterminal Q 3`;
+- `IsEmpty (Row4Design.CollarChain G w)` for every `Q`, `G : GeometricTower Q 3`, `w : ℕ`;
+- Frozen `Row4Design.collarChainStepTarget` and `Row4Design.triangularStageTarget` hold VACUOUSLY.
+-/
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+open Set Metric Topology
+open scoped ContinuousMap
+
+namespace Poincare4D.VAA
+
+open FiniteBranchingPlumbingTower (LevelTree Vertex PortIndex rootVertex rootVertex_unique)
+open PlacementContractR3 (Handle Block Stage SmoothStage GeometricTower stageSet blockIn)
+open Thm51Rows34 (S1 one LowNonterminal torusPatch distinguishedTorus InternalTower
+  torusPatch_realization row3Rim_not_blockOutside row3Rim_exists_misses_attach
+  row3LocalPatch_resident row3FaceBand row3FaceBand_open row3Rim_in_faceBand)
+open Thm51Rows34.R2 (FourSpace OrientedCharts ImmersedCleanCollar rootIn)
+open Row4Design (PortCollar CollarChain)
+open GlobalSelfPlumbing (normalRadius portRadius)
+open ThreeStageMeridian (faceRadius)
+open DifferentialGeometry.Topology (invariance_of_domain_isOpen_image_of_finrank_eq)
+open CassonDesignRealization.ArbitraryTree
+  (region nodeEmbedding region_layer_cover region_nested disjoint_regions
+   nodeBlock isClosedEmbedding_nodeBlock node_overlap block)
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected (adjacent_block_equal_iff)
+
+/-- Every point of `Handle Q` belongs either to a block of depth `≤ m` or to a depth-`(m+1)` region. -/
+private theorem stage_or_depthSucc (Q : LevelTree) : ∀ (m : ℕ) (x : Handle Q),
+    x ∈ stageSet Q m ∨ x ∈ ⋃ w : Vertex Q (m + 1), region Q (m + 1) w
+  | 0, x => by
+    have hx : x ∈ region Q 0 (rootVertex Q) := ⟨x, rfl⟩
+    rw [region_layer_cover] at hx
+    rcases hx with ⟨p, rfl⟩ | hx
+    · exact Or.inl (blockIn Q 0 0 le_rfl (rootVertex Q) p).property
+    · obtain ⟨k, hk⟩ := mem_iUnion.mp hx
+      exact Or.inr (mem_iUnion.mpr ⟨(Q.children 0).symm ⟨rootVertex Q, k⟩, hk⟩)
+  | m + 1, x => by
+    rcases stage_or_depthSucc Q m x with hx | hx
+    · exact Or.inl (PlacementContractR3.stageSet_mono Q (Nat.le_succ m) hx)
+    · obtain ⟨v, hv⟩ := mem_iUnion.mp hx
+      rw [region_layer_cover] at hv
+      rcases hv with ⟨p, rfl⟩ | hv
+      · exact Or.inl (blockIn Q (m + 1) (m + 1) le_rfl v p).property
+      · obtain ⟨k, hk⟩ := mem_iUnion.mp hv
+        exact Or.inr (mem_iUnion.mpr ⟨(Q.children (m + 1)).symm ⟨v, k⟩, hk⟩)
+
+/-- A depth-`m` block point missing all outgoing attaching maps misses every depth-`(m+1)` region. -/
+private theorem misses_depthSucc (Q : LevelTree) (m : ℕ) (v : Vertex Q m) (p : Block (Q.sign m v))
+    (hout : ∀ (count : Fin (Q.kinkCount m v) → ℕ) (j : Fin (Q.kinkCount m v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign m v) count j)) :
+    nodeBlock Q m v p ∉ ⋃ w : Vertex Q (m + 1), region Q (m + 1) w := by
+  intro hp
+  obtain ⟨w, hw⟩ := mem_iUnion.mp hp
+  by_cases hv : v = (Q.children m w).1
+  · subst v
+    exact hout _ (Q.children m w).2 ((node_overlap Q m w p).mp hw)
+  · exact Set.disjoint_left.mp (disjoint_regions Q m hv)
+      ⟨block (Q.sign m v) p, rfl⟩ (region_nested Q m w hw)
+
+/-- Any ancestor region of a vertex contains its `nodeBlock` image. -/
+private theorem mem_region_ancestor (Q : LevelTree) :
+    ∀ (d k : ℕ) (w : Vertex Q (d + k)) (x : Handle Q),
+      x ∈ region Q (d + k) w → ∃ u : Vertex Q d, x ∈ region Q d u
+  | d, 0, w, x, hx => ⟨w, hx⟩
+  | d, k + 1, w, x, hx =>
+    mem_region_ancestor Q d k (Q.children (d + k) w).1 x (region_nested Q (d + k) w hx)
+
+/-- No point of a depth-`(d+2)` region can lie in a depth-`d` block (since incoming corrected marks
+and outgoing attaching maps are disjoint in every block). -/
+private theorem nodeBlock_not_mem_grandchild_region (Q : LevelTree) (d : ℕ)
+    (v : Vertex Q d) (q : Block (Q.sign d v)) (u : Vertex Q (d + 2)) :
+    nodeBlock Q d v q ∉ region Q (d + 2) u := by
+  intro hx
+  let w : Vertex Q (d + 1) := (Q.children (d + 1) u).1
+  have hxw : nodeBlock Q d v q ∈ region Q (d + 1) w := region_nested Q (d + 1) u hx
+  by_cases hv : v = (Q.children d w).1
+  · subst v
+    obtain ⟨t, ht⟩ := (node_overlap Q d w q).mp hxw
+    have heq : nodeBlock Q d (Q.children d w).1 q =
+        nodeBlock Q (d + 1) w (FiniteCorrectedOuterMark.correctedMark (Q.sign (d + 1) w) t) := by
+      rw [← ht]
+      exact (adjacent_block_equal_iff Q d w _ _).mpr ⟨t, rfl, rfl⟩
+    rw [heq] at hx
+    obtain ⟨t', ht'⟩ := (node_overlap Q (d + 1) u _).mp hx
+    exact SSLeafCarrier.correctedMark_ne_attach (Q.sign (d + 1) w) _ (Q.children (d + 1) u).2 t t' ht'.symm
+  · exact Set.disjoint_left.mp (disjoint_regions Q d hv)
+      ⟨block (Q.sign d v) q, rfl⟩ (region_nested Q d w hxw)
+
+/-- A depth-`m` block point off its incoming `correctedMark` misses every strictly shallower block. -/
+private theorem misses_shallower (Q : LevelTree) (m : ℕ) (v : Vertex Q m) (p : Block (Q.sign m v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign m v)))
+    (d : ℕ) (hd : d < m) (u : Vertex Q d) (q : Block (Q.sign d u)) :
+    nodeBlock Q d u q ≠ nodeBlock Q m v p := by
+  intro he
+  have hmem : nodeBlock Q d u q ∈ region Q m v := by
+    rw [he]; exact ⟨block (Q.sign m v) p, rfl⟩
+  by_cases hdm : d + 1 = m
+  · subst hdm
+    by_cases hu : u = (Q.children d v).1
+    · subst u
+      obtain ⟨t, _, ht⟩ := (adjacent_block_equal_iff Q d v q p).mp he
+      exact hin ⟨t, ht.symm⟩
+    · exact Set.disjoint_left.mp (disjoint_regions Q d hu)
+        ⟨block (Q.sign d u) q, rfl⟩ (region_nested Q d v hmem)
+  · have h2 : d + 2 ≤ m := by omega
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le h2
+    have hmem' : nodeBlock Q d u q ∈ region Q (d + 2 + k) (hk ▸ v) := by
+      cases hk; exact hmem
+    obtain ⟨w, hw⟩ := mem_region_ancestor Q (d + 2) k (hk ▸ v) _ hmem'
+    exact nodeBlock_not_mem_grandchild_region Q d u q w hw
+
+/-- A depth-`m` block point off its incoming mark and outgoing attaching maps lies in the
+interior of `range (nodeBlock Q m v)` inside `Handle Q`. -/
+private theorem nodeBlock_resident (Q : LevelTree) (m : ℕ) (v : Vertex Q m) (p : Block (Q.sign m v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign m v)))
+    (hout : ∀ (count : Fin (Q.kinkCount m v) → ℕ) (j : Fin (Q.kinkCount m v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign m v) count j)) :
+    nodeBlock Q m v p ∈ interior (range (nodeBlock Q m v)) := by
+  let C_low : Set (Handle Q) := ⋃ d : Fin m, ⋃ u : Vertex Q d.val, range (nodeBlock Q d.val u)
+  let C_sib : Set (Handle Q) := ⋃ u : Vertex Q m, ⋃ _ : u ≠ v, range (nodeBlock Q m u)
+  let C_hi : Set (Handle Q) := ⋃ w : Vertex Q (m + 1), region Q (m + 1) w
+  let C := C_low ∪ C_sib ∪ C_hi
+  have hC : IsClosed C := by
+    refine ((isClosed_iUnion_of_finite fun d => isClosed_iUnion_of_finite fun u =>
+      (isClosedEmbedding_nodeBlock Q d.val u).isClosed_range).union
+      (isClosed_iUnion_of_finite fun u => isClosed_iUnion_of_finite fun _ =>
+        (isClosedEmbedding_nodeBlock Q m u).isClosed_range)).union
+      (isClosed_iUnion_of_finite fun w => (isCompact_range (nodeEmbedding Q (m + 1) w).continuous).isClosed)
+  have hxC : nodeBlock Q m v p ∉ C := by
+    rintro ((h | h) | h)
+    · obtain ⟨d, hd⟩ := mem_iUnion.mp h
+      obtain ⟨u, q, hq⟩ := mem_iUnion.mp hd
+      exact misses_shallower Q m v p hin d.val d.isLt u q hq
+    · obtain ⟨u, hu⟩ := mem_iUnion.mp h
+      obtain ⟨hne, q, hq⟩ := mem_iUnion.mp hu
+      exact Set.disjoint_left.mp (disjoint_regions Q m hne)
+        ⟨block (Q.sign m u) q, hq⟩ ⟨block (Q.sign m v) p, rfl⟩
+    · exact misses_depthSucc Q m v p hout h
+  refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (hC.isOpen_compl.mem_nhds hxC) ?_)
+  intro y hy
+  rcases stage_or_depthSucc Q m y with hst | hhi
+  · obtain ⟨⟨d, hd⟩, hy'⟩ := mem_iUnion.mp hst
+    obtain ⟨u, q, rfl⟩ := mem_iUnion.mp hy'
+    by_cases hdm : d < m
+    · exact (hy (Or.inl (Or.inl (mem_iUnion.mpr ⟨⟨d, hdm⟩, mem_iUnion.mpr ⟨u, q, rfl⟩⟩)))).elim
+    · have heq : d = m := by omega
+      subst heq
+      by_cases huv : u = v
+      · subst huv; exact ⟨q, rfl⟩
+      · exact (hy (Or.inl (Or.inr (mem_iUnion.mpr ⟨u, mem_iUnion.mpr ⟨huv, q, rfl⟩⟩)))).elim
+  · exact (hy (Or.inr hhi)).elim
+
+private theorem resident_image {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    {f : A → B} (hf : IsEmbedding f) {x : A} {V : Set A} (hV : IsOpen V) (hx : x ∈ V)
+    (h : f x ∈ interior (range f)) : f x ∈ interior (f '' V) := by
+  obtain ⟨U, hU, hUV⟩ := hf.isInducing.isOpen_iff.mp hV
+  have hxU : f x ∈ U := by change x ∈ f ⁻¹' U; rwa [hUV]
+  refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
+    (Filter.inter_mem (hU.mem_nhds hxU) (isOpen_interior.mem_nhds h)) ?_)
+  rintro y ⟨hyU, hy⟩
+  obtain ⟨p, rfl⟩ := interior_subset hy
+  exact ⟨p, by rwa [← hUV], rfl⟩
+
+/-- No `OrientedCharts FourSpace (Handle Q)` can cover the full depth-`m` distinguished torus
+of any port `a : PortIndex Q m`. -/
+theorem not_torus_subset_charts_regular (Q : LevelTree) (m : ℕ) (a : PortIndex Q m)
+    (charts : OrientedCharts FourSpace (Handle Q)) :
+    ¬ ∀ p : S1 × S1, (distinguishedTorus Q m m le_rfl a.1 a.2 p).val ∈ charts.regular := by
+  intro hreg
+  let w : S1 := one
+  obtain ⟨u, hout⟩ := row3Rim_exists_misses_attach (Q.sign m a.1) a.2 w
+  let neg := Q.sign m a.1 a.2
+  let l := FiniteKinkPlumbing.localInclusion (Q.sign m a.1) a.2
+  let p := torusPatch neg (u, w)
+  have hoff : l p ∉ range (FiniteKinkPlumbing.outsideInclusion (Q.sign m a.1)) :=
+    row3Rim_not_blockOutside (Q.sign m a.1) a.2 u w
+  have hin : l p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign m a.1)) := by
+    rw [FiniteCorrectedOuterMark.range_correctedMark]
+    rintro ⟨x, hx⟩
+    exact hoff ⟨_, hx⟩
+  have hres_blk : nodeBlock Q m a.1 (l p) ∈ interior (range (nodeBlock Q m a.1)) :=
+    nodeBlock_resident Q m a.1 (l p) hin hout
+  have hres_loc : l p ∈ interior (l '' row3FaceBand neg) :=
+    resident_image (FiniteKinkPlumbing.isClosedEmbedding_localInclusion (Q.sign m a.1) a.2).isEmbedding
+      (row3FaceBand_open neg) (row3Rim_in_faceBand neg u w) (row3LocalPatch_resident _ a.2 p hoff)
+  have hres_band : nodeBlock Q m a.1 (l p) ∈
+      interior (nodeBlock Q m a.1 '' (l '' row3FaceBand neg)) := by
+    have h1 := resident_image (isClosedEmbedding_nodeBlock Q m a.1).isEmbedding
+      isOpen_interior hres_loc hres_blk
+    exact interior_mono (image_mono interior_subset) h1
+  let f : GlobalSelfPlumbing.LocalPatch neg → Handle Q := fun r => nodeBlock Q m a.1 (l r)
+  have hf_emb : IsEmbedding f :=
+    (isClosedEmbedding_nodeBlock Q m a.1).isEmbedding.comp
+      (FiniteKinkPlumbing.isClosedEmbedding_localInclusion (Q.sign m a.1) a.2).isEmbedding
+  have hxreg : f p ∈ charts.regular := hreg (u, w)
+  let c := charts.chart (f p)
+  have hxc : f p ∈ c.source := charts.mem_source (f p) hxreg
+  let V : Set (Handle Q) := interior (f '' row3FaceBand neg)
+  have hfxV : f p ∈ V := by simpa [V, f, image_image] using hres_band
+  let U : Set FourSpace := c.target ∩ c.symm ⁻¹' V
+  have hU : IsOpen U := c.isOpen_inter_preimage_symm isOpen_interior
+  let q₀ : FourSpace := c (f p)
+  have hq₀ : q₀ ∈ U := ⟨c.map_source hxc, by
+    change c.symm (c (f p)) ∈ V
+    rw [c.left_inv hxc]
+    exact hfxV⟩
+  let emb := hf_emb.toHomeomorph
+  let e := KinkyPlumbing.closedPlumbingHomeomorph neg (by norm_num : normalRadius ≤ portRadius)
+  have hVsub : V ⊆ range f := interior_subset.trans (image_subset_range f _)
+  let g : U → FourSpace := fun z => (e (emb.symm ⟨c.symm z.val, hVsub z.property.2⟩)).val
+  have hg_cont : Continuous g := by
+    have hc' : Continuous (fun z : U => c.symm z.val) :=
+      (c.continuousOn_symm.mono inter_subset_left).domRestrict
+    exact continuous_subtype_val.comp (e.continuous.comp (emb.symm.continuous.comp (hc'.subtype_mk _)))
+  have hg_inj : Function.Injective g := by
+    intro x y hxy
+    have h1 : emb.symm ⟨c.symm x.val, hVsub x.property.2⟩ =
+        emb.symm ⟨c.symm y.val, hVsub y.property.2⟩ := e.injective (Subtype.ext hxy)
+    have h2 : c.symm x.val = c.symm y.val := congrArg Subtype.val (emb.symm.injective h1)
+    exact Subtype.ext (c.injOn_symm x.property.1 y.property.1 h2)
+  classical
+  let g' : FourSpace → FourSpace := fun z => if h : z ∈ U then g ⟨z, h⟩ else 0
+  have hgr (z : U) : g' z.val = g z := by simp [g', z.property]
+  have hg' : ContinuousOn g' U := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    exact hg_cont.congr fun z => (hgr z).symm
+  have hi : InjOn g' U := fun x hx y hy h =>
+    congrArg Subtype.val (hg_inj ((hgr ⟨x, hx⟩).symm.trans (h.trans (hgr ⟨y, hy⟩))))
+  have hopen : IsOpen (g' '' U) :=
+    invariance_of_domain_isOpen_image_of_finrank_eq rfl hU hg' hi
+  have hp_img : (e p).val ∈ g' '' U := by
+    refine ⟨q₀, hq₀, ?_⟩
+    rw [hgr ⟨q₀, hq₀⟩]
+    change (e (emb.symm ⟨c.symm (c (f p)), _⟩)).val = (e p).val
+    have heq : (⟨c.symm (c (f p)), hVsub hq₀.2⟩ : range f) = emb p := Subtype.ext (c.left_inv hxc)
+    rw [heq, emb.symm_apply_apply]
+  have hp_real : (e p).val = (normalRadius • (u : ℂ), faceRadius • (w : ℂ)) :=
+    torusPatch_realization neg (u, w)
+  have hsub_disk : g' '' U ⊆ {z : FourSpace | ‖z.1‖ ≤ normalRadius} := by
+    rintro _ ⟨z, hz, rfl⟩
+    rw [hgr ⟨z, hz⟩]
+    obtain ⟨r, hr, hrf⟩ := interior_subset hz.2
+    have hre : emb.symm ⟨c.symm z, hVsub hz.2⟩ = r := by
+      have : (⟨c.symm z, hVsub hz.2⟩ : range f) = emb r := Subtype.ext hrf.symm
+      rw [this, emb.symm_apply_apply]
+    change ‖(e (emb.symm ⟨c.symm z, hVsub hz.2⟩)).val.1‖ ≤ normalRadius
+    rw [hre]
+    rcases (e r).property with h | h
+    · exact (not_le_of_gt hr.2.1 h.2).elim
+    · exact h.1
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hopen (e p).val hp_img
+  let z_out : FourSpace := ((normalRadius + δ / 2) • (u : ℂ), faceRadius • (w : ℂ))
+  have hdist : dist z_out (e p).val < δ := by
+    rw [hp_real, Prod.dist_eq, dist_self, max_eq_left dist_nonneg]
+    change ‖(normalRadius + δ / 2) • (u : ℂ) - normalRadius • (u : ℂ)‖ < δ
+    rw [← sub_smul, add_sub_cancel_left, norm_smul, mem_sphere_zero_iff_norm.mp u.property,
+      mul_one, Real.norm_of_nonneg (by linarith)]
+    linarith
+  have hout_disk : ‖z_out.1‖ ≤ normalRadius := hsub_disk (hball hdist)
+  change ‖(normalRadius + δ / 2) • (u : ℂ)‖ ≤ normalRadius at hout_disk
+  rw [norm_smul, mem_sphere_zero_iff_norm.mp u.property, mul_one,
+    Real.norm_of_nonneg (by linarith [show (0 : ℝ) < normalRadius by norm_num [normalRadius]])] at hout_disk
+  linarith
+
+private theorem portIndex_nonempty_of_lowNonterminal (Q : LevelTree) :
+    ∀ (m : ℕ), LowNonterminal Q m → Nonempty (PortIndex Q m)
+  | 0, hQ => ⟨⟨rootVertex Q, ⟨0, hQ 0 le_rfl (rootVertex Q)⟩⟩⟩
+  | m + 1, hQ => by
+    obtain ⟨a⟩ := portIndex_nonempty_of_lowNonterminal Q m (fun d hd => hQ d (by omega))
+    let v : Vertex Q (m + 1) := (Q.children m).symm a
+    exact ⟨⟨v, ⟨0, hQ (m + 1) le_rfl v⟩⟩⟩
+
+/-- **EMPTY #1:** `ImmersedCleanCollar S I` is empty whenever `LowNonterminal Q 3` holds. -/
+theorem immersedCleanCollar_isEmpty_of_lowNonterminal {Q T : LevelTree} (hQ : LowNonterminal Q 3)
+    (S : SmoothStage Q 3) (I : InternalTower Q 3 T 3) :
+    IsEmpty (ImmersedCleanCollar S I) := by
+  constructor
+  intro C
+  obtain ⟨a⟩ := portIndex_nonempty_of_lowNonterminal Q 3 hQ
+  refine not_torus_subset_charts_regular Q 3 a C.charts fun p => ?_
+  have hr : p ∈ (C.torus_immersion a).source.regular := by
+    rw [C.torus_regular a]; exact mem_univ _
+  exact (C.torus_immersion a).image_regular p hr
+
+/-- **EMPTY #2:** `PortCollar S' I' Q p` is empty whenever `LowNonterminal Q 3` holds. -/
+theorem portCollar_isEmpty_of_lowNonterminal {Q' T' Q : LevelTree} (hQ : LowNonterminal Q 3)
+    (S' : SmoothStage Q' 3) (I' : InternalTower Q' 3 T' 3) (p : PortIndex Q 3 → PortIndex Q' 3) :
+    IsEmpty (PortCollar S' I' Q p) := by
+  constructor
+  intro C
+  obtain ⟨a⟩ := portIndex_nonempty_of_lowNonterminal Q 3 hQ
+  refine not_torus_subset_charts_regular Q' 3 (p a) C.charts fun q => ?_
+  have hr : q ∈ (C.torus_immersion a).source.regular := by
+    rw [C.torus_regular a]; exact mem_univ _
+  exact (C.torus_immersion a).image_regular q hr
+
+/-- **EMPTY #3:** `CollarChain G w` is empty for every `Q`, `G : GeometricTower Q 3`, `w : ℕ`. -/
+theorem collarChain_isEmpty {Q : LevelTree} (G : GeometricTower Q 3) (w : ℕ) :
+    IsEmpty (CollarChain G w) := by
+  constructor
+  intro C
+  have hQ : LowNonterminal Q 3 := fun d hd v => G.nonterminal ⟨d, by omega⟩ v
+  exact (immersedCleanCollar_isEmpty_of_lowNonterminal hQ G.smoothStage (C.stage 0).into).false C.first_collar
+
+/-- Frozen B8 step (`Row4Design.collarChainStepTarget`) is VACUOUSLY TRUE. -/
+theorem collarChainStepTarget_vacuous : Row4Design.collarChainStepTarget :=
+  fun _ G _ w ⟨C⟩ => ((collarChain_isEmpty G w).false C).elim
+
+/-- Frozen B9 (`Row4Design.triangularStageTarget`) is VACUOUSLY TRUE. -/
+theorem triangularStageTarget_vacuous : Row4Design.triangularStageTarget :=
+  fun Q _ _ G₃ C => ((collarChain_isEmpty G₃.tower (Row4Design.collarCount Q)).false C).elim
+
+end Poincare4D.VAA

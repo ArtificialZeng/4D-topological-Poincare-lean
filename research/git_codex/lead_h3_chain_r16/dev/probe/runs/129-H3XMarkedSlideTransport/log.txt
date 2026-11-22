@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XMarkedSlideTransport.lean:74:2: error: Tactic `rfl` failed: equality lhs
+  beltCarrier S e.j \ G.cut ∪ (Subtype.val '' range ⇑G.patch.wall ∪ Subtype.val '' range ⇑G.patch.right)
+is not definitionally equal to rhs
+  beltCarrier S e.j \ G.cut ∪ (G.parallelCap ∪ G.wallCarrier)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+O : H1.H1Output R
+B : BlueprintR21 O
+i : ℕ
+M : DMatrix i
+S : PassPresentation i M
+e : TransvectionStruct (DIndex i) ℤ
+G : MarkedBeltPatch S e
+P₀ : GluedBeltExport G
+⊢ beltCarrier S e.j \ G.cut ∪ (Subtype.val '' range ⇑G.patch.wall ∪ Subtype.val '' range ⇑G.patch.right) =
+    beltCarrier S e.j \ G.cut ∪ (G.parallelCap ∪ G.wallCarrier)
+'Poincare4D.H3X.HitDeterminantTrack.sign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.MarkedSlidePhysicalRead.moved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.MarkedSlidePhysicalRead.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.certifiedBandStep_of_marked_tracks' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5122016 secs=79 run=129-H3XMarkedSlideTransport

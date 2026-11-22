@@ -1,0 +1,41 @@
+def Poincare4D.Section10Skeleton.Pi1Negligible : {X : Type} → [TopologicalSpace X] → Set X → Prop :=
+fun {X} [TopologicalSpace X] A => Poincare4D.Section10Skeleton.Pi1Iso Aᶜ Set.univ ⋯
+def Poincare4D.Section10Skeleton.Pi1Iso : {X : Type} → [TopologicalSpace X] → (A B : Set X) → A ⊆ B → Prop :=
+fun {X} [TopologicalSpace X] A B h =>
+  (∀ (y : ↑B), ∃ x, Joined ((Poincare4D.Section10Skeleton.inc A B h) x) y) ∧
+    (∀ (x y : ↑A),
+        Joined ((Poincare4D.Section10Skeleton.inc A B h) x) ((Poincare4D.Section10Skeleton.inc A B h) y) → Joined x y) ∧
+      ∀ (x : ↑A), Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.Section10Skeleton.inc A B h) x)
+@[reducible] def Poincare4D.CompactTriadInterface.Sphere2 : Set (EuclideanSpace ℝ (Fin 3)) :=
+Metric.sphere 0 1
+@[reducible] def Poincare4D.ThreadingContract.OpenCollar : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ℝ → Set (Poincare4D.ThreadingContract.OpenHandle Q) :=
+fun Q a => {z | a < ‖↑z.1‖}
+@[reducible] def Poincare4D.CoreCassonTarget.OpenAttachingRegion : Poincare4D.CoreCassonTarget.Tree → Type :=
+fun T =>
+  ↑(Metric.sphere 0 (Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.CoreCassonTarget.rootKinks T))) ×
+    ↑(Metric.ball 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+@[reducible] def Poincare4D.GlobalSelfPlumbing.normalRadius : ℝ :=
+1 / 8
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/dev/probe/InspectPi1.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.GlobalSelfPlumbing.normalRadius_pos`
+Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : self.width 0 = 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : width 0 = 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children : (d : ℕ) → Fin (width (d + 1)) ≃ (v : Fin (width d)) × Fin (kinkCount d v)) :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree
+@lebesgue_number_lemma_of_metric : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {s : Set α} {ι : Sort u_2}
+  {c : ι → Set α}, IsCompact s → (∀ (i : ι), IsOpen (c i)) → s ⊆ ⋃ i, c i → ∃ δ > 0, ∀ x ∈ s, ∃ i, Metric.ball x δ ⊆ c i
+FundamentalGroup : (X : Type u_1) → [TopologicalSpace X] → X → Type u_1
+
+exit=1 killed=None peak_rss_kb=5059312 secs=9 run=021-InspectPi1

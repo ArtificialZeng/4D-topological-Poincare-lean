@@ -1,0 +1,34 @@
+@exists_native_birth_height : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (S : MorseState D) (e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞),
+  0 ∈ e.source →
+    ↑e.toPartialEquiv 0 ∈ interior Z.carrier \ closure D.N →
+      ¬IsCriticalPointAt nativeModel S.f (↑e.toPartialEquiv 0) →
+        ∀ {a h₀ b : ℝ},
+          0 ≤ a →
+            a < h₀ →
+              h₀ < b →
+                b ≤ 1 → (∀ y ∈ e.source, S.f (↑e.toPartialEquiv y) = h₀ + y 0) → Nonempty (NativeBirthHeight S e a h₀ b)
+@exists_native_birth_at_regular_point : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (S : MorseState D) (p : ↑(W U)),
+  nativeModel.IsInteriorPoint p →
+    p ∈ interior Z.carrier \ closure D.N →
+      ¬IsCriticalPointAt nativeModel S.f p →
+        ∀ {a b : ℝ},
+          0 ≤ a → S.f p ∈ Ioo a b → b ≤ 1 → ∃ e, ↑e.toPartialEquiv 0 = p ∧ Nonempty (NativeBirthHeight S e a (S.f p) b)
+'Poincare4D.B2S.exists_native_birth_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_native_birth_at_regular_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+DIRECT_USE_PASS Poincare4D.B2S.nativeBirthChart_critical_data [DifferentialGeometry.Morse.fderiv_fderiv_comp_at_critical]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_height [Poincare4D.B2S.literal_b2s4,
+ Poincare4D.B2S.nativeBirthChart_critical_data,
+ DifferentialGeometry.Topology.MonotoneShift.isCriticalPointAt_congr_nhds,
+ DifferentialGeometry.Topology.MonotoneShift.morseIndex_congr_nhds]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_regular_height_chart [DifferentialGeometry.Manifold.RegularLevel.exists_interior_submersion_coordinates]
+DIRECT_USE_PASS Poincare4D.B2S.exists_native_birth_at_regular_point [Poincare4D.B2S.exists_native_regular_height_chart,
+ Poincare4D.B2S.exists_native_birth_height]
+OWNED_PASS NativeBirthChart count=1
+OWNED_PASS B2SNativeBirthHeight count=48
+OWNED_PASS B2SNativeBirthAtRegularPoint count=2
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num, Lean.Name.str, Lean.Name.anonymous, Nat.repr, List.attachWith, Array.foldlM]
+NATIVE_BIRTH_CLOSURE_PASS owned=51 constants=46630 axioms=[Quot.sound, Classical.choice, propext]

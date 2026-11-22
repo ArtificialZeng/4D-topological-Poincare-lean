@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:22:4: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z => z.re * z.re + z.im * z.im`
+
+Issues:
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ ∞ fun self => self.re`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:33:2: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:69:5: error: unexpected token 'λ'; expected '(', '_' or identifier
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:122:4: error: `fun_prop` was unable to prove `ContDiff ℝ 1 fun p => Complex.exp (↑p.1.re * Complex.I)`
+
+Issues:
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ 1 fun x0 => ↑x0`
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ 1 fun x => ↑x.1.re`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:119:44: error: unsolved goals
+case h
+D : DiskInput E4
+hz : ContDiff ℝ 1 fun p => ↑(Circle.exp p.1.re)
+hd : ContDiff ℝ 1 (fderiv ℝ D.F)
+hL : ContDiff ℝ 1 (fderiv ℝ D.F ∘ fun p => ↑(Circle.exp p.1.re))
+ht : ContDiff ℝ 1 fun p => Complex.I * ↑(Circle.exp p.1.re)
+⊢ ?m.503
+
+D : DiskInput E4
+hz : ContDiff ℝ 1 fun p => ↑(Circle.exp p.1.re)
+hd : ContDiff ℝ 1 (fderiv ℝ D.F)
+hL : ContDiff ℝ 1 (fderiv ℝ D.F ∘ fun p => ↑(Circle.exp p.1.re))
+ht : ContDiff ℝ 1 fun p => Complex.I * ↑(Circle.exp p.1.re)
+h : ?m.503
+⊢ Differentiable ℝ (badParameterMap D)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:128:8: error: unexpected token 'λ'; expected command
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:137:29: error: Application type mismatch: The argument
+  differentiable_const
+has type
+  ∀ (c : ?m.69), Differentiable ?m.63 fun x => c
+but is expected to have type
+  Differentiable ℝ fun u => 0
+in the application
+  Differentiable.prodMk differentiable_id differentiable_const
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/B2SBoundaryRank.lean:170:10: error: unexpected token 'λ'; expected '⟩'
+
+exit=1 killed=None peak_rss_kb=4302896 secs=12 run=003-B2SBoundaryRank

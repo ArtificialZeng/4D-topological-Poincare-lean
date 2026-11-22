@@ -1,0 +1,13 @@
+Poincare4D.Row4Design.B4X.row3Geometry_isEmpty_of_lowNonterminal : ∀
+  (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.Thm51Rows34.LowNonterminal Q 2 → IsEmpty (Poincare4D.Thm51Rows34.R2.Row3Geometry Q)
+Poincare4D.B7A.not_subTowerTarget : ¬Poincare4D.Row4Design.subTowerTarget
+@Poincare4D.Row4Design.not_nonempty_graft_of_root_seam : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {m : ℕ} {G : Poincare4D.PlacementContractR3.GeometricTower Q (m + 1)}
+  (P : (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) → Poincare4D.Row4Design.SubTower G a)
+  (J : (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 0) → Poincare4D.Row4Design.Reembedding (P a).tower m)
+  {B : Poincare4D.SmoothStageLead.StageBase Q (m + 1)} {s : Poincare4D.SmoothStageLead.SeamIndex Q (m + 1)}
+  (C : Poincare4D.SmoothStageLead.SeamCollar B s), s.d = 0 → ¬Nonempty (Poincare4D.Row4Design.Graft G P J)
+Poincare4D.ParentCollarLead.smoothStageTarget_holds_nov18 : Poincare4D.SmoothStageLead.smoothStageTarget
+
+exit=0 killed=None peak_rss_kb=4465872 secs=105 run=001-ImportTest

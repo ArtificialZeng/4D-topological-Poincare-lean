@@ -1,0 +1,380 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/inspect2.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.TriadContractR3.Triad`
+structure Poincare4D.TriadContractR3.Filtration {A B X : Type} [TopologicalSpace A] [TopologicalSpace B]
+  [TopologicalSpace X] (FX : Poincare4D.TriadContractR3.Faces X) : Type
+number of parameters: 7
+fields:
+  Poincare4D.TriadContractR3.Filtration.initialFaces : Poincare4D.TriadContractR3.Faces A
+  Poincare4D.TriadContractR3.Filtration.middleFaces : Poincare4D.TriadContractR3.Faces B
+  Poincare4D.TriadContractR3.Filtration.two : ℕ
+  Poincare4D.TriadContractR3.Filtration.three : ℕ
+  Poincare4D.TriadContractR3.Filtration.twoLayer : Poincare4D.TriadContractR3.Layer self.initialFaces self.middleFaces 2
+      self.two
+  Poincare4D.TriadContractR3.Filtration.threeLayer : Poincare4D.TriadContractR3.Layer self.middleFaces FX 3 self.three
+  Poincare4D.TriadContractR3.Filtration.initialProduct : A ≃ₜ ↑FX.lower × ↑unitInterval
+  Poincare4D.TriadContractR3.Filtration.initial_lower : ∀ (x : A),
+      x ∈ self.initialFaces.lower ↔ (self.initialProduct x).2 = 0
+  Poincare4D.TriadContractR3.Filtration.initial_upper : ∀ (x : A),
+      x ∈ self.initialFaces.upper ↔ (self.initialProduct x).2 = 1
+  Poincare4D.TriadContractR3.Filtration.initial_bottom : ∀ x ∈ self.initialFaces.lower,
+      self.threeLayer.inclusion (self.twoLayer.inclusion x) = ↑(self.initialProduct x).1
+constructor:
+  Poincare4D.TriadContractR3.Filtration.mk {A B X : Type} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
+    {FX : Poincare4D.TriadContractR3.Faces X} (initialFaces : Poincare4D.TriadContractR3.Faces A)
+    (middleFaces : Poincare4D.TriadContractR3.Faces B) (two three : ℕ)
+    (twoLayer : Poincare4D.TriadContractR3.Layer initialFaces middleFaces 2 two)
+    (threeLayer : Poincare4D.TriadContractR3.Layer middleFaces FX 3 three)
+    (initialProduct : A ≃ₜ ↑FX.lower × ↑unitInterval)
+    (initial_lower : ∀ (x : A), x ∈ initialFaces.lower ↔ (initialProduct x).2 = 0)
+    (initial_upper : ∀ (x : A), x ∈ initialFaces.upper ↔ (initialProduct x).2 = 1)
+    (initial_bottom : ∀ x ∈ initialFaces.lower, threeLayer.inclusion (twoLayer.inclusion x) = ↑(initialProduct x).1) :
+    Poincare4D.TriadContractR3.Filtration FX
+structure Poincare4D.TriadContractR3.Layer {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
+  (FA : Poincare4D.TriadContractR3.Faces A) (FB : Poincare4D.TriadContractR3.Faces B) (k n : ℕ) : Type
+number of parameters: 8
+fields:
+  Poincare4D.TriadContractR3.Layer.inclusion : C(A, B)
+  Poincare4D.TriadContractR3.Layer.inclusion_embedding : Topology.IsClosedEmbedding ⇑self.inclusion
+  Poincare4D.TriadContractR3.Layer.attach : C(Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k), A)
+  Poincare4D.TriadContractR3.Layer.attach_embedding : Topology.IsClosedEmbedding ⇑self.attach
+  Poincare4D.TriadContractR3.Layer.attach_upper : ∀ (q : Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k)),
+      self.attach q ∈ FA.upper
+  Poincare4D.TriadContractR3.Layer.cells : C(Fin n × Poincare4D.CompactTriadInterface.Handle k, B)
+  Poincare4D.TriadContractR3.Layer.cells_embedding : Topology.IsClosedEmbedding ⇑self.cells
+  Poincare4D.TriadContractR3.Layer.quotient : DifferentialGeometry.Topology.AdjunctionSpace (fun q => (q.1, ↑q.2))
+        ⇑self.attach ≃ₜ
+      B
+  Poincare4D.TriadContractR3.Layer.old_eq : ∀ (x : A),
+      self.quotient (DifferentialGeometry.Topology.adjunctionLower (⇑self.attach) x) = self.inclusion x
+  Poincare4D.TriadContractR3.Layer.cell_eq : ∀ (q : Fin n × Poincare4D.CompactTriadInterface.Handle k),
+      self.quotient (DifferentialGeometry.Topology.adjunctionCell (fun q => (q.1, ↑q.2)) (⇑self.attach) q) =
+        self.cells q
+  Poincare4D.TriadContractR3.Layer.seam : ∀ (q : Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k)),
+      self.cells (q.1, ↑q.2) = self.inclusion (self.attach q)
+  Poincare4D.TriadContractR3.Layer.lower_eq : FB.lower = ⇑self.inclusion '' FA.lower
+  Poincare4D.TriadContractR3.Layer.upper_eq : FB.upper =
+      ⇑self.inclusion '' (FA.upper \ ⇑self.attach '' {q | ‖↑(↑q.2).2‖ < 1}) ∪
+        ⇑self.cells '' {q | q.2 ∈ Poincare4D.CompactTriadInterface.FreeFace k}
+constructor:
+  Poincare4D.TriadContractR3.Layer.mk {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
+    {FA : Poincare4D.TriadContractR3.Faces A} {FB : Poincare4D.TriadContractR3.Faces B} {k n : ℕ} (inclusion : C(A, B))
+    (inclusion_embedding : Topology.IsClosedEmbedding ⇑inclusion)
+    (attach : C(Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k), A))
+    (attach_embedding : Topology.IsClosedEmbedding ⇑attach)
+    (attach_upper : ∀ (q : Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k)), attach q ∈ FA.upper)
+    (cells : C(Fin n × Poincare4D.CompactTriadInterface.Handle k, B))
+    (cells_embedding : Topology.IsClosedEmbedding ⇑cells)
+    (quotient : DifferentialGeometry.Topology.AdjunctionSpace (fun q => (q.1, ↑q.2)) ⇑attach ≃ₜ B)
+    (old_eq : ∀ (x : A), quotient (DifferentialGeometry.Topology.adjunctionLower (⇑attach) x) = inclusion x)
+    (cell_eq :
+      ∀ (q : Fin n × Poincare4D.CompactTriadInterface.Handle k),
+        quotient (DifferentialGeometry.Topology.adjunctionCell (fun q => (q.1, ↑q.2)) (⇑attach) q) = cells q)
+    (seam : ∀ (q : Fin n × ↑(Poincare4D.CompactTriadInterface.Foot k)), cells (q.1, ↑q.2) = inclusion (attach q))
+    (lower_eq : FB.lower = ⇑inclusion '' FA.lower)
+    (upper_eq :
+      FB.upper =
+        ⇑inclusion '' (FA.upper \ ⇑attach '' {q | ‖↑(↑q.2).2‖ < 1}) ∪
+          ⇑cells '' {q | q.2 ∈ Poincare4D.CompactTriadInterface.FreeFace k}) :
+    Poincare4D.TriadContractR3.Layer FA FB k n
+structure Poincare4D.H1.NeatFrontier {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  (U : TopologicalSpace.Opens P) (A : Set ↑(Poincare4D.Section10Skeleton.W U)) : Type
+number of parameters: 5
+fields:
+  Poincare4D.H1.NeatFrontier.ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.H1.NeatFrontier.c : ℝ
+  Poincare4D.H1.NeatFrontier.smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.ρ
+  Poincare4D.H1.NeatFrontier.eq : A = {x | self.c ≤ self.ρ x}
+  Poincare4D.H1.NeatFrontier.regular : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+      self.ρ x = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.ρ x
+  Poincare4D.H1.NeatFrontier.bottom_regular : ∀ (p : P),
+      self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p
+  Poincare4D.H1.NeatFrontier.top_regular : ∀ (u : ↥U),
+      self.ρ ((Poincare4D.ProperCobordism.top ↑U) u) = self.c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun q => self.ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u
+constructor:
+  Poincare4D.H1.NeatFrontier.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {A : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    (ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ) (c : ℝ)
+    (smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) ρ)
+    (eq : A = {x | c ≤ ρ x})
+    (regular :
+      ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+        ρ x = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel ρ x)
+    (bottom_regular :
+      ∀ (p : P),
+        ρ ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.bottom ↑U) q)) p)
+    (top_regular :
+      ∀ (u : ↥U),
+        ρ ((Poincare4D.ProperCobordism.top ↑U) u) = c →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              (fun q => ρ ((Poincare4D.ProperCobordism.top ↑U) q)) u) :
+    Poincare4D.H1.NeatFrontier U A
+structure Poincare4D.B2S.BoundaryData {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (Z : Poincare4D.Section10Skeleton.RelTriad U) : Type
+number of parameters: 6
+fields:
+  Poincare4D.B2S.BoundaryData.base : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.B2S.BoundaryData.smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.base
+  Poincare4D.B2S.BoundaryData.N : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.B2S.BoundaryData.open_N : IsOpen self.N
+  Poincare4D.B2S.BoundaryData.faces_in : Z.boundary ⊆ self.N
+  Poincare4D.B2S.BoundaryData.lower : ∀ x ∈ Z.lower, self.base x = 0
+  Poincare4D.B2S.BoundaryData.upper : ∀ x ∈ Z.upper, self.base x = 1
+  Poincare4D.B2S.BoundaryData.side : ∀ (x : ↑Z.side), self.base ↑x = ↑(Z.side_chart x).2
+  Poincare4D.B2S.BoundaryData.regular : ∀ x ∈ self.N ∩ Z.carrier,
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.base
+          x
+  Poincare4D.B2S.BoundaryData.range : ∀ x ∈ Z.carrier, self.base x ∈ Set.Icc 0 1
+  Poincare4D.B2S.BoundaryData.Vref : (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+      TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x
+  Poincare4D.B2S.BoundaryData.Vref_smooth : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+      (Poincare4D.ProperMorseHandleCharts.fiveModel.prod (modelWithCornersSelf ℝ (Fin 5 → ℝ))) ↑⊤ fun x =>
+      ⟨x, self.Vref x⟩
+  Poincare4D.B2S.BoundaryData.Vref_negative : ∀ x ∈ self.N ∩ Z.carrier,
+      (NormedSpace.fromTangentSpace (self.base x)) ((mfderiv% self.base x) (self.Vref x)) < 0
+  Poincare4D.B2S.BoundaryData.side_tangent : ∀ x ∈ Z.side \ (Z.lower ∪ Z.upper),
+      ∃ c,
+        ContMDiff (modelWithCornersSelf ℝ ℝ) Poincare4D.ProperMorseHandleCharts.fiveModel (↑⊤) c ∧
+          c 0 = x ∧ (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → c t ∈ Z.side) ∧ (mfderiv% c 0) 1 = self.Vref x
+constructor:
+  Poincare4D.B2S.BoundaryData.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} (base : ↑(Poincare4D.Section10Skeleton.W U) → ℝ)
+    (smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) base)
+    (N : Set ↑(Poincare4D.Section10Skeleton.W U)) (open_N : IsOpen N) (faces_in : Z.boundary ⊆ N)
+    (lower : ∀ x ∈ Z.lower, base x = 0) (upper : ∀ x ∈ Z.upper, base x = 1)
+    (side : ∀ (x : ↑Z.side), base ↑x = ↑(Z.side_chart x).2)
+    (regular :
+      ∀ x ∈ N ∩ Z.carrier,
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel base x)
+    (range : ∀ x ∈ Z.carrier, base x ∈ Set.Icc 0 1)
+    (Vref : (x : ↑(Poincare4D.Section10Skeleton.W U)) → TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x)
+    (Vref_smooth :
+      ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+        (Poincare4D.ProperMorseHandleCharts.fiveModel.prod (modelWithCornersSelf ℝ (Fin 5 → ℝ))) ↑⊤ fun x =>
+        ⟨x, Vref x⟩)
+    (Vref_negative : ∀ x ∈ N ∩ Z.carrier, (NormedSpace.fromTangentSpace (base x)) ((mfderiv% base x) (Vref x)) < 0)
+    (side_tangent :
+      ∀ x ∈ Z.side \ (Z.lower ∪ Z.upper),
+        ∃ c,
+          ContMDiff (modelWithCornersSelf ℝ ℝ) Poincare4D.ProperMorseHandleCharts.fiveModel (↑⊤) c ∧
+            c 0 = x ∧ (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → c t ∈ Z.side) ∧ (mfderiv% c 0) 1 = Vref x) :
+    Poincare4D.B2S.BoundaryData Z
+structure Poincare4D.B2S.MorseState {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {Z : Poincare4D.Section10Skeleton.RelTriad U} (D : Poincare4D.B2S.BoundaryData Z) : Type
+number of parameters: 7
+fields:
+  Poincare4D.B2S.MorseState.f : ↑(Poincare4D.Section10Skeleton.W U) → ℝ
+  Poincare4D.B2S.MorseState.smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) self.f
+  Poincare4D.B2S.MorseState.fixed : Set.EqOn self.f D.base D.N
+  Poincare4D.B2S.MorseState.range : ∀ x ∈ Z.carrier, self.f x ∈ Set.Icc 0 1
+  Poincare4D.B2S.MorseState.critical : {x |
+        x ∈ Z.carrier ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f
+            x}.Finite
+  Poincare4D.B2S.MorseState.nondegenerate : ∀ x ∈ Z.carrier,
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f x →
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt
+          Poincare4D.NativeComparisonTransport.nativeModel self.f x
+  Poincare4D.B2S.MorseState.critical_interior : ∀ x ∈ Z.carrier,
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f x →
+        x ∈ interior Z.carrier \ D.N
+  Poincare4D.B2S.MorseState.support : ∃ K, Poincare4D.B2S.InteriorSupport Z D K ∧ Set.EqOn self.f D.base Kᶜ
+  Poincare4D.B2S.MorseState.V : (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+      TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x
+  Poincare4D.B2S.MorseState.V_smooth : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+      (Poincare4D.ProperMorseHandleCharts.fiveModel.prod (modelWithCornersSelf ℝ (Fin 5 → ℝ))) ↑⊤ fun x => ⟨x, self.V x⟩
+  Poincare4D.B2S.MorseState.V_fixed : ∀ x ∈ D.N, self.V x = D.Vref x
+  Poincare4D.B2S.MorseState.negative : ∀ x ∈ Z.carrier,
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f x →
+        (NormedSpace.fromTangentSpace (self.f x)) ((mfderiv% self.f x) (self.V x)) < 0
+  Poincare4D.B2S.MorseState.chart : (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+      x ∈ Z.carrier →
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f
+            x →
+          DifferentialGeometry.Topology.MorseNormalChart Poincare4D.ProperMorseHandleCharts.fiveModel self.f x
+  Poincare4D.B2S.MorseState.model : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)) (hx : x ∈ Z.carrier)
+      (hc :
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel self.f x)
+      (y : Fin 5 → ℝ),
+      ‖y‖ < (self.chart x hx hc).r₀ →
+        (mfderiv% ↑(self.chart x hx hc).χ.symm (↑(self.chart x hx hc).χ y)) (self.V (↑(self.chart x hx hc).χ y)) =
+          DifferentialGeometry.Topology.ModelField.modelField (self.chart x hx hc).k (self.chart x hx hc).r₀ y
+  Poincare4D.B2S.MorseState.joint_support : ∃ K,
+      Poincare4D.B2S.InteriorSupport Z D K ∧ Set.EqOn self.f D.base Kᶜ ∧ ∀ x ∉ K, self.V x = D.Vref x
+constructor:
+  Poincare4D.B2S.MorseState.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {Z : Poincare4D.Section10Skeleton.RelTriad U} {D : Poincare4D.B2S.BoundaryData Z}
+    (f : ↑(Poincare4D.Section10Skeleton.W U) → ℝ)
+    (smooth : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) f)
+    (fixed : Set.EqOn f D.base D.N) (range : ∀ x ∈ Z.carrier, f x ∈ Set.Icc 0 1)
+    (critical :
+      {x |
+          x ∈ Z.carrier ∧
+            DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f
+              x}.Finite)
+    (nondegenerate :
+      ∀ x ∈ Z.carrier,
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f x →
+          DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt
+            Poincare4D.NativeComparisonTransport.nativeModel f x)
+    (critical_interior :
+      ∀ x ∈ Z.carrier,
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f x →
+          x ∈ interior Z.carrier \ D.N)
+    (support : ∃ K, Poincare4D.B2S.InteriorSupport Z D K ∧ Set.EqOn f D.base Kᶜ)
+    (V : (x : ↑(Poincare4D.Section10Skeleton.W U)) → TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x)
+    (V_smooth :
+      ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+        (Poincare4D.ProperMorseHandleCharts.fiveModel.prod (modelWithCornersSelf ℝ (Fin 5 → ℝ))) ↑⊤ fun x => ⟨x, V x⟩)
+    (V_fixed : ∀ x ∈ D.N, V x = D.Vref x)
+    (negative :
+      ∀ x ∈ Z.carrier,
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f x →
+          (NormedSpace.fromTangentSpace (f x)) ((mfderiv% f x) (V x)) < 0)
+    (chart :
+      (x : ↑(Poincare4D.Section10Skeleton.W U)) →
+        x ∈ Z.carrier →
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f x →
+            DifferentialGeometry.Topology.MorseNormalChart Poincare4D.ProperMorseHandleCharts.fiveModel f x)
+    (model :
+      ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)) (hx : x ∈ Z.carrier)
+        (hc :
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel f x)
+        (y : Fin 5 → ℝ),
+        ‖y‖ < (chart x hx hc).r₀ →
+          (mfderiv% ↑(chart x hx hc).χ.symm (↑(chart x hx hc).χ y)) (V (↑(chart x hx hc).χ y)) =
+            DifferentialGeometry.Topology.ModelField.modelField (chart x hx hc).k (chart x hx hc).r₀ y)
+    (joint_support : ∃ K, Poincare4D.B2S.InteriorSupport Z D K ∧ Set.EqOn f D.base Kᶜ ∧ ∀ x ∉ K, V x = D.Vref x) :
+    Poincare4D.B2S.MorseState D
+structure Poincare4D.H2R5.CanonicalPresentationR5 {P : Type} [TopologicalSpace P] (U : TopologicalSpace.Opens P) :
+  Type 1
+number of parameters: 3
+fields:
+  Poincare4D.H2R5.CanonicalPresentationR5.spaces : Poincare4D.H2R5.TriadSpaces5
+  Poincare4D.H2R5.CanonicalPresentationR5.triad : Poincare4D.TriadContractR51.OneTriad51 self.spaces.A self.spaces.B
+      self.spaces.X self.spaces.L self.spaces.V
+  Poincare4D.H2R5.CanonicalPresentationR5.final : C(self.spaces.X, ↑(Poincare4D.Section10Skeleton.W U))
+  Poincare4D.H2R5.CanonicalPresentationR5.final_embedding : Topology.IsClosedEmbedding ⇑self.final
+constructor:
+  Poincare4D.H2R5.CanonicalPresentationR5.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    (spaces : Poincare4D.H2R5.TriadSpaces5)
+    (triad : Poincare4D.TriadContractR51.OneTriad51 spaces.A spaces.B spaces.X spaces.L spaces.V)
+    (final : C(spaces.X, ↑(Poincare4D.Section10Skeleton.W U))) (final_embedding : Topology.IsClosedEmbedding ⇑final) :
+    Poincare4D.H2R5.CanonicalPresentationR5 U
+structure Poincare4D.Section10SkeletonR2.AmbientIsotopyR2 {P : Type} [TopologicalSpace P]
+  (U : TopologicalSpace.Opens P) : Type
+number of parameters: 3
+fields:
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.map : ↑unitInterval →
+      ↑(Poincare4D.Section10Skeleton.W U) ≃ₜ ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.joint : Continuous fun tx => (self.map tx.1) tx.2
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.inverse_joint : Continuous fun tx => (self.map tx.1).symm tx.2
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.initial : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)),
+      (self.map 0) x = x
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.support : Set ↑(Poincare4D.Section10Skeleton.W U)
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.compact : IsCompact self.support
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.fixed_outside : ∀ (t : ↑unitInterval),
+      ∀ x ∉ self.support, (self.map t) x = x
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.bottom_fixed : ∀ (t : ↑unitInterval) (x : P),
+      (self.map t) ((Poincare4D.ProperCobordism.bottom ↑U) x) = (Poincare4D.ProperCobordism.bottom ↑U) x
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.top_fixed : ∀ (t : ↑unitInterval) (x : ↑↑U),
+      (self.map t) ((Poincare4D.ProperCobordism.top ↑U) x) = (Poincare4D.ProperCobordism.top ↑U) x
+constructor:
+  Poincare4D.Section10SkeletonR2.AmbientIsotopyR2.mk {P : Type} [TopologicalSpace P] {U : TopologicalSpace.Opens P}
+    (map : ↑unitInterval → ↑(Poincare4D.Section10Skeleton.W U) ≃ₜ ↑(Poincare4D.Section10Skeleton.W U))
+    (joint : Continuous fun tx => (map tx.1) tx.2) (inverse_joint : Continuous fun tx => (map tx.1).symm tx.2)
+    (initial : ∀ (x : ↑(Poincare4D.Section10Skeleton.W U)), (map 0) x = x)
+    (support : Set ↑(Poincare4D.Section10Skeleton.W U)) (compact : IsCompact support)
+    (fixed_outside : ∀ (t : ↑unitInterval), ∀ x ∉ support, (map t) x = x)
+    (bottom_fixed :
+      ∀ (t : ↑unitInterval) (x : P),
+        (map t) ((Poincare4D.ProperCobordism.bottom ↑U) x) = (Poincare4D.ProperCobordism.bottom ↑U) x)
+    (top_fixed :
+      ∀ (t : ↑unitInterval) (x : ↑↑U),
+        (map t) ((Poincare4D.ProperCobordism.top ↑U) x) = (Poincare4D.ProperCobordism.top ↑U) x) :
+    Poincare4D.Section10SkeletonR2.AmbientIsotopyR2 U
+structure Poincare4D.H2R5Port.ReturnedChartR3 {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (J : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q) : Type
+number of parameters: 11
+fields:
+  Poincare4D.H2R5Port.ReturnedChartR3.chosen : Poincare4D.ThreadingContract.ChosenHandle J.sourceFrame.framed J.radius ⋯
+  Poincare4D.H2R5Port.ReturnedChartR3.tube : Poincare4D.ThreadingContract.SameTrackTube R J.flow S₀ S₁ J.protectedSet
+  Poincare4D.H2R5Port.ReturnedChartR3.returned : Poincare4D.ThreadingContract.ReturnedHandle J.sourceFrame J.targetFrame
+      self.chosen self.tube
+constructor:
+  Poincare4D.H2R5Port.ReturnedChartR3.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {S₀ S₁ : Set ↑(Poincare4D.Section10Skeleton.W U)} {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    {J : Poincare4D.H2R5Port.ThreadingRequestR3 R S₀ S₁ Q}
+    (chosen : Poincare4D.ThreadingContract.ChosenHandle J.sourceFrame.framed J.radius ⋯)
+    (tube : Poincare4D.ThreadingContract.SameTrackTube R J.flow S₀ S₁ J.protectedSet)
+    (returned : Poincare4D.ThreadingContract.ReturnedHandle J.sourceFrame J.targetFrame chosen tube) :
+    Poincare4D.H2R5Port.ReturnedChartR3 J
+structure Poincare4D.ThreadingContract.SameTrackTube {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (Φ : Poincare4D.ThreadingContract.LocalMorseFlow R)
+  (S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)) : Type
+number of parameters: 11
+fields:
+  Poincare4D.ThreadingContract.SameTrackTube.source : Set ↑S₀
+  Poincare4D.ThreadingContract.SameTrackTube.source_open : IsOpen self.source
+  Poincare4D.ThreadingContract.SameTrackTube.target : Set ↑S₁
+  Poincare4D.ThreadingContract.SameTrackTube.target_open : IsOpen self.target
+  Poincare4D.ThreadingContract.SameTrackTube.terminal : ↑self.source ≃ₜ ↑self.target
+  Poincare4D.ThreadingContract.SameTrackTube.duration : C(↑self.source, ℝ)
+  Poincare4D.ThreadingContract.SameTrackTube.box : OpenPartialHomeomorph (ℝ × ↑self.source)
+      ↑(Poincare4D.ThreadingContract.RealW U)
+  Poincare4D.ThreadingContract.SameTrackTube.box_start : ∀ (x : ↑self.source), ↑self.box (0, x) = ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.segment_source : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      (↑t * self.duration x, x) ∈ self.box.source
+  Poincare4D.ThreadingContract.SameTrackTube.box_flow : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑self.box (s, x) = Φ.map s ↑↑x
+  Poincare4D.ThreadingContract.SameTrackTube.box_end : ∀ (x : ↑self.source),
+      ↑self.box (self.duration x, x) = ↑↑(self.terminal x)
+  Poincare4D.ThreadingContract.SameTrackTube.height_smooth : ContMDiffOn
+      Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height self.box.target
+  Poincare4D.ThreadingContract.SameTrackTube.field_nonzero : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → Φ.field (↑self.box (s, x)) ≠ 0
+  Poincare4D.ThreadingContract.SameTrackTube.nonsingular : ∀ (s : ℝ) (x : ↑self.source),
+      (s, x) ∈ self.box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s
+  Poincare4D.ThreadingContract.SameTrackTube.avoids : ∀ (t : ↑unitInterval) (x : ↑self.source),
+      ↑self.box (↑t * self.duration x, x) ∉ protectedSet
+constructor:
+  Poincare4D.ThreadingContract.SameTrackTube.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {Φ : Poincare4D.ThreadingContract.LocalMorseFlow R}
+    {S₀ S₁ protectedSet : Set ↑(Poincare4D.ThreadingContract.RealW U)} (source : Set ↑S₀) (source_open : IsOpen source)
+    (target : Set ↑S₁) (target_open : IsOpen target) (terminal : ↑source ≃ₜ ↑target) (duration : C(↑source, ℝ))
+    (box : OpenPartialHomeomorph (ℝ × ↑source) ↑(Poincare4D.ThreadingContract.RealW U))
+    (box_start : ∀ (x : ↑source), ↑box (0, x) = ↑↑x)
+    (segment_source : ∀ (t : ↑unitInterval) (x : ↑source), (↑t * duration x, x) ∈ box.source)
+    (box_flow : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → (s, ↑↑x) ∈ Φ.domain ∧ ↑box (s, x) = Φ.map s ↑↑x)
+    (box_end : ∀ (x : ↑source), ↑box (duration x, x) = ↑↑(terminal x))
+    (height_smooth :
+      ContMDiffOn Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) Φ.height box.target)
+    (field_nonzero : ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → Φ.field (↑box (s, x)) ≠ 0)
+    (nonsingular :
+      ∀ (s : ℝ) (x : ↑source), (s, x) ∈ box.source → ∃ d, d ≠ 0 ∧ HasDerivAt (fun r => Φ.height (Φ.map r ↑↑x)) d s)
+    (avoids : ∀ (t : ↑unitInterval) (x : ↑source), ↑box (↑t * duration x, x) ∉ protectedSet) :
+    Poincare4D.ThreadingContract.SameTrackTube R Φ S₀ S₁ protectedSet
+
+exit=1 killed=None peak_rss_kb=4928528 secs=13 run=002-inspect2

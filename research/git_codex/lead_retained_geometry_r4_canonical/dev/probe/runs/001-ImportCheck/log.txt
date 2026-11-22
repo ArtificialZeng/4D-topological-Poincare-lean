@@ -1,0 +1,26 @@
+Poincare4D.PlacementContractR4.RetainedGeometryR4 {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (D : Poincare4D.PlacementContractR3.SBDefiningData T) : Type
+Poincare4D.PlacementContractR4.retainedGeometryR4_explicit {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T) :
+  Nonempty (Poincare4D.PlacementContractR4.RetainedGeometryR4 (Poincare4D.ActualStableStage.definingData T hT))
+Poincare4D.PlacementContractR4.CertifiedOffLimitCompatibility {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T) : Prop
+Poincare4D.JointAssociation.OrderedAssociation (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type
+Poincare4D.BetaInterior.geometry_iff_interiorConditions {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  {D : Poincare4D.PlacementContract.SBDefiningData T} (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y X : Type}
+  [MetricSpace Y] [MetricSpace X] (r : B.Space ≃ₜ Y) (m : X ≃ₜ ↑D.Retained) (q : C(X, Y))
+  (model_eq : ∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) :
+  Poincare4D.BetaInterior.BetaInteriorGeometry B ↔ Poincare4D.BetaLocalization.InteriorConditions q (⇑m ⁻¹' B.Interior)
+Poincare4D.BetaSphereBridge.beta_recognition_of_compact_core.{u, v, s, t}
+  {L : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {D : Poincare4D.PlacementContract.SBDefiningData L}
+  (B : Poincare4D.ActualBetaDesign.BetaPresentation D) {Y : Type v} [MetricSpace Y] (r : B.Space ≃ₜ Y) (X : Type u)
+  [MetricSpace X] (m : X ≃ₜ ↑D.Retained) (q : C(X, Y))
+  (hq : ∀ (x : X), q x = (Poincare4D.ActualBetaDesign.realizedBetaMap B r) (m x)) (U : Set X) (hproper : IsProperMap ⇑q)
+  (hsur : Function.Surjective ⇑q) (hU : IsOpen U) (hV : IsOpen (⇑q '' U)) (hsat : ⇑q ⁻¹' ⇑q '' U = U)
+  (hsingle : ∀ x ∉ U, ∀ (z : X), q z = q x → z = x) (S : Type s) (T : Type t) [MetricSpace S] [CompactSpace S]
+  [MetricSpace T] [CompactSpace T]
+  (d : Poincare4D.BetaSphereBridge.CompactCoreData q U (⇑m ⁻¹' Set.range ⇑B.collar) S T)
+  (happ : Poincare4D.BetaSphereBridge.UniformRelative d.f d.C) :
+  Poincare4D.ActualBetaDesign.actualBetaRecognitionTarget B r
+
+exit=0 killed=None peak_rss_kb=4560624 secs=31 run=001-ImportCheck

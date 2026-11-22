@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:15:10: error(lean.unknownIdentifier): Unknown identifier `toMatrix_reindexEquiv`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:18:33: error: Application type mismatch: The argument
+  e
+has type
+  ι ≃ κ
+of sort `Type (max u_1 u_2)` but is expected to have type
+  SlideProduct ?m.60
+of sort `Prop` in the application
+  reindex e
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:30:10: error(lean.unknownIdentifier): Unknown identifier `toMatrix_sumInl`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:37:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 * ?a
+in the target expression
+  SlideProduct (fromBlocks (A * B + 0 * 0) (A * 0 + 0 * 1) (0 * B + 1 * 0) (0 * 0 + 1 * 1))
+
+case mul
+ι : Type u_1
+κ : Type u_2
+inst✝³ : DecidableEq ι
+inst✝² : DecidableEq κ
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+M A B : Matrix ι ι ℤ
+a✝¹ : SlideProduct A
+a✝ : SlideProduct B
+hA : SlideProduct (fromBlocks A 0 0 1)
+hB : SlideProduct (fromBlocks B 0 0 1)
+h : SlideProduct (fromBlocks (A * B + 0 * 0) (A * 0 + 0 * 1) (0 * B + 1 * 0) (0 * 0 + 1 * 1))
+⊢ SlideProduct (fromBlocks (A * B) 0 0 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:95:33: error(lean.unknownIdentifier): Unknown identifier `isUnit_mul.mp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:111:35: error(lean.unknownIdentifier): Unknown identifier `isUnit_mul.mp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:127:22: error(lean.invalidField): Invalid field `pullback`: The environment does not contain `Relation.ReflTransGen.pullback`, so it is not possible to project the field `pullback` from an expression
+  Relation.ReflTransGen.trans pA pD
+of type
+  Relation.ReflTransGen SlideStep M D
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XSlideGeneration.lean:128:6: error: No goals to be solved
+'Poincare4D.H3X.slide_generation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3X.linear_basis_slide_generation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=2035712 secs=4 run=010-H3XSlideGeneration

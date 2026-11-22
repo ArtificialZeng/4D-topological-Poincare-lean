@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XProbeZeroD.lean:30:7: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Pi1Iso _a univ ⋯
+Error: Application type mismatch: The argument
+  Pi1Negligible._proof_1 ∅
+has type
+  ∅ᶜ ⊆ univ
+but is expected to have type
+  _a ⊆ univ
+in the application
+  Pi1Iso _a univ ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+Y : Type
+inst✝ : TopologicalSpace Y
+h : Pi1Iso univ univ ⋯
+⊢ Pi1Iso ∅ᶜ univ ⋯
+'Poincare4D.H3X.frozen_d_on_master_compare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5086912 secs=59 run=050-H3XProbeZeroD

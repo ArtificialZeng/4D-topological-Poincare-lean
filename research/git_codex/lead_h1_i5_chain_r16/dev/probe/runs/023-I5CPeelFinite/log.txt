@@ -1,0 +1,336 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:203:49: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+p : ℝ × ℝ
+hp : p ∈ seg
+a✝ : p.1 ≤ N.c - δ / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:203:69: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+p : ℝ × ℝ
+hp : p ∈ seg
+a✝ : N.c + δ / 2 ≤ p.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:212:29: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hseg_sub : seg ⊆ Bbox
+V_sub : Set ↑(interiorMeet X D) := Subtype.val ⁻¹' ↑Φ.symm '' seg
+hO_open : IsOpen (↑Φ.symm '' Bbox)
+a✝ : (↑Φ ↑z₀).1 ≤ N.c - δ / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:212:42: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hseg_sub : seg ⊆ Bbox
+V_sub : Set ↑(interiorMeet X D) := Subtype.val ⁻¹' ↑Φ.symm '' seg
+hO_open : IsOpen (↑Φ.symm '' Bbox)
+a✝ : N.c + δ / 2 ≤ (↑Φ ↑z₀).1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:212:57: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hseg_sub : seg ⊆ Bbox
+V_sub : Set ↑(interiorMeet X D) := Subtype.val ⁻¹' ↑Φ.symm '' seg
+hO_open : IsOpen (↑Φ.symm '' Bbox)
+a✝ : (↑Φ ↑z₀).2 ≤ L₂ ↑z₀ - δ / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:212:70: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+X B : Set ↑(Section10Skeleton.W U)
+N : NeatFrontier U X
+D : TransverseInteriorDisk X N B
+g : Disk 2 → ℝ := N.ρ ∘ D.map
+hg : ContDiff ℝ ∞ g
+z₀ : ↑(interiorMeet X D)
+U₀ : Set ↑(interiorMeet X D)
+W₀ : Set (Disk 2)
+hW₀ : W₀ ∈ 𝓝 ↑z₀
+hW₀sub : Subtype.val ⁻¹' W₀ ⊆ U₀
+W : Set (Disk 2)
+hWsub₀ : W ⊆ W₀
+hWopen : IsOpen W
+hz₀W : ↑z₀ ∈ W
+hWsub : Subtype.val ⁻¹' W ⊆ U₀
+L : Disk 2 →L[ℝ] ℝ := fderiv ℝ g ↑z₀
+hLne : L ≠ 0
+e₀ : Disk 2 := EuclideanSpace.single 0 1
+e₁ : Disk 2 := EuclideanSpace.single 1 1
+α : ℝ := L e₀
+β : ℝ := L e₁
+hαβ : α ^ 2 + β ^ 2 ≠ 0
+eL : Disk 2 ≃L[ℝ] ℝ × ℝ := rotEquiv α β hαβ
+L₂ : Disk 2 →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑eL
+F : Disk 2 → ℝ × ℝ := fun z => (g z, L₂ z)
+hL_eq : L = ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑eL
+hF_strict : HasStrictFDerivAt F ↑eL ↑z₀
+Φ : OpenPartialHomeomorph (Disk 2) (ℝ × ℝ) := HasStrictFDerivAt.toOpenPartialHomeomorph F hF_strict
+hz₀_src : ↑z₀ ∈ Φ.source
+W₁ : Set (Disk 2) := W ∩ ball 0 1 ∩ Φ.source
+hW₁_open : IsOpen W₁
+hz₀_W₁ : ↑z₀ ∈ W₁
+hImgOpen : IsOpen (↑Φ '' W₁)
+hΦz₀ : ↑Φ ↑z₀ ∈ ↑Φ '' W₁
+hgz₀ : g ↑z₀ = N.c
+δ : ℝ
+hδpos : δ > 0
+hbox : ball (↑Φ ↑z₀) δ ⊆ ↑Φ '' W₁
+Bbox : Set (ℝ × ℝ) := Ioo (N.c - δ / 2) (N.c + δ / 2) ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hBbox_sub : Bbox ⊆ ↑Φ '' W₁
+seg : Set (ℝ × ℝ) := {N.c} ×ˢ Ioo (L₂ ↑z₀ - δ / 2) (L₂ ↑z₀ + δ / 2)
+hseg_sub : seg ⊆ Bbox
+V_sub : Set ↑(interiorMeet X D) := Subtype.val ⁻¹' ↑Φ.symm '' seg
+hO_open : IsOpen (↑Φ.symm '' Bbox)
+a✝ : L₂ ↑z₀ + δ / 2 ≤ (↑Φ ↑z₀).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:233:13: error: Tactic `rcases` failed: `v✝ : ↑(interiorMeet X D) → Prop` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:253:43: error(lean.invalidField): Invalid field `isConnected_iff`: The environment does not contain `Topology.IsEmbedding.isConnected_iff`, so it is not possible to project the field `isConnected_iff` from an expression
+  IsEmbedding.subtypeVal
+of type `IsEmbedding Subtype.val`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_i5_chain_r16/source/I5CPeelFinite.lean:258:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+exit=1 killed=None peak_rss_kb=4363312 secs=65 run=023-I5CPeelFinite

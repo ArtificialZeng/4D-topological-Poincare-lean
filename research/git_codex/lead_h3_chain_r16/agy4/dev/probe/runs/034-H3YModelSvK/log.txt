@@ -1,0 +1,236 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:52:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:52:89: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:52:101: error: Tactic `rfl` failed: The left-hand side
+  γ (clamp01 (↑r * (2 * ↑t)))
+is not definitionally equal to the right-hand side
+  { toFun := fun t => γ (clamp01 (↑r * ↑t)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.extend (2 * ↑t)
+
+case pos
+X : Type u_1
+inst✝ : TopologicalSpace X
+a b c : X
+γ : Path a c
+r : ↑I
+hr : γ r = b
+g2 : ↑I → ℝ := fun t => if ↑t ≤ 1 / 2 then ↑r * (2 * ↑t) else ↑r + (1 - ↑r) * (2 * ↑t - 1)
+hg2 : Continuous g2
+F : ↑I × ↑I → X := fun st => γ (clamp01 ((1 - ↑st.1) * ↑st.2 + ↑st.1 * g2 st.2))
+hF : Continuous[_, inst✝] F
+t : ↑I
+ht : ↑t ≤ 1 / 2
+⊢ γ (clamp01 (↑r * (2 * ↑t))) =
+    { toFun := fun t => γ (clamp01 (↑r * ↑t)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.extend (2 * ↑t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:53:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:53:89: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:53:101: error: Tactic `rfl` failed: The left-hand side
+  γ (clamp01 (↑r + (1 - ↑r) * (2 * ↑t - 1)))
+is not definitionally equal to the right-hand side
+  { toFun := fun t => γ (clamp01 (↑r + (1 - ↑r) * ↑t)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.extend
+    (2 * ↑t - 1)
+
+case neg
+X : Type u_1
+inst✝ : TopologicalSpace X
+a b c : X
+γ : Path a c
+r : ↑I
+hr : γ r = b
+g2 : ↑I → ℝ := fun t => if ↑t ≤ 1 / 2 then ↑r * (2 * ↑t) else ↑r + (1 - ↑r) * (2 * ↑t - 1)
+hg2 : Continuous g2
+F : ↑I × ↑I → X := fun st => γ (clamp01 ((1 - ↑st.1) * ↑st.2 + ↑st.1 * g2 st.2))
+hF : Continuous[_, inst✝] F
+t : ↑I
+ht : ¬↑t ≤ 1 / 2
+⊢ γ (clamp01 (↑r + (1 - ↑r) * (2 * ↑t - 1))) =
+    { toFun := fun t => γ (clamp01 (↑r + (1 - ↑r) * ↑t)), continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }.extend
+      (2 * ↑t - 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:54:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:57:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:52:33: warning: This simp argument is unused:
+  Set.Icc.coe_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self, zero_mul, one_mul, zero_add, if_pos ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:53:33: warning: This simp argument is unused:
+  Set.Icc.coe_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self, zero_mul, one_mul, zero_add, if_neg ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:163:85: error: don't know how to synthesize placeholder for argument `target'`
+context:
+X : Type u_1
+inst✝ : TopologicalSpace X
+W₁ W₂ : Set X
+h₁ : IsOpen[inst✝] W₁
+h₂ : IsOpen[inst✝] W₂
+hS₁ : SimplyConnectedSet W₁
+hS₂ : SimplyConnectedSet W₂
+x₀ : X
+hx₀ : x₀ ∈ W₁ ∩ W₂
+hjoinI : ∀ ⦃y : X⦄, y ∈ W₁ ∩ W₂ → JoinedIn (W₁ ∩ W₂) x₀ y
+hpc : IsPathConnected (W₁ ∪ W₂)
+x : ↑(W₁ ∪ W₂)
+γ : Path x x
+base : ↑(W₁ ∪ W₂) := ⋯
+α : Path base base
+c : Bool → Set ↑I := ⋯
+hc_open : ∀ (b : Bool), IsOpen (c b)
+hc_cov : univ ⊆ ⋃ b, c b
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ c i
+n : ℕ
+hn : 1 / (↑n + 1) < δ
+N : ℕ := ⋯
+hNpos : 0 < ↑N
+hNlt : 1 / ↑N < δ
+pt : ℕ → ↑I := ⋯
+hpt : ∀ {k : ℕ}, k ≤ N → ↑(pt k) = ↑k / ↑N
+b : (k : ℕ) → k < N → Bool
+hb : ∀ (k : ℕ) (a : k < N) (t : ↑I), ↑k / ↑N ≤ ↑t → ↑t ≤ ↑(k + 1) / ↑N → ↑(α t) ∈ if b k a = true then W₂ else W₁
+chP : (k : ℕ) → k ≤ N → Path base (α (pt k))
+hchP :
+  ∀ (k : ℕ) (a : k ≤ N),
+    (↑(α (pt k)) ∈ W₁ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₁) ∧ (↑(α (pt k)) ∈ W₂ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₂)
+pref : (k : ℕ) → k ≤ N → Path base (α (pt k)) := ⋯
+k : ℕ
+ih : ∀ (hk : k ≤ N), (pref k hk).Homotopic (chP k hk)
+hk1 : k + 1 ≤ N
+hk : k < N
+r : ↑I := ⋯
+hr_val : ↑r = ↑k / ↑(k + 1)
+hpre_r : (pref (k + 1) hk1) r = α (pt k)
+hsplit :
+  (pref (k + 1) hk1).Homotopic
+    ({ toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+          target' := ⋯ }.trans
+      { toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r + (1 - ↑r) * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+        target' := ⋯ })
+⊢ { toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t)), continuous_toFun := ?m.1722 }.toFun 1 = α (pt k)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:163:82: error: don't know how to synthesize placeholder for argument `source'`
+context:
+X : Type u_1
+inst✝ : TopologicalSpace X
+W₁ W₂ : Set X
+h₁ : IsOpen[inst✝] W₁
+h₂ : IsOpen[inst✝] W₂
+hS₁ : SimplyConnectedSet W₁
+hS₂ : SimplyConnectedSet W₂
+x₀ : X
+hx₀ : x₀ ∈ W₁ ∩ W₂
+hjoinI : ∀ ⦃y : X⦄, y ∈ W₁ ∩ W₂ → JoinedIn (W₁ ∩ W₂) x₀ y
+hpc : IsPathConnected (W₁ ∪ W₂)
+x : ↑(W₁ ∪ W₂)
+γ : Path x x
+base : ↑(W₁ ∪ W₂) := ⋯
+α : Path base base
+c : Bool → Set ↑I := ⋯
+hc_open : ∀ (b : Bool), IsOpen (c b)
+hc_cov : univ ⊆ ⋃ b, c b
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ c i
+n : ℕ
+hn : 1 / (↑n + 1) < δ
+N : ℕ := ⋯
+hNpos : 0 < ↑N
+hNlt : 1 / ↑N < δ
+pt : ℕ → ↑I := ⋯
+hpt : ∀ {k : ℕ}, k ≤ N → ↑(pt k) = ↑k / ↑N
+b : (k : ℕ) → k < N → Bool
+hb : ∀ (k : ℕ) (a : k < N) (t : ↑I), ↑k / ↑N ≤ ↑t → ↑t ≤ ↑(k + 1) / ↑N → ↑(α t) ∈ if b k a = true then W₂ else W₁
+chP : (k : ℕ) → k ≤ N → Path base (α (pt k))
+hchP :
+  ∀ (k : ℕ) (a : k ≤ N),
+    (↑(α (pt k)) ∈ W₁ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₁) ∧ (↑(α (pt k)) ∈ W₂ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₂)
+pref : (k : ℕ) → k ≤ N → Path base (α (pt k)) := ⋯
+k : ℕ
+ih : ∀ (hk : k ≤ N), (pref k hk).Homotopic (chP k hk)
+hk1 : k + 1 ≤ N
+hk : k < N
+r : ↑I := ⋯
+hr_val : ↑r = ↑k / ↑(k + 1)
+hpre_r : (pref (k + 1) hk1) r = α (pt k)
+hsplit :
+  (pref (k + 1) hk1).Homotopic
+    ({ toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+          target' := ⋯ }.trans
+      { toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r + (1 - ↑r) * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+        target' := ⋯ })
+⊢ { toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t)), continuous_toFun := ?m.1722 }.toFun 0 = base
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/agy4/source/H3YModelSvK.lean:163:78: error: don't know how to synthesize placeholder for argument `continuous_toFun`
+context:
+X : Type u_1
+inst✝ : TopologicalSpace X
+W₁ W₂ : Set X
+h₁ : IsOpen[inst✝] W₁
+h₂ : IsOpen[inst✝] W₂
+hS₁ : SimplyConnectedSet W₁
+hS₂ : SimplyConnectedSet W₂
+x₀ : X
+hx₀ : x₀ ∈ W₁ ∩ W₂
+hjoinI : ∀ ⦃y : X⦄, y ∈ W₁ ∩ W₂ → JoinedIn (W₁ ∩ W₂) x₀ y
+hpc : IsPathConnected (W₁ ∪ W₂)
+x : ↑(W₁ ∪ W₂)
+γ : Path x x
+base : ↑(W₁ ∪ W₂) := ⋯
+α : Path base base
+c : Bool → Set ↑I := ⋯
+hc_open : ∀ (b : Bool), IsOpen (c b)
+hc_cov : univ ⊆ ⋃ b, c b
+δ : ℝ
+hδ : δ > 0
+hleb : ∀ x ∈ univ, ∃ i, ball x δ ⊆ c i
+n : ℕ
+hn : 1 / (↑n + 1) < δ
+N : ℕ := ⋯
+hNpos : 0 < ↑N
+hNlt : 1 / ↑N < δ
+pt : ℕ → ↑I := ⋯
+hpt : ∀ {k : ℕ}, k ≤ N → ↑(pt k) = ↑k / ↑N
+b : (k : ℕ) → k < N → Bool
+hb : ∀ (k : ℕ) (a : k < N) (t : ↑I), ↑k / ↑N ≤ ↑t → ↑t ≤ ↑(k + 1) / ↑N → ↑(α t) ∈ if b k a = true then W₂ else W₁
+chP : (k : ℕ) → k ≤ N → Path base (α (pt k))
+hchP :
+  ∀ (k : ℕ) (a : k ≤ N),
+    (↑(α (pt k)) ∈ W₁ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₁) ∧ (↑(α (pt k)) ∈ W₂ → ∀ (t : ↑I), ↑((chP k a) t) ∈ W₂)
+pref : (k : ℕ) → k ≤ N → Path base (α (pt k)) := ⋯
+k : ℕ
+ih : ∀ (hk : k ≤ N), (pref k hk).Homotopic (chP k hk)
+hk1 : k + 1 ≤ N
+hk : k < N
+r : ↑I := ⋯
+hr_val : ↑r = ↑k / ↑(k + 1)
+hpre_r : (pref (k + 1) hk1) r = α (pt k)
+hsplit :
+  (pref (k + 1) hk1).Homotopic
+    ({ toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+          target' := ⋯ }.trans
+      { toFun := fun t => (pref (k + 1) hk1) (clamp01 (↑r + (1 - ↑r) * ↑t)), continuous_toFun := ⋯, source' := ⋯,
+        target' := ⋯ })
+⊢ Continuous[_, instTopologicalSpaceSubtype] fun t => (pref (k + 1) hk1) (clamp01 (↑r * ↑t))
+'Poincare4D.H3Y.Model.simplyConnected_of_union' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5118224 secs=23 run=034-H3YModelSvK

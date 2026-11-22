@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAExistentialTrap.lean:63:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ f ≤ 5
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 2
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 2
+  a ≥ 2
+where
+ a := ↑(k (0 + 1))
+ b := ↑(k (1 + 1))
+ c := ↑(k 1)
+ d := ↑(k (2 + 1))
+ e := ↑(k 2)
+ f := ↑(k 3)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAExistentialTrap.lean:148:75: error(lean.unknownIdentifier): Unknown identifier `RawMiddle`
+
+Note: It is not possible to treat `RawMiddle` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAExistentialTrap.lean:172:64: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 6
+where
+ a := ↑(if ↑k < 2 then ↑k else ↑k + 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_master_hunt_r16_agy/dev/probe/MHAExistentialTrap.lean:181:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+k : Fin 3
+h : { toFun := fun k => ⟨if ↑k < 2 then ↑k else ↑k + 1, ⋯⟩, inj' := ⋯ } k = 2
+hv : ↑({ toFun := fun k => ⟨if ↑k < 2 then ↑k else ↑k + 1, ⋯⟩, inj' := ⋯ } k) = 2
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4664144 secs=13 run=009-MHAExistentialTrap

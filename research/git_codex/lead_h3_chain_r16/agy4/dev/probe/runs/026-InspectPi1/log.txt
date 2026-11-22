@@ -1,0 +1,14 @@
+@[reducible] def Path.Homotopy.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → {x₀ x₁ : X} → Path x₀ x₁ → Path x₀ x₁ → Type (max 0 u) :=
+fun {X} [TopologicalSpace X] {x₀ x₁} p₀ p₁ => p₀.HomotopyRel p₁.toContinuousMap {0, 1}
+@[reducible] def FundamentalGroup.{u_1} : (X : Type u_1) → [TopologicalSpace X] → X → Type u_1 :=
+fun X [TopologicalSpace X] x => CategoryTheory.End { as := x }
+@ContinuousMap.HomotopyRel : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → C(X, Y) → C(X, Y) → Set X → Type (max u_1 u_2)
+@FundamentalGroup.toPath : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {x : X} → FundamentalGroup X x → Path.Homotopic.Quotient x x
+@FundamentalGroup.fromPath : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {x : X} → Path.Homotopic.Quotient x x → FundamentalGroup X x
+
+exit=0 killed=None peak_rss_kb=5053152 secs=13 run=026-InspectPi1

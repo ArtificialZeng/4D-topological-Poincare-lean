@@ -1,0 +1,114 @@
+@H2Read.blueprint : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : @T2Space P inst] →
+      [inst_2 :
+          @ChartedSpace Euclidean4
+            (@PiLp.topologicalSpace
+              (@OfNat.ofNat ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fun i =>
+              @UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            P inst] →
+        [inst_3 :
+            @IsManifold Real (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField) Euclidean4
+              (@PiLp.normedAddCommGroup
+                (@OfNat.ofNat ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+                (Fin.fintype (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) fun i =>
+                Real.normedAddCommGroup)
+              (@PiLp.normedSpace
+                (@OfNat.ofNat ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                Real (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+                fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (@NontriviallyNormedField.toNormedField Real
+                  (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField))
+                (fun i =>
+                  @NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                fun i =>
+                @InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                        (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                  (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              Euclidean4
+              (@UniformSpace.toTopologicalSpace Euclidean4
+                (@PseudoMetricSpace.toUniformSpace Euclidean4
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace Euclidean4
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup Euclidean4
+                      (@PiLp.normedAddCommGroup
+                        (@OfNat.ofNat ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+                        fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        fun i => Real.normedAddCommGroup)))))
+              (@modelWithCornersSelf Real (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField)
+                Euclidean4
+                (@PiLp.normedAddCommGroup
+                  (@OfNat.ofNat ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+                  fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  fun i => Real.normedAddCommGroup)
+                (@PiLp.normedSpace
+                  (@OfNat.ofNat ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  Real (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+                  fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (@NontriviallyNormedField.toNormedField Real
+                    (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField))
+                  (fun i =>
+                    @NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                  fun i =>
+                  @InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                          (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))
+                    (@RCLike.toInnerProductSpaceReal Real Real.instRCLike)))
+              (@WithTop.some ENat (@Top.top ENat instTopENat)) P inst inst_2] →
+          {U : @TopologicalSpace.Opens P inst} →
+            {seed : @OriginalCountableMorseDecomposition.OriginalRealization P inst inst_2 inst_3 inst_1 U} →
+              {labels : H2F.Diagram106Labels} →
+                {O : @H2F.AnchoredOutput P inst inst_1 inst_2 inst_3 U seed} →
+                  @H2Read P inst inst_1 inst_2 inst_3 U seed O labels →
+                    @H2R5.BlueprintR21 P inst inst_1 inst_2 inst_3 U
+                      (@anchoredOriginalRealization P inst inst_1 inst_2 inst_3 U seed) O
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XAnchorInfo.lean:5:7: error(lean.unknownIdentifier): Unknown constant `AnchoredOutput`
+@H3.FlowExportR3 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {R : OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : H1.H1Output R} → H2R5.BlueprintR21 O → Type
+Set.univ_nonempty.{u} {α : Type u} [Nonempty α] : Set.univ.Nonempty
+
+exit=1 killed=None peak_rss_kb=5061808 secs=49 run=099-H3XAnchorInfo

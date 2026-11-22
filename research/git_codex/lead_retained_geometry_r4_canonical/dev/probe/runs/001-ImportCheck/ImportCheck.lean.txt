@@ -1,0 +1,15 @@
+import RGXStatements
+import RGXActual
+import RGXSanity
+import JointMeetingChecks
+import JointAssociationSanity
+import BetaIntFieldsTarget
+import BetaRecognitionAdapter
+import ActualOffLimitRetainedSmooth
+
+#check Poincare4D.PlacementContractR4.RetainedGeometryR4
+#check Poincare4D.PlacementContractR4.retainedGeometryR4_explicit
+#check Poincare4D.PlacementContractR4.CertifiedOffLimitCompatibility
+#check Poincare4D.JointAssociation.OrderedAssociation
+#check Poincare4D.BetaInterior.geometry_iff_interiorConditions
+#check Poincare4D.BetaSphereBridge.beta_recognition_of_compact_core

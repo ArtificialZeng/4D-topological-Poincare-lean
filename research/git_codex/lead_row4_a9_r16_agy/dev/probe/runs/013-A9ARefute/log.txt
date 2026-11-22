@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9ARefute.lean:48:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9ARefute.lean:99:16: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_row4_a9_r16_agy/source/A9ARefute.lean:165:2: error: Type mismatch
+  cap_mem_boundary_of_normal ?m.155 j (Q.kinkCount 1 a.fst) hy1 hy2
+has type
+  ‖↑((cap ?m.155 j (Q.kinkCount 1 a.fst))
+              ((block (Q.sign 1 a.fst))
+                (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd
+                  ((torusPatch (Q.sign 1 a.fst a.snd)) (u, w))))).1‖ =
+      outerRadius (Q.kinkCount 0 (rootVertex Q)) ∨
+    ‖↑((cap ?m.155 j (Q.kinkCount 1 a.fst))
+              ((block (Q.sign 1 a.fst))
+                (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd
+                  ((torusPatch (Q.sign 1 a.fst a.snd)) (u, w))))).2‖ =
+      normalRadius
+but is expected to have type
+  ‖↑((nodeEmbedding Q 0 ⟨rootVertex Q, j⟩.fst)
+              ((cap (Q.sign 0 ⟨rootVertex Q, j⟩.fst) ⟨rootVertex Q, j⟩.snd (Q.kinkCount 1 a.fst))
+                ((block (Q.sign 1 a.fst))
+                  (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.fst) a.snd
+                    ((torusPatch (Q.sign 1 a.fst a.snd)) (u, w)))))).1‖ =
+      outerRadius (Q.kinkCount 0 (rootVertex Q)) ∨
+    ‖↑(↑((distinguishedTorus Q 2 1 ⋯ a.fst a.snd) (u, w))).2‖ = normalRadius
+
+exit=1 killed=None peak_rss_kb=4194928 secs=57 run=013-A9ARefute

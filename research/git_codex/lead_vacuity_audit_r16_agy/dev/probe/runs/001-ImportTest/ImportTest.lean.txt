@@ -1,0 +1,9 @@
+import B4XNative
+import B7APinnedUnary
+import B7BExactGraftBoundary
+import Nov18SmoothStageClosed
+
+#check @Poincare4D.Row4Design.B4X.row3Geometry_isEmpty_of_lowNonterminal
+#check @Poincare4D.B7A.not_subTowerTarget
+#check @Poincare4D.Row4Design.not_nonempty_graft_of_root_seam
+#check @Poincare4D.ParentCollarLead.smoothStageTarget_holds_nov18

@@ -1,0 +1,137 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_b7_topological_subtower/dev/probe/B7TopologicalSubTower.lean:48:2: error: Type mismatch
+  range_comp
+has type
+  ∀ (g : ?m.44 → ?m.45) (f : ?m.46 → ?m.44), range (g ∘ f) = g '' range f
+but is expected to have type
+  range ⇑(P.reembeddingInto J) = ⇑P.into '' range ⇑J.into.into
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_b7_topological_subtower/dev/probe/B7TopologicalSubTower.lean:55:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑J.into.into '' lowerSpine J.tower.spines ⟨i, ⋯⟩
+in the target expression
+  ⇑P.into ∘ ⇑J.into.into '' (fun x => x) '' lowerSpine J.tower.spines ⟨i, ⋯⟩ =
+    branchSet Q m a ∩ lowerSpine G.spines ⟨i + 1, ⋯⟩
+
+Q : LevelTree
+m : ℕ
+G : GeometricTower Q (m + 1)
+a : PortIndex Q 0
+P : TopologicalSubTower G a
+n j : ℕ
+J : Reembedding P.tower n
+hm : j ≤ m
+hn : j ≤ n
+h : J.AgreesUpTo j hm hn
+i : ℕ
+hi : i ≤ j
+⊢ ⇑P.into ∘ ⇑J.into.into '' (fun x => x) '' lowerSpine J.tower.spines ⟨i, ⋯⟩ =
+    branchSet Q m a ∩ lowerSpine G.spines ⟨i + 1, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_b7_topological_subtower/dev/probe/B7TopologicalSubTower.lean:110:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (block ?sign) (FiniteCorrectedOuterMark.correctedMark ?sign ?a)
+in the target expression
+  (nodeEmbedding Q 1 w)
+      ((block ((tree Q a).sign 0 (rootVertex (tree Q a))))
+        (FiniteCorrectedOuterMark.correctedMark ((tree Q a).sign 0 (rootVertex (tree Q a))) x)) =
+    ↑((blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+            ((Q.children 0) w).snd)
+          x))
+
+Q : LevelTree
+a : PortIndex Q 0
+m : ℕ
+x : RootTorus (tree Q a)
+w : FiniteBranchingPlumbingTower.Vertex Q (0 + 1) := vertex Q a 0 (rootVertex (tree Q a))
+hw : (Q.children 0) w = a
+⊢ (nodeEmbedding Q 1 w)
+      ((block ((tree Q a).sign 0 (rootVertex (tree Q a))))
+        (FiniteCorrectedOuterMark.correctedMark ((tree Q a).sign 0 (rootVertex (tree Q a))) x)) =
+    ↑((blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+        ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+            ((Q.children 0) w).snd)
+          x))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x
+  has type
+    RootTorus (tree Q a)
+  but is expected to have type
+    FiniteKinkPorts.OuterTorus ((tree Q a).kinkCount 0 (rootVertex (tree Q a)))
+  in the application
+    FiniteCorrectedOuterMark.correctedMark ((tree Q a).sign 0 (rootVertex (tree Q a))) x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_b7_topological_subtower/dev/probe/B7TopologicalSubTower.lean:122:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CoreFramedTubeBridge.explicitAttachMap ?s ?count ?k) (castTorus ?h ?x)
+in the target expression
+  (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+          ((Q.children 0) w).snd)
+        x) =
+    (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst)
+          (fun k => childCount Q 0 ⟨((Q.children 0) w).fst, k⟩) ((Q.children 0) w).snd)
+        (castTorus ⋯ x))
+
+Q : LevelTree
+a : PortIndex Q 0
+m : ℕ
+x : RootTorus (tree Q a)
+w : FiniteBranchingPlumbingTower.Vertex Q (0 + 1) := vertex Q a 0 (rootVertex (tree Q a))
+hw : (Q.children 0) w = a
+trace :
+  (into Q a m) ((rootMark (tree Q a) m) x) =
+    (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+          ((Q.children 0) w).snd)
+        x)
+⊢ (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+          ((Q.children 0) w).snd)
+        x) =
+    (blockIn Q (m + 1) 0 ⋯ ((Q.children 0) w).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst)
+          (fun k => childCount Q 0 ⟨((Q.children 0) w).fst, k⟩) ((Q.children 0) w).snd)
+        (castTorus ⋯ x))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x
+  has type
+    RootTorus (tree Q a)
+  but is expected to have type
+    FiniteKinkPorts.OuterTorus (Q.kinkCount 1 w)
+  in the application
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 ((Q.children 0) w).fst) (fun x => Q.kinkCount 1 w)
+        ((Q.children 0) w).snd)
+      x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_b7_topological_subtower/dev/probe/B7TopologicalSubTower.lean:161:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (B7A.into ?Q ?a ?m) ((rootMark (B7A.tree ?Q ?a) ?m) ?x)
+in the target expression
+  (B7A.into Q a 2) ((rootMark (theorem42Branches G pin a).tree 2) (castTorus ⋯ x)) =
+    (blockIn Q 3 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (castTorus ⋯ x))
+
+Q : LevelTree
+G : GeometricTower Q 3
+pin : BlockPin G
+a : PortIndex Q 0
+J : Reembedding (theorem42Branches G pin a).tower 2
+x : RootTorus J.tree
+⊢ (B7A.into Q a 2) ((rootMark (theorem42Branches G pin a).tree 2) (castTorus ⋯ x)) =
+    (blockIn Q 3 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst) (fun k => childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (castTorus ⋯ x))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (rootMark (theorem42Branches G pin a).tree 2) (castTorus ⋯ x)
+  has type
+    @Elem (Handle (theorem42Branches G pin a).tree) (Stage (theorem42Branches G pin a).tree 2)
+  but is expected to have type
+    @Elem (Handle (B7A.tree Q a)) (Stage (B7A.tree Q a) 2)
+  in the application
+    (B7A.into Q a 2) ((rootMark (theorem42Branches G pin a).tree 2) (castTorus ⋯ x))
+
+exit=1 killed=None peak_rss_kb=4470832 secs=31 run=001-B7TopologicalSubTower

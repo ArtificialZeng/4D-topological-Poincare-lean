@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNativeSlideOrientation.lean:40:43: error(lean.unknownIdentifier): Unknown identifier `neg_le_zero.mpr`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNativeSlideOrientation.lean:80:6: error: Type mismatch: After simplification, term
+  sign_at_actual_det H e.j α q
+ has type
+  @Eq ℤ (H.table.sign e.j α q) (normalSign (beltIntersectionDet H e.j α q))
+but is expected to have type
+  @Eq ℤ ((H.table.sign e.j α ⊕ᵥ fun q => e.c * H.table.sign e.i α q) (Sum.inl q))
+    (normalSign (beltIntersectionDet H e.j α q))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNativeSlideOrientation.lean:84:17: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Sum.elim_inr, sign_at_actual_det]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h3_chain_r16/dev/probe/H3XNativeSlideOrientation.lean:84:32: warning: This simp argument is unused:
+  sign_at_actual_det
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, Sum.elim_inr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.H3X.beltIntersectionDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3X.NativeMarkedOrientationRead.toSigned' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5103120 secs=55 run=137-H3XNativeSlideOrientation
