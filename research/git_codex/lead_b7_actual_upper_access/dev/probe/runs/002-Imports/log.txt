@@ -1,0 +1,77 @@
+Poincare4D.Thm51Rows34.R2.ComponentAccess.loopClass {A X : Type} [TopologicalSpace A] [TopologicalSpace X] {f : C(A, X)}
+  {base : X} (W : R2.ComponentAccess f base) (c : W.Components) (γ : Path (W.anchor c) (W.anchor c)) :
+  FundamentalGroup X base
+Poincare4D.Thm51Rows34.R2.basedUpperImage {A X : Type} [TopologicalSpace A] [TopologicalSpace X] {f : C(A, X)}
+  {base : X} (W : R2.ComponentAccess f base) : Subgroup (FundamentalGroup X base)
+Poincare4D.B7A.into_range (Q : LevelTree) (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (m : ℕ) :
+  range ⇑(B7A.into Q a m) = Row4Design.branchSet Q m a
+Poincare4D.B7A.into_rootMark_eq (Q : LevelTree) (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (m : ℕ)
+  (x : RootTorus (B7A.tree Q a)) :
+  (B7A.into Q a m) ((rootMark (B7A.tree Q a) m) x) =
+    (blockIn Q (m + 1) 0 ⋯ a.fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 a.fst)
+          (fun k => FiniteBranchingPlumbingTower.childCount Q 0 ⟨a.fst, k⟩) a.snd)
+        (castTorus ⋯ x))
+Poincare4D.B7A.root_core_not_region (Q : LevelTree) (w : FiniteBranchingPlumbingTower.Vertex Q 1)
+  (p : ↑(PlacementContract.ActualCore (Q.sign 0 ((Q.children 0) w).fst))) :
+  (CassonDesignRealization.ArbitraryTree.nodeBlock Q 0 ((Q.children 0) w).fst) ↑p ∉
+    CassonDesignRealization.ArbitraryTree.region Q 1 w
+Poincare4D.B7A.lowerSpine_model {T : LevelTree} {m : ℕ} (D : Spines T m)
+  (hp : ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)), D.block d v = BlockSpineInstances.blockSpine (T.sign (↑d) v))
+  (j : Fin (m + 1)) : lowerSpine D j = B7A.modelSpine T m j
+Poincare4D.Thm51Rows34.one : ↑S1
+Poincare4D.ActualLowSpinePi1Proof.block_path_pushoff {n : ℕ} (sign : Fin n → Bool) {a b : FiniteKinkPlumbing.Space sign}
+  (ha : a ∉ FiniteKinkRetraction.coreSet sign) (hb : b ∉ FiniteKinkRetraction.coreSet sign) (δ : Path a b) :
+  ∃ δ', (∀ (t : ↑unitInterval), δ' t ∉ FiniteKinkRetraction.coreSet sign) ∧ δ.Homotopic δ'
+Poincare4D.ActualLowSpinePi1Proof.outside_core_iff {n : ℕ} (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside n) :
+  FiniteKinkPlumbing.outsideInclusion sign o ∈ FiniteKinkRetraction.coreSet sign ↔ ↑o.2 = 0
+Poincare4D.CassonDesignRealization.ArbitraryTree.node_trace (T : LevelTree) (d : ℕ)
+  (v : FiniteBranchingPlumbingTower.Vertex T (d + 1)) (a : FiniteKinkPorts.OuterTorus (T.kinkCount (d + 1) v)) :
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding T (d + 1) v) (⟨↑a.1, ⋯⟩, a.2) =
+    (CassonDesignRealization.ArbitraryTree.nodeBlock T d ((T.children d) v).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign d ((T.children d) v).fst) (fun x => T.kinkCount (d + 1) v)
+          ((T.children d) v).snd)
+        a)
+Poincare4D.CassonDesignRealization.ArbitraryTree.isClosedEmbedding_nodeBlock (T : LevelTree) (d : ℕ)
+  (v : FiniteBranchingPlumbingTower.Vertex T d) :
+  Topology.IsClosedEmbedding ⇑(CassonDesignRealization.ArbitraryTree.nodeBlock T d v)
+Poincare4D.CassonDesignRealization.ArbitraryTree.block_outer {n : ℕ} (sign : Fin n → Bool)
+  (a : FiniteKinkPorts.OuterTorus n) :
+  (CassonDesignRealization.ArbitraryTree.block sign) (FiniteCorrectedOuterMark.correctedMark sign a) = (⟨↑a.1, ⋯⟩, a.2)
+isPathConnected_iff_pathConnectedSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} :
+  IsPathConnected F ↔ PathConnectedSpace ↑F
+isPathConnected_iff.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} :
+  IsPathConnected F ↔ F.Nonempty ∧ ∀ x ∈ F, ∀ y ∈ F, JoinedIn F x y
+IsPathConnected.joinedIn.{u_1} {X : Type u_1} [TopologicalSpace X] {F : Set X} (h : IsPathConnected F) (x : X) :
+  x ∈ F → ∀ y ∈ F, JoinedIn F x y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `isPathConnected_iff_pairwise`
+Path.map_map.{u_1, u_2, u_4} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X}
+  (γ : Path x y) {Z : Type u_4} [TopologicalSpace Z] {f : X → Y} (hf : Continuous f) {g : Y → Z} (hg : Continuous g) :
+  (γ.map hf).map hg = γ.map ⋯
+Path.cast.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} (γ : Path x y) {x' y' : X} (hx : x' = x) (hy : y' = y) :
+  Path x' y'
+Path.ext.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} {γ₁ γ₂ : Path x y} : ⇑γ₁ = ⇑γ₂ → γ₁ = γ₂
+IsPreconnected.subset_left_of_subset_union.{u} {α : Type u} [TopologicalSpace α] {s u v : Set α} (hu : IsOpen u)
+  (hv : IsOpen v) (huv : Disjoint u v) (hsuv : s ⊆ u ∪ v) (hsu : (s ∩ u).Nonempty) (hs : IsPreconnected s) : s ⊆ u
+isClosed_iUnion_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsClosed (s i)) : IsClosed (⋃ i, s i)
+isPathConnected_range.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [PathConnectedSpace X] {f : X → Y} (hf : Continuous f) : IsPathConnected (range f)
+isPathConnected_univ.{u_1} {X : Type u_1} [TopologicalSpace X] [PathConnectedSpace X] : IsPathConnected univ
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:32:7: error(lean.unknownIdentifier): Unknown constant `IsPathConnected.iUnion`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:33:7: error(lean.unknownIdentifier): Unknown constant `IsPathConnected.iUnion_of_common`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:34:7: error(lean.unknownIdentifier): Unknown constant `IsPathConnected.iUnion_of_directed`
+ContinuousMap.prodMk.{u_1, u_7, u_8} {α : Type u_1} [TopologicalSpace α] {β₁ : Type u_7} {β₂ : Type u_8}
+  [TopologicalSpace β₁] [TopologicalSpace β₂] (f : C(α, β₁)) (g : C(α, β₂)) : C(α, β₁ × β₂)
+Poincare4D.FiniteBranchingPlumbingTower.rootVertex_unique (T : LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 0) : v = FiniteBranchingPlumbingTower.rootVertex T
+Poincare4D.ThreeStageMeridian.meridianOutside (n : ℕ) (z : ↑(Metric.sphere 0 1)) : FiniteKinkPorts.Outside n
+Poincare4D.FiniteOuterCoordinates.circleCoordinate (n : ℕ) :
+  ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) ≃ₜ DifferentialGeometry.Topology.loopCircle
+DifferentialGeometry.Topology.loopCircle : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_upper_access/dev/probe/Imports.lean:42:94: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PathConnectedSpace (FiniteKinkPlumbing.Space sign)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=0 secs=31 run=002-Imports
