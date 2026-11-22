@@ -1,0 +1,39 @@
+I am waiting for the `H2NWallChartsR2` probe to finish (`H2NWallChartCore` passed with exit 0).
+Waiting for the `H2NWallChartCore` and `H2NWallChartsR2` probes to finish.
+Waiting for `H2NWallChartsR2` probe to finish.
+Waiting for the `H2NModelBridge` probe to complete.
+Waiting for `H2NModelBridge` official build and `H2NDisjointSupply` / `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointSupply` and `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointSupply` and `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointSupply` and `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointSupply` and `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointSupply` and `H2NDisjointBands` probes to finish.
+Waiting for `H2NDisjointBands` probe to finish.
+Waiting for `H2NSlabBandsR2` and `H2NSlabSupplyR2` build task (`task-692`) to finish.
+Waiting for Branch 1 (`H2NSlabBandsR2`, `H2NSlabSupplyR2`, `H2NSlabRolesR2`) build chain (`task-710`) to complete.
+Waiting for Branch 1 build chain (`task-723`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-731`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-739`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-752`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-769`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-777`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for Branch 1 build chain (`task-782`: `H2NSlabBandsR2` → `H2NSlabSupplyR2` → `H2NSlabRolesR2`) to finish.
+Waiting for `H2NSlabSupplyR2` → `H2NSlabRolesR2` → `H2NChamberPieceR2` → `H2NChamberBevelR2` build chain (`task-794`) to finish.
+Waiting for `H2NSlabSupplyR2` → `H2NSlabRolesR2` → `H2NChamberPieceR2` → `H2NChamberBevelR2` build chain (`task-807`) to finish (safety check armed for 16:30 UTC).
+REDUCED — open leaves: A3 remains open (1 → 1); R2 adoptable: yes (a2_on_jointR2 exit 0, independently audited).
+Open rows of the H2 frame touched: A2 (re-proved on R2), A3 (open).
+
+Review verdict (`TRUTH.md`): SURVIVES — `designedFitR2` carries every certificate T4 needs across all four roles and all indices (including index zero); no R3 revision needed.
+Combined kernel audit (`AuditAllT4`, exit 0): all 15 official modules (6 parent + 9 `t4`, 538 declarations) import together with allowed axioms only and all 15 `build/*-001.json` receipts match source SHA-256 (`exit_code = 0`).
+
+- T1 (R2 supplier): PROVED — `Poincare4D.H2N.designedFitR2`, `designedFitR2_zero_no_extra`, `designedFitR2_b` (`H2NFitR2`, parent `H2NFitR2-001.json`).
+- T2 (R2 layout & A2 gate root): PROVED — `Poincare4D.H2N.a2_on_jointR2` on `jointLayoutR2`/`jointSlabsR2`/`jointPushR2`, plus `rfl` R1 recovery (`H2NLayoutOf`, `H2NA2R2`, parent `H2NA2R2-001.json`).
+- T3 (R2 marks ports & index-0 non-vacuity): PROVED — chamber/bevel/slab charts, wall product read, and index-0 `yAway` non-vacuity `joint_slab_wall_residentR2_zero_away` (`H2NChartsR2`, `H2NSlabChartsR2`, `H2NWallReadR2`).
+- T4(a) (short-slab wall & rim charts, all roles, all indices incl. 0): PROVED — `slab_wall_rim_chartR2`, `joint_y_wall_chartR2`, `joint_q_wall_chartR2`, `joint_y_pieceR2_nonempty`, `joint_q_pieceR2_nonempty` (`H2NWallChartCore`, `H2NWallChartsR2`).
+- T4(b) (collars, height/field, protected bands): PARTIALLY PROVED / REDUCED — PROVED officially: native/five bridge (`H2NModelBridge`), disjoint-union `ComponentCollarData` gluing & `toMarkedCollarSupply` (`H2NDisjointSupply`, `H2NDisjointBands`), smooth `Ball4` & `Ball4 × I` collars (`H2NBallModel`, `H2NBallCollars`), all three `CollaredFace`s + `CorneredPiece` on every ball short slab (`H2NSlabCollarR2`), and global smooth vertical field `V` with `dfV = -1`, exact `slabLine` integral curves, and side-tangent curves (`H2NSlabBandsR2`). NOT BUILT (zero credit; drafts in `t4/dev/probe/`): ball-slab `A3ProtectedBands` & 4-role assembly (`H2NSlabSupplyR2`, `H2NSlabRolesR2`) and pushed raw-chamber `CorneredPiece`/bevel drafts (`H2NChamberPieceR2`, `H2NChamberBevelR2`).
+- T4(c) (`JointMarkSupply (jointLayoutR2 O B X)` & `A3Target` on R2): REDUCED (via `a3_from_jointMarkSupply`, `ComponentCollarData.disjointUnion`, `toMarkedCollarSupply`) to:
+  (1) packaging `A3ProtectedBands` on each `ballSlab O i B` and assembling the 4 short-slab roles (`ySlabMarksOf`/`qSlabMarksOf`), and
+  (2) `ComponentCollarData` (`CorneredPiece`, 3 `CollaredFace`s, `A3ProductGerm`, `A3ProtectedBands`) on both pushed raw chambers `markImage (rawMotionAt O i) (ySpec/qSpec O i).rawMarking` for every `i : ℕ`.
+
+Lead decision: adopt layout revision R2 (`designedFitR2`, `jointLayoutR2`, `jointSlabsR2`, `jointPushR2`) — READY FOR ADOPTION.
+Handoff: /Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/HANDOFF.md
