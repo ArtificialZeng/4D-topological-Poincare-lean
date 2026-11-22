@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CLocalPhysicalEndsR3b.lean:42:8: warning: automatically included section variable(s) unused in theorem `_private.B2CLocalPhysicalEndsR3b.0.Poincare4D.B2S.StandaloneR3b.ends_eq_boundary`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CLocalPhysicalEndsR3b.lean:56:8: warning: automatically included section variable(s) unused in theorem `_private.B2CLocalPhysicalEndsR3b.0.Poincare4D.B2S.StandaloneR3b.state_reference_on_ends`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CLocalPhysicalEndsR3b.lean:108:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ModelWithCorners.boundary ↑(W ?m.748)
+in the target expression
+  ¬nativeModel.IsBoundaryPoint x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+A : AdmissibleInputR3 D
+H : B2CLocalPhysicalEndsR3b A
+S : AdmissibleState A
+p q : ↑(W U)
+J : B2CIntrinsicPairWindowR3b S p q
+E : Set ↑(W U) := ⋯
+band_mid : ∀ {x : ↑(W U)}, (↑S).f x ∈ Icc J.a J.b → (↑S).f x ∈ Ioo A.δ (1 - A.δ)
+x : ↑(W U)
+hx : x ∈ J.activeProtected
+hm : D.base x ∈ Ioo A.δ (1 - A.δ)
+hMid : ∀ᶠ (y : ↑(W U)) in 𝓝 x, D.base y ∈ Ioo A.δ (1 - A.δ)
+he : x ∉ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+⊢ ¬nativeModel.IsBoundaryPoint x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CLocalPhysicalEndsR3b.lean:111:9: error: invalid `▸` notation, expected result type of cast is 
+  nativeModel.IsBoundaryPoint y
+however, the equality 
+  ends_eq_boundary
+of type 
+  range ⇑(bottom ↑?m.802) ∪ range ⇑(top ↑?m.802) = ModelWithCorners.boundary ↑(W ?m.802)
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4804496 secs=132 run=038-B2CLocalPhysicalEndsR3b

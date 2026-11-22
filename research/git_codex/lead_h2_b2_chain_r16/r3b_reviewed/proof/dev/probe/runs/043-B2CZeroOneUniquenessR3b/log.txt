@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:26:8: warning: automatically included section variable(s) unused in theorem `_private.B2CZeroOneUniquenessR3b.0.Poincare4D.B2S.StandaloneR3b.forward_limit_mem_basin`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.flow 0 ?x
+in the target expression
+  (fun t => ‖CellAttachment.posPart ⋯ (↑(G.chart q hq).χ.symm (F.flow t (F.flow s x)))‖ ^ 2) (T - s) ≤
+    (fun t => ‖CellAttachment.posPart ⋯ (↑(G.chart q hq).χ.symm (F.flow t (F.flow s x)))‖ ^ 2) 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(W U) → ℝ
+a b : ℝ
+crit : Finset ↑(W U)
+G : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow G
+q x : ↑(W U)
+hq : q ∈ crit
+hx : Tendsto (fun t => F.flow t x) atBot (𝓝 q)
+T : ℝ
+hT : ∀ t ≤ T, F.flow t x ∈ ↑(G.chart q hq).χ '' {y | morseNorm 5 y < G.rm q hq}
+d : MorseNormalChart fiveModel g q := G.chart q hq
+e : ℝ → ℝ := fun t => ‖CellAttachment.posPart ⋯ (↑d.χ.symm (F.flow t x))‖ ^ 2
+s : ℝ
+hs : s ≤ T
+hStay : ∀ r ∈ Icc 0 (T - s), F.flow r (F.flow s x) ∈ ↑d.χ '' {y | morseNorm 5 y < G.rm q hq}
+hODE :
+  ∀ s_1 ∈ Icc 0 (T - s),
+    HasDerivAt (fun s_2 => ↑(G.chart q hq).χ.symm (F.flow s_2 (F.flow s x)))
+      (ModelField.modelField (G.chart q hq).k (G.chart q hq).r₀ (↑(G.chart q hq).χ.symm (F.flow s_1 (F.flow s x)))) s_1
+hD :
+  (fun t => ‖CellAttachment.posPart ⋯ (↑(G.chart q hq).χ.symm (F.flow t (F.flow s x)))‖ ^ 2) (T - s) ≤
+    (fun t => ‖CellAttachment.posPart ⋯ (↑(G.chart q hq).χ.symm (F.flow t (F.flow s x)))‖ ^ 2) 0
+⊢ e T ≤ e s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:55:31: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:65:4: error: Type mismatch: After simplification, term
+  he
+ has type
+  Tendsto (fun x_1 => ‖CellAttachment.posPart ⋯ (↑d.χ.symm (F.flow x_1 x))‖ ^ 2) atBot
+    (𝓝 (‖CellAttachment.posPart ⋯ 0‖ ^ 2))
+but is expected to have type
+  Tendsto (fun t => ‖CellAttachment.posPart ⋯ (↑d.χ.symm (F.flow t x))‖ ^ 2) atBot (𝓝 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:66:56: error: Application type mismatch: The argument
+  hAnti
+has type
+  ∀ s ≤ T, e T ≤ e s
+but is expected to have type
+  ∀ b ≤ T, e b ≤ ?m.763
+in the application
+  Exists.intro T hAnti
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/proof/dev/probe/B2CZeroOneUniquenessR3b.lean:89:25: error: Application type mismatch: The argument
+  LE.le.trans_lt (min_le_left (G.rm q hq) ?m.424) (rm_lt_R' G q hq)
+has type
+  min (G.rm q hq) ?m.424 < (G.chart q hq).R'
+but is expected to have type
+  r ≤ d.R'
+in the application
+  MorseNormalChart.isOpen_image_of_lt d (LE.le.trans_lt (min_le_left (G.rm q hq) ?m.424) (rm_lt_R' G q hq))
+
+exit=1 killed=None peak_rss_kb=4786032 secs=101 run=043-B2CZeroOneUniquenessR3b

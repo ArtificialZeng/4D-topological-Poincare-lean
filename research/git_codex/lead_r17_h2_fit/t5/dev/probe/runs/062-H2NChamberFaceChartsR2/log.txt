@@ -1,0 +1,374 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:29:15: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+V : NativeField U
+F : NativeFlowFamily V
+s t : ℝ
+x : ↑(W U)
+⊢ F.flow (-t + -s, x) = F.flow (-s + -t, x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:33:6: error: Type mismatch: After simplification, term
+  HasFDerivAt.hasMFDerivAt (HasDerivAt.hasFDerivAt (hasDerivAt_neg t))
+ has type
+  HasMFDerivAt% Neg.neg t (ContinuousLinearMap.toSpanSingleton ℝ (-1))
+but is expected to have type
+  HasMFDerivAt% (fun s => -s) t (-ContinuousLinearMap.id ℝ ℝ)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:30:18: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+V : NativeField U
+F : NativeFlowFamily V
+x : ↑(W U)
+t : ℝ
+h1 : HasMFDerivAt% (fun t => F.flow (t, x)) (-t) (ContinuousLinearMap.smulRight 1 (V ((fun t => F.flow (t, x)) (-t))))
+hneg : HasMFDerivAt% (fun s => -s) t (-ContinuousLinearMap.id ℝ ℝ)
+hc :
+  HasMFDerivAt% ((fun t => F.flow (t, x)) ∘ Neg.neg) t
+    (ContinuousLinearMap.smulRight 1 (V ((fun t => F.flow (t, x)) (-t))) ∘SL (-ContinuousLinearMap.id ℝ ℝ))
+⊢ (ContinuousLinearMap.smulRight 1 (V (F.flow (-t, x))) ∘SL (-ContinuousLinearMap.id ℝ ℝ)) 1 =
+    (ContinuousLinearMap.smulRight 1 (-V (F.flow (-t, x)))) 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:29:32: warning: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← F.add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:36:15: warning: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:83:8: warning: Unused tactic linter: `change
+  c0 (inc (if h : z ∈ c0.target then e.symm ⟨c0.symm z, (c0.map_target h).2⟩ else x)) = z` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:183:39: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+L_negF_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := (ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+L_G_F : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.prodComm ℝ ℝ ℝ
+L_F_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.refl ℝ (ℝ × ℝ)
+a b : ℝ × ℝ
+⊢ -(a + b).1 = ((-a.1, -a.1 + a.2) + (-b.1, -b.1 + b.2)).1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:183:49: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+L_negF_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := (ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+L_G_F : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.prodComm ℝ ℝ ℝ
+L_F_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.refl ℝ (ℝ × ℝ)
+a b : ℝ × ℝ
+⊢ (a + b).2 - (a + b).1 = ((-a.1, -a.1 + a.2) + (-b.1, -b.1 + b.2)).2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:192:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+L_negF_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := (ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+L_G_F : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.prodComm ℝ ℝ ℝ
+L_F_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.refl ℝ (ℝ × ℝ)
+L_negF_diff : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (-q.1, q.2 - q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (-q.1, q.2 - q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+a b : ℝ × ℝ
+⊢ (a + b).2 - (a + b).1 = ((a.2, a.2 - a.1) + (b.2, b.2 - b.1)).2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:201:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+L_negF_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := (ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+L_G_F : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.prodComm ℝ ℝ ℝ
+L_F_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.refl ℝ (ℝ × ℝ)
+L_negF_diff : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (-q.1, q.2 - q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (-q.1, q.2 - q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+L_G_diff : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (q.2, q.2 - q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (q.1 - q.2, q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+a b : ℝ × ℝ
+⊢ (a + b).2 + (a + b).1 = ((a.1, a.2 + a.1) + (b.1, b.2 + b.1)).2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:210:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+L_negF_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := (ContinuousLinearEquiv.neg ℝ).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+L_G_F : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.prodComm ℝ ℝ ℝ
+L_F_G : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ := ContinuousLinearEquiv.refl ℝ (ℝ × ℝ)
+L_negF_diff : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (-q.1, q.2 - q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (-q.1, q.2 - q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+L_G_diff : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (q.2, q.2 - q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (q.1 - q.2, q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+L_F_sum : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
+  { toFun := fun q => (q.1, q.2 + q.1), map_add' := ⋯, map_smul' := ⋯, invFun := fun q => (q.1, q.2 - q.1),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+a b : ℝ × ℝ
+⊢ (a + b).2 + (a + b).1 = ((a.2, a.2 + a.1) + (b.2, b.2 + b.1)).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:266:10: error: Type mismatch: After simplification, term
+  HasMFDerivAt.mfderiv
+    (HasMFDerivAt.sub (hasMFDerivAt_const 1 ↑a)
+      (MDifferentiableAt.hasMFDerivAt
+        (ContMDiffAt.mdifferentiableAt (C.germ.smooth ↑a)
+          (of_eq_true
+            (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1))
+              not_false_eq_true)))))
+ has type
+  mfderiv% ((fun x => 1) - C.germ.height) ↑a = 0 - mfderiv% C.germ.height ↑a
+but is expected to have type
+  (d% fun y => 1 - C.germ.height y) ↑a = -d% C.germ.height ↑a
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberFaceChartsR2.lean:332:80: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+
+exit=1 killed=None peak_rss_kb=4948224 secs=16 run=062-H2NChamberFaceChartsR2

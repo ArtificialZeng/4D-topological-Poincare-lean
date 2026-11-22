@@ -1,0 +1,181 @@
+@Poincare4D.H2N.slabTriadR2_collarData_exists : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ) (j : Poincare4D.H2J.SlabRole),
+  ∃ C,
+    Set.EqOn C.germ.height (Poincare4D.H2K.slabHeight O i j)
+        (Poincare4D.H2N.slabTriadOf (Poincare4D.H2N.designedFitR2 O) i j).carrier ∧
+      ∃ s ∈ interior (Poincare4D.H2N.slabTriadOf (Poincare4D.H2N.designedFitR2 O) i j).carrier,
+        C.germ.height s = 1 / 2 ∧ s ∉ C.bands.side
+@Poincare4D.H2N.ySlabMarksR2_collarData_exists : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ),
+  ∃ C,
+    ∃ s ∈ interior (Poincare4D.H2N.ySlabMarksOf (Poincare4D.H2N.designedFitR2 O) i).carrier,
+      C.germ.height s = 1 / 2 ∧ s ∉ C.bands.side
+@Poincare4D.H2N.qSlabMarksR2_collarData_exists : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ),
+  ∃ C,
+    ∃ s ∈ interior (Poincare4D.H2N.qSlabMarksOf (Poincare4D.H2N.designedFitR2 O) i).carrier,
+      C.germ.height s = 1 / 2 ∧ s ∉ C.bands.side
+@Poincare4D.H2N.jointMarkSupplyR2OfChambers : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              (O : Poincare4D.H2F.AnchoredOutput seed) →
+                (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U) →
+                  ((i : ℕ) →
+                      Poincare4D.H2N.ComponentCollarData
+                        (Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i)
+                          (Poincare4D.H2K.ySpec O i).rawMarking)) →
+                    ((i : ℕ) →
+                        Poincare4D.H2N.ComponentCollarData
+                          (Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i)
+                            (Poincare4D.H2K.qSpec O i).rawMarking)) →
+                      Poincare4D.H2K.JointMarkSupply (Poincare4D.H2N.jointLayoutR2 O B X)
+@Poincare4D.H2N.a3_on_jointR2_of_chambers : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U),
+  (∀ (i : ℕ),
+      Nonempty
+        (Poincare4D.H2N.ComponentCollarData
+          (Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i) (Poincare4D.H2K.ySpec O i).rawMarking))) →
+    (∀ (i : ℕ),
+        Nonempty
+          (Poincare4D.H2N.ComponentCollarData
+            (Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i) (Poincare4D.H2K.qSpec O i).rawMarking))) →
+      ∃ A,
+        Poincare4D.H2F.A3Target (Poincare4D.H2N.jointLayoutR2 O B X) (Poincare4D.H2K.jointYInputFrom A)
+            (Poincare4D.H2K.jointQInputFrom A) ∧
+          (∀ (i : ℕ),
+              Nonempty
+                  (Poincare4D.B2S.StandaloneR3b.AdmissibleInputR3 (Poincare4D.H2K.jointYInputFrom A i).boundaryData) ∧
+                (A.Y i).seed ∈
+                  interior ((Poincare4D.H2N.jointLayoutR2 O B X).Yplus i).carrier \
+                    closure (Poincare4D.H2K.jointYInputFrom A i).boundaryData.N) ∧
+            ∀ (i : ℕ),
+              Nonempty
+                  (Poincare4D.B2S.StandaloneR3b.AdmissibleInputR3 (Poincare4D.H2K.jointQInputFrom A i).boundaryData) ∧
+                (A.Q i).seed ∈
+                  interior ((Poincare4D.H2N.jointLayoutR2 O B X).Qplus i).carrier \
+                    closure (Poincare4D.H2K.jointQInputFrom A i).boundaryData.N
+@Poincare4D.H2N.yChamber_piece : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ), Nonempty (Poincare4D.H2F.CorneredPiece (Poincare4D.H2N.yChamber O i).carrier)
+@Poincare4D.H2N.qChamber_piece : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ), Nonempty (Poincare4D.H2F.CorneredPiece (Poincare4D.H2N.qChamber O i).carrier)
+@Poincare4D.H2N.qChamber_zero_bevel_nonempty : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (O : Poincare4D.H2F.AnchoredOutput seed),
+  let j := (false, Poincare4D.H2J.CutRole.middle);
+  have J := Poincare4D.H2K.chosenBox O 0 j ⋯;
+  (∃ x ∈ (Poincare4D.H2N.qChamber O 0).side ∩ (Poincare4D.H2N.qChamber O 0).lower,
+      x ∈ J.localBox.region ∧ (J.depths.cut x, Poincare4D.H2K.ridgeDepth O 0 j.1 x) = (0, J.radius)) ∧
+    (∃ x ∈ (Poincare4D.H2N.qChamber O 0).side ∩ (Poincare4D.H2N.qChamber O 0).upper,
+        x ∈ J.localBox.region ∧ (J.depths.cut x, Poincare4D.H2K.ridgeDepth O 0 j.1 x) = (J.radius, 0)) ∧
+      ∃
+        x ∈
+          (Poincare4D.H2N.qChamber O 0).side \
+            ((Poincare4D.H2N.qChamber O 0).lower ∪ (Poincare4D.H2N.qChamber O 0).upper),
+        x ∈ J.localBox.region ∧
+          Poincare4D.H2K.bevelHeightSum false (J.depths.cut x, Poincare4D.H2K.ridgeDepth O 0 j.1 x) = J.radius ∧
+            Poincare4D.H2K.bevelHeight false (J.depths.cut x, Poincare4D.H2K.ridgeDepth O 0 j.1 x) = 1 / 2
+@Poincare4D.H2N.collaredFace_of_flow : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {S C F : Set ↑(Poincare4D.Section10Skeleton.W U)} →
+              (DS : (x : ↑S) → Poincare4D.H2F.ShellLocalChart C x) →
+                F ⊆ S →
+                  F.Nonempty →
+                    ((a : ↑F) → Poincare4D.H2N.FaceLocalChart F a) →
+                      {ρ : ↑(Poincare4D.Section10Skeleton.W U) → ℝ} →
+                        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) ρ →
+                          {V : Poincare4D.H2J.NativeField U} →
+                            (Ψ : Poincare4D.H2J.NativeFlowFamily V) →
+                              {ε : ℝ} →
+                                0 < ε →
+                                  {Ucol : Set ↑(Poincare4D.Section10Skeleton.W U)} →
+                                    IsOpen Ucol →
+                                      F ⊆ Ucol →
+                                        ContMDiffOn
+                                            ((modelWithCornersSelf ℝ ℝ).prod
+                                              Poincare4D.NativeComparisonTransport.nativeModel)
+                                            Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) Ψ.flow
+                                            (Set.Ioo (-ε) ε ×ˢ Ucol) →
+                                          (∀ x ∈ S ∩ Ucol, 0 ≤ ρ x) →
+                                            (∀ x ∈ S ∩ Ucol, ρ x < ε) →
+                                              (∀ x ∈ S ∩ Ucol, x ∈ F ↔ ρ x = 0) →
+                                                (∀ x ∈ S ∩ Ucol, Ψ.flow (-ρ x, x) ∈ F) →
+                                                  (∀ a ∈ F,
+                                                      ∀ t ∈ Set.Ico 0 ε,
+                                                        Ψ.flow (t, a) ∈ S ∩ Ucol ∧ ρ (Ψ.flow (t, a)) = t) →
+                                                    Poincare4D.CompactTriadInterface.CollaredFace ↑S {x | ↑x ∈ F}
+@Poincare4D.H2N.yChamber_flowData : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ), Nonempty (Poincare4D.H2N.ChamberFlowData O i (Poincare4D.H2K.ySpec O i) ⋯)
+@Poincare4D.H2N.qChamber_flowData : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ), Nonempty (Poincare4D.H2N.ChamberFlowData O i (Poincare4D.H2K.qSpec O i) ⋯)
+@Poincare4D.H2N.chamber_faceCharts : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ) (S : Poincare4D.H2K.ChamberSpec O i) (hnU : 0 < Poincare4D.H2J.cutIndex O i S.upperCut)
+  (C : Poincare4D.H2N.ChamberFlowData O i S hnU),
+  Poincare4D.H2K.sameMark O i (S.lowerEnd, S.upperCut) = false →
+    (0 < Poincare4D.H2J.cutIndex O i S.lowerCut → Poincare4D.H2K.sameMark O i (!S.lowerEnd, S.lowerCut) = false) →
+      (∀ y ∈ Poincare4D.H2K.chosenClearance O i (S.lowerEnd, S.upperCut),
+          y ∈ S.carrier ↔
+            0 ≤ Poincare4D.H2K.ridgeDepth O i S.lowerEnd y ∧
+              (Poincare4D.H2K.chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0) →
+        (∀ (hnL : 0 < Poincare4D.H2J.cutIndex O i S.lowerCut),
+            ∀ y ∈ Poincare4D.H2K.chosenClearance O i (!S.lowerEnd, S.lowerCut),
+              y ∈ S.carrier ↔
+                0 ≤ Poincare4D.H2K.ridgeDepth O i (!S.lowerEnd) y ∧
+                  0 ≤ (Poincare4D.H2K.chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y) →
+          have M := Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i) S.rawMarking;
+          (∀ (a : ↑M.lower), Nonempty (Poincare4D.H2N.FaceLocalChart M.lower a)) ∧
+            (∀ (a : ↑M.upper), Nonempty (Poincare4D.H2N.FaceLocalChart M.upper a)) ∧
+              ∀ (a : ↑M.side), Nonempty (Poincare4D.H2N.FaceLocalChart M.side a)
+@Poincare4D.H2N.chamber_side_nonempty : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (i : ℕ) (S : Poincare4D.H2K.ChamberSpec O i),
+  0 < Poincare4D.H2J.cutIndex O i S.upperCut →
+    (Poincare4D.H2K.markImage (Poincare4D.H2K.rawMotionAt O i) S.rawMarking).side.Nonempty
+'Poincare4D.H2N.slabTriadR2_collarData_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.a3_on_jointR2_of_chambers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.qChamber_zero_bevel_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.collaredFace_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.yChamber_flowData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.qChamber_flowData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.chamber_faceCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.chamber_side_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 killed=None peak_rss_kb=4813424 secs=20 run=065-AuditAllT5

@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/collar_band/dev/probe/B2CBandCutoffGermR3.lean:27:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.B2S.band_cutoff_constant_on_flow`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/collar_band/dev/probe/B2CBandCutoffGermR3.lean:70:4: error: Type mismatch
+  ContinuousAt.preimage_mem_nhds hcont
+    (ContinuousAt.preimage_mem_nhds (Continuous.continuousAt (ContMDiff.continuous (↑S).smooth)) ?m.697)
+has type
+  C.flow.flow t ⁻¹' (↑S).f ⁻¹' ?m.696 ∈ 𝓝 x
+but is expected to have type
+  ∀ᶠ (y : ↑(CappedCylinder ↑U)) in 𝓝 x, (↑S).f (C.flow.flow t y) ∈ Ioo C.a C.b
+
+exit=1 killed=None peak_rss_kb=4659248 secs=43 run=010-B2CBandCutoffGermR3

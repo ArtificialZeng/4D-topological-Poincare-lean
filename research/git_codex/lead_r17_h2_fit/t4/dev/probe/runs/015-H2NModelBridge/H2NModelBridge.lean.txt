@@ -1,0 +1,192 @@
+import H2NWallChartsR2
+import A3RProtectedBands
+import H2JNativeFlow
+import H2KJointFrontier
+import H2KJointSeeds
+
+/-! T4(b), layer 1: bridge between `nativeModel` and `fiveModel` for vector
+fields, derivatives, and integral curves; smooth cutoff functions on `W U`;
+and frontier/resident/seed ports on `jointLayoutR2`. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.H2N
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open H2F H2L H2J A2X NativeComparisonTransport H2K ProperMorseHandleCharts
+open DifferentialGeometry.Topology
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} {seed : OriginalRealization U}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+local instance instIsManifoldFiveModel : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ (W U)
+  infer_instance
+
+/-- Transport a `nativeModel` vector field on `W U` to `fiveModel` via `fiveCoordinates`. -/
+def toFiveField (V : NativeField U) (x : W U) : TangentSpace fiveModel x :=
+  fiveCoordinates (V x)
+
+theorem contMDiff_native_to_five {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {f : M → W U}
+    (hf : ContMDiff I nativeModel ∞ f) : ContMDiff I fiveModel ∞ f :=
+  (contMDiff_id_transContinuousLinearEquiv (I := nativeModel) (e := fiveCoordinates)).comp hf
+
+theorem contMDiff_five_to_native {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {f : W U → M}
+    (hf : ContMDiff nativeModel I ∞ f) : ContMDiff fiveModel I ∞ f :=
+  hf.comp (contMDiff_id_transContinuousLinearEquiv_symm (I := nativeModel) (e := fiveCoordinates))
+
+theorem mfderiv_toFiveField {f : ℝ → W U} {t : ℝ} {x : W U}
+    (hf : MDifferentiableAt 𝓘(ℝ) nativeModel f t) :
+    mfderiv 𝓘(ℝ) fiveModel f t 1 = fiveCoordinates (mfderiv 𝓘(ℝ) nativeModel f t 1) := by
+  have hid : HasMFDerivAt nativeModel fiveModel (id : W U → W U) (f t)
+      fiveCoordinates.toContinuousLinearMap :=
+    hasMFDerivAt_id_transContinuousLinearEquiv (I := nativeModel) (e := fiveCoordinates) (f t)
+  have hcomp := hid.comp t hf.hasMFDerivAt
+  exact congrArg (fun L : ℝ →L[ℝ] (Fin 5 → ℝ) => L 1) hcomp.mfderiv
+
+theorem dfV_toFiveField {f : W U → ℝ} (hf : ContMDiff nativeModel 𝓘(ℝ) ∞ f)
+    (V : NativeField U) (x : W U) :
+    dfV fiveModel f (toFiveField V) x = mvfderiv nativeModel f x (V x) := by
+  have hid : HasMFDerivAt fiveModel nativeModel (id : W U → W U) x
+      fiveCoordinates.symm.toContinuousLinearMap :=
+    hasMFDerivAt_id_transContinuousLinearEquiv_symm (I := nativeModel) (e := fiveCoordinates) x
+  have hcomp := ((hf x).mdifferentiableAt (by simp)).hasMFDerivAt.comp x hid
+  change (mfderiv fiveModel 𝓘(ℝ) f x) (fiveCoordinates (V x)) = (mfderiv nativeModel 𝓘(ℝ) f x) (V x)
+  rw [hcomp.mfderiv]
+  simp [ContinuousLinearMap.comp_apply]
+
+theorem toFiveField_smooth (V : NativeField U)
+    (hV : ContMDiff nativeModel nativeModel.tangent ∞
+      (fun x => (⟨x,V x⟩ : TangentBundle nativeModel (W U)))) :
+    ContMDiff fiveModel (fiveModel.prod 𝓘(ℝ,Fin 5 → ℝ)) ∞
+      (fun x => (⟨x,toFiveField V x⟩ : TangentBundle fiveModel (W U))) := by
+  intro x
+  have hx := hV x
+  rw [contMDiffAt_section] at hx ⊢
+  have hbase := contMDiff_id_transContinuousLinearEquiv_symm (I := nativeModel) (e := fiveCoordinates) x
+  have h1 : ContMDiffAt fiveModel 𝓘(ℝ,ShellE) ∞
+      (fun y => tangentCoordChange nativeModel x y x (V y)) x := hx.comp x hbase
+  have h2 := fiveCoordinates.contDiff.contMDiff.contMDiffAt.comp x h1
+  apply h2.congr_of_eventuallyEq
+  filter_upwards [(isOpen_extChartAt_source (I := nativeModel) x).mem_nhds
+    (mem_extChartAt_source x)] with y hy
+  simp only [Function.comp_apply,toFiveField,tangentCoordChange]
+  have htr : fderivWithin ℝ
+      (extChartAt fiveModel x ∘ (extChartAt fiveModel y).symm) (range fiveModel)
+      (extChartAt fiveModel y y) (fiveCoordinates (V y)) =
+      fiveCoordinates (fderivWithin ℝ
+        (extChartAt nativeModel x ∘ (extChartAt nativeModel y).symm) (range nativeModel)
+        (extChartAt nativeModel y y) (V y)) := by
+    let e := fiveCoordinates
+    have hcomp : (extChartAt fiveModel x ∘ (extChartAt fiveModel y).symm) =
+        e ∘ (extChartAt nativeModel x ∘ (extChartAt nativeModel y).symm) ∘ e.symm := rfl
+    have hrange : range fiveModel = e.symm ⁻¹' range nativeModel := by
+      ext z; simp [fiveModel,ModelWithCorners.transContinuousLinearEquiv]
+    have hd : DifferentiableWithinAt ℝ
+        (extChartAt nativeModel x ∘ (extChartAt nativeModel y).symm) (range nativeModel)
+        (extChartAt nativeModel y y) :=
+      ((contDiffOn_of_contMDiffOn_modelSpace nativeModel
+        (contMDiffOn_extChartAt_symm y |>.trans ...)))
+    sorry
+  exact htr
+
+theorem integralCurveOn_toFiveField {γ : ℝ → W U} {V : NativeField U} {s : Set ℝ}
+    (hγ : IsMIntegralCurveOn (I := nativeModel) γ V s) :
+    IsMIntegralCurveOn (I := fiveModel) γ (toFiveField V) s := by
+  intro t ht
+  have h1 := hγ t ht
+  have hid : HasMFDerivAt nativeModel fiveModel (id : W U → W U) (γ t)
+      fiveCoordinates.toContinuousLinearMap :=
+    hasMFDerivAt_id_transContinuousLinearEquiv (I := nativeModel) (e := fiveCoordinates) (γ t)
+  have hcomp := hid.comp_hasMFDerivWithinAt t h1
+  refine hcomp.congr_mfderiv ?_
+  ext r
+  simp [ContinuousLinearMap.comp_apply,ContinuousLinearMap.smulRight_apply,toFiveField]
+
+/-- Smooth cutoff function on `W U`: 1 on closed `KA`, 0 on disjoint closed `KB`, values in `[0, 1]`. -/
+theorem smooth_cutoff_on_W (seed : OriginalRealization U) {KA KB : Set (W U)}
+    (hKA : IsClosed KA) (hKB : IsClosed KB) (hd : Disjoint KA KB) :
+    ∃ φ : W U → ℝ, ContMDiff nativeModel 𝓘(ℝ) ∞ φ ∧
+      (∀ x, φ x ∈ Icc (0:ℝ) 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ (∀ x ∈ KB, φ x = 0) := by
+  classical
+  let : SigmaCompactSpace (W U) := SigmaCompactSpace_iff_exists_compact_covering.mpr
+    ⟨seed.original_exhaustion,seed.original_exhaustion.isCompact,seed.original_exhaustion.iUnion_eq'⟩
+  let T (x : W U) : Set ℝ := if x ∈ KA then {1} else if x ∈ KB then {0} else Icc 0 1
+  have hconv (x : W U) : Convex ℝ (T x) := by
+    by_cases ha : x ∈ KA
+    · simp [T,ha]
+    · by_cases hb : x ∈ KB
+      · simp [T,ha,hb]
+      · simp [T,ha,hb,convex_Icc]
+  have hloc (x : W U) : ∃ V ∈ 𝓝 x, ∃ g : W U → ℝ,
+      ContMDiffOn nativeModel 𝓘(ℝ) ∞ g V ∧ ∀ y ∈ V, g y ∈ T y := by
+    by_cases ha : x ∈ KA
+    · refine ⟨KBᶜ,hKB.isOpen_compl.mem_nhds (fun hb => disjoint_left.1 hd ha hb),
+        fun _ => 1,contMDiffOn_const,fun y hy => ?_⟩
+      change y ∉ KB at hy
+      by_cases hya : y ∈ KA <;> simp [T,hya,hy]
+    · refine ⟨KAᶜ,hKA.isOpen_compl.mem_nhds ha,fun _ => 0,contMDiffOn_const,fun y hy => ?_⟩
+      change y ∉ KA at hy
+      by_cases hyb : y ∈ KB <;> simp [T,hy,hyb]
+  obtain ⟨φ,hφ⟩ := exists_contMDiffMap_forall_mem_convex_of_local nativeModel hconv hloc
+  refine ⟨φ,φ.contMDiff,fun x => ?_,fun x hx => ?_,fun x hx => ?_⟩
+  · have h := hφ x
+    by_cases ha : x ∈ KA
+    · rw [show φ x = 1 by simpa [T,ha] using h]; norm_num
+    · by_cases hb : x ∈ KB
+      · rw [show φ x = 0 by simpa [T,ha,hb] using h]; norm_num
+      · simpa [T,ha,hb] using h
+  · simpa [T,hx] using hφ x
+  · have hna : x ∉ KA := fun ha => disjoint_left.1 hd ha hx
+    simpa [T,hna,hx] using hφ x
+
+/-- Port of `frontier_slab_marked` to any fit family. -/
+theorem frontier_slab_markedOf {O : AnchoredOutput seed} (D : FitFamily O) (i : ℕ) (j : SlabRole) :
+    frontier (slabTriadOf D i j).carrier ⊆ (slabTriadOf D i j).boundary := by
+  intro x hx
+  obtain ⟨⟨p,a⟩,⟨hp,ha⟩,rfl⟩ := (slabTriadOf D i j).compact.isClosed.frontier_subset hx
+  rw [(slabTriadOf D i j).boundary_eq]
+  by_cases h₀ : a = collarZero
+  · exact Or.inl (Or.inl ⟨(p,a),⟨hp,h₀⟩,rfl⟩)
+  by_cases h₁ : a = shortDepth O i
+  · exact Or.inr ⟨(p,a),⟨hp,h₁⟩,rfl⟩
+  by_cases hpi : p ∈ interior (baseOf D i j)
+  · exfalso; apply hx.2
+    let S := interior (baseOf D i j) ×ˢ Ioo collarZero (shortDepth O i)
+    have ho : IsOpen ((boundaryCollar U).map '' S) :=
+      collar_open_image_shallow (isOpen_interior.prod isOpen_Ioo) (fun z hz => by
+        have h : (z.2:ℝ) < (shortDepth O i:ℝ) := hz.2.2
+        change (z.2:ℝ) < 2*squeezeScale O i at h
+        linarith [squeezeScale_le O i])
+    exact (interior_maximal (image_mono (fun _ h => ⟨interior_subset h.1,Ioo_subset_Icc_self h.2⟩)) ho)
+      ⟨(p,a),⟨hpi,lt_of_le_of_ne ha.1 (Ne.symm h₀),lt_of_le_of_ne ha.2 h₁⟩,rfl⟩
+  · exact Or.inl (Or.inr ⟨(p,a),⟨⟨subset_closure hp,hpi⟩,ha⟩,rfl⟩)
+
+/-- Frontier coverage on `jointLayoutR2`. -/
+theorem joint_frontier_markedR2 (O : AnchoredOutput seed) (B X : ℕ → RelTriad U) (i : ℕ) :
+    frontier ((jointLayoutR2 O B X).Yplus i).carrier ⊆ ((jointLayoutR2 O B X).Yplus i).boundary ∧
+      frontier ((jointLayoutR2 O B X).Qplus i).carrier ⊆ ((jointLayoutR2 O B X).Qplus i).boundary := by
+  let D := designedFitR2 O
+  have himg (T : RelTriad U) (hT : frontier T.carrier ⊆ T.boundary) :
+      frontier (markImage (rawMotionAt O i) T).carrier ⊆ (markImage (rawMotionAt O i) T).boundary := by
+    let M := rawMotionAt O i
+    have hop : IsOpenMap M.finish := rawMotionAt_open O i 1
+    intro x hx
+    obtain ⟨y,hy,rfl⟩ := (markImage M T).compact.isClosed.frontier_subset hx
+    refine mem_image_of_mem _ (hT ⟨subset_closure hy,fun hi => hx.2 ?_⟩)
+    exact (interior_maximal (image_mono interior_subset) (hop _ isOpen_interior)) (mem_image_of_mem _ hi)
+  exact ⟨union_frontier_marked _ (himg _ (yRaw_frontier_marked O i))
+      (union_frontier_marked _ (frontier_slab_markedOf D i .yAway) (frontier_slab_markedOf D i .yToward)),
+    union_frontier_marked _ (himg _ (qRaw_frontier_marked O i))
+      (union_frontier_marked _ (frontier_slab_markedOf D i .qAway) (frontier_slab_markedOf D i .qToward))⟩
+
+end Poincare4D.H2N

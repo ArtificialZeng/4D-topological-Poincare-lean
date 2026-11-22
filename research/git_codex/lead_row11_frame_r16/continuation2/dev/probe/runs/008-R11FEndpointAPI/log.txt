@@ -1,0 +1,37 @@
+OpenPartialHomeomorph.mk.{u_5, u_6} {X : Type u_5} {Y : Type u_6} [TopologicalSpace X] [TopologicalSpace Y]
+  (toPartialHomeomorph : PartialHomeomorph X Y) (open_source : IsOpen toPartialHomeomorph.source)
+  (open_target : IsOpen toPartialHomeomorph.target) : OpenPartialHomeomorph X Y
+PartialEquiv.mk.{u_5, u_6} {α : Type u_5} {β : Type u_6} (toFun : α → β) (invFun : β → α) (source : Set α)
+  (target : Set β) (map_source' : ∀ ⦃x : α⦄, x ∈ source → toFun x ∈ target)
+  (map_target' : ∀ ⦃x : β⦄, x ∈ target → invFun x ∈ source) (left_inv' : ∀ ⦃x : α⦄, x ∈ source → invFun (toFun x) = x)
+  (right_inv' : ∀ ⦃x : β⦄, x ∈ target → toFun (invFun x) = x) : PartialEquiv α β
+PartialEquiv.source.{u_5, u_6} {α : Type u_5} {β : Type u_6} (self : PartialEquiv α β) : Set α
+OpenPartialHomeomorph.trans.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  OpenPartialHomeomorph X Z
+OpenPartialHomeomorph.trans_source.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) :
+  (e.trans e').source = e.source ∩ ↑e ⁻¹' e'.source
+OpenPartialHomeomorph.trans_apply.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (e : OpenPartialHomeomorph X Y) (e' : OpenPartialHomeomorph Y Z) {x : X} :
+  ↑(e.trans e') x = ↑e' (↑e x)
+Homeomorph.piFinTwo.{u} (X : Fin 2 → Type u) [(i : Fin 2) → TopologicalSpace (X i)] : ((i : Fin 2) → X i) ≃ₜ X 0 × X 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation2/dev/probe/R11FEndpointAPI.lean:9:7: error(lean.unknownIdentifier): Unknown constant `WithLp.homeomorph`
+WithLp.toLp.{u_1} (p : ENNReal) {V : Type u_1} (ofLp : V) : WithLp p V
+PiLp.continuous_toLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous (WithLp.toLp p)
+PiLp.continuous_ofLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous WithLp.ofLp
+PiLp.continuous_apply.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)]
+  (i : ι) : Continuous fun f => f.ofLp i
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+Real.sqrt_sq_eq_abs (x : ℝ) : √(x ^ 2) = |x|
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+Real.sqrt_pos.mpr : 0 < ?m.1 → 0 < √?m.1
+Real.sqrt_nonneg (x : ℝ) : 0 ≤ √x
+Poincare4D.ActualAdaptedWhitneyMove.standard_A_iff (y : Poincare4D.ActualAdaptedWhitneyMove.Standard) :
+  y ∈ Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2 ↔ y 1 = 0 ∧ y 3 = 0
+Poincare4D.ActualAdaptedWhitneyMove.standard_B_iff (y : Poincare4D.ActualAdaptedWhitneyMove.Standard) :
+  y ∈ Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2 ↔ y 0 ^ 2 + y 1 ^ 2 = 1 ∧ y 2 = 0
+
+exit=1 killed=None peak_rss_kb=4843520 secs=12 run=008-R11FEndpointAPI

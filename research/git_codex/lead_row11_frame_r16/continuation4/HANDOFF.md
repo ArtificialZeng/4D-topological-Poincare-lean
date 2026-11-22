@@ -1,0 +1,33 @@
+# Row 11 continuation 4
+
+The statement, actual adapter, three trap checks and reference windows passed the first 30-minute checkpoint at 01:42:34 UTC. The full transverse reference output passed at 01:47:13. The canonical R3 assembly passed at 01:53:41, the H4 fit module at 01:58:28, and the combined active R3 assembly at 02:05:17. See the UTC record in [PROGRESS.md](PROGRESS.md).
+
+## T1. Post-B belts
+
+`R11FStatementsR3` freezes `BeltDataR3`, `FinalPairingR3`, `H5OutputR3` and `h5TargetAt_of_leaves_R3`. `R11FActualR3` fixes the actual (W U), original flow and literal moves. The B incidence law is disjointness of (M_i D) and (A). Its equivalent pullback reads disjointness of (D) and (M_i^{-1}A), which is the plus source. This uses the full combined Casson and Whitney endpoint (M_i), including at chunk zero. The minus uses the forward endpoint of its own chunk (i+1). These are the two coordinate views of the same asymmetric incidence law. The final X comparison keeps the literal forward moved complex at the common level.
+
+`BeltWindowsR3.belts` eliminates the starting obstacle by `plusSource_clear` and constructs the arrival time as the unique signed-height zero. The three exact adaptations `no_forward_trapped_plus_R3`, `no_backward_trapped_plus_R3` and `no_odd_connecting_trapped_plus_R3` rule out the respective traps at the moved source when that actual window is supplied. The reference output is NON-VACUOUS by `Reference.active_reference_h5OutputR3`. There are two raw connecting intersections and the moved source differs from the raw sphere. `Reference.retained_crossing_at_window_end` reads the partner transverse crossing at the common level. The operation ends at that level. `ClearingBand.no_earlier_section_hit` proves the signed score is negative before its zero. The actual zero-to-level read is a separate field of the comparison window.
+
+**Open arrival producer.** `Reference.endpoint_clearance_without_arrival` proves that the setwise endpoint field alone leaves transverse flow drift undetermined. The open actual condition is `∀ i c, PlusExitBand (canonicalR3World C) moves.b.side i c`. The precise input is a finite signed original-flow comparison with regular trace, signed-height bracket and the zero-section read for the actual (M^2_i). `R11FActualBracket` reduces the window to `SignedRegularBracket`. Its `band` theorem derives signed strict monotonicity from the H3 flow's addition and strict height laws, in both time directions. The signed original-domain segment and terminal bracket remain actual geometry inputs. The older `DirectFlowR3.plus` and `OneMoveActionR3.plus_transport` are core-to-complex transports. Their domains and targets give no signed bracket on the full R3 plus sphere. The model establishes consistency of the shared belt contract. Anchored canonical existence is still open.
+
+## T2. Canonical assembly
+
+`canonical_active_h5_of_relative_products_R3` preserves `actualActiveReturns` and the existing common chart choice. Its rooms, extensions, windows, embeddings and `FinalPairingR3` live on that same choice. `CanonicalH5OutputR3.toH5Output` exports the actual R3 belts. `CanonicalH5OutputR3.final_delta` transfers the literal X delta and the exact transverse germ. Anchored inputs remain OPEN.
+
+## T3. H4 framing
+
+`returned_seam_probe_native` identifies the actual seam sample with the H4 target frame extension, via the literal full marking identity. `H4BoundaryPhaseReads Pk Ho` uses the exact two families of prescribed charts of `Ho : R10F.H4R4.H4Output Pk.toR3`. At each positive-radius site, read the original seam at angle (z) and the prescribed outer Whitney ray at (2z) in the same complex normal chart. `H4WhitneyFramingLeaf Pk Ho M` requires `gaugeWinding hr K.outerGauge - gaugeWinding hr K.seamGauge = 0` on each measured return. It is equivalent pointwise to annular extension of the measured unit phase.
+
+`canonicalB_fit_of_h4_framing` and `canonicalX_fit_of_h4_framing` prove both actual fits conditional on this leaf and `CalibratedAtlasInput`. That predicate supplies exact compatible local geometry implementing the prescribed phase on full compact fibers. The outer ray is fixed before asking for its winding. `reference_calibrated_framing_nonempty` verifies the comparison on the existing framed reference disk with its whole returned product. The actual measured rim and seam tube, the H4 proof of zero defect, and the atlas geometry remain OPEN. `canonical_active_h5_of_h4_framing_R3` reuses the same chart family and the R3 assembly.
+
+`RelativePhaseRead.calibratedProduct_of_defect_zero` constructs a closed embedding on the full compact annulus times a normal disk, by fiberwise rotation of the measured phase. Its additional domain requirement is `FullAnnularTube K`. The exact patch requirement is agreement with that product by `chartReadsCalibration_iff_exact_product`. `reference_annular_product_nonempty` supplies a concrete full-radius witness. The older `nativeWhitneyTwistNormalFrameTarget_holds` uses `CorrectedOriginalWhitneyData` on `lowerTwistActualDisk … : ℂ → X` over `complexLens`. Row 11 uses the literal returned chart and glued disk. A comparison to that older disk and framing is absent from the canonical input.
+
+`Poincare4D.R11F.measured_twist_nonzero` in module `R11FTwistedPerimeter` tests the missing datum on a full-radius local model. It preserves the closed center disk and fixed compact return, reads both sheets on one open outer collar, and proves exact perimeter contacts. Its outer prescription turns once relative to the fixed seam, so the measured extension condition fails. This is a local independence test for the winding hypothesis.
+
+## T4. Master migration
+
+[LEAVES_ROW11.md](LEAVES_ROW11.md) gives each live hypothesis and its status. [FOR_MASTER.md](FOR_MASTER.md) lists the replacements. [NONVACUITY.md](NONVACUITY.md) distinguishes reference inhabitants, impossible post-move trap branches and the actual inputs that are unproduced. The direction and cap-finger decisions stand. There is no new lead decision required for switching the interface. The first unresolved geometric tasks are the signed actual flow bracket and the H4 relative Whitney framing with exact local atlas compatibility.
+
+## Verification
+
+All 19 source modules have an official exit-zero receipt. Their source, snapshot, environment, log and object digests match. Both statement freezes verify. The throwing `R11FAudit4` and `R11FAudit4Twist` gates passed with `Quot.sound`, `Classical.choice` and `propext` as the only closure axioms. See [CHANGES_BELTS_R3.md](CHANGES_BELTS_R3.md) for the frozen belt comparison and exact T1 timing.

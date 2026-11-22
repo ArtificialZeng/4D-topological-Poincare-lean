@@ -1,0 +1,91 @@
+import E1ARestrict
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.H2F
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open NativeComparisonTransport
+open CompactTriadInterface (Corner5 triadModel)
+open DifferentialGeometry.Topology DifferentialGeometry.Manifold.RegularLevel
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+theorem e1a_mem_boundary_iff_normal_zero (x : W U) :
+    x ∈ cylinderBoundary U ↔ (extChartAt nativeModel x x).2 0 = 0 := by
+  rw [cylinderBoundary, bottomFace, topFace, ← CappedBoundary.boundary_eq_ends (E := Euclidean4)]
+  change nativeModel.IsBoundaryPoint x ↔ _
+  rw [ModelWithCorners.isBoundaryPoint_iff]
+  have he : range (nativeModel : ModelWithCorners ℝ ShellE _) =
+      (univ : Set Euclidean4) ×ˢ range (𝓡∂ 1) :=
+    (range_prodMap _ _).symm
+  rw [he, frontier_prod_eq, closure_univ, frontier_univ, empty_prod, empty_union,
+    frontier_range_modelWithCornersEuclideanHalfSpace]
+  simp only [mem_prod, mem_univ, true_and, mem_setOf_eq, eq_comm]
+
+theorem e1a_open_before_extChart {x : W U} {D : Set (W U)} (hD : D ∈ 𝓝 x) :
+    ∃ V : Opens ShellE, extChartAt nativeModel x x ∈ V ∧
+      ∀ z ∈ (V : Set ShellE) ∩ range nativeModel,
+        z ∈ (extChartAt nativeModel x).target ∧ (extChartAt nativeModel x).symm z ∈ D := by
+  have hc := continuousWithinAt_extChartAt_symm_range (I := nativeModel) x
+  have hi := (extChartAt nativeModel x).left_inv (mem_extChartAt_source x)
+  have hpre : (extChartAt nativeModel x).symm ⁻¹' D ∈
+      𝓝[range nativeModel] (extChartAt nativeModel x x) := by
+    apply hc
+    rwa [hi]
+  have hm := inter_mem (extChartAt_target_mem_nhdsWithin (I := nativeModel) x) hpre
+  obtain ⟨V, hV, hsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hm
+  obtain ⟨V', hV'V, ho, hx⟩ := mem_nhds_iff.mp hV
+  exact ⟨⟨V',ho⟩, hx, fun z hz => hsub ⟨hV'V hz.1,hz.2⟩⟩
+
+/-- A Euclidean change of native coordinates restricts to a genuine chart
+on the shell if its normal sign recovers the native halfspace and its
+other sign recovers exactly the shell. -/
+def shellLocalChartOfNative {S C : Set (W U)} (x : S)
+    (Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞)
+    (hx : extChartAt nativeModel x.val x.val ∈ Φ.source)
+    (hsrc : Φ.source ∩ range nativeModel ⊆ (extChartAt nativeModel x.val).target)
+    (hdepth : ∀ z ∈ Φ.source, z ∈ range nativeModel ↔ 0 ≤ (Φ z).2 0)
+    (hcut : ∀ z ∈ Φ.source ∩ range nativeModel,
+      (extChartAt nativeModel x.val).symm z ∈ S ↔ 0 ≤ (Φ z).1 0)
+    (hC : (((Φ (extChartAt nativeModel x.val x.val)).1 0 = 0) ∧
+      (Φ (extChartAt nativeModel x.val x.val)).2 0 = 0) ↔ x.val ∈ C) :
+    ShellLocalChart C x := by
+  let ie := extChartAt nativeModel x.val
+  let e := ie.trans Φ.toOpenPartialHomeomorph.toPartialHomeomorph
+  have hs : e.source = ie.source ∩ ie ⁻¹' Φ.source := rfl
+  have ht : e.target = Φ.target ∩ Φ.symm ⁻¹' ie.target := rfl
+  have hopen : IsOpen e.source := by
+    rw [hs]
+    exact continuousOn_extChartAt.isOpen_inter_preimage (isOpen_extChartAt_source _) Φ.open_source
+  have hix : x.val ∈ ie.source := mem_extChartAt_source x.val
+  refine shellLocalChartOfRestriction x e ⟨e.source,hopen⟩ ⟨Φ.target,Φ.open_target⟩ rfl
+    ⟨hix,hx⟩ ?_ ?_ ?_ ?_ hC
+  · intro w hw
+    have hir : ie w ∈ range nativeModel := extChartAt_target_subset_range (ie.map_source hw.1)
+    have heq := hcut (ie w) ⟨hw.2,hir⟩
+    rw [ie.left_inv hw.1] at heq
+    rw [mem_triad_range]
+    exact heq.trans (iff_and_self.mpr (fun _ => (hdepth _ hw.2).1 hir))
+  · ext z
+    constructor
+    · exact fun hz => ⟨hz.1.1,hz.2⟩
+    · intro hz
+      have hh : Φ.symm z ∈ Φ.source := Φ.map_target hz.1
+      have hd : 0 ≤ (Φ (Φ.symm z)).2 0 := by
+        rw [Φ.right_inv hz.1]
+        exact (mem_triad_range z).1 hz.2 |>.2
+      exact ⟨⟨hz.1,hsrc ⟨hh,(hdepth _ hh).2 hd⟩⟩,hz.2⟩
+  · exact Φ.contMDiffOn.comp (contMDiffOn_extChartAt.mono inter_subset_left) (fun _ hz => hz.2)
+  · exact (contMDiffOn_extChartAt_symm x.val).comp (Φ.symm.contMDiffOn.mono inter_subset_left)
+      (fun _ hz => hz.2)
+
+end Poincare4D.H2F

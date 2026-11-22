@@ -1,0 +1,12 @@
+import I4XFinal
+import I4XCoreBoundary
+
+open Poincare4D.H1.Handle.I4X
+#check i4GeometryWR21_of_leaves
+#check i4GeometryWR21_of_remaining_leaves
+#print axioms i4GeometryWR21_of_leaves
+#print axioms i4GeometryWR21_of_remaining_leaves
+#print axioms collarExcisionLeaf_holds
+#print axioms controlledTracePushLeaf_holds
+#print axioms controlledSurgeryExcisionLeaf_holds
+#print axioms subtractCoreMap_preimage_minusBoundary

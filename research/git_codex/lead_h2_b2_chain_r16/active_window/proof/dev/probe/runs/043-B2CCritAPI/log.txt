@@ -1,0 +1,458 @@
+@[reducible] def Poincare4D.B2S.NativePair.strip : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 :
+        @ChartedSpace.{0, 0} Poincare4D.Euclidean4
+          (@PiLp.topologicalSpace.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+            @UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          P inst] →
+      [inst_2 :
+          @IsManifold.{0, 0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+            Poincare4D.Euclidean4
+            (@PiLp.normedAddCommGroup.{0, 0}
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+              fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real.normedAddCommGroup)
+            (@PiLp.normedSpace.{0, 0, 0}
+              (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                    (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                  PiLp.innerProductSpace._proof_1))
+              Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+              fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (@NontriviallyNormedField.toNormedField.{0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+              (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+              @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+            Poincare4D.Euclidean4
+            (@UniformSpace.toTopologicalSpace.{0} Poincare4D.Euclidean4
+              (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.Euclidean4
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Poincare4D.Euclidean4
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Poincare4D.Euclidean4
+                    (@PiLp.normedAddCommGroup.{0, 0}
+                      (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                          (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                          PiLp.innerProductSpace._proof_1))
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                      (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                      fact_one_le_two_ennreal
+                      (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                      Real.normedAddCommGroup)))))
+            (@modelWithCornersSelf.{0, 0} Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Poincare4D.Euclidean4
+              (@PiLp.normedAddCommGroup.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real.normedAddCommGroup)
+              (@PiLp.normedSpace.{0, 0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                  @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+            (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) P inst inst_1] →
+        {U : @TopologicalSpace.Opens.{0} P inst} →
+          {Z : @Poincare4D.Section10Skeleton.RelTriad P inst U} →
+            {D : @Poincare4D.B2S.BoundaryData P inst inst_1 inst_2 U Z} →
+              {S : @Poincare4D.B2S.MorseState P inst inst_1 inst_2 U Z D} →
+                (self : @Poincare4D.B2S.NativePair P inst inst_1 inst_2 U Z D S) →
+                  @DifferentialGeometry.Topology.GradientLikeStrip.{0, 0}
+                    (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+                    (ModelProd.{0, 0} Poincare4D.Euclidean4
+                      (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))
+                    (@instTopologicalSpaceModelProd.{0, 0} Poincare4D.Euclidean4
+                      (@PiLp.topologicalSpace.{0, 0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                        @UniformSpace.toTopologicalSpace.{0} Real
+                          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                      (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+                      (@instTopologicalSpaceEuclideanHalfSpace
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.Section10Skeleton.W P inst U))
+                    (@instTopologicalSpaceSubtype.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (fun (x : Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)) =>
+                        @Membership.mem.{0, 0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                          (Set.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+                          (@Set.instMembership.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+                          (@Poincare4D.Section10Skeleton.W P inst U) x)
+                      (@instTopologicalSpaceProd.{0, 0} P (@Set.Elem.{0} Real unitInterval) inst
+                        (@instTopologicalSpaceSubtype.{0} Real
+                          (fun (x : Real) =>
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real) unitInterval x)
+                          (@UniformSpace.toTopologicalSpace.{0} Real
+                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))))
+                    (@Poincare4D.CappedBoundary.cappedChartedSpace.{0, 0} Poincare4D.Euclidean4
+                      (@PiLp.normedAddCommGroup.{0, 0}
+                        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                            PiLp.innerProductSpace._proof_1))
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                        fact_one_le_two_ennreal
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                        Real.normedAddCommGroup)
+                      P inst inst_1 U)
+                    Poincare4D.ProperMorseHandleCharts.fiveModel
+                    (@_private.B2SData.0.Poincare4D.B2S.fiveIsManifold P inst inst_1 inst_2 U)
+                    (@Poincare4D.B2S.MorseState.f P inst inst_1 inst_2 U Z D S)
+                    (@Poincare4D.B2S.NativePair.a P inst inst_1 inst_2 U Z D S self)
+                    (@Poincare4D.B2S.NativePair.b P inst inst_1 inst_2 U Z D S self)
+                    (@Insert.insert.{0, 0}
+                      (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                        (@Poincare4D.Section10Skeleton.W P inst U))
+                      (Finset.{0}
+                        (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                          (@Poincare4D.Section10Skeleton.W P inst U)))
+                      (@Finset.instInsert.{0}
+                        (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                          (@Poincare4D.Section10Skeleton.W P inst U))
+                        fun
+                          (a b :
+                            @Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                              (@Poincare4D.Section10Skeleton.W P inst U)) =>
+                        @Subtype.instDecidableEq.{1} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                          (@Membership.mem.{0, 0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                            (Set.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+                            (@Set.instMembership.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+                            (@Poincare4D.Section10Skeleton.W P inst U))
+                          (fun (a b : Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)) =>
+                            @instDecidableEqProd.{0, 0} P (@Set.Elem.{0} Real unitInterval)
+                              (fun (a b : P) => Classical.propDecidable (@Eq.{1} P a b))
+                              (fun (a b : @Set.Elem.{0} Real unitInterval) =>
+                                @Subtype.instDecidableEq.{1} Real
+                                  (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                    unitInterval)
+                                  Real.decidableEq a b)
+                              a b)
+                          a b)
+                      (@Poincare4D.B2S.NativePair.p P inst inst_1 inst_2 U Z D S self)
+                      (@Singleton.singleton.{0, 0}
+                        (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                          (@Poincare4D.Section10Skeleton.W P inst U))
+                        (Finset.{0}
+                          (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                            (@Poincare4D.Section10Skeleton.W P inst U)))
+                        (@Finset.instSingleton.{0}
+                          (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                            (@Poincare4D.Section10Skeleton.W P inst U)))
+                        (@Poincare4D.B2S.NativePair.q P inst inst_1 inst_2 U Z D S self))) :=
+fun (P : Type) [TopologicalSpace.{0} P]
+    [@ChartedSpace.{0, 0} Poincare4D.Euclidean4
+        (@PiLp.topologicalSpace.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        P inst]
+    [@IsManifold.{0, 0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+        Poincare4D.Euclidean4
+        (@PiLp.normedAddCommGroup.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real) fact_one_le_two_ennreal
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real.normedAddCommGroup)
+        (@PiLp.normedSpace.{0, 0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real) fact_one_le_two_ennreal
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        Poincare4D.Euclidean4
+        (@UniformSpace.toTopologicalSpace.{0} Poincare4D.Euclidean4
+          (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.Euclidean4
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Poincare4D.Euclidean4
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Poincare4D.Euclidean4
+                (@PiLp.normedAddCommGroup.{0, 0}
+                  (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                      (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                        (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                      PiLp.innerProductSpace._proof_1))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+                  fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+                  Real.normedAddCommGroup)))))
+        (@modelWithCornersSelf.{0, 0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Poincare4D.Euclidean4
+          (@PiLp.normedAddCommGroup.{0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+            fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real.normedAddCommGroup)
+          (@PiLp.normedSpace.{0, 0, 0}
+            (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+              (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                  (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                PiLp.innerProductSpace._proof_1))
+            Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real)
+            fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (@NontriviallyNormedField.toNormedField.{0} Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+            (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+              @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+            @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+        (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) P inst inst_1]
+    (U : @TopologicalSpace.Opens.{0} P inst) (Z : @Poincare4D.Section10Skeleton.RelTriad P inst U)
+    (D : @Poincare4D.B2S.BoundaryData P inst inst_1 inst_2 U Z)
+    (S : @Poincare4D.B2S.MorseState P inst inst_1 inst_2 U Z D)
+    (self : @Poincare4D.B2S.NativePair P inst inst_1 inst_2 U Z D S) =>
+  self.10
+def Poincare4D.B2S.B2CProductBornStateR3b.critPair : (B : Poincare4D.B2S.B2CProductBornStateR3b) →
+  Finset.{0}
+    (@Set.Elem.{0}
+      (Prod.{0, 0}
+        (@Set.Elem.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+          Poincare4D.Sphere4)
+        (@Set.Elem.{0} Real unitInterval))
+      Poincare4D.B2S.ProductNativeR3b) :=
+fun (B : Poincare4D.B2S.B2CProductBornStateR3b) =>
+  @Insert.insert.{0, 0}
+    (@Set.Elem.{0}
+      (Prod.{0, 0}
+        (@Set.Elem.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+          Poincare4D.Sphere4)
+        (@Set.Elem.{0} Real unitInterval))
+      Poincare4D.B2S.ProductNativeR3b)
+    (Finset.{0}
+      (@Set.Elem.{0}
+        (Prod.{0, 0}
+          (@Set.Elem.{0}
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+            Poincare4D.Sphere4)
+          (@Set.Elem.{0} Real unitInterval))
+        Poincare4D.B2S.ProductNativeR3b))
+    (@Finset.instInsert.{0}
+      (@Set.Elem.{0}
+        (Prod.{0, 0}
+          (@Set.Elem.{0}
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+            Poincare4D.Sphere4)
+          (@Set.Elem.{0} Real unitInterval))
+        Poincare4D.B2S.ProductNativeR3b)
+      fun
+        (a b :
+          @Set.Elem.{0}
+            (Prod.{0, 0}
+              (@Set.Elem.{0}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                Poincare4D.Sphere4)
+              (@Set.Elem.{0} Real unitInterval))
+            Poincare4D.B2S.ProductNativeR3b) =>
+      @Subtype.instDecidableEq.{1}
+        (Prod.{0, 0}
+          (@Set.Elem.{0}
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+            Poincare4D.Sphere4)
+          (@Set.Elem.{0} Real unitInterval))
+        (@Membership.mem.{0, 0}
+          (Prod.{0, 0}
+            (@Set.Elem.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+              Poincare4D.Sphere4)
+            (@Set.Elem.{0} Real unitInterval))
+          (Set.{0}
+            (Prod.{0, 0}
+              (@Set.Elem.{0}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                Poincare4D.Sphere4)
+              (@Set.Elem.{0} Real unitInterval)))
+          (@Set.instMembership.{0}
+            (Prod.{0, 0}
+              (@Set.Elem.{0}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                Poincare4D.Sphere4)
+              (@Set.Elem.{0} Real unitInterval)))
+          Poincare4D.B2S.ProductNativeR3b)
+        (fun
+            (a b :
+              Prod.{0, 0}
+                (@Set.Elem.{0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                  Poincare4D.Sphere4)
+                (@Set.Elem.{0} Real unitInterval)) =>
+          @instDecidableEqProd.{0, 0}
+            (@Set.Elem.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+              Poincare4D.Sphere4)
+            (@Set.Elem.{0} Real unitInterval)
+            (fun
+                (a b :
+                  @Set.Elem.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                    Poincare4D.Sphere4) =>
+              @Subtype.instDecidableEq.{1}
+                (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                (@Membership.mem.{0, 0}
+                  (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                  (Set.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))))
+                  (@Set.instMembership.{0}
+                    (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))))
+                  Poincare4D.Sphere4)
+                (fun
+                    (a b :
+                      EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))) =>
+                  @WithLp.instDecidableEq.{0}
+                    (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                      (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                        (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                          (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                        PiLp.innerProductSpace._proof_1))
+                    ((i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) →
+                      (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) => Real) i)
+                    (fun
+                        (a b :
+                          (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) →
+                            (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) => Real) i) =>
+                      @Fintype.decidablePiFintype.{0, 0}
+                        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+                        (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) => Real)
+                        (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) =>
+                          Real.decidableEq)
+                        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) a b)
+                    a b)
+                a b)
+            (fun (a b : @Set.Elem.{0} Real unitInterval) =>
+              @Subtype.instDecidableEq.{1} Real
+                (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real) unitInterval)
+                Real.decidableEq a b)
+            a b)
+        a b)
+    (Poincare4D.B2S.B2CProductBornStateR3b.p B)
+    (@Singleton.singleton.{0, 0}
+      (@Set.Elem.{0}
+        (Prod.{0, 0}
+          (@Set.Elem.{0}
+            (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+            Poincare4D.Sphere4)
+          (@Set.Elem.{0} Real unitInterval))
+        Poincare4D.B2S.ProductNativeR3b)
+      (Finset.{0}
+        (@Set.Elem.{0}
+          (Prod.{0, 0}
+            (@Set.Elem.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+              Poincare4D.Sphere4)
+            (@Set.Elem.{0} Real unitInterval))
+          Poincare4D.B2S.ProductNativeR3b))
+      (@Finset.instSingleton.{0}
+        (@Set.Elem.{0}
+          (Prod.{0, 0}
+            (@Set.Elem.{0}
+              (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+              Poincare4D.Sphere4)
+            (@Set.Elem.{0} Real unitInterval))
+          Poincare4D.B2S.ProductNativeR3b))
+      (Poincare4D.B2S.B2CProductBornStateR3b.q B))
+
+exit=0 killed=None peak_rss_kb=4556864 secs=10 run=043-B2CCritAPI

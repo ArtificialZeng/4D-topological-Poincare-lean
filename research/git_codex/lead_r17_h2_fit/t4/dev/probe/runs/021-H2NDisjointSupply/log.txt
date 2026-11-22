@@ -1,0 +1,135 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:73:64: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+S T : Set ↑(W U)
+hS : IsCompact S
+hT : IsCompact T
+hd : Disjoint S T
+pS : CorneredPiece S
+pT : CorneredPiece T
+this✝³ : ChartedSpace Corner5 ↑S := pS.charts
+this✝² : ChartedSpace Corner5 ↑T := pT.charts
+this✝¹ : IsManifold triadModel ∞ ↑S
+this✝ : IsManifold triadModel ∞ ↑T
+e : ↑S ⊕ ↑T ≃ₜ ↑(S ∪ T) := unionHomeo hS hT hd
+this : ChartedSpace Corner5 ↑(S ∪ T) := carrierCharts e
+hM : IsManifold triadModel ∞ ↑(S ∪ T)
+hD : (↑S ⊕ ↑T) ≃ₘ⟮triadModel, triadModel⟯ ↑(S ∪ T) := carrierDiffeomorph triadModel e
+hval : Subtype.val = Sum.elim Subtype.val Subtype.val ∘ ⇑hD.symm
+hinc : ContMDiff triadModel nativeModel ∞ Subtype.val
+x : ↑(S ∪ T)
+u v : TangentSpace triadModel x
+huv : (mfderiv% Subtype.val x) u = (mfderiv% Subtype.val x) v
+h1 : mfderiv% Subtype.val x = mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x
+h2 : (mfderiv% Subtype.val x) u = (mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x) u
+h3 : (mfderiv% Subtype.val x) v = (mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x) v
+a : ↑S
+hz : hD.symm x = Sum.inl a
+⊢ ¬?m.986 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:82:64: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+S T : Set ↑(W U)
+hS : IsCompact S
+hT : IsCompact T
+hd : Disjoint S T
+pS : CorneredPiece S
+pT : CorneredPiece T
+this✝³ : ChartedSpace Corner5 ↑S := pS.charts
+this✝² : ChartedSpace Corner5 ↑T := pT.charts
+this✝¹ : IsManifold triadModel ∞ ↑S
+this✝ : IsManifold triadModel ∞ ↑T
+e : ↑S ⊕ ↑T ≃ₜ ↑(S ∪ T) := unionHomeo hS hT hd
+this : ChartedSpace Corner5 ↑(S ∪ T) := carrierCharts e
+hM : IsManifold triadModel ∞ ↑(S ∪ T)
+hD : (↑S ⊕ ↑T) ≃ₘ⟮triadModel, triadModel⟯ ↑(S ∪ T) := carrierDiffeomorph triadModel e
+hval : Subtype.val = Sum.elim Subtype.val Subtype.val ∘ ⇑hD.symm
+hinc : ContMDiff triadModel nativeModel ∞ Subtype.val
+x : ↑(S ∪ T)
+u v : TangentSpace triadModel x
+huv : (mfderiv% Subtype.val x) u = (mfderiv% Subtype.val x) v
+h1 : mfderiv% Subtype.val x = mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x
+h2 : (mfderiv% Subtype.val x) u = (mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x) u
+h3 : (mfderiv% Subtype.val x) v = (mfderiv% (Sum.elim Subtype.val Subtype.val) (hD.symm x) ∘SL mfderiv% ⇑hD.symm x) v
+b : ↑T
+hz : hD.symm x = Sum.inr b
+⊢ ¬?m.1130 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:143:42: error: Application type mismatch: The argument
+  ContinuousOn.continuousAt (OpenPartialHomeomorph.continuousOn_symm e₁) (IsOpen.mem_nhds e₁.open_target hb)
+has type
+  ContinuousAt ↑e₁.symm (b, c)
+but is expected to have type
+  ContinuousAt (Prod.map Sum.inl id) ?m.934
+in the application
+  ContinuousAt.comp (Continuous.continuousAt continuous_inl)
+    (ContinuousOn.continuousAt (OpenPartialHomeomorph.continuousOn_symm e₁) (IsOpen.mem_nhds e₁.open_target hb))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:145:42: error: Application type mismatch: The argument
+  ContinuousOn.continuousAt (OpenPartialHomeomorph.continuousOn_symm e₂) (IsOpen.mem_nhds e₂.open_target hb')
+has type
+  ContinuousAt ↑e₂.symm (b', c)
+but is expected to have type
+  ContinuousAt (Prod.map Sum.inr id) ?m.1006
+in the application
+  ContinuousAt.comp (Continuous.continuousAt continuous_inr)
+    (ContinuousOn.continuousAt (OpenPartialHomeomorph.continuousOn_symm e₂) (IsOpen.mem_nhds e₂.open_target hb'))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:240:10: error: Application type mismatch: The argument
+  ContMDiffAt.comp s
+    (ContMDiffWithinAt.contMDiffAt (cS.inverse_smooth (a, s) ha) (IsOpen.mem_nhds cS.collar.open_target ha)) ?m.2426
+has type
+  ContMDiffAt ?m.2399 triadModel ∞ (↑cS.collar.symm ∘ Prod.mk a) s
+but is expected to have type
+  ContMDiffAt triadModel triadModel ∞ (fun p => ↑cS.collar.symm (pr p)) (Sum.inl a, s)
+in the application
+  ContMDiffAt.comp (Sum.inl a, s) (ContMDiff.contMDiffAt ContMDiff.inl)
+    (ContMDiffAt.comp s
+      (ContMDiffWithinAt.contMDiffAt (cS.inverse_smooth (a, s) ha) (IsOpen.mem_nhds cS.collar.open_target ha)) ?m.2426)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:253:10: error: Application type mismatch: The argument
+  ContMDiffAt.comp s
+    (ContMDiffWithinAt.contMDiffAt (cT.inverse_smooth (b, s) hb) (IsOpen.mem_nhds cT.collar.open_target hb)) ?m.2788
+has type
+  ContMDiffAt ?m.2761 triadModel ∞ (↑cT.collar.symm ∘ Prod.mk b) s
+but is expected to have type
+  ContMDiffAt triadModel triadModel ∞ (fun p => ↑cT.collar.symm (pr p)) (Sum.inr b, s)
+in the application
+  ContMDiffAt.comp (Sum.inr b, s) (ContMDiff.contMDiffAt ContMDiff.inr)
+    (ContMDiffAt.comp s
+      (ContMDiffWithinAt.contMDiffAt (cT.inverse_smooth (b, s) hb) (IsOpen.mem_nhds cT.collar.open_target hb)) ?m.2788)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:264:69: error: Ambiguous term
+  collarZero
+Possible interpretations:
+  CompactTriadInterface.collarZero : EuclideanHalfSpace 1
+  
+  A2X.collarZero : ↑WidthTwo
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:264:66: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (↑{x | ↑x ∈ FS ∪ FT} × ↑WidthTwo) (Set (↑{x | ↑x ∈ FS ∪ FT} × EuclideanHalfSpace 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:267:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:291:21: error: Application type mismatch: The argument
+  cS.face_iff a ha
+has type
+  a ∈ {x | ↑x ∈ FS} ↔ (↑(↑cS.collar a).2).ofLp 0 = 0
+but is expected to have type
+  a ∈ {y | ↑y ∈ FS} ↔ (↑(↑col (e (Sum.inl a))).2).ofLp 0 = 0
+in the application
+  Iff.trans h1 (cS.face_iff a ha)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointSupply.lean:299:21: error: Application type mismatch: The argument
+  cT.face_iff b hb
+has type
+  b ∈ {x | ↑x ∈ FT} ↔ (↑(↑cT.collar b).2).ofLp 0 = 0
+but is expected to have type
+  b ∈ {y | ↑y ∈ FT} ↔ (↑(↑col (e (Sum.inr b))).2).ofLp 0 = 0
+in the application
+  Iff.trans h1 (cT.face_iff b hb)
+
+exit=1 killed=None peak_rss_kb=4897104 secs=26 run=021-H2NDisjointSupply

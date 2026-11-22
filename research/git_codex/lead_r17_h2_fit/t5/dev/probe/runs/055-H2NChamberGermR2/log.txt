@@ -1,0 +1,3890 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:35:18: error(lean.unknownIdentifier): Unknown identifier `toFiveField`
+
+Note: It is not possible to treat `toFiveField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:141:50: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:162:4: error: 'change' tactic failed, pattern
+  (mfderiv% (chosenBox O i j hn).depths.cut y) v =
+    (((mfderiv% fun w => ((chosenBox O i j hn).depths.cut w, ridgeDepth O i j.1 w)) y) v).1
+is not definitionally equal to target
+  (mfderiv% (Prod.fst ∘ fun x => ((chosenBox O i j hn).depths.cut x, ridgeDepth O i j.1 x)) y) v =
+    (mfderiv% Prod.fst ((chosenBox O i j hn).depths.cut y, ridgeDepth O i j.1 y) ∘SL
+        (mfderiv% fun x => ((chosenBox O i j hn).depths.cut x, ridgeDepth O i j.1 x)) y)
+      v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:203:89: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:204:86: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:228:28: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:272:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:274:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:282:111: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+x : ↑(W U)
+hx : x ∈ K1_lock
+⊢ ridgeDepth O i j1.1 x * (ridgeDepth O i j1.1 x - B1.depths.cut x)⁻¹ =
+    if True then ridgeDepth O i j1.1 x * (ridgeDepth O i j1.1 x - B1.depths.cut x)⁻¹
+    else B1.depths.cut x * (ridgeDepth O i j1.1 x + B1.depths.cut x)⁻¹
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:290:110: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:287:136: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hnL : 0 < cutIndex O i S.lowerCut
+x : ↑(W U)
+hx : x ∈ K2_lock
+hd2e : d2L x = (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x
+⊢ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x *
+      ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x + ridgeDepth O i (!S.lowerEnd) x)⁻¹ =
+    if false = true then
+      ridgeDepth O i (!S.lowerEnd) x *
+        (-(chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x + ridgeDepth O i (!S.lowerEnd) x)⁻¹
+    else
+      (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x *
+        ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x + ridgeDepth O i (!S.lowerEnd) x)⁻¹
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:324:93: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h✝ : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h✝
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h✝ x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h✝ x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h✝ x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h✝ x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h✝ x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h✝ x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h✝ ↑x = ↑(M.side_chart x).2
+x : ↑(W U)
+hx : x ∈ M.lower \ M.side
+hxM : x ∈ M.carrier
+hpos : 0 < ρL x + ρU x
+hρL0 : ρL x = 0
+hreg : (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+y : ↑(W U)
+hyK : y ∈ interior KM
+hyP : y ∈ Upos
+hyC : y ∈ M.carrier ↔ 0 ≤ ρL y
+h0 : 0 ≤ ρL y ∧ 0 ≤ ρL y + ρU y ∨ ρL y ≤ 0 ∧ ρL y + ρU y ≤ 0
+h : ρL y ≤ 0 ∧ ρL y + ρU y ≤ 0
+a✝ : ρL y < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:331:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 • ?m
+in the target expression
+  ↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((ρL / (ρL + ρU)) x) (h x)) ∘SL
+      ((1 / (ρL + ρU) x) • mfderiv% ρL x - 0 • mfderiv% (ρL + ρU) x) =
+    (0 + ρU x)⁻¹ • d% ρL x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+x : ↑(W U)
+hx : x ∈ M.lower \ M.side
+hxM : x ∈ M.carrier
+hpos : 0 < ρL x + ρU x
+hρL0 : ρL x = 0
+hreg : (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+heq : h =ᶠ[𝓝 x] fun w => ρL w / (ρL w + ρU w)
+hdiv :
+  HasMFDerivAt% h x
+    (↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((ρL / (ρL + ρU)) x) (h x)) ∘SL
+      ((1 / (ρL + ρU) x) • mfderiv% ρL x - (ρL x / (ρL + ρU) x ^ 2) • mfderiv% (ρL + ρU) x))
+⊢ ↑(tangentSpaceCast 𝓘(ℝ, ℝ) ((ρL / (ρL + ρU)) x) (h x)) ∘SL
+      ((1 / (ρL + ρU) x) • mfderiv% ρL x - 0 • mfderiv% (ρL + ρU) x) =
+    (0 + ρU x)⁻¹ • d% ρL x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% ρL x
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (ρL x))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (ρL x)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (ρL x)).toAddCommMonoid
+      (instModuleTangentSpace nativeModel x) (instModuleTangentSpace 𝓘(ℝ, ℝ) (ρL x))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Field.toSemifield.toAddCommMonoid (instModuleTangentSpace nativeModel x) (NormedAlgebra.toNormedSpace ℝ).toModule
+  in the application
+    (1 / (ρL + ρU) x) • mfderiv% ρL x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:346:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h w
+in the target expression
+  w ∈ {x | (fun x => h x = (fun w => 1 - ρU w / (ρL w + ρU w)) x) x}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+x : ↑(W U)
+hx : x ∈ M.upper \ M.side
+hxM : x ∈ M.carrier
+hpos : 0 < ρL x + ρU x
+hρU0 : ρU x = 0
+hreg : (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+w : ↑(W U)
+x✝ : w ∈ interior KM ∩ Upos
+hwK : w ∈ interior KM
+hwP : w ∈ Upos
+⊢ w ∈ {x | (fun x => h x = (fun w => 1 - ρU w / (ρL w + ρU w)) x) x}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:352:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 • ?m
+in the target expression
+  ↑(tangentSpaceCast 𝓘(ℝ, ℝ) (((fun x => 1) - ρU / (ρL + ρU)) x) (h x)) ∘SL
+      (0 - ((1 / (ρL + ρU) x) • mfderiv% ρU x - 0 • mfderiv% (ρL + ρU) x)) =
+    -(ρL x + 0)⁻¹ • d% ρU x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+x : ↑(W U)
+hx : x ∈ M.upper \ M.side
+hxM : x ∈ M.carrier
+hpos : 0 < ρL x + ρU x
+hρU0 : ρU x = 0
+hreg : (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+heq : h =ᶠ[𝓝 x] fun w => 1 - ρU w / (ρL w + ρU w)
+hdiv :
+  HasMFDerivAt% (ρU / (ρL + ρU)) x ((1 / (ρL + ρU) x) • mfderiv% ρU x - (ρU x / (ρL + ρU) x ^ 2) • mfderiv% (ρL + ρU) x)
+hsub :
+  HasMFDerivAt% h x
+    (↑(tangentSpaceCast 𝓘(ℝ, ℝ) (((fun x => 1) - ρU / (ρL + ρU)) x) (h x)) ∘SL
+      (0 - ((1 / (ρL + ρU) x) • mfderiv% ρU x - (ρU x / (ρL + ρU) x ^ 2) • mfderiv% (ρL + ρU) x)))
+⊢ ↑(tangentSpaceCast 𝓘(ℝ, ℝ) (((fun x => 1) - ρU / (ρL + ρU)) x) (h x)) ∘SL
+      (0 - ((1 / (ρL + ρU) x) • mfderiv% ρU x - 0 • mfderiv% (ρL + ρU) x)) =
+    -(ρL x + 0)⁻¹ • d% ρU x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    0
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) 1)
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) 1) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) 1).toAddCommMonoid
+      (instModuleTangentSpace nativeModel x) (instModuleTangentSpace 𝓘(ℝ, ℝ) 1)
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel x) (instTopologicalSpaceTangentSpace nativeModel x)
+      (instAddCommGroupTangentSpace nativeModel x).toAddCommMonoid ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Real.normedAddCommGroup.toAddCommMonoid (instModuleTangentSpace nativeModel x)
+      RCLike.toInnerProductSpaceReal.toModule
+  in the application
+    HSub.hSub 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:361:52: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+x : ↑(W U)
+hx : x ∈ interior K1_lock
+hbox : x ∈ B1.localBox.region
+hpos : 0 < ridgeDepth O i j1.1 x + -B1.depths.cut x
+a✝ : (if True then ridgeDepth O i j1.1 x - B1.depths.cut x else ridgeDepth O i j1.1 x + B1.depths.cut x) = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:375:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:379:72: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:380:69: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+x : ↑(W U)
+hx : x ∈ interior K2_lock
+hnL : 0 < cutIndex O i S.lowerCut
+B2 : ActualRidgeBox O i (!S.lowerEnd, S.lowerCut) (chosenClearance O i (!S.lowerEnd, S.lowerCut)) :=
+  chosenBox O i (!S.lowerEnd, S.lowerCut) hnL
+hbox : x ∈ B2.localBox.region
+hpos : 0 < B2.depths.cut x + ridgeDepth O i (!S.lowerEnd) x
+hd2e : d2L x = B2.depths.cut x
+a✝ :
+  (if false = true then ridgeDepth O i (!S.lowerEnd) x - B2.depths.cut x
+    else ridgeDepth O i (!S.lowerEnd) x + B2.depths.cut x) =
+    0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:383:78: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:386:28: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:505:88: error(lean.unknownIdentifier): Unknown identifier `toFiveField`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:520:40: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h1 : x ∈ (rawMotionAt O i).finish '' S.lowBand.mark.side
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K1_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+s : ℝ
+hs : s ∈ Icc (min 0 t) (max 0 t)
+⊢ -|t| ≤ s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:521:43: error: Application type mismatch: The argument
+  le_max_left 0 t
+has type
+  0 ≤ max 0 t
+but is expected to have type
+  max ?m.11844 ?m.11845 ≤ ?m.11846
+in the application
+  max_le_iff.mp (le_max_left 0 t)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:529:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ρL y
+in the target expression
+  y ∈ Upos
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h1 : x ∈ (rawMotionAt O i).finish '' S.lowBand.mark.side
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K1_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+hstay_Icc : ∀ s ∈ Icc (min 0 t) (max 0 t), Φ.flow (s, x) ∈ K1_lock2
+hsum_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ fun w => ridgeDepth O i j1.1 w - B1.depths.cut w
+y : ↑(W U)
+hy : y ∈ K1_lock2
+hbox : y ∈ B1.localBox.region
+hpos : y ∈ Upos
+⊢ bevelHeightSum true (B1.depths.cut y, ridgeDepth O i j1.1 y) ≠ 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:540:90: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h1 : x ∈ (rawMotionAt O i).finish '' S.lowBand.mark.side
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K1_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+hstay_Icc : ∀ s ∈ Icc (min 0 t) (max 0 t), Φ.flow (s, x) ∈ K1_lock2
+hsum_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ fun w => ridgeDepth O i j1.1 w - B1.depths.cut w
+hsum_d : ∀ y ∈ K1_lock2, ((d% fun w => ridgeDepth O i j1.1 w - B1.depths.cut w) y) (Vnat y) = 0
+h0in : 0 ∈ Icc (min 0 t) (max 0 t)
+htin : t ∈ Icc (min 0 t) (max 0 t)
+hsum_t :
+  ridgeDepth O i j1.1 (Φ.flow (t, x)) - B1.depths.cut (Φ.flow (t, x)) = ridgeDepth O i j1.1 x - B1.depths.cut x + 0 * t
+hh_t : h (Φ.flow (t, x)) = h x + -1 * t
+hbox_t : Φ.flow (t, x) ∈ B1.localBox.region
+hsum_x : ridgeDepth O i j1.1 x - B1.depths.cut x = B1.radius
+hsum_eq : ridgeDepth O i j1.1 (Φ.flow (t, x)) - B1.depths.cut (Φ.flow (t, x)) = B1.radius
+⊢ (if true = true then ridgeDepth O i j1.1 (Φ.flow (t, x)) / B1.radius
+    else B1.depths.cut (Φ.flow (t, x)) / (ridgeDepth O i j1.1 (Φ.flow (t, x)) + B1.depths.cut (Φ.flow (t, x)))) =
+    ridgeDepth O i j1.1 (Φ.flow (t, x)) / B1.radius
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:560:45: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h2 : x ∈ (rawMotionAt O i).finish '' S.highBand.mark.side
+hnL : 0 < cutIndex O i S.lowerCut
+B2 : ActualRidgeBox O i (!S.lowerEnd, S.lowerCut) (chosenClearance O i (!S.lowerEnd, S.lowerCut)) :=
+  chosenBox O i (!S.lowerEnd, S.lowerCut) hnL
+hhf :
+  let j := (!S.lowerEnd, S.lowerCut);
+  have B := chosenBox O i j hnL;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ 0 ≤ B.depths.cut x ∧ B.radius ≤ ridgeDepth O i j.1 x + B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x + B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight false (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K2_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+s : ℝ
+hs : s ∈ Icc (min 0 t) (max 0 t)
+a✝ : s < -|t|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:561:17: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h2 : x ∈ (rawMotionAt O i).finish '' S.highBand.mark.side
+hnL : 0 < cutIndex O i S.lowerCut
+B2 : ActualRidgeBox O i (!S.lowerEnd, S.lowerCut) (chosenClearance O i (!S.lowerEnd, S.lowerCut)) :=
+  chosenBox O i (!S.lowerEnd, S.lowerCut) hnL
+hhf :
+  let j := (!S.lowerEnd, S.lowerCut);
+  have B := chosenBox O i j hnL;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ 0 ≤ B.depths.cut x ∧ B.radius ≤ ridgeDepth O i j.1 x + B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x + B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight false (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K2_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+s : ℝ
+hs : s ∈ Icc (min 0 t) (max 0 t)
+a✝ : |t| < s
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:565:102: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:569:29: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:572:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ρL y
+in the target expression
+  y ∈ Upos
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h2 : x ∈ (rawMotionAt O i).finish '' S.highBand.mark.side
+hnL : 0 < cutIndex O i S.lowerCut
+B2 : ActualRidgeBox O i (!S.lowerEnd, S.lowerCut) (chosenClearance O i (!S.lowerEnd, S.lowerCut)) :=
+  chosenBox O i (!S.lowerEnd, S.lowerCut) hnL
+hhf :
+  let j := (!S.lowerEnd, S.lowerCut);
+  have B := chosenBox O i j hnL;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ 0 ≤ B.depths.cut x ∧ B.radius ≤ ridgeDepth O i j.1 x + B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x + B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight false (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K2_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+hstay_Icc : ∀ s ∈ Icc (min 0 t) (max 0 t), Φ.flow (s, x) ∈ K2_lock2
+hsum_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ fun w => ridgeDepth O i (!S.lowerEnd) w + B2.depths.cut w
+y : ↑(W U)
+hy : y ∈ K2_lock2
+hV2e : V2 y = bevelVertField B2 false y
+hbox : y ∈ B2.localBox.region
+hpos : y ∈ Upos
+⊢ bevelHeightSum false (B2.depths.cut y, ridgeDepth O i (!S.lowerEnd) y) ≠ 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:583:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:586:86: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+h01 : h x ∈ Ioo 0 1
+hcont_c : Continuous[_, instTopologicalSpaceSubtype] fun t => Φ.flow (t, x)
+h2 : x ∈ (rawMotionAt O i).finish '' S.highBand.mark.side
+hnL : 0 < cutIndex O i S.lowerCut
+B2 : ActualRidgeBox O i (!S.lowerEnd, S.lowerCut) (chosenClearance O i (!S.lowerEnd, S.lowerCut)) :=
+  chosenBox O i (!S.lowerEnd, S.lowerCut) hnL
+hhf :
+  let j := (!S.lowerEnd, S.lowerCut);
+  have B := chosenBox O i j hnL;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ 0 ≤ B.depths.cut x ∧ B.radius ≤ ridgeDepth O i j.1 x + B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x + B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight false (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+ε0 : ℝ
+hε0 : ε0 > 0
+hstay : Metric.ball 0 ε0 ⊆ (fun t => Φ.flow (t, x)) ⁻¹' interior K2_lock2
+ε : ℝ := min ε0 (min (h x) (1 - h x))
+hε : 0 < ε
+t : ℝ
+ht : |t| < ε
+hstay_Icc : ∀ s ∈ Icc (min 0 t) (max 0 t), Φ.flow (s, x) ∈ K2_lock2
+hsum_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ fun w => ridgeDepth O i (!S.lowerEnd) w + B2.depths.cut w
+hsum_d : ∀ y ∈ K2_lock2, ((d% fun w => ridgeDepth O i (!S.lowerEnd) w + B2.depths.cut w) y) (Vnat y) = 0
+h0in : 0 ∈ Icc (min 0 t) (max 0 t)
+htin : t ∈ Icc (min 0 t) (max 0 t)
+hsum_t :
+  ridgeDepth O i (!S.lowerEnd) (Φ.flow (t, x)) + B2.depths.cut (Φ.flow (t, x)) =
+    ridgeDepth O i (!S.lowerEnd) x + B2.depths.cut x + 0 * t
+hh_t : h (Φ.flow (t, x)) = h x + -1 * t
+hbox_t : Φ.flow (t, x) ∈ B2.localBox.region
+hsum_x : ridgeDepth O i (!S.lowerEnd) x + B2.depths.cut x = B2.radius
+hsum_eq : ridgeDepth O i (!S.lowerEnd) (Φ.flow (t, x)) + B2.depths.cut (Φ.flow (t, x)) = B2.radius
+⊢ (if false = true then
+      ridgeDepth O i (!S.lowerEnd) (Φ.flow (t, x)) /
+        (ridgeDepth O i (!S.lowerEnd) (Φ.flow (t, x)) -
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut (Φ.flow (t, x)))
+    else (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut (Φ.flow (t, x)) / B2.radius) =
+    B2.depths.cut (Φ.flow (t, x)) / B2.radius
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:600:95: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+hlt : cutIndex O i S.lowerCut < cutIndex O i S.upperCut
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hfree : (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ freeBand O i
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+hlocL :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).lower \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).lower x)
+hlocU :
+  ∀ x ∈ (markImage (rawMotionAt O i) S.rawMarking).upper \ (markImage (rawMotionAt O i) S.rawMarking).side,
+    Nonempty
+      (LocalRegularFace (markImage (rawMotionAt O i) S.rawMarking).carrier
+        (markImage (rawMotionAt O i) S.rawMarking).upper x)
+this✝¹ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+hside_dec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hB1_free : B1.localBox.region ⊆ freeBand O i
+K1_out : Set ↑(W U)
+hK1o : IsCompact K1_out
+hS1_o : S1 ⊆ interior K1_out
+hK1oU : K1_out ⊆ B1.localBox.region
+K1_in : Set ↑(W U)
+hK1i : IsCompact K1_in
+hS1_i : S1 ⊆ interior K1_in
+hK1io : K1_in ⊆ interior K1_out
+K1_v : Set ↑(W U)
+hK1v : IsCompact K1_v
+hS1_v : S1 ⊆ interior K1_v
+hK1vi : K1_v ⊆ interior K1_in
+U2 : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region else ∅
+hU2_open : IsOpen[instTopologicalSpaceSubtype] U2
+hS2_U2 : S2 ⊆ U2
+hdis12 : Disjoint B1.localBox.region U2
+hU2_free : U2 ⊆ freeBand O i
+K2_out : Set ↑(W U)
+hK2o : IsCompact K2_out
+hS2_o : S2 ⊆ interior K2_out
+hK2oU : K2_out ⊆ U2
+K2_in : Set ↑(W U)
+hK2i : IsCompact K2_in
+hS2_i : S2 ⊆ interior K2_in
+hK2io : K2_in ⊆ interior K2_out
+K2_v : Set ↑(W U)
+hK2v : IsCompact K2_v
+hS2_v : S2 ⊆ interior K2_v
+hK2vi : K2_v ⊆ interior K2_in
+hK2v_empty : ¬0 < cutIndex O i S.lowerCut → K2_v = ∅
+d1L : ↑(W U) → ℝ := ridgeDepth O i j1.1
+d1U : ↑(W U) → ℝ := fun x => -B1.depths.cut x
+d2L : ↑(W U) → ℝ :=
+  if hnL : 0 < cutIndex O i S.lowerCut then (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut else fun x => 0
+d2U : ↑(W U) → ℝ := ridgeDepth O i !S.lowerEnd
+hd1L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1L
+hd1U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1U
+hd2L_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2L
+hd2U_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2U
+hsurj_cut :
+  ∀ {j : Bool × CutRole} (hn : 0 < cutIndex O i j.2) {y : ↑(W U)},
+    y ∈ (chosenBox O i j hn).localBox.region → Surjective ⇑(mfderiv% (chosenBox O i j hn).depths.cut y)
+hd1L_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.lower \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1L w) ∧ Surjective ⇑(mfderiv% d1L y)
+hd1U_reg :
+  ∀ y ∈ B1.localBox.region ∩ (M.upper \ M.side),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1U w) ∧ Surjective ⇑(mfderiv% d1U y)
+hd2_props :
+  (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2L y) ∧
+    (∀ y ∈ U2, y ∈ M.lower ↔ y ∈ M.carrier ∧ d2L y = 0) ∧
+      (∀ y ∈ U2 ∩ (M.lower \ M.side),
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2L w) ∧ Surjective ⇑(mfderiv% d2L y)) ∧
+        (∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2U y) ∧
+          (∀ y ∈ U2, y ∈ M.upper ↔ y ∈ M.carrier ∧ d2U y = 0) ∧
+            ∀ y ∈ U2 ∩ (M.upper \ M.side),
+              (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2U w) ∧ Surjective ⇑(mfderiv% d2U y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+ρL : ↑(W U) → ℝ
+hρL_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρL
+hρL_1 : ∀ x ∈ K1_in, ρL x = d1L x
+hρL_2 : ∀ x ∈ K2_in, ρL x = d2L x
+hρL_nn : ∀ x ∈ M.carrier, 0 ≤ ρL x
+hρL_zero : ∀ x ∈ M.carrier, ρL x = 0 ↔ x ∈ M.lower
+hρL_reg : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρL y) ∧ Surjective ⇑(mfderiv% ρL x)
+ρU : ↑(W U) → ℝ
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+hρU_1 : ∀ x ∈ K1_in, ρU x = d1U x
+hρU_2 : ∀ x ∈ K2_in, ρU x = d2U x
+hρU_nn : ∀ x ∈ M.carrier, 0 ≤ ρU x
+hρU_zero : ∀ x ∈ M.carrier, ρU x = 0 ↔ x ∈ M.upper
+hρU_reg : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ ρU y) ∧ Surjective ⇑(mfderiv% ρU x)
+hdisLU : Disjoint (markImage (rawMotionAt O i) S.rawMarking).lower (markImage (rawMotionAt O i) S.rawMarking).upper
+Upos : Set ↑(W U) := {x | 0 < ρL x + ρU x}
+hUpos_open : IsOpen[instTopologicalSpaceSubtype] Upos
+hM_Upos : M.carrier ⊆ Upos
+DM : Set ↑(W U)
+hDM : IsCompact DM
+hMD : M.carrier ⊆ interior DM
+hDMU : DM ⊆ Upos
+KM : Set ↑(W U)
+hKM : IsCompact KM
+hMK : M.carrier ⊆ interior KM
+hKMD : KM ⊆ interior DM
+χM : ↑(W U) → ℝ
+hχM_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χM
+hχM_rng : ∀ (x : ↑(W U)), χM x ∈ Icc 0 1
+hχM_one : ∀ x ∈ KM, χM x = 1
+hχM_zero : ∀ x ∈ (interior DM)ᶜ, χM x = 0
+h : ↑(W U) → ℝ := fun x => if x ∈ DM then χM x * (ρL x / (ρL x + ρU x)) else 0
+hh_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ h
+hh_eq_on_KM : ∀ {x : ↑(W U)}, x ∈ KM → h x = ρL x / (ρL x + ρU x)
+K1_lock : Set ↑(W U)
+hK1l : IsCompact K1_lock
+hS1_l : S1 ⊆ interior K1_lock
+hK1l_sub : K1_lock ⊆ interior KM ∩ interior K1_in
+K1_lock2 : Set ↑(W U)
+hK1l2 : IsCompact K1_lock2
+hS1_l2 : S1 ⊆ interior K1_lock2
+hK1l2_sub : K1_lock2 ⊆ interior K1_lock
+K2_lock : Set ↑(W U)
+hK2l : IsCompact K2_lock
+hS2_l : S2 ⊆ interior K2_lock
+hK2l_sub : K2_lock ⊆ interior KM ∩ interior K2_in
+K2_lock2 : Set ↑(W U)
+hK2l2 : IsCompact K2_lock2
+hS2_l2 : S2 ⊆ interior K2_lock2
+hK2l2_sub : K2_lock2 ⊆ interior K2_lock
+hK1_on_h : ∀ x ∈ K1_lock, h x = bevelHeight true (B1.depths.cut x, ridgeDepth O i j1.1 x)
+hK2_on_h :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ x ∈ K2_lock,
+      h x =
+        bevelHeight false ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x, ridgeDepth O i (!S.lowerEnd) x)
+hh_rng : ∀ x ∈ M.carrier, h x ∈ Icc 0 1
+hh_low_iff : ∀ x ∈ M.carrier, h x = 0 ↔ x ∈ M.lower
+hh_high_iff : ∀ x ∈ M.carrier, h x = 1 ↔ x ∈ M.upper
+hh_side : ∀ (x : ↑M.side), h ↑x = ↑(M.side_chart x).2
+hh_low_germ : ∀ x ∈ M.lower \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ 0 ≤ h y) ∧ Surjective ⇑(mfderiv% h x)
+hh_high_germ : ∀ x ∈ M.upper \ M.side, (∀ᶠ (y : ↑(W U)) in 𝓝 x, y ∈ M.carrier ↔ h y ≤ 1) ∧ Surjective ⇑(mfderiv% h x)
+hV1_rate : ∀ x ∈ interior K1_lock, (d% h x) (bevelVertField B1 true x) = -1
+V2 : NativeField U :=
+  if hnL : 0 < cutIndex O i S.lowerCut then bevelVertField (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL) false
+  else fun x => 0
+hV2_sm : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V2 x⟩
+hV2_rate : ∀ x ∈ interior K2_lock, (d% h x) (V2 x) = -1
+hM_bdry_in : M.boundary ⊆ M.carrier
+hM_bdry_comp : IsCompact M.boundary
+hbdry_loc :
+  ∀ x ∈ M.boundary,
+    ∃ Wx ∈ 𝓝 x,
+      ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1
+Wall : Set ↑(W U) :=
+  {x |
+    x ∈ freeBand O i ∧
+      ∃ Wx ∈ 𝓝 x,
+        ∃ Lx, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, Lx y⟩) Wx ∧ ∀ y ∈ Wx, (d% h y) (Lx y) = -1}
+hWall_open : IsOpen[instTopologicalSpaceSubtype] Wall
+hBK_in_Wall : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ Wall
+hBK_comp : IsCompact (M.boundary ∪ K1_lock2 ∪ K2_lock2)
+Kbdry : Set ↑(W U)
+hKbdry : IsCompact Kbdry
+hBK_Kb : M.boundary ∪ K1_lock2 ∪ K2_lock2 ⊆ interior Kbdry
+hKb_W : Kbdry ⊆ Wall
+Cfree : Set ↑(W U)
+hCfree : IsCompact Cfree
+hKb_Cf : Kbdry ⊆ interior Cfree
+hCf_free : Cfree ⊆ freeBand O i
+hdis_l2 : Disjoint K1_lock2 K2_lock2
+T : (x : ↑(W U)) → Set (TangentSpace nativeModel x) :=
+  fun x =>
+    if x ∈ K1_lock2 then {bevelVertField B1 true x}
+    else
+      if x ∈ K2_lock2 then {V2 x}
+      else if x ∈ Kbdry then {v | (d% h x) v = -1} else if x ∈ interior Cfree then univ else {0}
+hconv : ∀ (x : ↑(W U)), Convex ℝ (T x)
+hloc_V :
+  ∀ (x : ↑(W U)),
+    ∃ J ∈ 𝓝 x, ∃ L, ContMDiffOn nativeModel nativeModel.tangent ∞ (fun y => ⟨y, L y⟩) J ∧ ∀ y ∈ J, L y ∈ T y
+sV : Cₛ^∞⟮nativeModel; ShellE, TangentSpace nativeModel⟯
+hsV : ∀ (x : ↑(W U)), sV x ∈ T x
+Vnat : NativeField U := fun x => sV x
+hV_zero : ∀ x ∉ interior Cfree, Vnat x = 0
+hV_supp : tsupport Vnat ⊆ Cfree
+hV_comp : IsCompact (tsupport Vnat)
+hV_away : Disjoint (tsupport Vnat) (cylinderBoundary U)
+Φ : NativeFlowFamily Vnat
+hV_on1 : ∀ x ∈ K1_lock2, Vnat x = bevelVertField B1 true x
+hV_on2 : ∀ x ∈ K2_lock2, Vnat x = V2 x
+hV_unit : ∀ x ∈ Kbdry, (d% h x) (Vnat x) = -1
+x : ↑(W U)
+hxS : x ∈ M.side
+hxLU : x ∉ M.lower ∪ M.upper
+hmd : (MDiffAt fun t => Φ.flow (t, x)) 0
+⊢ (ContinuousLinearMap.smulRight 1 (Vnat (Φ.flow (0, x)))) 1 = Vnat (Φ.flow (0, x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:605:12: error(lean.unknownIdentifier): Unknown identifier `toFiveField`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:612:28: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:616:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:618:60: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:624:9: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:625:11: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:632:9: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberGermR2.lean:633:11: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+exit=1 killed=None peak_rss_kb=5025088 secs=85 run=055-H2NChamberGermR2

@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:26:20: error: Application type mismatch: The argument
+  HasFDerivAt.const_add a hasFDerivAt_fst
+has type
+  HasFDerivAt (fun x => a + x.1) (ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+but is expected to have type
+  HasFDerivAt (HAdd.hAdd a) ?m.227 0
+in the application
+  HasFDerivAt.comp 0 h' (HasFDerivAt.const_add a hasFDerivAt_fst)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:44:22: error: Application type mismatch: The argument
+  ContDiff.contDiffAt (ContDiff.add contDiff_const contDiff_fst)
+has type
+  ContDiffAt ?m.736 ?m.746 (fun x => ?m.715 + x.1) ?m.745
+but is expected to have type
+  ContDiffAt ℝ ∞ (HAdd.hAdd a) 0
+in the application
+  ContDiffAt.comp 0 h' (ContDiff.contDiffAt (ContDiff.add contDiff_const contDiff_fst))
+
+exit=1 killed=None peak_rss_kb=4992800 secs=96 run=034-R11FRegularSheetGerm

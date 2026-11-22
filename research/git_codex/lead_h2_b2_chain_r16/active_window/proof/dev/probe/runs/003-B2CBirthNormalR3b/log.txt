@@ -1,0 +1,199 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:33:4: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add (3 * r) (HasDerivAt.const_mul (birthSignR3b upper) ht)
+ has type
+  HasDerivAt (fun x => birthSignR3b upper * (x - birthCenterR3b r upper)) (birthSignR3b upper) t
+but is expected to have type
+  HasDerivAt (birthFactorR3b r upper) (birthSignR3b upper) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:30:75: error: unsolved goals
+case e'_8
+r : ℝ
+upper : Bool
+t : ℝ
+h : 0 < birthFactorR3b r upper t
+ht : HasDerivAt (fun x => id x - birthCenterR3b r upper) 1 t
+hfactor : HasDerivAt (birthFactorR3b r upper) (birthSignR3b upper) t
+hsq : HasDerivAt ((fun x => √x) ∘ birthFactorR3b r upper) (1 / (2 * √(birthFactorR3b r upper t)) * birthSignR3b upper) t
+⊢ birthAxialR3b r upper = (fun x => x - birthCenterR3b r upper) * (fun x => √x) ∘ birthFactorR3b r upper
+
+case e'_9
+r : ℝ
+upper : Bool
+t : ℝ
+h : 0 < birthFactorR3b r upper t
+ht : HasDerivAt (fun x => id x - birthCenterR3b r upper) 1 t
+hfactor : HasDerivAt (birthFactorR3b r upper) (birthSignR3b upper) t
+hsq : HasDerivAt ((fun x => √x) ∘ birthFactorR3b r upper) (1 / (2 * √(birthFactorR3b r upper t)) * birthSignR3b upper) t
+⊢ birthAxialSlopeR3b r upper t =
+    1 * ((fun x => √x) ∘ birthFactorR3b r upper) t +
+      (id t - birthCenterR3b r upper) * (1 / (2 * √(birthFactorR3b r upper t)) * birthSignR3b upper)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:36:16: warning: This simp argument is unused:
+  birthAxialSlopeR3b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:36:35: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id, birthAxialSlopeR3b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:75:2: error: unsolved goals
+case e'_12
+r : ℝ
+upper : Bool
+x : E5
+h : 0 < birthFactorR3b r upper (x 0)
+hd : birthAxialSlopeR3b r upper (x 0) ≠ 0
+hproj : HasFDerivAt (⇑(ContinuousLinearMap.proj 0)) (ContinuousLinearMap.proj 0) x
+H :
+  HasFDerivAt (birthAxialR3b r upper ∘ ⇑(ContinuousLinearMap.proj 0))
+    (birthAxialSlopeR3b r upper (x 0) • ContinuousLinearMap.proj 0) x
+e_8✝ :
+  Real.normedAddCommGroup.toAddCommGroup = DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup
+he✝ : RCLike.toInnerProductSpaceReal.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+⊢ ContinuousLinearMap.proj 0 ∘SL ↑(birthScaleR3b (birthAxialSlopeR3b r upper (x 0)) hd) =
+    birthAxialSlopeR3b r upper (x 0) • ContinuousLinearMap.proj 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:82:2: error: unsolved goals
+case e'_12
+r : ℝ
+upper : Bool
+x : E5
+h : 0 < birthFactorR3b r upper (x 0)
+hd : birthAxialSlopeR3b r upper (x 0) ≠ 0
+i : Fin 5
+hi : ¬i = 0
+e_4✝ : Pi.normedAddCommGroup.toAddCommGroup = Pi.addCommGroup
+he✝¹ : Pi.normedSpace.toModule = Pi.module (Fin 5) (fun a => ℝ) ℝ
+e_6✝ : PseudoMetricSpace.toUniformSpace.toTopologicalSpace = Pi.topologicalSpace
+e_8✝ : Real.normedAddCommGroup.toAddCommGroup = Real.instAddCommGroup
+he✝ : RCLike.toInnerProductSpaceReal.toModule = Semiring.toModule
+⊢ ContinuousLinearMap.proj i ∘SL ↑(birthScaleR3b (birthAxialSlopeR3b r upper (x 0)) hd) = ContinuousLinearMap.proj i
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:81:10: warning: This simp argument is unused:
+  birthScale_applyR3b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:85:10: warning: This simp argument is unused:
+  birthScale_applyR3b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:85:30: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birthScale_applyR3b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:94:4: error: Type mismatch: After simplification, term
+  ContDiffAt.comp x (birthAxial_smoothR3b h)
+    (ContDiff.contDiffAt (ContinuousLinearMap.contDiff (ContinuousLinearMap.proj 0)))
+ has type
+  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField E5 Pi.normedAddCommGroup Pi.normedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ∞
+    (birthAxialR3b r upper ∘ ⇑(ContinuousLinearMap.proj 0)) x
+but is expected to have type
+  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField E5 Pi.normedAddCommGroup Pi.normedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ∞ (fun x => birthAxialR3b r upper (x 0)) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:96:4: error: Type mismatch: After simplification, term
+  ContDiff.contDiffAt (ContinuousLinearMap.contDiff (ContinuousLinearMap.proj i))
+ has type
+  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField E5 Pi.normedAddCommGroup Pi.normedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ∞ (⇑(ContinuousLinearMap.proj i)) x
+but is expected to have type
+  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField E5 Pi.normedAddCommGroup Pi.normedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ∞ (fun x => x i) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:105:0: error: Not a definitional equality: the left-hand side
+  (birthPermuteR3b upper) x i
+is not definitionally equal to the right-hand side
+  x ((Equiv.symm (birthNormalPermR3b upper)) i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:106:73: error: Type mismatch
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  (birthPermuteR3b upper) x i = x ((Equiv.symm (birthNormalPermR3b upper)) i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:128:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:128:52: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:128:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:128:52: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:133:4: error: linarith failed to find a contradiction
+case false.h1
+r : ℝ
+x : E5
+h : 0 ≤ birthFactorR3b r false (x 0)
+hsq : √(3 * r + (x 0 - r)) ^ 2 = 3 * r + (x 0 - r)
+a✝ :
+  x 0 ^ 3 - 3 * r ^ 2 * x 0 - x 1 ^ 2 - x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 <
+    -(2 * r ^ 3) +
+      1 / 2 *
+        (((-if (if negIdx ⋯ 0 = 0 then 2 else if negIdx ⋯ 0 = 2 then 0 else negIdx ⋯ 0) = 0 then
+                ((x 0 - r) * √(3 * r + (x 0 - r))) ^ 2
+              else x (if negIdx ⋯ 0 = 0 then 2 else if negIdx ⋯ 0 = 2 then 0 else negIdx ⋯ 0) ^ 2) +
+            -if (if negIdx ⋯ 1 = 0 then 2 else if negIdx ⋯ 1 = 2 then 0 else negIdx ⋯ 1) = 0 then
+                ((x 0 - r) * √(3 * r + (x 0 - r))) ^ 2
+              else x (if negIdx ⋯ 1 = 0 then 2 else if negIdx ⋯ 1 = 2 then 0 else negIdx ⋯ 1) ^ 2) +
+          ((if (if posIdx ⋯ 0 = 0 then 2 else if posIdx ⋯ 0 = 2 then 0 else posIdx ⋯ 0) = 0 then
+              ((x 0 - r) * √(3 * r + (x 0 - r))) ^ 2
+            else x (if posIdx ⋯ 0 = 0 then 2 else if posIdx ⋯ 0 = 2 then 0 else posIdx ⋯ 0) ^ 2) +
+            ((if (if posIdx ⋯ 1 = 0 then 2 else if posIdx ⋯ 1 = 2 then 0 else posIdx ⋯ 1) = 0 then
+                ((x 0 - r) * √(3 * r + (x 0 - r))) ^ 2
+              else x (if posIdx ⋯ 1 = 0 then 2 else if posIdx ⋯ 1 = 2 then 0 else posIdx ⋯ 1) ^ 2) +
+              if (if posIdx ⋯ 2 = 0 then 2 else if posIdx ⋯ 2 = 2 then 0 else posIdx ⋯ 2) = 0 then
+                ((x 0 - r) * √(3 * r + (x 0 - r))) ^ 2
+              else x (if posIdx ⋯ 2 = 0 then 2 else if posIdx ⋯ 2 = 2 then 0 else posIdx ⋯ 2) ^ 2)))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:133:4: error: linarith failed to find a contradiction
+case true.h1
+r : ℝ
+x : E5
+h : 0 ≤ birthFactorR3b r true (x 0)
+hsq : √(3 * r + (-r + -x 0)) ^ 2 = 3 * r + (-r + -x 0)
+a✝ :
+  x 0 ^ 3 - 3 * r ^ 2 * x 0 - x 1 ^ 2 - x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 <
+    2 * r ^ 3 +
+      1 / 2 *
+        ((-if negIdx ⋯ 0 = 0 then ((x 0 + r) * √(3 * r + (-r + -x 0))) ^ 2 else x (negIdx ⋯ 0) ^ 2) +
+            ((-if negIdx ⋯ 1 = 0 then ((x 0 + r) * √(3 * r + (-r + -x 0))) ^ 2 else x (negIdx ⋯ 1) ^ 2) +
+              -if negIdx ⋯ 2 = 0 then ((x 0 + r) * √(3 * r + (-r + -x 0))) ^ 2 else x (negIdx ⋯ 2) ^ 2) +
+          ((if posIdx ⋯ 0 = 0 then ((x 0 + r) * √(3 * r + (-r + -x 0))) ^ 2 else x (posIdx ⋯ 0) ^ 2) +
+            if posIdx ⋯ 1 = 0 then ((x 0 + r) * √(3 * r + (-r + -x 0))) ^ 2 else x (posIdx ⋯ 1) ^ 2))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:130:21: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [birth, Bool.false_eq_true, if_false, if_true, birthNormalCoordR3b, morseNormalForm,
+    birthPermute_applyR3b, birthNormalPermR3b, birthRawNormR3b, birthAxialR3b, Equiv.refl_symm, Equiv.refl_apply,
+    Equiv.symm_swap, Fin.sum_univ_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4644512 secs=10 run=003-B2CBirthNormalR3b

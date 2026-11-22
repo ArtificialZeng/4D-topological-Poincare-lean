@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i4_chain_r16_cx/dev/probe/I4XCorePair.lean:38:41: error: Application type mismatch: The argument
+  LinearMap.proj i
+has type
+  @LinearMap ?m.184 ?m.184 ?m.186 ?m.186 (RingHom.id ?m.184) ((i : Fin B.j) → ?m.187 i) (?m.187 i) Pi.addCommMonoid
+    (?m.188 i) (Pi.module (Fin B.j) ?m.187 ?m.184) (?m.189 i)
+but is expected to have type
+  @LinearMap ℤ ℤ Int.instSemiring Int.instSemiring (?m.191 i)
+    ((i : Fin B.j) → ↑(integralRelativeHomology 1 (coreBoundary (B.sites i).placement (B.sites i).k)))
+    (↑(integralRelativeHomology 1 (coreBoundary (B.sites i).placement (B.sites i).k))) Pi.addCommMonoid
+    (integralRelativeHomology 1 (coreBoundary (B.sites i).placement (B.sites i).k)).isAddCommGroup.toAddCommMonoid
+    (AddCommGroup.toIntModule
+      ((i : Fin B.j) → ↑(integralRelativeHomology 1 (coreBoundary (B.sites i).placement (B.sites i).k))))
+    (integralRelativeHomology 1 (coreBoundary (B.sites i).placement (B.sites i).k)).isModule
+in the application
+  integralRelativeHomologyMap 1 (coreIntoCoreBase B hX i) ⋯ ∘ₛₗ LinearMap.proj i
+
+exit=1 killed=None peak_rss_kb=4290848 secs=47 run=049-I4XCorePair

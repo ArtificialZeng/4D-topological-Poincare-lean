@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JTopTrack.lean:23:15: error(lean.invalidField): Invalid field `subtype_mk`: The environment does not contain `Function.subtype_mk`, so it is not possible to project the field `subtype_mk` from an expression
+  h
+of type
+  ∀ x ∈ backedByCap U, ContinuousWithinAt (fun x => ((↑x).1, projIcc 0 1 ⋯ (2 * level U x - 1 + b))) (backedByCap U) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JTopTrack.lean:19:100: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+b : ℝ
+h : ContinuousOn (fun x => ((↑x).1, projIcc 0 1 ⋯ (2 * level U x - 1 + b))) (backedByCap U)
+⊢ ContinuousOn (topPreimage b) (backedByCap U)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JTopTrack.lean:43:10: error: don't know how to synthesize implicit argument `a₁`
+  @congrArg { x // x ∈ Icc 0 1 } ℝ (projIcc 0 1 ?m.417 (2 * level U y - 1 + D.b)) ⟨2 * level U y - 1 + D.b, hval⟩
+    Subtype.val (projIcc_of_mem ?m.417 hval)
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O
+i : ℕ
+D : FittedPatches w i
+S : Set ↑(W U)
+hS : S ⊆ w.whole i
+y : ↑(W U)
+hy : y ∈ topReadBand D.b
+hU : (↑y).1 ∈ U
+hlow : 1 - 3 * D.b / 4 ≤ level U y
+hhi : level U y ≤ 1 - D.b / 2
+hb' : 1 - D.b < level U y
+hval : 2 * level U y - 1 + D.b ∈ Icc 0 1
+⊢ { x // x ∈ Icc 0 1 }
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JTopTrack.lean:43:47: error: don't know how to synthesize placeholder for argument `h`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O
+i : ℕ
+D : FittedPatches w i
+S : Set ↑(W U)
+hS : S ⊆ w.whole i
+y : ↑(W U)
+hy : y ∈ topReadBand D.b
+hU : (↑y).1 ∈ U
+hlow : 1 - 3 * D.b / 4 ≤ level U y
+hhi : level U y ≤ 1 - D.b / 2
+hb' : 1 - D.b < level U y
+hval : 2 * level U y - 1 + D.b ∈ Icc 0 1
+⊢ 0 ≤ 1
+
+exit=1 killed=None peak_rss_kb=4828816 secs=67 run=051-H2JTopTrack

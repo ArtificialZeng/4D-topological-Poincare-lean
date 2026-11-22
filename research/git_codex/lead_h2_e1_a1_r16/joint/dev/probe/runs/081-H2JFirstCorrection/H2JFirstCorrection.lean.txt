@@ -1,0 +1,110 @@
+import H2JEveryFirst
+import H2JTransportedMarks
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.H2J
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open H2F H2L A2X NativeComparisonTransport
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} {seed : OriginalRealization U}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+variable {O : AnchoredOutput seed} {B X : ℕ → RelTriad U} {i : ℕ}
+    (M : SlabPreservingMotion O B X i)
+
+theorem finish_continuous : Continuous M.finish :=
+  M.move.continuous.comp (continuous_const.prodMk continuous_id)
+
+private def faceImageHomeo {S : Set (W U)} (hc : IsCompact S) :
+    S ≃ₜ (M.finish '' S : Set (W U)) := by
+  letI : CompactSpace S := isCompact_iff_compactSpace.mp hc
+  let F : S → W U := M.finish ∘ Subtype.val
+  have hF : Continuous F := (finish_continuous M).comp continuous_subtype_val
+  have hi : Injective F := (M.injective 1).comp Subtype.val_injective
+  simpa only [range_comp,Subtype.range_coe] using (hF.isClosedEmbedding hi).isEmbedding.toHomeomorph
+
+@[simp] private theorem faceImageHomeo_val {S : Set (W U)} (hc : IsCompact S) (x : S) :
+    (faceImageHomeo M hc x).val = M.finish x.val := by
+  simp [faceImageHomeo,Function.comp_def,Topology.IsEmbedding.toHomeomorph]
+
+private theorem edge_compact (A : RelTriad U) : IsCompact A.edge := by
+  rw [A.edge_eq]
+  exact A.side_compact.inter_right A.lower_compact.isClosed
+
+/-- Topological transport suffices for frozen A2. The product reading on
+the side is preserved here to keep track of the actual A3 obstruction. -/
+def transportTriad (A : RelTriad U) : RelTriad U where
+  carrier := M.finish '' A.carrier
+  lower := M.finish '' A.lower
+  upper := M.finish '' A.upper
+  side := M.finish '' A.side
+  edge := M.finish '' A.edge
+  boundary := M.finish '' A.boundary
+  compact := A.compact.image (finish_continuous M)
+  lower_compact := A.lower_compact.image (finish_continuous M)
+  upper_compact := A.upper_compact.image (finish_continuous M)
+  side_compact := A.side_compact.image (finish_continuous M)
+  lower_in := image_mono A.lower_in
+  upper_in := image_mono A.upper_in
+  side_in := image_mono A.side_in
+  boundary_eq := by rw [A.boundary_eq,image_union,image_union]
+  edge_eq := by rw [A.edge_eq,image_inter (M.injective 1)]
+  side_chart := (faceImageHomeo M A.side_compact).symm.trans (A.side_chart.trans
+    ((faceImageHomeo M (edge_compact A)).prodCongr (Homeomorph.refl unitInterval)))
+  side_lower := by
+    intro x
+    obtain ⟨y,rfl⟩ := (faceImageHomeo M A.side_compact).surjective x
+    simpa [M.injective 1] using A.side_lower y
+  side_upper := by
+    intro x
+    obtain ⟨y,rfl⟩ := (faceImageHomeo M A.side_compact).surjective x
+    simpa [M.injective 1] using A.side_upper y
+
+theorem transportTriad_side_read (A : RelTriad U) (x : A.side) :
+    ∃ h : M.finish x.val ∈ (transportTriad M A).side,
+      (((transportTriad M A).side_chart ⟨M.finish x.val,h⟩).2:ℝ) = ((A.side_chart x).2:ℝ) := by
+  refine ⟨mem_image_of_mem _ x.property,?_⟩
+  have hx : (⟨M.finish x.val,mem_image_of_mem _ x.property⟩ : (transportTriad M A).side)
+      = faceImageHomeo M A.side_compact x := Subtype.ext (faceImageHomeo_val M _ x).symm
+  simp only [hx,transportTriad,Homeomorph.trans_apply,Homeomorph.symm_apply_apply,
+    Homeomorph.prodCongr_apply,Homeomorph.refl_apply]
+
+/-- The first-cut component has a single common A2 carrier family. Its
+partial marks are transported, so it is an intermediate producer. -/
+def firstCorrection (O : AnchoredOutput seed) (B X : ℕ → RelTriad U) : JointCorrection O B X where
+  motion := firstCutMotion O B X
+  Y := fun j => transportTriad (firstCutMotion O B X j) (canonicalY O j)
+  Q := fun j => transportTriad (firstCutMotion O B X j) (canonicalQ O j)
+  Z := fun j => transportTriad (firstCutMotion O B X j) (canonicalZ O j)
+  Y_image := fun _ => rfl
+  Q_image := fun _ => rfl
+  Z_image := fun _ => rfl
+
+theorem a2_on_firstCorrection (O : AnchoredOutput seed) (B X : ℕ → RelTriad U) :
+    let J := firstCorrection O B X
+    A2TargetR2 (jointLayoutFrom J) (jointSlabsFrom J) (jointPushFrom J) :=
+  a2_from_jointCorrection (firstCorrection O B X)
+
+theorem firstCorrection_changes_Y (O : AnchoredOutput seed) (B X : ℕ → RelTriad U)
+    {j : ℕ} (hj : 0 < j) :
+    ∃ x ∈ designatedFirstRidge O j, x ∈ (canonicalY O j).carrier ∧
+      x ∉ ((jointLayoutFrom (firstCorrection O B X)).Yplus j).carrier := by
+  change ∃ x ∈ designatedFirstRidge O j, x ∈ (canonicalY O j).carrier ∧
+    x ∉ (firstCutMotion O B X j).finish '' (canonicalY O j).carrier
+  rw [firstCutMotion_positive O B X hj]
+  exact (chosenFirstRidge O B X hj).genuine
+
+theorem firstCorrection_markSupply_empty (O : AnchoredOutput seed) (B X : ℕ → RelTriad U) :
+    IsEmpty (JointMarkSupply (firstCorrection O B X)) :=
+  no_jointMarkSupply_with_inherited_Q (firstCorrection O B X) 0
+    (fun _ hx => mem_image_of_mem _ hx)
+    (transportTriad_side_read (firstCutMotion O B X 0) (canonicalQ O 0))
+
+end Poincare4D.H2J

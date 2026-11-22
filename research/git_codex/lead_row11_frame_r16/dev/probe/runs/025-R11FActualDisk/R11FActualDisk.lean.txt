@@ -1,0 +1,127 @@
+import R11FLeaves
+import R11FGlue
+
+noncomputable section
+
+namespace Poincare4D.R11F
+
+open Set Function Metric Topology TopologicalSpace
+open scoped Manifold ContDiff ContinuousMap unitInterval
+open OriginalCountableMorseDecomposition FiniteBranchingPlumbingTower
+open Section10Skeleton H2R5Port H2R5PortBridge
+open Poincare4D.H2R5 (BlueprintR21)
+open Poincare4D.H3 Poincare4D.H45 Poincare4D.H456
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} {R : OriginalRealization U}
+
+section Return
+variable {S₀ S₁ : Set (W U)} {T : LevelTree} {ρ : ThreadingRequestR3 R S₀ S₁ T}
+
+def readRoot (hNormal : 0 < GlobalSelfPlumbing.normalRadius)
+    (u : C(unitInterval,CoreCassonTarget.OpenAttachingRegion T))
+    (hclosed : u 0 = u 1)
+    (hn : ∀ t, ((u t).2 : ℂ) = 0)
+    (hcover : ∀ z : CoreCassonTarget.OpenAttachingRegion T, (z.2 : ℂ) = 0 → ∃ t, u t = z)
+    (hsimple : InjOn u {t : unitInterval | t.val < 1}) : RootRead (rootR T) where
+  positive := FiniteKinkPorts.outerRadius_pos _
+  root := ⟨fun t => (u t).1.val, (continuous_subtype_val.comp continuous_fst).comp u.continuous⟩
+  norm_root := fun t => mem_sphere_zero_iff_norm.mp (u t).1.property
+  covers := by
+    intro z hz
+    let v : CoreCassonTarget.OpenAttachingRegion T :=
+      (⟨z,mem_sphere_zero_iff_norm.mpr hz⟩, ⟨0,by simpa using hNormal⟩)
+    obtain ⟨t,ht⟩ := hcover v rfl
+    exact ⟨t,congrArg (fun x : CoreCassonTarget.OpenAttachingRegion T => x.1.val) ht⟩
+  closed := congrArg (fun x : CoreCassonTarget.OpenAttachingRegion T => x.1.val) hclosed
+  simple := by
+    intro s hs t ht h
+    exact hsimple hs ht (Prod.ext (Subtype.ext h) (Subtype.ext ((hn s).trans (hn t).symm)))
+
+theorem returnedCore_in_tower (c : ReturnedChartR3 ρ) :
+    range (returnedCore c) ⊆ range ρ.targetFrame.framed.tower.e := by
+  rintro _ ⟨z,rfl⟩
+  exact c.returned.in_original_tower (mem_range_self (z,zeroNormal _ ρ.radius_ok.1.le))
+
+/-- The root seam is forced by the exact returned normal coordinates, with the
+standard attaching map and the marked six-stage root on this same tower. -/
+theorem returnedCore_at_root (c : ReturnedChartR3 ρ)
+    (z : CoreCassonTarget.OpenAttachingRegion T) (hz : (z.2 : ℂ) = 0) :
+    returnedCore c ⟨z.1.val,sphere_subset_closedBall z.1.property⟩ =
+      ρ.targetFrame.framed.tower.e (ThreadingContract.rootOpenIn T z) := by
+  let x : ThreadingContract.CompactHandle T ρ.radius :=
+    (⟨z.1.val,sphere_subset_closedBall z.1.property⟩,zeroNormal _ ρ.radius_ok.1.le)
+  have hcut : ρ.targetFrame.framed.cut < ‖(x.1 : ℂ)‖ := by
+    change ρ.targetFrame.framed.cut < ‖(z.1 : ℂ)‖
+    rw [mem_sphere_zero_iff_norm.mp z.1.property]
+    exact ρ.targetFrame.framed.cut_lt
+  let a : ThreadingContract.OpenCollar T ρ.targetFrame.framed.cut :=
+    ⟨ThreadingContract.compactInOpen T ρ.radius ρ.radius_ok.2 x,hcut⟩
+  have ha : a.val = CoreCassonTarget.standardAttachingMap T z := by
+    apply Prod.ext
+    · exact Subtype.ext rfl
+    · exact Subtype.ext hz.symm
+  exact (returned_full_mark c x hcut).trans (ρ.targetFrame.framed.frame_root z a ha)
+
+end Return
+
+variable {O : H1.H1Output R} {B : BlueprintR21 O} {Q : JointExportR4 B}
+    (Pk : PackageR4 B Q) (Ho : H4OutputR4 Pk)
+
+/-- The embedded core and its actual B-minus shadow, before any assertion that
+the combined disk has a prescribed adapted product neighborhood. -/
+def actualBCoreShadow (i : ℕ) (j : Fin (Pk.toR3.T.Bconstructed (i+1)).count) :
+    CoreShadowInput (Pk.toR3.T.N (i+1) 7) (rootR ((Pk.toR3.T.Bconstructed (i+1)).tree j)) := by
+  let att := Pk.toR3.d.base.minus_attachment i j
+  let c := Ho.Hm.chosen i j
+  let ρ := Pk.toR3.d.base.minusRequest i j
+  let a := readRoot (ρ.radius_ok.1.trans ρ.radius_ok.2) att.root att.root_closed att.root_normal_zero
+    att.root_covers att.root_simple
+  refine ⟨a, returnedCore c, returnedCore_embedding c, att.shadow, att.shadow_closed, att.shadow_injective,
+    ?_, ?_⟩
+  · intro t
+    exact (att.shadow_root t).trans (returnedCore_at_root c (att.root t) (att.root_normal_zero t)).symm
+  · intro s t hs ht
+    have hh := returnedCore_in_tower c ht
+    change att.shadow (s,t) ∈ range ρ.targetFrame.framed.tower.e at hh
+    rw [Pk.toR3.d.base.minus_target i j] at hh
+    exact att.shadow_off_towers s t hs j hh
+
+/-- The corresponding embedded X core plus its exact post-pass shadow. -/
+def actualXCoreShadow (i : ℕ) (j : Fin (Pk.toR3.X.XT i).count) :
+    CoreShadowInput (Pk.toR3.T.M2 i) (rootR ((Pk.toR3.X.XT i).tree j)) := by
+  let att := Pk.toR3.X.attachment i j
+  let c := Ho.H.Xchosen i j
+  let ρ := Pk.toR3.J.Xrequest i j
+  let a := readRoot (ρ.radius_ok.1.trans ρ.radius_ok.2) att.root att.root_closed att.root_normal_zero
+    att.root_covers att.root_simple
+  refine ⟨a, returnedCore c, returnedCore_embedding c, att.shadow, att.shadow_closed,
+    Pk.toR3.d.base.Xshadow_injective i j, ?_, ?_⟩
+  · intro t
+    exact (att.shadow_root t).trans (returnedCore_at_root c (att.root t) (att.root_normal_zero t)).symm
+  · intro s t hs ht
+    have hh := returnedCore_in_tower c ht
+    change att.shadow (s,t) ∈ range (Pk.toR3.X.targetFrame i j).framed.tower.e at hh
+    rw [Pk.toR3.X.target_tower i j] at hh
+    exact Pk.toR3.d.base.Xshadow_off_towers i j s t hs j hh
+
+/-- This is a pointwise H3/H4 consequence for the real selected B tower. -/
+theorem actualB_disk_embedded (i : ℕ) (j : Fin (Pk.toR3.T.Bconstructed (i+1)).count) :
+    IsClosedEmbedding (actualBCoreShadow Pk Ho i j).glue ∧
+    (actualBCoreShadow Pk Ho i j).glue ''
+      {z | ‖(z : ℂ)‖ = 2 * rootR ((Pk.toR3.T.Bconstructed (i+1)).tree j)} =
+      range (bRead Pk i j).loop := by
+  let d := actualBCoreShadow Pk Ho i j
+  refine ⟨d.glue_embedding, d.glue_boundary.trans ?_⟩
+  exact congrArg range (funext (Pk.toR3.d.base.minus_attachment i j).shadow_loop)
+
+theorem actualX_disk_embedded (i : ℕ) (j : Fin (Pk.toR3.X.XT i).count) :
+    IsClosedEmbedding (actualXCoreShadow Pk Ho i j).glue ∧
+    (actualXCoreShadow Pk Ho i j).glue ''
+      {z | ‖(z : ℂ)‖ = 2 * rootR ((Pk.toR3.X.XT i).tree j)} =
+      range (xRead Pk i j).loop := by
+  let d := actualXCoreShadow Pk Ho i j
+  refine ⟨d.glue_embedding, d.glue_boundary.trans ?_⟩
+  exact congrArg range (funext (Pk.toR3.X.attachment i j).shadow_loop)
+
+end Poincare4D.R11F

@@ -1,0 +1,75 @@
+DifferentialGeometry.Topology.MorseNormalChart.pullback_push_modelY.{u_1, u_2} {n : ℕ} {H : Type u_1}
+  [TopologicalSpace H] {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}
+  {f : M → ℝ} {p : M} {d : MorseNormalChart I f p} {y : Fin n → ℝ} (hy : morseNorm n y ≤ 3 * d.R / 4) :
+  (mfderiv% ↑d.χ.symm (↑d.χ y)) (d.push MorseNormalChart.modelY (↑d.χ y)) = modelField d.k d.r₀ y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CModelPushAPI.lean:12:7: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.push_apply_of_mem`
+DifferentialGeometry.Topology.MorseNormalChart.modelY.{u_1, u_2} {n : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  {d : MorseNormalChart I f p} : (Fin n → ℝ) → Fin n → ℝ
+DifferentialGeometry.Topology.MorseNormalChart.push.{u_1, u_2} {n : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) (Y : (Fin n → ℝ) → Fin n → ℝ) (x : M) : TangentSpace I x
+DifferentialGeometry.Topology.MorseNormalChart.mem_of_pushFun_bumpY_ne_zero.{u_1, u_2} {n : ℕ} {H : Type u_1}
+  [TopologicalSpace H] {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}
+  {f : M → ℝ} {p : M} {d : MorseNormalChart I f p} {x : M} (hx : d.pushFun MorseNormalChart.bumpY x ≠ 0) :
+  x ∈ ↑d.χ '' {y | morseNorm n y < 3 * d.R / 4}
+DifferentialGeometry.Topology.MorseNormalChart.pushFun_bumpY_chart_eq_one.{u_1, u_2} {n : ℕ} {H : Type u_1}
+  [TopologicalSpace H] {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}
+  {f : M → ℝ} {p : M} {d : MorseNormalChart I f p} {y : Fin n → ℝ} (hy : morseNorm n y ≤ d.R / 2) :
+  d.pushFun MorseNormalChart.bumpY (↑d.χ y) = 1
+DifferentialGeometry.Topology.MorseNormalChart.bumpY.{u_1, u_2} {n : ℕ} {H : Type u_1} [TopologicalSpace H]
+  {M : Type u_2} [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  {d : MorseNormalChart I f p} : (Fin n → ℝ) → ℝ
+def DifferentialGeometry.Topology.modelPart.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              {f : M → ℝ} →
+                {crit : Finset M} →
+                  ((p : M) → p ∈ crit → MorseNormalChart I f p) → ↥crit → (x : M) → TangentSpace I x :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} {f} {crit} chart q =>
+  (chart ↑q ⋯).push MorseNormalChart.modelY
+def DifferentialGeometry.Topology.bumpFun.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              {f : M → ℝ} → {crit : Finset M} → ((p : M) → p ∈ crit → MorseNormalChart I f p) → ↥crit → M → ℝ :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} {f} {crit} chart q =>
+  (chart ↑q ⋯).pushFun MorseNormalChart.bumpY
+def DifferentialGeometry.Topology.glued.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              {f : M → ℝ} →
+                {crit : Finset M} →
+                  ((p : M) → p ∈ crit → MorseNormalChart I f p) →
+                    ((x : M) → TangentSpace I x) → (x : M) → TangentSpace I x :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} {f} {crit} chart Vr x =>
+  ∑ q, bumpFun chart q x • modelPart chart q x + (1 - ∑ q, bumpFun chart q x) • Vr x
+Poincare4D.B2S.fderiv_birth (s : ℝ) (x : E5) : fderiv ℝ (birth s) x = birthD s x
+Poincare4D.B2S.birthD (s : ℝ) (x : E5) : E5 →L[ℝ] ℝ
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(ProperCobordism.CappedCylinder ↑U)}
+  (D : GradientLikeStrip ProperMorseHandleCharts.fiveModel g a b crit) : Type
+Poincare4D.NativeRelativeCriticalSwap.modelChange {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  (U : Opens P) :
+  ↑(ProperCobordism.CappedCylinder ↑U) ≃ₘ⟮NativeComparisonTransport.nativeModel, ProperMorseHandleCharts.fiveModel⟯
+    ↑(ProperCobordism.CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CModelPushAPI.lean:25:7: error(lean.unknownIdentifier): Unknown identifier `mkRelativeGradientFlow`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CModelPushAPI.lean:26:7: error(lean.unknownIdentifier): Unknown identifier `nativeFlowOfCompleteFamily`
+PiLp.norm_sq_eq_of_L2.{u_2, u_5} {ι : Type u_2} [Fintype ι] (β : ι → Type u_5) [(i : ι) → SeminormedAddCommGroup (β i)]
+  (x : PiLp 2 β) : ‖x‖ ^ 2 = ∑ i, ‖x.ofLp i‖ ^ 2
+mul_div_cancel_left₀.{u_1} {M₀ : Type u_1} [CommMonoidWithZero M₀] [Div M₀] [MulDivCancelClass M₀] (b : M₀) {a : M₀}
+  (ha : a ≠ 0) : a * b / a = b
+
+exit=1 killed=None peak_rss_kb=4505920 secs=5 run=031-B2CModelPushAPI

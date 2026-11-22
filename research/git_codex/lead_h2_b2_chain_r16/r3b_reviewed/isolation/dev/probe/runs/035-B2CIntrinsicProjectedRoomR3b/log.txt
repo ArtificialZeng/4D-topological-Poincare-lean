@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CIntrinsicProjectedRoomR3b.lean:54:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.B2S.StandaloneR3b.B2CIntrinsicFlowR3b.intrinsicOrderingRoom_openR3b`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CIntrinsicProjectedRoomR3b.lean:64:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ModelWithCorners.boundary ↑(CappedCylinder ↑U)
+in the target expression
+  ¬nativeModel.IsBoundaryPoint (F.flow t x)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+A : AdmissibleInputR3 D
+S : AdmissibleState A
+p q : ↑(W U)
+J : B2CIntrinsicPairWindowR3b S p q
+G : B2CIntrinsicChartBackgroundR3b J
+E : B2CIntrinsicStripR3b G
+F : B2CIntrinsicFlowR3b E
+x : ↑(W U)
+hx : x ∈ intrinsicOrderingRoomR3b D
+hf : (↑S).f x ∈ Icc J.a J.b
+t : ℝ
+ht : (↑S).f (F.flow t x) ∈ Icc J.a J.b
+⊢ ¬nativeModel.IsBoundaryPoint (F.flow t x)
+
+exit=1 killed=None peak_rss_kb=4783328 secs=177 run=035-B2CIntrinsicProjectedRoomR3b

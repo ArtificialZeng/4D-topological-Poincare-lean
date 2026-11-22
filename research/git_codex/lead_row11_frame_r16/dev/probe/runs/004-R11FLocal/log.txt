@@ -1,0 +1,173 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:53:35: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:54:35: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:56:19: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑c.chart (whitneyPt 4 (-1)) ≠ _a
+Error: Application type mismatch: The argument
+  c
+has type
+  AdaptedPair S D A p q
+but is expected to have type
+  AdaptedPair S D A p _a
+in the application
+  c.chart
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+S : Type
+inst✝¹ : TopologicalSpace S
+D A : Set S
+p q : S
+inst✝ : T2Space S
+c : AdaptedPair S D A p q
+K : Set Space
+hK : IsCompact K
+hKs : K ⊆ whitneyDom 4 c.η
+F : ℝ → Space ≃ₘ[ℝ] Space
+hF : ContDiff ℝ ∞ fun p => (F p.1) p.2
+hFi : ContDiff ℝ ∞ fun p => (F p.1).symm p.2
+hfix : ∀ (t : ℝ), ∀ y ∉ K, (F t) y = y ∧ (F t).symm y = y
+hzero : ∀ t ≤ 0, ∀ (y : Space), (F t) y = y
+left✝ : ∀ (t : ℝ), 1 ≤ t → ∀ (y : Space), (F t) y = (F 1) y
+havoid : ∀ y ∈ whitneyA 4 2, (F 1) y ∉ whitneyB 4 2
+G : ↑I → Standard ≃ₜ Standard := fun t => (F ↑t).toHomeomorph
+hj : Continuous fun tz => (G tz.1) tz.2
+hji : Continuous fun tz => (G tz.1).symm tz.2
+L : CompactChartTopData c.chart G K
+hml : ∀ y ∈ modelD ∩ modelA, y ∈ c.chart.source
+hStdP : whitneyPt 4 (-1) ∈ modelD ∩ modelA
+hStdQ : whitneyPt 4 1 ∈ modelD ∩ modelA
+hps : whitneyPt 4 (-1) ∈ c.chart.source
+hqs : whitneyPt 4 1 ∈ c.chart.source
+hp : p ∈ D ∩ A
+hq : q ∈ D ∩ A
+hpt : p ∈ c.chart.target
+hqt : q ∈ c.chart.target
+⊢ ↑c.chart (whitneyPt 4 (-1)) ≠ q
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:62:8: error: Tactic `assumption` failed
+
+case refine_1
+S : Type
+inst✝¹ : TopologicalSpace S
+D A : Set S
+p q : S
+inst✝ : T2Space S
+c : AdaptedPair S D A p q
+K : Set Space
+hK : IsCompact K
+hKs : K ⊆ whitneyDom 4 c.η
+F : ℝ → Space ≃ₘ[ℝ] Space
+hF : ContDiff ℝ ∞ fun p => (F p.1) p.2
+hFi : ContDiff ℝ ∞ fun p => (F p.1).symm p.2
+hfix : ∀ (t : ℝ), ∀ y ∉ K, (F t) y = y ∧ (F t).symm y = y
+hzero : ∀ t ≤ 0, ∀ (y : Space), (F t) y = y
+left✝ : ∀ (t : ℝ), 1 ≤ t → ∀ (y : Space), (F t) y = (F 1) y
+havoid : ∀ y ∈ whitneyA 4 2, (F 1) y ∉ whitneyB 4 2
+G : ↑I → Standard ≃ₜ Standard := fun t => (F ↑t).toHomeomorph
+hj : Continuous fun tz => (G tz.1) tz.2
+hji : Continuous fun tz => (G tz.1).symm tz.2
+L : CompactChartTopData c.chart G K
+hml : ∀ y ∈ modelD ∩ modelA, y ∈ c.chart.source
+hStdP : whitneyPt 4 (-1) ∈ modelD ∩ modelA
+hStdQ : whitneyPt 4 1 ∈ modelD ∩ modelA
+hps : whitneyPt 4 (-1) ∈ c.chart.source
+hqs : whitneyPt 4 1 ∈ c.chart.source
+hp : p ∈ D ∩ A
+hq : q ∈ D ∩ A
+hpt : p ∈ c.chart.target
+hqt : q ∈ c.chart.target
+hne : p ≠ q
+x : S
+hx : x ∈ D ∩ A
+ht : x ∈ c.chart.target
+hys : ↑c.chart.symm x ∈ c.chart.source
+⊢ x ∈ D
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:63:8: error: Tactic `assumption` failed
+
+case refine_2
+S : Type
+inst✝¹ : TopologicalSpace S
+D A : Set S
+p q : S
+inst✝ : T2Space S
+c : AdaptedPair S D A p q
+K : Set Space
+hK : IsCompact K
+hKs : K ⊆ whitneyDom 4 c.η
+F : ℝ → Space ≃ₘ[ℝ] Space
+hF : ContDiff ℝ ∞ fun p => (F p.1) p.2
+hFi : ContDiff ℝ ∞ fun p => (F p.1).symm p.2
+hfix : ∀ (t : ℝ), ∀ y ∉ K, (F t) y = y ∧ (F t).symm y = y
+hzero : ∀ t ≤ 0, ∀ (y : Space), (F t) y = y
+left✝ : ∀ (t : ℝ), 1 ≤ t → ∀ (y : Space), (F t) y = (F 1) y
+havoid : ∀ y ∈ whitneyA 4 2, (F 1) y ∉ whitneyB 4 2
+G : ↑I → Standard ≃ₜ Standard := fun t => (F ↑t).toHomeomorph
+hj : Continuous fun tz => (G tz.1) tz.2
+hji : Continuous fun tz => (G tz.1).symm tz.2
+L : CompactChartTopData c.chart G K
+hml : ∀ y ∈ modelD ∩ modelA, y ∈ c.chart.source
+hStdP : whitneyPt 4 (-1) ∈ modelD ∩ modelA
+hStdQ : whitneyPt 4 1 ∈ modelD ∩ modelA
+hps : whitneyPt 4 (-1) ∈ c.chart.source
+hqs : whitneyPt 4 1 ∈ c.chart.source
+hp : p ∈ D ∩ A
+hq : q ∈ D ∩ A
+hpt : p ∈ c.chart.target
+hqt : q ∈ c.chart.target
+hne : p ≠ q
+x : S
+hx : x ∈ D ∩ A
+ht : x ∈ c.chart.target
+hys : ↑c.chart.symm x ∈ c.chart.source
+⊢ x ∈ A
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:72:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.chart (↑c.chart.symm ((L.H 1) y))
+in the target expression
+  y ∈ c.chart.target
+
+S : Type
+inst✝¹ : TopologicalSpace S
+D A : Set S
+p q : S
+inst✝ : T2Space S
+c : AdaptedPair S D A p q
+K : Set Space
+hK : IsCompact K
+hKs : K ⊆ whitneyDom 4 c.η
+F : ℝ → Space ≃ₘ[ℝ] Space
+hF : ContDiff ℝ ∞ fun p => (F p.1) p.2
+hFi : ContDiff ℝ ∞ fun p => (F p.1).symm p.2
+hfix : ∀ (t : ℝ), ∀ y ∉ K, (F t) y = y ∧ (F t).symm y = y
+hzero : ∀ t ≤ 0, ∀ (y : Space), (F t) y = y
+left✝ : ∀ (t : ℝ), 1 ≤ t → ∀ (y : Space), (F t) y = (F 1) y
+havoid : ∀ y ∈ whitneyA 4 2, (F 1) y ∉ whitneyB 4 2
+G : ↑I → Standard ≃ₜ Standard := fun t => (F ↑t).toHomeomorph
+hj : Continuous fun tz => (G tz.1) tz.2
+hji : Continuous fun tz => (G tz.1).symm tz.2
+L : CompactChartTopData c.chart G K
+hml : ∀ y ∈ modelD ∩ modelA, y ∈ c.chart.source
+hStdP : whitneyPt 4 (-1) ∈ modelD ∩ modelA
+hStdQ : whitneyPt 4 1 ∈ modelD ∩ modelA
+hps : whitneyPt 4 (-1) ∈ c.chart.source
+hqs : whitneyPt 4 1 ∈ c.chart.source
+hp : p ∈ D ∩ A
+hq : q ∈ D ∩ A
+hpt : p ∈ c.chart.target
+hqt : q ∈ c.chart.target
+hne : p ≠ q
+hlocal : ∀ x ∈ D ∩ A, x ∈ c.chart.target → x ∈ {p, q}
+y : S
+hy : y ∈ D
+hx : (L.H 1) y ∈ ⇑(L.H 1) '' D ∩ A
+ht : ↑c.chart (↑c.chart.symm ((L.H 1) y)) ∈ c.chart.target
+hxs : ↑c.chart.symm ((L.H 1) y) ∈ c.chart.source
+⊢ y ∈ c.chart.target
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/dev/probe/R11FLocal.lean:83:4: error: Type mismatch
+  hzero 0 le_rfl y
+has type
+  (F 0) y = y
+but is expected to have type
+  (G 0) y x✝ = (Homeomorph.refl Standard) y x✝
+
+exit=1 killed=None peak_rss_kb=4353072 secs=12 run=004-R11FLocal

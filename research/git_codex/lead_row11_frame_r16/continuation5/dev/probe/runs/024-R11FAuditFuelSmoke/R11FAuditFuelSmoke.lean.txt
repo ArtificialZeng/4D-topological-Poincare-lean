@@ -1,0 +1,47 @@
+import Lean
+
+open Lean Elab Command
+
+private def requireOwner (env : Environment) (name owner : Name) : CommandElabM Unit := do
+  let some idx := env.getModuleIdxFor? name | throwError "Declaration missing: {name}"
+  unless env.header.moduleNames[idx.toNat]! == owner do
+    throwError "{name} must come from {owner}"
+
+private def requireUse (env : Environment) (name dependency : Name) : CommandElabM Unit := do
+  let some decl := env.find? name | throwError "Declaration missing: {name}"
+  let some body := decl.value? (allowOpaque := true) | throwError "Body missing: {name}"
+  unless body.getUsedConstants.contains dependency do
+    throwError "{name} must use {dependency}"
+
+private def dependencies (ci : ConstantInfo) : List Name :=
+  let iface := ci.type.getUsedConstants.toList
+  let term := (ci.value? (allowOpaque := true)).toList.flatMap
+    (fun v => v.getUsedConstants.toList)
+  let extra := match ci with
+    | .inductInfo v => v.all ++ v.ctors
+    | .recInfo v => v.rules.flatMap (fun r => r.ctor :: r.rhs.getUsedConstants.toList)
+    | _ => []
+  iface ++ term ++ extra
+
+private def visit (env : Environment) :
+    Nat → List Name → Std.HashSet Name → Std.HashSet Name →
+      Except String (Nat × Array Name)
+  | _, [], seen, axioms => .ok (seen.size,axioms.toArray)
+  | 0, _ :: _, _, _ => .error "Audit fuel exhausted"
+  | fuel + 1, n :: more, seen, axioms =>
+    if seen.contains n then visit env fuel more seen axioms
+    else
+      match env.find? n with
+      | none => .error (s!"Missing dependency {n}")
+      | some ci =>
+        if ci.isAxiom && !(#[`Quot.sound,`Classical.choice,`propext].contains n) then
+          .error (s!"Forbidden closure axiom {n}")
+        else
+          let ax := if ci.isAxiom then axioms.insert n else axioms
+          visit env fuel (dependencies ci ++ more) (seen.insert n) ax
+
+run_cmd do
+  let env := (← getEnv).setExporting false
+  match visit env 200000 [`Nat.add] {} {} with
+  | .error msg => throwError "{msg}"
+  | .ok (n,axes) => liftIO <| IO.println s!"FUEL_TEST {n} {axes}"

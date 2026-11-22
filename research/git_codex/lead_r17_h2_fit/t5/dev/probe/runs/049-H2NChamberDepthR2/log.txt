@@ -1,0 +1,216 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:224:22: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+x : ↑F_rest
+y : ↑(W U)
+hy : y ∈ D x
+hyO : y ∈ (L x).openSet
+h1 : ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ (fun w => φ x w * (L x).fn w) y
+w : ↑(W U)
+x✝ : w ∈ (L x).openSet
+⊢ w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = φ x x_1 * (L x).fn x_1}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:228:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:228:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if w ∈ D x then ?m.1569 else ?m.1570
+in the target expression
+  w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = ?m.1521}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+x : ↑F_rest
+y : ↑(W U)
+hy : y ∉ D x
+w : ↑(W U)
+hw : w ∈ (D x)ᶜ
+⊢ w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = ?m.1521}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:229:72: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:291:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:386:12: error: Type mismatch: After simplification, term
+  ContinuousAt.tendsto hcont
+ has type
+  Tendsto (fun t => ↑e.symm (↑e y + t • v)) (𝓝 0) (𝓝 (↑e.symm (↑e y)))
+but is expected to have type
+  Tendsto (fun t => ↑e.symm (↑e y + t • v)) (𝓝 0) (𝓝 y)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:428:69: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:433:69: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+
+exit=1 killed=None peak_rss_kb=4935488 secs=41 run=049-H2NChamberDepthR2

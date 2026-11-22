@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/A3RPhysicalDepth.lean:50:38: error: unsolved goals
+case e'_9
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+x : ↑(W U)
+hx : physicalDepth x = 0
+q : ℝ → ℝ := fun t => t * (1 - t)
+t : ℝ := ↑(↑x).2
+⊢ 1 - 2 * t = 1 * ((fun x => 1) - id) t + id t * (0 - 1)
+
+exit=1 killed=None peak_rss_kb=4743744 secs=18 run=039-A3RPhysicalDepth

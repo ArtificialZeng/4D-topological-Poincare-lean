@@ -1,0 +1,99 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:36:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  projIcc 0 1 ⋯ ↑(↑x).2
+in the target expression
+  ((↑x).1, projIcc 0 1 ⋯ (productHeightR2 x)) = ↑x
+
+x : ↑PW
+⊢ ((↑x).1, projIcc 0 1 ⋯ (productHeightR2 x)) = ↑x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:51:4: error: Type mismatch: After simplification, term
+  HasDerivAt.sub (hasDerivAt_const t (productHeightR2 x)) (hasDerivAt_id t)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x_1 => productHeightR2 x) - id) (-1) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ φ (-1) t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:55:35: error: Invalid argument name `a` for function `contMDiffOn_projIcc`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `x`: a̵x̲
+  • `y`: a̵y̲
+  • `x`: a̵x̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:55:65: error: Application type mismatch: The argument
+  zero_le_one
+has type
+  0 ≤ 1
+but is expected to have type
+  Fact (?m.202 < ?m.203)
+in the application
+  @contMDiffOn_projIcc ?m.202 ?m.203 zero_le_one
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:106:6: error: Tactic `left` failed: target is not an inductive datatype
+
+case inl.hNear
+x : ↑(W productCapR2)
+hx : x ∈ closure productBoundaryR2.N ∩ productTriadR2.carrier
+hx01 : productHeightR2 x ∈ Icc 0 1
+hbuild :
+  ∀ (T : ℝ),
+    MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1) →
+      productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper →
+        (∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N) →
+          Nonempty (B2CProductCollarFiber productBoundaryR2 x)
+h : productHeightR2 x ∈ Iic (1 / 8)
+T : ℝ := ⋯
+h01 : MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1)
+⊢ ∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:115:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case inl.hFace
+x : ↑(W productCapR2)
+hx : x ∈ closure productBoundaryR2.N ∩ productTriadR2.carrier
+hx01 : productHeightR2 x ∈ Icc 0 1
+hbuild :
+  ∀ (T : ℝ),
+    MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1) →
+      productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper →
+        (∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N) →
+          Nonempty (B2CProductCollarFiber productBoundaryR2 x)
+h : productHeightR2 x ∈ Iic (1 / 8)
+T : ℝ := ⋯
+h01 : MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1)
+⊢ productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:126:27: error(lean.unknownIdentifier): Unknown identifier `le_sub_self`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:128:6: error: Tactic `right` failed: target is not an inductive datatype
+
+case inr.hNear
+x : ↑(W productCapR2)
+hx : x ∈ closure productBoundaryR2.N ∩ productTriadR2.carrier
+hx01 : productHeightR2 x ∈ Icc 0 1
+hbuild :
+  ∀ (T : ℝ),
+    MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1) →
+      productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper →
+        (∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N) →
+          Nonempty (B2CProductCollarFiber productBoundaryR2 x)
+h : productHeightR2 x ∈ Ici (7 / 8)
+T : ℝ := ⋯
+hT : T ≤ 0
+h01 : MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1)
+⊢ ∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/dev/probe/B2CProductCollarR3.lean:138:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case inr.hFace
+x : ↑(W productCapR2)
+hx : x ∈ closure productBoundaryR2.N ∩ productTriadR2.carrier
+hx01 : productHeightR2 x ∈ Icc 0 1
+hbuild :
+  ∀ (T : ℝ),
+    MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1) →
+      productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper →
+        (∀ t ∈ uIcc 0 T, t ≠ 0 → productLine x t ∈ productBoundaryR2.N) →
+          Nonempty (B2CProductCollarFiber productBoundaryR2 x)
+h : productHeightR2 x ∈ Ici (7 / 8)
+T : ℝ := ⋯
+hT : T ≤ 0
+h01 : MapsTo (fun t => productHeightR2 x - t) (uIcc 0 T) (Icc 0 1)
+⊢ productLine x T ∈ productTriadR2.lower ∪ productTriadR2.upper
+
+exit=1 killed=None peak_rss_kb=4659104 secs=32 run=061-B2CProductCollarR3

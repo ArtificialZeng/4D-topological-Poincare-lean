@@ -1,0 +1,619 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:40:26: error: Type mismatch
+  ContDiff.pow (ContinuousLinearMap.contDiff ?m.37) 2
+has type
+  ContDiff ?m.38 ?m.43 fun x => ?m.37 x ^ 2
+but is expected to have type
+  ContDiff ℝ ∞ fun x => x.ofLp j.succ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:46:53: error: Function expected at
+  v
+but this term has type
+  ?m.34
+
+Note: Expected a function because this term is being applied to the argument
+  (Equiv.swap 0 k i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:43:18: error: Invalid argument name `f` for function `DFunLike.coe`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `R`: f̵R̲
+  • `S`: f̵S̲
+  • `σ`: f̵σ̲
+  • `σ'`: f̵σ̲'̲
+  • `M`: f̵M̲
+  • `M₂`: f̵M̲₂̲
+  • `toLinearMap`: f̵t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
+  • `a`: f̵a̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:55:15: error: 'change' tactic failed, pattern
+  |σ * v.ofLp ((Equiv.swap 0 k) i)| ^ 2 = |v.ofLp ((Equiv.swap 0 k) i)| ^ 2
+is not definitionally equal to target
+  ‖((coordRotL k σ hσ) v).ofLp i‖ ^ 2 = ‖v.ofLp ((Equiv.swap 0 k) i)‖ ^ 2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:69:32: error: Type mismatch
+  ContDiff.comp_contDiffOn (ContinuousLinearMap.contDiff ?m.66) hg
+has type
+  ContDiffOn ℝ ∞ (⇑?m.66 ∘ g) s
+but is expected to have type
+  ContDiffOn ℝ ∞ (fun x => (headVec (f x) (g x)).ofLp j.succ) s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:83:33: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+y : Ball4
+hy : y ∈ {y | ‖↑y‖ < 1}
+⊢ ‖↑(if h : ‖↑y‖ < 1 then ⟨↑y + e0, ⋯⟩ else ⟨0, ⋯⟩) - e0‖ < 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:84:42: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ {z | ‖↑z - e0‖ < 1}
+but is expected to have type
+  ?m.396 < ?m.397
+in the application
+  LT.lt.le hz
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:84:33: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+z : EuclideanHalfSpace 4
+hz : z ∈ {z | ‖↑z - e0‖ < 1}
+⊢ ‖↑(if h : ‖↑z - e0‖ ≤ 1 then ⟨↑z - e0, ⋯⟩ else ⟨0, ⋯⟩)‖ < 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:85:62: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ {y | ‖↑y‖ < 1}
+but is expected to have type
+  ?m.402 < ?m.403
+in the application
+  LT.lt.le hy
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:85:31: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+y : Ball4
+hy : y ∈ {y | ‖↑y‖ < 1}
+⊢ ↑(if h : ‖↑(if h : ‖↑y‖ < 1 then ⟨↑y + e0, ⋯⟩ else ⟨0, ⋯⟩) - e0‖ ≤ 1 then
+        ⟨↑(if h : ‖↑y‖ < 1 then ⟨↑y + e0, ⋯⟩ else ⟨0, ⋯⟩) - e0, ⋯⟩
+      else ⟨0, ⋯⟩) =
+    ↑y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:86:63: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ {z | ‖↑z - e0‖ < 1}
+but is expected to have type
+  ?m.408 < ?m.409
+in the application
+  LT.lt.le hz
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:86:32: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+z : EuclideanHalfSpace 4
+hz : z ∈ {z | ‖↑z - e0‖ < 1}
+⊢ ↑(if h : ‖↑(if h : ‖↑z - e0‖ ≤ 1 then ⟨↑z - e0, ⋯⟩ else ⟨0, ⋯⟩)‖ < 1 then
+        ⟨↑(if h : ‖↑z - e0‖ ≤ 1 then ⟨↑z - e0, ⋯⟩ else ⟨0, ⋯⟩) + e0, ⋯⟩
+      else ⟨0, ⋯⟩) =
+    ↑z
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:90:86: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+y : { x // x ∈ Metric.closedBall 0 1 }
+hy : y ∈ {y | ‖↑y‖ < 1}
+⊢ ↑(if h : ‖↑y‖ < 1 then ⟨↑y + e0, ⋯⟩ else ⟨0, ⋯⟩) = ↑y + ?m.264
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:92:95: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ {z | ‖↑z - e0‖ < 1}
+but is expected to have type
+  ?m.410 < ?m.411
+in the application
+  LT.lt.le hz
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:92:86: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+z : { x // 0 ≤ x.ofLp 0 }
+hz : z ∈ {z | ‖↑z - e0‖ < 1}
+⊢ ↑(if h : ‖↑z - e0‖ ≤ 1 then ⟨↑z - e0, ⋯⟩ else ⟨0, ⋯⟩) = ↑z - ?m.311
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:71:83: error: unsolved goals
+x : Ball4
+hx : ‖↑x‖ < 1
+e0 : Euclidean4 := EuclideanSpace.single 0 1
+he0 : ∀ (v : Euclidean4), ‖v‖ < 1 → 0 ≤ (v + e0).ofLp 0
+⊢ BallLocalChart x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:83:42: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:84:48: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:85:59: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hy.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:86:60: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:90:95: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:109:4: error: 'change' tactic failed, pattern
+  0 < σ * (↑x).ofLp ((Equiv.swap 0 k) 0)
+is not definitionally equal to target
+  0 < (R ↑x).ofLp 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:120:56: error: Type mismatch: After simplification, term
+  y.property
+ has type
+  True
+but is expected to have type
+  ‖↑y‖ ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:131:92: error: Type mismatch
+  (↑R).left_inv ?m.520
+has type
+  (↑R).invFun ((↑↑R).toFun ?m.520) = ?m.520
+but is expected to have type
+  R (invA ↑z) = headVec (√(1 - tailSq ↑z) - (↑z).ofLp 0) ↑z
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:154:34: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1152) {α : Sort ?u.588} {t : ?m.1152 → α} {e : ¬?m.1152 → α}, dite ?m.1152 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:161:10: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1264) {α : Sort ?u.628} {t : ?m.1264 → α} {e : ¬?m.1264 → α}, dite ?m.1264 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:166:34: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1338) {α : Sort ?u.659} {t : ?m.1338 → α} {e : ¬?m.1338 → α}, dite ?m.1338 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:173:10: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1471) {α : Sort ?u.708} {t : ?m.1471 → α} {e : ¬?m.1471 → α}, dite ?m.1471 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:174:15: error(lean.invalidField): Invalid field notation: Type of
+  if h : tailSq ?m.1480 < 1 ∧ ?m.1485 then ?m.1491 h else ?m.1494 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:186:59: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1570) {α : Sort ?u.749} {t : ?m.1570 → α} {e : ¬?m.1570 → α}, dite ?m.1570 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:190:10: error: Invalid projection: Projections cannot be used on functions, and
+  dite_eq_left
+has function type
+  ∀ (hc : ?m.1644) {α : Sort ?u.778} {t : ?m.1644 → α} {e : ¬?m.1644 → α}, dite ?m.1644 t e = t hc
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:191:15: error(lean.invalidField): Invalid field notation: Type of
+  if h : 0 < (R ?m.1656).ofLp 0 then ?m.1668 h else ?m.1671 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:202:30: error: Type mismatch
+  (R ↑y).ofLp j.succ
+has type
+  (fun x => ℝ) j.succ
+but is expected to have type
+  ?m.1692 j.succ
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:210:17: error(lean.invalidField): Invalid field notation: Type of
+  if h : 0 < (R ↑y).ofLp 0 then ?m.1787 h else ?m.1790 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:216:39: error(lean.unknownIdentifier): Unknown identifier `continuous_piLp_iff`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:222:17: error(lean.invalidField): Invalid field notation: Type of
+  if h : tailSq ↑z < 1 ∧ (↑z).ofLp 0 < √(1 - tailSq ↑z) then ?m.1951 h else ?m.1954 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:232:25: error(lean.invalidField): Invalid field notation: Type of
+  if h : 0 < (R ↑y).ofLp 0 then ?m.2271 h else ?m.2274 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:237:35: error(lean.unknownIdentifier): Unknown identifier `contMDiff_coe_euclideanHalfSpace`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallModel.lean:240:13: error(lean.invalidField): Invalid field notation: Type of
+  if h : tailSq ↑z < 1 ∧ (↑z).ofLp 0 < √(1 - tailSq ↑z) then ?m.2511 h else ?m.2514 h
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `Array.Mem.val`
+  • `Lake.Hash.val`
+  • `Lean.ExprStructEq.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `ST.Out.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.LLVM.AttributeIndex.val`
+  • `Lean.LLVM.CodegenFileType.val`
+  • `Lean.LLVM.DLLStorageClass.val`
+  • `Lean.LLVM.IntPredicate.val`
+  • `Lean.LLVM.Linkage.val`
+  • `Lean.LLVM.Visibility.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Meta.UnificationHintEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrderInductionData.Extension.val`
+  • `Lean.Elab.ComputedFields.Context.val`
+  • `Lean.Elab.Term.LetRecToLift.val`
+  • `Lean.Elab.Term.NamedArg.val`
+  • `Lean.Meta.Match.Example.val`
+  • `Lean.Meta.Match.Pattern.val`
+  • `Lean.Meta.Sym.BitVecValue.val`
+  • `Lean.Meta.Sym.FinValue.val`
+  • `Lean.Meta.SynthInstance.Instance.val`
+  • `Mathlib.Tactic.Determinant.Cert.val`
+  • `Std.Sat.AIG.Fanin.val`
+  • `Std.Time.Internal.UnitVal.val`
+  • `Lean.Compiler.LCNF.FixedParams.AbsValue.val`
+  • `Lean.Elab.Term.StructInst.FieldView.val`
+  • `Lean.Meta.Try.Collector.InductionCandidate.val`
+  • `Mathlib.Tactic.Ring.Common.Result.val`
+  • `Std.Tactic.BVDecide.BVExpr.WithCache.val`
+
+exit=1 killed=None peak_rss_kb=4900400 secs=20 run=034-H2NBallModel

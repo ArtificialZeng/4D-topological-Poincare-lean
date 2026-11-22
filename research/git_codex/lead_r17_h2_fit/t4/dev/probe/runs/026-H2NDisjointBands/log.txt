@@ -1,0 +1,925 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:48:50: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+f g : ↑(W U) → ℝ
+V W' : (x : ↑(W U)) → TangentSpace fiveModel x
+O : Set ↑(W U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+x : ↑(W U)
+hx : x ∈ O
+hf : EqOn f g O
+hV : ∀ y ∈ O, V y = W' y
+h1 : f =ᶠ[𝓝 x] g
+hd : mfderiv% f x = mfderiv% g x
+⊢ (NormedSpace.fromTangentSpace (f x)) ((mfderiv% g x) (W' x)) =
+    (NormedSpace.fromTangentSpace (g x)) ((mfderiv% g x) (W' x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:76:4: error(lean.unknownIdentifier): Unknown constant `ContMDiffVectorBundle.contMDiff_smul_section`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:79:4: error(lean.unknownIdentifier): Unknown constant `ContMDiffVectorBundle.contMDiff_smul_section`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:80:8: error(lean.unknownIdentifier): Unknown constant `ContMDiffVectorBundle.contMDiff_add_section`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:143:84: error: Tactic `rfl` failed: The left-hand side
+  (((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+      (Homeomorph.sumProdDistrib.symm
+        ((A.side_chart.sumCongr B.side_chart) ((unionHomeo ⋯ ⋯ ⋯).symm (e (Sum.inl y)))))).2
+is not definitionally equal to the right-hand side
+  (A.side_chart y).2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+e : ↑A.side ⊕ ↑B.side ≃ₜ ↑(A.side ∪ B.side) := unionHomeo ⋯ ⋯ ⋯
+y : ↑A.side
+⊢ (((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+        (Homeomorph.sumProdDistrib.symm
+          ((A.side_chart.sumCongr B.side_chart) ((unionHomeo ⋯ ⋯ ⋯).symm (e (Sum.inl y)))))).2 =
+    (A.side_chart y).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:149:84: error: Tactic `rfl` failed: The left-hand side
+  (((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+      (Homeomorph.sumProdDistrib.symm
+        ((A.side_chart.sumCongr B.side_chart) ((unionHomeo ⋯ ⋯ ⋯).symm (e (Sum.inr y)))))).2
+is not definitionally equal to the right-hand side
+  (B.side_chart y).2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+e : ↑A.side ⊕ ↑B.side ≃ₜ ↑(A.side ∪ B.side) := unionHomeo ⋯ ⋯ ⋯
+y : ↑B.side
+⊢ (((unionHomeo ⋯ ⋯ ⋯).prodCongr (Homeomorph.refl ↑unitInterval))
+        (Homeomorph.sumProdDistrib.symm
+          ((A.side_chart.sumCongr B.side_chart) ((unionHomeo ⋯ ⋯ ⋯).symm (e (Sum.inr y)))))).2 =
+    (B.side_chart y).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:194:15: error: Tactic `tauto` failed
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+⊢ x ∈ CA.bands.low ∪ CA.bands.high ∪ CA.bands.side ∪ (CB.bands.low ∪ CB.bands.high ∪ CB.bands.side) ↔
+    x ∈ CA.bands.low ∪ CB.bands.low ∪ (CA.bands.high ∪ CB.bands.high) ∪ (CA.bands.side ∪ CB.bands.side)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:197:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  G.height x ≤ max CA.bands.δ CB.bands.δ
+
+case inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CA.bands.low
+⊢ G.height x ≤ max CA.bands.δ CB.bands.δ
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:198:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  G.height x ≤ max CA.bands.δ CB.bands.δ
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CB.bands.low
+⊢ G.height x ≤ max CA.bands.δ CB.bands.δ
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:201:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  1 - max CA.bands.δ CB.bands.δ ≤ G.height x
+
+case inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CA.bands.high
+⊢ 1 - max CA.bands.δ CB.bands.δ ≤ G.height x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:202:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  1 - max CA.bands.δ CB.bands.δ ≤ G.height x
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CB.bands.high
+⊢ 1 - max CA.bands.δ CB.bands.δ ≤ G.height x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:236:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  MapsTo line (Icc (G.height x - 1) (G.height x)) (CA.bands.side ∪ CB.bands.side)
+
+case inl.refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CA.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CA.germ.height x - 1) (CA.germ.height x)) CA.bands.side
+hic : IsMIntegralCurveOn line CA.germ.V (Icc (CA.germ.height x - 1) (CA.germ.height x))
+hht : ∀ t ∈ Icc (CA.germ.height x - 1) (CA.germ.height x), CA.germ.height (line t) = CA.germ.height x - t
+hxA : h x = CA.germ.height x
+⊢ MapsTo line (Icc (G.height x - 1) (G.height x)) (CA.bands.side ∪ CB.bands.side)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:237:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  IsMIntegralCurveOn line G.V (Icc (G.height x - 1) (G.height x))
+
+case inl.refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CA.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CA.germ.height x - 1) (CA.germ.height x)) CA.bands.side
+hic : IsMIntegralCurveOn line CA.germ.V (Icc (CA.germ.height x - 1) (CA.germ.height x))
+hht : ∀ t ∈ Icc (CA.germ.height x - 1) (CA.germ.height x), CA.germ.height (line t) = CA.germ.height x - t
+hxA : h x = CA.germ.height x
+⊢ IsMIntegralCurveOn line G.V (Icc (G.height x - 1) (G.height x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:239:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  t ∈ Icc (G.height x - 1) (G.height x)
+
+case inl.refine_3
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CA.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CA.germ.height x - 1) (CA.germ.height x)) CA.bands.side
+hic : IsMIntegralCurveOn line CA.germ.V (Icc (CA.germ.height x - 1) (CA.germ.height x))
+hht : ∀ t ∈ Icc (CA.germ.height x - 1) (CA.germ.height x), CA.germ.height (line t) = CA.germ.height x - t
+hxA : h x = CA.germ.height x
+t : ℝ
+ht : t ∈ Icc (G.height x - 1) (G.height x)
+⊢ G.height (line t) = G.height x - t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:244:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  MapsTo line (Icc (G.height x - 1) (G.height x)) (CA.bands.side ∪ CB.bands.side)
+
+case inr.refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CB.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CB.germ.height x - 1) (CB.germ.height x)) CB.bands.side
+hic : IsMIntegralCurveOn line CB.germ.V (Icc (CB.germ.height x - 1) (CB.germ.height x))
+hht : ∀ t ∈ Icc (CB.germ.height x - 1) (CB.germ.height x), CB.germ.height (line t) = CB.germ.height x - t
+hxB : h x = CB.germ.height x
+⊢ MapsTo line (Icc (G.height x - 1) (G.height x)) (CA.bands.side ∪ CB.bands.side)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:245:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  IsMIntegralCurveOn line G.V (Icc (G.height x - 1) (G.height x))
+
+case inr.refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CB.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CB.germ.height x - 1) (CB.germ.height x)) CB.bands.side
+hic : IsMIntegralCurveOn line CB.germ.V (Icc (CB.germ.height x - 1) (CB.germ.height x))
+hht : ∀ t ∈ Icc (CB.germ.height x - 1) (CB.germ.height x), CB.germ.height (line t) = CB.germ.height x - t
+hxB : h x = CB.germ.height x
+⊢ IsMIntegralCurveOn line G.V (Icc (G.height x - 1) (G.height x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:247:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  t ∈ Icc (G.height x - 1) (G.height x)
+
+case inr.refine_3
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+CA : ComponentCollarData A
+CB : ComponentCollarData B
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+hSep : ∃ KA KB, IsCompact KA ∧ IsCompact KB ∧ A.carrier ⊆ interior KA ∧ B.carrier ⊆ interior KB ∧ Disjoint KA KB
+KA : Set ↑(W U) := Classical.choose hSep
+KB : Set ↑(W U) := Classical.choose ⋯
+hS :
+  IsCompact (Classical.choose hSep) ∧
+    IsCompact (Classical.choose ⋯) ∧
+      A.carrier ⊆ interior (Classical.choose hSep) ∧
+        B.carrier ⊆ interior (Classical.choose ⋯) ∧ Disjoint (Classical.choose hSep) (Classical.choose ⋯)
+hKA : IsCompact KA
+hKB : IsCompact KB
+hAi : A.carrier ⊆ interior KA
+hBi : B.carrier ⊆ interior KB
+hKAB : Disjoint KA KB
+hCut :
+  ∃ φ, ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ ∧ (∀ (x : ↑(W U)), φ x ∈ Icc 0 1) ∧ (∀ x ∈ KA, φ x = 1) ∧ ∀ x ∈ KB, φ x = 0
+φ : ↑(W U) → ℝ := Classical.choose hCut
+hφs :
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (Classical.choose hCut) ∧
+    (∀ (x : ↑(W U)), Classical.choose hCut x ∈ Icc 0 1) ∧
+      (∀ x ∈ KA, Classical.choose hCut x = 1) ∧ ∀ x ∈ KB, Classical.choose hCut x = 0
+hφ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ φ
+hφ_A : ∀ x ∈ KA, φ x = 1
+hφ_B : ∀ x ∈ KB, φ x = 0
+h : ↑(W U) → ℝ := fun x => φ x * CA.germ.height x + (1 - φ x) * CB.germ.height x
+V : (x : ↑(W U)) → TangentSpace fiveModel x := fun x => φ x • CA.germ.V x + (1 - φ x) • CB.germ.V x
+hhA : EqOn h CA.germ.height (interior KA)
+hhB : EqOn h CB.germ.height (interior KB)
+hVA : ∀ x ∈ interior KA, V x = CA.germ.V x
+hVB : ∀ x ∈ interior KB, V x = CB.germ.V x
+G : A3ProductGerm (disjointTriadUnion A B hd) :=
+  { height := h, smooth := ⋯, height_range := ⋯, height_low := ⋯, height_high := ⋯, height_side := ⋯, V := V,
+    V_smooth := ⋯, tangent := ⋯ }
+hAl : CA.bands.low ⊆ A.carrier
+hAh : CA.bands.high ⊆ A.carrier
+hAs : CA.bands.side ⊆ A.carrier
+hBl : CB.bands.low ⊆ B.carrier
+hBh : CB.bands.high ⊆ B.carrier
+hBs : CB.bands.side ⊆ B.carrier
+nearA : Set ↑(W U) := ↑CA.bands.near ∩ interior KA
+nearB : Set ↑(W U) := ↑CB.bands.near ∩ interior KB
+near : Opens ↑(W U) := { carrier := nearA ∪ nearB, is_open' := ⋯ }
+hclA_disjB : Disjoint (closure[instTopologicalSpaceSubtype] nearA) B.carrier
+hclB_disjA : Disjoint (closure[instTopologicalSpaceSubtype] nearB) A.carrier
+x : ↑(W U)
+hx : x ∈ CB.bands.side
+line : ℝ → ↑(W U)
+h0 : line 0 = x
+hmap : MapsTo line (Icc (CB.germ.height x - 1) (CB.germ.height x)) CB.bands.side
+hic : IsMIntegralCurveOn line CB.germ.V (Icc (CB.germ.height x - 1) (CB.germ.height x))
+hht : ∀ t ∈ Icc (CB.germ.height x - 1) (CB.germ.height x), CB.germ.height (line t) = CB.germ.height x - t
+hxB : h x = CB.germ.height x
+t : ℝ
+ht : t ∈ Icc (G.height x - 1) (G.height x)
+⊢ G.height (line t) = G.height x - t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:143:54: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumSide, Homeomorph.trans_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NDisjointBands.lean:149:54: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumSide, Homeomorph.trans_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4905344 secs=34 run=026-H2NDisjointBands

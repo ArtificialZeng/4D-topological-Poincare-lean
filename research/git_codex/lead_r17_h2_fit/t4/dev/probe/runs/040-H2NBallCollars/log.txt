@@ -1,0 +1,930 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:97:27: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_closedBall]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:99:39: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  True
+but is expected to have type
+  ‖↑(↑x).1‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:118:2: error: Type mismatch: After simplification, term
+  ContMDiffAt.comp m (ContMDiff.contMDiffAt (ContDiff.contMDiff (ContinuousLinearMap.contDiff L))) hf
+ has type
+  ContMDiffAt I (𝓡 1) ∞ (⇑L ∘ fun x => (↑(f x)).ofLp 0) m
+but is expected to have type
+  ContMDiffAt I (𝓡 1) ∞ (↑(extChartAt (𝓡∂ 1) (f m)) ∘ f) m
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:126:31: error(lean.unknownIdentifier): Unknown identifier `Cylinder.spherePoint`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:133:35: error: Type mismatch: After simplification, term
+  x.1.property
+ has type
+  True
+but is expected to have type
+  ‖↑x.1‖ ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:144:56: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+a✝ :
+  2⁻¹ ≤
+    (↑(if h : 2⁻¹ < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+            else ((0, s0), CompactTriadInterface.collarZero)).2).ofLp
+      0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:147:45: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+a✝ : 1 - (↑q.2).ofLp 0 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:147:105: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+a✝ : ‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1‖ ≤ 2⁻¹
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:149:38: error: Type mismatch: After simplification, term
+  x.1.property
+ has type
+  True
+but is expected to have type
+  ‖↑x.1‖ ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:150:45: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+h1 : ‖↑x.1‖ ≤ 1
+a✝ : 1 / 2 ≤ 1 - ‖↑x.1‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:155:8: error: unsolved goals
+case snd
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+h1 : ‖↑x.1‖ ≤ 1
+hlt : 1 - ‖↑x.1‖ < 1 / 2
+⊢ (if h :
+          (↑(if h : 2⁻¹ < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+                    else ((0, s0), CompactTriadInterface.collarZero)).2).ofLp
+              0 <
+            2⁻¹ then
+        (⟨(1 -
+                (↑(if h : 2⁻¹ < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+                        else ((0, s0), CompactTriadInterface.collarZero)).2).ofLp
+                  0) •
+              ↑(if h : 2⁻¹ < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+                    else ((0, s0), CompactTriadInterface.collarZero)).1.2,
+            ⋯⟩,
+          (if h : 2⁻¹ < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+              else ((0, s0), CompactTriadInterface.collarZero)).1.1)
+      else (⟨0, ⋯⟩, 0)).2 =
+    x.2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:159:48: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+a✝ : 1 - (↑q.2).ofLp 0 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:160:70: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+hn : ‖(1 - (↑q.2).ofLp 0) • ↑q.1.2‖ = 1 - (↑q.2).ofLp 0
+a✝ : 1 - (↑q.2).ofLp 0 ≤ 1 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:163:10: error: unsolved goals
+case fst.fst
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+hn : ‖(1 - (↑q.2).ofLp 0) • ↑q.1.2‖ = 1 - (↑q.2).ofLp 0
+hgt : 1 / 2 < ‖(1 - (↑q.2).ofLp 0) • ↑q.1.2‖
+⊢ (if h : 2⁻¹ < ‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1‖ then
+          (((if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).2,
+              ⟨‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1‖⁻¹ •
+                  ↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1,
+                ⋯⟩),
+            normHalf ‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1‖
+              ⋯)
+        else ((0, s0), CompactTriadInterface.collarZero)).1.1 =
+    q.1.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:166:8: error: unsolved goals
+case snd.«0»
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+h0 : 0 ≤ (↑q.2).ofLp 0
+hn : ‖(1 - (↑q.2).ofLp 0) • ↑q.1.2‖ = 1 - (↑q.2).ofLp 0
+hgt : 1 / 2 < ‖(1 - (↑q.2).ofLp 0) • ↑q.1.2‖
+⊢ (↑(if h :
+                2⁻¹ <
+                  ‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1)
+                        else (⟨0, ⋯⟩, 0)).1‖ then
+              (((if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).2,
+                  ⟨‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1)
+                              else (⟨0, ⋯⟩, 0)).1‖⁻¹ •
+                      ↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0)).1,
+                    ⋯⟩),
+                ⟨toLp 2 fun x =>
+                    1 -
+                      ‖↑(if h : (↑q.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1)
+                            else (⟨0, ⋯⟩, 0)).1‖,
+                  ⋯⟩)
+            else ((0, s0), CompactTriadInterface.collarZero)).2).ofLp
+      0 =
+    (↑q.2).ofLp 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:173:94: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun x => x.2) {x | 1 / 2 < ‖↑x.1‖}
+x : { x // x ∈ Metric.closedBall 0 1 } × ↑unitInterval
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+a✝ : ‖(Subtype.val ∘ Prod.fst) x‖ = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:180:37: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun x => x.2) {x | 1 / 2 < ‖↑x.1‖}
+h2 : ContinuousOn (fun x => ‖↑x.1‖⁻¹ • ↑x.1) {x | 1 / 2 < ‖↑x.1‖}
+h3 : ContinuousOn (fun x => toLp 2 fun x_1 => 1 - ‖↑x.1‖) {x | 1 / 2 < ‖↑x.1‖}
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+⊢ (Bool.rec (motive := fun x_1 => x_1.Reflects (1 / 2 < ‖↑x.1‖) → Cylinder.P × EuclideanHalfSpace 1)
+          (fun h => ((0, s0), CompactTriadInterface.collarZero))
+          (fun h => ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)) (decide (1 / 2 < ‖↑x.1‖)) ⋯).1.1 =
+    x.2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:181:79: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun x => x.2) {x | 1 / 2 < ‖↑x.1‖}
+h2 : ContinuousOn (fun x => ‖↑x.1‖⁻¹ • ↑x.1) {x | 1 / 2 < ‖↑x.1‖}
+h3 : ContinuousOn (fun x => toLp 2 fun x_1 => 1 - ‖↑x.1‖) {x | 1 / 2 < ‖↑x.1‖}
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+⊢ ↑(Bool.rec (motive := fun x_1 => x_1.Reflects (1 / 2 < ‖↑x.1‖) → Cylinder.P × EuclideanHalfSpace 1)
+            (fun h => ((0, s0), CompactTriadInterface.collarZero))
+            (fun h => ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)) (decide (1 / 2 < ‖↑x.1‖)) ⋯).1.2 =
+    ‖↑x.1‖⁻¹ • ↑x.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:182:79: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun x => x.2) {x | 1 / 2 < ‖↑x.1‖}
+h2 : ContinuousOn (fun x => ‖↑x.1‖⁻¹ • ↑x.1) {x | 1 / 2 < ‖↑x.1‖}
+h3 : ContinuousOn (fun x => toLp 2 fun x_1 => 1 - ‖↑x.1‖) {x | 1 / 2 < ‖↑x.1‖}
+x : BallCyl
+hx : x ∈ {x | 1 / 2 < ‖↑x.1‖}
+⊢ ↑(Bool.rec (motive := fun x_1 => x_1.Reflects (1 / 2 < ‖↑x.1‖) → Cylinder.P × EuclideanHalfSpace 1)
+          (fun h => ((0, s0), CompactTriadInterface.collarZero))
+          (fun h => ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)) (decide (1 / 2 < ‖↑x.1‖)) ⋯).2 =
+    toLp 2 fun x_1 => 1 - ‖↑x.1‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:190:79: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun q => (1 - (↑q.2).ofLp 0) • ↑q.1.2) {q | (↑q.2).ofLp 0 < 1 / 2}
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+⊢ ↑(Bool.rec (motive := fun x => x.Reflects ((↑q.2).ofLp 0 < 1 / 2) → BallCyl) (fun h => (⟨0, ⋯⟩, 0))
+          (fun h => (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1)) (decide ((↑q.2).ofLp 0 < 1 / 2)) ⋯).1 =
+    (1 - (↑q.2).ofLp 0) • ↑q.1.2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:191:84: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+h1 : ContinuousOn (fun q => (1 - (↑q.2).ofLp 0) • ↑q.1.2) {q | (↑q.2).ofLp 0 < 1 / 2}
+q : (↑unitInterval × ↑Cylinder.Sphere3) × EuclideanHalfSpace 1
+hq : q ∈ {q | (↑q.2).ofLp 0 < 1 / 2}
+⊢ (Bool.rec (motive := fun x => x.Reflects ((↑q.2).ofLp 0 < 1 / 2) → BallCyl) (fun h => (⟨0, ⋯⟩, 0))
+        (fun h => (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1)) (decide ((↑q.2).ofLp 0 < 1 / 2)) ⋯).2 =
+    q.1.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:194:44: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_closedBall]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:198:27: error: 'change' tactic failed, pattern
+  ↑q.2 = ↑(e.symm (e q)).2
+is not definitionally equal to target
+  ↑(↑(e q)).1 = ↑(((fun q => (⟨↑q.2, ⋯⟩, q.1)) ∘ ⇑hD.symm) (e q)).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:199:8: error: 'change' tactic failed, pattern
+  q.1 = (e.symm (e q)).1
+is not definitionally equal to target
+  (↑(e q)).2 = (((fun q => (⟨↑q.2, ⋯⟩, q.1)) ∘ ⇑hD.symm) (e q)).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:201:4: error: Type mismatch
+  ContMDiff.comp (ContMDiff.comp ?m.1658 (Diffeomorph.contMDiff Cylinder.modelDiffeomorph.symm))
+    (Diffeomorph.contMDiff hD.symm)
+has type
+  ContMDiff (𝓡∂ 4) ?m.1724 ∞ ((?m.1657 ∘ ⇑Cylinder.modelDiffeomorph.symm) ∘ ⇑hD.symm)
+but is expected to have type
+  ContMDiff (𝓡∂ 4) triadModel ∞ ((fun q => (⟨↑q.2, ⋯⟩, q.1)) ∘ ⇑hD.symm)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:211:62: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+u : ↥Uopen
+a✝ : ‖↑↑u‖ = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:210:52: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+u : ↥Uopen
+⊢ ‖↑↑u‖⁻¹ * ‖↑↑u‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:214:55: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+u : ↥Uopen
+a✝ : ‖↑↑u‖ = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:216:37: error(lean.unknownIdentifier): Unknown identifier `contMDiff_coe_open.contMDiffAt`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:219:11: error: Function expected at
+  ContMDiffAt.inv hnorm
+but this term has type
+  ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, ℝ) ∞ (fun x => ‖↑↑x‖⁻¹) u
+
+Note: Expected a function because this term is being applied to the argument
+  (by linarith [u.property])
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:222:53: error: linarith failed to find a contradiction
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+x : BallCyl
+hx : x ∈ col0.source
+a✝ : ‖↑x.1‖ = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:236:53: error(lean.unknownIdentifier): Unknown identifier `contMDiffAt_of_open_embedding_symm`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:240:75: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+x : BallCyl
+hx : x ∈ col0.source
+hx0 : ↑x.1 ≠ 0
+hval : ContMDiffAt triadModel 𝓘(ℝ, Euclidean4) ∞ (fun y => ↑y.1) x
+hnorm : ContMDiffAt triadModel 𝓘(ℝ, ℝ) ∞ (fun y => ‖↑y.1‖) x
+g : BallCyl → Cylinder.P := fun y => (y.2, if h : 1 / 2 < ‖↑y.1‖ then ⟨‖↑y.1‖⁻¹ • ↑y.1, ⋯⟩ else s0)
+hg : ContMDiffAt triadModel Cylinder.I0 ∞ g x
+y : BallCyl
+hy : y ∈ col0.source
+⊢ (if h : 2⁻¹ < ‖↑y.1‖ then ((y.2, ⟨‖↑y.1‖⁻¹ • ↑y.1, ⋯⟩), normHalf ‖↑y.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero)).1 =
+    Cylinder.modelDiffeomorph (y.2, if h : 2⁻¹ < ‖↑y.1‖ then ⟨‖↑y.1‖⁻¹ • ↑y.1, ⋯⟩ else s0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:245:75: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+x : BallCyl
+hx : x ∈ col0.source
+hx0 : ↑x.1 ≠ 0
+hval : ContMDiffAt triadModel 𝓘(ℝ, Euclidean4) ∞ (fun y => ↑y.1) x
+hnorm : ContMDiffAt triadModel 𝓘(ℝ, ℝ) ∞ (fun y => ‖↑y.1‖) x
+h1 : ContMDiffAt triadModel (𝓡∂ 4) ∞ (fun y => (↑col0 y).1) x
+y : BallCyl
+hy : y ∈ col0.source
+⊢ (↑(if h : 2⁻¹ < ‖↑y.1‖ then ((y.2, ⟨‖↑y.1‖⁻¹ • ↑y.1, ⋯⟩), ⟨toLp 2 fun x => 1 - ‖↑y.1‖, ⋯⟩)
+            else ((0, s0), CompactTriadInterface.collarZero)).2).ofLp
+      0 =
+    ?m.2921 - ‖↑y.1‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:260:75: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ col0.target
+hq1 : ContMDiffAt triadModel Cylinder.I0 ∞ (fun p => p.1) q
+hq2 : ContMDiffAt triadModel 𝓘(ℝ, ℝ) ∞ (fun p => (↑p.2).ofLp 0) q
+hsph : ContMDiffAt triadModel 𝓘(ℝ, Euclidean4) ∞ (fun p => ↑p.1.2) q
+p : Cylinder.P × EuclideanHalfSpace 1
+hp : p ∈ col0.target
+⊢ ↑(if h : (↑p.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑p.2).ofLp 0) • ↑p.1.2, ⋯⟩, p.1.1) else (⟨0, ⋯⟩, 0)).1 =
+    (?m.3695 - (↑p.2).ofLp 0) • ↑p.1.2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:263:75: error: unsolved goals
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+q : Cylinder.P × EuclideanHalfSpace 1
+hq : q ∈ col0.target
+hq1 : ContMDiffAt triadModel Cylinder.I0 ∞ (fun p => p.1) q
+hq2 : ContMDiffAt triadModel 𝓘(ℝ, ℝ) ∞ (fun p => (↑p.2).ofLp 0) q
+hsph : ContMDiffAt triadModel 𝓘(ℝ, Euclidean4) ∞ (fun p => ↑p.1.2) q
+hball : ContMDiffAt triadModel (𝓡∂ 4) ∞ (fun p => (↑col0.symm p).1) q
+p : Cylinder.P × EuclideanHalfSpace 1
+hp : p ∈ col0.target
+⊢ (if h : (↑p.2).ofLp 0 < 2⁻¹ then (⟨(1 - (↑p.2).ofLp 0) • ↑p.1.2, ⋯⟩, p.1.1) else (⟨0, ⋯⟩, 0)).2 = p.1.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:278:4: error: unsolved goals
+case fst
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+hc0_inv : ContMDiffOn triadModel triadModel ∞ (↑col0.symm) col0.target
+col : OpenPartialHomeomorph BallCyl (↑{x | ‖↑x.1‖ = 1} × EuclideanHalfSpace 1) :=
+  col0 ≫ₕ (e.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).toOpenPartialHomeomorph
+hfwd : ContMDiffOn triadModel triadModel ∞ (↑col) col.source
+hinv : ContMDiffOn triadModel triadModel ∞ (↑col.symm) col.target
+hzi : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), (a, CompactTriadInterface.collarZero) ∈ col.target
+q : Cylinder.P
+⊢ ↑q.2 = ↑(↑(sorry q)).1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:279:4: error: unsolved goals
+case snd
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+hc0_inv : ContMDiffOn triadModel triadModel ∞ (↑col0.symm) col0.target
+col : OpenPartialHomeomorph BallCyl (↑{x | ‖↑x.1‖ = 1} × EuclideanHalfSpace 1) :=
+  col0 ≫ₕ (e.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).toOpenPartialHomeomorph
+hfwd : ContMDiffOn triadModel triadModel ∞ (↑col) col.source
+hinv : ContMDiffOn triadModel triadModel ∞ (↑col.symm) col.target
+hzi : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), (a, CompactTriadInterface.collarZero) ∈ col.target
+q : Cylinder.P
+⊢ q.1 = (↑(sorry q)).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:285:32: error: linarith failed to find a contradiction
+case mp.h1
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+hc0_inv : ContMDiffOn triadModel triadModel ∞ (↑col0.symm) col0.target
+col : OpenPartialHomeomorph BallCyl (↑{x | ‖↑x.1‖ = 1} × EuclideanHalfSpace 1) :=
+  col0 ≫ₕ (e.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).toOpenPartialHomeomorph
+hfwd : ContMDiffOn triadModel triadModel ∞ (↑col) col.source
+hinv : ContMDiffOn triadModel triadModel ∞ (↑col.symm) col.target
+hzi : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), (a, CompactTriadInterface.collarZero) ∈ col.target
+hze : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), ↑col.symm (a, CompactTriadInterface.collarZero) = ↑a
+x : BallCyl
+hx : x ∈ col.source
+hx' : 1 / 2 < ‖↑x.1‖
+h : ‖↑x.1‖ = 1
+a✝ :
+  (↑(↑{
+                  toFun := fun x =>
+                    if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+                    else ((0, s0), CompactTriadInterface.collarZero),
+                  invFun := fun q =>
+                    if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+                  source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯,
+                  map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯,
+                  open_source := ⋯, open_target := ⋯ }
+              x).2).ofLp
+      0 <
+    0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:285:32: error: linarith failed to find a contradiction
+case mpr.h1
+e : Cylinder.P ≃ₜ ↑{x | ‖↑x.1‖ = 1} := sideFaceHomeo
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑{x | ‖↑x.1‖ = 1} := carrierCharts e
+hM : IsManifold (𝓡∂ 4) ∞ ↑{x | ‖↑x.1‖ = 1}
+hD : Cylinder.P ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ ↑{x | ‖↑x.1‖ = 1} := carrierDiffeomorph (𝓡∂ 4) e
+s0 : ↑Cylinder.Sphere3 := sorry
+normHalf : (r : ℝ) → r ≤ 1 → EuclideanHalfSpace 1 := fun r hr => ⟨toLp 2 fun x => 1 - r, ⋯⟩
+col0 : OpenPartialHomeomorph BallCyl (Cylinder.P × EuclideanHalfSpace 1) :=
+  {
+    toFun := fun x =>
+      if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), normHalf ‖↑x.1‖ ⋯)
+      else ((0, s0), CompactTriadInterface.collarZero),
+    invFun := fun q => if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+    source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯, map_target' := ⋯,
+    left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯, open_source := ⋯,
+    open_target := ⋯ }
+hsm : ContMDiff (𝓡∂ 4) triadModel ∞ Subtype.val
+this : Fact (Module.finrank ℝ Euclidean4 = 3 + 1)
+Uopen : Opens Ball4 := { carrier := {u | 1 / 2 < ‖↑u‖}, is_open' := ⋯ }
+hrad_sm : ContMDiff (𝓡∂ 4) (𝓡 3) ∞ fun u => ⟨‖↑↑u‖⁻¹ • ↑↑u, ⋯⟩
+hc0_fwd : ContMDiffOn triadModel triadModel ∞ (↑col0) col0.source
+hc0_inv : ContMDiffOn triadModel triadModel ∞ (↑col0.symm) col0.target
+col : OpenPartialHomeomorph BallCyl (↑{x | ‖↑x.1‖ = 1} × EuclideanHalfSpace 1) :=
+  col0 ≫ₕ (e.prodCongr (Homeomorph.refl (EuclideanHalfSpace 1))).toOpenPartialHomeomorph
+hfwd : ContMDiffOn triadModel triadModel ∞ (↑col) col.source
+hinv : ContMDiffOn triadModel triadModel ∞ (↑col.symm) col.target
+hzi : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), (a, CompactTriadInterface.collarZero) ∈ col.target
+hze : ∀ (a : ↑{x | ‖↑x.1‖ = 1}), ↑col.symm (a, CompactTriadInterface.collarZero) = ↑a
+x : BallCyl
+hx : x ∈ col.source
+hx' : 1 / 2 < ‖↑x.1‖
+h :
+  (↑(↑{
+                  toFun := fun x =>
+                    if h : 1 / 2 < ‖↑x.1‖ then ((x.2, ⟨‖↑x.1‖⁻¹ • ↑x.1, ⋯⟩), ⟨toLp 2 fun x_1 => 1 - ‖↑x.1‖, ⋯⟩)
+                    else ((0, s0), CompactTriadInterface.collarZero),
+                  invFun := fun q =>
+                    if h : (↑q.2).ofLp 0 < 1 / 2 then (⟨(1 - (↑q.2).ofLp 0) • ↑q.1.2, ⋯⟩, q.1.1) else (⟨0, ⋯⟩, 0),
+                  source := {x | 1 / 2 < ‖↑x.1‖}, target := {q | (↑q.2).ofLp 0 < 1 / 2}, map_source' := ⋯,
+                  map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯, continuousOn_invFun := ⋯,
+                  open_source := ⋯, open_target := ⋯ }
+              x).2).ofLp
+      0 =
+    0
+a✝ : ‖↑x.1‖ < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:278:71: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:132:20: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, inv_mul_cancel₀ (by linarith : ‖x.1.val‖ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:144:42: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:147:14: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, abs_of_nonneg (by linarith : 0 ≤ 1 - q.2.val 0), norm_eq_of_mem_sphere q.1.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:147:17: warning: This simp argument is unused:
+  norm_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq, abs_of_nonneg (by linarith : 0 ≤ 1 - q.2.val 0), norm_eq_of_mem_sphere q.1.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:147:75: warning: This simp argument is unused:
+  norm_eq_of_mem_sphere q.1.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq, norm_smul, abs_of_nonneg (by linarith : 0 ≤ 1 - q.2.val 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:153:21: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dite_true, normHalf, hlt, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:153:24: warning: This simp argument is unused:
+  dite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, normHalf, hlt, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:153:43: warning: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, dite_true, normHalf, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:153:47: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, dite_true, normHalf, hlt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:155:16: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normHalf, hlt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:155:28: warning: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx, normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:163:18: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:163:21: warning: This simp argument is unused:
+  hgt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:164:42: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dite_true, hgt, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:164:45: warning: This simp argument is unused:
+  dite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hq, hgt, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:164:55: warning: This simp argument is unused:
+  hgt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hq, dite_true, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:164:59: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hq, dite_true, hgt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:166:55: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hgt, normHalf, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:166:58: warning: This simp argument is unused:
+  hgt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq, normHalf, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:166:71: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq, hgt, normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:180:46: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:181:88: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:182:88: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:190:88: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:191:93: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:211:14: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, inv_mul_cancel₀ (by linarith [u.property] : ‖u.val.val‖ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:230:16: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, inv_mul_cancel₀ (by linarith : ‖y.1.val‖ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:235:20: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, inv_mul_cancel₀ (by linarith : ‖u.val‖ ≠ 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:240:91: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col0, g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:245:98: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col0, normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:260:89: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:263:89: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:284:20: warning: This simp argument is unused:
+  hx'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [col0, dite_true, normHalf, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:284:24: warning: This simp argument is unused:
+  dite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [col0, hx', normHalf, WithLp.ofLp_toLp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/H2NBallCollars.lean:284:43: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [col0, hx', dite_true, normHalf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+exit=1 killed=None peak_rss_kb=4904384 secs=22 run=040-H2NBallCollars

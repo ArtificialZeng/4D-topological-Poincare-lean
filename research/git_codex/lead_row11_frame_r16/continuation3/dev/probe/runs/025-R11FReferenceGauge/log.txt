@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FReferenceGauge.lean:21:4: error: Type mismatch: After simplification, term
+  Continuous.neg (continuous_apply i)
+ has type
+  Continuous fun p => p i
+but is expected to have type
+  Continuous fun a => -a i
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FReferenceGauge.lean:42:31: error(lean.unknownIdentifier): Unknown identifier `ofNat_ne_ofNat`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FReferenceGauge.lean:42:2: error: Type mismatch: After simplification, term
+  have this := Iff.rfl;
+  this
+ has type
+  (coordN x 1 = 0 ∧ ∀ (i : ℕ), 3 ≤ i → coordN x i = 0) ↔ x ∈ modelD
+but is expected to have type
+  ((if 1 = 2 then -coordN x 1 else coordN x 1) = 0 ∧
+      ∀ (i : ℕ), 3 ≤ i → (if i = 2 then -coordN x i else coordN x i) = 0) ↔
+    x ∈ modelD
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FReferenceGauge.lean:64:6: error: 'change' tactic failed, pattern
+  coordN x ↑i = 0
+is not definitionally equal to target
+  x i = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FReferenceGauge.lean:87:4: error: Tactic `assumption` failed
+
+case refine_1
+S : Type
+inst✝ : TopologicalSpace S
+D A : Set S
+p : S
+right : Bool
+G : ReferenceCornerGerm S D A p right
+hfix : referenceNormalReflection (ReferenceEndpoint right) = ReferenceEndpoint right
+⊢ ReferenceEndpoint right ∈ G.chart.source
+
+exit=1 killed=None peak_rss_kb=4956848 secs=59 run=025-R11FReferenceGauge

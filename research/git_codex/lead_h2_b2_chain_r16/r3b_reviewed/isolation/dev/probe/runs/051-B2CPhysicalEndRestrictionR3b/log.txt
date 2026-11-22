@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CPhysicalEndRestrictionR3b.lean:26:8: warning: automatically included section variable(s) unused in theorem `_private.B2CPhysicalEndRestrictionR3b.0.Poincare4D.B2S.StandaloneR3b.extendedHeight_comp`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CPhysicalEndRestrictionR3b.lean:81:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f 0
+in the target expression
+  (mfderiv% (extendedHeight D.base) (j x)) v =
+    0 v.1 + ((mfderiv% fun z => extendedHeight D.base ((j x).1, z)) (j x).2) 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+x : ↑(W U)
+hNormal : physicalNormalSpeedR3b D x = 0
+hRate : dfV fiveModel D.base D.Vref x < 0
+j : ↑(W U) → P × ↑unitInterval := Subtype.val
+V : TangentSpace nativeModel x := toNativeField D.Vref x
+v : TangentSpace nativeModel (j x) := (mfderiv% j x) V
+hj : ContMDiff nativeModel nativeModel ∞ j
+hSnd : ContMDiff nativeModel (𝓡∂ 1) ∞ Prod.snd
+hCoe : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ Subtype.val
+hC : mfderiv% ((Subtype.val ∘ Prod.snd) ∘ j) x = mfderiv% (Subtype.val ∘ Prod.snd) (j x) ∘SL mfderiv% j x
+hC' : mfderiv% (Subtype.val ∘ Prod.snd) (j x) = mfderiv% Subtype.val (j x).2 ∘SL mfderiv% Prod.snd (j x)
+hz : (mfderiv% Subtype.val (↑x).2) v.2 = 0
+hv : v.2 = 0
+hg : MDiffAt (extendedHeight D.base) ↑x
+hD : mfderiv% (extendedHeight D.base ∘ Subtype.val) x = mfderiv% (extendedHeight D.base) ↑x ∘SL mfderiv% Subtype.val x
+hDX : (mfderiv% D.base x) V = (mfderiv% (extendedHeight D.base) ↑x) v
+h : (mfderiv% fun p => extendedHeight D.base (p, (↑x).2)) (↑x).1 = 0
+hSplit :
+  (mfderiv% (extendedHeight D.base) (j x)) v =
+    0 v.1 + ((mfderiv% fun z => extendedHeight D.base ((j x).1, z)) (j x).2) 0
+⊢ False
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    TangentSpace nativeModel (j x)
+  but is expected to have type
+    Euclidean4 × EuclideanSpace ℝ (Fin 1)
+  in the application
+    v.1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CPhysicalEndRestrictionR3b.lean:113:56: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+x : ↥U
+hNormal : physicalNormalSpeedR3b D ((top ↑U) x) = 0
+hRate : dfV fiveModel D.base D.Vref ((top ↑U) x) < 0
+g : P → ℝ := fun y => extendedHeight D.base (y, 1)
+h : ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) g ↑x
+he : (fun y => D.base ((top ↑U) y)) = g ∘ Subtype.val
+hg : MDiffAt g ↑x
+⊢ ¬?m.425 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/r3b_reviewed/isolation/dev/probe/B2CPhysicalEndRestrictionR3b.lean:103:87: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+Z : RelTriad U
+D : BoundaryData Z
+x : ↥U
+hNormal : physicalNormalSpeedR3b D ((top ↑U) x) = 0
+hRate : dfV fiveModel D.base D.Vref ((top ↑U) x) < 0
+g : P → ℝ := fun y => extendedHeight D.base (y, 1)
+h : ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) g ↑x
+he : (fun y => D.base ((top ↑U) y)) = g ∘ Subtype.val
+hg : MDiffAt g ↑x
+⊢ ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun y => D.base ((top ↑U) y)) x
+
+exit=1 killed=None peak_rss_kb=4793568 secs=66 run=051-B2CPhysicalEndRestrictionR3b

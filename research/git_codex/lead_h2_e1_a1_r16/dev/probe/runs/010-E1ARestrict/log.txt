@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1ARestrict.lean:65:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1ARestrict.lean:95:12: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1ARestrict.lean:97:14: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1ARestrict.lean:97:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Continuous[instTopologicalSpaceSubtype, ?m.546] (domRestrict ?m.548 ?m.547)
+in the target expression
+  Continuous[_, instTopologicalSpaceSubtype] (Subtype.val ∘ B.domRestrict G)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+S C : Set ↑(W U)
+x : ↑S
+e : PartialHomeomorph (↑(W U)) ShellE
+D : Opens ↑(W U)
+V : Opens ShellE
+hD : e.source = ↑D
+hx : ↑x ∈ e.source
+hs : ∀ y ∈ e.source, y ∈ S ↔ ↑e y ∈ range ↑triadModel
+hV : e.target ∩ range ↑triadModel = ↑V ∩ range ↑triadModel
+hf : ContMDiffOn nativeModel shellEuclidean ∞ (↑e) e.source
+hi : ContMDiffOn shellEuclidean nativeModel ∞ (↑e.symm) e.target
+hc : (↑e ↑x).1.ofLp 0 = 0 ∧ (↑e ↑x).2.ofLp 0 = 0 ↔ ↑x ∈ C
+A : Set ↑S := ⋯
+B : Set Corner5 := ⋯
+ht : ∀ z ∈ B, ↑triadModel z ∈ e.target
+hG : ∀ z ∈ B, ↑e.symm (↑triadModel z) ∈ S
+F : ↑S → Corner5 := ⋯
+G : Corner5 → ↑S := ⋯
+hFread : ∀ y ∈ A, ↑triadModel (F y) = ↑e ↑y
+hGread : ∀ z ∈ B, ↑(G z) = ↑e.symm (↑triadModel z)
+hFc : MapsTo F A B
+hGc : MapsTo G B A
+⊢ Continuous[_, instTopologicalSpaceSubtype] (Subtype.val ∘ B.domRestrict G)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/source/E1ARestrict.lean:101:22: error: invalid `▸` notation, expected result type of cast is 
+  ↑y ∈ D
+however, the equality 
+  hD
+of type 
+  e.source = ↑D
+does not contain the expected result type on either the left or the right hand side
+
+exit=1 killed=None peak_rss_kb=4803680 secs=8 run=010-E1ARestrict

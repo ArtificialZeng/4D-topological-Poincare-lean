@@ -1,0 +1,887 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:224:22: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+x : ↑F_rest
+y : ↑(W U)
+hy : y ∈ D x
+hyO : y ∈ (L x).openSet
+h1 : ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ (fun w => φ x w * (L x).fn w) y
+w : ↑(W U)
+x✝ : w ∈ (L x).openSet
+⊢ w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = φ x x_1 * (L x).fn x_1}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:228:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:228:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if w ∈ D x then ?m.1569 else ?m.1570
+in the target expression
+  w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = ?m.1521}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+x : ↑F_rest
+y : ↑(W U)
+hy : y ∉ D x
+w : ↑(W U)
+hw : w ∈ (D x)ᶜ
+⊢ w ∈ {x_1 | (if x_1 ∈ D x then φ x x_1 * (L x).fn x_1 else 0) = ?m.1521}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:229:72: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:291:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:385:111: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:384:58: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+hg_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (g x)
+hg_zero_off : ∀ (x : ↑F_rest) {y : ↑(W U)}, y ∉ D x → g x y = 0
+Ucov : Set ↑(W U) := interior K1_out ∪ interior K2_out ∪ ⋃ x ∈ s', interior (C x)
+hUcov_open : IsOpen[instTopologicalSpaceSubtype] Ucov
+hF_Ucov : F ⊆ Ucov
+NF : Set ↑(W U)
+hNF : IsCompact NF
+hF_NF : F ⊆ interior NF
+hNF_U : NF ⊆ Ucov
+Kaway : Set ↑(W U) := M.carrier \ Ucov
+hKaway_closed : IsClosed[instTopologicalSpaceSubtype] Kaway
+hdis_away : Disjoint Kaway (NF ∪ K1_in ∪ K2_in)
+ψin : ↑(W U) → ℝ
+hψin_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψin
+hψin_rng : ∀ (x : ↑(W U)), ψin x ∈ Icc 0 1
+hψin_one : ∀ x ∈ Kaway, ψin x = 1
+hψin_zero : ∀ x ∈ NF ∪ K1_in ∪ K2_in, ψin x = 0
+ρ : ↑(W U) → ℝ := fun y => ψ1 y * d1 y + ψ2 y * d2 y + ∑ x ∈ s', g x y + ψin y
+hρ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ
+ht1_nn : ∀ y ∈ M.carrier, 0 ≤ ψ1 y * d1 y
+ht2_nn : ∀ y ∈ M.carrier, 0 ≤ ψ2 y * d2 y
+hgx_nn : ∀ (x : ↑F_rest), ∀ y ∈ M.carrier, 0 ≤ g x y
+y : ↑(W U)
+hy : y ∈ F \ M.side
+hnb : y ∉ cylinderBoundary U
+hev_in : ∀ᶠ (w : ↑(W U)) in 𝓝 y, ψin w = 0
+hev1 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ1 w * d1 w) ∧ (w ∉ M.carrier → ψ1 w * d1 w ≤ 0)
+hev2 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ2 w * d2 w) ∧ (w ∉ M.carrier → ψ2 w * d2 w ≤ 0)
+hevg : ∀ (x : ↑F_rest), ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ g x w) ∧ (w ∉ M.carrier → g x w ≤ 0)
+hev_sum : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ∑ x ∈ s', g x w) ∧ (w ∉ M.carrier → ∑ x ∈ s', g x w ≤ 0)
+hbase_step :
+  ∀ (f0 : ↑(W U) → ℝ),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0 w) →
+      f0 y = 0 →
+        Surjective ⇑(mfderiv% f0 y) →
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0 w) →
+            (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) →
+              (∀ (v : ShellE),
+                  (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                      0 ≤ f0 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                    0 ≤ ((d% fun w => ρ w - f0 w) y) v) →
+                ∃ f0',
+                  (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0' w) ∧
+                    f0' y = 0 ∧
+                      Surjective ⇑(mfderiv% f0' y) ∧
+                        (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0' w) ∧
+                          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) ∧
+                            ∀ (v : ShellE),
+                              (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                                  0 ≤ f0' (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                                (d% f0' y) v ≤ (d% ρ y) v
+h1' : y ∈ interior K1_out
+hyU1 : y ∈ U1
+v : ShellE
+hv : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 ≤ d1 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))
+hev_ge : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier → 0 ≤ ρ w - d1 w
+h1 : ψ1 y * d1 y = 0
+h2 : ψ2 y * d2 y = 0
+x : ↑F_rest
+x✝ : x ∈ s'
+h : y ∉ D x
+⊢ 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:394:40: error: Type mismatch
+  this
+has type
+  ContinuousAt (fun t => ↑e y + t • v) 0
+but is expected to have type
+  ContinuousAt (↑e) y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:395:14: error: Type mismatch: After simplification, term
+  hc'
+ has type
+  ContinuousAt (↑e.symm ∘ ↑e) y
+but is expected to have type
+  ContinuousAt (fun t => ↑e.symm (↑e y + t • v)) 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:398:63: error: Type mismatch
+  Eventually.and (hd1_reg y ⟨hyU1, hy⟩).left hev_ge
+has type
+  ∀ᶠ (x : ↑(W U)) in 𝓝 y, (x ∈ M.carrier ↔ 0 ≤ d1 x) ∧ (x ∈ M.carrier → 0 ≤ ρ x - d1 x)
+but is expected to have type
+  ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun t => ↑e.symm (↑e (↑e.symm (↑e y + 0 • v)) + t • v)) 0),
+    y ∈ {w | (w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ (w ∈ M.carrier → 0 ≤ ρ w - d1 w)}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:418:111: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:417:58: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+hg_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (g x)
+hg_zero_off : ∀ (x : ↑F_rest) {y : ↑(W U)}, y ∉ D x → g x y = 0
+Ucov : Set ↑(W U) := interior K1_out ∪ interior K2_out ∪ ⋃ x ∈ s', interior (C x)
+hUcov_open : IsOpen[instTopologicalSpaceSubtype] Ucov
+hF_Ucov : F ⊆ Ucov
+NF : Set ↑(W U)
+hNF : IsCompact NF
+hF_NF : F ⊆ interior NF
+hNF_U : NF ⊆ Ucov
+Kaway : Set ↑(W U) := M.carrier \ Ucov
+hKaway_closed : IsClosed[instTopologicalSpaceSubtype] Kaway
+hdis_away : Disjoint Kaway (NF ∪ K1_in ∪ K2_in)
+ψin : ↑(W U) → ℝ
+hψin_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψin
+hψin_rng : ∀ (x : ↑(W U)), ψin x ∈ Icc 0 1
+hψin_one : ∀ x ∈ Kaway, ψin x = 1
+hψin_zero : ∀ x ∈ NF ∪ K1_in ∪ K2_in, ψin x = 0
+ρ : ↑(W U) → ℝ := fun y => ψ1 y * d1 y + ψ2 y * d2 y + ∑ x ∈ s', g x y + ψin y
+hρ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ
+ht1_nn : ∀ y ∈ M.carrier, 0 ≤ ψ1 y * d1 y
+ht2_nn : ∀ y ∈ M.carrier, 0 ≤ ψ2 y * d2 y
+hgx_nn : ∀ (x : ↑F_rest), ∀ y ∈ M.carrier, 0 ≤ g x y
+y : ↑(W U)
+hy : y ∈ F \ M.side
+hnb : y ∉ cylinderBoundary U
+hev_in : ∀ᶠ (w : ↑(W U)) in 𝓝 y, ψin w = 0
+hev1 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ1 w * d1 w) ∧ (w ∉ M.carrier → ψ1 w * d1 w ≤ 0)
+hev2 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ2 w * d2 w) ∧ (w ∉ M.carrier → ψ2 w * d2 w ≤ 0)
+hevg : ∀ (x : ↑F_rest), ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ g x w) ∧ (w ∉ M.carrier → g x w ≤ 0)
+hev_sum : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ∑ x ∈ s', g x w) ∧ (w ∉ M.carrier → ∑ x ∈ s', g x w ≤ 0)
+hbase_step :
+  ∀ (f0 : ↑(W U) → ℝ),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0 w) →
+      f0 y = 0 →
+        Surjective ⇑(mfderiv% f0 y) →
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0 w) →
+            (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) →
+              (∀ (v : ShellE),
+                  (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                      0 ≤ f0 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                    0 ≤ ((d% fun w => ρ w - f0 w) y) v) →
+                ∃ f0',
+                  (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0' w) ∧
+                    f0' y = 0 ∧
+                      Surjective ⇑(mfderiv% f0' y) ∧
+                        (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0' w) ∧
+                          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) ∧
+                            ∀ (v : ShellE),
+                              (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                                  0 ≤ f0' (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                                (d% f0' y) v ≤ (d% ρ y) v
+h2' : y ∈ interior K2_out
+hyU2 : y ∈ U2
+v : ShellE
+hv : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 ≤ d2 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))
+hev_ge : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier → 0 ≤ ρ w - d2 w
+h1 : ψ1 y * d1 y = 0
+h2 : ψ2 y * d2 y = 0
+x : ↑F_rest
+x✝ : x ∈ s'
+h : y ∉ D x
+⊢ 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:426:40: error: Type mismatch
+  this
+has type
+  ContinuousAt (fun t => ↑e y + t • v) 0
+but is expected to have type
+  ContinuousAt (↑e) y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:427:14: error: Type mismatch: After simplification, term
+  hc'
+ has type
+  ContinuousAt (↑e.symm ∘ ↑e) y
+but is expected to have type
+  ContinuousAt (fun t => ↑e.symm (↑e y + t • v)) 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:430:63: error: Type mismatch
+  Eventually.and (hd2_reg y ⟨hyU2, hy⟩).left hev_ge
+has type
+  ∀ᶠ (x : ↑(W U)) in 𝓝 y, (x ∈ M.carrier ↔ 0 ≤ d2 x) ∧ (x ∈ M.carrier → 0 ≤ ρ x - d2 x)
+but is expected to have type
+  ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun t => ↑e.symm (↑e (↑e.symm (↑e y + 0 • v)) + t • v)) 0),
+    y ∈ {w | (w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ (w ∈ M.carrier → 0 ≤ ρ w - d2 w)}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:447:69: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:454:71: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:466:111: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:465:58: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+hg_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (g x)
+hg_zero_off : ∀ (x : ↑F_rest) {y : ↑(W U)}, y ∉ D x → g x y = 0
+Ucov : Set ↑(W U) := interior K1_out ∪ interior K2_out ∪ ⋃ x ∈ s', interior (C x)
+hUcov_open : IsOpen[instTopologicalSpaceSubtype] Ucov
+hF_Ucov : F ⊆ Ucov
+NF : Set ↑(W U)
+hNF : IsCompact NF
+hF_NF : F ⊆ interior NF
+hNF_U : NF ⊆ Ucov
+Kaway : Set ↑(W U) := M.carrier \ Ucov
+hKaway_closed : IsClosed[instTopologicalSpaceSubtype] Kaway
+hdis_away : Disjoint Kaway (NF ∪ K1_in ∪ K2_in)
+ψin : ↑(W U) → ℝ
+hψin_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψin
+hψin_rng : ∀ (x : ↑(W U)), ψin x ∈ Icc 0 1
+hψin_one : ∀ x ∈ Kaway, ψin x = 1
+hψin_zero : ∀ x ∈ NF ∪ K1_in ∪ K2_in, ψin x = 0
+ρ : ↑(W U) → ℝ := fun y => ψ1 y * d1 y + ψ2 y * d2 y + ∑ x ∈ s', g x y + ψin y
+hρ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ
+ht1_nn : ∀ y ∈ M.carrier, 0 ≤ ψ1 y * d1 y
+ht2_nn : ∀ y ∈ M.carrier, 0 ≤ ψ2 y * d2 y
+hgx_nn : ∀ (x : ↑F_rest), ∀ y ∈ M.carrier, 0 ≤ g x y
+y : ↑(W U)
+hy : y ∈ F \ M.side
+hnb : y ∉ cylinderBoundary U
+hev_in : ∀ᶠ (w : ↑(W U)) in 𝓝 y, ψin w = 0
+hev1 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ1 w * d1 w) ∧ (w ∉ M.carrier → ψ1 w * d1 w ≤ 0)
+hev2 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ2 w * d2 w) ∧ (w ∉ M.carrier → ψ2 w * d2 w ≤ 0)
+hevg : ∀ (x : ↑F_rest), ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ g x w) ∧ (w ∉ M.carrier → g x w ≤ 0)
+hev_sum : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ∑ x ∈ s', g x w) ∧ (w ∉ M.carrier → ∑ x ∈ s', g x w ≤ 0)
+hbase_step :
+  ∀ (f0 : ↑(W U) → ℝ),
+    (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0 w) →
+      f0 y = 0 →
+        Surjective ⇑(mfderiv% f0 y) →
+          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0 w) →
+            (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) →
+              (∀ (v : ShellE),
+                  (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                      0 ≤ f0 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                    0 ≤ ((d% fun w => ρ w - f0 w) y) v) →
+                ∃ f0',
+                  (∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0' w) ∧
+                    f0' y = 0 ∧
+                      Surjective ⇑(mfderiv% f0' y) ∧
+                        (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0' w) ∧
+                          (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0) ∧
+                            ∀ (v : ShellE),
+                              (∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                                  0 ≤ f0' (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+                                (d% f0' y) v ≤ (d% ρ y) v
+hx' : y ∈ ⋃ x ∈ s', interior (C x)
+x0 : ↑F_rest
+hx0s : x0 ∈ s'
+hyc : y ∈ interior (C x0)
+hyD : y ∈ D x0
+hyO : y ∈ (L x0).openSet
+hsum_split : ∀ (w : ↑(W U)), ∑ x ∈ s', g x w = g x0 w + ∑ x ∈ s'.erase x0, g x w
+hev_erase :
+  ∀ᶠ (w : ↑(W U)) in 𝓝 y,
+    (w ∈ M.carrier → 0 ≤ ∑ x ∈ s'.erase x0, g x w) ∧ (w ∉ M.carrier → ∑ x ∈ s'.erase x0, g x w ≤ 0)
+hfn_car : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ (L x0).fn w
+v : ShellE
+hv : ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 ≤ (L x0).fn (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))
+hev_ge : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier → 0 ≤ ρ w - (L x0).fn w
+h1 : ψ1 y * d1 y = 0
+h2 : ψ2 y * d2 y = 0
+x : ↑F_rest
+x✝ : x ∈ s'
+h : y ∉ D x
+⊢ 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:474:40: error: Type mismatch
+  this
+has type
+  ContinuousAt (fun t => ↑e y + t • v) 0
+but is expected to have type
+  ContinuousAt (↑e) y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:475:14: error: Type mismatch: After simplification, term
+  hc'
+ has type
+  ContinuousAt (↑e.symm ∘ ↑e) y
+but is expected to have type
+  ContinuousAt (fun t => ↑e.symm (↑e y + t • v)) 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:478:63: error: Type mismatch
+  Eventually.and hfn_car hev_ge
+has type
+  ∀ᶠ (x : ↑(W U)) in 𝓝 y, (x ∈ M.carrier ↔ 0 ≤ (L x0).fn x) ∧ (x ∈ M.carrier → 0 ≤ ρ x - (L x0).fn x)
+but is expected to have type
+  ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun t => ↑e.symm (↑e (↑e.symm (↑e y + 0 • v)) + t • v)) 0),
+    y ∈ {w | (w ∈ M.carrier ↔ 0 ≤ (L x0).fn w) ∧ (w ∈ M.carrier → 0 ≤ ρ w - (L x0).fn w)}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:498:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% f0 y) v0
+in the target expression
+  HasDerivAt ((f0 ∘ ↑e.symm) ∘ fun t => ↑e y + t • v) ((mfderiv% f0 y) v) 0
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+M : RelTriad U
+hfree : M.carrier ⊆ freeBand O i
+F : Set ↑(W U)
+hF_sub : F ⊆ M.carrier
+hF_comp : IsCompact F
+hloc : ∀ x ∈ F \ M.side, Nonempty (LocalRegularFace M.carrier F x)
+U1 K1_in K1_out : Set ↑(W U)
+hU1 : IsOpen[instTopologicalSpaceSubtype] U1
+hK1i : IsCompact K1_in
+hK1o : IsCompact K1_out
+h1io : K1_in ⊆ interior K1_out
+h1oU : K1_out ⊆ U1
+d1 : ↑(W U) → ℝ
+hd1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d1
+hd1_nn : ∀ y ∈ U1, y ∈ M.carrier → 0 ≤ d1 y
+hd1_zero : ∀ y ∈ U1, y ∈ F ↔ y ∈ M.carrier ∧ d1 y = 0
+hd1_reg : ∀ y ∈ U1 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d1 w) ∧ Surjective ⇑(mfderiv% d1 y)
+U2 K2_in K2_out : Set ↑(W U)
+hU2 : IsOpen[instTopologicalSpaceSubtype] U2
+hK2i : IsCompact K2_in
+hK2o : IsCompact K2_out
+h2io : K2_in ⊆ interior K2_out
+h2oU : K2_out ⊆ U2
+hdis12 : Disjoint U1 U2
+d2 : ↑(W U) → ℝ
+hd2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ d2
+hd2_nn : ∀ y ∈ U2, y ∈ M.carrier → 0 ≤ d2 y
+hd2_zero : ∀ y ∈ U2, y ∈ F ↔ y ∈ M.carrier ∧ d2 y = 0
+hd2_reg : ∀ y ∈ U2 ∩ (F \ M.side), (∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ d2 w) ∧ Surjective ⇑(mfderiv% d2 y)
+hside_cov : M.side ⊆ interior K1_in ∪ interior K2_in
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+h1D : K1_out ⊆ interior D1
+hD1U : D1 ⊆ U1
+D2 : Set ↑(W U)
+hD2 : IsCompact D2
+h2D : K2_out ⊆ interior D2
+hD2U : D2 ⊆ U2
+ψ1 : ↑(W U) → ℝ
+hψ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ1
+hψ1_rng : ∀ (x : ↑(W U)), ψ1 x ∈ Icc 0 1
+hψ1_one : ∀ x ∈ K1_out, ψ1 x = 1
+hψ1_zero : ∀ x ∈ (interior D1)ᶜ, ψ1 x = 0
+ψ2 : ↑(W U) → ℝ
+hψ2_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψ2
+hψ2_rng : ∀ (x : ↑(W U)), ψ2 x ∈ Icc 0 1
+hψ2_one : ∀ x ∈ K2_out, ψ2 x = 1
+hψ2_zero : ∀ x ∈ (interior D2)ᶜ, ψ2 x = 0
+F_rest : Set ↑(W U) := F \ (interior K1_out ∪ interior K2_out)
+hF_rest : IsCompact F_rest
+hrest_ns : ∀ x ∈ F_rest, x ∈ F \ M.side
+hrest_off : ∀ x ∈ F_rest, x ∉ K1_in ∪ K2_in
+L : (x : ↑F_rest) → LocalRegularFace M.carrier F ↑x := fun x => Classical.choice ⋯
+D C : ↑F_rest → Set ↑(W U)
+hDc : ∀ (x : ↑F_rest), IsCompact (D x)
+hCc : ∀ (x : ↑F_rest), IsCompact (C x)
+hxC : ∀ (x : ↑F_rest), ↑x ∈ interior (C x)
+hCD : ∀ (x : ↑F_rest), C x ⊆ interior (D x)
+hDO : ∀ (x : ↑F_rest), D x ⊆ (L x).openSet ∩ (K1_in ∪ K2_in)ᶜ
+s : Finset ↑(W U)
+hs_in : ∀ x ∈ s, x ∈ F_rest
+hs : F_rest ⊆ ⋃ x ∈ s, if h : x ∈ F_rest then interior (C ⟨x, h⟩) else ∅
+s' : Finset ↑F_rest := Finset.map { toFun := fun p => ⟨↑p, ⋯⟩, inj' := ⋯ } s.attach
+hs'_cov : F_rest ⊆ ⋃ x ∈ s', interior (C x)
+φ : ↑F_rest → ↑(W U) → ℝ
+hφ_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (φ x)
+hφ_rng : ∀ (x : ↑F_rest) (y : ↑(W U)), φ x y ∈ Icc 0 1
+hφ_one : ∀ (x : ↑F_rest), ∀ y ∈ C x, φ x y = 1
+hφ_zero : ∀ (x : ↑F_rest), ∀ y ∉ interior (D x), φ x y = 0
+g : ↑F_rest → ↑(W U) → ℝ := fun x y => if y ∈ D x then φ x y * (L x).fn y else 0
+hg_sm : ∀ (x : ↑F_rest), ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (g x)
+hg_zero_off : ∀ (x : ↑F_rest) {y : ↑(W U)}, y ∉ D x → g x y = 0
+Ucov : Set ↑(W U) := interior K1_out ∪ interior K2_out ∪ ⋃ x ∈ s', interior (C x)
+hUcov_open : IsOpen[instTopologicalSpaceSubtype] Ucov
+hF_Ucov : F ⊆ Ucov
+NF : Set ↑(W U)
+hNF : IsCompact NF
+hF_NF : F ⊆ interior NF
+hNF_U : NF ⊆ Ucov
+Kaway : Set ↑(W U) := M.carrier \ Ucov
+hKaway_closed : IsClosed[instTopologicalSpaceSubtype] Kaway
+hdis_away : Disjoint Kaway (NF ∪ K1_in ∪ K2_in)
+ψin : ↑(W U) → ℝ
+hψin_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ψin
+hψin_rng : ∀ (x : ↑(W U)), ψin x ∈ Icc 0 1
+hψin_one : ∀ x ∈ Kaway, ψin x = 1
+hψin_zero : ∀ x ∈ NF ∪ K1_in ∪ K2_in, ψin x = 0
+ρ : ↑(W U) → ℝ := fun y => ψ1 y * d1 y + ψ2 y * d2 y + ∑ x ∈ s', g x y + ψin y
+hρ_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ
+ht1_nn : ∀ y ∈ M.carrier, 0 ≤ ψ1 y * d1 y
+ht2_nn : ∀ y ∈ M.carrier, 0 ≤ ψ2 y * d2 y
+hgx_nn : ∀ (x : ↑F_rest), ∀ y ∈ M.carrier, 0 ≤ g x y
+y : ↑(W U)
+hy : y ∈ F \ M.side
+hnb : y ∉ cylinderBoundary U
+hev_in : ∀ᶠ (w : ↑(W U)) in 𝓝 y, ψin w = 0
+hev1 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ1 w * d1 w) ∧ (w ∉ M.carrier → ψ1 w * d1 w ≤ 0)
+hev2 : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ψ2 w * d2 w) ∧ (w ∉ M.carrier → ψ2 w * d2 w ≤ 0)
+hevg : ∀ (x : ↑F_rest), ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ g x w) ∧ (w ∉ M.carrier → g x w ≤ 0)
+hev_sum : ∀ᶠ (w : ↑(W U)) in 𝓝 y, (w ∈ M.carrier → 0 ≤ ∑ x ∈ s', g x w) ∧ (w ∉ M.carrier → ∑ x ∈ s', g x w ≤ 0)
+f0 : ↑(W U) → ℝ
+hf0_sm : ∀ᶠ (w : ↑(W U)) in 𝓝 y, ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0 w
+hf0_z : f0 y = 0
+hf0_surj : Surjective ⇑(mfderiv% f0 y)
+hf0_car : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∈ M.carrier ↔ 0 ≤ f0 w
+hneg : ∀ᶠ (w : ↑(W U)) in 𝓝 y, w ∉ M.carrier → ρ w < 0
+hge :
+  ∀ (v : ShellE),
+    (∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 ≤ f0 (↑(extChartAt nativeModel y).symm (↑(extChartAt nativeModel y) y + t • v))) →
+      (d% f0 y) v ≤ (d% ρ y) v
+v0 : TangentSpace nativeModel y
+hv : (mfderiv% f0 y) v0 = 1
+v : ShellE := v0
+e : PartialEquiv (↑(W U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel y
+V : Opens ShellE
+hV : ↑(extChartAt nativeModel y) y ∈ V
+hread :
+  ∀ z ∈ V,
+    z ∈ (extChartAt nativeModel y).target ∧
+      ↑(extChartAt nativeModel y).symm z ∈ {x | (fun w => ContMDiffAt nativeModel 𝓘(ℝ, ℝ) ∞ f0 w) x}
+hF : ContDiffOn ℝ ∞ (f0 ∘ ↑e.symm) ↑V
+hdiff : DifferentiableAt ℝ (f0 ∘ ↑e.symm) (↑e y)
+hline : HasDerivAt (fun t => ↑e y + t • v) v 0
+hc : HasDerivAt ((f0 ∘ ↑e.symm) ∘ fun t => ↑e y + t • v) ((mfderiv% f0 y) v) 0
+⊢ HasDerivAt (fun t => f0 (↑e.symm (↑e y + t • v))) 1 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% f0 y
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace nativeModel y) (instTopologicalSpaceTangentSpace nativeModel y)
+      (instAddCommGroupTangentSpace nativeModel y).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℝ) (f0 y))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (f0 y)) (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (f0 y)).toAddCommMonoid
+      (instModuleTangentSpace nativeModel y) (instModuleTangentSpace 𝓘(ℝ, ℝ) (f0 y))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (Euclidean4 × EuclideanSpace ℝ (Fin 1)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Prod.normedAddCommGroup.toAddCommMonoid ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      Real.normedAddCommGroup.toAddCommMonoid Prod.normedSpace.toModule RCLike.toInnerProductSpaceReal.toModule
+  in the application
+    ⇑(mfderiv% f0 y)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t5/dev/probe/H2NChamberDepthR2.lean:502:10: error: Type mismatch
+  Tendsto.eventually htend (lt_mem_nhds zero_lt_one)
+has type
+  ∀ᶠ (x : ℝ) in 𝓝[>] 0, 0 < x⁻¹ • (f0 (↑e.symm (↑e y + (0 + x) • v)) - f0 (↑e.symm (↑e y + 0 • v)))
+but is expected to have type
+  ∀ᶠ (t : ℝ) in 𝓝[>] 0, 0 < t⁻¹ * (f0 (↑e.symm (↑e y + t • v)) - f0 (↑e.symm (↑e y + 0 • v)))
+
+exit=1 killed=None peak_rss_kb=4964176 secs=64 run=047-H2NChamberDepthR2

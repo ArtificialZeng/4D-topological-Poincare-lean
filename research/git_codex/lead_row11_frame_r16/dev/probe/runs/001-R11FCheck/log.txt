@@ -1,0 +1,28 @@
+Poincare4D.ActualCompactChartTopExtension.compactChartTopExtensionTarget_holds :
+  Poincare4D.ActualCompactChartTopExtension.compactChartTopExtensionTarget
+Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.exists_whitney_diffeomorph {η : ℝ} (hη : 0 < η) :
+  ∃ K,
+    IsCompact K ∧
+      K ⊆ Poincare4D.ReferenceWhitneyIsotopy.whitneyDom 4 η ∧
+        ∃ D,
+          (ContDiff ℝ ↑⊤ fun p => (D p.1) p.2) ∧
+            (ContDiff ℝ ↑⊤ fun p => (D p.1).symm p.2) ∧
+              (∀ (t : ℝ), ∀ y ∉ K, (D t) y = y ∧ (D t).symm y = y) ∧
+                (∀ t ≤ 0, ∀ (y : Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.Space), (D t) y = y) ∧
+                  (∀ (t : ℝ),
+                      1 ≤ t → ∀ (y : Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.Space), (D t) y = (D 1) y) ∧
+                    ∀ y ∈ Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2,
+                      (D 1) y ∉ Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2
+Poincare4D.ActualAdaptedWhitneyMove.standard_intersection :
+  Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2 ∩ Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2 =
+    {Poincare4D.ReferenceWhitneyIsotopy.whitneyPt 4 (-1), Poincare4D.ReferenceWhitneyIsotopy.whitneyPt 4 1}
+Set.BijOn.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) (t : Set β) : Prop
+Topology.IsEmbedding.subtypeVal.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : Topology.IsEmbedding Subtype.val
+Topology.IsEmbedding.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : Topology.IsEmbedding g)
+  (hf : Topology.IsEmbedding f) : Topology.IsEmbedding (g ∘ f)
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : Topology.IsClosedEmbedding f
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+
+exit=0 killed=None peak_rss_kb=4344416 secs=8 run=001-R11FCheck

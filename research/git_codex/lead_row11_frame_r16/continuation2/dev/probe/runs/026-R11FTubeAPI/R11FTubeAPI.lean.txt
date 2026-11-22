@@ -1,0 +1,14 @@
+import R11FCanonical
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open Topology
+#check IsEmbedding.of_comp
+#check IsEmbedding.prodMap
+#check IsEmbedding.id
+#check IsOpenEmbedding.toOpenPartialHomeomorph
+#check OpenPartialHomeomorph.prod
+#check Homeomorph.addRight
+#check Poincare4D.ActualFixedSheetTransverseStep.SphereModel
+#check chartAt
+#check ChartedSpace
+#check ContinuousOn.isOpen_inter_preimage
+#check Set.disjoint_compl_left

@@ -1,0 +1,62 @@
+def Poincare4D.ProperMorseHandleCharts.fiveModel : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5)
+  (ModelProd Poincare4D.Euclidean4 (EuclideanHalfSpace 1)) :=
+((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).transContinuousLinearEquiv
+  Poincare4D.ProperMorseHandleCharts.fiveCoordinates
+def Poincare4D.ProperMorseHandleCharts.fiveCoordinates : (Poincare4D.Euclidean4 × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
+  DifferentialGeometry.Topology.Morse.MorseModel 5 :=
+(LinearEquiv.ofFinrankEq (Poincare4D.Euclidean4 × EuclideanSpace ℝ (Fin 1))
+    (DifferentialGeometry.Topology.Morse.MorseModel 5)
+    Poincare4D.ProperMorseHandleCharts.fiveCoordinates._proof_12).toContinuousLinearEquiv
+def DifferentialGeometry.Topology.dfV.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            (I : ModelWithCorners ℝ (Fin n → ℝ) H) → (M → ℝ) → ((x : M) → TangentSpace I x) → M → ℝ :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I f V x =>
+  (NormedSpace.fromTangentSpace (f x)) ((mfderiv% f x) (V x))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/CheckAPIs.lean:8:7: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.IsMIntegralCurveOn`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r17_h2_fit/t4/dev/probe/CheckAPIs.lean:9:7: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.IsMIntegralCurve`
+Poincare4D.CompactTriadInterface.collarZero : EuclideanHalfSpace 1
+@Poincare4D.H2J.NativeFlowFamily.smooth_near_zero : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P} {V : Poincare4D.H2J.NativeField U}
+  (self : Poincare4D.H2J.NativeFlowFamily V) (x : ↑(Poincare4D.Section10Skeleton.W U)),
+  ∃ G,
+    IsOpen G ∧
+      (0, x) ∈ G ∧
+        ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod Poincare4D.NativeComparisonTransport.nativeModel)
+          Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) self.flow G
+@Poincare4D.H2J.nativeFlowFamily_exists : ∀ {P : Type} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (V : Poincare4D.H2J.NativeField U),
+  (ContMDiff Poincare4D.NativeComparisonTransport.nativeModel Poincare4D.NativeComparisonTransport.nativeModel.tangent
+      ↑⊤ fun x => ⟨x, V x⟩) →
+    IsCompact (tsupport V) →
+      Disjoint (tsupport V) (Poincare4D.H2F.cylinderBoundary U) → Nonempty (Poincare4D.H2J.NativeFlowFamily V)
+@exists_contMDiffMap_forall_mem_convex_of_local : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {F : Type u_4} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {H : Type u_2}
+  [inst_4 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3} [inst_5 : TopologicalSpace M]
+  [inst_6 : ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] [SigmaCompactSpace M] [T2Space M]
+  {t : M → Set F} {n : ℕ∞},
+  (∀ (x : M), Convex ℝ (t x)) →
+    (∀ (x : M), ∃ U ∈ nhds x, ∃ g, ContMDiffOn I (modelWithCornersSelf ℝ F) (↑n) g U ∧ ∀ y ∈ U, g y ∈ t y) →
+      ∃ g, ∀ (x : M), g x ∈ t x
+@exists_contMDiffSection_forall_mem_convex_of_local : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M]
+  [SigmaCompactSpace M] [T2Space M] {n : ℕ∞} {F_fiber : Type u_4} [inst_9 : NormedAddCommGroup F_fiber]
+  [inst_10 : NormedSpace ℝ F_fiber] (V : M → Type u_5) [inst_11 : (x : M) → AddCommGroup (V x)]
+  [inst_12 : (x : M) → TopologicalSpace (V x)] [inst_13 : (x : M) → Module ℝ (V x)]
+  [inst_14 : TopologicalSpace (Bundle.TotalSpace F_fiber V)] [inst_15 : FiberBundle F_fiber V]
+  [VectorBundle ℝ F_fiber V] (t : (x : M) → Set (V x)),
+  (∀ (x : M), Convex ℝ (t x)) →
+    (∀ (x₀ : M),
+        ∃ U_x₀ ∈ nhds x₀,
+          ∃ s_loc,
+            ContMDiffOn I (I.prod (modelWithCornersSelf ℝ F_fiber)) (↑n) (fun x => ⟨x, s_loc x⟩) U_x₀ ∧
+              ∀ y ∈ U_x₀, s_loc y ∈ t y) →
+      ∃ s, ∀ (x : M), s x ∈ t x
+
+exit=1 killed=None peak_rss_kb=4679040 secs=7 run=014-CheckAPIs

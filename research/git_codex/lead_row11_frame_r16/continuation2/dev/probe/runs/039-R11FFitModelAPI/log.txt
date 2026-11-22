@@ -1,0 +1,16 @@
+norm_le_pi_norm.{u_1, u_5} {ι : Type u_1} {G : ι → Type u_5} [Fintype ι] [(i : ι) → SeminormedAddGroup (G i)]
+  (f : (i : ι) → G i) (i : ι) : ‖f i‖ ≤ ‖f‖
+pi_norm_le_iff_of_nonempty.{u_1, u_5} {ι : Type u_1} {G : ι → Type u_5} [Fintype ι] [(i : ι) → SeminormedAddGroup (G i)]
+  (f : (i : ι) → G i) {r : ℝ} [Nonempty ι] : ‖f‖ ≤ r ↔ ∀ (b : ι), ‖f b‖ ≤ r
+Real.norm_eq_abs (r : ℝ) : ‖r‖ = |r|
+abs_le.mp : |?m.5| ≤ ?m.6 → -?m.6 ≤ ?m.5 ∧ ?m.5 ≤ ?m.6
+IsCompact.union.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
+  IsCompact (s ∪ t)
+IsCompact.image.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} {f : X → Y}
+  (hs : IsCompact s) (hf : Continuous f) : IsCompact (f '' s)
+IsCompact.isBounded.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} (h : IsCompact s) : Bornology.IsBounded s
+Homeomorph.mulLeft.{u_1} {G : Type u_1} [TopologicalSpace G] [Group G] [SeparatelyContinuousMul G] (a : G) : G ≃ₜ G
+isCompact_univ.{u} {X : Type u} [TopologicalSpace X] [h : CompactSpace X] : IsCompact univ
+isClosed_singleton.{u_1} {X : Type u_1} [TopologicalSpace X] [T1Space X] {x : X} : IsClosed {x}
+
+exit=0 killed=None peak_rss_kb=4448624 secs=10 run=039-R11FFitModelAPI

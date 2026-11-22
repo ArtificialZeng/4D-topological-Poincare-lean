@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:13:20: error: Application type mismatch: The argument
+  r
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  0 < ?m.11
+of sort `Prop` in the application
+  slitProfile r
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:16:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:25:41: error: Application type mismatch: The argument
+  r
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  0 < ?m.1
+of sort `Prop` in the application
+  slitProfile r
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:27:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:27:31: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:57:111: error: linarith failed to find a contradiction
+r : ℝ
+hr : 0 < r
+f : ℝ
+hf : ¬slitWidth r ≤ |f|
+a✝ : ?m.80 < r / 2
+⊢ False
+failed
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:81:62: error: linarith failed to find a contradiction
+r : ℝ
+hr : 0 < r
+t : ↑unitInterval
+p : ℝ × ℝ
+hp : 8 * r ≤ |p.2|
+a✝ : ?m.75 < r / 2
+⊢ False
+failed
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:93:4: error: linarith failed to find a contradiction
+r x y : ℝ
+hr : 0 < r
+hxy : x < y
+a : ℝ := (y - x) / (4 * r)
+ha : 0 ≤ a
+hab : |x| - |y| ≤ -(x - y)
+hd : |x| / (4 * r) - |y| / (4 * r) ≤ -(x - y) / (4 * r)
+a✝ : 2 - |x| / (4 * r) + (y - x) / (4 * r) < 2 - |y| / (4 * r)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KSmoothSlit.lean:130:43: error: Application type mismatch: The argument
+  r
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  0 < ?m.27
+of sort `Prop` in the application
+  slitProfile r
+
+exit=1 killed=None peak_rss_kb=4856912 secs=73 run=060-H2KSmoothSlit

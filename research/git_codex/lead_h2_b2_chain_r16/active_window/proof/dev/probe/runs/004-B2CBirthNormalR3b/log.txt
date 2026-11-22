@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:36:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x => 3 * r) + fun y => birthSignR3b upper * (y - birthCenterR3b r upper)) (birthSignR3b upper) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun u => 3 * r + birthSignR3b upper * (u - birthCenterR3b r upper)) (birthSignR3b upper) t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:42:35: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id, birthAxialSlopeR3b, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:90:2: error: unsolved goals
+case e'_12
+r : ℝ
+upper : Bool
+x : E5
+h : 0 < birthFactorR3b r upper (x 0)
+hd : birthAxialSlopeR3b r upper (x 0) ≠ 0
+i : Fin 5
+hi : ¬i = 0
+e_4✝ : Pi.normedAddCommGroup.toAddCommGroup = Pi.addCommGroup
+he✝¹ : Pi.normedSpace.toModule = Pi.module (Fin 5) (fun a => ℝ) ℝ
+e_6✝ : PseudoMetricSpace.toUniformSpace.toTopologicalSpace = Pi.topologicalSpace
+e_8✝ : Real.normedAddCommGroup.toAddCommGroup = Real.instAddCommGroup
+he✝ : RCLike.toInnerProductSpaceReal.toModule = Semiring.toModule
+⊢ ContinuousLinearMap.proj i ∘SL ↑(birthScaleR3b (birthAxialSlopeR3b r upper (x 0)) hd) = ContinuousLinearMap.proj i
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:93:10: warning: This simp argument is unused:
+  birthScale_applyR3b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:93:30: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [birthScale_applyR3b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:117:0: error: Not a definitional equality: the left-hand side
+  (birthPermuteR3b upper) x i
+is not definitionally equal to the right-hand side
+  x ((birthNormalPermR3b upper) i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:118:66: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  (birthPermuteR3b upper) x i = x ((birthNormalPermR3b upper) i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:141:4: error: 'change' tactic failed, pattern
+  birth (3 * r ^ 2) x =
+    -2 * r ^ 3 +
+      1 / 2 *
+        (-(√2 * x 2) ^ 2 - (√2 * x 1) ^ 2 + (√2 * birthAxialR3b r false (x 0)) ^ 2 + (√2 * x 3) ^ 2 + (√2 * x 4) ^ 2)
+is not definitionally equal to target
+  birth (3 * r ^ 2) x =
+    if false = true then morseNormalForm ⋯ (2 * r ^ 3) (birthNormalCoordR3b r false x)
+    else morseNormalForm ⋯ (-2 * r ^ 3) (birthNormalCoordR3b r false x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CBirthNormalR3b.lean:147:4: error: 'change' tactic failed, pattern
+  birth (3 * r ^ 2) x =
+    2 * r ^ 3 +
+      1 / 2 *
+        (-(√2 * birthAxialR3b r true (x 0)) ^ 2 - (√2 * x 1) ^ 2 - (√2 * x 2) ^ 2 + (√2 * x 3) ^ 2 + (√2 * x 4) ^ 2)
+is not definitionally equal to target
+  birth (3 * r ^ 2) x =
+    if true = true then morseNormalForm ⋯ (2 * r ^ 3) (birthNormalCoordR3b r true x)
+    else morseNormalForm ⋯ (-2 * r ^ 3) (birthNormalCoordR3b r true x)
+
+exit=1 killed=None peak_rss_kb=4255008 secs=23 run=004-B2CBirthNormalR3b

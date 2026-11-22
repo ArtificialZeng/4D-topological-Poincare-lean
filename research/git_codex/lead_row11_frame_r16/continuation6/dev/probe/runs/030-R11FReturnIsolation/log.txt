@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FReturnIsolation.lean:34:4: error: Type mismatch
+  IsClosed.union
+    (isClosed_iUnion_of_finite fun k =>
+      IsCompact.isClosed (isCompact_range (ContinuousMap.continuous ((C.bSystem i).d k))))
+    (isClosed_iUnion_of_finite fun k =>
+      IsCompact.isClosed (isCompact_range (ContinuousMap.continuous ((C.bSystem i).a k))))
+has type
+  IsClosed[instTopologicalSpaceSubtype] ((⋃ i_1, range ⇑((C.bSystem i).d i_1)) ∪ ⋃ i_1, range ⇑((C.bSystem i).a i_1))
+but is expected to have type
+  IsClosed[instTopologicalSpaceSubtype]
+    {x | (∃ k, x ∈ range ⇑((C.bSystem i).d k)) ∨ ∃ j, x ∈ range ⇑((C.bSystem i).a j)}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation6/dev/probe/R11FReturnIsolation.lean:54:11: error(lean.invalidField): Invalid field `separation`: The environment does not contain `Function.separation`, so it is not possible to project the field `separation` from an expression
+  hR
+of type
+  ?m.243 ≤ Filter.principal (range ⇑(C.bReturn i j).returned.chart) →
+    ∃ x ∈ range ⇑(C.bReturn i j).returned.chart, ClusterPt x ?m.243
+
+exit=1 killed=None peak_rss_kb=4971136 secs=18 run=030-R11FReturnIsolation

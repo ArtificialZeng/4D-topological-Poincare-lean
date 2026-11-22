@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:25:20: error: Application type mismatch: The argument
+  HasFDerivAt.const_add a hasFDerivAt_fst
+has type
+  HasFDerivAt (fun x => a + x.1) (ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+but is expected to have type
+  HasFDerivAt (HAdd.hAdd a) ?m.205 0
+in the application
+  HasFDerivAt.comp 0 h' (HasFDerivAt.const_add a hasFDerivAt_fst)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:42:6: error: Type mismatch
+  ContDiffAt.comp 0 h' ?m.701
+has type
+  ContDiffAt ℝ ∞ (f ∘ HAdd.hAdd a) 0
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun z => f (a + z.1)) 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:42:16: error: Application type mismatch: The argument
+  ContDiff.contDiffAt (ContDiff.add contDiff_const contDiff_fst)
+has type
+  ContDiffAt ?m.690 ?m.700 (fun x => ?m.669 + x.1) ?m.699
+but is expected to have type
+  ContDiffAt ℝ ∞ (HAdd.hAdd a) 0
+in the application
+  ContDiffAt.comp 0 h' (ContDiff.contDiffAt (ContDiff.add contDiff_const contDiff_fst))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FRegularSheetGerm.lean:118:51: error: unsolved goals
+S V : Type
+inst✝¹ : TopologicalSpace S
+inst✝ : TopologicalSpace V
+f : C(V, S)
+hf : IsEmbedding ⇑f
+a : V
+B : OpenPartialHomeomorph V ℂ
+E : OpenPartialHomeomorph S (ℂ × ℂ)
+ha : a ∈ B.source
+he : f a ∈ E.source
+hs : ContDiffAt ℝ ∞ (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a)
+hr : Injective ⇑(fderiv ℝ (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a))
+T : OpenPartialHomeomorph (ℂ × ℂ) (ℂ × ℂ)
+hT : 0 ∈ T.source
+haxis : ∀ (u : ℂ), ↑T (u, 0) = (↑E ∘ ⇑f ∘ ↑B.symm) (↑B a + u)
+hTzero : ↑T 0 = ↑E (f a)
+F : OpenPartialHomeomorph (ℂ × ℂ) S := T ≫ₕ E.symm
+W : Set (ℂ × ℂ) := (fun z => ↑B a + z.1) ⁻¹' B.target ∩ (fun z => f (↑B.symm (↑B a + z.1))) ⁻¹' E.source
+hW : IsOpen W
+G : OpenPartialHomeomorph (ℂ × ℂ) S := F.restrOpen W hW
+hGsource : G.source = F.source ∩ W
+hG0 : 0 ∈ G.source
+hGcenter : ↑G 0 = f a
+hGaxis : ∀ z ∈ G.source, z.2 = 0 → ↑G z = f (↑B.symm (↑B a + z.1))
+U : Set V := B.source ∩ (fun v => (↑B v - ↑B a, 0)) ⁻¹' G.source
+hU : IsOpen[inst✝] U
+haU : a ∈ U
+O : Set S
+hO : IsOpen[inst✝¹] O
+hpre : ⇑f ⁻¹' O = U
+haO : f a ∈ O
+H : OpenPartialHomeomorph (ℂ × ℂ) S := (G.symm.restr O).symm
+⊢ G.symm.target ∩ ↑G ⁻¹' O = G.source ∩ ↑G ⁻¹' O
+
+exit=1 killed=None peak_rss_kb=4988544 secs=89 run=030-R11FRegularSheetGerm

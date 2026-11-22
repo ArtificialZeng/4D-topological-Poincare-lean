@@ -1,0 +1,34 @@
+Poincare4D.B2S.euclidean_normal_disk_of_protected_annulus (D : DiskInput E4) (g : ℂ → E4)
+  (hg : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g) (hboundary : ∀ (z : ↑Circle), g ↑z = D.F ↑z)
+  (htrack : g '' closedBall 0 1 ⊆ D.V \ D.A) (himm : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% g z)) {r : ℝ}
+  (_hr : 0 < r) (hr1 : r < 1) (hprotected : InjOn g {z | r ≤ ‖z‖ ∧ ‖z‖ ≤ 1}) :
+  ∃ N C, IsCompact C ∧ C ⊆ ball 0 r ∧ ∀ z ∉ C, N.F =ᶠ[𝓝 z] g
+theorem Poincare4D.B2S.euclidean_normal_filling_of_protected_annuli : (∀ (D : DiskInput E4),
+    ∃ g r,
+      ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g ∧
+        (∀ (z : ↑Circle), g ↑z = D.F ↑z) ∧
+          g '' closedBall 0 1 ⊆ D.V \ D.A ∧
+            (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% g z)) ∧ 0 < r ∧ r < 1 ∧ InjOn g {z | r ≤ ‖z‖ ∧ ‖z‖ ≤ 1}) →
+  EuclideanNormalFillingInput :=
+fun prepare D =>
+  Exists.casesOn (prepare D) fun g h =>
+    Exists.casesOn h fun r h =>
+      And.casesOn h fun hg right =>
+        And.casesOn right fun hboundary right =>
+          And.casesOn right fun htrack right =>
+            And.casesOn right fun himm right =>
+              And.casesOn right fun hr right =>
+                And.casesOn right fun hr1 hannulus =>
+                  Exists.casesOn
+                    (euclidean_normal_disk_of_protected_annulus D g hg hboundary htrack himm hr hr1 hannulus) fun N h =>
+                    Exists.casesOn h fun w h =>
+                      And.casesOn h fun left right => And.casesOn right fun left right => Nonempty.intro N
+def Poincare4D.B2S.EuclideanNormalFillingInput : Prop :=
+∀ (D : DiskInput E4), Nonempty (EuclideanNormalDisk D)
+'Poincare4D.B2S.euclidean_normal_disk_of_protected_annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.euclidean_normal_filling_of_protected_annuli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.euclidean_radial_of_normal_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+SELF_FINITE_EXACT_BINDINGS_AND_CONTROLLED_THEOREM_PASS
+SELF_FINITE_MODULE B2SDiskHalfSpace OWNED 31
+SELF_FINITE_MODULE B2SDiskSelfFinite OWNED 5
+SELF_FINITE_ALL_OWNED_PASS MODULES 2 OWNED 36 CLOSURE 51393 AXIOMS [propext, Quot.sound, Classical.choice]

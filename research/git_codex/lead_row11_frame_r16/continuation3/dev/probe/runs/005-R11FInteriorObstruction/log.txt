@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:44:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [interior_Ici] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:78:59: error: not a positivity goal
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:93:65: error: Application type mismatch: The argument
+  hs
+has type
+  wallCenter z ∈ WallSides e modelD ∪ WallSides e modelA
+but is expected to have type
+  e (↑z, 0) ∈ modelD ∪ modelA
+in the application
+  ⟨body ▸ mem_image_of_mem (fun z => e (z, 0)) z.property, hs⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:102:28: error: Application type mismatch: The argument
+  he.right
+has type
+  e (↑z, 0) ∈ modelD ∪ modelA
+but is expected to have type
+  wallCenter z ∈ WallSides e modelD ∪ WallSides e modelA
+in the application
+  ⟨mem_range_self z, he.right⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:106:2: error: 'change' tactic failed, pattern
+  -dist (↑z) wallBase < 0
+is not definitionally equal to target
+  ↑(wallCenter z) ∈ wallStrict
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:139:16: error: Application type mismatch: The argument
+  congrArg (fun x => (↑x).1) h
+has type
+  (↑(wallCenter x)).1 = (↑(wallCenter y)).1
+but is expected to have type
+  ↑x = ↑y
+in the application
+  Subtype.ext (congrArg (fun x => (↑x).1) h)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FInteriorObstruction.lean:141:13: error: Type mismatch
+  rfl
+has type
+  ?m.187 = ?m.187
+but is expected to have type
+  wallCenter ⟨↑x✝, ⋯⟩ = r (x✝, ⟨0, ⋯⟩)
+
+exit=1 killed=None peak_rss_kb=4994704 secs=22 run=005-R11FInteriorObstruction

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i4_chain_r16_cx/dev/probe/I4XCoreQuotient.lean:27:24: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `↑(Subtype.val ⁻¹' A) ≃ₜ ↑A`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i4_chain_r16_cx/dev/probe/I4XCoreQuotient.lean:36:44: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `↑(Subtype.val ⁻¹' A) ≃ₜ ↑A`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i4_chain_r16_cx/dev/probe/I4XCoreQuotient.lean:62:25: error(lean.unknownIdentifier): Unknown identifier `add_sub_cancel_comm`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h1_i4_chain_r16_cx/dev/probe/I4XCoreQuotient.lean:23:37: error: unsolved goals
+Z : Type
+inst✝ : TopologicalSpace Z
+A B : Set Z
+hAB : A ⊆ B
+hzero : Subsingleton ↑(integralRelativeHomology 1 (Subtype.val ⁻¹' A))
+e : ↑(Subtype.val ⁻¹' A) ≃ₜ ↑A := homeomorphPreimageVal hAB
+incl : C(↑A, ↑B) := singularPairRestriction (ContinuousMap.id Z) ⋯
+he : incl.comp sorry = singularSubspaceInclusion (Subtype.val ⁻¹' A)
+hsurj : Surjective ⇑(integralSingularHomologyMap 1 incl)
+y : ↑(integralRelativeHomology 2 B)
+g : ↑(integralRelativeHomology 2 A) →ₗ[ℤ] ↑(integralRelativeHomology 2 B) := enlargeMap 2 hAB
+a : ↑(integralSingularHomology 1 ↑A)
+ha : (integralSingularHomologyMap 1 incl) a = (integralRelativeConnecting 1 B) y
+hcomm : (singularSubspaceInclusion B).comp incl = singularSubspaceInclusion A
+haz : (integralSingularHomologyMap 1 (singularSubspaceInclusion A)) a = 0
+x : ↑(integralRelativeHomology (1 + 1) A)
+hx : (integralRelativeConnecting 1 A) x = a
+hd : (integralSingularHomologyMap 1 incl) ((integralRelativeConnecting 1 A) x) = (integralRelativeConnecting 1 B) (g x)
+hdiff : (integralRelativeConnecting 1 B) (y - g x) = 0
+z : ↑(integralSingularHomology (1 + 1) Z)
+hz : (integralAbsoluteToRelative (1 + 1) B) z = y - g x
+hg : (integralAbsoluteToRelative 2 B) z = g ((integralAbsoluteToRelative 2 A) z)
+⊢ g x + (y - g x) = y
+
+exit=1 killed=None peak_rss_kb=4294672 secs=19 run=007-I4XCoreQuotient

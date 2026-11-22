@@ -1,0 +1,61 @@
+import Lean
+set_option autoImplicit false
+open Set Filter TopologicalSpace
+open scoped Manifold ContDiff Topology
+
+namespace Poincare4D.B2S
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse NativeRelativeCriticalSwap
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+example : B2S1R3b compactProductA3b :=
+  ⟨productBandedSeedR3 (1/8) le_rfl (by norm_num)⟩
+
+example : B2S2R3b compactProductA3b := product_b2s2R3b_holds (1/8) le_rfl (by norm_num)
+example : B2S4R3b := literal_b2s4
+example : B2S5R3b := b2s5_holds
+
+example : ∃ (S : AdmissibleState compactProductA3b) (C : NativePair S.val)
+    (gamma : ℝ → ProductNativeR3b),
+    B2CActiveStripBand compactProductA3b S.val C.strip ∧ Crit S.val = {C.p,C.q} ∧
+    (∀ s t, gamma (s+t) = C.flow.flow s (gamma t)) ∧ range gamma ⊆ C.tube ∧
+    Tendsto gamma atTop (𝓝 C.p) ∧ Tendsto gamma atBot (𝓝 C.q) :=
+  exists_product_active_connecting_orbitR3b
+
+example :
+    ∃ D : BoundaryData productTriadR2, AdmissibleInput productTriadR2 D ∧
+      Nonempty (MorseState D) ∧ ¬ B2S2 D ∧ IsEmpty (AdmissibleInputR3 D) :=
+  old_band_counterexample_excludedR3
+
+example (S : MorseState productBoundaryR2) {x : ProductNativeR3b} (hx : x ∈ Crit S)
+    (hv : S.f x = 1/16 ∨ S.f x = 1/8 ∨ S.f x = 3/16) :
+    ¬ (∀ z ∈ Crit S, S.f z ∈ Ioo (1/4 : ℝ) (1 - 1/4)) :=
+  review_low_critical_values_excludedR3 S hx hv
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U}
+  {D : BoundaryData Z}
+
+example (A : AdmissibleInputR3 D) : B2S7R3b A := b2s7R3b_holds A
+example (A : AdmissibleInputR3 D) [SecondCountableTopology P] :
+    B2CReferenceRegularEndsBand A → B2S2R3b A :=
+  b2s2R3b_of_reference_regular_ends
+
+example (A : AdmissibleInputR3 D) : B2CZeroOneCrossingSupplyR3b A → B2S3R3b A :=
+  b2s3R3b_of_zero_one_crossings
+
+example (A : AdmissibleInputR3 D) :
+    B2S1R3b A → B2S2R3b A → B2S3R3b A → B2S4R3b → B2S5R3b →
+      B2S6R3b A → B2S7R3b A → B2S8R3b A → B2R3b A := b2R3b_of_leaves A
+
+#print axioms b2R3b_of_leaves
+#print axioms b2s7R3b_holds
+#print axioms exists_product_active_connecting_orbitR3b
+#print axioms band_cutoff_room_germR3b
+#print axioms admissible_exterior_reference_obstructionR3b
+#print axioms b2s2R3b_of_reference_regular_ends
+#print axioms Poincare4D.H2F.b2s2R3b_on_marked_A3
+#print axioms b2s3R3b_of_zero_one_crossings
+
+end Poincare4D.B2S

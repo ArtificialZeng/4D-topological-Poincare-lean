@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KTrack.lean:101:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  level ?m.154 ((smoothTrack ?O ?i) ?z)
+in the target expression
+  level U ((⇑(smoothTrack O i) ∘ fun x => (t, id x)) x) = level U ((⇑(smoothTrack O i) ∘ fun x => (t, id x)) y)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+t : ↑unitInterval
+this : CompactSpace ↑(whole O i) :=
+  isCompact_iff_compactSpace.mp (tail_shell_compact O ((canonicalWindows O).first i) ((canonicalWindows O).finish i))
+x y : ↑(whole O i)
+hxy : (⇑(smoothTrack O i) ∘ fun x => (t, id x)) x = (⇑(smoothTrack O i) ∘ fun x => (t, id x)) y
+h1 : (↑((⇑(smoothTrack O i) ∘ fun x => (t, id x)) x)).1 = (↑((⇑(smoothTrack O i) ∘ fun x => (t, id x)) y)).1
+h2 : level U ((⇑(smoothTrack O i) ∘ fun x => (t, id x)) x) = level U ((⇑(smoothTrack O i) ∘ fun x => (t, id x)) y)
+⊢ x = y
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KTrack.lean:132:12: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(whole O i)
+hb : 0 < squeezeScale O i
+hl : squeezeScale O i / 2 ≤ smoothSqueeze (squeezeScale O i) ↑(↑↑x).2
+hh : smoothSqueeze (squeezeScale O i) ↑(↑↑x).2 ≤ 1 - squeezeScale O i / 2
+a✝ : smoothSqueeze (squeezeScale O i) (level U ↑x) ≤ 3 * squeezeScale O i / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/fit/dev/probe/H2KTrack.lean:132:24: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+x : ↑(whole O i)
+hb : 0 < squeezeScale O i
+hl : squeezeScale O i / 2 ≤ smoothSqueeze (squeezeScale O i) ↑(↑↑x).2
+hh : smoothSqueeze (squeezeScale O i) ↑(↑↑x).2 ≤ 1 - squeezeScale O i / 2
+a✝ : 1 - 3 * squeezeScale O i / 8 ≤ smoothSqueeze (squeezeScale O i) (level U ↑x)
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4844240 secs=104 run=014-H2KTrack

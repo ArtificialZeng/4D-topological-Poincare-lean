@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:74:12: error(lean.unknownIdentifier): Unknown identifier `interiorChart`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/a3_marked/source/H2LSharedActual.lean:34:42: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+w : Windows O := canonicalWindows O
+n : ℕ := w.middle 0
+m : ℕ := w.finish 0
+k : ℕ := w.first 0
+f : A3TailDepth (O.ends.raw.tail n) := a3TailDepth O n
+hkn : k < n
+hnm : n < m
+D : SharpFittedPatches (canonicalWindows O) 0
+p : P
+hp : (bottom ↑U) p ∈ frontier (tail (canonicalWindows O) ((canonicalWindows O).middle 0))
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+hxG : (boundaryCollar U).map (Sum.inl p, D.depth) ∈ G
+hGc : G ⊆ range ⇑(boundaryCollar U).map
+hGs : Disjoint G (D.Yslabs.carrier ∪ D.Qslabs.carrier)
+D₀ : FittedPatches (canonicalWindows O) 0 := D.toFittedPatches
+x₀ : ↑(CappedCylinder ↑U) := (bottom ↑U) p
+x₁ : ↑(W U) := (boundaryCollar U).map (Sum.inl p, D₀.depth)
+e₀ : PartialEquiv (↑(CappedCylinder ↑U)) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) := extChartAt nativeModel x₀
+z : Euclidean4 × EuclideanSpace ℝ (Fin 1) := ↑e₀ x₀
+hpt : x₀ ∈ tail w n
+hfx₀ : f.value x₀ = 0
+R : Set ↑(W U) := interior (tail w k) \ tail w m
+hRo : IsOpen[instTopologicalSpaceSubtype] R
+hzR : x₀ ∈ R
+V : Opens ShellE
+hzV : ↑(extChartAt nativeModel x₀) x₀ ∈ V
+hV : ∀ z ∈ ↑V ∩ range ↑nativeModel, z ∈ (extChartAt nativeModel x₀).target ∧ ↑(extChartAt nativeModel x₀).symm z ∈ R
+A : Set ShellE
+hA : IsOpen A
+hzA : ↑(extChartAt nativeModel x₀) x₀ ∈ A
+hAt : A ∩ range ↑nativeModel ⊆ (extChartAt nativeModel x₀).target
+F : ShellE → ℝ
+hF : ContDiffOn ℝ ∞ F A
+hread : ∀ u ∈ A ∩ range ↑nativeModel, F u = f.value (↑(extChartAt nativeModel x₀).symm u)
+hW : IsOpen (A ∩ ↑V)
+hzW : z ∈ A ∩ ↑V
+hr : Surjective ⇑(fderiv ℝ (fun u => (F u, shellNormal u)) z)
+I : ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.refl ℝ ℝ
+Φ : PartialDiffeomorph shellEuclidean shellEuclidean ShellE ShellE ∞
+hzΦ : z ∈ Φ.source
+hΦW : Φ.source ⊆ A ∩ ↑V
+hΦ : ∀ u ∈ Φ.source, (↑Φ.toPartialEquiv u).1.ofLp 0 = I (F u) ∧ (↑Φ.toPartialEquiv u).2.ofLp 0 = u.2.ofLp 0
+hx₀lt : level U x₀ < 1
+hx₁lev : level U x₁ = D₀.b / 2
+hx₁lt : level U x₁ < 1
+hx₁b : level U x₁ < D₀.b
+hx₁P : (↑x₁).1 = p
+hix : nativeModel.IsInteriorPoint x₁
+⊢ let w := canonicalWindows O;
+  ∃ D x E,
+    x ∈ E.source ∧
+      (↑E.toPartialEquiv x).1.ofLp 0 = 0 ∧
+        (↑E.toPartialEquiv x).2.ofLp 0 = 0 ∧
+          E.source ⊆ range ⇑(boundaryCollar U).map ∧
+            Disjoint E.source (D.Yslabs.carrier ∪ D.Qslabs.carrier) ∧
+              (∀ y ∈ E.source,
+                  y ∈ (D.Yplus ⋯).carrier ↔ 0 ≤ (↑E.toPartialEquiv y).2.ofLp 0 ∧ (↑E.toPartialEquiv y).1.ofLp 0 ≤ 0) ∧
+                ∀ y ∈ E.source,
+                  y ∈ (D.Qplus ⋯).carrier ↔ 0 ≤ (↑E.toPartialEquiv y).2.ofLp 0 ∧ 0 ≤ (↑E.toPartialEquiv y).1.ofLp 0
+
+exit=1 killed=None peak_rss_kb=4680368 secs=7 run=061-H2LSharedActual

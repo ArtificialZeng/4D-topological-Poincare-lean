@@ -1,0 +1,164 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_e1_a1_r16/joint/source/H2JRawClearances.lean:61:40: error: unsolved goals
+case first.middle
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).first i = (canonicalWindows O).middle i
+⊢ CutRole.first = CutRole.middle
+
+case first.finish
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).first i = (canonicalWindows O).finish i
+⊢ CutRole.first = CutRole.finish
+
+case middle.first
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).middle i = (canonicalWindows O).first i
+⊢ CutRole.middle = CutRole.first
+
+case middle.finish
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).middle i = (canonicalWindows O).finish i
+⊢ CutRole.middle = CutRole.finish
+
+case finish.first
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).finish i = (canonicalWindows O).first i
+⊢ CutRole.finish = CutRole.first
+
+case finish.middle
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+this✝¹ : Fintype CutRole := Fintype.ofList [CutRole.first, CutRole.middle, CutRole.finish] ⋯
+this✝ : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+D : FittedPatches (canonicalWindows O) i := canonicalFit O i
+K : Bool × CutRole → Set ↑(W U) := indexedRawRidge O i
+G : Bool × CutRole → Set ↑(W U) :=
+  fun j => if j.1 = true then backedByCap U ∩ level U ⁻¹' Ioo (3 / 4) 1 else level U ⁻¹' Ioo 0 (1 / 4)
+hc : ∀ (j : Bool × CutRole), IsCompact (K j)
+ho : ∀ (j : Bool × CutRole), IsOpen[instTopologicalSpaceSubtype] (G j)
+hs : ∀ (j : Bool × CutRole), K j ⊆ G j
+hfm : (canonicalWindows O).first i < (canonicalWindows O).middle i
+hmf : (canonicalWindows O).middle i < (canonicalWindows O).finish i
+h : (canonicalWindows O).finish i = (canonicalWindows O).middle i
+⊢ CutRole.finish = CutRole.middle
+
+exit=1 killed=None peak_rss_kb=4823552 secs=9 run=075-H2JRawClearances

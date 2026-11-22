@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FComparisonAPI.lean:3:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.isOpenEmbedding_of_continuous_injective`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FComparisonAPI.lean:4:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.isOpenEmbedding`
+Topology.IsEmbedding.of_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : Continuous f) (hg : Continuous g)
+  (hgf : IsEmbedding (g ∘ f)) : IsEmbedding f
+OpenPartialHomeomorph.toHomeomorphSourceTarget.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) : ↑e.source ≃ₜ ↑e.target
+Topology.IsOpenEmbedding.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsOpenEmbedding g) (hf : IsOpenEmbedding f) :
+  IsOpenEmbedding (g ∘ f)
+Homeomorph.isOpenEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (h : X ≃ₜ Y) : IsOpenEmbedding ⇑h
+Filter.EventuallyEq.fderiv_eq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f f₁ : E → F}
+  {x : E} (h : f₁ =ᶠ[𝓝 x] f) : fderiv 𝕜 f₁ x = fderiv 𝕜 f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_row11_frame_r16/continuation3/dev/probe/R11FComparisonAPI.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Filter.EventuallyEq.contDiffAt_iff`
+ContDiffAt.congr_of_eventuallyEq.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f f₁ : E → F} {x : E}
+  {n : WithTop ℕ∞} (h : ContDiffAt 𝕜 n f x) (hg : f₁ =ᶠ[𝓝 x] f) : ContDiffAt 𝕜 n f₁ x
+
+exit=1 killed=None peak_rss_kb=4942992 secs=90 run=031-R11FComparisonAPI

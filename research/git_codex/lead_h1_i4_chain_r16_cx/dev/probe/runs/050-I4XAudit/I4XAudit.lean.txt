@@ -1,0 +1,123 @@
+import I4XFinal
+import I4XCoreBoundary
+import H1I2Status
+import Lean
+
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+namespace Poincare4D.H1.Handle.I4X.Audit
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open DifferentialGeometry.Topology NativeComparisonTransport
+
+example {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U) :
+    i4GeometryWR21 R = improvementGeometryIf R 3
+      (fun n X => ComponentsMeetFrontier U (minusSide n) X) (seqProg (stepW i4Allowed)) :=
+  rfl
+
+open Lean Elab Command in
+run_cmd do
+  let stdout ← liftIO IO.getStdout
+  let report (msg : String) : CommandElabM Unit := liftIO do
+    stdout.putStrLn msg
+    stdout.flush
+  report "I4X_AUDIT_START"
+  liftTermElabM do
+    let check (name : Name) (stx : TSyntax `term) : TermElabM Unit := do
+      let expected ← Term.elabTerm stx none
+      Term.synthesizeSyntheticMVarsNoPostponing
+      let expected ← instantiateMVars expected
+      if expected.hasMVar then throwError "Unresolved expected type: {name}"
+      let info ← getConstInfo name
+      unless ← Meta.isDefEq info.type expected do throwError "Exact type mismatch: {name}"
+    check ``i4GeometryWR21_of_leaves
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        CollarExcisionLeaf R → CompactSideExcisionLeaf R → CompactPairFiniteLeaf R →
+        DiskGenerationLeaf R → BatchRealizationLeaf R → CorePairH1Leaf R →
+        TracePushLeaf R → SurgeryExcisionLeaf R → PreserveLeaf R → i4GeometryWR21 R))
+    check ``i4GeometryWR21_of_remaining_leaves
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        CompactSideBufferLeaf R → CompactSideAbsoluteFiniteLeaf R →
+        AbsoluteDiskImageLeaf R → ConnectingDiskImageLeaf R → BatchRealizationLeaf R →
+        CorePairH1Leaf R → CocoreRemovalPreserveLeaf R → i4GeometryWR21 R))
+    check ``collarExcisionLeaf_holds
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U)
+        (d m n h : ℕ) (X : Set (W U)) (_ : NeatFrontier U X),
+        TailInput R d m n h X →
+        Bijective (integralRelativeHomologyMap 2 (singularSubspaceInclusion X)
+          (minusBoundary_maps n X))))
+    check ``controlledSurgeryExcisionLeaf_holds
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U)
+        {m n b h : ℕ} {X : Set (W U)} {N : NeatFrontier U X} {B : Batch R m n b X N}
+        (res : BatchResult B), h ≤ b → originalTail R h ⊆ X →
+        Bijective (integralRelativeHomologyMap 2 (inc res.tail X res.nested)
+          (result_maps_traceBase res))))
+    check ``controlledTracePushLeaf_holds
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U)
+        {m n b h : ℕ} {X : Set (W U)} {N : NeatFrontier U X} {B : Batch R m n b X N}
+        (res : BatchResult B), h ≤ b → originalTail R h ⊆ X →
+        Bijective (enlargeMap 2 (coreBase_subset_traceBase res))))
+    check ``compactSideExcisionLeaf_of_buffer
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        CompactSideBufferLeaf R → CompactSideExcisionLeaf R))
+    check ``compactPairFinite_of_absolute
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        CompactSideAbsoluteFiniteLeaf R → CompactPairFiniteLeaf R))
+    check ``diskGeneration_of_pair_images
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        AbsoluteDiskImageLeaf R → ConnectingDiskImageLeaf R → DiskGenerationLeaf R))
+    check ``preserveLeaf_of_cocore_removal
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        CocoreRemovalPreserveLeaf R → PreserveLeaf R))
+    check ``H1I2.improveTargets_of_geometry
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (R : OriginalRealization U),
+        i2GeometryW R → i3GeometryW R → i4GeometryWR21 R → i5GeometryW R →
+        stagesMeetFrontier R → ∀ k, k < 5 → improveTarget R k))
+    check ``handleNeatTargetR2_holds
+      (← `(∀ {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+        [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P} (mode : Mode),
+        handleNeatTargetR2 U mode))
+  report "I4X_EXACT_TYPES PASS"
+  let env := (← getEnv).setExporting false
+  let owned : Array Name := #[`I4XStatements, `I4XGeneration, `I4XCoreQuotient,
+    `I4XReduction, `I4XRelativeCompare, `I4XBufferReduction, `I4XFrontierFlow,
+    `I4XCollar, `I4XDiskGeneration, `I4XSurgeryExcision, `I4XTraceGlue,
+    `I4XTracePush, `I4XControlledReduction, `I4XSkeleton, `I4XPreservation,
+    `I4XCompactSide, `I4XCompactFinite, `I4XCoreBoundary, `I4XFinal]
+  let mut roots : Array Name := #[``i4GeometryWR21, ``H1I2.improveTargets_of_geometry,
+    ``handleNeatTargetR2_holds]
+  let mut counts : Std.HashMap Name Nat := {}
+  for (name, info) in env.constants.toList do
+    let mod := match env.getModuleIdxFor? name with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => env.mainModule
+    if owned.contains mod || mod == env.mainModule then
+      if info.isAxiom || info.isUnsafe || info.isPartial ||
+          (Lean.Compiler.getImplementedBy? env name).isSome then
+        throwError "Owned declaration rejected: {name}"
+      roots := roots.push name
+      counts := counts.insert mod (counts.getD mod 0 + 1)
+  for mod in owned do
+    let count := counts.getD mod 0
+    if count == 0 then throwError "Missing owned module: {mod}"
+    report s!"MODULE {mod} {count}"
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let mut axioms : Std.HashSet Name := {}
+  for root in roots do
+    for name in ← Lean.collectAxioms root do
+      unless allowed.contains name do throwError "Nonstandard closure axiom of {root}: {name}"
+      axioms := axioms.insert name
+  report s!"ROOTS {roots.size}; TRANSITIVE AXIOMS {axioms.toArray}"
+  report "I4X_ALL_OWNED_CLOSURE PASS"
+
+end Poincare4D.H1.Handle.I4X.Audit

@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:57:4: error: Type mismatch
+  continuous_iff_continuousAt.mpr fun t => HasDerivAt.continuousAt (coord_deriv C (gamma_in_box C t) 0)
+has type
+  Continuous fun u => C.read (↑B.e.toPartialEquiv (axis 0)) u 0
+but is expected to have type
+  ∀ (x : ℝ), 0 < deriv C.axisParameter x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:58:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:85:76: error: Application type mismatch: The argument
+  haWithin
+has type
+  Tendsto C.axisParameter l (𝓝[Icc (-B.r) B.r] a)
+but is expected to have type
+  ContinuousWithinAt ?m.194 ?m.195 ?m.196
+in the application
+  ContinuousWithinAt.comp ?m.199 haWithin
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:85:60: error: Application type mismatch: The argument
+  hE a haI
+has type
+  ContinuousWithinAt (↑B.e.toPartialEquiv ∘ axis) (Icc (-B.r) B.r) a
+but is expected to have type
+  ContinuousWithinAt ?m.197 ?m.198 (?m.194 ?m.196)
+in the application
+  ContinuousWithinAt.comp (hE a haI)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:143:26: error: Application type mismatch: The argument
+  hw
+has type
+  Tendsto C.axisParameter l (𝓝[Icc (-B.r) B.r] a)
+but is expected to have type
+  ContinuousWithinAt ?m.430 ?m.431 ?m.432
+in the application
+  ContinuousWithinAt.comp ?m.435 hw
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_h2_b2_chain_r16/active_window/proof/dev/probe/B2CProductAxisLimitsR3b.lean:143:12: error: Application type mismatch: The argument
+  he a h
+has type
+  ContinuousWithinAt (↑B.e.toPartialEquiv ∘ axis) (Icc (-B.r) B.r) a
+but is expected to have type
+  ContinuousWithinAt ?m.433 ?m.434 (?m.430 ?m.432)
+in the application
+  ContinuousWithinAt.comp (he a h)
+
+exit=1 killed=None peak_rss_kb=4771616 secs=7 run=072-B2CProductAxisLimitsR3b

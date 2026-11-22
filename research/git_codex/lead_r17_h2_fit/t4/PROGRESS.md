@@ -1,0 +1,13 @@
+# PROGRESS — continuation 2 (model: Gemini 4 Neon)
+14:39:57 start continuation 2 in scope lead_r17_h2_fit/t4; reading parent modules and beginning adversarial review (step 1)
+14:44:00 Step 1 adversarial review COMPLETE: AuditParent probe exit 0 (96 parent decls, allowed axioms only, exact A2TargetR2 type, hashes match); R2 supplier SURVIVES, no R3 needed; TRUTH.md written. Starting T4(a) short-slab wall and rim charts.
+14:52:31 T4(a) COMPLETE — official builds exit 0: H2NWallChartCore (build/H2NWallChartCore-001.json), H2NWallChartsR2 (build/H2NWallChartsR2-001.json). Proved slab_wall_rim_chartR2, joint_y_wall_chartR2, joint_q_wall_chartR2, joint_y_pieceR2_nonempty, joint_q_pieceR2_nonempty. Starting T4(b) (collars, height/field, protected bands).
+15:03:54 OFFICIAL H2NModelBridge exit 0 (build/H2NModelBridge-001.json); proving disjoint-union gluing (H2NDisjointSupply, H2NDisjointBands).
+- 15:15:10 UTC: T4(b) layer 2 (`H2NDisjointSupply`, `H2NDisjointBands`) — official builds exit 0 (`H2NDisjointSupply-001.json`, `H2NDisjointBands-001.json`). Proved `ComponentCollarData`, `sumCorneredPiece`, `sumCollaredFace`, and `ComponentCollarData.disjointUnion` (with `disjointUnion_height_left`, `disjointUnion_height_right`, `disjointUnion_side`).
+- 15:39:06 UTC: T4(b) short-slab model `H2NBallModel` — official build exit 0 (`H2NBallModel-001.json`). Proved smooth `ChartedSpace (EuclideanHalfSpace 4)` + `IsManifold (𝓡∂ 4) ∞` on the closed unit 4-ball `Ball4` with `ballVal_smooth`, `ballVal_tangent`, `ball_contMDiffAt_of_ambient`.
+- 15:51:20 UTC: T4(b) short-slab model `H2NBallCollars` — official build exit 0 (`H2NBallCollars-001.json`). Proved all three `CollaredFace`s (`lower`, `upper`, `side`) on `Ball4 × unitInterval` plus reusable `collaredFace_tangent_of_collar`, `contMDiffAt_halfSpace1`, `contMDiffAt_to_opens`.
+- 16:00:34 UTC: T4(b) short-slab collars `H2NSlabCollarR2` — official build exit 0 (`H2NSlabCollarR2-001.json`). Proved explicit diffeomorphism `ballSlabHomeo : BallCyl ≃ₜ (ballSlab O i B).carrier`, `ballSlab_piece`, `ballSlab_lowerCollar`, `ballSlab_upperCollar`, `ballSlab_sideCollar`, and `transportCollaredFace`.
+
+- 16:21:29 UTC: T4(b) short-slab vertical field `H2NSlabBandsR2` — official build exit 0 (`H2NSlabBandsR2-001.json`). Proved `ballSlab_field_exists` (global smooth vector field `V` with `dfV = -1`, exact integral curves `slabLine`, and global smooth side-tangent curve on every coordinate-ball slab).
+
+- 16:32:10 UTC: Final kernel & receipt audit (`dev/probe/AuditAllT4.lean`) across all 15 official modules (6 parent + 9 `t4`, 538 declarations, allowed axioms only, all 15 SHA-256 receipts exit 0). Wrote `HANDOFF.md`. Stopping within 115-minute deadline.
