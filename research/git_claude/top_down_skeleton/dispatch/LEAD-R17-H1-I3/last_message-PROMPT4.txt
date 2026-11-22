@@ -1,0 +1,49 @@
+Split `P12c_ShiftedDisk.lean` (290 lines) into three parameterized lemmas (`shifted_in_klow_thick`, `shifted_disk_sets`, `shifted_disk_homotopy`) to avoid nested-`let` kernel reduction blowup, and launched the sequential probe/build chain for all 11 remaining `I3W` modules (`I3WShiftedDisk` through `I3WConclusion`). Waiting for completion or the first error to fix.
+Running `P12c_ShiftedDisk.lean` probe with `fun_prop` and a `maxHeartbeats` guard to confirm fast elaboration or pinpoint any slow tactic.
+`P12c_ShiftedDisk.lean` passed probe cleanly in 36s after switching pointfree `Continuous.smul`/`add` on `Disk 2` to `fun_prop`. Applied the same `fun_prop` fix across `P13a_Move2Circle`, `P14b_SignedCollar`, `P15a_ArcCancel`, `P15b_Move2Exchange`, and `P16a_PatchCont`, and launched the full 11-module sequential probe/build chain (`I3WShiftedDisk` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WShiftedDisk-001` built with exit 0 (14 official modules). Fixed the minor type/placeholder issues in `P13a_Move2Circle.lean` and resumed the remaining 10-module build chain (`I3WMove2Circle` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the two remaining issues in `P13a_Move2Circle.lean` (explicit `(L := r.neat)` and `change` for `unitInterval` endpoints) and relaunched the 10-module closing build chain (`I3WMove2Circle` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WMove2Circle-001` built with exit 0 (15 official modules). Fixed all issues in `P13b_CollarNull.lean` and resumed the remaining 9-module build chain (`I3WCollarNull` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the remaining two issues in `P13b_CollarNull.lean` (`Subtype.mk_lt_mk` in `pushIn'` and `pushBuf 0 = 0` in `h0₂`) and relaunched the 9-module closing build chain (`I3WCollarNull` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WCollarNull-001` and `I3WSignedRadial-001` built with exit 0 (17 official modules). Fixed the single `fun_prop` continuity term in `P14b_SignedCollar.lean` and resumed the remaining 7-module build chain (`I3WSignedCollar` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the remaining type/splitting issues in `P14b_SignedCollar.lean` and resumed the 7-module closing build chain (`I3WSignedCollar` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the `dif_pos`/`dif_neg`, `ContinuousMap` reduction, and `collarClock_radial` rewrites in `P14b_SignedCollar.lean` and relaunched the 7-module closing build chain (`I3WSignedCollar` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the remaining `coreSide` specialization in `P14b_SignedCollar.lean` and resumed the 7-module closing build chain (`I3WSignedCollar` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WSignedCollar-001` built with exit 0 (18 official modules). Fixed the three one-line errors in `P14b_SignedSite.lean` and resumed the remaining 6-module closing chain (`I3WSignedSite` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the single `show` term in `P14b_SignedSite.lean` and resumed the 6-module closing chain (`I3WSignedSite` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WSignedSite-001` built with exit 0 (19 official modules). Fixed the `Path.Homotopic` mapping and `uUp`/`uLo` norm lemmas in `P15a_ArcCancel.lean` and resumed the final 5-module closing chain (`I3WArcCancel` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the remaining `Path.ext` and endpoint equality details in `P15a_ArcCancel.lean` and resumed the final 5-module closing build chain (`I3WArcCancel` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WArcCancel-001` built with exit 0 (20 official modules). Cleaned up `P15b_Move2Exchange.lean` (added `site_k2_facts`, explicit `hm'`, and `dif_pos`/`dif_neg` splits) and launched the final 4-module closing build chain (`I3WMove2Exchange`, `I3WPatchCont`, `I3WPostMove2Patch`, `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the two remaining rewrites in `P15b_Move2Exchange.lean` (`HandleSiteR2.disk` and `hM'm`) and resumed the final 4-module closing build chain (`I3WMove2Exchange` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the single `_` placeholder in `P15b_Move2Exchange.lean` and relaunched the final 4-module closing build chain (`I3WMove2Exchange` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Named the explicit rescaled pairs `p1`–`p4` in `P15b_Move2Exchange.lean` and resumed the final 4-module closing chain (`I3WMove2Exchange` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+Fixed the `H_shift p1` reduction and `mem_compl_iff` in `P15b_Move2Exchange.lean` and resumed the final 4-module closing chain (`I3WMove2Exchange` through `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WMove2Exchange-001` built with exit 0 (21 official modules). Fixed the two minor issues in `P16a_PatchCont.lean` (`classical` and `gS` reduction) and launched the final 3-module closing chain (`I3WPatchCont`, `I3WPostMove2Patch`, `I3WConclusion`). Waiting for completion or the next diagnostic.
+`I3WPatchCont-001` built with exit 0 (22 official modules). Fixed the minor type/preimage issues in `P16b_PatchDisk.lean` (291 lines) and launched the final two modules (`I3WPostMove2Patch` and `I3WConclusion`). Waiting for completion or the next diagnostic.
+`P16b_PatchDisk.lean` passed probe with zero errors and zero warnings in 9 seconds; official build of `I3WPostMove2Patch` and probe/build of `I3WConclusion` (`linkedHalfCutUpdateLeafR3_holds`, `i3GeometryW_holds`) are running now. Waiting for completion.
+`I3WPostMove2Patch-001` built with exit 0 (23 official modules). Fixed the remaining `Fin.cast` / `contour_count_strictly_drops` details in `P16b_Conclusion.lean` and launched the probe and official build of `I3WConclusion` (`linkedHalfCutUpdateLeafR3_holds` and `i3GeometryW_holds`). Waiting for completion.
+Fixed the last three lines in `P16b_Conclusion.lean` (`hPath`, `hIdxNe`, and `new :=` on `contour_count_strictly_drops`) and launched the probe and official build of `I3WConclusion` (`linkedHalfCutUpdateLeafR3_holds` and `i3GeometryW_holds`). Waiting for completion.
+Removed the two redundant `dsimp only;` calls in `P16b_Conclusion.lean` and running the final probe and official build of `I3WConclusion`. Waiting for completion.
+CLOSED — I3 open leaves: 1 → 0 (open leaves: 1 → 0)
+
+T1 (Closing chain — PROVED, 11 new official modules in source/, all exit 0, all <= 294 lines, 13 accepted c3 modules untouched):
+- I3WShiftedDisk (build/I3WShiftedDisk-001.json, 286 lines): split into parameterized lemmas + fun_prop (32 s) -> half_result_shifted_patch.
+- I3WMove2Circle (build/I3WMove2Circle-001.json, 223 lines): move2_avoiding_circle.
+- I3WCollarNull (build/I3WCollarNull-001.json, 271 lines): push_sphere_nullhomotopy_to_interior, collar_push_nullhomotopy.
+- I3WSignedRadial (build/I3WSignedRadial-001.json, 140 lines): signed_radial_candidate.
+- I3WSignedCollar (build/I3WSignedCollar-001.json, 251 lines): signed_collar_seed.
+- I3WSignedSite (build/I3WSignedSite-001.json, 251 lines): interiorSite_avoiding_disks.
+- I3WArcCancel (build/I3WArcCancel-001.json, 197 lines): arc_cancelled_of_circle_filling.
+- I3WMove2Exchange (build/I3WMove2Exchange-001.json, 236 lines): isolated_move2_exchange.
+- I3WPatchCont (build/I3WPatchCont-001.json, 139 lines): post_move2_continuous_patch.
+- I3WPostMove2Patch (build/I3WPostMove2Patch-001.json, 294 lines): post_move2_patched_disk.
+- I3WConclusion (build/I3WConclusion-001.json, 215 lines): linkedHalfCutUpdateLeafR3_holds, i3GeometryW_holds.
+
+T2 (Gate roots — PROVED, unconditional on arbitrary R : OriginalRealization U, both modes/sides, every opaque HandleResultR2):
+- PROVED Poincare4D.H1.Handle.I3W.linkedHalfCutUpdateLeafR3_holds (I3WConclusion, build/I3WConclusion-001.json)
+- PROVED Poincare4D.H1.Handle.I3W.i3GeometryW_holds (I3WConclusion, build/I3WConclusion-001.json)
+
+Audit: dev/probe/AuditAll.lean (run 089-AuditAll, exit 0) imports all 24 I3W modules together, checks exact frozen types, verifies axioms strictly [propext, Classical.choice, Quot.sound], and walks all 200 owned constants (OWNED_MODULES=24 OWNED_CONSTANTS=200 BAD=0: zero _unsafe_rec, isUnsafe, isPartial, implemented_by). Python receipt/SHA/token/c3-immutability check: AUDIT_PYTHON_OK=True.
+
+Lead action: gate the 11 added modules and closing roots in /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3 to mark I3 closed.
+Handoff: /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/HANDOFF.md

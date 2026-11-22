@@ -1,0 +1,47 @@
+Waiting for `task-1188` (probe + official build of `A9ZCollarSeam`) to finish.
+Waiting for `task-1209` (probe + official build of `A9ZCollarSeam`) to finish.
+Waiting for `task-1218` (probe + official build of `A9ZCollarSeam`) to finish.
+Waiting for `task-1224` (probe + official build of `A9ZCollarSeam`) to finish.
+Waiting for `task-1231` (probe + official build of `A9ZCollarSeam`) to finish.
+Waiting for `task-1237` (probe + official build of `A9ZCollarRegularCore`) to finish.
+Waiting for `task-1246` (probe + official build of `A9ZCollarRegularCore`) to finish.
+Waiting for `task-1254` (probe + official build of `A9ZCollarRegularCore`) to finish.
+Waiting for `task-1260` (probe + official build of `A9ZCollarRegularCore`) to finish.
+Waiting for `task-1272` (probe + official build of `A9ZCollarRegular`) to finish.
+Waiting for `task-1276` (compact error summary of `A9ZCollarRegular`) to finish.
+Waiting for `task-1294` (`#print` probe) to finish.
+Waiting for `task-1312` (probe + official build of `A9ZCollarRegular`) to finish.
+Waiting for `task-1324` (probe + official build of `A9ZCollarRegular`) to finish.
+Waiting for `task-1334` (probe + official build of `A9ZCollarRegular`) to finish.
+Waiting for `task-1343` (probe + official build of `A9ZCollarInjBounds`) to finish.
+Waiting for `task-1348` (`#print` of `jOut` and `jWeight`) to finish.
+Waiting for `task-1357` (probe + official build of `A9ZCollarInjBounds`) to finish.
+Waiting for `task-1364` (`#check localInclusion_interior_iff`) to finish.
+Waiting for `task-1374` (probe + official build of `A9ZCollarInjBounds`) to finish.
+Waiting for `task-1384` (probe + official build of `A9ZCollarInjBounds`) to finish.
+Waiting for `task-1395` (probe + official build of `A9ZCollarInjPairs`) to finish.
+Waiting for `task-1409` (probe + official build of `A9ZCollarInjPairs`) to finish.
+Waiting for `task-1421` (probe + official build of `A9ZCollarInjPairs`) to finish.
+Waiting for `task-1428` (probe + official build of `A9ZCollarInjPairs`) to finish.
+Waiting for `task-1433` (probe + official build of `A9ZCollarInjective`) to finish.
+Waiting for `task-1442` (probe + official build of `A9ZCollarInjective`) to finish.
+Waiting for `task-1448` (probe + official build of `A9ZCollarInjective`) to finish.
+Waiting for `task-1455` (probe + official build of `A9ZCollarInjective`) to finish.
+Waiting for the `A9ZCollarTorus` probe and build to finish.
+CLOSED — open leaves: 2 → 0 | negative pin: inhabitant: yes | positive pin: inhabitant: yes | tail modules: 10 built / 0 not built
+
+T1 (tail modules): PROVED — 10/10 modules moved from dev/unbuilt/ into source/ and officially built exit 0 on build 001 (A9ZCollarSeam-001.json, A9ZCollarRegularCore-001.json, A9ZCollarRegular-001.json, A9ZCollarInjBounds-001.json, A9ZCollarInjPairs-001.json, A9ZCollarInjective-001.json, A9ZCollarTorusUnique-001.json, A9ZCollarTorus-001.json, A9ZInhabitantsR2-001.json, A9ZAudit-001.json); all 12 prior c2 modules in source/ remain untouched.
+T2 (gate roots, closed terms): PROVED
+- negative pin: Poincare4D.A9Y.negativePinnedGeometryR2 : Row3GeometryR32 negativeUnaryTower negativePinnedR2.smoothStage joinSupportR2 (A9ZInhabitantsR2, receipt c2/build/A9ZInhabitantsR2-001.json)
+- positive pin: Poincare4D.A9Y.positivePinnedGeometryR2 : Row3GeometryR32 unaryTower positivePinnedR2.smoothStage joinSupportR2 (A9ZInhabitantsR2, receipt c2/build/A9ZInhabitantsR2-001.json)
+- exact frozen types and axioms verified by A9ZAudit (c2/build/A9ZAudit-001.json) and constant-walking audit dev/probe/ConstAudit.lean (run 003-ConstAudit, exit 0): 22 A9Z* modules jointly imported, 534 constants walked, 0 violations (no _unsafe_rec, isUnsafe, partial, implemented_by, or custom axioms), axioms strictly [propext, Classical.choice, Quot.sound], all 22 modules <= 300 lines with matching source/olean SHA-256 receipts.
+T3 (GENERAL.md): DONE — /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/GENERAL.md (per-port vs multi-port clauses core_disjoint, other_core, crossings, core_based; mapping of all three R3 E.core_image uses in B4/B5).
+
+Lead decisions needed:
+1. Gate and accept the 22-module c2 packet (12 from c2 + 10 tail modules from c3), closing Row3GeometryR32 vacuity on both canonical R2 pins.
+2. For porting B5 from R3 to R3.2: R3CB5LowerGerm.lean:125,133,177 (literal equality M.spine ∩ U = lowerSpine D 2 ∩ U near lowerSpine D 1) has no replacement on non-compact joinSupportR2 because collarCore keeps positive depth D(u) = Dmax > 0 as u -> 0; decide whether B5 targets E.spine := lowerSpine D 1 ∪ ⋃ a, Subtype.val '' range (E.core a) (connected to lowerSpine D 2 via E.core_track) or requires a compact-support bend tapering D(u) -> 0 near u = 0.
+3. Schedule general low-nonterminal multi-port assembly (sibling-port core_disjoint/other_core, childCount-many crossings, and Complement Q paths for core_based).
+
+HANDOFF: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/HANDOFF.md
+TRUTH: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/TRUTH.md
+GENERAL: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/c2/GENERAL.md

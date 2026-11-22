@@ -1,0 +1,43 @@
+Waiting for the sequential probe & official build of `I4VSideCollarHomotopy`, `I4VChartMoveHomotopy`, and `I4VPathTransport` to finish.
+Waiting for the sequential probe & official build of `I4VChartMoveHomotopy`, `I4VPathTransport`, and `I4VHalfBallHomotopy`.
+Waiting for the sequential probe & official build of `I4VChartMoveHomotopy`, `I4VPathTransport`, and `I4VHalfBallHomotopy`.
+Waiting for the sequential probe & official build of `I4VChartMoveHomotopy`, `I4VPathTransport`, and `I4VHalfBallHomotopy`.
+Waiting for the sequential probe & official build of `I4VPathTransport`, `I4VHalfBallHomotopy`, and `I4VJoinedTipsHomotopy`.
+Waiting for the sequential probe & official build of `I4VPathTransport`, `I4VHalfBallHomotopy`, and `I4VJoinedTipsHomotopy`.
+Waiting for the sequential probe & official build of `I4VPathTransport`, `I4VHalfBallHomotopy`, and `I4VJoinedTipsHomotopy`.
+Waiting for the sequential probe and build job (`I4VHalfBallHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VJoinedTipsHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndPrepareHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndPrepareHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndPrepareHomotopy` through `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndConnHomotopy`, `I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndConnHomotopy`, `I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndConnHomotopy`, `I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndConnHomotopy`, `I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for the sequential probe and build job (`I4VEndConnHomotopy`, `I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for the probe and build of the final two modules (`I4VHomotopicArcSite`, `I4VCloseI4`) to finish.
+Waiting for `I4VCloseI4` build and both full-packet audits (`AuditConstants.lean` and `AuditI4V.lean`) to finish.
+Waiting for the gate-mirror verification and git status check to finish.
+CLOSED — I4 open leaves: 1 → 0
+
+T1 (ATTACK): SURVIVES — verified all 5 checks (constant/frontierSide loops, open band room via local compactness, frontierSide components & wild frontier-touching, subtype containment of S.disk & δ', non-vacuity of ∀ Res via handleNeatTargetR2_holds) in TRUTH.md and compiled probe dev/probe/AttackT1.lean (runs/007-AttackT1/log.txt, exit 0).
+Route chosen: Route (b) (Rule 3.4 strengthened supplier) — reconstructed the ARCTransport arc-site pipeline with explicit convex-ball, straightened half-ball, and convex-tube homotopy certificates (I4VChartMoveHomotopy → I4VPathTransport → I4VHalfBallHomotopy → I4VJoinedTipsHomotopy → I4VEndPrepareHomotopy → I4VEndConnHomotopy → I4VHomotopicArcSite), combined with I4VFrontierSplit and I4VSideCollarHomotopy.
+
+T2 (PROVE leaf): PROVED Poincare4D.H1.Handle.I4V.i4HomotopicHalfArcLeaf_holds (module I4VCloseI4, receipt build/I4VCloseI4-001.json, exit 0, exact frozen type I4U.I4HomotopicHalfArcLeaf R for arbitrary R, NON-VACUOUS via I4V.exists_anchored_i4_closed).
+T3 (CLOSE I4): PROVED Poincare4D.H1.Handle.I4V.i4GeometryWR22_holds (module I4VCloseI4, receipt build/I4VCloseI4-001.json, exit 0, exact frozen type I4C.i4GeometryWR22 R for arbitrary R, NON-VACUOUS via I4V.exists_anchored_i4_closed).
+Additional bridge: REDUCED Poincare4D.H1.Handle.I4V.exists_anchored_i4_closed (unconditionally discharges I4C.i4GeometryWR22 R on arbitrary homotopy 4-spheres; remaining external bridge hypotheses: i3GeometryW R and i5GeometryW R).
+
+Audits:
+- All 10/10 source/I4V*.lean modules built exit 0 on official build 001 (≤ 289 lines each, matching source_sha256, zero forbidden tokens).
+- dev/probe/AuditConstants.lean (runs/046-AuditConstants/log.txt, exit 0): 10 modules, 107 constants total, 0 violations (zero _unsafe_rec, isUnsafe, non-safe defs, opaque, axioms, implemented_by).
+- dev/probe/AuditI4V.lean (runs/047-AuditI4V/log.txt, exit 0): exact gate-root types verified; all 15 headline theorems depend strictly on [propext, Classical.choice, Quot.sound].
+
+Lead decision: accept the 10-module I4V packet on gate roots Poincare4D.H1.Handle.I4V.i4HomotopicHalfArcLeaf_holds and Poincare4D.H1.Handle.I4V.i4GeometryWR22_holds to close H1 Improvement 4 (I4 open leaves: 1 → 0) and integrate I4V.i4GeometryWR22_holds with I3 and I5.
+
+HANDOFF.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/HANDOFF.md
+TRUTH.md: /Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_h1_i4_arc/TRUTH.md
