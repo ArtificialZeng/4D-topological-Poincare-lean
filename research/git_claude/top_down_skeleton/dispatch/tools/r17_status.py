@@ -7,8 +7,8 @@ import json, pathlib, re, sys, datetime
 D = pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude/top_down_skeleton/dispatch')
 ALLOWED = {'run_command', 'command_status', 'send_command_input', 'view_file', 'write_to_file', 'replace_file_content',
            'multi_replace_file_content', 'sed_file', 'grep_search', 'find_by_name', 'list_dir', 'wait', 'wait_5_seconds',
-           'finish', 'manage_task', 'read_file', 'write_file', 'schedule'}   # schedule = in-session timed wake-up
-WRITERS = {'write_to_file', 'write_file', 'replace_file_content', 'multi_replace_file_content', 'sed_file'}
+           'finish', 'manage_task', 'read_file', 'write_file', 'edit_file', 'schedule'}   # schedule = in-session timed wake-up
+WRITERS = {'write_to_file', 'write_file', 'edit_file', 'replace_file_content', 'multi_replace_file_content', 'sed_file'}
 GIT_BAD = re.compile(r'\bgit\b[^|;&\n]*\b(add|commit|checkout|switch|reset|restore|stash|clean|rebase|merge|push|pull|fetch|worktree\s+add|branch\s+-[dDmM]|tag)\b')
 SCAN_BAD = re.compile(r'\b(find|grep\s+-[a-zA-Z]*r[a-zA-Z]*|rg|ls\s+-[a-zA-Z]*R)\b[^|;&\n]*\s/Users/zeng/Lean4D-worktrees(/[a-z0-9-]+)?/?(\s|$)')
 RM_BAD = re.compile(r'\brm\s+-[a-zA-Z]*r|\bsudo\b|\bkill(all)?\b|\bpkill\b|\bcurl\b|\bwget\b|\bpip\s+install|\bbrew\b')
