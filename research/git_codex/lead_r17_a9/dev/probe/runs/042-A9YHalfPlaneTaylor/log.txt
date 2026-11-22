@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:75:41: error: Application type mismatch: The argument
+  ball_mem_nhds ?m.263 hε
+has type
+  ball ?m.263 ε ∈ 𝓝 ?m.263
+but is expected to have type
+  ∀ᶠ (y : Plane →L[ℝ] Plane →L[ℝ] ℝ) in 𝓝 (fderiv ℝ (fderiv ℝ f) p₀), ?m.260 y
+in the application
+  Tendsto.eventually hddf_cont (ball_mem_nhds ?m.263 hε)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:76:4: error: Type mismatch: After simplification, term
+  hy
+ has type
+  ?m.260 (fderiv ℝ (fderiv ℝ f) y)
+but is expected to have type
+  ‖fderiv ℝ (fderiv ℝ f) y‖ < ε
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:98:59: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YHalfPlaneTaylor.lean:112:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.970 / c₁ = ?m.972
+in the target expression
+  ((fderiv ℝ (fderiv ℝ f) (p₀ + c₂ • v)) v) v = ψ c₁ / c₁
+
+case neg
+f : Plane → ℝ
+p₀ : Plane
+hf : ContDiffAt ℝ ∞ f p₀
+h0 : f p₀ = 0
+h1 : fderiv ℝ f p₀ = 0
+h2 : fderiv ℝ (fderiv ℝ f) p₀ = 0
+ε : ℝ
+hε : 0 < ε
+hf2 : ∀ᶠ (y : Plane) in 𝓝 p₀, ContDiffAt ℝ 2 f y
+hddf_cont : ContinuousAt (fderiv ℝ (fderiv ℝ f)) p₀
+hddf_small : ∀ᶠ (y : Plane) in 𝓝 p₀, ‖fderiv ℝ (fderiv ℝ f) y‖ < ε
+r : ℝ
+hr : r > 0
+hball : ∀ y ∈ ball p₀ r, ContDiffAt ℝ 2 f y ∧ ‖fderiv ℝ (fderiv ℝ f) y‖ < ε
+x : Plane
+hx : x ∈ ball p₀ r
+hxp : ¬x = p₀
+v : Plane := x - p₀
+hv_mem : ∀ t ∈ Icc 0 1, p₀ + t • v ∈ ball p₀ r
+φ : ℝ → ℝ := fun t => f (p₀ + t • v)
+ψ : ℝ → ℝ := fun t => (fderiv ℝ f (p₀ + t • v)) v
+hφ : ∀ t ∈ Icc 0 1, HasDerivAt φ (ψ t) t
+hψ : ∀ t ∈ Icc 0 1, HasDerivAt ψ (((fderiv ℝ (fderiv ℝ f) (p₀ + t • v)) v) v) t
+c₁ : ℝ
+hc₁ : c₁ ∈ Ioo 0 1
+hslope₁ : ψ c₁ = (φ 1 - φ 0) / (1 - 0)
+hφ1 : φ 1 = ψ c₁
+c₂ : ℝ
+hc₂ : c₂ ∈ Ioo 0 c₁
+hslope₂ : ((fderiv ℝ (fderiv ℝ f) (p₀ + c₂ • v)) v) v = ψ c₁ / c₁
+hψ0 : ψ 0 = 0
+⊢ |f x| ≤ ε * ‖v‖ ^ 2
+
+exit=1 killed=None peak_rss_kb=4183856 secs=12 run=042-A9YHalfPlaneTaylor

@@ -1,0 +1,7 @@
+import A9YSeamRead
+open Poincare4D
+#print BoundaryPeriodicOutside.gammaX
+#print BoundaryPeriodicOutside.gammaY
+#print BoundaryPeriodicOutside.smoothstep
+#check BoundaryPeriodicOutside.gamma_core_re
+#check BoundaryPeriodicOutside.gamma_core_im

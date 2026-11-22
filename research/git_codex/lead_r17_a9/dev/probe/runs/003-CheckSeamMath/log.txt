@@ -1,0 +1,77 @@
+ParentCollarLead.pcollA2CertifiedTargetR2_holds_nov18 : ParentCollarLead.pcollA2CertifiedTargetR2
+SBA5.R4.parentCompatibilityTargetR4_holds : SBA5.R4.ParentCompatibilityTargetR4
+SBA5.R4.stageBase_of_A2certified_and_parentR4 : ParentCollarLead.pcollA2CertifiedTargetR2 →
+  SBA5.R4.ParentCompatibilityTargetR4 → SmoothStageLead.stageBaseTarget
+@SSRimRounding.roundedSeam : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    {B : SmoothStageLead.StageBase T m} →
+      {s : SmoothStageLead.SeamIndex T m} → SmoothStageLead.SeamCollar B s → SmoothStageLead.RoundedSeam B s
+@SmoothStageLead.smoothStageOf : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    (B : SmoothStageLead.StageBase T m) →
+      ((s : SmoothStageLead.SeamIndex T m) → SmoothStageLead.RoundedSeam B s) → PlacementContractR3.SmoothStage T m
+@SSLeafCrossing.crossingPatch : {T : FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} →
+    {B : SmoothStageLead.StageBase T m} →
+      {s : SmoothStageLead.SeamIndex T m} →
+        SmoothStageLead.SeamCollar B s → ℝ → SmoothStageLead.AmbientPatch ↑(PlacementContractR3.Stage T m)
+@SmoothStageLead.AmbientPatch.diffeoOf : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {ι : Type u_2} →
+      (A : SmoothStageLead.AmbientPatch X) →
+        (c : ι → OpenPartialHomeomorph X SmoothStageLead.H4) →
+          (hc : ∀ (x : X), ∃ i, x ∈ (c i).source) →
+            (∀ (i j : ι), SmoothStageLead.Compat (c i) (c j)) →
+              (i₀ : ι) →
+                c i₀ = A.half →
+                  PartialDiffeomorph (modelWithCornersSelf ℝ GlobalSelfPlumbing.Ambient)
+                    (modelWithCornersEuclideanHalfSpace 4) GlobalSelfPlumbing.Ambient X ↑⊤
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/dev/probe/CheckSeamMath.lean:54:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(D ^ 2)
+in the target expression
+  GlobalSelfPlumbing.normalRadius + √(0 + D ^ 2) / 2 - D = u * GlobalSelfPlumbing.normalRadius
+
+ℓ u : ℝ
+hu : u < 1
+D : ℝ := 2 * (1 - u) * GlobalSelfPlumbing.normalRadius
+uζ : ℝ := ℓ - ThreeStageSmoothAtlas.smoothGraph D ℓ
+ℓ' : ℝ := (ℓ + ThreeStageSmoothAtlas.smoothGraph D ℓ) / 2
+τ' : ℝ :=
+  (ℓ' - BoundaryPeriodicLocal.leftParameter true) /
+      (BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true) /
+    2
+hD : 0 < D
+hw : BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true ≠ 0
+hline :
+  (AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true) (BoundaryPeriodicLocal.rightParameter true)) (2 * τ') =
+    ℓ'
+hsum : ℓ' + uζ / 2 = ℓ
+hsg : (ThreeStageSmoothAtlas.smoothGraph D ℓ - ℓ' + uζ / 2) / 2 = 0
+hphi : (ThreeStageSmoothAtlas.smoothGraph D ℓ + ℓ' + 3 * uζ / 2) / 2 = ℓ
+⊢ GlobalSelfPlumbing.normalRadius + √(0 + D ^ 2) / 2 - D = u * GlobalSelfPlumbing.normalRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/dev/probe/CheckSeamMath.lean:58:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(D ^ 2)
+in the target expression
+  GlobalSelfPlumbing.normalRadius + √(0 + D ^ 2) / 2 - D = u * GlobalSelfPlumbing.normalRadius
+
+ℓ u : ℝ
+hu : u < 1
+D : ℝ := 2 * (1 - u) * GlobalSelfPlumbing.normalRadius
+uζ : ℝ := ℓ - ThreeStageSmoothAtlas.smoothGraph D ℓ
+ℓ' : ℝ := (ℓ + ThreeStageSmoothAtlas.smoothGraph D ℓ) / 2
+τ' : ℝ :=
+  (ℓ' - BoundaryPeriodicLocal.leftParameter true) /
+      (BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true) /
+    2
+hD : 0 < D
+hw : BoundaryPeriodicLocal.rightParameter true - BoundaryPeriodicLocal.leftParameter true ≠ 0
+hline :
+  (AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter true) (BoundaryPeriodicLocal.rightParameter true)) (2 * τ') =
+    ℓ'
+hsum : ℓ' + uζ / 2 = ℓ
+hsg : (ThreeStageSmoothAtlas.smoothGraph D ℓ - ℓ' + uζ / 2) / 2 = 0
+hphi : (ThreeStageSmoothAtlas.smoothGraph D ℓ + ℓ' + 3 * uζ / 2) / 2 = ℓ
+hrad : ThreeStageSmoothAtlas.collarRadius1 D 0 = u * GlobalSelfPlumbing.normalRadius
+⊢ GlobalSelfPlumbing.normalRadius + √(0 + D ^ 2) / 2 - D = u * GlobalSelfPlumbing.normalRadius
+
+exit=1 killed=None peak_rss_kb=4524800 secs=9 run=003-CheckSeamMath

@@ -1,0 +1,73 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeMiddleRead.lean:104:87: error: unsolved goals
+hπ : 0 < Real.pi
+hw : 0 < rightParameter true - leftParameter true
+h1 : 0 < 1 / 4 + Real.pi
+h2 : 0 < 1 / 2 + Real.pi * 2
+⊢ Real.pi * (4 + Real.pi * 16)⁻¹ * 384 + Real.pi ^ 2 * (4 + Real.pi * 16)⁻¹ * 512 + (4 + Real.pi * 16)⁻¹ * 64 =
+    16 + Real.pi * 32
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeMiddleRead.lean:179:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  longitudinal ?b (generatorTimeAt ?b ?ℓ ?h)
+in the target expression
+  Real.pi / 2 + ↑s = longitudinal true negativeMiddleTime
+
+case pos.inl
+Q : LevelTree
+a : PortIndex Q 1
+r : ℝ := FiniteKinkPorts.outerRadius (childCount Q 1 a)
+hr : 0 < r := FiniteKinkPorts.outerRadius_pos (childCount Q 1 a)
+w : { x // x ∈ Poincare4D.A9X.supportExterior✝ (FiniteKinkPorts.outerRadius (childCount Q 1 a)) }
+he : ↑w = negativeMiddleAttachingSource a
+hR : (supportRadialMark hr) w = negativeMiddleMark a
+C : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 1 a))) ≃ₜ loopCircle :=
+  FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)
+hC : C (negativeMiddleMark a) = ↑negativeMiddlePhase
+h1 : 1 / 16 < negativeMiddlePhase
+h2 : negativeMiddlePhase < 1 / 4
+hsign : Q.sign 1 a.fst a.snd = true
+s : LeftBendParameter
+hs :
+  (FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)).symm (generatorLocalPhase (leftBendTime s)) =
+    negativeMiddleMark a
+heq : generatorLocalPhase (leftBendTime s) = ↑negativeMiddlePhase
+hI : ↑(leftBendTime s) / 2 ∈ Ico (-(1 / 8)) (-(1 / 8) + 1)
+hτ : ↑(leftBendTime s) / 2 = negativeMiddlePhase
+ht : leftBendTime s = negativeMiddleTime
+hlong : Real.pi / 2 + ↑s = longitudinal true negativeMiddleTime
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeMiddleRead.lean:194:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(rightBendTime ?s)
+in the target expression
+  longitudinal true (rightBendTime s) = longitudinal true negativeMiddleTime
+
+case pos.inr
+Q : LevelTree
+a : PortIndex Q 1
+r : ℝ := FiniteKinkPorts.outerRadius (childCount Q 1 a)
+hr : 0 < r := FiniteKinkPorts.outerRadius_pos (childCount Q 1 a)
+w : { x // x ∈ Poincare4D.A9X.supportExterior✝ (FiniteKinkPorts.outerRadius (childCount Q 1 a)) }
+he : ↑w = negativeMiddleAttachingSource a
+hR : (supportRadialMark hr) w = negativeMiddleMark a
+C : ↑(sphere 0 (FiniteKinkPorts.outerRadius (childCount Q 1 a))) ≃ₜ loopCircle :=
+  FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)
+hC : C (negativeMiddleMark a) = ↑negativeMiddlePhase
+h1 : 1 / 16 < negativeMiddlePhase
+h2 : negativeMiddlePhase < 1 / 4
+hsign : Q.sign 1 a.fst a.snd = true
+s : LeftBendParameter
+hs :
+  (FiniteOuterCoordinates.circleCoordinate (childCount Q 1 a)).symm (generatorLocalPhase (rightBendTime s)) =
+    negativeMiddleMark a
+heq : generatorLocalPhase (rightBendTime s) = ↑negativeMiddlePhase
+hI : ↑(rightBendTime s) / 2 ∈ Ico (-(1 / 8)) (-(1 / 8) + 1)
+hτ : ↑(rightBendTime s) / 2 = negativeMiddlePhase
+ht : rightBendTime s = negativeMiddleTime
+hlong : longitudinal true (rightBendTime s) = longitudinal true negativeMiddleTime
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4607920 secs=17 run=019-A9YNegativeMiddleRead

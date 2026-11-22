@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionRead.lean:48:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.307 / y = ?m.309
+in the target expression
+  Real.cos c = x / y
+
+case neg
+x : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 2
+h0 : ¬x = 0
+hxpos : 0 < x
+y : ℝ := Real.arcsin x
+hy_pos : 0 < y
+hy_le : y ≤ Real.pi / 2
+hsin_y : Real.sin y = x
+hcos_y : 1 / 2 ≤ Real.cos y
+c : ℝ
+hc : c ∈ Ioo 0 y
+hslope : Real.cos c = x / y
+⊢ y ≤ 2 * x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionRead.lean:144:47: error: linarith failed to find a contradiction
+δ : ℝ
+hδ0 : 0 < δ
+hδ1 : δ ≤ 1 / 8
+P : ℝ := joinHinge (joinTaperWidth false (1 - δ)) 0
+hw : joinTaperWidth false (1 - δ) = (1 - δ) * δ / 320
+hw_pos : 0 < joinTaperWidth false (1 - δ)
+hP_eq : P = joinTaperWidth false (1 - δ) * joinHingeUnit 0
+hc0_pos : 0 < joinHingeUnit 0
+hc0_le : joinHingeUnit 0 ≤ 1
+hP0 : 0 < P
+hP_hi : P ≤ 1 / 2560
+A : ℝ → ℝ := fun σ => 1 - 2 * σ
+C : ℝ → ℝ := fun σ => 1 / 4 + 5 / 4 * σ * (1 - σ)
+S : ℝ → ℝ := fun σ => (24 * P ^ 2 - 32 * P ^ 3 - (6 * σ ^ 2 - 4 * σ ^ 3)) / (A σ * C σ)
+uζ : ℝ → ℝ := fun σ => 2 * Real.arcsin (S σ)
+F : ℝ → ℝ := fun σ => BoundaryPeriodicOutside.gammaY (1 - σ) (uζ σ)
+targetY : ℝ := 1 / 4 + (1 - δ / 2) * P - 3 * P ^ 2
+hFP : F P ≤ targetY
+σ : ℝ := 3 / 2 * P
+hS_bounds : ∀ σ_1 ∈ Icc P σ, 20 * P ^ 2 ≤ S σ_1 ∧ S σ_1 ≤ 192 * P ^ 2 ∧ 0 < A σ_1 * C σ_1
+hF_cont : ContinuousOn F (Icc P σ)
+a✝ : σ < P
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionRead.lean:186:58: error: Type mismatch
+  Real.sin_le hy
+has type
+  Real.sin (Real.arcsin (S σ)) ≤ Real.arcsin (S σ)
+but is expected to have type
+  Real.sin (Real.arcsin (S σ)) ≤ Real.arcsin (Real.sin (Real.arcsin (S σ)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YPositiveJunctionRead.lean:211:90: error: unsolved goals
+δ : ℝ
+hδ0 : 0 < δ
+hδ1 : δ ≤ 1 / 8
+P : ℝ := joinHinge (joinTaperWidth false (1 - δ)) 0
+hw : joinTaperWidth false (1 - δ) = (1 - δ) * δ / 320
+hw_pos : 0 < joinTaperWidth false (1 - δ)
+hP_eq : P = joinTaperWidth false (1 - δ) * joinHingeUnit 0
+hc0_pos : 0 < joinHingeUnit 0
+hc0_le : joinHingeUnit 0 ≤ 1
+hP0 : 0 < P
+hP_hi : P ≤ 1 / 2560
+A : ℝ → ℝ := fun σ => 1 - 2 * σ
+C : ℝ → ℝ := fun σ => 1 / 4 + 5 / 4 * σ * (1 - σ)
+S : ℝ → ℝ := fun σ => (24 * P ^ 2 - 32 * P ^ 3 - (6 * σ ^ 2 - 4 * σ ^ 3)) / (A σ * C σ)
+uζ : ℝ → ℝ := fun σ => 2 * Real.arcsin (S σ)
+F : ℝ → ℝ := fun σ => BoundaryPeriodicOutside.gammaY (1 - σ) (uζ σ)
+hS_bounds : ∀ σ ∈ Icc P (3 / 2 * P), 20 * P ^ 2 ≤ S σ ∧ S σ ≤ 192 * P ^ 2 ∧ 0 < A σ * C σ
+hF_cont : ContinuousOn F (Icc P (3 / 2 * P))
+targetY : ℝ := 1 / 4 + (1 - δ / 2) * P - 3 * P ^ 2
+hFP : F P ≤ targetY
+hF32 : targetY ≤ F (3 / 2 * P)
+σ : ℝ
+hσ : σ ∈ Icc P (3 / 2 * P)
+hFσ : F σ = targetY
+hSlo : 20 * P ^ 2 ≤ S σ
+hShi : S σ ≤ 192 * P ^ 2
+hAC_pos : 0 < A σ * C σ
+hS0 : 0 ≤ S σ
+hS_half : S σ ≤ 1 / 2
+u : ℝ := uζ σ
+hu_lo : 40 * P ^ 2 ≤ u
+hu_hi : u ≤ 800 * P ^ 2
+v : ℝ := (1 - 2 * BoundaryPeriodicOutside.smoothstep (1 - σ)) * u / 2
+hv_bound : |v| ≤ u
+hsin_u : Real.sin (u / 2) = S σ
+⊢ True ∨ 1 - σ * 2 = 0
+
+exit=1 killed=None peak_rss_kb=4806016 secs=33 run=049-A9YPositiveJunctionRead

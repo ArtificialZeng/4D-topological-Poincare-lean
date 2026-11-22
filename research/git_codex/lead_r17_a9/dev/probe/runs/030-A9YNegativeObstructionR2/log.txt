@@ -1,0 +1,92 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:38:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:40:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:46:4: error: Type mismatch
+  ContinuousAt.preimage_mem_nhds hcont_s ?m.360
+has type
+  ↑s.symm ⁻¹' ?m.359 ∈ 𝓝 p₀
+but is expected to have type
+  ∀ᶠ (x : Plane) in 𝓝 p₀, ↑s.symm x ∉ B a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:46:31: error: invalid `▸` notation, the equality
+  Eq.symm hsymm_p₀
+has type 
+  z₀ = ↑s.symm p₀
+but neither side of the equality is mentioned in the type
+  (B a)ᶜ ∈ 𝓝 (negativeMiddleAttachingSource ((Q.children 1) w))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:51:4: error: Type mismatch
+  ContinuousAt.preimage_mem_nhds hcont_s ?m.518
+has type
+  ↑s.symm ⁻¹' ?m.517 ∈ 𝓝 p₀
+but is expected to have type
+  ∀ᶠ (x : Plane) in 𝓝 p₀,
+    ∃ q ∈ φ.source,
+      ↑φ.toPartialEquiv q = ↑((actualExtendedCore Q a) (↑s.symm x)) ∧
+        q.2.im = 0 ∧
+          (0 ≤ q.1.im → q.2.re = 0) ∧ (q.1.im < 0 → -(3 / 2) * q.1.im ^ 2 ≤ q.2.re ∧ q.2.re ≤ -(1 / 10) * q.1.im ^ 2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:51:31: error: invalid `▸` notation, the equality
+  Eq.symm hsymm_p₀
+has type 
+  z₀ = ↑s.symm p₀
+but neither side of the equality is mentioned in the type
+  ∀ᶠ (z : Plane) in 𝓝 (negativeMiddleAttachingSource ((Q.children 1) w)),
+    ∃ q ∈ φ.source,
+      ↑φ.toPartialEquiv q = ↑((actualExtendedCore Q ((Q.children 1) w)) z) ∧
+        q.2.im = 0 ∧
+          (0 ≤ q.1.im → q.2.re = 0) ∧ (q.1.im < 0 → -(3 / 2) * q.1.im ^ 2 ≤ q.2.re ∧ q.2.re ≤ -(1 / 10) * q.1.im ^ 2)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:53:32: error: Application type mismatch: The argument
+  hN
+has type
+  ContDiffAt ℝ ∞ (fun x => ↑φ.symm.toPartialEquiv ↑((E.core a) (↑(I.source.chart z₀).symm x))) (↑(I.source.chart z₀) z₀)
+but is expected to have type
+  ContDiffAt ℝ ∞ N p₀
+in the application
+  c2_halfplane_quadratic_obstruction N p₀ ?m.540 ?m.541 hN
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:56:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(Stage Q 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r17_a9/source/A9YNegativeObstructionR2.lean:103:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% (↑φ.symm.toPartialEquiv ∘ fun w => ↑((joinedCore negativeUnaryPort) w)) z₀
+in the target expression
+  Function.Injective ⇑(mfderiv% N z₀)
+
+hReg : JoinedCoreAttachingRegular negativePinnedR2.smoothStage negativeUnaryPort
+S : SmoothStage negativeUnaryTower 2 := negativePinnedR2.smoothStage
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(Stage negativeUnaryTower 2) := S.charts
+this : IsManifold (𝓡∂ 4) ∞ ↑(Stage negativeUnaryTower 2) := S.manifold
+w : Vertex negativeUnaryTower 2 := (negativeUnaryTower.children 1).symm negativeUnaryPort
+hw : (negativeUnaryTower.children 1) w = negativeUnaryPort
+z₀ : Plane := negativeMiddleAttachingSource negativeUnaryPort
+hz₀_sph : z₀ ∈ sphere 0 (FiniteKinkPorts.outerRadius (childCount negativeUnaryTower 1 negativeUnaryPort))
+hmd : ContMDiffAt 𝓘(ℝ, Plane) (𝓡∂ 4) ∞ (fun w => ↑((joinedCore negativeUnaryPort) w)) z₀
+hinj : Function.Injective ⇑((mfderiv% fun w => ↑((joinedCore negativeUnaryPort) w)) z₀)
+φ : PartialDiffeomorph 𝓘(ℝ, FourSpace) (𝓡∂ 4) FourSpace ↑(Stage negativeUnaryTower 2) ∞
+q₀ : FourSpace
+hq₀_src : q₀ ∈ φ.source
+hq₀_im : q₀.1.im = 0
+hq₀_val :
+  ↑φ.toPartialEquiv q₀ =
+    ↑((actualExtendedCore negativeUnaryTower negativeUnaryPort) (negativeMiddleAttachingSource negativeUnaryPort))
+hread :
+  ∀ᶠ (z : Plane) in 𝓝 (negativeMiddleAttachingSource negativeUnaryPort),
+    ∃ q ∈ φ.source,
+      ↑φ.toPartialEquiv q = ↑((actualExtendedCore negativeUnaryTower negativeUnaryPort) z) ∧
+        q.2.im = 0 ∧
+          (0 ≤ q.1.im → q.2.re = 0) ∧ (q.1.im < 0 → -(3 / 2) * q.1.im ^ 2 ≤ q.2.re ∧ q.2.re ≤ -(1 / 10) * q.1.im ^ 2)
+hOff : z₀ ∉ joinSupport negativeUnaryPort
+hfix :
+  ∀ z ∉ joinSupport negativeUnaryPort,
+    (joinedCore negativeUnaryPort) z = (actualExtendedCore negativeUnaryTower negativeUnaryPort) z
+hφ_eq : ↑φ.toPartialEquiv q₀ = ↑((joinedCore negativeUnaryPort) z₀)
+N : Plane → FourSpace := fun z => ↑φ.symm.toPartialEquiv ↑((joinedCore negativeUnaryPort) z)
+htgt : ↑((joinedCore negativeUnaryPort) z₀) ∈ φ.toOpenPartialHomeomorph.target
+hφ_inv : IsLocalDiffeomorphAt (𝓡∂ 4) 𝓘(ℝ, FourSpace) ∞ ↑φ.symm.toPartialEquiv ↑((joinedCore negativeUnaryPort) z₀)
+hN : ContDiffAt ℝ ∞ N z₀
+⊢ Function.Injective ⇑(mfderiv% N z₀)
+
+exit=1 killed=None peak_rss_kb=4535936 secs=12 run=030-A9YNegativeObstructionR2
