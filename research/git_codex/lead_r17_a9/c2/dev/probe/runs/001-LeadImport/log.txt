@@ -1,0 +1,9 @@
+@Poincare4D.A9Y.negativePort_attaching_obstruction : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2),
+  Poincare4D.A9Y.SeamRead S →
+    ∀ (B : Poincare4D.A9X.BendNeighborhoodR32 Q) (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1),
+      Q.sign 1 a.fst a.snd = true →
+        Poincare4D.A9Y.negativeMiddleAttachingSource a ∉ B a → IsEmpty (Poincare4D.A9X.Row3GeometryR32 Q S B)
+Poincare4D.A9Y.negativePinnedR2_seamRead : Poincare4D.A9Y.SeamRead Poincare4D.A9Y.negativePinnedR2.smoothStage
+
+exit=0 killed=None peak_rss_kb=4472528 secs=8 run=001-LeadImport
