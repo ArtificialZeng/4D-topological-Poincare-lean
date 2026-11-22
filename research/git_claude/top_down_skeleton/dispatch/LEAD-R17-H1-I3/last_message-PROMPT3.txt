@@ -1,0 +1,32 @@
+Waiting for the `P4_TraceRetract` probe run to finish before fixing the single covering-map lemma name in `P3_AttackPatch`.
+Waiting for the `P3_AttackPatch` and `P4_TraceRetract` probes to finish before splitting them into ≤ 200-line official `source/` modules.
+Waiting for `P8_CarrierCap` probe output before completing `isolated_half_exchange_R3` and building `I3WCarrierCap`.
+Waiting for `I3WCarrierCap` build to complete before probing and building `I3WIsolatedHalf`.
+Waiting for `P8_Debug` to finish checking `Disk 2` vs `Schoenflies.Plane`.
+Waiting for `P8_CarrierCap` heartbeat-capped probe to identify the slow line.
+The remaining 12 modules of the `I3W` proof chain (`I3WShiftedDisk` through `I3WConclusion`) are now probing and building sequentially in the background; waiting for completion or the 18:02 UTC wrap-up deadline.
+Fixed the two errors in `P12c_ShiftedDisk.lean` and resumed the sequential probe/build chain starting with `I3WCoreRetract`, `I3WShiftedDisk`, and `I3WCollarNull`, with a wrap-up timer set for ~18:03 UTC.
+Fixed the `cases hm : M.mode` generalization issue across `P13a0_CoreRetract`, `P13a_Move2Circle`, `P15b_Move2Exchange`, and `P16a_PatchCont`, and restarted the sequential build of `I3WCoreRetract`, `I3WShiftedDisk`, `I3WCollarNull`, and `I3WArcCancel` with a hard wrap-up timer at ~18:03:45 UTC.
+Fixed the two `mem_compl_iff` mismatches in `P13a0_CoreRetract.lean` and relaunched the sequential build of `I3WCoreRetract`, `I3WShiftedDisk`, `I3WCollarNull`, and `I3WArcCancel` with a hard wrap-up timer at ~18:04 UTC.
+Waiting for `I3WShiftedDisk` probe + official build to finish, then proceeding directly to the full `AuditAll` check, receipt/SHA verification, `HANDOFF.md`, and final report.
+Python receipt/SHA/line-count/forbidden-token audit passed on all 13 official modules (`AUDIT_PYTHON_OK=True`); `HANDOFF.md` is written. Waiting for `AuditAll.lean` (`#check` and `#print axioms`) to complete.
+REDUCED — open leaves: 1 → 1; step semantics: demonic; wild result: not found; I3 open leaves: 1
+
+T1 (ATTACK — PROVED / REFUTED, details in TRUTH.md):
+- Q1 Step semantics: DEMONIC (AfterBatchW / stepW / iterProg / i3GeometryW universally quantify over every HandleResultR2).
+- Q2 Wild HandleResultR2 vs HalfPatchCircleLeaf:
+  - REFUTED I3V.AttachHalfPatch: PROVED I3W.attachHalfPatch_isEmpty (I3WAttackPatch-002) — unconditionally empty on every .attach result (even standard); PROVED refutation criterion I3W.halfPatchCircleLeaf_conflicts_with_outward_cut (prose complexity-1 realization in TRUTH.md §3.2).
+  - Wild results on frozen i3GeometryW: SURVIVES (no obstruction found); PROVED I3W.half_trace_setRetract_to_frontier, I3W.half_attach_compl_setRetract (I3WTraceRetract-001), I3W.half_coreSideClosed_retract (I3WCoreRetract-001) on every opaque result. Frozen H1 frame is not threatened.
+- Q3 BoundaryCutR2 & LinkedHalfCutUpdateLeafR2:
+  - I3V.BoundaryCutR2: SURVIVES.
+  - REFUTED I3V.LinkedHalfCutUpdateLeafR2 (criterion): PROVED I3W.linkedHalfCutUpdateLeafR2_conflicts_with_missing_opposite_band (I3WAttackR2-001, offending unused intermediate E'; prose complexity-1 realization in TRUTH.md §3.2).
+- Q4 i3GeometryW_of_halfPatchCircleLeaf supplies hOther and hLower via isolated_half_exchange, but targets the empty sub-leaf.
+
+T2 (REPAIR & REDUCTION — PROVED / REDUCED / NOT BUILT):
+- REDUCED i3GeometryW R to Poincare4D.H1.Handle.I3W.LinkedHalfCutUpdateLeafR3 R via PROVED I3W.i3GeometryW_of_linked_half_cut_updateR3 (I3WReductionR3-001, READY FOR ADOPTION) with non-vacuity PROVED I3W.actual_initial_singleton_supplies_cutR3 and I3W.linked_half_updateR3_yields_state.
+- PROVED Move 1 & geometry infrastructure (13 official exit-0 modules, all <=282 lines, SHA-verified, axioms [propext, Classical.choice, Quot.sound], AuditAll exit 0): I3WCocoreRetract-001, I3WTraceRetract-001, I3WAttackPatch-002, I3WAttackR2-001, I3WReductionR3-001, I3WCarrierCap-001, I3WIsolatedHalf-001, I3WContourObstacles-001, I3WOuterSideAux-001, I3WOuterSide-001, I3WSharpMove1-001, I3WShiftArith-001, I3WCoreRetract-001.
+- NOT BUILT (zero credit; drafts only in dev/probe/): P12c_ShiftedDisk through P16b_Conclusion (closure of LinkedHalfCutUpdateLeafR3 -> i3GeometryW_holds; P12c_ShiftedDisk hit 240s timeout and needs splitting into two lemmas).
+
+Lead decisions: retire I3V.HalfPatchCircleLeaf and I3V.LinkedHalfCutUpdateLeafR2; adopt I3W.LinkedHalfCutUpdateLeafR3 as the single open leaf of I3; keep frozen HandleResultR2/stepW/i3GeometryW unchanged.
+Handoff: /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/HANDOFF.md
+Truth: /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r17_h1_i3/c3/TRUTH.md
