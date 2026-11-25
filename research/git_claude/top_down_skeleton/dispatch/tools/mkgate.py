@@ -7,7 +7,7 @@ usage: mkgate.py <worker scope> <GateName> <base environment.json> proof:target:
                  [--drop-hyp <proof>:<accepted theorem>:<hypothesis constant>]
                  [--replace-tail <proof>:<accepted theorem>:<head constant of the new last conjunct>]
                  [--drop-binders <proof>:<accepted constant>:<name1,name2,...>] [--prelude-file <lean file>]
-                 [--recheck-importers <Module>]
+                 [--recheck-importers <Module>] [--import <accepted Module>]
 
 Creates (or reuses) the lead scope research/git_claude/lead_accept/<GateName>/ in the claude worktree with the base
 environment plus the worker's objects appended LAST, writes a gate module that THROWS unless every listed proof has
@@ -35,20 +35,22 @@ theorem / definition / opaque with `Kernel.Environment.addDecl`. Use it when two
 compiled against the other build are loaded: names and axioms can all be in order while a proof term no longer
 type-checks (unified environment R3, 2026-11: "R2 was ill-typed, not just incomplete"). Limit: for an inductive type,
 its constructors and recursors only the TYPES are re-checked, the inductive declaration itself is not replayed.
+--import M: also import the accepted module M (needed when a reference constant of --drop-binders, --drop-hyp or
+--replace-tail lives in a module that the worker's modules do not import). M is not a worker module.
 The time cap of the gate build is LEAD_GATE_MAX_SECONDS (default 900).
 """
 import json, os, pathlib, subprocess, sys, re
 args = sys.argv[1:]
 worker = pathlib.Path(args[0]); gate = args[1]; base = pathlib.Path(args[2]); rest = args[3:]
 ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1, '--exclude': 1,
-         '--append': 1, '--not-imported-by': 1, '--drop-hyp': 1, '--replace-tail': 1, '--drop-binders': 1, '--prelude-file': 1, '--recheck-importers': 1}
+         '--append': 1, '--not-imported-by': 1, '--drop-hyp': 1, '--replace-tail': 1, '--drop-binders': 1, '--prelude-file': 1, '--recheck-importers': 1, '--import': 1}
 triples = []
 _i = 0
 while _i < len(rest):  # option arguments (e.g. an --expect type with colons) are never triples
     if rest[_i] in ARITY: _i += 1 + ARITY[rest[_i]]; continue
     if rest[_i].count(':') == 2: triples.append(rest[_i])
     _i += 1
-consume = []; expects = []; opens = []; roots = []; appends = []; notimp = []; drops = []; tails = []; dropb = []; preludes = []; rechecks = []
+consume = []; expects = []; opens = []; roots = []; appends = []; notimp = []; drops = []; tails = []; dropb = []; preludes = []; rechecks = []; extra_imports = []
 i = 0
 while i < len(rest):
     if rest[i] == '--consume': consume.append(rest[i + 1]); i += 2
@@ -62,6 +64,7 @@ while i < len(rest):
     elif rest[i] == '--drop-binders': dropb.append(tuple(rest[i + 1].split(':'))); i += 2
     elif rest[i] == '--prelude-file': preludes.append(pathlib.Path(rest[i + 1]).read_text()); i += 2
     elif rest[i] == '--recheck-importers': rechecks.append(rest[i + 1]); i += 2
+    elif rest[i] == '--import': extra_imports.append(rest[i + 1]); i += 2
     elif rest[i] in ARITY: i += 1 + ARITY[rest[i]]
     else: i += 1
 here = pathlib.Path(__file__).resolve().parent
@@ -76,7 +79,7 @@ e['max_seconds'] = int(os.environ.get('LEAD_GATE_MAX_SECONDS', '900'))  # lead g
 excl = {rest[i + 1] for i in range(len(rest) - 1) if rest[i] == '--exclude'}
 mods = sorted(p.stem for p in (worker / 'source').glob('*.lean') if p.stem not in excl)
 proof_mods = [m for m in mods if not m.lower().startswith(('audit', 'gate'))]
-imports = '\n'.join('import ' + m for m in proof_mods)
+imports = '\n'.join('import ' + m for m in proof_mods + [m for m in extra_imports if m not in proof_mods])
 def nm(s): return '`' + s
 checks = '\n'.join(
     f"  check {nm(p)} {nm(t)} {nm(m)}" for p, t, m in (x.split(':') for x in triples))
