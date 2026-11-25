@@ -1,0 +1,235 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:65:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?m.484| < ?m.485
+in the target expression
+  4 ≤ |4 * ↑↑k - 4 * ↑↑l|
+
+case inr.inr
+n : ℕ
+sign : Fin n → Bool
+k l : Fin n
+hkl : k ≠ l
+pb : FiniteKinkPlumbing.Space sign
+oa : FiniteKinkPorts.Outside n
+hoa : -(3 / 2) < (↑oa.1).re - 4 * ↑↑k ∧ (↑oa.1).re - 4 * ↑↑k < 3 / 2
+heq : FiniteKinkPlumbing.outsideInclusion sign oa = pb
+ob : FiniteKinkPorts.Outside n
+hout : pb = FiniteKinkPlumbing.outsideInclusion sign ob
+hob : -(3 / 2) < (↑ob.1).re - 4 * ↑↑l ∧ (↑ob.1).re - 4 * ↑↑l < 3 / 2
+ho : oa = ob
+hre : (↑oa.1).re = (↑ob.1).re
+hsep : 4 ≤ |4 * ↑↑k - 4 * ↑↑l|
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:151:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(P.outsidePoint 1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯).1
+in the target expression
+  |(↑(P.outsidePoint ↑1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯).1).re - 4 * ↑↑a.snd| < 3 / 2
+
+case neg
+Q : LevelTree
+S : SmoothStage Q 2
+hSeam : SeamRead S
+a : PortIndex Q 1
+z : Plane
+hgt : (collarPortParams S hSeam a).r < ‖z‖
+P : CollarPortParams S a := collarPortParams S hSeam a
+hzpos : 0 < ‖z‖
+u : ↑unitInterval := ⟨P.r / ‖z‖, ⋯⟩
+τ : ↑unitInterval := ⟨Int.fract (seamPhaseLift 0 z), ⋯⟩
+hu0 : 0 < ↑u
+hu1 : ↑u < 1
+p : FiniteKinkPlumbing.Space (Q.sign 1 a.fst)
+hp_int_iff : p ∈ blockInterior (Q.sign 1 a.fst) ↔ ↑u < 1
+hcone :
+  ∀ (j : Bool) (hτ : |↑τ - jTau j| < P.η_cone),
+    P.conePiece j 1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ hτ = (blockIn Q 2 1 ⋯ a.fst) p → PortPieceProp (Q.sign 1 a.fst) a.snd p
+h1 : ¬↑τ < 2 * P.η_cone / 3
+h2 : ¬↑τ ≤ 1 / 2 - 2 * P.η_cone / 3
+h3 : ¬↑τ ≤ 1 / 2
+hp_eq : P.outsidePiece ↑1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯ = (blockIn Q 2 1 ⋯ a.fst) p
+hτge : 1 / 2 ≤ ↑τ
+hp_o : p = FiniteKinkPlumbing.outsideInclusion (Q.sign 1 a.fst) (P.outsidePoint ↑1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯)
+t : ℝ := 2 - 2 * ↑τ
+ho :
+  ↑(P.outsidePoint 1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯).1 = FiniteKinkGeneratorTubes.blockCenter a.snd + BoundaryPeriodicOutside.gamma t 0
+s : ℝ := t * (1 - t)
+hs0 : 0 ≤ s
+hs1 : s ≤ 1 / 4
+hre2 : (BoundaryPeriodicOutside.gamma t 0).re ^ 2 ≤ 1
+hb_re : (FiniteKinkGeneratorTubes.blockCenter a.snd).re = 4 * ↑↑a.snd
+⊢ |(↑(P.outsidePoint ↑1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯).1).re - 4 * ↑↑a.snd| < 3 / 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    CollarPortParams.collarCylRaw._proof_8 τ h3
+  has type
+    1 / 2 ≤ ↑τ ∧ ↑τ ≤ 1
+  but is expected to have type
+    ↑τ ∈ Icc (1 / 2) 1
+  in the application
+    P.outsidePoint ↑1 ↑u ↑τ ⋯ ⋯ ⋯ ⋯ ⋯
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:211:4: warning: Unused tactic linter: `change
+  ‖(KinkyPlumbing.closedRealization (Q.sign 1 a.1 a.2) (by norm_num : normalRadius ≤ portRadius) q_tor).1‖ <
+      normalRadius ∨
+    _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:311:74: error: unsolved goals
+Q : LevelTree
+S : SmoothStage Q 2
+hSeam : SeamRead S
+C : OrientedCharts A9Y.FourSpace (Handle Q)
+hC : RootChartsCompatible S C
+hcover : ∀ x ∉ physicalBoundary Q 2, ↑x ∈ C.regular
+a : PortIndex Q 1
+P : CollarPortParams S a := collarPortParams S hSeam a
+hlt : ∀ (i : Fin (childCount Q 1 a)) (j : Bool), ‖FiniteKinkPorts.center (i, j)‖ < P.r
+i j : Fin (childCount Q 1 a)
+hij :
+  (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (i, false)) =
+    (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (j, false))
+hne : ¬i = j
+hsep_ij : FiniteKinkPorts.center (i, false) ≠ FiniteKinkPorts.center (j, false)
+X : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (i, false), ⋯⟩
+Y : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (j, false), ⋯⟩
+v : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+H : (extendedCoreDiskStage Q a) X = (extendedCoreDiskStage Q a) Y
+k : Fin (Q.kinkCount 2 v)
+left✝ : ↑X = FiniteKinkPorts.center (k, false)
+hy : ↑Y = FiniteKinkPorts.center (k, true)
+⊢ ¬(j, false) = (k, true)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:313:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?x ?x
+in the target expression
+  2 ≤ dist (FiniteKinkPorts.center (k, true)) (FiniteKinkPorts.center (k, true))
+
+case inr.inl
+Q : LevelTree
+S : SmoothStage Q 2
+hSeam : SeamRead S
+C : OrientedCharts A9Y.FourSpace (Handle Q)
+hC : RootChartsCompatible S C
+hcover : ∀ x ∉ physicalBoundary Q 2, ↑x ∈ C.regular
+a : PortIndex Q 1
+P : CollarPortParams S a := collarPortParams S hSeam a
+hlt : ∀ (i : Fin (childCount Q 1 a)) (j : Bool), ‖FiniteKinkPorts.center (i, j)‖ < P.r
+i j : Fin (childCount Q 1 a)
+hij :
+  (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (i, false)) =
+    (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (j, false))
+hne : ¬i = j
+hsep_ij : FiniteKinkPorts.center (i, false) ≠ FiniteKinkPorts.center (j, false)
+X : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (i, false), ⋯⟩
+Y : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (j, false), ⋯⟩
+v : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+H : (extendedCoreDiskStage Q a) X = (extendedCoreDiskStage Q a) Y
+k : Fin (Q.kinkCount 2 v)
+left✝ : ↑X = FiniteKinkPorts.center (k, false)
+h : 2 ≤ dist (FiniteKinkPorts.center (k, true)) (FiniteKinkPorts.center (k, true))
+hy : FiniteKinkPorts.center (j, false) = FiniteKinkPorts.center (k, true)
+⊢ False
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    k
+  has type
+    Fin (Q.kinkCount 2 v)
+  but is expected to have type
+    Fin (childCount Q 1 a)
+  in the application
+    Prod.mk k
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:314:74: error: unsolved goals
+Q : LevelTree
+S : SmoothStage Q 2
+hSeam : SeamRead S
+C : OrientedCharts A9Y.FourSpace (Handle Q)
+hC : RootChartsCompatible S C
+hcover : ∀ x ∉ physicalBoundary Q 2, ↑x ∈ C.regular
+a : PortIndex Q 1
+P : CollarPortParams S a := collarPortParams S hSeam a
+hlt : ∀ (i : Fin (childCount Q 1 a)) (j : Bool), ‖FiniteKinkPorts.center (i, j)‖ < P.r
+i j : Fin (childCount Q 1 a)
+hij :
+  (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (i, false)) =
+    (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (j, false))
+hne : ¬i = j
+hsep_ij : FiniteKinkPorts.center (i, false) ≠ FiniteKinkPorts.center (j, false)
+X : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (i, false), ⋯⟩
+Y : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (j, false), ⋯⟩
+v : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+H : (extendedCoreDiskStage Q a) X = (extendedCoreDiskStage Q a) Y
+k : Fin (Q.kinkCount 2 v)
+hx : ↑X = FiniteKinkPorts.center (k, true)
+right✝ : ↑Y = FiniteKinkPorts.center (k, false)
+⊢ ¬(i, false) = (k, true)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:316:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?x ?x
+in the target expression
+  2 ≤ dist (FiniteKinkPorts.center (k, true)) (FiniteKinkPorts.center (k, true))
+
+case inr.inr
+Q : LevelTree
+S : SmoothStage Q 2
+hSeam : SeamRead S
+C : OrientedCharts A9Y.FourSpace (Handle Q)
+hC : RootChartsCompatible S C
+hcover : ∀ x ∉ physicalBoundary Q 2, ↑x ∈ C.regular
+a : PortIndex Q 1
+P : CollarPortParams S a := collarPortParams S hSeam a
+hlt : ∀ (i : Fin (childCount Q 1 a)) (j : Bool), ‖FiniteKinkPorts.center (i, j)‖ < P.r
+i j : Fin (childCount Q 1 a)
+hij :
+  (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (i, false)) =
+    (collarPortParams S hSeam a).collarCore (FiniteKinkPorts.center (j, false))
+hne : ¬i = j
+hsep_ij : FiniteKinkPorts.center (i, false) ≠ FiniteKinkPorts.center (j, false)
+X : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (i, false), ⋯⟩
+Y : ↑(FiniteKinkCore.SourceDisk (childCount Q 1 a)) := ⟨FiniteKinkPorts.center (j, false), ⋯⟩
+v : Fin (Q.width (1 + 1)) := (Q.children 1).symm a
+H : (extendedCoreDiskStage Q a) X = (extendedCoreDiskStage Q a) Y
+k : Fin (Q.kinkCount 2 v)
+right✝ : ↑Y = FiniteKinkPorts.center (k, false)
+h : 2 ≤ dist (FiniteKinkPorts.center (k, true)) (FiniteKinkPorts.center (k, true))
+hx : FiniteKinkPorts.center (i, false) = FiniteKinkPorts.center (k, true)
+⊢ False
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    k
+  has type
+    Fin (Q.kinkCount 2 v)
+  but is expected to have type
+    Fin (childCount Q 1 a)
+  in the application
+    Prod.mk k
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:387:19: error(lean.unknownIdentifier): Unknown identifier `CassonDesignRealization.ArbitraryTree.InfiniteCorrected`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:386:105: error: unsolved goals
+Q : LevelTree
+b₀ : ↑(ActualPositiveRayOpenProof.coreCompl (rsign Q))
+v : Vertex Q 1
+p : FiniteKinkPlumbing.Space (Q.sign 1 v)
+⊢ Joined ⟨(CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn Q 1 v) p, ⋯⟩ (rootBase Q b₀)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:622:36: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:726:78: error: Type mismatch
+  h
+has type
+  ↑p.snd ≤ 1
+but is expected to have type
+  ↑p.snd < 2
+'Poincare4D.A9G.generalCollarGeometryR2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortGeometryR2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.A9G.collarCore_disjoint' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.A9G.joinedTorus_disjoint_collarCore' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.A9G.collarCore_normalCrossings_general' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.A9G.collarCore_based' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+TYPE_CHECK_EXACT_MATCH: generalCollarGeometryR2 == stripped(unaryCollarGeometryR2)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row8_gen_c/dev/probe/TruthAndFullCheck.lean:776:0: error: Forbidden axiom in Poincare4D.A9G.zeroTwoNeg._proof_1: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=4481888 secs=158 run=002-TruthAndFullCheck
