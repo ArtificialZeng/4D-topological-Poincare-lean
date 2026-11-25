@@ -1,0 +1,10 @@
+import I4VCloseI4
+import I3WConclusion
+import I5XCircleClosure
+import H345MasterR4
+#check @Poincare4D.H1.Handle.I4V.i4GeometryWR22_holds
+#check @Poincare4D.H1.Handle.I3W.i3GeometryW_holds
+#check @Poincare4D.H1.Handle.I5X.i5GeometryW_holds
+#check @Poincare4D.H1.Handle.I4V.exists_anchored_i4_closed
+#check @Poincare4D.H345.OwnH1LeavesR22
+#check @Poincare4D.H345.poincare_of_all_named_leaves_R4
