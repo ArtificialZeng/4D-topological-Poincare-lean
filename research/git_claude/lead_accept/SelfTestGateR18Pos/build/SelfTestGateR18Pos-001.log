@@ -1,0 +1,10 @@
+ACCEPT	toy_h1_holds : ToyH1	#[]
+CONSUMES_OK	toy_closed uses toy_master
+CONSUMES_OK	toy_closed uses toy_h1_holds
+WORKER_MODULES	1	CONSTANTS	4
+EXPECT_OK	toy_t1	#[]
+DERIVED_TYPE_OK	toy_closed : the type of toy_master with its hypothesis ToyH1 (binder 2 of 4) removed
+DERIVED_TYPE_OK	toy_t1 : the type of toy_src with its last two conjuncts C ∧ (X → Y → Z) replaced by Z, an application of ToyZ
+NOT_IMPORTED_OK	ToyWork is outside the import closure of ToyBase (654 modules)
+SHARED_CLOSURE_OK	55 constants reached from 8 roots (4 listed); axioms met: #[]
+LEAD_ACCEPT_SELFTESTGATER18POS_PASS

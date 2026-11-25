@@ -1,0 +1,15 @@
+/-! Self-test, NEGATIVE variant of ToyBase: the same statements, but `toy_h1` now rests on an axiom. Compiled in place of
+ToyBase WITHOUT recompiling ToyWork, it models an environment in which a dependency was swapped after the importer was
+built: the axiom list stored in ToyWork's object is then stale. -/
+def ToyH1 : Prop := ∀ n : Nat, n + 0 = n
+def ToyH2 : Prop := ∀ n : Nat, 0 + n = n
+def ToyGoal : Prop := ∀ n : Nat, n + 0 = 0 + n
+axiom toy_ax : ToyH1
+theorem toy_h1 : ToyH1 := toy_ax
+theorem toy_master (k : Nat) (h1 : ToyH1) (h2 : ToyH2) (_hk : k = k) : ToyGoal :=
+  fun n => (h1 n).trans (h2 n).symm
+def ToyC (n : Nat) : Prop := n = n
+def ToyX (n : Nat) : Prop := n + 0 = n
+def ToyZ (n : Nat) : Prop := 0 + n = n
+theorem toy_src : ∃ n : Nat, ToyC n ∧ ToyC n ∧ ToyC (n + 1) ∧ (ToyX n → ToyX n → ToyZ n) :=
+  ⟨0, rfl, rfl, rfl, fun _ _ => Nat.zero_add 0⟩
