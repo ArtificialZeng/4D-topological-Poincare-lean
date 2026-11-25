@@ -1,0 +1,52 @@
+@Poincare4D.H1.Handle.I4V.i4GeometryWR22_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U), Poincare4D.H1.Handle.I4C.i4GeometryWR22 R
+@Poincare4D.H1.Handle.I3W.i3GeometryW_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U), Poincare4D.H1.Handle.i3GeometryW R
+@Poincare4D.H1.Handle.I5X.i5GeometryW_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U), Poincare4D.H1.Handle.i5GeometryW R
+@Poincare4D.H1.Handle.I4V.exists_anchored_i4_closed : ∀ {M : Type} [inst : TopologicalSpace M] [inst_1 : T2Space M]
+  [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        Poincare4D.H1.Handle.H1F.InitialExhaustionMeetsSides R ∧
+          Poincare4D.H1.Handle.stagesMeetFrontier R ∧
+            Poincare4D.H1.Handle.I4C.i4GeometryWR22 R ∧
+              (Poincare4D.H1.Handle.i3GeometryW R → Poincare4D.H1.Handle.i5GeometryW R → Poincare4D.H1.H1Target R)
+Poincare4D.H345.OwnH1LeavesR22 : Prop
+Poincare4D.H345.poincare_of_all_named_leaves_R4 : ∀ (LabelsAdmissible : Poincare4D.H2F.Diagram106Labels → Prop)
+  (labels : Poincare4D.H2F.Diagram106Labels),
+  LabelsAdmissible labels →
+    ∀ (K : Poincare4D.H345.R4.H3Policy labels),
+      Poincare4D.H345.OwnH1LeavesR22 →
+        Poincare4D.H345.OwnH2LeavesR2 labels →
+          (Poincare4D.H345.R4.OwnH345LeavesR4
+              fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+              K) →
+            (Poincare4D.H345.R4.OwnH67LeavesR4
+                fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace Poincare4D.Euclidean4 X]
+                  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) X] {V} =>
+                K) →
+              Poincare4D.Section10Skeleton.H9Target
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h1_asm_n/asm/dev/probe/H1AProbe.lean:42:24: warning: Variable name `U` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _U
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h1_asm_n/asm/dev/probe/H1AProbe.lean:58:4: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.TopChainTerminal.H9Target`
+'Poincare4D.H1A.exists_anchored_h1Target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1A.ownH1LeavesR22_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H1A.poincare_of_named_leaves_R4_h1_closed' does not depend on any axioms
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h1_asm_n/asm/dev/probe/H1AProbe.lean:67:0: error: Level params mismatch: master=[u] vs T3=[]
+
+exit=1 killed=None peak_rss_kb=4863136 secs=672 run=002-H1AProbe
