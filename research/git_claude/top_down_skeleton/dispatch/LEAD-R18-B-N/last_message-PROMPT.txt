@@ -1,0 +1,33 @@
+`LeadImport.lean` passed (`exit=0`, 452s). All proofs for T1–T3 are assembled into a single batched probe `dev/probe/AllCheck.lean` which is now running; waiting for its result before splitting into ≤ 300-line modules in `source/` and building officially.
+Second mega-probe `AllCheck.lean` (with all errors from run 003 fixed, including changing the three collar builders to `Nonempty (CollaredFace ...)`) is running; waiting for its result. `dev/probe/AuditA3R2.lean` is ready for the final gate audit.
+`AllCheck.lean` (run 004) confirmed `H2NFlowHelpersR2` and `H2NChamberFlowStayR2` passed with zero errors, and surfaced only 2 syntactic `rw` mismatches in `H2NChamberBandsR2` plus 2 minor lines in `H2NChamberSideCollarR2`, all now fixed. All 5 modules are trimmed under the 300-line cap (226–289 lines). Official build of `H2NFlowHelpersR2` is running now; waiting for its completion.
+`H2NFlowHelpersR2` built officially (`exit_code=0`, receipt `H2NFlowHelpersR2-001.json`, ~3 min). Official build of `H2NChamberFlowStayR2` is running now.
+`H2NChamberFlowStayR2` built officially (`exit_code=0`, receipt `H2NChamberFlowStayR2-001.json`, ~3.5 min). Probing `dev/probe/H2NChamberBandsR2.lean` now.
+`dev/probe/H2NChamberBandsR2.lean` passed probe (`exit=0`, 275s). Official build of `H2NChamberBandsR2` is running now.
+`H2NChamberBandsR2` built officially (`exit_code=0`, receipt `H2NChamberBandsR2-001.json`, ~3 min). Probing `dev/probe/H2NChamberSideCollarR2.lean` now.
+Fixed all errors in `dev/probe/H2NChamberSideCollarR2.lean` and re-probing it now (will trim 5 lines to stay strictly ≤ 300 before moving to `source/`). Waiting for the probe result.
+Fixed the single remaining `dsimp only` error on line 98 of `dev/probe/H2NChamberSideCollarR2.lean` and trimmed it to 296 lines (≤ 300). Probing it now before official build.
+`dev/probe/H2NChamberSideCollarR2.lean` passed probe (`exit=0`, 540s, zero warnings, 296 lines). Official build of `H2NChamberSideCollarR2` is running now; also pre-fixed a `let`-unfolding issue on line 139 of `dev/probe/H2NA3R2.lean`. Waiting for the build result.
+`H2NChamberSideCollarR2` built officially (`exit_code=0`, receipt `H2NChamberSideCollarR2-001.json`, ~6 min; 4/5 modules complete). Probing `dev/probe/H2NA3R2.lean` now; `dev/probe/AuditA3R2.lean` is updated to walk private constants and the full transitive closure matching `H2FAudit.lean`. Waiting for the probe result.
+Fixed the two missing `(x := (0:ℝ))` arguments in `dev/probe/H2NA3R2.lean` (the only errors in probe 009; T1–T3 already typechecked cleanly). Re-probing `dev/probe/H2NA3R2.lean` (264 lines) now.
+`dev/probe/H2NA3R2.lean` passed probe (`exit=0`, 292s, zero warnings). Official build of `H2NA3R2` (containing gate roots T1, T2, T3) is running now. Waiting for its completion.
+All 5 modules in `source/` built officially on attempt `-001` (`exit_code=0`, every file 226–296 lines, matching receipt SHA-256 hashes, zero forbidden tokens). `FOR_B1_B2.md` is written (29 lines). Waiting for the kernel & constant-closure audit `dev/probe/AuditA3R2.lean` to complete.
+CLOSED — open leaves: 3 → 0 (H2 leaf A3 closed on canonical layout R2)
+
+Targets:
+- T1: PROVED Poincare4D.H2N.yChamber_collarData_exists (module H2NA3R2, receipt build/H2NA3R2-001.json, exit 0; non-vacuous for every i including 0).
+- T2: PROVED Poincare4D.H2N.qChamber_collarData_exists (module H2NA3R2, receipt build/H2NA3R2-001.json, exit 0; non-vacuous for every i including 0 on Q+).
+- T3: PROVED Poincare4D.H2N.a3_on_jointR2 (module H2NA3R2, receipt build/H2NA3R2-001.json, exit 0; exact conclusion of a3_on_jointR2_of_chambers on jointLayoutR2 O B X, zero extra hypotheses).
+
+Official modules built in source/ (all <= 300 lines, all attempt -001, exit 0, verified SHA-256):
+H2NFlowHelpersR2 (248), H2NChamberFlowStayR2 (226), H2NChamberBandsR2 (276), H2NChamberSideCollarR2 (296), H2NA3R2 (264).
+
+Audit (dev/probe/AuditA3R2.lean, run 011-AuditA3R2, exit 0):
+- Simultaneous import of all 5 modules under environment/environment.json and exact type checks for T1-T3 passed.
+- #print axioms on T1-T3: strictly [propext, Classical.choice, Quot.sound].
+- Constant and transitive-closure walk: 27 owned constants (private included), 61869 closure constants, only [propext, Classical.choice, Quot.sound], zero _unsafe_rec, zero unsafe/partial/implemented_by/new axioms.
+
+B1/B2 note written after T3 receipt: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_a3_n/FOR_B1_B2.md (29 lines).
+
+Lead decision: accept and adopt the 5 modules of lead_r18_h2_a3_n to close H2 leaf A3 on jointLayoutR2.
+HANDOFF: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_a3_n/HANDOFF.md

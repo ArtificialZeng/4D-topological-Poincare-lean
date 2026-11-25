@@ -13,3 +13,5 @@ def ToyX (n : Nat) : Prop := n + 0 = n
 def ToyZ (n : Nat) : Prop := 0 + n = n
 theorem toy_src : ∃ n : Nat, ToyC n ∧ ToyC n ∧ ToyC (n + 1) ∧ (ToyX n → ToyX n → ToyZ n) :=
   ⟨0, rfl, rfl, rfl, fun _ _ => Nat.zero_add 0⟩
+theorem toy_dep (k : Nat) (j : Fin (k + 1)) (hj : j = j) (h2 : ToyH2) : ToyGoal :=
+  fun n => (Nat.add_zero n).trans (h2 n).symm

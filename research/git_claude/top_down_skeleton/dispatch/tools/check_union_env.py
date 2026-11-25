@@ -84,7 +84,9 @@ def same(a, b):
     for ext in COMP:
         pa, pb = a + ext, b + ext
         ea, eb = os.path.exists(pa), os.path.exists(pb)
-        if ea != eb: return f'companion {ext} present on one side only', hashed
+        if ea != eb:
+            # .ir is compiler IR of the same build (no kernel content): reported, but as a note
+            return (f'NOTE (no kernel content): companion {ext} present on one side only' if ext == '.ir' else f'companion {ext} present on one side only'), hashed
         if not ea: continue
         if os.path.realpath(pa) == os.path.realpath(pb): continue
         if os.path.getsize(pa) != os.path.getsize(pb): return f'{ext} sizes differ', hashed

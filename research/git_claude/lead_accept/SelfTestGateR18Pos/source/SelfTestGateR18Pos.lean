@@ -57,101 +57,9 @@ run_cmd do
     unless acc.contains b do throwError "{a} does not consume {b}"
     liftIO <| IO.println s!"CONSUMES_OK\t{a} uses {b}"
   check `toy_h1_holds `ToyH1 `ToyBase
-  consumes `toy_closed `toy_master
-  consumes `toy_closed `toy_h1_holds
-  unless names'.contains `toy_closed do throwError "toy_closed is not in the worker modules"
-  unless names'.contains `toy_t1 do throwError "toy_t1 is not in the worker modules"
+
+
   liftIO <| IO.println s!"WORKER_MODULES\t{found}\tCONSTANTS\t{count}"
-
-
-open Lean Elab Command in
-run_cmd do
-  let env ← getEnv
-  let stx ← match Parser.runParserCategory env `term "∃ n : Nat, ToyC n ∧ ToyC n ∧ ToyZ n" with
-    | .ok s => pure s
-    | .error e => throwError "EXPECT PARSE toy_t1: {e}"
-  let some ci := env.find? `toy_t1 | throwError "missing toy_t1"
-  liftTermElabM do
-    let expected ← instantiateMVars (← Term.elabType stx)
-    unless ci.type == expected do throwError "EXPECT FAILED toy_t1: {ci.type} vs {expected}"
-  let p : Name := `toy_t1
-  let axs ← collectAxioms p
-  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do throwError "Nonstandard axioms for {p}: {axs}"
-
-  liftIO <| IO.println s!"EXPECT_OK\ttoy_t1\t{axs}"
-
-open Lean Elab Command in
-run_cmd do
-  -- `toy_closed` must have exactly the type of the accepted `toy_master` with its one hypothesis of type `ToyH1` removed
-  let env := (← getEnv).setExporting false
-  let some cp := env.find? `toy_closed | throwError "missing toy_closed"
-  let some cs := env.find? `toy_master | throwError "missing toy_master"
-  unless cp.levelParams.length == cs.levelParams.length do throwError "DROP-HYP toy_closed: universe parameter count differs from toy_master"
-  let sty := cs.type.instantiateLevelParams cs.levelParams (cp.levelParams.map Level.param)
-  let mut binders : Array (Name × Expr × BinderInfo) := #[]
-  let mut body := sty
-  let mut go := true
-  while go do
-    match body with
-    | .forallE bn d b bi => binders := binders.push (bn, d, bi); body := b
-    | _ => go := false
-  let n := binders.size
-  let idxs := (List.range n).filter fun i => (binders[i]!).2.1.isConstOf `ToyH1
-  unless idxs.length == 1 do throwError "DROP-HYP toy_closed: toy_master has {idxs.length} hypotheses of type ToyH1, expected exactly one"
-  let i := idxs[0]!
-  if body.hasLooseBVar (n - i - 1) then throwError "DROP-HYP toy_closed: the conclusion of toy_master depends on the hypothesis"
-  let mut acc := body.lowerLooseBVars (n - i) 1
-  for k in [0:n] do
-    let j := n - 1 - k
-    if j == i then continue
-    let (bn, d, bi) := binders[j]!
-    if j > i then
-      if d.hasLooseBVar (j - i - 1) then throwError "DROP-HYP toy_closed: a later hypothesis of toy_master depends on the removed one"
-      acc := Expr.forallE bn (d.lowerLooseBVars (j - i) 1) acc bi
-    else
-      acc := Expr.forallE bn d acc bi
-  unless cp.type == acc do throwError "DROP-HYP FAILED: toy_closed does not have the type of toy_master with the hypothesis ToyH1 removed"
-  liftIO <| IO.println s!"DERIVED_TYPE_OK\ttoy_closed : the type of toy_master with its hypothesis ToyH1 (binder {i + 1} of {n}) removed"
-
-open Lean Elab Command in
-run_cmd do
-  -- `toy_t1` must have exactly the type of the accepted `toy_src` with its last two conjuncts `C ∧ (X → Y → Z)` replaced by `Z`
-  let env := (← getEnv).setExporting false
-  let some cp := env.find? `toy_t1 | throwError "missing toy_t1"
-  let some cs := env.find? `toy_src | throwError "missing toy_src"
-  unless cp.levelParams.length == cs.levelParams.length do throwError "REPLACE-TAIL toy_t1: universe parameter count differs from toy_src"
-  let sty := cs.type.instantiateLevelParams cs.levelParams (cp.levelParams.map Level.param)
-  let tail? (e : Expr) : Option Expr :=
-    match e with
-    | .app (.app (.const ``And _) _) (.forallE _ _ (.forallE _ _ z _) _) =>
-      if z.hasLooseBVar 0 || z.hasLooseBVar 1 then none else some (z.lowerLooseBVars 2 2)
-    | _ => none
-  let some node := sty.find? (fun e => (tail? e).isSome) | throwError "REPLACE-TAIL toy_t1: toy_src has no conjunct of the shape C ∧ (X → Y → Z)"
-  let some z := tail? node | throwError "REPLACE-TAIL toy_t1: unreachable"
-  let some zn := z.getAppFn.constName? | throwError "REPLACE-TAIL toy_t1: the last conjunct of toy_src is not an application of a constant"
-  unless (`ToyZ : Name).isSuffixOf zn do throwError "REPLACE-TAIL toy_t1: the last conjunct of toy_src concludes {zn}, expected a constant named ToyZ"
-  let newTy := sty.replace (fun e => if e == node then tail? e else none)
-  if (newTy.find? (fun e => (tail? e).isSome)).isSome then throwError "REPLACE-TAIL toy_t1: toy_src has more than one conjunct of that shape"
-  unless cp.type == newTy do throwError "REPLACE-TAIL FAILED: toy_t1 does not have the type of toy_src with its last two conjuncts replaced"
-  liftIO <| IO.println s!"DERIVED_TYPE_OK\ttoy_t1 : the type of toy_src with its last two conjuncts C ∧ (X → Y → Z) replaced by Z, an application of {zn}"
-
-open Lean Elab Command in
-run_cmd do
-  -- import closures are read from the import lists stored in the LOADED objects
-  let env ← getEnv
-  for (m, r) in (#[(`ToyWork, `ToyBase)] : Array (Name × Name)) do
-    let mut seen : Std.HashSet Name := {}
-    let mut todo : Array Name := #[r]
-    while !todo.isEmpty do
-      let x := todo.back!
-      todo := todo.pop
-      if seen.contains x then continue
-      seen := seen.insert x
-      let some i := env.getModuleIdx? x | throwError "NOT-IMPORTED-BY: module {x} (reached from {r}) is not loaded"
-      for imp in env.header.moduleData[i.toNat]!.imports do
-        unless seen.contains imp.module do todo := todo.push imp.module
-    if seen.contains m then throwError "NOT-IMPORTED-BY FAILED: {m} is in the import closure of {r}"
-    liftIO <| IO.println s!"NOT_IMPORTED_OK\t{m} is outside the import closure of {r} ({seen.size} modules)"
 
 open Lean Elab Command in
 run_cmd do
@@ -161,7 +69,7 @@ run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let workerMods : Array Name := #[`ToyWork]
-  let mut todo : Array Name := #[`toy_h1_holds, `toy_t1, `toy_closed, `toy_t1]
+  let mut todo : Array Name := #[`toy_h1_holds]
   let listedCount := todo.size
   for i in [0:env.header.moduleNames.size] do
     if workerMods.contains env.header.moduleNames[i]! then
@@ -190,4 +98,47 @@ run_cmd do
       unless seen.contains d do todo := todo.push d
   unless axioms.all allowed.contains do throwError "Nonstandard axioms in the loaded closure: {axioms}"
   liftIO <| IO.println s!"SHARED_CLOSURE_OK\t{visited} constants reached from {rootCount} roots ({listedCount} listed); axioms met: {axioms}"
+  -- kernel re-check of the reachable constants of every loaded module that imports one of the named modules
+  for m in (#[`ToyBase, `NoSuchModule] : Array Name) do
+    if (env.getModuleIdx? m).isNone then
+      liftIO <| IO.println s!"KERNEL_RECHECK_OK\tmodule {m} is not loaded: nothing depends on it"
+      continue
+    let mut dep : Std.HashSet Name := ({} : Std.HashSet Name).insert m
+    let mut changed := true
+    while changed do
+      changed := false
+      for i in [0:env.header.moduleNames.size] do
+        let mn := env.header.moduleNames[i]!
+        if !dep.contains mn && (env.header.moduleData[i]!).imports.any (fun im => dep.contains im.module) then
+          dep := dep.insert mn
+          changed := true
+    let kenv := env.toKernelEnv
+    let opts ← getOptions
+    let mut checked : Nat := 0
+    let mut reachable : Nat := 0
+    let mut failed : Nat := 0
+    let mut mods : Std.HashSet Name := {}
+    for c in seen do
+      let some mi := env.getModuleIdxFor? c | continue
+      let mn := env.header.moduleNames[mi.toNat]!
+      unless dep.contains mn do continue
+      let some ci := env.find? c | continue
+      reachable := reachable + 1
+      mods := mods.insert mn
+      let mut decls : Array Declaration := #[.axiomDecl {name := `_recheckT ++ ci.name, levelParams := ci.levelParams, type := ci.type, isUnsafe := false}]
+      match ci with
+      | .thmInfo t => decls := decls.push (.thmDecl {name := `_recheckV ++ ci.name, levelParams := t.levelParams, type := t.type, value := t.value})
+      | .defnInfo d => decls := decls.push (.defnDecl {name := `_recheckV ++ ci.name, levelParams := d.levelParams, type := d.type, value := d.value, hints := .opaque, safety := .safe})
+      | .opaqueInfo o => decls := decls.push (.opaqueDecl {name := `_recheckV ++ ci.name, levelParams := o.levelParams, type := o.type, value := o.value, isUnsafe := false})
+      | _ => pure ()
+      for d in decls do
+        checked := checked + 1
+        match kenv.addDecl opts d with
+        | .ok _ => pure ()
+        | .error e =>
+          failed := failed + 1
+          let msg ← (e.toMessageData opts).toString
+          if failed ≤ 20 then liftIO <| IO.println s!"KERNEL_RECHECK_FAIL\t{mn}\t{ci.name}\t{(String.ofList ((msg.toList.take 300).map fun ch => if ch == '\n' then ' ' else ch))}"
+    if failed > 0 then throwError "KERNEL RE-CHECK FAILED: {failed} of {checked} checks on the importers of {m}"
+    liftIO <| IO.println s!"KERNEL_RECHECK_OK\t{checked} kernel checks, 0 failures: {reachable} reachable constants in {mods.size} of the {dep.size} loaded modules that import {m} (itself included)"
   liftIO <| IO.println "LEAD_GATE_LAST_COMMAND_OK"

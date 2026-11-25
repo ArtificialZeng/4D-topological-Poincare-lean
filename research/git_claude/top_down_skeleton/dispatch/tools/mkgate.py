@@ -6,6 +6,8 @@ usage: mkgate.py <worker scope> <GateName> <base environment.json> proof:target:
                  [--not-imported-by <Module>:<RootModule>] [--exclude <Module>]
                  [--drop-hyp <proof>:<accepted theorem>:<hypothesis constant>]
                  [--replace-tail <proof>:<accepted theorem>:<head constant of the new last conjunct>]
+                 [--drop-binders <proof>:<accepted constant>:<name1,name2,...>] [--prelude-file <lean file>]
+                 [--recheck-importers <Module>]
 
 Creates (or reuses) the lead scope research/git_claude/lead_accept/<GateName>/ in the claude worktree with the base
 environment plus the worker's objects appended LAST, writes a gate module that THROWS unless every listed proof has
@@ -22,21 +24,31 @@ from an accepted theorem); --not-imported-by proves that a module is outside the
 --drop-hyp: the proof (a worker constant) must have exactly the type of the accepted theorem with its one hypothesis
 of the given constant type removed. --replace-tail: the proof must have exactly the type of the accepted theorem with
 its last two conjuncts `C ∧ (X → Y → Z)` replaced by `Z`, where `Z` is an application of a constant whose name ends
-with the given one (the full name is printed). The PASS line is printed by this script, and only on exit code 0.
+with the given one (the full name is printed). --drop-binders: the proof must have exactly the type of the accepted
+constant with the binders of the given NAMES removed (each must occur exactly once; no kept binder and not the result
+may depend on a removed one). --prelude-file: commands (open, open scoped, attribute [local instance] ...) placed in a
+section before the --expect checks, so that an expected type is elaborated in the context its statement was written in.
+The PASS line is printed by this script, and only on exit code 0.
+--recheck-importers M: KERNEL RE-CHECK, in the loaded environment, of every constant of the shared closure that lives in
+a loaded module importing M transitively (M included): its type is re-added as a fresh axiom and its value as a fresh
+theorem / definition / opaque with `Kernel.Environment.addDecl`. Use it when two builds of M exist and importers
+compiled against the other build are loaded: names and axioms can all be in order while a proof term no longer
+type-checks (unified environment R3, 2026-11: "R2 was ill-typed, not just incomplete"). Limit: for an inductive type,
+its constructors and recursors only the TYPES are re-checked, the inductive declaration itself is not replayed.
 The time cap of the gate build is LEAD_GATE_MAX_SECONDS (default 900).
 """
 import json, os, pathlib, subprocess, sys, re
 args = sys.argv[1:]
 worker = pathlib.Path(args[0]); gate = args[1]; base = pathlib.Path(args[2]); rest = args[3:]
 ARITY = {'--expect': 2, '--open': 1, '--root': 1, '--consume': 1, '--frozen-commit': 1, '--worktree': 1, '--exclude': 1,
-         '--append': 1, '--not-imported-by': 1, '--drop-hyp': 1, '--replace-tail': 1}
+         '--append': 1, '--not-imported-by': 1, '--drop-hyp': 1, '--replace-tail': 1, '--drop-binders': 1, '--prelude-file': 1, '--recheck-importers': 1}
 triples = []
 _i = 0
 while _i < len(rest):  # option arguments (e.g. an --expect type with colons) are never triples
     if rest[_i] in ARITY: _i += 1 + ARITY[rest[_i]]; continue
     if rest[_i].count(':') == 2: triples.append(rest[_i])
     _i += 1
-consume = []; expects = []; opens = []; roots = []; appends = []; notimp = []; drops = []; tails = []
+consume = []; expects = []; opens = []; roots = []; appends = []; notimp = []; drops = []; tails = []; dropb = []; preludes = []; rechecks = []
 i = 0
 while i < len(rest):
     if rest[i] == '--consume': consume.append(rest[i + 1]); i += 2
@@ -47,6 +59,9 @@ while i < len(rest):
     elif rest[i] == '--not-imported-by': notimp.append(tuple(rest[i + 1].split(':'))); i += 2
     elif rest[i] == '--drop-hyp': drops.append(tuple(rest[i + 1].split(':'))); i += 2
     elif rest[i] == '--replace-tail': tails.append(tuple(rest[i + 1].split(':'))); i += 2
+    elif rest[i] == '--drop-binders': dropb.append(tuple(rest[i + 1].split(':'))); i += 2
+    elif rest[i] == '--prelude-file': preludes.append(pathlib.Path(rest[i + 1]).read_text()); i += 2
+    elif rest[i] == '--recheck-importers': rechecks.append(rest[i + 1]); i += 2
     elif rest[i] in ARITY: i += 1 + ARITY[rest[i]]
     else: i += 1
 here = pathlib.Path(__file__).resolve().parent
@@ -66,7 +81,7 @@ def nm(s): return '`' + s
 checks = '\n'.join(
     f"  check {nm(p)} {nm(t)} {nm(m)}" for p, t, m in (x.split(':') for x in triples))
 cons = '\n'.join(f"  consumes {nm(c.split(':')[0])} {nm(c.split(':')[1])}" for c in consume)
-owned = '\n'.join(f'  unless names\'.contains {nm(x[0])} do throwError "{x[0]} is not in the worker modules"' for x in drops + tails)
+owned = '\n'.join(f'  unless names\'.contains {nm(x[0])} do throwError "{x[0]} is not in the worker modules"' for x in drops + tails + dropb)
 workerMods = ', '.join(nm(m) for m in mods)
 src = f'''{imports}
 import Lean
@@ -144,6 +159,7 @@ run_cmd do
   let some _ := env.find? p | throwError "missing root {n}"{AXS}
   liftIO <| IO.println s!"ROOT_OK\\t{n}\\t{{axs}}"
 '''
+if expects and preludes: src += '\nsection\n' + '\n'.join(preludes) + '\n'
 for k, (n, ty) in enumerate(expects):
     # exact-type check of a proof/term against a type the LEAD wrote (syntactic equality after elaboration, not defeq)
     tyq = ty.replace('\\', '\\\\').replace('"', '\\"')
@@ -161,6 +177,36 @@ run_cmd do
     unless ci.type == expected do throwError "EXPECT FAILED {n}: {{ci.type}} vs {{expected}}"
   let p : Name := {nm(n)}{AXS}
   liftIO <| IO.println s!"EXPECT_OK\\t{n}\\t{{axs}}"
+'''
+if expects and preludes:  # close the namespaces the prelude opened, innermost first, then the section
+    opened = [l.split()[1] for pre in preludes for l in pre.splitlines() if l.startswith('namespace ')]
+    src += '\n' + ''.join(f'end {n}\n' for n in reversed(opened)) + 'end\n'
+for pr, st, names in dropb:
+    arr = ', '.join(nm(x) for x in names.split(','))
+    src += f'''
+open Lean Elab Command Meta in
+run_cmd do
+  -- `{pr}` must have exactly the type of the accepted `{st}` with the binders named {names} removed
+  let env := (← getEnv).setExporting false
+  let some cp := env.find? {nm(pr)} | throwError "missing {pr}"
+  let some cs := env.find? {nm(st)} | throwError "missing {st}"
+  unless cp.levelParams.length == cs.levelParams.length do throwError "DROP-BINDERS {pr}: universe parameter count differs from {st}"
+  let sty := cs.type.instantiateLevelParams cs.levelParams (cp.levelParams.map Level.param)
+  let drop : Array Name := #[{arr}]
+  let derived ← liftTermElabM do
+    forallTelescope sty fun xs body => do
+      let mut keep : Array Expr := #[]
+      let mut seen : Array Name := #[]
+      for x in xs do
+        let n := (← x.fvarId!.getDecl).userName
+        if drop.contains n then seen := seen.push n else keep := keep.push x
+      unless seen.size == drop.size && drop.all seen.contains do
+        throwError "DROP-BINDERS {pr}: binders found {{seen}}, expected each of {{drop}} exactly once"
+      let ty ← mkForallFVars keep body
+      if ty.hasFVar then throwError "DROP-BINDERS {pr}: a kept binder or the result of {st} depends on a removed binder"
+      return ty
+  unless cp.type == derived do throwError "DROP-BINDERS FAILED: {pr} does not have the type of {st} with the binders {names} removed"
+  liftIO <| IO.println s!"DERIVED_TYPE_OK\\t{pr} : the type of {st} with its binders {names} removed"
 '''
 for pr, st, hy in drops:
     src += f'''
@@ -244,7 +290,7 @@ run_cmd do
     if seen.contains m then throwError "NOT-IMPORTED-BY FAILED: {{m}} is in the import closure of {{r}}"
     liftIO <| IO.println s!"NOT_IMPORTED_OK\\t{{m}} is outside the import closure of {{r}} ({{seen.size}} modules)"
 '''
-listed = ', '.join(nm(n) for n in [x.split(':')[0] for x in triples] + [n for n, _ in expects] + roots + [x[0] for x in drops + tails])
+listed = ', '.join(nm(n) for n in [x.split(':')[0] for x in triples] + [n for n, _ in expects] + roots + [x[0] for x in drops + tails + dropb])
 src += f'''
 open Lean Elab Command in
 run_cmd do
@@ -283,6 +329,49 @@ run_cmd do
       unless seen.contains d do todo := todo.push d
   unless axioms.all allowed.contains do throwError "Nonstandard axioms in the loaded closure: {{axioms}}"
   liftIO <| IO.println s!"SHARED_CLOSURE_OK\\t{{visited}} constants reached from {{rootCount}} roots ({{listedCount}} listed); axioms met: {{axioms}}"
+  -- kernel re-check of the reachable constants of every loaded module that imports one of the named modules
+  for m in (#[{', '.join(nm(x) for x in rechecks)}] : Array Name) do
+    if (env.getModuleIdx? m).isNone then
+      liftIO <| IO.println s!"KERNEL_RECHECK_OK\\tmodule {{m}} is not loaded: nothing depends on it"
+      continue
+    let mut dep : Std.HashSet Name := ({{}} : Std.HashSet Name).insert m
+    let mut changed := true
+    while changed do
+      changed := false
+      for i in [0:env.header.moduleNames.size] do
+        let mn := env.header.moduleNames[i]!
+        if !dep.contains mn && (env.header.moduleData[i]!).imports.any (fun im => dep.contains im.module) then
+          dep := dep.insert mn
+          changed := true
+    let kenv := env.toKernelEnv
+    let opts ← getOptions
+    let mut checked : Nat := 0
+    let mut reachable : Nat := 0
+    let mut failed : Nat := 0
+    let mut mods : Std.HashSet Name := {{}}
+    for c in seen do
+      let some mi := env.getModuleIdxFor? c | continue
+      let mn := env.header.moduleNames[mi.toNat]!
+      unless dep.contains mn do continue
+      let some ci := env.find? c | continue
+      reachable := reachable + 1
+      mods := mods.insert mn
+      let mut decls : Array Declaration := #[.axiomDecl {{name := `_recheckT ++ ci.name, levelParams := ci.levelParams, type := ci.type, isUnsafe := false}}]
+      match ci with
+      | .thmInfo t => decls := decls.push (.thmDecl {{name := `_recheckV ++ ci.name, levelParams := t.levelParams, type := t.type, value := t.value}})
+      | .defnInfo d => decls := decls.push (.defnDecl {{name := `_recheckV ++ ci.name, levelParams := d.levelParams, type := d.type, value := d.value, hints := .opaque, safety := .safe}})
+      | .opaqueInfo o => decls := decls.push (.opaqueDecl {{name := `_recheckV ++ ci.name, levelParams := o.levelParams, type := o.type, value := o.value, isUnsafe := false}})
+      | _ => pure ()
+      for d in decls do
+        checked := checked + 1
+        match kenv.addDecl opts d with
+        | .ok _ => pure ()
+        | .error e =>
+          failed := failed + 1
+          let msg ← (e.toMessageData opts).toString
+          if failed ≤ 20 then liftIO <| IO.println s!"KERNEL_RECHECK_FAIL\\t{{mn}}\\t{{ci.name}}\\t{{(String.ofList ((msg.toList.take 300).map fun ch => if ch == '\\n' then ' ' else ch))}}"
+    if failed > 0 then throwError "KERNEL RE-CHECK FAILED: {{failed}} of {{checked}} checks on the importers of {{m}}"
+    liftIO <| IO.println s!"KERNEL_RECHECK_OK\\t{{checked}} kernel checks, 0 failures: {{reachable}} reachable constants in {{mods.size}} of the {{dep.size}} loaded modules that import {{m}} (itself included)"
   liftIO <| IO.println "LEAD_GATE_LAST_COMMAND_OK"
 '''
 (scope / 'source' / (gate + '.lean')).write_text(src)

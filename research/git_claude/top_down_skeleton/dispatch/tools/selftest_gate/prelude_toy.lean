@@ -1,0 +1,2 @@
+open Nat
+namespace ToyNs
