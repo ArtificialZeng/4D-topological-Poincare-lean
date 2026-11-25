@@ -1,0 +1,55 @@
+@[reducible] def DifferentialGeometry.Topology.integralSingularChains.{u} : (X : Type u) →
+  [TopologicalSpace X] → ChainComplex (ModuleCat ℤ) ℕ :=
+fun X [TopologicalSpace X] =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
+        DifferentialGeometry.Topology.integralSingularCoefficients).obj
+    ↧X
+@[reducible] def DifferentialGeometry.Topology.integralSingularHomology.{u} : ℕ →
+  (X : Type u) → [TopologicalSpace X] → ModuleCat ℤ :=
+fun n X [TopologicalSpace X] => HomologicalComplex.homology (DifferentialGeometry.Topology.integralSingularChains X) n
+@[reducible] def DifferentialGeometry.Topology.integralSingularChainMap.{u} : {X Y : Type u} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      C(X, Y) →
+        (DifferentialGeometry.Topology.integralSingularChains X ⟶
+          DifferentialGeometry.Topology.integralSingularChains Y) :=
+fun {X Y} [TopologicalSpace X] [TopologicalSpace Y] f =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
+        DifferentialGeometry.Topology.integralSingularCoefficients).map
+    (TopCat.ofHom f)
+def DifferentialGeometry.Topology.singularSubspaceInclusion.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (A : Set X) → C(↑A, X) :=
+fun {X} [TopologicalSpace X] A => { toFun := Subtype.val, continuous_toFun := ⋯ }
+@[reducible] def DifferentialGeometry.Topology.SingularPair.integerCoefficients.{u} : ModuleCat ℤ :=
+↧(ULift.{u, 0} ℤ)
+def DifferentialGeometry.Topology.SingularPair.pair.{u} : (X : TopCat) → Set ↑X → SSetPair :=
+fun X A => SSetPair.of (TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.incl X A))
+def DifferentialGeometry.Topology.SingularPair.singSubIso.{u} : (X : TopCat) →
+  (A : Set ↑X) → (DifferentialGeometry.Topology.SingularPair.singSub X A).toSSet ≅ TopCat.toSSet.obj ↧↑A :=
+fun X A =>
+  (CategoryTheory.asIso
+      (SSet.Subcomplex.toRange (TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.incl X A)))).symm
+@[reducible] def DifferentialGeometry.Topology.SingularPair.singularChains.{u} : ModuleCat ℤ →
+  TopCat → ChainComplex (ModuleCat ℤ) ℕ :=
+fun R X => (DifferentialGeometry.Topology.SingularPair.singularChainFunctor R).obj X
+@[reducible] def DifferentialGeometry.Topology.SingularPair.singularHomology.{u} : ModuleCat ℤ →
+  TopCat → ℕ → ModuleCat ℤ :=
+fun R X n => ((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) n).obj R).obj X
+def DifferentialGeometry.Homology.relativeChainComplex.{u} : (X : TopCat) →
+  Set ↑X → {k : Type u} → [inst : Ring k] → ModuleCat k → ChainComplex (ModuleCat k) ℕ :=
+fun X s {k} [Ring k] R => CategoryTheory.Limits.cokernel (DifferentialGeometry.Homology.relativeInclusion X s R)
+def DifferentialGeometry.Homology.relativeInclusion.{u} : (X : TopCat) →
+  (s : Set ↑X) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).obj ↧↑s ⟶
+            ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).obj X :=
+fun X s {k} [Ring k] R =>
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map
+    (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ })
+def DifferentialGeometry.Topology.isHomotopyEquivInclusion.{u_4} : {X : Type u_4} →
+  [TopologicalSpace X] → Set X → Set X → Prop :=
+fun {X} [TopologicalSpace X] A B => ∃ e, ∀ (x : ↑A), ↑(e.toFun x) = ↑x
+
+exit=0 killed=None peak_rss_kb=3216672 secs=56 run=024-InspectIntegralBridge

@@ -1,0 +1,93 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:138:66: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:137:82: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) :=
+  fun p => if ↑p.2 ∈ B.openBall then B.toW (pushE5 (p.1, B.toE5 ↑p.2)) else ↑p.2
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+hH_mem : ∀ (p : ↑unitInterval × ↑(S \ B.halfBall)), Hval p ∈ S \ B.halfBall
+C₁ : Set (↑unitInterval × ↑(S \ B.halfBall)) := (fun p => ↑p.2) ⁻¹' B.ball
+C₂ : Set (↑unitInterval × ↑(S \ B.halfBall)) := ((fun p => ↑p.2) ⁻¹' B.openBall)ᶜ
+hC₁ : IsClosed[instTopologicalSpaceProd] C₁
+hC₂ : IsClosed[instTopologicalSpaceProd] C₂
+hcov : C₁ ∪ C₂ = univ
+hc1 : ContinuousOn Hval C₁
+p : ↑unitInterval × { x // x ∈ S \ B.halfBall }
+hp : p ∈ C₂
+h : ↑p.2 ∉ B.openBall
+⊢ ↑p.2 = (Subtype.val ∘ Prod.snd) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:156:74: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:153:59: error: unsolved goals
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) :=
+  fun p => if ↑p.2 ∈ B.openBall then B.toW (pushE5 (p.1, B.toE5 ↑p.2)) else ↑p.2
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+hH_mem : ∀ (p : ↑unitInterval × ↑(S \ B.halfBall)), Hval p ∈ S \ B.halfBall
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hval
+hret_mem : ∀ (x : ↑(S \ B.halfBall)), Hval (1, x) ∈ S \ B.openBall
+toFun : C(↑(S \ B.openBall), ↑(S \ B.halfBall)) := { toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ }
+invFun : C(↑(S \ B.halfBall), ↑(S \ B.openBall)) := { toFun := fun x => ⟨Hval (1, x), ⋯⟩, continuous_toFun := ⋯ }
+x : ↑(S \ B.openBall)
+h : ↑x ∉ B.openBall
+⊢ ↑x = ↑x
+
+exit=1 killed=None peak_rss_kb=4886256 secs=134 run=041-H2PPunchInv4Excision

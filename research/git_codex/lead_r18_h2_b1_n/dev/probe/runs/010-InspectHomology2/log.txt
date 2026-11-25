@@ -1,0 +1,502 @@
+=== DifferentialGeometry.Topology.Homology.Relative.SingularExcision ===
+  DifferentialGeometry.Topology.SingularPair.mapsTo_incl : ∀ {X : TopCat} (U V : Set ↑X),
+  Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom (DifferentialGeometry.Topology.SingularPair.incl X U)))
+    (Subtype.val ⁻¹' V) V
+  DifferentialGeometry.Topology.SingularPair.excision_open : ∀ (R : ModuleCat ℤ) {X : TopCat} {U V : Set ↑X},
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ (n : ℕ),
+          CategoryTheory.IsIso
+            (DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+              (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯ n)
+  DifferentialGeometry.Topology.SingularPair.restrictPairIso_hom_left : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.restrictPairIso U V).hom.left =
+    (DifferentialGeometry.Topology.SingularPair.restrictIso U V).hom
+  DifferentialGeometry.Topology.SingularPair.singSub_inter_eq_inf_swap : ∀ {X : TopCat} (U V : Set ↑X),
+  DifferentialGeometry.Topology.SingularPair.singSub X (U ∩ V) =
+    DifferentialGeometry.Topology.SingularPair.singSub X V ⊓ DifferentialGeometry.Topology.SingularPair.singSub X U
+  DifferentialGeometry.Topology.SingularPair.supPairMap_left : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.supPairMap U V).left =
+    (DifferentialGeometry.Topology.SingularPair.singSubIso X V).hom
+  DifferentialGeometry.Topology.SingularPair.pairMap_incl_left : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.pairMap (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯).left =
+    TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.inclRestr U V)
+  DifferentialGeometry.Topology.SingularPair.iUnion_interior_coverFam_of_union : ∀ {X : TopCat} {U V : Set ↑X},
+  interior U ∪ interior V = Set.univ →
+    ⋃ b, interior (DifferentialGeometry.Topology.SingularPair.coverFam X U V b) = Set.univ
+  DifferentialGeometry.Topology.SingularPair.quasiIso_supPairMap_right : ∀ (R : ModuleCat ℤ) {X : TopCat}
+  {U V : Set ↑X},
+  interior U ∪ interior V = Set.univ →
+    QuasiIso (SSet.chainComplexMap (DifferentialGeometry.Topology.SingularPair.supPairMap U V).right R)
+  DifferentialGeometry.Topology.SingularPair.isIso_homologyMap_of_isIso : ∀ (R : ModuleCat ℤ) {P P' : SSetPair}
+  (φ : P ⟶ P') [CategoryTheory.IsIso φ] (n : ℕ), CategoryTheory.IsIso (SSetPair.homologyMap φ R n)
+  DifferentialGeometry.Topology.SingularPair.factorisation_left : ∀ {X : TopCat} (U V : Set ↑X),
+  TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.inclRestr U V) =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Topology.SingularPair.restrictIso U V).hom
+      (CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯)
+        (CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯)
+          (DifferentialGeometry.Topology.SingularPair.singSubIso X V).hom))
+  DifferentialGeometry.Topology.SingularPair.excision : ∀ (R : ModuleCat ℤ) {X : TopCat} {U V : Set ↑X},
+  interior U ∪ interior V = Set.univ →
+    ∀ (n : ℕ),
+      CategoryTheory.IsIso
+        (DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+          (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯ n)
+  DifferentialGeometry.Topology.SingularPair.pairMap_incl_right : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.pairMap (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯).right =
+    TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.incl X U)
+  DifferentialGeometry.Topology.SingularPair.supPairMap : {X : TopCat} →
+  (U V : Set ↑X) →
+    DifferentialGeometry.Topology.SingularPair.pairSup (DifferentialGeometry.Topology.SingularPair.singSub X V)
+        (DifferentialGeometry.Topology.SingularPair.singSub X U) ⟶
+      DifferentialGeometry.Topology.SingularPair.pair X V
+  DifferentialGeometry.Topology.SingularPair.isIso_homologyMap_of_quasiIso : ∀ (R : ModuleCat ℤ) {P P' : SSetPair}
+  (φ : P ⟶ P'),
+  QuasiIso (SSet.chainComplexMap φ.left R) →
+    QuasiIso (SSet.chainComplexMap φ.right R) → ∀ (n : ℕ), CategoryTheory.IsIso (SSetPair.homologyMap φ R n)
+  DifferentialGeometry.Topology.SingularPair.excisionIso : (R : ModuleCat ℤ) →
+  {X : TopCat} →
+    {U V : Set ↑X} →
+      interior U ∪ interior V = Set.univ →
+        (n : ℕ) →
+          DifferentialGeometry.Topology.SingularPair.relativeHomology R (↧↑U) (Subtype.val ⁻¹' V) n ≅
+            DifferentialGeometry.Topology.SingularPair.relativeHomology R X V n
+  DifferentialGeometry.Topology.SingularPair.pairShortComplexMap : (R : ModuleCat ℤ) →
+  {P P' : SSetPair} → (P ⟶ P') → (P.chainComplexShortComplex R ⟶ P'.chainComplexShortComplex R)
+  DifferentialGeometry.Topology.SingularPair.interior_compl_union_interior_of_closure_subset : ∀ {X : TopCat}
+  (Z A : Set ↑X), closure Z ⊆ interior A → interior Zᶜ ∪ interior A = Set.univ
+  DifferentialGeometry.Topology.SingularPair.supPairMap_right : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.supPairMap U V).right =
+    (DifferentialGeometry.Topology.SingularPair.singSub X V ⊔ DifferentialGeometry.Topology.SingularPair.singSub X U).ι
+  DifferentialGeometry.Topology.SingularPair.excisionOpenIso : (R : ModuleCat ℤ) →
+  {X : TopCat} →
+    {U V : Set ↑X} →
+      IsOpen U →
+        IsOpen V →
+          U ∪ V = Set.univ →
+            (n : ℕ) →
+              DifferentialGeometry.Topology.SingularPair.relativeHomology R (↧↑U) (Subtype.val ⁻¹' V) n ≅
+                DifferentialGeometry.Topology.SingularPair.relativeHomology R X V n
+  DifferentialGeometry.Topology.SingularPair.infPairIso_hom_left : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.infPairIso U V).hom.left = SSet.Subcomplex.homOfLE ⋯
+  DifferentialGeometry.Topology.SingularPair.infPairIso_hom_right : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.infPairIso U V).hom.right =
+    CategoryTheory.CategoryStruct.id (SSetPair.of (SSet.Subcomplex.homOfLE ⋯)).right
+  DifferentialGeometry.Topology.SingularPair.pairShortComplexMap_τ₁ : ∀ (R : ModuleCat ℤ) {P P' : SSetPair}
+  (φ : P ⟶ P'), (DifferentialGeometry.Topology.SingularPair.pairShortComplexMap R φ).τ₁ = SSet.chainComplexMap φ.left R
+  DifferentialGeometry.Topology.SingularPair.factorisation_right : ∀ {X : TopCat} (U V : Set ↑X),
+  TopCat.toSSet.map (DifferentialGeometry.Topology.SingularPair.incl X U) =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Topology.SingularPair.singSubIso X U).inv
+      (CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.id (DifferentialGeometry.Topology.SingularPair.singSub X U).toSSet)
+        (CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯)
+          (DifferentialGeometry.Topology.SingularPair.singSub X V ⊔
+              DifferentialGeometry.Topology.SingularPair.singSub X U).ι))
+  DifferentialGeometry.Topology.SingularPair.inclRestr_incl : ∀ {X : TopCat} (U V : Set ↑X),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Topology.SingularPair.inclRestr U V)
+      (DifferentialGeometry.Topology.SingularPair.incl X V) =
+    DifferentialGeometry.Topology.SingularPair.inclRestrict U V
+  DifferentialGeometry.Topology.SingularPair.pairMap_incl_factorisation : ∀ {X : TopCat} (U V : Set ↑X),
+  DifferentialGeometry.Topology.SingularPair.pairMap (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯ =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Topology.SingularPair.restrictPairIso U V).hom
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Topology.SingularPair.infPairIso U V).hom
+        (CategoryTheory.CategoryStruct.comp
+          (DifferentialGeometry.Topology.SingularPair.excisionPairMap
+            (DifferentialGeometry.Topology.SingularPair.singSub X V)
+            (DifferentialGeometry.Topology.SingularPair.singSub X U))
+          (DifferentialGeometry.Topology.SingularPair.supPairMap U V)))
+  DifferentialGeometry.Topology.SingularPair.isIso_homologyMap_supPairMap : ∀ (R : ModuleCat ℤ) {X : TopCat}
+  {U V : Set ↑X},
+  interior U ∪ interior V = Set.univ →
+    ∀ (n : ℕ),
+      CategoryTheory.IsIso (SSetPair.homologyMap (DifferentialGeometry.Topology.SingularPair.supPairMap U V) R n)
+  DifferentialGeometry.Topology.SingularPair.excision_closed : ∀ (R : ModuleCat ℤ) {X : TopCat} (Z A : Set ↑X),
+  closure Z ⊆ interior A →
+    ∀ (n : ℕ),
+      CategoryTheory.IsIso
+        (DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+          (DifferentialGeometry.Topology.SingularPair.incl X Zᶜ) ⋯ n)
+  DifferentialGeometry.Topology.SingularPair.excisionIso_hom : ∀ (R : ModuleCat ℤ) {X : TopCat} {U V : Set ↑X}
+  (h : interior U ∪ interior V = Set.univ) (n : ℕ),
+  (DifferentialGeometry.Topology.SingularPair.excisionIso R h n).hom =
+    DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+      (DifferentialGeometry.Topology.SingularPair.incl X U) ⋯ n
+  DifferentialGeometry.Topology.SingularPair.quasiIso_sup_ι : ∀ (R : ModuleCat ℤ) {X : TopCat} {U V : Set ↑X},
+  interior U ∪ interior V = Set.univ →
+    QuasiIso
+      (SSet.chainComplexMap
+        (DifferentialGeometry.Topology.SingularPair.singSub X U ⊔
+            DifferentialGeometry.Topology.SingularPair.singSub X V).ι
+        R)
+  DifferentialGeometry.Topology.SingularPair.pairMap.congr_simp : ∀ {X Y : TopCat} {A : Set ↑X} {B : Set ↑Y}
+  (f f_1 : X ⟶ Y) (e_f : f = f_1) (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) A B),
+  DifferentialGeometry.Topology.SingularPair.pairMap f hf = DifferentialGeometry.Topology.SingularPair.pairMap f_1 ⋯
+  DifferentialGeometry.Topology.SingularPair.pairShortComplexMap_τ₂ : ∀ (R : ModuleCat ℤ) {P P' : SSetPair}
+  (φ : P ⟶ P'), (DifferentialGeometry.Topology.SingularPair.pairShortComplexMap R φ).τ₂ = SSet.chainComplexMap φ.right R
+  DifferentialGeometry.Topology.SingularPair.restrictPairIso_hom_right : ∀ {X : TopCat} (U V : Set ↑X),
+  (DifferentialGeometry.Topology.SingularPair.restrictPairIso U V).hom.right =
+    (DifferentialGeometry.Topology.SingularPair.singSubIso X U).inv
+  DifferentialGeometry.Topology.SingularPair.quasiIso_supPairMap_left : ∀ (R : ModuleCat ℤ) {X : TopCat} {U V : Set ↑X},
+  QuasiIso (SSet.chainComplexMap (DifferentialGeometry.Topology.SingularPair.supPairMap U V).left R)
+  DifferentialGeometry.Topology.SingularPair.pairShortComplexMap_τ₃ : ∀ (R : ModuleCat ℤ) {P P' : SSetPair}
+  (φ : P ⟶ P'), (DifferentialGeometry.Topology.SingularPair.pairShortComplexMap R φ).τ₃ = SSetPair.chainComplexMap φ R
+  DifferentialGeometry.Topology.SingularPair.quasiIso_chainComplexMap_of_quasiIso : ∀ (R : ModuleCat ℤ)
+  {P P' : SSetPair} (φ : P ⟶ P'),
+  QuasiIso (SSet.chainComplexMap φ.left R) →
+    QuasiIso (SSet.chainComplexMap φ.right R) → QuasiIso (SSetPair.chainComplexMap φ R)
+  DifferentialGeometry.Topology.SingularPair.inclRestr : {X : TopCat} → (U V : Set ↑X) → ↧↑(Subtype.val ⁻¹' V) ⟶ ↧↑V
+  DifferentialGeometry.Topology.SingularPair.infPairIso : {X : TopCat} →
+  (U V : Set ↑X) →
+    SSetPair.of (SSet.Subcomplex.homOfLE ⋯) ≅
+      DifferentialGeometry.Topology.SingularPair.pairInf (DifferentialGeometry.Topology.SingularPair.singSub X V)
+        (DifferentialGeometry.Topology.SingularPair.singSub X U)
+  DifferentialGeometry.Topology.SingularPair.excisionClosedIso : (R : ModuleCat ℤ) →
+  {X : TopCat} →
+    (Z A : Set ↑X) →
+      closure Z ⊆ interior A →
+        (n : ℕ) →
+          DifferentialGeometry.Topology.SingularPair.relativeHomology R (↧↑Zᶜ) (Subtype.val ⁻¹' A) n ≅
+            DifferentialGeometry.Topology.SingularPair.relativeHomology R X A n
+=== DifferentialGeometry.Topology.Homology.Relative.Coproduct ===
+  DifferentialGeometry.Homology.relativeHomologySigmaCofan : {ι : Type u} →
+  (X : ι → TopCat) →
+    (s : (i : ι) → Set ↑(X i)) →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (n : ℕ) →
+              CategoryTheory.Limits.Cofan fun i => DifferentialGeometry.Homology.relativeHomology (X i) (s i) R n
+  DifferentialGeometry.Homology.relativeHomologySigmaIso_ι_hom_assoc : ∀ {ι : Type u} (X : ι → TopCat)
+  (s : (i : ι) → Set ↑(X i)) {k : Type u} [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ) (i : ι)
+  {Z : ModuleCat k}
+  (h : DifferentialGeometry.Homology.relativeHomology ↧((i : ι) × ↑(X i)) {x | x.snd ∈ s x.fst} R n ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι (fun i => DifferentialGeometry.Homology.relativeHomology (X i) (s i) R n) i)
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeHomologySigmaIso X s R n).hom h) =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeHomologyMap R (TopCat.sigmaι X i) ⋯ n) h
+  DifferentialGeometry.Homology.relativeChainSigmaCofanIsColimit : {ι : Type u} →
+  (X : ι → TopCat) →
+    (s : (i : ι) → Set ↑(X i)) →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            CategoryTheory.Limits.IsColimit (DifferentialGeometry.Homology.relativeChainSigmaCofan X s R)
+  DifferentialGeometry.Homology.relativeHomologySigmaIso : {ι : Type u} →
+  (X : ι → TopCat) →
+    (s : (i : ι) → Set ↑(X i)) →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            [Finite ι] →
+              (n : ℕ) →
+                (∐ fun i => DifferentialGeometry.Homology.relativeHomology (X i) (s i) R n) ≅
+                  DifferentialGeometry.Homology.relativeHomology ↧((i : ι) × ↑(X i)) {x | x.snd ∈ s x.fst} R n
+  DifferentialGeometry.Homology.relativeHomologySigmaCofanIsColimit : {ι : Type u} →
+  (X : ι → TopCat) →
+    (s : (i : ι) → Set ↑(X i)) →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            [Finite ι] →
+              (n : ℕ) →
+                CategoryTheory.Limits.IsColimit (DifferentialGeometry.Homology.relativeHomologySigmaCofan X s R n)
+  DifferentialGeometry.Homology.relativeHomologySigmaIso_ι_hom : ∀ {ι : Type u} (X : ι → TopCat)
+  (s : (i : ι) → Set ↑(X i)) {k : Type u} [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ) (i : ι),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι (fun i => DifferentialGeometry.Homology.relativeHomology (X i) (s i) R n) i)
+      (DifferentialGeometry.Homology.relativeHomologySigmaIso X s R n).hom =
+    DifferentialGeometry.Homology.relativeHomologyMap R (TopCat.sigmaι X i) ⋯ n
+  DifferentialGeometry.Homology.relativeHomologySigmaIso.congr_simp : ∀ {ι : Type u} (X : ι → TopCat)
+  (s : (i : ι) → Set ↑(X i)) {k : Type u} [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ),
+  DifferentialGeometry.Homology.relativeHomologySigmaIso X s R n =
+    DifferentialGeometry.Homology.relativeHomologySigmaIso X s R n
+  DifferentialGeometry.Homology.relativeChainSigmaCofan : {ι : Type u} →
+  (X : ι → TopCat) →
+    (s : (i : ι) → Set ↑(X i)) →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            CategoryTheory.Limits.Cofan fun i => DifferentialGeometry.Homology.relativeChainComplex (X i) (s i) R
+=== DifferentialGeometry.Topology.Homology.Relative.ContractibleHomotopy ===
+  DifferentialGeometry.Homology.relativeHomologyMap_eq_of_subspace_homotopy : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  {f g : X ⟶ Y} (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) s t) {k : Type u} [inst : Ring k] (A : ModuleCat k)
+  [ContractibleSpace ↑X] [ContractibleSpace ↑Y]
+  (H :
+    TopCat.Homotopy (DifferentialGeometry.Homology.relativeSubspaceMap f hf)
+      (DifferentialGeometry.Homology.relativeSubspaceMap g hg))
+  (n : ℕ),
+  DifferentialGeometry.Homology.relativeHomologyMap A f hf (n + 1) =
+    DifferentialGeometry.Homology.relativeHomologyMap A g hg (n + 1)
+  DifferentialGeometry.Homology.relativeHomologyMap_eq_of_homotopy_of_contractible : ∀ {X Y : TopCat} {s : Set ↑X}
+  {t : Set ↑Y} {f g : X ⟶ Y} (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) s t) {k : Type u} [inst : Ring k] (A : ModuleCat k)
+  [ContractibleSpace ↑X] [ContractibleSpace ↑Y] (H : TopCat.Homotopy f g),
+  (∀ (a : ↑unitInterval), Set.MapsTo (fun x => H (a, x)) s t) →
+    ∀ (n : ℕ),
+      DifferentialGeometry.Homology.relativeHomologyMap A f hf (n + 1) =
+        DifferentialGeometry.Homology.relativeHomologyMap A g hg (n + 1)
+  DifferentialGeometry.Homology.relativeSubspaceHomotopy : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {f g : X ⟶ Y} →
+        (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) →
+          (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) s t) →
+            (H : TopCat.Homotopy f g) →
+              (∀ (a : ↑unitInterval), Set.MapsTo (fun x => H (a, x)) s t) →
+                TopCat.Homotopy (DifferentialGeometry.Homology.relativeSubspaceMap f hf)
+                  (DifferentialGeometry.Homology.relativeSubspaceMap g hg)
+  DifferentialGeometry.Homology.relativeSubspaceHomotopy_apply : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  {f g : X ⟶ Y} (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) s t) (H : TopCat.Homotopy f g)
+  (hH : ∀ (a : ↑unitInterval), Set.MapsTo (fun x => H (a, x)) s t) (a : ↑unitInterval) (x : ↑s),
+  ↑((DifferentialGeometry.Homology.relativeSubspaceHomotopy hf hg H hH) (a, x)) = H (a, ↑x)
+=== DifferentialGeometry.Topology.Homology.Relative.Basic ===
+  DifferentialGeometry.Topology.integralRelativeConnecting_liftCycles_apply : ∀ {X : Type u} [inst : TopologicalSpace X]
+  (n : ℕ) (A : Set X)
+  (z :
+    DifferentialGeometry.Topology.integralSingularCoefficients ⟶
+      (DifferentialGeometry.Topology.integralSingularChains X).X (n + 2))
+  (hz :
+    CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.comp z
+          ((CategoryTheory.Limits.cokernel.π
+                (DifferentialGeometry.Topology.integralSingularChainMap
+                  (DifferentialGeometry.Topology.singularSubspaceInclusion A))).f
+            (n + 2)))
+        ((DifferentialGeometry.Topology.integralRelativeChains A).d (n + 2) (n + 1)) =
+      0)
+  (a :
+    DifferentialGeometry.Topology.integralSingularCoefficients ⟶
+      (DifferentialGeometry.Topology.integralSingularChains ↑A).X (n + 1))
+  (hac :
+    CategoryTheory.CategoryStruct.comp a ((DifferentialGeometry.Topology.integralSingularChains ↑A).d (n + 1) n) = 0),
+  CategoryTheory.CategoryStruct.comp a
+        ((DifferentialGeometry.Topology.integralSingularChainMap
+              (DifferentialGeometry.Topology.singularSubspaceInclusion A)).f
+          (n + 1)) =
+      CategoryTheory.CategoryStruct.comp z
+        ((DifferentialGeometry.Topology.integralSingularChains X).d (n + 2) (n + 1)) →
+    (DifferentialGeometry.Topology.integralRelativeConnecting (n + 1) A)
+        ((CategoryTheory.ConcreteCategory.hom
+            (CategoryTheory.CategoryStruct.comp
+              (HomologicalComplex.liftCycles (DifferentialGeometry.Topology.integralRelativeChains A)
+                (CategoryTheory.CategoryStruct.comp z
+                  ((CategoryTheory.Limits.cokernel.π
+                        (DifferentialGeometry.Topology.integralSingularChainMap
+                          (DifferentialGeometry.Topology.singularSubspaceInclusion A))).f
+                    (n + 2)))
+                (n + 1) ⋯ hz)
+              (HomologicalComplex.homologyπ (DifferentialGeometry.Topology.integralRelativeChains A) (n + 2))))
+          { down := 1 }) =
+      (CategoryTheory.ConcreteCategory.hom
+          (CategoryTheory.CategoryStruct.comp
+            (HomologicalComplex.liftCycles (DifferentialGeometry.Topology.integralSingularChains ↑A) a n ⋯ hac)
+            (HomologicalComplex.homologyπ (DifferentialGeometry.Topology.integralSingularChains ↑A) (n + 1))))
+        { down := 1 }
+  DifferentialGeometry.Topology.integralAbsoluteToRelative_injective_of_subsingleton : ∀ {X : Type u}
+  [inst : TopologicalSpace X] (n : ℕ) (A : Set X),
+  Subsingleton ↑(DifferentialGeometry.Topology.integralSingularHomology n ↑A) →
+    Function.Injective ⇑(DifferentialGeometry.Topology.integralAbsoluteToRelative n A)
+=== DifferentialGeometry.Topology.Homology.Relative.Map ===
+  DifferentialGeometry.Homology.relativeInclusion_naturality : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y) (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeInclusion X s R)
+      (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map f) =
+    CategoryTheory.CategoryStruct.comp
+      (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map
+        (DifferentialGeometry.Homology.relativeSubspaceMap f hf))
+      (DifferentialGeometry.Homology.relativeInclusion Y t R)
+  DifferentialGeometry.Homology.relativeShortComplexMap : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (f : X ⟶ Y) →
+              Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t →
+                (DifferentialGeometry.Homology.relativeShortComplex X s R ⟶
+                  DifferentialGeometry.Homology.relativeShortComplex Y t R)
+  DifferentialGeometry.Homology.relativeHomologyMap.congr_simp : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (f f_1 : X ⟶ Y) (e_f : f = f_1)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) (n : ℕ),
+  DifferentialGeometry.Homology.relativeHomologyMap R f hf n =
+    DifferentialGeometry.Homology.relativeHomologyMap R f_1 ⋯ n
+  DifferentialGeometry.Homology.relativeConnecting_naturality_assoc : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  {k : Type u} [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) (n : ℕ) {Z : ModuleCat k}
+  (h : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj ↧↑t ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeConnecting X s R n)
+      (CategoryTheory.CategoryStruct.comp
+        (((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).map
+          (DifferentialGeometry.Homology.relativeSubspaceMap f hf))
+        h) =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeHomologyMap R f hf (n + 1))
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeConnecting Y t R n) h)
+  DifferentialGeometry.Homology.relativeChainMap : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (f : X ⟶ Y) →
+              Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t →
+                (DifferentialGeometry.Homology.relativeChainComplex X s R ⟶
+                  DifferentialGeometry.Homology.relativeChainComplex Y t R)
+  DifferentialGeometry.Homology.relativeChainMap_congr : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) {f g : X ⟶ Y} (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) s t),
+  f = g → DifferentialGeometry.Homology.relativeChainMap R f hf = DifferentialGeometry.Homology.relativeChainMap R g hg
+  DifferentialGeometry.Homology.relativeChainMap_id : ∀ {X : TopCat} {s : Set ↑X} {k : Type u} [inst : Ring k]
+  (R : ModuleCat k),
+  DifferentialGeometry.Homology.relativeChainMap R (CategoryTheory.CategoryStruct.id X) ⋯ =
+    CategoryTheory.CategoryStruct.id (DifferentialGeometry.Homology.relativeChainComplex X s R)
+  DifferentialGeometry.Homology.relativeEulerChar_eq_of_homeomorph : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  (k : Type u) [inst : Field k] (e : ↑X ≃ₜ ↑Y),
+  (∀ (x : ↑X), x ∈ s ↔ e x ∈ t) →
+    DifferentialGeometry.Homology.relativeEulerChar X s k = DifferentialGeometry.Homology.relativeEulerChar Y t k
+  DifferentialGeometry.Homology.relativeProjection_chainMap_assoc : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  {k : Type u} [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) {Z : ChainComplex (ModuleCat k) ℕ}
+  (h : DifferentialGeometry.Homology.relativeChainComplex Y t R ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeProjection X s R)
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeChainMap R f hf) h) =
+    CategoryTheory.CategoryStruct.comp (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map f)
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeProjection Y t R) h)
+  DifferentialGeometry.Homology.relativeSubspaceMap : {X Y : TopCat} →
+  {s : Set ↑X} → {t : Set ↑Y} → (f : X ⟶ Y) → Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t → (↧↑s ⟶ ↧↑t)
+  DifferentialGeometry.Homology.relativeHomologyIso_hom : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (e : ↑X ≃ₜ ↑Y) (he : ∀ (x : ↑X), x ∈ s ↔ e x ∈ t) (n : ℕ),
+  (DifferentialGeometry.Homology.relativeHomologyIso R e he n).hom =
+    DifferentialGeometry.Homology.relativeHomologyMap R (TopCat.ofHom { toFun := ⇑e, continuous_toFun := ⋯ }) ⋯ n
+  DifferentialGeometry.Homology.relativeHomologyMap_comp : ∀ {X Y Z : TopCat} {s : Set ↑X} {t : Set ↑Y} {v : Set ↑Z}
+  {k : Type u} [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) (g : Y ⟶ Z)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) t v) (n : ℕ),
+  DifferentialGeometry.Homology.relativeHomologyMap R (CategoryTheory.CategoryStruct.comp f g) ⋯ n =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeHomologyMap R f hf n)
+      (DifferentialGeometry.Homology.relativeHomologyMap R g hg n)
+  DifferentialGeometry.Homology.relativeChainMap.congr_simp : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (f f_1 : X ⟶ Y) (e_f : f = f_1)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t),
+  DifferentialGeometry.Homology.relativeChainMap R f hf = DifferentialGeometry.Homology.relativeChainMap R f_1 ⋯
+  DifferentialGeometry.Homology.relativeConnecting_naturality : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y) (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t)
+  (n : ℕ),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeConnecting X s R n)
+      (((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).map
+        (DifferentialGeometry.Homology.relativeSubspaceMap f hf)) =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeHomologyMap R f hf (n + 1))
+      (DifferentialGeometry.Homology.relativeConnecting Y t R n)
+  DifferentialGeometry.Homology.relativeHomologyMap : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (f : X ⟶ Y) →
+              Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t →
+                (n : ℕ) →
+                  DifferentialGeometry.Homology.relativeHomology X s R n ⟶
+                    DifferentialGeometry.Homology.relativeHomology Y t R n
+  DifferentialGeometry.Homology.relativeChainMap_comp : ∀ {X Y Z : TopCat} {s : Set ↑X} {t : Set ↑Y} {v : Set ↑Z}
+  {k : Type u} [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t) (g : Y ⟶ Z)
+  (hg : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom g)) t v),
+  DifferentialGeometry.Homology.relativeChainMap R (CategoryTheory.CategoryStruct.comp f g) ⋯ =
+    CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeChainMap R f hf)
+      (DifferentialGeometry.Homology.relativeChainMap R g hg)
+  DifferentialGeometry.Homology.relativeChainIso : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (e : ↑X ≃ₜ ↑Y) →
+              (∀ (x : ↑X), x ∈ s ↔ e x ∈ t) →
+                (DifferentialGeometry.Homology.relativeChainComplex X s R ≅
+                  DifferentialGeometry.Homology.relativeChainComplex Y t R)
+  DifferentialGeometry.Homology.relativeHomologyMap_id : ∀ {X : TopCat} {s : Set ↑X} {k : Type u} [inst : Ring k]
+  (R : ModuleCat k) (n : ℕ),
+  DifferentialGeometry.Homology.relativeHomologyMap R (CategoryTheory.CategoryStruct.id X) ⋯ n =
+    CategoryTheory.CategoryStruct.id (DifferentialGeometry.Homology.relativeHomology X s R n)
+  DifferentialGeometry.Homology.relativeProjection_chainMap : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y} {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) (f : X ⟶ Y) (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t),
+  CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.relativeProjection X s R)
+      (DifferentialGeometry.Homology.relativeChainMap R f hf) =
+    CategoryTheory.CategoryStruct.comp (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).map f)
+      (DifferentialGeometry.Homology.relativeProjection Y t R)
+  DifferentialGeometry.Homology.relativeSubspaceMap.congr_simp : ∀ {X Y : TopCat} {s : Set ↑X} {t : Set ↑Y}
+  (f f_1 : X ⟶ Y) (e_f : f = f_1) (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) s t),
+  DifferentialGeometry.Homology.relativeSubspaceMap f hf = DifferentialGeometry.Homology.relativeSubspaceMap f_1 ⋯
+  DifferentialGeometry.Homology.relativeHomologyIso : {X Y : TopCat} →
+  {s : Set ↑X} →
+    {t : Set ↑Y} →
+      {k : Type u} →
+        [inst : Ring k] →
+          (R : ModuleCat k) →
+            (e : ↑X ≃ₜ ↑Y) →
+              (∀ (x : ↑X), x ∈ s ↔ e x ∈ t) →
+                (n : ℕ) →
+                  DifferentialGeometry.Homology.relativeHomology X s R n ≅
+                    DifferentialGeometry.Homology.relativeHomology Y t R n
+=== DifferentialGeometry.Topology.Homology.Coproduct ===
+  DifferentialGeometry.Homology.singularChainSigmaCofanIsColimit : {ι : Type u} →
+  (X : ι → TopCat) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) → CategoryTheory.Limits.IsColimit (DifferentialGeometry.Homology.singularChainSigmaCofan X R)
+  DifferentialGeometry.Homology.singularHomologySigmaCofanIsColimit : {ι : Type u} →
+  (X : ι → TopCat) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          [Finite ι] →
+            (n : ℕ) → CategoryTheory.Limits.IsColimit (DifferentialGeometry.Homology.singularHomologySigmaCofan X R n)
+  DifferentialGeometry.Homology.singularHomologySigmaIso_ι_hom_assoc : ∀ {ι : Type u} (X : ι → TopCat) {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ) (i : ι) {Z : ModuleCat k}
+  (h : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj ↧((i : ι) × ↑(X i)) ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι
+        (fun i => ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj (X i)) i)
+      (CategoryTheory.CategoryStruct.comp (DifferentialGeometry.Homology.singularHomologySigmaIso X R n).hom h) =
+    CategoryTheory.CategoryStruct.comp
+      (((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).map (TopCat.sigmaι X i)) h
+  DifferentialGeometry.Homology.singularHomologySigmaCofan : {ι : Type u} →
+  (X : ι → TopCat) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          (n : ℕ) →
+            CategoryTheory.Limits.Cofan fun i =>
+              ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj (X i)
+  DifferentialGeometry.Homology.singularHomologySigmaIso_ι_hom : ∀ {ι : Type u} (X : ι → TopCat) {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ) (i : ι),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι
+        (fun i => ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj (X i)) i)
+      (DifferentialGeometry.Homology.singularHomologySigmaIso X R n).hom =
+    ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).map (TopCat.sigmaι X i)
+  DifferentialGeometry.Homology.singularHomologySigmaIso : {ι : Type u} →
+  (X : ι → TopCat) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          [Finite ι] →
+            (n : ℕ) →
+              (∐ fun i => ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj (X i)) ≅
+                ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) n).obj R).obj ↧((i : ι) × ↑(X i))
+  DifferentialGeometry.Homology.singularChainSigmaCofan : {ι : Type u} →
+  (X : ι → TopCat) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          CategoryTheory.Limits.Cofan fun i =>
+            ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj R).obj (X i)
+  DifferentialGeometry.Homology.singularHomologySigmaIso.congr_simp : ∀ {ι : Type u} (X : ι → TopCat) {k : Type u}
+  [inst : Ring k] (R : ModuleCat k) [inst_1 : Finite ι] (n : ℕ),
+  DifferentialGeometry.Homology.singularHomologySigmaIso X R n =
+    DifferentialGeometry.Homology.singularHomologySigmaIso X R n
+
+exit=0 killed=None peak_rss_kb=2880592 secs=53 run=010-InspectHomology2

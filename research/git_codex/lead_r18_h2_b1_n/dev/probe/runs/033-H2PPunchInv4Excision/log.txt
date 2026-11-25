@@ -1,0 +1,221 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:61:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?a ?b
+in the target expression
+  ‖pushE5 (t, y) - B.y0‖ ≤ B.radius ∧ ¬‖pushE5 (t, y) - B.y0‖ ≤ B.radius / 2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+t : ↑unitInterval
+y : E5
+hgt : B.radius / 2 < ‖y - B.y0‖
+hle : ‖y - B.y0‖ ≤ B.radius
+hn : ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+⊢ ‖pushE5 (t, y) - B.y0‖ ≤ B.radius ∧ ¬‖pushE5 (t, y) - B.y0‖ ≤ B.radius / 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:72:34: error: Application type mismatch: The argument
+  ContinuousOn.smul ?m.686 (ContinuousOn.sub continuousOn_snd continuousOn_const)
+has type
+  ContinuousOn (?m.683 • (Prod.snd - fun x => ?m.706)) ?m.705
+but is expected to have type
+  ContinuousOn (fun p => (1 - ↑p.1 + ↑p.1 * (B.radius / ‖p.2 - B.y0‖)) • (p.2 - B.y0))
+    (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+in the application
+  ContinuousOn.add continuousOn_const (ContinuousOn.smul ?m.686 (ContinuousOn.sub continuousOn_snd continuousOn_const))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:79:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (↑p.2 ∈ B.openBall)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:89:23: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) := fun p => sorry
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+p : ↑unitInterval × ↑(S \ B.halfBall)
+⊢ sorry ∈ S \ B.halfBall
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:124:25: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) := fun p => sorry
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+hH_mem : ∀ (p : ↑unitInterval × ↑(S \ B.halfBall)), Hval p ∈ S \ B.halfBall
+C₁ : Set (↑unitInterval × ↑(S \ B.halfBall)) := (fun p => ↑p.2) ⁻¹' B.ball
+C₂ : Set (↑unitInterval × ↑(S \ B.halfBall)) := ((fun p => ↑p.2) ⁻¹' B.openBall)ᶜ
+hC₁ : IsClosed[instTopologicalSpaceProd] C₁
+hC₂ : IsClosed[instTopologicalSpaceProd] C₂
+hcov : C₁ ∪ C₂ = univ
+htoE5 : ContinuousOn (fun p => (p.1, B.toE5 ↑p.2)) C₁
+hmaps :
+  MapsTo (fun p => (p.1, B.toE5 ↑p.2)) C₁
+    (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+hcomp : ContinuousOn (fun p => B.toW (pushE5 (p.1, B.toE5 ↑p.2))) C₁
+p : ↑unitInterval × ↑(S \ B.halfBall)
+hp : p ∈ C₁
+⊢ sorry = B.toW (pushE5 (p.1, B.toE5 ↑p.2))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:134:108: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:138:23: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) := fun p => sorry
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+hH_mem : ∀ (p : ↑unitInterval × ↑(S \ B.halfBall)), Hval p ∈ S \ B.halfBall
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hval
+x : ↑(S \ B.halfBall)
+⊢ sorry ∈ S \ B.openBall
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:42:66: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+S : Set ↑(W U)
+hB : B.ball ⊆ S
+hsub : S \ B.openBall ⊆ S \ B.halfBall
+pushE5 : ↑unitInterval × E5 → E5 :=
+  fun p =>
+    let y := p.2;
+    let t := ↑p.1;
+    let d := ‖y - B.y0‖;
+    B.y0 + (1 - t + t * (B.radius / d)) • (y - B.y0)
+hpush_norm :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → ‖pushE5 (t, y) - B.y0‖ = (1 - ↑t) * ‖y - B.y0‖ + ↑t * B.radius
+hpush_mem :
+  ∀ (t : ↑unitInterval) (y : E5),
+    B.radius / 2 < ‖y - B.y0‖ →
+      ‖y - B.y0‖ ≤ B.radius →
+        pushE5 (t, y) ∈ Metric.closedBall B.y0 B.radius ∧ pushE5 (t, y) ∉ Metric.closedBall B.y0 (B.radius / 2)
+hpush_one : ∀ (y : E5), B.radius / 2 < ‖y - B.y0‖ → ‖y - B.y0‖ ≤ B.radius → pushE5 (1, y) ∈ Metric.sphere B.y0 B.radius
+hpush_zero : ∀ (y : E5), pushE5 (0, y) = y
+hpush_sp : ∀ (t : ↑unitInterval) (y : E5), ‖y - B.y0‖ = B.radius → pushE5 (t, y) = y
+hpush_cont : ContinuousOn pushE5 (univ ×ˢ (Metric.closedBall B.y0 B.radius \ Metric.closedBall B.y0 (B.radius / 2)))
+Hval : ↑unitInterval × ↑(S \ B.halfBall) → ↑(W U) := fun p => sorry
+hann :
+  ∀ (x : ↑(S \ B.halfBall)),
+    ↑x ∈ B.ball → B.radius / 2 < ‖B.toE5 ↑x - B.y0‖ ∧ ‖B.toE5 ↑x - B.y0‖ ≤ B.radius ∧ ↑x ∈ B.chart.source
+hH_mem : ∀ (p : ↑unitInterval × ↑(S \ B.halfBall)), Hval p ∈ S \ B.halfBall
+hH_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] Hval
+hret_mem : ∀ (x : ↑(S \ B.halfBall)), Hval (1, x) ∈ S \ B.openBall
+toFun : C(↑(S \ B.openBall), ↑(S \ B.halfBall)) := { toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ }
+⊢ isHomotopyEquivInclusion (S \ B.openBall) (S \ B.halfBall)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:192:30: warning: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:194:30: warning: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv4Excision.lean:225:54: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵d̵i̵f̵f̵S̲e̲t̲.̲m̲e̲m̲_̲s̲d̲i̲f̲f̲
+
+exit=1 killed=None peak_rss_kb=4871072 secs=52 run=033-H2PPunchInv4Excision

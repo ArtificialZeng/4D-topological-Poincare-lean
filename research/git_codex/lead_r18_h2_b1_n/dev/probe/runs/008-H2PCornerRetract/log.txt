@@ -1,0 +1,198 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:85:29: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:85:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑q ∈ C₁) ?m.756 ?m.757
+in the target expression
+  ⟨↑(φ ((↑q).1, ⟨↑↑(↑q).2, ⋯⟩)), ⋯⟩ = if h : ↑↑(↑q).2 ∈ B.side then ⟨↑(φ ((↑q).1, ⟨↑↑(↑q).2, h⟩)), ⋯⟩ else ↑(↑q).2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+Z B : RelTriad U
+F : Set ↑(W U)
+hF : F ⊆ Z.carrier
+hF_closed : IsClosed[instTopologicalSpaceSubtype] F
+hB : B.side ⊆ Z.carrier
+t₀ : ↑unitInterval
+hmatch : ∀ (x : ↑B.side), ↑x ∈ F ↔ (B.side_chart x).2 = t₀
+D : Set ↑Z.carrier := {x | ↑x ∈ F ∪ B.side}
+φ : ↑unitInterval × ↑B.side → ↑B.side :=
+  fun p => B.side_chart.symm ((B.side_chart p.2).1, slideUnit t₀ p.1 (B.side_chart p.2).2)
+hφ_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] φ
+Hfun : ↑unitInterval × ↑D → ↑Z.carrier := fun p => if h : ↑↑p.2 ∈ B.side then ⟨↑(φ (p.1, ⟨↑↑p.2, h⟩)), ⋯⟩ else ↑p.2
+hH_on_face : ∀ (p : ↑unitInterval × ↑D), ↑↑p.2 ∈ F → Hfun p = ↑p.2
+C₁ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ B.side}
+C₂ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ F}
+hval : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun p => ↑↑p.2
+hC₁ : IsClosed[instTopologicalSpaceProd] C₁
+hC₂ : IsClosed[instTopologicalSpaceProd] C₂
+hcov : C₁ ∪ C₂ = univ
+hcont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun q => ⟨↑(φ ((↑q).1, ⟨↑↑(↑q).2, ⋯⟩)), ⋯⟩
+q : ↑C₁
+⊢ ⟨↑(φ ((↑q).1, ⟨↑↑(↑q).2, ⋯⟩)), ⋯⟩ = if h : ↑↑(↑q).2 ∈ B.side then ⟨↑(φ ((↑q).1, ⟨↑↑(↑q).2, h⟩)), ⋯⟩ else ↑(↑q).2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    hB
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:104:58: error: Application type mismatch: The argument
+  hH_on_face (0, ⟨(inc F Z.carrier ?m.1004) x, Or.inl x.property⟩) x.property
+has type
+  Hfun (0, ⟨(inc F Z.carrier ?m.1004) x, ⋯⟩) = ↑(0, ⟨(inc F Z.carrier ?m.1004) x, ⋯⟩).2
+but is expected to have type
+  { toFun := fun x => ⟨↑(Hfun (0, x)), ⋯⟩, continuous_toFun := ⋯ } ⟨(inc F Z.carrier hF) x, ⋯⟩ = x
+in the application
+  congrArg Subtype.val (hH_on_face (0, ⟨(inc F Z.carrier ?m.1004) x, Or.inl x.property⟩) x.property)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:130:31: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:130:15: error: Tactic `rcases` failed: `x✝ : ?m.173` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:140:31: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:140:15: error: Tactic `rcases` failed: `x✝ : ?m.283` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:174:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(R.deform.toFun (1, ?m.805))
+in the target expression
+  e ↑(R.deform (1, ⟨eC.symm ↑y, ⋯⟩)) = ↑↑y
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A B : RelTriad U
+e : ↑(W U) ≃ₜ ↑(W U)
+hC : B.carrier = ⇑e '' A.carrier
+FA FB : Set ↑(W U)
+hFA : FA ⊆ A.carrier
+hFB : FB ⊆ B.carrier
+hF : FB = ⇑e '' FA
+R : CornerRetractionR2 A FA hFA
+eC : ↑A.carrier ≃ₜ ↑B.carrier :=
+  { toFun := fun x => ⟨e ↑x, ⋯⟩, invFun := fun y => ⟨e.symm ↑y, ⋯⟩, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+eF : ↑FA ≃ₜ ↑FB :=
+  { toFun := fun x => ⟨e ↑x, ⋯⟩, invFun := fun y => ⟨e.symm ↑y, ⋯⟩, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+D : Set ↑B.carrier := ⇑eC.symm ⁻¹' R.region
+y : ↑D
+⊢ e ↑(R.deform (1, ⟨eC.symm ↑y, ⋯⟩)) = ↑↑y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:222:31: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:222:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑q ∈ C₁) ?m.671 ?m.672
+in the target expression
+  ⟨↑(R.deform ((↑q).1, ⟨⟨↑↑(↑q).2, ⋯⟩, ⋯⟩)), ⋯⟩ =
+    if hx : ↑↑(↑q).2 ∈ A.carrier then ⟨↑(R.deform ((↑q).1, ⟨⟨↑↑(↑q).2, hx⟩, ⋯⟩)), ⋯⟩ else ↑(↑q).2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+FA FB : Set ↑(W U)
+hFA : FA ⊆ A.carrier
+hFB : FB ⊆ B.carrier
+R : CornerRetractionR2 A FA hFA
+Z : RelTriad U := disjointTriadUnion A B hd
+D : Set ↑Z.carrier := {x | (∃ (hx : ↑x ∈ A.carrier), ⟨↑x, hx⟩ ∈ R.region) ∨ ↑x ∈ FB}
+hret_mem : ∀ (x : ↑D), (if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x) ∈ FA ∪ FB
+retFun : ↑D → ↑(FA ∪ FB) := fun x => ⟨if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x, ⋯⟩
+defFun : ↑unitInterval × ↑D → ↑Z.carrier :=
+  fun p => if hx : ↑↑p.2 ∈ A.carrier then ⟨↑(R.deform (p.1, ⟨⟨↑↑p.2, hx⟩, ⋯⟩)), ⋯⟩ else ↑p.2
+C₁ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ A.carrier}
+C₂ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ B.carrier}
+hval : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun p => ↑↑p.2
+hC₁ : IsClosed[instTopologicalSpaceProd] C₁
+hC₂ : IsClosed[instTopologicalSpaceProd] C₂
+hcov : C₁ ∪ C₂ = univ
+hcont :
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun q =>
+    ⟨↑(R.deform ((↑q).1, ⟨⟨↑↑(↑q).2, ⋯⟩, ⋯⟩)), ⋯⟩
+q : ↑C₁
+⊢ ⟨↑(R.deform ((↑q).1, ⟨⟨↑↑(↑q).2, ⋯⟩, ⋯⟩)), ⋯⟩ =
+    if hx : ↑↑(↑q).2 ∈ A.carrier then ⟨↑(R.deform ((↑q).1, ⟨⟨↑↑(↑q).2, hx⟩, ⋯⟩)), ⋯⟩ else ↑(↑q).2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    hFB
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:225:33: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:224:82: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+FA FB : Set ↑(W U)
+hFA : FA ⊆ A.carrier
+hFB : FB ⊆ B.carrier
+R : CornerRetractionR2 A FA hFA
+Z : RelTriad U := disjointTriadUnion A B hd
+D : Set ↑Z.carrier := {x | (∃ (hx : ↑x ∈ A.carrier), ⟨↑x, hx⟩ ∈ R.region) ∨ ↑x ∈ FB}
+hret_mem : ∀ (x : ↑D), (if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x) ∈ FA ∪ FB
+retFun : ↑D → ↑(FA ∪ FB) := fun x => ⟨if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x, ⋯⟩
+defFun : ↑unitInterval × ↑D → ↑Z.carrier :=
+  fun p => if hx : ↑↑p.2 ∈ A.carrier then ⟨↑(R.deform (p.1, ⟨⟨↑↑p.2, hx⟩, ⋯⟩)), ⋯⟩ else ↑p.2
+C₁ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ A.carrier}
+C₂ : Set (↑unitInterval × ↑D) := {p | ↑↑p.2 ∈ B.carrier}
+hval : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun p => ↑↑p.2
+hC₁ : IsClosed[instTopologicalSpaceProd] C₁
+hC₂ : IsClosed[instTopologicalSpaceProd] C₂
+hcov : C₁ ∪ C₂ = univ
+hc₁ : ContinuousOn defFun C₁
+p : ↑unitInterval × { x // x ∈ D }
+hp : p ∈ C₂
+⊢ ↑p.2 = (Subtype.val ∘ Prod.snd) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:248:8: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+A B : RelTriad U
+hd : Disjoint A.carrier B.carrier
+FA FB : Set ↑(W U)
+hFA : FA ⊆ A.carrier
+hFB : FB ⊆ B.carrier
+R : CornerRetractionR2 A FA hFA
+Z : RelTriad U := disjointTriadUnion A B hd
+D : Set ↑Z.carrier := {x | (∃ (hx : ↑x ∈ A.carrier), ⟨↑x, hx⟩ ∈ R.region) ∨ ↑x ∈ FB}
+hret_mem : ∀ (x : ↑D), (if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x) ∈ FA ∪ FB
+retFun : ↑D → ↑(FA ∪ FB) := fun x => ⟨if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x, ⋯⟩
+defFun : ↑unitInterval × ↑D → ↑Z.carrier :=
+  fun p => if hx : ↑↑p.2 ∈ A.carrier then ⟨↑(R.deform (p.1, ⟨⟨↑↑p.2, hx⟩, ⋯⟩)), ⋯⟩ else ↑p.2
+hdef_cont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] defFun
+hret_eq : ∀ (x : ↑D), ↑(retFun x) = ↑(defFun (0, x))
+hret_cont : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] retFun
+x : ↑(FA ∪ FB)
+⊢ ↑({ toFun := fun x => ⟨if hx : ↑↑x ∈ A.carrier then ↑(R.retract ⟨⟨↑↑x, hx⟩, ⋯⟩) else ↑↑x, ⋯⟩,
+          continuous_toFun := hret_cont }
+        ⟨(inc (FA ∪ FB) (disjointTriadUnion A B hd).carrier ⋯) x, ⋯⟩) =
+    ↑x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PCornerRetract.lean:260:41: error: Application type mismatch: The argument
+  R.deform.map_one_left ?m.969
+has type
+  R.deform.toFun (1, ?m.969) = { toFun := Subtype.val, continuous_toFun := ⋯ } ?m.969
+but is expected to have type
+  ⟨↑(R.deform (1, ⟨⟨↑↑x, hx⟩, ⋯⟩)), ⋯⟩ = { toFun := Subtype.val, continuous_toFun := ⋯ } x
+in the application
+  congrArg Subtype.val (R.deform.map_one_left ?m.969)
+
+exit=1 killed=None peak_rss_kb=4879312 secs=113 run=008-H2PCornerRetract

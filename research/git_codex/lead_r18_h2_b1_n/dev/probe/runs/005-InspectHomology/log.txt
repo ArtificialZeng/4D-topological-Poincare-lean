@@ -1,0 +1,323 @@
+=== DifferentialGeometry.Topology.Homology.Relative.Excision ===
+  DifferentialGeometry.Homology.relativeExcisionIso_hom : ∀ (X : TopCat) (s t : Set ↑X) {k : Type u} [inst : Ring k]
+  (R : ModuleCat k) (hs : IsOpen s) (ht : IsOpen t) (hcover : s ∪ t = Set.univ) (n : ℕ),
+  (DifferentialGeometry.Homology.relativeExcisionIso X s t R hs ht hcover n).hom =
+    DifferentialGeometry.Homology.relativeHomologyMap R (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ }) ⋯
+      n
+  DifferentialGeometry.Homology.quasiIso_relativeChainMap_of_openCover : ∀ (X : TopCat) (s t : Set ↑X) {k : Type u}
+  [inst : Ring k] (R : ModuleCat k),
+  IsOpen s →
+    IsOpen t →
+      s ∪ t = Set.univ →
+        QuasiIso
+          (DifferentialGeometry.Homology.relativeChainMap R
+            (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ }) ⋯)
+  DifferentialGeometry.Homology.relativeExcisionIso : (X : TopCat) →
+  (s t : Set ↑X) →
+    {k : Type u} →
+      [inst : Ring k] →
+        (R : ModuleCat k) →
+          IsOpen s →
+            IsOpen t →
+              s ∪ t = Set.univ →
+                (n : ℕ) →
+                  DifferentialGeometry.Homology.relativeHomology ↧↑s {x | ↑x ∈ t} R n ≅
+                    DifferentialGeometry.Homology.relativeHomology X t R n
+=== DifferentialGeometry.Topology.Homology.Relative.DisjointExcision ===
+  DifferentialGeometry.Homology.disjointRelativeHomologyIso.congr_simp : ∀ (X : TopCat) {ι : Type u} (U : ι → Set ↑X)
+  (t : Set ↑X) {k : Type u} [inst : Ring k] (R : ModuleCat k) (hU : ∀ (i : ι), IsOpen (U i))
+  (hd : Pairwise (Function.onFun Disjoint U)) (ht : IsOpen t) (hcover : (⋃ i, U i) ∪ t = Set.univ) [inst_1 : Finite ι]
+  (n : ℕ),
+  DifferentialGeometry.Homology.disjointRelativeHomologyIso X U t R hU hd ht hcover n =
+    DifferentialGeometry.Homology.disjointRelativeHomologyIso X U t R hU hd ht hcover n
+  DifferentialGeometry.Homology.disjointRelativeHomologyIso_ι_hom : ∀ (X : TopCat) {ι : Type u} (U : ι → Set ↑X)
+  (t : Set ↑X) {k : Type u} [inst : Ring k] (R : ModuleCat k) (hU : ∀ (i : ι), IsOpen (U i))
+  (hd : Pairwise (Function.onFun Disjoint U)) (ht : IsOpen t) (hcover : (⋃ i, U i) ∪ t = Set.univ) [inst_1 : Finite ι]
+  (n : ℕ) (i : ι),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι (fun i => DifferentialGeometry.Homology.relativeHomology ↧↑(U i) {y | ↑y ∈ t} R n)
+        i)
+      (DifferentialGeometry.Homology.disjointRelativeHomologyIso X U t R hU hd ht hcover n).hom =
+    DifferentialGeometry.Homology.relativeHomologyMap R (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ }) ⋯
+      n
+  DifferentialGeometry.Homology.disjointRelativeHomologyIso_ι_hom_assoc : ∀ (X : TopCat) {ι : Type u} (U : ι → Set ↑X)
+  (t : Set ↑X) {k : Type u} [inst : Ring k] (R : ModuleCat k) (hU : ∀ (i : ι), IsOpen (U i))
+  (hd : Pairwise (Function.onFun Disjoint U)) (ht : IsOpen t) (hcover : (⋃ i, U i) ∪ t = Set.univ) [inst_1 : Finite ι]
+  (n : ℕ) (i : ι) {Z : ModuleCat k} (h : DifferentialGeometry.Homology.relativeHomology X t R n ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Limits.Sigma.ι (fun i => DifferentialGeometry.Homology.relativeHomology ↧↑(U i) {y | ↑y ∈ t} R n)
+        i)
+      (CategoryTheory.CategoryStruct.comp
+        (DifferentialGeometry.Homology.disjointRelativeHomologyIso X U t R hU hd ht hcover n).hom h) =
+    CategoryTheory.CategoryStruct.comp
+      (DifferentialGeometry.Homology.relativeHomologyMap R
+        (TopCat.ofHom { toFun := Subtype.val, continuous_toFun := ⋯ }) ⋯ n)
+      h
+  DifferentialGeometry.Homology.disjointRelativeHomologyIso : (X : TopCat) →
+  {ι : Type u} →
+    (U : ι → Set ↑X) →
+      (t : Set ↑X) →
+        {k : Type u} →
+          [inst : Ring k] →
+            (R : ModuleCat k) →
+              (∀ (i : ι), IsOpen (U i)) →
+                Pairwise (Function.onFun Disjoint U) →
+                  IsOpen t →
+                    (⋃ i, U i) ∪ t = Set.univ →
+                      [Finite ι] →
+                        (n : ℕ) →
+                          (∐ fun i => DifferentialGeometry.Homology.relativeHomology ↧↑(U i) {y | ↑y ∈ t} R n) ≅
+                            DifferentialGeometry.Homology.relativeHomology X t R n
+  DifferentialGeometry.Homology.quasiIso_disjointRelativeChainMap : ∀ (X : TopCat) {ι : Type u} (U : ι → Set ↑X)
+  (t : Set ↑X) {k : Type u} [inst : Ring k] (R : ModuleCat k),
+  (∀ (i : ι), IsOpen (U i)) →
+    Pairwise (Function.onFun Disjoint U) →
+      IsOpen t → (⋃ i, U i) ∪ t = Set.univ → QuasiIso (DifferentialGeometry.Homology.disjointRelativeChainMap X U t R)
+  DifferentialGeometry.Homology.disjointRelativeChainMap : (X : TopCat) →
+  {ι : Type u} →
+    (U : ι → Set ↑X) →
+      (t : Set ↑X) →
+        {k : Type u} →
+          [inst : Ring k] →
+            (R : ModuleCat k) →
+              DifferentialGeometry.Homology.relativeChainComplex ↧((i : ι) × ↑(U i)) {q | ↑q.snd ∈ t} R ⟶
+                DifferentialGeometry.Homology.relativeChainComplex X t R
+=== DifferentialGeometry.Topology.Homology.Relative.PairVanishing ===
+  DifferentialGeometry.Topology.isHomotopyEquivInclusion.relHomologyVanishes : ∀ {X : Type u}
+  [inst : TopologicalSpace X] {A B : Set X},
+  DifferentialGeometry.Topology.isHomotopyEquivInclusion A B →
+    DifferentialGeometry.Topology.relHomologyVanishes (↑B) (Subtype.val ⁻¹' A)
+  DifferentialGeometry.Topology.relHomologyVanishes : (X : Type u) → [TopologicalSpace X] → Set X → Prop
+  DifferentialGeometry.Topology.homeomorphPreimageVal : {X : Type u} →
+  [inst : TopologicalSpace X] → {A B : Set X} → A ⊆ B → ↑(Subtype.val ⁻¹' A) ≃ₜ ↑A
+  DifferentialGeometry.Topology.relHomologyVanishes.congr : ∀ {X : Type u} [inst : TopologicalSpace X]
+  {B B' A A' : Set X},
+  B = B' →
+    A = A' →
+      DifferentialGeometry.Topology.relHomologyVanishes (↑B) (Subtype.val ⁻¹' A) →
+        DifferentialGeometry.Topology.relHomologyVanishes (↑B') (Subtype.val ⁻¹' A')
+=== DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance ===
+  DifferentialGeometry.Topology.SingularPair.isIso_singularHomologyMap_inclOfLE : ∀ (R : ModuleCat ℤ) {X : Type u}
+  [inst : TopologicalSpace X] {B B' : Set X} (hBB' : B ⊆ B'),
+  DifferentialGeometry.Topology.isHomotopyEquivInclusion B B' →
+    ∀ (n : ℕ),
+      CategoryTheory.IsIso
+        (DifferentialGeometry.Topology.SingularPair.singularHomologyMap R
+          (DifferentialGeometry.Topology.SingularPair.inclOfLE hBB') n)
+  DifferentialGeometry.Topology.SingularPair.relHomologyVanishes_of_isIso_inclMap : ∀ {X : Type u}
+  [inst : TopologicalSpace X] {A B : Set X},
+  (∀ (k : ℕ),
+      CategoryTheory.IsIso
+        (DifferentialGeometry.Topology.SingularPair.inclMap
+          DifferentialGeometry.Topology.SingularPair.integerCoefficients (↧↑B) (Subtype.val ⁻¹' A) k)) →
+    DifferentialGeometry.Topology.relHomologyVanishes (↑B) (Subtype.val ⁻¹' A)
+  DifferentialGeometry.Topology.SingularPair.isIso_relativeHomologyMap_of_isIso_singularHomologyMap : ∀
+  (R : ModuleCat ℤ) {X Y : TopCat} {A : Set ↑X} {B : Set ↑Y} (f : X ⟶ Y)
+  (hf : Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom f)) A B),
+  (∀ (n : ℕ),
+      CategoryTheory.IsIso
+        (DifferentialGeometry.Topology.SingularPair.singularHomologyMap R
+          (DifferentialGeometry.Topology.SingularPair.restr f hf) n)) →
+    (∀ (n : ℕ), CategoryTheory.IsIso (DifferentialGeometry.Topology.SingularPair.singularHomologyMap R f n)) →
+      ∀ (k : ℕ), CategoryTheory.IsIso (DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R f hf k)
+  DifferentialGeometry.Topology.SingularPair.mapsTo_inclOfLE_preimage : ∀ {X : Type u} [inst : TopologicalSpace X]
+  {A A' B B' : Set X} (hBB' : B ⊆ B'),
+  A ⊆ A' →
+    Set.MapsTo (⇑(CategoryTheory.ConcreteCategory.hom (DifferentialGeometry.Topology.SingularPair.inclOfLE hBB')))
+      (Subtype.val ⁻¹' A) (Subtype.val ⁻¹' A')
+  DifferentialGeometry.Topology.SingularPair.relativeHomologyIsoOfHomotopyEquivInclusion : (R : ModuleCat ℤ) →
+  {X : Type u} →
+    [inst : TopologicalSpace X] →
+      {A A' B B' : Set X} →
+        A ⊆ B →
+          A' ⊆ B' →
+            B ⊆ B' →
+              A ⊆ A' →
+                DifferentialGeometry.Topology.isHomotopyEquivInclusion B B' →
+                  DifferentialGeometry.Topology.isHomotopyEquivInclusion A A' →
+                    (k : ℕ) →
+                      DifferentialGeometry.Topology.SingularPair.relativeHomology R (↧↑B) (Subtype.val ⁻¹' A) k ≅
+                        DifferentialGeometry.Topology.SingularPair.relativeHomology R (↧↑B') (Subtype.val ⁻¹' A') k
+  DifferentialGeometry.Topology.SingularPair.isIso_relativeHomologyMap_inclOfLE_of_homotopyEquiv : ∀ (R : ModuleCat ℤ)
+  {X : Type u} [inst : TopologicalSpace X] {A A' B B' : Set X},
+  A ⊆ B →
+    A' ⊆ B' →
+      ∀ (hBB' : B ⊆ B') (hAA' : A ⊆ A'),
+        DifferentialGeometry.Topology.isHomotopyEquivInclusion B B' →
+          DifferentialGeometry.Topology.isHomotopyEquivInclusion A A' →
+            ∀ (k : ℕ),
+              CategoryTheory.IsIso
+                (DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+                  (DifferentialGeometry.Topology.SingularPair.inclOfLE hBB') ⋯ k)
+  DifferentialGeometry.Topology.SingularPair.relativeHomologyIsoOfHomotopyEquivInclusion_hom : ∀ (R : ModuleCat ℤ)
+  {X : Type u} [inst : TopologicalSpace X] {A A' B B' : Set X} (hAB : A ⊆ B) (hA'B' : A' ⊆ B') (hBB' : B ⊆ B')
+  (hAA' : A ⊆ A') (hB : DifferentialGeometry.Topology.isHomotopyEquivInclusion B B')
+  (hA : DifferentialGeometry.Topology.isHomotopyEquivInclusion A A') (k : ℕ),
+  (DifferentialGeometry.Topology.SingularPair.relativeHomologyIsoOfHomotopyEquivInclusion R hAB hA'B' hBB' hAA' hB hA
+        k).hom =
+    DifferentialGeometry.Topology.SingularPair.relativeHomologyMap R
+      (DifferentialGeometry.Topology.SingularPair.inclOfLE hBB') ⋯ k
+  DifferentialGeometry.Topology.SingularPair.isIso_singularHomologyMap_restr_inclOfLE : ∀ (R : ModuleCat ℤ) {X : Type u}
+  [inst : TopologicalSpace X] {A A' B B' : Set X},
+  A ⊆ B →
+    A' ⊆ B' →
+      ∀ (hBB' : B ⊆ B') (hAA' : A ⊆ A'),
+        DifferentialGeometry.Topology.isHomotopyEquivInclusion A A' →
+          ∀ (n : ℕ),
+            CategoryTheory.IsIso
+              (DifferentialGeometry.Topology.SingularPair.singularHomologyMap R
+                (DifferentialGeometry.Topology.SingularPair.restr
+                  (DifferentialGeometry.Topology.SingularPair.inclOfLE hBB') ⋯)
+                n)
+=== DifferentialGeometry.Topology.Homology.Punctures.DiskExcision ===
+  DifferentialGeometry.Topology.SingularPair.preimage_val_range_sdiff_halfDisk : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  Subtype.val ⁻¹' (Set.range e₀ \ e₀ '' DifferentialGeometry.Topology.halfDisk n) = Subtype.val ⁻¹' Set.range e₀
+  DifferentialGeometry.Topology.SingularPair.closure_preimage_val_halfDisk_subset : ∀ {n : ℕ} {M : Type u}
+  [inst : TopologicalSpace M] [T2Space M] [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  DifferentialGeometry.Topology.isChartDisk e₀ →
+    closure (Subtype.val ⁻¹' e₀ '' DifferentialGeometry.Topology.halfDisk n) ⊆ interior (Subtype.val ⁻¹' Set.range e₀)
+  DifferentialGeometry.Topology.SingularPair.compl_union_subset_compl_halfDisk_union : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  (e₀ '' DifferentialGeometry.Topology.diskInterior n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ ⊆
+    (e₀ '' DifferentialGeometry.Topology.halfDisk n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.relativeHomologyTwoDiskComplementIso : (R : ModuleCat ℤ) →
+  {n : ℕ} →
+    {M : Type u} →
+      [inst : TopologicalSpace M] →
+        [T2Space M] →
+          [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] →
+            {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M} →
+              DifferentialGeometry.Topology.isChartDisk e₀ →
+                Disjoint (Set.range e₀) (Set.range e₁) →
+                  (k : ℕ) →
+                    DifferentialGeometry.Topology.SingularPair.relativeHomology R
+                        (↧↑(e₀ '' DifferentialGeometry.Topology.diskInterior n ∪
+                                e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ)
+                        (Subtype.val ⁻¹' e₀ '' DifferentialGeometry.Topology.diskSphere n) k ≅
+                      DifferentialGeometry.Topology.SingularPair.relativeHomology R
+                        (↧↑(e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ) (Subtype.val ⁻¹' Set.range e₀) k
+  DifferentialGeometry.Topology.SingularPair.image_diskSphere_subset_range_sdiff_halfDisk : ∀ {n : ℕ} {M : Type u}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  {e₀ : DifferentialGeometry.Topology.Disk n → M},
+  DifferentialGeometry.Topology.isChartDisk e₀ →
+    e₀ '' DifferentialGeometry.Topology.diskSphere n ⊆ Set.range e₀ \ e₀ '' DifferentialGeometry.Topology.halfDisk n
+  DifferentialGeometry.Topology.SingularPair.image_diskSphere_subset_compl_union : ∀ {n : ℕ} {M : Type u}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  DifferentialGeometry.Topology.isChartDisk e₀ →
+    Disjoint (Set.range e₀) (Set.range e₁) →
+      e₀ '' DifferentialGeometry.Topology.diskSphere n ⊆
+        (e₀ '' DifferentialGeometry.Topology.diskInterior n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.range_sdiff_halfDisk_subset_compl_union : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  Disjoint (Set.range e₀) (Set.range e₁) →
+    Set.range e₀ \ e₀ '' DifferentialGeometry.Topology.halfDisk n ⊆
+      (e₀ '' DifferentialGeometry.Topology.halfDisk n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.compl_halfDisk_union_subset_compl : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  (e₀ '' DifferentialGeometry.Topology.halfDisk n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ ⊆
+    (e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.compl_preimage_val_halfDisk_eq : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  (Subtype.val ⁻¹' e₀ '' DifferentialGeometry.Topology.halfDisk n)ᶜ =
+    Subtype.val ⁻¹'
+      (e₀ '' DifferentialGeometry.Topology.halfDisk n ∪ e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+=== DifferentialGeometry.Topology.Homology.Punctures.DiskComplement ===
+  DifferentialGeometry.Topology.SingularPair.relHomologyVanishes_compl_chartDisks : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M} [inst : TopologicalSpace M] [T2Space M]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [CompactSpace M],
+  2 ≤ n →
+    ∀ (e : ContinuousMap.HomotopyEquiv M ↑(DifferentialGeometry.Topology.SingularPair.unitSphere n)),
+      DifferentialGeometry.Topology.isChartDisk e₀ →
+        DifferentialGeometry.Topology.isChartDisk e₁ →
+          Disjoint (Set.range e₀) (Set.range e₁) →
+            DifferentialGeometry.Topology.relHomologyVanishes
+              (↑(e₀ '' DifferentialGeometry.Topology.diskInterior n ∪
+                    e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ)
+              (Subtype.val ⁻¹' e₀ '' DifferentialGeometry.Topology.diskSphere n)
+  DifferentialGeometry.Topology.SingularPair.acyclic_compl_image_diskInterior_integerCoefficients : ∀ {n : ℕ}
+  {M : Type u} {e₁ : DifferentialGeometry.Topology.Disk n → M} [inst : TopologicalSpace M] [T2Space M]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [CompactSpace M],
+  2 ≤ n →
+    ∀ (e : ContinuousMap.HomotopyEquiv M ↑(DifferentialGeometry.Topology.SingularPair.unitSphere n)),
+      DifferentialGeometry.Topology.isChartDisk e₁ →
+        DifferentialGeometry.Topology.SingularPair.acyclic
+          DifferentialGeometry.Topology.SingularPair.integerCoefficients
+          ↧↑(e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.contractibleSpace_preimage_val_range : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M} [inst : TopologicalSpace M] [T2Space M]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M],
+  DifferentialGeometry.Topology.isChartDisk e₀ →
+    Disjoint (Set.range e₀) (Set.range e₁) → ContractibleSpace ↑(Subtype.val ⁻¹' Set.range e₀)
+  DifferentialGeometry.Topology.SingularPair.range_subset_compl_image_diskInterior : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M},
+  Disjoint (Set.range e₀) (Set.range e₁) → Set.range e₀ ⊆ (e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ
+  DifferentialGeometry.Topology.SingularPair.isZero_relativeHomology_compl_chartDisks : ∀ {n : ℕ} {M : Type u}
+  {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M} [inst : TopologicalSpace M] [T2Space M]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [CompactSpace M],
+  2 ≤ n →
+    ∀ (e : ContinuousMap.HomotopyEquiv M ↑(DifferentialGeometry.Topology.SingularPair.unitSphere n)),
+      DifferentialGeometry.Topology.isChartDisk e₀ →
+        DifferentialGeometry.Topology.isChartDisk e₁ →
+          Disjoint (Set.range e₀) (Set.range e₁) →
+            ∀ (k : ℕ),
+              CategoryTheory.Limits.IsZero
+                (DifferentialGeometry.Topology.SingularPair.relativeHomology
+                  DifferentialGeometry.Topology.SingularPair.integerCoefficients
+                  (↧↑(e₀ '' DifferentialGeometry.Topology.diskInterior n ∪
+                          e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ)
+                  (Subtype.val ⁻¹' e₀ '' DifferentialGeometry.Topology.diskSphere n) k)
+  DifferentialGeometry.Topology.SingularPair.isZero_relativeHomology_compl_image_diskInterior_range : ∀ {n : ℕ}
+  {M : Type u} {e₀ e₁ : DifferentialGeometry.Topology.Disk n → M} [inst : TopologicalSpace M] [T2Space M]
+  [inst_2 : ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [CompactSpace M],
+  2 ≤ n →
+    ∀ (e : ContinuousMap.HomotopyEquiv M ↑(DifferentialGeometry.Topology.SingularPair.unitSphere n)),
+      DifferentialGeometry.Topology.isChartDisk e₀ →
+        DifferentialGeometry.Topology.isChartDisk e₁ →
+          Disjoint (Set.range e₀) (Set.range e₁) →
+            ∀ (k : ℕ),
+              CategoryTheory.Limits.IsZero
+                (DifferentialGeometry.Topology.SingularPair.relativeHomology
+                  DifferentialGeometry.Topology.SingularPair.integerCoefficients
+                  (↧↑(e₁ '' DifferentialGeometry.Topology.diskInterior n)ᶜ) (Subtype.val ⁻¹' Set.range e₀) k)
+=== DifferentialGeometry.Topology.FundamentalGroup.Sphere ===
+  DifferentialGeometry.Topology.fundamentalGroupSphereTwoProdCircleEquivInt : FundamentalGroup
+    (↑DifferentialGeometry.Topology.SphereTwo × Circle) (DifferentialGeometry.Topology.sphereTwoNorth, 1) ≃*
+  Multiplicative ℤ
+  DifferentialGeometry.Topology.circleSphereOneHomeomorph : Circle ≃ₜ ↑(Metric.sphere 0 1)
+  DifferentialGeometry.Topology.one_lt_rank_sphereThreeNorthOrthogonal : 1 <
+  Module.rank ℝ ↥(ℝ ∙ DifferentialGeometry.Topology.sphereThreeNorthVector)ᗮ
+  DifferentialGeometry.Topology.one_lt_rank_sphereTwoNorthOrthogonal : 1 <
+  Module.rank ℝ ↥(ℝ ∙ DifferentialGeometry.Topology.sphereTwoNorthVector)ᗮ
+  DifferentialGeometry.Topology.sphereThreeSimplyConnectedSpace : SimplyConnectedSpace
+  ↑DifferentialGeometry.Topology.SphereThree
+  DifferentialGeometry.Topology.sphereComplAntipodesHomeomorph : {E : Type u} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] → (v : E) → (hv : ‖v‖ = 1) → ↑({⟨v, ⋯⟩}ᶜ ∩ {⟨-v, ⋯⟩}ᶜ) ≃ₜ ↑{0}ᶜ
+  DifferentialGeometry.Topology.sphereTwoNorthVector : EuclideanSpace ℝ (Fin 3)
+  DifferentialGeometry.Topology.norm_sphereTwoNorthVector : ‖DifferentialGeometry.Topology.sphereTwoNorthVector‖ = 1
+  DifferentialGeometry.Topology.fundamentalGroupProdSphereOneEquivInt : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [SimplyConnectedSpace X] →
+      (x : X) → (y : ↑(Metric.sphere 0 1)) → FundamentalGroup (X × ↑(Metric.sphere 0 1)) (x, y) ≃* Multiplicative ℤ
+  DifferentialGeometry.Topology.simplyConnectedSpace_sphere_compl_point : ∀ {E : Type u} [inst : NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (v : E) (hv : ‖v‖ = 1), SimplyConnectedSpace ↑{⟨v, ⋯⟩}ᶜ
+  DifferentialGeometry.Topology.simplyConnectedSpace_sphere_of_orthogonal_rank_gt_one : ∀ {E : Type u}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (v : E),
+  ‖v‖ = 1 → 1 < Module.rank ℝ ↥(ℝ ∙ v)ᗮ → SimplyConnectedSpace ↑(Metric.sphere 0 1)
+  DifferentialGeometry.Topology.sphereComplPointHomeomorph : {E : Type u} →
+  [inst : NormedAddCommGroup E] → [inst_1 : InnerProductSpace ℝ E] → (v : E) → (hv : ‖v‖ = 1) → ↑{⟨v, ⋯⟩}ᶜ ≃ₜ ↥(ℝ ∙ v)ᗮ
+  DifferentialGeometry.Topology.SphereTwo : Set (EuclideanSpace ℝ (Fin 3))
+  DifferentialGeometry.Topology.sphereThreeNorth : ↑DifferentialGeometry.Topology.SphereThree
+  DifferentialGeometry.Topology.fundamentalGroupSphereOneEquivInt : (y : ↑(Metric.sphere 0 1)) →
+  FundamentalGroup (↑(Metric.sphere 0 1)) y ≃* Multiplicative ℤ
+  DifferentialGeometry.Topology.sphereTwoNorth : ↑DifferentialGeometry.Topology.SphereTwo
+  DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace : SimplyConnectedSpace
+  ↑DifferentialGeometry.Topology.SphereTwo
+  DifferentialGeometry.Topology.SphereThree : Set (EuclideanSpace ℝ (Fin 4))
+  DifferentialGeometry.Topology.sphereThreeNorthVector : EuclideanSpace ℝ (Fin 4)
+  DifferentialGeometry.Topology.norm_sphereThreeNorthVector : ‖DifferentialGeometry.Topology.sphereThreeNorthVector‖ = 1
+
+exit=0 killed=None peak_rss_kb=3283712 secs=44 run=005-InspectHomology

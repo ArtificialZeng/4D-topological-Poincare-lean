@@ -1,0 +1,187 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:130:10: error: Type mismatch: After simplification, term
+  hcr
+ has type
+  y ∈
+    (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).localBox.region ∩
+      (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).depths.cut ⁻¹'
+        Ioo (-(chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).radius)
+          (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).radius
+but is expected to have type
+  y ∈ Bbox.localBox.region ∧ Bbox.depths.cut y ∈ Ioo (-Bbox.radius) Bbox.radius
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:135:107: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+w : Windows O := canonicalWindows O
+L : Layout (canonicalWindows O) := jointLayoutR2 O B X
+E : SlabPushR2 (jointSlabsR2 O B X) i := jointPushR2 O B X i
+hfm : w.first i < w.middle i
+hmf : w.middle i < w.finish i
+hd : Disjoint (yChamber O i).carrier (ySlabMarksOf (designedFitR2 O) i).carrier
+Rlo_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.lower ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 0 ⋯
+Rhi_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.upper ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 1 ⋯
+Rlo_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).lower ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rlo_raw
+Rhi_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).upper ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rhi_raw
+Rlo : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).lower ∪ (ySlabMarksOf (designedFitR2 O) i).lower) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rlo_ch
+Rhi : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).upper ∪ (ySlabMarksOf (designedFitR2 O) i).upper) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rhi_ch
+hY_in_car : ∀ (x : ↑(w.Y i)), E.Ymap x ∈ (L.Yplus i).carrier
+hlo_in : w.Ylower i ⊆ w.Y i
+hhi_in : w.Yupper i ⊆ w.Y i
+x : ↑((canonicalWindows O).Ylower i)
+y : ↑(W U) := (smoothTrack O i) (1, ⟨↑x, ⋯⟩)
+hyRaw : y ∈ rawY O i
+hyCh : E.Ymap ⟨↑x, ⋯⟩ ∈ (yChamber O i).carrier
+hsym : (rawMotionAt_homeo O i).symm (E.Ymap ⟨↑x, ⋯⟩) = y
+left✝ : ↑x ∈ (canonicalWindows O).Y i
+hxE : ↑x ∈ (canonicalWindows O).lowerEnd i
+hg0 : ridgeDepth O i (yLowerEnd O i) y = 0
+hcr : y ∈ (ySpec O i).lowBand.crop
+hnM : 0 < cutIndex O i (ySpec O i).upperCut
+Bbox : ActualRidgeBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut)
+  (chosenClearance O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut)) :=
+  chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM
+hcr' : y ∈ Bbox.localBox.region ∧ Bbox.depths.cut y ∈ Ioo (-Bbox.radius) Bbox.radius
+hcut_le : Bbox.depths.cut y ≤ 0
+⊢ range
+      ⇑(stripParam (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).localBox
+          (bevelLine true (chosenBox O i ((ySpec O i).lowerEnd, (ySpec O i).upperCut) hnM).radius) ⋯) =
+    range ⇑(stripParam Bbox.localBox (bevelLine true Bbox.radius) ⋯)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:168:12: error: Type mismatch: After simplification, term
+  hcr
+ has type
+  y ∈
+    (chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).localBox.region ∩
+      (chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).depths.cut ⁻¹'
+        Ioo (-(chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).radius)
+          (chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).radius
+but is expected to have type
+  y ∈ Bbox.localBox.region ∧ Bbox.depths.cut y ∈ Ioo (-Bbox.radius) Bbox.radius
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:173:110: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+w : Windows O := canonicalWindows O
+L : Layout (canonicalWindows O) := jointLayoutR2 O B X
+E : SlabPushR2 (jointSlabsR2 O B X) i := jointPushR2 O B X i
+hfm : w.first i < w.middle i
+hmf : w.middle i < w.finish i
+hd : Disjoint (yChamber O i).carrier (ySlabMarksOf (designedFitR2 O) i).carrier
+Rlo_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.lower ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 0 ⋯
+Rhi_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.upper ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 1 ⋯
+Rlo_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).lower ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rlo_raw
+Rhi_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).upper ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rhi_raw
+Rlo : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).lower ∪ (ySlabMarksOf (designedFitR2 O) i).lower) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rlo_ch
+Rhi : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).upper ∪ (ySlabMarksOf (designedFitR2 O) i).upper) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rhi_ch
+hY_in_car : ∀ (x : ↑(w.Y i)), E.Ymap x ∈ (L.Yplus i).carrier
+hlo_in : w.Ylower i ⊆ w.Y i
+hhi_in : w.Yupper i ⊆ w.Y i
+x : ↑((canonicalWindows O).Yupper i)
+y : ↑(W U) := (smoothTrack O i) (1, ⟨↑x, ⋯⟩)
+hyRaw : y ∈ rawY O i
+hyCh : E.Ymap ⟨↑x, ⋯⟩ ∈ (yChamber O i).carrier
+hsym : (rawMotionAt_homeo O i).symm (E.Ymap ⟨↑x, ⋯⟩) = y
+left✝ : ↑x ∈ (canonicalWindows O).Y i
+hxE : ↑x ∈ (canonicalWindows O).upperEnd i
+hg0 : ridgeDepth O i (!yLowerEnd O i) y = 0
+hcr : y ∈ (ySpec O i).highBand.crop
+hnF : 0 < cutIndex O i (ySpec O i).lowerCut
+Bbox : ActualRidgeBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut)
+  (chosenClearance O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut)) :=
+  chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF
+hcr' : y ∈ Bbox.localBox.region ∧ Bbox.depths.cut y ∈ Ioo (-Bbox.radius) Bbox.radius
+hcut_ge : 0 ≤ Bbox.depths.cut y
+⊢ range
+      ⇑(stripParam (chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).localBox
+          (bevelLine false (chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF).radius) ⋯) =
+    range ⇑(stripParam Bbox.localBox (bevelLine false Bbox.radius) ⋯)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:166:8: error: unsolved goals
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+B X : ℕ → RelTriad U
+i : ℕ
+w : Windows O := canonicalWindows O
+L : Layout (canonicalWindows O) := jointLayoutR2 O B X
+E : SlabPushR2 (jointSlabsR2 O B X) i := jointPushR2 O B X i
+hfm : w.first i < w.middle i
+hmf : w.middle i < w.finish i
+hd : Disjoint (yChamber O i).carrier (ySlabMarksOf (designedFitR2 O) i).carrier
+Rlo_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.lower ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 0 ⋯
+Rhi_raw : CornerRetractionR2 (ySpec O i).rawMarking (ySpec O i).rawMarking.upper ⋯ :=
+  productBandCornerRetraction ⋯ ⋯ ⋯ 1 ⋯
+Rlo_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).lower ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rlo_raw
+Rhi_ch : CornerRetractionR2 (yChamber O i) (yChamber O i).upper ⋯ :=
+  transportCornerRetraction (rawMotionAt_homeo O i) ⋯ ⋯ ⋯ ⋯ Rhi_raw
+Rlo : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).lower ∪ (ySlabMarksOf (designedFitR2 O) i).lower) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rlo_ch
+Rhi : CornerRetractionR2 (disjointTriadUnion (yChamber O i) (ySlabMarksOf (designedFitR2 O) i) hd)
+  ((yChamber O i).upper ∪ (ySlabMarksOf (designedFitR2 O) i).upper) ⋯ :=
+  extendCornerRetractionLeft hd ⋯ ⋯ Rhi_ch
+hY_in_car : ∀ (x : ↑(w.Y i)), E.Ymap x ∈ (L.Yplus i).carrier
+hlo_in : w.Ylower i ⊆ w.Y i
+hhi_in : w.Yupper i ⊆ w.Y i
+x : ↑((canonicalWindows O).Yupper i)
+y : ↑(W U) := (smoothTrack O i) (1, ⟨↑x, ⋯⟩)
+hyRaw : y ∈ rawY O i
+hyCh : E.Ymap ⟨↑x, ⋯⟩ ∈ (yChamber O i).carrier
+hsym : (rawMotionAt_homeo O i).symm (E.Ymap ⟨↑x, ⋯⟩) = y
+left✝ : ↑x ∈ (canonicalWindows O).Y i
+hxE : ↑x ∈ (canonicalWindows O).upperEnd i
+hg0 : ridgeDepth O i (!yLowerEnd O i) y = 0
+hcr : y ∈ (ySpec O i).highBand.crop
+hnF : 0 < cutIndex O i (ySpec O i).lowerCut
+Bbox : ActualRidgeBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut)
+  (chosenClearance O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut)) :=
+  chosenBox O i (!(ySpec O i).lowerEnd, (ySpec O i).lowerCut) hnF
+hcr' : y ∈ Bbox.localBox.region ∧ Bbox.depths.cut y ∈ Ioo (-Bbox.radius) Bbox.radius
+hcut_ge : 0 ≤ Bbox.depths.cut y
+hband : (ySpec O i).highBand.mark.side = stripSet Bbox.localBox (bevelLine false Bbox.radius) ⋯
+t : ↑unitInterval := ⟨Bbox.depths.cut y / Bbox.radius, ⋯⟩
+⊢ Bbox.depths.cut y - Bbox.radius * 0 = Bbox.depths.cut y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PFaceMaps.lean:183:10: error: Type mismatch: After simplification, term
+  hcr
+ has type
+  y ∈ ∅
+but is expected to have type
+  False
+
+exit=1 killed=None peak_rss_kb=4876880 secs=141 run=017-H2PFaceMaps

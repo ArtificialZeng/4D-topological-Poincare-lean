@@ -1,0 +1,466 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:79:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (↑(H p) ∈ B.openBall)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:97:91: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:100:25: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:108:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:134:78: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?a
+in the target expression
+  (1 - 0 p) • B.toE5 ↑(H p) + 0 p • Pmap p = Pmap p
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+p : ↑unitInterval × ↑unitInterval
+hp : p ∈ U34
+heq : blendE5 p = q0
+hpK : p ∈ K34
+hP_near : ‖Pmap p - B.toE5 ↑(H p)‖ < B.radius / 8
+hχ0 : 0 ≤ χ p
+hχ1 : χ p ≤ 1
+hp12 : p ∈ K12
+⊢ (1 - 0 p) • B.toE5 ↑(H p) + 0 p • Pmap p = Pmap p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:149:6: error: linarith failed to find a contradiction
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+p : ↑unitInterval × ↑unitInterval
+hp : p ∈ U34
+heq : blendE5 p = q0
+hpK : p ∈ K34
+hP_near : ‖Pmap p - B.toE5 ↑(H p)‖ < B.radius / 8
+hχ0 : 0 ≤ χ p
+hχ1 : χ p ≤ 1
+hp12 : p ∉ K12
+hsrc : ↑(H p) ∈ B.chart.source
+hgt : B.radius / 2 < dist (B.toE5 ↑(H p)) B.y0
+hdiff : blendE5 p - B.toE5 ↑(H p) = χ p • (Pmap p - B.toE5 ↑(H p))
+hbd : dist (blendE5 p) (B.toE5 ↑(H p)) ≤ B.radius / 8
+hq_dist : dist q0 B.y0 < B.radius / 4
+htri : dist B.y0 (B.toE5 ↑(H p)) ≤ dist (B.toE5 ↑(H p)) q0 + dist q0 B.y0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:151:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (↑(H p) ∈ B.openBall)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:153:24: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+hblend_ne : ∀ p ∈ U34, blendE5 p ≠ q0
+H1val : ↑unitInterval × ↑unitInterval → ↑(W U) := fun p => sorry
+p : ↑unitInterval × ↑unitInterval
+⊢ sorry ∈ A \ B.openBall
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:182:29: error: Type mismatch
+  hχ_0 hp34
+has type
+  χ p = 1 p
+but is expected to have type
+  χ p = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:202:26: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+hblend_ne : ∀ p ∈ U34, blendE5 p ≠ q0
+H1val : ↑unitInterval × ↑unitInterval → ↑(W U) := fun p => sorry
+hH1_mem : ∀ (p : ↑unitInterval × ↑unitInterval), H1val p ∈ A \ B.openBall
+C₁ : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.ball
+C₂ : Set (↑unitInterval × ↑unitInterval) := ((fun p => ↑(H p)) ⁻¹' B.openBall)ᶜ
+hC₁ : IsClosed C₁
+hC₂ : IsClosed C₂
+hcov : C₁ ∪ C₂ = univ
+hne_on_C1 : ∀ p ∈ C₁, blendE5 p ≠ q0
+htoE5 : ContinuousOn (fun p => B.toE5 ↑(H p)) C₁
+hbl_cont : ContinuousOn blendE5 C₁
+hrad : ContinuousOn (fun p => B.toW (ballRadialRetract B.y0 q0 hq0_in_r (blendE5 p))) C₁
+p : ↑unitInterval × ↑unitInterval
+hp : p ∈ C₁
+⊢ sorry = B.toW (ballRadialRetract B.y0 q0 hq0_in_r (blendE5 p))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:214:104: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:222:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:225:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:229:44: error: Type mismatch
+  congrArg (fun z => ↑z) (H.prop' t 0 (Or.inl rfl))
+has type
+  ↑({ toFun := fun x => H.toFun (t, x), continuous_toFun := ⋯ } 0) = ↑(γA.toContinuousMap 0)
+but is expected to have type
+  ↑(H (t, 0)) = ↑x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:230:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:230:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(H (t, 0))
+in the target expression
+  ¬?m.3503
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+hblend_ne : ∀ p ∈ U34, blendE5 p ≠ q0
+H1val : ↑unitInterval × ↑unitInterval → ↑(W U) := fun p => sorry
+hH1_mem : ∀ (p : ↑unitInterval × ↑unitInterval), H1val p ∈ A \ B.openBall
+hH1_cont : Continuous[_, instTopologicalSpaceSubtype] H1val
+t : ↑unitInterval
+h0 : ↑(H (t, 0)) = ↑x
+⊢ ¬?m.3503
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:232:44: error: Type mismatch
+  congrArg (fun z => ↑z) (H.prop' t 1 (Or.inr rfl))
+has type
+  ↑({ toFun := fun x => H.toFun (t, x), continuous_toFun := ⋯ } 1) = ↑(γA.toContinuousMap 1)
+but is expected to have type
+  ↑(H (t, 1)) = ↑y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:233:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchInv3.lean:233:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(H (t, 1))
+in the target expression
+  ¬?m.3547
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A V : Set ↑(W U)
+hsub : B.outerOpen ⊆ interior A
+hV : V ⊆ cylinderBoundary U
+hrel : RelativePi1Zero (A ∩ V) A ⋯
+hBsub : B.ball ⊆ interior A
+hdisV : Disjoint B.openBall V
+hAV_eq : A \ B.openBall ∩ V = A ∩ V
+x y : ↑(A \ B.openBall ∩ V)
+γ : Path ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) x) ((inc (A \ B.openBall ∩ V) (A \ B.openBall) ⋯) y)
+xA : ↑(A ∩ V) := ⟨↑x, ⋯⟩
+yA : ↑(A ∩ V) := ⟨↑y, ⋯⟩
+incA : C(↑(A \ B.openBall), ↑A) := { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+γA : Path ((inc (A ∩ V) A ⋯) xA) ((inc (A ∩ V) A ⋯) yA) := (γ.map ⋯).cast ⋯ ⋯
+δA : Path xA yA
+H : γA.Homotopy (δA.map ⋯)
+δ : Path x y := { toFun := fun t => ⟨↑(δA t), ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+K34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (3 * B.radius / 4)
+U78 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (7 * B.radius / 8)
+K12 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.closedBall B.y0 (B.radius / 2)
+U34 : Set (↑unitInterval × ↑unitInterval) := (fun p => ↑(H p)) ⁻¹' B.toW '' Metric.ball B.y0 (3 * B.radius / 4)
+hHval : Continuous[_, instTopologicalSpaceSubtype] fun p => ↑(H p)
+hK34_cl : IsClosed K34
+hU78_op : IsOpen U78
+hK12_cl : IsClosed K12
+hU34_op : IsOpen U34
+hK34_U78 : Disjoint K34 U78ᶜ
+hK12_U34 : Disjoint K12 U34ᶜ
+χ1 : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ1_1 : EqOn (⇑χ1) 0 K34
+hχ1_0 : EqOn (⇑χ1) 1 U78ᶜ
+hχ1_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ1 x ∈ Icc 0 1
+χ : C(↑unitInterval × ↑unitInterval, ℝ)
+hχ_1 : EqOn (⇑χ) 0 K12
+hχ_0 : EqOn (⇑χ) 1 U34ᶜ
+hχ_rng : ∀ (x : ↑unitInterval × ↑unitInterval), χ x ∈ Icc 0 1
+g0 : ↑unitInterval × ↑unitInterval → E5 := fun p => sorry
+hg0_cont : Continuous g0
+hg0_eq : ∀ p ∈ K34, g0 p = B.toE5 ↑(H p)
+hr : 0 < B.radius
+Pmap : ↑unitInterval × ↑unitInterval → E5G
+hP_cont : Continuous Pmap
+hP_approx : ∀ (p : ↑unitInterval × ↑unitInterval), ‖Pmap p - g0 p‖ < B.radius / 8
+q0 : E5G
+hq0_ball : q0 ∈ Metric.ball B.y0 (B.radius / 4)
+hq0_avoid : q0 ∉ range Pmap
+hq0_in_r : q0 ∈ Metric.ball B.y0 B.radius
+blendE5 : ↑unitInterval × ↑unitInterval → E5 := fun p => (1 - χ p) • B.toE5 ↑(H p) + χ p • Pmap p
+hblend_in : ∀ p ∈ U34, blendE5 p ∈ Metric.ball B.y0 B.radius
+hblend_ne : ∀ p ∈ U34, blendE5 p ≠ q0
+H1val : ↑unitInterval × ↑unitInterval → ↑(W U) := fun p => sorry
+hH1_mem : ∀ (p : ↑unitInterval × ↑unitInterval), H1val p ∈ A \ B.openBall
+hH1_cont : Continuous[_, instTopologicalSpaceSubtype] H1val
+t : ↑unitInterval
+h1 : ↑(H (t, 1)) = ↑y
+⊢ ¬?m.3547
+
+exit=1 killed=None peak_rss_kb=4897232 secs=146 run=032-H2PPunchInv3

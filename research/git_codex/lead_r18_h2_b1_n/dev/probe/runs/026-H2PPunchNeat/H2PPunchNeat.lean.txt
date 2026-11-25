@@ -1,0 +1,243 @@
+import H2PPunchBall
+import H1NeatPiece
+import H1NeatLevel
+import Mathlib.Analysis.Calculus.BumpFunction.Basic
+import Mathlib.Analysis.InnerProductSpace.Calculus
+
+/-! Smooth `NeatFrontier` preservation and exact frontier decomposition under
+punching out an interior 5-ball `B.openBall` from a closed tail `A`. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff RealInnerProductSpace
+
+namespace Poincare4D.H2N
+open Section10Skeleton OriginalCountableMorseDecomposition ProperCobordism
+open H2F H2L H2J A2X NativeComparisonTransport H1.Handle H1.Handle.H1F H2K B2S
+
+variable {P : Type} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+namespace ShellChartBall
+
+variable (B : ShellChartBall U)
+
+theorem frontier_sdiff_openBall {A : Set (W U)} (hA : IsClosed A) (hsub : B.outerOpen ⊆ interior A) :
+    frontier (A \ B.openBall) = frontier A ∪ B.sphere := by
+  have hBsub : B.ball ⊆ interior A :=
+    (B.ball_subset_midClosed.trans B.midClosed_subset_outerOpen).trans hsub
+  have hint : interior (A \ B.openBall) = interior A \ B.ball := by
+    refine Subset.antisymm ?_ ?_
+    · intro x hx
+      refine ⟨interior_mono diff_subset hx, fun hxB => ?_⟩
+      by_cases hxo : x ∈ B.openBall
+      · exact (interior_subset hx).2 hxo
+      · have hxs : x ∈ B.sphere := B.ball_sdiff_openBall ▸ ⟨hxB, hxo⟩
+        obtain ⟨y, hy, rfl⟩ := hxs
+        have hpre : B.toW ⁻¹' interior (A \ B.openBall) ∈ 𝓝 y :=
+          (B.toW_continuousOn.continuousAt (Metric.closedBall_mem_nhds_of_mem
+            (by rw [Metric.mem_ball, Metric.mem_sphere.1 hy]; linarith [B.r_pos]))).preimage_mem_nhds
+            (isOpen_interior.mem_nhds hx)
+        obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hpre
+        let δ := min (ε / 2) (B.radius / 2)
+        have hr : 0 < B.radius := B.r_pos
+        have hδ : 0 < δ := lt_min (by positivity) (by positivity)
+        let z : E5 := B.y0 + ((B.radius - δ) / B.radius) • (y - B.y0)
+        have hz_dist : dist z B.y0 = B.radius - δ := by
+          have hnn : 0 ≤ (B.radius - δ) / B.radius := div_nonneg (by linarith [min_le_right (ε / 2) (B.radius / 2)]) hr.le
+          rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hnn,
+            ← dist_eq_norm, Metric.mem_sphere.1 hy, div_mul_cancel₀ _ hr.ne']
+        have hzy : dist z y < ε := by
+          have h1 : z - y = (-(δ / B.radius)) • (y - B.y0) := by
+            dsimp only [z]; rw [show (B.radius - δ) / B.radius = 1 + -(δ / B.radius) by field_simp [hr.ne'],
+              add_smul, one_smul]; abel
+          rw [dist_eq_norm, h1, norm_smul, Real.norm_eq_abs, abs_neg, abs_of_pos (by positivity),
+            ← dist_eq_norm, Metric.mem_sphere.1 hy, div_mul_cancel₀ _ hr.ne']
+          exact (min_le_left _ _).trans_lt (by linarith)
+        exact (interior_subset (hball hzy)).2 ⟨z, by rw [Metric.mem_ball, hz_dist]; linarith, rfl⟩
+    · refine interior_maximal (fun x hx => ⟨interior_subset hx.1, fun ho => hx.2 (B.openBall_subset_ball ho)⟩)
+        (isOpen_interior.sdiff B.isCompact_ball.isClosed)
+  rw [frontier, (hA.sdiff B.isOpen_openBall).closure_eq, hint]
+  ext x; constructor
+  · rintro ⟨⟨hxA, hxo⟩, hni⟩
+    by_cases hxB : x ∈ B.ball
+    · exact Or.inr (B.ball_sdiff_openBall ▸ ⟨hxB, hxo⟩)
+    · exact Or.inl ⟨subset_closure hxA, fun hi => hni ⟨hi, hxB⟩⟩
+  · rintro (⟨hxCl, hni⟩ | hxs)
+    · have hxA : x ∈ A := hA.closure_subset hxCl
+      have hnb : x ∉ B.ball := fun hb => hni (hBsub hb)
+      exact ⟨⟨hxA, fun ho => hnb (B.openBall_subset_ball ho)⟩, fun h => hni h.1⟩
+    · have h1 := B.ball_sdiff_openBall.symm ▸ hxs
+      exact ⟨⟨interior_subset (hBsub h1.1), h1.2⟩, fun h => h.2 h1.1⟩
+
+/-- Smooth `NeatFrontier` on `A \ B.openBall` when `B.outerOpen ⊆ interior A`. -/
+def neatPuncture {A : Set (W U)} (N : H1.NeatFrontier U A) (hsub : B.outerOpen ⊆ interior A) :
+    H1.NeatFrontier U (A \ B.openBall) := by
+  classical
+  have hgt_int : ∀ x ∈ interior A, N.c < N.ρ x := fun x hx => by
+    have hF := H1.neatLevelTarget_holds U A N
+    have hle : N.c ≤ N.ρ x := by rw [← Set.mem_setOf_eq, ← N.eq]; exact interior_subset hx
+    exact lt_of_le_of_ne hle fun he => (hF.symm ▸ he.symm : x ∈ frontier A).2 hx
+  have hr : 0 < B.radius := B.r_pos
+  let ψ : ContDiffBump B.y0 := ⟨5 * B.radius / 4, 3 * B.radius / 2, by positivity, by linarith⟩
+  let q : E5 → ℝ := fun y => N.c + (‖y - B.y0‖ ^ 2 - B.radius ^ 2)
+  have hq_sm : ContDiff ℝ ∞ q :=
+    contDiff_const.add (((contDiff_id.sub contDiff_const).norm_sq ℝ).sub contDiff_const)
+  let ρ' : W U → ℝ := fun x =>
+    if x ∈ B.chart.source then (1 - ψ (B.toE5 x)) * N.ρ x + ψ (B.toE5 x) * q (B.toE5 x) else N.ρ x
+  have hρ'_off : ∀ x ∉ B.midClosed, ρ' x = N.ρ x := fun x hx => by
+    dsimp only [ρ']; split_ifs with hsrc
+    · have hnot : B.toE5 x ∉ Metric.ball B.y0 (3 * B.radius / 2) := fun h =>
+        hx ⟨B.toE5 x, Metric.ball_subset_closedBall h, B.toW_toE5 hsrc⟩
+      have hψ0 : ψ (B.toE5 x) = 0 := by
+        by_contra hne
+        exact hnot (ψ.support_eq ▸ Function.mem_support.2 hne)
+      rw [hψ0]; ring
+    · rfl
+  have hρ'_in : ∀ x ∈ B.toW '' Metric.ball B.y0 (5 * B.radius / 4), ρ' x = q (B.toE5 x) := fun x hx => by
+    obtain ⟨hsrc, hy⟩ := (B.mem_image_iff (Metric.ball_subset_closedBall.trans
+      (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])))).1 hx
+    dsimp only [ρ']; rw [if_pos hsrc, ψ.one_of_mem_closedBall (Metric.ball_subset_closedBall hy)]; ring
+  have hρ'_sm : ContMDiff nativeModel 𝓘(ℝ) ∞ ρ' := by
+    intro x
+    by_cases hx : x ∈ B.outerOpen
+    · have hsrc : x ∈ B.chart.source := ((B.mem_image_iff Metric.ball_subset_closedBall).1 hx).1
+      have he_sm : ContMDiffAt nativeModel 𝓘(ℝ, E5) ∞ B.toE5 x :=
+        shellToE5.contDiff.contMDiff.contMDiffAt.comp x
+          (contMDiffOn_extChartAt.contMDiffAt ((isOpen_extChartAt_source B.center).mem_nhds hsrc))
+      have h1 : ContMDiffAt nativeModel 𝓘(ℝ) ∞ (fun z => (1 - ψ (B.toE5 z)) * N.ρ z + ψ (B.toE5 z) * q (B.toE5 z)) x :=
+        ((contMDiffAt_const.sub (ψ.contDiff.contMDiff.contMDiffAt.comp x he_sm)).mul (N.smooth x)).add
+          ((ψ.contDiff.contMDiff.contMDiffAt.comp x he_sm).mul (hq_sm.contMDiff.contMDiffAt.comp x he_sm))
+      exact h1.congr_of_eventuallyEq (Filter.mem_of_superset ((isOpen_extChartAt_source B.center).mem_nhds hsrc)
+        fun z hz => by dsimp only [ρ']; rw [if_pos hz])
+    · have hnm : x ∉ B.midClosed := fun hm => hx (B.midClosed_subset_outerOpen hm)
+      exact (N.smooth x).congr_of_eventuallyEq
+        (Filter.mem_of_superset (B.isCompact_midClosed.isClosed.isOpen_compl.mem_nhds hnm) fun z hz => hρ'_off z hz)
+  have hρ'_eq : A \ B.openBall = {x | N.c ≤ ρ' x} := by
+    ext x
+    by_cases hx : x ∈ B.midClosed
+    · have hxO : x ∈ B.outerOpen := B.midClosed_subset_outerOpen hx
+      have hxA : x ∈ A := interior_subset (hsub hxO)
+      have hgtN : N.c < N.ρ x := hgt_int x (hsub hxO)
+      obtain ⟨hsrc, hy⟩ := (B.mem_image_iff (Metric.closedBall_subset_closedBall (by linarith [B.r_pos]))).1 hx
+      have hmemO : x ∈ B.openBall ↔ dist (B.toE5 x) B.y0 < B.radius := by
+        rw [B.mem_image_iff (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos]))),
+          and_iff_right hsrc, Metric.mem_ball]
+      simp only [mem_diff, hxA, true_and, hmemO, mem_setOf_eq, not_lt]
+      constructor
+      · intro hge
+        dsimp only [ρ']; rw [if_pos hsrc]
+        have hqge : N.c ≤ q (B.toE5 x) := by
+          dsimp only [q]; rw [← dist_eq_norm]
+          have : B.radius ^ 2 ≤ dist (B.toE5 x) B.y0 ^ 2 := by nlinarith [B.r_pos]
+          linarith
+        have hψ0 := ψ.nonneg (x := B.toE5 x); have hψ1 := ψ.le_one (x := B.toE5 x)
+        nlinarith
+      · intro hle; by_contra hlt; push Not at hlt
+        have h5 : x ∈ B.toW '' Metric.ball B.y0 (5 * B.radius / 4) :=
+          (B.mem_image_iff (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])))).2
+            ⟨hsrc, by rw [Metric.mem_ball]; linarith [B.r_pos]⟩
+        rw [hρ'_in x h5] at hle; dsimp only [q] at hle; rw [← dist_eq_norm] at hle
+        nlinarith [B.r_pos, dist_nonneg (x := B.toE5 x) (y := B.y0)]
+    · have hno : x ∉ B.openBall := fun h => hx (B.ball_subset_midClosed (B.openBall_subset_ball h))
+      simp only [mem_diff, hno, not_false_eq_true, and_true, mem_setOf_eq, hρ'_off x hx]
+      exact Set.ext_iff.1 N.eq x
+  have hbdry_off : ∀ x ∈ cylinderBoundary U, ρ' =ᶠ[𝓝 x] N.ρ := fun x hx =>
+    Filter.mem_of_superset (B.isCompact_midClosed.isClosed.isOpen_compl.mem_nhds
+      fun hm => by
+        obtain ⟨y, hy, rfl⟩ := hm
+        exact B.ball_off_bdry y (Metric.closedBall_subset_closedBall (by linarith [B.r_pos]) hy) hx)
+      fun z hz => hρ'_off z hz
+  refine ⟨ρ', N.c, hρ'_sm, hρ'_eq, ?_, ?_, ?_⟩
+  · intro x hxc
+    by_cases hx : x ∈ B.midClosed
+    · obtain ⟨hsrc, hy⟩ := (B.mem_image_iff (Metric.closedBall_subset_closedBall (by linarith [B.r_pos]))).1 hx
+      have hgtN : N.c < N.ρ x := hgt_int x (hsub (B.midClosed_subset_outerOpen hx))
+      have hdist : dist (B.toE5 x) B.y0 = B.radius := by
+        have hge : B.radius ≤ dist (B.toE5 x) B.y0 := by
+          by_contra hlt; push Not at hlt
+          have h5 : x ∈ B.toW '' Metric.ball B.y0 (5 * B.radius / 4) :=
+            (B.mem_image_iff (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])))).2
+              ⟨hsrc, by rw [Metric.mem_ball]; linarith [B.r_pos]⟩
+          rw [hρ'_in x h5] at hxc; dsimp only [q] at hxc; rw [← dist_eq_norm] at hxc
+          nlinarith [B.r_pos, dist_nonneg (x := B.toE5 x) (y := B.y0)]
+        by_contra hne
+        have hgt : B.radius < dist (B.toE5 x) B.y0 := lt_of_le_of_ne hge (Ne.symm hne)
+        have hqgt : N.c < q (B.toE5 x) := by dsimp only [q]; rw [← dist_eq_norm]; nlinarith [B.r_pos]
+        dsimp only [ρ'] at hxc; rw [if_pos hsrc] at hxc
+        have hψ0 := ψ.nonneg (x := B.toE5 x); have hψ1 := ψ.le_one (x := B.toE5 x)
+        nlinarith
+      have h5 : x ∈ B.toW '' Metric.ball B.y0 (5 * B.radius / 4) :=
+        (B.mem_image_iff (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])))).2
+          ⟨hsrc, by rw [Metric.mem_ball, hdist]; linarith [B.r_pos]⟩
+      have h5o : IsOpen (B.toW '' Metric.ball B.y0 (5 * B.radius / 4)) :=
+        B.open_image Metric.isOpen_ball (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])))
+      have hev : ρ' =ᶠ[𝓝 x] fun z => q (B.toE5 z) :=
+        Filter.mem_of_superset (h5o.mem_nhds h5) fun z hz => hρ'_in z hz
+      have hderiv_q : HasFDerivAt q (2 • innerSL ℝ (B.toE5 x - B.y0)) (B.toE5 x) := by
+        have hsub' : HasFDerivAt (fun y : E5 => y - B.y0) (ContinuousLinearMap.id ℝ E5) (B.toE5 x) :=
+          (hasFDerivAt_id _).sub_const B.y0
+        have hnsq := (hasFDerivAt_norm_sq (B.toE5 x - B.y0)).comp (B.toE5 x) hsub'
+        simpa [q] using (hnsq.sub_const (B.radius ^ 2)).const_add N.c
+      have hderiv_e : HasMFDerivAt nativeModel 𝓘(ℝ, E5) B.toE5 x
+          ((shellToE5.toContinuousLinearMap).comp (mfderiv nativeModel shellEuclidean B.chart x)) := by
+        have hce : HasMFDerivAt nativeModel shellEuclidean B.chart x (mfderiv nativeModel shellEuclidean B.chart x) :=
+          (contMDiffOn_extChartAt.contMDiffAt ((isOpen_extChartAt_source B.center).mem_nhds hsrc)).mdifferentiableAt (by simp) |>.hasMFDerivAt
+        exact (shellToE5.hasFDerivAt.hasMFDerivAt).comp x hce
+      have hderiv_ρ : HasMFDerivAt nativeModel 𝓘(ℝ) ρ' x
+          ((2 • innerSL ℝ (B.toE5 x - B.y0)).comp ((shellToE5.toContinuousLinearMap).comp (mfderiv nativeModel shellEuclidean B.chart x))) :=
+        (hderiv_q.hasMFDerivAt.comp x hderiv_e).congr_of_eventuallyEq hev
+      intro hcrit
+      have h0 : mfderiv nativeModel 𝓘(ℝ) ρ' x = 0 := hcrit
+      rw [hderiv_ρ.mfderiv] at h0
+      have hT : shellToE5.symm '' Metric.ball B.y0 (5 * B.radius / 4) ⊆ B.chart.target := by
+        rintro _ ⟨y, hy, rfl⟩
+        exact B.ball_in_target y (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith [B.r_pos])) hy)
+      have hTo : IsOpen (shellToE5.symm '' Metric.ball B.y0 (5 * B.radius / 4)) :=
+        shellToE5.symm.toHomeomorph.isOpenMap _ Metric.isOpen_ball
+      have hxT : B.chart x ∈ shellToE5.symm '' Metric.ball B.y0 (5 * B.radius / 4) :=
+        ⟨B.toE5 x, by rw [Metric.mem_ball, hdist]; linarith [B.r_pos], shellToE5.symm_apply_apply _⟩
+      have hinv : (mfderiv nativeModel shellEuclidean B.chart x).comp
+          (mfderiv shellEuclidean nativeModel B.chart.symm (B.chart x)) = ContinuousLinearMap.id ℝ ShellE := by
+        have h1 : B.chart ∘ B.chart.symm =ᶠ[𝓝 (B.chart x)] id :=
+          Filter.mem_of_superset (hTo.mem_nhds hxT) fun z hz => B.chart.right_inv (hT hz)
+        have hmd1 : MDifferentiableAt nativeModel shellEuclidean B.chart (B.chart.symm (B.chart x)) := by
+          rw [B.chart.left_inv hsrc]
+          exact (contMDiffOn_extChartAt.contMDiffAt ((isOpen_extChartAt_source B.center).mem_nhds hsrc)).mdifferentiableAt (by simp)
+        have hmd2 : MDifferentiableAt shellEuclidean nativeModel B.chart.symm (B.chart x) :=
+          ((contMDiffOn_extChartAt_symm B.center).contMDiffAt (Filter.mem_of_superset (hTo.mem_nhds hxT) hT)).mdifferentiableAt (by simp)
+        rw [← mfderiv_comp (B.chart x) hmd1 hmd2, h1.mfderiv_eq, mfderiv_id]
+      let v : TangentSpace nativeModel x := mfderiv shellEuclidean nativeModel B.chart.symm (B.chart x) (shellToE5.symm (B.toE5 x - B.y0))
+      have hv : mfderiv nativeModel shellEuclidean B.chart x v = shellToE5.symm (B.toE5 x - B.y0) :=
+        congrArg (fun L => L (shellToE5.symm (B.toE5 x - B.y0))) hinv
+      have hval := congrArg (fun L : TangentSpace nativeModel x →L[ℝ] ℝ => L v) h0
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.zero_apply,
+        hv, ContinuousLinearEquiv.coe_coe, shellToE5.apply_symm_apply, innerSL_apply_apply,
+        real_inner_self_eq_norm_sq, smul_eq_mul] at hval
+      rw [← dist_eq_norm, hdist] at hval; nlinarith [B.r_pos]
+    · have hev : ρ' =ᶠ[𝓝 x] N.ρ :=
+        Filter.mem_of_superset (B.isCompact_midClosed.isClosed.isOpen_compl.mem_nhds hx) fun z hz => hρ'_off z hz
+      have hNxc : N.ρ x = N.c := (hρ'_off x hx).symm.trans hxc
+      intro hcrit; apply N.regular x hNxc
+      change mfderiv nativeModel 𝓘(ℝ) N.ρ x = 0
+      rw [← hev.mfderiv_eq]; exact hcrit
+  · intro p hp
+    have hev := (bottom (U : Set P)).continuous.continuousAt (x := p) |>.eventually (hbdry_off _ (Or.inl (mem_range_self p)))
+    have hN : N.ρ (bottom (U : Set P) p) = N.c := (hev.self_of_nhds).symm.trans hp
+    intro hcrit; apply N.bottom_regular p hN
+    change mfderiv 𝓘(ℝ, Euclidean4) 𝓘(ℝ) (fun q => N.ρ (bottom (U : Set P) q)) p = 0
+    rw [← hev.mfderiv_eq]; exact hcrit
+  · intro u hu
+    have hev := (top (U : Set P)).continuous.continuousAt (x := u) |>.eventually (hbdry_off _ (Or.inr (mem_range_self u)))
+    have hN : N.ρ (top (U : Set P) u) = N.c := (hev.self_of_nhds).symm.trans hu
+    intro hcrit; apply N.top_regular u hN
+    change mfderiv 𝓘(ℝ, Euclidean4) 𝓘(ℝ) (fun q => N.ρ (top (U : Set P) q)) u = 0
+    rw [← hev.mfderiv_eq]; exact hcrit
+
+end ShellChartBall
+
+end Poincare4D.H2N

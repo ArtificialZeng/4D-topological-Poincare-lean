@@ -1,0 +1,60 @@
+structure Poincare4D.Section10SkeletonR2.BufferedControlsR2 {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (E : Poincare4D.Section10Skeleton.ImprovedEnds R) : Type
+number of parameters: 8
+fields:
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.index : ℕ → ℕ
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.zero : self.index 0 = 0
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.strict : StrictMono self.index
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.cofinal : ∀ (m : ℕ), ∃ n, m ≤ self.index n
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.parity : ∀ (n : ℕ), self.index n % 2 = n % 2
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.buffer : ∀ (n : ℕ), self.index n + 2 ≤ self.index (n + 1)
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.control : ∀ (n : ℕ),
+      Poincare4D.Section10SkeletonR2.ClosedTailControlR2 R (E.tail (self.index n)) (E.tail (self.index (n + 1)))
+constructor:
+  Poincare4D.Section10SkeletonR2.BufferedControlsR2.mk {P : Type} [TopologicalSpace P] [T2Space P]
+    [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+    {E : Poincare4D.Section10Skeleton.ImprovedEnds R} (index : ℕ → ℕ) (zero : index 0 = 0) (strict : StrictMono index)
+    (cofinal : ∀ (m : ℕ), ∃ n, m ≤ index n) (parity : ∀ (n : ℕ), index n % 2 = n % 2)
+    (buffer : ∀ (n : ℕ), index n + 2 ≤ index (n + 1))
+    (control :
+      ∀ (n : ℕ), Poincare4D.Section10SkeletonR2.ClosedTailControlR2 R (E.tail (index n)) (E.tail (index (n + 1)))) :
+    Poincare4D.Section10SkeletonR2.BufferedControlsR2 E
+def Poincare4D.ProperEndExhaustion.StepControl.{u, v, w} : {W : Type u} →
+  {P : Type v} →
+    {Q : Type w} →
+      [inst : TopologicalSpace W] →
+        [inst_1 : TopologicalSpace P] →
+          [inst_2 : TopologicalSpace Q] →
+            C(P, W) → C(Q, W) → C(↑unitInterval × W, W) → C(↑unitInterval × W, W) → Set W → Set W → Prop :=
+fun {W} {P} {Q} [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q] i j H J K L =>
+  (∀ (t : ↑unitInterval), ∀ x ∉ L, H (t, x) ∉ K) ∧
+    (∀ (t : ↑unitInterval), ∀ x ∉ L, J (t, x) ∉ K) ∧
+      (∀ (x : W) (γ : Path x x),
+          (∀ (t : ↑unitInterval), γ t ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), F t ∉ K) ∧
+        (∀ (x : P) (γ : Path x x),
+            (∀ (t : ↑unitInterval), i (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), i (F t) ∉ K) ∧
+          ∀ (x : Q) (γ : Path x x),
+            (∀ (t : ↑unitInterval), j (γ t) ∉ L) → ∃ F, ∀ (t : ↑unitInterval × ↑unitInterval), j (F t) ∉ K
+structure Poincare4D.Section10Skeleton.SmoothFourPiece {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P) (S : Set ↑(Poincare4D.Section10Skeleton.W U)) :
+  Type
+number of parameters: 5
+fields:
+  Poincare4D.Section10Skeleton.SmoothFourPiece.charts : ChartedSpace (EuclideanHalfSpace 4) ↑S
+  Poincare4D.Section10Skeleton.SmoothFourPiece.manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S
+  Poincare4D.Section10Skeleton.SmoothFourPiece.inclusion_smooth : ContMDiff (modelWithCornersEuclideanHalfSpace 4)
+      Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) Subtype.val
+constructor:
+  Poincare4D.Section10Skeleton.SmoothFourPiece.mk {P : Type} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {S : Set ↑(Poincare4D.Section10Skeleton.W U)}
+    (charts : ChartedSpace (EuclideanHalfSpace 4) ↑S)
+    (manifold : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑S)
+    (inclusion_smooth :
+      ContMDiff (modelWithCornersEuclideanHalfSpace 4) Poincare4D.NativeComparisonTransport.nativeModel (↑⊤)
+        Subtype.val) :
+    Poincare4D.Section10Skeleton.SmoothFourPiece U S
+
+exit=0 killed=None peak_rss_kb=4494368 secs=115 run=003-InspectControls

@@ -1,0 +1,127 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:86:9: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:86:44: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:122:2: error: unsolved goals
+N : ℕ
+hN : 0 < N
+g : ↑unitInterval × ↑unitInterval → E5G
+p : ↑unitInterval × ↑unitInterval
+i : Fin N := gridCell N hN p.1
+j : Fin N := gridCell N hN p.2
+i0 : Fin (N + 1) := ⟨↑i, ⋯⟩
+i1 : Fin (N + 1) := ⟨↑i + 1, ⋯⟩
+j0 : Fin (N + 1) := ⟨↑j, ⋯⟩
+j1 : Fin (N + 1) := ⟨↑j + 1, ⋯⟩
+hi_ne : i0 ≠ i1
+hj_ne : j0 ≠ j1
+hsum_j :
+  ∀ (a : Fin (N + 1)),
+    ∑ b, (hat1D N a p.1 * hat1D N b p.2) • g (gridPt N hN a, gridPt N hN b) =
+      (hat1D N a p.1 * hat1D N j0 p.2) • g (gridPt N hN a, gridPt N hN j0) +
+        (hat1D N a p.1 * hat1D N j1 p.2) • g (gridPt N hN a, gridPt N hN j1)
+a : Fin (N + 1)
+a✝ : a ∈ Finset.univ
+ha : a ∉ {i0, i1}
+ha0 : ↑a ≠ ↑i
+ha1 : ↑a ≠ ↑i + 1
+⊢ (0 * hat1D N j1 p.2) • g (gridPt N hN a, gridPt N hN j1) = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:131:15: error: typeclass instance problem is stuck
+  StrongRankCondition ?m.50
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `StrongRankCondition` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:141:34: error(lean.unknownIdentifier): Unknown constant `Submodule.orthogonal_bot`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:139:42: error: unsolved goals
+u₁ u₂ u₃ : E5G
+S : Submodule ℝ E5G := Submodule.span ℝ {u₁, u₂, u₃}
+hfin : Module.finrank ℝ ↥S ≤ 3
+hne : S ≠ ⊤
+hbot : Sᗮ = ⊥
+this : S = ⊥ᗮ
+⊢ S = ⊤
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:158:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.163 / ‖w‖ * ‖w‖
+in the target expression
+  r / (2 * ‖w‖) * ‖w‖ < r
+
+case pos.refine_1
+w : E5G
+hw : w ≠ 0
+c : ℝ
+y : E5G
+r : ℝ
+hr : r > 0
+h : ⟪w, y⟫ = c
+z : E5G := y + (r / (2 * ‖w‖)) • w
+hwn : 0 < ‖w‖
+⊢ r / (2 * ‖w‖) * ‖w‖ < r
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:172:38: error(lean.unknownIdentifier): Unknown constant `isCompact_univ.uniformContinuous_of_continuous`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:177:57: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:175:21: error: unsolved goals
+g : ↑unitInterval × ↑unitInterval → E5G
+hg : Continuous g
+y0 : E5G
+δ ε : ℝ
+hδ : 0 < δ
+hε : 0 < ε
+hunif : UniformContinuous g
+η : ℝ
+hη : η > 0
+hη_spec : ∀ ⦃a b : ↑unitInterval × ↑unitInterval⦄, dist a b < η → dist (g a) (g b) < ε
+hN_gt : 1 / η < ↑0
+h0 : ¬0 < 0
+this : 0 < 1 / η
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PGridAvoid.lean:275:29: error: linarith failed to find a contradiction
+case h1
+g : ↑unitInterval × ↑unitInterval → E5G
+hg : Continuous g
+y0 : E5G
+δ ε : ℝ
+hδ : 0 < δ
+hε : 0 < ε
+hunif : UniformContinuous g
+η : ℝ
+hη : η > 0
+hη_spec : ∀ ⦃a b : ↑unitInterval × ↑unitInterval⦄, dist a b < η → dist (g a) (g b) < ε
+N : ℕ
+hN_gt : 1 / η < ↑N
+hN : 0 < N
+hN_inv : 1 / ↑N < η
+ij : Fin N × Fin N
+i0 : Fin (N + 1) := ⟨↑ij.1, ⋯⟩
+i1 : Fin (N + 1) := ⟨↑ij.1 + 1, ⋯⟩
+j0 : Fin (N + 1) := ⟨↑ij.2, ⋯⟩
+j1 : Fin (N + 1) := ⟨↑ij.2 + 1, ⋯⟩
+v00 : E5G := g (gridPt N hN i0, gridPt N hN j0)
+v01 : E5G := g (gridPt N hN i0, gridPt N hN j1)
+v10 : E5G := g (gridPt N hN i1, gridPt N hN j0)
+v11 : E5G := g (gridPt N hN i1, gridPt N hN j1)
+w : E5G
+hw0 : w ≠ 0
+hw1 : ⟪w, v01 - v00⟫ = 0
+hw2 : ⟪w, v10 - v00⟫ = 0
+hw3 : ⟪w, v11 - v00⟫ = 0
+hv01 : ⟪w, v01⟫ = ⟪w, v00⟫
+hv10 : ⟪w, v10⟫ = ⟪w, v00⟫
+hv11 : ⟪w, v11⟫ = ⟪w, v00⟫
+p : ↑unitInterval × ↑unitInterval
+hp1 : gridCell N hN p.1 = ij.1
+hp2 : gridCell N hN p.2 = ij.2
+ha : hat1D N i0 p.1 + hat1D N i1 p.1 = 1
+hb : hat1D N j0 p.2 + hat1D N j1 p.2 = 1
+a✝ :
+  hat1D N i0 p.1 * hat1D N j0 p.2 * ⟪w, v00⟫ + hat1D N i0 p.1 * hat1D N j1 p.2 * ⟪w, v00⟫ +
+        hat1D N i1 p.1 * hat1D N j0 p.2 * ⟪w, v00⟫ +
+      hat1D N i1 p.1 * hat1D N j1 p.2 * ⟪w, v00⟫ <
+    ⟪w, v00⟫
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=2547968 secs=133 run=014-H2PGridAvoid

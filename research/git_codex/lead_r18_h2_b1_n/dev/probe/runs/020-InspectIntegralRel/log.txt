@@ -1,0 +1,97 @@
+@[reducible] def DifferentialGeometry.Topology.integralRelativeHomology.{u} : {X : Type u} →
+  [TopologicalSpace X] → ℕ → Set X → ModuleCat ℤ :=
+fun {X} [TopologicalSpace X] n A =>
+  HomologicalComplex.homology (DifferentialGeometry.Topology.integralRelativeChains A) n
+def DifferentialGeometry.Topology.integralRelativeChains.{u} : {X : Type u} →
+  [TopologicalSpace X] → Set X → ChainComplex (ModuleCat ℤ) ℕ :=
+fun {X} [TopologicalSpace X] A =>
+  CategoryTheory.Limits.cokernel
+    (DifferentialGeometry.Topology.integralSingularChainMap (DifferentialGeometry.Topology.singularSubspaceInclusion A))
+@[reducible] def DifferentialGeometry.Topology.integralSingularCoefficients.{u} : ModuleCat ℤ :=
+↧(ULift.{u, 0} ℤ)
+def DifferentialGeometry.Topology.relHomologyVanishes.{u} : (X : Type u) → [TopologicalSpace X] → Set X → Prop :=
+fun X [TopologicalSpace X] A =>
+  ∀ (n : ℕ),
+    CategoryTheory.Limits.IsZero
+      (DifferentialGeometry.Topology.SingularPair.relativeHomology
+        DifferentialGeometry.Topology.SingularPair.integerCoefficients (↧X) A n)
+  DifferentialGeometry.Topology.integralRelativeChainSequence : {X : Type u} → [TopologicalSpace X] → Set X → CategoryTheory.ShortComplex (ChainComplex (ModuleCat ℤ) ℕ)
+  DifferentialGeometry.Topology.integralRelativeConnecting_liftCycles_apply : ∀ {X : Type u} [inst : TopologicalSpace X] (n : ℕ) (A : Set X)
+  (z :
+    DifferentialGeometry.Topology.integralSingularCoefficients ⟶
+      (DifferentialGeometry.Topology.integralSingularChains X).X (n + 2))
+  (hz :
+    CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.comp z
+          ((CategoryTheory.Limits.cokernel.π
+                (DifferentialGeometry.Topology.integralSingularChainMap
+                  (DifferentialGeometry.Topology.singularSubspaceInclusion A))).f
+            (n + 2)))
+        ((DifferentialGeometry.Topology.integralRelativeChains A).d (n + 2) (n + 1)) =
+      0)
+  (a :
+    DifferentialGeometry.Topology.integralSingularCoefficients ⟶
+      (DifferentialGeometry.Topology.integralSingularChains ↑A).X (n + 1))
+  (hac :
+    CategoryTheory.CategoryStruct.comp a ((DifferentialGeometry.Topology.integralSingularChains ↑A).d (n + 1) n) = 0),
+  CategoryTheory.CategoryStruct.comp a
+        ((DifferentialGeometry.Topology.integralSingularChainMap
+              (DifferentialGeometry.Topology.singularSubspaceInclusion A)).f
+          (n + 1)) =
+      CategoryTheory.CategoryStruct.comp z
+        ((DifferentialGeometry.Topology.integralSingularChains X).d (n + 2) (n + 1)) →
+    (DifferentialGeometry.Topology.integralRelativeConnecting (n + 1) A)
+        ((CategoryTheory.ConcreteCategory.hom
+            (CategoryTheory.CategoryStruct.comp
+              (HomologicalComplex.liftCycles (DifferentialGeometry.Topology.integralRelativeChains A)
+                (CategoryTheory.CategoryStruct.comp z
+                  ((CategoryTheory.Limits.cokernel.π
+                        (DifferentialGeometry.Topology.integralSingularChainMap
+                          (DifferentialGeometry.Topology.singularSubspaceInclusion A))).f
+                    (n + 2)))
+                (n + 1) ⋯ hz)
+              (HomologicalComplex.homologyπ (DifferentialGeometry.Topology.integralRelativeChains A) (n + 2))))
+          { down := 1 }) =
+      (CategoryTheory.ConcreteCategory.hom
+          (CategoryTheory.CategoryStruct.comp
+            (HomologicalComplex.liftCycles (DifferentialGeometry.Topology.integralSingularChains ↑A) a n ⋯ hac)
+            (HomologicalComplex.homologyπ (DifferentialGeometry.Topology.integralSingularChains ↑A) (n + 1))))
+        { down := 1 }
+  DifferentialGeometry.Topology.integralRelativeChainSequence_shortExact : ∀ {X : Type u} [inst : TopologicalSpace X] (A : Set X),
+  (DifferentialGeometry.Topology.integralRelativeChainSequence A).ShortExact
+  DifferentialGeometry.Topology.integralRelativeConnectingEquivOfContractible : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    [ContractibleSpace X] →
+      (n : ℕ) →
+        n ≠ 0 →
+          (A : Set X) →
+            ↑(DifferentialGeometry.Topology.integralRelativeHomology (n + 1) A) ≃ₗ[ℤ]
+              ↑(DifferentialGeometry.Topology.integralSingularHomology n ↑A)
+  DifferentialGeometry.Topology.integralRelativeHomology : {X : Type u} → [TopologicalSpace X] → ℕ → Set X → ModuleCat ℤ
+  DifferentialGeometry.Topology.SingularPair.Sphere.integralHomologyTopUnitSphereIso : (n : ℕ) →
+  n ≠ 0 →
+    (DifferentialGeometry.Topology.SingularPair.singularHomology
+        DifferentialGeometry.Topology.SingularPair.integerCoefficients
+        (↧↑(DifferentialGeometry.Topology.SingularPair.unitSphere n)) n ≅
+      DifferentialGeometry.Topology.SingularPair.integerCoefficients)
+  DifferentialGeometry.Topology.integralRelative_exact_subspace : ∀ {X : Type u} [inst : TopologicalSpace X] (n : ℕ) (A : Set X),
+  Function.Exact ⇑(DifferentialGeometry.Topology.integralRelativeConnecting n A)
+    ⇑(DifferentialGeometry.Topology.integralSingularHomologyMap n
+        (DifferentialGeometry.Topology.singularSubspaceInclusion A))
+  DifferentialGeometry.Topology.integralRelativeChains : {X : Type u} → [TopologicalSpace X] → Set X → ChainComplex (ModuleCat ℤ) ℕ
+  DifferentialGeometry.Topology.integralRelative_exact_absolute : ∀ {X : Type u} [inst : TopologicalSpace X] (n : ℕ) (A : Set X),
+  Function.Exact
+    ⇑(DifferentialGeometry.Topology.integralSingularHomologyMap n
+        (DifferentialGeometry.Topology.singularSubspaceInclusion A))
+    ⇑(DifferentialGeometry.Topology.integralAbsoluteToRelative n A)
+  DifferentialGeometry.Topology.integralRelativeConnecting : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (n : ℕ) →
+      (A : Set X) →
+        ↑(DifferentialGeometry.Topology.integralRelativeHomology (n + 1) A) →ₗ[ℤ]
+          ↑(DifferentialGeometry.Topology.integralSingularHomology n ↑A)
+  DifferentialGeometry.Topology.integralRelative_exact_relative : ∀ {X : Type u} [inst : TopologicalSpace X] (n : ℕ) (A : Set X),
+  Function.Exact ⇑(DifferentialGeometry.Topology.integralAbsoluteToRelative (n + 1) A)
+    ⇑(DifferentialGeometry.Topology.integralRelativeConnecting n A)
+
+exit=0 killed=None peak_rss_kb=3255120 secs=104 run=020-InspectIntegralRel

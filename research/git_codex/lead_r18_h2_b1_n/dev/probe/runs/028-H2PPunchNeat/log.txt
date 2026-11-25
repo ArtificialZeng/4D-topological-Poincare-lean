@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchNeat.lean:206:43: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+B : ShellChartBall U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+hsub : B.outerOpen ⊆ interior A
+hgt_int : ∀ x ∈ interior A, N.c < N.ρ x
+hr : 0 < B.radius
+ψ : ContDiffBump B.y0 := { rIn := 5 * B.radius / 4, rOut := 3 * B.radius / 2, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+q : E5 → ℝ := fun y => N.c + (‖y - B.y0‖ ^ 2 - B.radius ^ 2)
+hq_sm : ContDiff ℝ ∞ q
+ρ' : ↑(W U) → ℝ :=
+  fun x => if x ∈ B.chart.source then (1 - ↑ψ (B.toE5 x)) * N.ρ x + ↑ψ (B.toE5 x) * q (B.toE5 x) else N.ρ x
+hρ'_off : ∀ x ∉ B.midClosed, ρ' x = N.ρ x
+hρ'_in : ∀ x ∈ B.toW '' Metric.ball B.y0 (5 * B.radius / 4), ρ' x = q (B.toE5 x)
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hρ'_eq : A \ B.openBall = {x | N.c ≤ ρ' x}
+hbdry_eq : ∀ x ∈ cylinderBoundary U, ρ' x = N.ρ x
+x : ↑(W U)
+hxc : ρ' x = N.c
+hx : x ∈ B.midClosed
+hsrc : x ∈ B.chart.source
+hy : B.toE5 x ∈ Metric.closedBall B.y0 (3 * B.radius / 2)
+hgtN : N.c < N.ρ x
+hdist : dist (B.toE5 x) B.y0 = B.radius
+γE : ℝ → E5 := fun t => B.y0 + (1 + t) • (B.toE5 x - B.y0)
+γ : ℝ → ↑(W U) := fun t => B.toW (γE t)
+hγE_dist : ∀ (t : ℝ), dist (γE t) B.y0 = |1 + t| * B.radius
+hγ0 : γ 0 = x
+hγ_sm : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ γ 0
+t : ℝ
+ht : |t| < 1 / 8
+h1t : 0 < 1 + t
+a✝ : 5 * B.radius / 4 ≤ (1 + t) * B.radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/dev/probe/H2PPunchNeat.lean:231:83: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+
+exit=1 killed=None peak_rss_kb=4903056 secs=220 run=028-H2PPunchNeat
