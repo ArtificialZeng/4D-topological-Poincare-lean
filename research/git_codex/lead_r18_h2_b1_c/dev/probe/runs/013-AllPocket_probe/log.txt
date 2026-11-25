@@ -1,0 +1,1104 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:232:13: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.congr_fun`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:227:39: error: unsolved goals
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+f : M → ℝ
+γ : ℝ → M
+hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ 0
+d : ℝ
+hd : HasDerivAt (f ∘ γ) d 0
+hne : d ≠ 0
+hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f (γ 0)
+hcrit : Morse.IsCriticalPointAt I f (γ 0)
+hcomp :
+  ↑(NormedSpace.fromTangentSpace ((f ∘ γ) 0)).symm ∘SL fderiv ℝ (f ∘ γ) 0 ∘SL ↑(NormedSpace.fromTangentSpace 0) = 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:319:21: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+he_cont : Continuous[_, inst✝³] fun q => ↑e.symm ↑q.1
+ht_cont : Continuous fun q => ↑q.2
+hz₀_side : z₀ ∈ sideSet U Side.top
+S_P : Set P := Side.casesOn Side.top e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : Side.top = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+q : Dom₁
+a✝ : ((fun x => 1) - fun q => ↑q.2) q < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:319:51: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+he_cont : Continuous[_, inst✝³] fun q => ↑e.symm ↑q.1
+ht_cont : Continuous fun q => ↑q.2
+hz₀_side : z₀ ∈ sideSet U Side.top
+S_P : Set P := Side.casesOn Side.top e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : Side.top = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+q : Dom₁
+a✝ : 1 < ((fun x => 1) - fun q => ↑q.2) q
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:371:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?m.2616 ?m.2617
+in the target expression
+  (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩) ∈ Metric.ball q₀ δ₂
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+s : Side
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_side : z₀ ∈ sideSet U s
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+S_P : Set P := Side.casesOn s e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : s = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+hlift_cont : Continuous[_, instTopologicalSpaceSubtype] liftW
+q₀ : Dom₁ := (⟨c₀, ⋯⟩, ⟨0, ⋯⟩)
+hlift_q₀ : liftW q₀ = z₀
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hnhds : Metric.ball q₀ δ₂ ⊆ liftW ⁻¹' OpenGood
+r : ℝ := min (r₁ / 3) (min (δ₂ / 4) (1 / 16))
+hr : 0 < r
+hr_r₁ : 3 * r ≤ r₁
+hr_δ₂ : 2 * r < δ₂
+G : Set ↑(W U) := {x | (↑x).1 ∈ S_P ∧ vdist U s x < 1 / 2}
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+u : ↑(W U) → ℝ := fun x => (r ^ 2)⁻¹ * (‖↑e (↑x).1 - c₀‖ ^ 2 + vdist U s x ^ 2)
+he_src : ∀ x ∈ G, (↑x).1 ∈ e.source
+hu_sm : ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ u G
+B4_model : Set (Euclidean4 × ℝ) := {q | ‖q.1‖ ^ 2 + q.2 ^ 2 ≤ 4 ∧ 0 ≤ q.2}
+hB4_comp : IsCompact B4_model
+q_in_dom : ∀ {q : Euclidean4 × ℝ}, q ∈ B4_model → c₀ + r • q.1 ∈ Metric.closedBall c₀ r₁ ∧ r * q.2 ∈ Icc 0 (1 / 2)
+uncoords : ↑B4_model → ↑(W U) := fun q => liftW (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩)
+hunc_cont : Continuous[_, instTopologicalSpaceSubtype] uncoords
+q : ↑B4_model
+hq1 : ‖(↑q).1‖ ≤ 2
+hq2 : (↑q).2 ≤ 2
+⊢ (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩) ∈ Metric.ball q₀ δ₂
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:384:51: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+s : Side
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_side : z₀ ∈ sideSet U s
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+S_P : Set P := Side.casesOn s e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : s = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+hlift_cont : Continuous[_, instTopologicalSpaceSubtype] liftW
+q₀ : Dom₁ := (⟨c₀, ⋯⟩, ⟨0, ⋯⟩)
+hlift_q₀ : liftW q₀ = z₀
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hnhds : Metric.ball q₀ δ₂ ⊆ liftW ⁻¹' OpenGood
+r : ℝ := min (r₁ / 3) (min (δ₂ / 4) (1 / 16))
+hr : 0 < r
+hr_r₁ : 3 * r ≤ r₁
+hr_δ₂ : 2 * r < δ₂
+G : Set ↑(W U) := {x | (↑x).1 ∈ S_P ∧ vdist U s x < 1 / 2}
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+u : ↑(W U) → ℝ := fun x => (r ^ 2)⁻¹ * (‖↑e (↑x).1 - c₀‖ ^ 2 + vdist U s x ^ 2)
+he_src : ∀ x ∈ G, (↑x).1 ∈ e.source
+hu_sm : ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ u G
+B4_model : Set (Euclidean4 × ℝ) := {q | ‖q.1‖ ^ 2 + q.2 ^ 2 ≤ 4 ∧ 0 ≤ q.2}
+hB4_comp : IsCompact B4_model
+q_in_dom : ∀ {q : Euclidean4 × ℝ}, q ∈ B4_model → c₀ + r • q.1 ∈ Metric.closedBall c₀ r₁ ∧ r * q.2 ∈ Icc 0 (1 / 2)
+uncoords : ↑B4_model → ↑(W U) := fun q => liftW (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩)
+hunc_cont : Continuous[_, instTopologicalSpaceSubtype] uncoords
+hunc_OG : ∀ (q : ↑B4_model), uncoords q ∈ OpenGood
+q : ↑B4_model
+hVE : c₀ + r • (↑q).1 ∈ V_E
+hq2 : (↑q).2 ≤ 2
+hr_16 : r ≤ 1 / 16
+hv : vdist U s (uncoords q) = r * (↑q).2
+hx1 : (↑(uncoords q)).1 = ↑e.symm (c₀ + r • (↑q).1)
+he1 : ↑e (↑(uncoords q)).1 - c₀ = r • (↑q).1
+a✝ : 1 / 2 ≤ r * (↑q).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:386:68: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:443:64: error: 'change' tactic failed, pattern
+  ↑e.symm (↑e (↑x).1) ∈ ?m.4457
+is not definitionally equal to target
+  ↑(chartAt Euclidean4 p₀) (↑x).1 ∈ ↑e.symm ⁻¹' S_P
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:467:73: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => vdist U Side.bottom (uncoords ⟨↑q, ⋯⟩) = r * _a
+Error: Application type mismatch: The argument
+  q.property
+has type
+  ↑q ∈ Half5
+but is expected to have type
+  ‖(↑q).1‖ ^ 2 + _a ^ 2 ≤ 1 ∧ 0 ≤ _a
+in the application
+  q.property.left
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+q₀ : Dom₁ := (⟨c₀, ⋯⟩, ⟨0, ⋯⟩)
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+r : ℝ := min (r₁ / 3) (min (δ₂ / 4) (1 / 16))
+hr : 0 < r
+hr_r₁ : 3 * r ≤ r₁
+hr_δ₂ : 2 * r < δ₂
+B4_model : Set (Euclidean4 × ℝ) := {q | ‖q.1‖ ^ 2 + q.2 ^ 2 ≤ 4 ∧ 0 ≤ q.2}
+hB4_comp : IsCompact B4_model
+q_in_dom : ∀ {q : Euclidean4 × ℝ}, q ∈ B4_model → c₀ + r • q.1 ∈ Metric.closedBall c₀ r₁ ∧ r * q.2 ∈ Icc 0 (1 / 2)
+this : CompactSpace ↑Half5 :=
+  isCompact_iff_compactSpace.mp
+    (IsCompact.of_isClosed_subset hB4_comp
+      (IsClosed.inter
+        (isClosed_le
+          (Continuous.add (Continuous.pow (Continuous.norm continuous_fst) 2) (Continuous.pow continuous_snd 2))
+          continuous_const)
+        (isClosed_le continuous_const continuous_snd))
+      fun q hq =>
+      ⟨LE.le.trans hq.left
+          (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl true)),
+        hq.right⟩)
+q : ↑Half5
+hz₀_side : z₀ ∈ sideSet U Side.bottom
+S_P : Set P := Side.casesOn Side.bottom e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : Side.bottom = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+hlift_cont : Continuous[_, instTopologicalSpaceSubtype] liftW
+hlift_q₀ : liftW q₀ = z₀
+hnhds : Metric.ball q₀ δ₂ ⊆ liftW ⁻¹' OpenGood
+G : Set ↑(W U) := {x | (↑x).1 ∈ S_P ∧ vdist U Side.bottom x < 1 / 2}
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+u : ↑(W U) → ℝ := fun x => (r ^ 2)⁻¹ * (‖↑e (↑x).1 - c₀‖ ^ 2 + vdist U Side.bottom x ^ 2)
+he_src : ∀ x ∈ G, (↑x).1 ∈ e.source
+hu_sm : ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ u G
+uncoords : ↑B4_model → ↑(W U) := fun q => liftW (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩)
+hunc_cont : Continuous[_, instTopologicalSpaceSubtype] uncoords
+hunc_OG : ∀ (q : ↑B4_model), uncoords q ∈ OpenGood
+hunc_read :
+  ∀ (q : ↑B4_model),
+    uncoords q ∈ G ∧
+      ↑e (↑(uncoords q)).1 - c₀ = r • (↑q).1 ∧
+        vdist U Side.bottom (uncoords q) = r * (↑q).2 ∧ u (uncoords q) = ‖(↑q).1‖ ^ 2 + (↑q).2 ^ 2
+coords : ↑(W U) → Euclidean4 × ℝ := fun x => (r⁻¹ • (↑e (↑x).1 - c₀), r⁻¹ * vdist U Side.bottom x)
+hleft_unc : ∀ {x : ↑(W U)}, x ∈ G → u x ≤ 4 → ∃ (hm : coords x ∈ B4_model), uncoords ⟨coords x, hm⟩ = x
+closedBall4 : Set ↑(W U) := {x | x ∈ G ∧ u x ≤ 4}
+hCB4_eq : closedBall4 = range uncoords
+hCB4_comp : IsCompact closedBall4
+closedPocket : Set ↑(W U) := {x | x ∈ G ∧ u x ≤ 1}
+openPocket : Set ↑(W U) := {x | x ∈ G ∧ u x < 1}
+hemiPocket : Set ↑(W U) := {x | x ∈ G ∧ u x = 1}
+hopen_isOpen : IsOpen[instTopologicalSpaceSubtype] openPocket
+embRaw : ↑Half5 → ↑(W U) := fun q => uncoords ⟨↑q, ⋯⟩
+hemb_cont : Continuous[_, instTopologicalSpaceSubtype] embRaw
+hemb_inj : Injective embRaw
+hemb_range : range embRaw = closedPocket
+embHomeo : ↑Half5 ≃ₜ ↑closedPocket := ⋯.toHomeomorph.trans (Homeomorph.setCongr hemb_range)
+hclosed_comp : IsCompact closedPocket
+hhemi_comp : IsCompact hemiPocket
+rd :
+  uncoords ⟨↑q, ⋯⟩ ∈ G ∧
+    ↑e (↑(uncoords ⟨↑q, ⋯⟩)).1 - c₀ = r • (↑⟨↑q, ⋯⟩).1 ∧
+      vdist U Side.bottom (uncoords ⟨↑q, ⋯⟩) = r * (↑⟨↑q, ⋯⟩).2 ∧
+        u (uncoords ⟨↑q, ⋯⟩) = ‖(↑⟨↑q, ⋯⟩).1‖ ^ 2 + (↑⟨↑q, ⋯⟩).2 ^ 2
+h0 : (↑q).2 = 0
+hv : vdist U Side.bottom (uncoords ⟨↑q, ⋯⟩) = r * (↑⟨↑q, ⋯⟩).2
+⊢ 0 = level U (embRaw q)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:470:73: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => vdist U Side.top (uncoords ⟨↑q, ⋯⟩) = r * _a
+Error: Application type mismatch: The argument
+  q.property
+has type
+  ↑q ∈ Half5
+but is expected to have type
+  ‖(↑q).1‖ ^ 2 + _a ^ 2 ≤ 1 ∧ 0 ≤ _a
+in the application
+  q.property.left
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+lo hi : ℕ
+z₀ : ↑(W U)
+hz₀_int : z₀ ∈ interior A
+hz₀_band : z₀ ∈ H1.band R lo hi
+OpenGood : Set ↑(W U) := interior A ∩ H1.band R lo hi
+hOG_open : IsOpen[instTopologicalSpaceSubtype] OpenGood
+p₀ : P := (↑z₀).1
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 p₀
+c₀ : Euclidean4 := ↑e p₀
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+r₁ : ℝ := min (1 / 8) (δ₁ / 2)
+hr₁ : 0 < r₁
+Dom₁ : Type := ↑(Metric.closedBall c₀ r₁) × ↑(Icc 0 (1 / 2))
+q₀ : Dom₁ := (⟨c₀, ⋯⟩, ⟨0, ⋯⟩)
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+r : ℝ := min (r₁ / 3) (min (δ₂ / 4) (1 / 16))
+hr : 0 < r
+hr_r₁ : 3 * r ≤ r₁
+hr_δ₂ : 2 * r < δ₂
+B4_model : Set (Euclidean4 × ℝ) := {q | ‖q.1‖ ^ 2 + q.2 ^ 2 ≤ 4 ∧ 0 ≤ q.2}
+hB4_comp : IsCompact B4_model
+q_in_dom : ∀ {q : Euclidean4 × ℝ}, q ∈ B4_model → c₀ + r • q.1 ∈ Metric.closedBall c₀ r₁ ∧ r * q.2 ∈ Icc 0 (1 / 2)
+this : CompactSpace ↑Half5 :=
+  isCompact_iff_compactSpace.mp
+    (IsCompact.of_isClosed_subset hB4_comp
+      (IsClosed.inter
+        (isClosed_le
+          (Continuous.add (Continuous.pow (Continuous.norm continuous_fst) 2) (Continuous.pow continuous_snd 2))
+          continuous_const)
+        (isClosed_le continuous_const continuous_snd))
+      fun q hq =>
+      ⟨LE.le.trans hq.left
+          (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl true)),
+        hq.right⟩)
+q : ↑Half5
+hz₀_side : z₀ ∈ sideSet U Side.top
+S_P : Set P := Side.casesOn Side.top e.source (e.source ∩ ↑U)
+hSP_open : IsOpen[inst✝³] S_P
+hp₀_SP : p₀ ∈ S_P
+V_E : Set Euclidean4 := e.target ∩ ↑e.symm ⁻¹' S_P
+hVE_open : IsOpen V_E
+hball₁ : Metric.ball c₀ δ₁ ⊆ V_E
+hB₁_VE : Metric.closedBall c₀ r₁ ⊆ V_E
+liftW : Dom₁ → ↑(W U) :=
+  fun q => if hs : Side.top = Side.bottom then ⟨(↑e.symm ↑q.1, ⟨↑q.2, ⋯⟩), ⋯⟩ else ⟨(↑e.symm ↑q.1, ⟨1 - ↑q.2, ⋯⟩), ⋯⟩
+hlift_cont : Continuous[_, instTopologicalSpaceSubtype] liftW
+hlift_q₀ : liftW q₀ = z₀
+hnhds : Metric.ball q₀ δ₂ ⊆ liftW ⁻¹' OpenGood
+G : Set ↑(W U) := {x | (↑x).1 ∈ S_P ∧ vdist U Side.top x < 1 / 2}
+hG_open : IsOpen[instTopologicalSpaceSubtype] G
+u : ↑(W U) → ℝ := fun x => (r ^ 2)⁻¹ * (‖↑e (↑x).1 - c₀‖ ^ 2 + vdist U Side.top x ^ 2)
+he_src : ∀ x ∈ G, (↑x).1 ∈ e.source
+hu_sm : ContMDiffOn nativeModel 𝓘(ℝ, ℝ) ∞ u G
+uncoords : ↑B4_model → ↑(W U) := fun q => liftW (⟨c₀ + r • (↑q).1, ⋯⟩, ⟨r * (↑q).2, ⋯⟩)
+hunc_cont : Continuous[_, instTopologicalSpaceSubtype] uncoords
+hunc_OG : ∀ (q : ↑B4_model), uncoords q ∈ OpenGood
+hunc_read :
+  ∀ (q : ↑B4_model),
+    uncoords q ∈ G ∧
+      ↑e (↑(uncoords q)).1 - c₀ = r • (↑q).1 ∧
+        vdist U Side.top (uncoords q) = r * (↑q).2 ∧ u (uncoords q) = ‖(↑q).1‖ ^ 2 + (↑q).2 ^ 2
+coords : ↑(W U) → Euclidean4 × ℝ := fun x => (r⁻¹ • (↑e (↑x).1 - c₀), r⁻¹ * vdist U Side.top x)
+hleft_unc : ∀ {x : ↑(W U)}, x ∈ G → u x ≤ 4 → ∃ (hm : coords x ∈ B4_model), uncoords ⟨coords x, hm⟩ = x
+closedBall4 : Set ↑(W U) := {x | x ∈ G ∧ u x ≤ 4}
+hCB4_eq : closedBall4 = range uncoords
+hCB4_comp : IsCompact closedBall4
+closedPocket : Set ↑(W U) := {x | x ∈ G ∧ u x ≤ 1}
+openPocket : Set ↑(W U) := {x | x ∈ G ∧ u x < 1}
+hemiPocket : Set ↑(W U) := {x | x ∈ G ∧ u x = 1}
+hopen_isOpen : IsOpen[instTopologicalSpaceSubtype] openPocket
+embRaw : ↑Half5 → ↑(W U) := fun q => uncoords ⟨↑q, ⋯⟩
+hemb_cont : Continuous[_, instTopologicalSpaceSubtype] embRaw
+hemb_inj : Injective embRaw
+hemb_range : range embRaw = closedPocket
+embHomeo : ↑Half5 ≃ₜ ↑closedPocket := ⋯.toHomeomorph.trans (Homeomorph.setCongr hemb_range)
+hclosed_comp : IsCompact closedPocket
+hhemi_comp : IsCompact hemiPocket
+rd :
+  uncoords ⟨↑q, ⋯⟩ ∈ G ∧
+    ↑e (↑(uncoords ⟨↑q, ⋯⟩)).1 - c₀ = r • (↑⟨↑q, ⋯⟩).1 ∧
+      vdist U Side.top (uncoords ⟨↑q, ⋯⟩) = r * (↑⟨↑q, ⋯⟩).2 ∧
+        u (uncoords ⟨↑q, ⋯⟩) = ‖(↑⟨↑q, ⋯⟩).1‖ ^ 2 + (↑⟨↑q, ⋯⟩).2 ^ 2
+h0 : (↑q).2 = 0
+hv : vdist U Side.top (uncoords ⟨↑q, ⋯⟩) = r * (↑⟨↑q, ⋯⟩).2
+⊢ 1 = level U (embRaw q)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:527:49: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  mem_nhdsSet_iff_forall.mp hχ0 t ht
+has type
+  (𝓝 t).1 {x | (fun x => χ x = 0) x}
+which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:528:48: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  mem_nhdsSet_iff_forall.mp hχ1 t ht
+has type
+  (𝓝 t).1 {x | (fun x => χ x = 1) x}
+which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:532:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:533:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:539:97: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:549:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:549:94: error: Application type mismatch: The argument
+  LT.lt.le (hN_int x hxCB)
+has type
+  N.c ≤ N.ρ x
+but is expected to have type
+  0 ≤ ?m.1559
+in the application
+  mul_nonneg (sub_nonneg.mpr (hχ (C.u x)).right) (LT.lt.le (hN_int x hxCB))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:556:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:564:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:569:67: error: Application type mismatch: The argument
+  LT.lt.le (hN_int x hxCB)
+has type
+  N.c ≤ N.ρ x
+but is expected to have type
+  0 ≤ ?m.2000
+in the application
+  mul_nonneg (sub_nonneg.mpr (hχ (C.u x)).right) (LT.lt.le (hN_int x hxCB))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:575:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:581:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:582:72: error: unsolved goals
+case e'_8
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+⊢ (fun τ => N.c + τ * 2 + τ ^ 2) = fun x => N.c + ((fun y => id y * 2) + id ^ 2) x
+
+case e'_9
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+⊢ 2 = 2 * 1 + ↑2 * id 0 ^ (2 - 1) * 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:594:70: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:602:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:608:94: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:636:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:645:110: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:653:91: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:715:58: error: unsolved goals
+case e'_8
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+hd_quad : HasDerivAt (fun τ => N.c + (2 * τ + τ ^ 2)) 2 0
+hbot_reg_hemi :
+  ∀ {p : P}, (bottom ↑U) p ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((bottom ↑U) q)) p
+htop_reg_hemi :
+  ∀ {u_pt : ↥U},
+    (top ↑U) u_pt ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((top ↑U) q)) u_pt
+x : ↑(W U)
+hx : x ∈ C.hemiPocket
+hp' : x ∈ C.G ∧ C.u x = 1
+hv0 : ¬vdist U s x = 0
+hv_pos : 0 < vdist U s x
+hv_lt : vdist U s x < 1 / 2
+ha₀ : level U x ∈ Ioo 0 1
+a₀ : ℝ := level U x
+δ : ℝ := min (a₀ / 2) ((1 - a₀) / 2)
+hδ : 0 < δ
+hfun : ℝ → ℝ := fun τ => a₀ + δ * τ / (1 + τ ^ 2)
+hh_in : ∀ (τ : ℝ), hfun τ ∈ Ioo 0 1
+hh_sm : ContDiff ℝ ∞ hfun
+hI : ℝ → ↑unitInterval := fun τ => ⟨hfun τ, ⋯⟩
+hhI_sm : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ hI
+γW : ℝ → ↑(W U) := fun τ => ⟨((↑x).1, hI τ), ⋯⟩
+hγW0 : γW 0 = x
+hγW_sm : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ γW 0
+⊢ (fun τ => δ * τ) = fun y => δ * id y
+
+case e'_9
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+hd_quad : HasDerivAt (fun τ => N.c + (2 * τ + τ ^ 2)) 2 0
+hbot_reg_hemi :
+  ∀ {p : P}, (bottom ↑U) p ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((bottom ↑U) q)) p
+htop_reg_hemi :
+  ∀ {u_pt : ↥U},
+    (top ↑U) u_pt ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((top ↑U) q)) u_pt
+x : ↑(W U)
+hx : x ∈ C.hemiPocket
+hp' : x ∈ C.G ∧ C.u x = 1
+hv0 : ¬vdist U s x = 0
+hv_pos : 0 < vdist U s x
+hv_lt : vdist U s x < 1 / 2
+ha₀ : level U x ∈ Ioo 0 1
+a₀ : ℝ := level U x
+δ : ℝ := min (a₀ / 2) ((1 - a₀) / 2)
+hδ : 0 < δ
+hfun : ℝ → ℝ := fun τ => a₀ + δ * τ / (1 + τ ^ 2)
+hh_in : ∀ (τ : ℝ), hfun τ ∈ Ioo 0 1
+hh_sm : ContDiff ℝ ∞ hfun
+hI : ℝ → ↑unitInterval := fun τ => ⟨hfun τ, ⋯⟩
+hhI_sm : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ hI
+γW : ℝ → ↑(W U) := fun τ => ⟨((↑x).1, hI τ), ⋯⟩
+hγW0 : γW 0 = x
+hγW_sm : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ γW 0
+⊢ δ = δ * 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:716:62: error: unsolved goals
+case e'_8
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+hd_quad : HasDerivAt (fun τ => N.c + (2 * τ + τ ^ 2)) 2 0
+hbot_reg_hemi :
+  ∀ {p : P}, (bottom ↑U) p ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((bottom ↑U) q)) p
+htop_reg_hemi :
+  ∀ {u_pt : ↥U},
+    (top ↑U) u_pt ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((top ↑U) q)) u_pt
+x : ↑(W U)
+hx : x ∈ C.hemiPocket
+hp' : x ∈ C.G ∧ C.u x = 1
+hv0 : ¬vdist U s x = 0
+hv_pos : 0 < vdist U s x
+hv_lt : vdist U s x < 1 / 2
+ha₀ : level U x ∈ Ioo 0 1
+a₀ : ℝ := level U x
+δ : ℝ := min (a₀ / 2) ((1 - a₀) / 2)
+hδ : 0 < δ
+hfun : ℝ → ℝ := fun τ => a₀ + δ * τ / (1 + τ ^ 2)
+hh_in : ∀ (τ : ℝ), hfun τ ∈ Ioo 0 1
+hh_sm : ContDiff ℝ ∞ hfun
+hI : ℝ → ↑unitInterval := fun τ => ⟨hfun τ, ⋯⟩
+hhI_sm : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ hI
+γW : ℝ → ↑(W U) := fun τ => ⟨((↑x).1, hI τ), ⋯⟩
+hγW0 : γW 0 = x
+hγW_sm : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ γW 0
+hd1 : HasDerivAt (fun τ => δ * τ) δ 0
+⊢ (fun τ => 1 + τ ^ 2) = fun x => 1 + (id ^ 2) x
+
+case e'_9
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+N : H1.NeatFrontier U A
+s : Side
+lo hi : ℕ
+hz₀ : (interior A ∩ H1.band R lo hi ∩ sideSet U s).Nonempty
+C : RawChartPocket R A s lo hi
+e : OpenPartialHomeomorph P Euclidean4 := chartAt Euclidean4 C.p₀
+hu_cont : ContinuousOn C.u C.G
+hmem_CB4 : ∀ (x : ↑(W U)), x ∈ C.closedBall4 ↔ x ∈ C.G ∧ C.u x ≤ 4
+hmem_CP : ∀ (x : ↑(W U)), x ∈ C.closedPocket ↔ x ∈ C.G ∧ C.u x ≤ 1
+hmem_OP : ∀ (x : ↑(W U)), x ∈ C.openPocket ↔ x ∈ C.G ∧ C.u x < 1
+hmem_HP : ∀ (x : ↑(W U)), x ∈ C.hemiPocket ↔ x ∈ C.G ∧ C.u x = 1
+χ : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, ℝ), ℝ⟯
+hχ0 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Ici 4), χ x = 0
+hχ1 : ∀ᶠ (x : ℝ) in 𝓝ˢ (Iic 2), χ x = 1
+hχ : ∀ (x : ℝ), χ x ∈ Icc 0 1
+hχ_zero : ∀ (t : ℝ), 4 ≤ t → χ t = 0
+hχ_one : ∀ t ≤ 2, χ t = 1
+ρ' : ↑(W U) → ℝ := fun x => if x ∈ C.G then (1 - χ (C.u x)) * N.ρ x + χ (C.u x) * (N.c + (C.u x - 1)) else N.ρ x
+hρ'_off_CB4 : ∀ x ∉ C.closedBall4, ρ' x = N.ρ x
+hρ'_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ'
+hN_int : ∀ y ∈ C.closedBall4, N.c < N.ρ y
+hnew_eq : A \ C.openPocket = {x | N.c ≤ ρ' x}
+hlevel_iff : ∀ (x : ↑(W U)), ρ' x = N.c ↔ N.ρ x = N.c ∨ x ∈ C.hemiPocket
+g : ↑(W U) → ℝ := fun y => N.c + (C.u y - 1)
+hρ'_eq_g : ∀ x ∈ C.hemiPocket, ρ' =ᶠ[𝓝 x] g
+hd_quad : HasDerivAt (fun τ => N.c + (2 * τ + τ ^ 2)) 2 0
+hbot_reg_hemi :
+  ∀ {p : P}, (bottom ↑U) p ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((bottom ↑U) q)) p
+htop_reg_hemi :
+  ∀ {u_pt : ↥U},
+    (top ↑U) u_pt ∈ C.hemiPocket → ¬Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun q => ρ' ((top ↑U) q)) u_pt
+x : ↑(W U)
+hx : x ∈ C.hemiPocket
+hp' : x ∈ C.G ∧ C.u x = 1
+hv0 : ¬vdist U s x = 0
+hv_pos : 0 < vdist U s x
+hv_lt : vdist U s x < 1 / 2
+ha₀ : level U x ∈ Ioo 0 1
+a₀ : ℝ := level U x
+δ : ℝ := min (a₀ / 2) ((1 - a₀) / 2)
+hδ : 0 < δ
+hfun : ℝ → ℝ := fun τ => a₀ + δ * τ / (1 + τ ^ 2)
+hh_in : ∀ (τ : ℝ), hfun τ ∈ Ioo 0 1
+hh_sm : ContDiff ℝ ∞ hfun
+hI : ℝ → ↑unitInterval := fun τ => ⟨hfun τ, ⋯⟩
+hhI_sm : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ hI
+γW : ℝ → ↑(W U) := fun τ => ⟨((↑x).1, hI τ), ⋯⟩
+hγW0 : γW 0 = x
+hγW_sm : ContMDiffAt 𝓘(ℝ, ℝ) nativeModel ∞ γW 0
+hd1 : HasDerivAt (fun τ => δ * τ) δ 0
+⊢ 0 = ↑2 * id 0 ^ (2 - 1) * 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:727:52: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:733:120: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:748:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace Euclidean4 ↑↑U
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1308:57: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑(eG (tG p)) ∈ A' ↔ ↑p.2 ≤ 0
+Error: Application type mismatch: The argument
+  K.neatNew
+has type
+  H1.NeatFrontier U (A \ K.openPocket)
+but is expected to have type
+  H1.NeatFrontier U _a
+in the application
+  K.neatNew.ρ
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+hA : IsClosed[instTopologicalSpaceSubtype] A
+hF_comp : IsCompact (frontier A)
+s : Side
+lo hi : ℕ
+K : PocketInTail R A s lo hi
+h2 : H1.Inv2 A
+h5 : H1.Inv5 A
+A' : Set ↑(W U) := A \ K.openPocket
+hA'_closed : IsClosed[instTopologicalSpaceSubtype] A'
+hEq : frontier A' = {x | K.neatNew.ρ x = K.neatNew.c}
+ε : ℝ
+hε : 0 < ε
+G : Set ↑(W U)
+hG : IsOpen[instTopologicalSpaceSubtype] G
+left✝ : G ⊆ univ
+eG : ↑{x | K.neatNew.ρ x = K.neatNew.c} × ↑(Ioo (-ε) ε) ≃ₜ ↑G
+hzG : ∀ (x : ↑{x | K.neatNew.ρ x = K.neatNew.c}) (h0 : 0 ∈ Ioo (-ε) ε), ↑(eG (x, ⟨0, h0⟩)) = ↑x
+hlG : ∀ (q : ↑{x | K.neatNew.ρ x = K.neatNew.c} × ↑(Ioo (-ε) ε)), K.neatNew.ρ ↑(eG q) = K.neatNew.c + ↑q.2
+tG : ↑(frontier A') × ↑(Ioo (-ε) ε) ≃ₜ ↑{x | K.neatNew.ρ x = K.neatNew.c} × ↑(Ioo (-ε) ε) :=
+  (Homeomorph.setCongr hEq).prodCongr (negateIoo ε)
+p : ↑(frontier A') × ↑(Ioo (-ε) ε)
+⊢ ↑(eG (tG p)) ∈ A' ↔ ↑p.2 ≤ 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1443:35: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+hA : IsClosed[instTopologicalSpaceSubtype] A
+n lo hi : ℕ
+s : Side
+hs : s = if n % 2 = 1 then Side.bottom else Side.top
+K : PocketInTail R A s lo hi
+h4 : H1.Inv4 n A
+A' : Set ↑(W U) := ⋯
+V : Set ↑(W U) := ⋯
+hV_closed : IsClosed[instTopologicalSpaceSubtype] V
+hV_side : V = sideSet U (otherSide s)
+hCP_off_V : Disjoint K.closedPocket V
+FA : Set ↑(W U) := ⋯
+hFA_closed : IsClosed[instTopologicalSpaceSubtype] FA
+hFA_disj_CP : Disjoint FA K.closedPocket
+hFA'_eq : frontier A' ∪ A' ∩ V = FA ∪ K.hemiPocket
+FA_sub : Set ↑A := ⋯
+FB_sub : Set ↑A := ⋯
+FA'_sub : Set ↑A' := ⋯
+j : C(↑A', ↑A) := ⋯
+hj : MapsTo (⇑j) FA'_sub FB_sub
+S_FA : Set ↑FB_sub := ⋯
+S_CP : Set ↑FB_sub := ⋯
+hS_FA : IsClosed[instTopologicalSpaceSubtype] S_FA
+hS_CP : IsClosed[instTopologicalSpaceSubtype] S_CP
+hS_cov : ∀ (y : ↑FB_sub), y ∈ S_FA ∪ S_CP
+cpToFA' : ↑K.closedPocket → ↑(W U) := ⋯
+hcpToFA'_mem : ∀ (z : ↑K.closedPocket), ∃ (_ : cpToFA' z ∈ A'), cpToFA' z ∈ frontier A' ∪ A' ∩ V
+rfun : ↑FB_sub → ↑FA'_sub := ⋯
+hr_FA : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] (S_FA.domRestrict rfun)
+z : { x // x ∈ S_CP }
+⊢ (Subtype.val ∘ ⇑half5Ret ∘ ⇑K.embHomeo.symm ∘ fun x => ⟨(Subtype.val ∘ Subtype.val ∘ Subtype.val) x, ⋯⟩) z ∈ Hemi4
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1455:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑↑x ∈ K.closedPocket) ?m.1444 ?m.1445
+in the target expression
+  ↑↑(if hy : ↑↑((singularPairRestriction j hj) x) ∈ K.closedPocket then
+          ⟨⟨cpToFA' ⟨↑↑((singularPairRestriction j hj) x), hy⟩, ⋯⟩, ⋯⟩
+        else ⟨⟨↑↑((singularPairRestriction j hj) x), ⋯⟩, ⋯⟩) =
+    ↑↑x
+
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+hA : IsClosed[instTopologicalSpaceSubtype] A
+n lo hi : ℕ
+s : Side
+hs : s = if n % 2 = 1 then Side.bottom else Side.top
+K : PocketInTail R A s lo hi
+h4 : H1.Inv4 n A
+A' : Set ↑(W U) := A \ K.openPocket
+V : Set ↑(W U) := if n % 2 = 1 then range ⇑(top ↑U) else range ⇑(bottom ↑U)
+hV_closed : IsClosed[instTopologicalSpaceSubtype] V
+hV_side : V = sideSet U (otherSide s)
+hCP_off_V : Disjoint K.closedPocket V
+FA : Set ↑(W U) := frontier A ∪ A ∩ V
+hFA_closed : IsClosed[instTopologicalSpaceSubtype] FA
+hFA_disj_CP : Disjoint FA K.closedPocket
+hFA'_eq : frontier A' ∪ A' ∩ V = FA ∪ K.hemiPocket
+FA_sub : Set ↑A := {x | ↑x ∈ FA}
+FB_sub : Set ↑A := {x | ↑x ∈ FA ∪ K.closedPocket}
+FA'_sub : Set ↑A' := {x | ↑x ∈ frontier A' ∪ A' ∩ V}
+j : C(↑A', ↑A) := inc A' A ⋯
+hj : MapsTo (⇑j) FA'_sub FB_sub
+S_FA : Set ↑FB_sub := {y | ↑↑y ∈ FA}
+S_CP : Set ↑FB_sub := {y | ↑↑y ∈ K.closedPocket}
+hS_FA : IsClosed[instTopologicalSpaceSubtype] S_FA
+hS_CP : IsClosed[instTopologicalSpaceSubtype] S_CP
+hS_cov : ∀ (y : ↑FB_sub), y ∈ S_FA ∪ S_CP
+cpToFA' : ↑K.closedPocket → ↑(W U) := fun z => ↑(K.embHomeo ⟨↑(half5Ret (K.embHomeo.symm z)), ⋯⟩)
+hcpToFA'_mem : ∀ (z : ↑K.closedPocket), ∃ (_ : cpToFA' z ∈ A'), cpToFA' z ∈ frontier A' ∪ A' ∩ V
+rfun : ↑FB_sub → ↑FA'_sub :=
+  fun y =>
+    if hy : ↑↑y ∈ K.closedPocket then ⟨⟨cpToFA' ⟨↑↑y, hy⟩, ⋯⟩, ⋯⟩
+    else
+      have hyFA := ⋯;
+      ⟨⟨↑↑y, ⋯⟩, ⋯⟩
+hr_FA : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] (S_FA.domRestrict rfun)
+hr_CP : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] (S_CP.domRestrict rfun)
+r_sub : C(↑FB_sub, ↑FA'_sub) := { toFun := rfun, continuous_toFun := ⋯ }
+x : ↑FA'_sub
+hx : ↑↑x ∈ K.closedPocket
+⊢ ↑↑(if hy : ↑↑((singularPairRestriction j hj) x) ∈ K.closedPocket then
+          ⟨⟨cpToFA' ⟨↑↑((singularPairRestriction j hj) x), hy⟩, ⋯⟩, ⋯⟩
+        else ⟨⟨↑↑((singularPairRestriction j hj) x), ⋯⟩, ⋯⟩) =
+    ↑↑x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    K.open_sub_closed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1464:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑↑x ∈ K.closedPocket) ?m.1449 ?m.1450
+in the target expression
+  ↑↑(if hy : ↑↑((singularPairRestriction j hj) x) ∈ K.closedPocket then
+          ⟨⟨cpToFA' ⟨↑↑((singularPairRestriction j hj) x), hy⟩, ⋯⟩, ⋯⟩
+        else ⟨⟨↑↑((singularPairRestriction j hj) x), ⋯⟩, ⋯⟩) =
+    ↑↑x
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+A : Set ↑(W U)
+hA : IsClosed[instTopologicalSpaceSubtype] A
+n lo hi : ℕ
+s : Side
+hs : s = if n % 2 = 1 then Side.bottom else Side.top
+K : PocketInTail R A s lo hi
+h4 : H1.Inv4 n A
+A' : Set ↑(W U) := A \ K.openPocket
+V : Set ↑(W U) := if n % 2 = 1 then range ⇑(top ↑U) else range ⇑(bottom ↑U)
+hV_closed : IsClosed[instTopologicalSpaceSubtype] V
+hV_side : V = sideSet U (otherSide s)
+hCP_off_V : Disjoint K.closedPocket V
+FA : Set ↑(W U) := frontier A ∪ A ∩ V
+hFA_closed : IsClosed[instTopologicalSpaceSubtype] FA
+hFA_disj_CP : Disjoint FA K.closedPocket
+hFA'_eq : frontier A' ∪ A' ∩ V = FA ∪ K.hemiPocket
+FA_sub : Set ↑A := {x | ↑x ∈ FA}
+FB_sub : Set ↑A := {x | ↑x ∈ FA ∪ K.closedPocket}
+FA'_sub : Set ↑A' := {x | ↑x ∈ frontier A' ∪ A' ∩ V}
+j : C(↑A', ↑A) := inc A' A ⋯
+hj : MapsTo (⇑j) FA'_sub FB_sub
+S_FA : Set ↑FB_sub := {y | ↑↑y ∈ FA}
+S_CP : Set ↑FB_sub := {y | ↑↑y ∈ K.closedPocket}
+hS_FA : IsClosed[instTopologicalSpaceSubtype] S_FA
+hS_CP : IsClosed[instTopologicalSpaceSubtype] S_CP
+hS_cov : ∀ (y : ↑FB_sub), y ∈ S_FA ∪ S_CP
+cpToFA' : ↑K.closedPocket → ↑(W U) := fun z => ↑(K.embHomeo ⟨↑(half5Ret (K.embHomeo.symm z)), ⋯⟩)
+hcpToFA'_mem : ∀ (z : ↑K.closedPocket), ∃ (_ : cpToFA' z ∈ A'), cpToFA' z ∈ frontier A' ∪ A' ∩ V
+rfun : ↑FB_sub → ↑FA'_sub :=
+  fun y =>
+    if hy : ↑↑y ∈ K.closedPocket then ⟨⟨cpToFA' ⟨↑↑y, hy⟩, ⋯⟩, ⋯⟩
+    else
+      have hyFA := ⋯;
+      ⟨⟨↑↑y, ⋯⟩, ⋯⟩
+hr_FA : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] (S_FA.domRestrict rfun)
+hr_CP : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] (S_CP.domRestrict rfun)
+r_sub : C(↑FB_sub, ↑FA'_sub) := { toFun := rfun, continuous_toFun := ⋯ }
+x : ↑FA'_sub
+hx : ↑↑x ∉ K.closedPocket
+⊢ ↑↑(if hy : ↑↑((singularPairRestriction j hj) x) ∈ K.closedPocket then
+          ⟨⟨cpToFA' ⟨↑↑((singularPairRestriction j hj) x), hy⟩, ⋯⟩, ⋯⟩
+        else ⟨⟨↑↑((singularPairRestriction j hj) x), ⋯⟩, ⋯⟩) =
+    ↑↑x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    K.open_sub_closed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1632:36: error: Type mismatch
+  hy.left
+has type
+  y ∈ interior A
+but is expected to have type
+  y ∈ interior (interior A)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AllPocket_probe.lean:1632:77: error: Application type mismatch: The argument
+  hop
+has type
+  y ∈ K.closedPocket
+but is expected to have type
+  y ∈ K.openPocket
+in the application
+  K.open_sub_closed hop
+
+exit=1 killed=None peak_rss_kb=4877776 secs=291 run=013-AllPocket_probe

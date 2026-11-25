@@ -1,0 +1,57 @@
+@Poincare4D.H2N.a3_on_jointR2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U),
+  ∃ A,
+    Poincare4D.H2F.A3Target (Poincare4D.H2N.jointLayoutR2 O B X) (Poincare4D.H2K.jointYInputFrom A)
+        (Poincare4D.H2K.jointQInputFrom A) ∧
+      (∀ (i : ℕ),
+          Nonempty (Poincare4D.B2S.StandaloneR3b.AdmissibleInputR3 (Poincare4D.H2K.jointYInputFrom A i).boundaryData) ∧
+            (A.Y i).seed ∈
+              interior ((Poincare4D.H2N.jointLayoutR2 O B X).Yplus i).carrier \
+                closure (Poincare4D.H2K.jointYInputFrom A i).boundaryData.N) ∧
+        ∀ (i : ℕ),
+          Nonempty (Poincare4D.B2S.StandaloneR3b.AdmissibleInputR3 (Poincare4D.H2K.jointQInputFrom A i).boundaryData) ∧
+            (A.Q i).seed ∈
+              interior ((Poincare4D.H2N.jointLayoutR2 O B X).Qplus i).carrier \
+                closure (Poincare4D.H2K.jointQInputFrom A i).boundaryData.N
+@Poincare4D.H2N.a2_on_jointR2 : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} (O : Poincare4D.H2F.AnchoredOutput seed)
+  (B X : ℕ → Poincare4D.Section10Skeleton.RelTriad U),
+  Poincare4D.H2F.A2TargetR2 (Poincare4D.H2N.jointLayoutR2 O B X) (Poincare4D.H2N.jointSlabsR2 O B X)
+    (Poincare4D.H2N.jointPushR2 O B X)
+@Poincare4D.H2F.B1TargetR2 : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} →
+              {O : Poincare4D.H2F.AnchoredOutput seed} →
+                {w : Poincare4D.H2F.Windows O} →
+                  (L : Poincare4D.H2F.Layout w) →
+                    {S : Poincare4D.H2F.SlabLayout L} →
+                      {E : (i : ℕ) → Poincare4D.H2F.SlabPushR2 S i} →
+                        ((i : ℕ) → Poincare4D.H2F.SlabFaceMapsR2 (E i)) → Prop
+@Poincare4D.B1X.actual_B1_exists_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H2F.AnchoredOutput seed}
+  {w : Poincare4D.H2F.Windows O} (h : Poincare4D.H2F.E1SelectionR2 w),
+  (∃ I, Poincare4D.H2F.B1TargetR2 (Poincare4D.A2X.a2Layout h) I) ↔
+    (∀ (i : ℕ),
+        Nonempty (Poincare4D.H2F.SlabFaceMapsR2 (Poincare4D.A2X.actualSlabPush h (Poincare4D.A2X.a2Layout h) i))) ∧
+      ∀ (i : ℕ),
+        Poincare4D.B2S.Pi1Data ((Poincare4D.A2X.a2Layout h).Yplus i) ∧
+          Poincare4D.B2S.Pi1Data ((Poincare4D.A2X.a2Layout h).Qplus i)
+@Poincare4D.B1X.raw_Y_groups : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {seed : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {O : Poincare4D.H2F.AnchoredOutput seed}
+  {w : Poincare4D.H2F.Windows O},
+  Poincare4D.H2F.E1SelectionR2 w → ∀ (i : ℕ) (z : ↑(w.Y i)), Subsingleton (FundamentalGroup (↑(w.Y i)) z)
+
+exit=0 killed=None peak_rss_kb=4821776 secs=73 run=001-LeadImport
