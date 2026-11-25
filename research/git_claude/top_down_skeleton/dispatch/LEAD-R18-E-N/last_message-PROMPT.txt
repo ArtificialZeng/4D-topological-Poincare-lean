@@ -1,0 +1,39 @@
+Waiting for the current probe batch (`H2PCornerRetract`, `H2PFaceMaps`, `H2PRadialRetract`, `H2PGridAvoid`) to complete before starting the next Lean run.
+Preventative fixes applied to `H2PPunchInv15`, `H2PPunchInv2`, and `H2PPunchInv3`. Waiting for the active probe batch (`H2PRadialRetract`, `H2PGridAvoid`, `InspectHomology3`, `H2PCornerRetract`, `H2PFaceMaps`, `H2PPunchBall`, `H2PPunchNeat`) to complete.
+Drafted `source/H2PPunchOutput.lean` and `source/H2PRefutation.lean` while the build and probe batch (`H2PCornerRetract`, `H2PFaceMaps`, `InspectIntegralRel`, `H2PRadialRetract`, `H2PGridAvoid`, and the puncture chain) runs. Waiting for it to complete or report back.
+`H2PCornerRetract` officially built (exit 0), `H2PFaceMaps` probed (exit 0) and its official build is finishing. Waiting for the rest of the batch (`H2PFaceMaps` official build, `InspectIntegralRel`, `H2PRadialRetract`, `H2PGridAvoid`, and the puncture chain) to complete.
+Inspected `B2CStatementsR3b` (`B2S3R3b`, `B2S6R3b`, `B2S8R3b`, `B2R3b` all consume `Pi1Data Z`). Waiting for the active batch (`InspectIntegralBridge`, official builds of `H2PRadialRetract`/`H2PGridAvoid`, and the puncture chain probes) to complete.
+Wrote `source/H2PPunchInv4Excision.lean`, `source/H2PPunchInv4.lean`, and `dev/probe/AuditH2P.lean`. All 14 `H2P*` modules are ≤ 292 lines. Waiting for the active probe batch (`H2PPunchBall` through `H2PPunchInv3`) to complete.
+Reviewed `COMMON_R18.md` acceptance and reporting requirements. Waiting for the active build/probe batch (`H2PPunchBall` official build and probes of `H2PPunchNeat` through `H2PRefutation`) to complete or notify.
+Updated `dev/probe/AuditH2P.lean` with full safety/partial/`implemented_by`/`_unsafe_rec` checks. Waiting for `task-531` (`H2PPunchNeat` probe & build, then probes of `H2PPunchInv15` through `H2PRefutation`) to finish or report back.
+Fixed the single `nlinarith` line in `source/H2PPunchNeat.lean` and launched `task-543` to probe & officially build `H2PPunchNeat`, then probe all 7 remaining modules (`H2PPunchInv15`, `H2PPunchInv2`, `H2PPunchInv3`, `H2PPunchInv4Excision`, `H2PPunchInv4`, `H2PPunchOutput`, `H2PRefutation`). Waiting for completion or notification.
+Fixed the final line in `source/H2PPunchNeat.lean` (`change 2 * B.radius ^ 2 = 0 at heq0`) and restarted `task-550` to probe & officially build `H2PPunchNeat`, then probe all 7 remaining modules (`H2PPunchInv15` through `H2PRefutation`). Waiting for completion or notification.
+`H2PPunchNeat` probed and officially built (exit 0, zero warnings). Waiting for `task-550` to finish probing `H2PPunchInv15` through `H2PRefutation`.
+Split `H2PPunchInv15` into `H2PSphereSC`, `H2PPunchInv5` (with explicit `congrArg Path.Homotopic.Quotient.mk`), and `H2PPunchInv1`; fixed `H2PPunchInv3` and `H2PPunchInv4Excision`. Waiting for `task-581` to finish probing all 9 remaining modules.
+Eliminated the `infer_instance` typeclass search on `Subsingleton (FundamentalGroup B.sphere z)` in `H2PPunchInv5` (and `H2PPunchInv2`) by using `simplyConnected_iff_paths_homotopic` directly. Launched `task-602` to build `H2PSphereSC` and probe `H2PPunchInv3`, `H2PPunchInv4Excision`, `H2PPunchInv4`, `H2PPunchInv5`, `H2PPunchInv1`, `H2PPunchInv2`, `H2PPunchOutput`, and `H2PRefutation`. Waiting for completion or notification.
+Killed the stuck `H2PPunchInv5` run, rewrote `H2PPunchInv5` without `infer_instance` or `FundamentalGroup.map` unfolding, fixed the remaining `split_ifs` / `unitInterval.symm_one` lines in `H2PPunchInv3` and `H2PPunchInv4Excision`, and launched `task-620`. Waiting for completion or notification.
+Verified all 8 modules in `source/` have exit-0 official build receipts matching their current SHA-256 hashes, zero forbidden tokens, and line counts ≤ 292. Wrote `TRUTH.md`. Waiting for `AuditH2P.lean` (`task-633`) to finish.
+Wrote `HANDOFF.md` and launched the fixed `AuditH2P.lean` probe (`task-645`) against the 8 officially built modules in `objects/`. Waiting for it to complete.
+REDUCED — open leaves: 3 -> 2
+
+Targets on jointLayoutR2 O B X (elaboration verified literally as written in 002-InspectDefs):
+- T1 Poincare4D.H2N.b1_on_jointR2: REDUCED to (b) and (c) via b1_on_jointR2_of + faceMaps_on_jointR2
+- (a) Poincare4D.H2N.faceMaps_on_jointR2: PROVED (H2PFaceMaps, H2PCornerRetract; receipts build/H2PFaceMaps-001.json, build/H2PCornerRetract-001.json; all i : Nat including 0)
+- (b) Poincare4D.H2N.yplus_pi1Data_on_jointR2: NOT BUILT (mathematically FALSE on R2 as frozen; refutation WIP not yet built)
+- (c) Poincare4D.H2N.qplus_pi1Data_on_jointR2: NOT BUILT (mathematically FALSE on R2 as frozen; same obstruction)
+- (d) Poincare4D.H2N.b1_on_jointR2_of: PROVED (H2PReduction; receipt build/H2PReduction-001.json)
+
+Supporting officially built infrastructure (exit 0, hash-matched receipts in build/):
+H2PPunchBall, H2PPunchNeat, H2PRadialRetract, H2PGridAvoid, H2PSphereSC.
+Audit (dev/probe/runs/044-AuditH2P/log.txt, exit 0): 8 modules in source/, 275 constants checked, 0 issues, only [propext, Classical.choice, Quot.sound].
+
+Truth finding (details in TRUTH.md):
+Punching an interior Euclidean 5-ball out of each positive tail of a parity-preserving subsequence of O preserves all H1 axioms (BandProvenance, NeatFrontier, SmoothFourPiece, Inv1-Inv5) while creating a nonempty clopen 5-ball component in Yplus i and Qplus i disjoint from lower (refuting Pi1Data.lower_meets at every i including 0). Even without interior cavities, disjointness of slabs on jointLayoutR2 allows an S^1 x D^3 bottom-face obstruction to Pi1Iso. Unbuilt refutation modules (8 zero-sorry files) are preserved in dev/refutation_wip/.
+
+Lead decisions needed:
+1. Accept this REDUCED scope (clauses (a) and (d) PROVED) and optionally schedule a short follow-up to finish building the 8 modules in dev/refutation_wip/ into a compiled REFUTED theorem.
+2. Choose how to repair the H1/H2 contract consumed by B2CStatementsR3b (B2S3R3b, B2S6R3b, B2S8R3b, B2R3b): strengthen H1Output/ImprovedEnds with complementary-shell connectivity and face Pi1Iso, or revise both H1 (forbid interior cavities) and layout R2 -> R3 (attach slabs to chambers).
+
+Reports:
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/TRUTH.md
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_b1_n/HANDOFF.md

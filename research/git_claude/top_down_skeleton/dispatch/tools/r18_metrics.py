@@ -23,6 +23,8 @@ RUNS = [  # task, stems, gated scope
     ('LEAD-R18-D-C', ['PROMPT'], f'{W}/codex-2/{G}/lead_r18_row8_gen_c', []),
     ('LEAD-R18-E-N', ['PROMPT'], f'{W}/codex/{G}/lead_r18_h2_b1_n', []),
     ('LEAD-R18-E-C', ['PROMPT'], f'{W}/codex-4/{G}/lead_r18_h2_b1_c', []),
+    ('LEAD-R18-F-N', ['PROMPT'], f'{W}/codex-3/{G}/lead_r18_row10_attack_n', []),
+    ('LEAD-R18-F-C', ['PROMPT'], f'{W}/codex-2/{G}/lead_r18_row10_attack_c', []),
 ]
 P = lambda s: datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()
 

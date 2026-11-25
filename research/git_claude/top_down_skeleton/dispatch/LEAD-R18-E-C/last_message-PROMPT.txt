@@ -1,0 +1,21 @@
+I have launched `ProbePhase1.lean` in the scope directory to verify both `faceMaps_on_jointR2`, `b1_on_jointR2_of`, and the disjoint-triad `Pi1Data` decomposition before their official builds, and will continue as soon as it finishes.
+I fixed the minor subtype/deprecation issues from the first probe and launched `ProbePhase1Fix.lean` in the scope directory; while it runs, I also verified the exact band-widening step (`sel n = 3 * n`) needed for the pocket refutation in Phase 2. Waiting for `ProbePhase1Fix.lean` to complete.
+`ProbePhase1Fix2.lean` is running in the scope directory; while waiting, I verified how `horiz (x : W U) := x.val.1` and `level_smooth` give a single unified smooth half-ball defining function for both `bottom` and `top` in Phase 2. Waiting for `ProbePhase1Fix2.lean` to complete.
+Waiting for the trimmed `H2PFaceMapsR2` (`252` lines, under the 300-line limit) official build to finish before launching the probe for `H2PChamberPi1R2` and `H2PPocketModel`.
+`dev/probe/AllPocket_probe.lean` is running now (with `dev/probe/AuditB1R2.lean` prepared in parallel); waiting for completion before launching the official builds.
+`AllPocket_probe.lean` is still compiling under machine load (within the 900s probe cap); waiting for completion.
+`AllPocket_probe.lean` is running with all fixes applied (all 7 modules ≤ 296 lines); waiting for completion.
+`HANDOFF.md` and `TRUTH.md` are written; waiting for `dev/probe/AuditB1R2.lean` to finish before recording the audit stats and sending the final report.
+REDUCED — open leaves: 4 → 2 (of (a)–(c): (a) PROVED; (b), (c) NOT BUILT)
+
+T1: REDUCED — `Poincare4D.H2N.b1_on_jointR2` elaborates as written; reduced to open hypotheses `(hy : ∀ i, Pi1Data ((jointLayoutR2 O B X).Yplus i))` and `(hq : ∀ i, Pi1Data ((jointLayoutR2 O B X).Qplus i))` by `Poincare4D.H2N.b1_on_jointR2_of` + `Poincare4D.H2N.faceMaps_on_jointR2`, and further reduced to open `∀ i, Pi1Data (yChamber O i)` and `∀ i, Pi1Data (qChamber O i)` by `Poincare4D.H2N.yplus_pi1Data_iff_chamber` and `Poincare4D.H2N.qplus_pi1Data_iff_chamber` (`H2PChamberPi1R2-001.json`, exit 0).
+(a): PROVED — `Poincare4D.H2N.faceMaps_on_jointR2` (`H2PFaceMapsR2-003.json`, exit 0).
+(b): NOT BUILT — `Poincare4D.H2N.yplus_pi1Data_on_jointR2` (reduced to `Pi1Data (yChamber O i)`; diagnosed mathematically false at `i = 0` on general `O : AnchoredOutput seed`, refutation not built).
+(c): NOT BUILT — `Poincare4D.H2N.qplus_pi1Data_on_jointR2` (reduced to `Pi1Data (qChamber O i)`; diagnosed mathematically false at `i = 0` on general `O : AnchoredOutput seed`, refutation not built).
+(d): PROVED — `Poincare4D.H2N.b1_on_jointR2_of` (`H2PFaceMapsR2-003.json`, exit 0).
+
+Audit: [AuditB1R2.lean](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/dev/probe/AuditB1R2.lean) (`014-AuditB1R2`, exit 0) verified exact frozen types, `#print axioms` `[propext, Classical.choice, Quot.sound]`, 65 owned declarations across [H2PFaceMapsR2.lean](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/source/H2PFaceMapsR2.lean) and [H2PChamberPi1R2.lean](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/source/H2PChamberPi1R2.lean), 61,111 resolved constants, zero `_unsafe_rec`.
+
+Lead decision: `B2CStatementsR3b.b2R3b_of_leaves` also requires `Pi1Data` of `Yplus i` and `Qplus i`, while `H1Output` omits `H_1(tail n, ∂⁻ tail n) = 0` (permitting isolated boundary pockets at `i = 0`) and `jointLayoutR2` uses `disjointTriadUnion` `BallCyl` slabs (which leave chamber `Pi1Data` unchanged) instead of Freedman §10's attached `π₁`-killing slabs along `V, V'`. Decide between (A) revising `H1Output` (`H_1 = 0`) + `jointLayoutR3` (attached `π₁`-killing slabs) or (B) strengthening H1/window supply to deliver `Pi1Data (yChamber O i)` and `Pi1Data (qChamber O i)` on `jointLayoutR2` (see [TRUTH.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/TRUTH.md)).
+
+Handoff: `/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/HANDOFF.md` ([HANDOFF.md](file:///Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_r18_h2_b1_c/HANDOFF.md))
