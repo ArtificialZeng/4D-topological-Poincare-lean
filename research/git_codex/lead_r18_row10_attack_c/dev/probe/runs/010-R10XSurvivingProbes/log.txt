@@ -1,0 +1,119 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:50:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 1
+  b - c ≥ 1
+  0 ≤ a ≤ 5
+where
+ a := ↑d
+ b := ↑(if d + 1 ≤ 6 then 1 else 0)
+ c := ↑↑((fun p =>
+        if hd : d ≤ 5 then
+          have h1 := ⋯;
+          ⟨0, ⋯⟩
+        else (⋯.mp p).snd.elim0)
+      ((fun x =>
+          if hd : d ≤ 5 then
+            have h1 := ⋯;
+            have h2 := ⋯;
+            ⟨⟨0, ⋯⟩, ⟨0, ⋯⟩⟩
+          else
+            have h1 := ⋯;
+            (⋯.mp x).elim0)
+        x))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:58:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 1
+  b - c ≥ 1
+  0 ≤ a ≤ 5
+where
+ a := ↑d
+ b := ↑(if d ≤ 6 then 1 else 0)
+ c := ↑↑(if hd : d ≤ 5 then ⟨⟨0, ⋯⟩, ⟨0, ⋯⟩⟩
+      else (cast ⋯ (if hd : d ≤ 5 then ⟨0, ⋯⟩ else (cast ⋯ ⟨v, k⟩).snd.elim0)).elim0).fst
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:59:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 1
+  b - c ≥ 1
+  0 ≤ a ≤ 5
+where
+ a := ↑d
+ b := ↑(if d ≤ 5 then 1 else 0)
+ c := ↑↑(if hd : d ≤ 5 then ⟨⟨0, ⋯⟩, ⟨0, ⋯⟩⟩
+      else (cast ⋯ (if hd : d ≤ 5 then ⟨0, ⋯⟩ else (cast ⋯ ⟨v, k⟩).snd.elim0)).elim0).snd
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:71:44: error: Ambiguous term
+  NoTerminalVertices
+Possible interpretations:
+  ActualAlphaDesign.NoTerminalVertices truncatedAfter5 : Prop
+  
+  CoreCassonTarget.NoTerminalVertices truncatedAfter5 : Prop
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:71:82: error: unsolved goals
+h : sorry
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:77:17: error: Type mismatch
+  fun d hd x => ?m.9
+has type
+  (d : Fin (5 + 1)) → (hd : Fin (truncatedAfter5.width ↑d)) → (x : ?m.10 d hd) → ?m.11 d hd x
+but is expected to have type
+  ∀ (d : Fin (5 + 1)) (v : Fin (truncatedAfter5.width ↑d)), 0 < truncatedAfter5.kinkCount (↑d) v
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:79:4: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:90:4: error: Ambiguous term
+  NoTerminalVertices
+Possible interpretations:
+  ActualAlphaDesign.NoTerminalVertices pl.tree : Prop
+  
+  CoreCassonTarget.NoTerminalVertices pl.tree : Prop
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:99:61: error(lean.invalidField): Invalid field `infinite`: The environment does not contain `Poincare4D.PlacementContractR3.GeometricTower.infinite`, so it is not possible to project the field `infinite` from an expression
+  (placed P truncatedAfter5Tower truncatedAfter5_pin).tower
+of type
+  GeometricTower (placed P truncatedAfter5Tower truncatedAfter5_pin).tree 12
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:106:40: error: Ambiguous term
+  NoTerminalVertices
+Possible interpretations:
+  ActualAlphaDesign.NoTerminalVertices switchedSignUnary : Prop
+  
+  CoreCassonTarget.NoTerminalVertices switchedSignUnary : Prop
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:119:71: error: unsolved goals
+d : ℕ
+ih : d ≤ 6 → ∀ (v : Vertex switchedSignUnary d), vertexPath switchedSignUnary d v = vertexPath unary d 0
+hd : d + 1 ≤ 6
+v : Vertex switchedSignUnary (d + 1)
+hd5 : ¬6 ≤ d
+⊢ ((switchedSignUnary.children d) v).snd = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:115:14: error: unsolved goals
+case succ
+d : ℕ
+ih : d ≤ 6 → ∀ (v : Vertex switchedSignUnary d), vertexPath switchedSignUnary d v = vertexPath unary d 0
+hd : d + 1 ≤ 6
+v : Vertex switchedSignUnary (d + 1)
+hd5 : ¬6 ≤ d
+hs1 : vertexStep switchedSignUnary d v = { n := 1, k := 0, s := false }
+hs2 : vertexStep unary d 0 = { n := 1, k := 0, s := false }
+⊢ vertexPath unary d 0 ++ [{ n := 1, k := 0, s := false }] =
+    vertexPath unary d (parent unary d 0) ++ [{ n := 1, k := 0, s := false }]
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:146:33: error: Application type mismatch: The argument
+  switchedSignUnary_path_le6 d hd v
+has type
+  vertexPath switchedSignUnary d v = vertexPath unary d 0
+but is expected to have type
+  vertexPath switchedSignUnary d 0 = ?m.89
+in the application
+  Exists.intro 0 (switchedSignUnary_path_le6 d hd v)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:149:8: error: Application type mismatch: The argument
+  congrArg (vertexPath unary d) (Subsingleton.elim 0 v)
+has type
+  vertexPath unary d 0 = vertexPath unary d v
+but is expected to have type
+  vertexPath switchedSignUnary d 0 = ?m.167
+in the application
+  Eq.trans (Eq.symm (switchedSignUnary_path_le6 d hd 0)) (congrArg (vertexPath unary d) (Subsingleton.elim 0 v))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XSurvivingProbes.lean:210:58: error: Ambiguous term
+  NoTerminalVertices
+Possible interpretations:
+  ActualAlphaDesign.NoTerminalVertices Q : Prop
+  
+  CoreCassonTarget.NoTerminalVertices Q : Prop
+
+exit=1 killed=None peak_rss_kb=4863456 secs=61 run=010-R10XSurvivingProbes

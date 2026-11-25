@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:69:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace M.space
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:131:48: error: Application type mismatch: The argument
+  Eq.symm ha
+has type
+  p.collar u₀ = p.attaching a
+but is expected to have type
+  p.attaching a = p.collar u₀
+in the application
+  Eq.trans hroot (Eq.symm ha)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:138:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace M.space
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:110:75: error: unsolved goals
+N : Type
+inst✝ : TopologicalSpace N
+Q T : LevelTree
+F : Corrected.FramedTower N Q
+D : SBDefiningData T
+p : Corrected.Placement F ↑D.Retained
+hneg : {x | ↑x ∈ range D.openAttaching} ⊆ range ⇑p.attaching
+O : OrderedAssociation T
+M : MeetingChoice O D
+RQ : ℝ := outerRadius (rootKinks Q)
+rmid : ℝ := (F.cut + RQ) / 2
+hrmid_gt : F.cut < rmid
+hrmid_lt : rmid < RQ
+hrmid_pos : 0 < rmid
+hnr : 0 < normalRadius
+u₀ : ↑(OpenCollar Q F.cut) := ⟨(⟨↑rmid, ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+hu₀_not_att : p.collar u₀ ∉ range ⇑p.attaching
+⊢ ∃ M', IsEmpty (R41.FullCollarBinding M'.meeting p)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:186:73: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace M.space
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteBind.lean:188:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MetricSpace M.space
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=4865296 secs=84 run=009-R10XRefuteBind

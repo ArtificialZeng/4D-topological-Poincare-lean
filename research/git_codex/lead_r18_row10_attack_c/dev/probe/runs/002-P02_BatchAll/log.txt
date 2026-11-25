@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:16:62: error(lean.unknownIdentifier): Unknown constant `Poincare4D.FiniteBranchingPlumbingTower.Step`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:27:58: error(lean.unknownIdentifier): Unknown constant `Poincare4D.JointAssociation.blockDepth`
+def Poincare4D.FiniteChildOuterCollar.collar : {n : ℕ} →
+  (sign : Fin n → Bool) → FiniteKinkPorts.OuterTorus n × ↑unitInterval → FiniteKinkPlumbing.Space sign :=
+fun {n} sign => FiniteKinkPlumbing.outsideInclusion sign ∘ FiniteChildOuterCollar.collarOutside n
+def Poincare4D.FiniteCorrectedOuterMark.markingTwist : {n : ℕ} →
+  (Fin n → Bool) → FiniteKinkPorts.OuterTorus n ≃ₜ FiniteKinkPorts.OuterTorus n :=
+fun {n} sign => FiniteOuterTorusTwist.outerTwist n (FiniteCorrectedOuterMark.correction sign)
+def Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : FiniteBranchingPlumbingTower.Vertex T d) →
+      C(FiniteKinkPlumbing.Space (T.sign d v), CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T d v =>
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v).comp
+    (CassonDesignRealization.ArbitraryTree.block (T.sign d v))
+def Poincare4D.LargeFiberValues.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → (X → Y) → ℝ → Set Y :=
+fun {X} {Y} [MetricSpace X] f δ => {y | ∃ x x', f x = y ∧ f x' = y ∧ δ ≤ dist x x'}
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:51:20: error(lean.unknownIdentifier): Unknown identifier `LevelTree`
+
+Note: It is not possible to treat `LevelTree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:54:28: error(lean.unknownIdentifier): Unknown identifier `LevelTree`
+
+Note: It is not possible to treat `LevelTree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:61:31: error(lean.unknownIdentifier): Unknown identifier `LevelTree`
+
+Note: It is not possible to treat `LevelTree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:63:36: error: unsolved goals
+Q : sorry
+u : ↑(OpenCollar sorry (outerRadius (rootKinks sorry) / 2))
+hR : 0 < outerRadius (rootKinks sorry)
+hle : ‖↑(↑u).1‖ ≤ outerRadius (rootKinks sorry)
+⊢ (‖↑(↑u).1‖ - outerRadius (rootKinks sorry) / 2) / (outerRadius (rootKinks sorry) / 2) ≤ 1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:67:6: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:70:25: error(lean.unknownIdentifier): Unknown identifier `LevelTree`
+
+Note: It is not possible to treat `LevelTree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:75:64: error: unsolved goals
+Q : sorry
+u : ↑(OpenCollar sorry (outerRadius (rootKinks sorry) / 2))
+⊢ ‖↑(pinchScale Q ↑(↑u).1)‖ * ‖↑(↑u).2‖ < normalRadius
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P02_BatchAll.lean:93:39: error(lean.unknownIdentifier): Unknown identifier `LevelTree`
+
+Note: It is not possible to treat `LevelTree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev
+exit=-15 killed=TIME peak_rss_kb=4859984 secs=901 run=002-P02_BatchAll

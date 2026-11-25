@@ -1,0 +1,114 @@
+@FiniteChildOuterCollar.collar : {n : ℕ} →
+  (sign : Fin n → Bool) → FiniteKinkPorts.OuterTorus n × ↑unitInterval → FiniteKinkPlumbing.Space sign
+@markingTwist : {n : ℕ} → (Fin n → Bool) → FiniteKinkPorts.OuterTorus n ≃ₜ FiniteKinkPorts.OuterTorus n
+blockIn : (T : LevelTree) →
+  (m d : ℕ) →
+    d ≤ m → (v : FiniteBranchingPlumbingTower.Vertex T d) → C(PlacementContractR3.Block (T.sign d v), ↑(Stage T m))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:100:23: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:148:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+
+Q : LevelTree
+CF : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+w : ↑(ball 0 normalRadius)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+CF₀ : Corrected.ClosedFrame (Corrected.Model.frameOnCorrectedStage Q (R / 2) ⋯ ⋯) :=
+  Corrected.Model.closedFrameOnCorrectedStage Q (R / 2) ⋯ ⋯
+⊢ ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:153:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  CF.closedCut ≤ ‖↑R / 2‖
+
+Q : LevelTree
+CF : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+w : ↑(ball 0 normalRadius)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+CF₀ : Corrected.ClosedFrame (Corrected.Model.frameOnCorrectedStage Q (R / 2) ⋯ ⋯) :=
+  Corrected.Model.closedFrameOnCorrectedStage Q (R / 2) ⋯ ⋯
+⊢ CF.closedCut ≤ ‖↑R / 2‖
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:157:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+
+Q : LevelTree
+CF : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+w : ↑(ball 0 normalRadius)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+CF₀ : Corrected.ClosedFrame (Corrected.Model.frameOnCorrectedStage Q (R / 2) ⋯ ⋯) :=
+  Corrected.Model.closedFrameOnCorrectedStage Q (R / 2) ⋯ ⋯
+zCF : ↑(ClosedCollar Q CF.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨↑w, ⋯⟩), ⋯⟩
+⊢ ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:159:50: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:162:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  R / 2 / 2 ≤ ‖↑R / 2‖
+
+Q : LevelTree
+CF : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+w : ↑(ball 0 normalRadius)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+CF₀ : Corrected.ClosedFrame (Corrected.Model.frameOnCorrectedStage Q (R / 2) ⋯ ⋯) :=
+  Corrected.Model.closedFrameOnCorrectedStage Q (R / 2) ⋯ ⋯
+zCF : ↑(ClosedCollar Q CF.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨↑w, ⋯⟩), ⋯⟩
+⊢ R / 2 / 2 ≤ ‖↑R / 2‖
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:194:11: error: Application type mismatch: The argument
+  Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hhr
+has type
+  Tendsto (Complex.ofReal ∘ r) atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Tendsto (fun x => ↑(↑((Corrected.ClosedFrame.restrict CF) (u x))).1) atTop (𝓝 ↑(↑zCF).1)
+in the application
+  And.intro (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hhr)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:200:4: error: Type mismatch: After simplification, term
+  Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt hc)) hhr
+ has type
+  Tendsto ((fun x => pinchScale Q ↑x) ∘ r) atTop (𝓝 (pinchScale Q (↑R / 2)))
+but is expected to have type
+  Tendsto (fun n => pinchScale Q ↑(r n)) atTop (𝓝 0)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:203:12: error: Application type mismatch: The argument
+  Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hhr
+has type
+  Tendsto (Complex.ofReal ∘ r) atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Tendsto (fun x => ↑(↑(CF₀.restrict ((pinchOpenCollar Q) (u x)))).1) atTop (𝓝 ↑(↑z0).1)
+in the application
+  And.intro (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hhr)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:206:4: error: Type mismatch: After simplification, term
+  hm
+ has type
+  @Tendsto ℕ ℂ (fun n => ↑(pinchScale Q ↑(r n)) * ↑w) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto ℕ GlobalSelfPlumbing.Plane (fun x => ↑(↑(CF₀.restrict ((pinchOpenCollar Q) (u x)))).2) atTop (𝓝 ↑(↑z0).2)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:212:4: error: Type mismatch: After simplification, term
+  Tendsto.comp (Continuous.tendsto (ContinuousMap.continuous CF₀.map) z0) hlim2
+ has type
+  @Tendsto ℕ (↑(Stage Q 5)) (⇑CF₀.map ∘ fun n => CF₀.restrict ((pinchOpenCollar Q) (u n))) atTop (𝓝 (CF₀.map z0))
+but is expected to have type
+  @Tendsto ℕ (↑(Stage Q 5)) (fun n => CF₀.map (CF₀.restrict ((pinchOpenCollar Q) (u n)))) atTop (𝓝 (CF₀.map z0))
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/P01_CF_and_J_Boundary.lean:221:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑normalRadius / 2‖ < normalRadius
+
+Q : LevelTree
+CF : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+hnr : 0 < normalRadius
+w0 : ↑(ball 0 normalRadius) := ⟨0, ⋯⟩
+⊢ ‖↑normalRadius / 2‖ < normalRadius
+
+exit=1 killed=None peak_rss_kb=4885728 secs=355 run=001-P01_CF_and_J_Boundary

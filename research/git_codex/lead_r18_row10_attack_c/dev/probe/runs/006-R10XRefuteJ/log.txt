@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteJ.lean:98:64: error: Application type mismatch: The argument
+  Eq.symm hb
+has type
+  FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q =
+    (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (rootVertex Q)) (fun x => Q.kinkCount (0 + 1) w₁) k₁) b
+but is expected to have type
+  FiniteKinkGeneratorTubes.actualMap (Q.sign 0 (rootVertex Q)) ?m.92 =
+    FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q
+in the application
+  actualMap_ne_outerOpenMap (Q.sign 0 (rootVertex Q)) ?m.92 q (Eq.symm hb)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_r18_row10_attack_c/dev/probe/R10XRefuteJ.lean:87:66: error: unsolved goals
+Q : LevelTree
+q : ↑(FiniteKinkPlumbing.outerOpen (rootKinks Q))
+m : ℕ
+v : Vertex Q (m + 1)
+hm :
+  (CassonDesignRealization.ArbitraryTree.nodeBlock Q 0 (rootVertex Q))
+      (FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q) ∈
+    CassonDesignRealization.ArbitraryTree.region Q (m + 1) v
+w₁ : Vertex Q 1
+hw₁ : CassonDesignRealization.ArbitraryTree.region Q (m + 1) v ⊆ CassonDesignRealization.ArbitraryTree.region Q 1 w₁
+hmem_1 :
+  (CassonDesignRealization.ArbitraryTree.nodeBlock Q 0 (rootVertex Q))
+      (FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q) ∈
+    CassonDesignRealization.ArbitraryTree.region Q 1 w₁
+k₁ : Fin (Q.kinkCount 0 (rootVertex Q))
+hew : (Q.children 0) w₁ = ⟨rootVertex Q, k₁⟩
+hon :
+  ∀ (p : FiniteKinkPlumbing.Space (Q.sign 0 (rootVertex Q))),
+    (CassonDesignRealization.ArbitraryTree.nodeBlock Q 0 (rootVertex Q)) p ∈
+        CassonDesignRealization.ArbitraryTree.region Q (0 + 1) w₁ ↔
+      p ∈ range ⇑(CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (rootVertex Q)) (fun x => Q.kinkCount (0 + 1) w₁) k₁)
+b : FiniteKinkPorts.OuterTorus (Q.kinkCount (0 + 1) w₁)
+hb :
+  (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (rootVertex Q)) (fun x => Q.kinkCount (0 + 1) w₁) k₁) b =
+    FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q
+⊢ False
+
+exit=1 killed=None peak_rss_kb=4896464 secs=181 run=006-R10XRefuteJ
