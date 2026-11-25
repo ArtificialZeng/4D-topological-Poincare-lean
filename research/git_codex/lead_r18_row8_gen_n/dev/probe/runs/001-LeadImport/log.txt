@@ -1,0 +1,19 @@
+@Poincare4D.A9Y.unaryCollarGeometryR2 : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) →
+    Poincare4D.A9Y.SeamRead S →
+      (a₀ : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1) →
+        (∀ (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1), a = a₀) →
+          (k₀ : Fin (Poincare4D.FiniteBranchingPlumbingTower.childCount Q 1 a₀)) →
+            (∀ (j : Fin (Poincare4D.FiniteBranchingPlumbingTower.childCount Q 1 a₀)), j = k₀) →
+              (C :
+                  Poincare4D.Thm51Rows34.R2.OrientedCharts Poincare4D.A9Y.FourSpace
+                    (Poincare4D.PlacementContractR3.Handle Q)) →
+                Poincare4D.Thm51Rows34.R2.RootChartsCompatible S C →
+                  (∀ x ∉ Poincare4D.PlacementContractR3.physicalBoundary Q 2, ↑x ∈ C.regular) →
+                    Poincare4D.A9X.Row3GeometryR32 Q S Poincare4D.A9Y.joinSupportR2
+Poincare4D.A9Y.negativePinnedGeometryR2 : Poincare4D.A9X.Row3GeometryR32 Poincare4D.A9X.negativeUnaryTower
+  Poincare4D.A9Y.negativePinnedR2.smoothStage Poincare4D.A9Y.joinSupportR2
+Poincare4D.A9X.Row3GeometryR32 : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.PlacementContractR3.SmoothStage Q 2 → Poincare4D.A9X.BendNeighborhoodR32 Q → Type
+
+exit=0 killed=None peak_rss_kb=3892864 secs=380 run=001-LeadImport

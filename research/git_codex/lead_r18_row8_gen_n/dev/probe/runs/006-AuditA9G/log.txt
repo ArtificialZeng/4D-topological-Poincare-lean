@@ -1,0 +1,61 @@
+@Poincare4D.A9G.collarCore_disjoint : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) (hSeam : Poincare4D.A9Y.SeamRead S)
+  (a b : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1),
+  a ≠ b →
+    Disjoint (Set.range ⇑(Poincare4D.A9Y.collarPortParams S hSeam a).collarCore)
+      (Set.range ⇑(Poincare4D.A9Y.collarPortParams S hSeam b).collarCore)
+@Poincare4D.A9G.joinedTorus_disjoint_collarCore : ∀ {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) (hSeam : Poincare4D.A9Y.SeamRead S)
+  (a b : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1),
+  a ≠ b →
+    Disjoint (Set.range ⇑(Poincare4D.A9X.joinedTorus a))
+      (Set.range ⇑(Poincare4D.A9Y.collarPortParams S hSeam b).collarCore)
+@Poincare4D.A9G.collarCore_normalCrossings_general : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) →
+    (hSeam : Poincare4D.A9Y.SeamRead S) →
+      (a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1) →
+        (C :
+            Poincare4D.Thm51Rows34.R2.OrientedCharts Poincare4D.A9Y.FourSpace
+              (Poincare4D.PlacementContractR3.Handle Q)) →
+          (hC : Poincare4D.Thm51Rows34.R2.RootChartsCompatible S C) →
+            (hcover : ∀ x ∉ Poincare4D.PlacementContractR3.physicalBoundary Q 2, ↑x ∈ C.regular) →
+              Poincare4D.Row4Design.NormalCrossings
+                ((Poincare4D.A9Y.collarPortParams S hSeam a).collarCoreImmersion C hC hcover)
+@Poincare4D.A9G.collarCore_based : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) →
+    (hSeam : Poincare4D.A9Y.SeamRead S) →
+      (a₀ a : Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1) →
+        Poincare4D.Thm51Rows34.R2.BasedSurface (Poincare4D.A9Y.collarPortParams S hSeam a).collarCore
+          ((Poincare4D.A9Y.collarPortParams S hSeam a₀).collarCore 0)
+@Poincare4D.A9G.generalCollarGeometryR2 : {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  (S : Poincare4D.PlacementContractR3.SmoothStage Q 2) →
+    Poincare4D.A9Y.SeamRead S →
+      Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1 →
+        (C :
+            Poincare4D.Thm51Rows34.R2.OrientedCharts Poincare4D.A9Y.FourSpace
+              (Poincare4D.PlacementContractR3.Handle Q)) →
+          Poincare4D.Thm51Rows34.R2.RootChartsCompatible S C →
+            (∀ x ∉ Poincare4D.PlacementContractR3.physicalBoundary Q 2, ↑x ∈ C.regular) →
+              Poincare4D.A9X.Row3GeometryR32 Q S Poincare4D.A9Y.joinSupportR2
+Poincare4D.A9G.anyTreeGeometryR2 : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.FiniteBranchingPlumbingTower.PortIndex Q 1 →
+    Poincare4D.A9X.Row3GeometryR32 Q (Poincare4D.A9G.anyTreeStageR2 Q) Poincare4D.A9Y.joinSupportR2
+Poincare4D.A9G.multiPortGeometryR2 : Poincare4D.A9X.Row3GeometryR32 Poincare4D.A9G.dualSignMultiPortTree
+  Poincare4D.A9G.multiPortStageR2 Poincare4D.A9Y.joinSupportR2
+'Poincare4D.A9G.collarCore_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.joinedTorus_disjoint_collarCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.collarCore_normalCrossings_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.collarCore_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.complement_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.generalCollarGeometryR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.anyTreeGeometryR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortGeometryR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortA_ne_multiPortB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortA_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortB_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortA_childCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortB_childCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.A9G.multiPortC_childCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT SUMMARY: checked 112 constants across 4 modules; T1_type_exact=true; violations=0
+
+exit=0 killed=None peak_rss_kb=4524992 secs=95 run=006-AuditA9G
