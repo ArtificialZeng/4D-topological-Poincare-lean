@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/Probe_H3YModelNegLift.lean:97:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/Probe_H3YModelNegLift.lean:107:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/Probe_H3YModelNegLift.lean:109:76: error: unsolved goals
+P Q : Set (ℝ × ℝ)
+CP : ContractibleSet P
+hQ : Convex ℝ Q
+q0 : ℝ × ℝ
+hq0 : q0 ∈ Q
+b : ↑(liftOpen P Q) := ⟨toModelFour0 (mk4 (↑CP.base) q0), ⋯⟩
+hmemM : ∀ (sp : ↑I × ↑(liftOpen P Q)), liftHval CP q0 sp ∈ ModelFourSet
+hmem : ∀ (sp : ↑I × ↑(liftOpen P Q)), ⟨liftHval CP q0 sp, ⋯⟩ ∈ liftOpen P Q
+hcont : Continuous fun sp => ⟨liftHval CP q0 sp, ⋯⟩
+x : ↑(liftOpen P Q)
+hv :
+  liftHval CP q0 (1, x) =
+    (mk4 (↑(CP.H (clamp01 (2 * (1, x).1 - 1), ⟨((↑↑(1, x).2).1 0, (↑↑(1, x).2).1 1), ⋯⟩)))
+        ((1 - ↑(clamp01 (2 * (1, x).1 - 1))) • ((↑↑(1, x).2).1 2, (↑↑(1, x).2).1 3) +
+          ↑(clamp01 (2 * (1, x).1 - 1)) • q0),
+      0)
+⊢ 1 ≤ 2 - 1
+
+exit=1 killed=None peak_rss_kb=5075616 secs=358 run=006-Probe_H3YModelNegLift

@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:494:145: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:494:145: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:521:145: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:521:145: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1017:63: error: don't know how to synthesize placeholder for argument `hp`
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+x : ↑A := ⋯
+⊢ ∀ (x : { x // x ∈ ⇑e '' A }), (⇑e.symm ∘ Subtype.val) x ∈ A
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1015:2: error: don't know how to synthesize placeholder
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+x : ↑A := ⟨e.symm ↑y, ⋯⟩
+⊢ γ.Homotopic (Path.refl y)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1014:46: error: don't know how to synthesize placeholder
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+⊢ γ.Homotopic (Path.refl y)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1025:78: warning: This simp argument is unused:
+  hgf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Path.cast, γ.source]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1026:78: warning: This simp argument is unused:
+  hgf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Path.cast, γ.target]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1270:82: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1270:168: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeTail5.lean:1507:86: error(lean.invalidField): Invalid field `size`: The environment does not contain `Lean.PersistentHashMap.size`, so it is not possible to project the field `size` from an expression
+  env.constants.map₂
+of type
+  PersistentHashMap Name ConstantInfo
+'Poincare4D.H3Y.activePackageR5F_inhabited' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.bActiveModel_is_active' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.bActiveModel_obstruction_free' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5381728 secs=283 run=011-ProbeTail5

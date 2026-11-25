@@ -1,0 +1,965 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:133:46: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a, ⋯⟩ = ↑↑sp.2
+Error: Application type mismatch: The argument
+  hmemM sp
+has type
+  topHval sp ∈ ModelFourSet
+but is expected to have type
+  _a ∈ ModelFourSet
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+hmemM : ∀ (sp : ↑I × ↑S), topHval sp ∈ ModelFourSet
+sp : ↑I × ↑S
+hs : ↑sp.1 ≤ 1 / 2
+hs0 : ↑sp.1 = 0
+⊢ ↑⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1) else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+        ⋯⟩ =
+    ↑↑sp.2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hmemM sp
+  has type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet (topHval sp)
+  but is expected to have type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet
+      (if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1))
+  in the application
+    ⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+      ⋯⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:136:46: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a, ⋯⟩ = ↑⟨((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1), ?m.618⟩
+Error: Application type mismatch: The argument
+  hmemM sp
+has type
+  topHval sp ∈ ModelFourSet
+but is expected to have type
+  _a ∈ ModelFourSet
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+hmemM : ∀ (sp : ↑I × ↑S), topHval sp ∈ ModelFourSet
+sp : ↑I × ↑S
+hs : ↑sp.1 ≤ 1 / 2
+hs0 : ¬↑sp.1 = 0
+⊢ ↑⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1) else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+        ⋯⟩ =
+    ↑⟨((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1), ?m.618⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hmemM sp
+  has type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet (topHval sp)
+  but is expected to have type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet
+      (if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1))
+  in the application
+    ⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+      ⋯⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:140:44: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a, ⋯⟩ = ↑⟨((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1), ⋯⟩
+Error: Application type mismatch: The argument
+  hmemM sp
+has type
+  topHval sp ∈ ModelFourSet
+but is expected to have type
+  _a ∈ ModelFourSet
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+hmemM : ∀ (sp : ↑I × ↑S), topHval sp ∈ ModelFourSet
+sp : ↑I × ↑S
+hs : ¬↑sp.1 ≤ 1 / 2
+⊢ ↑⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1) else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+        ⋯⟩ =
+    ↑⟨((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1), ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hmemM sp
+  has type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet (topHval sp)
+  but is expected to have type
+    @Membership.mem (Standard × ℝ) (Set (Standard × ℝ)) instMembership ModelFourSet
+      (if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1))
+  in the application
+    ⟨if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+      else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1),
+      ⋯⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:161:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 0 ≤ 1 / 2 then ?m.1294 else ?m.1295
+in the target expression
+  (if ↑(0, x).1 ≤ 1 / 2 then ((↑↑(0, x).2).1, (1 - 2 * ↑(0, x).1) * (↑↑(0, x).2).2 + 2 * ↑(0, x).1)
+    else ((2 - 2 * ↑(0, x).1) • (↑↑(0, x).2).1, 1)) =
+    ↑↑x
+
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+hmemM : ∀ (sp : ↑I × ↑S), topHval sp ∈ ModelFourSet
+hmem : ∀ (sp : ↑I × ↑S), ⟨topHval sp, ⋯⟩ ∈ S
+hcont : Continuous fun sp => ⟨topHval sp, ⋯⟩
+x : ↑S
+⊢ (if ↑(0, x).1 ≤ 1 / 2 then ((↑↑(0, x).2).1, (1 - 2 * ↑(0, x).1) * (↑↑(0, x).2).2 + 2 * ↑(0, x).1)
+    else ((2 - 2 * ↑(0, x).1) • (↑↑(0, x).2).1, 1)) =
+    ↑↑x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:165:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ 1 / 2 then ?m.1337 else ?m.1338
+in the target expression
+  (if ↑(1, x).1 ≤ 1 / 2 then ((↑↑(1, x).2).1, (1 - 2 * ↑(1, x).1) * (↑↑(1, x).2).2 + 2 * ↑(1, x).1)
+    else ((2 - 2 * ↑(1, x).1) • (↑↑(1, x).2).1, 1)) =
+    ↑topBase
+
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+hmemM : ∀ (sp : ↑I × ↑S), topHval sp ∈ ModelFourSet
+hmem : ∀ (sp : ↑I × ↑S), ⟨topHval sp, ⋯⟩ ∈ S
+hcont : Continuous fun sp => ⟨topHval sp, ⋯⟩
+x : ↑S
+⊢ (if ↑(1, x).1 ≤ 1 / 2 then ((↑↑(1, x).2).1, (1 - 2 * ↑(1, x).1) * (↑↑(1, x).2).2 + 2 * ↑(1, x).1)
+    else ((2 - 2 * ↑(1, x).1) • (↑↑(1, x).2).1, 1)) =
+    ↑topBase
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:313:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 0 ≤ 1 / 2 then ?m.1878 else ?m.1879
+in the target expression
+  (if ↑(0, x).1 ≤ 1 / 2 then ((↑↑(0, x).2).1, (1 - 2 * ↑(0, x).1) * (↑↑(0, x).2).2)
+    else
+      have u := clamp01 (2 * ↑(0, x).1 - 1);
+      (mk4 (↑(CP.H (u, ⟨((↑↑(0, x).2).1 0, (↑↑(0, x).2).1 1), ⋯⟩)))
+          ((1 - ↑u) • ((↑↑(0, x).2).1 2, (↑↑(0, x).2).1 3) + ↑u • q0),
+        0)) =
+    ↑↑x
+
+P Q : Set (ℝ × ℝ)
+CP : ContractibleSet P
+hQ : Convex ℝ Q
+q0 : ℝ × ℝ
+hq0 : q0 ∈ Q
+b : ↑(liftOpen P Q) := ⟨toModelFour0 (mk4 (↑CP.base) q0), ⋯⟩
+hmemM : ∀ (sp : ↑I × ↑(liftOpen P Q)), liftHval CP q0 sp ∈ ModelFourSet
+hmem : ∀ (sp : ↑I × ↑(liftOpen P Q)), ⟨liftHval CP q0 sp, ⋯⟩ ∈ liftOpen P Q
+hcont : Continuous fun sp => ⟨liftHval CP q0 sp, ⋯⟩
+x : ↑(liftOpen P Q)
+⊢ (if ↑(0, x).1 ≤ 1 / 2 then ((↑↑(0, x).2).1, (1 - 2 * ↑(0, x).1) * (↑↑(0, x).2).2)
+    else
+      have u := clamp01 (2 * ↑(0, x).1 - 1);
+      (mk4 (↑(CP.H (u, ⟨((↑↑(0, x).2).1 0, (↑↑(0, x).2).1 1), ⋯⟩)))
+          ((1 - ↑u) • ((↑↑(0, x).2).1 2, (↑↑(0, x).2).1 3) + ↑u • q0),
+        0)) =
+    ↑↑x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:317:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ 1 / 2 then ?m.1915 else ?m.1916
+in the target expression
+  (if ↑(1, x).1 ≤ 1 / 2 then ((↑↑(1, x).2).1, (1 - 2 * ↑(1, x).1) * (↑↑(1, x).2).2)
+    else
+      have u := clamp01 (2 * ↑(1, x).1 - 1);
+      (mk4 (↑(CP.H (u, ⟨((↑↑(1, x).2).1 0, (↑↑(1, x).2).1 1), ⋯⟩)))
+          ((1 - ↑u) • ((↑↑(1, x).2).1 2, (↑↑(1, x).2).1 3) + ↑u • q0),
+        0)) =
+    ↑↑b
+
+P Q : Set (ℝ × ℝ)
+CP : ContractibleSet P
+hQ : Convex ℝ Q
+q0 : ℝ × ℝ
+hq0 : q0 ∈ Q
+b : ↑(liftOpen P Q) := ⟨toModelFour0 (mk4 (↑CP.base) q0), ⋯⟩
+hmemM : ∀ (sp : ↑I × ↑(liftOpen P Q)), liftHval CP q0 sp ∈ ModelFourSet
+hmem : ∀ (sp : ↑I × ↑(liftOpen P Q)), ⟨liftHval CP q0 sp, ⋯⟩ ∈ liftOpen P Q
+hcont : Continuous fun sp => ⟨liftHval CP q0 sp, ⋯⟩
+x : ↑(liftOpen P Q)
+⊢ (if ↑(1, x).1 ≤ 1 / 2 then ((↑↑(1, x).2).1, (1 - 2 * ↑(1, x).1) * (↑↑(1, x).2).2)
+    else
+      have u := clamp01 (2 * ↑(1, x).1 - 1);
+      (mk4 (↑(CP.H (u, ⟨((↑↑(1, x).2).1 0, (↑↑(1, x).2).1 1), ⋯⟩)))
+          ((1 - ↑u) • ((↑↑(1, x).2).1 2, (↑↑(1, x).2).1 3) + ↑u • q0),
+        0)) =
+    ↑↑b
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:570:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 0 ≤ 1 / 2 then ?m.299 else ?m.300
+in the target expression
+  (if ↑(0, x).1 ≤ 1 / 2 then hStep1 (2 * ↑(0, x).1) ↑(0, x).2
+    else
+      if ↑(0, x).1 ≤ 3 / 4 then hStep2 s (4 * ↑(0, x).1 - 2) (hStep1 1 ↑(0, x).2)
+      else hStep3 s (4 * ↑(0, x).1 - 3) (hStep1 1 ↑(0, x).2)) =
+    ↑x
+
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+x : ↑(halfAnnulus s R)
+⊢ (if ↑(0, x).1 ≤ 1 / 2 then hStep1 (2 * ↑(0, x).1) ↑(0, x).2
+    else
+      if ↑(0, x).1 ≤ 3 / 4 then hStep2 s (4 * ↑(0, x).1 - 2) (hStep1 1 ↑(0, x).2)
+      else hStep3 s (4 * ↑(0, x).1 - 3) (hStep1 1 ↑(0, x).2)) =
+    ↑x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:574:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ 1 / 2 then ?m.347 else ?m.348
+in the target expression
+  (if ↑(1, x).1 ≤ 1 / 2 then hStep1 (2 * ↑(1, x).1) ↑(1, x).2
+    else
+      if ↑(1, x).1 ≤ 3 / 4 then hStep2 s (4 * ↑(1, x).1 - 2) (hStep1 1 ↑(1, x).2)
+      else hStep3 s (4 * ↑(1, x).1 - 3) (hStep1 1 ↑(1, x).2)) =
+    (0, s * (3 / 2))
+
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+x : ↑(halfAnnulus s R)
+⊢ (if ↑(1, x).1 ≤ 1 / 2 then hStep1 (2 * ↑(1, x).1) ↑(1, x).2
+    else
+      if ↑(1, x).1 ≤ 3 / 4 then hStep2 s (4 * ↑(1, x).1 - 2) (hStep1 1 ↑(1, x).2)
+      else hStep3 s (4 * ↑(1, x).1 - 3) (hStep1 1 ↑(1, x).2)) =
+    (0, s * (3 / 2))
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:678:6: error: ring failed, ring expressions not equal
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+hz : Continuous fun sp => ↑sp.2
+hc1 : Continuous fun sp => cSt1 (2 * ↑sp.1) ↑sp.2
+hw : Continuous fun sp => cSt1 1 ↑sp.2
+hc2 : Continuous fun sp => cSt2 s (2 * ↑sp.1 - 1) (cSt1 1 ↑sp.2)
+sp : ↑I × ↑(complexHalfAnnulus s)
+hsp : ↑sp.1 = 1 / 2
+hsp' : ↑sp.1 = 1 / 2
+hi1 : 0 < s * (cSt1 1 ↑sp.2).im
+hn1 : ‖cSt1 1 ↑sp.2‖ = 3 / 2 * r0
+w : ℂ := ⋯
+hre_sq : w.re ^ 2 + w.im ^ 2 = (3 / 2 * r0) ^ 2
+⊢ r0 ^ 2 * (9 / 2) - w.re ^ 2 * 2 - w.im ^ 2 * 2 = 0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:699:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 0 ≤ 1 / 2 then ?m.446 else ?m.447
+in the target expression
+  (if ↑(0, x).1 ≤ 1 / 2 then cSt1 (2 * ↑(0, x).1) ↑(0, x).2 else cSt2 s (2 * ↑(0, x).1 - 1) (cSt1 1 ↑(0, x).2)) = ↑x
+
+s : ℝ
+hs : s = 1 ∨ s = -1
+x : ↑(complexHalfAnnulus s)
+⊢ (if ↑(0, x).1 ≤ 1 / 2 then cSt1 (2 * ↑(0, x).1) ↑(0, x).2 else cSt2 s (2 * ↑(0, x).1 - 1) (cSt1 1 ↑(0, x).2)) = ↑x
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:704:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if 1 ≤ 1 / 2 then ?m.519 else ?m.520
+in the target expression
+  (if ↑(1, x).1 ≤ 1 / 2 then cSt1 (2 * ↑(1, x).1) ↑(1, x).2 else cSt2 s (2 * ↑(1, x).1 - 1) (cSt1 1 ↑(1, x).2)) =
+    { re := 0, im := s * (3 / 2 * r0) }
+
+s : ℝ
+hs : s = 1 ∨ s = -1
+x : ↑(complexHalfAnnulus s)
+hRmid : 0 ≤ 3 / 2 * r0
+⊢ (if ↑(1, x).1 ≤ 1 / 2 then cSt1 (2 * ↑(1, x).1) ↑(1, x).2 else cSt2 s (2 * ↑(1, x).1 - 1) (cSt1 1 ↑(1, x).2)) =
+    { re := 0, im := s * (3 / 2 * r0) }
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:904:38: error: unsolved goals
+case left
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Mtop ∪ liftOpen P0 Bbox = univ
+p : ℝ × ℝ
+hp : p ∈ P0
+⊢ |(↑(toModelFour0 (mk4 p (5 / 16, 5 / 16)))).1 2| < 3 / 8
+
+case right
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Mtop ∪ liftOpen P0 Bbox = univ
+p : ℝ × ℝ
+hp : p ∈ P0
+⊢ |(↑(toModelFour0 (mk4 p (5 / 16, 5 / 16)))).1 3| < 3 / 8
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1122:35: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1145:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1178:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1273:95: error: unsolved goals
+case left
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Atop ∪ Abot = S2ᶜ
+p : ℝ × ℝ
+hp : p ∈ P0
+⊢ |(↑(toModelFour0 (mk4 p (5 / 16, 5 / 16)))).1 2| < 3 / 8
+
+case right
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Atop ∪ Abot = S2ᶜ
+p : ℝ × ℝ
+hp : p ∈ P0
+⊢ |(↑(toModelFour0 (mk4 p (5 / 16, 5 / 16)))).1 3| < 3 / 8
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1282:44: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1431:105: error: Application type mismatch: The argument
+  Mathlib.Meta.NormNum.isRat_lt_true
+    (Mathlib.Meta.NormNum.isRat_div
+      (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.IsInt.to_isRat
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)))
+            (Eq.refl (Int.negOfNat 3))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)))))
+        (Eq.refl ((Int.negOfNat 3).mul (Int.ofNat 1))) (Eq.refl 8)))
+    (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+      (Mathlib.Meta.NormNum.IsInt.to_isRat
+        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Eq.refl (Int.negOfNat 1))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16))))
+            (Eq.refl (Nat.mul 5 1)) (Eq.refl 16))))
+      (Eq.refl ((Int.negOfNat 1).mul (Int.ofNat 5))) (Eq.refl 16))
+    (Eq.refl true)
+has type
+  -3 / 8 < -1 * (5 / 16)
+but is expected to have type
+  -(3 / 8) < ?m.537
+in the application
+  convex_gt (sub_nonneg.mpr u.property.right) u.property.left
+    (Mathlib.Tactic.Ring.of_eq
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑u) rfl
+            (Eq.mpr
+              (id (congrArg (fun _a => ↑u ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑u ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+              (Eq.refl (↑u ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑u) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑u ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.atom_pf (↑u) rfl
+          (Eq.mpr (id (congrArg (fun _a => ↑u ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑u ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+            (Eq.refl (↑u ^ Nat.rawCast 1 * Nat.rawCast 1))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+            (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (↑u) (Nat.rawCast 1)
+              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                  (Eq.refl (Int.ofNat 0)))))
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)))
+    (abs_lt.mp h.right.right.right.right.right).left
+    (Mathlib.Meta.NormNum.isRat_lt_true
+      (Mathlib.Meta.NormNum.isRat_div
+        (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsInt.to_isRat
+            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)))
+              (Eq.refl (Int.negOfNat 3))))
+          (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)))))
+          (Eq.refl ((Int.negOfNat 3).mul (Int.ofNat 1))) (Eq.refl 8)))
+      (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.IsInt.to_isRat
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Eq.refl (Int.negOfNat 1))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16))))
+              (Eq.refl (Nat.mul 5 1)) (Eq.refl 16))))
+        (Eq.refl ((Int.negOfNat 1).mul (Int.ofNat 5))) (Eq.refl 16))
+      (Eq.refl true))
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1669:36: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1688:41: error: Application type mismatch: The argument
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+in the application
+  And.intro h.right.left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1719:49: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1736:49: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1761:19: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1761:57: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1761:49: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1761:49: error: Argument passed to linarith has metavariables:
+  ?m.357
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1762:38: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1762:38: error: Argument passed to linarith has metavariables:
+  ?m.359
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1783:76: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1794:21: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1853:41: error: Type mismatch
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1855:46: error: Type mismatch
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1848:16: error: (kernel) declaration has metavariables '_private.ProbeNoChecks2.0.Poincare4D.H3Y.Model.WB_sub_Kcompl'
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1862:103: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ liftOpen (halfAnnulus 1 (3 / 4)) (Qx2 (-3 / 8) 0)
+but is expected to have type
+  x ∈ liftOpen (halfAnnulus 1 (3 / 4)) (Qx2 (-(3 / 8)) ?m.116)
+in the application
+  hSubC (Or.inl rfl) (fun q h => ⟨abs_lt.mpr ⟨h.left, ?m.138⟩, ?m.139⟩) hx
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1862:62: error: linarith failed to find a contradiction
+x : ModelFour
+hx : x ∈ liftOpen (halfAnnulus 1 (3 / 4)) (Qx2 (-3 / 8) 0)
+q : ℝ × ℝ
+h : q ∈ Qx2 (-(3 / 8)) ?m.116
+a✝ : 3 / 8 ≤ q.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1862:84: error: linarith failed to find a contradiction
+x : ModelFour
+hx : x ∈ liftOpen (halfAnnulus 1 (3 / 4)) (Qx2 (-3 / 8) 0)
+q : ℝ × ℝ
+h : q ∈ Qx2 (-(3 / 8)) ?m.116
+a✝ : q.1 = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1864:103: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ liftOpen (halfAnnulus (-1) (3 / 4)) (Qx2 (-3 / 8) 0)
+but is expected to have type
+  x ∈ liftOpen (halfAnnulus (-1) (3 / 4)) (Qx2 (-(3 / 8)) ?m.212)
+in the application
+  hSubC (Or.inr rfl) (fun q h => ⟨abs_lt.mpr ⟨h.left, ?m.234⟩, ?m.235⟩) hx
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1864:62: error: linarith failed to find a contradiction
+x : ModelFour
+hx : x ∈ liftOpen (halfAnnulus (-1) (3 / 4)) (Qx2 (-3 / 8) 0)
+q : ℝ × ℝ
+h : q ∈ Qx2 (-(3 / 8)) ?m.212
+a✝ : 3 / 8 ≤ q.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1864:84: error: linarith failed to find a contradiction
+x : ModelFour
+hx : x ∈ liftOpen (halfAnnulus (-1) (3 / 4)) (Qx2 (-3 / 8) 0)
+q : ℝ × ℝ
+h : q ∈ Qx2 (-(3 / 8)) ?m.212
+a✝ : q.1 = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1873:86: error: Type mismatch
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1881:36: error: Type mismatch
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1889:36: error: Type mismatch
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1866:16: error: (kernel) declaration has metavariables '_private.ProbeNoChecks2.0.Poincare4D.H3Y.Model.WD_sub_Kcompl'
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1928:92: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.left).left
+has type
+  -(3 / 8) < (↑x).1 2
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).1
+in the application
+  And.intro (abs_lt.mp hU2.right.right.left).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1934:140: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.right).left
+has type
+  -(3 / 8) < (↑x).1 3
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).2
+in the application
+  And.intro (abs_lt.mp hU2.right.right.right).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1947:67: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.right).left
+has type
+  -(3 / 8) < (↑x).1 3
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).2
+in the application
+  And.intro (abs_lt.mp hU2.right.right.right).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1951:83: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.right).left
+has type
+  -(3 / 8) < (↑x).1 3
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).2
+in the application
+  And.intro (abs_lt.mp hU2.right.right.right).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1956:85: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1959:73: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.left).left
+has type
+  -(3 / 8) < (↑x).1 2
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).1
+in the application
+  And.intro (abs_lt.mp hU2.right.right.left).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1962:68: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.right).left
+has type
+  -(3 / 8) < (↑x).1 3
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).2
+in the application
+  And.intro (abs_lt.mp hU2.right.right.right).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1964:12: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1971:65: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:1988:108: error: Application type mismatch: The argument
+  (abs_lt.mp hU2.right.right.left).left
+has type
+  -(3 / 8) < (↑x).1 2
+but is expected to have type
+  -3 / 8 < ((↑x).1 2, (↑x).1 3).1
+in the application
+  And.intro (abs_lt.mp hU2.right.right.left).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2031:34: error: Type mismatch
+  γ
+has type
+  Path y y
+but is expected to have type
+  Path (g x) (g x)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2032:45: error: Type mismatch
+  Path.refl y
+has type
+  Path y y
+but is expected to have type
+  Path (g x) (g x)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2033:9: error: Invalid argument: Variable `h1` is not a proposition or let-declaration
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2033:13: error: Invalid argument: Variable `h2` is not a proposition or let-declaration
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2033:2: error: Type mismatch: After simplification, term
+  hnull
+ has type
+  (γA.map ⋯).Homotopic ((Path.refl x).map ⋯)
+but is expected to have type
+  γ.Homotopic (Path.refl y)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2051:9: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `ModelFour ≃ₜ L`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2052:9: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  e
+of type `ModelFour ≃ₜ L`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2092:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2095:11: warning: Unused tactic linter: `apply Subtype.ext` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2096:4: warning: Unused tactic linter: `have h1 :
+  normalValue (modelFraming_mapHomeo e).tube (modelFraming_mapHomeo e).outer.sample (modelFraming_mapHomeo e).outer_in
+      z =
+    normalProbe rModel :=
+  by
+  change (modelRefHomeo.symm (modelCollar.symm (e.symm (e (modelOuterRay.sample z))))).2 = normalProbe rModel
+  rw [e.symm_apply_apply]; change (modelRefHomeo.symm (modelRefHomeo (2 * z.val, normalProbe rModel))).2 = _;
+  simp` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2100:4: warning: Unused tactic linter: `have h2 :
+  normalValue (modelFraming_mapHomeo e).tube
+      (collarSeamProbe _ (e.toContinuousMap.comp modelTargetFrame) rModel rModel_ok) (modelFraming_mapHomeo e).seam_in
+      z =
+    normalProbe rModel :=
+  by
+  change (modelRefHomeo.symm (modelCollar.symm (e.symm (e (modelTargetFrame _))))).2 = normalProbe rModel
+  rw [e.symm_apply_apply]; change (modelRefHomeo.symm (modelRefHomeo (z.val, normalProbe rModel))).2 = _;
+  simp` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2105:4: warning: Unused tactic linter: `simp [GenericSourceFramingRead.outerGauge, GenericSourceFramingRead.seamGauge, normalizePhase,
+  h1, h2]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2096:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2100:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2105:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2114:82: error: don't know how to synthesize placeholder for argument `hp`
+context:
+⊢ ∀ (x : ↑I),
+    ((fun x => ↑(1 / 2)) * ⇑psi.symm ∘ ⇑loopC) x ∈
+      sphere 0 (FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks unaryTree))
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2121:23: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2123:52: error: Application type mismatch: The argument
+  Eq.symm hz
+has type
+  0 = ↑z.2
+but is expected to have type
+  ↑(modelRoot t).2 = ↑z.2
+in the application
+  Subtype.ext (Eq.symm hz)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2124:2: error: 'change' tactic failed, pattern
+  ↑(1 / 2) * psi.symm (loopC t) = ↑z.1
+is not definitionally equal to target
+  ↑(modelRoot t).1 = ↑z.1
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2245:34: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mXHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mXHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2246:40: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mXHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mXHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2251:40: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mBHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mBHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2252:38: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mXHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mXHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2256:57: error: linarith failed to find a contradiction
+i : ℕ
+x✝ : Fin (mBcount i)
+z : CoreCassonTarget.OpenAttachingRegion unaryTree
+a✝ : 1 / 2 * (2 * r0) < FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks unaryTree)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2262:57: error: linarith failed to find a contradiction
+i : ℕ
+x✝ : Fin (mBcount i)
+z : CoreCassonTarget.OpenAttachingRegion unaryTree
+a✝ : 1 / 2 * (2 * r0) < FiniteKinkPorts.outerRadius (CoreCassonTarget.rootKinks unaryTree)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2276:49: error(lean.unknownIdentifier): Unknown constant `Poincare4D.Section10Skeleton.pi1Negligible_empty`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2281:30: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mBHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mBHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2284:30: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  lvl (mBHeight i)
+of type
+  ModelFour ≃ₜ ↑{p | p.1 = mBHeight i}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2287:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B3 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B3 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2288:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B2 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B2 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2306:78: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ↑p
+has type `MS.1` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2307:78: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ↑p
+has type `MS.1` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2292:73: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B3 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B3 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2292:75: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B2 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B2 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2310:12: error: Application type mismatch: The argument
+  j
+has type
+  Fin (MS.Bcount 0)
+but is expected to have type
+  Fin 0
+in the application
+  j.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2312:16: error: Application type mismatch: The argument
+  j
+has type
+  Fin (MS.Bcount (n✝ + 2))
+but is expected to have type
+  Fin 0
+in the application
+  j.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2317:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (MS.Bcount 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2324:70: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ↑p
+has type `MS.1` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2325:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B3 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B3 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2325:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (MS.B3 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2325:60: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.B2 1)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.B2 1)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2325:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (MS.B2 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2326:4: error: Tactic `subst` failed: 'k' occurs at
+  0
+
+case refine_2.refine_2
+k : Fin (MS.B3 1)
+j : Fin (MS.B2 1)
+h : SceneSheetHit (mBd 1) (mBa 1) k j
+hEqStd : dStd h.x = aStd h.y
+hk : k = 0
+hj : j = 0
+⊢ ∃ a, (fun jb => (mBpair 1 jb.1).event jb.2) a = ⟨k, ⟨j, h⟩⟩
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2320:65: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2320:65: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2336:30: error: Application type mismatch: The argument
+  jb.1
+has type
+  Fin (MS.Bcount 0)
+but is expected to have type
+  Fin 0
+in the application
+  jb.1.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2336:61: error: Application type mismatch: The argument
+  e.fst
+has type
+  Fin (MS.B3 0)
+but is expected to have type
+  Fin 0
+in the application
+  e.fst.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2336:94: error: Application type mismatch: The argument
+  jb.1
+has type
+  Fin (MS.Bcount 0)
+but is expected to have type
+  Fin 0
+in the application
+  jb.1.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2336:128: error: Application type mismatch: The argument
+  e.fst
+has type
+  Fin (MS.B3 0)
+but is expected to have type
+  Fin 0
+in the application
+  e.fst.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2338:34: error: Application type mismatch: The argument
+  jb.1
+has type
+  Fin (MS.Bcount (n✝ + 2))
+but is expected to have type
+  Fin 0
+in the application
+  jb.1.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2338:65: error: Application type mismatch: The argument
+  e.fst
+has type
+  Fin (MS.B3 (n✝ + 2))
+but is expected to have type
+  Fin 0
+in the application
+  e.fst.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2338:98: error: Application type mismatch: The argument
+  jb.1
+has type
+  Fin (MS.Bcount (n✝ + 2))
+but is expected to have type
+  Fin 0
+in the application
+  jb.1.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2338:132: error: Application type mismatch: The argument
+  e.fst
+has type
+  Fin (MS.B3 (n✝ + 2))
+but is expected to have type
+  Fin 0
+in the application
+  e.fst.elim0
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2341:32: error: Application type mismatch: The argument
+  fun p => p.1 = h
+has type
+  ℝ × ModelFour → Prop
+but is expected to have type
+  MS.Amb → Prop
+in the application
+  {p | p.1 = h}
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2415:28: error: unexpected token '⟨'; expected structInstFieldDecl
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2420:21: error: Application type mismatch: The argument
+  ?m.11
+has type
+  5 ≤ 6
+but is expected to have type
+  5 ≤ MS.slabCount
+in the application
+  Fin.castLE ?m.11
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2427:65: error: Application type mismatch: The argument
+  (simplyConnected_homeo (lvl (mXHeight i)) modelFour_simplyConnected).left
+has type
+  IsPathConnected (⇑(lvl (mXHeight i)) '' univ)
+but is expected to have type
+  IsPathConnected (MS.Xlower i)
+in the application
+  isPathConnected_iff_pathConnectedSpace.mp (simplyConnected_homeo (lvl (mXHeight i)) modelFour_simplyConnected).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2428:66: error: Application type mismatch: The argument
+  (simplyConnected_homeo (lvl (mXHeight i)) modelFour_simplyConnected).left
+has type
+  IsPathConnected (⇑(lvl (mXHeight i)) '' univ)
+but is expected to have type
+  IsPathConnected (MS.Xmiddle i)
+in the application
+  isPathConnected_iff_pathConnectedSpace.mp (simplyConnected_homeo (lvl (mXHeight i)) modelFour_simplyConnected).left
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2461:18: error: Type mismatch
+  x.property
+has type
+  ↑x ∈ MS.N7 x✝
+but is expected to have type
+  MS.height ↑x = mBHeight x✝
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_codex/lead_r18_h3_pkg_c/dev/probe/ProbeNoChecks2.lean:2462:18: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
+
+exit=1 killed=None peak_rss_kb=4988208 secs=702 run=004-ProbeNoChecks2
