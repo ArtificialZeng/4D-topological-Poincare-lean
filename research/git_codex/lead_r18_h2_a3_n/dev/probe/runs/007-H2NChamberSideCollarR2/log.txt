@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_a3_n/dev/probe/H2NChamberSideCollarR2.lean:98:6: error: linarith failed to find a contradiction
+case pos
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+K_DS : Set ↑(W U)
+DS : (x : ↑(markImage (rawMotionAt O i) S.rawMarking).carrier) → ShellLocalChart K_DS x
+DFS :
+  (a : ↑(markImage (rawMotionAt O i) S.rawMarking).side) →
+    FaceLocalChart (markImage (rawMotionAt O i) S.rawMarking).side a
+hS_ne : (markImage (rawMotionAt O i) S.rawMarking).side.Nonempty
+hcrossU : sameMark O i (S.lowerEnd, S.upperCut) = false
+hcrossL : 0 < cutIndex O i S.lowerCut → sameMark O i (!S.lowerEnd, S.lowerCut) = false
+hrawU :
+  ∀ y ∈ chosenClearance O i (S.lowerEnd, S.upperCut),
+    y ∈ S.carrier ↔ 0 ≤ ridgeDepth O i S.lowerEnd y ∧ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).depths.cut y ≤ 0
+hrawL :
+  ∀ (hnL : 0 < cutIndex O i S.lowerCut),
+    ∀ y ∈ chosenClearance O i (!S.lowerEnd, S.lowerCut),
+      y ∈ S.carrier ↔
+        0 ≤ ridgeDepth O i (!S.lowerEnd) y ∧ 0 ≤ (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut y
+this✝² : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+  ModelWithCorners.locallyCompactSpace nativeModel
+this✝¹ : LocallyCompactSpace ↑(W U) :=
+  ChartedSpace.locallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(W U)
+this✝ : SigmaCompactSpace ↑(W U) :=
+  SigmaCompactSpace_iff_exists_compact_covering.mpr
+    (Exists.intro ⇑seed.original_exhaustion
+      ⟨CompactExhaustion.isCompact seed.original_exhaustion, seed.original_exhaustion.iUnion_eq'⟩)
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+j1 : Bool × CutRole := (S.lowerEnd, S.upperCut)
+B1 : ActualRidgeBox O i j1 (chosenClearance O i j1) := chosenBox O i j1 hnU
+S1 : Set ↑(W U) := (rawMotionAt O i).finish '' S.lowBand.mark.side
+S2 : Set ↑(W U) := (rawMotionAt O i).finish '' S.highBand.mark.side
+hdec :
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  (rawMotionAt O i).finish '' S.lowBand.mark.side ⊆ (chosenBox O i (S.lowerEnd, S.upperCut) hnU).localBox.region ∧
+    (∀ (hnL : 0 < cutIndex O i S.lowerCut),
+        (rawMotionAt O i).finish '' S.highBand.mark.side ⊆
+          (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).localBox.region) ∧
+      (¬0 < cutIndex O i S.lowerCut → (rawMotionAt O i).finish '' S.highBand.mark.side = ∅) ∧
+        M.side = (rawMotionAt O i).finish '' S.lowBand.mark.side ∪ (rawMotionAt O i).finish '' S.highBand.mark.side
+hlow_f :
+  let j := (S.lowerEnd, S.upperCut);
+  have B := chosenBox O i j hnU;
+  have M := markImage (rawMotionAt O i) S.rawMarking;
+  ∀ x ∈ B.localBox.region,
+    (x ∈ M.carrier ↔ 0 ≤ ridgeDepth O i j.1 x ∧ B.depths.cut x ≤ 0 ∧ B.radius ≤ ridgeDepth O i j.1 x - B.depths.cut x) ∧
+      (x ∈ M.side ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x - B.depths.cut x = B.radius) ∧
+        (x ∈ M.lower ↔ x ∈ M.carrier ∧ ridgeDepth O i j.1 x = 0) ∧
+          (x ∈ M.upper ↔ x ∈ M.carrier ∧ B.depths.cut x = 0) ∧
+            ∀ (hx : x ∈ M.side), bevelHeight true (B.depths.cut x, ridgeDepth O i j.1 x) = ↑(M.side_chart ⟨x, hx⟩).2
+hS1_comp : IsCompact S1
+hS2_comp : IsCompact S2
+sum1 : ↑(W U) → ℝ := fun x => ridgeDepth O i j1.1 x - B1.depths.cut x
+hsum1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ sum1
+U1p : Set ↑(W U) := interior C.K_low ∩ sum1 ⁻¹' Ioi (B1.radius / 2)
+hU1p : IsOpen[instTopologicalSpaceSubtype] U1p
+hS1_U1p : S1 ⊆ U1p
+D1 : Set ↑(W U)
+hD1 : IsCompact D1
+hS1_D1 : S1 ⊆ interior D1
+hD1_U1 : D1 ⊆ U1p
+K1 : Set ↑(W U)
+hK1 : IsCompact K1
+hS1_K1 : S1 ⊆ interior K1
+hK1_D1 : K1 ⊆ interior D1
+χ1 : ↑(W U) → ℝ
+hχ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ χ1
+left✝ : ∀ (x : ↑(W U)), χ1 x ∈ Icc 0 1
+hχ1_one : ∀ x ∈ K1, χ1 x = 1
+hχ1_zero : ∀ x ∈ (interior D1)ᶜ, χ1 x = 0
+ρ1 : ↑(W U) → ℝ := fun x => if x ∈ D1 then χ1 x * Real.log (sum1 x / B1.radius) else 0
+hρ1_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρ1
+U2p : Set ↑(W U) :=
+  if hnL : 0 < cutIndex O i S.lowerCut then
+    interior C.K_high ∩
+      (fun x => ridgeDepth O i (!S.lowerEnd) x + (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x) ⁻¹'
+        Ioi ((chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).radius / 2)
+  else ∅
+hU2p : IsOpen[instTopologicalSpaceSubtype] U2p
+hnL : 0 < cutIndex O i S.lowerCut
+x : ↑(W U)
+hx : x ∈ S2
+this :
+  ridgeDepth O i (!S.lowerEnd, S.lowerCut).1 x + (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).depths.cut x =
+    (chosenBox O i (!S.lowerEnd, S.lowerCut) hnL).radius
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4644480 secs=851 run=007-H2NChamberSideCollarR2

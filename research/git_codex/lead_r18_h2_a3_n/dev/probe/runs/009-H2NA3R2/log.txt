@@ -1,0 +1,130 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_a3_n/dev/probe/H2NA3R2.lean:80:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψ.flow (0, ?x)
+in the target expression
+  ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun s => Ψ.flow (s, a)) ?m.1914), ?m.1920 y
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+K_DS : Set ↑(W U)
+DS : (x : ↑(markImage (rawMotionAt O i) S.rawMarking).carrier) → ShellLocalChart K_DS x
+DFL :
+  (a : ↑(markImage (rawMotionAt O i) S.rawMarking).lower) →
+    FaceLocalChart (markImage (rawMotionAt O i) S.rawMarking).lower a
+hL_ne : (markImage (rawMotionAt O i) S.rawMarking).lower.Nonempty
+hfr : frontier (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ (markImage (rawMotionAt O i) S.rawMarking).boundary
+hside_stay :
+  ∀ y ∈ (markImage (rawMotionAt O i) S.rawMarking).side,
+    ∀ t ∈ Icc (C.germ.height y - 1) (C.germ.height y),
+      C.flow.flow (t, y) ∈ (markImage (rawMotionAt O i) S.rawMarking).side
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+Ψ : NativeFlowFamily fun x => -C.V_nat x := nativeFlow_reverse C.flow
+ε0 : ℝ
+hε0 : ε0 > 0
+G0 : Set ↑(W U)
+hG0o : IsOpen[instTopologicalSpaceSubtype] G0
+hL_G0 : M.lower ⊆ G0
+hsm0 : ContMDiffOn (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ Ψ.flow (Ioo (-ε0) ε0 ×ˢ G0)
+hstay0 : MapsTo Ψ.flow (Icc (-ε0) ε0 ×ˢ G0) (interior C.K_bdry)
+ε1 : ℝ
+hε1 : ε1 > 0
+G1 : Set ↑(W U)
+hG1o : IsOpen[instTopologicalSpaceSubtype] G1
+hL_G1 : M.lower ⊆ G1
+left✝ : ContinuousOn Ψ.flow (Icc (-ε1) ε1 ×ˢ G1)
+hstay1 : MapsTo Ψ.flow (Icc (-ε1) ε1 ×ˢ G1) (G0 ∩ interior C.K_bdry)
+ε : ℝ := min (1 / 4) (min ε0 ε1)
+hε : 0 < ε
+hε_0 : ε ≤ ε0
+hε_1 : ε ≤ ε1
+hε_q : ε ≤ 1 / 4
+Ucol : Set ↑(W U) := G0 ∩ C.germ.height ⁻¹' Iio ε
+hUcol : IsOpen[instTopologicalSpaceSubtype] Ucol
+a : ↑(W U)
+ha : a ∈ (markImage (rawMotionAt O i) S.rawMarking).lower
+t : ℝ
+ht : t ∈ Ico 0 ε
+hstayG : ∀ s ∈ Icc 0 t, Ψ.flow (s, a) ∈ G0 ∩ interior C.K_bdry
+hrate : ∀ y ∈ C.K_bdry, (d% C.germ.height y) (-C.V_nat y) = 1
+hht : ∀ s ∈ Icc 0 t, C.germ.height (Ψ.flow (s, a)) = s
+htpos : 0 < t
+haS : a ∉ M.side
+hcar_g : ∀ᶠ (y : ↑(W U)) in 𝓝 a, y ∈ (markImage (rawMotionAt O i) S.rawMarking).carrier ↔ 0 ≤ C.germ.height y
+right✝ : Surjective ⇑(mfderiv% C.germ.height a)
+hcont : Continuous[_, instTopologicalSpaceSubtype] fun s => Ψ.flow (s, a)
+⊢ ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun s => Ψ.flow (s, a)) ?m.1914), ?m.1920 y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_r18_h2_a3_n/dev/probe/H2NA3R2.lean:162:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.flow.flow (0, ?x)
+in the target expression
+  ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun s => C.flow.flow (s, a)) ?m.2136), ?m.2142 y
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+seed : OriginalRealization U
+O : AnchoredOutput seed
+i : ℕ
+S : ChamberSpec O i
+hnU : 0 < cutIndex O i S.upperCut
+C : ChamberFlowData O i S hnU
+K_DS : Set ↑(W U)
+DS : (x : ↑(markImage (rawMotionAt O i) S.rawMarking).carrier) → ShellLocalChart K_DS x
+DFU :
+  (a : ↑(markImage (rawMotionAt O i) S.rawMarking).upper) →
+    FaceLocalChart (markImage (rawMotionAt O i) S.rawMarking).upper a
+hU_ne : (markImage (rawMotionAt O i) S.rawMarking).upper.Nonempty
+hfr : frontier (markImage (rawMotionAt O i) S.rawMarking).carrier ⊆ (markImage (rawMotionAt O i) S.rawMarking).boundary
+hside_stay :
+  ∀ y ∈ (markImage (rawMotionAt O i) S.rawMarking).side,
+    ∀ t ∈ Icc (C.germ.height y - 1) (C.germ.height y),
+      C.flow.flow (t, y) ∈ (markImage (rawMotionAt O i) S.rawMarking).side
+M : RelTriad U := markImage (rawMotionAt O i) S.rawMarking
+ρU : ↑(W U) → ℝ := fun x => 1 - C.germ.height x
+hρU_sm : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ ρU
+ε0 : ℝ
+hε0 : ε0 > 0
+G0 : Set ↑(W U)
+hG0o : IsOpen[instTopologicalSpaceSubtype] G0
+hU_G0 : M.upper ⊆ G0
+hsm0 : ContMDiffOn (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ C.flow.flow (Ioo (-ε0) ε0 ×ˢ G0)
+hstay0 : MapsTo C.flow.flow (Icc (-ε0) ε0 ×ˢ G0) (interior C.K_bdry)
+ε1 : ℝ
+hε1 : ε1 > 0
+G1 : Set ↑(W U)
+hG1o : IsOpen[instTopologicalSpaceSubtype] G1
+hU_G1 : M.upper ⊆ G1
+left✝ : ContinuousOn C.flow.flow (Icc (-ε1) ε1 ×ˢ G1)
+hstay1 : MapsTo C.flow.flow (Icc (-ε1) ε1 ×ˢ G1) (G0 ∩ interior C.K_bdry)
+ε : ℝ := min (1 / 4) (min ε0 ε1)
+hε : 0 < ε
+hε_0 : ε ≤ ε0
+hε_1 : ε ≤ ε1
+hε_q : ε ≤ 1 / 4
+Ucol : Set ↑(W U) := G0 ∩ ρU ⁻¹' Iio ε
+hUcol : IsOpen[instTopologicalSpaceSubtype] Ucol
+a : ↑(W U)
+ha : a ∈ (markImage (rawMotionAt O i) S.rawMarking).upper
+t : ℝ
+ht : t ∈ Ico 0 ε
+hstayG : ∀ s ∈ Icc 0 t, C.flow.flow (s, a) ∈ G0 ∩ interior C.K_bdry
+hht : ∀ s ∈ Icc 0 t, C.germ.height (C.flow.flow (s, a)) = 1 - s
+htpos : 0 < t
+haS : a ∉ M.side
+hcar_g : ∀ᶠ (y : ↑(W U)) in 𝓝 a, y ∈ (markImage (rawMotionAt O i) S.rawMarking).carrier ↔ C.germ.height y ≤ 1
+right✝ : Surjective ⇑(mfderiv% C.germ.height a)
+hcont : Continuous[_, instTopologicalSpaceSubtype] fun s => C.flow.flow (s, a)
+⊢ ∀ᶠ (y : ↑(W U)) in 𝓝 ((fun s => C.flow.flow (s, a)) ?m.2136), ?m.2142 y
+
+exit=1 killed=None peak_rss_kb=4621488 secs=428 run=009-H2NA3R2
