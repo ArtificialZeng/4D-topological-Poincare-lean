@@ -15,5 +15,6 @@ path = [str(scope / 'objects')]
 for p in extra + b['LEAN_PATH'].split(':'):
     if p and p not in path: path.append(p)
 e['lean'] = b['lean']; e['LEAN_PATH'] = ':'.join(path); e['base_environment'] = str(base)
+if 'max_seconds' in b: e['max_seconds'] = b['max_seconds']   # a nested scope keeps the time cap of its base (round 18: 900 s)
 (scope / 'environment/environment.json').write_text(json.dumps(e, indent=1) + '\n')
 print('scope ready:', scope, 'LEAN_PATH entries:', len(path))

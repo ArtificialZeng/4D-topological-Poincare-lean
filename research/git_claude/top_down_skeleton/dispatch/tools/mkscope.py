@@ -18,7 +18,8 @@ b = re.sub(r"allowed=\{[^\n]*\}\nif len\(sys.argv\)!=2 or sys.argv\[1\] not in a
 assert 'allowed=' not in b
 (scope / 'environment/build.py').write_text(b)
 probe = '''#!/usr/bin/env python3
-# No-receipt probe (not evidence). Same lean, same LEAN_PATH (probe objects first). Watchdog 240 s / 8 GiB.
+# No-receipt probe (not evidence). Same lean, same LEAN_PATH (probe objects first). Watchdog: max_seconds of the scope's
+# environment.json (default 240 s) / 8 GiB.
 # usage: python3 dev/probe/run.py dev/probe/X.lean [X.olean]   -- every run is archived under dev/probe/runs/
 import json,os,subprocess,sys,time,shutil,pathlib
 P=pathlib.Path(__file__).resolve().parent; ROOT=P.parent.parent
@@ -38,7 +39,7 @@ with open(d/'log.txt','w') as f:
         except Exception: rss=0
         peak=max(peak,rss)
         if rss>8*1048576: killed='RSS'; p.terminate(); break
-        if time.time()-t>240: killed='TIME'; p.terminate(); break
+        if time.time()-t>e.get('max_seconds',240): killed='TIME'; p.terminate(); break
         time.sleep(0.5)
     code=p.wait()
 with open(d/'log.txt','a') as f: f.write('\\nexit=%s killed=%s peak_rss_kb=%d secs=%.0f run=%s\\n'%(code,killed,peak,time.time()-t,tag))
