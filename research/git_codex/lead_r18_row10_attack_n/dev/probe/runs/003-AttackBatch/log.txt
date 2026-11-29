@@ -1,0 +1,192 @@
+def Poincare4D.FiniteOuterTorusTwist.outerTwist : (n : ℕ) →
+  ℤ → FiniteKinkPorts.OuterTorus n ≃ₜ FiniteKinkPorts.OuterTorus n :=
+fun n m =>
+  (FiniteOuterTorusTwist.outerCoordinates n).trans
+    ((FiniteOuterTorusTwist.productTwist GlobalSelfPlumbing.normalRadius FiniteOuterTorusTwist.outerTwist._proof_1
+          m).trans
+      (FiniteOuterTorusTwist.outerCoordinates n).symm)
+CassonDesignRealization.ArbitraryTree.nodeBlock : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : FiniteBranchingPlumbingTower.Vertex T d) →
+      C(FiniteKinkPlumbing.Space (T.sign d v), CassonDesignRealization.ArbitraryTree.RootHandle T)
+def Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : FiniteBranchingPlumbingTower.Vertex T d) →
+      C(FiniteKinkPlumbing.Space (T.sign d v), CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T d v =>
+  (CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v).comp
+    (CassonDesignRealization.ArbitraryTree.block (T.sign d v))
+@R10F.R42.stage_interior_normal_lt : ∀ {T : FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+  (G : PlacementContractR3.SmoothStage T m) {x : ↑(PlacementContractR3.Stage T m)},
+  x ∉ PlacementContractR3.physicalBoundary T m → ‖↑(↑x).2‖ < GlobalSelfPlumbing.normalRadius
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:29:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:32:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'pinchFactor', which is 'noncomputable'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:58:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:87:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.329 = ?m.329
+with the goal
+  (inv ∘ ⇑(pinchCollar Q)) u = (↑(↑u).1, ↑(↑u).2)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.329.2 = ?m.329.2 → ?m.329 = ?m.329
+
+Q : LevelTree
+R : ℝ := outerRadius (rootKinks Q)
+hR2 : 0 < R / 2
+inv : ↑(OpenCollar Q (R / 2)) → ℂ × ℂ := fun w => (↑(↑w).1, ↑(pinchFactor Q ‖↑(↑w).1‖)⁻¹ * ↑(↑w).2)
+hinv_cont : Continuous inv
+u : ↑(OpenCollar Q (outerRadius (rootKinks Q) / 2))
+⊢ (inv ∘ ⇑(pinchCollar Q)) u = (↑(↑u).1, ↑(↑u).2)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:113:29: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.107 = ?m.107
+with the goal
+  ↑((pinchCollar Q) x) = ↑x
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.107.2 = ?m.107.2 → ?m.107 = ?m.107
+
+Q : LevelTree
+R : ℝ := ⋯
+hR : 0 < R
+F₀ : FramedTower (↑(Stage Q 5)) Q := ⋯
+a : OpenAttachingRegion Q
+x : ↑(OpenCollar Q (R / 2))
+hx : ↑x = (standardAttachingMap Q) a
+⊢ ↑((pinchCollar Q) x) = ↑x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:98:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'frameOnCorrectedStage', which is 'noncomputable'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:136:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+⊢ ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:138:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  A.closedCut ≤ ‖↑R / 2‖
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+⊢ A.closedCut ≤ ‖↑R / 2‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:141:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+p0 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+⊢ ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:144:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  A.closedCut ≤ ‖↑R / 2‖
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+p0 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+⊢ A.closedCut ≤ ‖↑R / 2‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:178:6: error: Type mismatch
+  Filter.Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hr_tend
+has type
+  Filter.Tendsto (Complex.ofReal ∘ rseq) Filter.atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Filter.Tendsto (fun x => ↑(↑((ClosedFrame.restrict A) (u x))).1) Filter.atTop (𝓝 ↑(↑p0).1)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:184:6: error: Type mismatch
+  Filter.Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hr_tend
+has type
+  Filter.Tendsto (Complex.ofReal ∘ rseq) Filter.atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Filter.Tendsto (fun x => ↑(↑((ClosedFrame.restrict A) (v x))).1) Filter.atTop (𝓝 ↑(↑p1).1)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:192:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+p0 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+p1 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨↑(normalRadius / 2), ⋯⟩), ⋯⟩
+hpne : p0 ≠ p1
+rseq : ℕ → ℝ := fun n => R / 2 + R / 2 / (↑n + 2)
+hr_gt : ∀ (n : ℕ), R / 2 < rseq n
+hr_le : ∀ (n : ℕ), rseq n ≤ R
+hr_pos : ∀ (n : ℕ), 0 < rseq n
+u : ℕ → ↑(OpenCollar Q (R / 2)) := fun n => ⟨(⟨↑(rseq n), ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+v : ℕ → ↑(OpenCollar Q (R / 2)) := fun n => ⟨(⟨↑(rseq n), ⋯⟩, ⟨↑(normalRadius / 2), ⋯⟩), ⋯⟩
+hr_tend : Filter.Tendsto rseq Filter.atTop (𝓝 (R / 2))
+hu_tend : Filter.Tendsto (fun n => (ClosedFrame.restrict A) (u n)) Filter.atTop (𝓝 p0)
+hv_tend : Filter.Tendsto (fun n => (ClosedFrame.restrict A) (v n)) Filter.atTop (𝓝 p1)
+hMu : Filter.Tendsto (fun n => A.map ((ClosedFrame.restrict A) (u n))) Filter.atTop (𝓝 (A.map p0))
+hMv : Filter.Tendsto (fun n => A.map ((ClosedFrame.restrict A) (v n))) Filter.atTop (𝓝 (A.map p1))
+⊢ ‖↑R / 2‖ ≤ outerRadius (rootKinks Q)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:194:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  R / 2 / 2 ≤ ‖↑R / 2‖
+
+Q : LevelTree
+A : ClosedFrameLeafR45 (pinchedRepairedFramedTower Q)
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+hR2 : 0 < R / 2
+hcut : A.closedCut < R / 2
+hnr : 0 < normalRadius
+p0 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+p1 : ↑(ClosedCollar Q A.closedCut) := ⟨(⟨↑R / 2, ⋯⟩, ⟨↑(normalRadius / 2), ⋯⟩), ⋯⟩
+hpne : p0 ≠ p1
+rseq : ℕ → ℝ := fun n => R / 2 + R / 2 / (↑n + 2)
+hr_gt : ∀ (n : ℕ), R / 2 < rseq n
+hr_le : ∀ (n : ℕ), rseq n ≤ R
+hr_pos : ∀ (n : ℕ), 0 < rseq n
+u : ℕ → ↑(OpenCollar Q (R / 2)) := fun n => ⟨(⟨↑(rseq n), ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+v : ℕ → ↑(OpenCollar Q (R / 2)) := fun n => ⟨(⟨↑(rseq n), ⋯⟩, ⟨↑(normalRadius / 2), ⋯⟩), ⋯⟩
+hr_tend : Filter.Tendsto rseq Filter.atTop (𝓝 (R / 2))
+hu_tend : Filter.Tendsto (fun n => (ClosedFrame.restrict A) (u n)) Filter.atTop (𝓝 p0)
+hv_tend : Filter.Tendsto (fun n => (ClosedFrame.restrict A) (v n)) Filter.atTop (𝓝 p1)
+hMu : Filter.Tendsto (fun n => A.map ((ClosedFrame.restrict A) (u n))) Filter.atTop (𝓝 (A.map p0))
+hMv : Filter.Tendsto (fun n => A.map ((ClosedFrame.restrict A) (v n))) Filter.atTop (𝓝 (A.map p1))
+⊢ R / 2 / 2 ≤ ‖↑R / 2‖
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:201:6: error: Type mismatch
+  Filter.Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hr_tend
+has type
+  Filter.Tendsto (Complex.ofReal ∘ rseq) Filter.atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Filter.Tendsto (fun x => ↑(↑((collarRestriction Q (R / 2 / 2) (R / 2) ⋯) ((pinchCollar Q) (u x)))).1) Filter.atTop
+    (𝓝 ↑(↑q0).1)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch.lean:210:6: error: Type mismatch
+  Filter.Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_ofReal)) hr_tend
+has type
+  Filter.Tendsto (Complex.ofReal ∘ rseq) Filter.atTop (𝓝 ↑(R / 2))
+but is expected to have type
+  Filter.Tendsto (fun x => ↑(↑((collarRestriction Q (R / 2 / 2) (R / 2) ⋯) ((pinchCollar Q) (v x)))).1) Filter.atTop
+    (𝓝 ↑(↑q0).1)
+
+exit=1 killed=None peak_rss_kb=4727456 secs=316 run=003-AttackBatch

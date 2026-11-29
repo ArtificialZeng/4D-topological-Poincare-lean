@@ -1,0 +1,175 @@
+import R10FJointR45
+import R10FProperProofR44
+
+/-!
+# Compiled Probes for `SURVIVES` Leaves (`P`, `U`, `M`, `SphereSource`, `B8`)
+
+Tests degenerate inputs (unary negative, unary positive, binary mixed-sign, AND
+`mixedOneChildTree` which branches at depth 0 with both kink signs and has vertices
+of 1 child at every depth ≥ 1), quantifier order, choice-invariance of `SphereSource`
+and `B8`, and input inhabitance across all four trees.
+-/
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option linter.style.haveILetI false
+
+namespace Poincare4D.R10X.SurvivesProbes
+
+open Set Metric Topology Function
+open scoped ContinuousMap
+open FiniteBranchingPlumbingTower (LevelTree Vertex PortIndex rootVertex)
+open CoreCassonTarget (NoTerminalVertices rootKinks)
+open PlacementContractR3 PlacementContractR4
+open JointAssociation (unary OrderedAssociation)
+open R4NonVacuity (unary_nonterminal)
+open ActualBetaDesignR4
+open R10F.R41 R10F.R42 R10F.R43 R10F.R44 R10F.R45
+
+/-! ### 1. Fourth test tree: `mixedOneChildTree` (root has 2 children, depth ≥ 1 vertices have 1 child) -/
+
+def mixedWidth (d : ℕ) : ℕ :=
+  Nat.casesOn (motive := fun _ => ℕ) d 1 (fun _ => 2)
+
+def mixedKink (d : ℕ) : ℕ :=
+  Nat.casesOn (motive := fun _ => ℕ) d 2 (fun _ => 1)
+
+def mixedSign (d : ℕ) (k : Fin (mixedKink d)) : Bool :=
+  Nat.casesOn (motive := fun n => Fin (mixedKink n) → Bool) d
+    (fun k => decide (k.val = 1))
+    (fun d' _ => decide (d' % 2 = 1))
+    k
+
+def mixedChildren (d : ℕ) :
+    Fin (mixedWidth (d + 1)) ≃ Σ _v : Fin (mixedWidth d), Fin (mixedKink d) :=
+  Nat.casesOn (motive := fun n =>
+      Fin (mixedWidth (n + 1)) ≃ Σ _v : Fin (mixedWidth n), Fin (mixedKink n)) d
+    { toFun := fun i => ⟨(0 : Fin 1), i⟩
+      invFun := fun p => p.2
+      left_inv := fun _ => rfl
+      right_inv := fun ⟨v, k⟩ => Sigma.ext (Fin.eq_zero v).symm HEq.rfl }
+    (fun _ =>
+      { toFun := fun i => ⟨i, (0 : Fin 1)⟩
+        invFun := fun p => p.1
+        left_inv := fun _ => rfl
+        right_inv := fun ⟨v, k⟩ => Sigma.ext rfl (heq_of_eq (Fin.eq_zero k).symm) })
+
+/-- Tree branching at the root (width 2, both signs) with 1-child vertices at every depth ≥ 1. -/
+def mixedOneChildTree : LevelTree where
+  width := mixedWidth
+  width_zero := rfl
+  kinkCount d _ := mixedKink d
+  sign d _ := mixedSign d
+  children := mixedChildren
+
+theorem mixedOneChildTree_nonterminal : NoTerminalVertices mixedOneChildTree := fun d _ =>
+  Nat.casesOn (motive := fun n => 0 < mixedKink n) d (by decide) (fun _ => by decide)
+
+theorem mixedOneChildTree_shape :
+    mixedOneChildTree.kinkCount 0 (0 : Fin 1) = 2 ∧
+    mixedOneChildTree.sign 0 (0 : Fin 1) (0 : Fin 2) = false ∧
+    mixedOneChildTree.sign 0 (0 : Fin 1) (1 : Fin 2) = true ∧
+    mixedOneChildTree.kinkCount 1 (0 : Fin 2) = 1 ∧
+    mixedOneChildTree.kinkCount 1 (1 : Fin 2) = 1 :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ### 2. Probes for `P` (Row 8 external) and `U` (`ProtectedUpperChartLeaf P`) -/
+
+def probePU (Q : LevelTree) (hQ : NoTerminalVertices Q) (P : PlacementFamilyLeaf) : Prop :=
+  let G := sourceHost Q hQ
+  let pin := sourceHostPin Q hQ
+  let pl := placed P G pin
+  Nonempty (PlacementThirteen G) ∧
+  (∃ Ucov : Vertex pl.tree 6 → Opens (Stage Q 5),
+    (∀ v, ActualMitosis.placedBranchTwelve pl v ⊆ Ucov v) ∧
+    (∀ v, (Ucov v : Set (Stage Q 5)) ⊆ (physicalBoundary Q 5 ∪ lowerSpine G.spines ⟨2, by decide⟩)ᶜ) ∧
+    Pairwise (fun v w => Disjoint (Ucov v : Set (Stage Q 5)) (Ucov w))) ∧
+  ∀ (U : ProtectedUpperChartLeaf P) (ε : ℝ) (_hε : 0 < ε),
+    EngulfingBallsInInterior (protectedEngulfingR45 U) ∧
+    EngulfingBallsProtectedR45 (protectedEngulfingR45 U) ∧
+    StrictUpperInterior (protectedEngulfingR45 U)
+
+theorem probePU_holds (Q : LevelTree) (hQ : NoTerminalVertices Q) (P : PlacementFamilyLeaf) :
+    probePU Q hQ P := by
+  let G := sourceHost Q hQ
+  let pin := sourceHostPin Q hQ
+  let pl := placed P G pin
+  obtain ⟨Ucov, hbr, hprot, hdisj, _, _⟩ := finite_protected_nullity_smooth_cover pl
+  exact ⟨⟨pl⟩, ⟨Ucov, hbr, hprot, hdisj⟩, fun U _ _ =>
+    ⟨protectedEngulfingR45_interior U, protectedEngulfingR45_protected U, protectedEngulfingR45_strict U⟩⟩
+
+theorem probePU_all_four_trees (P : PlacementFamilyLeaf) :
+    probePU unary unary_nonterminal P ∧
+    probePU unaryPos unaryPos_nonterminal P ∧
+    probePU binaryMixed binaryMixed_nonterminal P ∧
+    probePU mixedOneChildTree mixedOneChildTree_nonterminal P :=
+  ⟨probePU_holds unary unary_nonterminal P,
+   probePU_holds unaryPos unaryPos_nonterminal P,
+   probePU_holds binaryMixed binaryMixed_nonterminal P,
+   probePU_holds mixedOneChildTree mixedOneChildTree_nonterminal P⟩
+
+/-! ### 3. Probes for `M` (`MeetingChoice`), `SphereSource`, and `B8` (`SphereResidualOn`) -/
+
+/-- `SphereResidualOn B s t` is invariant under changing the source sphere homeomorphism `s`. -/
+theorem sphereResidualOn_invariant_s {T : LevelTree} {D : JointAssociationR4.SBDefiningData T}
+    (B : BetaPresentationR4 D) (s₁ s₂ : B.SphereQuotient ≃ₜ DiagramSphere)
+    (t : B.SphereQuotient ≃ₜ DiagramSphere) :
+    SphereResidualOn B s₁ t ↔ SphereResidualOn B s₂ t := by
+  have h12 : ∀ s₁ s₂ : B.SphereQuotient ≃ₜ DiagramSphere,
+      SphereResidualOn B s₁ t → SphereResidualOn B s₂ t := by
+    rintro s₁ s₂ ⟨H, hH⟩
+    refine ⟨H.trans (s₁.symm.trans s₂), fun x => ?_⟩
+    show s₂ (s₁.symm (H (t x))) = s₂ x
+    exact congrArg s₂ ((s₁.symm_apply_eq).mpr (hH x))
+  exact ⟨h12 s₁ s₂, h12 s₂ s₁⟩
+
+/-- `SphereResidualOn B s t` is invariant under changing the target sphere homeomorphism `t`. -/
+theorem sphereResidualOn_invariant_t {T : LevelTree} {D : JointAssociationR4.SBDefiningData T}
+    (B : BetaPresentationR4 D) (s : B.SphereQuotient ≃ₜ DiagramSphere)
+    (t₁ t₂ : B.SphereQuotient ≃ₜ DiagramSphere) :
+    SphereResidualOn B s t₁ ↔ SphereResidualOn B s t₂ := by
+  have h12 : ∀ t₁ t₂ : B.SphereQuotient ≃ₜ DiagramSphere,
+      SphereResidualOn B s t₁ → SphereResidualOn B s t₂ := by
+    rintro t₁ t₂ ⟨H, hH⟩
+    refine ⟨(t₂.symm.trans t₁).trans H, fun x => ?_⟩
+    show H (t₁ (t₂.symm (t₂ x))) = s x
+    rw [t₂.symm_apply_apply]
+    exact hH x
+  exact ⟨h12 t₁ t₂, h12 t₂ t₁⟩
+
+/-- Inputs to `M`, `SphereSource`, and `B8` are non-vacuous on all four test trees, and
+`M` implies `IsProperMap B.q`, `betaCollarSeparationTargetR4 B`, and countable singular values. -/
+theorem probeMSB8_on (Q : LevelTree) (hQ : NoTerminalVertices Q) :
+    let D := ActualStableStage.definingData Q hQ
+    R10F.DefinesActual D ∧
+    Nonempty (BetaPresentationR4 D) ∧
+    Nonempty (RetainedGeometryR4 D) ∧
+    (∀ (O : OrderedAssociation Q) (M : R10F.MeetingChoice O D),
+      letI := M.metric
+      IsProperMap M.meeting.B.q ∧
+      betaCollarSeparationTargetR4 M.meeting.B ∧
+      Nonempty (BetaInteriorGeometryR4 M.meeting.B)) := by
+  refine ⟨rfl, (R10F.actualRetainedSeed Q hQ).2.2, ⟨explicitRetainedGeometryR4 Q hQ⟩, fun O M => ?_⟩
+  letI := M.metric
+  have hp := proper_of_meeting M.meeting rfl
+  have hs := sep_of_meeting M.meeting
+  exact ⟨hp, hs, ⟨geometryOfProperSep M.meeting.B hp hs⟩⟩
+
+theorem probeMSB8_all_four_trees :
+    (let D := ActualStableStage.definingData unary unary_nonterminal; R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+    (let D := ActualStableStage.definingData unaryPos unaryPos_nonterminal; R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+    (let D := ActualStableStage.definingData binaryMixed binaryMixed_nonterminal; R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+    (let D := ActualStableStage.definingData mixedOneChildTree mixedOneChildTree_nonterminal; R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) :=
+  ⟨⟨rfl, (R10F.actualRetainedSeed unary unary_nonterminal).2.2⟩,
+   ⟨rfl, (R10F.actualRetainedSeed unaryPos unaryPos_nonterminal).2.2⟩,
+   ⟨rfl, (R10F.actualRetainedSeed binaryMixed binaryMixed_nonterminal).2.2⟩,
+   ⟨rfl, (R10F.actualRetainedSeed mixedOneChildTree mixedOneChildTree_nonterminal).2.2⟩⟩
+
+#check @probePU_all_four_trees
+#check @sphereResidualOn_invariant_s
+#check @sphereResidualOn_invariant_t
+#check @probeMSB8_on
+#check @probeMSB8_all_four_trees
+
+end Poincare4D.R10X.SurvivesProbes

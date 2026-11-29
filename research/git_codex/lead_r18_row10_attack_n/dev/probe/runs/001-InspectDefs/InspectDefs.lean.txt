@@ -1,0 +1,23 @@
+import R10FFrameR45
+import R10FJointR45
+import R10FNonVacuityR45
+
+#print Poincare4D.Thm51Rows34.InternalTower
+#print Poincare4D.Thm51Rows34.InternalTower.IsSmooth
+#print Poincare4D.Thm51Rows34.InternalTower.Agreement
+#print Poincare4D.Thm51Rows34.InternalTower.Negligible
+#print Poincare4D.Thm51Rows34.R2.BlockPin
+#print Poincare4D.ActualMitosis.placedUpperSix
+#print Poincare4D.PlacementContract.RootCoordinates
+#print Poincare4D.PlacementContractR2.SmoothEmbedding4
+#print Poincare4D.LargeFiberValues
+#print Poincare4D.SingularValues
+#print Poincare4D.DiagramSphere
+#print Poincare4D.IdealHandleModel.Handle
+#print Poincare4D.IdealHandleModel.protectedCollar
+#print Poincare4D.ThreadingContract.OpenHandle
+#print Poincare4D.ThreadingContract.OpenCollar
+#print Poincare4D.PlacementContractR3.ClosedCollar
+#print Poincare4D.PlacementContractR3.collarRestriction
+#print Poincare4D.FiniteChildOuterCollar.collar
+#print Poincare4D.FiniteKinkBoundary.boundarySet

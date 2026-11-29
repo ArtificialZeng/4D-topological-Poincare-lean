@@ -1,0 +1,147 @@
+structure Poincare4D.Thm51Rows34.InternalTower (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (m : ℕ)
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (n : ℕ) : Type
+number of parameters: 4
+fields:
+  Poincare4D.Thm51Rows34.InternalTower.into : C(↑(Poincare4D.PlacementContractR3.Stage T n),
+      ↑(Poincare4D.PlacementContractR3.Stage Q m))
+  Poincare4D.Thm51Rows34.InternalTower.embedding : Topology.IsEmbedding ⇑self.into
+  Poincare4D.Thm51Rows34.InternalTower.rootKinks_eq : Poincare4D.CoreCassonTarget.rootKinks T =
+      Poincare4D.CoreCassonTarget.rootKinks Q
+  Poincare4D.Thm51Rows34.InternalTower.root_eq : ∀ (a : Poincare4D.PlacementContractR3.RootTorus T),
+      self.into ((Poincare4D.PlacementContractR3.rootMark T n) a) =
+        (Poincare4D.PlacementContractR3.rootMark Q m) (Poincare4D.Thm51Rows34.castTorus ⋯ a)
+  Poincare4D.Thm51Rows34.InternalTower.boundary_meet : Set.range ⇑self.into ∩
+        Poincare4D.PlacementContractR3.physicalBoundary Q m =
+      Set.range ⇑(Poincare4D.PlacementContractR3.rootMark Q m)
+constructor:
+  Poincare4D.Thm51Rows34.InternalTower.mk {Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {m : ℕ}
+    {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} {n : ℕ}
+    (into : C(↑(Poincare4D.PlacementContractR3.Stage T n), ↑(Poincare4D.PlacementContractR3.Stage Q m)))
+    (embedding : Topology.IsEmbedding ⇑into)
+    (rootKinks_eq : Poincare4D.CoreCassonTarget.rootKinks T = Poincare4D.CoreCassonTarget.rootKinks Q)
+    (root_eq :
+      ∀ (a : Poincare4D.PlacementContractR3.RootTorus T),
+        into ((Poincare4D.PlacementContractR3.rootMark T n) a) =
+          (Poincare4D.PlacementContractR3.rootMark Q m) (Poincare4D.Thm51Rows34.castTorus rootKinks_eq a))
+    (boundary_meet :
+      Set.range ⇑into ∩ Poincare4D.PlacementContractR3.physicalBoundary Q m =
+        Set.range ⇑(Poincare4D.PlacementContractR3.rootMark Q m)) :
+    Poincare4D.Thm51Rows34.InternalTower Q m T n
+def Poincare4D.Thm51Rows34.InternalTower.IsSmooth : {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m n : ℕ} →
+    Poincare4D.Thm51Rows34.InternalTower Q m T n →
+      Poincare4D.PlacementContractR3.SmoothStage Q m → Poincare4D.PlacementContractR3.SmoothStage T n → Prop :=
+fun {Q T} {m n} I S S' => Poincare4D.PlacementContractR3.SmoothEmbedding4 ⇑I.into
+def Poincare4D.Thm51Rows34.InternalTower.Agreement : {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m n : ℕ} →
+    Poincare4D.Thm51Rows34.InternalTower Q m T n →
+      Poincare4D.PlacementContractR3.Spines Q m →
+        Poincare4D.PlacementContractR3.Spines T n → (j : ℕ) → j ≤ m → j ≤ n → Prop :=
+fun {Q T} {m n} I D D' j hm hn =>
+  ⇑I.into '' Poincare4D.PlacementContractR3.lowerSpine D' ⟨j, ⋯⟩ = Poincare4D.PlacementContractR3.lowerSpine D ⟨j, ⋯⟩
+def Poincare4D.Thm51Rows34.InternalTower.Negligible : {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m n : ℕ} → Poincare4D.Thm51Rows34.InternalTower Q m T n → Poincare4D.PlacementContractR3.Spines Q m → Prop :=
+fun {Q T} {m n} I D =>
+  ∃ (h : Poincare4D.PlacementContractR3.lowerSpine D 0 ⊆ Set.range ⇑I.into),
+    PathConnectedSpace I.Outside ∧
+      ∀ (x : I.Outside), Function.Bijective ⇑(FundamentalGroup.map (I.outsideInclusion D h) x)
+def Poincare4D.Thm51Rows34.R2.BlockPin : {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  {m : ℕ} → Poincare4D.PlacementContractR3.GeometricTower T m → Prop :=
+fun {T} {m} G =>
+  ∀ (d : Fin (m + 1)) (v : Fin (T.width ↑d)),
+    G.spines.block d v = Poincare4D.BlockSpineInstances.blockSpine (T.sign (↑d) v)
+def Poincare4D.ActualMitosis.placedUpperSix : {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree} →
+  Poincare4D.Thm51Rows34.InternalTower Q 5 T 12 →
+    Poincare4D.FiniteBranchingPlumbingTower.Vertex T 6 → Set ↑(Poincare4D.PlacementContractR3.Stage Q 5) :=
+fun {Q T} I v => ⇑(Poincare4D.ActualMitosis.placedTruncation I) '' Poincare4D.ActualMitosis.upperSix T v
+structure Poincare4D.PlacementContract.RootCoordinates (Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) : Type
+number of parameters: 2
+fields:
+  Poincare4D.PlacementContract.RootCoordinates.openMap : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q ≃ₜ
+      Poincare4D.CoreCassonTarget.OpenAttachingRegion T
+  Poincare4D.PlacementContract.RootCoordinates.full : Poincare4D.FiniteKinkPorts.OuterTorus
+        (Poincare4D.Consumers.rootKinks Q) ≃ₜ
+      Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks T)
+  Poincare4D.PlacementContract.RootCoordinates.open_base : ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q),
+      ↑(self.openMap a).1 =
+        ↑(Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks T) /
+              Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q)) *
+          ↑a.1
+  Poincare4D.PlacementContract.RootCoordinates.open_normal : ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q),
+      (self.openMap a).2 = a.2
+  Poincare4D.PlacementContract.RootCoordinates.full_base : ∀
+      (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks Q)),
+      ↑(self.full a).1 =
+        ↑(Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks T) /
+              Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q)) *
+          ↑a.1
+  Poincare4D.PlacementContract.RootCoordinates.full_normal : ∀
+      (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks Q)), (self.full a).2 = a.2
+  Poincare4D.PlacementContract.RootCoordinates.full_open : ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q),
+      self.full (a.1, ⟨↑a.2, ⋯⟩) = ((self.openMap a).1, ⟨↑(self.openMap a).2, ⋯⟩)
+constructor:
+  Poincare4D.PlacementContract.RootCoordinates.mk {Q T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+    (openMap : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q ≃ₜ Poincare4D.CoreCassonTarget.OpenAttachingRegion T)
+    (full :
+      Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks Q) ≃ₜ
+        Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks T))
+    (open_base :
+      ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q),
+        ↑(openMap a).1 =
+          ↑(Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks T) /
+                Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q)) *
+            ↑a.1)
+    (open_normal : ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q), (openMap a).2 = a.2)
+    (full_base :
+      ∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks Q)),
+        ↑(full a).1 =
+          ↑(Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks T) /
+                Poincare4D.FiniteKinkPorts.outerRadius (Poincare4D.Consumers.rootKinks Q)) *
+            ↑a.1)
+    (full_normal : ∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.Consumers.rootKinks Q)), (full a).2 = a.2)
+    (full_open :
+      ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion Q),
+        full (a.1, ⟨↑a.2, ⋯⟩) = ((openMap a).1, ⟨↑(openMap a).2, ⋯⟩)) :
+    Poincare4D.PlacementContract.RootCoordinates Q T
+def Poincare4D.PlacementContractR2.SmoothEmbedding4 : {X Y : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      [ChartedSpace (EuclideanHalfSpace 4) X] → [ChartedSpace (EuclideanHalfSpace 4) Y] → (X → Y) → Prop :=
+fun {X Y} [TopologicalSpace X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 4) X]
+    [ChartedSpace (EuclideanHalfSpace 4) Y] f =>
+  ContMDiff (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f ∧
+    Topology.IsEmbedding f ∧ ∀ (x : X), Function.Injective ⇑(mfderiv% f x)
+def Poincare4D.LargeFiberValues.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → (X → Y) → ℝ → Set Y :=
+fun {X} {Y} [MetricSpace X] f δ => {y | ∃ x x', f x = y ∧ f x' = y ∧ δ ≤ dist x x'}
+def Poincare4D.SingularValues.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → (X → Y) → Set Y :=
+fun {X} {Y} f => {y | ∃ x x', x ≠ x' ∧ f x = y ∧ f x' = y}
+@[reducible] def Poincare4D.DiagramSphere : Set (EuclideanSpace ℝ (Fin 5)) :=
+Metric.sphere 0 1
+@[reducible] def Poincare4D.IdealHandleModel.Handle : Type :=
+↑Poincare4D.IdealHandleModel.handleSet
+def Poincare4D.IdealHandleModel.protectedCollar : Set Poincare4D.IdealHandleModel.Handle :=
+{z | 7 / 2 ≤ ‖(↑z).1‖}
+@[reducible] def Poincare4D.ThreadingContract.OpenHandle : Poincare4D.FiniteBranchingPlumbingTower.LevelTree → Type :=
+fun Q => Poincare4D.CoreCassonTarget.StandardOpenHandle Q
+@[reducible] def Poincare4D.ThreadingContract.OpenCollar : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ℝ → Set (Poincare4D.ThreadingContract.OpenHandle Q) :=
+fun Q a => {z | a < ‖↑z.1‖}
+@[reducible] def Poincare4D.PlacementContractR3.ClosedCollar : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ℝ → Set (Poincare4D.PlacementContractR3.FullHandle Q) :=
+fun Q b => {z | b ≤ ‖↑z.1‖}
+def Poincare4D.PlacementContractR3.collarRestriction : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (b a : ℝ) →
+    b < a → C(↑(Poincare4D.ThreadingContract.OpenCollar Q a), ↑(Poincare4D.PlacementContractR3.ClosedCollar Q b)) :=
+fun Q b a h => { toFun := fun x => ⟨((↑x).1, ⟨↑(↑x).2, ⋯⟩), ⋯⟩, continuous_toFun := ⋯ }
+def Poincare4D.FiniteChildOuterCollar.collar : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkPorts.OuterTorus n × ↑unitInterval → Poincare4D.FiniteKinkPlumbing.Space sign :=
+fun {n} sign => Poincare4D.FiniteKinkPlumbing.outsideInclusion sign ∘ Poincare4D.FiniteChildOuterCollar.collarOutside n
+def Poincare4D.FiniteKinkBoundary.boundarySet : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign =>
+  Poincare4D.MarkedAdjunctionBoundary.quotientSet (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+    Poincare4D.FiniteKinkPorts.outsidePort (Poincare4D.FiniteKinkBoundary.localBoundary sign)
+    Poincare4D.FiniteKinkBoundary.outsideBoundary
+
+exit=0 killed=None peak_rss_kb=4809216 secs=161 run=001-InspectDefs

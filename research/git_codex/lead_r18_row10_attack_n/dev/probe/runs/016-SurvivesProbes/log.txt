@@ -1,0 +1,28 @@
+probePU_all_four_trees : ∀ (P : PlacementFamilyLeaf),
+  probePU unary unary_nonterminal P ∧
+    probePU unaryPos unaryPos_nonterminal P ∧
+      probePU binaryMixed binaryMixed_nonterminal P ∧ probePU mixedOneChildTree mixedOneChildTree_nonterminal P
+@sphereResidualOn_invariant_s : ∀ {T : LevelTree} {D : SBDefiningData T} (B : BetaPresentationR4 D)
+  (s₁ s₂ : OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere) (t : B.SphereQuotient ≃ₜ ↑DiagramSphere),
+  SphereResidualOn B s₁ t ↔ SphereResidualOn B s₂ t
+@sphereResidualOn_invariant_t : ∀ {T : LevelTree} {D : SBDefiningData T} (B : BetaPresentationR4 D)
+  (s : OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere) (t₁ t₂ : B.SphereQuotient ≃ₜ ↑DiagramSphere),
+  SphereResidualOn B s t₁ ↔ SphereResidualOn B s t₂
+probeMSB8_on : ∀ (Q : LevelTree) (hQ : NoTerminalVertices Q),
+  have D := ActualStableStage.definingData Q hQ;
+  R10F.DefinesActual D ∧
+    Nonempty (BetaPresentationR4 D) ∧
+      Nonempty (RetainedGeometryR4 D) ∧
+        ∀ (O : OrderedAssociation Q) (M : R10F.MeetingChoice O D),
+          IsProperMap ⇑M.meeting.B.q ∧
+            betaCollarSeparationTargetR4 M.meeting.B ∧ Nonempty (BetaInteriorGeometryR4 M.meeting.B)
+probeMSB8_all_four_trees : (have D := ActualStableStage.definingData unary unary_nonterminal;
+  R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+  (have D := ActualStableStage.definingData unaryPos unaryPos_nonterminal;
+    R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+    (have D := ActualStableStage.definingData binaryMixed binaryMixed_nonterminal;
+      R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+      have D := ActualStableStage.definingData mixedOneChildTree mixedOneChildTree_nonterminal;
+      R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)
+
+exit=0 killed=None peak_rss_kb=4870640 secs=188 run=016-SurvivesProbes

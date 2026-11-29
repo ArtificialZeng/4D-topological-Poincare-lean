@@ -1,0 +1,148 @@
+def Poincare4D.FiniteKinkBoundary.outsideGood : {n : ℕ} → Set (Poincare4D.FiniteKinkPorts.Outside n) :=
+fun {n} => {p | ‖↑p.1‖ < Poincare4D.FiniteKinkPorts.outerRadius n ∧ ‖↑p.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+def Poincare4D.MarkedAdjunctionBoundary.quotientSet.{uA, uB, uX} : {A : Type uA} →
+  {B : Type uB} →
+    {X : Type uX} →
+      (i : A → B) → (f : A → X) → Set B → Set X → Set (DifferentialGeometry.Topology.AdjunctionSpace i f) :=
+fun {A} {B} {X} i f BC BX =>
+  DifferentialGeometry.Topology.adjunctionCell i f '' BC ∪ DifferentialGeometry.Topology.adjunctionLower f '' BX
+@Poincare4D.FiniteKinkPlumbing.outsideInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.Outside n → Poincare4D.FiniteKinkPlumbing.Space sign
+@Poincare4D.CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) →
+      (k : Fin n) → C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkPlumbing.Space parentSign)
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding._f : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (x : ℕ) →
+    Nat.below (motive := fun x =>
+        (x_1 : Poincare4D.FiniteBranchingPlumbingTower.Vertex T x) →
+          C(Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T x x_1,
+            Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+        x →
+      (x_1 : Poincare4D.FiniteBranchingPlumbingTower.Vertex T x) →
+        C(Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T x x_1,
+          Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T x f x_1 =>
+  (match (motive :=
+      (x : ℕ) →
+        (x_2 : Poincare4D.FiniteBranchingPlumbingTower.Vertex T x) →
+          Nat.below (motive := fun x =>
+              (x_3 : Poincare4D.FiniteBranchingPlumbingTower.Vertex T x) →
+                C(Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T x x_3,
+                  Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+              x →
+            C(Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T x x_2,
+              Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+      x, x_1 with
+    | 0, v => fun x =>
+      have hv := ⋯;
+      ⋯ ▸
+        ContinuousMap.id
+          (Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T 0
+            (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))
+    | d.succ, v => fun x =>
+      (x.1 ((T.children d) v).fst).comp
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.cap (T.sign d ((T.children d) v).fst) ((T.children d) v).snd
+          (T.kinkCount (d + 1) v)))
+    f
+def Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n :=
+fun {n} sign => DifferentialGeometry.Topology.homeomorphOfSameFibers ⋯ ⋯ ⋯ ⋯ ⋯
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:115:58: error: unsolved goals
+Q : LevelTree
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R
+F₀ : FramedTower (↑(Stage Q 5)) Q := frameOnCorrectedStage Q (R / 2) ⋯ ⋯
+a : OpenAttachingRegion Q
+x : ↑(OpenCollar Q (R / 2))
+hx : ↑x = (standardAttachingMap Q) a
+hn : ‖↑(↑x).1‖ = R
+⊢ R * (outerRadius (rootKinks Q))⁻¹ * 2 - outerRadius (rootKinks Q) * (outerRadius (rootKinks Q))⁻¹ = 1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:258:24: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:338:8: error: Tactic `rfl` failed: The left-hand side
+  T.sign (d + k)
+    (↑((subEquiv T d v k)
+        (((subEquiv T d v (k + 1)).trans
+              ({ toFun := fun w => ⟨⟨((T.children (d + k)) ↑w).fst, ⋯⟩, ((T.children (d + k)) ↑w).snd⟩,
+                    invFun := fun p => ⟨(T.children (d + k)).symm ⟨↑p.fst, p.snd⟩, ⋯⟩, left_inv := ⋯,
+                    right_inv := ⋯ }.trans
+                { toFun := fun x => ⟨(subEquiv T d v k).symm x.fst, cast ⋯ x.snd⟩,
+                  invFun := fun x => ⟨(subEquiv T d v k) x.fst, x.snd⟩, left_inv := ⋯, right_inv := ⋯ }))
+            u).fst))
+    (((subEquiv T d v (k + 1)).trans
+          ({ toFun := fun w => ⟨⟨((T.children (d + k)) ↑w).fst, ⋯⟩, ((T.children (d + k)) ↑w).snd⟩,
+                invFun := fun p => ⟨(T.children (d + k)).symm ⟨↑p.fst, p.snd⟩, ⋯⟩, left_inv := ⋯, right_inv := ⋯ }.trans
+            { toFun := fun x => ⟨(subEquiv T d v k).symm x.fst, cast ⋯ x.snd⟩,
+              invFun := fun x => ⟨(subEquiv T d v k) x.fst, x.snd⟩, left_inv := ⋯, right_inv := ⋯ }))
+        u).snd
+is not definitionally equal to the right-hand side
+  T.sign (d + k) ((T.children (d + k)) w).fst ((T.children (d + k)) w).snd
+
+case hb.refl
+T : LevelTree
+d : ℕ
+v : Vertex T d
+k : ℕ
+ih :
+  ∀ (u : Vertex (subtree T d v) k),
+    IdealAdapter.vertexPath T (d + k) ↑((subEquiv T d v k) u) =
+      IdealAdapter.vertexPath T d v ++ IdealAdapter.vertexPath (subtree T d v) k u
+u : Vertex (subtree T d v) (k + 1)
+w : Vertex T (d + (k + 1)) := ↑((subEquiv T d v (k + 1)) u)
+p : (v : Fin (T.width (d + k))) × Fin (T.kinkCount (d + k) v) := (T.children (d + k)) w
+q : SubVertex T d v k := ⟨p.fst, ⋯⟩
+u0 : Vertex (subtree T d v) k := (subEquiv T d v k).symm q
+hpar_sub : IdealAdapter.parent (subtree T d v) k u = u0
+hq_eq : (subEquiv T d v k) u0 = q
+hpar_val : ↑((subEquiv T d v k) u0) = p.fst
+hx : (subEquiv T d v k) u0 = q
+⊢ T.sign (d + k)
+      (↑((subEquiv T d v k)
+          (((subEquiv T d v (k + 1)).trans
+                ({ toFun := fun w => ⟨⟨((T.children (d + k)) ↑w).fst, ⋯⟩, ((T.children (d + k)) ↑w).snd⟩,
+                      invFun := fun p => ⟨(T.children (d + k)).symm ⟨↑p.fst, p.snd⟩, ⋯⟩, left_inv := ⋯,
+                      right_inv := ⋯ }.trans
+                  { toFun := fun x => ⟨(subEquiv T d v k).symm x.fst, cast ⋯ x.snd⟩,
+                    invFun := fun x => ⟨(subEquiv T d v k) x.fst, x.snd⟩, left_inv := ⋯, right_inv := ⋯ }))
+              u).fst))
+      (((subEquiv T d v (k + 1)).trans
+            ({ toFun := fun w => ⟨⟨((T.children (d + k)) ↑w).fst, ⋯⟩, ((T.children (d + k)) ↑w).snd⟩,
+                  invFun := fun p => ⟨(T.children (d + k)).symm ⟨↑p.fst, p.snd⟩, ⋯⟩, left_inv := ⋯,
+                  right_inv := ⋯ }.trans
+              { toFun := fun x => ⟨(subEquiv T d v k).symm x.fst, cast ⋯ x.snd⟩,
+                invFun := fun x => ⟨(subEquiv T d v k) x.fst, x.snd⟩, left_inv := ⋯, right_inv := ⋯ }))
+          u).snd =
+    T.sign (d + k) ((T.children (d + k)) w).fst ((T.children (d + k)) w).snd
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:470:9: error(lean.unknownIdentifier): Unknown identifier `R41.SourceChoice`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:470:63: error(lean.unknownIdentifier): Unknown identifier `R41.CollarLift`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:473:34: error(lean.unknownIdentifier): Unknown identifier `R41.FullCollarBinding`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:475:11: error(lean.unknownIdentifier): Unknown identifier `R41.placementOf`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch3.lean:473:102: error: unsolved goals
+N : Type
+inst✝ : TopologicalSpace N
+Q : LevelTree
+hQ : NoTerminalVertices Q
+F : FramedTower N Q
+S : sorry
+A : MarkedStageChoice F
+L : sorry
+O : OrderedAssociation sorry
+M : R10F.MeetingChoice O sorry
+this : MetricSpace M.space := M.metric
+⊢ ∃ M', IsEmpty sorry
+
+exit=1 killed=None peak_rss_kb=4932224 secs=246 run=005-AttackBatch3

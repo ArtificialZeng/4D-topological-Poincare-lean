@@ -1,0 +1,72 @@
+@[reducible] def Poincare4D.FiniteKinkPorts.Outside : ℕ → Type :=
+fun n => ↑(Poincare4D.FiniteKinkPorts.Base n) × ↑(closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+def Poincare4D.FiniteKinkPorts.outsidePort : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.Trace n → Poincare4D.FiniteKinkPorts.Outside n :=
+fun {n} a => (⟨Poincare4D.FiniteKinkPorts.center a.fst + ↑a.snd.1, ⋯⟩, a.snd.2)
+def Poincare4D.FiniteKinkPlumbing.outsideInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.Outside n → Poincare4D.FiniteKinkPlumbing.Space sign :=
+fun {n} sign => DifferentialGeometry.Topology.adjunctionLower Poincare4D.FiniteKinkPorts.outsidePort
+Poincare4D.CassonDesignRealization.ArbitraryTree.region : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    Poincare4D.FiniteBranchingPlumbingTower.Vertex T d →
+      Set (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)
+def Poincare4D.CassonDesignRealization.ArbitraryTree.region : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    Poincare4D.FiniteBranchingPlumbingTower.Vertex T d →
+      Set (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T d v => range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v)
+@Poincare4D.R10F.R42.finite_positive_iff_norm : ∀ {T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree}
+  (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T) (n : ℕ) (x : ↑(Poincare4D.PlacementContractR3.Stage T n)),
+  (Poincare4D.JointAssociationR4.finiteInKR4 (Poincare4D.ActualStableStage.definingData T hT) n) x ∈
+      (Poincare4D.ActualStableStage.definingData T hT).positiveFrontier ↔
+    ‖↑(↑x).2‖ = Poincare4D.GlobalSelfPlumbing.normalRadius
+def Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    C(Poincare4D.FiniteKinkPlumbing.Space sign, Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign) :=
+fun {n} sign => Poincare4D.CoreFramedTubeBridge.parentInclusion sign (fun x => 0) fun x => Fin.elim0
+@[reducible] def Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled : {n : ℕ} → (Fin n → Bool) → Type :=
+fun {n} sign => Poincare4D.CoreFramedTubeBridge.CorrectedNext sign (fun x => 0) fun x => Fin.elim0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch4.lean:263:24: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch4.lean:507:19: error: Application type mismatch: The argument
+  hcol
+has type
+  ↑(M.meeting.B.collar v0) = S.source.defining.openAttaching a'
+but is expected to have type
+  S.source.defining.openAttaching a' = ↑(M.meeting.B.collar (Bind.delta x0))
+in the application
+  Exists.intro a' hcol
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackBatch4.lean:518:54: error: linarith failed to find a contradiction
+N : Type
+inst✝ : TopologicalSpace N
+Q : LevelTree
+hQ : NoTerminalVertices Q
+F : FramedTower N Q
+S : SourceChoice Q hQ
+A : MarkedStageChoice F
+L : R10F.R41.CollarLift A.collar S.source
+O : OrderedAssociation S.source.tree
+M : R10F.MeetingChoice O S.source.defining
+this : MetricSpace M.space := M.metric
+p : R10F.Corrected.Placement F ↑S.source.defining.Retained := placementOf A S.source L
+Bind : FullCollarBinding M.meeting p
+RQ : ℝ := outerRadius (rootKinks Q)
+RT : ℝ := outerRadius (rootKinks S.source.tree)
+hRQ : 0 < RQ
+hmid_gt : F.cut < (F.cut + RQ) / 2
+hmid_lt : (F.cut + RQ) / 2 < RQ
+hmid_pos : 0 < (F.cut + RQ) / 2
+hnr : 0 < normalRadius
+x0 : ↑(OpenCollar Q F.cut) := ⟨(⟨↑((F.cut + RQ) / 2), ⋯⟩, ⟨0, ⋯⟩), ⋯⟩
+v0 : ↑(OpenCollar S.source.tree M.meeting.B.cut) := Bind.delta x0
+hv0_lt : ‖↑(↑v0).1‖ < RT
+c : ℝ := (‖↑(↑v0).1‖ + RT) / 2
+a✝ : (‖↑(↑v0).1‖ + RT) / 2 ≤ M.meeting.B.cut
+⊢ False
+failed
+
+exit=1 killed=None peak_rss_kb=4920656 secs=280 run=006-AttackBatch4

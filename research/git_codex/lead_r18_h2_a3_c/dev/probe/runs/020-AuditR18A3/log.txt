@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_h2_a3_c/dev/probe/AuditR18A3.lean:48:4: error: Type mismatch
+  (qChamber_zero_bevel_nonempty O).right.right
+has type
+  ∃ x ∈ (qChamber O 0).side \ ((qChamber O 0).lower ∪ (qChamber O 0).upper),
+    x ∈ (chosenBox O 0 (false, CutRole.middle) ⋯).localBox.region ∧
+      bevelHeightSum false
+            ((chosenBox O 0 (false, CutRole.middle) ⋯).depths.cut x, ridgeDepth O 0 (false, CutRole.middle).1 x) =
+          (chosenBox O 0 (false, CutRole.middle) ⋯).radius ∧
+        bevelHeight false
+            ((chosenBox O 0 (false, CutRole.middle) ⋯).depths.cut x, ridgeDepth O 0 (false, CutRole.middle).1 x) =
+          1 / 2
+but is expected to have type
+  ((qChamber O 0).side \ ((qChamber O 0).lower ∪ (qChamber O 0).upper)).Nonempty
+AUDIT PASS: T1/T2/T3 exact types verified; 26 owned constants, 64277 transitive constants clean.
+'Poincare4D.H2N.yChamber_collarData_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.qChamber_collarData_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H2N.a3_on_jointR2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5060752 secs=153 run=020-AuditR18A3

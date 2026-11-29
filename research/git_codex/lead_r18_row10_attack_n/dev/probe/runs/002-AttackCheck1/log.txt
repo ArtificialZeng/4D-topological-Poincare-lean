@@ -1,0 +1,21 @@
+def Poincare4D.FiniteChildOuterCollar.collarOutside : (n : ℕ) →
+  Poincare4D.FiniteKinkPorts.OuterTorus n × ↑unitInterval → Poincare4D.FiniteKinkPorts.Outside n :=
+fun n p => (⟨Poincare4D.FiniteChildOuterCollar.collarBase p.1.1 p.2, ⋯⟩, p.1.2)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackCheck1.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.R10F.R43.stage_interior_normal_lt`
+@Poincare4D.FiniteChildOuterCollar.collar_zero : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (p : Poincare4D.FiniteKinkPorts.OuterTorus n),
+  Poincare4D.FiniteChildOuterCollar.collar sign (p, 0) = Poincare4D.FiniteKinkPlumbing.outerMark sign p
+Poincare4D.R10F.Corrected.Model.correctedAnnulus : (Q : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (b : ℝ) → 0 < b → C(↑(Poincare4D.PlacementContractR3.ClosedCollar Q b), ↑(Poincare4D.PlacementContractR3.Stage Q 5))
+@FiniteKinkPlumbing.outsideInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → FiniteKinkPorts.Outside n → FiniteKinkPlumbing.Space sign
+CassonDesignRealization.ArbitraryTree.nodeBlock : (T : LevelTree) →
+  (d : ℕ) →
+    (v : FiniteBranchingPlumbingTower.Vertex T d) →
+      C(FiniteKinkPlumbing.Space (T.sign d v), CassonDesignRealization.ArbitraryTree.RootHandle T)
+def Poincare4D.FiniteCorrectedOuterMark.markingTwist : {n : ℕ} →
+  (Fin n → Bool) → FiniteKinkPorts.OuterTorus n ≃ₜ FiniteKinkPorts.OuterTorus n :=
+fun {n} sign => FiniteOuterTorusTwist.outerTwist n (FiniteCorrectedOuterMark.correction sign)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/AttackCheck1.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.FiniteChildOuterCollar.collarOutside_apply`
+
+exit=1 killed=None peak_rss_kb=4725824 secs=262 run=002-AttackCheck1

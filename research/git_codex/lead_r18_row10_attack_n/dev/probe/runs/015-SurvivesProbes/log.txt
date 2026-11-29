@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:118:23: error: Application type mismatch: The argument
+  s₁
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s₁
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:118:49: error: Application type mismatch: The argument
+  s₂
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s₂
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:120:25: error: Application type mismatch: The argument
+  s₁
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s₁
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:120:51: error: Application type mismatch: The argument
+  s₂
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s₂
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:123:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:131:23: error: Application type mismatch: The argument
+  s
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:131:49: error: Application type mismatch: The argument
+  s
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:133:25: error: Application type mismatch: The argument
+  s
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/SurvivesProbes.lean:133:51: error: Application type mismatch: The argument
+  s
+has type
+  B.SphereQuotient ≃ₜ ↑DiagramSphere
+but is expected to have type
+  OnePoint ↑B.Interior ≃ₜ ↑DiagramSphere
+in the application
+  SphereResidualOn B s
+probePU_all_four_trees : ∀ (P : PlacementFamilyLeaf),
+  probePU unary unary_nonterminal P ∧
+    probePU unaryPos unaryPos_nonterminal P ∧
+      probePU binaryMixed binaryMixed_nonterminal P ∧ probePU mixedOneChildTree mixedOneChildTree_nonterminal P
+@sphereResidualOn_invariant_s : ∀ {T : LevelTree} {D : SBDefiningData T} (B : BetaPresentationR4 D)
+  (s₁ s₂ t : B.SphereQuotient ≃ₜ ↑DiagramSphere), SphereResidualOn B sorry t ↔ SphereResidualOn B sorry t
+@sphereResidualOn_invariant_t : ∀ {T : LevelTree} {D : SBDefiningData T} (B : BetaPresentationR4 D)
+  (s t₁ t₂ : B.SphereQuotient ≃ₜ ↑DiagramSphere), SphereResidualOn B sorry t₁ ↔ SphereResidualOn B sorry t₂
+probeMSB8_on : ∀ (Q : LevelTree) (hQ : NoTerminalVertices Q),
+  have D := ActualStableStage.definingData Q hQ;
+  R10F.DefinesActual D ∧
+    Nonempty (BetaPresentationR4 D) ∧
+      Nonempty (RetainedGeometryR4 D) ∧
+        ∀ (O : OrderedAssociation Q) (M : R10F.MeetingChoice O D),
+          IsProperMap ⇑M.meeting.B.q ∧
+            betaCollarSeparationTargetR4 M.meeting.B ∧ Nonempty (BetaInteriorGeometryR4 M.meeting.B)
+probeMSB8_all_four_trees : (have D := ActualStableStage.definingData unary unary_nonterminal;
+  R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+  (have D := ActualStableStage.definingData unaryPos unaryPos_nonterminal;
+    R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+    (have D := ActualStableStage.definingData binaryMixed binaryMixed_nonterminal;
+      R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)) ∧
+      have D := ActualStableStage.definingData mixedOneChildTree mixedOneChildTree_nonterminal;
+      R10F.DefinesActual D ∧ Nonempty (BetaPresentationR4 D)
+
+exit=1 killed=None peak_rss_kb=4852816 secs=146 run=015-SurvivesProbes

@@ -1,0 +1,573 @@
+=== Poincare4D.ExplicitFiniteGeneratorTubes. (36) ===
+  Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus : {n : ℕ} → (Fin n → Bool) → Fin n → Type
+  Poincare4D.ExplicitFiniteGeneratorTubes.actualMap_ne_outerCollar : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (x : Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign)
+  (p : Poincare4D.FiniteKinkPorts.OuterTorus n × ↑unitInterval),
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap sign x ≠ Poincare4D.FiniteChildOuterCollar.collar sign p
+  Poincare4D.ExplicitFiniteGeneratorTubes.boundaryTube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k, ↑(Poincare4D.FiniteKinkBoundary.BoundarySpace sign))
+  Poincare4D.ExplicitFiniteGeneratorTubes.center : {n : ℕ} →
+  (sign : Fin n → Bool) → (k : Fin n) → ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))
+  Poincare4D.ExplicitFiniteGeneratorTubes.collarOutside_mem_retainedBand : ∀ {n : ℕ}
+  (p : Poincare4D.FiniteKinkPorts.OuterTorus n × ↑unitInterval),
+  Poincare4D.FiniteChildOuterCollar.collarOutside n p ∈ Poincare4D.FiniteKinkPorts.retainedBand n
+  Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift_periodicFamily : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign ((Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift sign k) p) =
+    ⟨k,
+      ↑((Poincare4D.BoundaryPeriodicFamily.periodicFamily (sign k))
+          (p.1, Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates sign k p.2))⟩
+  Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift_re_im : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (z : DifferentialGeometry.Topology.loopCircle)
+  (w : ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign
+      ((Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift sign k) (z, w)) =
+    ⟨k, ↑((Poincare4D.BoundaryPeriodicFamily.periodicFamily (sign k)) (z, ⟨(↑w).re, ⋯⟩, (↑w).im))⟩
+  Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift_spec : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign ((Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift sign k) p) =
+    (Poincare4D.ExplicitFiniteGeneratorTubes.oldTube sign k) p
+  Poincare4D.ExplicitFiniteGeneratorTubes.coreCircle : {n : ℕ} →
+  (sign : Fin n → Bool) → Fin n → C(DifferentialGeometry.Topology.loopCircle, Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.coreCircle_eq_original : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Poincare4D.ExplicitFiniteGeneratorTubes.coreCircle sign k = Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k
+  Poincare4D.ExplicitFiniteGeneratorTubes.coreCircle_oldCoordinates : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (z : DifferentialGeometry.Topology.loopCircle),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign
+      ((Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift sign k)
+        (z, Poincare4D.ExplicitFiniteGeneratorTubes.center sign k)) =
+    ⟨k, ↑((Poincare4D.BoundaryPeriodicFamily.coreCircle (sign k)) z)⟩
+  Poincare4D.ExplicitFiniteGeneratorTubes.disjoint_boundaryTubes : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Pairwise fun k j =>
+    Disjoint (Set.range ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.boundaryTube sign k))
+      (Set.range ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.boundaryTube sign j))
+  Poincare4D.ExplicitFiniteGeneratorTubes.disjoint_tube_outerCollar : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Disjoint (Set.range ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.tube sign k))
+    (Set.range (Poincare4D.FiniteChildOuterCollar.collar sign))
+  Poincare4D.ExplicitFiniteGeneratorTubes.disjoint_tubes : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Pairwise fun k j =>
+    Disjoint (Set.range ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.tube sign k))
+      (Set.range ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.tube sign j))
+  Poincare4D.ExplicitFiniteGeneratorTubes.diskInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k)) →
+        ↑(Metric.closedBall 0 (Poincare4D.ExplicitProtectedTube.radius (sign k)))
+  Poincare4D.ExplicitFiniteGeneratorTubes.exists_radius_in_common : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  ∃ δ,
+    0 < δ ∧
+      δ < Poincare4D.ExplicitProtectedTube.radius (sign k) ∧
+        ∀ (z : DifferentialGeometry.Topology.loopCircle)
+          (x : ↑(Metric.closedBall 0 (Poincare4D.ExplicitProtectedTube.radius (sign k)))),
+          ‖↑x‖ ≤ δ →
+            ⟨k, ↑((Poincare4D.ExplicitProtectedTube.tube (sign k)) (z, x))⟩ ∈
+              Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.injective_coreCircle : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Function.Injective ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.coreCircle sign k)
+  Poincare4D.ExplicitFiniteGeneratorTubes.injective_oldTube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Function.Injective ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.oldTube sign k)
+  Poincare4D.ExplicitFiniteGeneratorTubes.isClosedEmbedding_boundaryTube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Topology.IsClosedEmbedding ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.boundaryTube sign k)
+  Poincare4D.ExplicitFiniteGeneratorTubes.isClosedEmbedding_tube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Topology.IsClosedEmbedding ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.tube sign k)
+  Poincare4D.ExplicitFiniteGeneratorTubes.oldRangeHomeomorph : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign ≃ₜ
+      ↑(Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign))
+  Poincare4D.ExplicitFiniteGeneratorTubes.oldTube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k,
+        (j : Fin n) × Poincare4D.GlobalSelfPlumbing.Space (sign j))
+  Poincare4D.ExplicitFiniteGeneratorTubes.oldTube_apply : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.ExplicitFiniteGeneratorTubes.oldTube sign k) p =
+    ⟨k,
+      ↑((Poincare4D.BoundaryPeriodicFamily.periodicFamily (sign k))
+          (p.1, Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates sign k p.2))⟩
+  Poincare4D.ExplicitFiniteGeneratorTubes.oldTube_mem_common : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.ExplicitFiniteGeneratorTubes.oldTube sign k) p ∈
+    Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius : {n : ℕ} → (Fin n → Bool) → Fin n → ℝ
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius_lt : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k < Poincare4D.ExplicitProtectedTube.radius (sign k)
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius_lt_width : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k < Poincare4D.BoundaryPeriodicFamily.width
+  Poincare4D.ExplicitFiniteGeneratorTubes.radius_pos : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  0 < Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k
+  Poincare4D.ExplicitFiniteGeneratorTubes.translation_norm_lt_band : ∀ {n : ℕ} (k : Fin n)
+  {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+    ‖(Poincare4D.FiniteKinkGeneratorTubes.translation k) z‖ < Poincare4D.FiniteKinkPorts.bandRadius n
+  Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k)) →
+        Poincare4D.BoundaryPeriodicFamily.Transverse
+  Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates_im : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (w : ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))),
+  (Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates sign k w).2 = (↑w).im
+  Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates_re : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (w : ↑(Metric.closedBall 0 (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))),
+  ↑(Poincare4D.ExplicitFiniteGeneratorTubes.transverseCoordinates sign k w).1 = (↑w).re
+  Poincare4D.ExplicitFiniteGeneratorTubes.tube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) → C(Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.tube_avoids_outerCollar : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.ExplicitFiniteGeneratorTubes.tube sign k) p ∉ Set.range (Poincare4D.FiniteChildOuterCollar.collar sign)
+  Poincare4D.ExplicitFiniteGeneratorTubes.tube_mem_boundary : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.ExplicitFiniteGeneratorTubes.tube sign k) p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign
+=== Poincare4D.FiniteKinkGeneratorTubes. (92) ===
+  Poincare4D.FiniteKinkGeneratorTubes.CommonBoundary : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign)
+  Poincare4D.FiniteKinkGeneratorTubes.CommonOutside : ℕ → Type
+  Poincare4D.FiniteKinkGeneratorTubes.CommonSpace : {n : ℕ} → (Fin n → Bool) → Type
+  Poincare4D.FiniteKinkGeneratorTubes.SolidTorus : {n : ℕ} → (Fin n → Bool) → Fin n → Type
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap_local : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k)),
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap sign
+      (DifferentialGeometry.Topology.adjunctionCell (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkGeneratorTubes.commonPort ⟨k, p⟩) =
+    Poincare4D.FiniteKinkPlumbing.localInclusion sign k p
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap_mem_boundary_iff : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (x : Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign),
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap sign x ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign ↔
+    Poincare4D.FiniteKinkGeneratorTubes.oldMap sign x ∈ Poincare4D.FiniteKinkGeneratorTubes.modelBoundary sign
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap_outside : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.TwoKinkGeneratorTubes.CorridorOutside),
+  Poincare4D.FiniteKinkGeneratorTubes.actualMap sign
+      (DifferentialGeometry.Topology.adjunctionLower Poincare4D.FiniteKinkGeneratorTubes.commonPort ⟨k, p⟩) =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign (Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k p)
+  Poincare4D.FiniteKinkGeneratorTubes.actualOutsideFamily : {n : ℕ} →
+  Poincare4D.FiniteKinkGeneratorTubes.CommonOutside n → Poincare4D.FiniteKinkPorts.Outside n
+  Poincare4D.FiniteKinkGeneratorTubes.actualOutsideFamily_port : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Trace n),
+  Poincare4D.FiniteKinkGeneratorTubes.actualOutsideFamily (Poincare4D.FiniteKinkGeneratorTubes.commonPort a) =
+    Poincare4D.FiniteKinkPorts.outsidePort a
+  Poincare4D.FiniteKinkGeneratorTubes.blockCenter : {n : ℕ} → Fin n → Poincare4D.GlobalSelfPlumbing.Plane
+  Poincare4D.FiniteKinkGeneratorTubes.blockCenter.eq_1 : ∀ {n : ℕ} (k : Fin n),
+  Poincare4D.FiniteKinkGeneratorTubes.blockCenter k = ↑(4 * ↑↑k)
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryActualMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    ↑(Poincare4D.FiniteKinkGeneratorTubes.CommonBoundary sign) → ↑(Poincare4D.FiniteKinkBoundary.BoundarySpace sign)
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryInteriorLift : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      DifferentialGeometry.Topology.loopCircle × ↑(Metric.ball 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k)) →
+        ↑(Poincare4D.FiniteKinkGeneratorTubes.CommonBoundary sign)
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryOldMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    ↑(Poincare4D.FiniteKinkGeneratorTubes.CommonBoundary sign) →
+      ↑(Poincare4D.FiniteKinkGeneratorTubes.modelBoundary sign)
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryOldMap_interior : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : DifferentialGeometry.Topology.loopCircle × ↑(Metric.ball 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k))),
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryOldMap sign
+      (Poincare4D.FiniteKinkGeneratorTubes.boundaryInteriorLift sign k p) =
+    Poincare4D.FiniteKinkGeneratorTubes.oldBoundaryInclusion sign k
+      (Poincare4D.BoundaryProtectedTube.interiorTube (sign k)
+        (p.1, Poincare4D.FiniteKinkGeneratorTubes.interiorDiskInclusion sign k p.2))
+  Poincare4D.FiniteKinkGeneratorTubes.boundaryTube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k, ↑(Poincare4D.FiniteKinkBoundary.BoundarySpace sign))
+  Poincare4D.FiniteKinkGeneratorTubes.center : {n : ℕ} →
+  (sign : Fin n → Bool) → (k : Fin n) → ↑(Metric.closedBall 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k))
+  Poincare4D.FiniteKinkGeneratorTubes.center_formula : ∀ {n : ℕ} (k : Fin n) (b : Bool),
+  Poincare4D.FiniteKinkGeneratorTubes.blockCenter k + Poincare4D.GlobalSelfPlumbing.center b =
+    Poincare4D.FiniteKinkPorts.center (k, b)
+  Poincare4D.FiniteKinkGeneratorTubes.commonPort : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.Trace n → Poincare4D.FiniteKinkGeneratorTubes.CommonOutside n
+  Poincare4D.FiniteKinkGeneratorTubes.coordinateLift : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign)
+  Poincare4D.FiniteKinkGeneratorTubes.coordinateLift_spec : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign ((Poincare4D.FiniteKinkGeneratorTubes.coordinateLift sign k) p) =
+    (Poincare4D.FiniteKinkGeneratorTubes.oldTube sign k) p
+  Poincare4D.FiniteKinkGeneratorTubes.coreCircle : {n : ℕ} →
+  (sign : Fin n → Bool) → Fin n → C(DifferentialGeometry.Topology.loopCircle, Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.FiniteKinkGeneratorTubes.coreCircle_first_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t : ↑unitInterval),
+  (Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k) ↑(↑t / 2) =
+    Poincare4D.FiniteKinkPlumbing.localInclusion sign k (Poincare4D.TwoKinkGeneratorTubes.oldLocalCore (sign k) t)
+  Poincare4D.FiniteKinkGeneratorTubes.coreCircle_oldCoordinates : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (z : DifferentialGeometry.Topology.loopCircle),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign
+      ((Poincare4D.FiniteKinkGeneratorTubes.coordinateLift sign k)
+        (z, Poincare4D.FiniteKinkGeneratorTubes.center sign k)) =
+    ⟨k, ↑((Poincare4D.BoundaryPeriodicFamily.coreCircle (sign k)) z)⟩
+  Poincare4D.FiniteKinkGeneratorTubes.coreCircle_second_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t : ↑unitInterval),
+  (Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k) ↑((1 + ↑t) / 2) =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign
+      (Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k
+        (Poincare4D.TwoKinkGeneratorTubes.oldOutsideCore (sign k) (unitInterval.symm t)))
+  Poincare4D.FiniteKinkGeneratorTubes.coreProjection_first_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t u : ↑unitInterval),
+  Poincare4D.FiniteKinkRetraction.homotopyFun sign
+      (u, (Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k) ↑(↑t / 2)) =
+    Poincare4D.FiniteKinkPlumbing.localInclusion sign k
+      (Poincare4D.GlobalPlumbingRetraction.localHomotopy (sign k)
+        (u, Poincare4D.TwoKinkGeneratorTubes.oldLocalCore (sign k) t))
+  Poincare4D.FiniteKinkGeneratorTubes.coreProjection_mem_range : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (z : DifferentialGeometry.Topology.loopCircle),
+  Poincare4D.FiniteKinkRetraction.homotopyFun sign (1, (Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k) z) ∈
+    Set.range ⇑(Poincare4D.FiniteKinkCore.coreDisk sign)
+  Poincare4D.FiniteKinkGeneratorTubes.coreProjection_second_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t u : ↑unitInterval),
+  Poincare4D.FiniteKinkRetraction.homotopyFun sign
+      (u, (Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k) ↑((1 + ↑t) / 2)) =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign
+      (Poincare4D.FiniteKinkRetraction.outsideHomotopy n
+        (u,
+          Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k
+            (Poincare4D.TwoKinkGeneratorTubes.oldOutsideCore (sign k) (unitInterval.symm t))))
+  Poincare4D.FiniteKinkGeneratorTubes.core_mem_oldMap : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (z : DifferentialGeometry.Topology.loopCircle),
+  ⟨k, ↑((Poincare4D.BoundaryPeriodicFamily.coreCircle (sign k)) z)⟩ ∈
+    Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.corridor_norm_lt_three : ∀ {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor → ‖z‖ < 3
+  Poincare4D.FiniteKinkGeneratorTubes.disjoint_boundaryTubes : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Pairwise fun k j =>
+    Disjoint (Set.range ⇑(Poincare4D.FiniteKinkGeneratorTubes.boundaryTube sign k))
+      (Set.range ⇑(Poincare4D.FiniteKinkGeneratorTubes.boundaryTube sign j))
+  Poincare4D.FiniteKinkGeneratorTubes.disjoint_translated_corridors : ∀ (n : ℕ),
+  Pairwise fun k j =>
+    Disjoint (⇑(Poincare4D.FiniteKinkGeneratorTubes.translation k) '' Poincare4D.TwoKinkGeneratorTubes.corridor)
+      (⇑(Poincare4D.FiniteKinkGeneratorTubes.translation j) '' Poincare4D.TwoKinkGeneratorTubes.corridor)
+  Poincare4D.FiniteKinkGeneratorTubes.disjoint_tubes : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Pairwise fun k j =>
+    Disjoint (Set.range ⇑(Poincare4D.FiniteKinkGeneratorTubes.tube sign k))
+      (Set.range ⇑(Poincare4D.FiniteKinkGeneratorTubes.tube sign j))
+  Poincare4D.FiniteKinkGeneratorTubes.diskInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      ↑(Metric.closedBall 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k)) →
+        ↑(Metric.closedBall 0 (Poincare4D.BoundaryProtectedTube.radius (sign k)))
+  Poincare4D.FiniteKinkGeneratorTubes.exists_radius_in_common : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  ∃ δ,
+    0 < δ ∧
+      δ < Poincare4D.BoundaryProtectedTube.radius (sign k) ∧
+        ∀ (z : DifferentialGeometry.Topology.loopCircle)
+          (x : ↑(Metric.closedBall 0 (Poincare4D.BoundaryProtectedTube.radius (sign k)))),
+          ‖↑x‖ ≤ δ →
+            ⟨k, ↑((Poincare4D.BoundaryProtectedTube.tube (sign k)) (z, x))⟩ ∈
+              Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.injective_actualOutsideFamily : ∀ {n : ℕ},
+  Function.Injective Poincare4D.FiniteKinkGeneratorTubes.actualOutsideFamily
+  Poincare4D.FiniteKinkGeneratorTubes.injective_coreCircle : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Function.Injective ⇑(Poincare4D.FiniteKinkGeneratorTubes.coreCircle sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.injective_oldTube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Function.Injective ⇑(Poincare4D.FiniteKinkGeneratorTubes.oldTube sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.interiorBoundaryTube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      DifferentialGeometry.Topology.loopCircle × ↑(Metric.ball 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k)) →
+        ↑(Poincare4D.FiniteKinkBoundary.BoundarySpace sign)
+  Poincare4D.FiniteKinkGeneratorTubes.interiorDiskInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      ↑(Metric.ball 0 (Poincare4D.FiniteKinkGeneratorTubes.radius sign k)) →
+        ↑(Metric.ball 0 (Poincare4D.BoundaryProtectedTube.radius (sign k)))
+  Poincare4D.FiniteKinkGeneratorTubes.isClosedEmbedding_boundaryTube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Topology.IsClosedEmbedding ⇑(Poincare4D.FiniteKinkGeneratorTubes.boundaryTube sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isClosedEmbedding_tube : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Topology.IsClosedEmbedding ⇑(Poincare4D.FiniteKinkGeneratorTubes.tube sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isEmbedding_translatedBase : ∀ {n : ℕ} (k : Fin n),
+  Topology.IsEmbedding (Poincare4D.FiniteKinkGeneratorTubes.translatedBase k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_actualMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.actualMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_actualOutsideFamily : ∀ {n : ℕ},
+  Topology.IsOpenEmbedding Poincare4D.FiniteKinkGeneratorTubes.actualOutsideFamily
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_boundaryActualMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.boundaryActualMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_boundaryInteriorLift : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n), Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.boundaryInteriorLift sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_boundaryOldMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.boundaryOldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_interiorBoundaryTube : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n), Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.interiorBoundaryTube sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_interiorDiskInclusion : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n), Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.interiorDiskInclusion sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_modelMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.modelMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_oldBoundaryInclusion : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n), Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.oldBoundaryInclusion sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_oldMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_oldOutsideFamily : ∀ {n : ℕ},
+  Topology.IsOpenEmbedding Poincare4D.FiniteKinkGeneratorTubes.oldOutsideFamily
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_translatedBase : ∀ {n : ℕ} (k : Fin n),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.translatedBase k)
+  Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_translatedOutside : ∀ {n : ℕ} (k : Fin n),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k)
+  Poincare4D.FiniteKinkGeneratorTubes.local_mem_oldMap : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k)),
+  ⟨k, Poincare4D.GlobalSelfPlumbing.localInclusion (sign k) p⟩ ∈
+    Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.modelBoundary : {n : ℕ} →
+  (sign : Fin n → Bool) → Set ((k : Fin n) × Poincare4D.GlobalSelfPlumbing.Space (sign k))
+  Poincare4D.FiniteKinkGeneratorTubes.modelMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign → Poincare4D.FiniteKinkAtlas.ModelSpace sign
+  Poincare4D.FiniteKinkGeneratorTubes.oldBoundaryInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      ↑(Poincare4D.GlobalPlumbingBoundaryDefs.BoundarySpace (sign k)) →
+        ↑(Poincare4D.FiniteKinkGeneratorTubes.modelBoundary sign)
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign → (k : Fin n) × Poincare4D.GlobalSelfPlumbing.Space (sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap_local : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k)),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign
+      (DifferentialGeometry.Topology.adjunctionCell (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkGeneratorTubes.commonPort ⟨k, p⟩) =
+    ⟨k, Poincare4D.GlobalSelfPlumbing.localInclusion (sign k) p⟩
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap_outside : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.TwoKinkGeneratorTubes.CorridorOutside),
+  Poincare4D.FiniteKinkGeneratorTubes.oldMap sign
+      (DifferentialGeometry.Topology.adjunctionLower Poincare4D.FiniteKinkGeneratorTubes.commonPort ⟨k, p⟩) =
+    ⟨k, Poincare4D.GlobalSelfPlumbing.outsideInclusion (sign k) (Poincare4D.TwoKinkGeneratorTubes.oldOutside p)⟩
+  Poincare4D.FiniteKinkGeneratorTubes.oldOutsideFamily : {n : ℕ} →
+  Poincare4D.FiniteKinkGeneratorTubes.CommonOutside n → (_ : Fin n) × Poincare4D.GlobalSelfPlumbing.Outside
+  Poincare4D.FiniteKinkGeneratorTubes.oldOutsideFamily_port : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Trace n),
+  Poincare4D.FiniteKinkGeneratorTubes.oldOutsideFamily (Poincare4D.FiniteKinkGeneratorTubes.commonPort a) =
+    ⟨a.fst.1, Poincare4D.GlobalSelfPlumbing.outsidePorts (a.fst.2, a.snd)⟩
+  Poincare4D.FiniteKinkGeneratorTubes.oldRangeHomeomorph : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Poincare4D.FiniteKinkGeneratorTubes.CommonSpace sign ≃ₜ
+      ↑(Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign))
+  Poincare4D.FiniteKinkGeneratorTubes.oldTube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k,
+        (j : Fin n) × Poincare4D.GlobalSelfPlumbing.Space (sign j))
+  Poincare4D.FiniteKinkGeneratorTubes.oldTube_mem_common : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.FiniteKinkGeneratorTubes.oldTube sign k) p ∈ Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.old_mem_base_of_translated : ∀ {n : ℕ} (k : Fin n)
+  {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+    (Poincare4D.FiniteKinkGeneratorTubes.translation k) z ∈ Poincare4D.FiniteKinkPorts.outsideBase n →
+      z ∈ Poincare4D.GlobalSelfPlumbing.outsideBase
+  Poincare4D.FiniteKinkGeneratorTubes.outside_mem_oldMap : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.GlobalSelfPlumbing.Outside),
+  ↑p.1 ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+    ⟨k, Poincare4D.GlobalSelfPlumbing.outsideInclusion (sign k) p⟩ ∈
+      Set.range (Poincare4D.FiniteKinkGeneratorTubes.oldMap sign)
+  Poincare4D.FiniteKinkGeneratorTubes.projectedCoreCircle : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    Fin n → C(DifferentialGeometry.Topology.loopCircle, ↑(Set.range ⇑(Poincare4D.FiniteKinkCore.coreDisk sign)))
+  Poincare4D.FiniteKinkGeneratorTubes.projectedCoreCircle_first_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t : ↑unitInterval),
+  ↑((Poincare4D.FiniteKinkGeneratorTubes.projectedCoreCircle sign k) ↑(↑t / 2)) =
+    Poincare4D.FiniteKinkPlumbing.localInclusion sign k
+      (Poincare4D.GlobalPlumbingRetraction.localHomotopy (sign k)
+        (1, Poincare4D.TwoKinkGeneratorTubes.oldLocalCore (sign k) t))
+  Poincare4D.FiniteKinkGeneratorTubes.projectedCoreCircle_second_half : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (t : ↑unitInterval),
+  ↑((Poincare4D.FiniteKinkGeneratorTubes.projectedCoreCircle sign k) ↑((1 + ↑t) / 2)) =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign
+      (Poincare4D.FiniteKinkRetraction.outsideHomotopy n
+        (1,
+          Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k
+            (Poincare4D.TwoKinkGeneratorTubes.oldOutsideCore (sign k) (unitInterval.symm t))))
+  Poincare4D.FiniteKinkGeneratorTubes.radius : {n : ℕ} → (Fin n → Bool) → Fin n → ℝ
+  Poincare4D.FiniteKinkGeneratorTubes.radius_lt : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Poincare4D.FiniteKinkGeneratorTubes.radius sign k < Poincare4D.BoundaryProtectedTube.radius (sign k)
+  Poincare4D.FiniteKinkGeneratorTubes.radius_pos : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  0 < Poincare4D.FiniteKinkGeneratorTubes.radius sign k
+  Poincare4D.FiniteKinkGeneratorTubes.range_translatedBase : ∀ {n : ℕ} (k : Fin n),
+  Set.range (Poincare4D.FiniteKinkGeneratorTubes.translatedBase k) =
+    {z | (Poincare4D.FiniteKinkGeneratorTubes.translation k).symm ↑z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor}
+  Poincare4D.FiniteKinkGeneratorTubes.translatedBase : {n : ℕ} →
+  Fin n → ↑Poincare4D.TwoKinkGeneratorTubes.CorridorBase → ↑(Poincare4D.FiniteKinkPorts.Base n)
+  Poincare4D.FiniteKinkGeneratorTubes.translatedCore_base : ∀ {n : ℕ} (negative : Bool) (k : Fin n) (t : ↑unitInterval),
+  ↑(Poincare4D.FiniteKinkGeneratorTubes.translatedOutside k
+          (Poincare4D.TwoKinkGeneratorTubes.oldOutsideCore negative t)).1 =
+    (Poincare4D.FiniteKinkGeneratorTubes.translation k) (Poincare4D.BoundaryPeriodicOutside.gamma (↑t) 0)
+  Poincare4D.FiniteKinkGeneratorTubes.translatedOutside : {n : ℕ} →
+  Fin n → Poincare4D.TwoKinkGeneratorTubes.CorridorOutside → Poincare4D.FiniteKinkPorts.Outside n
+  Poincare4D.FiniteKinkGeneratorTubes.translation : {n : ℕ} →
+  Fin n → Poincare4D.GlobalSelfPlumbing.Plane ≃ₜ Poincare4D.GlobalSelfPlumbing.Plane
+  Poincare4D.FiniteKinkGeneratorTubes.translation.eq_1 : ∀ {n : ℕ} (k : Fin n),
+  Poincare4D.FiniteKinkGeneratorTubes.translation k =
+    Homeomorph.addLeft (Poincare4D.FiniteKinkGeneratorTubes.blockCenter k)
+  Poincare4D.FiniteKinkGeneratorTubes.translation_hole : ∀ {n : ℕ} (k : Fin n) (b : Bool)
+  (z : Poincare4D.GlobalSelfPlumbing.Plane),
+  (Poincare4D.FiniteKinkGeneratorTubes.translation k) (Poincare4D.GlobalSelfPlumbing.center b + z) =
+    Poincare4D.FiniteKinkPorts.center (k, b) + z
+  Poincare4D.FiniteKinkGeneratorTubes.translation_im : ∀ {n : ℕ} (k : Fin n) (z : Poincare4D.GlobalSelfPlumbing.Plane),
+  ((Poincare4D.FiniteKinkGeneratorTubes.translation k) z).im = z.im
+  Poincare4D.FiniteKinkGeneratorTubes.translation_mem_base : ∀ {n : ℕ} (k : Fin n)
+  {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  z ∈ Poincare4D.GlobalSelfPlumbing.outsideBase →
+    z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+      (Poincare4D.FiniteKinkGeneratorTubes.translation k) z ∈ Poincare4D.FiniteKinkPorts.outsideBase n
+  Poincare4D.FiniteKinkGeneratorTubes.translation_mem_same_hole_iff : ∀ {n : ℕ} (k : Fin n) (b : Bool)
+  (z : Poincare4D.GlobalSelfPlumbing.Plane),
+  (Poincare4D.FiniteKinkGeneratorTubes.translation k) z ∈
+      Metric.ball (Poincare4D.FiniteKinkPorts.center (k, b)) Poincare4D.GlobalSelfPlumbing.portRadius ↔
+    z ∈ Metric.ball (Poincare4D.GlobalSelfPlumbing.center b) Poincare4D.GlobalSelfPlumbing.portRadius
+  Poincare4D.FiniteKinkGeneratorTubes.translation_norm_lt_outer : ∀ {n : ℕ} (k : Fin n)
+  {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+    ‖(Poincare4D.FiniteKinkGeneratorTubes.translation k) z‖ < Poincare4D.FiniteKinkPorts.outerRadius n
+  Poincare4D.FiniteKinkGeneratorTubes.translation_other_hole : ∀ {n : ℕ} (k j : Fin n) (b : Bool),
+  k ≠ j →
+    ∀ {z : Poincare4D.GlobalSelfPlumbing.Plane},
+      z ∈ Poincare4D.TwoKinkGeneratorTubes.corridor →
+        (Poincare4D.FiniteKinkGeneratorTubes.translation k) z ∉
+          Metric.ball (Poincare4D.FiniteKinkPorts.center (j, b)) Poincare4D.GlobalSelfPlumbing.portRadius
+  Poincare4D.FiniteKinkGeneratorTubes.translation_re : ∀ {n : ℕ} (k : Fin n) (z : Poincare4D.GlobalSelfPlumbing.Plane),
+  ((Poincare4D.FiniteKinkGeneratorTubes.translation k) z).re = 4 * ↑↑k + z.re
+  Poincare4D.FiniteKinkGeneratorTubes.tube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) → C(Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.FiniteKinkGeneratorTubes.tube_mem_boundary : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p : Poincare4D.FiniteKinkGeneratorTubes.SolidTorus sign k),
+  (Poincare4D.FiniteKinkGeneratorTubes.tube sign k) p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign
+def Poincare4D.ExplicitFiniteGeneratorTubes.tube : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      C(Poincare4D.ExplicitFiniteGeneratorTubes.SolidTorus sign k, Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign k =>
+  {
+    toFun :=
+      Poincare4D.FiniteKinkGeneratorTubes.actualMap sign ∘
+        ⇑(Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift sign k),
+    continuous_toFun := ⋯ }
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:101:44: error(lean.unknownIdentifier): Unknown identifier `childCount`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:154:63: error: linarith failed to find a contradiction
+Q : LevelTree
+hQ : NoTerminalVertices Q
+hmiss :
+  ∀ (k : Fin (rootKinks Q)) (u : RootTorus Q) (cnt : Fin (rootKinks Q) → ℕ) (a : FiniteKinkPorts.OuterTorus (cnt k))
+    (q : ↑(FiniteKinkPlumbing.outerOpen (rootKinks Q))),
+    FiniteKinkPlumbing.outerOpenMap (Q.sign 0 (rootVertex Q)) q ≠
+      (CoreFramedTubeBridge.explicitAttachMap (Q.sign 0 (rootVertex Q)) cnt k) a
+R : ℝ := outerRadius (rootKinks Q)
+hR : 0 < R := outerRadius_pos (rootKinks Q)
+F : RepairedFramedTower (↑(Stage Q 5)) Q := canonicalRepairedFramedTower Q
+CF : ClosedFrame (frameOnCorrectedStage Q (R / 2) ⋯ ⋯) := closedFrameOnCorrectedStage Q (R / 2) ⋯ ⋯
+hR2 : 0 < R / 2
+hnr : 0 < normalRadius
+r : ℝ := 3 / 4 * R
+hr_pos : 0 < r
+hr_lt : r < R
+hr_gt : R / 2 / 2 ≤ r
+z : ↑(ClosedCollar Q CF.closedCut) := ⟨(⟨↑r, ⋯⟩, ⟨↑normalRadius, ⋯⟩), ⋯⟩
+hbdry_block : CF.map z ∈ blockBoundary Q 5
+hnot_seam : CF.map z ∉ openSeams Q 5
+hphys : CF.map z ∈ physicalBoundary Q 5
+hnot_root : CF.map z ∉ range ⇑(rootMark Q 5)
+hJ_empty :
+  ∀ (P : PlacementFamilyLeaf) (U : ProtectedUpperChartLeaf P),
+    IsEmpty (RepairedBallIterationLeafR45 P (protectedEngulfingR45 U) F hQ CF)
+A : MarkedStageChoice F.base
+hcut : A.collar.closedCut < R / 2
+a✝ : r < A.collar.closedCut
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:207:38: error: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:209:58: error: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:219:25: error: Application type mismatch: The argument
+  0
+has type
+  Fin 1
+but is expected to have type
+  Fin (mixedWidth Nat.zero)
+in the application
+  Sigma.mk 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:220:25: error: Type mismatch
+  p.snd
+has type
+  Fin (mixedKink Nat.zero p.fst)
+but is expected to have type
+  Fin (mixedWidth (Nat.zero + 1))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:226:27: error: Application type mismatch: The argument
+  x
+has type
+  Fin (mixedWidth (x✝.succ + 1))
+but is expected to have type
+  Fin (mixedWidth x✝.succ)
+in the application
+  Sigma.mk x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:227:27: error: Type mismatch
+  p.fst
+has type
+  Fin (mixedWidth x✝.succ)
+but is expected to have type
+  Fin (mixedWidth (x✝.succ + 1))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:223:22: error: Type mismatch
+  0
+has type
+  Fin 1
+but is expected to have type
+  Fin (mixedWidth Nat.zero)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:223:49: error: Application type mismatch: The argument
+  v
+has type
+  Fin (mixedWidth Nat.zero)
+but is expected to have type
+  Fin 1
+in the application
+  Fin.eq_zero v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:224:8: error: Tactic `subst` failed: did not find equation for eliminating 'hv'
+
+d : ℕ
+x✝ : (v : Fin (mixedWidth Nat.zero)) × Fin (mixedKink Nat.zero v)
+v : Fin (mixedWidth Nat.zero)
+k : Fin (mixedKink Nat.zero v)
+hv : sorry
+⊢ (fun x => ⟨sorry, sorry⟩) ((fun p => sorry) ⟨v, k⟩) = ⟨v, k⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:230:24: error: Type mismatch
+  0
+has type
+  Fin 1
+but is expected to have type
+  Fin (mixedKink x✝¹.succ v)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:230:51: error: Application type mismatch: The argument
+  k
+has type
+  Fin (mixedKink x✝¹.succ v)
+but is expected to have type
+  Fin 1
+in the application
+  Fin.eq_zero k
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:231:10: error: Tactic `subst` failed: did not find equation for eliminating 'hk'
+
+d x✝¹ : ℕ
+x✝ : (v : Fin (mixedWidth x✝¹.succ)) × Fin (mixedKink x✝¹.succ v)
+v : Fin (mixedWidth x✝¹.succ)
+k : Fin (mixedKink x✝¹.succ v)
+hk : sorry
+⊢ (fun x => ⟨sorry, sorry⟩) ((fun p => sorry) ⟨v, k⟩) = ⟨v, k⟩
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:236:12: error: Type mismatch
+  Nat.zero_lt_succ 1
+has type
+  0 < Nat.succ 1
+but is expected to have type
+  0 < mixedOneChildTree.kinkCount 0 v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar3.lean:237:14: error: Type mismatch
+  Nat.zero_lt_succ 0
+has type
+  0 < Nat.succ 0
+but is expected to have type
+  0 < mixedOneChildTree.kinkCount (n✝ + 1) v
+
+exit=1 killed=None peak_rss_kb=4897104 secs=152 run=010-TestCanonCollar3

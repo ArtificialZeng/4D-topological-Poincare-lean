@@ -1,0 +1,199 @@
+=== Poincare4D.FiniteKinkPlumbing. (36) ===
+  Poincare4D.FiniteKinkPlumbing.LocalPatches : {n : ℕ} → (Fin n → Bool) → Type
+  Poincare4D.FiniteKinkPlumbing.Space : {n : ℕ} → (Fin n → Bool) → Type
+  Poincare4D.FiniteKinkPlumbing.continuous_localPorts : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Continuous (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+  Poincare4D.FiniteKinkPlumbing.disjoint_locals : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Pairwise fun k j =>
+    Disjoint (Set.range (Poincare4D.FiniteKinkPlumbing.localInclusion sign k))
+      (Set.range (Poincare4D.FiniteKinkPlumbing.localInclusion sign j))
+  Poincare4D.FiniteKinkPlumbing.disjoint_outerMark_locals : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Disjoint (Set.range (Poincare4D.FiniteKinkPlumbing.outerMark sign))
+    (Set.range (Poincare4D.FiniteKinkPlumbing.localsInclusion sign))
+  Poincare4D.FiniteKinkPlumbing.inclusions_cover : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Set.range (Poincare4D.FiniteKinkPlumbing.localsInclusion sign) ∪
+      Set.range (Poincare4D.FiniteKinkPlumbing.outsideInclusion sign) =
+    Set.univ
+  Poincare4D.FiniteKinkPlumbing.injective_localPorts : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Function.Injective (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+  Poincare4D.FiniteKinkPlumbing.instCompactSpace : ∀ {n : ℕ} (sign : Fin n → Bool),
+  CompactSpace (Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.FiniteKinkPlumbing.instT2Space : ∀ {n : ℕ} (sign : Fin n → Bool),
+  T2Space (Poincare4D.FiniteKinkPlumbing.Space sign)
+  Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_localInclusion : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.localInclusion sign k)
+  Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_localPorts : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+  Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_localsInclusion : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.localsInclusion sign)
+  Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outerMark : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.outerMark sign)
+  Poincare4D.FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPlumbing.outsideInclusion sign)
+  Poincare4D.FiniteKinkPlumbing.isOpenEmbedding_outerOpenMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding (Poincare4D.FiniteKinkPlumbing.outerOpenMap sign)
+  Poincare4D.FiniteKinkPlumbing.isOpen_outerOpen : ∀ (n : ℕ), IsOpen (Poincare4D.FiniteKinkPlumbing.outerOpen n)
+  Poincare4D.FiniteKinkPlumbing.localInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) → Poincare4D.GlobalSelfPlumbing.LocalPatch (sign k) → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkPlumbing.localPorts : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.Trace n → Poincare4D.FiniteKinkPlumbing.LocalPatches sign
+  Poincare4D.FiniteKinkPlumbing.localsInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPlumbing.LocalPatches sign → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkPlumbing.locals_eq_outside_iff : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (q : Poincare4D.FiniteKinkPlumbing.LocalPatches sign) (p : Poincare4D.FiniteKinkPorts.Outside n),
+  Poincare4D.FiniteKinkPlumbing.localsInclusion sign q = Poincare4D.FiniteKinkPlumbing.outsideInclusion sign p ↔
+    ∃ a, Poincare4D.FiniteKinkPlumbing.localPorts sign a = q ∧ Poincare4D.FiniteKinkPorts.outsidePort a = p
+  Poincare4D.FiniteKinkPlumbing.outerMark : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkPlumbing.outerMark.eq_1 : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Poincare4D.FiniteKinkPlumbing.outerMark sign =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign ∘ Poincare4D.FiniteKinkPorts.outerMark
+  Poincare4D.FiniteKinkPlumbing.outerOpen : (n : ℕ) → Set (Poincare4D.FiniteKinkPorts.Outside n)
+  Poincare4D.FiniteKinkPlumbing.outerOpenMap : {n : ℕ} →
+  (sign : Fin n → Bool) → ↑(Poincare4D.FiniteKinkPlumbing.outerOpen n) → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkPlumbing.outerOpen_misses_ports : ∀ (n : ℕ),
+  Disjoint (Poincare4D.FiniteKinkPlumbing.outerOpen n) (Set.range Poincare4D.FiniteKinkPorts.outsidePort)
+  Poincare4D.FiniteKinkPlumbing.outsideBase_zero : Poincare4D.FiniteKinkPorts.outsideBase 0 = Metric.closedBall 0 4
+  Poincare4D.FiniteKinkPlumbing.outsideInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → Poincare4D.FiniteKinkPorts.Outside n → Poincare4D.FiniteKinkPlumbing.Space sign
+  Poincare4D.FiniteKinkPlumbing.port_coherence : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (a : Poincare4D.FiniteKinkPorts.Trace n),
+  Poincare4D.FiniteKinkPlumbing.localInclusion sign a.fst.1
+      (Poincare4D.GlobalSelfPlumbing.localPorts (sign a.fst.1) (a.fst.2, a.snd)) =
+    Poincare4D.FiniteKinkPlumbing.outsideInclusion sign (Poincare4D.FiniteKinkPorts.outsidePort a)
+  Poincare4D.FiniteKinkPlumbing.preimage_image_localsInclusion : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (S : Set (Poincare4D.FiniteKinkPlumbing.LocalPatches sign)),
+  DifferentialGeometry.Topology.adjunctionMk (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkPorts.outsidePort ⁻¹'
+      Poincare4D.FiniteKinkPlumbing.localsInclusion sign '' S =
+    Sum.inl '' S ∪
+      Sum.inr '' Poincare4D.FiniteKinkPorts.outsidePort '' Poincare4D.FiniteKinkPlumbing.localPorts sign ⁻¹' S
+  Poincare4D.FiniteKinkPlumbing.preimage_image_outerOpenMap : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (S : Set ↑(Poincare4D.FiniteKinkPlumbing.outerOpen n)),
+  DifferentialGeometry.Topology.adjunctionMk (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkPorts.outsidePort ⁻¹'
+      Poincare4D.FiniteKinkPlumbing.outerOpenMap sign '' S =
+    Sum.inr '' Subtype.val '' S
+  Poincare4D.FiniteKinkPlumbing.preimage_image_outsideInclusion : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (S : Set (Poincare4D.FiniteKinkPorts.Outside n)),
+  DifferentialGeometry.Topology.adjunctionMk (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkPorts.outsidePort ⁻¹'
+      Poincare4D.FiniteKinkPlumbing.outsideInclusion sign '' S =
+    Sum.inr '' S ∪
+      Sum.inl '' Poincare4D.FiniteKinkPlumbing.localPorts sign '' Poincare4D.FiniteKinkPorts.outsidePort ⁻¹' S
+  Poincare4D.FiniteKinkPlumbing.preimage_image_trace : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (S : Set (Poincare4D.FiniteKinkPorts.Trace n)),
+  DifferentialGeometry.Topology.adjunctionMk (Poincare4D.FiniteKinkPlumbing.localPorts sign)
+        Poincare4D.FiniteKinkPorts.outsidePort ⁻¹'
+      Poincare4D.FiniteKinkPlumbing.localsInclusion sign '' Poincare4D.FiniteKinkPlumbing.localPorts sign '' S =
+    Sum.inl '' Poincare4D.FiniteKinkPlumbing.localPorts sign '' S ∪
+      Sum.inr '' Poincare4D.FiniteKinkPorts.outsidePort '' S
+  Poincare4D.FiniteKinkPlumbing.range_outerMark_subset_outerOpenMap : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Set.range (Poincare4D.FiniteKinkPlumbing.outerMark sign) ⊆ Set.range (Poincare4D.FiniteKinkPlumbing.outerOpenMap sign)
+  Poincare4D.FiniteKinkPlumbing.surjective_outsideInclusion_zero : ∀ (sign : Fin 0 → Bool),
+  Function.Surjective (Poincare4D.FiniteKinkPlumbing.outsideInclusion sign)
+  Poincare4D.FiniteKinkPlumbing.zeroHomeomorph : (sign : Fin 0 → Bool) →
+  Poincare4D.FiniteKinkPlumbing.Space sign ≃ₜ
+    ↑(Metric.closedBall 0 4) × ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+  Poincare4D.FiniteKinkPlumbing.zeroOutsideHomeomorph : Poincare4D.FiniteKinkPorts.Outside 0 ≃ₜ
+  ↑(Metric.closedBall 0 4) × ↑(Metric.closedBall 0 Poincare4D.GlobalSelfPlumbing.normalRadius)
+=== Poincare4D.FiniteKinkPorts. (38) ===
+  Poincare4D.FiniteKinkPorts.Base : ℕ → Set Poincare4D.GlobalSelfPlumbing.Plane
+  Poincare4D.FiniteKinkPorts.Label : ℕ → Type
+  Poincare4D.FiniteKinkPorts.OuterTorus : ℕ → Type
+  Poincare4D.FiniteKinkPorts.Outside : ℕ → Type
+  Poincare4D.FiniteKinkPorts.Trace : ℕ → Type
+  Poincare4D.FiniteKinkPorts.bandRadius : ℕ → ℝ
+  Poincare4D.FiniteKinkPorts.bandRadius.eq_1 : ∀ (n : ℕ),
+  Poincare4D.FiniteKinkPorts.bandRadius n = Poincare4D.FiniteKinkPorts.outerRadius n - 1
+  Poincare4D.FiniteKinkPorts.center : {n : ℕ} → Poincare4D.FiniteKinkPorts.Label n → Poincare4D.GlobalSelfPlumbing.Plane
+  Poincare4D.FiniteKinkPorts.center.eq_1 : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Label n),
+  Poincare4D.FiniteKinkPorts.center a = ↑(Poincare4D.FiniteKinkPorts.centerReal a)
+  Poincare4D.FiniteKinkPorts.centerReal : {n : ℕ} → Poincare4D.FiniteKinkPorts.Label n → ℝ
+  Poincare4D.FiniteKinkPorts.centerReal.eq_1 : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Label n),
+  Poincare4D.FiniteKinkPorts.centerReal a = 4 * ↑↑a.1 + if a.2 = true then -1 else 1
+  Poincare4D.FiniteKinkPorts.center_separation : ∀ {n : ℕ} (a b : Poincare4D.FiniteKinkPorts.Label n),
+  a ≠ b → 2 ≤ dist (Poincare4D.FiniteKinkPorts.center a) (Poincare4D.FiniteKinkPorts.center b)
+  Poincare4D.FiniteKinkPorts.continuous_outerMark : ∀ (n : ℕ), Continuous Poincare4D.FiniteKinkPorts.outerMark
+  Poincare4D.FiniteKinkPorts.continuous_outsidePort : ∀ (n : ℕ), Continuous Poincare4D.FiniteKinkPorts.outsidePort
+  Poincare4D.FiniteKinkPorts.disjoint_outerMark_ports : ∀ (n : ℕ),
+  Disjoint (Set.range Poincare4D.FiniteKinkPorts.outerMark) (Set.range Poincare4D.FiniteKinkPorts.outsidePort)
+  Poincare4D.FiniteKinkPorts.disjoint_ports : ∀ (n : ℕ),
+  Pairwise fun a b =>
+    Disjoint (Set.range (Poincare4D.FiniteKinkPorts.port a)) (Set.range (Poincare4D.FiniteKinkPorts.port b))
+  Poincare4D.FiniteKinkPorts.disjoint_ports_retainedBand : ∀ (n : ℕ),
+  Disjoint (Set.range Poincare4D.FiniteKinkPorts.outsidePort) (Poincare4D.FiniteKinkPorts.retainedBand n)
+  Poincare4D.FiniteKinkPorts.injective_outsidePort : ∀ (n : ℕ),
+  Function.Injective Poincare4D.FiniteKinkPorts.outsidePort
+  Poincare4D.FiniteKinkPorts.instCompactSpaceBase : ∀ (n : ℕ), CompactSpace ↑(Poincare4D.FiniteKinkPorts.Base n)
+  Poincare4D.FiniteKinkPorts.isClosedEmbedding_outerMark : ∀ (n : ℕ),
+  Topology.IsClosedEmbedding Poincare4D.FiniteKinkPorts.outerMark
+  Poincare4D.FiniteKinkPorts.isClosedEmbedding_outsidePort : ∀ (n : ℕ),
+  Topology.IsClosedEmbedding Poincare4D.FiniteKinkPorts.outsidePort
+  Poincare4D.FiniteKinkPorts.isClosedEmbedding_port : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Label n),
+  Topology.IsClosedEmbedding (Poincare4D.FiniteKinkPorts.port a)
+  Poincare4D.FiniteKinkPorts.isCompact_outsideBase : ∀ (n : ℕ), IsCompact (Poincare4D.FiniteKinkPorts.outsideBase n)
+  Poincare4D.FiniteKinkPorts.norm_center_le : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Label n),
+  ‖Poincare4D.FiniteKinkPorts.center a‖ ≤ 4 * ↑n + 1
+  Poincare4D.FiniteKinkPorts.outerMark : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.OuterTorus n → Poincare4D.FiniteKinkPorts.Outside n
+  Poincare4D.FiniteKinkPorts.outerMark.eq_1 : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.OuterTorus n),
+  Poincare4D.FiniteKinkPorts.outerMark a = (⟨↑a.1, ⋯⟩, a.2)
+  Poincare4D.FiniteKinkPorts.outerMark_mem_retainedBand : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.OuterTorus n),
+  Poincare4D.FiniteKinkPorts.outerMark a ∈ Poincare4D.FiniteKinkPorts.retainedBand n
+  Poincare4D.FiniteKinkPorts.outerRadius : ℕ → ℝ
+  Poincare4D.FiniteKinkPorts.outerRadius.eq_1 : ∀ (n : ℕ), Poincare4D.FiniteKinkPorts.outerRadius n = 4 * (↑n + 1)
+  Poincare4D.FiniteKinkPorts.outerRadius_pos : ∀ (n : ℕ), 0 < Poincare4D.FiniteKinkPorts.outerRadius n
+  Poincare4D.FiniteKinkPorts.outer_band_mem_base : ∀ {n : ℕ} {z : Poincare4D.GlobalSelfPlumbing.Plane},
+  ‖z‖ ≤ Poincare4D.FiniteKinkPorts.outerRadius n →
+    Poincare4D.FiniteKinkPorts.bandRadius n ≤ ‖z‖ → z ∈ Poincare4D.FiniteKinkPorts.outsideBase n
+  Poincare4D.FiniteKinkPorts.outsideBase : ℕ → Set Poincare4D.GlobalSelfPlumbing.Plane
+  Poincare4D.FiniteKinkPorts.outsideBase.eq_1 : ∀ (n : ℕ),
+  Poincare4D.FiniteKinkPorts.outsideBase n =
+    Metric.closedBall 0 (Poincare4D.FiniteKinkPorts.outerRadius n) \
+      ⋃ a, Metric.ball (Poincare4D.FiniteKinkPorts.center a) Poincare4D.GlobalSelfPlumbing.portRadius
+  Poincare4D.FiniteKinkPorts.outsidePort : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.Trace n → Poincare4D.FiniteKinkPorts.Outside n
+  Poincare4D.FiniteKinkPorts.port : {n : ℕ} →
+  Poincare4D.FiniteKinkPorts.Label n → Poincare4D.GlobalSelfPlumbing.Torus → Poincare4D.FiniteKinkPorts.Outside n
+  Poincare4D.FiniteKinkPorts.port_base_dist_ge : ∀ {n : ℕ} (a b : Poincare4D.FiniteKinkPorts.Label n)
+  (z : ↑(Metric.sphere 0 Poincare4D.GlobalSelfPlumbing.portRadius)),
+  Poincare4D.GlobalSelfPlumbing.portRadius ≤
+    dist (Poincare4D.FiniteKinkPorts.center a + ↑z) (Poincare4D.FiniteKinkPorts.center b)
+  Poincare4D.FiniteKinkPorts.port_base_norm_le : ∀ {n : ℕ} (a : Poincare4D.FiniteKinkPorts.Label n)
+  (z : ↑(Metric.sphere 0 Poincare4D.GlobalSelfPlumbing.portRadius)),
+  ‖Poincare4D.FiniteKinkPorts.center a + ↑z‖ ≤ 4 * ↑n + 5 / 4
+  Poincare4D.FiniteKinkPorts.retainedBand : (n : ℕ) → Set (Poincare4D.FiniteKinkPorts.Outside n)
+def Poincare4D.CoreFramedTubeBridge.explicitAttachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) →
+      (k : Fin n) →
+        C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkPlumbing.Space parentSign) :=
+fun {n} parentSign count k =>
+  (Poincare4D.ExplicitFiniteGeneratorTubes.tube parentSign k).comp
+    ↑(Poincare4D.FiniteOuterCoordinates.torusCoordinates (count k)
+        (Poincare4D.ExplicitFiniteGeneratorTubes.radius parentSign k) ⋯)
+def Poincare4D.FiniteKinkPlumbing.outerOpenMap : {n : ℕ} →
+  (sign : Fin n → Bool) → ↑(Poincare4D.FiniteKinkPlumbing.outerOpen n) → Poincare4D.FiniteKinkPlumbing.Space sign :=
+fun {n} sign => Poincare4D.FiniteKinkPlumbing.outsideInclusion sign ∘ Subtype.val
+def Poincare4D.FiniteKinkPlumbing.outerOpen : (n : ℕ) → Set (Poincare4D.FiniteKinkPorts.Outside n) :=
+fun n => {q | Poincare4D.FiniteKinkPorts.bandRadius n < ‖↑q.1‖}
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar2.lean:167:19: error: Application type mismatch: The argument
+  v
+has type
+  Fin (Nat.casesOn Nat.zero (?m.82 Nat.zero) (?m.83 Nat.zero))
+but is expected to have type
+  Fin (Nat.casesOn Nat.zero (?m.84 Nat.zero) (?m.85 Nat.zero))
+in the application
+  ?m.86 Nat.zero v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar2.lean:174:21: error: Application type mismatch: The argument
+  v
+has type
+  Fin (Nat.casesOn x✝¹.succ (?m.82 x✝¹.succ) (?m.83 x✝¹.succ))
+but is expected to have type
+  Fin (Nat.casesOn x✝¹.succ (?m.84 x✝¹.succ) (?m.85 x✝¹.succ))
+in the application
+  ?m.86 x✝¹.succ v
+
+exit=1 killed=None peak_rss_kb=4877888 secs=334 run=009-TestCanonCollar2

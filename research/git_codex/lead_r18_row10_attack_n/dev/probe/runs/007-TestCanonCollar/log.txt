@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar.lean:16:51: error(lean.invalidField): Invalid field `containsSubstr`: The environment does not contain `String.containsSubstr`, so it is not possible to project the field `containsSubstr` from an expression
+  n.toString
+of type `String`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/lead_r18_row10_attack_n/dev/probe/TestCanonCollar.lean:72:40: error: don't know how to synthesize placeholder
+context:
+Q : LevelTree
+R : ℝ := ⋯
+hR : 0 < R := ⋯
+CF : ClosedFrame (frameOnCorrectedStage Q (R / 2) ⋯ ⋯) := ⋯
+hR2 : 0 < R / 2
+hnr : 0 < normalRadius
+r : ℝ := ⋯
+hr_pos : 0 < r
+hr_lt : r < R
+hr_gt : R / 2 / 2 ≤ r
+z : ↑(ClosedCollar Q CF.closedCut) := ⋯
+hgood :
+  FiniteChildOuterCollar.collarOutside (Q.kinkCount 0 (rootVertex Q))
+      ({
+          toFun := fun z =>
+            ((FiniteCorrectedOuterMark.markingTwist (Q.sign 0 (rootVertex Q)))
+                (Poincare4D.R10F.Corrected.Model.coords✝ ⋯ z).1,
+              (Poincare4D.R10F.Corrected.Model.coords✝ ⋯ z).2),
+          continuous_toFun := ⋯ }
+        z) ∈
+    FiniteKinkBoundary.outsideGood
+x✝ : ↑(closedBall 0 (outerRadius (rootKinks Q))) × ↑(closedBall 0 normalRadius)
+⊢ FiniteKinkPorts.OuterTorus (Q.kinkCount 0 (rootVertex Q))
+
+exit=1 killed=None peak_rss_kb=4852128 secs=152 run=007-TestCanonCollar
