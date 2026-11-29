@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/ProbeLift.lean:36:65: error: don't know how to synthesize placeholder for argument `hp`
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+x : ↑A := ⋯
+⊢ ∀ (x : { x // x ∈ ⇑e '' A }), (⇑e.symm ∘ Subtype.val) x ∈ A
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/ProbeLift.lean:33:2: error: don't know how to synthesize placeholder
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+x : ↑A := ⟨e.symm ↑y, ⋯⟩
+⊢ γ.Homotopic (Path.refl y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/ProbeLift.lean:32:46: error: don't know how to synthesize placeholder
+context:
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+A : Set X
+hA : SimplyConnectedSet A
+y : ↑(⇑e '' A)
+γ : Path y y
+⊢ γ.Homotopic (Path.refl y)
+
+exit=1 killed=None peak_rss_kb=4990800 secs=193 run=015-ProbeLift

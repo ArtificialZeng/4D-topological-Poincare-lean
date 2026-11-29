@@ -1,0 +1,164 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:88:40: error: unsolved goals
+j : Fin (MS.Bcount 1)
+⊢ ↑(1 / 2) * psi.symm (loopC 1) = ↑(modelRoot 1).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:99:23: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.313 = ?m.313
+with the goal
+  ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        ⟨↑t / 2, ⋯⟩) =
+    ↑((mBd 1 (mBpair 1 j).k) ((mBpair 1 j).dArc t))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.313.2 = ?m.313.2 → ?m.313 = ?m.313
+
+j : Fin (MS.Bcount 1)
+t : ↑I
+⊢ ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        ⟨↑t / 2, ⋯⟩) =
+    ↑((mBd 1 (mBpair 1 j).k) ((mBpair 1 j).dArc t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:115:23: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.325 = ?m.325
+with the goal
+  ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        ⟨(↑t + 1) / 2, ⋯⟩) =
+    ↑((mBa 1 (mBpair 1 j).j) ((mBpair 1 j).aArc t))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.325.2 = ?m.325.2 → ?m.325 = ?m.325
+
+j : Fin (MS.Bcount 1)
+t : ↑I
+⊢ ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        ⟨(↑t + 1) / 2, ⋯⟩) =
+    ↑((mBa 1 (mBpair 1 j).j) ((mBpair 1 j).aArc t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:133:23: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.337 = ?m.337
+with the goal
+  ↑(((homeoC (lvl (mBHeight 1))).comp modelShadow) (0, t)) = ↑((MS.BtargetRoot 1 j) (modelRoot t))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.337.2 = ?m.337.2 → ?m.337 = ?m.337
+
+j : Fin (MS.Bcount 1)
+t : ↑I
+⊢ ↑(((homeoC (lvl (mBHeight 1))).comp modelShadow) (0, t)) = ↑((MS.BtargetRoot 1 j) (modelRoot t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:137:23: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.349 = ?m.349
+with the goal
+  ↑(((homeoC (lvl (mBHeight 1))).comp modelShadow) (1, t)) =
+    ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        t)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.349.2 = ?m.349.2 → ?m.349 = ?m.349
+
+j : Fin (MS.Bcount 1)
+t : ↑I
+⊢ ↑(((homeoC (lvl (mBHeight 1))).comp modelShadow) (1, t)) =
+    ↑(((homeoC (lvl (mBHeight 1))).comp
+          { toFun := fun t => toModelFour0 (↑modelRef (psi.symm (loopC t), 0)), continuous_toFun := ⋯ })
+        t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:155:74: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  x
+in the target expression
+  mu ({ re := (↑(modelShadow (s, t))).1 0, im := (↑(modelShadow (s, t))).1 1 } - c0) = (1 + ↑(s, t).1) / 2
+
+j : Fin (MS.Bcount 1)
+s t : ↑I
+hs : 0 < ↑s
+x✝ : Fin (MS.Bcount 1)
+x : ModelFour
+hx : x ∈ modelTowerCarrier
+heq : (lvl (mBHeight 1)) x = ((homeoC (lvl (mBHeight 1))).comp modelShadow) (s, t)
+hmu : mu ({ re := (↑(modelShadow (s, t))).1 0, im := (↑(modelShadow (s, t))).1 1 } - c0) = (1 + ↑(s, t).1) / 2
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:181:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:196:41: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:229:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:244:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:273:29: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.2503 = ?m.2503
+with the goal
+  ↑⟨(mXHeight 1, modelShadow (0, t)), ⋯⟩ = ↑⟨(mXHeight 1, modelTargetRoot (modelRoot t)), ⋯⟩
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.2503.2 = ?m.2503.2 → ?m.2503 = ?m.2503
+
+i : ℕ
+j : Fin (MS.Bcount i)
+x✝ : Fin (MS.Bcount 1)
+t : ↑I
+⊢ ↑⟨(mXHeight 1, modelShadow (0, t)), ⋯⟩ = ↑⟨(mXHeight 1, modelTargetRoot (modelRoot t)), ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:285:29: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.2574 = ?m.2574
+with the goal
+  ↑⟨(mXHeight 0, modelShadow (0, t)), ⋯⟩ = ↑⟨(mXHeight 0, modelTargetRoot (modelRoot t)), ⋯⟩
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.2574.2 = ?m.2574.2 → ?m.2574 = ?m.2574
+
+i : ℕ
+j : Fin (MS.Bcount (i + 1))
+x✝ : Fin (MS.Bcount (0 + 1))
+t : ↑I
+⊢ ↑⟨(mXHeight 0, modelShadow (0, t)), ⋯⟩ = ↑⟨(mXHeight 0, modelTargetRoot (modelRoot t)), ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:345:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (MS.X3 (0 + 1))) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (MS.X3 (0 + 1))
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:348:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:361:21: error: typeclass instance problem is stuck
+  Membership (↑(MS.M2 i)) (?m.196 x t)
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `Membership` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe910.lean:388:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (exchEquiv i).symm ((exchEquiv i) ?x)
+in the target expression
+  v α = v ((exchEquiv i).symm ((exchEquiv i) α))
+
+i : ℕ
+v : Fin (bActiveModelSceneR5F.X3 i) → ℤ
+α : bActiveModelSceneR5F.AIndex i
+⊢ v α = v ((exchEquiv i).symm ((exchEquiv i) α))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    α
+  has type
+    bActiveModelSceneR5F.AIndex i
+  but is expected to have type
+    Fin (bActiveModelSceneR5F.X3 i)
+  in the application
+    v α
+'Poincare4D.H3Y.activePackageR5F_inhabited' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.bActiveModelPackageR5F' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.bActiveModel_is_active' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.bActiveModel_obstruction_free' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5155104 secs=123 run=017-Probe910

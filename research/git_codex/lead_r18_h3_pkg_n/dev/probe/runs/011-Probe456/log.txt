@@ -1,0 +1,247 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:61:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:80:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:132:35: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:154:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:187:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:228:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:232:73: error: linarith failed to find a contradiction
+case «0».h1
+hcomp : IsCompact univ
+s1 s2 : ↑Sphere2
+h : modelM2Sphere s1 = modelM2Sphere s2
+hv : (↑(modelM2Sphere s1)).1 = (↑(modelM2Sphere s2)).1
+this : 10 + (↑s1).ofLp 0 = 10 + (↑s2).ofLp 0
+a✝ : (↑s1).ofLp ((fun i => i) ⟨0, ⋯⟩) < (↑s2).ofLp ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:295:44: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'Poincare4D.H3Y.Model.step_B' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.step_x2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.step_x3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.modelM2_negligible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:463:80: error: Application type mismatch: The argument
+  Mathlib.Meta.NormNum.isRat_lt_true
+    (Mathlib.Meta.NormNum.isRat_div
+      (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.IsInt.to_isRat
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)))
+            (Eq.refl (Int.negOfNat 3))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)))))
+        (Eq.refl ((Int.negOfNat 3).mul (Int.ofNat 1))) (Eq.refl 8)))
+    (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+      (Mathlib.Meta.NormNum.IsInt.to_isRat
+        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Eq.refl (Int.negOfNat 1))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16))))
+            (Eq.refl (Nat.mul 5 1)) (Eq.refl 16))))
+      (Eq.refl ((Int.negOfNat 1).mul (Int.ofNat 5))) (Eq.refl 16))
+    (Eq.refl true)
+has type
+  -3 / 8 < -1 * (5 / 16)
+but is expected to have type
+  -(3 / 8) < ?m.753
+in the application
+  convex_gt hu0 u.property.left
+    (Mathlib.Tactic.Ring.of_eq
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑u) rfl
+            (Eq.mpr
+              (id (congrArg (fun _a => ↑u ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑u ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+              (Eq.refl (↑u ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑u) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑u ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.atom_pf (↑u) rfl
+          (Eq.mpr (id (congrArg (fun _a => ↑u ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑u ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+            (Eq.refl (↑u ^ Nat.rawCast 1 * Nat.rawCast 1))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+            (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (↑u) (Nat.rawCast 1)
+              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                  (Eq.refl (Int.ofNat 0)))))
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)))
+    (abs_lt.mp hq.right.right.right).left
+    (Mathlib.Meta.NormNum.isRat_lt_true
+      (Mathlib.Meta.NormNum.isRat_div
+        (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsInt.to_isRat
+            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)))
+              (Eq.refl (Int.negOfNat 3))))
+          (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)))))
+          (Eq.refl ((Int.negOfNat 3).mul (Int.ofNat 1))) (Eq.refl 8)))
+      (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.IsInt.to_isRat
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Eq.refl (Int.negOfNat 1))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16))))
+              (Eq.refl (Nat.mul 5 1)) (Eq.refl 16))))
+        (Eq.refl ((Int.negOfNat 1).mul (Int.ofNat 5))) (Eq.refl 16))
+      (Eq.refl true))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:545:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:549:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:549:84: error: Invalid `⟨...⟩` notation: The expected type `Real.lt✝ q.2 hi` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:549:88: error: linarith failed to find a contradiction
+lo hi : ℝ
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 3 / 8 ∧ lo < q.2 ∧ q.2 < hi
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:554:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:554:105: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : 0 < q.1 ∧ q.1 < 3 / 8 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:554:131: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : 0 < q.1 ∧ q.1 < 3 / 8 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:557:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:557:105: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : 0 < q.1 ∧ q.1 < 3 / 8 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:557:131: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : 0 < q.1 ∧ q.1 < 3 / 8 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:560:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:560:105: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:560:131: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:563:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:563:105: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:563:131: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:705:36: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:722:41: error: Application type mismatch: The argument
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+in the application
+  And.intro h.right.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:750:49: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:767:49: error: Application type mismatch: The argument
+  h.left
+has type
+  -3 / 8 < q.1
+but is expected to have type
+  -(3 / 8) < q.1
+in the application
+  And.intro h.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:790:36: error: Application type mismatch: The argument
+  h.right.left
+has type
+  -3 / 8 < q.2
+but is expected to have type
+  -(3 / 8) < q.2
+in the application
+  And.intro h.right.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:807:76: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/Probe456.lean:818:21: error: No goals to be solved
+'Poincare4D.H3Y.Model.Wfinal_simplyConnected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1 killed=None peak_rss_kb=5055984 secs=419 run=011-Probe456

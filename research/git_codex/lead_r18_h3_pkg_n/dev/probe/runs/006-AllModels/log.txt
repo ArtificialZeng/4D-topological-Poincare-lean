@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:26:4: error: linarith failed to find a contradiction
+case neg
+a b x y c : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+hx : x < c
+hy : y < c
+ha0 : ¬a = 0
+a✝ : c ≤ a * x + b * y
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:82:43: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:120:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:131:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:137:76: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:142:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:145:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:146:34: error: unsolved goals
+case fst
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+Hval : ↑I × ↑S → Standard × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1) else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1)
+hHval_mem : ∀ (sp : ↑I × ↑S), Hval sp ∈ ModelFourSet
+Hfun : ↑I × ↑S → ModelFour := fun sp => ⟨Hval sp, ⋯⟩
+hmem : ∀ (sp : ↑I × ↑S), Hfun sp ∈ S
+hc1 : Continuous fun sp => ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+hc2 : Continuous fun sp => ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1)
+sp : ↑I × ↑S
+hsp : (Subtype.val ∘ Prod.fst) sp = 1 / 2
+hsp' : ↑sp.1 = 1 / 2
+⊢ (↑↑sp.2).1 = 1 • (↑↑sp.2).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:165:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:167:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:244:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-
+exit=-15 killed=TIME peak_rss_kb=4506528 secs=901 run=006-AllModels

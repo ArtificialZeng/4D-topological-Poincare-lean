@@ -1,0 +1,1619 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:71:43: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:109:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:120:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:126:76: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:130:65: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:132:63: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:133:34: error: unsolved goals
+case fst
+S : Set ModelFour
+hSub : S ⊆ Mtop
+hTop : topBase ∈ S
+hLift : ∀ (p : ModelFour) (hp : p ∈ S) (s : ↑I), 0 < ↑s → ⟨((↑p).1, (1 - ↑s) * (↑p).2 + ↑s), ⋯⟩ ∈ S
+hSlide : ∀ (x : Standard), ⟨(x, 1), ⋯⟩ ∈ S
+Hval : ↑I × ↑S → Standard × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1) else ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1)
+hHval_mem : ∀ (sp : ↑I × ↑S), Hval sp ∈ ModelFourSet
+Hfun : ↑I × ↑S → ModelFour := fun sp => ⟨Hval sp, ⋯⟩
+hmem : ∀ (sp : ↑I × ↑S), Hfun sp ∈ S
+hc1 : Continuous fun sp => ((↑↑sp.2).1, (1 - 2 * ↑sp.1) * (↑↑sp.2).2 + 2 * ↑sp.1)
+hc2 : Continuous fun sp => ((2 - 2 * ↑sp.1) • (↑↑sp.2).1, 1)
+sp : ↑I × ↑S
+hsp : (Subtype.val ∘ Prod.fst) sp = 1 / 2
+hsp' : ↑sp.1 = 1 / 2
+⊢ (↑↑sp.2).1 = 1 • (↑↑sp.2).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:152:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:154:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:231:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:236:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:240:105: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:248:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:288:93: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:290:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:235:37: warning: Unused tactic linter: `change 0 ≤ _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:235:83: warning: Unused tactic linter: `change _ ≤ 1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Poincare4D.H3Y.Model.Mtop_simplyConnected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.Wtop_simplyConnected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.simplyConnected_liftOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.addLift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:366:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:392:87: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:403:19: error: linarith failed to find a contradiction
+case pos
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+hs2 : s ^ 2 = 1
+hbase : (0, s * (3 / 2)) ∈ halfAnnulus s R
+hrho_pos : ∀ p ∈ halfAnnulus s R, 0 < max |p.1| |p.2|
+step1 : ℝ → ℝ × ℝ → ℝ × ℝ :=
+  fun u p =>
+    let ρ := max |p.1| |p.2|;
+    let α := 1 - u + u * (3 / (2 * ρ));
+    (α * p.1, α * p.2)
+step2 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => (p.1, (1 - u) * p.2 + u * (s * (3 / 2)))
+step3 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => ((1 - u) * p.1, s * (3 / 2))
+Hfun : ↑I × ↑(halfAnnulus s R) → ℝ × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then step1 (2 * ↑sp.1) ↑sp.2
+    else
+      if ↑sp.1 ≤ 3 / 4 then step2 (4 * ↑sp.1 - 2) (step1 1 ↑sp.2) else step3 (4 * ↑sp.1 - 3) (step2 1 (step1 1 ↑sp.2))
+u : ℝ
+hu0 : 0 ≤ u
+hu1 : u ≤ 1
+p : ℝ × ℝ
+hp : p ∈ halfAnnulus s R
+ρ : ℝ := max |p.1| |p.2|
+hρ : 0 < ρ
+α : ℝ := 1 - u + u * (3 / (2 * ρ))
+hρlt : ρ < 2
+hαpos : 0 < α
+hαρ : α * ρ = (1 - u) * ρ + u * (3 / 2)
+hαρ_lt : α * ρ < 2
+hle : ρ ≤ 3 / 2
+hα1 : 1 ≤ α
+this : (α * p.1) ^ 2 + (α * p.2) ^ 2 = α ^ 2 * (p.1 ^ 2 + p.2 ^ 2)
+a✝ : α ^ 2 * (p.1 ^ 2 + p.2 ^ 2) ≤ R ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:404:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:441:36: error: Type mismatch
+  abs_of_pos hpos
+has type
+  |(1 - u) * q.2 + u * (1 * (3 / 2))| = (1 - u) * q.2 + u * (1 * (3 / 2))
+but is expected to have type
+  |(1 - u) * q.2 + u * (3 / 2)| = 1 * ((1 - u) * q.2 + u * (3 / 2))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:442:61: error: linarith failed to find a contradiction
+R : ℝ
+hR0 : 0 < R
+hR1 : R ≤ 1
+step1 : ℝ → ℝ × ℝ → ℝ × ℝ :=
+  fun u p =>
+    let ρ := max |p.1| |p.2|;
+    let α := 1 - u + u * (3 / (2 * ρ));
+    (α * p.1, α * p.2)
+hs2 : (-1) ^ 2 = 1
+hbase : (0, -1 * (3 / 2)) ∈ halfAnnulus (-1) R
+hrho_pos : ∀ p ∈ halfAnnulus (-1) R, 0 < max |p.1| |p.2|
+step2 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => (p.1, (1 - u) * p.2 + u * (-1 * (3 / 2)))
+step3 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => ((1 - u) * p.1, -1 * (3 / 2))
+Hfun : ↑I × ↑(halfAnnulus (-1) R) → ℝ × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then step1 (2 * ↑sp.1) ↑sp.2
+    else
+      if ↑sp.1 ≤ 3 / 4 then step2 (4 * ↑sp.1 - 2) (step1 1 ↑sp.2) else step3 (4 * ↑sp.1 - 3) (step2 1 (step1 1 ↑sp.2))
+hstep1_mem : ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ p ∈ halfAnnulus (-1) R, step1 u p ∈ halfAnnulus (-1) R
+hstep1_one : ∀ p ∈ halfAnnulus (-1) R, max |(step1 1 p).1| |(step1 1 p).2| = 3 / 2
+sp : ↑I × ↑(halfAnnulus (-1) R)
+h1 : ¬↑sp.1 ≤ 1 / 2
+h2 : ↑sp.1 ≤ 3 / 4
+q : ℝ × ℝ := step1 1 ↑sp.2
+hq : q ∈ halfAnnulus (-1) R
+hm : max |q.1| |q.2| = 3 / 2
+u : ℝ := 4 * ↑sp.1 - 2
+hu0 : 0 ≤ u
+hu1 : u ≤ 1
+hq1 : |q.1| ≤ 3 / 2
+hq2 : |q.2| ≤ 3 / 2
+hsy_pos : 0 < -1 * q.2
+hsy_le : -1 * q.2 ≤ 3 / 2
+hsy_new : -1 * ((1 - u) * q.2 + u * (-1 * (3 / 2))) = (1 - u) * (-1 * q.2) + u * (3 / 2)
+hpos : 0 < -((1 - u) * q.2 + u * (-1 * (3 / 2)))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:449:64: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s ^ 2
+in the target expression
+  (1 - 1 + 1 * (3 / (2 * max |(↑sp.2).1| |(↑sp.2).2|))) ^ 2 * (↑sp.2).2 ^ 2 = (s * q.2) ^ 2
+
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+hs2 : s ^ 2 = 1
+hbase : (0, s * (3 / 2)) ∈ halfAnnulus s R
+hrho_pos : ∀ p ∈ halfAnnulus s R, 0 < max |p.1| |p.2|
+step1 : ℝ → ℝ × ℝ → ℝ × ℝ :=
+  fun u p =>
+    let ρ := max |p.1| |p.2|;
+    let α := 1 - u + u * (3 / (2 * ρ));
+    (α * p.1, α * p.2)
+step2 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => (p.1, (1 - u) * p.2 + u * (s * (3 / 2)))
+step3 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => ((1 - u) * p.1, s * (3 / 2))
+Hfun : ↑I × ↑(halfAnnulus s R) → ℝ × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then step1 (2 * ↑sp.1) ↑sp.2
+    else
+      if ↑sp.1 ≤ 3 / 4 then step2 (4 * ↑sp.1 - 2) (step1 1 ↑sp.2) else step3 (4 * ↑sp.1 - 3) (step2 1 (step1 1 ↑sp.2))
+hstep1_mem : ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ p ∈ halfAnnulus s R, step1 u p ∈ halfAnnulus s R
+hstep1_one : ∀ p ∈ halfAnnulus s R, max |(step1 1 p).1| |(step1 1 p).2| = 3 / 2
+sp : ↑I × ↑(halfAnnulus s R)
+h1 : ¬↑sp.1 ≤ 1 / 2
+h2 : ↑sp.1 ≤ 3 / 4
+q : ℝ × ℝ := step1 1 ↑sp.2
+hq : q ∈ halfAnnulus s R
+hm : max |q.1| |q.2| = 3 / 2
+u : ℝ := 4 * ↑sp.1 - 2
+hu0 : 0 ≤ u
+hu1 : u ≤ 1
+hq1 : |q.1| ≤ 3 / 2
+hq2 : |q.2| ≤ 3 / 2
+hsy_pos : 0 < s * q.2
+hsy_le : s * q.2 ≤ 3 / 2
+hsy_new : s * ((1 - u) * q.2 + u * (s * (3 / 2))) = (1 - u) * (s * q.2) + u * (3 / 2)
+hsq_eq : ((1 - u) * q.2 + u * (s * (3 / 2))) ^ 2 = ((1 - u) * (s * q.2) + u * (3 / 2)) ^ 2
+hle2 : s * q.2 ≤ (1 - u) * (s * q.2) + u * (3 / 2)
+⊢ (1 - 1 + 1 * (3 / (2 * max |(↑sp.2).1| |(↑sp.2).2|))) ^ 2 * (↑sp.2).2 ^ 2 = (s * q.2) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:463:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s ^ 2
+in the target expression
+  R ^ 2 < (1 - u) ^ 2 * (step1 1 ↑sp.2).1 ^ 2 + (s * (3 / 2)) ^ 2
+
+case neg.refine_4
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+hs2 : s ^ 2 = 1
+hbase : (0, s * (3 / 2)) ∈ halfAnnulus s R
+hrho_pos : ∀ p ∈ halfAnnulus s R, 0 < max |p.1| |p.2|
+step1 : ℝ → ℝ × ℝ → ℝ × ℝ :=
+  fun u p =>
+    let ρ := max |p.1| |p.2|;
+    let α := 1 - u + u * (3 / (2 * ρ));
+    (α * p.1, α * p.2)
+step2 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => (p.1, (1 - u) * p.2 + u * (s * (3 / 2)))
+step3 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => ((1 - u) * p.1, s * (3 / 2))
+Hfun : ↑I × ↑(halfAnnulus s R) → ℝ × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then step1 (2 * ↑sp.1) ↑sp.2
+    else
+      if ↑sp.1 ≤ 3 / 4 then step2 (4 * ↑sp.1 - 2) (step1 1 ↑sp.2) else step3 (4 * ↑sp.1 - 3) (step2 1 (step1 1 ↑sp.2))
+hstep1_mem : ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ p ∈ halfAnnulus s R, step1 u p ∈ halfAnnulus s R
+hstep1_one : ∀ p ∈ halfAnnulus s R, max |(step1 1 p).1| |(step1 1 p).2| = 3 / 2
+sp : ↑I × ↑(halfAnnulus s R)
+h1 : ¬↑sp.1 ≤ 1 / 2
+h2 : ¬↑sp.1 ≤ 3 / 4
+hq : step1 1 ↑sp.2 ∈ halfAnnulus s R
+hm : max |(step1 1 ↑sp.2).1| |(step1 1 ↑sp.2).2| = 3 / 2
+u : ℝ := 4 * ↑sp.1 - 3
+hu0 : 0 ≤ u
+hu1 : u ≤ 1
+hq1 : |(step1 1 ↑sp.2).1| ≤ 3 / 2
+⊢ R ^ 2 < (1 - u) ^ 2 * (step1 1 ↑sp.2).1 ^ 2 + (s * (3 / 2)) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:494:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:496:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:497:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:497:69: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:497:26: error: unsolved goals
+case fst
+s R : ℝ
+hs : s = 1 ∨ s = -1
+hR0 : 0 < R
+hR1 : R ≤ 1
+hs2 : s ^ 2 = 1
+hbase : (0, s * (3 / 2)) ∈ halfAnnulus s R
+hrho_pos : ∀ p ∈ halfAnnulus s R, 0 < max |p.1| |p.2|
+step1 : ℝ → ℝ × ℝ → ℝ × ℝ :=
+  fun u p =>
+    let ρ := max |p.1| |p.2|;
+    let α := 1 - u + u * (3 / (2 * ρ));
+    (α * p.1, α * p.2)
+step2 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => (p.1, (1 - u) * p.2 + u * (s * (3 / 2)))
+step3 : ℝ → ℝ × ℝ → ℝ × ℝ := fun u p => ((1 - u) * p.1, s * (3 / 2))
+Hfun : ↑I × ↑(halfAnnulus s R) → ℝ × ℝ :=
+  fun sp =>
+    if ↑sp.1 ≤ 1 / 2 then step1 (2 * ↑sp.1) ↑sp.2
+    else
+      if ↑sp.1 ≤ 3 / 4 then step2 (4 * ↑sp.1 - 2) (step1 1 ↑sp.2) else step3 (4 * ↑sp.1 - 3) (step2 1 (step1 1 ↑sp.2))
+hstep1_mem : ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ p ∈ halfAnnulus s R, step1 u p ∈ halfAnnulus s R
+hstep1_one : ∀ p ∈ halfAnnulus s R, max |(step1 1 p).1| |(step1 1 p).2| = 3 / 2
+hmem : ∀ (sp : ↑I × ↑(halfAnnulus s R)), Hfun sp ∈ halfAnnulus s R
+hcont : Continuous Hfun
+x : ↑(halfAnnulus s R)
+⊢ 1 - (4 - 3) = 0 ∨ (step2 1 (step1 1 ↑x)).1 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:535:102: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:536:6: error: 'change' tactic failed, pattern
+  0 < s * ((1 - u + u * (Rmid / ‖z‖)) * z.im)
+is not definitionally equal to target
+  0 < s * (st1 u z).im
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:542:39: error: linarith failed to find a contradiction
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+sp : ↑I × ↑(complexHalfAnnulus s)
+h1 : ↑sp.1 ≤ 1 / 2
+hn : ‖st1 (2 * ↑sp.1) ↑sp.2‖ = (1 - 2 * ↑sp.1) * ‖↑sp.2‖ + 2 * ↑sp.1 * Rmid
+hi : 0 < s * (st1 (2 * ↑sp.1) ↑sp.2).im
+a✝ : (1 - 2 * ↑sp.1) * ‖↑sp.2‖ + 2 * ↑sp.1 * (3 / 2 * r0) ≤ r0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:543:34: error: linarith failed to find a contradiction
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+sp : ↑I × ↑(complexHalfAnnulus s)
+h1 : ↑sp.1 ≤ 1 / 2
+hn : ‖st1 (2 * ↑sp.1) ↑sp.2‖ = (1 - 2 * ↑sp.1) * ‖↑sp.2‖ + 2 * ↑sp.1 * Rmid
+hi : 0 < s * (st1 (2 * ↑sp.1) ↑sp.2).im
+a✝ : 2 * r0 ≤ (1 - 2 * ↑sp.1) * ‖↑sp.2‖ + 2 * ↑sp.1 * (3 / 2 * r0)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:555:64: error: linarith failed to find a contradiction
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+sp : ↑I × ↑(complexHalfAnnulus s)
+h1 : ¬↑sp.1 ≤ 1 / 2
+w : ℂ := st1 1 ↑sp.2
+hi1 : 0 < s * w.im
+hn1 : ‖w‖ = Rmid
+u : ℝ := 2 * ↑sp.1 - 1
+hu0 : 0 ≤ u
+hu1 : u ≤ 1
+hre_sq : w.re ^ 2 + w.im ^ 2 = Rmid ^ 2
+him_pos : 0 < w.im ^ 2
+a✝ : Rmid ^ 2 - ((1 - u) * w.re) ^ 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:596:72: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s ^ 2
+in the target expression
+  (3 / 2) ^ 2 * r0 ^ 2 - w.re ^ 2 = (s * w.im) ^ 2
+
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+hmem : ∀ (sp : ↑I × ↑(complexHalfAnnulus s)), Hfun sp ∈ complexHalfAnnulus s
+hz : Continuous fun sp => ↑sp.2
+hc1 : Continuous fun sp => st1 (2 * ↑sp.1) ↑sp.2
+hw : Continuous fun sp => st1 1 ↑sp.2
+hc2 : Continuous fun sp => st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+sp : ↑I × ↑(complexHalfAnnulus s)
+hsp hsp' : ↑sp.1 = 1 / 2
+w : ℂ := st1 1 ↑sp.2
+hi1 : 0 < s * w.im
+hn1 : ‖w‖ = Rmid
+hre_sq : w.re ^ 2 + w.im ^ 2 = Rmid ^ 2
+h0 : 1 - (2 * (1 / 2) - 1) = 1
+⊢ (3 / 2) ^ 2 * r0 ^ 2 - w.re ^ 2 = (s * w.im) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:599:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - (2 * (1 / 2) - 1)
+in the target expression
+  (st1 1 ↑sp.2).im = s * √(max 0 (Rmid ^ 2 - ((1 - (1 - 1)) * w.re) ^ 2))
+
+case a
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+hmem : ∀ (sp : ↑I × ↑(complexHalfAnnulus s)), Hfun sp ∈ complexHalfAnnulus s
+hz : Continuous fun sp => ↑sp.2
+hc1 : Continuous fun sp => st1 (2 * ↑sp.1) ↑sp.2
+hw : Continuous fun sp => st1 1 ↑sp.2
+hc2 : Continuous fun sp => st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+sp : ↑I × ↑(complexHalfAnnulus s)
+hsp hsp' : ↑sp.1 = 1 / 2
+w : ℂ := st1 1 ↑sp.2
+hi1 : 0 < s * w.im
+hn1 : ‖w‖ = Rmid
+hre_sq : w.re ^ 2 + w.im ^ 2 = Rmid ^ 2
+h0 : 1 - (2 * (1 / 2) - 1) = 1
+h1 : Rmid ^ 2 - w.re ^ 2 = (s * w.im) ^ 2
+⊢ (st1 1 ↑sp.2).im = s * √(max 0 (Rmid ^ 2 - ((1 - (1 - 1)) * w.re) ^ 2))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:602:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:603:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:603:26: error: unsolved goals
+case a
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+hmem : ∀ (sp : ↑I × ↑(complexHalfAnnulus s)), Hfun sp ∈ complexHalfAnnulus s
+hcont : Continuous Hfun
+x : ↑(complexHalfAnnulus s)
+⊢ 1 - (2 - 1) = 0 ∨ (st1 1 ↑x).re = 0
+
+case a
+s : ℝ
+hs : s = 1 ∨ s = -1
+hs2 : s ^ 2 = 1
+Rmid : ℝ := 3 / 2 * r0
+hRmid : 0 < Rmid
+hbase : { re := 0, im := s * Rmid } ∈ complexHalfAnnulus s
+st1 : ℝ → ℂ → ℂ := fun u z => ↑(1 - u + u * (Rmid / ‖z‖)) * z
+st2 : ℝ → ℂ → ℂ := fun u z => { re := (1 - u) * z.re, im := s * √(max 0 (Rmid ^ 2 - ((1 - u) * z.re) ^ 2)) }
+Hfun : ↑I × ↑(complexHalfAnnulus s) → ℂ :=
+  fun sp => if ↑sp.1 ≤ 1 / 2 then st1 (2 * ↑sp.1) ↑sp.2 else st2 (2 * ↑sp.1 - 1) (st1 1 ↑sp.2)
+hst1_norm :
+  ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → ∀ z ∈ complexHalfAnnulus s, ‖st1 u z‖ = (1 - u) * ‖z‖ + u * Rmid ∧ 0 < s * (st1 u z).im
+hmem : ∀ (sp : ↑I × ↑(complexHalfAnnulus s)), Hfun sp ∈ complexHalfAnnulus s
+hcont : Continuous Hfun
+x : ↑(complexHalfAnnulus s)
+⊢ √(max 0 (Rmid ^ 2 - ((1 - (2 - 1)) * (st1 1 ↑x).re) ^ 2)) = Rmid ∨ s = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:604:62: warning: This simp argument is unused:
+  max_eq_right (sq_nonneg Rmid)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [st2, Real.sqrt_sq hRmid.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:604:93: warning: This simp argument is unused:
+  Real.sqrt_sq hRmid.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [st2, max_eq_right (sq_nonneg Rmid)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:620:7: error: Function expected at
+  continuous_pi fun i => ?m.166
+but this term has type
+  Continuous[?m.162, Pi.topologicalSpace] ?m.164
+
+Note: Expected a function because this term is being applied to the argument
+  x1✝
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:620:33: error: failed to synthesize
+  Fintype ?m.160
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:620:30: error: unsolved goals
+S : Set ModelFour
+p q0 q1 : ℝ × ℝ
+t : ℝ
+hm : ∀ (u : ↑I), (mk4 p ((1 - ↑u) • q0 + ↑u • q1), t) ∈ ModelFourSet
+hS : ∀ (u : ↑I), ⟨(mk4 p ((1 - ↑u) • q0 + ↑u • q1), t), ⋯⟩ ∈ S
+x1✝ : ?m.155
+x2✝ : ?m.170 x1✝
+x3✝ : ?m.171 x1✝ x2✝
+x4✝ : ?m.172 x1✝ x2✝ x3✝
+i : ?m.160
+⊢ Continuous[?m.162, ?m.163 i] fun a => ?m.164 a i
+'Poincare4D.H3Y.Model.contractible_halfAnnulus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.contractible_complexHalfAnnulus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:670:42: error: linarith failed to find a contradiction
+x : ℝ × ℝ
+hx : x ∈ Bbox
+y : ℝ × ℝ
+hy : y ∈ Bbox
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+h1 : |x.1| < 3 / 8
+h2 : |y.1| < 3 / 8
+a✝ : a * (3 / 8) + b * (3 / 8) ≤ a * |x.1| + b * |y.1|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:675:42: error: linarith failed to find a contradiction
+x : ℝ × ℝ
+hx : x ∈ Bbox
+y : ℝ × ℝ
+hy : y ∈ Bbox
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+h1 : |x.2| < 3 / 8
+h2 : |y.2| < 3 / 8
+a✝ : a * (3 / 8) + b * (3 / 8) ≤ a * |x.2| + b * |y.2|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:681:44: error: linarith failed to find a contradiction
+a1 b1 a2 b2 : ℝ
+x : ℝ × ℝ
+hx : x ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+y : ℝ × ℝ
+hy : y ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : a * x.1 + b * y.1 ≤ a1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:682:38: error: linarith failed to find a contradiction
+a1 b1 a2 b2 : ℝ
+x : ℝ × ℝ
+hx : x ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+y : ℝ × ℝ
+hy : y ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : b1 ≤ a * x.1 + b * y.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:683:38: error: linarith failed to find a contradiction
+a1 b1 a2 b2 : ℝ
+x : ℝ × ℝ
+hx : x ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+y : ℝ × ℝ
+hy : y ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : a * x.2 + b * y.2 ≤ a2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:684:38: error: linarith failed to find a contradiction
+a1 b1 a2 b2 : ℝ
+x : ℝ × ℝ
+hx : x ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+y : ℝ × ℝ
+hy : y ∈ {q | a1 < q.1 ∧ q.1 < b1 ∧ a2 < q.2 ∧ q.2 < b2}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : b2 ≤ a * x.2 + b * y.2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:694:49: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  True
+but is expected to have type
+  (mk4 p q, t) ∈ ModelFourSet
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:702:19: error: Type mismatch: After simplification, term
+  hu
+ has type
+  mk4 p q ∈ U1
+but is expected to have type
+  (↑x).1 ∈ U1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:706:19: error: Type mismatch: After simplification, term
+  hc
+ has type
+  mk4 p q ∈ clU1
+but is expected to have type
+  (↑x).1 ∈ clU1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:735:46: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:740:46: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:808:20: error: linarith failed to find a contradiction
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+x : ℝ × ℝ
+hx : x ∈ P0
+y : ℝ × ℝ
+hy : y ∈ P0
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.1| + b * |y.1|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:811:20: error: linarith failed to find a contradiction
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+x : ℝ × ℝ
+hx : x ∈ P0
+y : ℝ × ℝ
+hy : y ∈ P0
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.2| + b * |y.2|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:825:69: error: unsolved goals
+case left
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Mtop ∪ liftOpen P0 Bbox = univ
+⊢ |?m.580.1| < 3 / 8
+
+case right
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Mtop ∪ liftOpen P0 Bbox = univ
+⊢ |?m.580.2| < 3 / 8
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:799:81: error: unsolved goals
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Mtop ∪ liftOpen P0 Bbox = univ
+⊢ SimplyConnectedSet (Mtop ∪ liftOpen P0 Bbox)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:853:36: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  True
+but is expected to have type
+  (mk4 p q, t) ∈ ModelFourSet
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:866:21: error: Type mismatch: After simplification, term
+  h
+ has type
+  mk4 p q ∈ U1
+but is expected to have type
+  (↑x).1 ∈ U1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:875:6: error: linarith failed to find a contradiction
+case h1
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c3 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.1
+hcQ : (s * (5 / 16), c3) ∈ Q
+hmidQ : ∀ q ∈ Q, (s * (5 / 16), q.2) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq1_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+u : ↑I
+htp : 0 < t
+hu : mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∈ U1
+hnot : mk4 p q ∉ U1
+hqu : |(1 - ↑u) * q.1 + ↑u * (s * (5 / 16))| < 1 / 4
+hsq : 0 < s * q.1
+this : s * (s * (5 / 16)) = s ^ 2 * (5 / 16)
+a✝ : s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16))) < (1 - ↑u) * (s * q.1) + ↑u * (5 / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:876:85: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c3 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.1
+hcQ : (s * (5 / 16), c3) ∈ Q
+hmidQ : ∀ q ∈ Q, (s * (5 / 16), q.2) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq1_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+u : ↑I
+htp : 0 < t
+hu : mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∈ U1
+hnot : mk4 p q ∉ U1
+hqu : |(1 - ↑u) * q.1 + ↑u * (s * (5 / 16))| < 1 / 4
+hsq : 0 < s * q.1
+hsu : s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.1) + ↑u * (5 / 16)
+a✝ : (1 - ↑u) * (s * q.1) + ↑u * (5 / 16) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:884:21: error: Type mismatch: After simplification, term
+  h
+ has type
+  mk4 p q ∈ clU1
+but is expected to have type
+  (↑x).1 ∈ clU1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:893:6: error: linarith failed to find a contradiction
+case h1
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c3 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.1
+hcQ : (s * (5 / 16), c3) ∈ Q
+hmidQ : ∀ q ∈ Q, (s * (5 / 16), q.2) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq1_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : |(1 - ↑u) * q.1 + ↑u * (s * (5 / 16))| ≤ 1 / 4
+hsq : 0 < s * q.1
+this : s * (s * (5 / 16)) = s ^ 2 * (5 / 16)
+a✝ : s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16))) < (1 - ↑u) * (s * q.1) + ↑u * (5 / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:894:85: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c3 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.1
+hcQ : (s * (5 / 16), c3) ∈ Q
+hmidQ : ∀ q ∈ Q, (s * (5 / 16), q.2) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq1_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : |(1 - ↑u) * q.1 + ↑u * (s * (5 / 16))| ≤ 1 / 4
+hsq : 0 < s * q.1
+hsu : s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.1) + ↑u * (5 / 16)
+a✝ : (1 - ↑u) * (s * q.1) + ↑u * (5 / 16) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:896:55: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c3 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.1
+hcQ : (s * (5 / 16), c3) ∈ Q
+hmidQ : ∀ q ∈ Q, (s * (5 / 16), q.2) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq1_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (s * (5 / 16), q.2)) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : (1 - ↑u) * (s * q.1) + ↑u * (5 / 16) ≤ 1 / 4
+hsq : 0 < s * q.1
+hsu : s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.1) + ↑u * (5 / 16)
+hpos : 0 < s * ((1 - ↑u) * q.1 + ↑u * (s * (5 / 16)))
+a✝ : 1 / 4 < s * q.1
+⊢ False
+failed
+'Poincare4D.H3Y.Model.modelFour_simplyConnected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.join_Wtop_x2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:959:36: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  True
+but is expected to have type
+  ((↑x).1, t) ∈ ModelFourSet
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:980:63: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:979:112: error: unsolved goals
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c2 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.2
+hcQ : (c2, s * (5 / 16)) ∈ Q
+hmidQ : ∀ q ∈ Q, (q.1, s * (5 / 16)) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq2_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+u : ↑I
+htp : 0 < t
+hu : mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∈ U1
+hnot : mk4 p q ∉ U1
+hqu : |(1 - ↑u) * q.2 + ↑u * (s * (5 / 16))| < 1 / 4
+hsq : 0 < s * q.2
+this : s * (s * (5 / 16)) = s ^ 2 * (5 / 16)
+⊢ s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.2) + ↑u * (5 / 16)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:981:85: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c2 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.2
+hcQ : (c2, s * (5 / 16)) ∈ Q
+hmidQ : ∀ q ∈ Q, (q.1, s * (5 / 16)) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq2_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+u : ↑I
+htp : 0 < t
+hu : mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∈ U1
+hnot : mk4 p q ∉ U1
+hqu : |(1 - ↑u) * q.2 + ↑u * (s * (5 / 16))| < 1 / 4
+hsq : 0 < s * q.2
+hsu : s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.2) + ↑u * (5 / 16)
+a✝ : (1 - ↑u) * (s * q.2) + ↑u * (5 / 16) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:995:63: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:994:112: error: unsolved goals
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c2 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.2
+hcQ : (c2, s * (5 / 16)) ∈ Q
+hmidQ : ∀ q ∈ Q, (q.1, s * (5 / 16)) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq2_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : |(1 - ↑u) * q.2 + ↑u * (s * (5 / 16))| ≤ 1 / 4
+hsq : 0 < s * q.2
+this : s * (s * (5 / 16)) = s ^ 2 * (5 / 16)
+⊢ s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.2) + ↑u * (5 / 16)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:996:85: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c2 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.2
+hcQ : (c2, s * (5 / 16)) ∈ Q
+hmidQ : ∀ q ∈ Q, (q.1, s * (5 / 16)) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq2_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : |(1 - ↑u) * q.2 + ↑u * (s * (5 / 16))| ≤ 1 / 4
+hsq : 0 < s * q.2
+hsu : s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.2) + ↑u * (5 / 16)
+a✝ : (1 - ↑u) * (s * q.2) + ↑u * (5 / 16) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:997:88: error: linarith failed to find a contradiction
+S : Set ModelFour
+P Q : Set (ℝ × ℝ)
+s c2 : ℝ
+hs : s = 1 ∨ s = -1
+hQc : Convex ℝ Q
+hQs : ∀ q ∈ Q, 0 < s * q.2
+hcQ : (c2, s * (5 / 16)) ∈ Q
+hmidQ : ∀ q ∈ Q, (q.1, s * (5 / 16)) ∈ Q
+hS : ∀ y ∈ Wtop ∩ liftOpen P Q, y ∈ S
+hSub : liftOpen P Q ⊆ Kmodelᶜ
+x : ModelFour
+hxW : x ∈ Wtop
+hxL : x ∈ liftOpen P Q
+hs2 : s ^ 2 = 1
+h516 : |s * (5 / 16)| = 5 / 16
+p : ℝ × ℝ := ((↑x).1 0, (↑x).1 1)
+q : ℝ × ℝ := ((↑x).1 2, (↑x).1 3)
+t : ℝ := (↑x).2
+hxEq : x = ⟨(mk4 p q, t), ⋯⟩
+ht0 : 0 ≤ t
+ht1 : t < 1
+hq2_abs : ∀ (r : ℝ), 0 < s * r → |r| = s * r
+hseg1_notU : ∀ (u : ↑I), 0 < t → mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∉ U1
+u : ↑I
+ht0' : t = 0
+hc : mk4 p ((1 - ↑u) • q + ↑u • (q.1, s * (5 / 16))) ∈ clU1
+hnot : mk4 p q ∉ clU1
+hqu : (1 - ↑u) * (s * q.2) + ↑u * (5 / 16) ≤ 1 / 4
+hsq : 0 < s * q.2
+hsu : s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16))) = (1 - ↑u) * (s * q.2) + ↑u * (5 / 16)
+hpos : 0 < s * ((1 - ↑u) * q.2 + ↑u * (s * (5 / 16)))
+a✝ : 1 / 4 < s * q.2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1046:35: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1068:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1101:57: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1142:6: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1146:72: error: linarith failed to find a contradiction
+case «0».h1
+hcomp : IsCompact univ
+s1 s2 : ↑Sphere2
+h : modelM2Sphere s1 = modelM2Sphere s2
+hv : (↑(modelM2Sphere s1)).1 = (↑(modelM2Sphere s2)).1
+this :
+  (↑({ toFun := fun s => ⟨(![10 + (↑s).ofLp 0, (↑s).ofLp 1, (↑s).ofLp 2, 0], 0), ⋯⟩,
+              continuous_toFun := modelM2Sphere._proof_3 }
+            s1)).1
+      0 =
+    (↑({ toFun := fun s => ⟨(![10 + (↑s).ofLp 0, (↑s).ofLp 1, (↑s).ofLp 2, 0], 0), ⋯⟩,
+              continuous_toFun := modelM2Sphere._proof_3 }
+            s2)).1
+      0
+a✝ : (↑s1).ofLp ((fun i => i) ⟨0, ⋯⟩) < (↑s2).ofLp ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1174:18: error: linarith failed to find a contradiction
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+x : ℝ × ℝ
+hx : x ∈ P0
+y : ℝ × ℝ
+hy : y ∈ P0
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.1| + b * |y.1|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1176:18: error: linarith failed to find a contradiction
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+x : ℝ × ℝ
+hx : x ∈ P0
+y : ℝ × ℝ
+hy : y ∈ P0
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.2| + b * |y.2|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1193:57: error: unsolved goals
+case left
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Atop ∪ Abot = S2ᶜ
+⊢ |?m.892.1| < 3 / 8
+
+case right
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Atop ∪ Abot = S2ᶜ
+⊢ |?m.892.2| < 3 / 8
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1153:85: error: unsolved goals
+S2 : Set ModelFour := range ⇑modelM2Sphere
+hS2cl : IsClosed S2
+Atop : Set ModelFour := S2ᶜ ∩ Mtop
+P0 : Set (ℝ × ℝ) := {p | |p.1| < 2 ∧ |p.2| < 2}
+Abot : Set ModelFour := liftOpen P0 Bbox
+hdisj : Disjoint S2 Abot
+hAtop_sc : SimplyConnectedSet Atop
+hP0o : IsOpen P0
+hP0c : Convex ℝ P0
+hCP0 : ContractibleSet P0
+hU : Atop ∪ Abot = S2ᶜ
+⊢ SimplyConnectedSet (Atop ∪ Abot)
+'Poincare4D.H3Y.Model.step_B' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.step_x2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.step_x3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.H3Y.Model.modelM2_negligible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1275:20: error: linarith failed to find a contradiction
+W : Set ModelFour
+hB : BInv W
+s : ℝ
+hs : s = 1 ∨ s = -1
+hQ : ∀ (p q : ℝ × ℝ), toModelFour0 (mk4 p q) ∈ W → toModelFour0 (mk4 p q) ∉ Wtop → q ∈ Bbox
+p q : ℝ × ℝ
+h : toModelFour0 (mk4 p q) ∈ W
+hn : toModelFour0 (mk4 p q) ∉ Wtop
+a✝¹ : 0 < s * q.1
+u : ↑I
+hqB : q ∈ Bbox
+h516 : |s * (5 / 16)| < 3 / 8
+a✝ : 3 / 8 ≤ (1 - ↑u) * |q.1| + ↑u * |s * (5 / 16)|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1285:62: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+lo : ℝ
+x✝² q : ℝ × ℝ
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+u : ↑I
+x✝ : 0 < 1 * q.1
+left✝ : 0 ≤ lo
+hlt : lo < 5 / 16
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx2 lo (3 / 8))
+hq : lo < q.1 ∧ q.1 < 3 / 8 ∧ |q.2| < 3 / 8
+hlo : 1 = 1 → 0 ≤ lo ∧ lo < 5 / 16 ∧ 3 / 8 = 3 / 8
+hhi : 1 = -1 → lo = -3 / 8 ∧ -5 / 16 < 3 / 8 ∧ 3 / 8 ≤ 0
+a✝ : (1 - ↑u) * q.1 + ↑u * (1 * (5 / 16)) ≤ lo
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1290:63: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+hi : ℝ
+x✝² q : ℝ × ℝ
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+u : ↑I
+x✝ : 0 < -1 * q.1
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx2 (-3 / 8) hi)
+hq : -3 / 8 < q.1 ∧ q.1 < hi ∧ |q.2| < 3 / 8
+hlo : -1 = 1 → 0 ≤ -3 / 8 ∧ -3 / 8 < 5 / 16 ∧ hi = 3 / 8
+hhi : -1 = -1 → -3 / 8 = -3 / 8 ∧ -5 / 16 < hi ∧ hi ≤ 0
+hlt : -5 / 16 < hi
+right✝ : hi ≤ 0
+a✝ : hi ≤ (1 - ↑u) * q.1 + ↑u * (-1 * (5 / 16))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1306:20: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+lo hi s : ℝ
+hs : s = 1 ∨ s = -1
+x✝² q : ℝ × ℝ
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx3 lo hi)
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+x✝ : 0 < s * q.1
+u : ↑I
+hq : |q.1| < 3 / 8 ∧ lo < q.2 ∧ q.2 < hi
+h516 : |s * (5 / 16)| < 3 / 8
+a✝ : 3 / 8 ≤ (1 - ↑u) * |q.1| + ↑u * |s * (5 / 16)|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1322:20: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+s : ℝ
+hs : s = 1 ∨ s = -1
+x✝² q : ℝ × ℝ
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P Bbox
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+x✝ : 0 < s * q.2
+u : ↑I
+hq : |q.1| < 3 / 8 ∧ |q.2| < 3 / 8
+h516 : |s * (5 / 16)| < 3 / 8
+a✝ : 3 / 8 ≤ (1 - ↑u) * |q.2| + ↑u * |s * (5 / 16)|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1334:20: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+lo hi s : ℝ
+hs : s = 1 ∨ s = -1
+x✝² q : ℝ × ℝ
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx2 lo hi)
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+x✝ : 0 < s * q.2
+u : ↑I
+hq : lo < q.1 ∧ q.1 < hi ∧ |q.2| < 3 / 8
+h516 : |s * (5 / 16)| < 3 / 8
+a✝ : 3 / 8 ≤ (1 - ↑u) * |q.2| + ↑u * |s * (5 / 16)|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1344:62: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+lo : ℝ
+x✝² q : ℝ × ℝ
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+u : ↑I
+x✝ : 0 < 1 * q.2
+left✝ : 0 ≤ lo
+hlt : lo < 5 / 16
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx3 lo (3 / 8))
+hq : |q.1| < 3 / 8 ∧ lo < q.2 ∧ q.2 < 3 / 8
+hlo : 1 = 1 → 0 ≤ lo ∧ lo < 5 / 16 ∧ 3 / 8 = 3 / 8
+hhi : 1 = -1 → lo = -3 / 8 ∧ -5 / 16 < 3 / 8 ∧ 3 / 8 ≤ 0
+a✝ : (1 - ↑u) * q.2 + ↑u * (1 * (5 / 16)) ≤ lo
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1349:63: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+hi : ℝ
+x✝² q : ℝ × ℝ
+x✝¹ : toModelFour0 (mk4 x✝² q) ∉ Wtop
+u : ↑I
+x✝ : 0 < -1 * q.2
+h : toModelFour0 (mk4 x✝² q) ∈ liftOpen P (Qx3 (-3 / 8) hi)
+hq : |q.1| < 3 / 8 ∧ -3 / 8 < q.2 ∧ q.2 < hi
+hlo : -1 = 1 → 0 ≤ -3 / 8 ∧ -3 / 8 < 5 / 16 ∧ hi = 3 / 8
+hhi : -1 = -1 → -3 / 8 = -3 / 8 ∧ -5 / 16 < hi ∧ hi ≤ 0
+hlt : -5 / 16 < hi
+right✝ : hi ≤ 0
+a✝ : hi ≤ (1 - ↑u) * q.2 + ↑u * (-1 * (5 / 16))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1360:67: error: linarith failed to find a contradiction
+case inl.inl.refine_1
+P : Set (ℝ × ℝ)
+s2 : ℝ
+x✝¹ q : ℝ × ℝ
+x✝ : toModelFour0 (mk4 x✝¹ q) ∉ Wtop
+u : ↑I
+hsq : 0 < 1 * q.2
+h : toModelFour0 (mk4 x✝¹ q) ∈ liftOpen P (Qquad s2 1)
+hq : 0 < s2 * q.1 ∧ |q.1| < 3 / 8 ∧ 0 < 1 * q.2 ∧ |q.2| < 3 / 8
+a✝ : 1 * ((1 - ↑u) * q.2 + ↑u * (1 * (5 / 16))) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1362:25: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+s2 : ℝ
+x✝¹ q : ℝ × ℝ
+x✝ : toModelFour0 (mk4 x✝¹ q) ∉ Wtop
+u : ↑I
+hsq : 0 < 1 * q.2
+h : toModelFour0 (mk4 x✝¹ q) ∈ liftOpen P (Qquad s2 1)
+hq : 0 < s2 * q.1 ∧ |q.1| < 3 / 8 ∧ 0 < 1 * q.2 ∧ |q.2| < 3 / 8
+a✝ : (1 - ↑u) * q.2 + ↑u * (1 * (5 / 16)) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1367:69: error: linarith failed to find a contradiction
+case inr.inr.refine_1
+P : Set (ℝ × ℝ)
+s2 : ℝ
+x✝¹ q : ℝ × ℝ
+x✝ : toModelFour0 (mk4 x✝¹ q) ∉ Wtop
+u : ↑I
+hsq : 0 < -1 * q.2
+h : toModelFour0 (mk4 x✝¹ q) ∈ liftOpen P (Qquad s2 (-1))
+hq : 0 < s2 * q.1 ∧ |q.1| < 3 / 8 ∧ 0 < -1 * q.2 ∧ |q.2| < 3 / 8
+a✝ : -1 * ((1 - ↑u) * q.2 + ↑u * (-1 * (5 / 16))) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1369:25: error: linarith failed to find a contradiction
+P : Set (ℝ × ℝ)
+s2 : ℝ
+x✝¹ q : ℝ × ℝ
+x✝ : toModelFour0 (mk4 x✝¹ q) ∉ Wtop
+u : ↑I
+hsq : 0 < -1 * q.2
+h : toModelFour0 (mk4 x✝¹ q) ∈ liftOpen P (Qquad s2 (-1))
+hq : 0 < s2 * q.1 ∧ |q.1| < 3 / 8 ∧ 0 < -1 * q.2 ∧ |q.2| < 3 / 8
+a✝ : 0 ≤ (1 - ↑u) * q.2 + ↑u * (-1 * (5 / 16))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1403:52: error: linarith failed to find a contradiction
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : a * x.2 + b * y.2 ≤ lo
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1404:38: error: linarith failed to find a contradiction
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : hi ≤ a * x.2 + b * y.2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1405:59: error: Type mismatch: After simplification, term
+  abs_add_le ?m.240 ?m.241
+ has type
+  |?m.240 + ?m.241| ≤ |?m.240| + |?m.241|
+but is expected to have type
+  |a * x.1 + b * y.1| ≤ a * |x.1| + b * |y.1|
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1406:18: error: linarith failed to find a contradiction
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.1| + b * |y.1|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1407:59: error: Type mismatch: After simplification, term
+  abs_add_le ?m.307 ?m.308
+ has type
+  |?m.307 + ?m.308| ≤ |?m.307| + |?m.308|
+but is expected to have type
+  |a * x.2 + b * y.2| ≤ a * |x.2| + b * |y.2|
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1408:18: error: linarith failed to find a contradiction
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+a✝ : 2 ≤ a * |x.2| + b * |y.2|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1412:49: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1411:94: error: unsolved goals
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+ha' : a = 1 - b
+⊢ a * x.1 ^ 2 + b * y.1 ^ 2 - (a * x.1 + b * y.1) ^ 2 = a * b * (x.1 - y.1) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1416:49: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1415:94: error: unsolved goals
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+h1 : (a * x.1 + b * y.1) ^ 2 ≤ a * x.1 ^ 2 + b * y.1 ^ 2
+ha' : a = 1 - b
+⊢ a * x.2 ^ 2 + b * y.2 ^ 2 - (a * x.2 + b * y.2) ^ 2 = a * b * (x.2 - y.2) ^ 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1418:4: error: linarith failed to find a contradiction
+case refine_3
+lo hi : ℝ
+x : ℝ × ℝ
+hx : x ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+y : ℝ × ℝ
+hy : y ∈ {p | |p.1| < 2 ∧ |p.2| < 2 ∧ lo < p.2 ∧ p.2 < hi ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+h1 : (a * x.1 + b * y.1) ^ 2 ≤ a * x.1 ^ 2 + b * y.1 ^ 2
+h2 : (a * x.2 + b * y.2) ^ 2 ≤ a * x.2 ^ 2 + b * y.2 ^ 2
+a✝ : 1 ≤ (a * x.1 + b * y.1) ^ 2 + (a * x.2 + b * y.2) ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1448:87: error: unsolved goals
+lo hi : ℝ
+q : ℝ × ℝ
+⊢ lo < q.1 → q.1 < hi → q.2 < 3 / 8 → (-(3 / 8) < q.2 ↔ -3 / 8 < q.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1451:87: error: unsolved goals
+lo hi : ℝ
+q : ℝ × ℝ
+⊢ (-(3 / 8) < q.1 ∧ q.1 < 3 / 8) ∧ lo < q.2 ∧ q.2 < hi ↔ -3 / 8 < q.1 ∧ q.1 < 3 / 8 ∧ lo < q.2 ∧ q.2 < hi
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1456:35: error: Tactic `constructor` failed: target is not an inductive datatype
+
+q : ℝ × ℝ
+⊢ 0 < q.1 →
+    ((-(3 / 8) < q.1 ∧ q.1 < 3 / 8) ∧ 0 < q.2 ∧ -(3 / 8) < q.2 ∧ q.2 < 3 / 8 ↔ q.1 < 3 / 8 ∧ 0 < q.2 ∧ q.2 < 3 / 8)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1459:35: error: Tactic `constructor` failed: target is not an inductive datatype
+
+q : ℝ × ℝ
+⊢ 0 < q.1 →
+    ((-(3 / 8) < q.1 ∧ q.1 < 3 / 8) ∧ q.2 < 0 ∧ -(3 / 8) < q.2 ∧ q.2 < 3 / 8 ↔ q.1 < 3 / 8 ∧ -3 / 8 < q.2 ∧ q.2 < 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1462:86: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1462:112: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ 0 < q.2 ∧ q.2 < 3 / 8
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1465:86: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1465:112: error: linarith failed to find a contradiction
+q : ℝ × ℝ
+h : -3 / 8 < q.1 ∧ q.1 < 0 ∧ -3 / 8 < q.2 ∧ q.2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1553:14: error: don't know how to synthesize implicit argument `W2`
+  @BInv_union (Wtop ∪ liftOpen P_ni Bbox) (liftOpen ?m.135 Bbox) h1b (BInv_liftB ?m.135)
+context:
+h1s : SimplyConnectedSet (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1o : IsOpen (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1b : BInv (Wtop ∪ liftOpen P_ni Bbox)
+h2s :
+  SimplyConnectedSet
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+h2o :
+  IsOpen
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+⊢ Set ModelFour
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1553:41: error: don't know how to synthesize placeholder for argument `P`
+context:
+h1s : SimplyConnectedSet (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1o : IsOpen (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1b : BInv (Wtop ∪ liftOpen P_ni Bbox)
+h2s :
+  SimplyConnectedSet
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+h2o :
+  IsOpen
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+⊢ Set (ℝ × ℝ)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1553:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1545:115: error: unsolved goals
+h1s : SimplyConnectedSet (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1o : IsOpen (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox)
+h1b : BInv (Wtop ∪ liftOpen P_ni Bbox)
+h2s :
+  SimplyConnectedSet
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+h2o :
+  IsOpen
+    (Wtop ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ -2 < p.2 ∧ p.2 < 0 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} Bbox ∪
+      liftOpen (halfAnnulus (-1) 1) Bbox)
+⊢ IsOpen WA ∧ SimplyConnectedSet WA ∧ Wtop ⊆ WA ∧ X2Mono WA 1 ∧ X2Mono WA (-1) ∧ X3Mono WA 1 ∧ X3Mono WA (-1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1601:15: error: don't know how to synthesize implicit argument `s₂`
+  @IsOpen.union ModelFour WA
+    (liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 ?m.275 ?m.276))
+    instTopologicalSpaceSubtype hAo (isOpen_liftOpen (openHD 0 2) (openQx2 ?m.275 ?m.276))
+context:
+hAo : IsOpen WA
+hAsc : SimplyConnectedSet WA
+hAt : Wtop ⊆ WA
+hAx2p : X2Mono WA 1
+hAx2m : X2Mono WA (-1)
+hAx3p : X3Mono WA 1
+hAx3m : X3Mono WA (-1)
+hCP_dp : ContractibleSet {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+hB1s :
+  SimplyConnectedSet
+    (WA ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 (1 / 8) (3 / 8)))
+⊢ Set ModelFour
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1601:26: error: don't know how to synthesize implicit argument `Q`
+  @isOpen_liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 ?m.275 ?m.276)
+    (openHD 0 2) (openQx2 ?m.275 ?m.276)
+context:
+hAo : IsOpen WA
+hAsc : SimplyConnectedSet WA
+hAt : Wtop ⊆ WA
+hAx2p : X2Mono WA 1
+hAx2m : X2Mono WA (-1)
+hAx3p : X3Mono WA 1
+hAx3m : X3Mono WA (-1)
+hCP_dp : ContractibleSet {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+hB1s :
+  SimplyConnectedSet
+    (WA ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 (1 / 8) (3 / 8)))
+⊢ Set (ℝ × ℝ)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1601:66: error: don't know how to synthesize placeholder for argument `hi`
+context:
+hAo : IsOpen WA
+hAsc : SimplyConnectedSet WA
+hAt : Wtop ⊆ WA
+hAx2p : X2Mono WA 1
+hAx2m : X2Mono WA (-1)
+hAx3p : X3Mono WA 1
+hAx3m : X3Mono WA (-1)
+hCP_dp : ContractibleSet {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+hB1s :
+  SimplyConnectedSet
+    (WA ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 (1 / 8) (3 / 8)))
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1601:64: error: don't know how to synthesize placeholder for argument `lo`
+context:
+hAo : IsOpen WA
+hAsc : SimplyConnectedSet WA
+hAt : Wtop ⊆ WA
+hAx2p : X2Mono WA 1
+hAx2m : X2Mono WA (-1)
+hAx3p : X3Mono WA 1
+hAx3m : X3Mono WA (-1)
+hCP_dp : ContractibleSet {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+hB1s :
+  SimplyConnectedSet
+    (WA ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 (1 / 8) (3 / 8)))
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1601:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1594:84: error: unsolved goals
+hAo : IsOpen WA
+hAsc : SimplyConnectedSet WA
+hAt : Wtop ⊆ WA
+hAx2p : X2Mono WA 1
+hAx2m : X2Mono WA (-1)
+hAx3p : X3Mono WA 1
+hAx3m : X3Mono WA (-1)
+hCP_dp : ContractibleSet {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1}
+hB1s :
+  SimplyConnectedSet
+    (WA ∪ liftOpen {p | |p.1| < 2 ∧ |p.2| < 2 ∧ 0 < p.2 ∧ p.2 < 2 ∧ p.1 ^ 2 + p.2 ^ 2 < 1} (Qx2 (1 / 8) (3 / 8)))
+⊢ IsOpen WC ∧ SimplyConnectedSet WC ∧ Wtop ⊆ WC ∧ X3Mono WC 1 ∧ X3Mono WC (-1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1684:19: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1684:57: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1684:49: error: Invalid projection: Type of
+  h
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_r18_h3_pkg_n/dev/probe/AllModels.lean:1684:49: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
+
+exit=1 killed=None peak_rss_kb=5082336 secs=685 run=005-AllModels
