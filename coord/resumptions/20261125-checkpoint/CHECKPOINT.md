@@ -296,10 +296,55 @@ human was never touched). Every submission of the round is gated and committed: 
 branches, the gate scopes and run records on `agent/claude`, the coordination records on `integration` (`HEADS.txt`).
 
 NOT done, on purpose:
-- Nothing was pushed to GitHub: the human did not ask in this round, and the approval of 2026-11-22 covered that
-  checkpoint only. The accepted scopes of round 18 are NOT copied into the `integration` branch (at the earlier
+- (Superseded on 2026-11-29 — see §11: the human then asked for the push.) At the close of the round nothing was
+  pushed to GitHub: the human had not asked in this round, and the approval of 2026-11-22 covered that checkpoint only. The accepted scopes of round 18 are NOT copied into the `integration` branch (at the earlier
   checkpoints that copy was made for the pull request); they are safe in the local shared object store, on the branches
   named in `HEADS.txt`. At the next publication: `dispatch/tools/publish_checkpoint.py` (two files over GitHub's 100 MB
   limit need snapshot commits — checkpoint of 2026-11-22, §10).
 - No statement was revised, no frame adopted, no model chosen for a scale-up, no follow-up session started (the
   30-minute follow-up that would compile the B1 refutation included): the project is paused.
+
+## 11. Publication (2026-11-29, 11:38Z–11:40Z), on the human's word
+
+Asked at the close of the round whether the checkpoint should be pushed to the private GitHub repository as a backup,
+the human answered on 2026-11-29: **"推送检查点"**. That is the whole approval: a push of this checkpoint. No pull
+request was opened and none was asked for; the project stays PAUSED.
+
+Remote: the private repository `ArtificialZeng/4D-topological-Poincare-lean`, by SSH. Nothing was forced; the remote
+`main` (`2707bd7484`) was not touched; no local branch was rewritten. Tool: `dispatch/tools/publish_checkpoint.py
+20261125T122400Z <eight branches>`; every push succeeded at the first attempt and was verified against `git ls-remote`
+(result file `dispatch/tools/publish_result_20261125T122400Z.json`, server output in `dispatch/tools/push_logs/`; both
+are committed on the local `agent/claude` AFTER the push, so the published `agent/claude` is exactly the head of
+`HEADS.txt` and these two records of the push itself are local only).
+
+Checked before the push: the eight local heads were exactly those of `HEADS.txt` plus the two checkpoint commits on
+`integration` (nobody had committed in the four days); the 69 commits to be uploaded were scanned for credential
+patterns (API keys, tokens, private keys) — no match, with a positive control on a known string; every one of them is
+authored by the lead's local identity.
+
+**Five branch heads pushed unchanged** to `refs/heads/checkpoint-history/20261125T122400Z/branches/<branch>`:
+`agent/claude` `99440b8849`, `agent/claude-q` `73612911c1`, `agent/codex` `92da74b5e7`, `agent/codex-2` `6e6691183c`,
+`agent/codex-4` `701d73f1c0`.
+
+**Three branches published as snapshot commits** under `…/snapshots/<branch>` (tree of the head without the files over
+GitHub's 100 MB limit; parent = the same branch's snapshot of 2026-11-22; kept locally at
+`refs/checkpoint-snapshots/20261125T122400Z/<branch>`):
+- `integration`: head `26e7646bf3` → snapshot `faa11e9405` on `e1154ba3aa`; removed
+  `research/git_codex/lead_corrected_prefix_comparison/FROZEN_TYPES.txt` (156,628,418 bytes) and
+  `research/git_codex/lead_placement_contract_r3/FROZEN_TYPES.txt` (364,424,690 bytes). The commit that adds this section
+  is published as a second snapshot on top of it; its hash cannot stand in its own tree — it is at
+  `…/snapshots/integration` and at `refs/heads/claude/latest-checkpoint-20261125` (`git ls-remote`), and on the status
+  board.
+- `agent/codex-3`: head `fc701ffdaa` → snapshot `98c5260011` on `085f0ad33b`; removed the second of those files.
+- `agent/codex-desk`: head `0d6806991b` → snapshot `0e1c9ed6ba` on `146a8539bc`; removed the first.
+
+What the remote holds now: every accepted scope of round 18 with its compiled objects (on the five worker branches
+pushed unchanged and in the trees of the two worker snapshots), the gate scopes and run records (`agent/claude`), and
+the coordination records including this checkpoint (the `integration` snapshot). What it does NOT hold: the two
+oversized files; the commit-by-commit history of the three snapshot branches since their last published point;
+untracked files of the worktrees (run directories, scratch). The accepted scopes of round 18 are still not copied into
+the `integration` branch.
+
+A pull request, should the human want one later, would be `claude/latest-checkpoint-20261125` onto
+`claude/latest-checkpoint-20261122` (a fast-forward of the base by the snapshot chain):
+`https://github.com/ArtificialZeng/4D-topological-Poincare-lean/compare/claude/latest-checkpoint-20261122...claude/latest-checkpoint-20261125?expand=1`.

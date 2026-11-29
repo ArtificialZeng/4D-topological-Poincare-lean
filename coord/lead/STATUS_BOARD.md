@@ -2026,3 +2026,17 @@ shown defective in five open statements and concludes less than its consumer tak
 **Closed:** the last worker run ended 12:24:00Z. Checkpoint frozen in `coord/resumptions/20261125-checkpoint/`
 (`CHECKPOINT.md`, `GATES_R18.txt`, `THREADS_R18.txt`, `HEADS.txt`). `CURRENT.md` says PAUSED. Nothing pushed to GitHub
 (not asked). A restart needs the human's instruction; the human's condition: the lead confident of finishing in a month.
+
+## Checkpoint 2026-11-25 PUBLISHED, 2026-11-29 11:40Z (the project stays PAUSED)
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes. Nothing is running; nothing was started.
+
+The human answered the question left at the close of round 18 with **"推送检查点"**. The eight branch heads of the
+checkpoint were pushed to the private repository under `refs/heads/checkpoint-history/20261125T122400Z/` — five
+unchanged (`agent/claude` `99440b8849`, `agent/claude-q` `73612911c1`, `agent/codex` `92da74b5e7`, `agent/codex-2`
+`6e6691183c`, `agent/codex-4` `701d73f1c0`), three as snapshots without the two files over GitHub's 100 MB limit
+(`integration` `26e7646bf3` → `faa11e9405`, `agent/codex-3` `fc701ffdaa` → `98c5260011`, `agent/codex-desk`
+`0d6806991b` → `0e1c9ed6ba`). No force; the remote `main` untouched; every ref verified against `git ls-remote`. Before
+the push: heads unchanged since the checkpoint; 69 commits scanned for credential patterns, no match. No pull request
+was opened (not asked). Record: `coord/resumptions/20261125-checkpoint/CHECKPOINT.md` §11. The commit that adds this
+entry goes up as a second `integration` snapshot and as `claude/latest-checkpoint-20261125`.
