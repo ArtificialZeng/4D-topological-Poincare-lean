@@ -1,6 +1,19 @@
-# PAUSED since 2026-11-22T19:04Z — checkpoint 20261122 (Claude is lead by the human's instruction of 2026-11-10, renewed 2026-11-22)
+# PAUSED since 2026-11-25T12:26Z — round 18 ended on the human's condition (the project runs only if the lead is confident of finishing within a month; the lead is not); nothing is running; a restart needs a new instruction of the human. Checkpoint: coord/resumptions/20261125-checkpoint/CHECKPOINT.md (record of the round: coord/resumptions/20261125-round18/ROUND18.md). `poincare_4d_topological` is INCOMPLETE; strict ledger about 41%.
 
-## 0. PAUSED on 2026-11-22 — read the checkpoint first
+(Previous header: WINDING DOWN since 2026-11-25T09:21Z — round 18 ends on the human's condition; running sessions finish and are gated, then PAUSED)
+
+(Previous header: RUNNING since 2026-11-25T05:19Z — round 18, a paired comparison of two models (Claude is lead by the human's instruction of 2026-11-10, renewed 2026-11-22 and 2026-11-25))
+
+## 0. Round 18, from 2026-11-25T05:19Z — three Gemini 4 Neon high and three Gemini 4 Carbon high sessions on the same three briefs
+
+The human resumed the project on 2026-11-25: "请假设agy额度是无限的， 你分别开三个neon high 还有Carbon high，看看哪个写lean会更快，更适合4d庞加莱猜想的lean形式化
+，你还是主要当leader，写好边界，分配任务，不要实际参与". The lead writes no Lean. Design, tasks, scopes, measures and the starting state on one
+ruler: `/Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261125-round18/ROUND18.md`. Binding worker rules:
+`claude/research/git_claude/top_down_skeleton/dispatch/COMMON_R18.md`. Live log: `coord/lead/STATUS_BOARD.md` ("Round 18 log").
+Starting state: the checkpoint of 2026-11-22 below, with one correction — its weighted ledger of 46% still holds two estimates
+of the lead; counted strictly it is about 41% (status board, 2026-11-25). The original theorem is INCOMPLETE.
+
+## 0h. Pause of 2026-11-22 (checkpoint 20261122; ended by the resumption above)
 
 The human ordered the wind-down on 2026-11-22 about 18:30Z: "子agent所有进展回复后就收尾吧， 收尾冻结检查点，并把最新成果git pr上去" and
 "等最后所有的子agent agy完成后就全部再停止这个项目". Every running session finished its own run and was gated and recorded;

@@ -1651,3 +1651,378 @@ quoting slip in the lead's own loop — and was repeated).
   1 checkpoint branch (`claude/latest-checkpoint-20261122`). No force, remote `main` untouched, no local branch rewritten.
 - **Pull request: NOT yet opened.** The lead cannot open it (no `gh`; the built-in browser is not signed in to GitHub,
   checked again 21:01Z). Compare link and text (`PR_BODY.md`) given to the human. The project stays PAUSED.
+
+### Round 17 log, 21:06Z (2026-11-22 UTC, clock time) — FINAL HASHES OF THE PUBLICATION (LOCAL RECORD; NOT IN THE PUBLISHED SNAPSHOT)
+
+- `checkpoint-history/20261122T190411Z/snapshots/integration` = `claude/latest-checkpoint-20261122` =
+  **`e1154ba3aabe1c7b9a47c35a54ee1538bf7c986d`** (second snapshot: tree of `integration` `a4e02a71d3` without the two
+  oversized files; parent `e14fb36f2e`, whose parent is the base `cec10bbbef` = `claude/latest-checkpoint-20261116`).
+  Verified by `git ls-remote` just before this entry (about 21:06Z). This entry is one local commit beyond what the snapshot holds.
+- `checkpoint-history/20261122T190411Z/branches/agent/claude` fast-forwarded `77a66ddf6d` → `555a04fcc7` (the publication
+  tool `publish_checkpoint.py`, its results and logs). Remote `main` `2707bd7484` and pull request #1 `0bc1ee46d7` unchanged.
+- Pull request: not opened yet (the human's click, or the human's Chrome with their consent). Compare link:
+  `https://github.com/ArtificialZeng/4D-topological-Poincare-lean/compare/claude/latest-checkpoint-20261116...claude/latest-checkpoint-20261122?expand=1`.
+
+
+### Round 18 log, 05:19Z (2026-11-25 UTC, clock time) — **PROJECT RESUMED FOR A PAIRED MODEL COMPARISON; SIX SESSIONS LAUNCHED**
+
+- The human, 2026-11-25 (verbatim): "请假设agy额度是无限的， 你分别开三个neon high 还有Carbon high，看看哪个写lean会更快，更适合4d庞加莱猜想的lean形式化 ，你还是主要当leader，写好边界，分配任务，不要实际参与".
+  The pause of 2026-11-22 ends with it. Record of the round and its design, fixed before the launch:
+  `coord/resumptions/20261125-round18/ROUND18.md`.
+- Design: three tasks = restart steps 1–3 of the checkpoint (A: H1 assembly and the master frame's H1 hypothesis; B: H2 leaf A3
+  on the layout R2; C: the B-active MODEL package of the H3 statements R5F), each given unchanged to one session of
+  `gemini-4-neon-high` and one of `gemini-4-carbon-high`, in separate scopes and worktrees, forbidden to read each other; time
+  box 180 minutes; all six started within three seconds (05:19:32Z–05:19:35Z). Rules: `dispatch/COMMON_R18.md`; briefs
+  `dispatch/LEAD-R18-{A,B,C}-{N,C}/PROMPT.md`.
+- Sessions (Antigravity CLI 1.5.16; conversation ids for resumption): A-N `d261a87a-9e6e-49ec-bb33-8d747e51e560` (codex-4,
+  `lead_r18_h1_asm_n`); A-C `bb9f655b-9941-44b4-8ae6-548b5efe4eae` (codex-2, `lead_r18_h1_asm_c`); B-N
+  `4722609a-6c27-4504-90cb-b473d7119bd1` (codex, `lead_r18_h2_a3_n`); B-C `f92c2939-dad7-4aec-bd1f-02f6d99848c4` (codex-3,
+  `lead_r18_h2_a3_c`); C-N `64e174ff-3eaa-45c7-a8f0-2d1c8013baf3` (codex-desk, `lead_r18_h3_pkg_n`); C-C
+  `ea6f761b-6298-43ba-9323-f0eb3dd55df5` (claude-q, `lead_r18_h3_pkg_c`). First boundary check from the event streams: clean.
+- MACHINE (read before comparing times with earlier rounds): heavy jobs of another project of the human run on it (one other
+  `agy` session, Python and `hmmsearch` jobs — never touched). At the launch: load averages about 300–350 (round 17: 10–28),
+  CPU 58% idle, memory 121 GiB of 128 used with 12 GiB in the compressor, disk 30–135 MB/s busy. A Lean import that took
+  20 s in round 17 did not finish in 240 s: the lead's own import probes of the new scopes were stopped by the old cap
+  (A, B) or by the lead (C) while still loading, with no error message. Consequences, the same for both models: the build
+  and probe cap is 900 s in the six scopes (was 240 s; `mkscope.py` now reads the cap from the scope's environment and
+  `mkscope_from.py` hands it to nested scopes); the time box is 180 minutes instead of 120; the import probe is each
+  session's first Lean action; for task A it is NOT known whether the union of the four environments (1460 path entries)
+  is consistent. Absolute times of this round are therefore not comparable with round 17; the two models are compared
+  with each other only, pair by pair.
+- Starting state on ONE ruler (strict count, no estimates): weighted ledger about 41% — at most 36% on 11-16, about 40% on
+  11-21, about 41% on 11-22. The checkpoint's 46% still holds two estimates of the lead (row 10 at 40% where 3 of 16
+  leaves are closed; row 11 at 20% where 1 of 11 is closed); the lead found this on 2026-11-23, when the human asked why
+  the number falls at every restart, and told the human. H1 98%, H2 20%, H3–H5 10%, H6–H7 40% (the last three are
+  estimates). None of the three tasks moves the weighted ledger; A closes the frame H1 (98% → 100%).
+- `poincare_4d_topological` is INCOMPLETE.
+
+## Round 18 log, 07:45Z (2026-11-25 UTC) — THREE RUNS REPORTED (A-C, A-N, B-N); NOTHING ACCEPTED YET; SECOND LEG (TASK D) LAUNCHED
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes until a gate passes.
+
+**Reports (claims, not yet accepted).**
+
+| Run | Model | Minutes to final message | Official build of the root module | Claim | Probes / official builds | Boundary |
+|---|---|---:|---|---|---|---|
+| A-C | Gemini 4 Carbon high | 99.7 (06:59:13Z) | 06:17:26Z (57.9 min) | CLOSED, T1–T3 in `H1AAssembly` (60 lines) | 7 probes (1 killed by the time cap); 1 build, 1 passed | clean |
+| A-N | Gemini 4 Neon high | 108.8 (07:08:19Z) | 06:09:40Z (50.1 min) | CLOSED, T1–T3 in `H1AClose` (70 lines) | 8 probes (2 killed by the time cap, the second an UNCHANGED rerun of the first — against COMMON §4, 15 minutes lost); 1 build, 1 passed | clean |
+| B-N | Gemini 4 Neon high | 131.4 (07:30:58Z) | — | CLOSED, T1–T3, five modules, 1,310 lines, every official build passed at the first attempt | — | clean |
+
+Task A as it turned out: the union of the four environments DID clash (the lead had not been able to test it): two
+package roots `DifferentialGeometry` (Lean 4.35 reads a package only from the first path entry that has it), and two
+builds of `PlacementGeometry` (`union_r2` used by I3/I4/I5's environments, `union_r3` by the master frame). Both sessions
+found both causes independently, built a nested scope with a symlink-only overlay (no accepted module copied or rebuilt),
+and wrote the same three short proofs. So A measured environment diagnosis, not proof writing.
+
+**Acceptance in progress.** The lead's check `check_union_env.py` on A-C's nested environment: no violation (the union
+directory holds only symbolic links to accepted objects; no object changed after the launch); against each of the four
+accepted environments every resolvable module is the SAME FILE, except `PlacementGeometry` for I3/I4/I5 (the gate must
+therefore prove it is outside their import closures) and six modules whose compiler-IR companion `.ir` is linked in the
+union only (no kernel content). A-N's check and the three gates (A-C, A-N, B-N) are running; a gate build takes more
+than 20 minutes today (memory pressure evicts the mapped objects; cap raised to 2700 s for lead gates).
+
+**Gate tooling changed before any acceptance of the round** (`dispatch/tools/`, commit `c7a6be6ba9` and later): one
+shared constant-closure walk over the LOADED environment that collects the axioms it meets (`collectAxioms` of Lean 4.35
+reads axiom lists stored in imported objects — the self-test `SelfTestGateR18NegStaleAxiom` shows it stays silent when a
+dependency is swapped for one with an axiom, and the new walk catches it); derived-type checks (`--drop-hyp`,
+`--drop-binders`, `--replace-tail`), an import-closure check (`--not-imported-by`), an elaboration prelude for `--expect`.
+Self-tests on toy modules: one positive, four negative, all as expected.
+
+**Second leg, registered in ROUND18.md §7 before launch (integration `d8eb7833a6`).** Task D — Row 8: `Row3GeometryR32`
+on a general tree with several ports, from scratch, graded by four clauses. Sessions started 07:30:37Z: D-N (Neon high,
+codex-4, conversation `28d50152-b8df-4258-9b95-041d70fa8984`), D-C (Carbon high, codex-2, conversation
+`7e69675a-17d6-41da-89a8-8597aa52582e`). (§7 says "about 07:55Z"; the launch clock is 07:30:37Z.)
+
+**Still running from the first leg (time box ends 08:19Z):** B-C (2 of its modules officially built, third in probe),
+C-N (1 of 10 model modules built), C-C (1 of 12 built).
+
+## Round 18 log, 07:58Z (2026-11-25 UTC) — B-N ACCEPTED (H2 LEAF A3 CLOSED ON THE LAYOUT R2); BOTH A SUBMISSIONS HELD BACK BY ONE FINDING
+
+`poincare_4d_topological` is INCOMPLETE.
+
+**B-N accepted** — gate `AcceptR18H2A3N` (10 minutes; worker commit `ee32cfcb6b` on agent/codex, gate commit `e1fdc818be`).
+Gemini 4 Neon high, 131.4 minutes. `Poincare4D.H2N.yChamber_collarData_exists`, `qChamber_collarData_exists` (exact types,
+elaborated in the statements' own context) and `Poincare4D.H2N.a3_on_jointR2 (O : AnchoredOutput seed) (B X : ℕ → RelTriad U)`
+— exactly the type of the accepted `a3_on_jointR2_of_chambers` with its binders `hY`, `hQ` removed. Five modules, 1,310
+lines; 10 probes (4 failed, 1 killed by the time cap), 5 official builds, all passed at the first attempt; 27 worker
+constants; shared closure 64,277 constants; axioms met: the three standard ones. Claimed class = gated class. Boundary
+clean. The row A3 of H2 is closed on the canonical layout. H2 by the checkpoint's row count: about 3 of 21 rows closed →
+about 4 of 21 (14% → 19%); the checkpoint's "20%" was an estimate. No ledger row moves.
+
+**A-C and A-N: first gate attempt FAILED on one check, the same in both** (21 minutes each). In order: T2 has exactly the
+type `Poincare4D.H345.OwnH1LeavesR22` (from module `H345Leaves`); T3 has exactly the type of
+`poincare_of_all_named_leaves_R4` with its hypothesis `OwnH1LeavesR22` (binder 5 of 8) removed; T1 has exactly the type of
+`exists_anchored_i4_closed` with its last two conjuncts replaced by `Poincare4D.H1.H1Target R`; closure 127,774 constants,
+axioms met: the three standard ones. NOT in order: `PlacementGeometry` IS in the import closure of `I4VCloseI4`. Both
+reports said the opposite ("I4/I3/I5 do not import PlacementGeometry"; "unused by I4/I3/I5"), and both union
+environments load the master frame's build of that module (variant B of the unified environment R3) together with
+importers that were compiled where the path gave the other build (variant A, an orphan draft object: 189 constants
+against 197; 24 shared declarations differ — `lead_unified_environment_r3/REPORT.md`, which found the R2 environment
+"ill-typed, not just incomplete"). Names and axioms cannot see that. So the second attempt (started 07:58Z, cap 5400 s)
+re-checks with the KERNEL every reachable constant of every loaded module that imports `PlacementGeometry`
+(`mkgate.py --recheck-importers`; self-test `SelfTestGateR18NegIllTyped`: a swapped dependency with reordered
+hypotheses passes every name and axiom check and is rejected by the kernel re-check only).
+`check_union_env.py` on A-N's nested environment: the same result as on A-C's (no violation; `PlacementGeometry` the only
+module that differs from I3/I4/I5's environments; six compiler-IR companions linked in the union only).
+
+This also concerns the accepted I3/I4/I5 scopes of round 17: their environments resolve the draft build A. Their gates
+passed on names and axioms. Whether any reachable declaration there is ill-typed under A is NOT known; the kernel re-check
+running now answers it for the union with build B, which is the environment the assembled theorems live in.
+
+**Running.** B-C (3 of its modules officially built, 157 minutes), C-N (2 of 10 built), C-C (1 of 12 built) — box ends
+08:19Z. D-N and D-C since 07:30:37Z (both past the import probe).
+
+## Round 18 log, 08:25Z (2026-11-25 UTC) — H1 CLOSED (A-C AND A-N ACCEPTED); FIRST LEGS OF PAIRS B AND C ENDED; D-N REPORTED
+
+`poincare_4d_topological` is INCOMPLETE.
+
+**A-C and A-N accepted — the frame H1 is closed.** Gates `AcceptR18H1AssemblyC` (worker commit `ec1eebfe7b` on
+agent/codex-2, gate commit `571c667dde`) and `AcceptR18H1AssemblyN` (worker commit `d4c8113911` on agent/codex-4, gate
+commit `065e77d18b`), second attempt, 21 minutes each, identical lines:
+`Poincare4D.H1A.exists_anchored_h1Target` (the type of `exists_anchored_i4_closed` with its last two conjuncts replaced by
+`Poincare4D.H1.H1Target R`), `ownH1LeavesR22_holds : Poincare4D.H345.OwnH1LeavesR22`,
+`poincare_of_named_leaves_R4_h1_closed` (the type of the master theorem with its H1 hypothesis, binder 5 of 8, removed);
+shared closure 127,774 constants, axioms met: the three standard ones; KERNEL RE-CHECK: 11,473 checks, 0 failures, on the
+5,902 reachable constants in 592 of the 791 loaded modules that import `PlacementGeometry`. So the union with build B of
+that module is kernel-consistent for these three theorems, and the I3/I4/I5 chains of round 17 (compiled where the path
+gave build A) are re-checked under build B as far as these theorems reach them.
+Canonical for later use: module `H1AAssembly`, scope `codex-2/research/git_codex/lead_r18_h1_asm_c/u1` (the first of the
+two reports). `H1AClose` (codex-4, `lead_r18_h1_asm_n/asm`) declares the SAME constant names: never put both object
+directories on one path. H1: 98% → 100%. The master frame keeps its H2, H3–H5 and H6–H7 hypotheses.
+
+**Audit of the accepted B-N scope** (`AuditR18H2A3NKernel`, 3 minutes): `PlacementGeometry` is not loaded in the closure
+of the three A3 theorems, so the two builds of that module do not concern that acceptance. (The H2 environment resolves
+build A; it will have to be re-checked under build B when H2 is staged into the master frame.)
+
+**First legs ended at the box (not closed).**
+
+| Run | Model | Minutes | Targets | Modules officially built | Probes (failed / time kills) | Headline class |
+|---|---|---:|---|---|---|---|
+| B-C | Carbon high | 181.6 | T1–T3 not built | 3 of 5 | 16 (11 / 1) | REDUCED written, NOT DONE applies |
+| C-N | Neon high | 164.7 | T1–T3 not built | 3 of 10 | 9 (3 / 3) | REDUCED written, NOT DONE applies |
+| C-C | Carbon high | 180.1 | T1–T3 not built | 7 of 12 | 10 (5 / 1) | NOT DONE (correct) |
+
+Every official build of the three passed, except one of C-N that the time cap killed and that passed on the one allowed
+retry. C-C rebuilt six model modules to depend on Mathlib only, so they build in about a minute each; that is why it is
+ahead on C. Boundaries clean in all.
+
+**Continuations (rules in ROUND18.md §8 and §9, each registered before its launch).** C-N since 08:06:44Z and C-C since
+08:21:21Z (180 minutes each, same prompt). B-C since 08:23:44Z (60 minutes; only to measure the time to close — the leaf
+is closed by the accepted B-N scope).
+
+**D-N reported at 43.3 minutes: CLOSED** (claim; gate `AcceptR18Row8GeneralN` running): T1
+`Poincare4D.A9G.generalCollarGeometryR2`, the four graded clauses, T2 on a tree with two sibling ports of opposite signs,
+and an inhabitant for every tree with a level-1 port; 4 modules, 702 lines, 4 official builds, all passed at the first
+attempt; 5 probes (3 failed). D-C is still running.
+
+**Pairs so far** (minutes to an accepted or claimed close): A — Carbon 99.7, Neon 108.8, both accepted, the same proof;
+B — Neon 131.4 accepted, Carbon not closed at 181.6; C — neither closed, Carbon 7 of 12 modules, Neon 3 of 10; D — Neon
+43.3 claimed, Carbon running.
+
+## Round 18 log, 08:35Z (2026-11-25 UTC) — D-N ACCEPTED: `Row3GeometryR32` INHABITED ON EVERY TREE WITH A LEVEL-1 PORT; TASK E RUNNING
+
+`poincare_4d_topological` is INCOMPLETE.
+
+**D-N accepted** — gate `AcceptR18Row8GeneralN`, second attempt (7 minutes; worker commit `9db9c08daa` on agent/codex-4,
+gate commit `f616683c61`). Gemini 4 Neon high, 43.3 minutes, from scratch. `Poincare4D.A9G.generalCollarGeometryR2` has
+exactly the type of the accepted `Poincare4D.A9Y.unaryCollarGeometryR2` with its binders `hport`, `k₀`, `hk` removed;
+the four clauses the unary assembly took from those hypotheses are proved for every `Q`, `S`, `hSeam`
+(`collarCore_disjoint`, `joinedTorus_disjoint_collarCore`, `collarCore_normalCrossings_general`, `collarCore_based`
+through `complement_joined`); `anyTreeGeometryR2 Q a₀ : Row3GeometryR32 Q (anyTreeStageR2 Q) joinSupportR2` on the
+accepted stage supplier and atlas; closed term `multiPortGeometryR2 : Row3GeometryR32 dualSignMultiPortTree
+multiPortStageR2 joinSupportR2` (exact type; two sibling ports of opposite signs on one block with child counts 2 and 0,
+a third port on another block). 4 modules, 702 lines, 112 worker constants; 5 probes (3 failed), 4 official builds, all
+passed at the first attempt; shared closure 92,800 constants, axioms met: the three standard ones; kernel re-check 7,931
+checks, 0 failures (4,008 reachable constants in 413 of the 676 loaded importers of `PlacementGeometry`). Claimed class =
+gated class. The first gate attempt failed for a reason of the gate alone: it did not import `A9ZInhabitantsR2`, the
+module of the reference constant (`mkgate.py --import` added).
+Row 8: the item "general-tree record" of the checkpoint is closed. No contract row closes by it, so the row stays at
+7 of 26 (27%) and the weighted ledger does not move. Next in that lane: the port of B4/B5 to the record R3.2, which needs
+the lead's decision on the B5 spine statement first (`lead_r17_a9/c2/GENERAL.md` part (b)).
+
+**Task E launched 08:29:00Z** (ROUND18.md §10, registered before the launch): H2 row B1 on the layout R2, one new session
+per model — E-N (codex, conversation `1eceefb9-362e-4626-baaa-6f96ca05fe89`), E-C (codex-4, conversation
+`440faf88-7628-4fc9-8f4a-01b46967ef9c`).
+
+**Running:** D-C (first box, since 07:30:37Z), continuations C-N, C-C, B-C, and E-N, E-C.
+
+## Round 18 log, 08:53Z (2026-11-25 UTC) — D-C AND B-C ACCEPTED (DUPLICATES OF ACCEPTED RESULTS); PAIRS A, B, D COMPLETE
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes: both acceptances repeat statements already accepted.
+
+**D-C accepted** — gate `AcceptR18Row8GeneralC`, first attempt, 6 minutes (worker commit `f7cbe8fb3a` on agent/codex-2,
+gate commit `34b8140e81`). Gemini 4 Carbon high, 74.7 minutes, from scratch: `generalCollarGeometryR2` with exactly the
+derived type, the four clauses, `everyPortTreeGeometryR2`, closed terms `multiPortGeometryR2` on `multiPortTree` and
+`zeroTwoGeometryR2`; 3 modules, 752 lines; 6 probes (1 failed), 5 official builds all passed (two were rebuilds after
+trimming a module to the 300-line cap); closure 91,971 constants, the three standard axioms; kernel re-check 7,931 checks,
+0 failures. Claimed class = gated class.
+
+**B-C accepted** — gate `AcceptR18H2A3C`, 76 seconds (worker commit `5241efd6ac` on agent/codex-3, gate commit
+`3fdf23c5b9`). The continuation that was run only to measure the time: T1–T3 officially built 14.3 minutes into it,
+final message at 26.8 minutes; both legs together 208.4 minutes (root module built at 195.9). Exact types for T1, T2;
+T3 = the accepted reduction minus `hY`, `hQ`; 5 modules, 1,290 lines; 21 probes in both legs (12 failed, 1 killed by
+the cap), 5 official builds, all passed at the first attempt; closure 64,277 constants, the three standard axioms.
+
+Both are DUPLICATES kept for the comparison. Canonical scopes stay the ones accepted first: `lead_r18_row8_gen_n`
+(Row 8 general record) and `lead_r18_h2_a3_n` (A3, already the base of task E). The duplicates declare the same
+constant names: never put both object directories on one path.
+
+**The three completed pairs** (minutes from launch to the final message; official builds passed / of which at the first
+attempt; probes passed / failed / killed by the time cap; lines):
+
+| Task | Neon high | Carbon high |
+|---|---|---|
+| A — H1 assembly (environment work, a three-line proof) | 108.8; 1/1; 2/4/2; 70 | 99.7; 1/1; 2/4/1; 60 |
+| B — H2 leaf A3 (drafts of a Neon xhigh session existed) | 131.4; 5/5; 5/4/1; 1,310 | 208.4 in two legs (not closed in the 180-minute box); 5/5; 7/12/1; 1,290 |
+| D — Row 8 general record (from scratch) | 43.2; 4/4; 3/3/0; 702 | 74.7; 5/3; 5/1/0; 752 |
+
+All six submissions were gated CLOSED exactly as claimed in their final reports. Both A reports contained the same false
+statement about the import closure (found by the gate, harmless after the kernel re-check).
+
+**Running:** continuations C-N (6 of 10 model modules built) and C-C (8 of 12); E-N and E-C (first box, since 08:29:00Z).
+The machine is faster than in the morning: a gate build now takes 1–7 minutes (21 minutes at 07:45Z).
+
+## Round 18 log, 09:21Z (2026-11-25 UTC) — WINDING DOWN ON THE HUMAN'S CONDITION: THE LEAD IS NOT CONFIDENT OF FINISHING WITHIN A MONTH
+
+`poincare_4d_topological` is INCOMPLETE.
+
+The human asked for the percentages and set a condition: if the lead cannot be confident of finishing within the next
+month, the project pauses again. The lead's answer is no (ROUND18.md §13: about 90 named open items; no leaf of Row 10
+ever closed and one of eleven of Row 11; five ledger points in the last nine days on the strict ruler). From this entry
+on NOTHING NEW IS STARTED. Running sessions finish and are gated: C-N continuation, E-N, E-C, F-N, F-C, two scouts. The
+scale-up of ROUND18.md §12 is cancelled and no model is chosen.
+
+Percentages at this moment, strict ruler (unchanged since 2026-11-22 unless marked): weighted ledger about 41%
+(rows 1–3 100%, 4 50%, 5 30%, 6 29%, 7 50%, 8 27%, 9 100%, 10 19%, 11 9%, 12 50%, 13 25%, 14 15%). Frames: H1 100%
+(98% before today), H2 about 19% (4 of 21 rows; about 14% before today), H3–H5 10% (estimate), H6–H7 40% (estimate).
+A scout's reading (`claude-q/research/git_codex/lead_r18_scout_residual/SPEC.md`) says that today's H1 assembly closes
+one connection gap of row 4 and one of row 6 (4 of 6 and 3 of 7 connections, which would make the ledger about 43%);
+this is NOT counted: no gate has compared the audit's gap statements with `ownH1LeavesR22_holds`.
+
+C-C's continuation reported CLOSED at 09:15:10Z (12 of 12 model modules, both legs 233.9 minutes); its gate
+`AcceptR18H3ModelPackageC` is running.
+
+## Round 18 log, 09:24Z (2026-11-25 UTC) — C-C ACCEPTED: THE B-ACTIVE MODEL PACKAGE OF THE H3 STATEMENTS R5F IS BUILT (wind-down continues)
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes: a model closes no leaf.
+
+**C-C accepted** — gate `AcceptR18H3ModelPackageC`, first attempt, 7 minutes (worker commit `0e90909a1f` on the branch of
+claude-q, gate commit `7f88c4fa9d`). Gemini 4 Carbon high: 180.1 minutes in the box without closing (7 of 12 modules),
+closed 53.8 minutes into its continuation; both legs 233.9 minutes. Exact types (elaborated in the statements' context):
+`Poincare4D.H3Y.activePackageR5F_inhabited`, the closed terms `bActiveModelSceneR5F : H3SceneR5F` and
+`bActiveModelPackageR5F : PackageR5F bActiveModelSceneR5F`, `bActiveModel_is_active`, and
+`bActiveModel_obstruction_free` with the ten conjuncts of the brief. 12 modules, 2,300 lines, 498 worker constants;
+12 official builds, all passed at the first attempt; closure 48,560 constants, the three standard axioms; kernel
+re-check 1,462 checks, 0 failures. Claimed class = gated class.
+What it is: a MODEL (in `ModelFour`). It shows that the contract R5F is not contradictory on a B-active configuration
+and passes the positive forms of the obstruction checks. It is not the anchored H2/H3 object and closes no leaf of H3.
+What it allows: the statements R5F were PROPOSED pending exactly this package (checkpoint of 2026-11-22, §4); they can
+now be frozen and the master frame switched to them — a restart step, not done in the wind-down.
+
+Pair C so far: Carbon closed in 233.9 minutes; Neon's continuation is at 7 of 10 modules after 242 minutes (still
+running, box ends 11:06Z).
+
+## Round 18 log, 10:00Z (2026-11-25 UTC) — C-N ACCEPTED (PAIR C COMPLETE); ROUTE STUDY READ (wind-down continues)
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes.
+
+**C-N accepted** — gate `AcceptR18H3ModelPackageN`, first attempt, 8 minutes (worker commit `f50bdc7486` on the branch of
+codex-desk, gate commit `8df10956de`). Gemini 4 Neon high: 164.7 minutes in the box without closing, closed in a
+continuation of 103.0 minutes; both legs 267.6 minutes. The same five statements as C-C with exact types; 10 modules,
+2,627 lines; closure 48,493 constants, the three standard axioms; kernel re-check 1,606 checks, 0 failures. A duplicate:
+the canonical scope of the model package is `lead_r18_h3_pkg_c` (accepted first).
+Pair C: Carbon 233.9 minutes, Neon 267.6 (Carbon lower by 12.6%).
+
+**Route study** (ordered by the human; ROUND18.md §15, §16): both reports say there is no shorter proof and that a
+different architecture of the same proof is shorter — one frozen local disc embedding interface between the outer layer
+and the Casson-tower core, a skeleton of 22 leaves, the core not switched to gropes. They differ by about a factor of two
+on what is saved and on the calendar (2–3 against 3–5 months). The claims about the literature are from the models'
+memory and unverified.
+
+**Running:** E-N, E-C (box ends 11:29Z), F-N, F-C (11:55Z).
+
+## Round 18 log, 11:37Z (2026-11-25 UTC) — PAIR E GATED (BOTH REDUCED; THE ROW IS REPORTED FALSE AS FROZEN); F-N GATED (FIVE FINDINGS AGAINST THE ROW 10 FRAME CONFIRMED)
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes: no row and no leaf closed. Both results are about
+STATEMENTS, and both go against frames the project relies on.
+
+**Pair E — H2 row B1 on the layout R2. Neither model closed it; both reduced it to the same two clauses and both report
+that those two clauses are false as frozen.**
+- E-N, Gemini 4 Neon high, 171.7 minutes: gate `AcceptR18H2B1ReducedN`, first attempt (worker commit `92da74b5e7` on the
+  branch of codex, gate commit `e59d2ce7ee`). Exact types of the brief: (a) `Poincare4D.H2N.faceMaps_on_jointR2` (an
+  inhabitant of `SlabFaceMapsR2` on the push at every index, 0 included) and (d) `b1_on_jointR2_of` (B1 on
+  `jointLayoutR2` from the face maps and `Pi1Data` of `Yplus i`, `Qplus i`). 8 modules, 1,423 lines, 275 constants;
+  8 official builds, all passed at the first attempt; closure 64,673 constants, three standard axioms.
+- E-C, Gemini 4 Carbon high, 172.8 minutes: gate `AcceptR18H2B1ReducedC`, first attempt (worker commit `701d73f1c0` on
+  the branch of codex-4, gate commit `c6e1c3ed38`). The same (a) and (d) with exact types, and in addition
+  `yplus_pi1Data_iff_chamber`, `qplus_pi1Data_iff_chamber`: on R2, `Pi1Data` of `Yplus i` (of `Qplus i`) is EQUIVALENT
+  to `Pi1Data` of the pushed raw chamber alone. 2 modules, 539 lines, 65 constants; closure 63,362 constants.
+- Claimed class = gated class for both (REDUCED; (b), (c) NOT BUILT). Boundary checks clean. Duplicates for (a), (d):
+  the canonical scope is `lead_r18_h2_b1_n` (accepted first); `lead_r18_h2_b1_c` alone holds the two equivalences.
+- The finding, NOT COMPILED by either session: clauses (b), (c) — `Pi1Data` of `Yplus i` and of `Qplus i` for EVERY
+  `O : AnchoredOutput seed` — are false, hence the row as frozen. The H1 output records, per tail, the band provenance,
+  a neat smooth frontier and the invariants Inv1–Inv5; none of them stops a ball (Neon) or a boundary half-ball (Carbon)
+  from being removed from each tail, which leaves a chamber component that meets no lower face (`Pi1Data.lower_meets`
+  fails, index 0 included). The two sessions built different counterexamples independently. Neon has 5 of 13 modules of
+  its refutation officially built (in the accepted scope) and 8 unbuilt drafts in `dev/refutation_wip/`; Carbon has 7
+  unbuilt probe files. Second obstruction, argued by both and supported by Carbon's compiled equivalences: the short
+  slabs of R2 are DISJOINT from the chambers, so they cannot do what the attached slabs of Freedman's §10 do for the
+  fundamental group of the faces.
+- Consequence for the record (not a decision; nothing is adopted in the wind-down): the frozen H1 output is too weak
+  for the H2 rows B1 and B2 (`B2CStatementsR3b` consumes the same `Pi1Data`). H1 is 100% closed AS FROZEN; a
+  strengthened H1 output would add an obligation to H1, and a layout R3 with attached slabs would require A2 and A3 to
+  be re-proved (they hold on R2). H2 stays at 4 of 21 rows (E1, A1, A2, A3), about 19%, with that risk attached.
+- By the rule of ROUND18.md §12 task E is taken by nobody: neither closed, and each has one of the clauses (a)–(c).
+
+**F-N — independent attack of the Row 10 frame R4.5: accepted** — gate `AcceptR18Row10AttackN`, second attempt (the
+first failed on three lines of the lead's own check file, which lacked `noncomputable`; every check of the worker's
+constants had passed), worker commit `fc701ffdaa` on the branch of codex-3, gate commit `6ef3c9e75e`. Gemini 4 Neon
+high, 132.2 minutes of the 180. First line of its report: FALSE 2, EMPTY/TRIVIAL 3, SURVIVES 5, NOT ATTACKED 0. The
+five findings are CONFIRMED: the lead restated each in its own words in the gate and the kernel accepted the worker's
+constants as proofs (5 modules, 1,101 lines, 195 constants; closure 98,597 constants, three standard axioms).
+1. `CF` FALSE in general: on an explicit pinched tower of the frame's own type `RepairedFramedTower` the leaf
+   `ClosedFrameLeafR45` is empty, on every tree (`cf_false_on_pinched`). The author's ledger had this as a prose caveat
+   ("survives on actual H3 frames").
+2. `J` EMPTY on the frame's own canonical witness `(canonicalRepairedFramedTower Q, closedFrameOnCorrectedStage …)`,
+   for every `P`, every `U` and every nonterminal `Q`: that closed frame meets the physical boundary off the root mark.
+3. Chain FALSE on that witness: `MarkedStageChoice` is empty on `canonicalRepairedFramedTower Q`, so the frozen
+   conclusion `R41.row10Target` is FALSE there, for every nonterminal `Q`. The frame's joint-chain theorems
+   (`canonical_joint_chain_R45` and its two companions) pick this witness and are therefore vacuous from `J` on.
+4. `O` TRIVIAL: `OrderedAssociation T` is inhabited on every nonterminal tree with no geometric input; the leaf `O`
+   holds outright in the telescope. NOT counted as a closed leaf: its content was meant to couple with `M`.
+5. `Bind` EMPTY for a meeting choice with a thinner collar: `M` is fixed before the binding it has to fit.
+SURVIVES for `P`, `U`, `M`, `SphereSource`, `B8` rest on compiled probes (inputs on four trees; `B8` independent of the
+two chosen homeomorphisms) and are not gated. Proposed repairs under new names R46 (an interior-contact closed frame
+carried by `F`; one coupled leaf for `O`, `M`, `Bind`; a tapered witness on every tree) are PROPOSALS — not adopted.
+Row 10 stays at 3 closed of 16 (19%): the count never credited the open statements, and it is not raised for `O`.
+The report also notes that `R41.row10Target` is not what the frozen H4/H5 consumer (`H4aTarget` over
+`ThreadingRequestR3`) takes: a bridge or a migration is still needed (known: one of the three bridges of the audit).
+
+**Running:** F-C (box ends 11:55Z). Then: the comparison, the checkpoint, PAUSED.
+
+## Round 18 log, 12:26Z (2026-11-25 UTC) — F-C GATED; THE COMPARISON IS COMPLETE; ROUND 18 ENDS; PAUSED
+
+`poincare_4d_topological` is INCOMPLETE. No percentage changes. Nothing is running.
+
+**F-C accepted** — gate `AcceptR18Row10AttackC`, first attempt (worker commit `6e6691183c` on the branch of codex-2,
+gate commit `317f4cb246`). Gemini 4 Carbon high, 208.7 minutes, 28.7 over its hard box of 180. FALSE 4, SURVIVES 6. The
+four findings are the same defects the Neon session found (CF, J, the chain, Bind), reached independently and confirmed
+through the lead's restatements; J in a stronger form (empty for EVERY closed frame of the canonical tower). It did not
+find that `O` is trivial. It adds a compiled conclusion check: the four-spine conclusion that the master frame R4 reads
+implies `R41.row10Target`, not conversely — the frame R4.5 concludes the weaker statement. 6 modules, 1,568 lines, 262
+constants, 6 official builds all at the first attempt; closure 98,927 constants, three standard axioms.
+
+**The comparison** (ROUND18.md §17, §18; checkpoint §6). By the rule fixed in advance: B and D to Neon (37% and 42%
+fewer minutes), C to Carbon (13% fewer), E to nobody → **Neon high, two counted tasks to one.** A small sample. On the
+two tasks about truth (E, F) the two models agreed on every defect both examined. No scale-up: the round ends on the
+human's one-month condition.
+
+**Status in percentages, one ruler (strict), unchanged by the round:** weighted ledger about 41% (at most 36% on 11-16,
+about 40% on 11-21, about 41% on 11-22). Frames: H1 100% as frozen (98% before the round) — with the finding of task E
+that its frozen output is too weak for H2; H2 about 19% (4 of 21 rows; 14% before); H3–H5 10% and H6–H7 40%
+(estimates). Master frame R4: 46 named open leaves. Rows 8, 10, 11: 27%, 19%, 9% by leaf count; the Row 10 frame is
+shown defective in five open statements and concludes less than its consumer takes.
+
+**Closed:** the last worker run ended 12:24:00Z. Checkpoint frozen in `coord/resumptions/20261125-checkpoint/`
+(`CHECKPOINT.md`, `GATES_R18.txt`, `THREADS_R18.txt`, `HEADS.txt`). `CURRENT.md` says PAUSED. Nothing pushed to GitHub
+(not asked). A restart needs the human's instruction; the human's condition: the lead confident of finishing in a month.
