@@ -1323,6 +1323,7 @@ private lemma exists_gap_around_Icc_bc {A_bot B_top u v : ℝ}
     · have : d₀ ≤ (u - A_bot) / 2 := min_le_left _ _; linarith
     · have : d₀ ≤ (B_top - v) / 2 := min_le_right _ _; linarith
 
+omit [SecondCountableTopology P] [LocallyCompactSpace P] in
 private theorem move_single_crit_down_bc
     {U : Set P} {r_sm : CappedCylinder U → ℝ}
     (hr_cont : Continuous r_sm) (hr_prop : Tendsto r_sm (cocompact (CappedCylinder U)) atTop)
@@ -1558,6 +1559,7 @@ private theorem move_single_crit_down_bc
             by rw [hst₁_pi]; exact ⟨by linarith [hc_Ioo.1], hc_Ioo.2⟩, hst₁_other⟩
   exact hind (S_between st).card st hpi_gt_lo hidx_le rfl
 
+omit [SecondCountableTopology P] [LocallyCompactSpace P] in
 private lemma move_finset_down_in_slab_bc
     {U : Set P} {r_sm : CappedCylinder U → ℝ}
     (hr_cont : Continuous r_sm) (hr_prop : Tendsto r_sm (cocompact (CappedCylinder U)) atTop)
@@ -2471,7 +2473,7 @@ def mkWallTrappedSelfIndexedOfInteriorEdit_5d
   have hZ_closed : IsClosed Z :=
     hK_lf.isClosed_iUnion fun i => ((hK_cpt i).image continuous_subtype_val).isClosed
   let F_new : CappedCylinder U → ℝ := fun z => if hz : z ∈ CappedInterior U then g_new ⟨z, hz⟩ else S.F_self z
-  have hFnew_int : ∀ w : CappedInterior U, F_new w.1 = g_new w := fun w => dif_pos w.2
+  have hFnew_int : ∀ w : CappedInterior U, F_new w.1 = g_new w := fun w => by simp [F_new, w.2]
   have hFnew_comp : (F_new ∘ Subtype.val : CappedInterior U → ℝ) = g_new := funext hFnew_int
   have hFnew_out : ∀ z : CappedCylinder U, (∀ i, z ∉ (Subtype.val : CappedInterior U → CappedCylinder U) '' K i) →
       F_new z = S.F_self z := fun z hz => by
@@ -2498,11 +2500,11 @@ def mkWallTrappedSelfIndexedOfInteriorEdit_5d
   have hFnew_bot : ∀ x : P, F_new (cappedBottom U x) = -(1 / 2 : ℝ) := fun x => by
     have hnot : cappedBottom U x ∉ CappedInterior U := fun h => by
       have : (0 : ℝ) < (cappedBottom U x).1.2 := h.1; change (0 : ℝ) < 0 at this; exact lt_irrefl _ this
-    rw [show F_new (cappedBottom U x) = S.F_self (cappedBottom U x) from dif_neg hnot, S.F_self_bot x]
+    rw [show F_new (cappedBottom U x) = S.F_self (cappedBottom U x) by simp [F_new, hnot], S.F_self_bot x]
   have hFnew_top : ∀ u : U, F_new (cappedTop U u) = (11 / 2 : ℝ) := fun u => by
     have hnot : cappedTop U u ∉ CappedInterior U := fun h => by
       have : ((cappedTop U u).1.2 : ℝ) < 1 := h.2; change (1 : ℝ) < 1 at this; exact lt_irrefl _ this
-    rw [show F_new (cappedTop U u) = S.F_self (cappedTop U u) from dif_neg hnot, S.F_self_top u]
+    rw [show F_new (cappedTop U u) = S.F_self (cappedTop U u) by simp [F_new, hnot], S.F_self_top u]
   have hreg_five : ∀ (j : Fin 5) (w : CappedInterior U), F_new w.1 = (j.1 : ℝ) + 1 / 2 →
       ¬ IsCriticalPt 5 (F_new ∘ Subtype.val) w := fun j w hw hcw => by
     rw [hFnew_comp] at hcw
@@ -2639,20 +2641,20 @@ theorem exists_wallTrapped_simultaneous_23_birth_5d
       (∀ i, (e_box i).symm '' Metric.closedBall (0 : Euc5) (R i) ⊆ W i) ∧
       (∀ i, IsCompact (K_box i) ∧ K_box i ⊆ W i) ∧
       Continuous F_born ∧
-      ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (F_born ∘ Subtype.val) ∧
-      IsMorse 5 (F_born ∘ Subtype.val) ∧
+      ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) ∧
+      IsMorse 5 (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) ∧
       (∀ z : CappedCylinder U, (∀ i, z ∉ (Subtype.val : CappedInterior U → CappedCylinder U) '' K_box i) →
         F_born z = S.F_self z) ∧
       (∀ w : CappedInterior U, (∀ i, w ∉ K_box i) → X_born.toFun w = S.X_self.toFun w) ∧
-      (∀ w : CappedInterior U, 0 ≤ X_born.lieDeriv (F_born ∘ Subtype.val) w) ∧
-      (∀ w : CappedInterior U, 0 < X_born.lieDeriv (F_born ∘ Subtype.val) w ↔
-        ¬ IsCriticalPt 5 (F_born ∘ Subtype.val) w) ∧
+      (∀ w : CappedInterior U, 0 ≤ X_born.lieDeriv (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) w) ∧
+      (∀ w : CappedInterior U, 0 < X_born.lieDeriv (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) w ↔
+        ¬ IsCriticalPt 5 (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) w) ∧
       HasAlternatingWallSigns S.r_sm S.slabCut S.δ_wall true X_born ∧
       (∃ V₀_b V₁_b : Set (CappedCylinder U), IsOpen V₀_b ∧ IsOpen V₁_b ∧
         Set.range (cappedBottom U) ⊆ V₀_b ∧ Set.range (cappedTop U) ⊆ V₁_b ∧
         ∀ w ∈ V₀_b ∪ V₁_b, F_born w = S.F_self w) ∧
       (∀ i, ∀ y ∈ Metric.ball (0 : Euc5) (R i),
-        IsCriticalPt 5 (F_born ∘ Subtype.val) ((e_box i).symm y) ↔
+        IsCriticalPt 5 (F_born ∘ (Subtype.val : CappedInterior U → CappedCylinder U)) ((e_box i).symm y) ↔
           y = localBirth23_p2 (δ_b i) ∨ y = localBirth23_p3 (δ_b i)) ∧
       (∀ i, S.F_self (p₀ i).1 - η_h i < F_born ((e_box i).symm (localBirth23_p2 (δ_b i))).1 ∧
         F_born ((e_box i).symm (localBirth23_p2 (δ_b i))).1 < F_born ((e_box i).symm (localBirth23_p3 (δ_b i))).1 ∧
@@ -2681,7 +2683,7 @@ theorem exists_wallTrapped_simultaneous_23_birth_5d
   have hZ_closed : IsClosed Z :=
     hK_lf_cyl.isClosed_iUnion fun i => ((hK_box i).1.image continuous_subtype_val).isClosed
   let F_born : CappedCylinder U → ℝ := fun z => if hz : z ∈ CappedInterior U then g_born ⟨z, hz⟩ else S.F_self z
-  have hFborn_int : ∀ w : CappedInterior U, F_born w.1 = g_born w := fun w => dif_pos w.2
+  have hFborn_int : ∀ w : CappedInterior U, F_born w.1 = g_born w := fun w => by simp [F_born, w.2]
   have hFborn_comp : (F_born ∘ Subtype.val : CappedInterior U → ℝ) = g_born := funext hFborn_int
   have hFborn_out : ∀ z : CappedCylinder U,
       (∀ i, z ∉ (Subtype.val : CappedInterior U → CappedCylinder U) '' K_box i) →
@@ -2737,15 +2739,16 @@ theorem exists_wallTrapped_simultaneous_23_birth_5d
         have hwZ : w ∉ Z := by rcases hw with ⟨_, h⟩ | ⟨_, h⟩ <;> exact h
         exact hFborn_out w fun i hi => hwZ (Set.mem_iUnion.mpr ⟨i, hi⟩)⟩,
     fun i y hy => by rw [hFborn_comp]; exact hcrit_ball i y hy,
-    fun i => by simpa only [hFborn_int] using hvals i,
+    fun i => by simpa only [hFborn_int, Function.comp_apply] using hvals i,
     hcirc⟩
 
 /-- **Wall-Trapped Simultaneous Milnor Cancellation (`exists_wallTrapped_simultaneous_cancellation_5d`)**:
 Given `hCancel : SimultaneousMilnorCancellation5D` and ANY pairwise-disjoint locally finite
 (in `CappedCylinder U`) family of wall-free open cancellation neighborhoods `W₀ i ⊆ CappedInterior U`
-with `-(1/2) < a i`, `b i < 11/2` satisfying the exact Milnor cancellation hypotheses on
-`(S.F_self ∘ Subtype.val, S.X_self)`, simultaneously cancels ALL pairs `(p i, q i)` and returns a
-complete `(S' : WallTrappedSelfIndexedStructure hU D eU δ, C_col' : CappedBoundaryCollarData5D S')`
+satisfying the exact Milnor cancellation hypotheses on `(S.F_self ∘ Subtype.val, S.X_self)`,
+simultaneously cancels ALL pairs `(p i, q i)` (automatically preserving the interior value range
+`(-1/2, 11/2)` via Fermat's theorem on compact `K_supp i` since `g_new` is regular on `W₀ i`!)
+and returns a complete `(S' : WallTrappedSelfIndexedStructure hU D eU δ, C_col' : CappedBoundaryCollarData5D S')`
 with identical `Wctrl`, `r_sm`, `slabCut`, `δ_wall`, and exact surviving critical set
 `Crit(S') = Crit(S) \ ⋃ i, W₀ i`! -/
 theorem exists_wallTrapped_simultaneous_cancellation_5d
@@ -2772,7 +2775,6 @@ theorem exists_wallTrapped_simultaneous_cancellation_5d
     (hsp : ∀ i, 0 < s_p i) (hsp_lt : ∀ i, s_p i < r_p i / 4)
     (hsq : ∀ i, 0 < s_q i) (hsq_lt : ∀ i, s_q i < r_q i / 5)
     (hT₀ : ∀ i, 0 < T₀ i)
-    (ha_bot : ∀ i, -(1 / 2 : ℝ) < a i) (hb_top : ∀ i, b i < 11 / 2)
     (hFa_p : ∀ i, a i < S.F_self (p i).1 - (r_p i) ^ 2)
     (hFpq_lt : ∀ i, S.F_self (p i).1 + (r_p i) ^ 2 < S.F_self (q i).1 - (r_q i) ^ 2)
     (hFq_b : ∀ i, S.F_self (q i).1 + (r_q i) ^ 2 < b i)
@@ -2810,12 +2812,7 @@ theorem exists_wallTrapped_simultaneous_cancellation_5d
       ∃ T > 0, (∀ t ∈ Set.Icc (-T) (0 : ℝ), Φ₀ i t ((φ_q i).symm y) ∈ W₀ i) ∧ S.F_self (Φ₀ i (-T) ((φ_q i).symm y)).1 < a i)
     (hSs_p_transit : ∀ i, ∀ y ∈ Metric.sphere (0 : Euc5) (3 * r_p i / 4),
       projV4 (k i) (dropCoord (k i) y) = 0 → y (k i) = 0 →
-      ∃ T > 0, (∀ t ∈ Set.Icc (-T) (0 : ℝ), Φ₀ i t ((φ_p i).symm y) ∈ W₀ i) ∧ S.F_self (Φ₀ i (-T) ((φ_p i).symm y)).1 < a i)
-    (hg_new_bounds : ∀ (g_new : CappedInterior U → ℝ) (K_supp : ι → Set (CappedInterior U)),
-      (∀ i, K_supp i ⊆ W₀ i ∧ K_supp i ⊆ {x | a i < S.F_self x.1 ∧ S.F_self x.1 < b i}) →
-      (∀ x, (∀ i, x ∉ K_supp i) → g_new x = S.F_self x.1) →
-      (∀ i, ∀ x ∈ W₀ i, ¬ IsCriticalPt 5 g_new x) →
-      ∀ x : CappedInterior U, -(1 / 2 : ℝ) < g_new x ∧ g_new x < 11 / 2) :
+      ∃ T > 0, (∀ t ∈ Set.Icc (-T) (0 : ℝ), Φ₀ i t ((φ_p i).symm y) ∈ W₀ i) ∧ S.F_self (Φ₀ i (-T) ((φ_p i).symm y)).1 < a i) :
     ∃ (S' : WallTrappedSelfIndexedStructure hU D eU δ) (_ : CappedBoundaryCollarData5D S'),
       S'.Wctrl = S.Wctrl ∧ S'.r_sm = S.r_sm ∧ S'.slabCut = S.slabCut ∧ S'.δ_wall = S.δ_wall ∧
       (∀ w : CappedInterior U, IsCriticalPt 5 (S'.F_self ∘ Subtype.val) w ↔
@@ -2880,7 +2877,7 @@ theorem exists_wallTrapped_simultaneous_cancellation_5d
     have hcx' := (hcrit_iff x).mp hcx
     have hout : ∀ i, x ∉ K_supp i := fun i hi => hcx'.2 i ((hK_spec i).2.1 hi)
     have hev := hg_ev_out x hout
-    obtain ⟨U_e, hUe_sub, hUe_open, hx_Ue⟩ := mem_nhds_iff.mp hev
+    obtain ⟨U_e, hUe_sub, hUe_open, hx_Ue⟩ := _root_.mem_nhds_iff.mp hev
     let V : Set (CappedInterior U) := φ'.source ∩ U_e
     have hV_open : IsOpen V := φ'.open_source.inter hUe_open
     let φ'' : OpenPartialHomeomorph (CappedInterior U) (Euc 5) := φ'.restrOpen V hV_open
@@ -2901,7 +2898,75 @@ theorem exists_wallTrapped_simultaneous_cancellation_5d
     have hcw' := (hcrit_iff w).mp hcw
     rw [hg_out w fun i hi => hcw'.2 i ((hK_spec i).2.1 hi)]
     exact S.self_indexed w hcw'.1
-  have hbounds := hg_new_bounds g_new K_supp (fun i => (hK_spec i).2) hg_out hW₀_nc
+  have hbounds : ∀ x : CappedInterior U, -(1 / 2 : ℝ) < g_new x ∧ g_new x < 11 / 2 := by
+    intro x
+    by_cases hxK : ∃ i, x ∈ K_supp i
+    · rcases hxK with ⟨i, hxi⟩
+      have hK_ne : (K_supp i).Nonempty := ⟨x, hxi⟩
+      have hW_out : ∀ y ∈ W₀ i, y ∉ K_supp i → g_new y = S.F_self y.1 := fun y hyW hyK =>
+        hg_out y fun j hj => by
+          have hji : j = i := by
+            by_contra hne
+            exact Set.disjoint_left.mp (hW₀_pw hne) ((hK_spec j).2.1 hj) hyW
+          exact hyK (hji ▸ hj)
+      constructor
+      · obtain ⟨x₀, hx₀K, hx₀_min⟩ :=
+          (hK_spec i).1.exists_isMinOn hK_ne hg_sm.continuous.continuousOn
+        have hx₀_lt : -(1 / 2 : ℝ) < g_new x₀ := by
+          by_contra hle
+          push Not at hle
+          have hminW : ∀ y ∈ W₀ i, g_new x₀ ≤ g_new y := fun y hyW => by
+            by_cases hyK : y ∈ K_supp i
+            · exact hx₀_min hyK
+            · rw [hW_out y hyW hyK]; linarith [(S.F_self_int_bounds y).1]
+          let e := chartAt (Euc 5) x₀
+          have hx₀_src : x₀ ∈ e.source := mem_chart_source (Euc 5) x₀
+          have hO_open : IsOpen (e.target ∩ e.symm ⁻¹' W₀ i) :=
+            e.continuousOn_symm.isOpen_inter_preimage e.open_target (hW₀_open i)
+          have hO_mem : e x₀ ∈ e.target ∩ e.symm ⁻¹' W₀ i :=
+            ⟨e.map_source hx₀_src,
+              by rw [Set.mem_preimage, e.left_inv hx₀_src]; exact (hK_spec i).2.1 hx₀K⟩
+          have hloc : IsLocalMin (localRep 5 g_new x₀) (extChartAt (𝓘(ℝ, Euc 5)) x₀ x₀) := by
+            change ∀ᶠ y in 𝓝 (e x₀), localRep 5 g_new x₀ (e x₀) ≤ localRep 5 g_new x₀ y
+            filter_upwards [hO_open.mem_nhds hO_mem] with y hy
+            have heval₀ : localRep 5 g_new x₀ (e x₀) = g_new x₀ := by
+              change g_new (e.symm (e x₀)) = g_new x₀; rw [e.left_inv hx₀_src]
+            rw [heval₀]
+            exact hminW (e.symm y) hy.2
+          have hcrit : IsCriticalPt 5 g_new x₀ :=
+            (isCriticalPt_iff_localRep (hg_sm.mdifferentiable (by simp) x₀)).mpr hloc.fderiv_eq_zero
+          exact hW₀_nc i x₀ ((hK_spec i).2.1 hx₀K) hcrit
+        exact lt_of_lt_of_le hx₀_lt (hx₀_min hxi)
+      · obtain ⟨x₀, hx₀K, hx₀_max⟩ :=
+          (hK_spec i).1.exists_isMaxOn hK_ne hg_sm.continuous.continuousOn
+        have hx₀_lt : g_new x₀ < 11 / 2 := by
+          by_contra hge
+          push Not at hge
+          have hmaxW : ∀ y ∈ W₀ i, g_new y ≤ g_new x₀ := fun y hyW => by
+            by_cases hyK : y ∈ K_supp i
+            · exact hx₀_max hyK
+            · rw [hW_out y hyW hyK]; linarith [(S.F_self_int_bounds y).2]
+          let e := chartAt (Euc 5) x₀
+          have hx₀_src : x₀ ∈ e.source := mem_chart_source (Euc 5) x₀
+          have hO_open : IsOpen (e.target ∩ e.symm ⁻¹' W₀ i) :=
+            e.continuousOn_symm.isOpen_inter_preimage e.open_target (hW₀_open i)
+          have hO_mem : e x₀ ∈ e.target ∩ e.symm ⁻¹' W₀ i :=
+            ⟨e.map_source hx₀_src,
+              by rw [Set.mem_preimage, e.left_inv hx₀_src]; exact (hK_spec i).2.1 hx₀K⟩
+          have hloc : IsLocalMax (localRep 5 g_new x₀) (extChartAt (𝓘(ℝ, Euc 5)) x₀ x₀) := by
+            change ∀ᶠ y in 𝓝 (e x₀), localRep 5 g_new x₀ y ≤ localRep 5 g_new x₀ (e x₀)
+            filter_upwards [hO_open.mem_nhds hO_mem] with y hy
+            have heval₀ : localRep 5 g_new x₀ (e x₀) = g_new x₀ := by
+              change g_new (e.symm (e x₀)) = g_new x₀; rw [e.left_inv hx₀_src]
+            rw [heval₀]
+            exact hmaxW (e.symm y) hy.2
+          have hcrit : IsCriticalPt 5 g_new x₀ :=
+            (isCriticalPt_iff_localRep (hg_sm.mdifferentiable (by simp) x₀)).mpr hloc.fderiv_eq_zero
+          exact hW₀_nc i x₀ ((hK_spec i).2.1 hx₀K) hcrit
+        exact lt_of_le_of_lt (hx₀_max hxi) hx₀_lt
+    · push Not at hxK
+      rw [hg_out x hxK]
+      exact S.F_self_int_bounds x
   let built := mkWallTrappedSelfIndexedOfInteriorEdit_5d S C_col K_supp (fun i => (hK_spec i).1) hK_lf_cyl
     g_new X_new S.critIdx hg_sm hg_out hbounds (hMorse S.F_self_isMorse) hcrit_fin hcrit_nw
     hcritIdx_uniq hself hX_nn hX_pos hX_walls
@@ -2914,7 +2979,9 @@ theorem exists_wallTrapped_simultaneous_cancellation_5d
     refine ⟨by rw [built.2.2.2.2.2.2.2.2], ?_⟩
     change (built.1.1.F_self ∘ Subtype.val) w = S.F_self w.1
     rw [built.2.2.2.2.2.2.1, hg_out w fun i hi => hcw'.2 i ((hK_spec i).2.1 hi)]
+    rfl
 
+omit [SecondCountableTopology P] in
 /-- **Unconditional Controlled Middle-Level Loop Filling (`exists_middleLevel_controlled_nullhomotopy_5d`)**:
 Chains `exists_wallTrapped_gradient_projection_middleLevel_5d` and
 `exists_middleLevel_disc_of_projection_5d` unconditionally on ANY
@@ -3009,8 +3076,8 @@ theorem exists_middleLevel_smooth_isotopies_and_collar_twist_5d
             ((S.X_self.lieDeriv (S.F_self ∘ Subtype.val) (Ψ (H i ((s - c) / ε) θ, s)))⁻¹ •
               chartVec e X_tw.toFun (e (Ψ (H i ((s - c) / ε) θ, s)))) s) := by
   classical
-  letI : ChartedSpace Euc4 (S.intermediateLevel 2) := S.intermediateLevelChartedSpace 2
-  letI : IsManifold (𝓘(ℝ, Euc4)) ∞ (S.intermediateLevel 2) := S.intermediateLevel_isManifold 2
+  let : ChartedSpace Euc4 (S.intermediateLevel 2) := S.intermediateLevelChartedSpace 2
+  let : IsManifold (𝓘(ℝ, Euc4)) ∞ (S.intermediateLevel 2) := S.intermediateLevel_isManifold 2
   -- Step 1: Smooth each continuous homotopy `H₀_cont i` via `exists_smooth_circle_homotopy_4d`!
   have hsm_all := fun i : ι => exists_smooth_circle_homotopy_4d (hUiso_open i) (hγ₀_sm i) (hγ₁_sm i)
     (hγ₀_per i) (hγ₁_per i) (hγ₀_U i) (hγ₁_U i) (hD₀_cont i) (hD₀_bdry i)
@@ -3046,7 +3113,8 @@ variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactS
 Given `hCancel : SimultaneousMilnorCancellation5D` and a wall-trapped self-indexed Morse structure
 `(S₀, C₀)` on `CappedCylinder U` with `[ContractibleSpace P]`, eliminates all index-`0` and
 index-`5` critical points while preserving `Wctrl` and `CappedBoundaryCollarData5D`. -/
-def WallTrappedZeroFiveEliminationHyp5D (hCancel : SimultaneousMilnorCancellation5D.{0, 0}) : Prop :=
+def WallTrappedZeroFiveEliminationHyp5D : Prop :=
+  SimultaneousMilnorCancellation5D.{0, 0} →
   ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
     [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
     {U : Set P} {hU : IsOpen U} {D : CappedProperEndData U} {eU : U ≃ₜ Euc4} {δ : ControlRadius}
@@ -3063,7 +3131,8 @@ Given `hCancel : SimultaneousMilnorCancellation5D` and a `0/5`-free wall-trapped
 structure `(S₁, C₁)` on `CappedCylinder U` with `[ContractibleSpace P]`, executes `1 → 3` and
 `4 → 2` handle trading together with same-leveling (`F_self = 2` on index-2, `F_self = 3` on
 index-3) while preserving `Wctrl` and `CappedBoundaryCollarData5D`. -/
-def WallTrappedOneFourTradingAndSameLevelHyp5D (hCancel : SimultaneousMilnorCancellation5D.{0, 0}) : Prop :=
+def WallTrappedOneFourTradingAndSameLevelHyp5D : Prop :=
+  SimultaneousMilnorCancellation5D.{0, 0} →
   ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
     [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
     {U : Set P} {hU : IsOpen U} {D : CappedProperEndData U} {eU : U ≃ₜ Euc4} {δ : ControlRadius}
@@ -3094,8 +3163,8 @@ theorem exists_pure23_sameLevel_and_regular23_package_of_handleTrading_5d
     (hL₀_proper : IsProperMap L₀)
     (δ : ControlRadius) (hδ_le : ∀ t : HalfLine, δ t ≤ 1 / 8)
     (hCancel : SimultaneousMilnorCancellation5D.{0, 0})
-    (hElim05 : WallTrappedZeroFiveEliminationHyp5D hCancel)
-    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D hCancel) :
+    (hElim05 : WallTrappedZeroFiveEliminationHyp5D)
+    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D) :
     ∃ (S_23 : WallTrappedSelfIndexedStructure hU D eU δ)
       (_ : CappedBoundaryCollarData5D S_23)
       (_ : Pure23RegularCobordismPackage5D S_23),
@@ -3108,8 +3177,8 @@ theorem exists_pure23_sameLevel_and_regular23_package_of_handleTrading_5d
           δ (S_23.Wctrl.r (cappedBottom U (L₀ (t, x))))) := by
   obtain ⟨S₀, C₀, hL₀_track⟩ :=
     exists_wall_trapped_self_indexed_structure_with_L0_and_boundaryCollar_5d hU D eU L₀ hL₀_proper δ
-  obtain ⟨S₁, C₁, hW₁, hNo05⟩ := hElim05 S₀ C₀ hδ_le
-  obtain ⟨S_23, C_23, hW₂, hPure23, hSameLevel⟩ := hTrade14 S₁ C₁ hNo05 hδ_le
+  obtain ⟨S₁, C₁, hW₁, hNo05⟩ := hElim05 hCancel S₀ C₀ hδ_le
+  obtain ⟨S_23, C_23, hW₂, hPure23, hSameLevel⟩ := hTrade14 hCancel S₁ C₁ hNo05 hδ_le
   obtain ⟨pkg⟩ := exists_regular23_cobordism_and_slabControl_of_pure23_morse_5d S_23 hPure23 hSameLevel C_23
   refine ⟨S_23, C_23, pkg, hPure23, hSameLevel, ?_⟩
   rw [hW₂, hW₁]
@@ -3179,8 +3248,8 @@ Directly discharges the EXACT `BKKPR20Step1BObligation5D` target in
 `wallTrappedSelfIndexedStructure_weakenRadius`), from `hCancel`, `hElim05`, and `hTrade14`! -/
 theorem bkkpr20Step1BObligation5D_of_handleTrading_5d
     (hCancel : SimultaneousMilnorCancellation5D.{0, 0})
-    (hElim05 : WallTrappedZeroFiveEliminationHyp5D hCancel)
-    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D hCancel) :
+    (hElim05 : WallTrappedZeroFiveEliminationHyp5D)
+    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D) :
     BKKPR20Step1BObligation5D := by
   intro P _ _ _ _ _ _ U hU D eU L₀ hL₀_proper δ_in
   let δ_cl : ControlRadius :=
@@ -3212,8 +3281,8 @@ theorem exists_step1B_data_of_handleTrading_5d
     (hL₀_proper : IsProperMap L₀)
     (δ_in : ControlRadius)
     (hCancel : SimultaneousMilnorCancellation5D.{0, 0})
-    (hElim05 : WallTrappedZeroFiveEliminationHyp5D hCancel)
-    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D hCancel) :
+    (hElim05 : WallTrappedZeroFiveEliminationHyp5D)
+    (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D) :
     ∃ S : WallTrappedSelfIndexedStructure hU D eU δ_in,
       (∀ w : CappedInterior U, IsCriticalPt 5 (S.F_self ∘ Subtype.val) w →
         (S.critIdx w).1 = 2 ∨ (S.critIdx w).1 = 3) ∧
@@ -3286,13 +3355,60 @@ theorem nonvacuity_wallTrapped_boundaryCollar_with_L0_euc4 (δ : ControlRadius) 
             rw [hpre]
             exact (hK1.prod isCompact_univ).image e.symm.continuous
           exact (isCompact_univ.prod hK2).of_isClosed_subset
-            (hK.isClosed.preimage (by fun_prop)) hsub }
+            (hK.isClosed.preimage (by fun_prop)) hsub
+        r₁ := ⟨fun w => ⟨w.1.1, trivial⟩, (continuous_fst.comp continuous_subtype_val).subtype_mk _⟩
+        R₁ :=
+          { toFun := fun p =>
+              ⟨(p.2.1.1, ⟨1 - (p.1 : ℝ) * (1 - (p.2.1.2 : ℝ)),
+                by nlinarith [p.1.2.1, p.1.2.2, p.2.1.2.2.1, p.2.1.2.2.2],
+                by nlinarith [p.1.2.1, p.1.2.2, p.2.1.2.2.1, p.2.1.2.2.2]⟩), Or.inr trivial⟩
+            continuous_toFun :=
+              ((continuous_fst.comp (continuous_subtype_val.comp continuous_snd)).prodMk
+                ((continuous_const.sub ((continuous_subtype_val.comp continuous_fst).mul
+                  (continuous_const.sub (continuous_subtype_val.comp
+                    (continuous_snd.comp (continuous_subtype_val.comp continuous_snd)))))).subtype_mk _)).subtype_mk _
+            map_zero_left := fun w => Subtype.ext (Prod.ext rfl (Subtype.ext (by simp [cappedTop])))
+            map_one_left := fun w => Subtype.ext (Prod.ext rfl (Subtype.ext (by simp))) }
+        hR₁_proper := by
+          rw [isProperMap_iff_isCompact_preimage]
+          refine ⟨by fun_prop, fun K hK => ?_⟩
+          have hK1 : IsCompact ((fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) '' K) :=
+            hK.image (continuous_fst.comp continuous_subtype_val)
+          let eC : CappedCylinder (Set.univ : Set Euc4) ≃ₜ Euc4 × unitInterval :=
+            { toFun := fun w => w.1
+              invFun := fun q => ⟨q, Or.inr trivial⟩
+              left_inv := fun _ => rfl
+              right_inv := fun _ => rfl
+              continuous_toFun := continuous_subtype_val
+              continuous_invFun := continuous_id.subtype_mk _ }
+          have hK2 : IsCompact ((fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) ⁻¹'
+              ((fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) '' K)) := by
+            have hpre : (fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) ⁻¹'
+                ((fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) '' K) =
+                eC.symm '' (((fun w : CappedCylinder (Set.univ : Set Euc4) => w.1.1) '' K) ×ˢ Set.univ) := by
+              ext w; constructor
+              · intro hw; exact ⟨w.1, ⟨hw, trivial⟩, rfl⟩
+              · rintro ⟨q, ⟨hq, _⟩, rfl⟩; exact hq
+            rw [hpre]
+            exact (hK1.prod isCompact_univ).image eC.symm.continuous
+          exact (isCompact_univ.prod hK2).of_isClosed_subset
+            (hK.isClosed.preimage (by fun_prop)) (fun ⟨_, _⟩ hw => ⟨trivial, ⟨_, hw, rfl⟩⟩) }
     ∃ (S : WallTrappedSelfIndexedStructure isOpen_univ D (Homeomorph.Set.univ Euc4) δ)
       (_ : CappedBoundaryCollarData5D S),
       ∀ (x : Euc4) (t : unitInterval),
         dist (S.Wctrl.r (cappedBottom (Set.univ : Set Euc4) (ContinuousMap.Homotopy.refl (ContinuousMap.id Euc4) (t, x))))
           (S.Wctrl.r (cappedBottom (Set.univ : Set Euc4) x)) <
           δ (S.Wctrl.r (cappedBottom (Set.univ : Set Euc4) (ContinuousMap.Homotopy.refl (ContinuousMap.id Euc4) (t, x)))) := by
+  have : ContractibleSpace Euc4 :=
+    { hequiv_unit' := ⟨{
+        toFun := ContinuousMap.const Euc4 ()
+        invFun := ContinuousMap.const Unit (0 : Euc4)
+        left_inv := ⟨{
+          toFun := fun p => (p.1 : ℝ) • p.2
+          continuous_toFun := (continuous_subtype_val.comp continuous_fst).smul continuous_snd
+          map_zero_left := fun _ => by simp
+          map_one_left := fun _ => by simp }⟩
+        right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩ }
   intro D
   have hL₀_proper : IsProperMap (ContinuousMap.Homotopy.refl (ContinuousMap.id Euc4)) := by
     rw [isProperMap_iff_isCompact_preimage]

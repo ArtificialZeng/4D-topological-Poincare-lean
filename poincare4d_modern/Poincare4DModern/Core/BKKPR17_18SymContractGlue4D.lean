@@ -1251,7 +1251,7 @@ theorem torusBendCapThin4D
     rw [Set.disjoint_left]
     rintro _ hy ⟨z, hz, rfl⟩
     have ha := hAnn_map hz.1 hz.2.1 hz.2.2
-    exact Set.disjoint_left.mp hCA_disj (hDin_open hy) (by
+    exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt (hDin_open hy)) (by
       rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _,
         torusBendNeck4D_mem_torus hsgn ha.1 ha.2.1 (ha.2.2.trans (symCs_le.trans (by norm_num))), rfl⟩))
   have hOut_disj_K : Disjoint (F_out '' {z : Euc4 | 1 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧
@@ -1267,7 +1267,7 @@ theorem torusBendCapThin4D
     rw [Set.disjoint_left]
     rintro _ hy ⟨q, hqb⟩
     rw [hb_out q] at hqb
-    exact Set.disjoint_left.mp hCA_disj (hDin_open hy) (by
+    exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt (hDin_open hy)) (by
       rw [← hqb, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _, (hq_out_tor q).1, rfl⟩))
   obtain ⟨D, hD_range, hD_open⟩ := attachSmoothAnnulus4D D_in hUout_open hOut_sub hFout_cd hFout_bij
     hFout_inj hAgree_in hAgree_out hDisj_in_out hOut_disj_K hIn_disj_bout

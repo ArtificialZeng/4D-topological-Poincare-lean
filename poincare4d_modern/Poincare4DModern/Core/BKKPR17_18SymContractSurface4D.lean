@@ -1406,7 +1406,7 @@ theorem symmetricContractSurfaceStage
       (∀ j : Fin S.toThickened.genus,
         IsOpen (W_tor j) ∧ modelPuncturedTorus4D ⊆ W_tor j ∧ W_tor j ⊆ S.torusOpenDom j ∧
         Set.InjOn (S.torusMap j) (W_tor j) ∧ S.torusMap j '' W_tor j ⊆ V_amb) ∧
-      Pairwise (Disjoint on fun j : Fin S.toThickened.genus => S.torusMap j '' W_tor j) ∧
+      Pairwise (fun j₁ j₂ : Fin S.toThickened.genus => Disjoint (S.torusMap j₁ '' W_tor j₁) (S.torusMap j₂ '' W_tor j₂)) ∧
       (∀ (j : Fin S.toThickened.genus) (w : Euc4), w ∈ W_tor j →
         S.torusMap j w ∉ S.baseMap '' (handleToEuc4 '' puncturedDiscBase S.toThickened.genus S.genus_pos) →
         (∀ k : Fin S.toThickened.genus, S.torusMap j w ∉ (C_A k).symBand) →
@@ -1480,8 +1480,8 @@ theorem symmetricContractSurfaceStage
   have hVj_sub_Vnb : ∀ j : Fin g, V_j j ⊆ V_nb := fun j =>
     (Metric.thickening_mono (by linarith only [hδall_pos, hδall_le j]) _).trans
       ((hδh_sub j).trans inter_subset_left)
-  have hVj_pw : Pairwise (Disjoint on V_j) := fun j k hjk => by
-    rw [Set.disjoint_left]; intro x hxj hxk
+  have hVj_pw : Pairwise (fun j₁ j₂ : Fin g => Disjoint (V_j j₁) (V_j j₂)) := fun j k hjk => by
+    dsimp only; rw [Set.disjoint_left]; intro x hxj hxk
     rcases Metric.mem_thickening_iff.mp hxj with ⟨a, ha, hda⟩
     rcases Metric.mem_thickening_iff.mp hxk with ⟨b, hb, hdb⟩
     have hab : dist b a < δ_h j := by
@@ -1661,7 +1661,7 @@ theorem symmetricContractSurfaceStage
   -- Verify EVERY point `w ∈ modelPuncturedTorus4D` away from the puncture seam and `basisA/basisB`
   -- with `S.torusMap j w ∈ Set.range C.disc.framing` satisfies `SymTorusInvariant (R_tube j)` AND the B-wall bound!
   -- Prove full `W_tor j` invariant + B-wall bound!
-  have hW_pw : Pairwise (Disjoint on fun j : Fin g => S.torusMap j '' W_tor j) := fun j k hjk =>
+  have hW_pw : Pairwise (fun j₁ j₂ : Fin g => Disjoint (S.torusMap j₁ '' W_tor j₁) (S.torusMap j₂ '' W_tor j₂)) := fun j k hjk =>
     (hVj_pw hjk).mono (hW_sub_Vj j) (hW_sub_Vj k)
   have hC_sym : ∀ (j : Fin g) (w : Euc4), w ∈ W_tor j →
       S.torusMap j w ∉ S.baseMap '' (handleToEuc4 '' puncturedDiscBase g hg) →

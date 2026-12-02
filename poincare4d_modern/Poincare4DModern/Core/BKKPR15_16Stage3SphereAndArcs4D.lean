@@ -1,4 +1,5 @@
 import Poincare4DModern.Core.BKKPR15_16Stage3TwoScaleMove4D
+import Poincare4DModern.Core.BKKPR16_17UnconditionalPipeline4D
 
 /-!
 # Stage 3 Sphere Patch Replacement, Disc-Avoiding Arc Routing & Disjoint Pasting
@@ -550,7 +551,7 @@ theorem replaceSphereByMovedPatch4D
             (hHmv_sm.contMDiffAt ((isOpen_univ.prod hUP_open4).mem_nhds ⟨trivial, hmem⟩)).comp _
               (contMDiffAt_const.prodMk contMDiffAt_id)
           exact h1.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => (hHmv_one 1 le_rfl w).symm)
-        have hc := contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (G'.framing (x, v)))
+        have hc := contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (G'.framing (x, v)))
           (by rw [← hval_eq]; exact mem_chart_source Euc4 (G'.framing (x, v)))
         exact (contMDiffAt_iff_contDiffAt.mp (hc.comp _ hfmv_sm)).differentiableAt (by simp)
       have hfd_eq : fderiv ℝ (chartAt Euc4 (G'.framing (x, v)) ∘ sphereLocalFramedMap4D G' x) z₀ =
@@ -573,10 +574,10 @@ theorem replaceSphereByMovedPatch4D
         (η • (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4))).smulRight (EuclideanSpace.single (3 : Fin 4) (1 : ℝ))
       have hsc_bij : Function.Bijective sc := by
         have hinj : Function.Injective sc := fun a b hEq => by
-          have h0 : a 0 = b 0 := congrArg (fun w : Euc4 => w 0) hEq
-          have h1 : a 1 = b 1 := congrArg (fun w : Euc4 => w 1) hEq
-          have h2 : η * a 2 = η * b 2 := congrArg (fun w : Euc4 => w 2) hEq
-          have h3 : η * a 3 = η * b 3 := congrArg (fun w : Euc4 => w 3) hEq
+          have h0 : a 0 = b 0 := by simpa [sc, EuclideanSpace.single] using congrArg (fun w : Euc4 => w 0) hEq
+          have h1 : a 1 = b 1 := by simpa [sc, EuclideanSpace.single] using congrArg (fun w : Euc4 => w 1) hEq
+          have h2 : η * a 2 = η * b 2 := by simpa [sc, EuclideanSpace.single] using congrArg (fun w : Euc4 => w 2) hEq
+          have h3 : η * a 3 = η * b 3 := by simpa [sc, EuclideanSpace.single] using congrArg (fun w : Euc4 => w 3) hEq
           ext k; fin_cases k
           · exact h0
           · exact h1
@@ -640,7 +641,7 @@ theorem replaceSphereByMovedPatch4D
         have hval_sc : sphereLocalFramedMap4D G x (sc z₀) = G.framing (x, v') := by
           rw [hsc_z0]; dsimp only [sphereLocalFramedMap4D]
           rw [euc4ToEuc2Prod_euc2ProdToEuc4, sphereLocalParam4D_sphereLocalCoord4D x, G.extMap_eq x v']
-        have hc := contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (G.framing (x, v')))
+        have hc := contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (G.framing (x, v')))
           (by rw [hval_sc]; exact mem_chart_source Euc4 (G.framing (x, v')))
         exact (contMDiffAt_iff_contDiffAt.mp (hc.comp _ hsm.contMDiffAt)).differentiableAt (by simp)
       have hfd_eq : fderiv ℝ (chartAt Euc4 (G'.framing (x, v)) ∘ sphereLocalFramedMap4D G' x) z₀ =
@@ -750,47 +751,52 @@ lemma deriv_smoothTransition_nonneg (t : ℝ) : 0 ≤ deriv Real.smoothTransitio
   monotone_smoothTransition.deriv_nonneg
 
 /-- Explicit `C^∞` radial diffeomorphism `u ↦ α(‖u‖²) • u` on `Euc 2` shrinking `closedBall 0 1`
-onto `closedBall 0 ε` (`0 < ε < 1`) while fixing `{‖u‖ ≥ 3/2}` identically! -/
-def radialShrink2DScale (ε s : ℝ) : ℝ :=
-  ε + (1 - ε) * Real.smoothTransition ((s - 1) / (5 / 4))
+onto `closedBall 0 ε` (`0 < ε < 1`) while fixing `{‖u‖ ≥ R_buf}` (`1 < R_buf`) identically! -/
+def radialShrink2DScaleR (R_buf ε s : ℝ) : ℝ :=
+  ε + (1 - ε) * Real.smoothTransition ((s - 1) / (R_buf ^ 2 - 1))
 
-def radialShrink2D (ε : ℝ) (u : Euc 2) : Euc 2 :=
-  radialShrink2DScale ε (‖u‖ ^ 2) • u
+def radialShrink2DR (R_buf ε : ℝ) (u : Euc 2) : Euc 2 :=
+  radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) • u
 
-lemma radialShrink2D_contDiff (ε : ℝ) : ContDiff ℝ ∞ (radialShrink2D ε) := by
+lemma radialShrink2DR_contDiff (R_buf ε : ℝ) : ContDiff ℝ ∞ (radialShrink2DR R_buf ε) := by
   have hsq : ContDiff ℝ ∞ (fun u : Euc 2 => ‖u‖ ^ 2) := by
     simpa [real_inner_self_eq_norm_sq] using contDiff_id.inner (𝕜 := ℝ) contDiff_id
-  have hsc : ContDiff ℝ ∞ (fun s : ℝ => radialShrink2DScale ε s) :=
+  have hsc : ContDiff ℝ ∞ (fun s : ℝ => radialShrink2DScaleR R_buf ε s) :=
     contDiff_const.add (contDiff_const.mul (Real.smoothTransition.contDiff.comp
-      ((contDiff_id.sub contDiff_const).div_const (5 / 4))))
+      ((contDiff_id.sub contDiff_const).div_const (R_buf ^ 2 - 1))))
   exact (hsc.comp hsq).smul contDiff_id
 
-lemma radialShrink2D_on_unit {ε : ℝ} {u : Euc 2} (hu : ‖u‖ ≤ 1) :
-    radialShrink2D ε u = ε • u := by
-  unfold radialShrink2D radialShrink2DScale
+lemma radialShrink2DR_on_unit {R_buf ε : ℝ} (hR1 : 1 < R_buf) {u : Euc 2} (hu : ‖u‖ ≤ 1) :
+    radialShrink2DR R_buf ε u = ε • u := by
+  unfold radialShrink2DR radialShrink2DScaleR
   have hsq : ‖u‖ ^ 2 ≤ 1 := by nlinarith only [norm_nonneg u, hu]
-  rw [Real.smoothTransition.zero_of_nonpos (by linarith only [hsq]), mul_zero, add_zero]
+  have hden : 0 < R_buf ^ 2 - 1 := by nlinarith only [hR1]
+  rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith only [hsq]) hden.le),
+    mul_zero, add_zero]
 
-lemma radialShrink2D_outside {ε : ℝ} {u : Euc 2} (hu : 3 / 2 ≤ ‖u‖) :
-    radialShrink2D ε u = u := by
-  unfold radialShrink2D radialShrink2DScale
-  have hsq : 9 / 4 ≤ ‖u‖ ^ 2 := by nlinarith only [norm_nonneg u, hu]
-  rw [Real.smoothTransition.one_of_one_le (by linarith only [hsq]), mul_one, add_sub_cancel, one_smul]
+lemma radialShrink2DR_outside {R_buf ε : ℝ} (hR1 : 1 < R_buf) {u : Euc 2} (hu : R_buf ≤ ‖u‖) :
+    radialShrink2DR R_buf ε u = u := by
+  unfold radialShrink2DR radialShrink2DScaleR
+  have hsq : R_buf ^ 2 ≤ ‖u‖ ^ 2 := by nlinarith only [norm_nonneg u, hu, hR1]
+  have hden : 0 < R_buf ^ 2 - 1 := by nlinarith only [hR1]
+  rw [Real.smoothTransition.one_of_one_le ((one_le_div hden).mpr (by linarith only [hsq])),
+    mul_one, add_sub_cancel, one_smul]
 
-lemma radialShrink2D_bijective {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
-    Function.Bijective (radialShrink2D ε) := by
-  let g : ℝ → ℝ := fun r => r * radialShrink2DScale ε (r ^ 2)
+lemma radialShrink2DR_bijective {R_buf ε : ℝ} (hR1 : 1 < R_buf) (hε0 : 0 < ε) (hε1 : ε < 1) :
+    Function.Bijective (radialShrink2DR R_buf ε) := by
+  have hden : 0 < R_buf ^ 2 - 1 := by nlinarith only [hR1]
+  let g : ℝ → ℝ := fun r => r * radialShrink2DScaleR R_buf ε (r ^ 2)
   have hg_cont : Continuous g :=
     continuous_id.mul (continuous_const.add (continuous_const.mul
       (Real.smoothTransition.contDiff.continuous.comp
-        (((continuous_pow 2).sub continuous_const).div_const (5 / 4)))))
-  have hsc_pos : ∀ s : ℝ, ε ≤ radialShrink2DScale ε s := fun s => by
-    unfold radialShrink2DScale
-    have hnn := Real.smoothTransition.nonneg ((s - 1) / (5 / 4))
+        (((continuous_pow 2).sub continuous_const).div_const (R_buf ^ 2 - 1)))))
+  have hsc_pos : ∀ s : ℝ, ε ≤ radialShrink2DScaleR R_buf ε s := fun s => by
+    unfold radialShrink2DScaleR
+    have hnn := Real.smoothTransition.nonneg ((s - 1) / (R_buf ^ 2 - 1))
     nlinarith only [hε1, hnn]
-  have hsc_mono : Monotone (radialShrink2DScale ε) := fun a b hab => by
-    unfold radialShrink2DScale
-    have hm := monotone_smoothTransition (show (a - 1) / (5 / 4) ≤ (b - 1) / (5 / 4) by linarith only [hab])
+  have hsc_mono : Monotone (radialShrink2DScaleR R_buf ε) := fun a b hab => by
+    unfold radialShrink2DScaleR
+    have hm := monotone_smoothTransition (div_le_div_of_nonneg_right (by linarith only [hab]) hden.le)
     nlinarith only [hε1, hm]
   have hg_strict : StrictMonoOn g (Set.Ici (0 : ℝ)) := fun a ha b hb hab => by
     dsimp only [g]
@@ -798,20 +804,20 @@ lemma radialShrink2D_bijective {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
     have hm := hsc_mono ha2
     have hpos := hsc_pos (a ^ 2)
     nlinarith only [ha, hb, hab, hm, hpos, hε0]
-  have hnorm : ∀ u : Euc 2, ‖radialShrink2D ε u‖ = g ‖u‖ := fun u => by
-    dsimp only [radialShrink2D, g]
+  have hnorm : ∀ u : Euc 2, ‖radialShrink2DR R_buf ε u‖ = g ‖u‖ := fun u => by
+    dsimp only [radialShrink2DR, g]
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (lt_of_lt_of_le hε0 (hsc_pos _)), mul_comm]
   constructor
   · intro u₁ u₂ hEq
     have hn : g ‖u₁‖ = g ‖u₂‖ := by rw [← hnorm u₁, ← hnorm u₂, hEq]
     have hnr : ‖u₁‖ = ‖u₂‖ := hg_strict.injOn (norm_nonneg u₁) (norm_nonneg u₂) hn
-    have hpos : radialShrink2DScale ε (‖u₁‖ ^ 2) ≠ 0 := (lt_of_lt_of_le hε0 (hsc_pos _)).ne'
-    dsimp only [radialShrink2D] at hEq
+    have hpos : radialShrink2DScaleR R_buf ε (‖u₁‖ ^ 2) ≠ 0 := (lt_of_lt_of_le hε0 (hsc_pos _)).ne'
+    dsimp only [radialShrink2DR] at hEq
     rw [hnr] at hEq
     exact smul_right_injective (Euc 2) (by rwa [← hnr]) hEq
   · intro w
     by_cases hw : w = 0
-    · exact ⟨0, by rw [hw]; simp [radialShrink2D]⟩
+    · exact ⟨0, by rw [hw]; simp [radialShrink2DR]⟩
     · have hwn : 0 < ‖w‖ := norm_pos_iff.mpr hw
       have hg0 : g 0 = 0 := by simp [g]
       have hg_big : ‖w‖ ≤ g (‖w‖ / ε) := by
@@ -829,43 +835,44 @@ lemma radialShrink2D_bijective {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
       have hu_norm : ‖u‖ = r := by
         dsimp only [u]; rw [norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hr_pos hwn), div_mul_cancel₀ _ hwn.ne']
       refine ⟨u, ?_⟩
-      dsimp only [radialShrink2D, u]
+      dsimp only [radialShrink2DR, u]
       rw [hu_norm, smul_smul]
-      have hmul : radialShrink2DScale ε (r ^ 2) * (r / ‖w‖) = 1 := by
-        have h1 : radialShrink2DScale ε (r ^ 2) * r = ‖w‖ := by rw [mul_comm]; exact hgr
+      have hmul : radialShrink2DScaleR R_buf ε (r ^ 2) * (r / ‖w‖) = 1 := by
+        have h1 : radialShrink2DScaleR R_buf ε (r ^ 2) * r = ‖w‖ := by rw [mul_comm]; exact hgr
         rw [mul_div_assoc', h1, div_self hwn.ne']
       rw [hmul, one_smul]
 
-lemma radialShrink2D_bijective_fderiv {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (u : Euc 2) :
-    Function.Bijective (fderiv ℝ (radialShrink2D ε) u) := by
-  have hsc_cd : ContDiff ℝ ∞ (radialShrink2DScale ε) :=
+lemma radialShrink2DR_bijective_fderiv {R_buf ε : ℝ} (hR1 : 1 < R_buf) (hε0 : 0 < ε) (hε1 : ε < 1) (u : Euc 2) :
+    Function.Bijective (fderiv ℝ (radialShrink2DR R_buf ε) u) := by
+  have hden : 0 < R_buf ^ 2 - 1 := by nlinarith only [hR1]
+  have hsc_cd : ContDiff ℝ ∞ (radialShrink2DScaleR R_buf ε) :=
     contDiff_const.add (contDiff_const.mul (Real.smoothTransition.contDiff.comp
-      ((contDiff_id.sub contDiff_const).div_const (5 / 4))))
+      ((contDiff_id.sub contDiff_const).div_const (R_buf ^ 2 - 1))))
   have hsq_hd : HasFDerivAt (fun x : Euc 2 => ‖x‖ ^ 2) ((2 : ℝ) • innerSL ℝ u) u := by
     have h1 := (hasFDerivAt_id (𝕜 := ℝ) u).inner ℝ (hasFDerivAt_id (𝕜 := ℝ) u)
     have hEq : (fun x : Euc 2 => ⟪x, x⟫) = fun x : Euc 2 => ‖x‖ ^ 2 := funext fun x => real_inner_self_eq_norm_sq x
     rw [hEq] at h1
     convert h1 using 1
     ext v; simp [innerSL_apply_apply, two_smul, real_inner_comm]
-  have hsc_hd : HasFDerivAt (fun x : Euc 2 => radialShrink2DScale ε (‖x‖ ^ 2))
-      (deriv (radialShrink2DScale ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)) u :=
+  have hsc_hd : HasFDerivAt (fun x : Euc 2 => radialShrink2DScaleR R_buf ε (‖x‖ ^ 2))
+      (deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)) u :=
     ((hsc_cd.differentiable (by simp) (‖u‖ ^ 2)).hasDerivAt.hasFDerivAt).comp u hsq_hd
-  have hfd : HasFDerivAt (radialShrink2D ε)
-      ((deriv (radialShrink2DScale ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)).smulRight u +
-        radialShrink2DScale ε (‖u‖ ^ 2) • ContinuousLinearMap.id ℝ (Euc 2)) u :=
+  have hfd : HasFDerivAt (radialShrink2DR R_buf ε)
+      ((deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)).smulRight u +
+        radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) • ContinuousLinearMap.id ℝ (Euc 2)) u :=
     hsc_hd.smul (hasFDerivAt_id (𝕜 := ℝ) u)
-  have hsc_pos : ε ≤ radialShrink2DScale ε (‖u‖ ^ 2) := by
-    unfold radialShrink2DScale; nlinarith only [hε1, Real.smoothTransition.nonneg ((‖u‖ ^ 2 - 1) / (5 / 4))]
-  have hsc_deriv_nn : 0 ≤ deriv (radialShrink2DScale ε) (‖u‖ ^ 2) := by
-    have hmono : Monotone (radialShrink2DScale ε) := fun a b hab => by
-      unfold radialShrink2DScale
-      nlinarith only [hε1, monotone_smoothTransition (show (a - 1) / (5 / 4) ≤ (b - 1) / (5 / 4) by linarith only [hab])]
+  have hsc_pos : ε ≤ radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) := by
+    unfold radialShrink2DScaleR; nlinarith only [hε1, Real.smoothTransition.nonneg ((‖u‖ ^ 2 - 1) / (R_buf ^ 2 - 1))]
+  have hsc_deriv_nn : 0 ≤ deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) := by
+    have hmono : Monotone (radialShrink2DScaleR R_buf ε) := fun a b hab => by
+      unfold radialShrink2DScaleR
+      nlinarith only [hε1, monotone_smoothTransition (div_le_div_of_nonneg_right (by linarith only [hab]) hden.le)]
     exact hmono.deriv_nonneg
-  have hinj : Function.Injective (fderiv ℝ (radialShrink2D ε) u) := by
+  have hinj : Function.Injective (fderiv ℝ (radialShrink2DR R_buf ε) u) := by
     rw [hfd.fderiv]
     intro v₁ v₂ hEq
-    have h0 : ((deriv (radialShrink2DScale ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)).smulRight u +
-        radialShrink2DScale ε (‖u‖ ^ 2) • ContinuousLinearMap.id ℝ (Euc 2)) (v₁ - v₂) = 0 := by
+    have h0 : ((deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) • ((2 : ℝ) • innerSL ℝ u)).smulRight u +
+        radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) • ContinuousLinearMap.id ℝ (Euc 2)) (v₁ - v₂) = 0 := by
       rw [map_sub, hEq, sub_self]
     let v := v₁ - v₂
     have hip := congrArg (fun w : Euc 2 => ⟪w, v⟫) h0
@@ -873,9 +880,9 @@ lemma radialShrink2D_bijective_fderiv {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
       ContinuousLinearMap.smul_apply, innerSL_apply_apply, ContinuousLinearMap.id_apply,
       inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq, inner_zero_left,
       starRingEnd_apply, star_trivial, smul_eq_mul] at hip
-    have hterm_nn : 0 ≤ deriv (radialShrink2DScale ε) (‖u‖ ^ 2) * (2 * ⟪u, v⟫) * ⟪u, v⟫ := by
-      have : deriv (radialShrink2DScale ε) (‖u‖ ^ 2) * (2 * ⟪u, v⟫) * ⟪u, v⟫ =
-          2 * deriv (radialShrink2DScale ε) (‖u‖ ^ 2) * ⟪u, v⟫ ^ 2 := by ring
+    have hterm_nn : 0 ≤ deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) * (2 * ⟪u, v⟫) * ⟪u, v⟫ := by
+      have : deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) * (2 * ⟪u, v⟫) * ⟪u, v⟫ =
+          2 * deriv (radialShrink2DScaleR R_buf ε) (‖u‖ ^ 2) * ⟪u, v⟫ ^ 2 := by ring
       rw [this]; nlinarith only [hsc_deriv_nn, sq_nonneg ⟪u, v⟫]
     have hv_zero : ‖v‖ = 0 := by
       have hv2 : ‖v‖ ^ 2 ≤ 0 := by nlinarith only [hip, hterm_nn, hsc_pos, hε0, sq_nonneg ‖v‖]
@@ -883,31 +890,31 @@ lemma radialShrink2D_bijective_fderiv {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     exact sub_eq_zero.mp (norm_eq_zero.mp hv_zero)
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
 
-/-- Package `radialShrink2D ε` as a global `C^∞` diffeomorphism `Euc 2 ≃ₜ Euc 2` with `ContDiff ∞` inverse. -/
-theorem exists_radialShrink2D_diffeo {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+/-- Package `radialShrink2DR R_buf ε` as a global `C^∞` diffeomorphism `Euc 2 ≃ₜ Euc 2` with `ContDiff ∞` inverse. -/
+theorem exists_radialShrink2DR_diffeo {R_buf ε : ℝ} (hR1 : 1 < R_buf) (hε0 : 0 < ε) (hε1 : ε < 1) :
     ∃ Φ : Euc 2 ≃ₜ Euc 2,
-      (∀ u, Φ u = radialShrink2D ε u) ∧
+      (∀ u, Φ u = radialShrink2DR R_buf ε u) ∧
       ContDiff ℝ ∞ Φ ∧
       ContDiff ℝ ∞ Φ.symm ∧
-      (∀ u, 3 / 2 ≤ ‖u‖ → Φ u = u ∧ Φ.symm u = u) ∧
+      (∀ u, R_buf ≤ ‖u‖ → Φ u = u ∧ Φ.symm u = u) ∧
       (∀ u, ‖u‖ ≤ 1 → ‖Φ u‖ ≤ ε) := by
-  let e : Euc 2 ≃ Euc 2 := Equiv.ofBijective (radialShrink2D ε) (radialShrink2D_bijective hε0 hε1)
-  have he_cd : ContDiff ℝ ∞ e := radialShrink2D_contDiff ε
+  let e : Euc 2 ≃ Euc 2 := Equiv.ofBijective (radialShrink2DR R_buf ε) (radialShrink2DR_bijective hR1 hε0 hε1)
+  have he_cd : ContDiff ℝ ∞ e := radialShrink2DR_contDiff R_buf ε
   have hinv_at : ∀ w : Euc 2, ContDiffAt ℝ ∞ e.symm w := fun w => by
     let u := e.symm w
-    have hbij := radialShrink2D_bijective_fderiv hε0 hε1 u
-    let L : Euc 2 ≃L[ℝ] Euc 2 := (LinearEquiv.ofBijective (fderiv ℝ (radialShrink2D ε) u).toLinearMap hbij).toContinuousLinearEquiv
-    have hfd : HasFDerivAt (radialShrink2D ε) (L : Euc 2 →L[ℝ] Euc 2) u := by
-      have : (L : Euc 2 →L[ℝ] Euc 2) = fderiv ℝ (radialShrink2D ε) u := ContinuousLinearMap.ext fun _ => rfl
+    have hbij := radialShrink2DR_bijective_fderiv hR1 hε0 hε1 u
+    let L : Euc 2 ≃L[ℝ] Euc 2 := (LinearEquiv.ofBijective (fderiv ℝ (radialShrink2DR R_buf ε) u).toLinearMap hbij).toContinuousLinearEquiv
+    have hfd : HasFDerivAt (radialShrink2DR R_buf ε) (L : Euc 2 →L[ℝ] Euc 2) u := by
+      have : (L : Euc 2 →L[ℝ] Euc 2) = fderiv ℝ (radialShrink2DR R_buf ε) u := ContinuousLinearMap.ext fun _ => rfl
       rw [this]; exact (he_cd.differentiable (by simp) u).hasFDerivAt
-    let ph := (he_cd.contDiffAt (x := u)).toOpenPartialHomeomorph (radialShrink2D ε) hfd (by simp)
-    have hph_cd : ContDiffAt ℝ ∞ ph.symm (radialShrink2D ε u) :=
+    let ph := (he_cd.contDiffAt (x := u)).toOpenPartialHomeomorph (radialShrink2DR R_buf ε) hfd (by simp)
+    have hph_cd : ContDiffAt ℝ ∞ ph.symm (radialShrink2DR R_buf ε u) :=
       (he_cd.contDiffAt (x := u)).to_localInverse hfd (by simp)
-    have huw : radialShrink2D ε u = w := e.apply_symm_apply w
+    have huw : radialShrink2DR R_buf ε u = w := e.apply_symm_apply w
     have hsrc : w ∈ ph.target := huw ▸ (he_cd.contDiffAt (x := u)).mem_toOpenPartialHomeomorph_target hfd (by simp)
     have hev : e.symm =ᶠ[𝓝 w] ph.symm := by
       filter_upwards [ph.open_target.mem_nhds hsrc] with y hy
-      have h1 : radialShrink2D ε (ph.symm y) = y := ph.right_inv hy
+      have h1 : radialShrink2DR R_buf ε (ph.symm y) = y := ph.right_inv hy
       exact e.injective ((e.apply_symm_apply y).trans h1.symm)
     exact (huw ▸ hph_cd).congr_of_eventuallyEq hev
   have hinv_cd : ContDiff ℝ ∞ e.symm := contDiff_iff_contDiffAt.mpr hinv_at
@@ -916,11 +923,23 @@ theorem exists_radialShrink2D_diffeo {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) 
       continuous_toFun := he_cd.continuous
       continuous_invFun := hinv_cd.continuous }
   refine ⟨Φ, fun _ => rfl, he_cd, hinv_cd, fun u hu => ?_, fun u hu => ?_⟩
-  · have h1 : Φ u = u := radialShrink2D_outside hu
+  · have h1 : Φ u = u := radialShrink2DR_outside hR1 hu
     exact ⟨h1, by rw [← h1, Φ.symm_apply_apply]⟩
-  · change ‖radialShrink2D ε u‖ ≤ ε
-    rw [radialShrink2D_on_unit hu, norm_smul, Real.norm_eq_abs, abs_of_pos hε0]
+  · change ‖radialShrink2DR R_buf ε u‖ ≤ ε
+    rw [radialShrink2DR_on_unit hR1 hu, norm_smul, Real.norm_eq_abs, abs_of_pos hε0]
     nlinarith only [hε0, hu]
+
+def radialShrink2DScale (ε s : ℝ) : ℝ := radialShrink2DScaleR (3 / 2) ε s
+def radialShrink2D (ε : ℝ) (u : Euc 2) : Euc 2 := radialShrink2DR (3 / 2) ε u
+
+theorem exists_radialShrink2D_diffeo {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∃ Φ : Euc 2 ≃ₜ Euc 2,
+      (∀ u, Φ u = radialShrink2D ε u) ∧
+      ContDiff ℝ ∞ Φ ∧
+      ContDiff ℝ ∞ Φ.symm ∧
+      (∀ u, 3 / 2 ≤ ‖u‖ → Φ u = u ∧ Φ.symm u = u) ∧
+      (∀ u, ‖u‖ ≤ 1 → ‖Φ u‖ ≤ ε) :=
+  exists_radialShrink2DR_diffeo (by norm_num) hε0 hε1
 
 /-- **Embedded Closed 2-Disc Chart in `Euc 2`** (used to track unmodified original domains on
 `OpenD2` and `SphereS2`): `φ` embeds `ball 0 2` smoothly into `OpenD2` (or `Euc 2`), with the
@@ -939,66 +958,157 @@ structure EmbeddedDisc2D where
 def EmbeddedDisc2D.disc (D : EmbeddedDisc2D) : Set (Euc 2) :=
   D.φ '' Metric.closedBall (0 : Euc 2) 1
 
+def EmbeddedDisc2D.bufferR (D : EmbeddedDisc2D) (R_buf : ℝ) : Set (Euc 2) :=
+  D.φ '' Metric.closedBall (0 : Euc 2) R_buf
+
 def EmbeddedDisc2D.buffer (D : EmbeddedDisc2D) : Set (Euc 2) :=
-  D.φ '' Metric.closedBall (0 : Euc 2) (3 / 2)
+  D.bufferR (3 / 2)
 
 def EmbeddedDisc2D.center (D : EmbeddedDisc2D) : Euc 2 :=
   D.φ 0
 
+/-- Construct an `EmbeddedDisc2D` from a round ball `closedBall c rad` (`0 < rad`). -/
+def EmbeddedDisc2D.ofRoundBall (c : Euc 2) {rad : ℝ} (hrad : 0 < rad) : EmbeddedDisc2D where
+  φ := fun u => c + rad • u
+  φ_inv := fun y => rad⁻¹ • (y - c)
+  openImg := Metric.ball c (2 * rad)
+  isOpen_img := Metric.isOpen_ball
+  cd_φ := (contDiff_const.add (contDiff_id.const_smul rad)).contDiffOn
+  cd_inv := ((contDiff_id.sub contDiff_const).const_smul rad⁻¹).contDiffOn
+  maps_to := by
+    ext y; constructor
+    · rintro ⟨u, hu, rfl⟩
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hrad]
+      rw [mem_ball_zero_iff] at hu; nlinarith only [hrad, hu]
+    · intro hy
+      rw [Metric.mem_ball, dist_eq_norm] at hy
+      refine ⟨rad⁻¹ • (y - c), ?_, by rw [smul_smul, mul_inv_cancel₀ hrad.ne', one_smul, add_sub_cancel]⟩
+      rw [mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hrad, inv_mul_lt_iff₀ hrad]
+      linarith only [hy]
+  left_inv := fun u _ => by rw [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hrad.ne', one_smul]
+  right_inv := fun y _ => by rw [smul_smul, mul_inv_cancel₀ hrad.ne', one_smul, add_sub_cancel]
+
+/-- Construct an `EmbeddedDisc2D` from a global `C^∞` diffeomorphism `Ψ : Euc 2 ≃ₜ Euc 2`
+precomposed with an affine ellipse `v ↦ c + (a * v 0, b * v 1)`. -/
+def EmbeddedDisc2D.ofGlobalDiffeoEllipse (Ψ : Euc 2 ≃ₜ Euc 2) (hΨ_cd : ContDiff ℝ ∞ Ψ)
+    (hΨinv_cd : ContDiff ℝ ∞ Ψ.symm) (c : Euc 2) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    EmbeddedDisc2D where
+  φ := fun u => Ψ (c + WithLp.toLp 2 ![a * u 0, b * u 1])
+  φ_inv := fun y => WithLp.toLp 2 ![((Ψ.symm y - c) 0) / a, ((Ψ.symm y - c) 1) / b]
+  openImg := (fun y : Euc 2 => WithLp.toLp 2 ![((Ψ.symm y - c) 0) / a, ((Ψ.symm y - c) 1) / b]) ⁻¹' Metric.ball (0 : Euc 2) 2
+  isOpen_img := by
+    have hcd : ContDiff ℝ ∞ (fun y : Euc 2 => WithLp.toLp 2 ![((Ψ.symm y - c) 0) / a, ((Ψ.symm y - c) 1) / b]) := by
+      refine (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)
+      fin_cases k
+      · exact ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp (hΨinv_cd.sub contDiff_const)).div_const a
+      · exact ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp (hΨinv_cd.sub contDiff_const)).div_const b
+    exact Metric.isOpen_ball.preimage hcd.continuous
+  cd_φ := by
+    have hlin : ContDiff ℝ ∞ (fun u : Euc 2 => c + WithLp.toLp 2 ![a * u 0, b * u 1]) := by
+      refine contDiff_const.add ((EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_))
+      fin_cases k
+      · exact contDiff_const.mul (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
+      · exact contDiff_const.mul (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
+    exact (hΨ_cd.comp hlin).contDiffOn
+  cd_inv := by
+    have hcd : ContDiff ℝ ∞ (fun y : Euc 2 => WithLp.toLp 2 ![((Ψ.symm y - c) 0) / a, ((Ψ.symm y - c) 1) / b]) := by
+      refine (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)
+      fin_cases k
+      · exact ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp (hΨinv_cd.sub contDiff_const)).div_const a
+      · exact ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp (hΨinv_cd.sub contDiff_const)).div_const b
+    exact hcd.contDiffOn
+  maps_to := by
+    ext y; constructor
+    · rintro ⟨u, hu, rfl⟩
+      rw [Set.mem_preimage]
+      have heq : WithLp.toLp 2 ![((Ψ.symm (Ψ (c + WithLp.toLp 2 ![a * u 0, b * u 1])) - c) 0) / a,
+          ((Ψ.symm (Ψ (c + WithLp.toLp 2 ![a * u 0, b * u 1])) - c) 1) / b] = u := by
+        rw [Ψ.symm_apply_apply, add_sub_cancel_left]
+        ext k; fin_cases k
+        · change (a * u 0) / a = u 0; exact mul_div_cancel_left₀ _ ha.ne'
+        · change (b * u 1) / b = u 1; exact mul_div_cancel_left₀ _ hb.ne'
+      rwa [heq]
+    · intro hy
+      refine ⟨WithLp.toLp 2 ![((Ψ.symm y - c) 0) / a, ((Ψ.symm y - c) 1) / b], hy, ?_⟩
+      have heq : c + WithLp.toLp 2 ![a * (((Ψ.symm y - c) 0) / a), b * (((Ψ.symm y - c) 1) / b)] = Ψ.symm y := by
+        ext k; fin_cases k
+        · change c 0 + a * (((Ψ.symm y - c) 0) / a) = (Ψ.symm y) 0
+          rw [mul_div_cancel₀ _ ha.ne']; simp [PiLp.sub_apply]
+        · change c 1 + b * (((Ψ.symm y - c) 1) / b) = (Ψ.symm y) 1
+          rw [mul_div_cancel₀ _ hb.ne']; simp [PiLp.sub_apply]
+      change Ψ (c + WithLp.toLp 2 ![a * (((Ψ.symm y - c) 0) / a), b * (((Ψ.symm y - c) 1) / b)]) = y
+      rw [heq, Ψ.apply_symm_apply]
+  left_inv := fun u _ => by
+    rw [Ψ.symm_apply_apply, add_sub_cancel_left]
+    ext k; fin_cases k
+    · change (a * u 0) / a = u 0; exact mul_div_cancel_left₀ _ ha.ne'
+    · change (b * u 1) / b = u 1; exact mul_div_cancel_left₀ _ hb.ne'
+  right_inv := fun y _ => by
+    have heq : c + WithLp.toLp 2 ![a * (((Ψ.symm y - c) 0) / a), b * (((Ψ.symm y - c) 1) / b)] = Ψ.symm y := by
+      ext k; fin_cases k
+      · change c 0 + a * (((Ψ.symm y - c) 0) / a) = (Ψ.symm y) 0
+        rw [mul_div_cancel₀ _ ha.ne']; simp [PiLp.sub_apply]
+      · change c 1 + b * (((Ψ.symm y - c) 1) / b) = (Ψ.symm y) 1
+        rw [mul_div_cancel₀ _ hb.ne']; simp [PiLp.sub_apply]
+    change Ψ (c + WithLp.toLp 2 ![a * (((Ψ.symm y - c) 0) / a), b * (((Ψ.symm y - c) 1) / b)]) = y
+    rw [heq, Ψ.apply_symm_apply]
+
 /-- Shrink a single `EmbeddedDisc2D` into `D.φ '' closedBall 0 ε` via a global `C^∞` diffeomorphism
-of `Euc 2` supported inside `D.buffer`! -/
-theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+of `Euc 2` supported inside `D.bufferR R_buf` (`1 < R_buf < 2`)! -/
+theorem EmbeddedDisc2D.exists_shrink_diffeo_in (D : EmbeddedDisc2D) {R_buf ε : ℝ}
+    (hR1 : 1 < R_buf) (hR2 : R_buf < 2) (hε0 : 0 < ε) (hε1 : ε < 1) :
     ∃ Ψ : Euc 2 ≃ₜ Euc 2,
       ContDiff ℝ ∞ Ψ ∧
       ContDiff ℝ ∞ Ψ.symm ∧
-      (∀ y, y ∉ D.buffer → Ψ y = y ∧ Ψ.symm y = y) ∧
+      (∀ y, y ∉ D.bufferR R_buf → Ψ y = y ∧ Ψ.symm y = y) ∧
       (∀ y ∈ D.disc, Ψ y ∈ D.φ '' Metric.closedBall (0 : Euc 2) ε) := by
   classical
-  obtain ⟨Φ, hΦ_eq, hΦ_cd, hΦinv_cd, hΦ_out, hΦ_in⟩ := exists_radialShrink2D_diffeo hε0 hε1
+  have hden : 0 < R_buf ^ 2 - 1 := by nlinarith only [hR1]
+  obtain ⟨Φ, hΦ_eq, hΦ_cd, hΦinv_cd, hΦ_out, hΦ_in⟩ := exists_radialShrink2DR_diffeo hR1 hε0 hε1
   have hΦ_ball2 : ∀ u ∈ Metric.ball (0 : Euc 2) 2, Φ u ∈ Metric.ball (0 : Euc 2) 2 := fun u hu => by
     rw [mem_ball_zero_iff] at hu ⊢
-    by_cases h : 3 / 2 ≤ ‖u‖
+    by_cases h : R_buf ≤ ‖u‖
     · rw [(hΦ_out u h).1]; exact hu
     · push Not at h
-      rw [hΦ_eq]; dsimp only [radialShrink2D]
+      rw [hΦ_eq]; dsimp only [radialShrink2DR]
       rw [norm_smul, Real.norm_eq_abs]
-      have hsc_le : radialShrink2DScale ε (‖u‖ ^ 2) ≤ 1 := by
-        unfold radialShrink2DScale
-        nlinarith only [hε1, Real.smoothTransition.le_one ((‖u‖ ^ 2 - 1) / (5 / 4))]
-      have hsc_pos : 0 < radialShrink2DScale ε (‖u‖ ^ 2) := by
-        unfold radialShrink2DScale
-        nlinarith only [hε0, hε1, Real.smoothTransition.nonneg ((‖u‖ ^ 2 - 1) / (5 / 4))]
-      rw [abs_of_pos hsc_pos]; nlinarith only [h, hsc_le, norm_nonneg u]
+      have hsc_le : radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) ≤ 1 := by
+        unfold radialShrink2DScaleR
+        nlinarith only [hε1, Real.smoothTransition.le_one ((‖u‖ ^ 2 - 1) / (R_buf ^ 2 - 1))]
+      have hsc_pos : 0 < radialShrink2DScaleR R_buf ε (‖u‖ ^ 2) := by
+        unfold radialShrink2DScaleR
+        nlinarith only [hε0, hε1, Real.smoothTransition.nonneg ((‖u‖ ^ 2 - 1) / (R_buf ^ 2 - 1))]
+      rw [abs_of_pos hsc_pos]; nlinarith only [h, hR2, hsc_le, norm_nonneg u]
   have hΦinv_ball2 : ∀ w ∈ Metric.ball (0 : Euc 2) 2, Φ.symm w ∈ Metric.ball (0 : Euc 2) 2 := fun w hw => by
     rw [mem_ball_zero_iff] at hw ⊢
-    by_cases h : 3 / 2 ≤ ‖w‖
+    by_cases h : R_buf ≤ ‖w‖
     · rw [(hΦ_out w h).2]; exact hw
     · push Not at h
       by_contra hge; push Not at hge
-      have h1 := (hΦ_out (Φ.symm w) (by linarith only [hge])).1
+      have h1 := (hΦ_out (Φ.symm w) (by linarith only [hge, hR2])).1
       rw [Φ.apply_symm_apply] at h1
-      rw [← h1] at h; linarith only [h, hge]
+      rw [← h1] at h; linarith only [h, hge, hR2]
   let f : Euc 2 → Euc 2 := fun y => if y ∈ D.openImg then D.φ (Φ (D.φ_inv y)) else y
   let g : Euc 2 → Euc 2 := fun y => if y ∈ D.openImg then D.φ (Φ.symm (D.φ_inv y)) else y
-  have hbuf_cpt : IsCompact D.buffer :=
-    (isCompact_closedBall (0 : Euc 2) (3 / 2)).image
-      (D.cd_φ.continuousOn.mono (Metric.closedBall_subset_ball (by norm_num)))
-  have hbuf_sub : D.buffer ⊆ D.openImg := by
-    rw [← D.maps_to]; exact Set.image_mono (Metric.closedBall_subset_ball (by norm_num))
-  have hf_out : ∀ y, y ∉ D.buffer → f y = y := fun y hy => by
+  have hbuf_cpt : IsCompact (D.bufferR R_buf) :=
+    (isCompact_closedBall (0 : Euc 2) R_buf).image
+      (D.cd_φ.continuousOn.mono (Metric.closedBall_subset_ball hR2))
+  have hbuf_sub : D.bufferR R_buf ⊆ D.openImg := by
+    rw [← D.maps_to]; exact Set.image_mono (Metric.closedBall_subset_ball hR2)
+  have hf_out : ∀ y, y ∉ D.bufferR R_buf → f y = y := fun y hy => by
     dsimp only [f]; split_ifs with h
     · have hu_mem : D.φ_inv y ∈ Metric.ball (0 : Euc 2) 2 := by
         rw [← D.maps_to] at h; rcases h with ⟨u, hu, rfl⟩; rw [D.left_inv u hu]; exact hu
-      have hu_ge : 3 / 2 ≤ ‖D.φ_inv y‖ := by
+      have hu_ge : R_buf ≤ ‖D.φ_inv y‖ := by
         by_contra hlt; push Not at hlt
         exact hy ⟨D.φ_inv y, mem_closedBall_zero_iff.mpr hlt.le, D.right_inv y h⟩
       rw [(hΦ_out _ hu_ge).1, D.right_inv y h]
     · rfl
-  have hg_out : ∀ y, y ∉ D.buffer → g y = y := fun y hy => by
+  have hg_out : ∀ y, y ∉ D.bufferR R_buf → g y = y := fun y hy => by
     dsimp only [g]; split_ifs with h
     · have hu_mem : D.φ_inv y ∈ Metric.ball (0 : Euc 2) 2 := by
         rw [← D.maps_to] at h; rcases h with ⟨u, hu, rfl⟩; rw [D.left_inv u hu]; exact hu
-      have hu_ge : 3 / 2 ≤ ‖D.φ_inv y‖ := by
+      have hu_ge : R_buf ≤ ‖D.φ_inv y‖ := by
         by_contra hlt; push Not at hlt
         exact hy ⟨D.φ_inv y, mem_closedBall_zero_iff.mpr hlt.le, D.right_inv y h⟩
       rw [(hΦ_out _ hu_ge).2, D.right_inv y h]
@@ -1011,7 +1121,7 @@ theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε
         dsimp only [f]; rw [if_pos h, ← D.maps_to]; exact ⟨Φ (D.φ_inv y), hΦ_ball2 _ hu, rfl⟩
       dsimp only [f, g]; rw [if_pos h] at hfy_in ⊢; rw [if_pos hfy_in, D.left_inv _ (hΦ_ball2 _ hu),
         Φ.symm_apply_apply, D.right_inv y h]
-    · have hnot : y ∉ D.buffer := fun hb => h (hbuf_sub hb)
+    · have hnot : y ∉ D.bufferR R_buf := fun hb => h (hbuf_sub hb)
       rw [hf_out y hnot, hg_out y hnot]
   have hfg : ∀ y, f (g y) = y := fun y => by
     by_cases h : y ∈ D.openImg
@@ -1021,7 +1131,7 @@ theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε
         dsimp only [g]; rw [if_pos h, ← D.maps_to]; exact ⟨Φ.symm (D.φ_inv y), hΦinv_ball2 _ hu, rfl⟩
       dsimp only [f, g]; rw [if_pos h] at hgy_in ⊢; rw [if_pos hgy_in, D.left_inv _ (hΦinv_ball2 _ hu),
         Φ.apply_symm_apply, D.right_inv y h]
-    · have hnot : y ∉ D.buffer := fun hb => h (hbuf_sub hb)
+    · have hnot : y ∉ D.bufferR R_buf := fun hb => h (hbuf_sub hb)
       rw [hg_out y hnot, hf_out y hnot]
   have hf_cd : ContDiff ℝ ∞ f := by
     rw [contDiff_iff_contDiffAt]; intro y
@@ -1031,7 +1141,7 @@ theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε
           rw [← D.maps_to] at hz; rcases hz with ⟨u, hu, rfl⟩; rw [D.left_inv u hu]; exact hΦ_ball2 u hu
       exact (hcd.contDiffAt (D.isOpen_img.mem_nhds h)).congr_of_eventuallyEq
         (Filter.eventually_of_mem (D.isOpen_img.mem_nhds h) fun z hz => by dsimp only [f]; exact if_pos hz)
-    · have hnot : y ∉ D.buffer := fun hb => h (hbuf_sub hb)
+    · have hnot : y ∉ D.bufferR R_buf := fun hb => h (hbuf_sub hb)
       exact contDiffAt_id.congr_of_eventuallyEq
         (Filter.eventually_of_mem (hbuf_cpt.isClosed.isOpen_compl.mem_nhds hnot) fun z hz => hf_out z hz)
   have hg_cd : ContDiff ℝ ∞ g := by
@@ -1042,7 +1152,7 @@ theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε
           rw [← D.maps_to] at hz; rcases hz with ⟨u, hu, rfl⟩; rw [D.left_inv u hu]; exact hΦinv_ball2 u hu
       exact (hcd.contDiffAt (D.isOpen_img.mem_nhds h)).congr_of_eventuallyEq
         (Filter.eventually_of_mem (D.isOpen_img.mem_nhds h) fun z hz => by dsimp only [g]; exact if_pos hz)
-    · have hnot : y ∉ D.buffer := fun hb => h (hbuf_sub hb)
+    · have hnot : y ∉ D.bufferR R_buf := fun hb => h (hbuf_sub hb)
       exact contDiffAt_id.congr_of_eventuallyEq
         (Filter.eventually_of_mem (hbuf_cpt.isClosed.isOpen_compl.mem_nhds hnot) fun z hz => hg_out z hz)
   refine ⟨⟨⟨f, g, hgf, hfg⟩, hf_cd.continuous, hg_cd.continuous⟩, hf_cd, hg_cd,
@@ -1054,16 +1164,26 @@ theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε
   dsimp only [f]; rw [if_pos hmem, D.left_inv u hu2]
   exact ⟨Φ u, mem_closedBall_zero_iff.mpr (hΦ_in u (mem_closedBall_zero_iff.mp hu)), rfl⟩
 
+/-- Shrink a single `EmbeddedDisc2D` into `D.φ '' closedBall 0 ε` with support in `D.buffer`. -/
+theorem EmbeddedDisc2D.exists_shrink_diffeo (D : EmbeddedDisc2D) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) :
+    ∃ Ψ : Euc 2 ≃ₜ Euc 2,
+      ContDiff ℝ ∞ Ψ ∧
+      ContDiff ℝ ∞ Ψ.symm ∧
+      (∀ y, y ∉ D.buffer → Ψ y = y ∧ Ψ.symm y = y) ∧
+      (∀ y ∈ D.disc, Ψ y ∈ D.φ '' Metric.closedBall (0 : Euc 2) ε) :=
+  D.exists_shrink_diffeo_in (by norm_num) (by norm_num) hε0 hε1
+
 /-- **Guiding Arc in `OpenD2` Avoiding Both a Finite Point Set `Z` AND Any Finite Pairwise Disjoint
-Family of Smooth Closed 2-Discs `D_0, ..., D_{N-1}`** (with buffers inside `OpenD2` avoiding `a, b`). -/
-theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
+Family of Smooth Closed 2-Discs `D_0, ..., D_{N-1}` (NO Pre-Disjoint Buffer Hypothesis Needed!)**:
+Automatically finds a tight buffer radius `R_buf ∈ (1, 2)` around each compact `(D r).disc`! -/
+theorem exists_arc_avoiding_disjoint_closedDiscs_openD2 {N : ℕ}
     (a b : Euc 2) (hab : a ≠ b) (ha : a ∈ OpenD2) (hb : b ∈ OpenD2)
     {Z : Set (Euc 2)} (hZ : Z.Finite) (haZ : a ∉ Z) (hbZ : b ∉ Z)
     (D : Fin N → EmbeddedDisc2D)
-    (hD_buf_sub : ∀ r, (D r).buffer ⊆ OpenD2)
-    (hD_buf_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).buffer (D r₂).buffer)
-    (hD_buf_ab : ∀ r, a ∉ (D r).buffer ∧ b ∉ (D r).buffer)
-    (hD_buf_Z : ∀ r, Disjoint (D r).buffer Z) :
+    (hD_sub : ∀ r, (D r).disc ⊆ OpenD2)
+    (hD_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).disc (D r₂).disc)
+    (hD_ab : ∀ r, a ∉ (D r).disc ∧ b ∉ (D r).disc)
+    (hD_Z : ∀ r, Disjoint (D r).disc Z) :
     ∃ (Ψ : Euc 2 ≃ₜ Euc 2) (y_arc δ : ℝ),
       0 < δ ∧
       ContDiff ℝ ∞ Ψ ∧
@@ -1074,10 +1194,109 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
       (∀ u : Euc 2, |u 0| ≤ 1 / 4 + δ → |u 1 - y_arc| ≤ δ →
         Ψ u ∈ OpenD2 ∧ Ψ u ∉ Z ∧ ∀ r : Fin N, Ψ u ∉ (D r).disc) := by
   classical
+  have hD_cpt : ∀ r : Fin N, IsCompact (D r).disc := fun r =>
+    (isCompact_closedBall (0 : Euc 2) 1).image
+      ((D r).cd_φ.continuousOn.mono (Metric.closedBall_subset_ball (by norm_num)))
+  -- Find a single tight buffer radius `R_buf ∈ (1, 2)` whose buffers `(D r).bufferR R_buf` are
+  -- pairwise disjoint, inside `OpenD2`, and avoid `a, b, Z`!
+  have hRbuf_ex : ∃ R_buf : ℝ, 1 < R_buf ∧ R_buf < 2 ∧
+      (∀ r, (D r).bufferR R_buf ⊆ OpenD2) ∧
+      (Pairwise fun r₁ r₂ => Disjoint ((D r₁).bufferR R_buf) ((D r₂).bufferR R_buf)) ∧
+      (∀ r, a ∉ (D r).bufferR R_buf ∧ b ∉ (D r).bufferR R_buf) ∧
+      (∀ r, Disjoint ((D r).bufferR R_buf) Z) := by
+    let U_safe : Set (Euc 2) := OpenD2 \ (Z ∪ {a, b})
+    have hUsafe_open : IsOpen U_safe :=
+      Metric.isOpen_ball.sdiff ((hZ.union ((Set.finite_singleton a).union (Set.finite_singleton b))).isClosed)
+    have hD_in_safe : ∀ r : Fin N, (D r).disc ⊆ U_safe := fun r y hy =>
+      ⟨hD_sub r hy, fun hbad => hbad.elim (fun hZ' => Set.disjoint_left.mp (hD_Z r) hy hZ')
+        (fun hab' => hab'.elim (fun ha' => (hD_ab r).1 (ha' ▸ hy)) (fun hb' => (hD_ab r).2 (hb' ▸ hy)))⟩
+    -- Pairwise separation + open margin via `exists_thickening_subset_open`
+    have hW_ex : ∀ r : Fin N, ∃ d : ℝ, 0 < d ∧
+        Metric.thickening d (D r).disc ⊆ U_safe ∧
+        ∀ r' : Fin N, r' ≠ r → Disjoint (Metric.thickening d (D r).disc) (D r').disc := fun r => by
+      let O_r : Set (Euc 2) := U_safe ∩ (⋃ r' : {r' : Fin N // r' ≠ r}, (D r'.1).disc)ᶜ
+      have hOr_open : IsOpen O_r :=
+        hUsafe_open.inter (isClosed_iUnion_of_finite fun r' : {r' : Fin N // r' ≠ r} => (hD_cpt r'.1).isClosed).isOpen_compl
+      have hsub : (D r).disc ⊆ O_r := fun y hy => ⟨hD_in_safe r hy, fun hmem => by
+        rcases Set.mem_iUnion.mp hmem with ⟨⟨r', hne⟩, hr'⟩
+        exact Set.disjoint_left.mp (hD_pw hne) hr' hy⟩
+      obtain ⟨d, hd0, hdsub⟩ := (hD_cpt r).exists_thickening_subset_open hOr_open hsub
+      refine ⟨d, hd0, hdsub.trans Set.inter_subset_left, fun r' hne => ?_⟩
+      rw [Set.disjoint_left]; intro y hy1 hy2
+      exact (hdsub hy1).2 (Set.mem_iUnion.mpr ⟨⟨r', hne⟩, hy2⟩)
+    choose d_r hdr0 hdr_safe hdr_disj using hW_ex
+    by_cases hN0 : N = 0
+    · subst hN0
+      exact ⟨3 / 2, by norm_num, by norm_num, fun r => Fin.elim0 r, fun r => Fin.elim0 r,
+        fun r => Fin.elim0 r, fun r => Fin.elim0 r⟩
+    · have hfin_ne : (Finset.univ : Finset (Fin N)).Nonempty := ⟨⟨0, Nat.pos_of_ne_zero hN0⟩, Finset.mem_univ _⟩
+      let d_min : ℝ := (Finset.univ.image d_r).min' (hfin_ne.image _)
+      have hdmin_pos : 0 < d_min := by
+        rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨r, _, rfl⟩; exact hdr0 r
+      have hW_pw : Pairwise fun r₁ r₂ : Fin N =>
+          Disjoint (Metric.thickening (d_min / 3) (D r₁).disc) (Metric.thickening (d_min / 3) (D r₂).disc) := by
+        intro r₁ r₂ hne
+        rw [Set.disjoint_left]; intro z hz1 hz2
+        rcases Metric.mem_thickening_iff.mp hz1 with ⟨x, hx, hzx⟩
+        rcases Metric.mem_thickening_iff.mp hz2 with ⟨y, hy, hzy⟩
+        have hle1 : d_min ≤ d_r r₁ := Finset.min'_le _ _ (Finset.mem_image.mpr ⟨r₁, Finset.mem_univ _, rfl⟩)
+        have hxy : dist y x < d_r r₁ := (dist_triangle_right y x z).trans_lt (by linarith only [hzx, hzy, hle1, hdmin_pos])
+        exact Set.disjoint_left.mp (hdr_disj r₁ r₂ hne.symm)
+          (Metric.mem_thickening_iff.mpr ⟨x, hx, hxy⟩) hy
+      have hη_ex : ∀ r : Fin N, ∃ η : ℝ, 0 < η ∧ η < 1 / 2 ∧
+          ∀ u ∈ Metric.closedBall (0 : Euc 2) (1 + η), (D r).φ u ∈ Metric.thickening (d_min / 3) (D r).disc := fun r => by
+        have hopen : IsOpen ((D r).φ ⁻¹' Metric.thickening (d_min / 3) (D r).disc ∩ Metric.ball (0 : Euc 2) 2) := by
+          have hc := (D r).cd_φ.continuousOn.isOpen_inter_preimage Metric.isOpen_ball Metric.isOpen_thickening
+          rwa [Set.inter_comm] at hc
+        have hsub : Metric.closedBall (0 : Euc 2) 1 ⊆
+            (D r).φ ⁻¹' Metric.thickening (d_min / 3) (D r).disc ∩ Metric.ball (0 : Euc 2) 2 := fun u hu =>
+          ⟨Metric.self_subset_thickening (by positivity) _ ⟨u, hu, rfl⟩, Metric.closedBall_subset_ball (by norm_num) hu⟩
+        obtain ⟨ρ, hρ0, hρsub⟩ := (isCompact_closedBall (0 : Euc 2) 1).exists_thickening_subset_open hopen hsub
+        refine ⟨min (ρ / 2) (1 / 4), lt_min (by positivity) (by norm_num),
+          (min_le_right _ _).trans_lt (by norm_num), fun u hu => ?_⟩
+        rw [mem_closedBall_zero_iff] at hu
+        have hu_th : u ∈ Metric.thickening ρ (Metric.closedBall (0 : Euc 2) 1) := by
+          by_cases hle1 : ‖u‖ ≤ 1
+          · exact Metric.self_subset_thickening hρ0 _ (mem_closedBall_zero_iff.mpr hle1)
+          · push Not at hle1
+            let u₀ : Euc 2 := (‖u‖⁻¹) • u
+            have hu₀_mem : u₀ ∈ Metric.closedBall (0 : Euc 2) 1 := by
+              rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (by linarith only [hle1]),
+                inv_mul_cancel₀ (by linarith only [hle1])]
+            refine Metric.mem_thickening_iff.mpr ⟨u₀, hu₀_mem, ?_⟩
+            rw [dist_eq_norm]
+            have hdiff : u - u₀ = (1 - ‖u‖⁻¹) • u := by dsimp [u₀]; rw [sub_smul, one_smul]
+            rw [hdiff, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ hle1.le)),
+              sub_mul, one_mul, inv_mul_cancel₀ (by linarith only [hle1])]
+            have hmin : min (ρ / 2) (1 / 4) ≤ ρ / 2 := min_le_left _ _
+            linarith only [hu, hmin, hρ0]
+        exact (hρsub hu_th).1
+      choose η_r hηr0 hηr1 hηr_maps using hη_ex
+      let η_min : ℝ := (Finset.univ.image η_r).min' (hfin_ne.image _)
+      have hηmin_pos : 0 < η_min := by
+        rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨r, _, rfl⟩; exact hηr0 r
+      have hηmin_lt : η_min < 1 / 2 := by
+        have hmem := Finset.min'_mem (Finset.univ.image η_r) (hfin_ne.image _)
+        rcases Finset.mem_image.mp hmem with ⟨r, _, hr⟩
+        rw [← hr]; exact hηr1 r
+      have hbuf_in_W : ∀ r : Fin N, (D r).bufferR (1 + η_min) ⊆ Metric.thickening (d_min / 3) (D r).disc := by
+        rintro r _ ⟨u, hu, rfl⟩
+        have hle : η_min ≤ η_r r := Finset.min'_le _ _ (Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩)
+        exact hηr_maps r u (Metric.closedBall_subset_closedBall (by linarith only [hle]) hu)
+      have hW_in_safe : ∀ r : Fin N, Metric.thickening (d_min / 3) (D r).disc ⊆ U_safe := fun r => by
+        have hle : d_min ≤ d_r r := Finset.min'_le _ _ (Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩)
+        exact (Metric.thickening_mono (by linarith only [hle, hdmin_pos]) _).trans (hdr_safe r)
+      refine ⟨1 + η_min, by linarith only [hηmin_pos], by linarith only [hηmin_lt],
+        fun r => (hbuf_in_W r).trans ((hW_in_safe r).trans Set.diff_subset),
+        fun r₁ r₂ hne => (hW_pw hne).mono (hbuf_in_W r₁) (hbuf_in_W r₂),
+        fun r => ⟨fun ha' => (hW_in_safe r (hbuf_in_W r ha')).2 (Or.inr (Or.inl rfl)),
+                  fun hb' => (hW_in_safe r (hbuf_in_W r hb')).2 (Or.inr (Or.inr rfl))⟩,
+        fun r => Set.disjoint_left.mpr fun y hy hZ' => (hW_in_safe r (hbuf_in_W r hy)).2 (Or.inl hZ')⟩
+  obtain ⟨R_buf, hR1, hR2, hD_buf_sub, hD_buf_pw, hD_buf_ab, hD_buf_Z⟩ := hRbuf_ex
   let Z_all : Set (Euc 2) := Z ∪ Set.range (fun r : Fin N => (D r).center)
   have hZall_fin : Z_all.Finite := hZ.union (Set.finite_range _)
-  have hcenter_in_buf : ∀ r : Fin N, (D r).center ∈ (D r).buffer := fun r =>
-    ⟨0, Metric.mem_closedBall_self (by norm_num), rfl⟩
+  have hcenter_in_buf : ∀ r : Fin N, (D r).center ∈ (D r).bufferR R_buf := fun r =>
+    ⟨0, Metric.mem_closedBall_self (by linarith only [hR1]), rfl⟩
   have ha_Zall : a ∉ Z_all := fun h => h.elim haZ fun ⟨r, hr⟩ => (hD_buf_ab r).1 (hr ▸ hcenter_in_buf r)
   have hb_Zall : b ∉ Z_all := fun h => h.elim hbZ fun ⟨r, hr⟩ => (hD_buf_ab r).2 (hr ▸ hcenter_in_buf r)
   obtain ⟨Ψ₀, y_arc_f, δ, hδ0, hΨ₀_cd, hΨ₀inv_cd, hΨ₀_out, hΨ₀_a, hΨ₀_b, hΨ₀_strip, _⟩ :=
@@ -1093,9 +1312,9 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
         (isClosed_le ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous.sub continuous_const).abs continuous_const)
     have hbd : R_box ⊆ Metric.closedBall (0 : Euc 2) (1 / 4 + δ + |y_arc| + δ) := by
       intro u ⟨h0, h1⟩; rw [mem_closedBall_zero_iff]
-      have hu1 : |u 1| ≤ |y_arc| + δ := by
-        have : u 1 = y_arc + (u 1 - y_arc) := by ring
-        rw [this]; exact (abs_add_le _ _).trans (by linarith only [h1])
+      have hu1 : |u 1| ≤ |y_arc| + δ :=
+        (by simpa only [add_sub_cancel] using abs_add_le y_arc (u 1 - y_arc) : |u 1| ≤ |y_arc| + |u 1 - y_arc|).trans
+          (by linarith only [h1])
       have hsq : ‖u‖ ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
       have h0s : u 0 ^ 2 ≤ (1 / 4 + δ) ^ 2 := by rw [← sq_abs]; exact sq_le_sq' (by linarith only [abs_nonneg (u 0), hδ0]) h0
@@ -1104,7 +1323,6 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
     exact (isCompact_closedBall (0 : Euc 2) _).of_isClosed_subset hcl hbd
   let K_arc : Set (Euc 2) := Ψ₀ '' R_box
   have hKarc_cpt : IsCompact K_arc := hR_cpt.image hΨ₀_cd.continuous
-  -- For each `r : Fin N`, `(D r).center ∉ K_arc`, so there exists `ε_r ∈ (0, 1)` with `(D r).φ '' closedBall 0 ε_r` disjoint from `K_arc`!
   have hε_ex : ∀ r : Fin N, ∃ ε_r : ℝ, 0 < ε_r ∧ ε_r < 1 ∧
       Disjoint ((D r).φ '' Metric.closedBall (0 : Euc 2) ε_r) K_arc := by
     intro r
@@ -1126,15 +1344,14 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
   choose ε_r hεr0 hεr1 hεr_disj using hε_ex
   have hshr_ex : ∀ r : Fin N, ∃ Ψ_r : Euc 2 ≃ₜ Euc 2,
       ContDiff ℝ ∞ Ψ_r ∧ ContDiff ℝ ∞ Ψ_r.symm ∧
-      (∀ y, y ∉ (D r).buffer → Ψ_r y = y ∧ Ψ_r.symm y = y) ∧
+      (∀ y, y ∉ (D r).bufferR R_buf → Ψ_r y = y ∧ Ψ_r.symm y = y) ∧
       (∀ y ∈ (D r).disc, Ψ_r y ∈ (D r).φ '' Metric.closedBall (0 : Euc 2) (ε_r r)) :=
-    fun r => (D r).exists_shrink_diffeo (hεr0 r) (hεr1 r)
+    fun r => (D r).exists_shrink_diffeo_in hR1 hR2 (hεr0 r) (hεr1 r)
   choose Ψ_r hΨr_cd hΨrinv_cd hΨr_out hΨr_in using hshr_ex
-  -- Compose `Ψ_r` over `r = 0, ..., N-1` (they have pairwise disjoint supports `(D r).buffer`!)
   let compN : ∀ n : ℕ, n ≤ N → {Φ : Euc 2 ≃ₜ Euc 2 //
       ContDiff ℝ ∞ Φ ∧ ContDiff ℝ ∞ Φ.symm ∧
-      (∀ y, (∀ r : Fin N, r.1 < n → y ∉ (D r).buffer) → Φ y = y ∧ Φ.symm y = y) ∧
-      (∀ r : Fin N, r.1 < n → ∀ y ∈ (D r).buffer, Φ y = Ψ_r r y ∧ Φ.symm y = (Ψ_r r).symm y)} := by
+      (∀ y, (∀ r : Fin N, r.1 < n → y ∉ (D r).bufferR R_buf) → Φ y = y ∧ Φ.symm y = y) ∧
+      (∀ r : Fin N, r.1 < n → ∀ y ∈ (D r).bufferR R_buf, Φ y = Ψ_r r y ∧ Φ.symm y = (Ψ_r r).symm y)} := by
     intro n
     induction n with
     | zero =>
@@ -1152,25 +1369,25 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
       · intro r hr y hy
         rcases Nat.lt_succ_iff_lt_or_eq.mp hr with hlt | heq
         · have hne : r ≠ r₀ := fun h => by subst h; exact Nat.lt_irrefl _ hlt
-          have hy_not_r₀ : y ∉ (D r₀).buffer := Set.disjoint_left.mp (hD_buf_pw hne) hy
-          have hΨry_in_buf : Ψ_r r y ∈ (D r).buffer := by
+          have hy_not_r₀ : y ∉ (D r₀).bufferR R_buf := Set.disjoint_left.mp (hD_buf_pw hne) hy
+          have hΨry_in_buf : Ψ_r r y ∈ (D r).bufferR R_buf := by
             by_contra hnot
             have hfix := (hΨr_out r (Ψ_r r y) hnot).2
             rw [(Ψ_r r).symm_apply_apply] at hfix
             exact hnot (hfix.symm ▸ hy)
-          have hΨry_not_r₀ : Ψ_r r y ∉ (D r₀).buffer := Set.disjoint_left.mp (hD_buf_pw hne) hΨry_in_buf
+          have hΨry_not_r₀ : Ψ_r r y ∉ (D r₀).bufferR R_buf := Set.disjoint_left.mp (hD_buf_pw hne) hΨry_in_buf
           have hfk := hΦk_in r hlt y hy
           exact ⟨by dsimp [Φ']; rw [hfk.1, (hΨr_out r₀ _ hΨry_not_r₀).1],
                  by dsimp [Φ']; rw [(hΨr_out r₀ y hy_not_r₀).2, hfk.2]⟩
         · have hr_eq : r = r₀ := Fin.ext heq; subst hr_eq
-          have hy_not_prev : ∀ r' : Fin N, r'.1 < k → y ∉ (D r').buffer := fun r' hr' =>
+          have hy_not_prev : ∀ r' : Fin N, r'.1 < k → y ∉ (D r').bufferR R_buf := fun r' hr' =>
             Set.disjoint_left.mp (hD_buf_pw (fun h => by subst h; exact Nat.lt_irrefl _ hr')) hy
-          have hΨinv_in_buf : (Ψ_r r).symm y ∈ (D r).buffer := by
+          have hΨinv_in_buf : (Ψ_r r).symm y ∈ (D r).bufferR R_buf := by
             by_contra hnot
             have hfix := (hΨr_out r ((Ψ_r r).symm y) hnot).1
             rw [(Ψ_r r).apply_symm_apply] at hfix
             exact hnot (hfix.symm ▸ hy)
-          have hΨinv_not_prev : ∀ r' : Fin N, r'.1 < k → (Ψ_r r).symm y ∉ (D r').buffer := fun r' hr' =>
+          have hΨinv_not_prev : ∀ r' : Fin N, r'.1 < k → (Ψ_r r).symm y ∉ (D r').bufferR R_buf := fun r' hr' =>
             Set.disjoint_left.mp (hD_buf_pw (fun h => by subst h; exact Nat.lt_irrefl _ hr')) hΨinv_in_buf
           exact ⟨by dsimp [Φ']; rw [(hΦk_out y hy_not_prev).1],
                  by dsimp [Φ']; exact (hΦk_out _ hΨinv_not_prev).2⟩
@@ -1178,7 +1395,7 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
   let Ψ : Euc 2 ≃ₜ Euc 2 := Ψ₀.trans Φ_tot.symm
   refine ⟨Ψ, y_arc, δ, hδ0, hΦtotinv_cd.comp hΨ₀_cd, hΨ₀inv_cd.comp hΦtot_cd, ?_, ?_, ?_, ?_⟩
   · intro u hu
-    have hnot : ∀ r : Fin N, r.1 < N → u ∉ (D r).buffer := fun r _ hmem => by
+    have hnot : ∀ r : Fin N, r.1 < N → u ∉ (D r).bufferR R_buf := fun r _ hmem => by
       have := mem_ball_zero_iff.mp (hD_buf_sub r hmem); linarith only [this, hu]
     have h1 := hΨ₀_out u hu
     have h2 := hΦtot_out u hnot
@@ -1188,9 +1405,9 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
   · intro u hu0 hu1
     have h0 := hΨ₀_strip 0 u hu0 hu1
     refine ⟨?_, ?_, ?_⟩
-    · by_cases hbuf : ∃ r : Fin N, Ψ₀ u ∈ (D r).buffer
+    · by_cases hbuf : ∃ r : Fin N, Ψ₀ u ∈ (D r).bufferR R_buf
       · rcases hbuf with ⟨r, hr⟩
-        have hin : Φ_tot.symm (Ψ₀ u) ∈ (D r).buffer := by
+        have hin : Φ_tot.symm (Ψ₀ u) ∈ (D r).bufferR R_buf := by
           rw [(hΦtot_in r r.2 (Ψ₀ u) hr).2]
           by_contra hnot
           have h1 := (hΨr_out r ((Ψ_r r).symm (Ψ₀ u)) hnot).1
@@ -1199,25 +1416,52 @@ theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
       · push Not at hbuf
         dsimp [Ψ]; rw [(hΦtot_out (Ψ₀ u) fun r _ => hbuf r).2]; exact h0.1
     · intro hZmem
-      have hnot : ∀ r : Fin N, r.1 < N → Ψ u ∉ (D r).buffer := fun r _ hmem =>
+      have hnot : ∀ r : Fin N, r.1 < N → Ψ u ∉ (D r).bufferR R_buf := fun r _ hmem =>
         Set.disjoint_left.mp (hD_buf_Z r) hmem hZmem
       have hEq : Ψ₀ u = Ψ u := by
         have h1 := (hΦtot_out (Ψ u) hnot).1
         dsimp [Ψ] at h1; rw [Φ_tot.apply_symm_apply] at h1; exact h1
       exact h0.2 (Or.inl (hEq ▸ hZmem))
     · intro r hmem
-      have hbuf : Ψ u ∈ (D r).buffer := by
+      have hbuf : Ψ u ∈ (D r).bufferR R_buf := by
         rcases hmem with ⟨v, hv, rfl⟩
-        exact ⟨v, Metric.closedBall_subset_closedBall (by norm_num) hv, rfl⟩
+        exact ⟨v, Metric.closedBall_subset_closedBall hR1.le hv, rfl⟩
       have hval := (hΦtot_in r r.2 (Ψ u) hbuf).1
       dsimp [Ψ] at hval; rw [Φ_tot.apply_symm_apply] at hval
       have hshr := hΨr_in r (Ψ u) hmem
       rw [← hval] at hshr
       exact Set.disjoint_left.mp (hεr_disj r) hshr ⟨u, ⟨hu0, hu1⟩, rfl⟩
 
+/-- **Guiding Arc in `OpenD2` Avoiding Both a Finite Point Set `Z` AND Any Finite Pairwise Disjoint
+Family of Smooth Closed 2-Discs `D_0, ..., D_{N-1}`** (with buffers inside `OpenD2` avoiding `a, b`). -/
+theorem exists_arc_avoiding_disjoint_2discs_openD2 {N : ℕ}
+    (a b : Euc 2) (hab : a ≠ b) (ha : a ∈ OpenD2) (hb : b ∈ OpenD2)
+    {Z : Set (Euc 2)} (hZ : Z.Finite) (haZ : a ∉ Z) (hbZ : b ∉ Z)
+    (D : Fin N → EmbeddedDisc2D)
+    (hD_buf_sub : ∀ r, (D r).buffer ⊆ OpenD2)
+    (hD_buf_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).buffer (D r₂).buffer)
+    (hD_buf_ab : ∀ r, a ∉ (D r).buffer ∧ b ∉ (D r).buffer)
+    (hD_buf_Z : ∀ r, Disjoint (D r).buffer Z) :
+    ∃ (Ψ : Euc 2 ≃ₜ Euc 2) (y_arc δ : ℝ),
+      0 < δ ∧
+      ContDiff ℝ ∞ Ψ ∧
+      ContDiff ℝ ∞ Ψ.symm ∧
+      (∀ u, ‖u‖ ≥ 1 → Ψ u = u ∧ Ψ.symm u = u) ∧
+      Ψ (WithLp.toLp 2 ![-(1 / 4 : ℝ), y_arc]) = a ∧
+      Ψ (WithLp.toLp 2 ![(1 / 4 : ℝ), y_arc]) = b ∧
+      (∀ u : Euc 2, |u 0| ≤ 1 / 4 + δ → |u 1 - y_arc| ≤ δ →
+        Ψ u ∈ OpenD2 ∧ Ψ u ∉ Z ∧ ∀ r : Fin N, Ψ u ∉ (D r).disc) := by
+  have hsub : ∀ r, (D r).disc ⊆ (D r).buffer := fun r =>
+    Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num))
+  exact exists_arc_avoiding_disjoint_closedDiscs_openD2 a b hab ha hb hZ haZ hbZ D
+    (fun r => (hsub r).trans (hD_buf_sub r))
+    (fun r₁ r₂ hne => (hD_buf_pw hne).mono (hsub r₁) (hsub r₂))
+    (fun r => ⟨fun h => (hD_buf_ab r).1 (hsub r h), fun h => (hD_buf_ab r).2 (hsub r h)⟩)
+    (fun r => (hD_buf_Z r).mono_left (hsub r))
+
 /-- **Guiding Arc on `SphereS2` Avoiding Both a Finite Point Set `Z` AND Any Finite Pairwise Disjoint
-Family of Smooth Closed 2-Discs inside a Stereographic Chart**! -/
-theorem exists_arc_avoiding_disjoint_2discs_sphereS2 {N : ℕ}
+Family of Smooth Closed 2-Discs inside a Stereographic Chart (NO Pre-Disjoint Buffer Needed!)** -/
+theorem exists_arc_avoiding_disjoint_closedDiscs_sphereS2 {N : ℕ}
     (a b : SphereS2) (hab : a ≠ b)
     {Z : Set SphereS2} (hZ : Z.Finite) (haZ : a ∉ Z) (hbZ : b ∉ Z)
     (p_north : SphereS2) (R : ℝ) (hR : 0 < R)
@@ -1225,13 +1469,13 @@ theorem exists_arc_avoiding_disjoint_2discs_sphereS2 {N : ℕ}
     (ha_lt : ‖sphereUPlus ⟨sphereReflectTo p_north a.1, sphereReflectTo_mem_sphere p_north a.2⟩‖ < R)
     (hb_lt : ‖sphereUPlus ⟨sphereReflectTo p_north b.1, sphereReflectTo_mem_sphere p_north b.2⟩‖ < R)
     (D : Fin N → EmbeddedDisc2D)
-    (hD_buf_sub : ∀ r, (D r).buffer ⊆ OpenD2)
-    (hD_buf_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).buffer (D r₂).buffer)
-    (hD_buf_ab : ∀ r,
-      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north a.1, sphereReflectTo_mem_sphere p_north a.2⟩ ∉ (D r).buffer ∧
-      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north b.1, sphereReflectTo_mem_sphere p_north b.2⟩ ∉ (D r).buffer)
-    (hD_buf_Z : ∀ r, ∀ z ∈ Z, z.1 ≠ -p_north.1 →
-      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north z.1, sphereReflectTo_mem_sphere p_north z.2⟩ ∉ (D r).buffer) :
+    (hD_sub : ∀ r, (D r).disc ⊆ OpenD2)
+    (hD_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).disc (D r₂).disc)
+    (hD_ab : ∀ r,
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north a.1, sphereReflectTo_mem_sphere p_north a.2⟩ ∉ (D r).disc ∧
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north b.1, sphereReflectTo_mem_sphere p_north b.2⟩ ∉ (D r).disc)
+    (hD_Z : ∀ r, ∀ z ∈ Z, z.1 ≠ -p_north.1 →
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north z.1, sphereReflectTo_mem_sphere p_north z.2⟩ ∉ (D r).disc) :
     ∃ (Ψ : Euc 2 ≃ₜ Euc 2) (y_arc δ : ℝ),
       0 < δ ∧
       ContDiff ℝ ∞ Ψ ∧
@@ -1269,11 +1513,11 @@ theorem exists_arc_avoiding_disjoint_2discs_sphereS2 {N : ℕ}
   have hb2_Z2 : b2 ∉ Z2 := by
     rintro ⟨z, ⟨hzZ, hzne⟩, hEq⟩
     exact hbZ ((Subtype.ext ((htoU_inv z hzne).symm.trans (by rw [hEq]; exact htoU_inv b hb_ne))) ▸ hzZ)
-  have hD_Z2 : ∀ r : Fin N, Disjoint (D r).buffer Z2 := fun r => by
-    rw [Set.disjoint_right]; rintro _ ⟨z, ⟨hzZ, hzne⟩, rfl⟩; exact hD_buf_Z r z hzZ hzne
+  have hD_Z2 : ∀ r : Fin N, Disjoint (D r).disc Z2 := fun r => by
+    rw [Set.disjoint_right]; rintro _ ⟨z, ⟨hzZ, hzne⟩, rfl⟩; exact hD_Z r z hzZ hzne
   obtain ⟨Ψ, y_arc, δ, hδ0, hΨ_cd, hΨinv_cd, hΨ_out, hΨ_a, hΨ_b, hΨ_strip⟩ :=
-    exists_arc_avoiding_disjoint_2discs_openD2 a2 b2 hab2 ha2_open hb2_open hZ2_fin ha2_Z2 hb2_Z2
-      D hD_buf_sub hD_buf_pw hD_buf_ab hD_Z2
+    exists_arc_avoiding_disjoint_closedDiscs_openD2 a2 b2 hab2 ha2_open hb2_open hZ2_fin ha2_Z2 hb2_Z2
+      D hD_sub hD_pw hD_ab hD_Z2
   refine ⟨Ψ, y_arc, δ, hδ0, hΨ_cd, hΨinv_cd, hΨ_out,
     by rw [hΨ_a]; exact htoU_inv a ha_ne,
     by rw [hΨ_b]; exact htoU_inv b hb_ne, fun u hu0 hu1 => ?_⟩
@@ -1298,6 +1542,43 @@ theorem exists_arc_avoiding_disjoint_2discs_sphereS2 {N : ℕ}
       Subtype.ext (sphereReflectTo_involutive _ _)
     rw [h1, sphereUPlus_sphereS2HemispherePlus, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
   exact hs.2.1 ⟨y, ⟨hZmem, hy_ne⟩, htoU_y⟩
+
+/-- **Guiding Arc on `SphereS2` Avoiding Both a Finite Point Set `Z` AND Any Finite Pairwise Disjoint
+Family of Smooth Closed 2-Discs inside a Stereographic Chart**! -/
+theorem exists_arc_avoiding_disjoint_2discs_sphereS2 {N : ℕ}
+    (a b : SphereS2) (hab : a ≠ b)
+    {Z : Set SphereS2} (hZ : Z.Finite) (haZ : a ∉ Z) (hbZ : b ∉ Z)
+    (p_north : SphereS2) (R : ℝ) (hR : 0 < R)
+    (ha_ne : a.1 ≠ -p_north.1) (hb_ne : b.1 ≠ -p_north.1)
+    (ha_lt : ‖sphereUPlus ⟨sphereReflectTo p_north a.1, sphereReflectTo_mem_sphere p_north a.2⟩‖ < R)
+    (hb_lt : ‖sphereUPlus ⟨sphereReflectTo p_north b.1, sphereReflectTo_mem_sphere p_north b.2⟩‖ < R)
+    (D : Fin N → EmbeddedDisc2D)
+    (hD_buf_sub : ∀ r, (D r).buffer ⊆ OpenD2)
+    (hD_buf_pw : Pairwise fun r₁ r₂ => Disjoint (D r₁).buffer (D r₂).buffer)
+    (hD_buf_ab : ∀ r,
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north a.1, sphereReflectTo_mem_sphere p_north a.2⟩ ∉ (D r).buffer ∧
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north b.1, sphereReflectTo_mem_sphere p_north b.2⟩ ∉ (D r).buffer)
+    (hD_buf_Z : ∀ r, ∀ z ∈ Z, z.1 ≠ -p_north.1 →
+      R⁻¹ • sphereUPlus ⟨sphereReflectTo p_north z.1, sphereReflectTo_mem_sphere p_north z.2⟩ ∉ (D r).buffer) :
+    ∃ (Ψ : Euc 2 ≃ₜ Euc 2) (y_arc δ : ℝ),
+      0 < δ ∧
+      ContDiff ℝ ∞ Ψ ∧
+      ContDiff ℝ ∞ Ψ.symm ∧
+      (∀ u, ‖u‖ ≥ 1 → Ψ u = u ∧ Ψ.symm u = u) ∧
+      sphereReflectTo p_north (sphereS2HemispherePlus (R • Ψ (WithLp.toLp 2 ![-(1 / 4 : ℝ), y_arc]))) = a.1 ∧
+      sphereReflectTo p_north (sphereS2HemispherePlus (R • Ψ (WithLp.toLp 2 ![(1 / 4 : ℝ), y_arc]))) = b.1 ∧
+      (∀ u : Euc 2, |u 0| ≤ 1 / 4 + δ → |u 1 - y_arc| ≤ δ →
+        (⟨sphereReflectTo p_north (sphereS2HemispherePlus (R • Ψ u)),
+          sphereReflectTo_mem_sphere p_north (sphereS2HemispherePlus_mem_sphere _)⟩ : SphereS2) ∉ Z ∧
+        ∀ r : Fin N, Ψ u ∉ (D r).disc) := by
+  have hsub : ∀ r, (D r).disc ⊆ (D r).buffer := fun r =>
+    Set.image_mono (Metric.closedBall_subset_closedBall (by norm_num))
+  exact exists_arc_avoiding_disjoint_closedDiscs_sphereS2 a b hab hZ haZ hbZ p_north R hR
+    ha_ne hb_ne ha_lt hb_lt D
+    (fun r => (hsub r).trans (hD_buf_sub r))
+    (fun r₁ r₂ hne => (hD_buf_pw hne).mono (hsub r₁) (hsub r₂))
+    (fun r => ⟨fun h => (hD_buf_ab r).1 (hsub r h), fun h => (hD_buf_ab r).2 (hsub r h)⟩)
+    (fun r z hz hzne h => hD_buf_Z r z hz hzne (hsub r h))
 
 end RadialShrinkAndDiscAvoidingArcs
 
@@ -1425,7 +1706,7 @@ theorem paste_disc_modifications_disjoint_open_4d
       exact Set.disjoint_left.mp D₀.disjoint_K ⟨p, rfl⟩ hyK
   let D' : CInfFramedDisc b := cinfFramedDisc_of_global_immersion_4d b extNew hext_sm hext_bdry hext_disjK
     fun p => ⟨chartAt Euc4 (extNew (handleToEuc4 p)),
-      IsManifold.chart_mem_maximalAtlas _, mem_chart_source Euc4 _, hext_bij p⟩
+      IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) _, mem_chart_source Euc4 _, hext_bij p⟩
   have hD'_ext : D'.extMap = extNew := rfl
   refine ⟨D', hext_bij, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro k p hp

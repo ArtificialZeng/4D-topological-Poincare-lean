@@ -11,6 +11,42 @@ private abbrev Euc5 := Poincare4DModern.DiffTop.Euc 5
 
 section Part4LocalMilnorCancelB
 
+lemma euc5_single_apply (k i : Fin 5) (x : ℝ) :
+    (EuclideanSpace.single k x : Euc5) i = if i = k then x else 0 := by
+  simp only [EuclideanSpace.single, PiLp.single_apply, Pi.single_apply]
+
+lemma dropCoord_apply_coord (k : Fin 5) (y : Euc5) (j : Fin 4) :
+    dropCoord k y j = y (k.succAbove j) := rfl
+
+lemma strictMono_tanh : StrictMono Real.tanh := by
+  intro a b hab
+  have h : ∀ t : ℝ, Real.tanh t = 1 - 2 / (Real.exp (2 * t) + 1) := fun t => by
+    rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, Real.exp_neg, two_mul, Real.exp_add]
+    have hp : Real.exp t ≠ 0 := (Real.exp_pos t).ne'
+    have h1 : Real.exp t + (Real.exp t)⁻¹ ≠ 0 := by positivity
+    have h2 : Real.exp t * Real.exp t + 1 ≠ 0 := by positivity
+    field_simp [hp, h1, h2]; ring
+  rw [h a, h b]
+  have he : Real.exp (2 * a) < Real.exp (2 * b) := Real.exp_lt_exp.mpr (by linarith)
+  have hdiv : 2 / (Real.exp (2 * b) + 1) < 2 / (Real.exp (2 * a) + 1) :=
+    div_lt_div_of_pos_left two_pos (by positivity) (by linarith)
+  linarith
+
+noncomputable def cancelExpScale4CLE (k : Fin 5) (t : ℝ) : Euc4 ≃L[ℝ] Euc4 :=
+  { toFun := expScale4 k t, invFun := expScale4 k (-t),
+    map_add' := fun a b => by dsimp [expScale4]; simp only [map_add, smul_add]; abel,
+    map_smul' := fun r a => by dsimp [expScale4]; simp only [map_smul, smul_add]; rw [smul_comm r (Real.exp _), smul_comm r (Real.exp _)],
+    left_inv := fun a => by rw [expScale4_add, neg_add_cancel, expScale4_zero],
+    right_inv := fun a => by rw [expScale4_add, add_neg_cancel, expScale4_zero],
+    continuous_toFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id),
+    continuous_invFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id) }
+
+lemma cancelExpScale4CLE_apply (k : Fin 5) (t : ℝ) (w : Euc4) :
+    cancelExpScale4CLE k t w = expScale4 k t w := rfl
+
+lemma cancelExpScale4CLE_symm_apply (k : Fin 5) (t : ℝ) (w : Euc4) :
+    (cancelExpScale4CLE k t).symm w = expScale4 k (-t) w := rfl
+
 /-- **Backward Transit of `W^s_X(q) \ ({q} ∪ γ₀)` under `D.Φ_str` (`transit_backward_Ws_q_5d`)**:
 Every point `z = D.φ_q'.symm y` on the local stable manifold of `q` away from `q` and the positive
 connecting ray `γ₀` (with `y k ≤ s_q / 5`) flows backward under `D.Φ_str` inside `W₀` to `{F < a}`! -/
@@ -268,16 +304,20 @@ lemma transit_backward_Ws_q_5d
       dsimp [w_end] at h1; rw [map_smul, map_zero] at h1
       exact (smul_eq_zero.mp h1).resolve_left (div_pos hsq hyk_pos).ne'
     have hwend_cap : ‖w_end‖ ≤ D.R_cap := by
-      have h1 : w_end = projU4 k w_end := by rw [← projU4_add_projV4 k w_end, hwend_V0, add_zero]
+      have h1 : w_end = projU4 k w_end := by
+        have h := projU4_add_projV4 k w_end; rw [hwend_V0, add_zero] at h; exact h.symm
       rw [h1]; dsimp [w_end]; rw [map_smul, norm_smul, Real.norm_of_nonneg (div_pos hsq hyk_pos).le]
       rw [div_mul_eq_mul_div, div_le_iff₀ hyk_pos]; exact hrat_le
     have hstay_ts : ∀ t ∈ Set.Icc (-t_s) (0 : ℝ), (WithLp.toLp 2 fun i : Fin 5 =>
         if i.1 < k.1 + 1 then Real.exp (-2 * t) * y i else Real.exp (2 * t) * y i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_q := fun t ht => by
       rw [hvec_q t, Metric.mem_closedBall, dist_zero_right]
       have hnorm_y : ‖y‖ ≤ ‖projU4 k (dropCoord k y)‖ + y k := by
-        rw [← insertCoord_dropCoord k y]
-        have hd_eq : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy_v, add_zero]
-        rw [hd_eq]; exact (norm_insertCoord_le k _ _).trans (by rw [abs_of_pos hyk_pos])
+        have hd_eq : dropCoord k y = projU4 k (dropCoord k y) := by
+          have h := projU4_add_projV4 k (dropCoord k y); rw [hy_v, add_zero] at h; exact h.symm
+        have h := norm_insertCoord_le k (dropCoord k y) (y k)
+        rw [insertCoord_dropCoord, abs_of_pos hyk_pos] at h
+        calc ‖y‖ ≤ ‖dropCoord k y‖ + y k := h
+          _ = ‖projU4 k (dropCoord k y)‖ + y k := by rw [← hd_eq]
       rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
       have he : Real.exp (-2 * t) ≤ s_q / y k := (Real.exp_le_exp.mpr (by linarith only [ht.1])).trans hexp_ts.le
       calc Real.exp (-2 * t) * ‖y‖ ≤ (s_q / y k) * (‖projU4 k (dropCoord k y)‖ + y k) :=
@@ -291,13 +331,15 @@ lemma transit_backward_Ws_q_5d
     have hΦ0_ts := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
       hrq D.hφq'_ma D.hcb_q' hφq'_W₀ D.hφq'_X (by linarith only [hts_pos]) le_rfl hstay_ts
     have hΦstr_ts : ∀ t ∈ Set.Icc (-t_s) (0 : ℝ), D.Φ_str t (D.φ_q'.symm y) = D.φ_q'.symm (Real.exp (-2 * t) • y) := fun t ht => by
-      have heq := flow_eq_of_avoid_Ioo_5d (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
+      have heq := flow_eq_of_avoid_Ioo_5d (a := -t_s) (b := 0) (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
         D.hΦs0 D.hΦs_add hΦ₀_sm.continuous D.hΦs_sm.continuous hΦ₀_curve D.hΦs_curve
         (by linarith only [hts_pos]) (by linarith only [hts_pos]) le_rfl (hΦ₀0 _) fun s hs => by
         refine ⟨(hΦ0_ts s ⟨hs.1.le, hs.2.le⟩).2, fun hk => ?_⟩
         rw [(hΦ0_ts s ⟨hs.1.le, hs.2.le⟩).1, hvec_q s] at hk
         obtain ⟨yK, hyK_ball, hzEq, hyK_gt, _⟩ := hKstr_ratio _ hk
-        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' (by simpa [hvec_q s] using hstay_ts s ⟨hs.1.le, hs.2.le⟩))
+        have hcb_s : Real.exp (-2 * s) • y ∈ Metric.closedBall (0 : Euc5) r_q := by
+          have h := hstay_ts s ⟨hs.1.le, hs.2.le⟩; rwa [hvec_q s] at h
+        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' hcb_s)
           (D.hcb_q' (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hrq]) hyK_ball))) hzEq
         have hkEq : Real.exp (-2 * s) * y k = yK k := congrArg (fun v : Euc5 => v k) hy_eq
         have he_lt : Real.exp (-2 * s) < s_q / y k := (Real.exp_lt_exp.mpr (by linarith only [hs.1])).trans_eq hexp_ts
@@ -309,7 +351,7 @@ lemma transit_backward_Ws_q_5d
     have hStep_ts : D.Φ_str (-t_s) (D.φ_q'.symm y) = D.φ_q'.symm (insertCoord k (w_end, s_q)) := by
       rw [hΦstr_ts (-t_s) ⟨le_rfl, by linarith only [hts_pos]⟩, show -2 * (-t_s) = 2 * t_s by ring, hexp_ts]
       congr 1; rw [← insertCoord_dropCoord k ((s_q / y k) • y), map_smul]
-      congr 1; change (s_q / y k) * y k = s_q; exact div_mul_cancel₀ _ hyk_pos.ne'
+      congr 1; exact Prod.ext rfl (by change (s_q / y k) * y k = s_q; exact div_mul_cancel₀ _ hyk_pos.ne')
     obtain ⟨T_b, hTb_pos, hTb_W₀, hcase⟩ :=
       trace_backward_Ws_q_5d hF hW₀_open hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm hΦ₀_curve
         hrq hsq hsq_lt hφq_ma hcb_q hφq_W₀ hφq_X D B hwend_cap hwend_V0 hwend_ne
@@ -317,7 +359,7 @@ lemma transit_backward_Ws_q_5d
     · -- Case A: `φ_q.symm y_18` (`F < min_{K_str} F`) → radial backward flow in `φ_q` to `S^s(q) \ γ₀` → `{F < a}`!
       let y_18 : Euc5 := γqMap k s_q (joinLastEuc 4 (w_0, -(18 / 100 : ℝ)))
       have hy18_split : y_18 = insertCoord k (expScale4 k (-(18 / 100 : ℝ)) w_0, s_q * Real.exp (36 / 100 : ℝ)) := by
-        dsimp [y_18]; rw [γqMap_joinLastEuc]; congr 1; congr 1; ring
+        dsimp [y_18]; rw [γqMap_joinLastEuc, show (-2 : ℝ) * -(18 / 100 : ℝ) = 36 / 100 by norm_num]
       have hy18_ball : y_18 ∈ Metric.ball (0 : Euc5) (r_q / 2) := by
         have h1 := (D.hγq_tgt_of_band D.hRcap_pos le_rfl (by norm_num) (by norm_num) (γqMap k s_q (joinLastEuc 4 (signFlip4 k D.su D.sv w_0, -(18 / 100 : ℝ))))
           ⟨_, ⟨⟨signFlip4 k D.su D.sv w_0, -(18 / 100 : ℝ)⟩, ⟨by
@@ -349,12 +391,19 @@ lemma transit_backward_Ws_q_5d
         have hmq : morseQuad (k.1 + 1) 5 y_18 ≤ -(s_q ^ 2 * Real.exp (72 / 100)) := by
           rw [morseQuad_eq_sum_ite]; rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k)]
           simp only [Nat.lt_succ_self, ↓reduceIte]
-          have hrest : ∑ i ∈ Finset.univ.erase k, (if i.1 < k.1 + 1 then -(y_18 i) ^ 2 else (y_18 i) ^ 2) ≤ 0 :=
-            Finset.sum_nonpos fun i _ => by by_cases hi : i.1 < k.1 + 1; · simp [hi, sq_nonneg]; · simp [hi, hy18_gt0 i hi]
+          have hrest : ∑ i ∈ Finset.univ.erase k, (if i.1 < k.1 + 1 then -(y_18 i) ^ 2 else (y_18 i) ^ 2) ≤ 0 := by
+            refine Finset.sum_nonpos fun i _ => ?_
+            by_cases hi : i.1 < k.1 + 1
+            · simp [hi, sq_nonneg]
+            · simp [hi, hy18_gt0 i hi]
           have hyk : (y_18 k) ^ 2 = s_q ^ 2 * Real.exp (72 / 100) := by
             rw [hy18_split, insertCoord_apply_same, mul_pow, ← Real.exp_nat_mul]; congr 2; norm_num
           linarith only [hrest, hyk]
-        linarith only [hK_lo, hmq, B.hRcap_bounds.2.1]
+        have hdiff_pos : 0 < s_q ^ 2 * (Real.exp (72 / 100) - Real.exp (64 / 100)) :=
+          mul_pos (sq_pos_of_pos hsq) (sub_pos.mpr (Real.exp_lt_exp.mpr (by norm_num)))
+        have hbound := B.hRcap_bounds.2.1
+        rw [mul_sub] at hbound hdiff_pos
+        linarith only [hK_lo, hmq, hbound, hdiff_pos]
       have hn18_pos : 0 < ‖y_18‖ := norm_pos_iff.mpr hy18_ne
       have hn18_lt : ‖y_18‖ < 3 * r_q / 4 := by
         have : ‖y_18‖ < r_q / 2 := by rwa [Metric.mem_ball, dist_zero_right] at hy18_ball
@@ -365,7 +414,10 @@ lemma transit_backward_Ws_q_5d
         rw [show 2 * t_18 = Real.log ((3 * r_q / 4) / ‖y_18‖) by dsimp [t_18]; ring, Real.exp_log (div_pos (by positivity) hn18_pos)]
       have hvec_18 : ∀ t : ℝ, (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 + 1 then Real.exp (-2 * t) * y_18 i else Real.exp (2 * t) * y_18 i : Euc5) = Real.exp (-2 * t) • y_18 := fun t => by
-        ext i; by_cases hi : i.1 < k.1 + 1; · simp [hi]; · simp [hi, hy18_gt0 i hi]
+        ext i
+        by_cases hi : i.1 < k.1 + 1
+        · simp [hi]
+        · simp [hi, hy18_gt0 i hi]
       have hstay_18 : ∀ t ∈ Set.Icc (-t_18) (0 : ℝ), (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 + 1 then Real.exp (-2 * t) * y_18 i else Real.exp (2 * t) * y_18 i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_q := fun t ht => by
         rw [hvec_18 t, Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
@@ -406,7 +458,7 @@ lemma transit_backward_Ws_q_5d
           hvec_18 (-t_18), show -2 * (-t_18) = 2 * t_18 by ring]
       refine ⟨t_s + T_b + t_18 + T_S, by linarith only [hts_pos, hTb_pos, ht18_pos, hTS_pos], fun t ht => ?_, ?_⟩
       · by_cases c1 : -t_s ≤ t
-        · rw [hΦstr_ts t ⟨c1, ht.2⟩]; exact hφq'_W₀ ⟨_, by simpa [hvec_q t] using hstay_ts t ⟨c1, ht.2⟩, rfl⟩
+        · rw [hΦstr_ts t ⟨c1, ht.2⟩]; exact hφq'_W₀ ⟨_, by have h := hstay_ts t ⟨c1, ht.2⟩; rwa [hvec_q t] at h, rfl⟩
         · by_cases c2 : -(t_s + T_b) ≤ t
           · rw [show t = (t + t_s) + (-t_s) by ring, ← D.hΦs_add, hStep_ts]
             exact hTb_W₀ (t + t_s) ⟨by linarith only [c2], by linarith only [c1]⟩
@@ -421,7 +473,7 @@ lemma transit_backward_Ws_q_5d
       let u_p := projU4 k w_p
       have hup_pos : 0 < ‖u_p‖ := norm_pos_iff.mpr hwp_Une
       have hup_lt : ‖u_p‖ < 3 * r_p / 4 := by
-        have h1 := (norm_projU4_le k w_p).trans hwp_sm.1.le; linarith only [h1, hrp]
+        have h1 := (norm_projU4_le k w_p).trans (lt_min_iff.mp hwp_sm).1.le; linarith only [h1, hrp]
       let t_u : ℝ := (1 / 2 : ℝ) * Real.log ((3 * r_p / 4) / ‖u_p‖)
       have htu_pos : 0 < t_u := mul_pos (by norm_num) (Real.log_pos ((one_lt_div hup_pos).mpr hup_lt))
       have hexp_tu : Real.exp (2 * t_u) = (3 * r_p / 4) / ‖u_p‖ := by
@@ -451,15 +503,19 @@ lemma transit_backward_Ws_q_5d
           dsimp [expScale4]; rw [map_add, map_smul, map_smul, projV4_projU4, projV4_projV4, smul_zero, zero_add,
             norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
           calc Real.exp (2 * t) * ‖projV4 k w_p‖ ≤ 1 * s_p :=
-                mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [ht.2])) ((norm_projV4_le k w_p).trans hwp_sm.2.le) (norm_nonneg _) zero_le_one
+                mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [ht.2])) ((norm_projV4_le k w_p).trans (lt_min_iff.mp hwp_sm).2.le) (norm_nonneg _) zero_le_one
             _ = s_p := one_mul _
-        have hw_norm : ‖expScale4 k t w_p‖ ≤ 3 * r_p / 4 + s_p := by
-          have hsq' := norm_sq_add_projU4_projV4 k (expScale4 k t w_p)
-          nlinarith only [hsq', hu, hv, norm_nonneg (expScale4 k t w_p), norm_nonneg (projU4 k _), norm_nonneg (projV4 k _), hsp, hrp]
         have hzk : |Real.exp (2 * t) * s_p| ≤ s_p := by
           rw [abs_of_pos (mul_pos (Real.exp_pos _) hsp)]
           exact (mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (by linarith only [ht.2])) hsp.le).trans (by rw [one_mul])
-        exact (norm_insertCoord_le k _ _).trans (by linarith only [hw_norm, hzk, hsp_lt, hrp])
+        have hsq_g : ‖insertCoord k (expScale4 k t w_p, Real.exp (2 * t) * s_p)‖ ^ 2 ≤ (7 * r_p / 8) ^ 2 := by
+          rw [norm_sq_insertCoord, norm_sq_add_projU4_projV4 k]
+          have hu2 : ‖projU4 k (expScale4 k t w_p)‖ ^ 2 ≤ (3 * r_p / 4) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hu 2
+          have hv2 : ‖projV4 k (expScale4 k t w_p)‖ ^ 2 ≤ s_p ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hv 2
+          have hz2 : (Real.exp (2 * t) * s_p) ^ 2 ≤ s_p ^ 2 := by
+            rw [← sq_abs (Real.exp (2 * t) * s_p)]; exact pow_le_pow_left₀ (abs_nonneg _) hzk 2
+          nlinarith only [hu2, hv2, hz2, hsp, hsp_lt, hrp]
+        nlinarith only [hsq_g, norm_nonneg (insertCoord k (expScale4 k t w_p, Real.exp (2 * t) * s_p)), hrp]
       have hφp_Xstr : ∀ z ∈ Metric.closedBall (0 : Euc5) r_p, chartVec φ_p D.X_str.toFun z = morseGrad2 k.1 z := fun z hz => by
         have hnotK : φ_p.symm z ∉ D.K_str := fun hk =>
           Set.disjoint_left.mp hφpq_disj ⟨z, hz, rfl⟩
@@ -481,7 +537,7 @@ lemma transit_backward_Ws_q_5d
         rw [map_add, map_smul, map_smul, projV4_projU4, projV4_projV4, smul_zero, zero_add,
           norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
         calc Real.exp (2 * (-t_u)) * ‖projV4 k w_p‖ ≤ 1 * s_p :=
-              mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htu_pos])) ((norm_projV4_le k w_p).trans hwp_sm.2.le) (norm_nonneg _) zero_le_one
+              mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htu_pos])) ((norm_projV4_le k w_p).trans (lt_min_iff.mp hwp_sm).2.le) (norm_nonneg _) zero_le_one
           _ = s_p := one_mul _
       have hgpu_k : |g_p (-t_u) k| ≤ s_p := by
         dsimp [g_p]; rw [insertCoord_apply_same, abs_of_pos (mul_pos (Real.exp_pos _) hsp)]
@@ -517,7 +573,7 @@ lemma transit_backward_Ws_q_5d
         exact (hΦstr_gp (-t_u) ⟨le_rfl, by linarith only [htu_pos]⟩).1
       refine ⟨t_s + T_b + t_u + T_p, by linarith only [hts_pos, hTb_pos, htu_pos, hTp_pos], fun t ht => ?_, ?_⟩
       · by_cases c1 : -t_s ≤ t
-        · rw [hΦstr_ts t ⟨c1, ht.2⟩]; exact hφq'_W₀ ⟨_, by simpa [hvec_q t] using hstay_ts t ⟨c1, ht.2⟩, rfl⟩
+        · rw [hΦstr_ts t ⟨c1, ht.2⟩]; exact hφq'_W₀ ⟨_, by have h := hstay_ts t ⟨c1, ht.2⟩; rwa [hvec_q t] at h, rfl⟩
         · by_cases c2 : -(t_s + T_b) ≤ t
           · rw [show t = (t + t_s) + (-t_s) by ring, ← D.hΦs_add, hStep_ts]
             exact hTb_W₀ (t + t_s) ⟨by linarith only [c2], by linarith only [c1]⟩
@@ -590,29 +646,32 @@ lemma modelMorseVF_exit_lateral_5d
           rcases hout t htI with hu | hv
           · exact (modelCancelVF_eq_modelMorseVF_outside hδbox hρ (Or.inl hu)).symm
           · exact (modelCancelVF_eq_modelMorseVF_outside hδbox hρ (Or.inr (Or.inl hv))).symm
-        rw [hm_eq]; dsimp only [chartVec]
+        rw [hm_eq]; unfold chartVec tangentSpaceCastModel
+        change fderiv ℝ (e ∘ ψ_ch.symm) (γ t)
+            (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (γ t)) (X_cancel.toFun (ψ_ch.symm (γ t)))) =
+          mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (e.symm (e (ψ_ch.symm (γ t)))) (X_cut.toFun (e.symm (e (ψ_ch.symm (γ t)))))
         rw [e.left_inv hmem, hXcut_eq _ (hψ_W₀ (ψ_ch.map_target (htgt t htI)))]
-        have h1 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (γ t)
-          (f := ψ_ch.symm) (g := e)
-          ((he_cd.contMDiffAt (e.open_source.mem_nhds hmem)).mdifferentiableAt (by simp))
-          ((hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (htgt t htI))).mdifferentiableAt (by simp))
         have hmf : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (γ t) = fderiv ℝ (e ∘ ψ_ch.symm) (γ t) := mfderiv_model_eq_fderiv _ _
-        rw [← hmf, h1, ContinuousLinearMap.comp_apply]
-        have hcomp2 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (γ t))
-          (f := ψ_ch) (g := ψ_ch.symm)
-          (by rw [ψ_ch.right_inv (htgt t htI)]; exact (hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (htgt t htI))).mdifferentiableAt (by simp))
-          (((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (htgt t htI)))).mdifferentiableAt (by simp))
-        rw [ψ_ch.right_inv (htgt t htI)] at hcomp2
-        have hev : (ψ_ch.symm ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (γ t))] id :=
-          Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (htgt t htI))) fun z hz => ψ_ch.left_inv hz
-        have hid : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (ψ_ch.symm ∘ ψ_ch) (ψ_ch.symm (γ t)) = ContinuousLinearMap.id ℝ _ := by
-          rw [hev.mfderiv_eq, mfderiv_id]
-        rw [hid] at hcomp2
-        rw [(congrArg (fun L => L (X_cancel.toFun (ψ_ch.symm (γ t)))) hcomp2).symm]
-      simpa [Function.comp_def, hvec] using hd_comp
+        rw [← hmf]
+        have hd_ef : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (ψ_ch (ψ_ch.symm (γ t))) := by
+          rw [ψ_ch.right_inv (htgt t htI)]
+          exact (htrans_cd.differentiableAt (by simp)).mdifferentiableAt
+        have hd_ψ : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (γ t)) :=
+          ((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt
+            (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (htgt t htI)))).mdifferentiableAt (by simp)
+        have hcomp := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (γ t)) hd_ef hd_ψ
+        rw [ψ_ch.right_inv (htgt t htI)] at hcomp
+        have hev : ((e ∘ ψ_ch.symm) ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (γ t))] e :=
+          Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (htgt t htI))) fun z hz => by
+            change e (ψ_ch.symm (ψ_ch z)) = e z; rw [ψ_ch.left_inv hz]
+        have heq : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ((e ∘ ψ_ch.symm) ∘ ψ_ch) (ψ_ch.symm (γ t)) =
+            mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (ψ_ch.symm (γ t)) := hev.mfderiv_eq
+        rw [heq] at hcomp
+        exact (congrArg (fun L => L (X_cancel.toFun (ψ_ch.symm (γ t)))) hcomp).symm
+      exact hd_comp.congr_deriv hvec
     rcases eq_or_lt_of_le (ha.trans hb) with h0 | hlt
     · intro t ht; have : t = 0 := le_antisymm (ht.2.trans (by linarith only [ha, hb, h0])) ((by linarith only [ha, hb, h0] : 0 ≤ a_t).trans ht.1)
-      subst this; exact ⟨hΦ0 _, hψ_W₀ (ψ_ch.map_target (htgt 0 ht))⟩
+      subst this; rw [hΦ0]; exact ⟨rfl, hψ_W₀ (ψ_ch.map_target (htgt 0 ht))⟩
     · have hflow := flow_eq_of_isIntegralCurve_Icc hΦ0 hΦ_add hΦ_sm hΦ_curve hlt hc_cont hc_ic
         (t_start := 0) (x := ψ_ch.symm (γ a_t)) (by rw [hΦ0])
       have h0eq : Φ (-a_t) (ψ_ch.symm (γ a_t)) = ψ_ch.symm (γ 0) := by
@@ -632,10 +691,10 @@ lemma modelMorseVF_exit_lateral_5d
   have hrk_deriv : ∀ x₀ t, (1 + x₀) * Real.exp (2 * t) + (1 - x₀) ≠ 0 →
       HasDerivAt (rk x₀) (1 - (rk x₀ t) ^ 2) t := fun x₀ t hden => by
     have he : HasDerivAt (fun s => (1 + x₀) * Real.exp (2 * s)) (2 * (1 + x₀) * Real.exp (2 * t)) t := by
-      have h1 := ((Real.hasDerivAt_exp (2 * t)).comp t ((hasDerivAt_id t).const_mul 2)).const_mul (1 + x₀)
-      convert h1 using 1; ring
+      have h1 := (((hasDerivAt_id t).const_mul 2).exp).const_mul (1 + x₀)
+      exact h1.congr_deriv (by dsimp only [id]; ring)
     have hd := (he.sub_const (1 - x₀)).div (he.add_const (1 - x₀)) hden
-    convert hd using 1; dsimp [rk]; field_simp [hden]; ring
+    exact hd.congr_deriv (by dsimp [rk]; field_simp [hden]; ring)
   have hmk_deriv : ∀ (y₀ : Euc5) (t : ℝ), (1 + y₀ k) * Real.exp (2 * t) + (1 - y₀ k) ≠ 0 →
       HasDerivAt (fun s => insertCoord k (expScale4 k s (dropCoord k y₀), rk (y₀ k) s))
         (modelMorseVF k (insertCoord k (expScale4 k t (dropCoord k y₀), rk (y₀ k) t))) t := fun y₀ t hden => by
@@ -643,20 +702,23 @@ lemma modelMorseVF_exit_lateral_5d
         ((-2 : ℝ) • projU4 k (expScale4 k t (dropCoord k y₀)) + (2 : ℝ) • projV4 k (expScale4 k t (dropCoord k y₀))) t := by
       have hu : HasDerivAt (fun s => Real.exp (-2 * s) • projU4 k (dropCoord k y₀))
           ((-2 * Real.exp (-2 * t)) • projU4 k (dropCoord k y₀)) t := by
-        have h1 := ((Real.hasDerivAt_exp (-2 * t)).comp t ((hasDerivAt_id t).const_mul (-2))).smul_const (projU4 k (dropCoord k y₀))
-        convert h1 using 1; congr 1; ring
+        have h1 := (((hasDerivAt_id t).const_mul (-2)).exp).smul_const (projU4 k (dropCoord k y₀))
+        exact h1.congr_deriv (by dsimp only [id]; congr 1; ring)
       have hv : HasDerivAt (fun s => Real.exp (2 * s) • projV4 k (dropCoord k y₀))
           ((2 * Real.exp (2 * t)) • projV4 k (dropCoord k y₀)) t := by
-        have h1 := ((Real.hasDerivAt_exp (2 * t)).comp t ((hasDerivAt_id t).const_mul 2)).smul_const (projV4 k (dropCoord k y₀))
-        convert h1 using 1; congr 1; ring
-      have hsum := hu.add hv
-      convert hsum using 1
+        have h1 := (((hasDerivAt_id t).const_mul 2).exp).smul_const (projV4 k (dropCoord k y₀))
+        exact h1.congr_deriv (by dsimp only [id]; congr 1; ring)
+      have hsum : HasDerivAt (fun s => expScale4 k s (dropCoord k y₀))
+          ((-2 * Real.exp (-2 * t)) • projU4 k (dropCoord k y₀) + (2 * Real.exp (2 * t)) • projV4 k (dropCoord k y₀)) t :=
+        hu.add hv
+      refine hsum.congr_deriv ?_
       dsimp [expScale4]; rw [map_add, map_add, map_smul, map_smul, map_smul, map_smul,
         projU4_projU4, projU4_projV4, projV4_projU4, projV4_projV4, smul_zero, smul_zero, add_zero, zero_add,
         smul_smul, smul_smul]
     have hcomp := (insertCoord k).hasFDerivAt.comp_hasDerivAt t (hw_d.prodMk (hrk_deriv (y₀ k) t hden))
-    convert hcomp using 1
-    ext i; by_cases hik : i = k
+    refine hcomp.congr_deriv ?_
+    ext i
+    by_cases hik : i = k
     · subst hik; simp [modelMorseVF, insertCoord_apply_same, lt_irrefl]
     · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
       dsimp [modelMorseVF]; rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
@@ -699,11 +761,15 @@ lemma modelMorseVF_exit_lateral_5d
         have hlo : -L ≤ x₀ := (abs_le.mp hk₁).1
         nlinarith only [hlo, h, hL_gt1]
       · exact htg_pos.le
-    have hte_le_tg : t_e ≤ t_grow := by dsimp [t_e]; split_ifs; · exact min_le_left _ _; · exact le_rfl
+    have hte_le_tg : t_e ≤ t_grow := by
+      dsimp [t_e]
+      split_ifs
+      · exact min_le_left _ _
+      · exact le_rfl
     have hden_pos : ∀ s ∈ Set.Icc (0 : ℝ) t_e, 0 < (1 + x₀) * Real.exp (2 * s) + (1 - x₀) := fun s hs => by
       by_cases h : x₀ < -1
       · have hle_log : s ≤ (1 / 2 : ℝ) * Real.log (((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1))) :=
-          hs.2.trans (by dsimp [t_e]; rw [dif_pos h]; exact min_le_right _ _)
+          hs.2.trans (by dsimp [t_e]; rw [if_pos h]; exact min_le_right _ _)
         have hrat_pos : 0 < ((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1)) :=
           div_pos (mul_pos (by linarith only [h]) (by linarith only [hL_gt1])) (mul_pos (by linarith only [h]) (by linarith only [hL_gt1]))
         have he_le : Real.exp (2 * s) ≤ ((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1)) := by
@@ -712,7 +778,8 @@ lemma modelMorseVF_exit_lateral_5d
             _ = _ := Real.exp_log hrat_pos
         have hmul : (-(1 + x₀)) * Real.exp (2 * s) ≤ (1 - x₀) * ((L - 1) / (L + 1)) := by
           have h1 := mul_le_mul_of_nonneg_left he_le (show 0 ≤ -(1 + x₀) by linarith only [h])
-          convert h1 using 1; field_simp [(show -(1 + x₀) ≠ 0 by linarith only [h]), (show L + 1 ≠ 0 by linarith only [hL_gt1])]
+          convert h1 using 1
+          field_simp [(show 1 + x₀ ≠ 0 by linarith only [h]), (show L + 1 ≠ 0 by linarith only [hL_gt1])]
         have hfrac : (L - 1) / (L + 1) < 1 := (div_lt_one (by linarith only [hL_gt1])).mpr (by linarith only [hL_gt1])
         nlinarith only [hmul, hfrac, h]
       · push Not at h
@@ -720,7 +787,8 @@ lemma modelMorseVF_exit_lateral_5d
         · have he1 : 0 < Real.exp (2 * s) := Real.exp_pos _
           by_cases heq : x₀ = -1
           · rw [heq]; norm_num
-          · nlinarith only [h, h1, heq, he1]
+          · have hlt : -1 < x₀ := lt_of_le_of_ne h (Ne.symm heq)
+            nlinarith only [hlt, h1, he1]
         · push Not at h1
           have he1 : 1 ≤ Real.exp (2 * s) := Real.one_le_exp (by linarith only [hs.1])
           nlinarith only [h1, he1]
@@ -734,15 +802,23 @@ lemma modelMorseVF_exit_lateral_5d
       constructor
       · by_cases h : x₀ < -1
         · have hle_log : s ≤ (1 / 2 : ℝ) * Real.log (((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1))) :=
-            hs.2.trans (by dsimp [t_e]; rw [dif_pos h]; exact min_le_right _ _)
+            hs.2.trans (by dsimp [t_e]; rw [if_pos h]; exact min_le_right _ _)
           have hrat_pos : 0 < ((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1)) :=
             div_pos (mul_pos (by linarith only [h]) (by linarith only [hL_gt1])) (mul_pos (by linarith only [h]) (by linarith only [hL_gt1]))
           have he_le : Real.exp (2 * s) ≤ ((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1)) :=
             (Real.exp_le_exp.mpr (by linarith only [hle_log])).trans (Real.exp_log hrat_pos).le
           have h1 := (le_div_iff₀ (mul_pos (show 0 < -(1 + x₀) by linarith only [h]) (show 0 < L + 1 by linarith only [hL_gt1]))).mp he_le
           nlinarith only [h1]
-        · push Not at h; nlinarith only [h, hL_gt1, he1]
-      · nlinarith only [hhi, hL_gt1, he1]
+        · push Not at h
+          have hprod : (L + 1) * (1 + x₀) ≤ (L + 1) * (1 + x₀) * Real.exp (2 * s) :=
+            le_mul_of_one_le_right (by nlinarith only [h, hL_gt1]) he1
+          nlinarith only [hprod, h, hL_gt1]
+      · by_cases hx1 : x₀ < -1
+        · nlinarith only [hx1, hd, hL_gt1, Real.exp_pos (2 * s)]
+        · push Not at hx1
+          have hprod : (L - 1) * (1 + x₀) ≤ (L - 1) * (1 + x₀) * Real.exp (2 * s) :=
+            le_mul_of_one_le_right (by nlinarith only [hx1, hL_gt1]) he1
+          nlinarith only [hprod, hhi, hL_gt1]
     let γ : ℝ → Euc5 := fun s => insertCoord k (expScale4 k s (dropCoord k y₁), rk x₀ s)
     have hγ0 : γ 0 = y₁ := by dsimp [γ]; rw [expScale4_zero, hrk_0, insertCoord_dropCoord]
     have hγ_u : ∀ s ∈ Set.Icc (0 : ℝ) t_e, ‖projU4 k (dropCoord k (γ s))‖ ≤ 5 * ρ / 4 := fun s hs => by
@@ -760,7 +836,7 @@ lemma modelMorseVF_exit_lateral_5d
       calc Real.exp (2 * s) * (5 * ρ / 4) ≤ (R_out / (5 * ρ / 4)) * (5 * ρ / 4) := mul_le_mul_of_nonneg_right he (by positivity)
         _ = R_out := div_mul_cancel₀ _ (by positivity)
     have hγ_tgt : ∀ s ∈ Set.Icc (0 : ℝ) t_e, γ s ∈ ψ_ch.target := fun s hs => by
-      rw [hψ_tgt]; refine ⟨hnorm_drop _ (5 * ρ / 4) R_out (hγ_u s hs) (hγ_v_le s hs) (by positivity) hRout.le (by linarith only [hρ_lt, hRout_lt]), ?_⟩
+      rw [hψ_tgt]; refine ⟨hnorm_drop _ (5 * ρ / 4) R_out (hγ_u s hs) (hγ_v_le s hs) (by positivity) hRout.le (by linarith only [hρ, hρ_lt, hRout_lt]), ?_⟩
       dsimp [γ]; rw [insertCoord_apply_same]; exact (hrk_bd s hs).trans_lt hL_lt
     have hγ_out : ∀ s ∈ Set.Icc (0 : ℝ) t_e, ρ ^ 2 ≤ cancelUSq k (γ s) ∨ ρ ^ 2 ≤ cancelVSq k (γ s) := fun s hs => by
       right
@@ -768,7 +844,8 @@ lemma modelMorseVF_exit_lateral_5d
         simpa [insertCoord_dropCoord] using cancelVSq_insertCoord k (dropCoord k (γ s)) (γ s k)
       rw [h1, hγ_v s hs]
       have he1 : 1 ≤ Real.exp (2 * s) := Real.one_le_exp (by linarith only [hs.1])
-      nlinarith only [he1, hρ]
+      have h2 : ρ ≤ Real.exp (2 * s) * (5 * ρ / 4) := by nlinarith only [he1, hρ]
+      nlinarith only [h2, hρ]
     have hflow := hflow_morse γ 0 t_e le_rfl hte_nn hγ_tgt hγ_out (fun s hs => hmk_deriv y₁ s (hden_pos s hs).ne')
     rw [hγ0] at hflow
     refine ⟨t_e, hte_nn, fun s hs => (hflow s hs).2, γ t_e, hγ_tgt t_e ⟨hte_nn, le_rfl⟩,
@@ -778,9 +855,9 @@ lemma modelMorseVF_exit_lateral_5d
       · rw [hγ_v t_e ⟨hte_nn, le_rfl⟩, hte_eq, hexp_tg, div_mul_cancel₀ _ (by positivity)]
       · dsimp [γ]; rw [insertCoord_apply_same]; exact hrk_bd t_e ⟨hte_nn, le_rfl⟩
     · left
-      have hxlt : x₀ < -1 := by by_contra h; dsimp [t_e] at hte_eq; rw [dif_neg h] at hte_eq; exact hte_eq rfl
+      have hxlt : x₀ < -1 := by by_contra h; dsimp [t_e] at hte_eq; rw [if_neg h] at hte_eq; exact hte_eq rfl
       have hte_log : t_e = (1 / 2 : ℝ) * Real.log (((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1))) := by
-        dsimp [t_e] at hte_eq ⊢; rw [dif_pos hxlt] at hte_eq ⊢
+        dsimp [t_e] at hte_eq ⊢; rw [if_pos hxlt] at hte_eq ⊢
         rcases min_cases t_grow ((1 / 2 : ℝ) * Real.log (((1 - x₀) * (L - 1)) / ((-(1 + x₀)) * (L + 1)))) with ⟨h1, _⟩ | ⟨h2, _⟩
         · exact absurd h1 hte_eq
         · exact h2
@@ -793,7 +870,10 @@ lemma modelMorseVF_exit_lateral_5d
       rw [hexp_te]
       have hden_ne := (hden_pos t_e ⟨hte_nn, le_rfl⟩).ne'
       rw [hexp_te] at hden_ne
-      field_simp [hden_ne, (show -(1 + x₀) ≠ 0 by linarith only [hxlt]), (show L + 1 ≠ 0 by linarith only [hL_gt1])]; ring
+      change ((1 + x₀) * ((1 - x₀) * (L - 1) / (-(1 + x₀) * (L + 1))) - (1 - x₀)) /
+          ((1 + x₀) * ((1 - x₀) * (L - 1) / (-(1 + x₀) * (L + 1))) + (1 - x₀)) = -L
+      rw [div_eq_iff hden_ne]
+      field_simp [(show 1 + x₀ ≠ 0 by linarith only [hxlt]), (show L + 1 ≠ 0 by linarith only [hL_gt1])]; ring
   · -- **Backward lateral exit** (`cancelUSq k y_in = (5ρ/4)²`): exact mirror!
     intro y_in hu_in hv_in hk_in
     let x₀ : ℝ := y_in k
@@ -821,11 +901,15 @@ lemma modelMorseVF_exit_lateral_5d
         have hhi : x₀ ≤ L := (abs_le.mp hk_in).2
         nlinarith only [hhi, h, hL_gt1]
       · exact htg_pos.le
-    have htb_le_tg : t_b ≤ t_grow := by dsimp [t_b]; split_ifs; · exact min_le_left _ _; · exact le_rfl
+    have htb_le_tg : t_b ≤ t_grow := by
+      dsimp [t_b]
+      split_ifs
+      · exact min_le_left _ _
+      · exact le_rfl
     have hden_pos : ∀ s ∈ Set.Icc (-t_b) (0 : ℝ), 0 < (1 + x₀) * Real.exp (2 * s) + (1 - x₀) := fun s hs => by
       by_cases h : 1 < x₀
       · have hle_log : -s ≤ (1 / 2 : ℝ) * Real.log (((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1))) :=
-          (by linarith only [hs.1] : -s ≤ t_b).trans (by dsimp [t_b]; rw [dif_pos h]; exact min_le_right _ _)
+          (by linarith only [hs.1] : -s ≤ t_b).trans (by dsimp [t_b]; rw [if_pos h]; exact min_le_right _ _)
         have hrat_pos : 0 < ((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1)) :=
           div_pos (mul_pos (by linarith only [h]) (by linarith only [hL_gt1])) (mul_pos (by linarith only [h]) (by linarith only [hL_gt1]))
         have he_le : Real.exp (-2 * s) ≤ ((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1)) :=
@@ -834,8 +918,9 @@ lemma modelMorseVF_exit_lateral_5d
         have hinv : ((x₀ - 1) * (L + 1)) / ((1 + x₀) * (L - 1)) ≤ Real.exp (2 * s) := by
           have h1 := mul_le_mul_of_nonneg_left he_le (Real.exp_pos (2 * s)).le
           rw [hprod] at h1
-          have h2 := (div_le_iff₀ hrat_pos).mpr (by linarith only [h1])
-          convert h2 using 1; field_simp [(show x₀ - 1 ≠ 0 by linarith only [h]), (show L + 1 ≠ 0 by linarith only [hL_gt1]), (show 1 + x₀ ≠ 0 by linarith only [h]), (show L - 1 ≠ 0 by linarith only [hL_gt1])]
+          have h2 : 1 / (((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1))) ≤ Real.exp (2 * s) :=
+            (div_le_iff₀ hrat_pos).mpr (by linarith only [h1])
+          rw [one_div, inv_div] at h2; exact h2
         have hmul : (x₀ - 1) * ((L + 1) / (L - 1)) ≤ (1 + x₀) * Real.exp (2 * s) := by
           have h1 := mul_le_mul_of_nonneg_left hinv (show 0 ≤ 1 + x₀ by linarith only [h])
           convert h1 using 1; field_simp [(show 1 + x₀ ≠ 0 by linarith only [h]), (show L - 1 ≠ 0 by linarith only [hL_gt1])]
@@ -846,7 +931,8 @@ lemma modelMorseVF_exit_lateral_5d
         · have he1 : 0 < Real.exp (2 * s) := Real.exp_pos _
           by_cases heq : x₀ = 1
           · rw [heq]; positivity
-          · nlinarith only [h, h1, heq, he1]
+          · have hlt : x₀ < 1 := lt_of_le_of_ne h heq
+            nlinarith only [hlt, h1, he1]
         · push Not at h1
           have he1 : Real.exp (2 * s) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith only [hs.2])
           nlinarith only [h1, he1]
@@ -856,10 +942,21 @@ lemma modelMorseVF_exit_lateral_5d
       have he1 : Real.exp (2 * s) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith only [hs.2])
       have hlo : -L ≤ x₀ := (abs_le.mp hk_in).1
       constructor
-      · nlinarith only [hlo, hL_gt1, he1]
+      · by_cases hx1 : 1 < x₀
+        · nlinarith only [hx1, hd, hL_gt1, Real.exp_pos (2 * s)]
+        · push Not at hx1
+          by_cases hx2 : -1 ≤ x₀
+          · have h1 : 0 ≤ (L + 1) * (1 + x₀) * Real.exp (2 * s) :=
+              mul_nonneg (by nlinarith only [hx2, hL_gt1]) (Real.exp_pos _).le
+            nlinarith only [h1, hx1, hL_gt1]
+          · push Not at hx2
+            have h1 : (L + 1) * (1 + x₀) ≤ (L + 1) * (1 + x₀) * Real.exp (2 * s) := by
+              have hle := mul_le_mul_of_nonpos_left he1 (show (L + 1) * (1 + x₀) ≤ 0 by nlinarith only [hx2, hL_gt1])
+              linarith only [hle]
+            nlinarith only [h1, hlo, hL_gt1]
       · by_cases h : 1 < x₀
         · have hle_log : -s ≤ (1 / 2 : ℝ) * Real.log (((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1))) :=
-            (by linarith only [hs.1] : -s ≤ t_b).trans (by dsimp [t_b]; rw [dif_pos h]; exact min_le_right _ _)
+            (by linarith only [hs.1] : -s ≤ t_b).trans (by dsimp [t_b]; rw [if_pos h]; exact min_le_right _ _)
           have hrat_pos : 0 < ((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1)) :=
             div_pos (mul_pos (by linarith only [h]) (by linarith only [hL_gt1])) (mul_pos (by linarith only [h]) (by linarith only [hL_gt1]))
           have he_le : Real.exp (-2 * s) ≤ ((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1)) :=
@@ -872,7 +969,16 @@ lemma modelMorseVF_exit_lateral_5d
               _ = Real.exp (2 * s) * (Real.exp (-2 * s) * ((x₀ - 1) * (L + 1))) := by ring
               _ ≤ Real.exp (2 * s) * ((1 + x₀) * (L - 1)) := hmul
           nlinarith only [hmul']
-        · push Not at h; nlinarith only [h, hL_gt1, Real.exp_pos (2 * s)]
+        · push Not at h
+          by_cases hx2 : -1 ≤ x₀
+          · have h1 : 0 ≤ (L - 1) * (1 + x₀) * Real.exp (2 * s) :=
+              mul_nonneg (by nlinarith only [hx2, hL_gt1]) (Real.exp_pos _).le
+            nlinarith only [h1, h, hL_gt1]
+          · push Not at hx2
+            have h1 : (L - 1) * (1 + x₀) ≤ (L - 1) * (1 + x₀) * Real.exp (2 * s) := by
+              have hle := mul_le_mul_of_nonpos_left he1 (show (L - 1) * (1 + x₀) ≤ 0 by nlinarith only [hx2, hL_gt1])
+              linarith only [hle]
+            nlinarith only [h1, h, hL_gt1]
     let γ : ℝ → Euc5 := fun s => insertCoord k (expScale4 k s (dropCoord k y_in), rk x₀ s)
     have hγ0 : γ 0 = y_in := by dsimp [γ]; rw [expScale4_zero, hrk_0, insertCoord_dropCoord]
     have hγ_v : ∀ s ∈ Set.Icc (-t_b) (0 : ℝ), ‖projV4 k (dropCoord k (γ s))‖ ≤ 5 * ρ / 4 := fun s hs => by
@@ -890,7 +996,7 @@ lemma modelMorseVF_exit_lateral_5d
       calc Real.exp (-2 * s) * (5 * ρ / 4) ≤ (R_out / (5 * ρ / 4)) * (5 * ρ / 4) := mul_le_mul_of_nonneg_right he (by positivity)
         _ = R_out := div_mul_cancel₀ _ (by positivity)
     have hγ_tgt : ∀ s ∈ Set.Icc (-t_b) (0 : ℝ), γ s ∈ ψ_ch.target := fun s hs => by
-      rw [hψ_tgt]; refine ⟨hnorm_drop _ R_out (5 * ρ / 4) (hγ_u_le s hs) (hγ_v s hs) hRout.le (by positivity) (by linarith only [hρ_lt, hRout_lt]), ?_⟩
+      rw [hψ_tgt]; refine ⟨hnorm_drop _ R_out (5 * ρ / 4) (hγ_u_le s hs) (hγ_v s hs) hRout.le (by positivity) (by linarith only [hρ, hρ_lt, hRout_lt]), ?_⟩
       dsimp [γ]; rw [insertCoord_apply_same]; exact (hrk_bd s hs).trans_lt hL_lt
     have hγ_out : ∀ s ∈ Set.Icc (-t_b) (0 : ℝ), ρ ^ 2 ≤ cancelUSq k (γ s) ∨ ρ ^ 2 ≤ cancelVSq k (γ s) := fun s hs => by
       left
@@ -898,7 +1004,8 @@ lemma modelMorseVF_exit_lateral_5d
         simpa [insertCoord_dropCoord] using cancelUSq_insertCoord k (dropCoord k (γ s)) (γ s k)
       rw [h1, hγ_u s hs]
       have he1 : 1 ≤ Real.exp (-2 * s) := Real.one_le_exp (by linarith only [hs.2])
-      nlinarith only [he1, hρ]
+      have h2 : ρ ≤ Real.exp (-2 * s) * (5 * ρ / 4) := by nlinarith only [he1, hρ]
+      nlinarith only [h2, hρ]
     have hflow := hflow_morse γ (-t_b) 0 (by linarith only [htb_nn]) le_rfl hγ_tgt hγ_out (fun s hs => hmk_deriv y_in s (hden_pos s hs).ne')
     rw [hγ0] at hflow
     refine ⟨-t_b, by linarith only [htb_nn], fun s hs => (hflow s hs).2, γ (-t_b), hγ_tgt (-t_b) ⟨le_rfl, by linarith only [htb_nn]⟩,
@@ -908,9 +1015,9 @@ lemma modelMorseVF_exit_lateral_5d
       · rw [hγ_u (-t_b) ⟨le_rfl, by linarith only [htb_nn]⟩, show -2 * (-t_b) = 2 * t_b by ring, htb_eq, hexp_tg, div_mul_cancel₀ _ (by positivity)]
       · dsimp [γ]; rw [insertCoord_apply_same]; exact hrk_bd (-t_b) ⟨le_rfl, by linarith only [htb_nn]⟩
     · left
-      have hxgt : 1 < x₀ := by by_contra h; dsimp [t_b] at htb_eq; rw [dif_neg h] at htb_eq; exact htb_eq rfl
+      have hxgt : 1 < x₀ := by by_contra h; dsimp [t_b] at htb_eq; rw [if_neg h] at htb_eq; exact htb_eq rfl
       have htb_log : t_b = (1 / 2 : ℝ) * Real.log (((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1))) := by
-        dsimp [t_b] at htb_eq ⊢; rw [dif_pos hxgt] at htb_eq ⊢
+        dsimp [t_b] at htb_eq ⊢; rw [if_pos hxgt] at htb_eq ⊢
         rcases min_cases t_grow ((1 / 2 : ℝ) * Real.log (((1 + x₀) * (L - 1)) / ((x₀ - 1) * (L + 1)))) with ⟨h1, _⟩ | ⟨h2, _⟩
         · exact absurd h1 htb_eq
         · exact h2
@@ -924,8 +1031,12 @@ lemma modelMorseVF_exit_lateral_5d
       rw [hexp_tb]
       have hden_ne := (hden_pos (-t_b) ⟨le_rfl, by linarith only [htb_nn]⟩).ne'
       rw [hexp_tb] at hden_ne
-      field_simp [hden_ne, (show 1 + x₀ ≠ 0 by linarith only [hxgt]), (show L - 1 ≠ 0 by linarith only [hL_gt1])]; ring
+      change ((1 + x₀) * ((x₀ - 1) * (L + 1) / ((1 + x₀) * (L - 1))) - (1 - x₀)) /
+          ((1 + x₀) * ((x₀ - 1) * (L + 1) / ((1 + x₀) * (L - 1))) + (1 - x₀)) = L
+      rw [div_eq_iff hden_ne]
+      field_simp [(show 1 + x₀ ≠ 0 by linarith only [hxgt]), (show L - 1 ≠ 0 by linarith only [hL_gt1])]; ring
 
+set_option maxHeartbeats 600000 in
 /-- **Spine Properties in `ψ_ch` (`spine_disjoint_of_transit_5d`)**:
 Proves from the Möbius chart `ψ_ch`:
 1. `D.Φ_str (-D.T_base) (D.φ_q'.symm (insertCoord k (0, s_q))) = φ_p.symm (insertCoord k (0, s_p))`,
@@ -1010,9 +1121,9 @@ lemma spine_disjoint_of_transit_5d
   let rk : ℝ → ℝ → ℝ := fun x₀ t =>
     ((1 + x₀) * Real.exp (2 * t) - (1 - x₀)) / ((1 + x₀) * Real.exp (2 * t) + (1 - x₀))
   have hsingle_tgt : ∀ x : ℝ, |x| < 1 + δ_x → EuclideanSpace.single k x ∈ ψ_ch.target := fun x hx => by
-    rw [hψ_tgt]; refine ⟨?_, by simpa [EuclideanSpace.single_apply] using hx⟩
+    rw [hψ_tgt]; refine ⟨?_, by simpa [euc5_single_apply] using hx⟩
     have hd : dropCoord k (EuclideanSpace.single k x) = 0 := by
-      ext j; dsimp [dropCoord]; rw [EuclideanSpace.single_apply, if_neg (k.succAbove_ne j)]
+      ext j; rw [dropCoord_apply_coord, euc5_single_apply, if_neg (k.succAbove_ne j)]; rfl
     rw [hd, norm_zero]; exact hRch
   have hspine_flow : ∀ x₀ ∈ Set.Icc (-1 : ℝ) 1, ∀ t : ℝ,
       D.Φ_str t (ψ_ch.symm (EuclideanSpace.single k x₀)) = ψ_ch.symm (EuclideanSpace.single k (rk x₀ t)) ∧
@@ -1022,7 +1133,8 @@ lemma spine_disjoint_of_transit_5d
       have he : 0 < Real.exp (2 * s) := Real.exp_pos _
       by_cases h1 : x₀ = -1
       · rw [h1]; norm_num
-      · nlinarith only [hx₀.1, hx₀.2, h1, he]
+      · have hlt : -1 < x₀ := lt_of_le_of_ne hx₀.1 (Ne.symm h1)
+        nlinarith only [hlt, hx₀.2, he]
     have hrk_Icc : ∀ s : ℝ, rk x₀ s ∈ Set.Icc (-1 : ℝ) 1 := fun s => by
       have hd := hden_pos s; dsimp [rk]; rw [Set.mem_Icc, le_div_iff₀ hd, div_le_iff₀ hd]
       have he : 0 < Real.exp (2 * s) := Real.exp_pos _
@@ -1034,22 +1146,22 @@ lemma spine_disjoint_of_transit_5d
     have hγ_d : ∀ s : ℝ, HasDerivAt (fun u => EuclideanSpace.single k (rk x₀ u))
         (modelMorseVF k (EuclideanSpace.single k (rk x₀ s))) s := fun s => by
       have he : HasDerivAt (fun u => (1 + x₀) * Real.exp (2 * u)) (2 * (1 + x₀) * Real.exp (2 * s)) s := by
-        have h1 := ((Real.hasDerivAt_exp (2 * s)).comp s ((hasDerivAt_id s).const_mul 2)).const_mul (1 + x₀)
-        convert h1 using 1; ring
+        have h1 := (((hasDerivAt_id s).const_mul 2).exp).const_mul (1 + x₀)
+        exact h1.congr_deriv (by dsimp only [id]; ring)
       have hd1 : HasDerivAt (rk x₀) (1 - (rk x₀ s) ^ 2) s := by
         have hd := (he.sub_const (1 - x₀)).div (he.add_const (1 - x₀)) (hden_pos s).ne'
-        convert hd using 1; dsimp [rk]; field_simp [(hden_pos s).ne']; ring
+        exact hd.congr_deriv (by dsimp [rk]; field_simp [(hden_pos s).ne']; ring)
       have hL : HasDerivAt (fun u => (EuclideanSpace.single k (1 : ℝ) : Euc5)) 0 s := hasDerivAt_const s _
       have hsc : (fun u => EuclideanSpace.single k (rk x₀ u)) = fun u => rk x₀ u • EuclideanSpace.single k (1 : ℝ) := by
-        funext u; ext i; simp [EuclideanSpace.single_apply]
+        funext u; ext i; simp [euc5_single_apply]
       rw [hsc]
       have hd2 := hd1.smul_const (EuclideanSpace.single k (1 : ℝ) : Euc5)
       convert hd2 using 1
       ext i; by_cases hik : i = k
-      · subst hik; simp [modelMorseVF, lt_irrefl, EuclideanSpace.single_apply]
-      · simp [modelMorseVF, hik, EuclideanSpace.single_apply]
+      · subst hik; simp [modelMorseVF, lt_irrefl, euc5_single_apply]
+      · simp [modelMorseVF, hik, euc5_single_apply]
     have hγ_tgt : ∀ s : ℝ, EuclideanSpace.single k (rk x₀ s) ∈ ψ_ch.target := fun s =>
-      hsingle_tgt (rk x₀ s) (by rw [abs_le]; exact ⟨by linarith only [(hrk_Icc s).1, hδbox, hδle], by linarith only [(hrk_Icc s).2, hδbox, hδle]⟩)
+      hsingle_tgt (rk x₀ s) (by rw [abs_lt]; exact ⟨by linarith only [(hrk_Icc s).1, hδbox, hδle], by linarith only [(hrk_Icc s).2, hδbox, hδle]⟩)
     have hflow_all : ∀ t : ℝ, D.Φ_str t (ψ_ch.symm (EuclideanSpace.single k x₀)) = ψ_ch.symm (EuclideanSpace.single k (rk x₀ t)) := fun t => by
       let a_t := min 0 t - 1; let b_t := max 0 t + 1
       have hlt : a_t < b_t := by dsimp [a_t, b_t]; linarith [min_le_left (0 : ℝ) t, le_max_left (0 : ℝ) t]
@@ -1067,26 +1179,31 @@ lemma spine_disjoint_of_transit_5d
         have hd_comp := (htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s (hγ_d s)
         have hvec : fderiv ℝ (e ∘ ψ_ch.symm) (EuclideanSpace.single k (rk x₀ s)) (modelMorseVF k (EuclideanSpace.single k (rk x₀ s))) =
             chartVec e D.X_str_cut.toFun (e (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))) := by
-          rw [← hψ_X _ (hγ_tgt s)]; dsimp only [chartVec]
+          rw [← hψ_X _ (hγ_tgt s)]; unfold chartVec tangentSpaceCastModel
+          change fderiv ℝ (e ∘ ψ_ch.symm) (EuclideanSpace.single k (rk x₀ s))
+              (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))
+                (D.X_str.toFun (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))))) =
+            mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (e.symm (e (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))))
+              (D.X_str_cut.toFun (e.symm (e (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))))))
           rw [e.left_inv hmem, D.hXstrcut_eq _ (hψ_W₀ (ψ_ch.map_target (hγ_tgt s)))]
-          have h1 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (EuclideanSpace.single k (rk x₀ s))
-            (f := ψ_ch.symm) (g := e)
-            ((he_cd.contMDiffAt (e.open_source.mem_nhds hmem)).mdifferentiableAt (by simp))
-            ((hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (hγ_tgt s))).mdifferentiableAt (by simp))
           have hmf : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (EuclideanSpace.single k (rk x₀ s)) = fderiv ℝ (e ∘ ψ_ch.symm) _ := mfderiv_model_eq_fderiv _ _
-          rw [← hmf, h1, ContinuousLinearMap.comp_apply]
-          have hcomp2 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))
-            (f := ψ_ch) (g := ψ_ch.symm)
-            (by rw [ψ_ch.right_inv (hγ_tgt s)]; exact (hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (hγ_tgt s))).mdifferentiableAt (by simp))
-            (((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s)))).mdifferentiableAt (by simp))
-          rw [ψ_ch.right_inv (hγ_tgt s)] at hcomp2
-          have hev : (ψ_ch.symm ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))] id :=
-            Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s))) fun z hz => ψ_ch.left_inv hz
-          have hid : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (ψ_ch.symm ∘ ψ_ch) (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))) = ContinuousLinearMap.id ℝ _ := by
-            rw [hev.mfderiv_eq, mfderiv_id]
-          rw [hid] at hcomp2
-          rw [(congrArg (fun L => L (D.X_str.toFun (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))))) hcomp2).symm]
-        simpa [Function.comp_def, hvec] using hd_comp
+          rw [← hmf]
+          have hd_ef : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (ψ_ch (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))) := by
+            rw [ψ_ch.right_inv (hγ_tgt s)]
+            exact (htrans_cd.differentiableAt (by simp)).mdifferentiableAt
+          have hd_ψ : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))) :=
+            ((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt
+              (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s)))).mdifferentiableAt (by simp)
+          have hcomp := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))) hd_ef hd_ψ
+          rw [ψ_ch.right_inv (hγ_tgt s)] at hcomp
+          have hev : ((e ∘ ψ_ch.symm) ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s)))] e :=
+            Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s))) fun z hz => by
+              change e (ψ_ch.symm (ψ_ch z)) = e z; rw [ψ_ch.left_inv hz]
+          have heq : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ((e ∘ ψ_ch.symm) ∘ ψ_ch) (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))) =
+              mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))) := hev.mfderiv_eq
+          rw [heq] at hcomp
+          exact (congrArg (fun L => L (D.X_str.toFun (ψ_ch.symm (EuclideanSpace.single k (rk x₀ s))))) hcomp).symm
+        exact hd_comp.congr_deriv hvec
       have hflow := flow_eq_of_isIntegralCurve_Icc D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve hlt hc_cont hc_ic
         (t_start := 0) (x := ψ_ch.symm (EuclideanSpace.single k (rk x₀ a_t))) (by rw [D.hΦs0])
       have h0eq : D.Φ_str (-a_t) (ψ_ch.symm (EuclideanSpace.single k (rk x₀ a_t))) = ψ_ch.symm (EuclideanSpace.single k x₀) := by
@@ -1111,34 +1228,34 @@ lemma spine_disjoint_of_transit_5d
     have hden2 : Real.exp t * Real.exp t + 1 ≠ 0 := by positivity
     rw [he, h2]; field_simp [hp, hden1, hden2]; ring
   have hdrop0 : ∀ x : ℝ, dropCoord k (EuclideanSpace.single k x) = 0 := fun x => by
-    ext j; dsimp [dropCoord]; rw [EuclideanSpace.single_apply, if_neg (k.succAbove_ne j)]
+    ext j; rw [dropCoord_apply_coord, euc5_single_apply, if_neg (k.succAbove_ne j)]; rfl
   have hexp0 : ∀ s : ℝ, expScale4 k s 0 = 0 := fun s => by simp [expScale4]
   -- Part 1: `D.Φ_str (-D.T_base) (D.φ_q'.symm (insertCoord k (0, s_q))) = φ_p.symm (insertCoord k (0, s_p))`!
   have hγ₀_str : D.Φ_str (-D.T_base) (D.φ_q'.symm (insertCoord k (0, s_q))) = φ_p.symm (insertCoord k (0, s_p)) := by
     let t₀ : ℝ := T_big / 2 + 1 / 10
     have hlt_xp : rk 0 (-t₀) < -Real.tanh (T_big / 2) := by
-      rw [hrk0_tanh, Real.tanh_neg]; exact neg_lt_neg (Real.strictMono_tanh (by dsimp [t₀]; linarith))
+      rw [hrk0_tanh, Real.tanh_neg]; exact neg_lt_neg (strictMono_tanh (by dsimp [t₀]; linarith))
     have hgt_xq : Real.tanh (T_big / 2) < rk 0 t₀ := by
-      rw [hrk0_tanh]; exact Real.strictMono_tanh (by dsimp [t₀]; linarith)
+      rw [hrk0_tanh]; exact strictMono_tanh (by dsimp [t₀]; linarith)
     have hstep_P : D.Φ_str (-t₀) (ψ_ch.symm (EuclideanSpace.single k 0)) = φ_p.symm (insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ)))) := by
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ (-t₀)).1]
       have htgt := hsingle_tgt (rk 0 (-t₀)) (by
         have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ (-t₀)).2.1
-        rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
-      rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0]
-      congr 2; rw [EuclideanSpace.single_apply, if_pos rfl]
+        rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
+      rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0]
+      congr 2; rw [euc5_single_apply, if_pos rfl]
       have hrat := (tanh_ratio_identities (2 * t₀)).2.2.1
       rw [show 2 * t₀ / 2 = t₀ by ring] at hrat
       dsimp [mobiusSP]; rw [hrk0_tanh, Real.tanh_neg, hrat, mul_assoc, ← Real.exp_add]
-      congr 2; dsimp [t₀]; ring
+      congr 2; dsimp [t₀, T_big]; ring
     have hstep_P' : D.Φ_str (-(T_big / 2)) (ψ_ch.symm (EuclideanSpace.single k 0)) = φ_p.symm (insertCoord k (0, s_p)) := by
       have hvec : ∀ t : ℝ, (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 then Real.exp (-2 * t) * insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ))) i
           else Real.exp (2 * t) * insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ))) i : Euc5) =
           insertCoord k (0, s_p * Real.exp (2 * t - 1 / 5)) := fun t => by
         ext i; by_cases hik : i = k
-        · subst hik; simp [insertCoord_apply_same, lt_irrefl, ← Real.exp_add]; ring_nf
-        · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+        · subst hik; simp only [WithLp.ofLp_toLp, insertCoord_apply_same, lt_irrefl, ↓reduceIte]; rw [mul_left_comm, ← Real.exp_add, ← sub_eq_add_neg]
+        · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
       have hf := (flow_morseGrad2_chart_5d D.hXstrcut_eq D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve
         hrp hφp_ma hcb_p hφp_W₀ hφp_Xstr le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 10) (fun t ht => by
           rw [hvec t, Metric.mem_closedBall, dist_zero_right]
@@ -1152,13 +1269,13 @@ lemma spine_disjoint_of_transit_5d
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ t₀).1]
       have htgt := hsingle_tgt (rk 0 t₀) (by
         have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ t₀).2.1
-        rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
-      rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0]
-      congr 2; rw [EuclideanSpace.single_apply, if_pos rfl]
+        rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
+      rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0]
+      congr 2; rw [euc5_single_apply, if_pos rfl]
       have hrat := (tanh_ratio_identities (2 * t₀)).2.2.2.2
       rw [show 2 * t₀ / 2 = t₀ by ring] at hrat
       dsimp [mobiusSQ]; rw [hrk0_tanh, hrat, mul_assoc, ← Real.exp_add]
-      congr 2; dsimp [t₀]; ring
+      congr 2; dsimp [t₀, T_big]; ring
     have hstep_Q' : D.Φ_str (T_big / 2 - D.t_in) (ψ_ch.symm (EuclideanSpace.single k 0)) = D.φ_q'.symm (insertCoord k (0, s_q)) := by
       let t_bk : ℝ := 1 / 10 + D.t_in
       have htbk_pos : 0 < t_bk := by dsimp [t_bk]; linarith only [D.htin_pos]
@@ -1167,8 +1284,8 @@ lemma spine_disjoint_of_transit_5d
           else Real.exp (2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i : Euc5) =
           insertCoord k (0, (s_q / 5) * Real.exp (-2 * t - 1 / 5)) := fun t => by
         ext i; by_cases hik : i = k
-        · subst hik; simp [insertCoord_apply_same, Nat.lt_succ_self, ← Real.exp_add]; ring_nf
-        · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+        · subst hik; simp only [WithLp.ofLp_toLp, insertCoord_apply_same, Nat.lt_succ_self, ↓reduceIte]; rw [mul_left_comm, ← Real.exp_add, ← sub_eq_add_neg]
+        · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
       have hstay : ∀ t ∈ Set.Icc (-t_bk) (0 : ℝ), (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 + 1 then Real.exp (-2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i
           else Real.exp (2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_q := fun t ht => by
@@ -1181,13 +1298,14 @@ lemma spine_disjoint_of_transit_5d
         nlinarith only [he_le, hsq, hsq_lt, hrq]
       have hΦ0 := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
         hrq D.hφq'_ma D.hcb_q' hφq'_W₀ D.hφq'_X (by linarith only [htbk_pos]) le_rfl hstay
-      have heq := flow_eq_of_avoid_Ioo_5d (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
+      have heq := flow_eq_of_avoid_Ioo_5d (a := -t_bk) (b := 0) (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
         D.hΦs0 D.hΦs_add hΦ₀_sm.continuous D.hΦs_sm.continuous hΦ₀_curve D.hΦs_curve
         (by linarith only [htbk_pos]) (by linarith only [htbk_pos]) le_rfl (hΦ₀0 _) fun s hs => by
         refine ⟨(hΦ0 s ⟨hs.1.le, hs.2.le⟩).2, fun hk => ?_⟩
         rw [(hΦ0 s ⟨hs.1.le, hs.2.le⟩).1, hvec s] at hk
         obtain ⟨yK, hyK_ball, hzEq, hyK_gt⟩ := hK_zk _ hk
-        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' (by simpa [hvec s] using hstay s ⟨hs.1.le, hs.2.le⟩))
+        have hcb_s := hstay s ⟨hs.1.le, hs.2.le⟩; rw [hvec s] at hcb_s
+        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' hcb_s)
           (D.hcb_q' (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hrq]) hyK_ball))) hzEq
         have hkEq : (s_q / 5) * Real.exp (-2 * s - 1 / 5) = yK k := by
           have := congrArg (fun v : Euc5 => v k) hy_eq; rwa [insertCoord_apply_same] at this
@@ -1207,25 +1325,25 @@ lemma spine_disjoint_of_transit_5d
   have hstep_P_half : D.Φ_str (-(T_big / 2)) (ψ_ch.symm (EuclideanSpace.single k 0)) = φ_p.symm (insertCoord k (0, s_p)) := by
     let t₀ : ℝ := T_big / 2 + 1 / 10
     have hlt_xp : rk 0 (-t₀) < -Real.tanh (T_big / 2) := by
-      rw [hrk0_tanh, Real.tanh_neg]; exact neg_lt_neg (Real.strictMono_tanh (by dsimp [t₀]; linarith))
+      rw [hrk0_tanh, Real.tanh_neg]; exact neg_lt_neg (strictMono_tanh (by dsimp [t₀]; linarith))
     have hstep_P : D.Φ_str (-t₀) (ψ_ch.symm (EuclideanSpace.single k 0)) = φ_p.symm (insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ)))) := by
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ (-t₀)).1]
       have htgt := hsingle_tgt (rk 0 (-t₀)) (by
         have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ (-t₀)).2.1
-        rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
-      rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0]
-      congr 2; rw [EuclideanSpace.single_apply, if_pos rfl]
+        rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
+      rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0]
+      congr 2; rw [euc5_single_apply, if_pos rfl]
       have hrat := (tanh_ratio_identities (2 * t₀)).2.2.1
       rw [show 2 * t₀ / 2 = t₀ by ring] at hrat
       dsimp [mobiusSP]; rw [hrk0_tanh, Real.tanh_neg, hrat, mul_assoc, ← Real.exp_add]
-      congr 2; dsimp [t₀]; ring
+      congr 2; dsimp [t₀, T_big]; ring
     have hvec : ∀ t : ℝ, (WithLp.toLp 2 fun i : Fin 5 =>
         if i.1 < k.1 then Real.exp (-2 * t) * insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ))) i
         else Real.exp (2 * t) * insertCoord k (0, s_p * Real.exp (-(1 / 5 : ℝ))) i : Euc5) =
         insertCoord k (0, s_p * Real.exp (2 * t - 1 / 5)) := fun t => by
       ext i; by_cases hik : i = k
-      · subst hik; simp [insertCoord_apply_same, lt_irrefl, ← Real.exp_add]; ring_nf
-      · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+      · subst hik; simp only [WithLp.ofLp_toLp, insertCoord_apply_same, lt_irrefl, ↓reduceIte]; rw [mul_left_comm, ← Real.exp_add, ← sub_eq_add_neg]
+      · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
     have hf := (flow_morseGrad2_chart_5d D.hXstrcut_eq D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve
       hrp hφp_ma hcb_p hφp_W₀ hφp_Xstr le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 10) (fun t ht => by
         rw [hvec t, Metric.mem_closedBall, dist_zero_right]
@@ -1238,25 +1356,25 @@ lemma spine_disjoint_of_transit_5d
   have hstep_Q_half : D.Φ_str (T_big / 2) (ψ_ch.symm (EuclideanSpace.single k 0)) = D.φ_q'.symm (insertCoord k (0, s_q / 5)) := by
     let t₀ : ℝ := T_big / 2 + 1 / 10
     have hgt_xq : Real.tanh (T_big / 2) < rk 0 t₀ := by
-      rw [hrk0_tanh]; exact Real.strictMono_tanh (by dsimp [t₀]; linarith)
+      rw [hrk0_tanh]; exact strictMono_tanh (by dsimp [t₀]; linarith)
     have hstep_Q : D.Φ_str t₀ (ψ_ch.symm (EuclideanSpace.single k 0)) = D.φ_q'.symm (insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ)))) := by
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ t₀).1]
       have htgt := hsingle_tgt (rk 0 t₀) (by
         have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ t₀).2.1
-        rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
-      rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0]
-      congr 2; rw [EuclideanSpace.single_apply, if_pos rfl]
+        rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)
+      rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0]
+      congr 2; rw [euc5_single_apply, if_pos rfl]
       have hrat := (tanh_ratio_identities (2 * t₀)).2.2.2.2
       rw [show 2 * t₀ / 2 = t₀ by ring] at hrat
       dsimp [mobiusSQ]; rw [hrk0_tanh, hrat, mul_assoc, ← Real.exp_add]
-      congr 2; dsimp [t₀]; ring
+      congr 2; dsimp [t₀, T_big]; ring
     have hvec : ∀ t : ℝ, (WithLp.toLp 2 fun i : Fin 5 =>
         if i.1 < k.1 + 1 then Real.exp (-2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i
         else Real.exp (2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i : Euc5) =
         insertCoord k (0, (s_q / 5) * Real.exp (-2 * t - 1 / 5)) := fun t => by
       ext i; by_cases hik : i = k
-      · subst hik; simp [insertCoord_apply_same, Nat.lt_succ_self, ← Real.exp_add]; ring_nf
-      · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+      · subst hik; simp only [WithLp.ofLp_toLp, insertCoord_apply_same, Nat.lt_succ_self, ↓reduceIte]; rw [mul_left_comm, ← Real.exp_add, ← sub_eq_add_neg]
+      · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
     have hstay : ∀ t ∈ Set.Icc (-(1 / 10 : ℝ)) (0 : ℝ), (WithLp.toLp 2 fun i : Fin 5 =>
         if i.1 < k.1 + 1 then Real.exp (-2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i
         else Real.exp (2 * t) * insertCoord k (0, (s_q / 5) * Real.exp (-(1 / 5 : ℝ))) i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_q := fun t ht => by
@@ -1267,13 +1385,14 @@ lemma spine_disjoint_of_transit_5d
       nlinarith only [he1, hsq, hsq_lt, hrq]
     have hΦ0 := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
       hrq D.hφq'_ma D.hcb_q' hφq'_W₀ D.hφq'_X (by norm_num) le_rfl hstay
-    have heq := flow_eq_of_avoid_Ioo_5d (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
+    have heq := flow_eq_of_avoid_Ioo_5d (a := -(1 / 10 : ℝ)) (b := 0) (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
       D.hΦs0 D.hΦs_add hΦ₀_sm.continuous D.hΦs_sm.continuous hΦ₀_curve D.hΦs_curve
       (by norm_num) (by norm_num) le_rfl (hΦ₀0 _) fun s hs => by
       refine ⟨(hΦ0 s ⟨hs.1.le, hs.2.le⟩).2, fun hk => ?_⟩
       rw [(hΦ0 s ⟨hs.1.le, hs.2.le⟩).1, hvec s] at hk
       obtain ⟨yK, hyK_ball, hzEq, hyK_gt⟩ := hK_zk _ hk
-      have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' (by simpa [hvec s] using hstay s ⟨hs.1.le, hs.2.le⟩))
+      have hcb_s := hstay s ⟨hs.1.le, hs.2.le⟩; rw [hvec s] at hcb_s
+      have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' hcb_s)
         (D.hcb_q' (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hrq]) hyK_ball))) hzEq
       have hkEq : (s_q / 5) * Real.exp (-2 * s - 1 / 5) = yK k := by
         have := congrArg (fun v : Euc5 => v k) hy_eq; rwa [insertCoord_apply_same] at this
@@ -1294,7 +1413,7 @@ lemma spine_disjoint_of_transit_5d
         flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve hT1_ge fun s _ => by
           rw [(hspine_flow x ⟨hx.1.le, hx1.le⟩ s).1]
           have hI := (hspine_flow x ⟨hx.1.le, hx1.le⟩ s).2.1
-          exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
+          exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
       have hrk_gt : Real.tanh (T_big / 2) < rk x T₁ := by
         have hrat_pos : 0 < ((1 - x) / (1 + x)) * Real.exp (T_big + 1) := mul_pos (div_pos (by linarith only [hx1]) (by linarith only [hx.1])) (Real.exp_pos _)
         have he_ge : ((1 - x) / (1 + x)) * Real.exp (T_big + 1) ≤ Real.exp (2 * T₁) := by
@@ -1318,8 +1437,8 @@ lemma spine_disjoint_of_transit_5d
       have hT1_eq : D.Φ_str T₁ (ψ_ch.symm (EuclideanSpace.single k x)) =
           D.φ_q'.symm (insertCoord k (0, mobiusSQ (s_q / 5) T_big (rk x T₁))) := by
         rw [(hspine_flow x ⟨hx.1.le, hx1.le⟩ T₁).1]
-        have htgt := hsingle_tgt (rk x T₁) (by rw [abs_le]; exact ⟨by linarith only [hI1.1, hδbox, hδle], by linarith only [hI1.2, hδbox, hδle]⟩)
-        rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hrk_gt), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+        have htgt := hsingle_tgt (rk x T₁) (by rw [abs_lt]; exact ⟨by linarith only [hI1.1, hδbox, hδle], by linarith only [hI1.2, hδbox, hδle]⟩)
+        rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hrk_gt), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hzk_lt : |mobiusSQ (s_q / 5) T_big (rk x T₁)| < s_q / 5 := by
         have hpos : 0 < mobiusSQ (s_q / 5) T_big (rk x T₁) := by
           dsimp [mobiusSQ]; exact mul_pos (mul_pos (by positivity) (Real.exp_pos _)) (div_pos (by linarith only [hI1.2]) (by linarith only [hI1.1]))
@@ -1329,7 +1448,8 @@ lemma spine_disjoint_of_transit_5d
           have h1 := (tanh_ratio_identities T_big).2.1
           rw [div_lt_div_iff₀ (by linarith only [hI1.1]) (by linarith only [h1.1])]; nlinarith only [hrk_gt]
         have hmul := mul_lt_mul_of_pos_left hrat_lt (mul_pos (show 0 < s_q / 5 by positivity) (Real.exp_pos T_big))
-        rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hmul
+        rw [mul_assoc (s_q / 5) (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hmul
+        exact hmul
       have hcb_q1 : insertCoord k (0, mobiusSQ (s_q / 5) T_big (rk x T₁)) ∈ Metric.closedBall (0 : Euc5) r_q := by
         rw [Metric.mem_closedBall, dist_zero_right]
         exact (norm_insertCoord_le k 0 _).trans (by rw [norm_zero, zero_add]; linarith only [hzk_lt, hsq_lt, hrq])
@@ -1340,9 +1460,9 @@ lemma spine_disjoint_of_transit_5d
       exact hle_F.trans hF1_le
     · push Not at hx1
       have hgt_xq : Real.tanh (T_big / 2) < x := (tanh_ratio_identities T_big).2.1.2.trans_le hx1
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [hx1, hδbox, hδle], by linarith only [hx.2, hδbox, hδle]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [hx1, hδbox, hδle], by linarith only [hx.2, hδbox, hδle]⟩)
       have hx_eq : ψ_ch.symm (EuclideanSpace.single k x) = D.φ_q'.symm (insertCoord k (0, mobiusSQ (s_q / 5) T_big x)) := by
-        rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+        rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       let z_k : ℝ := mobiusSQ (s_q / 5) T_big x
       have hzk_np : z_k ≤ 0 := by
         dsimp [z_k, mobiusSQ]; exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) (Real.exp_pos _).le)
@@ -1360,7 +1480,7 @@ lemma spine_disjoint_of_transit_5d
           else Real.exp (2 * s) * insertCoord k (0, z_k) i : Euc5) = insertCoord k (0, Real.exp (-2 * s) * z_k) := fun s => by
         ext i; by_cases hik : i = k
         · subst hik; simp [insertCoord_apply_same, Nat.lt_succ_self]
-        · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+        · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
       have hstay : ∀ s ∈ Set.Icc (0 : ℝ) t, (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 + 1 then Real.exp (-2 * s) * insertCoord k (0, z_k) i
           else Real.exp (2 * s) * insertCoord k (0, z_k) i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_q := fun s hs => by
@@ -1371,19 +1491,21 @@ lemma spine_disjoint_of_transit_5d
         nlinarith only [he1, hzk_bd, abs_nonneg z_k, hrq]
       have hΦ0 := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
         hrq D.hφq'_ma D.hcb_q' hφq'_W₀ D.hφq'_X le_rfl ht hstay
-      have heq := flow_eq_of_avoid_Ioo_5d (fun w hwW hwK => by rw [D.hXstrcut_eq w hwW, D.hXstr_out w hwK, hXcut₀_eq w hwW])
+      have heq := flow_eq_of_avoid_Ioo_5d (a := 0) (b := t) (fun w hwW hwK => by rw [D.hXstrcut_eq w hwW, D.hXstr_out w hwK, hXcut₀_eq w hwW])
         D.hΦs0 D.hΦs_add hΦ₀_sm.continuous D.hΦs_sm.continuous hΦ₀_curve D.hΦs_curve
         ht le_rfl ht (hΦ₀0 _) fun s hs => by
         refine ⟨(hΦ0 s ⟨hs.1.le, hs.2.le⟩).2, fun hk => ?_⟩
         rw [(hΦ0 s ⟨hs.1.le, hs.2.le⟩).1, hvec s] at hk
         obtain ⟨yK, hyK_ball, hzEq, hyK_gt⟩ := hK_zk _ hk
-        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' (by simpa [hvec s] using hstay s ⟨hs.1.le, hs.2.le⟩))
+        have hcb_s := hstay s ⟨hs.1.le, hs.2.le⟩; rw [hvec s] at hcb_s
+        have hy_eq := D.φ_q'.symm.injOn (D.hcb_q' hcb_s)
           (D.hcb_q' (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hrq]) hyK_ball))) hzEq
         have hkEq : Real.exp (-2 * s) * z_k = yK k := by
           have := congrArg (fun v : Euc5 => v k) hy_eq; rwa [insertCoord_apply_same] at this
         have hnp : Real.exp (-2 * s) * z_k ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hzk_np
         linarith only [hkEq, hyK_gt, hnp, hsq]
-      rw [hx_eq, heq t ⟨ht, le_rfl⟩, (hΦ0 t ⟨ht, le_rfl⟩).1, hvec t, D.hφq'_F _ (by simpa [hvec t] using hstay t ⟨ht, le_rfl⟩)]
+      have hcb_t := hstay t ⟨ht, le_rfl⟩; rw [hvec t] at hcb_t
+      rw [hx_eq, heq t ⟨ht, le_rfl⟩, (hΦ0 t ⟨ht, le_rfl⟩).1, hvec t, D.hφq'_F _ hcb_t]
       rw [morseQuad_eq_sum_ite]
       rw [Finset.sum_eq_single k (fun i _ hik => by rw [insertCoord_apply_ne k hik]; split_ifs <;> simp) (by simp)]
       simp [Nat.lt_succ_self, sq_nonneg]
@@ -1397,7 +1519,7 @@ lemma spine_disjoint_of_transit_5d
         flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve hT1_le fun s _ => by
           rw [(hspine_flow x ⟨hxm1.le, hx.2.le⟩ s).1]
           have hI := (hspine_flow x ⟨hxm1.le, hx.2.le⟩ s).2.1
-          exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
+          exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
       have hrk_lt : rk x T₁ < -Real.tanh (T_big / 2) := by
         have hrat_pos : 0 < ((1 - x) / (1 + x)) * Real.exp (-(T_big + 1)) := mul_pos (div_pos (by linarith only [hx.2]) (by linarith only [hxm1])) (Real.exp_pos _)
         have he_le : Real.exp (2 * T₁) ≤ ((1 - x) / (1 + x)) * Real.exp (-(T_big + 1)) := by
@@ -1421,8 +1543,8 @@ lemma spine_disjoint_of_transit_5d
       have hT1_eq : D.Φ_str T₁ (ψ_ch.symm (EuclideanSpace.single k x)) =
           φ_p.symm (insertCoord k (0, mobiusSP s_p T_big (rk x T₁))) := by
         rw [(hspine_flow x ⟨hxm1.le, hx.2.le⟩ T₁).1]
-        have htgt := hsingle_tgt (rk x T₁) (by rw [abs_le]; exact ⟨by linarith only [hI1.1, hδbox, hδle], by linarith only [hI1.2, hδbox, hδle]⟩)
-        rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hrk_lt), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+        have htgt := hsingle_tgt (rk x T₁) (by rw [abs_lt]; exact ⟨by linarith only [hI1.1, hδbox, hδle], by linarith only [hI1.2, hδbox, hδle]⟩)
+        rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hrk_lt), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hzk_lt : |mobiusSP s_p T_big (rk x T₁)| < s_p := by
         have hpos : 0 < mobiusSP s_p T_big (rk x T₁) := by
           dsimp [mobiusSP]; exact mul_pos (mul_pos hsp (Real.exp_pos _)) (div_pos (by linarith only [hI1.1]) (by linarith only [hI1.2]))
@@ -1432,7 +1554,8 @@ lemma spine_disjoint_of_transit_5d
           have h1 := (tanh_ratio_identities T_big).1
           rw [div_lt_div_iff₀ (by linarith only [hI1.2]) (by linarith only [h1.2])]; nlinarith only [hrk_lt]
         have hmul := mul_lt_mul_of_pos_left hrat_lt (mul_pos hsp (Real.exp_pos T_big))
-        rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hmul
+        rw [mul_assoc s_p (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hmul
+        exact hmul
       have hcb_p1 : insertCoord k (0, mobiusSP s_p T_big (rk x T₁)) ∈ Metric.closedBall (0 : Euc5) r_p := by
         rw [Metric.mem_closedBall, dist_zero_right]
         exact (norm_insertCoord_le k 0 _).trans (by rw [norm_zero, zero_add]; linarith only [hzk_lt, hsp_lt, hrp])
@@ -1443,9 +1566,9 @@ lemma spine_disjoint_of_transit_5d
       exact hFp_le.trans hle_F
     · push Not at hxm1
       have hlt_xp : x < -Real.tanh (T_big / 2) := hxm1.trans_lt (tanh_ratio_identities T_big).1.1
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [hx.1, hδbox, hδle], by linarith only [hxm1, hδbox, hδle]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [hx.1, hδbox, hδle], by linarith only [hxm1, hδbox, hδle]⟩)
       have hx_eq : ψ_ch.symm (EuclideanSpace.single k x) = φ_p.symm (insertCoord k (0, mobiusSP s_p T_big x)) := by
-        rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+        rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       let z_k : ℝ := mobiusSP s_p T_big x
       have hzk_np : z_k ≤ 0 := by
         dsimp [z_k, mobiusSP]; exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hsp.le (Real.exp_pos _).le)
@@ -1463,7 +1586,7 @@ lemma spine_disjoint_of_transit_5d
           else Real.exp (2 * s) * insertCoord k (0, z_k) i : Euc5) = insertCoord k (0, Real.exp (2 * s) * z_k) := fun s => by
         ext i; by_cases hik : i = k
         · subst hik; simp [insertCoord_apply_same, lt_irrefl]
-        · rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
+        · simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_ne k hik, insertCoord_apply_ne k hik]; split_ifs <;> simp
       have hstay : ∀ s ∈ Set.Icc t (0 : ℝ), (WithLp.toLp 2 fun i : Fin 5 =>
           if i.1 < k.1 then Real.exp (-2 * s) * insertCoord k (0, z_k) i
           else Real.exp (2 * s) * insertCoord k (0, z_k) i : Euc5) ∈ Metric.closedBall (0 : Euc5) r_p := fun s hs => by
@@ -1474,7 +1597,8 @@ lemma spine_disjoint_of_transit_5d
         nlinarith only [he1, hzk_bd, abs_nonneg z_k, hrp]
       have hf := (flow_morseGrad2_chart_5d D.hXstrcut_eq D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve
         hrp hφp_ma hcb_p hφp_W₀ hφp_Xstr ht le_rfl hstay t ⟨le_rfl, ht⟩).1
-      rw [hx_eq, hf, hvec t, hφp_F _ (by simpa [hvec t] using hstay t ⟨le_rfl, ht⟩)]
+      have hcb_t := hstay t ⟨le_rfl, ht⟩; rw [hvec t] at hcb_t
+      rw [hx_eq, hf, hvec t, hφp_F _ hcb_t]
       rw [morseQuad_eq_sum_ite]
       rw [Finset.sum_eq_single k (fun i _ hik => by rw [insertCoord_apply_ne k hik]; split_ifs <;> simp) (by simp)]
       simp [lt_irrefl, sq_nonneg]
@@ -1493,10 +1617,10 @@ lemma spine_disjoint_of_transit_5d
       have hrat : 0 < (1 + x) / (1 - x) := div_pos (by linarith only [hx_gt]) (by linarith only [hx.2])
       dsimp [rk]; rw [show 2 * t_x = Real.log ((1 + x) / (1 - x)) by dsimp [t_x]; ring, Real.exp_log hrat]
       field_simp [(show 1 - x ≠ 0 by linarith only [hx.2]), (show (1 + x) + (1 - x) ≠ 0 by linarith)]; ring
-    have hle := flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve htx_ge fun s _ => by
+    have hle := flow_mono_F_5d (x := ψ_ch.symm (EuclideanSpace.single k 0)) hF D.hXstrcut_eq hXstr_nn D.hΦs_curve htx_ge fun s _ => by
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ s).1]
       have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ s).2.1
-      exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
+      exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
     rw [hstep_P_half, (hspine_flow 0 ⟨by norm_num, by norm_num⟩ t_x).1, hrk_eq] at hle
     have hFsp : F (φ_p.symm (insertCoord k (0, s_p))) = F p + s_p ^ 2 := by
       have hcb : insertCoord k (0, s_p) ∈ Metric.closedBall (0 : Euc5) r_p := by
@@ -1521,10 +1645,10 @@ lemma spine_disjoint_of_transit_5d
       have hrat : 0 < (1 + x) / (1 - x) := div_pos (by linarith only [hx.1]) (by linarith only [hx_lt])
       dsimp [rk]; rw [show 2 * t_x = Real.log ((1 + x) / (1 - x)) by dsimp [t_x]; ring, Real.exp_log hrat]
       field_simp [(show 1 - x ≠ 0 by linarith only [hx_lt]), (show (1 + x) + (1 - x) ≠ 0 by linarith)]; ring
-    have hle := flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve htx_le fun s _ => by
+    have hle := flow_mono_F_5d (x := ψ_ch.symm (EuclideanSpace.single k 0)) hF D.hXstrcut_eq hXstr_nn D.hΦs_curve htx_le fun s _ => by
       rw [(hspine_flow 0 ⟨by norm_num, by norm_num⟩ s).1]
       have hI := (hspine_flow 0 ⟨by norm_num, by norm_num⟩ s).2.1
-      exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_le]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
+      exact hψ_W₀ (ψ_ch.map_target (hsingle_tgt _ (by rw [abs_lt]; exact ⟨by linarith only [hI.1, hδbox, hδle], by linarith only [hI.2, hδbox, hδle]⟩)))
     rw [hstep_Q_half, (hspine_flow 0 ⟨by norm_num, by norm_num⟩ t_x).1, hrk_eq] at hle
     have hFsq : F (D.φ_q'.symm (insertCoord k (0, s_q / 5))) = F q - (s_q / 5) ^ 2 := by
       have hcb : insertCoord k (0, s_q / 5) ∈ Metric.closedBall (0 : Euc5) r_q := by
@@ -1561,24 +1685,27 @@ lemma exists_open_avoiding_spine_of_compact_5d
   let L_box : ℝ := 1 + 2 * δ_box / 3
   let B₀ : Set Euc5 := {y : Euc5 | dropCoord k y = 0 ∧ |y k| ≤ L_box}
   have hB₀_sub : B₀ ⊆ ψ_ch.target := fun y hy => by
-    rw [hψ_tgt, hy.1, norm_zero]; exact ⟨hRch, by dsimp [L_box] at hy; linarith only [hy.2, hδbox, hδle]⟩
+    rw [hψ_tgt]; simp only [Set.mem_setOf_eq, hy.1, norm_zero]
+    have hy2 : |y k| ≤ 1 + 2 * δ_box / 3 := hy.2
+    exact ⟨hRch, by linarith only [hy2, hδbox, hδle]⟩
   have hB₀_cpt : IsCompact B₀ := by
     have hEq : B₀ = (fun x : ℝ => EuclideanSpace.single k x) '' Set.Icc (-L_box) L_box := by
       ext y; constructor
       · rintro ⟨hd, hk⟩
         refine ⟨y k, abs_le.mp hk, ?_⟩
         ext i; by_cases hik : i = k
-        · subst hik; simp [EuclideanSpace.single_apply]
+        · subst hik; simp [euc5_single_apply]
         · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
           have := congrArg (fun v : Euc4 => v j) hd
-          simpa [dropCoord, EuclideanSpace.single_apply, k.succAbove_ne j] using this.symm
+          rw [dropCoord_apply_coord] at this
+          simpa [euc5_single_apply, k.succAbove_ne j] using this.symm
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨by ext j; dsimp [dropCoord]; rw [EuclideanSpace.single_apply, if_neg (k.succAbove_ne j)],
-          by simpa [EuclideanSpace.single_apply] using abs_le.mpr hx⟩
+        exact ⟨by ext j; rw [dropCoord_apply_coord, euc5_single_apply, if_neg (k.succAbove_ne j)]; rfl,
+          by simpa [euc5_single_apply] using abs_le.mpr hx⟩
     rw [hEq]
     have hcont : Continuous (fun x : ℝ => (EuclideanSpace.single k x : Euc5)) := by
       have : (fun x : ℝ => (EuclideanSpace.single k x : Euc5)) = fun x => x • EuclideanSpace.single k (1 : ℝ) := by
-        funext x; ext i; simp [EuclideanSpace.single_apply]
+        funext x; ext i; simp [euc5_single_apply]
       rw [this]; exact continuous_id.smul continuous_const
     exact isCompact_Icc.image hcont
   have hloc : ∀ z ∈ C, ∃ (U_z : Set M) (r_z T_z : ℝ),
@@ -1596,7 +1723,7 @@ lemma exists_open_avoiding_spine_of_compact_5d
     have hO_euc : IsOpen (ψ_ch.target ∩ ψ_ch.symm ⁻¹' K_orbᶜ) :=
       ψ_ch.continuousOn_symm.isOpen_inter_preimage ψ_ch.open_target hKorb_cpt.isClosed.isOpen_compl
     have hB₀_O : B₀ ⊆ ψ_ch.target ∩ ψ_ch.symm ⁻¹' K_orbᶜ := fun y hy => ⟨hB₀_sub hy, by
-      rintro ⟨t, ht, hEq⟩; exact (hT_stay t ht).2 ⟨y, hy, hEq⟩⟩
+      rintro ⟨t, ht, hEq⟩; exact (hT_stay t ht).2 ⟨y, hy, hEq.symm⟩⟩
     obtain ⟨ε, hε_pos, hε_sub⟩ := hB₀_cpt.exists_thickening_subset_open hO_euc hB₀_O
     let r_z : ℝ := min (R_ch / 4) (ε / 4)
     have hrz_pos : 0 < r_z := lt_min (by positivity) (by positivity)
@@ -1604,14 +1731,14 @@ lemma exists_open_avoiding_spine_of_compact_5d
     let B_rz : Set Euc5 := {y : Euc5 | cancelUSq k y ≤ r_z ^ 2 ∧ cancelVSq k y ≤ r_z ^ 2 ∧ |y k| ≤ L_box}
     have hBrz_sub : B_rz ⊆ Metric.thickening ε B₀ := fun y hy => by
       rw [Metric.mem_thickening_iff]
-      refine ⟨EuclideanSpace.single k (y k), ⟨by ext j; dsimp [dropCoord]; rw [EuclideanSpace.single_apply, if_neg (k.succAbove_ne j)],
-        by simpa [EuclideanSpace.single_apply] using hy.2.2⟩, ?_⟩
+      refine ⟨EuclideanSpace.single k (y k), ⟨by ext j; rw [dropCoord_apply_coord, euc5_single_apply, if_neg (k.succAbove_ne j)]; rfl,
+        by simpa [euc5_single_apply] using hy.2.2⟩, ?_⟩
       rw [dist_eq_norm]
       have hdiff : y - EuclideanSpace.single k (y k) = insertCoord k (dropCoord k y, 0) := by
         ext i; by_cases hik : i = k
-        · subst hik; simp [EuclideanSpace.single_apply, insertCoord_apply_same]
+        · subst hik; simp [euc5_single_apply, insertCoord_apply_same]
         · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-          simp [EuclideanSpace.single_apply, k.succAbove_ne j, insertCoord_apply_succAbove, dropCoord]
+          simp [euc5_single_apply, k.succAbove_ne j, insertCoord_apply_succAbove, dropCoord_apply_coord]
       rw [hdiff]
       have hnsq : ‖insertCoord k (dropCoord k y, 0)‖ ^ 2 = cancelUSq k y + cancelVSq k y := by
         rw [norm_sq_insertCoord, zero_pow (by norm_num), add_zero]
@@ -1649,7 +1776,8 @@ lemma exists_open_avoiding_spine_of_compact_5d
     have hOe : IsOpen {w : M | Φ (if fwd then T else -T) w ∈ V_end} :=
       hVend_open.preimage (hΦ_cont.comp (continuous_const.prodMk continuous_id))
     refine ⟨U₁ ∩ {w | Φ (if fwd then T else -T) w ∈ V_end}, r_z, T, hU₁_open.inter hOe, ⟨hz₁ rfl, hT_end⟩,
-      hrz_pos, hrz_lt, hT_pos, fun w ⟨hw1, hwe⟩ => ⟨fun t ht => hU₁_sub ⟨hI_Ut ht, hw1⟩, hwe⟩⟩
+      hrz_pos, hrz_lt, hT_pos, fun w ⟨hw1, hwe⟩ => ⟨fun t ht => by
+        have h := hU₁_sub (Set.mk_mem_prod (hI_Ut ht) hw1); exact ⟨h.1, h.2⟩, hwe⟩⟩
   choose U_z r_z T_z hUz_open hz_U hrz_pos hrz_lt hTz_pos hUz_prop using fun z : C => hloc z.1 z.2
   obtain ⟨S, hS_cov⟩ := hC_cpt.elim_finite_subcover (fun z : C => U_z z) hUz_open
     fun w hw => Set.mem_iUnion.mpr ⟨⟨w, hw⟩, hz_U ⟨w, hw⟩⟩
@@ -1732,7 +1860,7 @@ lemma shrink_connect_sections_5d
       ext i; by_cases hik : i = k
       · subst hik; simp [insertCoord_apply_same, lt_irrefl]
       · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-        rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
+        simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
         by_cases hlt : j.1 < k.1
         · have hj1 : (k.succAbove j).1 < k.1 := by rw [Fin.succAbove_of_castSucc_lt k j (by exact hlt)]; exact hlt
           simp [hj1, expScale4, projU4, projV4, hlt, not_le.mpr hlt]
@@ -1751,7 +1879,14 @@ lemma shrink_connect_sections_5d
           have hle_e : Real.exp (-2 * t) ≤ Real.exp (2 * t) := Real.exp_le_exp.mpr (by linarith only [ht.1])
           have hsum := norm_sq_add_projU4_projV4 k w
           have hsq_le : ‖expScale4 k t w‖ ^ 2 ≤ (Real.exp (2 * t) * ‖w‖) ^ 2 := by
-            rw [hsq', hu, hv]; nlinarith only [hsum, hle_e, Real.exp_pos (-2 * t), Real.exp_pos (2 * t), norm_nonneg (projU4 k w), norm_nonneg (projV4 k w)]
+            have hu2 : (Real.exp (-2 * t) * ‖projU4 k w‖) ^ 2 ≤ (Real.exp (2 * t) * ‖projU4 k w‖) ^ 2 := by
+              rw [mul_pow, mul_pow]
+              exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.exp_pos _).le hle_e 2) (sq_nonneg _)
+            rw [hsq', hu, hv]
+            calc (Real.exp (-2 * t) * ‖projU4 k w‖) ^ 2 + (Real.exp (2 * t) * ‖projV4 k w‖) ^ 2
+                ≤ (Real.exp (2 * t) * ‖projU4 k w‖) ^ 2 + (Real.exp (2 * t) * ‖projV4 k w‖) ^ 2 := by linarith only [hu2]
+              _ = Real.exp (2 * t) ^ 2 * (‖projU4 k w‖ ^ 2 + ‖projV4 k w‖ ^ 2) := by ring
+              _ = (Real.exp (2 * t) * ‖w‖) ^ 2 := by rw [← hsum, mul_pow]
           nlinarith only [hsq_le, norm_nonneg (expScale4 k t w), mul_nonneg (Real.exp_pos (2 * t)).le (norm_nonneg w)]
         have he_le : Real.exp (2 * t) ≤ Real.exp (2 * t_p) := Real.exp_le_exp.mpr (by linarith only [ht.2])
         have hprod : Real.exp (2 * t_p) * Real.exp (-2 * t_p) = 1 := by rw [← Real.exp_add]; simp
@@ -1768,7 +1903,7 @@ lemma shrink_connect_sections_5d
       exact (norm_insertCoord_le k _ _).trans (by linarith only [hwn, hzk, hsp_lt, hrp])
     have hf := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
       hrp hφp_ma hcb_p hφp_W₀ hφp_X le_rfl htp_nn hstay
-    intro t ht; simpa [hvec t] using hf t ht
+    intro t ht; have h := hf t ht; rwa [hvec t] at h
   have hfq_seg : ∀ (w : Euc4) (hw : ‖w‖ ≤ r_q / 4 * Real.exp (-2 * t_q)),
       ∀ t ∈ Set.Icc (0 : ℝ) t_q,
         Φ₀ t (φ_q.symm (insertCoord k (w, s_q))) = φ_q.symm (insertCoord k (expScale4 k t w, Real.exp (-2 * t) * s_q)) ∧
@@ -1780,7 +1915,7 @@ lemma shrink_connect_sections_5d
       ext i; by_cases hik : i = k
       · subst hik; simp [insertCoord_apply_same, Nat.lt_succ_self]
       · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-        rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
+        simp only [WithLp.ofLp_toLp]; rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
         by_cases hlt : j.1 < k.1
         · have hj1 : (k.succAbove j).1 < k.1 + 1 := by rw [Fin.succAbove_of_castSucc_lt k j (by exact hlt)]; change j.1 < k.1 + 1; omega
           simp [hj1, expScale4, projU4, projV4, hlt, not_le.mpr hlt]
@@ -1799,7 +1934,14 @@ lemma shrink_connect_sections_5d
           have hle_e : Real.exp (-2 * t) ≤ Real.exp (2 * t) := Real.exp_le_exp.mpr (by linarith only [ht.1])
           have hsum := norm_sq_add_projU4_projV4 k w
           have hsq_le : ‖expScale4 k t w‖ ^ 2 ≤ (Real.exp (2 * t) * ‖w‖) ^ 2 := by
-            rw [hsq', hu, hv]; nlinarith only [hsum, hle_e, Real.exp_pos (-2 * t), Real.exp_pos (2 * t), norm_nonneg (projU4 k w), norm_nonneg (projV4 k w)]
+            have hu2 : (Real.exp (-2 * t) * ‖projU4 k w‖) ^ 2 ≤ (Real.exp (2 * t) * ‖projU4 k w‖) ^ 2 := by
+              rw [mul_pow, mul_pow]
+              exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.exp_pos _).le hle_e 2) (sq_nonneg _)
+            rw [hsq', hu, hv]
+            calc (Real.exp (-2 * t) * ‖projU4 k w‖) ^ 2 + (Real.exp (2 * t) * ‖projV4 k w‖) ^ 2
+                ≤ (Real.exp (2 * t) * ‖projU4 k w‖) ^ 2 + (Real.exp (2 * t) * ‖projV4 k w‖) ^ 2 := by linarith only [hu2]
+              _ = Real.exp (2 * t) ^ 2 * (‖projU4 k w‖ ^ 2 + ‖projV4 k w‖ ^ 2) := by ring
+              _ = (Real.exp (2 * t) * ‖w‖) ^ 2 := by rw [← hsum, mul_pow]
           nlinarith only [hsq_le, norm_nonneg (expScale4 k t w), mul_nonneg (Real.exp_pos (2 * t)).le (norm_nonneg w)]
         have he_le : Real.exp (2 * t) ≤ Real.exp (2 * t_q) := Real.exp_le_exp.mpr (by linarith only [ht.2])
         have hprod : Real.exp (2 * t_q) * Real.exp (-2 * t_q) = 1 := by rw [← Real.exp_add]; simp
@@ -1814,7 +1956,7 @@ lemma shrink_connect_sections_5d
       exact (norm_insertCoord_le k _ _).trans (by linarith only [hwn, hzk, hsq_lt, hrq])
     have hf := flow_morseGrad2_chart_5d hXcut₀_eq hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve
       hrq hφq_ma hcb_q hφq_W₀ hφq_X le_rfl htq_nn hstay
-    intro t ht; simpa [hvec t] using hf t ht
+    intro t ht; have h := hf t ht; rwa [hvec t] at h
   have hstep_p0 : Φ₀ t_p (φ_p.symm (insertCoord k (0, s_p'))) = φ_p.symm (insertCoord k (0, s_p)) := by
     have h := (hfp_seg 0 (by rw [norm_zero]; positivity) t_p ⟨htp_nn, le_rfl⟩).1
     rw [show expScale4 k t_p 0 = 0 by simp [expScale4], hexp_tp, div_mul_cancel₀ _ hsp'.ne'] at h; exact h
@@ -1872,22 +2014,8 @@ lemma shrink_connect_sections_5d
         exact hX_pos _ h1.2 hne_p hne_q
   · intro P' τ' L_P' r_P' hrP'_pos hP'0 hτ'0 hP'_fd hP'_hit w hwU hwV
     -- Conjugate `(P', τ', L_P')` back to `(s_p, s_q, T₀)` via diagonal `expScale4CLE`!
-    let Ep : Euc4 ≃L[ℝ] Euc4 :=
-      { toFun := expScale4 k (-t_p), invFun := expScale4 k t_p,
-        map_add' := fun a b => by dsimp [expScale4]; simp only [map_add, smul_add]; abel,
-        map_smul' := fun r a => by dsimp [expScale4]; simp only [RingHom.id_apply, map_smul, smul_add]; rw [smul_comm r (Real.exp _), smul_comm r (Real.exp _)],
-        left_inv := fun a => by rw [expScale4_add, add_neg_cancel, expScale4_zero],
-        right_inv := fun a => by rw [expScale4_add, neg_add_cancel, expScale4_zero],
-        continuous_toFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id),
-        continuous_invFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id) }
-    let Eq : Euc4 ≃L[ℝ] Euc4 :=
-      { toFun := expScale4 k (-t_q), invFun := expScale4 k t_q,
-        map_add' := fun a b => by dsimp [expScale4]; simp only [map_add, smul_add]; abel,
-        map_smul' := fun r a => by dsimp [expScale4]; simp only [RingHom.id_apply, map_smul, smul_add]; rw [smul_comm r (Real.exp _), smul_comm r (Real.exp _)],
-        left_inv := fun a => by rw [expScale4_add, add_neg_cancel, expScale4_zero],
-        right_inv := fun a => by rw [expScale4_add, neg_add_cancel, expScale4_zero],
-        continuous_toFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id),
-        continuous_invFun := (contDiff_expScale4 k).continuous.comp (continuous_const.prodMk continuous_id) }
+    let Ep : Euc4 ≃L[ℝ] Euc4 := cancelExpScale4CLE k (-t_p)
+    let Eq : Euc4 ≃L[ℝ] Euc4 := cancelExpScale4CLE k (-t_q)
     let P : Euc4 → Euc4 := fun u => Eq (P' (Ep u))
     let τ : Euc4 → ℝ := fun u => τ' (Ep u) - t_p - t_q
     let L_P : Euc4 ≃L[ℝ] Euc4 := (Ep.trans L_P').trans Eq
@@ -1896,8 +2024,13 @@ lemma shrink_connect_sections_5d
     have hP_fd : HasFDerivAt P L_P.toContinuousLinearMap 0 := by
       have h1 : HasFDerivAt (fun u => P' (Ep u)) (L_P'.toContinuousLinearMap.comp Ep.toContinuousLinearMap) 0 := by
         have := hP'_fd; rw [← map_zero Ep] at this; exact this.comp 0 Ep.hasFDerivAt
+      have hLP_eq : Eq.toContinuousLinearMap.comp (L_P'.toContinuousLinearMap.comp Ep.toContinuousLinearMap) =
+          L_P.toContinuousLinearMap := by ext v; rfl
+      rw [← hLP_eq]
       exact Eq.hasFDerivAt.comp 0 h1
-    have hP_cont : ContinuousAt (fun u => P' (Ep u)) 0 := (hP'_fd.continuousAt.comp (by rw [map_zero]; exact Ep.continuous.continuousAt))
+    have hP_cont : ContinuousAt (fun u => P' (Ep u)) 0 := by
+      have hP'_c : ContinuousAt P' (Ep 0) := by rw [map_zero]; exact hP'_fd.continuousAt
+      exact hP'_c.comp Ep.continuous.continuousAt
     have hball_ev : ∀ᶠ u in 𝓝 (0 : Euc4), Ep u ∈ Metric.ball (0 : Euc4) r_P' ∧
         ‖Ep u‖ ≤ r_p / 4 * Real.exp (-2 * t_p) ∧ ‖Eq (P' (Ep u))‖ ≤ r_q / 4 * Real.exp (-2 * t_q) := by
       have h1 : ∀ᶠ u in 𝓝 (0 : Euc4), Ep u ∈ Metric.ball (0 : Euc4) r_P' :=
@@ -1915,11 +2048,11 @@ lemma shrink_connect_sections_5d
       intro u hu
       obtain ⟨hEp_b, hEp_n, hEq_n⟩ := hrP_sub (by simpa [Metric.mem_ball] using hu)
       have h1 := (hfp_seg (Ep u) hEp_n t_p ⟨htp_nn, le_rfl⟩).1
-      rw [show expScale4 k t_p (Ep u) = u from Ep.right_inv u, hexp_tp, div_mul_cancel₀ _ hsp'.ne'] at h1
+      rw [show expScale4 k t_p (Ep u) = u by dsimp [Ep]; rw [cancelExpScale4CLE_apply, expScale4_add, add_neg_cancel, expScale4_zero], hexp_tp, div_mul_cancel₀ _ hsp'.ne'] at h1
       have h2 := hP'_hit (Ep u) hEp_b
       have h3 := (hfq_seg (Eq (P' (Ep u))) hEq_n t_q ⟨htq_nn, le_rfl⟩).1
       have hinv : Real.exp (-2 * t_q) = s_q' / s_q := by rw [show -2 * t_q = -(2 * t_q) by ring, Real.exp_neg, hexp_tq, inv_div]
-      rw [show expScale4 k t_q (Eq (P' (Ep u))) = P' (Ep u) from Eq.right_inv _, hinv, div_mul_cancel₀ _ hsq.ne'] at h3
+      rw [show expScale4 k t_q (Eq (P' (Ep u))) = P' (Ep u) by dsimp [Eq]; rw [cancelExpScale4CLE_apply, expScale4_add, add_neg_cancel, expScale4_zero], hinv, div_mul_cancel₀ _ hsq.ne'] at h3
       have h4 : Φ₀ (τ u + t_q) (φ_p.symm (insertCoord k (u, s_p))) = φ_q.symm (insertCoord k (P' (Ep u), s_q')) := by
         rw [← h1, hΦ₀_add, show τ u + t_q + t_p = τ' (Ep u) by dsimp [τ]; ring]; exact h2
       rw [← h3] at h4
@@ -1927,11 +2060,11 @@ lemma shrink_connect_sections_5d
       rw [hΦ₀_add, hΦ₀_add, show -t_q + (τ u + t_q) = τ u by ring, neg_add_cancel, hΦ₀0] at h5
       exact h5
     have huU : projU4 k (Ep.symm w) = 0 := by
-      change projU4 k (expScale4 k t_p w) = 0
+      dsimp [Ep]; rw [cancelExpScale4CLE_symm_apply, neg_neg]
       dsimp [expScale4]; rw [map_add, map_smul, map_smul, projU4_projU4, projU4_projV4, hwU, smul_zero, smul_zero, add_zero]
     have huV : projV4 k (L_P (Ep.symm w)) = 0 := by
       have hL : L_P (Ep.symm w) = Eq (L_P' w) := by dsimp [L_P]; simp
-      rw [hL]; change projV4 k (expScale4 k (-t_q) (L_P' w)) = 0
+      rw [hL]; dsimp [Eq]; rw [cancelExpScale4CLE_apply]
       dsimp [expScale4]; rw [map_add, map_smul, map_smul, projV4_projU4, projV4_projV4, hwV, smul_zero, smul_zero, add_zero]
     have h0 := htrans P τ L_P r_P hrP_pos hP0 hτ0 hP_fd hP_hit (Ep.symm w) huU huV
     exact (Ep.symm.map_eq_zero_iff).mp h0

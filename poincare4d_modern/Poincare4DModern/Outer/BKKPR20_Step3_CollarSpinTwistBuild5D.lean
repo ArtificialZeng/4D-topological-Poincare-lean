@@ -894,7 +894,7 @@ lemma fderiv_chart_pi_injective_on_Ptan
   -- Since `T.P_tan p v = v`, `v ∈ range (fderiv ℝ (T.Φ ∘ e.symm) (e p))`!
   have hv_mem : v ∈ LinearMap.range (fderiv ℝ (T.Φ ∘ e.symm) (e p)).toLinearMap := by
     rw [← hv_tan, hPt]
-    exact orthoProjOfInj_mem_range (fderiv ℝ (T.Φ ∘ e.symm) (e p)) himm v
+    exact orthoProjOfInj_mem_range (fderiv ℝ (T.Φ ∘ e.symm) (e p)) v
   rcases hv_mem with ⟨w, hw⟩
   -- Chain rule: `(e ∘ T.π) ∘ (T.Φ ∘ e.symm) = id` near `e p`!
   have hΦW : T.Φ p ∈ T.W := T.Φ_U₁_subset_W ⟨p, hp, rfl⟩
@@ -1192,7 +1192,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
               simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
                 congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch.symm
             rw [hfe]
-            exact orthoProjOfInj_apply_self _ (T.immersion_Φ (g u) (T.U₁_subset_U₀ hg_u1) e he_m hsrc) _
+            exact orthoProjOfInj_apply_mem (T.immersion_Φ (g u) (T.U₁_subset_U₀ hg_u1) e he_m hsrc) _
           have htan : T.P_tan (g u) (c 0 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1) +
               c 1 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1) +
               c 2 • ν₀ u + c 3 • ν₁ u + c 4 • r_v) = _ := by
@@ -1681,7 +1681,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
           simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
             congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch.symm
         rw [hfe]
-        exact orthoProjOfInj_apply_self _ (T.immersion_Φ (g u) (T.U₁_subset_U₀ hgu_U1) e he hsrc) _
+        exact orthoProjOfInj_apply_mem (T.immersion_Φ (g u) (T.U₁_subset_U₀ hgu_U1) e he hsrc) _
       have hv_tan : T.P_tan (g u) v_comb = v_comb := by
         dsimp only [v_comb]; simp only [map_add, map_smul, hdf_t, hν0_t, hν1_t]
       have hv0 := fderiv_chart_pi_injective_on_Ptan T hgu_U1 hv_tan hLv0

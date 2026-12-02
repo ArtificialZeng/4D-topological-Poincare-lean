@@ -22,6 +22,7 @@ import Poincare4DModern.Core.BKKPR15_16Stage3WhitneyMove4D
 noncomputable section
 
 open Metric Set Filter Topology
+open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff
 
 namespace Poincare4DModern.Core
@@ -44,8 +45,10 @@ lemma isolated_transverse_intersection_euc4
   have hz₀_1 : (euc4ToEuc2Prod z₀).1 = x₀ := by simp [z₀, euc4ToEuc2Prod_euc2ProdToEuc4]
   have hz₀_2 : (euc4ToEuc2Prod z₀).2 = y₀ := by simp [z₀, euc4ToEuc2Prod_euc2ProdToEuc4]
   have hF_cd : ContDiffAt ℝ ∞ F z₀ :=
-    (hf₁.comp z₀ (by rw [hz₀_1]; exact (contDiff_fst.comp euc4ToEuc2Prod_contDiff).contDiffAt)).sub
-      (hf₂.comp z₀ (by rw [hz₀_2]; exact (contDiff_snd.comp euc4ToEuc2Prod_contDiff).contDiffAt))
+    ((by rwa [hz₀_1] : ContDiffAt ℝ ∞ f₁ (euc4ToEuc2Prod z₀).1).comp z₀
+      (contDiff_fst.comp euc4ToEuc2Prod_contDiff).contDiffAt).sub
+      ((by rwa [hz₀_2] : ContDiffAt ℝ ∞ f₂ (euc4ToEuc2Prod z₀).2).comp z₀
+        (contDiff_snd.comp euc4ToEuc2Prod_contDiff).contDiffAt)
   have hF_fd : ∀ v : Euc4, fderiv ℝ F z₀ v =
       fderiv ℝ f₁ x₀ (euc4ToEuc2Prod v).1 - fderiv ℝ f₂ y₀ (euc4ToEuc2Prod v).2 := by
     have h1 : HasFDerivAt (fun z => f₁ (euc4ToEuc2Prod z).1)
@@ -173,7 +176,7 @@ lemma localNormalShift4D_bijective_fderiv (p₁ : Euc 2) (r_p η₀ : ℝ) (z : 
     have ha := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L a) h1
     have hb := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L b) h1
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb
-    rw [← ha, ← hb, hEq]
+    rw [ha, hb, hEq]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
 
 /-- Bundle of invariant properties maintained during triple-point elimination on a framed Whitney disc. -/
@@ -238,7 +241,7 @@ lemma CleanWhitneyState.tripleSet_finite
     (S : CleanWhitneyState m r_W r_top Φ_col K_disj extSurf extDom) :
     S.tripleSet.Finite := by
   refine (S.dp_fin.image Prod.fst).subset ?_
-  rintro p ⟨hpL, ⟨q₁, hq₁L, _, hne, _, _, hEq, _⟩ | ⟨q, hqL, hne, hEq, _⟩⟩
+  rintro p ⟨hpL, ⟨q₁, hq₁L, _, _, hne, _, _, hEq, _⟩ | ⟨q, hqL, hne, hEq, _⟩⟩
   · exact ⟨(p, q₁), ⟨hpL, hq₁L, hne, hEq⟩, rfl⟩
   · exact ⟨(p, q), ⟨hpL, hqL, hne, hEq⟩, rfl⟩
 
@@ -260,7 +263,7 @@ lemma CleanWhitneyState.split_one_triple_point
   classical
   let wCore : Euc 2 → M := fun p => S.Ψ_W (WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0])
   have hp₁_int : p₁ ∈ parabLensInt2D := by
-    rcases hp₁.2 with ⟨q₁, hq₁L, _, hne, _, _, hEq, _⟩ | ⟨q, hqL, hne, hEq, _⟩
+    rcases hp₁.2 with ⟨q₁, hq₁L, _, _, hne, _, _, hEq, _⟩ | ⟨q, hqL, hne, hEq, _⟩
     · exact (S.dp_int p₁ hp₁.1 q₁ hq₁L hne hEq).1
     · exact (S.dp_int p₁ hp₁.1 q hqL hne hEq).1
   -- All OTHER `wCore` branches and `extSurf` branches hitting `wCore p₁`!
@@ -333,7 +336,9 @@ lemma CleanWhitneyState.split_one_triple_point
     · have hj1' := hEo_fin.mem_toFinset.mp hjy₁
       have hq2' := hQo_fin.mem_toFinset.mp hq₂
       intro hEq; have h := S.ext_tr j₁ q₂ hq2'.1 y₁ hj1'.1 hEq.symm
-      change _ ⊔ _ = ⊤ at h ⊢; rw [sup_comm]; exact h
+      change LinearMap.range (fderiv ℝ (chartAt Euc4 (extSurf j₁ y₁) ∘ extSurf j₁) y₁).toLinearMap ⊔
+        LinearMap.range (fderiv ℝ (chartAt Euc4 (extSurf j₁ y₁) ∘ wCore) q₂).toLinearMap = ⊤
+      rw [hEq, sup_comm]; exact h
     · exfalso
       have hj1' := hEo_fin.mem_toFinset.mp hjy₁
       have hj2' := hEo_fin.mem_toFinset.mp hjy₂
@@ -393,12 +398,14 @@ lemma CleanWhitneyState.split_one_triple_point
       heloc_max hwp1_src (T := id) (x' := p₁) rfl contDiffAt_id (by rw [fderiv_id]; exact Function.bijective_id)
     have hw_ev : (e_loc ∘ wCore ∘ id) =ᶠ[𝓝 p₁] (fun p : Euc 2 => WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0]) := by
       have hcont : Continuous (fun p : Euc 2 => WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0]) := by
-        refine ((EuclideanSpace.equiv (Fin 4) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)).continuous
-        fin_cases k
-        · exact contDiff_const
-        · exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
-        · exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
-        · exact contDiff_const
+        have hcd : ContDiff ℝ ∞ (fun p : Euc 2 => WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0]) := by
+          refine (EuclideanSpace.equiv (Fin 4) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)
+          fin_cases k
+          · exact contDiff_const
+          · exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
+          · exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
+          · exact contDiff_const
+        exact hcd.continuous
       filter_upwards [hcont.continuousAt.preimage_mem_nhds (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrloc_pos))] with p hp
       exact heloc_apply _ hp
     rw [hw_ev.fderiv_eq] at htr_b
@@ -446,7 +453,8 @@ lemma CleanWhitneyState.split_one_triple_point
     by_cases hne : S_other_p.Nonempty
     · refine ⟨(S_other_p.image fun q => ‖q - p₁‖).min' (hne.image _), ?_, fun q hq =>
         Finset.min'_le _ _ (Finset.mem_image.mpr ⟨q, hq, rfl⟩)⟩
-      rw [Finset.lt_min'_iff]; rintro _ ⟨q, hq, rfl⟩
+      change 0 < _
+      rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨q, hq, rfl⟩
       exact norm_sub_pos_iff.mpr (Finset.ne_of_mem_erase hq)
     · exact ⟨1, zero_lt_one, fun q hq => absurd ⟨q, hq⟩ hne⟩
   obtain ⟨d_p, hdp_pos, hdp_sep⟩ := hS_dist
@@ -472,20 +480,22 @@ lemma CleanWhitneyState.split_one_triple_point
     let isoRad : BType → BType → ℝ := fun b₁ b₂ =>
       if h : b₁ ≠ b₂ then (hb_iso b₁ b₂ h).choose / 2 else 1
     have hiso_pos : ∀ b₁ b₂, 0 < isoRad b₁ b₂ := fun b₁ b₂ => by
-      dsimp [isoRad]; split_ifs with h
-      · exact half_pos (hb_iso b₁ b₂ h).choose_spec.1
-      · exact zero_lt_one
+      by_cases h : b₁ ≠ b₂
+      · simp only [isoRad, dite_eq_left h]; exact half_pos (hb_iso b₁ b₂ h).choose_spec.1
+      · simp only [isoRad, dite_eq_right h]; exact zero_lt_one
     let r_u_use : BType → ℝ := fun b =>
-      let r1 := min (r_u_b b) ((Finset.univ.image (isoRad b)).min' (Finset.univ_nonempty.image _))
-      let r2 := min r1 ((Finset.univ.image (fun b' => isoRad b' b)).min' (Finset.univ_nonempty.image _))
+      let hneB : (Finset.univ : Finset BType).Nonempty := ⟨b, Finset.mem_univ b⟩
+      let r1 := min (r_u_b b) ((Finset.univ.image (isoRad b)).min' (hneB.image _))
+      let r2 := min r1 ((Finset.univ.image (fun b' => isoRad b' b)).min' (hneB.image _))
       match b with
       | Sum.inl q => min r2 (min (hq_int q).choose (‖q.1 - p₁‖ / 8))
       | Sum.inr jy => min r2 (hjy_int jy).choose
     have hruu_pos : ∀ b, 0 < r_u_use b := fun b => by
-      have h1 : 0 < (Finset.univ.image (isoRad b)).min' (Finset.univ_nonempty.image _) := by
-        rw [Finset.lt_min'_iff]; rintro _ ⟨b', _, rfl⟩; exact hiso_pos b b'
-      have h2 : 0 < (Finset.univ.image (fun b' => isoRad b' b)).min' (Finset.univ_nonempty.image _) := by
-        rw [Finset.lt_min'_iff]; rintro _ ⟨b', _, rfl⟩; exact hiso_pos b' b
+      have hneB : (Finset.univ : Finset BType).Nonempty := ⟨b, Finset.mem_univ b⟩
+      have h1 : 0 < (Finset.univ.image (isoRad b)).min' (hneB.image _) := by
+        rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨b', _, rfl⟩; exact hiso_pos b b'
+      have h2 : 0 < (Finset.univ.image (fun b' => isoRad b' b)).min' (hneB.image _) := by
+        rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨b', _, rfl⟩; exact hiso_pos b' b
       cases b with
       | inl q =>
         have hqne : q.1 ≠ p₁ := (hQo_fin.mem_toFinset.mp q.2).2.1
@@ -499,21 +509,23 @@ lemma CleanWhitneyState.split_one_triple_point
     · exact (Metric.closedBall_subset_closedBall (min_le_right _ _)).trans (hjy_int jy).choose_spec.2
     · have h1 : r_u_use b₁ < (hb_iso b₁ b₂ hne).choose := by
         have hle : r_u_use b₁ ≤ isoRad b₁ b₂ := by
+          have hneB1 : (Finset.univ : Finset BType).Nonempty := ⟨b₁, Finset.mem_univ b₁⟩
           have hm : isoRad b₁ b₂ ∈ Finset.univ.image (isoRad b₁) := Finset.mem_image.mpr ⟨b₂, Finset.mem_univ _, rfl⟩
-          have hle1 : (Finset.univ.image (isoRad b₁)).min' (Finset.univ_nonempty.image _) ≤ isoRad b₁ b₂ := Finset.min'_le _ _ hm
+          have hle1 : (Finset.univ.image (isoRad b₁)).min' (hneB1.image _) ≤ isoRad b₁ b₂ := Finset.min'_le _ _ hm
           cases b₁ with
           | inl q => exact (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)).trans hle1
           | inr jy => exact (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)).trans hle1
-        dsimp only [isoRad] at hle; rw [dif_pos hne] at hle
+        dsimp only [isoRad] at hle; rw [dite_eq_left hne] at hle
         linarith [(hb_iso b₁ b₂ hne).choose_spec.1]
       have h2 : r_u_use b₂ < (hb_iso b₁ b₂ hne).choose := by
         have hle : r_u_use b₂ ≤ isoRad b₁ b₂ := by
+          have hneB2 : (Finset.univ : Finset BType).Nonempty := ⟨b₂, Finset.mem_univ b₂⟩
           have hm : isoRad b₁ b₂ ∈ Finset.univ.image (fun b' => isoRad b' b₂) := Finset.mem_image.mpr ⟨b₁, Finset.mem_univ _, rfl⟩
-          have hle1 : (Finset.univ.image (fun b' => isoRad b' b₂)).min' (Finset.univ_nonempty.image _) ≤ isoRad b₁ b₂ := Finset.min'_le _ _ hm
+          have hle1 : (Finset.univ.image (fun b' => isoRad b' b₂)).min' (hneB2.image _) ≤ isoRad b₁ b₂ := Finset.min'_le _ _ hm
           cases b₂ with
           | inl q => exact ((min_le_left _ _).trans (min_le_right _ _)).trans hle1
           | inr jy => exact ((min_le_left _ _).trans (min_le_right _ _)).trans hle1
-        dsimp only [isoRad] at hle; rw [dif_pos hne] at hle
+        dsimp only [isoRad] at hle; rw [dite_eq_left hne] at hle
         linarith [(hb_iso b₁ b₂ hne).choose_spec.1]
       exact (hb_iso b₁ b₂ hne).choose_spec.2 u₁ (Metric.closedBall_subset_ball h1 hu₁)
         u₂ (Metric.closedBall_subset_ball h2 hu₂) hEq
@@ -548,7 +560,7 @@ lemma CleanWhitneyState.split_one_triple_point
   -- (b) `K_E_out j := extDom j \ ⋃ jy ∈ E_fin with jy.1 = j, ball jy.2 (r_u_use jy)`
   -- (c) `K_ann := {p | r_p / 2 ≤ ‖p - p₁‖ ∧ ‖p - p₁‖ ≤ r_p}` must stay away from ALL `wCore '' (parabLens2D \ ball p₁ r_p)` and ALL `extSurf j '' extDom j`!
   -- (d) `K_disj` and `Φ_col ∘ parabSheetF '' K_F`!
-  let K_W_out : Set (Euc 2) := parabLens2D \ (Metric.ball p₁ r_p ∪ ⋃ q : {q // q ∈ Q_fin}, Metric.ball q.1 (r_u_use (Sum.inl q)))
+  let K_W_out : Set (Euc 2) := parabLens2D \ (Metric.ball p₁ (3 / 2 * r_p) ∪ ⋃ q : {q // q ∈ Q_fin}, Metric.ball q.1 (r_u_use (Sum.inl q)))
   have hKWout_cpt : IsCompact K_W_out := isCompact_parabLens2D.diff
     (Metric.isOpen_ball.union (isOpen_iUnion fun _ => Metric.isOpen_ball))
   let K_E_out : Fin N_ext → Set (Euc 2) := fun j =>
@@ -593,7 +605,7 @@ lemma CleanWhitneyState.split_one_triple_point
     rw [dist_eq_norm]
     have hsq : ‖parabSheetF q - WithLp.toLp 2 ![(0 : ℝ), s_cl, s_cl ^ 2 - 1, 0]‖ ^ 2 =
         (q 0 - s_cl) ^ 2 + (q 0 ^ 2 - s_cl ^ 2) ^ 2 + q 1 ^ 2 := by
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]; simp [parabSheetF, Real.norm_eq_abs, sq_abs]; ring
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]; simp [parabSheetF, Real.norm_eq_abs, sq_abs]
     have hsum : |q 0 + s_cl| ≤ 3 := (abs_add_le (q 0) s_cl).trans (by linarith [hq.1, hscl_abs, S.rtop_lt])
     have hsqd : |q 0 ^ 2 - s_cl ^ 2| ≤ 3 * (r_top / 8) := by
       rw [show q 0 ^ 2 - s_cl ^ 2 = (q 0 + s_cl) * (q 0 - s_cl) by ring, abs_mul]
@@ -610,8 +622,8 @@ lemma CleanWhitneyState.split_one_triple_point
     have hcont : ContinuousOn (Φ_col ∘ parabSheetF) K_F := by
       refine (S.sm.continuousOn.comp parabSheetF_contDiff.continuous.continuousOn fun q hq => ?_).congr (fun q hq => hF_eq_Ψ q hq)
       have hbdry_sub : parabLensBdry4D ⊆ parabLens4D := fun x hx =>
-        ⟨hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.elim (fun h => h.symm.le) (fun h => by rw [h]; nlinarith [sq_abs (x 1), hx.2.2.1]),
-          hx.2.2.2.elim (fun h => by rw [h]; nlinarith [sq_abs (x 1), hx.2.2.1]) (fun h => h.le)⟩
+        ⟨hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.elim (fun h => h.symm.le) (fun h => by rw [h]; nlinarith [sq_abs (x 1), abs_nonneg (x 1), hx.2.2.1]),
+          hx.2.2.2.elim (fun h => by rw [h]; nlinarith [sq_abs (x 1), abs_nonneg (x 1), hx.2.2.1]) (fun h => h.le)⟩
       exact Metric.thickening_mono S.rtop_le _ (Metric.thickening_subset_of_subset r_top hbdry_sub
         (hF_in_th q hq))
     exact (hKF_cpt.image_of_continuousOn hcont).isClosed
@@ -635,11 +647,9 @@ lemma CleanWhitneyState.split_one_triple_point
     rintro (((hK | ⟨q, hqKF, hFeq⟩) | ⟨q, ⟨hqL, hqnot⟩, hWeq⟩) | hE)
     · exact S.disj_K p hp_L hK
     · exact S.F_disj_int p hp_int q hqKF.1 hqKF.2 hFeq.symm
-    · have hne_pq : p ≠ q := fun h => hqnot (Or.inl (by
-        rw [← h]; exact Metric.mem_ball.mpr (by rw [dist_eq_norm]; by_contra hge; push Not at hge
-          have hpeq : p = p₁ := by
-            by_contra hnp; exact hp_only_p1 hnp (Or.inl ⟨(p, q), ⟨hp_L, hqL, fun he => hqnot (Or.inl (by rw [← he]; exact Metric.mem_ball_self hrp_pos)), hWeq.symm⟩, rfl⟩)
-          rw [hpeq, sub_self, norm_zero] at hge; linarith)))
+    · have hne_pq : p ≠ q := fun h => by
+        subst h
+        exact hqnot (Or.inl (Metric.mem_ball.mpr (by rw [dist_eq_norm]; linarith [hpn_le, hrp_pos])))
       have hp_eq_p1 : p = p₁ := by
         by_contra hnp
         exact hp_only_p1 hnp (Or.inl ⟨(p, q), ⟨hp_L, hqL, hne_pq, hWeq.symm⟩, rfl⟩)
@@ -659,9 +669,9 @@ lemma CleanWhitneyState.split_one_triple_point
     ((isClosed_le continuous_const (continuous_id.sub continuous_const).norm).inter
       (isClosed_le (continuous_id.sub continuous_const).norm continuous_const))
     (fun p hp => by rw [Metric.mem_closedBall, dist_eq_norm]; exact hp.2)
-  let K_avoid_ann : Set M := (wCore '' (parabLens2D \ Metric.ball p₁ r_p)) ∪ ⋃ j : Fin N_ext, extSurf j '' extDom j
+  let K_avoid_ann : Set M := (wCore '' (parabLens2D \ Metric.ball p₁ (3 / 2 * r_p))) ∪ ⋃ j : Fin N_ext, extSurf j '' extDom j
   have hKavoid_ann_cl : IsClosed K_avoid_ann :=
-    ((isCompact_parabLens2D.diff Metric.isOpen_ball).image_of_continuousOn (hwCore_cont.mono Set.diff_subset)).isClosed.union
+    ((isCompact_parabLens2D.diff Metric.isOpen_ball).image_of_continuousOn (hwCore_cont.mono Set.sdiff_subset)).isClosed.union
       (isClosed_iUnion_of_finite fun j => ((hext_cpt j).image_of_continuousOn (hext_sm j).continuous.continuousOn).isClosed)
   have hKann_avoid : ∀ p ∈ K_ann, wCore p ∉ K_avoid_ann := by
     intro p hp
@@ -674,8 +684,7 @@ lemma CleanWhitneyState.split_one_triple_point
     rintro (⟨q, ⟨hqL, hqout⟩, hWeq⟩ | hE)
     · have hne : p ≠ q := fun h => by
         subst h
-        have hqge : r_p ≤ ‖p - p₁‖ := by simpa [Metric.mem_ball, dist_eq_norm] using hqout
-        exact hp_not_spec (Or.inl ⟨(p, p), ⟨hp_L, hqL, absurd rfl, rfl⟩, rfl⟩)
+        exact hqout (Metric.mem_ball.mpr (by rw [dist_eq_norm]; linarith [hp.2, hrp_pos]))
       exact hp_not_spec (Or.inl ⟨(p, q), ⟨hp_L, hqL, hne, hWeq.symm⟩, rfl⟩)
     · rcases Set.mem_iUnion.mp hE with ⟨j, y, hyDom, hEeq⟩
       exact hp_not_spec (Or.inr (Set.mem_iUnion.mpr ⟨j, (p, y), ⟨hp_L, hyDom, hEeq.symm⟩, rfl⟩))
@@ -724,8 +733,10 @@ lemma CleanWhitneyState.split_one_triple_point
         (e_loc.continuousOn.continuousAt (e_loc.open_source.mem_nhds hsrc_b)).comp (hb_sm b).continuousAt
       have h2 : ContinuousAt (fun v : Euc 2 => e_loc (bMap b (u_inv_b b v))) 0 := h1.comp (by rw [huinv_0 b]; exact hcu)
       have h3 : Continuous (fun z : Euc4 => WithLp.toLp 2 ![z 1, z 2]) := by
-        refine ((EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)).continuous
-        fin_cases k; exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).contDiff; exact (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff
+        have hcd : ContDiff ℝ ∞ (fun z : Euc4 => WithLp.toLp 2 ![z 1, z 2]) := by
+          refine (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun k => ?_)
+          fin_cases k; exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).contDiff; exact (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff
+        exact hcd.continuous
       exact h3.continuousAt.comp h2
     have h0_p1 : WithLp.toLp 2 ![(e_loc (bMap b (u_inv_b b 0))) 1, (e_loc (bMap b (u_inv_b b 0))) 2] = p₁ := by
       rw [huinv_0 b, hb_eq b, heloc_apply z₁ (Metric.mem_ball_self hrloc_pos)]; ext k; fin_cases k <;> rfl
@@ -749,7 +760,7 @@ lemma CleanWhitneyState.split_one_triple_point
     (Finset.univ.image fun b => (hb_η b).choose).min' (hne.image _) else 1
   have hηB_pos : 0 < η_B := by
     dsimp [η_B]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨b, _, rfl⟩; exact (hb_η b).choose_spec.1
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨b, _, rfl⟩; exact (hb_η b).choose_spec.1
     · exact zero_lt_one
   let η₀ : ℝ := min (min (η_ball / 2) (η_ann / 2)) (min (η_B / 2) (min (r_loc / 4) (r_W / 4)))
   have hη₀_pos : 0 < η₀ := lt_min (lt_min (half_pos hηball_pos) (half_pos hηann_pos))
@@ -788,7 +799,7 @@ lemma CleanWhitneyState.split_one_triple_point
       by_contra hlt; push Not at hlt
       rcases Metric.mem_thickening_iff.mp hz with ⟨x, hx, hdzx⟩
       have hx_notint : WithLp.toLp 2 ![x 1, x 2] ∉ parabLensInt2D := by
-        intro hint; rcases hx.2.2.1 with hbot | htop
+        intro hint; rcases hx.2.2.2 with hbot | htop
         · exact (ne_of_lt hint.2.1) hbot.symm
         · exact (ne_of_lt hint.2.2) htop
       have hd2 : dist (WithLp.toLp 2 ![x 1, x 2]) (WithLp.toLp 2 ![z 1, z 2]) < d_cl := by
@@ -948,7 +959,7 @@ lemma CleanWhitneyState.split_one_triple_point
         exact Submodule.add_mem_sup ⟨a, rfl⟩ ⟨v, rfl⟩
       -- Transfer from `e_loc` back to `chartAt Euc4 (wNew (p_new b))`!
       let e0 := chartAt Euc4 (wNew (p_new b))
-      have he0_max := IsManifold.chart_mem_maximalAtlas (wNew (p_new b))
+      have he0_max := IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (wNew (p_new b))
       have hsrc0 := mem_chart_source Euc4 (wNew (p_new b))
       have hwn_at : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ wNew (p_new b) := by
         have h1 : ContDiff ℝ ∞ (fun p : Euc 2 => Φ_sh (WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0])) :=
@@ -1028,27 +1039,40 @@ lemma CleanWhitneyState.split_one_triple_point
   have hhit_in_ball_W : ∀ p ∈ Metric.ball p₁ r_p, ∀ q ∈ parabLens2D, q ≠ p → wNew p = wNew q →
       ∃ b : {q // q ∈ Q_fin}, p = p_new (Sum.inl b) ∧ q = u_new (Sum.inl b) := by
     intro p hp q hqL hne hEq
-    by_cases hq_in : q ∈ Metric.ball p₁ r_p
-    · -- Impossible: `Φ_sh ∘ emb` is injective on `ball p₁ r_p`, and `S.Ψ_W` is injective on `ball z₁ r_loc`!
+    by_cases hq_near : q ∈ Metric.ball p₁ (3 / 2 * r_p)
+    · -- Impossible: BOTH `Φ_sh (0, p, 0)` and `Φ_sh (0, q, 0)` lie in `ball z₁ r_loc` where `S.Ψ_W` is injective!
       exfalso
-      have h1 := hball_inj (hwNew_in_ball_z1 p (Metric.ball_subset_closedBall hp))
-        (hwNew_in_ball_z1 q (Metric.ball_subset_closedBall hq_in)) hEq
+      have hq_z1 : Φ_sh (WithLp.toLp 2 ![(0 : ℝ), q 0, q 1, 0]) ∈ Metric.ball z₁ r_loc := by
+        by_cases hq_in : q ∈ Metric.ball p₁ r_p
+        · exact hwNew_in_ball_z1 q (Metric.ball_subset_closedBall hq_in)
+        · have hge : r_p ≤ ‖q - p₁‖ := by simpa [Metric.mem_ball, dist_eq_norm] using hq_in
+          have hfix : Φ_sh (WithLp.toLp 2 ![(0 : ℝ), q 0, q 1, 0]) = WithLp.toLp 2 ![(0 : ℝ), q 0, q 1, 0] := by
+            ext k; fin_cases k <;> simp [Φ_sh, localNormalShift4D, localNormalBump2D_eq_zero hrp_pos hge]
+          rw [hfix, Metric.mem_ball, dist_eq_norm]
+          have hsq : ‖(WithLp.toLp 2 ![(0 : ℝ), q 0, q 1, 0] : Euc4) - z₁‖ ^ 2 = ‖q - p₁‖ ^ 2 := by
+            rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, Fin.sum_univ_two]
+            simp [z₁, Real.norm_eq_abs, sq_abs]
+          have hqn : ‖q - p₁‖ < 3 / 2 * r_p := by simpa [Metric.mem_ball, dist_eq_norm] using hq_near
+          have hrp_loc : r_p ≤ r_loc / 4 := (min_le_right _ _).trans (min_le_left _ _)
+          nlinarith [norm_nonneg ((WithLp.toLp 2 ![(0 : ℝ), q 0, q 1, 0] : Euc4) - z₁), norm_nonneg (q - p₁), hrloc_pos]
+      have h1 := hball_inj (hwNew_in_ball_z1 p (Metric.ball_subset_closedBall hp)) hq_z1 hEq
       have hpq : p = q := by
         ext k; fin_cases k
         · exact congrArg (fun w : Euc4 => w 1) h1
         · exact congrArg (fun w : Euc4 => w 2) h1
       exact hne hpq.symm
-    · rw [hwNew_eq_out q hq_in] at hEq
+    · have hq_in : q ∉ Metric.ball p₁ r_p := fun hb => hq_near (Metric.ball_subset_ball (by linarith [hrp_pos]) hb)
+      rw [hwNew_eq_out q hq_in] at hEq
       have hp_half : p ∈ Metric.ball p₁ (r_p / 2) := by
         by_contra hnot
         have hge : r_p / 2 ≤ ‖p - p₁‖ := by simpa [Metric.mem_ball, dist_eq_norm] using hnot
         have hle : ‖p - p₁‖ ≤ r_p := (by simpa [Metric.mem_ball, dist_eq_norm] using hp : ‖p - p₁‖ < r_p).le
-        exact hwNew_ann_avoid p ⟨hge, hle⟩ (Or.inl ⟨q, ⟨hqL, hq_in⟩, hEq.symm⟩)
+        exact hwNew_ann_avoid p ⟨hge, hle⟩ (Or.inl ⟨q, ⟨hqL, hq_near⟩, hEq.symm⟩)
       have hq_not_out : q ∉ K_W_out := fun hqO =>
         hwNew_in_ball_avoid p (Metric.ball_subset_closedBall hp) (Or.inl (Or.inr ⟨q, hqO, hEq.symm⟩))
       have hq_in_u : ∃ b : {q // q ∈ Q_fin}, q ∈ Metric.ball b.1 (r_u_use (Sum.inl b)) := by
         by_contra hall; push Not at hall
-        exact hq_not_out ⟨hqL, by rintro (h | h); exact hq_in h; rcases Set.mem_iUnion.mp h with ⟨b, hb⟩; exact hall b hb⟩
+        exact hq_not_out ⟨hqL, by rintro (h | h); exact hq_near h; rcases Set.mem_iUnion.mp h with ⟨b, hb⟩; exact hall b hb⟩
       rcases hq_in_u with ⟨b, hqb⟩
       have hple : ‖p - p₁‖ ≤ r_p / 2 := (by simpa [Metric.mem_ball, dist_eq_norm] using hp_half : ‖p - p₁‖ < r_p / 2).le
       have he_eq : e_loc (wCore q) = WithLp.toLp 2 ![η₀, p 0, p 1, (0 : ℝ)] := by
@@ -1115,7 +1139,7 @@ lemma CleanWhitneyState.split_one_triple_point
       Function.Bijective (fderiv ℝ (chartAt Euc4 (Ψ_new z) ∘ Ψ_new) z) := fun z hz => by
     have hd1 : DifferentiableAt ℝ (chartAt Euc4 (S.Ψ_W (Φ_sh z)) ∘ S.Ψ_W) (Φ_sh z) := by
       have hc : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (S.Ψ_W (Φ_sh z))) (S.Ψ_W (Φ_sh z)) :=
-        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _) (mem_chart_source Euc4 _)
+        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) _) (mem_chart_source Euc4 _)
       exact (contMDiffAt_iff_contDiffAt.mp (hc.comp _ (S.sm.contMDiffAt (Metric.isOpen_thickening.mem_nhds (hΦsh_maps z hz))))).differentiableAt (by simp)
     have hd2 : DifferentiableAt ℝ Φ_sh z := (localNormalShift4D_contDiff p₁ r_p η₀).differentiable (by simp) z
     rw [(hd1.hasFDerivAt.comp z hd2.hasFDerivAt).fderiv]
@@ -1144,14 +1168,34 @@ lemma CleanWhitneyState.split_one_triple_point
         rw [hEq.symm, (hev.fun_comp (chartAt Euc4 (wNew (p_new (Sum.inl b))))).fderiv_eq, sup_comm]
         exact htr
       · -- Neither `p` nor `q` in `ball p₁ r_p` (and cannot lie on `‖· - p₁‖ = r_p` since `K_ann` avoids `wCore '' (parabLens2D \ ball p₁ r_p)`)!
+        have hnear_inj : ∀ a b : Euc 2, a ∈ Metric.ball p₁ (3 / 2 * r_p) → b ∈ Metric.ball p₁ (3 / 2 * r_p) →
+            wCore a = wCore b → a = b := fun a b ha hb hWab => by
+          have hin : ∀ x ∈ Metric.ball p₁ (3 / 2 * r_p), (WithLp.toLp 2 ![(0 : ℝ), x 0, x 1, 0] : Euc4) ∈ Metric.ball z₁ r_loc := fun x hx => by
+            rw [Metric.mem_ball, dist_eq_norm]
+            have hsq : ‖(WithLp.toLp 2 ![(0 : ℝ), x 0, x 1, 0] : Euc4) - z₁‖ ^ 2 = ‖x - p₁‖ ^ 2 := by
+              rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, Fin.sum_univ_two]
+              simp [z₁, Real.norm_eq_abs, sq_abs]
+            have hxn : ‖x - p₁‖ < 3 / 2 * r_p := by simpa [Metric.mem_ball, dist_eq_norm] using hx
+            have hrp_loc : r_p ≤ r_loc / 4 := (min_le_right _ _).trans (min_le_left _ _)
+            nlinarith [norm_nonneg ((WithLp.toLp 2 ![(0 : ℝ), x 0, x 1, 0] : Euc4) - z₁), norm_nonneg (x - p₁), hrloc_pos]
+          have h1 := hball_inj (hin a ha) (hin b hb) hWab
+          ext k; fin_cases k
+          · exact congrArg (fun w : Euc4 => w 1) h1
+          · exact congrArg (fun w : Euc4 => w 2) h1
         have hp_notcl : p ∉ Metric.closedBall p₁ r_p := fun hcl => by
           have hge : r_p ≤ ‖p - p₁‖ := by simpa [Metric.mem_ball, dist_eq_norm] using hp
           have hle : ‖p - p₁‖ ≤ r_p := by simpa [Metric.mem_closedBall, dist_eq_norm] using hcl
-          exact hKann_avoid p ⟨by linarith [hrp_pos], hle⟩ (Or.inl ⟨q, ⟨hqL, hq⟩, by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]⟩)
+          by_cases hqn : q ∈ Metric.ball p₁ (3 / 2 * r_p)
+          · exact hne (hnear_inj p q (Metric.closedBall_subset_ball (by linarith [hrp_pos]) hcl) hqn
+              (by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]))
+          · exact hKann_avoid p ⟨by linarith [hrp_pos], hle⟩ (Or.inl ⟨q, ⟨hqL, hqn⟩, by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]⟩)
         have hq_notcl : q ∉ Metric.closedBall p₁ r_p := fun hcl => by
           have hge : r_p ≤ ‖q - p₁‖ := by simpa [Metric.mem_ball, dist_eq_norm] using hq
           have hle : ‖q - p₁‖ ≤ r_p := by simpa [Metric.mem_closedBall, dist_eq_norm] using hcl
-          exact hKann_avoid q ⟨by linarith [hrp_pos], hle⟩ (Or.inl ⟨p, ⟨hpL, hp⟩, by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]⟩)
+          by_cases hpn : p ∈ Metric.ball p₁ (3 / 2 * r_p)
+          · exact hne (hnear_inj p q hpn (Metric.closedBall_subset_ball (by linarith [hrp_pos]) hcl)
+              (by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]))
+          · exact hKann_avoid q ⟨by linarith [hrp_pos], hle⟩ (Or.inl ⟨p, ⟨hpL, hpn⟩, by rw [← hwNew_eq_out p hp, ← hwNew_eq_out q hq, hEq]⟩)
         have hEq0 : wCore p = wCore q := by rwa [hwNew_eq_out p hp, hwNew_eq_out q hq] at hEq
         have htr0 := S.self_tr p hpL q hqL hne hEq0
         change LinearMap.range (fderiv ℝ (chartAt Euc4 (wNew p) ∘ wNew) p).toLinearMap ⊔
@@ -1250,21 +1294,25 @@ lemma CleanWhitneyState.split_one_triple_point
   -- Key punchline: `S'.tripleSet ⊆ S.tripleSet \ {p₁}`, hence `S'.tripleSet.ncard < S.tripleSet.ncard`!
   have hsub_tr : S'.tripleSet ⊆ S.tripleSet \ {p₁} := by
     intro p hp
+    have hball_no_two_W : ∀ a ∈ Metric.ball p₁ r_p, ∀ c₁ ∈ parabLens2D, ∀ c₂ ∈ parabLens2D,
+        a ≠ c₁ → a ≠ c₂ → c₁ ≠ c₂ → wNew a = wNew c₁ → wNew a = wNew c₂ → False := by
+      intro a ha c₁ hc₁L c₂ hc₂L hac1 hac2 hc12 hA1 hA2
+      obtain ⟨b₁, _, rfl⟩ := hhit_in_ball_W a ha c₁ hc₁L hac1.symm hA1
+      obtain ⟨b₂, _, rfl⟩ := hhit_in_ball_W a ha c₂ hc₂L hac2.symm hA2
+      have hb_same : (Sum.inl b₁ : BType) = Sum.inl b₂ := by
+        by_contra hnb
+        have h1 : bMap (Sum.inl b₁) (u_new (Sum.inl b₁)) = bMap (Sum.inl b₂) (u_new (Sum.inl b₂)) := by
+          change wCore (u_new (Sum.inl b₁)) = wCore (u_new (Sum.inl b₂))
+          rw [← hwNew_eq_out _ fun h => hu_new_not_cl b₁ (Metric.ball_subset_closedBall h),
+              ← hwNew_eq_out _ fun h => hu_new_not_cl b₂ (Metric.ball_subset_closedBall h)]
+          exact hA1.symm.trans hA2
+        exact hb_new_disj _ _ hnb h1
+      rcases Sum.inl.inj hb_same with rfl; exact hc12 rfl
     -- First show `p ∉ Metric.ball p₁ r_p` (every hit inside `ball p₁ r_p` has multiplicity EXACTLY 2 by `hb_new_disj`!)
     have hp_notball : p ∉ Metric.ball p₁ r_p := by
       intro hpb
       rcases hp.2 with ⟨q₁, hq₁L, q₂, hq₂L, hne1, hne2, hne12, hEq1, hEq2⟩ | ⟨q, hqL, hne, hEq1, j, y, hyDom, hEq2⟩
-      · obtain ⟨b₁, _, rfl⟩ := hhit_in_ball_W p hpb q₁ hq₁L hne1.symm hEq1
-        obtain ⟨b₂, _, rfl⟩ := hhit_in_ball_W p hpb q₂ hq₂L hne2.symm hEq2
-        have hb_same : (Sum.inl b₁ : BType) = Sum.inl b₂ := by
-          by_contra hnb
-          have h1 : bMap (Sum.inl b₁) (u_new (Sum.inl b₁)) = bMap (Sum.inl b₂) (u_new (Sum.inl b₂)) := by
-            change wCore (u_new (Sum.inl b₁)) = wCore (u_new (Sum.inl b₂))
-            rw [← hwNew_eq_out _ fun h => hu_new_not_cl b₁ (Metric.ball_subset_closedBall h),
-                ← hwNew_eq_out _ fun h => hu_new_not_cl b₂ (Metric.ball_subset_closedBall h)]
-            exact hEq1.symm.trans hEq2
-          exact hb_new_disj _ _ hnb h1
-        rcases Sum.inl.inj hb_same with rfl; exact hne12 rfl
+      · exact hball_no_two_W p hpb q₁ hq₁L q₂ hq₂L hne1 hne2 hne12 hEq1 hEq2
       · obtain ⟨b₁, _, rfl⟩ := hhit_in_ball_W p hpb q hqL hne.symm hEq1
         obtain ⟨b₂, rfl, _, rfl⟩ := hhit_in_ball_E p hpb j y hyDom hEq2
         have h1 : bMap (Sum.inl b₁) (u_new (Sum.inl b₁)) = bMap (Sum.inr b₂) (u_new (Sum.inr b₂)) := by
@@ -1278,25 +1326,10 @@ lemma CleanWhitneyState.split_one_triple_point
     have hno_hit_ball : ∀ q ∈ parabLens2D, q ≠ p → wNew p = wNew q → q ∉ Metric.ball p₁ r_p := by
       intro q hqL hne hEq hqb
       rcases hp.2 with ⟨q₁, hq₁L, q₂, hq₂L, hne1, hne2, hne12, hE1, hE2⟩ | ⟨q', hq'L, hne', hE1, j, y, hyDom, hE2⟩
-      · have hq_mem : q ∈ S'.tripleSet := by
-          refine ⟨hqL, Or.inl ?_⟩
-          by_cases hqq1 : q = q₁
-          · subst hqq1; exact ⟨p, hp.1, q₂, hq₂L, hne, hne12, hne2.symm, hEq.symm, hEq.symm.trans hE2⟩
-          · exact ⟨p, hp.1, q₁, hq₁L, hne, hqq1, hne1.symm, hEq.symm, hEq.symm.trans hE1⟩
-        -- Apply the same `hp_notball` contradiction to `q`!
-        rcases hq_mem.2 with ⟨a₁, ha₁L, a₂, ha₂L, ha1, ha2, ha12, hA1, hA2⟩ | _
-        · obtain ⟨b₁, _, rfl⟩ := hhit_in_ball_W q hqb a₁ ha₁L ha1.symm hA1
-          obtain ⟨b₂, _, rfl⟩ := hhit_in_ball_W q hqb a₂ ha₂L ha2.symm hA2
-          have hb_same : (Sum.inl b₁ : BType) = Sum.inl b₂ := by
-            by_contra hnb
-            have h1 : bMap (Sum.inl b₁) (u_new (Sum.inl b₁)) = bMap (Sum.inl b₂) (u_new (Sum.inl b₂)) := by
-              change wCore (u_new (Sum.inl b₁)) = wCore (u_new (Sum.inl b₂))
-              rw [← hwNew_eq_out _ fun h => hu_new_not_cl b₁ (Metric.ball_subset_closedBall h),
-                  ← hwNew_eq_out _ fun h => hu_new_not_cl b₂ (Metric.ball_subset_closedBall h)]
-              exact hA1.symm.trans hA2
-            exact hb_new_disj _ _ hnb h1
-          rcases Sum.inl.inj hb_same with rfl; exact ha12 rfl
-        · exact False.elim (by trivial)
+      · by_cases hqq1 : q = q₁
+        · subst hqq1
+          exact hball_no_two_W q hqb p hp.1 q₂ hq₂L hne hne12 hne2.symm hEq.symm (hEq.symm.trans hE2)
+        · exact hball_no_two_W q hqb p hp.1 q₁ hq₁L hne hqq1 hne1.symm hEq.symm (hEq.symm.trans hE1)
       · obtain ⟨b₁, _, rfl⟩ := hhit_in_ball_W q hqb p hp.1 hne hEq.symm
         obtain ⟨b₂, rfl, _, rfl⟩ := hhit_in_ball_E q hqb j y hyDom (hEq.symm.trans hE2)
         have h1 : bMap (Sum.inl b₁) (u_new (Sum.inl b₁)) = bMap (Sum.inr b₂) (u_new (Sum.inr b₂)) := by
@@ -1394,8 +1427,7 @@ lemma whitneyMovedCoreVar_mem_ball_implies_strip
     rw [hht] at h2
     have hp1_lt1 : |p 1| < 1 := by
       have htri : |p 1| ≤ |p₀ 0| + |p 1 - p₀ 0| := by
-        have : p 1 = p₀ 0 + (p 1 - p₀ 0) := by ring
-        rw [this]; exact abs_add_le _ _
+        simpa only [add_sub_cancel] using abs_add_le (p₀ 0) (p 1 - p₀ 0)
       linarith [hp₀.1]
     have hsum_lt2 : |p 1 + p₀ 0| < 2 := (abs_add_le (p 1) (p₀ 0)).trans_lt (by linarith [hp₀.1])
     have hsq_diff : |p 1 ^ 2 - p₀ 0 ^ 2| < 2 * r_loc := by
@@ -1403,7 +1435,7 @@ lemma whitneyMovedCoreVar_mem_ball_implies_strip
       calc |p 1 + p₀ 0| * |p 1 - p₀ 0| ≤ 2 * |p 1 - p₀ 0| := mul_le_mul_of_nonneg_right hsum_lt2.le (abs_nonneg _)
         _ < 2 * r_loc := by linarith
     have hgap : 1 - p₀ 0 ^ 2 - p₀ 1 = ((1 - p 1 ^ 2) - p₀ 1) + (p 1 ^ 2 - p₀ 0 ^ 2) := by ring
-    linarith [(abs_lt.mp h2).2, (abs_lt.mp hsq_diff).2, hgap]
+    linarith [(abs_lt.mp h2).2, (abs_lt.mp hsq_diff).2, hgap, hr_y, h1, abs_nonneg (p 1 - p₀ 0)]
   push Not at hnot_out
   exact ⟨hnot_out.1, hnot_out.2, h1⟩
 
@@ -1433,11 +1465,11 @@ private lemma manifoldTransverseSign4D_eq_pm_one_of_ne_zero
   have hts := transverseSign_eq_one_or_neg_one_of_isTransverseAt (show 2 + 2 = 4 by norm_num)
     (congrArg (chartAt Euc4 (α x)) hEq) (fun _ => htr hEq)
   have hcs := orient.chartSign_eq_pm_one (chartAt Euc4 (α x))
-    (IsManifold.chart_mem_maximalAtlas (α x)) (α x) (mem_chart_source Euc4 (α x))
+    (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (α x)) (α x) (mem_chart_source Euc4 (α x))
   unfold manifoldTransverseSign4D
   rcases hcs with h1 | h1 <;> rcases hts with h2 | h2 <;> simp [h1, h2]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 4000000 in
 /-- **Master Two-Scale Immersed Whitney Move on a Framed Patch (`whitney_move_twoScale_core_4d`)**:
 Takes ANY `CleanWhitneyState` `S0` (with framing twist `m`), eliminates triple points, separates
 `s`-coordinates, chooses two-scale widths `ε_inner ≪ ε_outer` and zero-blending shear move
@@ -1613,7 +1645,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
   let wCore : Euc 2 → M := fun p => Ψ_W (WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0])
   have hwCore_eq : ∀ p : Euc 2, wCore p = wCore1 (Φ_sh2.symm p) := fun p => by
     change S1.Ψ_W (Φ_sh.symm (WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0])) = _
-    rw [hΦsh_inv_emb p]; rfl
+    rw [hΦsh_inv_emb p]
   let a_dp : Fin m_dp → Euc 2 := fun r => Φ_sh2 (a_orig r)
   let b_dp : Fin m_dp → Euc 2 := fun r => Φ_sh2 (b_orig r)
   let p_ext : Fin m_ext → Euc 2 := fun k => Φ_sh2 (p_orig k)
@@ -1631,16 +1663,17 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       have ha := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L u) h1
       have hb := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L v) h1
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb
-      rw [← ha, ← hb, hEq]
+      rw [ha, hb, hEq]
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
   have hΨW_bij : ∀ z ∈ Metric.thickening r_W2 parabLens4D,
       Function.Bijective (fderiv ℝ (chartAt Euc4 (Ψ_W z) ∘ Ψ_W) z) := fun z hz => by
     have hd1 : DifferentiableAt ℝ (chartAt Euc4 (S1.Ψ_W (Φ_sh.symm z)) ∘ S1.Ψ_W) (Φ_sh.symm z) := by
       have hc : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (S1.Ψ_W (Φ_sh.symm z))) (S1.Ψ_W (Φ_sh.symm z)) :=
-        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _) (mem_chart_source Euc4 _)
+        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) _) (mem_chart_source Euc4 _)
       exact (contMDiffAt_iff_contDiffAt.mp (hc.comp _ (S1.sm.contMDiffAt
         (Metric.isOpen_thickening.mem_nhds (hΦsh_th_sub ⟨z, hz, rfl⟩))))).differentiableAt (by simp)
     have hd2 : DifferentiableAt ℝ Φ_sh.symm z := hΦsh_inv_cd.differentiable (by simp) z
+    change Function.Bijective (fderiv ℝ ((chartAt Euc4 (S1.Ψ_W (Φ_sh.symm z)) ∘ S1.Ψ_W) ∘ Φ_sh.symm) z)
     rw [(hd1.hasFDerivAt.comp z hd2.hasFDerivAt).fderiv]
     exact (S1.bij (Φ_sh.symm z) (hΦsh_th_sub ⟨z, hz, rfl⟩)).comp (hΦsh_inv_bij z)
   have hΨW_eq_top : ∀ z ∈ Metric.thickening r_top2 parabLensBdry4D, Ψ_W z = Φ_col (topTwistDiffeo m z) := fun z hz => by
@@ -1656,7 +1689,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       have ha := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L u) h1
       have hb := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L v) h1
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb
-      rw [← ha, ← hb, hEq]
+      rw [ha, hb, hEq]
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
   have hwCore_tr_ext : ∀ k : Fin m_ext, IsManifoldTransverseAt 4 wCore (extSurf (j_ext k)) (p_ext k) (y_ext k) := fun k hEq => by
     have hEq1 : wCore1 (p_orig k) = extSurf (j_ext k) (y_ext k) := (hext_mem k).2.2
@@ -1665,7 +1698,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       funext p; dsimp only [Function.comp_def]; rw [hwCore_eq p, hwCore_eq (p_ext k), Φ_sh2.symm_apply_apply]
     have hd1 : DifferentiableAt ℝ (chartAt Euc4 (wCore1 (p_orig k)) ∘ wCore1) (p_orig k) := by
       have hc : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (wCore1 (p_orig k))) (wCore1 (p_orig k)) :=
-        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _) (mem_chart_source Euc4 _)
+        contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) _) (mem_chart_source Euc4 _)
       have hcore_in : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (fun p : Euc 2 => WithLp.toLp 2 ![(0 : ℝ), p 0, p 1, 0]) := by
         refine ((EuclideanSpace.equiv (Fin 4) ℝ).symm.contDiff.comp (contDiff_pi.mpr fun i => ?_)).contMDiff
         fin_cases i; exact contDiff_const; exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
@@ -1705,7 +1738,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
           LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore1 (b_orig r)) ∘ wCore1) p_o).toLinearMap := fun p_o hpL hpoEq => by
       have hd1 : DifferentiableAt ℝ (chartAt Euc4 (wCore1 (b_orig r)) ∘ wCore1) p_o := by
         have hc : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (wCore1 (b_orig r))) (wCore1 p_o) := by
-          rw [hpoEq]; exact contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _) (mem_chart_source Euc4 _)
+          rw [hpoEq]; exact contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) _) (mem_chart_source Euc4 _)
         have hsm1 := (S1.sm.contMDiffAt (Metric.isOpen_thickening.mem_nhds
           (Metric.self_subset_thickening S1.rW_pos parabLens4D ⟨rfl, rfl, hpL.1, hpL.2.1, hpL.2.2⟩))).comp _ hcore_in.contMDiffAt
         exact (contMDiffAt_iff_contDiffAt.mp (hc.comp _ hsm1)).differentiableAt (by simp)
@@ -1730,9 +1763,9 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     have hmem : ∀ x ∈ S_all, Φ_sh2.symm x ∈ P_bad := fun x hx => by
       simp only [S_all, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and] at hx
       rcases hx with (⟨r, rfl⟩ | ⟨r, rfl⟩) | ⟨k, rfl⟩
-      · exact Or.inl (Or.inl ⟨r, Φ_sh2.symm_apply_apply _⟩)
-      · exact Or.inl (Or.inr ⟨r, Φ_sh2.symm_apply_apply _⟩)
-      · exact Or.inr ⟨k, Φ_sh2.symm_apply_apply _⟩
+      · exact Or.inl (Or.inl ⟨r, (Φ_sh2.symm_apply_apply _).symm⟩)
+      · exact Or.inl (Or.inr ⟨r, (Φ_sh2.symm_apply_apply _).symm⟩)
+      · exact Or.inr ⟨k, (Φ_sh2.symm_apply_apply _).symm⟩
     have h1 := hsep_s (Φ_sh2.symm p) (hmem p hp) (Φ_sh2.symm q) (hmem q hq)
       (fun h => hne (Φ_sh2.symm.injective h))
     simpa [Φ_sh2.apply_symm_apply] using h1
@@ -1746,7 +1779,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
   let d_s_min : ℝ := if hne : pairs_s.Nonempty then (pairs_s.image fun pq => |pq.1 0 - pq.2 0|).min' (hne.image _) else 1
   have hds_min_pos : 0 < d_s_min := by
     dsimp [d_s_min]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨pq, hpq, rfl⟩
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨pq, hpq, rfl⟩
       rcases Finset.mem_filter.mp hpq with ⟨hpr, hne_pq⟩
       rcases Finset.mem_product.mp hpr with ⟨hp1, hp2⟩
       exact abs_pos.mpr (sub_ne_zero.mpr (hSall_s_inj pq.1 hp1 pq.2 hp2 hne_pq))
@@ -1755,7 +1788,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     (S_all.image fun p => min ((1 - |p 0|) / 4) (min ((1 - p 0 ^ 2 - p 1) / 4) ((p 1 - (p 0 ^ 2 - 1)) / 4))).min' (hne.image _) else 1
   have hdy_min_pos : 0 < d_y_min := by
     dsimp [d_y_min]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨p, hp, rfl⟩
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨p, hp, rfl⟩
       have hint := hSall_int p hp
       exact lt_min (by linarith [hint.1]) (lt_min (by linarith [hint.2.2]) (by linarith [hint.2.1]))
     · exact zero_lt_one
@@ -1767,7 +1800,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
   let d_y_ext : ℝ := if hne : pairs_y.Nonempty then (pairs_y.image fun kk => ‖y_ext kk.1 - y_ext kk.2‖).min' (hne.image _) else 1
   have hdyext_pos : 0 < d_y_ext := by
     dsimp [d_y_ext]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨kk, hkk, rfl⟩
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨kk, hkk, rfl⟩
       rcases Finset.mem_filter.mp hkk with ⟨_, hne_k, hj_eq⟩
       refine norm_sub_pos_iff.mpr fun hy_eq => hne_k ?_
       have hp_eq : p_orig kk.1 = p_orig kk.2 := by
@@ -1812,7 +1845,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     obtain ⟨rl, ry, δs, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ :=
       whitneyMove_local_pair_of_transverse_graph orient hrW2_pos hΨW_sm hΨW_bij (hp_int k) (hext_sm (j_ext k))
         (by change wCore (p_ext k) = _; rw [hwCore_eq, Φ_sh2.symm_apply_apply]; exact (hext_mem k).2.2)
-        (hwCore_tr_ext k) hrloc0_pos (lt_min (by positivity) hryi_pos)
+        (hwCore_tr_ext k) hrloc0_pos (lt_min (show (0 : ℝ) < d_y_ext / 4 by positivity) hryi_pos)
     exact ⟨rl, ry, δs, h1, h2, h3, h4.trans (min_le_left _ _), h5, h6,
       (Metric.ball_subset_ball (h4.trans (min_le_right _ _))).trans (hryi_sub.trans interior_subset),
       h7, h8, h9, h10⟩
@@ -1831,14 +1864,13 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     set q := a_dp r + smoothClamp2DR (d_y_min / 4) (p - a_dp r)
     have hq_dist : ‖q - a_dp r‖ < d_y_min / 2 := by simpa [q] using hlt
     have h0 : |q 0 - (a_dp r) 0| < d_y_min / 2 :=
-      (by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (q - a_dp r) (0 : Fin 2)).trans_lt hq_dist
+      ((Real.norm_eq_abs _).symm.trans_le (PiLp.norm_apply_le (q - a_dp r) (0 : Fin 2))).trans_lt hq_dist
     have h1 : |q 1 - (a_dp r) 1| < d_y_min / 2 :=
-      (by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (q - a_dp r) (1 : Fin 2)).trans_lt hq_dist
+      ((Real.norm_eq_abs _).symm.trans_le (PiLp.norm_apply_le (q - a_dp r) (1 : Fin 2))).trans_lt hq_dist
     have ha_lt1 : |(a_dp r) 0| < 1 := (ha_int r).1
     have hq0_lt1 : |q 0| < 1 := by
       have htri : |q 0| ≤ |(a_dp r) 0| + |q 0 - (a_dp r) 0| := by
-        have : q 0 = (a_dp r) 0 + (q 0 - (a_dp r) 0) := by ring
-        rw [this]; exact abs_add_le _ _
+        simpa only [add_sub_cancel] using abs_add_le ((a_dp r) 0) (q 0 - (a_dp r) 0)
       have : d_y_min ≤ (1 - |(a_dp r) 0|) / 4 := hdy_le.trans (min_le_left _ _)
       linarith
     have hsq_diff : |q 0 ^ 2 - (a_dp r) 0 ^ 2| < d_y_min := by
@@ -1850,7 +1882,8 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       hdy_le.trans ((min_le_right _ _).trans (min_le_left _ _))
     have hdy_lo : d_y_min ≤ ((a_dp r) 1 - ((a_dp r) 0 ^ 2 - 1)) / 4 :=
       hdy_le.trans ((min_le_right _ _).trans (min_le_right _ _))
-    exact ⟨hq0_lt1, by linarith [(abs_lt.mp h1).1, (abs_lt.mp hsq_diff).2], by linarith [(abs_lt.mp h1).2, (abs_lt.mp hsq_diff).1]⟩
+    exact ⟨hq0_lt1, by linarith [(abs_lt.mp h1).1, (abs_lt.mp hsq_diff).2, hdy_lo, hdy_min_pos],
+      by linarith [(abs_lt.mp h1).2, (abs_lt.mp hsq_diff).1, hdy_hi, hdy_min_pos]⟩
   have hwa_sm : ∀ r : Fin m_dp, ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (wCore_at_a r) := fun r => by
     have h1 : ContDiff ℝ ∞ (fun p : Euc 2 => WithLp.toLp 2 ![(0 : ℝ),
         (a_dp r + smoothClamp2DR (d_y_min / 4) (p - a_dp r)) 0,
@@ -1915,7 +1948,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       intro _
       have hev : wCore_at_a r =ᶠ[𝓝 (a_dp r)] wCore :=
         Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (by positivity : (0 : ℝ) < d_y_min / 4)))
-          fun p hp => hwa_eq_near r p (by simpa [Metric.mem_ball, dist_eq_norm] using hp).le
+          fun p hp => hwa_eq_near r p (le_of_lt (by simpa [Metric.mem_ball, dist_eq_norm] using hp))
       have htr0 := hwCore_tr_dp r (by rw [← hwa_eq_near r (a_dp r) (by simp; positivity)]; exact hEq_ba)
       change LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (b_dp r)) ∘ wCore) (b_dp r)).toLinearMap ⊔
         LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (b_dp r)) ∘ wCore_at_a r) (a_dp r)).toLinearMap = ⊤
@@ -1929,8 +1962,9 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
   obtain ⟨ρ_env, hρenv_pos, hρenv_le, hρenv_disjK, hρenv_F, hρenv_ext, hρenv_dp⟩ :=
     exists_env_thickening_for_whitney_move hρc0 hρc1 hrW2_pos hrtop2_pos hrtop2_leW hrtop2_lt_ρ
       hΦ_inj hΨW_sm hΨW_bij hΨW_eq_top hKdisj_cl
-      (fun p hpL => by rw [hwCore_eq p]; exact S1.disj_K _ ((hΦsh2_lens _).mp (by simpa [Φ_sh2.apply_symm_apply] using hpL)))
+      (fun p hpL => by change wCore p ∉ K_disj; rw [hwCore_eq p]; exact S1.disj_K _ ((hΦsh2_lens _).mp (by simpa [Φ_sh2.apply_symm_apply] using hpL)))
       (fun p hpInt q hq0 hq1 => by
+        change wCore p ≠ Φ_col (parabSheetF q)
         rw [hwCore_eq p]
         exact S1.F_disj_int _ ((hΦsh2_int _).mp (by simpa [Φ_sh2.apply_symm_apply] using hpInt)) q
           (by linarith [hrtop2_le1]) (by linarith [hrtop2_le1]))
@@ -1939,7 +1973,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
         have hp1L : Φ_sh2.symm p ∈ parabLens2D := (hΦsh2_lens _).mp (by simpa [Φ_sh2.apply_symm_apply] using hpL)
         have hmem : (j, Φ_sh2.symm p, y) ∈ E_all := ⟨hp1L, hyDom, by rwa [← hwCore_eq p]⟩
         obtain ⟨k, hk⟩ := List.mem_iff_get.mp (Finset.mem_toList.mpr (hEall_fin.mem_toFinset.mpr hmem))
-        refine ⟨k, congrArg Prod.fst hk, ?_, congrArg (fun x => x.2.2) hk⟩
+        refine ⟨k, congrArg Prod.fst hk, ?_, (congrArg (fun x => x.2.2) hk).symm⟩
         dsimp only [p_ext, p_orig]; rw [hk]; exact (Φ_sh2.apply_symm_apply p).symm)
       (fun r => half_pos (hray_pos r)) (fun r => half_pos (hδsb_pos r))
       (fun p hpL q hqL hne hEq => by
@@ -1948,9 +1982,10 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
         have hne1 : Φ_sh2.symm p ≠ Φ_sh2.symm q := fun h => hne (Φ_sh2.symm.injective h)
         have hEq1 : wCore1 (Φ_sh2.symm p) = wCore1 (Φ_sh2.symm q) := by rwa [← hwCore_eq p, ← hwCore_eq q]
         by_cases hlt : (Φ_sh2.symm p) 0 < (Φ_sh2.symm q) 0 ∨ ((Φ_sh2.symm p) 0 = (Φ_sh2.symm q) 0 ∧ (Φ_sh2.symm p) 1 < (Φ_sh2.symm q) 1)
-        · obtain ⟨r, hr⟩ := List.mem_iff_get.mp (Finset.mem_toList.mpr (hDord_fin.mem_toFinset.mpr ⟨hp1, hq1, hlt, hEq1⟩))
-          left; exact ⟨by dsimp [a_dp, a_orig]; rw [hr, Φ_sh2.apply_symm_apply],
-            by dsimp [b_dp, b_orig]; rw [hr, Φ_sh2.apply_symm_apply]⟩
+        · have hmemD : (Φ_sh2.symm p, Φ_sh2.symm q) ∈ D_ord := ⟨hp1, hq1, hlt, hEq1⟩
+          obtain ⟨r, hr⟩ := List.mem_iff_get.mp (Finset.mem_toList.mpr (hDord_fin.mem_toFinset.mpr hmemD))
+          refine ⟨r, Or.inl ⟨by dsimp [a_dp, a_orig]; rw [hr, Φ_sh2.apply_symm_apply],
+            by dsimp [b_dp, b_orig]; rw [hr, Φ_sh2.apply_symm_apply]⟩⟩
         · have hgt : (Φ_sh2.symm q) 0 < (Φ_sh2.symm p) 0 ∨ ((Φ_sh2.symm q) 0 = (Φ_sh2.symm p) 0 ∧ (Φ_sh2.symm q) 1 < (Φ_sh2.symm p) 1) := by
             rcases lt_trichotomy ((Φ_sh2.symm p) 0) ((Φ_sh2.symm q) 0) with h1 | h1 | h1
             · exact absurd (Or.inl h1) hlt
@@ -1960,9 +1995,10 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
               · exfalso; exact hne1 (by ext i; fin_cases i; exact h1; exact h2)
               · exact h2
             · exact Or.inl h1
-          obtain ⟨r, hr⟩ := List.mem_iff_get.mp (Finset.mem_toList.mpr (hDord_fin.mem_toFinset.mpr ⟨hq1, hp1, hgt, hEq1.symm⟩))
-          right; exact ⟨by dsimp [b_dp, b_orig]; rw [hr, Φ_sh2.apply_symm_apply],
-            by dsimp [a_dp, a_orig]; rw [hr, Φ_sh2.apply_symm_apply]⟩)
+          have hmemD : (Φ_sh2.symm q, Φ_sh2.symm p) ∈ D_ord := ⟨hq1, hp1, hgt, hEq1.symm⟩
+          obtain ⟨r, hr⟩ := List.mem_iff_get.mp (Finset.mem_toList.mpr (hDord_fin.mem_toFinset.mpr hmemD))
+          refine ⟨r, Or.inr ⟨by dsimp [b_dp, b_orig]; rw [hr, Φ_sh2.apply_symm_apply],
+            by dsimp [a_dp, a_orig]; rw [hr, Φ_sh2.apply_symm_apply]⟩⟩)
   -- Step 7: Fix `t_0, s_0, δ_mv` so ALL of `whitneyMovedCoreVar δ_mv ε_fun '' P_G ⊆ Metric.thickening ρ_env parabLens4D`!
   let bud : ℝ := min (r_top2 / 4) (min (r_W2 / 2) ρ_env)
   have hbud_pos : 0 < bud := lt_min (by positivity) (lt_min (by positivity) hρenv_pos)
@@ -2046,13 +2082,13 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     (Finset.univ.image ε_ext_max).min' (hne.image _) else 1
   have hεext_min_pos : 0 < ε_ext_min := by
     dsimp [ε_ext_min]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨k, _, rfl⟩; exact hεext_pos k
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨k, _, rfl⟩; exact hεext_pos k
     · exact zero_lt_one
   let ε_b_min : ℝ := if hne : (Finset.univ : Finset (Fin m_dp)).Nonempty then
     (Finset.univ.image ε_b_max).min' (hne.image _) else 1
   have hεb_min_pos : 0 < ε_b_min := by
     dsimp [ε_b_min]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨r, _, rfl⟩; exact hεb_pos r
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨r, _, rfl⟩; exact hεb_pos r
     · exact zero_lt_one
   let ε_outer : ℝ := min (t_0 / 4) (min ε_ext_min ε_b_min)
   have hεout_pos : 0 < ε_outer := lt_min (by positivity) (lt_min hεext_min_pos hεb_min_pos)
@@ -2071,7 +2107,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     exact h1.trans h2
   -- Freeze the `b_dp r` branches at constant width `ε_outer` and extract the TWO frozen transverse
   -- intersection points `(p_b_pos r, q_a_pos r)` and `(p_b_neg r, q_a_neg r)` near `a_dp r`!
-  let Σ_outer : Euc 2 → M := fun p => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer)
+  let S_outer : Euc 2 → M := fun p => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer)
     (WithLp.toLp 2 ![max (-t_0) (min t_0 (p 0)), max (-s_0) (min s_0 (p 1))]))
   -- Use `smoothClamp2DR` around `0` to get a globally `C^∞` map `Σ_out_glob` agreeing with `Ψ_W ∘ whitneyMovedCoreVar δ_mv (fun _ => ε_outer)` on `P_G`!
   let R_pg : ℝ := Real.sqrt (t_0 ^ 2 + s_0 ^ 2) + 1
@@ -2107,7 +2143,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
   -- against the frozen `b_dp r` sheet, AND pick `ε_inner ∈ (0, ε_outer]` so ONLY those 4 points occur!
   have hqa_int : ∀ (r : Fin m_dp) (q : Euc 2), q ∈ Metric.ball (a_dp r) (r_a_y r) → q ∈ parabLensInt2D := fun r q hq => by
     have hq_norm : ‖q - a_dp r‖ < r_a_y r := by simpa [Metric.mem_ball, dist_eq_norm] using hq
-    have hq_le : ‖q - a_dp r‖ ≤ d_y_min / 4 := hq_norm.le.trans ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+    have hq_le : ‖q - a_dp r‖ ≤ d_y_min / 4 := hq_norm.le.trans ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
     have hEq_cl : a_dp r + smoothClamp2DR (d_y_min / 4) (q - a_dp r) = q := by
       rw [smoothClamp2DR_eq_self (by positivity) hq_le, add_sub_cancel]
     exact hEq_cl ▸ hwa_in_int r q
@@ -2171,70 +2207,70 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     let r_c_n : ℝ := min (rc_n / 4) (r_sep_b / 2)
     have hrcp'_pos : 0 < r_c_p := lt_min (by positivity) (by positivity)
     have hrcn'_pos : 0 < r_c_n := lt_min (by positivity) (by positivity)
-    let Σ_bp : Euc 2 → M := fun q => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_pos r + smoothClamp2DR r_c_p (q - p_b_pos r)))
-    let Σ_bn : Euc 2 → M := fun q => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_neg r + smoothClamp2DR r_c_n (q - p_b_neg r)))
-    have hΣbp_sm : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ Σ_bp := by
+    let S_bp : Euc 2 → M := fun q => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_pos r + smoothClamp2DR r_c_p (q - p_b_pos r)))
+    let S_bn : Euc 2 → M := fun q => Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_neg r + smoothClamp2DR r_c_n (q - p_b_neg r)))
+    have hSbp_sm : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ S_bp := by
       have h1 : ContDiff ℝ ∞ (fun q : Euc 2 => whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_pos r + smoothClamp2DR r_c_p (q - p_b_pos r))) :=
         hWout_cd.comp (contDiff_const.add ((smoothClamp2DR_contDiff r_c_p).comp (contDiff_id.sub contDiff_const)))
       refine hΨW_sm.comp_contMDiff h1.contMDiff fun q => hbb_th r (hrcp_sub (Metric.mem_ball.mpr ?_)).2
       rw [dist_eq_norm, add_sub_cancel_left]
       have hlt := smoothClamp2DR_norm_lt hrcp'_pos (q - p_b_pos r)
       have hle : r_c_p ≤ rc_p / 4 := min_le_left _ _; linarith
-    have hΣbn_sm : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ Σ_bn := by
+    have hSbn_sm : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ S_bn := by
       have h1 : ContDiff ℝ ∞ (fun q : Euc 2 => whitneyMovedCoreVar δ_mv (fun _ => ε_outer) (p_b_neg r + smoothClamp2DR r_c_n (q - p_b_neg r))) :=
         hWout_cd.comp (contDiff_const.add ((smoothClamp2DR_contDiff r_c_n).comp (contDiff_id.sub contDiff_const)))
       refine hΨW_sm.comp_contMDiff h1.contMDiff fun q => hbb_th r (hrcn_sub (Metric.mem_ball.mpr ?_)).2
       rw [dist_eq_norm, add_sub_cancel_left]
       have hlt := smoothClamp2DR_norm_lt hrcn'_pos (q - p_b_neg r)
       have hle : r_c_n ≤ rc_n / 4 := min_le_left _ _; linarith
-    have hΣbp_eq : ∀ q ∈ Metric.closedBall (p_b_pos r) r_c_p, Σ_bp q = Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) q) := fun q hq => by
-      dsimp only [Σ_bp]; rw [smoothClamp2DR_eq_self hrcp'_pos (by simpa [Metric.mem_closedBall, dist_eq_norm] using hq), add_sub_cancel]
-    have hΣbn_eq : ∀ q ∈ Metric.closedBall (p_b_neg r) r_c_n, Σ_bn q = Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) q) := fun q hq => by
-      dsimp only [Σ_bn]; rw [smoothClamp2DR_eq_self hrcn'_pos (by simpa [Metric.mem_closedBall, dist_eq_norm] using hq), add_sub_cancel]
-    have hqap_eq : wCore (q_a_pos r) = Σ_bp (p_b_pos r) := by
-      rw [hΣbp_eq _ (Metric.mem_closedBall_self hrcp'_pos.le), hEq_bp r]
+    have hSbp_eq : ∀ q ∈ Metric.closedBall (p_b_pos r) r_c_p, S_bp q = Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) q) := fun q hq => by
+      dsimp only [S_bp]; rw [smoothClamp2DR_eq_self hrcp'_pos (by simpa [Metric.mem_closedBall, dist_eq_norm] using hq), add_sub_cancel]
+    have hSbn_eq : ∀ q ∈ Metric.closedBall (p_b_neg r) r_c_n, S_bn q = Ψ_W (whitneyMovedCoreVar δ_mv (fun _ => ε_outer) q) := fun q hq => by
+      dsimp only [S_bn]; rw [smoothClamp2DR_eq_self hrcn'_pos (by simpa [Metric.mem_closedBall, dist_eq_norm] using hq), add_sub_cancel]
+    have hqap_eq : wCore (q_a_pos r) = S_bp (p_b_pos r) := by
+      rw [hSbp_eq _ (Metric.mem_closedBall_self hrcp'_pos.le), hEq_bp r]
       have hle : ‖q_a_pos r - a_dp r‖ ≤ d_y_min / 4 :=
         (by simpa [Metric.mem_ball, dist_eq_norm] using hq_ap_ball r : ‖q_a_pos r - a_dp r‖ < r_a_y r).le.trans
-          ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+          ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
       exact (hwa_eq_near r (q_a_pos r) hle).symm
-    have hqan_eq : wCore (q_a_neg r) = Σ_bn (p_b_neg r) := by
-      rw [hΣbn_eq _ (Metric.mem_closedBall_self hrcn'_pos.le), hEq_bn r]
+    have hqan_eq : wCore (q_a_neg r) = S_bn (p_b_neg r) := by
+      rw [hSbn_eq _ (Metric.mem_closedBall_self hrcn'_pos.le), hEq_bn r]
       have hle : ‖q_a_neg r - a_dp r‖ ≤ d_y_min / 4 :=
         (by simpa [Metric.mem_ball, dist_eq_norm] using hq_an_ball r : ‖q_a_neg r - a_dp r‖ < r_a_y r).le.trans
-          ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+          ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
       exact (hwa_eq_near r (q_a_neg r) hle).symm
-    have htr_ap : IsManifoldTransverseAt 4 wCore Σ_bp (q_a_pos r) (p_b_pos r) := by
+    have htr_ap : IsManifoldTransverseAt 4 wCore S_bp (q_a_pos r) (p_b_pos r) := by
       have h1 := (manifoldTransverseSign4D_ne_zero_iff_transverse orient (hEq_bp r)).mp (hsgn_bp r) (hEq_bp r)
       intro _
       have hev_a : wCore_at_a r =ᶠ[𝓝 (q_a_pos r)] wCore := by
         have hlt : ‖q_a_pos r - a_dp r‖ < d_y_min / 4 :=
           lt_of_lt_of_le (by simpa [Metric.mem_ball, dist_eq_norm] using hq_ap_ball r)
-            ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+            ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
         filter_upwards [Metric.isOpen_ball.mem_nhds (Metric.mem_ball.mpr (by rwa [dist_eq_norm]))] with q hq
-        exact hwa_eq_near r q (by simpa [Metric.mem_ball, dist_eq_norm] using hq).le
-      have hev_b : Σ_bp =ᶠ[𝓝 (p_b_pos r)] (Ψ_W ∘ whitneyMovedCoreVar δ_mv (fun _ => ε_outer)) :=
+        exact hwa_eq_near r q (le_of_lt (by simpa [Metric.mem_ball, dist_eq_norm] using hq))
+      have hev_b : S_bp =ᶠ[𝓝 (p_b_pos r)] (Ψ_W ∘ whitneyMovedCoreVar δ_mv (fun _ => ε_outer)) :=
         Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrcp'_pos))
-          fun q hq => hΣbp_eq q (Metric.ball_subset_closedBall hq)
+          fun q hq => hSbp_eq q (Metric.ball_subset_closedBall hq)
       change LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_pos r)) ∘ wCore) (q_a_pos r)).toLinearMap ⊔
-        LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_pos r)) ∘ Σ_bp) (p_b_pos r)).toLinearMap = ⊤
-      rw [hqap_eq, hΣbp_eq _ (Metric.mem_closedBall_self hrcp'_pos.le),
+        LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_pos r)) ∘ S_bp) (p_b_pos r)).toLinearMap = ⊤
+      rw [hqap_eq, hSbp_eq _ (Metric.mem_closedBall_self hrcp'_pos.le),
         (hev_b.fun_comp _).fderiv_eq, ← (hev_a.fun_comp _).fderiv_eq, sup_comm]
       exact h1
-    have htr_an : IsManifoldTransverseAt 4 wCore Σ_bn (q_a_neg r) (p_b_neg r) := by
+    have htr_an : IsManifoldTransverseAt 4 wCore S_bn (q_a_neg r) (p_b_neg r) := by
       have h1 := (manifoldTransverseSign4D_ne_zero_iff_transverse orient (hEq_bn r)).mp (hsgn_bn r) (hEq_bn r)
       intro _
       have hev_a : wCore_at_a r =ᶠ[𝓝 (q_a_neg r)] wCore := by
         have hlt : ‖q_a_neg r - a_dp r‖ < d_y_min / 4 :=
           lt_of_lt_of_le (by simpa [Metric.mem_ball, dist_eq_norm] using hq_an_ball r)
-            ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+            ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
         filter_upwards [Metric.isOpen_ball.mem_nhds (Metric.mem_ball.mpr (by rwa [dist_eq_norm]))] with q hq
-        exact hwa_eq_near r q (by simpa [Metric.mem_ball, dist_eq_norm] using hq).le
-      have hev_b : Σ_bn =ᶠ[𝓝 (p_b_neg r)] (Ψ_W ∘ whitneyMovedCoreVar δ_mv (fun _ => ε_outer)) :=
+        exact hwa_eq_near r q (le_of_lt (by simpa [Metric.mem_ball, dist_eq_norm] using hq))
+      have hev_b : S_bn =ᶠ[𝓝 (p_b_neg r)] (Ψ_W ∘ whitneyMovedCoreVar δ_mv (fun _ => ε_outer)) :=
         Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrcn'_pos))
-          fun q hq => hΣbn_eq q (Metric.ball_subset_closedBall hq)
+          fun q hq => hSbn_eq q (Metric.ball_subset_closedBall hq)
       change LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_neg r)) ∘ wCore) (q_a_neg r)).toLinearMap ⊔
-        LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_neg r)) ∘ Σ_bn) (p_b_neg r)).toLinearMap = ⊤
-      rw [hqan_eq, hΣbn_eq _ (Metric.mem_closedBall_self hrcn'_pos.le),
+        LinearMap.range (fderiv ℝ (chartAt Euc4 (wCore (q_a_neg r)) ∘ S_bn) (p_b_neg r)).toLinearMap = ⊤
+      rw [hqan_eq, hSbn_eq _ (Metric.mem_closedBall_self hrcn'_pos.le),
         (hev_b.fun_comp _).fderiv_eq, ← (hev_a.fun_comp _).fderiv_eq, sup_comm]
       exact h1
     have hq_dist_ra : ∀ q ∈ Metric.ball (a_dp r) (r_a_y r), ‖q - a_dp r‖ < r_a r / 2 := fun q hq =>
@@ -2246,11 +2282,11 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     obtain ⟨r_loc_ap, r_yb_p, δ_s_ap, hrlap_pos, hrlap_le, hrybp_pos, hrybp_le, hδsap_pos, hδsap_le,
       _, _, _, hap_pair⟩ :=
       whitneyMove_local_pair_of_transverse_graph orient hrW2_pos hΨW_sm hΨW_bij
-        (hqa_int r (q_a_pos r) (hq_ap_ball r)) hΣbp_sm hqap_eq htr_ap hrla0_pos hrcp'_pos
+        (hqa_int r (q_a_pos r) (hq_ap_ball r)) hSbp_sm hqap_eq htr_ap hrla0_pos hrcp'_pos
     obtain ⟨r_loc_an, r_yb_n, δ_s_an, hrlan_pos, hrlan_le, hrybn_pos, hrybn_le, hδsan_pos, hδsan_le,
       _, _, _, han_pair⟩ :=
       whitneyMove_local_pair_of_transverse_graph orient hrW2_pos hΨW_sm hΨW_bij
-        (hqa_int r (q_a_neg r) (hq_an_ball r)) hΣbn_sm hqan_eq htr_an hrla0_pos hrcn'_pos
+        (hqa_int r (q_a_neg r) (hq_an_ball r)) hSbn_sm hqan_eq htr_an hrla0_pos hrcn'_pos
     obtain ⟨ε_ap, hεap_pos, hap_exec⟩ := hap_pair δ_mv hδmv_pos
     obtain ⟨ε_an, hεan_pos, han_exec⟩ := han_pair δ_mv hδmv_pos
     -- Compactness on `closedBall z_{a_dp r} (r_a_y r / 2) × K_b_box`!
@@ -2262,9 +2298,9 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
           (Metric.isClosed_closedBall.preimage hWout_cd.continuous)))
       (fun q hq => by
         rw [mem_closedBall_zero_iff]
-        have h1 : |q 1| ≤ |(b_dp r) 0| + δ_s_b r := by
-          have : q 1 = (b_dp r) 0 + (q 1 - (b_dp r) 0) := by ring
-          rw [this]; exact (abs_add_le _ _).trans (by linarith [hq.2.1, hδsb_pos r])
+        have h1 : |q 1| ≤ |(b_dp r) 0| + δ_s_b r :=
+          (by simpa only [add_sub_cancel] using abs_add_le ((b_dp r) 0) (q 1 - (b_dp r) 0) :
+            |q 1| ≤ |(b_dp r) 0| + |q 1 - (b_dp r) 0|).trans (by linarith [hq.2.1, hδsb_pos r])
         have hsq : ‖q‖ ^ 2 = q 0 ^ 2 + q 1 ^ 2 := by rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
         have h0' : q 0 ^ 2 ≤ ε_outer ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg (q 0), hq.1, hεout_pos]
         have h1' : q 1 ^ 2 ≤ (|(b_dp r) 0| + δ_s_b r) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg (q 1), h1, abs_nonneg ((b_dp r) 0), hδsb_pos r]
@@ -2334,7 +2370,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       have hwa_ystar : wCore_at_a r ystar = Ψ_W zstar := by
         have hle : ‖ystar - a_dp r‖ ≤ d_y_min / 4 :=
           (by simpa [Metric.mem_closedBall, dist_eq_norm] using hy_cl : ‖ystar - a_dp r‖ ≤ r_a_y r).trans
-            ((hray_le r).trans ((min_le_right _ _).trans (by positivity)))
+            ((hray_le r).trans ((min_le_right _ _).trans (by linarith [hdy_min_pos])))
         rw [hwa_eq_near r ystar hle, hzs_eq]; rfl
       rcases hb_uniq r qstar ystar hy_cl hqs_box.1 (hqs_box.2.1.trans (half_le_self (hδsb_pos r).le))
           (hKbox_in_rb qstar hqs_box) (hEq_star.symm.trans hwa_ystar.symm) with ⟨hqs_p, hys_p⟩ | ⟨hqs_n, hys_n⟩
@@ -2383,23 +2419,21 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     refine ⟨ε_in_r, r_yb_p, r_yb_n, hεinr_pos, min_le_left _ _, hrybp_pos, hrybn_pos, hdisj_b, hbp_prop, hbn_prop, ?_⟩
     intro ε_fun ε_in hεf_cd hεf_pos hεin_pos hεin_le hεf_a hεf_b
     have hqa_s_dist : ∀ q ∈ Metric.ball (a_dp r) (r_a_y r), |q 0 - (a_dp r) 0| < r_a r / 2 := fun q hq =>
-      (by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (q - a_dp r) (0 : Fin 2)).trans_lt (hq_dist_ra q hq)
+      ((Real.norm_eq_abs _).symm.trans_le (PiLp.norm_apply_le (q - a_dp r) (0 : Fin 2))).trans_lt (hq_dist_ra q hq)
     have hra_le_step : r_a r ≤ δ_s_step / 2 := (hra_le r).trans ((min_le_left _ _).trans ((min_le_left _ _).trans (by dsimp [δ_s_step]; linarith)))
     have hεf_ap : ∀ s, |s - (q_a_pos r) 0| ≤ δ_s_ap → ε_fun s = ε_in := fun s hs => by
       refine hεf_a s ?_
       have h1 := hqa_s_dist (q_a_pos r) (hq_ap_ball r)
       have h2 : δ_s_ap ≤ δ_s_step / 8 := hδsap_le.trans (hrlap_le.trans ((min_le_right _ _).trans (min_le_right _ _)))
       have htri : |s - (a_dp r) 0| ≤ |s - (q_a_pos r) 0| + |(q_a_pos r) 0 - (a_dp r) 0| := by
-        have : s - (a_dp r) 0 = (s - (q_a_pos r) 0) + ((q_a_pos r) 0 - (a_dp r) 0) := by ring
-        rw [this]; exact abs_add_le _ _
+        simpa only [sub_add_sub_cancel] using abs_add_le (s - (q_a_pos r) 0) ((q_a_pos r) 0 - (a_dp r) 0)
       linarith
     have hεf_an : ∀ s, |s - (q_a_neg r) 0| ≤ δ_s_an → ε_fun s = ε_in := fun s hs => by
       refine hεf_a s ?_
       have h1 := hqa_s_dist (q_a_neg r) (hq_an_ball r)
       have h2 : δ_s_an ≤ δ_s_step / 8 := hδsan_le.trans (hrlan_le.trans ((min_le_right _ _).trans (min_le_right _ _)))
       have htri : |s - (a_dp r) 0| ≤ |s - (q_a_neg r) 0| + |(q_a_neg r) 0 - (a_dp r) 0| := by
-        have : s - (a_dp r) 0 = (s - (q_a_neg r) 0) + ((q_a_neg r) 0 - (a_dp r) 0) := by ring
-        rw [this]; exact abs_add_le _ _
+        simpa only [sub_add_sub_cancel] using abs_add_le (s - (q_a_neg r) 0) ((q_a_neg r) 0 - (a_dp r) 0)
       linarith
     obtain ⟨p_pp, p_pm, q_pp, q_pm, hpp0, hpp_lt, hpm_gt, hpm0, hpp_s, hpm_s, hpp_b, hpm_b, hqpp_b, hqpm_b,
       hp_pne, hq_pne, hEq_pp, hEq_pm, hsgn_pp, hsgn_popp, huniq_ap⟩ :=
@@ -2412,20 +2446,20 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       have h1 : δ_s_b r ≤ r_loc0 := (hδsb_le r).trans (hrlb_le r)
       have h2 : r_loc0 ≤ d_s_min / 8 := min_le_left _ _
       dsimp [δ_s_step]; linarith [hds_min_pos]
-    have hΣbp_eq_f : ∀ q ∈ Metric.closedBall (p_b_pos r) r_yb_p,
-        Σ_bp q = Ψ_W (whitneyMovedCoreVar δ_mv ε_fun q) := fun q hq => by
-      rw [hΣbp_eq q (Metric.closedBall_subset_closedBall hrybp_le hq)]
+    have hSbp_eq_f : ∀ q ∈ Metric.closedBall (p_b_pos r) r_yb_p,
+        S_bp q = Ψ_W (whitneyMovedCoreVar δ_mv ε_fun q) := fun q hq => by
+      rw [hSbp_eq q (Metric.closedBall_subset_closedBall hrybp_le hq)]
       congr 1; ext k; fin_cases k <;> simp [whitneyMovedCoreVar, whitneyMovedHeightVar]
       rw [hεf_b (q 1) ((hbp_prop q hq).2.1.trans hδsb_lt_step.le)]
-    have hΣbn_eq_f : ∀ q ∈ Metric.closedBall (p_b_neg r) r_yb_n,
-        Σ_bn q = Ψ_W (whitneyMovedCoreVar δ_mv ε_fun q) := fun q hq => by
-      rw [hΣbn_eq q (Metric.closedBall_subset_closedBall hrybn_le hq)]
+    have hSbn_eq_f : ∀ q ∈ Metric.closedBall (p_b_neg r) r_yb_n,
+        S_bn q = Ψ_W (whitneyMovedCoreVar δ_mv ε_fun q) := fun q hq => by
+      rw [hSbn_eq q (Metric.closedBall_subset_closedBall hrybn_le hq)]
       congr 1; ext k; fin_cases k <;> simp [whitneyMovedCoreVar, whitneyMovedHeightVar]
       rw [hεf_b (q 1) ((hbn_prop q hq).2.1.trans hδsb_lt_step.le)]
-    have hΣbp_ev : ∀ q ∈ Metric.ball (p_b_pos r) r_yb_p, Σ_bp =ᶠ[𝓝 q] (Ψ_W ∘ whitneyMovedCoreVar δ_mv ε_fun) := fun q hq =>
-      Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds hq) fun x hx => hΣbp_eq_f x (Metric.ball_subset_closedBall hx)
-    have hΣbn_ev : ∀ q ∈ Metric.ball (p_b_neg r) r_yb_n, Σ_bn =ᶠ[𝓝 q] (Ψ_W ∘ whitneyMovedCoreVar δ_mv ε_fun) := fun q hq =>
-      Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds hq) fun x hx => hΣbn_eq_f x (Metric.ball_subset_closedBall hx)
+    have hSbp_ev : ∀ q ∈ Metric.ball (p_b_pos r) r_yb_p, S_bp =ᶠ[𝓝 q] (Ψ_W ∘ whitneyMovedCoreVar δ_mv ε_fun) := fun q hq =>
+      Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds hq) fun x hx => hSbp_eq_f x (Metric.ball_subset_closedBall hx)
+    have hSbn_ev : ∀ q ∈ Metric.ball (p_b_neg r) r_yb_n, S_bn =ᶠ[𝓝 q] (Ψ_W ∘ whitneyMovedCoreVar δ_mv ε_fun) := fun q hq =>
+      Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds hq) fun x hx => hSbn_eq_f x (Metric.ball_subset_closedBall hx)
     have hne_cross : ∀ p₁ p₂ : Euc 2,
         whitneyMovedCoreVar δ_mv ε_fun p₁ ∈ Metric.ball (WithLp.toLp 2 ![(0 : ℝ), (q_a_pos r) 0, (q_a_pos r) 1, 0]) r_loc_ap →
         whitneyMovedCoreVar δ_mv ε_fun p₂ ∈ Metric.ball (WithLp.toLp 2 ![(0 : ℝ), (q_a_neg r) 0, (q_a_neg r) 1, 0]) r_loc_an →
@@ -2451,8 +2485,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
         δs ≤ r_a r / 4 → |p 1 - q 0| < δs → |p 1 - (a_dp r) 0| < r_a r := fun p q δs hq hδ hps => by
       have h1 := hqa_s_dist q hq
       have htri : |p 1 - (a_dp r) 0| ≤ |p 1 - q 0| + |q 0 - (a_dp r) 0| := by
-        have : p 1 - (a_dp r) 0 = (p 1 - q 0) + (q 0 - (a_dp r) 0) := by ring
-        rw [this]; exact abs_add_le _ _
+        simpa only [sub_add_sub_cancel] using abs_add_le (p 1 - q 0) (q 0 - (a_dp r) 0)
       linarith [hra_pos r]
     refine ⟨p_pp, p_pm, q_pp, q_pm, p_mp, p_mm, q_mp, q_mm,
       by rw [abs_of_pos hpp0]; exact hpp_lt, hs_in_ra p_pp (q_a_pos r) δ_s_ap (hq_ap_ball r) (hδsap_le.trans (hrlap_le.trans (min_le_left _ _))) hpp_s,
@@ -2462,16 +2495,16 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       hqpp_b, hqpm_b, hqmp_b, hqmm_b, hp_pne, hq_pne, hp_mne, hq_mne,
       hne_cross p_pp p_mp hpp_b hmp_b, hne_cross p_pp p_mm hpp_b hmm_b,
       hne_cross p_pm p_mp hpm_b hmp_b, hne_cross p_pm p_mm hpm_b hmm_b,
-      hEq_pp.trans (hΣbp_eq_f q_pp (Metric.ball_subset_closedBall hqpp_b)),
-      hEq_pm.trans (hΣbp_eq_f q_pm (Metric.ball_subset_closedBall hqpm_b)),
-      hEq_mp.trans (hΣbn_eq_f q_mp (Metric.ball_subset_closedBall hqmp_b)),
-      hEq_mm.trans (hΣbn_eq_f q_mm (Metric.ball_subset_closedBall hqmm_b)),
-      by rwa [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbp_ev q_pp hqpp_b)],
-      by rw [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbp_ev q_pp hqpp_b),
-             ← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbp_ev q_pm hqpm_b)]; exact hsgn_popp,
-      by rwa [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbn_ev q_mp hqmp_b)],
-      by rw [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbn_ev q_mp hqmp_b),
-             ← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hΣbn_ev q_mm hqmm_b)]; exact hsgn_mopp,
+      hEq_pp.trans (hSbp_eq_f q_pp (Metric.ball_subset_closedBall hqpp_b)),
+      hEq_pm.trans (hSbp_eq_f q_pm (Metric.ball_subset_closedBall hqpm_b)),
+      hEq_mp.trans (hSbn_eq_f q_mp (Metric.ball_subset_closedBall hqmp_b)),
+      hEq_mm.trans (hSbn_eq_f q_mm (Metric.ball_subset_closedBall hqmm_b)),
+      by rwa [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbp_ev q_pp hqpp_b)],
+      by rw [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbp_ev q_pp hqpp_b),
+             ← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbp_ev q_pm hqpm_b)]; exact hsgn_popp,
+      by rwa [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbn_ev q_mp hqmp_b)],
+      by rw [← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbn_ev q_mp hqmp_b),
+             ← manifoldTransverseSign4D_congr_nhds orient EventuallyEq.rfl (hSbn_ev q_mm hqmm_b)]; exact hsgn_mopp,
       ?_⟩
     -- Uniqueness on `(ball z_{a_dp r} (r_a_y r / 2), ball z_{b_dp r} (δ_s_b r / 2))`!
     intro p q _ _ _ _ hp_ba hq_bb hEq_pq
@@ -2483,11 +2516,11 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       have hm : b_dp r ∈ S_all := Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩))
       dsimp only [d_y_min]; rw [dif_pos ⟨b_dp r, hm⟩]
       exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨b_dp r, hm, rfl⟩)
-    have hstrip_p := whitneyMovedCoreVar_mem_ball_implies_strip hδmv hεf_pos (ha_int r) (half_pos (hray_pos r))
+    have hstrip_p := whitneyMovedCoreVar_mem_ball_implies_strip hδmv_pos hεf_pos (ha_int r)
       (by have h1 := (hray_le r).trans (min_le_right _ _); have h2 := hdy_a.trans (min_le_left _ _); linarith [hdy_min_pos])
       (by have h1 := (hray_le r).trans (min_le_right _ _); have h2 := hdy_a.trans ((min_le_right _ _).trans (min_le_left _ _)); linarith [hdy_min_pos])
       hp_ba
-    have hstrip_q := whitneyMovedCoreVar_mem_ball_implies_strip hδmv hεf_pos (hb_int r) (half_pos (hδsb_pos r))
+    have hstrip_q := whitneyMovedCoreVar_mem_ball_implies_strip hδmv_pos hεf_pos (hb_int r)
       (by have h1 := (hδsb_le r).trans ((hrlb_le r).trans ((min_le_right _ _).trans (min_le_left _ _))); have h2 := hdy_b.trans (min_le_left _ _); linarith [hdy_min_pos])
       (by have h1 := (hδsb_le r).trans ((hrlb_le r).trans ((min_le_right _ _).trans (min_le_left _ _))); have h2 := hdy_b.trans ((min_le_right _ _).trans (min_le_left _ _)); linarith [hdy_min_pos])
       hq_bb
@@ -2511,7 +2544,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
           (PiLp.norm_apply_le (whitneyMovedCoreVar δ_mv ε_fun p - WithLp.toLp 2 ![(0 : ℝ), (q_a_pos r) 0, (q_a_pos r) 1, 0]) (1 : Fin 4))
         exact (by simpa [whitneyMovedCoreVar] using h1.trans_lt hd : |p 1 - (q_a_pos r) 0| < δ_s_ap).le
       rcases huniq_ap p q (Metric.ball_subset_closedBall hq_box) hp0_lt.le hp_s_ap
-          (Metric.ball_subset_ball hδsap_le hp_box) (hEq_pq.trans (hΣbp_eq_f q (Metric.ball_subset_closedBall hq_box)).symm) with h1 | h2
+          (Metric.ball_subset_ball hδsap_le hp_box) (hEq_pq.trans (hSbp_eq_f q (Metric.ball_subset_closedBall hq_box)).symm) with h1 | h2
       · exact Or.inl h1
       · exact Or.inr (Or.inl h2)
     · have hp_s_an : |p 1 - (q_a_neg r) 0| ≤ δ_s_an := by
@@ -2520,7 +2553,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
           (PiLp.norm_apply_le (whitneyMovedCoreVar δ_mv ε_fun p - WithLp.toLp 2 ![(0 : ℝ), (q_a_neg r) 0, (q_a_neg r) 1, 0]) (1 : Fin 4))
         exact (by simpa [whitneyMovedCoreVar] using h1.trans_lt hd : |p 1 - (q_a_neg r) 0| < δ_s_an).le
       rcases huniq_an p q (Metric.ball_subset_closedBall hq_box) hp0_lt.le hp_s_an
-          (Metric.ball_subset_ball hδsan_le hp_box) (hEq_pq.trans (hΣbn_eq_f q (Metric.ball_subset_closedBall hq_box)).symm) with h1 | h2
+          (Metric.ball_subset_ball hδsan_le hp_box) (hEq_pq.trans (hSbn_eq_f q (Metric.ball_subset_closedBall hq_box)).symm) with h1 | h2
       · exact Or.inr (Or.inr (Or.inl h1))
       · exact Or.inr (Or.inr (Or.inr h2))
   choose ε_in_r r_yb_p r_yb_n hεinr_pos hεinr_le hrybp_pos hrybn_pos hdisj_b hbp_prop hbn_prop hba_exec using hba_step2
@@ -2530,7 +2563,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
     (Finset.univ.image ε_in_r).min' (hne.image _) else ε_outer
   have hεin_pos : 0 < ε_inner := by
     dsimp [ε_inner]; split_ifs with hne
-    · rw [Finset.lt_min'_iff]; rintro _ ⟨r, _, rfl⟩; exact hεinr_pos r
+    · rw [Finset.lt_min'_iff]; intro _ hx; rcases Finset.mem_image.mp hx with ⟨r, _, rfl⟩; exact hεinr_pos r
     · exact hεout_pos
   have hεin_le_out : ε_inner ≤ ε_outer := by
     dsimp [ε_inner]; split_ifs with hne
@@ -2584,8 +2617,7 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       dsimp only [d_y_min]; rw [dif_pos ⟨x, hx⟩]
       exact (Finset.min'_le _ _ (Finset.mem_image.mpr ⟨x, hx, rfl⟩)).trans (min_le_left _ _)
     have htri : |p 1| ≤ |x 0| + |p 1 - x 0| := by
-      have : p 1 = x 0 + (p 1 - x 0) := by ring
-      rw [this]; exact abs_add_le _ _
+      simpa only [add_sub_cancel] using abs_add_le (x 0) (p 1 - x 0)
     exact ⟨lt_of_le_of_lt hp0 (by linarith [hεout_lt_t0, ht0_pos]), by linarith [(hSall_int x hx).1, hs0_gt1]⟩
   -- Helper: pairwise disjointness of `s`-intervals `|s - x 0| < d_s_min / 4` across distinct `x ∈ S_all`!
   have hs_disj_Sall : ∀ (x₁ x₂ : Euc 2) (s : ℝ), x₁ ∈ S_all → x₂ ∈ S_all →
@@ -3036,67 +3068,90 @@ theorem whitney_move_twoScale_core_with_homotopy_4d
       · exact absurd (hs_disj_Sall (a_dp r₂) (b_dp r₁) (p₁ 1) (hma_mem r₂) (hmb_mem r₁) h2a h1b) (hab_ne r₂ r₁)
       · exact hbb_inj_idx (hs_disj_Sall (b_dp r₁) (b_dp r₂) (p₁ 1) (hmb_mem r₁) (hmb_mem r₂) h1b h2b)
     subst hr_eq
-    rcases hr₁ with ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ | ⟨h1a, h1b⟩ <;>
-    rcases hr₂ with ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩ | ⟨h2a, h2b⟩
-    -- 64 tiny cases: 8 diagonal cases give `p₂ = p₃`, 56 off-diagonal cases contradict distinctness of the 8 slots!
-    all_goals first
-      | exact h23 (h1b.trans h2b.symm)
-      | exact hpp_ne r₁ (h1a.symm.trans h2a)
-      | exact (hpp_ne r₁).symm (h1a.symm.trans h2a)
-      | exact hpm_ne r₁ (h1a.symm.trans h2a)
-      | exact (hpm_ne r₁).symm (h1a.symm.trans h2a)
-      | exact hqp_ne r₁ (h1a.symm.trans h2a)
-      | exact (hqp_ne r₁).symm (h1a.symm.trans h2a)
-      | exact hqm_ne r₁ (h1a.symm.trans h2a)
-      | exact (hqm_ne r₁).symm (h1a.symm.trans h2a)
-      | exact hcr1 r₁ (h1a.symm.trans h2a)
-      | exact (hcr1 r₁).symm (h1a.symm.trans h2a)
-      | exact hcr2 r₁ (h1a.symm.trans h2a)
-      | exact (hcr2 r₁).symm (h1a.symm.trans h2a)
-      | exact hcr3 r₁ (h1a.symm.trans h2a)
-      | exact (hcr3 r₁).symm (h1a.symm.trans h2a)
-      | exact hcr4 r₁ (h1a.symm.trans h2a)
-      | exact (hcr4 r₁).symm (h1a.symm.trans h2a)
-      | exact hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmp_b r₁) (h1a.symm.trans h2a)
-      | exact hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmm_b r₁) (h1a.symm.trans h2a)
-      | exact hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmp_b r₁) (h1a.symm.trans h2a)
-      | exact hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmm_b r₁) (h1a.symm.trans h2a)
-      | exact (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmp_b r₁)).symm (h1a.symm.trans h2a)
-      | exact (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmm_b r₁)).symm (h1a.symm.trans h2a)
-      | exact (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmp_b r₁)).symm (h1a.symm.trans h2a)
-      | exact (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmm_b r₁)).symm (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁) (h1a.symm.trans h2a)
-      | exact hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁) (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁)).symm (h1a.symm.trans h2a)
-      | exact (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁)).symm (h1a.symm.trans h2a)
+    -- Map the 8 pairwise-distinct slots at `r₁` to `Fin 8` so distinctness is checked ONCE instead of 64×57!
+    let slot : Fin 8 → Euc 2 :=
+      ![p_pp r₁, p_pm r₁, p_mp r₁, p_mm r₁, q_pp r₁, q_pm r₁, q_mp r₁, q_mm r₁]
+    let partner : Fin 8 → Euc 2 :=
+      ![q_pp r₁, q_pm r₁, q_mp r₁, q_mm r₁, p_pp r₁, p_pm r₁, p_mp r₁, p_mm r₁]
+    have hslot_inj : Function.Injective slot := by
+      intro i j hij
+      fin_cases i <;> fin_cases j <;> first
+        | rfl
+        | exact absurd hij (hpp_ne r₁)
+        | exact absurd hij.symm (hpp_ne r₁)
+        | exact absurd hij (hpm_ne r₁)
+        | exact absurd hij.symm (hpm_ne r₁)
+        | exact absurd hij (hqp_ne r₁)
+        | exact absurd hij.symm (hqp_ne r₁)
+        | exact absurd hij (hqm_ne r₁)
+        | exact absurd hij.symm (hqm_ne r₁)
+        | exact absurd hij (hcr1 r₁)
+        | exact absurd hij.symm (hcr1 r₁)
+        | exact absurd hij (hcr2 r₁)
+        | exact absurd hij.symm (hcr2 r₁)
+        | exact absurd hij (hcr3 r₁)
+        | exact absurd hij.symm (hcr3 r₁)
+        | exact absurd hij (hcr4 r₁)
+        | exact absurd hij.symm (hcr4 r₁)
+        | exact absurd hij (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmp_b r₁))
+        | exact absurd hij (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmm_b r₁))
+        | exact absurd hij (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmp_b r₁))
+        | exact absurd hij (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmm_b r₁))
+        | exact absurd hij.symm (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmp_b r₁))
+        | exact absurd hij.symm (hq_cross_ne r₁ _ _ (hqpp_b r₁) (hqmm_b r₁))
+        | exact absurd hij.symm (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmp_b r₁))
+        | exact absurd hij.symm (hq_cross_ne r₁ _ _ (hqpm_b r₁) (hqmm_b r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hppm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmp_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qpm r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmp r₁))
+        | exact absurd hij.symm (hpq_ne_all r₁ r₁ _ _ ((hpmm_s r₁).trans (hra_lt_ds r₁)) (hs_qmm r₁))
+    have to_slot : ∀ a b : Euc 2,
+        ((a = p_pp r₁ ∧ b = q_pp r₁) ∨ (a = p_pm r₁ ∧ b = q_pm r₁) ∨
+         (a = p_mp r₁ ∧ b = q_mp r₁) ∨ (a = p_mm r₁ ∧ b = q_mm r₁) ∨
+         (a = q_pp r₁ ∧ b = p_pp r₁) ∨ (a = q_pm r₁ ∧ b = p_pm r₁) ∨
+         (a = q_mp r₁ ∧ b = p_mp r₁) ∨ (a = q_mm r₁ ∧ b = p_mm r₁)) →
+        ∃ i : Fin 8, a = slot i ∧ b = partner i := by
+      rintro a b (h | h | h | h | h | h | h | h)
+      · exact ⟨0, h⟩
+      · exact ⟨1, h⟩
+      · exact ⟨2, h⟩
+      · exact ⟨3, h⟩
+      · exact ⟨4, h⟩
+      · exact ⟨5, h⟩
+      · exact ⟨6, h⟩
+      · exact ⟨7, h⟩
+    obtain ⟨i₁, hi1a, hi1b⟩ := to_slot p₁ p₂ hr₁
+    obtain ⟨i₂, hi2a, hi2b⟩ := to_slot p₁ p₃ hr₂
+    have hi_eq : i₁ = i₂ := hslot_inj (hi1a.symm.trans hi2a)
+    exact h23 (hi1b.trans (by rw [hi_eq]; exact hi2b.symm))
   · -- ZERO mixed triple points (`f_core p₁ = f_core p₂ = extSurf j y`)!
     intro p₁ hp₁ p₂ hp₂ h12 hEq12 j y hy hEq_ext
     obtain ⟨r, hr⟩ := (hself_char p₁ p₂ hp₁ hp₂ h12).mp hEq12

@@ -1356,7 +1356,7 @@ theorem exists_local_fiber_straighten_diffeo
       let yw := (euc4ToEuc2Prod y).2
       let T : Euc2 → Euc2 := fun u => yu + boxBump2D u₀ r_u u • g_ext yw
       have hT : ContractingWith (⟨1 / 4, by norm_num⟩ : NNReal) T := by
-        refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun u₁ u₂ => ?_⟩
+        refine ⟨by change (1 / 4 : ℝ) < 1; norm_num, LipschitzWith.of_dist_le_mul fun u₁ u₂ => ?_⟩
         change dist (yu + boxBump2D u₀ r_u u₁ • g_ext yw) (yu + boxBump2D u₀ r_u u₂ • g_ext yw) ≤ (1 / 4 : ℝ) * dist u₁ u₂
         rw [dist_eq_norm, dist_eq_norm, add_sub_add_left_eq_sub]
         exact hlip_u yw u₁ u₂
@@ -1396,7 +1396,8 @@ theorem exists_local_fiber_straighten_diffeo
       have hcomp_eq : (euc4FstCLM ∘ S) ∘ emb = slice := by
         ext u' i; simp [S, emb, slice, euc4FstCLM, euc4ToEuc2Prod_euc2ProdToEuc4]
       have hemb_u : emb u = z := euc2ProdToEuc4_euc4ToEuc2Prod z
-      have hcomp_d := ((euc4FstCLM.hasFDerivAt (x := S (emb u))).comp (emb u) (by rwa [hemb_u])).comp u hemb_d
+      have hcomp_d := ((euc4FstCLM.hasFDerivAt (x := S (emb u))).comp (emb u)
+        (by rw [hemb_u]; exact hdiff.hasFDerivAt)).comp u hemb_d
       rw [hcomp_eq] at hcomp_d
       have huniq := hcomp_d.unique hsl_fd
       have h0 : ξ₁ - (fderiv ℝ (boxBump2D u₀ r_u) u ξ₁) • g_ext w = 0 := by
@@ -1406,14 +1407,17 @@ theorem exists_local_fiber_straighten_diffeo
         simpa [harg, hξ] using h.symm
       have hn : ‖ξ₁‖ ≤ (1 / 4 : ℝ) * ‖ξ₁‖ := by
         have h1 : ξ₁ = (fderiv ℝ (boxBump2D u₀ r_u) u ξ₁) • g_ext w := sub_eq_zero.mp h0
+        have hle_op : |fderiv ℝ (boxBump2D u₀ r_u) u ξ₁| ≤ M_u * ‖ξ₁‖ := by
+          have hop : |fderiv ℝ (boxBump2D u₀ r_u) u ξ₁| ≤ ‖fderiv ℝ (boxBump2D u₀ r_u) u‖ * ‖ξ₁‖ := by
+            simpa [Real.norm_eq_abs] using ContinuousLinearMap.le_opNorm (fderiv ℝ (boxBump2D u₀ r_u) u) ξ₁
+          exact hop.trans (mul_le_mul_of_nonneg_right (hbu_fd u) (norm_nonneg ξ₁))
         calc ‖ξ₁‖ = ‖(fderiv ℝ (boxBump2D u₀ r_u) u ξ₁) • g_ext w‖ := by conv_lhs => rw [h1]
           _ = |fderiv ℝ (boxBump2D u₀ r_u) u ξ₁| * ‖g_ext w‖ := by rw [norm_smul, Real.norm_eq_abs]
           _ ≤ (M_u * ‖ξ₁‖) * (1 / (4 * M_u)) :=
-            mul_le_mul ((by simpa [Real.norm_eq_abs] using ContinuousLinearMap.le_opNorm (fderiv ℝ (boxBump2D u₀ r_u) u) ξ₁).trans
-              (mul_le_mul_of_nonneg_right (hbu_fd u) (norm_nonneg ξ₁))) ((hgext_le w).trans (min_le_right _ _)) (norm_nonneg _) (by positivity)
+            mul_le_mul hle_op ((hgext_le w).trans (min_le_right _ _)) (norm_nonneg _) (by positivity)
           _ = (1 / 4 : ℝ) * ‖ξ₁‖ := by field_simp [hMu_pos.ne']
       have hξ₁0 : ξ₁ = 0 := norm_eq_zero.mp (by linarith only [hn, norm_nonneg ξ₁])
-      rw [hξ_eq, hξ₁0]; simp
+      rw [hξ_eq, hξ₁0]; ext i; fin_cases i <;> simp [euc2ProdToEuc4]
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
   obtain ⟨S_inv, hSinv_cd, hS_left, hS_right⟩ := exists_global_contDiff_inv_euc4 hS_cd hS_bij hS_fd
   let K_S : Set Euc4 := Metric.closedBall (euc2ProdToEuc4 (u₀, 0)) (3 * r_max / 4)

@@ -1601,7 +1601,8 @@ theorem trace_backward_Ws_q_5d
             have hb := (D.hγq_tgt_of_band D.hRcap_pos le_rfl (by norm_num) le_rfl _
               ⟨_, ⟨⟨w_0, τ⟩, ⟨by rwa [Metric.mem_closedBall, dist_zero_right], ⟨hτ.1.le, hτ.2.le⟩⟩, rfl⟩, rfl⟩).1
             exact hφq_W₀ ⟨_, Metric.closedBall_subset_closedBall (by linarith only [hrq]) (Metric.ball_subset_closedBall hb), rfl⟩
-          have hcv : chartVec e X_cut₀.toFun (e _) = chartVec e X.toFun (e _) := by
+          have hcv : chartVec e X_cut₀.toFun (e (φ_q.symm (γqMap k s_q (joinLastEuc 4 (w_0, τ))))) =
+              chartVec e X.toFun (e (φ_q.symm (γqMap k s_q (joinLastEuc 4 (w_0, τ))))) := by
             dsimp only [chartVec]; rw [e.left_inv hmem, hXcut₀_eq _ hW]
           rwa [← hcv] at h1
         have hfl := flow_eq_of_isIntegralCurve_Icc hΦ₀0 hΦ₀_add hΦ₀_sm.continuous hΦ₀_curve

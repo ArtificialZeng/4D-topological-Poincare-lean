@@ -134,7 +134,7 @@ theorem exists_local_milnor_cancellation_5d
           Metric.isOpen_ball (hU₁_open.inter hOb)
       refine ⟨Metric.ball (0 : Euc5) r_q ∩ φ_q.symm ⁻¹' U₂, T, hO_euc,
         ⟨by rw [Metric.mem_ball, dist_zero_right, hy.1]; linarith only [hrq], hy₁ rfl, hT_Fb⟩,
-        hT_pos, Set.inter_subset_left, fun z hz => ⟨fun t ht => hU₁_sub ⟨hI_Ut ht, hz.2.1⟩, hz.2.2⟩⟩
+        hT_pos, Set.inter_subset_left, fun z hz => ⟨fun t ht => hU₁_sub (Set.mk_mem_prod (hI_Ut ht) hz.2.1), hz.2.2⟩⟩
     choose V_y T_y hVy_open hy_Vy hTy_pos _ hVy_prop using fun y : S_uq => hloc y.1 y.2
     obtain ⟨S, hS_cov⟩ := hSuq_cpt.elim_finite_subcover (fun y : S_uq => V_y y) hVy_open
       fun z hz => Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hy_Vy ⟨z, hz⟩⟩
@@ -151,13 +151,16 @@ theorem exists_local_milnor_cancellation_5d
       rw [Metric.mem_thickening_iff]; refine ⟨y₀, hy₀_S, ?_⟩
       rw [dist_eq_norm]
       have hdiff : y - y₀ = insertCoord k (projU4 k (dropCoord k y), y k) := by
-        dsimp [y₀]; rw [← insertCoord_dropCoord k y]
         ext i; by_cases hik : i = k
-        · subst hik; simp [insertCoord_apply_same]
+        · subst hik
+          change y k - insertCoord k (projV4 k (dropCoord k y), 0) k = insertCoord k (projU4 k (dropCoord k y), y k) k
+          rw [insertCoord_apply_same, insertCoord_apply_same, sub_zero]
         · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-          simp [insertCoord_apply_succAbove]
+          change y (k.succAbove j) - insertCoord k (projV4 k (dropCoord k y), 0) (k.succAbove j) =
+            insertCoord k (projU4 k (dropCoord k y), y k) (k.succAbove j)
+          rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
           have hadd := congrArg (fun v : Euc4 => v j) (projU4_add_projV4 k (dropCoord k y))
-          change projU4 k (dropCoord k y) j + projV4 k (dropCoord k y) j = dropCoord k y j at hadd
+          change projU4 k (dropCoord k y) j + projV4 k (dropCoord k y) j = y (k.succAbove j) at hadd
           linarith only [hadd]
       rw [hdiff]; exact (norm_insertCoord_le k _ _).trans_lt (by linarith only [hu, hk, hε_pos])
     obtain ⟨y₁, _, hyV⟩ := Set.mem_iUnion₂.mp (hε_sub hy_th)
@@ -191,7 +194,7 @@ theorem exists_local_milnor_cancellation_5d
           Metric.isOpen_ball (hU₁_open.inter hOa)
       refine ⟨Metric.ball (0 : Euc5) r_p ∩ φ_p.symm ⁻¹' U₂, T, hO_euc,
         ⟨by rw [Metric.mem_ball, dist_zero_right, hy.1]; linarith only [hrp], hy₁ rfl, hT_Fa⟩,
-        hT_pos, Set.inter_subset_left, fun z hz => ⟨fun t ht => hU₁_sub ⟨hI_Ut ht, hz.2.1⟩, hz.2.2⟩⟩
+        hT_pos, Set.inter_subset_left, fun z hz => ⟨fun t ht => hU₁_sub (Set.mk_mem_prod (hI_Ut ht) hz.2.1), hz.2.2⟩⟩
     choose V_y T_y hVy_open hy_Vy hTy_pos _ hVy_prop using fun y : S_sp => hloc y.1 y.2
     obtain ⟨S, hS_cov⟩ := hSsp_cpt.elim_finite_subcover (fun y : S_sp => V_y y) hVy_open
       fun z hz => Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hy_Vy ⟨z, hz⟩⟩
@@ -208,13 +211,16 @@ theorem exists_local_milnor_cancellation_5d
       rw [Metric.mem_thickening_iff]; refine ⟨y₀, hy₀_S, ?_⟩
       rw [dist_eq_norm]
       have hdiff : y - y₀ = insertCoord k (projV4 k (dropCoord k y), y k) := by
-        dsimp [y₀]; rw [← insertCoord_dropCoord k y]
         ext i; by_cases hik : i = k
-        · subst hik; simp [insertCoord_apply_same]
+        · subst hik
+          change y k - insertCoord k (projU4 k (dropCoord k y), 0) k = insertCoord k (projV4 k (dropCoord k y), y k) k
+          rw [insertCoord_apply_same, insertCoord_apply_same, sub_zero]
         · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-          simp [insertCoord_apply_succAbove]
+          change y (k.succAbove j) - insertCoord k (projU4 k (dropCoord k y), 0) (k.succAbove j) =
+            insertCoord k (projV4 k (dropCoord k y), y k) (k.succAbove j)
+          rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
           have hadd := congrArg (fun v : Euc4 => v j) (projU4_add_projV4 k (dropCoord k y))
-          change projU4 k (dropCoord k y) j + projV4 k (dropCoord k y) j = dropCoord k y j at hadd
+          change projU4 k (dropCoord k y) j + projV4 k (dropCoord k y) j = y (k.succAbove j) at hadd
           linarith only [hadd]
       rw [hdiff]; exact (norm_insertCoord_le k _ _).trans_lt (by linarith only [hv, hk, hε_pos])
     obtain ⟨y₁, _, hyV⟩ := Set.mem_iUnion₂.mp (hε_sub hy_th)
@@ -259,25 +265,26 @@ theorem exists_local_milnor_cancellation_5d
         change ‖if i.1 = 0 ∧ D.su ∧ 0 < k.1 then -y i else if i.1 = 4 ∧ D.sv ∧ k.1 < 4 then -y i else y i‖ ^ 2 = ‖y i‖ ^ 2
         split_ifs <;> simp
       nlinarith only [hsq', norm_nonneg y', norm_nonneg y]
+    have hy'_abs : ∀ i : Fin 5, ‖y' i‖ = ‖y i‖ := fun i => by
+      change ‖if i.1 = 0 ∧ D.su ∧ 0 < k.1 then -y i else if i.1 = 4 ∧ D.sv ∧ k.1 < 4 then -y i else y i‖ = ‖y i‖
+      split_ifs <;> simp
     have hy'_V : ‖projV4 k (dropCoord k y')‖ = 3 * r_q / 4 := by
       have hsq' : ‖projV4 k (dropCoord k y')‖ ^ 2 = ‖projV4 k (dropCoord k y)‖ ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
         refine Finset.sum_congr rfl fun j _ => ?_
-        dsimp [projV4, dropCoord, y']
-        split_ifs with hge
-        · change ‖if (k.succAbove j).1 = 0 ∧ D.su ∧ 0 < k.1 then -y (k.succAbove j) else if (k.succAbove j).1 = 4 ∧ D.sv ∧ k.1 < 4 then -y (k.succAbove j) else y (k.succAbove j)‖ ^ 2 = ‖y (k.succAbove j)‖ ^ 2
-          split_ifs <;> simp
-        · rfl
+        rw [projV4_apply, projV4_apply]
+        by_cases hlt : j.1 < k.1
+        · simp [hlt]
+        · simp only [hlt, ↓reduceIte, dropCoord_apply_coord, hy'_abs]
       rw [hv] at hsq'; nlinarith only [hsq', norm_nonneg (projV4 k (dropCoord k y')), hrq]
     have hy'_U : ‖projU4 k (dropCoord k y')‖ ≤ ε_uq := by
       have hsq' : ‖projU4 k (dropCoord k y')‖ ^ 2 = ‖projU4 k (dropCoord k y)‖ ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
         refine Finset.sum_congr rfl fun j _ => ?_
-        dsimp [projU4, dropCoord, y']
-        split_ifs with hlt
-        · change ‖if (k.succAbove j).1 = 0 ∧ D.su ∧ 0 < k.1 then -y (k.succAbove j) else if (k.succAbove j).1 = 4 ∧ D.sv ∧ k.1 < 4 then -y (k.succAbove j) else y (k.succAbove j)‖ ^ 2 = ‖y (k.succAbove j)‖ ^ 2
-          split_ifs <;> simp
-        · rfl
+        rw [projU4_apply, projU4_apply]
+        by_cases hlt : j.1 < k.1
+        · simp only [hlt, ↓reduceIte, dropCoord_apply_coord, hy'_abs]
+        · simp [hlt]
       have hEq : ‖projU4 k (dropCoord k y')‖ = ‖projU4 k (dropCoord k y)‖ := by
         nlinarith only [hsq', norm_nonneg (projU4 k (dropCoord k y')), norm_nonneg (projU4 k (dropCoord k y))]
       rw [hEq]
@@ -285,8 +292,10 @@ theorem exists_local_milnor_cancellation_5d
       linarith only [hu, B.hRcap_bounds.1, h1, hεuq_pos]
     have hy'_k : |y' k| ≤ ε_uq := by
       have hEq : y' k = y k := by
-        dsimp [y']; change (if k.1 = 0 ∧ D.su ∧ 0 < k.1 then _ else if k.1 = 4 ∧ D.sv ∧ k.1 < 4 then _ else y k) = y k
-        simp [lt_irrefl]
+        have h1 : ¬ (k.1 = 0 ∧ D.su ∧ 0 < k.1) := fun h => by omega
+        have h2 : ¬ (k.1 = 4 ∧ D.sv ∧ k.1 < 4) := fun h => by omega
+        change (if k.1 = 0 ∧ D.su ∧ 0 < k.1 then -y k else if k.1 = 4 ∧ D.sv ∧ k.1 < 4 then -y k else y k) = y k
+        simp only [h1, h2, ↓reduceIte]
       rw [hEq]; have h1 : s_q' ≤ ε_uq / 2 := min_le_right _ _; linarith only [hk, h1, hεuq_pos]
     rw [D.hφq'_symm]
     exact hεuq_tr y' (by rw [Metric.mem_closedBall, dist_zero_right, hy'_norm]; rwa [Metric.mem_closedBall, dist_zero_right] at hy) hy'_V hy'_U hy'_k
@@ -302,9 +311,9 @@ theorem exists_local_milnor_cancellation_5d
   have hba_4η : 4 * η < b - a := by
     have h1 : η ≤ r_p ^ 2 / 4 := min_le_left _ _
     have h2 : η ≤ r_q ^ 2 / 4 := min_le_right _ _
-    linarith only [h1, h2, hFa_p, hFpq_lt, hFq_b]
-  have hFp_gt : a + 2 * η < F p := by have : η ≤ r_p ^ 2 / 4 := min_le_left _ _; linarith only [this, hFa_p, hrp]
-  have hFq_lt : F q < b - 2 * η := by have : η ≤ r_q ^ 2 / 4 := min_le_right _ _; linarith only [this, hFq_b, hrq]
+    nlinarith only [h1, h2, hFa_p, hFpq_lt, hFq_b, hrp, hrq]
+  have hFp_gt : a + 2 * η < F p := by have : η ≤ r_p ^ 2 / 4 := min_le_left _ _; nlinarith only [this, hFa_p, hrp]
+  have hFq_lt : F q < b - 2 * η := by have : η ≤ r_q ^ 2 / 4 := min_le_right _ _; nlinarith only [this, hFq_b, hrq]
   -- Pick `δ_hi ∈ (0, δ_x / 2]` so `|mobiusSP (-(1+δ_hi))| < s_p' / 2` and `|mobiusSQ (1+δ_hi)| < s_q' / 10`!
   let δ_hi : ℝ := min (δ_x / 2) (min (Real.exp (-T_big) / 4) (Real.exp (-T_big) / 20))
   have hδhi_pos : 0 < δ_hi := lt_min (half_pos hδx_pos) (lt_min (by positivity) (by positivity))
@@ -348,22 +357,22 @@ theorem exists_local_milnor_cancellation_5d
     spine_disjoint_of_transit_5d hF hXcut₀_eq hX_nn hΦ₀0 hΦ₀_add hΦ₀_sm hΦ₀_curve
       hrp hrq hsp'_pos hsp'_lt hsq'_pos hsq'_lt hRch_pos hδhi_pos (by linarith only [hδhi_le, hδx_pos]) hδx_lt
       hφp_ma hcb_p hφp_W₀ hφq_W₀ hφpq_disj hφp_F hφp_X D hψ_ma hψ_tgt hψ_W₀ hψ_P hψ_Q hψ_X
-      ((hmobSP_hi _ ⟨by linarith only [hδhi_pos], by linarith only [hδhi_pos]⟩).trans (by linarith only [hsp'_lt]))
-      ((hmobSQ_hi _ ⟨by linarith only [hδhi_pos], by linarith only [hδhi_pos]⟩).trans (by linarith only [hsq'_lt]))
+      ((hmobSP_hi _ ⟨by linarith only [hδhi_pos], by linarith only [hδhi_pos]⟩).trans (by linarith only [hsp'_lt, hrp]))
+      ((hmobSQ_hi _ ⟨by linarith only [hδhi_pos], by linarith only [hδhi_pos]⟩).trans (by linarith only [hsq'_lt, hrq]))
   have hdrop0 : ∀ x : ℝ, dropCoord k (EuclideanSpace.single k x) = 0 := fun x => by
-    ext j; dsimp [dropCoord]; rw [EuclideanSpace.single_apply, if_neg (k.succAbove_ne j)]
+    ext j; rw [dropCoord_apply_coord, euc5_single_apply, if_neg (k.succAbove_ne j)]; rfl
   have hexp0 : ∀ s : ℝ, expScale4 k s 0 = 0 := fun s => by simp [expScale4]
   have hsingle_tgt : ∀ x : ℝ, |x| < 1 + δ_x → EuclideanSpace.single k x ∈ ψ_ch.target := fun x hx => by
-    rw [hψ_tgt, hdrop0, norm_zero]; exact ⟨hRch_pos, by simpa [EuclideanSpace.single_apply] using hx⟩
+    rw [hψ_tgt]; simp only [Set.mem_setOf_eq, hdrop0, norm_zero]; exact ⟨hRch_pos, by simpa [euc5_single_apply] using hx⟩
   -- Check spine `F` bounds on `[-(1 + δ_hi), 1 + δ_hi]` to extract `R_out > 0` by compactness!
   have hspine_ht : ∀ x ∈ Set.Icc (-(1 + δ_hi)) (1 + δ_hi),
       a + 2 * η < F (ψ_ch.symm (EuclideanSpace.single k x)) ∧
       F (ψ_ch.symm (EuclideanSpace.single k x)) < b - 2 * η := by
     intro x hx
     by_cases h1 : x ≤ -1
-    · have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [hx.1, hδhi_le, hδx_pos], by linarith only [h1, hδx_pos]⟩)
+    · have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [hx.1, hδhi_le, hδx_pos], by linarith only [h1, hδx_pos]⟩)
       have hlt_xp : x < -Real.tanh (T_big / 2) := h1.trans_lt (tanh_ratio_identities T_big).1.1
-      rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+      rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hmb := hmobSP_hi x ⟨hx.1, h1⟩
       have hcb : insertCoord k (0, mobiusSP s_p' T_big x) ∈ Metric.closedBall (0 : Euc5) r_p := by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -375,7 +384,7 @@ theorem exists_local_milnor_cancellation_5d
         rw [← sq_abs (mobiusSP s_p' T_big x)]
         have : |mobiusSP s_p' T_big x| < r_p := by linarith only [hmb, hsp'_lt, hrp]
         nlinarith only [this, abs_nonneg (mobiusSP s_p' T_big x), hrp]
-      exact ⟨by nlinarith only [hFp_gt, sq_nonneg (mobiusSP s_p' T_big x)], by linarith only [hsq_lt', hFpq_lt, hFq_lt, hrq]⟩
+      exact ⟨by nlinarith only [hFp_gt, sq_nonneg (mobiusSP s_p' T_big x)], by nlinarith only [hsq_lt', hFpq_lt, hFq_lt, hrq]⟩
     · push Not at h1
       by_cases h2 : x < 1
       · have hle := hspine_le_Fq x ⟨h1, by linarith only [h2, hδhi_pos]⟩ 0 le_rfl
@@ -383,9 +392,9 @@ theorem exists_local_milnor_cancellation_5d
         rw [D.hΦs0] at hle hge
         exact ⟨by linarith only [hFp_gt, hge], by linarith only [hle, hFq_lt]⟩
       · push Not at h2
-        have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [h2, hδx_pos], by linarith only [hx.2, hδhi_le, hδx_pos]⟩)
+        have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [h2, hδx_pos], by linarith only [hx.2, hδhi_le, hδx_pos]⟩)
         have hgt_xq : Real.tanh (T_big / 2) < x := (tanh_ratio_identities T_big).2.1.2.trans_le h2
-        rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+        rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
         have hmb := hmobSQ_hi x ⟨h2, hx.2⟩
         have hcb : insertCoord k (0, mobiusSQ (s_q' / 5) T_big x) ∈ Metric.closedBall (0 : Euc5) r_q := by
           rw [Metric.mem_closedBall, dist_zero_right]
@@ -397,16 +406,16 @@ theorem exists_local_milnor_cancellation_5d
           rw [← sq_abs (mobiusSQ (s_q' / 5) T_big x)]
           have : |mobiusSQ (s_q' / 5) T_big x| < r_q := by linarith only [hmb, hsq'_lt, hrq]
           nlinarith only [this, abs_nonneg (mobiusSQ (s_q' / 5) T_big x), hrq]
-        exact ⟨by linarith only [hsq_lt', hFpq_lt, hFp_gt, hrp], by nlinarith only [hFq_lt, sq_nonneg (mobiusSQ (s_q' / 5) T_big x)]⟩
+        exact ⟨by nlinarith only [hsq_lt', hFpq_lt, hFp_gt, hrp], by nlinarith only [hFq_lt, sq_nonneg (mobiusSQ (s_q' / 5) T_big x)]⟩
   have hspine_hi_p : ∀ x ∈ Set.Icc (-Real.tanh (T_big / 2)) (1 + δ_hi),
       F p + s_p' ^ 2 / 2 < F (ψ_ch.symm (EuclideanSpace.single k x)) := by
     intro x hx
     by_cases h1 : x < 1
     · have := hspine_ge_sp x ⟨hx.1, h1⟩; nlinarith only [this, hsp'_pos]
     · push Not at h1
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [h1, hδx_pos], by linarith only [hx.2, hδhi_le, hδx_pos]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [h1, hδx_pos], by linarith only [hx.2, hδhi_le, hδx_pos]⟩)
       have hgt_xq : Real.tanh (T_big / 2) < x := (tanh_ratio_identities T_big).2.1.2.trans_le h1
-      rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+      rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hmb := hmobSQ_hi x ⟨h1, hx.2⟩
       have hcb : insertCoord k (0, mobiusSQ (s_q' / 5) T_big x) ∈ Metric.closedBall (0 : Euc5) r_q := by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -425,9 +434,9 @@ theorem exists_local_milnor_cancellation_5d
     by_cases h1 : -1 < x
     · have := hspine_le_sq x ⟨h1, hx.2⟩; nlinarith only [this, hsq'_pos]
     · push Not at h1
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [hx.1, hδhi_le, hδx_pos], by linarith only [h1, hδx_pos]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [hx.1, hδhi_le, hδx_pos], by linarith only [h1, hδx_pos]⟩)
       have hlt_xp : x < -Real.tanh (T_big / 2) := h1.trans_lt (tanh_ratio_identities T_big).1.1
-      rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+      rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hmb := hmobSP_hi x ⟨hx.1, h1⟩
       have hcb : insertCoord k (0, mobiusSP s_p' T_big x) ∈ Metric.closedBall (0 : Euc5) r_p := by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -444,33 +453,37 @@ theorem exists_local_milnor_cancellation_5d
   have hFψ_cont : ContinuousOn (fun p : Euc4 × ℝ => F (ψ_ch.symm (insertCoord k p)))
       (Metric.ball (0 : Euc4) R_ch ×ˢ Set.Ioo (-(1 + δ_x)) (1 + δ_x)) := by
     refine (hF.continuous.comp_continuousOn (ψ_ch.continuousOn_symm.comp (insertCoord k).continuous.continuousOn ?_))
-    rintro ⟨w, x⟩ ⟨hw, hx⟩; rw [hψ_tgt, dropCoord_insertCoord, insertCoord_apply_same]
+    rintro ⟨w, x⟩ ⟨hw, hx⟩; rw [hψ_tgt]; simp only [Set.mem_setOf_eq, dropCoord_insertCoord, insertCoord_apply_same]
     exact ⟨by rwa [Metric.mem_ball, dist_zero_right] at hw, abs_lt.mpr hx⟩
   have hFψ_at : ∀ x ∈ Set.Icc (-(1 + δ_hi)) (1 + δ_hi), ContinuousAt (fun p : Euc4 × ℝ => F (ψ_ch.symm (insertCoord k p))) (0, x) := fun x hx =>
     hFψ_cont.continuousAt ((Metric.isOpen_ball.prod isOpen_Ioo).mem_nhds
       ⟨Metric.mem_ball_self hRch_pos, by linarith only [hx.1, hδhi_le, hδx_pos], by linarith only [hx.2, hδhi_le, hδx_pos]⟩)
   have h0_ins : ∀ x : ℝ, insertCoord k (0, x) = EuclideanSpace.single k x := fun x => by
     ext i; by_cases hik : i = k
-    · subst hik; simp [insertCoord_apply_same, EuclideanSpace.single_apply]
-    · simp [insertCoord_apply_ne k hik, EuclideanSpace.single_apply, hik]
+    · subst hik; simp [insertCoord_apply_same, euc5_single_apply]
+    · simp [insertCoord_apply_ne k hik, euc5_single_apply, hik]
   have htube_ht_lo : ∀ᶠ w in 𝓝 (0 : Euc4), ∀ x ∈ Set.Icc (-(1 + δ_hi)) (1 + δ_hi), a + 2 * η < F (ψ_ch.symm (insertCoord k (w, x))) :=
-    metric_tube_Icc_zero (f := fun p => -(F (ψ_ch.symm (insertCoord k p)))) (c := -(a + 2 * η))
-      (fun x hx => (hFψ_at x hx).neg) (fun x hx => by dsimp only; rw [h0_ins]; linarith only [(hspine_ht x hx).1])
-      |>.mono fun w hw x hx => by linarith only [hw x hx]
+    (metric_tube_Icc_zero (f := fun p : Euc4 × ℝ => -(F (ψ_ch.symm (insertCoord k p))))
+      (x₀ := (0 : Euc4)) (a := -(1 + δ_hi)) (b := 1 + δ_hi) (c := -(a + 2 * η))
+      (fun x hx => (hFψ_at x hx).neg) (fun x hx => by rw [h0_ins]; linarith only [(hspine_ht x hx).1])).mono
+      fun w hw x hx => by linarith only [hw x hx]
   have htube_ht_hi : ∀ᶠ w in 𝓝 (0 : Euc4), ∀ x ∈ Set.Icc (-(1 + δ_hi)) (1 + δ_hi), F (ψ_ch.symm (insertCoord k (w, x))) < b - 2 * η :=
-    metric_tube_Icc_zero (f := fun p => F (ψ_ch.symm (insertCoord k p))) (c := b - 2 * η)
-      hFψ_at (fun x hx => by dsimp only; rw [h0_ins]; exact (hspine_ht x hx).2)
+    metric_tube_Icc_zero (f := fun p : Euc4 × ℝ => F (ψ_ch.symm (insertCoord k p)))
+      (x₀ := (0 : Euc4)) (a := -(1 + δ_hi)) (b := 1 + δ_hi) (c := b - 2 * η)
+      hFψ_at (fun x hx => by rw [h0_ins]; exact (hspine_ht x hx).2)
   have htube_p : ∀ᶠ w in 𝓝 (0 : Euc4), ∀ x ∈ Set.Icc (-Real.tanh (T_big / 2)) (1 + δ_hi),
       F p + s_p' ^ 2 / 2 < F (ψ_ch.symm (insertCoord k (w, x))) :=
-    metric_tube_Icc_zero (f := fun p => -(F (ψ_ch.symm (insertCoord k p)))) (c := -(F p + s_p' ^ 2 / 2))
+    (metric_tube_Icc_zero (f := fun p : Euc4 × ℝ => -(F (ψ_ch.symm (insertCoord k p))))
+      (x₀ := (0 : Euc4)) (a := -Real.tanh (T_big / 2)) (b := 1 + δ_hi) (c := -(F p + s_p' ^ 2 / 2))
       (fun x hx => (hFψ_at x ⟨by linarith only [hx.1, (tanh_ratio_identities T_big).1.1, hδhi_pos], hx.2⟩).neg)
-      (fun x hx => by dsimp only; rw [h0_ins]; linarith only [hspine_hi_p x hx])
-      |>.mono fun w hw x hx => by linarith only [hw x hx]
+      (fun x hx => by rw [h0_ins]; linarith only [hspine_hi_p x hx])).mono
+      fun w hw x hx => by linarith only [hw x hx]
   have htube_q : ∀ᶠ w in 𝓝 (0 : Euc4), ∀ x ∈ Set.Icc (-(1 + δ_hi)) (Real.tanh (T_big / 2)),
       F (ψ_ch.symm (insertCoord k (w, x))) < F q - (s_q' / 5) ^ 2 / 2 :=
-    metric_tube_Icc_zero (f := fun p => F (ψ_ch.symm (insertCoord k p))) (c := F q - (s_q' / 5) ^ 2 / 2)
+    metric_tube_Icc_zero (f := fun p : Euc4 × ℝ => F (ψ_ch.symm (insertCoord k p)))
+      (x₀ := (0 : Euc4)) (a := -(1 + δ_hi)) (b := Real.tanh (T_big / 2)) (c := F q - (s_q' / 5) ^ 2 / 2)
       (fun x hx => hFψ_at x ⟨hx.1, by linarith only [hx.2, (tanh_ratio_identities T_big).2.1.2, hδhi_pos]⟩)
-      (fun x hx => by dsimp only; rw [h0_ins]; exact hspine_lo_q x hx)
+      (fun x hx => by rw [h0_ins]; exact hspine_lo_q x hx)
   obtain ⟨r_tube, hrtube_pos, hrtube_sub⟩ := Metric.eventually_nhds_iff.mp
     (htube_ht_lo.and (htube_ht_hi.and (htube_p.and htube_q)))
   let R_out : ℝ := min (r_tube / 2) (min (R_ch / 4) (min (Real.exp (-T_big) * r_p / 8) (Real.exp (-T_big) * r_q / 8)))
@@ -559,19 +572,26 @@ theorem exists_local_milnor_cancellation_5d
       have hw_d : HasDerivAt (fun u => expScale4 k u w)
           ((-2 : ℝ) • projU4 k (expScale4 k s w) + (2 : ℝ) • projV4 k (expScale4 k s w)) s := by
         have hu : HasDerivAt (fun u => Real.exp (-2 * u) • projU4 k w) ((-2 * Real.exp (-2 * s)) • projU4 k w) s := by
-          convert ((Real.hasDerivAt_exp (-2 * s)).comp s ((hasDerivAt_id s).const_mul (-2))).smul_const (projU4 k w) using 1; congr 1; ring
+          have h1 := (((hasDerivAt_id s).const_mul (-2)).exp).smul_const (projU4 k w)
+          exact h1.congr_deriv (by dsimp only [id]; congr 1; ring)
         have hv : HasDerivAt (fun u => Real.exp (2 * u) • projV4 k w) ((2 * Real.exp (2 * s)) • projV4 k w) s := by
-          convert ((Real.hasDerivAt_exp (2 * s)).comp s ((hasDerivAt_id s).const_mul 2)).smul_const (projV4 k w) using 1; congr 1; ring
-        convert hu.add hv using 1
+          have h1 := (((hasDerivAt_id s).const_mul 2).exp).smul_const (projV4 k w)
+          exact h1.congr_deriv (by dsimp only [id]; congr 1; ring)
+        have hsum : HasDerivAt (fun u => expScale4 k u w)
+            ((-2 * Real.exp (-2 * s)) • projU4 k w + (2 * Real.exp (2 * s)) • projV4 k w) s := hu.add hv
+        refine hsum.congr_deriv ?_
         dsimp [expScale4]; rw [map_add, map_add, map_smul, map_smul, map_smul, map_smul,
           projU4_projU4, projU4_projV4, projV4_projU4, projV4_projV4, smul_zero, smul_zero, add_zero, zero_add, smul_smul, smul_smul]
       have he : HasDerivAt (fun u => (1 + x₀) * Real.exp (2 * u)) (2 * (1 + x₀) * Real.exp (2 * s)) s := by
-        convert ((Real.hasDerivAt_exp (2 * s)).comp s ((hasDerivAt_id s).const_mul 2)).const_mul (1 + x₀) using 1; ring
+        have h1 := (((hasDerivAt_id s).const_mul 2).exp).const_mul (1 + x₀)
+        exact h1.congr_deriv (by dsimp only [id]; ring)
       have hd1 : HasDerivAt (rk x₀) (1 - (rk x₀ s) ^ 2) s := by
-        convert (he.sub_const (1 - x₀)).div (he.add_const (1 - x₀)) (hden_pos s).ne' using 1
-        dsimp [rk]; field_simp [(hden_pos s).ne']; ring
-      convert (insertCoord k).hasFDerivAt.comp_hasDerivAt s (hw_d.prodMk hd1) using 1
-      ext i; by_cases hik : i = k
+        have hd := (he.sub_const (1 - x₀)).div (he.add_const (1 - x₀)) (hden_pos s).ne'
+        exact hd.congr_deriv (by dsimp [rk]; field_simp [(hden_pos s).ne']; ring)
+      have hcomp := (insertCoord k).hasFDerivAt.comp_hasDerivAt s (hw_d.prodMk hd1)
+      refine hcomp.congr_deriv ?_
+      ext i
+      by_cases hik : i = k
       · subst hik; simp [γ, modelMorseVF, insertCoord_apply_same, lt_irrefl]
       · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
         dsimp [γ, modelMorseVF]; rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
@@ -592,24 +612,29 @@ theorem exists_local_milnor_cancellation_5d
           (hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (hγ_tgt s hsI)))).contDiffAt
       have hd_comp := (htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s (hγ_d s)
       have hvec : fderiv ℝ (e ∘ ψ_ch.symm) (γ s) (modelMorseVF k (γ s)) = chartVec e D.X_str_cut.toFun (e (ψ_ch.symm (γ s))) := by
-        rw [← hψ_X _ (hγ_tgt s hsI)]; dsimp only [chartVec]
+        rw [← hψ_X _ (hγ_tgt s hsI)]; unfold chartVec tangentSpaceCastModel
+        change fderiv ℝ (e ∘ ψ_ch.symm) (γ s)
+            (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (γ s)) (D.X_str.toFun (ψ_ch.symm (γ s)))) =
+          mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (e.symm (e (ψ_ch.symm (γ s)))) (D.X_str_cut.toFun (e.symm (e (ψ_ch.symm (γ s)))))
         rw [e.left_inv hmem, D.hXstrcut_eq _ (hψ_W₀ (ψ_ch.map_target (hγ_tgt s hsI)))]
-        have h1 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (γ s) (f := ψ_ch.symm) (g := e)
-          ((he_cd.contMDiffAt (e.open_source.mem_nhds hmem)).mdifferentiableAt (by simp))
-          ((hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (hγ_tgt s hsI))).mdifferentiableAt (by simp))
         have hmf : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (γ s) = fderiv ℝ (e ∘ ψ_ch.symm) _ := mfderiv_model_eq_fderiv _ _
-        rw [← hmf, h1, ContinuousLinearMap.comp_apply]
-        have hcomp2 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (γ s)) (f := ψ_ch) (g := ψ_ch.symm)
-          (by rw [ψ_ch.right_inv (hγ_tgt s hsI)]; exact (hψ_cd.contMDiffAt (ψ_ch.open_target.mem_nhds (hγ_tgt s hsI))).mdifferentiableAt (by simp))
-          (((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s hsI)))).mdifferentiableAt (by simp))
-        rw [ψ_ch.right_inv (hγ_tgt s hsI)] at hcomp2
-        have hev : (ψ_ch.symm ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (γ s))] id :=
-          Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s hsI))) fun z hz => ψ_ch.left_inv hz
-        have hid : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (ψ_ch.symm ∘ ψ_ch) (ψ_ch.symm (γ s)) = ContinuousLinearMap.id ℝ _ := by
-          rw [hev.mfderiv_eq, mfderiv_id]
-        rw [hid] at hcomp2
-        rw [(congrArg (fun L => L (D.X_str.toFun (ψ_ch.symm (γ s)))) hcomp2).symm]
-      simpa [Function.comp_def, hvec] using hd_comp
+        rw [← hmf]
+        have hd_ef : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ ψ_ch.symm) (ψ_ch (ψ_ch.symm (γ s))) := by
+          rw [ψ_ch.right_inv (hγ_tgt s hsI)]
+          exact (htrans_cd.differentiableAt (by simp)).mdifferentiableAt
+        have hd_ψ : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm (γ s)) :=
+          ((contMDiffOn_of_mem_maximalAtlas hψ_ma).contMDiffAt
+            (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s hsI)))).mdifferentiableAt (by simp)
+        have hcomp := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (ψ_ch.symm (γ s)) hd_ef hd_ψ
+        rw [ψ_ch.right_inv (hγ_tgt s hsI)] at hcomp
+        have hev : ((e ∘ ψ_ch.symm) ∘ ψ_ch) =ᶠ[𝓝 (ψ_ch.symm (γ s))] e :=
+          Filter.eventually_of_mem (ψ_ch.open_source.mem_nhds (ψ_ch.map_target (hγ_tgt s hsI))) fun z hz => by
+            change e (ψ_ch.symm (ψ_ch z)) = e z; rw [ψ_ch.left_inv hz]
+        have heq : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ((e ∘ ψ_ch.symm) ∘ ψ_ch) (ψ_ch.symm (γ s)) =
+            mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (ψ_ch.symm (γ s)) := hev.mfderiv_eq
+        rw [heq] at hcomp
+        exact (congrArg (fun L => L (D.X_str.toFun (ψ_ch.symm (γ s)))) hcomp).symm
+      exact hd_comp.congr_deriv hvec
     rcases eq_or_lt_of_le (ha.trans hb) with h0 | hlt
     · intro t ht; have : t = 0 := le_antisymm (ht.2.trans (by linarith only [ha, hb, h0])) ((by linarith only [ha, hb, h0] : 0 ≤ a_t).trans ht.1)
       subst this; rw [D.hΦs0, expScale4_zero, show rk x₀ 0 = x₀ by dsimp [rk]; rw [mul_zero, Real.exp_zero, mul_one]; ring]
@@ -640,8 +665,8 @@ theorem exists_local_milnor_cancellation_5d
   have hBfwd_sub : B_fwd ⊆ ψ_ch.target := fun y hy => by
     rw [hψ_tgt]
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     refine ⟨hdn.trans_lt (by linarith only [hRout_lt_Rch, hRout_pos]), ?_⟩
     rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
     · rw [heq, abs_neg, abs_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos])]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_x]
@@ -649,8 +674,8 @@ theorem exists_local_milnor_cancellation_5d
   have hBbwd_sub : B_bwd ⊆ ψ_ch.target := fun y hy => by
     rw [hψ_tgt]
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     refine ⟨hdn.trans_lt (by linarith only [hRout_lt_Rch, hRout_pos]), ?_⟩
     rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
     · rw [heq, abs_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos])]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_x]
@@ -665,8 +690,8 @@ theorem exists_local_milnor_cancellation_5d
     refine (isCompact_closedBall (0 : Euc5) (R_out + L_mod)).of_isClosed_subset hcl fun y hy => ?_
     rw [Metric.mem_closedBall, dist_zero_right, ← insertCoord_dropCoord k y]
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     have hkn : |y k| ≤ L_mod := by
       rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
       · rw [heq, abs_neg, abs_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos])]
@@ -682,8 +707,8 @@ theorem exists_local_milnor_cancellation_5d
     refine (isCompact_closedBall (0 : Euc5) (R_out + L_mod)).of_isClosed_subset hcl fun y hy => ?_
     rw [Metric.mem_closedBall, dist_zero_right, ← insertCoord_dropCoord k y]
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     have hkn : |y k| ≤ L_mod := by
       rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
       · rw [heq, abs_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos])]
@@ -699,9 +724,9 @@ theorem exists_local_milnor_cancellation_5d
       F (ψ_ch.symm (EuclideanSpace.single k x)) < F (ψ_ch.symm y) := by
     intro y hy x hx
     have hFx_le : F (ψ_ch.symm (EuclideanSpace.single k x)) ≤ F p + (mobiusSP s_p' T_big (-L_box)) ^ 2 := by
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by dsimp [L_box] at hx; linarith only [hx.1, hδbox_pos, hδbox_le_x], by linarith only [hx.2, hδx_pos]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by dsimp [L_box] at hx; linarith only [hx.1, hδbox_pos, hδbox_le_x], by linarith only [hx.2, hδx_pos]⟩)
       have hlt_xp : x < -Real.tanh (T_big / 2) := hx.2.trans_lt (tanh_ratio_identities T_big).1.1
-      rw [hψ_P _ htgt (by simpa [EuclideanSpace.single_apply] using hlt_xp), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+      rw [hψ_P _ htgt (by simpa [euc5_single_apply] using hlt_xp), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hmb := hmobSP_hi x ⟨by dsimp [L_box] at hx; linarith only [hx.1, hδbox_pos, hδbox_le_hi], hx.2⟩
       have hcb : insertCoord k (0, mobiusSP s_p' T_big x) ∈ Metric.closedBall (0 : Euc5) r_p := by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -717,20 +742,20 @@ theorem exists_local_milnor_cancellation_5d
       nlinarith only [hmono, hnp]
     have hFy_gt : F p + (mobiusSP s_p' T_big (-L_box)) ^ 2 < F (ψ_ch.symm y) := by
       have hdn : ‖dropCoord k y‖ ≤ R_out := by
-        have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
-        rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+        have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
+        rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
       by_cases hyP : y k < -Real.tanh (T_big / 2)
       · rw [hψ_P y (hBfwd_sub hy) hyP]
         have hev : expScale4 k (T_big / 2) (dropCoord k y) = Real.exp T_big • dropCoord k y := by
           dsimp [expScale4]; rw [hy.1, smul_zero, zero_add]
-          have h1 : projV4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+          have h1 : projV4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, zero_add] at h
           rw [h1]; congr 1; ring
         have hmb_lt : |mobiusSP s_p' T_big (y k)| < s_p' := by
           by_cases hle1 : y k ≤ -1
           · exact (hmobSP_hi (y k) ⟨by
               rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
               · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]
-              · linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hle1⟩).trans (by linarith only [hsp'_pos])
+              · dsimp [L_mod] at hle; linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hle1⟩).trans (by linarith only [hsp'_pos])
           · push Not at hle1
             have hpos : 0 < mobiusSP s_p' T_big (y k) := by
               dsimp [mobiusSP]; exact mul_pos (by positivity) (div_pos (by linarith only [hle1]) (by linarith only [hyP, (tanh_ratio_identities T_big).1.2]))
@@ -740,7 +765,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).1
               rw [div_lt_div_iff₀ (by linarith only [hyP, hI.2]) (by linarith only [hI.2])]; nlinarith only [hyP]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < s_p' * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc s_p' (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
         have hcb : insertCoord k (expScale4 k (T_big / 2) (dropCoord k y), mobiusSP s_p' T_big (y k)) ∈ Metric.closedBall (0 : Euc5) r_p := by
           rw [hev, Metric.mem_closedBall, dist_zero_right]
           refine (norm_insertCoord_le k _ _).trans ?_
@@ -778,7 +804,7 @@ theorem exists_local_milnor_cancellation_5d
             dsimp [mobiusSP]; exact mul_neg_of_pos_of_neg (by positivity) (div_neg_of_neg_of_pos (by dsimp [L_box]; linarith only [hδbox_pos]) (by dsimp [L_box]; linarith only [hδbox_pos]))
           rw [heq]; nlinarith only [hlt_m, hnp, sq_nonneg (Real.exp T_big * ‖dropCoord k y‖)]
         · have hdn_eq : ‖dropCoord k y‖ = R_out := by
-            have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+            have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
             rw [h1, heqR]
           have hlt_m : |mobiusSP s_p' T_big (-L_box)| < Real.exp T_big * R_out / 2 := by
             have hle_m : mobiusSP s_p' T_big (-L_mod) ≤ mobiusSP s_p' T_big (-L_box) := by
@@ -797,7 +823,7 @@ theorem exists_local_milnor_cancellation_5d
         have hI : y k ∈ Set.Icc (-Real.tanh (T_big / 2)) (1 + δ_hi) := ⟨hyP, by
           rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
           · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδhi_pos]
-          · linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩
+          · dsimp [L_mod] at hle; linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩
         have hFgt := (hRout_props (dropCoord k y) hdn).2.1 (y k) hI
         rw [insertCoord_dropCoord] at hFgt
         have hlt_m : |mobiusSP s_p' T_big (-L_box)| < s_p' / 2 := by
@@ -817,9 +843,9 @@ theorem exists_local_milnor_cancellation_5d
       F (ψ_ch.symm y) < F (ψ_ch.symm (EuclideanSpace.single k x)) := by
     intro y hy x hx
     have hFx_ge : F q - (mobiusSQ (s_q' / 5) T_big L_box) ^ 2 ≤ F (ψ_ch.symm (EuclideanSpace.single k x)) := by
-      have htgt := hsingle_tgt x (by rw [abs_le]; exact ⟨by linarith only [hx.1, hδx_pos], by dsimp [L_box] at hx; linarith only [hx.2, hδbox_pos, hδbox_le_x]⟩)
+      have htgt := hsingle_tgt x (by rw [abs_lt]; exact ⟨by linarith only [hx.1, hδx_pos], by dsimp [L_box] at hx; linarith only [hx.2, hδbox_pos, hδbox_le_x]⟩)
       have hgt_xq : Real.tanh (T_big / 2) < x := (tanh_ratio_identities T_big).2.1.2.trans_le hx.1
-      rw [hψ_Q _ htgt (by simpa [EuclideanSpace.single_apply] using hgt_xq), hdrop0, hexp0, EuclideanSpace.single_apply, if_pos rfl]
+      rw [hψ_Q _ htgt (by simpa [euc5_single_apply] using hgt_xq), hdrop0, hexp0, euc5_single_apply, if_pos rfl]
       have hmb := hmobSQ_hi x ⟨hx.1, by dsimp [L_box] at hx; linarith only [hx.2, hδbox_pos, hδbox_le_hi]⟩
       have hcb : insertCoord k (0, mobiusSQ (s_q' / 5) T_big x) ∈ Metric.closedBall (0 : Euc5) r_q := by
         rw [Metric.mem_closedBall, dist_zero_right]
@@ -835,20 +861,20 @@ theorem exists_local_milnor_cancellation_5d
       nlinarith only [hmono, hnp]
     have hFy_lt : F (ψ_ch.symm y) < F q - (mobiusSQ (s_q' / 5) T_big L_box) ^ 2 := by
       have hdn : ‖dropCoord k y‖ ≤ R_out := by
-        have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
-        rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+        have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
+        rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
       by_cases hyQ : Real.tanh (T_big / 2) < y k
       · rw [hψ_Q y (hBbwd_sub hy) hyQ]
         have hev : expScale4 k (-T_big / 2) (dropCoord k y) = Real.exp T_big • dropCoord k y := by
           dsimp [expScale4]; rw [hy.1, smul_zero, add_zero]
-          have h1 : projU4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+          have h1 : projU4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, add_zero] at h
           rw [h1]; congr 1; ring
         have hmb_lt : |mobiusSQ (s_q' / 5) T_big (y k)| < s_q' / 5 := by
           by_cases hge1 : 1 ≤ y k
           · exact (hmobSQ_hi (y k) ⟨hge1, by
               rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
               · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]
-              · linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩).trans (by linarith only [hsq'_pos])
+              · dsimp [L_mod] at hle; linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩).trans (by linarith only [hsq'_pos])
           · push Not at hge1
             have hpos : 0 < mobiusSQ (s_q' / 5) T_big (y k) := by
               dsimp [mobiusSQ]; exact mul_pos (by positivity) (div_pos (by linarith only [hge1]) (by linarith only [hyQ, (tanh_ratio_identities T_big).2.1.1]))
@@ -858,7 +884,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).2.1
               rw [div_lt_div_iff₀ (by linarith only [hyQ, hI.1]) (by linarith only [hI.1])]; nlinarith only [hyQ]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < (s_q' / 5) * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc (s_q' / 5) (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
         have hcb : insertCoord k (expScale4 k (-T_big / 2) (dropCoord k y), mobiusSQ (s_q' / 5) T_big (y k)) ∈ Metric.closedBall (0 : Euc5) r_q := by
           rw [hev, Metric.mem_closedBall, dist_zero_right]
           refine (norm_insertCoord_le k _ _).trans ?_
@@ -896,7 +923,7 @@ theorem exists_local_milnor_cancellation_5d
             dsimp [mobiusSQ]; exact mul_neg_of_pos_of_neg (by positivity) (div_neg_of_neg_of_pos (by dsimp [L_box]; linarith only [hδbox_pos]) (by dsimp [L_box]; linarith only [hδbox_pos]))
           rw [heq]; nlinarith only [hlt_m, hnp, sq_nonneg (Real.exp T_big * ‖dropCoord k y‖)]
         · have hdn_eq : ‖dropCoord k y‖ = R_out := by
-            have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+            have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
             rw [h1, heqR]
           have hlt_m : |mobiusSQ (s_q' / 5) T_big L_box| < Real.exp T_big * R_out / 2 := by
             have hle_m : mobiusSQ (s_q' / 5) T_big L_mod ≤ mobiusSQ (s_q' / 5) T_big L_box := by
@@ -914,7 +941,7 @@ theorem exists_local_milnor_cancellation_5d
         have hI : y k ∈ Set.Icc (-(1 + δ_hi)) (Real.tanh (T_big / 2)) := ⟨by
           rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
           · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδhi_pos]
-          · linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hyQ⟩
+          · dsimp [L_mod] at hle; linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hyQ⟩
         have hFlt := (hRout_props (dropCoord k y) hdn).2.2 (y k) hI
         rw [insertCoord_dropCoord] at hFlt
         have hlt_m : |mobiusSQ (s_q' / 5) T_big L_box| < s_q' / 10 := by
@@ -935,8 +962,8 @@ theorem exists_local_milnor_cancellation_5d
       (∀ t ∈ Set.Icc (0 : ℝ) T, D.Φ_str t z ∈ W₀ ∧ D.Φ_str t z ∉ S_core) ∧ b < F (D.Φ_str T z) := by
     rintro _ ⟨y, hy, rfl⟩
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     -- First obtain `T > 0` with `D.Φ_str ([0, T], ψ_ch.symm y) ⊆ W₀` and `b < F (D.Φ_str T (ψ_ch.symm y))`:
     obtain ⟨T, hT_pos, hT_W₀, hT_Fb⟩ : ∃ T > 0,
         (∀ t ∈ Set.Icc (0 : ℝ) T, D.Φ_str t (ψ_ch.symm y) ∈ W₀) ∧ b < F (D.Φ_str T (ψ_ch.symm y)) := by
@@ -944,14 +971,14 @@ theorem exists_local_milnor_cancellation_5d
       · rw [hψ_P y (hBfwd_sub hy) hyP]
         have hev : expScale4 k (T_big / 2) (dropCoord k y) = Real.exp T_big • dropCoord k y := by
           dsimp [expScale4]; rw [hy.1, smul_zero, zero_add]
-          have h1 : projV4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+          have h1 : projV4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, zero_add] at h
           rw [h1]; congr 1; ring
         have hmb_lt : |mobiusSP s_p' T_big (y k)| < s_p' := by
           by_cases hle1 : y k ≤ -1
           · exact (hmobSP_hi (y k) ⟨by
               rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩
               · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]
-              · linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hle1⟩).trans (by linarith only [hsp'_pos])
+              · dsimp [L_mod] at hle; linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hle1⟩).trans (by linarith only [hsp'_pos])
           · push Not at hle1
             have hpos : 0 < mobiusSP s_p' T_big (y k) := by
               dsimp [mobiusSP]; exact mul_pos (by positivity) (div_pos (by linarith only [hle1]) (by linarith only [hyP, (tanh_ratio_identities T_big).1.2]))
@@ -961,7 +988,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).1
               rw [div_lt_div_iff₀ (by linarith only [hyP, hI.2]) (by linarith only [hI.2])]; nlinarith only [hyP]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < s_p' * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc s_p' (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
         let z_p : Euc5 := insertCoord k (Real.exp T_big • dropCoord k y, mobiusSP s_p' T_big (y k))
         rw [hev]
         have hzp_cb : z_p ∈ Metric.closedBall (0 : Euc5) (3 * r_p / 4) := by
@@ -977,7 +1005,7 @@ theorem exists_local_milnor_cancellation_5d
           · have hneg : z_p k < 0 := by
               dsimp [z_p]; rw [insertCoord_apply_same, heq]; dsimp [mobiusSP]
               exact mul_neg_of_pos_of_neg (by positivity) (div_neg_of_neg_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos]) (by dsimp [L_mod]; linarith only [hδbox_pos]))
-            exact ⟨fun h0 => hneg.ne (by rw [h0]; rfl), fun ⟨_, hp⟩ => linarith only [hneg, hp]⟩
+            exact ⟨fun h0 => hneg.ne (by rw [h0]; rfl), fun ⟨_, hp⟩ => by linarith only [hneg, hp]⟩
           · have hne_d : dropCoord k z_p ≠ 0 := by
               dsimp [z_p]; rw [dropCoord_insertCoord]
               intro h0
@@ -997,7 +1025,7 @@ theorem exists_local_milnor_cancellation_5d
           rw [hψ_Q y (hBfwd_sub hy) hyQ]
           have hev : expScale4 k (-T_big / 2) (dropCoord k y) = Real.exp (-T_big) • dropCoord k y := by
             dsimp [expScale4]; rw [hy.1, smul_zero, zero_add]
-            have h1 : projV4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+            have h1 : projV4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, zero_add] at h
             rw [h1]; congr 1; ring
           rw [hev]
           let v_q : Euc4 := Real.exp (-T_big) • dropCoord k y
@@ -1007,7 +1035,7 @@ theorem exists_local_milnor_cancellation_5d
           have hvq_U : projU4 k v_q = 0 := by dsimp [v_q]; rw [map_smul, hy.1, smul_zero]
           have hvq_norm : ‖v_q‖ = Real.exp (-T_big) * R_out := by
             dsimp [v_q]; rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
-            have h1 : dropCoord k y = projV4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+            have h1 : dropCoord k y = projV4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, zero_add] at h; exact h.symm
             rw [h1, heqR]
           have hvq_pos : 0 < ‖v_q‖ := by rw [hvq_norm]; positivity
           have hvq_lt : ‖v_q‖ < 3 * r_q / 4 := by
@@ -1017,7 +1045,7 @@ theorem exists_local_milnor_cancellation_5d
             linarith only [h2, hrq]
           have hzk_lt : |z_k| < s_q' / 5 := by
             dsimp [z_k]; by_cases hge1 : 1 ≤ y k
-            · exact (hmobSQ_hi (y k) ⟨hge1, by rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩; · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]; · linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩).trans (by linarith only [hsq'_pos])
+            · exact (hmobSQ_hi (y k) ⟨hge1, hy.2.elim (fun h => by rw [h.1]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]) (fun h => by have h2 := (abs_le.mp h.2).2; dsimp [L_mod] at h2; linarith only [h2, hδbox_pos, hδbox_le_hi])⟩).trans (by linarith only [hsq'_pos])
             · push Not at hge1
               have hpos : 0 < mobiusSQ (s_q' / 5) T_big (y k) := by
                 dsimp [mobiusSQ]; exact mul_pos (by positivity) (div_pos (by linarith only [hge1]) (by linarith only [hyQ, (tanh_ratio_identities T_big).2.1.1]))
@@ -1027,7 +1055,8 @@ theorem exists_local_milnor_cancellation_5d
                 have hI := (tanh_ratio_identities T_big).2.1
                 rw [div_lt_div_iff₀ (by linarith only [hyQ, hI.1]) (by linarith only [hI.1])]; nlinarith only [hyQ]
               have hm := mul_lt_mul_of_pos_left hrat (show 0 < (s_q' / 5) * Real.exp T_big by positivity)
-              rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+              rw [mul_assoc (s_q' / 5) (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+              exact hm
           let t_v : ℝ := (1 / 2 : ℝ) * Real.log ((3 * r_q / 4) / ‖v_q‖)
           have htv_pos : 0 < t_v := mul_pos (by norm_num) (Real.log_pos ((one_lt_div hvq_pos).mpr hvq_lt))
           have hexp_tv : Real.exp (2 * t_v) = (3 * r_q / 4) / ‖v_q‖ := by
@@ -1043,7 +1072,7 @@ theorem exists_local_milnor_cancellation_5d
               · have hj1 : (k.succAbove j).1 < k.1 + 1 := by rw [Fin.succAbove_of_castSucc_lt k j (by exact hlt)]; change j.1 < k.1 + 1; omega
                 have hv0 : v_q j = 0 := by
                   have := congrArg (fun u : Euc4 => u j) hvq_U
-                  have hp : projU4 k v_q j = v_q j := by dsimp [projU4]; exact if_pos hlt
+                  have hp : projU4 k v_q j = v_q j := by rw [projU4_apply, if_pos hlt]
                   rwa [hp] at this
                 simp [hj1, hv0]
               · have hj1 : ¬ (k.succAbove j).1 < k.1 + 1 := by rw [Fin.succAbove_of_le_castSucc k j (by exact not_lt.mp hlt)]; change ¬ (j.1 + 1 < k.1 + 1); omega
@@ -1075,7 +1104,7 @@ theorem exists_local_milnor_cancellation_5d
             · rw [D.hK₃_eq] at m3; exact hband D.hR₃_pos D.hR₃_lt.le (by norm_num) (by norm_num) m3
             · rw [D.hK₄_eq] at m4; exact hband (mul_pos two_pos D.hreq0_pos) D.hreq0_cap (by norm_num) (by norm_num) m4
           have hΦstr_gq : ∀ t ∈ Set.Icc (0 : ℝ) t_v, D.Φ_str t (D.φ_q'.symm (insertCoord k (v_q, z_k))) = D.φ_q'.symm (g_q t) := fun t ht => by
-            have heq := flow_eq_of_avoid_Ioo_5d (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
+            have heq := flow_eq_of_avoid_Ioo_5d (a := 0) (b := t_v) (fun x hxW hxK => by rw [D.hXstrcut_eq x hxW, D.hXstr_out x hxK, hXcut₀_eq x hxW])
               D.hΦs0 D.hΦs_add hΦ₀_sm.continuous D.hΦs_sm.continuous hΦ₀_curve D.hΦs_curve
               htv_pos.le le_rfl htv_pos.le (hΦ₀0 _) fun s hs => by
               refine ⟨(hΦ0_gq s ⟨hs.1.le, hs.2.le⟩).2, fun hk => ?_⟩
@@ -1097,7 +1126,8 @@ theorem exists_local_milnor_cancellation_5d
             dsimp [g_q]; rw [dropCoord_insertCoord, map_smul, hvq_U, smul_zero, norm_zero]; exact D.hRcap_pos.le
           have hgv_k : |g_q t_v k| ≤ s_q' := by
             dsimp [g_q]; rw [insertCoord_apply_same, abs_mul, abs_of_pos (Real.exp_pos _)]
-            have h1 := mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htv_pos])) hzk_lt.le (abs_nonneg _) zero_le_one
+            have h1 : Real.exp (-2 * t_v) * |z_k| ≤ 1 * (s_q' / 5) :=
+              mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htv_pos])) hzk_lt.le (abs_nonneg _) zero_le_one
             linarith only [h1, hsq'_pos]
           obtain ⟨T_u, hTu_pos, hTu_W₀, hTu_Fb⟩ := hU_uq_transit (g_q t_v) (hgq_cb t_v ⟨htv_pos.le, le_rfl⟩) hgv_V hgv_U hgv_k
           have hFg_gt_K : ∀ w ∈ D.K_str, F w < F (D.φ_q'.symm (g_q t_v)) := fun w hw => by
@@ -1146,8 +1176,8 @@ theorem exists_local_milnor_cancellation_5d
           refine ⟨t_v + T_u, add_pos htv_pos hTu_pos, fun t ht => ?_, ?_⟩
           · by_cases c : t ≤ t_v
             · rw [hΦstr_gq t ⟨ht.1, c⟩]; exact hφq'_W₀ ⟨_, Metric.closedBall_subset_closedBall (by linarith only [hrq]) (hgq_cb t ⟨ht.1, c⟩), rfl⟩
-            · rw [show t = (t - t_v) + t_v by ring, ← D.hΦs_add, hΦstr_gq t_v ⟨htv_pos.le, le_rfl⟩, hΦstr_Tu _ ⟨by linarith only [c], by linarith only [ht.2]⟩]
-              exact hTu_W₀ _ ⟨by linarith only [c], by linarith only [ht.2]⟩
+            · rw [show t = (t - t_v) + t_v by ring, ← D.hΦs_add, hΦstr_gq t_v ⟨htv_pos.le, le_rfl⟩, hΦstr_Tu (t - t_v) ⟨by linarith only [c], by linarith only [ht.2]⟩]
+              exact hTu_W₀ (t - t_v) ⟨by linarith only [c], by linarith only [ht.2]⟩
           · rw [add_comm, ← D.hΦs_add, hΦstr_gq t_v ⟨htv_pos.le, le_rfl⟩, hΦstr_Tu T_u ⟨hTu_pos.le, le_rfl⟩]; exact hTu_Fb
         · -- Middle `[-tanh(T_big/2), tanh(T_big/2)]` with `u = 0, ‖v‖ = R_out`: flow backward inside `ψ_ch` into Piece P → `transit_forward_Wu_p_5d`!
           push Not at hyQ
@@ -1157,7 +1187,7 @@ theorem exists_local_milnor_cancellation_5d
           have hw_bd : ∀ s ∈ Set.Icc (-t_bk) (0 : ℝ), ‖expScale4 k s (dropCoord k y)‖ ≤ R_out := fun s hs => by
             dsimp [expScale4]; rw [hy.1, smul_zero, zero_add, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, heqR]
             exact (mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (by linarith only [hs.2])) hRout_pos.le).trans (by rw [one_mul])
-          have hmid := hflow_ψ_mid (dropCoord k y) (y k) (-t_bk) 0 (by linarith only [htbk_pos]) le_rfl hw_bd
+          have hmid := hflow_ψ_mid (dropCoord k y) (y k) (-t_bk) 0 hyIoo (by linarith only [htbk_pos]) le_rfl hw_bd
           rw [insertCoord_dropCoord] at hmid
           let y_bk : Euc5 := insertCoord k (expScale4 k (-t_bk) (dropCoord k y), rk (y k) (-t_bk))
           have hybk_lt : y_bk k < -Real.tanh (T_big / 2) := by
@@ -1192,7 +1222,7 @@ theorem exists_local_milnor_cancellation_5d
           have hybk_P : ψ_ch.symm y_bk = φ_p.symm (insertCoord k (Real.exp (T_big - 2 * t_bk) • dropCoord k y, mobiusSP s_p' T_big (y_bk k))) := by
             rw [hψ_P y_bk hybk_tgt hybk_lt]; congr 2; dsimp [y_bk]; rw [dropCoord_insertCoord, expScale4_add]
             dsimp [expScale4]; rw [hy.1, smul_zero, zero_add]
-            have h1 : projV4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, zero_add]
+            have h1 : projV4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, zero_add] at h
             rw [h1]; congr 1; ring
           let z_p : Euc5 := insertCoord k (Real.exp (T_big - 2 * t_bk) • dropCoord k y, mobiusSP s_p' T_big (y_bk k))
           have hmb_lt : |mobiusSP s_p' T_big (y_bk k)| < s_p' := by
@@ -1205,7 +1235,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).1
               rw [div_lt_div_iff₀ (by linarith only [hybk_lt, hI.2]) (by linarith only [hI.2])]; nlinarith only [hybk_lt]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < s_p' * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc s_p' (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
           have hzp_cb : z_p ∈ Metric.closedBall (0 : Euc5) (3 * r_p / 4) := by
             rw [Metric.mem_closedBall, dist_zero_right]; dsimp [z_p]
             refine (norm_insertCoord_le k _ _).trans ?_
@@ -1244,10 +1275,10 @@ theorem exists_local_milnor_cancellation_5d
     rintro ⟨y_s, ⟨hd0, hk_s⟩, hEq⟩
     have hy_s_eq : y_s = EuclideanSpace.single k (y_s k) := by
       ext i; by_cases hik : i = k
-      · subst hik; simp [EuclideanSpace.single_apply]
+      · subst hik; simp [euc5_single_apply]
       · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
         have := congrArg (fun v : Euc4 => v j) hd0
-        simpa [dropCoord, EuclideanSpace.single_apply, k.succAbove_ne j] using this
+        simpa [dropCoord_apply_coord, euc5_single_apply, k.succAbove_ne j] using this
     rw [hy_s_eq] at hEq
     by_cases h1 : y_s k ≤ -1
     · have hFlt := hCfwd_F_gt y hy (y_s k) ⟨(abs_le.mp hk_s).1, h1⟩
@@ -1255,25 +1286,25 @@ theorem exists_local_milnor_cancellation_5d
       rw [D.hΦs0, ← hEq] at hmono; linarith only [hFlt, hmono]
     · push Not at h1
       have hleFq := hspine_le_Fq (y_s k) ⟨h1, by dsimp [L_box] at hk_s; linarith only [(abs_le.mp hk_s).2, hδbox_pos, hδbox_le_hi]⟩ (T - t) (by linarith only [ht.2])
-      rw [hEq, D.hΦs_add, sub_add_cancel] at hleFq; linarith only [hleFq, hT_Fb, hFq_b, hrq]
+      rw [hEq, D.hΦs_add, sub_add_cancel] at hleFq; nlinarith only [hleFq, hT_Fb, hFq_b, hrq]
   -- Exact mirror: EVERY `z ∈ C_bwd` transits backward under `D.Φ_str` to `{F < a}` avoiding `S_core`!
   have hCbwd_tr : ∀ z ∈ C_bwd, ∃ T > 0,
       (∀ t ∈ Set.Icc (-T) (0 : ℝ), D.Φ_str t z ∈ W₀ ∧ D.Φ_str t z ∉ S_core) ∧ F (D.Φ_str (-T) z) < a := by
     rintro _ ⟨y, hy, rfl⟩
     have hdn : ‖dropCoord k y‖ ≤ R_out := by
-      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
-      rw [h1]; rcases hy.2 with ⟨_, hle⟩ | ⟨heq, _⟩; · exact hle; · exact heq.le
+      have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
+      rw [h1]; exact hy.2.elim (fun h => h.2) (fun h => h.1.le)
     obtain ⟨T, hT_pos, hT_W₀, hT_Fa⟩ : ∃ T > 0,
         (∀ t ∈ Set.Icc (-T) (0 : ℝ), D.Φ_str t (ψ_ch.symm y) ∈ W₀) ∧ F (D.Φ_str (-T) (ψ_ch.symm y)) < a := by
       by_cases hyQ : Real.tanh (T_big / 2) < y k
       · rw [hψ_Q y (hBbwd_sub hy) hyQ]
         have hev : expScale4 k (-T_big / 2) (dropCoord k y) = Real.exp T_big • dropCoord k y := by
           dsimp [expScale4]; rw [hy.1, smul_zero, add_zero]
-          have h1 : projU4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+          have h1 : projU4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, add_zero] at h
           rw [h1]; congr 1; ring
         have hmb_lt : |mobiusSQ (s_q' / 5) T_big (y k)| < s_q' / 5 := by
           by_cases hge1 : 1 ≤ y k
-          · exact (hmobSQ_hi (y k) ⟨hge1, by rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩; · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]; · linarith only [(abs_le.mp hle).2, hδbox_pos, hδbox_le_hi]⟩).trans (by linarith only [hsq'_pos])
+          · exact (hmobSQ_hi (y k) ⟨hge1, hy.2.elim (fun h => by rw [h.1]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]) (fun h => by linarith only [(abs_le.mp h.2).2, hδbox_pos, hδbox_le_hi])⟩).trans (by linarith only [hsq'_pos])
           · push Not at hge1
             have hpos : 0 < mobiusSQ (s_q' / 5) T_big (y k) := by
               dsimp [mobiusSQ]; exact mul_pos (by positivity) (div_pos (by linarith only [hge1]) (by linarith only [hyQ, (tanh_ratio_identities T_big).2.1.1]))
@@ -1283,7 +1314,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).2.1
               rw [div_lt_div_iff₀ (by linarith only [hyQ, hI.1]) (by linarith only [hI.1])]; nlinarith only [hyQ]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < (s_q' / 5) * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc (s_q' / 5) (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
         let z_q : Euc5 := insertCoord k (Real.exp T_big • dropCoord k y, mobiusSQ (s_q' / 5) T_big (y k))
         rw [hev]
         have hzq_cb : z_q ∈ Metric.closedBall (0 : Euc5) (3 * r_q / 4) := by
@@ -1298,7 +1330,7 @@ theorem exists_local_milnor_cancellation_5d
           · have hneg : z_q k < 0 := by
               dsimp [z_q]; rw [insertCoord_apply_same, heq]; dsimp [mobiusSQ]
               exact mul_neg_of_pos_of_neg (by positivity) (div_neg_of_neg_of_pos (by dsimp [L_mod]; linarith only [hδbox_pos]) (by dsimp [L_mod]; linarith only [hδbox_pos]))
-            exact ⟨fun h0 => hneg.ne (by rw [h0]; rfl), fun ⟨_, hp⟩ => linarith only [hneg, hp]⟩
+            exact ⟨fun h0 => hneg.ne (by rw [h0]; rfl), fun ⟨_, hp⟩ => by linarith only [hneg, hp]⟩
           · have hne_d : dropCoord k z_q ≠ 0 := by
               dsimp [z_q]; rw [dropCoord_insertCoord]; intro h0
               have h1 : dropCoord k y = 0 := (smul_eq_zero.mp h0).resolve_left (Real.exp_pos _).ne'
@@ -1317,7 +1349,7 @@ theorem exists_local_milnor_cancellation_5d
           rw [hψ_P y (hBbwd_sub hy) hyP]
           have hev : expScale4 k (T_big / 2) (dropCoord k y) = Real.exp (-T_big) • dropCoord k y := by
             dsimp [expScale4]; rw [hy.1, smul_zero, add_zero]
-            have h1 : projU4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+            have h1 : projU4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, add_zero] at h
             rw [h1]; congr 1; ring
           rw [hev]
           let u_p : Euc4 := Real.exp (-T_big) • dropCoord k y
@@ -1327,7 +1359,7 @@ theorem exists_local_milnor_cancellation_5d
           have hup_V : projV4 k u_p = 0 := by dsimp [u_p]; rw [map_smul, hy.1, smul_zero]
           have hup_norm : ‖u_p‖ = Real.exp (-T_big) * R_out := by
             dsimp [u_p]; rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
-            have h1 : dropCoord k y = projU4 k (dropCoord k y) := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+            have h1 : dropCoord k y = projU4 k (dropCoord k y) := by have h := projU4_add_projV4 k (dropCoord k y); rw [hy.1, add_zero] at h; exact h.symm
             rw [h1, heqR]
           have hup_pos : 0 < ‖u_p‖ := by rw [hup_norm]; positivity
           have hup_lt : ‖u_p‖ < 3 * r_p / 4 := by
@@ -1337,7 +1369,7 @@ theorem exists_local_milnor_cancellation_5d
             linarith only [h2, hrp]
           have hzk_lt : |z_k| < s_p' := by
             dsimp [z_k]; by_cases hle1 : y k ≤ -1
-            · exact (hmobSP_hi (y k) ⟨by rcases hy.2 with ⟨heq, _⟩ | ⟨_, hle⟩; · rw [heq]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]; · linarith only [(abs_le.mp hle).1, hδbox_pos, hδbox_le_hi], hle1⟩).trans (by linarith only [hsp'_pos])
+            · exact (hmobSP_hi (y k) ⟨hy.2.elim (fun h => by rw [h.1]; dsimp [L_mod]; linarith only [hδbox_pos, hδbox_le_hi]) (fun h => by have h1 := (abs_le.mp h.2).1; dsimp [L_mod] at h1; linarith only [h1, hδbox_pos, hδbox_le_hi]), hle1⟩).trans (by linarith only [hsp'_pos])
             · push Not at hle1
               have hpos : 0 < mobiusSP s_p' T_big (y k) := by
                 dsimp [mobiusSP]; exact mul_pos (by positivity) (div_pos (by linarith only [hle1]) (by linarith only [hyP, (tanh_ratio_identities T_big).1.2]))
@@ -1347,7 +1379,8 @@ theorem exists_local_milnor_cancellation_5d
                 have hI := (tanh_ratio_identities T_big).1
                 rw [div_lt_div_iff₀ (by linarith only [hyP, hI.2]) (by linarith only [hI.2])]; nlinarith only [hyP]
               have hm := mul_lt_mul_of_pos_left hrat (show 0 < s_p' * Real.exp T_big by positivity)
-              rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+              rw [mul_assoc s_p' (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+              exact hm
           let t_u : ℝ := (1 / 2 : ℝ) * Real.log ((3 * r_p / 4) / ‖u_p‖)
           have htu_pos : 0 < t_u := mul_pos (by norm_num) (Real.log_pos ((one_lt_div hup_pos).mpr hup_lt))
           have hexp_tu : Real.exp (2 * t_u) = (3 * r_p / 4) / ‖u_p‖ := by
@@ -1365,25 +1398,30 @@ theorem exists_local_milnor_cancellation_5d
               · have hj1 : ¬ (k.succAbove j).1 < k.1 := by rw [Fin.succAbove_of_le_castSucc k j (by exact not_lt.mp hlt)]; change ¬ (j.1 + 1 < k.1); omega
                 have hu0 : u_p j = 0 := by
                   have := congrArg (fun v : Euc4 => v j) hup_V
-                  have hp : projV4 k u_p j = u_p j := by dsimp [projV4]; exact if_pos (not_lt.mp hlt)
+                  have hp : projV4 k u_p j = u_p j := by rw [projV4_apply, if_neg hlt]
                   rwa [hp] at this
                 simp [hj1, hu0]
           have hgp_cb : ∀ t ∈ Set.Icc (-t_u) (0 : ℝ), g_p t ∈ Metric.closedBall (0 : Euc5) (7 * r_p / 8) := fun t ht => by
             rw [Metric.mem_closedBall, dist_zero_right]; dsimp [g_p]
-            refine (norm_insertCoord_le k _ _).trans ?_
-            rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, abs_mul, abs_of_pos (Real.exp_pos _)]
+            have hsq' : ‖insertCoord k (Real.exp (-2 * t) • u_p, Real.exp (2 * t) * z_k)‖ ^ 2 =
+                (Real.exp (-2 * t) * ‖u_p‖) ^ 2 + (Real.exp (2 * t) * |z_k|) ^ 2 := by
+              rw [norm_sq_insertCoord, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, mul_pow, mul_pow, sq_abs]
             have he1 : Real.exp (-2 * t) ≤ (3 * r_p / 4) / ‖u_p‖ := (Real.exp_le_exp.mpr (by linarith only [ht.1])).trans hexp_tu.le
             have h1 : Real.exp (-2 * t) * ‖u_p‖ ≤ 3 * r_p / 4 := (mul_le_mul_of_nonneg_right he1 hup_pos.le).trans (div_mul_cancel₀ _ hup_pos.ne').le
             have h2 : Real.exp (2 * t) * |z_k| ≤ s_p' := (mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (by linarith only [ht.2])) (abs_nonneg _)).trans (by linarith only [hzk_lt])
-            linarith only [h1, h2, hsp'_lt, hrp]
+            have h1_nn : 0 ≤ Real.exp (-2 * t) * ‖u_p‖ := by positivity
+            have h2_nn : 0 ≤ Real.exp (2 * t) * |z_k| := by positivity
+            have hsq_le : ‖insertCoord k (Real.exp (-2 * t) • u_p, Real.exp (2 * t) * z_k)‖ ^ 2 ≤ (7 * r_p / 8) ^ 2 := by
+              nlinarith only [hsq', h1, h2, h1_nn, h2_nn, hsp'_lt, hsp'_pos, hrp]
+            nlinarith only [hsq_le, norm_nonneg (insertCoord k (Real.exp (-2 * t) • u_p, Real.exp (2 * t) * z_k)), hrp]
           have hφp_Xstr : ∀ z ∈ Metric.closedBall (0 : Euc5) r_p, chartVec φ_p D.X_str.toFun z = morseGrad2 k.1 z := fun z hz => by
             have hnotK : φ_p.symm z ∉ D.K_str := fun hk =>
               Set.disjoint_left.mp hφpq_disj ⟨z, hz, rfl⟩
                 (Set.image_mono (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [hrq]))) (D.hKstr_ball hk))
             have hEq : chartVec φ_p D.X_str.toFun z = chartVec φ_p X.toFun z := by dsimp only [chartVec]; rw [D.hXstr_out _ hnotK]
             rw [hEq, hφp_X z hz]
-          have hΦstr_gp := flow_morseGrad2_chart_5d D.hXstrcut_eq D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve
-            hrp hφp_ma hcb_p hφp_W₀ hφp_Xstr (by linarith only [htu_pos]) le_rfl
+          have hΦstr_gp := flow_morseGrad2_chart_5d (a := -t_u) (b := 0) D.hXstrcut_eq D.hΦs0 D.hΦs_add D.hΦs_sm.continuous D.hΦs_curve
+            hrp hφp_ma hcb_p hφp_W₀ hφp_Xstr (neg_nonpos.mpr htu_pos.le) le_rfl
             (fun s hs => by rw [← hgp_eq s]; exact Metric.closedBall_subset_closedBall (by linarith only [hrp]) (hgp_cb s hs))
           have hgpu_U : ‖projU4 k (dropCoord k (g_p (-t_u)))‖ = 3 * r_p / 4 := by
             dsimp [g_p]; rw [dropCoord_insertCoord, map_smul, hup_U, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le,
@@ -1392,7 +1430,8 @@ theorem exists_local_milnor_cancellation_5d
             dsimp [g_p]; rw [dropCoord_insertCoord, map_smul, hup_V, smul_zero, norm_zero]; exact hsp'_pos.le
           have hgpu_k : |g_p (-t_u) k| ≤ s_p' := by
             dsimp [g_p]; rw [insertCoord_apply_same, abs_mul, abs_of_pos (Real.exp_pos _)]
-            have h1 := mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htu_pos])) hzk_lt.le (abs_nonneg _) zero_le_one
+            have h1 : Real.exp (2 * (-t_u)) * |z_k| ≤ 1 * s_p' :=
+              mul_le_mul (Real.exp_le_one_iff.mpr (by linarith only [htu_pos])) hzk_lt.le (abs_nonneg _) zero_le_one
             linarith only [h1]
           obtain ⟨T_p, hTp_pos, hTp_W₀, hTp_Fa⟩ := hU_sp_transit (g_p (-t_u)) (hgp_cb (-t_u) ⟨le_rfl, by linarith only [htu_pos]⟩) hgpu_U hgpu_V hgpu_k
           have hFp_lt_K : ∀ w ∈ D.K_str, F (φ_p.symm (g_p (-t_u))) < F w := fun w hw => by
@@ -1421,8 +1460,8 @@ theorem exists_local_milnor_cancellation_5d
           refine ⟨t_u + T_p, add_pos htu_pos hTp_pos, fun t ht => ?_, ?_⟩
           · by_cases c : -t_u ≤ t
             · exact (hΦstr_gp t ⟨c, ht.2⟩).2
-            · rw [show t = (t + t_u) + (-t_u) by ring, ← D.hΦs_add, hStep_gp, hΦstr_Tp _ ⟨by linarith only [ht.1], by linarith only [c]⟩]
-              exact hTp_W₀ _ ⟨by linarith only [ht.1], by linarith only [c]⟩
+            · rw [show t = (t + t_u) + (-t_u) by ring, ← D.hΦs_add, hStep_gp, hΦstr_Tp (t + t_u) ⟨by linarith only [ht.1], by linarith only [c]⟩]
+              exact hTp_W₀ (t + t_u) ⟨by linarith only [ht.1], by linarith only [c]⟩
           · rw [show -(t_u + T_p) = (-T_p) + (-t_u) by ring, ← D.hΦs_add, hStep_gp, hΦstr_Tp (-T_p) ⟨le_rfl, by linarith only [hTp_pos]⟩]; exact hTp_Fa
         · -- Middle `[-tanh(T_big/2), tanh(T_big/2)]` with `v = 0, ‖u‖ = R_out`: flow forward inside `ψ_ch` into Piece Q → `transit_backward_Ws_q_5d`!
           push Not at hyP
@@ -1432,7 +1471,7 @@ theorem exists_local_milnor_cancellation_5d
           have hw_bd : ∀ s ∈ Set.Icc (0 : ℝ) t_fw, ‖expScale4 k s (dropCoord k y)‖ ≤ R_out := fun s hs => by
             dsimp [expScale4]; rw [hy.1, smul_zero, add_zero, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, heqR]
             exact (mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (by linarith only [hs.1])) hRout_pos.le).trans (by rw [one_mul])
-          have hmid := hflow_ψ_mid (dropCoord k y) (y k) 0 t_fw le_rfl htfw_pos.le hw_bd
+          have hmid := hflow_ψ_mid (dropCoord k y) (y k) 0 t_fw hyIoo le_rfl htfw_pos.le hw_bd
           rw [insertCoord_dropCoord] at hmid
           let y_fw : Euc5 := insertCoord k (expScale4 k t_fw (dropCoord k y), rk (y k) t_fw)
           have hyfw_gt : Real.tanh (T_big / 2) < y_fw k := by
@@ -1460,7 +1499,7 @@ theorem exists_local_milnor_cancellation_5d
           have hyfw_Q : ψ_ch.symm y_fw = D.φ_q'.symm (insertCoord k (Real.exp (T_big - 2 * t_fw) • dropCoord k y, mobiusSQ (s_q' / 5) T_big (y_fw k))) := by
             rw [hψ_Q y_fw hyfw_tgt hyfw_gt]; congr 2; dsimp [y_fw]; rw [dropCoord_insertCoord, expScale4_add]
             dsimp [expScale4]; rw [hy.1, smul_zero, add_zero]
-            have h1 : projU4 k (dropCoord k y) = dropCoord k y := by rw [← projU4_add_projV4 k (dropCoord k y), hy.1, add_zero]
+            have h1 : projU4 k (dropCoord k y) = dropCoord k y := by have h := projU4_add_projV4 k (dropCoord k y); rwa [hy.1, add_zero] at h
             rw [h1]; congr 1; ring
           let z_q : Euc5 := insertCoord k (Real.exp (T_big - 2 * t_fw) • dropCoord k y, mobiusSQ (s_q' / 5) T_big (y_fw k))
           have hmb_lt : |mobiusSQ (s_q' / 5) T_big (y_fw k)| < s_q' / 5 := by
@@ -1473,7 +1512,8 @@ theorem exists_local_milnor_cancellation_5d
               have hI := (tanh_ratio_identities T_big).2.1
               rw [div_lt_div_iff₀ (by linarith only [hyfw_gt, hI.1]) (by linarith only [hI.1])]; nlinarith only [hyfw_gt]
             have hm := mul_lt_mul_of_pos_left hrat (show 0 < (s_q' / 5) * Real.exp T_big by positivity)
-            rwa [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            rw [mul_assoc (s_q' / 5) (Real.exp T_big) (Real.exp (-T_big)), ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hm
+            exact hm
           have hzq_cb : z_q ∈ Metric.closedBall (0 : Euc5) (3 * r_q / 4) := by
             rw [Metric.mem_closedBall, dist_zero_right]; dsimp [z_q]
             refine (norm_insertCoord_le k _ _).trans ?_
@@ -1513,10 +1553,10 @@ theorem exists_local_milnor_cancellation_5d
     rintro ⟨y_s, ⟨hd0, hk_s⟩, hEq⟩
     have hy_s_eq : y_s = EuclideanSpace.single k (y_s k) := by
       ext i; by_cases hik : i = k
-      · subst hik; simp [EuclideanSpace.single_apply]
+      · subst hik; simp [euc5_single_apply]
       · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
         have := congrArg (fun v : Euc4 => v j) hd0
-        simpa [dropCoord, EuclideanSpace.single_apply, k.succAbove_ne j] using this
+        simpa [dropCoord_apply_coord, euc5_single_apply, k.succAbove_ne j] using this
     rw [hy_s_eq] at hEq
     by_cases h1 : 1 ≤ y_s k
     · have hFlt := hCbwd_F_lt y hy (y_s k) ⟨h1, (abs_le.mp hk_s).2⟩
@@ -1524,7 +1564,7 @@ theorem exists_local_milnor_cancellation_5d
       rw [D.hΦs0, ← hEq] at hmono; linarith only [hFlt, hmono]
     · push Not at h1
       have hgeFp := hspine_ge_Fp (y_s k) ⟨by dsimp [L_box] at hk_s; linarith only [(abs_le.mp hk_s).1, hδbox_pos, hδbox_le_hi], h1⟩ (-T - t) (by linarith only [ht.1])
-      rw [hEq, D.hΦs_add, sub_add_cancel] at hgeFp; linarith only [hgeFp, hT_Fa, hFa_p, hrp]
+      rw [hEq, D.hΦs_add, sub_add_cancel] at hgeFp; nlinarith only [hgeFp, hT_Fa, hFa_p, hrp]
   -- Step 5: Apply `exists_open_avoiding_spine_of_compact_5d` to `C_fwd` and `C_bwd`, then choose `ρ > 0`!
   obtain ⟨U_fwd, ρ_fwd, hUfwd_open, hCfwd_U, hρfwd_pos, _, hUfwd_tr⟩ :=
     exists_open_avoiding_spine_of_compact_5d hF.continuous hW₀_open hCfwd_cpt D.hΦs_sm.continuous
@@ -1648,13 +1688,16 @@ theorem exists_local_milnor_cancellation_5d
             rw [Metric.mem_thickening_iff]; refine ⟨y_0, hy0_B, ?_⟩
             rw [dist_eq_norm]
             have hdiff : y_e - y_0 = insertCoord k (projU4 k (dropCoord k y_e), 0) := by
-              dsimp [y_0]; rw [← insertCoord_dropCoord k y_e]
               ext i; by_cases hik : i = k
-              · subst hik; simp [insertCoord_apply_same]
+              · subst hik
+                change y_e k - insertCoord k (projV4 k (dropCoord k y_e), y_e k) k = insertCoord k (projU4 k (dropCoord k y_e), 0) k
+                rw [insertCoord_apply_same, insertCoord_apply_same, sub_self]
               · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-                simp [insertCoord_apply_succAbove]
+                change y_e (k.succAbove j) - insertCoord k (projV4 k (dropCoord k y_e), y_e k) (k.succAbove j) =
+                  insertCoord k (projU4 k (dropCoord k y_e), 0) (k.succAbove j)
+                rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
                 have hadd := congrArg (fun v : Euc4 => v j) (projU4_add_projV4 k (dropCoord k y_e))
-                change projU4 k (dropCoord k y_e) j + projV4 k (dropCoord k y_e) j = dropCoord k y_e j at hadd
+                change projU4 k (dropCoord k y_e) j + projV4 k (dropCoord k y_e) j = y_e (k.succAbove j) at hadd
                 linarith only [hadd]
             rw [hdiff]
             have h1 : ‖insertCoord k (projU4 k (dropCoord k y_e), 0)‖ ≤ 5 * ρ / 4 :=
@@ -1686,8 +1729,8 @@ theorem exists_local_milnor_cancellation_5d
         · by_cases c2 : s ≤ t₁ + t_1e
           · rw [show s = (s - t₁) + t₁ by ring, ← hΦc_add, hy₁_eq]; exact ht1e_W₀ (s - t₁) ⟨by linarith only [c1], by linarith only [c2]⟩
           · rw [show s = (s - (t₁ + t_1e)) + (t_1e + t₁) by ring, ← hΦc_add, ← hΦc_add, hy₁_eq, hye_eq,
-              hΦc_eq_str _ ⟨by linarith only [c2], by linarith only [hs.2]⟩]
-            exact (hTu_stay _ ⟨by linarith only [c2], by linarith only [hs.2]⟩).1
+              hΦc_eq_str (s - (t₁ + t_1e)) ⟨by linarith only [c2], by linarith only [hs.2]⟩]
+            exact (hTu_stay (s - (t₁ + t_1e)) ⟨by linarith only [c2], by linarith only [hs.2]⟩).1
       · rw [show t₁ + t_1e + T_u = T_u + (t_1e + t₁) by ring, ← hΦc_add, ← hΦc_add, hy₁_eq, hye_eq,
           hΦc_eq_str T_u ⟨hTu_pos.le, le_rfl⟩]
         exact hTu_Fb
@@ -1706,13 +1749,16 @@ theorem exists_local_milnor_cancellation_5d
             rw [Metric.mem_thickening_iff]; refine ⟨y_0, hy0_B, ?_⟩
             rw [dist_eq_norm]
             have hdiff : y_e - y_0 = insertCoord k (projV4 k (dropCoord k y_e), 0) := by
-              dsimp [y_0]; rw [← insertCoord_dropCoord k y_e]
               ext i; by_cases hik : i = k
-              · subst hik; simp [insertCoord_apply_same]
+              · subst hik
+                change y_e k - insertCoord k (projU4 k (dropCoord k y_e), y_e k) k = insertCoord k (projV4 k (dropCoord k y_e), 0) k
+                rw [insertCoord_apply_same, insertCoord_apply_same, sub_self]
               · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hik
-                simp [insertCoord_apply_succAbove]
+                change y_e (k.succAbove j) - insertCoord k (projU4 k (dropCoord k y_e), y_e k) (k.succAbove j) =
+                  insertCoord k (projV4 k (dropCoord k y_e), 0) (k.succAbove j)
+                rw [insertCoord_apply_succAbove, insertCoord_apply_succAbove]
                 have hadd := congrArg (fun v : Euc4 => v j) (projU4_add_projV4 k (dropCoord k y_e))
-                change projU4 k (dropCoord k y_e) j + projV4 k (dropCoord k y_e) j = dropCoord k y_e j at hadd
+                change projU4 k (dropCoord k y_e) j + projV4 k (dropCoord k y_e) j = y_e (k.succAbove j) at hadd
                 linarith only [hadd]
             rw [hdiff]
             have h1 : ‖insertCoord k (projV4 k (dropCoord k y_e), 0)‖ ≤ 5 * ρ / 4 :=
@@ -1744,8 +1790,8 @@ theorem exists_local_milnor_cancellation_5d
         · by_cases c2 : t₀ + t_0e ≤ s
           · rw [show s = (s - t₀) + t₀ by ring, ← hΦc_add, hyin_eq]; exact ht0e_W₀ (s - t₀) ⟨by linarith only [c2], by linarith only [c1]⟩
           · rw [show s = (s - (t₀ + t_0e)) + (t_0e + t₀) by ring, ← hΦc_add, ← hΦc_add, hyin_eq, hye_eq,
-              hΦc_eq_str _ ⟨by linarith only [hs.1], by linarith only [c2]⟩]
-            exact (hTu_stay _ ⟨by linarith only [hs.1], by linarith only [c2]⟩).1
+              hΦc_eq_str (s - (t₀ + t_0e)) ⟨by linarith only [hs.1], by linarith only [c2]⟩]
+            exact (hTu_stay (s - (t₀ + t_0e)) ⟨by linarith only [hs.1], by linarith only [c2]⟩).1
       · rw [show -(-t₀ + -t_0e + T_u) = (-T_u) + (t_0e + t₀) by ring, ← hΦc_add, ← hΦc_add, hyin_eq, hye_eq,
           hΦc_eq_str (-T_u) ⟨le_rfl, by linarith only [hTu_pos]⟩]
         exact hTu_Fa
@@ -1766,33 +1812,29 @@ theorem exists_local_milnor_cancellation_5d
     have hnep : x ≠ p := fun hp => hxnot (by
       subst hp; rw [hKbox_eq]; refine ⟨EuclideanSpace.single k (-1 : ℝ), ⟨?_, ?_, ?_⟩, hp_ch⟩
       · have : cancelUSq k (EuclideanSpace.single k (-1 : ℝ)) = 0 := by
-          unfold cancelUSq; refine Finset.sum_eq_zero fun i _ => ?_
-          by_cases hi : i.1 < k.1
-          · simp [hi, EuclideanSpace.single_apply, Fin.ne_of_lt hi]
-          · simp [hi]
+          unfold cancelUSq; refine Finset.sum_eq_zero fun i hi => ?_
+          have hlt : i.1 < k.1 := (Finset.mem_filter.mp hi).2
+          simp [euc5_single_apply, Fin.ne_of_lt hlt]
         rw [this]; positivity
       · have : cancelVSq k (EuclideanSpace.single k (-1 : ℝ)) = 0 := by
-          unfold cancelVSq; refine Finset.sum_eq_zero fun i _ => ?_
-          by_cases hi : k.1 < i.1
-          · simp [hi, EuclideanSpace.single_apply, (Fin.ne_of_lt hi).symm]
-          · simp [hi]
+          unfold cancelVSq; refine Finset.sum_eq_zero fun i hi => ?_
+          have hgt : k.1 < i.1 := (Finset.mem_filter.mp hi).2
+          simp [euc5_single_apply, (Fin.ne_of_lt hgt).symm]
         rw [this]; positivity
-      · simp only [EuclideanSpace.single_apply, ↓reduceIte, abs_neg, abs_one]; linarith only [hδbox_pos])
+      · simp only [euc5_single_apply, ↓reduceIte, abs_neg, abs_one]; linarith only [hδbox_pos])
     have hneq : x ≠ q := fun hq => hxnot (by
       subst hq; rw [hKbox_eq]; refine ⟨EuclideanSpace.single k (1 : ℝ), ⟨?_, ?_, ?_⟩, hq_ch⟩
       · have : cancelUSq k (EuclideanSpace.single k (1 : ℝ)) = 0 := by
-          unfold cancelUSq; refine Finset.sum_eq_zero fun i _ => ?_
-          by_cases hi : i.1 < k.1
-          · simp [hi, EuclideanSpace.single_apply, Fin.ne_of_lt hi]
-          · simp [hi]
+          unfold cancelUSq; refine Finset.sum_eq_zero fun i hi => ?_
+          have hlt : i.1 < k.1 := (Finset.mem_filter.mp hi).2
+          simp [euc5_single_apply, Fin.ne_of_lt hlt]
         rw [this]; positivity
       · have : cancelVSq k (EuclideanSpace.single k (1 : ℝ)) = 0 := by
-          unfold cancelVSq; refine Finset.sum_eq_zero fun i _ => ?_
-          by_cases hi : k.1 < i.1
-          · simp [hi, EuclideanSpace.single_apply, (Fin.ne_of_lt hi).symm]
-          · simp [hi]
+          unfold cancelVSq; refine Finset.sum_eq_zero fun i hi => ?_
+          have hgt : k.1 < i.1 := (Finset.mem_filter.mp hi).2
+          simp [euc5_single_apply, (Fin.ne_of_lt hgt).symm]
         rw [this]; positivity
-      · simp only [EuclideanSpace.single_apply, ↓reduceIte, abs_one]; linarith only [hδbox_pos])
+      · simp only [euc5_single_apply, ↓reduceIte, abs_one]; linarith only [hδbox_pos])
     exact D.hXstr_pos x (hX_pos x hxW hnep hneq)
   obtain ⟨F_new, K_sat, hFnew_sm, hKsat_cpt, hKsat_W₀, hKsat_ht, hFnew_out, hFnew_pos⟩ :=
     exists_cancel_height_from_transiting_5d hF hη_pos hba_4η hW₀_open hKbox_cpt hKmod_cpt
@@ -1806,6 +1848,7 @@ theorem exists_local_milnor_cancellation_5d
     · have h := hKsat_ht hx; exact ⟨by linarith only [h.1, hη_pos], by linarith only [h.2, hη_pos]⟩
     · rcases D.hKstr_ball hx with ⟨y, hy, rfl⟩
       have hcb : y ∈ Metric.closedBall (0 : Euc5) r_q := Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith only [hrq]) hy)
+      simp only [Set.mem_setOf_eq]
       rw [hφq_F y hcb]
       have hbn : ‖y‖ < r_q / 2 := by rwa [Metric.mem_ball, dist_zero_right] at hy
       have hmq_abs : |morseQuad (k.1 + 1) 5 y| ≤ ‖y‖ ^ 2 := by
@@ -1814,7 +1857,7 @@ theorem exists_local_milnor_cancellation_5d
         rw [Real.norm_eq_abs, sq_abs]; split_ifs <;> simp [abs_sq]
       have hmq_lt : |morseQuad (k.1 + 1) 5 y| < r_q ^ 2 := by nlinarith only [hmq_abs, hbn, norm_nonneg y, hrq]
       rw [abs_lt] at hmq_lt
-      exact ⟨by linarith only [hmq_lt.1, hFpq_lt, hFa_p, hrp], by linarith only [hmq_lt.2, hFq_b]⟩
+      exact ⟨by nlinarith only [hmq_lt.1, hFpq_lt, hFa_p, hrp], by linarith only [hmq_lt.2, hFq_b]⟩
     · have h := hKmod_ht x (interior_subset (hKbox_int hx))
       exact ⟨by linarith only [h.1, hη_pos], by linarith only [h.2, hη_pos]⟩
   have hFnew_out' : ∀ x ∉ K_supp, F_new x = F x := fun x hx => hFnew_out x fun h => hx (Or.inl (Or.inl h))
@@ -1848,8 +1891,7 @@ theorem exists_local_milnor_cancellation_5d
     · have hxK : x ∉ K_supp := fun h => hxW (hKsupp_W₀ h)
       have hev : F_new =ᶠ[𝓝 x] F :=
         Filter.eventually_of_mem (hKsupp_cpt.isClosed.isOpen_compl.mem_nhds hxK) fun z hz => hFnew_out' z hz
-      have hcrit_iff : IsCriticalPt 5 F_new x ↔ IsCriticalPt 5 F x := by
-        unfold IsCriticalPt; rw [hev.mfderiv_eq]
+      have hcrit_iff : IsCriticalPt 5 F_new x ↔ IsCriticalPt 5 F x := isCriticalPt_congr_of_eventuallyEq hev
       rw [hlie_out x hxK, hcrit_iff]; exact hiff x
   · intro hMorse x _ hcrit
     have hxW : x ∉ W₀ := fun h => hnot_crit_W₀ x h hcrit
@@ -1943,6 +1985,10 @@ theorem exists_local_milnor_cancellation_rotated_5d
   let O_q := orthoAlignRay5 k v_q
   obtain ⟨hOp_norm, hOp_vp, hOp_mq, hOp_mg⟩ := orthoAlignRay5_props k true hvp_norm (by simpa using hvp_block)
   obtain ⟨hOq_norm, hOq_vq, hOq_mq, hOq_mg⟩ := orthoAlignRay5_props k false hvq_norm (by simpa using hvq_block)
+  change ∀ y : Euc5, morseQuad k.1 5 (O_p y) = morseQuad k.1 5 y at hOp_mq
+  change ∀ y : Euc5, morseGrad2 k.1 (O_p y) = O_p (morseGrad2 k.1 y) at hOp_mg
+  change ∀ y : Euc5, morseQuad (k.1 + 1) 5 (O_q y) = morseQuad (k.1 + 1) 5 y at hOq_mq
+  change ∀ y : Euc5, morseGrad2 (k.1 + 1) (O_q y) = O_q (morseGrad2 (k.1 + 1) y) at hOq_mg
   have hOp_snorm : ∀ y, ‖O_p.symm y‖ = ‖y‖ := fun y => by rw [← hOp_norm (O_p.symm y), O_p.apply_symm_apply]
   have hOq_snorm : ∀ y, ‖O_q.symm y‖ = ‖y‖ := fun y => by rw [← hOq_norm (O_q.symm y), O_q.apply_symm_apply]
   let φ_p' := φ_p.trans O_p.toHomeomorph.toOpenPartialHomeomorph
@@ -1972,11 +2018,15 @@ theorem exists_local_milnor_cancellation_rotated_5d
   have hOp_symm_ek : O_p.symm (EuclideanSpace.single k (1 : ℝ)) = v_p := by rw [← hOp_vp, O_p.symm_apply_apply]
   have hOq_symm_ek : O_q.symm (EuclideanSpace.single k (1 : ℝ)) = v_q := by rw [← hOq_vq, O_q.symm_apply_apply]
   have hins_sp : insertCoord k (0, s_p) = s_p • EuclideanSpace.single k (1 : ℝ) := by
-    ext i; by_cases hik : i = k; · subst hik; simp [insertCoord_apply_same, EuclideanSpace.single_apply]
-    · simp [insertCoord_apply_ne k hik, EuclideanSpace.single_apply, hik]
+    ext i
+    by_cases hik : i = k
+    · subst hik; simp [insertCoord_apply_same, euc5_single_apply]
+    · simp [insertCoord_apply_ne k hik, euc5_single_apply, hik]
   have hins_sq : insertCoord k (0, s_q) = s_q • EuclideanSpace.single k (1 : ℝ) := by
-    ext i; by_cases hik : i = k; · subst hik; simp [insertCoord_apply_same, EuclideanSpace.single_apply]
-    · simp [insertCoord_apply_ne k hik, EuclideanSpace.single_apply, hik]
+    ext i
+    by_cases hik : i = k
+    · subst hik; simp [insertCoord_apply_same, euc5_single_apply]
+    · simp [insertCoord_apply_ne k hik, euc5_single_apply, hik]
   have hγp_eq : φ_p'.symm (insertCoord k (0, s_p)) = φ_p.symm (s_p • v_p) := by
     rw [hφp'_symm, hins_sp, map_smul, hOp_symm_ek]
   have hγq_eq : φ_q'.symm (insertCoord k (0, s_q)) = φ_q.symm (s_q • v_q) := by
@@ -1986,11 +2036,14 @@ theorem exists_local_milnor_cancellation_rotated_5d
     intro y hy i hi
     have h1 := hOp_mg (O_p.symm y)
     rw [O_p.apply_symm_apply] at h1
-    have h2 : O_p (morseGrad2 k.1 (O_p.symm y)) = morseGrad2 k.1 y := h1
+    have h2 : O_p (morseGrad2 k.1 (O_p.symm y)) = morseGrad2 k.1 y := h1.symm
     have h3 : morseGrad2 k.1 (O_p.symm y) = O_p.symm (morseGrad2 k.1 y) := by
       rw [← h2, O_p.symm_apply_apply]
     have hmg_y : morseGrad2 k.1 y = (2 : ℝ) • y := by
-      ext j; dsimp [morseGrad2, morseGradVec]; by_cases hj : j.1 < k.1; · simp [hj, hy j hj]; · simp [hj]
+      ext j; dsimp [morseGrad2, morseGradVec]
+      by_cases hj : j.1 < k.1
+      · simp [hj, hy j hj]
+      · simp [hj]
     rw [hmg_y, map_smul] at h3
     have hi_eq := congrArg (fun u : Euc5 => u i) h3
     dsimp [morseGrad2, morseGradVec] at hi_eq; simp only [hi, ↓reduceIte] at hi_eq
@@ -1999,9 +2052,12 @@ theorem exists_local_milnor_cancellation_rotated_5d
     intro y hy i hi
     have h1 := hOp_mg (O_p.symm y)
     rw [O_p.apply_symm_apply] at h1
-    have h3 : morseGrad2 k.1 (O_p.symm y) = O_p.symm (morseGrad2 k.1 y) := by rw [← h1, O_p.symm_apply_apply]
+    have h3 : morseGrad2 k.1 (O_p.symm y) = O_p.symm (morseGrad2 k.1 y) := by rw [h1, O_p.symm_apply_apply]
     have hmg_y : morseGrad2 k.1 y = (-2 : ℝ) • y := by
-      ext j; dsimp [morseGrad2, morseGradVec]; by_cases hj : j.1 < k.1; · simp [hj]; · simp [hj, hy j (not_lt.mp hj)]
+      ext j; dsimp [morseGrad2, morseGradVec]
+      by_cases hj : j.1 < k.1
+      · simp [hj]
+      · simp [hj, hy j (not_lt.mp hj)]
     rw [hmg_y, map_smul] at h3
     have hi_eq := congrArg (fun u : Euc5 => u i) h3
     dsimp [morseGrad2, morseGradVec] at hi_eq; simp only [not_lt.mpr hi, ↓reduceIte] at hi_eq
@@ -2010,9 +2066,12 @@ theorem exists_local_milnor_cancellation_rotated_5d
     intro y hy i hi
     have h1 := hOq_mg (O_q.symm y)
     rw [O_q.apply_symm_apply] at h1
-    have h3 : morseGrad2 (k.1 + 1) (O_q.symm y) = O_q.symm (morseGrad2 (k.1 + 1) y) := by rw [← h1, O_q.symm_apply_apply]
+    have h3 : morseGrad2 (k.1 + 1) (O_q.symm y) = O_q.symm (morseGrad2 (k.1 + 1) y) := by rw [h1, O_q.symm_apply_apply]
     have hmg_y : morseGrad2 (k.1 + 1) y = (-2 : ℝ) • y := by
-      ext j; dsimp [morseGrad2, morseGradVec]; by_cases hj : j.1 < k.1 + 1; · simp [hj]; · simp [hj, hy j (by omega)]
+      ext j; dsimp [morseGrad2, morseGradVec]
+      by_cases hj : j.1 < k.1 + 1
+      · simp [hj]
+      · simp [hj, hy j (by omega)]
     rw [hmg_y, map_smul] at h3
     have hi_eq := congrArg (fun u : Euc5 => u i) h3
     dsimp [morseGrad2, morseGradVec] at hi_eq; simp only [show ¬ (i.1 < k.1 + 1) by omega, ↓reduceIte] at hi_eq
@@ -2021,9 +2080,12 @@ theorem exists_local_milnor_cancellation_rotated_5d
     intro y hy i hi
     have h1 := hOq_mg (O_q.symm y)
     rw [O_q.apply_symm_apply] at h1
-    have h3 : morseGrad2 (k.1 + 1) (O_q.symm y) = O_q.symm (morseGrad2 (k.1 + 1) y) := by rw [← h1, O_q.symm_apply_apply]
+    have h3 : morseGrad2 (k.1 + 1) (O_q.symm y) = O_q.symm (morseGrad2 (k.1 + 1) y) := by rw [h1, O_q.symm_apply_apply]
     have hmg_y : morseGrad2 (k.1 + 1) y = (2 : ℝ) • y := by
-      ext j; dsimp [morseGrad2, morseGradVec]; by_cases hj : j.1 < k.1 + 1; · simp [hj, hy j hj]; · simp [hj]
+      ext j; dsimp [morseGrad2, morseGradVec]
+      by_cases hj : j.1 < k.1 + 1
+      · simp [hj, hy j hj]
+      · simp [hj]
     rw [hmg_y, map_smul] at h3
     have hi_eq := congrArg (fun u : Euc5 => u i) h3
     dsimp [morseGrad2, morseGradVec] at hi_eq; simp only [hi, ↓reduceIte] at hi_eq
@@ -2036,11 +2098,11 @@ theorem exists_local_milnor_cancellation_rotated_5d
     (fun y hy => by rw [hφq'_symm, hφq_F (O_q.symm y) (by rw [Metric.mem_closedBall, dist_zero_right, hOq_snorm]; rwa [Metric.mem_closedBall, dist_zero_right] at hy), ← hOq_mq (O_q.symm y), O_q.apply_symm_apply])
     (fun y hy => by
       have hcb1 : O_p.symm y ∈ Metric.closedBall (0 : Euc5) r_p := by rw [Metric.mem_closedBall, dist_zero_right, hOp_snorm]; rwa [Metric.mem_closedBall, dist_zero_right] at hy
-      rw [hφp'_cv X.toFun y (hcb_p hcb1), hφp_X _ hcb1, hOp_mg, O_p.apply_symm_apply])
+      rw [hφp'_cv X y (hcb_p' hy), hφp_X _ hcb1, ← hOp_mg, O_p.apply_symm_apply])
     (fun y hy => by
       have hcb1 : O_q.symm y ∈ Metric.closedBall (0 : Euc5) r_q := by rw [Metric.mem_closedBall, dist_zero_right, hOq_snorm]; rwa [Metric.mem_closedBall, dist_zero_right] at hy
-      rw [hφq'_cv X.toFun y (hcb_q hcb1), hφq_X _ hcb1, hOq_mg, O_q.apply_symm_apply])
-    (by simpa [hγp_eq] using hγ₀_W₀) (by simpa [hγp_eq, hγq_eq] using hγ₀_end) (by simpa [hγp_eq] using hγ₀_pos)
+      rw [hφq'_cv X y (hcb_q' hy), hφq_X _ hcb1, ← hOq_mg, O_q.apply_symm_apply])
+    (by rw [hγp_eq]; exact hγ₀_W₀) (by rw [hγp_eq, hγq_eq]; exact hγ₀_end) (by rw [hγp_eq]; exact hγ₀_pos)
     (fun P τ L_P r_P hrP hP0 hτ0 hPfd hPhit => htrans P τ L_P r_P hrP hP0 hτ0 hPfd fun w hw => by
       simpa [hφp'_symm, hφq'_symm] using hPhit w hw)
     (fun y hy hu hnot => by
@@ -2049,13 +2111,13 @@ theorem exists_local_milnor_cancellation_rotated_5d
         (hOp_fix_lt y fun i hi => by
           have := congrArg (fun w : Euc4 => w ⟨i.1, by omega⟩) hu
           have hp : projU4 k (dropCoord k y) ⟨i.1, by omega⟩ = y i := by
-            dsimp [projU4, dropCoord]; rw [if_pos hi]; congr 1
+            rw [projU4_apply, if_pos hi, dropCoord_apply_coord]; congr 1
             rw [Fin.succAbove_of_castSucc_lt k ⟨i.1, by omega⟩ (by exact hi)]; ext; rfl
           rwa [hp] at this)
         fun hEq => hnot ?_
       have hyEq : y = (3 * r_p / 4) • EuclideanSpace.single k (1 : ℝ) := by
         have := congrArg O_p hEq; rw [O_p.apply_symm_apply, map_smul, hOp_vp] at this; exact this
-      rw [hyEq]; exact ⟨by ext j; simp [dropCoord, EuclideanSpace.single_apply, k.succAbove_ne j], by simp [EuclideanSpace.single_apply]; positivity⟩)
+      rw [hyEq]; exact ⟨by ext j; simp [dropCoord_apply_coord, euc5_single_apply, k.succAbove_ne j], by simp [euc5_single_apply]; positivity⟩)
     (fun y hy hu hk => by
       rw [hφq'_symm]
       refine hSu_q_transit (O_q.symm y) (by rw [Metric.mem_sphere, dist_zero_right, hOq_snorm]; rwa [Metric.mem_sphere, dist_zero_right] at hy)
@@ -2065,7 +2127,7 @@ theorem exists_local_milnor_cancellation_rotated_5d
           · have hilt : i.1 < k.1 := by have := Fin.val_ne_of_ne hik; omega
             have := congrArg (fun w : Euc4 => w ⟨i.1, by omega⟩) hu
             have hp : projU4 k (dropCoord k y) ⟨i.1, by omega⟩ = y i := by
-              dsimp [projU4, dropCoord]; rw [if_pos hilt]; congr 1
+              rw [projU4_apply, if_pos hilt, dropCoord_apply_coord]; congr 1
               rw [Fin.succAbove_of_castSucc_lt k ⟨i.1, by omega⟩ (by exact hilt)]; ext; rfl
             rwa [hp] at this))
     (fun y hy hv hnot => by
@@ -2083,7 +2145,7 @@ theorem exists_local_milnor_cancellation_rotated_5d
         fun hEq => hnot ?_
       have hyEq : y = (3 * r_q / 4) • EuclideanSpace.single k (1 : ℝ) := by
         have := congrArg O_q hEq; rw [O_q.apply_symm_apply, map_smul, hOq_vq] at this; exact this
-      rw [hyEq]; exact ⟨by ext j; simp [dropCoord, EuclideanSpace.single_apply, k.succAbove_ne j], by simp [EuclideanSpace.single_apply]; positivity⟩)
+      rw [hyEq]; exact ⟨by ext j; simp [dropCoord_apply_coord, euc5_single_apply, k.succAbove_ne j], by simp [euc5_single_apply]; positivity⟩)
     (fun y hy hv hk => by
       rw [hφp'_symm]
       refine hSs_p_transit (O_p.symm y) (by rw [Metric.mem_sphere, dist_zero_right, hOp_snorm]; rwa [Metric.mem_sphere, dist_zero_right] at hy)
@@ -2218,9 +2280,15 @@ theorem exists_simultaneous_milnor_cancellation_5d
     have hij : hex.choose = i := by by_contra hne; exact Set.disjoint_left.mp (hW₀_pw hne) hex.choose_spec hx
     rw [hij]
   have hF_out : ∀ x, (∀ i, x ∉ K_supp i) → F_new x = F x := fun x hx => by
-    dsimp [F_new]; split_ifs with h; · exact hFi_out h.choose x (hx h.choose); · rfl
+    dsimp [F_new]
+    split_ifs with h
+    · exact hFi_out h.choose x (hx h.choose)
+    · rfl
   have hX_out : ∀ x, (∀ i, x ∉ K_supp i) → X_raw x = X.toFun x := fun x hx => by
-    dsimp [X_raw]; split_ifs with h; · exact hXi_out h.choose x (hx h.choose); · rfl
+    dsimp [X_raw]
+    split_ifs with h
+    · exact hXi_out h.choose x (hx h.choose)
+    · rfl
   have hF_ev_W : ∀ i, ∀ x ∈ W₀ i, F_new =ᶠ[𝓝 x] Fi i := fun i x hx =>
     Filter.eventually_of_mem ((hW₀_open i).mem_nhds hx) fun z hz => hF_W i z hz
   have hF_ev_out : ∀ x, (∀ i, x ∉ K_supp i) → F_new =ᶠ[𝓝 x] F := fun x hx =>

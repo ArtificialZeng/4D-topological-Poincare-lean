@@ -59,8 +59,8 @@ lemma flow_morseGrad2_chart_5d
         morseGrad2 m (g t) := by
       ext i
       change (if i.1 < m then -2 * (Real.exp (-2 * t) * y₀ i) else 2 * (Real.exp (2 * t) * y₀ i)) =
-        (if i.1 < m then -2 * (g t i) else 2 * (g t i))
-      dsimp [g]; split_ifs <;> rfl
+        (2 : ℝ) * (if i.1 < m then -(g t i) else g t i)
+      dsimp [g]; split_ifs <;> ring
     exact hcomp.congr_deriv hv_eq
   have hc_cont : ContinuousOn (fun t => φ.symm (g t)) (Set.Icc a b) :=
     φ.continuousOn_symm.comp (continuous_iff_continuousAt.mpr fun t => (hg_deriv t).continuousAt).continuousOn
@@ -80,32 +80,29 @@ lemma flow_morseGrad2_chart_5d
     have hd_comp := hfd.comp_hasDerivAt t (hg_deriv t)
     have hvec : fderiv ℝ (e ∘ φ.symm) (g t) (morseGrad2 m (g t)) = chartVec e X_cut.toFun (e (φ.symm (g t))) := by
       rw [← hφ_X (g t) hgt_cb]
-      dsimp only [chartVec]
+      unfold chartVec tangentSpaceCastModel
+      change fderiv ℝ (e ∘ φ.symm) (g t)
+          (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ (φ.symm (g t)) (X.toFun (φ.symm (g t)))) =
+        mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (e.symm (e (φ.symm (g t)))) (X_cut.toFun (e.symm (e (φ.symm (g t)))))
       rw [e.left_inv hmem, hXcut_eq _ hW]
-      have h1 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (g t)
-        (f := φ.symm) (g := e)
-        ((he_cd.contMDiffAt (e.open_source.mem_nhds hmem)).mdifferentiableAt (by simp))
-        ((hφ_cd.contMDiffAt (φ.open_target.mem_nhds hgt_tgt)).mdifferentiableAt (by simp))
       have hmf_eq : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ φ.symm) (g t) = fderiv ℝ (e ∘ φ.symm) (g t) :=
         mfderiv_model_eq_fderiv _ _
-      rw [← hmf_eq, h1]
-      change mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (φ.symm (g t))
-        (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ.symm (g t)
-          (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ (φ.symm (g t)) (X.toFun (φ.symm (g t))))) = _
-      have hinv : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ.symm (g t)
-          (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ (φ.symm (g t)) (X.toFun (φ.symm (g t)))) = X.toFun (φ.symm (g t)) := by
-        have hcomp2 := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (φ.symm (g t))
-          (f := φ) (g := φ.symm)
-          (by rw [φ.right_inv hgt_tgt]; exact (hφ_cd.contMDiffAt (φ.open_target.mem_nhds hgt_tgt)).mdifferentiableAt (by simp))
-          (((contMDiffOn_of_mem_maximalAtlas hφ_ma).contMDiffAt (φ.open_source.mem_nhds (φ.map_target hgt_tgt))).mdifferentiableAt (by simp))
-        rw [φ.right_inv hgt_tgt] at hcomp2
-        have hev_id : (φ.symm ∘ φ) =ᶠ[𝓝 (φ.symm (g t))] id :=
-          Filter.eventually_of_mem (φ.open_source.mem_nhds (φ.map_target hgt_tgt)) fun z hz => φ.left_inv hz
-        have hid : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (φ.symm ∘ φ) (φ.symm (g t)) = ContinuousLinearMap.id ℝ _ := by
-          rw [hev_id.mfderiv_eq, mfderiv_id]
-        rw [hid] at hcomp2
-        exact (congrArg (fun L => L (X.toFun (φ.symm (g t)))) hcomp2).symm
-      rw [hinv]
+      rw [← hmf_eq]
+      have hd_ef : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) (e ∘ φ.symm) (φ (φ.symm (g t))) := by
+        rw [φ.right_inv hgt_tgt]
+        exact (htrans_cd.differentiableAt (by simp)).mdifferentiableAt
+      have hd_φ : MDifferentiableAt (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) φ (φ.symm (g t)) :=
+        ((contMDiffOn_of_mem_maximalAtlas hφ_ma).contMDiffAt
+          (φ.open_source.mem_nhds (φ.map_target hgt_tgt))).mdifferentiableAt (by simp)
+      have hcomp := mfderiv_comp (I := 𝓘(ℝ, Euc5)) (I' := 𝓘(ℝ, Euc5)) (I'' := 𝓘(ℝ, Euc5)) (φ.symm (g t)) hd_ef hd_φ
+      rw [φ.right_inv hgt_tgt] at hcomp
+      have hev : ((e ∘ φ.symm) ∘ φ) =ᶠ[𝓝 (φ.symm (g t))] e :=
+        Filter.eventually_of_mem (φ.open_source.mem_nhds (φ.map_target hgt_tgt)) fun z hz => by
+          change e (φ.symm (φ z)) = e z; rw [φ.left_inv hz]
+      have heq : mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ((e ∘ φ.symm) ∘ φ) (φ.symm (g t)) =
+          mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) e (φ.symm (g t)) := hev.mfderiv_eq
+      rw [heq] at hcomp
+      exact (congrArg (fun L => L (X.toFun (φ.symm (g t)))) hcomp).symm
     exact hd_comp.congr_deriv hvec
   have hpos : ∀ t ∈ Set.Icc (0 : ℝ) b, Φ t (φ.symm y₀) = φ.symm (g t) := by
     rcases eq_or_lt_of_le hb with h0 | hlt
@@ -278,7 +275,8 @@ lemma install_modelCancelVF_in_chart_5d
         unfold X_push SmoothVectorField.pushforwardChart
         dsimp only
         simp only [hxs, ↓reduceDIte, hΔV_out _ hy_not]
-        rw [map_zero, hzero_cast, smul_zero]
+        erw [map_zero]
+        rw [hzero_cast, smul_zero]
       · exact SmoothVectorField.pushforwardChart_eq_zero_of_not_mem _ _ _ _ _ _ _ _ _ _ _ (fun hk => hxs (hKbig_src hk))
     rw [h0, add_zero]
   · have hxs : ψ_ch.symm y ∈ ψ_ch.source := ψ_ch.map_target hy
@@ -291,7 +289,7 @@ lemma install_modelCancelVF_in_chart_5d
             mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch w₂ (h ▸ u) =
               mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch w₁ u := by
           intro w₁ w₂ h; subst h; intro u; rfl
-        unfold X_push SmoothVectorField.pushforwardChart chartVec
+        unfold X_push SmoothVectorField.pushforwardChart chartVec tangentSpaceCastModel
         dsimp only
         simp only [hxs, ↓reduceDIte, map_smul]
         rw [hcast (ψ_ch.left_inv hxs), ψ_ch.right_inv hy]
@@ -309,7 +307,7 @@ lemma install_modelCancelVF_in_chart_5d
         have hval : (mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch (ψ_ch.symm y))
             ((mfderiv (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ψ_ch.symm y) (ΔV y)) = ΔV y :=
           congrArg (fun L => L (ΔV y)) (hcomp.symm.trans hmid)
-        rw [hval]
+        exact congrArg (χ_M (ψ_ch.symm y) • ·) hval
       change chartVec ψ_ch X_push.toFun y = ΔV y
       rw [hraw]
       by_cases hyB : y ∈ B_ρ
@@ -860,9 +858,12 @@ lemma exists_cancel_height_from_transiting_5d
   have hα₁_sm : ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ α₁ := by
     intro x
     by_cases hxW : x ∈ W₀
-    · have hcd : ContMDiffAt (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (fun z => φ_env z / denom z) x :=
-        ((contDiffAt_fst.div contDiffAt_snd (hdenom_pos x hxW).ne').contMDiffAt).comp x
-          (hφenv_sm.contMDiffAt.prodMk hdenom_sm.contMDiffAt)
+    · have hinv : ContMDiffAt (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (fun z => (denom z)⁻¹) x :=
+        ((contDiffAt_id (𝕜 := ℝ) (x := denom x)).inv (hdenom_pos x hxW).ne').contMDiffAt.comp x hdenom_sm.contMDiffAt
+      have hcd : ContMDiffAt (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (fun z => φ_env z / denom z) x := by
+        have hmul : ContMDiffAt (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (fun z => φ_env z * (denom z)⁻¹) x :=
+          hφenv_sm.contMDiffAt.mul hinv
+        exact hmul.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => div_eq_mul_inv _ _)
       exact hcd.congr_of_eventuallyEq (Filter.eventually_of_mem (hW₀_open.mem_nhds hxW) fun z hz => by simp [α₁, hz])
     · have hxK : x ∉ K_env := fun h => hxW (hKenv_W₀ h)
       exact contMDiffAt_const.congr_of_eventuallyEq
@@ -1401,7 +1402,7 @@ lemma transit_forward_Wu_p_5d
             have hmq_le : morseQuad (k.1 + 1) 5 y_18 ≤ -(s_q ^ 2 * Real.exp (72 / 100)) := by
               rw [morseQuad_eq_sum_ite]
               have hsplit : y_18 = insertCoord k (expScale4 k (-(18 / 100 : ℝ)) w_0, s_q * Real.exp (36 / 100 : ℝ)) := by
-                dsimp [y_18]; rw [γqMap_joinLastEuc]; congr 1; congr 1; ring
+                dsimp [y_18]; rw [γqMap_joinLastEuc, show (-2 : ℝ) * -(18 / 100 : ℝ) = 36 / 100 by norm_num]
               have hsum_le : ∑ i : Fin 5, (if i.1 < k.1 + 1 then -(y_18 i) ^ 2 else (y_18 i) ^ 2) ≤ -(y_18 k) ^ 2 := by
                 rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k)]
                 have hk_t : (if k.1 < k.1 + 1 then -(y_18 k) ^ 2 else (y_18 k) ^ 2) = -(y_18 k) ^ 2 := if_pos (Nat.lt_succ_self _)
@@ -1435,15 +1436,16 @@ lemma transit_forward_Wu_p_5d
               have hyk : (y_18 k) ^ 2 = s_q ^ 2 * Real.exp (72 / 100) := by
                 rw [hsplit, insertCoord_apply_same, mul_pow, ← Real.exp_nat_mul]; congr 2; norm_num
               linarith only [hsum_le, hyk]
-            linarith only [hK_lo, hmq_le, B.hRcap_bounds.2.1]
+            have hdiff_pos : 0 < s_q ^ 2 * (Real.exp (72 / 100) - Real.exp (64 / 100)) :=
+              mul_pos (sq_pos_of_pos hsq) (sub_pos.mpr (Real.exp_lt_exp.mpr (by norm_num)))
+            have hbound := B.hRcap_bounds.2.1
+            rw [mul_sub] at hbound hdiff_pos
+            linarith only [hK_lo, hmq_le, hbound, hdiff_pos]
           have htstar_gt0 : 0 < t_star := by
             by_contra hle; push Not at hle
             have h1 : D.Φ_str t_star z_S = φ_p.symm (Real.exp (2 * (t_rad + t_star)) • y) := by
-              rw [show t_star = (t_rad + t_star) + (-t_rad) by ring]
-              calc D.Φ_str ((t_rad + t_star) + (-t_rad)) z_S = D.Φ_str (t_rad + t_star) (D.Φ_str (-t_rad) z_S) := (D.hΦs_add _ _ _).symm
-                _ = D.Φ_str (t_rad + t_star) (φ_p.symm y) := by rw [← hzS_eq, D.hΦs_add, neg_add_cancel, D.hΦs0]
-                _ = φ_p.symm (Real.exp (2 * (t_rad + t_star)) • y) :=
-                    (hflow_p (min 0 (t_rad + t_star)) (min_le_left _ _) _ ⟨min_le_right _ _, by linarith only [hle]⟩).1
+              rw [← hzS_eq, D.hΦs_add, add_comm t_star t_rad]
+              exact (hflow_p (min 0 (t_rad + t_star)) (min_le_left _ _) _ ⟨min_le_right _ _, by linarith only [hle]⟩).1
             have hcb1 : Real.exp (2 * (t_rad + t_star)) • y ∈ Metric.closedBall (0 : Euc5) r_p := by
               rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
               have he : Real.exp (2 * (t_rad + t_star)) ≤ Real.exp (2 * t_rad) := Real.exp_le_exp.mpr (by linarith only [hle])
@@ -1457,7 +1459,9 @@ lemma transit_forward_Wu_p_5d
             by_contra hge; push Not at hge
             have hle := flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve hge
               (fun t ht => hstay_S_end t ⟨hthit_pos.le.trans ht.1, ht.2.trans (by dsimp [t_star]; linarith only [hTb_pos])⟩)
-            rw [hEq_star, h18_eq] at hle; linarith only [hle, hFy18_lt]
+            rw [hEq_star, h18_eq] at hle
+            change F x_hit ≤ F (φ_q.symm y_18) at hle
+            linarith only [hle, hFy18_lt]
           -- So `Φ₀ t_star z_S = φ_q.symm y_18`, which flows forward under `Φ₀` inside `φ_q` with `F ≤ F q < b`!
           have hΦ0_eq : Φ₀ t_star z_S = φ_q.symm y_18 := by
             rw [← hseg_eq t_star ⟨htstar_gt0.le, htstar_lt_hit.le⟩, hEq_star, h18_eq]
@@ -1476,7 +1480,7 @@ lemma transit_forward_Wu_p_5d
               rw [projV4_apply, if_neg (not_lt.mpr hge)]
             rw [hprojj] at hvj
             have hsplit : y_18 = insertCoord k (expScale4 k (-(18 / 100 : ℝ)) w_0, s_q * Real.exp (36 / 100 : ℝ)) := by
-              dsimp [y_18]; rw [γqMap_joinLastEuc]; congr 1; congr 1; ring
+              dsimp [y_18]; rw [γqMap_joinLastEuc, show (-2 : ℝ) * -(18 / 100 : ℝ) = 36 / 100 by norm_num]
             rw [hsplit, insertCoord_apply_succAbove]; exact hvj
           have hvec_q : ∀ t : ℝ, (WithLp.toLp 2 fun i : Fin 5 =>
               if i.1 < k.1 + 1 then Real.exp (-2 * t) * y_18 i else Real.exp (2 * t) * y_18 i : Euc5) = Real.exp (-2 * t) • y_18 := fun t => by
@@ -1494,8 +1498,13 @@ lemma transit_forward_Wu_p_5d
             hrq hφq_ma hcb_q hφq_W₀ hφq_X le_rfl hrem_nn hstay_q (T_S - t_star) ⟨hrem_nn, le_rfl⟩).1
           rw [hvec_q] at hfq
           have hFTS : Φ₀ T_S z_S = φ_q.symm (Real.exp (-2 * (T_S - t_star)) • y_18) := by
-            rw [show T_S = (T_S - t_star) + t_star by ring, ← hΦ₀_add, hΦ0_eq]; exact hfq
-          rw [hFTS, hφq_F _ (by simpa [hvec_q] using hstay_q (T_S - t_star) ⟨hrem_nn, le_rfl⟩)] at hTS_Fb
+            calc Φ₀ T_S z_S = Φ₀ ((T_S - t_star) + t_star) z_S := by congr 1; ring
+              _ = Φ₀ (T_S - t_star) (Φ₀ t_star z_S) := (hΦ₀_add _ _ _).symm
+              _ = Φ₀ (T_S - t_star) (φ_q.symm y_18) := by rw [hΦ0_eq]
+              _ = φ_q.symm (Real.exp (-2 * (T_S - t_star)) • y_18) := hfq
+          have hcb_TS : Real.exp (-2 * (T_S - t_star)) • y_18 ∈ Metric.closedBall (0 : Euc5) r_q := by
+            have := hstay_q (T_S - t_star) ⟨hrem_nn, le_rfl⟩; rwa [hvec_q] at this
+          rw [hFTS, hφq_F _ hcb_TS] at hTS_Fb
           have hmq_np : morseQuad (k.1 + 1) 5 (Real.exp (-2 * (T_S - t_star)) • y_18) ≤ 0 := by
             rw [morseQuad_eq_sum_ite]; refine Finset.sum_nonpos fun i _ => ?_
             by_cases hi : i.1 < k.1 + 1
@@ -1505,7 +1514,7 @@ lemma transit_forward_Wu_p_5d
         · -- Case B: `y_p = φ_p.symm (insertCoord k (w_p, s_p))` with `projU4 k w_p ≠ 0`!
           have hcb_wp : insertCoord k (w_p, s_p) ∈ Metric.closedBall (0 : Euc5) r_p := by
             rw [Metric.mem_closedBall, dist_zero_right]
-            exact (norm_insertCoord_le k w_p s_p).trans (by rw [abs_of_pos hsp]; linarith only [hwp_sm.1, hsp_lt, hrp])
+            exact (norm_insertCoord_le k w_p s_p).trans (by rw [abs_of_pos hsp]; linarith only [(lt_min_iff.mp hwp_sm).1, hsp_lt, hrp])
           by_cases hnn : 0 ≤ t_star
           · have hle := flow_mono_F_5d hF D.hXstrcut_eq hXstr_nn D.hΦs_curve hnn
               (fun t ht => hstay_S_end t ⟨ht.1, ht.2.trans (by dsimp [t_star]; linarith only [hTb_pos])⟩)
@@ -1517,7 +1526,7 @@ lemma transit_forward_Wu_p_5d
                 rw [Real.norm_eq_abs, sq_abs]; split_ifs <;> nlinarith only [sq_nonneg (insertCoord k (w_p, s_p) i)]
               have hnsq : ‖insertCoord k (w_p, s_p)‖ ^ 2 = ‖w_p‖ ^ 2 + s_p ^ 2 := norm_sq_insertCoord k w_p s_p
               linarith only [h1, hnsq]
-            nlinarith only [hle, hmq_le, hwp_sm.2, hsp, hsp_lt, hrp, norm_nonneg w_p]
+            nlinarith only [hle, hmq_le, (lt_min_iff.mp hwp_sm).2, hsp, hsp_lt, hrp, norm_nonneg w_p]
           · push Not at hnn
             have h1 : D.Φ_str (t_rad + t_star) (φ_p.symm y) = φ_p.symm (Real.exp (2 * (t_rad + t_star)) • y) :=
               (hflow_p (min 0 (t_rad + t_star)) (min_le_left _ _) _ ⟨min_le_right _ _, by linarith only [hnn]⟩).1
@@ -1573,9 +1582,6 @@ lemma transit_forward_Wu_p_5d
           (Real.exp_le_exp.mpr (by linarith only [ht.2])).trans hexp_tv.le
         calc Real.exp (2 * t) * ‖v_end‖ ≤ ((3 * r_q / 4) / ‖v_end‖) * ‖v_end‖ := mul_le_mul_of_nonneg_right he hv_pos.le
           _ = 3 * r_q / 4 := div_mul_cancel₀ _ hv_pos.ne'
-      have hw_norm : ‖expScale4 k t w_end‖ ≤ D.R_cap + 3 * r_q / 4 := by
-        have hsq' := norm_sq_add_projU4_projV4 k (expScale4 k t w_end)
-        nlinarith only [hsq', hu, hv, norm_nonneg (expScale4 k t w_end), norm_nonneg (projU4 k _), norm_nonneg (projV4 k _), D.hRcap_pos, hrq]
       have hzk : |Real.exp (-2 * t) * s_q| ≤ s_q := by
         rw [abs_of_pos (mul_pos (Real.exp_pos _) hsq)]
         exact (mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (by linarith only [ht.1])) hsq.le).trans (by rw [one_mul])
@@ -1645,8 +1651,7 @@ lemma transit_forward_Wu_p_5d
       have hmq : (3 * r_q / 4) ^ 2 - D.R_cap ^ 2 - s_q ^ 2 ≤ morseQuad (k.1 + 1) 5 (g_q t_v) := by
         have h1 : morseQuad (k.1 + 1) 5 (g_q t_v) = ‖projV4 k (dropCoord k (g_q t_v))‖ ^ 2 - ‖projU4 k (dropCoord k (g_q t_v))‖ ^ 2 - (g_q t_v k) ^ 2 := by
           have h2 : morseQuad (k.1 + 1) 5 (g_q t_v) + 2 * (g_q t_v k) ^ 2 = morseQuad k.1 5 (g_q t_v) := by
-            rw [morseQuad_eq_sum_ite]; rw [← Finset.sum_add_distrib]
-            have := Finset.add_sum_erase Finset.univ (fun i : Fin 5 => (if i.1 < k.1 + 1 then -(g_q t_v i) ^ 2 else (g_q t_v i) ^ 2) - (if i.1 < k.1 then -(g_q t_v i) ^ 2 else (g_q t_v i) ^ 2)) (Finset.mem_univ k)
+            rw [morseQuad_eq_sum_ite, morseQuad_eq_sum_ite]
             have hdiff : ∑ i : Fin 5, ((if i.1 < k.1 + 1 then -(g_q t_v i) ^ 2 else (g_q t_v i) ^ 2) - (if i.1 < k.1 then -(g_q t_v i) ^ 2 else (g_q t_v i) ^ 2)) = -2 * (g_q t_v k) ^ 2 := by
               rw [Finset.sum_eq_single k (fun i _ hne => by
                 have hiff : (i.1 < k.1 + 1) ↔ (i.1 < k.1) := by constructor <;> intro h <;> omega
@@ -1660,7 +1665,7 @@ lemma transit_forward_Wu_p_5d
               simpa [insertCoord_dropCoord] using (cancelUSq_insertCoord k (dropCoord k (g_q t_v)) (g_q t_v k)).symm
             have hv : ‖projV4 k (dropCoord k (g_q t_v))‖ ^ 2 = cancelVSq k (g_q t_v) := by
               simpa [insertCoord_dropCoord] using (cancelVSq_insertCoord k (dropCoord k (g_q t_v)) (g_q t_v k)).symm
-            rw [hu, hv, morseQuad_eq_sum_ite]; unfold cancelUSq cancelVSq
+            rw [hu, hv, morseQuad_eq_sum_ite]; unfold cancelUSq cancelVSq; simp only [Finset.sum_filter]
             rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k),
               ← Finset.add_sum_erase (s := Finset.univ) (f := fun i : Fin 5 => if i.1 < k.1 then (g_q t_v i) ^ 2 else 0) (Finset.mem_univ k),
               ← Finset.add_sum_erase (s := Finset.univ) (f := fun i : Fin 5 => if k.1 < i.1 then (g_q t_v i) ^ 2 else 0) (Finset.mem_univ k)]
@@ -1698,8 +1703,9 @@ lemma transit_forward_Wu_p_5d
             exact htf_end
           by_cases c3 : t ≤ t_rad + t_hit + t_f + t_v
           · rw [show t = (t - (t_rad + t_hit + t_f)) + (t_rad + t_hit + t_f) by ring, ← D.hΦs_add, hstep1,
-              hΦstr_gq _ ⟨by linarith only [c2], by linarith only [c3]⟩]
-            exact (hΦ0_gq _ ⟨by linarith only [c2], by linarith only [c3]⟩).1 ▸ (hΦ0_gq _ ⟨by linarith only [c2], by linarith only [c3]⟩).2
+              hΦstr_gq (t - (t_rad + t_hit + t_f)) ⟨by linarith only [c2], by linarith only [c3]⟩]
+            have h0 := hΦ0_gq (t - (t_rad + t_hit + t_f)) ⟨by linarith only [c2], by linarith only [c3]⟩
+            exact h0.1 ▸ h0.2
           · have hstep2 : D.Φ_str (t_rad + t_hit + t_f + t_v) (φ_p.symm y) = D.φ_q'.symm (g_q t_v) := by
               rw [show t_rad + t_hit + t_f + t_v = t_v + (t_rad + t_hit + t_f) by ring, ← D.hΦs_add, hstep1]
               exact hΦstr_gq t_v ⟨htv_pos.le, le_rfl⟩
