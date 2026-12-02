@@ -1,0 +1,84 @@
+EXACT_TYPE_PASS Poincare4D.B2S.boundaryRankPerturbation
+EXACT_TYPE_PASS Poincare4D.B2S.exists_euclidean_boundary_rank_disk
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap.eq_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap_fderiv_dummy private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.displacement_le private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.injective_on_circle_of_good private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.displacement_le._simp_1_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.radial_tangent_decomposition private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.exists_bad_radial_coefficient private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.perturbation_contDiff private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap._proof_1 private=true axioms=[propext]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap_contDiff private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.tangent_re_zero private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.isOpen_injective_derivative._simp_1_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap_det private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.isOpen_injective_derivative private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.radial_re_one private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.badParameterMap private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_euclidean_boundary_rank_disk._simp_1_2 private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.boundaryRankPerturbation.eq_1 private=false axioms=[propext, Classical.choice, Quot.sound]
+OWNED_PASS Poincare4D.B2S.boundaryRankPerturbation private=false axioms=[propext, Classical.choice, Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.perturbation_fderiv private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.exists_bad_radial_coefficient._simp_1_1 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.isOpen_injective_derivative._simp_1_2 private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS _private.B2SBoundaryRank.0.Poincare4D.B2S.exists_small_outside_bad_range private=true axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+OWNED_PASS Poincare4D.B2S.exists_euclidean_boundary_rank_disk private=false axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+SUPPLIER_PASS B2SLocalStatements proofDependency=true [Poincare4D.B2S.DiskInput,
+ Poincare4D.B2S.DiskInput.smooth,
+ Poincare4D.B2S.DiskInput.boundary_immersion,
+ Poincare4D.B2S.DiskInput.track_in,
+ Poincare4D.B2S.DiskInput.boundary_avoids,
+ Poincare4D.B2S.DiskInput.closed,
+ Poincare4D.B2S.DiskInput.open_V]
+SUPPLIER_PASS B2SDiskReparam proofDependency=false [Poincare4D.B2S.EuclideanNormalDisk,
+ Poincare4D.B2S.EuclideanNormalFillingInput]
+SUPPLIER_PASS Mathlib.MeasureTheory.Function.Jacobian proofDependency=true [MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero]
+SUPPLIER_PASS Mathlib.Analysis.SpecialFunctions.Complex.Circle proofDependency=true [Circle.exp_surjective]
+SUPPLIER_PASS Mathlib.Topology.MetricSpace.Thickening proofDependency=true [IsCompact.exists_thickening_subset_open]
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num, Lean.Name.str, Lean.Name.anonymous, Nat.repr, List.attachWith, Array.foldlM]
+CLOSURE_PASS owned=24 constants=42679 axioms=[Quot.sound, Classical.choice, propext]
+
+exit=0 killed=None peak_rss_kb=4702112 secs=26 run=007-B2SBoundaryRankAudit

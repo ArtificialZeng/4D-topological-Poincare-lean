@@ -1,0 +1,31 @@
+SUPPLIER_PASS H3OriginalInteriorLensFilling Poincare4D.H3.OriginalSheetPair.originalLensBoundary_interior
+SUPPLIER_PASS H3OriginalInteriorLensFilling Poincare4D.H3.OriginalSheetPair.originalInteriorLensFilling_holds
+SUPPLIER_PASS H3OriginalInteriorLensFillingRaw Poincare4D.H3.OriginalSheetPair.ChosenOriginalLensFilling
+SUPPLIER_PASS H3OriginalInteriorLensFillingRaw Poincare4D.H3.OriginalSheetPair.originalInteriorLensFillingTarget
+SUPPLIER_PASS H3OriginalLensFilling Poincare4D.H3.OriginalSheetPair.physicalCircle_retained_half_reads
+SUPPLIER_PASS H3MiddleCornerAlignment Poincare4D.H3.OriginalMiddleEdge.CornerAlignment
+SUPPLIER_PASS H3MiddleDiskAdmission Poincare4D.H3.OriginalMiddleEdge.DiskAdmission.interior
+SUPPLIER_PASS H3MiddleRoomsRaw Poincare4D.H3.OriginalMiddleEdge.SheetRoom.curve_in_disk
+SUPPLIER_PASS H3OriginalMiddleEdges Poincare4D.H3.OriginalMiddleEdge.OriginalRooms
+SUPPLIER_PASS H3OriginalMiddleEdges Poincare4D.H3.OriginalMiddleEdge.desc_boundary_read
+SUPPLIER_PASS H3OriginalMiddleEdges Poincare4D.H3.OriginalMiddleEdge.asc_boundary_read
+SUPPLIER_PASS RetainedWhitneyInteriorFillingCore Poincare4D.ActualRetainedWhitneyInteriorFilling.retainedWhitneyInteriorFillingTarget_holds
+DIRECT_USES_PASS Poincare4D.H3.OriginalSheetPair.originalLensBoundary_interior
+DIRECT_USES_PASS Poincare4D.H3.OriginalSheetPair.originalInteriorLensFilling_holds
+EXACT_TYPE_PASS Poincare4D.H3.OriginalSheetPair.originalLensBoundary_interior
+EXACT_TYPE_PASS Poincare4D.H3.OriginalSheetPair.originalInteriorLensFilling_holds
+OWNED_MODULE H3OriginalInteriorLensFillingRaw declarations=5
+OWNED_MODULE H3OriginalInteriorLensFilling declarations=5
+INIT_RUNTIME_OVERRIDE_PASS [(Lean.Name.num, Lean.Name.num._override),
+ (Lean.Name.str, Lean.Name.str._override),
+ (Lean.Name.anonymous, Lean.Name.anonymous._override),
+ (Nat.repr, Nat.reprFast),
+ (List.attachWith, _private.Init.Data.List.Attach.0.List.attachWithImpl),
+ (Array.foldlM, Array.foldlMUnsafe)]
+AUDIT PASS owned=10 closure=61988 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.H3.OriginalSheetPair.originalLensBoundary_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.H3.OriginalSheetPair.originalInteriorLensFilling_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

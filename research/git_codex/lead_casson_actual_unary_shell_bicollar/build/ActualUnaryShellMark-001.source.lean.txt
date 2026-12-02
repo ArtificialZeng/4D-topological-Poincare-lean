@@ -1,0 +1,57 @@
+import ActualUnaryShellDeformationBasic
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualFrontier
+open Set Topology Function
+open scoped unitInterval ContinuousMap
+open FiniteBranchingPlumbingTower (LevelTree)
+open CassonGeometricControl (End)
+open ActualSignedRamifiedDesignBridge (Parameters)
+open ActualDesignDatum (InnerBoundaryParameters innerPeripheralBase)
+
+def unaryShellEarlierIncl (T : LevelTree) (b : End T) (d e : ℕ) :
+    C(signedFiniteShell T b d e,signedFiniteShell T b d (e+1)) :=
+  ContinuousMap.inclusion (fun _ h => (signedFiniteShell_succ T b d e).symm ▸ Or.inl h)
+
+def unaryShellLaterIncl (T : LevelTree) (b : End T) (d e : ℕ) :
+    C(signedClosedShell T b (d+e+1),signedFiniteShell T b d (e+1)) :=
+  ContinuousMap.inclusion (fun _ h => (signedFiniteShell_succ T b d e).symm ▸ Or.inr h)
+
+private theorem shellLast_subset_prefix (T : LevelTree) (b : End T) (d e : ℕ) :
+    signedClosedShell T b (d+e) ⊆ signedFiniteShell T b d e := by
+  intro x hx
+  rw [signedFiniteShell_eq_union]
+  exact mem_iUnion.mpr ⟨Fin.last e,hx⟩
+
+private def earlierMark (T : LevelTree) (b : End T) (d e : ℕ)
+    (W : UnaryShellRadialWindow T b (d+e)) :
+    C(InnerBoundaryParameters,signedFiniteShell T b d e) :=
+  (ContinuousMap.inclusion (shellLast_subset_prefix T b d e)).comp
+    (signedClosedShellInnerMark T b (d+e) W.unary)
+
+/-- The exact pointwise shared marking in the actual finite shell union. -/
+def unaryShellMarkedTotal (T : LevelTree) (b : End T) (d e : ℕ)
+    (W : UnaryShellRadialWindow T b (d+e)) :
+    C(InnerBoundaryParameters,signedFiniteShell T b d (e+1)) :=
+  (unaryShellEarlierIncl T b d e).comp (earlierMark T b d e W)
+
+theorem unaryShellMarkedTotal_in_overlap (T : LevelTree) (b : End T) (d e : ℕ)
+    (W : UnaryShellRadialWindow T b (d+e)) (p : InnerBoundaryParameters) :
+    unaryShellMarkedTotal T b d e W p ∈
+      unaryShellCoverLeft T b d e W ∩ unaryShellCoverRight T b d e W := by
+  constructor
+  · exact earlierShell_mem_unaryShellCoverLeft T b d e W (earlierMark T b d e W p).property
+  · exact laterShell_mem_unaryShellCoverRight T b d e W
+      (adjacentSignedShellOuterMark T b (d+e) W.unary p).property
+
+def unaryShellMarkIntoOverlap (T : LevelTree) (b : End T) (d e : ℕ)
+    (W : UnaryShellRadialWindow T b (d+e)) :
+    C(InnerBoundaryParameters,↥(unaryShellCoverLeft T b d e W ∩ unaryShellCoverRight T b d e W : Set _)) :=
+  ⟨fun p => ⟨unaryShellMarkedTotal T b d e W p,unaryShellMarkedTotal_in_overlap T b d e W p⟩,
+    (unaryShellMarkedTotal T b d e W).continuous.subtype_mk _⟩
+
+end Poincare4D.ActualFrontier

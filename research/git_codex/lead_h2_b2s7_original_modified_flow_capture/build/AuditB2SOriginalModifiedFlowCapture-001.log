@@ -1,0 +1,83 @@
+fun {γ} =>
+  OriginalSupportedAscentField.modified_eq_old_through_avoidance
+    A : ∀ {γ : ℝ → ↑(W U)},
+  IsMIntegralCurve γ (toNativeField A.field) →
+    ∀ {s T : ℝ}, (∀ t ∈ Ico s T, γ t ∉ A.changeSupport) → ∀ t ∈ Icc s T, γ t = C.flow.flow (t - s) (γ s)
+OriginalSupportedAscentField.modified_first_lower_bounded
+  A : IsCompact K →
+  IsOpen[instTopologicalSpaceSubtype] O →
+    O ⊆ K →
+      O ⊆ S.f ⁻¹' Ioo C.a C.b →
+        OriginalNoReturn C K O →
+          ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L →
+            (∀ p ∈ {C.p, C.q}, p ∈ K) →
+              ∃ B,
+                0 < B ∧
+                  ∀ {γ : ℝ → ↑(W U)},
+                    IsMIntegralCurve γ (toNativeField A.field) →
+                      S.f (γ 0) ∈ Icc C.a C.b →
+                        ∃ t ∈ Icc 0 B,
+                          S.f (γ t) = C.a ∧ (∀ u ∈ Icc 0 t, S.f (γ u) ∈ Icc C.a C.b) ∧ ∀ u ∈ Ico 0 t, C.a < S.f (γ u)
+OriginalSupportedAscentField.modified_unit_height_collars
+  A : O ⊆ S.f ⁻¹' Ioo C.a C.b →
+  ∃ w,
+    0 < w ∧
+      2 * w < C.b - C.a ∧
+        ∀ (x : ↑(W U)),
+          S.f x ∈ Icc C.a (C.a + w) ∪ Icc (C.b - w) C.b → x ∉ A.changeSupport ∧ dfV fiveModel S.f A.field x = -1
+@exists_original_modified_flow_passage : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {C : NativePair S} (X : OneCrossing C) {K : Set ↑(W U)},
+  IsCompact K →
+    closure (range X.gamma) ⊆ interior K →
+      K ⊆ originalCancellationRoom D →
+        (∀ (O : Set ↑(W U)),
+            IsOpen O →
+              closure (range X.gamma) ⊆ O →
+                ∃ L,
+                  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L ∧
+                    originalLyapunovBad C K L ⊆ O ∧ ∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) →
+          ∃ O L A Φ,
+            IsOpen O ∧
+              closure (range X.gamma) ⊆ O ∧
+                OriginalNoReturn C K O ∧
+                  (∀ (x : ↑(W U)), Φ x 0 = x) ∧
+                    (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) ∧
+                      (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+                        (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => Φ q.2 q.1) ∧
+                          (∀ (x : ↑(W U)) (t : ℝ),
+                              (Φ x t ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                                (Φ x t ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                            (∃ η,
+                                0 < η ∧
+                                  2 * η < C.b - C.a ∧
+                                    ∀ (x : ↑(W U)),
+                                      S.f x ∈ Icc C.a (C.a + η) ∪ Icc (C.b - η) C.b →
+                                        x ∉ A.changeSupport ∧ dfV fiveModel S.f A.field x = -1) ∧
+                              ∃ B,
+                                0 < B ∧
+                                  ∀ (x : ↑(W U)),
+                                    S.f x ∈ Icc C.a C.b →
+                                      ∃ t ∈ Icc 0 B,
+                                        S.f (Φ x t) = C.a ∧
+                                          (∀ u ∈ Icc 0 t, S.f (Φ x u) ∈ Icc C.a C.b) ∧ ∀ u ∈ Ico 0 t, C.a < S.f (Φ x u)
+OWNED_MODULE B2SOriginalModifiedFlowComparison declarations=2
+OWNED_MODULE B2SOriginalModifiedFlowQuantitative declarations=19
+OWNED_MODULE B2SOriginalModifiedFlowDeparture declarations=2
+OWNED_MODULE B2SOriginalModifiedHeightCollars declarations=4
+OWNED_MODULE B2SOriginalModifiedFlowCapture declarations=9
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.exists_originalSupportedAscentField
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.uniform_rate
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.bad_interior
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.agreement
+SUPPLIER_PASS B2SOriginalSupportedAscentFlow Poincare4D.B2S.OriginalSupportedAscentField.exists_complete_smooth_native_flow
+SUPPLIER_PASS B2SCrossingNoReturn Poincare4D.B2S.originalCrossingNoReturn_holds
+SUPPLIER_PASS B2SCrossingNoReturn Poincare4D.B2S.original_closedOrbit_strictBand
+SUPPLIER_PASS B2SCrossingEscape Poincare4D.B2S.originalBand_compact
+SUPPLIER_PASS B2SSweptClearance Poincare4D.B2S.crossing_closure_physical_interior
+SUPPLIER_PASS B2SCollarCrossingOrbit Poincare4D.B2S.crossing_closure_range
+SUPPLIER_PASS NativeFlowUniqueness Poincare4D.NativeFlow.integralCurveAt_eventuallyEq
+SUPPLIER_PASS NativeGradientFlowModel Poincare4D.NativeRelativeCriticalSwap.integralCurve_five_of_native
+SUPPLIER_PASS NativeGradientFlowLaws Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.f_flow_antitone
+SUPPLIER_PASS DifferentialGeometry.Topology.Morse.Strip.StripFlow DifferentialGeometry.Topology.Icc_subset_of_isClosed_of_step
+B2S_ORIGINAL_MODIFIED_FLOW_CAPTURE_PASS owned=36 closure=64348 axioms=[Quot.sound, Classical.choice, propext]

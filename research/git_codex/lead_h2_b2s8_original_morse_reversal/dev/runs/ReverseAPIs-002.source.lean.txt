@@ -1,0 +1,35 @@
+import B2SOriginalDualBoundary
+import FiniteDimensionalIndexReversal
+import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+#check Equiv.addRight
+#check Fin.val_add
+#check Fin.val_natCast
+#check Fin.natCast_eq_last
+#check Fin.castIso
+#check Finset.sum_equiv
+#check Equiv.sum_comp
+#check Pi.norm_le_iff_of_nonneg
+#check norm_le_pi_norm
+#check EuclideanSpace.norm_eq
+#check ContinuousLinearEquiv.piCongrLeft
+#check ContinuousLinearEquiv.contMDiff
+#check ContinuousLinearEquiv.mfderiv
+#check LinearIsometryEquiv.piLpCongrLeft
+#check Homeomorph.transOpenPartialHomeomorph
+#check Homeomorph.transOpenPartialHomeomorph_apply
+#check OpenPartialHomeomorph.restrOpen
+#check PartialDiffeomorph
+#check PartialDiffeomorph.mk
+#check DifferentialGeometry.Manifold.isInteriorPoint_of_model_partialDiffeomorph
+#check ModelWithCorners.isInteriorPoint_transContinuousLinearEquiv
+#check DifferentialGeometry.Morse.sigNeg_chartHessianAt_transContinuousLinearEquiv
+#check DifferentialGeometry.Morse.isNondegenerateCriticalPointAt_transContinuousLinearEquiv_iff
+#check NegDual.separatingLeft_associated_neg_iff
+#check DistinctValues.hessianAt_add_const
+#check ModelField.morseNorm_nonneg
+#check ModelField.modelDesc

@@ -1,0 +1,30 @@
+ARC.connector_middle_avoidance_on.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (hdim : 2 ≤ Module.finrank ℝ V) {Γ : ℝ → V × ℝ} {χ : ℝ → ℝ} {T : Set ℝ} (hΓ : ContDiffOn ℝ ∞ Γ T)
+  (hχ : ContDiff ℝ ∞ χ) {r : ℝ} (hr : 0 < r) : ∃ v ∈ ball 0 r, ∀ t ∈ T, ∀ (s : ℝ), χ s ≠ 0 → Γ t ≠ (χ s • v, s)
+ARC.compact_avoids_axis.{u_2} {M : Type u_2} [TopologicalSpace M] [T2Space M] {K : Set M} (hK : IsCompact K) {a : ℝ → M}
+  (ha : ContinuousAt a 0) (ha0 : a 0 ∉ K) : ∃ κ, 0 < κ ∧ ∀ s ∈ Icc 0 κ, a s ∉ K
+ARC.connector_cutoff (a b : ℝ) :
+  ∃ χ, ContDiff ℝ ∞ χ ∧ (∀ (s : ℝ), 0 ≤ χ s ∧ χ s ≤ 1) ∧ (∀ s ∈ Ioo a b, 0 < χ s) ∧ ∀ s ∉ Ioo a b, χ s = 0
+generalized_tube_lemma.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  (hs : IsCompact s) {t : Set Y} (ht : IsCompact t) {n : Set (X × Y)} (hn : IsOpen n) (hp : s ×ˢ t ⊆ n) :
+  ∃ u v, IsOpen u ∧ IsOpen v ∧ s ⊆ u ∧ t ⊆ v ∧ u ×ˢ v ⊆ n
+ContDiffOn.continuousOn_fderiv_of_isOpen.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E}
+  {f : E → F} {n : ℕ∞ω} (h : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hn : 1 ≤ n) : ContinuousOn (fderiv 𝕜 f) s
+ContinuousOn.clm_apply.{u_1, u_2, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {X : Type u_5} [TopologicalSpace X] {f : X → E →L[𝕜] F} {g : X → E} {s : Set X} (hf : ContinuousOn f s)
+  (hg : ContinuousOn g s) : ContinuousOn (fun x => (f x) (g x)) s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/lead_h1_arc_actual_connector/dev/probe/ARCActualConnectorImports.lean:12:7: error(lean.unknownIdentifier): Unknown constant `HasDerivWithinAt.unique`
+HasDerivAt.comp_hasFDerivAt.{u, w, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type w} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {h₂ : 𝕜' → 𝕜'} {h₂' : 𝕜'}
+  {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x : E) (hh : HasDerivAt h₂ h₂' (f x)) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (h₂ ∘ f) (h₂' • f') x
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+strictAntiOn_of_deriv_neg {D : Set ℝ} (hD : Convex ℝ D) {f : ℝ → ℝ} (hf : ContinuousOn f D)
+  (hf' : ∀ x ∈ interior D, deriv f x < 0) : StrictAntiOn f D
+uniqueDiffOn_Icc {a b : ℝ} (hab : a < b) : UniqueDiffOn ℝ (Icc a b)
+
+exit=1 killed=None peak_rss_kb=0 secs=21 run=001-ARCActualConnectorImports

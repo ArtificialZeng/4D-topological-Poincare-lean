@@ -1,0 +1,50 @@
+fun {z} =>
+  lowerNative_negPart_zero_of_tendsto
+    C : ∀ {z : ↑(W U)},
+  z ∈ lowerNativeModelBall C →
+    Tendsto (fun t => C.flow.flow t z) atTop (𝓝 C.p) → CellAttachment.negPart ⋯ (↑(lowerChart C).χ.symm z) = 0
+fun {z} =>
+  upperNative_posPart_zero_of_tendsto
+    C : ∀ {z : ↑(W U)},
+  z ∈ upperNativeModelBall C →
+    Tendsto (fun t => C.flow.flow t z) atBot (𝓝 C.q) → CellAttachment.posPart ⋯ (↑(upperNativeChart C).χ.symm z) = 0
+fun {z} {t} =>
+  upperChart_flow_stays_back_of_height
+    C : ∀ {z : ↑(W U)} {t : ℝ},
+  z ∈ upperNativeModelBall C →
+    (∀ s ∈ Icc t 0, S.f (C.flow.flow s z) ≤ S.f C.q) → ∀ s ∈ Icc t 0, C.flow.flow s z ∈ upperNativeModelBall C
+fun {x} =>
+  lowerTube_negPart_zero_of_tendsto
+    L : ∀ {x : ↑(W U)},
+  x ∈ lowerModelDomain C L.sectionData.cp L.sectionData.ρ →
+    C.flow.π L.sectionData.cp x ∈ lowerNativeModelBall C →
+      Tendsto (fun t => C.flow.flow t x) atTop (𝓝 C.p) →
+        CellAttachment.negPart ⋯ (lowerExtendedModelChart C L.sectionData.cp x) = 0
+fun {x} =>
+  upperTube_posPart_zero_of_tendsto
+    H : ∀ {x : ↑(W U)},
+  x ∈ upperModelDomain C H.cq H.ρ →
+    C.flow.π H.cq x ∈ upperNativeModelBall C →
+      Tendsto (fun t => C.flow.flow t x) atBot (𝓝 C.q) → CellAttachment.posPart ⋯ (upperExtendedModelChart C H.cq x) = 0
+lowerPlaque_negative_fderiv_zero_of_mem
+  L : X.gamma 0 ∈ lowerModelDomain C L.sectionData.cp L.sectionData.ρ →
+  fderiv ℝ (fun w => CellAttachment.negPart ⋯ (lowerExtendedModelChart C L.sectionData.cp (X.v w))) 0 = 0
+upperPlaque_positive_fderiv_zero_of_mem
+  H : X.gamma 0 ∈ upperModelDomain C H.cq H.ρ →
+  fderiv ℝ (fun w => CellAttachment.posPart ⋯ (upperExtendedModelChart C H.cq (X.u w))) 0 = 0
+OWNED_MODULE B2SOriginalLowerStableAxis declarations=5
+OWNED_MODULE B2SOriginalUpperStableAxis declarations=8
+OWNED_MODULE B2SOriginalStablePlaqueReads declarations=11
+OWNED_MODULE B2SOriginalStablePlaqueAdmissions declarations=6
+SUPPLIER_PASS B2SOriginalLowerModelOverlap Poincare4D.B2S.lowerChart_flowODE
+SUPPLIER_PASS B2SOriginalLowerModelOverlap Poincare4D.B2S.lowerChart_flow_stays
+SUPPLIER_PASS B2SOriginalLowerModelTube Poincare4D.B2S.lowerExtendedModelChart_on_tube
+SUPPLIER_PASS B2SOriginalLowerModelLift Poincare4D.B2S.lowerModelLift
+SUPPLIER_PASS B2SOriginalUpperModelGlue Poincare4D.B2S.upperExtendedModelChart_on_tube
+SUPPLIER_PASS B2SOriginalUpperModelLift Poincare4D.B2S.upperModelLift
+SUPPLIER_PASS B2SOriginalUpperModelSupplier Poincare4D.B2S.OriginalUpperModelTube.orbit
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.v_limit
+SUPPLIER_PASS B2SStatements Poincare4D.B2S.OneCrossing.u_limit
+SUPPLIER_PASS B2SCollarCrossingOrbit Poincare4D.B2S.crossing_height_strictAnti
+SUPPLIER_PASS NativeGradientFlowLaws Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.f_flow_antitone
+B2S_ORIGINAL_STABLE_AXES_PASS owned=30 closure=44768 axioms=[Quot.sound, Classical.choice, propext]

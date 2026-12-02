@@ -1,0 +1,20 @@
+Poincare4D.B2S.euclidean_normal_filling : EuclideanNormalFillingInput
+Poincare4D.B2S.euclidean_radial_disk (D : DiskInput E4) : Nonempty (RadialDisk D)
+def Poincare4D.B2S.EuclideanNormalFillingInput : Prop :=
+∀ (D : DiskInput E4), Nonempty (EuclideanNormalDisk D)
+def Poincare4D.B2S.B2S5Disk : Prop :=
+∀ (L : Type) [inst : TopologicalSpace L] [inst_1 : ChartedSpace E4 L] [IsManifold (modelWithCornersSelf ℝ E4) (↑⊤) L]
+  [T2Space L] [SecondCountableTopology L] (D : DiskInput L), Nonempty (RadialDisk D)
+def Poincare4D.B2S.B2S5Extend : Prop :=
+∀ (L : Type) [inst : TopologicalSpace L] [inst_1 : ChartedSpace E4 L] [IsManifold (modelWithCornersSelf ℝ E4) (↑⊤) L]
+  [T2Space L] [SecondCountableTopology L] (D : DiskInput L) (a : RadialDisk D), Nonempty (AmbientCircle D)
+'Poincare4D.B2S.euclidean_normal_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.euclidean_radial_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_normal_filling Poincare4D.B2S.exists_euclidean_boundary_rank_disk
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_normal_filling Poincare4D.B2S.euclidean_disk_curve_avoidance
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_normal_filling Poincare4D.B2S.exists_euclidean_rank_disk_with_protected_annulus
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_normal_filling Poincare4D.B2S.euclidean_normal_disk_of_protected_annulus
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_radial_disk Poincare4D.B2S.euclidean_normal_filling
+EUCLIDEAN_DISK_DIRECT_DEPENDENCY Poincare4D.B2S.euclidean_radial_disk Poincare4D.B2S.euclidean_radial_of_normal_filling
+EUCLIDEAN_DISK_FROZEN_TYPES_AND_FIVE_SUPPLIERS_PASS
+EUCLIDEAN_DISK_ALL_OWNED_PASS OWNED 2 CLOSURE 53706 AXIOMS [propext, Quot.sound, Classical.choice]

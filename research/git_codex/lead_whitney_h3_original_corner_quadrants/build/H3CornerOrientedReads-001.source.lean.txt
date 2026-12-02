@@ -1,0 +1,68 @@
+import H3TargetR2
+import H3CornerChart
+
+noncomputable section
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+open Poincare4D.Thm51Rows34.R2
+  (IntersectionAmbient ImmersedSurface sheetCoordinates intersectionDerivative)
+
+namespace Poincare4D.H3.OriginalCorner
+
+variable {X A : Type*} [TopologicalSpace X] [TopologicalSpace A]
+  {M : IntersectionAmbient X} {f : C(A, X)}
+
+def orientedReadDomain (F : ImmersedSurface M f) (a : A) (q : X) : Set ℂ :=
+  (F.source.chart a).target ∩
+    (M.into ∘ f ∘ (F.source.chart a).symm) ⁻¹' (M.charts.chart (M.into q)).source
+
+theorem orientedReadDomain_open (F : ImmersedSurface M f) (a : A) (q : X) :
+    IsOpen (orientedReadDomain F a q) :=
+  ((M.into.continuous.comp f.continuous).comp_continuousOn
+    (F.source.chart a).symm.continuousOn).isOpen_inter_preimage
+    (F.source.chart a).open_target (M.charts.chart (M.into q)).open_source
+
+theorem orientedRead_smooth (F : ImmersedSurface M f) (a : A) (q : X) :
+    ContDiffOn ℝ ∞ (sheetCoordinates M F.source f a q) (orientedReadDomain F a q) := by
+  intro z hz
+  let c := F.source.chart a
+  let p := c.symm z
+  let cp := F.source.chart p
+  let y := M.into (f p)
+  let e := M.charts.chart (M.into q)
+  let ey := M.charts.chart y
+  have hp : p ∈ c.source := c.map_target hz.1
+  have hpr : p ∈ F.source.regular := F.source.source_subset a hp
+  have hcp : p ∈ cp.source := F.source.mem_source p hpr
+  have hey : y ∈ ey.source := M.charts.mem_source y (F.image_regular p hpr)
+  have he : y ∈ e.source := hz.2
+  have hcs : ContinuousAt c.symm z :=
+    c.symm.continuousOn.continuousAt (c.open_target.mem_nhds hz.1)
+  have hcps : ContinuousAt (M.into ∘ f ∘ c.symm) z :=
+    (M.into.continuous.comp f.continuous).continuousAt.comp hcs
+  let sourceChange : ℂ → ℂ := cp ∘ c.symm
+  let ambientChange : Four → Four := e ∘ ey.symm
+  let inside := sheetCoordinates M F.source f p (f p)
+  have hSource : ContDiffAt ℝ ∞ sourceChange z :=
+    (F.source.smooth_transition a p).contDiffAt
+      ((c.isOpen_inter_preimage_symm cp.open_source).mem_nhds ⟨hz.1, hcp⟩)
+  have hInside : ContDiffAt ℝ ∞ inside (sourceChange z) := F.smooth p hpr
+  have hAt : inside (sourceChange z) = ey y := by
+    change ey (M.into (f (cp.symm (cp p)))) = ey y
+    rw [cp.left_inv hcp]
+  have hAmbient : ContDiffAt ℝ ∞ ambientChange (inside (sourceChange z)) := by
+    rw [hAt]
+    exact (M.charts.smooth_transition y (M.into q)).contDiffAt
+      ((ey.isOpen_inter_preimage_symm e.open_source).mem_nhds
+        ⟨ey.map_source hey, by simpa only [ey.left_inv hey] using he⟩)
+  have hEq : sheetCoordinates M F.source f a q =ᶠ[𝓝 z] ambientChange ∘ inside ∘ sourceChange := by
+    filter_upwards [hcs.preimage_mem_nhds (cp.open_source.mem_nhds hcp),
+      hcps.preimage_mem_nhds (ey.open_source.mem_nhds hey)] with w hw hw'
+    have hw₁ : c.symm w ∈ cp.source := hw
+    have hw₂ : M.into (f (c.symm w)) ∈ ey.source := hw'
+    change e (M.into (f (c.symm w))) =
+      e (ey.symm (ey (M.into (f (cp.symm (cp (c.symm w)))))))
+    rw [cp.left_inv hw₁, ey.left_inv hw₂]
+  exact ((hAmbient.comp z (hInside.comp z hSource)).congr_of_eventuallyEq hEq).contDiffWithinAt
+
+end Poincare4D.H3.OriginalCorner

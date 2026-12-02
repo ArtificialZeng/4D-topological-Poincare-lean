@@ -1,0 +1,78 @@
+import B7ScaleActual
+
+noncomputable section
+set_option autoImplicit false
+open Set Topology Filter
+open scoped ContDiff
+namespace Poincare4D.B7IdentityScale
+
+def crease (a t : ℝ) : ℝ := t/2 + max 0 (t-a) / (2*(1-a))
+
+theorem crease_continuous (a : ℝ) : Continuous (crease a) :=
+  (continuous_id.div_const _).add
+    ((continuous_const.max (continuous_id.sub continuous_const)).div_const _)
+
+theorem crease_strictMono {a : ℝ} (ha : a < 1) : StrictMono (crease a) := by
+  intro x y hxy
+  exact add_lt_add_of_lt_of_le (div_lt_div_of_pos_right hxy (by norm_num))
+    (div_le_div_of_nonneg_right (max_le_max le_rfl (sub_le_sub_right hxy.le a)) (by linarith))
+
+theorem crease_zero {a : ℝ} (ha : 0 ≤ a) : crease a 0 = 0 := by
+  simp [crease,max_eq_left (by linarith : 0-a ≤ 0)]
+
+theorem crease_one {a : ℝ} (ha : a < 1) : crease a 1 = 1 := by
+  rw [crease,max_eq_right (sub_nonneg.mpr ha.le)]
+  field_simp [sub_ne_zero.mpr ha.ne']
+  ring
+
+theorem crease_not_differentiable {a : ℝ} (ha : a < 1) :
+    ¬ DifferentiableAt ℝ (crease a) a := by
+  intro h
+  have hleft (t : ℝ) (ht : t ∈ Iic a) : crease a t = t/2 := by
+    simp [crease,max_eq_left (sub_nonpos.mpr ht)]
+  have hright (t : ℝ) (ht : t ∈ Ici a) :
+      crease a t = t/2 + (t-a) / (2*(1-a)) := by
+    rw [crease,max_eq_right (sub_nonneg.mpr ht)]
+  have hl : HasDerivWithinAt (crease a) (1/2) (Iic a) a :=
+    ((hasDerivAt_id a).div_const 2).hasDerivWithinAt.congr_of_mem hleft (mem_Iic.mpr le_rfl)
+  have hr : HasDerivWithinAt (crease a) (1/2 + 1/(2*(1-a))) (Ici a) a := by
+    have h' := ((hasDerivAt_id a).div_const 2).add
+      (((hasDerivAt_id a).sub_const a).div_const (2*(1-a)))
+    exact h'.hasDerivWithinAt.congr_of_mem hright (mem_Ici.mpr le_rfl)
+  have he := h.hasDerivAt
+  have h₁ := (he.hasDerivWithinAt (s := Iic a)).derivWithin (uniqueDiffWithinAt_Iic a)
+  have h₂ := (he.hasDerivWithinAt (s := Ici a)).derivWithin (uniqueDiffWithinAt_Ici a)
+  rw [hl.derivWithin (uniqueDiffWithinAt_Iic a)] at h₁
+  rw [hr.derivWithin (uniqueDiffWithinAt_Ici a)] at h₂
+  have hp : 0 < 1/(2*(1-a)) := by positivity
+  linarith
+
+def creaseClock {a : ℝ} (ha : 0 < a) (ha' : a < 1) : unitInterval ≃ₜ unitInterval := by
+  let f (t : unitInterval) : unitInterval :=
+    ⟨crease a t.val,
+      (crease_zero ha.le).symm.trans_le ((crease_strictMono ha').monotone t.property.1),
+      ((crease_strictMono ha').monotone t.property.2).trans_eq (crease_one ha')⟩
+  have hc : Continuous f := ((crease_continuous a).comp continuous_subtype_val).subtype_mk _
+  have hb : Function.Bijective f := by
+    constructor
+    · intro t u he
+      apply Subtype.ext
+      exact (crease_strictMono ha').injective (congrArg Subtype.val he)
+    · intro y
+      have hmem : y.val ∈ Icc (crease a 0) (crease a 1) := by
+        rwa [crease_zero ha.le,crease_one ha']
+      obtain ⟨r,hr,he⟩ := intermediate_value_Icc (by norm_num : (0:ℝ) ≤ 1)
+        (crease_continuous a).continuousOn hmem
+      exact ⟨⟨r,hr⟩,Subtype.ext he⟩
+  exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hb) hc
+
+theorem creaseClock_read {a : ℝ} (ha : 0 < a) (ha' : a < 1) (t : unitInterval) :
+    (creaseClock ha ha' t).val = crease a t.val := rfl
+
+theorem creaseClock_zero {a : ℝ} (ha : 0 < a) (ha' : a < 1) :
+    creaseClock ha ha' 0 = 0 := Subtype.ext (crease_zero ha.le)
+
+theorem creaseClock_one {a : ℝ} (ha : 0 < a) (ha' : a < 1) :
+    creaseClock ha ha' 1 = 1 := Subtype.ext (crease_one ha')
+
+end Poincare4D.B7IdentityScale

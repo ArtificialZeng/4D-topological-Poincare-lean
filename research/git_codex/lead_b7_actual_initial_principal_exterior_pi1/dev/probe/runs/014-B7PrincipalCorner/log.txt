@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+
+case neg
+n : ℕ
+u : ↑I
+p : ↑(Base n)
+h : ¬‖↑p‖ ≤ clipRadius n u
+⊢ clipFactor u p • ↑p ∈ Base n
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:86:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:228:11: error: Application type mismatch: The argument
+  fun hn => (not_corner_iff Q (outsideToPositive (sign Q) p)).mp hn ((outside_negative_iff (sign Q) p).mpr he)
+has type
+  ↑(positiveBoundaryIntoRoof Q (outsideToPositive (sign Q) p)) ∉ negativeCorner Q → False
+but is expected to have type
+  ↑((H Q) (Quot.mk (adjunctionRel (attachCell (sign Q)) attachOutside) (Sum.inr p))) ∈ negativeCorner Q
+in the application
+  hp fun hn => (not_corner_iff Q (outsideToPositive (sign Q) p)).mp hn ((outside_negative_iff (sign Q) p).mpr he)
+
+exit=1 killed=None peak_rss_kb=0 secs=84 run=014-B7PrincipalCorner

@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:33:65: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:59:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [clipFactor_one u p h]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:60:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal
+
+case neg
+n : ℕ
+u : ↑I
+p : ↑(Base n)
+h : ¬‖↑p‖ ≤ clipRadius n u
+⊢ clipFactor u p • ↑p ∈ Base n
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:69:2: error: Tactic `apply` failed: could not unify the type of `Prod.ext ?m.17 rfl`
+  ?m.15 = ?m.15
+with the goal
+  clipOutside u p = p
+
+n : ℕ
+u : ↑I
+p : OutsideRim n
+h : ‖↑p.1‖ ≤ clipRadius n u
+⊢ clipOutside u p = p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:83:16: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:118:39: error: Application type mismatch: The argument
+  ho
+has type
+  Continuous fun p => outside s (clipOutside p.2 p.1)
+but is expected to have type
+  Continuous[?m.73, ?m.74] (?m.75 ∘ Sum.inr)
+in the application
+  ⟨?m.80, ho⟩
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:214:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(outsideToPositive ?s ?p) ∈ negativeFace ?s
+in the target expression
+  ↑((positiveBoundaryAdjunction (sign Q)).toEquiv (outside (sign Q) (clipOutside t p))) ∉ negativeFace (sign Q)
+
+case inr
+Q : LevelTree
+t : ↑I
+p : OutsideRim (Q.kinkCount 0 (FiniteBranchingPlumbingTower.rootVertex Q))
+h : t = 1 ∨ ↑((H Q) (Quot.mk (adjunctionRel (attachCell (sign Q)) attachOutside) (Sum.inr p))) ∉ negativeCorner Q
+⊢ ↑((positiveBoundaryAdjunction (sign Q)).toEquiv (outside (sign Q) (clipOutside t p))) ∉ negativeFace (sign Q)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalCorner.lean:246:64: error: Application type mismatch: The argument
+  cornerMotion_zero Q ((cornerInclusion Q) x)
+has type
+  (cornerMotion Q) (0, (cornerInclusion Q) x) = (cornerInclusion Q) x
+but is expected to have type
+  ⟨↑((cornerMotion Q) ((0, x).1, (cornerInclusion Q) (0, x).2)), ⋯⟩ = (ContinuousMap.id ↑(cornerFree Q)) x
+in the application
+  congrArg Subtype.val (cornerMotion_zero Q ((cornerInclusion Q) x))
+
+exit=1 killed=None peak_rss_kb=0 secs=95 run=011-B7PrincipalCorner

@@ -1,0 +1,28 @@
+fun {s} =>
+  OriginalCommonRegularTube.actual_mixed_kernel_span_at_height
+    B : ∀ {s : ℝ},
+  s ∈ Ioo B.cp B.cq →
+    ∀ z ∈ oldHeightKernel S (X.gamma (B.plaqueTime s)),
+      ∃ l ∈ oldHeightKernel S (X.gamma (B.plaqueTime s)),
+        ∃ r ∈ oldHeightKernel S (X.gamma (B.plaqueTime s)),
+          ((mixedDifferential B (X.gamma (B.plaqueTime s))) l).1 = 0 ∧
+            ((mixedDifferential B (X.gamma (B.plaqueTime s))) r).2 = 0 ∧ l + r = z
+fun {x} =>
+  OriginalCommonRegularTube.actual_mixed_injective_on_heightKernel
+    B : ∀ {x : ↑(W U)}, x ∈ B.domain → x ∈ range X.gamma → InjOn ⇑(mixedDifferential B x) ↑(oldHeightKernel S x)
+OWNED_MODULE B2SOriginalRecenterMixedGerms declarations=4
+OWNED_MODULE B2SOriginalRecenterMixedDifferentials declarations=5
+OWNED_MODULE B2SOriginalMixedActualSpan declarations=9
+SUPPLIER_PASS B2SOriginalRecenterTrajectories Poincare4D.B2S.OriginalCommonRegularTube.recenter_original_plaques
+SUPPLIER_PASS B2SOriginalRecenterTransverse Poincare4D.B2S.OriginalCommonRegularTube.recenter_transverse
+SUPPLIER_PASS B2SOriginalStablePlaqueAdmissions Poincare4D.B2S.originalLowerCut_mem_nativeBall
+SUPPLIER_PASS B2SOriginalStablePlaqueAdmissions Poincare4D.B2S.originalUpperCut_mem_nativeBall
+SUPPLIER_PASS B2SOriginalStablePlaqueReads Poincare4D.B2S.lowerTube_negPart_zero_of_tendsto
+SUPPLIER_PASS B2SOriginalStablePlaqueReads Poincare4D.B2S.upperTube_posPart_zero_of_tendsto
+SUPPLIER_PASS B2SOriginalMixedFlow Poincare4D.B2S.originalProjection_crossing
+SUPPLIER_PASS B2SOriginalMixedSpan Poincare4D.B2S.OriginalCommonRegularTube.mixed_injective_of_kernel_span
+SUPPLIER_PASS B2SCommonRegularRead Poincare4D.B2S.OriginalCommonRegularTube.both_reads_smooth
+SUPPLIER_PASS B2SCollarCrossingOrbit Poincare4D.B2S.crossing_height_strictAnti
+SUPPLIER_PASS NativeFieldModelTransport Poincare4D.NativeRelativeCriticalSwap.modelChange
+SUPPLIER_PASS Mathlib.Geometry.Manifold.LocalDiffeomorph Diffeomorph.mfderivToContinuousLinearEquiv
+B2S_ORIGINAL_MIXED_ACTUAL_SPAN_PASS owned=18 closure=60061 axioms=[Quot.sound, Classical.choice, propext]

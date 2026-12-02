@@ -1,0 +1,94 @@
+@exists_originalOldLocalFlow : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (S : MorseState D) {p : ↑(W U)},
+  nativeModel.IsInteriorPoint p →
+    p ∈ oldBirthClear S → ¬IsCriticalPointAt nativeModel S.f p → Nonempty (OriginalOldLocalFlow S p)
+@exists_originalOldFlowbox : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (S : MorseState D) (p : ↑(W U)),
+  nativeModel.IsInteriorPoint p →
+    p ∈ oldBirthClear S → ¬IsCriticalPointAt nativeModel S.f p → Nonempty (OriginalOldFlowbox S p)
+@OriginalOldFlowbox.vertical : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {p : ↑(W U)} (Q : OriginalOldFlowbox S p) {y : E5},
+  y ∈ Q.chart.source →
+    (mfderiv% (⇑(modelChange U) ∘ ↑Q.chart.toPartialEquiv) y) (-axis 1) = originalOldUnit S (↑Q.chart.toPartialEquiv y)
+@OriginalOldFlowbox.slice_rank : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {p : ↑(W U)} (Q : OriginalOldFlowbox S p) {u : Fin 4 → ℝ},
+  originalOldSliceInclusion u ∈ Q.chart.source →
+    have σ := ↑Q.chart.toPartialEquiv ∘ ⇑originalOldSliceInclusion;
+    S.f (σ u) = S.f p ∧ Injective ⇑(mfderiv% σ u) ∧ range ⇑(mfderiv% σ u) = {v | (mfderiv% S.f (σ u)) v = 0}
+@exists_originalOldFlowbox_birth_chamber : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (S : MorseState D) (p : ↑(W U)),
+  nativeModel.IsInteriorPoint p →
+    p ∈ (interior Z.carrier \ closure D.N) \ oldMorseChartRegions S →
+      ¬IsCriticalPointAt nativeModel S.f p →
+        ∀ {a b : ℝ},
+          0 ≤ a →
+            S.f p ∈ Ioo a b → b ≤ 1 → ∃ Q R B, 0 < R ∧ B.δ = R ∧ ∃ F, NativeBornOldChamber F (-R / 2) (R / 2) (R / 2)
+@exists_native_born_old_marked_exit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {lo hi width : ℝ},
+  NativeBornOldChamber F lo hi width →
+    ∀ {ε : ℝ},
+      0 < ε →
+        √(2 * ε) < F.low.r₀ →
+          ∃ G,
+            have L := bornOldExitTime B ε lo;
+            0 < L ∧
+              (∀ (z : ↑Circle), bornFlowCylinder G ε (0, z) = bornAttachingCircle F ε z) ∧
+                (∀ t ∈ Icc 0 L, ∀ (z : ↑Circle), bornFlowCylinder G ε (t, z) ∈ bornOldTube B ε lo hi width) ∧
+                  (∀ t ∈ Icc 0 L,
+                      ∀ (z : ↑Circle),
+                        B.f (bornFlowCylinder G ε (t, z)) = B.f (↑e.toPartialEquiv (axis B.localBirth.r)) - ε - t) ∧
+                    (IsEmbedding fun q => bornFlowCylinder G ε ↑q) ∧
+                      (ContMDiff (𝓡 1) 𝓘(ℝ, E5) ∞ fun z => ↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) ∧
+                        ∀ (z : ↑Circle),
+                          bornFlowCylinder G ε (L, z) ∉ F.K ∧
+                            ↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z)) ∈ bornOldFace lo hi width ∧
+                              ↑e.toPartialEquiv (↑e.symm.toPartialEquiv (bornFlowCylinder G ε (L, z))) =
+                                  bornFlowCylinder G ε (L, z) ∧
+                                S.f (bornFlowCylinder G ε (L, z)) = h₀ + lo ∧
+                                  bornFlowCylinder G ε (L, z) ∈ interior Z.carrier \ closure D.N ∧
+                                    (fun x => ⟨x, G.field x⟩) =ᶠ[𝓝 (bornFlowCylinder G ε (L, z))] fun x =>
+                                      ⟨x, (-dfV fiveModel S.f S.V x)⁻¹ • S.V x⟩
+'Poincare4D.B2S.exists_originalOldLocalFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_originalOldFlowbox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.OriginalOldFlowbox.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.OriginalOldFlowbox.slice_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_originalOldFlowbox_birth_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_old_flowbox_marked_exit_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=20
+DIRECT_USE_PASS Poincare4D.B2S.exists_originalOldLocalFlow [Poincare4D.NativeBoundaryFlow.exists_capped_complete_solution_family,
+ Poincare4D.RegularLevelSmoothTransport.exists_smooth_native_complete_family,
+ Poincare4D.B2S.oldBirthRate_smooth]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldLocalFlow.level [DifferentialGeometry.Analysis.ODE.f_eq_sub_of_integralCurve_on_set,
+ Poincare4D.B2S.originalOldUnit_rate]
+DIRECT_USE_PASS Poincare4D.B2S.exists_originalOldFlowbox [Poincare4D.B2S.exists_originalOldLocalFlow,
+ Poincare4D.B2S.exists_native_regular_height_chart,
+ Poincare4D.B2S.OriginalOldLocalFlow.level]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldFlowbox.vertical [Poincare4D.B2S.OriginalOldFlowbox.line,
+ Poincare4D.B2S.OriginalOldLocalFlow.integral]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldFlowbox.slice_rank [Poincare4D.B2S.OriginalOldFlowbox.height_differential]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldFlowbox.exists_birth_chamber [Poincare4D.B2S.exists_native_birth_height,
+ Poincare4D.B2S.exists_native_birth_field_in,
+ Poincare4D.B2S.OriginalOldFlowbox.vertical]
+DIRECT_USE_PASS Poincare4D.B2S.exists_originalOldFlowbox_birth_chamber [Poincare4D.B2S.exists_originalOldFlowbox,
+ Poincare4D.B2S.OriginalOldFlowbox.exists_birth_chamber]
+DIRECT_USE_PASS Poincare4D.B2S.original_old_flowbox_marked_exit_literal [Poincare4D.B2S.exists_originalOldFlowbox_birth_chamber,
+ Poincare4D.B2S.exists_native_born_old_marked_exit]
+OWNED_PASS B2SOriginalOldLocalFlow count=42
+OWNED_PASS B2SOriginalOldFlowbox count=36
+OWNED_PASS B2SOriginalOldFlowboxSlice count=23
+OWNED_PASS B2SOriginalOldChamberSupplier count=34
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+ORIGINAL_OLD_FLOWBOX_CLOSURE_PASS owned=136 constants=55912 axioms=[Quot.sound, Classical.choice, propext]

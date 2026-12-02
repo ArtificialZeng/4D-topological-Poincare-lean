@@ -1,0 +1,39 @@
+def DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToLeft.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (U V : Set X) →
+      (x₀ : X) →
+        (hx₀ : x₀ ∈ U ∩ V) →
+          ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀)) ⟶
+            ↧(FundamentalGroup (↑U) (leftBasepoint U x₀ ⋯)) :=
+fun {X} [TopologicalSpace X] U V x₀ hx₀ => GrpCat.ofHom (FundamentalGroup.mapOfEq (interToLeft U V) ⋯)
+def DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToRight.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (U V : Set X) →
+      (x₀ : X) →
+        (hx₀ : x₀ ∈ U ∩ V) →
+          ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀)) ⟶
+            ↧(FundamentalGroup (↑V) (rightBasepoint V x₀ ⋯)) :=
+fun {X} [TopologicalSpace X] U V x₀ hx₀ => GrpCat.ofHom (FundamentalGroup.mapOfEq (interToRight U V) ⋯)
+def DifferentialGeometry.Topology.VanKampen.fundamentalGroupLeftToAmbient.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (U : Set X) →
+      (x₀ : X) → (hx₀ : x₀ ∈ U) → ↧(FundamentalGroup (↑U) (leftBasepoint U x₀ hx₀)) ⟶ ↧(FundamentalGroup X x₀) :=
+fun {X} [TopologicalSpace X] U x₀ hx₀ => GrpCat.ofHom (FundamentalGroup.mapOfEq (subsetToAmbient U) ⋯)
+def DifferentialGeometry.Topology.VanKampen.fundamentalGroupRightToAmbient.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] →
+    (V : Set X) →
+      (x₀ : X) → (hx₀ : x₀ ∈ V) → ↧(FundamentalGroup (↑V) (rightBasepoint V x₀ hx₀)) ⟶ ↧(FundamentalGroup X x₀) :=
+fun {X} [TopologicalSpace X] V x₀ hx₀ => GrpCat.ofHom (FundamentalGroup.mapOfEq (subsetToAmbient V) ⋯)
+DifferentialGeometry.Topology.VanKampen.basedGroupSquareIsPushoutStatement.{u} {X : Type u} [TopologicalSpace X]
+  (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) : Prop
+Path.map_map.{u_1, u_2, u_4} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {x y : X}
+  (γ : Path x y) {Z : Type u_4} [TopologicalSpace Z] {f : X → Y} (hf : Continuous f) {g : Y → Z} (hg : Continuous g) :
+  (γ.map hf).map hg = γ.map ⋯
+Path.Homotopic.Quotient.map_comp.{u, v, u_1} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {x₀ x₁ : X} {Z : Type u_1} [TopologicalSpace Z] {p : Path.Homotopic.Quotient x₀ x₁} {f : C(X, Y)} {g : C(Y, Z)} :
+  p.map (g.comp f) = (p.map f).map g
+MulEquiv.toMonoidHom.{u_4, u_5} {M : Type u_4} {N : Type u_5} [MulOneClass M] [MulOneClass N] (h : M ≃* N) : M →* N
+GrpCat.Hom.hom.{u} {X Y : GrpCat} (f : X.Hom Y) : ↑X →* ↑Y
+GrpCat.ofHom.{u} {X Y : Type u} [Group X] [Group Y] (f : X →* Y) : ↧X ⟶ ↧Y
+
+exit=0 killed=None peak_rss_kb=4458064 secs=57 run=005-LegAPI

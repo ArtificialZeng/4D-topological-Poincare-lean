@@ -1,0 +1,32 @@
+exists_originalCommonRegularTube X hclear : Nonempty (OriginalCommonRegularTube X)
+exists_originalCommonRegularBand X hclear : ∃ B, Nonempty (OriginalCommonBlendCutoffs B)
+originalCommonCut_order L H : H.τ < L.sectionData.τ ∧ L.sectionData.cp < H.cq
+originalMiddle_time_gap L H : L.sectionData.τ - H.τ = H.cq - L.sectionData.cp
+B.stays : ∀ y ∈ closure[instTopologicalSpaceSubtype] B.V,
+  ∀ s ∈ Icc B.lower.sectionData.cp B.upper.cq, commonRegularMove C B.lower.sectionData.cp s y ∈ commonRegularRoom C
+B.productChart : ↑B.domain ≃ₜ { z // z.1 ∈ Ioo B.cp B.cq ∧ z.2 ∈ B.sectionP }
+OriginalCommonRegularTube.closedTube_compact_safe B : IsCompact B.closedTube ∧ B.closedTube ⊆ commonRegularRoom C
+OriginalCommonRegularTube.domain_in_closedTube B : B.domain ⊆ B.closedTube
+B.sectionTransition : ↑B.sectionP ≃ₜ ↑B.sectionQ
+OriginalCommonRegularTube.projection_smooth
+  B : ContMDiff fiveModel fiveModel ∞ (C.flow.π B.cp) ∧ ContMDiff fiveModel fiveModel ∞ (C.flow.π B.cq)
+OriginalCommonBlendCutoffs.weights_support
+  A : (HasCompactSupport A.weightP ∧ tsupport A.weightP ⊆ B.domain) ∧
+  HasCompactSupport A.weightQ ∧ tsupport A.weightQ ⊆ B.domain
+OriginalCommonRegularTube.project_commutes B
+  hx : C.flow.π B.cq x = C.flow.flow (B.cp - B.cq) (C.flow.π B.cp x) ∧
+  C.flow.π B.cp x = C.flow.flow (B.cq - B.cp) (C.flow.π B.cq x)
+OriginalCommonRegularTube.phase_derivatives B
+  hx : dfV fiveModel (morseNormalForm ⋯ (S.f C.p) ∘ lowerExtendedModelChart C B.cp) C.strip.V x = -1 ∧
+  dfV fiveModel (morseNormalForm ⋯ (S.f C.q) ∘ upperExtendedModelChart C B.cq) C.strip.V x = -1
+OriginalCommonRegularTube.both_reads_field B
+  hx : (mfderiv% (lowerExtendedModelChart C B.cp) x) (C.strip.V x) =
+    ModelField.modelField (lowerChart C).k (lowerChart C).r₀ (lowerExtendedModelChart C B.cp x) ∧
+  (mfderiv% (upperExtendedModelChart C B.cq) x) (C.strip.V x) =
+    ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀ (upperExtendedModelChart C B.cq x)
+OriginalCommonBlendCutoffs.blend_rate A hxO hg
+  hh : dfV fiveModel (A.blend g h) C.strip.V x =
+  (1 - commonHeightWeight A.lo A.hi (S.f x)) * dfV fiveModel g C.strip.V x +
+      commonHeightWeight A.lo A.hi (S.f x) * dfV fiveModel h C.strip.V x +
+    deriv (commonHeightWeight A.lo A.hi) (S.f x) * (g x - h x)
+B2S_COMMON_REGULAR_AUDIT_PASS owned=160 closure=61818 axioms=[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,129 @@
+import B2SOriginalUpperModelLift
+
+noncomputable section
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+
+namespace Poincare4D.B2S
+
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.GradientLikeStrip
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open NativeRelativeCriticalSwap UpperModel
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+
+/-- The original strip's region of validity of the upper normal model. -/
+def upperNativeModelBall (C : NativePair S) : Set (W U) :=
+  (upperNativeChart C).χ '' {y | morseNorm 5 y < C.strip.rm C.q (by simp)}
+
+omit [T2Space P] in
+private theorem hasDerivAt_upperNativeChart_flow (C : NativePair S) {x : W U} {t : ℝ}
+    (ht : C.flow.flow t x ∈ upperNativeModelBall C) :
+    HasDerivAt (fun s => (upperNativeChart C).χ.symm (C.flow.flow s x))
+      (ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀
+        ((upperNativeChart C).χ.symm (C.flow.flow t x))) t := by
+  let hq : C.q ∈ ({C.p, C.q} : Finset (W U)) := by simp
+  let d := upperNativeChart C
+  obtain ⟨y, hy, he⟩ := ht
+  have hyR : morseNorm 5 y ≤ d.R := hy.le.trans (C.strip.hrm C.q hq).2
+  refine C.flow.hasDerivAt_symm_flow_of_pullback d ⟨y, d.mem_ball_of_le hyR, he⟩ ?_
+  rw [← he, d.χ.left_inv (d.hsrc y hyR)]
+  exact C.strip.model C.q hq y hy
+
+omit [T2Space P] in
+private theorem upperNativeChart_flow_scaling (C : NativePair S) {x : W U} {t : ℝ}
+    (ht : t ≤ 0) (hstay : ∀ s ∈ Icc t 0, C.flow.flow s x ∈ upperNativeModelBall C) :
+    ∃ l : ℝ, 0 < l ∧
+      (upperNativeChart C).χ.symm (C.flow.flow t x) =
+        recombine (upperNativeChart C).hk
+          (l • negPart (upperNativeChart C).hk ((upperNativeChart C).χ.symm x))
+          (l⁻¹ • posPart (upperNativeChart C).hk ((upperNativeChart C).χ.symm x)) := by
+  let d := upperNativeChart C
+  let γ : ℝ → Fin 5 → ℝ := fun s => d.χ.symm (C.flow.flow s x)
+  have hγ : ∀ s ∈ Icc t 0, HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ s)) s :=
+    fun s hs => hasDerivAt_upperNativeChart_flow C (hstay s hs)
+  have hγ0 : γ 0 = d.χ.symm x := by dsimp [γ]; rw [C.flow.flow_zero]
+  have hΘ : ContinuousOn (fun s => ModelField.theta d.r₀ (γ s)) (Icc t 0) :=
+    (ModelField.continuous_theta d.hr₀).comp_continuousOn (ModelField.continuousOn_curve hγ)
+  let T : ℝ → ℝ := fun s => ModelField.theta d.r₀ (γ (projIcc t 0 ht s))
+  have hT : Continuous T :=
+    hΘ.comp_continuous (continuous_subtype_val.comp continuous_projIcc) fun s => Subtype.mem _
+  have hTeq (s : ℝ) (hs : s ∈ Icc t 0) : T s = ModelField.theta d.r₀ (γ s) := by
+    simp only [T, projIcc_of_mem ht hs]
+  let F : ℝ → ℝ := fun s => ∫ u in (0 : ℝ)..s, T u
+  have hF (s : ℝ) : HasDerivAt F (T s) s := (hT.integral_hasStrictDerivAt 0 s).hasDerivAt
+  have hF0 : F 0 = 0 := intervalIntegral.integral_same
+  have hu (s : ℝ) (hs : s ∈ Icc t 0) :
+      HasDerivAt (fun s => Real.exp (-F s) • negPart d.hk (γ s)) 0 s := by
+    convert ((hF s).neg.exp).smul (ModelField.hasDerivAt_negPart_curve d.hk hγ hs) using 1
+    rw [hTeq s hs]
+    module
+  have hv (s : ℝ) (hs : s ∈ Icc t 0) :
+      HasDerivAt (fun s => Real.exp (F s) • posPart d.hk (γ s)) 0 s := by
+    convert ((hF s).exp).smul (ModelField.hasDerivAt_posPart_curve d.hk hγ hs) using 1
+    rw [hTeq s hs]
+    module
+  have hu_eq := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hu)
+    (fun s hs => (hu s (Ico_subset_Icc_self hs)).hasDerivWithinAt) 0 (right_mem_Icc.mpr ht)
+  have hv_eq := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hv)
+    (fun s hs => (hv s (Ico_subset_Icc_self hs)).hasDerivWithinAt) 0 (right_mem_Icc.mpr ht)
+  simp only [hF0, hγ0, neg_zero, Real.exp_zero, one_smul] at hu_eq hv_eq
+  refine ⟨Real.exp (F t), Real.exp_pos _, ?_⟩
+  have hn : negPart d.hk (γ t) = Real.exp (F t) • negPart d.hk (d.χ.symm x) := by
+    rw [hu_eq, smul_smul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_smul]
+  have hp : posPart d.hk (γ t) = (Real.exp (F t))⁻¹ • posPart d.hk (d.χ.symm x) := by
+    rw [hv_eq, smul_smul, ← Real.exp_neg, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_smul]
+  change γ t = _
+  rw [← recombine_decompose d.hk (γ t), hn, hp]
+
+omit [T2Space P] in
+theorem upperModelLift_eq_chart_of_flow_stays (C : NativePair S) {cq ρ : ℝ}
+    (hρ : ρ ≤ (upperNativeChart C).R) (hcq : cq < S.f C.q)
+    {x : W U} (hx : x ∈ upperModelDomain C cq ρ)
+    (hstay : ∀ s ∈ Icc (S.f x - cq) 0, C.flow.flow s x ∈ upperNativeModelBall C) :
+    upperModelLift C cq x = (upperNativeChart C).χ.symm x := by
+  let d := upperNativeChart C
+  let hq : C.q ∈ ({C.p, C.q} : Finset (W U)) := by simp
+  let y := d.χ.symm x
+  let z := d.χ.symm (C.flow.π cq x)
+  have hs : S.f x < cq := hx.1.1
+  have ht : S.f x - cq ≤ 0 := sub_nonpos.mpr hs.le
+  obtain ⟨l, hl, he⟩ := upperNativeChart_flow_scaling C ht hstay
+  change z = recombine d.hk (l • negPart d.hk y) (l⁻¹ • posPart d.hk y) at he
+  have hn : negPart d.hk z = l • negPart d.hk y := by rw [he, negPart_recombine]
+  have hp : posPart d.hk z = l⁻¹ • posPart d.hk y := by rw [he, posPart_recombine]
+  have hz : negPart d.hk z ≠ 0 := by
+    obtain ⟨w, hw, hwe⟩ := hx.2
+    change d.χ w = C.flow.π cq x at hwe
+    change negPart d.hk (d.χ.symm (C.flow.π cq x)) ≠ 0
+    rw [← hwe, d.χ.left_inv (d.hsrc w (hw.1.le.trans hρ))]
+    exact hw.2
+  have hy : negPart d.hk y ≠ 0 := by
+    intro h
+    exact hz (by rw [hn, h, smul_zero])
+  have hcong := modelLift_congr d.hk (c₀ := S.f C.q) (s := S.f x) hz hy
+    (by rw [hn, norm_smul, Real.norm_of_nonneg hl.le, mul_inv, smul_smul]
+        congr 1; field_simp)
+    (by rw [hn, hp, norm_smul, Real.norm_of_nonneg hl.le, smul_smul]
+        congr 1; field_simp)
+  have hxB := hstay 0 (right_mem_Icc.mpr ht)
+  rw [C.flow.flow_zero] at hxB
+  have hnf : S.f x = morseNormalForm d.hk (S.f C.q) y :=
+    d.f_eq_nf_symm (C.strip.modelBall_subset_image_le C.q hq hxB)
+  change modelLift d.hk (S.f C.q) (S.f x) z = y
+  rw [hcong]
+  have hself := (modelLift_spec d.hk (hs.trans hcq) hy).2.2.2
+  rw [← hnf] at hself
+  exact hself (hs.trans hcq)
+
+end Poincare4D.B2S

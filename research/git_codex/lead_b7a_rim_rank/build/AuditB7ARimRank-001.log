@@ -1,0 +1,43 @@
+fun {x} =>
+  B7A.not_injective_of_halfSpace_bounds : ∀ {x : E},
+  x ∈ {y | 0 ≤ y.ofLp 0} →
+    ∀ {f : E → E} {D : E →L[ℝ] E},
+      HasFDerivWithinAt f D {y | 0 ≤ y.ofLp 0} x →
+        (f x).ofLp 0 = 0 →
+          (f x).ofLp 2 = 0 →
+            (∀ᶠ (y : E) in 𝓝[{y | 0 ≤ y.ofLp 0}] x, 0 ≤ (f y).ofLp 0 ∧ (f y).ofLp 2 ≤ 0) → ¬Function.Injective ⇑D
+fun {T} {B} {s} =>
+  B7A.eventually_rimChart_into_bounds : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1} (C : SeamCollar B s)
+  (x : ↑(Stage (B7A.tree T (B7A.seamRootPort s)) 0)),
+  (B7A.into T (B7A.seamRootPort s) 0) x = C.Γ (0, ↑s.delta) →
+    ∀ᶠ (y : ↑(Stage (B7A.tree T (B7A.seamRootPort s)) 0)) in 𝓝 x,
+      (B7A.into T (B7A.seamRootPort s) 0) y ∈ (rimChart C 0 0).source ∧
+        0 ≤ (↑(↑(rimChart C 0 0) ((B7A.into T (B7A.seamRootPort s) 0) y))).ofLp 0 ∧
+          (↑(↑(rimChart C 0 0) ((B7A.into T (B7A.seamRootPort s) 0) y))).ofLp 2 ≤ 0
+fun {T} {B} {s} =>
+  B7A.into_not_injective_mfderiv_at_real_rim : ∀ {T : LevelTree} {B : StageBase T 1} {s : SeamIndex T 1}
+  (C : SeamCollar B s) (S : SmoothStage (B7A.tree T (B7A.seamRootPort s)) 0) (P : SmoothStage T 1),
+  rimChart C 0 0 ∈ ChartedSpace.atlas →
+    ∀ (x : ↑(Stage (B7A.tree T (B7A.seamRootPort s)) 0)),
+      (B7A.into T (B7A.seamRootPort s) 0) x = C.Γ (0, ↑s.delta) →
+        ContMDiffAt (𝓡∂ 4) (𝓡∂ 4) ∞ (⇑(B7A.into T (B7A.seamRootPort s) 0)) x →
+          ¬Function.Injective ⇑(mfderiv% ⇑(B7A.into T (B7A.seamRootPort s) 0) x)
+@B7A.SubTowerSmoothInput.smooth : ∀ {Q : LevelTree} {m : ℕ} {G : PlacementContractR3.GeometricTower Q (m + 1)}
+  {a : FiniteBranchingPlumbingTower.PortIndex Q 0} (self : B7A.SubTowerSmoothInput G a),
+  PlacementContractR3.SmoothEmbedding4 ⇑(B7A.into Q a m)
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A._aux_B7ARimRankAnalytic___unexpand_EuclideanSpace_1: []
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A._aux_B7ARimRankAnalytic___macroRules__private_B7ARimRankAnalytic_0_Poincare4D_B7A_termE_1: []
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A._aux_B7ARimRankAnalytic___unexpand_Set_ofPred_1: []
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A.termE: []
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A._aux_B7ARimRankAnalytic___macroRules__private_B7ARimRankAnalytic_0_Poincare4D_B7A_termH_1: []
+Poincare4D.B7A.not_injective_of_halfSpace_bounds: [propext, Classical.choice, Quot.sound]
+_private.B7ARimRankAnalytic.0.Poincare4D.B7A.termH: []
+_private.B7ARimRank.0.Poincare4D.B7A.termH: []
+_private.B7ARimRank.0.Poincare4D.B7A._aux_B7ARimRank___unexpand_Set_ofPred_1: []
+_private.B7ARimRank.0.Poincare4D.B7A._aux_B7ARimRank___macroRules__private_B7ARimRank_0_Poincare4D_B7A_termH_1: []
+Poincare4D.B7A.eventually_rimChart_into_bounds: [propext, Classical.choice, Quot.sound]
+_private.B7ARimRank.0.Poincare4D.B7A._aux_B7ARimRank___unexpand_EuclideanSpace_1: []
+_private.B7ARimRank.0.Poincare4D.B7A._aux_B7ARimRank___macroRules__private_B7ARimRank_0_Poincare4D_B7A_termE_1: []
+Poincare4D.B7A.into_not_injective_mfderiv_at_real_rim: [propext, Classical.choice, Quot.sound]
+_private.B7ARimRank.0.Poincare4D.B7A.termE: []
+B7A_RIM_RANK_AUDIT_PASS owned=15 targets=3

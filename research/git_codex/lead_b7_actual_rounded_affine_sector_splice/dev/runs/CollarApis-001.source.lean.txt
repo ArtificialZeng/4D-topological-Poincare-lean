@@ -1,0 +1,27 @@
+import B7FullRimPlacement
+open Set Filter Topology
+#check ContinuousOn.continuous_restrict
+#check continuousOn_iff_continuous_restrict
+#check ContinuousWithinAt.mono_of_mem_nhdsWithin
+#check ContinuousWithinAt.mono_of_mem_nhdsWithin'
+#check self_mem_nhdsWithin
+#check inter_mem
+#check IsOpen.mem_nhds
+#check mem_nhdsWithin_of_mem_nhds
+#check isOpen_lt
+#check Topology.IsEmbedding.continuous_iff
+#check ContinuousOn.congr
+#check ContinuousOn.iUnion_of_isOpen
+#check continuousOn_iUnion_of_isOpen
+#check Topology.IsOpenEmbedding.isOpen_iff_image_isOpen
+#check IsOpenEmbedding.isOpen_iff_image_isOpen
+#check Continuous.continuousOn
+#check Set.image_image
+#check Complex.normSq_apply
+#check Complex.equivRealProdCLM
+#check Complex.equivRealProd
+#check ContinuousLinearMap.smulRight_apply
+#check HasFDerivAt.cos
+#check HasFDerivAt.sin
+#check HasFDerivAt.comp
+#check HasFDerivAt.comp_hasDerivAt

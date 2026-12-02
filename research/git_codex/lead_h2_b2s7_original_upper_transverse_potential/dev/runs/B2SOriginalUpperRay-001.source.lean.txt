@@ -1,0 +1,187 @@
+import B2SOriginalUpperModelRegularValue
+import NativeModelFlowExits
+
+noncomputable section
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+
+namespace Poincare4D.B2S
+
+open ProperCobordism Section10Skeleton NativeComparisonTransport ProperMorseHandleCharts
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open NativeRelativeCriticalSwap
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] {U : Opens P}
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (W U) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {C : NativePair S} {X : OneCrossing C}
+
+private theorem upperRay_height_smooth : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ S.f :=
+  fiveCoordinates.contMDiff_transContinuousLinearEquiv_left.mpr S.smooth
+
+private theorem crossing_continuous (X : OneCrossing C) : Continuous X.gamma :=
+  (C.flow.integral (X.gamma 0)).continuous.congr fun t => by simpa using (X.orbit t 0).symm
+
+theorem crossing_height_strictAnti [T2Space P] (X : OneCrossing C) : StrictAnti (S.f ∘ X.gamma) := by
+  have hf := upperRay_height_smooth (S := S)
+  have hanti : Antitone (S.f ∘ X.gamma) := by
+    intro a b hab
+    change S.f (X.gamma b) ≤ S.f (X.gamma a)
+    rw [← show b - a + a = b by ring, X.orbit]
+    exact C.flow.f_flow_le hf _ (sub_nonneg.mpr hab)
+  have hlevels (t : ℝ) : S.f (X.gamma t) ∈ Icc (S.f C.p) (S.f C.q) :=
+    ⟨le_of_tendsto (hf.continuous.continuousAt.tendsto.comp X.lower_limit)
+        ((eventually_ge_atTop t).mono fun _ h => hanti h),
+      ge_of_tendsto (hf.continuous.continuousAt.tendsto.comp X.upper_limit)
+        ((eventually_le_atBot t).mono fun _ h => hanti h)⟩
+  have hn (t : ℝ) : X.gamma t ∉ ({C.p, C.q} : Finset (W U)) := by
+    intro h
+    have hconst (s : ℝ) : X.gamma s = X.gamma t := by
+      rw [← show s - t + t = s by ring, X.orbit]
+      exact C.flow.flow_crit h _
+    have hp : Tendsto X.gamma atTop (𝓝 (X.gamma t)) :=
+      tendsto_const_nhds.congr (fun s => (hconst s).symm)
+    have hq : Tendsto X.gamma atBot (𝓝 (X.gamma t)) :=
+      tendsto_const_nhds.congr (fun s => (hconst s).symm)
+    exact C.distinct ((tendsto_nhds_unique X.lower_limit hp).trans
+      (tendsto_nhds_unique X.upper_limit hq).symm)
+  apply strictAnti_of_deriv_neg
+  intro t
+  have hfun : (fun s => S.f (C.flow.flow s (X.gamma 0))) = S.f ∘ X.gamma := by
+    funext s
+    rw [Function.comp_apply, ← X.orbit, add_zero]
+  have hd := C.flow.hasDerivAt_f_flow hf (X.gamma 0) t
+  rw [hfun, ← X.orbit, add_zero] at hd
+  rw [hd.deriv]
+  exact C.strip.neg _ ⟨C.window.2.1.le.trans (hlevels t).1, (hlevels t).2.trans C.window.2.2.2.1.le⟩ (hn t)
+
+def upperOrbitCoord (X : OneCrossing C) (t : ℝ) : Fin 5 → ℝ :=
+  (upperNativeChart C).χ.symm (X.gamma t)
+
+private theorem upperOrbitCoord_tendsto (X : OneCrossing C) :
+    Tendsto (upperOrbitCoord X) atBot (𝓝 0) := by
+  let d := upperNativeChart C
+  have h0 : d.χ.symm C.q = 0 := by
+    rw [← d.hχ0, d.χ.left_inv (d.hball d.zero_mem_ball)]
+  have h := (d.contMDiffAt_symm d.p_mem_image_ball).continuousAt.tendsto.comp X.upper_limit
+  rwa [h0] at h
+
+private theorem upperOrbit_model_deriv (X : OneCrossing C) {t : ℝ}
+    (ht : X.gamma t ∈ upperNativeModelBall C) :
+    HasDerivAt (upperOrbitCoord X)
+      (ModelField.modelField (upperNativeChart C).k (upperNativeChart C).r₀ (upperOrbitCoord X t)) t := by
+  let hq : C.q ∈ ({C.p, C.q} : Finset (W U)) := by simp
+  have hfun : (fun s => C.flow.flow s (X.gamma 0)) = X.gamma := by
+    funext s
+    rw [← X.orbit, add_zero]
+  have hd := C.flow.hasDerivAt_symm_flow hq (x := X.gamma 0) (s := t) (by rwa [hfun])
+  rwa [hfun] at hd
+
+private theorem upperOrbit_posPart_zero_of_confined (X : OneCrossing C) {b t : ℝ}
+    (h : ∀ s ≤ b, X.gamma s ∈ upperNativeModelBall C) (ht : t ≤ b) :
+    posPart (upperNativeChart C).hk (upperOrbitCoord X t) = 0 := by
+  let d := upperNativeChart C
+  have hlim : Tendsto (fun s => ‖posPart d.hk (upperOrbitCoord X s)‖ ^ 2) atBot (𝓝 0) := by
+    have := (((continuous_posPart d.hk).norm.pow 2).continuousAt.tendsto.comp
+      (upperOrbitCoord_tendsto X))
+    simpa [← ModelField.posPartL_apply] using this
+  have hle (s : ℝ) (hs : s ≤ t) :
+      ‖posPart d.hk (upperOrbitCoord X t)‖ ^ 2 ≤ ‖posPart d.hk (upperOrbitCoord X s)‖ ^ 2 :=
+    ModelField.normSq_posPart_antitoneOn d.hk d.hr₀
+      (fun u hu => upperOrbit_model_deriv X (h u (hu.2.trans ht)))
+      (left_mem_Icc.mpr hs) (right_mem_Icc.mpr hs) hs
+  have hzero := ge_of_tendsto hlim ((eventually_le_atBot t).mono hle)
+  have hn : ‖posPart d.hk (upperOrbitCoord X t)‖ = 0 := by
+    nlinarith [sq_nonneg ‖posPart d.hk (upperOrbitCoord X t)‖]
+  exact norm_eq_zero.mp hn
+
+private theorem upperCut_mem_closed_core [T2Space P] (T : OriginalUpperModelTube X) :
+    X.gamma T.τ ∈ (upperNativeChart C).χ '' {y | morseNorm 5 y ≤ C.strip.rm C.q (by simp) / 2} := by
+  let d := upperNativeChart C
+  let hq : C.q ∈ ({C.p, C.q} : Finset (W U)) := by simp
+  let R := C.strip.rm C.q hq
+  let K := d.χ '' {y | morseNorm 5 y ≤ R / 2}
+  have hR : R < d.R' := C.strip.rm_lt_R' C.q hq
+  have hRp : 0 < R := C.strip.rm_pos C.q hq
+  have hclosed : IsClosed K := (d.isCompact_image_le (show R / 2 < d.R' by linarith)).isClosed
+  have hlim : Tendsto (fun t : ℝ => X.gamma (t + T.τ)) (𝓝[>] (0 : ℝ)) (𝓝 (X.gamma T.τ)) := by
+    have hγ : Continuous (fun t : ℝ => X.gamma (t + T.τ)) :=
+      (crossing_continuous X).comp (continuous_id.add continuous_const)
+    simpa only [zero_add] using hγ.continuousAt.continuousWithinAt.tendsto
+  refine hclosed.mem_of_tendsto hlim ?_
+  filter_upwards [Ioo_mem_nhdsGT T.time_pos] with t ht
+  exact image_mono (fun _ hy => (show _ < R / 2 from hy).le) (T.orbit t ht).2.1
+
+/-- The literal original orbit stays in its upper model ball all the way to
+the actual chosen cut, including the entire backward tail. -/
+theorem upperOrbit_confined_to_cut [T2Space P] (T : OriginalUpperModelTube X) :
+    ∀ t ≤ T.τ, X.gamma t ∈ upperNativeModelBall C := by
+  let d := upperNativeChart C
+  let hq : C.q ∈ ({C.p,C.q} : Finset (W U)) := by simp
+  let R := C.strip.rm C.q hq
+  have hRp : 0 < R := C.strip.rm_pos C.q hq
+  have hRR : R ≤ d.R := (C.strip.hrm C.q hq).2
+  have hqB : C.q ∈ upperNativeModelBall C := d.p_mem_image_lt hRp
+  obtain ⟨b, hb⟩ := eventually_atBot.mp
+    (X.upper_limit.eventually ((C.strip.isOpen_modelBall C.q hq).mem_nhds hqB))
+  let ε := S.f C.q - T.cq
+  have hε : 0 < ε := sub_pos.mpr T.cut_lt
+  obtain ⟨z, hz, hez⟩ := upperCut_mem_closed_core T
+  have hzR : morseNorm 5 z ≤ d.R := (show morseNorm 5 z ≤ R / 2 from hz).trans (by linarith)
+  have hnf := d.hnorm z hzR
+  rw [hez, T.section_height, morseNormalForm_split] at hnf
+  have hεR : 2 * ε < R ^ 2 := by
+    have hs := morseNorm_sq_eq_negPart_add_posPart d.hk z
+    have hbnd := pow_le_pow_left₀ (ModelField.morseNorm_nonneg z) (show morseNorm 5 z ≤ R / 2 from hz) 2
+    dsimp [ε]
+    nlinarith [sq_nonneg ‖posPart d.hk z‖, sq_pos_of_pos hRp]
+  intro t ht
+  let a := min b (min (T.τ - 1) t)
+  have ha : a ≤ b := min_le_left _ _
+  have hat : a ≤ t := (min_le_right _ _).trans (min_le_right _ _)
+  have haτ : a < T.τ := by
+    have := (min_le_right b (min (T.τ - 1) t)).trans (min_le_left (T.τ - 1) t)
+    linarith
+  obtain ⟨y, hy, hey⟩ := hb a ha
+  have hyR : morseNorm 5 y ≤ d.R := (show morseNorm 5 y < R from hy).le.trans hRR
+  have hy0 : upperOrbitCoord X a = y := by
+    change d.χ.symm (X.gamma a) = y
+    rw [← hey, d.χ.left_inv (d.hsrc y hyR)]
+  have hp : posPart d.hk y = 0 := hy0 ▸ upperOrbit_posPart_zero_of_confined X hb ha
+  have hanti := crossing_height_strictAnti X
+  have hya : morseNormalForm d.hk (S.f C.q) y = S.f (X.gamma a) := (d.hnorm y hyR).symm.trans (congrArg S.f hey)
+  have hyabove : S.f C.q - ε ≤ morseNormalForm d.hk (S.f C.q) y := by
+    rw [hya, show S.f C.q - ε = T.cq by dsimp [ε]; ring, ← T.section_height]
+    exact (hanti haτ).le
+  have hyneg : negPart d.hk y ≠ 0 := by
+    intro h
+    have hlt := hanti (show a - 1 < a by linarith)
+    have hh : S.f (X.gamma (a - 1)) ≤ S.f C.q :=
+      ge_of_tendsto (upperRay_height_smooth (S := S)).continuous.continuousAt.tendsto.comp
+        (by exact X.upper_limit) (by exact ((eventually_le_atBot (a - 1)).mono fun _ h => hanti.antitone h))
+    rw [morseNormalForm_split, hp, h, norm_zero, sub_self, mul_zero, add_zero] at hya
+    change S.f (X.gamma a) < S.f (X.gamma (a - 1)) at hlt
+    linarith
+  obtain ⟨u, hu, huf, hstay, -⟩ := C.flow.exists_exit_desc (upperRay_height_smooth (S := S)) hq hε
+    (y := y) (by simpa [hp] using hεR) hyneg hyabove
+  rw [hey, ← X.orbit, show S.f C.q - ε = T.cq by dsimp [ε]; ring, ← T.section_height] at huf
+  have htime : u + a = T.τ := hanti.injective huf
+  have hut : t - a ∈ Icc 0 u := ⟨sub_nonneg.mpr hat, by linarith⟩
+  have hmem := hstay (t - a) hut
+  rw [hey, ← X.orbit, show t - a + a = t by ring] at hmem
+  refine image_mono (fun w hw => ?_) hmem
+  have hw' : morseNorm 5 w ^ 2 ≤ 2 * ε + 2 * ‖posPart d.hk y‖ ^ 2 := hw
+  rw [hp, norm_zero] at hw'
+  exact (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg w) hRp.le two_ne_zero).mp
+    (hw'.trans_lt (by linarith))
+
+end Poincare4D.B2S

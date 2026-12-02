@@ -1,0 +1,18 @@
+B7A.unaryCanonicalTower : GeometricTower unaryTree 1
+fun d v => rfl : ∀ (d : Fin 2) (v : Vertex unaryTree ↑d), unaryTree.kinkCount (↑d) v = unaryTree.kinkCount (↑d) v
+rfl : B7A.unaryCanonicalTower.calibration = B7A.unaryCanonicalTower.calibration
+rfl : B7A.unaryCanonicalTower.spines = B7A.unaryCanonicalTower.spines
+rfl : B7A.unaryCanonicalTower.smoothStage = B7A.unaryCanonicalTower.smoothStage
+B7A.unaryCanonicalTower_blockPin : BlockPin B7A.unaryCanonicalTower
+B7A.not_nonempty_subTower_unaryCanonicalTower : ¬Nonempty
+    (Row4Design.SubTower B7A.unaryCanonicalTower (B7A.seamRootPort unarySeam))
+rfl : Row4Design.subTowerTarget = Row4Design.subTowerTarget
+B7A.not_subTowerTarget : ¬Row4Design.subTowerTarget
+'Poincare4D.B7A.not_subTowerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unaryCanonicalTower_blockPin: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.not_subTowerTarget: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.unaryCanonicalTower: [propext, Classical.choice, Quot.sound]
+Poincare4D.B7A.not_nonempty_subTower_unaryCanonicalTower: [propext, Classical.choice, Quot.sound]
+B7A_PINNED_UNARY_AUDIT_PASS owned=4 closure=85381 axioms=3
+
+exit=0 killed=None peak_rss_kb=0 secs=40 run=002-AuditB7APinnedUnary

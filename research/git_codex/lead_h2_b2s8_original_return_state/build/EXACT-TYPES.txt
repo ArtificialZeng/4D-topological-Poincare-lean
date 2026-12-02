@@ -1,0 +1,50 @@
+unreversedMorseState : MorseState (reversedBoundaryData D) → MorseState D
+Poincare4D.B2S.crit_unreversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (T : MorseState (reversedBoundaryData D)) : Crit (unreversedMorseState T) = Crit T
+Poincare4D.B2S.index_unreversedMorseState {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (T : MorseState (reversedBoundaryData D)) (x : ↑(W U)) (hx : x ∈ Crit T) :
+  Index (unreversedMorseState T) x = 5 - Index T x
+Poincare4D.B2S.unreversedMorseState_reversed {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D) :
+  unreversedMorseState (reversedMorseState S) = S
+Poincare4D.B2S.changeWitness_unreversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} (S : MorseState D)
+  (T : MorseState (reversedBoundaryData D)) (K : Set ↑(W U)) :
+  (InteriorSupport (reversedTriad Z) (reversedBoundaryData D) K ∧
+      EqOn T.f (reversedMorseState S).f Kᶜ ∧ ∀ x ∉ K, T.V x = (reversedMorseState S).V x) ↔
+    InteriorSupport Z D K ∧ EqOn (unreversedMorseState T).f S.f Kᶜ ∧ ∀ x ∉ K, (unreversedMorseState T).V x = S.V x
+Poincare4D.B2S.jointSupportWitness_unreversedMorseState_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (T : MorseState (reversedBoundaryData D)) (K : Set ↑(W U)) :
+  (InteriorSupport (reversedTriad Z) (reversedBoundaryData D) K ∧
+      EqOn T.f (reversedBoundaryData D).base Kᶜ ∧ ∀ x ∉ K, T.V x = (reversedBoundaryData D).Vref x) ↔
+    InteriorSupport Z D K ∧ EqOn (unreversedMorseState T).f D.base Kᶜ ∧ ∀ x ∉ K, (unreversedMorseState T).V x = D.Vref x
+Poincare4D.B2S.original_dual_low_sequence {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (h2 : B2S2 (reversedBoundaryData D)) (h3 : B2S3 (reversedBoundaryData D)) (h6 : B2S6 (reversedBoundaryData D))
+  (h7 : B2S7 (reversedBoundaryData D)) (hπ : Pi1Data Z) (S : MorseState D) (hS : Allowed S {k | 2 ≤ k}) :
+  ∃ T,
+    Changes (reversedMorseState S) T ∧
+      Allowed T {2, 3} ∧
+        countIndex T 4 = countIndex (reversedMorseState S) 4 ∧ countIndex T 5 = countIndex (reversedMorseState S) 5
+Poincare4D.B2S.original_dual_high_index {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (h2 : B2S2 (reversedBoundaryData D)) (h3 : B2S3 (reversedBoundaryData D)) (h6 : B2S6 (reversedBoundaryData D))
+  (h7 : B2S7 (reversedBoundaryData D)) (hπ : Pi1Data Z) (S : MorseState D) (hS : Allowed S {k | 2 ≤ k}) :
+  ∃ T, Changes S T ∧ Allowed T {2, 3}
+Poincare4D.B2S.b2s8Eliminate_of_universal_low_suppliers {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  (h2 : ∀ (Q : RelTriad U) (B : BoundaryData Q), B2S2 B) (h3 : ∀ (Q : RelTriad U) (B : BoundaryData Q), B2S3 B)
+  (h6 : ∀ (Q : RelTriad U) (B : BoundaryData Q), B2S6 B) (h7 : ∀ (Q : RelTriad U) (B : BoundaryData Q), B2S7 B) :
+  B2S8Eliminate D
+'Poincare4D.B2S.unreversedMorseState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.unreversedMorseState_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_dual_low_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_dual_high_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.b2s8Eliminate_of_universal_low_suppliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+B2S8_RETURN_OWNED B2SOriginalReturnState 37
+B2S8_RETURN_OWNED B2SOriginalDualHighIndex 21
+B2S8_RETURN_EXACT_TYPES_AND_BINDINGS_PASS
+B2S8_RETURN_AUDIT_PASS owned=58 closure=58867 axioms=[Quot.sound, Classical.choice, propext]

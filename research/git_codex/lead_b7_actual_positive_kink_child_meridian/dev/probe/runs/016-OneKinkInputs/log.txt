@@ -1,0 +1,13 @@
+Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_meridianMap : ∀ (s : Bool)
+  (θ : DifferentialGeometry.Topology.loopCircle),
+  (Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle s)
+      ((Poincare4D.PreferredFramingTraceObligation.meridianMap (Poincare4D.PreferredFramingTraceObligation.oneSign s))
+        θ) =
+    θ
+@Poincare4D.ActualStageNegativeCornerProof.block_rim_iff : ∀ {m : ℕ} (sign : Fin m → Bool)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus m),
+  Poincare4D.FiniteCorrectedOuterMark.correctedMark sign a ∈
+      Poincare4D.ActualReembeddingContract.positiveBoundary sign ↔
+    ‖↑a.2‖ = Poincare4D.GlobalSelfPlumbing.normalRadius
+
+exit=0 killed=None peak_rss_kb=3725648 secs=78 run=016-OneKinkInputs

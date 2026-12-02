@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:22:28: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:48:32: error(lean.invalidField): Invalid field `one`: The environment does not contain `Poincare4D.B7RoofCover.Retraction.one`, so it is not possible to project the field `one` from an expression
+  overlapRetraction D a
+of type
+  Retraction (principal D ∩ childOpen D a) (torus Q a)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:45:20: error: unsolved goals
+Q : LevelTree
+J : Input Q
+D : Radii J
+F : Set (PortIndex Q 0)
+a : PortIndex Q 0
+ha : a ∉ F
+x : StepOverlap D F a
+⊢ (liftOldOverlap D F a ha) ((overlapRetraction D a).motion (1, (forgetStepOverlap D F a ha) x)) =
+    ((includeTorusInStepOverlap D F a).comp (projectStepTorus D F a ha)) x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:73:4: error: Tactic `rfl` failed: The left-hand side
+  (includeTorusInStepOverlap D F a) ((markedTorusHomeo a) (p.1, p.2))
+is not definitionally equal to the right-hand side
+  ((includeTorusInStepOverlap D F a).comp (projectStepTorus D F a ha)) x
+
+Q : LevelTree
+J : Input Q
+D : Radii J
+F : Set (PortIndex Q 0)
+a : PortIndex Q 0
+ha : a ∉ F
+x : StepOverlap D F a
+p : FiniteKinkPorts.OuterTorus (↑(seam Q a)).count
+hp : (markedTorusHomeo a) p = (projectStepTorus D F a ha) x
+⊢ (includeTorusInStepOverlap D F a) ((markedTorusHomeo a) (p.1, p.2)) =
+    ((includeTorusInStepOverlap D F a).comp (projectStepTorus D F a ha)) x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:79:69: error(lean.unknownIdentifier): Unknown identifier `normalZero`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:79:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_actual_restricted_roof_port_persistence/dev/probe/B7OldOverlapLongitude.lean:117:10: error: Function expected at
+  FundamentalGroupoid.map_id
+but this term has type
+  FundamentalGroupoid.map (ContinuousMap.id ?m.145) = CategoryTheory.Functor.id (FundamentalGroupoid ?m.145)
+
+Note: Expected a function because this term is being applied to the argument
+  (TopCat.of (StepOverlap D F a))
+
+exit=1 killed=None peak_rss_kb=4485392 secs=52 run=004-B7OldOverlapLongitude

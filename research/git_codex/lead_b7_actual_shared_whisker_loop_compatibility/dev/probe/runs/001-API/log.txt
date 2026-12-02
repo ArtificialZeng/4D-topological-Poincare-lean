@@ -1,0 +1,45 @@
+CategoryTheory.Iso.conj_apply_asHom.{v_1, u_1} {C : Type u_1} [Category.{v_1, u_1} C] {X Y : C} (α : X ≅ Y)
+  (a✝ : End X) : (α.conj a✝).asHom = α.inv ≫ a✝.asHom ≫ α.hom
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_shared_whisker_loop_compatibility/dev/probe/API.lean:6:7: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Iso.conj_symm`
+CategoryTheory.Groupoid.inv_eq_inv.{v, u} {C : Type u} [Groupoid C] {X Y : C} (f : X ⟶ Y) : Groupoid.inv f = inv f
+Path.Homotopic.map_trans_evalAt.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f g : C(X, Y)} (F : f.Homotopy g) {x₁ x₂ : X} (p : Path x₁ x₂) :
+  ((p.map ⋯).trans (F.evalAt x₂)).Homotopic ((F.evalAt x₁).trans (p.map ⋯))
+ContinuousMap.Homotopy.evalAt.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f g : C(X, Y)}
+  (H : f.Homotopy g) (x : X) : Path (f x) (g x)
+Poincare4D.B7AnnularAccess.oldRadialTrack_coords {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (h41 : Row4Design.theorem41Strong)
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) (u : ↑I) (r : ℝ)
+  (z : ↑(B7Parent.NormalDisk ((B7RestrictedRoof.radii h41 G pin).R a)))
+  (h :
+    ↑((B7RoofCover.patchStageCoordinates (B7RestrictedRoof.radii h41 G pin) a) (↑r, z)) ∈
+      B7RestrictedRoof.annulus h41 G pin a) :
+  ↑((B7AnnularAccess.oldRadialTrack G pin h41 a)
+        (u, ⟨↑((B7RoofCover.patchStageCoordinates (B7RestrictedRoof.radii h41 G pin) a) (↑r, z)), h⟩)) =
+    B7Parent.zeroRead ((B7RestrictedRoof.coverInput G pin).collar a) (r, (1 - ↑u) • ↑z)
+Poincare4D.B7AnnularAccess.oldRootWhiskerViaAnnulus {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (h41 : Row4Design.theorem41Strong) (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G)
+  (x : ↑(B7WholeExterior.positiveExterior Q)) (a : FiniteBranchingPlumbingTower.PortIndex Q 0) :
+  Path ((B7AnnularAccess.faceToOldRoof Q) x) (B7AnnularAccess.oldJointRoof G pin h41 a)
+Poincare4D.B7AnnularAccess.outsideRoofPoint (Q : FiniteBranchingPlumbingTower.LevelTree)
+  (p : B7PositiveRoot.OutsideRim (Q.kinkCount 0 (FiniteBranchingPlumbingTower.rootVertex Q))) : ↑(B7Roof.positiveFace Q)
+Poincare4D.B7Based.roofBasedPresentation_return (Q : FiniteBranchingPlumbingTower.LevelTree)
+  (k : Fin (Q.kinkCount 0 (FiniteBranchingPlumbingTower.rootVertex Q))) :
+  (B7Based.roofBasedPresentation Q k) (FundamentalGroup.fromPath ⟦B7Based.roofReturnPath Q k⟧) =
+    B7Based.stableWord (B7Based.leftEndMap Q k true) (B7Based.rightRelator Q k)
+Poincare4D.B7PositiveFaceCover.nativePortTrack {n : ℕ} (s : Fin n → Bool) (k : Fin n) (e : Bool) :
+  Path (B7PositiveFaceCover.outsideU s k (B7PositiveFaceCover.outsideEnd k e B7PositiveFaceCover.nativeRimPort))
+    (B7PositiveFaceCover.objectU s k e)
+Poincare4D.B7PositiveFaceCover.outsideRim_joined {n : ℕ} (z w : B7PositiveRoot.OutsideRim n) : Joined z w
+Poincare4D.B7Roof.pushStage_root {Q : FiniteBranchingPlumbingTower.LevelTree}
+  (G : PlacementContractR3.GeometricTower Q 3) (pin : Thm51Rows34.R2.BlockPin G) (t : ↑I)
+  (q : ↑(ActualPositiveRayOpenProof.coreCompl (B7Roof.sign Q))) (x : B7Roof.X G) (h : ↑x = (B7Roof.rootBlock Q) ↑q) :
+  B7Roof.pushStage G pin t x = (B7Roof.rootBlock Q) ↑(ActualLowSpinePi1Proof.blockPush (B7Roof.sign Q) t q)
+Poincare4D.B7RoofCover.commonRoofWhisker {Q : FiniteBranchingPlumbingTower.LevelTree} (K : B7UpperAccess.Input Q)
+  (E : B7RoofCover.Radii (B7RoofCover.fromUpperInput K)) (F : Set (FiniteBranchingPlumbingTower.PortIndex Q 0))
+  (a : FiniteBranchingPlumbingTower.PortIndex Q 0) :
+  have R := B7Roof.actualDeformation K.G ⋯;
+  have W := B7UpperAccess.actualWitness K;
+  Path (R.retract W.base) ((B7RoofCover.subsetMap ⋯) (B7RoofCover.stepAnchor E F a))
+
+exit=1 killed=None peak_rss_kb=0 secs=51 run=001-API

@@ -1,0 +1,81 @@
+@OriginalOldStrip.confine : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {e : PartialDiffeomorph 𝓘(ℝ, E5) nativeModel E5 ↑(W U) ∞} {a h₀ b : ℝ}
+  {B : NativeBirthHeight S e a h₀ b} {O : Set ↑(W U)} {F : NativeBirthField B O} {lo hi : ℝ}
+  (C : OriginalOldStrip F lo hi) (N : NativeBornTubeFlow F C.K) {x : ↑(W U)},
+  x ∈ C.K → S.f x ∈ Ioo lo hi → ∀ t ∈ Icc 0 (S.f x - lo), N.flow x t ∈ C.K ∧ S.f (N.flow x t) = S.f x - t
+@originalNonlocal_initial_germ : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε lo hi : ℝ}
+  {B : NativeBirthHeight S Q.chart a (S.f p) b} {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))}
+  (G : BornDeeperIncomingFlow F) {C : OriginalOldStrip F lo hi} (N : NativeBornTubeFlow F C.K),
+  OriginalMarkedStripAdmission G C →
+    BornDeeperOutlet G →
+      B.δ = R →
+        0 < ε →
+          √(2 * ε) < F.low.r₀ →
+            ∃ η,
+              0 < η ∧
+                ∀ s ∈ Ioo (-η) (R / 8 + η),
+                  ∀ (z : ↑Circle), originalNonlocalCylinder G N (s, z) = bornDeeperExtension G (s, z)
+@exists_originalMarkedNonlocalExit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε lo hi : ℝ}
+  {B : NativeBirthHeight S Q.chart a (S.f p) b} {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))}
+  (G : BornDeeperIncomingFlow F) {C : OriginalOldStrip F lo hi},
+  OriginalMarkedStripAdmission G C →
+    BornDeeperOutlet G →
+      B.δ = R →
+        0 < ε →
+          √(2 * ε) < F.low.r₀ →
+            C.K ∩ S.f ⁻¹' {lo} ⊆ Q.chart.targetᶜ →
+              ∃ N,
+                OriginalMarkedStripContinuation G N ∧
+                  ∀ (z : ↑Circle),
+                    originalNonlocalJoined G N (bornOldExitTime B ε (-R / 2) + (S.f p + -R / 2 - lo), z) ∉
+                      Q.chart.target
+@exists_originalMarkedLocalStrip : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D}
+  {p : ↑(W U)} {Q : OriginalOldFlowbox S p} {R a b ε : ℝ} {B : NativeBirthHeight S Q.chart a (S.f p) b}
+  {F : NativeBirthField B (↑Q.chart.toPartialEquiv '' ball 0 (R / 4))} (G : BornDeeperIncomingFlow F),
+  BornDeeperOutlet G →
+    B.δ = R →
+      ∃ C,
+        C.K = ↑Q.chart.toPartialEquiv '' bornOldBox (-3 * R / 4) (-3 * R / 8) (R / 2) ∧ OriginalMarkedStripAdmission G C
+'Poincare4D.B2S.exists_originalMarkedNonlocalExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.OriginalOldStrip.confine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.originalNonlocal_initial_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_marked_nonlocal_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.original_marked_local_segment_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ORIGINAL_OWNERS_PASS count=18
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldStrip.exists_flow [Poincare4D.B2S.exists_nativeBornTubeFlow_in]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldStrip.forward_germ [Poincare4D.B2S.OriginalOldStrip.side,
+ Poincare4D.B2S.OriginalOldFlowbox.line,
+ Poincare4D.B2S.NativeBornTubeFlow.eq_old_nonlocal]
+DIRECT_USE_PASS Poincare4D.B2S.OriginalOldStrip.confine [Poincare4D.B2S.OriginalOldStrip.forward_germ,
+ Poincare4D.B2S.NativeBornTubeFlow.level_of_stays]
+DIRECT_USE_PASS Poincare4D.B2S.originalNonlocal_initial_germ [isMIntegralCurveOn_Ioo_eqOn_of_contMDiff,
+ Poincare4D.B2S.bornDeeperExtension_integral,
+ Poincare4D.B2S.NativeBornTubeFlow.eq_old_nonlocal]
+DIRECT_USE_PASS Poincare4D.B2S.originalNonlocal_incoming_germ [Poincare4D.B2S.originalNonlocal_initial_germ,
+ Poincare4D.B2S.bornDeeperExtension_uniform_germ]
+DIRECT_USE_PASS Poincare4D.B2S.originalNonlocalMark_rank [Poincare4D.B2S.bornAttachingCircle_rank]
+DIRECT_USE_PASS Poincare4D.B2S.exists_originalMarkedStripContinuation [Poincare4D.B2S.originalNonlocal_initial_germ,
+ Poincare4D.B2S.originalNonlocalCylinder_rank,
+ Poincare4D.B2S.originalNonlocalJoined_closedEmbedding]
+DIRECT_USE_PASS Poincare4D.B2S.original_marked_nonlocal_literal [Poincare4D.B2S.exists_originalMarkedNonlocalExit]
+DIRECT_USE_PASS Poincare4D.B2S.original_marked_local_segment_actual [Poincare4D.B2S.exists_originalMarkedLocalStrip,
+ Poincare4D.B2S.exists_originalMarkedStripContinuation]
+OWNED_PASS B2SOriginalOldStrip count=36
+OWNED_PASS B2SOriginalMarkedNonlocal count=28
+OWNED_PASS B2SOriginalNonlocalRank count=19
+OWNED_PASS B2SOriginalMarkedNonlocalTerminal count=47
+OWNED_PASS B2SOriginalMarkedLocalStrip count=1
+INHERITED_RUNTIME_OVERRIDES [Lean.Name.num,
+ Lean.Name.str,
+ Lean.Name.anonymous,
+ Nat.repr,
+ List.attachWith,
+ Array.foldlM,
+ Lean.Name.casesOn]
+ORIGINAL_NONLOCAL_STRIP_CLOSURE_PASS owned=133 constants=54202 axioms=[Quot.sound, Classical.choice, propext]

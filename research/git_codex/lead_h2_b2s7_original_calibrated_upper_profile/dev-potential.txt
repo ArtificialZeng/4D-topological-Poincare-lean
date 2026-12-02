@@ -1,0 +1,42 @@
+theorem qProfilePotential_smooth (η μ : ℝ) :
+    ContMDiffOn fiveModel 𝓘(ℝ,ℝ) ∞ (qProfilePotential T η μ) (qProfileDomain T) := by
+  exact ((upperTransversePotential_smooth T η).mono inter_subset_left).add
+    (contMDiffOn_const.mul (qHeightCoordinate_smooth T))
+
+theorem qProfilePotential_field {x : W U} (hx : x ∈ qProfileDomain T)
+    (hbig : x ∉ upperNativeCore C → (dq).r₀ / 2 ≤ morseNorm 5 (Q x)) (η μ : ℝ) :
+    dfV fiveModel (qProfilePotential T η μ) C.strip.V x =
+      ModelField.theta (dq).r₀ (Q x) *
+        (2 * η * ‖qPerp (dq).hk e₀ (Q x)‖ ^ 2 + 2 * ‖posPart (dq).hk (Q x)‖ ^ 2 +
+          μ * deriv (qHeightProfile T) (qArc (dq).hk e₀ (Q x)) * qArc (dq).hk e₀ (Q x)) := by
+  let AQ := qHeightProfile T ∘ qArc (dq).hk e₀
+  let Q₂ := qQuad (dq).hk e₀ η
+  let L := deriv (qHeightProfile T) (qArc (dq).hk e₀ (Q x)) • qArcL (dq).hk e₀
+  have hA : HasFDerivAt AQ L (Q x) := qHeight_hasFDerivAt T hx.2.2
+  have h₂ : HasFDerivAt Q₂ (fderiv ℝ Q₂ (Q x)) (Q x) :=
+    (hasFDerivAt_qQuad (dq).hk e₀ η (Q x)).differentiableAt.hasFDerivAt
+  have hfun : HasFDerivAt (Q₂ + fun y => μ * AQ y) (fderiv ℝ Q₂ (Q x) + μ • L) (Q x) :=
+    h₂.add (hA.const_mul μ)
+  have hQ := (T.extension_smooth.contMDiffAt
+    ((isOpen_upperExtendedModelDomain C T.radius_le).mem_nhds hx.1)).mdifferentiableAt (by simp)
+  have hder := (hfun.hasMFDerivAt.comp x hQ.hasMFDerivAt).mfderiv
+  change (show ℝ from mfderiv fiveModel 𝓘(ℝ,ℝ)
+    ((Q₂ + fun y => μ * AQ y) ∘ Q) x (C.strip.V x)) = _
+  rw [hder]
+  change (fderiv ℝ Q₂ (Q x) + μ • L)
+    (mfderiv fiveModel 𝓘(ℝ,Fin 5 → ℝ) Q x (C.strip.V x)) = _
+  rw [T.extension_field x hx.1 hbig, sub_add_cancel] <;> try rfl
+  simp only [add_apply, smul_apply, smul_eq_mul, L, qArcL_apply]
+  have ha : qArc (dq).hk e₀ (ModelField.modelField (dq).k (dq).r₀ (Q x)) =
+      ModelField.theta (dq).r₀ (Q x) * qArc (dq).hk e₀ (Q x) := by
+    simp only [qArc, ModelField.negPart_modelField (dq).hk, inner_smul_left, RCLike.conj_to_real]
+  rw [show Q₂ = qQuad (dq).hk e₀ η from rfl, fderiv_qQuad_modelField, ha]
+  ring
+
+theorem qProfilePotential_direction_le {x : W U} (hx : x ∈ qProfileDomain T)
+    (η : ℝ) {μ : ℝ} (hμ : 0 < μ) {w : TangentSpace fiveModel x}
+    (hw : mfderiv fiveModel 𝓘(ℝ,Fin 5 → ℝ) Q x w = recombine (dq).hk e₀ 0) :
+    (show ℝ from mfderiv fiveModel 𝓘(ℝ,ℝ) (qProfilePotential T η μ) x w) ≤
+      -(μ * qProfileSlope T) := by
+  rw [qProfilePotential_direction T hx η μ hw]
+  simpa only [mul_neg] using mul_le_mul_of_nonneg_left (qHeightProfile_spec T hx.2.1.le hx.2.2).2.1 hμ.le

@@ -1,0 +1,77 @@
+originalCalibratedHeightSupport_subset_defect_core A
+  T : T.cancellationField = A.field →
+  originalCalibratedHeightSupport T ⊆ A.defectCalibrationSweep ∩ S.f ⁻¹' Icc (C.a + c.η₀ / 2) (C.b - c.η₀ / 2)
+exists_originalSupportedAscentCancellation X A
+  T : T.cancellationField = A.field →
+  originalCalibratedHeightSupport T ⊆ originalCancellationRoom D →
+    Disjoint (originalCalibratedHeightSupport T) (originalStateChartFootprint S (Crit S \ {C.p, C.q})) →
+      Nonempty (OriginalSupportedAscentCancellation A T)
+OriginalSupportedAscentCancellation.changes Q : Changes S Q.state
+OriginalSupportedAscentCancellation.pairRemoval Q : PairRemoval C
+fun {x} =>
+  OriginalSupportedAscentCancellation.protected_collar
+    Q : ∀ {x : ↑(W U)},
+  x ∈ closure[instTopologicalSpaceSubtype] D.N → Q.state.f =ᶠ[𝓝 x] S.f ∧ ∀ᶠ (y : ↑(W U)) in 𝓝 x, Q.state.V y = S.V y
+fun {p} =>
+  original_surviving_critical_center_outside_closed_strip : ∀ {p : ↑(W U)},
+  p ∈ Crit S \ {C.p, C.q} → S.f p < C.a ∨ C.b < S.f p
+original_surviving_chartFootprint_avoids_open_strip : (∀ (p : ↑(W U)) (hp : p ∈ Crit S \ {C.p, C.q}),
+    have d := S.chart p ⋯ ⋯;
+    (∀ (y : Fin 5 → ℝ), ‖y‖ ≤ d.R → S.f (↑d.χ y) ≤ C.a) ∨ ∀ (y : Fin 5 → ℝ), ‖y‖ ≤ d.R → C.b ≤ S.f (↑d.χ y)) →
+  Disjoint (S.f ⁻¹' Ioo C.a C.b) (originalStateChartFootprint S (Crit S \ {C.p, C.q}))
+@OriginalWholeLyapunov.exists_supported_ascent_cancellation : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S} {X : OneCrossing C}
+  (J : OriginalWholeLyapunov X),
+  originalSweep C (C.b - C.a) (originalStripUnitDefect C) ∩ S.f ⁻¹' Ioo C.a C.b ⊆ originalCancellationRoom D →
+    Disjoint (S.f ⁻¹' Ioo C.a C.b) (originalStateChartFootprint S (Crit S \ {C.p, C.q})) →
+      ∃ M O L A c T,
+        IsCompact M ∧
+          closure (range X.gamma) ⊆ interior M ∧
+            OriginalNoReturn C M O ∧
+              T.cancellationField = A.field ∧
+                (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => T.cancellationFlow.toFun q.1 q.2) ∧
+                  originalSweep C (C.b - C.a) A.changeSupport ⊆ originalCancellationRoom D ∧
+                    (∀ (x : ↑(W U)) (t : ℝ),
+                        (T.cancellationFlow.toFun t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                          (T.cancellationFlow.toFun t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                      Nonempty (OriginalSupportedAscentCancellation A T)
+@OriginalWholeLyapunov.pairRemoval_of_defect_and_chart_heights : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S} {X : OneCrossing C}
+  (J : OriginalWholeLyapunov X),
+  originalSweep C (C.b - C.a) (originalStripUnitDefect C) ∩ S.f ⁻¹' Ioo C.a C.b ⊆ originalCancellationRoom D →
+    (∀ (p : ↑(W U)) (hp : p ∈ Crit S \ {C.p, C.q}),
+        have d := S.chart p ⋯ ⋯;
+        (∀ (y : Fin 5 → ℝ), ‖y‖ ≤ d.R → S.f (↑d.χ y) ≤ C.a) ∨ ∀ (y : Fin 5 → ℝ), ‖y‖ ≤ d.R → C.b ≤ S.f (↑d.χ y)) →
+      PairRemoval C
+@original_pairRemoval_of_cleared_defect_and_surviving_charts : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S} (X : OneCrossing C),
+  closure (range X.gamma) ⊆ originalCancellationRoom D →
+    originalSweep C (C.b - C.a) (originalStripUnitDefect C) ∩ S.f ⁻¹' Ioo C.a C.b ⊆ originalCancellationRoom D →
+      Disjoint (S.f ⁻¹' Ioo C.a C.b) (originalStateChartFootprint S (Crit S \ {C.p, C.q})) → PairRemoval C
+OWNED_MODULE B2SSupportedAscentHeightCore declarations=9
+OWNED_MODULE B2SSupportedAscentStateSplice declarations=29
+OWNED_MODULE B2SSupportedAscentChartClearance declarations=11
+OWNED_MODULE B2SSupportedAscentWholeLyapunovState declarations=4
+SUPPLIER_PASS B2SOriginalDefectCalibration Poincare4D.B2S.OriginalSupportedAscentField.calibrated_eq_old_off_defectCalibrationSweep
+SUPPLIER_PASS B2SOriginalDefectCalibration Poincare4D.B2S.OriginalSupportedAscentField.defectCalibrationSweep_eq_union
+SUPPLIER_PASS B2SOriginalMarkedDefectClearance Poincare4D.B2S.exists_original_transit_with_cleared_changeSweep
+SUPPLIER_PASS B2SWholeLyapunov Poincare4D.B2S.OriginalWholeLyapunov.exact_supplier
+SUPPLIER_PASS B2SWholeLyapunov Poincare4D.B2S.exists_originalWholeLyapunov
+SUPPLIER_PASS B2SCentralLyapunov Poincare4D.B2S.exists_originalCentralLyapunovBand
+SUPPLIER_PASS B2SOriginalFieldSplice Poincare4D.B2S.exists_originalFieldSplice
+SUPPLIER_PASS B2SOriginalFieldSplice Poincare4D.B2S.OriginalFieldSplice.outer_germ
+SUPPLIER_PASS B2SOriginalFieldSplice Poincare4D.B2S.OriginalFieldSplice.inner_germ
+SUPPLIER_PASS B2SOriginalCalibratedStateSplice Poincare4D.B2S.originalCalibratedStateSplice
+SUPPLIER_PASS B2SOriginalCalibratedStateSplice Poincare4D.B2S.originalHeight_survivor_notMem_splice
+SUPPLIER_PASS B2SOriginalCalibratedStateSplice Poincare4D.B2S.originalStateChartFootprint
+SUPPLIER_PASS B2SOriginalTransitDescent Poincare4D.B2S.original_calibrated_eq_of_low
+SUPPLIER_PASS B2SOriginalTransitDescent Poincare4D.B2S.original_calibrated_eq_of_high
+SUPPLIER_PASS B2SOriginalTransitDescent Poincare4D.B2S.original_calibrated_range
+SUPPLIER_PASS B2SOriginalTransitDescent Poincare4D.B2S.original_calibrated_critical_set
+SUPPLIER_PASS B2SOriginalTransitDescent Poincare4D.B2S.original_calibrated_transit_negative
+SUPPLIER_PASS B2SFixedCollarTarget Poincare4D.B2S.PairRemoval
+SUPPLIER_PASS B2SData Poincare4D.B2S.Changes
+B2S_ORIGINAL_SUPPORTED_ASCENT_STATE_PASS owned=53 closure=66968 axioms=[Quot.sound, Classical.choice, propext]

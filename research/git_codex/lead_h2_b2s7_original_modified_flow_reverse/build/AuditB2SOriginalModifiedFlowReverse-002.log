@@ -1,0 +1,100 @@
+OriginalSupportedAscentField.modified_first_upper_bounded
+  A : IsCompact K →
+  IsOpen[instTopologicalSpaceSubtype] O →
+    O ⊆ K →
+      O ⊆ S.f ⁻¹' Ioo C.a C.b →
+        OriginalNoReturn C K O →
+          ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L →
+            (∀ p ∈ {C.p, C.q}, p ∈ K) →
+              ∃ B,
+                0 < B ∧
+                  ∀ {γ : ℝ → ↑(W U)},
+                    IsMIntegralCurve γ (toNativeField A.field) →
+                      S.f (γ 0) ∈ Icc C.a C.b →
+                        ∃ t ∈ Icc 0 B,
+                          S.f (γ (-t)) = C.b ∧
+                            (∀ u ∈ Icc 0 t, S.f (γ (-u)) ∈ Icc C.a C.b) ∧ ∀ u ∈ Ico 0 t, S.f (γ (-u)) < C.b
+OriginalSupportedAscentField.modified_reverse_upper_collar
+  A : O ⊆ S.f ⁻¹' Ioo C.a C.b →
+  ∃ w,
+    0 < w ∧
+      2 * w < C.b - C.a ∧
+        ∀ {γ : ℝ → ↑(W U)},
+          IsMIntegralCurve γ (toNativeField A.field) →
+            ∀ (t : ℝ), 0 ≤ t → (∀ u ∈ Icc 0 t, S.f (γ (-u)) ∈ Icc (C.b - w) C.b) → S.f (γ (-t)) = S.f (γ 0) + t
+OriginalSupportedAscentField.modified_first_times_translate
+  A : O ⊆ S.f ⁻¹' Ioo C.a C.b →
+  ∀ {Φ : ↑(W U) → ℝ → ↑(W U)},
+    (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) →
+      (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) →
+        ∀ {x : ↑(W U)},
+          S.f (Φ x 0) ∈ Icc C.a C.b →
+            ∀ {l u s : ℝ},
+              OriginalFirstLowerTime (S.f ∘ Φ x) C.a l →
+                OriginalFirstUpperTime (S.f ∘ Φ x) C.b u →
+                  s ∈ Icc (-u) l →
+                    OriginalFirstLowerTime (S.f ∘ Φ (Φ x s)) C.a (l - s) ∧
+                      OriginalFirstUpperTime (S.f ∘ Φ (Φ x s)) C.b (u + s)
+OriginalSupportedAscentField.exists_native_transit_on_original_modified_flow
+  A : IsCompact K →
+  IsOpen[instTopologicalSpaceSubtype] O →
+    O ⊆ K →
+      O ⊆ S.f ⁻¹' Ioo C.a C.b →
+        OriginalNoReturn C K O →
+          ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L →
+            (∀ p ∈ {C.p, C.q}, p ∈ K) →
+              ∀ {Φ : ↑(W U) → ℝ → ↑(W U)},
+                (∀ (x : ↑(W U)), Φ x 0 = x) →
+                  (∀ (x : ↑(W U)), IsMIntegralCurve (Φ x) (toNativeField A.field)) →
+                    (∀ (x : ↑(W U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) →
+                      (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun z => Φ z.2 z.1) →
+                        ∃ c T,
+                          T.cancellationField = A.field ∧ ∀ (x : ↑(W U)) (t : ℝ), T.cancellationFlow.toFun t x = Φ x t
+@exists_original_modified_native_transit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {Z : RelTriad U} {D : BoundaryData Z}
+  {S : MorseState D} {C : NativePair S} (X : OneCrossing C) {K : Set ↑(W U)},
+  IsCompact K →
+    closure (range X.gamma) ⊆ interior K →
+      K ⊆ originalCancellationRoom D →
+        (∀ (O : Set ↑(W U)),
+            IsOpen O →
+              closure (range X.gamma) ⊆ O →
+                ∃ L,
+                  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L ∧
+                    originalLyapunovBad C K L ⊆ O ∧ ∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) →
+          ∃ O L A c T,
+            IsOpen O ∧
+              closure (range X.gamma) ⊆ O ∧
+                O ⊆ K ∧
+                  O ⊆ originalCancellationRoom D ∩ S.f ⁻¹' Ioo C.a C.b ∧
+                    OriginalNoReturn C K O ∧
+                      T.cancellationField = A.field ∧
+                        (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => T.cancellationFlow.toFun q.1 q.2) ∧
+                          ∀ (x : ↑(W U)) (t : ℝ),
+                            (T.cancellationFlow.toFun t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                              (T.cancellationFlow.toFun t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))
+OWNED_MODULE B2SOriginalModifiedReverseComparison declarations=4
+OWNED_MODULE B2SOriginalModifiedReverseDeparture declarations=11
+OWNED_MODULE B2SOriginalModifiedSignedCollar declarations=9
+OWNED_MODULE B2SOriginalModifiedReverseCapture declarations=4
+OWNED_MODULE B2SOriginalModifiedFirstTimes declarations=7
+OWNED_MODULE B2SOriginalModifiedExteriorRates declarations=5
+OWNED_MODULE B2SOriginalModifiedNativeTransit declarations=2
+OWNED_MODULE B2SOriginalModifiedTransitProducer declarations=6
+OWNED_MODULE B2SOriginalModifiedBackwardCollar declarations=2
+SUPPLIER_PASS B2SOriginalModifiedFlowComparison Poincare4D.B2S.OriginalSupportedAscentField.modified_eq_old_through_avoidance
+SUPPLIER_PASS B2SOriginalModifiedFlowQuantitative Poincare4D.B2S.OriginalSupportedAscentField.modified_compact_exit_bound
+SUPPLIER_PASS B2SOriginalModifiedFlowQuantitative Poincare4D.B2S.original_integral_curve_rate
+SUPPLIER_PASS B2SOriginalModifiedHeightCollars Poincare4D.B2S.OriginalSupportedAscentField.modified_unit_height_collars
+SUPPLIER_PASS B2SOriginalModifiedFlowCapture Poincare4D.B2S.OriginalSupportedAscentField.modified_first_lower_bounded
+SUPPLIER_PASS B2SOriginalModifiedFlowDeparture Poincare4D.B2S.original_noReturn_room_in_compact
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.bad_interior
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.agreement
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.exists_originalSupportedAscentField
+SUPPLIER_PASS B2SOriginalSupportedAscentFlow Poincare4D.B2S.OriginalSupportedAscentField.exists_complete_smooth_native_flow
+SUPPLIER_PASS B2SCrossingEscape Poincare4D.B2S.originalBand_compact
+SUPPLIER_PASS NativeGradientFlowModel Poincare4D.NativeRelativeCriticalSwap.jointFlow_smooth_five_of_native
+SUPPLIER_PASS NativeGradientFlowLaws Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.f_flow_antitone
+SUPPLIER_PASS NativeCancelTimeCalculus Poincare4D.NativeCancelTimeCalculus.SourceData
+SUPPLIER_PASS NativeCancelTimeCalculus Poincare4D.NativeCancelTimeCalculus.Transit
+B2S_ORIGINAL_MODIFIED_FLOW_REVERSE_PASS owned=50 closure=64387 axioms=[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,13 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7_root_block_thinning/source/B7RootThinning.lean:37:4: error: Application type mismatch: The argument
+  Continuous.subtype_mk (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd)) ?m.62
+has type
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun x =>
+    ⟨((fun x => ?m.30) • Subtype.val ∘ Prod.snd) x, ⋯⟩
+but is expected to have type
+  Continuous fun x => ⟨lam • ↑x.2, ⋯⟩
+in the application
+  Continuous.prodMk continuous_fst
+    (Continuous.subtype_mk (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd))
+      ?m.62)
+
+exit=1 killed=None peak_rss_kb=4504672 secs=39 run=014-B7RootThinning

@@ -1,0 +1,76 @@
+fun {x} =>
+  OriginalSupportedAscentField.sweptBad_exterior_unit
+    A : ∀ {x : ↑(W U)}, S.f x ∈ Icc C.a C.b → x ∉ A.sweptBad → dfV fiveModel S.f A.field x = -1
+OriginalSupportedAscentField.cancellationFlow_eq_original_off_calibrationSweep A
+  T : T.cancellationField = A.field →
+  ∀ {x : ↑(W U)},
+    x ∉ A.calibrationSweep →
+      ∀ {t : ℝ},
+        t ∈ Icc (-(C.b - C.a)) (C.b - C.a) →
+          T.cancellationFlow.toFun t x = C.flow.flow t x ∧ T.cancellationFlow.toFun t x ∉ A.sweptBad
+OriginalSupportedAscentField.chosen_times_off_calibrationSweep A
+  T : T.cancellationField = A.field →
+  ∀ {x : ↑(W U)}, x ∉ A.calibrationSweep → T.τ₀ x = S.f x - C.a ∧ T.τ₁ x = C.b - S.f x
+OriginalSupportedAscentField.calibrated_eq_old_off_calibrationSweep A
+  T : T.cancellationField = A.field → EqOn (NativeRelativeCancelTransit.calibrated T) S.f A.calibrationSweepᶜ
+OriginalSupportedAscentField.calibrated_original_germ_off_calibrationSweep A
+  T : T.cancellationField = A.field →
+  ∀ {x : ↑(W U)},
+    x ∉ A.calibrationSweep →
+      NativeRelativeCancelTransit.calibrated T =ᶠ[𝓝 x] S.f ∧
+        mfderiv% (NativeRelativeCancelTransit.calibrated T) x = mfderiv% S.f x ∧
+          dfV fiveModel (NativeRelativeCancelTransit.calibrated T) T.cancellationField x = dfV fiveModel S.f C.strip.V x
+OriginalSupportedAscentField.marked_calibration_of_sweep_in_room A
+  T : T.cancellationField = A.field →
+  A.calibrationSweep ⊆ originalCancellationRoom D →
+    InteriorSupport Z D A.calibrationSweep ∧
+      EqOn (NativeRelativeCancelTransit.calibrated T) D.base D.N ∧
+        ∃ M,
+          IsOpen[instTopologicalSpaceSubtype] M ∧
+            closure[instTopologicalSpaceSubtype] D.N ⊆ M ∧
+              ∀ x ∈ M,
+                NativeRelativeCancelTransit.calibrated T =ᶠ[𝓝 x] S.f ∧
+                  ∀ᶠ (y : ↑(W U)) in 𝓝 x, T.cancellationField y = C.strip.V y
+@exists_original_modified_native_transit_with_calibration : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {Z : RelTriad U} {D : BoundaryData Z} {S : MorseState D} {C : NativePair S} {K : Set ↑(W U)} (X : OneCrossing C),
+  IsCompact K →
+    closure (range X.gamma) ⊆ interior K →
+      K ⊆ originalCancellationRoom D →
+        (∀ (O : Set ↑(W U)),
+            IsOpen O →
+              closure (range X.gamma) ⊆ O →
+                ∃ L,
+                  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ L ∧
+                    originalLyapunovBad C K L ⊆ O ∧ ∀ x ∈ originalLyapunovBad C K L, mfderiv% L x ≠ 0) →
+          ∃ O L A c T,
+            IsOpen O ∧
+              closure (range X.gamma) ⊆ O ∧
+                O ⊆ K ∧
+                  O ⊆ originalCancellationRoom D ∩ S.f ⁻¹' Ioo C.a C.b ∧
+                    OriginalNoReturn C K O ∧
+                      T.cancellationField = A.field ∧
+                        (ContMDiff (𝓘(ℝ, ℝ).prod nativeModel) nativeModel ∞ fun q => T.cancellationFlow.toFun q.1 q.2) ∧
+                          (∀ (x : ↑(W U)) (t : ℝ),
+                              (T.cancellationFlow.toFun t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                                (T.cancellationFlow.toFun t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))) ∧
+                            IsCompact A.calibrationSweep ∧
+                              EqOn (NativeRelativeCancelTransit.calibrated T) S.f A.calibrationSweepᶜ ∧
+                                ∀ x ∉ A.calibrationSweep, T.τ₀ x = S.f x - C.a ∧ T.τ₁ x = C.b - S.f x
+OWNED_MODULE B2SOriginalModifiedSweep declarations=9
+OWNED_MODULE B2SOriginalModifiedElapsedTime declarations=6
+OWNED_MODULE B2SOriginalModifiedCalibrationConsumer declarations=4
+SUPPLIER_PASS B2SOriginalModifiedTransitProducer Poincare4D.B2S.exists_original_modified_native_transit
+SUPPLIER_PASS B2SOriginalSupportedAscentField Poincare4D.B2S.OriginalSupportedAscentField.agreement
+SUPPLIER_PASS B2SSweptClearanceTarget Poincare4D.B2S.originalSweep
+SUPPLIER_PASS B2SSweptClearanceTarget Poincare4D.B2S.OriginalSweptRoom.sweep_in
+SUPPLIER_PASS B2SSweptClearance Poincare4D.B2S.originalSweep_compact
+SUPPLIER_PASS B2SSweptCalibration Poincare4D.B2S.mem_originalSweep_iff
+SUPPLIER_PASS NativeCancelDynamicsTools Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_of_agree
+SUPPLIER_PASS NativeCancelDynamicsTools Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_neg_of_agree
+SUPPLIER_PASS NativeAvoidingTransit Poincare4D.NativeAvoidingTransit.chosen_times_of_finite_avoidance
+SUPPLIER_PASS NativeRelativeCancelTransit Poincare4D.NativeRelativeCancelTransit.calibrated_eq_of_times
+SUPPLIER_PASS NativeCancelTimeCalculus Poincare4D.NativeCancelTimeCalculus.Transit.τ₀
+SUPPLIER_PASS NativeCancelTimeCalculus Poincare4D.NativeCancelTimeCalculus.Transit.τ₁
+SUPPLIER_PASS B2SData Poincare4D.B2S.MorseState.fixed
+B2S_ORIGINAL_MODIFIED_FLOW_CALIBRATION_PASS owned=19 closure=64528 axioms=[Quot.sound, Classical.choice, propext]

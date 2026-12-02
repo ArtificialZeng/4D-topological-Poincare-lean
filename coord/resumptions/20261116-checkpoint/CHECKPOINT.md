@@ -4,7 +4,15 @@ The human, after the lead's schedule (centre about 4.5–5.5 months), wrote: "�
 The lead stopped dispatching at about 02:50Z, waited for the eight running Codex sessions, accepted each report, integrated round 15,
 and wrote this file. **Nothing is running** (no `codex exec`, no `dsh_bounded_worker`). The original theorem
 `poincare_4d_topological` is INCOMPLETE; nothing conditional below may be reported as the original theorem.
-Nothing was pushed (the last push is the checkpoint of 2026-11-14; push only if the human asks).
+**Pushed 2026-11-16 on the human's instruction ("推送")** to the private repository
+`git@github.com:ArtificialZeng/4D-topological-Poincare-lean.git`, without force; remote `main` (`2707bd748`) untouched; all 15 refs
+verified with `git ls-remote`. (This paragraph was committed after the push: the remote holds `integration bd8870c1de`.)
+- Identical to the local heads, as `checkpoint-history/20261116T035237Z/branches/<branch>`: `agent/claude`, `agent/claude-q`,
+  `agent/codex`, `agent/codex-2`, `agent/codex-4`, `agent/deepseek`, `-2`, `-3`, `-4`, `-5`, `-6`.
+- Snapshots (head tree minus the two `FROZEN_TYPES.txt` dumps over GitHub's 100 MB limit; parent = the snapshot pushed at checkpoint
+  20261113T175842Z), as `checkpoint-history/20261116T035237Z/snapshots/<branch>`: `integration` → `cec10bbbef`
+  (= `claude/latest-checkpoint-20261116`), `agent/codex-3` → `a482b61681`, `agent/codex-desk` → `6f0b53624a`. Kept locally under
+  `refs/checkpoint-snapshots/20261116T035237Z/<branch>`; local history unchanged.
 
 ## 1. Restart in five steps
 1. Wait for the human's explicit instruction to resume. Authority: `integration/coord/LEADERSHIP.json`, `CLAUDE.md` of the lead worktree.

@@ -1,0 +1,238 @@
+import GPLOriginalInwardTorusStrip
+
+noncomputable section
+set_option autoImplicit false
+
+namespace Poincare4D.Thm51Rows34
+open Set Metric Topology
+open R2 PlacementContractR3
+open FiniteBranchingPlumbingTower (LevelTree PortIndex Vertex)
+open GlobalSelfPlumbing (normalRadius portRadius)
+open ThreeStageMeridian (faceRadius)
+open CassonDesignRealization.ArbitraryTree (Index nodeBlock isClosedEmbedding_nodeBlock)
+open CassonDesignRealization.ArbitraryTree.InfiniteCorrected (BlockSum Edge Generated
+  blockPoint evaluation evaluation_eq_iff_generated)
+
+private theorem resident_image {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    {f : A → B} (hf : IsEmbedding f) {x : A} {V : Set A} (hV : IsOpen V) (hx : x ∈ V)
+    (h : f x ∈ interior (range f)) : f x ∈ interior (f '' V) := by
+  obtain ⟨U,hU,hUV⟩ := hf.isInducing.isOpen_iff.mp hV
+  refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
+    ((hU.mem_nhds (show x ∈ f ⁻¹' U from hUV.symm ▸ hx)).inter
+      (isOpen_interior.mem_nhds h)) ?_)
+  rintro y ⟨hyU,hy⟩
+  obtain ⟨p,rfl⟩ := interior_subset hy
+  exact ⟨p,hUV ▸ (show p ∈ f ⁻¹' U from hyU),rfl⟩
+
+private theorem resident_mono {A B : Type*} [TopologicalSpace B] {f : A → B}
+    {x : B} (C : Set B) (hC : IsClosed C) (hx : x ∉ C) (hcover : Cᶜ ⊆ range f) :
+    x ∈ interior (range f) :=
+  mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (hC.isOpen_compl.mem_nhds hx) hcover)
+
+private theorem generated_isolated {A : Type*} {r : A → A → Prop} {x y p : A}
+    (h : Relation.EqvGen r x y)
+    (h₁ : ∀ v, ¬r p v) (h₂ : ∀ v, ¬r v p) : x = p ↔ y = p := by
+  induction h with
+  | rel x y h => exact iff_of_false (fun e => h₁ y (e ▸ h)) (fun e => h₂ x (e ▸ h))
+  | refl => rfl
+  | symm _ _ _ ih => exact ih.symm
+  | trans _ _ _ _ _ ih ij => exact ih.trans ij
+
+private theorem nodeBlock_index_of_no_seam {Q : LevelTree} {v : Vertex Q 1}
+    (p : Block (Q.sign 1 v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign 1 v)))
+    (hout : ∀ (count : Fin (Q.kinkCount 1 v) → ℕ) (j : Fin (Q.kinkCount 1 v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 v) count j))
+    {e : ℕ} (w : Vertex Q e) (q : Block (Q.sign e w))
+    (he : nodeBlock Q 1 v p = nodeBlock Q e w q) :
+    (⟨e,w⟩ : Index Q) = ⟨1,v⟩ := by
+  let m := blockPoint Q 1 v p
+  have hs : ∀ t, ¬ Edge Q m t := by
+    suffices h : ∀ t t', Edge Q t t' → t ≠ m by
+      intro t h'; exact h _ _ h' rfl
+    rintro _ _ ⟨d,w',b⟩ h
+    have hidx := congrArg (fun x : BlockSum Q => x.1) h
+    have hd : d = 1 := congrArg Sigma.fst hidx
+    subst d
+    have hv : (Q.children 1 w').1 = v := eq_of_heq (Sigma.mk.inj hidx).2
+    subst v
+    have hp := eq_of_heq (Sigma.mk.inj h).2
+    exact hout _ _ ⟨b,hp⟩
+  have ht : ∀ t, ¬ Edge Q t m := by
+    suffices h : ∀ t t', Edge Q t t' → t' ≠ m by
+      intro t h'; exact h _ _ h' rfl
+    rintro _ _ ⟨d,w',b⟩ h
+    have hidx := congrArg (fun x : BlockSum Q => x.1) h
+    have hd : d + 1 = 1 := congrArg Sigma.fst hidx
+    have hd0 : d = 0 := by omega
+    subst d
+    have hv : w' = v := eq_of_heq (Sigma.mk.inj hidx).2
+    subst v
+    have hp := eq_of_heq (Sigma.mk.inj h).2
+    exact hin ⟨b,hp⟩
+  have hg := (evaluation_eq_iff_generated Q m (blockPoint Q e w q)).mp (Subtype.ext he)
+  exact congrArg Sigma.fst ((generated_isolated hg hs ht).mp rfl)
+
+private theorem block_resident {Q : LevelTree} {v : Vertex Q 1} (p : Block (Q.sign 1 v))
+    (hin : p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign 1 v)))
+    (hout : ∀ (count : Fin (Q.kinkCount 1 v) → ℕ) (j : Fin (Q.kinkCount 1 v)),
+      p ∉ range (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 v) count j)) :
+    blockIn Q 2 1 one_le_two v p ∈ interior (range (blockIn Q 2 1 one_le_two v)) := by
+  let C : Set (Handle Q) := ⋃ e : Fin 3, ⋃ w : Vertex Q e.val,
+    ⋃ _ : (⟨e.val,w⟩ : Index Q) ≠ ⟨1,v⟩, range (nodeBlock Q e.val w)
+  refine resident_mono (Subtype.val ⁻¹' C) ((isClosed_iUnion_of_finite fun e =>
+    isClosed_iUnion_of_finite fun w => isClosed_iUnion_of_finite fun _ =>
+      (isClosedEmbedding_nodeBlock Q e.val w).isClosed_range).preimage continuous_subtype_val) ?_ ?_
+  · intro h
+    change nodeBlock Q 1 v p ∈ C at h
+    obtain ⟨d,hd⟩ := mem_iUnion.mp h
+    obtain ⟨w,hw⟩ := mem_iUnion.mp hd
+    obtain ⟨hn,q,hq⟩ := mem_iUnion.mp hw
+    exact hn (nodeBlock_index_of_no_seam p hin hout w q hq.symm)
+  · rintro ⟨x,hx⟩ hxC
+    obtain ⟨d,hd⟩ := mem_iUnion.mp hx
+    obtain ⟨w,q,hq⟩ := mem_iUnion.mp hd
+    by_cases hidx : (⟨d.val,w⟩ : Index Q) = ⟨1,v⟩
+    · have hd := congrArg (fun i : Index Q => i.1) hidx
+      have hv := eq_of_heq (Sigma.mk.inj hidx).2
+      rcases d with ⟨d,hd'⟩
+      change d = 1 at hd
+      subst d
+      subst w
+      exact ⟨q,Subtype.ext hq⟩
+    · exact (hxC (mem_iUnion.mpr ⟨d, mem_iUnion.mpr ⟨w, mem_iUnion.mpr ⟨hidx,q,hq⟩⟩⟩)).elim
+
+private theorem patch_resident {n : ℕ} (s : Fin n → Bool) (k : Fin n)
+    (p : GlobalSelfPlumbing.LocalPatch (s k))
+    (hoff : FiniteKinkPlumbing.localInclusion s k p ∉ range (FiniteKinkPlumbing.outsideInclusion s)) :
+    FiniteKinkPlumbing.localInclusion s k p ∈ interior (range (FiniteKinkPlumbing.localInclusion s k)) := by
+  let C := range (FiniteKinkPlumbing.outsideInclusion s) ∪
+    ⋃ j : Fin n, ⋃ _ : j ≠ k, range (FiniteKinkPlumbing.localInclusion s j)
+  have hC : IsClosed C := (FiniteKinkPlumbing.isClosedEmbedding_outsideInclusion s).isClosed_range.union
+    (isClosed_iUnion_of_finite fun j => isClosed_iUnion_of_finite fun _ =>
+      (FiniteKinkPlumbing.isClosedEmbedding_localInclusion s j).isClosed_range)
+  refine resident_mono C hC ?_ ?_
+  · rintro (h | h)
+    · exact hoff h
+    · obtain ⟨j,hj⟩ := mem_iUnion.mp h
+      obtain ⟨hn,q,hq⟩ := mem_iUnion.mp hj
+      exact hn (congrArg Sigma.fst ((FiniteKinkPlumbing.isClosedEmbedding_localsInclusion s).injective hq))
+  · intro x hx
+    induction x using Quot.ind with
+    | mk x =>
+      rcases x with ⟨j,p⟩ | p
+      · by_cases hj : j = k
+        · subst j
+          exact ⟨p,rfl⟩
+        · exact (hx (Or.inr (mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨hj,p,rfl⟩⟩))).elim
+      · exact (hx (Or.inl ⟨p,rfl⟩)).elim
+
+def row3FaceBand (negative : Bool) : Set (GlobalSelfPlumbing.LocalPatch negative) :=
+  let f := KinkyPlumbing.closedRealization negative (by norm_num : normalRadius ≤ portRadius)
+  {p | 0 < ‖(f p).1‖ ∧ normalRadius < ‖(f p).2‖ ∧ ‖(f p).2‖ < portRadius}
+
+private theorem faceBand_open (negative : Bool) : IsOpen (row3FaceBand negative) := by
+  let e := KinkyPlumbing.closedPlumbingHomeomorph negative (by norm_num : normalRadius ≤ portRadius)
+  have h : Continuous (KinkyPlumbing.closedRealization negative
+      (by norm_num : normalRadius ≤ portRadius)) := continuous_subtype_val.comp e.continuous
+  exact (isOpen_lt continuous_const (continuous_fst.comp h).norm).inter
+    ((isOpen_lt continuous_const (continuous_snd.comp h).norm).inter
+      (isOpen_lt (continuous_snd.comp h).norm continuous_const))
+
+private theorem rim_in_faceBand (negative : Bool) (u w : S1) :
+    torusPatch negative (u,w) ∈ row3FaceBand negative := by
+  change 0 < ‖(KinkyPlumbing.closedRealization negative _ _).1‖ ∧ _
+  unfold row3FaceBand
+  simp only [mem_setOf_eq, torusPatch_realization]
+  change 0 < ‖normalRadius • (u : ℂ)‖ ∧
+    normalRadius < ‖faceRadius • (w : ℂ)‖ ∧ ‖faceRadius • (w : ℂ)‖ < portRadius
+  rw [norm_smul, norm_smul, mem_sphere_zero_iff_norm.mp u.property,
+    mem_sphere_zero_iff_norm.mp w.property, mul_one, mul_one]
+  norm_num [normalRadius, portRadius, faceRadius, BoundaryPeriodicLocal.gap]
+
+private theorem faceBand_in_strip (Q : LevelTree) (a : PortIndex Q 1)
+    (p : GlobalSelfPlumbing.LocalPatch (Q.sign 1 a.1 a.2))
+    (hp : p ∈ row3FaceBand (Q.sign 1 a.1 a.2)) :
+    blockIn Q 2 1 one_le_two a.1 (FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2 p) ∈
+      range (Subtype.val ∘ row3InwardStripMap Q a) := by
+  let e := KinkyPlumbing.closedPlumbingHomeomorph (Q.sign 1 a.1 a.2)
+    (by norm_num : normalRadius ≤ portRadius)
+  let v := (e p).val
+  change 0 < ‖v.1‖ ∧ normalRadius < ‖v.2‖ ∧ ‖v.2‖ < portRadius at hp
+  have h₁ : ‖v.1‖ ≤ normalRadius := by
+    rcases (e p).property with h | h
+    · exact (not_le_of_gt hp.2.1 h.2).elim
+    · exact h.1
+  let z : row3InwardStrip := ⟨(normalRadius⁻¹ • v.1,faceRadius⁻¹ • v.2), by
+    refine ⟨?_,?_,?_,?_⟩
+    · change ‖normalRadius⁻¹ • v.1‖ ≤ 1
+      rw [norm_smul]
+      norm_num [normalRadius] at *
+      linarith
+    · change ‖faceRadius⁻¹ • v.2‖ ≤ 4/3
+      rw [norm_smul]
+      norm_num [faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius] at *
+      linarith [hp.2.2]
+    · exact smul_ne_zero (by norm_num [normalRadius]) (norm_ne_zero_iff.mp hp.1.ne')
+    · exact smul_ne_zero (by norm_num [faceRadius, BoundaryPeriodicLocal.gap, normalRadius,
+        portRadius]) (norm_ne_zero_iff.mp ((by norm_num [normalRadius] : 0 < normalRadius).trans hp.2.1).ne')⟩
+  refine ⟨z,?_⟩
+  change blockIn Q 2 1 one_le_two a.1 (FiniteKinkPlumbing.localInclusion _ _ _) = _
+  apply congrArg (fun y => blockIn Q 2 1 one_le_two a.1 (FiniteKinkPlumbing.localInclusion _ a.2 y))
+  apply e.injective
+  change e (e.symm ⟨(normalRadius • z.val.1,faceRadius • z.val.2),_⟩) = e p
+  rw [Homeomorph.apply_symm_apply]
+  apply Subtype.ext
+  change (normalRadius • (normalRadius⁻¹ • v.1),faceRadius • (faceRadius⁻¹ • v.2)) = v
+  rw [smul_smul, smul_smul, mul_inv_cancel₀ (by norm_num [normalRadius] : normalRadius ≠ 0),
+    mul_inv_cancel₀ (by norm_num [faceRadius, BoundaryPeriodicLocal.gap, normalRadius, portRadius] :
+      faceRadius ≠ 0), one_smul, one_smul]
+
+/-- A marked face point missed by the actual incoming and outgoing seams has
+a neighborhood in the finite complement read entirely by the inward strip. -/
+theorem row3Rim_resident_of_misses_seams {Q : LevelTree} (a : PortIndex Q 1) (u w : S1)
+    (hoff : FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2
+      (torusPatch (Q.sign 1 a.1 a.2) (u,w)) ∉ range (FiniteKinkPlumbing.outsideInclusion (Q.sign 1 a.1)))
+    (hout : ∀ count j, FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2
+      (torusPatch (Q.sign 1 a.1 a.2) (u,w)) ∉
+      range (CoreFramedTubeBridge.explicitAttachMap (Q.sign 1 a.1) count j)) :
+    row3InwardStripMap Q a (row3StripTorusPoint u w) ∈ interior (range (row3InwardStripMap Q a)) := by
+  let l := FiniteKinkPlumbing.localInclusion (Q.sign 1 a.1) a.2
+  let p := torusPatch (Q.sign 1 a.1 a.2) (u,w)
+  let b := blockIn Q 2 1 one_le_two a.1
+  have hin : l p ∉ range (FiniteCorrectedOuterMark.correctedMark (Q.sign 1 a.1)) := by
+    rw [FiniteCorrectedOuterMark.range_correctedMark]
+    rintro ⟨x,hx⟩
+    exact hoff ⟨_,hx⟩
+  have hl := resident_image (FiniteKinkPlumbing.isClosedEmbedding_localInclusion _ a.2).isEmbedding
+    (faceBand_open _) (rim_in_faceBand _ u w) (patch_resident _ a.2 p hoff)
+  have hb : IsEmbedding b := IsEmbedding.of_comp b.continuous continuous_subtype_val
+    (isClosedEmbedding_nodeBlock Q 1 a.1).isEmbedding
+  have hopen := resident_image hb isOpen_interior hl (block_resident (l p) hin hout)
+  have hsub : b '' interior (l '' row3FaceBand (Q.sign 1 a.1 a.2)) ⊆
+      range (Subtype.val ∘ row3InwardStripMap Q a) := by
+    rintro _ ⟨q,hq,rfl⟩
+    obtain ⟨r,hr,rfl⟩ := interior_subset hq
+    exact faceBand_in_strip Q a r hr
+  let U := interior (b '' interior (l '' row3FaceBand (Q.sign 1 a.1 a.2)))
+  have hU : IsOpen (Subtype.val ⁻¹' U : Set (Complement Q)) :=
+    isOpen_interior.preimage continuous_subtype_val
+  have hmem : row3InwardStripMap Q a (row3StripTorusPoint u w) ∈ (Subtype.val ⁻¹' U : Set (Complement Q)) := by
+    change (row3InwardStripMap Q a (row3StripTorusPoint u w)).val ∈ U
+    suffices hh : (row3InwardStripMap Q a (row3StripTorusPoint u w)).val = b (l p) by
+      rwa [hh]
+    change blockIn Q 2 1 one_le_two a.1 (l _) = _
+    apply congrArg (fun y => b (l y))
+    let e := KinkyPlumbing.closedPlumbingHomeomorph (Q.sign 1 a.1 a.2)
+      (by norm_num : normalRadius ≤ portRadius)
+    apply e.injective
+    change e (e.symm _) = e p
+    rw [Homeomorph.apply_symm_apply]
+    apply Subtype.ext
+    exact (torusPatch_realization _ (u,w)).symm
+  exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (hU.mem_nhds hmem) (by
+    rintro x hx
+    obtain ⟨z,hz⟩ := hsub (interior_subset hx)
+    exact ⟨z,Subtype.ext hz⟩))
+
+end Poincare4D.Thm51Rows34

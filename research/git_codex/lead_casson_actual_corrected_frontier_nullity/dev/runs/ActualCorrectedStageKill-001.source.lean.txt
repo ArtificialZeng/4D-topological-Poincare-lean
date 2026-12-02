@@ -1,0 +1,86 @@
+import ActualCorrectedFrontierNullity
+import ActualCorrectedStageAdjunction
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+
+namespace Poincare4D.ActualCorrectedFrontier
+open Set Topology ContinuousMap
+open DifferentialGeometry.Topology
+open FiniteBranchingPlumbingTower (LevelTree Vertex rootVertex)
+open PlacementContractR3 (Stage stageMap blockIn)
+open FiniteKinkMarkedAttachment (parentInclusion childInclusion)
+open AdjunctionGroupGeneration
+open CoreCassonTarget (NoTerminalVertices)
+open ActualStableStage (definingData)
+
+variable (T : LevelTree)
+
+theorem stagePathConnected (d : ℕ) : PathConnectedSpace (Stage T d) := by
+  induction d with
+  | zero => exact (rootStageHomeomorph T).pathConnectedSpace
+  | succ d ih =>
+    letI := ih
+    exact (successorHomeomorph T d).pathConnectedSpace
+
+theorem stageMap_zero_nullhomotopic : (stageMap T (Nat.le_succ 0)).Nullhomotopic := by
+  let e := rootStageHomeomorph T
+  let F := stageMap T (Nat.le_succ 0)
+  have h := (frontierBlock_nullhomotopic T 0 (rootVertex T)).comp_left
+    (e.symm : C(Stage T 0,FiniteKinkPlumbing.Space (T.sign 0 (rootVertex T))))
+  have he : (F.comp (blockIn T 0 0 le_rfl (rootVertex T))).comp
+      (e.symm : C(Stage T 0,FiniteKinkPlumbing.Space (T.sign 0 (rootVertex T)))) = F :=
+    ContinuousMap.ext fun x => congrArg F (e.apply_symm_apply x)
+  rwa [he] at h
+
+/-- The literal corrected whole-stage inclusion kills every based loop class. -/
+theorem stageMap_killsPi1 (d : ℕ) : KillsPi1 (stageMap T (Nat.le_succ d)) := by
+  induction d with
+  | zero => exact killsPi1_of_nullhomotopic (stageMap_zero_nullhomotopic T)
+  | succ d ih =>
+    letI := stagePathConnected T d
+    let e := successorHomeomorph T d
+    let g := stageMap T (Nat.le_succ (d+1))
+    let F := g.comp (e : C(SuccessorAdjunction T d,Stage T (d+1)))
+    have hP : KillsPi1 (F.comp (parentInclusion (T.sign (d+1)) (reparamAttach T d))) := by
+      have he : F.comp (parentInclusion (T.sign (d+1)) (reparamAttach T d)) =
+          g.comp (stageMap T (Nat.le_succ d)) :=
+        ContinuousMap.ext fun x => congrArg g (successorHomeomorph_parent T d x)
+      rw [he]
+      exact ih.postcomp g
+    have hC (w : Vertex T (d+1)) :
+        KillsPi1 (F.comp (childInclusion (T.sign (d+1)) (reparamAttach T d) w)) := by
+      have he : F.comp (childInclusion (T.sign (d+1)) (reparamAttach T d) w) =
+          g.comp (blockIn T (d+1) (d+1) le_rfl w) :=
+        ContinuousMap.ext fun p => congrArg g (successorHomeomorph_child T d w p)
+      rw [he]
+      exact frontierBlock_killsPi1 T (d+1) w
+    exact killsPi1_of_precomp_homeomorph e g
+      (killsPi1_finiteMarkedAttachment (T.sign (d+1)) (reparamAttach T d) F hP hC)
+
+theorem mappedLoop_nullhomotopic (d : ℕ) (x : Stage T d) (p : Path x x) :
+    (p.map (stageMap T (Nat.le_succ d)).continuous).Homotopic
+      (Path.refl (stageMap T (Nat.le_succ d) x)) :=
+  loop_null_of_killsPi1 (stageMap_killsPi1 T d) p
+
+/-- The same whole-stage loop calculation in the original finite exteriors. -/
+theorem finiteModel_step_killsPi1 (hT : NoTerminalVertices T) (d : ℕ) :
+    KillsPi1
+      (((definingData T hT).finiteModel (d+1)).toContinuousMap.comp
+        ((stageMap T (Nat.le_succ d)).comp
+          ((definingData T hT).finiteModel d).symm.toContinuousMap)) :=
+  ((stageMap_killsPi1 T d).precomp ((definingData T hT).finiteModel d).symm.toContinuousMap)
+    .postcomp ((definingData T hT).finiteModel (d+1)).toContinuousMap
+
+theorem finiteModel_step_val (hT : NoTerminalVertices T) (d : ℕ)
+    (x : {x : PlacementContractR3.FullHandle T |
+      x ∉ ⋃ v, interior ((definingData T hT).region d v)}) :
+    ((definingData T hT).finiteModel (d+1)
+      (stageMap T (Nat.le_succ d) (((definingData T hT).finiteModel d).symm x))).val = x.val :=
+  ((ActualStableStage.finiteModel_val hT (d+1) _).trans
+    (ActualStableStage.finiteModel_val hT d _).symm).trans
+      (congrArg Subtype.val (((definingData T hT).finiteModel d).apply_symm_apply x))
+
+end Poincare4D.ActualCorrectedFrontier

@@ -1,0 +1,98 @@
+Complex.ofRealCLM : ℝ →L[ℝ] ℂ
+Complex.reCLM : ℂ →L[ℝ] ℝ
+Complex.imCLM : ℂ →L[ℝ] ℝ
+Complex.re_add_im (z : ℂ) : ↑z.re + ↑z.im * Complex.I = z
+Complex.real_smul {x : ℝ} {z : ℂ} : x • z = ↑x * z
+Complex.smul_re.{u_1} {R : Type u_1} [SMul R ℝ] (r : R) (z : ℂ) : (r • z).re = r • z.re
+Complex.smul_im.{u_1} {R : Type u_1} [SMul R ℝ] (r : R) (z : ℂ) : (r • z).im = r • z.im
+Complex.star_def : star = ⇑(starRingEnd ℂ)
+Complex.contDiff_exp.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ] {n : ℕ∞ω} :
+  ContDiff 𝕜 n Complex.exp
+Circle.coe_exp (t : ℝ) : ↑(Circle.exp t) = Complex.exp (↑t * Complex.I)
+Circle.exp_surjective : Function.Surjective ⇑Circle.exp
+ContinuousLinearMap.apply.{u_1, u_6, u_11} (𝕜 : Type u_1) {E' : Type u_6} (Fₗ' : Type u_11) [NontriviallyNormedField 𝕜]
+  [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup Fₗ'] [Module 𝕜 Fₗ'] [TopologicalSpace Fₗ']
+  [IsNormableSpace 𝕜 Fₗ'] [IsNormableSpace 𝕜 E'] [IsTopologicalAddGroup Fₗ'] : E' →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜] Fₗ'
+ContinuousLinearMap.contDiff.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} (f : E →L[𝕜] F) :
+  ContDiff 𝕜 n ⇑f
+ContDiff.clm_apply.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {n : ℕ∞ω} {f : E → F →L[𝕜] G} {g : E → F} (hf : ContDiff 𝕜 n f)
+  (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => (f x) (g x)
+ContDiff.fderiv_right.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {m n : ℕ∞ω}
+  (hf : ContDiff 𝕜 n f) (hmn : m + 1 ≤ n) : ContDiff 𝕜 m (fderiv 𝕜 f)
+ContDiff.continuous_fderiv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f)
+  (hn : n ≠ 0) : Continuous (fderiv 𝕜 f)
+ContDiff.of_le.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {m n : ℕ∞ω} (h : ContDiff 𝕜 n f)
+  (hmn : m ≤ n) : ContDiff 𝕜 m f
+HasFDerivAt.mul.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {𝔸' : Type u_5} [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸'] {c d : E → 𝔸'} {c' d' : E →L[𝕜] 𝔸'}
+  (hc : HasFDerivAt c c' x) (hd : HasFDerivAt d d' x) : HasFDerivAt (c * d) (c x • d' + d x • c') x
+HasFDerivAt.smul_const.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : E}
+  {𝕜' : Type u_4} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
+  {c : E → 𝕜'} {c' : E →L[𝕜] 𝕜'} (hc : HasFDerivAt c c' x) (f : F) : HasFDerivAt (fun y => c y • f) (c'.smulRight f) x
+HasFDerivAt.sub_const.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F} {x : E}
+  (c : F) : HasFDerivAt f f' x → HasFDerivAt (fun x => f x - c) f' x
+HasFDerivAt.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {g : F → G} {g' : F →L[𝕜] G} (hg : HasFDerivAt g g' (f x))
+  (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g' ∘SL f') x
+fderiv_comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} (x : E) {g : F → G} (hg : DifferentiableAt 𝕜 g (f x)) (hf : DifferentiableAt 𝕜 f x) :
+  fderiv 𝕜 (g ∘ f) x = fderiv 𝕜 g (f x) ∘SL fderiv 𝕜 f x
+hasFDerivAt_fst.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p : E × F} :
+  HasFDerivAt Prod.fst (ContinuousLinearMap.fst 𝕜 E F) p
+LinearMap.det_eq_zero_iff_ker_ne_bot.{u_1, u_2} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  [IsDomain R] [Module.Free R M] [Module.Finite R M] {f : M →ₗ[R] M} : LinearMap.det f = 0 ↔ f.ker ≠ ⊥
+LinearMap.ker_eq_bot'.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ ∀ (m : M), f m = 0 → m = 0
+MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Set E} {f : E → E} {f' : E → E →L[ℝ] E} [MeasurableSpace E]
+  [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x)
+  (h'f' : ∀ x ∈ s, (f' x).det = 0) : μ (f '' s) = 0
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+ContinuousLinearMap.sub_apply.{u_1, u_2, u_3} {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (Type u_3)}
+  {inst✝ : FunLike F α β} {inst✝¹ : Sub β} {inst✝² : Sub F} [self : IsSubApply F α β] (f g : F) (x : α) :
+  (f - g) x = f x - g x
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+IsCompact.exists_isLeast.{u_2} {α : Type u_2} [LinearOrder α] [TopologicalSpace α] [ClosedIicTopology α] {s : Set α}
+  (hs : IsCompact s) (ne_s : s.Nonempty) : ∃ x, IsLeast s x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/APIs.lean:36:7: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_sphere_zero_iff_norm`
+Metric.mem_thickening_iff.{u} {δ : ℝ} {X : Type u} [PseudoMetricSpace X] {E : Set X} {x : X} :
+  x ∈ thickening δ E ↔ ∃ z ∈ E, dist x z < δ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h2_disk_boundary_rank/dev/probe/APIs.lean:38:7: error(lean.unknownIdentifier): Unknown identifier `mem_thickening_iff_exists_dist_lt`
+IsCompact.exists_thickening_subset_open.{u} {α : Type u} [PseudoEMetricSpace α] {s t : Set α} (hs : IsCompact s)
+  (ht : IsOpen t) (hst : s ⊆ t) : ∃ δ, 0 < δ ∧ thickening δ s ⊆ t
+isCompact_sphere.{u_2} {α : Type u_2} [PseudoMetricSpace α] [ProperSpace α] (x : α) (r : ℝ) : IsCompact (sphere x r)
+map_smul.{u_8, u_9, u_10, u_11} {F : Type u_8} {M : Type u_9} {X : Type u_10} {Y : Type u_11} [SMul M X] [SMul M Y]
+  [FunLike F X Y] [MulActionHomClass F M X Y] (f : F) (c : M) (x : X) : f (c • x) = c • f x
+smul_eq_zero.{u_1, u_3} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] {r : R} {m : M}
+  [Module.IsTorsionFree R M] [IsCancelMulZero R] : r • m = 0 ↔ r = 0 ∨ m = 0
+eq_neg_of_add_eq_zero_left.{u_1} {G : Type u_1} [SubtractionMonoid G] {a b : G} (h : a + b = 0) : a = -b
+eq_neg_of_add_eq_zero_right.{u_1} {α : Type u_1} [SubtractionMonoid α] {a b : α} (h : a + b = 0) : b = -a
+eq_sub_of_add_eq'.{u_3} {G : Type u_3} [AddCommGroup G] {a b c : G} (h : c + a = b) : a = b - c
+eq_sub_of_add_eq.{u_3} {G : Type u_3} [AddGroup G] {a b c : G} (h : a + c = b) : a = b - c
+ContinuousLinearMap.isOpen_injective.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type w} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace 𝕜]
+  [FiniteDimensional 𝕜 E] : IsOpen {L | Function.Injective ⇑L}
+isOpen_iff_eventually.{u} {X : Type u} [TopologicalSpace X] {s : Set X} :
+  IsOpen s ↔ ∀ x ∈ s, ∀ᶠ (y : X) in nhds x, y ∈ s
+eventually_norm_sub_lt.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] (x₀ : E) {ε : ℝ} (ε_pos : 0 < ε) :
+  ∀ᶠ (x : E) in nhds x₀, ‖x - x₀‖ < ε
+Metric.isOpen_iff.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} : IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, ball x ε ⊆ s
+
+exit=1 killed=None peak_rss_kb=4262144 secs=18 run=002-APIs

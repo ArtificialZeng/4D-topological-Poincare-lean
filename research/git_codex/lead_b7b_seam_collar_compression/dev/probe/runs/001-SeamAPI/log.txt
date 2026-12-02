@@ -1,0 +1,81 @@
+Poincare4D.FiniteKinkPorts.OuterTorus (n : ℕ) : Type
+@[reducible] def Poincare4D.FiniteKinkPorts.OuterTorus : ℕ → Type :=
+fun n => ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n)) × ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)
+@[reducible] def DifferentialGeometry.Topology.loopCircle : Type :=
+UnitAddCircle
+Quotient.mk_surjective.{u_1} {α : Sort u_1} {s : Setoid α} : Function.Surjective (Quotient.mk s)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:9:7: error(lean.unknownIdentifier): Unknown constant `AddCircle.coe_eq_coe`
+Topology.IsOpenEmbedding.continuousAt_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y}
+  {g : Y → Z} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : IsOpenEmbedding f) {x : X} :
+  ContinuousAt (g ∘ f) x ↔ ContinuousAt g (f x)
+Topology.IsOpenEmbedding.map_nhds_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) (x : X) : Filter.map f (𝓝 x) = 𝓝 (f x)
+Topology.IsOpenEmbedding.isInducing.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) : IsInducing f
+Topology.IsOpenEmbedding.isOpen_range.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [tX : TopologicalSpace X]
+  [tY : TopologicalSpace Y] {f : X → Y} (self : IsOpenEmbedding f) : IsOpen (range f)
+Topology.IsOpenEmbedding.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) : IsOpenMap f
+Topology.IsEmbedding.continuous_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) :
+  Continuous f ↔ Continuous (g ∘ f)
+Topology.IsEmbedding.isInducing.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsEmbedding f) : IsInducing f
+Topology.IsInducing.continuous_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace Y] [TopologicalSpace X] [TopologicalSpace Z] (hg : IsInducing g) : Continuous f ↔ Continuous (g ∘ f)
+Topology.IsInducing.continuousOn_image_iff.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] {f : α → β} {g : β → γ} {s : Set α}
+  (hf : IsInducing f) : ContinuousOn g (f '' s) ↔ ContinuousOn (g ∘ f) s
+continuous_iff_continuousAt.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} : Continuous f ↔ ∀ (x : X), ContinuousAt f x
+ContinuousAt.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Y} {x : X} {g : Y → Z} (hg : ContinuousAt g (f x)) (hf : ContinuousAt f x) :
+  ContinuousAt (g ∘ f) x
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : EqOn g f s) : ContinuousOn g s
+ContinuousWithinAt.mono_of_mem_nhdsWithin.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α]
+  [TopologicalSpace β] {f : α → β} {s t : Set α} {x : α} (h : ContinuousWithinAt f t x) (hs : t ∈ 𝓝[s] x) :
+  ContinuousWithinAt f s x
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Filter.EventuallyEq.continuousWithinAt_iff`
+IsOpen.continuousOn_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s : Set α} (hs : IsOpen s) : ContinuousOn f s ↔ ∀ ⦃a : α⦄, a ∈ s → ContinuousAt f a
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : EqOn g f s) : ContinuousOn g s
+ContinuousOn.comp.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α] [TopologicalSpace β]
+  [TopologicalSpace γ] {f : α → β} {s : Set α} {g : β → γ} {t : Set β} (hg : ContinuousOn g t) (hf : ContinuousOn f s)
+  (h : MapsTo f s t) : ContinuousOn (g ∘ f) s
+ContinuousOn.inv₀.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  {f : α → G₀} {s : Set α} [TopologicalSpace α] (hf : ContinuousOn f s) (h0 : ∀ x ∈ s, f x ≠ 0) : ContinuousOn f⁻¹ s
+Continuous.continuousOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s : Set α} (h : Continuous f) : ContinuousOn f s
+ContinuousOn.smul.{u_1, u_2, u_3} {M : Type u_1} {X : Type u_2} {Y : Type u_3} [TopologicalSpace M] [TopologicalSpace X]
+  [TopologicalSpace Y] [SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X} {s : Set Y} (hf : ContinuousOn f s)
+  (hg : ContinuousOn g s) : ContinuousOn (f • g) s
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+Continuous.subtype_val.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → Subtype p} (hf : Continuous f) : Continuous fun x => ↑(f x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:32:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofContinuousOpen`
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:34:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toEmbedding`
+Homeomorph.isEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  IsEmbedding ⇑h
+Topology.IsEmbedding.subtypeVal.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : IsEmbedding Subtype.val
+Topology.IsEmbedding.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) (hf : IsEmbedding f) :
+  IsEmbedding (g ∘ f)
+Function.invFunOn_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {f : α → β} {b : β} [Nonempty α]
+  (h : ∃ a ∈ s, f a = b) : f (Function.invFunOn f s b) = b
+Int.induction_on {motive : ℤ → Prop} (i : ℤ) (zero : motive 0) (succ : ∀ (i : ℕ), motive ↑i → motive (↑i + 1))
+  (pred : ∀ (i : ℕ), motive (-↑i) → motive (-↑i - 1)) : motive i
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:40:7: error(lean.unknownIdentifier): Unknown constant `Int.inductionOn`
+Complex.add_im (z w : ℂ) : (z + w).im = z.im + w.im
+Complex.ofReal_intCast (n : ℤ) : ↑↑n = ↑n
+Complex.ofReal_re (r : ℝ) : (↑r).re = r
+Complex.ofReal_im (r : ℝ) : (↑r).im = 0
+Complex.mul_re (z w : ℂ) : (z * w).re = z.re * w.re - z.im * w.im
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/lead_b7b_seam_collar_compression/dev/probe/SeamAPI.lean:46:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_smul`
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+
+exit=1 killed=None peak_rss_kb=4089696 secs=21 run=001-SeamAPI

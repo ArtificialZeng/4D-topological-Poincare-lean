@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:49:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:51:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:61:36: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  eU
+of type `↑A ≃ₜ ↑U`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalOpenUnion.lean:39:49: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+A B : Set X
+b : ↑(A ∩ B)
+hA : IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' A)
+hB : IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' B)
+inst✝² : PathConnectedSpace ↑A
+inst✝¹ : PathConnectedSpace ↑B
+inst✝ : PathConnectedSpace ↑(A ∩ B)
+hR : Function.Surjective ⇑(inclPi1 ⋯ b)
+U : Set ↑(A ∪ B) := Subtype.val ⁻¹' A
+V : Set ↑(A ∪ B) := Subtype.val ⁻¹' B
+x : ↑(A ∪ B) := ⟨↑b, ⋯⟩
+hx : x ∈ U ∩ V
+eU : ↑A ≃ₜ ↑U := B7Exterior.relativeHomeo ⋯
+eV : ↑B ≃ₜ ↑V := B7Exterior.relativeHomeo ⋯
+eW : ↑(A ∩ B) ≃ₜ ↑(U ∩ V) := B7Exterior.relativeHomeo ⋯
+this✝¹ : PathConnectedSpace ↑U := Homeomorph.pathConnectedSpace eU
+this✝ : PathConnectedSpace ↑V := Homeomorph.pathConnectedSpace eV
+this : PathConnectedSpace ↑(U ∩ V) := Homeomorph.pathConnectedSpace eW
+hcover : U ∪ V = univ
+P : basedGroupSquareIsPushoutStatement U V x hx := fundamentalGroup_isPushout U V hA hB hcover x hx
+f : ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) ⟶ ↧(FundamentalGroup (↑U) (leftBasepoint U x ⋯)) :=
+  fundamentalGroupInterToLeft U V x hx
+g : ↧(FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) ⟶ ↧(FundamentalGroup (↑V) (rightBasepoint V x ⋯)) :=
+  fundamentalGroupInterToRight U V x hx
+i : ↧(FundamentalGroup (↑U) (leftBasepoint U x ⋯)) ⟶ ↧(FundamentalGroup (↑(A ∪ B)) x) :=
+  fundamentalGroupLeftToAmbient U x ⋯
+j : ↧(FundamentalGroup (↑V) (rightBasepoint V x ⋯)) ⟶ ↧(FundamentalGroup (↑(A ∪ B)) x) :=
+  fundamentalGroupRightToAmbient V x ⋯
+⊢ Function.Surjective ⇑(inclPi1 ⋯ ((incl ⋯) b)) ∧
+    (inclPi1 ⋯ ((incl ⋯) b)).ker = Subgroup.normalClosure (⇑(inclPi1 ⋯ b) '' ↑(inclPi1 ⋯ b).ker)
+
+exit=1 killed=None peak_rss_kb=0 secs=71 run=012-B7PrincipalOpenUnion

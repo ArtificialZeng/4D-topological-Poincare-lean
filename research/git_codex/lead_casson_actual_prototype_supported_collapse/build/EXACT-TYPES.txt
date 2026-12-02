@@ -1,0 +1,85 @@
+Poincare4D.ActualDesignDatum.prototypeRake_norm {δ : ℝ} (hδ : 0 < δ) {p : PrototypeAmbient} (hp : 2 + δ / 2 ≤ ‖p.2‖) :
+  ‖(prototypeRake δ p).2‖ = 2 * ‖p.2‖ - 2 - δ
+Poincare4D.ActualDesignDatum.prototypeRake_eq_clamp {δ : ℝ} {p : PrototypeAmbient} (hp : ‖p.2‖ = 2 + δ / 2) :
+  prototypeRake δ p = toPair (prototypeClamp p)
+Poincare4D.ActualDesignDatum.prototypeRake_eq_self {δ : ℝ} (hδ : 0 < δ) {p : PrototypeAmbient} (hp : ‖p.2‖ = 2 + δ) :
+  prototypeRake δ p = p
+Poincare4D.ActualDesignDatum.prototypeCollapseTime_annulus {δ : ℝ} (hδ : 0 < δ) {p : PrototypeAmbient} (hp : 2 ≤ ‖p.2‖)
+  (hq : ‖p.2‖ ≤ 2 + δ / 2) : ↑(prototypeCollapseTime δ p) = 1 - (‖p.2‖ - 2) / (δ / 2)
+Poincare4D.ActualDesignDatum.signedPrototypePlacementContraction_strict (b : Bool) (t : ↑unitInterval)
+  (p : Parameters) : ‖↑((signedPrototypePlacementContraction b) (t, p)).2‖ < 2
+Poincare4D.ActualDesignDatum.exists_prototypeCollapseMargin (b : Bool) {U : Set Parameters} (hU : IsOpen U)
+  (hTube : range (signedTubeParam₀ b) ⊆ U) : Nonempty (PrototypeCollapseMargin b U)
+Poincare4D.ActualDesignDatum.PrototypeCollapseMargin.collapse_inner {b : Bool} {U : Set Parameters}
+  (M : PrototypeCollapseMargin b U) {x : Parameters} (hx : x ∈ M.closedImage) (hm : ‖(M.chartRead x).2‖ ≤ 2 + M.δ / 2) :
+  M.collapse x =
+    (signedPrototypePlacementContraction b) (prototypeCollapseTime M.δ (M.chartRead x), prototypeClamp (M.chartRead x))
+Poincare4D.ActualDesignDatum.PrototypeCollapseMargin.collapse_outer {b : Bool} {U : Set Parameters}
+  (M : PrototypeCollapseMargin b U) {x : Parameters} (hx : x ∈ M.closedImage) (hm : 2 + M.δ / 2 ≤ ‖(M.chartRead x).2‖) :
+  toPair (M.collapse x) = ↑(prototypeOpenChart b) (prototypeRake M.δ (M.chartRead x))
+Poincare4D.ActualDesignDatum.PrototypeCollapseMargin.collapse_core {b : Bool} {U : Set Parameters}
+  (M : PrototypeCollapseMargin b U) {x : Parameters} (hx : x ∈ M.closedImage) (h2 : ‖(M.chartRead x).2‖ ≤ 2) :
+  M.collapse x = zeroTubeParam 0
+Poincare4D.ActualDesignDatum.PrototypeCollapseMargin.collapse_eq_self_outer_wall {b : Bool} {U : Set Parameters}
+  (M : PrototypeCollapseMargin b U) {x : Parameters} (hx : x ∈ M.closedImage) (hw : ‖(M.chartRead x).2‖ = 2 + M.δ) :
+  M.collapse x = x
+Poincare4D.ActualDesignDatum.exists_supported_prototype_collapse (b : Bool) {U : Set Parameters} (hU : IsOpen U)
+  (hTube : range (signedTubeParam₀ b) ⊆ U) :
+  ∃ R K,
+    IsCompact K ∧
+      K ⊆ U ∩ {x | ‖↑x.2‖ < 2} ∧
+        range (signedTubeParam₀ b) ⊆ K ∧
+          EqOn (⇑R) (fun x => zeroTubeParam 0) (range (signedTubeParam₀ b)) ∧
+            EqOn (⇑R) id Kᶜ ∧ EqOn (⇑R) id Uᶜ ∧ ∀ (x : Parameters), R x ≠ x → ‖↑(R x).2‖ < 2
+Poincare4D.ActualFrontier.exists_supported_portChild_collapse (T : LevelTree) (n : ℕ) (v : Vertex T n)
+  (k : Fin (T.kinkCount n v)) {U : Set Parameters} (hU : IsOpen U) (hchild : portChildTube T n v k ⊆ U) :
+  ∃ R K,
+    IsCompact K ∧
+      K ⊆ U ∩ interior (range (selectedHostPlacement T n v k)) ∧
+        portChildTube T n v k ⊆ K ∧
+          EqOn (⇑R) (fun x => selectedHostPlacement T n v k (zeroTubeParam 0)) (portChildTube T n v k) ∧
+            EqOn (⇑R) id Kᶜ ∧ ∀ (x : Parameters), R x ≠ x → R x ∈ interior (range (stdPath T n v))
+Poincare4D.ActualFrontier.exists_supported_portChild_collapse_descends (T : LevelTree) (n : ℕ) (v : Vertex T n)
+  (k : Fin (T.kinkCount n v)) {U : Set Parameters} (hU : IsOpen U) (hchild : portChildTube T n v k ⊆ U) :
+  ∃ R F K,
+    IsCompact K ∧
+      K ⊆ U ∧
+        portChildTube T n v k ⊆ K ∧
+          EqOn (⇑R) id Kᶜ ∧
+            EqOn (⇑R) id (otherPortStageTubes T n v k) ∧
+              EqOn (⇑R) (fun x => selectedHostPlacement T n v k (zeroTubeParam 0)) (portChildTube T n v k) ∧
+                (∀ (x : Parameters), R x ≠ x → R x ∈ interior (range (stdPath T n v))) ∧
+                  (∀ (x : Parameters), F (portCollapseQuot T x) = portCollapseQuot T (R x)) ∧
+                    EqOn (⇑F) (fun x => portCollapseQuot T (selectedHostPlacement T n v k (zeroTubeParam 0)))
+                        (portCollapseQuot T '' portChildTube T n v k) ∧
+                      EqOn (⇑F) id (portCollapseQuot T '' K)ᶜ ∧
+                        EqOn (⇑F) id (portCollapseQuot T '' (standardEnds T \ portChildTube T n v k))
+EXACT_TYPE_PASS Poincare4D.ActualDesignDatum.signedPrototypePlacementContraction
+EXACT_TYPE_PASS Poincare4D.ActualDesignDatum.exists_supported_prototype_collapse
+EXACT_TYPE_PASS Poincare4D.ActualFrontier.exists_supported_portChild_collapse
+EXACT_TYPE_PASS Poincare4D.ActualFrontier.exists_supported_portChild_collapse_descends
+PROOF_DEPENDENCIES_PASS Poincare4D.ActualDesignDatum.exists_prototypeCollapseMargin count=3
+PROOF_DEPENDENCIES_PASS Poincare4D.ActualDesignDatum.exists_supported_prototype_collapse count=3
+PROOF_DEPENDENCIES_PASS Poincare4D.ActualFrontier.exists_supported_portChild_collapse count=3
+PROOF_DEPENDENCIES_PASS Poincare4D.ActualFrontier.exists_supported_portChild_collapse_descends count=4
+OWNED_MODULE ActualPrototypeRadialClamp declarations=18
+OWNED_MODULE ActualPrototypeCollapseMargin declarations=40
+OWNED_MODULE ActualPrototypeSupportedCollapse declarations=22
+OWNED_MODULE ActualPortChildCollapse declarations=3
+OWNED_MODULE ActualPortChildCollapseDescent declarations=6
+SUPPLIER_PASS ActualBranchNeighborhoodContraction Poincare4D.ActualDesignDatum.signedPrototypePlacementContraction
+SUPPLIER_PASS ActualWhiteheadPrototypeExterior Poincare4D.ActualDesignDatum.prototypeOpenChart
+SUPPLIER_PASS ActualWhiteheadPrototypeExterior Poincare4D.ActualDesignDatum.prototypeOpenChart_read
+SUPPLIER_PASS ActualWhiteheadExteriorCoverDomain Poincare4D.ActualDesignDatum.continuous_toPair_parameter
+SUPPLIER_PASS ActualUnaryShellRadialGuard Poincare4D.ActualFrontier.exists_larger_rawRadialClosedDisk_subset
+SUPPLIER_PASS ActualUnaryShellRadialGuard Poincare4D.ActualFrontier.signedTubeParam₀_strict_ambient
+SUPPLIER_PASS ActualMultiChildShellHost Poincare4D.ActualFrontier.selectedHostCoordinates
+SUPPLIER_PASS ActualMultiChildShellSets Poincare4D.ActualFrontier.portChildTube_eq_placement_image
+SUPPLIER_PASS ActualEndStandardTubeBasis Poincare4D.ActualFrontier.StandardFrontier
+ACTUAL_PROTOTYPE_SUPPORTED_COLLAPSE_PASS owned=89 closure=87482 axioms=[Quot.sound, Classical.choice, propext]
+'Poincare4D.ActualDesignDatum.exists_supported_prototype_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFrontier.exists_supported_portChild_collapse_descends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

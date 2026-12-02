@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/lead_h1_frontier_anchored_realization/dev/probe/H1FAnchoredRealization.lean:104:6: error: Type mismatch: After simplification, term
+  R.original_control (sideAnchorIndex R + n)
+ has type
+  @ProperEndExhaustion.StepControl (↑(CappedCylinder ↑U)) P (↑↑U) instTopologicalSpaceSubtype inst✝³
+    instTopologicalSpaceSubtype (bottom ↑U) (top ↑U) R.bottom_deformation.toContinuousMap
+    R.top_deformation.toContinuousMap (R.original_exhaustion (sideAnchorIndex R + n))
+    (R.original_exhaustion (sideAnchorIndex R + (n + 1)))
+but is expected to have type
+  @ProperEndExhaustion.StepControl (↑(CappedCylinder ↑U)) P (↑↑U) instTopologicalSpaceSubtype inst✝³
+    instTopologicalSpaceSubtype (bottom ↑U) (top ↑U) R.bottom_deformation.toContinuousMap
+    R.top_deformation.toContinuousMap ((restartCompactExhaustion R.original_exhaustion (sideAnchorIndex R)) n)
+    ((restartCompactExhaustion R.original_exhaustion (sideAnchorIndex R)) (n + 1))
+
+exit=1 killed=None peak_rss_kb=0 secs=9 run=002-H1FAnchoredRealization

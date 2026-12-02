@@ -1,0 +1,70 @@
+Poincare4D.B2S.exists_small_chart_curve_avoiding_vector {L : Type} [TopologicalSpace L] [ChartedSpace E4 L]
+  (e : PartialDiffeomorph 𝓘(ℝ, E4) 𝓘(ℝ, E4) L E4 ∞) (f : ℂ → L) (c : ℕ → ℝ → L) (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ f)
+  (hc : ∀ (i : ℕ), ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E4) ∞ (c i)) {ε : ℝ} (hε : 0 < ε) :
+  ∃ v,
+    ‖v‖ < ε ∧
+      ∀ (i : ℕ) (z : ℂ) (t : ℝ),
+        f z ∈ e.source → c i t ∈ e.source → ↑e.toPartialEquiv (f z) - ↑e.toPartialEquiv (c i t) ≠ v
+Poincare4D.B2S.exists_manifold_curve_clear_tile {L : Type} [TopologicalSpace L] [ChartedSpace E4 L] (D : DiskInput L)
+  (f : ℂ → L) (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ f) (e : PartialDiffeomorph 𝓘(ℝ, E4) 𝓘(ℝ, E4) L E4 ∞) (K U : Set ℂ)
+  (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hChart : MapsTo f K e.source) (hV : MapsTo f K D.V) (ι : Type)
+  [Fintype ι] (B : ι → Set ℂ) (O : ι → Set L) (hB : ∀ (j : ι), IsCompact (B j)) (hO : ∀ (j : ι), IsOpen (O j))
+  (hBO : ∀ (j : ι), MapsTo f (B j) (O j)) {ε : ℝ} (hε : 0 < ε) :
+  ∃ g χ v,
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g ∧
+      ContDiff ℝ ∞ χ ∧
+        (∀ (z : ℂ), χ z ∈ Icc 0 1) ∧
+          (∀ᶠ (z : ℂ) in 𝓝ˢ K, χ z = 1) ∧
+            IsCompact (tsupport χ) ∧
+              tsupport χ ⊆ U ∩ f ⁻¹' e.source ∧
+                ‖v‖ < ε ∧
+                  (g = e.patchMap f fun z => ↑e.toPartialEquiv (f z) + χ z • v) ∧
+                    (∀ z ∈ tsupport χ,
+                        ↑e.toPartialEquiv (f z) + χ z • v ∈ e.target ∧
+                          g z = ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (f z) + χ z • v)) ∧
+                      (∀ z ∉ tsupport χ, g =ᶠ[𝓝 z] f) ∧ MapsTo g K (D.V \ D.A) ∧ ∀ (j : ι), MapsTo g (B j) (O j)
+Poincare4D.B2S.exists_manifold_curve_clear_finite_tiles {L : Type} [TopologicalSpace L] [ChartedSpace E4 L]
+  (D : DiskInput L) (f : ℂ → L) (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ f) (S P U : Set ℂ) (hS : IsCompact S)
+  (hP : IsCompact P) (hU : IsOpen U) (hTrack : MapsTo f S D.V) (hProtected : MapsTo f P (D.V \ D.A)) (ι : Type)
+  [Fintype ι] (K : ι → Set ℂ) (e : ι → PartialDiffeomorph 𝓘(ℝ, E4) 𝓘(ℝ, E4) L E4 ∞) (hK : ∀ (i : ι), IsCompact (K i))
+  (hKU : ∀ (i : ι), K i ⊆ U) (hKS : ∀ (i : ι), K i ⊆ S) (hChart : ∀ (i : ι), MapsTo f (K i) (e i).source)
+  (hCover : S ⊆ P ∪ ⋃ i, K i) :
+  ∃ g C, ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g ∧ IsCompact C ∧ C ⊆ U ∧ (∀ z ∉ C, g =ᶠ[𝓝 z] f) ∧ MapsTo g S (D.V \ D.A)
+Poincare4D.B2S.manifold_disk_curve_avoidance {L : Type} [TopologicalSpace L] [ChartedSpace E4 L]
+  [IsManifold 𝓘(ℝ, E4) ∞ L] (D : DiskInput L) (f : ℂ → L) (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ f)
+  (htrack : f '' closedBall 0 1 ⊆ D.V) (hboundary : ∀ (z : ↑Circle), f ↑z = D.F ↑z) :
+  ∃ g C O,
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g ∧
+      IsCompact C ∧
+        C ⊆ ball 0 1 ∧
+          (∀ z ∉ C, g =ᶠ[𝓝 z] f) ∧
+            (∀ (z : ↑Circle), g ↑z = D.F ↑z) ∧
+              g '' closedBall 0 1 ⊆ D.V \ D.A ∧
+                IsOpen O ∧ sphere 0 1 ⊆ O ∧ EqOn g f O ∧ ∀ z ∈ O, mfderiv% g z = mfderiv% f z
+Poincare4D.B2S.exists_manifold_disk_avoiding_with_boundary_rank {L : Type} [TopologicalSpace L] [ChartedSpace E4 L]
+  [IsManifold 𝓘(ℝ, E4) ∞ L] [T2Space L] [SecondCountableTopology L] (D : DiskInput L) (R : Set ℂ) (hR : IsOpen R)
+  (hCircle : sphere 0 1 ⊆ R) :
+  ∃ g N C,
+    ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E4) ∞ g ∧
+      IsOpen N ∧
+        sphere 0 1 ⊆ N ∧
+          N ⊆ R ∧
+            IsCompact C ∧
+              C ⊆ R ∪ ball 0 1 ∧
+                (∀ z ∉ C, g =ᶠ[𝓝 z] D.F) ∧
+                  (∀ (z : ↑Circle), g ↑z = D.F ↑z) ∧
+                    g '' closedBall 0 1 ⊆ D.V \ D.A ∧ g '' N ⊆ D.V \ D.A ∧ ∀ z ∈ N, Injective ⇑(mfderiv% g z)
+'Poincare4D.B2S.exists_small_chart_curve_avoiding_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_manifold_curve_clear_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_manifold_curve_clear_finite_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.manifold_disk_curve_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.B2S.exists_manifold_disk_avoiding_with_boundary_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CURVE_AVOIDANCE_MODULE B2SManifoldCurveParameters OWNED 9
+CURVE_AVOIDANCE_MODULE B2SManifoldCurveTile OWNED 1
+CURVE_AVOIDANCE_MODULE B2SManifoldCurveIteration OWNED 2
+CURVE_AVOIDANCE_MODULE B2SManifoldCurveAvoidance OWNED 3
+CURVE_AVOIDANCE_MODULE B2SManifoldCurveBoundaryRank OWNED 1
+CURVE_AVOIDANCE_EXACT_TYPES_AND_FROZEN_DEPENDENCIES_PASS
+CURVE_AVOIDANCE_ALL_OWNED_PASS MODULES 5 OWNED 16 CLOSURE 49530 AXIOMS [propext, Quot.sound, Classical.choice]

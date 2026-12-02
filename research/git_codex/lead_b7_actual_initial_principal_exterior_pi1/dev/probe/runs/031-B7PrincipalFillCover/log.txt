@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:30:83: error: unsolved goals
+Q : LevelTree
+G : GeometricTower Q 3
+pin : BlockPin G
+F : Finset (PortIndex Q 0)
+y : ↑(Stage Q 3)
+⊢ (y ∈ positiveExterior Q ∨ ∃ a, ∃ (_ : a ∈ F), y ∈ portTube G pin a) ↔
+    y ∈ positiveExterior Q ∨ ∃ a ∈ F, y ∈ portTube G pin a
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:70:38: warning: Unused tactic linter: `change (1 / 2 : ℝ) * _ < _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:87:50: error(lean.unknownIdentifier): Unknown identifier `G`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:87:52: error(lean.unknownIdentifier): Unknown identifier `pin`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:86:98: error: unsolved goals
+Q : LevelTree
+h41 : theorem41Strong
+⊢ IsOpen (Subtype.val ⁻¹' positiveExterior Q)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:102:9: error: Function expected at
+  positive_relOpen h41
+but this term has type
+  IsOpen (Subtype.val ⁻¹' positiveExterior ?m.30)
+
+Note: Expected a function because this term is being applied to the argument
+  G
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:113:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:115:8: error: Type mismatch
+  IsPathConnected.joinedIn (isPathConnected_iff_pathConnectedSpace.mpr inferInstance) ?m.99 ?m.100
+has type
+  ∀ y ∈ ?m.94, JoinedIn ?m.94 ?m.99 y
+but is expected to have type
+  JoinedIn (portTube G pin a) (↑t) y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/lead_b7_actual_initial_principal_exterior_pi1/dev/probe/B7PrincipalFillCover.lean:115:89: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ portTube G pin a
+but is expected to have type
+  ?m.99 ∈ ?m.94
+in the application
+  IsPathConnected.joinedIn (isPathConnected_iff_pathConnectedSpace.mpr inferInstance) ?m.99 hy
+
+exit=1 killed=None peak_rss_kb=0 secs=147 run=031-B7PrincipalFillCover
