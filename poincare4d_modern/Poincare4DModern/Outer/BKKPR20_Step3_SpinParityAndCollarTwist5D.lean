@@ -769,6 +769,13 @@ lemma contDiff_sp2ToMat5 : ContDiff ℝ ∞ (fun v : Euc 16 => sp2ToMat5 (QMat2.
   exact mat5OfPiCLM.contDiff.comp (contDiff_pi.mpr fun i => contDiff_pi.mpr fun j =>
     (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp (hact_cd j))
 
+private lemma sp2Rot_isSp2_aux (c s : ℝ) (hcs : c * c + s * s = 1) :
+    (⟨⟨c, 0, 0, 0⟩, ⟨-s, 0, 0, 0⟩, ⟨s, 0, 0, 0⟩, ⟨c, 0, 0, 0⟩⟩ : QMat2).IsSp2 := by
+  constructor <;>
+    (ext <;> simp only [QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.zero, Quat4.one] <;>
+      (try ring) <;> linarith)
+
+set_option maxHeartbeats 800000 in
 /-- Explicit continuous path connecting any `U ∈ Sp(2)` to `I₂` inside `Sp(2)`, proving `det (sp2ToMat5 U) = 1`! -/
 lemma sp2ToMat5_det_eq_one {U : QMat2} (hU : U.IsSp2) : (sp2ToMat5 U).det = 1 := by
   -- Step 1: Connect any unit quaternion `q` (`q.normSq = 1`) to `1` along a unit-quaternion path!
@@ -966,11 +973,8 @@ lemma sp2ToMat5_det_eq_one {U : QMat2} (hU : U.IsSp2) : (sp2ToMat5 U).det = 1 :=
       have hDL_sp : D_L.IsSp2 := by
         unfold Quat4.normSq at hu1 hu2
         constructor <;> (ext <;> simp only [D_L, QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.zero, Quat4.one] <;> linarith)
-      have hRθ_sp : Rθ.IsSp2 := by
-        have hrot_aux : ∀ c s : ℝ, c * c + s * s = 1 →
-            (⟨⟨c, 0, 0, 0⟩, ⟨-s, 0, 0, 0⟩, ⟨s, 0, 0, 0⟩, ⟨c, 0, 0, 0⟩⟩ : QMat2).IsSp2 := fun c s hcs => by
-          constructor <;> (ext <;> simp only [QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.zero, Quat4.one] <;> (try ring) <;> linarith)
-        exact hrot_aux (Real.cos θ) (Real.sin θ) (by rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ)
+      have hRθ_sp : Rθ.IsSp2 :=
+        sp2Rot_isSp2_aux (Real.cos θ) (Real.sin θ) (by rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ)
       let W : QMat2 := QMat2.mul (QMat2.star Rθ) (QMat2.mul (QMat2.star D_L) U)
       have hW_sp : W.IsSp2 := QMat2.isSp2_mul (QMat2.isSp2_star hRθ_sp) (QMat2.isSp2_mul (QMat2.isSp2_star hDL_sp) hU)
       -- Check first column of `W` is `(1, 0)`!
@@ -990,20 +994,17 @@ lemma sp2ToMat5_det_eq_one {U : QMat2} (hU : U.IsSp2) : (sp2ToMat5 U).det = 1 :=
         ext <;> simp [Rθ, QMat2.star, Quat4.mul, Quat4.add, Quat4.conj, Quat4.one, hcos, hsin] <;> linarith
       have hW_c0 : W.c.normSq = 0 := by
         have h := congrArg (fun M : QMat2 => M.a.r) hW_sp.2
-        rw [hW_a] at h
-        simp only [QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.one] at h
-        unfold Quat4.normSq; linarith
+        simp only [QMat2.mul, QMat2.star, QMat2.one, hW_a, Quat4.mul, Quat4.add, Quat4.conj, Quat4.one] at h
+        unfold Quat4.normSq; nlinarith
       have hW_b0 : W.b.normSq = 0 := by
         have h := congrArg (fun M : QMat2 => M.a.r) hW_sp.1
-        rw [hW_a] at h
-        simp only [QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.one] at h
-        unfold Quat4.normSq; linarith
+        simp only [QMat2.mul, QMat2.star, QMat2.one, hW_a, Quat4.mul, Quat4.add, Quat4.conj, Quat4.one] at h
+        unfold Quat4.normSq; nlinarith
       have hW_d1 : W.d.normSq = 1 := by
         have h := congrArg (fun M : QMat2 => M.d.r) hW_sp.2
         have hbz : W.b = Quat4.zero := (Quat4.normSq_eq_zero_iff _).mp hW_b0
-        rw [hbz] at h
-        simp only [QMat2.mul, QMat2.star, QMat2.one, Quat4.mul, Quat4.add, Quat4.conj, Quat4.zero, Quat4.one] at h
-        unfold Quat4.normSq; linarith
+        simp only [QMat2.mul, QMat2.star, QMat2.one, hbz, Quat4.mul, Quat4.add, Quat4.conj, Quat4.zero, Quat4.one] at h
+        unfold Quat4.normSq; nlinarith
       have hW_diag : W = ⟨Quat4.one, Quat4.zero, Quat4.zero, W.d⟩ := by
         ext <;> simp [hW_a, (Quat4.normSq_eq_zero_iff _).mp hW_b0, (Quat4.normSq_eq_zero_iff _).mp hW_c0]
       have hU_eq : U = QMat2.mul D_L (QMat2.mul Rθ W) := by

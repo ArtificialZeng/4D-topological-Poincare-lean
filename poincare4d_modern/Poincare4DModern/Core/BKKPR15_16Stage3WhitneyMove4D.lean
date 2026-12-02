@@ -1281,7 +1281,15 @@ theorem whitneyMove_framed_sheared_patch
         f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2))) ∧
       (∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1 →
-        f_moved z ∈ Ψ_W '' Metric.thickening r_W parabLens4D) := by
+        f_moved z ∈ Ψ_W '' Metric.thickening r_W parabLens4D) ∧
+      (∃ H_moved : ℝ → Euc4 → M,
+        ContMDiffOn (𝓘(ℝ, ℝ × Euc4)) (𝓘(ℝ, Euc4)) ∞ (fun p : ℝ × Euc4 => H_moved p.1 p.2)
+          (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) ∧
+        (∀ τ : ℝ, 1 ≤ τ → ∀ z : Euc4, H_moved τ z = f_moved z) ∧
+        (∀ τ : ℝ, τ ≤ 0 → ∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P →
+          H_moved τ z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2))) ∧
+        (∀ τ : ℝ, ∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
+          H_moved τ z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2)))) := by
   classical
   -- Step 1: Smooth inverse `Φ_inv` of `Φ_col` on `Metric.thickening ρ_c parabLensBdry4D`!
   obtain ⟨Φ_inv, hΦim_open, hΦinv_sm, hΦinv_left, hΦinv_right, hΦinv_mem⟩ :=
@@ -1668,12 +1676,100 @@ theorem whitneyMove_framed_sheared_patch
     rw [hSmv_id, hΨ_eq_top _ hgood.1.1.2]
     dsimp only [K_B]
     rw [htop_cancel _ hgood.2, hΦinv_right _ hgood.1.1.1.2]
+  have hconvex_lens : Convex ℝ parabLens4D := by
+    intro x hx y hy a b ha hb hab
+    have hsq : (a * x 1 + b * y 1) ^ 2 ≤ a * x 1 ^ 2 + b * y 1 ^ 2 := by
+      have hdiff : a * x 1 ^ 2 + b * y 1 ^ 2 - (a * x 1 + b * y 1) ^ 2 = a * b * (x 1 - y 1) ^ 2 := by
+        calc a * x 1 ^ 2 + b * y 1 ^ 2 - (a * x 1 + b * y 1) ^ 2
+            = (a + b) * (a * x 1 ^ 2 + b * y 1 ^ 2) - (a * x 1 + b * y 1) ^ 2 := by rw [hab, one_mul]
+          _ = a * b * (x 1 - y 1) ^ 2 := by ring
+      nlinarith only [hdiff, mul_nonneg ha hb, sq_nonneg (x 1 - y 1)]
+    refine ⟨by simp [hx.1, hy.1], by simp [hx.2.1, hy.2.1], ?_, ?_, ?_⟩
+    · change |a * x 1 + b * y 1| ≤ 1
+      calc |a * x 1 + b * y 1| ≤ |a * x 1| + |b * y 1| := abs_add_le _ _
+        _ = a * |x 1| + b * |y 1| := by rw [abs_mul, abs_mul, abs_of_nonneg ha, abs_of_nonneg hb]
+        _ ≤ a * 1 + b * 1 := by nlinarith only [ha, hb, hx.2.2.1, hy.2.2.1]
+        _ = 1 := by linarith only [hab]
+    · change (a * x 1 + b * y 1) ^ 2 - 1 ≤ a * x 2 + b * y 2
+      nlinarith only [hsq, ha, hb, hab, hx.2.2.2.1, hy.2.2.2.1]
+    · change a * x 2 + b * y 2 ≤ 1 - (a * x 1 + b * y 1) ^ 2
+      nlinarith only [hsq, ha, hb, hab, hx.2.2.2.2, hy.2.2.2.2]
+  have hconvex_th : Convex ℝ (Metric.thickening r_W parabLens4D) := by
+    intro x hx y hy a b ha hb hab
+    rcases Metric.mem_thickening_iff.mp hx with ⟨x₀, hx₀, hdx⟩
+    rcases Metric.mem_thickening_iff.mp hy with ⟨y₀, hy₀, hdy⟩
+    refine Metric.mem_thickening_iff.mpr ⟨a • x₀ + b • y₀, hconvex_lens hx₀ hy₀ ha hb hab, ?_⟩
+    rw [dist_eq_norm] at hdx hdy ⊢
+    have hEq : a • x + b • y - (a • x₀ + b • y₀) = a • (x - x₀) + b • (y - y₀) := by module
+    rw [hEq]
+    calc ‖a • (x - x₀) + b • (y - y₀)‖ ≤ ‖a • (x - x₀)‖ + ‖b • (y - y₀)‖ := norm_add_le _ _
+      _ = a * ‖x - x₀‖ + b * ‖y - y₀‖ := by
+          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb]
+      _ < a * r_W + b * r_W := by
+          rcases eq_or_lt_of_le ha with rfl | ha_pos
+          · have hb1 : b = 1 := by linarith only [hab]
+            subst hb1; nlinarith only [hdy]
+          · nlinarith only [ha_pos, hb, hdx, hdy]
+      _ = r_W := by nlinarith only [hab]
+  have hbdry_sub_lens : parabLensBdry4D ⊆ parabLens4D := by
+    intro x ⟨hx0, hx3, hx1, hx2⟩
+    have hx1sq : x 1 ^ 2 ≤ 1 := by rw [← sq_abs]; nlinarith only [abs_nonneg (x 1), hx1]
+    rcases hx2 with h | h <;> exact ⟨hx0, hx3, hx1, by linarith only [h, hx1sq], by linarith only [h, hx1sq]⟩
+  let H_moved : ℝ → Euc4 → M := fun τ z =>
+    Ψ_W ((1 - Real.smoothTransition τ) • K_B (thinMap z) + Real.smoothTransition τ • S_mv (K_B (thinMap z)))
+  have hHmv_mem : ∀ (τ : ℝ) (z : Euc4), (euc4ToEuc2Prod z).1 ∈ U_P →
+      (1 - Real.smoothTransition τ) • K_B (thinMap z) + Real.smoothTransition τ • S_mv (K_B (thinMap z)) ∈
+        Metric.thickening r_W parabLens4D := fun τ z hz => by
+    have hgood := hthin_in_good z hz
+    have hKB_th : K_B (thinMap z) ∈ Metric.thickening r_W parabLens4D :=
+      Metric.thickening_subset_of_subset r_W hbdry_sub_lens (Metric.thickening_mono hrtop_le _ hgood.1.1.2)
+    exact hconvex_th hKB_th hgood.1.2 (sub_nonneg.mpr (Real.smoothTransition.le_one τ))
+      (Real.smoothTransition.nonneg τ) (by ring)
+  have hHmv_sm : ContMDiffOn (𝓘(ℝ, ℝ × Euc4)) (𝓘(ℝ, Euc4)) ∞ (fun p : ℝ × Euc4 => H_moved p.1 p.2)
+      (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) := by
+    have hKB_comp : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => K_B (thinMap p.2))
+        (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) :=
+      hKB_sm.comp (hthin_cd.comp contDiff_snd).contDiffOn fun p hp => (hthin_in_good p.2 hp.2).1.1.1
+    have hS_comp : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => S_mv (K_B (thinMap p.2)))
+        (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) :=
+      (whitneyShearMove4D_contDiff δ_mv hε_cd hε_pos).comp_contDiffOn hKB_comp
+    have hst : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => Real.smoothTransition p.1)
+        (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) :=
+      (Real.smoothTransition.contDiff.comp contDiff_fst).contDiffOn
+    have hlin : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 =>
+        (1 - Real.smoothTransition p.1) • K_B (thinMap p.2) + Real.smoothTransition p.1 • S_mv (K_B (thinMap p.2)))
+        (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) :=
+      ((contDiffOn_const.sub hst).smul hKB_comp).add (hst.smul hS_comp)
+    exact hΨ_sm.comp hlin.contMDiffOn fun p hp => hHmv_mem p.1 p.2 hp.2
   refine ⟨η, U_P, U_col, f_moved, hη0, hη1, Metric.isOpen_thickening,
     Metric.self_subset_thickening hrsp_pos P_G, Metric.isOpen_thickening,
-    Metric.self_subset_thickening hrsp_pos bdyPG, hfmv_sm, hfmv_bij, hfmv_core, hfmv_col, ?_⟩
-  intro z hz0 hz1 _
-  have hgood := hthin_in_good z (Metric.self_subset_thickening hrsp_pos P_G ⟨hz0, hz1⟩)
-  exact ⟨S_mv (K_B (thinMap z)), hgood.1.2, rfl⟩
+    Metric.self_subset_thickening hrsp_pos bdyPG, hfmv_sm, hfmv_bij, hfmv_core, hfmv_col, ?_,
+    ⟨H_moved, hHmv_sm, ?_, ?_, ?_⟩⟩
+  · intro z hz0 hz1 _
+    have hgood := hthin_in_good z (Metric.self_subset_thickening hrsp_pos P_G ⟨hz0, hz1⟩)
+    exact ⟨S_mv (K_B (thinMap z)), hgood.1.2, rfl⟩
+  · intro τ hτ z
+    dsimp only [H_moved, f_moved]
+    rw [Real.smoothTransition.one_of_one_le hτ, sub_self, zero_smul, one_smul, zero_add]
+  · intro τ hτ z hzP
+    have hgood := hthin_in_good z hzP
+    dsimp only [H_moved]
+    rw [Real.smoothTransition.zero_of_nonpos hτ, sub_zero, one_smul, zero_smul, add_zero,
+      hΨ_eq_top _ hgood.1.1.2]
+    dsimp only [K_B]
+    rw [htop_cancel _ hgood.2, hΦinv_right _ hgood.1.1.1.2]
+  · intro τ z ⟨hzP, hzC⟩
+    have hgood := hthin_in_good z hzP
+    have hfix := hthin_in_fix z hzC
+    have hSmv_id : S_mv (K_B (thinMap z)) = K_B (thinMap z) := by
+      refine whitneyShearMove4D_eq_self_of_out hδmv hε_pos ?_
+      rcases hfix.2 with h1 | h2
+      · left; exact (hε_le _).trans h1.le
+      · right; exact h2.le
+    dsimp only [H_moved]
+    rw [hSmv_id, ← add_smul, sub_add_cancel, one_smul, hΨ_eq_top _ hgood.1.1.2]
+    dsimp only [K_B]
+    rw [htop_cancel _ hgood.2, hΦinv_right _ hgood.1.1.1.2]
 
 end ZeroBlendingPatchMove
 

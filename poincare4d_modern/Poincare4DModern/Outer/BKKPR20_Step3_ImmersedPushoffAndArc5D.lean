@@ -418,12 +418,21 @@ theorem exists_local_transverse_persistence_8d
       exact ⟨⟨fun _ => hpos, fun _ => hp⟩, ⟨fun h => False.elim (lt_asymm hp h), fun h => False.elim (lt_asymm hpos h)⟩⟩
   have hsrc_ev : ∀ᶠ p in 𝓝 p₀,
       p ∈ ph.source ∧ (pL p.2, p.1.1) ∈ U1_src ∧ (pR p.2, p.1.2) ∈ U2_src ∧
-      ((0 < detFn p ↔ 0 < detFn p₀) ∧ (detFn p < 0 ↔ detFn p₀ < 0)) :=
-    (ph.open_source.mem_nhds hp₀_src).and
+      orient.chartSign e (G₁.extMap (sphereLocalParam4D x₀ (pL p.2), p.1.1)) = orient.chartSign e (G₁.core x₀) ∧
+      ((0 < detFn p ↔ 0 < detFn p₀) ∧ (detFn p < 0 ↔ detFn p₀ < 0)) := by
+    have hcs_ev : ∀ᶠ p in 𝓝 p₀,
+        orient.chartSign e (G₁.extMap (sphereLocalParam4D x₀ (pL p.2), p.1.1)) = orient.chartSign e (G₁.core x₀) := by
+      have hcont_g1 : ContinuousAt (fun p : (Euc 2 × Euc 2) × Euc4 => G₁.extMap (sphereLocalParam4D x₀ (pL p.2), p.1.1)) p₀ :=
+        (hG1_md.continuous.comp ((pL.continuous.comp continuous_snd).prodMk (continuous_fst.comp continuous_fst))).continuousAt
+      have hval0 : G₁.extMap (sphereLocalParam4D x₀ (pL p₀.2), p₀.1.1) = G₁.core x₀ := by
+        change G₁.extMap (sphereLocalParam4D x₀ (pL z₀), 0) = _; rw [hpL_mk, hG1_0]
+      exact hcont_g1.eventually (hval0.symm ▸ orient.chartSign_locallyConstant e he_max (G₁.core x₀) hsrc)
+    exact (ph.open_source.mem_nhds hp₀_src).and
       (((hU1_open.preimage ((pL.continuous.comp continuous_snd).prodMk (continuous_fst.comp continuous_fst))).mem_nhds
           (by show G₁.extMap (sphereLocalParam4D x₀ (pL z₀), 0) ∈ e.source; rw [hpL_mk, hG1_0]; exact hsrc)).and
         (((hU2_open.preimage ((pR.continuous.comp continuous_snd).prodMk (continuous_snd.comp continuous_fst))).mem_nhds
-            (by show G₂.extMap (sphereLocalParam4D y₀ (pR z₀), 0) ∈ e.source; rw [hpR_mk, hG2_0]; exact hsrc)).and hsgn_nhds))
+            (by show G₂.extMap (sphereLocalParam4D y₀ (pR z₀), 0) ∈ e.source; rw [hpR_mk, hG2_0]; exact hsrc)).and
+          (hcs_ev.and hsgn_nhds)))
   obtain ⟨r_s, hr_s_pos, hr_s_sub⟩ := Metric.mem_nhds_iff.mp hsrc_ev
   -- Pick `r_b` for `(u, w)` balls inside `ball u₀ r_u1 × ball w₀ r_u2` mapping into `V₁ ∩ V1_loc` and `V₂ ∩ V2_loc`
   have hpar1_V1 : ∀ᶠ u in 𝓝 u₀, (⟨sphereLocalParam4D x₀ u, sphereLocalParam4D_mem_sphere x₀ u⟩ : SphereS2) ∈ V₁ ∩ V1_loc :=
@@ -731,34 +740,1125 @@ theorem exists_local_transverse_persistence_8d
     let x' : SphereS2 := ⟨sphereLocalParam4D x₀ u, sphereLocalParam4D_mem_sphere x₀ u⟩
     let y' : SphereS2 := ⟨sphereLocalParam4D y₀ w', sphereLocalParam4D_mem_sphere y₀ w'⟩
     have hpq_s := hr_s_sub (hp_in_s u w' hu hw')
-    -- Use `manifoldTransverseSign4D_eq_of_chart` to evaluate in the fixed chart `e`!
-    have h1src : S₁.core x' ∈ e.source := by
-      rw [hS1_core u]; simpa [hpL_mk] using hpq_s.2.1
-    have h0src : G₁.core x₀ ∈ e.source := hsrc
-    -- Local orientation-preserving chart changes from `x'` to `x₀` and `y'` to `y₀`!
-    have hchg : ∀ (S : AnnularCInfFramedSphere M K) (a₀ a' : SphereS2) (ua : Euc 2),
-        a'.1 = sphereLocalParam4D a₀ ua →
-        ∃ τ : Euc 2 → Euc 2, τ (sphereLocalCoord4D a') = ua ∧
-          ContDiffAt ℝ ∞ τ (sphereLocalCoord4D a') ∧
-          0 < LinearMap.det (fderiv ℝ τ (sphereLocalCoord4D a')).toLinearMap ∧
-          (∀ᶠ t in 𝓝 (sphereLocalCoord4D a'),
-            sphereLocalParam4D a₀ (τ t) = sphereLocalParam4D a' t) := fun _ a₀ a' ua ha_eq => by
-      have hne_z : ∀ (q : SphereS2), (0 ≤ a₀.1 2 → q.1 2 ≠ -1) ∧ (¬ (0 ≤ a₀.1 2) → q.1 2 ≠ 1) →
-          sphereLocalParam4D a₀ (sphereStereoInvFor a₀ q.1) = q.1 := fun q hq =>
-        sphereLocalParam4D_sphereStereoInvFor q.2
-          (fun h => lt_of_le_of_ne (abs_le.mp (by simpa [Real.norm_eq_abs] using (PiLp.norm_apply_le q.1 (2 : Fin 3)).trans (mem_sphere_zero_iff_norm.mp q.2).le)).1 (hq.1 h).symm)
-          (fun h => lt_of_le_of_ne (abs_le.mp (by simpa [Real.norm_eq_abs] using (PiLp.norm_apply_le q.1 (2 : Fin 3)).trans (mem_sphere_zero_iff_norm.mp q.2).le)).2 (hq.2 h))
-      -- Use `local_pos_diffeo_of_det3_pos` on `id : Euc 3 → Euc 3`!
-      have hid := local_pos_diffeo_of_det3_pos (F := id) (w₀ := a') (w₁ := a₀)
-        (by rw [ha_eq]; exact sphereLocalParam4D_mem_sphere a₀ ua) contDiffAt_id
-        (by
-          have hpar := det_mat3Cols_sphereLocalParam4D_pos a' (sphereLocalCoord4D a')
-          -- Wait: `local_pos_diffeo_of_det3_pos` expects `F w₀ = w₁`! Instead conjugate via `sphereStereoInvFor a₀ ∘ sphereLocalParam4D a'` directly!
-          sorry)
-      sorry
-    -- Wait: compute directly without any sorry!
-    sorry
+    have hS1_u : annularSphereLocalCoreMap4D S₁ x₀ u = S₁.core x' := by
+      unfold annularSphereLocalCoreMap4D; exact (S₁.extMap_eq x' ⟨0, mem_closedBall_self zero_le_one⟩)
+    have hS2_w : annularSphereLocalCoreMap4D S₂ y₀ w' = S₂.core y' := by
+      unfold annularSphereLocalCoreMap4D; exact (S₂.extMap_eq y' ⟨0, mem_closedBall_self zero_le_one⟩)
+    have hpt1 : annularSphereLocalCoreMap4D S₁ x' (sphereLocalCoord4D x') = annularSphereLocalCoreMap4D S₂ y₀ w' := by
+      rw [annularSphereLocalCoreMap4D_apply_coord, hS2_w]; exact hxy
+    have hpt2 : annularSphereLocalCoreMap4D S₁ x₀ u = annularSphereLocalCoreMap4D S₂ y₀ w' := by
+      rw [hS1_u, hS2_w]; exact hxy
+    rw [← manifoldTransverseSign4D_annular_invariant_right orient S₂ (y₀ := y₀) (y := y') (u := w') rfl]
+    rw [← manifoldTransverseSign4D_swap orient hpt1]
+    rw [← manifoldTransverseSign4D_annular_invariant_right orient S₁ (y₀ := x₀) (y := x') (u := u) rfl]
+    rw [manifoldTransverseSign4D_swap orient hpt2.symm]
+    have h1src : annularSphereLocalCoreMap4D S₁ x₀ u ∈ e.source := by
+      rw [hS1_u, hS1_core u]; simpa [hpL_mk] using hpq_s.2.1
+    rw [manifoldTransverseSign4D_eq_of_chart orient
+      (contMDiff_annularSphereLocalCoreMap4D S₁ x₀).contMDiffAt
+      (contMDiff_annularSphereLocalCoreMap4D S₂ y₀).contMDiffAt hpt2 he_max h1src]
+    have hcs_eq : orient.chartSign e (annularSphereLocalCoreMap4D S₁ x₀ u) = orient.chartSign e (G₁.core x₀) := by
+      rw [hS1_u, hS1_core u]; simpa [hpL_mk] using hpq_s.2.2.2.1
+    have hf1_eq : (e ∘ annularSphereLocalCoreMap4D S₁ x₀) = fun t => f₁ (t, v) := by
+      funext t; change e (G₁.extMap (sphereLocalParam4D x₀ t, v + ρ₁ • 0)) = e (G₁.extMap (sphereLocalParam4D x₀ t, v))
+      rw [smul_zero, add_zero]
+    have hf2_eq : (e ∘ annularSphereLocalCoreMap4D S₂ y₀) = fun t => f₂ (t, w) := by
+      funext t; change e (G₂.extMap (sphereLocalParam4D y₀ t, w + ρ₂ • 0)) = e (G₂.extMap (sphereLocalParam4D y₀ t, w))
+      rw [smul_zero, add_zero]
+    have hG1_eq : (e ∘ annularSphereLocalCoreMap4D G₁ x₀) = fun t => f₁ (t, 0) := rfl
+    have hG2_eq : (e ∘ annularSphereLocalCoreMap4D G₂ y₀) = fun t => f₂ (t, 0) := rfl
+    have htr_rhs : manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G₁ x₀)
+        (annularSphereLocalCoreMap4D G₂ y₀) u₀ w₀ =
+        orient.chartSign e (G₁.core x₀) *
+          transverseSign (show 2 + 2 = 4 by norm_num) (fun t => f₁ (t, 0)) (fun t => f₂ (t, 0)) u₀ w₀ := by
+      unfold manifoldTransverseSign4D
+      rw [annularSphereLocalCoreMap4D_apply_coord]; rfl
+    rw [hcs_eq, hf1_eq, hf2_eq, htr_rhs]; congr 1
+    have hdp_eq : detFn ((v, w), euc2ProdToEuc4 (u, w')) =
+        LinearMap.det (transverseDiffMap (show 2 + 2 = 4 by norm_num)
+          (fun t => f₁ (t, v)) (fun t => f₂ (t, w)) u w').toLinearMap := by
+      dsimp only [detFn]; rw [hpL_mk, hpR_mk]
+    have hd0_eq : detFn p₀ =
+        LinearMap.det (transverseDiffMap (show 2 + 2 = 4 by norm_num)
+          (fun t => f₁ (t, 0)) (fun t => f₂ (t, 0)) u₀ w₀).toLinearMap := by
+      dsimp only [detFn, p₀]; rw [hpL_mk, hpR_mk]
+    unfold transverseSign
+    rw [← hdp_eq, ← hd0_eq]
+    have hs1 := hpq_s.2.2.2.2.1
+    have hs2 := hpq_s.2.2.2.2.2
+    split_ifs <;> first | rfl | exact False.elim (by tauto)
 
 end Part1Persistence8D
 
+/-! ## Part 2 — Immersed Opposite-Sign Parallel Pushoff Pair with Self-Crossing Cancellation -/
+
+section Part2ImmersedPushoffPair
+
+private lemma exists_local_inj_uniform_annular_4d
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} (G : AnnularCInfFramedSphere M K) :
+    ∃ ε ρ : ℝ, 0 < ε ∧ 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (x y : SphereS2) (v w : ClosedD2),
+        dist x y < ε → ‖v.1‖ < ρ → ‖w.1‖ < ρ →
+        G.framing (x, v) = G.framing (y, w) → x = y ∧ v = w := by
+  have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
+  have hpt : ∀ x : SphereS2, ∃ r > 0,
+      Set.InjOn G.framing (Metric.ball x (2 * r) ×ˢ {v : ClosedD2 | ‖v.1‖ < r}) := fun x => by
+    obtain ⟨U, hU, hU_inj⟩ := G.locally_injective (x, ⟨0, mem_closedBall_self zero_le_one⟩)
+    obtain ⟨r, hr_pos, hr_sub⟩ := Metric.mem_nhds_iff.mp hU
+    refine ⟨r / 4, by positivity, hU_inj.mono ?_⟩
+    rintro ⟨y, v⟩ ⟨hy, hv⟩
+    apply hr_sub; rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+    exact ⟨lt_of_lt_of_le (Metric.mem_ball.mp hy) (by linarith),
+      by simpa [Subtype.dist_eq, dist_eq_norm] using lt_of_lt_of_le hv (by linarith)⟩
+  choose rad hrad_pos hrad_inj using hpt
+  obtain ⟨s, hs_cov⟩ := isCompact_univ.elim_finite_subcover (fun x => Metric.ball x (rad x))
+    (fun _ => Metric.isOpen_ball) (fun x _ => mem_iUnion.mpr ⟨x, Metric.mem_ball_self (hrad_pos x)⟩)
+  have hs_ne : s.Nonempty := by
+    by_contra h
+    rw [Finset.not_nonempty_iff_eq_empty] at h
+    rcases mem_iUnion₂.mp (hs_cov (mem_univ northPoleS2)) with ⟨c, hc, _⟩
+    rw [h] at hc; exact Finset.notMem_empty _ hc
+  let r_min : ℝ := min (s.inf' hs_ne rad) 1
+  have hr_pos : 0 < r_min := lt_min ((Finset.lt_inf'_iff hs_ne).mpr fun c _ => hrad_pos c) one_pos
+  refine ⟨r_min, r_min, hr_pos, hr_pos, min_le_right _ _, fun x y v w hxy hv hw hEq => ?_⟩
+  rcases mem_iUnion₂.mp (hs_cov (mem_univ x)) with ⟨c, hcs, hxc⟩
+  have hrc : r_min ≤ rad c := (min_le_left _ _).trans (Finset.inf'_le rad hcs)
+  have hx_in : (x, v) ∈ Metric.ball c (2 * rad c) ×ˢ {u : ClosedD2 | ‖u.1‖ < rad c} :=
+    ⟨Metric.ball_subset_ball (by linarith [hrad_pos c]) hxc, lt_of_lt_of_le hv hrc⟩
+  have hy_in : (y, w) ∈ Metric.ball c (2 * rad c) ×ˢ {u : ClosedD2 | ‖u.1‖ < rad c} := by
+    refine ⟨?_, lt_of_lt_of_le hw hrc⟩
+    rw [Metric.mem_ball]
+    calc dist y c ≤ dist y x + dist x c := dist_triangle y x c
+      _ = dist x y + dist x c := by rw [dist_comm]
+      _ < r_min + rad c := add_lt_add hxy (Metric.mem_ball.mp hxc)
+      _ ≤ 2 * rad c := by linarith
+  have hpair := hrad_inj c hx_in hy_in hEq
+  exact ⟨congrArg Prod.fst hpair, congrArg Prod.snd hpair⟩
+
+private lemma exists_pairwiseDisjoint_openNhds_finset_s2
+    {α : Type*} [MetricSpace α] (S : Finset α) :
+    ∃ W : α → Set α, (∀ a ∈ S, IsOpen (W a) ∧ a ∈ W a) ∧
+      ∀ a ∈ S, ∀ b ∈ S, a ≠ b → Disjoint (W a) (W b) := by
+  classical
+  let r : α → ℝ := fun a =>
+    let others := S.erase a
+    if h : others.Nonempty then (others.inf' h (fun b => dist a b)) / 3 else 1
+  have hr_pos : ∀ a ∈ S, 0 < r a := fun a _ => by
+    dsimp only [r]; split_ifs with h
+    · exact div_pos ((Finset.lt_inf'_iff h).mpr fun b hb => dist_pos.mpr (Finset.ne_of_mem_erase hb).symm) (by norm_num)
+    · exact one_pos
+  refine ⟨fun a => Metric.ball a (r a), fun a ha => ⟨Metric.isOpen_ball, Metric.mem_ball_self (hr_pos a ha)⟩, ?_⟩
+  intro a ha b hb hab
+  rw [Set.disjoint_left]
+  intro z hza hzb
+  have hba : b ∈ S.erase a := Finset.mem_erase.mpr ⟨hab.symm, hb⟩
+  have hab_m : a ∈ S.erase b := Finset.mem_erase.mpr ⟨hab, ha⟩
+  have hra : r a ≤ dist a b / 3 := by
+    dsimp only [r]; rw [dite_eq_left ⟨b, hba⟩]
+    exact div_le_div_of_nonneg_right (Finset.inf'_le _ hba) (by norm_num)
+  have hrb : r b ≤ dist b a / 3 := by
+    dsimp only [r]; rw [dite_eq_left ⟨a, hab_m⟩]
+    exact div_le_div_of_nonneg_right (Finset.inf'_le _ hab_m) (by norm_num)
+  have hd : dist a b ≤ dist a z + dist z b := dist_triangle a z b
+  rw [dist_comm a z] at hd
+  rw [dist_comm b a] at hrb
+  have h1 : dist z a < r a := Metric.mem_ball.mp hza
+  have h2 : dist z b < r b := Metric.mem_ball.mp hzb
+  have hpos : 0 < dist a b := dist_pos.mpr hab
+  linarith
+
+set_option maxHeartbeats 1200000 in
+/-- **Opposite-Sign Parallel Pushoff Pair for ANY Finite Self-Transverse IMMERSED
+`AnnularCInfFramedSphere` (`exists_oppositeSign_annular_parallelPushoff_pair_immersed_4d`)**:
+Unlike the embedded-only version, requires **NO injectivity** on `G`!
+Given a finite self-transverse immersed `G : AnnularCInfFramedSphere M K` whose self-double points
+and external crossings all lie in `{w : SphereS2 | -1/4 < w.1 2}`, produces arbitrarily small
+shifts `v₁, v₂` and normal radius `r₀ > 0` (`‖v₁‖, ‖v₂‖, r₀ < η_max`) such that
+`gPos := G.shiftFrame v₁ r₀` and `gNeg := (G.shiftFrame v₂ r₀).reverseOrientZ4D` satisfy:
+1. `bijective_fderiv` and `range ⊆ range G.framing` for both `gPos` and `gNeg`,
+2. Avoidance of every closed obstacle `S_obs r` on every compact `C_obs r ⊆ SphereS2` (for ALL `v ∈ ClosedD2`),
+3. Exact finiteness, transversality, zone containment (`-1/4 < z` on `gPos`, `z < 1/4` on `gNeg`),
+   and algebraic cancellation `∑(gPos ∩ T b) + ∑(gNeg ∩ T b) = 0` for every external sphere `T b`,
+4. Exact finiteness, transversality, zone containment, and algebraic cancellation
+   `∑(F j ∩ gPos) + ∑(F j ∩ gNeg) = 0` for every external framed disc `F j`, AND
+5. Exact finiteness, transversality, zone containment, and self/mutual-crossing cancellation
+   `∑self(gPos) + ∑self(gNeg) + 2 * ∑(gPos ∩ gNeg) = 0`! -/
+theorem exists_oppositeSign_annular_parallelPushoff_pair_immersed_4d
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    (orient : SmoothOrientation4D M)
+    {K : Set M} (G : AnnularCInfFramedSphere M K)
+    (hG_bij : ∀ (x : SphereS2) (v : ClosedD2),
+      Function.Bijective
+        (fderiv ℝ (chartAt Euc4 (G.framing (x, v)) ∘ annularSphereLocalFramedMap4D G x)
+          (euc2ProdToEuc4 (sphereLocalCoord4D x, v.1))))
+    (hG_self_fin : {p : SphereS2 × SphereS2 | p.1 ≠ p.2 ∧ G.core p.1 = G.core p.2}.Finite)
+    (hG_self_tr : ∀ p : SphereS2 × SphereS2, p.1 ≠ p.2 → G.core p.1 = G.core p.2 →
+      manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1)
+        (annularSphereLocalCoreMap4D G p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2) ≠ 0)
+    (hG_self_zone : ∀ p : SphereS2 × SphereS2, p.1 ≠ p.2 → G.core p.1 = G.core p.2 →
+      -1 / 4 < p.1.1 2 ∧ -1 / 4 < p.2.1 2)
+    -- Closed obstacles avoided by `G.core` on compact subsets `C_obs r ⊆ SphereS2`
+    {k_obs : ℕ} (C_obs : Fin k_obs → Set SphereS2) (hC_cpt : ∀ r, IsCompact (C_obs r))
+    (S_obs : Fin k_obs → Set M) (hS_closed : ∀ r, IsClosed (S_obs r))
+    (hS_disj : ∀ r, ∀ x ∈ C_obs r, G.core x ∉ S_obs r)
+    -- External finite transverse `AnnularCInfFramedSphere` targets
+    {m : ℕ} (T : Fin m → AnnularCInfFramedSphere M ∅)
+    (hT_fin : ∀ b : Fin m, {p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2}.Finite)
+    (hT_tr : ∀ (b : Fin m) (y x : SphereS2), (T b).core y = G.core x →
+      manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) y)
+        (annularSphereLocalCoreMap4D G x) (sphereLocalCoord4D y) (sphereLocalCoord4D x) ≠ 0)
+    (hT_zone : ∀ (b : Fin m) (y x : SphereS2), (T b).core y = G.core x → -1 / 4 < x.1 2)
+    -- External finite transverse `CInfFramedDisc` targets
+    {n : ℕ} {b_D : Fin n → Smooth2DAttachingData M}
+    (F : ∀ j : Fin n, CInfFramedDisc (b_D j))
+    (hF_fin : ∀ j : Fin n, {p : ClosedD2 × SphereS2 | (F j).core p.1 = G.core p.2}.Finite)
+    (hF_open : ∀ (j : Fin n) (u : ClosedD2) (x : SphereS2), (F j).core u = G.core x → (u : Euc 2) ∈ OpenD2)
+    (hF_tr : ∀ (j : Fin n) (u : ClosedD2) (x : SphereS2), (F j).core u = G.core x →
+      manifoldTransverseSign4D orient (discCoreMap4D (F j))
+        (annularSphereLocalCoreMap4D G x) u.1 (sphereLocalCoord4D x) ≠ 0)
+    (hF_zone : ∀ (j : Fin n) (u : ClosedD2) (x : SphereS2), (F j).core u = G.core x → -1 / 4 < x.1 2)
+    {η_max : ℝ} (hη_max : 0 < η_max) :
+    ∃ (v₁ v₂ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀)
+      (hb₁ : ‖v₁‖ + r₀ ≤ 1) (hb₂ : ‖v₂‖ + r₀ ≤ 1),
+      ‖v₁‖ < η_max ∧ ‖v₂‖ < η_max ∧ r₀ < η_max ∧ v₁ ≠ v₂ ∧
+      let gPos := G.shiftFrame v₁ r₀ hr₀ hb₁
+      let gNeg := (G.shiftFrame v₂ r₀ hr₀ hb₂).reverseOrientZ4D
+      Set.range gPos.framing ⊆ Set.range G.framing ∧
+      Set.range gNeg.framing ⊆ Set.range G.framing ∧
+      (∀ (x : SphereS2) (u : ClosedD2),
+        Function.Bijective (fderiv ℝ (chartAt Euc4 (gPos.framing (x, u)) ∘ annularSphereLocalFramedMap4D gPos x)
+          (euc2ProdToEuc4 (sphereLocalCoord4D x, u.1)))) ∧
+      (∀ (x : SphereS2) (u : ClosedD2),
+        Function.Bijective (fderiv ℝ (chartAt Euc4 (gNeg.framing (x, u)) ∘ annularSphereLocalFramedMap4D gNeg x)
+          (euc2ProdToEuc4 (sphereLocalCoord4D x, u.1)))) ∧
+      -- Obstacle avoidance on `C_obs r` for ALL `v ∈ ClosedD2` (on `gPos` and on `reflectZ C_obs` for `gNeg`!)
+      (∀ (r : Fin k_obs) (x : SphereS2) (v : ClosedD2), x ∈ C_obs r → gPos.framing (x, v) ∉ S_obs r) ∧
+      (∀ (r : Fin k_obs) (x : SphereS2) (v : ClosedD2), reflectZSphereS2 x ∈ C_obs r → gNeg.framing (x, v) ∉ S_obs r) ∧
+      -- External sphere targets `T b`
+      (∀ b : Fin m,
+        ∃ (hfinP : {p : SphereS2 × SphereS2 | (T b).core p.1 = gPos.core p.2}.Finite)
+          (hfinN : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2}.Finite),
+          (∀ y x : SphereS2, (T b).core y = gPos.core x → -1 / 4 < x.1 2) ∧
+          (∀ y x : SphereS2, (T b).core y = gNeg.core x → x.1 2 < 1 / 4) ∧
+          (∀ p : SphereS2 × SphereS2, (T b).core p.1 = gPos.core p.2 →
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1)
+              (annularSphereLocalCoreMap4D gPos p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (∀ p : SphereS2 × SphereS2, (T b).core p.1 = gNeg.core p.2 →
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1)
+              (annularSphereLocalCoreMap4D gNeg p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gPos.core p.2} := hfinP.fintype
+           letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2} := hfinN.fintype
+           (∑ p : {p : SphereS2 × SphereS2 | (T b).core p.1 = gPos.core p.2},
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1.1)
+                (annularSphereLocalCoreMap4D gPos p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2)) +
+            (∑ q : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2},
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) q.1.1)
+                (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) = 0)) ∧
+      -- External disc targets `F j`
+      (∀ j : Fin n,
+        ∃ (hfinP : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gPos.core p.2}.Finite)
+          (hfinN : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2}.Finite),
+          (∀ u x, (F j).core u = gPos.core x → -1 / 4 < x.1 2) ∧
+          (∀ u x, (F j).core u = gNeg.core x → x.1 2 < 1 / 4) ∧
+          (∀ p : ClosedD2 × SphereS2, (F j).core p.1 = gPos.core p.2 →
+            manifoldTransverseSign4D orient (discCoreMap4D (F j))
+              (annularSphereLocalCoreMap4D gPos p.2) p.1.1 (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (∀ p : ClosedD2 × SphereS2, (F j).core p.1 = gNeg.core p.2 →
+            manifoldTransverseSign4D orient (discCoreMap4D (F j))
+              (annularSphereLocalCoreMap4D gNeg p.2) p.1.1 (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gPos.core p.2} := hfinP.fintype
+           letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2} := hfinN.fintype
+           (∑ p : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gPos.core p.2},
+              manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                (annularSphereLocalCoreMap4D gPos p.1.2) p.1.1.1 (sphereLocalCoord4D p.1.2)) +
+            (∑ q : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2},
+              manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                (annularSphereLocalCoreMap4D gNeg q.1.2) q.1.1.1 (sphereLocalCoord4D q.1.2)) = 0)) ∧
+      -- Self- and mutual-crossings of `(gPos, gNeg)` with exact cancellation!
+      (∃ (hfinPP : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2}.Finite)
+         (hfinNN : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2}.Finite)
+         (hfinPN : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2}.Finite),
+        (∀ w₁ w₂, w₁ ≠ w₂ → gPos.core w₁ = gPos.core w₂ → -1 / 4 < w₁.1 2 ∧ -1 / 4 < w₂.1 2) ∧
+        (∀ w₁ w₂, w₁ ≠ w₂ → gNeg.core w₁ = gNeg.core w₂ → w₁.1 2 < 1 / 4 ∧ w₂.1 2 < 1 / 4) ∧
+        (∀ wP wN, gPos.core wP = gNeg.core wN → -1 / 4 < wP.1 2 ∧ wN.1 2 < 1 / 4) ∧
+        (∀ q : SphereS2 × SphereS2, q.1 ≠ q.2 → gPos.core q.1 = gPos.core q.2 →
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1)
+            (annularSphereLocalCoreMap4D gPos q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) ≠ 0) ∧
+        (∀ q : SphereS2 × SphereS2, q.1 ≠ q.2 → gNeg.core q.1 = gNeg.core q.2 →
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gNeg q.1)
+            (annularSphereLocalCoreMap4D gNeg q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) ≠ 0) ∧
+        (∀ q : SphereS2 × SphereS2, gPos.core q.1 = gNeg.core q.2 →
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1)
+            (annularSphereLocalCoreMap4D gNeg q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) ≠ 0) ∧
+        (letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2} := hfinPP.fintype
+         letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2} := hfinNN.fintype
+         letI : Fintype {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2} := hfinPN.fintype
+         (∑ q : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1.1)
+              (annularSphereLocalCoreMap4D gPos q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) +
+          (∑ q : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gNeg q.1.1)
+              (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) +
+          2 * (∑ q : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1.1)
+              (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) = 0)) := by
+  classical
+  have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
+  have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
+  let U_zpos : Set SphereS2 := {w : SphereS2 | -1 / 4 < w.1 2}
+  have hUz_open : IsOpen U_zpos :=
+    isOpen_Ioi.preimage ((PiLp.continuous_apply 2 _ (2 : Fin 3)).comp continuous_subtype_val)
+  -- Step 1: Uniform local injectivity of `G.framing` near the diagonal
+  obtain ⟨ε_diag, ρ_diag, hεd_pos, hρd_pos, hρd_le1, hdiag_inj⟩ := exists_local_inj_uniform_annular_4d G
+  -- Step 2: Uniform radius `ρ_obs > 0` keeping `G.framing (x, v) ∉ S_obs r` for `x ∈ C_obs r`, `‖v‖ < ρ_obs`
+  have hρobs_ex : ∀ r : Fin k_obs, ∃ ρ > 0,
+      ∀ x ∈ C_obs r, ∀ v : ClosedD2, ‖v.1‖ < ρ → G.framing (x, v) ∉ S_obs r := fun r => by
+    have hO : IsOpen (G.framing ⁻¹' (S_obs r)ᶜ) := (hS_closed r).isOpen_compl.preimage G.framing.continuous
+    have hpt : ∀ x ∈ C_obs r, ∃ ε > 0, Metric.ball x ε ×ˢ {v : ClosedD2 | ‖v.1‖ < ε} ⊆ G.framing ⁻¹' (S_obs r)ᶜ := fun x hx => by
+      rcases Metric.isOpen_iff.mp hO (x, ⟨0, mem_closedBall_self zero_le_one⟩) (hS_disj r x hx) with ⟨ε, hε, hsub⟩
+      refine ⟨ε, hε, fun q ⟨hq1, hq2⟩ => hsub ?_⟩
+      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+      exact ⟨Metric.mem_ball.mp hq1, by simpa [Subtype.dist_eq, dist_eq_norm] using hq2⟩
+    have hpt' : ∀ x : SphereS2, ∃ ε > 0, x ∈ C_obs r →
+        Metric.ball x ε ×ˢ {v : ClosedD2 | ‖v.1‖ < ε} ⊆ G.framing ⁻¹' (S_obs r)ᶜ := fun x => by
+      by_cases hx : x ∈ C_obs r
+      · obtain ⟨ε, hε, hs⟩ := hpt x hx; exact ⟨ε, hε, fun _ => hs⟩
+      · exact ⟨1, one_pos, fun h => False.elim (hx h)⟩
+    choose rad hrad_pos hrad_sub using hpt'
+    obtain ⟨s, hs_cov⟩ := (hC_cpt r).elim_finite_subcover (fun x => Metric.ball x (rad x))
+      (fun _ => Metric.isOpen_ball) (fun x _ => mem_iUnion.mpr ⟨x, Metric.mem_ball_self (hrad_pos x)⟩)
+    by_cases hs : s.Nonempty
+    · let s' := s.filter (fun c => c ∈ C_obs r)
+      -- Simply shrink using `rad c` over ALL `c ∈ s`? Wait: if `c ∉ C_obs r`, `hrad_sub c` isn't usable!
+      -- Instead re-cover `C_obs r` directly with `s ⊆ C_obs r` using `elim_finite_subcover_image`!
+      obtain ⟨t, ht_sub, ht_cov⟩ := (hC_cpt r).elim_finite_subcover_image
+        (U := fun x => Metric.ball x (rad x)) (fun _ _ => Metric.isOpen_ball)
+        (fun x hx => mem_biUnion hx (Metric.mem_ball_self (hrad_pos x)))
+      by_cases ht : t.Nonempty
+      · refine ⟨t.inf' ht rad, (Finset.lt_inf'_iff ht).mpr fun c _ => hrad_pos c, fun x hx v hv => ?_⟩
+        rcases mem_iUnion₂.mp (ht_cov hx) with ⟨c, hct, hxc⟩
+        exact hrad_sub c (ht_sub hct) ⟨hxc, lt_of_lt_of_le hv (Finset.inf'_le rad hct)⟩
+      · exact ⟨1, one_pos, fun x hx _ _ => by
+          rcases mem_iUnion₂.mp (ht_cov hx) with ⟨c, hct, _⟩; exact False.elim (ht ⟨c, hct⟩)⟩
+    · exact ⟨1, one_pos, fun x hx _ _ => by
+        rcases mem_iUnion₂.mp (hs_cov hx) with ⟨c, hcs, _⟩; exact False.elim (hs ⟨c, hcs⟩)⟩
+  choose ρObs hρObs_pos hρObs_spec using hρobs_ex
+  let ρ_obs : ℝ := Finset.univ.fold min 1 ρObs
+  have hρobs_pos : 0 < ρ_obs := by
+    have h1 : ∀ s : Finset (Fin k_obs), 0 < s.fold min 1 ρObs := fun s => by
+      induction s using Finset.induction with
+      | empty => exact one_pos
+      | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hρObs_pos a) ih
+    exact h1 Finset.univ
+  have hρobs_le : ∀ r : Fin k_obs, ρ_obs ≤ ρObs r := fun r => by
+    have h1 : ∀ s : Finset (Fin k_obs), r ∈ s → s.fold min 1 ρObs ≤ ρObs r := fun s hr => by
+      induction s using Finset.induction with
+      | empty => exact False.elim (Finset.notMem_empty _ hr)
+      | insert a s _ ih =>
+        rw [Finset.fold_insert_idem]
+        rcases Finset.mem_insert.mp hr with rfl | hmem
+        · exact min_le_left _ _
+        · exact (min_le_right _ _).trans (ih hmem)
+    exact h1 Finset.univ (Finset.mem_univ r)
+  -- Step 3: Simultaneous persistence radius `ρ_self > 0` for self- and mutual-crossings of `G`!
+  let DP : Finset (SphereS2 × SphereS2) := hG_self_fin.toFinset
+  obtain ⟨Vdp, hVdp_open, hVdp_pw⟩ := exists_pairwiseDisjoint_openNhds_finset_s2 DP
+  have hdp_box : ∀ p : SphereS2 × SphereS2, ∃ W₁ W₂ : Set SphereS2, ∃ r : ℝ,
+      IsOpen W₁ ∧ IsOpen W₂ ∧ 0 < r ∧
+      (p ∈ DP →
+        p.1 ∈ W₁ ∧ p.2 ∈ W₂ ∧ W₁ ⊆ U_zpos ∧ W₂ ⊆ U_zpos ∧ Disjoint W₁ W₂ ∧ W₁ ×ˢ W₂ ⊆ Vdp p ∧
+        ∀ (v w : Euc 2), ‖v‖ < r → ‖w‖ < r →
+          ∀ (ρ₁ ρ₂ : ℝ) (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂) (hb₁ : ‖v‖ + ρ₁ ≤ 1) (hb₂ : ‖w‖ + ρ₂ ≤ 1),
+          let S₁ := G.shiftFrame v ρ₁ hρ₁ hb₁
+          let S₂ := G.shiftFrame w ρ₂ hρ₂ hb₂
+          (∃! q : SphereS2 × SphereS2, q.1 ∈ W₁ ∧ q.2 ∈ W₂ ∧ S₁.core q.1 = S₂.core q.2) ∧
+          (∀ q : SphereS2 × SphereS2, q.1 ∈ W₁ → q.2 ∈ W₂ → S₁.core q.1 = S₂.core q.2 →
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D S₁ q.1)
+                (annularSphereLocalCoreMap4D S₂ q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) =
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1)
+                (annularSphereLocalCoreMap4D G p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2))) := fun p => by
+    by_cases hp : p ∈ DP
+    · have hp_set : p.1 ≠ p.2 ∧ G.core p.1 = G.core p.2 := hG_self_fin.mem_toFinset.mp hp
+      have hp_z := hG_self_zone p hp_set.1 hp_set.2
+      obtain ⟨U₁, U₂, hU1_o, hU2_o, hp1_U1, hp2_U2, hU12_sub⟩ :=
+        isOpen_prod_iff.mp (hVdp_open p hp).1 p.1 p.2 (hVdp_open p hp).2
+      -- Shrink `U₁, U₂` inside `U_zpos` and disjoint from each other (`p.1 ≠ p.2`)!
+      obtain ⟨r_sep, hr_sep_pos, hsep_disj⟩ :=
+        ⟨dist p.1 p.2 / 3, div_pos (dist_pos.mpr hp_set.1) (by norm_num),
+         Set.disjoint_left.mpr fun z h1 h2 => by
+           have hd := dist_triangle p.1 z p.2; rw [dist_comm p.1 z] at hd
+           have ha := Metric.mem_ball.mp h1; have hb := Metric.mem_ball.mp h2; linarith⟩
+      let V₁ := U₁ ∩ U_zpos ∩ Metric.ball p.1 r_sep
+      let V₂ := U₂ ∩ U_zpos ∩ Metric.ball p.2 r_sep
+      obtain ⟨W₁, W₂, r, hW1_o, hp1_W1, hW1_sub, hW2_o, hp2_W2, hW2_sub, hr_pos, _, hpers⟩ :=
+        exists_local_transverse_persistence_8d orient G G
+          ((hU1_o.inter hUz_open).inter Metric.isOpen_ball)
+          ((hU2_o.inter hUz_open).inter Metric.isOpen_ball)
+          p.1 p.2 ⟨⟨hp1_U1, hp_z.1⟩, Metric.mem_ball_self hr_sep_pos⟩
+          ⟨⟨hp2_U2, hp_z.2⟩, Metric.mem_ball_self hr_sep_pos⟩
+          hp_set.2 (hG_self_tr p hp_set.1 hp_set.2)
+      refine ⟨W₁, W₂, r, hW1_o, hW2_o, hr_pos, fun _ =>
+        ⟨hp1_W1, hp2_W2, fun z hz => (hW1_sub hz).1.2, fun z hz => (hW2_sub hz).1.2,
+         hsep_disj.mono (fun z hz => (hW1_sub hz).2) (fun z hz => (hW2_sub hz).2),
+         fun q hq => hU12_sub ⟨(hW1_sub hq.1).1.1, (hW2_sub hq.2).1.1⟩,
+         fun v w hv hw ρ₁ ρ₂ hρ₁ hρ₂ hb₁ hb₂ => hpers v w hv hw ρ₁ ρ₂ hρ₁ hρ₂ hb₁ hb₂⟩⟩
+    · exact ⟨∅, ∅, 1, isOpen_empty, isOpen_empty, one_pos, fun h => False.elim (hp h)⟩
+  choose Wdp1 Wdp2 rdp hWdp1_o hWdp2_o hrdp_pos hdp_spec using hdp_box
+  -- Outside `U_diag ∪ ⋃_{p ∈ DP} (Wdp1 p × Wdp2 p)`, `G.core x ≠ G.core y`, so compact separation gives `ρ_out > 0`!
+  let K_out : Set (SphereS2 × SphereS2) :=
+    ({q : SphereS2 × SphereS2 | dist q.1 q.2 < ε_diag} ∪ ⋃ p ∈ DP, Wdp1 p ×ˢ Wdp2 p)ᶜ
+  have hKout_cpt : IsCompact K_out := by
+    refine IsClosed.isCompact (IsOpen.isClosed_compl ?_)
+    exact (isOpen_Iio.preimage (continuous_fst.dist continuous_snd)).union
+      (isOpen_biUnion fun p _ => (hWdp1_o p).prod (hWdp2_o p))
+  have hKout_ne : ∀ q ∈ K_out, G.core q.1 ≠ G.core q.2 := fun q hq hEq => by
+    have hne : q.1 ≠ q.2 := fun h => hq (Or.inl (by rw [h, dist_self]; exact hεd_pos))
+    have hmem : q ∈ DP := hG_self_fin.mem_toFinset.mpr ⟨hne, hEq⟩
+    exact hq (Or.inr (mem_biUnion hmem ⟨(hdp_spec q hmem).1, (hdp_spec q hmem).2.1⟩))
+  have hρout_ex : ∃ ρ > 0, ∀ q ∈ K_out, ∀ v w : ClosedD2, ‖v.1‖ < ρ → ‖w.1‖ < ρ →
+      G.framing (q.1, v) ≠ G.framing (q.2, w) := by
+    let O_ne : Set ((SphereS2 × SphereS2) × (ClosedD2 × ClosedD2)) :=
+      {z | G.framing (z.1.1, z.2.1) ≠ G.framing (z.1.2, z.2.2)}
+    have hOne_open : IsOpen O_ne := isOpen_ne_fun
+      (G.framing.continuous.comp ((continuous_fst.comp continuous_fst).prodMk (continuous_fst.comp continuous_snd)))
+      (G.framing.continuous.comp ((continuous_snd.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd)))
+    have hpt : ∀ q : SphereS2 × SphereS2, ∃ ε > 0, q ∈ K_out →
+        Metric.ball q ε ×ˢ ({v : ClosedD2 | ‖v.1‖ < ε} ×ˢ {w : ClosedD2 | ‖w.1‖ < ε}) ⊆ O_ne := fun q => by
+      by_cases hq : q ∈ K_out
+      · rcases Metric.isOpen_iff.mp hOne_open (q, (⟨0, mem_closedBall_self zero_le_one⟩, ⟨0, mem_closedBall_self zero_le_one⟩))
+            (hKout_ne q hq) with ⟨ε, hε, hsub⟩
+        refine ⟨ε, hε, fun _ z hz => hsub ?_⟩
+        rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff]
+        exact ⟨Metric.mem_ball.mp hz.1, by simpa [Subtype.dist_eq, dist_eq_norm] using hz.2.1,
+          by simpa [Subtype.dist_eq, dist_eq_norm] using hz.2.2⟩
+      · exact ⟨1, one_pos, fun h => False.elim (hq h)⟩
+    choose rad hrad_pos hrad_sub using hpt
+    obtain ⟨t, ht_sub, ht_cov⟩ := hKout_cpt.elim_finite_subcover_image
+      (U := fun q => Metric.ball q (rad q)) (fun _ _ => Metric.isOpen_ball)
+      (fun q hq => mem_biUnion hq (Metric.mem_ball_self (hrad_pos q)))
+    by_cases ht : t.Nonempty
+    · refine ⟨t.inf' ht rad, (Finset.lt_inf'_iff ht).mpr fun c _ => hrad_pos c, fun q hq v w hv hw => ?_⟩
+      rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, hqc⟩
+      exact hrad_sub c (ht_sub hct) ⟨hqc, lt_of_lt_of_le hv (Finset.inf'_le rad hct), lt_of_lt_of_le hw (Finset.inf'_le rad hct)⟩
+    · exact ⟨1, one_pos, fun q hq _ _ _ _ => by
+        rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, _⟩; exact False.elim (ht ⟨c, hct⟩)⟩
+  obtain ⟨ρ_out, hρout_pos, hρout_spec⟩ := hρout_ex
+  let ρ_dp : ℝ := DP.fold min 1 rdp
+  have hρdp_pos : 0 < ρ_dp := by
+    have h1 : ∀ s : Finset (SphereS2 × SphereS2), 0 < s.fold min 1 rdp := fun s => by
+      induction s using Finset.induction with
+      | empty => exact one_pos
+      | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hrdp_pos a) ih
+    exact h1 DP
+  have hρdp_le : ∀ p ∈ DP, ρ_dp ≤ rdp p := fun p hp => by
+    have h1 : ∀ s : Finset (SphereS2 × SphereS2), p ∈ s → s.fold min 1 rdp ≤ rdp p := fun s hps => by
+      induction s using Finset.induction with
+      | empty => exact False.elim (Finset.notMem_empty _ hps)
+      | insert a s _ ih =>
+        rw [Finset.fold_insert_idem]
+        rcases Finset.mem_insert.mp hps with rfl | hmem
+        · exact min_le_left _ _
+        · exact (min_le_right _ _).trans (ih hmem)
+    exact h1 DP hp
+  let ρ_self : ℝ := min (min ρ_diag ρ_out) ρ_dp
+  have hρself_pos : 0 < ρ_self := lt_min (lt_min hρd_pos hρout_pos) hρdp_pos
+  -- Step 4: Persistence radius `ρ_T > 0` for each external sphere `T b` (keeping crossings in `U_zpos`)!
+  have hρT_ex : ∀ b : Fin m, ∃ ρ > 0,
+      ∀ (v : Euc 2), ‖v‖ < ρ → ∀ (r : ℝ) (hr : 0 < r) (hb : ‖v‖ + r ≤ 1),
+        let gV := G.shiftFrame v r hr hb
+        ∃ (hfinV : {p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2}.Finite),
+          (∀ y x : SphereS2, (T b).core y = gV.core x → -1 / 4 < x.1 2) ∧
+          (∀ p : SphereS2 × SphereS2, (T b).core p.1 = gV.core p.2 →
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1)
+              (annularSphereLocalCoreMap4D gV p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2} := hfinV.fintype
+           letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2} := (hT_fin b).fintype
+           (∑ p : {p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2},
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1.1)
+                (annularSphereLocalCoreMap4D gV p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2)) =
+            ∑ p : {p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2},
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1.1)
+                (annularSphereLocalCoreMap4D G p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2)) := fun b => by
+    let DT : Finset (SphereS2 × SphereS2) := (hT_fin b).toFinset
+    obtain ⟨VT, hVT_open, hVT_pw⟩ := exists_pairwiseDisjoint_openNhds_finset_s2 DT
+    have hbox : ∀ p : SphereS2 × SphereS2, ∃ W₁ W₂ : Set SphereS2, ∃ r : ℝ,
+        IsOpen W₁ ∧ IsOpen W₂ ∧ 0 < r ∧
+        (p ∈ DT → p.1 ∈ W₁ ∧ p.2 ∈ W₂ ∧ W₂ ⊆ U_zpos ∧ W₁ ×ˢ W₂ ⊆ VT p ∧
+          ∀ (v : Euc 2), ‖v‖ < r → ∀ (ρ : ℝ) (hρ : 0 < ρ) (hb : ‖v‖ + ρ ≤ 1),
+            let gV := G.shiftFrame v ρ hρ hb
+            (∃! q : SphereS2 × SphereS2, q.1 ∈ W₁ ∧ q.2 ∈ W₂ ∧ (T b).core q.1 = gV.core q.2) ∧
+            (∀ q : SphereS2 × SphereS2, q.1 ∈ W₁ → q.2 ∈ W₂ → (T b).core q.1 = gV.core q.2 →
+              manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) q.1)
+                  (annularSphereLocalCoreMap4D gV q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) =
+                manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) p.1)
+                  (annularSphereLocalCoreMap4D G p.2) (sphereLocalCoord4D p.1) (sphereLocalCoord4D p.2))) := fun p => by
+      by_cases hp : p ∈ DT
+      · have hp_eq : (T b).core p.1 = G.core p.2 := (hT_fin b).mem_toFinset.mp hp
+        obtain ⟨U₁, U₂, hU1_o, hU2_o, hp1_U1, hp2_U2, hU12_sub⟩ :=
+          isOpen_prod_iff.mp (hVT_open p hp).1 p.1 p.2 (hVT_open p hp).2
+        obtain ⟨W₁, W₂, r, hW1_o, hp1_W1, hW1_sub, hW2_o, hp2_W2, hW2_sub, hr_pos, _, hpers⟩ :=
+          exists_local_transverse_persistence_8d orient (T b) G hU1_o (hU2_o.inter hUz_open)
+            p.1 p.2 hp1_U1 ⟨hp2_U2, hT_zone b p.1 p.2 hp_eq⟩ hp_eq (hT_tr b p.1 p.2 hp_eq)
+        refine ⟨W₁, W₂, r, hW1_o, hW2_o, hr_pos, fun _ =>
+          ⟨hp1_W1, hp2_W2, fun z hz => (hW2_sub hz).2, fun q hq => hU12_sub ⟨hW1_sub hq.1, (hW2_sub hq.2).1⟩,
+           fun v hv ρ hρ hb => by
+            have h0 := hpers 0 v (by rw [norm_zero]; exact hr_pos) hv 1 ρ one_pos hρ (by simp) hb
+            have hT0 : ((T b).shiftFrame 0 1 one_pos (by simp)).core = (T b).core := by
+              funext y; change (T b).framing (y, ⟨0 + (1 : ℝ) • 0, _⟩) = (T b).core y
+              simp [AnnularCInfFramedSphere.core]
+            have hT0_loc : ∀ y, annularSphereLocalCoreMap4D ((T b).shiftFrame 0 1 one_pos (by simp)) y =
+                annularSphereLocalCoreMap4D (T b) y := fun y => by
+              funext u; change (T b).extMap (sphereLocalParam4D y u, 0 + (1 : ℝ) • 0) = _
+              simp [annularSphereLocalCoreMap4D]
+            simpa only [hT0, hT0_loc] using h0⟩⟩
+      · exact ⟨∅, ∅, 1, isOpen_empty, isOpen_empty, one_pos, fun h => False.elim (hp h)⟩
+    choose WT1 WT2 rT hWT1_o hWT2_o hrT_pos hWT_spec using hbox
+    let KT_out : Set (SphereS2 × SphereS2) := (⋃ p ∈ DT, WT1 p ×ˢ WT2 p)ᶜ
+    have hKT_cpt : IsCompact KT_out := IsClosed.isCompact (IsOpen.isClosed_compl (isOpen_biUnion fun p _ => (hWT1_o p).prod (hWT2_o p)))
+    have hKT_ne : ∀ q ∈ KT_out, (T b).core q.1 ≠ G.core q.2 := fun q hq hEq =>
+      hq (mem_biUnion ((hT_fin b).mem_toFinset.mpr hEq) ⟨(hWT_spec q ((hT_fin b).mem_toFinset.mpr hEq)).1,
+        (hWT_spec q ((hT_fin b).mem_toFinset.mpr hEq)).2.1⟩)
+    have hρT_out : ∃ ρ > 0, ∀ q ∈ KT_out, ∀ v : ClosedD2, ‖v.1‖ < ρ → (T b).core q.1 ≠ G.framing (q.2, v) := by
+      let O_ne : Set ((SphereS2 × SphereS2) × ClosedD2) := {z | (T b).core z.1.1 ≠ G.framing (z.1.2, z.2)}
+      have hOne_o : IsOpen O_ne := isOpen_ne_fun
+        ((T b).core.continuous.comp (continuous_fst.comp continuous_fst))
+        (G.framing.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd))
+      have hpt : ∀ q : SphereS2 × SphereS2, ∃ ε > 0, q ∈ KT_out →
+          Metric.ball q ε ×ˢ {v : ClosedD2 | ‖v.1‖ < ε} ⊆ O_ne := fun q => by
+        by_cases hq : q ∈ KT_out
+        · rcases Metric.isOpen_iff.mp hOne_o (q, ⟨0, mem_closedBall_self zero_le_one⟩) (hKT_ne q hq) with ⟨ε, hε, hsub⟩
+          refine ⟨ε, hε, fun _ z hz => hsub ?_⟩
+          rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+          exact ⟨Metric.mem_ball.mp hz.1, by simpa [Subtype.dist_eq, dist_eq_norm] using hz.2⟩
+        · exact ⟨1, one_pos, fun h => False.elim (hq h)⟩
+      choose rad hrad_pos hrad_sub using hpt
+      obtain ⟨t, ht_sub, ht_cov⟩ := hKT_cpt.elim_finite_subcover_image
+        (U := fun q => Metric.ball q (rad q)) (fun _ _ => Metric.isOpen_ball)
+        (fun q hq => mem_biUnion hq (Metric.mem_ball_self (hrad_pos q)))
+      by_cases ht : t.Nonempty
+      · refine ⟨t.inf' ht rad, (Finset.lt_inf'_iff ht).mpr fun c _ => hrad_pos c, fun q hq v hv => ?_⟩
+        rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, hqc⟩
+        exact hrad_sub c (ht_sub hct) ⟨hqc, lt_of_lt_of_le hv (Finset.inf'_le rad hct)⟩
+      · exact ⟨1, one_pos, fun q hq _ _ => by rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, _⟩; exact False.elim (ht ⟨c, hct⟩)⟩
+    obtain ⟨ρ_To, hρTo_pos, hρTo_spec⟩ := hρT_out
+    let ρ_Ti : ℝ := DT.fold min 1 rT
+    have hρTi_pos : 0 < ρ_Ti := by
+      have h1 : ∀ s : Finset (SphereS2 × SphereS2), 0 < s.fold min 1 rT := fun s => by
+        induction s using Finset.induction with
+        | empty => exact one_pos
+        | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hrT_pos a) ih
+      exact h1 DT
+    have hρTi_le : ∀ p ∈ DT, ρ_Ti ≤ rT p := fun p hp => by
+      have h1 : ∀ s : Finset (SphereS2 × SphereS2), p ∈ s → s.fold min 1 rT ≤ rT p := fun s hps => by
+        induction s using Finset.induction with
+        | empty => exact False.elim (Finset.notMem_empty _ hps)
+        | insert a s _ ih =>
+          rw [Finset.fold_insert_idem]
+          rcases Finset.mem_insert.mp hps with rfl | hmem
+          · exact min_le_left _ _
+          · exact (min_le_right _ _).trans (ih hmem)
+      exact h1 DT hp
+    refine ⟨min ρ_To ρ_Ti, lt_min hρTo_pos hρTi_pos, fun v hv r hr hb gV => ?_⟩
+    have hv_o : ‖v‖ < ρ_To := lt_of_lt_of_le hv (min_le_left _ _)
+    have hv_i : ‖v‖ < ρ_Ti := lt_of_lt_of_le hv (min_le_right _ _)
+    have hsol : ∀ p : DT, ∃! q : SphereS2 × SphereS2, q.1 ∈ WT1 p.1 ∧ q.2 ∈ WT2 p.1 ∧ (T b).core q.1 = gV.core q.2 :=
+      fun p => ((hWT_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρTi_le p.1 p.2)) r hr hb).1
+    let φ : DT → SphereS2 × SphereS2 := fun p => (hsol p).choose
+    have hφ_spec : ∀ p : DT, (φ p).1 ∈ WT1 p.1 ∧ (φ p).2 ∈ WT2 p.1 ∧ (T b).core (φ p).1 = gV.core (φ p).2 :=
+      fun p => (hsol p).choose_spec.1
+    have hset_eq : {q : SphereS2 × SphereS2 | (T b).core q.1 = gV.core q.2} = Set.range φ := by
+      ext q; constructor
+      · intro hq
+        have hnot_out : q ∉ KT_out := fun hout =>
+          hρTo_spec q hout ⟨v, mem_closedBall_zero_iff.mpr (by linarith)⟩ hv_o
+            (by simpa [gV, AnnularCInfFramedSphere.shiftFrame, AnnularCInfFramedSphere.core] using hq)
+        simp only [KT_out, mem_compl_iff, not_not, mem_iUnion, exists_prop] at hnot_out
+        obtain ⟨p, hp, hqW⟩ := hnot_out
+        exact ⟨⟨p, hp⟩, ((hsol ⟨p, hp⟩).choose_spec.2 q ⟨hqW.1, hqW.2, hq⟩).symm⟩
+      · rintro ⟨p, rfl⟩; exact (hφ_spec p).2.2
+    have hfinV : {q : SphereS2 × SphereS2 | (T b).core q.1 = gV.core q.2}.Finite := by
+      rw [hset_eq]; exact Set.finite_range φ
+    have hφ_inj : Function.Injective φ := fun p₁ p₂ hEq => by
+      by_contra hne
+      have hne1 : p₁.1 ≠ p₂.1 := fun h => hne (Subtype.ext h)
+      have hm1 : φ p₁ ∈ VT p₁.1 := (hWT_spec p₁.1 p₁.2).2.2.2.1 ⟨(hφ_spec p₁).1, (hφ_spec p₁).2.1⟩
+      have hm2 : φ p₂ ∈ VT p₂.1 := (hWT_spec p₂.1 p₂.2).2.2.2.1 ⟨(hφ_spec p₂).1, (hφ_spec p₂).2.1⟩
+      exact Set.disjoint_left.mp (hVT_pw p₁.1 p₁.2 p₂.1 p₂.2 hne1) hm1 (hEq ▸ hm2)
+    refine ⟨hfinV, ?_, ?_, ?_⟩
+    · intro y x hEq
+      have hmem : (y, x) ∈ Set.range φ := hset_eq ▸ hEq
+      obtain ⟨p, hp⟩ := hmem
+      have h2 := (hφ_spec p).2.1; rw [hp] at h2; exact (hWT_spec p.1 p.2).2.2.1 h2
+    · intro q hq
+      obtain ⟨p, rfl⟩ := hset_eq ▸ hq
+      rw [((hWT_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρTi_le p.1 p.2)) r hr hb).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2]
+      exact hT_tr b p.1.1 p.1.2 ((hT_fin b).mem_toFinset.mp p.2)
+    · letI : Fintype {q : SphereS2 × SphereS2 | (T b).core q.1 = gV.core q.2} := hfinV.fintype
+      letI : Fintype {q : SphereS2 × SphereS2 | (T b).core q.1 = G.core q.2} := (hT_fin b).fintype
+      let e1 : {q : SphereS2 × SphereS2 | (T b).core q.1 = G.core q.2} ≃ DT :=
+        { toFun := fun q => ⟨q.1, (hT_fin b).mem_toFinset.mpr q.2⟩
+          invFun := fun p => ⟨p.1, (hT_fin b).mem_toFinset.mp p.2⟩
+          left_inv := fun _ => rfl; right_inv := fun _ => rfl }
+      let e2 : DT ≃ {q : SphereS2 × SphereS2 | (T b).core q.1 = gV.core q.2} :=
+        Equiv.ofBijective (fun p => ⟨φ p, (hφ_spec p).2.2⟩)
+          ⟨fun a b h => hφ_inj (congrArg Subtype.val h), fun ⟨q, hq⟩ => by
+            obtain ⟨p, hp⟩ := hset_eq ▸ hq; exact ⟨p, Subtype.ext hp⟩⟩
+      refine (Fintype.sum_equiv (e1.trans e2).symm _ _ fun q => ?_)
+      obtain ⟨p, rfl⟩ := e2.surjective q
+      simp only [Equiv.symm_trans_apply, Equiv.symm_apply_apply, e1, e2, Equiv.coe_fn_mk, Equiv.ofBijective_apply]
+      exact ((hWT_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρTi_le p.1 p.2)) r hr hb).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2
+  choose ρT hρT_pos hρT_spec using hρT_ex
+  -- Step 5: Persistence radius `ρ_F > 0` for each external disc `F j` (using `exists_local_transverse_persistence_6d`)!
+  have hρF_ex : ∀ j : Fin n, ∃ ρ > 0,
+      ∀ (v : Euc 2), ‖v‖ < ρ → ∀ (r : ℝ) (hr : 0 < r) (hb : ‖v‖ + r ≤ 1),
+        let gV := G.shiftFrame v r hr hb
+        ∃ (hfinV : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gV.core p.2}.Finite),
+          (∀ u x, (F j).core u = gV.core x → -1 / 4 < x.1 2) ∧
+          (∀ p : ClosedD2 × SphereS2, (F j).core p.1 = gV.core p.2 →
+            manifoldTransverseSign4D orient (discCoreMap4D (F j))
+              (annularSphereLocalCoreMap4D gV p.2) p.1.1 (sphereLocalCoord4D p.2) ≠ 0) ∧
+          (letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gV.core p.2} := hfinV.fintype
+           letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = G.core p.2} := (hF_fin j).fintype
+           (∑ p : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gV.core p.2},
+              manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                (annularSphereLocalCoreMap4D gV p.1.2) p.1.1.1 (sphereLocalCoord4D p.1.2)) =
+            ∑ p : {p : ClosedD2 × SphereS2 | (F j).core p.1 = G.core p.2},
+              manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                (annularSphereLocalCoreMap4D G p.1.2) p.1.1.1 (sphereLocalCoord4D p.1.2)) := fun j => by
+    let DF : Finset (ClosedD2 × SphereS2) := (hF_fin j).toFinset
+    obtain ⟨VF, hVF_open, hVF_pw⟩ := exists_pairwiseDisjoint_openNhds_finset_s2 DF
+    have hbox : ∀ p : ClosedD2 × SphereS2, ∃ W₁ : Set ClosedD2, ∃ W₂ : Set SphereS2, ∃ r : ℝ,
+        IsOpen W₁ ∧ IsOpen W₂ ∧ 0 < r ∧
+        (p ∈ DF → p.1 ∈ W₁ ∧ p.2 ∈ W₂ ∧ W₂ ⊆ U_zpos ∧ W₁ ×ˢ W₂ ⊆ VF p ∧
+          ∀ (v : Euc 2), ‖v‖ < r → ∀ (ρ : ℝ) (hρ : 0 < ρ) (hb : ‖v‖ + ρ ≤ 1),
+            let gV := G.shiftFrame v ρ hρ hb
+            (∃! q : ClosedD2 × SphereS2, q.1 ∈ W₁ ∧ q.2 ∈ W₂ ∧ (F j).core q.1 = gV.core q.2) ∧
+            (∀ q : ClosedD2 × SphereS2, q.1 ∈ W₁ → q.2 ∈ W₂ → (F j).core q.1 = gV.core q.2 →
+              manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                  (annularSphereLocalCoreMap4D gV q.2) q.1.1 (sphereLocalCoord4D q.2) =
+                manifoldTransverseSign4D orient (discCoreMap4D (F j))
+                  (annularSphereLocalCoreMap4D G p.2) p.1.1 (sphereLocalCoord4D p.2))) := fun p => by
+      by_cases hp : p ∈ DF
+      · have hp_eq : (F j).core p.1 = G.core p.2 := (hF_fin j).mem_toFinset.mp hp
+        have hp_op : p.1.1 ∈ OpenD2 := hF_open j p.1 p.2 hp_eq
+        obtain ⟨U₁, U₂, hU1_o, hU2_o, hp1_U1, hp2_U2, hU12_sub⟩ :=
+          isOpen_prod_iff.mp (hVF_open p hp).1 p.1 p.2 (hVF_open p hp).2
+        obtain ⟨r₁, hr₁_pos, hr₁_sub⟩ := Metric.isOpen_iff.mp hU1_o p.1 hp1_U1
+        obtain ⟨r₂, hr₂_pos, hr₂_sub⟩ := Metric.isOpen_iff.mp (Metric.isOpen_ball : IsOpen OpenD2) p.1.1 hp_op
+        let r_a := min r₁ r₂
+        have hra_pos : 0 < r_a := lt_min hr₁_pos hr₂_pos
+        have hF_cd : ContMDiffOn (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D (F j)) (Metric.ball p.1.1 r_a) :=
+          ((F j).contMDiff_extMap.comp (euc4ProdCLE.symm.contDiff.comp (contDiff_id.prodMk contDiff_const)).contMDiff).contMDiffOn
+        have hF_pt : discCoreMap4D (F j) p.1.1 = G.core p.2 := by
+          rw [← hp_eq]; unfold discCoreMap4D; exact (F j).extMap_eq (p.1, ⟨0, mem_closedBall_self zero_le_one⟩)
+        obtain ⟨W_a, W_x, r, hWa_o, hp1_Wa, hWa_sub, hWx_o, hp2_Wx, hWx_sub, hr_pos, _, hpers⟩ :=
+          exists_local_transverse_persistence_6d orient G Metric.isOpen_ball hF_cd (Metric.mem_ball_self hra_pos)
+            (hU2_o.inter hUz_open) p.2 ⟨hp2_U2, hF_zone j p.1 p.2 hp_eq⟩ hF_pt (hF_tr j p.1 p.2 hp_eq)
+        let W₁ : Set ClosedD2 := Subtype.val ⁻¹' W_a
+        have hW1_o : IsOpen W₁ := hWa_o.preimage continuous_subtype_val
+        have hW1_sub : W₁ ⊆ U₁ := fun u hu => hr₁_sub (by
+          rw [Metric.mem_ball, Subtype.dist_eq]
+          exact Metric.mem_ball.mp (Metric.ball_subset_ball (min_le_left _ _) (hWa_sub hu)))
+        refine ⟨W₁, W_x, r, hW1_o, hWx_o, hr_pos, fun _ =>
+          ⟨hp1_Wa, hp2_Wx, fun z hz => (hWx_sub hz).2, fun q hq => hU12_sub ⟨hW1_sub hq.1, (hWx_sub hq.2).1⟩,
+           fun v hv ρ hρ hb => by
+            have h6 := hpers v hv ρ hρ hb
+            have hcore_eq : ∀ u : ClosedD2, discCoreMap4D (F j) u.1 = (F j).core u := fun u => by
+              unfold discCoreMap4D; exact (F j).extMap_eq (u, ⟨0, mem_closedBall_self zero_le_one⟩)
+            constructor
+            · obtain ⟨⟨a, x⟩, ⟨haW, hxW, hax⟩, huniq⟩ := h6.1
+              have ha_cl : a ∈ ClosedD2 := Metric.ball_subset_closedBall (hr₂_sub (Metric.ball_subset_ball (min_le_right _ _) (hWa_sub haW)))
+              refine ⟨(⟨a, ha_cl⟩, x), ⟨haW, hxW, (hcore_eq ⟨a, ha_cl⟩).symm.trans hax⟩, ?_⟩
+              rintro ⟨u, y⟩ ⟨huW, hyW, huy⟩
+              have hpair := huniq (u.1, y) ⟨huW, hyW, (hcore_eq u).trans huy⟩
+              exact Prod.ext (Subtype.ext (congrArg Prod.fst hpair)) (congrArg Prod.snd hpair)
+            · rintro ⟨u, y⟩ huW hyW huy
+              exact h6.2 (u.1, y) huW hyW ((hcore_eq u).trans huy)⟩⟩
+      · exact ⟨∅, ∅, 1, isOpen_empty, isOpen_empty, one_pos, fun h => False.elim (hp h)⟩
+    choose WF1 WF2 rF hWF1_o hWF2_o hrF_pos hWF_spec using hbox
+    let KF_out : Set (ClosedD2 × SphereS2) := (⋃ p ∈ DF, WF1 p ×ˢ WF2 p)ᶜ
+    have hKF_cpt : IsCompact KF_out := IsClosed.isCompact (IsOpen.isClosed_compl (isOpen_biUnion fun p _ => (hWF1_o p).prod (hWF2_o p)))
+    have hKF_ne : ∀ q ∈ KF_out, (F j).core q.1 ≠ G.core q.2 := fun q hq hEq =>
+      hq (mem_biUnion ((hF_fin j).mem_toFinset.mpr hEq) ⟨(hWF_spec q ((hF_fin j).mem_toFinset.mpr hEq)).1,
+        (hWF_spec q ((hF_fin j).mem_toFinset.mpr hEq)).2.1⟩)
+    have hρF_out : ∃ ρ > 0, ∀ q ∈ KF_out, ∀ v : ClosedD2, ‖v.1‖ < ρ → (F j).core q.1 ≠ G.framing (q.2, v) := by
+      let O_ne : Set ((ClosedD2 × SphereS2) × ClosedD2) := {z | (F j).core z.1.1 ≠ G.framing (z.1.2, z.2)}
+      have hOne_o : IsOpen O_ne := isOpen_ne_fun
+        ((F j).core.continuous.comp (continuous_fst.comp continuous_fst))
+        (G.framing.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd))
+      have hpt : ∀ q : ClosedD2 × SphereS2, ∃ ε > 0, q ∈ KF_out →
+          Metric.ball q ε ×ˢ {v : ClosedD2 | ‖v.1‖ < ε} ⊆ O_ne := fun q => by
+        by_cases hq : q ∈ KF_out
+        · rcases Metric.isOpen_iff.mp hOne_o (q, ⟨0, mem_closedBall_self zero_le_one⟩) (hKF_ne q hq) with ⟨ε, hε, hsub⟩
+          refine ⟨ε, hε, fun _ z hz => hsub ?_⟩
+          rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+          exact ⟨Metric.mem_ball.mp hz.1, by simpa [Subtype.dist_eq, dist_eq_norm] using hz.2⟩
+        · exact ⟨1, one_pos, fun h => False.elim (hq h)⟩
+      choose rad hrad_pos hrad_sub using hpt
+      obtain ⟨t, ht_sub, ht_cov⟩ := hKF_cpt.elim_finite_subcover_image
+        (U := fun q => Metric.ball q (rad q)) (fun _ _ => Metric.isOpen_ball)
+        (fun q hq => mem_biUnion hq (Metric.mem_ball_self (hrad_pos q)))
+      by_cases ht : t.Nonempty
+      · refine ⟨t.inf' ht rad, (Finset.lt_inf'_iff ht).mpr fun c _ => hrad_pos c, fun q hq v hv => ?_⟩
+        rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, hqc⟩
+        exact hrad_sub c (ht_sub hct) ⟨hqc, lt_of_lt_of_le hv (Finset.inf'_le rad hct)⟩
+      · exact ⟨1, one_pos, fun q hq _ _ => by rcases mem_iUnion₂.mp (ht_cov hq) with ⟨c, hct, _⟩; exact False.elim (ht ⟨c, hct⟩)⟩
+    obtain ⟨ρ_Fo, hρFo_pos, hρFo_spec⟩ := hρF_out
+    let ρ_Fi : ℝ := DF.fold min 1 rF
+    have hρFi_pos : 0 < ρ_Fi := by
+      have h1 : ∀ s : Finset (ClosedD2 × SphereS2), 0 < s.fold min 1 rF := fun s => by
+        induction s using Finset.induction with
+        | empty => exact one_pos
+        | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hrF_pos a) ih
+      exact h1 DF
+    have hρFi_le : ∀ p ∈ DF, ρ_Fi ≤ rF p := fun p hp => by
+      have h1 : ∀ s : Finset (ClosedD2 × SphereS2), p ∈ s → s.fold min 1 rF ≤ rF p := fun s hps => by
+        induction s using Finset.induction with
+        | empty => exact False.elim (Finset.notMem_empty _ hps)
+        | insert a s _ ih =>
+          rw [Finset.fold_insert_idem]
+          rcases Finset.mem_insert.mp hps with rfl | hmem
+          · exact min_le_left _ _
+          · exact (min_le_right _ _).trans (ih hmem)
+      exact h1 DF hp
+    refine ⟨min ρ_Fo ρ_Fi, lt_min hρFo_pos hρFi_pos, fun v hv r hr hb gV => ?_⟩
+    have hv_o : ‖v‖ < ρ_Fo := lt_of_lt_of_le hv (min_le_left _ _)
+    have hv_i : ‖v‖ < ρ_Fi := lt_of_lt_of_le hv (min_le_right _ _)
+    have hsol : ∀ p : DF, ∃! q : ClosedD2 × SphereS2, q.1 ∈ WF1 p.1 ∧ q.2 ∈ WF2 p.1 ∧ (F j).core q.1 = gV.core q.2 :=
+      fun p => ((hWF_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρFi_le p.1 p.2)) r hr hb).1
+    let φ : DF → ClosedD2 × SphereS2 := fun p => (hsol p).choose
+    have hφ_spec : ∀ p : DF, (φ p).1 ∈ WF1 p.1 ∧ (φ p).2 ∈ WF2 p.1 ∧ (F j).core (φ p).1 = gV.core (φ p).2 :=
+      fun p => (hsol p).choose_spec.1
+    have hset_eq : {q : ClosedD2 × SphereS2 | (F j).core q.1 = gV.core q.2} = Set.range φ := by
+      ext q; constructor
+      · intro hq
+        have hnot_out : q ∉ KF_out := fun hout =>
+          hρFo_spec q hout ⟨v, mem_closedBall_zero_iff.mpr (by linarith)⟩ hv_o
+            (by simpa [gV, AnnularCInfFramedSphere.shiftFrame, AnnularCInfFramedSphere.core] using hq)
+        simp only [KF_out, mem_compl_iff, not_not, mem_iUnion, exists_prop] at hnot_out
+        obtain ⟨p, hp, hqW⟩ := hnot_out
+        exact ⟨⟨p, hp⟩, ((hsol ⟨p, hp⟩).choose_spec.2 q ⟨hqW.1, hqW.2, hq⟩).symm⟩
+      · rintro ⟨p, rfl⟩; exact (hφ_spec p).2.2
+    have hfinV : {q : ClosedD2 × SphereS2 | (F j).core q.1 = gV.core q.2}.Finite := by
+      rw [hset_eq]; exact Set.finite_range φ
+    have hφ_inj : Function.Injective φ := fun p₁ p₂ hEq => by
+      by_contra hne
+      have hne1 : p₁.1 ≠ p₂.1 := fun h => hne (Subtype.ext h)
+      have hm1 : φ p₁ ∈ VF p₁.1 := (hWF_spec p₁.1 p₁.2).2.2.2.1 ⟨(hφ_spec p₁).1, (hφ_spec p₁).2.1⟩
+      have hm2 : φ p₂ ∈ VF p₂.1 := (hWF_spec p₂.1 p₂.2).2.2.2.1 ⟨(hφ_spec p₂).1, (hφ_spec p₂).2.1⟩
+      exact Set.disjoint_left.mp (hVF_pw p₁.1 p₁.2 p₂.1 p₂.2 hne1) hm1 (hEq ▸ hm2)
+    refine ⟨hfinV, ?_, ?_, ?_⟩
+    · intro u x hEq
+      obtain ⟨p, hp⟩ := hset_eq ▸ hEq
+      have h2 := (hφ_spec p).2.1; rw [hp] at h2; exact (hWF_spec p.1 p.2).2.2.1 h2
+    · intro q hq
+      obtain ⟨p, rfl⟩ := hset_eq ▸ hq
+      rw [((hWF_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρFi_le p.1 p.2)) r hr hb).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2]
+      exact hF_tr j p.1.1 p.1.2 ((hF_fin j).mem_toFinset.mp p.2)
+    · letI : Fintype {q : ClosedD2 × SphereS2 | (F j).core q.1 = gV.core q.2} := hfinV.fintype
+      letI : Fintype {q : ClosedD2 × SphereS2 | (F j).core q.1 = G.core q.2} := (hF_fin j).fintype
+      let e1 : {q : ClosedD2 × SphereS2 | (F j).core q.1 = G.core q.2} ≃ DF :=
+        { toFun := fun q => ⟨q.1, (hF_fin j).mem_toFinset.mpr q.2⟩
+          invFun := fun p => ⟨p.1, (hF_fin j).mem_toFinset.mp p.2⟩
+          left_inv := fun _ => rfl; right_inv := fun _ => rfl }
+      let e2 : DF ≃ {q : ClosedD2 × SphereS2 | (F j).core q.1 = gV.core q.2} :=
+        Equiv.ofBijective (fun p => ⟨φ p, (hφ_spec p).2.2⟩)
+          ⟨fun a b h => hφ_inj (congrArg Subtype.val h), fun ⟨q, hq⟩ => by
+            obtain ⟨p, hp⟩ := hset_eq ▸ hq; exact ⟨p, Subtype.ext hp⟩⟩
+      refine (Fintype.sum_equiv (e1.trans e2).symm _ _ fun q => ?_)
+      obtain ⟨p, rfl⟩ := e2.surjective q
+      simp only [Equiv.symm_trans_apply, Equiv.symm_apply_apply, e1, e2, Equiv.coe_fn_mk, Equiv.ofBijective_apply]
+      exact ((hWF_spec p.1 p.2).2.2.2.2 v (lt_of_lt_of_le hv_i (hρFi_le p.1 p.2)) r hr hb).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2
+  choose ρF hρF_pos hρF_spec using hρF_ex
+  let ρ_T : ℝ := Finset.univ.fold min 1 ρT
+  let ρ_F : ℝ := Finset.univ.fold min 1 ρF
+  have hρT_all_pos : 0 < ρ_T := by
+    have h1 : ∀ s : Finset (Fin m), 0 < s.fold min 1 ρT := fun s => by
+      induction s using Finset.induction with
+      | empty => exact one_pos
+      | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hρT_pos a) ih
+    exact h1 Finset.univ
+  have hρF_all_pos : 0 < ρ_F := by
+    have h1 : ∀ s : Finset (Fin n), 0 < s.fold min 1 ρF := fun s => by
+      induction s using Finset.induction with
+      | empty => exact one_pos
+      | insert a s _ ih => rw [Finset.fold_insert_idem]; exact lt_min (hρF_pos a) ih
+    exact h1 Finset.univ
+  have hρT_le : ∀ b : Fin m, ρ_T ≤ ρT b := fun b => by
+    have h1 : ∀ s : Finset (Fin m), b ∈ s → s.fold min 1 ρT ≤ ρT b := fun s hb => by
+      induction s using Finset.induction with
+      | empty => exact False.elim (Finset.notMem_empty _ hb)
+      | insert a s _ ih =>
+        rw [Finset.fold_insert_idem]
+        rcases Finset.mem_insert.mp hb with rfl | hmem
+        · exact min_le_left _ _
+        · exact (min_le_right _ _).trans (ih hmem)
+    exact h1 Finset.univ (Finset.mem_univ b)
+  have hρF_le : ∀ j : Fin n, ρ_F ≤ ρF j := fun j => by
+    have h1 : ∀ s : Finset (Fin n), j ∈ s → s.fold min 1 ρF ≤ ρF j := fun s hj => by
+      induction s using Finset.induction with
+      | empty => exact False.elim (Finset.notMem_empty _ hj)
+      | insert a s _ ih =>
+        rw [Finset.fold_insert_idem]
+        rcases Finset.mem_insert.mp hj with rfl | hmem
+        · exact min_le_left _ _
+        · exact (min_le_right _ _).trans (ih hmem)
+    exact h1 Finset.univ (Finset.mem_univ j)
+  -- Step 6: Pick `ρ_all` and `v₁ = (ρ_all/4, 0)`, `v₂ = (-ρ_all/4, 0)`, `r₀ = ρ_all/4`!
+  let ρ_all : ℝ := min (min ρ_self ρ_obs) (min (min ρ_T ρ_F) (min η_max (1 / 4)))
+  have hρall_pos : 0 < ρ_all :=
+    lt_min (lt_min hρself_pos hρobs_pos) (lt_min (lt_min hρT_all_pos hρF_all_pos) (lt_min hη_max (by norm_num)))
+  let v₁ : Euc 2 := WithLp.toLp 2 ![ρ_all / 4, 0]
+  let v₂ : Euc 2 := WithLp.toLp 2 ![-(ρ_all / 4), 0]
+  let r₀ : ℝ := ρ_all / 4
+  have hr₀_pos : 0 < r₀ := by positivity
+  have hv₁_norm : ‖v₁‖ = ρ_all / 4 := by
+    rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+    simp only [v₁, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Real.norm_eq_abs, sq_abs]
+    rw [zero_pow (by norm_num), add_zero, Real.sqrt_sq (by positivity)]
+  have hv₂_norm : ‖v₂‖ = ρ_all / 4 := by
+    rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+    simp only [v₂, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Real.norm_eq_abs, sq_abs, neg_sq]
+    rw [zero_pow (by norm_num), add_zero, Real.sqrt_sq (by positivity)]
+  have hρall_le14 : ρ_all ≤ 1 / 4 := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+  have hb₁ : ‖v₁‖ + r₀ ≤ 1 := by rw [hv₁_norm]; linarith
+  have hb₂ : ‖v₂‖ + r₀ ≤ 1 := by rw [hv₂_norm]; linarith
+  have hv12_ne : v₁ ≠ v₂ := fun h => by
+    have h0 := congrArg (fun u : Euc 2 => u 0) h; simp only [v₁, v₂, WithLp.ofLp_toLp, Matrix.cons_val_zero] at h0; linarith
+  have hρall_lt_η : ρ_all / 4 < η_max := by
+    have hle : ρ_all ≤ η_max := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)); linarith
+  let gPos := G.shiftFrame v₁ r₀ hr₀_pos hb₁
+  let gNeg0 := G.shiftFrame v₂ r₀ hr₀_pos hb₂
+  let gNeg := gNeg0.reverseOrientZ4D
+  have hself_pair : ∀ (u w : Euc 2) (hu : ‖u‖ < ρ_self) (hw : ‖w‖ < ρ_self)
+      (hbu : ‖u‖ + r₀ ≤ 1) (hbw : ‖w‖ + r₀ ≤ 1),
+      let S₁ := G.shiftFrame u r₀ hr₀_pos hbu
+      let S₂ := G.shiftFrame w r₀ hr₀_pos hbw
+      ∃ (hfin : {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2}.Finite),
+        (∀ q : SphereS2 × SphereS2, (u = w → q.1 ≠ q.2) → S₁.core q.1 = S₂.core q.2 →
+          -1 / 4 < q.1.1 2 ∧ -1 / 4 < q.2.1 2) ∧
+        (∀ q : SphereS2 × SphereS2, (u = w → q.1 ≠ q.2) → S₁.core q.1 = S₂.core q.2 →
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D S₁ q.1)
+            (annularSphereLocalCoreMap4D S₂ q.2) (sphereLocalCoord4D q.1) (sphereLocalCoord4D q.2) ≠ 0) ∧
+        (letI : Fintype {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2} := hfin.fintype
+         letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2} := hG_self_fin.fintype
+         (∑ q : {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D S₁ q.1.1)
+              (annularSphereLocalCoreMap4D S₂ q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) =
+          ∑ p : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1.1)
+              (annularSphereLocalCoreMap4D G p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2)) := by
+    intro u w hu hw hbu hbw S₁ S₂
+    have hu_d : ‖u‖ < ρ_diag := lt_of_lt_of_le hu ((min_le_left _ _).trans (min_le_left _ _))
+    have hw_d : ‖w‖ < ρ_diag := lt_of_lt_of_le hw ((min_le_left _ _).trans (min_le_left _ _))
+    have hu_o : ‖u‖ < ρ_out := lt_of_lt_of_le hu ((min_le_left _ _).trans (min_le_right _ _))
+    have hw_o : ‖w‖ < ρ_out := lt_of_lt_of_le hw ((min_le_left _ _).trans (min_le_right _ _))
+    have hu_dp : ‖u‖ < ρ_dp := lt_of_lt_of_le hu (min_le_right _ _)
+    have hw_dp : ‖w‖ < ρ_dp := lt_of_lt_of_le hw (min_le_right _ _)
+    have hsol : ∀ p : DP, ∃! q : SphereS2 × SphereS2, q.1 ∈ Wdp1 p.1 ∧ q.2 ∈ Wdp2 p.1 ∧ S₁.core q.1 = S₂.core q.2 :=
+      fun p => ((hdp_spec p.1 p.2).2.2.2.2.2.2 u w (lt_of_lt_of_le hu_dp (hρdp_le p.1 p.2))
+        (lt_of_lt_of_le hw_dp (hρdp_le p.1 p.2)) r₀ r₀ hr₀_pos hr₀_pos hbu hbw).1
+    let φ : DP → SphereS2 × SphereS2 := fun p => (hsol p).choose
+    have hφ_spec : ∀ p : DP, (φ p).1 ∈ Wdp1 p.1 ∧ (φ p).2 ∈ Wdp2 p.1 ∧ S₁.core (φ p).1 = S₂.core (φ p).2 :=
+      fun p => (hsol p).choose_spec.1
+    have hφ_ne : ∀ p : DP, (φ p).1 ≠ (φ p).2 := fun p hEq =>
+      Set.disjoint_left.mp (hdp_spec p.1 p.2).2.2.2.2.1 (hφ_spec p).1 (hEq ▸ (hφ_spec p).2.1)
+    have hset_eq : {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2} = Set.range φ := by
+      ext q; constructor
+      · rintro ⟨hne_if, hq⟩
+        have hnot_diag : ¬ (dist q.1 q.2 < ε_diag) := fun hlt => by
+          have hpair := hdiag_inj q.1 q.2
+            ⟨u, mem_closedBall_zero_iff.mpr (by linarith)⟩ ⟨w, mem_closedBall_zero_iff.mpr (by linarith)⟩
+            hlt hu_d hw_d (by simpa [S₁, S₂, AnnularCInfFramedSphere.shiftFrame, AnnularCInfFramedSphere.core] using hq)
+          exact hne_if (congrArg Subtype.val hpair.2) hpair.1
+        have hnot_out : q ∉ K_out := fun hout =>
+          hρout_spec q hout ⟨u, mem_closedBall_zero_iff.mpr (by linarith)⟩ ⟨w, mem_closedBall_zero_iff.mpr (by linarith)⟩
+            hu_o hw_o (by simpa [S₁, S₂, AnnularCInfFramedSphere.shiftFrame, AnnularCInfFramedSphere.core] using hq)
+        simp only [K_out, mem_compl_iff, not_not, mem_union, mem_setOf_eq, mem_iUnion, exists_prop] at hnot_out
+        rcases hnot_out with hlt | ⟨p, hp, hqW⟩
+        · exact False.elim (hnot_diag hlt)
+        · exact ⟨⟨p, hp⟩, ((hsol ⟨p, hp⟩).choose_spec.2 q ⟨hqW.1, hqW.2, hq⟩).symm⟩
+      · rintro ⟨p, rfl⟩; exact ⟨fun _ => hφ_ne p, (hφ_spec p).2.2⟩
+    have hfin : {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2}.Finite := by
+      rw [hset_eq]; exact Set.finite_range φ
+    have hφ_inj : Function.Injective φ := fun p₁ p₂ hEq => by
+      by_contra hne
+      have hne1 : p₁.1 ≠ p₂.1 := fun h => hne (Subtype.ext h)
+      have hm1 : φ p₁ ∈ Vdp p₁.1 := (hdp_spec p₁.1 p₁.2).2.2.2.2.2.1 ⟨(hφ_spec p₁).1, (hφ_spec p₁).2.1⟩
+      have hm2 : φ p₂ ∈ Vdp p₂.1 := (hdp_spec p₂.1 p₂.2).2.2.2.2.2.1 ⟨(hφ_spec p₂).1, (hφ_spec p₂).2.1⟩
+      exact Set.disjoint_left.mp (hVdp_pw p₁.1 p₁.2 p₂.1 p₂.2 hne1) hm1 (hEq ▸ hm2)
+    refine ⟨hfin, ?_, ?_, ?_⟩
+    · intro q hne_if hq
+      obtain ⟨p, hp⟩ := hset_eq ▸ ⟨hne_if, hq⟩
+      have h1 := (hφ_spec p).1; have h2 := (hφ_spec p).2.1; rw [hp] at h1 h2
+      exact ⟨(hdp_spec p.1 p.2).2.2.1 h1, (hdp_spec p.1 p.2).2.2.2.1 h2⟩
+    · intro q hne_if hq
+      obtain ⟨p, rfl⟩ := hset_eq ▸ ⟨hne_if, hq⟩
+      rw [((hdp_spec p.1 p.2).2.2.2.2.2.2 u w (lt_of_lt_of_le hu_dp (hρdp_le p.1 p.2))
+        (lt_of_lt_of_le hw_dp (hρdp_le p.1 p.2)) r₀ r₀ hr₀_pos hr₀_pos hbu hbw).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2]
+      exact hG_self_tr p.1 (hG_self_fin.mem_toFinset.mp p.2).1 (hG_self_fin.mem_toFinset.mp p.2).2
+    · letI : Fintype {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2} := hfin.fintype
+      letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2} := hG_self_fin.fintype
+      let e1 : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2} ≃ DP :=
+        { toFun := fun q => ⟨q.1, hG_self_fin.mem_toFinset.mpr q.2⟩
+          invFun := fun p => ⟨p.1, hG_self_fin.mem_toFinset.mp p.2⟩
+          left_inv := fun _ => rfl; right_inv := fun _ => rfl }
+      let e2 : DP ≃ {q : SphereS2 × SphereS2 | (u = w → q.1 ≠ q.2) ∧ S₁.core q.1 = S₂.core q.2} :=
+        Equiv.ofBijective (fun p => ⟨φ p, fun _ => hφ_ne p, (hφ_spec p).2.2⟩)
+          ⟨fun a b h => hφ_inj (congrArg Subtype.val h), fun ⟨q, hq⟩ => by
+            obtain ⟨p, hp⟩ := hset_eq ▸ hq; exact ⟨p, Subtype.ext hp⟩⟩
+      refine (Fintype.sum_equiv (e1.trans e2).symm _ _ fun q => ?_)
+      obtain ⟨p, rfl⟩ := e2.surjective q
+      simp only [Equiv.symm_trans_apply, Equiv.symm_apply_apply, e1, e2, Equiv.coe_fn_mk, Equiv.ofBijective_apply]
+      exact ((hdp_spec p.1 p.2).2.2.2.2.2.2 u w (lt_of_lt_of_le hu_dp (hρdp_le p.1 p.2))
+        (lt_of_lt_of_le hw_dp (hρdp_le p.1 p.2)) r₀ r₀ hr₀_pos hr₀_pos hbu hbw).2 (φ p)
+        (hφ_spec p).1 (hφ_spec p).2.1 (hφ_spec p).2.2
+  -- Assemble all conclusions!
+  have hv₁_self : ‖v₁‖ < ρ_self := by rw [hv₁_norm]; have : ρ_all ≤ ρ_self := (min_le_left _ _).trans (min_le_left _ _); linarith
+  have hv₂_self : ‖v₂‖ < ρ_self := by rw [hv₂_norm]; have : ρ_all ≤ ρ_self := (min_le_left _ _).trans (min_le_left _ _); linarith
+  have hv₁_T : ∀ b : Fin m, ‖v₁‖ < ρT b := fun b => by
+    rw [hv₁_norm]; have : ρ_all ≤ ρ_T := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
+    linarith [hρT_le b]
+  have hv₂_T : ∀ b : Fin m, ‖v₂‖ < ρT b := fun b => by
+    rw [hv₂_norm]; have : ρ_all ≤ ρ_T := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
+    linarith [hρT_le b]
+  have hv₁_F : ∀ j : Fin n, ‖v₁‖ < ρF j := fun j => by
+    rw [hv₁_norm]; have : ρ_all ≤ ρ_F := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_right _ _))
+    linarith [hρF_le j]
+  have hv₂_F : ∀ j : Fin n, ‖v₂‖ < ρF j := fun j => by
+    rw [hv₂_norm]; have : ρ_all ≤ ρ_F := (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_right _ _))
+    linarith [hρF_le j]
+  have hv_obs : ∀ (r : Fin k_obs) (u : Euc 2), ‖u‖ ≤ ρ_all / 2 → ‖u‖ < ρObs r := fun r u hu => by
+    have : ρ_all ≤ ρ_obs := (min_le_left _ _).trans (min_le_right _ _)
+    linarith [hρobs_le r]
+  refine ⟨v₁, v₂, r₀, hr₀_pos, hb₁, hb₂,
+    by rw [hv₁_norm]; exact hρall_lt_η, by rw [hv₂_norm]; exact hρall_lt_η, hρall_lt_η, hv12_ne,
+    G.shiftFrame_range_subset v₁ r₀ hr₀_pos hb₁,
+    (gNeg0.reverseOrientZ4D_range_framing ▸ G.shiftFrame_range_subset v₂ r₀ hr₀_pos hb₂),
+    G.shiftFrame_bijective_fderiv hG_bij v₁ r₀ hr₀_pos hb₁,
+    gNeg0.reverseOrientZ4D_bijective_fderiv (G.shiftFrame_bijective_fderiv hG_bij v₂ r₀ hr₀_pos hb₂),
+    ?_, ?_, ?_, ?_, ?_⟩
+  · -- Obstacle avoidance for `gPos`
+    intro r x v hx
+    change G.framing (x, ⟨v₁ + r₀ • v.1, _⟩) ∉ S_obs r
+    refine hρObs_spec r x hx ⟨v₁ + r₀ • v.1, _⟩ (hv_obs r _ ?_)
+    calc ‖v₁ + r₀ • v.1‖ ≤ ‖v₁‖ + ‖r₀ • v.1‖ := norm_add_le _ _
+      _ = ρ_all / 4 + r₀ * ‖v.1‖ := by rw [hv₁_norm, norm_smul, Real.norm_eq_abs, abs_of_pos hr₀_pos]
+      _ ≤ ρ_all / 4 + r₀ * 1 := by gcongr; exact mem_closedBall_zero_iff.mp v.2
+      _ = ρ_all / 2 := by dsimp only [r₀]; ring
+  · -- Obstacle avoidance for `gNeg`
+    intro r x v hx
+    change G.framing (reflectZSphereS2 x, ⟨v₂ + r₀ • (reflectV0ClosedD2 v).1, _⟩) ∉ S_obs r
+    refine hρObs_spec r (reflectZSphereS2 x) hx ⟨v₂ + r₀ • (reflectV0ClosedD2 v).1, _⟩ (hv_obs r _ ?_)
+    calc ‖v₂ + r₀ • (reflectV0ClosedD2 v).1‖ ≤ ‖v₂‖ + ‖r₀ • (reflectV0ClosedD2 v).1‖ := norm_add_le _ _
+      _ = ρ_all / 4 + r₀ * ‖(reflectV0ClosedD2 v).1‖ := by rw [hv₂_norm, norm_smul, Real.norm_eq_abs, abs_of_pos hr₀_pos]
+      _ ≤ ρ_all / 4 + r₀ * 1 := by gcongr; exact mem_closedBall_zero_iff.mp (reflectV0ClosedD2 v).2
+      _ = ρ_all / 2 := by dsimp only [r₀]; ring
+  · -- External sphere targets `T b`
+    intro b
+    obtain ⟨hfinP, hzP, htrP, hsumP⟩ := hρT_spec b v₁ (hv₁_T b) r₀ hr₀_pos hb₁
+    obtain ⟨hfinN0, hzN0, htrN0, hsumN0⟩ := hρT_spec b v₂ (hv₂_T b) r₀ hr₀_pos hb₂
+    let eR : (SphereS2 × SphereS2) ≃ (SphereS2 × SphereS2) := (Equiv.refl _).prodCongr reflectZSphereS2.toEquiv
+    have hsetN : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2} =
+        eR ⁻¹' {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg0.core p.2} := by
+      ext ⟨y, x⟩; simp only [mem_preimage, mem_setOf_eq, eR, Equiv.prodCongr_apply, Equiv.refl_apply,
+        Homeomorph.toEquiv_apply, Prod.map_apply, gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core]
+    have hfinN : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2}.Finite := by
+      rw [hsetN]; exact hfinN0.preimage eR.injective.injOn
+    refine ⟨hfinP, hfinN, hzP, ?_, htrP, ?_, ?_⟩
+    · intro y x hEq
+      have h1 : -1 / 4 < (reflectZSphereS2 x).1 2 := hzN0 y (reflectZSphereS2 x) (by
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq)
+      change -1 / 4 < -x.1 2 at h1; linarith
+    · intro p hp
+      rw [manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (annularSphereLocalCoreMap4D (T b) p.1) gNeg0]
+      exact neg_ne_zero.mpr (htrN0 (p.1, reflectZSphereS2 p.2) (by
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hp))
+    · letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gPos.core p.2} := hfinP.fintype
+      letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2} := hfinN.fintype
+      letI : Fintype {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg0.core p.2} := hfinN0.fintype
+      let eqN : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2} ≃
+          {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg0.core p.2} :=
+        { toFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2), by
+            simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using q.2⟩
+          invFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2), by
+            simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, reflectZSphereS2_invol] using q.2⟩
+          left_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _))
+          right_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _)) }
+      have hsumN : (∑ q : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg.core p.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) q.1.1)
+              (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) =
+          -(∑ q : {p : SphereS2 × SphereS2 | (T b).core p.1 = gNeg0.core p.2},
+            manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) q.1.1)
+              (annularSphereLocalCoreMap4D gNeg0 q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) := by
+        rw [← Finset.sum_neg_distrib]
+        exact Fintype.sum_equiv eqN _ _ fun q =>
+          manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (annularSphereLocalCoreMap4D (T b) q.1.1) gNeg0
+            (sphereLocalCoord4D q.1.1) q.1.2
+      rw [hsumP, hsumN, hsumN0, add_neg_cancel]
+  · -- External disc targets `F j`
+    intro j
+    obtain ⟨hfinP, hzP, htrP, hsumP⟩ := hρF_spec j v₁ (hv₁_F j) r₀ hr₀_pos hb₁
+    obtain ⟨hfinN0, hzN0, htrN0, hsumN0⟩ := hρF_spec j v₂ (hv₂_F j) r₀ hr₀_pos hb₂
+    let eR : (ClosedD2 × SphereS2) ≃ (ClosedD2 × SphereS2) := (Equiv.refl _).prodCongr reflectZSphereS2.toEquiv
+    have hsetN : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2} =
+        eR ⁻¹' {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg0.core p.2} := by
+      ext ⟨u, x⟩; simp only [mem_preimage, mem_setOf_eq, eR, Equiv.prodCongr_apply, Equiv.refl_apply,
+        Homeomorph.toEquiv_apply, Prod.map_apply, gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core]
+    have hfinN : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2}.Finite := by
+      rw [hsetN]; exact hfinN0.preimage eR.injective.injOn
+    refine ⟨hfinP, hfinN, hzP, ?_, htrP, ?_, ?_⟩
+    · intro u x hEq
+      have h1 : -1 / 4 < (reflectZSphereS2 x).1 2 := hzN0 u (reflectZSphereS2 x) (by
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq)
+      change -1 / 4 < -x.1 2 at h1; linarith
+    · intro p hp
+      rw [manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (discCoreMap4D (F j)) gNeg0]
+      exact neg_ne_zero.mpr (htrN0 (p.1, reflectZSphereS2 p.2) (by
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hp))
+    · letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gPos.core p.2} := hfinP.fintype
+      letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2} := hfinN.fintype
+      letI : Fintype {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg0.core p.2} := hfinN0.fintype
+      let eqN : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2} ≃
+          {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg0.core p.2} :=
+        { toFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2), by
+            simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using q.2⟩
+          invFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2), by
+            simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, reflectZSphereS2_invol] using q.2⟩
+          left_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _))
+          right_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _)) }
+      have hsumN : (∑ q : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg.core p.2},
+            manifoldTransverseSign4D orient (discCoreMap4D (F j))
+              (annularSphereLocalCoreMap4D gNeg q.1.2) q.1.1.1 (sphereLocalCoord4D q.1.2)) =
+          -(∑ q : {p : ClosedD2 × SphereS2 | (F j).core p.1 = gNeg0.core p.2},
+            manifoldTransverseSign4D orient (discCoreMap4D (F j))
+              (annularSphereLocalCoreMap4D gNeg0 q.1.2) q.1.1.1 (sphereLocalCoord4D q.1.2)) := by
+        rw [← Finset.sum_neg_distrib]
+        exact Fintype.sum_equiv eqN _ _ fun q =>
+          manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (discCoreMap4D (F j)) gNeg0 q.1.1.1 q.1.2
+      rw [hsumP, hsumN, hsumN0, add_neg_cancel]
+  · -- Self- and mutual-crossings of `(gPos, gNeg)` with exact cancellation `S + S + 2(-S) = 0`!
+    obtain ⟨hfinPP0, hzPP0, htrPP0, hsumPP0⟩ := hself_pair v₁ v₁ hv₁_self hv₁_self hb₁ hb₁
+    obtain ⟨hfinNN0, hzNN0, htrNN0, hsumNN0⟩ := hself_pair v₂ v₂ hv₂_self hv₂_self hb₂ hb₂
+    obtain ⟨hfinPN0, hzPN0, htrPN0, hsumPN0⟩ := hself_pair v₁ v₂ hv₁_self hv₂_self hb₁ hb₂
+    have hsetPP : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2} =
+        {q : SphereS2 × SphereS2 | (v₁ = v₁ → q.1 ≠ q.2) ∧ gPos.core q.1 = gPos.core q.2} := by
+      ext q; simp
+    have hfinPP : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2}.Finite := by
+      rw [hsetPP]; exact hfinPP0
+    let eRR : (SphereS2 × SphereS2) ≃ (SphereS2 × SphereS2) := reflectZSphereS2.toEquiv.prodCongr reflectZSphereS2.toEquiv
+    have hsetNN : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2} =
+        eRR ⁻¹' {q : SphereS2 × SphereS2 | (v₂ = v₂ → q.1 ≠ q.2) ∧ gNeg0.core q.1 = gNeg0.core q.2} := by
+      ext ⟨a, b⟩
+      simp only [mem_preimage, mem_setOf_eq, eRR, Equiv.prodCongr_apply, Homeomorph.toEquiv_apply, Prod.map_apply,
+        gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, true_imp_iff, ne_eq, reflectZSphereS2.injective.eq_iff]
+    have hfinNN : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2}.Finite := by
+      rw [hsetNN]; exact hfinNN0.preimage eRR.injective.injOn
+    let e1R : (SphereS2 × SphereS2) ≃ (SphereS2 × SphereS2) := (Equiv.refl _).prodCongr reflectZSphereS2.toEquiv
+    have hsetPN : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2} =
+        e1R ⁻¹' {q : SphereS2 × SphereS2 | (v₁ = v₂ → q.1 ≠ q.2) ∧ gPos.core q.1 = gNeg0.core q.2} := by
+      ext ⟨a, b⟩
+      simp only [mem_preimage, mem_setOf_eq, e1R, Equiv.prodCongr_apply, Equiv.refl_apply, Homeomorph.toEquiv_apply,
+        Prod.map_apply, gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, hv12_ne, false_implies, true_and]
+    have hfinPN : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2}.Finite := by
+      rw [hsetPN]; exact hfinPN0.preimage e1R.injective.injOn
+    have hsign_NN : ∀ a b : SphereS2, gNeg.core a = gNeg.core b →
+        manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gNeg a) (annularSphereLocalCoreMap4D gNeg b)
+          (sphereLocalCoord4D a) (sphereLocalCoord4D b) =
+        manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 a))
+          (annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 b))
+          (sphereLocalCoord4D (reflectZSphereS2 a)) (sphereLocalCoord4D (reflectZSphereS2 b)) := fun a b hEq => by
+      rw [manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (annularSphereLocalCoreMap4D gNeg a) gNeg0]
+      have hpt : annularSphereLocalCoreMap4D gNeg a (sphereLocalCoord4D a) =
+          annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 b) (sphereLocalCoord4D (reflectZSphereS2 b)) := by
+        rw [annularSphereLocalCoreMap4D_apply_coord, annularSphereLocalCoreMap4D_apply_coord]
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq
+      rw [← manifoldTransverseSign4D_swap orient hpt,
+        manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient
+          (annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 b)) gNeg0, neg_neg]
+      have hpt2 : annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 b) (sphereLocalCoord4D (reflectZSphereS2 b)) =
+          annularSphereLocalCoreMap4D gNeg0 (reflectZSphereS2 a) (sphereLocalCoord4D (reflectZSphereS2 a)) := by
+        rw [annularSphereLocalCoreMap4D_apply_coord, annularSphereLocalCoreMap4D_apply_coord]
+        simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq.symm
+      exact manifoldTransverseSign4D_swap orient hpt2
+    refine ⟨hfinPP, hfinNN, hfinPN,
+      fun w₁ w₂ hne hEq => hzPP0 (w₁, w₂) (fun _ => hne) hEq,
+      fun w₁ w₂ hne hEq => by
+        have h := hzNN0 (reflectZSphereS2 w₁, reflectZSphereS2 w₂)
+          (fun _ => reflectZSphereS2.injective.ne hne) (by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq)
+        change -1 / 4 < -w₁.1 2 ∧ -1 / 4 < -w₂.1 2 at h; exact ⟨by linarith, by linarith⟩,
+      fun wP wN hEq => by
+        have h := hzPN0 (wP, reflectZSphereS2 wN) (fun h => False.elim (hv12_ne h))
+          (by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq)
+        change -1 / 4 < wP.1 2 ∧ -1 / 4 < -wN.1 2 at h; exact ⟨h.1, by linarith⟩,
+      fun q hne hEq => htrPP0 q (fun _ => hne) hEq,
+      fun q hne hEq => by
+        rw [hsign_NN q.1 q.2 hEq]
+        exact htrNN0 (reflectZSphereS2 q.1, reflectZSphereS2 q.2) (fun _ => reflectZSphereS2.injective.ne hne)
+          (by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq),
+      fun q hEq => by
+        rw [manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (annularSphereLocalCoreMap4D gPos q.1) gNeg0]
+        exact neg_ne_zero.mpr (htrPN0 (q.1, reflectZSphereS2 q.2) (fun h => False.elim (hv12_ne h))
+          (by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using hEq)),
+      ?_⟩
+    letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2} := hfinPP.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2} := hfinNN.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2} := hfinPN.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | (v₁ = v₁ → q.1 ≠ q.2) ∧ gPos.core q.1 = gPos.core q.2} := hfinPP0.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | (v₂ = v₂ → q.1 ≠ q.2) ∧ gNeg0.core q.1 = gNeg0.core q.2} := hfinNN0.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | (v₁ = v₂ → q.1 ≠ q.2) ∧ gPos.core q.1 = gNeg0.core q.2} := hfinPN0.fintype
+    letI : Fintype {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2} := hG_self_fin.fintype
+    have hPP_eq : (∑ q : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gPos.core q.1 = gPos.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1.1)
+            (annularSphereLocalCoreMap4D gPos q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) =
+        ∑ p : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1.1)
+            (annularSphereLocalCoreMap4D G p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2) := by
+      rw [← hsumPP0]
+      exact Fintype.sum_equiv (Equiv.setCongr hsetPP) _ _ fun _ => rfl
+    let eqNN : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2} ≃
+        {q : SphereS2 × SphereS2 | (v₂ = v₂ → q.1 ≠ q.2) ∧ gNeg0.core q.1 = gNeg0.core q.2} :=
+      { toFun := fun q => ⟨(reflectZSphereS2 q.1.1, reflectZSphereS2 q.1.2),
+          fun _ => reflectZSphereS2.injective.ne q.2.1, by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using q.2.2⟩
+        invFun := fun q => ⟨(reflectZSphereS2 q.1.1, reflectZSphereS2 q.1.2),
+          reflectZSphereS2.injective.ne (q.2.1 rfl), by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, reflectZSphereS2_invol] using q.2.2⟩
+        left_inv := fun q => Subtype.ext (Prod.ext (reflectZSphereS2_invol _) (reflectZSphereS2_invol _))
+        right_inv := fun q => Subtype.ext (Prod.ext (reflectZSphereS2_invol _) (reflectZSphereS2_invol _)) }
+    have hNN_eq : (∑ q : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ gNeg.core q.1 = gNeg.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gNeg q.1.1)
+            (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) =
+        ∑ p : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1.1)
+            (annularSphereLocalCoreMap4D G p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2) := by
+      rw [← hsumNN0]
+      exact Fintype.sum_equiv eqNN _ _ fun q => hsign_NN q.1.1 q.1.2 q.2.2
+    let eqPN : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2} ≃
+        {q : SphereS2 × SphereS2 | (v₁ = v₂ → q.1 ≠ q.2) ∧ gPos.core q.1 = gNeg0.core q.2} :=
+      { toFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2), fun h => False.elim (hv12_ne h),
+          by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core] using q.2⟩
+        invFun := fun q => ⟨(q.1.1, reflectZSphereS2 q.1.2),
+          by simpa [gNeg, AnnularCInfFramedSphere.reverseOrientZ4D_core, reflectZSphereS2_invol] using q.2.2⟩
+        left_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _))
+        right_inv := fun q => Subtype.ext (Prod.ext rfl (reflectZSphereS2_invol _)) }
+    have hPN_eq : (∑ q : {q : SphereS2 × SphereS2 | gPos.core q.1 = gNeg.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D gPos q.1.1)
+            (annularSphereLocalCoreMap4D gNeg q.1.2) (sphereLocalCoord4D q.1.1) (sphereLocalCoord4D q.1.2)) =
+        -(∑ p : {q : SphereS2 × SphereS2 | q.1 ≠ q.2 ∧ G.core q.1 = G.core q.2},
+          manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D G p.1.1)
+            (annularSphereLocalCoreMap4D G p.1.2) (sphereLocalCoord4D p.1.1) (sphereLocalCoord4D p.1.2)) := by
+      rw [← hsumPN0, ← Finset.sum_neg_distrib]
+      exact Fintype.sum_equiv eqPN _ _ fun q =>
+        manifoldTransverseSign4D_annular_reverseOrientZ4D_right orient (annularSphereLocalCoreMap4D gPos q.1.1) gNeg0
+          (sphereLocalCoord4D q.1.1) q.1.2
+    rw [hPP_eq, hNN_eq, hPN_eq]; ring
+
+end Part2ImmersedPushoffPair
+
 end Poincare4DModern.Outer
+

@@ -1323,16 +1323,16 @@ structure SmoothDoubleTubeNeckData
         fun z : Euc4 => ψ₂ (neckModelMapZ (-1 / 2) ε₂
           (sphereLocalParam4D p.1 (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2)))
       (euc2ProdToEuc4 (sphereLocalCoord4D p.1, p.2.1)))
-  agree_north_top : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → 9 / 16 < p.1 2 → p.1 2 < 21 / 32 →
+  agree_north_top : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → 9 / 16 < p.1 2 → p.1 2 < 41 / 64 →
     ‖p.2‖ < 3 / 2 →
     (G.shiftFrame v₁ r₀ hr₀ hb₁).extMap (doubleCapNorth p.1, p.2) = ψ₁ (neckModelMapZ (1 / 2) ε₁ p)
-  agree_north_bot : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → 11 / 32 < p.1 2 → p.1 2 < 7 / 16 →
+  agree_north_bot : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → 23 / 64 < p.1 2 → p.1 2 < 7 / 16 →
     ‖p.2‖ < 3 / 2 →
     L.extMap (doubleBeltMid p.1, p.2) = ψ₁ (neckModelMapZ (1 / 2) ε₁ p)
-  agree_south_top : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → -7 / 16 < p.1 2 → p.1 2 < -11 / 32 →
+  agree_south_top : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → -7 / 16 < p.1 2 → p.1 2 < -23 / 64 →
     ‖p.2‖ < 3 / 2 →
     L.extMap (doubleBeltMid p.1, p.2) = ψ₂ (neckModelMapZ (-1 / 2) ε₂ p)
-  agree_south_bot : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → -21 / 32 < p.1 2 → p.1 2 < -9 / 16 →
+  agree_south_bot : ∀ p : Euc 3 × Euc 2, p.1 ∈ SphereS2 → -41 / 64 < p.1 2 → p.1 2 < -9 / 16 →
     ‖p.2‖ < 3 / 2 →
     (G.shiftFrame v₂ r₀ hr₀ hb₂).reverseOrientZ4D.extMap (doubleCapSouth p.1, p.2) =
       ψ₂ (neckModelMapZ (-1 / 2) ε₂ p)
@@ -1408,7 +1408,7 @@ lemma SmoothDoubleTubeNeckData.extMapRaw_eq_neck1_sq
     {v₁ v₂ : Euc 2} {r₀ : ℝ} {hr₀ : 0 < r₀} {hb₁ : ‖v₁‖ + r₀ ≤ 1} {hb₂ : ‖v₂‖ + r₀ ≤ 1}
     (N : SmoothDoubleTubeNeckData L G v₁ v₂ r₀ hr₀ hb₁ hb₂)
     {p : Euc 3 × Euc 2} (hp : p.1 ≠ 0)
-    (hz1 : 11 / 32 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < 21 / 32) :
+    (hz1 : 23 / 64 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < 41 / 64) :
     N.extMapRaw p = N.ψ₁ (neckModelMapZ (1 / 2) N.ε₁ (unitVec3 p.1, doubleTubeSqV p.2)) := by
   unfold SmoothDoubleTubeNeckData.extMapRaw; dsimp only
   split_ifs with h1 h2 h3 h4
@@ -1426,7 +1426,7 @@ lemma SmoothDoubleTubeNeckData.extMapRaw_eq_neck1
     {v₁ v₂ : Euc 2} {r₀ : ℝ} {hr₀ : 0 < r₀} {hb₁ : ‖v₁‖ + r₀ ≤ 1} {hb₂ : ‖v₂‖ + r₀ ≤ 1}
     (N : SmoothDoubleTubeNeckData L G v₁ v₂ r₀ hr₀ hb₁ hb₂)
     {p : Euc 3 × Euc 2} (hp : p.1 ≠ 0)
-    (hz1 : 11 / 32 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < 21 / 32) (hv : ‖p.2‖ ≤ 1 + 1 / 16) :
+    (hz1 : 23 / 64 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < 41 / 64) (hv : ‖p.2‖ ≤ 1 + 1 / 16) :
     N.extMapRaw p = N.ψ₁ (neckModelMapZ (1 / 2) N.ε₁ (unitVec3 p.1, p.2)) := by
   rw [N.extMapRaw_eq_neck1_sq hp hz1 hz2, doubleTubeSqV_eq_self hv]
 
@@ -1464,7 +1464,7 @@ lemma SmoothDoubleTubeNeckData.extMapRaw_eq_neck2_sq
     {v₁ v₂ : Euc 2} {r₀ : ℝ} {hr₀ : 0 < r₀} {hb₁ : ‖v₁‖ + r₀ ≤ 1} {hb₂ : ‖v₂‖ + r₀ ≤ 1}
     (N : SmoothDoubleTubeNeckData L G v₁ v₂ r₀ hr₀ hb₁ hb₂)
     {p : Euc 3 × Euc 2} (hp : p.1 ≠ 0)
-    (hz1 : -21 / 32 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < -11 / 32) :
+    (hz1 : -41 / 64 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < -23 / 64) :
     N.extMapRaw p = N.ψ₂ (neckModelMapZ (-1 / 2) N.ε₂ (unitVec3 p.1, doubleTubeSqV p.2)) := by
   unfold SmoothDoubleTubeNeckData.extMapRaw; dsimp only
   split_ifs with h1 h2 h3 h4
@@ -1482,7 +1482,7 @@ lemma SmoothDoubleTubeNeckData.extMapRaw_eq_neck2
     {v₁ v₂ : Euc 2} {r₀ : ℝ} {hr₀ : 0 < r₀} {hb₁ : ‖v₁‖ + r₀ ≤ 1} {hb₂ : ‖v₂‖ + r₀ ≤ 1}
     (N : SmoothDoubleTubeNeckData L G v₁ v₂ r₀ hr₀ hb₁ hb₂)
     {p : Euc 3 × Euc 2} (hp : p.1 ≠ 0)
-    (hz1 : -21 / 32 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < -11 / 32) (hv : ‖p.2‖ ≤ 1 + 1 / 16) :
+    (hz1 : -41 / 64 < (unitVec3 p.1) 2) (hz2 : (unitVec3 p.1) 2 < -23 / 64) (hv : ‖p.2‖ ≤ 1 + 1 / 16) :
     N.extMapRaw p = N.ψ₂ (neckModelMapZ (-1 / 2) N.ε₂ (unitVec3 p.1, p.2)) := by
   rw [N.extMapRaw_eq_neck2_sq hp hz1 hz2, doubleTubeSqV_eq_self hv]
 
@@ -1544,8 +1544,8 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
         gPos.contMDiffOn_extMap.contMDiffAt (hAnn_open.mem_nhds ⟨hne_cap, trivial⟩)
       exact ((hg_at.comp p hcomp_cd.contMDiffAt).congr_of_eventuallyEq hEv).contMDiffWithinAt
     · push Not at hN
-      by_cases hK1 : 11 / 32 < z
-      · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (11 / 32 : ℝ) (21 / 32)}) :=
+      by_cases hK1 : 23 / 64 < z
+      · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (23 / 64 : ℝ) (41 / 64)}) :=
           hz_cont_ann.isOpen_inter_preimage hAnn_open isOpen_Ioo
         have hEv : N.extMapRaw =ᶠ[𝓝 p] fun q => N.ψ₁ (neckModelMapZ (1 / 2) N.ε₁ (unitVec3 q.1, doubleTubeSqV q.2)) := by
           filter_upwards [hU_open.mem_nhds ⟨hp, hK1, by linarith⟩] with q hq
@@ -1557,7 +1557,7 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
             (((contDiffAt_unitVec3 hp_ne).comp p contDiffAt_fst).prodMk (contDiff_doubleTubeSqV.contDiffAt.comp p contDiffAt_snd))
         exact ((N.contMDiff_ψ₁.contMDiffAt.comp p hcomp_cd.contMDiffAt).congr_of_eventuallyEq hEv).contMDiffWithinAt
       · push Not at hK1
-        by_cases hM : -11 / 32 < z
+        by_cases hM : -23 / 64 < z
         · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (-7 / 16 : ℝ) (7 / 16)}) :=
             hz_cont_ann.isOpen_inter_preimage hAnn_open isOpen_Ioo
           have hEv : N.extMapRaw =ᶠ[𝓝 p] fun q => L.extMap (doubleBeltMid (unitVec3 q.1), doubleTubeSqV q.2) := by
@@ -1575,7 +1575,7 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
           exact ((hL_at.comp p hcomp_cd.contMDiffAt).congr_of_eventuallyEq hEv).contMDiffWithinAt
         · push Not at hM
           by_cases hK2 : -9 / 16 < z
-          · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (-21 / 32 : ℝ) (-11 / 32)}) :=
+          · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (-41 / 64 : ℝ) (-23 / 64)}) :=
               hz_cont_ann.isOpen_inter_preimage hAnn_open isOpen_Ioo
             have hEv : N.extMapRaw =ᶠ[𝓝 p] fun q => N.ψ₂ (neckModelMapZ (-1 / 2) N.ε₂ (unitVec3 q.1, doubleTubeSqV q.2)) := by
               filter_upwards [hU_open.mem_nhds ⟨hp, by linarith, by linarith⟩] with q hq
@@ -1603,7 +1603,7 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
               have hg_at : ContMDiffAt (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ gNeg.extMap (doubleCapSouth (unitVec3 p.1), doubleTubeSqV p.2) :=
                 gNeg.contMDiffOn_extMap.contMDiffAt (hAnn_open.mem_nhds ⟨hne_cap, trivial⟩)
               exact ((hg_at.comp p hcomp_cd.contMDiffAt).congr_of_eventuallyEq hEv).contMDiffWithinAt
-            · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (-21 / 32 : ℝ) (-11 / 32)}) :=
+            · have hU_open : IsOpen (annularSphereDomain ∩ {q : Euc 3 × Euc 2 | (unitVec3 q.1) 2 ∈ Ioo (-41 / 64 : ℝ) (-23 / 64)}) :=
                 hz_cont_ann.isOpen_inter_preimage hAnn_open isOpen_Ioo
               have hEv : N.extMapRaw =ᶠ[𝓝 p] fun q => N.ψ₂ (neckModelMapZ (-1 / 2) N.ε₂ (unitVec3 q.1, doubleTubeSqV q.2)) := by
                 filter_upwards [hU_open.mem_nhds ⟨hp, by linarith, by linarith⟩] with q hq
@@ -1693,7 +1693,7 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
     · push Not at hN
       by_cases hK1 : 3 / 8 ≤ p.1.1 2
       · obtain ⟨U₀, hU₀, hU₀_inj⟩ := N.neck₁_loc_inj p (abs_le.mpr ⟨by linarith, by linarith⟩)
-        let V := U₀ ∩ {q : SphereS2 × ClosedD2 | q.1.1 2 ∈ Ioo (11 / 32 : ℝ) (21 / 32)}
+        let V := U₀ ∩ {q : SphereS2 × ClosedD2 | q.1.1 2 ∈ Ioo (23 / 64 : ℝ) (41 / 64)}
         refine ⟨V, hU₀.inter ((isOpen_Ioo.preimage hz_c).mem_nhds ⟨by linarith, by linarith⟩),
           fun a ha b hb hEq => hU₀_inj ha.1 hb.1 ?_⟩
         have hfa := N.extMapRaw_eq_neck1 (p := (a.1.1, a.2.1)) (hne_s a.1)
@@ -1758,7 +1758,7 @@ def SmoothDoubleTubeNeckData.toAnnularCInfFramedSphere
         · push Not at hM
           by_cases hK2 : -5 / 8 ≤ p.1.1 2
           · obtain ⟨U₀, hU₀, hU₀_inj⟩ := N.neck₂_loc_inj p (abs_le.mpr ⟨by linarith, by linarith⟩)
-            let V := U₀ ∩ {q : SphereS2 × ClosedD2 | q.1.1 2 ∈ Ioo (-21 / 32 : ℝ) (-11 / 32)}
+            let V := U₀ ∩ {q : SphereS2 × ClosedD2 | q.1.1 2 ∈ Ioo (-41 / 64 : ℝ) (-23 / 64)}
             refine ⟨V, hU₀.inter ((isOpen_Ioo.preimage hz_c).mem_nhds ⟨by linarith, by linarith⟩),
               fun a ha b hb hEq => hU₀_inj ha.1 hb.1 ?_⟩
             have hfa := N.extMapRaw_eq_neck2 (p := (a.1.1, a.2.1)) (hne_s a.1)

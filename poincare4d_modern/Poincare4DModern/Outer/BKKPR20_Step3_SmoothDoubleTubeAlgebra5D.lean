@@ -1271,7 +1271,7 @@ theorem SmoothDoubleTubeNeckData.bijective_fderiv
                 fun z : Euc4 => N.ψ₁ (neckModelMapZ (1 / 2) N.ε₁
                   (sphereLocalParam4D x (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2))) := by
             have h1 : ∀ᶠ z in 𝓝 (euc2ProdToEuc4 (sphereLocalCoord4D x, v.1)),
-                (sphereLocalParam4D x (euc4ToEuc2Prod z).1) 2 ∈ Ioo (11 / 32 : ℝ) (21 / 32) :=
+                (sphereLocalParam4D x (euc4ToEuc2Prod z).1) 2 ∈ Ioo (23 / 64 : ℝ) (41 / 64) :=
               (isOpen_Ioo.preimage hparam_cont).mem_nhds (by simp only [mem_preimage, mem_Ioo]; rw [hz0_eq]; exact ⟨by linarith, by linarith⟩)
             filter_upwards [h1, hv_nhds] with z hz hzv
             simp only [Function.comp_apply, hfr]; congr 1
@@ -1291,7 +1291,7 @@ theorem SmoothDoubleTubeNeckData.bijective_fderiv
                 fun z : Euc4 => N.ψ₂ (neckModelMapZ (-1 / 2) N.ε₂
                   (sphereLocalParam4D x (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2))) := by
             have h1 : ∀ᶠ z in 𝓝 (euc2ProdToEuc4 (sphereLocalCoord4D x, v.1)),
-                (sphereLocalParam4D x (euc4ToEuc2Prod z).1) 2 ∈ Ioo (-21 / 32 : ℝ) (-11 / 32) :=
+                (sphereLocalParam4D x (euc4ToEuc2Prod z).1) 2 ∈ Ioo (-41 / 64 : ℝ) (-23 / 64) :=
               (isOpen_Ioo.preimage hparam_cont).mem_nhds (by simp only [mem_preimage, mem_Ioo]; rw [hz0_eq]; exact ⟨by linarith, by linarith⟩)
             filter_upwards [h1, hv_nhds] with z hz hzv
             simp only [Function.comp_apply, hfr]; congr 1

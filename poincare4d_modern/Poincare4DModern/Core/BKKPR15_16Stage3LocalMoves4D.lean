@@ -3182,36 +3182,20 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         Ψ_q (f_S u) = Φ_col (parabSheetF q) → Ψ_q (f_S u) ∈ K_supp →
         (u = u_pos ∧ q = q_pos) ∨ (u = u_neg ∧ q = q_neg)) := by
   classical
-  obtain ⟨S⟩ := exists_fig15_9_model_setup W hρc0 hρc1 hΦ_inj hpq hpq_nodp hfS_sm hEq htr
-    hZ_fin hpq_Z hK_cl hK_disj_W hF_disj_W hU_open hU_cov_W hru0
+  obtain ⟨⟨c, hsc_lt1, r_u, r_v, r_v1, ρ_inj, ρ_good, ρ_str, s_len, σ, r_h,
+    hru_pos, hru_le, hrv_pos, hrv1_pos, hrv1_le, hρinj_pos, hρgood_pos, hρgood_le_inj,
+    hρstr_pos, hρstr_le_rv1, hslen_pos, hσ_pos, h40σ_str, h40σ_rtop, h40σ_s, h40σ_rh,
+    e_arc, hearc_symm, hearc_apply, hρinj_inj,
+    u_inv, huinv_cd, huinv_right, huinv_left, hrh_maps, hdet_ne, hdet_const,
+    gt₀, gt₂, hgt₀_eq, hgt₂_eq, hgt₀_zero, hgt₂_zero, hderiv_small,
+    hEmodel_maps, hEq_sm, hEq_inj, hEq_bij,
+    Φ15, hΦ15_supp, hΦ15_sheet, hΦ15_disj, hΦ15_inter,
+    Ψ_q, hΨq_sm, hΨq_symm_sm, hΨq_on, hΨq_out,
+    hKsupp_cpt, hKsupp_U, hKsupp_disj_avoid, hKsupp_sub_W, hKsupp_no_Wfar, hKsupp_no_Ffar,
+    hfu_cl_src, hfu_hits_W_only_uq, hF_eq_Ψ, hF_in_thW, hEraw_ztop⟩⟩ :=
+    exists_fig15_9_model_setup W hρc0 hρc1 hΦ_inj hpq hpq_nodp hfS_sm hEq htr
+      hZ_fin hpq_Z hK_cl hK_disj_W hF_disj_W hU_open hU_cov_W hru0
   have hL_pos : 0 < p_q 1 - (p_q 0 ^ 2 - 1) := by linarith only [hpq.2.1]
-  let c := S.c; let r_u := S.r_u; let r_v := S.r_v; let r_v1 := S.r_v1
-  let ρ_inj := S.ρ_inj; let ρ_good := S.ρ_good; let ρ_str := S.ρ_str
-  let s_len := S.s_len; let σ := S.σ; let r_h := S.r_h
-  have hsc_lt1 := S.hsc_lt1; have hru_pos := S.hru_pos; have hru_le := S.hru_le
-  have hrv_pos := S.hrv_pos; have hrv1_pos := S.hrv1_pos; have hrv1_le := S.hrv1_le
-  have hρinj_pos := S.hρinj_pos; have hρgood_pos := S.hρgood_pos; have hρgood_le_inj := S.hρgood_le_inj
-  have hρstr_pos := S.hρstr_pos; have hρstr_le_rv1 := S.hρstr_le_rv1
-  have hslen_pos := S.hslen_pos; have hσ_pos := S.hσ_pos
-  have h40σ_str := S.h40σ_str; have h40σ_rtop := S.h40σ_rtop; have h40σ_s := S.h40σ_s; have h40σ_rh := S.h40σ_rh
-  let e_arc := S.e_arc; let u_inv := S.u_inv; let gt₀ := S.gt₀; let gt₂ := S.gt₂
-  let Φ15 := S.Φ15; let Ψ_q := S.Ψ_q
-  have hearc_symm := S.hearc_symm; have hearc_apply := S.hearc_apply; have hρinj_inj := S.hρinj_inj
-  have huinv_cd := S.huinv_cd; have huinv_right := S.huinv_right; have huinv_left := S.huinv_left
-  have hrh_maps := S.hrh_maps; have hdet_ne := S.hdet_ne; have hdet_const := S.hdet_const
-  have hgt₀_eq := S.hgt₀_eq; have hgt₂_eq := S.hgt₂_eq
-  have hgt₀_zero := S.hgt₀_zero; have hgt₂_zero := S.hgt₂_zero
-  have hderiv_small := S.hderiv_small; have hEmodel_maps := S.hEmodel_maps
-  have hEq_sm := S.hEq_sm; have hEq_inj := S.hEq_inj; have hEq_bij := S.hEq_bij
-  have hΦ15_supp := S.hΦ15_supp; have hΦ15_sheet := S.hΦ15_sheet
-  have hΦ15_disj := S.hΦ15_disj; have hΦ15_inter := S.hΦ15_inter
-  have hΨq_sm := S.hΨq_sm; have hΨq_symm_sm := S.hΨq_symm_sm
-  have hΨq_on := S.hΨq_on; have hΨq_out := S.hΨq_out
-  have hKsupp_cpt := S.hKsupp_cpt; have hKsupp_U := S.hKsupp_U
-  have hKsupp_disj_avoid := S.hKsupp_disj_avoid; have hKsupp_sub_W := S.hKsupp_sub_W
-  have hKsupp_no_Wfar := S.hKsupp_no_Wfar; have hKsupp_no_Ffar := S.hKsupp_no_Ffar
-  have hfu_cl_src := S.hfu_cl_src; have hfu_hits_W_only_uq := S.hfu_hits_W_only_uq
-  have hF_eq_Ψ := S.hF_eq_Ψ; have hF_in_thW := S.hF_in_thW; have hEraw_ztop := S.hEraw_ztop
   let K_seg : Set Euc4 := (fun τ : ℝ => WithLp.toLp 2 ![(0 : ℝ), 0, τ, 0]) '' Set.Icc (0 : ℝ) 1
   let z_top : Euc4 := WithLp.toLp 2 ![(0 : ℝ), 0, 1, 0]
   let T_arc4 : Euc4 → Euc4 := fig15_9ArcMap4D (p_q 0) (p_q 1) c
@@ -3252,7 +3236,8 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
     have hπu_eq : π₁₃ u = WithLp.toLp 2 ![σ * z 1, σ * z 3] := by
       ext i; fin_cases i <;> simp [π₁₃, hSloc_eq, E_model, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D]
     have hu_eq : u = u_inv (WithLp.toLp 2 ![σ * z 1, σ * z 3]) := by
-      rw [← hπu_eq]; exact (huinv_left u hu (hπu_eq ▸ hv13_ball)).symm
+      have hπ_eq' : WithLp.toLp 2 ![e_arc (f_S u) 1, e_arc (f_S u) 3] = WithLp.toLp 2 ![σ * z 1, σ * z 3] := hπu_eq
+      rw [← hπ_eq']; exact (huinv_left u hu (hπ_eq' ▸ hv13_ball)).symm
     have h2_eq : 1 + gt₂ (WithLp.toLp 2 ![σ * z 1, σ * z 3]) =
         fig15_9Stretch s_len (z 2) + fig15_9CutZ2 (fig15_9Stretch s_len (z 2)) * gt₂ (WithLp.toLp 2 ![σ * z 1, σ * z 3]) := by
       have h := congrArg (fun w : Euc4 => w 2) hSloc_eq
@@ -3265,7 +3250,7 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         have hd : HasDerivAt (fun τ : ℝ => τ + fig15_9CutZ2 τ * gt₂ (WithLp.toLp 2 ![σ * z 1, σ * z 3]))
             (1 + deriv fig15_9CutZ2 t * gt₂ (WithLp.toLp 2 ![σ * z 1, σ * z 3])) t :=
           (hasDerivAt_id t).fun_add (((fig15_9CutZ2_contDiff.differentiable (by simp) t).hasDerivAt).mul_const _)
-        rw [hd.deriv]; linarith only [(abs_le.mp (hderiv_small t _)).1]
+        rw [hd.deriv]; linarith only [(abs_le.mp (hderiv_small t (WithLp.toLp 2 ![σ * z 1, σ * z 3]))).1]
       apply hmono.injective
       dsimp only
       rw [fig15_9CutZ2_one (t := 1) (by norm_num), one_mul]; exact h2_eq.symm
@@ -3412,13 +3397,15 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
       have h1_eq : S_loc u_s 1 = σ * (sgn * fingerRoot) := congrArg (fun w : Euc 2 => w 0) hright
       have h3_eq : S_loc u_s 3 = 0 := congrArg (fun w : Euc 2 => w 1) hright
       ext k; fin_cases k
-      · simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
+      · change (E_model z_s) 0 = S_loc u_s 0
+        simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
           z_s, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
           Matrix.head_cons, Matrix.tail_cons, mul_zero, zero_add, fig15_9Stretch_one hslen_pos,
           fig15_9CutZ2_one (t := 1) (by norm_num), one_mul]
         rw [hgt0_s]; rfl
       · simp [E_model, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D, z_s, h1_eq]
-      · simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
+      · change (E_model z_s) 2 = S_loc u_s 2
+        simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
           z_s, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
           Matrix.head_cons, Matrix.tail_cons, mul_zero, fig15_9Stretch_one hslen_pos,
           fig15_9CutZ2_one (t := 1) (by norm_num), one_mul]
@@ -3477,7 +3464,8 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
   rw [hu_neg_eq, hq_neg_eq] at hneg_d
   have hupos_ne : u_pos ≠ u_neg := by
     intro hEq_u
-    have h1 := congrArg π₁₃ hEq_u
+    have h1 : WithLp.toLp 2 ![e_arc (f_S u_pos) 1, e_arc (f_S u_pos) 3] =
+        WithLp.toLp 2 ![e_arc (f_S u_neg) 1, e_arc (f_S u_neg) 3] := congrArg π₁₃ hEq_u
     have hv_p : WithLp.toLp 2 ![σ * fingerRoot, (0 : ℝ)] ∈ Metric.ball (0 : Euc 2) r_v := by
       rw [Metric.mem_ball, dist_zero_right]
       have hsq : ‖WithLp.toLp 2 ![σ * fingerRoot, (0 : ℝ)]‖ ^ 2 = (σ * fingerRoot) ^ 2 := by
@@ -3597,8 +3585,10 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         have hEq_TR : T_R = fun q => WithLp.toLp 2 ![p_q 0 + c, (0 : ℝ)] + σ • q := by
           funext q; ext k; fin_cases k <;> simp [T_R]
         rw [hEq_TR]
-        have h1 := (hasFDerivAt_const (WithLp.toLp 2 ![p_q 0 + c, (0 : ℝ)]) pF).add ((hasFDerivAt_id pF).const_smul σ)
-        simpa using h1.fderiv
+        have h1 : HasFDerivAt (fun q : Euc 2 => WithLp.toLp 2 ![p_q 0 + c, (0 : ℝ)] + σ • q)
+            (0 + σ • ContinuousLinearMap.id ℝ (Euc 2)) pF :=
+          (hasFDerivAt_const (𝕜 := ℝ) (WithLp.toLp 2 ![p_q 0 + c, (0 : ℝ)]) pF).fun_add ((hasFDerivAt_id (𝕜 := ℝ) pF).const_smul σ)
+        rw [h1.fderiv, zero_add]
       rw [hfd]; change LinearMap.det (σ • (LinearMap.id : Euc 2 →ₗ[ℝ] Euc 2)) = σ ^ 2
       rw [LinearMap.det_smul, LinearMap.det_id, finrank_euclideanSpace_fin]; ring
     have hdet_TR_pos : 0 < LinearMap.det (fderiv ℝ T_R pF).toLinearMap := by rw [hdet_TR]; positivity
@@ -3608,8 +3598,11 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         (e_Eq.open_source.mem_nhds hu_in_src)).comp u_s (hΨq_sm.comp hfS_sm).contMDiffAt)).differentiableAt (by simp)
     have hR_diff : DifferentiableAt ℝ (e_Eq ∘ (Φ_col ∘ parabSheetF)) (T_R pF) := by
       rw [hTR_pF]
+      have hqs_src : (Φ_col ∘ parabSheetF) q_s ∈ e_Eq.source := by
+        change Φ_col (parabSheetF q_s) ∈ e_Eq.source
+        rw [← hsd.2.2.2.1]; exact hu_in_src
       exact (contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas heEq_max).contMDiffAt
-        (e_Eq.open_source.mem_nhds (hsd.2.2.2.1 ▸ hu_in_src))).comp q_s hF_sm_qs)).differentiableAt (by simp)
+        (e_Eq.open_source.mem_nhds hqs_src)).comp q_s hF_sm_qs)).differentiableAt (by simp)
     -- Show `(e_Eq ∘ Ψ_q ∘ f_S) ∘ T_L =ᶠ[𝓝 pS] sheetS` and `(e_Eq ∘ Φ_col ∘ parabSheetF) ∘ T_R =ᶠ[𝓝 pF] sheetF`!
     let sheetS : Euc 2 → Euc4 := fun p =>
       WithLp.toLp 2 ![(0 : ℝ), p 0, 1 - 2 * Real.smoothTransition (1 - (p 0 ^ 2 + p 1 ^ 2)), p 1]
@@ -3644,13 +3637,15 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         have h3_eq : S_loc (T_L p) 3 = σ * p 1 := congrArg (fun w : Euc 2 => w 1) hright
         have hv13_eq : WithLp.toLp 2 ![σ * p 0, σ * p 1] = σ • p := by ext i; fin_cases i <;> simp
         ext k; fin_cases k
-        · simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
+        · change (E_model (WithLp.toLp 2 ![(0 : ℝ), p 0, 1, p 1])) 0 = S_loc (T_L p) 0
+          simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
             WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
             Matrix.head_cons, Matrix.tail_cons, mul_zero, zero_add, fig15_9Stretch_one hslen_pos,
             fig15_9CutZ2_one (t := 1) (by norm_num), one_mul, hv13_eq]
           rw [hgt0_p]; rfl
         · simp [E_model, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D, h1_eq]
-        · simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
+        · change (E_model (WithLp.toLp 2 ![(0 : ℝ), p 0, 1, p 1])) 2 = S_loc (T_L p) 2
+          simp only [E_model, Function.comp_apply, H_str, M_scale, fig15_9Straighten4D, fig15_9Scale4D,
             WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
             Matrix.head_cons, Matrix.tail_cons, fig15_9Stretch_one hslen_pos,
             fig15_9CutZ2_one (t := 1) (by norm_num), one_mul, hv13_eq]
@@ -3732,7 +3727,8 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
       (f₂ := (e_Eq ∘ (Φ_col ∘ parabSheetF)) ∘ T_R) (T := T_L) (x₁ := pS) (x₂ := pF) hL_diff hTL_diff hdet_TL_ne
     have h2 := transverseSign_comp_right_eq (f₁ := e_Eq ∘ (Ψ_q ∘ f_S))
       (f₂ := e_Eq ∘ (Φ_col ∘ parabSheetF)) (T := T_R) (x₁ := T_L pS) (x₂ := pF) hR_diff (hTR_cd.differentiable (by simp) pF) hdet_TR_pos.ne'
-    rw [h1, h2, if_pos hdet_TR_pos, one_mul, hTL_pS, hTR_pF, hdet_TL_pos_iff] at hts_sheet
+    rw [h1, h2, if_pos hdet_TR_pos, one_mul, hTL_pS, hTR_pF] at hts_sheet
+    simp only [hdet_TL_pos_iff] at hts_sheet
     set eps : ℤ := if 0 < LinearMap.det (fderiv ℝ u_inv (WithLp.toLp 2 ![σ * (sgn * fingerRoot), (0 : ℝ)])).toLinearMap then 1 else -1
     have heps_sq : eps * eps = 1 := by dsimp [eps]; split_ifs <;> norm_num
     have hts_solve : transverseSign (show 2 + 2 = 4 by norm_num) (e_Eq ∘ (Ψ_q ∘ f_S)) (e_Eq ∘ (Φ_col ∘ parabSheetF)) u_s q_s =
@@ -3741,10 +3737,16 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
           = (eps * eps) * transverseSign (show 2 + 2 = 4 by norm_num) (e_Eq ∘ (Ψ_q ∘ f_S)) (e_Eq ∘ (Φ_col ∘ parabSheetF)) u_s q_s := by rw [heps_sq, one_mul]
         _ = eps * (eps * transverseSign (show 2 + 2 = 4 by norm_num) (e_Eq ∘ (Ψ_q ∘ f_S)) (e_Eq ∘ (Φ_col ∘ parabSheetF)) u_s q_s) := by ring
         _ = eps * (if sgn = 1 then (1 : ℤ) else -1) := by rw [hts_sheet]
-    rw [hts_solve]; ring
+    rw [hts_solve]; dsimp only [eps, u_s, Function.comp_apply]; ring
   have hsign_pos := hsign_sgn 1 (Or.inl rfl)
   have hsign_neg := hsign_sgn (-1) (Or.inr rfl)
-  simp only [one_mul, neg_mul, hu_pos_eq, hu_neg_eq, hq_pos_eq, hq_neg_eq, ite_true] at hsign_pos hsign_neg
+  have hvp_arg : WithLp.toLp 2 ![σ * (1 * fingerRoot), (0 : ℝ)] = WithLp.toLp 2 ![σ * fingerRoot, (0 : ℝ)] := by
+    ext i; fin_cases i <;> simp
+  have hvn_arg : WithLp.toLp 2 ![σ * (-1 * fingerRoot), (0 : ℝ)] = WithLp.toLp 2 ![-(σ * fingerRoot), (0 : ℝ)] := by
+    ext i; fin_cases i <;> simp
+  dsimp only at hsign_pos hsign_neg
+  rw [hu_pos_eq, hq_pos_eq, hvp_arg, if_pos rfl] at hsign_pos
+  rw [hu_neg_eq, hq_neg_eq, hvn_arg] at hsign_neg
   have hdet_same : (0 < LinearMap.det (fderiv ℝ u_inv (WithLp.toLp 2 ![σ * fingerRoot, (0 : ℝ)])).toLinearMap) ↔
       (0 < LinearMap.det (fderiv ℝ u_inv (WithLp.toLp 2 ![-(σ * fingerRoot), (0 : ℝ)])).toLinearMap) := by
     refine hdet_const _ ?_ _ ?_
@@ -3778,7 +3780,8 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
     exact mul_ne_zero (mul_ne_zero hcs_ne he_ne) one_ne_zero
   have hsign_opp : manifoldTransverseSign4D orient (Ψ_q ∘ f_S) (Φ_col ∘ parabSheetF) u_pos q_pos =
       -manifoldTransverseSign4D orient (Ψ_q ∘ f_S) (Φ_col ∘ parabSheetF) u_neg q_neg := by
-    rw [hsign_pos, hsign_neg, ← hcs_eq, ← hdet_same]
+    rw [hsign_pos, hsign_neg, ← hcs_eq]
+    simp only [← hdet_same]
     have hneg1 : ¬ ((-1 : ℝ) = 1) := by norm_num
     rw [if_neg hneg1]; ring
   -- Step 11: Uniqueness of `(u_pos, q_pos)` and `(u_neg, q_neg)` inside `K_supp`!
@@ -3826,7 +3829,7 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
           have hd : HasDerivAt (fun τ : ℝ => τ + fig15_9CutZ2 τ * gt₂ (WithLp.toLp 2 ![σ * (Φ15 z) 1, σ * (Φ15 z) 3]))
               (1 + deriv fig15_9CutZ2 t * gt₂ (WithLp.toLp 2 ![σ * (Φ15 z) 1, σ * (Φ15 z) 3])) t :=
             (hasDerivAt_id t).fun_add (((fig15_9CutZ2_contDiff.differentiable (by simp) t).hasDerivAt).mul_const _)
-          rw [hd.deriv]; linarith only [(abs_le.mp (hderiv_small t _)).1]
+          rw [hd.deriv]; linarith only [(abs_le.mp (hderiv_small t (WithLp.toLp 2 ![σ * (Φ15 z) 1, σ * (Φ15 z) 3]))).1]
         apply hmono.injective
         dsimp only
         rw [fig15_9CutZ2_zero (t := 0) (by norm_num), zero_mul, add_zero, ← hw2]
@@ -3848,20 +3851,20 @@ theorem exists_fig15_9_diffeo_on_whitney_4d
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
         Matrix.head_cons, Matrix.tail_cons, sub_self, zero_div, sub_zero, mul_one] at h0 h1
       ext k; fin_cases k
-      · simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero]; linarith only [h0]
-      · simp only [WithLp.ofLp_toLp, Matrix.cons_val_one, Matrix.head_cons]; linarith only [h1]
+      · change q 0 = p_q 0 + c + σ * (Φ15 z) 0; linarith only [h0]
+      · change q 1 = σ * (Φ15 z) 1; linarith only [h1]
     rcases hΦz_mem with hpos_eq | hneg_eq
     · left
       have hz1 : z 1 = fingerRoot := by rw [hz_coord1.1, hpos_eq]; rfl
       have hz3 : z 3 = 0 := by rw [hz_coord1.2, hpos_eq]; rfl
       constructor
-      · rw [hu_eq, hz1, hz3, mul_zero]; rfl
+      · rw [hu_eq, hz1, hz3, mul_zero]
       · rw [hq_from_Φ, hpos_eq]; ext k; fin_cases k <;> simp [q_pos]
     · right
       have hz1 : z 1 = -fingerRoot := by rw [hz_coord1.1, hneg_eq]; rfl
       have hz3 : z 3 = 0 := by rw [hz_coord1.2, hneg_eq]; rfl
       constructor
-      · rw [hu_eq, hz1, hz3, mul_zero, mul_neg]; rfl
+      · rw [hu_eq, hz1, hz3, mul_zero, mul_neg]
       · rw [hq_from_Φ, hneg_eq]; ext k; fin_cases k <;> simp [q_neg]
   refine ⟨r_u, Ψ_q, K_supp, u_pos, u_neg, q_pos, q_neg, hru_pos, hru_le, hΨq_sm, hΨq_symm_sm,
     hKsupp_cpt, hKsupp_U, hKsupp_disj_avoid, hKsupp_sub_W,

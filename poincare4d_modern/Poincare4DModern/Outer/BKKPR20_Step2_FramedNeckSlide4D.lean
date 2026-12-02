@@ -8430,9 +8430,8 @@ lemma slideUpperHalf_5d_H3_not_mem {W_hi M_mid M₁ κ : Type*}
     ∀ q : ModelH3,
       (((slideUpperHalf_5d H S_active hs₀0 hs₀1 T_new hT_cont hT_inj hT_disj hT_lf hT_inact Φ hΦ_tubes).hi.h3Chart k).symm q).1 =
         ((H.hi.h3Chart k).symm q).1 := by
-  refine ⟨?_, fun q => ?_⟩
-  · unfold slideUpperHalf_5d; dsimp only; rw [if_neg hk]
-  · unfold slideUpperHalf_5d; dsimp only; rw [dite_eq_right hk]; rfl
+  refine ⟨slideUpperHalf_5d_H3_inactive H S_active hs₀0 hs₀1 T_new hT_cont hT_inj hT_disj hT_lf hT_inact Φ hΦ_tubes hk,
+    fun q => slideUpperHalf_5d_h3Chart_inactive H S_active hs₀0 hs₀1 T_new hT_cont hT_inj hT_disj hT_lf hT_inact Φ hΦ_tubes hk q⟩
 
 lemma slideUpperHalf_5d_collarHi_outside {W_hi M_mid M₁ κ : Type*}
     [TopologicalSpace W_hi] [T2Space W_hi]
@@ -10569,8 +10568,9 @@ theorem exists_single_annular_handle_slide_upperHalf_5d
       have hd2 : ‖d.2.1‖ = 1 := mem_sphere_zero_iff_norm.mp ((modelH3ToDiskCap_mem_ModelBelt3 (H_3.hi_r₀_pos k) qH).mp hB)
       let pH : L5 := ⟨(d.1.1, d.2.1), ⟨by linarith, by linarith, Or.inl hd1⟩⟩
       have hRhs : ((H_4.hi.h3Chart k).symm qH).1 = embL5Slide H_3 {k} hs₀0 hs₀_hi T_new
-          (fun j hj q => (hΦ_tubes j hj q).1) Ψ_tot.symm k rfl pH := by
-        unfold H_4 slideUpperHalf_5d; dsimp only; rw [dite_eq_left rfl]; rfl
+          (fun j hj q => (hΦ_tubes j hj q).1) Ψ_tot.symm k rfl pH :=
+        slideUpperHalf_5d_h3Chart_active H_3 {k} hs₀0 hs₀_hi T_new hT_cont hT_inj hT_disj hT_lf hT_inact
+          Ψ_tot.symm hΦ_tubes rfl qH
       rw [hRhs] at h1
       let pj : Metric.closedBall (0 : Euc 3) 2 × unitSphere 2 :=
         (⟨d.1.1, mem_closedBall_zero_iff.mpr (by linarith)⟩, ⟨d.2.1, mem_sphere_zero_iff_norm.mpr hd2⟩)

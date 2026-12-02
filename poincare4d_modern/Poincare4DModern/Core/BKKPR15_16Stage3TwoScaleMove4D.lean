@@ -890,7 +890,7 @@ lemma CleanWhitneyState.split_one_triple_point
                  (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight (EuclideanSpace.single (2 : Fin 4) (1 : ℝ))) p := by
             funext p; ext k; fin_cases k <;> simp [EuclideanSpace.single]
           rw [hEq_lin]
-          have h1 := (hasFDerivAt_const (WithLp.toLp 2 ![η₀, (0 : ℝ), 0, 0]) (p_new b)).add
+          have h1 := (hasFDerivAt_const (𝕜 := ℝ) (WithLp.toLp 2 ![η₀, (0 : ℝ), 0, 0]) (p_new b)).fun_add
             ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).smulRight (EuclideanSpace.single (1 : Fin 4) (1 : ℝ)) +
              (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight (EuclideanSpace.single (2 : Fin 4) (1 : ℝ))).hasFDerivAt
           intro a; rw [h1.fderiv]; ext k; fin_cases k <;> simp [EuclideanSpace.single]
@@ -1451,7 +1451,7 @@ Takes ANY `CleanWhitneyState` `S0` (with framing twist `m`), eliminates triple p
 5. **`IsAlgebraicallyBalanced`** on self-intersections inside `P_G × P_G` (4 self-double points = 2
    opposite-sign pairs per self-double point of `W`),
 6. **ZERO triple points** among `f_core` on `P_G` and all `extSurf j`! -/
-theorem whitney_move_twoScale_core_4d
+theorem whitney_move_twoScale_core_with_homotopy_4d
     {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
     (orient : SmoothOrientation4D M)
     {m : ℤ} {ρ_c r_W0 r_top0 : ℝ} (hρc0 : 0 < ρ_c) (hρc1 : ρ_c < 1 / 4)
@@ -1484,6 +1484,14 @@ theorem whitney_move_twoScale_core_4d
         Function.Bijective (fderiv ℝ (chartAt Euc4 (f_moved z) ∘ f_moved) z)) ∧
       (∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
         f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2))) ∧
+      (∃ H_moved : ℝ → Euc4 → M,
+        ContMDiffOn (𝓘(ℝ, ℝ × Euc4)) (𝓘(ℝ, Euc4)) ∞ (fun p : ℝ × Euc4 => H_moved p.1 p.2)
+          (Set.univ ×ˢ {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P}) ∧
+        (∀ τ : ℝ, 1 ≤ τ → ∀ z : Euc4, H_moved τ z = f_moved z) ∧
+        (∀ τ : ℝ, τ ≤ 0 → ∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P →
+          H_moved τ z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2))) ∧
+        (∀ τ : ℝ, ∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
+          H_moved τ z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2)))) ∧
       (∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1 → f_moved z ∈ S0.img_sub) ∧
       let f_core : Euc 2 → M := fun p => f_moved (WithLp.toLp 2 ![p 0, p 1, (0 : ℝ), 0])
@@ -2546,7 +2554,7 @@ theorem whitney_move_twoScale_core_4d
     varWidthStepFun_eq_outer hδstep_pos (hB_sep_ext k) hs
   -- Run the zero-blending framed patch move `whitneyMove_framed_sheared_patch`!
   obtain ⟨η, U_P, U_col, f_moved, hη0, hη1, hUP_open, hPG_sub_UP, hUcol_open, hbdy_sub_Ucol,
-    hfmv_sm, hfmv_bij, hfmv_core, hfmv_col, hfmv_img⟩ :=
+    hfmv_sm, hfmv_bij, hfmv_core, hfmv_col, hfmv_img, hHmv_ex⟩ :=
     whitneyMove_framed_sheared_patch hρc0 hρc1 hrW2_pos hrtop2_pos hrtop2_leW hrtop2_lt_ρ
       hΦ_sm hΦ_inj hΦ_bij hΨW_sm hΨW_bij hΨW_eq_top
       ht0_pos hs0_gt1 hδmv_pos hεout_pos hεout_lt_t0 hδmv_lt hsize_rtop2 hsize_rW2
@@ -2773,7 +2781,7 @@ theorem whitney_move_twoScale_core_4d
   refine ⟨t_0, s_0, η, U_P, U_col, f_moved,
     ht0_pos, ht0_le00, hs0_gt1, hs0_le00, hη0, hη1,
     hUP_open, hPG_sub_UP, hUcol_open, hbdy_sub_Ucol,
-    hfmv_sm, hfmv_bij, hfmv_col, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    hfmv_sm, hfmv_bij, hfmv_col, hHmv_ex, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- Image inside `S0.img_sub`
     intro z hz0 hz1 hz2
     rcases hfmv_img z hz0 hz1 hz2 with ⟨w, hw, rfl⟩
@@ -3130,6 +3138,65 @@ theorem whitney_move_twoScale_core_4d
     rcases hne with hjne | hyne
     · exact hjne hj_eq
     · exact hyne hy_eq
+
+/-- Compatibility wrapper `whitney_move_twoScale_core_4d` matching `Stage3TwoScalePatchOutput.nonempty_iff`
+verbatim (dropping the 1-parameter smooth homotopy `H_moved`). -/
+theorem whitney_move_twoScale_core_4d
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    (orient : SmoothOrientation4D M)
+    {m : ℤ} {ρ_c r_W0 r_top0 : ℝ} (hρc0 : 0 < ρ_c) (hρc1 : ρ_c < 1 / 4)
+    (hrtop0_lt : r_top0 < ρ_c / 4)
+    {Φ_col : Euc4 → M}
+    (hΦ_sm : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ Φ_col (Metric.thickening ρ_c parabLensBdry4D))
+    (hΦ_inj : Set.InjOn Φ_col (Metric.thickening ρ_c parabLensBdry4D))
+    (hΦ_bij : ∀ z ∈ Metric.thickening ρ_c parabLensBdry4D,
+      Function.Bijective (fderiv ℝ (chartAt Euc4 (Φ_col z) ∘ Φ_col) z))
+    {K_disj : Set M} (hKdisj_cl : IsClosed K_disj)
+    {N_ext : ℕ} {extSurf : Fin N_ext → Euc 2 → M} (hext_sm : ∀ j, ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (extSurf j))
+    {extDom : Fin N_ext → Set (Euc 2)} (hext_cpt : ∀ j, IsCompact (extDom j))
+    (S0 : CleanWhitneyState m r_W0 r_top0 Φ_col K_disj extSurf extDom)
+    {t_00 s_00 : ℝ} (ht00 : 0 < t_00) (hs00 : 1 < s_00)
+    {U_B : Set Euc4} (hUB_open : IsOpen U_B)
+    {f_B : Euc4 → M}
+    (hfB_sm : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ f_B U_B)
+    (hfB_bij : ∀ z ∈ U_B, Function.Bijective (fderiv ℝ (chartAt Euc4 (f_B z) ∘ f_B) z))
+    (hPG0_sub_UB : {z : Euc4 | |z 0| ≤ t_00 ∧ |z 1| ≤ s_00 ∧ z 2 = 0 ∧ z 3 = 0} ⊆ U_B)
+    (hfB_core : ∀ t s : ℝ, |t| ≤ t_00 → |s| ≤ s_00 →
+      f_B (WithLp.toLp 2 ![t, s, (0 : ℝ), 0]) = Φ_col (parabSheetG (WithLp.toLp 2 ![t, s]))) :
+    ∃ (t_0 s_0 η : ℝ) (U_P U_col : Set (Euc 2)) (f_moved : Euc4 → M),
+      0 < t_0 ∧ t_0 ≤ t_00 ∧ 1 < s_0 ∧ s_0 ≤ s_00 ∧ 0 < η ∧ η ≤ 1 ∧
+      IsOpen U_P ∧ ({p : Euc 2 | |p 0| ≤ t_0 ∧ |p 1| ≤ s_0} ⊆ U_P) ∧
+      IsOpen U_col ∧
+      ({p : Euc 2 | (|p 0| = t_0 ∧ |p 1| ≤ s_0) ∨ (|p 0| ≤ t_0 ∧ |p 1| = s_0)} ⊆ U_col) ∧
+      ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ f_moved {z : Euc4 | (euc4ToEuc2Prod z).1 ∈ U_P} ∧
+      (∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
+        ‖(euc4ToEuc2Prod z).2‖ ≤ 1 →
+        Function.Bijective (fderiv ℝ (chartAt Euc4 (f_moved z) ∘ f_moved) z)) ∧
+      (∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
+        f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • smoothClamp2DR (3 / 2) (euc4ToEuc2Prod z).2))) ∧
+      (∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
+        ‖(euc4ToEuc2Prod z).2‖ ≤ 1 → f_moved z ∈ S0.img_sub) ∧
+      let f_core : Euc 2 → M := fun p => f_moved (WithLp.toLp 2 ![p 0, p 1, (0 : ℝ), 0])
+      let P_G : Set (Euc 2) := {p : Euc 2 | |p 0| ≤ t_0 ∧ |p 1| ≤ s_0}
+      (∀ p ∈ P_G, f_core p ∉ K_disj) ∧
+      (∃ r_F_cancel > 0, r_F_cancel ≤ r_top0 ∧
+        ∀ p ∈ P_G, ∀ q : Euc 2, |q 0| ≤ 1 + r_F_cancel / 8 → |q 1| ≤ r_F_cancel / 8 →
+          f_core p ≠ Φ_col (parabSheetF q)) ∧
+      (∀ j : Fin N_ext,
+        IsAlgebraicallyBalanced {py : Euc 2 × Euc 2 | py.1 ∈ P_G ∧ py.2 ∈ extDom j ∧ f_core py.1 = extSurf j py.2}
+          (fun py => manifoldTransverseSign4D orient f_core (extSurf j) py.1 py.2)) ∧
+      IsAlgebraicallyBalanced {pq : Euc 2 × Euc 2 | pq.1 ∈ P_G ∧ pq.2 ∈ P_G ∧ pq.1 ≠ pq.2 ∧ f_core pq.1 = f_core pq.2}
+        (fun pq => manifoldTransverseSign4D orient f_core f_core pq.1 pq.2) ∧
+      (∀ p₁ ∈ P_G, ∀ p₂ ∈ P_G, ∀ p₃ ∈ P_G, p₁ ≠ p₂ → p₁ ≠ p₃ → p₂ ≠ p₃ →
+        f_core p₁ = f_core p₂ → f_core p₁ ≠ f_core p₃) ∧
+      (∀ p₁ ∈ P_G, ∀ p₂ ∈ P_G, p₁ ≠ p₂ → f_core p₁ = f_core p₂ →
+        ∀ j, ∀ y ∈ extDom j, f_core p₁ ≠ extSurf j y) ∧
+      (∀ p ∈ P_G, ∀ j₁ j₂, ∀ y₁ ∈ extDom j₁, ∀ y₂ ∈ extDom j₂, (j₁ ≠ j₂ ∨ y₁ ≠ y₂) →
+        f_core p = extSurf j₁ y₁ → f_core p ≠ extSurf j₂ y₂) := by
+  obtain ⟨t_0, s_0, η, U_P, U_col, f_moved, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, _, h14, h15, h16, h17, h18, h19, h20, h21⟩ :=
+    whitney_move_twoScale_core_with_homotopy_4d orient hρc0 hρc1 hrtop0_lt hΦ_sm hΦ_inj hΦ_bij
+      hKdisj_cl hext_sm hext_cpt S0 ht00 hs00 hUB_open hfB_sm hfB_bij hPG0_sub_UB hfB_core
+  exact ⟨t_0, s_0, η, U_P, U_col, f_moved, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21⟩
 
 end TwoScalePatchMove
 
