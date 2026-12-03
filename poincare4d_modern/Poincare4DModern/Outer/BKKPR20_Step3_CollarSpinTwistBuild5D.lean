@@ -10,21 +10,19 @@ Built directly atop `BKKPR20_Step3_SpinParityAndCollarTwist5D` (`SmoothStableFra
 1. **Part 3 — Explicit `SO(5)` Gram–Schmidt (`gs5`), `spinSignSO5Loop_gs5_mul`, & Collar Spin Parity**:
    - `gs5 : Matrix (Fin 5) (Fin 5) ℝ → Matrix (Fin 5) (Fin 5) ℝ` with `IsSO5 (gs5 A)` for `0 < A.det`,
      `gs5 Q = Q` on `SO(5)`, `gs5 (A * U) = gs5 A` for upper-triangular positive-diagonal `U`,
-     `ContinuousOn gs5 {A | 0 < A.det}`, and the master multiplicativity theorem
+     `ContinuousOn gs5 {A | A.det ≠ 0}`, and the master multiplicativity theorem
      **`spinSignSO5Loop_gs5_mul`**.
    - `collarFrameSO5 F φ : ℝ → Matrix (Fin 5) (Fin 5) ℝ` and
      **`isSpinCompatibleWhitneyCollar_of_spinSign_true`**: on any smooth stably parallelizable
      4-manifold `M`, `spinSignSO5Loop (collarFrameSO5 F φ) = true` implies
      `IsSpinCompatibleWhitneyCollar φ` unconditionally!
-   - **`even_normalEuler_of_stablyParallelizable_4d`**: every smooth immersed 2-sphere on a stably
-     parallelizable 4-manifold has even normal Euler winding number!
 2. **Part 4 — Explicit Smooth Self-Embedding Collar Twist `whitneyCollarTwist`**:
    - Compresses `x₁` toward `2 - 2 x₀²` by `s(x₀) ∈ [1/6, 1]` on `{|x₀| ≤ 1/32, x₁ > 3/2}`,
      scales `(x₂, x₃) ↦ (x₂/16, x₃/16)`, and rotates `(s(x₀)(x₁ - (2 - 2 x₀²)), x₃/16)` by
      `2π β(x₀)` on `{|x₀| ≤ 1/64, x₁ > 3/2}`.
    - Maps `whitneyModelOuterThickOpen` smoothly and injectively into itself, maps
-     `whitneyModelOuterCollar` into itself, preserves sheets `A` and `B` identically, fixes
-     `Sheet A ∩ Sheet B` pointwise, has Jacobian determinant `s(x₀)/256 > 0`, and **flips**
+     `whitneyModelOuterCollar` into itself, preserves membership in sheets `A` and `B`, fixes
+     `Sheet A ∩ Sheet B` pointwise, and **flips**
      `spinSignSO5Loop (collarFrameSO5 F (φ ∘ whitneyCollarTwist)) = !(spinSignSO5Loop (collarFrameSO5 F φ))`!
    - **`exists_spinCompatible_outerCollarSystem_4d`**: unconditionally upgrades ANY
      `SmoothOuterCollarSystem` on a stably parallelizable 4-manifold to one satisfying
@@ -44,6 +42,8 @@ open scoped NNReal Topology ContDiff Manifold BigOperators RealInnerProductSpace
 /-! ## Part 3 — Explicit `5 × 5` Gram–Schmidt (`gs5`), `spinSignSO5Loop_gs5_mul`, & Collar Spin Parity -/
 
 section GramSchmidt5AndCollarSpinParity
+
+open InnerProductSpace
 
 /-- Extract column `j : Fin 5` of a `5 × 5` matrix as a vector in `Euc 5`. -/
 def mat5Col (A : Matrix (Fin 5) (Fin 5) ℝ) (j : Fin 5) : Euc 5 :=
@@ -66,10 +66,14 @@ lemma inner_mat5Col (A B : Matrix (Fin 5) (Fin 5) ℝ) (i j : Fin 5) :
   simp only [RCLike.inner_apply, conj_trivial, mat5Col, Matrix.transpose_apply]
   exact mul_comm _ _
 
+private lemma sum_euc5_apply {ι : Type*} (s : Finset ι) (v : ι → Euc 5) (i : Fin 5) :
+    (∑ j ∈ s, v j) i = ∑ j ∈ s, v j i :=
+  map_sum (PiLp.projₗ 2 (𝕜 := ℝ) (β := fun _ : Fin 5 => ℝ) i) v s
+
 lemma mat5Col_mul (A B : Matrix (Fin 5) (Fin 5) ℝ) (j : Fin 5) :
     mat5Col (A * B) j = ∑ k : Fin 5, B k j • mat5Col A k := by
   ext i
-  simp only [mat5Col, Matrix.mul_apply, PiLp.sum_apply, PiLp.smul_apply, smul_eq_mul]
+  simp only [mat5Col, Matrix.mul_apply, sum_euc5_apply, PiLp.smul_apply, smul_eq_mul]
   refine Finset.sum_congr rfl fun k _ => mul_comm _ _
 
 lemma mat5Col_linearIndependent_of_det_ne_zero {A : Matrix (Fin 5) (Fin 5) ℝ} (hdet : A.det ≠ 0) :
@@ -79,8 +83,8 @@ lemma mat5Col_linearIndependent_of_det_ne_zero {A : Matrix (Fin 5) (Fin 5) ℝ} 
   have hmul : A.mulVec c = 0 := by
     ext i
     have hi := congrArg (fun v : Euc 5 => v i) hc
-    simp only [PiLp.sum_apply, PiLp.smul_apply, smul_eq_mul, PiLp.zero_apply, mat5Col] at hi
-    rw [Matrix.mulVec, dotProduct]
+    simp only [sum_euc5_apply, PiLp.smul_apply, smul_eq_mul, PiLp.zero_apply, mat5Col] at hi
+    change (∑ j : Fin 5, A i j * c j) = 0
     simpa only [mul_comm] using hi
   have hu : IsUnit A.det := isUnit_iff_ne_zero.mpr hdet
   have hzero : c = 0 := by
@@ -89,27 +93,33 @@ lemma mat5Col_linearIndependent_of_det_ne_zero {A : Matrix (Fin 5) (Fin 5) ℝ} 
     exact h1
   intro i; rw [hzero]; rfl
 
-/-- Explicit 5-column Gram–Schmidt orthogonalization `gs5Vec : Matrix (Fin 5) (Fin 5) ℝ → Fin 5 → Euc 5`. -/
-def gs5Vec (A : Matrix (Fin 5) (Fin 5) ℝ) : Fin 5 → Euc 5 :=
-  let w0 := mat5Col A 0
-  let u0 := ‖w0‖⁻¹ • w0
-  let w1 := mat5Col A 1 - ⟪u0, mat5Col A 1⟫ • u0
-  let u1 := ‖w1‖⁻¹ • w1
-  let w2 := mat5Col A 2 - ⟪u0, mat5Col A 2⟫ • u0 - ⟪u1, mat5Col A 2⟫ • u1
-  let u2 := ‖w2‖⁻¹ • w2
-  let w3 := mat5Col A 3 - ⟪u0, mat5Col A 3⟫ • u0 - ⟪u1, mat5Col A 3⟫ • u1 - ⟪u2, mat5Col A 3⟫ • u2
-  let u3 := ‖w3‖⁻¹ • w3
-  let w4 := mat5Col A 4 - ⟪u0, mat5Col A 4⟫ • u0 - ⟪u1, mat5Col A 4⟫ • u1 -
-            ⟪u2, mat5Col A 4⟫ • u2 - ⟪u3, mat5Col A 4⟫ • u3
-  let u4 := ‖w4‖⁻¹ • w4
-  fun j => match j with | 0 => u0 | 1 => u1 | 2 => u2 | 3 => u3 | 4 => u4
+private lemma det_ne_zero_of_mat5Col_linearIndependent {A : Matrix (Fin 5) (Fin 5) ℝ}
+    (hli : LinearIndependent ℝ (mat5Col A)) : A.det ≠ 0 := by
+  apply IsUnit.ne_zero
+  apply (Matrix.isUnit_iff_isUnit_det A).mp
+  apply Matrix.mulVec_injective_iff_isUnit.mp
+  change Function.Injective A.mulVecLin
+  rw [injective_iff_map_eq_zero]
+  intro c hc
+  have hsum : ∑ j : Fin 5, c j • mat5Col A j = 0 := by
+    ext i
+    have hi := congrFun hc i
+    change (∑ j : Fin 5, A i j * c j) = 0 at hi
+    simp only [sum_euc5_apply, PiLp.smul_apply, smul_eq_mul, mat5Col]
+    change (∑ j : Fin 5, c j * A i j) = 0
+    simpa only [mul_comm] using hi
+  ext j
+  exact Fintype.linearIndependent_iff.mp hli c hsum j
 
-/-- Explicit `5 × 5` Gram–Schmidt matrix `gs5 A ∈ SO(5)` for every `A` with `0 < A.det`. -/
+/-- The normalized Gram–Schmidt vectors of the columns of a five-by-five matrix. -/
+def gs5Vec (A : Matrix (Fin 5) (Fin 5) ℝ) : Fin 5 → Euc 5 :=
+  InnerProductSpace.gramSchmidtNormed ℝ (mat5Col A)
+
+/-- Assemble the normalized Gram–Schmidt vectors into a matrix. -/
 def gs5 (A : Matrix (Fin 5) (Fin 5) ℝ) : Matrix (Fin 5) (Fin 5) ℝ :=
   ofCols5 (gs5Vec A)
 
-/-- Core Gram–Schmidt invariants on `{A | A.det ≠ 0}`: nonvanishing orthogonal residuals,
-orthonormal columns, strictly upper-triangular positive-diagonal `R = (gs5 A)ᵀ * A`, and `A = gs5 A * R`! -/
+/-- The Gram–Schmidt factorization has orthonormal columns and a positive-diagonal upper factor. -/
 lemma gs5_qr_props {A : Matrix (Fin 5) (Fin 5) ℝ} (hdet : A.det ≠ 0) :
     let Q := gs5 A
     let R := Qᵀ * A
@@ -118,227 +128,41 @@ lemma gs5_qr_props {A : Matrix (Fin 5) (Fin 5) ℝ} (hdet : A.det ≠ 0) :
     (∀ i j : Fin 5, j < i → R i j = 0) ∧
     (∀ i : Fin 5, 0 < R i i) := by
   have hli := mat5Col_linearIndependent_of_det_ne_zero hdet
-  have hcomb_ne : ∀ (k : Fin 5) (c : Fin 5 → ℝ), c k = 1 → (∀ j : Fin 5, k < j → c j = 0) →
-      ∑ j : Fin 5, c j • mat5Col A j ≠ 0 := fun k c hck _ h0 => by
-    have := Fintype.linearIndependent_iff.mp hli c h0 k
-    linarith
-  set a0 := mat5Col A 0; set a1 := mat5Col A 1; set a2 := mat5Col A 2
-  set a3 := mat5Col A 3; set a4 := mat5Col A 4
-  set w0 := a0; set u0 := ‖w0‖⁻¹ • w0
-  set w1 := a1 - ⟪u0, a1⟫ • u0; set u1 := ‖w1‖⁻¹ • w1
-  set w2 := a2 - ⟪u0, a2⟫ • u0 - ⟪u1, a2⟫ • u1; set u2 := ‖w2‖⁻¹ • w2
-  set w3 := a3 - ⟪u0, a3⟫ • u0 - ⟪u1, a3⟫ • u1 - ⟪u2, a3⟫ • u2; set u3 := ‖w3‖⁻¹ • w3
-  set w4 := a4 - ⟪u0, a4⟫ • u0 - ⟪u1, a4⟫ • u1 - ⟪u2, a4⟫ • u2 - ⟪u3, a4⟫ • u3; set u4 := ‖w4‖⁻¹ • w4
-  -- Step 0: `w0 ≠ 0`, `‖u0‖ = 1`
-  have hw0_ne : w0 ≠ 0 := by
-    have h := hcomb_ne 0 ![1, 0, 0, 0, 0] rfl (fun j hj => by fin_cases j <;> simp_all)
-    simpa [Fin.sum_univ_five, w0, a0] using h
-  have hw0_pos : 0 < ‖w0‖ := norm_pos_iff.mpr hw0_ne
-  have hu0_n : ‖u0‖ = 1 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw0_pos), inv_mul_cancel₀ hw0_pos.ne']
-  have hu0_i : ⟪u0, u0⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu0_n, one_pow]
-  -- Step 1: `w1 ≠ 0`, `‖u1‖ = 1`, `⟪u0, u1⟫ = 0`
-  have hw1_ne : w1 ≠ 0 := by
-    have h := hcomb_ne 1 ![-⟪u0, a1⟫ * ‖w0‖⁻¹, 1, 0, 0, 0] rfl (fun j hj => by fin_cases j <;> simp_all)
-    have hEq : w1 = ∑ j : Fin 5, (![-⟪u0, a1⟫ * ‖w0‖⁻¹, 1, 0, 0, 0] : Fin 5 → ℝ) j • mat5Col A j := by
-      simp only [Fin.sum_univ_five, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        zero_smul, add_zero, one_smul, w1, u0, w0, a0, a1]
-      rw [smul_smul, neg_mul, neg_smul]; abel
-    rwa [hEq]
-  have hw1_pos : 0 < ‖w1‖ := norm_pos_iff.mpr hw1_ne
-  have hu1_n : ‖u1‖ = 1 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw1_pos), inv_mul_cancel₀ hw1_pos.ne']
-  have hu1_i : ⟪u1, u1⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu1_n, one_pow]
-  have hw1_o0 : ⟪u0, w1⟫ = 0 := by
-    dsimp only [w1]; rw [inner_sub_right, inner_smul_right, hu0_i, mul_one, sub_self]
-  have hu01 : ⟪u0, u1⟫ = 0 := by dsimp only [u1]; rw [inner_smul_right, hw1_o0, mul_zero]
-  have hu10 : ⟪u1, u0⟫ = 0 := by rw [real_inner_comm]; exact hu01
-  -- Step 2: `w2 ≠ 0`, `‖u2‖ = 1`, `⟪u0, u2⟫ = ⟪u1, u2⟫ = 0`
-  have hw2_ne : w2 ≠ 0 := by
-    intro h0
-    have ha2_span : a2 = ⟪u0, a2⟫ • u0 + ⟪u1, a2⟫ • u1 := by
-      have : a2 - ⟪u0, a2⟫ • u0 - ⟪u1, a2⟫ • u1 = 0 := h0
-      calc a2 = (a2 - ⟪u0, a2⟫ • u0 - ⟪u1, a2⟫ • u1) + (⟪u0, a2⟫ • u0 + ⟪u1, a2⟫ • u1) := by abel
-        _ = ⟪u0, a2⟫ • u0 + ⟪u1, a2⟫ • u1 := by rw [this, zero_add]
-    let c0 : ℝ := -(⟪u0, a2⟫ * ‖w0‖⁻¹ - ⟪u1, a2⟫ * ‖w1‖⁻¹ * ⟪u0, a1⟫ * ‖w0‖⁻¹)
-    let c1 : ℝ := -(⟪u1, a2⟫ * ‖w1‖⁻¹)
-    have h := hcomb_ne 2 ![c0, c1, 1, 0, 0] rfl (fun j hj => by fin_cases j <;> simp_all)
-    apply h
-    simp only [Fin.sum_univ_five, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-      zero_smul, add_zero, one_smul]
-    change c0 • a0 + c1 • a1 + a2 = 0
-    rw [ha2_span]; dsimp only [u1, w1, u0, w0, c0, c1]; module
-  have hw2_pos : 0 < ‖w2‖ := norm_pos_iff.mpr hw2_ne
-  have hu2_n : ‖u2‖ = 1 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw2_pos), inv_mul_cancel₀ hw2_pos.ne']
-  have hu2_i : ⟪u2, u2⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu2_n, one_pow]
-  have hw2_o0 : ⟪u0, w2⟫ = 0 := by
-    dsimp only [w2]; rw [inner_sub_right, inner_sub_right, inner_smul_right, inner_smul_right, hu0_i, hu01]; ring
-  have hw2_o1 : ⟪u1, w2⟫ = 0 := by
-    dsimp only [w2]; rw [inner_sub_right, inner_sub_right, inner_smul_right, inner_smul_right, hu10, hu1_i]; ring
-  have hu02 : ⟪u0, u2⟫ = 0 := by dsimp only [u2]; rw [inner_smul_right, hw2_o0, mul_zero]
-  have hu20 : ⟪u2, u0⟫ = 0 := by rw [real_inner_comm]; exact hu02
-  have hu12 : ⟪u1, u2⟫ = 0 := by dsimp only [u2]; rw [inner_smul_right, hw2_o1, mul_zero]
-  have hu21 : ⟪u2, u1⟫ = 0 := by rw [real_inner_comm]; exact hu12
-  -- Step 3: `w3 ≠ 0`, `‖u3‖ = 1`, orthogonal to `u0, u1, u2`
-  have hw3_ne : w3 ≠ 0 := by
-    intro h0
-    have hsp : ∀ v ∈ Submodule.span ℝ {a0, a1, a2}, v ∈ Submodule.span ℝ {a0, a1, a2} := fun _ h => h
-    have hu0_sp : u0 ∈ Submodule.span ℝ {a0, a1, a2} :=
-      Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
-    have hu1_sp : u1 ∈ Submodule.span ℝ {a0, a1, a2} :=
-      Submodule.smul_mem _ _ (Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ hu0_sp))
-    have hu2_sp : u2 ∈ Submodule.span ℝ {a0, a1, a2} :=
-      Submodule.smul_mem _ _ (Submodule.sub_mem _
-        (Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ hu0_sp))
-        (Submodule.smul_mem _ _ hu1_sp))
-    have ha3_eq : a3 = ⟪u0, a3⟫ • u0 + ⟪u1, a3⟫ • u1 + ⟪u2, a3⟫ • u2 := by
-      have : a3 - ⟪u0, a3⟫ • u0 - ⟪u1, a3⟫ • u1 - ⟪u2, a3⟫ • u2 = 0 := h0
-      calc a3 = (a3 - ⟪u0, a3⟫ • u0 - ⟪u1, a3⟫ • u1 - ⟪u2, a3⟫ • u2) +
-            (⟪u0, a3⟫ • u0 + ⟪u1, a3⟫ • u1 + ⟪u2, a3⟫ • u2) := by abel
-        _ = ⟪u0, a3⟫ • u0 + ⟪u1, a3⟫ • u1 + ⟪u2, a3⟫ • u2 := by rw [this, zero_add]
-    have ha3_sp : a3 ∈ Submodule.span ℝ {a0, a1, a2} := by
-      rw [ha3_eq]
-      exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.smul_mem _ _ hu0_sp) (Submodule.smul_mem _ _ hu1_sp))
-        (Submodule.smul_mem _ _ hu2_sp)
-    have hmem : mat5Col A 3 ∈ Submodule.span ℝ (mat5Col A '' ({(0 : Fin 5), 1, 2})) := by
-      convert ha3_sp using 2; ext x; simp [a0, a1, a2]
-    have hnot := (linearIndependent_iff_notMem_span.mp hli) (3 : Fin 5)
-    exact hnot (Submodule.span_mono (Set.image_subset _ (by intro j hj; simp at hj ⊢; rcases hj with rfl | rfl | rfl <;> decide)) hmem)
-  have hw3_pos : 0 < ‖w3‖ := norm_pos_iff.mpr hw3_ne
-  have hu3_n : ‖u3‖ = 1 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw3_pos), inv_mul_cancel₀ hw3_pos.ne']
-  have hu3_i : ⟪u3, u3⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu3_n, one_pow]
-  have hw3_o0 : ⟪u0, w3⟫ = 0 := by
-    dsimp only [w3]; rw [inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, hu0_i, hu01, hu02]; ring
-  have hw3_o1 : ⟪u1, w3⟫ = 0 := by
-    dsimp only [w3]; rw [inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, hu10, hu1_i, hu12]; ring
-  have hw3_o2 : ⟪u2, w3⟫ = 0 := by
-    dsimp only [w3]; rw [inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, hu20, hu21, hu2_i]; ring
-  have hu03 : ⟪u0, u3⟫ = 0 := by dsimp only [u3]; rw [inner_smul_right, hw3_o0, mul_zero]
-  have hu30 : ⟪u3, u0⟫ = 0 := by rw [real_inner_comm]; exact hu03
-  have hu13 : ⟪u1, u3⟫ = 0 := by dsimp only [u3]; rw [inner_smul_right, hw3_o1, mul_zero]
-  have hu31 : ⟪u3, u1⟫ = 0 := by rw [real_inner_comm]; exact hu13
-  have hu23 : ⟪u2, u3⟫ = 0 := by dsimp only [u3]; rw [inner_smul_right, hw3_o2, mul_zero]
-  have hu32 : ⟪u3, u2⟫ = 0 := by rw [real_inner_comm]; exact hu23
-  -- Step 4: `w4 ≠ 0`, `‖u4‖ = 1`, orthogonal to `u0, u1, u2, u3`
-  have hw4_ne : w4 ≠ 0 := by
-    intro h0
-    have hu0_sp : u0 ∈ Submodule.span ℝ {a0, a1, a2, a3} :=
-      Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
-    have hu1_sp : u1 ∈ Submodule.span ℝ {a0, a1, a2, a3} :=
-      Submodule.smul_mem _ _ (Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ hu0_sp))
-    have hu2_sp : u2 ∈ Submodule.span ℝ {a0, a1, a2, a3} :=
-      Submodule.smul_mem _ _ (Submodule.sub_mem _
-        (Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ hu0_sp))
-        (Submodule.smul_mem _ _ hu1_sp))
-    have hu3_sp : u3 ∈ Submodule.span ℝ {a0, a1, a2, a3} :=
-      Submodule.smul_mem _ _ (Submodule.sub_mem _ (Submodule.sub_mem _
-        (Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ hu0_sp))
-        (Submodule.smul_mem _ _ hu1_sp)) (Submodule.smul_mem _ _ hu2_sp))
-    have ha4_eq : a4 = ⟪u0, a4⟫ • u0 + ⟪u1, a4⟫ • u1 + ⟪u2, a4⟫ • u2 + ⟪u3, a4⟫ • u3 := by
-      have : a4 - ⟪u0, a4⟫ • u0 - ⟪u1, a4⟫ • u1 - ⟪u2, a4⟫ • u2 - ⟪u3, a4⟫ • u3 = 0 := h0
-      calc a4 = (a4 - ⟪u0, a4⟫ • u0 - ⟪u1, a4⟫ • u1 - ⟪u2, a4⟫ • u2 - ⟪u3, a4⟫ • u3) +
-            (⟪u0, a4⟫ • u0 + ⟪u1, a4⟫ • u1 + ⟪u2, a4⟫ • u2 + ⟪u3, a4⟫ • u3) := by abel
-        _ = ⟪u0, a4⟫ • u0 + ⟪u1, a4⟫ • u1 + ⟪u2, a4⟫ • u2 + ⟪u3, a4⟫ • u3 := by rw [this, zero_add]
-    have ha4_sp : a4 ∈ Submodule.span ℝ {a0, a1, a2, a3} := by
-      rw [ha4_eq]
-      exact Submodule.add_mem _ (Submodule.add_mem _
-        (Submodule.add_mem _ (Submodule.smul_mem _ _ hu0_sp) (Submodule.smul_mem _ _ hu1_sp))
-        (Submodule.smul_mem _ _ hu2_sp)) (Submodule.smul_mem _ _ hu3_sp)
-    have hmem : mat5Col A 4 ∈ Submodule.span ℝ (mat5Col A '' ({(0 : Fin 5), 1, 2, 3})) := by
-      convert ha4_sp using 2; ext x; simp [a0, a1, a2, a3]
-    have hnot := (linearIndependent_iff_notMem_span.mp hli) (4 : Fin 5)
-    exact hnot (Submodule.span_mono (Set.image_subset _ (by intro j hj; simp at hj ⊢; rcases hj with rfl | rfl | rfl | rfl <;> decide)) hmem)
-  have hw4_pos : 0 < ‖w4‖ := norm_pos_iff.mpr hw4_ne
-  have hu4_n : ‖u4‖ = 1 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw4_pos), inv_mul_cancel₀ hw4_pos.ne']
-  have hu4_i : ⟪u4, u4⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu4_n, one_pow]
-  have hw4_o0 : ⟪u0, w4⟫ = 0 := by
-    dsimp only [w4]; rw [inner_sub_right, inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu0_i, hu01, hu02, hu03]; ring
-  have hw4_o1 : ⟪u1, w4⟫ = 0 := by
-    dsimp only [w4]; rw [inner_sub_right, inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu10, hu1_i, hu12, hu13]; ring
-  have hw4_o2 : ⟪u2, w4⟫ = 0 := by
-    dsimp only [w4]; rw [inner_sub_right, inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu20, hu21, hu2_i, hu23]; ring
-  have hw4_o3 : ⟪u3, w4⟫ = 0 := by
-    dsimp only [w4]; rw [inner_sub_right, inner_sub_right, inner_sub_right, inner_sub_right,
-      inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu30, hu31, hu32, hu3_i]; ring
-  have hu04 : ⟪u0, u4⟫ = 0 := by dsimp only [u4]; rw [inner_smul_right, hw4_o0, mul_zero]
-  have hu40 : ⟪u4, u0⟫ = 0 := by rw [real_inner_comm]; exact hu04
-  have hu14 : ⟪u1, u4⟫ = 0 := by dsimp only [u4]; rw [inner_smul_right, hw4_o1, mul_zero]
-  have hu41 : ⟪u4, u1⟫ = 0 := by rw [real_inner_comm]; exact hu14
-  have hu24 : ⟪u2, u4⟫ = 0 := by dsimp only [u4]; rw [inner_smul_right, hw4_o2, mul_zero]
-  have hu42 : ⟪u4, u2⟫ = 0 := by rw [real_inner_comm]; exact hu24
-  have hu34 : ⟪u3, u4⟫ = 0 := by dsimp only [u4]; rw [inner_smul_right, hw4_o3, mul_zero]
-  have hu43 : ⟪u4, u3⟫ = 0 := by rw [real_inner_comm]; exact hu34
-  -- Assemble `Qᵀ * Q = 1`!
-  have hQ_orth : (gs5 A)ᵀ * gs5 A = 1 := by
+  have horth : Orthonormal ℝ (gs5Vec A) := gramSchmidtNormed_orthonormal hli
+  have hQ : (gs5 A)ᵀ * gs5 A = 1 := by
     ext i j
     rw [← inner_mat5Col, Matrix.one_apply]
-    change ⟪gs5Vec A i, gs5Vec A j⟫ = _
-    fin_cases i <;> fin_cases j <;>
-      simp only [gs5Vec, Fin.isValue, Fin.reduceEq, ↓reduceIte,
-        hu0_i, hu1_i, hu2_i, hu3_i, hu4_i,
-        hu01, hu10, hu02, hu20, hu03, hu30, hu04, hu40,
-        hu12, hu21, hu13, hu31, hu14, hu41,
-        hu23, hu32, hu24, hu42, hu34, hu43]
-  have hA_eq : A = gs5 A * ((gs5 A)ᵀ * A) := by
-    rw [← Matrix.mul_assoc, Matrix.mul_eq_one_comm.mp hQ_orth, Matrix.one_mul]
-  -- Express `a0..a4` in the `u0..u4` basis!
-  have ha0_u : a0 = ‖w0‖ • u0 := by dsimp only [u0, w0]; rw [smul_smul, mul_inv_cancel₀ hw0_pos.ne', one_smul]
-  have ha1_u : a1 = ⟪u0, a1⟫ • u0 + ‖w1‖ • u1 := by
-    have h1 : ‖w1‖ • u1 = w1 := by dsimp only [u1]; rw [smul_smul, mul_inv_cancel₀ hw1_pos.ne', one_smul]
-    rw [h1]; dsimp only [w1]; abel
-  have ha2_u : a2 = ⟪u0, a2⟫ • u0 + ⟪u1, a2⟫ • u1 + ‖w2‖ • u2 := by
-    have h2 : ‖w2‖ • u2 = w2 := by dsimp only [u2]; rw [smul_smul, mul_inv_cancel₀ hw2_pos.ne', one_smul]
-    rw [h2]; dsimp only [w2]; abel
-  have ha3_u : a3 = ⟪u0, a3⟫ • u0 + ⟪u1, a3⟫ • u1 + ⟪u2, a3⟫ • u2 + ‖w3‖ • u3 := by
-    have h3 : ‖w3‖ • u3 = w3 := by dsimp only [u3]; rw [smul_smul, mul_inv_cancel₀ hw3_pos.ne', one_smul]
-    rw [h3]; dsimp only [w3]; abel
-  have ha4_u : a4 = ⟪u0, a4⟫ • u0 + ⟪u1, a4⟫ • u1 + ⟪u2, a4⟫ • u2 + ⟪u3, a4⟫ • u3 + ‖w4‖ • u4 := by
-    have h4 : ‖w4‖ • u4 = w4 := by dsimp only [u4]; rw [smul_smul, mul_inv_cancel₀ hw4_pos.ne', one_smul]
-    rw [h4]; dsimp only [w4]; abel
-  refine ⟨hQ_orth, hA_eq, ?_, ?_⟩
+    exact orthonormal_iff_ite.mp horth i j
+  refine ⟨hQ, ?_, ?_, ?_⟩
+  · rw [← Matrix.mul_assoc, mul_eq_one_comm.mp hQ, Matrix.one_mul]
   · intro i j hij
-    rw [← inner_mat5Col]
-    change ⟪gs5Vec A i, mat5Col A j⟫ = 0
-    fin_cases i <;> fin_cases j <;> (try omega)
-    · change ⟪u1, a0⟫ = 0; rw [ha0_u, inner_smul_right, hu10, mul_zero]
-    · change ⟪u2, a0⟫ = 0; rw [ha0_u, inner_smul_right, hu20, mul_zero]
-    · change ⟪u2, a1⟫ = 0; rw [ha1_u, inner_add_right, inner_smul_right, inner_smul_right, hu20, hu21]; ring
-    · change ⟪u3, a0⟫ = 0; rw [ha0_u, inner_smul_right, hu30, mul_zero]
-    · change ⟪u3, a1⟫ = 0; rw [ha1_u, inner_add_right, inner_smul_right, inner_smul_right, hu30, hu31]; ring
-    · change ⟪u3, a2⟫ = 0; rw [ha2_u, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, hu30, hu31, hu32]; ring
-    · change ⟪u4, a0⟫ = 0; rw [ha0_u, inner_smul_right, hu40, mul_zero]
-    · change ⟪u4, a1⟫ = 0; rw [ha1_u, inner_add_right, inner_smul_right, inner_smul_right, hu40, hu41]; ring
-    · change ⟪u4, a2⟫ = 0; rw [ha2_u, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, hu40, hu41, hu42]; ring
-    · change ⟪u4, a3⟫ = 0; rw [ha3_u, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu40, hu41, hu42, hu43]; ring
+    rw [← inner_mat5Col, gs5, mat5Col_ofCols5, gs5Vec, gramSchmidtNormed, inner_smul_left,
+      gramSchmidt_inv_triangular ℝ (mat5Col A) hij, mul_zero]
   · intro i
-    rw [← inner_mat5Col]
-    change 0 < ⟪gs5Vec A i, mat5Col A i⟫
-    fin_cases i
-    · change 0 < ⟪u0, a0⟫; rw [ha0_u, inner_smul_right, hu0_i, mul_one]; exact hw0_pos
-    · change 0 < ⟪u1, a1⟫; rw [ha1_u, inner_add_right, inner_smul_right, inner_smul_right, hu10, hu1_i]; linarith
-    · change 0 < ⟪u2, a2⟫; rw [ha2_u, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, hu20, hu21, hu2_i]; linarith
-    · change 0 < ⟪u3, a3⟫; rw [ha3_u, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, hu30, hu31, hu32, hu3_i]; linarith
-    · change 0 < ⟪u4, a4⟫; rw [ha4_u, inner_add_right, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hu40, hu41, hu42, hu43, hu4_i]; linarith
+    rw [← inner_mat5Col, gs5, mat5Col_ofCols5, gs5Vec, gramSchmidtNormed, inner_smul_left,
+      conj_trivial]
+    have hinner : ⟪gramSchmidt ℝ (mat5Col A) i, mat5Col A i⟫ =
+        ‖gramSchmidt ℝ (mat5Col A) i‖ ^ 2 := by
+      conv_lhs => arg 3; rw [gramSchmidt_def'' ℝ (mat5Col A) i]
+      rw [inner_add_right, real_inner_self_eq_norm_sq, inner_sum]
+      simp only [RCLike.ofReal_real_eq_id, id_eq]
+      have hsum : (∑ j ∈ Finset.Iio i,
+          ⟪gramSchmidt ℝ (mat5Col A) i,
+            (⟪gramSchmidt ℝ (mat5Col A) j, mat5Col A i⟫ /
+              ‖gramSchmidt ℝ (mat5Col A) j‖ ^ 2) • gramSchmidt ℝ (mat5Col A) j⟫) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        rw [inner_smul_right, gramSchmidt_orthogonal ℝ (mat5Col A) (Finset.mem_Iio.mp hj).ne',
+          mul_zero]
+      rw [hsum, add_zero]
+    rw [hinner]
+    have hn := norm_pos_iff.mpr (gramSchmidt_ne_zero i hli)
+    positivity
 
 lemma det_of_upperTriangular5 {U : Matrix (Fin 5) (Fin 5) ℝ}
     (hU_up : ∀ i j : Fin 5, j < i → U i j = 0) :
     U.det = ∏ i : Fin 5, U i i := by
-  exact Matrix.det_of_upperTriangular (fun {i j} hij => hU_up i j hij)
+  exact Matrix.det_of_isUpperTriangular (fun {i j} hij => hU_up i j hij)
 
 lemma isSO5_gs5 {A : Matrix (Fin 5) (Fin 5) ℝ} (hA : 0 < A.det) : IsSO5 (gs5 A) := by
   obtain ⟨hQ_orth, hA_eq, hR_up, hR_pos⟩ := gs5_qr_props hA.ne'
@@ -351,120 +175,53 @@ lemma isSO5_gs5 {A : Matrix (Fin 5) (Fin 5) ℝ} (hA : 0 < A.det) : IsSO5 (gs5 A
     rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
     exact sq_eq_one_iff.mp (by nlinarith)
   have hdet_eq : A.det = (gs5 A).det * ((gs5 A)ᵀ * A).det := by
-    conv_lhs => rw [hA_eq]; rw [Matrix.det_mul]
+    conv_lhs => rw [hA_eq, Matrix.det_mul]
   rcases hpm with h1 | hm1
   · exact h1
   · exfalso; rw [hm1] at hdet_eq; nlinarith
 
-/-- Uniqueness of QR decomposition: for `Q ∈ SO(5)` and upper-triangular positive-diagonal `V`,
-`gs5 (Q * V) = Q` identically! -/
+/-- Gram–Schmidt recovers the orthogonal factor of a positive-diagonal QR decomposition. -/
 lemma gs5_eq_of_QR {Q V : Matrix (Fin 5) (Fin 5) ℝ} (hQ : IsSO5 Q)
     (hV_up : ∀ i j : Fin 5, j < i → V i j = 0) (hV_pos : ∀ i : Fin 5, 0 < V i i) :
     gs5 (Q * V) = Q := by
-  have hq_o : ∀ i j : Fin 5, ⟪mat5Col Q i, mat5Col Q j⟫ = if i = j then 1 else 0 := fun i j => by
-    rw [inner_mat5Col, hQ.1, Matrix.one_apply]
-  have hq_n : ∀ i : Fin 5, ‖mat5Col Q i‖ = 1 := fun i => by
-    have h := hq_o i i; rw [if_pos rfl, real_inner_self_eq_norm_sq] at h
-    nlinarith [norm_nonneg (mat5Col Q i)]
-  have hcol : ∀ j : Fin 5, mat5Col (Q * V) j = ∑ k ∈ Finset.Iic j, V k j • mat5Col Q k := fun j => by
+  have hq_norm (i : Fin 5) : ‖mat5Col Q i‖ = 1 := by
+    have hi : ⟪mat5Col Q i, mat5Col Q i⟫ = 1 := by
+      rw [inner_mat5Col, hQ.1, Matrix.one_apply_eq]
+    rw [real_inner_self_eq_norm_sq] at hi
+    exact (sq_eq_one_iff.mp hi).resolve_right (by linarith [norm_nonneg (mat5Col Q i)])
+  have hinner (i j : Fin 5) : ⟪mat5Col Q i, mat5Col (Q * V) j⟫ = V i j := by
+    rw [inner_mat5Col, ← Matrix.mul_assoc, hQ.1, Matrix.one_mul]
+  have hcol (j : Fin 5) : mat5Col (Q * V) j =
+      V j j • mat5Col Q j + ∑ i ∈ Finset.Iio j, V i j • mat5Col Q i := by
     rw [mat5Col_mul]
-    symm
-    refine Finset.sum_subset (Finset.subset_univ _) fun k _ hk => ?_
-    have hlt : j < k := lt_of_not_ge (by simpa using hk)
-    rw [hV_up k j hlt, zero_smul]
-  have hc0 : mat5Col (Q * V) 0 = V 0 0 • mat5Col Q 0 := by
-    rw [hcol 0]; simp
-  have hc1 : mat5Col (Q * V) 1 = V 0 1 • mat5Col Q 0 + V 1 1 • mat5Col Q 1 := by
-    rw [hcol 1]; rw [show Finset.Iic (1 : Fin 5) = {0, 1} by decide]
-    rw [Finset.sum_pair (by decide)]
-  have hc2 : mat5Col (Q * V) 2 = V 0 2 • mat5Col Q 0 + V 1 2 • mat5Col Q 1 + V 2 2 • mat5Col Q 2 := by
-    rw [hcol 2]; rw [show Finset.Iic (2 : Fin 5) = {0, 1, 2} by decide]
-    simp [Finset.sum_insert, add_assoc]
-  have hc3 : mat5Col (Q * V) 3 = V 0 3 • mat5Col Q 0 + V 1 3 • mat5Col Q 1 + V 2 3 • mat5Col Q 2 + V 3 3 • mat5Col Q 3 := by
-    rw [hcol 3]; rw [show Finset.Iic (3 : Fin 5) = {0, 1, 2, 3} by decide]
-    simp [Finset.sum_insert, add_assoc]
-  have hc4 : mat5Col (Q * V) 4 = V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4 := by
-    rw [hcol 4]; rw [show Finset.Iic (4 : Fin 5) = {0, 1, 2, 3, 4} by decide]
-    simp [Finset.sum_insert, add_assoc]
-  have hnorm_smul : ∀ (c : ℝ) (i : Fin 5), 0 < c → ‖c • mat5Col Q i‖⁻¹ • (c • mat5Col Q i) = mat5Col Q i :=
-    fun c i hc => by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hc, hq_n i, mul_one, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
-  have hu0 : gs5Vec (Q * V) 0 = mat5Col Q 0 := by
-    change ‖mat5Col (Q * V) 0‖⁻¹ • mat5Col (Q * V) 0 = mat5Col Q 0
-    rw [hc0]; exact hnorm_smul _ 0 (hV_pos 0)
-  have hu1 : gs5Vec (Q * V) 1 = mat5Col Q 1 := by
-    change ‖mat5Col (Q * V) 1 - ⟪gs5Vec (Q * V) 0, mat5Col (Q * V) 1⟫ • gs5Vec (Q * V) 0‖⁻¹ •
-      (mat5Col (Q * V) 1 - ⟪gs5Vec (Q * V) 0, mat5Col (Q * V) 1⟫ • gs5Vec (Q * V) 0) = mat5Col Q 1
-    rw [hu0, hc1]
-    have hi0 : ⟪mat5Col Q 0, V 0 1 • mat5Col Q 0 + V 1 1 • mat5Col Q 1⟫ = V 0 1 := by
-      rw [inner_add_right, inner_smul_right, inner_smul_right, hq_o 0 0, hq_o 0 1]; simp
-    rw [hi0, add_sub_cancel_left]; exact hnorm_smul _ 1 (hV_pos 1)
-  have hu2 : gs5Vec (Q * V) 2 = mat5Col Q 2 := by
-    change ‖mat5Col (Q * V) 2 - ⟪gs5Vec (Q * V) 0, mat5Col (Q * V) 2⟫ • gs5Vec (Q * V) 0 -
-      ⟪gs5Vec (Q * V) 1, mat5Col (Q * V) 2⟫ • gs5Vec (Q * V) 1‖⁻¹ • _ = mat5Col Q 2
-    rw [hu0, hu1, hc2]
-    have hi0 : ⟪mat5Col Q 0, V 0 2 • mat5Col Q 0 + V 1 2 • mat5Col Q 1 + V 2 2 • mat5Col Q 2⟫ = V 0 2 := by
-      rw [inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 0 0, hq_o 0 1, hq_o 0 2]; simp
-    have hi1 : ⟪mat5Col Q 1, V 0 2 • mat5Col Q 0 + V 1 2 • mat5Col Q 1 + V 2 2 • mat5Col Q 2⟫ = V 1 2 := by
-      rw [inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 1 0, hq_o 1 1, hq_o 1 2]; simp
-    rw [hi0, hi1]
-    have hsub : V 0 2 • mat5Col Q 0 + V 1 2 • mat5Col Q 1 + V 2 2 • mat5Col Q 2 -
-        V 0 2 • mat5Col Q 0 - V 1 2 • mat5Col Q 1 = V 2 2 • mat5Col Q 2 := by abel
-    rw [hsub]; exact hnorm_smul _ 2 (hV_pos 2)
-  have hu3 : gs5Vec (Q * V) 3 = mat5Col Q 3 := by
-    change ‖mat5Col (Q * V) 3 - ⟪gs5Vec (Q * V) 0, mat5Col (Q * V) 3⟫ • gs5Vec (Q * V) 0 -
-      ⟪gs5Vec (Q * V) 1, mat5Col (Q * V) 3⟫ • gs5Vec (Q * V) 1 -
-      ⟪gs5Vec (Q * V) 2, mat5Col (Q * V) 3⟫ • gs5Vec (Q * V) 2‖⁻¹ • _ = mat5Col Q 3
-    rw [hu0, hu1, hu2, hc3]
-    have hi0 : ⟪mat5Col Q 0, V 0 3 • mat5Col Q 0 + V 1 3 • mat5Col Q 1 + V 2 3 • mat5Col Q 2 + V 3 3 • mat5Col Q 3⟫ = V 0 3 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 0 0, hq_o 0 1, hq_o 0 2, hq_o 0 3]; simp
-    have hi1 : ⟪mat5Col Q 1, V 0 3 • mat5Col Q 0 + V 1 3 • mat5Col Q 1 + V 2 3 • mat5Col Q 2 + V 3 3 • mat5Col Q 3⟫ = V 1 3 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 1 0, hq_o 1 1, hq_o 1 2, hq_o 1 3]; simp
-    have hi2 : ⟪mat5Col Q 2, V 0 3 • mat5Col Q 0 + V 1 3 • mat5Col Q 1 + V 2 3 • mat5Col Q 2 + V 3 3 • mat5Col Q 3⟫ = V 2 3 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 2 0, hq_o 2 1, hq_o 2 2, hq_o 2 3]; simp
-    rw [hi0, hi1, hi2]
-    have hsub : V 0 3 • mat5Col Q 0 + V 1 3 • mat5Col Q 1 + V 2 3 • mat5Col Q 2 + V 3 3 • mat5Col Q 3 -
-        V 0 3 • mat5Col Q 0 - V 1 3 • mat5Col Q 1 - V 2 3 • mat5Col Q 2 = V 3 3 • mat5Col Q 3 := by abel
-    rw [hsub]; exact hnorm_smul _ 3 (hV_pos 3)
-  have hu4 : gs5Vec (Q * V) 4 = mat5Col Q 4 := by
-    change ‖mat5Col (Q * V) 4 - ⟪gs5Vec (Q * V) 0, mat5Col (Q * V) 4⟫ • gs5Vec (Q * V) 0 -
-      ⟪gs5Vec (Q * V) 1, mat5Col (Q * V) 4⟫ • gs5Vec (Q * V) 1 -
-      ⟪gs5Vec (Q * V) 2, mat5Col (Q * V) 4⟫ • gs5Vec (Q * V) 2 -
-      ⟪gs5Vec (Q * V) 3, mat5Col (Q * V) 4⟫ • gs5Vec (Q * V) 3‖⁻¹ • _ = mat5Col Q 4
-    rw [hu0, hu1, hu2, hu3, hc4]
-    have hi0 : ⟪mat5Col Q 0, V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4⟫ = V 0 4 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 0 0, hq_o 0 1, hq_o 0 2, hq_o 0 3, hq_o 0 4]; simp
-    have hi1 : ⟪mat5Col Q 1, V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4⟫ = V 1 4 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 1 0, hq_o 1 1, hq_o 1 2, hq_o 1 3, hq_o 1 4]; simp
-    have hi2 : ⟪mat5Col Q 2, V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4⟫ = V 2 4 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 2 0, hq_o 2 1, hq_o 2 2, hq_o 2 3, hq_o 2 4]; simp
-    have hi3 : ⟪mat5Col Q 3, V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4⟫ = V 3 4 := by
-      rw [inner_add_right, inner_add_right, inner_add_right, inner_add_right,
-        inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
-        hq_o 3 0, hq_o 3 1, hq_o 3 2, hq_o 3 3, hq_o 3 4]; simp
-    rw [hi0, hi1, hi2, hi3]
-    have hsub : V 0 4 • mat5Col Q 0 + V 1 4 • mat5Col Q 1 + V 2 4 • mat5Col Q 2 + V 3 4 • mat5Col Q 3 + V 4 4 • mat5Col Q 4 -
-        V 0 4 • mat5Col Q 0 - V 1 4 • mat5Col Q 1 - V 2 4 • mat5Col Q 2 - V 3 4 • mat5Col Q 3 = V 4 4 • mat5Col Q 4 := by abel
-    rw [hsub]; exact hnorm_smul _ 4 (hV_pos 4)
+    calc
+      (∑ k, V k j • mat5Col Q k) = ∑ k ∈ Finset.Iic j, V k j • mat5Col Q k := by
+        symm
+        apply Finset.sum_subset (Finset.subset_univ _)
+        intro k _ hk
+        rw [hV_up k j (lt_of_not_ge fun hkj => hk (Finset.mem_Iic.mpr hkj)), zero_smul]
+      _ = _ := by rw [Finset.Iic_eq_cons_Iio, Finset.sum_cons]
+  have hgs (j : Fin 5) : gramSchmidt ℝ (mat5Col (Q * V)) j = V j j • mat5Col Q j := by
+    induction j using WellFoundedLT.induction with
+    | ind j ih =>
+      have hsum : (∑ i ∈ Finset.Iio j,
+          (ℝ ∙ gramSchmidt ℝ (mat5Col (Q * V)) i).starProjection (mat5Col (Q * V) j)) =
+          ∑ i ∈ Finset.Iio j, V i j • mat5Col Q i := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        rw [ih i (Finset.mem_Iio.mp hi), Submodule.starProjection_singleton, norm_smul,
+          Real.norm_eq_abs, abs_of_pos (hV_pos i), hq_norm, mul_one,
+          inner_smul_left, conj_trivial, hinner, smul_smul]
+        congr 1
+        change (V i i * V i j / (V i i) ^ 2) * V i i = V i j
+        field_simp [(hV_pos i).ne']
+      rw [gramSchmidt_def, hsum, hcol j, add_sub_cancel_right]
+  have hvec (j : Fin 5) : gs5Vec (Q * V) j = mat5Col Q j := by
+    rw [gs5Vec, gramSchmidtNormed, hgs, norm_smul, Real.norm_eq_abs, abs_of_pos (hV_pos j),
+      hq_norm, mul_one]
+    change (V j j)⁻¹ • (V j j • mat5Col Q j) = _
+    rw [smul_smul, inv_mul_cancel₀ (hV_pos j).ne', one_smul]
   ext i j
-  change gs5Vec (Q * V) j i = Q i j
-  fin_cases j
-  · exact congrArg (fun v : Euc 5 => v i) hu0
-  · exact congrArg (fun v : Euc 5 => v i) hu1
-  · exact congrArg (fun v : Euc 5 => v i) hu2
-  · exact congrArg (fun v : Euc 5 => v i) hu3
-  · exact congrArg (fun v : Euc 5 => v i) hu4
+  exact congrArg (fun v : Euc 5 => v i) (hvec j)
 
 lemma gs5_eq_self_of_isSO5 {Q : Matrix (Fin 5) (Fin 5) ℝ} (hQ : IsSO5 Q) : gs5 Q = Q := by
   have h := gs5_eq_of_QR hQ (V := 1) (fun i j hij => Matrix.one_apply_ne hij.ne') (fun i => by simp)
@@ -496,70 +253,22 @@ lemma gs5_mul_upper {A U : Matrix (Fin 5) (Fin 5) ℝ} (hA : 0 < A.det)
 
 lemma continuousOn_gs5 : ContinuousOn gs5 {A : Matrix (Fin 5) (Fin 5) ℝ | A.det ≠ 0} := by
   let S : Set (Matrix (Fin 5) (Fin 5) ℝ) := {A | A.det ≠ 0}
-  have hcol_c : ∀ j : Fin 5, ContinuousOn (fun A => mat5Col A j) S := fun j =>
+  have hcol (j : Fin 5) : ContinuousOn (fun A => mat5Col A j) S :=
     ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => continuous_apply_apply i j)).continuousOn
-  have hnorm_inv : ∀ {f : Matrix (Fin 5) (Fin 5) ℝ → Euc 5},
-      ContinuousOn f S → (∀ A ∈ S, f A ≠ 0) →
-      ContinuousOn (fun A => ‖f A‖⁻¹ • f A) S := fun hf hne =>
-    ((hf.norm.inv₀ fun A hA => (norm_pos_iff.mpr (hne A hA)).ne').smul hf)
-  have hne_res : ∀ A ∈ S,
-      let w0 := mat5Col A 0
-      let u0 := ‖w0‖⁻¹ • w0
-      let w1 := mat5Col A 1 - ⟪u0, mat5Col A 1⟫ • u0
-      let u1 := ‖w1‖⁻¹ • w1
-      let w2 := mat5Col A 2 - ⟪u0, mat5Col A 2⟫ • u0 - ⟪u1, mat5Col A 2⟫ • u1
-      let u2 := ‖w2‖⁻¹ • w2
-      let w3 := mat5Col A 3 - ⟪u0, mat5Col A 3⟫ • u0 - ⟪u1, mat5Col A 3⟫ • u1 - ⟪u2, mat5Col A 3⟫ • u2
-      let u3 := ‖w3‖⁻¹ • w3
-      let w4 := mat5Col A 4 - ⟪u0, mat5Col A 4⟫ • u0 - ⟪u1, mat5Col A 4⟫ • u1 -
-                ⟪u2, mat5Col A 4⟫ • u2 - ⟪u3, mat5Col A 4⟫ • u3
-      w0 ≠ 0 ∧ w1 ≠ 0 ∧ w2 ≠ 0 ∧ w3 ≠ 0 ∧ w4 ≠ 0 := by
-    intro A hA
-    obtain ⟨hQ_orth, _, _, hR_pos⟩ := gs5_qr_props hA
-    have hdiag_ne : ∀ j : Fin 5, gs5Vec A j ≠ 0 := fun j h0 => by
-      have h1 := congrFun (congrFun hQ_orth j) j
-      rw [← inner_mat5Col, Matrix.one_apply_eq] at h1
-      change ⟪gs5Vec A j, gs5Vec A j⟫ = 1 at h1
-      rw [h0, inner_zero_left] at h1; norm_num at h1
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · intro h0; apply hdiag_ne 0; change ‖mat5Col A 0‖⁻¹ • mat5Col A 0 = 0; rw [h0, smul_zero]
-    · intro h0; apply hdiag_ne 1; change ‖_‖⁻¹ • _ = 0; rw [h0, smul_zero]
-    · intro h0; apply hdiag_ne 2; change ‖_‖⁻¹ • _ = 0; rw [h0, smul_zero]
-    · intro h0; apply hdiag_ne 3; change ‖_‖⁻¹ • _ = 0; rw [h0, smul_zero]
-    · intro h0; apply hdiag_ne 4; change ‖_‖⁻¹ • _ = 0; rw [h0, smul_zero]
-  have hu0_c : ContinuousOn (fun A => gs5Vec A 0) S :=
-    hnorm_inv (hcol_c 0) fun A hA => (hne_res A hA).1
-  have hw1_c : ContinuousOn (fun A => mat5Col A 1 - ⟪gs5Vec A 0, mat5Col A 1⟫ • gs5Vec A 0) S :=
-    (hcol_c 1).sub ((hu0_c.inner (hcol_c 1)).smul hu0_c)
-  have hu1_c : ContinuousOn (fun A => gs5Vec A 1) S :=
-    hnorm_inv hw1_c fun A hA => (hne_res A hA).2.1
-  have hw2_c : ContinuousOn (fun A => mat5Col A 2 - ⟪gs5Vec A 0, mat5Col A 2⟫ • gs5Vec A 0 -
-      ⟪gs5Vec A 1, mat5Col A 2⟫ • gs5Vec A 1) S :=
-    ((hcol_c 2).sub ((hu0_c.inner (hcol_c 2)).smul hu0_c)).sub ((hu1_c.inner (hcol_c 2)).smul hu1_c)
-  have hu2_c : ContinuousOn (fun A => gs5Vec A 2) S :=
-    hnorm_inv hw2_c fun A hA => (hne_res A hA).2.2.1
-  have hw3_c : ContinuousOn (fun A => mat5Col A 3 - ⟪gs5Vec A 0, mat5Col A 3⟫ • gs5Vec A 0 -
-      ⟪gs5Vec A 1, mat5Col A 3⟫ • gs5Vec A 1 - ⟪gs5Vec A 2, mat5Col A 3⟫ • gs5Vec A 2) S :=
-    (((hcol_c 3).sub ((hu0_c.inner (hcol_c 3)).smul hu0_c)).sub ((hu1_c.inner (hcol_c 3)).smul hu1_c)).sub
-      ((hu2_c.inner (hcol_c 3)).smul hu2_c)
-  have hu3_c : ContinuousOn (fun A => gs5Vec A 3) S :=
-    hnorm_inv hw3_c fun A hA => (hne_res A hA).2.2.2.1
-  have hw4_c : ContinuousOn (fun A => mat5Col A 4 - ⟪gs5Vec A 0, mat5Col A 4⟫ • gs5Vec A 0 -
-      ⟪gs5Vec A 1, mat5Col A 4⟫ • gs5Vec A 1 - ⟪gs5Vec A 2, mat5Col A 4⟫ • gs5Vec A 2 -
-      ⟪gs5Vec A 3, mat5Col A 4⟫ • gs5Vec A 3) S :=
-    ((((hcol_c 4).sub ((hu0_c.inner (hcol_c 4)).smul hu0_c)).sub ((hu1_c.inner (hcol_c 4)).smul hu1_c)).sub
-      ((hu2_c.inner (hcol_c 4)).smul hu2_c)).sub ((hu3_c.inner (hcol_c 4)).smul hu3_c)
-  have hu4_c : ContinuousOn (fun A => gs5Vec A 4) S :=
-    hnorm_inv hw4_c fun A hA => (hne_res A hA).2.2.2.2
+  have hne (A : Matrix (Fin 5) (Fin 5) ℝ) (hA : A ∈ S) (j : Fin 5) :
+      gramSchmidt ℝ (mat5Col A) j ≠ 0 :=
+    gramSchmidt_ne_zero j (mat5Col_linearIndependent_of_det_ne_zero hA)
+  have hgs (j : Fin 5) : ContinuousOn (fun A => gramSchmidt ℝ (mat5Col A) j) S := by
+    induction j using WellFoundedLT.induction with
+    | ind j ih =>
+      simp_rw [gramSchmidt_def ℝ _ j, Submodule.starProjection_singleton]
+      refine (hcol j).sub (continuousOn_finsetSum _ fun i hi => ?_)
+      have hc := ih i (Finset.mem_Iio.mp hi)
+      exact ((hc.inner (𝕜 := ℝ) (hcol j)).div (hc.norm.pow 2)
+        (fun A hA => pow_ne_zero _ (norm_ne_zero_iff.mpr (hne A hA i)))).smul hc
   refine continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => ?_
-  have hj : ContinuousOn (fun A => gs5Vec A j) S := by
-    fin_cases j
-    · exact hu0_c
-    · exact hu1_c
-    · exact hu2_c
-    · exact hu3_c
-    · exact hu4_c
-  exact (PiLp.continuous_apply 2 _ i).comp_continuousOn hj
+  exact (PiLp.continuous_apply 2 _ i).comp_continuousOn
+    (((hgs j).norm.inv₀ fun A hA => norm_ne_zero_iff.mpr (hne A hA j)).smul (hgs j))
 
 /-- **Master `GL⁺(5)` Multiplicativity of `spinSignSO5Loop ∘ gs5`**:
 for ANY continuous loops `A, B : ℝ → GL⁺(5)` (`0 < det` on `[0, 1]`, periodic at `0, 1`),
@@ -586,18 +295,9 @@ theorem spinSignSO5Loop_gs5_mul
     continuousOn_gs5.comp_continuous hA'c fun t => (hA'd t).ne'
   have hQB_c : Continuous (fun t => gs5 (B' t)) :=
     continuousOn_gs5.comp_continuous hB'c fun t => (hB'd t).ne'
-  have hmat_mul_c : ∀ {X : Type*} [TopologicalSpace X] {f g : X → Matrix (Fin 5) (Fin 5) ℝ},
-      Continuous f → Continuous g → Continuous (fun x => f x * g x) := fun {X _ f g} hf hg => by
-    refine continuous_pi fun i => continuous_pi fun j => ?_
-    have hEq : (fun x => (f x * g x) i j) = fun x => ∑ k : Fin 5, f x i k * g x k j := by funext x; simp [Matrix.mul_apply]
-    rw [hEq]; exact continuous_finset_sum _ fun k _ =>
-      ((continuous_apply_apply i k).comp hf).mul ((continuous_apply_apply k j).comp hg)
-  have htr_c : ∀ {X : Type*} [TopologicalSpace X] {f : X → Matrix (Fin 5) (Fin 5) ℝ},
-      Continuous f → Continuous (fun x => (f x)ᵀ) := fun {X _ f} hf =>
-    continuous_pi fun i => continuous_pi fun j => (continuous_apply_apply j i).comp hf
   -- Upper-triangular factor `U_A(t) := (gs5 (A' t))ᵀ * A' t` and straight-line homotopy `U_s(t) = (1 - cl s) • 1 + cl s • U_A(t)`!
   let UA : ℝ → Matrix (Fin 5) (Fin 5) ℝ := fun t => (gs5 (A' t))ᵀ * A' t
-  have hUA_c : Continuous UA := hmat_mul_c (htr_c hQA_c) hA'c
+  have hUA_c : Continuous UA := hQA_c.matrix_transpose.matrix_mul hA'c
   let M : ℝ × ℝ → Matrix (Fin 5) (Fin 5) ℝ := fun p =>
     gs5 (A' p.2) * ((1 - cl p.1) • (1 : Matrix (Fin 5) (Fin 5) ℝ) + cl p.1 • UA p.2) * gs5 (B' p.2)
   have hM_c : Continuous M := by
@@ -607,7 +307,7 @@ theorem spinSignSO5Loop_gs5_mul
         ((continuous_const.sub (hcl_c.comp continuous_fst)).mul continuous_const).add
           ((hcl_c.comp continuous_fst).mul ((continuous_apply_apply i j).comp (hUA_c.comp continuous_snd)))
       exact h1
-    exact hmat_mul_c (hmat_mul_c (hQA_c.comp continuous_snd) hmid) (hQB_c.comp continuous_snd)
+    exact ((hQA_c.comp continuous_snd).matrix_mul hmid).matrix_mul (hQB_c.comp continuous_snd)
   have hM_det : ∀ p : ℝ × ℝ, 0 < (M p).det := fun p => by
     obtain ⟨_, _, hR_up, hR_pos⟩ := gs5_qr_props (hA'd p.2).ne'
     have hQA_so := isSO5_gs5 (hA'd p.2)
@@ -702,14 +402,15 @@ lemma SmoothStableFrame5D.ambientToEuc5_eq_of_chart
     have he' : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ e (e₀.symm (e₀ p)) := by
       rw [e₀.left_inv hsrc₀]; exact contMDiffAt_of_mem_maximalAtlas he hsrc
     exact (contMDiffAt_iff_contDiffAt.mp (he'.comp _ he0s)).differentiableAt (by simp)
+  have hsrcπ : T.π (T.Φ p) ∈ e₀.source := by rwa [hπΦ]
   have hev : ((e ∘ e₀.symm) ∘ (e₀ ∘ T.π)) =ᶠ[𝓝 (T.Φ p)] (e ∘ T.π) := by
-    filter_upwards [hπ_at.continuousAt.preimage_mem_nhds (e₀.open_source.mem_nhds (hπΦ ▸ hsrc₀))] with z hz
+    filter_upwards [hπ_at.continuousAt.preimage_mem_nhds (e₀.open_source.mem_nhds hsrcπ)] with z hz
     simp only [Function.comp_apply, e₀.left_inv hz]
   have hc := (h2.hasFDerivAt.comp (T.Φ p) h1.hasFDerivAt).fderiv
   rw [hev.fderiv_eq, hπΦ] at hc
   have hcomp : fderiv ℝ (e ∘ T.π) (T.Φ p) v =
       fderiv ℝ (e ∘ e₀.symm) (e₀ p) (fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v) := by
-    have := congrArg (fun L : Euc T.N →L[ℝ] Euc4 => L v) hc.symm
+    have := congrArg (fun L : Euc T.N →L[ℝ] Euc4 => L v) hc
     simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using this
   have hcompat := congrArg (fun L : Euc 5 →L[ℝ] Euc 5 =>
     L (WithLp.toLp 2 ![fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 0, fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 1,
@@ -721,10 +422,23 @@ lemma SmoothStableFrame5D.ambientToEuc5_eq_of_chart
   have h4eq : (WithLp.toLp 2 ![fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 0, fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 1,
       fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 2, fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v 3] : Euc4) =
       fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v := by ext i; fin_cases i <;> rfl
-  ext i; fin_cases i <;>
-    (simp only [block41CLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
-      WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons, h4eq, hcomp])
+  let w := fderiv ℝ (e₀ ∘ T.π) (T.Φ p) v
+  let u := fderiv ℝ (e ∘ T.π) (T.Φ p) v
+  let L := fderiv ℝ (e ∘ e₀.symm) (e₀ p)
+  have hfirst (i : Fin 4) :
+      block41CLM L (WithLp.toLp 2 ![w 0, w 1, w 2, w 3, 0]) i.castSucc = u i := by
+    rw [block41CLM_apply_lt4]
+    change L (WithLp.toLp 2 ![w 0, w 1, w 2, w 3]) i = u i
+    rw [show (WithLp.toLp 2 ![w 0, w 1, w 2, w 3] : Euc4) = w from h4eq]
+    exact congrArg (fun z : Euc4 => z i) hcomp.symm
+  apply PiLp.ext
+  intro i
+  fin_cases i
+  · exact hfirst 0
+  · exact hfirst 1
+  · exact hfirst 2
+  · exact hfirst 3
+  · rfl
 
 lemma SmoothStableFrame5D.ambientToEuc5_add
     {M : Type*} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
@@ -803,12 +517,13 @@ lemma SmoothStableFrame5D.continuousOn_ambientToEuc5
     contMDiffOn_iff_contDiffOn.mp
       ((contMDiffOn_of_mem_maximalAtlas he).comp (T.contMDiffOn_π.mono Set.inter_subset_left) fun _ hz => hz.2)
   have hfd_c : ContinuousOn (fderiv ℝ (e ∘ T.π)) W' :=
-    (heπ_cd.fderiv_of_isOpen hW'_open (by simp)).continuousOn
+    heπ_cd.continuousOn_fderiv_of_isOpen hW'_open (by simp)
   -- Continuity of `q ↦ F.frame e he q` on `e.source`!
   have hF_c : ContinuousOn (fun q => F.frame e he q) e.source := by
     have h1 : ContinuousOn (fun q => F.frame e he (e.symm (e q))) e.source :=
       (F.contDiffOn_frame e he).continuousOn.comp e.continuousOn (fun _ hq => e.map_source hq)
-    exact h1.congr fun q hq => by rw [e.left_inv hq]
+    refine h1.congr fun q hq => ?_
+    simp only [e.left_inv hq]
   -- Pull back to `x` via `s ∩ g ⁻¹' V`!
   have hnhds : g ⁻¹' V ∈ 𝓝[s] x :=
     hg_c.continuousWithinAt hx (hV_open.mem_nhds hpV)
@@ -817,7 +532,7 @@ lemma SmoothStableFrame5D.continuousOn_ambientToEuc5
   have hw_c : ContinuousWithinAt (fun y => fderiv ℝ (e ∘ T.π) (T.Φ (g y)) (ξ y)) s x := by
     have h1 : ContinuousWithinAt (fun y => fderiv ℝ (e ∘ T.π) (T.Φ (g y))) s x :=
       (hfd_c.continuousAt (hW'_open.mem_nhds hΦp_W')).comp_continuousWithinAt
-        (T.contMDiff_Φ.continuous.continuousAt.comp_continuousWithinAt (hg_c.continuousWithinAt hx))
+        (f := T.Φ ∘ g) ((T.contMDiff_Φ.continuous.comp_continuousOn hg_c).continuousWithinAt hx)
     exact h1.clm_apply (hξ_c.continuousWithinAt hx)
   let ι4 : Euc4 →L[ℝ] Euc 5 :=
     ({ toFun := fun w => WithLp.toLp 2 ![w 0, w 1, w 2, w 3, (0 : ℝ)]
@@ -852,12 +567,12 @@ lemma SmoothStableFrame5D.stableVec_eq_of_chart
         (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 1,
         (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 2,
         (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 3] : Euc4) = 0 := by
-      ext i; fin_cases i <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+      ext i; fin_cases i <;> simp [EuclideanSpace.single]
     ext i; fin_cases i
-    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 0 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 1 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 2 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 3 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 0 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 1 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 2 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+    · change (fderiv ℝ (e ∘ e₀.symm) (e₀ p) _) 3 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
     · rfl
   dsimp only [SmoothStableFrame5D.stableVec]
   rw [← hcompat, ContinuousLinearMap.comp_apply, hfix]
@@ -874,7 +589,8 @@ lemma SmoothStableFrame5D.continuous_stableVec
     have h1 : ContinuousOn (fun q => F.frame e he (e.symm (e q)) (EuclideanSpace.single 4 (1 : ℝ))) e.source :=
       ((F.contDiffOn_frame e he).continuousOn.clm_apply continuousOn_const).comp e.continuousOn
         fun _ hq => e.map_source hq
-    exact h1.congr fun q hq => by rw [e.left_inv hq]
+    refine h1.congr fun q hq => ?_
+    simp only [e.left_inv hq]
   refine (hF_c.continuousAt (e.open_source.mem_nhds hsrc)).congr ?_
   filter_upwards [e.open_source.mem_nhds hsrc] with q hq
   exact (F.stableVec_eq_of_chart he hq).symm
@@ -896,6 +612,7 @@ lemma fderiv_chart_pi_injective_on_Ptan
     rw [← hv_tan, hPt]
     exact orthoProjOfInj_mem_range (fderiv ℝ (T.Φ ∘ e.symm) (e p)) v
   rcases hv_mem with ⟨w, hw⟩
+  change fderiv ℝ (T.Φ ∘ e.symm) (e p) w = v at hw
   -- Chain rule: `(e ∘ T.π) ∘ (T.Φ ∘ e.symm) = id` near `e p`!
   have hΦW : T.Φ p ∈ T.W := T.Φ_U₁_subset_W ⟨p, hp, rfl⟩
   have hπ_at : ContMDiffAt (𝓘(ℝ, Euc T.N)) (𝓘(ℝ, Euc4)) ∞ T.π (T.Φ p) :=
@@ -919,7 +636,7 @@ lemma fderiv_chart_pi_injective_on_Ptan
   have hc := (h2.hasFDerivAt.comp (e p) h1.hasFDerivAt).fderiv
   rw [hev.fderiv_eq, fderiv_id, e.left_inv hsrc] at hc
   have hw0 : w = 0 := by
-    have hlw := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L w) hc
+    have hlw := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L w) hc.symm
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hlw
     change fderiv ℝ (e ∘ T.π) (T.Φ p) (fderiv ℝ (T.Φ ∘ e.symm) (e p) w) = w at hlw
     rw [hw, h0] at hlw; exact hlw.symm
@@ -965,28 +682,7 @@ lemma rawCollarMat5_det_ne_zero
     (hbij : Function.Bijective (fderiv ℝ (chartAt Euc4 (φ x) ∘ φ) x)) :
     (rawCollarMat5 F φ x).det ≠ 0 := by
   have hLbij : Function.Bijective (F.pullbackCLM φ x) := F.bijective_pullbackCLM hbij
-  intro hdet0
-  -- If `det = 0`, there is a nonzero `c : Fin 5 → ℝ` with `(rawCollarMat5 F φ x).mulVec c = 0`!
-  have hnot : ¬ LinearIndependent ℝ (mat5Col (rawCollarMat5 F φ x)) := by
-    intro hli
-    have hinj : Function.Injective (Matrix.toLin' (rawCollarMat5 F φ x)) := by
-      rw [LinearMap.ker_eq_bot.mp ?_]
-      rw [Submodule.eq_bot_iff]
-      intro c hc
-      rw [LinearMap.mem_ker] at hc
-      have hsum : ∑ j : Fin 5, c j • mat5Col (rawCollarMat5 F φ x) j = 0 := by
-        ext i
-        have hi := congrFun hc i
-        simp only [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Pi.zero_apply] at hi
-        simp only [PiLp.sum_apply, PiLp.smul_apply, smul_eq_mul, PiLp.zero_apply, mat5Col]
-        simpa only [mul_comm] using hi
-      ext j; exact Fintype.linearIndependent_iff.mp hli c hsum j
-    have hunit : IsUnit (rawCollarMat5 F φ x).det :=
-      (Matrix.isUnit_iff_isUnit_det _).mp
-        ((LinearMap.isUnit_iff_isUnit_toMatrix' _).mpr ?_)
-    · exact hunit.ne_zero hdet0
-    · exact isUnit_iff_bijective.mpr ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-  apply hnot
+  apply det_ne_zero_of_mat5Col_linearIndependent
   rw [Fintype.linearIndependent_iff]
   intro c hc
   have hv : F.pullbackCLM φ x (WithLp.toLp 2 ![c 0, c 1, c 3, c 4, c 2]) = 0 := by
@@ -995,7 +691,7 @@ lemma rawCollarMat5_det_ne_zero
         c 2 • EuclideanSpace.single 4 1 + c 3 • EuclideanSpace.single 2 1 +
         c 4 • EuclideanSpace.single 3 1 := by
       ext i; fin_cases i <;>
-        simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+        simp [EuclideanSpace.single]
     rw [hdec, map_add, map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul, map_smul]
     simpa only [Fin.sum_univ_five, rawCollarMat5, mat5Col_ofCols5, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons] using hc
@@ -1042,8 +738,7 @@ lemma posCollarMat5_continuousOn
   have hpb := (F.contDiffOn_pullbackCLM hU hφ_sm).continuousOn
   refine continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => ?_
   fin_cases j <;>
-    (simp only [posCollarMat5, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons];
+    (simp only [posCollarMat5, ofCols5, Matrix.of_apply];
      first
      | exact (PiLp.continuous_apply 2 _ i).comp_continuousOn (hpb.clm_apply continuousOn_const)
      | exact continuousOn_const.mul ((PiLp.continuous_apply 2 _ i).comp_continuousOn (hpb.clm_apply continuousOn_const)))
@@ -1062,7 +757,7 @@ lemma posCollarMat5_det_pos_on_circle
     · rw [norm_smul, Real.norm_eq_abs, euc2Unit_norm]; norm_num
   have hc_c : Continuous c :=
     contDiff_whitneyInnerCoreEuc4.continuous.comp
-      (continuous_const.smul (contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id)))
+      ((contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id)).const_smul (127 / 128 : ℝ))
   have hdet_c : Continuous (fun τ => (posCollarMat5 F φ (c τ)).det) :=
     Continuous.matrix_det ((posCollarMat5_continuousOn F isOpen_whitneyModelOuterThickOpen hφ_sm).comp_continuous hc_c hc_mem)
   have hdet_ne : ∀ τ : ℝ, (posCollarMat5 F φ (c τ)).det ≠ 0 := fun τ => by
@@ -1085,6 +780,48 @@ lemma posCollarMat5_det_pos_on_circle
       (show (0 : ℝ) ∈ Set.Icc ((posCollarMat5 F φ (c t)).det) ((posCollarMat5 F φ (c 0)).det) by constructor <;> linarith)
     exact hdet_ne τ hτ0
 
+private def includeTangent4 : Euc4 →L[ℝ] Euc 5 :=
+  ({ toFun := fun w => WithLp.toLp 2 ![w 0, w 1, w 2, w 3, (0 : ℝ)]
+     map_add' := fun a b => by ext i; fin_cases i <;> simp
+     map_smul' := fun c a => by ext i; fin_cases i <;> simp } : Euc4 →ₗ[ℝ] Euc 5).toContinuousLinearMap
+
+private def stableChartCLM {M : Type*} [TopologicalSpace M] [ChartedSpace Euc4 M]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ M] (F : SmoothStableFrame5D M) (p : M) : Euc 5 →L[ℝ] Euc 5 :=
+  F.frame (chartAt Euc4 p) (IsManifold.chart_mem_maximalAtlas _) p
+
+private lemma block41CLM_single_castSucc (L : Euc4 →L[ℝ] Euc4) (j : Fin 4) :
+    block41CLM L (EuclideanSpace.single j.castSucc 1) =
+      includeTangent4 (L (EuclideanSpace.single j 1)) := by
+  let v : Euc 5 := EuclideanSpace.single j.castSucc 1
+  have hv : (WithLp.toLp 2 ![v 0, v 1, v 2, v 3] : Euc4) = EuclideanSpace.single j 1 := by
+    ext i; fin_cases j <;> fin_cases i <;> simp [v, EuclideanSpace.single]
+  ext i
+  fin_cases i
+  · change (L (WithLp.toLp 2 ![v 0, v 1, v 2, v 3])) 0 = _
+    rw [hv]; rfl
+  · change (L (WithLp.toLp 2 ![v 0, v 1, v 2, v 3])) 1 = _
+    rw [hv]; rfl
+  · change (L (WithLp.toLp 2 ![v 0, v 1, v 2, v 3])) 2 = _
+    rw [hv]; rfl
+  · change (L (WithLp.toLp 2 ![v 0, v 1, v 2, v 3])) 3 = _
+    rw [hv]; rfl
+  · change v 4 = 0
+    fin_cases j <;> simp [v, EuclideanSpace.single]
+
+private lemma ofCols5_mul_rotation34 (v : Fin 5 → Euc 5) (c s : ℝ) :
+    ofCols5 v * (Matrix.of ![
+      ![1, 0, 0, 0, 0],
+      ![0, 1, 0, 0, 0],
+      ![0, 0, 1, 0, 0],
+      ![0, 0, 0, c, -s],
+      ![0, 0, 0, s, c]]) =
+    ofCols5 ![v 0, v 1, v 2, c • v 3 + s • v 4, (-s) • v 3 + c • v 4] := by
+  ext i j
+  rw [Matrix.mul_apply, Fin.sum_univ_five]
+  fin_cases j <;> simp [ofCols5] <;> ring
+
+set_option maxRecDepth 3000 in
+set_option maxHeartbeats 1000000 in
 /-- **Unconditional Spin-Compatibility Criterion (`isSpinCompatibleWhitneyCollar_of_spinSign_true`)**:
 On ANY smooth stably parallelizable 4-manifold `(M, F)` and smooth open collar `φ`,
 if `spinSignSO5Loop (collarFrameSO5 F φ) = true`, then `IsSpinCompatibleWhitneyCollar φ` holds
@@ -1110,12 +847,12 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
   have hA_open : IsOpen A_col :=
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
   have hc_A : ∀ τ : ℝ, ((127 / 128 : ℝ) • euc2Unit τ) ∈ A_col := fun τ => by
-    rw [Set.mem_setOf_eq, norm_smul, Real.norm_eq_abs, euc2Unit_norm]; constructor <;> linarith
+    rw [Set.mem_ofPred_eq, norm_smul, Real.norm_eq_abs, euc2Unit_norm]; constructor <;> linarith
   have hc_ball : ∀ τ : ℝ, ((127 / 128 : ℝ) • euc2Unit τ) ∈ Metric.ball (0 : Euc 2) R_ext := fun τ => by
     rw [mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, euc2Unit_norm]; linarith
   have hq_cd : ContDiff ℝ 1 q := by
     have hcirc : ContDiff ℝ ∞ (fun τ : ℝ => (127 / 128 : ℝ) • euc2Unit τ) :=
-      contDiff_const.smul contDiff_euc2Unit
+      contDiff_euc2Unit.const_smul (127 / 128 : ℝ)
     have hν0_c : ContDiff ℝ ∞ (fun τ => ν₀ ((127 / 128 : ℝ) • euc2Unit τ)) :=
       hν₀_sm.comp_contDiff hcirc hc_ball
     have hν1_c : ContDiff ℝ ∞ (fun τ => ν₁ ((127 / 128 : ℝ) • euc2Unit τ)) :=
@@ -1136,6 +873,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     intro u hu
     have hu_b : u ∈ Metric.ball (0 : Euc 2) R_ext := mem_ball_zero_iff.mpr hu.2
     obtain ⟨hν0_n, hν1_n, hν01, hν0_t, hν1_t, hν_o⟩ := hν_props u hu_b
+    have hν10 : ⟪ν₁ u, ν₀ u⟫ = 0 := by rw [real_inner_comm]; exact hν01
     obtain ⟨_, _, _, _, _, hμ0_n, hμ1_n, hμ01, hμ0_t, hμ1_t, hμ_o⟩ := hcol_pt u hu
     -- Both `(ν₀, ν₁)` and `(μ₀, μ₁)` are orthonormal bases of the 2D normal fiber at `g u`!
     -- Show every normal vector `v` (`T.P_tan (g u) v = v`, `⟪df h, v⟫ = 0`) equals `⟪ν₀, v⟫ ν₀ + ⟪ν₁, v⟫ ν₁`!
@@ -1153,7 +891,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
           real_inner_self_eq_norm_sq, hν0_n, hν01]; ring
       have hr_1 : ⟪ν₁ u, r_v⟫ = 0 := by
         dsimp only [r_v]; rw [inner_sub_right, inner_sub_right, inner_smul_right, inner_smul_right,
-          real_inner_comm (ν₁ u) (ν₀ u), hν01, real_inner_self_eq_norm_sq, hν1_n]; ring
+          hν10, real_inner_self_eq_norm_sq, hν1_n]; ring
       -- If `r_v ≠ 0`, then `(df e₀, df e₁, ν₀, ν₁, r_v)` are 5 linearly independent vectors in the 4D space `im(P_tan)`!
       have hr_zero : r_v = 0 := by
         by_contra hne
@@ -1190,12 +928,15 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
             rw [hev.fderiv_eq] at hch
             have hfe : fderiv ℝ (T.Φ ∘ g) u a = fderiv ℝ (T.Φ ∘ e.symm) (e (g u)) (fderiv ℝ (e ∘ g) u a) := by
               simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
-                congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch.symm
+                congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch
             rw [hfe]
             exact orthoProjOfInj_apply_mem (T.immersion_Φ (g u) (T.U₁_subset_U₀ hg_u1) e he_m hsrc) _
           have htan : T.P_tan (g u) (c 0 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1) +
               c 1 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1) +
-              c 2 • ν₀ u + c 3 • ν₁ u + c 4 • r_v) = _ := by
+              c 2 • ν₀ u + c 3 • ν₁ u + c 4 • r_v) =
+              c 0 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1) +
+              c 1 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1) +
+              c 2 • ν₀ u + c 3 • ν₁ u + c 4 • r_v := by
             simp only [map_add, map_smul, hdf_t, hν0_t, hν1_t, hr_t]
           have hcomb0 := fderiv_chart_pi_injective_on_Ptan T hg_u1 htan hsum_L
           have hc4 : c 4 = 0 := by
@@ -1209,15 +950,16 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
             have h := congrArg (fun z => ⟪z, ν₀ u⟫) hcomb0
             rw [hc4, zero_smul, add_zero, inner_zero_left, inner_add_left, inner_add_left, inner_add_left,
               inner_smul_left, inner_smul_left, inner_smul_left, inner_smul_left] at h
-            simp only [RCLike.conj_to_real, (hν_o _).1, real_inner_comm (ν₁ u) (ν₀ u), hν01,
-              real_inner_self_eq_norm_sq, hν0_n] at h
-            linarith
+            simp only [starRingEnd_apply, star_trivial, (hν_o _).1, hν10,
+              real_inner_self_eq_norm_sq, hν0_n, one_pow, mul_zero, mul_one, zero_add, add_zero] at h
+            exact h
           have hc3 : c 3 = 0 := by
             have h := congrArg (fun z => ⟪z, ν₁ u⟫) hcomb0
             rw [hc4, zero_smul, add_zero, hc2, zero_smul, add_zero, inner_zero_left, inner_add_left, inner_add_left,
               inner_smul_left, inner_smul_left, inner_smul_left] at h
-            simp only [RCLike.conj_to_real, (hν_o _).2, real_inner_self_eq_norm_sq, hν1_n] at h
-            linarith
+            simp only [starRingEnd_apply, star_trivial, (hν_o _).2, real_inner_self_eq_norm_sq,
+              hν1_n, one_pow, mul_zero, mul_one, zero_add, add_zero] at h
+            exact h
           rw [hc4, zero_smul, add_zero, hc3, zero_smul, add_zero, hc2, zero_smul, add_zero,
             ← map_smul, ← map_smul, ← map_add] at hcomb0
           have hcomb_L := congrArg L hcomb0
@@ -1260,7 +1002,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
       dsimp only [r_v] at hr_zero
       calc v = (v - ⟪ν₀ u, v⟫ • ν₀ u - ⟪ν₁ u, v⟫ • ν₁ u) + (⟪ν₀ u, v⟫ • ν₀ u + ⟪ν₁ u, v⟫ • ν₁ u) := by abel
         _ = ⟪ν₀ u, v⟫ • ν₀ u + ⟪ν₁ u, v⟫ • ν₁ u := by rw [hr_zero, zero_add]
-    have hμ0_e := hspan_norm (collarGSNormal0 T g φ u) hμ0_t hμ_o
+    have hμ0_e := hspan_norm (collarGSNormal0 T g φ u) hμ0_t (fun h => (hμ_o h).1)
     have hμ1_e := hspan_norm (collarGSNormal1 T g φ u) hμ1_t (fun h => (hμ_o h).2)
     set c0 := ⟪ν₀ u, collarGSNormal0 T g φ u⟫
     set s0 := ⟪ν₁ u, collarGSNormal0 T g φ u⟫
@@ -1272,8 +1014,9 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         inner_smul_left, inner_smul_right, inner_smul_left, inner_smul_right,
         inner_smul_left, inner_smul_right, inner_smul_left, inner_smul_right,
         real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, hν0_n, hν1_n,
-        hν01, real_inner_comm (ν₁ u) (ν₀ u), hν01] at h
-      linarith
+        hν01, hν10] at h
+      simp only [starRingEnd_apply, star_trivial] at h
+      nlinarith only [h]
     have horth01 : c0 * c1 + s0 * s1 = 0 := by
       have h : ⟪collarGSNormal0 T g φ u, collarGSNormal1 T g φ u⟫ = c0 * c1 + s0 * s1 := by
         conv_lhs => rw [hμ0_e, hμ1_e]
@@ -1281,11 +1024,15 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
           inner_smul_left, inner_smul_right, inner_smul_left, inner_smul_right,
           inner_smul_left, inner_smul_right, inner_smul_left, inner_smul_right,
           real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, hν0_n, hν1_n,
-          hν01, real_inner_comm (ν₁ u) (ν₀ u), hν01]; ring
+          hν01, hν10]
+        simp only [starRingEnd_apply, star_trivial]
+        ring
       linarith [hμ01]
     have hdet1 : c0 * s1 - s0 * c1 = 1 := hdet_pos u hu.1 hu.2
-    have hc1_eq : c1 = -s0 := by nlinarith [hcs0, horth01, hdet1]
-    have hs1_eq : s1 = c0 := by nlinarith [hcs0, horth01, hdet1]
+    have hc1_eq : c1 = -s0 := by
+      linear_combination c0 * horth01 - s0 * hdet1 - c1 * hcs0
+    have hs1_eq : s1 = c0 := by
+      linear_combination s0 * horth01 + c0 * hdet1 - s1 * hcs0
     refine ⟨hμ0_e, ?_, hcs0⟩
     rw [hμ1_e, hc1_eq, hs1_eq]
   have hq_unit : ∀ τ, q τ 0 ^ 2 + q τ 1 ^ 2 = 1 := fun τ => (hμ_rot _ (hc_A τ)).2.2
@@ -1293,23 +1040,8 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     have h2pi : euc2Unit (2 * Real.pi) = euc2Unit 0 := by
       ext i; fin_cases i <;> simp [euc2Unit]
     dsimp only [q]; rw [h2pi]
-  -- Pick `θ₀` with `q 0 = euc2Unit θ₀`!
-  have hθ₀_ex : ∃ θ₀ : ℝ, q 0 = euc2Unit θ₀ := by
-    have hq0 := hq_unit 0
-    have hc_le : |q 0 0| ≤ 1 := by rw [abs_le]; constructor <;> nlinarith [sq_nonneg (q 0 1)]
-    let α := Real.arccos (q 0 0)
-    have hcos : Real.cos α = q 0 0 := Real.cos_arccos (abs_le.mp hc_le).1 (abs_le.mp hc_le).2
-    have hsin_sq : Real.sin α ^ 2 = q 0 1 ^ 2 := by nlinarith [Real.cos_sq_add_sin_sq α]
-    have hsin_nn : 0 ≤ Real.sin α := Real.sin_arccos (q 0 0) ▸ Real.sqrt_nonneg _
-    by_cases h1 : 0 ≤ q 0 1
-    · refine ⟨α, ?_⟩; ext i; fin_cases i
-      · exact hcos.symm
-      · change q 0 1 = Real.sin α; nlinarith
-    · push Not at h1
-      refine ⟨-α, ?_⟩; ext i; fin_cases i
-      · change q 0 0 = Real.cos (-α); rw [Real.cos_neg, hcos]
-      · change q 0 1 = Real.sin (-α); rw [Real.sin_neg]; nlinarith
-  obtain ⟨θ₀, hθ₀⟩ := hθ₀_ex
+  obtain ⟨θ₀, hθ₀⟩ := exists_euc2Unit_eq (hq_unit 0)
+  have hθ₀ : q 0 = euc2Unit θ₀ := hθ₀.symm
   refine ⟨θ₀, hθ₀, (spin4_rot23_closed_lift_iff_even hq_cd hq_unit hq_per hθ₀).mpr ?_⟩
   -- Step 2: Build the global disc 5-frame `A_D : closedBall 0 (127/128) → GL⁺(5)`!
   let sgn := collarOrientSign F φ
@@ -1341,18 +1073,36 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     intro t
     set u := (127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t)
     obtain ⟨hμ0_e, hμ1_e, _⟩ := hμ_rot u (hc_A (2 * Real.pi * t))
-    ext i j
-    rw [Matrix.mul_apply, Fin.sum_univ_five]
-    fin_cases j <;>
-      (simp only [B_col, A_D, R_q, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, mul_one, add_zero, zero_add];
-       try (rw [hμ0_e, F.ambientToEuc5_add, F.ambientToEuc5_smul, F.ambientToEuc5_smul];
-            simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, q, WithLp.ofLp_toLp,
-              Matrix.cons_val_zero, Matrix.cons_val_one]; ring);
-       try (rw [hμ1_e, F.ambientToEuc5_add, F.ambientToEuc5_smul, F.ambientToEuc5_smul];
-            simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, q, WithLp.ofLp_toLp,
-              Matrix.cons_val_zero, Matrix.cons_val_one]; ring))
+    have hq0 : q (2 * Real.pi * t) 0 =
+        ⟪ν₀ u, collarGSNormal0 T g φ u⟫ := rfl
+    have hq1 : q (2 * Real.pi * t) 1 =
+        ⟪ν₁ u, collarGSNormal0 T g φ u⟫ := rfl
+    have hμ0' : F.ambientToEuc5 T (g u) (collarGSNormal0 T g φ u) =
+        q (2 * Real.pi * t) 0 • F.ambientToEuc5 T (g u) (ν₀ u) +
+        q (2 * Real.pi * t) 1 • F.ambientToEuc5 T (g u) (ν₁ u) := by
+      rw [hq0, hq1]
+      conv_lhs => rw [hμ0_e]
+      simp only [F.ambientToEuc5_add, F.ambientToEuc5_smul]
+    have hμ1' : F.ambientToEuc5 T (g u) (collarGSNormal1 T g φ u) =
+        -q (2 * Real.pi * t) 1 • F.ambientToEuc5 T (g u) (ν₀ u) +
+        q (2 * Real.pi * t) 0 • F.ambientToEuc5 T (g u) (ν₁ u) := by
+      conv_lhs => rw [hμ1_e]
+      simp only [hq0, hq1, F.ambientToEuc5_add, F.ambientToEuc5_smul]
+    let v : Fin 5 → Euc 5 := ![
+      F.ambientToEuc5 T (g u) (fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1)),
+      F.ambientToEuc5 T (g u) (fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1)),
+      sgn • F.stableVec (g u), F.ambientToEuc5 T (g u) (ν₀ u), F.ambientToEuc5 T (g u) (ν₁ u)]
+    change B_col u = ofCols5 v * R_q t
+    dsimp only [R_q]
+    rw [ofCols5_mul_rotation34]
+    apply congrArg ofCols5
+    funext j
+    fin_cases j
+    · rfl
+    · rfl
+    · rfl
+    · exact hμ0'
+    · exact hμ1'
   -- (b) `posCollarMat5 F φ (whitneyInnerCoreEuc4 u) = B_col u * V_up u` for upper-triangular positive-diagonal `V_up u`!
   have hpos_eq_B_V : ∀ u ∈ A_col,
       ∃ V : Matrix (Fin 5) (Fin 5) ℝ,
@@ -1370,35 +1120,6 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         ∃ a0 a1 : ℝ, w = a0 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1) +
           a1 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1) + manNormalProj T g u w := by
       intro w hw_t
-      have hsub := (manNormalProj_specs T (hg_sm.contMDiffAt (hU₁.mem_nhds (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le))))
-        (hg_imm u (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le))) (T.U₁_subset_U₀ hgu_U1) w).2.2.2.1
-      -- Actually `w - manNormalProj T g u w` equals `⟪manTan0, w⟫ manTan0 + ⟪manTan1, w⟫ manTan1` where `manTan0, manTan1` span `range (fderiv (T.Φ ∘ g) u)`!
-      -- Use `manNormalProj` directly: `w - manNormalProj T g u w = ⟪manTan0, w⟫ manTan0 + ⟪manTan1, w⟫ manTan1`!
-      have hfd_inj : Function.Injective (fderiv ℝ (T.Φ ∘ g) u) := by
-        intro a b hab
-        have h1 := congrArg (fderiv ℝ (chartAt Euc4 (g u) ∘ T.π) (T.Φ (g u))) hab
-        have hca : ∀ v : Euc 2, fderiv ℝ (chartAt Euc4 (g u) ∘ T.π) (T.Φ (g u)) (fderiv ℝ (T.Φ ∘ g) u v) =
-            fderiv ℝ (chartAt Euc4 (g u) ∘ g) u v := fun v => by
-          have h1' : DifferentiableAt ℝ (T.Φ ∘ g) u :=
-            (contMDiffAt_iff_contDiffAt.mp (T.contMDiff_Φ.contMDiffAt.comp u
-              (hg_sm.contMDiffAt (hU₁.mem_nhds (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le)))))).differentiableAt (by simp)
-          have hπ_at : ContMDiffAt (𝓘(ℝ, Euc T.N)) (𝓘(ℝ, Euc4)) ∞ T.π (T.Φ (g u)) :=
-            T.contMDiffOn_π.contMDiffAt (T.isOpen_W.mem_nhds (T.Φ_U₁_subset_W ⟨g u, hgu_U1, rfl⟩))
-          have he_m := IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (g u)
-          have h2' : DifferentiableAt ℝ (chartAt Euc4 (g u) ∘ T.π) (T.Φ (g u)) := by
-            have he' : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (g u)) (T.π (T.Φ (g u))) := by
-              rw [T.π_comp_Φ (g u) hgu_U1]; exact contMDiffAt_of_mem_maximalAtlas he_m (mem_chart_source Euc4 (g u))
-            exact (contMDiffAt_iff_contDiffAt.mp (he'.comp _ hπ_at)).differentiableAt (by simp)
-          have hev : ((chartAt Euc4 (g u) ∘ T.π) ∘ (T.Φ ∘ g)) =ᶠ[𝓝 u] (chartAt Euc4 (g u) ∘ g) := by
-            filter_upwards [(hg_sm.contMDiffAt (hU₁.mem_nhds (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le)))).continuousAt.preimage_mem_nhds
-              (T.isOpen_U₁.mem_nhds hgu_U1)] with y hy
-            simp only [Function.comp_apply, T.π_comp_Φ (g y) hy]
-          have hch := (h2'.hasFDerivAt.comp u h1'.hasFDerivAt).fderiv
-          rw [hev.fderiv_eq] at hch
-          simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
-            congrArg (fun M : Euc 2 →L[ℝ] Euc4 => M v) hch.symm
-        rw [hca a, hca b] at h1
-        exact hg_imm u (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le)) h1
       have hmt0_mem : manTan0 (T.Φ ∘ g) u ∈ LinearMap.range (fderiv ℝ (T.Φ ∘ g) u).toLinearMap := by
         unfold manTan0; exact Submodule.smul_mem _ _ ⟨EuclideanSpace.single 0 1, rfl⟩
       have hmt1_mem : manTan1 (T.Φ ∘ g) u ∈ LinearMap.range (fderiv ℝ (T.Φ ∘ g) u).toLinearMap := by
@@ -1413,7 +1134,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
       rcases hdiff_mem with ⟨a, ha⟩
       refine ⟨a 0, a 1, ?_⟩
       have ha_dec : a = a 0 • EuclideanSpace.single 0 1 + a 1 • EuclideanSpace.single 1 1 := by
-        ext k; fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+        ext k; fin_cases k <;> simp [EuclideanSpace.single]
       have ha' : a 0 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 0 1) +
           a 1 • fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single 1 1) = w - manNormalProj T g u w := by
         rw [← map_smul, ← map_smul, ← map_add, ← ha_dec]; exact ha
@@ -1436,7 +1157,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     -- Now relate `F.pullbackCLM φ (whitneyInnerCoreEuc4 u)` columns to `F.ambientToEuc5 T (g u)`!
     have hcore_col : ∀ j : Fin 2,
         F.ambientToEuc5 T (g u) (fderiv ℝ (T.Φ ∘ g) u (EuclideanSpace.single j 1)) =
-          (1 / 8 : ℝ) • F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single j.castSucc 1) := by
+          (1 / 8 : ℝ) • F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single (Fin.castLE (by decide : 2 ≤ 5) j) 1) := by
       intro j
       rw [F.ambientToEuc5_fderiv_comp T (hg_sm.contMDiffAt (hU₁.mem_nhds (hcl_sub (mem_closedBall_zero_iff.mpr hu.2.le)))) hgu_U1]
       have hev : g =ᶠ[𝓝 u] fun y => φ (whitneyInnerCoreEuc4 y) := by
@@ -1461,27 +1182,27 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
              map_smul' := fun c a => by ext i; fin_cases i <;> simp <;> ring } : Euc 2 →ₗ[ℝ] Euc4).toContinuousLinearMap
         have hEq : whitneyInnerCoreEuc4 = fun v => WithLp.toLp 2 ![(0 : ℝ), 3 / 2, 0, 0] + Lc v := by
           funext v; ext i; fin_cases i <;> simp [whitneyInnerCoreEuc4, Lc]
-        rw [hEq]; simpa using (hasFDerivAt_const _ u).add Lc.hasFDerivAt
+        rw [hEq]
+        exact Lc.hasFDerivAt.const_add _
       have hch := (h1.hasFDerivAt.comp u hcore_fd).fderiv
       rw [← hev2.fderiv_eq] at hch
       have hfd_val : fderiv ℝ (chartAt Euc4 (g u) ∘ g) u (EuclideanSpace.single j 1) =
           (1 / 8 : ℝ) • fderiv ℝ (chartAt Euc4 (g u) ∘ φ) (whitneyInnerCoreEuc4 u)
-            (EuclideanSpace.single j.castSucc 1) := by
+            (EuclideanSpace.single (Fin.castLE (by decide : 2 ≤ 4) j) 1) := by
         have hv := congrArg (fun M : Euc 2 →L[ℝ] Euc4 => M (EuclideanSpace.single j 1)) hch
-        simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk] at hv
-        rw [← hv, ← map_smul]; congr 1
-        ext k; fin_cases j <;> fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      rw [hfd_val]
-      -- Match with `F.pullbackCLM φ (whitneyInnerCoreEuc4 u)`!
-      dsimp only [SmoothStableFrame5D.pullbackCLM]
-      rw [← hgu_eq, ContinuousLinearMap.comp_apply, ← map_smul]
-      congr 1; ext k; fin_cases j <;> fin_cases k <;>
-        (simp only [block41CLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
-          PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-          EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply, Fin.isValue, Fin.reduceEq, ↓reduceIte,
-          mul_zero, zero_mul, mul_one];
-         try (congr 2; ext l; fin_cases l <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+        simp only [ContinuousLinearMap.comp_apply] at hv
+        rw [hv, ← map_smul]; congr 1
+        ext k; fin_cases j <;> fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply]
+      change stableChartCLM F (g u) (includeTangent4
+        (fderiv ℝ (chartAt Euc4 (g u) ∘ g) u (EuclideanSpace.single j 1))) = _
+      rw [hfd_val, map_smul, map_smul, hgu_eq]
+      let x := whitneyInnerCoreEuc4 u
+      let L := fderiv ℝ (chartAt Euc4 (φ x) ∘ φ) x
+      let j4 : Fin 4 := Fin.castLE (by decide : 2 ≤ 4) j
+      change (1 / 8 : ℝ) • stableChartCLM F (φ x) (includeTangent4 (L (EuclideanSpace.single j4 1))) =
+        (1 / 8 : ℝ) • stableChartCLM F (φ x)
+          (block41CLM L (EuclideanSpace.single j4.castSucc 1))
+      rw [block41CLM_single_castSucc]
     have hnorm_col : ∀ j : Fin 2,
         F.ambientToEuc5 T (g u) (if j = 0 then collarDerivW0 T φ u else collarDerivW1 T φ u) =
           F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single (if j = 0 then 2 else 3) 1) := by
@@ -1504,7 +1225,10 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         have he_m := IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (emb z0)
         have hsrc := mem_chart_source Euc4 (emb z0)
         have hφ_at := hφ_sm.contMDiffAt (isOpen_whitneyModelOuterThickOpen.mem_nhds hmem_ext)
-        exact (contMDiffAt_iff_contDiffAt.mp ((contMDiffAt_of_mem_maximalAtlas he_m hsrc).comp _ hφ_at)).differentiableAt (by simp)
+        have he_at : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞
+            (chartAt Euc4 (emb z0)) (φ (whitneyInnerExt z0)) :=
+          contMDiffAt_of_mem_maximalAtlas he_m hsrc
+        exact (contMDiffAt_iff_contDiffAt.mp (he_at.comp _ hφ_at)).differentiableAt (by simp)
       let Le : Euc4 →L[ℝ] Euc4 :=
         ({ toFun := fun v => WithLp.toLp 2 ![(1 / 8 : ℝ) * v 0, (1 / 8 : ℝ) * v 1, v 2, v 3]
            map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
@@ -1512,24 +1236,32 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
       have hext_fd : HasFDerivAt whitneyInnerExt Le z0 := by
         have hEq : whitneyInnerExt = fun v => WithLp.toLp 2 ![(0 : ℝ), 3 / 2, 0, 0] + Le v := by
           funext v; ext i; fin_cases i <;> simp [whitneyInnerExt, Le]
-        rw [hEq]; simpa using (hasFDerivAt_const _ z0).add Le.hasFDerivAt
+        rw [hEq]
+        exact Le.hasFDerivAt.const_add _
       have hch := (h1.hasFDerivAt.comp z0 hext_fd).fderiv
       have hfd_val : fderiv ℝ (chartAt Euc4 (emb z0) ∘ emb) z0 (EuclideanSpace.single (if j = 0 then 2 else 3) 1) =
           fderiv ℝ (chartAt Euc4 (emb z0) ∘ φ) (whitneyInnerCoreEuc4 u)
             (EuclideanSpace.single (if j = 0 then 2 else 3) 1) := by
         have hv := congrArg (fun M : Euc4 →L[ℝ] Euc4 => M (EuclideanSpace.single (if j = 0 then 2 else 3) 1)) hch
         simp only [ContinuousLinearMap.comp_apply] at hv
-        rw [← hv, hz0_eq]; congr 1
-        ext k; fin_cases j <;> fin_cases k <;> simp [Le, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      rw [hfd_val]
-      dsimp only [SmoothStableFrame5D.pullbackCLM]
-      rw [show φ (whitneyInnerCoreEuc4 u) = emb z0 by rw [← hz0_eq]; rfl, ContinuousLinearMap.comp_apply]
-      congr 1; ext k; fin_cases j <;> fin_cases k <;>
-        (simp only [block41CLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
-          WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-          EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply, Fin.isValue, Fin.reduceEq, ↓reduceIte];
-         try (congr 2; ext l; fin_cases l <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+        change fderiv ℝ (chartAt Euc4 (emb z0) ∘ emb) z0 _ = _ at hv
+        have hLe : Le (EuclideanSpace.single (if j = 0 then 2 else 3) 1) =
+            EuclideanSpace.single (if j = 0 then 2 else 3) 1 := by
+          ext k; fin_cases j <;> fin_cases k <;> simp [Le, EuclideanSpace.single]
+        rw [hv, hz0_eq, hLe]
+      change stableChartCLM F (emb z0) (includeTangent4
+        (fderiv ℝ (chartAt Euc4 (emb z0) ∘ emb) z0
+          (EuclideanSpace.single (if j = 0 then 2 else 3) 1))) = _
+      rw [hfd_val, show emb z0 = φ (whitneyInnerCoreEuc4 u) from congrArg φ hz0_eq]
+      let x := whitneyInnerCoreEuc4 u
+      let L := fderiv ℝ (chartAt Euc4 (φ x) ∘ φ) x
+      let j4 : Fin 4 := if j = 0 then 2 else 3
+      have hj : (if j = 0 then 2 else 3 : Fin 5) = j4.castSucc := by
+        dsimp only [j4]
+        split_ifs <;> rfl
+      change stableChartCLM F (φ x) (includeTangent4 (L (EuclideanSpace.single j4 1))) =
+        stableChartCLM F (φ x) (block41CLM L (EuclideanSpace.single (if j = 0 then 2 else 3) 1))
+      rw [hj, block41CLM_single_castSucc]
     -- Build the explicit upper-triangular positive-diagonal `V : Matrix (Fin 5) (Fin 5) ℝ`!
     let V : Matrix (Fin 5) (Fin 5) ℝ := Matrix.of ![
       ![(8 : ℝ), 0, 0, c00, c01],
@@ -1537,51 +1269,51 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
       ![0, 0, 1, 0, 0],
       ![0, 0, 0, ‖p0‖, ⟪μ0, p1⟫],
       ![0, 0, 0, 0, ‖q1‖]]
-    refine ⟨V, fun i j hij => by fin_cases i <;> fin_cases j <;> (try omega) <;> rfl,
+    refine ⟨V, fun i j hij => by fin_cases i <;> fin_cases j <;> norm_num at hij <;> rfl,
       fun i => by fin_cases i <;> simp [V, hp0_pos, hq1_pos], ?_⟩
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_five]
-    have h4_eq : F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single 4 1) = F.stableVec (g u) := by
+    have h4_eq : F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single 4 1) =
+        F.stableVec (g u) := by
+      rw [hgu_eq]
+      let L := fderiv ℝ (chartAt Euc4 (φ (whitneyInnerCoreEuc4 u)) ∘ φ)
+        (whitneyInnerCoreEuc4 u)
+      have hfix : block41CLM L (EuclideanSpace.single 4 1) = EuclideanSpace.single 4 1 := by
+        have h0 : (WithLp.toLp 2 ![(EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 0,
+            (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 1,
+            (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 2,
+            (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 3] : Euc4) = 0 := by
+          ext k; fin_cases k <;> simp [EuclideanSpace.single]
+        ext k; fin_cases k
+        · change L _ 0 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+        · change L _ 1 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+        · change L _ 2 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+        · change L _ 3 = _; rw [h0, map_zero]; simp [EuclideanSpace.single]
+        · rfl
       dsimp only [SmoothStableFrame5D.pullbackCLM, SmoothStableFrame5D.stableVec]
-      rw [← hgu_eq, ContinuousLinearMap.comp_apply]
-      congr 1
-      have h0 : (WithLp.toLp 2 ![(EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 0,
-          (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 1,
-          (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 2,
-          (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 3] : Euc4) = 0 := by
-        ext k; fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      ext k; fin_cases k
-      · change (fderiv ℝ _ _ _) 0 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (fderiv ℝ _ _ _) 1 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (fderiv ℝ _ _ _) 2 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (fderiv ℝ _ _ _) 3 = _; rw [h0, map_zero]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · rfl
+      rw [ContinuousLinearMap.comp_apply, show _ = _ from hfix]
     fin_cases j
-    · simp only [posCollarMat5, B_col, V, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, add_zero, zero_add]
-      rw [hcore_col 0]; simp only [PiLp.smul_apply, smul_eq_mul]; ring
-    · simp only [posCollarMat5, B_col, V, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, add_zero, zero_add]
-      rw [hcore_col 1]; simp only [PiLp.smul_apply, smul_eq_mul]; ring
-    · simp only [posCollarMat5, B_col, V, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, mul_one, add_zero, zero_add, h4_eq]
-    · simp only [posCollarMat5, B_col, V, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, add_zero, zero_add]
-      have hw := congrArg (fun v : Euc 5 => v i) (hnorm_col 0)
-      simp only [↓reduceIte] at hw
-      rw [← hw, hw0_dec, hp0_eq, F.ambientToEuc5_add, F.ambientToEuc5_add,
+    · simp [posCollarMat5, B_col, V, ofCols5]
+      rw [hcore_col 0]; simp only [PiLp.smul_apply, smul_eq_mul]; ring_nf; rfl
+    · simp [posCollarMat5, B_col, V, ofCols5]
+      rw [hcore_col 1]; simp only [PiLp.smul_apply, smul_eq_mul]; ring_nf; rfl
+    · simp [posCollarMat5, B_col, V, ofCols5, h4_eq, sgn]
+    · simp [posCollarMat5, B_col, V, ofCols5]
+      have hw : (F.ambientToEuc5 T (g u) (collarDerivW0 T φ u)) i =
+          (F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single 2 1)) i :=
+        congrArg (fun v : Euc 5 => v i) (hnorm_col 0)
+      rw [← hw]
+      conv_lhs => rw [hw0_dec, hp0_eq]
+      rw [F.ambientToEuc5_add, F.ambientToEuc5_add,
         F.ambientToEuc5_smul, F.ambientToEuc5_smul, F.ambientToEuc5_smul]
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, μ0]; ring
-    · simp only [posCollarMat5, B_col, V, ofCols5, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-        mul_zero, add_zero, zero_add]
-      have hw := congrArg (fun v : Euc 5 => v i) (hnorm_col 1)
-      simp only [Fin.one_eq_zero_iff, OfNat.one_ne_ofNat, ↓reduceIte] at hw
-      rw [← hw, hw1_dec, hp1_eq, F.ambientToEuc5_add, F.ambientToEuc5_add, F.ambientToEuc5_add,
+    · simp [posCollarMat5, B_col, V, ofCols5]
+      have hw : (F.ambientToEuc5 T (g u) (collarDerivW1 T φ u)) i =
+          (F.pullbackCLM φ (whitneyInnerCoreEuc4 u) (EuclideanSpace.single 3 1)) i :=
+        congrArg (fun v : Euc 5 => v i) (hnorm_col 1)
+      rw [← hw]
+      conv_lhs => rw [hw1_dec, hp1_eq]
+      rw [F.ambientToEuc5_add, F.ambientToEuc5_add, F.ambientToEuc5_add,
         F.ambientToEuc5_smul, F.ambientToEuc5_smul, F.ambientToEuc5_smul, F.ambientToEuc5_smul]
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, μ0, μ1]; ring
   -- Step 3: Prove `A_D` is continuous and `0 < (A_D u).det` on ALL of `closedBall 0 (127/128)`!
@@ -1597,7 +1329,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     have hΦg_fd : ContinuousOn (fderiv ℝ (T.Φ ∘ g)) (Metric.closedBall (0 : Euc 2) (127 / 128)) := by
       have hcd : ContDiffOn ℝ ∞ (T.Φ ∘ g) U₁ :=
         contMDiffOn_iff_contDiffOn.mp (T.contMDiff_Φ.comp_contMDiffOn hg_sm)
-      exact ((hcd.fderiv_of_isOpen hU₁ (by simp)).continuousOn).mono hsub_U1
+      exact (hcd.continuousOn_fderiv_of_isOpen hU₁ (by simp)).mono hsub_U1
     refine continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => ?_
     fin_cases j
     · exact (PiLp.continuous_apply 2 _ i).comp_continuousOn
@@ -1616,6 +1348,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     have hu_U1 : u ∈ U₁ := hcl_sub (mem_closedBall_zero_iff.mpr (by linarith [mem_closedBall_zero_iff.mp hu]))
     have hgu_U1 : g u ∈ T.U₁ := hg_U1 u (mem_closedBall_zero_iff.mpr (by linarith [mem_closedBall_zero_iff.mp hu]))
     obtain ⟨hν0_n, hν1_n, hν01, hν0_t, hν1_t, hν_o⟩ := hν_props u hu_b
+    have hν10 : ⟪ν₁ u, ν₀ u⟫ = 0 := by rw [real_inner_comm]; exact hν01
     -- Show the 5 columns of `A_D u` are linearly independent!
     have hli : LinearIndependent ℝ (mat5Col (A_D u)) := by
       rw [Fintype.linearIndependent_iff]
@@ -1642,8 +1375,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
             (c 2 * sgn) • EuclideanSpace.single 4 1 +
             c 3 • WithLp.toLp 2 ![L_amb (ν₀ u) 0, L_amb (ν₀ u) 1, L_amb (ν₀ u) 2, L_amb (ν₀ u) 3, 0] +
             c 4 • WithLp.toLp 2 ![L_amb (ν₁ u) 0, L_amb (ν₁ u) 1, L_amb (ν₁ u) 2, L_amb (ν₁ u) 3, 0] := by
-          ext k; fin_cases k <;>
-            simp [v_comb, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply] <;> ring
+          ext k; fin_cases k <;> simp [v_comb, EuclideanSpace.single]
         rw [hEq, map_add, map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul, map_smul]
         simpa only [Fin.sum_univ_five, A_D, mat5Col_ofCols5, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
@@ -1652,7 +1384,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         apply (F.bijective_frame e he (g u) hsrc).1; rw [hF_zero, map_zero]
       have hc2 : c 2 = 0 := by
         have h4 := congrArg (fun z : Euc 5 => z 4) hvec0
-        simp only [WithLp.ofLp_toLp, Matrix.cons_val_four, Matrix.tail_cons, Matrix.head_cons, PiLp.zero_apply] at h4
+        simp only [Matrix.cons_val_four, Matrix.tail_cons, Matrix.head_cons, PiLp.zero_apply] at h4
         have hsgn_ne : sgn ≠ 0 := by dsimp only [sgn, collarOrientSign]; split_ifs <;> norm_num
         exact (mul_eq_zero.mp h4).resolve_right hsgn_ne
       have hLv0 : L_amb v_comb = 0 := by
@@ -1679,7 +1411,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         rw [hev.fderiv_eq] at hch
         have hfe : fderiv ℝ (T.Φ ∘ g) u a = fderiv ℝ (T.Φ ∘ e.symm) (e (g u)) (fderiv ℝ (e ∘ g) u a) := by
           simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
-            congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch.symm
+            congrArg (fun M : Euc 2 →L[ℝ] Euc T.N => M a) hch
         rw [hfe]
         exact orthoProjOfInj_apply_mem (T.immersion_Φ (g u) (T.U₁_subset_U₀ hgu_U1) e he hsrc) _
       have hv_tan : T.P_tan (g u) v_comb = v_comb := by
@@ -1690,8 +1422,8 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         dsimp only [v_comb] at h
         rw [inner_zero_left, inner_add_left, inner_add_left, inner_add_left,
           inner_smul_left, inner_smul_left, inner_smul_left, inner_smul_left] at h
-        simp only [RCLike.conj_to_real, (hν_o _).1, real_inner_comm (ν₁ u) (ν₀ u), hν01,
-          real_inner_self_eq_norm_sq, hν0_n] at h; linarith
+        simpa only [starRingEnd_apply, star_trivial, (hν_o _).1, hν10,
+          real_inner_self_eq_norm_sq, hν0_n, one_pow, mul_zero, mul_one, zero_add, add_zero] using h
       have hc4 : c 4 = 0 := by
         have h := congrArg (fun z => ⟪z, ν₁ u⟫) hv0
         dsimp only [v_comb] at h
@@ -1730,38 +1462,10 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         have := congrArg (fun w : Euc 2 => w 1) hv20
         simpa [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply] using this
       intro i; fin_cases i <;> assumption
-    -- Linearly independent columns in `Fin 5 → Euc 5` ⇒ `det ≠ 0`!
-    have hinj : Function.Injective (Matrix.toLin' (A_D u)) := by
-      rw [LinearMap.ker_eq_bot.mp (Submodule.eq_bot_iff.mpr fun c hc => by
-        rw [LinearMap.mem_ker] at hc
-        have hsum : ∑ j : Fin 5, c j • mat5Col (A_D u) j = 0 := by
-          ext i; have hi := congrFun hc i
-          simp only [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Pi.zero_apply] at hi
-          simp only [PiLp.sum_apply, PiLp.smul_apply, smul_eq_mul, PiLp.zero_apply, mat5Col]
-          simpa only [mul_comm] using hi
-        ext j; exact Fintype.linearIndependent_iff.mp hli c hsum j)]
-    have hunit : IsUnit (A_D u).det :=
-      (Matrix.isUnit_iff_isUnit_det _).mp
-        ((LinearMap.isUnit_iff_isUnit_toMatrix' _).mpr
-          (isUnit_iff_bijective.mpr ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩))
-    exact hunit.ne_zero
+    exact det_ne_zero_of_mat5Col_linearIndependent hli
   have hRq_so5 : ∀ t : ℝ, IsSO5 (R_q t) := fun t => by
-    have hq1 := hq_unit (2 * Real.pi * t)
-    have hα_ex : ∃ α : ℝ, q (2 * Real.pi * t) = euc2Unit α := by
-      have hc_le : |q (2 * Real.pi * t) 0| ≤ 1 := by rw [abs_le]; constructor <;> nlinarith [sq_nonneg (q (2 * Real.pi * t) 1)]
-      let α := Real.arccos (q (2 * Real.pi * t) 0)
-      have hcos : Real.cos α = q (2 * Real.pi * t) 0 := Real.cos_arccos (abs_le.mp hc_le).1 (abs_le.mp hc_le).2
-      have hsin_sq : Real.sin α ^ 2 = q (2 * Real.pi * t) 1 ^ 2 := by nlinarith [Real.cos_sq_add_sin_sq α]
-      have hsin_nn : 0 ≤ Real.sin α := Real.sin_arccos _ ▸ Real.sqrt_nonneg _
-      by_cases h1 : 0 ≤ q (2 * Real.pi * t) 1
-      · refine ⟨α, ?_⟩; ext i; fin_cases i
-        · exact hcos.symm
-        · change q (2 * Real.pi * t) 1 = Real.sin α; nlinarith
-      · push Not at h1
-        refine ⟨-α, ?_⟩; ext i; fin_cases i
-        · change q (2 * Real.pi * t) 0 = Real.cos (-α); rw [Real.cos_neg, hcos]
-        · change q (2 * Real.pi * t) 1 = Real.sin (-α); rw [Real.sin_neg]; nlinarith
-    obtain ⟨α, hα⟩ := hα_ex
+    obtain ⟨α, hα⟩ := exists_euc2Unit_eq (hq_unit (2 * Real.pi * t))
+    have hα : q (2 * Real.pi * t) = euc2Unit α := hα.symm
     have hEq : R_q t = so5Rot34 α := by
       have h0 : q (2 * Real.pi * t) 0 = Real.cos α := congrArg (fun v : Euc 2 => v 0) hα
       have h1 : q (2 * Real.pi * t) 1 = Real.sin α := congrArg (fun v : Euc 2 => v 1) hα
@@ -1779,36 +1483,27 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
         simpa [u₀] using posCollarMat5_det_pos_on_circle F hφ_sm hφ_bij 0
       have hV_det : 0 < V.det := by rw [det_of_upperTriangular5 hV_up]; exact Finset.prod_pos fun i _ => hV_pos i
       rw [hV_eq, hB0, Matrix.det_mul, Matrix.det_mul, (hRq_so5 0).2, mul_one] at hpos0
-      nlinarith
+      exact pos_of_mul_pos_left hpos0 hV_det.le
     intro u hu
-    -- Straight-line path `γ(s) = (1 - s) • u₀ + s • u` stays in `closedBall 0 (127/128)`!
-    let γ : ℝ → Euc 2 := fun s => (1 - s) • u₀ + s • u
-    have hγ_mem : ∀ s ∈ Set.Icc (0 : ℝ) 1, γ s ∈ Metric.closedBall (0 : Euc 2) (127 / 128) := fun s ⟨hs0, hs1⟩ => by
-      rw [mem_closedBall_zero_iff]
-      calc ‖(1 - s) • u₀ + s • u‖ ≤ ‖(1 - s) • u₀‖ + ‖s • u‖ := norm_add_le _ _
-        _ = (1 - s) * ‖u₀‖ + s * ‖u‖ := by rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (by linarith), abs_of_nonneg hs0]
-        _ ≤ (1 - s) * (127 / 128) + s * (127 / 128) := by
-            nlinarith [mem_closedBall_zero_iff.mp hu₀_mem, mem_closedBall_zero_iff.mp hu]
-        _ = 127 / 128 := by ring
-    have hγ_c : Continuous γ := ((continuous_const.sub continuous_id).smul continuous_const).add (continuous_id.smul continuous_const)
-    have hdet_c : ContinuousOn (fun s => (A_D (γ s)).det) (Set.Icc 0 1) :=
-      Continuous.comp_continuousOn (Continuous.matrix_det continuous_id) (hAD_c.comp hγ_c.continuousOn hγ_mem)
-    by_contra hle
-    have hneg : (A_D (γ 1)).det < 0 := by
-      have h1 : γ 1 = u := by simp [γ]
-      rw [h1]; exact lt_of_le_of_ne (le_of_not_gt hle) (hAD_det_ne u hu)
-    have h0' : 0 < (A_D (γ 0)).det := by have h0 : γ 0 = u₀ := by simp [γ]; rwa [h0]
-    obtain ⟨s, hs, hs0⟩ := intermediate_value_Icc' zero_le_one hdet_c
-      (show (0 : ℝ) ∈ Set.Icc ((A_D (γ 1)).det) ((A_D (γ 0)).det) by constructor <;> linarith)
-    exact hAD_det_ne (γ s) (hγ_mem s hs) hs0
+    have hdet : Continuous (Matrix.det : Matrix (Fin 5) (Fin 5) ℝ → ℝ) := continuous_id.matrix_det
+    have hdet_c : ContinuousOn (fun v => (A_D v).det) (Metric.closedBall (0 : Euc 2) (127 / 128)) :=
+      hdet.comp_continuousOn hAD_c
+    by_contra! hu_nonpos
+    have hpre : IsPreconnected (Metric.closedBall (0 : Euc 2) (127 / 128)) :=
+      (convex_closedBall _ _).isPreconnected
+    obtain ⟨v, hv, hv0⟩ := hpre.intermediate_value hu hu₀_mem hdet_c
+      (show (0 : ℝ) ∈ Set.Icc ((A_D u).det) ((A_D u₀).det) from ⟨hu_nonpos, hu₀_pos.le⟩)
+    exact hAD_det_ne v hv hv0
   -- Step 4: Combine `spinSignSO5Loop_gs5_mul` + `spinSignSO5Loop_of_disk_ext` + `spinSignSO5Loop_so5Rot34_of_unitLoop`!
-  rw [← spinSignSO5Loop_so5Rot34_of_unitLoop hq_cd hq_unit hq_per]
+  have hspin_R : spinSignSO5Loop R_q = true ↔ Even (windingInt q) :=
+    spinSignSO5Loop_so5Rot34_of_unitLoop hq_cd hq_unit hq_per
+  rw [← hspin_R]
   let cl : ℝ → ℝ := fun t => max 0 (min 1 t)
   have hcl_m : ∀ t, cl t ∈ Set.Icc (0 : ℝ) 1 := fun t => ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
   have hcl_eq : ∀ t ∈ Set.Icc (0 : ℝ) 1, cl t = t := fun t ⟨ht0, ht1⟩ => by
     dsimp only [cl]; rw [min_eq_right ht1, max_eq_right ht0]
   have hcirc_c : Continuous (fun t : ℝ => (127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t)) :=
-    continuous_const.smul (contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id))
+    (contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id)).const_smul (127 / 128 : ℝ)
   have hcirc_m : ∀ t : ℝ, (127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t) ∈ Metric.closedBall (0 : Euc 2) (127 / 128) := fun t => by
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, euc2Unit_norm]; norm_num
   have hADt_c : Continuous (fun t : ℝ => A_D ((127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t))) :=
@@ -1817,8 +1512,7 @@ theorem isSpinCompatibleWhitneyCollar_of_spinSign_true
     refine continuous_pi fun i => continuous_pi fun j => ?_
     have hqc : Continuous (fun t => q (2 * Real.pi * t)) := hq_cd.continuous.comp (continuous_const.mul continuous_id)
     fin_cases i <;> fin_cases j <;>
-      (simp only [R_q, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons];
+      (simp only [R_q, Matrix.of_apply];
        first | exact continuous_const | exact ((PiLp.continuous_apply 2 _ _).comp hqc) | exact ((PiLp.continuous_apply 2 _ _).comp hqc).neg)
   have hmul := spinSignSO5Loop_gs5_mul
     (A := fun t => A_D ((127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t)))
@@ -1908,12 +1602,16 @@ lemma twistBump_bounds (x0 : ℝ) : 0 ≤ twistBump x0 ∧ twistBump x0 ≤ 1 :=
 
 lemma twistBump_eq_one_of_abs_le {x0 : ℝ} (h : |x0| ≤ 1 / 64) : twistBump x0 = 1 := by
   unfold twistBump
-  have hsq : x0 ^ 2 ≤ (1 / 64 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg x0]
+  have hsq : x0 ^ 2 ≤ (1 / 64 : ℝ) ^ 2 := by
+    rw [← sq_abs x0]
+    exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).2 h
   exact Real.smoothTransition.one_of_one_le (by linarith)
 
 lemma twistBump_eq_zero_of_abs_ge {x0 : ℝ} (h : 1 / 32 ≤ |x0|) : twistBump x0 = 0 := by
   unfold twistBump
-  have hsq : (1 / 32 : ℝ) ^ 2 ≤ x0 ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg x0]
+  have hsq : (1 / 32 : ℝ) ^ 2 ≤ x0 ^ 2 := by
+    rw [← sq_abs x0]
+    exact (sq_le_sq₀ (by norm_num) (abs_nonneg _)).2 h
   exact Real.smoothTransition.zero_of_nonpos (by linarith)
 
 /-- Smooth vertical compression factor `twistScale x₀ ∈ [1/6, 1]` (`= 1/6` on `|x₀| ≤ 1/64`, `= 1` on `|x₀| ≥ 1/32`). -/
@@ -2023,6 +1721,15 @@ lemma contDiff_whitneyCollarScaleLin : ContDiff ℝ ∞ whitneyCollarScaleLin :=
   · exact (hp 2).div_const 16
   · exact (hp 3).div_const 16
 
+private lemma whitneyROut_eq_of_top {θ : BoundaryS1} (h : |θ.1 0| < θ.1 1) :
+    whitneyROut θ = (3 / 2) / θ.1 1 := by
+  have hpos := (abs_nonneg (θ.1 0)).trans_lt h
+  have hneg : -(θ.1 1) / (9 / 2) ≤ θ.1 1 / (3 / 2) := by linarith only [hpos]
+  have habs : |θ.1 0| / (3 / 2) ≤ θ.1 1 / (3 / 2) := by linarith only [h]
+  rw [whitneyROut, whitneyRecGauge, max_eq_left hneg, max_eq_right habs]
+  field_simp [hpos.ne']
+
+set_option maxHeartbeats 1000000 in
 /-- Quantitative geometric bounds on `whitneyModelOuterThickOpen ∩ {|x₀| ≤ 1/32}`:
 `x₁` is strictly separated from `3/2`, and on the top half `x₁ - 3/2 ∈ (1/10, 387/256)`. -/
 lemma whitneyModelOuterThickOpen_strip_bounds {x : Euc4} (hx : x ∈ whitneyModelOuterThickOpen) :
@@ -2047,53 +1754,62 @@ lemma whitneyModelOuterThickOpen_strip_bounds {x : Euc4} (hx : x ∈ whitneyMode
     dsimp only [r, whitneyCollarRad]; nlinarith [hro.1, hro.2]
   have hrad_sq : (whitneyCollarTubeParam (θ, y) 0) ^ 2 + (whitneyCollarTubeParam (θ, y) 1 - 3 / 2) ^ 2 = r ^ 2 := by
     simp only [whitneyCollarTubeParam, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, add_sub_cancel_left]
-    nlinarith [hθ_sq]
+    change (r * θ.1 0) ^ 2 + (r * θ.1 1) ^ 2 = r ^ 2
+    linear_combination r ^ 2 * hθ_sq
   have hrad_gt : (57 / 1024 : ℝ) ^ 2 < (whitneyCollarTubeParam (θ, y) 0) ^ 2 + (whitneyCollarTubeParam (θ, y) 1 - 3 / 2) ^ 2 := by
     rw [hrad_sq]; nlinarith
   refine ⟨by simpa [whitneyCollarTubeParam] using h23, hrad_gt, ?_, ?_⟩
   · intro hx0 h32
     have hx0_sq : (whitneyCollarTubeParam (θ, y) 0) ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by
-      rw [← sq_abs]; nlinarith [abs_nonneg (whitneyCollarTubeParam (θ, y) 0)]
+      rw [← sq_abs]
+      exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).2 hx0
     rw [h32, sub_self, zero_pow two_ne_zero, add_zero] at hrad_gt
     nlinarith
   · intro hx0 hgt
     have hx0_sq : (whitneyCollarTubeParam (θ, y) 0) ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by
-      rw [← sq_abs]; nlinarith [abs_nonneg (whitneyCollarTubeParam (θ, y) 0)]
+      rw [← sq_abs]
+      exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).2 hx0
     have h1_gt47 : (47 / 1024 : ℝ) < whitneyCollarTubeParam (θ, y) 1 - 3 / 2 := by
-      nlinarith
+      apply (sq_lt_sq₀ (by norm_num) (sub_pos.mpr hgt).le).1
+      linarith only [hx0_sq, hrad_gt]
     have hsin_gt_cos : |θ.1 0| < θ.1 1 := by
       have h0 : |r * θ.1 0| ≤ 1 / 32 := by simpa [whitneyCollarTubeParam] using hx0
       have h1 : (47 / 1024 : ℝ) < r * θ.1 1 := by simpa [whitneyCollarTubeParam] using h1_gt47
-      rw [abs_mul, abs_of_pos (by linarith)] at h0
-      nlinarith
+      have hr_pos : 0 < r := lt_trans (by norm_num) hr_lo_gen
+      rw [abs_mul, abs_of_pos hr_pos] at h0
+      exact lt_of_mul_lt_mul_left (by linarith only [h0, h1]) hr_pos.le
     have hsin_pos : 0 < θ.1 1 := lt_of_le_of_lt (abs_nonneg _) hsin_gt_cos
     have hsin_sq : 1 / 2 < θ.1 1 ^ 2 := by
-      have hlt : θ.1 0 ^ 2 < θ.1 1 ^ 2 := by rw [← sq_abs (θ.1 0)]; nlinarith [abs_nonneg (θ.1 0)]
-      linarith
-    have hgauge_eq : whitneyRecGauge θ = θ.1 1 / (3 / 2) := by
-      unfold whitneyRecGauge
-      have hm1 : -(θ.1 1) / (9 / 2) ≤ θ.1 1 / (3 / 2) := by linarith
-      have hm2 : |θ.1 0| / (3 / 2) ≤ θ.1 1 / (3 / 2) := by linarith
-      rw [max_eq_left hm1, max_eq_right hm2]
-    have hro_eq : whitneyROut θ = (3 / 2) / θ.1 1 := by
-      unfold whitneyROut; rw [hgauge_eq]; field_simp [hsin_pos.ne']
+      have hlt : θ.1 0 ^ 2 < θ.1 1 ^ 2 := by
+        rw [← sq_abs (θ.1 0)]
+        exact (sq_lt_sq₀ (abs_nonneg _) hsin_pos.le).2 hsin_gt_cos
+      linarith only [hlt, hθ_sq]
+    have hro_eq := whitneyROut_eq_of_top hsin_gt_cos
     have hro_le : whitneyROut θ ≤ 9 / 4 := by
-      rw [hro_eq, div_le_iff₀ hsin_pos]; nlinarith
+      rw [hro_eq, div_le_iff₀ hsin_pos]
+      have hs : (2 / 3 : ℝ) < θ.1 1 := (sq_lt_sq₀ (by norm_num) hsin_pos.le).1 (by linarith only [hsin_sq])
+      linarith only [hs]
     have hr_lo_top : (111 / 1024 : ℝ) < r := by
       have hs := (abs_lt.mp hy_s).1
       dsimp only [r, whitneyCollarRad]; nlinarith [hro.1, hro_le]
     have h1_gt10 : (1 / 10 : ℝ) < whitneyCollarTubeParam (θ, y) 1 - 3 / 2 := by
       have hsq : (whitneyCollarTubeParam (θ, y) 1 - 3 / 2) ^ 2 = r ^ 2 - (whitneyCollarTubeParam (θ, y) 0) ^ 2 := by linarith
-      nlinarith
+      apply (sq_lt_sq₀ (by norm_num) (sub_pos.mpr hgt).le).1
+      have hr_sq := (sq_lt_sq₀ (by norm_num) (le_trans (by norm_num) hr_lo_top.le)).2 hr_lo_top
+      linarith only [hsq, hx0_sq, hr_sq]
     have hr_hi : r < (129 / 128 : ℝ) * whitneyROut θ := by
       have hs := (abs_lt.mp hy_s).2
       dsimp only [r, whitneyCollarRad]; nlinarith [hro.1]
     have h1_lt : whitneyCollarTubeParam (θ, y) 1 - 3 / 2 < 387 / 256 := by
-      change r * θ.1 1 < 387 / 256
+      change 3 / 2 + r * θ.1 1 - 3 / 2 < 387 / 256
+      rw [add_sub_cancel_left]
       have hmul : whitneyROut θ * θ.1 1 = 3 / 2 := by rw [hro_eq]; field_simp [hsin_pos.ne']
-      nlinarith
+      have hp := mul_lt_mul_of_pos_right hr_hi hsin_pos
+      rw [mul_assoc, hmul] at hp
+      linarith only [hp]
     exact ⟨h1_gt10, h1_lt⟩
 
+set_option maxHeartbeats 1000000 in
 /-- **Exact Polar Invariance of `whitneyCollarTwist`**: maps `whitneyModelOuterThickOpen` INTO itself
 and preserves `{x₁ > 3/2}`! -/
 lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOuterThickOpen) :
@@ -2118,7 +1834,7 @@ lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOut
     · push Not at h32
       have hx0_le : |x 0| ≤ 1 / 32 := h32.le
       obtain ⟨h1_lo, h1_hi⟩ := htop_x hx0_le hgt
-      have htw_eq : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [if_pos hgt]
+      have htw_eq : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [ite_eq_left hgt]
       rw [htw_eq]
       set a := 2 - 2 * x 0 ^ 2
       have ha_lo : 199 / 100 < a := by
@@ -2149,6 +1865,7 @@ lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOut
         -- Apply `mem_whitneyModelOuterThickOpen_of_polar`!
         -- First extract exact polar coordinates of `x`!
         rcases hx with ⟨⟨θx, yx⟩, ⟨_, hyx⟩, hx_eq⟩
+        change max |yx 0| (Real.sqrt (yx 1 ^ 2 + yx 2 ^ 2)) < 1 + 1 / 64 at hyx
         have hyx_s := abs_lt.mp (lt_of_le_of_lt (le_max_left _ _) hyx)
         set rx := whitneyCollarRad θx (yx 0)
         have hrx_pos : 0 < rx := whitneyCollarRad_pos hyx_s.1.le
@@ -2158,134 +1875,189 @@ lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOut
         have hθx_sq : θx.1 0 ^ 2 + θx.1 1 ^ 2 = 1 := by
           have h := congrArg (fun t : ℝ => t ^ 2) (norm_eq_one_of_boundaryS1 θx)
           rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two] at h; simpa [Real.norm_eq_abs, sq_abs] using h
-        have hrx_sq : rx ^ 2 = x 0 ^ 2 + (x 1 - 3 / 2) ^ 2 := by rw [hx0_e, hx1_e]; nlinarith
+        have hrx_sq : rx ^ 2 = x 0 ^ 2 + (x 1 - 3 / 2) ^ 2 := by
+          rw [hx0_e, hx1_e]
+          linear_combination -rx ^ 2 * hθx_sq
         have hsinx_gt : |θx.1 0| < θx.1 1 := by
           have h0 : |rx * θx.1 0| ≤ 1 / 32 := by rwa [← hx0_e]
-          rw [abs_mul, abs_of_pos hrx_pos] at h0; nlinarith
-        have hrox_eq : whitneyROut θx = (3 / 2) / θx.1 1 := by
-          have hsin_pos : 0 < θx.1 1 := lt_of_le_of_lt (abs_nonneg _) hsinx_gt
-          have hg : whitneyRecGauge θx = θx.1 1 / (3 / 2) := by
-            unfold whitneyRecGauge; rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-          unfold whitneyROut; rw [hg]; field_simp [hsin_pos.ne']
+          rw [abs_mul, abs_of_pos hrx_pos] at h0
+          exact lt_of_mul_lt_mul_left (by linarith only [h0, hx1_e, h1_lo]) hrx_pos.le
+        have hrox_eq := whitneyROut_eq_of_top hsinx_gt
         have hrox_eq' : whitneyROut θx = (3 / 2) * rx / (x 1 - 3 / 2) := by
           rw [hrox_eq, hx1_e]; field_simp [hrx_pos.ne', (show θx.1 1 ≠ 0 by linarith [abs_nonneg (θx.1 0)])]
         set ry := Real.sqrt (y 0 ^ 2 + (y 1 - 3 / 2) ^ 2)
-        have hry_sq : ry ^ 2 = x 0 ^ 2 + (y 1 - 3 / 2) ^ 2 := by rw [hy0]; exact Real.sq_sqrt (by positivity)
-        have hry_ge : y 1 - 3 / 2 ≤ ry := by
-          have : (y 1 - 3 / 2) ^ 2 ≤ ry ^ 2 := by nlinarith [sq_nonneg (x 0)]
-          nlinarith [Real.sqrt_nonneg (y 0 ^ 2 + (y 1 - 3 / 2) ^ 2)]
-        have hry_pos : 0 < ry := by linarith
-        refine mem_whitneyModelOuterThickOpen_of_polar (by linarith) ?_ ?_ ?_
+        have hry_sq : ry ^ 2 = x 0 ^ 2 + (y 1 - 3 / 2) ^ 2 := by
+          dsimp only [ry]
+          rw [hy0]
+          exact Real.sq_sqrt (by positivity)
+        have hry_ge : y 1 - 3 / 2 ≤ ry :=
+          (sq_le_sq₀ (sub_pos.mpr hy_gt32).le (Real.sqrt_nonneg _)).mp
+            (by linarith only [hry_sq, sq_nonneg (x 0)])
+        have hry_pos : 0 < ry := (sub_pos.mpr hy_gt32).trans_le hry_ge
+        refine mem_whitneyModelOuterThickOpen_of_polar hry_pos ?_ ?_ ?_
         · rw [hy2, hy3]; nlinarith [sq_nonneg (x 2), sq_nonneg (x 3)]
         · -- Lower radial bound: `whitneyCollarRad θy (-(1 + 1/64)) < ry`!
           intro θy hθ0 hθ1
           have hθy_sin : |θy.1 0| < θy.1 1 := by
-            have h0 : |ry * θy.1 0| ≤ 1 / 32 := by rw [← hθ0, hy0]; exact hx0_le
-            rw [abs_mul, abs_of_pos hry_pos] at h0; nlinarith
+            have h0 : |ry * θy.1 0| ≤ 1 / 32 := by
+              rw [hθ0, mul_comm ry, div_mul_cancel₀ _ hry_pos.ne', hy0]
+              exact hx0_le
+            rw [abs_mul, abs_of_pos hry_pos] at h0
+            have hy_mul : ry * θy.1 1 = y 1 - 3 / 2 := by
+              rw [hθ1, mul_comm ry, div_mul_cancel₀ _ hry_pos.ne']
+            exact lt_of_mul_lt_mul_left (by linarith only [h0, hy_mul, hy1_gt]) hry_pos.le
           have hθy_sin_pos : 0 < θy.1 1 := lt_of_le_of_lt (abs_nonneg _) hθy_sin
           have hroy_eq : whitneyROut θy = (3 / 2) * ry / (y 1 - 3 / 2) := by
-            have hg : whitneyRecGauge θy = θy.1 1 / (3 / 2) := by
-              unfold whitneyRecGauge; rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-            unfold whitneyROut; rw [hg, ← hθ1]; field_simp [hry_pos.ne', hθy_sin_pos.ne']
+            rw [whitneyROut_eq_of_top hθy_sin, hθ1, div_div_eq_mul_div]
           by_cases hxa : a ≤ x 1
           · -- `y₁ ≥ a > 1.99 ⇒ ry ≥ 0.49 > 1/8 > whitneyCollarRad θy (-(1 + 1/64))`!
-            have hy1_ge_a : a ≤ y 1 := by rw [hy1]; nlinarith
-            unfold whitneyCollarRad; have hro_b := whitneyROut_bounds θy; nlinarith
+            have hy1_ge_a : a ≤ y 1 := by
+              rw [hy1]
+              exact le_add_of_nonneg_right (mul_nonneg (twistScale_pos (x 0)).le (sub_nonneg.mpr hxa))
+            change whitneyCollarRad θy (-(1 + 1 / 64)) < ry
+            unfold whitneyCollarRad
+            linarith only [hy1_ge_a, ha_lo, hry_ge, (whitneyROut_bounds θy).1]
           · -- `x₁ < a ⇒ x₁ ≤ y₁` and we proved `128 * (ry - rx) ≥ (3/2) * (rx/(x₁-3/2) - ry/(y₁-3/2))`!
             push Not at hxa
-            have hle_y1 : x 1 ≤ y 1 := by rw [hy1]; nlinarith
+            have hle_y1 : x 1 ≤ y 1 := by
+              rw [hy1]
+              have h := mul_le_mul_of_nonpos_right hs_hi (sub_nonpos.mpr hxa.le)
+              linarith only [h]
             set h1 := x 1 - 3 / 2; set h2 := y 1 - 3 / 2
             have hh12 : h1 ≤ h2 := by linarith
-            have hrx_ge : h1 ≤ rx := by nlinarith [sq_nonneg (x 0)]
             have hrx_gt_lo : whitneyCollarRad θx (-(1 + 1 / 64)) < rx := by
-              dsimp only [rx, whitneyCollarRad]; have hro_x := whitneyROut_bounds θx; nlinarith
+              have hwidth : 0 < whitneyROut θx - 1 / 8 := by linarith only [(whitneyROut_bounds θx).1]
+              have h := mul_pos (sub_pos.mpr hyx_s.1) hwidth
+              dsimp only [rx, whitneyCollarRad]
+              nlinarith only [h]
             -- Suffices `rx - ry ≤ (1/128) * (whitneyROut θy - whitneyROut θx)`, i.e. `128*(ry - rx) ≥ whitneyROut θx - whitneyROut θy`!
             have hkey : whitneyROut θx - whitneyROut θy ≤ 128 * (ry - rx) := by
-              rw [hrox_eq', hroy_eq]
-              have hdiff_r : ry - rx = (h2 - h1) * (h2 + h1) / (ry + rx) := by
-                have hpos : 0 < ry + rx := by linarith
-                rw [eq_div_iff hpos.ne']; nlinarith
-              have hdiff_ro : (3 / 2) * rx / h1 - (3 / 2) * ry / h2 =
-                  (3 / 2) * x 0 ^ 2 * (h2 - h1) * (h2 + h1) / (h1 * h2 * (rx * h2 + ry * h1)) := by
-                have hden1 : h1 ≠ 0 := by linarith
-                have hden2 : h2 ≠ 0 := by linarith
-                have hden3 : rx * h2 + ry * h1 ≠ 0 := by nlinarith
-                rw [eq_div_iff (by positivity)]
-                have hsq_id : (rx * h2) ^ 2 - (ry * h1) ^ 2 = x 0 ^ 2 * (h2 - h1) * (h2 + h1) := by
-                  nlinarith [hrx_sq, hry_sq]
-                field_simp [hden1, hden2]; linarith [hsq_id]
-              rw [hdiff_r, hdiff_ro]
-              have hnum_nn : 0 ≤ (h2 - h1) * (h2 + h1) := by nlinarith
+              have hh1 : 0 < h1 := sub_pos.mpr hgt
+              have hh2 : 0 < h2 := hh1.trans_le hh12
+              have hdelta : 0 ≤ ry - rx := by
+                apply sub_nonneg.mpr
+                exact (sq_le_sq₀ hrx_pos.le hry_pos.le).mp (by
+                  linarith only [hrx_sq, hry_sq, (sq_le_sq₀ hh1.le hh2.le).mpr hh12])
+              have hsum_pos : 0 < rx * h2 + ry * h1 :=
+                add_pos (mul_pos hrx_pos hh2) (mul_pos hry_pos hh1)
+              have hden_pos : 0 < h1 * h2 := mul_pos hh1 hh2
+              have hdiff : (rx * h2 - ry * h1) * (rx * h2 + ry * h1) =
+                  x 0 ^ 2 * (ry - rx) * (ry + rx) := by
+                linear_combination h2 ^ 2 * hrx_sq - h1 ^ 2 * hry_sq -
+                  x 0 ^ 2 * (hry_sq - hrx_sq)
               have hden_ge : h1 ^ 3 * (ry + rx) ≤ h1 * h2 * (rx * h2 + ry * h1) := by
-                have h1' : h1 * (ry + rx) ≤ rx * h2 + ry * h1 := by nlinarith
-                have h2' : h1 ^ 2 ≤ h1 * h2 := by nlinarith
-                nlinarith [mul_le_mul h2' h1' (by positivity) (by positivity)]
+                have ha := mul_le_mul_of_nonneg_left hh12 hrx_pos.le
+                have hb : h1 * (ry + rx) ≤ rx * h2 + ry * h1 := by nlinarith only [ha]
+                have hc := mul_le_mul_of_nonneg_left hh12 hh1.le
+                have hd := mul_le_mul hc hb (mul_nonneg hh1.le (add_nonneg hry_pos.le hrx_pos.le))
+                  hden_pos.le
+                nlinarith only [hd]
               have hmargin : (3 / 2 : ℝ) * x 0 ^ 2 ≤ 128 * h1 ^ 3 := by
-                have hx0_sq : x 0 ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg (x 0)]
-                have h1_cub : (1 / 10 : ℝ) ^ 3 < h1 ^ 3 := by nlinarith
-                nlinarith
-              have hden_pos : 0 < h1 * h2 * (rx * h2 + ry * h1) := by positivity
-              have hrsum_pos : 0 < ry + rx := by linarith
-              rw [div_le_iff₀ hden_pos, mul_div_assoc', le_div_iff₀ hrsum_pos]
-              have hstep1 : (3 / 2) * x 0 ^ 2 * (h2 - h1) * (h2 + h1) * (ry + rx) ≤
-                  128 * h1 ^ 3 * (h2 - h1) * (h2 + h1) * (ry + rx) := by nlinarith
-              have hstep2 : 128 * h1 ^ 3 * (h2 - h1) * (h2 + h1) * (ry + rx) =
-                  128 * ((h2 - h1) * (h2 + h1)) * (h1 ^ 3 * (ry + rx)) := by ring
-              have hstep3 : 128 * ((h2 - h1) * (h2 + h1)) * (h1 ^ 3 * (ry + rx)) ≤
-                  128 * ((h2 - h1) * (h2 + h1)) * (h1 * h2 * (rx * h2 + ry * h1)) := by nlinarith
-              linarith
-            unfold whitneyCollarRad at hrx_gt_lo ⊢; linarith
+                have hx0_sq : x 0 ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by
+                  rw [← sq_abs (x 0)]
+                  exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).mpr hx0_le
+                have hcube := pow_lt_pow_left₀ h1_lo (by norm_num : (0 : ℝ) ≤ 1 / 10)
+                  (by decide : 3 ≠ 0)
+                linarith only [hx0_sq, hcube]
+              have hbound : (3 / 2 : ℝ) * x 0 ^ 2 * (ry + rx) ≤
+                  128 * (h1 * h2 * (rx * h2 + ry * h1)) := by
+                have h := mul_le_mul_of_nonneg_right hmargin (add_nonneg hry_pos.le hrx_pos.le)
+                nlinarith only [h, hden_ge]
+              rw [hrox_eq', hroy_eq]
+              have hdiv : (3 / 2 : ℝ) * rx / h1 - (3 / 2) * ry / h2 =
+                  ((3 / 2) * (rx * h2 - ry * h1)) / (h1 * h2) := by
+                field_simp [hh1.ne', hh2.ne']
+              rw [hdiv, div_le_iff₀ hden_pos]
+              apply (mul_le_mul_iff_right₀ hsum_pos).mp
+              have h := mul_le_mul_of_nonneg_right hbound hdelta
+              nlinarith only [h, hdiff]
+            change whitneyCollarRad θy (-(1 + 1 / 64)) < ry
+            unfold whitneyCollarRad at hrx_gt_lo ⊢
+            linarith only [hrx_gt_lo, hkey]
         · -- Upper radial bound: `ry < whitneyCollarRad θy (1 + 1/64)`!
           intro θy hθ0 hθ1
           have hθy_sin : |θy.1 0| < θy.1 1 := by
-            have h0 : |ry * θy.1 0| ≤ 1 / 32 := by rw [← hθ0, hy0]; exact hx0_le
-            rw [abs_mul, abs_of_pos hry_pos] at h0; nlinarith
+            have h0 : |ry * θy.1 0| ≤ 1 / 32 := by
+              rw [hθ0, mul_comm ry, div_mul_cancel₀ _ hry_pos.ne', hy0]
+              exact hx0_le
+            rw [abs_mul, abs_of_pos hry_pos] at h0
+            have hy_mul : ry * θy.1 1 = y 1 - 3 / 2 := by
+              rw [hθ1, mul_comm ry, div_mul_cancel₀ _ hry_pos.ne']
+            exact lt_of_mul_lt_mul_left (by linarith only [h0, hy_mul, hy1_gt]) hry_pos.le
           have hθy_sin_pos : 0 < θy.1 1 := lt_of_le_of_lt (abs_nonneg _) hθy_sin
-          have hroy_eq : whitneyROut θy = (3 / 2) / θy.1 1 := by
-            have hg : whitneyRecGauge θy = θy.1 1 / (3 / 2) := by
-              unfold whitneyRecGauge; rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-            unfold whitneyROut; rw [hg]; field_simp [hθy_sin_pos.ne']
+          have hroy_eq := whitneyROut_eq_of_top hθy_sin
           by_cases hxa : x 1 ≤ a
           · -- `y₁ ≤ a ≤ 2 ⇒ y₁ - 3/2 ≤ 1/2 ⇒ ry < 1 < 3/2 ≤ whitneyROut θy`!
-            have hy1_le_a : y 1 ≤ a := by rw [hy1]; nlinarith
-            have hry_lt1 : ry < 1 := by nlinarith [sq_nonneg (x 0)]
-            unfold whitneyCollarRad; have hro_b := whitneyROut_bounds θy; nlinarith
+            have hy1_le_a : y 1 ≤ a := by
+              rw [hy1]
+              exact add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos
+                (twistScale_pos (x 0)).le (sub_nonpos.mpr hxa))
+            have hx0_sq : x 0 ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by
+              rw [← sq_abs (x 0)]
+              exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).mpr hx0_le
+            have hy1_sq : (y 1 - 3 / 2) ^ 2 ≤ (1 / 2 : ℝ) ^ 2 :=
+              (sq_le_sq₀ (sub_pos.mpr hy_gt32).le (by norm_num)).mpr (by linarith only [hy1_le_a, ha_hi])
+            have hry_lt1 : ry < 1 := (sq_lt_sq₀ hry_pos.le zero_le_one).mp
+              (by linarith only [hry_sq, hx0_sq, hy1_sq])
+            change ry < whitneyCollarRad θy (1 + 1 / 64)
+            unfold whitneyCollarRad
+            linarith only [hry_lt1, (whitneyROut_bounds θy).1]
           · -- `a < x₁ ⇒ y₁ ≤ x₁` AND `θy.1 1 ≤ θx.1 1`!
             push Not at hxa
-            have hy1_le_x1 : y 1 ≤ x 1 := by rw [hy1]; nlinarith
+            have hy1_le_x1 : y 1 ≤ x 1 := by
+              rw [hy1]
+              have h := mul_le_mul_of_nonneg_right hs_hi (sub_nonneg.mpr hxa.le)
+              linarith only [h]
             have hrx_lt_hi : rx < whitneyCollarRad θx (1 + 1 / 64) := by
-              dsimp only [rx, whitneyCollarRad]; have hro_x := whitneyROut_bounds θx; nlinarith
+              have hwidth : 0 < whitneyROut θx - 1 / 8 := by linarith only [(whitneyROut_bounds θx).1]
+              have h := mul_pos (sub_pos.mpr hyx_s.2) hwidth
+              dsimp only [rx, whitneyCollarRad]
+              nlinarith only [h]
             have hsin_le : θy.1 1 ≤ θx.1 1 := by
               -- `h2 ≤ h1 ⇒ h2 / √(x₀² + h2²) ≤ h1 / √(x₀² + h1²)`!
-              have h1 : θy.1 1 = (y 1 - 3 / 2) / ry := by rw [eq_div_iff hry_pos.ne']; linarith [hθ1]
-              have h2 : θx.1 1 = (x 1 - 3 / 2) / rx := by rw [eq_div_iff hrx_pos.ne']; linarith [hx1_e]
+              have h1 : θy.1 1 = (y 1 - 3 / 2) / ry := hθ1
+              have h2 : θx.1 1 = (x 1 - 3 / 2) / rx := by
+                apply (eq_div_iff hrx_pos.ne').mpr
+                rw [mul_comm, ← hx1_e]
               rw [h1, h2, div_le_div_iff₀ hry_pos hrx_pos]
               have hsq : ((y 1 - 3 / 2) * rx) ^ 2 ≤ ((x 1 - 3 / 2) * ry) ^ 2 := by
                 have h : ((x 1 - 3 / 2) * ry) ^ 2 - ((y 1 - 3 / 2) * rx) ^ 2 =
-                    x 0 ^ 2 * ((x 1 - 3 / 2) ^ 2 - (y 1 - 3 / 2) ^ 2) := by nlinarith [hrx_sq, hry_sq]
-                have hnn : 0 ≤ (x 1 - 3 / 2) ^ 2 - (y 1 - 3 / 2) ^ 2 := by nlinarith
-                nlinarith [sq_nonneg (x 0)]
-              nlinarith
+                    x 0 ^ 2 * ((x 1 - 3 / 2) ^ 2 - (y 1 - 3 / 2) ^ 2) := by
+                  linear_combination (x 1 - 3 / 2) ^ 2 * hry_sq - (y 1 - 3 / 2) ^ 2 * hrx_sq
+                have hnn : 0 ≤ (x 1 - 3 / 2) ^ 2 - (y 1 - 3 / 2) ^ 2 := by
+                  apply sub_nonneg.mpr
+                  exact (sq_le_sq₀ (sub_pos.mpr hy_gt32).le (sub_pos.mpr hgt).le).mpr
+                    (sub_le_sub_right hy1_le_x1 _)
+                have hpos := mul_nonneg (sq_nonneg (x 0)) hnn
+                linarith only [h, hpos]
+              exact (sq_le_sq₀ (mul_nonneg (sub_pos.mpr hy_gt32).le hrx_pos.le)
+                (mul_nonneg (sub_pos.mpr hgt).le hry_pos.le)).mp hsq
             -- Multiply `ry < (129/128) * (3/2)/θy.1 1 - 1/1024` by `θy.1 1`!
             have hx_ineq : x 1 - 3 / 2 + (1 / 1024 : ℝ) * θx.1 1 < 387 / 256 := by
-              unfold whitneyCollarRad at hrx_lt_hi
-              have h1 : rx * θx.1 1 < ((129 / 128 : ℝ) * whitneyROut θx - 1 / 1024) * θx.1 1 := by
-                have hsinx_pos : 0 < θx.1 1 := lt_of_le_of_lt (abs_nonneg _) hsinx_gt
-                nlinarith
+              have hsinx_pos : 0 < θx.1 1 := lt_of_le_of_lt (abs_nonneg _) hsinx_gt
+              have h1 := mul_lt_mul_of_pos_right hrx_lt_hi hsinx_pos
+              unfold whitneyCollarRad at h1
               have hro_mul : whitneyROut θx * θx.1 1 = 3 / 2 := by
-                rw [hrox_eq]; field_simp [(lt_of_le_of_lt (abs_nonneg _) hsinx_gt).ne']
-              linarith [hx1_e, h1, hro_mul]
-            have hy_ineq : y 1 - 3 / 2 + (1 / 1024 : ℝ) * θy.1 1 < 387 / 256 := by linarith
-            have hro_mul_y : whitneyROut θy * θy.1 1 = 3 / 2 := by rw [hroy_eq]; field_simp [hθy_sin_pos.ne']
+                rw [hrox_eq, div_mul_cancel₀ _ hsinx_pos.ne']
+              nlinarith only [hx1_e, h1, hro_mul]
+            have hy_ineq : y 1 - 3 / 2 + (1 / 1024 : ℝ) * θy.1 1 < 387 / 256 := by
+              linarith only [hy1_le_x1, hsin_le, hx_ineq]
+            have hro_mul_y : whitneyROut θy * θy.1 1 = 3 / 2 := by
+              rw [hroy_eq, div_mul_cancel₀ _ hθy_sin_pos.ne']
+            have hy_mul : ry * θy.1 1 = y 1 - 3 / 2 := by
+              rw [hθ1, mul_comm ry, div_mul_cancel₀ _ hry_pos.ne']
+            change ry < whitneyCollarRad θy (1 + 1 / 64)
+            apply (mul_lt_mul_iff_right₀ hθy_sin_pos).mp
             unfold whitneyCollarRad
-            nlinarith [hθ1, hy_ineq, hro_mul_y, hθy_sin_pos]
+            nlinarith only [hy_mul, hy_ineq, hro_mul_y]
       · -- Case C: `|x₀| < 1/64`, `twistScale = 1/6`, `√(u₁² + u₃²) < 1/5`, so `y ∈ whitneyModelOuterCollar ⊆ whitneyModelOuterThickOpen`!
         push Not at h64
         have hs6 : twistScale (x 0) = 1 / 6 := twistScale_eq_sixth_of_abs_le h64.le
         set u1 := (1 / 6 : ℝ) * (x 1 - a)
         set u3 := x 3 / 16
         have hu1_abs : |u1| < 1 / 5 := by
-          dsimp only [u1]; rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 6), abs_lt]
+          dsimp only [u1]; rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 6)]
+          rw [show (1 / 6 : ℝ) * |x 1 - a| < 1 / 5 ↔ |x 1 - a| < 6 / 5 by constructor <;> intro h <;> linarith only [h], abs_lt]
           constructor <;> linarith
         have hu3_abs : |u3| < 1 / 15 := by
           have hx3_sq : x 3 ^ 2 < (1 + 1 / 64 : ℝ) ^ 2 := by nlinarith [sq_nonneg (x 2)]
@@ -2294,33 +2066,40 @@ lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOut
           dsimp only [u3]; rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 16)]; linarith
         have hrot_sq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 +
             (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3) ^ 2 = u1 ^ 2 + u3 ^ 2 := by
-          have hcs := Real.cos_sq_add_sin_sq (twistAngle (x 0))
-          nlinarith [sq_nonneg u1, sq_nonneg u3]
-        have hu_sq : u1 ^ 2 + u3 ^ 2 < (1 / 4 : ℝ) ^ 2 := by
+          linear_combination (u1 ^ 2 + u3 ^ 2) * Real.cos_sq_add_sin_sq (twistAngle (x 0))
+        have hu_sq : u1 ^ 2 + u3 ^ 2 < (6 / 25 : ℝ) ^ 2 := by
           have h1 : u1 ^ 2 < (1 / 5 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg u1]
           have h3 : u3 ^ 2 < (1 / 15 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg u3]
           linarith
-        have hdy1_abs : |Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3| < 1 / 4 := by
-          have hsq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 < (1 / 4 : ℝ) ^ 2 := by
-            nlinarith [sq_nonneg (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3)]
+        have hdy1_abs : |Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3| < 6 / 25 := by
+          have hsq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 < (6 / 25 : ℝ) ^ 2 := by
+            linarith only [hrot_sq, hu_sq,
+              sq_nonneg (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3)]
           rw [← sq_abs] at hsq; nlinarith [abs_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
         set y := whitneyCollarTwistTop x
         have hy1_lo : 7 / 4 < y 1 := by
           have h := (abs_lt.mp hdy1_abs).1
           change 7 / 4 < a + Real.cos (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) -
             Real.sin (twistAngle (x 0)) * (x 3 / 16)
-          rw [hs6]; linarith
+          rw [hs6]
+          dsimp only [u1, u3] at h
+          linarith only [h, ha_lo, ha_hi]
         have hy1_hi : y 1 < 9 / 4 := by
           have h := (abs_lt.mp hdy1_abs).2
           change a + Real.cos (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) -
             Real.sin (twistAngle (x 0)) * (x 3 / 16) < 9 / 4
-          rw [hs6]; linarith
+          rw [hs6]
+          dsimp only [u1, u3] at h
+          linarith only [h, ha_lo, ha_hi]
         have hy23 : y 2 ^ 2 + y 3 ^ 2 ≤ 1 := by
           have hx2_sq : x 2 ^ 2 < (1 + 1 / 64 : ℝ) ^ 2 := by nlinarith [sq_nonneg (x 3)]
           have hy3_sq : y 3 ^ 2 < (1 / 4 : ℝ) ^ 2 := by
             change (Real.sin (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) +
               Real.cos (twistAngle (x 0)) * (x 3 / 16)) ^ 2 < (1 / 4 : ℝ) ^ 2
-            rw [hs6]; nlinarith [sq_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
+            rw [hs6]
+            change (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3) ^ 2 < _
+            linarith only [hrot_sq, hu_sq,
+              sq_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
           change (x 2 / 16) ^ 2 + y 3 ^ 2 ≤ 1; nlinarith
         have hy_col : y ∈ whitneyModelOuterCollar := by
           refine ⟨⟨?_, ?_, hy23⟩, ?_⟩
@@ -2329,10 +2108,11 @@ lemma whitneyCollarTwist_mapsTo_thickOpen {x : Euc4} (hx : x ∈ whitneyModelOut
           · nlinarith [sq_nonneg (y 0)]
         exact ⟨whitneyModelOuterCollar_subset_outerThickOpen' hy_col, by simp [hgt, show 3 / 2 < y 1 by linarith]⟩
   · -- Bottom half `x 1 ≤ 3/2`: `whitneyCollarTwist x = whitneyCollarScaleLin x`!
-    have htw_eq : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hgt]
+    have htw_eq : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hgt]
     rw [htw_eq]
     exact ⟨hlin_mem, by simp [whitneyCollarScaleLin, hgt]⟩
 
+set_option maxHeartbeats 1000000 in
 /-- `whitneyCollarTwist` maps `whitneyModelOuterCollar` INTO `whitneyModelOuterCollar`! -/
 lemma whitneyCollarTwist_mapsTo_collar {x : Euc4} (hx : x ∈ whitneyModelOuterCollar) :
     whitneyCollarTwist x ∈ whitneyModelOuterCollar := by
@@ -2343,7 +2123,7 @@ lemma whitneyCollarTwist_mapsTo_collar {x : Euc4} (hx : x ∈ whitneyModelOuterC
     · rw [whitneyCollarTwist_eq_scaleLin_of_abs_ge h32]
       exact ⟨⟨hx0_b, hx1_b, by change (x 2 / 16) ^ 2 + (x 3 / 16) ^ 2 ≤ 1; nlinarith⟩, hx_r⟩
     · push Not at h32
-      have htw_eq : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [if_pos hgt]
+      have htw_eq : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [ite_eq_left hgt]
       rw [htw_eq]
       set a := 2 - 2 * x 0 ^ 2
       have ha_lo : 199 / 100 < a := by
@@ -2376,36 +2156,48 @@ lemma whitneyCollarTwist_mapsTo_collar {x : Euc4} (hx : x ∈ whitneyModelOuterC
         obtain ⟨h1_lo, h1_hi⟩ := htop_x h32.le hgt
         set u1 := (1 / 6 : ℝ) * (x 1 - a); set u3 := x 3 / 16
         have hu1_sq : u1 ^ 2 < (1 / 5 : ℝ) ^ 2 := by
-          have : |u1| < 1 / 5 := by
-            dsimp only [u1]; rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 6), abs_lt]
-            constructor <;> linarith
-          rw [← sq_abs]; nlinarith [abs_nonneg u1]
+          rw [← sq_abs u1]
+          apply (sq_lt_sq₀ (abs_nonneg _) (by norm_num)).mpr
+          have h : |x 1 - a| < 6 / 5 := by
+            rw [abs_lt]
+            constructor <;> linarith only [h1_lo, h1_hi, ha_lo, ha_hi]
+          dsimp only [u1]
+          rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 6)]
+          linarith only [h]
         have hu3_sq : u3 ^ 2 ≤ (1 / 16 : ℝ) ^ 2 := by
           have : x 3 ^ 2 ≤ 1 := by nlinarith [sq_nonneg (x 2)]
           dsimp only [u3]; nlinarith
         have hrot_sq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 +
             (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3) ^ 2 = u1 ^ 2 + u3 ^ 2 := by
-          have hcs := Real.cos_sq_add_sin_sq (twistAngle (x 0))
-          nlinarith [sq_nonneg u1, sq_nonneg u3]
-        have hdy1_sq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 < (1 / 4 : ℝ) ^ 2 := by
-          nlinarith [sq_nonneg (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3)]
-        have hdy1_abs : |Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3| < 1 / 4 := by
-          rw [← sq_abs] at hdy1_sq; nlinarith [abs_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
+          linear_combination (u1 ^ 2 + u3 ^ 2) * Real.cos_sq_add_sin_sq (twistAngle (x 0))
+        have hdy1_sq : (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3) ^ 2 < (6 / 25 : ℝ) ^ 2 := by
+          linarith only [hrot_sq, hu1_sq, hu3_sq,
+            sq_nonneg (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3)]
+        have hdy1_abs : |Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3| < 6 / 25 := by
+          exact abs_lt_of_sq_lt_sq hdy1_sq (by norm_num)
         have hy1_lo : 7 / 4 < (whitneyCollarTwistTop x) 1 := by
           have h := (abs_lt.mp hdy1_abs).1
           change 7 / 4 < a + Real.cos (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) - Real.sin (twistAngle (x 0)) * (x 3 / 16)
-          rw [hs6]; linarith
+          rw [hs6]
+          dsimp only [u1, u3] at h
+          linarith only [h, ha_lo, ha_hi]
         have hy1_hi : (whitneyCollarTwistTop x) 1 < 9 / 4 := by
           have h := (abs_lt.mp hdy1_abs).2
           change a + Real.cos (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) - Real.sin (twistAngle (x 0)) * (x 3 / 16) < 9 / 4
-          rw [hs6]; linarith
+          rw [hs6]
+          dsimp only [u1, u3] at h
+          linarith only [h, ha_lo, ha_hi]
         refine ⟨⟨hx0_b, by rw [abs_le]; constructor <;> linarith, ?_⟩, by nlinarith [sq_nonneg (x 0)]⟩
         have hx2_sq : x 2 ^ 2 ≤ 1 := by nlinarith [sq_nonneg (x 3)]
         have hy3_sq : (whitneyCollarTwistTop x 3) ^ 2 < (1 / 4 : ℝ) ^ 2 := by
           change (Real.sin (twistAngle (x 0)) * (twistScale (x 0) * (x 1 - a)) + Real.cos (twistAngle (x 0)) * (x 3 / 16)) ^ 2 < (1 / 4 : ℝ) ^ 2
-          rw [hs6]; nlinarith [sq_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
-        change (x 2 / 16) ^ 2 + (whitneyCollarTwistTop x 3) ^ 2 ≤ 1; nlinarith
-  · have htw_eq : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hgt]
+          rw [hs6]
+          change (Real.sin (twistAngle (x 0)) * u1 + Real.cos (twistAngle (x 0)) * u3) ^ 2 < _
+          linarith only [hrot_sq, hu1_sq, hu3_sq,
+            sq_nonneg (Real.cos (twistAngle (x 0)) * u1 - Real.sin (twistAngle (x 0)) * u3)]
+        change (x 2 / 16) ^ 2 + (whitneyCollarTwistTop x 3) ^ 2 ≤ 1
+        linarith only [hx2_sq, hy3_sq]
+  · have htw_eq : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hgt]
     rw [htw_eq]
     exact ⟨⟨hx0_b, hx1_b, by change (x 2 / 16) ^ 2 + (x 3 / 16) ^ 2 ≤ 1; nlinarith⟩, hx_r⟩
 
@@ -2420,14 +2212,14 @@ lemma whitneyCollarTwist_sheets {x : Euc4} (hx : x ∈ whitneyModelOuterThickOpe
   have h2 : (whitneyCollarTwist x) 2 = x 2 / 16 := by unfold whitneyCollarTwist; split_ifs <;> rfl
   refine ⟨?_, ?_, ?_⟩
   · by_cases hgt : 3 / 2 < x 1
-    · have htw : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [if_pos hgt]
+    · have htw : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [ite_eq_left hgt]
       rw [htw, show (whitneyCollarTwistTop x) 0 = x 0 from rfl]
       set a := 2 - 2 * x 0 ^ 2
       set u1 := twistScale (x 0) * (x 1 - a)
       set u3 := x 3 / 16
       set θ := twistAngle (x 0)
       have hsq : (Real.cos θ * u1 - Real.sin θ * u3) ^ 2 + (Real.sin θ * u1 + Real.cos θ * u3) ^ 2 = u1 ^ 2 + u3 ^ 2 := by
-        have hcs := Real.cos_sq_add_sin_sq θ; nlinarith [sq_nonneg u1, sq_nonneg u3]
+        linear_combination (u1 ^ 2 + u3 ^ 2) * Real.cos_sq_add_sin_sq θ
       constructor
       · rintro ⟨h1, h3⟩
         have h1' : Real.cos θ * u1 - Real.sin θ * u3 = 0 := by
@@ -2444,21 +2236,21 @@ lemma whitneyCollarTwist_sheets {x : Euc4} (hx : x ∈ whitneyModelOuterThickOpe
         constructor
         · change a + Real.cos θ * u1 - Real.sin θ * u3 = a; rw [hu1_0, hu3_0]; ring
         · change Real.sin θ * u1 + Real.cos θ * u3 = 0; rw [hu1_0, hu3_0]; ring
-    · have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hgt]
+    · have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hgt]
       rw [htw]; simp [whitneyCollarScaleLin]
   · constructor
     · rintro ⟨h1, h2'⟩
       have hle : ¬ 3 / 2 < x 1 := by intro h; linarith [hgt_iff.mpr h]
-      have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hle]
+      have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hle]
       rw [htw] at h1 h2'
       exact ⟨h1, by change x 2 / 16 = 0 at h2'; linarith⟩
     · rintro ⟨h1, h2'⟩
       have hle : ¬ 3 / 2 < x 1 := by linarith
-      have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hle]
+      have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hle]
       rw [htw]; exact ⟨h1, by change x 2 / 16 = 0; rw [h2', zero_div]⟩
   · intro h1 h2' h3
     have hle : ¬ 3 / 2 < x 1 := by linarith
-    have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hle]
+    have htw : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hle]
     rw [htw]; ext i; fin_cases i <;> simp [whitneyCollarScaleLin, h2', h3]
 
 /-- Smoothness, injectivity, bijective `fderiv`, and `IsOpenEmbedding` of `whitneyCollarTwist` on `whitneyModelOuterThickOpen`! -/
@@ -2472,12 +2264,12 @@ lemma whitneyCollarTwist_smooth_open_embedding :
     by_cases hgt : 3 / 2 < x 1
     · have hev : whitneyCollarTwist =ᶠ[𝓝 x] whitneyCollarTwistTop := by
         filter_upwards [(isOpen_lt continuous_const (PiLp.continuous_apply 2 _ 1)).mem_nhds hgt] with y hy
-        unfold whitneyCollarTwist; rw [if_pos hy]
+        unfold whitneyCollarTwist; rw [ite_eq_left hy]
       exact (contDiff_whitneyCollarTwistTop.contDiffAt.congr_of_eventuallyEq hev).contDiffWithinAt
     · by_cases hlt : x 1 < 3 / 2
       · have hev : whitneyCollarTwist =ᶠ[𝓝 x] whitneyCollarScaleLin := by
           filter_upwards [(isOpen_lt (PiLp.continuous_apply 2 _ 1) continuous_const).mem_nhds hlt] with y hy
-          unfold whitneyCollarTwist; rw [if_neg (not_lt.mpr hy.le)]
+          unfold whitneyCollarTwist; rw [ite_eq_right (not_lt.mpr hy.le)]
         exact (contDiff_whitneyCollarScaleLin.contDiffAt.congr_of_eventuallyEq hev).contDiffWithinAt
       · have h32 : x 1 = 3 / 2 := le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
         have hx0_gt : 1 / 32 < |x 0| := by
@@ -2503,26 +2295,33 @@ lemma whitneyCollarTwist_smooth_open_embedding :
     have hiff : 3 / 2 < x 1 ↔ 3 / 2 < y 1 := by rw [← hx_gt, hEq, hy_gt]
     by_cases hgt : 3 / 2 < x 1
     · have hgt' : 3 / 2 < y 1 := hiff.mp hgt
-      have htwx : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [if_pos hgt]
-      have htwy : whitneyCollarTwist y = whitneyCollarTwistTop y := by unfold whitneyCollarTwist; rw [if_pos hgt']
+      have htwx : whitneyCollarTwist x = whitneyCollarTwistTop x := by unfold whitneyCollarTwist; rw [ite_eq_left hgt]
+      have htwy : whitneyCollarTwist y = whitneyCollarTwistTop y := by unfold whitneyCollarTwist; rw [ite_eq_left hgt']
       rw [htwx, htwy] at hEq
       have h1 := congrArg (fun v : Euc4 => v 1) hEq
       have h3 := congrArg (fun v : Euc4 => v 3) hEq
       simp only [whitneyCollarTwistTop, h0, WithLp.ofLp_toLp, Matrix.cons_val_one, Matrix.cons_val_three,
         Matrix.head_cons, Matrix.tail_cons] at h1 h3
       set θ := twistAngle (y 0); set a := 2 - 2 * y 0 ^ 2; set s := twistScale (y 0)
+      change a + Real.cos θ * (s * (x 1 - a)) - Real.sin θ * (x 3 / 16) =
+        a + Real.cos θ * (s * (y 1 - a)) - Real.sin θ * (y 3 / 16) at h1
       have hcs := Real.cos_sq_add_sin_sq θ
-      have hu1 : s * (x 1 - a) = s * (y 1 - a) := by nlinarith [h1, h3, hcs]
-      have hu3 : x 3 / 16 = y 3 / 16 := by nlinarith [h1, h3, hcs]
+      have hu1 : s * (x 1 - a) = s * (y 1 - a) := by
+        linear_combination Real.cos θ * h1 + Real.sin θ * h3 -
+          (s * (x 1 - a) - s * (y 1 - a)) * hcs
+      have hu3 : x 3 / 16 = y 3 / 16 := by
+        linear_combination -Real.sin θ * h1 + Real.cos θ * h3 - (x 3 / 16 - y 3 / 16) * hcs
       have hx1 : x 1 = y 1 := by
         have := mul_left_cancel₀ (twistScale_pos (y 0)).ne' hu1; linarith
       have hx3 : x 3 = y 3 := by linarith
       ext i; fin_cases i <;> assumption
     · have hgt' : ¬ 3 / 2 < y 1 := fun h => hgt (hiff.mpr h)
-      have htwx : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [if_neg hgt]
-      have htwy : whitneyCollarTwist y = whitneyCollarScaleLin y := by unfold whitneyCollarTwist; rw [if_neg hgt']
+      have htwx : whitneyCollarTwist x = whitneyCollarScaleLin x := by unfold whitneyCollarTwist; rw [ite_eq_right hgt]
+      have htwy : whitneyCollarTwist y = whitneyCollarScaleLin y := by unfold whitneyCollarTwist; rw [ite_eq_right hgt']
       rw [htwx, htwy] at hEq
-      have h1 : x 1 = y 1 := congrArg (fun v : Euc4 => v 1) hEq
+      have h1 : x 1 = y 1 := by
+        have h := congrArg (fun v : Euc4 => v 1) hEq
+        exact h
       have h3 : x 3 = y 3 := by have := congrArg (fun v : Euc4 => v 3) hEq; change x 3 / 16 = y 3 / 16 at this; linarith
       ext i; fin_cases i <;> assumption
   -- Bijectivity of `fderiv ℝ whitneyCollarTwist x`: explicit Jacobian!
@@ -2535,32 +2334,40 @@ lemma whitneyCollarTwist_smooth_open_embedding :
     rw [show fderiv ℝ whitneyCollarScaleLin x = L from L.hasFDerivAt.fderiv]
     refine ⟨fun a b hab => ?_, fun y => ⟨WithLp.toLp 2 ![y 0, y 1, 16 * y 2, 16 * y 3], ?_⟩⟩
     · ext i; fin_cases i
-      · exact congrArg (fun v : Euc4 => v 0) hab
-      · exact congrArg (fun v : Euc4 => v 1) hab
-      · have := congrArg (fun v : Euc4 => v 2) hab; change a 2 / 16 = b 2 / 16 at this; linarith
-      · have := congrArg (fun v : Euc4 => v 3) hab; change a 3 / 16 = b 3 / 16 at this; linarith
+      · have h := congrArg (fun v : Euc4 => v 0) hab
+        exact h
+      · have h := congrArg (fun v : Euc4 => v 1) hab
+        exact h
+      · have := congrArg (fun v : Euc4 => v 2) hab; change a 2 / 16 = b 2 / 16 at this; change a 2 = b 2; linarith only [this]
+      · have := congrArg (fun v : Euc4 => v 3) hab; change a 3 / 16 = b 3 / 16 at this; change a 3 = b 3; linarith only [this]
     · ext i; fin_cases i <;> simp [L, whitneyCollarScaleLin]
   have hbij_top : ∀ x : Euc4, Function.Bijective (fderiv ℝ whitneyCollarTwistTop x) := fun x => by
     have hinj_fd : Function.Injective (fderiv ℝ whitneyCollarTwistTop x).toLinearMap := by
       rw [injective_iff_map_eq_zero]
       intro v hv
+      change fderiv ℝ whitneyCollarTwistTop x v = 0 at hv
       have hdiff := contDiff_whitneyCollarTwistTop.differentiable (by simp) x
       have hdir : ∀ i : Fin 4, HasDerivAt (fun t : ℝ => whitneyCollarTwistTop (x + t • v) i)
           ((fderiv ℝ whitneyCollarTwistTop x v) i) 0 := fun i => by
         have hline : HasDerivAt (fun t : ℝ => x + t • v) v 0 := by
-          simpa using (hasDerivAt_const (0 : ℝ) x).add ((hasDerivAt_id (0 : ℝ)).smul_const v)
-        simpa using ((EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp x hdiff.hasFDerivAt).comp_hasDerivAt 0 hline
+          simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+        have houter := (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp x hdiff.hasFDerivAt
+        have heq : x + (0 : ℝ) • v = x := by simp
+        have hd : HasFDerivAt ((EuclideanSpace.proj (𝕜 := ℝ) i) ∘ whitneyCollarTwistTop)
+            ((EuclideanSpace.proj (𝕜 := ℝ) i).comp (fderiv ℝ whitneyCollarTwistTop x))
+            (x + (0 : ℝ) • v) := by simpa only [heq] using houter
+        exact hd.comp_hasDerivAt 0 hline
       have hv0 : v 0 = 0 := by
         have h1 : HasDerivAt (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 0) (v 0) 0 := by
           have hEq : (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 0) = fun t => x 0 + t * v 0 := by
             funext t; simp [whitneyCollarTwistTop]
-          rw [hEq]; simpa using (hasDerivAt_const (0 : ℝ) (x 0)).add ((hasDerivAt_id (0 : ℝ)).mul_const (v 0))
+          rw [hEq]; simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (v 0)).const_add (x 0)
         have := (hdir 0).unique h1; rw [hv] at this; exact this.symm
       have hv2 : v 2 = 0 := by
         have h1 : HasDerivAt (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 2) (v 2 / 16) 0 := by
           have hEq : (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 2) = fun t => x 2 / 16 + t * (v 2 / 16) := by
             funext t; simp [whitneyCollarTwistTop]; ring
-          rw [hEq]; simpa using (hasDerivAt_const (0 : ℝ) (x 2 / 16)).add ((hasDerivAt_id (0 : ℝ)).mul_const (v 2 / 16))
+          rw [hEq]; simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (v 2 / 16)).const_add (x 2 / 16)
         have := (hdir 2).unique h1; rw [hv] at this; change 0 = v 2 / 16 at this; linarith
       set θ := twistAngle (x 0); set s := twistScale (x 0)
       have hv1_eq : Real.cos θ * (s * v 1) - Real.sin θ * (v 3 / 16) = 0 := by
@@ -2569,7 +2376,10 @@ lemma whitneyCollarTwist_smooth_open_embedding :
           have hEq : (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 1) =
               fun t => whitneyCollarTwistTop x 1 + t * (Real.cos θ * (s * v 1) - Real.sin θ * (v 3 / 16)) := by
             funext t; simp [whitneyCollarTwistTop, hv0, θ, s]; ring
-          rw [hEq]; simpa using (hasDerivAt_const (0 : ℝ) _).add ((hasDerivAt_id (0 : ℝ)).mul_const _)
+          rw [hEq]
+          simpa only [id_eq, one_mul] using
+            (((hasDerivAt_id (0 : ℝ)).mul_const
+              (Real.cos θ * (s * v 1) - Real.sin θ * (v 3 / 16))).const_add (whitneyCollarTwistTop x 1))
         have := (hdir 1).unique h1; rw [hv] at this; exact this.symm
       have hv3_eq : Real.sin θ * (s * v 1) + Real.cos θ * (v 3 / 16) = 0 := by
         have h1 : HasDerivAt (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 3)
@@ -2577,11 +2387,16 @@ lemma whitneyCollarTwist_smooth_open_embedding :
           have hEq : (fun t : ℝ => whitneyCollarTwistTop (x + t • v) 3) =
               fun t => whitneyCollarTwistTop x 3 + t * (Real.sin θ * (s * v 1) + Real.cos θ * (v 3 / 16)) := by
             funext t; simp [whitneyCollarTwistTop, hv0, θ, s]; ring
-          rw [hEq]; simpa using (hasDerivAt_const (0 : ℝ) _).add ((hasDerivAt_id (0 : ℝ)).mul_const _)
+          rw [hEq]
+          simpa only [id_eq, one_mul] using
+            (((hasDerivAt_id (0 : ℝ)).mul_const
+              (Real.sin θ * (s * v 1) + Real.cos θ * (v 3 / 16))).const_add (whitneyCollarTwistTop x 3))
         have := (hdir 3).unique h1; rw [hv] at this; exact this.symm
       have hcs := Real.cos_sq_add_sin_sq θ
-      have hsv1 : s * v 1 = 0 := by nlinarith [hv1_eq, hv3_eq, hcs]
-      have hv3 : v 3 = 0 := by nlinarith [hv1_eq, hv3_eq, hcs]
+      have hsv1 : s * v 1 = 0 := by
+        linear_combination Real.cos θ * hv1_eq + Real.sin θ * hv3_eq - (s * v 1) * hcs
+      have hv3 : v 3 = 0 := by
+        linear_combination -16 * Real.sin θ * hv1_eq + 16 * Real.cos θ * hv3_eq - v 3 * hcs
       have hv1 : v 1 = 0 := (mul_eq_zero.mp hsv1).resolve_left (twistScale_pos (x 0)).ne'
       ext i; fin_cases i <;> assumption
     exact ⟨hinj_fd, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj_fd⟩
@@ -2590,12 +2405,12 @@ lemma whitneyCollarTwist_smooth_open_embedding :
     by_cases hgt : 3 / 2 < x 1
     · have hev : whitneyCollarTwist =ᶠ[𝓝 x] whitneyCollarTwistTop := by
         filter_upwards [(isOpen_lt continuous_const (PiLp.continuous_apply 2 _ 1)).mem_nhds hgt] with y hy
-        unfold whitneyCollarTwist; rw [if_pos hy]
+        unfold whitneyCollarTwist; rw [ite_eq_left hy]
       rw [hev.fderiv_eq]; exact hbij_top x
     · by_cases hlt : x 1 < 3 / 2
       · have hev : whitneyCollarTwist =ᶠ[𝓝 x] whitneyCollarScaleLin := by
           filter_upwards [(isOpen_lt (PiLp.continuous_apply 2 _ 1) continuous_const).mem_nhds hlt] with y hy
-          unfold whitneyCollarTwist; rw [if_neg (not_lt.mpr hy.le)]
+          unfold whitneyCollarTwist; rw [ite_eq_right (not_lt.mpr hy.le)]
         rw [hev.fderiv_eq]; exact hbij_lin x
       · have h32 : x 1 = 3 / 2 := le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
         have hx0_gt : 1 / 32 < |x 0| := by
@@ -2607,7 +2422,7 @@ lemma whitneyCollarTwist_smooth_open_embedding :
   -- Open embedding via IFT at every `x ∈ whitneyModelOuterThickOpen`!
   have hoe : Topology.IsOpenEmbedding (fun x : whitneyModelOuterThickOpen => whitneyCollarTwist x.1) := by
     have hcont : Continuous (fun x : whitneyModelOuterThickOpen => whitneyCollarTwist x.1) :=
-      hsm.continuousOn.restrict
+      hsm.continuousOn.domRestrict
     have hinj' : Function.Injective (fun x : whitneyModelOuterThickOpen => whitneyCollarTwist x.1) :=
       fun a b hab => Subtype.ext (hinj a.2 b.2 hab)
     have hopen_map : IsOpenMap (fun x : whitneyModelOuterThickOpen => whitneyCollarTwist x.1) := by
@@ -2631,8 +2446,10 @@ lemma whitneyCollarTwist_smooth_open_embedding :
           ((hV_open.inter isOpen_whitneyModelOuterThickOpen).inter ph.open_source)
       have hy_W : whitneyCollarTwist x.1 ∈ ph.target ∩ ph.symm ⁻¹' (V ∩ whitneyModelOuterThickOpen ∩ ph.source) :=
         ⟨ph.map_source hx_src, by
-          change ph.symm (ph x.1) ∈ _
-          rw [ph.left_inv hx_src]; exact hxV⟩
+          change ph.symm (whitneyCollarTwist x.1) ∈ V ∩ whitneyModelOuterThickOpen ∩ ph.source
+          have h := ph.left_inv hx_src
+          change ph.symm (whitneyCollarTwist x.1) = x.1 at h
+          rwa [h]⟩
       refine Filter.mem_of_superset (hW_open.mem_nhds hy_W) fun z hz => ?_
       have hmem_U : (⟨ph.symm z, hz.2.1.2⟩ : whitneyModelOuterThickOpen) ∈ U := by
         rw [← hV_eq]; exact hz.2.1.1
@@ -2641,6 +2458,8 @@ lemma whitneyCollarTwist_smooth_open_embedding :
     exact Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj' hopen_map
   exact ⟨hsm, hinj, hbij, hoe⟩
 
+set_option maxRecDepth 3000 in
+set_option maxHeartbeats 1000000 in
 /-- **Exact Spin-Parity Flip of `whitneyCollarTwist` (`spinSignSO5Loop_collarFrameSO5_twist`)**:
 precomposing any smooth outer Whitney collar `φ` with `whitneyCollarTwist` FLIPS `spinSignSO5Loop (collarFrameSO5 F φ)`! -/
 theorem spinSignSO5Loop_collarFrameSO5_twist
@@ -2654,7 +2473,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
   let c : ℝ → Euc4 := fun t => whitneyInnerCoreEuc4 ((127 / 128 : ℝ) • euc2Unit (2 * Real.pi * t))
   have hc_c : Continuous c :=
     contDiff_whitneyInnerCoreEuc4.continuous.comp
-      (continuous_const.smul (contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id)))
+      ((contDiff_euc2Unit.continuous.comp (continuous_const.mul continuous_id)).const_smul (127 / 128 : ℝ))
   have hc_mem : ∀ t : ℝ, c t ∈ whitneyModelOuterThickOpen := fun t =>
     whitneyInnerCoreEuc4_mem_outerThickOpen
       (by rw [norm_smul, Real.norm_eq_abs, euc2Unit_norm]; norm_num)
@@ -2678,7 +2497,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     · have hτ : τ_hom p = WithLp.toLp 2 ![x 0, (2 - 2 * x 0 ^ 2) +
           ((1 - s) + s * Real.cos (twistAngle (x 0))) * ((1 - s * (5 / 6) * twistBump (x 0)) * (x 1 - (2 - 2 * x 0 ^ 2))),
           0, s * Real.sin (twistAngle (x 0)) * ((1 - s * (5 / 6) * twistBump (x 0)) * (x 1 - (2 - 2 * x 0 ^ 2)))] := by
-        dsimp only [τ_hom]; rw [if_pos hgt]
+        dsimp only [τ_hom]; rw [ite_eq_left hgt]
       rw [hτ]
       have hx_rad : x 0 ^ 2 + (x 1 - 3 / 2) ^ 2 = (127 / 1024 : ℝ) ^ 2 := by
         have hsq : euc2Unit (2 * Real.pi * p.2) 0 ^ 2 + euc2Unit (2 * Real.pi * p.2) 1 ^ 2 = 1 := by
@@ -2700,28 +2519,73 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       set θ := twistAngle (x 0)
       set y1 := a + ((1 - s) + s * Real.cos θ) * (sc * (x 1 - a))
       set y3 := s * Real.sin θ * (sc * (x 1 - a))
-      have hcoef_le : (1 - s) + s * Real.cos θ ≤ 1 := by nlinarith [Real.cos_le_one θ]
-      have hcoef_ge : -1 ≤ (1 - s) + s * Real.cos θ := by nlinarith [Real.neg_one_le_cos θ]
-      have hy1_ge : x 1 ≤ y1 := by dsimp only [y1]; nlinarith
-      have hy1_le : y1 ≤ 5 / 2 := by dsimp only [y1]; nlinarith
+      let b := (1 - s) + s * Real.cos θ
+      have hcoef_le : b ≤ 1 := by
+        have h := mul_le_mul_of_nonneg_left (Real.cos_le_one θ) hs0
+        dsimp only [b]
+        linarith only [h]
+      have hcoef_ge : -1 ≤ b := by
+        have h := mul_le_mul_of_nonneg_left (Real.neg_one_le_cos θ) hs0
+        dsimp only [b]
+        linarith only [h, hs1]
+      have hsc0 : 0 ≤ sc := by linarith only [hsc_b.1]
+      have hdiff : x 1 - a ≤ 0 := by linarith only [hx1_hi, ha_lo]
+      have hu0 : sc * (x 1 - a) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hsc0 hdiff
+      have hu_lower : x 1 - a ≤ sc * (x 1 - a) := by
+        simpa only [one_mul] using mul_le_mul_of_nonpos_right hsc_b.2 hdiff
+      have hy1_ge : x 1 ≤ y1 := by
+        have hb := mul_le_mul_of_nonpos_right hcoef_le hu0
+        change x 1 ≤ a + b * (sc * (x 1 - a))
+        linarith only [hb, hu_lower]
+      have hy1_le : y1 ≤ 5 / 2 := by
+        have hb := mul_le_mul_of_nonpos_right hcoef_ge hu0
+        change a + b * (sc * (x 1 - a)) ≤ 5 / 2
+        linarith only [hb, hu_lower, ha_hi, hgt]
       have hy3_sq : y3 ^ 2 < (1 / 2 : ℝ) ^ 2 := by
-        have hs_sq : (s * Real.sin θ) ^ 2 ≤ 1 := by rw [mul_pow]; nlinarith [Real.sin_sq_le_one θ]
-        have hu_sq : (sc * (x 1 - a)) ^ 2 < (1 / 2 : ℝ) ^ 2 := by nlinarith
-        dsimp only [y3]; rw [mul_pow]; nlinarith [sq_nonneg (sc * (x 1 - a))]
+        have hsin : |Real.sin θ| ≤ 1 := abs_le.mpr ⟨Real.neg_one_le_sin θ, Real.sin_le_one θ⟩
+        have habs : |sc * (x 1 - a)| < 1 / 2 := by
+          rw [abs_of_nonpos hu0]
+          linarith only [hu_lower, hgt, ha_hi]
+        have hy3_abs : |y3| < 1 / 2 := by
+          change |s * Real.sin θ * (sc * (x 1 - a))| < 1 / 2
+          rw [abs_mul, abs_mul, abs_of_nonneg hs0]
+          have hprod : s * |Real.sin θ| ≤ 1 := by
+            simpa only [mul_one] using mul_le_mul hs1 hsin (abs_nonneg _) zero_le_one
+          exact (mul_le_mul_of_nonneg_right hprod (abs_nonneg _)).trans_lt (by simpa using habs)
+        rw [← sq_abs y3]
+        exact (sq_lt_sq₀ (abs_nonneg _) (by norm_num)).mpr hy3_abs
+      have hysq_ge : (x 1 - 3 / 2) ^ 2 ≤ (y1 - 3 / 2) ^ 2 := by
+        apply (sq_le_sq₀ (sub_pos.mpr hgt).le (sub_nonneg.mpr (hgt.le.trans hy1_ge))).mpr
+        linarith only [hy1_ge]
       have hry_ge : (127 / 1024 : ℝ) ≤ Real.sqrt (x 0 ^ 2 + (y1 - 3 / 2) ^ 2) := by
-        have : (127 / 1024 : ℝ) ^ 2 ≤ x 0 ^ 2 + (y1 - 3 / 2) ^ 2 := by nlinarith [hx_rad]
-        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 127 / 1024)]; exact Real.sqrt_le_sqrt this
+        have hsq : (127 / 1024 : ℝ) ^ 2 ≤ x 0 ^ 2 + (y1 - 3 / 2) ^ 2 := by
+          linarith only [hx_rad, hysq_ge]
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 127 / 1024)]
+        exact Real.sqrt_le_sqrt hsq
       have hry_le : Real.sqrt (x 0 ^ 2 + (y1 - 3 / 2) ^ 2) < 5 / 4 := by
-        have hsq : x 0 ^ 2 + (y1 - 3 / 2) ^ 2 < (5 / 4 : ℝ) ^ 2 := by
-          have : x 0 ^ 2 ≤ (127 / 1024 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg (x 0)]
-          nlinarith
-        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 5 / 4)]; exact Real.sqrt_lt_sqrt (by positivity) hsq
-      refine mem_whitneyModelOuterThickOpen_of_polar (by simp; linarith) (by simp; nlinarith) ?_ ?_
-      · intro φ' _ _; simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one]
-        unfold whitneyCollarRad; have hro := whitneyROut_bounds φ'; nlinarith
-      · intro φ' _ _; simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one]
-        unfold whitneyCollarRad; have hro := whitneyROut_bounds φ'; nlinarith
-    · dsimp only [τ_hom]; rw [if_neg hgt]; exact hc_mem p.2
+        have hx_sq : x 0 ^ 2 ≤ (127 / 1024 : ℝ) ^ 2 := by
+          rw [← sq_abs (x 0)]
+          exact (sq_le_sq₀ (abs_nonneg _) (by norm_num)).mpr hx0_le
+        have hy_sq : (y1 - 3 / 2) ^ 2 ≤ (1 : ℝ) ^ 2 :=
+          (sq_le_sq₀ (sub_nonneg.mpr (hgt.le.trans hy1_ge)) zero_le_one).mpr
+            (by linarith only [hy1_le])
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 5 / 4)]
+        exact Real.sqrt_lt_sqrt (by positivity) (by linarith only [hx_sq, hy_sq])
+      change (WithLp.toLp 2 ![x 0, y1, 0, y3] : Euc4) ∈ whitneyModelOuterThickOpen
+      refine mem_whitneyModelOuterThickOpen_of_polar
+        (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 127 / 1024) hry_ge) ?_ ?_ ?_
+      · change (0 : ℝ) ^ 2 + y3 ^ 2 < (1 + 1 / 64) ^ 2
+        linarith only [hy3_sq]
+      · intro dir _ _
+        change whitneyCollarRad dir (-(1 + 1 / 64)) < Real.sqrt (x 0 ^ 2 + (y1 - 3 / 2) ^ 2)
+        unfold whitneyCollarRad
+        linarith only [hry_ge, (whitneyROut_bounds dir).1]
+      · intro dir _ _
+        change Real.sqrt (x 0 ^ 2 + (y1 - 3 / 2) ^ 2) < whitneyCollarRad dir (1 + 1 / 64)
+        unfold whitneyCollarRad
+        linarith only [hry_le, (whitneyROut_bounds dir).1]
+    · dsimp only [τ_hom]; rw [ite_eq_right hgt]; exact hc_mem p.2
   have hτhom_c : Continuous τ_hom := by
     rw [continuous_iff_continuousAt]
     intro p
@@ -2752,21 +2616,32 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     by_cases hgt : 3 / 2 < (c p.2) 1
     · refine htop_c.continuousAt.congr ?_
       filter_upwards [(isOpen_lt continuous_const ((PiLp.continuous_apply 2 _ 1).comp (hc_c.comp continuous_snd))).mem_nhds hgt] with q hq
-      dsimp only [τ_hom, τ_top]; rw [if_pos hq]
+      change 3 / 2 < (c q.2) 1 at hq
+      dsimp only [τ_hom, τ_top]
+      rw [ite_eq_left hq]
     · by_cases hlt : (c p.2) 1 < 3 / 2
       · refine (hc_c.comp continuous_snd).continuousAt.congr ?_
         filter_upwards [(isOpen_lt ((PiLp.continuous_apply 2 _ 1).comp (hc_c.comp continuous_snd)) continuous_const).mem_nhds hlt] with q hq
-        dsimp only [τ_hom]; rw [if_neg (not_lt.mpr hq.le)]
+        change (c q.2) 1 < 3 / 2 at hq
+        dsimp only [τ_hom]
+        rw [ite_eq_right (not_lt.mpr hq.le)]
+        rfl
       · have h32 : (c p.2) 1 = 3 / 2 := le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
         have hx0_gt : 1 / 32 < |(c p.2) 0| := by
           by_contra hle; exact (whitneyModelOuterThickOpen_strip_bounds (hc_mem p.2)).2.2.1 (not_lt.mp hle) h32
         refine (hc_c.comp continuous_snd).continuousAt.congr ?_
         filter_upwards [(isOpen_lt continuous_const (((PiLp.continuous_apply 2 _ 0).comp (hc_c.comp continuous_snd)).abs)).mem_nhds hx0_gt] with q hq
+        change 1 / 32 < |(c q.2) 0| at hq
         dsimp only [τ_hom]; split_ifs with hq1
         · have htb := twistBump_eq_zero_of_abs_ge hq.le
           have hc1 := cos_twistAngle_of_abs_ge (by linarith : (1 / 64 : ℝ) ≤ |(c q.2) 0|)
           have hs0 := sin_twistAngle_of_abs_ge (by linarith : (1 / 64 : ℝ) ≤ |(c q.2) 0|)
-          ext i; fin_cases i <;> simp [htb, hc1, hs0, c, whitneyInnerCoreEuc4]
+          change c q.2 = τ_top q
+          have hzero2 : (c q.2) 2 = 0 := rfl
+          have hzero3 : (c q.2) 3 = 0 := rfl
+          unfold τ_top
+          simp only [htb, hc1, hs0, mul_zero, sub_zero, mul_one, sub_add_cancel, zero_mul]
+          ext i; fin_cases i <;> simp [hzero2, hzero3]
         · rfl
   have hτhom_0 : ∀ t : ℝ, τ_hom (0, t) = c t := fun t => by
     dsimp only [τ_hom]; split_ifs <;> (ext i; fin_cases i <;> simp [c, whitneyInnerCoreEuc4])
@@ -2788,13 +2663,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       (∀ i : Fin 5, M_τ t i 3 = if i = 3 then 1 / 16 else 0) ∧
       (∀ i : Fin 5, M_τ t i 4 = if i = 1 then -(1 / 16) * Real.sin (φ_ang t) else if i = 4 then (1 / 16) * Real.cos (φ_ang t) else 0) := by
     intro t
-    have hfd_col : ∀ (j : Fin 4) (v : Euc4),
-        HasDerivAt (fun h : ℝ => whitneyCollarTwist (c t + h • EuclideanSpace.single j 1)) v 0 →
-        fderiv ℝ whitneyCollarTwist (c t) (EuclideanSpace.single j 1) = v := fun j v hv => by
-      have hdiff := (htw_sm.contDiffAt (isOpen_whitneyModelOuterThickOpen.mem_nhds (hc_mem t))).differentiableAt (by simp)
-      have hline : HasDerivAt (fun h : ℝ => c t + h • EuclideanSpace.single j 1) (EuclideanSpace.single j 1) 0 := by
-        simpa using (hasDerivAt_const (0 : ℝ) (c t)).add ((hasDerivAt_id (0 : ℝ)).smul_const (EuclideanSpace.single j 1))
-      exact (hdiff.hasFDerivAt.comp_hasDerivAt 0 hline).unique hv
+    let L := fderiv ℝ whitneyCollarTwist (c t)
     -- Evaluate `fderiv` on `e₁, e₂, e₃` and coordinate `0, 2` of `e₀` by cases on `3/2 < (c t) 1`!
     have hfd_eq_lin : ¬ 3 / 2 < (c t) 1 → ∀ j : Fin 4,
         fderiv ℝ whitneyCollarTwist (c t) (EuclideanSpace.single j 1) = whitneyCollarScaleLin (EuclideanSpace.single j 1) := by
@@ -2802,7 +2671,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       have hev : whitneyCollarTwist =ᶠ[𝓝 (c t)] whitneyCollarScaleLin := by
         by_cases hlt : (c t) 1 < 3 / 2
         · filter_upwards [(isOpen_lt (PiLp.continuous_apply 2 _ 1) continuous_const).mem_nhds hlt] with y hy
-          unfold whitneyCollarTwist; rw [if_neg (not_lt.mpr hy.le)]
+          unfold whitneyCollarTwist; rw [ite_eq_right (not_lt.mpr hy.le)]
         · have h32 : (c t) 1 = 3 / 2 := le_antisymm (not_lt.mp hng) (not_lt.mp hlt)
           have hx0_gt : 1 / 32 < |(c t) 0| := by
             by_contra hle; exact (whitneyModelOuterThickOpen_strip_bounds (hc_mem t)).2.2.1 (not_lt.mp hle) h32
@@ -2828,171 +2697,177 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       intro hgt
       have hev : whitneyCollarTwist =ᶠ[𝓝 (c t)] whitneyCollarTwistTop := by
         filter_upwards [(isOpen_lt continuous_const (PiLp.continuous_apply 2 _ 1)).mem_nhds hgt] with y hy
-        unfold whitneyCollarTwist; rw [if_pos hy]
+        unfold whitneyCollarTwist; rw [ite_eq_left hy]
       rw [hev.fderiv_eq]
       have hdiff := contDiff_whitneyCollarTwistTop.differentiable (by simp) (c t)
       have hdir_i : ∀ (j i : Fin 4) (val : ℝ),
           HasDerivAt (fun h : ℝ => whitneyCollarTwistTop (c t + h • EuclideanSpace.single j 1) i) val 0 →
           (fderiv ℝ whitneyCollarTwistTop (c t) (EuclideanSpace.single j 1)) i = val := fun j i val hv => by
         have hline : HasDerivAt (fun h : ℝ => c t + h • EuclideanSpace.single j 1) (EuclideanSpace.single j 1) 0 := by
-          simpa using (hasDerivAt_const (0 : ℝ) (c t)).add ((hasDerivAt_id (0 : ℝ)).smul_const (EuclideanSpace.single j 1))
-        exact (((EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp (c t) hdiff.hasFDerivAt).comp_hasDerivAt 0 hline).unique hv
+          simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (EuclideanSpace.single j 1)).const_add (c t)
+        have houter := (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp (c t) hdiff.hasFDerivAt
+        have hpoint : c t + (0 : ℝ) • EuclideanSpace.single j 1 = c t := by simp
+        have hd : HasFDerivAt ((EuclideanSpace.proj (𝕜 := ℝ) i) ∘ whitneyCollarTwistTop)
+            ((EuclideanSpace.proj (𝕜 := ℝ) i).comp (fderiv ℝ whitneyCollarTwistTop (c t)))
+            (c t + (0 : ℝ) • EuclideanSpace.single j 1) := by simpa only [hpoint] using houter
+        have hcomp := HasFDerivAt.comp_hasDerivAt (0 : ℝ) hd hline
+        exact hcomp.unique hv
       have hlin_d : ∀ (a b : ℝ), HasDerivAt (fun h : ℝ => a + h * b) b 0 := fun a b => by
-        simpa using (hasDerivAt_const (0 : ℝ) a).add ((hasDerivAt_id (0 : ℝ)).mul_const b)
+        simpa using ((hasDerivAt_id (0 : ℝ)).mul_const b).const_add a
       refine ⟨?_, ?_, ?_, ?_, ?_⟩
       · exact hdir_i 0 0 1 ((hlin_d ((c t) 0) 1).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-          simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+          simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
       · exact hdir_i 0 2 0 ((hasDerivAt_const (0 : ℝ) ((c t) 2 / 16)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-          simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+          simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
       · ext i; fin_cases i
         · exact hdir_i 1 0 0 ((hasDerivAt_const (0 : ℝ) ((c t) 0)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 1 1 _ ((hlin_d (whitneyCollarTwistTop (c t) 1) _).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]; ring))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]; ring))
         · exact hdir_i 1 2 0 ((hasDerivAt_const (0 : ℝ) ((c t) 2 / 16)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 1 3 _ ((hlin_d (whitneyCollarTwistTop (c t) 3) _).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]; ring))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]; ring))
       · ext i; fin_cases i
         · exact hdir_i 2 0 0 ((hasDerivAt_const (0 : ℝ) ((c t) 0)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 2 1 0 ((hasDerivAt_const (0 : ℝ) (whitneyCollarTwistTop (c t) 1)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 2 2 (1 / 16) ((hlin_d ((c t) 2 / 16) (1 / 16)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]; ring))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]; ring))
         · exact hdir_i 2 3 0 ((hasDerivAt_const (0 : ℝ) (whitneyCollarTwistTop (c t) 3)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
       · ext i; fin_cases i
         · exact hdir_i 3 0 0 ((hasDerivAt_const (0 : ℝ) ((c t) 0)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 3 1 _ ((hlin_d (whitneyCollarTwistTop (c t) 1) _).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]; ring))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]; ring))
         · exact hdir_i 3 2 0 ((hasDerivAt_const (0 : ℝ) ((c t) 2 / 16)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]))
         · exact hdir_i 3 3 _ ((hlin_d (whitneyCollarTwistTop (c t) 3) _).congr_of_eventuallyEq (Filter.Eventually.of_forall fun h => by
-            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]; ring))
+            simp [whitneyCollarTwistTop, EuclideanSpace.single, PiLp.toLp_apply]; ring))
     -- Helper: `block41CLM L (e_j)` for `j < 4` vs `j = 4`!
-    have h41_e : ∀ (L : Euc4 →L[ℝ] Euc4) (j : Fin 4),
+    have h41_e : ∀ j : Fin 4,
         (WithLp.toLp 2 ![(EuclideanSpace.single j.castSucc (1 : ℝ) : Euc 5) 0,
           (EuclideanSpace.single j.castSucc (1 : ℝ) : Euc 5) 1,
           (EuclideanSpace.single j.castSucc (1 : ℝ) : Euc 5) 2,
-          (EuclideanSpace.single j.castSucc (1 : ℝ) : Euc 5) 3] : Euc4) = EuclideanSpace.single j 1 := fun L j => by
-      ext k; fin_cases j <;> fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-    have h41_4 : ∀ (L : Euc4 →L[ℝ] Euc4),
+          (EuclideanSpace.single j.castSucc (1 : ℝ) : Euc 5) 3] : Euc4) = EuclideanSpace.single j 1 := fun j => by
+      ext k; fin_cases j <;> fin_cases k <;> simp [EuclideanSpace.single]
+    have h41_4 :
         (WithLp.toLp 2 ![(EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 0,
           (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 1,
           (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 2,
-          (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 3] : Euc4) = 0 := fun L => by
-      ext k; fin_cases k <;> simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+          (EuclideanSpace.single (4 : Fin 5) (1 : ℝ)) 3] : Euc4) = 0 := by
+      ext k; fin_cases k <;> simp [EuclideanSpace.single]
     by_cases hgt : 3 / 2 < (c t) 1
     · obtain ⟨h00, h02, he1, he2, he3⟩ := hfd_top hgt
-      have hφt : φ_ang t = twistAngle ((c t) 0) := if_pos hgt
-      have hst : s_sc t = twistScale ((c t) 0) := if_pos hgt
+      have hφt : φ_ang t = twistAngle ((c t) 0) := ite_eq_left hgt
+      have hst : s_sc t = twistScale ((c t) 0) := ite_eq_left hgt
       refine ⟨?_, ?_, ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_⟩
-      · change (block41CLM _ (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 1
+      · change (block41CLM L (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 1
         rw [block41CLM_apply_lt4, h41_e, h00]
-      · change (block41CLM _ (EuclideanSpace.single 0 1)) 4 = 0
-        rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (block41CLM _ (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+      · change (block41CLM L (EuclideanSpace.single 0 1)) 4 = 0
+        rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+      · change (block41CLM L (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
         rw [block41CLM_apply_lt4, h41_e, h02]
       · rw [hφt, hst]; fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he1]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = _
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = _
           rw [block41CLM_apply_lt4, h41_e, he1]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 1 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 1 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he1]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = _
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = _
           rw [block41CLM_apply_lt4, h41_e, he1]; rfl
       · fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (0 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (0 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (1 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (1 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) 4 = 1
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (2 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) 4 = 1
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (2 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (3 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (3 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
       · fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he2]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he2]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 2 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 1 / 16
+        · change (block41CLM L (EuclideanSpace.single 2 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 1 / 16
           rw [block41CLM_apply_lt4, h41_e, he2]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he2]; rfl
       · rw [hφt]; fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he3]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = _
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = _
           rw [block41CLM_apply_lt4, h41_e, he3]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 3 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 3 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_e, he3]; rfl
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = _
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = _
           rw [block41CLM_apply_lt4, h41_e, he3]; rfl
-    · have hφt : φ_ang t = 0 := if_neg hgt
-      have hst : s_sc t = 1 := if_neg hgt
+    · have hφt : φ_ang t = 0 := ite_eq_right hgt
+      have hst : s_sc t = 1 := ite_eq_right hgt
       have hl := hfd_eq_lin hgt
       refine ⟨?_, ?_, ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_⟩
-      · change (block41CLM _ (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 1
-        rw [block41CLM_apply_lt4, h41_e, hl 0]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (block41CLM _ (EuclideanSpace.single 0 1)) 4 = 0
-        rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-      · change (block41CLM _ (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
-        rw [block41CLM_apply_lt4, h41_e, hl 0]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+      · change (block41CLM L (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 1
+        rw [block41CLM_apply_lt4, h41_e, hl 0]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+      · change (block41CLM L (EuclideanSpace.single 0 1)) 4 = 0
+        rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+      · change (block41CLM L (EuclideanSpace.single (0 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+        rw [block41CLM_apply_lt4, h41_e, hl 0]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
       · rw [hφt, hst, Real.cos_zero, Real.sin_zero, mul_one, mul_zero]; fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 1
-          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single 1 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 1
+          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single 1 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (1 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 1]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
       · fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (0 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (0 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (1 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (1 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) 4 = 1
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (2 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) 4 = 1
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (2 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
-        · change (block41CLM _ (EuclideanSpace.single 4 1)) (3 : Fin 4).castSucc = 0
+        · change (block41CLM L (EuclideanSpace.single 4 1)) (3 : Fin 4).castSucc = 0
           rw [block41CLM_apply_lt4, h41_4, map_zero]; rfl
       · fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single 2 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 1 / 16
-          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single 2 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 1 / 16
+          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (2 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 2]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
       · rw [hφt, Real.cos_zero, Real.sin_zero, mul_one, mul_zero]; fin_cases i
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single 3 1)) 4 = 0
-          rw [block41CLM_apply_4]; simp [EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
-          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
-        · change (block41CLM _ (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 1 / 16
-          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply]
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (0 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (1 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single 3 1)) 4 = 0
+          rw [block41CLM_apply_4]; simp [EuclideanSpace.single]
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (2 : Fin 4).castSucc = 0
+          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
+        · change (block41CLM L (EuclideanSpace.single (3 : Fin 4).castSucc 1)) (3 : Fin 4).castSucc = 1 / 16
+          rw [block41CLM_apply_lt4, h41_e, hl 3]; simp [whitneyCollarScaleLin, EuclideanSpace.single, PiLp.toLp_apply]
   -- Helper: determinant of ANY matrix of the block form of `M_τ(t)` with parameters `(α, γ, a, b, d, θ)`!
   have hdet_blk : ∀ (α γ a b d θ : ℝ),
       (Matrix.of ![
@@ -3005,17 +2880,15 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     rw [Matrix.det_succ_row_zero, Fin.sum_univ_five]
     simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-      Fin.val_zero, pow_zero, one_mul, zero_mul, add_zero]
+      Fin.val_zero, pow_zero, one_mul]
     rw [Matrix.det_succ_column_zero, Fin.sum_univ_four]
     simp only [Matrix.submatrix_apply, Matrix.of_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-      Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons, Fin.val_zero, Fin.val_one,
-      pow_zero, pow_one, one_mul, zero_mul, add_zero, zero_add]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.head_cons, Matrix.tail_cons, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul]
     have hcs := Real.cos_sq_add_sin_sq θ
-    simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-      Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons, Fin.succAbove, Fin.lt_iff_val_lt_val]
-    norm_num; nlinarith
+    simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Matrix.of_apply, Fin.succAbove, Fin.lt_def]
+    norm_num
+    linear_combination a * b * d * hcs
   have hM_form : ∀ t : ℝ, M_τ t = Matrix.of ![
       ![(1 : ℝ), 0, 0, 0, 0],
       ![M_τ t 1 0, s_sc t * Real.cos (φ_ang t), 0, 0, -(1 / 16) * Real.sin (φ_ang t)],
@@ -3050,7 +2923,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     dsimp only [SmoothStableFrame5D.pullbackCLM]
     change (F.frame e he (φ (whitneyCollarTwist (c t)))).comp
       (block41CLM (fderiv ℝ ((e ∘ φ) ∘ whitneyCollarTwist) (c t))) = _
-    rw [hch.symm, block41CLM_comp, ContinuousLinearMap.comp_assoc]
+    rw [hch, block41CLM_comp, ContinuousLinearMap.comp_assoc]
   have hraw_mul : ∀ t : ℝ, rawCollarMat5 F (φ ∘ whitneyCollarTwist) (c t) =
       rawCollarMat5 F φ (whitneyCollarTwist (c t)) * M_τ t := by
     intro t
@@ -3066,12 +2939,12 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     rw [hcol]
     set v := block41CLM (fderiv ℝ whitneyCollarTwist (c t)) (EuclideanSpace.single (πIdx j) 1)
     have hv_dec : v = ∑ k : Fin 5, v (πIdx k) • EuclideanSpace.single (πIdx k) 1 := by
-      ext l; simp only [PiLp.sum_apply, PiLp.smul_apply, smul_eq_mul, Fin.sum_univ_five, πIdx,
-        EuclideanSpace.single, PiLp.toLp_apply, Pi.single_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      ext l; simp only [Fin.sum_univ_five, πIdx, EuclideanSpace.single,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
       fin_cases l <;> simp
     conv_lhs => rw [hv_dec, map_sum]
-    simp only [PiLp.sum_apply, map_smul, PiLp.smul_apply, smul_eq_mul]
+    simp only [sum_euc5_apply, map_smul, PiLp.smul_apply, smul_eq_mul]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hraw_k : rawCollarMat5 F φ (whitneyCollarTwist (c t)) i k =
         (F.pullbackCLM φ (whitneyCollarTwist (c t)) (EuclideanSpace.single (πIdx k) 1)) i := by
@@ -3090,8 +2963,8 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     have hM0_pos : 0 < (M_τ 0).det := hM_det_pos 0
     unfold collarOrientSign; rw [← hc0, hdet0]
     by_cases h : 0 < (rawCollarMat5 F φ (c 0)).det
-    · rw [if_pos (mul_pos h hM0_pos), if_pos h]
-    · rw [if_neg (fun hm => h (pos_of_mul_pos_left hm hM0_pos.le)), if_neg h]
+    · rw [ite_eq_left (mul_pos h hM0_pos), ite_eq_left h]
+    · rw [ite_eq_right (fun hm => h (pos_of_mul_pos_left hm hM0_pos.le)), ite_eq_right h]
   have hpos_mul : ∀ t : ℝ, posCollarMat5 F (φ ∘ whitneyCollarTwist) (c t) =
       posCollarMat5 F φ (whitneyCollarTwist (c t)) * M_τ t := fun t => by
     have hcomm : Matrix.diagonal ![1, 1, collarOrientSign F φ, 1, 1] * M_τ t =
@@ -3104,9 +2977,9 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
   -- Step 4: Apply `spinSignSO5Loop_gs5_mul` + homotopy `τ_hom`!
   have hM_c : Continuous M_τ := by
     have hfd_c : Continuous (fun t => fderiv ℝ whitneyCollarTwist (c t)) :=
-      ((htw_sm.fderiv_of_isOpen isOpen_whitneyModelOuterThickOpen (by simp)).continuousOn).comp_continuous hc_c hc_mem
+      (htw_sm.continuousOn_fderiv_of_isOpen isOpen_whitneyModelOuterThickOpen (by simp)).comp_continuous hc_c hc_mem
     have h41_c : Continuous (fun t => block41CLM (fderiv ℝ whitneyCollarTwist (c t))) :=
-      (contDiffOn_block41CLM (s := Set.univ) (f := id) contDiffOn_id).continuousOn.comp_continuous hfd_c (fun _ => trivial)
+      (contDiffOn_block41CLM (s := Set.univ) (L := id) contDiffOn_id).continuousOn.comp_continuous hfd_c (fun _ => trivial)
     refine continuous_pi fun i => continuous_pi fun j => ?_
     exact (PiLp.continuous_apply 2 _ (πIdx i)).comp (h41_c.clm_apply continuous_const)
   have hc_per : c 1 = c 0 := by
@@ -3126,14 +2999,15 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       rw [hτhom_0 p.2]; exact posCollarMat5_det_pos_on_circle F hφ_sm hφ_bij p.2
     by_contra hle
     have hneg : (posCollarMat5 F φ (τ_hom (p.1, p.2))).det < 0 := lt_of_le_of_ne (le_of_not_gt hle) (hdet_ne p)
-    have hc1 : Continuous (fun s => (posCollarMat5 F φ (τ_hom (s, p.2))).det) :=
-      hdet_c.comp (continuous_id.prodMk continuous_const)
+    have hpair : Continuous (fun s : ℝ => (s, p.2)) := continuous_id.prodMk continuous_const
+    have hc1 : Continuous (fun s : ℝ => (posCollarMat5 F φ (τ_hom (s, p.2))).det) :=
+      hdet_c.comp hpair
     rcases le_total 0 p.1 with h0p | hp0
     · obtain ⟨s, _, hs0⟩ := intermediate_value_Icc' h0p hc1.continuousOn
-        (show (0 : ℝ) ∈ Set.Icc ((posCollarMat5 F φ (τ_hom (p.1, p.2))).det) ((posCollarMat5 F φ (τ_hom (0, p.2))).det) by constructor <;> linarith)
+        (show (0 : ℝ) ∈ Set.Icc ((posCollarMat5 F φ (τ_hom (p.1, p.2))).det) ((posCollarMat5 F φ (τ_hom (0, p.2))).det) from ⟨hneg.le, h0.le⟩)
       exact hdet_ne (s, p.2) hs0
     · obtain ⟨s, _, hs0⟩ := intermediate_value_Icc hp0 hc1.continuousOn
-        (show (0 : ℝ) ∈ Set.Icc ((posCollarMat5 F φ (τ_hom (p.1, p.2))).det) ((posCollarMat5 F φ (τ_hom (0, p.2))).det) by constructor <;> linarith)
+        (show (0 : ℝ) ∈ Set.Icc ((posCollarMat5 F φ (τ_hom (p.1, p.2))).det) ((posCollarMat5 F φ (τ_hom (0, p.2))).det) from ⟨hneg.le, h0.le⟩)
       exact hdet_ne (s, p.2) hs0
   have hhom_inv : spinSignSO5Loop (fun t => gs5 (posCollarMat5 F φ (whitneyCollarTwist (c t)))) =
       spinSignSO5Loop (collarFrameSO5 F φ) := by
@@ -3190,17 +3064,23 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
     have hdetp : ∀ t : ℝ, 0 < (posCollarMat5 F (φ ∘ whitneyCollarTwist) (c t)).det := fun t => by
       rw [hpos_mul t, Matrix.det_mul, ← hτhom_1 t]; exact mul_pos (hpos_det_hom (1, t)) (hM_det_pos t)
     exact hcl_loop (continuousOn_gs5.comp_continuous hpc fun t => (hdetp t).ne')
-      (fun t _ => isSO5_gs5 (hdetp t)) (by dsimp only [collarFrameSO5]; rw [hc_per])
+      (fun t _ => isSO5_gs5 (hdetp t))
+      (congrArg (fun x => gs5 (posCollarMat5 F (φ ∘ whitneyCollarTwist) x)) hc_per)
   have hcl_A : spinSignSO5Loop (fun t => gs5 (posCollarMat5 F φ (whitneyCollarTwist (c (cl t))))) =
       spinSignSO5Loop (fun t => gs5 (posCollarMat5 F φ (whitneyCollarTwist (c t)))) := by
     have hpc : Continuous (fun t => posCollarMat5 F φ (whitneyCollarTwist (c t))) :=
       (posCollarMat5_continuousOn F isOpen_whitneyModelOuterThickOpen hφ_sm).comp_continuous
         (htw_sm.continuousOn.comp_continuous hc_c hc_mem) fun t => (whitneyCollarTwist_mapsTo_thickOpen (hc_mem t)).1
-    exact hcl_loop (continuousOn_gs5.comp_continuous hpc fun t => by rw [← hτhom_1 t]; exact (hpos_det_hom (1, t)).ne')
-      (fun t _ => isSO5_gs5 (by rw [← hτhom_1 t]; exact hpos_det_hom (1, t))) (by rw [hc_per])
+    have hpos : ∀ t, 0 < (posCollarMat5 F φ (whitneyCollarTwist (c t))).det := fun t => by
+      rw [← hτhom_1 t]; exact hpos_det_hom (1, t)
+    exact hcl_loop (continuousOn_gs5.comp_continuous hpc fun t => (hpos t).ne')
+      (fun t _ => isSO5_gs5 (hpos t))
+      (congrArg (fun x => gs5 (posCollarMat5 F φ (whitneyCollarTwist x))) hc_per)
   have hcl_M : spinSignSO5Loop (fun t => gs5 (M_τ (cl t))) = spinSignSO5Loop (fun t => gs5 (M_τ t)) :=
     hcl_loop (continuousOn_gs5.comp_continuous hM_c fun t => (hM_det_pos t).ne')
-      (fun t _ => isSO5_gs5 (hM_det_pos t)) (by dsimp only [M_τ]; rw [hc_per])
+      (fun t _ => isSO5_gs5 (hM_det_pos t)) (by
+        change gs5 (M_τ 1) = gs5 (M_τ 0)
+        dsimp only [M_τ]; rw [hc_per])
   rw [h1_eq, hcl_lhs, hcl_A, hcl_M, hhom_inv] at hmul
   -- Step 5: Compute `spinSignSO5Loop (fun t => gs5 (M_τ t)) = false`!
   have hM_false : spinSignSO5Loop (fun t => gs5 (M_τ t)) = false := by
@@ -3209,30 +3089,36 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       if τ ≤ 0 then 2 * Real.pi
       else if τ ≤ Real.pi then twistAngle ((127 / 1024 : ℝ) * Real.cos τ)
       else 0
+    have hpi3 : (3 : ℝ) < Real.pi := by
+      have h := Real.sin_lt (div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 6))
+      rw [Real.sin_pi_div_six] at h
+      linarith only [h]
     have hψ_cd : ContDiff ℝ ∞ ψ_rot := by
       rw [contDiff_iff_contDiffAt]
       intro τ
       by_cases hlt0 : τ < 1 / 4
       · have hev : ψ_rot =ᶠ[𝓝 τ] fun _ => 2 * Real.pi := by
           filter_upwards [(isOpen_lt continuous_id continuous_const).mem_nhds hlt0] with x hx
+          change x < 1 / 4 at hx
           dsimp only [ψ_rot]; split_ifs with h1 h2
           · rfl
           · have hcos_ge : 1 / 2 ≤ Real.cos x := by
               have h1' : 0 ≤ x := by linarith
-              have h2' : x ≤ Real.pi / 3 := by linarith [Real.pi_gt_three]
-              have := Real.cos_le_cos_of_nonneg_of_le_pi h1' (by linarith [Real.pi_gt_three]) h2'
+              have h2' : x ≤ Real.pi / 3 := by linarith only [hx, hpi3]
+              have := Real.cos_le_cos_of_nonneg_of_le_pi h1' (by linarith only [hpi3]) h2'
               rw [Real.cos_pi_div_three] at this; exact this
             exact twistAngle_eq_two_pi_of_ge (by linarith)
-          · linarith [Real.pi_gt_three]
+          · exact False.elim (h2 (by linarith only [hx, hpi3]))
         exact contDiffAt_const.congr_of_eventuallyEq hev
       · by_cases hgtpi : Real.pi - 1 / 4 < τ
         · have hev : ψ_rot =ᶠ[𝓝 τ] fun _ => 0 := by
             filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds hgtpi] with x hx
+            change Real.pi - 1 / 4 < x at hx
             dsimp only [ψ_rot]; split_ifs with h1 h2
-            · linarith [Real.pi_gt_three]
+            · linarith only [hx, h1, hpi3]
             · have hcos_le : Real.cos x ≤ -(1 / 2) := by
-                have h1' : 2 * Real.pi / 3 ≤ x := by linarith [Real.pi_gt_three, Real.pi_lt_four]
-                have := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith [Real.pi_gt_three]) h2 h1'
+                have h1' : 2 * Real.pi / 3 ≤ x := by linarith only [hx, hpi3]
+                have := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith only [hpi3]) h2 h1'
                 have h23 : Real.cos (2 * Real.pi / 3) = -(1 / 2) := by
                   rw [show (2 * Real.pi / 3 : ℝ) = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three]
                 linarith
@@ -3244,7 +3130,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
           have hev : ψ_rot =ᶠ[𝓝 τ] fun x => twistAngle ((127 / 1024 : ℝ) * Real.cos x) := by
             filter_upwards [((isOpen_lt continuous_const continuous_id).inter
               (isOpen_lt continuous_id continuous_const)).mem_nhds ⟨h0lt, hltpi⟩] with x ⟨hx0, hxpi⟩
-            dsimp only [ψ_rot]; rw [if_neg (not_le.mpr hx0), if_pos hxpi.le]
+            dsimp only [ψ_rot]; rw [ite_eq_right (not_le.mpr hx0), ite_eq_left hxpi.le]
           exact (contDiff_twistAngle.comp (contDiff_const.mul Real.contDiff_cos)).contDiffAt.congr_of_eventuallyEq hev
     -- Check `cos (ψ_rot (2π t)) = cos (φ_ang t)` and `sin (ψ_rot (2π t)) = sin (φ_ang t)` for all `t ∈ [0, 1]`!
     have hcs_match : ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -3262,23 +3148,27 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
         · have hsin_pos : 0 < Real.sin (2 * Real.pi * t) := Real.sin_pos_of_pos_of_lt_pi ht_pos hhalf
           have hgt : 3 / 2 < (c t) 1 := by rw [hx1]; linarith
           have hφ : φ_ang t = twistAngle ((127 / 1024 : ℝ) * Real.cos (2 * Real.pi * t)) := by
-            dsimp only [φ_ang]; rw [if_pos hgt, hx0]
+            dsimp only [φ_ang]; rw [ite_eq_left hgt, hx0]
           have hψ : ψ_rot (2 * Real.pi * t) = twistAngle ((127 / 1024 : ℝ) * Real.cos (2 * Real.pi * t)) := by
-            dsimp only [ψ_rot]; rw [if_neg (not_le.mpr ht_pos), if_pos hhalf.le]
+            dsimp only [ψ_rot]; rw [ite_eq_right (not_le.mpr ht_pos), ite_eq_left hhalf.le]
           rw [hφ, hψ]; exact ⟨rfl, rfl⟩
         · push Not at hhalf
-          have hsin_np : Real.sin (2 * Real.pi * t) ≤ 0 :=
-            Real.sin_nonpos_of_nonneg_of_le_pi (by linarith) (by nlinarith [Real.pi_pos]) |> fun h => by
-              simpa [Real.sin_sub_pi] using h
+          have hsin_np : Real.sin (2 * Real.pi * t) ≤ 0 := by
+            have h := Real.sin_nonneg_of_nonneg_of_le_pi
+              (show 0 ≤ 2 * Real.pi * t - Real.pi by linarith only [hhalf])
+              (show 2 * Real.pi * t - Real.pi ≤ Real.pi by
+                nlinarith only [mul_nonneg Real.pi_pos.le (sub_nonneg.mpr ht1)])
+            rw [Real.sin_sub_pi] at h
+            linarith only [h]
           have hng : ¬ 3 / 2 < (c t) 1 := by rw [hx1]; linarith
-          have hφ : φ_ang t = 0 := if_neg hng
+          have hφ : φ_ang t = 0 := ite_eq_right hng
           rw [hφ, Real.cos_zero, Real.sin_zero]
           by_cases hpi : 2 * Real.pi * t = Real.pi
-          · rw [hpi]; dsimp only [ψ_rot]; rw [if_neg (not_le.mpr Real.pi_pos), if_pos le_rfl, Real.cos_pi]
+          · rw [hpi]; dsimp only [ψ_rot]; rw [ite_eq_right (not_le.mpr Real.pi_pos), ite_eq_left le_rfl, Real.cos_pi]
             have h0' := twistAngle_eq_zero_of_le (show (127 / 1024 : ℝ) * (-1) ≤ -1 / 64 by norm_num)
             rw [h0']; simp
           · have hgtpi : Real.pi < 2 * Real.pi * t := lt_of_le_of_ne hhalf (Ne.symm hpi)
-            dsimp only [ψ_rot]; rw [if_neg (not_le.mpr ht_pos), if_neg (not_le.mpr hgtpi)]; simp
+            dsimp only [ψ_rot]; rw [ite_eq_right (not_le.mpr ht_pos), ite_eq_right (not_le.mpr hgtpi)]; simp
     -- Linear homotopy `H_M (λ, t) := gs5 (M_hom (λ, t))` from `rot14 (ψ_rot (2π t))` (at `λ = 0`) to `gs5 (M_τ t)` (at `λ = 1`)!
     let M_hom : ℝ × ℝ → Matrix (Fin 5) (Fin 5) ℝ := fun p =>
       let lam := max 0 (min 1 p.1)
@@ -3307,10 +3197,9 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
           funext p
           have hm := hcs_match (cl p.2) ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
           rw [hm.1, hm.2, hM_form (cl p.2)]
-          simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-            Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
-          have hcs := Real.cos_sq_add_sin_sq (φ_ang (cl p.2))
-          nlinarith
+          simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+            Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons]
+          linear_combination -(s_sc (cl p.2)) * Real.cos_sq_add_sin_sq (φ_ang (cl p.2))
         rw [hEq]
         exact (((continuous_apply_apply 1 1).comp (hM_c.comp hcl_c)).mul (Real.continuous_cos.comp hθ_c)).add
           (((continuous_apply_apply 4 1).comp (hM_c.comp hcl_c)).mul (Real.continuous_sin.comp hθ_c))
@@ -3320,8 +3209,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
         (continuous_const.sub hlam_c).add (hlam_c.mul continuous_const)
       refine continuous_pi fun i => continuous_pi fun j => ?_
       fin_cases i <;> fin_cases j <;>
-        (simp only [M_hom, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons];
+        (simp only [M_hom, Matrix.of_apply];
          first
          | exact continuous_const
          | exact hlam_c.mul ((continuous_apply_apply _ _).comp (hM_c.comp hcl_c))
@@ -3343,14 +3231,14 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       have hcl1 : cl 1 = 1 := by simp [cl]
       have hcl0 : cl 0 = 0 := by simp [cl]
       have hψ1 : ψ_rot (2 * Real.pi * 1) = 0 := by
-        dsimp only [ψ_rot]; rw [if_neg (by linarith [Real.pi_pos]), if_neg (by linarith [Real.pi_pos])]
+        dsimp only [ψ_rot]; rw [ite_eq_right (by linarith [Real.pi_pos]), ite_eq_right (by linarith [Real.pi_pos])]
       have hψ0 : ψ_rot (2 * Real.pi * 0) = 2 * Real.pi := by dsimp only [ψ_rot]; simp
       have hs1 : s_sc 1 = 1 := by
         have h1 : (c 1) 1 = 3 / 2 := by simp [c, whitneyInnerCoreEuc4, euc2Unit]
-        dsimp only [s_sc]; rw [if_neg (by linarith)]
+        dsimp only [s_sc]; rw [ite_eq_right (by linarith)]
       have hs0 : s_sc 0 = 1 := by
         have h0 : (c 0) 1 = 3 / 2 := by simp [c, whitneyInnerCoreEuc4, euc2Unit]
-        dsimp only [s_sc]; rw [if_neg (by linarith)]
+        dsimp only [s_sc]; rw [ite_eq_right (by linarith)]
       have hM10 : M_τ 1 = M_τ 0 := by dsimp only [M_τ]; rw [hc_per]
       dsimp only [M_hom]; rw [hcl1, hcl0, hψ1, hψ0, hs1, hs0, hM10]
       simp
@@ -3379,15 +3267,11 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       · rw [Matrix.det_succ_row_zero, Fin.sum_univ_five]
         simp only [Q13, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
           Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons,
-          Fin.val_zero, pow_zero, one_mul, zero_mul, add_zero]
+          Fin.val_zero, pow_zero, one_mul]
         rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
-        simp only [Matrix.submatrix_apply, Matrix.of_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-          Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons, Fin.val_zero, Fin.val_one,
-          pow_zero, pow_one, one_mul, zero_mul, add_zero, zero_add]
-        simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Matrix.of_apply,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-          Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons, Fin.succAbove, Fin.lt_iff_val_lt_val]
+        simp only [Matrix.submatrix_apply, Matrix.of_apply, Fin.succ_zero_eq_one,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_mul]
+        simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Matrix.of_apply, Fin.succAbove, Fin.lt_def]
         norm_num
     have hM0_conj : ∀ t : ℝ, M_hom (0, t) = Q13 * so5Rot34 (ψ_rot (2 * Real.pi * cl t)) * Q13ᵀ := fun t => by
       dsimp only [M_hom]; rw [show max (0 : ℝ) (min 1 0) = 0 by norm_num]
@@ -3405,15 +3289,17 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       refine continuous_pi fun i => continuous_pi fun j => ?_
       have hψt : Continuous (fun t => ψ_rot (2 * Real.pi * t)) := hψ_cd.continuous.comp (continuous_const.mul continuous_id)
       fin_cases i <;> fin_cases j <;>
-        (simp only [Rψ, so5Rot34, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons, Matrix.tail_cons];
-         first | exact continuous_const | exact Real.continuous_cos.comp hψt | exact Real.continuous_sin.comp hψt
-           | exact (Real.continuous_sin.comp hψt).neg)
+        (simp only [Rψ, so5Rot34, Matrix.of_apply];
+         first
+         | exact continuous_const
+         | exact Real.continuous_cos.comp hψt
+         | exact Real.continuous_sin.comp hψt
+         | exact (Real.continuous_sin.comp hψt).neg)
     have hRψ_so5 : ∀ t : ℝ, IsSO5 (Rψ t) := fun t => by
       dsimp only [Rψ]; rw [← sp2ToMat5_sp2Rot34]; exact isSO5_sp2ToMat5 (isSp2_sp2Rot34 _)
     have hRψ_loop : Rψ 1 = Rψ 0 := by
       have h1 : ψ_rot (2 * Real.pi * 1) = 0 := by
-        dsimp only [ψ_rot]; rw [if_neg (by linarith [Real.pi_pos]), if_neg (by linarith [Real.pi_pos])]
+        dsimp only [ψ_rot]; rw [ite_eq_right (by linarith [Real.pi_pos]), ite_eq_right (by linarith [Real.pi_pos])]
       have h0 : ψ_rot (2 * Real.pi * 0) = 2 * Real.pi := by dsimp only [ψ_rot]; simp
       dsimp only [Rψ]; rw [h1, h0]; ext i j; fin_cases i <;> fin_cases j <;> simp [so5Rot34]
     have hconj_eq : spinSignSO5Loop (fun t => Q13 * Rψ (cl t) * Q13ᵀ) = spinSignSO5Loop Rψ := by
@@ -3423,7 +3309,7 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
         refine continuous_pi fun i => continuous_pi fun j => ?_
         have hEq : (fun t => (Q13 * Rψ (cl t)) i j) = fun t => ∑ k : Fin 5, Q13 i k * Rψ (cl t) k j := by
           funext t; simp [Matrix.mul_apply]
-        rw [hEq]; exact continuous_finset_sum _ fun k _ => continuous_const.mul ((continuous_apply_apply k j).comp hRcl_c)
+        rw [hEq]; exact continuous_finsetSum _ fun k _ => continuous_const.mul ((continuous_apply_apply k j).comp hRcl_c)
       rw [spinSignSO5Loop_mul hQR_c (fun t _ => isSO5_mul hQ13_so5 (hRψ_so5 (cl t))) (by rw [hRcl_l])
             continuous_const (fun _ _ => isSO5_transpose hQ13_so5) rfl,
           spinSignSO5Loop_mul continuous_const (fun _ _ => hQ13_so5) rfl
@@ -3439,10 +3325,9 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
       simp [qψ, euc2Unit, Real.cos_sq_add_sin_sq]
     have hqψ_p : qψ (2 * Real.pi) = qψ 0 := by
       have h1 : ψ_rot (2 * Real.pi) = 0 := by
-        dsimp only [ψ_rot]; rw [if_neg (by linarith [Real.pi_pos]), if_neg (by linarith [Real.pi_pos])]
+        dsimp only [ψ_rot]; rw [ite_eq_right (by linarith [Real.pi_pos]), ite_eq_right (by linarith [Real.pi_pos])]
       have h0 : ψ_rot 0 = 2 * Real.pi := by dsimp only [ψ_rot]; simp
       dsimp only [qψ]; rw [h1, h0]; ext i; fin_cases i <;> simp [euc2Unit]
-    have hiff := spinSignSO5Loop_so5Rot34_of_unitLoop hqψ_cd hqψ_u hqψ_p
     have hRψ_eq : Rψ = fun t => Matrix.of ![
         ![(1 : ℝ), 0, 0, 0, 0],
         ![0, 1, 0, 0, 0],
@@ -3450,7 +3335,9 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
         ![0, 0, 0, qψ (2 * Real.pi * t) 0, -qψ (2 * Real.pi * t) 1],
         ![0, 0, 0, qψ (2 * Real.pi * t) 1, qψ (2 * Real.pi * t) 0]] := by
       funext t; ext i j; fin_cases i <;> fin_cases j <;> simp [Rψ, so5Rot34, qψ, euc2Unit]
-    rw [hRψ_eq, Bool.eq_false_iff, hiff]
+    have hiff : spinSignSO5Loop Rψ = true ↔ Even (windingInt qψ) := by
+      rw [hRψ_eq]
+      exact spinSignSO5Loop_so5Rot34_of_unitLoop hqψ_cd hqψ_u hqψ_p
     -- Prove `windingInt qψ = -1` via FTC on `angVel qψ τ = deriv ψ_rot τ`!
     have hwind_eq : windingInt qψ = -1 := by
       have hang : ∀ τ : ℝ, angVel qψ τ = deriv ψ_rot τ := fun τ => by
@@ -3459,33 +3346,33 @@ theorem spinSignSO5Loop_collarFrameSO5_twist
           simpa [qψ, euc2Unit] using hd_ψ.cos
         have hd_s : HasDerivAt (fun x => qψ x 1) (Real.cos (ψ_rot τ) * deriv ψ_rot τ) τ := by
           simpa [qψ, euc2Unit] using hd_ψ.sin
-        have hd_q : HasDerivAt qψ (WithLp.toLp 2 ![-Real.sin (ψ_rot τ) * deriv ψ_rot τ, Real.cos (ψ_rot τ) * deriv ψ_rot τ]) τ := by
-          have hpi : HasDerivAt (fun x => ![qψ x 0, qψ x 1]) ![-Real.sin (ψ_rot τ) * deriv ψ_rot τ, Real.cos (ψ_rot τ) * deriv ψ_rot τ] τ :=
-            hasDerivAt_pi.mpr fun i => match i with | 0 => hd_c | 1 => hd_s
-          simpa [qψ] using (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm.hasFDerivAt.comp_hasDerivAt τ hpi
         unfold angVel
-        rw [hd_q.deriv]
-        simp only [qψ, euc2Unit, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one]
-        have hcs := Real.cos_sq_add_sin_sq (ψ_rot τ)
-        nlinarith
+        rw [hd_c.deriv, hd_s.deriv]
+        change Real.cos (ψ_rot τ) * (Real.cos (ψ_rot τ) * deriv ψ_rot τ) -
+          Real.sin (ψ_rot τ) * (-Real.sin (ψ_rot τ) * deriv ψ_rot τ) = deriv ψ_rot τ
+        linear_combination deriv ψ_rot τ * Real.cos_sq_add_sin_sq (ψ_rot τ)
       have hcast := windingInt_cast_eq hqψ_cd hqψ_u hqψ_p
       have hint : ∫ τ in (0 : ℝ)..(2 * Real.pi), angVel qψ τ = -2 * Real.pi := by
         simp_rw [hang]
-        rw [intervalIntegral.integral_deriv_eq_sub (fun x _ => (hψ_cd.differentiable (by simp) x).hasDerivAt)
-          ((hψ_cd.deriv' (m := ∞)).continuous.intervalIntegrable 0 (2 * Real.pi))]
+        rw [intervalIntegral.integral_deriv_eq_sub (fun x _ => hψ_cd.differentiable (by simp) x)
+          ((hψ_cd.continuous_deriv (by simp)).intervalIntegrable 0 (2 * Real.pi))]
         have h1 : ψ_rot (2 * Real.pi) = 0 := by
-          dsimp only [ψ_rot]; rw [if_neg (by linarith [Real.pi_pos]), if_neg (by linarith [Real.pi_pos])]
+          dsimp only [ψ_rot]; rw [ite_eq_right (by linarith [Real.pi_pos]), ite_eq_right (by linarith [Real.pi_pos])]
         have h0 : ψ_rot 0 = 2 * Real.pi := by dsimp only [ψ_rot]; simp
         rw [h1, h0]; ring
       unfold windingReal at hcast
       rw [hint] at hcast
       have hreal : (windingInt qψ : ℝ) = (-1 : ℤ) := by
         have hpi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
-        rw [← hcast]; push_cast; field_simp [hpi]
+        rw [hcast]; push_cast; field_simp [hpi]
       exact_mod_cast hreal
-    rw [hwind_eq]; decide
+    apply Bool.eq_false_iff.mpr
+    intro htrue
+    have heven := hiff.mp htrue
+    rw [hwind_eq] at heven
+    exact (by decide : ¬ Even (-1 : ℤ)) heven
   rw [hM_false] at hmul
-  cases spinSignSO5Loop (collarFrameSO5 F φ) <;> simpa using hmul
+  cases hs : spinSignSO5Loop (collarFrameSO5 F φ) <;> simpa [hs] using hmul
 
 /-- **Unconditional Upgrade to Spin-Compatible Outer Whitney Collars (`exists_spinCompatible_outerCollarSystem_4d`)**:
 Given ANY `SmoothOuterCollarSystem C` on a smooth stably parallelizable 4-manifold `M`
@@ -3557,7 +3444,7 @@ theorem exists_spinCompatible_outerCollarSystem_4d
           ((C.φ_sm k).contMDiffAt (isOpen_whitneyModelOuterThickOpen.mem_nhds htwx)))).differentiableAt (by simp)
       have hch := (h2.hasFDerivAt.comp x h1.hasFDerivAt).fderiv
       change Function.Bijective (fderiv ℝ ((e ∘ C.φ k) ∘ whitneyCollarTwist) x)
-      rw [← hch]
+      rw [hch]
       exact (C.φ_bij k (whitneyCollarTwist x) htwx).comp (htw_bij x hx)
   let C' : SmoothOuterCollarSystem r δ_det ι₁ ι₂ χ belt att perm p pairX pairY :=
     { φ := φ'
@@ -3579,7 +3466,7 @@ theorem exists_spinCompatible_outerCollarSystem_4d
             rw [C.φ_A_thick k] at hmem
             rcases hmem with ⟨z, ⟨hz_th, hzA⟩, hzEq⟩
             have hz_eq : z = whitneyCollarTwist x :=
-              congrArg Subtype.val ((C.φ_open k).inj (show C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 =
+              congrArg Subtype.val ((C.φ_open k).isEmbedding.injective (show C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 =
                 C.φ k (⟨whitneyCollarTwist x, htwx⟩ : whitneyModelOuterThickOpen).1 from hzEq))
             rw [hz_eq] at hzA
             exact ⟨x, ⟨hx, (whitneyCollarTwist_sheets hx).1.mp hzA⟩, rfl⟩
@@ -3601,7 +3488,7 @@ theorem exists_spinCompatible_outerCollarSystem_4d
             rw [C.φ_B_thick k] at hmem
             rcases hmem with ⟨z, ⟨hz_th, hzB⟩, hzEq⟩
             have hz_eq : z = whitneyCollarTwist x :=
-              congrArg Subtype.val ((C.φ_open k).inj (show C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 =
+              congrArg Subtype.val ((C.φ_open k).isEmbedding.injective (show C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 =
                 C.φ k (⟨whitneyCollarTwist x, htwx⟩ : whitneyModelOuterThickOpen).1 from hzEq))
             rw [hz_eq] at hzB
             exact ⟨x, ⟨hx, (whitneyCollarTwist_sheets hx).2.1.mp hzB⟩, rfl⟩
@@ -3620,14 +3507,14 @@ theorem exists_spinCompatible_outerCollarSystem_4d
         -- Since `C.φ k z ∈ A ∩ B`, `z ∈ Sheet A ∩ Sheet B`, so `z 1 = 1, z 2 = 0, z 3 = 0`, hence `whitneyCollarTwist z = z`!
         have hz_th := whitneyModelOuterCollar_subset_outerThickOpen' hz_col
         have hA : C.φ k z ∈ C.φ k '' {w ∈ whitneyModelOuterThickOpen | w 1 = 2 - 2 * w 0 ^ 2 ∧ w 3 = 0} := by
-          rw [← C.φ_A_thick k]; exact ⟨hkx ▸ hky ▸ hm.1, z, hz_th, rfl⟩
+          rw [← C.φ_A_thick k]; exact ⟨by simpa only [hky] using hm.1, z, hz_th, rfl⟩
         have hB : C.φ k z ∈ C.φ k '' {w ∈ whitneyModelOuterThickOpen | w 1 = 1 ∧ w 2 = 0} := by
-          rw [← C.φ_B_thick k]; exact ⟨hkx ▸ hm.2, z, hz_th, rfl⟩
+          rw [← C.φ_B_thick k]; exact ⟨by simpa only [hkx] using hm.2, z, hz_th, rfl⟩
         rcases hA with ⟨zA, ⟨hzA_th, _, hzA3⟩, hzA_eq⟩
         rcases hB with ⟨zB, ⟨hzB_th, hzB1, hzB2⟩, hzB_eq⟩
-        have hzA_z : zA = z := congrArg Subtype.val ((C.φ_open k).inj (show C.φ k (⟨zA, hzA_th⟩ : whitneyModelOuterThickOpen).1 =
+        have hzA_z : zA = z := congrArg Subtype.val ((C.φ_open k).isEmbedding.injective (show C.φ k (⟨zA, hzA_th⟩ : whitneyModelOuterThickOpen).1 =
           C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 from hzA_eq))
-        have hzB_z : zB = z := congrArg Subtype.val ((C.φ_open k).inj (show C.φ k (⟨zB, hzB_th⟩ : whitneyModelOuterThickOpen).1 =
+        have hzB_z : zB = z := congrArg Subtype.val ((C.φ_open k).isEmbedding.injective (show C.φ k (⟨zB, hzB_th⟩ : whitneyModelOuterThickOpen).1 =
           C.φ k (⟨z, hz_th⟩ : whitneyModelOuterThickOpen).1 from hzB_eq))
         have hfix : whitneyCollarTwist z = z :=
           (whitneyCollarTwist_sheets hz_th).2.2 (hzB_z ▸ hzB1) (hzB_z ▸ hzB2) (hzA_z ▸ hzA3)
@@ -3639,12 +3526,65 @@ theorem exists_spinCompatible_outerCollarSystem_4d
   dsimp only [C', φ']
   split_ifs with hs
   · exact hs
-  · rw [spinSignSO5Loop_collarFrameSO5_twist F (C.φ_sm k) (C.φ_bij k)]
-    cases h : spinSignSO5Loop (collarFrameSO5 F (C.φ k))
-    · rfl
-    · exact absurd h hs
+  · simpa [Bool.eq_false_iff.mpr hs] using
+      spinSignSO5Loop_collarFrameSO5_twist F (C.φ_sm k) (C.φ_bij k)
 
 end WhitneyCollarTwist4D
+
+/-! ## Exported theorem axiom audit -/
+
+#print axioms mat5Col_ofCols5
+#print axioms ofCols5_mat5Col
+#print axioms inner_mat5Col
+#print axioms mat5Col_mul
+#print axioms mat5Col_linearIndependent_of_det_ne_zero
+#print axioms gs5_qr_props
+#print axioms det_of_upperTriangular5
+#print axioms isSO5_gs5
+#print axioms gs5_eq_of_QR
+#print axioms gs5_eq_self_of_isSO5
+#print axioms gs5_mul_upper
+#print axioms continuousOn_gs5
+#print axioms spinSignSO5Loop_gs5_mul
+#print axioms SmoothStableFrame5D.ambientToEuc5_eq_of_chart
+#print axioms SmoothStableFrame5D.ambientToEuc5_add
+#print axioms SmoothStableFrame5D.ambientToEuc5_smul
+#print axioms SmoothStableFrame5D.ambientToEuc5_fderiv_comp
+#print axioms SmoothStableFrame5D.continuousOn_ambientToEuc5
+#print axioms SmoothStableFrame5D.stableVec_eq_of_chart
+#print axioms SmoothStableFrame5D.continuous_stableVec
+#print axioms fderiv_chart_pi_injective_on_Ptan
+#print axioms rawCollarMat5_det_ne_zero
+#print axioms posCollarMat5_eq_mul_diag
+#print axioms posCollarMat5_det_pos_at_base
+#print axioms posCollarMat5_continuousOn
+#print axioms posCollarMat5_det_pos_on_circle
+#print axioms isSpinCompatibleWhitneyCollar_of_spinSign_true
+#print axioms contDiff_twistBump
+#print axioms twistBump_bounds
+#print axioms twistBump_eq_one_of_abs_le
+#print axioms twistBump_eq_zero_of_abs_ge
+#print axioms contDiff_twistScale
+#print axioms twistScale_bounds
+#print axioms twistScale_pos
+#print axioms twistScale_eq_sixth_of_abs_le
+#print axioms twistScale_eq_one_of_abs_ge
+#print axioms contDiff_twistAngle
+#print axioms twistAngle_eq_zero_of_le
+#print axioms twistAngle_eq_two_pi_of_ge
+#print axioms cos_twistAngle_of_abs_ge
+#print axioms sin_twistAngle_of_abs_ge
+#print axioms whitneyCollarTwistTop_eq_scaleLin_of_abs_ge
+#print axioms whitneyCollarTwist_eq_scaleLin_of_abs_ge
+#print axioms contDiff_whitneyCollarTwistTop
+#print axioms contDiff_whitneyCollarScaleLin
+#print axioms whitneyModelOuterThickOpen_strip_bounds
+#print axioms whitneyCollarTwist_mapsTo_thickOpen
+#print axioms whitneyCollarTwist_mapsTo_collar
+#print axioms whitneyCollarTwist_sheets
+#print axioms whitneyCollarTwist_smooth_open_embedding
+#print axioms spinSignSO5Loop_collarFrameSO5_twist
+#print axioms exists_spinCompatible_outerCollarSystem_4d
 
 end Poincare4DModern.Outer
 

@@ -111,6 +111,9 @@ private def euc3CoordCLM (i : Fin 3) : Euc 3 →L[ℝ] ℝ :=
     map_smul' := fun _ _ => rfl
     cont := PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) i }
 
+@[simp] private lemma euc3CoordCLM_apply (i : Fin 3) (x : Euc 3) :
+    euc3CoordCLM i x = x i := rfl
+
 /-- Exact `det [q(u), ∂₀q(u), ∂₁q(u)] = 4 / (stereoDenom u)² > 0` for `sphereS2HemispherePlus`! -/
 lemma det_mat3Cols_sphereS2HemispherePlus (u : Euc 2) :
     let q := sphereS2HemispherePlus
@@ -129,7 +132,7 @@ lemma det_mat3Cols_sphereS2HemispherePlus (u : Euc 2) :
       rw [hpt]; exact (euc3CoordCLM i).hasFDerivAt.comp u hq_diff.hasFDerivAt
     have hc := hcomp.comp_hasDerivAt (0 : ℝ) hline
     have h1 : HasDerivAt (fun t : ℝ => q (u + t • v) i) (df v i) (0 : ℝ) := by
-      simpa only [Function.comp_def, id_eq, one_smul, ContinuousLinearMap.comp_apply, euc3CoordCLM] using hc
+      simpa [Function.comp_def, euc3CoordCLM_apply] using hc
     exact h1.unique hd
   let e0 : Euc 2 := EuclideanSpace.single 0 1
   let e1 : Euc 2 := EuclideanSpace.single 1 1
@@ -473,12 +476,12 @@ theorem smoothS2Diffeo_of_isotopy
             have hcomp : HasFDerivAt (fun u : Euc 2 => H (t, p u) i)
                 ((euc3CoordCLM i).comp (fderiv ℝ (fun u => H (t, p u)) u₀)) (u₀ + id (0 : ℝ) • w) := by
               rw [hpt]; exact (euc3CoordCLM i).hasFDerivAt.comp u₀ hft.hasFDerivAt
-            simpa only [Function.comp_def, id_eq, one_smul, ContinuousLinearMap.comp_apply, euc3CoordCLM] using
+            simpa [Function.comp_def, euc3CoordCLM_apply] using
               hcomp.comp_hasDerivAt (0 : ℝ) hline
           have hsq_i : ∀ i : Fin 3, HasDerivAt (fun s : ℝ => H (t, p (u₀ + s • w)) i ^ 2)
               (2 * H (t, w₀.1) i * fderiv ℝ (fun u => H (t, p u)) u₀ w i) (0 : ℝ) := fun i => by
             convert (hgi i).pow 2 using 1
-            rw [show u₀ + (0 : ℝ) • w = u₀ by simp, hp_u0]; simp; ring
+            rw [show u₀ + (0 : ℝ) • w = u₀ by simp, hp_u0]; ring
           have hsum_d : HasDerivAt (fun s : ℝ =>
               H (t, p (u₀ + s • w)) 0 ^ 2 + H (t, p (u₀ + s • w)) 1 ^ 2 + H (t, p (u₀ + s • w)) 2 ^ 2)
               (2 * H (t, w₀.1) 0 * fderiv ℝ (fun u => H (t, p u)) u₀ w 0 +
@@ -988,12 +991,12 @@ private lemma radial_local_pos_diffeo_s3a
       have hcomp : HasFDerivAt (fun u : Euc 2 => p u i)
           ((euc3CoordCLM i).comp (fderiv ℝ p u₀)) (u₀ + id (0 : ℝ) • v) := by
         rw [hpt]; exact (euc3CoordCLM i).hasFDerivAt.comp u₀ hp_d.hasFDerivAt
-      simpa only [Function.comp_def, id_eq, one_smul, ContinuousLinearMap.comp_apply, euc3CoordCLM] using
+      simpa [Function.comp_def, euc3CoordCLM_apply] using
         hcomp.comp_hasDerivAt (0 : ℝ) hline
     have hsq_i : ∀ i : Fin 3, HasDerivAt (fun s : ℝ => p (u₀ + s • v) i ^ 2)
         (2 * w₀.1 i * fderiv ℝ p u₀ v i) (0 : ℝ) := fun i => by
       convert (hgi i).pow 2 using 1
-      rw [show u₀ + (0 : ℝ) • v = u₀ by simp, hp_u0]; simp; ring
+      rw [show u₀ + (0 : ℝ) • v = u₀ by simp, hp_u0]; ring
     have hsum_d : HasDerivAt (fun s : ℝ => p (u₀ + s • v) 0 ^ 2 + p (u₀ + s • v) 1 ^ 2 + p (u₀ + s • v) 2 ^ 2)
         (2 * w₀.1 0 * fderiv ℝ p u₀ v 0 + 2 * w₀.1 1 * fderiv ℝ p u₀ v 1 + 2 * w₀.1 2 * fderiv ℝ p u₀ v 2) 0 :=
       ((hsq_i 0).add (hsq_i 1)).add (hsq_i 2)
@@ -2028,6 +2031,7 @@ private lemma doubleCapSouthZoneEquiv_val (w : {w : SphereS2 | w.1 2 < -5 / 8}) 
     (doubleCapSouthZoneEquiv w).1 =
       ⟨doubleCapSouth w.1.1, doubleCapSouth_mem_sphere (by have h : w.1.1 2 < -5 / 8 := w.2; linarith)⟩ := rfl
 
+set_option maxHeartbeats 1200000 in
 /-- **Exact Zero Algebraic Self-Intersection for Immersed Partner Spheres `G`
 (`smoothDoubleTube_immersed_self_intersection_zero_4d`)**:
 Unlike the embedded-only version, accepts ANY finite self-transverse **IMMERSED** partner sphere `G`
@@ -2726,6 +2730,7 @@ theorem smoothDoubleTube_immersed_self_intersection_zero_4d
         = ∑ q : S_self, sgnBig (eSelf q) := Finset.sum_congr rfl fun q _ => hsgn_eq q
       _ = ∑ s : BigSum, sgnBig s := Equiv.sum_comp eSelf sgnBig
       _ = 0 := by
+        dsimp only [BigSum]
         simp only [Fintype.sum_sum_type, sgnBig]
         have hL' :
             (∑ q : T_LP, manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D L q.1.1)

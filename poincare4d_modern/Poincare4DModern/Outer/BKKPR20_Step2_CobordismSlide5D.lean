@@ -584,71 +584,71 @@ def flipIcc013 : Set.Icc (0 : ℝ) (1 / 3) ≃ₜ unitInterval where
 
 /-- Canonical duality homeomorphism `ModelH2 ≃ₜ ModelH3` swapping `D² × D³ ↔ D³ × D²` so
 `ModelBelt2 ↔ ModelAttach3` and `ModelA2 ↔ ModelBelt3`! -/
-def modelH2EquivModelH3 {r₀ : ℝ} (hr₀ : 0 < r₀) : ModelH2 ≃ₜ ModelH3 :=
+def modelH2EquivModelH3R {r₀ : ℝ} (hr₀ : 0 < r₀) : ModelH2 ≃ₜ ModelH3 :=
   ((modelH2ToDiskCap hr₀).trans (Homeomorph.prodComm (unitDisk 2) (unitDisk 3))).trans
     (modelH3ToDiskCap hr₀).symm
 
-lemma modelH2EquivModelH3_mem_ModelAttach3 {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelH2) :
-    (modelH2EquivModelH3 hr₀ q).1 ∈ ModelAttach3 ↔ q.1 ∈ ModelBelt2 := by
+lemma modelH2EquivModelH3R_mem_ModelAttach3 {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelH2) :
+    (modelH2EquivModelH3R hr₀ q).1 ∈ ModelAttach3 ↔ q.1 ∈ ModelBelt2 := by
   rw [← modelH3ToDiskCap_mem_ModelAttach3 hr₀, ← modelH2ToDiskCap_mem_ModelBelt2 hr₀]
-  have h : (modelH3ToDiskCap hr₀ (modelH2EquivModelH3 hr₀ q)).1 = (modelH2ToDiskCap hr₀ q).2 := by
-    simp only [modelH2EquivModelH3, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
+  have h : (modelH3ToDiskCap hr₀ (modelH2EquivModelH3R hr₀ q)).1 = (modelH2ToDiskCap hr₀ q).2 := by
+    simp only [modelH2EquivModelH3R, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
   rw [h]
 
-lemma modelH2EquivModelH3_mem_ModelBelt3 {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelH2) :
-    (modelH2EquivModelH3 hr₀ q).1 ∈ ModelBelt3 ↔ q.1 ∈ ModelA2 := by
+lemma modelH2EquivModelH3R_mem_ModelBelt3 {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelH2) :
+    (modelH2EquivModelH3R hr₀ q).1 ∈ ModelBelt3 ↔ q.1 ∈ ModelA2 := by
   rw [← modelH3ToDiskCap_mem_ModelBelt3 hr₀, ← modelH2ToDiskCap_mem_ModelA2 hr₀]
-  have h : (modelH3ToDiskCap hr₀ (modelH2EquivModelH3 hr₀ q)).2 = (modelH2ToDiskCap hr₀ q).1 := by
-    simp only [modelH2EquivModelH3, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
+  have h : (modelH3ToDiskCap hr₀ (modelH2EquivModelH3R hr₀ q)).2 = (modelH2ToDiskCap hr₀ q).1 := by
+    simp only [modelH2EquivModelH3R, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
   rw [h]
 
-/-- Restriction of `modelH2EquivModelH3 hr₀` to `ModelBelt2 ≃ₜ ModelAttach3`. -/
+/-- Restriction of `modelH2EquivModelH3R hr₀` to `ModelBelt2 ≃ₜ ModelAttach3`. -/
 def modelBelt2EquivAttach3 {r₀ : ℝ} (hr₀ : 0 < r₀) : ModelBelt2 ≃ₜ ModelAttach3 where
-  toFun q := ⟨(modelH2EquivModelH3 hr₀ ⟨q.1, q.2.1⟩).1,
-    (modelH2EquivModelH3_mem_ModelAttach3 hr₀ ⟨q.1, q.2.1⟩).mpr q.2⟩
-  invFun q := ⟨((modelH2EquivModelH3 hr₀).symm ⟨q.1, q.2.1⟩).1, by
-    have h := (modelH2EquivModelH3_mem_ModelAttach3 hr₀ ((modelH2EquivModelH3 hr₀).symm ⟨q.1, q.2.1⟩)).mp
-      (by rw [(modelH2EquivModelH3 hr₀).apply_symm_apply]; exact q.2)
+  toFun q := ⟨(modelH2EquivModelH3R hr₀ ⟨q.1, q.2.1⟩).1,
+    (modelH2EquivModelH3R_mem_ModelAttach3 hr₀ ⟨q.1, q.2.1⟩).mpr q.2⟩
+  invFun q := ⟨((modelH2EquivModelH3R hr₀).symm ⟨q.1, q.2.1⟩).1, by
+    have h := (modelH2EquivModelH3R_mem_ModelAttach3 hr₀ ((modelH2EquivModelH3R hr₀).symm ⟨q.1, q.2.1⟩)).mp
+      (by rw [(modelH2EquivModelH3R hr₀).apply_symm_apply]; exact q.2)
     exact h⟩
   left_inv q := by
     apply Subtype.ext; dsimp only
-    exact congrArg Subtype.val ((modelH2EquivModelH3 hr₀).symm_apply_apply ⟨q.1, q.2.1⟩)
+    exact congrArg Subtype.val ((modelH2EquivModelH3R hr₀).symm_apply_apply ⟨q.1, q.2.1⟩)
   right_inv q := by
     apply Subtype.ext; dsimp only
-    exact congrArg Subtype.val ((modelH2EquivModelH3 hr₀).apply_symm_apply ⟨q.1, q.2.1⟩)
+    exact congrArg Subtype.val ((modelH2EquivModelH3R hr₀).apply_symm_apply ⟨q.1, q.2.1⟩)
   continuous_toFun :=
-    (continuous_subtype_val.comp ((modelH2EquivModelH3 hr₀).continuous.comp
+    (continuous_subtype_val.comp ((modelH2EquivModelH3R hr₀).continuous.comp
       (continuous_subtype_val.subtype_mk _))).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.comp ((modelH2EquivModelH3 hr₀).symm.continuous.comp
+    (continuous_subtype_val.comp ((modelH2EquivModelH3R hr₀).symm.continuous.comp
       (continuous_subtype_val.subtype_mk _))).subtype_mk _
 
-/-- Restriction of `modelH2EquivModelH3 hr₀` to `ModelA2 ≃ₜ ModelBelt3`. -/
+/-- Restriction of `modelH2EquivModelH3R hr₀` to `ModelA2 ≃ₜ ModelBelt3`. -/
 def modelA2EquivBelt3 {r₀ : ℝ} (hr₀ : 0 < r₀) : ModelA2 ≃ₜ ModelBelt3 where
-  toFun q := ⟨(modelH2EquivModelH3 hr₀ ⟨q.1, q.2.1⟩).1,
-    (modelH2EquivModelH3_mem_ModelBelt3 hr₀ ⟨q.1, q.2.1⟩).mpr q.2⟩
-  invFun q := ⟨((modelH2EquivModelH3 hr₀).symm ⟨q.1, q.2.1⟩).1, by
-    have h := (modelH2EquivModelH3_mem_ModelBelt3 hr₀ ((modelH2EquivModelH3 hr₀).symm ⟨q.1, q.2.1⟩)).mp
-      (by rw [(modelH2EquivModelH3 hr₀).apply_symm_apply]; exact q.2)
+  toFun q := ⟨(modelH2EquivModelH3R hr₀ ⟨q.1, q.2.1⟩).1,
+    (modelH2EquivModelH3R_mem_ModelBelt3 hr₀ ⟨q.1, q.2.1⟩).mpr q.2⟩
+  invFun q := ⟨((modelH2EquivModelH3R hr₀).symm ⟨q.1, q.2.1⟩).1, by
+    have h := (modelH2EquivModelH3R_mem_ModelBelt3 hr₀ ((modelH2EquivModelH3R hr₀).symm ⟨q.1, q.2.1⟩)).mp
+      (by rw [(modelH2EquivModelH3R hr₀).apply_symm_apply]; exact q.2)
     exact h⟩
   left_inv q := by
     apply Subtype.ext; dsimp only
-    exact congrArg Subtype.val ((modelH2EquivModelH3 hr₀).symm_apply_apply ⟨q.1, q.2.1⟩)
+    exact congrArg Subtype.val ((modelH2EquivModelH3R hr₀).symm_apply_apply ⟨q.1, q.2.1⟩)
   right_inv q := by
     apply Subtype.ext; dsimp only
-    exact congrArg Subtype.val ((modelH2EquivModelH3 hr₀).apply_symm_apply ⟨q.1, q.2.1⟩)
+    exact congrArg Subtype.val ((modelH2EquivModelH3R hr₀).apply_symm_apply ⟨q.1, q.2.1⟩)
   continuous_toFun :=
-    (continuous_subtype_val.comp ((modelH2EquivModelH3 hr₀).continuous.comp
+    (continuous_subtype_val.comp ((modelH2EquivModelH3R hr₀).continuous.comp
       (continuous_subtype_val.subtype_mk _))).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.comp ((modelH2EquivModelH3 hr₀).symm.continuous.comp
+    (continuous_subtype_val.comp ((modelH2EquivModelH3R hr₀).symm.continuous.comp
       (continuous_subtype_val.subtype_mk _))).subtype_mk _
 
 lemma modelBelt2EquivAttach3_val {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelBelt2) :
-    (modelBelt2EquivAttach3 hr₀ q).1 = (modelH2EquivModelH3 hr₀ ⟨q.1, q.2.1⟩).1 := rfl
+    (modelBelt2EquivAttach3 hr₀ q).1 = (modelH2EquivModelH3R hr₀ ⟨q.1, q.2.1⟩).1 := rfl
 
 lemma modelA2EquivBelt3_val {r₀ : ℝ} (hr₀ : 0 < r₀) (q : ModelA2) :
-    (modelA2EquivBelt3 hr₀ q).1 = (modelH2EquivModelH3 hr₀ ⟨q.1, q.2.1⟩).1 := rfl
+    (modelA2EquivBelt3 hr₀ q).1 = (modelH2EquivModelH3R hr₀ ⟨q.1, q.2.1⟩).1 := rfl
 
 lemma isCompact_ModelBelt2 : IsCompact ModelBelt2 := by
   have hsub : ModelBelt2 ⊆ ModelH2 := fun _ h => h.1
@@ -689,7 +689,7 @@ def Regular23HandleCobordism5D.toDualLowerHalf
     [TopologicalSpace M₁] [T2Space M₁] [ChartedSpace Euc4 M₁]
     (R : Regular23HandleCobordism5D W M₀ M_mid M₁ ι κ) :
     RegularUpper3Half5D R.C.lower M_mid M₀ ι :=
-  let eH : ∀ i : ι, ModelH2 ≃ₜ ModelH3 := fun i => modelH2EquivModelH3 (R.lo_r₀_pos i)
+  let eH : ∀ i : ι, ModelH2 ≃ₜ ModelH3 := fun i => modelH2EquivModelH3R (R.lo_r₀_pos i)
   let eB : ∀ i : ι, ModelBelt2 ≃ₜ ModelAttach3 := fun i => modelBelt2EquivAttach3 (R.lo_r₀_pos i)
   let eA : ∀ i : ι, ModelA2 ≃ₜ ModelBelt3 := fun i => modelA2EquivBelt3 (R.lo_r₀_pos i)
   let C_dual : ι → Set M_mid := fun i => Set.range (R.lo.belt2 i)
@@ -748,15 +748,15 @@ def Regular23HandleCobordism5D.toDualLowerHalf
     constructor
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, (eB i).symm q, fun hA => hnot ?_, hEq⟩
-      have h1 := (modelH2EquivModelH3_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mpr hA
-      have h2 : (modelH2EquivModelH3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
+      have h1 := (modelH2EquivModelH3R_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mpr hA
+      have h2 : (modelH2EquivModelH3R (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
         rw [← modelBelt2EquivAttach3_val (R.lo_r₀_pos i) ((eB i).symm q)]
         exact congrArg Subtype.val ((eB i).apply_symm_apply q)
       rwa [h2] at h1
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, eB i q, fun hB => hnot ?_, ?_⟩
       · rw [modelBelt2EquivAttach3_val] at hB
-        exact (modelH2EquivModelH3_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).mp hB
+        exact (modelH2EquivModelH3R_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).mp hB
       · change R.lo.belt2 i ((eB i).symm (eB i q)) = m
         rw [(eB i).symm_apply_apply]; exact hEq
   have hDomM0 :
@@ -767,15 +767,15 @@ def Regular23HandleCobordism5D.toDualLowerHalf
     constructor
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, (eA i).symm q, fun hB => hnot ?_, hEq⟩
-      have h1 := (modelH2EquivModelH3_mem_ModelAttach3 (R.lo_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).mpr hB
-      have h2 : (modelH2EquivModelH3 (R.lo_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).1 = q.1 := by
+      have h1 := (modelH2EquivModelH3R_mem_ModelAttach3 (R.lo_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).mpr hB
+      have h2 : (modelH2EquivModelH3R (R.lo_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).1 = q.1 := by
         rw [← modelA2EquivBelt3_val (R.lo_r₀_pos i) ((eA i).symm q)]
         exact congrArg Subtype.val ((eA i).apply_symm_apply q)
       rwa [h2] at h1
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, eA i q, fun hA => hnot ?_, ?_⟩
       · rw [modelA2EquivBelt3_val] at hA
-        exact (modelH2EquivModelH3_mem_ModelAttach3 (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).mp hA
+        exact (modelH2EquivModelH3R_mem_ModelAttach3 (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).mp hA
       · change (R.lo.attach2 i ((eA i).symm (eA i q))).1 = m
         rw [(eA i).symm_apply_apply]; exact hEq
   let eDomMid := Homeomorph.setCongr hDomMid
@@ -808,8 +808,8 @@ def Regular23HandleCobordism5D.toDualLowerHalf
       exact Subtype.ext h1.symm
     hiFlow_corner := fun i q hB hm => by
       have hA_lo : ((eB i).symm q).1 ∈ ModelA2 := by
-        have h1 := (modelH2EquivModelH3_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mp
-        have h2 : (modelH2EquivModelH3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
+        have h1 := (modelH2EquivModelH3R_mem_ModelBelt3 (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mp
+        have h2 : (modelH2EquivModelH3R (R.lo_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
           rw [← modelBelt2EquivAttach3_val (R.lo_r₀_pos i) ((eB i).symm q)]
           exact congrArg Subtype.val ((eB i).apply_symm_apply q)
         exact h1 (h2.symm ▸ hB)
@@ -837,7 +837,7 @@ def Regular23HandleCobordism5D.toDualLowerHalf
       change (R.lo.collarLoHomeo.symm (m₀, flipIcc013.symm s)).1 = ((R.lo.h2Chart i).symm ((eH i).symm q)).1 at hEq
       obtain ⟨hA, ht, hm₀⟩ := R.lo_inter_collar_H2 i m₀ (flipIcc013.symm s) ((eH i).symm q) hEq
       have hB : q.1 ∈ ModelBelt3 := by
-        have h1 := (modelH2EquivModelH3_mem_ModelBelt3 (R.lo_r₀_pos i) ((eH i).symm q)).mpr hA
+        have h1 := (modelH2EquivModelH3R_mem_ModelBelt3 (R.lo_r₀_pos i) ((eH i).symm q)).mpr hA
         rwa [(eH i).apply_symm_apply] at h1
       have hs : s = 0 := by
         apply Subtype.ext
@@ -859,7 +859,7 @@ def Regular23HandleCobordism5D.toDualLowerHalf
       change R.lo.topEmb m = ((R.lo.h2Chart i).symm ((eH i).symm q)).1 at hEq
       obtain ⟨hB, hm⟩ := R.lo_inter_top_H2 i m ((eH i).symm q) hEq
       have hA : q.1 ∈ ModelAttach3 := by
-        have h1 := (modelH2EquivModelH3_mem_ModelAttach3 (R.lo_r₀_pos i) ((eH i).symm q)).mpr hB
+        have h1 := (modelH2EquivModelH3R_mem_ModelAttach3 (R.lo_r₀_pos i) ((eH i).symm q)).mpr hB
         rwa [(eH i).apply_symm_apply] at h1
       exact ⟨hA, hm⟩
     hiTube := fun i p => R.loTube i (p.2, p.1)
@@ -882,7 +882,7 @@ def Regular23HandleCobordism5D.toDualLowerHalf
           ((modelH3ToDiskCap (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).2,
             (modelH3ToDiskCap (R.lo_r₀_pos i) ⟨q.1, q.2.1⟩).1) := by
         change modelH2ToDiskCap (R.lo_r₀_pos i) ((eH i).symm ⟨q.1, q.2.1⟩) = _
-        simp only [eH, modelH2EquivModelH3, Homeomorph.symm_trans_apply, Homeomorph.symm_symm,
+        simp only [eH, modelH2EquivModelH3R, Homeomorph.symm_trans_apply, Homeomorph.symm_symm,
           Homeomorph.apply_symm_apply]; rfl
       congr 1; apply Prod.ext <;> apply Subtype.ext
       · exact congrArg (fun p : unitDisk 2 × unitDisk 3 => p.1.1) hd
@@ -920,7 +920,7 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     (H : RegularUpper3Half5D R.C.lower M_mid M₀ ι)
     (hbot : H.hi.botEmb = R.lo.topEmb) :
     Regular23HandleCobordism5D W M₀ M_mid M₁ ι κ :=
-  let eH : ∀ i : ι, ModelH2 ≃ₜ ModelH3 := fun i => modelH2EquivModelH3 (H.hi_r₀_pos i)
+  let eH : ∀ i : ι, ModelH2 ≃ₜ ModelH3 := fun i => modelH2EquivModelH3R (H.hi_r₀_pos i)
   let eB : ∀ i : ι, ModelBelt2 ≃ₜ ModelAttach3 := fun i => modelBelt2EquivAttach3 (H.hi_r₀_pos i)
   let eA : ∀ i : ι, ModelA2 ≃ₜ ModelBelt3 := fun i => modelA2EquivBelt3 (H.hi_r₀_pos i)
   let A_new : ι → Set M₀ := fun i => Set.range (H.hiBelt3 i)
@@ -970,11 +970,11 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, eA i q, fun hA => hnot ?_, hEq⟩
       rw [modelA2EquivBelt3_val] at hA
-      exact (modelH2EquivModelH3_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mp hA
+      exact (modelH2EquivModelH3R_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mp hA
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, (eA i).symm q, fun hB => hnot ?_, ?_⟩
-      · have h1 := (modelH2EquivModelH3_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).mpr hB
-        have h2 : (modelH2EquivModelH3 (H.hi_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).1 = q.1 := by
+      · have h1 := (modelH2EquivModelH3R_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).mpr hB
+        have h2 : (modelH2EquivModelH3R (H.hi_r₀_pos i) ⟨((eA i).symm q).1, ((eA i).symm q).2.1⟩).1 = q.1 := by
           rw [← modelA2EquivBelt3_val (H.hi_r₀_pos i) ((eA i).symm q)]
           exact congrArg Subtype.val ((eA i).apply_symm_apply q)
         rwa [h2] at h1
@@ -989,11 +989,11 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, eB i q, fun hB => hnot ?_, hEq⟩
       rw [modelBelt2EquivAttach3_val] at hB
-      exact (modelH2EquivModelH3_mem_ModelBelt3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mp hB
+      exact (modelH2EquivModelH3R_mem_ModelBelt3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mp hB
     · rintro ⟨i, q, hnot, hEq⟩
       refine ⟨i, (eB i).symm q, fun hA => hnot ?_, ?_⟩
-      · have h1 := (modelH2EquivModelH3_mem_ModelBelt3 (H.hi_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mpr hA
-        have h2 : (modelH2EquivModelH3 (H.hi_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
+      · have h1 := (modelH2EquivModelH3R_mem_ModelBelt3 (H.hi_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).mpr hA
+        have h2 : (modelH2EquivModelH3R (H.hi_r₀_pos i) ⟨((eB i).symm q).1, ((eB i).symm q).2.1⟩).1 = q.1 := by
           rw [← modelBelt2EquivAttach3_val (H.hi_r₀_pos i) ((eB i).symm q)]
           exact congrArg Subtype.val ((eB i).apply_symm_apply q)
         rwa [h2] at h1
@@ -1019,7 +1019,7 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     loFlow_corner := fun i q hB hm => by
       have hB3 : (eA i q).1 ∈ ModelAttach3 := by
         rw [modelA2EquivBelt3_val]
-        exact (modelH2EquivModelH3_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mpr hB
+        exact (modelH2EquivModelH3R_mem_ModelAttach3 (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).mpr hB
       let qa : ModelAttach3 := ⟨(eA i q).1, hB3⟩
       have hqa_dom : (H.hi.attach3 i qa).1 ∈
           (⋃ k, (fun r : ModelAttach3 => (H.hi.attach3 k r).1) '' {r : ModelAttach3 | r.1 ∉ ModelBelt3})ᶜ := by
@@ -1043,7 +1043,7 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     lo_inter_collar_H2 := fun i m₀ t q hEq => by
       change (H.hi.collarHiHomeo.symm (m₀, flipIcc013 t)).1 = ((H.hi.h3Chart i).symm (eH i q)).1 at hEq
       obtain ⟨hB, hs, hm₀⟩ := H.hi_inter_collar_H3 i m₀ (flipIcc013 t) (eH i q) hEq
-      have hA : q.1 ∈ ModelA2 := (modelH2EquivModelH3_mem_ModelBelt3 (H.hi_r₀_pos i) q).mp hB
+      have hA : q.1 ∈ ModelA2 := (modelH2EquivModelH3R_mem_ModelBelt3 (H.hi_r₀_pos i) q).mp hB
       have ht : t.1 = 1 / 3 := by
         have : 1 - 3 * t.1 = 0 := congrArg Subtype.val hs
         linarith
@@ -1062,7 +1062,7 @@ def Regular23HandleCobordism5D.replaceLowerHalf
     lo_inter_top_H2 := fun i m q hEq => by
       change H.hi.botEmb m = ((H.hi.h3Chart i).symm (eH i q)).1 at hEq
       obtain ⟨hA, hm⟩ := H.hi_inter_bot_H3 i m (eH i q) hEq
-      have hB : q.1 ∈ ModelBelt2 := (modelH2EquivModelH3_mem_ModelAttach3 (H.hi_r₀_pos i) q).mp hA
+      have hB : q.1 ∈ ModelBelt2 := (modelH2EquivModelH3R_mem_ModelAttach3 (H.hi_r₀_pos i) q).mp hA
       exact ⟨hB, hm⟩
     hiBelt3 := R.hiBelt3
     continuous_hiBelt3 := R.continuous_hiBelt3
@@ -1096,7 +1096,7 @@ def Regular23HandleCobordism5D.replaceLowerHalf
           ((modelH2ToDiskCap (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).2,
             (modelH2ToDiskCap (H.hi_r₀_pos i) ⟨q.1, q.2.1⟩).1) := by
         change modelH3ToDiskCap (H.hi_r₀_pos i) (eH i ⟨q.1, q.2.1⟩) = _
-        simp only [eH, modelH2EquivModelH3, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
+        simp only [eH, modelH2EquivModelH3R, Homeomorph.trans_apply, Homeomorph.apply_symm_apply]; rfl
       congr 1; apply Prod.ext <;> apply Subtype.ext
       · exact congrArg (fun p : unitDisk 3 × unitDisk 2 => p.1.1) hd
       · exact congrArg (fun p : unitDisk 3 × unitDisk 2 => p.2.1) hd

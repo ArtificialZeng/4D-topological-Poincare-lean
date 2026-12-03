@@ -52,7 +52,7 @@ lemma exists_smoothBoxPush4D {U : Set Euc4} (c : Euc4) (dir : Fin 4)
     refine Finset.sum_congr rfl fun i _ => ?_
     split_ifs with hi
     · rfl
-    · simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, hi]
+    · simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, hi]
   have hH₀_supp : ∀ y : Euc4, R_tr ^ 2 ≤ (∑ i : Fin 4, if i = dir then (0 : ℝ) else (y i) ^ 2) → H₀ y = 0 := fun y hy => by
     dsimp only [H₀]
     have hge1 : 1 ≤ ((∑ i : Fin 4, if i = dir then (0 : ℝ) else (y i) ^ 2) - (R_tr / 4) ^ 2) /
@@ -123,12 +123,12 @@ lemma exists_smoothBoxPush4D {U : Set Euc4} (c : Euc4) (dir : Fin 4)
     have hΦ1 : Φ.toAmbient.homeo 1 x = x + H₀ (x - c₀) • EuclideanSpace.single dir 1 := by
       change Φ₀.toAmbient.homeo 1 (x - c₀) + c₀ = _; rw [h1]; abel
     rw [hΦ1]
-    refine ⟨?_, ?_, fun i hi => by simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, hi]⟩
-    · simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, ↓reduceIte, smul_eq_mul, mul_one, hxdir]
+    refine ⟨?_, ?_, fun i hi => by simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, hi]⟩
+    · simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, ↓reduceIte, smul_eq_mul, mul_one, hxdir]
       by_cases hd0 : 0 ≤ d
       · rw [min_eq_left (by linarith)]; rw [min_eq_left hd0] at hH_bd; linarith
       · push Not at hd0; rw [min_eq_right (by linarith)]; rw [min_eq_right hd0.le] at hH_bd; linarith
-    · simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, ↓reduceIte, smul_eq_mul, mul_one, hxdir]
+    · simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, ↓reduceIte, smul_eq_mul, mul_one, hxdir]
       by_cases hd0 : 0 ≤ d
       · rw [max_eq_right (by linarith)]; rw [max_eq_right hd0] at hH_bd; linarith
       · push Not at hd0; rw [max_eq_left (by linarith)]; rw [max_eq_left hd0.le] at hH_bd; linarith
@@ -165,7 +165,7 @@ lemma exists_smoothSlabPush4D {U : Set Euc4} (c : Euc4) (dir : Fin 4)
   have hH₀_indep : ∀ (y : Euc4) (s : ℝ), H₀ (y + s • EuclideanSpace.single dir 1) = H₀ y := fun y s => by
     dsimp only [H₀]; congr 3
     refine Finset.sum_congr rfl fun i _ => ?_
-    split_ifs with hi; rfl; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, hi]
+    split_ifs with hi; rfl; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, hi]
   have hH₀_supp : ∀ y : Euc4, R_tr ^ 2 ≤ (∑ i : Fin 4, if i = dir then (0 : ℝ) else (y i) ^ 2) → H₀ y = 0 := fun y hy => by
     dsimp only [H₀]
     have hge1 : 1 ≤ ((∑ i : Fin 4, if i = dir then (0 : ℝ) else (y i) ^ 2) - (R_tr / 4) ^ 2) /
@@ -672,7 +672,7 @@ theorem exists_push_to_north_ray_4d
       rw [DiffTop.extendIsotopyOfChart_apply_source e_a Subset.rfl Φ_1ab.toAmbient 1 (mem_chart_source Euc4 p₀)]
       change e_a.symm (Φ_1ab.toAmbient.homeo 1 c_a) = p₁
       rw [h1ab_push c_a (by simp; positivity) rfl]
-      congr 1; ext i; fin_cases i <;> simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      congr 1; ext i; fin_cases i <;> simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
     rw [hp0_p1]
     have hp1_arc : C_arc.e.symm (0 : Euc4) = p₁ := by
       have h0 := (hC_arc 0 ⟨le_rfl, zero_le_one⟩).2
@@ -687,7 +687,7 @@ theorem exists_push_to_north_ray_4d
     rw [DiffTop.extendIsotopyOfChart_apply_chart C_arc.e Set.inter_subset_left Φ_1b.toAmbient 1 h0_tgt]
     rw [h1b_push 0 (by simp; positivity) rfl]
     have h1_eq : (0 : Euc4) + (1 : ℝ) • EuclideanSpace.single (0 : Fin 4) 1 = WithLp.toLp 2 ![(1 : ℝ), 0, 0, 0] := by
-      ext i; fin_cases i <;> simp [EuclideanSpace.single_apply]
+      ext i; fin_cases i <;> simp [EuclideanSpace.single, Pi.single_apply]
     rw [h1_eq, (hC_arc 1 ⟨zero_le_one, le_rfl⟩).2, hγ1]
   -- Now minimize `t ∈ [0, r_q]` with `att_b.framing (northPoleS2, (t, 0)) ∈ A_hit := Ψ_1(att_a.core)`!
   let A_hit : Set M := Ψ_1.toGlobal.homeo 1 '' Set.range att_a.core
@@ -930,7 +930,7 @@ lemma exists_push2_drop1_min_4d
     rw [DiffTop.extendIsotopyOfChart_apply_chart e_big (by rw [he_tgt]) Φ_drop1.toAmbient 1 hc_tgt]
     have hpush := hdrop1_push c_min (by rw [htr2_eq]; simp [c_min]; positivity)
       (by simp [c_min]; linarith) (by simp [c_min]) (by simp [c_min]) (by simp [c_min]; linarith)
-    rw [hpush]; congr 1; ext i; fin_cases i <;> simp [c_min, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+    rw [hpush]; congr 1; ext i; fin_cases i <;> simp [c_min, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
   -- Key property of `A_4`: every `x ∈ beltAnnDomOf R_big` with `x₀²+x₁²+x₂² ≤ 4` and `e_big.symm x ∈ A_4`
   -- came from `K_drop1` with `y_min - r_eps < x_pre 2`, hence `111/64 < x 2` and `x₀²+x₁²+x₃² ≤ r_cyl²`!
   have hA4_in4 : ∀ x ∈ beltAnnDomOf R_big, x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 ≤ 4 → e_big.symm x ∈ A_4 →
@@ -1536,9 +1536,9 @@ theorem exists_push2_in_extendedBelt_4d
       (∀ t x, x ∉ S → A.toAmbient.homeo t x = x) →
       (∀ t x, x ∉ S → B.toAmbient.homeo t x = x) →
       ∀ t x, x ∉ S → (A.comp B).toAmbient.homeo t x = x := fun S A B hA hB t x hx => by
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
     · exact hA _ x hx
-    · rw [Homeomorph.trans_apply, hA 1 x hx, hB _ x hx]
+    · rw [hA 1 x hx, hB _ x hx]
   have hmid_fixK : ∀ t x, x ∉ K_inner → Φ_mid.toAmbient.homeo t x = x :=
     hcomp_fix K_inner _ _ (hcomp_fix K_inner _ _ hst_fixK hflip_fixK)
       (hcomp_fix K_inner _ _ hsh0_fixK (hcomp_fix K_inner _ _ hsh1_fixK hsh3_fixK))
@@ -1566,20 +1566,20 @@ theorem exists_push2_in_extendedBelt_4d
         (by simp [p0, PiLp.add_apply]; linarith [(abs_le.mp hxmin_abs0).2, (abs_le.mp hu0).2])
         (by simp [p0, PiLp.add_apply]; linarith [(abs_le.mp hu0).1])
         (by simp [p0, PiLp.add_apply]; linarith [(abs_le.mp hu0).2])
-      rw [h1]; ext i; fin_cases i <;> simp [p0, p1, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      rw [h1]; ext i; fin_cases i <;> simp [p0, p1, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
     have hsh1_eq : Φ_sh1.toAmbient.homeo 1 p1 = p2 := by
       have h1 := hsh1_push p1 (by rw [Fin.sum_univ_four]; simp [p1, c_sh1]; nlinarith)
         (by simp [p1]; linarith [(abs_le.mp hxmin_abs1).1, (abs_le.mp hu1).1])
         (by simp [p1]; linarith [(abs_le.mp hxmin_abs1).2, (abs_le.mp hu1).2])
         (by simp [p1]; linarith [(abs_le.mp hu1).1])
         (by simp [p1]; linarith [(abs_le.mp hu1).2])
-      rw [h1]; ext i; fin_cases i <;> simp [p1, p2, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      rw [h1]; ext i; fin_cases i <;> simp [p1, p2, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
     have hsh3_eq : Φ_sh3.toAmbient.homeo 1 p2 = WithLp.toLp 2 ![u 0, u 1, x_min 2, 0] := by
       have h1 := hsh3_push p2 (by rw [Fin.sum_univ_four]; simp [p2, c_sh3]; nlinarith)
         (by simp [p2]; linarith [(abs_le.mp hxmin_abs3).1])
         (by simp [p2]; linarith [(abs_le.mp hxmin_abs3).2])
         (by simp [p2]; norm_num) (by simp [p2]; norm_num)
-      rw [h1]; ext i; fin_cases i <;> simp [p2, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      rw [h1]; ext i; fin_cases i <;> simp [p2, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
     change Φ_sh3.toAmbient.homeo 1 (Φ_sh1.toAmbient.homeo 1 (Φ_sh0.toAmbient.homeo 1 p0)) = _
     rw [hsh0_eq, hsh1_eq, hsh3_eq]
   -- Helper: `Φ_mid` lifts to `M` and preserves `x_min 2 ≤ x 2` on `A_6 ∩ {x₀²+x₁²+x₂² ≤ 4}`!
@@ -1803,7 +1803,7 @@ theorem exists_push2_in_extendedBelt_4d
       (hχ₀₁_cd.comp (((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 4)).contDiff.pow 2).add
         ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).contDiff.pow 2)))
   have hH₂_indep : ∀ (x : Euc4) (s : ℝ), H₂ (x + s • EuclideanSpace.single (2 : Fin 4) 1) = H₂ x := fun x s => by
-    dsimp only [H₂]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+    dsimp only [H₂]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
   have hH₂_zero_01 : ∀ x : Euc4, (3 / 32 : ℝ) ^ 2 ≤ x 0 ^ 2 + x 1 ^ 2 → H₂ x = 0 := fun x hx => by
     dsimp only [H₂, χ₀₁]
     rw [bumpSmooth_eq_one ((one_le_div hden01).mpr (by linarith)), sub_self, mul_zero]
@@ -1945,7 +1945,7 @@ theorem exists_push2_in_extendedBelt_4d
       dsimp only [d₂]; constructor <;> nlinarith [hs.1, hs.2])
     change e_big.symm (Φ_drop2.toAmbient.homeo 1 x_u) = _
     rw [hdp, hH2_u]; congr 1; ext i; fin_cases i <;>
-      simp [x_u, d₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      simp [x_u, d₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
   · -- Clause 2: `fderiv ℝ h_cap u` is bijective on `Metric.ball 0 (3 / 256)`!
     intro u hu
     have hnu : ‖u‖ < 3 / 256 := by simpa using hu
@@ -2177,10 +2177,10 @@ theorem exists_push2_in_extendedBelt_4d
               rw [hx7_2_eq, hH2_x7]; dsimp only [d₂]; constructor <;> nlinarith [hs.1, hs.2])
           refine ⟨v, hv_cl, by dsimp only [h_cap]; rw [← hu1_eq, hθ_eq_u1], ?_⟩
           rw [hx_eq_drop]; ext i; fin_cases i
-          · simp [v, hx_0, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
-          · simp [v, hx_1, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
-          · simp [hx7_2_eq, d₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
-          · simp [hx7_3_eq, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+          · simp [v, hx_0, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
+          · simp [v, hx_1, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
+          · simp [hx7_2_eq, d₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
+          · simp [hx7_3_eq, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
         · -- Right disjunct: `(1/16)² < x₀² + x₁² + x₃²` and `13/8 ≤ x 2`!
           push Not at h16
           right; exact ⟨hx2_ge_138, Or.inl (by nlinarith [sq_nonneg (x 3)])⟩

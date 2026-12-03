@@ -1,5 +1,6 @@
 import Poincare4DModern.Core.BKKPR17_18SymContractGlue4D
 import Poincare4DModern.Core.BKKPR17_18AmbientTransv4D
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # BKKPR Chapters 17–18 — Smooth 4D Plateau Shifts & Torus Push-Off Diffeomorphisms (`BKKPR17_18PushOffCore4D`)
@@ -76,11 +77,11 @@ lemma deriv_smoothPlateau1D_bound {a₀ a₁ b₁ b₀ : ℝ} (ha : a₀ < a₁)
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |deriv (smoothPlateau1D a₀ a₁ b₁ b₀) t| ≤ C := by
   have hcd : ContDiff ℝ ∞ (smoothPlateau1D a₀ a₁ b₁ b₀) := contDiff_smoothPlateau1D a₀ a₁ b₁ b₀
   have hcont : Continuous (deriv (smoothPlateau1D a₀ a₁ b₁ b₀)) :=
-    (contDiff_one_iff_deriv.mp (hcd.of_le (by simp))).2.continuous
+    (contDiff_one_iff_deriv.mp (hcd.of_le (by simp))).2
   obtain ⟨B, hB⟩ := (isCompact_Icc (a := a₀ - 1) (b := b₀ + 1)).exists_bound_of_continuousOn hcont.continuousOn
   refine ⟨max 1 B, lt_of_lt_of_le zero_lt_one (le_max_left _ _), fun t => ?_⟩
   by_cases ht : t ∈ Set.Icc (a₀ - 1) (b₀ + 1)
-  · exact (by simpa [Real.norm_eq_abs] using hB t ht).trans (le_max_right _ _)
+  · exact le_trans (by simpa [Real.norm_eq_abs] using hB t ht) (le_max_right _ _)
   · have hev : smoothPlateau1D a₀ a₁ b₁ b₀ =ᶠ[𝓝 t] fun _ => (0 : ℝ) := by
       have hopen : IsOpen (Set.Icc a₀ b₀)ᶜ := isClosed_Icc.isOpen_compl
       have hmem : t ∈ (Set.Icc a₀ b₀)ᶜ := fun h => ht ⟨by linarith only [h.1], by linarith only [h.2]⟩
@@ -108,7 +109,7 @@ lemma contDiff_coordShift4D (k : Fin 4) (a₀ a₁ b₁ b₀ : Fin 4 → ℝ) (c
           smoothPlateau1D (a₀ 1) (a₁ 1) (b₁ 1) (b₀ 1) (z 1) *
           smoothPlateau1D (a₀ 2) (a₁ 2) (b₁ 2) (b₀ 2) (z 2) *
           smoothPlateau1D (a₀ 3) (a₁ 3) (b₁ 3) (b₀ 3) (z 3) := by
-      ext z; simp [Fin.prod_univ_four]; ring
+      ext z; simp [Fin.prod_univ_four]
     rw [hEq]
     exact (((hp 0).mul (hp 1)).mul (hp 2)).mul (hp 3)
   · exact (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
@@ -399,11 +400,11 @@ theorem exists_openEmb_plateauShift4D
     have hhi_id : g z_hi = z_hi := hg_id_out z_hi fun h => by
       have h1 := (h k).2; simp [z_hi] at h1
     have hle1 : a₀ k ≤ g z k := by
-      have h := hg_mono z_lo z hlo_oth (by simp [z_lo, hzk.1.le])
-      simpa [hlo_id, z_lo] using h
+      have h : g z_lo k ≤ g z k := hg_mono z_lo z hlo_oth (by simp [z_lo, hzk.1.le])
+      rw [hlo_id] at h; simpa [z_lo] using h
     have hle2 : g z k ≤ b₀ k := by
-      have h := hg_mono z z_hi hhi_oth (by simp [z_hi, hzk.2.le])
-      simpa [hhi_id, z_hi] using h
+      have h : g z k ≤ g z_hi k := hg_mono z z_hi hhi_oth (by simp [z_hi, hzk.2.le])
+      rw [hhi_id] at h; simpa [z_hi] using h
     have hne1 : g z k ≠ a₀ k := fun hEq => by
       have h1 : g z = g z_lo := by
         ext i; by_cases hi : i = k
@@ -566,7 +567,7 @@ lemma rotAngle2D_torusUnitAngle {θ : Euc2} (hθn : ‖θ‖ = 1) (hθ0 : θ 0 <
     rw [Real.cos_two_mul', hcos_a, hsin_a]
     have hs : √(1 + t ^ 2) ^ 2 = 1 + t ^ 2 := Real.sq_sqrt h1t_pos.le
     change (√(1 + t ^ 2))⁻¹ ^ 2 - (t / √(1 + t ^ 2)) ^ 2 = -(θ 0)
-    rw [inv_pow, div_pow, hs]
+    rw [inv_pow, div_pow t (√(1 + t ^ 2)), hs]
     have : (1 + t ^ 2)⁻¹ - t ^ 2 / (1 + t ^ 2) = (1 - t ^ 2) / (1 + t ^ 2) := by
       rw [inv_eq_one_div]; ring
     rw [this, h1t]
@@ -731,16 +732,16 @@ lemma torusPolarAngleChart4D_maps {s : ℝ} (hs : s = 1 ∨ s = -1) {q : Euc4} (
       ‖(euc4ToEuc2Prod (torusPolarAngleChart4D s q)).2‖ < 3 / 2
     unfold torusPolarAngleChart4D torusThickMap
     rw [euc4ToEuc2Prod_euc2ProdToEuc4]
-    have h0 := PiLp.norm_apply_le v (0 : Fin 2); rw [Real.norm_eq_abs] at h0
-    have h1 := PiLp.norm_apply_le v (1 : Fin 2); rw [Real.norm_eq_abs] at h1
-    have hp0 : 0 < 1 + (1 / 4 : ℝ) * v 0 := by linarith only [(abs_le.mp (h0.trans hv_le2.le)).1]
-    have hp1 : 0 < 1 + (1 / 4 : ℝ) * v 1 := by linarith only [(abs_le.mp (h1.trans hv_le2.le)).1]
+    have h0 := lt_of_le_of_lt (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v (0 : Fin 2)) hv_le2
+    have h1 := lt_of_le_of_lt (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v (1 : Fin 2)) hv_le2
+    have hp0 : 0 < 1 + (1 / 4 : ℝ) * v 0 := by linarith only [(abs_lt.mp h0).1]
+    have hp1 : 0 < 1 + (1 / 4 : ℝ) * v 1 := by linarith only [(abs_lt.mp h1).1]
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, hθn, mul_one,
       norm_smul, Real.norm_eq_abs, abs_of_pos hp1, hφn, mul_one]
-    refine ⟨by linarith only [(abs_le.mp (h0.trans hv_le2.le)).1],
-      by linarith only [(abs_le.mp (h0.trans hv_le2.le)).2],
-      by linarith only [(abs_le.mp (h1.trans hv_le2.le)).1],
-      by linarith only [(abs_le.mp (h1.trans hv_le2.le)).2]⟩
+    refine ⟨by linarith only [(abs_lt.mp h0).1],
+      by linarith only [(abs_lt.mp h0).2],
+      by linarith only [(abs_lt.mp h1).1],
+      by linarith only [(abs_lt.mp h1).2]⟩
   have hinv_θ : torusThickInvTheta (torusPolarAngleChart4D s q) = rotAngle2D (q 0) torusAntiE0 := by
     unfold torusPolarAngleChart4D torusThickMap torusThickInvTheta
     rw [euc4ToEuc2Prod_euc2ProdToEuc4]
@@ -861,7 +862,7 @@ lemma torusPolarAngleChart4D_rightInv {s : ℝ} (hs : s = 1 ∨ s = -1) {w : Euc
     ext i; fin_cases i
     · change s * ‖v‖ * Real.cos (Real.arctan (v 1 / v 0)) = v 0
       rw [Real.cos_arctan, hsq]
-      calc s * ‖v‖ * (‖v‖ / (s * v 0))⁻¹ = s ^ 2 * v 0 := by field_simp [hvn_pos.ne', hsv0.ne']
+      calc s * ‖v‖ * (1 / (‖v‖ / (s * v 0))) = s ^ 2 * v 0 := by field_simp [hvn_pos.ne', hsv0.ne']
         _ = v 0 := by rw [hs2, one_mul]
     · change s * ‖v‖ * Real.sin (Real.arctan (v 1 / v 0)) = v 1
       rw [Real.sin_arctan, hsq]
@@ -1288,8 +1289,10 @@ theorem exists_torusV0Shift_diffeo
         unfold torusThickMap; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, hθn, mul_one,
           norm_smul, Real.norm_eq_abs, abs_of_pos hp1, hφn, mul_one]
-        exact ⟨by linarith only [(abs_le.mp hv0'_abs).1], by linarith only [(abs_le.mp hv0'_abs).2],
-          by linarith only [(abs_le.mp hv1_abs).1], by linarith only [(abs_le.mp hv1_abs).2]⟩
+        exact ⟨by change _ < 1 + 1 / 4 * sliceV0 _ _ _; linarith only [(abs_le.mp hv0'_abs).1],
+          by change 1 + 1 / 4 * sliceV0 _ _ _ < _; linarith only [(abs_le.mp hv0'_abs).2],
+          by change _ < 1 + 1 / 4 * (torusThickInvV w) 1; linarith only [(abs_le.mp hv1_abs).1],
+          by change 1 + 1 / 4 * (torusThickInvV w) 1 < _; linarith only [(abs_le.mp hv1_abs).2]⟩
       have hθ' : torusThickInvTheta (g w) = torusThickInvTheta w := by
         rw [hgEq]
         change ‖(euc4ToEuc2Prod (torusThickMap (torusThickInvTheta w) (torusThickInvPhi w) v')).1‖⁻¹ •
@@ -1378,8 +1381,10 @@ theorem exists_torusV0Shift_diffeo
           unfold w_pre torusThickMap; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, hθn, mul_one,
             norm_smul, Real.norm_eq_abs, abs_of_pos hp1, hφn, mul_one]
-          exact ⟨by linarith only [(abs_le.mp hx₀_abs).1], by linarith only [(abs_le.mp hx₀_abs).2],
-            by linarith only [(abs_le.mp hv1_abs).1], by linarith only [(abs_le.mp hv1_abs).2]⟩
+          exact ⟨by change _ < 1 + 1 / 4 * x₀; linarith only [(abs_le.mp hx₀_abs).1],
+            by change 1 + 1 / 4 * x₀ < _; linarith only [(abs_le.mp hx₀_abs).2],
+            by change _ < 1 + 1 / 4 * (torusThickInvV y) 1; linarith only [(abs_le.mp hv1_abs).1],
+            by change 1 + 1 / 4 * (torusThickInvV y) 1 < _; linarith only [(abs_le.mp hv1_abs).2]⟩
         have hθ_pre : torusThickInvTheta w_pre = torusThickInvTheta y := by
           change ‖(euc4ToEuc2Prod w_pre).1‖⁻¹ • (euc4ToEuc2Prod w_pre).1 = torusThickInvTheta y
           unfold w_pre torusThickMap; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
@@ -1413,9 +1418,12 @@ theorem exists_torusV0Shift_diffeo
     · have hinj : Function.Injective (fderiv ℝ g w) := by
         rw [injective_iff_map_eq_zero]; intro ξ hξ
         have hdiff := hg_cd.differentiable (by simp) w
-        have hθ_d := (contDiff_fst.comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
-        have hφ_d := ((contDiff_fst.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
-        have hv_d := ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
+        have hθ_d : DifferentiableAt ℝ torusThickInvTheta w :=
+          (contDiff_fst.comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
+        have hφ_d : DifferentiableAt ℝ torusThickInvPhi w :=
+          ((contDiff_fst.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
+        have hv_d : DifferentiableAt ℝ torusThickInvV w :=
+          ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hU.1) |>.differentiableAt (by simp)
         have hθ_ev : torusThickInvTheta ∘ g =ᶠ[𝓝 w] torusThickInvTheta := by
           filter_upwards [hUdom_open.mem_nhds hU] with z hz
           by_cases hKz : z ∈ K_g
@@ -1435,9 +1443,12 @@ theorem exists_torusV0Shift_diffeo
           by_cases hKw : w ∈ K_g
           · exact hW_dom (hg_pres w (hKg_sub_W hKw)).1
           · rw [hg_id_K w hKw]; exact hU.1
-        have hθ_dg := (contDiff_fst.comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
-        have hφ_dg := ((contDiff_fst.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
-        have hv_dg := ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
+        have hθ_dg : DifferentiableAt ℝ torusThickInvTheta (g w) :=
+          (contDiff_fst.comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
+        have hφ_dg : DifferentiableAt ℝ torusThickInvPhi (g w) :=
+          ((contDiff_fst.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
+        have hv_dg : DifferentiableAt ℝ torusThickInvV (g w) :=
+          ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt (isOpen_torusThickOpenDom.mem_nhds hgw_dom) |>.differentiableAt (by simp)
         have hξθ : fderiv ℝ torusThickInvTheta w ξ = 0 := by
           have hc := (hθ_dg.hasFDerivAt.comp w hdiff.hasFDerivAt).congr_of_eventuallyEq hθ_ev.symm
           have h := DFunLike.congr_fun (hc.unique hθ_d.hasFDerivAt) ξ
@@ -1477,20 +1488,19 @@ theorem exists_torusV0Shift_diffeo
           have hfd2 := (hv1_d.smul hφ_d.hasFDerivAt).congr_of_eventuallyEq h2_ev.symm
           have hfst : (euc4ToEuc2Prod ξ).1 = c₀ • ((1 / 4 : ℝ) • torusThickInvTheta w) := by
             have hu := DFunLike.congr_fun (hfd1.unique euc4FstCLM.hasFDerivAt) ξ
-            simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-              ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
-              hξθ, smul_zero, zero_add] at hu
-            change euc4FstCLM ξ = _; rw [← hu, smul_smul]; congr 1; change (1 / 4 : ℝ) * c₀ = c₀ * (1 / 4 : ℝ); ring
+            simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
+              ContinuousLinearMap.comp_apply, hξθ, smul_zero, zero_add] at hu
+            change euc4FstCLM ξ = _; rw [← hu, smul_smul]; congr 1
+            change (1 / 4 : ℝ) * c₀ = c₀ * (1 / 4 : ℝ); ring
           have hsnd : (euc4ToEuc2Prod ξ).2 = 0 := by
             have hu := DFunLike.congr_fun (hfd2.unique euc4SndCLM.hasFDerivAt) ξ
-            simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-              ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
-              hξφ, smul_zero, zero_add] at hu
-            change (1 / 4 : ℝ) * (fderiv ℝ torusThickInvV w ξ) 1 • torusThickInvPhi w = euc4SndCLM ξ at hu
+            simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
+              ContinuousLinearMap.comp_apply, hξφ, smul_zero, zero_add] at hu
+            change ((1 / 4 : ℝ) * (fderiv ℝ torusThickInvV w ξ) 1) • torusThickInvPhi w = euc4SndCLM ξ at hu
             rw [hξv1, mul_zero, zero_smul] at hu
             exact hu.symm
           conv_lhs => rw [← euc2ProdToEuc4_euc4ToEuc2Prod ξ]
-          rw [hfst, hsnd]
+          rw [show euc4ToEuc2Prod ξ = ((euc4ToEuc2Prod ξ).1, (euc4ToEuc2Prod ξ).2) from rfl, hfst, hsnd]
           ext i; fin_cases i <;> simp [euc2ProdToEuc4]
         -- Differentiate along `curve t := torusThickMap (θ w) (φ w) ![v₀ + t, v₁]`:
         let curve : ℝ → Euc4 := fun t =>
@@ -1502,14 +1512,15 @@ theorem exists_torusV0Shift_diffeo
           dsimp only [curve]; rw [hvEq, torusThickMap_torusThickInv hU.1]
         have hcurve_d : HasDerivAt curve (euc2ProdToEuc4 ((1 / 4 : ℝ) • torusThickInvTheta w, 0)) 0 := by
           have hlin : curve = fun t => w + t • euc2ProdToEuc4 ((1 / 4 : ℝ) • torusThickInvTheta w, 0) := by
-            ext t i
+            funext t
+            conv_rhs => arg 1; rw [← torusThickMap_torusThickInv hU.1]
             dsimp only [curve, torusThickMap]
-            conv_rhs => rw [← torusThickMap_torusThickInv hU.1]
-            unfold torusThickMap
-            fin_cases i <;>
-              (simp only [euc2ProdToEuc4, WithLp.ofLp_toLp, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
-                Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-                Matrix.head_cons, Matrix.tail_cons, PiLp.zero_apply, mul_zero, add_zero]; ring)
+            change euc2ProdToEuc4CLM _ = euc2ProdToEuc4CLM _ + t • euc2ProdToEuc4CLM _
+            rw [← map_smul, ← map_add]
+            congr 1; apply Prod.ext
+            · simp only [Prod.fst_add, Prod.smul_fst, Matrix.cons_val_zero]
+              rw [smul_smul, ← add_smul]; congr 1; ring
+            · simp only [Prod.snd_add, Prod.smul_snd, Matrix.cons_val_one, Matrix.cons_val_zero, smul_zero, add_zero]
           rw [hlin]
           have h1 := (hasDerivAt_id (0 : ℝ)).smul_const (euc2ProdToEuc4 ((1 / 4 : ℝ) • torusThickInvTheta w, 0))
           exact (h1.const_add w).congr_deriv (one_smul ℝ _)
@@ -1534,10 +1545,12 @@ theorem exists_torusV0Shift_diffeo
           have hθt : torusThickInvTheta (curve t) = torusThickInvTheta w := by
             change ‖(euc4ToEuc2Prod (curve t)).1‖⁻¹ • (euc4ToEuc2Prod (curve t)).1 = torusThickInvTheta w
             unfold curve torusThickMap; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+            simp only [Matrix.cons_val_zero]
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0_t, hθn, mul_one, smul_smul, inv_mul_cancel₀ hp0_t.ne', one_smul]
           have hφt : torusThickInvPhi (curve t) = torusThickInvPhi w := by
             change ‖(euc4ToEuc2Prod (curve t)).2‖⁻¹ • (euc4ToEuc2Prod (curve t)).2 = torusThickInvPhi w
             unfold curve torusThickMap; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+            simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp1_w, hφn, mul_one, smul_smul, inv_mul_cancel₀ hp1_w.ne', one_smul]
           have hvt : torusThickInvV (curve t) = WithLp.toLp 2 ![(torusThickInvV w) 0 + t, (torusThickInvV w) 1] := by
             unfold curve torusThickMap torusThickInvV; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
@@ -1779,8 +1792,8 @@ lemma sheared_u_bounds_pos {ρ₀ v₀ v₁ : ℝ} (hρ0 : 0 < ρ₀) (hρ16 : �
     nlinarith only [hvn_le, this, Real.sqrt_nonneg (v₀ ^ 2 + v₁ ^ 2)]
   have hR_pos : 0 < R := by dsimp only [R]; linarith only [hρ0]
   have hRv1_pos : 0 < R ^ 2 - v₁ ^ 2 := by dsimp only [R]; nlinarith only [hρ0, hv1_sq]
-  have hsqrt_le_R : √(R ^ 2 - v₁ ^ 2) ≤ R := by
-    rw [← Real.sqrt_sq hR_pos.le]; exact Real.sqrt_le_sqrt (by linarith only [sq_nonneg v₁])
+  have hsqrt_le_R : √(R ^ 2 - v₁ ^ 2) ≤ R :=
+    (Real.sqrt_le_sqrt (by linarith only [sq_nonneg v₁])).trans_eq (Real.sqrt_sq hR_pos.le)
   have hv0_ge : 63 / 64 ≤ v₀ := by nlinarith only [hv_sq_gt, hv1_sq, hv0_nn]
   constructor
   · dsimp only [R] at hsqrt_le_R; linarith only [hv0_ge, hsqrt_le_R, hρ16]
@@ -1796,13 +1809,14 @@ coordinate `u = v₀ + (√(R² - v₁²) - 1)` lies in `[-1 + ρ₀ / 6, -15/16
 lemma sheared_u_bounds_neg {ρ₀ v₀ v₁ : ℝ} (hρ0 : 0 < ρ₀) (hρ16 : ρ₀ ≤ 1 / 16)
     (hv0_np : v₀ ≤ 0) (hv1 : |v₁| ≤ 1 / 24)
     (hvn_gt : 1 < √(v₀ ^ 2 + v₁ ^ 2)) (hvn_le : √(v₀ ^ 2 + v₁ ^ 2) ≤ 1 + ρ₀ / 2) :
-    let R := 1 + 3 * ρ₀ / 4
+    let R := 1 + 3 * ρ₀ / 4;
     -(1 : ℝ) + ρ₀ / 6 ≤ v₀ + (√(R ^ 2 - v₁ ^ 2) - 1) ∧ v₀ + (√(R ^ 2 - v₁ ^ 2) - 1) ≤ -(15 / 16 : ℝ) := by
   intro R
   have hpos := sheared_u_bounds_pos hρ0 hρ16 (v₀ := -v₀) (v₁ := v₁) (by linarith) hv1
     (by simpa [neg_sq] using hvn_gt) (by simpa [neg_sq] using hvn_le)
   constructor <;> linarith only [hpos.1, hpos.2]
 
+set_option maxHeartbeats 1200000 in
 /-- **3-Step `C_A` Band Push-Off Diffeomorphism (`pushOff_CA_band_diffeo`)**:
 Composes `g_+`, `g_-` (in `torusPolarAngleChart4D 1`, pushing `|β| ≥ 85/1024` into the `R_tube / 3`
 puncture window `[π - R_tube / 12, π - R_tube / 24)`) with `Φ_drop_A` (`exists_torusV0Shift_diffeo`,
@@ -1813,7 +1827,6 @@ uniform over ALL `φ ∈ S¹` with exact spherical cutoff `‖v‖ = 1 + 3*ρ₀
   - `|v₁| ≥ 1/24` ⇒ `¬ SymTorusInvariant R_tube w'` AND `|v₁'| ≥ 1/24`,
   - `|v₁| < 1/24 ∧ |β| ≥ 85/1024` ⇒ `¬ SymTorusInvariant R_tube w'` AND `3 < |β'|`,
   - `|v₁| < 1/24 ∧ ‖v‖ ≤ 1 + ρ₀ / 2` ⇒ `¬ SymTorusInvariant R_tube w'` AND `‖v'‖ < 1` (`w' ∈ modelPuncturedTorus4DInt`)! -/
-set_option maxHeartbeats 1200000 in
 theorem pushOff_CA_band_diffeo
     {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
     {W_tor : Set Euc4} {F : Euc4 → M} {inv : M → Euc4}
@@ -1895,7 +1908,7 @@ theorem pushOff_CA_band_diffeo
     rw [hFpol_img] at hy; rcases hy with ⟨w, ⟨hwW, hwI⟩, rfl⟩
     change F (torusPolarAngleChart4D 1 (torusPolarAngleChartInv4D (inv (F w)))) = F w
     rw [hleft w hwW, (torusPolarAngleChart4D_rightInv (Or.inl rfl) hwI).2]
-  have hpi3 : (3 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d2]
+  have hpi3 : (31 / 10 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d2]
   have hpol_box_sub : ∀ (a₀ b₀ : Fin 4 → ℝ),
       -1 / 4 ≤ a₀ 0 → b₀ 0 ≤ 1 / 4 →
       -(Real.pi - R_tube / 48) ≤ a₀ 1 → b₀ 1 ≤ Real.pi - R_tube / 48 →
@@ -2241,9 +2254,9 @@ theorem pushOff_CA_band_diffeo
             rw [← euc2_norm_sq_expand]; dsimp only [R]; nlinarith only [hr_lt, norm_nonneg (torusThickInvV w), hρ0]
           have hv0_lt_rt : (torusThickInvV w) 0 < √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) := by
             rw [Real.lt_sqrt hv0_2_pos.le]; linarith only [hsq]
-          have hrt_le_R : √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) ≤ R := by
-            rw [← Real.sqrt_sq (show (0 : ℝ) ≤ R by dsimp [R]; linarith only [hρ0])]
-            exact Real.sqrt_le_sqrt (by linarith only [sq_nonneg ((torusThickInvV w) 1)])
+          have hrt_le_R : √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) ≤ R :=
+            (Real.sqrt_le_sqrt (by linarith only [sq_nonneg ((torusThickInvV w) 1)])).trans_eq
+              (Real.sqrt_sq (show (0 : ℝ) ≤ R by dsimp [R]; linarith only [hρ0]))
           dsimp [a₀d, b₀d]; constructor
           · dsimp only [R] at hrt_le_R; linarith only [hv0_2_pos, hrt_le_R, hρ16]
           · linarith only [hv0_lt_rt]
@@ -2284,7 +2297,11 @@ theorem pushOff_CA_band_diffeo
           · exact absurd rfl hj
           · exact ⟨hr_ge, hr_lt.le⟩
           · exact abs_le.mp hγ
+        have hα_q : |q 0| ≤ R_tube / 16 := hα
         have hβ_q : |q 1| ≤ 3 / 16 := hβ
+        have hr_ge_q : 1 + 2 * ε_min ≤ q 2 := hr_ge
+        have hr_lt_q : q 2 < 1 + 3 * ρ₀ / 4 := hr_lt
+        have hγ_q : |q 3| ≤ 3 / 16 := hγ
         have hβ_ge_q : 85 / 1024 ≤ |q 1| := hβ_ge
         rcases le_or_gt 0 (q 1) with hpos | hneg
         · have hq1_ge : 85 / 1024 ≤ q 1 := by rwa [abs_of_nonneg hpos] at hβ_ge_q
@@ -2293,10 +2310,10 @@ theorem pushOff_CA_band_diffeo
           have hlo_a1 : ∀ j ≠ (1 : Fin 4), q_lo j ∈ Set.Icc (a₁p j) (b₁p j) := fun j hj => by rw [hlo_oth j hj]; exact hoth_p j hj
           have hloW : q_lo ∈ W_pol := hbox_p fun i => by
             fin_cases i
-            · exact ⟨by dsimp [a₀p]; linarith only [(abs_le.mp hα).1, hR0], by dsimp [b₀p]; linarith only [(abs_le.mp hα).2, hR0]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hα_q).1, hR0], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hα_q).2, hR0]⟩
             · exact ⟨by dsimp [q_lo, a₀p]; norm_num, by dsimp [q_lo, b₀p]; linarith only [hR1024, hpi3]⟩
-            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [hr_ge, hε0], by dsimp [q_lo, b₀p]; linarith only [hr_lt, hρ0]⟩
-            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hγ).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hγ).2]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [hr_ge_q, hε0], by dsimp [q_lo, b₀p]; linarith only [hr_lt_q, hρ0]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hγ_q).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hγ_q).2]⟩
           obtain ⟨q_lo', hqlo'W, hlo'Eq, -, hlo'1⟩ := hgp_core q_lo hlo_a1 ⟨le_rfl, le_rfl⟩
           have hmono := hgp_mono q_lo hloW q hqW hlo_oth (by simpa [q_lo] using hq1_ge)
           rw [hlo'Eq, hEq1, hleft_pol _ hqlo'W, hleft_pol _ hq1W, hlo'1] at hmono
@@ -2325,10 +2342,10 @@ theorem pushOff_CA_band_diffeo
             rw [← hhi_oth j hj, hq1q]; exact hoth_m j hj
           have hhiW : q_hi ∈ W_pol := hbox_m fun i => by
             fin_cases i
-            · exact ⟨by dsimp [a₀m]; linarith only [(abs_le.mp hα).1, hR0], by dsimp [b₀m]; linarith only [(abs_le.mp hα).2, hR0]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hα_q).1, hR0], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hα_q).2, hR0]⟩
             · exact ⟨by dsimp [q_hi, a₀m]; linarith only [hR1024, hpi3], by dsimp [q_hi, b₀m]; norm_num⟩
-            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [hr_ge, hε0], by dsimp [q_hi, b₀m]; linarith only [hr_lt, hρ0]⟩
-            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hγ).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hγ).2]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [hr_ge_q, hε0], by dsimp [q_hi, b₀m]; linarith only [hr_lt_q, hρ0]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hγ_q).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hγ_q).2]⟩
           obtain ⟨q_hi', hqhi'W, hhi'Eq, -, hhi'1⟩ := hgm_core q_hi hhi_a1 ⟨le_rfl, le_rfl⟩
           have hmono := hgm_mono q1 hq1W q_hi hhiW hhi_oth (by rw [hq1q]; simpa [q_hi] using hq1_le)
           rw [hEq2, hhi'Eq, hleft_pol _ hq2W, hleft_pol _ hqhi'W, hhi'1] at hmono
@@ -2357,7 +2374,9 @@ theorem pushOff_CA_band_diffeo
         · have hsq : ‖(euc4ToEuc2Prod qloc).1‖ ^ 2 ≤ (R_tube / 3) ^ 2 := by
             rw [show (euc4ToEuc2Prod qloc).1 = WithLp.toLp 2 ![q 0, y_ang] by simp [qloc, euc4ToEuc2Prod_euc2ProdToEuc4]]
             rw [euc2_norm_sq_expand]; simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one]
-            have h1 : (q 0) ^ 2 ≤ (R_tube / 16) ^ 2 := by rw [← sq_abs]; nlinarith only [hα, abs_nonneg (q 0)]
+            have h1 : (q 0) ^ 2 ≤ (R_tube / 16) ^ 2 := by
+              have hα_q : |q 0| ≤ R_tube / 16 := hα
+              rw [← sq_abs]; nlinarith only [hα_q, abs_nonneg (q 0)]
             have h2 : y_ang ^ 2 ≤ (R_tube / 12) ^ 2 := by rw [← sq_abs]; nlinarith only [hy_abs, abs_nonneg y_ang]
             nlinarith only [h1, h2, hR0]
           nlinarith only [hsq, norm_nonneg (euc4ToEuc2Prod qloc).1, hR0]
@@ -2448,13 +2467,13 @@ theorem pushOff_CA_band_diffeo
         nlinarith only [hsq, norm_nonneg (torusThickInvV w3')]
       exact ⟨fun hinv => by linarith only [hv0_le, hinv.2.2.2.1 ⟨hvn3_32, hθ_bds.2, by linarith only [hθ_bds.1]⟩], hvn_lt1⟩
 
+set_option maxHeartbeats 1200000 in
 /-- **3-Step `C_B` Band Push-Off Diffeomorphism (`pushOff_CB_band_diffeo`)**:
 Exact symmetric mirror of `pushOff_CA_band_diffeo` for `C_B` (`s = -1`, `usePhi = true`):
 - `g_+`, `g_-` in `torusPolarAngleChart4D (-1)` push `|α| ≥ 85/1024` into `[2, 5/2)` (where `θ₀ > 0 > -1/2`,
   violating the B-wall bound from `symmetricContractSurfaceStage` for ALL `v₀`!),
 - `Φ_lift` (`exists_torusV0Shift_diffeo`, uniform over ALL `θ ∈ S¹` with exact spherical cutoff `‖v‖ = 1 + 3*ρ₀/4`)
   lifts `v₀ ∈ [-1 - ρ₀/2, -15/16]` rigidly to `[-1/16, 1/8]` (`v₀' > -1/6`, `‖v'‖ < 1`), violating Clause 5! -/
-set_option maxHeartbeats 1200000 in
 theorem pushOff_CB_band_diffeo
     {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
     {W_tor : Set Euc4} {F : Euc4 → M} {inv : M → Euc4}
@@ -2537,7 +2556,7 @@ theorem pushOff_CB_band_diffeo
     rw [hFpol_img] at hy; rcases hy with ⟨w, ⟨hwW, hwI⟩, rfl⟩
     change F (torusPolarAngleChart4D (-1) (torusPolarAngleChartInv4D (inv (F w)))) = F w
     rw [hleft w hwW, (torusPolarAngleChart4D_rightInv (Or.inr rfl) hwI).2]
-  have hpi3 : (3 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d2]
+  have hpi3 : (31 / 10 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d2]
   have hpol_box_sub : ∀ (a₀ b₀ : Fin 4 → ℝ),
       -(5 / 2 : ℝ) ≤ a₀ 0 → b₀ 0 ≤ 5 / 2 →
       -1 / 4 ≤ a₀ 1 → b₀ 1 ≤ 1 / 4 →
@@ -2865,9 +2884,9 @@ theorem pushOff_CB_band_diffeo
             have : -((torusThickInvV w) 0) < √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) := by
               rw [Real.lt_sqrt (by linarith only [hv0_2_neg])]; nlinarith only [hsq]
             linarith only [this]
-          have hrt_le_R : √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) ≤ R := by
-            rw [← Real.sqrt_sq (show (0 : ℝ) ≤ R by dsimp [R]; linarith only [hρ0])]
-            exact Real.sqrt_le_sqrt (by linarith only [sq_nonneg ((torusThickInvV w) 1)])
+          have hrt_le_R : √(R ^ 2 - ((torusThickInvV w) 1) ^ 2) ≤ R :=
+            (Real.sqrt_le_sqrt (by linarith only [sq_nonneg ((torusThickInvV w) 1)])).trans_eq
+              (Real.sqrt_sq (show (0 : ℝ) ≤ R by dsimp [R]; linarith only [hρ0]))
           dsimp [a₀d, b₀d]; constructor
           · linarith only [hv0_gt_rt]
           · dsimp only [R] at hrt_le_R; linarith only [hv0_2_neg, hrt_le_R, hρ16]
@@ -2907,6 +2926,10 @@ theorem pushOff_CB_band_diffeo
           · exact ⟨hr_ge, hr_lt.le⟩
           · exact abs_le.mp hγ
         have hα_q : |q 0| ≤ 3 / 16 := hα
+        have hβ_q : |q 1| ≤ 1 / 512 := hβ
+        have hr_ge_q : 1 + 2 * ε_min ≤ q 2 := hr_ge
+        have hr_lt_q : q 2 < 1 + 3 * ρ₀ / 4 := hr_lt
+        have hγ_q : |q 3| ≤ 3 / 16 := hγ
         have hα_ge_q : 85 / 1024 ≤ |q 0| := hα_ge
         rcases le_or_gt 0 (q 0) with hpos | hneg
         · have hq0_ge : 85 / 1024 ≤ q 0 := by rwa [abs_of_nonneg hpos] at hα_ge_q
@@ -2916,9 +2939,9 @@ theorem pushOff_CB_band_diffeo
           have hloW : q_lo ∈ W_pol := hbox_p fun i => by
             fin_cases i
             · exact ⟨by dsimp [q_lo, a₀p]; norm_num, by dsimp [q_lo, b₀p]; norm_num⟩
-            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hβ).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hβ).2]⟩
-            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [hr_ge, hε0], by dsimp [q_lo, b₀p]; linarith only [hr_lt, hρ0]⟩
-            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hγ).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hγ).2]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hβ_q).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hβ_q).2]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [hr_ge_q, hε0], by dsimp [q_lo, b₀p]; linarith only [hr_lt_q, hρ0]⟩
+            · exact ⟨by dsimp [q_lo, a₀p]; linarith only [(abs_le.mp hγ_q).1], by dsimp [q_lo, b₀p]; linarith only [(abs_le.mp hγ_q).2]⟩
           obtain ⟨q_lo', hqlo'W, hlo'Eq, -, hlo'0⟩ := hgp_core q_lo hlo_a1 ⟨le_rfl, le_rfl⟩
           have hmono := hgp_mono q_lo hloW q hqW hlo_oth (by simpa [q_lo] using hq0_ge)
           rw [hlo'Eq, hEq1, hleft_pol _ hqlo'W, hleft_pol _ hq1W, hlo'0] at hmono
@@ -2945,9 +2968,9 @@ theorem pushOff_CB_band_diffeo
           have hhiW : q_hi ∈ W_pol := hbox_m fun i => by
             fin_cases i
             · exact ⟨by dsimp [q_hi, a₀m]; norm_num, by dsimp [q_hi, b₀m]; norm_num⟩
-            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hβ).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hβ).2]⟩
-            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [hr_ge, hε0], by dsimp [q_hi, b₀m]; linarith only [hr_lt, hρ0]⟩
-            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hγ).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hγ).2]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hβ_q).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hβ_q).2]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [hr_ge_q, hε0], by dsimp [q_hi, b₀m]; linarith only [hr_lt_q, hρ0]⟩
+            · exact ⟨by dsimp [q_hi, a₀m]; linarith only [(abs_le.mp hγ_q).1], by dsimp [q_hi, b₀m]; linarith only [(abs_le.mp hγ_q).2]⟩
           obtain ⟨q_hi', hqhi'W, hhi'Eq, -, hhi'0⟩ := hgm_core q_hi hhi_a1 ⟨le_rfl, le_rfl⟩
           have hmono := hgm_mono q1 hq1W q_hi hhiW hhi_oth (by rw [hq1q]; simpa [q_hi] using hq0_le)
           rw [hEq2, hhi'Eq, hleft_pol _ hq2W, hleft_pol _ hqhi'W, hhi'0] at hmono
@@ -3001,7 +3024,11 @@ theorem pushOff_CB_band_diffeo
         have hv0_w_ge : -(1 + ρ₀ / 2) ≤ (torusThickInvV w) 0 := (abs_le.mp (h0n.trans hvn_le)).1
         linarith only [hv0_eq, hv0_w_ge, hρ16]
       have hv0_le : (torusThickInvV w3') 0 ≤ 1 / 4 := by
-        linarith only [hv0_eq, hv0_np]
+        have hv1_sq : ((torusThickInvV w) 1) ^ 2 ≤ (1 / 24 : ℝ) ^ 2 := by rw [← sq_abs]; nlinarith only [hv1_lt, abs_nonneg ((torusThickInvV w) 1)]
+        have hv0_w_le : (torusThickInvV w) 0 ≤ -(15 / 16 : ℝ) := by
+          have := euc2_norm_sq_expand (torusThickInvV w)
+          nlinarith only [hr_ge, hε0, this, hv1_sq, hv0_np]
+        linarith only [hv0_eq, hv0_w_le]
       have hvn_lt1 : ‖torusThickInvV w3'‖ < 1 := by
         have hsq : ‖torusThickInvV w3'‖ ^ 2 < 1 := by
           rw [euc2_norm_sq_expand, hv1_3_eq]

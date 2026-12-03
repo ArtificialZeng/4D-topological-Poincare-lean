@@ -1,4 +1,5 @@
 import Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart1_4D
+import Poincare4DModern.Outer.BKKPR20_Step2_CobordismSlide5D
 
 /-!
 # BKKPR Ch. 20 Step 2C (Part 2) — Upper-Half Reparametrization, Extended Belt Chart, & Local Straightening
@@ -2149,7 +2150,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
   have hv0_ne : v0 ≠ 0 := fun h0 => by
     have := hf_inj (h0.trans (map_zero L).symm)
     have h1 : e0 0 = (0 : Euc 2) 0 := congrArg (fun z : Euc 2 => z 0) this
-    simp [e0, EuclideanSpace.single_apply] at h1
+    simp [e0, EuclideanSpace.single, Pi.single_apply] at h1
   have hv0_pos : 0 < ‖v0‖ := norm_pos_iff.mpr hv0_ne
   let w0 : Euc4 := ‖v0‖⁻¹ • v0
   have hw0 : ‖w0‖ = 1 := by
@@ -2163,7 +2164,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     have hL : L e1 = L ((α * ‖v0‖⁻¹) • e0) := by rw [map_smul]; exact hv1_eq
     have heq := hf_inj hL
     have h1 : e1 1 = ((α * ‖v0‖⁻¹) • e0) 1 := congrArg (fun z : Euc 2 => z 1) heq
-    simp [e0, e1, EuclideanSpace.single_apply] at h1
+    simp [e0, e1, EuclideanSpace.single, Pi.single_apply] at h1
   have hv1'_pos : 0 < ‖v1'‖ := norm_pos_iff.mpr hv1'_ne
   let w1 : Euc4 := ‖v1'‖⁻¹ • v1'
   have hw1 : ‖w1‖ = 1 := by
@@ -2221,7 +2222,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
         have := congrArg (fun z : Euc 2 => z 1) hdiff
         rw [hπ_fd0] at this; simpa [proj01] using this
       rw [hLd] at h0 h1
-      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, smul_eq_mul,
+      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, smul_eq_mul,
         ↓reduceIte, mul_one, show (0 : Fin 4) ≠ 1 by decide, show (1 : Fin 4) ≠ 0 by decide,
         mul_zero, add_zero, zero_add] at h0 h1
       have hd1 : d 1 = 0 := (mul_eq_zero.mp h1).resolve_right hv1'_pos.ne'
@@ -2310,7 +2311,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
       rw [hQv0, hQv1, smul_add, smul_smul, smul_smul, smul_smul, ← add_assoc, ← add_smul]
     change proj23 (Q (L z)) = 0
     rw [hLz]
-    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
   have hg_fd0 : fderiv ℝ g_raw 0 = 0 := by
     have h1 := fderiv_comp (0 : Euc 2)
       ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt (by rw [hh0]; exact Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt
@@ -2400,13 +2401,13 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
   have hr₀_pos : 0 < r₀ := by positivity
   refine ⟨Φ, r₀, h, hr₀_pos, by dsimp only [r₀]; linarith, ?_, ?_, hh0, ?_, ?_, ?_⟩
   · intro t x hx
-    have hx_fl : Φ_fl.toAmbient.homeo t x = x := by
-      change Φ_fl0.toAmbient.homeo t (x - c) + c = x
-      rw [hfl0_out t (x - c) (by linarith), sub_add_cancel]
+    have hx_fl : ∀ s, Φ_fl.toAmbient.homeo s x = x := fun s => by
+      change Φ_fl0.toAmbient.homeo s (x - c) + c = x
+      rw [hfl0_out s (x - c) (by linarith), sub_add_cancel]
     change (Φ_rot.comp Φ_fl).toAmbient.homeo t x = x
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
     · exact hrot_out _ x hx.le
-    · rw [Homeomorph.trans_apply, hrot_out 1 x hx.le]; exact hx_fl
+    · rw [hrot_out 1 x hx.le]; exact hx_fl _
   · exact hh_cd.mono fun u hu => hrt_sub (by
       rw [Metric.mem_ball, dist_zero_right] at hu ⊢; dsimp only [r₀] at hu; linarith)
   · intro u hu
@@ -2474,7 +2475,7 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
   have hv0_ne : v0 ≠ 0 := fun h0 => by
     have := hf_inj (h0.trans (map_zero L).symm)
     have h1 : e0 0 = (0 : Euc 2) 0 := congrArg (fun z : Euc 2 => z 0) this
-    simp [e0, EuclideanSpace.single_apply] at h1
+    simp [e0, EuclideanSpace.single, Pi.single_apply] at h1
   have hv0_pos : 0 < ‖v0‖ := norm_pos_iff.mpr hv0_ne
   let w0 : Euc4 := ‖v0‖⁻¹ • v0
   have hw0 : ‖w0‖ = 1 := by
@@ -2489,7 +2490,7 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
     have hL : L e1 = L ((α * ‖v0‖⁻¹) • e0) := by rw [map_smul]; exact hv1_eq
     have heq := hf_inj hL
     have h1 : e1 1 = ((α * ‖v0‖⁻¹) • e0) 1 := congrArg (fun z : Euc 2 => z 1) heq
-    simp [e0, e1, EuclideanSpace.single_apply] at h1
+    simp [e0, e1, EuclideanSpace.single, Pi.single_apply] at h1
   have hv1'_pos : 0 < ‖v1'‖ := norm_pos_iff.mpr hv1'_ne
   let w1 : Euc4 := ‖v1'‖⁻¹ • v1'
   have hw1 : ‖w1‖ = 1 := by
@@ -2542,7 +2543,7 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       have h1 : (Q (L d)) 1 = 0 := by
         have := congrArg (fun z : Euc 2 => z 1) hdiff; rw [hπ_fd0] at this; simpa [proj01] using this
       rw [hLd] at h0 h1
-      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, smul_eq_mul,
+      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, smul_eq_mul,
         ↓reduceIte, mul_one, show (0 : Fin 4) ≠ 1 by decide, show (1 : Fin 4) ≠ 0 by decide,
         mul_zero, add_zero, zero_add] at h0 h1
       have hd1 : d 1 = 0 := (mul_eq_zero.mp h1).resolve_right hv1'_pos.ne'
@@ -2629,7 +2630,7 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       change z 0 • Q v0 + z 1 • Q v1 = _
       rw [hQv0, hQv1, smul_add, smul_smul, smul_smul, smul_smul, ← add_assoc, ← add_smul]
     change proj23 (Q (L z)) = 0; rw [hLz]
-    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
   have hg_fd0 : fderiv ℝ g_raw 0 = 0 := by
     have h1 := fderiv_comp (0 : Euc 2)
       ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt (by rw [hh0]; exact Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt
@@ -2720,13 +2721,13 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
   have hr₀_pos : 0 < r₀ := by positivity
   refine ⟨Φ, r_fl, r₀, h, hr₀_pos, by dsimp only [r₀]; linarith, hrfl_le_rmax, ?_, ?_, hh0, ?_, ?_, ?_, ?_⟩
   · intro t x hx
-    have hx_fl : Φ_fl.toAmbient.homeo t x = x := by
-      change Φ_fl0.toAmbient.homeo t (x - c) + c = x
-      rw [hfl0_out t (x - c) (by linarith), sub_add_cancel]
+    have hx_fl : ∀ s, Φ_fl.toAmbient.homeo s x = x := fun s => by
+      change Φ_fl0.toAmbient.homeo s (x - c) + c = x
+      rw [hfl0_out s (x - c) (by linarith), sub_add_cancel]
     change (Φ_rot.comp Φ_fl).toAmbient.homeo t x = x
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
     · exact hrot_out _ x hx.le
-    · rw [Homeomorph.trans_apply, hrot_out 1 x hx.le]; exact hx_fl
+    · rw [hrot_out 1 x hx.le]; exact hx_fl _
   · exact hh_cd.mono fun u hu => hrt_sub (by
       rw [Metric.mem_ball, dist_zero_right] at hu ⊢; dsimp only [r₀] at hu; linarith)
   · intro u hu

@@ -52,7 +52,7 @@ structure Stage3TwoScalePatchOutput
     Function.Bijective (fderiv ℝ (chartAt Euc4 (f_moved z) ∘ f_moved) z)
   collar_eq : ∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
     f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1,
-      η • ((3 / 2 : ℝ) • smoothClamp2D ((3 / 2 : ℝ)⁻¹ • (euc4ToEuc2Prod z).2))))
+      η • ((3 / 2 : ℝ) • smoothClamp2DUnit ((3 / 2 : ℝ)⁻¹ • (euc4ToEuc2Prod z).2))))
   image_subset : ∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
     ‖(euc4ToEuc2Prod z).2‖ ≤ 1 → f_moved z ∈ img_sub
   core_avoids : ∀ p ∈ stage3PatchDomain t_0 s_0, stage3PatchCore f_moved p ∉ K_disj
@@ -101,7 +101,7 @@ theorem Stage3TwoScalePatchOutput.nonempty_iff
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1 →
         Function.Bijective (fderiv ℝ (chartAt Euc4 (f_moved z) ∘ f_moved) z)) ∧
       (∀ z : Euc4, (euc4ToEuc2Prod z).1 ∈ U_P ∩ U_col →
-        f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • ((3 / 2 : ℝ) • smoothClamp2D ((3 / 2 : ℝ)⁻¹ • (euc4ToEuc2Prod z).2))))) ∧
+        f_moved z = f_B (euc2ProdToEuc4 ((euc4ToEuc2Prod z).1, η • ((3 / 2 : ℝ) • smoothClamp2DUnit ((3 / 2 : ℝ)⁻¹ • (euc4ToEuc2Prod z).2))))) ∧
       (∀ z : Euc4, |(euc4ToEuc2Prod z).1 0| ≤ t_0 → |(euc4ToEuc2Prod z).1 1| ≤ s_0 →
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1 → f_moved z ∈ img_sub) ∧
       let f_core : Euc 2 → M := fun p => f_moved (WithLp.toLp 2 ![p 0, p 1, (0 : ℝ), 0])

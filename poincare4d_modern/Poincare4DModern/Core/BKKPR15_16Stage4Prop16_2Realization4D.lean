@@ -1,5 +1,6 @@
 import Poincare4DModern.Core.BKKPR15_16Stage4Prop16_2Gropes4D
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 /-!
 # Smooth realization lemmas for Proposition 16.2
@@ -23,6 +24,12 @@ section Attachments
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
   [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 variable {K : Set M} {b : FramedDiskBoundary M K}
+
+private theorem heightOne_openCaps_subset_caps {N : Type} [MetricSpace N] [ChartedSpace Euc4 N]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ N] {K : Set N} {b : FramedDiskBoundary N K}
+    (G : SmoothModelGrope4D b 1) : G.openCapsCarrier ⊆ G.capsCarrier :=
+  union_subset_union (iUnion_mono fun _ => image_subset_range _ _)
+    (iUnion_mono fun _ => image_subset_range _ _)
 
 private theorem heightOne_body_eq (G : SmoothModelGrope4D b 1) :
     G.bodyCarrier = G.stage.toThickened.thickening :=
@@ -130,6 +137,487 @@ theorem prop16_2_stage2_from_smooth_caps (S : SmoothModelSurfaceStage4D b)
   | inr j => exact (hCaps (.inr j)).mono_right hUnion
 
 end Attachments
+
+section EuclideanBasisB
+
+private theorem realization_fst_apply (x : Euc4) :
+    euc4FstCLM x = (euc4ToEuc2Prod x).1 := rfl
+
+private theorem realization_snd_apply (x : Euc4) :
+    euc4SndCLM x = (euc4ToEuc2Prod x).2 := rfl
+
+private def basisBBeta (t : ℝ) : ℝ := 1 - Real.sin t / 4
+
+private def basisBOffset (t : ℝ) : ℝ :=
+  1 - Real.cos t / 4 - basisBBeta t ^ 2 / 4
+
+private def basisBFramedMap (z : Euc4) : Euc4 :=
+  let a := euc4SndCLM z 0 / 8
+  let t := euc4SndCLM z 1 / 8
+  let y := basisBBeta t • euc4FstCLM z
+  euc2ProdToEuc4 ((basisBOffset t + ‖y‖ ^ 2 / 4) • rotAngle2D a torusAntiE0, y)
+
+private theorem basisB_angle_bounds {t : ℝ} (ht : |t| ≤ 1 / 4) :
+    |Real.sin t| ≤ 1 / 4 ∧ 31 / 32 ≤ Real.cos t ∧
+    15 / 16 ≤ basisBBeta t ∧ basisBBeta t ≤ 17 / 16 := by
+  have hs := (Real.abs_sin_le_abs (x := t)).trans ht
+  have ht2 : t ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := by
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg t) ht 2
+  exact ⟨hs, by linarith [Real.one_sub_sq_div_two_le_cos (x := t)],
+    by unfold basisBBeta; linarith [(abs_le.mp hs).2],
+    by unfold basisBBeta; linarith [(abs_le.mp hs).1]⟩
+
+private theorem basisBOffset_pos {t : ℝ} (ht : |t| ≤ 1 / 4) : 0 < basisBOffset t := by
+  obtain ⟨_, _, hl, hu⟩ := basisB_angle_bounds ht
+  have hsq := pow_le_pow_left₀ (show 0 ≤ basisBBeta t by linarith) hu 2
+  unfold basisBOffset
+  nlinarith only [Real.cos_le_one t, hsq]
+
+private theorem basisBOffset_smooth : ContDiff ℝ ∞ basisBOffset := by
+  unfold basisBOffset basisBBeta
+  fun_prop
+
+private theorem basisBOffset_deriv (t : ℝ) :
+    HasDerivAt basisBOffset (Real.sin t / 4 + basisBBeta t * Real.cos t / 8) t := by
+  have hβ : HasDerivAt basisBBeta (-Real.cos t / 4) t := by
+    change HasDerivAt (fun x => 1 - Real.sin x / 4) (-Real.cos t / 4) t
+    convert ((Real.hasDerivAt_sin t).div_const 4).const_sub 1 using 1
+    ring
+  have ht := (((Real.hasDerivAt_cos t).div_const 4).const_sub 1).sub ((hβ.pow 2).div_const 4)
+  convert ht using 1
+  · funext x
+    simp [basisBOffset, Pi.pow_apply]
+  · ring
+
+private theorem basisBOffset_deriv_pos {t : ℝ} (ht : |t| ≤ 1 / 4) :
+    0 < Real.sin t / 4 + basisBBeta t * Real.cos t / 8 := by
+  obtain ⟨hs, hc, hb, _⟩ := basisB_angle_bounds ht
+  have hm := mul_le_mul hb hc (by norm_num : (0 : ℝ) ≤ 31 / 32)
+    (show 0 ≤ basisBBeta t by linarith)
+  linarith only [hm, (abs_le.mp hs).1]
+
+private theorem basisBOffset_strictMono : StrictMonoOn basisBOffset (Icc (-(1 / 4)) (1 / 4)) := by
+  apply strictMonoOn_of_deriv_pos (convex_Icc _ _) basisBOffset_smooth.continuous.continuousOn
+  intro t ht
+  rw [(basisBOffset_deriv t).deriv]
+  have hh : t ∈ Icc (-(1 / 4 : ℝ)) (1 / 4) := interior_subset ht
+  exact basisBOffset_deriv_pos (abs_le.mpr hh)
+
+private theorem basisBFramedMap_smooth : ContDiff ℝ ∞ basisBFramedMap := by
+  let a : Euc4 → ℝ := fun z => euc4SndCLM z 0 / 8
+  let t : Euc4 → ℝ := fun z => euc4SndCLM z 1 / 8
+  have ha : ContDiff ℝ ∞ a :=
+    ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp euc4SndCLM.contDiff).div_const _
+  have ht : ContDiff ℝ ∞ t :=
+    ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp euc4SndCLM.contDiff).div_const _
+  let Y := fun z => basisBBeta (t z) • euc4FstCLM z
+  have hY : ContDiff ℝ ∞ Y :=
+    (contDiff_const.sub ((Real.contDiff_sin.comp ht).div_const _)).smul euc4FstCLM.contDiff
+  have hN : ContDiff ℝ ∞ fun z => rotAngle2D (a z) torusAntiE0 := by
+    simp only [rotAngle2D_torusAntiE0]
+    apply (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp
+    apply contDiff_pi.mpr
+    intro i
+    fin_cases i
+    · exact (Real.contDiff_cos.comp ha).neg
+    · exact (Real.contDiff_sin.comp ha).neg
+  exact euc2ProdToEuc4CLM.contDiff.comp
+    ((((basisBOffset_smooth.comp ht).add (((contDiff_norm_sq ℝ).comp hY).div_const _)).smul hN).prodMk hY)
+
+private def basisBReadOffset (z : Euc4) : ℝ :=
+  ‖euc4FstCLM z‖ - ‖euc4SndCLM z‖ ^ 2 / 4
+
+private def basisBReadAngle (z : Euc4) : ℝ :=
+  Real.arcsin (-(euc4FstCLM z 1) / ‖euc4FstCLM z‖)
+
+private theorem basisB_readOffset (z : Euc4) (ht : |euc4SndCLM z 1 / 8| ≤ 1 / 4) :
+    basisBReadOffset (basisBFramedMap z) = basisBOffset (euc4SndCLM z 1 / 8) := by
+  have hp : 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) := basisBOffset_pos ht
+  unfold basisBReadOffset basisBFramedMap
+  simp only [realization_fst_apply, realization_snd_apply, euc4ToEuc2Prod_euc2ProdToEuc4, norm_smul,
+    norm_rotAngle2D, norm_torusAntiE0, Real.norm_eq_abs, mul_one]
+  rw [abs_of_pos (by positivity : 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) +
+    (|basisBBeta ((euc4ToEuc2Prod z).2 1 / 8)| * ‖(euc4ToEuc2Prod z).1‖) ^ 2 / 4)]
+  ring
+
+private theorem basisB_readAngle_arg (z : Euc4) (ht : |euc4SndCLM z 1 / 8| ≤ 1 / 4) :
+    -(euc4FstCLM (basisBFramedMap z) 1) / ‖euc4FstCLM (basisBFramedMap z)‖ =
+      Real.sin (euc4SndCLM z 0 / 8) := by
+  have hp : 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) := basisBOffset_pos ht
+  unfold basisBFramedMap
+  simp only [realization_fst_apply, realization_snd_apply, euc4ToEuc2Prod_euc2ProdToEuc4, PiLp.smul_apply,
+    smul_eq_mul, rotAngle2D_torusAntiE0, Matrix.cons_val_one, Matrix.cons_val_zero,
+    norm_smul, Real.norm_eq_abs]
+  have hnorm : ‖(WithLp.toLp 2 ![-Real.cos ((euc4ToEuc2Prod z).2 0 / 8),
+      -Real.sin ((euc4ToEuc2Prod z).2 0 / 8)] : Euc2)‖ = 1 := by
+    rw [← rotAngle2D_torusAntiE0, norm_rotAngle2D, norm_torusAntiE0]
+  have hPos : 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) +
+      (|basisBBeta ((euc4ToEuc2Prod z).2 1 / 8)| * ‖(euc4ToEuc2Prod z).1‖) ^ 2 / 4 := by positivity
+  rw [hnorm, mul_one, abs_of_pos hPos]
+  field_simp
+
+private theorem basisB_readAngle (z : Euc4)
+    (ha : |euc4SndCLM z 0 / 8| ≤ 1 / 4) (ht : |euc4SndCLM z 1 / 8| ≤ 1 / 4) :
+    basisBReadAngle (basisBFramedMap z) = euc4SndCLM z 0 / 8 := by
+  rw [basisBReadAngle, basisB_readAngle_arg z ht]
+  exact Real.arcsin_sin (by linarith [Real.two_le_pi, (abs_le.mp ha).1])
+    (by linarith [Real.two_le_pi, (abs_le.mp ha).2])
+
+private def basisBInverse (g : ℝ → ℝ) (z : Euc4) : Euc4 :=
+  let t := g (basisBReadOffset z)
+  euc2ProdToEuc4 ((basisBBeta t)⁻¹ • euc4SndCLM z,
+    WithLp.toLp 2 ![8 * basisBReadAngle z, 8 * t])
+
+private theorem basisB_leftInv_at (g : ℝ → ℝ) (z : Euc4)
+    (ha : |euc4SndCLM z 0 / 8| ≤ 1 / 4) (ht : |euc4SndCLM z 1 / 8| ≤ 1 / 4)
+    (hg : g (basisBOffset (euc4SndCLM z 1 / 8)) = euc4SndCLM z 1 / 8) :
+    basisBInverse g (basisBFramedMap z) = z := by
+  have hβ : basisBBeta (euc4SndCLM z 1 / 8) ≠ 0 := by
+    linarith [(basisB_angle_bounds ht).2.2.1]
+  unfold basisBInverse
+  simp only [basisB_readOffset z ht, basisB_readAngle z ha ht, hg]
+  have hY : euc4SndCLM (basisBFramedMap z) =
+      basisBBeta (euc4SndCLM z 1 / 8) • euc4FstCLM z := by
+    simp [basisBFramedMap, realization_snd_apply, euc4ToEuc2Prod_euc2ProdToEuc4]
+  rw [hY, smul_smul, inv_mul_cancel₀ hβ, one_smul]
+  have he : (WithLp.toLp 2 ![8 * (euc4SndCLM z 0 / 8), 8 * (euc4SndCLM z 1 / 8)] : Euc2) =
+      euc4SndCLM z := by
+    ext i
+    fin_cases i <;> simp <;> ring
+  rw [he]
+  exact euc2ProdToEuc4_euc4ToEuc2Prod z
+
+private theorem basisB_regular (z : Euc4) (ha : |euc4SndCLM z 0 / 8| < 1 / 4)
+    (ht : |euc4SndCLM z 1 / 8| < 1 / 4) : Bijective (fderiv ℝ basisBFramedMap z) := by
+  let t := euc4SndCLM z 1 / 8
+  have ht0 := (basisBOffset_deriv_pos ht.le).ne'
+  have hd := basisBOffset_smooth.contDiffAt.hasStrictDerivAt' (basisBOffset_deriv t) (by simp)
+  let g := hd.localInverse _ _ _ ht0
+  have hg : ∀ᶠ q in 𝓝 t, g (basisBOffset q) = q := hd.eventually_left_inverse ht0
+  have hcont (i : Fin 2) : Continuous fun q : Euc4 => euc4SndCLM q i / 8 :=
+    ((EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp euc4SndCLM.continuous).div_const _
+  have hEv : basisBInverse g ∘ basisBFramedMap =ᶠ[𝓝 z] id := by
+    have hNear : ∀ᶠ q in 𝓝 z, g (basisBOffset (euc4SndCLM q 1 / 8)) = euc4SndCLM q 1 / 8 :=
+      (hcont 1).continuousAt (show {v | g (basisBOffset v) = v} ∈ 𝓝 t from hg)
+    filter_upwards [hNear,
+      (isOpen_lt (hcont 0).abs continuous_const).mem_nhds ha,
+      (isOpen_lt (hcont 1).abs continuous_const).mem_nhds ht] with q hq hqa hqt
+    exact basisB_leftInv_at g q hqa.le hqt.le hq
+  have hX : euc4FstCLM (basisBFramedMap z) ≠ 0 := by
+    have hp : 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) := basisBOffset_pos ht.le
+    have hNorm : 0 < ‖euc4FstCLM (basisBFramedMap z)‖ := by
+      simp only [basisBFramedMap, realization_fst_apply, realization_snd_apply, euc4ToEuc2Prod_euc2ProdToEuc4, norm_smul,
+        norm_rotAngle2D, norm_torusAntiE0, mul_one, Real.norm_eq_abs]
+      apply abs_pos.mpr
+      exact (show 0 < basisBOffset ((euc4ToEuc2Prod z).2 1 / 8) +
+        (|basisBBeta ((euc4ToEuc2Prod z).2 1 / 8)| * ‖(euc4ToEuc2Prod z).1‖) ^ 2 / 4 by positivity).ne'
+    exact norm_pos_iff.mp hNorm
+  let y := basisBFramedMap z
+  have hNorm : DifferentiableAt ℝ norm (euc4FstCLM y) :=
+    (contDiffAt_norm ℝ hX).differentiableAt (by norm_num : (∞ : ℕ∞ω) ≠ 0)
+  have hN := hNorm.comp y euc4FstCLM.differentiableAt
+  have hSq : ContDiff ℝ ∞ (fun x : Euc2 => ‖x‖ ^ 2) := contDiff_norm_sq ℝ
+  have hSqAt : DifferentiableAt ℝ (fun x : Euc2 => ‖x‖ ^ 2) (euc4SndCLM y) :=
+    hSq.contDiffAt.differentiableAt (by simp)
+  have hSqComp : DifferentiableAt ℝ (fun q : Euc4 => ‖euc4SndCLM q‖ ^ 2) y :=
+    hSqAt.comp y euc4SndCLM.differentiableAt
+  have hQuarter : DifferentiableAt ℝ (fun q : Euc4 => ‖euc4SndCLM q‖ ^ 2 / 4) y := by
+    simpa only [div_eq_mul_inv] using hSqComp.mul_const ((4 : ℝ)⁻¹)
+  have hOff : DifferentiableAt ℝ basisBReadOffset y := hN.sub hQuarter
+  have hAng : DifferentiableAt ℝ basisBReadAngle y := by
+    have hProj : ContDiff ℝ ∞ (fun q : Euc4 => euc4FstCLM q 1) :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp euc4FstCLM.contDiff
+    have hDen : ContDiffAt ℝ ∞ (fun q : Euc4 => ‖euc4FstCLM q‖) y :=
+      (contDiffAt_norm ℝ hX).comp y euc4FstCLM.contDiff.contDiffAt
+    have hArgSm : ContDiffAt ℝ ∞ (fun q : Euc4 => -(euc4FstCLM q 1) / ‖euc4FstCLM q‖) y :=
+      hProj.contDiffAt.neg.div hDen (norm_ne_zero_iff.mpr hX)
+    have hArg := hArgSm.differentiableAt (by simp)
+    have hArgVal : -(euc4FstCLM y 1) / ‖euc4FstCLM y‖ ∈ Ioo (-1 : ℝ) 1 := by
+      rw [show -(euc4FstCLM y 1) / ‖euc4FstCLM y‖ = Real.sin (euc4SndCLM z 0 / 8) from
+        basisB_readAngle_arg z ht.le]
+      have hs := (basisB_angle_bounds ha.le).1
+      have hb := abs_le.mp hs
+      exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
+    exact ((Real.contDiffAt_arcsin (n := ∞) (ne_of_gt hArgVal.1) (ne_of_lt hArgVal.2)).differentiableAt
+      (by simp)).comp y hArg
+  have hgAt : DifferentiableAt ℝ g (basisBReadOffset y) := by
+    rw [show basisBReadOffset y = basisBOffset t from basisB_readOffset z ht.le]
+    exact (hd.to_localInverse ht0).hasDerivAt.differentiableAt
+  have hgVal : g (basisBReadOffset y) = t := by
+    rw [show basisBReadOffset y = basisBOffset t from basisB_readOffset z ht.le]
+    exact Filter.EventuallyEq.eq_of_nhds (show (g ∘ basisBOffset) =ᶠ[𝓝 t] id from hg)
+  have hT := hgAt.comp y hOff
+  have hBeta : Differentiable ℝ basisBBeta := by unfold basisBBeta; fun_prop
+  have hB := hBeta.differentiableAt.comp y hT
+  have hB' : basisBBeta (g (basisBReadOffset y)) ≠ 0 := by
+    rw [hgVal]
+    linarith [(basisB_angle_bounds ht.le).2.2.1]
+  have hInv : DifferentiableAt ℝ (basisBInverse g) y := by
+    apply euc2ProdToEuc4CLM.differentiableAt.comp
+    refine ((hB.inv hB').smul euc4SndCLM.differentiableAt).prodMk ?_
+    apply (EuclideanSpace.equiv (Fin 2) ℝ).symm.differentiableAt.comp
+    apply differentiableAt_pi.mpr
+    intro i
+    fin_cases i
+    · exact hAng.const_mul 8
+    · exact hT.const_mul 8
+  have hFD : DifferentiableAt ℝ basisBFramedMap z :=
+    basisBFramedMap_smooth.contDiffAt.differentiableAt (by simp)
+  have hComp : (fderiv ℝ (basisBInverse g) y).comp (fderiv ℝ basisBFramedMap z) =
+      ContinuousLinearMap.id ℝ Euc4 := by
+    change (fderiv ℝ (basisBInverse g) (basisBFramedMap z)).comp (fderiv ℝ basisBFramedMap z) = _
+    rw [← fderiv_comp z hInv hFD, hEv.fderiv_eq, fderiv_id]
+  have hi : Injective (fderiv ℝ basisBFramedMap z) := by
+    intro a b hab
+    have ha := DFunLike.congr_fun hComp a
+    have hb := DFunLike.congr_fun hComp b
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb
+    rw [hab] at ha
+    exact ha.symm.trans hb
+  exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hi⟩
+
+private theorem basisB_handle_angle (p : StandardHandle) (i : Fin 2) :
+    |(p.2 : Euc2) i / 8| ≤ 1 / 8 := by
+  rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 8)]
+  exact div_le_div_of_nonneg_right
+    ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (p.2 : Euc2) i).trans
+      (mem_closedBall_zero_iff.mp p.2.2)) (by norm_num)
+
+private theorem basisB_angle_at_handle (p : StandardHandle) (i : Fin 2) :
+    |euc4SndCLM (handleToEuc4 p) i / 8| ≤ 1 / 8 := by
+  simpa only [realization_snd_apply, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using basisB_handle_angle p i
+
+private theorem basisB_handle_formula (p : StandardHandle) :
+    basisBFramedMap (handleToEuc4 p) =
+      let t := (p.2 : Euc2) 1 / 8
+      let y := basisBBeta t • (p.1 : Euc2)
+      euc2ProdToEuc4 ((basisBOffset t + ‖y‖ ^ 2 / 4) •
+        rotAngle2D ((p.2 : Euc2) 0 / 8) torusAntiE0, y) := by
+  simp only [basisBFramedMap, handleToEuc4, realization_fst_apply, realization_snd_apply,
+    euc4ToEuc2Prod_euc2ProdToEuc4]
+
+private theorem basisB_handle_injective : Injective (basisBFramedMap ∘ handleToEuc4) := by
+  intro p q h
+  have ht (x : StandardHandle) (i : Fin 2) : |euc4SndCLM (handleToEuc4 x) i / 8| ≤ 1 / 4 :=
+    (basisB_angle_at_handle x i).trans (by norm_num)
+  have hOffset := congrArg basisBReadOffset h
+  change basisBReadOffset (basisBFramedMap (handleToEuc4 p)) =
+    basisBReadOffset (basisBFramedMap (handleToEuc4 q)) at hOffset
+  rw [basisB_readOffset _ (ht p 1), basisB_readOffset _ (ht q 1)] at hOffset
+  have hT := basisBOffset_strictMono.injOn (abs_le.mp (ht p 1)) (abs_le.mp (ht q 1)) hOffset
+  have hAngle := congrArg basisBReadAngle h
+  change basisBReadAngle (basisBFramedMap (handleToEuc4 p)) =
+    basisBReadAngle (basisBFramedMap (handleToEuc4 q)) at hAngle
+  rw [basisB_readAngle _ (ht p 0) (ht p 1), basisB_readAngle _ (ht q 0) (ht q 1)] at hAngle
+  simp only [realization_snd_apply, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] at hT hAngle
+  have hY := congrArg (fun z => (euc4ToEuc2Prod z).2) h
+  change (euc4ToEuc2Prod (basisBFramedMap (handleToEuc4 p))).2 =
+    (euc4ToEuc2Prod (basisBFramedMap (handleToEuc4 q))).2 at hY
+  rw [basisB_handle_formula, basisB_handle_formula] at hY
+  simp only [euc4ToEuc2Prod_euc2ProdToEuc4, ← hT] at hY
+  have hβ : basisBBeta ((p.2 : Euc2) 1 / 8) ≠ 0 := by
+    linarith [(basisB_angle_bounds ((basisB_handle_angle p 1).trans (by norm_num))).2.2.1]
+  refine Prod.ext (Subtype.ext (smul_right_injective Euc2 hβ hY)) (Subtype.ext ?_)
+  ext i
+  fin_cases i
+  · change (p.2 : Euc2) 0 = (q.2 : Euc2) 0
+    linarith
+  · change (p.2 : Euc2) 1 = (q.2 : Euc2) 1
+    linarith
+
+private theorem basisB_handle_agrees (p : attachingRegion) :
+    basisBFramedMap (handleToEuc4 p.1) = torusBasisBMap p := by
+  have hu := mem_sphere_zero_iff_norm.mp p.2
+  have hb : 0 < basisBBeta ((p.1.2 : Euc2) 1 / 8) := by
+    linarith [(basisB_angle_bounds ((basisB_handle_angle p.1 1).trans (by norm_num))).2.2.1]
+  rw [basisB_handle_formula]
+  unfold torusBasisBMap torusThickMap
+  simp only [norm_smul, Real.norm_eq_abs, abs_of_pos hb, hu, mul_one, basisBOffset,
+    sub_add_cancel, rotAngle2D_torusAntiE0, Matrix.cons_val_zero, Matrix.cons_val_one]
+  congr 2 <;> simp [basisBBeta, div_eq_mul_inv] <;> ring_nf
+
+private theorem basisB_factor_norms (p : StandardHandle) :
+    let t := (p.2 : Euc2) 1 / 8
+    let s := ‖(p.1 : Euc2)‖
+    let z := basisBFramedMap (handleToEuc4 p)
+    ‖(euc4ToEuc2Prod z).1‖ =
+      1 - Real.cos t / 4 - (basisBBeta t) ^ 2 * (1 - s ^ 2) / 4 ∧
+    ‖(euc4ToEuc2Prod z).2‖ = basisBBeta t * s := by
+  let t := (p.2 : Euc2) 1 / 8
+  have ht : |t| ≤ 1 / 4 := (basisB_handle_angle p 1).trans (by norm_num)
+  have hB : 0 < basisBBeta t := by linarith [(basisB_angle_bounds ht).2.2.1]
+  have hOff := basisBOffset_pos ht
+  rw [basisB_handle_formula]
+  simp only [euc4ToEuc2Prod_euc2ProdToEuc4, norm_smul, Real.norm_eq_abs,
+    norm_rotAngle2D, norm_torusAntiE0, mul_one]
+  rw [show |basisBBeta ((p.2 : Euc2) 1 / 8)| = basisBBeta t from abs_of_pos hB, abs_of_pos (by positivity : 0 < basisBOffset t + (basisBBeta t * ‖(p.1 : Euc2)‖) ^ 2 / 4)]
+  constructor
+  · unfold basisBOffset
+    ring
+  · rfl
+
+private theorem torus_radial_sq_bound {z : Euc4} (hz : z ∈ modelPuncturedTorus4D) :
+    (‖(euc4ToEuc2Prod z).1‖ - 1) ^ 2 + (‖(euc4ToEuc2Prod z).2‖ - 1) ^ 2 ≤ 1 / 16 := by
+  rcases hz with ⟨⟨⟨θ, φ⟩, v⟩, -, rfl⟩
+  have hv := mem_closedBall_zero_iff.mp v.2
+  have hp (i : Fin 2) : 0 < 1 + (1 / 4 : ℝ) * v.1 i := by
+    have h := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v.1 i).trans hv
+    linarith [(abs_le.mp h).1]
+  have hSq := pow_le_pow_left₀ (norm_nonneg (v : Euc2)) hv 2
+  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two] at hSq
+  simp only [Real.norm_eq_abs, sq_abs] at hSq
+  simp only [torusThickMap, euc4ToEuc2Prod_euc2ProdToEuc4, norm_smul, Real.norm_eq_abs,
+    abs_of_pos (hp 0), abs_of_pos (hp 1), mem_sphere_zero_iff_norm.mp θ.2,
+    mem_sphere_zero_iff_norm.mp φ.2, mul_one]
+  nlinarith only [hSq]
+
+private theorem basisB_open_avoids_torus (p : StandardHandle) (hp : (p.1 : Euc2) ∈ OpenD2) :
+    basisBFramedMap (handleToEuc4 p) ∉ modelPuncturedTorus4D := by
+  let t := (p.2 : Euc2) 1 / 8
+  let s := ‖(p.1 : Euc2)‖
+  let β := basisBBeta t
+  have hs : s < 1 := mem_ball_zero_iff.mp hp
+  have hs0 : 0 ≤ s := norm_nonneg _
+  have ht := basisB_handle_angle p 1
+  obtain ⟨_, hc, hb, _⟩ := basisB_angle_bounds (ht.trans (by norm_num))
+  have hb0 : 0 < β := by change 0 < basisBBeta t; linarith
+  have hSin : -(1 / 8 : ℝ) ≤ Real.sin t := (abs_le.mp ((Real.abs_sin_le_abs (x := t)).trans ht)).1
+  let l := β * (1 - s)
+  let d := β * (1 + s) / 4
+  have hl : 0 < l := mul_pos hb0 (by linarith)
+  have hd : 15 / 64 ≤ d := by
+    have hh : β ≤ β * (1 + s) := by nlinarith [mul_nonneg hb0.le hs0]
+    dsimp only [d]
+    linarith
+  have hDot : 0 < Real.cos t * d + Real.sin t := by
+    have hm := mul_le_mul hc hd (by norm_num : (0 : ℝ) ≤ 15 / 64)
+      (show 0 ≤ Real.cos t by linarith)
+    linarith
+  intro hT
+  have hNorm := torus_radial_sq_bound hT
+  have ⟨hX, hY⟩ := basisB_factor_norms p
+  rw [hX, hY] at hNorm
+  have hX' : 1 - Real.cos t / 4 - β ^ 2 * (1 - s ^ 2) / 4 - 1 = -Real.cos t / 4 - l * d := by
+    dsimp [l, d]
+    ring
+  have hY' : β * s - 1 = -Real.sin t / 4 - l := by
+    dsimp [β, basisBBeta, l]
+    ring
+  change (1 - Real.cos t / 4 - β ^ 2 * (1 - s ^ 2) / 4 - 1) ^ 2 +
+    (β * s - 1) ^ 2 ≤ 1 / 16 at hNorm
+  rw [hX', hY'] at hNorm
+  have hEq : (-Real.cos t / 4 - l * d) ^ 2 + (-Real.sin t / 4 - l) ^ 2 =
+      (Real.cos t ^ 2 + Real.sin t ^ 2) / 16 +
+        l * (Real.cos t * d + Real.sin t) / 2 + (l * d) ^ 2 + l ^ 2 := by ring
+  rw [hEq, Real.cos_sq_add_sin_sq] at hNorm
+  linarith only [hNorm, mul_pos hl hDot, sq_nonneg (l * d), sq_nonneg l]
+
+private theorem basisB_handle_mem_ball (p : StandardHandle) :
+    basisBFramedMap (handleToEuc4 p) ∈ Metric.ball (0 : Euc4) 2 := by
+  let z := basisBFramedMap (handleToEuc4 p)
+  let t := (p.2 : Euc2) 1 / 8
+  let s := ‖(p.1 : Euc2)‖
+  have hS : s ≤ 1 := mem_closedBall_zero_iff.mp p.1.2
+  obtain ⟨_, hc, hb, hb'⟩ := basisB_angle_bounds ((basisB_handle_angle p 1).trans (by norm_num))
+  have hsq := pow_le_pow_left₀ (norm_nonneg (p.1 : Euc2)) hS 2
+  obtain ⟨hX, hY⟩ := basisB_factor_norms p
+  have hx : ‖(euc4ToEuc2Prod z).1‖ ≤ 1 := by
+    change ‖(euc4ToEuc2Prod (basisBFramedMap (handleToEuc4 p))).1‖ ≤ 1
+    rw [hX]
+    have hprod := mul_nonneg (sq_nonneg (basisBBeta t)) (show 0 ≤ 1 - s ^ 2 by linarith)
+    linarith
+  have hy : ‖(euc4ToEuc2Prod z).2‖ ≤ 17 / 16 := by
+    change ‖(euc4ToEuc2Prod (basisBFramedMap (handleToEuc4 p))).2‖ ≤ 17 / 16
+    rw [hY]
+    exact (mul_le_of_le_one_right (show 0 ≤ basisBBeta t by linarith) hS).trans hb'
+  have hnorm : ‖z‖ ^ 2 = ‖(euc4ToEuc2Prod z).1‖ ^ 2 + ‖(euc4ToEuc2Prod z).2‖ ^ 2 := by
+    conv_lhs => rw [← euc2ProdToEuc4_euc4ToEuc2Prod z]
+    simp only [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, Fin.sum_univ_two, euc2ProdToEuc4, mkEuc4,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Real.norm_eq_abs, sq_abs]
+    ring
+  apply mem_ball_zero_iff.mpr
+  nlinarith only [hnorm, norm_nonneg z, pow_le_pow_left₀ (norm_nonneg _) hx 2,
+    pow_le_pow_left₀ (norm_nonneg _) hy 2]
+
+/-- An explicit embedded framed B cap for the Euclidean punctured torus. Its full
+attaching region is exactly the canonical product framing, and its open framing
+misses the torus thickening. -/
+theorem exists_euclidean_framed_basisB_cap_ball_two :
+    ∃ (b : FramedDiskBoundary Euc4 ∅) (C : SmoothCap4D b),
+      b.map = torusBasisBMap ∧ Injective C.disc.framing ∧ C.disc.doublePoints = ∅ ∧
+      Disjoint (openCap C) modelPuncturedTorus4D ∧
+      Set.range C.disc.framing ⊆ Metric.ball (0 : Euc4) 2 := by
+  let H : C(StandardHandle, Euc4) := ⟨basisBFramedMap ∘ handleToEuc4,
+    basisBFramedMap_smooth.continuous.comp isEmbedding_handleToEuc4.continuous⟩
+  have hInj : Injective H := basisB_handle_injective
+  let b : FramedDiskBoundary Euc4 ∅ :=
+    ⟨H ∘ Subtype.val, (H.continuous.isClosedEmbedding hInj).isEmbedding.comp IsEmbedding.subtypeVal,
+      disjoint_empty _⟩
+  let D : CInfFramedDisc b := {
+    framing := H
+    agrees_boundary := fun _ => rfl
+    disjoint_K := disjoint_empty _
+    locally_injective := fun _ => ⟨univ, univ_mem, hInj.injOn⟩
+    extMap := basisBFramedMap
+    contMDiff_extMap := basisBFramedMap_smooth.contMDiff
+    extMap_eq := fun _ => rfl }
+  let C : SmoothCap4D b := {
+    disc := D
+    bij_fderiv := fun p => by
+      simp only [D, chartAt_self_eq, OpenPartialHomeomorph.refl_apply, id_comp]
+      exact basisB_regular _ ((basisB_angle_at_handle p 0).trans_lt (by norm_num))
+        ((basisB_angle_at_handle p 1).trans_lt (by norm_num))
+    open_disj_bdy := by
+      apply Set.disjoint_left.mpr
+      rintro _ ⟨p, hp, rfl⟩ ⟨q, hq⟩
+      have hpq : q.1 = p := hInj hq
+      exact (ne_of_lt (mem_ball_zero_iff.mp hp))
+        (hpq ▸ mem_sphere_zero_iff_norm.mp q.2) }
+  refine ⟨b, C, funext basisB_handle_agrees, hInj, ?_, ?_, ?_⟩
+  · apply eq_empty_iff_forall_notMem.mpr
+    rintro ⟨p, q⟩ hpq
+    exact hpq.1 (congrArg Prod.fst (hInj hpq.2))
+  · exact Set.disjoint_left.mpr (by
+      rintro _ ⟨p, hp, rfl⟩
+      exact basisB_open_avoids_torus p hp)
+  · rintro _ ⟨p, rfl⟩
+    exact basisB_handle_mem_ball p
+
+/-- The explicit B cap has the literal boundary of the B attachment of the genus-one
+model stage. Its open framing avoids that stage's punctured-torus piece. -/
+theorem exists_genusOne_modelStage_with_framed_basisB_cap_ball_two :
+    ∃ (b : FramedDiskBoundary Euc4 ∅) (S : SmoothModelSurfaceStage4D b)
+      (j : Fin S.toThickened.genus) (C : SmoothCap4D (S.toThickened.basisB j)),
+      S.toThickened.genus = 1 ∧ Injective C.disc.framing ∧ C.disc.doublePoints = ∅ ∧
+      Disjoint (openCap C) (S.torusMap j '' modelPuncturedTorus4D) ∧
+      S.toThickened.thickening ∪ Set.range C.disc.framing ⊆ Metric.ball (0 : Euc4) 2 := by
+  obtain ⟨b, S, hg, hTorus, hS⟩ := exists_genusOne_modelStage_ball_two
+  let j := (0 : Fin 1).cast hg.symm
+  obtain ⟨bB, C, hMap, hInj, hDP, hAvoid, hBall⟩ := exists_euclidean_framed_basisB_cap_ball_two
+  have hEqMap : bB.map = (S.toThickened.basisB j).map := by
+    funext p
+    simp only [hMap, S.basisB_eq j, show S.torusMap j = id from hTorus, id_eq]
+  have hEq : bB = S.toThickened.basisB j := by
+    generalize h : S.toThickened.basisB j = b'
+    rw [h] at hEqMap
+    cases bB
+    cases b'
+    cases hEqMap
+    rfl
+  have hClear : Disjoint (openCap C) (S.torusMap j '' modelPuncturedTorus4D) := by
+    rw [show S.torusMap j = id from hTorus, image_id]
+    exact hAvoid
+  have hResult (b' : FramedDiskBoundary Euc4 ∅) (he : bB = b') :
+      ∃ C' : SmoothCap4D b', Injective C'.disc.framing ∧ C'.disc.doublePoints = ∅ ∧
+        Disjoint (openCap C') (S.torusMap j '' modelPuncturedTorus4D) ∧
+        S.toThickened.thickening ∪ Set.range C'.disc.framing ⊆ Metric.ball (0 : Euc4) 2 := by
+    subst b'
+    exact ⟨C, hInj, hDP, hClear, union_subset hS hBall⟩
+  obtain ⟨C', hC'⟩ := hResult _ hEq
+  exact ⟨b, S, j, C', hg, hC'⟩
+
+end EuclideanBasisB
 
 section Chart
 
@@ -449,12 +937,12 @@ private theorem ModelBallChart.exists_heightOne (φ : ModelBallChart M)
       openCap (A j) = φ.map '' openCap (G.childA j) := by
     change (A j).disc.framing '' _ = _
     rw [hAMap j]
-    exact image_comp _ _ _
+    simp only [ContinuousMap.coe_mk, image_comp]
   have hBOpen (j : Fin G.stage.toThickened.genus) :
       openCap (B j) = φ.map '' openCap (G.childB j) := by
     change (B j).disc.framing '' _ = _
     rw [hBMap j]
-    exact image_comp _ _ _
+    simp only [ContinuousMap.coe_mk, image_comp]
   let G' := smoothModelGropeOne_of_basis_caps S A B
     (fun j => by
       show Disjoint (openCap (A j)) (φ.map '' G.stage.toThickened.thickening)
@@ -476,12 +964,46 @@ private theorem ModelBallChart.exists_heightOne (φ : ModelBallChart M)
     change _ = φ.map '' ((⋃ j, openCap (G.childA j)) ∪ (⋃ j, openCap (G.childB j)))
     simp only [hAOpen, hBOpen, image_union, image_iUnion]
 
+private theorem sphere_sq_coords (x : SphereS2) :
+    x.1 0 ^ 2 + x.1 1 ^ 2 + x.1 2 ^ 2 = 1 := by
+  have h : ‖(x : Euc 3)‖ ^ 2 = 1 := by rw [mem_sphere_zero_iff_norm.mp x.2, one_pow]
+  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at h
+  simpa [Real.norm_eq_abs, sq_abs] using h
+
+private theorem sphereParam_smooth (x : SphereS2) :
+    ContDiff ℝ ∞ (sphereLocalParam4D x) := by
+  unfold sphereLocalParam4D
+  split_ifs
+  · exact contDiff_sphereS2HemispherePlus
+  · apply contDiff_sphereS2HemisphereMinus.comp
+    apply (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp
+    apply contDiff_pi.mpr
+    intro i
+    fin_cases i
+    · exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
+    · exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.neg
+
 private theorem sphereParam_at_coord (x : SphereS2) :
     sphereLocalParam4D x (sphereLocalCoord4D x) = x.1 := by
+  have h := sphere_sq_coords x
   unfold sphereLocalParam4D sphereLocalCoord4D
   split_ifs with hx
-  · exact sphereS2HemispherePlus_uPlus (by linarith)
-  · exact sphereS2HemisphereMinusOriented_uMinus (by linarith)
+  · have hd : 0 < 1 + x.1 2 := by linarith
+    have hden : 1 + (x.1 0 / (1 + x.1 2)) ^ 2 + (x.1 1 / (1 + x.1 2)) ^ 2 =
+        2 / (1 + x.1 2) := by
+      field_simp [hd.ne']; nlinarith
+    ext i
+    fin_cases i <;> simp [sphereS2HemispherePlus, stereoDenom] <;> rw [hden]
+    all_goals field_simp [hd.ne']
+    all_goals nlinarith
+  · have hd : 0 < 1 - x.1 2 := by linarith
+    have hden : 1 + (x.1 0 / (1 - x.1 2)) ^ 2 + (x.1 1 / (1 - x.1 2)) ^ 2 =
+        2 / (1 - x.1 2) := by
+      field_simp [hd.ne']; nlinarith
+    ext i
+    fin_cases i <;> simp [sphereS2HemisphereMinusOriented, sphereS2HemisphereMinus, stereoDenom] <;> rw [hden]
+    all_goals field_simp [hd.ne']
+    all_goals nlinarith
 
 private def meridianFraming {M : Type} (f : Euc 3 × Euc2 → M) :
     SphereS2 × ClosedD2 → M :=
@@ -515,13 +1037,9 @@ private theorem ModelBallChart.exists_closure (φ : ModelBallChart M)
       have hz : f z = C.map (x.1, v.1) := by
         dsimp only [f, z]
         rw [euc4ToEuc2Prod_euc2ProdToEuc4, sphereParam_at_coord]
-      have hLocal : ContDiff ℝ ∞ (sphereLocalParam4D x) := by
-        unfold sphereLocalParam4D
-        split_ifs
-        · exact contDiff_sphereS2HemispherePlus
-        · exact contDiff_sphereS2HemisphereMinusOriented
       have hf : ContDiff ℝ ∞ f := contMDiff_iff_contDiff.mp
-        (C.smooth.comp ((hLocal.comp euc4FstCLM.contDiff).prodMk euc4SndCLM.contDiff).contMDiff)
+        (C.smooth.comp (((sphereParam_smooth x).comp euc4FstCLM.contDiff).prodMk
+          euc4SndCLM.contDiff).contMDiff)
       have hev : Φ ∘ f =ᶠ[𝓝 z] φ.map ∘ f := by
         filter_upwards [hf.continuous.continuousAt.preimage_mem_nhds
           (hV.mem_nhds (hz ▸ hVC ⟨(x, v), rfl⟩))] with w hw
@@ -543,31 +1061,31 @@ private theorem ModelBallChart.exists_closure (φ : ModelBallChart M)
       let p : SphereS2 × ClosedD2 :=
         (⟨sphereS2HemispherePlus (C.radius • u.1), sphereS2HemispherePlus_mem_sphere _⟩, v)
       change Φ (meridianFraming C.map p) = φ.map (S.baseMap (handleToEuc4 (_, u)))
-      rw [hEq (hVC ⟨p, rfl⟩)]
-      exact congrArg φ.map heq
+      exact (hEq (hVC ⟨p, rfl⟩)).trans (congrArg φ.map heq)
     closing := by
       change Disjoint (meridianFraming (Φ ∘ C.map) '' _) (φ.map '' body)
       rw [hFrame, image_comp]
       exact φ.image_disjoint ((image_subset_range _ _).trans hC) hBody C.closing }
   exact ⟨C', by change Set.range (meridianFraming (Φ ∘ C.map)) = _; rw [hFrame, range_comp]⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Transport a realized Euclidean height-two grope and its meridian closure through any smooth
-regular chart on the radius-two ball. Both carriers are transported exactly. The control radius is
-measured in the target using the given estimate for the image of the Euclidean pieces. -/
+regular chart on the radius-two ball. Both carriers are transported exactly. The control map on
+the Euclidean pieces is the pullback of the target control map. -/
 theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
     {b : FramedDiskBoundary Euc4 ∅} (G : SmoothModelGrope4D b 2)
     (hFin : G.HasFiniteTopCapDoublePoints) (C : Stage1MeridianClosure G.stage G.bodyCarrier ∅)
     (hG : G.carrier ⊆ Metric.ball 0 2)
     (hC : Set.range (fun p : SphereS2 × ClosedD2 => C.map (p.1.1, p.2.1)) ⊆ Metric.ball 0 2)
-    (φ : Euc4 → M) (U : Set Euc4) (hU : IsOpen U) (hBall : Metric.ball 0 2 ⊆ U)
+    (φ : Euc4 → M) (U : Set Euc4) (_hU : IsOpen U) (hBall : Metric.ball 0 2 ⊆ U)
     (hSmooth : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ φ U)
     (hReg : ∀ z ∈ U, Bijective (fderiv ℝ (chartAt Euc4 (φ z) ∘ φ) z))
     (hInj : InjOn φ U)
     (r : M → HalfLine) (ε : ControlRadius)
-    (hSmall : HasControlDiameter r ε
-      (φ '' (G.carrier ∪ Set.range (fun p : SphereS2 × ClosedD2 => C.map (p.1.1, p.2.1))))) :
+    (hSmall : HasControlDiameter (r ∘ φ) ε
+      (G.carrier ∪ Set.range (fun p : SphereS2 × ClosedD2 => C.map (p.1.1, p.2.1)))) :
     ∃ (b' : FramedDiskBoundary M ∅) (G' : SmoothModelGrope4D b' 2)
-      (hFin' : G'.HasFiniteTopCapDoublePoints) (C' : Stage1MeridianClosure G'.stage G'.bodyCarrier ∅)
+      (hFin' : G'.HasFiniteTopCapDoublePoints) (_C' : Stage1MeridianClosure G'.stage G'.bodyCarrier ∅)
       (S' : CInfFramedSphere M ∅),
       b'.map = φ ∘ b.map ∧
       G'.carrier = φ '' G.carrier ∧
@@ -579,18 +1097,18 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
   have hBody : G.bodyCarrier ⊆ modelBall := subset_union_left.trans hG
   have hS : G.stage.toThickened.thickening ⊆ modelBall :=
     (subset_union_left.trans subset_union_left).trans hBody
-  have hBodA (j : Fin G.stage.toThickened.genus) : (G.childA j).bodyCarrier ⊆ G.bodyCarrier :=
-    (subset_iUnion (fun i => (G.childA i).bodyCarrier) j).trans
+  have hBodA (j : Fin G.stage.toThickened.genus) : (SmoothModelGrope4D.bodyCarrier (h := 1) (G.childA j)) ⊆ G.bodyCarrier :=
+    (subset_iUnion (fun i => (SmoothModelGrope4D.bodyCarrier (h := 1) (G.childA i))) j).trans
       (subset_union_right.trans subset_union_left)
-  have hBodB (j : Fin G.stage.toThickened.genus) : (G.childB j).bodyCarrier ⊆ G.bodyCarrier :=
-    (subset_iUnion (fun i => (G.childB i).bodyCarrier) j).trans subset_union_right
-  have hBranchA (j : Fin G.stage.toThickened.genus) : (G.childA j).carrier ⊆ modelBall :=
+  have hBodB (j : Fin G.stage.toThickened.genus) : (SmoothModelGrope4D.bodyCarrier (h := 1) (G.childB j)) ⊆ G.bodyCarrier :=
+    (subset_iUnion (fun i => (SmoothModelGrope4D.bodyCarrier (h := 1) (G.childB i))) j).trans subset_union_right
+  have hBranchA (j : Fin G.stage.toThickened.genus) : (SmoothModelGrope4D.carrier (h := 1) (G.childA j)) ⊆ modelBall :=
     union_subset ((hBodA j).trans hBody)
-      ((subset_iUnion (fun i => (G.childA i).capsCarrier) j).trans
+      ((subset_iUnion (fun i => (SmoothModelGrope4D.capsCarrier (h := 1) (G.childA i))) j).trans
         (subset_union_left.trans (subset_union_right.trans hG)))
-  have hBranchB (j : Fin G.stage.toThickened.genus) : (G.childB j).carrier ⊆ modelBall :=
+  have hBranchB (j : Fin G.stage.toThickened.genus) : (SmoothModelGrope4D.carrier (h := 1) (G.childB j)) ⊆ modelBall :=
     union_subset ((hBodB j).trans hBody)
-      ((subset_iUnion (fun i => (G.childB i).capsCarrier) j).trans
+      ((subset_iUnion (fun i => (SmoothModelGrope4D.capsCarrier (h := 1) (G.childB i))) j).trans
         (subset_union_right.trans (subset_union_right.trans hG)))
   let S := Ψ.stage G.stage hS
   choose A hAB hAC hAO hAAA hAAB using fun j => Ψ.exists_heightOne (G.childA j) (hBranchA j)
@@ -600,14 +1118,16 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
   have hThick : S.toThickened.thickening = φ '' G.stage.toThickened.thickening := rfl
   have hSeamA (j : Fin G.stage.toThickened.genus) :
       Set.range (S.toThickened.basisA j).map = φ '' Set.range (G.stage.toThickened.basisA j).map :=
-    range_comp
+    range_comp φ _
   have hSeamB (j : Fin G.stage.toThickened.genus) :
       Set.range (S.toThickened.basisB j).map = φ '' Set.range (G.stage.toThickened.basisB j).map :=
-    range_comp
+    range_comp φ _
   let oldBody (i : Fin G.stage.toThickened.genus ⊕ Fin G.stage.toThickened.genus) :=
-    Sum.elim (fun j => (G.childA j).bodyCarrier) (fun j => (G.childB j).bodyCarrier) i
+    Sum.elim (fun j => SmoothModelGrope4D.bodyCarrier (h := 1) (G.childA j))
+      (fun j => SmoothModelGrope4D.bodyCarrier (h := 1) (G.childB j)) i
   let oldOpenCaps (i : Fin G.stage.toThickened.genus ⊕ Fin G.stage.toThickened.genus) :=
-    Sum.elim (fun j => (G.childA j).openCapsCarrier) (fun j => (G.childB j).openCapsCarrier) i
+    Sum.elim (fun j => SmoothModelGrope4D.openCapsCarrier (h := 1) (G.childA j))
+      (fun j => SmoothModelGrope4D.openCapsCarrier (h := 1) (G.childB j)) i
   have hOldBody (i : Fin G.stage.toThickened.genus ⊕ Fin G.stage.toThickened.genus) :
       oldBody i ⊆ modelBall := by
     cases i with
@@ -617,11 +1137,9 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
       oldOpenCaps i ⊆ modelBall := by
     cases i with
     | inl j =>
-      exact (union_subset (iUnion_subset fun _ => image_subset_range _ _)
-        (iUnion_subset fun _ => image_subset_range _ _)).trans (subset_union_right.trans (hBranchA j))
+      exact (heightOne_openCaps_subset_caps (G.childA j)).trans (subset_union_right.trans (hBranchA j))
     | inr j =>
-      exact (union_subset (iUnion_subset fun _ => image_subset_range _ _)
-        (iUnion_subset fun _ => image_subset_range _ _)).trans (subset_union_right.trans (hBranchB j))
+      exact (heightOne_openCaps_subset_caps (G.childB j)).trans (subset_union_right.trans (hBranchB j))
   have hImageB (i : Fin G.stage.toThickened.genus ⊕ Fin G.stage.toThickened.genus) :
       Sum.elim (fun j => (A j).bodyCarrier) (fun j => (B j).bodyCarrier) i = φ '' oldBody i := by
     cases i with
@@ -635,24 +1153,34 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
     | inr j => exact hBO j
   have hWholeBody : S.toThickened.thickening ∪ (⋃ j, (A j).bodyCarrier) ∪
       (⋃ j, (B j).bodyCarrier) = φ '' G.bodyCarrier := by
-    change _ = φ '' (G.stage.toThickened.thickening ∪ (⋃ j, (G.childA j).bodyCarrier) ∪
-      (⋃ j, (G.childB j).bodyCarrier))
+    change _ = φ '' (G.stage.toThickened.thickening ∪
+      (⋃ j, SmoothModelGrope4D.bodyCarrier (h := 1) (G.childA j)) ∪
+      (⋃ j, SmoothModelGrope4D.bodyCarrier (h := 1) (G.childB j)))
     simp only [hThick, hAB, hBB, image_union, image_iUnion]
+    rfl
+  have hAttachA (j : Fin G.stage.toThickened.genus) :
+      (A j).bodyCarrier ∩ S.toThickened.thickening = Set.range (S.toThickened.basisA j).map := calc
+    _ = φ '' ((SmoothModelGrope4D.bodyCarrier (h := 1) (G.childA j)) ∩ G.stage.toThickened.thickening) :=
+      (congrArg₂ (· ∩ ·) (hAB j) hThick).trans (Ψ.image_inter ((hBodA j).trans hBody) hS)
+    _ = _ := (congrArg (φ '' ·) (G.childA_inter_stage j)).trans (hSeamA j).symm
+  have hAttachB (j : Fin G.stage.toThickened.genus) :
+      (B j).bodyCarrier ∩ S.toThickened.thickening = Set.range (S.toThickened.basisB j).map := calc
+    _ = φ '' ((SmoothModelGrope4D.bodyCarrier (h := 1) (G.childB j)) ∩ G.stage.toThickened.thickening) :=
+      (congrArg₂ (· ∩ ·) (hBB j) hThick).trans (Ψ.image_inter ((hBodB j).trans hBody) hS)
+    _ = _ := (congrArg (φ '' ·) (G.childB_inter_stage j)).trans (hSeamB j).symm
   let R : Stage2BasisAttachments S := {
     A := A
     B := B
-    seamA := fun j => by
-      rw [hAB j, hThick, hSeamA j, Ψ.image_inter ((hBodA j).trans hBody) hS,
-        G.childA_inter_stage j]
-    seamB := fun j => by
-      rw [hBB j, hThick, hSeamB j, Ψ.image_inter ((hBodB j).trans hBody) hS,
-        G.childB_inter_stage j]
+    seamA := hAttachA
+    seamB := hAttachB
     branchBodiesDisjoint := fun i j hij => by
       change Disjoint (Sum.elim (fun j => (A j).bodyCarrier) (fun j => (B j).bodyCarrier) i)
         (Sum.elim (fun j => (A j).bodyCarrier) (fun j => (B j).bodyCarrier) j)
       rw [hImageB i, hImageB j]
       exact Ψ.image_disjoint (hOldBody i) (hOldBody j) (G.child_body_pw hij)
     openCapsAvoidBody := fun i => by
+      change Disjoint (Sum.elim (fun j => (A j).openCapsCarrier) (fun j => (B j).openCapsCarrier) i)
+        (S.toThickened.thickening ∪ (⋃ j, (A j).bodyCarrier) ∪ (⋃ j, (B j).bodyCarrier))
       rw [hImageO i, hWholeBody]
       exact Ψ.image_disjoint (hOldOpen i) hBody (G.child_openCaps_disj_body i)
     finiteAA := hAAA
@@ -661,13 +1189,17 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
     finiteBB := hBBB }
   let G' := R.grope
   let hFin' := R.finiteTopCapDoublePoints
+  have hG'Body : G'.bodyCarrier = φ '' G.bodyCarrier := hWholeBody
   have hCar : G'.carrier = φ '' G.carrier := by
     change G'.bodyCarrier ∪ ((⋃ j, (A j).capsCarrier) ∪ (⋃ j, (B j).capsCarrier)) =
-      φ '' (G.bodyCarrier ∪ ((⋃ j, (G.childA j).capsCarrier) ∪ (⋃ j, (G.childB j).capsCarrier)))
-    have hG'Body : G'.bodyCarrier = φ '' G.bodyCarrier := hWholeBody
+      φ '' (G.bodyCarrier ∪
+        ((⋃ j, SmoothModelGrope4D.capsCarrier (h := 1) (G.childA j)) ∪
+          (⋃ j, SmoothModelGrope4D.capsCarrier (h := 1) (G.childB j))))
     simp only [hG'Body, hAC, hBC, image_union, image_iUnion]
+    rfl
   obtain ⟨C', hC'⟩ := Ψ.exists_closure C hS hBody hC
-  have hC'' : Stage1MeridianClosure G'.stage G'.bodyCarrier ∅ := hWholeBody.symm ▸ C'
+  let hC'' : Stage1MeridianClosure G'.stage G'.bodyCarrier ∅ :=
+    hG'Body.symm ▸ (show Stage1MeridianClosure G'.stage (φ '' G.bodyCarrier) ∅ from C')
   obtain ⟨S', hTrans, hRange⟩ := hC''.exists_sphere G' hFin'
   have hR : Set.range S'.framing =
       φ '' Set.range (fun p : SphereS2 × ClosedD2 => C.map (p.1.1, p.2.1)) := by
@@ -677,9 +1209,12 @@ theorem exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
           φ '' Set.range (meridianFraming C.map) := by
       subst D
       exact hC'
-    exact hTransport _ hWholeBody
+    exact hTransport _ hG'Body
   exact ⟨_, G', hFin', hC'', S', rfl, hCar, hTrans, hR,
-    by rw [hCar, hR, ← image_union]; exact hSmall⟩
+    by
+      rw [hCar, hR, ← image_union]
+      rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+      exact hSmall x hx y hy⟩
 
 end Chart
 
@@ -768,6 +1303,8 @@ theorem prop16_2_stage1_from_ambient_tubing
     hF_dom := by
       rintro _ ⟨p, _, rfl⟩
       apply hHandle
+      change ‖(euc4ToEuc2Prod (handleToEuc4 p)).1‖ ≤ 1 ∧
+        ‖(euc4ToEuc2Prod (handleToEuc4 p)).2‖ ≤ 1
       simpa only [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using
         And.intro (mem_closedBall_zero_iff.mp p.1.2) (mem_closedBall_zero_iff.mp p.2.2)
     hF_inj := by
@@ -801,3 +1338,211 @@ theorem prop16_2_stage1_from_ambient_tubing
 
 end Tubing
 
+section MeridianGluing
+
+variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
+  [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+variable {K K_ext body : Set M} {b : FramedDiskBoundary M K}
+
+private def meridianHeight (ρ : ℝ) : ℝ := (1 - ρ ^ 2) / (1 + ρ ^ 2)
+
+private theorem hemispherePlus_height (w : Euc2) :
+    sphereS2HemispherePlus w 2 = meridianHeight ‖w‖ := by
+  rw [meridianHeight, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+  simp only [Real.norm_eq_abs, sq_abs, sphereS2HemispherePlus, stereoDenom,
+    Matrix.cons_val]
+  ring
+
+private theorem meridianHeight_le_iff {ρ t : ℝ} (hρ : 0 ≤ ρ) (ht : 0 ≤ t) :
+    meridianHeight ρ ≤ meridianHeight t ↔ t ≤ ρ := by
+  unfold meridianHeight
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  constructor
+  · intro h
+    by_contra! hz
+    have hs := pow_lt_pow_left₀ hz hρ (by decide : 2 ≠ 0)
+    nlinarith only [h, hs]
+  · intro h
+    have hs := pow_le_pow_left₀ ht h 2
+    nlinarith only [hs]
+
+private theorem mem_meridian_patch_iff {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) (x : SphereS2) :
+    x.1 ∈ (fun u : ClosedD2 => sphereS2HemispherePlus (ρ • u.1)) '' univ ↔
+      meridianHeight ρ ≤ x.1 2 := by
+  constructor
+  · rintro ⟨u, -, hu⟩
+    rw [← hu, hemispherePlus_height]
+    apply (meridianHeight_le_iff hρ.le (norm_nonneg _)).2
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hρ]
+    exact mul_le_of_le_one_right hρ.le (mem_closedBall_zero_iff.mp u.2)
+  · intro hx
+    have hHeight : 0 ≤ meridianHeight ρ := by
+      unfold meridianHeight
+      exact div_nonneg (by nlinarith [pow_lt_pow_left₀ hρ1 hρ.le (by decide : 2 ≠ 0)])
+        (by positivity)
+    have hx' : 0 ≤ x.1 2 := hHeight.trans hx
+    have hParam : sphereS2HemispherePlus (sphereLocalCoord4D x) = x.1 := by
+      have hp := sphereParam_at_coord x
+      rwa [sphereLocalParam4D, ite_eq_left hx'] at hp
+    have hn : ‖sphereLocalCoord4D x‖ ≤ ρ := by
+      apply (meridianHeight_le_iff hρ.le (norm_nonneg _)).mp
+      rwa [← hemispherePlus_height, hParam]
+    let u : ClosedD2 := ⟨ρ⁻¹ • sphereLocalCoord4D x, mem_closedBall_zero_iff.mpr (by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρ)]
+      exact (inv_mul_le_iff₀ hρ).2 (by simpa using hn))⟩
+    refine ⟨u, mem_univ _, ?_⟩
+    change sphereS2HemispherePlus (ρ • u.1) = x.1
+    rwa [show ρ • u.1 = sphereLocalCoord4D x by simp [u, smul_smul, hρ.ne']]
+
+private abbrev meridianRegularAt (f : Euc 3 × Euc2 → M) (x : SphereS2) (v : ClosedD2) : Prop :=
+  Bijective (fderiv ℝ (chartAt Euc4 (f (x.1, v.1)) ∘ fun z : Euc4 =>
+    f (sphereLocalParam4D x (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2))
+    (euc2ProdToEuc4 (sphereLocalCoord4D x, v.1)))
+
+/-- Glue the meridian and closing-disc parametrizations across a collar in stereographic
+coordinates. The equality on the ambient open overlap supplies the global extension required
+by `Stage1MeridianClosure`. This requires compatible ambient extensions of the two pieces. -/
+theorem stage1MeridianClosure_of_smooth_closing_disc
+    (S : SmoothModelSurfaceStage4D b) (center : ClosedD2) (ρ η : ℝ)
+    (hρ : 0 < ρ) (hη : 0 < η) (hSmall : ‖(center : Euc2)‖ + ρ < 1 / 4)
+    (hClear : ∀ j : Fin S.toThickened.genus,
+      punctureRadius S.toThickened.genus + ρ < ‖(center : Euc2) - punctureCenter S.toThickened.genus j‖)
+    (patch close : Euc 3 × Euc2 → M)
+    (hPatch : ContMDiff (𝓘(ℝ, Euc 3 × Euc2)) (𝓘(ℝ, Euc4)) ∞ patch)
+    (hClose : ContMDiff (𝓘(ℝ, Euc 3 × Euc2)) (𝓘(ℝ, Euc4)) ∞ close)
+    (hCollar : ∀ p, meridianHeight ρ - η < p.1 2 → p.1 2 < meridianHeight ρ + η →
+      patch p = close p)
+    (hMeridian : ∀ (u v : ClosedD2) (hv : center.1 + ρ • v.1 ∈ ClosedD2),
+      patch (sphereS2HemispherePlus (ρ • u.1), v.1) =
+        S.baseMap (handleToEuc4 (⟨center.1 + ρ • v.1, hv⟩, u)))
+    (hPatchReg : ∀ x v, meridianHeight ρ ≤ x.1 2 → meridianRegularAt patch x v)
+    (hCloseReg : ∀ x v, x.1 2 < meridianHeight ρ → meridianRegularAt close x v)
+    (hPatchInj : ∀ p : SphereS2 × ClosedD2, meridianHeight ρ ≤ p.1.1 2 →
+      ∃ W ∈ 𝓝 p, InjOn (meridianFraming patch) W)
+    (hCloseInj : ∀ p : SphereS2 × ClosedD2, p.1.1 2 < meridianHeight ρ →
+      ∃ W ∈ 𝓝 p, InjOn (meridianFraming close) W)
+    (hPatchAvoid : Disjoint (meridianFraming patch '' {p | meridianHeight ρ ≤ p.1.1 2}) K_ext)
+    (hCloseAvoid : Disjoint (meridianFraming close '' {p | p.1.1 2 < meridianHeight ρ}) (K_ext ∪ body)) :
+    ∃ C : Stage1MeridianClosure S body K_ext,
+      C.center = center ∧ C.radius = ρ ∧
+      Set.range (meridianFraming C.map) =
+        meridianFraming patch '' {p | meridianHeight ρ ≤ p.1.1 2} ∪
+        meridianFraming close '' {p | p.1.1 2 < meridianHeight ρ} := by
+  let a := meridianHeight ρ
+  let height : Euc 3 × Euc2 → ℝ := fun p => p.1 2
+  have hh : Continuous height := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).continuous.comp continuous_fst
+  let F : Euc 3 × Euc2 → M := fun p => if a ≤ height p then patch p else close p
+  have hNorth (p : Euc 3 × Euc2) (hp : a - η < height p) : F =ᶠ[𝓝 p] patch := by
+    filter_upwards [(isOpen_lt continuous_const hh).mem_nhds hp] with q hq
+    by_cases h : a ≤ height q
+    · exact ite_eq_left h
+    · exact (ite_eq_right h).trans (hCollar q hq (by linarith [lt_of_not_ge h])).symm
+  have hSouth (p : Euc 3 × Euc2) (hp : height p < a) : F =ᶠ[𝓝 p] close := by
+    filter_upwards [(isOpen_lt hh continuous_const).mem_nhds hp] with q hq
+    exact ite_eq_right hq.not_ge
+  have hF : ContMDiff (𝓘(ℝ, Euc 3 × Euc2)) (𝓘(ℝ, Euc4)) ∞ F := by
+    intro p
+    apply ContMDiffAt.contMDiffWithinAt
+    by_cases h : a ≤ height p
+    · exact hPatch.contMDiffAt.congr_of_eventuallyEq (hNorth p (by linarith))
+    · exact hClose.contMDiffAt.congr_of_eventuallyEq (hSouth p (lt_of_not_ge h))
+  have hρ1 : ρ < 1 := by linarith [norm_nonneg (center : Euc2)]
+  have hIncl : Continuous (fun p : SphereS2 × ClosedD2 => (p.1.1, p.2.1)) :=
+    (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
+  have hGerm (x : SphereS2) (v : ClosedD2) (H : Euc 3 × Euc2 → M)
+      (he : F =ᶠ[𝓝 (x.1, v.1)] H) (hr : meridianRegularAt H x v) :
+      meridianRegularAt F x v := by
+    let L : Euc4 → Euc 3 × Euc2 := fun z =>
+      (sphereLocalParam4D x (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2)
+    let z := euc2ProdToEuc4 (sphereLocalCoord4D x, v.1)
+    have hz : L z = (x.1, v.1) := by
+      dsimp only [L, z]
+      rw [euc4ToEuc2Prod_euc2ProdToEuc4, sphereParam_at_coord]
+    have hL : Continuous L :=
+      ((sphereParam_smooth x).continuous.comp euc4FstCLM.continuous).prodMk euc4SndCLM.continuous
+    have he' : F ∘ L =ᶠ[𝓝 z] H ∘ L := he.comp_tendsto (hz ▸ hL.continuousAt)
+    change Bijective (fderiv ℝ (chartAt Euc4 (F (x.1, v.1)) ∘ F ∘ L) z)
+    rw [he.eq_of_nhds, (he'.fun_comp (chartAt Euc4 (H (x.1, v.1)))).fderiv_eq]
+    exact hr
+  have hUseInj (p : SphereS2 × ClosedD2) (H : Euc 3 × Euc2 → M)
+      (he : F =ᶠ[𝓝 (p.1.1, p.2.1)] H)
+      (hi : ∃ W ∈ 𝓝 p, InjOn (meridianFraming H) W) :
+      ∃ W ∈ 𝓝 p, InjOn (meridianFraming F) W := by
+    obtain ⟨W, hW, hi⟩ := hi
+    have hEq : ∀ᶠ q in 𝓝 p, meridianFraming F q = meridianFraming H q :=
+      hIncl.continuousAt he
+    refine ⟨W ∩ {q | meridianFraming F q = meridianFraming H q},
+      inter_mem hW hEq, fun x hx y hy heq => hi hx.1 hy.1 (hx.2.symm.trans (heq.trans hy.2))⟩
+  have hRange : Set.range (meridianFraming F) =
+      meridianFraming patch '' {p | a ≤ p.1.1 2} ∪ meridianFraming close '' {p | p.1.1 2 < a} := by
+    ext y
+    constructor
+    · rintro ⟨p, rfl⟩
+      by_cases hp : a ≤ p.1.1 2
+      · exact Or.inl ⟨p, hp, (ite_eq_left hp).symm⟩
+      · exact Or.inr ⟨p, lt_of_not_ge hp, (ite_eq_right hp).symm⟩
+    · rintro (⟨p, hp, rfl⟩ | ⟨p, hp, rfl⟩)
+      · exact ⟨p, ite_eq_left hp⟩
+      · exact ⟨p, ite_eq_right hp.not_ge⟩
+  let C : Stage1MeridianClosure S body K_ext := {
+    center := center
+    radius := ρ
+    radius_pos := hρ
+    center_small := hSmall
+    puncture_clearance := hClear
+    map := F
+    smooth := hF
+    regular := fun x v => by
+      by_cases hx : a ≤ x.1 2
+      · exact hGerm x v patch (hNorth _ (by change a - η < x.1 2; linarith)) (hPatchReg x v hx)
+      · exact hGerm x v close (hSouth _ (lt_of_not_ge hx)) (hCloseReg x v (lt_of_not_ge hx))
+    locally_injective := fun p => by
+      by_cases hp : a ≤ p.1.1 2
+      · exact hUseInj p patch (hNorth _ (by change a - η < p.1.1 2; linarith)) (hPatchInj p hp)
+      · exact hUseInj p close (hSouth _ (lt_of_not_ge hp)) (hCloseInj p (lt_of_not_ge hp))
+    avoids := by
+      change Disjoint (Set.range (meridianFraming F)) K_ext
+      rw [hRange]
+      exact hPatchAvoid.union_left (hCloseAvoid.mono_right subset_union_left)
+    meridian := fun u v hv => by
+      have hMem := (mem_meridian_patch_iff hρ hρ1
+        ⟨sphereS2HemispherePlus (ρ • u.1), sphereS2HemispherePlus_mem_sphere _⟩).1
+        ⟨u, mem_univ _, rfl⟩
+      exact (ite_eq_left hMem).trans (hMeridian u v hv)
+    closing := by
+      refine (hCloseAvoid.mono_right subset_union_right).mono_left ?_
+      rintro y ⟨p, hp, rfl⟩
+      have hp' : p.1.1 2 < a := lt_of_not_ge
+        (fun h => hp ((mem_meridian_patch_iff hρ hρ1 p.1).2 h))
+      exact ⟨p, hp', (ite_eq_right hp'.not_ge).symm⟩ }
+  exact ⟨C, rfl, rfl, hRange⟩
+
+/-- The global extension in the closure interface contracts its core in the ambient manifold. -/
+theorem stage1MeridianClosure_core_nullhomotopic {S : SmoothModelSurfaceStage4D b}
+    (C : Stage1MeridianClosure S body K_ext) :
+    (⟨fun x : SphereS2 => C.map (x.1, 0),
+      C.smooth.continuous.comp (continuous_subtype_val.prodMk continuous_const)⟩ :
+        C(SphereS2, M)).Nullhomotopic := by
+  let F : unitInterval × SphereS2 → Euc 3 × Euc2 := fun p =>
+    ((1 - (p.1 : ℝ)) • (p.2 : Euc 3), 0)
+  have hF : Continuous F :=
+    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+      (continuous_subtype_val.comp continuous_snd)).prodMk continuous_const
+  refine ⟨C.map (0, 0), ⟨{
+    toContinuousMap := ⟨C.map ∘ F, C.smooth.continuous.comp hF⟩
+    map_zero_left := fun x => by simp [F]
+    map_one_left := fun x => by simp [F] }⟩⟩
+
+end MeridianGluing
+
+end Poincare4DModern.Core
+
+#print axioms Poincare4DModern.Core.smoothModelGropeOne_of_basis_caps
+#print axioms Poincare4DModern.Core.smoothModelGropeOne_of_basis_caps_carrier
+#print axioms Poincare4DModern.Core.prop16_2_stage2_from_smooth_caps
+#print axioms Poincare4DModern.Core.exists_smoothModelHeight2Grope_and_meridianSphere_in_chart
+#print axioms Poincare4DModern.Core.prop16_2_stage1_from_ambient_tubing
+#print axioms Poincare4DModern.Core.stage1MeridianClosure_of_smooth_closing_disc
+#print axioms Poincare4DModern.Core.stage1MeridianClosure_core_nullhomotopic
+#print axioms Poincare4DModern.Core.exists_euclidean_framed_basisB_cap_ball_two
+#print axioms Poincare4DModern.Core.exists_genusOne_modelStage_with_framed_basisB_cap_ball_two

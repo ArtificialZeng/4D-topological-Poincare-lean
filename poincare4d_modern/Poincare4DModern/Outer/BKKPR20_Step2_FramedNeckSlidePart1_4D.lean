@@ -1,5 +1,4 @@
 import Poincare4DModern.Outer.BKKPR20_Step2_AnnularSlidesCore
-import Poincare4DModern.Outer.BKKPR20_Step2_CobordismSlide5D
 import Poincare4DModern.DiffTop.GuidingArcChart4D
 import Poincare4DModern.Outer.BKKPR20_Step12_HandleTradingAndSlides5D
 import Poincare4DModern.Outer.BKKPR20_Step3_AnnularTubingAndNullhomotopy5D
@@ -145,13 +144,19 @@ def SmoothAmbientIsotopy4D.comp {U : Set Euc4}
         rw [fderiv_comp x hdB hdA]
         exact (B.bijective_fderiv_one (A.toAmbient.homeo 1 x)).comp (A.bijective_fderiv_one x) }
 
+lemma SmoothAmbientIsotopy4D.comp_apply {U : Set Euc4}
+    (A B : SmoothAmbientIsotopy4D U) (t : ℝ) (x : Euc4) :
+    (A.comp B).toAmbient.homeo t x =
+      if t ≤ 1 / 2 then A.toAmbient.homeo (2 * t) x
+      else B.toAmbient.homeo (2 * t - 1) (A.toAmbient.homeo 1 x) := by
+  unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs <;> rfl
+
 lemma SmoothAmbientIsotopy4D.comp_apply_one {U : Set Euc4}
     (A B : SmoothAmbientIsotopy4D U) (x : Euc4) :
     (A.comp B).toAmbient.homeo 1 x = B.toAmbient.homeo 1 (A.toAmbient.homeo 1 x) := by
-  unfold SmoothAmbientIsotopy4D.comp; dsimp only
-  rw [if_neg (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
+  rw [SmoothAmbientIsotopy4D.comp_apply, if_neg (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
   have h2 : (2 : ℝ) * 1 - 1 = 1 := by norm_num
-  rw [Homeomorph.trans_apply, h2]
+  rw [h2]
 
 /-- Sequential composition of a list of `SmoothAmbientIsotopy4D U`s. -/
 def SmoothAmbientIsotopy4D.compList {U : Set Euc4} :
@@ -185,6 +190,23 @@ lemma bijective_id_add_of_norm_le_half (L : Euc4 →L[ℝ] Euc4) (hL : ‖L‖ �
     exact norm_eq_zero.mp h0
   exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩
 
+private def clamp4 : ℝ → unitInterval :=
+  fun t => ⟨max 0 (min 1 t), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
+
+private lemma continuous_clamp4 : Continuous clamp4 :=
+  (continuous_const.max (continuous_const.min continuous_id)).subtype_mk _
+
+private def ambientOfGlobal4D {U K : Set Euc4} (G : GlobalIsotopy Euc4)
+    (hKU : K ⊆ U) (hKc : IsCompact K)
+    (hsupp : ∀ t x, x ∉ K → G.homeo t x = x) : AmbientIsotopy 4 U where
+  homeo := fun t => G.homeo (clamp4 t)
+  homeo_zero := by
+    have h0 : clamp4 0 = 0 := Subtype.ext (by simp [clamp4])
+    rw [h0, G.homeo_zero]
+  continuous_apply := G.continuous_fwd.comp ((continuous_clamp4.comp continuous_fst).prodMk continuous_snd)
+  continuous_symm_apply := G.continuous_bwd.comp ((continuous_clamp4.comp continuous_fst).prodMk continuous_snd)
+  exists_compact_support := ⟨K, hKU, hKc, fun t x hx => hsupp (clamp4 t) x hx⟩
+
 set_option maxHeartbeats 600000 in
 /-- **Elementary `C^∞` Half-Contraction Diffeotopy (`smoothIsotopyOfHalfContraction4D`)**:
 Given ANY `C^∞` shift `V : Euc4 → Euc4` supported inside compact `K ⊆ U` with `‖fderiv ℝ V x‖ ≤ 1/2`
@@ -199,24 +221,13 @@ def smoothIsotopyOfHalfContraction4D {U K : Set Euc4}
     simpa only [dist_eq_norm] using
       convex_univ.norm_image_sub_le_of_norm_fderivWithin_le (fun z _ => (hV_cd.differentiable (by simp) z).differentiableWithinAt)
         (fun z _ => by rw [fderivWithin_univ]; exact hV_deriv z) (mem_univ y) (mem_univ x)
-  let G := globalIsotopyOfHalfContraction V hV_lip
-  let clamp : ℝ → unitInterval := fun t => ⟨max 0 (min 1 t), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
-  have hclamp_cont : Continuous clamp :=
-    (continuous_const.max (continuous_const.min continuous_id)).subtype_mk _
   let amb : AmbientIsotopy 4 U :=
-    { homeo := fun t => G.homeo (clamp t)
-      homeo_zero := by
-        have h0 : clamp 0 = 0 := Subtype.ext (by simp [clamp])
-        rw [h0, G.homeo_zero]
-      continuous_apply := G.continuous_fwd.comp ((hclamp_cont.comp continuous_fst).prodMk continuous_snd)
-      continuous_symm_apply := G.continuous_bwd.comp ((hclamp_cont.comp continuous_fst).prodMk continuous_snd)
-      exists_compact_support := ⟨K, hKU, hKc, fun t x hx => by
-        dsimp only [G]
-        rw [globalIsotopyOfHalfContraction_apply, hV_supp x hx, smul_zero, add_zero]⟩ }
+    ambientOfGlobal4D (globalIsotopyOfHalfContraction V hV_lip) hKU hKc (fun t x hx => by
+      rw [globalIsotopyOfHalfContraction_apply, hV_supp x hx, smul_zero, add_zero])
   have h1 : (amb.homeo 1 : Euc4 → Euc4) = fun x => x + V x := by
     funext x
-    have hcl1 : (clamp 1).1 = 1 := by simp [clamp]
-    dsimp only [amb, G]
+    have hcl1 : (clamp4 1).1 = 1 := by simp [clamp4]
+    change (globalIsotopyOfHalfContraction V hV_lip).homeo (clamp4 1) x = x + V x
     rw [globalIsotopyOfHalfContraction_apply, hcl1, one_smul]
   refine
     { toAmbient := amb
@@ -229,15 +240,23 @@ def smoothIsotopyOfHalfContraction4D {U K : Set Euc4}
         rw [hfd]
         exact bijective_id_add_of_norm_le_half (fderiv ℝ V x) (hV_deriv x) }
 
+lemma smoothIsotopyOfHalfContraction4D_apply {U K : Set Euc4}
+    (hKU : K ⊆ U) (hKc : IsCompact K)
+    (V : Euc4 → Euc4) (hV_cd : ContDiff ℝ ∞ V)
+    (hV_deriv : ∀ x : Euc4, ‖fderiv ℝ V x‖ ≤ 1 / 2)
+    (hV_supp : ∀ x : Euc4, x ∉ K → V x = 0) (t : ℝ) (x : Euc4) :
+    (smoothIsotopyOfHalfContraction4D hKU hKc V hV_cd hV_deriv hV_supp).toAmbient.homeo t x =
+      x + (max 0 (min 1 t)) • V x := by
+  unfold smoothIsotopyOfHalfContraction4D ambientOfGlobal4D; dsimp only
+  rw [globalIsotopyOfHalfContraction_apply]; rfl
+
 lemma smoothIsotopyOfHalfContraction4D_apply_one {U K : Set Euc4}
     (hKU : K ⊆ U) (hKc : IsCompact K)
     (V : Euc4 → Euc4) (hV_cd : ContDiff ℝ ∞ V)
     (hV_deriv : ∀ x : Euc4, ‖fderiv ℝ V x‖ ≤ 1 / 2)
     (hV_supp : ∀ x : Euc4, x ∉ K → V x = 0) (x : Euc4) :
     (smoothIsotopyOfHalfContraction4D hKU hKc V hV_cd hV_deriv hV_supp).toAmbient.homeo 1 x = x + V x := by
-  unfold smoothIsotopyOfHalfContraction4D; dsimp only
-  rw [globalIsotopyOfHalfContraction_apply]
-  simp
+  rw [smoothIsotopyOfHalfContraction4D_apply]; simp
 
 /-- Any `C^∞` compactly supported vector field `V : Euc4 → Euc4` has a uniform bound `M > 0`
 on `‖fderiv ℝ V x‖` across ALL `x : Euc4`. -/
@@ -264,7 +283,253 @@ lemma exists_fderiv_bound_of_compact_support {K : Set Euc4} (hKc : IsCompact K)
     have hfd0 : fderiv ℝ V x = 0 := by rw [hev.fderiv_eq]; exact fderiv_const_apply (0 : Euc4)
     rw [hfd0, norm_zero]; positivity
 
-set_option maxHeartbeats 600000 in
+/-- Linear Givens rotation in the `(i, j)` coordinate 2-plane (`i ≠ j`) by angle `θ : ℝ` on `Euc4`. -/
+def givensRot4D (i j : Fin 4) (θ : ℝ) (v : Euc4) : Euc4 :=
+  WithLp.toLp 2 fun k : Fin 4 =>
+    if k = i then Real.cos θ * v i - Real.sin θ * v j
+    else if k = j then Real.sin θ * v i + Real.cos θ * v j
+    else v k
+
+lemma givensRot4D_norm {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (v : Euc4) :
+    ‖givensRot4D i j θ v‖ = ‖v‖ := by
+  have hsq : ‖givensRot4D i j θ v‖ ^ 2 = ‖v‖ ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
+    have hterm : ∀ k : Fin 4, ‖(givensRot4D i j θ v) k‖ ^ 2 =
+        if k = i then (Real.cos θ * v i - Real.sin θ * v j) ^ 2
+        else if k = j then (Real.sin θ * v i + Real.cos θ * v j) ^ 2
+        else (v k) ^ 2 := fun k => by
+      simp only [givensRot4D, WithLp.ofLp_toLp, Real.norm_eq_abs, sq_abs]
+      split_ifs <;> rfl
+    have hcs : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+    have hpair : (Real.cos θ * v i - Real.sin θ * v j) ^ 2 + (Real.sin θ * v i + Real.cos θ * v j) ^ 2 =
+        v i ^ 2 + v j ^ 2 := by
+      linear_combination (v i ^ 2 + v j ^ 2) * hcs
+    simp_rw [hterm, Real.norm_eq_abs, sq_abs]
+    fin_cases i <;> fin_cases j <;> simp_all [Fin.sum_univ_four] <;> linarith
+  nlinarith [norm_nonneg (givensRot4D i j θ v), norm_nonneg v]
+
+lemma givensRot4D_add {i j : Fin 4} (hij : i ≠ j) (θ₁ θ₂ : ℝ) (v : Euc4) :
+    givensRot4D i j θ₁ (givensRot4D i j θ₂ v) = givensRot4D i j (θ₁ + θ₂) v := by
+  ext k
+  simp only [givensRot4D, WithLp.ofLp_toLp]
+  by_cases hki : k = i
+  · subst hki; simp only [↓reduceIte, hij.symm, Real.cos_add, Real.sin_add]; ring
+  · by_cases hkj : k = j
+    · subst hkj; simp only [hij, hij.symm, ↓reduceIte, Real.cos_add, Real.sin_add]; ring
+    · simp only [hki, hkj, ↓reduceIte]
+
+lemma givensRot4D_zero {i j : Fin 4} (v : Euc4) : givensRot4D i j 0 v = v := by
+  ext k; simp only [givensRot4D, WithLp.ofLp_toLp, Real.cos_zero, Real.sin_zero]
+  split_ifs with h1 h2
+  · subst h1; ring
+  · subst h2; ring
+  · rfl
+
+lemma givensRot4D_linear {i j : Fin 4} (θ : ℝ) (u v : Euc4) (a : ℝ) :
+    givensRot4D i j θ (u + a • v) = givensRot4D i j θ u + a • givensRot4D i j θ v := by
+  ext k; simp only [givensRot4D, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp]
+  split_ifs <;> ring
+
+lemma givensRot4D_inner {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (a b : Euc4) :
+    ⟪givensRot4D i j θ a, givensRot4D i j θ b⟫_ℝ = ⟪a, b⟫_ℝ := by
+  have h1 := givensRot4D_norm hij θ (a + b)
+  have h2 := givensRot4D_norm hij θ a
+  have h3 := givensRot4D_norm hij θ b
+  have hlin : givensRot4D i j θ (a + b) = givensRot4D i j θ a + givensRot4D i j θ b := by
+    simpa [one_smul] using givensRot4D_linear θ a b 1
+  rw [hlin] at h1
+  have hsq1 := congrArg (fun t : ℝ => t ^ 2) h1
+  rw [norm_add_sq_real, norm_add_sq_real, h2, h3] at hsq1; linarith
+
+def givensRot4DLI {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) : Euc4 ≃ₗᵢ[ℝ] Euc4 where
+  toFun := givensRot4D i j θ
+  map_add' a b := by simpa [one_smul] using givensRot4D_linear θ a b 1
+  map_smul' a b := by
+    have h := givensRot4D_linear (i := i) (j := j) θ 0 b a
+    have h0 : givensRot4D i j θ 0 = 0 := by ext k; simp [givensRot4D]
+    simpa [h0] using h
+  invFun := givensRot4D i j (-θ)
+  left_inv v := by rw [givensRot4D_add hij, neg_add_cancel, givensRot4D_zero]
+  right_inv v := by rw [givensRot4D_add hij, add_neg_cancel, givensRot4D_zero]
+  norm_map' := givensRot4D_norm hij θ
+
+private def radialBump4D (c : Euc4) (r : ℝ) (x : Euc4) : ℝ :=
+  1 - Real.smoothTransition ((‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2))
+
+private lemma radialBump4D_cont (c : Euc4) (r : ℝ) : Continuous (radialBump4D c r) :=
+  continuous_const.sub (Real.smoothTransition.continuous.comp
+    ((((continuous_id.sub continuous_const).norm.pow 2).sub continuous_const).div_const _))
+
+private lemma radialBump4D_contDiff (c : Euc4) (r : ℝ) : ContDiff ℝ ∞ (radialBump4D c r) := by
+  have hnsq : ContDiff ℝ ∞ (fun x : Euc4 => ‖x - c‖ ^ 2) := by
+    have heq : (fun x : Euc4 => ‖x - c‖ ^ 2) = fun x => ∑ k : Fin 4, ((x - c) k) ^ 2 := by
+      funext x; rw [EuclideanSpace.norm_sq_eq]; simp [Real.norm_eq_abs, sq_abs]
+    rw [heq]
+    exact ContDiff.sum fun k _ =>
+      (((EuclideanSpace.proj (𝕜 := ℝ) k).contDiff.comp (contDiff_id.sub contDiff_const)).pow 2)
+  exact contDiff_const.sub (Real.smoothTransition.contDiff.comp ((hnsq.sub contDiff_const).div_const _))
+
+private lemma radialBump4D_one {c : Euc4} {r : ℝ} (hr : 0 < r) {x : Euc4} (hx : ‖x - c‖ ≤ r / 2) :
+    radialBump4D c r x = 1 := by
+  dsimp only [radialBump4D]
+  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
+  have hnum : ‖x - c‖ ^ 2 - (r / 2) ^ 2 ≤ 0 := by nlinarith [norm_nonneg (x - c)]
+  rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg hnum hden.le), sub_zero]
+
+private lemma radialBump4D_zero {c : Euc4} {r : ℝ} (hr : 0 < r) {x : Euc4} (hx : r ≤ ‖x - c‖) :
+    radialBump4D c r x = 0 := by
+  dsimp only [radialBump4D]
+  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
+  have h1 : 1 ≤ (‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2) := by
+    rw [one_le_div hden]; nlinarith [norm_nonneg (x - c)]
+  rw [Real.smoothTransition.one_of_one_le h1, sub_self]
+
+private def givensFlow4D (i j : Fin 4) (θ : ℝ) (c : Euc4) (r : ℝ) (s : ℝ) (x : Euc4) : Euc4 :=
+  c + givensRot4D i j (s * θ * radialBump4D c r x) (x - c)
+
+private lemma givensFlow4D_norm {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (c : Euc4) (r s : ℝ) (x : Euc4) :
+    ‖givensFlow4D i j θ c r s x - c‖ = ‖x - c‖ := by
+  dsimp only [givensFlow4D]; rw [add_sub_cancel_left]; exact givensRot4D_norm hij _ _
+
+private lemma givensFlow4D_comp {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (c : Euc4) (r s₁ s₂ : ℝ) (x : Euc4) :
+    givensFlow4D i j θ c r s₁ (givensFlow4D i j θ c r s₂ x) = givensFlow4D i j θ c r (s₁ + s₂) x := by
+  have hβ : radialBump4D c r (givensFlow4D i j θ c r s₂ x) = radialBump4D c r x := by
+    dsimp only [radialBump4D]; rw [givensFlow4D_norm hij]
+  change c + givensRot4D i j (s₁ * θ * radialBump4D c r (givensFlow4D i j θ c r s₂ x))
+      (givensFlow4D i j θ c r s₂ x - c) = _
+  rw [hβ]
+  dsimp only [givensFlow4D]
+  rw [add_sub_cancel_left, givensRot4D_add hij]
+  congr 2; ring
+
+private lemma givensFlow4D_zero (i j : Fin 4) (θ : ℝ) (c : Euc4) (r : ℝ) (x : Euc4) :
+    givensFlow4D i j θ c r 0 x = x := by
+  dsimp only [givensFlow4D]; rw [zero_mul, zero_mul, givensRot4D_zero, add_sub_cancel]
+
+private lemma givensFlow4D_cont (i j : Fin 4) (θ : ℝ) (c : Euc4) (r : ℝ) :
+    Continuous (fun p : ℝ × Euc4 => givensFlow4D i j θ c r p.1 p.2) := by
+  have hα : Continuous (fun p : ℝ × Euc4 => p.1 * θ * radialBump4D c r p.2) :=
+    (continuous_fst.mul continuous_const).mul ((radialBump4D_cont c r).comp continuous_snd)
+  have hv : ∀ k : Fin 4, Continuous (fun p : ℝ × Euc4 => (p.2 - c) k) := fun k =>
+    (PiLp.continuous_apply 2 _ k).comp (continuous_snd.sub continuous_const)
+  have hpi : Continuous (fun p : ℝ × Euc4 => fun k : Fin 4 =>
+      if k = i then Real.cos (p.1 * θ * radialBump4D c r p.2) * (p.2 - c) i - Real.sin (p.1 * θ * radialBump4D c r p.2) * (p.2 - c) j
+      else if k = j then Real.sin (p.1 * θ * radialBump4D c r p.2) * (p.2 - c) i + Real.cos (p.1 * θ * radialBump4D c r p.2) * (p.2 - c) j
+      else (p.2 - c) k) :=
+    continuous_pi fun k => by
+      by_cases hki : k = i
+      · simp only [if_pos hki]
+        exact ((Real.continuous_cos.comp hα).mul (hv i)).sub ((Real.continuous_sin.comp hα).mul (hv j))
+      · by_cases hkj : k = j
+        · simp only [if_neg hki, if_pos hkj]
+          exact ((Real.continuous_sin.comp hα).mul (hv i)).add ((Real.continuous_cos.comp hα).mul (hv j))
+        · simp only [if_neg hki, if_neg hkj]; exact hv k
+  exact continuous_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.continuous.comp hpi)
+
+private lemma givensFlow4D_contDiff (i j : Fin 4) (θ : ℝ) (c : Euc4) (r s : ℝ) :
+    ContDiff ℝ ∞ (givensFlow4D i j θ c r s) := by
+  have hα : ContDiff ℝ ∞ (fun x : Euc4 => s * θ * radialBump4D c r x) :=
+    contDiff_const.mul (radialBump4D_contDiff c r)
+  have hv : ∀ k : Fin 4, ContDiff ℝ ∞ (fun x : Euc4 => (x - c) k) := fun k =>
+    (EuclideanSpace.proj (𝕜 := ℝ) k).contDiff.comp (contDiff_id.sub contDiff_const)
+  have hpi : ContDiff ℝ ∞ (fun x : Euc4 => fun k : Fin 4 =>
+      if k = i then Real.cos (s * θ * radialBump4D c r x) * (x - c) i - Real.sin (s * θ * radialBump4D c r x) * (x - c) j
+      else if k = j then Real.sin (s * θ * radialBump4D c r x) * (x - c) i + Real.cos (s * θ * radialBump4D c r x) * (x - c) j
+      else (x - c) k) :=
+    contDiff_pi.mpr fun k => by
+      by_cases hki : k = i
+      · simp only [if_pos hki]
+        exact ((Real.contDiff_cos.comp hα).mul (hv i)).sub ((Real.contDiff_sin.comp hα).mul (hv j))
+      · by_cases hkj : k = j
+        · simp only [if_neg hki, if_pos hkj]
+          exact ((Real.contDiff_sin.comp hα).mul (hv i)).add ((Real.contDiff_cos.comp hα).mul (hv j))
+        · simp only [if_neg hki, if_neg hkj]; exact hv k
+  exact contDiff_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hpi)
+
+private lemma givensFlow4D_bij {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (c : Euc4) (r : ℝ) (x : Euc4) :
+    Function.Bijective (fderiv ℝ (givensFlow4D i j θ c r 1) x) := by
+  have hd1 : DifferentiableAt ℝ (givensFlow4D i j θ c r 1) x :=
+    (givensFlow4D_contDiff i j θ c r 1).differentiable (by simp) x
+  have hdm1 : DifferentiableAt ℝ (givensFlow4D i j θ c r (-1)) (givensFlow4D i j θ c r 1 x) :=
+    (givensFlow4D_contDiff i j θ c r (-1)).differentiable (by simp) _
+  have hcomp : fderiv ℝ (givensFlow4D i j θ c r (-1)) (givensFlow4D i j θ c r 1 x) ∘L
+      fderiv ℝ (givensFlow4D i j θ c r 1) x = ContinuousLinearMap.id ℝ Euc4 := by
+    rw [← fderiv_comp x hdm1 hd1]
+    have hid : (givensFlow4D i j θ c r (-1) ∘ givensFlow4D i j θ c r 1) = id := funext fun y => by
+      change givensFlow4D i j θ c r (-1) (givensFlow4D i j θ c r 1 y) = y
+      rw [givensFlow4D_comp hij, neg_add_cancel, givensFlow4D_zero]
+    rw [hid, fderiv_id]
+  have hinj : Function.Injective (fderiv ℝ (givensFlow4D i j θ c r 1) x) :=
+    Function.LeftInverse.injective (g := fderiv ℝ (givensFlow4D i j θ c r (-1)) (givensFlow4D i j θ c r 1 x)) fun v => by
+      simpa using congrArg (fun T : Euc4 →L[ℝ] Euc4 => T v) hcomp
+  exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩
+
+private lemma continuous_curry_at {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
+    (F : α → β → γ) (hF : Continuous (fun p : α × β => F p.1 p.2)) (a : α) :
+    Continuous (F a) :=
+  hF.comp (continuous_const.prodMk continuous_id)
+
+private lemma continuous_neg_fst {β γ : Type*} [TopologicalSpace β] [TopologicalSpace γ]
+    (F : ℝ → β → γ) (hF : Continuous (fun p : ℝ × β => F p.1 p.2)) :
+    Continuous (fun p : ℝ × β => F (-p.1) p.2) :=
+  hF.comp (continuous_fst.neg.prodMk continuous_snd)
+
+/-- **Compactly Supported `C^∞` Givens `SO(4)` Rotation Diffeotopy (`smoothGivensRot4D`)**:
+Rotates by angle `θ` in the `(i, j)` coordinate 2-plane (`i ≠ j`) around `c` inside `‖x - c‖ ≤ r / 2`,
+while fixing `{‖x - c‖ ≥ r}` pointwise at all `t`! -/
+def smoothGivensRot4D {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U) :
+    SmoothAmbientIsotopy4D U where
+  toAmbient :=
+    { homeo := fun t =>
+        { toFun := givensFlow4D i j θ c r t
+          invFun := givensFlow4D i j θ c r (-t)
+          left_inv := fun x => by rw [givensFlow4D_comp hij, neg_add_cancel, givensFlow4D_zero]
+          right_inv := fun x => by rw [givensFlow4D_comp hij, add_neg_cancel, givensFlow4D_zero]
+          continuous_toFun := continuous_curry_at (givensFlow4D i j θ c r) (givensFlow4D_cont i j θ c r) t
+          continuous_invFun := continuous_curry_at (givensFlow4D i j θ c r) (givensFlow4D_cont i j θ c r) (-t) }
+      homeo_zero := Homeomorph.ext (givensFlow4D_zero i j θ c r)
+      continuous_apply := givensFlow4D_cont i j θ c r
+      continuous_symm_apply := continuous_neg_fst (givensFlow4D i j θ c r) (givensFlow4D_cont i j θ c r)
+      exists_compact_support := ⟨Metric.closedBall c r, hball, isCompact_closedBall c r, fun t x hx => by
+        have hge : r ≤ ‖x - c‖ := by rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hx; exact hx.le
+        dsimp only [givensFlow4D]; rw [radialBump4D_zero hr hge, mul_zero, givensRot4D_zero, add_sub_cancel]⟩ }
+  contDiff_one := givensFlow4D_contDiff i j θ c r 1
+  bijective_fderiv_one := givensFlow4D_bij hij θ c r
+
+lemma smoothGivensRot4D_apply_inner {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
+    {x : Euc4} (hx : ‖x - c‖ ≤ r / 2) :
+    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo 1 x = c + givensRot4D i j θ (x - c) := by
+  change givensFlow4D i j θ c r 1 x = c + givensRot4D i j θ (x - c)
+  dsimp only [givensFlow4D]; rw [radialBump4D_one hr hx, one_mul, mul_one]
+
+lemma smoothGivensRot4D_apply_other {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
+    (t : ℝ) (x : Euc4) {k : Fin 4} (hki : k ≠ i) (hkj : k ≠ j) :
+    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x k = x k := by
+  change (givensFlow4D i j θ c r t x) k = x k
+  simp [givensFlow4D, givensRot4D, hki, hkj, PiLp.add_apply, PiLp.sub_apply]
+
+lemma smoothGivensRot4D_norm {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
+    (t : ℝ) (x : Euc4) :
+    ‖(smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x - c‖ = ‖x - c‖ :=
+  givensFlow4D_norm hij θ c r t x
+
+lemma smoothGivensRot4D_fix_outer {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
+    (t : ℝ) {x : Euc4} (hx : r ≤ ‖x - c‖) :
+    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x = x := by
+  change givensFlow4D i j θ c r t x = x
+  dsimp only [givensFlow4D]; rw [radialBump4D_zero hr hx, mul_zero, givensRot4D_zero, add_sub_cancel]
+
+lemma smoothGivensRot4D_apply_outer {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
+    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
+    (t : ℝ) (x : Euc4) (hx : r ≤ ‖x - c‖) :
+    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x = x :=
+  smoothGivensRot4D_fix_outer hij θ c hr hball t hx
+
 /-- **Exact Closed-Form `SO(4)` Orientation-Flip Diffeotopy (`smoothSO4Flip4D`)**:
 Rotates the `(x₀, x₂)`-plane around `c : Euc4` by `t * π * β(‖x - c‖²)` where `β = 1` on
 `‖x - c‖ ≤ r / 2` and `β = 0` on `‖x - c‖ ≥ r`.
@@ -272,130 +537,15 @@ Rotates the `(x₀, x₂)`-plane around `c : Euc4` by `t * π * β(‖x - c‖²
 - Fixes `{‖x - c‖ ≥ r}` pointwise at all `t`,
 - On `{‖x - c‖ ≤ r / 2}`, `homeo 1 (c + v) = c + (-v₀, v₁, -v₂, v₃)` (flips `(v₀, v₁)` orientation!). -/
 def smoothSO4Flip4D {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 < r)
-    (hball : Metric.closedBall c r ⊆ U) : SmoothAmbientIsotopy4D U := by
-  let β : Euc4 → ℝ := fun x =>
-    1 - Real.smoothTransition ((‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2))
-  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
-  have hβ_cd : ContDiff ℝ ∞ β := by
-    have hnsq : ContDiff ℝ ∞ (fun x : Euc4 => ‖x - c‖ ^ 2) := by
-      have heq : (fun x : Euc4 => ‖x - c‖ ^ 2) = fun x => ∑ i : Fin 4, ((x - c) i) ^ 2 := by
-        funext x; rw [EuclideanSpace.norm_sq_eq]; simp [Real.norm_eq_abs, sq_abs]
-      rw [heq]
-      exact ContDiff.sum fun i _ =>
-        (((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp (contDiff_id.sub contDiff_const)).pow 2)
-    exact contDiff_const.sub (Real.smoothTransition.contDiff.comp ((hnsq.sub contDiff_const).div_const _))
-  have hβ_one : ∀ x, ‖x - c‖ ≤ r / 2 → β x = 1 := fun x hx => by
-    dsimp only [β]
-    have hnum : ‖x - c‖ ^ 2 - (r / 2) ^ 2 ≤ 0 := by nlinarith [norm_nonneg (x - c)]
-    rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg hnum hden.le), sub_zero]
-  have hβ_zero : ∀ x, r ≤ ‖x - c‖ → β x = 0 := fun x hx => by
-    dsimp only [β]
-    have h1 : 1 ≤ (‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2) := by
-      rw [one_le_div hden]; nlinarith [norm_nonneg (x - c)]
-    rw [Real.smoothTransition.one_of_one_le h1, sub_self]
-  let rot : ℝ → Euc4 → Euc4 := fun s x =>
-    let v := x - c
-    let θ := s * Real.pi * β x
-    c + WithLp.toLp 2 ![Real.cos θ * v 0 - Real.sin θ * v 2, v 1,
-                        Real.sin θ * v 0 + Real.cos θ * v 2, v 3]
-  have hrot_norm : ∀ s x, ‖rot s x - c‖ = ‖x - c‖ := fun s x => by
-    have hsq : ‖rot s x - c‖ ^ 2 = ‖x - c‖ ^ 2 := by
-      dsimp only [rot]; rw [add_sub_cancel_left]
-      rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, Fin.sum_univ_four]
-      simp only [Real.norm_eq_abs, sq_abs, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
-      have hcs := Real.cos_sq_add_sin_sq (s * Real.pi * β x)
-      linear_combination ((x - c) 0 ^ 2 + (x - c) 2 ^ 2) * hcs
-    nlinarith [norm_nonneg (rot s x - c), norm_nonneg (x - c)]
-  have hrot_β : ∀ s x, β (rot s x) = β x := fun s x => by
-    dsimp only [β]; rw [hrot_norm]
-  have hrot_comp : ∀ s₁ s₂ x, rot s₁ (rot s₂ x) = rot (s₁ + s₂) x := fun s₁ s₂ x => by
-    dsimp only [rot]
-    have hβ' : β (c + WithLp.toLp 2 ![Real.cos (s₂ * Real.pi * β x) * (x - c) 0 -
-        Real.sin (s₂ * Real.pi * β x) * (x - c) 2, (x - c) 1,
-        Real.sin (s₂ * Real.pi * β x) * (x - c) 0 + Real.cos (s₂ * Real.pi * β x) * (x - c) 2,
-        (x - c) 3]) = β x := hrot_β s₂ x
-    rw [hβ', add_sub_cancel_left]
-    congr 1; ext i; fin_cases i
-    · change Real.cos (s₁ * Real.pi * β x) * (Real.cos (s₂ * Real.pi * β x) * (x - c) 0 - Real.sin (s₂ * Real.pi * β x) * (x - c) 2) -
-          Real.sin (s₁ * Real.pi * β x) * (Real.sin (s₂ * Real.pi * β x) * (x - c) 0 + Real.cos (s₂ * Real.pi * β x) * (x - c) 2) =
-          Real.cos ((s₁ + s₂) * Real.pi * β x) * (x - c) 0 - Real.sin ((s₁ + s₂) * Real.pi * β x) * (x - c) 2
-      have ha : (s₁ + s₂) * Real.pi * β x = s₁ * Real.pi * β x + s₂ * Real.pi * β x := by ring
-      rw [ha, Real.cos_add, Real.sin_add]; ring
-    · rfl
-    · change Real.sin (s₁ * Real.pi * β x) * (Real.cos (s₂ * Real.pi * β x) * (x - c) 0 - Real.sin (s₂ * Real.pi * β x) * (x - c) 2) +
-          Real.cos (s₁ * Real.pi * β x) * (Real.sin (s₂ * Real.pi * β x) * (x - c) 0 + Real.cos (s₂ * Real.pi * β x) * (x - c) 2) =
-          Real.sin ((s₁ + s₂) * Real.pi * β x) * (x - c) 0 + Real.cos ((s₁ + s₂) * Real.pi * β x) * (x - c) 2
-      have ha : (s₁ + s₂) * Real.pi * β x = s₁ * Real.pi * β x + s₂ * Real.pi * β x := by ring
-      rw [ha, Real.cos_add, Real.sin_add]; ring
-    · rfl
-  have hrot_zero : ∀ x, rot 0 x = x := fun x => by
-    dsimp only [rot]; simp only [zero_mul, Real.cos_zero, Real.sin_zero, one_mul, zero_mul, sub_zero, zero_add]
-    have heq : (WithLp.toLp 2 ![(x - c) 0, (x - c) 1, (x - c) 2, (x - c) 3] : Euc4) = x - c := by
-      ext i; fin_cases i <;> rfl
-    rw [heq, add_sub_cancel]
-  have hrot_cd : ContDiff ℝ ∞ (fun p : ℝ × Euc4 => rot p.1 p.2) := by
-    have hθ : ContDiff ℝ ∞ (fun p : ℝ × Euc4 => p.1 * Real.pi * β p.2) :=
-      (contDiff_fst.mul contDiff_const).mul (hβ_cd.comp contDiff_snd)
-    have hv : ∀ i : Fin 4, ContDiff ℝ ∞ (fun p : ℝ × Euc4 => (p.2 - c) i) := fun i =>
-      (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp (contDiff_snd.sub contDiff_const)
-    have hpi : ContDiff ℝ ∞ (fun p : ℝ × Euc4 =>
-        ![Real.cos (p.1 * Real.pi * β p.2) * (p.2 - c) 0 - Real.sin (p.1 * Real.pi * β p.2) * (p.2 - c) 2,
-          (p.2 - c) 1,
-          Real.sin (p.1 * Real.pi * β p.2) * (p.2 - c) 0 + Real.cos (p.1 * Real.pi * β p.2) * (p.2 - c) 2,
-          (p.2 - c) 3]) :=
-      contDiff_pi.mpr fun i => by
-        fin_cases i
-        · exact ((Real.contDiff_cos.comp hθ).mul (hv 0)).sub ((Real.contDiff_sin.comp hθ).mul (hv 2))
-        · exact hv 1
-        · exact ((Real.contDiff_sin.comp hθ).mul (hv 0)).add ((Real.contDiff_cos.comp hθ).mul (hv 2))
-        · exact hv 3
-    exact contDiff_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hpi)
-  let amb : AmbientIsotopy 4 U :=
-    { homeo := fun t =>
-        { toFun := rot t
-          invFun := rot (-t)
-          left_inv := fun x => by rw [hrot_comp, neg_add_cancel, hrot_zero]
-          right_inv := fun x => by rw [hrot_comp, add_neg_cancel, hrot_zero]
-          continuous_toFun := hrot_cd.continuous.comp (continuous_const.prodMk continuous_id)
-          continuous_invFun := hrot_cd.continuous.comp (continuous_const.prodMk continuous_id) }
-      homeo_zero := Homeomorph.ext hrot_zero
-      continuous_apply := hrot_cd.continuous
-      continuous_symm_apply := hrot_cd.continuous.comp (continuous_fst.neg.prodMk continuous_snd)
-      exists_compact_support := ⟨Metric.closedBall c r, hball, isCompact_closedBall c r, fun t x hx => by
-        have hge : r ≤ ‖x - c‖ := by
-          rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hx; exact hx.le
-        dsimp only [rot]; rw [hβ_zero x hge]; simp only [mul_zero, Real.cos_zero, Real.sin_zero, one_mul, zero_mul, sub_zero, zero_add]
-        have heq : (WithLp.toLp 2 ![(x - c) 0, (x - c) 1, (x - c) 2, (x - c) 3] : Euc4) = x - c := by
-          ext i; fin_cases i <;> rfl
-        rw [heq, add_sub_cancel]⟩ }
-  refine
-    { toAmbient := amb
-      contDiff_one := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-      bijective_fderiv_one := fun x => by
-        have hcd1 : ContDiff ℝ ∞ (rot 1) := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-        have hcdm1 : ContDiff ℝ ∞ (rot (-1)) := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-        have hd1 : DifferentiableAt ℝ (rot 1) x := hcd1.differentiable (by simp) x
-        have hdm1 : DifferentiableAt ℝ (rot (-1)) (rot 1 x) := hcdm1.differentiable (by simp) (rot 1 x)
-        have hcomp : fderiv ℝ (rot (-1)) (rot 1 x) ∘L fderiv ℝ (rot 1) x = ContinuousLinearMap.id ℝ Euc4 := by
-          rw [← fderiv_comp x hdm1 hd1]
-          have hid : (rot (-1) ∘ rot 1) = id := funext fun y => by
-            change rot (-1) (rot 1 y) = y; rw [hrot_comp, neg_add_cancel, hrot_zero]
-          rw [hid, fderiv_id]
-        have hinj : Function.Injective (fderiv ℝ (rot 1) x) :=
-          Function.LeftInverse.injective (g := fderiv ℝ (rot (-1)) (rot 1 x)) fun v => by
-            simpa using congrArg (fun T : Euc4 →L[ℝ] Euc4 => T v) hcomp
-        exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩ }
+    (hball : Metric.closedBall c r ⊆ U) : SmoothAmbientIsotopy4D U :=
+  smoothGivensRot4D (by decide : (0 : Fin 4) ≠ 2) Real.pi c hr hball
 
 lemma smoothSO4Flip4D_apply_inner {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 < r)
     (hball : Metric.closedBall c r ⊆ U) {x : Euc4} (hx : ‖x - c‖ ≤ r / 2) :
     (smoothSO4Flip4D c hr hball).toAmbient.homeo 1 x =
       c + WithLp.toLp 2 ![-(x - c) 0, (x - c) 1, -(x - c) 2, (x - c) 3] := by
-  unfold smoothSO4Flip4D; dsimp only
-  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
-  have hnum : ‖x - c‖ ^ 2 - (r / 2) ^ 2 ≤ 0 := by nlinarith [norm_nonneg (x - c)]
-  rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg hnum hden.le)]
-  simp [Real.cos_pi, Real.sin_pi]
+  rw [smoothSO4Flip4D, smoothGivensRot4D_apply_inner _ _ _ _ _ hx]
+  congr 1; ext k; fin_cases k <;> simp [givensRot4D, Real.cos_pi, Real.sin_pi]
 
 /-- **Elementary `C^∞` Coordinate-Axis Push Diffeotopy (`smoothCoordPush4D`)**:
 Moves points along coordinate axis `dir : Fin 4` by an arbitrary smooth profile `H : Euc4 → ℝ`
@@ -403,7 +553,7 @@ supported in a compact set `K ⊆ U` (with `H` independent of coordinate `dir`, 
 compactly supported cutoff `χ(x dir)` equal to `1` on `[a_min, a_max]`), so that EVERY point
 `x` with `x dir = a₀` and `a₀ + H x ∈ [a_min, a_max]` lands at `x + H x • e_dir`!!
 Constructed by composing `N` steps of `smoothIsotopyOfHalfContraction4D` — ZERO ODEs! -/
-def smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
+theorem smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
     (a_lo a_min a_max a_hi : ℝ) (hlo : a_lo < a_min) (hmid : a_min ≤ a_max) (hhi : a_max < a_hi)
     (R_tr : ℝ) (hR : 0 < R_tr)
     (hBox : {x : Euc4 | (∑ i : Fin 4, if i = dir then 0 else (x i) ^ 2) ≤ R_tr ^ 2 ∧
@@ -481,9 +631,8 @@ def smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
   let V_step : Euc4 → Euc4 := fun x => ((N : ℝ)⁻¹) • V x
   have hVs_cd : ContDiff ℝ ∞ V_step := hV_cd.const_smul _
   have hVs_deriv : ∀ x : Euc4, ‖fderiv ℝ V_step x‖ ≤ 1 / 2 := fun x => by
-    have hfd : fderiv ℝ V_step x = ((N : ℝ)⁻¹) • fderiv ℝ V x :=
-      fderiv_const_smul (hV_cd.differentiable (by simp) x) _
-    rw [hfd, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hN_pos, inv_mul_eq_div]
+    change ‖fderiv ℝ (((N : ℝ)⁻¹) • V) x‖ ≤ 1 / 2
+    rw [fderiv_const_smul (hV_cd.differentiable (by simp) x), norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hN_pos, inv_mul_eq_div]
     rw [div_le_iff₀ hN_pos]; linarith [hM_bound x]
   have hVs_supp : ∀ x, x ∉ K → V_step x = 0 := fun x hx => by
     dsimp only [V_step]; rw [hV_supp x hx, smul_zero]
@@ -511,7 +660,7 @@ def smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
       set x' := x + ((1 / (N : ℝ)) * H x) • EuclideanSpace.single dir 1
       have hHx' : H x' = H x := hH_indep x ((1 / (N : ℝ)) * H x)
       have hdir_x' : x' dir = x dir + (1 / (N : ℝ)) * H x := by
-        dsimp only [x']; simp [EuclideanSpace.single_apply]
+        dsimp only [x']; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
       have hseg' : ∀ s ∈ Set.Icc (0 : ℝ) ((k : ℝ) / (N : ℝ)),
           a_min ≤ x' dir + s * H x' ∧ x' dir + s * H x' ≤ a_max := by
         intro s ⟨hs0, hsk⟩
@@ -531,14 +680,14 @@ def smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
     | succ k ih =>
       intro t x hx
       rw [List.replicate_succ]
-      unfold SmoothAmbientIsotopy4D.compList SmoothAmbientIsotopy4D.comp; dsimp only
+      change (step.comp (SmoothAmbientIsotopy4D.compList (List.replicate k step))).toAmbient.homeo t x = x
+      rw [SmoothAmbientIsotopy4D.comp_apply]
       have hstep_fix : ∀ s : ℝ, step.toAmbient.homeo s x = x := fun s => by
-        dsimp only [step, smoothIsotopyOfHalfContraction4D]
-        change x + (max 0 (min 1 s)) • V_step x = x
-        rw [hVs_supp x hx, smul_zero, add_zero]
+        dsimp only [step]
+        rw [smoothIsotopyOfHalfContraction4D_apply, hVs_supp x hx, smul_zero, add_zero]
       split_ifs
       · exact hstep_fix (2 * t)
-      · rw [Homeomorph.trans_apply, hstep_fix 1]; exact ih (2 * t - 1) x hx
+      · rw [hstep_fix 1]; exact ih (2 * t - 1) x hx
   have hχ_bounds : ∀ u : ℝ, 0 ≤ χ u ∧ χ u ≤ 1 := fun u => by
     dsimp only [χ]
     have h10 := Real.smoothTransition.nonneg ((u - a_lo) / (a_min - a_lo))
@@ -562,12 +711,12 @@ def smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
       rw [List.replicate_succ, SmoothAmbientIsotopy4D.compList_cons_one]
       let x1 : Euc4 := step.toAmbient.homeo 1 x
       have hx1_eq : x1 = x + (((1 : ℝ) / (N : ℝ)) * (χ (x dir) * H x)) • EuclideanSpace.single dir 1 := by
-        dsimp only [x1, step]; rw [smoothIsotopyOfHalfContraction4D_apply_one]; simp [V_step, smul_smul]
+        dsimp only [x1, step]; rw [smoothIsotopyOfHalfContraction4D_apply_one]; simp [V_step, V, smul_smul]
       have hx1_other : ∀ i : Fin 4, i ≠ dir → x1 i = x i := fun i hi => by
-        rw [hx1_eq]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply, hi]
+        rw [hx1_eq]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, hi]
       have hx1_H : H x1 = H x := by rw [hx1_eq]; exact hH_indep x _
       have hx1_dir : x1 dir = x dir + ((1 : ℝ) / (N : ℝ)) * (χ (x dir) * H x) := by
-        rw [hx1_eq]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+        rw [hx1_eq]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
       have hχb := hχ_bounds (x dir)
       have hx1_lo : x dir + (1 / (N : ℝ)) * min 0 (H x) ≤ x1 dir := by
         rw [hx1_dir]
@@ -889,7 +1038,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
     have hsub : K ⊆ Metric.closedBall (0 : Euc4) (2 + Real.pi) := fun x ⟨h1, h2⟩ => by
       rw [mem_closedBall_zero_iff]
       have hsq : ‖x‖ ^ 2 = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + (x 3) ^ 2 := by
-        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]; simp [Real.norm_eq_abs, sq_abs]; ring
+        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]; simp [Real.norm_eq_abs, sq_abs]
       have h3 : (x 3) ^ 2 ≤ (Real.pi / 4) ^ 2 := by rw [← sq_abs]; nlinarith [abs_nonneg (x 3), Real.pi_pos]
       nlinarith [norm_nonneg x, Real.pi_pos]
     exact (isCompact_closedBall _ _).of_isClosed_subset hcl hsub
@@ -991,10 +1140,9 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
             · exact hmag_cd.mul ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).contDiff.contDiffAt.comp x hω_cd)
             · exact hmag_cd.mul ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff.contDiffAt.comp x hω_cd)
             · exact contDiffAt_const)
-      have hev : V =ᶠ[𝓝 x] _ := by
+      exact hcd_out.congr_of_eventuallyEq (by
         filter_upwards [hopen.mem_nhds hgt] with y hy
-        dsimp only [V]; rw [dif_neg (not_le.mpr hy)]
-      exact hcd_out.congr_of_eventuallyEq hev
+        dsimp only [V]; rw [dif_neg (not_le.mpr hy)])
   have hV_supp : ∀ x, x ∉ K → V x = 0 := fun x hx => by
     dsimp only [V]
     split_ifs with h1
@@ -1058,9 +1206,8 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
   let V_step : Euc4 → Euc4 := fun x => ((N : ℝ)⁻¹) • V x
   have hVs_cd : ContDiff ℝ ∞ V_step := hV_cd.const_smul _
   have hVs_deriv : ∀ x : Euc4, ‖fderiv ℝ V_step x‖ ≤ 1 / 2 := fun x => by
-    have hfd : fderiv ℝ V_step x = ((N : ℝ)⁻¹) • fderiv ℝ V x :=
-      fderiv_const_smul (hV_cd.differentiable (by simp) x) _
-    rw [hfd, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hN_pos, inv_mul_eq_div]
+    change ‖fderiv ℝ (((N : ℝ)⁻¹) • V) x‖ ≤ 1 / 2
+    rw [fderiv_const_smul (hV_cd.differentiable (by simp) x), norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hN_pos, inv_mul_eq_div]
     rw [div_le_iff₀ hN_pos]; linarith [hM_bound x]
   have hVs_supp : ∀ x, x ∉ K → V_step x = 0 := fun x hx => by
     dsimp only [V_step]; rw [hV_supp x hx, smul_zero]
@@ -1086,7 +1233,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
     have hgt : ¬ (‖toX (rayPt ω r α) - pc‖ ≤ 1 / 128) := by rw [hr_norm]; linarith
     have hst1 : Real.smoothTransition ((r - 3 / 256) / (1 / 256 : ℝ)) = 1 :=
       Real.smoothTransition.one_of_one_le (by linarith)
-    dsimp only [V_step, V]; rw [dif_neg hgt, hr_norm, hω_eq, hst1, one_mul]
+    dsimp only [V_step, V]; rw [dif_neg hgt, hω_eq, hr_norm, hst1, one_mul]
     have h3 : (rayPt ω r α) 3 = α := rfl
     rw [h3, hχα_one α hα, one_mul]
     ext i; fin_cases i <;> simp [rayPt, rayStep, pc] <;> ring
@@ -1199,8 +1346,8 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
     intro k
     induction k with
     | zero =>
-      intro ω _ r α _ _
-      exact ⟨r, by simp [hr], le_max_left _ _, rfl, SmoothAmbientIsotopy4D.compList_nil_one _⟩
+      intro ω _ r α hr _
+      exact ⟨r, by simpa using hr, le_max_left _ _, rfl, SmoothAmbientIsotopy4D.compList_nil_one _⟩
     | succ k ih =>
       intro ω hω r α hr hα
       have hω2_le : |ω 2| ≤ 1 := by simpa [Real.norm_eq_abs] using (PiLp.norm_apply_le ω (2 : Fin 3)).trans hω.le
@@ -1255,18 +1402,18 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
     | succ k ih =>
       intro t x hx
       rw [List.replicate_succ]
-      unfold SmoothAmbientIsotopy4D.compList SmoothAmbientIsotopy4D.comp; dsimp only
+      change (step.comp (SmoothAmbientIsotopy4D.compList (List.replicate k step))).toAmbient.homeo t x = x
+      rw [SmoothAmbientIsotopy4D.comp_apply]
       have hstep_fix : ∀ s : ℝ, step.toAmbient.homeo s x = x := fun s => by
-        dsimp only [step, smoothIsotopyOfHalfContraction4D]
-        change x + (max 0 (min 1 s)) • V_step x = x
-        rw [hVs_supp x hx, smul_zero, add_zero]
+        dsimp only [step]
+        rw [smoothIsotopyOfHalfContraction4D_apply, hVs_supp x hx, smul_zero, add_zero]
       split_ifs
       · exact hstep_fix (2 * t)
-      · rw [Homeomorph.trans_apply, hstep_fix 1]; exact ih (2 * t - 1) x hx
+      · rw [hstep_fix 1]; exact ih (2 * t - 1) x hx
   refine ⟨Φ, fun t x hx => hfix N t x fun ⟨h1, h2⟩ => by rcases hx with h | h <;> linarith,
     fun ω hω α hα => ?_, fun ω hω r α hr hα => ?_⟩
   · have h1 := hiter_exact N ω hω α hα le_rfl
-    simpa [div_self hN_pos.ne'] using h1
+    simpa [Φ, rayPt, pc, div_self hN_pos.ne'] using h1
   · obtain ⟨r', hlo, hhi, _, hEq⟩ := hiter_monotone N ω hω r α hr hα
     have hiter_164 : (rayStep (ω 2))^[N] (1 / 64) = beltRayRadius (3 / 2) (ω 2) := by
       obtain ⟨r0, _, _, hr0_eq, hr0_pt⟩ := hiter_monotone N ω hω (1 / 64) 0 le_rfl (by simp; linarith [Real.pi_pos])
@@ -1350,276 +1497,7 @@ lemma SmoothAmbientIsotopy4D.inv_apply_one {U : Set Euc4}
     (A : SmoothAmbientIsotopy4D U) (x : Euc4) :
     A.inv.toAmbient.homeo 1 x = (A.toAmbient.homeo 1).symm x := rfl
 
-/-- Linear Givens rotation in the `(i, j)` coordinate 2-plane (`i ≠ j`) by angle `θ : ℝ` on `Euc4`. -/
-def givensRot4D (i j : Fin 4) (θ : ℝ) (v : Euc4) : Euc4 :=
-  WithLp.toLp 2 fun k : Fin 4 =>
-    if k = i then Real.cos θ * v i - Real.sin θ * v j
-    else if k = j then Real.sin θ * v i + Real.cos θ * v j
-    else v k
 
-lemma givensRot4D_norm {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (v : Euc4) :
-    ‖givensRot4D i j θ v‖ = ‖v‖ := by
-  have hsq : ‖givensRot4D i j θ v‖ ^ 2 = ‖v‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
-    have hterm : ∀ k : Fin 4, ‖(givensRot4D i j θ v) k‖ ^ 2 =
-        if k = i then (Real.cos θ * v i - Real.sin θ * v j) ^ 2
-        else if k = j then (Real.sin θ * v i + Real.cos θ * v j) ^ 2
-        else (v k) ^ 2 := fun k => by
-      simp only [givensRot4D, WithLp.ofLp_toLp, Real.norm_eq_abs, sq_abs]
-      split_ifs <;> rfl
-    have hcs : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
-    have hpair : (Real.cos θ * v i - Real.sin θ * v j) ^ 2 + (Real.sin θ * v i + Real.cos θ * v j) ^ 2 =
-        v i ^ 2 + v j ^ 2 := by
-      linear_combination (v i ^ 2 + v j ^ 2) * hcs
-    simp_rw [hterm, Real.norm_eq_abs, sq_abs]
-    fin_cases i <;> fin_cases j <;> simp_all [Fin.sum_univ_four] <;> linarith
-  nlinarith [norm_nonneg (givensRot4D i j θ v), norm_nonneg v]
-
-lemma givensRot4D_add {i j : Fin 4} (hij : i ≠ j) (θ₁ θ₂ : ℝ) (v : Euc4) :
-    givensRot4D i j θ₁ (givensRot4D i j θ₂ v) = givensRot4D i j (θ₁ + θ₂) v := by
-  ext k
-  simp only [givensRot4D, WithLp.ofLp_toLp]
-  by_cases hki : k = i
-  · subst hki; simp only [↓reduceIte, hij.symm, Real.cos_add, Real.sin_add]; ring
-  · by_cases hkj : k = j
-    · subst hkj; simp only [hij, hij.symm, ↓reduceIte, Real.cos_add, Real.sin_add]; ring
-    · simp only [hki, hkj, ↓reduceIte]
-
-lemma givensRot4D_zero {i j : Fin 4} (v : Euc4) : givensRot4D i j 0 v = v := by
-  ext k; simp only [givensRot4D, WithLp.ofLp_toLp, Real.cos_zero, Real.sin_zero]
-  split_ifs with h1 h2
-  · subst h1; ring
-  · subst h2; ring
-  · rfl
-
-lemma givensRot4D_linear {i j : Fin 4} (θ : ℝ) (u v : Euc4) (a : ℝ) :
-    givensRot4D i j θ (u + a • v) = givensRot4D i j θ u + a • givensRot4D i j θ v := by
-  ext k; simp only [givensRot4D, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp]
-  split_ifs <;> ring
-
-set_option maxHeartbeats 600000 in
-/-- **Compactly Supported `C^∞` Givens `SO(4)` Rotation Diffeotopy (`smoothGivensRot4D`)**:
-Rotates by angle `θ` in the `(i, j)` coordinate 2-plane (`i ≠ j`) around `c` inside `‖x - c‖ ≤ r / 2`,
-while fixing `{‖x - c‖ ≥ r}` pointwise at all `t`! -/
-def smoothGivensRot4D {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
-    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U) :
-    SmoothAmbientIsotopy4D U := by
-  let β : Euc4 → ℝ := fun x =>
-    1 - Real.smoothTransition ((‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2))
-  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
-  have hβ_cd : ContDiff ℝ ∞ β := by
-    have hnsq : ContDiff ℝ ∞ (fun x : Euc4 => ‖x - c‖ ^ 2) := by
-      have heq : (fun x : Euc4 => ‖x - c‖ ^ 2) = fun x => ∑ k : Fin 4, ((x - c) k) ^ 2 := by
-        funext x; rw [EuclideanSpace.norm_sq_eq]; simp [Real.norm_eq_abs, sq_abs]
-      rw [heq]
-      exact ContDiff.sum fun k _ =>
-        (((EuclideanSpace.proj (𝕜 := ℝ) k).contDiff.comp (contDiff_id.sub contDiff_const)).pow 2)
-    exact contDiff_const.sub (Real.smoothTransition.contDiff.comp ((hnsq.sub contDiff_const).div_const _))
-  have hβ_zero : ∀ x, r ≤ ‖x - c‖ → β x = 0 := fun x hx => by
-    dsimp only [β]
-    have h1 : 1 ≤ (‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2) := by
-      rw [one_le_div hden]; nlinarith [norm_nonneg (x - c)]
-    rw [Real.smoothTransition.one_of_one_le h1, sub_self]
-  let rot : ℝ → Euc4 → Euc4 := fun s x => c + givensRot4D i j (s * θ * β x) (x - c)
-  have hrot_norm : ∀ s x, ‖rot s x - c‖ = ‖x - c‖ := fun s x => by
-    dsimp only [rot]; rw [add_sub_cancel_left]; exact givensRot4D_norm hij _ _
-  have hrot_β : ∀ s x, β (rot s x) = β x := fun s x => by dsimp only [β]; rw [hrot_norm]
-  have hrot_comp : ∀ s₁ s₂ x, rot s₁ (rot s₂ x) = rot (s₁ + s₂) x := fun s₁ s₂ x => by
-    dsimp only [rot]; rw [hrot_β s₂ x, add_sub_cancel_left, givensRot4D_add hij]
-    congr 2; ring
-  have hrot_zero : ∀ x, rot 0 x = x := fun x => by
-    dsimp only [rot]; rw [zero_mul, zero_mul, givensRot4D_zero, add_sub_cancel]
-  have hrot_cd : ContDiff ℝ ∞ (fun p : ℝ × Euc4 => rot p.1 p.2) := by
-    have hα : ContDiff ℝ ∞ (fun p : ℝ × Euc4 => p.1 * θ * β p.2) :=
-      (contDiff_fst.mul contDiff_const).mul (hβ_cd.comp contDiff_snd)
-    have hv : ∀ k : Fin 4, ContDiff ℝ ∞ (fun p : ℝ × Euc4 => (p.2 - c) k) := fun k =>
-      (EuclideanSpace.proj (𝕜 := ℝ) k).contDiff.comp (contDiff_snd.sub contDiff_const)
-    have hpi : ContDiff ℝ ∞ (fun p : ℝ × Euc4 => fun k : Fin 4 =>
-        if k = i then Real.cos (p.1 * θ * β p.2) * (p.2 - c) i - Real.sin (p.1 * θ * β p.2) * (p.2 - c) j
-        else if k = j then Real.sin (p.1 * θ * β p.2) * (p.2 - c) i + Real.cos (p.1 * θ * β p.2) * (p.2 - c) j
-        else (p.2 - c) k) :=
-      contDiff_pi.mpr fun k => by
-        by_cases hki : k = i
-        · simp only [if_pos hki]
-          exact ((Real.contDiff_cos.comp hα).mul (hv i)).sub ((Real.contDiff_sin.comp hα).mul (hv j))
-        · by_cases hkj : k = j
-          · simp only [if_neg hki, if_pos hkj]
-            exact ((Real.contDiff_sin.comp hα).mul (hv i)).add ((Real.contDiff_cos.comp hα).mul (hv j))
-          · simp only [if_neg hki, if_neg hkj]; exact hv k
-    exact contDiff_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hpi)
-  let amb : AmbientIsotopy 4 U :=
-    { homeo := fun t =>
-        { toFun := rot t
-          invFun := rot (-t)
-          left_inv := fun x => by rw [hrot_comp, neg_add_cancel, hrot_zero]
-          right_inv := fun x => by rw [hrot_comp, add_neg_cancel, hrot_zero]
-          continuous_toFun := hrot_cd.continuous.comp (continuous_const.prodMk continuous_id)
-          continuous_invFun := hrot_cd.continuous.comp (continuous_const.prodMk continuous_id) }
-      homeo_zero := Homeomorph.ext hrot_zero
-      continuous_apply := hrot_cd.continuous
-      continuous_symm_apply := hrot_cd.continuous.comp (continuous_fst.neg.prodMk continuous_snd)
-      exists_compact_support := ⟨Metric.closedBall c r, hball, isCompact_closedBall c r, fun t x hx => by
-        have hge : r ≤ ‖x - c‖ := by rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hx; exact hx.le
-        dsimp only [rot]; rw [hβ_zero x hge, mul_zero, givensRot4D_zero, add_sub_cancel]⟩ }
-  refine
-    { toAmbient := amb
-      contDiff_one := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-      bijective_fderiv_one := fun x => by
-        have hcd1 : ContDiff ℝ ∞ (rot 1) := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-        have hcdm1 : ContDiff ℝ ∞ (rot (-1)) := hrot_cd.comp (contDiff_const.prodMk contDiff_id)
-        have hd1 : DifferentiableAt ℝ (rot 1) x := hcd1.differentiable (by simp) x
-        have hdm1 : DifferentiableAt ℝ (rot (-1)) (rot 1 x) := hcdm1.differentiable (by simp) (rot 1 x)
-        have hcomp : fderiv ℝ (rot (-1)) (rot 1 x) ∘L fderiv ℝ (rot 1) x = ContinuousLinearMap.id ℝ Euc4 := by
-          rw [← fderiv_comp x hdm1 hd1]
-          have hid : (rot (-1) ∘ rot 1) = id := funext fun y => by
-            change rot (-1) (rot 1 y) = y; rw [hrot_comp, neg_add_cancel, hrot_zero]
-          rw [hid, fderiv_id]
-        have hinj : Function.Injective (fderiv ℝ (rot 1) x) :=
-          Function.LeftInverse.injective (g := fderiv ℝ (rot (-1)) (rot 1 x)) fun v => by
-            simpa using congrArg (fun T : Euc4 →L[ℝ] Euc4 => T v) hcomp
-        exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩ }
-
-lemma smoothGivensRot4D_apply_inner {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
-    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
-    {x : Euc4} (hx : ‖x - c‖ ≤ r / 2) :
-    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo 1 x = c + givensRot4D i j θ (x - c) := by
-  unfold smoothGivensRot4D; dsimp only
-  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
-  have hnum : ‖x - c‖ ^ 2 - (r / 2) ^ 2 ≤ 0 := by nlinarith [norm_nonneg (x - c)]
-  rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg hnum hden.le), sub_zero, one_mul, mul_one]
-
-lemma smoothGivensRot4D_apply_other {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
-    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
-    (t : ℝ) (x : Euc4) {k : Fin 4} (hki : k ≠ i) (hkj : k ≠ j) :
-    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x k = x k := by
-  unfold smoothGivensRot4D; dsimp only
-  simp [givensRot4D, hki, hkj, PiLp.add_apply, PiLp.sub_apply]
-
-lemma smoothGivensRot4D_norm {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
-    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
-    (t : ℝ) (x : Euc4) :
-    ‖(smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x - c‖ = ‖x - c‖ := by
-  unfold smoothGivensRot4D; dsimp only
-  rw [add_sub_cancel_left]; exact givensRot4D_norm hij _ (x - c)
-
-/-- **Horizontal `SO(3)` Alignment Fixing `x 2` Identically (`exists_SO3_align_e0e1_fix_x2`)**:
-Given orthonormal `w₀, w₁ ∈ Euc4` with `w₀ 2 = 0` and `w₁ 2 = 0`, aligns `w₀ ↦ e₀`, `w₁ ↦ e₁` via
-3 Givens rotations in `(1,3), (0,1), (1,3)`, fixing `x 2` IDENTICALLY at EVERY `t, x`! -/
-theorem exists_SO3_align_e0e1_fix_x2 {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 < r)
-    (hball : Metric.closedBall c r ⊆ U) (w₀ w₁ : Euc4)
-    (hw₀ : ‖w₀‖ = 1) (hw₁ : ‖w₁‖ = 1) (horth : ⟪w₀, w₁⟫_ℝ = 0)
-    (hw₀2 : w₀ 2 = 0) (hw₁2 : w₁ 2 = 0) :
-    ∃ (Φ : SmoothAmbientIsotopy4D U) (Q : Euc4 ≃ₗᵢ[ℝ] Euc4),
-      (∀ t x, r ≤ ‖x - c‖ → Φ.toAmbient.homeo t x = x) ∧
-      (∀ t x, (Φ.toAmbient.homeo t x) 2 = x 2) ∧
-      (∀ t x, ‖Φ.toAmbient.homeo t x - c‖ = ‖x - c‖) ∧
-      (∀ x, ‖x - c‖ ≤ r / 2 → Φ.toAmbient.homeo 1 x = c + Q (x - c)) ∧
-      (∀ v : Euc4, (Q v) 2 = v 2) ∧
-      Q w₀ = EuclideanSpace.single (0 : Fin 4) 1 ∧
-      Q w₁ = EuclideanSpace.single (1 : Fin 4) 1 := by
-  obtain ⟨θ₁, h1z, _⟩ := exists_givens_zero_coord (i := (1 : Fin 4)) (j := 3) (by decide) w₀
-  let u₁ := givensRot4D 1 3 θ₁ w₀
-  obtain ⟨θ₂, h2z, h2p⟩ := exists_givens_zero_coord (i := (0 : Fin 4)) (j := 1) (by decide) u₁
-  let u₂ := givensRot4D 0 1 θ₂ u₁
-  have hu₂_eq : u₂ = EuclideanSpace.single (0 : Fin 4) 1 := by
-    have h2_3 : u₂ 3 = 0 := by simp [u₂, givensRot4D, h1z]
-    have h2_2 : u₂ 2 = 0 := by simp [u₂, u₁, givensRot4D, hw₀2]
-    have h2_1 : u₂ 1 = 0 := h2z
-    have hn : ‖u₂‖ = 1 := by rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₀]
-    have h0sq : u₂ 0 ^ 2 = 1 := by
-      have hsq := congrArg (fun t : ℝ => t ^ 2) hn
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
-      simp [Real.norm_eq_abs, sq_abs, h2_1, h2_2, h2_3] at hsq; linarith
-    have h0_eq : u₂ 0 = 1 := by nlinarith
-    ext k; fin_cases k <;> simp [h0_eq, h2_1, h2_2, h2_3]
-  let v₂ := givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ w₁)
-  obtain ⟨θ₃, h3z, h3p⟩ := exists_givens_zero_coord (i := (1 : Fin 4)) (j := 3) (by decide) v₂
-  let v₃ := givensRot4D 1 3 θ₃ v₂
-  have hv₂_0 : v₂ 0 = 0 := by
-    have h1 := givensRot4D_inner (by decide : (0 : Fin 4) ≠ 1) θ₂ u₁ (givensRot4D 1 3 θ₁ w₁)
-    have h2 := givensRot4D_inner (by decide : (1 : Fin 4) ≠ 3) θ₁ w₀ w₁
-    have h0 : ⟪u₂, v₂⟫_ℝ = 0 := by rw [h1, h2, horth]
-    rw [hu₂_eq, EuclideanSpace.inner_single_left] at h0; simpa using h0
-  have hv₃_eq : v₃ = EuclideanSpace.single (1 : Fin 4) 1 := by
-    have h3_0 : v₃ 0 = 0 := by simp [v₃, givensRot4D, hv₂_0]
-    have h3_2 : v₃ 2 = 0 := by simp [v₃, v₂, givensRot4D, hw₁2]
-    have h3_3 : v₃ 3 = 0 := h3z
-    have hn : ‖v₃‖ = 1 := by
-      rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₁]
-    have h1sq : v₃ 1 ^ 2 = 1 := by
-      have hsq := congrArg (fun t : ℝ => t ^ 2) hn
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
-      simp [Real.norm_eq_abs, sq_abs, h3_0, h3_2, h3_3] at hsq; linarith
-    have h1_eq : v₃ 1 = 1 := by nlinarith
-    ext k; fin_cases k <;> simp [h3_0, h1_eq, h3_2, h3_3]
-  let Q1 := givensRot4DLI (by decide : (1 : Fin 4) ≠ 3) θ₁
-  let Q2 := givensRot4DLI (by decide : (0 : Fin 4) ≠ 1) θ₂
-  let Q3 := givensRot4DLI (by decide : (1 : Fin 4) ≠ 3) θ₃
-  let Q : Euc4 ≃ₗᵢ[ℝ] Euc4 := Q1.trans (Q2.trans Q3)
-  let Φ1 := smoothGivensRot4D (by decide : (1 : Fin 4) ≠ 3) θ₁ c hr hball
-  let Φ2 := smoothGivensRot4D (by decide : (0 : Fin 4) ≠ 1) θ₂ c hr hball
-  let Φ3 := smoothGivensRot4D (by decide : (1 : Fin 4) ≠ 3) θ₃ c hr hball
-  let Φ : SmoothAmbientIsotopy4D U := Φ1.comp (Φ2.comp Φ3)
-  have hcomp_x2 : ∀ (A B : SmoothAmbientIsotopy4D U),
-      (∀ t x, (A.toAmbient.homeo t x) 2 = x 2) →
-      (∀ t x, (B.toAmbient.homeo t x) 2 = x 2) →
-      ∀ t x, ((A.comp B).toAmbient.homeo t x) 2 = x 2 := fun A B hA hB t x => by
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
-    · exact hA _ x
-    · rw [Homeomorph.trans_apply, hB _ (A.toAmbient.homeo 1 x), hA 1 x]
-  have hcomp_out : ∀ (A B : SmoothAmbientIsotopy4D U) (x : Euc4),
-      (∀ t, A.toAmbient.homeo t x = x) → (∀ t, B.toAmbient.homeo t x = x) →
-      ∀ t, (A.comp B).toAmbient.homeo t x = x := fun A B x hA hB t => by
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
-    · exact hA _
-    · rw [Homeomorph.trans_apply, hA 1, hB _]
-  have hΦ_out : ∀ t x, r ≤ ‖x - c‖ → Φ.toAmbient.homeo t x = x := fun t x hx =>
-    hcomp_out Φ1 (Φ2.comp Φ3) x (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)
-      (hcomp_out Φ2 Φ3 x (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)
-        (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)) t
-  have hΦ_x2 : ∀ t x, (Φ.toAmbient.homeo t x) 2 = x 2 :=
-    hcomp_x2 Φ1 (Φ2.comp Φ3)
-      (fun t x => smoothGivensRot4D_apply_other (by decide) θ₁ c hr hball t x (by decide) (by decide))
-      (hcomp_x2 Φ2 Φ3
-        (fun t x => smoothGivensRot4D_apply_other (by decide) θ₂ c hr hball t x (by decide) (by decide))
-        (fun t x => smoothGivensRot4D_apply_other (by decide) θ₃ c hr hball t x (by decide) (by decide)))
-  have hcomp_norm : ∀ (A B : SmoothAmbientIsotopy4D U),
-      (∀ t x, ‖A.toAmbient.homeo t x - c‖ = ‖x - c‖) →
-      (∀ t x, ‖B.toAmbient.homeo t x - c‖ = ‖x - c‖) →
-      ∀ t x, ‖(A.comp B).toAmbient.homeo t x - c‖ = ‖x - c‖ := fun A B hA hB t x => by
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
-    · exact hA _ x
-    · rw [Homeomorph.trans_apply, hB _ (A.toAmbient.homeo 1 x), hA 1 x]
-  have hΦ_norm : ∀ t x, ‖Φ.toAmbient.homeo t x - c‖ = ‖x - c‖ :=
-    hcomp_norm Φ1 (Φ2.comp Φ3)
-      (fun t x => smoothGivensRot4D_norm (by decide) θ₁ c hr hball t x)
-      (hcomp_norm Φ2 Φ3
-        (fun t x => smoothGivensRot4D_norm (by decide) θ₂ c hr hball t x)
-        (fun t x => smoothGivensRot4D_norm (by decide) θ₃ c hr hball t x))
-  refine ⟨Φ, Q, hΦ_out, hΦ_x2, hΦ_norm, fun x hx => ?_, fun v => ?_, ?_, ?_⟩
-  · rw [SmoothAmbientIsotopy4D.comp_apply_one, SmoothAmbientIsotopy4D.comp_apply_one]
-    rw [smoothGivensRot4D_apply_inner (by decide) θ₁ c hr hball hx]
-    have hx1 : ‖(c + givensRot4D 1 3 θ₁ (x - c)) - c‖ ≤ r / 2 := by
-      rw [add_sub_cancel_left, givensRot4D_norm (by decide)]; exact hx
-    rw [smoothGivensRot4D_apply_inner (by decide) θ₂ c hr hball hx1, add_sub_cancel_left]
-    have hx2 : ‖(c + givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ (x - c))) - c‖ ≤ r / 2 := by
-      rw [add_sub_cancel_left, givensRot4D_norm (by decide), givensRot4D_norm (by decide)]; exact hx
-    rw [smoothGivensRot4D_apply_inner (by decide) θ₃ c hr hball hx2, add_sub_cancel_left]; rfl
-  · change (givensRot4D 1 3 θ₃ (givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ v))) 2 = v 2
-    simp [givensRot4D]
-  · change givensRot4D 1 3 θ₃ u₂ = EuclideanSpace.single (0 : Fin 4) 1
-    rw [hu₂_eq]; ext k; fin_cases k <;> simp [givensRot4D]
-  · exact hv₃_eq
-
-lemma smoothGivensRot4D_fix_outer {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
-    (c : Euc4) {r : ℝ} (hr : 0 < r) (hball : Metric.closedBall c r ⊆ U)
-    (t : ℝ) {x : Euc4} (hx : r ≤ ‖x - c‖) :
-    (smoothGivensRot4D hij θ c hr hball).toAmbient.homeo t x = x := by
-  unfold smoothGivensRot4D; dsimp only
-  have hden : 0 < r ^ 2 - (r / 2) ^ 2 := by nlinarith
-  have h1 : 1 ≤ (‖x - c‖ ^ 2 - (r / 2) ^ 2) / (r ^ 2 - (r / 2) ^ 2) := by
-    rw [one_le_div hden]; nlinarith [norm_nonneg (x - c)]
-  rw [Real.smoothTransition.one_of_one_le h1, sub_self, mul_zero, givensRot4D_zero, add_sub_cancel]
 
 lemma exists_givens_zero_coord {i j : Fin 4} (hij : i ≠ j) (v : Euc4) :
     ∃ θ : ℝ, (givensRot4D i j θ v) j = 0 ∧ 0 ≤ (givensRot4D i j θ v) i := by
@@ -1662,6 +1540,120 @@ lemma exists_givens_zero_coord {i j : Fin 4} (hij : i ≠ j) (v : Euc4) :
       have : (a / R) * a - (-b / R) * b = (a ^ 2 + b ^ 2) / R := by ring
       rw [this]; positivity
 
+/-- **Horizontal `SO(3)` Alignment Fixing `x 2` Identically (`exists_SO3_align_e0e1_fix_x2`)**:
+Given orthonormal `w₀, w₁ ∈ Euc4` with `w₀ 2 = 0` and `w₁ 2 = 0`, aligns `w₀ ↦ e₀`, `w₁ ↦ e₁` via
+3 Givens rotations in `(1,3), (0,1), (1,3)`, fixing `x 2` IDENTICALLY at EVERY `t, x`! -/
+theorem exists_SO3_align_e0e1_fix_x2 {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 < r)
+    (hball : Metric.closedBall c r ⊆ U) (w₀ w₁ : Euc4)
+    (hw₀ : ‖w₀‖ = 1) (hw₁ : ‖w₁‖ = 1) (horth : ⟪w₀, w₁⟫_ℝ = 0)
+    (hw₀2 : w₀ 2 = 0) (hw₁2 : w₁ 2 = 0) :
+    ∃ (Φ : SmoothAmbientIsotopy4D U) (Q : Euc4 ≃ₗᵢ[ℝ] Euc4),
+      (∀ t x, r ≤ ‖x - c‖ → Φ.toAmbient.homeo t x = x) ∧
+      (∀ t x, (Φ.toAmbient.homeo t x) 2 = x 2) ∧
+      (∀ t x, ‖Φ.toAmbient.homeo t x - c‖ = ‖x - c‖) ∧
+      (∀ x, ‖x - c‖ ≤ r / 2 → Φ.toAmbient.homeo 1 x = c + Q (x - c)) ∧
+      (∀ v : Euc4, (Q v) 2 = v 2) ∧
+      Q w₀ = EuclideanSpace.single (0 : Fin 4) 1 ∧
+      Q w₁ = EuclideanSpace.single (1 : Fin 4) 1 := by
+  obtain ⟨θ₁, h1z, _⟩ := exists_givens_zero_coord (i := (1 : Fin 4)) (j := 3) (by decide) w₀
+  let u₁ := givensRot4D 1 3 θ₁ w₀
+  obtain ⟨θ₂, h2z, h2p⟩ := exists_givens_zero_coord (i := (0 : Fin 4)) (j := 1) (by decide) u₁
+  let u₂ := givensRot4D 0 1 θ₂ u₁
+  have hu₂_eq : u₂ = EuclideanSpace.single (0 : Fin 4) 1 := by
+    have h2_3 : u₂ 3 = 0 := by calc u₂ 3 = u₁ 3 := by simp [u₂, givensRot4D]
+      _ = 0 := h1z
+    have h2_2 : u₂ 2 = 0 := by simp [u₂, u₁, givensRot4D, hw₀2]
+    have h2_1 : u₂ 1 = 0 := h2z
+    have hn : ‖u₂‖ = 1 := by rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₀]
+    have h0_eq : u₂ 0 = 1 := by
+      have hsq := congrArg (fun t : ℝ => t ^ 2) hn
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
+      simp [Real.norm_eq_abs, sq_abs, h2_1, h2_2, h2_3] at hsq
+      rcases hsq with h | h
+      · exact h
+      · linarith [h2p]
+    ext k; fin_cases k <;> simp [h0_eq, h2_1, h2_2, h2_3, EuclideanSpace.single]
+  let v₂ := givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ w₁)
+  obtain ⟨θ₃, h3z, h3p⟩ := exists_givens_zero_coord (i := (1 : Fin 4)) (j := 3) (by decide) v₂
+  let v₃ := givensRot4D 1 3 θ₃ v₂
+  have hv₂_0 : v₂ 0 = 0 := by
+    have h1 := givensRot4D_inner (by decide : (0 : Fin 4) ≠ 1) θ₂ u₁ (givensRot4D 1 3 θ₁ w₁)
+    have h2 := givensRot4D_inner (by decide : (1 : Fin 4) ≠ 3) θ₁ w₀ w₁
+    have h0 : ⟪u₂, v₂⟫_ℝ = 0 := by rw [h1, h2, horth]
+    rw [hu₂_eq, EuclideanSpace.inner_single_left] at h0; simpa using h0
+  have hv₃_eq : v₃ = EuclideanSpace.single (1 : Fin 4) 1 := by
+    have h3_0 : v₃ 0 = 0 := by simp [v₃, givensRot4D, hv₂_0]
+    have h3_2 : v₃ 2 = 0 := by simp [v₃, v₂, givensRot4D, hw₁2]
+    have h3_3 : v₃ 3 = 0 := h3z
+    have hn : ‖v₃‖ = 1 := by
+      rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₁]
+    have h1_eq : v₃ 1 = 1 := by
+      have hsq := congrArg (fun t : ℝ => t ^ 2) hn
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
+      simp [Real.norm_eq_abs, sq_abs, h3_0, h3_2, h3_3] at hsq
+      rcases hsq with h | h
+      · exact h
+      · linarith [h3p]
+    ext k; fin_cases k <;> simp [h3_0, h1_eq, h3_2, h3_3, EuclideanSpace.single]
+  let Q1 := givensRot4DLI (by decide : (1 : Fin 4) ≠ 3) θ₁
+  let Q2 := givensRot4DLI (by decide : (0 : Fin 4) ≠ 1) θ₂
+  let Q3 := givensRot4DLI (by decide : (1 : Fin 4) ≠ 3) θ₃
+  let Q : Euc4 ≃ₗᵢ[ℝ] Euc4 := Q1.trans (Q2.trans Q3)
+  let Φ1 := smoothGivensRot4D (by decide : (1 : Fin 4) ≠ 3) θ₁ c hr hball
+  let Φ2 := smoothGivensRot4D (by decide : (0 : Fin 4) ≠ 1) θ₂ c hr hball
+  let Φ3 := smoothGivensRot4D (by decide : (1 : Fin 4) ≠ 3) θ₃ c hr hball
+  let Φ : SmoothAmbientIsotopy4D U := Φ1.comp (Φ2.comp Φ3)
+  have hcomp_x2 : ∀ (A B : SmoothAmbientIsotopy4D U),
+      (∀ t x, (A.toAmbient.homeo t x) 2 = x 2) →
+      (∀ t x, (B.toAmbient.homeo t x) 2 = x 2) →
+      ∀ t x, ((A.comp B).toAmbient.homeo t x) 2 = x 2 := fun A B hA hB t x => by
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
+    · exact hA _ x
+    · rw [hB _ (A.toAmbient.homeo 1 x), hA 1 x]
+  have hcomp_out : ∀ (A B : SmoothAmbientIsotopy4D U) (x : Euc4),
+      (∀ t, A.toAmbient.homeo t x = x) → (∀ t, B.toAmbient.homeo t x = x) →
+      ∀ t, (A.comp B).toAmbient.homeo t x = x := fun A B x hA hB t => by
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
+    · exact hA _
+    · rw [hA 1, hB _]
+  have hΦ_out : ∀ t x, r ≤ ‖x - c‖ → Φ.toAmbient.homeo t x = x := fun t x hx =>
+    hcomp_out Φ1 (Φ2.comp Φ3) x (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)
+      (hcomp_out Φ2 Φ3 x (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)
+        (fun s => smoothGivensRot4D_apply_outer _ _ _ _ _ s x hx)) t
+  have hΦ_x2 : ∀ t x, (Φ.toAmbient.homeo t x) 2 = x 2 :=
+    hcomp_x2 Φ1 (Φ2.comp Φ3)
+      (fun t x => smoothGivensRot4D_apply_other (by decide) θ₁ c hr hball t x (by decide) (by decide))
+      (hcomp_x2 Φ2 Φ3
+        (fun t x => smoothGivensRot4D_apply_other (by decide) θ₂ c hr hball t x (by decide) (by decide))
+        (fun t x => smoothGivensRot4D_apply_other (by decide) θ₃ c hr hball t x (by decide) (by decide)))
+  have hcomp_norm : ∀ (A B : SmoothAmbientIsotopy4D U),
+      (∀ t x, ‖A.toAmbient.homeo t x - c‖ = ‖x - c‖) →
+      (∀ t x, ‖B.toAmbient.homeo t x - c‖ = ‖x - c‖) →
+      ∀ t x, ‖(A.comp B).toAmbient.homeo t x - c‖ = ‖x - c‖ := fun A B hA hB t x => by
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
+    · exact hA _ x
+    · rw [hB _ (A.toAmbient.homeo 1 x), hA 1 x]
+  have hΦ_norm : ∀ t x, ‖Φ.toAmbient.homeo t x - c‖ = ‖x - c‖ :=
+    hcomp_norm Φ1 (Φ2.comp Φ3)
+      (fun t x => smoothGivensRot4D_norm (by decide) θ₁ c hr hball t x)
+      (hcomp_norm Φ2 Φ3
+        (fun t x => smoothGivensRot4D_norm (by decide) θ₂ c hr hball t x)
+        (fun t x => smoothGivensRot4D_norm (by decide) θ₃ c hr hball t x))
+  refine ⟨Φ, Q, hΦ_out, hΦ_x2, hΦ_norm, fun x hx => ?_, fun v => ?_, ?_, ?_⟩
+  · rw [SmoothAmbientIsotopy4D.comp_apply_one, SmoothAmbientIsotopy4D.comp_apply_one]
+    rw [smoothGivensRot4D_apply_inner (by decide) θ₁ c hr hball hx]
+    have hx1 : ‖(c + givensRot4D 1 3 θ₁ (x - c)) - c‖ ≤ r / 2 := by
+      rw [add_sub_cancel_left, givensRot4D_norm (by decide)]; exact hx
+    rw [smoothGivensRot4D_apply_inner (by decide) θ₂ c hr hball hx1, add_sub_cancel_left]
+    have hx2 : ‖(c + givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ (x - c))) - c‖ ≤ r / 2 := by
+      rw [add_sub_cancel_left, givensRot4D_norm (by decide), givensRot4D_norm (by decide)]; exact hx
+    rw [smoothGivensRot4D_apply_inner (by decide) θ₃ c hr hball hx2, add_sub_cancel_left]; rfl
+  · change (givensRot4D 1 3 θ₃ (givensRot4D 0 1 θ₂ (givensRot4D 1 3 θ₁ v))) 2 = v 2
+    simp [givensRot4D]
+  · change givensRot4D 1 3 θ₃ u₂ = EuclideanSpace.single (0 : Fin 4) 1
+    rw [hu₂_eq]; ext k; fin_cases k <;> simp [givensRot4D, EuclideanSpace.single]
+  · exact hv₃_eq
+
 /-- **Compactly Supported `SO(4)` Alignment of Any 2-Plane onto `span(e₀, e₁)` (`exists_smoothSO4_align_e0e1`)**:
 Given any two orthonormal vectors `w₀, w₁ ∈ Euc4` and a ball `Metric.closedBall c r ⊆ U`, constructs a
 `SmoothAmbientIsotopy4D U` supported in `Metric.closedBall c r` whose time-1 map is a rigid `SO(4)`
@@ -1682,17 +1674,22 @@ theorem exists_smoothSO4_align_e0e1 {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 
   obtain ⟨θ₃, h3z, h3p⟩ := exists_givens_zero_coord (i := (0 : Fin 4)) (j := 1) (by decide) u₂
   let u₃ := givensRot4D 0 1 θ₃ u₂
   have hu₃_eq : u₃ = EuclideanSpace.single (0 : Fin 4) 1 := by
-    have h3_3 : u₃ 3 = 0 := by simp [u₃, u₂, givensRot4D, h1z]
-    have h3_2 : u₃ 2 = 0 := by simp [u₃, givensRot4D, h2z]
+    have h3_3 : u₃ 3 = 0 := by calc u₃ 3 = u₂ 3 := by simp [u₃, givensRot4D]
+      _ = u₁ 3 := by simp [u₂, givensRot4D]
+      _ = 0 := h1z
+    have h3_2 : u₃ 2 = 0 := by calc u₃ 2 = u₂ 2 := by simp [u₃, givensRot4D]
+      _ = 0 := h2z
     have h3_1 : u₃ 1 = 0 := h3z
     have hn : ‖u₃‖ = 1 := by
       rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₀]
-    have h0sq : u₃ 0 ^ 2 = 1 := by
+    have h0 : u₃ 0 = 1 := by
       have hsq := congrArg (fun t : ℝ => t ^ 2) hn
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
-      simp [Real.norm_eq_abs, sq_abs, h3_1, h3_2, h3_3] at hsq; linarith
-    have h0 : u₃ 0 = 1 := by nlinarith [h3p]
-    ext k; fin_cases k <;> simp [h0, h3_1, h3_2, h3_3, EuclideanSpace.single_apply]
+      simp [Real.norm_eq_abs, sq_abs, h3_1, h3_2, h3_3] at hsq
+      rcases hsq with h | h
+      · exact h
+      · linarith [h3p]
+    ext k; fin_cases k <;> simp [h0, h3_1, h3_2, h3_3, EuclideanSpace.single]
   -- Step 2: Apply the same 3 rotations to `w₁`; its 0-th coordinate is `0` by orthogonality!
   let v₁ := givensRot4D 2 3 θ₁ w₁
   let v₂ := givensRot4D 1 2 θ₂ v₁
@@ -1719,17 +1716,20 @@ theorem exists_smoothSO4_align_e0e1 {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 
   let v₅ := givensRot4D 1 2 θ₅ v₄
   have hv₅_eq : v₅ = EuclideanSpace.single (1 : Fin 4) 1 := by
     have h5_0 : v₅ 0 = 0 := by simp [v₅, v₄, givensRot4D, hv₃_0]
-    have h5_3 : v₅ 3 = 0 := by simp [v₅, givensRot4D, h4z]
+    have h5_3 : v₅ 3 = 0 := by calc v₅ 3 = v₄ 3 := by simp [v₅, givensRot4D]
+      _ = 0 := h4z
     have h5_2 : v₅ 2 = 0 := h5z
     have hn : ‖v₅‖ = 1 := by
       rw [givensRot4D_norm (by decide), givensRot4D_norm (by decide),
         givensRot4D_norm (by decide), givensRot4D_norm (by decide), givensRot4D_norm (by decide), hw₁]
-    have h1sq : v₅ 1 ^ 2 = 1 := by
+    have h1 : v₅ 1 = 1 := by
       have hsq := congrArg (fun t : ℝ => t ^ 2) hn
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four] at hsq
-      simp [Real.norm_eq_abs, sq_abs, h5_0, h5_2, h5_3] at hsq; linarith
-    have h1 : v₅ 1 = 1 := by nlinarith [h5p]
-    ext k; fin_cases k <;> simp [h5_0, h1, h5_2, h5_3, EuclideanSpace.single_apply]
+      simp [Real.norm_eq_abs, sq_abs, h5_0, h5_2, h5_3] at hsq
+      rcases hsq with h | h
+      · exact h
+      · linarith [h5p]
+    ext k; fin_cases k <;> simp [h5_0, h1, h5_2, h5_3, EuclideanSpace.single]
   -- Compose the 5 Givens isotopies!
   let Φ₁ := smoothGivensRot4D (i := (2 : Fin 4)) (j := 3) (by decide) θ₁ c hr hball
   let Φ₂ := smoothGivensRot4D (i := (1 : Fin 4)) (j := 2) (by decide) θ₂ c hr hball
@@ -1754,14 +1754,14 @@ theorem exists_smoothSO4_align_e0e1 {U : Set Euc4} (c : Euc4) {r : ℝ} (hr : 0 
       (mkLI (by decide : (1 : Fin 4) ≠ 2) θ₅)
   have hQ_fix_e0 : givensRot4D 1 2 θ₅ (givensRot4D 2 3 θ₄ (EuclideanSpace.single (0 : Fin 4) 1)) =
       EuclideanSpace.single (0 : Fin 4) 1 := by
-    ext k; fin_cases k <;> simp [givensRot4D, EuclideanSpace.single_apply]
+    ext k; fin_cases k <;> simp [givensRot4D, EuclideanSpace.single]
   have hfix : ∀ t x, r ≤ ‖x - c‖ → Φ.toAmbient.homeo t x = x := by
     have hcomp_fix : ∀ (A B : SmoothAmbientIsotopy4D U) (x : Euc4),
         (∀ s, A.toAmbient.homeo s x = x) → (∀ s, B.toAmbient.homeo s x = x) →
         ∀ s, (A.comp B).toAmbient.homeo s x = x := fun A B x hA hB s => by
-      unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
+      rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
       · exact hA _
-      · rw [Homeomorph.trans_apply, hA 1, hB _]
+      · rw [hA 1, hB _]
     intro t x hx
     exact hcomp_fix Φ₁ _ x (fun s => smoothGivensRot4D_fix_outer _ _ _ _ _ s hx)
       (hcomp_fix Φ₂ _ x (fun s => smoothGivensRot4D_fix_outer _ _ _ _ _ s hx)
@@ -1895,6 +1895,7 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
       have : ∀ i : Fin 4, ‖x i‖ ^ 2 = (if i = dir then (0 : ℝ) else (x i) ^ 2) + (if i = dir then (x i) ^ 2 else 0) :=
         fun i => by split_ifs <;> simp [Real.norm_eq_abs, sq_abs]
       simp_rw [this]; rw [Finset.sum_add_distrib, Finset.sum_ite_eq']; simp
+    dsimp only [Rtr, a_lo, a_hi] at h1 h2 h3
     have hd : (x dir) ^ 2 ≤ (r / 2) ^ 2 := by nlinarith [h2, h3]
     nlinarith [norm_nonneg x, hsq, h1, hd]
   let proj01 : Euc4 → Euc 2 := fun x => WithLp.toLp 2 ![x 0, x 1]
@@ -1923,11 +1924,11 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
       ((EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).contDiff.pow 2))).mul
       ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp (hg_cd.comp hproj01_cd))).neg
   have htr2 : ∀ x : Euc4, (∑ i : Fin 4, if i = (2 : Fin 4) then (0 : ℝ) else (x i) ^ 2) =
-      x 0 ^ 2 + x 1 ^ 2 + x 3 ^ 2 := fun x => by rw [Fin.sum_univ_four]; simp; ring
+      x 0 ^ 2 + x 1 ^ 2 + x 3 ^ 2 := fun x => by rw [Fin.sum_univ_four]; simp
   have hH₁_indep : ∀ (x : Euc4) (s : ℝ), H₁ (x + s • EuclideanSpace.single (2 : Fin 4) 1) = H₁ x := fun x s => by
     have hp : proj01 (x + s • EuclideanSpace.single (2 : Fin 4) 1) = proj01 x := by
-      ext k; fin_cases k <;> simp [proj01, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
-    dsimp only [H₁]; rw [hp]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      ext k; fin_cases k <;> simp [proj01, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
+    dsimp only [H₁]; rw [hp]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   have hH₁_supp : ∀ x : Euc4, Rtr ^ 2 ≤ (∑ i : Fin 4, if i = (2 : Fin 4) then (0 : ℝ) else (x i) ^ 2) →
       H₁ x = 0 := fun x hx => by
     rw [htr2] at hx; dsimp only [H₁]; rw [hχ₂_zero _ hx, zero_mul, neg_zero]
@@ -1942,11 +1943,11 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
       ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff.pow 2))).mul
       ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp (hg_cd.comp hproj01_cd))).neg
   have htr3 : ∀ x : Euc4, (∑ i : Fin 4, if i = (3 : Fin 4) then (0 : ℝ) else (x i) ^ 2) =
-      x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := fun x => by rw [Fin.sum_univ_four]; simp; ring
+      x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := fun x => by rw [Fin.sum_univ_four]; simp
   have hH₂_indep : ∀ (x : Euc4) (s : ℝ), H₂ (x + s • EuclideanSpace.single (3 : Fin 4) 1) = H₂ x := fun x s => by
     have hp : proj01 (x + s • EuclideanSpace.single (3 : Fin 4) 1) = proj01 x := by
-      ext k; fin_cases k <;> simp [proj01, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
-    dsimp only [H₂]; rw [hp]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      ext k; fin_cases k <;> simp [proj01, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
+    dsimp only [H₂]; rw [hp]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   have hH₂_supp : ∀ x : Euc4, Rtr ^ 2 ≤ (∑ i : Fin 4, if i = (3 : Fin 4) then (0 : ℝ) else (x i) ^ 2) →
       H₂ x = 0 := fun x hx => by
     rw [htr3] at hx; dsimp only [H₂]; rw [hχ₂_zero _ hx, zero_mul, neg_zero]
@@ -1962,11 +1963,12 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
         have : ∀ i : Fin 4, ‖x i‖ ^ 2 = (if i = dir then (0 : ℝ) else (x i) ^ 2) + (if i = dir then (x i) ^ 2 else 0) :=
           fun i => by split_ifs <;> simp [Real.norm_eq_abs, sq_abs]
         simp_rw [this]; rw [Finset.sum_add_distrib, Finset.sum_ite_eq']; simp
+      dsimp only [Rtr, a_lo, a_hi] at hnot
       have hd : (x dir) ^ 2 ≤ (r / 2) ^ 2 := by nlinarith [hnot.2.1, hnot.2.2]
       nlinarith [norm_nonneg x, hsq, hnot.1, hd]
-    unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
+    rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
     · exact hΦ₁_fix _ x (hfix_of 2)
-    · rw [Homeomorph.trans_apply, hΦ₁_fix 1 x (hfix_of 2), hΦ₂_fix _ x (hfix_of 3)]
+    · rw [hΦ₁_fix 1 x (hfix_of 2), hΦ₂_fix _ x (hfix_of 3)]
   · rw [SmoothAmbientIsotopy4D.comp_apply_one]
     have hu_sq : u 0 ^ 2 + u 1 ^ 2 = ‖u‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs]
@@ -1987,7 +1989,7 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
         rw [hx2, hH₁x]
         dsimp only [a_min, a_max]
         constructor <;> nlinarith [hs.1, hs.2, hbd0.1, hbd0.2])]
-      rw [hH₁x]; ext k; fin_cases k <;> simp [x₁, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+      rw [hH₁x]; ext k; fin_cases k <;> simp [x₁, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
     rw [hstep1]
     let x₂ : Euc4 := WithLp.toLp 2 ![u 0, u 1, 0, g u 1]
     have hp2 : proj01 x₂ = u := by ext k; fin_cases k <;> rfl
@@ -2002,7 +2004,7 @@ theorem exists_graphFlattenIsotopy4D {U : Set Euc4} {r : ℝ} (hr : 0 < r)
       rw [hx3, hH₂x]
       dsimp only [a_min, a_max]
       constructor <;> nlinarith [hs.1, hs.2, hbd1.1, hbd1.2])]
-    rw [hH₂x]; ext k; fin_cases k <;> simp [x₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+    rw [hH₂x]; ext k; fin_cases k <;> simp [x₂, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   · rw [SmoothAmbientIsotopy4D.comp_apply_one, hΦ₂_other _ (2 : Fin 4) (by decide)]
     have hbd := (hΦ₁_bd x).1
     have hχ₂_le1 : χ₂ (x 0 ^ 2 + x 1 ^ 2 + x 3 ^ 2) ≤ 1 := by
@@ -2153,12 +2155,12 @@ theorem exists_smoothPlanarExpand4D {U : Set Euc4} (c : Euc4)
     | succ k ih =>
       intro t x hx
       change (Φ_step.comp (SmoothAmbientIsotopy4D.compList (List.replicate k Φ_step))).toAmbient.homeo t x = x
-      unfold SmoothAmbientIsotopy4D.comp; dsimp only; split_ifs
-      · dsimp only [Φ_step]; unfold smoothIsotopyOfHalfContraction4D; dsimp only
-        rw [globalIsotopyOfHalfContraction_apply, hV_supp x hx, smul_zero, smul_zero, add_zero]
+      rw [SmoothAmbientIsotopy4D.comp_apply]; split_ifs
+      · dsimp only [Φ_step]
+        rw [smoothIsotopyOfHalfContraction4D_apply, hV_supp x hx, smul_zero, smul_zero, add_zero]
       · have h1 : Φ_step.toAmbient.homeo 1 x = x := by
           rw [smoothIsotopyOfHalfContraction4D_apply_one, hV_supp x hx, smul_zero, add_zero]
-        rw [Homeomorph.trans_apply, h1]; exact ih _ x hx
+        rw [h1]; exact ih _ x hx
   have hstep_disc : ∀ (k : ℕ) (u₀ u₁ x₂ x₃ : ℝ), (α ^ k) ^ 2 * (u₀ ^ 2 + u₁ ^ 2) ≤ r₁ ^ 2 →
       |x₂ - c 2| ≤ h_z / 2 → |x₃ - c 3| ≤ h_z / 2 →
       (SmoothAmbientIsotopy4D.compList (List.replicate k Φ_step)).toAmbient.homeo 1
@@ -2205,9 +2207,8 @@ theorem exists_smoothPlanarExpand4D {U : Set Euc4} (c : Euc4)
     | zero => intro x; simp [SmoothAmbientIsotopy4D.compList_nil_one]
     | succ k ih =>
       intro x; rw [List.replicate_succ, SmoothAmbientIsotopy4D.compList_cons_one]
-      have h1 := ih (Φ_step.toAmbient.homeo 1 x)
-      rw [smoothIsotopyOfHalfContraction4D_apply_one] at h1
-      simpa [V, PiLp.add_apply, PiLp.smul_apply] using h1
+      refine ⟨(ih _).1.trans ?_, (ih _).2.trans ?_⟩ <;>
+        (dsimp only [Φ_step]; rw [smoothIsotopyOfHalfContraction4D_apply_one]; simp [V, PiLp.add_apply, PiLp.smul_apply])
   refine ⟨Φ, fun t x hx => hcomp_fix N t x (fun hK => by rcases hx with h | h | h <;> linarith [hK.1, hK.2.1, hK.2.2]),
     fun u₀ u₁ x₂ x₃ hu hx2 hx3 => ?_, hstep_z N⟩
   have hαN : α ^ N = r₁ / r₀ := by
@@ -2332,6 +2333,7 @@ lemma capRayMap_z_eq_iff {u : Euc 2} (hu : u 0 ^ 2 + u 1 ^ 2 ≤ (7 / 512 : ℝ)
       Real.sqrt (1 - ((64 * u 0) ^ 2 + (64 * u 1) ^ 2))) := by
   dsimp only [capRayMap]; simp; ring
 
+set_option maxHeartbeats 600000 in
 /-- **Explicit Inverse of `capRayMap` on the Southern Cap `{w ∈ S² | w 2 ≤ 0}`**:
 Every `w ∈ SphereS2` with `w 2 ≤ 0` has a **UNIQUE** preimage `u ∈ Euc 2` with `u 0 ^ 2 + u 1 ^ 2 < (7 / 512) ^ 2`
 under `capRayMap`! (Because `pc + r • ω = (3/2) • w` determines `ω = ((3/2) • w - pc) / ‖(3/2) • w - pc‖`
@@ -2397,10 +2399,11 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
       have hωd : ω 2 * ‖d‖ = d 2 := by
         change ‖d‖⁻¹ * d 2 * ‖d‖ = d 2; field_simp [hd_pos.ne']
       have hd2_eq : d 2 = (3 / 2 : ℝ) * w.1 2 - 47 / 32 := rfl
-      nlinarith [hd_sq, hωd, hd2_eq]
+      linear_combination hd_sq + 2 * (47 / 32) * hωd + 2 * (47 / 32) * hd2_eq
     have hR_pos : 0 < beltRayRadius (3 / 2) (ω 2) := by
-      linarith [(beltRayRadius_bounds (R := 3 / 2) (by norm_num) (abs_le.mpr ⟨by nlinarith [hωsq, sq_nonneg (ω 0), sq_nonneg (ω 1)],
-        by nlinarith [hωsq, sq_nonneg (ω 0), sq_nonneg (ω 1)]⟩)).1]
+      have hω2_le : |ω 2| ≤ 1 := by
+        simpa [Real.norm_eq_abs] using (PiLp.norm_apply_le ω (2 : Fin 3)).trans hω_norm.le
+      linarith [(beltRayRadius_bounds (R := 3 / 2) (by norm_num) hω2_le).1]
     have hsum_pos : 0 < beltRayRadius (3 / 2) (ω 2) + ‖d‖ + 2 * (47 / 32) * ω 2 := by
       have hR_def : beltRayRadius (3 / 2) (ω 2) + (47 / 32) * ω 2 =
           Real.sqrt (((47 / 32) * ω 2) ^ 2 + ((3 / 2) ^ 2 - (47 / 32) ^ 2)) := by
@@ -2462,17 +2465,10 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
         dsimp only [s_u]; ring
       nlinarith [norm_nonneg ω_u]
     let R_u : ℝ := beltRayRadius (3 / 2) (ω_u 2)
-    have hRu_pos : 0 < R_u :=
-      (beltRayRadius_bounds (R := 3 / 2) (by norm_num) (abs_le.mpr ⟨by
-        have := congrArg (fun t : ℝ => t ^ 2) hωu_norm
-        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at this
-        simp only [Real.norm_eq_abs, sq_abs] at this
-        nlinarith [sq_nonneg (ω_u 0), sq_nonneg (ω_u 1)],
-        by
-        have := congrArg (fun t : ℝ => t ^ 2) hωu_norm
-        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at this
-        simp only [Real.norm_eq_abs, sq_abs] at this
-        nlinarith [sq_nonneg (ω_u 0), sq_nonneg (ω_u 1)]⟩)).1
+    have hRu_pos : 0 < R_u := by
+      have hωu2_le : |ω_u 2| ≤ 1 := by
+        simpa [Real.norm_eq_abs] using (PiLp.norm_apply_le ω_u (2 : Fin 3)).trans hωu_norm.le
+      linarith [(beltRayRadius_bounds (R := 3 / 2) (by norm_num) hωu2_le).1]
     have hd_eq_u : R_u • ω_u = d := by
       ext i; fin_cases i
       · have h0 := congrArg (fun z : Euc 3 => z 0) hu_eq
@@ -2488,7 +2484,9 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
       have := congrArg norm hd_eq_u
       rwa [norm_smul, Real.norm_eq_abs, abs_of_pos hRu_pos, hωu_norm, mul_one] at this
     have hωu_eq : ω_u = ω := by
-      dsimp only [ω]; rw [← hd_eq_u, hRu_eq, smul_smul, inv_mul_cancel₀ hd_pos.ne', one_smul]
+      calc ω_u = ‖d‖⁻¹ • (‖d‖ • ω_u) := by rw [smul_smul, inv_mul_cancel₀ hd_pos.ne', one_smul]
+        _ = ‖d‖⁻¹ • d := by rw [← hRu_eq, hd_eq_u]
+        _ = ω := rfl
     ext i; fin_cases i
     · have h0 := congrArg (fun z : Euc 3 => z 0) hωu_eq
       change 64 * u 0 = ω 0 at h0

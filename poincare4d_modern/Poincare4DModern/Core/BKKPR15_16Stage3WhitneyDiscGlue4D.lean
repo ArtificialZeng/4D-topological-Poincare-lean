@@ -59,11 +59,11 @@ lemma isCompact_parabLens2D : IsCompact parabLens2D := by
   exact (isCompact_closedBall (0 : Euc 2) 2).of_isClosed_subset hcl hsub
 
 /-- Smooth radial clamping map `Euc 2 → Euc 2`: equals `id` on `closedBall 0 1` and maps ALL of
-`Euc 2` strictly inside `Metric.ball 0 2` (`‖smoothClamp2D w‖ < 2`)! -/
-def smoothClamp2D (w : Euc 2) : Euc 2 :=
+`Euc 2` strictly inside `Metric.ball 0 2` (`‖smoothClamp2DUnit w‖ < 2`)! -/
+def smoothClamp2DUnit (w : Euc 2) : Euc 2 :=
   (1 / Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1))) • w
 
-private lemma smoothClamp2D_denom_ge_one (w : Euc 2) :
+private lemma smoothClamp2DUnit_denom_ge_one (w : Euc 2) :
     1 ≤ 1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1) := by
   by_cases h : ‖w‖ ^ 2 ≤ 1
   · rw [Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul, add_zero]
@@ -71,7 +71,7 @@ private lemma smoothClamp2D_denom_ge_one (w : Euc 2) :
     have hst := Real.smoothTransition.nonneg (‖w‖ ^ 2 - 1)
     nlinarith
 
-lemma smoothClamp2D_contDiff : ContDiff ℝ ∞ smoothClamp2D := by
+lemma smoothClamp2DUnit_contDiff : ContDiff ℝ ∞ smoothClamp2DUnit := by
   have hnsq : ContDiff ℝ ∞ (fun w : Euc 2 => ‖w‖ ^ 2) := by
     have hEq : (fun w : Euc 2 => ‖w‖ ^ 2) = fun w => w 0 ^ 2 + w 1 ^ 2 := by
       funext w; rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
@@ -81,22 +81,22 @@ lemma smoothClamp2D_contDiff : ContDiff ℝ ∞ smoothClamp2D := by
   have hden : ContDiff ℝ ∞ (fun w : Euc 2 => 1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1)) :=
     contDiff_const.add ((Real.smoothTransition.contDiff.comp (hnsq.sub contDiff_const)).mul (hnsq.sub contDiff_const))
   have hsqrt : ContDiff ℝ ∞ (fun w : Euc 2 => Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1))) :=
-    hden.sqrt fun w => by linarith [smoothClamp2D_denom_ge_one w]
+    hden.sqrt fun w => by linarith [smoothClamp2DUnit_denom_ge_one w]
   have hinv : ContDiff ℝ ∞ (fun w : Euc 2 => 1 / Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1))) :=
-    contDiff_const.div hsqrt fun w => (Real.sqrt_pos.mpr (by linarith [smoothClamp2D_denom_ge_one w])).ne'
+    contDiff_const.div hsqrt fun w => (Real.sqrt_pos.mpr (by linarith [smoothClamp2DUnit_denom_ge_one w])).ne'
   exact hinv.smul contDiff_id
 
-lemma smoothClamp2D_eq_self {w : Euc 2} (hw : ‖w‖ ≤ 1) : smoothClamp2D w = w := by
+lemma smoothClamp2DUnit_eq_self {w : Euc 2} (hw : ‖w‖ ≤ 1) : smoothClamp2DUnit w = w := by
   have hsq : ‖w‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg w]
-  unfold smoothClamp2D
+  unfold smoothClamp2DUnit
   rw [Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul, add_zero, Real.sqrt_one, div_one, one_smul]
 
-lemma smoothClamp2D_norm_lt_two (w : Euc 2) : ‖smoothClamp2D w‖ < 2 := by
-  have hden := smoothClamp2D_denom_ge_one w
+lemma smoothClamp2DUnit_norm_lt_two (w : Euc 2) : ‖smoothClamp2DUnit w‖ < 2 := by
+  have hden := smoothClamp2DUnit_denom_ge_one w
   have hsq_pos : 0 < Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1)) :=
     Real.sqrt_pos.mpr (by linarith)
-  have hnorm : ‖smoothClamp2D w‖ = ‖w‖ / Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1)) := by
-    unfold smoothClamp2D
+  have hnorm : ‖smoothClamp2DUnit w‖ = ‖w‖ / Real.sqrt (1 + Real.smoothTransition (‖w‖ ^ 2 - 1) * (‖w‖ ^ 2 - 1)) := by
+    unfold smoothClamp2DUnit
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos one_pos hsq_pos), one_div, div_eq_inv_mul]
   rw [hnorm, div_lt_iff₀ hsq_pos]
   by_cases h2 : ‖w‖ ^ 2 ≤ 2
@@ -180,19 +180,19 @@ private lemma exists_smooth_cover_collar_annulus_2d
   have hrad_pos : ∀ k, 0 < rad k := fun k => (hpt (c k) (hc_K k)).choose_spec.1
   have hrad_sub : ∀ k, Metric.ball (c k) (2 * rad k) ⊆ U2 := fun k => (hpt (c k) (hc_K k)).choose_spec.2
   let s : Fin N → Euc 2 → M := fun k w =>
-    Φ_col (WithLp.toLp 2 ![(0 : ℝ), (c k + rad k • smoothClamp2D w) 0, (c k + rad k • smoothClamp2D w) 1, 0])
+    Φ_col (WithLp.toLp 2 ![(0 : ℝ), (c k + rad k • smoothClamp2DUnit w) 0, (c k + rad k • smoothClamp2DUnit w) 1, 0])
   refine ⟨N, c, rad, s, hrad_pos, fun k => ?_, fun k w hw => ?_, ?_⟩
-  · have haff : ContDiff ℝ ∞ (fun w : Euc 2 => c k + rad k • smoothClamp2D w) :=
-      contDiff_const.add (smoothClamp2D_contDiff.const_smul (rad k))
+  · have haff : ContDiff ℝ ∞ (fun w : Euc 2 => c k + rad k • smoothClamp2DUnit w) :=
+      contDiff_const.add (smoothClamp2DUnit_contDiff.const_smul (rad k))
     have h4 : ContDiff ℝ ∞ (fun w : Euc 2 => (WithLp.toLp 2 ![(0 : ℝ),
-        (c k + rad k • smoothClamp2D w) 0, (c k + rad k • smoothClamp2D w) 1, 0] : Euc4)) :=
+        (c k + rad k • smoothClamp2DUnit w) 0, (c k + rad k • smoothClamp2DUnit w) 1, 0] : Euc4)) :=
       euc2_core_to_euc4_contDiff.comp haff
     refine hΦ_sm.comp_contMDiff h4.contMDiff fun w => hrad_sub k ?_
     rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
       abs_of_pos (hrad_pos k)]
-    have hlt := smoothClamp2D_norm_lt_two w
+    have hlt := smoothClamp2DUnit_norm_lt_two w
     nlinarith [hrad_pos k]
-  · dsimp only [s]; rw [smoothClamp2D_eq_self (mem_closedBall_zero_iff.mp hw)]
+  · dsimp only [s]; rw [smoothClamp2DUnit_eq_self (mem_closedBall_zero_iff.mp hw)]
   · intro p hp
     rcases mem_iUnion₂.mp (ht_cov hp) with ⟨q, hqt, hpq⟩
     rw [dite_eq_left (ht_sub hqt)] at hpq

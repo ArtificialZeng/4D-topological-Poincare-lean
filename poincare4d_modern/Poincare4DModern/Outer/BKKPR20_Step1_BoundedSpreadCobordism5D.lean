@@ -91,6 +91,148 @@ private lemma bsCurve_hasDerivAt_comp {M : Type*} [TopologicalSpace M]
   filter_upwards [hcontAt.eventually (e.open_source.mem_nhds hsrc)] with τ hτ
   simp only [Function.comp_apply, e.left_inv hτ]
 
+section SpreadBounds
+
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace Euc5 M] [IsManifold (𝓘(ℝ, Euc5)) ∞ M]
+
+private lemma bsCurve_mono {X : SmoothVectorField 5 M} {γ : ℝ → M} {a b c d : ℝ}
+    (hγ : IsPosCollinearCurveBS X γ a b) (hac : a ≤ c) (hdb : d ≤ b) :
+    IsPosCollinearCurveBS X γ c d :=
+  ⟨hγ.1.mono (Set.Icc_subset_Icc hac hdb),
+    fun t ht => hγ.2 t ⟨hac.trans_lt ht.1, ht.2.trans_le hdb⟩⟩
+
+private lemma bsCurve_of_integralCurve {X : SmoothVectorField 5 M} {γ : ℝ → M}
+    (hγ : X.IsIntegralCurve γ Set.univ) (a b : ℝ) : IsPosCollinearCurveBS X γ a b :=
+  ⟨hγ.1.mono (Set.subset_univ _), fun t _ =>
+    ⟨1, zero_lt_one, fun e he hs => by simpa only [one_smul] using hγ.2 t (Set.mem_univ _) e he hs⟩⟩
+
+/-- Uniform positive-collinear spread bounds both forward and backward integral curves. -/
+theorem spreadTrapping_window {r : M → ℝ} {X : SmoothVectorField 5 M} {L R : ℝ}
+    (hspread : ∀ a b, a ≤ b → ∀ γ : ℝ → M, IsPosCollinearCurveBS X γ a b →
+      |r (γ b) - r (γ a)| ≤ L)
+    (γ : ℝ → M) (hγ : X.IsIntegralCurve γ Set.univ ∨ X.neg.IsIntegralCurve γ Set.univ)
+    (h0 : r (γ 0) ≤ R) : ∀ τ, 0 ≤ τ → r (γ τ) ≤ R + L := by
+  intro τ hτ
+  have hd : |r (γ τ) - r (γ 0)| ≤ L := by
+    rcases hγ with hγ | hγ
+    · exact hspread 0 τ hτ γ (bsCurve_of_integralCurve hγ 0 τ)
+    · have hb := hspread 0 τ hτ _ (bsCurve_neg_reverse (bsCurve_of_integralCurve hγ 0 τ))
+      simpa only [zero_add, sub_self, sub_zero, abs_sub_comm] using hb
+  linarith [(abs_le.mp hd).2]
+
+private lemma bsCurve_monotoneOn {X : SmoothVectorField 5 M} {γ : ℝ → M} {a b : ℝ}
+    (hγ : IsPosCollinearCurveBS X γ a b) {F : M → ℝ}
+    (hF : ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ F)
+    (hpos : ∀ x, 0 ≤ X.lieDeriv F x) : MonotoneOn (F ∘ γ) (Set.Icc a b) := by
+  refine monotoneOn_of_deriv_nonneg (convex_Icc a b) (hF.continuous.comp_continuousOn hγ.1) ?_ ?_
+  · intro t ht
+    rw [interior_Icc] at ht
+    obtain ⟨_, _, hd⟩ := bsCurve_hasDerivAt_comp hγ hF ht
+    exact hd.differentiableAt.differentiableWithinAt
+  · intro t ht
+    rw [interior_Icc] at ht
+    obtain ⟨c, hc, hd⟩ := bsCurve_hasDerivAt_comp hγ hF ht
+    change 0 ≤ deriv (fun τ => F (γ τ)) t
+    rw [hd.deriv]
+    exact mul_nonneg hc.le (hpos _)
+
+/-- Smooth barriers on disjoint neighborhoods give a height cost for leaving one edit and
+entering another. The two costs rule out a trajectory visiting distinct edits at the same level.
+The first and last visits to a single closed edit suffice even if the trajectory reenters it. -/
+theorem spread_of_height_barriers_5d
+    {ι : Type*} {F r : M → ℝ} {X Y : SmoothVectorField 5 M} {v R d : ℝ}
+    {K : ι → Set M} {g : ι → M → ℝ} {ε : ι → ℝ}
+    (hF : ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ F)
+    (hg : ∀ i, ContMDiff (𝓘(ℝ, Euc5)) 𝓘(ℝ, ℝ) ∞ (g i))
+    (hε : ∀ i, 0 < ε i)
+    (hK : ∀ i, IsClosed (K i))
+    (hg_disj : ∀ i j, i ≠ j → ∀ x, g i x = 0 ∨ g j x = 0)
+    (hg_K : ∀ i, ∀ x ∈ K i, g i x = ε i ∧ |F x - v| < ε i)
+    (hg_deriv : ∀ i x, |Y.lieDeriv (g i) x| ≤ Y.lieDeriv F x)
+    (hr_K : ∀ i, ∀ x ∈ K i, ∀ y ∈ K i, |r y - r x| ≤ d)
+    (hd : 0 ≤ d)
+    (hYX : ∀ x, (∀ i, x ∉ K i) → Y.toFun x = X.toFun x)
+    (hspread : ∀ a b, a ≤ b → ∀ γ : ℝ → M, IsPosCollinearCurveBS X γ a b →
+      |r (γ b) - r (γ a)| ≤ R)
+    {a b : ℝ} (hab : a ≤ b) {γ : ℝ → M} (hγ : IsPosCollinearCurveBS Y γ a b) :
+    |r (γ b) - r (γ a)| ≤ 2 * R + d := by
+  have hplus (i : ι) : MonotoneOn ((F + g i) ∘ γ) (Set.Icc a b) := by
+    refine bsCurve_monotoneOn hγ (hF.add (hg i)) fun x => ?_
+    unfold SmoothVectorField.lieDeriv mfderivReal
+    rw [mfderiv_add ((hF x).mdifferentiableAt (by simp)) (((hg i) x).mdifferentiableAt (by simp))]
+    simp only [ContinuousLinearMap.comp_apply]
+    change 0 ≤ Y.lieDeriv F x + Y.lieDeriv (g i) x
+    linarith [neg_le_abs (Y.lieDeriv (g i) x), hg_deriv i x]
+  have hminus (i : ι) : MonotoneOn ((F - g i) ∘ γ) (Set.Icc a b) := by
+    refine bsCurve_monotoneOn hγ (hF.sub (hg i)) fun x => ?_
+    unfold SmoothVectorField.lieDeriv mfderivReal
+    rw [mfderiv_sub ((hF x).mdifferentiableAt (by simp)) (((hg i) x).mdifferentiableAt (by simp))]
+    simp only [ContinuousLinearMap.comp_apply]
+    change 0 ≤ Y.lieDeriv F x - Y.lieDeriv (g i) x
+    exact sub_nonneg.mpr ((le_abs_self _).trans (hg_deriv i x))
+  have hsingle {i j : ι} {s t : ℝ} (hs : s ∈ Set.Icc a b) (ht : t ∈ Set.Icc a b) (hst : s ≤ t)
+      (hi : γ s ∈ K i) (hj : γ t ∈ K j) : i = j := by
+    by_contra hij
+    have hsi := hg_K i _ hi
+    have htj := hg_K j _ hj
+    have hsj : g j (γ s) = 0 := (hg_disj i j hij (γ s)).resolve_left (hsi.1 ▸ (hε i).ne')
+    have hti : g i (γ t) = 0 := (hg_disj i j hij (γ t)).resolve_right (htj.1 ▸ (hε j).ne')
+    let f : ℝ → ℝ := fun u => g i (γ u) - g j (γ u)
+    have hsub : Set.Icc s t ⊆ Set.Icc a b := Set.Icc_subset_Icc hs.1 ht.2
+    have hcont : ContinuousOn f (Set.Icc s t) :=
+      (((hg i).continuous.comp_continuousOn hγ.1).sub
+        ((hg j).continuous.comp_continuousOn hγ.1)).mono hsub
+    have hzero : (0 : ℝ) ∈ Set.Icc (f t) (f s) := by
+      dsimp [f]
+      rw [hsi.1, htj.1, hsj, hti]
+      exact ⟨by linarith [hε j], by linarith [hε i]⟩
+    obtain ⟨u, hu, hfu⟩ := intermediate_value_Icc' hst hcont hzero
+    have huij : g i (γ u) = 0 ∧ g j (γ u) = 0 := by
+      change g i (γ u) - g j (γ u) = 0 at hfu
+      rcases hg_disj i j hij (γ u) with hi₀ | hj₀
+      · exact ⟨hi₀, by linarith⟩
+      · exact ⟨by linarith, hj₀⟩
+    have h1 := hplus i hs (hsub hu) hu.1
+    have h2 := hminus j (hsub hu) ht hu.2
+    change F (γ s) + g i (γ s) ≤ F (γ u) + g i (γ u) at h1
+    change F (γ u) - g j (γ u) ≤ F (γ t) - g j (γ t) at h2
+    rw [hsi.1, huij.1] at h1
+    rw [htj.1, huij.2] at h2
+    linarith [(abs_lt.mp hsi.2).1, (abs_lt.mp htj.2).2]
+  have houtside {s t : ℝ} (hs : a ≤ s) (ht : t ≤ b) (hst : s ≤ t)
+      (hout : ∀ u ∈ Set.Ioo s t, ∀ i, γ u ∉ K i) : |r (γ t) - r (γ s)| ≤ R :=
+    hspread s t hst γ (bsCurve_of_collinear (bsCurve_mono hγ hs ht)
+      (fun u hu => ⟨1, zero_lt_one, by rw [one_smul, hYX _ (hout u hu)]⟩))
+  by_cases hit : ∃ i u, u ∈ Set.Icc a b ∧ γ u ∈ K i
+  · obtain ⟨i, u, hu, hi⟩ := hit
+    have hone (j : ι) (t : ℝ) (ht : t ∈ Set.Icc a b) (hj : γ t ∈ K j) : j = i := by
+      rcases le_total t u with h | h
+      · exact hsingle ht hu h hj hi
+      · exact (hsingle hu ht h hi hj).symm
+    let T := Set.Icc a b ∩ γ ⁻¹' K i
+    have hT : IsCompact T := isCompact_Icc.of_isClosed_subset
+      (hγ.1.preimage_isClosed_of_isClosed isClosed_Icc (hK i)) Set.inter_subset_left
+    obtain ⟨s, hs, hsmin⟩ := hT.exists_isMinOn ⟨u, hu, hi⟩ continuousOn_id
+    obtain ⟨t, ht, htmax⟩ := hT.exists_isMaxOn ⟨u, hu, hi⟩ continuousOn_id
+    have hfirst := houtside le_rfl hs.1.2 hs.1.1 (fun w hw j hj => by
+      have hw' : w ∈ Set.Icc a b := ⟨hw.1.le, hw.2.le.trans hs.1.2⟩
+      have hji := hone j w hw' hj
+      subst j
+      exact hw.2.not_ge (hsmin ⟨hw', hj⟩))
+    have hlast := houtside ht.1.1 le_rfl ht.1.2 (fun w hw j hj => by
+      have hw' : w ∈ Set.Icc a b := ⟨ht.1.1.trans hw.1.le, hw.2.le⟩
+      have hji := hone j w hw' hj
+      subst j
+      exact hw.1.not_ge (htmax ⟨hw', hj⟩))
+    have hmid := hr_K i (γ s) hs.2 (γ t) ht.2
+    linarith [abs_sub_le (r (γ b)) (r (γ t)) (r (γ a)),
+      abs_sub_le (r (γ t)) (r (γ s)) (r (γ a))]
+  · have h := houtside le_rfl le_rfl hab (fun u hu i hi => ⟨i, u, Set.Ioo_subset_Icc_self hu, hi⟩ |> hit)
+    linarith [abs_nonneg (r (γ b) - r (γ a))]
+
+end SpreadBounds
+
 section NormalizedFlow
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -204,7 +346,7 @@ theorem exists_compact_normalized_flow_of_boundedSpread_5d
     rw [map_smul, smul_eq_mul]
     change c x * X.lieDeriv F x ∈ Set.Icc (0 : ℝ) 1
     by_cases hx : x ∈ Upos
-    · simpa only [c, if_pos hx, div_mul_cancel₀ _ (show 0 < X.lieDeriv F x from hx).ne'] using hη_range x
+    · simpa only [c, ite_eq_left hx, div_mul_cancel₀ _ (show 0 < X.lieDeriv F x from hx).ne'] using hη_range x
     · simp [c, hx]
   have hunit : ∀ x ∈ W, Y.lieDeriv F x = 1 := by
     intro x hx
@@ -459,7 +601,7 @@ theorem exists_boundedSpread_regularStrip_5d
         exact hΦ_eq_N N w'.1 (a - F w'.1) hw' w'.2.1 w'.2.2 (by linarith) (by linarith)
       change ContinuousAt (fun w' : {x : X // F x ∈ Set.Icc a b} => (toFunS w').1.1) w
       rw [continuousAt_congr hev]
-      exact ((hΦN_cont N).comp
+      exact ((hΦN_sm N).continuous.comp
         ((continuous_const.sub (hF_sm.continuous.comp continuous_subtype_val)).prodMk
           continuous_subtype_val)).continuousAt
     · exact continuous_induced_rng.mpr
@@ -479,7 +621,7 @@ theorem exists_boundedSpread_regularStrip_5d
         (by rw [p'.1.2]; nlinarith [p'.2.2.1, hba]) (by rw [p'.1.2]; nlinarith [p'.2.2.2, hba])
     change ContinuousAt (fun p' : {x : X // F x = a} × unitInterval => (invFunS p').1) p
     rw [continuousAt_congr hev]
-    exact ((hΦN_cont N).comp
+    exact ((hΦN_sm N).continuous.comp
       (((continuous_subtype_val.comp continuous_snd).mul continuous_const).prodMk
         (continuous_subtype_val.comp continuous_fst))).continuousAt
   let stripHomeo : {x : X // F x ∈ Set.Icc a b} ≃ₜ {x : X // F x = a} × unitInterval :=
@@ -1201,6 +1343,8 @@ def CappedBoundaryCollarData5D.toBoundedSpreadPure23
 
 end BoundedSpreadPure23
 
+#print axioms spreadTrapping_window
+#print axioms spread_of_height_barriers_5d
 #print axioms exists_compact_normalized_flow_of_boundedSpread_5d
 #print axioms exists_boundedSpread_regularStrip_5d
 #print axioms BoundedSpreadPure23Data5D.r_sm_gt_neg_eighth

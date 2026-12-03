@@ -1,5 +1,4 @@
 import Poincare4DModern.Outer.BKKPR20_Step3_MiddleLevelLoopFilling5D
-import Poincare4DModern.Outer.BKKPR20_Step2_CobordismSlide5D
 import Poincare4DModern.Core.BKKPR15_16Stage3ModelMoves4D
 import Poincare4DModern.DiffTop.ManifoldAmbientOperations
 
@@ -71,8 +70,8 @@ of `[0, 1]` and vanishing outside `[0, 1]`. -/
 private lemma exists_deriv_smoothTransition_bound :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ s : ℝ, |deriv Real.smoothTransition s| ≤ M := by
   have hcont : Continuous (fun s : ℝ => |deriv Real.smoothTransition s|) :=
-    continuous_abs.comp ((Real.smoothTransition.contDiff (n := ∞)).continuous_deriv (by simp))
-  obtain ⟨s₀, -, hs₀_max⟩ := isCompact_Icc.exists_isMaxOn (a := (0 : ℝ)) (b := 1)
+    continuous_abs.comp ((Real.smoothTransition.contDiff (n := (2 : ℕ∞))).continuous_deriv (by simp))
+  obtain ⟨s₀, -, hs₀_max⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_isMaxOn
     ⟨0, left_mem_Icc.mpr zero_le_one⟩ hcont.continuousOn
   refine ⟨|deriv Real.smoothTransition s₀|, abs_nonneg _, fun s => ?_⟩
   by_cases hs : s ∈ Icc (0 : ℝ) 1
@@ -180,10 +179,11 @@ lemma abs_deriv_smoothPushCutoff2_le (y : ℝ) :
       have hd_st : HasDerivAt Real.smoothTransition
           (deriv Real.smoothTransition ((L ^ 2 - y ^ 2) / (L ^ 2 - 4)))
           ((L ^ 2 - y ^ 2) / (L ^ 2 - 4)) :=
-        ((Real.smoothTransition.contDiff (n := ∞)).differentiable (by simp) _).hasDerivAt
+        ((Real.smoothTransition.contDiff (n := (2 : ℕ∞))).differentiable (by simp) _).hasDerivAt
+      change |deriv (Real.smoothTransition ∘ fun u : ℝ => (L ^ 2 - u ^ 2) / (L ^ 2 - 4)) y| ≤ 1 / 6
       rw [(hd_st.comp y hd_g).deriv, harg]
       have hd0 : deriv Real.smoothTransition 0 = 0 := by
-        have h1 := ((Real.smoothTransition.contDiff (n := ∞)).differentiable (by simp) (0 : ℝ)).hasDerivAt
+        have h1 := ((Real.smoothTransition.contDiff (n := (2 : ℕ∞))).differentiable (by simp) (0 : ℝ)).hasDerivAt
         have hleft : HasDerivWithinAt Real.smoothTransition 0 (Iic 0) 0 := by
           have heq0 : EqOn Real.smoothTransition (fun _ => (0 : ℝ)) (Iic 0) := fun u hu =>
             Real.smoothTransition.zero_of_nonpos hu
@@ -200,7 +200,8 @@ lemma abs_deriv_smoothPushCutoff2_le (y : ℝ) :
     have hd_st : HasDerivAt Real.smoothTransition
         (deriv Real.smoothTransition ((L ^ 2 - y ^ 2) / (L ^ 2 - 4)))
         ((L ^ 2 - y ^ 2) / (L ^ 2 - 4)) :=
-      ((Real.smoothTransition.contDiff (n := ∞)).differentiable (by simp) _).hasDerivAt
+      ((Real.smoothTransition.contDiff (n := (2 : ℕ∞))).differentiable (by simp) _).hasDerivAt
+    change |deriv (Real.smoothTransition ∘ fun u : ℝ => (L ^ 2 - u ^ 2) / (L ^ 2 - 4)) y| ≤ 1 / 6
     rw [(hd_st.comp y hd_g).deriv, abs_mul, abs_div, abs_mul, abs_neg,
       abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos hden]
     have hM := abs_deriv_smoothTransition_le ((L ^ 2 - y ^ 2) / (L ^ 2 - 4))
@@ -512,7 +513,7 @@ lemma smoothPushDownDiffeo_eq_self_outside (t : ℝ) {x : Euc4}
         rw [Real.smoothTransition.zero_of_nonpos (by linarith), mul_zero, zero_mul, zero_mul]
       · have h3 : 1 ≤ x 3 ^ 2 := by linarith
         unfold pushDownAmp
-        rw [Real.smoothTransition.zero_of_nonpos (by linarith), mul_zero, zero_mul]
+        rw [Real.smoothTransition.zero_of_nonpos (x := 2 - 2 * x 3 ^ 2) (by linarith), mul_zero, zero_mul]
   ext i; fin_cases i
   · rfl
   · rfl
@@ -560,11 +561,13 @@ lemma bijective_fderiv_smoothPushDownDiffeo (t : ℝ) (x : Euc4) :
     have hline : HasDerivAt (fun s : ℝ => smoothPushDownDiffeo t (x + s • EuclideanSpace.single (2 : Fin 4) (1 : ℝ)) 2)
         ((fderiv ℝ (smoothPushDownDiffeo t) x (EuclideanSpace.single (2 : Fin 4) (1 : ℝ))) 2) 0 := by
       have h1 : HasDerivAt (fun s : ℝ => x + s • EuclideanSpace.single (2 : Fin 4) (1 : ℝ))
-          (EuclideanSpace.single (2 : Fin 4) (1 : ℝ)) 0 := by
-        simpa using (hasDerivAt_id (0 : ℝ)).smul_const (EuclideanSpace.single (2 : Fin 4) (1 : ℝ)) |>.const_add x
-      have h2 := ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).hasFDerivAt.comp x hdiff.hasFDerivAt).comp_hasDerivAt 0
-        (by simpa [zero_smul, add_zero] using h1)
-      simpa [Function.comp_def] using h2
+          (EuclideanSpace.single (2 : Fin 4) (1 : ℝ)) (0 : ℝ) := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (EuclideanSpace.single (2 : Fin 4) (1 : ℝ))).const_add x
+      have hx0 : x + (0 : ℝ) • EuclideanSpace.single (2 : Fin 4) (1 : ℝ) = x := by simp
+      have hfd_at := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).hasFDerivAt.comp x hdiff.hasFDerivAt
+      rw [← hx0] at hfd_at
+      have h2 := hfd_at.comp_hasDerivAt (0 : ℝ) h1
+      simpa [Function.comp_def, hx0] using h2
     have hline_eq : (fun s : ℝ => smoothPushDownDiffeo t (x + s • EuclideanSpace.single (2 : Fin 4) (1 : ℝ)) 2) =
         fun s : ℝ => smoothPushFiber (pushDownClamp t * pushDownAmp x) (x 2 + s) := by
       funext s
@@ -575,11 +578,13 @@ lemma bijective_fderiv_smoothPushDownDiffeo (t : ℝ) (x : Euc4) :
       rw [hamp_s]; simp
     have hline2 : HasDerivAt (fun s : ℝ => smoothPushFiber (pushDownClamp t * pushDownAmp x) (x 2 + s))
         (deriv (smoothPushFiber (pushDownClamp t * pushDownAmp x)) (x 2)) 0 := by
-      have h1 : HasDerivAt (fun s : ℝ => x 2 + s) 1 0 := by simpa using (hasDerivAt_id (0 : ℝ)).const_add (x 2)
+      have h1 : HasDerivAt (fun s : ℝ => x 2 + s) 1 (0 : ℝ) :=
+        (hasDerivAt_id (0 : ℝ)).const_add (x 2)
       have h2 : HasDerivAt (smoothPushFiber (pushDownClamp t * pushDownAmp x))
-          (deriv (smoothPushFiber (pushDownClamp t * pushDownAmp x)) (x 2)) (x 2) :=
-        ((smoothPushFiber_contDiff.comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp) (x 2)).hasDerivAt
-      simpa using h2.comp (0 : ℝ) (by simpa [add_zero] using h1)
+          (deriv (smoothPushFiber (pushDownClamp t * pushDownAmp x)) (x 2)) (x 2 + (0 : ℝ)) := by
+        rw [add_zero]
+        exact ((smoothPushFiber_contDiff.comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp) (x 2)).hasDerivAt
+      simpa [Function.comp_def] using h2.comp (0 : ℝ) h1
     rw [hline_eq] at hline
     have hder_eq : (fderiv ℝ (smoothPushDownDiffeo t) x (EuclideanSpace.single (2 : Fin 4) (1 : ℝ))) 2 =
         deriv (smoothPushFiber (pushDownClamp t * pushDownAmp x)) (x 2) := hline.unique hline2
@@ -674,8 +679,8 @@ theorem smooth_model_push_down_4d :
 def smoothPushDownAmbientIsotopy : AmbientIsotopy 4 (Metric.ball (0 : Euc4) smoothPushRadius) where
   homeo := smoothPushDownDiffeo
   homeo_zero := smoothPushDownDiffeo_zero
-  continuous_fwd := continuous_smoothPushDownDiffeo
-  continuous_bwd := continuous_smoothPushDownDiffeo_symm
+  continuous_apply := continuous_smoothPushDownDiffeo
+  continuous_symm_apply := continuous_smoothPushDownDiffeo_symm
   exists_compact_support :=
     ⟨Metric.closedBall (0 : Euc4) (smoothPushCutoffWidth + 2),
       Metric.closedBall_subset_ball (by unfold smoothPushRadius; linarith),
@@ -858,7 +863,7 @@ theorem exists_paste_smoothPushDown_isotopy_4d
   have hfwd_U : ∀ (t : unitInterval) (a : α) {y : M}, y ∈ U a → fwd t y = (F_single a).homeo t y := by
     intro t a y hy
     have hex : ∃ b : α, y ∈ U b := ⟨a, hy⟩
-    dsimp only [fwd]; rw [dif_pos hex]
+    dsimp only [fwd]; rw [dite_eq_left hex]
     have hch : Classical.choose hex = a := by
       by_contra hne
       exact Set.disjoint_left.mp (hφ_pw hne) (Classical.choose_spec hex) hy
@@ -866,7 +871,7 @@ theorem exists_paste_smoothPushDown_isotopy_4d
   have hbwd_U : ∀ (t : unitInterval) (a : α) {y : M}, y ∈ U a → bwd t y = ((F_single a).homeo t).symm y := by
     intro t a y hy
     have hex : ∃ b : α, y ∈ U b := ⟨a, hy⟩
-    dsimp only [bwd]; rw [dif_pos hex]
+    dsimp only [bwd]; rw [dite_eq_left hex]
     have hch : Classical.choose hex = a := by
       by_contra hne
       exact Set.disjoint_left.mp (hφ_pw hne) (Classical.choose_spec hex) hy
@@ -877,7 +882,7 @@ theorem exists_paste_smoothPushDown_isotopy_4d
     · rcases hex with ⟨a, ha⟩
       rw [hfwd_U t a ha]
       exact hF_fix a t y (fun hk => hy (mem_iUnion.mpr ⟨a, hk⟩))
-    · dsimp only [fwd]; rw [dif_neg hex]
+    · dsimp only [fwd]; rw [dite_eq_right hex]
   have hbwd_out : ∀ (t : unitInterval) {y : M}, y ∉ (⋃ a, K a) → bwd t y = y := by
     intro t y hy
     by_cases hex : ∃ a : α, y ∈ U a
@@ -885,7 +890,7 @@ theorem exists_paste_smoothPushDown_isotopy_4d
       rw [hbwd_U t a ha]
       exact (F_single a).eq_self_of_fixed_outside_symm (fun s z hz => hF_fix a s z hz) t
         (fun hk => hy (mem_iUnion.mpr ⟨a, hk⟩))
-    · dsimp only [bwd]; rw [dif_neg hex]
+    · dsimp only [bwd]; rw [dite_eq_right hex]
   have hleft : ∀ t y, bwd t (fwd t y) = y := fun t y => by
     by_cases hex : ∃ a : α, y ∈ U a
     · rcases hex with ⟨a, ha⟩
@@ -1040,13 +1045,13 @@ def upperCollarTwistHomeo
     by_cases hy : y ∈ U.uCol
     · set q := U.uColHomeo ⟨y, hy⟩
       have hfw : fwd y = (U.uColHomeo.symm (F.homeo (unitInterval.symm q.2) q.1, q.2)).1 := by
-        dsimp only [fwd]; rw [dif_pos hy]
+        dsimp only [fwd]; rw [dite_eq_left hy]
       have hmem : fwd y ∈ U.uCol := hfw ▸ (U.uColHomeo.symm (F.homeo (unitInterval.symm q.2) q.1, q.2)).2
       have hq' : U.uColHomeo ⟨fwd y, hmem⟩ = (F.homeo (unitInterval.symm q.2) q.1, q.2) := by
         have hsub : (⟨fwd y, hmem⟩ : U.uCol) = U.uColHomeo.symm (F.homeo (unitInterval.symm q.2) q.1, q.2) :=
           Subtype.ext hfw
         rw [hsub, U.uColHomeo.apply_symm_apply]
-      dsimp only [bwd]; rw [dif_pos hmem, hq']
+      dsimp only [bwd]; rw [dite_eq_left hmem, hq']
       simp only [(F.homeo (unitInterval.symm q.2)).symm_apply_apply]
       exact congrArg Subtype.val (U.uColHomeo.symm_apply_apply ⟨y, hy⟩)
     · have hyCore : y ∈ U.uCore := by
@@ -1057,13 +1062,13 @@ def upperCollarTwistHomeo
     by_cases hy : y ∈ U.uCol
     · set q := U.uColHomeo ⟨y, hy⟩
       have hbw : bwd y = (U.uColHomeo.symm ((F.homeo (unitInterval.symm q.2)).symm q.1, q.2)).1 := by
-        dsimp only [bwd]; rw [dif_pos hy]
+        dsimp only [bwd]; rw [dite_eq_left hy]
       have hmem : bwd y ∈ U.uCol := hbw ▸ (U.uColHomeo.symm ((F.homeo (unitInterval.symm q.2)).symm q.1, q.2)).2
       have hq' : U.uColHomeo ⟨bwd y, hmem⟩ = ((F.homeo (unitInterval.symm q.2)).symm q.1, q.2) := by
         have hsub : (⟨bwd y, hmem⟩ : U.uCol) = U.uColHomeo.symm ((F.homeo (unitInterval.symm q.2)).symm q.1, q.2) :=
           Subtype.ext hbw
         rw [hsub, U.uColHomeo.apply_symm_apply]
-      dsimp only [fwd]; rw [dif_pos hmem, hq']
+      dsimp only [fwd]; rw [dite_eq_left hmem, hq']
       simp only [(F.homeo (unitInterval.symm q.2)).apply_symm_apply]
       exact congrArg Subtype.val (U.uColHomeo.symm_apply_apply ⟨y, hy⟩)
     · have hyCore : y ∈ U.uCore := by
@@ -1073,11 +1078,11 @@ def upperCollarTwistHomeo
   have hcont_fwd : Continuous fwd := by
     rw [← continuousOn_univ, ← U.cover_upper]
     refine ContinuousOn.union_of_isClosed ?_ ?_ U.isClosed_uCol U.isClosed_uCore
-    · rw [continuousOn_iff_continuous_restrict]
-      have heq : U.uCol.restrict fwd = fun y : U.uCol =>
+    · rw [continuousOn_iff_continuous_domRestrict]
+      have heq : U.uCol.domRestrict fwd = fun y : U.uCol =>
           (U.uColHomeo.symm (F.homeo (unitInterval.symm (U.uColHomeo y).2) (U.uColHomeo y).1,
             (U.uColHomeo y).2)).1 := by
-        funext y; change fwd y.1 = _; dsimp only [fwd]; rw [dif_pos y.2]
+        funext y; change fwd y.1 = _; dsimp only [fwd]; rw [dite_eq_left y.2]
       rw [heq]
       exact continuous_subtype_val.comp (U.uColHomeo.symm.continuous.comp
         ((F.continuous_fwd.comp ((unitInterval.continuous_symm.comp (continuous_snd.comp U.uColHomeo.continuous)).prodMk
@@ -1086,11 +1091,11 @@ def upperCollarTwistHomeo
   have hcont_bwd : Continuous bwd := by
     rw [← continuousOn_univ, ← U.cover_upper]
     refine ContinuousOn.union_of_isClosed ?_ ?_ U.isClosed_uCol U.isClosed_uCore
-    · rw [continuousOn_iff_continuous_restrict]
-      have heq : U.uCol.restrict bwd = fun y : U.uCol =>
+    · rw [continuousOn_iff_continuous_domRestrict]
+      have heq : U.uCol.domRestrict bwd = fun y : U.uCol =>
           (U.uColHomeo.symm ((F.homeo (unitInterval.symm (U.uColHomeo y).2)).symm (U.uColHomeo y).1,
             (U.uColHomeo y).2)).1 := by
-        funext y; change bwd y.1 = _; dsimp only [bwd]; rw [dif_pos y.2]
+        funext y; change bwd y.1 = _; dsimp only [bwd]; rw [dite_eq_left y.2]
       rw [heq]
       exact continuous_subtype_val.comp (U.uColHomeo.symm.continuous.comp
         ((F.continuous_bwd.comp ((unitInterval.continuous_symm.comp (continuous_snd.comp U.uColHomeo.continuous)).prodMk
@@ -1110,8 +1115,9 @@ lemma upperCollarTwistHomeo_apply_zero
     (F : GlobalIsotopy M_mid) (m : M_mid) :
     upperCollarTwistHomeo U F (U.uColHomeo.symm (m, 0)).1 =
       (U.uColHomeo.symm (F.homeo 1 m, 0)).1 := by
+  classical
   change (if hy : (U.uColHomeo.symm (m, 0)).1 ∈ U.uCol then _ else _) = _
-  rw [dif_pos (U.uColHomeo.symm (m, 0)).2]
+  rw [dite_eq_left (U.uColHomeo.symm (m, 0)).2]
   have hq : U.uColHomeo ⟨(U.uColHomeo.symm (m, 0)).1, (U.uColHomeo.symm (m, 0)).2⟩ = (m, 0) :=
     U.uColHomeo.apply_symm_apply (m, 0)
   rw [hq]
@@ -1130,14 +1136,140 @@ def Regular23HandleCobordism5D.isotopyUpperHalf
     [TopologicalSpace M₁] [T2Space M₁] [ChartedSpace Euc4 M₁]
     (R : Regular23HandleCobordism5D W M₀ M_mid M₁ ι κ)
     (F : GlobalIsotopy M_mid) :
-    Regular23HandleCobordism5D W M₀ M_mid M₁ ι κ :=
+    Regular23HandleCobordism5D W M₀ M_mid M₁ ι κ := by
   let Ψ : R.C.upper ≃ₜ R.C.upper := upperCollarTwistHomeo R.U_bot F.symm
-  have hcompat : ∀ m : M_mid, Ψ (R.toUpperHalf.hi.botEmb m) =
-      R.toUpperHalf.hi.botEmb (F.symm.homeo 1 m) := fun m => by
+  let h_bot : M_mid ≃ₜ M_mid := F.symm.homeo 1
+  have hcompat : ∀ m : M_mid, Ψ (R.hi.botEmb m) = R.hi.botEmb (h_bot m) := fun m => by
     change upperCollarTwistHomeo R.U_bot F.symm (R.hi.botEmb m) = R.hi.botEmb (F.symm.homeo 1 m)
     rw [R.hi_bot_eq m, R.hi_bot_eq (F.symm.homeo 1 m)]
     exact upperCollarTwistHomeo_apply_zero R.U_bot F.symm m
-  R.replaceUpperHalf (pullbackUpperHalf_5d R.toUpperHalf Ψ (F.symm.homeo 1) hcompat) rfl
+  have hcompat_symm : ∀ m : M_mid, Ψ.symm (R.hi.botEmb m) = R.hi.botEmb (h_bot.symm m) := fun m => by
+    apply Ψ.injective; rw [Ψ.apply_symm_apply, hcompat, h_bot.apply_symm_apply]
+  let hi' : Upper3HandleCobordism5D R.C.upper M_mid M₁ κ :=
+    { collarHi := Ψ.symm '' R.hi.collarHi
+      isClosed_collarHi := Ψ.symm.isClosedMap _ R.hi.isClosed_collarHi
+      collarHiHomeo := (Homeomorph.image Ψ.symm R.hi.collarHi).symm.trans R.hi.collarHiHomeo
+      H3 := fun j => Ψ.symm '' R.hi.H3 j
+      isClosed_H3 := fun j => Ψ.symm.isClosedMap _ (R.hi.isClosed_H3 j)
+      disjoint_H3 := fun j₁ j₂ hne => Set.disjoint_image_of_injective Ψ.symm.injective (R.hi.disjoint_H3 hne)
+      locallyFinite_H3 := by
+        have h := R.hi.locallyFinite_H3.preimage_continuous Ψ.continuous
+        exact h.subset fun j => by rintro x ⟨y, hy, rfl⟩; simpa [Ψ.apply_symm_apply] using hy
+      h3Chart := fun j => (Homeomorph.image Ψ.symm (R.hi.H3 j)).symm.trans (R.hi.h3Chart j)
+      cover_hi := by
+        ext w; simp only [mem_union, mem_iUnion, mem_univ, iff_true]
+        have hcov : Ψ w ∈ R.hi.collarHi ∪ ⋃ j, R.hi.H3 j := by rw [R.hi.cover_hi]; trivial
+        rcases hcov with hcol | hH
+        · exact Or.inl ⟨Ψ w, hcol, Ψ.symm_apply_apply w⟩
+        · rcases mem_iUnion.mp hH with ⟨j, hj⟩
+          exact Or.inr ⟨j, Ψ w, hj, Ψ.symm_apply_apply w⟩
+      C := fun j => h_bot.symm '' R.hi.C j
+      isClosed_C := fun j => h_bot.symm.isClosedMap _ (R.hi.isClosed_C j)
+      disjoint_C := fun j₁ j₂ hne => Set.disjoint_image_of_injective h_bot.symm.injective (R.hi.disjoint_C hne)
+      locallyFinite_C := by
+        have h := R.hi.locallyFinite_C.preimage_continuous h_bot.continuous
+        exact h.subset fun j => by rintro m ⟨y, hy, rfl⟩; simpa [h_bot.apply_symm_apply] using hy
+      attach3 := fun j => (R.hi.attach3 j).trans (Homeomorph.image h_bot.symm (R.hi.C j))
+      botEmb := R.hi.botEmb
+      continuous_botEmb := R.hi.continuous_botEmb
+      botEmb_attach3 := fun j q => by
+        change R.hi.botEmb (h_bot.symm (R.hi.attach3 j q).1) = Ψ.symm ((R.hi.h3Chart j).symm ⟨q.1, q.2.1⟩).1
+        rw [← hcompat_symm, R.hi.botEmb_attach3] }
+  have hDom :
+      ((⋃ j, (fun q : ModelAttach3 => (hi'.attach3 j q).1) '' {q : ModelAttach3 | q.1 ∉ ModelBelt3})ᶜ : Set M_mid) =
+      h_bot.symm '' ((⋃ j, (fun q : ModelAttach3 => (R.hi.attach3 j q).1) ''
+        {q : ModelAttach3 | q.1 ∉ ModelBelt3})ᶜ : Set M_mid) := by
+    ext m; constructor
+    · intro hm
+      refine ⟨h_bot m, fun hmem => hm ?_, h_bot.symm_apply_apply m⟩
+      rcases mem_iUnion.mp hmem with ⟨j, q, hnotB, hEq⟩
+      refine mem_iUnion.mpr ⟨j, q, hnotB, ?_⟩
+      dsimp only at hEq
+      change h_bot.symm (R.hi.attach3 j q).1 = m
+      rw [hEq, h_bot.symm_apply_apply]
+    · rintro ⟨m₀, hm₀, rfl⟩ hmem
+      rcases mem_iUnion.mp hmem with ⟨j, q, hnotB, hEq⟩
+      refine hm₀ (mem_iUnion.mpr ⟨j, q, hnotB, ?_⟩)
+      exact h_bot.symm.injective hEq
+  let eDom := (Homeomorph.setCongr hDom).trans (Homeomorph.image h_bot.symm _).symm
+  exact
+    { C := R.C
+      U_bot := R.U_bot
+      lo := R.lo
+      hi := hi'
+      lo_top_eq := R.lo_top_eq
+      hi_bot_eq := R.hi_bot_eq
+      loFlow := R.loFlow
+      loFlow_collar := R.loFlow_collar
+      loFlow_corner := R.loFlow_corner
+      lo_inter_collar_H2 := R.lo_inter_collar_H2
+      lo_inter_top_collar := R.lo_inter_top_collar
+      lo_inter_top_H2 := R.lo_inter_top_H2
+      hiBelt3 := R.hiBelt3
+      continuous_hiBelt3 := R.continuous_hiBelt3
+      injective_hiBelt3 := R.injective_hiBelt3
+      disjoint_hiBelt3 := R.disjoint_hiBelt3
+      locallyFinite_hiBelt3 := R.locallyFinite_hiBelt3
+      hiBelt3_collar := fun j q => by
+        change Ψ.symm (R.hi.collarHiHomeo.symm (R.hiBelt3 j q, 0)).1 =
+          Ψ.symm ((R.hi.h3Chart j).symm ⟨q.1, q.2.1⟩).1
+        rw [R.hiBelt3_collar]
+      hiFlow := eDom.trans R.hiFlow
+      hiFlow_collar := fun m => by
+        change Ψ.symm (R.hi.collarHiHomeo.symm ((R.hiFlow (eDom m)).1, 0)).1 = R.hi.botEmb m.1
+        rw [R.hiFlow_collar, hcompat_symm]
+        congr 1; exact h_bot.symm_apply_apply m.1
+      hiFlow_corner := fun j q hB hm => by
+        have hm₀ : (R.hi.attach3 j q).1 ∈
+            (⋃ k, (fun r : ModelAttach3 => (R.hi.attach3 k r).1) '' {r : ModelAttach3 | r.1 ∉ ModelBelt3})ᶜ := by
+          have h1 : h_bot.symm (R.hi.attach3 j q).1 ∈ _ := hDom ▸ hm
+          rcases h1 with ⟨y, hy, hyEq⟩
+          exact (h_bot.symm.injective hyEq) ▸ hy
+        have he : eDom ⟨(hi'.attach3 j q).1, hm⟩ = ⟨(R.hi.attach3 j q).1, hm₀⟩ := by
+          apply Subtype.ext; exact h_bot.apply_symm_apply _
+        change (R.hiFlow (eDom ⟨(hi'.attach3 j q).1, hm⟩)).1 = R.hiBelt3 j ⟨q.1, hB⟩
+        rw [he]; exact R.hiFlow_corner j q hB hm₀
+      hi_inter_collar_H3 := fun j m₁ s q hEq => R.hi_inter_collar_H3 j m₁ s q (Ψ.symm.injective hEq)
+      hi_inter_bot_collar := fun m m₁ s hEq => by
+        have hEq' : R.hi.botEmb (h_bot m) = (R.hi.collarHiHomeo.symm (m₁, s)).1 := by
+          rw [← hcompat]; exact Ψ.symm.injective (by rw [Ψ.symm_apply_apply]; exact hEq)
+        obtain ⟨hs, hm₀, hm₁⟩ := R.hi_inter_bot_collar (h_bot m) m₁ s hEq'
+        have hm : m ∈ (⋃ k, (fun r : ModelAttach3 => (hi'.attach3 k r).1) '' {r : ModelAttach3 | r.1 ∉ ModelBelt3})ᶜ := by
+          rw [hDom]; exact ⟨h_bot m, hm₀, h_bot.symm_apply_apply m⟩
+        refine ⟨hs, hm, ?_⟩
+        change m₁ = (R.hiFlow (eDom ⟨m, hm⟩)).1
+        have he : eDom ⟨m, hm⟩ = ⟨h_bot m, hm₀⟩ := Subtype.ext rfl
+        rw [he]; exact hm₁
+      hi_inter_bot_H3 := fun j m q hEq => by
+        have hEq' : R.hi.botEmb (h_bot m) = ((R.hi.h3Chart j).symm q).1 := by
+          rw [← hcompat]; exact Ψ.symm.injective (by rw [Ψ.symm_apply_apply]; exact hEq)
+        obtain ⟨hA, hm⟩ := R.hi_inter_bot_H3 j (h_bot m) q hEq'
+        refine ⟨hA, ?_⟩
+        change m = h_bot.symm (R.hi.attach3 j ⟨q.1, hA⟩).1
+        rw [← hm, h_bot.symm_apply_apply]
+      loTube := R.loTube
+      continuous_loTube := R.continuous_loTube
+      injective_loTube := R.injective_loTube
+      disjoint_loTube := R.disjoint_loTube
+      locallyFinite_loTube := R.locallyFinite_loTube
+      lo_r₀ := R.lo_r₀
+      lo_r₀_pos := R.lo_r₀_pos
+      loBelt_eq_loTube := R.loBelt_eq_loTube
+      hiTube := fun j p => h_bot.symm (R.hiTube j p)
+      continuous_hiTube := fun j => h_bot.symm.continuous.comp (R.continuous_hiTube j)
+      injective_hiTube := fun j => h_bot.symm.injective.comp (R.injective_hiTube j)
+      disjoint_hiTube := fun j₁ j₂ hne =>
+        (Set.disjoint_image_of_injective h_bot.symm.injective (R.disjoint_hiTube hne)).mono
+          (by rintro _ ⟨p, rfl⟩; exact ⟨_, ⟨p, rfl⟩, rfl⟩)
+          (by rintro _ ⟨p, rfl⟩; exact ⟨_, ⟨p, rfl⟩, rfl⟩)
+      locallyFinite_hiTube := by
+        have h := R.locallyFinite_hiTube.preimage_continuous h_bot.continuous
+        exact h.subset fun j => by rintro _ ⟨p, rfl⟩; simp [h_bot.apply_symm_apply]
+      hi_r₀ := R.hi_r₀
+      hi_r₀_pos := R.hi_r₀_pos
+      hiAtt_eq_hiTube := fun j q => by
+        change h_bot.symm (R.hi.attach3 j q).1 = h_bot.symm (R.hiTube j _)
+        rw [R.hiAtt_eq_hiTube] }
 
 lemma Regular23HandleCobordism5D.isotopyUpperHalf_lo
     {W M₀ M_mid M₁ ι κ : Type*}
@@ -1232,8 +1364,9 @@ lemma AnnularCInfFramedSphere.compDiffeo_bijective_fderiv_all
     have h0 : c₁ p₁ ∈ c₁.target ∩ (e ∘ c₁.symm) ⁻¹' c₂.source :=
       ⟨c₁.map_source hc₁_mem, by change e (c₁.symm (c₁ p₁)) ∈ c₂.source; rw [c₁.left_inv hc₁_mem]; exact hc₂_mem⟩
     filter_upwards [hopen.mem_nhds h0] with u hu
+    have hu2 : e (c₁.symm u) ∈ c₂.source := hu.2
     change c₁ (e.symm (c₂.symm (c₂ (e (c₁.symm u))))) = u
-    rw [c₂.left_inv hu.2, e.symm_apply_apply, c₁.right_inv hu.1]
+    rw [c₂.left_inv hu2, e.symm_apply_apply, c₁.right_inv hu.1]
   have hτ_bij : Function.Bijective (fderiv ℝ τ (c₁ p₁)) := by
     have hcomp := fderiv_comp (c₁ p₁)
       (by rw [hτ_pt]; exact hτinv_cd.differentiableAt (by simp))
@@ -1338,7 +1471,7 @@ theorem bkkpr20_perspective_shift_disjointness_4d
     {U_S U_T S T W_T W_S : Set M}
     (hFS_fix : ∀ t x, x ∉ U_S → F_S.homeo t x = x)
     (hFT_fix : ∀ t x, x ∉ U_T → F_T.homeo t x = x)
-    (hU_disj : Disjoint U_S U_T)
+    (_hU_disj : Disjoint U_S U_T)
     (hWT_disj_T : Disjoint W_T T)
     (hWS_disj_S : Disjoint W_S S)
     (hUS_disj_WS : Disjoint U_S W_S)

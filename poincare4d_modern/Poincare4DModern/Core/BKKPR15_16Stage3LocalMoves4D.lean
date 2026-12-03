@@ -42,10 +42,10 @@ section LocalPatchAndLifting
 /-- Rescaled smooth radial clamp `Euc 2 → Euc 2`: equals `id` on `closedBall 0 R` and
 maps all of `Euc 2` strictly inside `Metric.ball 0 (2 * R)`. -/
 def smoothClamp2DR (R : ℝ) (v : Euc 2) : Euc 2 :=
-  R • smoothClamp2D (R⁻¹ • v)
+  R • smoothClamp2DUnit (R⁻¹ • v)
 
 lemma smoothClamp2DR_contDiff (R : ℝ) : ContDiff ℝ ∞ (smoothClamp2DR R) :=
-  (smoothClamp2D_contDiff.comp (contDiff_id.const_smul R⁻¹)).const_smul R
+  (smoothClamp2DUnit_contDiff.comp (contDiff_id.const_smul R⁻¹)).const_smul R
 
 lemma smoothClamp2DR_eq_self {R : ℝ} (hR : 0 < R) {v : Euc 2} (hv : ‖v‖ ≤ R) :
     smoothClamp2DR R v = v := by
@@ -53,13 +53,13 @@ lemma smoothClamp2DR_eq_self {R : ℝ} (hR : 0 < R) {v : Euc 2} (hv : ‖v‖ �
   have h1 : ‖R⁻¹ • v‖ ≤ 1 := by
     rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hR, inv_mul_le_iff₀ hR, mul_one]
     exact hv
-  rw [smoothClamp2D_eq_self h1, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
+  rw [smoothClamp2DUnit_eq_self h1, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
 
 lemma smoothClamp2DR_norm_lt {R : ℝ} (hR : 0 < R) (v : Euc 2) :
     ‖smoothClamp2DR R v‖ < 2 * R := by
   unfold smoothClamp2DR
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR]
-  have hlt := smoothClamp2D_norm_lt_two (R⁻¹ • v)
+  have hlt := smoothClamp2DUnit_norm_lt_two (R⁻¹ • v)
   nlinarith only [hR, hlt]
 
 lemma euc4ToEuc2Prod_contDiff : ContDiff ℝ ∞ euc4ToEuc2Prod := by

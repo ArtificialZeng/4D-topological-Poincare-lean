@@ -1386,13 +1386,20 @@ theorem exists_boundedSpread_height_reparam_5d
       rw [hψp, hloc'_src]
       exact ⟨h0_src, h0_Vy⟩
     have hχp : χ p = 0 := by change loc' (ψ p) = 0; rw [hψp, hloc'_to 0, hloc_eq 0]; exact hα0
-    have hχ_sm : ContMDiffOn (𝓘(ℝ, Euc 5)) (𝓘(ℝ, Euc 5)) 1 χ χ.source :=
-      hloc'_fwd.comp (hψ_sm.mono fun x hx => hx.1) (fun x hx => hx.2)
-    have hχs_sm : ContMDiffOn (𝓘(ℝ, Euc 5)) (𝓘(ℝ, Euc 5)) 1 χ.symm χ.target :=
-      hψs_sm.comp (hloc'_bwd.mono fun z hz => hz.1) (fun z hz => hz.2)
+    have hχ_sm : ContMDiffOn (𝓘(ℝ, Euc 5)) (𝓘(ℝ, Euc 5)) 1 χ χ.source := by
+      dsimp only [χ]
+      rw [OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_source]
+      exact hloc'_fwd.comp (hψ_sm.mono Set.inter_subset_left) (fun x hx => hx.2)
+    have hχs_sm : ContMDiffOn (𝓘(ℝ, Euc 5)) (𝓘(ℝ, Euc 5)) 1 χ.symm χ.target := by
+      dsimp only [χ]
+      rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.coe_trans,
+        OpenPartialHomeomorph.trans_target]
+      exact hψs_sm.comp (hloc'_bwd.mono Set.inter_subset_left) (fun z hz => hz.2)
     have hχ_quad : ∀ z ∈ χ.target, g' (χ.symm z) = g' p + morseQuad k_g 5 z := by
       intro z hz
-      have hz_loc' : z ∈ loc'.target := hz.1
+      have hz' : z ∈ loc'.target ∧ loc'.symm z ∈ ψ.target := by
+        simpa only [χ, OpenPartialHomeomorph.trans_target, Set.mem_inter_iff, Set.mem_preimage] using hz
+      have hz_loc' : z ∈ loc'.target := hz'.1
       rw [hloc'_tgt] at hz_loc'
       let y : Euc5 := loc.symm z
       have hy_tgt : y ∈ ψ.target := hz_loc'.2.1.1.1.1
@@ -1406,8 +1413,12 @@ theorem exists_boundedSpread_height_reparam_5d
         rw [← hαy]
         dsimp only [α]
         rw [hmq_smul, Real.sq_sqrt hqy_pos.le]
-      change φ (g (ψ.symm (loc'.symm z))) = φ (g p) + morseQuad k_g 5 z
-      rw [hloc'_symm z]
+      have hsymm_eq : χ.symm z = ψ.symm y := by
+        dsimp only [χ]
+        rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.coe_trans,
+          Function.comp_apply, hloc'_symm z]
+      rw [hsymm_eq]
+      change φ (g (ψ.symm y)) = φ (g p) + morseQuad k_g 5 z
       rw [show g (ψ.symm y) = g p + morseQuad k_g 5 y from hψ_quad y hy_tgt, hmq_z]
       have hm := hq_mul (morseQuad k_g 5 y)
       linarith
@@ -1969,9 +1980,9 @@ theorem exists_boundedSpread_regular_band_collar_5d
       (∀ x ∈ U_col, |S.r_sm (π_M4 x).1.1 - S.r_sm x.1| ≤ S.R_spread) := by
   classical
   intro g hreg_c
-  letI : ChartedSpace Euc4 {w : CappedInterior U // g w = c_ref} :=
+  let : ChartedSpace Euc4 {w : CappedInterior U // g w = c_ref} :=
     regularLevelChartedSpace S.F_self_smooth_int hreg_c
-  letI : IsManifold (𝓘(ℝ, Euc4)) ∞ {w : CappedInterior U // g w = c_ref} :=
+  let : IsManifold (𝓘(ℝ, Euc4)) ∞ {w : CappedInterior U // g w = c_ref} :=
     (regular_level_is_smooth_4manifold S.F_self_smooth_int hreg_c).1
   have hval_sm : ContMDiff (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc5)) ∞
       (Subtype.val : {w : CappedInterior U // g w = c_ref} → CappedInterior U) :=
@@ -2480,31 +2491,14 @@ theorem exists_botLevel_controlled_path_5d
   -- Compact subset `K_bot ⊆ P` where `r_sm (cappedBottom U x) ≤ R_max`:
   let K_bot : Set P := {x : P | S.r_sm (cappedBottom U x) ≤ R_max}
   have hKbot_cpt : IsCompact K_bot := by
-    have hpre : cappedBottom U '' K_bot = S.r_sm ⁻¹' Set.Iic R_max ∩ Set.range (cappedBottom U) := by
-      ext z; constructor
-      · rintro ⟨x, hx, rfl⟩; exact ⟨hx, x, rfl⟩
-      · rintro ⟨hz, x, rfl⟩; exact ⟨x, hz, rfl⟩
-    have hclosed_bot : IsClosed (Set.range (cappedBottom U)) := by
-      have hEq : Set.range (cappedBottom U) = S.F_self ⁻¹' {-(1 / 2 : ℝ)} := by
-        ext z; constructor
-        · rintro ⟨x, rfl⟩; exact S.F_self_bot x
-        · intro hz
-          by_contra hnot
-          rcases z with ⟨⟨x, t⟩, hw⟩
-          by_cases ht0 : (t : ℝ) = 0
-          · exact hnot ⟨x, Subtype.ext (Prod.ext rfl (Subtype.ext ht0))⟩
-          · by_cases ht1 : (t : ℝ) = 1
-            · have hxU : x ∈ U := hw.resolve_left (fun h => by have : (t : ℝ) < 1 := h; linarith)
-              have hEq' : (⟨(x, t), hw⟩ : CappedCylinder U) = cappedTop U ⟨x, hxU⟩ :=
-                Subtype.ext (Prod.ext rfl (Subtype.ext ht1))
-              rw [hEq', S.F_self_top] at hz; norm_num at hz
-            · have hint : (⟨(x, t), hw⟩ : CappedCylinder U) ∈ CappedInterior U :=
-                ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0), lt_of_le_of_ne t.2.2 ht1⟩
-              linarith [(S.F_self_int_bounds ⟨_, hint⟩).1]
-      rw [hEq]; exact isClosed_singleton.preimage S.F_self_continuous
-    have himg_cpt : IsCompact (cappedBottom U '' K_bot) := by
-      rw [hpre]; exact (S.sublevel_compact R_max).inter_right hclosed_bot
-    exact (isClosedEmbedding_cappedBottom U).isInducing.isCompact_iff.mp himg_cpt
+    have hKbot_eq : K_bot = (fun z : CappedCylinder U => z.1.1) ''
+        (S.r_sm ⁻¹' Set.Iic R_max ∩ Set.range (cappedBottom U)) := by
+      ext x; constructor
+      · intro hx; exact ⟨cappedBottom U x, ⟨hx, x, rfl⟩, rfl⟩
+      · rintro ⟨_, ⟨hz, y, rfl⟩, rfl⟩; exact hz
+    rw [hKbot_eq]
+    exact ((S.sublevel_compact R_max).inter_right (isClosed_range_cappedBottom U)).image
+      (continuous_fst.comp continuous_subtype_val)
   -- Find uniform `t₀ ∈ (0, 1/8)` so `K_bot × [0, t₀] ⊆ C_col.V₀`!
   let mkBotPt : P × ℝ → CappedCylinder U := fun p =>
     ⟨(p.1, ⟨max 0 (min p.2 (1 / 2)), le_max_left _ _,
@@ -2541,7 +2535,7 @@ theorem exists_botLevel_controlled_path_5d
     have hne : S_fin.Nonempty := ⟨q, hqS⟩
     have ht_le : t ≤ δ_x q.1 q.2 := by
       have h1 : t₀ ≤ δ_x q.1 q.2 := by
-        dsimp only [t₀]; rw [dif_pos hne]
+        dsimp only [t₀]; rw [dite_eq_left hne]
         exact (min_le_right _ _).trans (Finset.inf'_le (fun u : K_bot => δ_x u.1 u.2) hqS)
       exact ht.2.trans h1
     exact hWx_V₀ q.1 q.2 x hxq t ⟨ht.1, ht_le⟩
@@ -2552,14 +2546,15 @@ theorem exists_botLevel_controlled_path_5d
     by_contra hle; push Not at hle
     rcases z with ⟨⟨x, t⟩, hw⟩
     by_cases ht0 : (t : ℝ) = 0
-    · exact hz.2 (C_col.hM₀_V₀ ⟨x, Subtype.ext (Prod.ext rfl (Subtype.ext ht0))⟩)
+    · exact hz.2 (C_col.hM₀_V₀ ⟨x, Subtype.ext (Prod.ext rfl (Subtype.ext ht0.symm))⟩)
     · by_cases ht1 : (t : ℝ) = 1
       · have hxU : x ∈ U := hw.resolve_left (fun h => by have : (t : ℝ) < 1 := h; linarith)
         have hEq' : (⟨(x, t), hw⟩ : CappedCylinder U) = cappedTop U ⟨x, hxU⟩ :=
           Subtype.ext (Prod.ext rfl (Subtype.ext ht1))
         rw [hEq', S.F_self_top] at hle; norm_num at hle
-      · linarith [(S.F_self_int_bounds ⟨_, ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0),
-          lt_of_le_of_ne t.2.2 ht1⟩⟩).1]
+      · have hint : (⟨(x, t), hw⟩ : CappedCylinder U) ∈ CappedInterior U :=
+          ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0), lt_of_le_of_ne t.2.2 ht1⟩
+        linarith [(S.F_self_int_bounds ⟨⟨(x, t), hw⟩, hint⟩).1]
   have hε0_ex : ∃ ε₀ : ℝ, -(1 / 2 : ℝ) < ε₀ ∧ ε₀ < 1 / 2 ∧ ε₀ < -(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀ ∧
       ∀ z ∈ K_out, ε₀ < S.F_self z := by
     by_cases hne : K_out.Nonempty
@@ -2567,12 +2562,12 @@ theorem exists_botLevel_controlled_path_5d
       let m_hi : ℝ := min (1 / 2) (min (-(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀) (S.F_self z₀))
       have hm_gt : -(1 / 2 : ℝ) < m_hi :=
         lt_min (by norm_num) (lt_min (by linarith) (hKout_gt z₀ hz₀))
-      refine ⟨(-(1 / 2 : ℝ) + m_hi) / 2, by linarith,
-        by linarith [min_le_left (1 / 2 : ℝ) (min (-(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀) (S.F_self z₀))],
-        by linarith [(min_le_right _ _).trans (min_le_left (-(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀) (S.F_self z₀))],
-        fun z hz => by
-          have h1 : m_hi ≤ S.F_self z₀ := (min_le_right _ _).trans (min_le_right _ _)
-          linarith [hz₀_min hz]⟩
+      have hm_le_half : m_hi ≤ 1 / 2 := min_le_left _ _
+      have hm_le_t0 : m_hi ≤ -(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀ := (min_le_right _ _).trans (min_le_left _ _)
+      have hm_le_z0 : m_hi ≤ S.F_self z₀ := (min_le_right _ _).trans (min_le_right _ _)
+      refine ⟨(-(1 / 2 : ℝ) + m_hi) / 2, by linarith, by linarith, by linarith, fun z hz => ?_⟩
+      have hle_z : S.F_self z₀ ≤ S.F_self z := hz₀_min hz
+      linarith
     · rw [Set.not_nonempty_iff_eq_empty] at hne
       let m_hi : ℝ := min (1 / 2 : ℝ) (-(1 / 2 : ℝ) + (9 / 2 : ℝ) * t₀)
       have hm_gt : -(1 / 2 : ℝ) < m_hi := lt_min (by norm_num) (by linarith)
@@ -2587,6 +2582,11 @@ theorem exists_botLevel_controlled_path_5d
   have ha_ε : a_open < ε₀ := by dsimp [a_open]; linarith
   have hhalf_in : (1 / 2 : ℝ) ∈ Set.Ioo a_open (5 / 8) := ⟨by linarith, by norm_num⟩
   have hε_in : ε₀ ∈ Set.Ioo a_open (5 / 8) := ⟨ha_ε, by linarith⟩
+  have hreg_half : ∀ w : CappedInterior U, (S.F_self ∘ Subtype.val) w = 1 / 2 →
+      ¬ IsCriticalPt 5 (S.F_self ∘ Subtype.val) w :=
+    fun w hw => hreg_bot w (by change S.F_self w.1 ∈ _; rw [show S.F_self w.1 = 1 / 2 from hw]; norm_num)
+  let : ChartedSpace Euc4 {w : CappedInterior U // (S.F_self ∘ Subtype.val) w = 1 / 2} :=
+    regularLevelChartedSpace S.F_self_smooth_int hreg_half
   obtain ⟨Ψ, π_M4, _, hΨ_sm, hπ_sm, _, hΨ_inv, hΨ_cref, hUcol_inv, _, _, hΨ_spread, _⟩ :=
     exists_boundedSpread_regular_band_collar_5d S ha_lo (by linarith : a_open < 1 / 2) (by norm_num : (1 / 2 : ℝ) < 5 / 8)
       (by norm_num) (fun w hw => hreg_bot w ⟨ha_lo.trans hw.1, hw.2.trans (by norm_num)⟩)
@@ -2605,11 +2605,15 @@ theorem exists_botLevel_controlled_path_5d
   have hw₁_r : |S.r_sm w₁.1 - S.r_sm a₁.1.1| ≤ S.R_spread := hΨ_spread y₁ ε₀ hε_in
   have hw₀_V₀ : w₀.1 ∈ C_col.V₀ := by
     by_contra hnot
-    have hmem : w₀.1 ∈ K_out := ⟨by linarith [(abs_le.mp hw₀_r).2, S.R_spread_pos, H_end.hC_pos], hnot⟩
+    have hle : S.r_sm w₀.1 ≤ R_max := by
+      dsimp only [R_max]; linarith [(abs_le.mp hw₀_r).2, ha₀_bds.2, S.R_spread_pos, H_end.hC_pos]
+    have hmem : w₀.1 ∈ K_out := ⟨hle, hnot⟩
     linarith [hε0_out w₀.1 hmem]
   have hw₁_V₀ : w₁.1 ∈ C_col.V₀ := by
     by_contra hnot
-    have hmem : w₁.1 ∈ K_out := ⟨by linarith [(abs_le.mp hw₁_r).2, S.R_spread_pos, H_end.hC_pos], hnot⟩
+    have hle : S.r_sm w₁.1 ≤ R_max := by
+      dsimp only [R_max]; linarith [(abs_le.mp hw₁_r).2, ha₁_bds.2, S.R_spread_pos, H_end.hC_pos]
+    have hmem : w₁.1 ∈ K_out := ⟨hle, hnot⟩
     linarith [hε0_out w₁.1 hmem]
   -- Extract basepoints `x₀, x₁ ∈ P` and vertical descent paths inside `C_col.V₀` (constant `r_sm`!):
   let x₀ : P := w₀.1.1.1
@@ -2666,15 +2670,15 @@ theorem exists_botLevel_controlled_path_5d
   have hflow_r : ∀ (y : {w : CappedInterior U // (S.F_self ∘ Subtype.val) w = 1 / 2}) (s : unitInterval),
       |S.r_sm (flowPath y s) - S.r_sm y.1.1| ≤ S.R_spread := fun y s =>
     hΨ_spread y (ε₀ + (s : ℝ) * (1 / 2 - ε₀)) ⟨by nlinarith [s.2.1, hε0_half], by nlinarith [s.2.2, hε0_half]⟩
-  have hpath_trans : ∀ {X : Type*} [TopologicalSpace X] {P_pred : X → Prop} {u v w : X}
-      (p₁ : Path u v) (p₂ : Path v w),
-      (∀ s, P_pred (p₁ s)) → (∀ s, P_pred (p₂ s)) → ∀ s, P_pred ((p₁.trans p₂) s) := by
-    intro X _ P_pred u v w p₁ p₂ h₁ h₂ s
+  let P_bot : CappedCylinder U → Prop := fun z => A - S.R_spread ≤ S.r_sm z ∧ S.r_sm z ≤ B + S.R_spread
+  have hpath_trans : ∀ {u v w : CappedCylinder U} (p₁ : Path u v) (p₂ : Path v w),
+      (∀ s, P_bot (p₁ s)) → (∀ s, P_bot (p₂ s)) → ∀ s, P_bot ((p₁.trans p₂) s) := by
+    intro u v w p₁ p₂ h₁ h₂ s
     rw [Path.trans_apply]; split_ifs
     · exact h₁ _
     · exact h₂ _
-  have hpath_symm : ∀ {X : Type*} [TopologicalSpace X] {P_pred : X → Prop} {u v : X}
-      (p : Path u v), (∀ s, P_pred (p s)) → ∀ s, P_pred (p.symm s) := fun p hp s => by
+  have hpath_symm : ∀ {u v : CappedCylinder U} (p : Path u v),
+      (∀ s, P_bot (p s)) → ∀ s, P_bot (p.symm s) := fun p hp s => by
     rw [Path.symm_apply]; exact hp _
   let γ_bot : Path (cappedBottom U x₀) (cappedBottom U x₁) :=
     ((vertPath w₀ hx₀_K hw₀_t_lt).trans (flowPath y₀)).trans
@@ -2741,7 +2745,8 @@ theorem exists_botLevel_controlled_path_5d
     obtain ⟨U_f, hU_le, hU_not⟩ := hnc
     have hmem_Icc : Set.Icc (0 : ℝ) t₀ ∈ Filter.map t_of U_f :=
       Filter.mem_map.mpr (Filter.univ_mem' fun s => ht_Icc s)
-    obtain ⟨t_lim, htlim_Icc, htlim_le⟩ := isCompact_Icc.ultrafilter_le_nhds (U_f.map t_of) hmem_Icc
+    obtain ⟨t_lim, htlim_Icc, htlim_le⟩ :=
+      isCompact_Icc.ultrafilter_le_nhds (U_f.map t_of) (Filter.le_principal_iff.mpr hmem_Icc)
     have hpair_tend : Filter.Tendsto (fun s => (α_P s, t_of s)) U_f (𝓝 (α_P s₀, t_lim)) := by
       rw [nhds_prod_eq]
       exact Filter.Tendsto.prodMk
@@ -2807,7 +2812,9 @@ theorem exists_botLevel_controlled_path_5d
   have hrl : S.r_sm (liftPt s).1 = S.r_sm (cappedBottom U (α_P s)) := C_col.hr_bot_indep _ hV
   have hsp : |S.r_sm (π_M4 (liftPt s)).1.1 - S.r_sm (liftPt s).1| ≤ S.R_spread := by
     have h1 := hΨ_spread (π_M4 (liftPt s)) (S.F_self (liftPt s).1) (hlift_Ucol s)
-    rw [(hUcol_inv (liftPt s) (hlift_Ucol s)).2, abs_sub_comm] at h1
+    have hinv : Ψ (π_M4 (liftPt s), S.F_self (liftPt s).1) = liftPt s :=
+      (hUcol_inv (liftPt s) (hlift_Ucol s)).2
+    rw [hinv, abs_sub_comm] at h1
     exact h1
   have hb := hαP_bds s
   have hsp' := abs_le.mp hsp
@@ -2817,5 +2824,15 @@ theorem exists_botLevel_controlled_path_5d
   exact ⟨by linarith, by linarith⟩
 
 end BoundedSpreadRegularCollarsAndPiecewiseWalls5D
+
+#print axioms wallTrapped_posCollinear_spread_le_four
+#print axioms spread_of_gap_isolated_blocks
+#print axioms spread_of_height_band_edit
+#print axioms spread_of_height_band_gap_blocks
+#print axioms exists_boundedSpread_height_reparam_5d
+#print axioms CoarseWallBand5D.spread_on_band
+#print axioms spread_of_piecewise_coarse_walls_5d
+#print axioms exists_boundedSpread_regular_band_collar_5d
+#print axioms exists_botLevel_controlled_path_5d
 
 end Poincare4DModern.Outer

@@ -2715,11 +2715,13 @@ private def twistedEmbedding {b : FramedDiskBoundary M K} (W : FlatFramedDiskEmb
   agrees_boundary _ := rfl
   disjoint_obstacle := W.disjoint_obstacle.mono_left (by rintro _ ⟨p, rfl⟩; exact ⟨_, rfl⟩)
 
+omit [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
 private lemma twistedEmbedding_range {b : FramedDiskBoundary M K} (W : FlatFramedDiskEmbedding b) :
     Set.range (twistedEmbedding W).map ⊆ Set.range W.map := by
   rintro _ ⟨p, rfl⟩
   exact ⟨twistHandle p, rfl⟩
 
+omit [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
 private lemma twistedEmbedding_eval {b : FramedDiskBoundary M K} (W : FlatFramedDiskEmbedding b)
     {x : Euc 4} (hx : x ∈ Metric.ball (0 : Euc 4) 4) :
     Outer.flatChartOfEmbedding (twistedEmbedding W) x =
@@ -2729,6 +2731,7 @@ private lemma twistedEmbedding_eval {b : FramedDiskBoundary M K} (W : FlatFramed
   rw [handleCoordinateEmbedding_radial x hx]
 
 set_option maxHeartbeats 600000 in
+omit [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
 private lemma glue_outer_range
     {A : Set M} {b : FramedDiskBoundary M A} {d : FramedDiskBoundary M K}
     (W : FlatFramedDiskEmbedding b) (C : OuterWhitneyCollar4D b d)
@@ -3033,7 +3036,7 @@ private lemma push_cutoff (T : S.Stage3FramingPushoutTubes)
       0 < a ∧ a ≤ 1 ∧ IsCompact (tsupport χ) ∧ tsupport χ ⊆ (T.tube i).base ∧
       (∀ u, χ u ∈ Icc (0 : ℝ) 1) ∧
       ∀ p : StandardHandle, (S.F' i).framing p ∈ A → χ p.1.1 = 1 ∧ a ≤ ‖p.2.1‖ := by
-  letI := compactSpace_handle
+  let _ := compactSpace_handle
   let Q := (S.F' i).framing ⁻¹' A
   have hQ : IsCompact Q := (hA.preimage (S.F' i).framing.continuous).isCompact
   let f : StandardHandle → Euc 2 := fun p => p.1.1
@@ -3069,7 +3072,7 @@ theorem exists_framing_pushout_homeomorph (T : S.Stage3FramingPushoutTubes)
       (∀ x, ψ x = x ∨ ∃ A : Set M, x ∈ A ∧ ψ x ∈ A ∧ HasControlDiameter r δ_3 A) ∧
       ∀ k i, Disjoint (Set.range (ψ ∘ (W k).map)) (Set.range (S.F' i).framing) := by
   classical
-  letI := compactSpace_handle
+  let _ := compactSpace_handle
   let A := ⋃ k, Set.range (W k).map
   have hA : IsClosed A := hlf.isClosed_iUnion fun k => (isCompact_range (W k).isEmbedding.continuous).isClosed
   choose a χ ha ha1 hc hχsub hχrange hcontact using
@@ -3112,8 +3115,8 @@ theorem exists_framing_pushout_homeomorph (T : S.Stage3FramingPushoutTubes)
         exact ⟨(⟨p.1.1, hp.1⟩, ⟨p.2.1, mem_closedBall_zero_iff.mpr hp.2⟩), rfl⟩
       · rintro ⟨p, rfl⟩
         exact ⟨sub p, ⟨p.1.2, mem_closedBall_zero_iff.mp p.2.2⟩, rfl⟩
-    letI : CompactSpace (tsupport (χ i)) := isCompact_iff_compactSpace.mp (hc i)
-    letI : CompactSpace (closedBall (0 : Euc 2) (R i)) := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+    let _ : CompactSpace (tsupport (χ i)) := isCompact_iff_compactSpace.mp (hc i)
+    let _ : CompactSpace (closedBall (0 : Euc 2) (R i)) := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
     rw [heq]
     exact (isCompact_range ((T.tube i).isOpenEmbedding.continuous.comp hs)).isClosed
   have hCl : IsClosed (⋃ i, C i) := ((S.tubes_locallyFinite T).subset hCU).isClosed_iUnion hCclosed
@@ -3142,6 +3145,7 @@ theorem exists_framing_pushout_homeomorph (T : S.Stage3FramingPushoutTubes)
     rw [disjointTubeMap_on T.pairwise_disjoint E i (e i p)]
     change (e i (f i ((e i).symm (e i p)))).1 = _
     rw [(e i).symm_apply_apply]
+    rfl
   have hψoff (x : M) (h : ¬ ∃ i, x ∈ U i) : ψ x = x :=
     disjointTubeMap_off E h
   have hfix : Set.EqOn ψ id S.pushoutFixedSet := by
@@ -3180,8 +3184,12 @@ theorem exists_framing_pushout_homeomorph (T : S.Stage3FramingPushoutTubes)
     have hz : (T.tube i).map z = (W k).map p := by
       apply ψ.injective
       exact (hψ i z).trans ((congrArg (T.tube i).map hzf).trans (hw.trans hq))
+    have hsec : (f i z).2 = w := congrArg Prod.snd hzf
+    have hvec : radialPush (R i) (a i) (b i z.1) z.2.1 = q.2.1 := by
+      change (f i z).2.1 = w.1
+      exact congrArg Subtype.val hsec
     have hnorm : ‖radialPush (R i) (a i) (b i z.1) z.2.1‖ = ‖q.2.1‖ :=
-      congrArg (fun t : (T.tube i).base × ball (0 : Euc 2) (T.tube i).radius => ‖t.2.1‖) hzf
+      congrArg (fun v : Euc 2 => ‖v‖) hvec
     have haR := (ha1 i).trans_lt (hR1 i)
     have hscale : 1 ≤ radialPushScale (R i) (a i) (b i z.1) ‖z.2.1‖ := by
       unfold radialPushScale
@@ -3196,8 +3204,8 @@ theorem exists_framing_pushout_homeomorph (T : S.Stage3FramingPushoutTubes)
     let v : ClosedD2 := ⟨z.2.1, mem_closedBall_zero_iff.mpr hz1⟩
     let t : StandardHandle := (⟨z.1.1, ball_subset_closedBall ((T.tube i).base_subset z.1.2)⟩, v)
     have ht : (S.F' i).framing t ∈ A := by
-      rw [← (T.tube i).extends_framing z.1 v]
-      exact hz ▸ hpA
+      have heq : (T.tube i).map z = (S.F' i).framing t := (T.tube i).extends_framing z.1 v
+      exact (hz.symm.trans heq) ▸ hpA
     obtain ⟨hχ1, hav⟩ := hcontact i t ht
     have hd : b i z.1 = d i := by
       change a i + χ i t.1.1 * (d i - a i) = d i
@@ -3353,15 +3361,15 @@ theorem closedHalfTube_shell_intersects_obstacle
       f.continuous
   have hopen : IsOpen (f ⁻¹' C) := heq ▸ T.isOpenEmbedding.isOpen_range.preimage f.continuous
   have hne : (f ⁻¹' C).Nonempty := ⟨(S.whitneyPair k).firstPoint true, S.whitneyPair_in_collar k true⟩
-  letI : PreconnectedSpace ClosedD2 :=
-    (convex_closedBall (0 : Euc 2) 1).isPreconnected.preconnectedSpace
+  let _ : PreconnectedSpace ClosedD2 :=
+    Subtype.preconnectedSpace (convex_closedBall (0 : Euc 2) 1).isPreconnected
   have hall : f ⁻¹' C = Set.univ := IsClopen.eq_univ ⟨hclosed, hopen⟩ hne
   have hb : f (boundaryS1ToD2 basePointS1) ∈ C := by
     change boundaryS1ToD2 basePointS1 ∈ f ⁻¹' C
     rw [hall]
     exact Set.mem_univ _
   have hbound : f (boundaryS1ToD2 basePointS1) ∈ Set.range (P.boundary i).map :=
-    ⟨_, (S.F' i).core_agrees_boundary basePointS1⟩
+    ⟨_, ((S.F' i).core_agrees_boundary basePointS1).symm⟩
   exact Set.disjoint_left.mp (S.outerCollar_avoid_bdy k i) (Set.image_subset_range _ _ hb) hbound
 
 /-- Two-scale filling after relative piping and excision of the closed outer collars. -/

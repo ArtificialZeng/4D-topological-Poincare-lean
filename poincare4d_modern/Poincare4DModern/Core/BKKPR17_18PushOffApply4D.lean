@@ -256,7 +256,7 @@ theorem exists_cap_transverse_avoiding_fin
   classical
   let sP : Finset M := hP_fin.toFinset
   let mP : ℕ := sP.card
-  let eP : Fin mP ≃ sP := (Fintype.equivFin sP).symm
+  let eP : Fin mP ≃ sP := (Fintype.equivFinOfCardEq (Fintype.card_coe sP)).symm
   let L : ℕ := n + mP
   let E : Fin L → Euc2 → M := fun l u =>
     if h : l.1 < n then (C ⟨l.1, h⟩).disc.extMap (euc2ProdToEuc4 (u, 0))

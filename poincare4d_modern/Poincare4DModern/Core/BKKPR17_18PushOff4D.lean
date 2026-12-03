@@ -76,7 +76,8 @@ theorem SmoothCap4D.replaceOnDisjointBalls
   have hUext_open : IsOpen U_ext := isOpen_lt (continuous_norm.comp euc4SndCLM.continuous) continuous_const
   have hUext_sub : handleToEuc4 '' Set.univ ⊆ U_ext := by
     rintro _ ⟨p, -, rfl⟩
-    change ‖(p.2 : Euc2)‖ < 1 + δ
+    change ‖(euc4ToEuc2Prod (handleToEuc4 p)).2‖ < 1 + δ
+    rw [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4]
     have := mem_closedBall_zero_iff.mp p.2.2; linarith only [this, hδ0]
   have huniq_ball : ∀ (u : Euc2) (i j : Fin m), ‖u - c i‖ < r i → ‖u - c j‖ < r j → i = j := fun u i j hi hj => by
     by_contra hne
@@ -145,7 +146,7 @@ theorem SmoothCap4D.replaceOnDisjointBalls
         rw [hval]
         exact (hev.fun_comp (chartAt Euc4 (Φ i (D.disc.extMap z)))).fderiv_eq
       rw [hfd_eq]
-      exact (D.mapDiffeo (Φ i)).bij_fderiv p
+      exact (Φ i).bijective_fderiv_comp D.disc.contMDiff_extMap.contMDiffAt (D.bij_fderiv p)
     · push Not at hex
       have hopen : IsOpen (U_ext ∩ {w : Euc4 | ∀ i : Fin m, r i / 2 < ‖(euc4ToEuc2Prod w).1 - c i‖}) := by
         refine hUext_open.inter ?_
@@ -191,13 +192,12 @@ theorem SmoothCap4D.replaceOnDisjointBalls
     rw [hFext_eq p.1, hFloc_out (handleToEuc4 p.1) fun i => ?_, D.disc.extMap_eq, D.disc.agrees_boundary p]
     have h1 : ‖(p.1.1 : Euc2)‖ = 1 := mem_sphere_zero_iff_norm.mp p.2
     have htri : ‖(p.1.1 : Euc2)‖ ≤ ‖(p.1.1 : Euc2) - c i‖ + ‖c i‖ := by
-      have : (p.1.1 : Euc2) = ((p.1.1 : Euc2) - c i) + c i := by abel
-      conv_lhs => rw [this]; exact norm_add_le _ _
-    change r i ≤ ‖(p.1.1 : Euc2) - c i‖
+      simpa [sub_add_cancel] using norm_add_le ((p.1.1 : Euc2) - c i) (c i)
+    rw [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4]
     linarith only [h1, htri, hc_in i]
   have hdisjK : Disjoint (Set.range (fun p : StandardHandle => F_ext (handleToEuc4 p))) K := by
     rw [Set.disjoint_left]; rintro _ ⟨p, rfl⟩ hyK
-    rw [hFext_eq p] at hyK
+    dsimp only at hyK; rw [hFext_eq p] at hyK
     by_cases hex : ∃ i : Fin m, ‖(p.1 : Euc2) - c i‖ < r i
     · rcases hex with ⟨i, hi⟩
       rw [hFloc_in i (handleToEuc4 p) (by simpa [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using hi),
@@ -210,7 +210,7 @@ theorem SmoothCap4D.replaceOnDisjointBalls
   have hopen_bdy : Disjoint ((fun p : StandardHandle => F_ext (handleToEuc4 p)) ''
       {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) (Set.range b.map) := by
     rw [Set.disjoint_left]; rintro _ ⟨p, hp, rfl⟩ hyb
-    rw [hFext_eq p] at hyb
+    dsimp only at hyb; rw [hFext_eq p] at hyb
     by_cases hex : ∃ i : Fin m, ‖(p.1 : Euc2) - c i‖ < r i
     · rcases hex with ⟨i, hi⟩
       rw [hFloc_in i (handleToEuc4 p) (by simpa [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using hi),
@@ -283,6 +283,84 @@ lemma normalShear4D_bijective_fderiv (c : Euc2) (r : ℝ) (v : Euc2) (z : Euc4) 
     rw [← hx, h, hy]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
 
+/-- **Open Bijective Neighborhood of `handleToEuc4 '' univ` for any `SmoothCap4D b`**:
+Extracts an open set `U ⊆ Euc4` containing `handleToEuc4 '' Set.univ` on which
+`fderiv (chartAt ∘ C.disc.extMap)` is everywhere bijective. -/
+lemma SmoothCap4D.exists_open_bij_nhds
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) :
+    ∃ U : Set Euc4, IsOpen U ∧ handleToEuc4 '' Set.univ ⊆ U ∧
+      ∀ z ∈ U, Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z) := by
+  let U_all : Set Euc4 := {z : Euc4 | Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z)}
+  have hsub_all : interior U_all ⊆ U_all := interior_subset
+  refine ⟨interior U_all, isOpen_interior, ?_, fun z hz => hsub_all hz⟩
+  rintro _ ⟨p, -, rfl⟩
+  let z₀ := handleToEuc4 p
+  let e := chartAt Euc4 (C.disc.extMap z₀)
+  have hU : IsOpen (C.disc.extMap ⁻¹' e.source) := e.open_source.preimage C.disc.contMDiff_extMap.continuous
+  have hcd : ContDiffOn ℝ ∞ (e ∘ C.disc.extMap) (C.disc.extMap ⁻¹' e.source) :=
+    contMDiffOn_iff_contDiffOn.mp
+      ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).comp
+        C.disc.contMDiff_extMap.contMDiffOn fun _ hz => hz)
+  have hdet_open : IsOpen ((C.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap ≠ 0}) := by
+    have hcont_fd := hcd.continuousOn_fderiv_of_isOpen hU (by simp)
+    have hmat_cont : Continuous (fun T : Euc4 →L[ℝ] Euc4 =>
+        Matrix.det (LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
+          (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis T.toLinearMap)) := by
+      refine Continuous.matrix_det (continuous_pi fun i => continuous_pi fun j => ?_)
+      have heval : Continuous (fun T : Euc4 →L[ℝ] Euc4 =>
+          (T ((EuclideanSpace.basisFun (Fin 4) ℝ).toBasis j)) i) :=
+        (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp (ContinuousLinearMap.apply ℝ Euc4 _).continuous
+      simpa [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr] using heval
+    have hcont_det : ContinuousOn (fun z => LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap) (C.disc.extMap ⁻¹' e.source) := by
+      have hEq : (fun z => LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap) =
+          (fun T : Euc4 →L[ℝ] Euc4 =>
+            Matrix.det (LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
+              (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis T.toLinearMap)) ∘ (fderiv ℝ (e ∘ C.disc.extMap)) := by
+        funext z; exact (LinearMap.det_toMatrix _ _).symm
+      rw [hEq]; exact hmat_cont.comp_continuousOn hcont_fd
+    exact hcont_det.isOpen_inter_preimage hU isOpen_ne
+  refine mem_interior.mpr ⟨_, fun z hzin => ?_, hdet_open, ⟨mem_chart_source Euc4 _, (det_ne_zero_iff_bijective _).mpr (C.bij_fderiv p)⟩⟩
+  have hbij_e := (det_ne_zero_iff_bijective _).mp hzin.2
+  let ez := chartAt Euc4 (C.disc.extMap z)
+  have htrans_cd : ContDiffAt ℝ ∞ (ez ∘ e.symm) (e (C.disc.extMap z)) :=
+    contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+      (ez.open_source.mem_nhds (by rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _))).comp _
+      ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e.open_target.mem_nhds (e.map_source hzin.1))))
+  have htrans_inv_cd : ContDiffAt ℝ ∞ (e ∘ ez.symm) (ez (C.disc.extMap z)) :=
+    contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+      (e.open_source.mem_nhds (by rw [ez.left_inv (mem_chart_source Euc4 _)]; exact hzin.1))).comp _
+      ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (ez.open_target.mem_nhds (ez.map_source (mem_chart_source Euc4 _)))))
+  have htrans_bij : Function.Bijective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := by
+    have hev : (e ∘ ez.symm) ∘ (ez ∘ e.symm) =ᶠ[𝓝 (e (C.disc.extMap z))] id := by
+      have hopen' := e.continuousOn_symm.isOpen_inter_preimage e.open_target ez.open_source
+      filter_upwards [hopen'.mem_nhds ⟨e.map_source hzin.1, by change e.symm (e (C.disc.extMap z)) ∈ ez.source; rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _⟩] with y hy
+      simp only [Function.comp_apply, id_eq]; rw [ez.left_inv hy.2, e.right_inv hy.1]
+    have h1 : (ez ∘ e.symm) (e (C.disc.extMap z)) = ez (C.disc.extMap z) := by simp only [Function.comp_apply, e.left_inv hzin.1]
+    have hinv_at : HasFDerivAt (e ∘ ez.symm) (fderiv ℝ (e ∘ ez.symm) (ez (C.disc.extMap z)))
+        ((ez ∘ e.symm) (e (C.disc.extMap z))) := by
+      rw [h1]; exact (htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt
+    have hcomp_id : (fderiv ℝ (e ∘ ez.symm) (ez (C.disc.extMap z))).comp (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) =
+        ContinuousLinearMap.id ℝ Euc4 :=
+      ((hinv_at.comp (e (C.disc.extMap z)) (htrans_cd.differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev.symm).unique
+        (hasFDerivAt_id _)
+    have hinj : Function.Injective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := fun x y h => by
+      have hx := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L x) hcomp_id
+      have hy := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L y) hcomp_id
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hx hy
+      rw [← hx, h, hy]
+    exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+  have hev_z : (ez ∘ e.symm) ∘ (e ∘ C.disc.extMap) =ᶠ[𝓝 z] (ez ∘ C.disc.extMap) := by
+    filter_upwards [hU.mem_nhds hzin.1] with w hw; simp only [Function.comp_apply, e.left_inv hw]
+  have hfd_z : fderiv ℝ (ez ∘ C.disc.extMap) z =
+      (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))).comp (fderiv ℝ (e ∘ C.disc.extMap) z) :=
+    (((htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp z
+      ((hcd.contDiffAt (hU.mem_nhds hzin.1)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev_z.symm).fderiv
+  change Function.Bijective (fderiv ℝ (ez ∘ C.disc.extMap) z)
+  rw [hfd_z]; exact htrans_bij.comp hbij_e
+
 /-- Construct a normally-bumped `SmoothCap4D b` from `C` on `ball c r ⊂ OpenD2` for tiny `v : Euc2`,
 fixing `C` identically outside `ball c (3 * r / 4)` and staying inside any open neighborhood `V` of
 `C.disc.framing '' {p | ‖(p.1 : Euc2) - c‖ ≤ r}`! -/
@@ -303,88 +381,11 @@ lemma SmoothCap4D.exists_normalBump_margin
   have hbij_open : ∃ δ₁ > 0, ∀ (p : StandardHandle) (w : Euc2), ‖w‖ < δ₁ →
       Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap (euc2ProdToEuc4 (p.1.1, p.2.1 + w))) ∘
         C.disc.extMap) (euc2ProdToEuc4 (p.1.1, p.2.1 + w))) := by
-    have hopen : ∀ p : StandardHandle, ∃ δ > 0, ∀ z ∈ Metric.ball (handleToEuc4 p) δ,
-        Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z) := fun p => by
-      let z₀ := handleToEuc4 p
-      let e := chartAt Euc4 (C.disc.extMap z₀)
-      have hU : IsOpen (C.disc.extMap ⁻¹' e.source) := e.open_source.preimage C.disc.contMDiff_extMap.continuous
-      have hcd : ContDiffOn ℝ ∞ (e ∘ C.disc.extMap) (C.disc.extMap ⁻¹' e.source) :=
-        contMDiffOn_iff_contDiffOn.mp
-          ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).comp
-            C.disc.contMDiff_extMap.contMDiffOn fun _ hz => hz)
-      have hdet_open : IsOpen ((C.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap ≠ 0}) := by
-        have hcont_fd : ContinuousOn (fun z => fderiv ℝ (e ∘ C.disc.extMap) z) (C.disc.extMap ⁻¹' e.source) :=
-          hcd.continuousOn_fderiv_of_isOpen hU (by simp)
-        have hcont_det : ContinuousOn (fun z => LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap) (C.disc.extMap ⁻¹' e.source) := by
-          have hmat : ContinuousOn (fun z => (LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
-              (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap).det)
-              (C.disc.extMap ⁻¹' e.source) := by
-            refine ContinuousOn.matrix_det (continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => ?_)
-            have hev := ((ContinuousLinearMap.apply ℝ Euc4 ((EuclideanSpace.basisFun (Fin 4) ℝ) j)).continuous.comp_continuousOn hcont_fd)
-            exact (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn hev
-          refine hmat.congr fun z _ => ?_
-          exact (LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _).symm
-        exact hcont_det.isOpen_inter_preimage hU isOpen_ne
-      have hz₀_in : z₀ ∈ (C.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap ≠ 0} :=
-        ⟨mem_chart_source Euc4 _, (det_ne_zero_iff_bijective _).mpr (C.bij_fderiv p)⟩
-      obtain ⟨δ, hδ0, hδsub⟩ := Metric.isOpen_iff.mp hdet_open z₀ hz₀_in
-      refine ⟨δ, hδ0, fun z hz => ?_⟩
-      have hzin := hδsub hz
-      have hbij_e : Function.Bijective (fderiv ℝ (e ∘ C.disc.extMap) z) := (det_ne_zero_iff_bijective _).mp hzin.2
-      let ez := chartAt Euc4 (C.disc.extMap z)
-      have htrans_cd : ContDiffAt ℝ ∞ (ez ∘ e.symm) (e (C.disc.extMap z)) := by
-        have hmd : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (ez ∘ e.symm) (e (C.disc.extMap z)) :=
-          ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-            (ez.open_source.mem_nhds (by rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _))).comp _
-            ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-              (e.open_target.mem_nhds (e.map_source hzin.1)))
-        exact contMDiffAt_iff_contDiffAt.mp hmd
-      have htrans_inv_cd : ContDiffAt ℝ ∞ (e ∘ ez.symm) (ez (C.disc.extMap z)) := by
-        have hmd : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (e ∘ ez.symm) (ez (C.disc.extMap z)) :=
-          ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-            (e.open_source.mem_nhds (by rw [ez.left_inv (mem_chart_source Euc4 _)]; exact hzin.1))).comp _
-            ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-              (ez.open_target.mem_nhds (ez.map_source (mem_chart_source Euc4 _))))
-        exact contMDiffAt_iff_contDiffAt.mp hmd
-      have htrans_bij : Function.Bijective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := by
-        have hev : (e ∘ ez.symm) ∘ (ez ∘ e.symm) =ᶠ[𝓝 (e (C.disc.extMap z))] id := by
-          have hopen' : IsOpen (e.target ∩ e.symm ⁻¹' ez.source) :=
-            e.continuousOn_symm.isOpen_inter_preimage e.open_target ez.open_source
-          filter_upwards [hopen'.mem_nhds ⟨e.map_source hzin.1, by
-            change e.symm (e (C.disc.extMap z)) ∈ ez.source; rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _⟩] with y hy
-          simp only [Function.comp_apply, id_eq]; rw [ez.left_inv hy.2, e.right_inv hy.1]
-        have hcomp_id : (fderiv ℝ (e ∘ ez.symm) (ez (C.disc.extMap z))).comp (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) =
-            ContinuousLinearMap.id ℝ Euc4 := by
-          have h1 : (ez ∘ e.symm) (e (C.disc.extMap z)) = ez (C.disc.extMap z) := by
-            simp only [Function.comp_apply, e.left_inv hzin.1]
-          have hc := ((htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt.congr_of_eventuallyEq
-            (Filter.EventuallyEq.refl _ _))
-          have hfd := (h1 ▸ (htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt).comp (e (C.disc.extMap z))
-            (htrans_cd.differentiableAt (by simp)).hasFDerivAt
-          exact (hfd.congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id _)
-        have hinj : Function.Injective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := fun x y h => by
-          have hx := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L x) hcomp_id
-          have hy := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L y) hcomp_id
-          simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hx hy
-          rw [← hx, h, hy]
-        exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-      have hev_z : (ez ∘ e.symm) ∘ (e ∘ C.disc.extMap) =ᶠ[𝓝 z] (ez ∘ C.disc.extMap) := by
-        filter_upwards [hU.mem_nhds hzin.1] with w hw
-        simp only [Function.comp_apply, e.left_inv hw]
-      have hfd_z : fderiv ℝ (ez ∘ C.disc.extMap) z =
-          (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))).comp (fderiv ℝ (e ∘ C.disc.extMap) z) := by
-        have h1 := (htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp z ((hcd.contDiffAt (hU.mem_nhds hzin.1)).differentiableAt (by simp)).hasFDerivAt
-        exact (h1.congr_of_eventuallyEq hev_z.symm).fderiv.symm
-      rw [hfd_z]; exact htrans_bij.comp hbij_e
-    let U_all : Set Euc4 := {z : Euc4 | Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z)}
+    obtain ⟨U_all, hUall_open, hUall_sub, hUall_bij⟩ := C.exists_open_bij_nhds
     have hK_cpt : IsCompact (handleToEuc4 '' (Set.univ : Set StandardHandle)) :=
       isCompact_univ.image isEmbedding_handleToEuc4.continuous
-    have hU_sub_int : handleToEuc4 '' (Set.univ : Set StandardHandle) ⊆ interior U_all := by
-      rintro _ ⟨p, -, rfl⟩
-      obtain ⟨δ, hδ0, hδsub⟩ := hopen p
-      exact mem_interior.mpr ⟨Metric.ball (handleToEuc4 p) δ, hδsub, Metric.isOpen_ball, Metric.mem_ball_self hδ0⟩
-    obtain ⟨δ₁, hδ₁0, hδ₁sub⟩ := hK_cpt.exists_thickening_subset_open isOpen_interior hU_sub_int
-    refine ⟨δ₁, hδ₁0, fun p w hw => interior_subset (hδ₁sub (Metric.mem_thickening_iff.mpr ⟨handleToEuc4 p, ⟨p, trivial, rfl⟩, ?_⟩))⟩
+    obtain ⟨δ₁, hδ₁0, hδ₁sub⟩ := hK_cpt.exists_thickening_subset_open hUall_open hUall_sub
+    refine ⟨δ₁, hδ₁0, fun p w hw => hUall_bij _ (hδ₁sub (Metric.mem_thickening_iff.mpr ⟨handleToEuc4 p, ⟨p, trivial, rfl⟩, ?_⟩))⟩
     rw [dist_eq_norm]
     have hnorm : ‖euc2ProdToEuc4 (p.1.1, p.2.1 + w) - handleToEuc4 p‖ = ‖w‖ := by
       have hsq : ‖euc2ProdToEuc4 (p.1.1, p.2.1 + w) - handleToEuc4 p‖ ^ 2 = ‖w‖ ^ 2 := by
@@ -436,8 +437,13 @@ lemma SmoothCap4D.exists_normalBump_margin
     rw [dist_eq_norm]
     have hnorm : ‖normalShear4D c r v (handleToEuc4 p) - handleToEuc4 p‖ = ‖boxBump2D c r p.1.1 • v‖ := by
       have hsq : ‖normalShear4D c r v (handleToEuc4 p) - handleToEuc4 p‖ ^ 2 = ‖boxBump2D c r p.1.1 • v‖ ^ 2 := by
-        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand]
-        simp [normalShear4D, handleToEuc4, euc2ProdToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4]
+        have hsub : normalShear4D c r v (handleToEuc4 p) - handleToEuc4 p =
+            euc2ProdToEuc4 (0, boxBump2D c r p.1.1 • v) := by
+          unfold normalShear4D handleToEuc4; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+          change euc2ProdToEuc4CLM _ - euc2ProdToEuc4CLM _ = euc2ProdToEuc4CLM _
+          rw [← map_sub]; congr 1; apply Prod.ext <;> simp
+        rw [hsub, EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand]
+        simp [euc2ProdToEuc4, mul_pow, sq_abs]
       nlinarith only [hsq, norm_nonneg (normalShear4D c r v (handleToEuc4 p) - handleToEuc4 p), norm_nonneg (boxBump2D c r p.1.1 • v)]
     rw [hnorm, norm_smul, Real.norm_eq_abs, abs_of_nonneg (boxBump2D_bounds c r _).1]
     exact (mul_le_of_le_one_left (norm_nonneg v) (boxBump2D_bounds c r _).2).trans_lt hv2
@@ -469,11 +475,12 @@ lemma SmoothCap4D.exists_normalBump_margin
           agrees_boundary := fun p => by
             have h1 : ‖(p.1.1 : Euc2)‖ = 1 := mem_sphere_zero_iff_norm.mp p.2
             have htri : ‖(p.1.1 : Euc2)‖ ≤ ‖(p.1.1 : Euc2) - c‖ + ‖c‖ := by
-              have : (p.1.1 : Euc2) = ((p.1.1 : Euc2) - c) + c := by abel
-              conv_lhs => rw [this]; exact norm_add_le _ _
+              simpa [sub_add_cancel] using norm_add_le ((p.1.1 : Euc2) - c) c
+            change F' (handleToEuc4 p.1) = b.map p
             rw [hF'_out p.1 (by linarith only [h1, htri, hcr, hr0]), C.disc.agrees_boundary p]
           disjoint_K := by
             rw [Set.disjoint_left]; rintro _ ⟨p, rfl⟩ hyK
+            change F' (handleToEuc4 p) ∈ K at hyK
             by_cases hp : ‖(p.1 : Euc2) - c‖ ≤ r
             · exact Set.disjoint_left.mp hV_K (hF'_inV p hp) hyK
             · push Not at hp; rw [hF'_out p (by linarith only [hp, hr0])] at hyK
@@ -485,6 +492,7 @@ lemma SmoothCap4D.exists_normalBump_margin
       bij_fderiv := hF'_bij
       open_disj_bdy := by
         rw [Set.disjoint_left]; rintro _ ⟨p, hp, rfl⟩ hyb
+        change F' (handleToEuc4 p) ∈ Set.range b.map at hyb
         by_cases hpc : ‖(p.1 : Euc2) - c‖ ≤ r
         · exact Set.disjoint_left.mp hV_bdy (hF'_inV p hpc) hyb
         · push Not at hpc; rw [hF'_out p (by linarith only [hpc, hr0])] at hyb
@@ -517,10 +525,11 @@ lemma exists_normalShear_preserves_transverse
     have h1 : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     have h2 : 1 / ((n : ℝ) + 1) < ε := by
       rw [div_lt_iff₀ (by positivity)]
-      have : 1 < ε * (N : ℝ) := (div_lt_iff₀ hε).mp hN
+      have : 1 < (N : ℝ) * ε := (div_lt_iff₀ hε).mp hN
       nlinarith only [this, h1, hε]
     exact lt_trans (hv n) h2
-  obtain ⟨⟨a, b⟩, ⟨haK, hbK⟩, φ, hφ_mono, hφ_tend⟩ := (hKA_cpt.prod hKB_cpt).tendsto_subseq fun n => ⟨hxK n, hyK n⟩
+  obtain ⟨⟨a, b⟩, ⟨haK, hbK⟩, φ, hφ_mono, hφ_tend⟩ :=
+    (hKA_cpt.prod hKB_cpt).tendsto_subseq (x := fun n => (x n, y n)) fun n => ⟨hxK n, hyK n⟩
   have hx_tend : Tendsto (fun n => x (φ n)) atTop (𝓝 a) := continuous_fst.continuousAt.tendsto.comp hφ_tend
   have hy_tend : Tendsto (fun n => y (φ n)) atTop (𝓝 b) := continuous_snd.continuousAt.tendsto.comp hφ_tend
   have hvφ_tend : Tendsto (fun n => v (φ n)) atTop (𝓝 (0 : Euc2)) := hv_tend.comp hφ_mono.tendsto_atTop
@@ -543,13 +552,15 @@ lemma exists_normalShear_preserves_transverse
       rw [hEq]; exact hβ₀_cd.continuousOn.comp continuousOn_snd fun _ hp => hp.2
   have hhit : ∀ n, α (v (φ n)) (x (φ n)) = β (v (φ n)) (y (φ n)) := fun n => by
     have hn := hnot (φ n); unfold IsManifoldTransverseAt at hn; push Not at hn; exact hn.1
+  have hβ_tend : Tendsto (fun n => α (v (φ n)) (x (φ n))) atTop (𝓝 (β 0 b)) := by
+    have h1 := (hβ_cont.continuousAt ((isOpen_univ.prod hUB_open).mem_nhds
+      (show ((0 : Euc2), b) ∈ Set.univ ×ˢ UB from ⟨trivial, hKB_sub hbK⟩))).tendsto.comp
+      (hvφ_tend.prodMk_nhds hy_tend)
+    exact h1.congr fun n => (hhit n).symm
   have hab_eq : α 0 a = β 0 b := tendsto_nhds_unique
-    (hα_cont.continuousAt.tendsto.comp (hvφ_tend.prodMk_nhds hx_tend))
-    ((by simpa [hhit] using (hβ_cont.continuousAt ((isOpen_univ.prod hUB_open).mem_nhds ⟨trivial, hKB_sub hbK⟩)).tendsto.comp
-      (hvφ_tend.prodMk_nhds hy_tend)))
+    (hα_cont.continuousAt.tendsto.comp (hvφ_tend.prodMk_nhds hx_tend)) hβ_tend
   have htr_ab := htr a haK b hbK hab_eq
   let e := chartAt Euc4 (α 0 a)
-  have he_max := IsManifold.chart_mem_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (α 0 a)
   -- Express `fderiv ℝ (e ∘ α (v (φ n))) (x (φ n))` and `fderiv ℝ (e ∘ β (v (φ n))) (y (φ n))` continuously in `(v, x)`!
   let Φ_α : Euc2 × Euc2 → Euc4 := fun p => e (α p.1 p.2)
   have hΦα_open : IsOpen ((fun p : Euc2 × Euc2 => α p.1 p.2) ⁻¹' e.source) := e.open_source.preimage hα_cont
@@ -561,23 +572,24 @@ lemma exists_normalShear_preserves_transverse
       rw [hEq]
       exact hF_cd.comp (euc2ProdToEuc4CLM.contDiff.comp
         (contDiff_snd.prodMk (((contDiff_boxBump2D c r).comp contDiff_snd).smul contDiff_fst))).contMDiff
-    exact contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas he_max).comp hmd1.contMDiffOn fun _ hp => hp)
+    exact contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (α 0 a))).comp hmd1.contMDiffOn fun _ hp => hp)
   have hα_fd_tend : Tendsto (fun n => fderiv ℝ (e ∘ α (v (φ n))) (x (φ n))) atTop (𝓝 (fderiv ℝ (e ∘ α 0) a)) := by
+    have h0a_mem : ((0 : Euc2), a) ∈ (fun p : Euc2 × Euc2 => α p.1 p.2) ⁻¹' e.source := mem_chart_source Euc4 (α 0 a)
     have hcont_fd : ContinuousAt (fun p : Euc2 × Euc2 =>
         (fderiv ℝ Φ_α p).comp (ContinuousLinearMap.inr ℝ Euc2 Euc2)) (0, a) := by
       have h1 := (hΦα_cd.continuousOn_fderiv_of_isOpen hΦα_open (by simp)).continuousAt
-        (hΦα_open.mem_nhds (mem_chart_source Euc4 (α 0 a)))
+        (hΦα_open.mem_nhds h0a_mem)
       exact ((ContinuousLinearMap.compL ℝ Euc2 (Euc2 × Euc2) Euc4).flip (ContinuousLinearMap.inr ℝ Euc2 Euc2)).continuous.continuousAt.comp h1
     have htend := hcont_fd.tendsto.comp (hvφ_tend.prodMk_nhds hx_tend)
     have h0_eq : (fderiv ℝ Φ_α (0, a)).comp (ContinuousLinearMap.inr ℝ Euc2 Euc2) = fderiv ℝ (e ∘ α 0) a := by
-      have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds (mem_chart_source Euc4 (α 0 a)))).differentiableAt (by simp)
+      have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds h0a_mem)).differentiableAt (by simp)
       have hinr : HasFDerivAt (fun u : Euc2 => ((0 : Euc2), u)) (ContinuousLinearMap.inr ℝ Euc2 Euc2) a :=
         (hasFDerivAt_const (0 : Euc2) a).prodMk (hasFDerivAt_id a)
       exact (hdiff.hasFDerivAt.comp a hinr).fderiv.symm
     rw [h0_eq] at htend
     refine htend.congr' ?_
     have hev_mem : ∀ᶠ n in atTop, (v (φ n), x (φ n)) ∈ (fun p : Euc2 × Euc2 => α p.1 p.2) ⁻¹' e.source :=
-      (hvφ_tend.prodMk_nhds hx_tend).eventually (hΦα_open.mem_nhds (mem_chart_source Euc4 (α 0 a)))
+      (hvφ_tend.prodMk_nhds hx_tend).eventually (hΦα_open.mem_nhds h0a_mem)
     filter_upwards [hev_mem] with n hn
     have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds hn)).differentiableAt (by simp)
     have hinr : HasFDerivAt (fun u : Euc2 => (v (φ n), u)) (ContinuousLinearMap.inr ℝ Euc2 Euc2) (x (φ n)) :=
@@ -586,13 +598,13 @@ lemma exists_normalShear_preserves_transverse
   have hβ_fd_tend : Tendsto (fun n => fderiv ℝ (e ∘ β (v (φ n))) (y (φ n))) atTop (𝓝 (fderiv ℝ (e ∘ β 0) b)) := by
     rcases hβ_cases with hβF | ⟨β₀, hβ₀_cd, hβ₀_eq⟩
     · have hβ_eq_α : ∀ w u, β w u = α w u := fun w u => (hβF w u).trans (hα_eq w u).symm
+      have hb_src : ((0 : Euc2), b) ∈ (fun p : Euc2 × Euc2 => α p.1 p.2) ⁻¹' e.source := by
+        change α 0 b ∈ e.source; rw [← hβ_eq_α 0 b, ← hab_eq]; exact mem_chart_source Euc4 (α 0 a)
       have hcont_fd : ContinuousAt (fun p : Euc2 × Euc2 =>
           (fderiv ℝ Φ_α p).comp (ContinuousLinearMap.inr ℝ Euc2 Euc2)) (0, b) := by
-        have hb_src : α 0 b ∈ e.source := by rw [← hβ_eq_α 0 b, ← hab_eq]; exact mem_chart_source Euc4 (α 0 a)
         have h1 := (hΦα_cd.continuousOn_fderiv_of_isOpen hΦα_open (by simp)).continuousAt (hΦα_open.mem_nhds hb_src)
         exact ((ContinuousLinearMap.compL ℝ Euc2 (Euc2 × Euc2) Euc4).flip (ContinuousLinearMap.inr ℝ Euc2 Euc2)).continuous.continuousAt.comp h1
       have htend := hcont_fd.tendsto.comp (hvφ_tend.prodMk_nhds hy_tend)
-      have hb_src : α 0 b ∈ e.source := by rw [← hβ_eq_α 0 b, ← hab_eq]; exact mem_chart_source Euc4 (α 0 a)
       have h0_eq : (fderiv ℝ Φ_α (0, b)).comp (ContinuousLinearMap.inr ℝ Euc2 Euc2) = fderiv ℝ (e ∘ β 0) b := by
         have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds hb_src)).differentiableAt (by simp)
         have hinr : HasFDerivAt (fun u : Euc2 => ((0 : Euc2), u)) (ContinuousLinearMap.inr ℝ Euc2 Euc2) b :=
@@ -602,7 +614,7 @@ lemma exists_normalShear_preserves_transverse
       rw [h0_eq] at htend
       refine htend.congr' ?_
       filter_upwards [(hvφ_tend.prodMk_nhds hy_tend).eventually (hΦα_open.mem_nhds hb_src)] with n hn
-      have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds hn)).differentiableAt (by simp)
+      have hdiff := (hΦα_cd.contDiffAt (hΦα_open.mem_nhds (show (v (φ n), y (φ n)) ∈ _ from hn))).differentiableAt (by simp)
       have hinr : HasFDerivAt (fun u : Euc2 => (v (φ n), u)) (ContinuousLinearMap.inr ℝ Euc2 Euc2) (y (φ n)) :=
         (hasFDerivAt_const (v (φ n)) (y (φ n))).prodMk (hasFDerivAt_id (y (φ n)))
       have hfun : Φ_α ∘ (fun u : Euc2 => (v (φ n), u)) = e ∘ β (v (φ n)) := by ext u; simp [Φ_α, hβ_eq_α]
@@ -611,11 +623,12 @@ lemma exists_normalShear_preserves_transverse
       have hb_in : b ∈ UB ∩ β₀ ⁻¹' e.source := ⟨hKB_sub hbK, by
         change β₀ b ∈ e.source; rw [← hβ₀_eq 0 b, ← hab_eq]; exact mem_chart_source Euc4 (α 0 a)⟩
       have hcd : ContDiffOn ℝ ∞ (e ∘ β₀) (UB ∩ β₀ ⁻¹' e.source) :=
-        contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas he_max).comp
+        contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (α 0 a))).comp
           (hβ₀_cd.mono inter_subset_left) inter_subset_right)
       have hcont := (hcd.continuousOn_fderiv_of_isOpen hU_β (by simp)).continuousAt (hU_β.mem_nhds hb_in)
       have hfun : ∀ w, e ∘ β w = e ∘ β₀ := fun w => by ext u; simp [hβ₀_eq]
-      simpa [hfun] using hcont.tendsto.comp hy_tend
+      rw [hfun 0]
+      exact (hcont.tendsto.comp hy_tend).congr fun n => by dsimp only [Function.comp_apply]; rw [hfun (v (φ n))]
   -- Determinant of `[fderiv (e ∘ α), fderiv (e ∘ β)]` is nonzero at `(0, a, b)`, hence nonzero eventually!
   let comb : (Euc2 →L[ℝ] Euc4) × (Euc2 →L[ℝ] Euc4) → (Euc4 →L[ℝ] Euc4) := fun P =>
     P.1.comp euc4FstCLM + P.2.comp euc4SndCLM
@@ -638,13 +651,13 @@ lemma exists_normalShear_preserves_transverse
           (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis (comb P).toLinearMap).det) := by
       refine Continuous.matrix_det (continuous_pi fun i => continuous_pi fun j => ?_)
       have h1 : Continuous (fun P : (Euc2 →L[ℝ] Euc4) × (Euc2 →L[ℝ] Euc4) =>
-          (P.1 (euc4FstCLM ((EuclideanSpace.basisFun (Fin 4) ℝ) j)) +
-           P.2 (euc4SndCLM ((EuclideanSpace.basisFun (Fin 4) ℝ) j))) i) :=
+          (P.1 (euc4FstCLM ((EuclideanSpace.basisFun (Fin 4) ℝ).toBasis j)) +
+           P.2 (euc4SndCLM ((EuclideanSpace.basisFun (Fin 4) ℝ).toBasis j))) i) :=
         (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp
           ((((ContinuousLinearMap.apply ℝ Euc4 _).continuous.comp continuous_fst).add
             ((ContinuousLinearMap.apply ℝ Euc4 _).continuous.comp continuous_snd)))
-      exact h1
-    exact hmat.congr fun P => (LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _).symm
+      simpa [comb, LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr] using h1
+    exact hmat.congr fun P => LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _
   have hdet_ev : ∀ᶠ n in atTop,
       LinearMap.det (comb (fderiv ℝ (e ∘ α (v (φ n))) (x (φ n)), fderiv ℝ (e ∘ β (v (φ n))) (y (φ n)))).toLinearMap ≠ 0 :=
     (hcomb_cont.continuousAt.tendsto.comp (hα_fd_tend.prodMk_nhds hβ_fd_tend)).eventually (isOpen_ne.mem_nhds hcomb_det_ne)
@@ -666,8 +679,10 @@ lemma exists_normalShear_preserves_transverse
       exact (hF_cd.comp ((contDiff_normalShear4D c r (v (φ n))).comp
         (euc2ProdToEuc4CLM.contDiff.comp (contDiff_id.prodMk contDiff_const))).contMDiff).contMDiffOn
     · have hEq : β (v (φ n)) = β₀ := funext (hβ₀_eq _); rw [hEq]; exact hβ₀_cd
-  rw [isManifoldTransverseAt_iff_chart hUA_open (hKA_sub (hxK (φ n))) hαn_cd
-    hUB_open (hKB_sub (hyK (φ n))) hβn_cd he_max hsrc_n]
+  rw [isManifoldTransverseAt_iff_chart
+    (hαn_cd.contMDiffAt (hUA_open.mem_nhds (hKA_sub (hxK (φ n)))))
+    (hβn_cd.contMDiffAt (hUB_open.mem_nhds (hKB_sub (hyK (φ n)))))
+    (IsManifold.chart_mem_maximalAtlas (α 0 a)) hsrc_n (by rw [← hhit n]; exact hsrc_n)]
   intro _
   have htop := (det_ne_zero_iff_range_eq_top _).mp hdet_n
   have hrng : LinearMap.range (comb (fderiv ℝ (e ∘ α (v (φ n))) (x (φ n)),
@@ -682,6 +697,7 @@ lemma exists_normalShear_preserves_transverse
       exact ⟨euc2ProdToEuc4 (u₁, u₂), by simp [euc4FstCLM, euc4SndCLM, euc4ToEuc2Prod_euc2ProdToEuc4]⟩
   rwa [← hrng]
 
+set_option maxHeartbeats 800000 in
 /-- **Self- and Pairwise-Transverse Normal-Bump Perturbation of ANY `SmoothCap4D b` (`exists_transverse_cap_perturbation`)**:
 Given ANY `C : SmoothCap4D b`, ANY finite family of external smooth 2D sheets `E : Fin L → Euc2 → M`
 (smooth on open `UE l ⊇ KE l` compact, disjoint from `Set.range b.map`), and ANY open neighborhood
@@ -726,6 +742,7 @@ theorem exists_transverse_cap_perturbation
         exact ⟨(⟨_, mem_sphere_zero_iff_norm.mpr h1⟩, ⟨_, mem_closedBall_zero_iff.mpr h2⟩), trivial,
           euc2ProdToEuc4_euc4ToEuc2Prod z⟩
       · rintro ⟨⟨u, v⟩, -, rfl⟩
+        change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (u.1, v.1))).1‖ = 1 ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (u.1, v.1))).2‖ ≤ 1
         rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨mem_sphere_zero_iff_norm.mp u.2, mem_closedBall_zero_iff.mp v.2⟩
     rw [hEq]
     exact isCompact_univ.image (euc2ProdToEuc4CLM.continuous.comp
@@ -739,64 +756,7 @@ theorem exists_transverse_cap_perturbation
     rw [← hz1, ← hz2, C.disc.extMap_eq, C.disc.extMap_eq, C.disc.agrees_boundary, C.disc.agrees_boundary] at hEq
     have hp := b.isEmbedding.injective hEq
     rw [← hz1, ← hz2, hp]
-  have hUbij : ∃ U : Set Euc4, IsOpen U ∧ handleToEuc4 '' Set.univ ⊆ U ∧
-      ∀ z ∈ U, Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z) := by
-    -- Reuse the open interior of bijective points around `handleToEuc4 '' univ`:
-    let U_all : Set Euc4 := {z : Euc4 | Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z)}
-    refine ⟨interior U_all, isOpen_interior, ?_, fun _ hz => interior_subset hz⟩
-    rintro _ ⟨p, -, rfl⟩
-    let z₀ := handleToEuc4 p
-    let e := chartAt Euc4 (C.disc.extMap z₀)
-    have hU : IsOpen (C.disc.extMap ⁻¹' e.source) := e.open_source.preimage C.disc.contMDiff_extMap.continuous
-    have hcd : ContDiffOn ℝ ∞ (e ∘ C.disc.extMap) (C.disc.extMap ⁻¹' e.source) :=
-      contMDiffOn_iff_contDiffOn.mp
-        ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).comp
-          C.disc.contMDiff_extMap.contMDiffOn fun _ hz => hz)
-    have hdet_open : IsOpen ((C.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap ≠ 0}) := by
-      have hcont_fd := hcd.continuousOn_fderiv_of_isOpen hU (by simp)
-      have hcont_det : ContinuousOn (fun z => LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap) (C.disc.extMap ⁻¹' e.source) := by
-        refine (ContinuousOn.matrix_det (continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j =>
-          (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn
-            ((ContinuousLinearMap.apply ℝ Euc4 ((EuclideanSpace.basisFun (Fin 4) ℝ) j)).continuous.comp_continuousOn hcont_fd))).congr
-          fun z _ => (LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _).symm
-      exact hcont_det.isOpen_inter_preimage hU isOpen_ne
-    refine mem_interior.mpr ⟨_, fun z hzin => ?_, hdet_open, ⟨mem_chart_source Euc4 _, (det_ne_zero_iff_bijective _).mpr (C.bij_fderiv p)⟩⟩
-    have hbij_e : Function.Bijective (fderiv ℝ (e ∘ C.disc.extMap) z) := (det_ne_zero_iff_bijective _).mp hzin.2
-    let ez := chartAt Euc4 (C.disc.extMap z)
-    have htrans_cd : ContDiffAt ℝ ∞ (ez ∘ e.symm) (e (C.disc.extMap z)) :=
-      contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-        (ez.open_source.mem_nhds (by rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _))).comp _
-        ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-          (e.open_target.mem_nhds (e.map_source hzin.1))))
-    have htrans_inv_cd : ContDiffAt ℝ ∞ (e ∘ ez.symm) (ez (C.disc.extMap z)) :=
-      contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-        (e.open_source.mem_nhds (by rw [ez.left_inv (mem_chart_source Euc4 _)]; exact hzin.1))).comp _
-        ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-          (ez.open_target.mem_nhds (ez.map_source (mem_chart_source Euc4 _)))))
-    have htrans_bij : Function.Bijective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := by
-      have hev : (e ∘ ez.symm) ∘ (ez ∘ e.symm) =ᶠ[𝓝 (e (C.disc.extMap z))] id := by
-        have hopen' := e.continuousOn_symm.isOpen_inter_preimage e.open_target ez.open_source
-        filter_upwards [hopen'.mem_nhds ⟨e.map_source hzin.1, by change e.symm (e (C.disc.extMap z)) ∈ ez.source; rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _⟩] with y hy
-        simp only [Function.comp_apply, id_eq]; rw [ez.left_inv hy.2, e.right_inv hy.1]
-      have h1 : (ez ∘ e.symm) (e (C.disc.extMap z)) = ez (C.disc.extMap z) := by simp only [Function.comp_apply, e.left_inv hzin.1]
-      have hcomp_id : (fderiv ℝ (e ∘ ez.symm) (ez (C.disc.extMap z))).comp (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) =
-          ContinuousLinearMap.id ℝ Euc4 :=
-        (((h1 ▸ (htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt).comp (e (C.disc.extMap z))
-          (htrans_cd.differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id _)
-      have hinj : Function.Injective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := fun x y h => by
-        have hx := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L x) hcomp_id
-        have hy := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L y) hcomp_id
-        simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hx hy
-        rw [← hx, h, hy]
-      exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-    have hev_z : (ez ∘ e.symm) ∘ (e ∘ C.disc.extMap) =ᶠ[𝓝 z] (ez ∘ C.disc.extMap) := by
-      filter_upwards [hU.mem_nhds hzin.1] with w hw; simp only [Function.comp_apply, e.left_inv hw]
-    have hfd_z : fderiv ℝ (ez ∘ C.disc.extMap) z =
-        (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))).comp (fderiv ℝ (e ∘ C.disc.extMap) z) :=
-      (((htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp z
-        ((hcd.contDiffAt (hU.mem_nhds hzin.1)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev_z.symm).fderiv.symm
-    rw [hfd_z]; exact htrans_bij.comp hbij_e
-  obtain ⟨U_bij, hUbij_open, hUbij_sub, hUbij⟩ := hUbij
+  obtain ⟨U_bij, hUbij_open, hUbij_sub, hUbij⟩ := C.exists_open_bij_nhds
   obtain ⟨W_bdy, _, hWbdy_open, hKbdy_W, -, hWbdy_inj, -, -, -, -⟩ :=
     exists_open_diffeo_of_compact_injOn hUbij_open hKbdy_cpt
       (fun z ⟨h1, h2⟩ => hUbij_sub ⟨(⟨_, mem_closedBall_zero_iff.mpr h1.le⟩, ⟨_, mem_closedBall_zero_iff.mpr h2⟩), trivial,
@@ -900,16 +860,17 @@ theorem exists_transverse_cap_perturbation
       exact hδsep0_sub hmem_th ⟨_, ⟨(u₁, 0), ⟨hu₁, rfl⟩, rfl⟩, hEq'⟩
     obtain ⟨η, hη0, hηsub⟩ := (hK1_cpt.prod hK2_cpt).exists_thickening_subset_open hUne_open hK12_sub
     refine ⟨η, hη0, fun u₁ hu₁ u₂ hu₂lo hu₂hi w₁ w₂ hw₁ hw₂ hEq => ?_⟩
-    apply hηsub (Metric.mem_thickening_iff.mpr ⟨(euc2ProdToEuc4 (u₁, 0), euc2ProdToEuc4 (u₂, 0)),
-      ⟨⟨(u₁, 0), ⟨mem_closedBall_zero_iff.mpr hu₁, rfl⟩, rfl⟩, ⟨(u₂, 0), ⟨⟨hu₂lo, hu₂hi⟩, rfl⟩, rfl⟩⟩, ?_⟩)
-    · exact hEq
-    · rw [Prod.dist_eq, max_lt_iff]
-      have hnorm : ∀ u w : Euc2, dist (euc2ProdToEuc4 (u, w)) (euc2ProdToEuc4 (u, 0)) = ‖w‖ := fun u w => by
-        rw [dist_eq_norm]
-        have hsq : ‖euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (u, 0)‖ ^ 2 = ‖w‖ ^ 2 := by
-          rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand]; simp [euc2ProdToEuc4]
-        nlinarith only [hsq, norm_nonneg (euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (u, 0)), norm_nonneg w]
-      exact ⟨by rw [hnorm]; exact hw₁, by rw [hnorm]; exact hw₂⟩
+    have hmem_th : (euc2ProdToEuc4 (u₁, w₁), euc2ProdToEuc4 (u₂, w₂)) ∈ Metric.thickening η (K1 ×ˢ K2) :=
+      Metric.mem_thickening_iff.mpr ⟨(euc2ProdToEuc4 (u₁, 0), euc2ProdToEuc4 (u₂, 0)),
+        ⟨⟨(u₁, 0), ⟨mem_closedBall_zero_iff.mpr hu₁, rfl⟩, rfl⟩, ⟨(u₂, 0), ⟨⟨hu₂lo, hu₂hi⟩, rfl⟩, rfl⟩⟩, by
+          rw [Prod.dist_eq, max_lt_iff]
+          have hnorm : ∀ u w : Euc2, dist (euc2ProdToEuc4 (u, w)) (euc2ProdToEuc4 (u, 0)) = ‖w‖ := fun u w => by
+            rw [dist_eq_norm]
+            have hsq : ‖euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (u, 0)‖ ^ 2 = ‖w‖ ^ 2 := by
+              rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand]; simp [euc2ProdToEuc4]
+            nlinarith only [hsq, norm_nonneg (euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (u, 0)), norm_nonneg w]
+          exact ⟨by rw [hnorm]; exact hw₁, by rw [hnorm]; exact hw₂⟩⟩
+    exact hηsub hmem_th hEq
   obtain ⟨η_sep, hηsep_pos, hηsep⟩ := hη_sep
   let η_0 : ℝ := min (δ_bdy0 / 4) η_sep
   have hη0_pos : 0 < η_0 := lt_min (by positivity) hηsep_pos
@@ -923,7 +884,7 @@ theorem exists_transverse_cap_perturbation
     rw [dist_eq_norm]
     have hsq : ‖euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (u1, 0)‖ ^ 2 = ‖u - u1‖ ^ 2 + ‖w‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand, euc2_norm_sq_expand]
-      simp [euc2ProdToEuc4]
+      simp [euc2ProdToEuc4]; ring
     have hsub : u - u1 = (‖u‖ - 1) • u1 := by
       dsimp only [u1]; rw [sub_smul, one_smul, smul_smul, mul_inv_cancel₀ hu_pos.ne', one_smul]
     have hn2 : ‖u - u1‖ = 1 - ‖u‖ := by
@@ -949,13 +910,13 @@ theorem exists_transverse_cap_perturbation
     have hsq : ‖z - z₀‖ ^ 2 = ‖(euc4ToEuc2Prod z).1 - u.1‖ ^ 2 + ‖(euc4ToEuc2Prod z).2‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, euc2_norm_sq_expand, euc2_norm_sq_expand]
       simp [z₀, euc4ToEuc2Prod, euc2ProdToEuc4]; ring
-    nlinarith only [hsq, h1, h2, hδ0, norm_nonneg (z - z₀)]
+    nlinarith only [hsq, h1, h2, hδ0, norm_nonneg (z - z₀), norm_nonneg ((euc4ToEuc2Prod z).1 - u.1), norm_nonneg (euc4ToEuc2Prod z).2]
   choose δ_inj hδinj_pos hδinj using hex_loc
   have hKinn_cpt : IsCompact (Metric.closedBall (0 : Euc2) (1 - δ_col)) := isCompact_closedBall _ _
   have hcov : Metric.closedBall (0 : Euc2) (1 - δ_col) ⊆
       ⋃ u : ClosedD2, Metric.ball (u.1) (δ_inj u / 8) := fun x hx => by
     have hx1 : ‖x‖ ≤ 1 := by linarith only [mem_closedBall_zero_iff.mp hx, hδcol_pos]
-    exact mem_iUnion.mpr ⟨⟨x, mem_closedBall_zero_iff.mpr hx1⟩, Metric.mem_ball_self (by positivity)⟩
+    exact mem_iUnion.mpr ⟨⟨x, mem_closedBall_zero_iff.mpr hx1⟩, Metric.mem_ball_self (div_pos (hδinj_pos _) (by norm_num))⟩
   obtain ⟨s_fin, hs_cov⟩ := hKinn_cpt.elim_finite_subcover (fun u : ClosedD2 => Metric.ball u.1 (δ_inj u / 8))
     (fun _ => Metric.isOpen_ball) hcov
   -- Extract uniform radius `r > 0`:
@@ -990,7 +951,7 @@ theorem exists_transverse_cap_perturbation
     (fun x : {x : Euc2 // x ∈ Metric.closedBall (0 : Euc2) (1 - δ_col)} => Metric.ball x.1 (r / 6))
     (fun _ => Metric.isOpen_ball) hcov2
   let N : ℕ := t_fin.card
-  let e_fin : Fin N ≃ t_fin := (Fintype.equivFin t_fin).symm
+  let e_fin : Fin N ≃ t_fin := (Fintype.equivFinOfCardEq (Fintype.card_coe t_fin)).symm
   let c : Fin N → Euc2 := fun a => (e_fin a).1.1
   have hc_in : ∀ a : Fin N, ‖c a‖ ≤ 1 - δ_col := fun a => mem_closedBall_zero_iff.mp (e_fin a).1.2
   have hc_r : ∀ a : Fin N, ‖c a‖ + r < 1 - δ_col / 2 := fun a => by
@@ -1025,8 +986,10 @@ theorem exists_transverse_cap_perturbation
         fun z => by simp [euc2ProdToEuc4_euc4ToEuc2Prod],
         fun _ => by simp,
         fun _ _ => rfl, hV_sub,
-        fun a => (h4r_inj (c a) (mem_closedBall_zero_iff.mpr (hc_in a))).mono
-          fun z ⟨h1, h2⟩ => ⟨by linarith only [h1, hr_pos], by linarith only [h2, hr_pos]⟩,
+        fun a => by
+          refine (h4r_inj (c a) (mem_closedBall_zero_iff.mpr (hc_in a))).mono ?_
+          rintro z ⟨h1, h2⟩
+          exact ⟨by linarith only [h1, hr_pos], by linarith only [h2, hr_pos]⟩,
         fun a ha => absurd ha (Nat.not_lt_zero _),
         fun a _ ha => absurd ha (Nat.not_lt_zero _)⟩
     | succ k ih =>
@@ -1037,79 +1000,14 @@ theorem exists_transverse_cap_perturbation
       have hV_loc : Ck.disc.framing '' {p : StandardHandle | ‖(p.1 : Euc2) - c a₀‖ ≤ r} ⊆ V_cap := by
         rintro _ ⟨p, hp, rfl⟩
         apply hCk_V; refine ⟨p, mem_ball_zero_iff.mpr ?_, rfl⟩
+        have hp' : ‖(p.1 : Euc2) - c a₀‖ ≤ r := hp
         have htri : ‖(p.1 : Euc2)‖ ≤ ‖(p.1 : Euc2) - c a₀‖ + ‖c a₀‖ := by
-          have : (p.1 : Euc2) = ((p.1 : Euc2) - c a₀) + c a₀ := by abel
-          conv_lhs => rw [this]; exact norm_add_le _ _
-        linarith only [htri, hp, hc_r a₀, hδcol_pos]
+          simpa [sub_add_cancel] using norm_add_le ((p.1 : Euc2) - c a₀) (c a₀)
+        linarith only [htri, hp', hc_r a₀, hδcol_pos]
       obtain ⟨ε_bm, hεbm_pos, hbm⟩ := Ck.exists_normalBump_margin hr_pos
         (by linarith only [hc_r a₀, hδcol_pos]) hV_open hV_loc hV_K hV_bdy
       -- (B) Open diffeo chart `(W_a, Ck.disc.extMap, inv_a)` on `K_a := closedBall (c a₀) (2 * r) × closedBall 0 (ρk / 2)`!
-      have hKa_cpt : IsCompact {z : Euc4 | ‖(euc4ToEuc2Prod z).1 - c a₀‖ ≤ 2 * r ∧ ‖(euc4ToEuc2Prod z).2‖ ≤ ρk / 2} := by
-        have hEq : {z : Euc4 | ‖(euc4ToEuc2Prod z).1 - c a₀‖ ≤ 2 * r ∧ ‖(euc4ToEuc2Prod z).2‖ ≤ ρk / 2} =
-            euc2ProdToEuc4 '' (Metric.closedBall (c a₀) (2 * r) ×ˢ Metric.closedBall (0 : Euc2) (ρk / 2)) := by
-          ext z; constructor
-          · rintro ⟨h1, h2⟩; exact ⟨euc4ToEuc2Prod z, ⟨by simpa [Metric.mem_closedBall, dist_eq_norm] using h1,
-              mem_closedBall_zero_iff.mpr h2⟩, euc2ProdToEuc4_euc4ToEuc2Prod z⟩
-          · rintro ⟨⟨u, w⟩, ⟨hu, hw⟩, rfl⟩; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
-            exact ⟨by simpa [Metric.mem_closedBall, dist_eq_norm] using hu, mem_closedBall_zero_iff.mp hw⟩
-        rw [hEq]; exact ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)).image euc2ProdToEuc4CLM.continuous
-      -- Build open bijective neighborhood `U_Ck` of `handleToEuc4 '' univ` for `Ck`:
-      have hU_Ck_bij : ∃ U : Set Euc4, IsOpen U ∧ handleToEuc4 '' Set.univ ⊆ U ∧
-          ∀ z ∈ U, Function.Bijective (fderiv ℝ (chartAt Euc4 (Ck.disc.extMap z) ∘ Ck.disc.extMap) z) := by
-        let U_all : Set Euc4 := {z : Euc4 | Function.Bijective (fderiv ℝ (chartAt Euc4 (Ck.disc.extMap z) ∘ Ck.disc.extMap) z)}
-        refine ⟨interior U_all, isOpen_interior, ?_, fun _ hz => interior_subset hz⟩
-        rintro _ ⟨p, -, rfl⟩
-        let z₀ := handleToEuc4 p
-        let e := chartAt Euc4 (Ck.disc.extMap z₀)
-        have hU : IsOpen (Ck.disc.extMap ⁻¹' e.source) := e.open_source.preimage Ck.disc.contMDiff_extMap.continuous
-        have hcd : ContDiffOn ℝ ∞ (e ∘ Ck.disc.extMap) (Ck.disc.extMap ⁻¹' e.source) :=
-          contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).comp
-            Ck.disc.contMDiff_extMap.contMDiffOn fun _ hz => hz)
-        have hdet_open : IsOpen ((Ck.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ Ck.disc.extMap) z).toLinearMap ≠ 0}) := by
-          have hcont_fd := hcd.continuousOn_fderiv_of_isOpen hU (by simp)
-          have hcont_det : ContinuousOn (fun z => LinearMap.det (fderiv ℝ (e ∘ Ck.disc.extMap) z).toLinearMap) (Ck.disc.extMap ⁻¹' e.source) :=
-            (ContinuousOn.matrix_det (continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j =>
-              (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn
-                ((ContinuousLinearMap.apply ℝ Euc4 ((EuclideanSpace.basisFun (Fin 4) ℝ) j)).continuous.comp_continuousOn hcont_fd))).congr
-              fun z _ => (LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _).symm
-          exact hcont_det.isOpen_inter_preimage hU isOpen_ne
-        refine mem_interior.mpr ⟨_, fun z hzin => ?_, hdet_open, ⟨mem_chart_source Euc4 _, (det_ne_zero_iff_bijective _).mpr (Ck.bij_fderiv p)⟩⟩
-        have hbij_e := (det_ne_zero_iff_bijective _).mp hzin.2
-        let ez := chartAt Euc4 (Ck.disc.extMap z)
-        have htrans_cd : ContDiffAt ℝ ∞ (ez ∘ e.symm) (e (Ck.disc.extMap z)) :=
-          contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-            (ez.open_source.mem_nhds (by rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _))).comp _
-            ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-              (e.open_target.mem_nhds (e.map_source hzin.1))))
-        have htrans_inv_cd : ContDiffAt ℝ ∞ (e ∘ ez.symm) (ez (Ck.disc.extMap z)) :=
-          contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-            (e.open_source.mem_nhds (by rw [ez.left_inv (mem_chart_source Euc4 _)]; exact hzin.1))).comp _
-            ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-              (ez.open_target.mem_nhds (ez.map_source (mem_chart_source Euc4 _)))))
-        have htrans_bij : Function.Bijective (fderiv ℝ (ez ∘ e.symm) (e (Ck.disc.extMap z))) := by
-          have hev : (e ∘ ez.symm) ∘ (ez ∘ e.symm) =ᶠ[𝓝 (e (Ck.disc.extMap z))] id := by
-            have hopen' := e.continuousOn_symm.isOpen_inter_preimage e.open_target ez.open_source
-            filter_upwards [hopen'.mem_nhds ⟨e.map_source hzin.1, by change e.symm (e (Ck.disc.extMap z)) ∈ ez.source; rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _⟩] with y hy
-            simp only [Function.comp_apply, id_eq]; rw [ez.left_inv hy.2, e.right_inv hy.1]
-          have h1 : (ez ∘ e.symm) (e (Ck.disc.extMap z)) = ez (Ck.disc.extMap z) := by simp only [Function.comp_apply, e.left_inv hzin.1]
-          have hcomp_id : (fderiv ℝ (e ∘ ez.symm) (ez (Ck.disc.extMap z))).comp (fderiv ℝ (ez ∘ e.symm) (e (Ck.disc.extMap z))) =
-              ContinuousLinearMap.id ℝ Euc4 :=
-            (((h1 ▸ (htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt).comp (e (Ck.disc.extMap z))
-              (htrans_cd.differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id _)
-          have hinj : Function.Injective (fderiv ℝ (ez ∘ e.symm) (e (Ck.disc.extMap z))) := fun x y h => by
-            have hx := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L x) hcomp_id
-            have hy := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L y) hcomp_id
-            simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hx hy
-            rw [← hx, h, hy]
-          exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-        have hev_z : (ez ∘ e.symm) ∘ (e ∘ Ck.disc.extMap) =ᶠ[𝓝 z] (ez ∘ Ck.disc.extMap) := by
-          filter_upwards [hU.mem_nhds hzin.1] with w hw; simp only [Function.comp_apply, e.left_inv hw]
-        have hfd_z : fderiv ℝ (ez ∘ Ck.disc.extMap) z =
-            (fderiv ℝ (ez ∘ e.symm) (e (Ck.disc.extMap z))).comp (fderiv ℝ (e ∘ Ck.disc.extMap) z) :=
-          (((htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp z
-            ((hcd.contDiffAt (hU.mem_nhds hzin.1)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev_z.symm).fderiv.symm
-        rw [hfd_z]; exact htrans_bij.comp hbij_e
-      obtain ⟨U_Ck, hUCk_open, hUCk_sub, hUCk_bij⟩ := hU_Ck_bij
+      obtain ⟨U_Ck, hUCk_open, hUCk_sub, hUCk_bij⟩ := Ck.exists_open_bij_nhds
       -- Shrink `ρ_a := min (ρk / 2) 1` so `closedBall (c a₀) (2 * r) × closedBall 0 ρ_a ⊆ handleToEuc4 '' univ ⊆ U_Ck`!
       let ρ_a : ℝ := min (ρk / 2) 1
       have hρa_pos : 0 < ρ_a := lt_min (by positivity) zero_lt_one
@@ -1119,15 +1017,16 @@ theorem exists_transverse_cap_perturbation
           ext z; constructor
           · rintro ⟨h1, h2⟩; exact ⟨euc4ToEuc2Prod z, ⟨by simpa [Metric.mem_closedBall, dist_eq_norm] using h1,
               mem_closedBall_zero_iff.mpr h2⟩, euc2ProdToEuc4_euc4ToEuc2Prod z⟩
-          · rintro ⟨⟨u, w⟩, ⟨hu, hw⟩, rfl⟩; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+          · rintro ⟨⟨u, w⟩, ⟨hu, hw⟩, rfl⟩
+            change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (u, w))).1 - c a₀‖ ≤ 2 * r ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (u, w))).2‖ ≤ ρ_a
+            rw [euc4ToEuc2Prod_euc2ProdToEuc4]
             exact ⟨by simpa [Metric.mem_closedBall, dist_eq_norm] using hu, mem_closedBall_zero_iff.mp hw⟩
         rw [hEq]; exact ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)).image euc2ProdToEuc4CLM.continuous
       have hKa'_sub : {z : Euc4 | ‖(euc4ToEuc2Prod z).1 - c a₀‖ ≤ 2 * r ∧ ‖(euc4ToEuc2Prod z).2‖ ≤ ρ_a} ⊆ U_Ck := fun z ⟨h1, h2⟩ => by
         apply hUCk_sub
         have hu1 : ‖(euc4ToEuc2Prod z).1‖ ≤ 1 := by
           have htri : ‖(euc4ToEuc2Prod z).1‖ ≤ ‖(euc4ToEuc2Prod z).1 - c a₀‖ + ‖c a₀‖ := by
-            have : (euc4ToEuc2Prod z).1 = ((euc4ToEuc2Prod z).1 - c a₀) + c a₀ := by abel
-            conv_lhs => rw [this]; exact norm_add_le _ _
+            simpa [sub_add_cancel] using norm_add_le ((euc4ToEuc2Prod z).1 - c a₀) (c a₀)
           have hr16 : r ≤ δ_col / 16 := min_le_right _ _
           linarith only [htri, h1, hc_in a₀, hr16, hδcol_pos]
         exact ⟨(⟨_, mem_closedBall_zero_iff.mpr hu1⟩, ⟨_, mem_closedBall_zero_iff.mpr (h2.trans (min_le_right _ _))⟩),
@@ -1135,7 +1034,10 @@ theorem exists_transverse_cap_perturbation
       obtain ⟨W_a, inv_a, hWa_open, hKa_Wa, -, -, hFWa_open, hinva_cd, hleft_a, -⟩ :=
         exists_open_diffeo_of_compact_injOn hUCk_open hKa'_cpt hKa'_sub
           Ck.disc.contMDiff_extMap.contMDiffOn hUCk_bij
-          ((hCk_inj a₀).mono fun z ⟨h1, h2⟩ => ⟨by linarith only [h1, hr_pos], h2.trans (by linarith only [min_le_left (ρk / 2) 1, hρk0])⟩)
+          (by
+            refine (hCk_inj a₀).mono ?_
+            rintro z ⟨h1, h2⟩
+            exact ⟨by linarith only [h1, hr_pos], h2.trans (by linarith only [min_le_left (ρk / 2) 1, hρk0])⟩)
       -- (C) Persistence margin `ε_tr` for all previously transverse pairs (`a < k`) and collar disjointness!
       have htrE_margin : ∀ a : {a : Fin N // a.1 < k}, ∀ l : Fin L, ∃ ε > 0, ∀ v : Euc2, ‖v‖ < ε →
           ∀ x ∈ Metric.closedBall (c a.1) (r / 6), ∀ y ∈ KE l,
@@ -1224,10 +1126,13 @@ theorem exists_transverse_cap_perturbation
         have hxb : ‖x - c a₀‖ ≤ r / 6 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
         have hbx1 : boxBump2D (c a₀) r x = 1 := boxBump2D_eq_one_on_core hr_pos hxb
         have hzx_Ka : euc2ProdToEuc4 (x, v) ∈ W_a := hKa_Wa (by
+          change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x, v))).1 - c a₀‖ ≤ 2 * r ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x, v))).2‖ ≤ ρ_a
           rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨by linarith only [hxb, hr_pos], by linarith only [hv_ρa, hρa_pos]⟩)
+        dsimp only at hhit
         have hhit' : Ck.disc.extMap (euc2ProdToEuc4 (x, v)) = β y := by
-          rw [hCk'_ext] at hhit
-          simpa [normalShear4D, euc4ToEuc2Prod_euc2ProdToEuc4, hbx1] using hhit
+          have h0 := hhit
+          rw [hCk'_ext] at h0
+          simpa [normalShear4D, euc4ToEuc2Prod_euc2ProdToEuc4, hbx1] using h0
         have hβy_in : β y ∈ Ck.disc.extMap '' W_a := ⟨euc2ProdToEuc4 (x, v), hzx_Ka, hhit'⟩
         have hinv_v : (euc4ToEuc2Prod (inv_a (β y))).2 = v := by
           rw [← hhit', hleft_a _ hzx_Ka, euc4ToEuc2Prod_euc2ProdToEuc4]
@@ -1276,31 +1181,9 @@ theorem exists_transverse_cap_perturbation
           exact (contMDiffAt_iff_contDiffAt.mp hmd).differentiableAt (by simp)
         -- `L (fderiv (e ∘ α) x u) = euc2ProdToEuc4 (u, 0)` (on `x ∈ ball (c a₀) (r/6)` where `boxBump2D = 1`? Note `x` might be on boundary `‖x - c a₀‖ = r/6`, where `boxBump2D` is still `= 1` on `|u i - c i| ≤ r/6` AND `fderiv (boxBump2D) x = 0` because `boxBump2D = 1` on `[-r/6, r/6]^2`? Better: at `x ∈ closedBall (c a₀) (r/6)`, `‖x - c a₀‖ ≤ r/6 < r/4`,Wait: `smoothBoxBump1D (c - r/2) (c + r/2)` equals `1` on `[c - r/6, c + r/6]`, so on the boundary `|x - c| = r/6` `boxBump2D` has `deriv = 0` since `smoothTransition` is `C^∞` and `= 1` on `[1, ∞)`! Even simpler: `euc4FstCLM (L (fderiv (e ∘ α) x u)) = u` AND `euc4SndCLM (L (fderiv (e ∘ α) x u)) = (fderiv (boxBump2D) x u) • v`, wait — at `‖x - c a₀‖ = r/6`, `smoothBoxBump1D` IS `1` on `[c - r/6, c + r/6]` AND `deriv = 0` at `c ± r/6` because `smoothTransition` is flat at `1`!).
         have hbox_fd : fderiv ℝ (boxBump2D (c a₀) r) x = 0 := by
-          have h1d_flat : ∀ (a b t : ℝ), a < b → a + (b - a) / 3 ≤ t → t ≤ b - (b - a) / 3 →
-              deriv (smoothBoxBump1D a b) t = 0 := fun a b t hab ht1 ht2 => by
-            have hd := (contDiff_smoothBoxBump1D a b).differentiable (by simp) t
-            have hle : smoothBoxBump1D a b t = 1 := smoothBoxBump1D_eq_one_of_mem hab ht1 ht2
-            have hmax : IsLocalMax (smoothBoxBump1D a b) t :=
-              Filter.Eventually.of_forall fun s => (smoothBoxBump1D_bounds a b s).2.trans_eq hle.symm
-            exact hmax.deriv_eq_zero
-          have hxc : ∀ i : Fin 2, |x i - c a₀ i| ≤ r / 6 := fun i =>
-            (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (x - c a₀) i).trans hxb
-          have hd0 : deriv (smoothBoxBump1D (c a₀ 0 - r / 2) (c a₀ 0 + r / 2)) (x 0) = 0 :=
-            h1d_flat _ _ _ (by linarith only [hr_pos]) (by linarith only [(abs_le.mp (hxc 0)).1, hr_pos])
-              (by linarith only [(abs_le.mp (hxc 0)).2, hr_pos])
-          have hd1 : deriv (smoothBoxBump1D (c a₀ 1 - r / 2) (c a₀ 1 + r / 2)) (x 1) = 0 :=
-            h1d_flat _ _ _ (by linarith only [hr_pos]) (by linarith only [(abs_le.mp (hxc 1)).1, hr_pos])
-              (by linarith only [(abs_le.mp (hxc 1)).2, hr_pos])
-          have hfd0 : HasFDerivAt (fun u : Euc2 => smoothBoxBump1D (c a₀ 0 - r / 2) (c a₀ 0 + r / 2) (u 0)) 0 x := by
-            have h1 := ((contDiff_smoothBoxBump1D _ _).differentiable (by simp) (x 0)).hasDerivAt.hasFDerivAt.comp x
-              (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).hasFDerivAt
-            rwa [hd0, ContinuousLinearMap.smulRight_zero, ContinuousLinearMap.zero_comp] at h1
-          have hfd1 : HasFDerivAt (fun u : Euc2 => smoothBoxBump1D (c a₀ 1 - r / 2) (c a₀ 1 + r / 2) (u 1)) 0 x := by
-            have h1 := ((contDiff_smoothBoxBump1D _ _).differentiable (by simp) (x 1)).hasDerivAt.hasFDerivAt.comp x
-              (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).hasFDerivAt
-            rwa [hd1, ContinuousLinearMap.smulRight_zero, ContinuousLinearMap.zero_comp] at h1
-          have hmul := hfd0.mul hfd1
-          simpa [boxBump2D] using hmul.fderiv
+          have hmax : IsLocalMax (boxBump2D (c a₀) r) x :=
+            Filter.Eventually.of_forall fun u => (boxBump2D_bounds (c a₀) r u).2.trans_eq hbx1.symm
+          exact hmax.fderiv_eq_zero
         have hLα : L.comp (fderiv ℝ (e ∘ fun u => Ck'.disc.extMap (euc2ProdToEuc4 (u, 0))) x) =
             euc2ProdToEuc4CLM.comp (ContinuousLinearMap.inl ℝ Euc2 Euc2) := by
           have hev : (inv_a ∘ e.symm) ∘ (e ∘ fun u => Ck'.disc.extMap (euc2ProdToEuc4 (u, 0))) =ᶠ[𝓝 x]
@@ -1312,7 +1195,9 @@ theorem exists_transverse_cap_perturbation
               e.open_source.preimage (Ck'.disc.contMDiff_extMap.continuous.comp
                 (euc2ProdToEuc4CLM.continuous.comp (continuous_id.prodMk continuous_const)))
             filter_upwards [(hopen1.inter hopen2).mem_nhds ⟨by simpa [hbx1] using hzx_Ka, mem_chart_source Euc4 _⟩] with u hu
-            simp only [Function.comp_apply, e.left_inv hu.2, hCk'_ext, normalShear4D, euc4ToEuc2Prod_euc2ProdToEuc4]
+            dsimp only [Function.comp_apply]
+            rw [e.left_inv hu.2]; dsimp only; rw [hCk'_ext]
+            simp only [normalShear4D, euc4ToEuc2Prod_euc2ProdToEuc4, zero_add]
             exact hleft_a _ hu.1
           have h1 : HasFDerivAt (inv_a ∘ e.symm) L ((e ∘ fun u => Ck'.disc.extMap (euc2ProdToEuc4 (u, 0))) x) := by
             change HasFDerivAt _ _ (e (Ck'.disc.extMap (euc2ProdToEuc4 (x, 0)))); rw [hhit]; exact hinv_diff.hasFDerivAt
@@ -1332,7 +1217,7 @@ theorem exists_transverse_cap_perturbation
             fderiv ℝ (fun w => (euc4ToEuc2Prod (inv_a (β w))).2) y := by
           have hev : (euc4SndCLM ∘ (inv_a ∘ e.symm)) ∘ (e ∘ β) =ᶠ[𝓝 y] (fun w => (euc4ToEuc2Prod (inv_a (β w))).2) := by
             have hopen := hβ_cd.continuousOn.isOpen_inter_preimage hUβ e.open_source
-            filter_upwards [hopen.mem_nhds ⟨hy, hhit ▸ mem_chart_source Euc4 _⟩] with w hw
+            filter_upwards [hopen.mem_nhds ⟨hy, by change β y ∈ e.source; rw [← hhit]; exact mem_chart_source Euc4 _⟩] with w hw
             simp only [Function.comp_apply, e.left_inv hw.2]; rfl
           have h1 := (euc4SndCLM.hasFDerivAt.comp (e (β y)) hinv_diff.hasFDerivAt).comp y hβ_diff.hasFDerivAt
           exact (h1.congr_of_eventuallyEq hev.symm).fderiv.symm
@@ -1348,10 +1233,18 @@ theorem exists_transverse_cap_perturbation
           rw [h1]
           have h2 : euc4SndCLM (L (fderiv ℝ (e ∘ β) y u₂)) = euc4SndCLM (L w) := by
             have := DFunLike.congr_fun hLβ u₂; simpa [hu₂] using this
-          rw [← euc2ProdToEuc4_euc4ToEuc2Prod (L w), ← euc2ProdToEuc4_euc4ToEuc2Prod (L (fderiv ℝ (e ∘ β) y u₂))]
-          ext i; fin_cases i <;> simp [u₁, euc2ProdToEuc4, euc4FstCLM, euc4SndCLM] <;>
-            [ring; ring; (have := congrArg (fun p : Euc2 => p 0) h2; simpa [euc4SndCLM] using this.symm);
-             (have := congrArg (fun p : Euc2 => p 1) h2; simpa [euc4SndCLM] using this.symm)]
+          rw [← euc2ProdToEuc4_euc4ToEuc2Prod (L w),
+            ← euc2ProdToEuc4_euc4ToEuc2Prod (euc2ProdToEuc4 (u₁, 0) + L (fderiv ℝ (e ∘ β) y u₂))]
+          congr 1
+          apply Prod.ext
+          · change euc4FstCLM (L w) = euc4FstCLM (euc2ProdToEuc4 (u₁, 0) + L (fderiv ℝ (e ∘ β) y u₂))
+            rw [map_add]
+            have hf : euc4FstCLM (euc2ProdToEuc4 (u₁, 0)) = u₁ := by simp [euc4FstCLM, euc4ToEuc2Prod_euc2ProdToEuc4]
+            rw [hf]; dsimp only [u₁]; rw [map_sub]; abel
+          · change euc4SndCLM (L w) = euc4SndCLM (euc2ProdToEuc4 (u₁, 0) + L (fderiv ℝ (e ∘ β) y u₂))
+            rw [map_add]
+            have hs : euc4SndCLM (euc2ProdToEuc4 (u₁, 0)) = 0 := by simp [euc4SndCLM, euc4ToEuc2Prod_euc2ProdToEuc4]
+            rw [hs, zero_add, h2]
         have hw_eq := hL_bij.1 hLw
         rw [hw_eq]
         exact Submodule.add_mem_sup ⟨u₁, rfl⟩ ⟨u₂, rfl⟩
@@ -1359,8 +1252,8 @@ theorem exists_transverse_cap_perturbation
       refine ⟨Ck', ρ_a / 2, fun u => wk u + boxBump2D (c a₀) r u • v, by positivity, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · intro z
         rw [hCk'_ext, hCk_w]
-        unfold normalShear4D; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
-        congr 1; congr 1; ext <;> [rfl; abel]
+        unfold normalShear4D; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; dsimp only
+        exact congrArg C.disc.extMap (congrArg euc2ProdToEuc4 (Prod.ext rfl (by abel)))
       · intro u
         refine (norm_add_le _ _).trans ?_
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (boxBump2D_bounds _ _ _).1]
@@ -1371,8 +1264,7 @@ theorem exists_transverse_cap_perturbation
         linarith only [hwk_bd u, hbv, hsucc]
       · intro p hp
         have htri : ‖(p.1 : Euc2)‖ ≤ ‖(p.1 : Euc2) - c a₀‖ + ‖c a₀‖ := by
-          have : (p.1 : Euc2) = ((p.1 : Euc2) - c a₀) + c a₀ := by abel
-          conv_lhs => rw [this]; exact norm_add_le _ _
+          simpa [sub_add_cancel] using norm_add_le ((p.1 : Euc2) - c a₀) (c a₀)
         rw [hCk'_out p (by linarith only [htri, hp, hc_r a₀, hr_pos]), hCk_col p hp]
       · rintro _ ⟨p, hp, rfl⟩
         by_cases hpc : ‖(p.1 : Euc2) - c a₀‖ ≤ r
@@ -1497,8 +1389,9 @@ theorem exists_transverse_cap_perturbation
           have : y - c a = (y - c b) - (c a - c b) := by abel
           rw [this]; exact norm_sub_le _ _
         linarith only [htri, hyb', hdist, hr_pos]
-      have hzeq := hC'_inj a (by rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨by linarith only [hxa', hr_pos], by rw [norm_zero]; exact hρ'0.le⟩)
-        (by rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨hya, by rw [norm_zero]; exact hρ'0.le⟩) hhit
+      have hzeq := hC'_inj a
+        (by change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x, 0))).1 - c a‖ ≤ 7 * r / 2 ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x, 0))).2‖ ≤ ρ'; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨by linarith only [hxa', hr_pos], by rw [norm_zero]; exact hρ'0.le⟩)
+        (by change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (y, 0))).1 - c a‖ ≤ 7 * r / 2 ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (y, 0))).2‖ ≤ ρ'; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨hya, by rw [norm_zero]; exact hρ'0.le⟩) hhit
       have hxy : x = y := by
         have := congrArg (fun z => (euc4ToEuc2Prod z).1) hzeq
         simpa [euc4ToEuc2Prod_euc2ProdToEuc4] using this
@@ -1509,7 +1402,7 @@ theorem exists_transverse_cap_perturbation
     · rcases mem_iUnion.mp (hK_cover (mem_closedBall_zero_iff.mpr hx_le)) with ⟨a, hxa⟩
       exact hC'_trE a a.2 l x hxa y hy hhit
     · push Not at hx_le
-      rw [hC'_core_w] at hhit
+      dsimp only at hhit; rw [hC'_core_w] at hhit
       have hx_lo : 1 - 2 * δ_bdy ≤ ‖x‖ := by linarith only [hx_le, hδcol_le_half_bdy, hδbdy_pos]
       have hx_hi : ‖x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx
       have hnot := (hcol_w_in_Wbdy x (w' x) hx_lo hx_hi (hw'_lt x)).2
@@ -1547,8 +1440,9 @@ theorem exists_transverse_cap_perturbation
             have : y.1 - c a = (y.1 - c b) - (c a - c b) := by abel
             rw [this]; exact norm_sub_le _ _
           linarith only [htri, hyb', hlt, hr_pos]
-        have hzeq := hC'_inj a (by rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨by linarith only [hxa', hr_pos], by rw [norm_zero]; exact hρ'0.le⟩)
-          (by rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨hya, by rw [norm_zero]; exact hρ'0.le⟩) hEq
+        have hzeq := hC'_inj a
+          (by change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x.1, 0))).1 - c a‖ ≤ 7 * r / 2 ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (x.1, 0))).2‖ ≤ ρ'; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨by linarith only [hxa', hr_pos], by rw [norm_zero]; exact hρ'0.le⟩)
+          (by change ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (y.1, 0))).1 - c a‖ ≤ 7 * r / 2 ∧ ‖(euc4ToEuc2Prod (euc2ProdToEuc4 (y.1, 0))).2‖ ≤ ρ'; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact ⟨hya, by rw [norm_zero]; exact hρ'0.le⟩) hEq
         have hxy : x.1 = y.1 := by
           have := congrArg (fun z => (euc4ToEuc2Prod z).1) hzeq
           simpa [euc4ToEuc2Prod_euc2ProdToEuc4] using this
@@ -1574,69 +1468,6 @@ end CapNormalBumpTransversality
 
 section CapArcTubeEmbedding
 
-/-- **Open Bijective Neighborhood of `handleToEuc4 '' univ` for any `SmoothCap4D b`**:
-Extracts an open set `U ⊆ Euc4` containing `handleToEuc4 '' Set.univ` on which
-`fderiv (chartAt ∘ C.disc.extMap)` is everywhere bijective. -/
-lemma SmoothCap4D.exists_open_bij_nhds
-    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
-    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) :
-    ∃ U : Set Euc4, IsOpen U ∧ handleToEuc4 '' Set.univ ⊆ U ∧
-      ∀ z ∈ U, Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z) := by
-  let U_all : Set Euc4 := {z : Euc4 | Function.Bijective (fderiv ℝ (chartAt Euc4 (C.disc.extMap z) ∘ C.disc.extMap) z)}
-  refine ⟨interior U_all, isOpen_interior, ?_, fun _ hz => interior_subset hz⟩
-  rintro _ ⟨p, -, rfl⟩
-  let z₀ := handleToEuc4 p
-  let e := chartAt Euc4 (C.disc.extMap z₀)
-  have hU : IsOpen (C.disc.extMap ⁻¹' e.source) := e.open_source.preimage C.disc.contMDiff_extMap.continuous
-  have hcd : ContDiffOn ℝ ∞ (e ∘ C.disc.extMap) (C.disc.extMap ⁻¹' e.source) :=
-    contMDiffOn_iff_contDiffOn.mp
-      ((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).comp
-        C.disc.contMDiff_extMap.contMDiffOn fun _ hz => hz)
-  have hdet_open : IsOpen ((C.disc.extMap ⁻¹' e.source) ∩ {z | LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap ≠ 0}) := by
-    have hcont_fd := hcd.continuousOn_fderiv_of_isOpen hU (by simp)
-    have hcont_det : ContinuousOn (fun z => LinearMap.det (fderiv ℝ (e ∘ C.disc.extMap) z).toLinearMap) (C.disc.extMap ⁻¹' e.source) :=
-      (ContinuousOn.matrix_det (continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j =>
-        (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn
-          ((ContinuousLinearMap.apply ℝ Euc4 ((EuclideanSpace.basisFun (Fin 4) ℝ) j)).continuous.comp_continuousOn hcont_fd))).congr
-        fun z _ => (LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis _).symm
-    exact hcont_det.isOpen_inter_preimage hU isOpen_ne
-  refine mem_interior.mpr ⟨_, fun z hzin => ?_, hdet_open, ⟨mem_chart_source Euc4 _, (det_ne_zero_iff_bijective _).mpr (C.bij_fderiv p)⟩⟩
-  have hbij_e := (det_ne_zero_iff_bijective _).mp hzin.2
-  let ez := chartAt Euc4 (C.disc.extMap z)
-  have htrans_cd : ContDiffAt ℝ ∞ (ez ∘ e.symm) (e (C.disc.extMap z)) :=
-    contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-      (ez.open_source.mem_nhds (by rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _))).comp _
-      ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-        (e.open_target.mem_nhds (e.map_source hzin.1))))
-  have htrans_inv_cd : ContDiffAt ℝ ∞ (e ∘ ez.symm) (ez (C.disc.extMap z)) :=
-    contMDiffAt_iff_contDiffAt.mp (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-      (e.open_source.mem_nhds (by rw [ez.left_inv (mem_chart_source Euc4 _)]; exact hzin.1))).comp _
-      ((contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
-        (ez.open_target.mem_nhds (ez.map_source (mem_chart_source Euc4 _)))))
-  have htrans_bij : Function.Bijective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := by
-    have hev : (e ∘ ez.symm) ∘ (ez ∘ e.symm) =ᶠ[𝓝 (e (C.disc.extMap z))] id := by
-      have hopen' := e.continuousOn_symm.isOpen_inter_preimage e.open_target ez.open_source
-      filter_upwards [hopen'.mem_nhds ⟨e.map_source hzin.1, by change e.symm (e (C.disc.extMap z)) ∈ ez.source; rw [e.left_inv hzin.1]; exact mem_chart_source Euc4 _⟩] with y hy
-      simp only [Function.comp_apply, id_eq]; rw [ez.left_inv hy.2, e.right_inv hy.1]
-    have h1 : (ez ∘ e.symm) (e (C.disc.extMap z)) = ez (C.disc.extMap z) := by simp only [Function.comp_apply, e.left_inv hzin.1]
-    have hcomp_id : (fderiv ℝ (e ∘ ez.symm) (ez (C.disc.extMap z))).comp (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) =
-        ContinuousLinearMap.id ℝ Euc4 :=
-      (((h1 ▸ (htrans_inv_cd.differentiableAt (by simp)).hasFDerivAt).comp (e (C.disc.extMap z))
-        (htrans_cd.differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id _)
-    have hinj : Function.Injective (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))) := fun x y h => by
-      have hx := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L x) hcomp_id
-      have hy := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L y) hcomp_id
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at hx hy
-      rw [← hx, h, hy]
-    exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-  have hev_z : (ez ∘ e.symm) ∘ (e ∘ C.disc.extMap) =ᶠ[𝓝 z] (ez ∘ C.disc.extMap) := by
-    filter_upwards [hU.mem_nhds hzin.1] with w hw; simp only [Function.comp_apply, e.left_inv hw]
-  have hfd_z : fderiv ℝ (ez ∘ C.disc.extMap) z =
-      (fderiv ℝ (ez ∘ e.symm) (e (C.disc.extMap z))).comp (fderiv ℝ (e ∘ C.disc.extMap) z) :=
-    (((htrans_cd.differentiableAt (by simp)).hasFDerivAt.comp z
-      ((hcd.contDiffAt (hU.mem_nhds hzin.1)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq hev_z.symm).fderiv.symm
-  rw [hfd_z]; exact htrans_bij.comp hbij_e
-
 /-- Helper: Euclidean distance between `euc2ProdToEuc4 (u₁, w₁)` and `euc2ProdToEuc4 (u₂, w₂)`. -/
 lemma norm_euc2ProdToEuc4_sub_le (u₁ w₁ u₂ w₂ : Euc2) :
     ‖euc2ProdToEuc4 (u₁, w₁) - euc2ProdToEuc4 (u₂, w₂)‖ ≤ ‖u₁ - u₂‖ + ‖w₁ - w₂‖ := by
@@ -1646,6 +1477,7 @@ lemma norm_euc2ProdToEuc4_sub_le (u₁ w₁ u₂ w₂ : Euc2) :
   nlinarith only [hsq, norm_nonneg (euc2ProdToEuc4 (u₁, w₁) - euc2ProdToEuc4 (u₂, w₂)),
     norm_nonneg (u₁ - u₂), norm_nonneg (w₁ - w₂)]
 
+set_option maxHeartbeats 600000 in
 /-- **Immersed Cap Arc-Tube Embedding (`exists_cap_arc_tube_emb`)**:
 Given ANY `C : SmoothCap4D b` and smooth embedded arc `γ : [0, 1] → ClosedD2` (`γ([0, 1)) ⊂ OpenD2`,
 `‖γ 1‖ = 1`) along which `C.disc.core` has no self-double points, yields uniform thresholds
@@ -1664,10 +1496,9 @@ theorem exists_cap_arc_tube_emb
     ∃ (r_min ρ_max : ℝ) (U_arc : Set Euc2),
       0 < r_min ∧ r_min < 1 ∧ 0 < ρ_max ∧ ρ_max ≤ 1 ∧
       IsOpen U_arc ∧ γ '' Set.Icc (0 : ℝ) 1 ⊆ U_arc ∧
-      ∀ (r_thin ρ_thin : ℝ) (hr_ge : r_min ≤ r_thin) (hr1 : r_thin < 1)
-        (hρ0 : 0 < ρ_thin) (hρ_le : ρ_thin ≤ ρ_max),
-        let C' : SmoothCap4D b := C.thinNormal hρ0 (hρ_le.trans (by linarith only [hρ_le, show ρ_max ≤ 1 from ‹_›]))
-          (lt_of_lt_of_le ‹0 < r_min› hr_ge) hr1
+      ∀ (r_thin ρ_thin : ℝ) (hr0 : 0 < r_thin) (hr_ge : r_min ≤ r_thin) (hr1 : r_thin < 1)
+        (hρ0 : 0 < ρ_thin) (hρ_le : ρ_thin ≤ ρ_max) (hρ1 : ρ_thin ≤ 1),
+        let C' : SmoothCap4D b := C.thinNormal hρ0 hρ1 hr0 hr1
         ∃ (W_tube : Set Euc4) (inv_tube : M → Euc4),
           IsOpen W_tube ∧ IsOpen (C'.disc.extMap '' W_tube) ∧
           ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ C'.disc.extMap W_tube ∧
@@ -1847,9 +1678,7 @@ theorem exists_cap_arc_tube_emb
   have hρmax_le1 : ρ_max ≤ 1 := min_le_left _ _
   refine ⟨r_min, ρ_max, Metric.thickening δ_2 A, hrmin_pos, hrmin_lt1, hρmax_pos, hρmax_le1,
     Metric.isOpen_thickening, Metric.self_subset_thickening hδ2_pos A, ?_⟩
-  intro r_thin ρ_thin hr_ge hr1 hρ0 hρ_le
-  have hρ1 : ρ_thin ≤ 1 := hρ_le.trans hρmax_le1
-  have hr0 : 0 < r_thin := lt_of_lt_of_le hrmin_pos hr_ge
+  intro r_thin ρ_thin hr0 hr_ge hr1 hρ0 hρ_le hρ1
   let C' : SmoothCap4D b := C.thinNormal hρ0 hρ1 hr0 hr1
   let W_tube : Set Euc4 := thinNormalMap4D ρ_thin r_thin ⁻¹' W0
   let inv_tube : M → Euc4 := thinNormalInv4D ρ_thin r_thin ∘ inv0
@@ -1882,8 +1711,7 @@ theorem exists_cap_arc_tube_emb
     · push Not at hle
       have hgt_rin : r_inner < ‖γ t‖ := by
         have htri : ‖u‖ ≤ ‖γ t‖ + ‖u - γ t‖ := by
-          have : u = γ t + (u - γ t) := by abel
-          conv_lhs => rw [this]; exact norm_add_le _ _
+          simpa [add_sub_cancel] using norm_add_le (γ t) (u - γ t)
         have hrm : 1 - (1 - r_inner) / 4 ≤ r_thin :=
           (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans hr_ge))
         linarith only [htri, hle, hrm, hut, hδu_r, hr_inner_lt]
@@ -1923,8 +1751,7 @@ theorem exists_cap_arc_tube_emb
     · push Not at hle
       have hgt_rin : r_in' < ‖γ t‖ := by
         have htri : ‖u‖ ≤ ‖γ t‖ + ‖u - γ t‖ := by
-          have : u = γ t + (u - γ t) := by abel
-          conv_lhs => rw [this]; exact norm_add_le _ _
+          simpa [add_sub_cancel] using norm_add_le (γ t) (u - γ t)
         have hrm : 1 - (1 - r_in') / 4 ≤ r_thin :=
           (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans hr_ge))
         linarith only [htri, hle, hrm, hut, hδ2_r, hrin'_lt]
@@ -1950,7 +1777,9 @@ theorem exists_cap_arc_tube_emb
   refine ⟨W_tube, inv_tube, hWt_open, hImg_eq ▸ hFW0_open,
     C'.disc.contMDiff_extMap.contMDiffOn,
     hTi_cd.contMDiff.comp_contMDiffOn (hImg_eq ▸ hinv0_cd),
-    fun z hz => by dsimp only [inv_tube]; rw [hleft0 _ hz, thinNormalMap4D_leftInv hρ0 hρ1],
+    fun z hz => by
+      change thinNormalInv4D ρ_thin r_thin (inv0 (C.disc.extMap (thinNormalMap4D ρ_thin r_thin z))) = z
+      rw [hleft0 _ hz, thinNormalMap4D_leftInv hρ0 hρ1],
     fun y hy => by
       rw [hImg_eq] at hy
       change C.disc.extMap (thinNormalMap4D ρ_thin r_thin (thinNormalInv4D ρ_thin r_thin (inv0 y))) = y
@@ -1964,9 +1793,12 @@ theorem exists_cap_arc_tube_emb
         p.2.1 (mem_closedBall_zero_iff.mp p.2.2))
     rw [← C'.disc.extMap_eq p] at hEq
     have h1 := congrArg inv_tube hEq
-    have hl1 : inv_tube (C'.disc.extMap z) = z := by dsimp only [inv_tube]; rw [hleft0 _ hz, thinNormalMap4D_leftInv hρ0 hρ1]
+    have hl1 : inv_tube (C'.disc.extMap z) = z := by
+      change thinNormalInv4D ρ_thin r_thin (inv0 (C.disc.extMap (thinNormalMap4D ρ_thin r_thin z))) = z
+      rw [hleft0 _ hz, thinNormalMap4D_leftInv hρ0 hρ1]
     have hl2 : inv_tube (C'.disc.extMap (handleToEuc4 p)) = handleToEuc4 p := by
-      dsimp only [inv_tube]; rw [hleft0 _ hp_Wt, thinNormalMap4D_leftInv hρ0 hρ1]
+      change thinNormalInv4D ρ_thin r_thin (inv0 (C.disc.extMap (thinNormalMap4D ρ_thin r_thin (handleToEuc4 p)))) = handleToEuc4 p
+      rw [hleft0 _ hp_Wt, thinNormalMap4D_leftInv hρ0 hρ1]
     rw [hl1, hl2] at h1; exact h1.symm
   · -- `p.1 ∉ U_tube`: show `thinNormalMap4D (handleToEuc4 p) ∈ thickening η_sep K2`, contradicting `hηsep_sub`!
     have hz_K1 : thinNormalMap4D ρ_thin r_thin z ∈ Metric.thickening η_sep K1 := by
@@ -2007,7 +1839,7 @@ theorem exists_cap_arc_tube_emb
           apply hp_in
           refine Metric.mem_thickening_iff.mpr ⟨a, haA, ?_⟩
           have htri : dist p.1.1 a ≤ dist p.1.1 u1 + dist u1 a := dist_triangle p.1.1 u1 a
-          rw [dist_eq_norm, hp_u1] at htri
+          rw [dist_eq_norm p.1.1 u1, hp_u1] at htri
           linarith only [htri, hda, hle, h1mr, hδ2_u, hδu_pos]
         let s : ℝ := thinNormalScale ρ_thin r_thin ‖(p.1 : Euc2)‖
         have hs0 : 0 ≤ s := le_trans hρ0.le (thinNormalScale_bounds hρ1 _).1
@@ -2025,8 +1857,12 @@ theorem exists_cap_arc_tube_emb
     rcases Metric.mem_thickening_iff.mp hz_K1 with ⟨k1, hk1, hd1⟩
     rcases Metric.mem_thickening_iff.mp hp_K2 with ⟨k2, hk2, hd2⟩
     rw [← C'.disc.extMap_eq p] at hEq
-    exact False.elim (hηsep_sub (Metric.mem_thickening_iff.mpr ⟨(k1, k2), ⟨hk1, hk2⟩, by
-      rw [Prod.dist_eq, max_lt_iff]; exact ⟨hd1, hd2⟩⟩) hEq)
+    have hEq' : C.disc.extMap (thinNormalMap4D ρ_thin r_thin z) =
+        C.disc.extMap (thinNormalMap4D ρ_thin r_thin (handleToEuc4 p)) := hEq
+    have hpair_th : (thinNormalMap4D ρ_thin r_thin z, thinNormalMap4D ρ_thin r_thin (handleToEuc4 p)) ∈
+        Metric.thickening η_sep (K1 ×ˢ K2) :=
+      Metric.mem_thickening_iff.mpr ⟨(k1, k2), ⟨hk1, hk2⟩, by rw [Prod.dist_eq, max_lt_iff]; exact ⟨hd1, hd2⟩⟩
+    exact False.elim (hηsep_sub hpair_th hEq')
 
 /-- **Simultaneous Thinning Disjointness (`exists_thinNormal_disjoint_of_core_and_bdy_disjoint`)**:
 Given two smooth caps `C₁ : SmoothCap4D b₁`, `C₂ : SmoothCap4D b₂` and an arc `γ : [0, 1] → ClosedD2`
@@ -2052,12 +1888,11 @@ theorem exists_thinNormal_disjoint_of_core_and_bdy_disjoint
     ∃ (r_min ρ_max : ℝ) (U_arc : Set Euc2),
       0 < r_min ∧ r_min < 1 ∧ 0 < ρ_max ∧ ρ_max ≤ 1 ∧
       IsOpen U_arc ∧ γ '' Set.Icc (0 : ℝ) 1 ⊆ U_arc ∧
-      ∀ (r_thin ρ_thin : ℝ) (hr_ge : r_min ≤ r_thin) (hr1 : r_thin < 1)
-        (hρ0 : 0 < ρ_thin) (hρ_le : ρ_thin ≤ ρ_max),
-        let C₁' : SmoothCap4D b₁ := C₁.thinNormal hρ0 (hρ_le.trans ‹ρ_max ≤ 1›) (lt_of_lt_of_le ‹0 < r_min› hr_ge) hr1
-        let C₂' : SmoothCap4D b₂ := C₂.thinNormal hρ0 (hρ_le.trans ‹ρ_max ≤ 1›) (lt_of_lt_of_le ‹0 < r_min› hr_ge) hr1
+      ∀ (r_thin ρ_thin : ℝ) (hr0 : 0 < r_thin) (hr_ge : r_min ≤ r_thin) (hr1 : r_thin < 1)
+        (hρ0 : 0 < ρ_thin) (hρ_le : ρ_thin ≤ ρ_max) (hρ1 : ρ_thin ≤ 1),
         ∀ u ∈ U_arc, ‖u‖ ≤ 1 → ∀ w : Euc2, ‖w‖ ≤ 1 →
-          C₁'.disc.extMap (euc2ProdToEuc4 (u, w)) ∉ Set.range C₂'.disc.framing := by
+          (C₁.thinNormal hρ0 hρ1 hr0 hr1).disc.extMap (euc2ProdToEuc4 (u, w)) ∉
+            Set.range (C₂.thinNormal hρ0 hρ1 hr0 hr1).disc.framing := by
   classical
   let A : Set Euc2 := γ '' Set.Icc (0 : ℝ) 1
   have hA_cpt : IsCompact A := isCompact_Icc.image hγ_cd.continuous
@@ -2118,10 +1953,8 @@ theorem exists_thinNormal_disjoint_of_core_and_bdy_disjoint
   have hρmax_le1 : ρ_max ≤ 1 := min_le_left _ _
   refine ⟨r_min, ρ_max, Metric.thickening δ_u A, hrmin_pos, hrmin_lt1, hρmax_pos, hρmax_le1,
     Metric.isOpen_thickening, Metric.self_subset_thickening hδu_pos A, ?_⟩
-  intro r_thin ρ_thin hr_ge hr1 hρ0 hρ_le u hu hu1 w hw1 hmem
+  intro r_thin ρ_thin hr0 hr_ge hr1 hρ0 hρ_le hρ1 u hu hu1 w hw1 hmem
   rcases hmem with ⟨p, hEq⟩
-  have hρ1 : ρ_thin ≤ 1 := hρ_le.trans hρmax_le1
-  have hr0 : 0 < r_thin := lt_of_lt_of_le hrmin_pos hr_ge
   have hρ_η : ρ_thin ≤ η / 4 := hρ_le.trans (min_le_right _ _)
   have hz1_K1 : thinNormalMap4D ρ_thin r_thin (euc2ProdToEuc4 (u, w)) ∈ Metric.thickening η K1 := by
     rcases Metric.mem_thickening_iff.mp hu with ⟨_, ⟨t, ht, rfl⟩, hut⟩
@@ -2138,13 +1971,13 @@ theorem exists_thinNormal_disjoint_of_core_and_bdy_disjoint
     · push Not at hle
       have hgt_rin : r_in < ‖γ t‖ := by
         have htri : ‖u‖ ≤ ‖γ t‖ + ‖u - γ t‖ := by
-          have : u = γ t + (u - γ t) := by abel
-          conv_lhs => rw [this]; exact norm_add_le _ _
+          simpa [add_sub_cancel] using norm_add_le (γ t) (u - γ t)
         have hrm : 1 - (1 - r_in) / 4 ≤ r_thin := (le_max_right _ _).trans ((le_max_right _ _).trans hr_ge)
         linarith only [htri, hle, hrm, hut, hδu_r, hrin_lt]
       have ht_tail : 1 - δ_t ≤ t := by
         by_contra hlt; push Not at hlt
-        linarith only [hrm_max ⟨t, ⟨ht.1, hlt.le⟩, rfl⟩, hgt_rin]
+        have hle_m : ‖γ t‖ ≤ r_in := hrm_max ⟨t, ⟨ht.1, hlt.le⟩, rfl⟩
+        linarith only [hle_m, hgt_rin]
       have hγ1 := hγ_tail t ⟨ht_tail, ht.2⟩
       let s : ℝ := thinNormalScale ρ_thin r_thin ‖u‖
       have hs0 : 0 ≤ s := le_trans hρ0.le (thinNormalScale_bounds hρ1 _).1
@@ -2194,8 +2027,10 @@ theorem exists_thinNormal_disjoint_of_core_and_bdy_disjoint
   rcases Metric.mem_thickening_iff.mp hz1_K1 with ⟨k1, hk1, hd1⟩
   rcases Metric.mem_thickening_iff.mp hz2_K2 with ⟨k2, hk2, hd2⟩
   rw [← (C₂.thinNormal hρ0 hρ1 hr0 hr1).disc.extMap_eq p] at hEq
-  exact hη_sub (Metric.mem_thickening_iff.mpr ⟨(k1, k2), ⟨hk1, hk2⟩, by
-    rw [Prod.dist_eq, max_lt_iff]; exact ⟨hd1, hd2⟩⟩) hEq.symm
+  have hpair_th : (thinNormalMap4D ρ_thin r_thin (euc2ProdToEuc4 (u, w)),
+      thinNormalMap4D ρ_thin r_thin (handleToEuc4 p)) ∈ Metric.thickening η (K1 ×ˢ K2) :=
+    Metric.mem_thickening_iff.mpr ⟨(k1, k2), ⟨hk1, hk2⟩, by rw [Prod.dist_eq, max_lt_iff]; exact ⟨hd1, hd2⟩⟩
+  exact hη_sub hpair_th hEq.symm
 
 end CapArcTubeEmbedding
 
