@@ -6,7 +6,7 @@ import Poincare4DModern.Outer.SimplyConnectedOrientationAndL0Control5D
 Provides:
 1. `exists_euc4_annulus_path`: explicit continuous path in `Euc4` between any two points of a closed
    annulus `{x : Euc4 | R_lo ≤ ‖x‖ ∧ ‖x‖ ≤ R_hi}`.
-2. `ProperControlMapWitness.weakenRadius`: monotonicity in the control radius `δ ≤ δ_in`.
+2. `ProperControlMapWitness.weakenRadius'`: monotonicity in the control radius `δ ≤ δ_in`.
 3. `exists_proper_control_map_cappedCylinder_with_L0_and_endPaths`: upgrades
    `exists_proper_control_map_cappedCylinder_with_L0` to simultaneously expose controlled end-path
    connectivity on BOTH `M₀ = P` (via `D.r₀`, `D.R₀`, `L₀`) and `M₁ = U ≃ₜ Euc4` (via the radial
@@ -26,7 +26,7 @@ open scoped ContinuousMap
 /-! ## Part 1 — Monotonicity of `ProperControlMapWitness` and `Euc4` Annular Paths -/
 
 /-- Monotonicity of `ProperControlMapWitness` under `∀ t, δ t ≤ δ_in t`. -/
-def ProperControlMapWitness.weakenRadius {W : Type*} [TopologicalSpace W]
+def ProperControlMapWitness.weakenRadius' {W : Type*} [TopologicalSpace W]
     {S : SingleEndProperHCobordism W} {δ δ_in : ControlRadius}
     (hδ : ∀ t : HalfLine, δ t ≤ δ_in t)
     (Wctrl : ProperControlMapWitness S δ) :
@@ -914,7 +914,7 @@ theorem exists_proper_control_map_cappedCylinder_with_L0_and_topPaths
     rw [hEq]
     exact hβ s
 
-#print axioms ProperControlMapWitness.weakenRadius
+#print axioms ProperControlMapWitness.weakenRadius'
 #print axioms exists_euc4_annulus_path
 #print axioms exists_proper_control_map_with_extra_homotopy_and_topPaths
 #print axioms exists_proper_control_map_cappedCylinder_with_L0_and_topPaths
