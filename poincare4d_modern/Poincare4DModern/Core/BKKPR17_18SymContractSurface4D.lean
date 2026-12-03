@@ -129,12 +129,12 @@ theorem contractPuncturedTorusSym
       R_tube ≤ 1 / 1024 ∧
       Set.range D.disc.framing ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w ∧
-          (‖torusThickInvV w‖ ≤ 1 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
+          (‖torusThickInvV w‖ ≤ 3 / 2 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
             |(torusThickInvPhi w) 1| ≤ 1 / 64 → (torusThickInvTheta w) 0 < -(1 / 2 : ℝ))})) ∪
-          Set.range C_A.disc.framing ∪ Set.range C_B.disc.framing ∧
+          C_A.symBand ∪ C_B.symBand ∧
       Set.range D.disc.framing ⊆
-        (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range C_A.disc.framing ∪
-          Set.range C_B.disc.framing ∪ V_amb ∧
+        (S.torusMap j '' modelPuncturedTorus4D) ∪ C_A.symBand ∪
+          C_B.symBand ∪ V_amb ∧
       Disjoint (D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2})
         (S.baseMap '' (handleToEuc4 '' puncturedDiscBase S.toThickened.genus S.genus_pos)) := by
   classical
@@ -1143,7 +1143,7 @@ theorem contractPuncturedTorusSym
       · have hwEq' := htor_injW hw.1 (hFbase_phi78 _ hzP).1 (hwEq.trans hyEq.symm)
         have hlt := hw.2.2.1; rw [hwEq'] at hlt; linarith only [hlt, (hFbase_phi78 _ hzP).2.2]
       · rcases hFbase_img _ hzP with hT | hVp
-        · exact Set.disjoint_left.mp hCA_disj hCA (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
+        · exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt hCA) (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
         · rcases hCA with ⟨q, _, hqEq⟩; exact hVp.1.1.2 ⟨q, hqEq.trans hyEq.symm⟩
     · change y ∈ D1.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hyD
       dsimp only [D1] at hyD
@@ -1152,14 +1152,14 @@ theorem contractPuncturedTorusSym
       · have hwEq' := htor_injW hw.1 (hFbase_phi78 _ hzP).1 (hwEq.trans hyEq.symm)
         have hlt := hw.2.2.1; rw [hwEq'] at hlt; linarith only [hlt, (hFbase_phi78 _ hzP).2.2]
       · rcases hFbase_img _ hzP with hT | hVp
-        · exact Set.disjoint_left.mp hCA_disj hCA (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
+        · exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt hCA) (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
         · rcases hCA with ⟨q, _, hqEq⟩; exact hVp.1.1.2 ⟨q, hqEq.trans hyEq.symm⟩
     · change y ∈ D2.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hyD
       rcases hD2_open hyD with ⟨w, hw, hwEq⟩ | hCB
       · have hwEq' := htor_injW hw.1 (hFbase_phi78 _ hzP).1 (hwEq.trans hyEq.symm)
         exact hw.2.2.2 (hwEq' ▸ ⟨handleToEuc4 p, ⟨p, hp', rfl⟩, rfl⟩)
       · rcases hFbase_img _ hzP with hT | hVp
-        · exact Set.disjoint_left.mp hCB_disj hCB (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
+        · exact Set.disjoint_left.mp hCB_disj (C_B.symBandOpen_subset_openInt hCB) (by rw [← hyEq, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))
         · rcases hCB with ⟨q, _, hqEq⟩; exact hVp.1.2 ⟨q, hqEq.trans hyEq.symm⟩
   -- Open seam zone `V_seam` preserving `SymTorusInvariant R_tube`, `0 < φ₀`, AND disjoint from `K_base_M`!
   let W_seam : Set Euc4 := W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w} ∩
@@ -1272,17 +1272,17 @@ theorem contractPuncturedTorusSym
         rw [SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq] at hm
         rcases hDn_open hm with ⟨w, hw, hwEq⟩ | hCA
         · exact hW_not_base_of_phi hw.1 hw.2.2.1 (hwEq.symm ▸ hyB)
-        · exact Set.disjoint_left.mp hCA_disj hCA (by rw [S.thickening_eq]; exact Or.inl hyB)
+        · exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt hCA) (by rw [S.thickening_eq]; exact Or.inl hyB)
       · change D1.disc.framing p ∈ D1.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hm
         dsimp only [D1] at hm
         rw [SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq] at hm
         rcases hDp_open hm with ⟨w, hw, hwEq⟩ | hCA
         · exact hW_not_base_of_phi hw.1 hw.2.2.1 (hwEq.symm ▸ hyB)
-        · exact Set.disjoint_left.mp hCA_disj hCA (by rw [S.thickening_eq]; exact Or.inl hyB)
+        · exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt hCA) (by rw [S.thickening_eq]; exact Or.inl hyB)
       · change D2.disc.framing p ∈ D2.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hm
         rcases hD2_open hm with ⟨w, hw, hwEq⟩ | hCB
         · exact hW_not_base_of_theta hw.1 hw.2.2.1 (hwEq.symm ▸ hyB)
-        · exact Set.disjoint_left.mp hCB_disj hCB (by rw [S.thickening_eq]; exact Or.inl hyB)
+        · exact Set.disjoint_left.mp hCB_disj (C_B.symBandOpen_subset_openInt hCB) (by rw [S.thickening_eq]; exact Or.inl hyB)
     · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
       have hmem := (D_k k).disc.agrees_boundary ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩
       exact (hVseam_k k ⟨⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩, hmem.symm⟩).1.2 hyB
@@ -1307,18 +1307,18 @@ theorem contractPuncturedTorusSym
           rcases hDn_open hopen with ⟨w, ⟨hW, hInv, _, hv0⟩, hwEq⟩ | hCA
           · refine Or.inl (Or.inl ⟨w, ⟨hW, hInv, fun hv1 hφ0 hφ1 => ?_⟩, hwEq⟩)
             have hlt6 := hInv.2.2.2.2.1 ⟨hv1, hφ0, hφ1⟩; linarith only [hv0, hlt6]
-          · rcases hCA with ⟨q, _, hqEq⟩; exact Or.inl (Or.inr ⟨q, hqEq⟩)
+          · exact Or.inl (Or.inr (C_A.symBandOpen_subset_symBand hCA))
         · change D1.disc.framing p ∈ D1.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hopen
           dsimp only [D1] at hopen
           rw [SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq] at hopen
           rcases hDp_open hopen with ⟨w, ⟨hW, hInv, _, hv0⟩, hwEq⟩ | hCA
           · refine Or.inl (Or.inl ⟨w, ⟨hW, hInv, fun hv1 hφ0 hφ1 => ?_⟩, hwEq⟩)
             have hlt6 := hInv.2.2.2.2.1 ⟨hv1, hφ0, hφ1⟩; linarith only [hv0, hlt6]
-          · rcases hCA with ⟨q, _, hqEq⟩; exact Or.inl (Or.inr ⟨q, hqEq⟩)
+          · exact Or.inl (Or.inr (C_A.symBandOpen_subset_symBand hCA))
         · change D2.disc.framing p ∈ D2.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} at hopen
           rcases hD2_open hopen with ⟨w, ⟨hW, hInv, hθ0, _⟩, hwEq⟩ | hCB
           · exact Or.inl (Or.inl ⟨w, ⟨hW, hInv, fun _ _ _ => hθ0⟩, hwEq⟩)
-          · rcases hCB with ⟨q, _, hqEq⟩; exact Or.inr ⟨q, hqEq⟩
+          · exact Or.inr (C_B.symBandOpen_subset_symBand hCB)
       · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
         have hbd := (D_k k).disc.agrees_boundary ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩
         rcases (hVseam_k k ⟨⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩, hbd.symm⟩).2 with ⟨w, ⟨⟨hW, hInv⟩, hφpos⟩, hwEq⟩
@@ -1397,23 +1397,28 @@ theorem symmetricContractSurfaceStage
     (V_amb : Set M) (hVamb_open : IsOpen V_amb)
     (hVamb_tor : ∀ j : Fin S.toThickened.genus, S.torusMap j '' modelPuncturedTorus4D ⊆ V_amb)
     (hVamb_K : Disjoint V_amb K) :
-    ∃ (C : SmoothCap4D b) (r_col : ℝ) (R_tube : Fin S.toThickened.genus → ℝ),
+    ∃ (C : SmoothCap4D b) (r_col : ℝ) (R_tube : Fin S.toThickened.genus → ℝ)
+      (W_tor : Fin S.toThickened.genus → Set Euc4),
       r_col < 1 ∧
       (∀ p : StandardHandle, r_col ≤ ‖(p.1 : Euc2)‖ →
         C.disc.framing p = S.baseMap (handleToEuc4 p)) ∧
       (∀ j : Fin S.toThickened.genus, 0 < R_tube j ∧ R_tube j ≤ 1 / 1024) ∧
-      (∀ (j : Fin S.toThickened.genus) (w : Euc4), w ∈ modelPuncturedTorus4D →
-        (1 / 16 : ℝ) < ‖torusThickInvTheta w - torusBaseE0‖ ^ 2 + ‖torusThickInvPhi w - torusBaseE0‖ ^ 2 →
-        S.torusMap j w ∉ Set.range (S.toThickened.basisA j).map →
-        S.torusMap j w ∉ Set.range (S.toThickened.basisB j).map →
+      (∀ j : Fin S.toThickened.genus,
+        IsOpen (W_tor j) ∧ modelPuncturedTorus4D ⊆ W_tor j ∧ W_tor j ⊆ S.torusOpenDom j ∧
+        Set.InjOn (S.torusMap j) (W_tor j) ∧ S.torusMap j '' W_tor j ⊆ V_amb) ∧
+      Pairwise (fun j₁ j₂ : Fin S.toThickened.genus => Disjoint (S.torusMap j₁ '' W_tor j₁) (S.torusMap j₂ '' W_tor j₂)) ∧
+      (∀ (j : Fin S.toThickened.genus) (w : Euc4), w ∈ W_tor j →
+        S.torusMap j w ∉ S.baseMap '' (handleToEuc4 '' puncturedDiscBase S.toThickened.genus S.genus_pos) →
+        (∀ k : Fin S.toThickened.genus, S.torusMap j w ∉ (C_A k).symBand) →
+        (∀ k : Fin S.toThickened.genus, S.torusMap j w ∉ (C_B k).symBand) →
         S.torusMap j w ∈ Set.range C.disc.framing →
         SymTorusInvariant (R_tube j) w ∧
-          ((torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) → |(torusThickInvPhi w) 1| ≤ 1 / 64 →
-            (torusThickInvTheta w) 0 < -(1 / 2 : ℝ))) ∧
+          (‖torusThickInvV w‖ ≤ 3 / 2 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
+            |(torusThickInvPhi w) 1| ≤ 1 / 64 → (torusThickInvTheta w) 0 < -(1 / 2 : ℝ))) ∧
       Set.range C.disc.framing ⊆
         S.toThickened.thickening ∪
-          (⋃ j : Fin S.toThickened.genus, Set.range (C_A j).disc.framing) ∪
-          (⋃ j : Fin S.toThickened.genus, Set.range (C_B j).disc.framing) ∪ V_amb ∧
+          (⋃ j : Fin S.toThickened.genus, (C_A j).symBand) ∪
+          (⋃ j : Fin S.toThickened.genus, (C_B j).symBand) ∪ V_amb ∧
       C.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
         (S.toThickened.thickening \ Set.range b.map) ∪
           (⋃ j : Fin S.toThickened.genus, (C_A j).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) ∪
@@ -1448,18 +1453,47 @@ theorem symmetricContractSurfaceStage
     exact euc2ProdToEuc4CLM.continuous.comp
       (((continuous_const.add (continuous_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).continuous.comp h3))).smul h1).prodMk
         ((continuous_const.add (continuous_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous.comp h3))).smul h2))
-  -- Isolate each handle's open neighborhood `V_j` from all other handles `k ≠ j`!
-  let V_j : Fin g → Set M := fun j =>
-    V_nb ∩ (⋃ l : {l : Fin g // l ≠ j}, S.torusMap l.1 '' modelPuncturedTorus4D)ᶜ
-  have hVj_open : ∀ j : Fin g, IsOpen (V_j j) := fun j => by
+  -- Isolate each handle's open neighborhood `V_j` PAIRWISE DISJOINTLY inside `V_nb`!
+  have hKtor_cpt : ∀ j : Fin g, IsCompact (S.torusMap j '' modelPuncturedTorus4D) := fun j =>
+    htor_cpt.image_of_continuousOn ((S.contMDiffOn_torusMap j).continuousOn.mono (S.torus_subset_dom j))
+  have hδ_handle : ∀ j : Fin g, ∃ δ > 0,
+      Metric.thickening δ (S.torusMap j '' modelPuncturedTorus4D) ⊆
+        V_nb ∩ (⋃ l : {l : Fin g // l ≠ j}, S.torusMap l.1 '' modelPuncturedTorus4D)ᶜ := fun j => by
     have hcl : IsClosed (⋃ l : {l : Fin g // l ≠ j}, S.torusMap l.1 '' modelPuncturedTorus4D) :=
-      isClosed_iUnion_of_finite fun l =>
-        (htor_cpt.image_of_continuousOn ((S.contMDiffOn_torusMap l.1).continuousOn.mono (S.torus_subset_dom l.1))).isClosed
-    exact hVnb_open.inter hcl.isOpen_compl
-  have hVj_tor : ∀ j : Fin g, S.torusMap j '' modelPuncturedTorus4D ⊆ V_j j := fun j y hy => by
+      isClosed_iUnion_of_finite fun l => (hKtor_cpt l.1).isClosed
+    refine (hKtor_cpt j).exists_thickening_subset_open (hVnb_open.inter hcl.isOpen_compl) fun y hy => ?_
     refine ⟨⟨hVamb_tor j hy, Set.disjoint_left.mp (torusMap_disjoint_bdy S j) hy⟩, ?_⟩
     intro hU; rcases mem_iUnion.mp hU with ⟨⟨l, hne⟩, hl⟩
     exact Set.disjoint_left.mp (S.torus_pw_disjoint hne) hl hy
+  choose δ_h hδh_pos hδh_sub using hδ_handle
+  let sδ : Finset ℝ := Finset.univ.image δ_h
+  have hsδ_ne : sδ.Nonempty := (Finset.univ_nonempty_iff.mpr ⟨⟨0, hg⟩⟩).image _
+  let δ_all : ℝ := sδ.min' hsδ_ne
+  have hδall_pos : 0 < δ_all := by
+    dsimp only [δ_all]; rw [Finset.lt_min'_iff]; intro v hv
+    rcases Finset.mem_image.mp hv with ⟨j, -, rfl⟩; exact hδh_pos j
+  have hδall_le : ∀ j : Fin g, δ_all ≤ δ_h j := fun j =>
+    Finset.min'_le sδ _ (Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩)
+  let V_j : Fin g → Set M := fun j =>
+    Metric.thickening (δ_all / 2) (S.torusMap j '' modelPuncturedTorus4D)
+  have hVj_open : ∀ j : Fin g, IsOpen (V_j j) := fun j => Metric.isOpen_thickening
+  have hVj_sub_Vnb : ∀ j : Fin g, V_j j ⊆ V_nb := fun j =>
+    (Metric.thickening_mono (by linarith only [hδall_pos, hδall_le j]) _).trans
+      ((hδh_sub j).trans inter_subset_left)
+  have hVj_pw : Pairwise (fun j₁ j₂ : Fin g => Disjoint (V_j j₁) (V_j j₂)) := fun j k hjk => by
+    dsimp only; rw [Set.disjoint_left]; intro x hxj hxk
+    rcases Metric.mem_thickening_iff.mp hxj with ⟨a, ha, hda⟩
+    rcases Metric.mem_thickening_iff.mp hxk with ⟨b, hb, hdb⟩
+    have hab : dist b a < δ_h j := by
+      calc dist b a ≤ dist b x + dist x a := dist_triangle b x a
+        _ = dist x b + dist x a := by rw [dist_comm b x]
+        _ < δ_all / 2 + δ_all / 2 := add_lt_add hdb hda
+        _ = δ_all := by ring
+        _ ≤ δ_h j := hδall_le j
+    exact (hδh_sub j (Metric.mem_thickening_iff.mpr ⟨a, ha, hab⟩)).2
+      (mem_iUnion.mpr ⟨⟨k, Ne.symm hjk⟩, hb⟩)
+  have hVj_tor : ∀ j : Fin g, S.torusMap j '' modelPuncturedTorus4D ⊆ V_j j := fun j =>
+    Metric.self_subset_thickening (by positivity) _
   -- Build puncture seam boundaries `b_seam j` and symmetrically contract each handle!
   have hps_base : ∀ (j : Fin g) (p : attachingRegion),
       punctureSeamMap g hg j p ∈ puncturedDiscBase g hg := fun j p k => by
@@ -1531,15 +1565,15 @@ theorem symmetricContractSurfaceStage
       IsOpen W_tor ∧ modelPuncturedTorus4D ⊆ W_tor ∧ W_tor ⊆ S.torusOpenDom j ∧ Set.InjOn (S.torusMap j) W_tor ∧
       S.torusMap j '' W_tor ⊆ V_j j ∧ 0 < R_tube ∧ R_tube ≤ 1 / 1024 ∧
       Set.range D.disc.framing ⊆ (S.torusMap j '' (W_tor ∩ {w | SymTorusInvariant R_tube w ∧
-        (‖torusThickInvV w‖ ≤ 1 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
+        (‖torusThickInvV w‖ ≤ 3 / 2 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
           |(torusThickInvPhi w) 1| ≤ 1 / 64 → (torusThickInvTheta w) 0 < -(1 / 2 : ℝ))})) ∪
-        Set.range (C_A j).disc.framing ∪ Set.range (C_B j).disc.framing ∧
-      Set.range D.disc.framing ⊆ (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range (C_A j).disc.framing ∪
-        Set.range (C_B j).disc.framing ∪ V_j j ∧
+        (C_A j).symBand ∪ (C_B j).symBand ∧
+      Set.range D.disc.framing ⊆ (S.torusMap j '' modelPuncturedTorus4D) ∪ (C_A j).symBand ∪
+        (C_B j).symBand ∪ V_j j ∧
       Disjoint (D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2})
         (S.baseMap '' (handleToEuc4 '' puncturedDiscBase g hg)) := fun j =>
     contractPuncturedTorusSym S j (C_A j) (hCA_disj j) (C_B j) (hCB_disj j) (b_seam j) (hb_seam j)
-      (V_j j) (hVj_open j) (hVj_tor j) (hVnb_K.mono_left inter_subset_left)
+      (V_j j) (hVj_open j) (hVj_tor j) (hVnb_K.mono_left (hVj_sub_Vnb j))
   choose D_handle W_tor R_tube hWtor_open htor_sub_W hW_sub_dom htor_injW hW_sub_Vj hR0 hR_le
     hD_rng_inv hD_rng_M hD_disj using hcontract_j
   -- Outer seam neighborhood `V_outer` preserving `SymTorusInvariant (R_tube j)` and `0 < φ₀` inside EVERY `W_tor j`!
@@ -1626,53 +1660,31 @@ theorem symmetricContractSurfaceStage
       (hVnb_K.mono_left inter_subset_left) (hVnb_b.mono_left inter_subset_left)
   -- Verify EVERY point `w ∈ modelPuncturedTorus4D` away from the puncture seam and `basisA/basisB`
   -- with `S.torusMap j w ∈ Set.range C.disc.framing` satisfies `SymTorusInvariant (R_tube j)` AND the B-wall bound!
-  have hC_sym : ∀ (j : Fin g) (w : Euc4), w ∈ modelPuncturedTorus4D →
-      (1 / 16 : ℝ) < ‖torusThickInvTheta w - torusBaseE0‖ ^ 2 + ‖torusThickInvPhi w - torusBaseE0‖ ^ 2 →
-      S.torusMap j w ∉ Set.range (S.toThickened.basisA j).map →
-      S.torusMap j w ∉ Set.range (S.toThickened.basisB j).map →
+  -- Prove full `W_tor j` invariant + B-wall bound!
+  have hW_pw : Pairwise (fun j₁ j₂ : Fin g => Disjoint (S.torusMap j₁ '' W_tor j₁) (S.torusMap j₂ '' W_tor j₂)) := fun j k hjk =>
+    (hVj_pw hjk).mono (hW_sub_Vj j) (hW_sub_Vj k)
+  have hC_sym : ∀ (j : Fin g) (w : Euc4), w ∈ W_tor j →
+      S.torusMap j w ∉ S.baseMap '' (handleToEuc4 '' puncturedDiscBase g hg) →
+      (∀ k : Fin g, S.torusMap j w ∉ (C_A k).symBand) →
+      (∀ k : Fin g, S.torusMap j w ∉ (C_B k).symBand) →
       S.torusMap j w ∈ Set.range C.disc.framing →
       SymTorusInvariant (R_tube j) w ∧
-        ((torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) → |(torusThickInvPhi w) 1| ≤ 1 / 64 →
-          (torusThickInvTheta w) 0 < -(1 / 2 : ℝ)) := fun j w hw_tor hgt hnotA hnotB hwC => by
-    have hw_v1 : ‖torusThickInvV w‖ ≤ 1 := by
-      rcases hw_tor with ⟨⟨⟨θ, φ⟩, v⟩, _, rfl⟩
-      have hinv := torusThickInv_leftInverse (mem_sphere_zero_iff_norm.mp θ.2)
-        (mem_sphere_zero_iff_norm.mp φ.2) (mem_closedBall_zero_iff.mp v.2)
-      rw [hinv.2.2]; exact mem_closedBall_zero_iff.mp v.2
-    have hw_th : S.torusMap j w ∈ S.toThickened.thickening := by
-      rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, w, hw_tor, rfl⟩)
-    have hnot_CA : ∀ k : Fin g, S.torusMap j w ∉ Set.range (C_A k).disc.framing := fun k ⟨p, hpEq⟩ => by
-      by_cases hlt : ‖(p.1 : Euc2)‖ < 1
-      · exact Set.disjoint_left.mp (hCA_disj k) ⟨p, mem_ball_zero_iff.mpr hlt, hpEq⟩ hw_th
-      · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
-        have hbd := (C_A k).disc.agrees_boundary ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩
-        have hmemA : S.torusMap j w ∈ Set.range (S.toThickened.basisA k).map := ⟨_, hbd.symm.trans hpEq⟩
-        by_cases hkj : k = j
-        · subst hkj; exact hnotA hmemA
-        · exact Set.disjoint_left.mp (S.torus_pw_disjoint hkj) (S.basisA_subset_bdry k hmemA).1 ⟨w, hw_tor, rfl⟩
-    have hnot_CB : ∀ k : Fin g, S.torusMap j w ∉ Set.range (C_B k).disc.framing := fun k ⟨p, hpEq⟩ => by
-      by_cases hlt : ‖(p.1 : Euc2)‖ < 1
-      · exact Set.disjoint_left.mp (hCB_disj k) ⟨p, mem_ball_zero_iff.mpr hlt, hpEq⟩ hw_th
-      · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
-        have hbd := (C_B k).disc.agrees_boundary ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩
-        have hmemB : S.torusMap j w ∈ Set.range (S.toThickened.basisB k).map := ⟨_, hbd.symm.trans hpEq⟩
-        by_cases hkj : k = j
-        · subst hkj; exact hnotB hmemB
-        · exact Set.disjoint_left.mp (S.torus_pw_disjoint hkj) (S.basisB_subset_bdry k hmemB).1 ⟨w, hw_tor, rfl⟩
+        (‖torusThickInvV w‖ ≤ 3 / 2 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
+          |(torusThickInvPhi w) 1| ≤ 1 / 64 → (torusThickInvTheta w) 0 < -(1 / 2 : ℝ)) :=
+    fun j w hwW hnotBase hnot_CA hnot_CB hwC => by
     have hfrom_W : ∀ k : Fin g, S.torusMap j w ∈ S.torusMap k '' (W_tor k ∩ {w' | SymTorusInvariant (R_tube k) w' ∧
-          (‖torusThickInvV w'‖ ≤ 1 → (torusThickInvPhi w') 0 ≤ -(15 / 16 : ℝ) →
+          (‖torusThickInvV w'‖ ≤ 3 / 2 → (torusThickInvPhi w') 0 ≤ -(15 / 16 : ℝ) →
             |(torusThickInvPhi w') 1| ≤ 1 / 64 → (torusThickInvTheta w') 0 < -(1 / 2 : ℝ))}) →
         SymTorusInvariant (R_tube j) w ∧
-          ((torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) → |(torusThickInvPhi w) 1| ≤ 1 / 64 →
-            (torusThickInvTheta w) 0 < -(1 / 2 : ℝ)) := fun k ⟨w', ⟨hWk, hSk, hBwall⟩, hEq⟩ => by
+          (‖torusThickInvV w‖ ≤ 3 / 2 → (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) →
+            |(torusThickInvPhi w) 1| ≤ 1 / 64 → (torusThickInvTheta w) 0 < -(1 / 2 : ℝ)) := fun k ⟨w', ⟨hWk, hSk, hBwall⟩, hEq⟩ => by
       by_cases hkj : k = j
       · subst hkj
-        have hwEq := htor_injW k hWk (htor_sub_W k hw_tor) hEq
-        rw [← hwEq]; exact ⟨hSk, hBwall (hwEq ▸ hw_v1)⟩
-      · have hVk := hW_sub_Vj k ⟨w', hWk, rfl⟩
-        exact False.elim (hVk.2 (mem_iUnion.mpr ⟨⟨j, Ne.symm hkj⟩, w, hw_tor, hEq.symm⟩))
+        have hwEq := htor_injW k hWk hwW hEq
+        rw [← hwEq]; exact ⟨hSk, hBwall⟩
+      · exact False.elim (Set.disjoint_left.mp (hW_pw hkj) ⟨w', hWk, rfl⟩ ⟨w, hwW, hEq.symm⟩)
     rcases hC_rng hwC with (hB | hD) | ⟨_, hV⟩
-    · exact False.elim (torusMap_not_mem_base_of_punct_gt S j hw_tor hgt hB)
+    · exact False.elim (hnotBase hB)
     · rcases mem_iUnion.mp hD with ⟨k, hk⟩
       rcases hD_rng_inv k hk with (hWk | hCA) | hCB
       · exact hfrom_W k hWk
@@ -1682,8 +1694,8 @@ theorem symmetricContractSurfaceStage
       exact hfrom_W k ⟨w', ⟨hWk, hSk, fun _ hφ0 _ => by have hpos : (0 : ℝ) < (torusThickInvPhi w') 0 := hφpos; linarith only [hpos, hφ0]⟩, hEq⟩
   -- Standard ambient range & open-interior containment!
   have hC_rng' : Set.range C.disc.framing ⊆
-      S.toThickened.thickening ∪ (⋃ j : Fin g, Set.range (C_A j).disc.framing) ∪
-        (⋃ j : Fin g, Set.range (C_B j).disc.framing) ∪ V_amb := by
+      S.toThickened.thickening ∪ (⋃ j : Fin g, (C_A j).symBand) ∪
+        (⋃ j : Fin g, (C_B j).symBand) ∪ V_amb := by
     intro y hy
     rcases hC_rng hy with (hB | hD) | hV
     · exact Or.inl (Or.inl (Or.inl (by rw [S.thickening_eq]; exact Or.inl hB)))
@@ -1692,7 +1704,7 @@ theorem symmetricContractSurfaceStage
       · exact Or.inl (Or.inl (Or.inl (by rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, hT⟩))))
       · exact Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨j, hCA⟩)))
       · exact Or.inl (Or.inr (mem_iUnion.mpr ⟨j, hCB⟩))
-      · exact Or.inr hVj.1.1
+      · exact Or.inr (hVj_sub_Vnb j hVj).1
     · exact Or.inr hV.1.1
   have hC_open' : C.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
       (S.toThickened.thickening \ Set.range b.map) ∪
@@ -1703,13 +1715,13 @@ theorem symmetricContractSurfaceStage
     have hy_rng : y ∈ Set.range C.disc.framing := by rcases hy with ⟨p, _, rfl⟩; exact ⟨p, rfl⟩
     rcases hC_rng' hy_rng with ((hTh | hCA) | hCB) | hV
     · exact Or.inl (Or.inl (Or.inl ⟨hTh, hy_nb⟩))
-    · rcases mem_iUnion.mp hCA with ⟨j, ⟨p, rfl⟩⟩
+    · rcases mem_iUnion.mp hCA with ⟨j, ⟨p, _, rfl⟩⟩
       by_cases hlt : ‖(p.1 : Euc2)‖ < 1
       · exact Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨j, p, mem_ball_zero_iff.mpr hlt, rfl⟩)))
       · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
         have hmem := (C_A j).disc.agrees_boundary ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩
         exact Or.inr (hVamb_tor j ((S.basisA_subset_bdry j ⟨_, hmem.symm⟩).1))
-    · rcases mem_iUnion.mp hCB with ⟨j, ⟨p, rfl⟩⟩
+    · rcases mem_iUnion.mp hCB with ⟨j, ⟨p, _, rfl⟩⟩
       by_cases hlt : ‖(p.1 : Euc2)‖ < 1
       · exact Or.inl (Or.inr (mem_iUnion.mpr ⟨j, p, mem_ball_zero_iff.mpr hlt, rfl⟩))
       · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
@@ -1722,7 +1734,9 @@ theorem symmetricContractSurfaceStage
   have hrcol_lt : r_col < 1 := by
     dsimp only [r_col]; rw [Finset.max'_lt_iff]; intro v hv
     rcases Finset.mem_image.mp hv with ⟨j, -, rfl⟩; exact hε_in j
-  refine ⟨C, r_col, R_tube, hrcol_lt, fun p hp => hC_far p fun j => ?_, fun j => ⟨hR0 j, hR_le j⟩, hC_sym, hC_rng', hC_open'⟩
+  refine ⟨C, r_col, R_tube, W_tor, hrcol_lt, fun p hp => hC_far p fun j => ?_, fun j => ⟨hR0 j, hR_le j⟩,
+    fun j => ⟨hWtor_open j, htor_sub_W j, hW_sub_dom j, htor_injW j, (hW_sub_Vj j).trans ((hVj_sub_Vnb j).trans inter_subset_left)⟩,
+    hW_pw, hC_sym, hC_rng', hC_open'⟩
   have hle : ‖punctureCenter g j‖ + (1 + ε_col) * punctureRadius g ≤ r_col :=
     Finset.le_max' sR _ (Finset.mem_image.mpr ⟨j, Finset.mem_univ j, rfl⟩)
   have htri : ‖(p.1 : Euc2)‖ - ‖punctureCenter g j‖ ≤ ‖(p.1 : Euc2) - punctureCenter g j‖ :=

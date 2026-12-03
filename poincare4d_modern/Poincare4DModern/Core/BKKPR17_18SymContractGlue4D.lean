@@ -441,14 +441,14 @@ Encodes all 5 geometric push-off windows simultaneously as an OPEN set in `Euc4`
 seam neighborhood `V_seam` preserves it automatically! -/
 def SymTorusInvariant (R_tube : ℝ) (w : Euc4) : Prop :=
   w ∈ torusThickOpenDom ∧
-  ((‖torusThickInvV w‖ ≤ 1 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
+  ((‖torusThickInvV w‖ ≤ 3 / 2 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
     |(torusThickInvV w) 1| < 1 / 32) ∧
   (w ∉ torusLocalChart4D '' {q : Euc4 | ‖(euc4ToEuc2Prod q).1‖ ≤ R_tube / 3 ∧ ‖(euc4ToEuc2Prod q).2‖ ≤ 1}) ∧
-  ((‖torusThickInvV w‖ ≤ 1 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
+  ((‖torusThickInvV w‖ ≤ 3 / 2 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
     -(5 / 8 : ℝ) < (torusThickInvV w) 0) ∧
-  ((‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
+  ((‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
     (torusThickInvV w) 0 < -(1 / 6 : ℝ)) ∧
-  ((‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
+  ((‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
     (torusThickInvPhi w) 0 < -(1 / 8 : ℝ))
 
 lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvariant R_tube w} := by
@@ -481,19 +481,19 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
       IsOpen (torusThickOpenDom ∩ {w | f w < c}) := fun f c hf =>
     hf.isOpen_inter_preimage isOpen_torusThickOpenDom isOpen_Iio
   have h2 : IsOpen (torusThickOpenDom ∩
-      {w | (‖torusThickInvV w‖ ≤ 1 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
+      {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
         |(torusThickInvV w) 1| < 1 / 32}) := by
     have hEq : torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
           |(torusThickInvV w) 1| < 1 / 32} =
-        (torusThickOpenDom ∩ {w | 1 < ‖torusThickInvV w‖}) ∪
+        (torusThickOpenDom ∩ {w | (3 / 2 : ℝ) < ‖torusThickInvV w‖}) ∪
         ((torusThickOpenDom ∩ {w | -(1 / 2 : ℝ) < (torusThickInvTheta w) 0}) ∩
           (torusThickOpenDom ∩ {w | 0 < (torusThickInvPhi w) 0})) ∪
         (torusThickOpenDom ∩ {w | |(torusThickInvV w) 1| < 1 / 32}) := by
       ext w; simp only [mem_inter_iff, mem_union, mem_setOf_eq]
       constructor
       · rintro ⟨hw, h⟩
-        by_cases hv : 1 < ‖torusThickInvV w‖
+        by_cases hv : (3 / 2 : ℝ) < ‖torusThickInvV w‖
         · exact Or.inl (Or.inl ⟨hw, hv⟩)
         · by_cases hθ : -(1 / 2 : ℝ) < (torusThickInvTheta w) 0
           · by_cases hφ : 0 < (torusThickInvPhi w) 0
@@ -505,7 +505,7 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
         · exact ⟨hw, fun h => h.2.elim (fun h1 => absurd h1 (not_le.mpr hθ)) (fun h2 => absurd h2 (not_le.mpr hφ))⟩
         · exact ⟨hw, fun _ => hv1⟩
     rw [hEq]
-    exact ((hopen_gt _ 1 hvn).union ((hopen_gt _ (-(1 / 2)) hθ0).inter (hopen_gt _ 0 hφ0))).union
+    exact ((hopen_gt _ (3 / 2) hvn).union ((hopen_gt _ (-(1 / 2)) hθ0).inter (hopen_gt _ 0 hφ0))).union
       (hopen_lt _ (1 / 32) (continuous_abs.comp_continuousOn hv1))
   have h3 : IsOpen (torusLocalChart4D '' {q : Euc4 | ‖(euc4ToEuc2Prod q).1‖ ≤ R_tube / 3 ∧
       ‖(euc4ToEuc2Prod q).2‖ ≤ 1})ᶜ := by
@@ -520,19 +520,19 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
       exact ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)).image euc2ProdToEuc4CLM.continuous
     exact (hcpt.image contDiff_torusLocalChart4D.continuous).isClosed.isOpen_compl
   have h4 : IsOpen (torusThickOpenDom ∩
-      {w | (‖torusThickInvV w‖ ≤ 1 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
+      {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
         -(5 / 8 : ℝ) < (torusThickInvV w) 0}) := by
     have hEq : torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
           -(5 / 8 : ℝ) < (torusThickInvV w) 0} =
-        (torusThickOpenDom ∩ {w | 1 < ‖torusThickInvV w‖}) ∪
+        (torusThickOpenDom ∩ {w | (3 / 2 : ℝ) < ‖torusThickInvV w‖}) ∪
         (torusThickOpenDom ∩ {w | 1 / 128 < |(torusThickInvTheta w) 1|}) ∪
         (torusThickOpenDom ∩ {w | 0 < (torusThickInvTheta w) 0}) ∪
         (torusThickOpenDom ∩ {w | -(5 / 8 : ℝ) < (torusThickInvV w) 0}) := by
       ext w; simp only [mem_inter_iff, mem_union, mem_setOf_eq]
       constructor
       · rintro ⟨hw, h⟩
-        by_cases h1 : 1 < ‖torusThickInvV w‖
+        by_cases h1 : (3 / 2 : ℝ) < ‖torusThickInvV w‖
         · exact Or.inl (Or.inl (Or.inl ⟨hw, h1⟩))
         · by_cases h2 : 1 / 128 < |(torusThickInvTheta w) 1|
           · exact Or.inl (Or.inl (Or.inr ⟨hw, h2⟩))
@@ -545,22 +545,22 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
         · exact ⟨hw, fun h => absurd h.2.2 (not_le.mpr h3)⟩
         · exact ⟨hw, fun _ => h4⟩
     rw [hEq]
-    exact (((hopen_gt _ 1 hvn).union (hopen_gt _ (1 / 128) (continuous_abs.comp_continuousOn hθ1))).union
+    exact (((hopen_gt _ (3 / 2) hvn).union (hopen_gt _ (1 / 128) (continuous_abs.comp_continuousOn hθ1))).union
       (hopen_gt _ 0 hθ0)).union (hopen_gt _ (-(5 / 8)) hv0)
   have h5 : IsOpen (torusThickOpenDom ∩
-      {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
+      {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
         (torusThickInvV w) 0 < -(1 / 6 : ℝ)}) := by
     have hEq : torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
           (torusThickInvV w) 0 < -(1 / 6 : ℝ)} =
-        (torusThickOpenDom ∩ {w | 1 < ‖torusThickInvV w‖}) ∪
+        (torusThickOpenDom ∩ {w | (3 / 2 : ℝ) < ‖torusThickInvV w‖}) ∪
         (torusThickOpenDom ∩ {w | -(15 / 16 : ℝ) < (torusThickInvPhi w) 0}) ∪
         (torusThickOpenDom ∩ {w | 1 / 64 < |(torusThickInvPhi w) 1|}) ∪
         (torusThickOpenDom ∩ {w | (torusThickInvV w) 0 < -(1 / 6 : ℝ)}) := by
       ext w; simp only [mem_inter_iff, mem_union, mem_setOf_eq]
       constructor
       · rintro ⟨hw, h⟩
-        by_cases h1 : 1 < ‖torusThickInvV w‖
+        by_cases h1 : (3 / 2 : ℝ) < ‖torusThickInvV w‖
         · exact Or.inl (Or.inl (Or.inl ⟨hw, h1⟩))
         · by_cases h2 : -(15 / 16 : ℝ) < (torusThickInvPhi w) 0
           · exact Or.inl (Or.inl (Or.inr ⟨hw, h2⟩))
@@ -573,22 +573,22 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
         · exact ⟨hw, fun h => absurd h.2.2 (not_le.mpr h3)⟩
         · exact ⟨hw, fun _ => h4⟩
     rw [hEq]
-    exact (((hopen_gt _ 1 hvn).union (hopen_gt _ (-(15 / 16)) hφ0)).union
+    exact (((hopen_gt _ (3 / 2) hvn).union (hopen_gt _ (-(15 / 16)) hφ0)).union
       (hopen_gt _ (1 / 64) (continuous_abs.comp_continuousOn hφ1))).union (hopen_lt _ (-(1 / 6)) hv0)
   have h6 : IsOpen (torusThickOpenDom ∩
-      {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
+      {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
         (torusThickInvPhi w) 0 < -(1 / 8 : ℝ)}) := by
     have hEq : torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
           (torusThickInvPhi w) 0 < -(1 / 8 : ℝ)} =
-        (torusThickOpenDom ∩ {w | 1 < ‖torusThickInvV w‖}) ∪
+        (torusThickOpenDom ∩ {w | (3 / 2 : ℝ) < ‖torusThickInvV w‖}) ∪
         (torusThickOpenDom ∩ {w | -(1 / 2 : ℝ) < (torusThickInvTheta w) 0}) ∪
         (torusThickOpenDom ∩ {w | (torusThickInvV w) 0 < 3 / 4}) ∪
         (torusThickOpenDom ∩ {w | (torusThickInvPhi w) 0 < -(1 / 8 : ℝ)}) := by
       ext w; simp only [mem_inter_iff, mem_union, mem_setOf_eq]
       constructor
       · rintro ⟨hw, h⟩
-        by_cases h1 : 1 < ‖torusThickInvV w‖
+        by_cases h1 : (3 / 2 : ℝ) < ‖torusThickInvV w‖
         · exact Or.inl (Or.inl (Or.inl ⟨hw, h1⟩))
         · by_cases hθ : -(1 / 2 : ℝ) < (torusThickInvTheta w) 0
           · exact Or.inl (Or.inl (Or.inr ⟨hw, hθ⟩))
@@ -601,25 +601,150 @@ lemma isOpen_symTorusInvariant (R_tube : ℝ) : IsOpen {w : Euc4 | SymTorusInvar
         · exact ⟨hw, fun h => absurd h.2.2 (not_le.mpr h2)⟩
         · exact ⟨hw, fun _ => h3⟩
     rw [hEq]
-    exact (((hopen_gt _ 1 hvn).union (hopen_gt _ (-(1 / 2)) hθ0)).union (hopen_lt _ (3 / 4) hv0)).union
+    exact (((hopen_gt _ (3 / 2) hvn).union (hopen_gt _ (-(1 / 2)) hθ0)).union (hopen_lt _ (3 / 4) hv0)).union
       (hopen_lt _ (-(1 / 8)) hφ0)
   have hEq : {w : Euc4 | SymTorusInvariant R_tube w} =
       (torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ ((torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∨ (torusThickInvPhi w) 0 ≤ 0)) →
           |(torusThickInvV w) 1| < 1 / 32}) ∩
       (torusLocalChart4D '' {q : Euc4 | ‖(euc4ToEuc2Prod q).1‖ ≤ R_tube / 3 ∧ ‖(euc4ToEuc2Prod q).2‖ ≤ 1})ᶜ ∩
       (torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ |(torusThickInvTheta w) 1| ≤ 1 / 128 ∧ (torusThickInvTheta w) 0 ≤ 0) →
           -(5 / 8 : ℝ) < (torusThickInvV w) 0}) ∩
       (torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvPhi w) 0 ≤ -(15 / 16 : ℝ) ∧ |(torusThickInvPhi w) 1| ≤ 1 / 64) →
           (torusThickInvV w) 0 < -(1 / 6 : ℝ)}) ∩
       (torusThickOpenDom ∩
-        {w | (‖torusThickInvV w‖ ≤ 1 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
+        {w | (‖torusThickInvV w‖ ≤ 3 / 2 ∧ (torusThickInvTheta w) 0 ≤ -(1 / 2 : ℝ) ∧ (3 / 4 : ℝ) ≤ (torusThickInvV w) 0) →
           (torusThickInvPhi w) 0 < -(1 / 8 : ℝ)}) := by
     ext w; simp only [SymTorusInvariant, mem_inter_iff, mem_compl_iff, mem_setOf_eq]; tauto
   rw [hEq]
   exact (((h2.inter h3).inter h4).inter h5).inter h6
+
+/-- Thin normal band inside a `SmoothCap4D` used by symmetric surface-stage contraction:
+`‖v‖ ≤ 5/8 ∧ |v₁| ≤ 1/16` (strictly containing both `subCapW0 (±1/2) (bendRho * symCs)` and
+`subCapW0 (±1/2) symRhoB`, and strictly separated from `{‖v‖ ≥ 3/4}` and `{|v₁| ≥ 1/8}`)! -/
+def SmoothCap4D.symBand
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) : Set M :=
+  C.disc.framing '' {p : StandardHandle | ‖(p.2 : Euc2)‖ ≤ 5 / 8 ∧ |(p.2 : Euc2) 1| ≤ 1 / 16}
+
+/-- Open-interior thin normal band inside a `SmoothCap4D`:
+`(p.1 : Euc2) ∈ OpenD2 ∧ ‖(p.2 : Euc2)‖ ≤ 5/8 ∧ |(p.2 : Euc2) 1| ≤ 1/16`. -/
+def SmoothCap4D.symBandOpen
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) : Set M :=
+  C.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2 ∧ ‖(p.2 : Euc2)‖ ≤ 5 / 8 ∧ |(p.2 : Euc2) 1| ≤ 1 / 16}
+
+lemma SmoothCap4D.symBandOpen_subset_symBand
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) :
+    C.symBandOpen ⊆ C.symBand := by
+  rintro _ ⟨p, ⟨_, h1, h2⟩, rfl⟩; exact ⟨p, ⟨h1, h2⟩, rfl⟩
+
+lemma SmoothCap4D.symBandOpen_subset_openInt
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) :
+    C.symBandOpen ⊆ C.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} := by
+  rintro _ ⟨p, ⟨hu, _, _⟩, rfl⟩; exact ⟨p, hu, rfl⟩
+
+lemma SmoothCap4D.openInt_subCapW0_subset_symBandOpen
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K}
+    (C : SmoothCap4D b) {α ρ : ℝ} (hρ0 : 0 < ρ) (hαρ : |α| + ρ ≤ 1)
+    (hα_le : |α| ≤ 1 / 2) (hρ_le : ρ ≤ 1 / 16) :
+    (C.subCapW0 hρ0 hαρ).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆ C.symBandOpen := by
+  rintro _ ⟨p, hp, rfl⟩
+  let v : Euc2 := WithLp.toLp 2 ![α + ρ * p.2.1 0, ρ * p.2.1 1]
+  have hv_le1 : ‖(p.2 : Euc2)‖ ≤ 1 := mem_closedBall_zero_iff.mp p.2.2
+  have hv_split : v = WithLp.toLp 2 ![α, 0] + ρ • (p.2 : Euc2) := by ext i; fin_cases i <;> simp [v]
+  have hnα : ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ = |α| := by
+    have hsq : ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ ^ 2 = |α| ^ 2 := by rw [euc2_norm_sq_expand]; simp
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![α, 0] : Euc2), abs_nonneg α]
+  have hv_norm : ‖v‖ ≤ 5 / 8 := by
+    rw [hv_split]
+    calc ‖(WithLp.toLp 2 ![α, 0] : Euc2) + ρ • (p.2 : Euc2)‖
+        ≤ ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ + ‖ρ • (p.2 : Euc2)‖ := norm_add_le _ _
+      _ = |α| + ρ * ‖(p.2 : Euc2)‖ := by rw [hnα, norm_smul, Real.norm_eq_abs, abs_of_pos hρ0]
+      _ ≤ 5 / 8 := by nlinarith only [hα_le, hρ_le, hρ0, hv_le1]
+  have hv1_le : |v 1| ≤ 1 / 16 := by
+    have h1 := PiLp.norm_apply_le (p.2 : Euc2) (1 : Fin 2); rw [Real.norm_eq_abs] at h1
+    change |ρ * p.2.1 1| ≤ 1 / 16; rw [abs_mul, abs_of_pos hρ0]; nlinarith only [h1, hv_le1, hρ0, hρ_le]
+  exact ⟨(p.1, ⟨v, mem_closedBall_zero_iff.mpr (by linarith only [hv_norm])⟩), ⟨hp, hv_norm, hv1_le⟩, rfl⟩
+
+/-- Corresponding thin normal band on the framed attaching circle `FramedDiskBoundary`. -/
+def FramedDiskBoundary.symBand
+    {M : Type} [MetricSpace M] {K : Set M} (b : FramedDiskBoundary M K) : Set M :=
+  b.map '' {p : attachingRegion | ‖(p.1.2 : Euc2)‖ ≤ 5 / 8 ∧ |(p.1.2 : Euc2) 1| ≤ 1 / 16}
+
+lemma SmoothCap4D.symBand_subset_range
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K} (C : SmoothCap4D b) :
+    C.symBand ⊆ Set.range C.disc.framing := by
+  rintro _ ⟨p, _, rfl⟩; exact ⟨p, rfl⟩
+
+lemma FramedDiskBoundary.symBand_subset_range
+    {M : Type} [MetricSpace M] {K : Set M} (b : FramedDiskBoundary M K) :
+    b.symBand ⊆ Set.range b.map := by
+  rintro _ ⟨p, _, rfl⟩; exact ⟨p, rfl⟩
+
+lemma SmoothCap4D.range_subCapW0_subset_symBand
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {b : FramedDiskBoundary M K}
+    (C : SmoothCap4D b) {α ρ : ℝ} (hρ0 : 0 < ρ) (hαρ : |α| + ρ ≤ 1)
+    (hα_le : |α| ≤ 1 / 2) (hρ_le : ρ ≤ 1 / 16) :
+    Set.range (C.subCapW0 hρ0 hαρ).disc.framing ⊆ C.symBand := by
+  rintro _ ⟨p, rfl⟩
+  let v : Euc2 := WithLp.toLp 2 ![α + ρ * p.2.1 0, ρ * p.2.1 1]
+  have hv_le1 : ‖(p.2 : Euc2)‖ ≤ 1 := mem_closedBall_zero_iff.mp p.2.2
+  have hv_split : v = WithLp.toLp 2 ![α, 0] + ρ • (p.2 : Euc2) := by
+    ext i; fin_cases i <;> simp [v]
+  have hnα : ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ = |α| := by
+    have hsq : ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ ^ 2 = |α| ^ 2 := by
+      rw [euc2_norm_sq_expand]; simp
+    nlinarith [norm_nonneg (WithLp.toLp 2 ![α, 0] : Euc2), abs_nonneg α]
+  have hv_norm : ‖v‖ ≤ 5 / 8 := by
+    rw [hv_split]
+    calc ‖(WithLp.toLp 2 ![α, 0] : Euc2) + ρ • (p.2 : Euc2)‖
+        ≤ ‖(WithLp.toLp 2 ![α, 0] : Euc2)‖ + ‖ρ • (p.2 : Euc2)‖ := norm_add_le _ _
+      _ = |α| + ρ * ‖(p.2 : Euc2)‖ := by rw [hnα, norm_smul, Real.norm_eq_abs, abs_of_pos hρ0]
+      _ ≤ 5 / 8 := by nlinarith only [hα_le, hρ_le, hρ0, hv_le1]
+  have hv1_le : |v 1| ≤ 1 / 16 := by
+    have h1 := PiLp.norm_apply_le (p.2 : Euc2) (1 : Fin 2)
+    rw [Real.norm_eq_abs] at h1
+    change |ρ * p.2.1 1| ≤ 1 / 16
+    rw [abs_mul, abs_of_pos hρ0]
+    nlinarith only [h1, hv_le1, hρ0, hρ_le]
+  exact ⟨(p.1, ⟨v, mem_closedBall_zero_iff.mpr (by linarith only [hv_norm])⟩), ⟨hv_norm, hv1_le⟩, rfl⟩
+
+lemma torusThickMap_torusThickInv {w : Euc4} (hw : w ∈ torusThickOpenDom) :
+    torusThickMap (torusThickInvTheta w) (torusThickInvPhi w) (torusThickInvV w) = w := by
+  have h1 : 0 < ‖(euc4ToEuc2Prod w).1‖ := by linarith only [hw.1]
+  have h2 : 0 < ‖(euc4ToEuc2Prod w).2‖ := by linarith only [hw.2.2.1]
+  unfold torusThickMap torusThickInvTheta torusThickInvPhi torusThickInvV
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, smul_smul]
+  have ha : (1 + (1 / 4 : ℝ) * (4 * (‖(euc4ToEuc2Prod w).1‖ - 1))) * ‖(euc4ToEuc2Prod w).1‖⁻¹ = 1 := by
+    field_simp [h1.ne']; ring
+  have hb : (1 + (1 / 4 : ℝ) * (4 * (‖(euc4ToEuc2Prod w).2‖ - 1))) * ‖(euc4ToEuc2Prod w).2‖⁻¹ = 1 := by
+    field_simp [h2.ne']; ring
+  rw [ha, hb, one_smul, one_smul, euc2ProdToEuc4_euc4ToEuc2Prod]
+
+lemma mem_modelPuncturedTorus4D_of_torusThickInv {w : Euc4} (hw : w ∈ torusThickOpenDom)
+    (hv : ‖torusThickInvV w‖ ≤ 1)
+    (hge : (1 / 16 : ℝ) ≤ ‖torusThickInvTheta w - torusBaseE0‖ ^ 2 + ‖torusThickInvPhi w - torusBaseE0‖ ^ 2) :
+    w ∈ modelPuncturedTorus4D := by
+  have h1 : 0 < ‖(euc4ToEuc2Prod w).1‖ := by linarith only [hw.1]
+  have h2 : 0 < ‖(euc4ToEuc2Prod w).2‖ := by linarith only [hw.2.2.1]
+  have hθ : ‖torusThickInvTheta w‖ = 1 := by
+    unfold torusThickInvTheta
+    rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos h1, inv_mul_cancel₀ h1.ne']
+  have hφ : ‖torusThickInvPhi w‖ = 1 := by
+    unfold torusThickInvPhi
+    rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos h2, inv_mul_cancel₀ h2.ne']
+  refine ⟨((⟨torusThickInvTheta w, mem_sphere_zero_iff_norm.mpr hθ⟩,
+    ⟨torusThickInvPhi w, mem_sphere_zero_iff_norm.mpr hφ⟩),
+    ⟨torusThickInvV w, mem_closedBall_zero_iff.mpr hv⟩), ⟨hge, mem_univ _⟩,
+    torusThickMap_torusThickInv hw⟩
 
 end SymContractGlueCore
 
@@ -820,25 +945,25 @@ theorem torusBendCapThin4D
     ∃ D : SmoothCap4D b_out,
       Set.range D.disc.framing ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪
-          Set.range C_A.disc.framing ∧
+          C_A.symBand ∧
       Set.range D.disc.framing ⊆
-        (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range C_A.disc.framing ∪ V_amb ∧
+        (S.torusMap j '' modelPuncturedTorus4D) ∪ C_A.symBand ∪ V_amb ∧
       D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w ∧
           (torusThickInvPhi w) 0 < 7 / 8 ∧ -(1 / 16 : ℝ) < (torusThickInvV w) 0})) ∪
-        (C_A.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) := by
+        C_A.symBandOpen := by
   classical
   have hρ_pos : 0 < bendRho * symCs := mul_pos bendRho_pos symCs_pos
-  have hρ_le : bendRho * symCs ≤ 1 / 8 := by nlinarith only [bendRho_pos, bendRho_le_eighth, symCs_pos, symCs_le]
+  have hρ_le16 : bendRho * symCs ≤ 1 / 16 := by nlinarith only [bendRho_pos, bendRho_le_eighth, symCs_pos, symCs_le]
+  have hρ_le : bendRho * symCs ≤ 1 / 8 := by linarith only [hρ_le16]
   have hαρ_pos : |-(1 / 2 : ℝ)| + bendRho * symCs ≤ 1 := by
     rw [abs_neg, abs_of_pos (by norm_num)]; linarith only [hρ_le]
   have hαρ_neg : |(1 / 2 : ℝ)| + bendRho * symCs ≤ 1 := by
     rw [abs_of_pos (by norm_num)]; linarith only [hρ_le]
   obtain ⟨b_in, D_in, hDin_range, hDin_open, hbin_sub_bA, hb_in_eq⟩ :
       ∃ (b_in : FramedDiskBoundary M K) (D_in : SmoothCap4D b_in),
-        Set.range D_in.disc.framing ⊆ Set.range C_A.disc.framing ∧
-        D_in.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
-          C_A.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ∧
+        Set.range D_in.disc.framing ⊆ C_A.symBand ∧
+        D_in.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆ C_A.symBandOpen ∧
         Set.range b_in.map ⊆ Set.range (S.toThickened.basisA j).map ∧
         (∀ p : attachingRegion,
           b_in.map p = (S.toThickened.basisA j).map
@@ -846,12 +971,13 @@ theorem torusBendCapThin4D
              else subDiscW0AttachingCoord hρ_pos hαρ_neg p)) := by
     rcases hsgn with rfl | rfl
     · refine ⟨_, (C_A.subCapW0 hρ_pos hαρ_pos).flipV0,
-        (SmoothCap4D.range_flipV0 _).trans_subset (C_A.range_subCapW0_subset _ _),
-        (SmoothCap4D.openInt_flipV0 _).trans_subset (C_A.openInt_subCapW0_subset _ _),
+        (SmoothCap4D.range_flipV0 _).trans_subset (C_A.range_subCapW0_subset_symBand _ _ (by norm_num) hρ_le16),
+        (SmoothCap4D.openInt_flipV0 _).trans_subset (C_A.openInt_subCapW0_subset_symBandOpen _ _ (by norm_num) hρ_le16),
         ?_, fun p => by simp [FramedDiskBoundary.flipV0, FramedDiskBoundary.subDiscW0]⟩
       rintro _ ⟨p, rfl⟩; exact ⟨_, rfl⟩
     · refine ⟨_, C_A.subCapW0 hρ_pos hαρ_neg,
-        C_A.range_subCapW0_subset _ _, C_A.openInt_subCapW0_subset _ _,
+        C_A.range_subCapW0_subset_symBand _ _ (by norm_num) hρ_le16,
+        C_A.openInt_subCapW0_subset_symBandOpen _ _ (by norm_num) hρ_le16,
         ?_, fun p => by simp only [FramedDiskBoundary.subDiscW0, show (-1 : ℝ) ≠ 1 by norm_num, ↓reduceIte]; rfl⟩
       rintro _ ⟨p, rfl⟩; exact ⟨_, rfl⟩
   -- Every point of `torusBendNeck4D sgn (scaleV4D symCs z)` satisfies `SymTorusInvariant R_tube`!
@@ -1125,7 +1251,7 @@ theorem torusBendCapThin4D
     rw [Set.disjoint_left]
     rintro _ hy ⟨z, hz, rfl⟩
     have ha := hAnn_map hz.1 hz.2.1 hz.2.2
-    exact Set.disjoint_left.mp hCA_disj (hDin_open hy) (by
+    exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt (hDin_open hy)) (by
       rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _,
         torusBendNeck4D_mem_torus hsgn ha.1 ha.2.1 (ha.2.2.trans (symCs_le.trans (by norm_num))), rfl⟩))
   have hOut_disj_K : Disjoint (F_out '' {z : Euc4 | 1 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧
@@ -1141,7 +1267,7 @@ theorem torusBendCapThin4D
     rw [Set.disjoint_left]
     rintro _ hy ⟨q, hqb⟩
     rw [hb_out q] at hqb
-    exact Set.disjoint_left.mp hCA_disj (hDin_open hy) (by
+    exact Set.disjoint_left.mp hCA_disj (C_A.symBandOpen_subset_openInt (hDin_open hy)) (by
       rw [← hqb, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _, (hq_out_tor q).1, rfl⟩))
   obtain ⟨D, hD_range, hD_open⟩ := attachSmoothAnnulus4D D_in hUout_open hOut_sub hFout_cd hFout_bij
     hFout_inj hAgree_in hAgree_out hDisj_in_out hOut_disj_K hIn_disj_bout
@@ -1565,14 +1691,14 @@ theorem archCapCore4D
     ∃ D : SmoothCap4D b_arch,
       Set.range D.disc.framing ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪
-          Set.range C_B.disc.framing ∧
+          C_B.symBand ∧
       Set.range D.disc.framing ⊆
-        (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range C_B.disc.framing ∪ V_amb ∧
+        (S.torusMap j '' modelPuncturedTorus4D) ∪ C_B.symBand ∪ V_amb ∧
       D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w ∧
           (torusThickInvV w) 0 < -(1 / 6 : ℝ) ∧ (torusThickInvTheta w) 0 < -(1 / 2 : ℝ) ∧
           1 / 32 < ‖archRoofY w - torusBaseE0‖})) ∪
-        (C_B.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) := by
+        C_B.symBandOpen := by
   classical
   -- Puncture centers and radii for `h_arch u = -(mobiusPants2D (8 • flipV0_2D u))`!
   let c : Fin 2 → Euc2 := ![-(1 / 8 : ℝ) • pantsHoleNeg, -(1 / 8 : ℝ) • pantsHolePos32]
@@ -1892,37 +2018,38 @@ theorem archCapCore4D
       · congr 1; simp [subDiscW0AttachingCoord, flipVAttachingCoord, flipV0Attaching, flipV2, flipV0_2D,
           DiscAuto2D.attachingCoord, DiscAuto2D.neg, DiscAuto2D.mobiusPos, DiscAuto2D.flipV0, symRhoB]
   have hDk_open_sub : ∀ k : Fin 2,
-      (D_k k).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
-        C_B.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} := fun k => by
+      (D_k k).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆ C_B.symBandOpen := fun k => by
+    have hρ16 : symRhoB ≤ 1 / 16 := by linarith only [symRhoB_le]
     fin_cases k
     · change D0.disc.framing '' _ ⊆ _
       dsimp only [D0, D0_raw]
       rw [SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq,
         SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.flipV_open_eq]
-      exact C_B.openInt_subCapW0_subset _ _
+      exact C_B.openInt_subCapW0_subset_symBandOpen _ _ (by norm_num) hρ16
     · change D1.disc.framing '' _ ⊆ _
       dsimp only [D1, D1_raw]
       rw [SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.reparamDiscAuto_open_eq,
         SmoothCap4D.reparamDiscAuto_open_eq, SmoothCap4D.openInt_flipV0, SmoothCap4D.flipV_open_eq]
-      exact C_B.openInt_subCapW0_subset _ _
-  have hDk_rng_sub : ∀ k : Fin 2, Set.range (D_k k).disc.framing ⊆ Set.range C_B.disc.framing := fun k => by
+      exact C_B.openInt_subCapW0_subset_symBandOpen _ _ (by norm_num) hρ16
+  have hDk_rng_sub : ∀ k : Fin 2, Set.range (D_k k).disc.framing ⊆ C_B.symBand := fun k => by
+    have hρ16 : symRhoB ≤ 1 / 16 := by linarith only [symRhoB_le]
     fin_cases k
     · change Set.range D0.disc.framing ⊆ _
       dsimp only [D0, D0_raw]
       rw [SmoothCap4D.reparamDiscAuto_range_eq, SmoothCap4D.reparamDiscAuto_range_eq,
         SmoothCap4D.reparamDiscAuto_range_eq, SmoothCap4D.flipV_range_eq]
-      exact C_B.range_subCapW0_subset _ _
+      exact C_B.range_subCapW0_subset_symBand _ _ (by norm_num) hρ16
     · change Set.range D1.disc.framing ⊆ _
       dsimp only [D1, D1_raw]
       rw [SmoothCap4D.reparamDiscAuto_range_eq, SmoothCap4D.reparamDiscAuto_range_eq,
         SmoothCap4D.reparamDiscAuto_range_eq, SmoothCap4D.range_flipV0, SmoothCap4D.flipV_range_eq]
-      exact C_B.range_subCapW0_subset _ _
+      exact C_B.range_subCapW0_subset_symBand _ _ (by norm_num) hρ16
   have hD_open_disj : ∀ k : Fin 2,
       Disjoint ((D_k k).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2})
         (F_base '' (handleToEuc4 '' K_arch)) := fun k => by
     rw [Set.disjoint_left]; rintro _ hyD ⟨z, hz, rfl⟩
     have hm := hKarch_map z hz
-    exact Set.disjoint_left.mp hCB_disj (hDk_open_sub k hyD) (by
+    exact Set.disjoint_left.mp hCB_disj (C_B.symBandOpen_subset_openInt (hDk_open_sub k hyD)) (by
       rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _, (archMap4D_sym_bounds hm.2.1 hm.2.2.1 hm.2.2.2.1).1, rfl⟩))
   -- Open seam zone `W_seam` preserving `SymTorusInvariant R_tube ∧ v₀ < -1/6 ∧ θ₀ < -1/2 ∧ 1/32 < ‖archRoofY - e₀‖`!
   let W_seam : Set Euc4 :=

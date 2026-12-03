@@ -15,13 +15,13 @@ valid for non-nullhomotopic belt and attaching 2-spheres in `S² × S²` and mid
 1. `annularSphereAlgInter`, exact symmetry (`annularSphereAlgInter_comm`), proof irrelevance,
    and compatibility with `CInfFramedSphere.toAnnular`.
 2. Framed sphere operations:
-   - `AnnularCInfFramedSphere.reverseOrient` + exact negation `annularSphereAlgInter_reverseOrient_right`,
-   - `AnnularCInfFramedSphere.shiftFrame` (normal translation & tube shrinking) + `IsRegular`
+   - `AnnularCInfFramedSphere.reverseOrientStep2` + exact negation `annularSphereAlgInter_reverseOrient_rightStep2`,
+   - `AnnularCInfFramedSphere.shiftFrameStep2` (normal translation & tube shrinking) + `IsRegular`
      persistence for small pushoffs,
    - `AnnularCInfFramedSphere.flipNormalFrame` (negates 4D framing Jacobian determinant while keeping
      `core` and `annularSphereAlgInter` identically unchanged),
    - `AnnularCInfFramedSphere.rotNormalFrame` (`SO(2)` rotation of the normal fiber),
-   - `OrientationPreservingS2Diffeo` + `AnnularCInfFramedSphere.reparamS2`, with explicit closed-form
+   - `OrientationPreservingS2Diffeo` + `AnnularCInfFramedSphere.reparamS2Step2`, with explicit closed-form
      `rotZS2`, `rotYS2`, `mobiusZS2`, `mobiusShiftS2`, and `exists_so3_map_to_southPole` /
      `exists_so3_map_to_northPole`.
 3. `AnnularSmoothFramedNeckData` + `toAnnularCInfFramedSphere` (extending from `S² × {‖v‖² ≤ 2}` to
@@ -257,7 +257,7 @@ lemma reflectX0Euc3CLE_ne_zero {x : Euc 3} (hx : x ≠ 0) : reflectX0Euc3CLE x �
   simpa using this
 
 /-- **Orientation-Reversed `AnnularCInfFramedSphere`**: composes `S²` with `reflectX0SphereS2`. -/
-def AnnularCInfFramedSphere.reverseOrient {K : Set M}
+def AnnularCInfFramedSphere.reverseOrientStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) : AnnularCInfFramedSphere M K where
   framing := ⟨fun p => g.framing (reflectX0SphereS2 p.1, p.2),
     g.framing.continuous.comp ((reflectX0SphereS2.continuous.comp continuous_fst).prodMk continuous_snd)⟩
@@ -277,22 +277,22 @@ def AnnularCInfFramedSphere.reverseOrient {K : Set M}
       (fun _ hp => ⟨reflectX0Euc3CLE_ne_zero hp.1, trivial⟩)
   extMap_eq := fun w v => g.extMap_eq (reflectX0SphereS2 w) v
 
-@[simp] lemma AnnularCInfFramedSphere.reverseOrient_core {K : Set M}
+@[simp] lemma AnnularCInfFramedSphere.reverseOrient_coreStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (w : SphereS2) :
-    g.reverseOrient.core w = g.core (reflectX0SphereS2 w) := rfl
+    g.reverseOrientStep2.core w = g.core (reflectX0SphereS2 w) := rfl
 
-lemma AnnularCInfFramedSphere.reverseOrient_range_framing {K : Set M}
+lemma AnnularCInfFramedSphere.reverseOrient_range_framingStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) :
-    Set.range g.reverseOrient.framing = Set.range g.framing := by
+    Set.range g.reverseOrientStep2.framing = Set.range g.framing := by
   ext m; constructor
   · rintro ⟨⟨w, v⟩, rfl⟩; exact ⟨(reflectX0SphereS2 w, v), rfl⟩
   · rintro ⟨⟨w, v⟩, rfl⟩; refine ⟨(reflectX0SphereS2 w, v), ?_⟩
     change g.framing (reflectX0SphereS2 (reflectX0SphereS2 w), v) = g.framing (w, v)
     rw [show reflectX0SphereS2 (reflectX0SphereS2 w) = w from reflectX0SphereS2.left_inv w]
 
-lemma AnnularCInfFramedSphere.reverseOrient_framing_inj {K : Set M}
+lemma AnnularCInfFramedSphere.reverseOrient_framing_injStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : Function.Injective g.framing) :
-    Function.Injective g.reverseOrient.framing := fun a b hEq => by
+    Function.Injective g.reverseOrientStep2.framing := fun a b hEq => by
   have h1 := hg hEq
   exact Prod.ext (reflectX0SphereS2.injective (congrArg Prod.fst h1)) (by simpa using congrArg Prod.snd h1)
 
@@ -342,14 +342,14 @@ private lemma sphereLocalParam4D_reflectX0 (y : SphereS2) (u : Euc 2) :
         Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_one]
       rw [hden, hrx0, hrx1]; ring
 
-lemma AnnularCInfFramedSphere.reverseOrient_isRegular {K : Set M}
+lemma AnnularCInfFramedSphere.reverseOrient_isRegularStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : g.IsRegular) :
-    g.reverseOrient.IsRegular := by
+    g.reverseOrientStep2.IsRegular := by
   intro θ
   let R4 : Euc4 ≃L[ℝ] Euc4 :=
     euc4ProdCLEStep2.trans ((reflectX0Euc2CLEStep2.prodCongr (ContinuousLinearEquiv.refl ℝ (Euc 2))).trans
       euc4ProdCLEStep2.symm)
-  have hcomp : chartAt Euc4 (g.reverseOrient.core θ) ∘ annularLocalFramedMap4D g.reverseOrient θ =
+  have hcomp : chartAt Euc4 (g.reverseOrientStep2.core θ) ∘ annularLocalFramedMap4D g.reverseOrientStep2 θ =
       (chartAt Euc4 (g.core (reflectX0SphereS2 θ)) ∘ annularLocalFramedMap4D g (reflectX0SphereS2 θ)) ∘ R4 := by
     funext z
     change chartAt Euc4 (g.core (reflectX0SphereS2 θ))
@@ -371,14 +371,14 @@ lemma AnnularCInfFramedSphere.reverseOrient_isRegular {K : Set M}
   exact (hg (reflectX0SphereS2 θ)).comp R4.bijective
 
 /-- **Exact Orientation-Reversal Sign Flip on the Right for `AnnularCInfFramedSphere`**: -/
-theorem manifoldTransverseSign4D_annular_reverseOrient_right
+theorem manifoldTransverseSign4D_annular_reverseOrient_rightStep2
     (orient : SmoothOrientation4D M) {K : Set M}
     (g : AnnularCInfFramedSphere M K) (α : Euc 2 → M) (x : Euc 2) (y : SphereS2) :
-    manifoldTransverseSign4D orient α (annularLocalCoreMap4D g.reverseOrient y)
+    manifoldTransverseSign4D orient α (annularLocalCoreMap4D g.reverseOrientStep2 y)
       x (sphereLocalCoord4D y) =
     -manifoldTransverseSign4D orient α (annularLocalCoreMap4D g (reflectX0SphereS2 y))
       x (sphereLocalCoord4D (reflectX0SphereS2 y)) := by
-  have hmap : annularLocalCoreMap4D g.reverseOrient y =
+  have hmap : annularLocalCoreMap4D g.reverseOrientStep2 y =
       annularLocalCoreMap4D g (reflectX0SphereS2 y) ∘ reflectX0Euc2CLEStep2 := by
     funext u
     change g.extMap (reflectX0Euc3CLE (sphereLocalParam4D y u), 0) =
@@ -388,21 +388,21 @@ theorem manifoldTransverseSign4D_annular_reverseOrient_right
   rw [← mul_neg]
   congr 1
   let e := chartAt Euc4 (α x)
-  have hcomp_eq : e ∘ annularLocalCoreMap4D g.reverseOrient y =
+  have hcomp_eq : e ∘ annularLocalCoreMap4D g.reverseOrientStep2 y =
       (e ∘ annularLocalCoreMap4D g (reflectX0SphereS2 y)) ∘ reflectX0Euc2CLEStep2 := by
     rw [hmap]; rfl
-  have hfd_eq : fderiv ℝ (e ∘ annularLocalCoreMap4D g.reverseOrient y) (sphereLocalCoord4D y) =
+  have hfd_eq : fderiv ℝ (e ∘ annularLocalCoreMap4D g.reverseOrientStep2 y) (sphereLocalCoord4D y) =
       (fderiv ℝ (e ∘ annularLocalCoreMap4D g (reflectX0SphereS2 y))
         (sphereLocalCoord4D (reflectX0SphereS2 y))).comp (reflectX0Euc2CLEStep2 : Euc 2 →L[ℝ] Euc 2) := by
     rw [hcomp_eq, reflectX0Euc2CLEStep2.comp_right_fderiv, sphereLocalCoord4D_reflectX0]
   have htd_eq : transverseDiffMap (show 2 + 2 = 4 by norm_num) (e ∘ α)
-        (e ∘ annularLocalCoreMap4D g.reverseOrient y) x (sphereLocalCoord4D y) =
+        (e ∘ annularLocalCoreMap4D g.reverseOrientStep2 y) x (sphereLocalCoord4D y) =
       (transverseDiffMap (show 2 + 2 = 4 by norm_num) (e ∘ α)
         (e ∘ annularLocalCoreMap4D g (reflectX0SphereS2 y)) x
         (sphereLocalCoord4D (reflectX0SphereS2 y))).comp (reflectX2Euc4CLEStep2 : Euc4 →L[ℝ] Euc4) := by
     refine ContinuousLinearMap.ext fun v => ?_
     change fderiv ℝ (e ∘ α) x (projLeft _ v) +
-        fderiv ℝ (e ∘ annularLocalCoreMap4D g.reverseOrient y) (sphereLocalCoord4D y) (projRight _ v) =
+        fderiv ℝ (e ∘ annularLocalCoreMap4D g.reverseOrientStep2 y) (sphereLocalCoord4D y) (projRight _ v) =
       fderiv ℝ (e ∘ α) x (projLeft _ (reflectX2Euc4CLEStep2 v)) +
         fderiv ℝ (e ∘ annularLocalCoreMap4D g (reflectX0SphereS2 y))
           (sphereLocalCoord4D (reflectX0SphereS2 y)) (projRight _ (reflectX2Euc4CLEStep2 v))
@@ -442,7 +442,7 @@ theorem manifoldTransverseSign4D_annular_reverseOrient_right
       rw [hRef, projRight_prodEucEquiv]
     rw [hfd_eq, hL, hR]; rfl
   have hdet_eq : LinearMap.det (transverseDiffMap (show 2 + 2 = 4 by norm_num) (e ∘ α)
-        (e ∘ annularLocalCoreMap4D g.reverseOrient y) x (sphereLocalCoord4D y)).toLinearMap =
+        (e ∘ annularLocalCoreMap4D g.reverseOrientStep2 y) x (sphereLocalCoord4D y)).toLinearMap =
       -LinearMap.det (transverseDiffMap (show 2 + 2 = 4 by norm_num) (e ∘ α)
         (e ∘ annularLocalCoreMap4D g (reflectX0SphereS2 y)) x
         (sphereLocalCoord4D (reflectX0SphereS2 y))).toLinearMap := by
@@ -467,13 +467,13 @@ theorem manifoldTransverseSign4D_annular_reverseOrient_right
     simp [h1, h2, hgt]
 
 /-- **Exact Orientation-Reversal Sign Flip for `annularSphereAlgInter` (Right Argument)**. -/
-theorem annularSphereAlgInter_reverseOrient_right (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
+theorem annularSphereAlgInter_reverseOrient_rightStep2 (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
     (S : AnnularCInfFramedSphere M K₁) (T : AnnularCInfFramedSphere M K₂)
     (hfin : {p : SphereS2 × SphereS2 | S.core p.1 = T.core p.2}.Finite) :
-    ∃ hfinR : {p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrient.core p.2}.Finite,
-      annularSphereAlgInter orient S T.reverseOrient hfinR =
+    ∃ hfinR : {p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrientStep2.core p.2}.Finite,
+      annularSphereAlgInter orient S T.reverseOrientStep2 hfinR =
         -(annularSphereAlgInter orient S T hfin) := by
-  let eRef : ↥{p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrient.core p.2} ≃
+  let eRef : ↥{p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrientStep2.core p.2} ≃
       ↥{p : SphereS2 × SphereS2 | S.core p.1 = T.core p.2} :=
     { toFun := fun p => ⟨(p.1.1, reflectX0SphereS2 p.1.2), p.2⟩
       invFun := fun q => ⟨(q.1.1, reflectX0SphereS2 q.1.2), by
@@ -483,7 +483,7 @@ theorem annularSphereAlgInter_reverseOrient_right (orient : SmoothOrientation4D 
       left_inv := fun p => Subtype.ext (Prod.ext rfl (reflectX0SphereS2.left_inv _))
       right_inv := fun q => Subtype.ext (Prod.ext rfl (reflectX0SphereS2.left_inv _)) }
   have := hfin.to_subtype
-  have hfinR : {p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrient.core p.2}.Finite :=
+  have hfinR : {p : SphereS2 × SphereS2 | S.core p.1 = T.reverseOrientStep2.core p.2}.Finite :=
     Set.finite_coe_iff.mp (Finite.of_equiv _ eRef.symm)
   refine ⟨hfinR, ?_⟩
   unfold annularSphereAlgInter
@@ -494,30 +494,30 @@ theorem annularSphereAlgInter_reverseOrient_right (orient : SmoothOrientation4D 
   rw [← hcomp, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro p _
-  exact manifoldTransverseSign4D_annular_reverseOrient_right orient T
+  exact manifoldTransverseSign4D_annular_reverseOrient_rightStep2 orient T
     (annularLocalCoreMap4D S p.1.1) (sphereLocalCoord4D p.1.1) p.1.2
 
 /-- **Exact Orientation-Reversal Sign Flip for `annularSphereAlgInter` (Left Argument)**. -/
-theorem annularSphereAlgInter_reverseOrient_left (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
+theorem annularSphereAlgInter_reverseOrient_leftStep2 (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
     (S : AnnularCInfFramedSphere M K₁) (T : AnnularCInfFramedSphere M K₂)
     (hfin : {p : SphereS2 × SphereS2 | S.core p.1 = T.core p.2}.Finite) :
-    ∃ hfinR : {p : SphereS2 × SphereS2 | S.reverseOrient.core p.1 = T.core p.2}.Finite,
-      annularSphereAlgInter orient S.reverseOrient T hfinR =
+    ∃ hfinR : {p : SphereS2 × SphereS2 | S.reverseOrientStep2.core p.1 = T.core p.2}.Finite,
+      annularSphereAlgInter orient S.reverseOrientStep2 T hfinR =
         -(annularSphereAlgInter orient S T hfin) := by
   obtain ⟨hfinS, hS⟩ := annularSphereAlgInter_comm orient S T hfin
-  obtain ⟨hfinR1, hR1⟩ := annularSphereAlgInter_reverseOrient_right orient T S hfinS
-  obtain ⟨hfinR2, hR2⟩ := annularSphereAlgInter_comm orient T S.reverseOrient hfinR1
+  obtain ⟨hfinR1, hR1⟩ := annularSphereAlgInter_reverseOrient_rightStep2 orient T S hfinS
+  obtain ⟨hfinR2, hR2⟩ := annularSphereAlgInter_comm orient T S.reverseOrientStep2 hfinR1
   refine ⟨hfinR2, ?_⟩
   rw [hR2, hR1, hS]
 
 end AnnularAlgInter
 
-/-! ## Part 2 — Normal Frame Operations (`shiftFrame`, `flipNormalFrame`, `rotNormalFrame`) -/
+/-! ## Part 2 — Normal Frame Operations (`shiftFrameStep2`, `flipNormalFrame`, `rotNormalFrame`) -/
 
 section AnnularFrameOps
 
 /-- **Shifted-Frame Parallel Pushoff / Shrunk Tube `AnnularCInfFramedSphere`**. -/
-def AnnularCInfFramedSphere.shiftFrame {K : Set M}
+def AnnularCInfFramedSphere.shiftFrameStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K)
     (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1) :
     AnnularCInfFramedSphere M K :=
@@ -549,53 +549,53 @@ def AnnularCInfFramedSphere.shiftFrame {K : Set M}
         (fun _ hp => ⟨hp.1, trivial⟩)
     extMap_eq := fun w v => g.extMap_eq w ⟨v₀ + r₀ • v.1, hmem v⟩ }
 
-lemma AnnularCInfFramedSphere.shiftFrame_core_eq_parallelPushoff {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_core_eq_parallelPushoffStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K)
     (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1) :
-    (g.shiftFrame v₀ r₀ hr₀ hball).core =
+    (g.shiftFrameStep2 v₀ r₀ hr₀ hball).core =
       g.parallelPushoff ⟨v₀, mem_closedBall_zero_iff.mpr (by linarith)⟩ := by
   apply ContinuousMap.ext; intro w
   change g.framing (w, ⟨v₀ + r₀ • 0, _⟩) = g.framing (w, ⟨v₀, _⟩)
   congr 2; apply Subtype.ext; simp
 
-lemma AnnularCInfFramedSphere.shiftFrame_zero_core {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_zero_coreStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖(0 : Euc 2)‖ + r₀ ≤ 1) :
-    (g.shiftFrame 0 r₀ hr₀ hball).core = g.core := by
+    (g.shiftFrameStep2 0 r₀ hr₀ hball).core = g.core := by
   apply ContinuousMap.ext; intro w
   change g.framing (w, ⟨0 + r₀ • 0, _⟩) = g.framing (w, ⟨0, _⟩)
   congr 2; apply Subtype.ext; simp
 
-lemma AnnularCInfFramedSphere.shiftFrame_zero_localCoreMap {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_zero_localCoreMapStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖(0 : Euc 2)‖ + r₀ ≤ 1)
     (θ : SphereS2) :
-    annularLocalCoreMap4D (g.shiftFrame 0 r₀ hr₀ hball) θ = annularLocalCoreMap4D g θ := by
-  funext u; simp [annularLocalCoreMap4D, AnnularCInfFramedSphere.shiftFrame]
+    annularLocalCoreMap4D (g.shiftFrameStep2 0 r₀ hr₀ hball) θ = annularLocalCoreMap4D g θ := by
+  funext u; simp [annularLocalCoreMap4D, AnnularCInfFramedSphere.shiftFrameStep2]
 
-lemma AnnularCInfFramedSphere.shiftFrame_range_subset {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_range_subsetStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K)
     (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1) :
-    Set.range (g.shiftFrame v₀ r₀ hr₀ hball).framing ⊆ Set.range g.framing := by
+    Set.range (g.shiftFrameStep2 v₀ r₀ hr₀ hball).framing ⊆ Set.range g.framing := by
   rintro _ ⟨⟨w, v⟩, rfl⟩; exact ⟨_, rfl⟩
 
-lemma AnnularCInfFramedSphere.shiftFrame_framing_inj {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_framing_injStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : Function.Injective g.framing)
     (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1) :
-    Function.Injective (g.shiftFrame v₀ r₀ hr₀ hball).framing := fun a b hEq => by
-  dsimp only [AnnularCInfFramedSphere.shiftFrame, ContinuousMap.coe_mk] at hEq
+    Function.Injective (g.shiftFrameStep2 v₀ r₀ hr₀ hball).framing := fun a b hEq => by
+  dsimp only [AnnularCInfFramedSphere.shiftFrameStep2, ContinuousMap.coe_mk] at hEq
   have h1 := hg hEq
   have h2 : a.1 = b.1 := by simpa using congrArg Prod.fst h1
   have h3 : v₀ + r₀ • a.2.1 = v₀ + r₀ • b.2.1 := congrArg (fun q : SphereS2 × ClosedD2 => q.2.1) h1
   exact Prod.ext h2 (Subtype.ext (smul_right_injective (Euc 2) hr₀.ne' (add_left_cancel h3)))
 
-lemma AnnularCInfFramedSphere.shiftFrame_disjoint_of_sep {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_disjoint_of_sepStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : Function.Injective g.framing)
     {v₁ v₂ : Euc 2} {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)
     (hb₁ : ‖v₁‖ + r₁ ≤ 1) (hb₂ : ‖v₂‖ + r₂ ≤ 1) (hsep : r₁ + r₂ < ‖v₁ - v₂‖) :
-    Disjoint (Set.range (g.shiftFrame v₁ r₁ hr₁ hb₁).framing)
-             (Set.range (g.shiftFrame v₂ r₂ hr₂ hb₂).framing) := by
+    Disjoint (Set.range (g.shiftFrameStep2 v₁ r₁ hr₁ hb₁).framing)
+             (Set.range (g.shiftFrameStep2 v₂ r₂ hr₂ hb₂).framing) := by
   rw [Set.disjoint_left]
   rintro _ ⟨⟨w₁, u₁⟩, rfl⟩ ⟨⟨w₂, u₂⟩, hEq⟩
-  dsimp only [AnnularCInfFramedSphere.shiftFrame, ContinuousMap.coe_mk] at hEq
+  dsimp only [AnnularCInfFramedSphere.shiftFrameStep2, ContinuousMap.coe_mk] at hEq
   have h1 := hg hEq.symm
   have h2 : v₁ + r₁ • u₁.1 = v₂ + r₂ • u₂.1 := congrArg (fun q : SphereS2 × ClosedD2 => q.2.1) h1
   have hdiff : v₁ - v₂ = r₂ • u₂.1 - r₁ • u₁.1 := by
@@ -654,19 +654,19 @@ lemma chartTransition_bijective_fderiv
     exact h1
   exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
 
-lemma AnnularCInfFramedSphere.shiftFrame_zero_isRegular {K : Set M}
+lemma AnnularCInfFramedSphere.shiftFrame_zero_isRegularStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : g.IsRegular)
     (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖(0 : Euc 2)‖ + r₀ ≤ 1) :
-    (g.shiftFrame 0 r₀ hr₀ hball).IsRegular := by
+    (g.shiftFrameStep2 0 r₀ hr₀ hball).IsRegular := by
   intro θ
   let S4 : Euc4 ≃L[ℝ] Euc4 :=
     euc4ProdCLEStep2.trans
       (((ContinuousLinearEquiv.refl ℝ (Euc 2)).prodCongr
         (scale2CLEStep2 r₀ hr₀.ne')).trans euc4ProdCLEStep2.symm)
-  have hcore : (g.shiftFrame 0 r₀ hr₀ hball).core θ = g.core θ := by
-    rw [g.shiftFrame_zero_core r₀ hr₀ hball]
-  have hcomp : chartAt Euc4 ((g.shiftFrame 0 r₀ hr₀ hball).core θ) ∘
-      annularLocalFramedMap4D (g.shiftFrame 0 r₀ hr₀ hball) θ =
+  have hcore : (g.shiftFrameStep2 0 r₀ hr₀ hball).core θ = g.core θ := by
+    rw [g.shiftFrame_zero_coreStep2 r₀ hr₀ hball]
+  have hcomp : chartAt Euc4 ((g.shiftFrameStep2 0 r₀ hr₀ hball).core θ) ∘
+      annularLocalFramedMap4D (g.shiftFrameStep2 0 r₀ hr₀ hball) θ =
       (chartAt Euc4 (g.core θ) ∘ annularLocalFramedMap4D g θ) ∘ S4 := by
     funext z
     rw [hcore]
@@ -755,20 +755,20 @@ private lemma sphereLocalInv4D_sphereLocalParam4D_near {θ₀ θ : SphereS2}
 
 /-- **Uniform Openness of `IsRegular` Under Small Normal Pushoffs**:
 If `g : AnnularCInfFramedSphere M K` is regular everywhere on `S²`, there exists `ρ_reg > 0`
-such that EVERY `g.shiftFrame v₀ r₀` with `‖v₀‖ < ρ_reg` is also `IsRegular`! -/
-theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegular {K : Set M}
+such that EVERY `g.shiftFrameStep2 v₀ r₀` with `‖v₀‖ < ρ_reg` is also `IsRegular`! -/
+theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegularStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (hg : g.IsRegular) :
     ∃ ρ_reg : ℝ, 0 < ρ_reg ∧
       ∀ (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1),
-        ‖v₀‖ < ρ_reg → (g.shiftFrame v₀ r₀ hr₀ hball).IsRegular := by
+        ‖v₀‖ < ρ_reg → (g.shiftFrameStep2 v₀ r₀ hr₀ hball).IsRegular := by
   classical
   have hloc : ∀ θ₀ : SphereS2, ∃ (U : Set SphereS2) (r : ℝ),
       IsOpen U ∧ θ₀ ∈ U ∧ 0 < r ∧
       ∀ θ ∈ U, ∀ (v₀ : Euc 2) (r₀ : ℝ) (hr₀ : 0 < r₀) (hball : ‖v₀‖ + r₀ ≤ 1),
         ‖v₀‖ < r →
         Function.Bijective
-          (fderiv ℝ (chartAt Euc4 ((g.shiftFrame v₀ r₀ hr₀ hball).core θ) ∘
-              annularLocalFramedMap4D (g.shiftFrame v₀ r₀ hr₀ hball) θ)
+          (fderiv ℝ (chartAt Euc4 ((g.shiftFrameStep2 v₀ r₀ hr₀ hball).core θ) ∘
+              annularLocalFramedMap4D (g.shiftFrameStep2 v₀ r₀ hr₀ hball) θ)
             (euc2ProdToEuc4 (sphereLocalCoord4D θ, (0 : Euc 2)))) := by
     intro θ₀
     let e₀ := chartAt Euc4 (g.core θ₀)
@@ -854,13 +854,13 @@ theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegular {K : Set M}
     have hdet_z₁_ne : LinearMap.det (fderiv ℝ (e₀ ∘ F₀) z₁).toLinearMap ≠ 0 := hz₁_ok.2
     have hF₀_z₁_bij : Function.Bijective (fderiv ℝ (e₀ ∘ F₀) z₁) :=
       bijective_of_det_ne_zero_step2 hdet_z₁_ne
-    have hF₀_z₁_eq : F₀ z₁ = (g.shiftFrame v₀ r₀ hr₀ hball).core θ := by
+    have hF₀_z₁_eq : F₀ z₁ = (g.shiftFrameStep2 v₀ r₀ hr₀ hball).core θ := by
       have hparam : sphereLocalParam4D θ₀ u₁ = θ.1 :=
         sphereLocalParam4D_sphereLocalInv4D θ₀ θ.2 (by
           have h : if 0 ≤ θ₀.1 2 then -1 / 2 < θ.1 2 else θ.1 2 < 1 / 2 := hθ.1
           split_ifs at h ⊢ <;> linarith)
       simp only [F₀, z₁, annularLocalFramedMap4D, euc4ToEuc2Prod_euc2ProdToEuc4, hparam]
-      rw [g.shiftFrame_core_eq_parallelPushoff]
+      rw [g.shiftFrame_core_eq_parallelPushoffStep2]
       exact g.extMap_eq θ ⟨v₀, mem_closedBall_zero_iff.mpr (by linarith)⟩
     -- Build source reparametrization `Φ_src : Euc4 → Euc4` near `z_θ` sending `z_θ ↦ z₁`:
     obtain ⟨hψ_cd, hψinv_cd, hψ_at, hev_id, hev_param⟩ :=
@@ -925,13 +925,13 @@ theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegular {K : Set M}
         rw [← hcomp, hid] at h1; exact h1
       exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
     -- Compare `chartAt p ∘ annularLocalFramedMap4D g_s θ` with `(chartAt p ∘ e₀.symm) ∘ (e₀ ∘ F₀) ∘ Φ_src`:
-    let p : M := (g.shiftFrame v₀ r₀ hr₀ hball).core θ
+    let p : M := (g.shiftFrameStep2 v₀ r₀ hr₀ hball).core θ
     let e_p := chartAt Euc4 p
     have he_p : e_p ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc4)) ∞ M :=
       IsManifold.chart_mem_maximalAtlas p
     have hp_src0 : p ∈ e₀.source := by dsimp only [p]; rwa [← hF₀_z₁_eq]
     have hp_srcp : p ∈ e_p.source := mem_chart_source Euc4 p
-    have hev_map : (e_p ∘ annularLocalFramedMap4D (g.shiftFrame v₀ r₀ hr₀ hball) θ) =ᶠ[𝓝 z_θ]
+    have hev_map : (e_p ∘ annularLocalFramedMap4D (g.shiftFrameStep2 v₀ r₀ hr₀ hball) θ) =ᶠ[𝓝 z_θ]
         ((e_p ∘ e₀.symm) ∘ ((e₀ ∘ F₀) ∘ Φ_src)) := by
       have hev1 := hev_param.comp_tendsto ht_fst_zθ
       have hev2 : ∀ᶠ z in 𝓝 z_θ, F₀ (Φ_src z) ∈ e₀.source :=
@@ -957,7 +957,7 @@ theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegular {K : Set M}
       have h := fderiv_comp z_θ (by rw [hΦ_pt]; exact hF₀_cd.differentiableAt (by simp))
         (hΦ_cd.differentiableAt (by simp))
       rwa [hΦ_pt] at h
-    have hfd_tot : fderiv ℝ (e_p ∘ annularLocalFramedMap4D (g.shiftFrame v₀ r₀ hr₀ hball) θ) z_θ =
+    have hfd_tot : fderiv ℝ (e_p ∘ annularLocalFramedMap4D (g.shiftFrameStep2 v₀ r₀ hr₀ hball) θ) z_θ =
         (fderiv ℝ (e_p ∘ e₀.symm) (e₀ p)).comp ((fderiv ℝ (e₀ ∘ F₀) z₁).comp (fderiv ℝ Φ_src z_θ)) := by
       rw [hev_map.fderiv_eq]
       have hF₀_diff_at : DifferentiableAt ℝ (e₀ ∘ F₀) (Φ_src z_θ) := by
@@ -969,7 +969,7 @@ theorem AnnularCInfFramedSphere.exists_small_shiftFrame_isRegular {K : Set M}
       have h := fderiv_comp z_θ (by rw [hval_in]; exact hτ_cd.differentiableAt (by simp)) hdiff_in
       rw [hval_in, hfd_inner] at h
       exact h
-    change Function.Bijective (fderiv ℝ (e_p ∘ annularLocalFramedMap4D (g.shiftFrame v₀ r₀ hr₀ hball) θ) z_θ)
+    change Function.Bijective (fderiv ℝ (e_p ∘ annularLocalFramedMap4D (g.shiftFrameStep2 v₀ r₀ hr₀ hball) θ) z_θ)
     rw [hfd_tot]
     exact hτ_bij.comp (hF₀_z₁_bij.comp hΦ_bij)
   choose U r hU hθU hr hspec using hloc
@@ -1207,7 +1207,7 @@ structure OrientationPreservingS2Diffeo where
         (sphereLocalCoord4D w)).toLinearMap
 
 /-- Reparametrize an `AnnularCInfFramedSphere` along an orientation-preserving `S²` diffeomorphism. -/
-def AnnularCInfFramedSphere.reparamS2 {K : Set M}
+def AnnularCInfFramedSphere.reparamS2Step2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (φ : OrientationPreservingS2Diffeo) :
     AnnularCInfFramedSphere M K where
   framing := ⟨fun p => g.framing (φ.toHomeo p.1, p.2),
@@ -1228,39 +1228,39 @@ def AnnularCInfFramedSphere.reparamS2 {K : Set M}
       (fun _ hp => ⟨φ.maps_ne_zero _ hp.1, trivial⟩)
   extMap_eq := fun w v => by rw [φ.extFun_eq w]; exact g.extMap_eq (φ.toHomeo w) v
 
-@[simp] lemma AnnularCInfFramedSphere.reparamS2_core {K : Set M}
+@[simp] lemma AnnularCInfFramedSphere.reparamS2_coreStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (φ : OrientationPreservingS2Diffeo) (w : SphereS2) :
-    (g.reparamS2 φ).core w = g.core (φ.toHomeo w) := rfl
+    (g.reparamS2Step2 φ).core w = g.core (φ.toHomeo w) := rfl
 
-lemma AnnularCInfFramedSphere.reparamS2_range_framing {K : Set M}
+lemma AnnularCInfFramedSphere.reparamS2_range_framingStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (φ : OrientationPreservingS2Diffeo) :
-    Set.range (g.reparamS2 φ).framing = Set.range g.framing := by
+    Set.range (g.reparamS2Step2 φ).framing = Set.range g.framing := by
   ext m; constructor
   · rintro ⟨⟨w, v⟩, rfl⟩; exact ⟨(φ.toHomeo w, v), rfl⟩
   · rintro ⟨⟨w, v⟩, rfl⟩; exact ⟨(φ.toHomeo.symm w, v), by
       change g.framing (φ.toHomeo (φ.toHomeo.symm w), v) = g.framing (w, v)
       rw [φ.toHomeo.apply_symm_apply]⟩
 
-lemma AnnularCInfFramedSphere.reparamS2_range_core {K : Set M}
+lemma AnnularCInfFramedSphere.reparamS2_range_coreStep2 {K : Set M}
     (g : AnnularCInfFramedSphere M K) (φ : OrientationPreservingS2Diffeo) :
-    Set.range (g.reparamS2 φ).core = Set.range g.core := by
+    Set.range (g.reparamS2Step2 φ).core = Set.range g.core := by
   ext m; constructor
   · rintro ⟨w, rfl⟩; exact ⟨φ.toHomeo w, rfl⟩
   · rintro ⟨w, rfl⟩; exact ⟨φ.toHomeo.symm w, by
       change g.core (φ.toHomeo (φ.toHomeo.symm w)) = g.core w
       rw [φ.toHomeo.apply_symm_apply]⟩
 
-lemma AnnularCInfFramedSphere.reparamS2_framing_inj {K : Set M}
+lemma AnnularCInfFramedSphere.reparamS2_framing_injStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : Function.Injective g.framing)
     (φ : OrientationPreservingS2Diffeo) :
-    Function.Injective (g.reparamS2 φ).framing := fun a b hEq => by
+    Function.Injective (g.reparamS2Step2 φ).framing := fun a b hEq => by
   have h1 := hg hEq
   exact Prod.ext (φ.toHomeo.injective (congrArg Prod.fst h1)) (by simpa using congrArg Prod.snd h1)
 
-lemma AnnularCInfFramedSphere.reparamS2_isRegular {K : Set M}
+lemma AnnularCInfFramedSphere.reparamS2_isRegularStep2 {K : Set M}
     {g : AnnularCInfFramedSphere M K} (hg : g.IsRegular)
     (φ : OrientationPreservingS2Diffeo) :
-    (g.reparamS2 φ).IsRegular := by
+    (g.reparamS2Step2 φ).IsRegular := by
   intro w
   let T2 : Euc 2 → Euc 2 := fun u => sphereLocalInv4D (φ.toHomeo w) (φ.extFun (sphereLocalParam4D w u))
   let T4 : Euc4 → Euc4 := fun z => euc2ProdToEuc4 (T2 (euc4ToEuc2Prod z).1, (euc4ToEuc2Prod z).2)
@@ -1324,7 +1324,7 @@ lemma AnnularCInfFramedSphere.reparamS2_isRegular {K : Set M}
       rfl
     rw [hfd]
     exact euc4ProdCLEStep2.symm.bijective.comp ((hT2_bij.prodMap Function.bijective_id).comp euc4ProdCLEStep2.bijective)
-  have hev : (chartAt Euc4 ((g.reparamS2 φ).core w) ∘ annularLocalFramedMap4D (g.reparamS2 φ) w) =ᶠ[𝓝 z₀]
+  have hev : (chartAt Euc4 ((g.reparamS2Step2 φ).core w) ∘ annularLocalFramedMap4D (g.reparamS2Step2 φ) w) =ᶠ[𝓝 z₀]
       ((chartAt Euc4 (g.core (φ.toHomeo w)) ∘ annularLocalFramedMap4D g (φ.toHomeo w)) ∘ T4) := by
     have hopen : IsOpen {u : Euc 2 | if 0 ≤ (φ.toHomeo w).1 2
         then -1 < (φ.extFun (sphereLocalParam4D w u)) 2
@@ -1359,7 +1359,7 @@ lemma AnnularCInfFramedSphere.reparamS2_isRegular {K : Set M}
     have hinv := sphereLocalParam4D_sphereLocalInv4D (φ.toHomeo w) hmem (by split_ifs at hz' ⊢ <;> linarith)
     dsimp only [T2]
     rw [hinv]
-  have hfd_tot : fderiv ℝ (chartAt Euc4 ((g.reparamS2 φ).core w) ∘ annularLocalFramedMap4D (g.reparamS2 φ) w) z₀ =
+  have hfd_tot : fderiv ℝ (chartAt Euc4 ((g.reparamS2Step2 φ).core w) ∘ annularLocalFramedMap4D (g.reparamS2Step2 φ) w) z₀ =
       (fderiv ℝ (chartAt Euc4 (g.core (φ.toHomeo w)) ∘ annularLocalFramedMap4D g (φ.toHomeo w)) z₁).comp
         (fderiv ℝ T4 z₀) := by
     rw [hev.fderiv_eq]
@@ -1367,17 +1367,17 @@ lemma AnnularCInfFramedSphere.reparamS2_isRegular {K : Set M}
       (by rw [hT4_pt]; exact (contDiffAt_chart_annularLocalFramedMap4D g (φ.toHomeo w)).differentiableAt (by simp))
       (hT4_cd.differentiableAt (by simp))
     rwa [hT4_pt] at h
-  change Function.Bijective (fderiv ℝ (chartAt Euc4 ((g.reparamS2 φ).core w) ∘
-    annularLocalFramedMap4D (g.reparamS2 φ) w) z₀)
+  change Function.Bijective (fderiv ℝ (chartAt Euc4 ((g.reparamS2Step2 φ).core w) ∘
+    annularLocalFramedMap4D (g.reparamS2Step2 φ) w) z₀)
   rw [hfd_tot]
   exact (hg (φ.toHomeo w)).comp hT4_bij
 
 /-- Orientation-preserving `S²` reparametrization preserves `manifoldTransverseSign4D` on the right! -/
-theorem manifoldTransverseSign4D_annular_reparamS2_right
+theorem manifoldTransverseSign4D_annular_reparamS2_rightStep2
     (orient : SmoothOrientation4D M) {K : Set M}
     (g : AnnularCInfFramedSphere M K) (φ : OrientationPreservingS2Diffeo)
     (α : Euc 2 → M) (x : Euc 2) (w : SphereS2) (hEq : α x = g.core (φ.toHomeo w)) :
-    manifoldTransverseSign4D orient α (annularLocalCoreMap4D (g.reparamS2 φ) w)
+    manifoldTransverseSign4D orient α (annularLocalCoreMap4D (g.reparamS2Step2 φ) w)
       x (sphereLocalCoord4D w) =
     manifoldTransverseSign4D orient α (annularLocalCoreMap4D g (φ.toHomeo w))
       x (sphereLocalCoord4D (φ.toHomeo w)) := by
@@ -1392,7 +1392,7 @@ theorem manifoldTransverseSign4D_annular_reparamS2_right
       rw [sphereLocalParam4D_apply_coord, φ.extFun_eq]
     exact ContDiffAt.comp (g := sphereLocalInv4D (φ.toHomeo w)) (sphereLocalCoord4D w)
       (hval.symm ▸ contDiffAt_sphereLocalInv4D (φ.toHomeo w)) h1
-  have hev : annularLocalCoreMap4D (g.reparamS2 φ) w =ᶠ[𝓝 (sphereLocalCoord4D w)]
+  have hev : annularLocalCoreMap4D (g.reparamS2Step2 φ) w =ᶠ[𝓝 (sphereLocalCoord4D w)]
       (annularLocalCoreMap4D g (φ.toHomeo w) ∘ T2) := by
     have hopen : IsOpen {u : Euc 2 | if 0 ≤ (φ.toHomeo w).1 2
         then -1 < (φ.extFun (sphereLocalParam4D w u)) 2
@@ -1421,11 +1421,11 @@ theorem manifoldTransverseSign4D_annular_reparamS2_right
   dsimp only [manifoldTransverseSign4D]
   congr 1
   let e := chartAt Euc4 (α x)
-  have hfd_eq : fderiv ℝ (e ∘ annularLocalCoreMap4D (g.reparamS2 φ) w) (sphereLocalCoord4D w) =
+  have hfd_eq : fderiv ℝ (e ∘ annularLocalCoreMap4D (g.reparamS2Step2 φ) w) (sphereLocalCoord4D w) =
       fderiv ℝ ((e ∘ annularLocalCoreMap4D g (φ.toHomeo w)) ∘ T2) (sphereLocalCoord4D w) :=
     (hev.fun_comp e).fderiv_eq
   have htd_eq : transverseSign (show 2 + 2 = 4 by norm_num) (e ∘ α)
-        (e ∘ annularLocalCoreMap4D (g.reparamS2 φ) w) x (sphereLocalCoord4D w) =
+        (e ∘ annularLocalCoreMap4D (g.reparamS2Step2 φ) w) x (sphereLocalCoord4D w) =
       transverseSign (show 2 + 2 = 4 by norm_num) (e ∘ α)
         ((e ∘ annularLocalCoreMap4D g (φ.toHomeo w)) ∘ T2) x (sphereLocalCoord4D w) := by
     unfold transverseSign transverseDiffMap; rw [hfd_eq]
@@ -1442,14 +1442,14 @@ theorem manifoldTransverseSign4D_annular_reparamS2_right
   rw [transverseSign_comp_right_pos_det hf₂_diff (hT2_cd.differentiableAt (by simp)) (φ.det_pos w), hT2_pt]
 
 /-- Orientation-preserving `S²` reparametrization preserves `annularSphereAlgInter` identically! -/
-theorem annularSphereAlgInter_reparamS2_right (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
+theorem annularSphereAlgInter_reparamS2_rightStep2 (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
     (S : AnnularCInfFramedSphere M K₁) (T : AnnularCInfFramedSphere M K₂)
     (φ : OrientationPreservingS2Diffeo)
     (hfin : {p : SphereS2 × SphereS2 | S.core p.1 = T.core p.2}.Finite) :
-    ∃ hfinP : {p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2 φ).core p.2}.Finite,
-      annularSphereAlgInter orient S (T.reparamS2 φ) hfinP =
+    ∃ hfinP : {p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2Step2 φ).core p.2}.Finite,
+      annularSphereAlgInter orient S (T.reparamS2Step2 φ) hfinP =
         annularSphereAlgInter orient S T hfin := by
-  let eRep : ↥{p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2 φ).core p.2} ≃
+  let eRep : ↥{p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2Step2 φ).core p.2} ≃
       ↥{p : SphereS2 × SphereS2 | S.core p.1 = T.core p.2} :=
     { toFun := fun p => ⟨(p.1.1, φ.toHomeo p.1.2), p.2⟩
       invFun := fun q => ⟨(q.1.1, φ.toHomeo.symm q.1.2), by
@@ -1458,7 +1458,7 @@ theorem annularSphereAlgInter_reparamS2_right (orient : SmoothOrientation4D M) {
       left_inv := fun p => Subtype.ext (Prod.ext rfl (φ.toHomeo.left_inv _))
       right_inv := fun q => Subtype.ext (Prod.ext rfl (φ.toHomeo.right_inv _)) }
   have := hfin.to_subtype
-  have hfinP : {p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2 φ).core p.2}.Finite :=
+  have hfinP : {p : SphereS2 × SphereS2 | S.core p.1 = (T.reparamS2Step2 φ).core p.2}.Finite :=
     Set.finite_coe_iff.mp (Finite.of_equiv _ eRep.symm)
   refine ⟨hfinP, ?_⟩
   unfold annularSphereAlgInter
@@ -1471,7 +1471,7 @@ theorem annularSphereAlgInter_reparamS2_right (orient : SmoothOrientation4D M) {
   intro p _
   have hEq : annularLocalCoreMap4D S p.1.1 (sphereLocalCoord4D p.1.1) = T.core (φ.toHomeo p.1.2) := by
     rw [annularLocalCoreMap4D_apply_coord]; exact p.2
-  exact manifoldTransverseSign4D_annular_reparamS2_right orient T φ
+  exact manifoldTransverseSign4D_annular_reparamS2_rightStep2 orient T φ
     (annularLocalCoreMap4D S p.1.1) (sphereLocalCoord4D p.1.1) p.1.2 hEq
 
 /-- Composition of orientation-preserving `S²` diffeomorphisms. -/
@@ -2412,7 +2412,7 @@ lemma rotYS2_apply (β : ℝ) (hβ : |β| ≤ Real.pi) (w : SphereS2) :
   ext i; fin_cases i <;> simp [rotY3CLE, hcos2, hsin2] <;> ring
 
 /-- Canonical south pole `(0, 0, -1) ∈ SphereS2`. -/
-def southPoleS2 : SphereS2 :=
+def southPoleS2Step2 : SphereS2 :=
   ⟨WithLp.toLp 2 ![(0 : ℝ), 0, -1], by
     rw [mem_sphereS2_iff_norm_eq_one, EuclideanSpace.norm_eq, Fin.sum_univ_three]; simp⟩
 
@@ -2457,16 +2457,16 @@ theorem exists_so3_map_to_northPole (q : SphereS2) :
   · change -Real.sin (-β) * q1.1 0 + Real.cos (-β) * q1.1 2 = 1
     rw [Real.sin_neg, Real.cos_neg, hsin, hcos]; nlinarith
 
-/-- **Any `q ∈ SphereS2` can be mapped to `southPoleS2` by an `OrientationPreservingS2Diffeo`!** -/
+/-- **Any `q ∈ SphereS2` can be mapped to `southPoleS2Step2` by an `OrientationPreservingS2Diffeo`!** -/
 theorem exists_so3_map_to_southPole (q : SphereS2) :
-    ∃ φ : OrientationPreservingS2Diffeo, φ.toHomeo q = southPoleS2 := by
+    ∃ φ : OrientationPreservingS2Diffeo, φ.toHomeo q = southPoleS2Step2 := by
   obtain ⟨φ₁, hφ₁⟩ := exists_so3_map_to_northPole q
   have hpi : |Real.pi| ≤ Real.pi := by simp [abs_of_pos Real.pi_pos]
   refine ⟨(rotYS2 Real.pi hpi).comp φ₁, ?_⟩
   apply Subtype.ext
-  change ((rotYS2 Real.pi hpi).toHomeo (φ₁.toHomeo q)).1 = southPoleS2.1
+  change ((rotYS2 Real.pi hpi).toHomeo (φ₁.toHomeo q)).1 = southPoleS2Step2.1
   rw [hφ₁, rotYS2_apply]
-  ext i; fin_cases i <;> simp [rotY3CLE, northPoleS2, southPoleS2]
+  ext i; fin_cases i <;> simp [rotY3CLE, northPoleS2, southPoleS2Step2]
 
 /-- **Hyperbolic Möbius Scaling `mobiusZFun a` along the `z`-axis** (`|a| < 1`):
 Maps `S² → S²` smoothly with `(w₂) ↦ (w₂ + a) / (1 + a w₂)`. -/
@@ -2909,15 +2909,15 @@ def mobiusShiftS2 (a : Euc 2) : OrientationPreservingS2Diffeo where
       change (mobiusShiftFun a w.1) 2 > -1
       rw [hwN, mobiusShiftFun_northPole]; norm_num [northPoleS2])
     (fun w hw => by
-      have hwS : w = southPoleS2 := by
+      have hwS : w = southPoleS2Step2 := by
         have hsq := sphereS2_norm_sq_coords w
         apply Subtype.ext; ext i; fin_cases i
         · change w.1 0 = 0; nlinarith [sq_nonneg (w.1 0), sq_nonneg (w.1 1)]
         · change w.1 1 = 0; nlinarith [sq_nonneg (w.1 0), sq_nonneg (w.1 1)]
         · exact hw
       change (mobiusShiftFun a w.1) 2 < 1
-      have h0 : sphereS2HemisphereMinus 0 = southPoleS2.1 := by
-        ext i; fin_cases i <;> simp [sphereS2HemisphereMinus, stereoDenom, southPoleS2]
+      have h0 : sphereS2HemisphereMinus 0 = southPoleS2Step2.1 := by
+        ext i; fin_cases i <;> simp [sphereS2HemisphereMinus, stereoDenom, southPoleS2Step2]
       rw [hwS, ← h0, mobiusShiftFun_hemisphereMinus, zero_add]
       change (a 0 ^ 2 + a 1 ^ 2 - 1) / (1 + a 0 ^ 2 + a 1 ^ 2) < 1
       have hd : 0 < 1 + a 0 ^ 2 + a 1 ^ 2 := by positivity
@@ -3626,19 +3626,19 @@ theorem annularSphereAlgInter_smoothFramedNeck_right (orient : SmoothOrientation
     hAvoidNeck hT1_polar hT2_polar hfin1 hfin2
 
 /-- **Exact Annular Ambient-Neck Handle-Slide Subtraction (`-1` Slide)**:
-`annularSphereAlgInter orient S (T₁ #_N T₂.reverseOrient) = annularSphereAlgInter orient S T₁ - annularSphereAlgInter orient S T₂`! -/
+`annularSphereAlgInter orient S (T₁ #_N T₂.reverseOrientStep2) = annularSphereAlgInter orient S T₁ - annularSphereAlgInter orient S T₂`! -/
 theorem annularSphereAlgInter_smoothFramedNeck_neg_right (orient : SmoothOrientation4D M) {K₁ K₂ : Set M}
     (S : AnnularCInfFramedSphere M K₁) {T₁ T₂ : AnnularCInfFramedSphere M K₂}
-    (N : AnnularSmoothFramedNeckData T₁ T₂.reverseOrient)
+    (N : AnnularSmoothFramedNeckData T₁ T₂.reverseOrientStep2)
     (hAvoidNeck : ∀ (x y : SphereS2), |y.1 2| ≤ 3 / 4 → S.core x ≠ N.toAnnularCInfFramedSphere.core y)
     (hT1_polar : ∀ (x y : SphereS2), S.core x = T₁.core y → 3 / 4 < y.1 2)
-    (hT2_polar : ∀ (x y : SphereS2), S.core x = T₂.reverseOrient.core y → y.1 2 < -3 / 4)
+    (hT2_polar : ∀ (x y : SphereS2), S.core x = T₂.reverseOrientStep2.core y → y.1 2 < -3 / 4)
     (hfin1 : {p : SphereS2 × SphereS2 | S.core p.1 = T₁.core p.2}.Finite)
     (hfin2 : {p : SphereS2 × SphereS2 | S.core p.1 = T₂.core p.2}.Finite) :
     ∃ hfinG : {p : SphereS2 × SphereS2 | S.core p.1 = N.toAnnularCInfFramedSphere.core p.2}.Finite,
       annularSphereAlgInter orient S N.toAnnularCInfFramedSphere hfinG =
         annularSphereAlgInter orient S T₁ hfin1 - annularSphereAlgInter orient S T₂ hfin2 := by
-  obtain ⟨hfinR, hR⟩ := annularSphereAlgInter_reverseOrient_right orient S T₂ hfin2
+  obtain ⟨hfinR, hR⟩ := annularSphereAlgInter_reverseOrient_rightStep2 orient S T₂ hfin2
   obtain ⟨hfinG, hG⟩ := annularSphereAlgInter_smoothFramedNeck_right orient S N
     hAvoidNeck hT1_polar hT2_polar hfin1 hfinR
   refine ⟨hfinG, ?_⟩

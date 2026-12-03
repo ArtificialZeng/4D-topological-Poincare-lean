@@ -619,29 +619,27 @@ theorem torusRoofCapB4D
     (hVamb_K : Disjoint V_amb K)
     (D_tube : SmoothCap4D b_tube)
     (hDtube_rng_inv : Set.range D_tube.disc.framing ⊆
-      (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪ Set.range C_B.disc.framing)
+      (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪ C_B.symBand)
     (hDtube_rng_M : Set.range D_tube.disc.framing ⊆
-      (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range C_B.disc.framing ∪ V_amb)
+      (S.torusMap j '' modelPuncturedTorus4D) ∪ C_B.symBand ∪ V_amb)
     (hDtube_open : D_tube.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
       (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w ∧
         (((torusThickInvV w) 0 < -(1 / 6 : ℝ) ∧ (torusThickInvTheta w) 0 < -(1 / 2 : ℝ)) ∨
           w ∈ torusLocalChart4D '' {q : Euc4 | ‖(euc4ToEuc2Prod q).1‖ < R_tube ∧
-            ‖(euc4ToEuc2Prod q).2‖ < 1})})) ∪
-      (C_B.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2})) :
+            ‖(euc4ToEuc2Prod q).2‖ < 1})})) ∪ C_B.symBandOpen) :
     let P_pants3 : Set StandardHandle :=
       {p : StandardHandle | (1 / 6 : ℝ) ≤ ‖(p.1 : Euc2) - pantsHoleNeg‖ ∧
         (3 / 10 : ℝ) ≤ ‖(p.1 : Euc2) - pantsHolePos32‖ ∧
         R_tube / 8 ≤ ‖(p.1 : Euc2) - pantsBBaseCenter‖}
     ∃ D : SmoothCap4D b_B,
       Set.range D.disc.framing ⊆
-        (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪ Set.range C_B.disc.framing ∧
+        (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w})) ∪ C_B.symBand ∧
       Set.range D.disc.framing ⊆
-        (S.torusMap j '' modelPuncturedTorus4D) ∪ Set.range C_B.disc.framing ∪ V_amb ∧
+        (S.torusMap j '' modelPuncturedTorus4D) ∪ C_B.symBand ∪ V_amb ∧
       D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
         (S.torusMap j '' (W_tor ∩ {w : Euc4 | SymTorusInvariant R_tube w ∧
           (torusThickInvTheta w) 0 < -(1 / 2 : ℝ) ∧
-          w ∉ (fun z => F_base (thinNormalMap4D symCs (1 / 2) z)) '' (handleToEuc4 '' P_pants3)})) ∪
-        (C_B.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) := by
+          w ∉ (fun z => F_base (thinNormalMap4D symCs (1 / 2) z)) '' (handleToEuc4 '' P_pants3)})) ∪ C_B.symBandOpen := by
   classical
   intro P_pants3
   let r_top : ℝ := R_tube / 16
@@ -1137,7 +1135,7 @@ theorem torusRoofCapB4D
       rw [← sq_abs]; nlinarith only [hα0, abs_nonneg ((euc4ToEuc2Prod q).1 0)]
     linarith only [Real.one_sub_sq_div_two_le_cos (x := (euc4ToEuc2Prod q).1 0), hα2]
   have hDtube_open_Wseam : D_tube.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
-      (S.torusMap j '' W_seam) ∪ (C_B.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2}) := by
+      (S.torusMap j '' W_seam) ∪ C_B.symBandOpen := by
     refine hDtube_open.trans (Set.union_subset_union_left _ ?_)
     rintro _ ⟨w, ⟨hW, hS, hor⟩, rfl⟩
     rcases hor with ⟨hv0, hθ0⟩ | ⟨q, ⟨hq1, hq2⟩, rfl⟩
@@ -1191,7 +1189,7 @@ theorem torusRoofCapB4D
            by have h := PiLp.norm_apply_le (euc4ToEuc2Prod (F_in4 z)).1 (1 : Fin 2); rw [Real.norm_eq_abs] at h; dsimp [r_top] at ha; linarith only [h, ha.2.2.2.1, hR_le],
            by linarith only [ha.2.2.2.2.1, symCs_le]⟩ (hEq.trans hw_eq)
         rw [hq_eq] at hq1; linarith only [hq1, ha.2.2.1]
-    · exact Set.disjoint_left.mp hCB_disj hCB (by
+    · exact Set.disjoint_left.mp hCB_disj (C_B.symBandOpen_subset_openInt hCB) (by
         rw [S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _, ha.2.2.2.2.2.2.1, rfl⟩))
   have hOut_disj_K : Disjoint (F_out '' {z : Euc4 | 1 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧
       ‖(euc4ToEuc2Prod z).1‖ ≤ 3 / 2 ∧ ‖(euc4ToEuc2Prod z).2‖ ≤ 1}) K := by
@@ -1205,7 +1203,7 @@ theorem torusRoofCapB4D
     rcases hDtube_open_Wseam hy with hyW | hCB
     · exact Set.disjoint_left.mp hWseam_disj_bB hyW ⟨p, hpb⟩
     · rw [hb_B p] at hpb
-      exact Set.disjoint_left.mp hCB_disj hCB (by
+      exact Set.disjoint_left.mp hCB_disj (C_B.symBandOpen_subset_openInt hCB) (by
         rw [← hpb, S.thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨j, _, (hbB_mem_Kbase3 p).1, rfl⟩))
   obtain ⟨D, hD_rng, hD_open⟩ := attachSmoothAnnulus4D D_tube hUout_open hOut_sub hFout_cd hFout_bij
     hFout_inj hAgree_in hAgree_out hDisj_in_out hOut_disj_K hIn_disj_bout
