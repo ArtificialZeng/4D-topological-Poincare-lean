@@ -43,7 +43,7 @@ private abbrev Euc5 := Poincare4DModern.DiffTop.Euc 5
 /-- Unconditional proof of `SimultaneousMilnorCancellation5D.{0, 0}` from
 `HandleTradingCancelLocal5D.exists_simultaneous_milnor_cancellation_5d`. -/
 theorem simultaneousMilnorCancellation5D_uncond : SimultaneousMilnorCancellation5D.{0, 0} :=
-  fun hF hX_nn hX_pos W₀ K_cut₀ hW₀_open hKcut₀_cpt hW₀_pw hW₀_lf
+  fun hF X hX_nn hX_pos W₀ K_cut₀ hW₀_open hKcut₀_cpt hW₀_pw hW₀_lf
     X_cut₀ hXcut₀_eq hXcut₀_van Φ₀ hΦ₀0 hΦ₀_add hΦ₀_sm hΦ₀_curve
     k p q a b r_p r_q s_p s_q T₀ hrp hrq hsp hsp_lt hsq hsq_lt hT₀
     hFa_p hFpq_lt hFq_b hX_pos_loc φ_p φ_q hφp_ma hφq_ma hcb_p hcb_q
@@ -194,8 +194,6 @@ def BoundedSpreadPure23Collar5D.weakenRadius
 
 /-! ## Part 3 — `HasControlledEndPaths5D` from `L₀` Tracking + Top-End Shells -/
 
-omit [SecondCountableTopology P] [LocallyCompactSpace P] [ChartedSpace Euc4 P]
-  [IsManifold (𝓘(ℝ, Euc4)) ∞ P] in
 /-- Every `S : BoundedSpreadMorseStructure5D hU D eU δ` (`δ ≤ 1 / 8`) whose `Wctrl` satisfies
 `L₀`-tracking and top-end path control automatically satisfies `HasControlledEndPaths5D S 1`! -/
 theorem hasControlledEndPaths5D_of_L0_and_topPaths
@@ -252,15 +250,26 @@ theorem hasControlledEndPaths5D_of_L0_and_topPaths
       rw [abs_lt]; constructor <;> linarith
     have h0 := hγ 0; rw [γ.source] at h0
     have h1 := hγ 1; rw [γ.target] at h1
-    refine ⟨(p₁.trans p₂).trans p₃, fun s => ?_⟩
-    rw [Path.trans_apply]; split_ifs
-    · rw [Path.trans_apply]; split_ifs
-      · have hd := abs_lt.mp (hL₀_rsm x₁ (unitInterval.symm _))
-        exact ⟨by linarith [h0.1, hd.1], by linarith [h0.2, hd.2]⟩
-      · have hd := abs_lt.mp (hr₀_rsm (γ _))
-        have hg := hγ _
-        exact ⟨by linarith [hg.1, hd.1], by linarith [hg.2, hd.2]⟩
-    · have hd := abs_lt.mp (hL₀_rsm x₂ _)
+    let Bdd : P → Prop := fun x => a - 1 ≤ S.r_sm (cappedBottom U x) ∧ S.r_sm (cappedBottom U x) ≤ b + 1
+    have htrans {x y z : P} (p : Path x y) (q : Path y z)
+        (hp : ∀ s, Bdd (p s)) (hq : ∀ s, Bdd (q s)) : ∀ s, Bdd ((p.trans q) s) := by
+      intro s
+      rw [Path.trans_apply]; split_ifs
+      · exact hp _
+      · exact hq _
+    refine ⟨(p₁.trans p₂).trans p₃, htrans _ _ (htrans _ _ ?_ ?_) ?_⟩
+    · intro s
+      have hd := abs_lt.mp (hL₀_rsm x₁ (unitInterval.symm s))
+      change a - 1 ≤ S.r_sm (cappedBottom U (L₀ (unitInterval.symm s, x₁))) ∧ S.r_sm (cappedBottom U (L₀ (unitInterval.symm s, x₁))) ≤ b + 1
+      exact ⟨by linarith [h0.1, hd.1], by linarith [h0.2, hd.2]⟩
+    · intro s
+      have hd := abs_lt.mp (hr₀_rsm (γ s))
+      have hg := hγ s
+      change a - 1 ≤ S.r_sm (cappedBottom U (D.r₀ (γ s))) ∧ S.r_sm (cappedBottom U (D.r₀ (γ s))) ≤ b + 1
+      exact ⟨by linarith [hg.1, hd.1], by linarith [hg.2, hd.2]⟩
+    · intro s
+      have hd := abs_lt.mp (hL₀_rsm x₂ s)
+      change a - 1 ≤ S.r_sm (cappedBottom U (L₀ (s, x₂))) ∧ S.r_sm (cappedBottom U (L₀ (s, x₂))) ≤ b + 1
       exact ⟨by linarith [h1.1, hd.1], by linarith [h1.2, hd.2]⟩
   hTop := by
     intro u₁ u₂ a b γ hγ
@@ -516,6 +525,7 @@ theorem exists_boundedSpread_simultaneous_cancellation_5d
     refine ⟨by rw [built.2.2.2.2.2.2.1], ?_⟩
     change (built.1.1.F_self ∘ Subtype.val) w = S.F_self w.1
     rw [built.2.2.2.2.1, hg_out w fun i hi => hcw'.2 i ((hK_spec i).2.1 hi)]
+    rfl
 
 end Pure23Adapter5D
 

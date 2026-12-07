@@ -1,0 +1,3 @@
+import Poincare4DModern.Core.BKKPR15_16Stage3TwoScaleMove4D
+#print axioms Poincare4DModern.Core.whitney_move_twoScale_core_with_homotopy_4d
+#print axioms Poincare4DModern.Core.whitney_move_twoScale_core_4d

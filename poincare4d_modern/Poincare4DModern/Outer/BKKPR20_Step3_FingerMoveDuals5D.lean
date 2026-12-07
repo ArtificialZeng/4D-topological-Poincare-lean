@@ -1405,19 +1405,25 @@ lemma AnnularCInfFramedSphere.compDiffeo_bijective_fderiv_all
   rw [hfd_eq]; exact hτ_bij.comp hbij
 
 /-- **Updating `BKKPR20Step2Data5D` Under ANY Smooth Ambient Diffeotopy `F : GlobalIsotopy M_mid`**:
-Given `A : BKKPR20Step2Data5D hU orient` and ANY smooth ambient diffeotopy `F : GlobalIsotopy M_mid`
+Given `A : BKKPR20Step2Data5D hU Wctrl orient`, ANY smooth ambient diffeotopy `F : GlobalIsotopy M_mid`
 (`ContMDiff ∞` in both directions at `t = 1`) preserving finite transverse intersections and
-Kronecker-delta algebraic intersection numbers with `A.belt`, constructs the updated
-`A' : BKKPR20Step2Data5D hU orient` with IDENTICAL `ι, κ, perm, R.lo, bot_eq, belt` and
+Kronecker-delta algebraic intersection numbers with `A.belt`, and slab control `ctrl'` for the
+isotoped cobordism, constructs the updated `A' : BKKPR20Step2Data5D hU Wctrl orient` with
+IDENTICAL `ι, κ, c₂, c₃, eι, eκ, perm, R.lo, bot_eq, belt` and
 `att' j = (A.att j).compDiffeo (F.homeo 1) hF_sm`! -/
 def BKKPR20Step2Data5D.applySmoothDiffeotopy
-    {P : Type} [MetricSpace P] [ChartedSpace Euc4 P] {U : Set P} {hU : IsOpen U}
+    {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
+    [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]
+    {U : Set P} {hU : IsOpen U} {D : CappedProperEndData U} {eU : U ≃ₜ Euc4} {δ : ControlRadius}
+    {Wctrl : ProperControlMapWitness (singleEndProperHCobordismOfCapped hU D eU) δ}
     {M_mid : Type} [MetricSpace M_mid] [ChartedSpace Euc4 M_mid]
     [IsManifold (𝓘(ℝ, Euc4)) ∞ M_mid] {orient : SmoothOrientation4D M_mid}
-    (A : BKKPR20Step2Data5D hU orient)
+    (A : BKKPR20Step2Data5D hU Wctrl orient)
     (F : GlobalIsotopy M_mid)
     (hF_sm : ContMDiff (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (F.homeo 1))
     (hF_symm_sm : ContMDiff (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (F.homeo 1).symm)
+    (ctrl' : Regular23SlabControl5D Wctrl
+      (reindexRegular23Cobordism5D (A.R.isotopyUpperHalf F) A.eι A.eκ))
     (hfin' : ∀ i j, {q : SphereS2 × SphereS2 |
       (A.belt i).core q.1 = ((A.att j).compDiffeo (F.homeo 1) hF_sm).core q.2}.Finite)
     (htrans' : ∀ i j (q : SphereS2 × SphereS2),
@@ -1430,10 +1436,15 @@ def BKKPR20Step2Data5D.applySmoothDiffeotopy
       letI : DecidableEq A.κ := Classical.decEq A.κ
       annularAlgInter orient (A.belt i) ((A.att j).compDiffeo (F.homeo 1) hF_sm) (hfin' i j) =
         if A.perm i = j then 1 else 0) :
-    BKKPR20Step2Data5D hU orient where
+    BKKPR20Step2Data5D hU Wctrl orient where
   ι := A.ι
   κ := A.κ
   R := A.R.isotopyUpperHalf F
+  c₂ := A.c₂
+  c₃ := A.c₃
+  eι := A.eι
+  eκ := A.eκ
+  ctrl := ctrl'
   bot_eq := A.bot_eq
   belt := A.belt
   att := fun j => (A.att j).compDiffeo (F.homeo 1) hF_sm

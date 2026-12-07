@@ -1,0 +1,103 @@
+--- original/OAI/AlgebraicTopology/VanKampen/Paths.lean
++++ port/OAI/AlgebraicTopology/VanKampen/Paths.lean
+@@ -33,8 +33,8 @@
+ 
+ abbrev Arrow (x y : X) := Path.Homotopic.Quotient x y
+ 
+-abbrev toLoop (p : Arrow x x) : Loops X x := op p
+-abbrev toPathClass (p : Loops X x) : Arrow x x := unop p
++abbrev toLoop (p : Arrow x x) : Loops X x := op (FundamentalGroup.fromPath p)
++abbrev toPathClass (p : Loops X x) : Arrow x x := (unop p).toPath
+ 
+ scoped infixr:64 " ▷ " => Path.Homotopic.Quotient.trans
+ 
+--- original/OAI/AlgebraicTopology/VanKampen/SubspacePaths.lean
++++ port/OAI/AlgebraicTopology/VanKampen/SubspacePaths.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.AlgebraicTopology.VanKampen.Subdivision
+ public import OAI.AlgebraicTopology.VanKampen.Winding
++import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+ 
+ namespace OAI
+ 
+--- original/OAI/DifferentialTopology/Handles/CommonExterior/Decompactify.lean
++++ port/OAI/DifferentialTopology/Handles/CommonExterior/Decompactify.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.DifferentialTopology.MovingPoints
+ public import OAI.GeometricTopology.TorusEmbedding.AngularCoordinates
++import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+ 
+ /-! Moving the point at infinity by a homeomorphism fixed on a prescribed region. -/
+ 
+--- original/OAI/DifferentialTopology/Handles/MorsePerturbation.lean
++++ port/OAI/DifferentialTopology/Handles/MorsePerturbation.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.DifferentialTopology.Handles.QuadraticForm
+ public import OAI.DifferentialTopology.MatchGerms
++import Mathlib.LinearAlgebra.Dual.Lemmas
+ 
+ /-! A Morse presentation records local quadratic charts at critical points and separates their critical values. -/
+ 
+@@ -148,7 +149,7 @@
+ lemma finrank_dual (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
+     finrank ℝ (E →L[ℝ] ℝ) = finrank ℝ E :=
+   ((LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := E) (F' := ℝ)).finrank_eq.symm).trans
+-    (by simp)
++    (Subspace.dual_finrank_eq)
+ 
+ abbrev ambientCovectors (X : Type) [TopologicalSpace X] [SmoothRetract X] := Ambient X →L[ℝ] ℝ
+ 
+--- original/OAI/DifferentialTopology/Stabilization.lean
++++ port/OAI/DifferentialTopology/Stabilization.lean
+@@ -5,6 +5,7 @@
+ public import OAI.DifferentialTopology.CircleCoordinates
+ public import OAI.DifferentialTopology.Orientations
+ public import OAI.DifferentialTopology.ContinuousExtensions
++import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+ 
+ namespace OAI
+ 
+--- original/OAI/GeometricTopology/LocalCharts.lean
++++ port/OAI/GeometricTopology/LocalCharts.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import OAI.GeometricTopology.PeriodicCurve.Parametrization
++import Mathlib.Order.Interval.Set.IsoIoo
+ 
+ namespace OAI
+ 
+--- original/OAI/GeometricTopology/TorusCompression/Reduction.lean
++++ port/OAI/GeometricTopology/TorusCompression/Reduction.lean
+@@ -26,7 +26,7 @@
+ theorem strictAnti_descendingParameter : StrictAnti (descendingParameter a b) := fun _ _ k => sub_lt_sub_left (strictMono_ascendingParameter h k) 1
+ omit h in
+ theorem first : ascendingParameter a b a = 0 := by simp [ascendingParameter]
+-theorem last : ascendingParameter a b b = 2⁻¹ := by unfold ascendingParameter; field_simp; rw [div_self (by linarith)]
++theorem last : ascendingParameter a b b = 2⁻¹ := by unfold ascendingParameter; field_simp
+ lemma increasing_branch {c d : ℝ} (p : a ≤ c) (q : d ≤ b) : ∀ x ∈ Icc (ascendingParameter a b c)
+     (ascendingParameter a b d),
+     x ∈ EmbeddedArc.parameterInterval ∧ oscillatingProfile a b x ∈ Icc c d := by
+--- original/OAI/GeometricTopology/TorusEmbedding/Assembly.lean
++++ port/OAI/GeometricTopology/TorusEmbedding/Assembly.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import OAI.GeometricTopology.TorusEmbedding.SupportedMaps
++import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+ 
+ /-! Supported disjoint replacements supply a refinement of the corresponding attaching region. -/
+ 
+--- original/OAI/GeometricTopology/TorusEmbedding/SupportedMaps.lean
++++ port/OAI/GeometricTopology/TorusEmbedding/SupportedMaps.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import OAI.GeometricTopology.TorusEmbedding.SimultaneousReplacement
++import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+ 
+ namespace OAI
+ 

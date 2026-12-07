@@ -3241,8 +3241,8 @@ def wallTrappedSelfIndexedStructure_weakenRadius
   X_self_trapping_Icc := S.X_self_trapping_Icc
   X_self_trapping_Iic := S.X_self_trapping_Iic
 
-/-- **Exact `BKKPR20Step1BObligation5D` Discharge (`bkkpr20Step1BObligation5D_of_handleTrading_5d`)**:
-Directly discharges the EXACT `BKKPR20Step1BObligation5D` target in
+/-- **Exact `BKKPR20Step1BObligation5D_wallTrapped` Discharge (`bkkpr20Step1BObligation5D_of_handleTrading_5d`)**:
+Directly discharges the wall-trapped `BKKPR20Step1BObligation5D_wallTrapped` target in
 `BKKPR20_ActiveEndToEndBridge5D.lean` for EVERY `δ_in : ControlRadius` (clamping internally to
 `min (δ_in t) (1 / 8)` and weakening the control radius back to `δ_in` via
 `wallTrappedSelfIndexedStructure_weakenRadius`), from `hCancel`, `hElim05`, and `hTrade14`! -/
@@ -3250,7 +3250,7 @@ theorem bkkpr20Step1BObligation5D_of_handleTrading_5d
     (hCancel : SimultaneousMilnorCancellation5D.{0, 0})
     (hElim05 : WallTrappedZeroFiveEliminationHyp5D)
     (hTrade14 : WallTrappedOneFourTradingAndSameLevelHyp5D) :
-    BKKPR20Step1BObligation5D := by
+    BKKPR20Step1BObligation5D_wallTrapped := by
   intro P _ _ _ _ _ _ U hU D eU L₀ hL₀_proper δ_in
   let δ_cl : ControlRadius :=
     { toFun := fun t => min (δ_in t) (1 / 8 : ℝ)
@@ -3270,9 +3270,9 @@ theorem bkkpr20Step1BObligation5D_of_handleTrading_5d
   exact ⟨S_out, hPure23, hSameLevel, ⟨C_out⟩, fun x t =>
     lt_of_lt_of_le (hL₀_track x t) (hδ_le_in _)⟩
 
-/-- **Exact `BKKPR20Step1BObligation5D` + `Pure23RegularCobordismPackage5D` Combined Assembly
+/-- **Exact `BKKPR20Step1BObligation5D_wallTrapped` + `Pure23RegularCobordismPackage5D` Combined Assembly
 (`exists_step1B_data_of_handleTrading_5d`)**:
-Delivers BOTH the `BKKPR20Step1BObligation5D` witness AND the Step 1A
+Delivers BOTH the `BKKPR20Step1BObligation5D_wallTrapped` witness AND the Step 1A
 `Pure23RegularCobordismPackage5D S` for any `δ_in : ControlRadius`! -/
 theorem exists_step1B_data_of_handleTrading_5d
     [ContractibleSpace P]

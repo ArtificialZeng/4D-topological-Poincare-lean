@@ -1,0 +1,23 @@
+## W2-S2 — CLOSED
+
+The exact lead-authorized V2 acceptance theorem is proved **without residual hypotheses** in `Poincare4DModern/Accept/S2.lean`:
+
+```lean
+theorem Poincare4DModern.Accept.step2_closed :
+    Poincare4DModern.Outer.BKKPR20Step2Obligation5D_v2 :=
+  Poincare4DModern.Outer.step2_obligation_v2
+```
+
+All geometric links are discharged, including the corrected \(7/4\) framed neck slide, finite block iteration, locally finite strided rounds, and final tube normalization with the geometric Kronecker condition on the same cobordism.
+
+| Verification | Result |
+|---|---|
+| Acceptance build | PASS — 3744 jobs |
+| Axiom audit | `propext`, `Classical.choice`, `Quot.sound` only |
+| Full non-vacuity witness | PASS — nonempty 2- and 3-handle indices |
+| Frozen hashes | Unchanged |
+| Independent lead gate, decision 12 | **PASS** |
+
+The report and interface notes are updated. The old unbuilt Part3/Part4 files remain untouched.
+
+**No residual Step 2 hypothesis remains.**

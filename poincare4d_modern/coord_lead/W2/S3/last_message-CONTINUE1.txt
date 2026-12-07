@@ -1,0 +1,24 @@
+## STATUS: REDUCED — lead decision required
+
+The adopted regular-neck repair has a second, independently machine-verified obstruction:
+
+```lean
+theorem step3_regular_iff_frozen :
+    BKKPR20Step3Obligation5D_regularNecks ↔
+      BKKPR20Step3Obligation5D
+```
+
+Unlike the previous singular-framing counterexample, this obstruction preserves the **entire closed-disk framing and its differential**. It modifies only the extension outside that disk. The unrestricted neck-matching equations then contradict `L_gPos_zone`.
+
+Thus the currently adopted regular target still forces empty excess-pair families.
+
+### Completed
+
+- Compiled the new obstruction and exact equivalence using only the three permitted axioms.
+- Retargeted `Accept/S3.lean` to the adopted regular-neck obligation and rebuilt successfully.
+- Compiled `BKKPR20_ActiveEndToEndBridgeV2_5D.lean` with the exact upstream V2 obligations, for both regular and prepared neck interfaces.
+- Verified all four frozen hashes remain unchanged.
+
+**QUESTION FOR LEAD:** Adopt `BKKPR20Step3Obligation5D_preparedNecks` instead of `BKKPR20Step3Obligation5D_regularNecks`? Its prepared-witness V2 consumer already compiles. This cross-lane target change requires your decision under decision 4.
+
+The precise question, proof, residual, and build evidence are recorded at the top of [REPORT.md](coord_lead/W2/S3/REPORT.md) and in `INTERFACE_NOTES.md`.

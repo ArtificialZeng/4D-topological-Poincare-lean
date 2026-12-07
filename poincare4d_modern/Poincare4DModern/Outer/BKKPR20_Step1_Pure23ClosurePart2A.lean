@@ -1,4 +1,5 @@
 import Poincare4DModern.DiffTop.SardTransversality
+import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
@@ -113,7 +114,7 @@ theorem isPathConnected_convex_posVol_diff_3dTrace_euc5
       apply hwa i
       refine ⟨insert0Euc4 (t : ℝ)⁻¹ x, ⟨one_le_inv₀ ht_pos |>.mpr t.2.2, by rwa [drop0Euc4_insert0Euc4]⟩, ?_⟩
       dsimp only [cone]
-      rw [insert0Euc4_zero, drop0Euc4_insert0Euc4, ← hEq]
+      rw [insert0Euc4_zero, drop0Euc4_insert0Euc4, hEq]
       have hsub : (1 - (t : ℝ)) • a + (t : ℝ) • w - a = (t : ℝ) • (w - a) := by
         rw [sub_smul, one_smul, smul_sub]; abel
       rw [hsub, smul_smul, inv_mul_cancel₀ ht_pos.ne', one_smul, add_sub_cancel]
@@ -182,7 +183,7 @@ theorem isPreconnected_halfBall_diff_3dTrace_euc5
       have hdist : ‖y - c'‖ < r / 4 := by simpa [Metric.mem_ball, dist_eq_norm] using hy
       have hcc' : ‖c' - c‖ = r / 2 := by
         have h1 : c' - c = (sign * (r / 2)) • EuclideanSpace.single j (1 : ℝ) := by simp [c']
-        rw [h1, norm_smul, EuclideanSpace.norm_single, Real.norm_eq_abs, norm_one, mul_one,
+        rw [h1, norm_smul, PiLp.norm_single, Real.norm_eq_abs, norm_one, mul_one,
           abs_mul, abs_of_pos (half_pos hr)]
         rcases hsign with rfl | rfl <;> simp
       constructor
@@ -193,9 +194,9 @@ theorem isPreconnected_halfBall_diff_3dTrace_euc5
           _ < r := by linarith
       · change 0 ≤ sign * (y j - c j)
         have hcoord : |y j - c' j| ≤ ‖y - c'‖ := by
-          simpa [PiLp.sub_apply] using EuclideanSpace.norm_proj_le j (y - c')
+          simpa [PiLp.sub_apply] using PiLp.norm_apply_le (y - c') j
         have hc'j : c' j = c j + sign * (r / 2) := by
-          simp [c', PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply]
+          simp [c', PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_apply]
         rw [hc'j] at hcoord
         have hbd := abs_le.mp (le_trans hcoord hdist.le)
         rcases hsign with rfl | rfl <;> nlinarith

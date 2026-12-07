@@ -66,9 +66,9 @@ def SmoothAmbientIsotopy4D.comp {U : Set Euc4}
     if t ≤ 1 / 2 then A.toAmbient.homeo (2 * t)
     else (A.toAmbient.homeo 1).trans (B.toAmbient.homeo (2 * t - 1))
   have h0 : h 0 = Homeomorph.refl Euc4 := by
-    dsimp only [h]; rw [if_pos (by norm_num)]; simp [A.toAmbient.homeo_zero]
+    dsimp only [h]; rw [ite_eq_left (by norm_num)]; simp [A.toAmbient.homeo_zero]
   have h1 : ∀ x, h 1 x = B.toAmbient.homeo 1 (A.toAmbient.homeo 1 x) := fun x => by
-    dsimp only [h]; rw [if_neg (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
+    dsimp only [h]; rw [ite_eq_right (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
     have h2 : (2 : ℝ) * 1 - 1 = 1 := by norm_num
     rw [Homeomorph.trans_apply, h2]
   have hcont_fwd : Continuous (fun p : ℝ × Euc4 => h p.1 p.2) := by
@@ -81,7 +81,7 @@ def SmoothAmbientIsotopy4D.comp {U : Set Euc4}
     refine ContinuousOn.union_of_isClosed ?_ ?_ hcl1 hcl2
     · exact (A.toAmbient.continuous_apply.comp
         ((continuous_const.mul continuous_fst).prodMk continuous_snd)).continuousOn.congr fun p hp => by
-          change p.1 ≤ 1 / 2 at hp; dsimp only [h]; rw [if_pos hp]; rfl
+          change p.1 ≤ 1 / 2 at hp; dsimp only [h]; rw [ite_eq_left hp]; rfl
     · have h2 : Continuous (fun p : ℝ × Euc4 =>
           B.toAmbient.homeo (2 * p.1 - 1) (A.toAmbient.homeo 1 p.2)) :=
         B.toAmbient.continuous_apply.comp
@@ -103,7 +103,7 @@ def SmoothAmbientIsotopy4D.comp {U : Set Euc4}
     refine ContinuousOn.union_of_isClosed ?_ ?_ hcl1 hcl2
     · exact (A.toAmbient.continuous_symm_apply.comp
         ((continuous_const.mul continuous_fst).prodMk continuous_snd)).continuousOn.congr fun p hp => by
-          change p.1 ≤ 1 / 2 at hp; dsimp only [h]; rw [if_pos hp]; rfl
+          change p.1 ≤ 1 / 2 at hp; dsimp only [h]; rw [ite_eq_left hp]; rfl
     · have h2 : Continuous (fun p : ℝ × Euc4 =>
           (A.toAmbient.homeo 1).symm ((B.toAmbient.homeo (2 * p.1 - 1)).symm p.2)) :=
         (A.toAmbient.homeo 1).symm.continuous.comp
@@ -154,7 +154,7 @@ lemma SmoothAmbientIsotopy4D.comp_apply {U : Set Euc4}
 lemma SmoothAmbientIsotopy4D.comp_apply_one {U : Set Euc4}
     (A B : SmoothAmbientIsotopy4D U) (x : Euc4) :
     (A.comp B).toAmbient.homeo 1 x = B.toAmbient.homeo 1 (A.toAmbient.homeo 1 x) := by
-  rw [SmoothAmbientIsotopy4D.comp_apply, if_neg (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
+  rw [SmoothAmbientIsotopy4D.comp_apply, ite_eq_right (show ¬ ((1 : ℝ) ≤ 1 / 2) by norm_num)]
   have h2 : (2 : ℝ) * 1 - 1 = 1 := by norm_num
   rw [h2]
 
@@ -315,7 +315,7 @@ lemma givensRot4D_add {i j : Fin 4} (hij : i ≠ j) (θ₁ θ₂ : ℝ) (v : Euc
   by_cases hki : k = i
   · subst hki; simp only [↓reduceIte, hij.symm, Real.cos_add, Real.sin_add]; ring
   · by_cases hkj : k = j
-    · subst hkj; simp only [hij, hij.symm, ↓reduceIte, Real.cos_add, Real.sin_add]; ring
+    · subst hkj; simp only [hij.symm, ↓reduceIte, Real.cos_add, Real.sin_add]; ring
     · simp only [hki, hkj, ↓reduceIte]
 
 lemma givensRot4D_zero {i j : Fin 4} (v : Euc4) : givensRot4D i j 0 v = v := by
@@ -418,12 +418,12 @@ private lemma givensFlow4D_cont (i j : Fin 4) (θ : ℝ) (c : Euc4) (r : ℝ) :
       else (p.2 - c) k) :=
     continuous_pi fun k => by
       by_cases hki : k = i
-      · simp only [if_pos hki]
+      · simp only [ite_eq_left hki]
         exact ((Real.continuous_cos.comp hα).mul (hv i)).sub ((Real.continuous_sin.comp hα).mul (hv j))
       · by_cases hkj : k = j
-        · simp only [if_neg hki, if_pos hkj]
+        · simp only [ite_eq_right hki, ite_eq_left hkj]
           exact ((Real.continuous_sin.comp hα).mul (hv i)).add ((Real.continuous_cos.comp hα).mul (hv j))
-        · simp only [if_neg hki, if_neg hkj]; exact hv k
+        · simp only [ite_eq_right hki, ite_eq_right hkj]; exact hv k
   exact continuous_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.continuous.comp hpi)
 
 private lemma givensFlow4D_contDiff (i j : Fin 4) (θ : ℝ) (c : Euc4) (r s : ℝ) :
@@ -438,12 +438,12 @@ private lemma givensFlow4D_contDiff (i j : Fin 4) (θ : ℝ) (c : Euc4) (r s : �
       else (x - c) k) :=
     contDiff_pi.mpr fun k => by
       by_cases hki : k = i
-      · simp only [if_pos hki]
+      · simp only [ite_eq_left hki]
         exact ((Real.contDiff_cos.comp hα).mul (hv i)).sub ((Real.contDiff_sin.comp hα).mul (hv j))
       · by_cases hkj : k = j
-        · simp only [if_neg hki, if_pos hkj]
+        · simp only [ite_eq_right hki, ite_eq_left hkj]
           exact ((Real.contDiff_sin.comp hα).mul (hv i)).add ((Real.contDiff_cos.comp hα).mul (hv j))
-        · simp only [if_neg hki, if_neg hkj]; exact hv k
+        · simp only [ite_eq_right hki, ite_eq_right hkj]; exact hv k
   exact contDiff_const.add ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp hpi)
 
 private lemma givensFlow4D_bij {i j : Fin 4} (hij : i ≠ j) (θ : ℝ) (c : Euc4) (r : ℝ) (x : Euc4) :
@@ -493,6 +493,7 @@ def smoothGivensRot4D {U : Set Euc4} {i j : Fin 4} (hij : i ≠ j) (θ : ℝ)
       continuous_symm_apply := continuous_neg_fst (givensFlow4D i j θ c r) (givensFlow4D_cont i j θ c r)
       exists_compact_support := ⟨Metric.closedBall c r, hball, isCompact_closedBall c r, fun t x hx => by
         have hge : r ≤ ‖x - c‖ := by rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hx; exact hx.le
+        change givensFlow4D i j θ c r t x = x
         dsimp only [givensFlow4D]; rw [radialBump4D_zero hr hge, mul_zero, givensRot4D_zero, add_sub_cancel]⟩ }
   contDiff_one := givensFlow4D_contDiff i j θ c r 1
   bijective_fderiv_one := givensFlow4D_bij hij θ c r
@@ -554,7 +555,7 @@ compactly supported cutoff `χ(x dir)` equal to `1` on `[a_min, a_max]`), so tha
 `x` with `x dir = a₀` and `a₀ + H x ∈ [a_min, a_max]` lands at `x + H x • e_dir`!!
 Constructed by composing `N` steps of `smoothIsotopyOfHalfContraction4D` — ZERO ODEs! -/
 theorem smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
-    (a_lo a_min a_max a_hi : ℝ) (hlo : a_lo < a_min) (hmid : a_min ≤ a_max) (hhi : a_max < a_hi)
+    (a_lo a_min a_max a_hi : ℝ) (hlo : a_lo < a_min) (_hmid : a_min ≤ a_max) (hhi : a_max < a_hi)
     (R_tr : ℝ) (hR : 0 < R_tr)
     (hBox : {x : Euc4 | (∑ i : Fin 4, if i = dir then 0 else (x i) ^ 2) ≤ R_tr ^ 2 ∧
       a_lo ≤ x dir ∧ x dir ≤ a_hi} ⊆ U)
@@ -593,7 +594,7 @@ theorem smoothCoordPush4D {U : Set Euc4} (dir : Fin 4)
   have hK_comp : IsCompact K := by
     have hcl : IsClosed K := by
       have htr : Continuous (fun x : Euc4 => ∑ i : Fin 4, if i = dir then (0 : ℝ) else (x i) ^ 2) :=
-        continuous_finset_sum _ fun i _ => by split_ifs; exact continuous_const; exact (PiLp.continuous_apply 2 _ i).pow 2
+        continuous_finsetSum _ fun i _ => by split_ifs; exact continuous_const; exact (PiLp.continuous_apply 2 _ i).pow 2
       exact (isClosed_le htr continuous_const).inter
         ((isClosed_le continuous_const (PiLp.continuous_apply 2 _ dir)).inter
           (isClosed_le (PiLp.continuous_apply 2 _ dir) continuous_const))
@@ -778,7 +779,7 @@ lemma dentCapSEff_eq_self {s : ℝ} (hs : s ≤ (7 / 512 : ℝ) ^ 2) : dentCapSE
   rw [Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) hden.le)]
   ring
 
-lemma dentCapSEff_le_self {s : ℝ} (hs : 0 ≤ s) : dentCapSEff s ≤ s := by
+lemma dentCapSEff_le_self {s : ℝ} (_hs : 0 ≤ s) : dentCapSEff s ≤ s := by
   by_cases h : s ≤ (7 / 512 : ℝ) ^ 2
   · rw [dentCapSEff_eq_self h]
   · push Not at h
@@ -930,7 +931,7 @@ lemma beltRayRadius_sq_eq {R : ℝ} (hR : 47 / 32 < R) (ω : Euc 3) (hω : ‖ω
       have h1 := EuclideanSpace.norm_sq_eq ω
       rw [hω, one_pow, Fin.sum_univ_three] at h1
       simpa [Real.norm_eq_abs, sq_abs] using h1.symm
-    simp only [pc, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp,
+    simp only [pc, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, 
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
       zero_add, Real.norm_eq_abs, sq_abs]
     linear_combination (beltRayRadius R (ω 2)) ^ 2 * hω_sq + hrad_eq
@@ -1142,7 +1143,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
             · exact contDiffAt_const)
       exact hcd_out.congr_of_eventuallyEq (by
         filter_upwards [hopen.mem_nhds hgt] with y hy
-        dsimp only [V]; rw [dif_neg (not_le.mpr hy)])
+        dsimp only [V]; rw [dite_eq_right (not_le.mpr hy)])
   have hV_supp : ∀ x, x ∉ K → V x = 0 := fun x hx => by
     dsimp only [V]
     split_ifs with h1
@@ -1172,7 +1173,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
             linarith [(beltRayRadius_bounds (by norm_num : (47 / 32 : ℝ) < 99 / 64) hω2_le).1]
           have hpc_le : ‖pc‖ ≤ 99 / 64 := by
             have hsq : ‖pc‖ ^ 2 = (47 / 32 : ℝ) ^ 2 := by
-              rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]; simp [pc, Real.norm_eq_abs, sq_abs]
+              rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]; simp [pc]
             nlinarith [norm_nonneg pc]
           have hR2_eq : ‖pc + beltRayRadius (99 / 64) (ω 2) • ω‖ = 99 / 64 :=
             beltRayRadius_sq_eq (by norm_num) ω hω1
@@ -1233,7 +1234,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
     have hgt : ¬ (‖toX (rayPt ω r α) - pc‖ ≤ 1 / 128) := by rw [hr_norm]; linarith
     have hst1 : Real.smoothTransition ((r - 3 / 256) / (1 / 256 : ℝ)) = 1 :=
       Real.smoothTransition.one_of_one_le (by linarith)
-    dsimp only [V_step, V]; rw [dif_neg hgt, hω_eq, hr_norm, hst1, one_mul]
+    dsimp only [V_step, V]; rw [dite_eq_right hgt, hω_eq, hr_norm, hst1, one_mul]
     have h3 : (rayPt ω r α) 3 = α := rfl
     rw [h3, hχα_one α hα, one_mul]
     ext i; fin_cases i <;> simp [rayPt, rayStep, pc] <;> ring
@@ -1250,7 +1251,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
         have hω_sq : (ω 0) ^ 2 + (ω 1) ^ 2 + (ω 2) ^ 2 = 1 := by
           have h1 := EuclideanSpace.norm_sq_eq ω
           rw [hω, one_pow, Fin.sum_univ_three] at h1; simpa [Real.norm_eq_abs, sq_abs] using h1.symm
-        simp only [rayPt, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp,
+        simp only [rayPt, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, 
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
           Matrix.head_cons, Matrix.tail_cons, sub_self, Real.norm_eq_abs, sq_abs]
         linear_combination (r₂ - r₁) ^ 2 * hω_sq
@@ -1273,7 +1274,7 @@ theorem exists_smoothBeltExpand4D {U : Set Euc4}
         have hω_sq : (ω 0) ^ 2 + (ω 1) ^ 2 + (ω 2) ^ 2 = 1 := by
           have h1 := EuclideanSpace.norm_sq_eq ω
           rw [hω, one_pow, Fin.sum_univ_three] at h1; simpa [Real.norm_eq_abs, sq_abs] using h1.symm
-        simp only [rayPt, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, WithLp.ofLp_toLp,
+        simp only [rayPt, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, 
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
           Matrix.head_cons, Matrix.tail_cons, sub_self, Real.norm_eq_abs, sq_abs]
         dsimp only [δ₁, δ₂]
@@ -1510,7 +1511,7 @@ lemma exists_givens_zero_coord {i j : Fin 4} (hij : i ≠ j) (v : Euc4) :
         have := congrArg (fun t : ℝ => t ^ 2) hR
         rwa [Real.sq_sqrt (by positivity), zero_pow (by norm_num)] at this
       have hb0 : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
-      simp [givensRot4D, hij, hij.symm, hb0, b]
+      simp [givensRot4D, hij.symm, hb0, b]
     · have hab : a ^ 2 + b ^ 2 = 0 := by
         have := congrArg (fun t : ℝ => t ^ 2) hR
         rwa [Real.sq_sqrt (by positivity), zero_pow (by norm_num)] at this
@@ -1826,7 +1827,7 @@ theorem exists_dentIsotopy4D {U : Set Euc4}
       23 / 16 ≤ x 2 ∧ x 2 ≤ 105 / 64} ⊆ U := by
     intro x ⟨h1, h2, h3⟩; rw [htr_eq] at h1; exact hU ⟨h1, h2, h3⟩
   have hH_indep : ∀ (x : Euc4) (s : ℝ), H (x + s • EuclideanSpace.single (2 : Fin 4) 1) = H x := fun x s => by
-    dsimp only [H]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_apply, Pi.single_apply]
+    dsimp only [H]; simp [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   have hH_supp : ∀ x : Euc4, (1 / 16 : ℝ) ^ 2 ≤ (∑ i : Fin 4, if i = (2 : Fin 4) then (0 : ℝ) else (x i) ^ 2) →
       H x = 0 := fun x hx => by
     rw [htr_eq] at hx
@@ -1848,7 +1849,7 @@ theorem exists_dentIsotopy4D {U : Set Euc4}
     rw [hx2, hHx]
     constructor <;> nlinarith [hs.1, hs.2, hbd.1, hbd.2])
   rw [h1, hHx]
-  ext i; fin_cases i <;> simp [x, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_apply, Pi.single_apply]
+  ext i; fin_cases i <;> simp [x, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
 
 /-- **Local `C^∞` 2-Surface Graph Flattening Isotopy (`exists_graphFlattenIsotopy4D`)**:
 Given a `C^∞` graph `u ↦ (u₀, u₁, g₀ u, g₁ u)` (`g : Euc 2 → Euc 2`, `g 0 = 0`, `‖g u‖ < r/4` on `‖u‖ ≤ r/2`)
@@ -2188,7 +2189,7 @@ theorem exists_smoothPlanarExpand4D {U : Set Euc4} (c : Euc4)
           dsimp only [V, x₀]
           have hsub0 : (c 0 + u₀) - c 0 = u₀ := by ring
           have hsub1 : (c 1 + u₁) - c 1 = u₁ := by ring
-          simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
             Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, hsub0, hsub1,
             hχz_one _ hx2_sq, hχz_one _ hx3_sq, mul_one, hχr_one _ hu_r1, one_mul]
         rw [hV0]; ext i; fin_cases i <;> simp [x₀, s, PiLp.add_apply, PiLp.smul_apply] <;> ring
@@ -2247,7 +2248,7 @@ lemma beltExpand_y2_pos_of_omega2_ge_neg_half {ω : Euc 3} (hω : ‖ω‖ = 1) 
         rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at this
         simpa [Real.norm_eq_abs, sq_abs] using this
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-      simp only [pc, PiLp.add_apply, PiLp.smul_apply, WithLp.ofLp_toLp, Matrix.cons_val_zero,
+      simp only [pc, PiLp.add_apply, PiLp.smul_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, smul_eq_mul,
         Real.norm_eq_abs, sq_abs]
       nlinarith [hωsq]
@@ -2315,20 +2316,20 @@ lemma capRayMap_mem_sphere {u : Euc 2} (hu : u 0 ^ 2 + u 1 ^ 2 ≤ (7 / 512 : �
   have hω : ‖ω‖ = 1 := by
     have hsq : ‖ω‖ ^ 2 = 1 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-      simp only [ω, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      simp only [ω, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons, Real.norm_eq_abs, sq_abs, neg_sq, Real.sq_sqrt h1s]
       dsimp only [s]; ring
     nlinarith [norm_nonneg ω]
   have hRsq := beltRayRadius_sq_eq (R := 3 / 2) (by norm_num) ω hω
   have hcap_eq : capRayMap u = (2 / 3 : ℝ) • (WithLp.toLp 2 ![0, 0, 47 / 32] + beltRayRadius (3 / 2) (ω 2) • ω) := by
-    ext i; fin_cases i <;> simp [capRayMap, ω, s, PiLp.smul_apply, PiLp.add_apply] <;> ring
+    ext i; fin_cases i <;> simp [capRayMap, ω, s, PiLp.smul_apply, PiLp.add_apply] ; ring
   change capRayMap u ∈ Metric.sphere (0 : Euc 3) 1
   rw [mem_sphere_zero_iff_norm, hcap_eq, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]
   have hnorm : ‖WithLp.toLp 2 ![0, 0, 47 / 32] + beltRayRadius (3 / 2) (ω 2) • ω‖ = 3 / 2 := by
     nlinarith [norm_nonneg (WithLp.toLp 2 ![0, 0, 47 / 32] + beltRayRadius (3 / 2) (ω 2) • ω), hRsq]
   rw [hnorm]; norm_num
 
-lemma capRayMap_z_eq_iff {u : Euc 2} (hu : u 0 ^ 2 + u 1 ^ 2 ≤ (7 / 512 : ℝ) ^ 2) :
+lemma capRayMap_z_eq_iff {u : Euc 2} (_hu : u 0 ^ 2 + u 1 ^ 2 ≤ (7 / 512 : ℝ) ^ 2) :
     capRayMap u 2 = (2 / 3 : ℝ) * (47 / 32 - beltRayRadius (3 / 2) (-Real.sqrt (1 - ((64 * u 0) ^ 2 + (64 * u 1) ^ 2))) *
       Real.sqrt (1 - ((64 * u 0) ^ 2 + (64 * u 1) ^ 2))) := by
   dsimp only [capRayMap]; simp; ring
@@ -2349,7 +2350,7 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
     simpa [Real.norm_eq_abs, sq_abs] using h2
   have hd_sq : ‖d‖ ^ 2 = (3 / 2 : ℝ) ^ 2 + (47 / 32) ^ 2 - 2 * (3 / 2) * (47 / 32) * w.1 2 := by
     rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-    simp only [d, pc, PiLp.sub_apply, PiLp.smul_apply, WithLp.ofLp_toLp, Matrix.cons_val_zero,
+    simp only [d, pc, PiLp.sub_apply, PiLp.smul_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, smul_eq_mul,
       Real.norm_eq_abs, sq_abs]
     nlinarith [hwsq]
@@ -2460,7 +2461,7 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
     have hωu_norm : ‖ω_u‖ = 1 := by
       have hsq : ‖ω_u‖ ^ 2 = 1 := by
         rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-        simp only [ω_u, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+        simp only [ω_u, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
           Matrix.head_cons, Matrix.tail_cons, Real.norm_eq_abs, sq_abs, neg_sq, Real.sq_sqrt h1su]
         dsimp only [s_u]; ring
       nlinarith [norm_nonneg ω_u]
@@ -2496,5 +2497,12 @@ lemma capRayMap_existsUnique_of_z_le_zero {w : SphereS2} (hw : w.1 2 ≤ 0) :
       change u 1 = ω 1 / 64; linarith
 
 end Part1SmoothEuclideanDiffeotopies
+
+#print axioms exists_smoothBeltExpand4D
+#print axioms exists_smoothSO4_align_e0e1
+#print axioms exists_dentIsotopy4D
+#print axioms exists_graphFlattenIsotopy4D
+#print axioms exists_smoothPlanarExpand4D
+#print axioms capRayMap_existsUnique_of_z_le_zero
 
 end Poincare4DModern.Outer

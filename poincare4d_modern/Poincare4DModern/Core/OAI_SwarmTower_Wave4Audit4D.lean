@@ -1,0 +1,153 @@
+import Poincare4DModern.Core.OAI_SwarmTower_ExtendedCapSep4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedThreeLevel4D
+import Poincare4DModern.Core.OAI_SwarmTower_UpperAtlasSector4D
+import Poincare4DModern.Core.OAI_SwarmTower_BodySector4D
+import Poincare4DModern.Core.OAI_SwarmTower_BalancedDual4D
+import Poincare4DModern.Core.OAI_SwarmTower_OriginalRootThreeLevel4D
+import Poincare4DModern.Core.OAI_SwarmTower_Level3ControlledGraft4D
+import Poincare4DModern.Core.OAI_SwarmTower_ActualThreeLevelControlled4D
+import Poincare4DModern.Core.OAI_SwarmTower_Level4FromActual4D
+import Poincare4DModern.Core.OAI_SwarmTower_ExactRootCollar4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedCarrier4D
+import Poincare4DModern.Core.OAI_SwarmTower_RootCompression4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedStage4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedHeight2_4D
+import Poincare4DModern.Core.OAI_SwarmTower_GenericStage3_4D
+import Poincare4DModern.Core.OAI_SwarmTower_FullGuardCollar4D
+import Poincare4DModern.Core.OAI_SwarmTower_RimGuard4D
+import Poincare4DModern.Core.OAI_SwarmTower_SeamRoomObstruction4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedActualChart4D
+import Poincare4DModern.Core.OAI_SwarmTower_RerootedLevel4_4D
+import Poincare4DModern.Core.OAI_SwarmTower_SeamRelativeAssembly4D
+import Poincare4DModern.Core.OAI_SwarmTower_Level4OnlyPreparation4D
+import Poincare4DModern.Core.OAI_SwarmTower_DualGaugeObstruction4D
+import Poincare4DModern.Accept.Swarm_P1B_Tower
+
+/-! Wave 4 aggregate direct-overlay kernel audit, preserving all existing objects. -/
+
+-- ExtendedCapSep4D
+#print axioms Poincare4DModern.Core.swarm_terminalSector_sub_thickening
+#print axioms Poincare4DModern.Core.swarm_basis_sub_terminalSector
+#print axioms Poincare4DModern.Core.swarm_cap_frame_sub_open_union_boundary
+#print axioms Poincare4DModern.Core.swarm_cap_envelopes_disjoint_closure
+#print axioms Poincare4DModern.Core.swarm_terminalSector_sub_torus
+#print axioms Poincare4DModern.Core.swarm_terminalSector_strict_sub_closed
+#print axioms Poincare4DModern.Core.swarm_terminalSector_closed_compact
+#print axioms Poincare4DModern.Core.swarm_terminalSector_disjoint_other_closed
+#print axioms Poincare4DModern.Core.swarm_terminalSector_disjoint_base
+
+-- RerootedThreeLevel4D
+#print axioms Poincare4DModern.Core.swarm_capSector_sub_branch
+#print axioms Poincare4DModern.Core.swarm_capSector_sub_body
+#print axioms Poincare4DModern.Core.swarm_capSector_closed_compact
+#print axioms Poincare4DModern.Core.swarm_capSector_strict_sub_closed
+#print axioms Poincare4DModern.Core.swarm_capSector_boundary
+#print axioms Poincare4DModern.Core.swarm_capSector_disjoint_other_closed
+#print axioms Poincare4DModern.Core.swarm_stage_boundary_sub_base
+#print axioms Poincare4DModern.Core.swarm_capSector_disjoint_stage1
+#print axioms Poincare4DModern.Core.swarm_capSector_disjoint_other_branch
+#print axioms Poincare4DModern.Core.swarm_actual_stage3_signed_cap_family_separated
+#print axioms Poincare4DModern.Core.swarm_actual_stage3_signed_cap
+#print axioms Poincare4DModern.Core.swarm_actual_stage3_signed_cap_family
+
+-- UpperAtlasSector4D
+#print axioms Poincare4DModern.Core.exists_stage2_atlas_with_base_sector_ST
+
+-- BodySector4D
+#print axioms Poincare4DModern.Core.swarm_terminalSector_disjoint_atlas_of_base
+#print axioms Poincare4DModern.Core.swarm_capSector_disjoint_atlas_upper
+#print axioms Poincare4DModern.Core.exists_bodyStagesChart_sector_ST
+
+-- BalancedDual4D
+#print axioms Poincare4DModern.Core.swarm_circlePow_turn
+#print axioms Poincare4DModern.Core.swarm_circlePow_constant_iff
+#print axioms Poincare4DModern.Core.swarm_multiKink_outer_core_fixed
+#print axioms Poincare4DModern.Core.swarm_multiKink_boundary_fixed_iff
+#print axioms Poincare4DModern.Core.swarm_multiKink_full_outer_fixed_iff
+#print axioms Poincare4DModern.Core.swarm_multiKink_no_nonzero_additive_balance
+
+-- OriginalRootThreeLevel4D
+#print axioms Poincare4DModern.Core.swarmIncomingGuard_compact
+#print axioms Poincare4DModern.Core.swarm_body_exists_incoming_guard
+#print axioms Poincare4DModern.Core.swarm_capSector_sub_controlled_interior
+
+-- Level3ControlledGraft4D
+#print axioms Poincare4DModern.Core.exists_swarm_level3_controlled_graft_chart_ST
+
+-- ActualThreeLevelControlled4D
+#print axioms Poincare4DModern.Core.swarm_actual_threeLevel_controlled_of_extended_core_separation
+#print axioms Poincare4DModern.Core.swarm_exists_actual_threeLevel_original_root
+
+-- Level4FromActual4D
+#print axioms Poincare4DModern.Core.swarm_level4_actual_relative_cores_of_controlled_chart
+#print axioms Poincare4DModern.Core.swarm_exists_actual_original_root_with_level4_cores
+
+-- ExactRootCollar4D
+#print axioms Poincare4DModern.Core.swarm_fixedCollar_exists_root_exact
+
+-- RerootedCarrier4D
+#print axioms Poincare4DModern.Core.swarm_root_exactCollar_clear_rerooted
+#print axioms Poincare4DModern.Core.swarm_root_exactCollar_disjoint_upper
+#print axioms Poincare4DModern.Core.swarm_rerooted_root_sub
+#print axioms Poincare4DModern.Core.swarm_root_exactCollar_disjoint_tori
+
+-- RootCompression4D
+#print axioms Poincare4DModern.Core.swarm_exists_radial_root_compression
+#print axioms Poincare4DModern.Core.swarm_exists_root_cut_reparam
+
+-- RerootedStage4D
+#print axioms Poincare4DModern.Core.swarm_exists_rerooted_surface_stage
+
+-- RerootedHeight2_4D
+#print axioms Poincare4DModern.Core.swarm_height2_rebase_root
+
+-- GenericStage3_4D
+#print axioms Poincare4DModern.Core.swarm_exists_generic_actual_threeLevel
+#print axioms Poincare4DModern.Core.swarm_generic_stage2_torus_sub_body
+#print axioms Poincare4DModern.Core.BodyStagesChart_ST.capIndexEquiv_genericTerminalOfFactors
+#print axioms Poincare4DModern.Core.swarm_generic_stage3_signed_cap
+#print axioms Poincare4DModern.Core.swarm_generic_stage3_signed_cap_family
+#print axioms Poincare4DModern.Core.swarm_generic_threeLevel_controlled_of_extended_core_separation
+
+-- FullGuardCollar4D
+#print axioms Poincare4DModern.Core.swarmGuardRadius_near
+#print axioms Poincare4DModern.Core.swarmGuardRadius_strictMono
+#print axioms Poincare4DModern.Core.swarmGuardRadius_cont
+#print axioms Poincare4DModern.Core.swarmGuardRadius_bounds
+#print axioms Poincare4DModern.Core.swarmGuardNormalScale_bounds
+#print axioms Poincare4DModern.Core.swarmGuardNormalScale_cont
+#print axioms Poincare4DModern.Core.swarmGuardNormalScale_seam
+#print axioms Poincare4DModern.Core.swarmGuardNormalScale_far
+#print axioms Poincare4DModern.Core.swarm_exists_fullGuard_fixedCollar
+
+-- RimGuard4D
+#print axioms Poincare4DModern.Core.swarm_body_local_inlet_model
+#print axioms Poincare4DModern.Core.swarm_incoming_guard_shrink_rim
+
+-- SeamRoomObstruction4D
+#print axioms Poincare4DModern.Core.swarm_old_seam_mem_closure_outer
+#print axioms Poincare4DModern.Core.swarm_old_seam_mem_closure_outward_image
+#print axioms Poincare4DModern.Core.swarm_old_seam_not_in_open_allowed
+#print axioms Poincare4DModern.Core.swarm_open_preparation_room_impossible
+
+-- RerootedActualChart4D
+#print axioms Poincare4DModern.Core.swarm_exists_actual_rerooted_threeLevel
+
+-- RerootedLevel4_4D
+#print axioms Poincare4DModern.Core.swarm_exists_actual_rerooted_threeLevel_with_level4_cores
+
+-- SeamRelativeAssembly4D
+#print axioms Poincare4DModern.Core.swarm_exists_inward_fixedCollar_seamRelative
+#print axioms Poincare4DModern.Core.swarm_routeB_assembly_of_seamRelative_carriers
+
+-- Level4OnlyPreparation4D
+#print axioms Poincare4DModern.Core.swarm_level4_only_assembly
+
+-- DualGaugeObstruction4D
+#print axioms Poincare4DModern.Core.swarm_circleParam_constant_on_connected
+#print axioms Poincare4DModern.Core.swarm_disk_rotation_lifts
+#print axioms Poincare4DModern.Core.swarm_disk_rotation_no_nonzero_turn
+#print axioms Poincare4DModern.Core.swarm_multiKink_no_diskGauge_additive_balance
+
+#print axioms Poincare4DModern.Accept.P1BSeparatedGeometricTowerAssemblyV3_v2_of_preparation_ST
+#print axioms Poincare4DModern.Accept.swarm_p1b_tower_of_preparation_ST

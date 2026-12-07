@@ -1,0 +1,6 @@
+import Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering5D
+
+/-! Public import point for the upward incidence-preserving critical
+value rearrangement. The proof resides with its private dual state. -/
+
+#print axioms Poincare4DModern.Outer.w2_raise_wallTrapped_critical_preserve_incidence

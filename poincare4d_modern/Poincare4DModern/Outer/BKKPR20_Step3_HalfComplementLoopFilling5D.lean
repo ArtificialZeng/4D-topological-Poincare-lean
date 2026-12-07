@@ -419,7 +419,7 @@ private theorem paste_loop_homotopy' {M : Type*} [TopologicalSpace M]
         have h2 : Continuous (fun x : A => (⟨(2 : ℝ) • x.1.1, by
             rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num)]
             linarith [show ‖x.1.1‖ ≤ 1 / 2 from x.2]⟩ : ClosedD2)) :=
-          (continuous_const.smul h1).subtype_mk _
+          ((continuous_const (y := (2 : ℝ))).smul h1).subtype_mk _
         exact G.continuous.comp h2
       exact hg.congr fun x => (hFA x.1 x.2).symm
     · rw [continuousOn_iff_continuous_domRestrict]
@@ -614,7 +614,7 @@ theorem radial_push_off_core_tubes_4d
       change ‖u.1.1‖ < 1 at hu
       have : (1 : unitInterval).1 = 1 := rfl
       rw [this] at hpinj; linarith
-    · change T j u = V (1, z) at he; simp only [V, dite_eq_right h] at hEq
+    · change T j u = V (1, z) at he; simp only [V, dite_eq_right h] at he
       exact h ⟨j, u, he⟩
   · intro t z
     by_cases h : ∃ j, z ∈ A j
@@ -1126,6 +1126,310 @@ theorem exists_disc_push_off_attach2_open_tubes_5d
   · exact Or.inl h
   · exact Or.inr ⟨i, bottom_closed_unit_image H i ▸ h1, bottom_closed_unit_image H i ▸ h2⟩
 
+set_option maxHeartbeats 800000 in
+/-- Push a continuous disc in `N` whose boundary misses every open 3-handle belt tube
+`H.hiBelt3 j '' {q | q.1 ∉ ModelAttach3}` off all open 3-handle belt tubes rel boundary. -/
+private theorem exists_disc_push_off_hiBelt_open_tubes_5d
+    (H : Regular23HandleCobordism5D W M₀ M N ι κ) (J : C(ClosedD2, N))
+    (hJ_not_open : ∀ z j, J (boundaryS1ToD2 z) ∉ H.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3}) :
+    ∃ Q : C(unitInterval × ClosedD2, N),
+      (∀ u, Q (0, u) = J u) ∧
+      (∀ t z, Q (t, boundaryS1ToD2 z) = J (boundaryS1ToD2 z)) ∧
+      (∀ u j, Q (1, u) ∉ H.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3}) ∧
+      (∀ t u, Q (t, u) = J u ∨ ∃ j, J u ∈ range (H.hiBelt3 j) ∧ Q (t, u) ∈ range (H.hiBelt3 j)) := by
+  classical
+  let : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  let : CompactSpace (unitSphere 2) := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
+  let A_mid : Set M := (⋃ j, (fun q : ModelAttach3 => (H.hi.attach3 j q).1) '' {q | q.1 ∉ ModelBelt3})ᶜ
+  let B_top : Set N := (⋃ j, H.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3})ᶜ
+  let cap (j : κ) (p : unitDisk 3 × unitSphere 2) : N :=
+    let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.2.2))⟩
+    let qH3 : ModelH3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm (p.1, d2)
+    have hB : qH3.1 ∈ ModelBelt3 := by
+      rw [← modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+      exact p.2.2
+    H.hiBelt3 j ⟨qH3.1, hB⟩
+  have hcap_cont (j : κ) : Continuous (cap j) := by
+    refine (H.continuous_hiBelt3 j).comp ?_
+    refine (continuous_subtype_val.comp ((modelH3ToDiskCap (H.hi_r₀_pos j)).symm.continuous.comp
+      (continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)))).subtype_mk _
+  have hcap_inj (j : κ) : Function.Injective (cap j) := fun p₁ p₂ hEq => by
+    have h1 := H.injective_hiBelt3 j hEq
+    have h2 : (modelH3ToDiskCap (H.hi_r₀_pos j)).symm
+        (p₁.1, ⟨p₁.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p₁.2.2))⟩) =
+        (modelH3ToDiskCap (H.hi_r₀_pos j)).symm
+        (p₂.1, ⟨p₂.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p₂.2.2))⟩) :=
+      Subtype.ext (congrArg (fun z : ModelBelt3 => z.1) h1)
+    have h3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm.injective h2
+    exact Prod.ext (congrArg (fun z : unitDisk 3 × unitDisk 2 => z.1) h3)
+      (Subtype.ext (congrArg (fun z : unitDisk 3 × unitDisk 2 => z.2.1) h3))
+  have hcap_range (j : κ) : Set.range (cap j) = Set.range (H.hiBelt3 j) := by
+    ext m; constructor
+    · rintro ⟨p, rfl⟩; exact ⟨_, rfl⟩
+    · rintro ⟨q, rfl⟩
+      let d := modelH3ToDiskCap (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩
+      have hu : d.2.1 ∈ unitSphere 2 :=
+        (modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mpr q.2
+      refine ⟨(d.1, ⟨d.2.1, hu⟩), ?_⟩
+      dsimp only [cap]; congr 1; apply Subtype.ext; dsimp only
+      have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
+        Prod.ext rfl (Subtype.ext rfl)
+      rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (H.hi_r₀_pos j)).symm_apply_apply ⟨q.1, q.2.1⟩)
+  have hhi_dom (j : κ) (p : unitSphere 3 × closedBall (0 : Euc 2) 2) :
+      H.hiTube j p ∈ A_mid ↔ 1 ≤ ‖p.2.1‖ := by
+    constructor
+    · intro hmem; by_contra hlt; push Not at hlt
+      let d1 : unitDisk 3 := ⟨p.1.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.1.2))⟩
+      let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr hlt.le⟩
+      let qH3 : ModelH3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm (d1, d2)
+      have hA : qH3.1 ∈ ModelAttach3 := by
+        rw [← modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]; exact p.1.2
+      have hnotB : qH3.1 ∉ ModelBelt3 := by
+        rw [← modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+        intro h; exact ne_of_lt hlt (mem_sphere_zero_iff_norm.mp h)
+      have hEq : (H.hi.attach3 j ⟨qH3.1, hA⟩).1 = H.hiTube j p := by
+        rw [H.hiAtt_eq_hiTube j ⟨qH3.1, hA⟩]
+        have hsub : (⟨qH3.1, hA.1⟩ : ModelH3) = qH3 := Subtype.ext rfl
+        congr 1; apply Prod.ext <;> apply Subtype.ext <;> simp only [hsub, qH3, Homeomorph.apply_symm_apply, d1, d2]
+      exact hmem (mem_iUnion.mpr ⟨j, ⟨qH3.1, hA⟩, hnotB, hEq⟩)
+    · intro hge hmem
+      rcases mem_iUnion.mp hmem with ⟨k, q, hnotB, hqEq⟩
+      dsimp only at hqEq
+      rw [H.hiAtt_eq_hiTube k q] at hqEq
+      have hkj : k = j := by
+        by_contra hne; exact Set.disjoint_left.mp (H.disjoint_hiTube hne) ⟨_, hqEq⟩ ⟨p, rfl⟩
+      subst hkj
+      have hp := H.injective_hiTube k hqEq
+      have h1 : ‖(modelH3ToDiskCap (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.1‖ = ‖p.2.1‖ := by
+        have h2 := congrArg (fun z : unitSphere 3 × closedBall (0 : Euc 2) 2 => ‖z.2.1‖) hp
+        simpa using h2
+      have hle : ‖(modelH3ToDiskCap (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.1‖ ≤ 1 :=
+        mem_closedBall_zero_iff.mp (modelH3ToDiskCap (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.2
+      exact hnotB ((modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mp
+        (mem_sphere_zero_iff_norm.mpr (le_antisymm hle (h1.symm ▸ hge))))
+  have hcap_not_cod (j : κ) (x : unitDisk 3) (hx : ‖x.1‖ < 1) (u : unitSphere 2) :
+      cap j (x, u) ∉ B_top := by
+    intro hmem
+    let d2 : unitDisk 2 := ⟨u.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp u.2))⟩
+    let qH3 : ModelH3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm (x, d2)
+    have hB : qH3.1 ∈ ModelBelt3 := by
+      rw [← modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]; exact u.2
+    have hnotA : qH3.1 ∉ ModelAttach3 := by
+      rw [← modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+      intro h; exact ne_of_lt hx (mem_sphere_zero_iff_norm.mp h)
+    exact hmem (mem_iUnion.mpr ⟨j, ⟨qH3.1, hB⟩, hnotA, rfl⟩)
+  have htube_le (j : κ) (p : closedBall (0 : Euc 3) 2 × unitSphere 2) (hx : ‖p.1.1‖ ≤ 1) :
+      middleLevelBeltTube5D H j p = cap j (⟨p.1.1, mem_closedBall_zero_iff.mpr hx⟩, p.2) := by
+    unfold middleLevelBeltTube5D; rw [dite_eq_left hx]; rfl
+  have htube_ge (j : κ) (p : closedBall (0 : Euc 3) 2 × unitSphere 2) (hx : 1 ≤ ‖p.1.1‖) :
+      have hx_pos : 0 < ‖p.1.1‖ := by linarith
+      have hx2 : ‖p.1.1‖ ≤ 2 := mem_closedBall_zero_iff.mp p.1.2
+      have hu1 : ‖p.2.1‖ = 1 := mem_sphere_zero_iff_norm.mp p.2.2
+      let θ : unitSphere 3 := ⟨‖p.1.1‖⁻¹ • p.1.1, by
+        change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv,
+          abs_of_pos hx_pos, inv_mul_cancel₀ hx_pos.ne']⟩
+      let w : closedBall (0 : Euc 2) 2 := ⟨‖p.1.1‖ • p.2.1, by
+        rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, hu1, mul_one]; exact hx2⟩
+      have hw_ge1 : 1 ≤ ‖w.1‖ := by
+        change 1 ≤ ‖‖p.1.1‖ • p.2.1‖
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, hu1, mul_one]; exact hx
+      middleLevelBeltTube5D H j p =
+        (H.hiFlow ⟨H.hiTube j (θ, w), (hhi_dom j (θ, w)).mpr hw_ge1⟩).1 := by
+    intro hx_pos hx2 hu1 θ w hw_ge1
+    unfold middleLevelBeltTube5D
+    split_ifs with hle
+    · have h1 : ‖p.1.1‖ = 1 := le_antisymm hle hx
+      let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq hu1)⟩
+      let qH3 : ModelH3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm (⟨p.1.1, mem_closedBall_zero_iff.mpr hle⟩, d2)
+      have hA : qH3.1 ∈ ModelAttach3 := by
+        rw [← modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+        change _ ∈ Metric.sphere _ _; exact mem_sphere_zero_iff_norm.mpr h1
+      have hB : qH3.1 ∈ ModelBelt3 := by
+        rw [← modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+        exact p.2.2
+      have hatt : (H.hi.attach3 j ⟨qH3.1, hA⟩).1 = H.hiTube j (θ, w) := by
+        rw [H.hiAtt_eq_hiTube j ⟨qH3.1, hA⟩]
+        have hsub : (⟨qH3.1, hA.1⟩ : ModelH3) = qH3 := Subtype.ext rfl
+        congr 1; apply Prod.ext <;> apply Subtype.ext
+        · simp only [hsub, qH3, Homeomorph.apply_symm_apply, θ, h1, inv_one, one_smul]
+        · simp only [hsub, qH3, Homeomorph.apply_symm_apply, d2, w, h1, one_smul]
+      have hm' : (H.hi.attach3 j ⟨qH3.1, hA⟩).1 ∈ A_mid := hatt.symm ▸ (hhi_dom j (θ, w)).mpr hw_ge1
+      have hcor := H.hiFlow_corner j ⟨qH3.1, hA⟩ hB hm'
+      have hsub' : (⟨H.hiTube j (θ, w), (hhi_dom j (θ, w)).mpr hw_ge1⟩ : A_mid) =
+          ⟨(H.hi.attach3 j ⟨qH3.1, hA⟩).1, hm'⟩ := Subtype.ext hatt.symm
+      rw [hsub', hcor]; rfl
+    · rfl
+  have htube_cont (j : κ) : Continuous (middleLevelBeltTube5D H j) := by
+    let S1 : Set (closedBall (0 : Euc 3) 2 × unitSphere 2) := {p | ‖p.1.1‖ ≤ 1}
+    let S2 : Set (closedBall (0 : Euc 3) 2 × unitSphere 2) := {p | 1 ≤ ‖p.1.1‖}
+    have hcl1 : IsClosed S1 := isClosed_le (continuous_subtype_val.comp continuous_fst).norm continuous_const
+    have hcl2 : IsClosed S2 := isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst).norm
+    have hcov : S1 ∪ S2 = Set.univ := by ext p; simp only [S1, S2, mem_union, mem_ofPred_eq, mem_univ, iff_true]; exact le_total _ _
+    rw [← continuousOn_univ, ← hcov]
+    refine ContinuousOn.union_of_isClosed ?_ ?_ hcl1 hcl2
+    · rw [continuousOn_iff_continuous_domRestrict]
+      exact ((hcap_cont j).comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).subtype_mk _).prodMk
+        (continuous_snd.comp continuous_subtype_val))).congr fun p => (htube_le j p.1 p.2).symm
+    · rw [continuousOn_iff_continuous_domRestrict]
+      let mapOut : S2 → (unitSphere 3 × closedBall (0 : Euc 2) 2) := fun p =>
+        have hx_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
+        (⟨‖p.1.1.1‖⁻¹ • p.1.1.1, by change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hx_pos, inv_mul_cancel₀ hx_pos.ne']⟩,
+         ⟨‖p.1.1.1‖ • p.1.2.1, by rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]; exact mem_closedBall_zero_iff.mp p.1.1.2⟩)
+      have hmapOut : Continuous mapOut := by
+        have hx : Continuous (fun p : S2 => p.1.1.1) := continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
+        have hu : Continuous (fun p : S2 => p.1.2.1) := continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
+        have hne : ∀ p : S2, ‖p.1.1.1‖ ≠ 0 := fun p => by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
+        exact (((hx.norm.inv₀ hne).smul hx).subtype_mk _).prodMk ((hx.norm.smul hu).subtype_mk _)
+      have hdom : ∀ p : S2, H.hiTube j (mapOut p) ∈ A_mid := fun p => by
+        refine (hhi_dom j (mapOut p)).mpr ?_
+        have hx_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
+        change 1 ≤ ‖‖p.1.1.1‖ • p.1.2.1‖
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]; exact p.2
+      exact (continuous_subtype_val.comp (H.hiFlow.continuous.comp (((H.continuous_hiTube j).comp hmapOut).subtype_mk hdom))).congr
+        fun p => (htube_ge j p.1 p.2).symm
+  have htube_inj (j : κ) : Function.Injective (middleLevelBeltTube5D H j) := by
+    intro p₁ p₂ hEq
+    by_cases h1 : ‖p₁.1.1‖ < 1
+    · by_cases h2 : ‖p₂.1.1‖ < 1
+      · rw [htube_le j p₁ h1.le, htube_le j p₂ h2.le] at hEq
+        have h := hcap_inj j hEq
+        exact Prod.ext (Subtype.ext (congrArg (fun z : unitDisk 3 × unitSphere 2 => z.1.1) h))
+          (congrArg (fun z : unitDisk 3 × unitSphere 2 => z.2) h)
+      · push Not at h2
+        have hmem : cap j (⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩, p₁.2) ∈ B_top := by
+          rw [← htube_le j p₁ h1.le, hEq, htube_ge j p₂ h2]; exact (H.hiFlow _).2
+        exact absurd hmem (hcap_not_cod j ⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩ h1 p₁.2)
+    · push Not at h1
+      by_cases h2 : ‖p₂.1.1‖ < 1
+      · have hmem : cap j (⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩, p₂.2) ∈ B_top := by
+          rw [← htube_le j p₂ h2.le, ← hEq, htube_ge j p₁ h1]; exact (H.hiFlow _).2
+        exact absurd hmem (hcap_not_cod j ⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩ h2 p₂.2)
+      · push Not at h2
+        rw [htube_ge j p₁ h1, htube_ge j p₂ h2] at hEq
+        have ht := H.injective_hiTube j (congrArg Subtype.val (H.hiFlow.injective (Subtype.ext hEq)))
+        have hθ : ‖p₁.1.1‖⁻¹ • p₁.1.1 = ‖p₂.1.1‖⁻¹ • p₂.1.1 := congrArg (fun z => z.1.1) ht
+        have hw : ‖p₁.1.1‖ • p₁.2.1 = ‖p₂.1.1‖ • p₂.2.1 := congrArg (fun z => z.2.1) ht
+        have hx1 : 0 < ‖p₁.1.1‖ := by linarith
+        have hx2 : 0 < ‖p₂.1.1‖ := by linarith
+        have hnorm : ‖p₁.1.1‖ = ‖p₂.1.1‖ := by
+          have := congrArg norm hw
+          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hx1, abs_of_pos hx2,
+            mem_sphere_zero_iff_norm.mp p₁.2.2, mem_sphere_zero_iff_norm.mp p₂.2.2, mul_one, mul_one] at this; exact this
+        apply Prod.ext <;> apply Subtype.ext
+        · have := congrArg (fun z => ‖p₁.1.1‖ • z) hθ
+          rw [smul_smul, mul_inv_cancel₀ hx1.ne', one_smul, hnorm, smul_smul, mul_inv_cancel₀ hx2.ne', one_smul] at this; exact this
+        · have := congrArg (fun z => ‖p₁.1.1‖⁻¹ • z) hw
+          rw [smul_smul, inv_mul_cancel₀ hx1.ne', one_smul, hnorm, smul_smul, inv_mul_cancel₀ hx2.ne', one_smul] at this; exact this
+  have htube_disj : Pairwise (Disjoint on fun j => Set.range (middleLevelBeltTube5D H j)) := by
+    intro j₁ j₂ hne; change Disjoint _ _; rw [Set.disjoint_left]
+    rintro m ⟨p₁, rfl⟩ ⟨p₂, hEq⟩
+    by_cases h1 : ‖p₁.1.1‖ < 1
+    · let x₁ : unitDisk 3 := ⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩
+      by_cases h2 : ‖p₂.1.1‖ < 1
+      · let x₂ : unitDisk 3 := ⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩
+        have hEq' : cap j₂ (x₂, p₂.2) = cap j₁ (x₁, p₁.2) := by
+          simpa only [htube_le j₁ p₁ h1.le, htube_le j₂ p₂ h2.le] using hEq
+        have h1m : cap j₁ (x₁, p₁.2) ∈ Set.range (H.hiBelt3 j₁) := hcap_range j₁ ▸ ⟨(x₁, p₁.2), rfl⟩
+        have h2m : cap j₁ (x₁, p₁.2) ∈ Set.range (H.hiBelt3 j₂) := hcap_range j₂ ▸ ⟨(x₂, p₂.2), hEq'⟩
+        exact Set.disjoint_left.mp (H.disjoint_hiBelt3 hne) h1m h2m
+      · push Not at h2
+        have hmem : cap j₁ (x₁, p₁.2) ∈ B_top := by
+          rw [← htube_le j₁ p₁ h1.le, ← hEq, htube_ge j₂ p₂ h2]; exact (H.hiFlow _).2
+        exact hcap_not_cod j₁ x₁ h1 p₁.2 hmem
+    · push Not at h1
+      by_cases h2 : ‖p₂.1.1‖ < 1
+      · let x₂ : unitDisk 3 := ⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩
+        have hmem : cap j₂ (x₂, p₂.2) ∈ B_top := by
+          rw [← htube_le j₂ p₂ h2.le, hEq, htube_ge j₁ p₁ h1]; exact (H.hiFlow _).2
+        exact hcap_not_cod j₂ x₂ h2 p₂.2 hmem
+      · push Not at h2
+        rw [htube_ge j₁ p₁ h1, htube_ge j₂ p₂ h2] at hEq
+        have hfl := H.hiFlow.injective (Subtype.ext hEq)
+        exact Set.disjoint_left.mp (H.disjoint_hiTube hne) ⟨_, rfl⟩ ⟨_, congrArg Subtype.val hfl⟩
+  have htube_lf : LocallyFinite (fun j => Set.range (middleLevelBeltTube5D H j)) := by
+    intro m₁
+    by_cases hm : m₁ ∈ B_top
+    · set m := (H.hiFlow.symm ⟨m₁, hm⟩).1
+      obtain ⟨O_mid, hO_nhds, hO_fin⟩ := H.locallyFinite_hiTube m
+      obtain ⟨G₂, hG₂_nhds, hG₂_fin⟩ := H.locallyFinite_hiBelt3 m₁
+      have hnhds : (H.hiFlow '' {z | z.1 ∈ O_mid}) ∈ 𝓝 (⟨m₁, hm⟩ : B_top) := by
+        rw [← Homeomorph.preimage_symm]
+        exact (continuous_subtype_val.comp H.hiFlow.symm.continuous).continuousAt.preimage_mem_nhds hO_nhds
+      rw [nhds_induced] at hnhds
+      rcases hnhds with ⟨G₁, hG₁_nhds, hG₁_sub⟩
+      refine ⟨G₁ ∩ G₂, Filter.inter_mem hG₁_nhds hG₂_nhds, (hO_fin.union hG₂_fin).subset ?_⟩
+      rintro j ⟨y, ⟨p, rfl⟩, hy1, hy2⟩
+      by_cases hp : ‖p.1.1‖ < 1
+      · right; rw [htube_le j p hp.le] at hy2; exact ⟨_, ⟨_, rfl⟩, hy2⟩
+      · push Not at hp; left
+        have hge := htube_ge j p hp
+        have hcod : middleLevelBeltTube5D H j p ∈ B_top := by rw [hge]; exact (H.hiFlow _).2
+        rcases hG₁_sub (show (⟨middleLevelBeltTube5D H j p, hcod⟩ : B_top).1 ∈ G₁ from hy1) with ⟨z, hzO, hzEq⟩
+        exact ⟨z.1, ⟨_, (congrArg Subtype.val (H.hiFlow.injective (hzEq.trans (Subtype.ext hge)))).symm⟩, hzO⟩
+    · rw [Set.mem_compl_iff, not_not] at hm
+      rcases mem_iUnion.mp hm with ⟨k, q, hnotA, hqEq⟩
+      have hopen : IsOpen (cap k '' {p : unitDisk 3 × unitSphere 2 | ‖p.1.1‖ < 1}) :=
+        isOpen_disk_sphere_tube' (n := 3) (m := 1) (by decide) zero_lt_one (cap k) (hcap_cont k) (hcap_inj k)
+      let d := modelH3ToDiskCap (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩
+      have hu : d.2.1 ∈ unitSphere 2 := (modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mpr q.2
+      have hlt1 : ‖d.1.1‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp d.1.2) fun h =>
+        hnotA ((modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mp (mem_sphere_zero_iff_norm.mpr h))
+      have hm₁_mem : m₁ ∈ cap k '' {p : unitDisk 3 × unitSphere 2 | ‖p.1.1‖ < 1} := by
+        refine ⟨(d.1, ⟨d.2.1, hu⟩), hlt1, ?_⟩
+        rw [← hqEq]; dsimp only [cap]; congr 1; apply Subtype.ext; dsimp only
+        have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
+          Prod.ext rfl (Subtype.ext rfl)
+        rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (H.hi_r₀_pos k)).symm_apply_apply ⟨q.1, q.2.1⟩)
+      refine ⟨cap k '' {p | ‖p.1.1‖ < 1}, hopen.mem_nhds hm₁_mem, (Set.finite_singleton k).subset ?_⟩
+      rintro j ⟨y, hyj, ⟨p, _, rfl⟩⟩; by_contra hne
+      have hp1 : ‖p.1.1‖ ≤ 1 := mem_closedBall_zero_iff.mp p.1.2
+      let p' : closedBall (0 : Euc 3) 2 × unitSphere 2 :=
+        (⟨p.1.1, mem_closedBall_zero_iff.mpr (hp1.trans (by norm_num))⟩, p.2)
+      exact Set.disjoint_left.mp (htube_disj hne) hyj ⟨p', htube_le k p' hp1⟩
+  have htube_open (j : κ) : IsOpen (middleLevelBeltTube5D H j '' {p | ‖p.1.1‖ < 2}) :=
+    isOpen_disk_sphere_tube' (n := 3) (m := 1) (by decide) (by norm_num) (middleLevelBeltTube5D H j)
+      (htube_cont j) (htube_inj j)
+  have htube_cl (j : κ) : middleLevelBeltTube5D H j '' {p | ‖p.1.1‖ ≤ 1} = range (H.hiBelt3 j) := by
+    rw [← hcap_range j]; ext x; constructor
+    · rintro ⟨p, hp, rfl⟩; exact ⟨(⟨p.1.1, mem_closedBall_zero_iff.mpr hp⟩, p.2), (htube_le j p hp).symm⟩
+    · rintro ⟨q, rfl⟩
+      have hq : ‖q.1.1‖ ≤ 1 := mem_closedBall_zero_iff.mp q.1.2
+      let q' : closedBall (0 : Euc 3) 2 × unitSphere 2 :=
+        (⟨q.1.1, mem_closedBall_zero_iff.mpr (hq.trans (by norm_num))⟩, q.2)
+      exact ⟨q', hq, htube_le j q' hq⟩
+  have htube_op (j : κ) :
+      middleLevelBeltTube5D H j '' {p | ‖p.1.1‖ < 1} = H.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3} := by
+    ext x; constructor
+    · rintro ⟨p, hp, rfl⟩; have hp' : ‖p.1.1‖ < 1 := hp; rw [htube_le j p hp'.le]
+      let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.2.2))⟩
+      let qH3 : ModelH3 := (modelH3ToDiskCap (H.hi_r₀_pos j)).symm (⟨p.1.1, mem_closedBall_zero_iff.mpr hp'.le⟩, d2)
+      have hB : qH3.1 ∈ ModelBelt3 := by
+        rw [← modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]; exact p.2.2
+      have hnotA : qH3.1 ∉ ModelAttach3 := by
+        rw [← modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j), (modelH3ToDiskCap (H.hi_r₀_pos j)).apply_symm_apply]
+        intro h; exact ne_of_lt hp' (mem_sphere_zero_iff_norm.mp h)
+      exact ⟨⟨qH3.1, hB⟩, hnotA, rfl⟩
+    · rintro ⟨q, hnotA, rfl⟩
+      let d := modelH3ToDiskCap (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩
+      have hu : d.2.1 ∈ unitSphere 2 := (modelH3ToDiskCap_mem_ModelBelt3 (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mpr q.2
+      have hlt1 : ‖d.1.1‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp d.1.2) fun h =>
+        hnotA ((modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mp (mem_sphere_zero_iff_norm.mpr h))
+      let d' : closedBall (0 : Euc 3) 2 × unitSphere 2 :=
+        (⟨d.1.1, mem_closedBall_zero_iff.mpr (hlt1.le.trans (by norm_num))⟩, ⟨d.2.1, hu⟩)
+      refine ⟨d', hlt1, ?_⟩
+      rw [htube_le j d' hlt1.le]; dsimp only [d', cap]; congr 1; apply Subtype.ext; dsimp only
+      have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
+        Prod.ext rfl (Subtype.ext rfl)
+      rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (H.hi_r₀_pos j)).symm_apply_apply ⟨q.1, q.2.1⟩)
+  obtain ⟨Q, hQ0, hQ1, hQfix, hQtr⟩ := push_off_tubes_general
+    (dimH_closedD2_le'.trans_lt (by norm_num : (2 : ENNReal) < 3)) (R := 1) le_rfl (by norm_num)
+    (middleLevelBeltTube5D H) htube_cont htube_inj htube_disj htube_lf htube_open J
+  refine ⟨Q, hQ0, fun t z => hQfix t _ fun j h => hJ_not_open z j (htube_op j ▸ h),
+    fun u j h => hQ1 u j (htube_op j ▸ h), fun t u => ?_⟩
+  rcases hQtr t u with h | ⟨j, h1, h2⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨j, htube_cl j ▸ h1, htube_cl j ▸ h2⟩
+
 end LowerHalf
 
 /-! ## Section 3 — Simultaneous Controlled Loop Filling in `M_mid`, `M_mid \ T`, and `M_mid \ S` -/
@@ -1259,6 +1563,7 @@ theorem exists_controlled_loop_filling_bottom_P_5d
         rw [unitInterval.symm_one, D.R₀.apply_zero]; rfl
       rw [h0, h1, Subtype.dist_eq, Real.dist_eq] at hH0
       rw [Subtype.dist_eq, Real.dist_eq] at hz_near
+      change |(Wctrl.r (GW w)).1 - (Wctrl.r (cappedBottom U (α z))).1| < δ (Wctrl.r (GW w)) at hz_near
       have hd1 : δ (Wctrl.r (GW w)) ≤ 1 / 8 := hδ_small _
       refine ⟨z, ?_⟩
       rw [← hw]
@@ -1514,297 +1819,10 @@ theorem exists_controlled_loop_filling_compl_att_const_5d
     refine ⟨z, abs_le.mpr ?_⟩
     dsimp only [b, Function.comp_apply]
     constructor <;> linarith
-  -- Push `J` off open 3-handle belt tubes in `N` using `middleLevelBeltTube5D` at `R = 1`!
-  -- Wait: `middleLevelBeltTube5D` is already public, and we build its exact properties inline
-  -- via `hiBelt3DiskCap'`, giving `exists_disc_push_off_hiBelt_open_tubes_5d` at `R = 1`!
-  have hpush_top : ∃ Q : C(unitInterval × ClosedD2, N),
-      (∀ u, Q (0, u) = J u) ∧
-      (∀ t z, Q (t, boundaryS1ToD2 z) = J (boundaryS1ToD2 z)) ∧
-      (∀ u j, Q (1, u) ∉ R.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3}) ∧
-      (∀ t u, Q (t, u) = J u ∨ ∃ j, J u ∈ range (R.hiBelt3 j) ∧ Q (t, u) ∈ range (R.hiBelt3 j)) := by
-    let : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
-    let : CompactSpace (unitSphere 2) := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
-    -- Mirror of `bottomAttachTube5D` lemmas for the public `middleLevelBeltTube5D R`
-    let cap (j : Σ n, Fin (c₃ n)) (p : unitDisk 3 × unitSphere 2) : N :=
-      let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.2.2))⟩
-      let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (p.1, d2)
-      have hB : qH3.1 ∈ ModelBelt3 := by
-        rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-        exact p.2.2
-      R.hiBelt3 j ⟨qH3.1, hB⟩
-    have hcap_cont (j : Σ n, Fin (c₃ n)) : Continuous (cap j) := by
-      refine (R.continuous_hiBelt3 j).comp ?_
-      refine (continuous_subtype_val.comp ((modelH3ToDiskCap (R.hi_r₀_pos j)).symm.continuous.comp
-        (continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)))).subtype_mk _
-    have hcap_inj (j : Σ n, Fin (c₃ n)) : Function.Injective (cap j) := fun p₁ p₂ hEq => by
-      have h1 := R.injective_hiBelt3 j hEq
-      have h2 : (modelH3ToDiskCap (R.hi_r₀_pos j)).symm
-          (p₁.1, ⟨p₁.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p₁.2.2))⟩) =
-          (modelH3ToDiskCap (R.hi_r₀_pos j)).symm
-          (p₂.1, ⟨p₂.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p₂.2.2))⟩) :=
-        Subtype.ext (congrArg (fun z : ModelBelt3 => z.1) h1)
-      have h3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm.injective h2
-      exact Prod.ext (congrArg (fun z : unitDisk 3 × unitDisk 2 => z.1) h3)
-        (Subtype.ext (congrArg (fun z : unitDisk 3 × unitDisk 2 => z.2.1) h3))
-    have hcap_range (j : Σ n, Fin (c₃ n)) : Set.range (cap j) = Set.range (R.hiBelt3 j) := by
-      ext m; constructor
-      · rintro ⟨p, rfl⟩; exact ⟨_, rfl⟩
-      · rintro ⟨q, rfl⟩
-        let d := modelH3ToDiskCap (R.hi_r₀_pos j) ⟨q.1, q.2.1⟩
-        have hu : d.2.1 ∈ unitSphere 2 :=
-          (modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mpr q.2
-        refine ⟨(d.1, ⟨d.2.1, hu⟩), ?_⟩
-        dsimp only [cap]; congr 1; apply Subtype.ext; dsimp only
-        have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
-          Prod.ext rfl (Subtype.ext rfl)
-        rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (R.hi_r₀_pos j)).symm_apply_apply ⟨q.1, q.2.1⟩)
-    have hhi_dom (j : Σ n, Fin (c₃ n)) (p : unitSphere 3 × closedBall (0 : Euc 2) 2) :
-        R.hiTube j p ∈ A_mid ↔ 1 ≤ ‖p.2.1‖ := by
-      constructor
-      · intro hmem; by_contra hlt; push Not at hlt
-        let d1 : unitDisk 3 := ⟨p.1.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.1.2))⟩
-        let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr hlt.le⟩
-        let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (d1, d2)
-        have hA : qH3.1 ∈ ModelAttach3 := by
-          rw [← modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]; exact p.1.2
-        have hnotB : qH3.1 ∉ ModelBelt3 := by
-          rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-          intro h; exact ne_of_lt hlt (mem_sphere_zero_iff_norm.mp h)
-        have hEq : (R.hi.attach3 j ⟨qH3.1, hA⟩).1 = R.hiTube j p := by
-          rw [R.hiAtt_eq_hiTube j ⟨qH3.1, hA⟩]
-          have hsub : (⟨qH3.1, hA.1⟩ : ModelH3) = qH3 := Subtype.ext rfl
-          congr 1; apply Prod.ext <;> apply Subtype.ext <;> simp only [hsub, qH3, Homeomorph.apply_symm_apply, d1, d2]
-        exact hmem (mem_iUnion.mpr ⟨j, ⟨qH3.1, hA⟩, hnotB, hEq⟩)
-      · intro hge hmem
-        rcases mem_iUnion.mp hmem with ⟨k, q, hnotB, hqEq⟩
-        dsimp only at hqEq
-        rw [R.hiAtt_eq_hiTube k q] at hqEq
-        have hkj : k = j := by
-          by_contra hne; exact Set.disjoint_left.mp (R.disjoint_hiTube hne) ⟨_, hqEq⟩ ⟨p, rfl⟩
-        subst hkj
-        have hp := R.injective_hiTube k hqEq
-        have h1 : ‖(modelH3ToDiskCap (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.1‖ = ‖p.2.1‖ :=
-          congrArg (fun z : unitSphere 3 × closedBall (0 : Euc 2) 2 => ‖z.2.1‖) hp
-        have hle : ‖(modelH3ToDiskCap (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.1‖ ≤ 1 :=
-          mem_closedBall_zero_iff.mp (modelH3ToDiskCap (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).2.2
-        exact hnotB ((modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mp
-          (mem_sphere_zero_iff_norm.mpr (le_antisymm hle (h1.symm ▸ hge))))
-    have hcap_not_cod (j : Σ n, Fin (c₃ n)) (x : unitDisk 3) (hx : ‖x.1‖ < 1) (u : unitSphere 2) :
-        cap j (x, u) ∉ B_top := by
-      intro hmem
-      let d2 : unitDisk 2 := ⟨u.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp u.2))⟩
-      let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (x, d2)
-      have hB : qH3.1 ∈ ModelBelt3 := by
-        rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]; exact u.2
-      have hnotA : qH3.1 ∉ ModelAttach3 := by
-        rw [← modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-        intro h; exact ne_of_lt hx (mem_sphere_zero_iff_norm.mp h)
-      exact hmem (mem_iUnion.mpr ⟨j, ⟨qH3.1, hB⟩, hnotA, rfl⟩)
-    have htube_le (j : Σ n, Fin (c₃ n)) (p : closedBall (0 : Euc 3) 2 × unitSphere 2) (hx : ‖p.1.1‖ ≤ 1) :
-        middleLevelBeltTube5D R j p = cap j (⟨p.1.1, mem_closedBall_zero_iff.mpr hx⟩, p.2) := by
-      unfold middleLevelBeltTube5D; rw [dite_eq_left hx]; rfl
-    have htube_ge (j : Σ n, Fin (c₃ n)) (p : closedBall (0 : Euc 3) 2 × unitSphere 2) (hx : 1 ≤ ‖p.1.1‖) :
-        have hx_pos : 0 < ‖p.1.1‖ := by linarith
-        have hx2 : ‖p.1.1‖ ≤ 2 := mem_closedBall_zero_iff.mp p.1.2
-        have hu1 : ‖p.2.1‖ = 1 := mem_sphere_zero_iff_norm.mp p.2.2
-        let θ : unitSphere 3 := ⟨‖p.1.1‖⁻¹ • p.1.1, by
-          change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv,
-            abs_of_pos hx_pos, inv_mul_cancel₀ hx_pos.ne']⟩
-        let w : closedBall (0 : Euc 2) 2 := ⟨‖p.1.1‖ • p.2.1, by
-          rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, hu1, mul_one]; exact hx2⟩
-        have hw_ge1 : 1 ≤ ‖w.1‖ := by
-          change 1 ≤ ‖‖p.1.1‖ • p.2.1‖
-          rw [norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, hu1, mul_one]; exact hx
-        middleLevelBeltTube5D R j p =
-          (R.hiFlow ⟨R.hiTube j (θ, w), (hhi_dom j (θ, w)).mpr hw_ge1⟩).1 := by
-      intro hx_pos hx2 hu1 θ w hw_ge1
-      unfold middleLevelBeltTube5D
-      split_ifs with hle
-      · have h1 : ‖p.1.1‖ = 1 := le_antisymm hle hx
-        let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq hu1)⟩
-        let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (⟨p.1.1, mem_closedBall_zero_iff.mpr hle⟩, d2)
-        have hA : qH3.1 ∈ ModelAttach3 := by
-          rw [← modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-          change _ ∈ Metric.sphere _ _; exact mem_sphere_zero_iff_norm.mpr h1
-        have hB : qH3.1 ∈ ModelBelt3 := by
-          rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-          exact p.2.2
-        have hatt : (R.hi.attach3 j ⟨qH3.1, hA⟩).1 = R.hiTube j (θ, w) := by
-          rw [R.hiAtt_eq_hiTube j ⟨qH3.1, hA⟩]
-          have hsub : (⟨qH3.1, hA.1⟩ : ModelH3) = qH3 := Subtype.ext rfl
-          congr 1; apply Prod.ext <;> apply Subtype.ext
-          · simp only [hsub, qH3, Homeomorph.apply_symm_apply, θ, h1, inv_one, one_smul]
-          · simp only [hsub, qH3, Homeomorph.apply_symm_apply, d2, w, h1, one_smul]
-        have hm' : (R.hi.attach3 j ⟨qH3.1, hA⟩).1 ∈ A_mid := hatt.symm ▸ (hhi_dom j (θ, w)).mpr hw_ge1
-        have hcor := R.hiFlow_corner j ⟨qH3.1, hA⟩ hB hm'
-        have hsub' : (⟨R.hiTube j (θ, w), (hhi_dom j (θ, w)).mpr hw_ge1⟩ : A_mid) =
-            ⟨(R.hi.attach3 j ⟨qH3.1, hA⟩).1, hm'⟩ := Subtype.ext hatt.symm
-        rw [hsub', hcor]; rfl
-      · rfl
-    have htube_cont (j : Σ n, Fin (c₃ n)) : Continuous (middleLevelBeltTube5D R j) := by
-      let S1 : Set (closedBall (0 : Euc 3) 2 × unitSphere 2) := {p | ‖p.1.1‖ ≤ 1}
-      let S2 : Set (closedBall (0 : Euc 3) 2 × unitSphere 2) := {p | 1 ≤ ‖p.1.1‖}
-      have hcl1 : IsClosed S1 := isClosed_le (continuous_subtype_val.comp continuous_fst).norm continuous_const
-      have hcl2 : IsClosed S2 := isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst).norm
-      have hcov : S1 ∪ S2 = Set.univ := by ext p; simp only [S1, S2, mem_union, mem_ofPred_eq, mem_univ, iff_true]; exact le_total _ _
-      rw [← continuousOn_univ, ← hcov]
-      refine ContinuousOn.union_of_isClosed ?_ ?_ hcl1 hcl2
-      · rw [continuousOn_iff_continuous_domRestrict]
-        exact ((hcap_cont j).comp (((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).subtype_mk _).prodMk
-          (continuous_snd.comp continuous_subtype_val))).congr fun p => (htube_le j p.1 p.2).symm
-      · rw [continuousOn_iff_continuous_domRestrict]
-        let mapOut : S2 → (unitSphere 3 × closedBall (0 : Euc 2) 2) := fun p =>
-          have hx_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
-          (⟨‖p.1.1.1‖⁻¹ • p.1.1.1, by change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hx_pos, inv_mul_cancel₀ hx_pos.ne']⟩,
-           ⟨‖p.1.1.1‖ • p.1.2.1, by rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]; exact mem_closedBall_zero_iff.mp p.1.1.2⟩)
-        have hmapOut : Continuous mapOut := by
-          have hx : Continuous (fun p : S2 => p.1.1.1) := continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
-          have hu : Continuous (fun p : S2 => p.1.2.1) := continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)
-          have hne : ∀ p : S2, ‖p.1.1.1‖ ≠ 0 := fun p => by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
-          exact (((hx.norm.inv₀ hne).smul hx).subtype_mk _).prodMk ((hx.norm.smul hu).subtype_mk _)
-        have hdom : ∀ p : S2, R.hiTube j (mapOut p) ∈ A_mid := fun p => by
-          refine (hhi_dom j (mapOut p)).mpr ?_
-          have hx_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 : ℝ) ≤ ‖p.1.1.1‖ from p.2]
-          change 1 ≤ ‖‖p.1.1.1‖ • p.1.2.1‖
-          rw [norm_smul, Real.norm_eq_abs, abs_of_pos hx_pos, mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]; exact p.2
-        exact (continuous_subtype_val.comp (R.hiFlow.continuous.comp (((R.continuous_hiTube j).comp hmapOut).subtype_mk hdom))).congr
-          fun p => (htube_ge j p.1 p.2).symm
-    have htube_inj (j : Σ n, Fin (c₃ n)) : Function.Injective (middleLevelBeltTube5D R j) := by
-      intro p₁ p₂ hEq
-      by_cases h1 : ‖p₁.1.1‖ < 1
-      · by_cases h2 : ‖p₂.1.1‖ < 1
-        · rw [htube_le j p₁ h1.le, htube_le j p₂ h2.le] at hEq
-          have h := hcap_inj j hEq
-          exact Prod.ext (Subtype.ext (congrArg (fun z : unitDisk 3 × unitSphere 2 => z.1.1) h))
-            (congrArg (fun z : unitDisk 3 × unitSphere 2 => z.2) h)
-        · push Not at h2
-          have hmem : cap j (⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩, p₁.2) ∈ B_top := by
-            rw [← htube_le j p₁ h1.le, hEq, htube_ge j p₂ h2]; exact (R.hiFlow _).2
-          exact absurd hmem (hcap_not_cod j ⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩ h1 p₁.2)
-      · push Not at h1
-        by_cases h2 : ‖p₂.1.1‖ < 1
-        · have hmem : cap j (⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩, p₂.2) ∈ B_top := by
-            rw [← htube_le j p₂ h2.le, ← hEq, htube_ge j p₁ h1]; exact (R.hiFlow _).2
-          exact absurd hmem (hcap_not_cod j ⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩ h2 p₂.2)
-        · push Not at h2
-          rw [htube_ge j p₁ h1, htube_ge j p₂ h2] at hEq
-          have ht := R.injective_hiTube j (congrArg Subtype.val (R.hiFlow.injective (Subtype.ext hEq)))
-          have hθ : ‖p₁.1.1‖⁻¹ • p₁.1.1 = ‖p₂.1.1‖⁻¹ • p₂.1.1 := congrArg (fun z => z.1.1) ht
-          have hw : ‖p₁.1.1‖ • p₁.2.1 = ‖p₂.1.1‖ • p₂.2.1 := congrArg (fun z => z.2.1) ht
-          have hx1 : 0 < ‖p₁.1.1‖ := by linarith
-          have hx2 : 0 < ‖p₂.1.1‖ := by linarith
-          have hnorm : ‖p₁.1.1‖ = ‖p₂.1.1‖ := by
-            have := congrArg norm hw
-            rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hx1, abs_of_pos hx2,
-              mem_sphere_zero_iff_norm.mp p₁.2.2, mem_sphere_zero_iff_norm.mp p₂.2.2, mul_one, mul_one] at this; exact this
-          apply Prod.ext <;> apply Subtype.ext
-          · have := congrArg (fun z => ‖p₁.1.1‖ • z) hθ
-            rw [smul_smul, mul_inv_cancel₀ hx1.ne', one_smul, hnorm, smul_smul, mul_inv_cancel₀ hx2.ne', one_smul] at this; exact this
-          · have := congrArg (fun z => ‖p₁.1.1‖⁻¹ • z) hw
-            rw [smul_smul, inv_mul_cancel₀ hx1.ne', one_smul, hnorm, smul_smul, inv_mul_cancel₀ hx2.ne', one_smul] at this; exact this
-    have htube_disj : Pairwise (Disjoint on fun j => Set.range (middleLevelBeltTube5D R j)) := by
-      intro j₁ j₂ hne; change Disjoint _ _; rw [Set.disjoint_left]
-      rintro m ⟨p₁, rfl⟩ ⟨p₂, hEq⟩
-      by_cases h1 : ‖p₁.1.1‖ < 1
-      · by_cases h2 : ‖p₂.1.1‖ < 1
-        · rw [htube_le j₁ p₁ h1.le, htube_le j₂ p₂ h2.le] at hEq
-          have h1m : cap j₁ (⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩, p₁.2) ∈ Set.range (R.hiBelt3 j₁) := ⟨_, rfl⟩
-          have h2m : cap j₁ (⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩, p₁.2) ∈ Set.range (R.hiBelt3 j₂) := by
-            rw [hEq]; exact ⟨_, rfl⟩
-          exact Set.disjoint_left.mp (R.disjoint_hiBelt3 hne) h1m h2m
-        · push Not at h2
-          have hmem : cap j₁ (⟨p₁.1.1, mem_closedBall_zero_iff.mpr h1.le⟩, p₁.2) ∈ B_top := by
-            rw [← htube_le j₁ p₁ h1.le, ← hEq, htube_ge j₂ p₂ h2]; exact (R.hiFlow _).2
-          exact hcap_not_cod j₁ _ h1 p₁.2 hmem
-      · push Not at h1
-        by_cases h2 : ‖p₂.1.1‖ < 1
-        · have hmem : cap j₂ (⟨p₂.1.1, mem_closedBall_zero_iff.mpr h2.le⟩, p₂.2) ∈ B_top := by
-            rw [← htube_le j₂ p₂ h2.le, hEq, htube_ge j₁ p₁ h1]; exact (R.hiFlow _).2
-          exact hcap_not_cod j₂ _ h2 p₂.2 hmem
-        · push Not at h2
-          rw [htube_ge j₁ p₁ h1, htube_ge j₂ p₂ h2] at hEq
-          have hfl := R.hiFlow.injective (Subtype.ext hEq)
-          exact Set.disjoint_left.mp (R.disjoint_hiTube hne) ⟨_, rfl⟩ ⟨_, congrArg Subtype.val hfl⟩
-    have htube_lf : LocallyFinite (fun j => Set.range (middleLevelBeltTube5D R j)) := by
-      intro m₁
-      by_cases hm : m₁ ∈ B_top
-      · set m := (R.hiFlow.symm ⟨m₁, hm⟩).1
-        obtain ⟨O_mid, hO_nhds, hO_fin⟩ := R.locallyFinite_hiTube m
-        obtain ⟨G₂, hG₂_nhds, hG₂_fin⟩ := R.locallyFinite_hiBelt3 m₁
-        have hnhds : (R.hiFlow '' {z | z.1 ∈ O_mid}) ∈ 𝓝 (⟨m₁, hm⟩ : B_top) := by
-          rw [← Homeomorph.preimage_symm]
-          exact (continuous_subtype_val.comp R.hiFlow.symm.continuous).continuousAt.preimage_mem_nhds hO_nhds
-        rw [nhds_induced] at hnhds
-        rcases hnhds with ⟨G₁, hG₁_nhds, hG₁_sub⟩
-        refine ⟨G₁ ∩ G₂, Filter.inter_mem hG₁_nhds hG₂_nhds, (hO_fin.union hG₂_fin).subset ?_⟩
-        rintro j ⟨y, ⟨p, rfl⟩, hy1, hy2⟩
-        by_cases hp : ‖p.1.1‖ < 1
-        · right; rw [htube_le j p hp.le] at hy2; exact ⟨_, ⟨_, rfl⟩, hy2⟩
-        · push Not at hp; left
-          have hge := htube_ge j p hp
-          have hcod : middleLevelBeltTube5D R j p ∈ B_top := by rw [hge]; exact (R.hiFlow _).2
-          rcases hG₁_sub (show (⟨middleLevelBeltTube5D R j p, hcod⟩ : B_top).1 ∈ G₁ from hy1) with ⟨z, hzO, hzEq⟩
-          exact ⟨z.1, ⟨_, (congrArg Subtype.val (R.hiFlow.injective (hzEq.trans (Subtype.ext hge)))).symm⟩, hzO⟩
-      · rw [Set.mem_compl_iff, not_not] at hm
-        rcases mem_iUnion.mp hm with ⟨k, q, hnotA, hqEq⟩
-        have hopen : IsOpen (cap k '' {p : unitDisk 3 × unitSphere 2 | ‖p.1.1‖ < 1}) :=
-          isOpen_disk_sphere_tube' (n := 3) (m := 1) (by decide) zero_lt_one (cap k) (hcap_cont k) (hcap_inj k)
-        let d := modelH3ToDiskCap (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩
-        have hu : d.2.1 ∈ unitSphere 2 := (modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mpr q.2
-        have hlt1 : ‖d.1.1‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp d.1.2) fun h =>
-          hnotA ((modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos k) ⟨q.1, q.2.1⟩).mp (mem_sphere_zero_iff_norm.mpr h))
-        have hm₁_mem : m₁ ∈ cap k '' {p : unitDisk 3 × unitSphere 2 | ‖p.1.1‖ < 1} := by
-          refine ⟨(d.1, ⟨d.2.1, hu⟩), hlt1, ?_⟩
-          rw [← hqEq]; dsimp only [cap]; congr 1; apply Subtype.ext; dsimp only
-          have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
-            Prod.ext rfl (Subtype.ext rfl)
-          rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (R.hi_r₀_pos k)).symm_apply_apply ⟨q.1, q.2.1⟩)
-        refine ⟨cap k '' {p | ‖p.1.1‖ < 1}, hopen.mem_nhds hm₁_mem, (Set.finite_singleton k).subset ?_⟩
-        rintro j ⟨y, hyj, ⟨p, _, rfl⟩⟩; by_contra hne
-        have hp1 : ‖p.1.1‖ ≤ 1 := mem_closedBall_zero_iff.mp p.1.2
-        exact Set.disjoint_left.mp (htube_disj hne) hyj
-          ⟨(⟨p.1.1, mem_closedBall_zero_iff.mpr (by linarith)⟩, p.2), htube_le k _ hp1⟩
-    have htube_open (j : Σ n, Fin (c₃ n)) : IsOpen (middleLevelBeltTube5D R j '' {p | ‖p.1.1‖ < 2}) :=
-      isOpen_disk_sphere_tube' (n := 3) (m := 1) (by decide) (by norm_num) (middleLevelBeltTube5D R j)
-        (htube_cont j) (htube_inj j)
-    have htube_cl (j : Σ n, Fin (c₃ n)) : middleLevelBeltTube5D R j '' {p | ‖p.1.1‖ ≤ 1} = range (R.hiBelt3 j) := by
-      rw [← hcap_range j]; ext x; constructor
-      · rintro ⟨p, hp, rfl⟩; exact ⟨(⟨p.1.1, mem_closedBall_zero_iff.mpr hp⟩, p.2), (htube_le j p hp).symm⟩
-      · rintro ⟨q, rfl⟩
-        have hq : ‖q.1.1‖ ≤ 1 := mem_closedBall_zero_iff.mp q.1.2
-        exact ⟨(⟨q.1.1, mem_closedBall_zero_iff.mpr (hq.trans (by norm_num))⟩, q.2), hq, htube_le j _ hq⟩
-    have htube_op (j : Σ n, Fin (c₃ n)) :
-        middleLevelBeltTube5D R j '' {p | ‖p.1.1‖ < 1} = R.hiBelt3 j '' {q : ModelBelt3 | q.1 ∉ ModelAttach3} := by
-      ext x; constructor
-      · rintro ⟨p, hp, rfl⟩; have hp' : ‖p.1.1‖ < 1 := hp; rw [htube_le j p hp'.le]
-        let d2 : unitDisk 2 := ⟨p.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp p.2.2))⟩
-        let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (⟨p.1.1, mem_closedBall_zero_iff.mpr hp'.le⟩, d2)
-        have hB : qH3.1 ∈ ModelBelt3 := by
-          rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]; exact p.2.2
-        have hnotA : qH3.1 ∉ ModelAttach3 := by
-          rw [← modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
-          intro h; exact ne_of_lt hp' (mem_sphere_zero_iff_norm.mp h)
-        exact ⟨⟨qH3.1, hB⟩, hnotA, rfl⟩
-      · rintro ⟨q, hnotA, rfl⟩
-        let d := modelH3ToDiskCap (R.hi_r₀_pos j) ⟨q.1, q.2.1⟩
-        have hu : d.2.1 ∈ unitSphere 2 := (modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mpr q.2
-        have hlt1 : ‖d.1.1‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp d.1.2) fun h =>
-          hnotA ((modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mp (mem_sphere_zero_iff_norm.mpr h))
-        refine ⟨(⟨d.1.1, mem_closedBall_zero_iff.mpr (hlt1.le.trans (by norm_num))⟩, ⟨d.2.1, hu⟩), hlt1, ?_⟩
-        rw [htube_le j _ hlt1.le]; dsimp only [cap]; congr 1; apply Subtype.ext; dsimp only
-        have hd : (d.1, (⟨d.2.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp hu))⟩ : unitDisk 2)) = d :=
-          Prod.ext rfl (Subtype.ext rfl)
-        rw [hd]; exact congrArg Subtype.val ((modelH3ToDiskCap (R.hi_r₀_pos j)).symm_apply_apply ⟨q.1, q.2.1⟩)
-    obtain ⟨Q, hQ0, hQ1, hQfix, hQtr⟩ := push_off_tubes_general
-      (dimH_closedD2_le'.trans_lt (by norm_num : (2 : ENNReal) < 3)) (R := 1) le_rfl (by norm_num)
-      (middleLevelBeltTube5D R) htube_cont htube_inj htube_disj htube_lf htube_open J
-    refine ⟨Q, hQ0, fun t z => hQfix t _ fun j h => ?_, fun u j h => hQ1 u j (htube_op j ▸ h), fun t u => ?_⟩
-    · rw [hJ_bdry z] at h
-      exact (R.hiFlow (v z)).2 (mem_iUnion.mpr ⟨j, htube_op j ▸ h⟩)
-    · rcases hQtr t u with h | ⟨j, h1, h2⟩
-      · exact Or.inl h
-      · exact Or.inr ⟨j, htube_cl j ▸ h1, htube_cl j ▸ h2⟩
-  obtain ⟨Q, -, hQ_bdry, hQ₁, hQtrack⟩ := hpush_top
+  -- Push `J` off open 3-handle belt tubes in `N` via `exists_disc_push_off_hiBelt_open_tubes_5d`!
+  obtain ⟨Q, -, hQ_bdry, hQ₁, hQtrack⟩ := exists_disc_push_off_hiBelt_open_tubes_5d R J fun z j h => by
+    rw [hJ_bdry z] at h
+    exact (R.hiFlow (v z)).2 (mem_iUnion.mpr ⟨j, h⟩)
   have hQ_dom (u : ClosedD2) : Q (1, u) ∈ B_top := by
     intro hmem; rcases mem_iUnion.mp hmem with ⟨j, hj⟩; exact hQ₁ u j hj
   let q (u : ClosedD2) : B_top := ⟨Q (1, u), hQ_dom u⟩
@@ -1822,7 +1840,7 @@ theorem exists_controlled_loop_filling_compl_att_const_5d
     change (R.hiFlow.symm (q (boundaryS1ToD2 z))).1 = L (1, z)
     have hq_eq : q (boundaryS1ToD2 z) = R.hiFlow (v z) := by
       apply Subtype.ext; change Q (1, boundaryS1ToD2 z) = (R.hiFlow (v z)).1
-      rw [hQ_bdry 1 z, hJ_bdry z]
+      rw [hQ_bdry 1 z, hJ_bdry z]; rfl
     rw [hq_eq, R.hiFlow.symm_apply_apply]
   have hF₀_avoid (u : ClosedD2) (j : Σ n, Fin (c₃ n)) (θ : unitSphere 3) :
       F₀ u ≠ R.hiTube j (θ, ⟨0, by simp⟩) := by
@@ -1831,13 +1849,14 @@ theorem exists_controlled_loop_filling_compl_att_const_5d
     have hzero : R.hiTube j (θ, ⟨0, by simp⟩) ∈
         (fun r : ModelAttach3 => (R.hi.attach3 j r).1) '' {r : ModelAttach3 | r.1 ∉ ModelBelt3} := by
       let d1 : unitDisk 3 := ⟨θ.1, mem_closedBall_zero_iff.mpr (le_of_eq (mem_sphere_zero_iff_norm.mp θ.2))⟩
-      let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (d1, ⟨0, by simp⟩)
+      let qH3 : ModelH3 := (modelH3ToDiskCap (R.hi_r₀_pos j)).symm (d1, ⟨0, mem_closedBall_self zero_le_one⟩)
       have hA : qH3.1 ∈ ModelAttach3 := by
         rw [← modelH3ToDiskCap_mem_ModelAttach3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]; exact θ.2
       have hnotB : qH3.1 ∉ ModelBelt3 := by
         rw [← modelH3ToDiskCap_mem_ModelBelt3 (R.hi_r₀_pos j), (modelH3ToDiskCap (R.hi_r₀_pos j)).apply_symm_apply]
         intro h; have h1 := mem_sphere_zero_iff_norm.mp h; rw [norm_zero] at h1; linarith
       refine ⟨⟨qH3.1, hA⟩, hnotB, ?_⟩
+      dsimp only
       rw [R.hiAtt_eq_hiTube j ⟨qH3.1, hA⟩]
       have hsub : (⟨qH3.1, hA.1⟩ : ModelH3) = qH3 := Subtype.ext rfl
       congr 1; apply Prod.ext <;> apply Subtype.ext <;> simp only [hsub, qH3, Homeomorph.apply_symm_apply, d1]
@@ -1856,7 +1875,9 @@ theorem exists_controlled_loop_filling_compl_att_const_5d
         rw [← hflow (R.hiFlow.symm (q w)), R.hiFlow.apply_symm_apply]
       have hbctrl : b (β z) = r (L (1, z)) := hflow (v z)
       rw [← hbctrl] at h2
-      rw [hFctrl]; refine ⟨z, ?_⟩
+      refine ⟨z, ?_⟩
+      change |(r (G u)).1 - (r (γ z)).1| ≤ 4 * K + 2
+      rw [hFctrl]
       rw [abs_le] at h1 h2 hz_J ⊢; constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, hz_J.1, hz_J.2]
     · exact ⟨z, hz ▸ (hLclose t z).trans (by linarith)⟩
 
@@ -2134,7 +2155,7 @@ theorem exists_rescaled_middleLevel_both_halfComplement_loop_filling_5d
       have h1 := hL'close 1 z
       refine ⟨z, (hpair _ _ ?_).1⟩
       rw [← hw]
-      dsimp only [r_base, Function.comp_apply, γ₁] at h1 hz_near ⊢
+      dsimp only [r_base, Function.comp_apply, γ₁, ContinuousMap.coe_mk] at h1 hz_near ⊢
       rw [abs_le] at hz_near h1 ⊢
       have hC_ge : 6 * K + 2 ≤ C := (by linarith : 6 * K + 2 ≤ 12 * K + 4).trans (le_max_right _ _)
       constructor <;> linarith [hz_near.1, hz_near.2, h1.1, h1.2, hC_ge]

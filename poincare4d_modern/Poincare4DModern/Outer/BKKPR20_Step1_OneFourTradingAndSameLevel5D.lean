@@ -2463,6 +2463,7 @@ private lemma collar_poly_bounds_top {b t : ℝ} (hb : |b| ≤ 1) (ht : t ∈ Se
   have hb' := abs_le.mp hb
   constructor <;> nlinarith
 
+set_option maxHeartbeats 1500000 in
 /-- **Controlled Bottom-Level Path Lifting (`exists_botLevel_controlled_path_5d`)**:
 When `S` has NO index-0 critical points, any two points `a₀, a₁ ∈ S.intermediateLevel 0` (`F = 1/2`)
 connected by a path in `CappedCylinder U` inside `r_sm⁻¹([A, B])` are connected by a continuous path
@@ -2685,11 +2686,11 @@ theorem exists_botLevel_controlled_path_5d
       (γ_W.trans ((flowPath y₁).symm.trans (vertPath w₁ hx₁_K hw₁_t_lt).symm))
   have hγbot_bds : ∀ s : unitInterval, A - S.R_spread ≤ S.r_sm (γ_bot s) ∧ S.r_sm (γ_bot s) ≤ B + S.R_spread := by
     refine hpath_trans _ _ (hpath_trans _ _ ?_ ?_) (hpath_trans _ _ ?_ (hpath_trans _ _ (hpath_symm _ ?_) (hpath_symm _ ?_)))
-    · intro s; rw [hvert_r w₀ hx₀_K hw₀_t_lt, hx₀_r]; have h := abs_le.mp hw₀_r; exact ⟨by linarith, by linarith⟩
+    · intro s; dsimp only [P_bot]; rw [hvert_r w₀ hx₀_K hw₀_t_lt, hx₀_r]; have h := abs_le.mp hw₀_r; exact ⟨by linarith, by linarith⟩
     · intro s; have h := abs_le.mp (hflow_r y₀ s); exact ⟨by linarith, by linarith⟩
     · intro s; have h := hγ_bds s; exact ⟨by linarith [S.R_spread_pos], by linarith [S.R_spread_pos]⟩
     · intro s; have h := abs_le.mp (hflow_r y₁ s); exact ⟨by linarith, by linarith⟩
-    · intro s; rw [hvert_r w₁ hx₁_K hw₁_t_lt, hx₁_r]; have h := abs_le.mp hw₁_r; exact ⟨by linarith, by linarith⟩
+    · intro s; dsimp only [P_bot]; rw [hvert_r w₁ hx₁_K hw₁_t_lt, hx₁_r]; have h := abs_le.mp hw₁_r; exact ⟨by linarith, by linarith⟩
   -- Apply `H_end.hBot` to get controlled path `α_P : Path x₀ x₁` in `P`!
   obtain ⟨α_P, hαP_bds⟩ := H_end.hBot x₀ x₁ (A - S.R_spread) (B + S.R_spread) γ_bot hγbot_bds
   -- Lift `α_P` vertically to `α_ε : unitInterval → CappedInterior U` at exact level `F = ε₀` (identical `r_sm`!)
@@ -2709,7 +2710,7 @@ theorem exists_botLevel_controlled_path_5d
         change max (0 : ℝ) (min t₀ (1 / 2)) = t₀
         rw [min_eq_left (by linarith), max_eq_right ht₀_pos.le]
       rw [hF, ht_eq]
-      have hbd := (collar_poly_bounds_bot (C_col.hβ_bound _) ⟨ht₀_pos.le, by linarith⟩).1
+      have hbd := (collar_poly_bounds_bot (C_col.hβ_bound (S.r_sm (mkBotPt (α_P s, t₀)))) ⟨ht₀_pos.le, by linarith⟩).1
       linarith
     obtain ⟨t, htIcc, hteq⟩ := intermediate_value_Icc ht₀_pos.le hcont ⟨by linarith, ht0_ge⟩
     exact ⟨t, htIcc, hteq⟩

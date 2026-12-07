@@ -3270,6 +3270,15 @@ theorem exists_annularGeomData_of_step2_collars_and_necks_4d
       (L : χ → AnnularCInfFramedSphere M ∅),
       (∀ (k : χ) (u : ClosedD2), ‖(u : Euc 2)‖ ≤ 63 / 64 → (discCInf k).core u ∉ S_big.ObsAll) →
       (∀ k : χ, Set.range (L k).framing ⊆ C.φ k '' whitneyModelBigCollar) →
+      (∀ (k : χ) (w : SphereS2) (v : ClosedD2), |w.1 2| ≤ 7 / 8 → (L k).framing (w, v) ∉ C.K_W) →
+      (∀ (k l : χ), Disjoint (Set.range (L k).framing) (Set.range (C.b_int l).map)) →
+      Pairwise (Disjoint on fun k : χ => Set.range (L k).framing) →
+      (∀ k : χ, ∃ (u₀ : ClosedD2) (w₀ : SphereS2),
+        |w₀.1 2| < 3 / 4 ∧
+        (∀ (u : ClosedD2) (w : SphereS2), (discCInf k).core u = (L k).core w ↔ u = u₀ ∧ w = w₀) ∧
+        manifoldTransverseSign4D orient (discCoreMap4D (discCInf k))
+          (annularSphereLocalCoreMap4D (L k) w₀) u₀.1 (sphereLocalCoord4D w₀) ≠ 0) →
+      (∀ k₁ k₂ : χ, k₁ ≠ k₂ → Disjoint (Set.range (discCInf k₁).core) (Set.range (L k₂).core)) →
       DoubleTubedCliffordNeckFamily orient C discCInf L) :
     ∃ G : BKKPR20Step34AnnularGeomData r δ_det ι₁ ι₂ χ,
       G.perm = perm ∧ G.p = p ∧ G.S_sys = S_sys := by
@@ -3316,6 +3325,7 @@ theorem exists_annularGeomData_of_step2_collars_and_necks_4d
       discCInf hdisc_avoid_big hdisc_core_ext hdisc_core_col
   -- Step 3: Build double-tubed nullhomotopic Clifford duals `dualCInf k : CInfFramedSphere M C.K_W`!
   let F := buildNecks discCInf L hdisc_avoid_big hL_sub_big
+    hL_mid_KW hL_disj_bdy hL_pw hL_disc_diag hL_disc_off
   obtain ⟨dualCInf, hdual_small, hdual_disj_bdy, hdual_bij, hlf, hdd_fin, hdd_tr,
       hdd_diag, hdd_off, hdu_du, hdu_self⟩ :=
     buildDoubleTubedCliffordDuals_4d orient C discCInf L H_L hL_inj hL_bij hL_mid_KW
@@ -3500,6 +3510,15 @@ theorem product_of_regular23_and_annularStep2_and_step3Bridge_and_DET_5d
             (L : χ → AnnularCInfFramedSphere M_mid ∅),
             (∀ (k : χ) (u : ClosedD2), ‖(u : Euc 2)‖ ≤ 63 / 64 → (discCInf k).core u ∉ S_big.ObsAll) →
             (∀ k : χ, Set.range (L k).framing ⊆ C.φ k '' whitneyModelBigCollar) →
+            (∀ (k : χ) (w : SphereS2) (v : ClosedD2), |w.1 2| ≤ 7 / 8 → (L k).framing (w, v) ∉ C.K_W) →
+            (∀ (k l : χ), Disjoint (Set.range (L k).framing) (Set.range (C.b_int l).map)) →
+            Pairwise (Disjoint on fun k : χ => Set.range (L k).framing) →
+            (∀ k : χ, ∃ (u₀ : ClosedD2) (w₀ : SphereS2),
+              |w₀.1 2| < 3 / 4 ∧
+              (∀ (u : ClosedD2) (w : SphereS2), (discCInf k).core u = (L k).core w ↔ u = u₀ ∧ w = w₀) ∧
+              manifoldTransverseSign4D orient (discCoreMap4D (discCInf k))
+                (annularSphereLocalCoreMap4D (L k) w₀) u₀.1 (sphereLocalCoord4D w₀) ≠ 0) →
+            (∀ k₁ k₂ : χ, k₁ ≠ k₂ → Disjoint (Set.range (discCInf k₁).core) (Set.range (L k₂).core)) →
             DoubleTubedCliffordNeckFamily orient C discCInf L)) :
     ∃ e : W ≃ₜ M₀ × unitInterval,
       ∀ m : M₀, e (R.lo.collarLoHomeo.symm (m, ⟨0, le_rfl, by norm_num⟩)).1.1 = (m, 0) := by

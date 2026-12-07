@@ -1,36 +1,8 @@
-import Poincare4DModern.Outer.BKKPR20_Step3_ImmersedPushoffAndArc5D
+import Poincare4DModern.Outer.BKKPR20_Step3_EuclideanNeckPrimitives5D
 
-/-!
-# BKKPR Chapter 20 Step 3 — Pure Euclidean Smooth Neck Model (`swirl2D`, `neckHeightReparam`, Cap Blowups & Blend)
-
-This module constructs all pure-Euclidean (`ℝ²` and `ℝ⁴`) geometric primitives for gluing two
-transverse `C^∞` framed 2-sphere caps `F₀^δ` (at `x₃ = -1`) and `F₁^δ` (at `x₃ = +1`) along a
-straightened `ℝ⁴` tube `(-2, 2)⁴` (where the guiding 2-sphere is `{X₀ = X₁ = 0}`):
-
-1. **Part 1 — Compactly Supported 2D Swirl Diffeomorphism (`swirl2D`)**:
-   Global `C^∞` diffeomorphism of `ℝ²` preserving Euclidean norm, equal to `id` on `‖u‖ ≥ r₀`,
-   and equal to `rot2Mat θ` on `‖u‖ ≤ r₀ / 2`. Used to align the projected normal frame directions
-   `S₀ (0, 1)` and `S₁ (0, 1)` with `+∂H` at both endpoints of an embedded strip on `S²`.
-
-2. **Part 2 — Strictly Increasing `C^∞` Neck-Height Reparametrization (`neckHeightReparam`)**:
-   Explicit closed-form `ζ_δ : ℝ → ℝ` with `ζ_δ(x) = -1 + δ c₀ (x + 1)` on `x ≤ -1/2`,
-   `ζ_δ(x) = +1 + δ c₁ (x - 1)` on `x ≥ +1/2`, `deriv ζ_δ ≥ min(δ c₀, δ c₁) > 0` everywhere,
-   and `deriv ζ_δ ≥ m₀ > 0` (independent of `δ`) on `[-3/8, 3/8]`.
-
-3. **Part 3 — Radial Cap Blowup Diffeomorphisms (`southCapBlowupScale`, `northCapBlowupScale`)**:
-   Exact `δ → 0⁺` tangent blowups of `mobiusBoostZ (-μ_δ) ∘ smoothSouthCapDisk` and
-   `sphereLatStretch δ ∘ smoothNorthCapDiskL` on `{‖w‖ < 3}`, proving that every convex
-   combination `w ↦ ((1 - λ) g_S(‖w‖²) + λ g_N(‖w‖²)) • w` is a globally injective orientation-
-   preserving `C^∞` diffeomorphism on `{‖w‖ < 3}`!
-
-4. **Part 4 — Pure Euclidean Smooth Neck Blend (`exists_euclidean_neck_blend_4d`)**:
-   Given smooth endpoint families `F₀^δ, F₁^δ` whose `O(δ)` Taylor expansions match
-   `(0, 0, 0, ∓1) + δ J_i (φ_i(w), x₂, t)` with `O(δ²)` `C¹` remainder, produces `ε > 0`, `δ > 0`,
-   and a globally `C^∞` map `Φ_final : Euc4 → Euc4` that agrees identically with `F₀^δ` near `x₃ = -1`,
-   agrees identically with `F₁^δ` near `x₃ = +1`, is globally injective with bijective `fderiv` on
-   `B_cyl = {‖w‖ ≤ 5/2, |x₂| ≤ 2 ε, |x₃| ≤ 1 + 2 ε}`, stays in `(-2, 2)⁴`, and avoids `{X = 0}`
-   everywhere on the shaft `{1/2 ≤ ‖w‖ ≤ 5/2, |x₂| ≤ 2 ε, |x₃| ≤ 1 + 2 ε}`!
--/
+/-! Source for the pure Euclidean neck-blending argument. The separately
+compiled primitive module is imported here; the global existence argument
+below remains under development. -/
 
 set_option autoImplicit false
 
@@ -41,771 +13,41 @@ open Set Metric Filter Poincare4DModern.Core Poincare4DModern.DiffTop
 
 namespace Poincare4DModern.Outer
 
-/-! ## Part 1 — Compactly Supported 2D Swirl Diffeomorphism (`swirl2D`) -/
-
-section Part1Swirl2D
-
-/-- Explicit 2D rotation by angle `α`. -/
-def rot2Mat (α : ℝ) (u : Euc 2) : Euc 2 :=
-  WithLp.toLp 2 ![Real.cos α * u 0 - Real.sin α * u 1, Real.sin α * u 0 + Real.cos α * u 1]
-
-lemma rot2Mat_contDiff : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => rot2Mat p.1 p.2) := by
-  have hc : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => Real.cos p.1) := Real.contDiff_cos.comp contDiff_fst
-  have hs : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => Real.sin p.1) := Real.contDiff_sin.comp contDiff_fst
-  have h0 : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => p.2 0) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp contDiff_snd
-  have h1 : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => p.2 1) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp contDiff_snd
-  refine (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm.contDiff.comp (contDiff_pi.mpr fun i => ?_)
-  match i with
-  | 0 => exact (hc.mul h0).sub (hs.mul h1)
-  | 1 => exact (hs.mul h0).add (hc.mul h1)
-
-lemma rot2Mat_norm_sq (α : ℝ) (u : Euc 2) :
-    rot2Mat α u 0 ^ 2 + rot2Mat α u 1 ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by
-  simp only [rot2Mat, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  have hcs := Real.cos_sq_add_sin_sq α
-  nlinarith
-
-lemma rot2Mat_zero (u : Euc 2) : rot2Mat 0 u = u := by
-  refine PiLp.ext fun i => match i with
-    | 0 => by simp [rot2Mat]
-    | 1 => by simp [rot2Mat]
-
-lemma rot2Mat_add (α β : ℝ) (u : Euc 2) : rot2Mat α (rot2Mat β u) = rot2Mat (α + β) u := by
-  refine PiLp.ext fun i => match i with
-    | 0 => by simp only [rot2Mat, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Real.cos_add, Real.sin_add]; ring
-    | 1 => by simp only [rot2Mat, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Real.cos_add, Real.sin_add]; ring
-
-lemma rot2Mat_neg_cancel (α : ℝ) (u : Euc 2) : rot2Mat (-α) (rot2Mat α u) = u := by
-  rw [rot2Mat_add, neg_add_cancel, rot2Mat_zero]
-
-lemma exists_angle_cos_sin_euc2 {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) :
-    ∃ θ : ℝ, Real.cos θ = c ∧ Real.sin θ = s := by
-  have hc_lo : -1 ≤ c := by nlinarith [sq_nonneg s]
-  have hc_hi : c ≤ 1 := by nlinarith [sq_nonneg s]
-  by_cases hs : 0 ≤ s
-  · refine ⟨Real.arccos c, Real.cos_arccos hc_lo hc_hi, ?_⟩
-    rw [Real.sin_arccos]
-    have : 1 - c ^ 2 = s ^ 2 := by linarith
-    rw [this, Real.sqrt_sq hs]
-  · push Not at hs
-    refine ⟨-Real.arccos c, by rw [Real.cos_neg, Real.cos_arccos hc_lo hc_hi], ?_⟩
-    rw [Real.sin_neg, Real.sin_arccos]
-    have : 1 - c ^ 2 = (-s) ^ 2 := by nlinarith
-    rw [this, Real.sqrt_sq (by linarith)]; ring
-
-/-- Given any nonzero `v : Euc 2`, there is `θ : ℝ` with `rot2Mat (-θ) v = (0, ‖v‖)`! -/
-lemma exists_rot2Mat_align_posY (v : Euc 2) (hv : v ≠ 0) :
-    ∃ θ : ℝ, rot2Mat (-θ) v = WithLp.toLp 2 ![0, ‖v‖] := by
-  have hn_pos : 0 < ‖v‖ := norm_pos_iff.mpr hv
-  have hsq : (v 1 / ‖v‖) ^ 2 + (v 0 / ‖v‖) ^ 2 = 1 := by
-    have hns : v 0 ^ 2 + v 1 ^ 2 = ‖v‖ ^ 2 := by
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-    rw [div_pow, div_pow, ← add_div]; field_simp [hn_pos.ne']; linarith
-  obtain ⟨θ, hcos, hsin⟩ := exists_angle_cos_sin_euc2 hsq
-  refine ⟨θ, PiLp.ext fun i => match i with
-    | 0 => by
-      simp only [rot2Mat, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Real.cos_neg, Real.sin_neg, hcos, hsin]
-      field_simp [hn_pos.ne']; ring
-    | 1 => by
-      simp only [rot2Mat, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Real.cos_neg, Real.sin_neg, hcos, hsin]
-      have hns : v 0 ^ 2 + v 1 ^ 2 = ‖v‖ ^ 2 := by
-        rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-      field_simp [hn_pos.ne']; nlinarith⟩
-
-/-- Smooth radial bump equal to `1` on `‖u‖ ≤ r₀ / 2` and `0` on `‖u‖ ≥ r₀`. -/
-def swirlBump (r₀ : ℝ) (u : Euc 2) : ℝ :=
-  1 - Real.smoothTransition ((4 * (u 0 ^ 2 + u 1 ^ 2) - r₀ ^ 2) / (3 * r₀ ^ 2))
-
-lemma swirlBump_contDiff (r₀ : ℝ) : ContDiff ℝ ∞ (swirlBump r₀) := by
-  have h0 : ContDiff ℝ ∞ (fun u : Euc 2 => u 0) := (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
-  have h1 : ContDiff ℝ ∞ (fun u : Euc 2 => u 1) := (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
-  exact contDiff_const.sub (Real.smoothTransition.contDiff.comp
-    (((contDiff_const.mul ((h0.pow 2).add (h1.pow 2))).sub contDiff_const).div_const _))
-
-lemma swirlBump_eq_one {r₀ : ℝ} (hr₀ : 0 < r₀) {u : Euc 2} (hu : ‖u‖ ≤ r₀ / 2) :
-    swirlBump r₀ u = 1 := by
-  have hns : u 0 ^ 2 + u 1 ^ 2 = ‖u‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have hle : (4 * (u 0 ^ 2 + u 1 ^ 2) - r₀ ^ 2) / (3 * r₀ ^ 2) ≤ 0 := by
-    rw [hns]; exact div_nonpos_of_nonpos_of_nonneg (by nlinarith [norm_nonneg u]) (by positivity)
-  unfold swirlBump; rw [Real.smoothTransition.zero_of_nonpos hle, sub_zero]
-
-lemma swirlBump_eq_zero {r₀ : ℝ} (hr₀ : 0 < r₀) {u : Euc 2} (hu : r₀ ≤ ‖u‖) :
-    swirlBump r₀ u = 0 := by
-  have hns : u 0 ^ 2 + u 1 ^ 2 = ‖u‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have hge : 1 ≤ (4 * (u 0 ^ 2 + u 1 ^ 2) - r₀ ^ 2) / (3 * r₀ ^ 2) := by
-    rw [hns, le_div_iff₀ (by positivity)]; nlinarith [norm_nonneg u]
-  unfold swirlBump; rw [Real.smoothTransition.one_of_one_le hge, sub_self]
-
-/-- Compactly supported 2D swirl diffeomorphism `swirl2D θ r₀`: equals `rot2Mat θ` on `‖u‖ ≤ r₀ / 2`
-and `id` on `‖u‖ ≥ r₀`, with exact global `C^∞` inverse `swirl2D (-θ) r₀`! -/
-def swirl2D (θ r₀ : ℝ) (u : Euc 2) : Euc 2 :=
-  rot2Mat (θ * swirlBump r₀ u) u
-
-lemma swirl2D_contDiff (θ r₀ : ℝ) : ContDiff ℝ ∞ (swirl2D θ r₀) :=
-  rot2Mat_contDiff.comp ((contDiff_const.mul (swirlBump_contDiff r₀)).prodMk contDiff_id)
-
-lemma swirl2D_norm_sq (θ r₀ : ℝ) (u : Euc 2) :
-    swirl2D θ r₀ u 0 ^ 2 + swirl2D θ r₀ u 1 ^ 2 = u 0 ^ 2 + u 1 ^ 2 :=
-  rot2Mat_norm_sq _ u
-
-lemma swirl2D_norm (θ r₀ : ℝ) (u : Euc 2) : ‖swirl2D θ r₀ u‖ = ‖u‖ := by
-  have h1 : ‖swirl2D θ r₀ u‖ ^ 2 = ‖u‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Fin.sum_univ_two]
-    simpa [Real.norm_eq_abs, sq_abs] using swirl2D_norm_sq θ r₀ u
-  nlinarith [norm_nonneg (swirl2D θ r₀ u), norm_nonneg u]
-
-lemma swirl2D_inv (θ r₀ : ℝ) (u : Euc 2) : swirl2D (-θ) r₀ (swirl2D θ r₀ u) = u := by
-  unfold swirl2D
-  have hb : swirlBump r₀ (rot2Mat (θ * swirlBump r₀ u) u) = swirlBump r₀ u := by
-    unfold swirlBump; rw [rot2Mat_norm_sq]
-  rw [hb, neg_mul, rot2Mat_neg_cancel]
-
-lemma swirl2D_bijective (θ r₀ : ℝ) : Function.Bijective (swirl2D θ r₀) :=
-  ⟨fun a b h => by have := congrArg (swirl2D (-θ) r₀) h; rwa [swirl2D_inv, swirl2D_inv] at this,
-   fun b => ⟨swirl2D (-θ) r₀ b, by simpa using swirl2D_inv (-θ) r₀ b⟩⟩
-
-lemma swirl2D_bijective_fderiv (θ r₀ : ℝ) (u : Euc 2) :
-    Function.Bijective (fderiv ℝ (swirl2D θ r₀) u) := by
-  have h1 := ((swirl2D_contDiff (-θ) r₀).differentiable (by simp) (swirl2D θ r₀ u)).hasFDerivAt.comp u
-    ((swirl2D_contDiff θ r₀).differentiable (by simp) u).hasFDerivAt
-  have hid : swirl2D (-θ) r₀ ∘ swirl2D θ r₀ = id := funext (swirl2D_inv θ r₀)
-  rw [hid] at h1
-  have hcomp : (fderiv ℝ (swirl2D (-θ) r₀) (swirl2D θ r₀ u)).comp (fderiv ℝ (swirl2D θ r₀) u) =
-      ContinuousLinearMap.id ℝ (Euc 2) := h1.unique (hasFDerivAt_id u)
-  have hinj : Function.Injective (fderiv ℝ (swirl2D θ r₀) u) := fun a b hab => by
-    have h := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L a) hcomp
-    have h' := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L b) hcomp
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h h'
-    rw [← h, ← h', hab]
-  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
-
-lemma swirl2D_eq_self_of_ge {θ r₀ : ℝ} (hr₀ : 0 < r₀) {u : Euc 2} (hu : r₀ ≤ ‖u‖) :
-    swirl2D θ r₀ u = u := by
-  unfold swirl2D; rw [swirlBump_eq_zero hr₀ hu, mul_zero, rot2Mat_zero]
-
-lemma swirl2D_eq_rot2_of_le {θ r₀ : ℝ} (hr₀ : 0 < r₀) {u : Euc 2} (hu : ‖u‖ ≤ r₀ / 2) :
-    swirl2D θ r₀ u = rot2Mat θ u := by
-  unfold swirl2D; rw [swirlBump_eq_one hr₀ hu, mul_one]
-
-lemma swirl2D_zero (θ r₀ : ℝ) : swirl2D θ r₀ 0 = 0 := by
-  refine PiLp.ext fun i => match i with
-    | 0 => by simp [swirl2D, rot2Mat]
-    | 1 => by simp [swirl2D, rot2Mat]
-
-end Part1Swirl2D
-
-/-! ## Part 2 — Strictly Increasing `C^∞` Neck-Height Reparametrization (`neckHeightReparam`) -/
-
-section Part2NeckHeightReparam
-
-/-- Closed-form `C^∞` strictly increasing neck-height reparametrization `ζ(x)`:
-- equals `-1 + δ c₀ (x + 1)` for `x ≤ -1/2`,
-- equals `+1 + δ c₁ (x - 1)` for `x ≥ +1/2`,
-- has `deriv ζ x ≥ min (δ c₀) (δ c₁) > 0` everywhere, AND
-- has `deriv ζ x ≥ m₀ > 0` (independent of `δ`!) on `[-3/8, 3/8]`! -/
-def neckHeightReparam (δ c₀ c₁ : ℝ) (x : ℝ) : ℝ :=
-  (1 - Real.smoothTransition (x + 1 / 2)) * (-1 + δ * c₀ * (x + 1)) +
-    Real.smoothTransition (x + 1 / 2) * (1 + δ * c₁ * (x - 1))
-
-lemma neckHeightReparam_contDiff (δ c₀ c₁ : ℝ) : ContDiff ℝ ∞ (neckHeightReparam δ c₀ c₁) := by
-  have hh : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothTransition (x + 1 / 2)) :=
-    Real.smoothTransition.contDiff.comp (contDiff_id.add contDiff_const)
-  exact ((contDiff_const.sub hh).mul (contDiff_const.add (contDiff_const.mul (contDiff_id.add contDiff_const)))).add
-    (hh.mul (contDiff_const.add (contDiff_const.mul (contDiff_id.sub contDiff_const))))
-
-lemma neckHeightReparam_of_le (δ c₀ c₁ : ℝ) {x : ℝ} (hx : x ≤ -1 / 2) :
-    neckHeightReparam δ c₀ c₁ x = -1 + δ * c₀ * (x + 1) := by
-  unfold neckHeightReparam; rw [Real.smoothTransition.zero_of_nonpos (by linarith)]; ring
-
-lemma neckHeightReparam_of_ge (δ c₀ c₁ : ℝ) {x : ℝ} (hx : 1 / 2 ≤ x) :
-    neckHeightReparam δ c₀ c₁ x = 1 + δ * c₁ * (x - 1) := by
-  unfold neckHeightReparam; rw [Real.smoothTransition.one_of_one_le (by linarith)]; ring
-
-lemma hasDerivAt_neckHeightReparam (δ c₀ c₁ x : ℝ) :
-    HasDerivAt (neckHeightReparam δ c₀ c₁)
-      (deriv Real.smoothTransition (x + 1 / 2) * (2 - δ * c₀ * (x + 1) + δ * c₁ * (x - 1)) +
-        (1 - Real.smoothTransition (x + 1 / 2)) * (δ * c₀) +
-        Real.smoothTransition (x + 1 / 2) * (δ * c₁)) x := by
-  have hh : HasDerivAt (fun t : ℝ => Real.smoothTransition (t + 1 / 2))
-      (deriv Real.smoothTransition (x + 1 / 2)) x := by
-    have h1 := ((Real.smoothTransition.contDiff.differentiable (by simp) (x + 1 / 2)).hasDerivAt).comp x
-      ((hasDerivAt_id x).add_const (1 / 2 : ℝ))
-    simpa only [mul_one] using h1
-  have hl0 : HasDerivAt (fun t : ℝ => -1 + δ * c₀ * (t + 1)) (δ * c₀) x := by
-    have h := ((hasDerivAt_id x).add_const (1 : ℝ)).const_mul (δ * c₀)
-    simpa only [mul_one] using h.const_add (-1 : ℝ)
-  have hl1 : HasDerivAt (fun t : ℝ => 1 + δ * c₁ * (t - 1)) (δ * c₁) x := by
-    have h := ((hasDerivAt_id x).sub_const (1 : ℝ)).const_mul (δ * c₁)
-    simpa only [mul_one] using h.const_add (1 : ℝ)
-  have htot := ((hh.const_sub (1 : ℝ)).mul hl0).add (hh.mul hl1)
-  convert htot using 1; ring
-
-lemma deriv_smoothTransition_nonneg_e5d (t : ℝ) : 0 ≤ deriv Real.smoothTransition t := by
-  by_cases ht0 : t ≤ 0
-  · by_cases hlt : t < 0
-    · have hev : Real.smoothTransition =ᶠ[𝓝 t] fun _ => (0 : ℝ) := by
-        filter_upwards [Iio_mem_nhds hlt] with s hs; exact Real.smoothTransition.zero_of_nonpos (mem_Iio.mp hs).le
-      rw [hev.deriv_eq, deriv_const]
-    · have ht_eq : t = 0 := le_antisymm ht0 (not_lt.mp hlt)
-      subst ht_eq
-      -- Right derivative ≥ 0 since `smoothTransition ≥ 0` and `smoothTransition 0 = 0`!
-      have hd := (Real.smoothTransition.contDiff.differentiable (by simp) (0 : ℝ)).hasDerivAt
-      have hnonneg : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 ≤ (Real.smoothTransition s - Real.smoothTransition 0) / (s - 0) := by
-        filter_upwards [self_mem_nhdsWithin] with s hs
-        rw [Real.smoothTransition.zero_of_nonpos le_rfl, sub_zero, sub_zero]
-        exact div_nonneg (Real.smoothTransition.nonneg s) (mem_Ioi.mp hs).le
-      exact ge_of_tendsto (hasDerivAt_iff_tendsto_slope.mp hd |>.mono_left nhdsWithin_le_nhds |>.mono_left (nhdsWithin_mono 0 fun s hs => ne_of_gt hs))
-        (by simpa [slope_def_field] using hnonneg)
-  · push Not at ht0
-    by_cases ht1 : 1 ≤ t
-    · by_cases hgt : 1 < t
-      · have hev : Real.smoothTransition =ᶠ[𝓝 t] fun _ => (1 : ℝ) := by
-          filter_upwards [Ioi_mem_nhds hgt] with s hs; exact Real.smoothTransition.one_of_one_le (mem_Ioi.mp hs).le
-        rw [hev.deriv_eq, deriv_const]
-      · have ht_eq : t = 1 := le_antisymm (not_lt.mp hgt) ht1
-        subst ht_eq
-        have hd := (Real.smoothTransition.contDiff.differentiable (by simp) (1 : ℝ)).hasDerivAt
-        have hnonneg : ∀ᶠ s in 𝓝[<] (1 : ℝ), 0 ≤ (Real.smoothTransition s - Real.smoothTransition 1) / (s - 1) := by
-          filter_upwards [self_mem_nhdsWithin] with s hs
-          rw [Real.smoothTransition.one_of_one_le le_rfl]
-          exact div_nonneg_of_nonpos (sub_nonpos.mpr (Real.smoothTransition.le_one s)) (sub_nonpos.mpr (mem_Iio.mp hs).le)
-        exact ge_of_tendsto (hasDerivAt_iff_tendsto_slope.mp hd |>.mono_left nhdsWithin_le_nhds |>.mono_left (nhdsWithin_mono 1 fun s hs => ne_of_lt hs))
-          (by simpa [slope_def_field] using hnonneg)
-    · push Not at ht1
-      exact (deriv_smoothTransition_pos ht0 ht1).le
-
-lemma deriv_neckHeightReparam_ge {δ c₀ c₁ : ℝ} (hδ : 0 < δ) (hc₀ : 0 < c₀) (hc₁ : 0 < c₁)
-    (hsmall : δ * (c₀ + c₁) ≤ 1 / 2) (x : ℝ) :
-    min (δ * c₀) (δ * c₁) ≤ deriv (neckHeightReparam δ c₀ c₁) x ∧
-    (x ∈ Set.Icc (-3 / 8 : ℝ) (3 / 8) →
-      deriv Real.smoothTransition (x + 1 / 2) ≤ deriv (neckHeightReparam δ c₀ c₁) x) := by
-  rw [(hasDerivAt_neckHeightReparam δ c₀ c₁ x).deriv]
-  have h0 : 0 ≤ Real.smoothTransition (x + 1 / 2) := Real.smoothTransition.nonneg _
-  have h1 : Real.smoothTransition (x + 1 / 2) ≤ 1 := Real.smoothTransition.le_one _
-  have hterm2 : min (δ * c₀) (δ * c₁) ≤
-      (1 - Real.smoothTransition (x + 1 / 2)) * (δ * c₀) + Real.smoothTransition (x + 1 / 2) * (δ * c₁) := by
-    have ha : min (δ * c₀) (δ * c₁) ≤ δ * c₀ := min_le_left _ _
-    have hb : min (δ * c₀) (δ * c₁) ≤ δ * c₁ := min_le_right _ _
-    nlinarith
-  have hterm1 : 0 ≤ deriv Real.smoothTransition (x + 1 / 2) * (2 - δ * c₀ * (x + 1) + δ * c₁ * (x - 1)) := by
-    by_cases hlt : x + 1 / 2 < 0
-    · have hev : Real.smoothTransition =ᶠ[𝓝 (x + 1 / 2)] fun _ => (0 : ℝ) := by
-        filter_upwards [Iio_mem_nhds hlt] with s hs; exact Real.smoothTransition.zero_of_nonpos (mem_Iio.mp hs).le
-      rw [hev.deriv_eq, deriv_const, zero_mul]
-    · by_cases hgt : 1 < x + 1 / 2
-      · have hev : Real.smoothTransition =ᶠ[𝓝 (x + 1 / 2)] fun _ => (1 : ℝ) := by
-          filter_upwards [Ioi_mem_nhds hgt] with s hs; exact Real.smoothTransition.one_of_one_le (mem_Ioi.mp hs).le
-        rw [hev.deriv_eq, deriv_const, zero_mul]
-      · push Not at hlt hgt
-        have hpos : 1 ≤ 2 - δ * c₀ * (x + 1) + δ * c₁ * (x - 1) := by
-          have h1' : x + 1 ≤ 3 / 2 := by linarith
-          have h2' : -(x - 1) ≤ 3 / 2 := by linarith
-          have h3' : δ * c₀ * (x + 1) ≤ δ * c₀ * (3 / 2) := mul_le_mul_of_nonneg_left h1' (by positivity)
-          have h4' : δ * c₁ * (-(x - 1)) ≤ δ * c₁ * (3 / 2) := mul_le_mul_of_nonneg_left h2' (by positivity)
-          nlinarith
-        exact mul_nonneg (deriv_smoothTransition_nonneg_e5d _) (by linarith)
-  refine ⟨by linarith, fun hx => ?_⟩
-  have hpos : 1 ≤ 2 - δ * c₀ * (x + 1) + δ * c₁ * (x - 1) := by
-    have h1' : x + 1 ≤ 3 / 2 := by linarith [hx.2]
-    have h2' : -(x - 1) ≤ 3 / 2 := by linarith [hx.1]
-    have h3' : δ * c₀ * (x + 1) ≤ δ * c₀ * (3 / 2) := mul_le_mul_of_nonneg_left h1' (by positivity)
-    have h4' : δ * c₁ * (-(x - 1)) ≤ δ * c₁ * (3 / 2) := mul_le_mul_of_nonneg_left h2' (by positivity)
-    nlinarith
-  have hd_nn := deriv_smoothTransition_nonneg_e5d (x + 1 / 2)
-  have hm_pos : 0 < min (δ * c₀) (δ * c₁) := lt_min (by positivity) (by positivity)
-  nlinarith
-
-lemma strictMono_neckHeightReparam {δ c₀ c₁ : ℝ} (hδ : 0 < δ) (hc₀ : 0 < c₀) (hc₁ : 0 < c₁)
-    (hsmall : δ * (c₀ + c₁) ≤ 1 / 2) : StrictMono (neckHeightReparam δ c₀ c₁) :=
-  strictMono_of_deriv_pos fun x =>
-    lt_of_lt_of_le (lt_min (by positivity) (by positivity)) (deriv_neckHeightReparam_ge hδ hc₀ hc₁ hsmall x).1
-
-end Part2NeckHeightReparam
-
-/-! ## Part 3 — Radial Cap Blowup Diffeomorphisms (`southCapBlowupScale`, `northCapBlowupScale`) -/
-
-section Part3CapBlowups
-
-/-- Exact `δ → 0⁺` tangent blowup scale for `mobiusBoostZ (-(1 - δ²)/(1 + δ²)) ∘ smoothSouthCapDisk`:
-`g_S(t) = (2 / (1 - smoothSouthCapLat t)) * smoothSouthCapScale t` (`t = ‖w‖² < 9`). -/
-def southCapBlowupScale (t : ℝ) : ℝ :=
-  (2 / (1 - smoothSouthCapLat t)) * smoothSouthCapScale t
-
-/-- Exact `δ → 0⁺` tangent blowup scale for `sphereLatStretch δ ∘ smoothNorthCapDiskL`:
-`g_N(t) = (1 / smoothNorthCapLatL t) * smoothNorthCapScaleL t` (`t = ‖w‖² < 9`). -/
-def northCapBlowupScale (t : ℝ) : ℝ :=
-  (1 / smoothNorthCapLatL t) * smoothNorthCapScaleL t
-
-lemma deriv_smoothSouthCapLat_pos {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < deriv smoothSouthCapLat t := by
-  by_cases h1 : t < 3 / 4
-  · have hev : smoothSouthCapLat =ᶠ[𝓝 t] fun s => -1 + s / 4 := by
-      filter_upwards [Iio_mem_nhds h1] with s hs; exact smoothSouthCapLat_of_le (mem_Iio.mp hs).le
-    rw [hev.deriv_eq]
-    have hd : HasDerivAt (fun s : ℝ => -1 + s / 4) (1 / 4) t := by
-      simpa using ((hasDerivAt_id t).div_const 4).const_add (-1 : ℝ)
-    rw [hd.deriv]; norm_num
-  · push Not at h1
-    have hev : smoothSouthCapLat =ᶠ[𝓝 t] fun s =>
-        (1 - Real.smoothTransition (8 * (s - 3 / 4))) * (-1 + s / 4) +
-          Real.smoothTransition (8 * (s - 3 / 4)) * (-3 / 4 + (1 / 2) * Real.sqrt (Real.sqrt s - 3 / 4)) := by
-      filter_upwards [Ioi_mem_nhds (show (5 / 8 : ℝ) < t by linarith)] with s hs
-      unfold smoothSouthCapLat; exact ite_eq_right (not_le.mpr (mem_Ioi.mp hs))
-    rw [hev.deriv_eq]
-    have ht_pos : 0 < t := by linarith
-    have hst : (3 / 4 : ℝ) < Real.sqrt t := by
-      rw [show (3 / 4 : ℝ) = Real.sqrt (9 / 16) by rw [show (9 / 16 : ℝ) = (3 / 4) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-      exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
-    have hrad_pos : 0 < Real.sqrt t - 3 / 4 := by linarith
-    have hsq2_pos : 0 < Real.sqrt (Real.sqrt t - 3 / 4) := Real.sqrt_pos.mpr hrad_pos
-    have hφ : HasDerivAt (fun s : ℝ => Real.smoothTransition (8 * (s - 3 / 4)))
-        (deriv Real.smoothTransition (8 * (t - 3 / 4)) * 8) t :=
-      ((Real.smoothTransition.contDiff.differentiable (by simp) _).hasDerivAt).comp t
-        (((hasDerivAt_id t).sub_const (3 / 4 : ℝ)).const_mul 8 |>.congr_deriv (by ring))
-    have hℓ : HasDerivAt (fun s : ℝ => -1 + s / 4) (1 / 4) t := by
-      simpa using ((hasDerivAt_id t).div_const 4).const_add (-1 : ℝ)
-    have hsq1 : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt t)) t := Real.hasDerivAt_sqrt ht_pos.ne'
-    have hg : HasDerivAt (fun s : ℝ => -3 / 4 + (1 / 2) * Real.sqrt (Real.sqrt s - 3 / 4))
-        ((1 / 2) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t)))) t := by
-      have hsub : HasDerivAt (fun s : ℝ => Real.sqrt s - 3 / 4) (1 / (2 * Real.sqrt t)) t := hsq1.sub_const _
-      have hcomp := (Real.hasDerivAt_sqrt hrad_pos.ne').comp t hsub
-      exact (hcomp.const_mul (1 / 2 : ℝ)).const_add (-3 / 4 : ℝ)
-    have htot := ((hφ.const_sub (1 : ℝ)).mul hℓ).add (hφ.mul hg)
-    rw [htot.deriv]
-    set φ := Real.smoothTransition (8 * (t - 3 / 4))
-    set dφ := deriv Real.smoothTransition (8 * (t - 3 / 4))
-    have hφ0 : 0 ≤ φ := Real.smoothTransition.nonneg _
-    have hφ1 : φ ≤ 1 := Real.smoothTransition.le_one _
-    have hdφ0 : 0 ≤ dφ := deriv_smoothTransition_nonneg_e5d _
-    have hgd_pos : 0 < (1 / 2) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))) := by positivity
-    have hstep_nn : 0 ≤ dφ * 8 * ((-3 / 4 + (1 / 2) * Real.sqrt (Real.sqrt t - 3 / 4)) - (-1 + t / 4)) := by
-      by_cases hgt : 7 / 8 < t
-      · have hev0 : Real.smoothTransition =ᶠ[𝓝 (8 * (t - 3 / 4))] fun _ => (1 : ℝ) := by
-          filter_upwards [Ioi_mem_nhds (show (1 : ℝ) < 8 * (t - 3 / 4) by linarith)] with s hs
-          exact Real.smoothTransition.one_of_one_le (mem_Ioi.mp hs).le
-        have : dφ = 0 := by dsimp only [dφ]; rw [hev0.deriv_eq, deriv_const]
-        rw [this]; simp
-      · push Not at hgt
-        exact mul_nonneg (by positivity) (by linarith)
-    have hlin_pos : 0 < (1 - φ) * (1 / 4) + φ * ((1 / 2) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t)))) := by
-      have hm := lt_min (show (0 : ℝ) < 1 / 4 by norm_num) hgd_pos
-      have ha : min (1 / 4 : ℝ) _ ≤ 1 / 4 := min_le_left _ _
-      have hb : min (1 / 4 : ℝ) _ ≤ _ := min_le_right _ _
-      nlinarith
-    have heq : -(dφ * 8) * (-1 + t / 4) + (1 - φ) * (1 / 4) +
-        (dφ * 8 * (-3 / 4 + (1 / 2) * Real.sqrt (Real.sqrt t - 3 / 4)) +
-          φ * ((1 / 2) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))))) =
-        dφ * 8 * ((-3 / 4 + (1 / 2) * Real.sqrt (Real.sqrt t - 3 / 4)) - (-1 + t / 4)) +
-        ((1 - φ) * (1 / 4) + φ * ((1 / 2) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))))) := by ring
-    linarith
-
-lemma deriv_smoothNorthCapLatL_neg {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    deriv smoothNorthCapLatL t < 0 := by
-  by_cases h1 : t < 3 / 4
-  · have hev : smoothNorthCapLatL =ᶠ[𝓝 t] fun s => 1 - s / 32 := by
-      filter_upwards [Iio_mem_nhds h1] with s hs; exact smoothNorthCapLatL_of_le (mem_Iio.mp hs).le
-    rw [hev.deriv_eq]
-    have hd : HasDerivAt (fun s : ℝ => 1 - s / 32) (-(1 / 32)) t := by
-      simpa using ((hasDerivAt_id t).div_const 32).const_sub (1 : ℝ)
-    rw [hd.deriv]; norm_num
-  · push Not at h1
-    have hev : smoothNorthCapLatL =ᶠ[𝓝 t] fun s =>
-        (1 - Real.smoothTransition (8 * (s - 3 / 4))) * (1 - s / 32) +
-          Real.smoothTransition (8 * (s - 3 / 4)) * (1 - (1 / 4) * Real.sqrt (Real.sqrt s - 3 / 4)) := by
-      filter_upwards [Ioi_mem_nhds (show (5 / 8 : ℝ) < t by linarith)] with s hs
-      unfold smoothNorthCapLatL; exact ite_eq_right (not_le.mpr (mem_Ioi.mp hs))
-    rw [hev.deriv_eq]
-    have ht_pos : 0 < t := by linarith
-    have hst : (27 / 32 : ℝ) < Real.sqrt t := by
-      rw [show (27 / 32 : ℝ) = Real.sqrt ((27 / 32) ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
-      exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
-    have hrad_gt : (3 / 32 : ℝ) < Real.sqrt t - 3 / 4 := by linarith
-    have hrad_pos : 0 < Real.sqrt t - 3 / 4 := by linarith
-    have hsq2_gt : (1 / 4 : ℝ) < Real.sqrt (Real.sqrt t - 3 / 4) := by
-      rw [show (1 / 4 : ℝ) = Real.sqrt (1 / 16) by rw [show (1 / 16 : ℝ) = (1 / 4) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-      exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
-    have hφ : HasDerivAt (fun s : ℝ => Real.smoothTransition (8 * (s - 3 / 4)))
-        (deriv Real.smoothTransition (8 * (t - 3 / 4)) * 8) t :=
-      ((Real.smoothTransition.contDiff.differentiable (by simp) _).hasDerivAt).comp t
-        (((hasDerivAt_id t).sub_const (3 / 4 : ℝ)).const_mul 8 |>.congr_deriv (by ring))
-    have hℓ : HasDerivAt (fun s : ℝ => 1 - s / 32) (-(1 / 32)) t := by
-      simpa using ((hasDerivAt_id t).div_const 32).const_sub (1 : ℝ)
-    have hsq1 : HasDerivAt Real.sqrt (1 / (2 * Real.sqrt t)) t := Real.hasDerivAt_sqrt ht_pos.ne'
-    have hg : HasDerivAt (fun s : ℝ => 1 - (1 / 4) * Real.sqrt (Real.sqrt s - 3 / 4))
-        (-((1 / 4) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))))) t := by
-      have hsub : HasDerivAt (fun s : ℝ => Real.sqrt s - 3 / 4) (1 / (2 * Real.sqrt t)) t := hsq1.sub_const _
-      have hcomp := (Real.hasDerivAt_sqrt hrad_pos.ne').comp t hsub
-      exact (hcomp.const_mul (1 / 4 : ℝ)).const_sub (1 : ℝ)
-    have htot := ((hφ.const_sub (1 : ℝ)).mul hℓ).add (hφ.mul hg)
-    rw [htot.deriv]
-    set φ := Real.smoothTransition (8 * (t - 3 / 4))
-    set dφ := deriv Real.smoothTransition (8 * (t - 3 / 4))
-    have hφ0 : 0 ≤ φ := Real.smoothTransition.nonneg _
-    have hφ1 : φ ≤ 1 := Real.smoothTransition.le_one _
-    have hdφ0 : 0 ≤ dφ := deriv_smoothTransition_nonneg_e5d _
-    have hgd_pos : 0 < (1 / 4) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))) := by positivity
-    have hstep_np : dφ * 8 * ((1 - (1 / 4) * Real.sqrt (Real.sqrt t - 3 / 4)) - (1 - t / 32)) ≤ 0 := by
-      by_cases hgt : 7 / 8 < t
-      · have hev0 : Real.smoothTransition =ᶠ[𝓝 (8 * (t - 3 / 4))] fun _ => (1 : ℝ) := by
-          filter_upwards [Ioi_mem_nhds (show (1 : ℝ) < 8 * (t - 3 / 4) by linarith)] with s hs
-          exact Real.smoothTransition.one_of_one_le (mem_Ioi.mp hs).le
-        have : dφ = 0 := by dsimp only [dφ]; rw [hev0.deriv_eq, deriv_const]
-        rw [this]; simp
-      · push Not at hgt
-        exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
-    have hlin_neg : (1 - φ) * (-(1 / 32)) + φ * (-((1 / 4) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t))))) < 0 := by
-      have hm := lt_min (show (0 : ℝ) < 1 / 32 by norm_num) hgd_pos
-      have ha : min (1 / 32 : ℝ) _ ≤ 1 / 32 := min_le_left _ _
-      have hb : min (1 / 32 : ℝ) _ ≤ _ := min_le_right _ _
-      nlinarith
-    have heq : -(dφ * 8) * (1 - t / 32) + (1 - φ) * (-(1 / 32)) +
-        (dφ * 8 * (1 - (1 / 4) * Real.sqrt (Real.sqrt t - 3 / 4)) +
-          φ * (-((1 / 4) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t)))))) =
-        dφ * 8 * ((1 - (1 / 4) * Real.sqrt (Real.sqrt t - 3 / 4)) - (1 - t / 32)) +
-        ((1 - φ) * (-(1 / 32)) + φ * (-((1 / 4) * ((1 / (2 * Real.sqrt (Real.sqrt t - 3 / 4))) * (1 / (2 * Real.sqrt t)))))) := by ring
-    linarith
-
-lemma contDiffAt_southCapBlowupScale {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    ContDiffAt ℝ ∞ southCapBlowupScale t := by
-  have hb := smoothSouthCapLat_bounds ht0 ht9
-  exact (contDiffAt_const.div (contDiffAt_const.sub (contDiffAt_smoothSouthCapLat ht9)) (by linarith [hb.2.1])).mul
-    (contDiffAt_smoothSouthCapScale ht0 ht9)
-
-lemma southCapBlowupScale_pos {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < southCapBlowupScale t := by
-  have hb := smoothSouthCapLat_bounds ht0 ht9
-  exact mul_pos (div_pos (by norm_num) (by linarith [hb.2.1])) (smoothSouthCapScale_pos ht0 ht9)
-
-lemma contDiffAt_northCapBlowupScale {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    ContDiffAt ℝ ∞ northCapBlowupScale t := by
-  have hb := smoothNorthCapLatL_bounds ht0 ht9
-  exact (contDiffAt_const.div (contDiffAt_smoothNorthCapLatL ht9) (by linarith [hb.1])).mul
-    (contDiffAt_smoothNorthCapScaleL ht0 ht9)
-
-lemma northCapBlowupScale_pos {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < northCapBlowupScale t := by
-  have hb := smoothNorthCapLatL_bounds ht0 ht9
-  exact mul_pos (div_pos one_pos (by linarith [hb.1])) (smoothNorthCapScaleL_pos ht0 ht9)
-
-/-- Key radial derivative positivity for `southCapBlowupScale`: `g_S(t) + 2 t g_S'(t) > 0` on `[0, 9)`! -/
-lemma southCapBlowupScale_radDeriv_pos {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < southCapBlowupScale t + 2 * t * deriv southCapBlowupScale t := by
-  have hg_pos := southCapBlowupScale_pos ht0 ht9
-  by_cases ht_eq : t = 0
-  · subst ht_eq; simp [hg_pos]
-  · have ht_pos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm ht_eq)
-    have hev : (fun s => s * southCapBlowupScale s ^ 2) =ᶠ[𝓝 t]
-        fun s => 4 * ((1 + smoothSouthCapLat s) / (1 - smoothSouthCapLat s)) := by
-      filter_upwards [(isOpen_Ioo.mem_nhds ⟨ht_pos, ht9⟩)] with s hs
-      have hb := smoothSouthCapLat_bounds hs.1.le hs.2
-      have h1mz : 1 - smoothSouthCapLat s ≠ 0 := by linarith [hb.2.1]
-      dsimp only [southCapBlowupScale]
-      calc s * (2 / (1 - smoothSouthCapLat s) * smoothSouthCapScale s) ^ 2
-          = (4 / (1 - smoothSouthCapLat s) ^ 2) * (smoothSouthCapScale s ^ 2 * s) := by ring
-        _ = (4 / (1 - smoothSouthCapLat s) ^ 2) * (1 - smoothSouthCapLat s ^ 2) := by
-            rw [smoothSouthCapScale_sq hs.1.le hs.2]
-        _ = 4 * ((1 + smoothSouthCapLat s) / (1 - smoothSouthCapLat s)) := by
-            field_simp [h1mz]; ring
-    have hd_lhs : HasDerivAt (fun s => s * southCapBlowupScale s ^ 2)
-        (southCapBlowupScale t * (southCapBlowupScale t + 2 * t * deriv southCapBlowupScale t)) t := by
-      have hgd := ((contDiffAt_southCapBlowupScale ht0 ht9).differentiableAt (by simp)).hasDerivAt
-      have hsq : HasDerivAt (fun s => southCapBlowupScale s ^ 2) (2 * southCapBlowupScale t * deriv southCapBlowupScale t) t := by
-        simpa [pow_one] using hgd.pow 2
-      convert (hasDerivAt_id t).mul hsq using 1; ring
-    have hb := smoothSouthCapLat_bounds ht0 ht9
-    have h1mz : 1 - smoothSouthCapLat t ≠ 0 := by linarith [hb.2.1]
-    have hd_rhs : HasDerivAt (fun s => 4 * ((1 + smoothSouthCapLat s) / (1 - smoothSouthCapLat s)))
-        (8 * deriv smoothSouthCapLat t / (1 - smoothSouthCapLat t) ^ 2) t := by
-      have hzd := ((contDiffAt_smoothSouthCapLat ht9).differentiableAt (by simp)).hasDerivAt
-      have hq := (hzd.const_add (1 : ℝ)).div (hzd.const_sub (1 : ℝ)) h1mz
-      convert hq.const_mul (4 : ℝ) using 1; field_simp [h1mz]; ring
-    have hEq := (hd_lhs.congr_of_eventuallyEq hev).unique hd_rhs
-    have hpos : 0 < 8 * deriv smoothSouthCapLat t / (1 - smoothSouthCapLat t) ^ 2 :=
-      div_pos (mul_pos (by norm_num) (deriv_smoothSouthCapLat_pos ht0 ht9)) (sq_pos_of_ne_zero h1mz)
-    nlinarith
-
-/-- Key radial derivative positivity for `northCapBlowupScale`: `g_N(t) + 2 t g_N'(t) > 0` on `[0, 9)`! -/
-lemma northCapBlowupScale_radDeriv_pos {t : ℝ} (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < northCapBlowupScale t + 2 * t * deriv northCapBlowupScale t := by
-  have hg_pos := northCapBlowupScale_pos ht0 ht9
-  by_cases ht_eq : t = 0
-  · subst ht_eq; simp [hg_pos]
-  · have ht_pos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm ht_eq)
-    have hev : (fun s => s * northCapBlowupScale s ^ 2) =ᶠ[𝓝 t]
-        fun s => 1 / smoothNorthCapLatL s ^ 2 - 1 := by
-      filter_upwards [(isOpen_Ioo.mem_nhds ⟨ht_pos, ht9⟩)] with s hs
-      have hb := smoothNorthCapLatL_bounds hs.1.le hs.2
-      have hz_ne : smoothNorthCapLatL s ≠ 0 := by linarith [hb.1]
-      dsimp only [northCapBlowupScale]
-      calc s * (1 / smoothNorthCapLatL s * smoothNorthCapScaleL s) ^ 2
-          = (1 / smoothNorthCapLatL s ^ 2) * (smoothNorthCapScaleL s ^ 2 * s) := by ring
-        _ = (1 / smoothNorthCapLatL s ^ 2) * (1 - smoothNorthCapLatL s ^ 2) := by
-            rw [smoothNorthCapScaleL_sq hs.1.le hs.2]
-        _ = 1 / smoothNorthCapLatL s ^ 2 - 1 := by field_simp [hz_ne]
-    have hd_lhs : HasDerivAt (fun s => s * northCapBlowupScale s ^ 2)
-        (northCapBlowupScale t * (northCapBlowupScale t + 2 * t * deriv northCapBlowupScale t)) t := by
-      have hgd := ((contDiffAt_northCapBlowupScale ht0 ht9).differentiableAt (by simp)).hasDerivAt
-      have hsq : HasDerivAt (fun s => northCapBlowupScale s ^ 2) (2 * northCapBlowupScale t * deriv northCapBlowupScale t) t := by
-        simpa [pow_one] using hgd.pow 2
-      convert (hasDerivAt_id t).mul hsq using 1; ring
-    have hb := smoothNorthCapLatL_bounds ht0 ht9
-    have hz_pos : 0 < smoothNorthCapLatL t := by linarith [hb.1]
-    have hd_rhs : HasDerivAt (fun s => 1 / smoothNorthCapLatL s ^ 2 - 1)
-        (-2 * deriv smoothNorthCapLatL t / smoothNorthCapLatL t ^ 3) t := by
-      have hzd := ((contDiffAt_smoothNorthCapLatL ht9).differentiableAt (by simp)).hasDerivAt
-      have hsq : HasDerivAt (fun s => smoothNorthCapLatL s ^ 2) (2 * smoothNorthCapLatL t * deriv smoothNorthCapLatL t) t := by
-        simpa [pow_one] using hzd.pow 2
-      have hinv := (hasDerivAt_const t (1 : ℝ)).div hsq (pow_ne_zero 2 hz_pos.ne')
-      convert hinv.sub_const (1 : ℝ) using 1; field_simp [hz_pos.ne']; ring
-    have hEq := (hd_lhs.congr_of_eventuallyEq hev).unique hd_rhs
-    have hpos : 0 < -2 * deriv smoothNorthCapLatL t / smoothNorthCapLatL t ^ 3 :=
-      div_pos (by linarith [deriv_smoothNorthCapLatL_neg ht0 ht9]) (pow_pos hz_pos 3)
-    nlinarith
-
-/-- Blended radial cap blowup map `blendCapMap λ w = ((1 - λ) g_S(‖w‖²) + λ g_N(‖w‖²)) • w`!
-For EVERY `λ ∈ [0, 1]`, it is `C^∞`, globally injective, and has strictly positive Jacobian
-determinant on `{w : Euc 2 | ‖w‖ < 3}`! -/
-def blendCapScale (lam t : ℝ) : ℝ :=
-  (1 - lam) * southCapBlowupScale t + lam * northCapBlowupScale t
-
-def blendCapMap (lam : ℝ) (w : Euc 2) : Euc 2 :=
-  blendCapScale lam (w 0 ^ 2 + w 1 ^ 2) • w
-
-lemma blendCapScale_pos {lam t : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (ht0 : 0 ≤ t) (ht9 : t < 9) :
-    0 < blendCapScale lam t := by
-  have hs := southCapBlowupScale_pos ht0 ht9
-  have hn := northCapBlowupScale_pos ht0 ht9
-  have hm := lt_min hs hn
-  have ha : min _ _ ≤ southCapBlowupScale t := min_le_left _ _
-  have hb : min _ _ ≤ northCapBlowupScale t := min_le_right _ _
-  unfold blendCapScale; nlinarith
-
-lemma contDiffAt_blendCapMap {lam : ℝ} {w : Euc 2} (hw : ‖w‖ < 3) :
-    ContDiffAt ℝ ∞ (fun p : ℝ × Euc 2 => blendCapMap p.1 p.2) (lam, w) := by
-  have hns : w 0 ^ 2 + w 1 ^ 2 = ‖w‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have ht0 : 0 ≤ w 0 ^ 2 + w 1 ^ 2 := by positivity
-  have ht9 : w 0 ^ 2 + w 1 ^ 2 < 9 := by rw [hns]; nlinarith [norm_nonneg w]
-  have hns_cd : ContDiff ℝ ∞ (fun p : ℝ × Euc 2 => p.2 0 ^ 2 + p.2 1 ^ 2) :=
-    (((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp contDiff_snd).pow 2).add
-      (((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp contDiff_snd).pow 2)
-  have hS : ContDiffAt ℝ ∞ (fun p : ℝ × Euc 2 => southCapBlowupScale (p.2 0 ^ 2 + p.2 1 ^ 2)) (lam, w) :=
-    (contDiffAt_southCapBlowupScale ht0 ht9).comp (lam, w) hns_cd.contDiffAt
-  have hN : ContDiffAt ℝ ∞ (fun p : ℝ × Euc 2 => northCapBlowupScale (p.2 0 ^ 2 + p.2 1 ^ 2)) (lam, w) :=
-    (contDiffAt_northCapBlowupScale ht0 ht9).comp (lam, w) hns_cd.contDiffAt
-  exact (((contDiffAt_const.sub contDiffAt_fst).mul hS).add (contDiffAt_fst.mul hN)).smul contDiffAt_snd
-
-lemma blendCapMap_injOn {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) :
-    Set.InjOn (blendCapMap lam) {w : Euc 2 | ‖w‖ < 3} := by
-  have hrad_sm : StrictMonoOn (fun r : ℝ => r * blendCapScale lam (r ^ 2)) (Set.Ico 0 3) := by
-    intro a ha b hb hab
-    have hstep : ∀ (g : ℝ → ℝ),
-        (∀ t, 0 ≤ t → t < 9 → ContDiffAt ℝ ∞ g t) →
-        (∀ t, 0 ≤ t → t < 9 → 0 < g t + 2 * t * deriv g t) →
-        a * g (a ^ 2) < b * g (b ^ 2) := fun g hgcd hgrad => by
-      have hcont : ContinuousOn (fun r : ℝ => r * g (r ^ 2)) (Set.Icc a b) := fun r hr =>
-        (continuousAt_id.mul ((hgcd (r ^ 2) (sq_nonneg r) (by nlinarith [ha.1, hr.1, hr.2, hb.2])).continuousAt.comp
-          (continuous_pow 2).continuousAt)).continuousWithinAt
-      have hdiff : ∀ r ∈ Set.Ioo a b, HasDerivAt (fun s : ℝ => s * g (s ^ 2)) (g (r ^ 2) + 2 * r ^ 2 * deriv g (r ^ 2)) r := fun r hr => by
-        have hgd := ((hgcd (r ^ 2) (sq_nonneg r) (by nlinarith [ha.1, hr.1, hr.2, hb.2])).differentiableAt (by simp)).hasDerivAt
-        have hcomp := hgd.comp r (hasDerivAt_pow 2 r)
-        convert (hasDerivAt_id r).mul hcomp using 1; ring
-      obtain ⟨c, hc, hmv⟩ := exists_hasDerivAt_eq_slope (fun r : ℝ => r * g (r ^ 2)) _ hab hcont hdiff
-      have hc_pos := hgrad (c ^ 2) (sq_nonneg c) (by nlinarith [ha.1, hc.1, hc.2, hb.2])
-      have hba : 0 < b - a := by linarith
-      rw [eq_div_iff hba.ne'] at hmv; linarith [mul_pos hc_pos hba]
-    have hS_lt := hstep southCapBlowupScale (fun _ => contDiffAt_southCapBlowupScale) (fun _ => southCapBlowupScale_radDeriv_pos)
-    have hN_lt := hstep northCapBlowupScale (fun _ => contDiffAt_northCapBlowupScale) (fun _ => northCapBlowupScale_radDeriv_pos)
-    unfold blendCapScale; nlinarith
-  intro w₁ hw₁ w₂ hw₂ hEq
-  have hns : ∀ w : Euc 2, w 0 ^ 2 + w 1 ^ 2 = ‖w‖ ^ 2 := fun w => by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have hs1_pos : 0 < blendCapScale lam (w₁ 0 ^ 2 + w₁ 1 ^ 2) :=
-    blendCapScale_pos h0 h1 (by positivity) (by rw [hns]; nlinarith [norm_nonneg w₁, hw₁])
-  have hs2_pos : 0 < blendCapScale lam (w₂ 0 ^ 2 + w₂ 1 ^ 2) :=
-    blendCapScale_pos h0 h1 (by positivity) (by rw [hns]; nlinarith [norm_nonneg w₂, hw₂])
-  have hnorm_eq : ‖w₁‖ * blendCapScale lam (‖w₁‖ ^ 2) = ‖w₂‖ * blendCapScale lam (‖w₂‖ ^ 2) := by
-    have h := congrArg norm hEq
-    unfold blendCapMap at h
-    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hs1_pos, abs_of_pos hs2_pos,
-      hns w₁, hns w₂] at h
-    linarith
-  have hn_eq : ‖w₁‖ = ‖w₂‖ := hrad_sm.injOn ⟨norm_nonneg w₁, hw₁⟩ ⟨norm_nonneg w₂, hw₂⟩ hnorm_eq
-  unfold blendCapMap at hEq
-  rw [hns w₁, hns w₂, hn_eq] at hEq
-  have hs_ne : blendCapScale lam (‖w₂‖ ^ 2) ≠ 0 := by rw [← hns w₂]; exact hs2_pos.ne'
-  exact smul_right_injective (Euc 2) hs_ne hEq
-
-lemma blendCapMap_det_pos {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {w : Euc 2} (hw : ‖w‖ < 3) :
-    0 < LinearMap.det (fderiv ℝ (blendCapMap lam) w).toLinearMap := by
-  set t := w 0 ^ 2 + w 1 ^ 2
-  have hns : t = ‖w‖ ^ 2 := by rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [t, Real.norm_eq_abs, sq_abs]
-  have ht0 : 0 ≤ t := by positivity
-  have ht9 : t < 9 := by rw [hns]; nlinarith [norm_nonneg w]
-  set g := blendCapScale lam
-  have hg_cd : ContDiffAt ℝ ∞ g t :=
-    (contDiffAt_const.mul (contDiffAt_southCapBlowupScale ht0 ht9)).add
-      (contDiffAt_const.mul (contDiffAt_northCapBlowupScale ht0 ht9))
-  have hgd : HasDerivAt g (deriv g t) t := (hg_cd.differentiableAt (by simp)).hasDerivAt
-  have hns_fd : HasFDerivAt (fun u : Euc 2 => u 0 ^ 2 + u 1 ^ 2)
-      ((2 * w 0) • EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2) +
-       (2 * w 1) • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)) w := by
-    have ha : HasFDerivAt (fun u : Euc 2 => u 0 ^ 2) ((2 * w 0) • EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)) w := by
-      convert (hasDerivAt_pow 2 (w 0)).comp_hasFDerivAt w (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).hasFDerivAt using 1
-      ext v; simp [pow_one]; ring
-    have hb : HasFDerivAt (fun u : Euc 2 => u 1 ^ 2) ((2 * w 1) • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)) w := by
-      convert (hasDerivAt_pow 2 (w 1)).comp_hasFDerivAt w (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).hasFDerivAt using 1
-      ext v; simp [pow_one]; ring
-    exact ha.add hb
-  have hL : HasFDerivAt (blendCapMap lam)
-      (((hgd.comp_hasFDerivAt w hns_fd).smul (hasFDerivAt_id w)).fderiv) w := by
-    have hfd := (hgd.comp_hasFDerivAt w hns_fd).smul (hasFDerivAt_id w)
-    rw [hfd.fderiv]; exact hfd
-  have hval : ∀ v : Euc 2, fderiv ℝ (blendCapMap lam) w v =
-      (deriv g t * (2 * w 0 * v 0 + 2 * w 1 * v 1)) • w + g t • v := fun v => by
-    have hfd := (hgd.comp_hasFDerivAt w hns_fd).smul (hasFDerivAt_id w)
-    rw [hfd.fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.id_apply, EuclideanSpace.proj_apply, smul_eq_mul]
-    congr 1; congr 1; ring
-  have hmat : LinearMap.det (fderiv ℝ (blendCapMap lam) w).toLinearMap =
-      g t * (g t + 2 * t * deriv g t) := by
-    rw [← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ), Matrix.det_fin_two]
-    have h00 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (fderiv ℝ (blendCapMap lam) w).toLinearMap 0 0 = g t + 2 * w 0 ^ 2 * deriv g t := by
-      rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (fderiv ℝ (blendCapMap lam) w _ ) 0 = _
-      rw [hval]; simp [EuclideanSpace.basisFun_apply]; ring
-    have h01 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (fderiv ℝ (blendCapMap lam) w).toLinearMap 0 1 = 2 * w 0 * w 1 * deriv g t := by
-      rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (fderiv ℝ (blendCapMap lam) w _ ) 0 = _
-      rw [hval]; simp [EuclideanSpace.basisFun_apply]; ring
-    have h10 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (fderiv ℝ (blendCapMap lam) w).toLinearMap 1 0 = 2 * w 0 * w 1 * deriv g t := by
-      rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (fderiv ℝ (blendCapMap lam) w _ ) 1 = _
-      rw [hval]; simp [EuclideanSpace.basisFun_apply]; ring
-    have h11 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ)
-        (fderiv ℝ (blendCapMap lam) w).toLinearMap 1 1 = g t + 2 * w 1 ^ 2 * deriv g t := by
-      rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (fderiv ℝ (blendCapMap lam) w _ ) 1 = _
-      rw [hval]; simp [EuclideanSpace.basisFun_apply]; ring
-    rw [h00, h01, h10, h11]; dsimp only [t]; ring
-  rw [hmat]
-  have hdg : deriv g t = (1 - lam) * deriv southCapBlowupScale t + lam * deriv northCapBlowupScale t := by
-    have h1 := ((contDiffAt_southCapBlowupScale ht0 ht9).differentiableAt (by simp)).hasDerivAt.const_mul (1 - lam)
-    have h2 := ((contDiffAt_northCapBlowupScale ht0 ht9).differentiableAt (by simp)).hasDerivAt.const_mul lam
-    exact (h1.add h2).deriv
-  have hg_p := blendCapScale_pos h0 h1 ht0 ht9
-  have hS_p := southCapBlowupScale_radDeriv_pos ht0 ht9
-  have hN_p := northCapBlowupScale_radDeriv_pos ht0 ht9
-  have hrad_p : 0 < g t + 2 * t * deriv g t := by
-    rw [hdg]; dsimp only [g, blendCapScale]
-    have hm := lt_min hS_p hN_p
-    have ha : min _ _ ≤ _ := min_le_left _ _
-    have hb : min _ _ ≤ _ := min_le_right _ _
-    nlinarith
-  exact mul_pos hg_p hrad_p
-
-end Part3CapBlowups
-
-/-! ## Part 4 — Exact `O(δ²)` Blowup Remainders & Pure Euclidean Smooth Neck Blend -/
-
 section Part4EuclideanNeckBlend
 
-/-- `mobiusBoostZ (-(1 - δ²)/(1 + δ²))` applied to `smoothSouthCapDisk w` converges in `C¹` to
-`δ • blendCapMap 0 w` on `‖w‖ ≤ 5/2` with `O(δ³)` error! -/
-def mobiusSouthParam (δ : ℝ) : ℝ := -(1 - δ ^ 2) / (1 + δ ^ 2)
+private def euc4ToEuc2ProdCLE : Euc4 ≃L[ℝ] Euc 2 × Euc 2 :=
+  ({ toFun := euc4ToEuc2Prod
+     invFun := euc2ProdToEuc4
+     left_inv := euc2ProdToEuc4_euc4ToEuc2Prod
+     right_inv := euc4ToEuc2Prod_euc2ProdToEuc4
+     map_add' := fun _ _ => Prod.ext
+       (PiLp.ext fun i => match i with | 0 => rfl | 1 => rfl)
+       (PiLp.ext fun i => match i with | 0 => rfl | 1 => rfl)
+     map_smul' := fun _ _ => Prod.ext
+       (PiLp.ext fun i => match i with | 0 => rfl | 1 => rfl)
+       (PiLp.ext fun i => match i with | 0 => rfl | 1 => rfl) } :
+    Euc4 ≃ₗ[ℝ] Euc 2 × Euc 2).toContinuousLinearEquiv
 
-lemma mobiusSouthParam_abs_lt_one {δ : ℝ} (hδ : 0 < δ) : |mobiusSouthParam δ| < 1 := by
-  unfold mobiusSouthParam
-  rw [abs_div, abs_neg, abs_of_pos (by positivity : 0 < 1 + δ ^ 2), div_lt_one (by positivity), abs_lt]
-  constructor <;> nlinarith
+private lemma toMatrix_basisFun_apply {n : ℕ} (L : Euc n →ₗ[ℝ] Euc n) (i j : Fin n) :
+    LinearMap.toMatrix (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (EuclideanSpace.basisFun (Fin n) ℝ).toBasis L i j =
+      L (EuclideanSpace.single j (1 : ℝ)) i := by
+  rw [LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis,
+    OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
+  have hkj : (EuclideanSpace.basisFun (Fin n) ℝ) j = EuclideanSpace.single j (1 : ℝ) := by
+    ext k; simp [EuclideanSpace.basisFun_apply, EuclideanSpace.single]
+  rw [hkj]
 
-/-- Explicit `Euc 2` tangent projection `(x, y)` of `mobiusBoostZ (mobiusSouthParam δ) (smoothSouthCapDisk w)`! -/
-lemma mobiusBoostZ_smoothSouthCapDisk_xy {δ : ℝ} (hδ : 0 < δ) {w : Euc 2} (hw : ‖w‖ < 3) :
-    let u := mobiusBoostZ (mobiusSouthParam δ) (smoothSouthCapDisk w)
-    let z := smoothSouthCapLat (w 0 ^ 2 + w 1 ^ 2)
-    WithLp.toLp 2 ![u 0, u 1] =
-      (δ * ((1 - z) / ((1 - z) + δ ^ 2 * (1 + z)))) • blendCapMap 0 w := by
-  intro u z
-  have hns : w 0 ^ 2 + w 1 ^ 2 = ‖w‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have ht9 : w 0 ^ 2 + w 1 ^ 2 < 9 := by rw [hns]; nlinarith [norm_nonneg w]
-  have hb := smoothSouthCapLat_bounds (by positivity) ht9
-  have h1mz : 0 < 1 - z := by linarith [hb.2.1]
-  have h1pz : 0 ≤ 1 + z := by linarith [hb.1]
-  have hden_pos : 0 < (1 - z) + δ ^ 2 * (1 + z) := by nlinarith
-  have h1d2 : 0 < 1 + δ ^ 2 := by positivity
-  have hsqrt : Real.sqrt (1 - mobiusSouthParam δ ^ 2) = 2 * δ / (1 + δ ^ 2) := by
-    have heq : 1 - mobiusSouthParam δ ^ 2 = (2 * δ / (1 + δ ^ 2)) ^ 2 := by
-      unfold mobiusSouthParam; field_simp [h1d2.ne']; ring
-    rw [heq, Real.sqrt_sq (by positivity)]
-  have hden_eq : 1 + mobiusSouthParam δ * z = ((1 - z) + δ ^ 2 * (1 + z)) / (1 + δ ^ 2) := by
-    unfold mobiusSouthParam; field_simp [h1d2.ne']; ring
-  refine PiLp.ext fun i => match i with
-    | 0 => by
-      simp only [u, mobiusBoostZ, smoothSouthCapDisk, blendCapMap, blendCapScale, southCapBlowupScale,
-        WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.tail_cons, Matrix.head_cons, PiLp.smul_apply, smul_eq_mul, zero_mul, sub_zero, one_mul, add_zero]
-      change Real.sqrt (1 - mobiusSouthParam δ ^ 2) * (smoothSouthCapScale (w 0 ^ 2 + w 1 ^ 2) * w 0) /
-          (1 + mobiusSouthParam δ * z) =
-        δ * ((1 - z) / ((1 - z) + δ ^ 2 * (1 + z))) * (2 / (1 - z) * smoothSouthCapScale (w 0 ^ 2 + w 1 ^ 2) * w 0)
-      rw [hsqrt, hden_eq]; field_simp [h1d2.ne', hden_pos.ne', h1mz.ne']; ring
-    | 1 => by
-      simp only [u, mobiusBoostZ, smoothSouthCapDisk, blendCapMap, blendCapScale, southCapBlowupScale,
-        WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.tail_cons, Matrix.head_cons, PiLp.smul_apply, smul_eq_mul, zero_mul, sub_zero, one_mul, add_zero]
-      change Real.sqrt (1 - mobiusSouthParam δ ^ 2) * (smoothSouthCapScale (w 0 ^ 2 + w 1 ^ 2) * w 1) /
-          (1 + mobiusSouthParam δ * z) =
-        δ * ((1 - z) / ((1 - z) + δ ^ 2 * (1 + z))) * (2 / (1 - z) * smoothSouthCapScale (w 0 ^ 2 + w 1 ^ 2) * w 1)
-      rw [hsqrt, hden_eq]; field_simp [h1d2.ne', hden_pos.ne', h1mz.ne']; ring
+private lemma exists_pos_lower_bound_deriv_smoothTransition {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ x ∈ Set.Icc a b, c ≤ deriv Real.smoothTransition x := by
+  have hcont : Continuous (deriv Real.smoothTransition) :=
+    (Real.smoothTransition.contDiff (n := 2)).continuous_deriv (by simp)
+  have hne : (Set.Icc a b).Nonempty := ⟨a, le_rfl, hab⟩
+  obtain ⟨x₀, hx₀, hmin⟩ := isCompact_Icc.exists_isMinOn hne hcont.continuousOn
+  exact ⟨deriv Real.smoothTransition x₀, deriv_smoothTransition_pos (lt_of_lt_of_le ha hx₀.1)
+    (lt_of_le_of_lt hx₀.2 hb), fun x hx => hmin hx⟩
 
-/-- Explicit `Euc 2` tangent projection `(x, y)` of `sphereLatStretch δ (smoothNorthCapDiskL w)`! -/
-lemma sphereLatStretch_smoothNorthCapDiskL_xy {δ : ℝ} (hδ : 0 < δ) {w : Euc 2} (hw : ‖w‖ < 3) :
-    let u := sphereLatStretch δ (smoothNorthCapDiskL w)
-    let z := smoothNorthCapLatL (w 0 ^ 2 + w 1 ^ 2)
-    WithLp.toLp 2 ![u 0, u 1] =
-      (δ * (z / Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2))) • blendCapMap 1 w := by
-  intro u z
-  have hns : w 0 ^ 2 + w 1 ^ 2 = ‖w‖ ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
-  have ht9 : w 0 ^ 2 + w 1 ^ 2 < 9 := by rw [hns]; nlinarith [norm_nonneg w]
-  have hb := smoothNorthCapLatL_bounds (by positivity) ht9
-  have hz_pos : 0 < z := by linarith [hb.1]
-  have hrad_eq : δ ^ 2 * ((smoothNorthCapDiskL w) 0 ^ 2 + (smoothNorthCapDiskL w) 1 ^ 2) + (smoothNorthCapDiskL w) 2 ^ 2 =
-      δ ^ 2 * (1 - z ^ 2) + z ^ 2 := by
-    have hsq := smoothNorthCapScaleL_sq (by positivity) ht9
-    simp only [smoothNorthCapDiskL, WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.tail_cons, Matrix.head_cons]
-    have h1 : (smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 0) ^ 2 + (smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 1) ^ 2 =
-        smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) ^ 2 * (w 0 ^ 2 + w 1 ^ 2) := by ring
-    rw [h1, hsq]
-  have hrad_pos : 0 < Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2) :=
-    Real.sqrt_pos.mpr (by nlinarith [hb.2.1])
-  refine PiLp.ext fun i => match i with
-    | 0 => by
-      simp only [u, sphereLatStretch, blendCapMap, blendCapScale, northCapBlowupScale,
-        WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.tail_cons, Matrix.head_cons, PiLp.smul_apply, smul_eq_mul, sub_self, zero_mul, zero_add, one_mul]
-      rw [hrad_eq]
-      change δ * (smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 0) / Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2) =
-        δ * (z / Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2)) * (1 / z * smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 0)
-      field_simp [hz_pos.ne', hrad_pos.ne']; ring
-    | 1 => by
-      simp only [u, sphereLatStretch, blendCapMap, blendCapScale, northCapBlowupScale,
-        WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.tail_cons, Matrix.head_cons, PiLp.smul_apply, smul_eq_mul, sub_self, zero_mul, zero_add, one_mul]
-      rw [hrad_eq]
-      change δ * (smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 1) / Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2) =
-        δ * (z / Real.sqrt (δ ^ 2 * (1 - z ^ 2) + z ^ 2)) * (1 / z * smoothNorthCapScaleL (w 0 ^ 2 + w 1 ^ 2) * w 1)
-      field_simp [hz_pos.ne', hrad_pos.ne']; ring
-
+set_option maxHeartbeats 6000000 in
 /-- **Pure Euclidean Smooth Neck Blend Theorem (`exists_euclidean_neck_blend_4d`)**:
 Given:
 - Two `C^∞` maps `H₀, H₁ : Euc4 → Euc4` defined on `ball 0 r_H` representing `Ψ_tube⁻¹ ∘ F_bot_base`
@@ -884,15 +126,19 @@ theorem exists_euclidean_neck_blend_4d
       (∀ s ≤ 0, P s = P₀) ∧ (∀ s ≥ 1, P s = P₁) ∧
       (∀ s, Function.Bijective (P s)) := by
     have hP0_bij : Function.Bijective P₀ := by
-      have hinj : Function.Injective P₀.toLinearMap :=
-        LinearMap.ker_eq_bot.mp (LinearMap.isUnit_iff_ker_eq_bot.mp (isUnit_iff_ne_zero.mpr (by
-          rw [← LinearMap.det_toLinearMap]; exact hP₀_det.ne')))
+      have hk : LinearMap.ker P₀.toLinearMap = ⊥ := by
+        by_contra h
+        exact hP₀_det.ne' (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr h)
+      have hinj : Function.Injective P₀.toLinearMap := LinearMap.ker_eq_bot.mp hk
       exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
     let eP0 : Euc 2 ≃L[ℝ] Euc 2 := (LinearEquiv.ofBijective P₀.toLinearMap hP0_bij).toContinuousLinearEquiv
     let Q : Euc 2 →L[ℝ] Euc 2 := eP0.symm.toContinuousLinearMap.comp P₁
     have hQ_det : 0 < LinearMap.det Q.toLinearMap := by
       have hmul : P₀.toLinearMap.comp Q.toLinearMap = P₁.toLinearMap := by
-        ext v; simp [Q, eP0]
+        apply LinearMap.ext
+        intro v
+        change eP0 (eP0.symm (P₁ v)) = P₁ v
+        exact eP0.apply_symm_apply (P₁ v)
       have hd := congrArg LinearMap.det hmul
       rw [LinearMap.det_comp] at hd
       nlinarith
@@ -905,21 +151,14 @@ theorem exists_euclidean_neck_blend_4d
       rw [map_add, map_smul, map_smul]
       refine PiLp.ext fun i => match i with | 0 => by simp [a, b]; ring | 1 => by simp [c, d]; ring
     have hdet_abcd : 0 < a * d - b * c := by
-      rw [← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ), Matrix.det_fin_two] at hQ_det
-      have h00 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ) Q.toLinearMap 0 0 = a := by
-        rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (Q (EuclideanSpace.basisFun (Fin 2) ℝ 0)) 0 = a
-        congr 2; ext i; fin_cases i <;> simp [EuclideanSpace.basisFun_apply]
-      have h01 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ) Q.toLinearMap 0 1 = b := by
-        rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (Q (EuclideanSpace.basisFun (Fin 2) ℝ 1)) 0 = b
-        congr 2; ext i; fin_cases i <;> simp [EuclideanSpace.basisFun_apply]
-      have h10 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ) Q.toLinearMap 1 0 = c := by
-        rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (Q (EuclideanSpace.basisFun (Fin 2) ℝ 0)) 1 = c
-        congr 2; ext i; fin_cases i <;> simp [EuclideanSpace.basisFun_apply]
-      have h11 : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ) (EuclideanSpace.basisFun (Fin 2) ℝ) Q.toLinearMap 1 1 = d := by
-        rw [LinearMap.toMatrix_apply, EuclideanSpace.basisFun_repr]; change (Q (EuclideanSpace.basisFun (Fin 2) ℝ 1)) 1 = d
-        congr 2; ext i; fin_cases i <;> simp [EuclideanSpace.basisFun_apply]
-      rwa [h00, h01, h10, h11] at hQ_det
-    have hlin := gl2PosPath_linear a b c d
+      rw [← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis, Matrix.det_fin_two] at hQ_det
+      simp only [toMatrix_basisFun_apply] at hQ_det
+      have hsingle0 : EuclideanSpace.single (0 : Fin 2) (1 : ℝ) = WithLp.toLp 2 ![1, 0] := by
+        ext i; fin_cases i <;> simp
+      have hsingle1 : EuclideanSpace.single (1 : Fin 2) (1 : ℝ) = WithLp.toLp 2 ![0, 1] := by
+        ext i; fin_cases i <;> simp
+      simpa only [hsingle0, hsingle1, a, b, c, d] using hQ_det
+    have hlin : ∀ t : ℝ, ∃ L : Euc 2 →L[ℝ] Euc 2, ∀ v, gl2PosPath a b c d t v = L v := gl2PosPath_linear a b c d
     choose Lq hLq using hlin
     refine ⟨fun s => P₀.comp (Lq s), ?_, ?_, ?_, ?_⟩
     · have heq : (fun p : ℝ × Euc 2 => (P₀.comp (Lq p.1)) p.2) = fun p => P₀ (gl2PosPath a b c d p.1 p.2) := by
@@ -955,14 +194,18 @@ theorem exists_euclidean_neck_blend_4d
   -- Step 3: Uniform lower bound `c_shaft > 0` for `‖P_x x₃ (blendCapMap (lamPath x₃) w)‖` on `1/2 ≤ ‖w‖ ≤ 5/2, |x₃| ≤ 2`!
   let K_sh : Set (ℝ × Euc 2) := Set.Icc (-2 : ℝ) 2 ×ˢ {w : Euc 2 | 1 / 2 ≤ ‖w‖ ∧ ‖w‖ ≤ 5 / 2}
   have hKsh_cpt : IsCompact K_sh := isCompact_Icc.prod
-    ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const)
-      |>.isCompact_of_isBounded (Metric.isBounded_closedBall.subset fun _ hw => mem_closedBall_zero_iff.mpr hw.2))
+    (Metric.isCompact_of_isClosed_isBounded
+      ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
+      (Metric.isBounded_closedBall.subset fun _ hw => mem_closedBall_zero_iff.mpr hw.2))
   have hPφ_cont : ContinuousOn (fun p : ℝ × Euc 2 => ‖P_x p.1 (blendCapMap (lamPath p.1) p.2)‖) K_sh := by
     intro p hp
     have hw3 : ‖p.2‖ < 3 := by linarith [hp.2.2]
     have hlam_cd : ContDiff ℝ ∞ lamPath := (contDiff_const.sub hβ_cd).mul contDiff_const |>.add (hβ_cd.mul contDiff_const)
     have hblend_cd : ContDiffAt ℝ ∞ (fun q : ℝ × Euc 2 => blendCapMap (lamPath q.1) q.2) p :=
-      (contDiffAt_blendCapMap (lam := lamPath p.1) hw3).comp p
+      have hg : ContDiffAt ℝ ∞ (fun q : ℝ × Euc 2 => blendCapMap q.1 q.2) (lamPath p.1, p.2) :=
+        contDiffAt_blendCapMap (lam := lamPath p.1) hw3
+      hg.comp (g := fun q : ℝ × Euc 2 => blendCapMap q.1 q.2)
+        (f := fun q : ℝ × Euc 2 => (lamPath q.1, q.2)) p
         ((hlam_cd.contDiffAt.comp p contDiffAt_fst).prodMk contDiffAt_snd)
     exact ((hPpath_cd.contDiffAt.comp p ((hβ_cd.contDiffAt.comp p contDiffAt_fst).prodMk hblend_cd)).continuousAt.norm).continuousWithinAt
   have hPφ_pos : ∀ p ∈ K_sh, 0 < ‖P_x p.1 (blendCapMap (lamPath p.1) p.2)‖ := fun p hp => by
@@ -971,13 +214,15 @@ theorem exists_euclidean_neck_blend_4d
     have hφ0 : blendCapMap (lamPath p.1) p.2 = 0 := (hPpath_bij (β p.1)).1 (h0.trans (map_zero _).symm)
     have hbl_0 : blendCapMap (lamPath p.1) 0 = 0 := by unfold blendCapMap; simp
     have hweq : p.2 = 0 := blendCapMap_injOn (hlamPath_bds p.1).1 (hlamPath_bds p.1).2
-      (by linarith [hp.2.2]) (by rw [norm_zero]; norm_num) (hφ0.trans hbl_0.symm)
+      (by change ‖p.2‖ < 3; linarith [hp.2.2]) (by change ‖(0 : Euc 2)‖ < 3; norm_num) (hφ0.trans hbl_0.symm)
     have : (1 / 2 : ℝ) ≤ 0 := by simpa [hweq] using hp.2.1
     linarith
   obtain ⟨p_sh, hp_sh_in, hp_sh_min⟩ := hKsh_cpt.exists_isMinOn
     ⟨(0, WithLp.toLp 2 ![1, 0]), ⟨by norm_num, by norm_num⟩, by
       have : ‖(WithLp.toLp 2 ![(1 : ℝ), 0] : Euc 2)‖ = 1 := by
         rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]; simp
+      change 1 / 2 ≤ ‖(WithLp.toLp 2 ![(1 : ℝ), 0] : Euc 2)‖ ∧
+        ‖(WithLp.toLp 2 ![(1 : ℝ), 0] : Euc 2)‖ ≤ 5 / 2
       rw [this]; norm_num⟩ hPφ_cont
   let c_shaft : ℝ := ‖P_x p_sh.1 (blendCapMap (lamPath p_sh.1) p_sh.2)‖
   have hcsh_pos : 0 < c_shaft := hPφ_pos p_sh hp_sh_in
@@ -988,8 +233,8 @@ theorem exists_euclidean_neck_blend_4d
   have hε_pos : 0 < ε := lt_min (by norm_num) (by positivity)
   have hε_le : ε ≤ 1 / 16 := min_le_left _ _
   -- Smooth cutoff bumps around `x₃ = -1` and `x₃ = +1`:
-  -- `χ₋ = 1` on `|x₃ + 1| ≤ 2 ε`, `0` outside `|x₃ + 1| ≥ 3 ε`;
-  -- `χ₋_wide = 1` on `|x₃ + 1| ≤ 3 ε`, `0` outside `|x₃ + 1| ≥ 4 ε` (and identically for `χ₊`, `χ₊_wide` at `+1`)!
+  -- `chi_m = 1` on `|x₃ + 1| ≤ 2 ε`, `0` outside `|x₃ + 1| ≥ 3 ε`;
+  -- `chi_m_wide = 1` on `|x₃ + 1| ≤ 3 ε`, `0` outside `|x₃ + 1| ≥ 4 ε` (and identically for `chi_p`, `chi_p_wide` at `+1`)!
   let bump1D : ℝ → ℝ → ℝ → ℝ := fun c r₁ x =>
     1 - Real.smoothTransition (((x - c) ^ 2 - r₁ ^ 2) / ((r₁ + ε) ^ 2 - r₁ ^ 2))
   have hbump_cd : ∀ c r₁ : ℝ, ContDiff ℝ ∞ (bump1D c r₁) := fun c r₁ =>
@@ -1003,37 +248,38 @@ theorem exists_euclidean_neck_blend_4d
   have hbump_zero : ∀ (c r₁ : ℝ), 0 < r₁ → ∀ x, r₁ + ε ≤ |x - c| → bump1D c r₁ x = 0 := fun c r₁ hr₁ x hx => by
     have hden : 0 < (r₁ + ε) ^ 2 - r₁ ^ 2 := by nlinarith
     have hge : 1 ≤ ((x - c) ^ 2 - r₁ ^ 2) / ((r₁ + ε) ^ 2 - r₁ ^ 2) := by
-      rw [le_div_iff₀ hden, ← sq_abs]; nlinarith [abs_nonneg (x - c)]
+      rw [le_div_iff₀ hden]
+      nlinarith [sq_abs (x - c), abs_nonneg (x - c), mul_nonneg (show 0 ≤ r₁ + ε by positivity) (sub_nonneg.mpr hx)]
     dsimp only [bump1D]; rw [Real.smoothTransition.one_of_one_le hge, sub_self]
   have hbump_bds : ∀ (c r₁ x : ℝ), 0 ≤ bump1D c r₁ x ∧ bump1D c r₁ x ≤ 1 := fun c r₁ x =>
     ⟨by linarith [Real.smoothTransition.le_one (((x - c) ^ 2 - r₁ ^ 2) / ((r₁ + ε) ^ 2 - r₁ ^ 2))],
      by linarith [Real.smoothTransition.nonneg (((x - c) ^ 2 - r₁ ^ 2) / ((r₁ + ε) ^ 2 - r₁ ^ 2))]⟩
-  let χ₋ := bump1D (-1) (2 * ε)
-  let χ₊ := bump1D 1 (2 * ε)
-  let χ₋w := bump1D (-1) (3 * ε)
-  let χ₊w := bump1D 1 (3 * ε)
+  let chi_m := bump1D (-1) (2 * ε)
+  let chi_p := bump1D 1 (2 * ε)
+  let chi_mw := bump1D (-1) (3 * ε)
+  let chi_pw := bump1D 1 (3 * ε)
   let γB : ℝ → Euc 2 := fun x =>
-    (χ₋w x * (x + 1)) • Bt₀ + (χ₊w x * (x - 1)) • Bt₁
+    (chi_mw x * (x + 1)) • Bt₀ + (chi_pw x * (x - 1)) • Bt₁
   have hγB_cd : ContDiff ℝ ∞ γB :=
     (((hbump_cd (-1) (3 * ε)).mul (contDiff_id.add contDiff_const)).smul contDiff_const).add
       (((hbump_cd 1 (3 * ε)).mul (contDiff_id.sub contDiff_const)).smul contDiff_const)
   have hγB_bd : ∀ x : ℝ, ‖γB x‖ ≤ 4 * ε * (‖Bt₀‖ + ‖Bt₁‖) := fun x => by
-    have h1 : ‖(χ₋w x * (x + 1)) • Bt₀‖ ≤ 4 * ε * ‖Bt₀‖ := by
+    have h1 : ‖(chi_mw x * (x + 1)) • Bt₀‖ ≤ 4 * ε * ‖Bt₀‖ := by
       by_cases hx : 4 * ε ≤ |x - (-1)|
-      · have hz := hbump_zero (-1) (3 * ε) (by positivity) x (by linarith); simp [χ₋w, hz]; positivity
+      · have hz := hbump_zero (-1) (3 * ε) (by positivity) x (by linarith); simp [chi_mw, hz]; positivity
       · push Not at hx
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hbump_bds (-1) (3 * ε) x).1]
-        have hle1 : χ₋w x ≤ 1 := (hbump_bds (-1) (3 * ε) x).2
+        have hle1 : chi_mw x ≤ 1 := (hbump_bds (-1) (3 * ε) x).2
         have hsub : |x + 1| < 4 * ε := by simpa [sub_neg_eq_add] using hx
-        calc χ₋w x * |x + 1| * ‖Bt₀‖ ≤ 1 * (4 * ε) * ‖Bt₀‖ := by gcongr
+        calc chi_mw x * |x + 1| * ‖Bt₀‖ ≤ 1 * (4 * ε) * ‖Bt₀‖ := by gcongr
           _ = 4 * ε * ‖Bt₀‖ := by ring
-    have h2 : ‖(χ₊w x * (x - 1)) • Bt₁‖ ≤ 4 * ε * ‖Bt₁‖ := by
+    have h2 : ‖(chi_pw x * (x - 1)) • Bt₁‖ ≤ 4 * ε * ‖Bt₁‖ := by
       by_cases hx : 4 * ε ≤ |x - 1|
-      · have hz := hbump_zero 1 (3 * ε) (by positivity) x (by linarith); simp [χ₊w, hz]; positivity
+      · have hz := hbump_zero 1 (3 * ε) (by positivity) x (by linarith); simp [chi_pw, hz]; positivity
       · push Not at hx
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hbump_bds 1 (3 * ε) x).1]
-        have hle1 : χ₊w x ≤ 1 := (hbump_bds 1 (3 * ε) x).2
-        calc χ₊w x * |x - 1| * ‖Bt₁‖ ≤ 1 * (4 * ε) * ‖Bt₁‖ := by gcongr
+        have hle1 : chi_pw x ≤ 1 := (hbump_bds 1 (3 * ε) x).2
+        calc chi_pw x * |x - 1| * ‖Bt₁‖ ≤ 1 * (4 * ε) * ‖Bt₁‖ := by gcongr
           _ = 4 * ε * ‖Bt₁‖ := by ring
     exact (norm_add_le _ _).trans (by linarith)
   have hBx_bd : ∀ x : ℝ, ‖Bx_x x‖ ≤ ‖Bx₀‖ + ‖Bx₁‖ := fun x => by
@@ -1067,14 +313,14 @@ theorem exists_euclidean_neck_blend_4d
     let X : Euc 2 := δ • (P_x x₃ (blendCapMap (lamPath x₃) w) + x₂ • Bx_x x₃ + γB x₃)
     let Y : Euc 2 := K_x x₃ X + WithLp.toLp 2 ![δ * (a_x x₃ * x₂), neckHeightReparam δ c₀ c₁ x₃ + δ * (b_x x₃ * x₂)]
     euc2ProdToEuc4 (X, Y)
-  -- Define `Φ_final δ`: add smooth cutoffs `χ₋(x₃) E₀(δ, z) + χ₊(x₃) E₁(δ, z)` where
+  -- Define `Φ_final δ`: add smooth cutoffs `chi_m(x₃) E₀(δ, z) + chi_p(x₃) E₁(δ, z)` where
   -- `E₀(δ, z) = H₀(cap₀ δ (sqW w), δ x₂, δ (x₃ + 1)) - Φ_lin δ z` (and `H_i` squashed into `ball 0 r_H` outside `B_cyl`)!
-  let sqH : Euc4 → Euc4 := radialBallSquash (r_H / 2) (3 * r_H / 4)
-  have hsqH_cd : ContDiff ℝ ∞ sqH := contDiff_radialBallSquash (by positivity) (by linarith)
+  let sqH : Euc4 → Euc4 := radialBallSquash4D (r_H / 2) (3 * r_H / 4)
+  have hsqH_cd : ContDiff ℝ ∞ sqH := contDiff_radialBallSquash4D (by positivity) (by linarith)
   have hsqH_lt : ∀ z : Euc4, sqH z ∈ Metric.ball (0 : Euc4) r_H := fun z =>
-    Metric.ball_subset_ball (by linarith) (radialBallSquash_mem_ball (by positivity) (by linarith) z)
+    Metric.ball_subset_ball (by linarith) (radialBallSquash4D_mem_ball (by positivity) (by linarith) z)
   have hsqH_id : ∀ z : Euc4, ‖z‖ ≤ r_H / 2 → sqH z = z := fun z hz =>
-    radialBallSquash_eq_self (by positivity) (by linarith) (mem_closedBall_zero_iff.mpr hz)
+    radialBallSquash4D_eq_self (by positivity) (by linarith) (mem_closedBall_zero_iff.mpr hz)
   let H₀g : Euc4 → Euc4 := H₀ ∘ sqH
   let H₁g : Euc4 → Euc4 := H₁ ∘ sqH
   have hH₀g_cd : ContDiff ℝ ∞ H₀g := hH₀_cd.comp_contDiff hsqH_cd hsqH_lt
@@ -1082,7 +328,7 @@ theorem exists_euclidean_neck_blend_4d
   -- Compact cylinder `B_cyl` and its two endpoint regions `B_bot3`, `B_top3` (`|x₃ ± 1| ≤ 3 ε`)!
   let B_cyl : Set Euc4 := {z : Euc4 | ‖(euc4ToEuc2Prod z).1‖ ≤ 5 / 2 ∧ |z 2| ≤ 2 * ε ∧ |z 3| ≤ 1 + 2 * ε}
   have hBcyl_cpt : IsCompact B_cyl := by
-    refine (IsClosed.isCompact_of_isBounded ?_ ?_)
+    refine (Metric.isCompact_of_isClosed_isBounded ?_ ?_)
     · exact (isClosed_le (continuous_norm.comp (continuous_fst.comp euc4ToEuc2ProdCLE.continuous)) continuous_const).inter
         ((isClosed_le ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).continuous.abs) continuous_const).inter
          (isClosed_le ((EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).continuous.abs) continuous_const))
@@ -1090,7 +336,7 @@ theorem exists_euclidean_neck_blend_4d
       refine ⟨10, fun z hz => mem_closedBall_zero_iff.mpr ?_⟩
       have hns : ‖z‖ ^ 2 = ‖(euc4ToEuc2Prod z).1‖ ^ 2 + z 2 ^ 2 + z 3 ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_four, Fin.sum_univ_two]
-        simp [euc4ToEuc2Prod, Real.norm_eq_abs, sq_abs]; ring
+        simp [euc4ToEuc2Prod, Real.norm_eq_abs, sq_abs]
       have h1 : ‖(euc4ToEuc2Prod z).1‖ ≤ 5 / 2 := hz.1
       have h2 : |z 2| ≤ 2 * ε := hz.2.1
       have h3 : |z 3| ≤ 1 + 2 * ε := hz.2.2
@@ -1104,8 +350,8 @@ theorem exists_euclidean_neck_blend_4d
   -- Wait: let's define `Φ_final δ` explicitly right now:
   let Φ_final : ℝ → Euc4 → Euc4 := fun δ z =>
     Φ_lin δ z +
-      χ₋ (z 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 + 1)])) - Φ_lin δ z) +
-      χ₊ (z 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 - 1)])) - Φ_lin δ z)
+      chi_m (z 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 + 1)])) - Φ_lin δ z) +
+      chi_p (z 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 - 1)])) - Φ_lin δ z)
   -- Check `ContDiff ℝ ∞ (Φ_final δ)` for all `δ > 0`!
   have hΦlin_cd : ∀ δ : ℝ, ContDiff ℝ ∞ (Φ_lin δ) := fun δ => by
     have hlam_cd : ContDiff ℝ ∞ lamPath := ((contDiff_const.sub hβ_cd).mul contDiff_const).add (hβ_cd.mul contDiff_const)
@@ -1177,8 +423,8 @@ theorem exists_euclidean_neck_blend_4d
     have hz_le4 : z 3 ≤ -1 / 4 := by have := (abs_le.mp hz3).2; linarith
     have hz_le2 : z 3 ≤ -1 / 2 := by have := (abs_le.mp hz3).2; linarith
     have hβz : β (z 3) = 0 := hβ_0 _ hz_le4
-    have hχw0 : χ₋w (z 3) = 1 := hbump_one (-1) (3 * ε) (by positivity) (z 3) (by simpa [sub_neg_eq_add] using hz3)
-    have hχw1 : χ₊w (z 3) = 0 := hbump_zero 1 (3 * ε) (by positivity) (z 3) (by
+    have hχw0 : chi_mw (z 3) = 1 := hbump_one (-1) (3 * ε) (by positivity) (z 3) (by simpa [sub_neg_eq_add] using hz3)
+    have hχw1 : chi_pw (z 3) = 0 := hbump_zero 1 (3 * ε) (by positivity) (z 3) (by
       have := (abs_le.mp hz3).2; rw [abs_of_neg (by linarith)]; linarith)
     have hγ : γB (z 3) = (z 3 + 1) • Bt₀ := by dsimp only [γB]; rw [hχw0, hχw1]; simp
     dsimp only [Φ_lin]
@@ -1209,9 +455,9 @@ theorem exists_euclidean_neck_blend_4d
     have hz_ge4 : 1 / 4 ≤ z 3 := by have := (abs_le.mp hz3).1; linarith
     have hz_ge2 : 1 / 2 ≤ z 3 := by have := (abs_le.mp hz3).1; linarith
     have hβz : β (z 3) = 1 := hβ_1 _ hz_ge4
-    have hχw0 : χ₋w (z 3) = 0 := hbump_zero (-1) (3 * ε) (by positivity) (z 3) (by
+    have hχw0 : chi_mw (z 3) = 0 := hbump_zero (-1) (3 * ε) (by positivity) (z 3) (by
       have := (abs_le.mp hz3).1; rw [sub_neg_eq_add, abs_of_pos (by linarith)]; linarith)
-    have hχw1 : χ₊w (z 3) = 1 := hbump_one 1 (3 * ε) (by positivity) (z 3) hz3
+    have hχw1 : chi_pw (z 3) = 1 := hbump_one 1 (3 * ε) (by positivity) (z 3) hz3
     have hγ : γB (z 3) = (z 3 - 1) • Bt₁ := by dsimp only [γB]; rw [hχw0, hχw1]; simp
     dsimp only [Φ_lin]
     rw [hsqW_id _ hw, hJ₁, euc4ToEuc2Prod_euc2ProdToEuc4]
@@ -1234,7 +480,7 @@ theorem exists_euclidean_neck_blend_4d
       | 1 => by simp [euc2ProdToEuc4]
       | 2 => by simp [euc2ProdToEuc4]; ring
       | 3 => by simp [euc2ProdToEuc4]; ring
-  -- Step 7: Exact `o(δ)` `C¹` remainder lemma on `supp χ₋` and `supp χ₊`!
+  -- Step 7: Exact `o(δ)` `C¹` remainder lemma on `supp chi_m` and `supp chi_p`!
   -- Using `HasFDerivAt` continuity of `fderiv H_i` at `0`, for ANY `η > 0` there is `δ_rem > 0` such that
   -- on `B_cyl`: `‖E_tot δ z‖ ≤ η * δ` AND `‖fderiv (E_tot δ) z‖ ≤ η * δ`!
   -- Wait: let's prove that cleanly in a helper `hE_small` and ALSO prove uniform co-Lipschitz / bijective-fderiv
@@ -1329,9 +575,10 @@ theorem exists_euclidean_neck_blend_4d
         have hbl_det := blendCapMap_det_pos (lam := (1 - t₀) * lam₀ + t₀ * lam₁)
           (by nlinarith [hmem₀.1.1.1, hmem₀.1.1.2, hlam₀.1, hlam₁.1])
           (by nlinarith [hmem₀.1.1.1, hmem₀.1.1.2, hlam₀.2, hlam₁.2]) ha0_lt
-        have hbl_inj : Function.Injective (fderiv ℝ (blendCapMap ((1 - t₀) * lam₀ + t₀ * lam₁)) a₀).toLinearMap :=
-          LinearMap.ker_eq_bot.mp (LinearMap.isUnit_iff_ker_eq_bot.mp (isUnit_iff_ne_zero.mpr (by
-            rw [← LinearMap.det_toLinearMap]; exact hbl_det.ne')))
+        have hbl_inj : Function.Injective (fderiv ℝ (blendCapMap ((1 - t₀) * lam₀ + t₀ * lam₁)) a₀).toLinearMap := by
+          apply LinearMap.ker_eq_bot.mp
+          by_contra hh
+          exact hbl_det.ne' (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr hh)
         exact (hPpath_bij t₀).1.comp hbl_inj
       have hu0_ne : u₀ ≠ 0 := fun h => by
         have hn := mem_sphere_zero_iff_norm.mp hmem₀.2.2; rw [h, norm_zero] at hn; exact zero_ne_one hn
@@ -1827,8 +1074,8 @@ theorem exists_euclidean_neck_blend_4d
   obtain ⟨c_lin, hclin_pos, δ_lin, hδlin_pos, hΦlin_cl⟩ := hΦlin_colip
   -- Step 9: Uniform `o(δ)` `C¹` remainder bound for `E_tot δ := Φ_final δ - Φ_lin δ` on `B_cyl`!
   let E_tot : ℝ → Euc4 → Euc4 := fun δ z =>
-    χ₋ (z 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 + 1)])) - Φ_lin δ z) +
-    χ₊ (z 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 - 1)])) - Φ_lin δ z)
+    chi_m (z 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 + 1)])) - Φ_lin δ z) +
+    chi_p (z 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod z).1), WithLp.toLp 2 ![δ * z 2, δ * (z 3 - 1)])) - Φ_lin δ z)
   have hE_small : ∀ η > 0, ∃ δ_e > 0, ∀ δ, 0 < δ → δ ≤ δ_e → ∀ z ∈ B_cyl,
       ‖E_tot δ z‖ ≤ η * δ ∧ ‖fderiv ℝ (E_tot δ) z‖ ≤ η * δ ∧
       ‖euc2ProdToEuc4 (cap₀ δ (euc4ToEuc2Prod z).1, WithLp.toLp 2 ![δ * z 2, δ * (z 3 + 1)])‖ ≤ r_H / 2 ∧
@@ -1855,7 +1102,7 @@ theorem exists_euclidean_neck_blend_4d
       ⟨0, by norm_num⟩ (((hbump_cd 1 (2 * ε)).deriv (by simp)).continuous.norm).continuousOn
     let M_bl : ℝ := 1 + ‖blendCapMap lam₀ (sqW w0v)‖ + ‖fderiv ℝ (fun w => blendCapMap lam₀ (sqW w)) w0d‖ +
       ‖blendCapMap lam₁ (sqW w1v)‖ + ‖fderiv ℝ (fun w => blendCapMap lam₁ (sqW w)) w1d‖
-    let M_χ : ℝ := 1 + ‖deriv χ₋ t0d‖ + ‖deriv χ₊ t1d‖
+    let M_χ : ℝ := 1 + ‖deriv chi_m t0d‖ + ‖deriv chi_p t1d‖
     let M_H : ℝ := 1 + ‖fderiv ℝ H₀ 0‖ + ‖fderiv ℝ H₁ 0‖
     have hMbl_pos : 0 < M_bl := by positivity
     have hMχ_pos : 0 < M_χ := by positivity
@@ -2224,7 +1471,7 @@ theorem exists_euclidean_neck_blend_4d
             exact (norm_add_le _ _).trans (by linarith)
           -- Multiply by `bump1D s_end (2 * ε) (q 3)`:
           have hb_bds := hbump_bds s_end (2 * ε) (z 3)
-          have hMχ_ge1 : 1 ≤ M_χ := by dsimp only [M_χ]; linarith [norm_nonneg (deriv χ₋ t0d), norm_nonneg (deriv χ₊ t1d)]
+          have hMχ_ge1 : 1 ≤ M_χ := by dsimp only [M_χ]; linarith [norm_nonneg (deriv chi_m t0d), norm_nonneg (deriv chi_p t1d)]
           constructor
           · dsimp only [term]; rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hb_bds.1]
             calc bump1D s_end (2 * ε) (z 3) * ‖H_eg (A z) - Φ_lin δ z‖
@@ -2278,7 +1525,7 @@ theorem exists_euclidean_neck_blend_4d
       (by have h := hw0d (mem_closedBall_zero_iff.mpr hw_52); dsimp only [M_bl]; linarith [norm_nonneg (blendCapMap lam₀ (sqW w0v)), norm_nonneg (blendCapMap lam₁ (sqW w1v)), norm_nonneg (fderiv ℝ (fun w => blendCapMap lam₁ (sqW w)) w1d)])
       (by dsimp only [M_H]; linarith [norm_nonneg (fderiv ℝ H₁ 0)])
       (fun q hq1 hq2 => by simpa [sub_neg_eq_add] using hΦlin_bot δ q hq1 (by simpa [sub_neg_eq_add] using hq2))
-      (by have h := ht0d (abs_le.mp (hz.2.2.trans (by linarith))); rw [Real.norm_eq_abs] at h; dsimp only [M_χ]; linarith [norm_nonneg (deriv χ₊ t1d)])
+      (by have h := ht0d (abs_le.mp (hz.2.2.trans (by linarith))); rw [Real.norm_eq_abs] at h; dsimp only [M_χ]; linarith [norm_nonneg (deriv chi_p t1d)])
       (by norm_num)
     have hE1 := hEnd 1 H₁ H₁g hH₁_cd rfl hH₁_0
       (fun u hu => (Metric.mem_ball.mp (hr1_sub (mem_ball_zero_iff.mpr (lt_of_le_of_lt (hu.trans ((min_le_left _ _).trans (min_le_right _ _))) hr1_pos)))).le)
@@ -2287,9 +1534,9 @@ theorem exists_euclidean_neck_blend_4d
       (by have h := hw1d (mem_closedBall_zero_iff.mpr hw_52); dsimp only [M_bl]; linarith [norm_nonneg (blendCapMap lam₀ (sqW w0v)), norm_nonneg (fderiv ℝ (fun w => blendCapMap lam₀ (sqW w)) w0d), norm_nonneg (blendCapMap lam₁ (sqW w1v))])
       (by dsimp only [M_H]; linarith [norm_nonneg (fderiv ℝ H₀ 0)])
       (fun q hq1 hq2 => hΦlin_top δ q hq1 hq2)
-      (by have h := ht1d (abs_le.mp (hz.2.2.trans (by linarith))); rw [Real.norm_eq_abs] at h; dsimp only [M_χ]; linarith [norm_nonneg (deriv χ₋ t0d)])
+      (by have h := ht1d (abs_le.mp (hz.2.2.trans (by linarith))); rw [Real.norm_eq_abs] at h; dsimp only [M_χ]; linarith [norm_nonneg (deriv chi_m t0d)])
       (by norm_num)
-    have hterm0_cd : ContDiff ℝ ∞ (fun q : Euc4 => χ₋ (q 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 + 1)])) - Φ_lin δ q)) := by
+    have hterm0_cd : ContDiff ℝ ∞ (fun q : Euc4 => chi_m (q 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 + 1)])) - Φ_lin δ q)) := by
       have hz2 := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff
       have hz3 := (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).contDiff
       have hcap0_sq : ContDiff ℝ ∞ (fun q : Euc4 => cap₀ δ (sqW (euc4ToEuc2Prod q).1)) :=
@@ -2298,7 +1545,7 @@ theorem exists_euclidean_neck_blend_4d
         (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm.contDiff.comp (contDiff_pi.mpr fun i => match i with
           | 0 => contDiff_const.mul hz2 | 1 => contDiff_const.mul (hz3.add contDiff_const))
       exact ((hbump_cd (-1) (2 * ε)).comp hz3).smul ((hH₀g_cd.comp (euc4ToEuc2ProdCLE.symm.contDiff.comp (hcap0_sq.prodMk hv))).sub (hΦlin_cd δ))
-    have hterm1_cd : ContDiff ℝ ∞ (fun q : Euc4 => χ₊ (q 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 - 1)])) - Φ_lin δ q)) := by
+    have hterm1_cd : ContDiff ℝ ∞ (fun q : Euc4 => chi_p (q 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 - 1)])) - Φ_lin δ q)) := by
       have hz2 := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff
       have hz3 := (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).contDiff
       have hcap1_sq : ContDiff ℝ ∞ (fun q : Euc4 => cap₁ δ (sqW (euc4ToEuc2Prod q).1)) :=
@@ -2308,8 +1555,8 @@ theorem exists_euclidean_neck_blend_4d
           | 0 => contDiff_const.mul hz2 | 1 => contDiff_const.mul (hz3.sub contDiff_const))
       exact ((hbump_cd 1 (2 * ε)).comp hz3).smul ((hH₁g_cd.comp (euc4ToEuc2ProdCLE.symm.contDiff.comp (hcap1_sq.prodMk hv))).sub (hΦlin_cd δ))
     have hfd_add : fderiv ℝ (E_tot δ) z =
-        fderiv ℝ (fun q => χ₋ (q 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 + 1)])) - Φ_lin δ q)) z +
-        fderiv ℝ (fun q => χ₊ (q 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 - 1)])) - Φ_lin δ q)) z :=
+        fderiv ℝ (fun q => chi_m (q 3) • (H₀g (euc2ProdToEuc4 (cap₀ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 + 1)])) - Φ_lin δ q)) z +
+        fderiv ℝ (fun q => chi_p (q 3) • (H₁g (euc2ProdToEuc4 (cap₁ δ (sqW (euc4ToEuc2Prod q).1), WithLp.toLp 2 ![δ * q 2, δ * (q 3 - 1)])) - Φ_lin δ q)) z :=
       fderiv_add (hterm0_cd.differentiable (by simp) z) (hterm1_cd.differentiable (by simp) z)
     refine ⟨(norm_add_le _ _).trans (by linarith [hE0.2.1, hE1.2.1]),
       by rw [hfd_add]; exact (norm_add_le _ _).trans (by linarith [hE0.2.2, hE1.2.2]),
@@ -2341,8 +1588,8 @@ theorem exists_euclidean_neck_blend_4d
     intro z hw hz2 hz3
     have hz_in : z ∈ B_cyl := ⟨hw, hz2, by
       have h := abs_le.mp hz3; exact abs_le.mpr ⟨by linarith, by linarith⟩⟩
-    have hχ0 : χ₋ (z 3) = 1 := hbump_one (-1) (2 * ε) (by positivity) (z 3) (by simpa [sub_neg_eq_add] using hz3)
-    have hχ1 : χ₊ (z 3) = 0 := hbump_zero 1 (2 * ε) (by positivity) (z 3) (by
+    have hχ0 : chi_m (z 3) = 1 := hbump_one (-1) (2 * ε) (by positivity) (z 3) (by simpa [sub_neg_eq_add] using hz3)
+    have hχ1 : chi_p (z 3) = 0 := hbump_zero 1 (2 * ε) (by positivity) (z 3) (by
       have := (abs_le.mp hz3).2; rw [abs_of_neg (by linarith)]; linarith)
     dsimp only [Φ_final]
     rw [hχ0, hχ1, one_smul, zero_smul, add_zero, add_sub_cancel, hsqW_id _ (hw.trans (by norm_num))]
@@ -2351,9 +1598,9 @@ theorem exists_euclidean_neck_blend_4d
     intro z hw hz2 hz3
     have hz_in : z ∈ B_cyl := ⟨hw, hz2, by
       have h := abs_le.mp hz3; exact abs_le.mpr ⟨by linarith, by linarith⟩⟩
-    have hχ0 : χ₋ (z 3) = 0 := hbump_zero (-1) (2 * ε) (by positivity) (z 3) (by
+    have hχ0 : chi_m (z 3) = 0 := hbump_zero (-1) (2 * ε) (by positivity) (z 3) (by
       have := (abs_le.mp hz3).1; rw [sub_neg_eq_add, abs_of_pos (by linarith)]; linarith)
-    have hχ1 : χ₊ (z 3) = 1 := hbump_one 1 (2 * ε) (by positivity) (z 3) hz3
+    have hχ1 : chi_p (z 3) = 1 := hbump_one 1 (2 * ε) (by positivity) (z 3) hz3
     dsimp only [Φ_final]
     rw [hχ0, hχ1, zero_smul, one_smul, add_zero, add_sub_cancel, hsqW_id _ (hw.trans (by norm_num))]
     exact congrArg H₁ (hsqH_id _ (hE_bd δ hδ hδ_e z hz_in).2.2.2)
